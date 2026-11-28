@@ -111,8 +111,8 @@ def check_three_laplacian_nodes(graph,deltas):
     print("原十九站 L 的共同三时间、六个校正权的最大偏移上界",t.str(3),error.str(9))
 
 
-def three_height_weights(graph):
-    heights = [acb.zeta_zero(n).imag for n in NUMBERS]
+def three_height_weights(graph, numbers=NUMBERS):
+    heights = [acb.zeta_zero(n).imag for n in numbers]
     assert all(a<b for a,b in pairwise(heights))
     boundary = graph["boundary_sites"]()
     constant,linear,quadratic = trace_polynomial(graph,boundary)
@@ -123,7 +123,9 @@ def three_height_weights(graph):
     traces = [constant+d*(linear+d*quadratic) for d in deltas]
     assert all(a<b for a,b in pairwise(traces))
     gamma = (traces[1]-traces[0])/(traces[2]-traces[1])
-    assert arb(".0000256437")<gamma<arb(".0000256438")
+    assert gamma > 0
+    if tuple(numbers) == NUMBERS:
+        assert arb(".0000256437") < gamma < arb(".0000256438")
     beta = (arb(1),-1-gamma,gamma)
     return heights,boundary,deltas,traces,beta
 

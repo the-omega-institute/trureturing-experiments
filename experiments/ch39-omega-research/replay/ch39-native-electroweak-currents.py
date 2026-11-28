@@ -32,13 +32,7 @@ def verify():
     result = [[[arb(0), arb(0)] for _ in range(2)] for _ in weights]
     for h, b, deficit in zip(heights, beta, deficits):
         for q in sorted({q for rows in weights for row in rows for q, w in row.items() if w}):
-            if q == 0:
-                spectra = source["flat_spectra"](boundary, deficit)
-            else:
-                matrix = graph["laplacian"](q, h)
-                eig = matrix.eig(multiple=True)
-                assert all(z.imag.contains(0) for z in eig)
-                spectra = ([z.real for z in eig], graph["high_squares"](matrix, boundary))
+            spectra = source["spectra_at"](q, h, boundary, deficit)
             for kind, levels in enumerate(spectra):
                 reading = sum(source["model"]["gauge"]["subtracted_kernel"](1+x, arb(1)) for x in levels)
                 for i, rows in enumerate(weights):

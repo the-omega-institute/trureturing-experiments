@@ -49,6 +49,15 @@ def flat_spectra(boundary, deficit):
     return result
 
 
+def spectra_at(q, h, boundary, deficit):
+    if q == 0:
+        return flat_spectra(boundary, deficit)
+    matrix = graph["laplacian"](q, h)
+    eigenvalues = matrix.eig(multiple=True)
+    assert all(z.imag.contains(0) for z in eigenvalues)
+    return [z.real for z in eigenvalues], graph["high_squares"](matrix, boundary)
+
+
 def verify():
     ctx.prec = 320
     heights, boundary, deficits, _, beta = three["three_height_weights"](graph)
@@ -57,13 +66,7 @@ def verify():
     result = [[[arb(0), arb(0)] for _ in range(2)] for _ in profiles]
     for h, b, deficit in zip(heights, beta, deficits):
         for q in sorted(set().union(*coefficients)):
-            if q == 0:
-                spectra = flat_spectra(boundary, deficit)
-            else:
-                matrix = graph["laplacian"](q, h)
-                eigenvalues = matrix.eig(multiple=True)
-                assert all(z.imag.contains(0) for z in eigenvalues)
-                spectra = ([z.real for z in eigenvalues], graph["high_squares"](matrix, boundary))
+            spectra = spectra_at(q, h, boundary, deficit)
             for kind, spectrum in enumerate(spectra):
                 masses = [1+x for x in spectrum]
                 assert all(m > 0 for m in masses)
