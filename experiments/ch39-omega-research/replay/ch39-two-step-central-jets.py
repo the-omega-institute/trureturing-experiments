@@ -142,6 +142,32 @@ def verify_log_gradient_projections(prime):
     print(f"Prime {prime}: triple and paired projections have ranks 9 and 9.")
 
 
+def verify_affine_gradient_contrast(prime):
+    # Integer evaluation minors for the two charged moment equations.
+    x = np.array([v for v in product(range(5), repeat=4) if sum(v) == 4])
+    tangent = np.column_stack((x, -x.sum(axis=1)))
+    pairs = list(combinations(range(5), 2))
+    frequencies = np.column_stack((tangent, 2*tangent,
+                                   *[tangent[:, i] + tangent[:, j] for i, j in pairs]))
+    charge_sums = np.array([[1]*5 + [0]*15, [0]*5 + [1]*15])
+    assert modular_rank(np.vstack((charge_sums, frequencies, frequencies**3)), prime) == 20
+
+    low = np.vstack((charge_sums, frequencies, frequencies**2))
+    quartic = 5*frequencies**4
+    sum_squares = (tangent**2).sum(axis=1)
+    quartic[:, :5] += 6 * sum_squares[:, None] * tangent**2
+    moments = np.kron(np.eye(4, dtype=int), np.vstack((low, quartic)))
+    cubics = np.column_stack([
+        x[:, i]*x[:, j]*x[:, k] for i, j, k in combinations_with_replacement(range(4), 3)
+    ])
+    radial = np.vstack([
+        np.vstack((np.zeros((len(low), 20), dtype=int), -120*x[:, j, None]*cubics))
+        for j in range(4)
+    ])
+    assert modular_rank(np.column_stack((moments, radial)), prime) == 99
+    print(f"Prime {prime}: affine-gradient charged moment ranks 20 and 99.")
+
+
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
     # Jets use x=ik. Specialize i and the fifth root in the same finite field.
     imaginary = next(j for j in range(2, prime) if (j*j + 1) % prime == 0)
@@ -296,3 +322,4 @@ if __name__ == "__main__":
         verify_quadratic_projection(p)
         verify_paired_first_jet(p)
         verify_log_gradient_projections(p)
+        verify_affine_gradient_contrast(p)
