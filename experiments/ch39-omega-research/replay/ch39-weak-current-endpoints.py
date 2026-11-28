@@ -32,8 +32,25 @@ def currents(height):
     return sources
 
 
+def time_link_dilation():
+    # 两个非对易 SU(2) 原边输运；以下 Hermitian 共轭、加减和 1/2 都是精确高斯有理运算。
+    direct = acb_mat([[0, 1], [-1, 0]])
+    detour = acb_mat([[acb(0, 1), 0], [0, acb(0, -1)]])
+    eye = clock["identity"]
+    assert direct * detour != detour * direct
+    for other in (detour, -direct):
+        mean = (direct + other) / 2
+        diff = (direct - other) / 2
+        extended = acb_mat([[mean[i % 2, j % 2] if i // 2 == j // 2 else diff[i % 2, j % 2]
+                             for j in range(4)] for i in range(4)])
+        assert adj(extended) * extended == eye(4)
+        if other == -direct:
+            assert mean == acb_mat(2, 2) and diff == direct
+
+
 def verify():
     ctx.prec = 256
+    time_link_dilation()
     projector = acb_mat([[arb(1) / 19 for _ in range(19)] for _ in range(19)])
     intervals = {2346312: (".8969543158", ".8969543160"),
                  2346314: (".8707669538", ".8707669541")}
