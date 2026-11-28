@@ -26,6 +26,14 @@ def verify():
         return {min(q % order, -q % order) for q in (0, *charges)}
     assert all(len(classes(n)) < 6 for n in range(1, 11))
     assert len(classes(11)) == len(classes(12)) == 6
+    # 等概率走正反向。下列数是整对方向的总概率；k=0,6 各只有一个方向。
+    forward = {1: Fraction(4, 9), 3: Fraction(1, 9), 5: Fraction(4, 9)}
+    reference = {0: Fraction(1, 12), 4: Fraction(2, 3), 6: Fraction(1, 4)}
+    assert sum(forward.values()) == sum(reference.values()) == 1
+    for k in range(1, 7):
+        assert forward.get(k, 0) - reference.get(k, 0) == 2 * SOURCE.get(k, 0)
+    assert all(TRACE[(6 * k) % 12] == (-2, 0) for k in forward)
+    assert all(TRACE[(6 * k) % 12] == (2, 0) for k in reference)
     first = tuple(paths["SHORT"])
     third = tuple(paths["THIRD"])
     prefix, suffix = paths["split_sixty_degree_loops"]()
