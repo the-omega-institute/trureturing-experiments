@@ -171,3 +171,26 @@ $$
  -r_- A_+\Delta_s(z/a)+r_+ A_-\Delta_s(z^{-1}/a)=0 .
 $$
 If the two contrast vectors are independent then $A_+=A_-=0$. Since $r_\pm\ne0$, the masses then belong to both spans $\langle1,z^2\rangle$ and $\langle1,z^{-2}\rangle$, whose intersection contains only constants. Otherwise the independence of $z,z^{-1}$ shows that $a_s=p z_s+\bar p z_s^{-1}$ for a nonzero $p$. Let $d=1+2\cos(2\pi/5)$. At the three nodes $z^{-1}=z^2-dz+d$, giving $A_+=r_+(p-d\bar p)$ and $A_-=r_-(\bar p-dp)$. Also $p\Delta_s(z/a)+\bar p\Delta_s(z^{-1}/a)=0$ and neither contrast vanishes. Substitution requires $2p=d(\bar p+p^2/\bar p)$, i.e. $\cos(2\arg p)=1/d$. Positivity of all three $a_s=2\Re(p z_s)$ requires a choice of argument with $|\arg p|<\pi/10$. Hence $\cos(2\arg p)>d/2>1/d$, a contradiction. With unequal logarithmic gradients the cubic contrasts contain $(\Delta_s\rho_1)F_2$ and the projection argument leaves that case open.
+
+## A mass test from the curvature at two centers
+
+Let $m_s=b_s(0)>0$ and $\rho_s=b_s/m_s$. Suppose just two centers $i,j$ have the same logarithmic gradient and their quadratic contrast $Q=\rho_{i,2}-\rho_{j,2}$ equals $hL$, with $L=\sum_k x_k^2/5$ in the preceding formal coordinates. There is no derivative hypothesis on the third center. For unequal masses a fourth-order match requires $h\ne0$. If the chosen centers are the outer pair, it also requires
+$$
+ m_0=\frac{m_+^2+m_-^2}{m_++m_-}.
+$$
+In particular, proportional scalar jets through degree two at any pair are impossible when the masses are not all equal.
+
+Write $\delta f=f_i-f_j$. Before averaging, the normalized kinetic differences in degrees two, three and four are $0,hLx,hLF_2+x\delta\rho_3$. Therefore the four pure powers $p_1,\ldots,p_4$ in the averaged vector have common normalized coefficients at the chosen pair, using the independence tests above. The same four-harmonic inversion forces $D_+=D_-=0$ because $z_i^{\pm2}/m_i\ne z_j^{\pm2}/m_j$. At the third center the normalized slope is also $x$; its normalized quadratic kinetic term is $F_2+\rho_{s,1}x$, whose average is independent of $s$ since the average linear scalar vanishes. Thus the first two moments already give $W_\pm=r_\pm m_s$ at **all three** centers, with $r_+-r_-=1$ and $r_-=-\overline{r_+}$.
+
+Let $\beta_0+\beta_1 z+\beta_2 z^2$ interpolate the real $m_s$ at $z=z_s$. By uniqueness $A_+=r_+\beta_1$ and $A_-=r_-\bar\beta_1$. The $Lx,Lp_2$ contrasts at the chosen pair satisfy the last elimination equation in the preceding section with $\Delta_s$ replaced by $\delta$. Since $r_+r_-\ne0$, this gives the pairwise mass condition
+$$
+ \Im\!\left[\beta_1\left(\frac{z_i}{m_i}-\frac{z_j}{m_j}\right)\right]=0 .
+$$
+If $h=0$, the two contrasts vanish separately. Hence $\delta(J_+/m)=\delta(J_-/m)=0$, forcing $A_+=A_-=0$. The masses then lie in the intersection of the spans of $1,z^2$ and $1,z^{-2}$, so all three agree.
+
+For the outer pair put $\alpha=2\pi/5$, $c=\cos\alpha$, $s=\sin\alpha$, $U=(m_++m_-)/2$, and $V=(m_+-m_-)/2$. Interpolate the masses as $P+C\cos\theta+D\sin\theta$ so $C=(m_0-U)/(1-c)$ and $D=V/s$. The identity $z^{-1}=z^2-(1+2c)z+(1+2c)$ at the three nodes gives $\beta_1=-cC-i(1+c)D$. Their outer contrast is
+$$
+ \frac{z_+}{m_+}-\frac{z_-}{m_-}
+   =\frac{-2cV+2isU}{U^2-V^2}.
+$$
+The imaginary part condition yields $CsU=(1+c)DV$ and hence $(m_0-U)U=V^2$, giving the displayed mass relation. For example, positive outer masses $1,2$ require middle mass $5/3$, and the normalized curvatures must still differ. This mass test is necessary. It supplies neither a fourth-order kinetic vector nor a global gap for that example.
