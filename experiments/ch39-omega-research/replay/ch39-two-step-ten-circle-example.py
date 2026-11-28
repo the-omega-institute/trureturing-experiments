@@ -55,7 +55,7 @@ def verify_perturbations(kinetic, scalar, prime, root):
     print(prime, "six-variable implicit determinant:", determinant)
 
 
-def singleton_profiles(kinetic, scalar):
+def equivariant_coefficients(kinetic, scalar):
     """Extend the symmetric base profiles from the pair to the singleton orbit."""
     x = kinetic.gens[0]
     root = sp.sqrt(5)
@@ -82,7 +82,7 @@ def singleton_profiles(kinetic, scalar):
 
     pair, single = basis(2), basis(1)
     determined = []
-    for target, pairs, singles in zip([scalar, kinetic], pair, single):
+    for target, pairs in zip([scalar, kinetic], pair):
         inputs = sp.Matrix([[poly.nth(i) for poly in pairs] for i in range(7)])
         rhs = sp.Matrix([target.nth(i) for i in range(7)])
         matrix = DomainMatrix.from_Matrix(inputs).convert_to(field)
@@ -91,9 +91,14 @@ def singleton_profiles(kinetic, scalar):
         chosen = matrix.extract(pivots, range(len(pairs)))
         coefficients = chosen.inv()*values.extract(pivots, [0])
         assert matrix*coefficients == values
-        determined.append(sum((poly*c for poly, c in zip(singles, coefficients.to_Matrix())), target*0))
+        determined.append(list(coefficients.to_Matrix()))
+    return determined, single
 
-    return determined
+
+def singleton_profiles(kinetic, scalar):
+    coefficients, basis = equivariant_coefficients(kinetic, scalar)
+    return [sum((poly*c for poly, c in zip(polys, group)), scalar*0)
+            for polys, group in zip(basis, coefficients)]
 
 
 def verify_singleton_circles(kinetic, scalar):
@@ -159,6 +164,31 @@ def circle_profiles(quadratic_weight, cubic_weight, heavy):
     return kinetic, scalar, mass
 
 
+def signed_root_query(remote, weight):
+    field = sp.QQ.algebraic_field(sp.sqrt(5))
+    remote = remote.set_domain(field)
+    weight = sp.Poly(weight, *remote.gens, domain=field)
+
+    def sign(value):
+        coeffs = field.from_sympy(value).to_list()
+        b, a = ([0, 0]+coeffs)[-2:]
+        if a*b >= 0:
+            return 1 if a+b > 0 else -1 if a+b < 0 else 0
+        # Opposite signs: compare the two absolute values by exact squaring.
+        return 1 if (a > 0) == (a*a > 5*b*b) else -1
+
+    chain = [remote, (remote.diff()*weight).rem(remote)]
+    while chain[-1].degree() > 0:
+        remainder = -chain[-2].rem(chain[-1])
+        chain.append(remainder.monic()*sign(remainder.LC()))
+
+    def count(point):
+        signs = [sign(f.eval(point)) for f in chain]
+        signs = [v for v in signs if v]
+        return sum(a != b for a,b in zip(signs, signs[1:]))
+    return count(-1)-count(1)
+
+
 def check_heavy_roots(kinetic, scalar, light, expected):
     """Count interior roots and sum the scalar signs there by Sturm queries."""
     remote = kinetic.exquo(sp.Poly(kinetic.gens[0]-light, *kinetic.gens, extension=sp.sqrt(5)))
@@ -167,18 +197,43 @@ def check_heavy_roots(kinetic, scalar, light, expected):
     assert remote.eval(-1) != 0 and remote.eval(1) != 0
     assert scalar.eval(-1).is_negative
 
-    def variations(poly):
-        chain = [remote, poly.rem(remote)]
-        while chain[-1].degree() > 0:
-            chain.append(-chain[-2].rem(chain[-1]))
-        def count(point):
-            signs = [sp.sign(f.eval(point)) for f in chain]
-            signs = [v for v in signs if v]
-            return sum(a != b for a,b in zip(signs, signs[1:]))
-        return count(-1)-count(1)
+    assert signed_root_query(remote, 1) == expected
+    assert signed_root_query(remote, scalar) == -expected
 
-    assert variations(remote.diff()) == expected
-    assert variations(remote.diff()*scalar) == -expected
+
+def verify_offcircle_zeros(kinetic, scalar):
+    """Exclude kinetic zeros with three or four distinct coordinate phases."""
+    (_, weights), _ = equivariant_coefficients(kinetic, scalar)
+    a, d, e, f = weights
+    x = sp.Poly(kinetic.gens[0], *kinetic.gens, extension=sp.sqrt(5))
+    def reciprocal(k):
+        return sp.radsimp(1/k).expand()
+    assert d != 0 and d+e-f != 0
+    total = sp.radsimp(-(a+d)/(d+e+f)).expand()
+    assert ((total+1)/2-1).is_positive
+
+    # p is the sum of the five phases. For unit z with Re(z)=x we write
+    # p=pr+i Im(z) pi. u+i Im(z) v is the sum of the two unknown unit roots.
+    for partition in [(3, 1, 1), (2, 2, 1)]:
+        if partition == (3, 1, 1):
+            pr = (d*(2*x+2*x**2-1)-a).mul_ground(reciprocal(d+e+f))
+            pi = (d*(2+2*x)).mul_ground(reciprocal(d+e-f))
+            u, v = pr-3*x, pi-3
+            equation = (1+2*x)*u+(1+x)*(2*x-1)*v
+        else:
+            pr = (d*(2*x-2*x**2+1)-2*a).mul_ground(reciprocal(d+2*e+2*f))
+            pi = (d*(2+2*x)).mul_ground(reciprocal(d+2*e-2*f))
+            u, v = (pr-2*x**2+1).mul_ground(sp.Rational(1,2)), (pi+2*x).mul_ground(sp.Rational(1,2))
+            equation = (1+x)*v-u
+        excess = u**2+(1-x**2)*v**2-4
+        assert excess.eval(1).is_positive
+        assert u.eval(-1) != 0
+        assert equation.gcd(equation.diff()).degree() == 0
+        assert equation.gcd(excess).degree() == 0
+        assert equation.eval(1) != 0 and equation.eval(-1) != 0
+        assert signed_root_query(equation, 1) == 1
+        assert signed_root_query(equation, excess) == 1
+    print("four phases require cos(t)>1; both three-phase partitions require a pair sum of modulus >2")
 
 
 def main():
@@ -199,6 +254,9 @@ def main():
     check_heavy_roots(kinetic, scalar, -(1+root)/4, 1)
     check_heavy_roots(single_kinetic, single_scalar, (root-1)/4, 3)
     print("second mass:", mass, "all fifteen circles have exactly three light zeros")
+    verify_offcircle_zeros(kinetic, scalar)
+    verify_perturbations(kinetic, scalar, 101, 95)
+    verify_perturbations(kinetic, scalar, 181, 59)
 
 
 if __name__ == "__main__":
