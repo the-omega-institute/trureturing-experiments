@@ -6,7 +6,7 @@ $$
 a_{58214}<a_{12886}<a_{28325}<a_{19872}<a_{22027}<a_{95478}<a_{11934}.
 $$
 
-Across all fourteen spectra, any one strong input agrees with at most four predictions at the same electroweak input. Whether four spectra actually attain equality somewhere remains open.
+Across all fourteen spectra, any one strong input agrees with at most four predictions at the same electroweak input. The [moving-scale comparison](ch39-gauge-floating-scales.md) sharpens the multiplicity to one.
 
 The fourteen calibrations have a common dependence on the electroweak inputs that is much larger than several of their separations. Subtract the same affine function on every spectrum,
 

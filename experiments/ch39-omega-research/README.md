@@ -1038,7 +1038,7 @@ trureturing 新冻结的 RH 有理倍频壳能量具有显式整数逆变换。�
 
 | 原书分支 | 可核查的代表推导 |
 |---|---|
-| 1. 规范与希格斯 | [部分两圈交点](replay/ch39-ten-two-loop-crossing.py) · [相同质量和一圈阈值的两种标量势](replay/ch39-shell-renormalizable-radial-pair.py) · [两枚谱在共同电弱输入上的间距](replay/ch39-gauge-common-spectrum.md) · [十四谱共同标定的重数上界](replay/ch39-gauge-spectrum-multiplicity.md) · [联合能标与强耦合的谱对辨识](replay/ch39-gauge-joint-readout.md) · [全部十四谱的同步差分证书](replay/ch39-gauge-difference-flow.md) |
+| 1. 规范与希格斯 | [部分两圈交点](replay/ch39-ten-two-loop-crossing.py) · [相同质量和一圈阈值的两种标量势](replay/ch39-shell-renormalizable-radial-pair.py) · [两枚谱在共同电弱输入上的间距](replay/ch39-gauge-common-spectrum.md) · [十四谱共同标定的重数上界](replay/ch39-gauge-spectrum-multiplicity.md) · [联合能标与强耦合的谱对辨识](replay/ch39-gauge-joint-readout.md) · [全部十四谱的同步差分证书](replay/ch39-gauge-difference-flow.md) · [能标独立时十四种强耦合的严格次序](replay/ch39-gauge-floating-scales.md) |
 | 2. 手征三代 | [单锥五步核、三份账本和指数](replay/Ω复算说明.md#单锥五步核与三代重子轻子指数) |
 | 3. 味谱与质子 | [三拍制备的夸克读数](replay/ch39-separated-three-tick-pulse.py) · [三代轮换与质子选择定则](replay/ch39-三代轮换与质子选择定则.md) |
 | 4. 引力与宇宙学常数 | [欧氏长波动能与牛顿标定](replay/Ω复算说明.md#共同度量上的-regge-长波动能与牛顿标定) · [微观体积系数与视界曲率](replay/Ω复算说明.md#微观体积系数能否直接给出书中的视界曲率) |
