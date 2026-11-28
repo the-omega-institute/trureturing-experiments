@@ -111,9 +111,7 @@ def check_three_laplacian_nodes(graph,deltas):
     print("原十九站 L 的共同三时间、六个校正权的最大偏移上界",t.str(3),error.str(9))
 
 
-def verify():
-    graph = run_path(str(ROOT/"ch39-three-ray-chiral-boundary.py"))
-    ctx.prec = 320
+def three_height_weights(graph):
     heights = [acb.zeta_zero(n).imag for n in NUMBERS]
     assert all(a<b for a,b in pairwise(heights))
     boundary = graph["boundary_sites"]()
@@ -123,11 +121,18 @@ def verify():
     assert offset>30
     deltas = [(arb(23)/25)*arb(2)**-20/(h*h+offset) for h in heights]
     traces = [constant+d*(linear+d*quadratic) for d in deltas]
-    check_three_laplacian_nodes(graph,deltas)
     assert all(a<b for a,b in pairwise(traces))
     gamma = (traces[1]-traces[0])/(traces[2]-traces[1])
     assert arb(".0000256437")<gamma<arb(".0000256438")
     beta = (arb(1),-1-gamma,gamma)
+    return heights,boundary,deltas,traces,beta
+
+
+def verify():
+    graph = run_path(str(ROOT/"ch39-three-ray-chiral-boundary.py"))
+    ctx.prec = 320
+    heights,boundary,deltas,traces,beta = three_height_weights(graph)
+    check_three_laplacian_nodes(graph,deltas)
     spectra = [[graph["high_squares"](graph["laplacian"](q,h),boundary) for q in CHARGES] for h in heights]
     radius = arb(1)/100
     total = 0
@@ -145,7 +150,7 @@ def verify():
         probes = [arb(38),arb(40),*[x for x,_ in left if 38<x<40]]
         assert all(hinge(left,v)>arb(3)/4 for v in probes)
     assert total==240
-    print("三高度分离系数、左右半轴合计试点数",gamma.str(13),total)
+    print("三高度分离系数、左右半轴合计试点数",beta[2].str(13),total)
     dimensions = (6,3,3,2,1)
     colour = (Fraction(4,3),)*3+(0,0)
     xi = [2*Fraction(q,6)**2-Fraction(5,12)*casimir for q,casimir in zip(CHARGES,colour,strict=True)]
