@@ -16,20 +16,24 @@ def frequency_vectors():
                    for i, j in flows if i or j for k in range(1, 12)})
 
 
+def coordinates(limit):
+    vectors = frequency_vectors()
+    assert len(vectors) == 84
+    geo = static["shell"]["geo"]
+    speeds = [i*geo["a"]+j*geo["b"] for i,j in vectors]
+    for zero in acb.zeta_zeros(1, limit):
+        values = [acb(0, w*zero.imag).exp() for w in speeds]
+        yield [z.real for z in values]+[z.imag for z in values]
+
+
 def verify():
     ctx.prec = 256
     proof = json.loads((root/"ch39-actual-clock-face-cutoff.json").read_text())
     nodes, dual = proof["numbers"], proof["dual"]
     assert len(nodes) == len(set(nodes)) == 169 and max(nodes) == 275 and min(nodes) >= 1
-    vectors = frequency_vectors()
-    assert len(vectors) == 84 and len(dual) == 168
-    geo = static["shell"]["geo"]
-    a, b = geo["a"], geo["b"]
-    speeds = [i*a+j*b for i,j in vectors]
+    assert len(dual) == 168
     columns, excluded = [], []
-    for n, zero in enumerate(acb.zeta_zeros(1, max(nodes)), 1):
-        values = [acb(0, w*zero.imag).exp() for w in speeds]
-        coords = [z.real for z in values]+[z.imag for z in values]
+    for n, coords in enumerate(coordinates(max(nodes)), 1):
         if n in nodes:
             columns.append([arb(1), *coords])
         if n < max(nodes):
