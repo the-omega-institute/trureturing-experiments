@@ -55,7 +55,7 @@ def verify_perturbations(kinetic, scalar, prime, root):
     print(prime, "six-variable implicit determinant:", determinant)
 
 
-def verify_singleton_circles(kinetic, scalar):
+def singleton_profiles(kinetic, scalar):
     """Extend the symmetric base profiles from the pair to the singleton orbit."""
     x = kinetic.gens[0]
     root = sp.sqrt(5)
@@ -93,7 +93,12 @@ def verify_singleton_circles(kinetic, scalar):
         assert matrix*coefficients == values
         determined.append(sum((poly*c for poly, c in zip(singles, coefficients.to_Matrix())), target*0))
 
-    b, f = determined
+    return determined
+
+
+def verify_singleton_circles(kinetic, scalar):
+    x = kinetic.gens[0]
+    b, f = singleton_profiles(kinetic, scalar)
     assert (b.degree(), f.degree()) == (8, 7)
     assert b.gcd(f*(1-x*x)).degree() == 0
     for left, right in [(sp.Rational(259,1000), sp.Rational(261,1000)),
@@ -107,7 +112,7 @@ def verify_singleton_circles(kinetic, scalar):
     print("singleton scalar and kinetic polynomials are coprime, with two extra positive-scalar root intervals")
 
 
-def main():
+def circle_profiles(quadratic_weight, cubic_weight, heavy):
     root = sp.sqrt(5)
     field = sp.QQ.algebraic_field(root)
     variable = sp.symbols("x")
@@ -125,9 +130,8 @@ def main():
         return x*poly-(1-x**2)*poly.diff()
 
     coefficient = exact(3*a/(2*(1-a**2))-1/(a-d))
-    quadratic = 1+coefficient*(x-a)+10*(x-a)**2
-    assert (40-coefficient**2).is_positive
-    kinetic = (x-a)*(x-d)*quadratic
+    multiplier = 1+coefficient*(x-a)+quadratic_weight*(x-a)**2+cubic_weight*(x-a)**3
+    kinetic = (x-a)*(x-d)*multiplier
     kinetic = kinetic.mul_ground(exact(1/kinetic.eval(1)))
     first = odd_derivative(kinetic)
     second = -first.diff()  # coefficient of sin(t)
@@ -135,7 +139,6 @@ def main():
     fourth = -third.diff()
     mass = value(first, a)
     assert value(first, 1) == 1 and value(second, a) == 0
-    assert mass == (15*root-29)/426 and 0 < mass < 1
 
     def constraints(poly):
         b1 = -poly.diff()
@@ -146,20 +149,56 @@ def main():
                 value(b3, a)]
 
     columns = [constraints(x**j) for j in range(7)]
-    inputs = [1, mass, -2, 0, 0, exact((value(third, a)-mass*value(third, 1))/3),
+    inputs = [1, mass, heavy, 0, 0, exact((value(third, a)-mass*value(third, 1))/3),
               exact(value(fourth, a)/4)]
     matrix = DomainMatrix.from_Matrix(sp.Matrix(columns).T, extension=True).convert_to(field)
     rhs = DomainMatrix.from_Matrix(sp.Matrix(inputs), extension=True).convert_to(field)
     coefficients = (matrix.inv()*rhs).to_Matrix()
     scalar = sum((s*x**j for j, s in enumerate(coefficients)), x*0)
     assert constraints(scalar) == inputs
-    remote = value(scalar, -1)
+    return kinetic, scalar, mass
+
+
+def check_heavy_roots(kinetic, scalar, light, expected):
+    """Count interior roots and sum the scalar signs there by Sturm queries."""
+    remote = kinetic.exquo(sp.Poly(kinetic.gens[0]-light, *kinetic.gens, extension=sp.sqrt(5)))
+    assert remote.gcd(remote.diff()).degree() == 0
+    assert remote.gcd(scalar).degree() == 0
+    assert remote.eval(-1) != 0 and remote.eval(1) != 0
+    assert scalar.eval(-1).is_negative
+
+    def variations(poly):
+        chain = [remote, poly.rem(remote)]
+        while chain[-1].degree() > 0:
+            chain.append(-chain[-2].rem(chain[-1]))
+        def count(point):
+            signs = [sp.sign(f.eval(point)) for f in chain]
+            signs = [v for v in signs if v]
+            return sum(a != b for a,b in zip(signs, signs[1:]))
+        return count(-1)-count(1)
+
+    assert variations(remote.diff()) == expected
+    assert variations(remote.diff()*scalar) == -expected
+
+
+def main():
+    root = sp.sqrt(5)
+    assert (40-((3+root)/2)**2).is_positive
+    kinetic, scalar, mass = circle_profiles(10, 0, -2)
+    assert mass == (15*root-29)/426 and 0 < mass < 1
+    remote = sp.radsimp(scalar.eval(-1)).expand()
     assert remote == (510363*root-1159885)/2573750 and remote.is_negative
     print("outer light mass:", mass, "remote scalar at pi:", remote)
     print("seven scalar equations, positive kinetic quadratic and remote signs verified")
     verify_perturbations(kinetic, scalar, 101, 95)
     verify_perturbations(kinetic, scalar, 181, 59)
     verify_singleton_circles(kinetic, scalar)
+    kinetic, scalar, mass = circle_profiles(3, -1, -3)
+    assert mass > 1
+    single_scalar, single_kinetic = singleton_profiles(kinetic, scalar)
+    check_heavy_roots(kinetic, scalar, -(1+root)/4, 1)
+    check_heavy_roots(single_kinetic, single_scalar, (root-1)/4, 3)
+    print("second mass:", mass, "all fifteen circles have exactly three light zeros")
 
 
 if __name__ == "__main__":
