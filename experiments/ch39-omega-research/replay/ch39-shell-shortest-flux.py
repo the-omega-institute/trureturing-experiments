@@ -27,7 +27,7 @@ def numerator(i, j):
     return a // g, b // g
 
 
-def path_phase(path):
+def walk_product(path):
     r, s = 1, 0
     clock = Counter()
     for i, j in pairwise(path):
@@ -38,6 +38,11 @@ def path_phase(path):
         d = edges[tuple(sorted((i, j)))]
         if d in (724, 804):
             clock[d] += 1 if i < j else -1
+    return r, s, clock
+
+
+def path_phase(path):
+    r, s, clock = walk_product(path)
     assert not any(clock.values())
     return r, s
 
@@ -118,7 +123,7 @@ def pairing(left, right):
     return sum(x*y for x, y in zip(left, right))
 
 
-def columns():
+def type_data():
     sigs = {edge: signature(*edge) for edge in edges}
     labels = sorted({key for values, _ in sigs.values() for key in values},
                     key=lambda key: (key.endswith("-clock"), key))
@@ -138,6 +143,11 @@ def columns():
     assert len(types) == 23
     valuation = fmpz_mat([list(v) for v, _ in types]).transpose()
     phase = [t for _, t in types]
+    return labels, valuation, phase, tagged
+
+
+def columns():
+    _, valuation, phase, tagged = type_data()
     unit_vectors = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
     kernel = [basis(*v) for v in unit_vectors]
     assert valuation.rank() == 20 and fmpz_mat(kernel).rank() == 3
@@ -151,7 +161,7 @@ def columns():
     stations = sorted(range(len(sites)), key=str)
     result = []
     for i, j, tag, sign in tagged:
-        v = [0]*len(types)
+        v = [0]*len(phase)
         if tag is not None:
             v[tag] = sign
         v += [int(i == k)-int(j == k) for k in stations]
