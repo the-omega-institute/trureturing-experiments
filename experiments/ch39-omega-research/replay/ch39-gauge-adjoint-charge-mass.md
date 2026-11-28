@@ -1,0 +1,17 @@
+# Adjoint mass operators for the heavy fermion hierarchy
+
+The finite-momentum integer window uses native heavy masses at charges one, two and three and multiplies the charge-four and charge-six heavy masses by $R>1$. Put a Hermitian adjoint spurion in the background $T=6Y=\operatorname{diag}(-2,-2,-2,3,3)$ of $\mathrm{SU}(5)$. On $\mathbf{10}=\bigwedge^2\mathbf5$ its signed weights are $-4,1,6$ with multiplicities $3,6,1$. On $\overline{\mathbf5}$ they are $2,-3$ with multiplicities $3,2$. Write $T_\rho$ for the induced generator in a representation $\rho$. The required multipliers on the ten are therefore $(R,1,R)$ and both multipliers on the conjugate five are one. These weights follow by adding fundamental charges on an exterior pair and negating them on a conjugate. [Signed exterior weights](ch39-su5-split-current.py) · [Native charge-two matching branch](ch39-gauge-native-charge-two.md)
+
+**One scalar coefficient per representation.** Take an affine real mass multiplier on the ten, $a+b(T_{10}-1)$. Its three masses have magnitudes $|a-5b|,|a|,|a+5b|$. Equal endpoint magnitudes require $ab=0$. A central magnitude of one then gives $b=0$ and all three magnitudes equal one. Among real polynomial multipliers the minimum degree on the ten is two, achieved by
+$$
+ P_{10}=1+(R-1)(T_{10}-1)^2/25,\qquad P_{\bar5}=1.
+$$
+It is positive on every Hermitian background for $R>1$. For a complex chiral Dirac mass, physical masses are singular values. Degree one now suffices on the ten. Set $D_{10}=1+i\sqrt{R^2-1}(T_{10}-1)/5$ and $D_{\bar5}=1$. Then $D_{10}^\dagger D_{10}=1+(R^2-1)(T_{10}-1)^2/25$. In general the two endpoint magnitudes of a complex affine multiplier are equal exactly when $\operatorname{Re}(\bar a b)=0$. A common overall phase leaves this condition invariant. The real-affine obstruction assumes scalar coefficients and does not constrain mass matrices that mix several copies.
+
+**One real polynomial shared by both representations.** Suppose the polynomial itself prescribes the positive mass multiplier on all five weights. Then its minimum degree is four on this background. Write it as $1+(R-1)p(x)$. The cubic $c(x+3)(x-1)(x-2)$ is the most general candidate of degree at most three that vanishes at all three native weights. Its values at $-4$ and $6$ are $-30c$ and $180c$, so they cannot both equal one. The unique interpolant of degree at most four is
+$$
+ p(x)=\frac{(x+3)(x-1)(x-2)(7x-32)}{1800}.
+$$
+The resulting multiplier is positive on the specified orbit. Polynomial evaluation is covariant since $T_\rho\mapsto U_\rho T_\rho U_\rho^\dagger$ under a simultaneous change of background and basis. [Exact interpolation, mass norms and exterior-square covariance check](ch39-gauge-adjoint-charge-mass.py)
+
+To apply these internal factors to the split shell, assume a native positive height operator $H$ commuting with $T_\rho$, and a covariantly transforming heavy spectral projector $\Pi=\mathbf1_{(9,\infty)}(H)$. Using $H[(1-\Pi)+\Pi D_\rho]$ preserves the light heights and gives heavy singular values $h|D_\rho(q)|$ on each joint eigenspace, including unequal native heights across charges. This is a conditional realization of the **fermion** multipliers. The normalization and alignment of the background, the multiplier $R$, the heavy projector and the common neutral-vector multiplier still require dynamical input. No spacetime-local construction of the spectral projector or common gauge-boson mass follows from the polynomial identities.
