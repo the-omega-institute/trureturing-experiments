@@ -5,13 +5,18 @@ from runpy import run_path
 import sympy as sp
 
 
-def shear_response():
+def static_hessian(c):
     coeff = run_path(str(Path(__file__).with_name("ch39-regge-fierz-pauli.py")))["coefficients"]()
-    c = sp.symbols("c", real=True)
-    x = 1-c*c
     h = sp.zeros(15)
     for (i, j, shift), weight in coeff.items():
         h[i, j] += sp.Rational(weight, 240)*sp.chebyshevt(abs(shift[0]-shift[1]), c)
+    return h
+
+
+def shear_response():
+    c = sp.symbols("c", real=True)
+    x = 1-c*c
+    h = static_hessian(c)
     eye = sp.eye(15)
     u, v = eye[:, 3]-eye[:, 7], eye[:, 6]-eye[:, 10]
     q = v-3*u
