@@ -26,6 +26,28 @@ def clock_column(index):
     return column
 
 
+def six_charge_static_sign():
+    height = acb.zeta_zero(1).imag
+    diff = source["step"](12, height)-source["step"](6, height)
+    geo = graph["geo"]
+    pole = graph["soft"]["pole"]
+    sites = geo["sites"]
+    magnitudes = []
+    for i, j, chord, _ in geo["edges"]:
+        if chord in (724, 804):
+            continue
+        value = diff[i, j].real
+        if pole in (i, j) or geo["det"](sites[pole], sites[i], sites[j]) == 0:
+            # 静态相位为实单位数，两种偶荷读数精确相等。
+            assert value.contains(0)
+        else:
+            assert value < 0
+            magnitudes.append(-value)
+    maximum = max(magnitudes)
+    assert arb(".01007894") < maximum < arb(".010079")
+    print("静态边荷六差的最大绝对值", maximum.str(15))
+
+
 def verify():
     columns = {index: clock_column(index) for index in range(1, 45)}
     weights = arb_mat([columns[n] for n in INDICES]).transpose().solve(
@@ -39,6 +61,7 @@ def verify():
     print("两个钟的全部谐波首次可同时消去的前缀", max(INDICES),
           "正权支撑数", len(INDICES), "最小权", min(weights.entries()).str(14))
     source["coherent_pairs"]()
+    six_charge_static_sign()
 
 
 if __name__ == "__main__":
