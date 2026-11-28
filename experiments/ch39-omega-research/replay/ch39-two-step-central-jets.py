@@ -1,4 +1,4 @@
-"""Modular minors for the five-center, two-step Fourier jet constraints."""
+"""Modular minors for the five-center, two-step Fourier jets. Requires NumPy and python-flint."""
 
 from itertools import combinations, combinations_with_replacement, permutations, product
 from math import factorial, prod
@@ -259,6 +259,94 @@ def verify_longitudinal_quadratics(prime, fixed, jets, index, free, gradient_col
     assert modular_rank(matrix, prime) == 120
 
 
+def quartic_slice_test(matrix, quartics, axes, prime):
+    # A possible point would give a nonzero column with blocks a^alpha q
+    # in the quartic coefficient kernel. Extracting cubics in two different
+    # orders must agree for such a column.
+    from flint import nmod_mat
+
+    source = nmod_mat(matrix.tolist(), prime)
+    kernel, dimension = source.nullspace()
+    assert (source.nrows(), source.ncols(), dimension) == (3780, 4410, 630)
+    basis = np.array([[int(kernel[i, j]) for j in range(dimension)]
+                      for i in range(source.ncols())], dtype=np.int64)
+    basis = basis.reshape(len(quartics), 35, dimension)
+    del kernel, source
+    cubics = list(combinations_with_replacement(axes, 3))
+    indices = {alpha: i for i, alpha in enumerate(quartics)}
+    extracts = []
+    for k in axes:
+        rows = [indices[tuple(sorted((*beta, k)))] for beta in cubics]
+        extracts.append(basis[rows].reshape(-1, dimension))
+    last = nmod_mat(extracts[-1].T.tolist(), prime)
+    reduced, rank = last.rref()
+    assert rank == dimension
+    pivot = [next(j for j in range(reduced.ncols()) if reduced[i, j]) for i in range(rank)]
+    last = last.transpose()
+    inverse = nmod_mat(extracts[-1][pivot].tolist(), prime).inv()
+    defects = []
+    shifts = []
+    for block in extracts[:-1]:
+        shift = inverse * nmod_mat(block[pivot].tolist(), prime)
+        defects.append(np.array((nmod_mat(block.tolist(), prime)-last*shift).tolist(), dtype=np.int64))
+        shifts.append(shift)
+    commutator = nmod_mat(extracts[1].tolist(), prime)*shifts[0]
+    commutator -= nmod_mat(extracts[0].tolist(), prime)*shifts[1]
+    defects.append(np.array(commutator.tolist(), dtype=np.int64))
+    assert nmod_mat(np.vstack(defects).tolist(), prime).rank() == dimension
+
+
+def verify_observable_slice(prime, masses, left, solve, extract, gradient_columns, coords):
+    # Rows of P K^j for j=0,...,3, multiplied to common degree four.
+    if masses == (2, 2):
+        directions = [(7, 13, -20, 13, -1, 1, 5, -9), (20, -18, -9, -5, 3, -4, -15, -19),
+                      (-20, -19, -14, 20, -13, 6, 10, -11), (-9, -3, -10, 19, -13, 16, 12, 14)]
+    elif masses == (2, 1):
+        directions = [(16, 15, 13, 15, -18, 13, 18, -10), (-14, -17, 12, 18, 4, 5, 12, -20),
+                      (14, 17, -15, 20, 14, -9, -1, 13), (16, -17, 6, -3, -6, 13, 8, -4),
+                      (16, 1, 14, -16, 17, 13, 1, 0), (-8, -10, -9, 11, -5, 20, -5, 2)]
+    else:
+        directions = [(-15, -15, 12, 0, 4, 4, 9, -19), (-1, -14, -4, 18, 2, -18, 2, -15),
+                      (10, 18, 20, 5, 15, -5, -15, 0), (-2, 7, 20, -9, 15, -15, -6, 12),
+                      (-10, 7, -2, 1, 18, 13, 14, 2), (20, 20, -15, -12, -8, 2, 13, -1)]
+    assert modular_rank(directions, prime) == len(directions)
+    defects = {}
+    transfers = []
+    for i, direction in enumerate(directions):
+        products = np.zeros((309, 35), dtype=np.int64)
+        for row, component, beta, k in gradient_columns:
+            col = coords.get((component, beta))
+            if col is not None:
+                products[row, col] = direction[k]
+        defects[i,] = left @ products % prime
+        transfers.append(extract @ solve(products) % prime)
+    axes = range(len(directions))
+    quartics = list(combinations_with_replacement(axes, 4))
+    indices = {alpha: j for j, alpha in enumerate(quartics)}
+    row_count = 45*sum(len(list(combinations_with_replacement(axes, j))) for j in range(4))
+    matrix = np.zeros((row_count, 35*len(quartics)), dtype=np.int64)
+    start = 0
+    for d in range(1, 5):
+        for beta in combinations_with_replacement(axes, 4-d):
+            for alpha, block in defects.items():
+                j = indices[tuple(sorted((*alpha, *beta)))]
+                matrix[start:start+45, 35*j:35*(j+1)] = block
+            start += 45
+        if d < 4:
+            higher = {}
+            for alpha, block in defects.items():
+                for i, transfer in enumerate(transfers):
+                    key = tuple(sorted((*alpha, i)))
+                    higher[key] = (higher.get(key, 0) + block @ transfer) % prime
+            defects = higher
+    assert start == row_count
+    if len(directions) == 4:
+        assert modular_rank(matrix, prime) == 1225
+    else:
+        quartic_slice_test(matrix, quartics, axes, prime)
+    print(f"Prime {prime}, masses {masses}: the {len(directions)}-coordinate slice is excluded.")
+
+
 def verify_gradient_magnitudes(prime, masses, fixed, jets, index, free, gradient_columns):
     # Test a mass-affine gradient ray in the first residual coordinate.
     direction = [masses[0]-1, 0, 0, 0, masses[1]-1, 0, 0, 0]
@@ -279,7 +367,12 @@ def verify_gradient_magnitudes(prime, masses, fixed, jets, index, free, gradient
             extract[row, :61] -= jets[0][index[tuple(radial)]]
     pivot_rows = echelon(fixed.T, prime)[1]
     square = fixed[pivot_rows]
-    solved = -modular_kernel(np.hstack((square, products[pivot_rows])), prime)[:264]
+    inverse = -modular_kernel(np.hstack((square, np.eye(264, dtype=np.int64))), prime)[:264]
+
+    def solve(rhs):
+        return inverse @ rhs[pivot_rows] % prime
+
+    solved = solve(products)
     assert np.all((square @ solved-products[pivot_rows]) % prime == 0)
     defect = (fixed @ solved-products) % prime
     transfer = extract @ solved % prime
@@ -291,6 +384,8 @@ def verify_gradient_magnitudes(prime, masses, fixed, jets, index, free, gradient
         full = fixed-scale*products @ extract
         reduced = np.vstack((np.eye(35, dtype=np.int64)-scale*transfer, scale*defect))
         assert 264-modular_rank(full, prime) == 35-modular_rank(reduced, prime)
+    verify_observable_slice(prime, masses, modular_kernel(fixed.T, prime).T,
+                            solve, extract, gradient_columns, coords)
 
 
 def verify_projective_gradients(prime, masses, constant, jets, index, quadratic_terms, gradient_columns):
