@@ -238,3 +238,29 @@ $$
 The degree-one, two and four rows follow by expanding the pair powers as in the coefficient table above. This spans the kernel and is equivariant, so the deviation from the permutation average vanishes. The invertible change from $(C_\ell,D_\ell)$ to $(w_\ell,v_\ell)$ now makes every charged coefficient equivariant.
 
 Return to the original units. The neutral part cancels in $EC$, so $F^*=EC/e$ is equivariant and has derivative the identity. Through degree four $C_s=(e b_s/Eb) F^*$, since $Eb(0)=e\ne0$. Average this identity at each light. The averaged vector still has range two and its three local scalar amplitudes, the averages of $e b_s/Eb$, have the original positive masses and zero gradients by permutation invariance. The common-logarithmic-gradient obstruction above applies to arbitrary analytic local scalar amplitudes and excludes this match. Thus the exceptional mass ratio also fails. A two-step solution, if one exists, must satisfy $(Em)Og-(Om)Eg\ne0$ as a covector. This leaves an explicit nonzero cubic forcing term in the remaining case.
+
+## Reflection of two outer amplitude jets
+
+Suppose the outer masses coincide, and set $R_\pm(x)=b_\pm(x)/b_0(x)$ for $b=-B$. If $R_+(x)$ and $R_-(-x)$ agree through degree two, no two-step kernel matches the full light jets through order four. The common linear ratio term after reflection may be nonzero. This includes every inversion-even Wilson scalar. It also excludes every inversion-odd kinetic vector, even for an unrestricted Wilson scalar. The three-step construction above has both parities.
+
+Put $b_0(0)=1$ by a common scaling and use output coordinates with $dY_0=I$. Write $r=R_\pm(0)>0$. Only $r\ne1$ needs analysis because the three equal masses were excluded above. Let $O_s(x)=[Y_s(x)-Y_{-s}(-x)]/2$ be the odd Fourier part. Under fourth-order matching $Y_s=R_sY_0$ through degree four. Thus
+$$
+ O_+(x)=\tfrac12[R_+(x)+R_-(-x)]O_0(x)+O(|x|^5).
+$$
+The omitted product contains a ratio difference of order three and the even part of $Y_0$ of order two. For an inversion-even scalar the reflection hypothesis holds to all orders. For an inversion-odd kinetic vector $Y_0$ is odd and $Y_+(x)=-Y_-(-x)$. Matching then gives $(R_+(x)-R_-(-x))Y_0(x)=O(|x|^5)$, which forces the ratio difference to vanish through degree three since $dY_0=I$. This gives equal outer masses as well.
+
+Let $t=2\cos(2\pi/5)$, so $t^2+t=1$, and put $c_2=-(1+t)/2$. For each component $j$ of $O$ there are thirty sine coefficients: five single frequencies, five doubles, ten sums of distinct coordinates, and ten differences. The charges are respectively $1,2,2,0$. Form their degree-$d$ moments $U_d,C_d,S_d$ by summing each coefficient times $\ell(x)^d/d!$ with charge weights $(1,1,1)$, $(1,t/2,c_2)$ and $(0,1,t)$, in charge order $0,1,2$. Write $\sin(2\pi/5)h(x)$ for the common linear term of the reflected ratios. The five center zeros give two zero charged-sector sums. Through degree three the odd equations give
+$$
+ U_1=x_j,\quad C_1=rx_j,\quad -S_2=h x_j,
+ \quad rU_3-C_3\equiv0\pmod{x_j}.
+$$
+The necessary quartic residual $Q_j=S_4+hU_3$ also vanishes modulo $x_j$. The first four equations, including the two sums, comprise a square system of size thirty: after $x_5=-\sum_{i=1}^4x_i$, ten cubic monomials omit $x_j$. Only these ten rows involve $r$ in the coefficient matrix. At $r=1,c_2,2$ its ranks over $\mathbb Q(t)$ are respectively $24,26,30$ for $j=1,4$. The determinant, of degree at most ten, is therefore a nonzero constant times $(r-1)^6(r-c_2)^4$. In particular, for the positive $r\ne1$ in question each residual is determined and polynomial of degree at most two in $h$. [Exact rational block elimination](ch39-two-step-reflected-jets.py)
+
+Write $h(x)=\sum h_i x_i$, with coefficients defined up to a common additive constant. At $x=(2,1,-3,0,0)$ let $q(h)=Q_4(x)$. For any admissible $h$, permuting its five coefficients preserves admissibility by relabeling coordinates in the kernel, so $q$ vanishes on its whole orbit. The polynomial $(1-(12))(1-(34))q(h)$ is antisymmetric under both disjoint swaps and has degree at most two. It is therefore a constant times $(h_1-h_2)(h_3-h_4)$. Evaluation at $h=x_1+x_3$ gives the constant $(84+63t)/(5(r-1))$, which never vanishes. Relabeling shows that all such disjoint differences have zero product. Thus at least four of the five coefficients are equal: any unequal pair leaves a constant triple, and both endpoints cannot differ from that triple without producing disjoint unequal pairs. After permuting coordinates, $h=ax_1$.
+
+Put $K=49(1+2t)/125$. The first component at $(0,2,1,-3,0)$ and the fourth component at $(2,1,-3,0,0)$ now give
+$$
+ 0=K(r-1)-49a/25,\qquad
+ 0=K(r-1)+21a/25-\frac{56+42t}{5(r-1)}a^2 .
+$$
+To verify these identities and the disjoint-swap coefficient, the replay solves the system in the rational two-dimensional representation of $\mathbb Q(t)$ at $r=2,\ldots,13$. After multiplication by the determinant the identities have degree at most eleven in $r$ by Cramer's rule. The asserted denominators divide the determinant. The three values $a=-1,0,1$ determine each polynomial in $a$. The first identity fixes $a=(1+2t)(r-1)/5$. The second then has right side $-(42+14t)(r-1)/25\ne0$, proving the obstruction. Unrestricted scalar and kinetic fields can violate the reflected quadratic condition, in which case the discarded product can contribute at order four.
