@@ -10,13 +10,11 @@ from flint import acb, acb_mat, arb, arb_series, ctx
 shell = run_path(str(Path(__file__).with_name("ch39-three-ray-chiral-boundary.py")))
 
 
-def verify():
-    ctx.prec,ctx.cap = 192,3
+def configuration():
     geo,soft = shell["geo"],shell["soft"]
     edges,pole,orbit = geo["edges"],soft["pole"],soft["star"]["orbit"]
     degree = Counter(i for u,v,_,_ in edges for i in (u,v))
     alpha = soft["point"]["study"]["offset"]
-    eps = arb(23)/(25*2**20)
     assert alpha>arb(1)/4 and len(edges)==135 and max(degree.values())==18
     identity = acb_mat([[int(i==j) for j in range(19)] for i in range(19)])
     marked = acb_mat(19,19)
@@ -39,6 +37,17 @@ def verify():
     charges = {r:(3,3,6)+tuple(abs(q) for k in r for q in (1+k,1+k,4+k,2-k)) for r in types}
     pair_count = [2*mult[r]*mult[s] for r,s in pairs]
     assert sum(pair_count)==216
+    return identity,marked,pairs,charges,pair_count
+
+
+def verify():
+    ctx.prec,ctx.cap = 192,3
+    geo,soft = shell["geo"],shell["soft"]
+    edges,pole = geo["edges"],soft["pole"]
+    alpha = soft["point"]["study"]["offset"]
+    eps = arb(23)/(25*2**20)
+    identity,marked,pairs,charges,pair_count = configuration()
+    types = charges.keys()
     scale = arb(51).exp()
 
     def det(matrix):
