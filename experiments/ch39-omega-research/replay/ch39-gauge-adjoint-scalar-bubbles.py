@@ -44,10 +44,11 @@ def mean_log(squared_momentum, pair):
     return arb(m).log()-2+2*r*(1/r).atanh()
 
 
-def response(weights):
+def response(weights, spacing=1):
     total = arb(0)
     for pair, weight in weights.items():
-        kernel = 2*mean_log(2, pair)-mean_log(1, pair)-mean_log(3, pair)
+        kernel = (2*mean_log(2*spacing, pair)-mean_log(spacing, pair)
+                  - mean_log(3*spacing, pair))
         assert kernel > 0
         total += arb(int(weight.p))/int(weight.q)*kernel
     return total/(32*arb.pi()**2)
@@ -66,3 +67,7 @@ if __name__ == "__main__":
     print("Octet", octet, first.str(12))
     print("Triplet", triplet, second.str(12))
     print("Triplet/octet", (second/first).str(12))
+    octet_scale_ratio = response(triplet, 10)/response(octet, 10)
+    assert arb("8.08930") < octet_scale_ratio < arb("8.08934")
+    assert sum(triplet.values())/sum(octet.values()) == sp.Rational(76, 49)
+    print("Triplet/octet at octet squared-mass spacing", octet_scale_ratio.str(12))

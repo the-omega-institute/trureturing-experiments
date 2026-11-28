@@ -21,4 +21,12 @@ Write $u=x(1-x)$ and $d=xm+(1-x)n+2u$. Then
 $$
  R_H=\frac1{32\pi^2}\sum_{mn}W_{mn}\int_0^1-\log[1-(u/d)^2]\,dx .
 $$
-All contributing kernels are positive and finite, including the massless pair with kernel $\log(4/3)$. Direct integration and interval evaluation give $0.0076270<R_8<0.0076272$ and $0.1750204<R_3<0.1750207$. The full scalar ratio satisfies $22.94<R_3/R_8<22.96$ at these three momenta. The massive octet channel accounts for part of the shift from the Goldstone-only ratio 24. This is a finite Euclidean readout for the scalar part of the specified renormalizable model. Gauge and mixed diagrams and continuation to physical poles require further information. Additional higher-derivative operators can change the finite difference. [Exact vertices and interval evaluation](ch39-gauge-adjoint-scalar-bubbles.py)
+All contributing kernels are positive and finite, including the massless pair with kernel $\log(4/3)$. Direct integration and interval evaluation give $0.0076270<R_8<0.0076272$ and $0.1750204<R_3<0.1750207$. The full scalar ratio satisfies $22.94<R_3/R_8<22.96$ at these three momenta. At squared momenta $10q,20q,30q$, the same ratio lies between $8.08930$ and $8.08934$.
+
+For any three equally spaced positive Euclidean squared momenta $q(s-h),qs,q(s+h)$ with $s>h>0$, the kernel is
+$$
+ K_{mn}=\int_0^1-\log\left[1-\left(\frac{h}{s+m/(1-x)+n/x}\right)^2\right]dx.
+$$
+Every kernel is positive and increasing either mass strictly decreases it. The massless weights have ratio $192/8=24$. The ratio of mixed-channel weights is $16$, and $K_{0,40}<K_{0,10}$. The octet also has the positive $240K_{10,10}$ contribution. Hence the full scalar ratio is strictly between zero and 24 for every such triple. Set $h/s$ to any fixed value in $(0,1)$. The integrands are bounded by the massless constant $-\log[1-(h/s)^2]$. As $s$ tends to zero, the massive kernels vanish by dominated convergence and the ratio tends to 24. As $s$ tends to infinity, each kernel tends to the massless constant and the ratio tends to the ratio of total channel weights, $76/49$.
+
+This is a finite Euclidean readout for the scalar part of the specified renormalizable model. Gauge and mixed diagrams and continuation to physical poles require further information. Additional higher-derivative operators can change the finite difference. [Exact vertices and interval evaluation](ch39-gauge-adjoint-scalar-bubbles.py)
