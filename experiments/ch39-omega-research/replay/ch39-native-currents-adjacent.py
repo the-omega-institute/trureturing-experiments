@@ -9,9 +9,11 @@ source = ew["source"]
 three, graph = source["three"], source["graph"]
 
 
-def forward(numbers):
+def forward(numbers, profiles=None):
+    if profiles is None:
+        profiles = source["profiles"]
     heights, boundary, deficits, _, beta = three["three_height_weights"](graph, numbers)
-    weights = [(source["periods"](p), *ew["current_weights"](p)) for p in source["profiles"]]
+    weights = [(source["periods"](p), *ew["current_weights"](p)) for p in profiles]
     charges = sorted({q for rows in weights for row in rows for q, n in row.items() if n})
     result = [[[arb(0), arb(0)] for _ in range(3)] for _ in weights]
     for h, b, deficit in zip(heights, beta, deficits):
@@ -24,7 +26,7 @@ def forward(numbers):
                 gauge = sum(source["model"]["gauge"]["subtracted_kernel"](m, arb(1)) for m in masses)
                 for i, rows in enumerate(weights):
                     for j, value in enumerate((gravity, gauge/36, gauge/36)):
-                        result[i][j][kind] += b*rows[j].get(charge, 0)*value/len(source["profiles"][i])
+                        result[i][j][kind] += b*rows[j].get(charge, 0)*value/len(profiles[i])
     return result
 
 
