@@ -18,27 +18,15 @@ def readings(graph,weights,n):
     return 6*a+(3*b+c)/2,6*a+(b+3*c)/2
 
 
-def verify():
-    model = load("three-share-energy-interval")
-    domain = load("three-share-global-energy")
-    source = load("three-share-common-coupling")["source_coupling"]()
-    cmin,cmax = load("weak-high-window")["coupling_interval"]()
-    center = (cmin+cmax)/2
-    graph = load("three-ray-chiral-boundary")
-    weights = load("shell-weak-extra-states")["weights"]
-    ctx.prec = 320
-    base = readings(graph,weights,2345698)
-    forecasts = {}
-    for n in TARGETS:
-        u,v = readings(graph,weights,n)
-        forecasts[n] = (source*u/base[0],source*v/base[1],source,center)
+def classify(forecasts,model,domain):
     find = load("three-share-source-coupling-holdout")["roots_for_readout"]
     locate = load("three-share-forward-feasibility")["locate"]
-    context = load("two-share-global-forward")["context"](TARGETS,20)
+    context = load("two-share-global-forward")["context"](tuple(forecasts),20)
     baseline,increments,loss = context[-3:]
     assert (baseline+sum(increments[i] for i in model["LINES"]))/20+loss<1
-    physical = [[] for _ in range(4)]
-    selected = [[] for _ in range(4)]
+    first = next(iter(forecasts.values()))
+    physical = [[] for _ in first]
+    selected = [[] for _ in first]
     available = []
     low,high = arb(10)**13,arb(10)**17
     for n,refs in forecasts.items():
@@ -53,6 +41,24 @@ def verify():
         witness,_ = locate(point,model["EXCLUDED"],low,high)
         if witness is not None:
             available.append(n)
+    return physical,selected,available
+
+
+def verify():
+    model = load("three-share-energy-interval")
+    domain = load("three-share-global-energy")
+    source = load("three-share-common-coupling")["source_coupling"]()
+    cmin,cmax = load("weak-high-window")["coupling_interval"]()
+    center = (cmin+cmax)/2
+    graph = load("three-ray-chiral-boundary")
+    weights = load("shell-weak-extra-states")["weights"]
+    ctx.prec = 320
+    base = readings(graph,weights,2345698)
+    forecasts = {}
+    for n in TARGETS:
+        u,v = readings(graph,weights,n)
+        forecasts[n] = (source*u/base[0],source*v/base[1],source,center)
+    physical,selected,available = classify(forecasts,model,domain)
     controls = [2346310,2346312,2346314]
     assert physical==[[2346312],[2346312],controls,controls]
     assert selected==[[],[],[],controls] and available==[2346284,2346306,*controls]
