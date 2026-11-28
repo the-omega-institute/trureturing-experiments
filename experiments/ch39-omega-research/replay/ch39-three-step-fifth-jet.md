@@ -336,3 +336,23 @@ $$
 If $Q_0\ne0$, averaging the outer equations forces $(m_++m_-)/2=(1-\phi)/(2(1+\phi))<0$. If $Q_0=0$ the sine term forces $P_0=0$, and the masses would all equal one. These contradictions exclude rank 263 throughout the positive unequal-mass domain.
 
 The matrix has polynomial entries in the masses and gradients. At $(m_+,m_-)=(2,3),(2,2),(1,2),(2,1)$ with $a_+=(1,2,3,4)$ and $a_-=(3,4,1,2)$ its rank is 263 at both primes 101 and 181. Each sample gives a nonzero characteristic-zero minor on its own stratum. The remaining locus of rank at most 262 is therefore a proper algebraic subset in each case. Whether any such point has a real physical fourth-order lift remains open. [Cubic coefficient matrices and minors](ch39-two-step-central-jets.py)
+
+## Projective directions of the relative Wilson gradients
+
+For a nonempty Zariski-open set of normalized mass pairs $(m_+,m_-)$ on each of the four unequal-mass strata, physical fourth-order candidates occupy a set of codimension at least three in the projective space $\mathbb P^7$ of relative-gradient directions. All magnitudes along an excluded direction are ruled out. The open subsets include $(2,3),(2,2),(1,2),(2,1)$, respectively. Here the five center zeros, including the two heavy zeros, are imposed.
+
+Consider the difference of two cubic solutions with the same unit velocity and the same coefficient of $x_2^2$ in the first component of $Z_{0,2}$. The two complex solutions $Z^+,Z^-$ above span the prescribed slope and this coefficient: their quadratic difference is $P(x_i^2)_i$ modulo multiples of $x$, and its first component has a nonzero $x_2^2$ coefficient after $x_5=-\sum_{i\le4}x_i$. The difference has zero slope and zero value at each light and vanishes at the heavy centers. Let $M$ be the 300-row cubic matrix above with gradients set to zero and the slope column removed. Append the eight heavy center-zero rows and the row setting the selected quadratic coefficient to zero. The resulting $309\times264$ matrix is independent of the gradient direction. Its column rank is 264 at all four displayed mass pairs at primes 101 and 181.
+
+For nonzero gradients the only additional term in this homogeneous difference system is the cubic vector $(i a_s Z_{0,2})_{s=\pm}$. The radial part $x\ell(x)$ of $Z_{0,2}$ can be absorbed into the relative scalar quadratics $H_s$, since $a_s(x)x\ell(x)$ is radial. Choose these four radial coordinates to cancel the monomials $x_1x_k$ in the first component. Its $x_2^2$ coefficient vanishes by the normalization just imposed. Thus 35 free vector-quadratic coordinates remain. Treating them as independent variables gives 35 new columns $N(a)$, linear in the eight entries of $a=(a_+,a_-)$. If $[M,N(a)]$ has full column rank 299, the 35 free variables and the kinetic difference vanish. All cubic solutions with five center zeros are then combinations of $Z^+,Z^-$; the quartic contradiction of the preceding section applies. This rank test is homogeneous in $a$, so it excludes the entire nonzero ray and permits arbitrary higher scalar jets.
+
+On each mass chart with a nonzero 264-row minor, quotient the 309 equations by the column space of $M$. The problem reduces to full column rank of a $45\times35$ matrix of linear forms in $a$. In the four independent residual coordinates for each of $a_+$ and $a_-$, restrict it to the projective plane spanned by the following three rows,
+$$
+ \begin{pmatrix}
+ 1&-4&-3&-1&-2&-4&0&0\\
+ 4&0&2&2&1&-2&-3&1\\
+ 0&1&-4&-4&2&-4&0&-1
+ \end{pmatrix}.
+$$
+Multiply the 45 polynomial rows by all 28 degree-six monomials in the three plane parameters. Their coefficients form a square matrix on the $35\cdot36=1260$ vector monomials of degree seven. Its rank is 1260 at the two primes for all four mass pairs. The modular left annihilator of $M$ lifts on a chart where its pivot minor is nonzero, by solving that same minor over the cyclotomic field. Hence these full-rank certificates apply in characteristic zero. They persist on a nonempty Zariski-open mass set on every stated stratum. [Projective coefficient replay](ch39-two-step-central-jets.py)
+
+For any nonzero point in the plane some degree-seven monomial is nonzero. Surjectivity of the coefficient matrix puts that monomial times each of the 35 coordinate vectors in the polynomial row span, so evaluation gives rank 35 everywhere on the complex projective plane. The closed rank-deficient set in $\mathbb P^7$ is disjoint from this plane, hence has dimension at most four by the projective dimension theorem. The zero-gradient case was excluded above. No assertion about all positive mass profiles follows from these four nonzero minors; actual quartic lifts in the remaining directions are open.
