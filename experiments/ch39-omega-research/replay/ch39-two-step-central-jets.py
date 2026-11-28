@@ -296,6 +296,31 @@ def quartic_slice_test(matrix, quartics, axes, prime):
     assert nmod_mat(np.vstack(defects).tolist(), prime).rank() == dimension
 
 
+def consistency_coefficients(prime, defects, transfers, degree):
+    axes = range(len(transfers))
+    height = defects[0,].shape[0]
+    terms = list(combinations_with_replacement(axes, degree))
+    indices = {alpha: j for j, alpha in enumerate(terms)}
+    row_count = height*sum(len(list(combinations_with_replacement(axes, j))) for j in range(degree))
+    matrix = np.zeros((row_count, 35*len(terms)), dtype=np.int64)
+    start = 0
+    for d in range(1, degree+1):
+        for beta in combinations_with_replacement(axes, degree-d):
+            for alpha, block in defects.items():
+                j = indices[tuple(sorted((*alpha, *beta)))]
+                matrix[start:start+height, 35*j:35*(j+1)] = block
+            start += height
+        if d < degree:
+            higher = {}
+            for alpha, block in defects.items():
+                for i, transfer in enumerate(transfers):
+                    key = tuple(sorted((*alpha, i)))
+                    higher[key] = (higher.get(key, 0) + block @ transfer) % prime
+            defects = higher
+    assert start == row_count
+    return matrix, terms, axes
+
+
 def verify_observable_slice(prime, masses, left, solve, extract, gradient_columns, coords):
     # Rows of P K^j for j=0,...,3, multiplied to common degree four.
     if masses == (2, 2):
@@ -320,31 +345,54 @@ def verify_observable_slice(prime, masses, left, solve, extract, gradient_column
                 products[row, col] = direction[k]
         defects[i,] = left @ products % prime
         transfers.append(extract @ solve(products) % prime)
-    axes = range(len(directions))
-    quartics = list(combinations_with_replacement(axes, 4))
-    indices = {alpha: j for j, alpha in enumerate(quartics)}
-    row_count = 45*sum(len(list(combinations_with_replacement(axes, j))) for j in range(4))
-    matrix = np.zeros((row_count, 35*len(quartics)), dtype=np.int64)
-    start = 0
-    for d in range(1, 5):
-        for beta in combinations_with_replacement(axes, 4-d):
-            for alpha, block in defects.items():
-                j = indices[tuple(sorted((*alpha, *beta)))]
-                matrix[start:start+45, 35*j:35*(j+1)] = block
-            start += 45
-        if d < 4:
-            higher = {}
-            for alpha, block in defects.items():
-                for i, transfer in enumerate(transfers):
-                    key = tuple(sorted((*alpha, i)))
-                    higher[key] = (higher.get(key, 0) + block @ transfer) % prime
-            defects = higher
-    assert start == row_count
+    matrix, quartics, axes = consistency_coefficients(prime, defects, transfers, 4)
     if len(directions) == 4:
         assert modular_rank(matrix, prime) == 1225
     else:
         quartic_slice_test(matrix, quartics, axes, prime)
     print(f"Prime {prime}, masses {masses}: the {len(directions)}-coordinate slice is excluded.")
+
+
+def verify_equal_mass_differences(prime, fixed, extract, gradient_columns, coords):
+    from flint import nmod_mat
+
+    # Fourier inversion reverses the lexicographic mode order. The even
+    # kinetic coefficients come in pairs and the zero mode stands alone.
+    even = np.zeros((264, 134), dtype=np.int64)
+    for j in range(4):
+        for k in range(31):
+            even[61*j+k, 31*j+k] = 1
+            even[61*j+60-k, 31*j+k] = 1
+    # Cubic residuals use H_s x, so even parity exchanges H_+ with -H_-.
+    even[244:254, 124:] = np.eye(10, dtype=np.int64)
+    even[254:, 124:] = -np.eye(10, dtype=np.int64)
+    system = fixed @ even % prime
+    rows = echelon(system.T, prime)[1]
+    assert len(rows) == 134
+    inverse = np.array(nmod_mat(system[rows].tolist(), prime).inv().tolist(), dtype=np.int64)
+    left = modular_kernel(system.T, prime).T
+    difference = np.zeros((4, 309, 35), dtype=np.int64)
+    for row, component, beta, k in gradient_columns:
+        col = coords.get((component, beta))
+        if col is not None:
+            difference[k % 4, row, col] = 1 if k < 4 else -1
+    quotient = left @ difference % prime
+    # Use the same 15 independent rows of the quotient for all four variables.
+    independent = echelon(quotient.transpose(1, 0, 2).reshape(left.shape[0], -1).T, prime)[1]
+    assert len(independent) == 15
+    quotient = quotient[:, independent]
+    reduced = (extract @ even % prime) @ (inverse @ difference[:, rows] % prime) % prime
+    if prime == 101:
+        directions = [(1, 2, 3, 4), (2, -3, 2, 1), (-2, 4, 1, -3)]
+    else:
+        directions = [(-5, -6, 4, 0), (1, 2, 3, -7), (0, -5, -1, 6)]
+    assert modular_rank(directions, prime) == 3
+    defects = {(i,): np.einsum('j,jkl->kl', v, quotient) % prime for i, v in enumerate(directions)}
+    transfers = np.einsum('ij,jkl->ikl', directions, reduced) % prime
+    coefficients, _, _ = consistency_coefficients(prime, defects, transfers, 11)
+    assert coefficients.shape == (4290, 2730)
+    assert nmod_mat(coefficients.tolist(), prime).rank() == 2730
+    print(f"Prime {prime}: equal-outer-mass difference plane rank 2730.")
 
 
 def verify_gradient_magnitudes(prime, masses, fixed, jets, index, free, gradient_columns):
@@ -365,6 +413,8 @@ def verify_gradient_magnitudes(prime, masses, fixed, jets, index, free, gradient
             radial[j] -= 1
             radial[0] += 1
             extract[row, :61] -= jets[0][index[tuple(radial)]]
+    if masses == (2, 2):
+        verify_equal_mass_differences(prime, fixed, extract, gradient_columns, coords)
     pivot_rows = echelon(fixed.T, prime)[1]
     square = fixed[pivot_rows]
     inverse = -modular_kernel(np.hstack((square, np.eye(264, dtype=np.int64))), prime)[:264]
