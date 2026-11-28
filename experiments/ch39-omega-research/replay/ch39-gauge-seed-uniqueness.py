@@ -10,7 +10,7 @@ ladder = run_path(str(ROOT / "ch39-portal-residual-resolution-ladder.py"))
 two, sm = fixed["two"], fixed["sm"]
 
 
-def bound(model, initial, read, index, *, wide):
+def bound(model, initial, read, index, *, wide, observe_terminal=None):
     ctx.prec = 192
     levels = ladder["levels_of"](model, read, index)
     start = (arb("2.435e18")/724**2/model["mz"]).log()
@@ -57,6 +57,9 @@ def bound(model, initial, read, index, *, wide):
             flow = [-(sum(B[i][j]*gauge[j] for j in range(3)))/(8*pi**2)
                     + sum(sm["D"][i][j]*y[j] for j in range(3))/(32*pi**3)
                     for i in range(3)]
+            if observe_terminal is not None:
+                velocity = [f - coefficient/(2*pi) for f, coefficient in zip(flow, b)]
+                observe_terminal(t, step, gauge, velocity, enclosure)
             # At a threshold use both adjacent smooth pieces. The one-loop
             # slope above the baseline is exactly the derivative of the ramps.
             slopes = arb_mat([[2*pi*flow[i]-(b[i]-baseline[i]),
