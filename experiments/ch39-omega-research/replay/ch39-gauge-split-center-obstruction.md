@@ -1,0 +1,16 @@
+# Independent vector and fermion multipliers at the native mass unit
+
+Use the fourteen cut-9 spectra, the native unit $\kappa=\bar M_P/724^2$ and the one-loop finite-momentum inverse couplings $A_i$ subtracted at $M_Z$. Keep the odd tower masses, the sixteen heavy scalar levels and the low-energy box $127.90\le e\le127.96$, $0.23125\le s\le0.23133$, $0.117\le\alpha_s(M_Z)\le0.119$. Give the center-even vectors and Dirac fermions independent positive mass multipliers. For every $Q\ge M_Z$ the three-line spread exceeds $0.24$. More generally this holds for arbitrary positive vector and charge-four multipliers whenever the charge-six and charge-two multipliers satisfy $M_6/M_2\le1.0115$.
+
+Put $L=\log(Q/M_Z)$, $F=A_1-A_2$, $G=A_3-A_2$, $H=G+F/2$ and $K=G-3F/4$. Use a subscript $\infty$ for complete decoupling of the even fields. The sign bounds $H\le H_\infty$ and $F\le F_\infty$ hold term by term for every choice of positive even masses. The endpoint and convexity bounds therefore still give $H<-0.36$ for $0\le L\le28.940$ and $F<-0.24$ for $28.940\le L\le29.900$. [Endpoint proof](ch39-gauge-finite-global-obstruction.md)
+
+For the high-scale range, write each threshold correction to $K$ as $-b_K\Phi/(2\pi)$ with the nonnegative, reference-subtracted angular integral $\Phi$. The neutral vector has $b_K=-35/4$. The even Dirac coefficients at $q=2,4,6$ are respectively $7/15,-2/15,-3/5$. At each of the sixteen heavy ranks on each spectrum the heights obey $h_{6j}/h_{2j}<1.121$. Put $r=1.121\cdot1.0115$. Then the physical masses obey $m_{6j}\le r m_{2j}$. For $r\ge1$ the identity
+$$
+ \log\frac{m^2+t_Q}{m^2+t_Z}=\int_{t_Z}^{t_Q}\frac{dt}{m^2+t},
+ \qquad 0\le t_Z\le t_Q
+$$
+gives $\Phi_F(m_{6j})\ge r^{-2}\Phi_F(m_{2j})$ by integrating the same angular weight at both masses. Since $(3/5)r^{-2}>7/15$, each pair contributes nonnegatively to $K-K_\infty$. The charge-four and vector terms do so separately at all positive masses. Thus $K\ge K_\infty$.
+
+The low-energy term of $K_\infty$ is $1/\alpha_s-e(9/20-s/5)$, minimized at $(127.96,0.23125,0.119)$. There $K_\infty(29.900)>0.4775$ on every spectrum. Its derivative exceeds $0.5985$ throughout $L\ge29.900$. To enclose the derivative, keep the Standard Model slope exactly. Each surviving fermion or scalar kernel has derivative $\int_0^1 w(u)\,2z/(1+z)\,du$ with $z=(M_Z e^L)^2(1-u^2)/(4m^2)$. The weights $3(1-u^2)/4$ and $3u^2/2$ both integrate to $1/2$, giving the upper bound $1$. For a lower bound take $L=29.900$, divide the angular interval into twelve equal cells, and multiply the exact integral of the weight on each cell by the value of $2z/(1+z)$ at its right endpoint and largest enclosed mass. For each coefficient use the bound of the sign that lowers $K_\infty'$. The endpoint evaluation uses the closed angular kernels. [Height ratios, endpoint and derivative enclosures](ch39-gauge-split-center-obstruction.py)
+
+The spread bounds $2|H|/3$, $|F|$ and $|K|$ since $K=A_3-(3A_1+A_2)/4$. Together the three scale ranges prove the strict bound. A crossing obtained by tuning these even-charge multipliers would require $M_6/M_2>1.0115$. Sufficiency of this charge-dependent splitting remains open under these data.
