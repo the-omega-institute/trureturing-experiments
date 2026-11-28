@@ -8,7 +8,7 @@ For the fourteen fixed spectra, let $(L_n,a_n)$ denote the log scale and fitted 
 | Log scale | 85 | 6 |
 | Both at the same crossing | 85 | 6 |
 
-The remaining pairs with overlapping joint enclosures are $(11661,28325)$, $(11934,12610)$, $(12207,12336)$, $(12207,13699)$, $(12336,13699)$ and $(48067,95478)$. Attainment of a shared prediction in those overlaps remains open.
+The remaining pairs with overlapping joint enclosures are $(11661,28325)$, $(11934,12610)$, $(12207,12336)$, $(12207,13699)$, $(12336,13699)$ and $(48067,95478)$. A [synchronized difference flow](ch39-gauge-difference-flow.md) separates each of those six pairs at common inputs.
 
 The [strong-coupling drift certificate](ch39-gauge-spectrum-multiplicity.md) removes the same electroweak dependence from every $a_n$. To compare the scales as well, subtract $q(e,s)=48.33(s-0.23129)-0.05375(e-127.930)$ from every $L_n$. The scale row of the same implicit two-equation solve gives $|\partial_s(L_n-q)|<0.14$ and $|\partial_e(L_n-q)|<0.00065$ across the box. The 80 accepted spectrum/cell combinations avoid all terminal sharp thresholds. The scale offset from its central interval is therefore bounded by $0.14(0.00004)+0.00065(0.03)=0.0000251$.
 
