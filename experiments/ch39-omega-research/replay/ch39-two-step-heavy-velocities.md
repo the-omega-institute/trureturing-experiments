@@ -33,3 +33,26 @@ $$
 They depend only on the two mass ratios and the two directional relative first derivatives. On the exceptional mass plane the line-preservation bounds still apply.
 
 At fixed masses and gradients these twenty directional curvatures are independent coordinates for the pair of relative Hessians. The ten by ten matrix evaluating quadratic monomials on the ten $w$ has absolute determinant $91\,552\,734\,375$. The Hessians can also vary independently among real range-two scalar symbols. Write $Pz=z-\operatorname{mean}(z)\mathbf1$. Adding $\operatorname{Re}H(Pz)$ for any complex quadratic form $H$ changes neither center values nor first derivatives. At physical center $s$, its quadratic term is $-\operatorname{Re}(e^{4\pi is/5}H(k))$. The real and imaginary parts of $H$ vary the two relative Hessians by a two-by-two map with determinant proportional to $\sin(4\pi/5)(2\cos(4\pi/5)-\lambda_+-\lambda_-)\ne0$. Thus on the stated mass domain a nonscalar heavy velocity forces the possible relative Hessians at fixed masses and gradients into a finite union of affine subspaces of codimension at least ten. Independence of the two heavy velocities modulo scalars raises this bound to twelve. The existence of a gapped full-torus solution, including the case of scalar heavy velocities, remains open.
+
+## The exceptional mass plane selects the first derivatives
+
+Suppose $\lambda_++\lambda_-=\sqrt5-2$ and define $c=\cos(h/2)$, $s=\sin(h/2)$, $D=\lambda_+-\lambda_-$ and
+$$
+ C=\frac{D(4c^2-1)}{4sc}.
+$$
+Write $L$ for the sum of the two relative scalar gradients at the origin, so $L(w)=R_+'(0)+R_-'(0)$ for each of the ten directions. At each circle of rank at most six one has $L(w)\in\{2C,3C\}$.
+
+To see why two values occur, choose a nonzero kernel function $q$ vanishing at zero. Let $g$ be the three-sine product above. First suppose $q'(0)\ne0$ and normalize it to one. A particular function with the required values and slopes at the three lights is
+$$
+ q_p(t)=\frac{g(t)}{g'(0)}\{1+u(\cos t-1)+v\sin t\},\qquad
+ u=\frac{1+2c^2}{2s^2},\qquad v=-\frac{D}{8sc^2}.
+$$
+Every other such function differs by $g^2(a\cos(t/2)+d\sin(t/2))$. For any difference the sum of its two second-derivative residuals at $\pm h$ vanishes, because it is proportional to $(8c^3-\lambda_+-\lambda_-)a$. For $q_p$, dividing the sum of these residuals by $2q_p'(0)$ gives $3C$. The second-derivative matching equations therefore require $L(w)=3C$.
+
+If $q'(0)=0$, the second-derivative matching equations reduce $q$ to a nonzero multiple of
+$$
+ q_*(t)=g(t)^2\left(\cos(t/2)+\frac{D}{8c^2s}\sin(t/2)\right).
+$$
+In particular $q_*''(0)\ne0$. The sum of the third-derivative residuals at $\pm h$, divided by $3q_*''(0)$, gives $2C$. Here each residual of order $k$ means $q^{(k)}(\pm h)-\lambda_\pm q^{(k)}(0)$. Both derivatives can be checked by $g'(0)=-s^2/2$, $g'(h)/g'(0)=-2c$ and $g''(h)/g'(0)=-(4c^2-1)/s$. [Symbolic derivative and finite enumeration](ch39-two-step-singular-mass.py)
+
+A nonscalar heavy map forces at least five rank drops. Every five of the ten $w$ span the four-dimensional tangent space. If the outer masses agree, $C=0$ and those five equations force $L=0$. If the outer masses differ, $L/C$ must take values 2 or 3 on at least five directions. To enumerate it, choose four independent rows from the ten directions and assign either value to each row. Recover the unique covector by solving the four linear equations and evaluate it on all ten rows. Deduplication gives 180 covectors attaining a value in $\{2,3\}$ on exactly five directions, and 150 attaining one on exactly six. Thus there are only 330 candidates, at most six circles can have rank at most six, and independent heavy maps modulo scalars restrict $L/C$ to the latter 150. These counts describe possible first-derivative readings under a necessary test. Realizability also requires the other scalar readings, the kinetic equations and the full-torus conditions.
