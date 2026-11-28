@@ -32,6 +32,9 @@ def verify():
     edges = {(i,j):(d,u) for i,j,d,u in geo["edges"]}
     triangles = []
     fixed = Counter()
+    conditional = Counter()
+    dominant = ((0,0,0),(-3,-1,4),(-1,0,1),(-1,-1,2))
+    error = arb(2)*165/786419
     for i,j,k in combinations(range(19),3):
         pairs = ((i,j),(j,k),(i,k))
         if any(p not in edges for p in pairs):
@@ -42,7 +45,12 @@ def verify():
         triangles.append((z,winding))
         if winding == (0,0):
             fixed[signs(z)] += 1
+            light = [sum((z**abs(k)).real for k in r)/3 for r in dominant]
+            assert all(abs(x)>error for x in light)
+            conditional[tuple(1 if x>0 else -1 for x in light)] += 1
     assert len(triangles) == 529 and fixed == {(-1,1):70,(1,1):363}
+    assert conditional == {(1,-1,-1,-1):70,(1,1,1,1):363}
+    print("联合最优制备在四组实际高度的零绕数面符号", sorted(conditional.items()))
     print("原壳三角总数、两钟净绕数为零时 (新,旧) 的符号计数",len(triangles),sorted(fixed.items()))
     reference = {1:(82,9),14:(118,0),2346292:(73,57)}
     for n,(negative,positive) in reference.items():
