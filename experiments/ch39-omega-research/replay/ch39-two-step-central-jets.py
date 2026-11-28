@@ -1,6 +1,6 @@
 """Modular minors for the five-center, two-step Fourier jet constraints."""
 
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import factorial, prod
 
 import numpy as np
@@ -93,6 +93,53 @@ def verify_paired_first_jet(prime):
     assert modular_rank(powers, prime) == 14
     assert modular_rank(np.column_stack((blocks, products)), prime) == 65
     print(f"Prime {prime}: paired cubic span 14, augmented vector rank 65.")
+
+
+def verify_log_gradient_projections(prime):
+    # Evaluate each projected x_j Q on an integer grid. Lower rank bounds
+    # on these evaluations also hold for the polynomial coefficient maps.
+    points = np.array([x for x in product(range(4), repeat=4) if sum(x) == 3])
+    points = np.column_stack((points, -points.sum(axis=1)))
+    quadratics = list(combinations_with_replacement(range(4), 2))
+    quadratic_i, quadratic_j = np.transpose(quadratics)
+
+    def values(perm):
+        y = points[:, perm]
+        square = y[:, quadratic_i] * y[:, quadratic_j]
+        return (y[:, :4, None] * square[:, None, :]).reshape(-1, 10)
+
+    alternators = []
+    for triple in combinations(range(5), 3):
+        projection = 0
+        for image in permutations(triple):
+            perm = list(range(5))
+            for old, new in zip(triple, image):
+                perm[old] = new
+            inversions = sum(a > b for a, b in combinations(image, 2))
+            projection = projection + (-1)**inversions * values(perm)
+        alternators.append(projection)
+
+    pair_operators = []
+    for four in combinations(range(5), 4):
+        i = four[0]
+        for j in four[1:]:
+            k, l = [t for t in four if t not in (i, j)]
+            projection = 0
+            for first, second, exchange in product(range(2), repeat=3):
+                perm = list(range(5))
+                if first:
+                    perm[i], perm[j] = perm[j], perm[i]
+                if second:
+                    perm[k], perm[l] = perm[l], perm[k]
+                if exchange:
+                    perm[i], perm[k] = perm[k], perm[i]
+                    perm[j], perm[l] = perm[l], perm[j]
+                projection = projection + (-1)**(first + second) * values(perm)
+            pair_operators.append(projection)
+
+    assert modular_rank(np.vstack(alternators), prime) == 9
+    assert modular_rank(np.vstack(pair_operators), prime) == 9
+    print(f"Prime {prime}: triple and paired projections have ranks 9 and 9.")
 
 
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
@@ -248,3 +295,4 @@ if __name__ == "__main__":
         verify(p, zeta)
         verify_quadratic_projection(p)
         verify_paired_first_jet(p)
+        verify_log_gradient_projections(p)
