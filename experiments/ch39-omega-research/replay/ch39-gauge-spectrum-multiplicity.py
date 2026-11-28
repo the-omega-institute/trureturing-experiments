@@ -10,7 +10,7 @@ seed, fixed, ladder = (joint[k] for k in ("seed", "fixed", "ladder"))
 sm, two = fixed["sm"], fixed["two"]
 
 
-def derivatives_fit(model, table, segments, e, s, depth):
+def derivatives_fit(model, table, segments, e, s, depth, include_scale=False):
     """Enclose d(alpha_s)/ds and d(alpha_s)/de on every possible root step."""
     initial = joint["inverse_inputs"](e, s)
     strong = (1/arb(".11804")).union(1/arb(".11876"))
@@ -57,12 +57,16 @@ def derivatives_fit(model, table, segments, e, s, depth):
         de = -answer[1, 1]/strong**2
         fits = abs(ds-arb("1.05")) < arb(".02") and abs(de+arb(".00661")) < arb(".00011")
 
+        if include_scale:
+            fits = (fits and abs(e*answer[0, 0]-arb("48.33")) < arb(".14")
+                    and abs(answer[0, 1]+arb(".05375")) < arb(".00065"))
+
     two["flow"]([*initial, strong], segments, sm["D"], sm["C"], record=observe)
     assert candidates and next(schedule, None) is None
     return fits
 
 
-def certify(index):
+def certify(index, *, include_scale=False):
     ctx.prec = 192
     source = fixed["chiral"]["source"]
     model, _, _, _, _ = source["mean"]["inputs"]()
@@ -78,7 +82,7 @@ def certify(index):
     accepted = 0
     while todo:
         el, eh, sl, sh, depth = todo.pop()
-        if derivatives_fit(model, table, segments, el.union(eh), sl.union(sh), depth):
+        if derivatives_fit(model, table, segments, el.union(eh), sl.union(sh), depth, include_scale):
             accepted += 1
         else:
             assert depth < 5, (index, el, eh, sl, sh)
@@ -86,11 +90,15 @@ def certify(index):
             todo.extend((a, b, c, d, depth+1) for a, b in [(el, ec), (ec, eh)]
                         for c, d in [(sl, sc), (sc, sh)])
     initial = joint["inverse_inputs"](arb("127.930"), arb(".23129"))
-    center_bounds = joint["crossing_enclosures"](model, table, initial, steps=65536, iterations=8)
-    center = list(center_bounds)[-1]
+    center_bounds = joint["crossing_boxes"](model, table, initial, steps=65536, iterations=8)
+    scale, center = list(center_bounds)[-1]
     radius = arb(".03")*arb(".00011") + arb(".00004")*arb(".02")
     print(index, "gradient cells", accepted, flush=True)
-    return ladder["enc"](center+arb(0, radius.upper()))
+    coupling = ladder["enc"](center+arb(0, radius.upper()))
+    if include_scale:
+        scale_radius = arb(".03")*arb(".00065") + arb(".00004")*arb(".14")
+        return coupling, ladder["enc"](scale+arb(0, scale_radius.upper()))
+    return coupling
 
 
 def verify():
