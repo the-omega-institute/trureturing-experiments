@@ -9,7 +9,7 @@ edges, raw, core = pole["EDGES"], pole["RAW"], pole["core"]
 adjoint, identity = core["adjoint"], core["identity"]
 
 
-def character_data():
+def character_data(charge=1):
     rotation = core["base"]["rotation"]()
     omega = acb(-1, arb(3).sqrt()) / 2
     for k in range(3):
@@ -28,7 +28,7 @@ def character_data():
             for j, ((i, h), d) in enumerate(edges):
                 if h == 6 and d == length:
                     for column in range(2):
-                        row[0, column] += raw[i, h].conjugate() * basis[j, column]
+                        row[0, column] += raw[i, h].conjugate()**charge * basis[j, column]
             rows.append(acb_mat([[-row[0, 1]], [row[0, 0]]]))
         v, w = rows
         norm = (adjoint(v) * v)[0, 0]
@@ -37,16 +37,16 @@ def character_data():
         yield basis, v, w, (adjoint(v) * w)[0, 0] / norm
 
 
-def incidence_at(z):
+def incidence_at(z, charge=1):
     incidence = acb_mat(12, 9)
     for j, ((i, h), length) in enumerate(edges):
         incidence[j, i] = -1
-        incidence[j, h] = raw[i, h] * (z if length == 724 else 1)
+        incidence[j, h] = raw[i, h]**charge * (z if length == 724 else 1)
     return incidence
 
 
-def edge_kernel(z):
-    incidence = incidence_at(z)
+def edge_kernel(z, charge=1):
+    incidence = incidence_at(z, charge)
     return identity(12) - incidence * (adjoint(incidence) * incidence).inv() * adjoint(incidence)
 
 
