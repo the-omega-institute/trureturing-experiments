@@ -1,6 +1,7 @@
 """固定色平方迹后最小化四阶迹，并用两个共轭方向检验九个零点。"""
 from fractions import Fraction
 from itertools import product
+from math import isqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -45,10 +46,46 @@ def bounded_action():
     assert all((d-26)*(d-32)//2 >= 8 for d in (0, 2, 6, 8, 14, 18, 24, 38))
 
 
+def finite_angle_threshold():
+    real, imag = group["shell"]["path_phase"]((14, 0, 7, 5, 14))
+    norm = isqrt(real*real+3*imag*imag)
+    assert norm*norm == real*real+3*imag*imag
+    c = Fraction(real, norm)
+    cosine = [Fraction(1), c]
+    for _ in range(2, 39):
+        cosine.append(2*c*cosine[-1]-cosine[-2])
+    penalties = [(2-2*t)**2 for t in cosine]
+    def cost(row):
+        return sum(penalties[abs(k)] for k in row)
+
+    low, high, _ = group["COLOR4"]
+    slope = (cost(high)-cost(low))/6
+    intercept = cost(low)-26*slope
+    equality = set()
+    # 任意无迹三元组经置换及整体取负可唯一写成 (b,-j,j-b)，0<=j<=b/2。
+    for b in range(38):
+        for j in range(b//2+1):
+            row = (b, -j, j-b)
+            gap = cost(row)-slope*group["norm"](row)-intercept
+            assert gap >= 0
+            if gap == 0:
+                equality.add(row)
+    assert equality == {(4, -1, -3), (4, 0, -4)}
+    competitor = (38, 0, -38)
+    probability = Fraction(4, group["norm"](competitor)-26)
+    assert probability == Fraction(2, 1431)
+    best = intercept+30*slope
+    alternative = (1-probability)*cost(low)+probability*cost(competitor)
+    assert alternative < best
+    print("频率上限37时的最优面项，放开到38时反例减少的量",
+          float(best), float(best-alternative))
+
+
 def verify():
     ctx.prec = 320
     quartic_minimum()
     bounded_action()
+    finite_angle_threshold()
     positive = group["COLOR4"]
     conjugate = tuple(tuple(-k for k in row) for row in positive)
     for shift in (-1, 0, 1):
