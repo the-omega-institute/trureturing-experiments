@@ -11,9 +11,8 @@ mixed = run_path(str(root/"ch39-mixed-color-windings.py"))
 shell = run_path(str(root/"ch39-shell-shortest-flux.py"))
 
 
-def static_harmonics(length):
+def cycle_products(length):
     # 限简单环。最小编号作起点，两个方向只记编号次序较小者。
-    phases = Counter()
     for start, *rest in combinations(range(19), length):
         for order in permutations(rest):
             if order[0] > order[-1]:
@@ -21,9 +20,12 @@ def static_harmonics(length):
             cycle = (start, *order, start)
             if any(tuple(sorted(edge)) not in shell["edges"] for edge in pairwise(cycle)):
                 continue
-            u, v, clock = shell["walk_product"](cycle)
-            if not any(clock.values()):
-                phases[u, abs(v)] += 1
+            yield shell["walk_product"](cycle)
+
+
+def static_harmonics(length):
+    phases = Counter((u, abs(v)) for u, v, clock in cycle_products(length)
+                     if not any(clock.values()))
     assert phases.total() == {3: 433, 4: 3780}[length]
     means = [arb(0)]*12
     for (u, v), count in phases.items():
