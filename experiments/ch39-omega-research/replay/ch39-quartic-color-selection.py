@@ -52,7 +52,7 @@ def finite_angle_threshold():
     assert norm*norm == real*real+3*imag*imag
     c = Fraction(real, norm)
     cosine = [Fraction(1), c]
-    for _ in range(2, 39):
+    for _ in range(2, 58):
         cosine.append(2*c*cosine[-1]-cosine[-2])
     penalties = [(2-2*t)**2 for t in cosine]
     def cost(row):
@@ -77,6 +77,28 @@ def finite_angle_threshold():
     best = intercept+30*slope
     alternative = (1-probability)*cost(low)+probability*cost(competitor)
     assert alternative < best
+    # 在线性支撑加上四阶迹的支撑直线 (58d-832)/2 后求精确最小系数。
+    critical_row = (46, 0, -46)
+    d = group["norm"](critical_row)
+    critical = (slope*d+intercept-cost(critical_row))/Fraction((d-26)*(d-32), 2)
+    assert Fraction(217165394, 10**14) < critical < Fraction(217165396, 10**14)
+    ties = set()
+    for b in range(58):
+        for j in range(b//2+1):
+            row = (b, -j, j-b)
+            d = group["norm"](row)
+            gap = cost(row)-slope*d-intercept+critical*Fraction((d-26)*(d-32), 2)
+            assert gap >= 0
+            if gap == 0:
+                ties.add(row)
+    assert ties == {(4, -1, -3), (4, 0, -4), (46, 0, -46)}
+    # b>=58 时 d>=3b²/2；W>=0 和截距为负给出严格解析尾界。
+    assert slope > 0 > intercept
+    assert 2*slope < critical*(3*58**2//2-58)
+    unit_cost = penalties[1]
+    assert critical < unit_cost
+    print("无频率上限的精确临界四阶系数，及它与单位频率面项之比",
+          float(critical), float(critical/unit_cost))
     print("频率上限37时的最优面项，放开到38时反例减少的量",
           float(best), float(best-alternative))
 
