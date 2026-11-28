@@ -66,6 +66,11 @@ def verify():
         for q, source in ((1, -c), (2, -amplitude/3), (3, c), (4, amplitude/3), (6, 2*amplitude)):
             assert abs(minus[q] - plus[q] - source) < arb("1e-45")
         assert abs(minus[5] - plus[5] - predicted) < arb("1e-45")
+        time_two_q1 = minus[1]**2 - plus[1]**2
+        time_two_q3 = minus[3]**2 - plus[3]**2
+        recovered_y = (-time_two_q1 / c - c) / 2
+        recovered_t = (time_two_q3 / c - c) / 2
+        assert abs(charge_five(recovered_t, recovered_y) - predicted) < arb("1e-45")
     print("最优传播的荷五响应", minimum.str(18), maximum.str(18), "上界取点", tau.str(18))
 
 
