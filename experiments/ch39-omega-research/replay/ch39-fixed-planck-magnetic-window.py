@@ -11,10 +11,10 @@ mean = run_path(str(ROOT/"ch39-neutral-mean-local-mass.py"))
 geometry = run_path(str(ROOT/"ch39-arc-relative-determinant.py"))
 
 
-def spectral_supplier(model):
+def spectral_supplier(model, *, charges=None):
     # 仅十二条边带钟，单位电导谱求根后用 Weyl 范数界加入三辐边的微小减量。
     powers = {}
-    for q in model["charges"]:
+    for q in model["charges"] if charges is None else charges:
         mat = acb_mat(19,19)
         clock = []
         for i,j,d,u in geometry["edges"]:
@@ -48,7 +48,7 @@ def spectral_supplier(model):
                 assert eig.imag.contains(0)
                 v=eig.real-arb(0).union(arb("1e-12"))
                 rows.append((v*abs(v-center),q))
-        assert len(rows)==113 and all(v>0 for v,q in rows)
+        assert len(rows)==18+19*len(powers) and all(v>0 for v,q in rows)
         return rows
     return read
 
