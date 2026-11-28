@@ -264,3 +264,37 @@ $$
  0=K(r-1)+21a/25-\frac{56+42t}{5(r-1)}a^2 .
 $$
 To verify these identities and the disjoint-swap coefficient, the replay solves the system in the rational two-dimensional representation of $\mathbb Q(t)$ at $r=2,\ldots,13$. After multiplication by the determinant the identities have degree at most eleven in $r$ by Cramer's rule. The asserted denominators divide the determinant. The three values $a=-1,0,1$ determine each polynomial in $a$. The first identity fixes $a=(1+2t)(r-1)/5$. The second then has right side $-(42+14t)(r-1)/25\ne0$, proving the obstruction. Unrestricted scalar and kinetic fields can violate the reflected quadratic condition, in which case the discarded product can contribute at order four.
+
+## A gapped example with affinely independent light data
+
+Three distinct masses and affinely independent mass-gradient data can coexist with a two-step full cubic match and a scalar dispersion match through degree four. For the following scalar, however, **either** comparison of the middle light with an outer light already excludes every nonzero two-step kinetic component satisfying the five center zeros at fourth order.
+
+Let $c=\cos(2\pi/5)$, $\phi=1+2c$, $\epsilon=\lambda=1/1000$, $\gamma=c\epsilon$ and $\nu=(125-c)\epsilon/2$. Write $u=\langle z\rangle$, $V=Pz$, $Q=z_1-z_2$, $d=1-|u|^2$, $E=\langle z^2\rangle-u^2$, $w=1-\Re u$. Set
+$$
+ H=w(w-1+c)-\tfrac14\Re E+(\tfrac14-c/2)d,\qquad S=\epsilon Q-i\bar Q,
+$$
+and take the real two-step fields
+$$
+ \begin{aligned}
+ b=-B&=1-H+\epsilon\Im(u^2)-64d+\nu\Im E-\lambda\Im(uS),\\
+ Y&=\Im\{[(1+i\gamma\phi)\bar u-i\gamma(1+\phi)+i\gamma u]V\}
+               +\lambda\Re(SV).
+ \end{aligned}
+$$
+The light values are $m_s=1+\epsilon\sin(4\pi s/5)$. In common residual momentum $x$, put $\ell=x_1-x_2$, $L=\langle x^2\rangle$, and $p_j=P(x_k^j)_k$. The raw scalar gradients are $g_s=-\lambda\epsilon\cos(4\pi s/5)\ell$. The two outer gradients coincide and differ from the middle gradient. Since the outer masses differ, $(m_s,g_s)$ are affinely independent. Both heavy amplitudes are negative: there $H=5/4+5c/2$.
+
+For the Taylor calculation first omit the terms containing $\lambda$. At a light phase $v$, the weight
+$$
+ 1+i\gamma\phi-i\gamma(1+\phi)v+i\gamma v^2=m_s
+$$
+by interpolation at the three fifth-root nodes. The linear, quadratic and cubic kinetic terms are then $m_s x$, zero, and $-m_s p_3/6-(1-\gamma\sin(4\pi s/5))Lx/2$. The quadratic term of $H$ vanishes at each light: substituting the center cosine $c_s=1$ or $c$ gives $(2(1-c_s)-(1-c))c_s/2+\cos(4\pi s/5)/4+1/4-c/2=0$. Thus the scalar quadratic term is $[-64-(\epsilon+\nu)\sin(4\pi s/5)]L$.
+
+For the terms with $\lambda$, put $W=\epsilon v^2+i$, $Z=\epsilon v^2-i$, and $\ell_2=x_1^2-x_2^2$. The scalar increment contributes $-\lambda\Re(W)\ell$ and $\lambda\Im(Z)\ell_2/2$ in degrees one and two. The added kinetic quadratic is the scalar linear increment times $x$. Its cubic is $\lambda[\Im(W)\ell p_2+\Im(Z)\ell_2x]/2$. Since $\Im W=m_s$, division gives a common jet at all three lights,
+$$
+ F_s=Y_s/b_s=x-\tfrac16p_3+\tfrac{127}{2}Lx+\tfrac\lambda2\ell p_2+O(|x|^4).
+$$
+The full overlap matrix hence agrees through degree three. Its scalar dispersion $2-2(1+\|F_s\|^2)^{-1/2}$ agrees through degree four, since its linear derivative at $F=0$ vanishes. For fixed $b$, form the 75 rows consisting of five center zeros and the 70 coefficients through degree four of $b_0 f_s-b_s f_0$ on the 61 two-step frequencies. For $s=1$ and $s=-1$ separately, these rows have rank 61 over both residue fields of orders 101 and 181. Thus over characteristic zero even that single pair permits only $f=0$. The replay also checks the cubic contrasts of the specified kinetic vector. [Fourier coefficients and exact minors](ch39-two-step-central-jets.py)
+
+For the global gap, $|E|\le d$ by the triangle inequality on $\langle(z-u)^2\rangle$. When $d\ge1/4$ one has $|H|<7$ and $b<-1$ directly. For $0<d\le1/4$ put $r=|u|$, and measure vector size by root mean square over the five components. After rotating the phases by $\bar u/r$, their real parts have mean $r$ and variance at most $5(1-r)^2$: the nonnegative deficits from one sum to $5(1-r)$. Consequently $\|\Im(\bar u V)\|_{\rm RMS}\ge r\sqrt{d-5(1-r)^2}>\sqrt d/2$. The other kinetic terms have RMS at most $[\gamma(2+2\phi)+2\lambda(1+\epsilon)]\sqrt d<\sqrt d/100$. For $d\ge10^{-4}$ in this region this gives $\|Y\|>1/300$.
+
+If $d<10^{-4}$, each phase is within $\sqrt{5d}+1-r$ in chord distance of $u/r$. Its principal angular offset is therefore at most $2.3\sqrt d$. The product of phases is one, so adding the mean angular offset to $\arg u$ gives a uniform fifth-root center $v$ modulo $2\pi$. Hence $|u-v|\le d+2.3\sqrt d$. The scalar formula and the derivative bound $|2w-1+c|\le4$ give $|b-b(v)|\le(4+2\epsilon)|u-v|+(65+|\nu|)d+2\lambda(1+\epsilon)<1/4$, whereas $|b(v)|>0.99$ at every center. The positive kinetic bound for $0<d\le1/4$ excludes additional light zeros there. The kernel has gap at least $1/300$, exactly three positive-orientation nondegenerate overlap zeros, and two heavy centers with overlap $2I$.
