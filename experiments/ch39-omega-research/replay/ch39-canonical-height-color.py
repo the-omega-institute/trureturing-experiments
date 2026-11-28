@@ -4,9 +4,26 @@ from itertools import combinations
 from pathlib import Path
 from runpy import run_path
 
-from flint import acb, acb_mat, arb, ctx
+from flint import acb, acb_mat, arb, arb_poly, ctx
 
 shell = run_path(str(Path(__file__).with_name("ch39-three-ray-chiral-boundary.py")))
+
+
+def stabilizer_weight(row,coefficients):
+    """对极大环面、二重或三重本征值的连续稳定子取 Haar 平均。"""
+    x,y,z = row
+    if x!=y and y!=z:
+        return sum(a*b*c for a,b,c in zip(coefficients[x],coefficients[y],coefficients[z],strict=True))
+    if x!=z:
+        repeated,solo = (x,z) if x==y else (y,x)
+        v = [arb(0)]+coefficients[repeated]+[arb(0)]
+        return sum((v[i+1]**2-v[i]*v[i+2])*a for i,a in enumerate(coefficients[solo]))
+    v = [arb(0)]*2+coefficients[0]+[arb(0)]*2
+    total = arb(0)
+    for i in range(2,len(v)-2):
+        d,b,a,c,e = v[i-2:i+3]
+        total += a**3-2*a*b*c+b*b*e+c*c*d-a*d*e
+    return total
 
 
 def verify():
@@ -21,12 +38,13 @@ def verify():
     weights = [arb(gap if i==shell["soft"]["pole"] else 18-degree[i]).sqrt() for i in keep]
     eye = acb_mat([[int(i==j) for j in keep] for i in keep])
     reference = 1470
-    raw,projected,tail = [],[],[]
+    raw,projected,continuous,tail = [],[],[],[]
     first = cap+1
     ratio_bound = (arb(first+1)/first)**4*(-arb(".03")*(2*first+1)).exp()
     assert ratio_bound<arb(1)/2
     for z in acb.zeta_zeros(1,36):
         scores,minus,cycles = [],[],[]
+        particles,conjugates = [],[]
         for q in range(cap+5):
             lap = shell["laplacian"](q,z.imag)
             d = acb_mat([[w*lap[i,k] for k in range(19)] for i,w in zip(keep,weights,strict=True)])
@@ -35,6 +53,11 @@ def verify():
             det = gram.det()
             assert det.imag.contains(0) and det.real>0
             scores.append(det.real.log())
+            coeff = (-squared).charpoly().coeffs()
+            assert len(coeff)==17 and all(c.imag.contains(0) and c.real>0 for c in coeff)
+            normalized = [c.real/det.real for c in coeff]
+            particles.append(arb_poly(normalized[::-1]))
+            conjugates.append(arb_poly(normalized))
             signed = (eye-squared).det()
             assert signed.imag.contains(0)
             minus.append(signed.real/det.real)
@@ -69,6 +92,11 @@ def verify():
             assert factor>0
             projected_row.append(value*factor)
         projected.append(projected_row)
+        coefficients = {k:(particles[abs(1+k)]**2*conjugates[abs(4+k)]*conjugates[abs(2-k)]).coeffs()
+                        for k in range(-cap,cap+1)}
+        singlets = [stabilizer_weight(r,coefficients) for r in rows]
+        assert all(0<s<1 for s in singlets)
+        continuous.append([value*s for value,s in zip(values,singlets,strict=True)])
 
     edges = {(i,j):(d,u) for i,j,d,u in shell["geo"]["edges"]}
     faces = []
@@ -85,7 +113,9 @@ def verify():
     settings = (("每轨一次",raw,[1]*len(rows),".02240537538",".02240537540",".36178471",".36178474",(2,)),
                 ("逐排列",raw,orbits,".02590220864",".02590220866",".36324548",".36324552",tuple(range(1,37))),
                 ("费米空间群平均",projected,[1]*len(rows),".02585477033",".02585477036",
-                 ".36327068",".36327073",tuple(j for j in range(1,37) if j!=27)))
+                 ".36327068",".36327073",tuple(j for j in range(1,37) if j!=27)),
+                ("连续颜色稳定子",continuous,[1]*len(rows),".02437999218",".02437999220",
+                 ".36419220",".36419225",None))
     for rule,data,mult,lo,hi,pmin,pmax,negative in settings:
         left,right = arb(lo),arb(hi)
         assert left>arb(".02")
@@ -114,13 +144,18 @@ def verify():
                     pattern.append(j)
         fraction = sum(mass[:14])/sum(mass)
         assert arb(pmin)<fraction<arb(pmax)
-        assert Counter(map(tuple,patterns))=={():363,negative:70}
+        counts = Counter(map(tuple,patterns))
+        if negative is None:
+            negative = (2,5,9,10,13,17,22,23,30,34)
+            assert counts=={():363,tuple(sorted((*negative,16))):34,negative:36}
+        else:
+            assert counts=={():363,negative:70}
         for face,pattern in zip(faces,patterns,strict=True):
             # 用同一面上原主导低型的实迹锁定同一批七十面。
             base_trace = (2*face[1]+face[2])/3
             assert (base_trace<0 and pattern) or (base_trace>0 and not pattern)
-        print("颜色计数、乘子、前十四枚占据、七十个面出现负号的高度",
-              rule,left.union(right).str(12),fraction.str(11),negative)
+        print("颜色计数、乘子、前十四枚占据、各组面出现负号的高度及面数",
+              rule,left.union(right).str(12),fraction.str(11),counts)
 
 
 if __name__=="__main__":
