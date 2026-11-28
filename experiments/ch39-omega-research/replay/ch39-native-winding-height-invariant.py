@@ -1,0 +1,46 @@
+"""用实际零点的正凸组合消去全部钟边谐波，限制跨高度固定的两站制备。"""
+from pathlib import Path
+from runpy import run_path
+
+from flint import acb, arb, arb_mat, ctx
+
+source = run_path(str(Path(__file__).with_name("ch39-native-winding-preparation.py")))
+graph = source["graph"]
+FREQUENCIES = (1, 2, 3, 4, 6, 8, 12)
+INDICES = (1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 15, 16, 18, 20, 21, 22, 23, 24,
+           25, 26, 27, 28, 33, 34, 35, 36, 37, 40, 44)
+# 在前 43 个高度上同号的线性泛函，不取常数项。
+SEPARATOR = (-31734, 21126, -24541, -90780, 130661, -131631, 141977, -95125,
+             95261, -123860, -167619, 50079, -59595, -150086, -76405, 45906,
+             54453, 23794, -48836, -25648, -13528, -64741, -17798, 63154,
+             78214, -57854, 18181, -152942)
+
+
+def clock_column(index):
+    phases = graph["geo"]["phases"](acb.zeta_zero(index).imag)
+    column = [arb(1)]
+    for chord in (724, 804):
+        for q in FREQUENCIES:
+            z = phases[chord]**q
+            column.extend((z.real, z.imag))
+    return column
+
+
+def verify():
+    columns = {index: clock_column(index) for index in range(1, 45)}
+    weights = arb_mat([columns[n] for n in INDICES]).transpose().solve(
+        arb_mat([[1]]+[[0] for _ in SEPARATOR]))
+    assert len(INDICES) == len(SEPARATOR)+1
+    assert all(w > arb(".000375") for w in weights.entries())
+    assert sum(weights.entries()).contains(1)
+    for index in range(1, 44):
+        separation = sum(c*v for c, v in zip(SEPARATOR, columns[index][1:]))
+        assert separation > 9996
+    print("两个钟的全部谐波首次可同时消去的前缀", max(INDICES),
+          "正权支撑数", len(INDICES), "最小权", min(weights.entries()).str(14))
+    source["coherent_pairs"]()
+
+
+if __name__ == "__main__":
+    ctx.prec = 256
+    verify()
