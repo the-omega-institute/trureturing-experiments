@@ -16,13 +16,13 @@ def rows_of(model, levels):
     return rows
 
 
-def projected(model, rows, low, direction, initial, scale, multiplier):
+def projected(model, rows, low, direction, initial, scale, multiplier, other_multiplier=100):
     high = low*(2*scale).exp()
     def dot(weights):
         return sum(a*b for a,b in zip(weights, direction))
     result = 2*arb.pi()*initial - dot(model["beta"])*scale
     for height, weights, kind, charge in rows:
-        factor = multiplier if charge == 2 else 100 if charge % 2 == 0 else 1
+        factor = multiplier if charge == 2 else other_multiplier if charge % 2 == 0 else 1
         mass2 = (factor*height)**2
         kernel = model["scalar"] if kind == "S" else lambda m,p: model["sheet"](m,p,kind=="V")
         lower = kernel(mass2.upper(), high.lower())
