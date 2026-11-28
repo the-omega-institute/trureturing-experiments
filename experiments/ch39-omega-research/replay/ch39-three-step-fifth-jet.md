@@ -109,3 +109,230 @@ Keep the 48-dimensional space $V_m$ of center-zero components with velocities in
 In a basis of $W$ the quartic equations form a $70\times24$ matrix $A(v)$ linear in four independent coordinates of $v$. For each of its rows, take the four multiples by the coordinates of $v$. Their coefficient rows span all row vectors of homogeneous quadratics with 24 components: the $280\times240$ matrix has rank 240 modulo both 101 and 181. The pivot minor defining the basis of $W$ is invertible at the chosen prime, so it lifts to a basis over the cyclotomic field where the quartic coefficient minor is still nonzero. If $A(v)y=0$ for $v\ne0$, evaluating the span identities gives $v_j^2 y_i=0$ for all $i,j$, hence $y=0$. This proves $K_{g_v}|_{V_m}$ injective for every complex $v\ne0$. [Matrix of quadratic coefficients](ch39-two-step-central-jets.py)
 
 The homogenized rank conditions on $t K_b+K_{g_v}$ restricted to $V_m$ therefore have no projective solution on $t=0$. Every positive-dimensional projective variety intersects a hyperplane, so the projective rank-drop locus is finite. Nondegenerate matching requires at least four independent elements in the kernel there. For each fixed mass profile the five center values leave an affine space of dimension 56. Linear projection along the four chosen scalar directions has finite fibers on the rank-drop set and target dimension 52. This proves the stated codimension bound and leaves existence on the finite fibers open.
+
+## Coinciding scalar first jets at any pair of light centers
+
+Suppose two light centers have the same value and gradient of the Wilson scalar. A two-step kinetic vector with invertible light velocity can match all three overlap jets through order four only if the third light mass equals the paired mass. For a two-step Wilson scalar as well, the equal-mass obstruction above then excludes the entire case.
+
+Shift the center phases so the pair is at $+t,-t$ and the third is at $r$. This is a fifth-root shift since doubling permutes the five residues. Work on $\sum_i x_i=0$ in real residual momentum, write $a=-B$, and project onto this hyperplane with $P$. The vector and scalar components of the normalized kernel determine $Y/a$ at each light by division, since the scalar component there is $-1$. Apply the inverse common velocity to the output, so $Y_s=a_s F$ through degree four with $F_1=x$. Write $L=\sum_i x_i^2$, $S_3=\sum_i x_i^3$ and $p_d=P(x_i^d)_i$.
+
+The degree-two part $H$ of $a_t-a_{-t}$ gives $Y_{t,3}-Y_{-t,3}=Hx$. Every component of this difference belongs to the span $V$ of $x_i^3,(x_i+x_j)^3$ with $i<j$ for the pair terms. Neutral modes cancel and all charged two-step frequencies are single, doubled, or paired coordinates up to sign. In the twenty cubic monomials after eliminating $x_5$, the fifteen generators have rank 14. Four diagonal copies augmented by the ten columns $(x_j m)_{j=1}^4$ for quadratic monomials $m$ have rank at least 65 by modular minors. For the upper bound on the first rank use $\sum_{i<j}(x_i+x_j)^3=\sum_i x_i^3$. Also
+$$
+\sum_{k\ne j}(x_j+x_k)^3=-3x_j^3+3Lx_j+S_3 .
+$$
+Thus $Lx_j\in V$ for every $j$, while the augmented rank forces at least nine independent constraints on $H$. Hence $H=hL$. [Modular minors](ch39-two-step-central-jets.py)
+
+Average the kinetic vector over simultaneous coordinate permutations of input and output. The average of $F_2$ is $\lambda p_2$ for a real $\lambda$: its $i$th entry is a quadratic symmetric in the four other coordinates, hence a linear combination of $x_i^2$ and $L$, and the entries sum to zero. The paired differences of the averaged kinetic terms of degrees one and two vanish. The cubic difference is $hLx$. The quartic difference is $h\lambda Lp_2$ modulo polynomial multiples of $x$, since before averaging it is $hLF_2+(a_t-a_{-t})_3x$. At degree two the difference between the third center and the mean of the pair averages to $\lambda[a_r(0)-a_t(0)]p_2$: the other term is a linear scalar times $x$, and an invariant linear scalar vanishes.
+
+Write $z_i=e^{i(s+x_i)}$. The charged terms of the averaged vector are the real and imaginary parts of the three fields $Pz$, $Pz^{\circ2}$ and $E=P(z_i\sum_{j\ne i}z_j)_i$. Indeed the stabilizer of a distinguished output coordinate distinguishes membership in the frequency support, and projection removes the part shared by all coordinates. Denote the real multiplying coefficients of these real and imaginary parts by $C_j,D_j$ for $j=1,2,E$. The following table gives the residual degree-$d$ coefficients after removing $i^d/d!$ and the center phase $e^{is}$ for the first column, $e^{2is}$ for the other two.
+
+| $d$ | $Pz$ | $Pz^{\circ2}$ | $E$ |
+|---|---|---|---|
+| 1 | $x$ | $2x$ | $3x$ |
+| 2 | $p_2$ | $4p_2$ | $p_2$ |
+| 3 | $p_3$ | $8p_3$ | $-3p_3+3Lx$ |
+| 4 | $p_4$ | $16p_4$ | $-11p_4+6Lp_2+4S_3x$ |
+
+In the paired cubic difference $p_3$ and $Lx$ are independent, as the zero coordinate at $(1,2,-3,0,0)$ distinguishes them. Modulo multiples of $x$, the quartic forms $p_4,Lp_2$ are independent by their first components at $(0,1,-1,0,0)$ and $(0,1,-1,1,-1)$. Comparing degrees one and three and then two and four in the table therefore gives
+$$
+ C_2=C_E,\quad C_1=-10\cos(t) C_E,\quad h=\sin(2t)C_E,
+ \qquad D_2=D_E,\quad D_1=-10\cos(t)D_E,\quad D_E=2\lambda C_E.
+$$
+Now set $Z=C_E+iD_E$ and $\xi=1+e^{-2ir}-2\cos(t)e^{-ir}$. Subtracting the mean of the pair from the third center in the first two rows gives
+$$
+ a_r(0)-a_t(0)=5\Im(Z\xi),\qquad
+ \lambda[a_r(0)-a_t(0)]=-\tfrac52\Re(Z\xi).
+$$
+Substitution yields $C_E(1+4\lambda^2)\Re\xi=0$. The distinct fifth-root phases satisfy $\Re\xi=2\cos r(\cos r-\cos t)\ne0$. Consequently $C_E=D_E=0$ and $a_r(0)=a_t(0)$. For unequal light masses a repeated mass therefore requires different gradients at the two centers where it occurs. Existence with such distinct gradients or with three different masses remains open.
+
+## Common logarithmic gradients at three positive light masses
+
+For a general real two-step kinetic vector with invertible light velocity, unequal positive light masses cannot satisfy full fourth-order matching when the scalar logarithmic gradients agree at all three lights. Here the Wilson scalar itself can be arbitrary analytic. The statement includes a shared nonzero gradient.
+
+Let $a_s=b_s(0)>0$ for $b=-B$, $s=0,+1,-1$, and put $z_s=e^{2\pi i s/5}$. Use complex formal coordinates $x=ik$ and multiply the inverse common velocity on the output by $i$, so the common ratio jet has linear term $x$. Divide the resulting kinetic vectors and Wilson amplitudes by $a_s$ to obtain $G_s$ and $\rho_s$. Then $G_s=\rho_s F$ through degree four, $\rho_s(0)=1$ and the logarithmic-gradient hypothesis makes $\rho_{s,1}$ common. Write $\Delta_s f=f_s-f_0$, $Q_s=\Delta_s\rho_2$, and $L=\sum_j x_j^2/5$. Thus $G_{s,2}$ is common, $\Delta_s G_3=x Q_s$ and $\Delta_s G_4=Q_s F_2+x\Delta_s\rho_3$.
+
+First, each $Q_s$ is a multiple of $L$. Apply alternating sums over permutations of a triple of input coordinates to each component of $x Q_s$. This kills charged modes: every singleton or unordered pair has a stabilizing transposition within the triple. Only neutral frequencies survive, so the pair of cubic contrasts lies along $u=(\Delta_s(1/a))_{s=\pm1}$. Next apply $(1+(ik)(jl))(1-(ij))(1-(kl))$ on disjoint pairs of coordinates. The surviving modes are products of differences $(e^{\sigma x_i}-e^{\sigma x_j})(e^{\tau x_k}-e^{\tau x_l})$, symmetrized under exchange of the pairs. In a neutral product the exchange reverses both signs in its arguments, so its cubic vanishes. The same-sign products have the same leading quadratic, with cubic equal to that quadratic times $\pm(x_i+x_j+x_k+x_l)/2$. Write the unique interpolation $a_s=c_0+c_+z_s^2+c_- z_s^{-2}$. Constancy of the projected normalized quadratic coefficient fixes both unnormalized charged coefficients in proportion to $c_+,c_-$, by independence of the three interpolation columns. Thus the pair of cubic contrasts lies along $v=(\Delta_s[(c_+z^2-c_-z^{-2})/a])_{s=\pm1}$. In the basis $1,z^2,z^{-2}$, independence of $a,1,c_+z^2-c_-z^{-2}$ follows from $2c_+c_-\ne0$: conjugation gives $c_-=\overline{c_+}$ and the masses are nonconstant. Consequently $u,v$ are independent.
+
+For either family of operators, the map from quadratics $Q$ to the projected components of $xQ$ has rank at least nine by integer evaluations reduced modulo 31, 101 and 181. The nonzero invariant $L$ lies in both kernels since each operator kills linear inputs. There are ten quadratics on the four-dimensional hyperplane, so each kernel is exactly the line through $L$. Resolve $(Q_+,Q_-)$ in the basis $u,v$. The triple operators annihilate its coefficient along $v$ and the pair operators annihilate its coefficient along $u$, proving the assertion. [Projection matrices](ch39-two-step-central-jets.py)
+
+We may now average the kinetic field over simultaneous coordinate permutations in input and output. Denote $p_j=P(x_i^j)_i$ and $V_\pm=P(e^{\pm x_i})_i$. With $\langle\cdot\rangle$ the coordinate mean, the equivariant two-step field at center $z=z_s$ is a sum, for each sign $\epsilon=\pm1$, of
+$$
+ U_\epsilon\langle e^{-\epsilon x}\rangle V_\epsilon+
+ A_\epsilon z^\epsilon V_\epsilon+
+ M_\epsilon z^{2\epsilon}\langle e^{\epsilon x}\rangle V_\epsilon+
+ D_\epsilon z^{2\epsilon}P(e^{2\epsilon x_i})_i .
+$$
+Projection removes every output-independent term. The displayed terms account respectively for neutral directed pairs, single steps, same-sign pairs, and doubled coordinates. The negative coefficients are the negatives of the conjugate positive coefficients because of the factor $i$ in the output normalization.
+
+Write $W_\epsilon=U_\epsilon+A_\epsilon z^\epsilon+M_\epsilon z^{2\epsilon}$. In degrees one through four the coefficients of $p_j$ after normalization are common: the cubic contrast is a multiple of $Lx$, and the quartic contrast is a multiple of $Lp_2$ modulo scalar multiples of $x$. Indeed $Q_s$ is invariant and the average of $F_2$ is a multiple of $p_2$. The independence tests for $p_3,p_4$ in the preceding section still apply. Multiplying the four pure coefficients by $j!$ gives power moments of the four harmonics $1,-1,2,-2$ with weights $W_+,W_-,D_+z^2,D_-z^{-2}$ divided by $a_s$. Their Vandermonde matrix is invertible, so every normalized weight is common. The phases $z_s^{\pm2}$ cannot be proportional to three positive masses, hence $D_\pm=0$ and $W_\pm=r_\pm a_s$, with $r_+-r_-=1$ and $r_-=-\overline{r_+}$. The averaged quadratic of $F$ is now $(r_++r_-)p_2/2$, since the invariant part of the linear scalar times $x$ vanishes.
+
+For each sign put $J_\epsilon=U_\epsilon+M_\epsilon z^{2\epsilon}=r_\epsilon a_s-A_\epsilon z^\epsilon$. From $\langle e^{\pm x}\rangle=1+L/2+O(x^3)$, the coefficient of $Lx$ at degree three is $(J_+-J_-)/(2a_s)$ and the coefficient of $Lp_2$ at degree four is $(J_++J_-)/(4a_s)$ modulo scalar multiples of $x$. The respective contrasts give $Q_s/L$ and $(r_++r_-)Q_s/(2L)$. Eliminating $Q_s$ yields
+$$
+ -r_- A_+\Delta_s(z/a)+r_+ A_-\Delta_s(z^{-1}/a)=0 .
+$$
+If the two contrast vectors are independent then $A_+=A_-=0$. Since $r_\pm\ne0$, the masses then belong to both spans $\langle1,z^2\rangle$ and $\langle1,z^{-2}\rangle$, whose intersection contains only constants. Otherwise the independence of $z,z^{-1}$ shows that $a_s=p z_s+\bar p z_s^{-1}$ for a nonzero $p$. Let $d=1+2\cos(2\pi/5)$. At the three nodes $z^{-1}=z^2-dz+d$, giving $A_+=r_+(p-d\bar p)$ and $A_-=r_-(\bar p-dp)$. Also $p\Delta_s(z/a)+\bar p\Delta_s(z^{-1}/a)=0$ and neither contrast vanishes. Substitution requires $2p=d(\bar p+p^2/\bar p)$, i.e. $\cos(2\arg p)=1/d$. Positivity of all three $a_s=2\Re(p z_s)$ requires a choice of argument with $|\arg p|<\pi/10$. Hence $\cos(2\arg p)>d/2>1/d$, a contradiction. With unequal logarithmic gradients the cubic contrasts contain $(\Delta_s\rho_1)F_2$ and the projection argument leaves that case open.
+
+## A mass test from the curvature at two centers
+
+Let $m_s=b_s(0)>0$ and $\rho_s=b_s/m_s$. Suppose just two centers $i,j$ have the same logarithmic gradient and their quadratic contrast $Q=\rho_{i,2}-\rho_{j,2}$ equals $hL$, with $L=\sum_k x_k^2/5$ in the preceding formal coordinates. There is no derivative hypothesis on the third center. For unequal masses a fourth-order match requires $h\ne0$. If the chosen centers are the outer pair, it also requires
+$$
+ m_0=\frac{m_+^2+m_-^2}{m_++m_-}.
+$$
+In particular, proportional scalar jets through degree two at any pair are impossible when the masses are not all equal.
+
+Write $\delta f=f_i-f_j$. Before averaging, the normalized kinetic differences in degrees two, three and four are $0,hLx,hLF_2+x\delta\rho_3$. Therefore the four pure powers $p_1,\ldots,p_4$ in the averaged vector have common normalized coefficients at the chosen pair, using the independence tests above. The same four-harmonic inversion forces $D_+=D_-=0$ because $z_i^{\pm2}/m_i\ne z_j^{\pm2}/m_j$. At the third center the normalized slope is also $x$; its normalized quadratic kinetic term is $F_2+\rho_{s,1}x$, whose average is independent of $s$ since the average linear scalar vanishes. Thus the first two moments already give $W_\pm=r_\pm m_s$ at **all three** centers, with $r_+-r_-=1$ and $r_-=-\overline{r_+}$.
+
+Let $\beta_0+\beta_1 z+\beta_2 z^2$ interpolate the real $m_s$ at $z=z_s$. By uniqueness $A_+=r_+\beta_1$ and $A_-=r_-\bar\beta_1$. The $Lx,Lp_2$ contrasts at the chosen pair satisfy the last elimination equation in the preceding section with $\Delta_s$ replaced by $\delta$. Since $r_+r_-\ne0$, this gives the pairwise mass condition
+$$
+ \Im\!\left[\beta_1\left(\frac{z_i}{m_i}-\frac{z_j}{m_j}\right)\right]=0 .
+$$
+If $h=0$, the two contrasts vanish separately. Hence $\delta(J_+/m)=\delta(J_-/m)=0$, forcing $A_+=A_-=0$. The masses then lie in the intersection of the spans of $1,z^2$ and $1,z^{-2}$, so all three agree.
+
+For the outer pair put $\alpha=2\pi/5$, $c=\cos\alpha$, $s=\sin\alpha$, $U=(m_++m_-)/2$, and $V=(m_+-m_-)/2$. Interpolate the masses as $P+C\cos\theta+D\sin\theta$ so $C=(m_0-U)/(1-c)$ and $D=V/s$. The identity $z^{-1}=z^2-(1+2c)z+(1+2c)$ at the three nodes gives $\beta_1=-cC-i(1+c)D$. Their outer contrast is
+$$
+ \frac{z_+}{m_+}-\frac{z_-}{m_-}
+   =\frac{-2cV+2isU}{U^2-V^2}.
+$$
+The imaginary part condition yields $CsU=(1+c)DV$ and hence $(m_0-U)U=V^2$, giving the displayed mass relation. For example, positive outer masses $1,2$ require middle mass $5/3$, and the normalized curvatures must still differ. This mass test is necessary. It supplies neither a fourth-order kinetic vector nor a global gap for that example.
+
+## The Wilson gradient contrasts cannot be affine in the mass contrasts
+
+Let $m_s=b_s(0)>0$ and let $g_s=db_s(0)$ in common real residual coordinates on the three lights. A two-step solution with a two-step Wilson scalar requires the three points $(m_s,g_s)$ to be affinely independent. Equal masses are already excluded above. For unequal masses this excludes any dependence $g_s=g_*+m_s v$ with fixed covectors $g_*,v$, including a shared offset $g_*\ne0$.
+
+Write $Ef=(f_++f_-)/2-f_0$, $Of=(f_+-f_-)/2$, $e=Em$, $o=Om$ and $T=eO-oE$. For unequal masses the affine-gradient condition is exactly $Tg=0$. Since $T$ kills constants, masses and gradients, matching $C_s=b_s F$ with $F_1=x$ gives $TC_1=TC_2=0$, $TC_3=Hx$ and $TC_4=HF_2+xTb_3$, where $H=Tb_2$. Neutral frequencies disappear under $T$. The paired cubic rank test above, which used only the charged cubic span, now gives $H=hL$, with $L=\sum_k x_k^2/5$. This permits permutation averaging in both displayed degrees.
+
+Use real residual coordinates in this section. Write the averaged vector as the real part of $P(Az+D z^{\circ2}+M z\langle z\rangle+J z\langle\bar z\rangle)$, with $z_k=z_s e^{ix_k}$ at center $z_s$. The four pure coefficients of $TC$ vanish. Separating charges $1,-1,2,-2$ by the four power moments gives $D T(z^2)=0$. The real functional $T$ on profiles of three centers is nonzero and kills constants, so $T(z^2)\ne0$ since the three squared phases are noncollinear. Thus $D=0$. Write the average of $F_2$ as $f p_2$, $p_2=P(x_k^2)_k$. At all three centers the quadratic average of $b_{s,1}x$ vanishes. The slope and quadratic coefficients now give
+$$
+ A z_s+M z_s^2+J=(-2f-i)m_s .
+$$
+In particular $A=(-2f-i)\beta_1$ for the linear coefficient $\beta_1$ of the quadratic interpolation of $m_s$ at $z_s$. The coefficients of $Lx$ in degree three and $Lp_2$ in degree four are $\Im(M z_s^2+J)/2$ and $\Re(M z_s^2+J)/4$, respectively. After applying $T$ they are $h$ and $hf$. Using $T(Mz^2+J)=-ATz$ yields $\Im(\beta_1Tz)=0$. With $\alpha=2\pi/5$, $c=\cos\alpha$, $s=\sin\alpha$, the same interpolation as above gives
+$$
+ \beta_1=ce/(1-c)-i(1+c)o/s,\qquad Tz=(1-c)o+ise .
+$$
+Consequently $o^2=ce^2/(1-c)=e^2/\sqrt5$. This forces $e\ne0$.
+
+To eliminate this exceptional mass ratio divide both scalar and kinetic coefficients by $e$ for the moment calculation. The common quotient is unchanged. In these units $e=1$, $o=\rho$, $T=O-\rho E$, and $\rho^2=1/\sqrt5$. The product $\beta_1Tz=(1+2c)\rho$ is real, so $h=(1+2c)\rho/2$ by the cubic coefficient above. For each charged frequency $\ell$ of charge $q=1,2$ let $C_\ell,D_\ell$ be its vector cosine and sine coefficients. Set $a_q=\cos(q\alpha)-1$, $s_q=\sin(q\alpha)$ and define
+$$
+ w_\ell=-s_q C_\ell-\rho a_qD_\ell,\qquad
+ v_\ell=s_qD_\ell-\rho a_qC_\ell.
+$$
+The five kinetic center zeros imply that both coefficient sums in each charged sector vanish, by the five-point Fourier transform. Also $\sum w_\ell\ell=0$ and $-\sum w_\ell\ell^3/6=hLx$. Here the frequencies comprise the five $x_k$, five $2x_k$ and ten $x_k+x_l$. Each scalar component is uniquely determined by its two sector sums and first and third power moments: the matrix on its twenty coefficients has rank twenty. Thus $w$ is equivariant, since its equations and right sides are equivariant. [Exact evaluation minors](ch39-two-step-central-jets.py)
+
+Subtract the permutation average from each coefficient. In the following equations $w=0$ and $v$ denotes the residual vector of coefficients. Put $t_q=s_q/a_q$. Since $t_1t_2=\rho^2$, $w=0$ gives
+$$
+ a_q D_\ell=v_\ell/(t_1+t_2),\qquad
+ a_q C_\ell=-\rho v_\ell/[t_q(t_1+t_2)].
+$$
+In addition to its sector sums, $v$ has zero first and second moments by $EC_1=x$ and $TC_2=0$. Therefore the residual of $EC_2=-\sum a_q C_\ell\ell^2/2$ is $K\sum_{\ell\text{ single}} v_\ell\ell^2$, with $K=\rho(t_2-t_1)/[2t_1t_2(t_1+t_2)]$; the sum here is over the five single-step frequencies. Since $EC_2=F_2+(Eb_1)x$, the residual quartic equation $TC_4=hL F_2$ modulo multiples of $x$ becomes
+$$
+ \frac1{24}\sum_{\ell}v_\ell\ell^4+
+ \frac{\sum_k x_k^2}{20}\sum_{\ell\text{ single}}v_\ell\ell^2=J'(x)x .
+$$
+Indeed $hK=-1/4$ because $(t_2-t_1)/(t_1+t_2)=-1/(1+2c)$.
+
+The sector sums, two lower moments and quartic equation have rank at least 99 on the 80 vector coefficients and 20 coefficients of the cubic $J'$, by evaluation minors at primes 31, 101 and 181. An exact nonzero kernel vector is
+$$
+ v_{x_k}=-5P e_k,\quad v_{2x_k}=P e_k,\quad
+ v_{x_k+x_l}=P(e_k+e_l),\qquad J'=\tfrac16\sum_k x_k^3 .
+$$
+The degree-one, two and four rows follow by expanding the pair powers as in the coefficient table above. This spans the kernel and is equivariant, so the deviation from the permutation average vanishes. The invertible change from $(C_\ell,D_\ell)$ to $(w_\ell,v_\ell)$ now makes every charged coefficient equivariant.
+
+Return to the original units. The neutral part cancels in $EC$, so $F^*=EC/e$ is equivariant and has derivative the identity. Through degree four $C_s=(e b_s/Eb) F^*$, since $Eb(0)=e\ne0$. Average this identity at each light. The averaged vector still has range two and its three local scalar amplitudes, the averages of $e b_s/Eb$, have the original positive masses and zero gradients by permutation invariance. The common-logarithmic-gradient obstruction above applies to arbitrary analytic local scalar amplitudes and excludes this match. Thus the exceptional mass ratio also fails. A two-step solution, if one exists, must satisfy $(Em)Og-(Om)Eg\ne0$ as a covector. This leaves an explicit nonzero cubic forcing term in the remaining case.
+
+## Reflection of two outer amplitude jets
+
+Suppose the outer masses coincide, and set $R_\pm(x)=b_\pm(x)/b_0(x)$ for $b=-B$. If $R_+(x)$ and $R_-(-x)$ agree through degree two, no two-step kernel matches the full light jets through order four. The common linear ratio term after reflection may be nonzero. This includes every inversion-even Wilson scalar. It also excludes every inversion-odd kinetic vector, even for an unrestricted Wilson scalar. The three-step construction above has both parities.
+
+Put $b_0(0)=1$ by a common scaling and use output coordinates with $dY_0=I$. Write $r=R_\pm(0)>0$. Only $r\ne1$ needs analysis because the three equal masses were excluded above. Let $O_s(x)=[Y_s(x)-Y_{-s}(-x)]/2$ be the odd Fourier part. Under fourth-order matching $Y_s=R_sY_0$ through degree four. Thus
+$$
+ O_+(x)=\tfrac12[R_+(x)+R_-(-x)]O_0(x)+O(|x|^5).
+$$
+The omitted product contains a ratio difference of order three and the even part of $Y_0$ of order two. For an inversion-even scalar the reflection hypothesis holds to all orders. For an inversion-odd kinetic vector $Y_0$ is odd and $Y_+(x)=-Y_-(-x)$. Matching then gives $(R_+(x)-R_-(-x))Y_0(x)=O(|x|^5)$, which forces the ratio difference to vanish through degree three since $dY_0=I$. This gives equal outer masses as well.
+
+Let $t=2\cos(2\pi/5)$, so $t^2+t=1$, and put $c_2=-(1+t)/2$. For each component $j$ of $O$ there are thirty sine coefficients: five single frequencies, five doubles, ten sums of distinct coordinates, and ten differences. The charges are respectively $1,2,2,0$. Form their degree-$d$ moments $U_d,C_d,S_d$ by summing each coefficient times $\ell(x)^d/d!$ with charge weights $(1,1,1)$, $(1,t/2,c_2)$ and $(0,1,t)$, in charge order $0,1,2$. Write $\sin(2\pi/5)h(x)$ for the common linear term of the reflected ratios. The five center zeros give two zero charged-sector sums. Through degree three the odd equations give
+$$
+ U_1=x_j,\quad C_1=rx_j,\quad -S_2=h x_j,
+ \quad rU_3-C_3\equiv0\pmod{x_j}.
+$$
+The necessary quartic residual $Q_j=S_4+hU_3$ also vanishes modulo $x_j$. The first four equations, including the two sums, comprise a square system of size thirty: after $x_5=-\sum_{i=1}^4x_i$, ten cubic monomials omit $x_j$. Only these ten rows involve $r$ in the coefficient matrix. At $r=1,c_2,2$ its ranks over $\mathbb Q(t)$ are respectively $24,26,30$ for $j=1,4$. The determinant, of degree at most ten, is therefore a nonzero constant times $(r-1)^6(r-c_2)^4$. In particular, for the positive $r\ne1$ in question each residual is determined and polynomial of degree at most two in $h$. [Exact rational block elimination](ch39-two-step-reflected-jets.py)
+
+Write $h(x)=\sum h_i x_i$, with coefficients defined up to a common additive constant. At $x=(2,1,-3,0,0)$ let $q(h)=Q_4(x)$. For any admissible $h$, permuting its five coefficients preserves admissibility by relabeling coordinates in the kernel, so $q$ vanishes on its whole orbit. The polynomial $(1-(12))(1-(34))q(h)$ is antisymmetric under both disjoint swaps and has degree at most two. It is therefore a constant times $(h_1-h_2)(h_3-h_4)$. Evaluation at $h=x_1+x_3$ gives the constant $(84+63t)/(5(r-1))$, which never vanishes. Relabeling shows that all such disjoint differences have zero product. Thus at least four of the five coefficients are equal: any unequal pair leaves a constant triple, and both endpoints cannot differ from that triple without producing disjoint unequal pairs. After permuting coordinates, $h=ax_1$.
+
+Put $K=49(1+2t)/125$. The first component at $(0,2,1,-3,0)$ and the fourth component at $(2,1,-3,0,0)$ now give
+$$
+ 0=K(r-1)-49a/25,\qquad
+ 0=K(r-1)+21a/25-\frac{56+42t}{5(r-1)}a^2 .
+$$
+To verify these identities and the disjoint-swap coefficient, the replay solves the system in the rational two-dimensional representation of $\mathbb Q(t)$ at $r=2,\ldots,13$. After multiplication by the determinant the identities have degree at most eleven in $r$ by Cramer's rule. The asserted denominators divide the determinant. The three values $a=-1,0,1$ determine each polynomial in $a$. The first identity fixes $a=(1+2t)(r-1)/5$. The second then has right side $-(42+14t)(r-1)/25\ne0$, proving the obstruction. Unrestricted scalar and kinetic fields can violate the reflected quadratic condition, in which case the discarded product can contribute at order four.
+
+## A gapped example with affinely independent light data
+
+Three distinct masses and affinely independent mass-gradient data can coexist with a two-step full cubic match and a scalar dispersion match through degree four. For the following scalar, however, **either** comparison of the middle light with an outer light already excludes every nonzero two-step kinetic component satisfying the five center zeros at fourth order.
+
+Let $c=\cos(2\pi/5)$, $\phi=1+2c$, $\epsilon=\lambda=1/1000$, $\gamma=c\epsilon$ and $\nu=(125-c)\epsilon/2$. Write $u=\langle z\rangle$, $V=Pz$, $Q=z_1-z_2$, $d=1-|u|^2$, $E=\langle z^2\rangle-u^2$, $w=1-\Re u$. Set
+$$
+ H=w(w-1+c)-\tfrac14\Re E+(\tfrac14-c/2)d,\qquad S=\epsilon Q-i\bar Q,
+$$
+and take the real two-step fields
+$$
+ \begin{aligned}
+ b=-B&=1-H+\epsilon\Im(u^2)-64d+\nu\Im E-\lambda\Im(uS),\\
+ Y&=\Im\{[(1+i\gamma\phi)\bar u-i\gamma(1+\phi)+i\gamma u]V\}
+               +\lambda\Re(SV).
+ \end{aligned}
+$$
+The light values are $m_s=1+\epsilon\sin(4\pi s/5)$. In common residual momentum $x$, put $\ell=x_1-x_2$, $L=\langle x^2\rangle$, and $p_j=P(x_k^j)_k$. The raw scalar gradients are $g_s=-\lambda\epsilon\cos(4\pi s/5)\ell$. The two outer gradients coincide and differ from the middle gradient. Since the outer masses differ, $(m_s,g_s)$ are affinely independent. Both heavy amplitudes are negative: there $H=5/4+5c/2$.
+
+For the Taylor calculation first omit the terms containing $\lambda$. At a light phase $v$, the weight
+$$
+ 1+i\gamma\phi-i\gamma(1+\phi)v+i\gamma v^2=m_s
+$$
+by interpolation at the three fifth-root nodes. The linear, quadratic and cubic kinetic terms are then $m_s x$, zero, and $-m_s p_3/6-(1-\gamma\sin(4\pi s/5))Lx/2$. The quadratic term of $H$ vanishes at each light: substituting the center cosine $c_s=1$ or $c$ gives $(2(1-c_s)-(1-c))c_s/2+\cos(4\pi s/5)/4+1/4-c/2=0$. Thus the scalar quadratic term is $[-64-(\epsilon+\nu)\sin(4\pi s/5)]L$.
+
+For the terms with $\lambda$, put $W=\epsilon v^2+i$, $Z=\epsilon v^2-i$, and $\ell_2=x_1^2-x_2^2$. The scalar increment contributes $-\lambda\Re(W)\ell$ and $\lambda\Im(Z)\ell_2/2$ in degrees one and two. The added kinetic quadratic is the scalar linear increment times $x$. Its cubic is $\lambda[\Im(W)\ell p_2+\Im(Z)\ell_2x]/2$. Since $\Im W=m_s$, division gives a common jet at all three lights,
+$$
+ F_s=Y_s/b_s=x-\tfrac16p_3+\tfrac{127}{2}Lx+\tfrac\lambda2\ell p_2+O(|x|^4).
+$$
+The full overlap matrix hence agrees through degree three. Its scalar dispersion $2-2(1+\|F_s\|^2)^{-1/2}$ agrees through degree four, since its linear derivative at $F=0$ vanishes. For fixed $b$, form the 75 rows consisting of five center zeros and the 70 coefficients through degree four of $b_0 f_s-b_s f_0$ on the 61 two-step frequencies. For $s=1$ and $s=-1$ separately, these rows have rank 61 over both residue fields of orders 101 and 181. Thus over characteristic zero even that single pair permits only $f=0$. The replay also checks the cubic contrasts of the specified kinetic vector. [Fourier coefficients and exact minors](ch39-two-step-central-jets.py)
+
+For the global gap, $|E|\le d$ by the triangle inequality on $\langle(z-u)^2\rangle$. When $d\ge1/4$ one has $|H|<7$ and $b<-1$ directly. For $0<d\le1/4$ put $r=|u|$, and measure vector size by root mean square over the five components. After rotating the phases by $\bar u/r$, their real parts have mean $r$ and variance at most $5(1-r)^2$: the nonnegative deficits from one sum to $5(1-r)$. Consequently $\|\Im(\bar u V)\|_{\rm RMS}\ge r\sqrt{d-5(1-r)^2}>\sqrt d/2$. The other kinetic terms have RMS at most $[\gamma(2+2\phi)+2\lambda(1+\epsilon)]\sqrt d<\sqrt d/100$. For $d\ge10^{-4}$ in this region this gives $\|Y\|>1/300$.
+
+If $d<10^{-4}$, each phase is within $\sqrt{5d}+1-r$ in chord distance of $u/r$. Its principal angular offset is therefore at most $2.3\sqrt d$. The product of phases is one, so adding the mean angular offset to $\arg u$ gives a uniform fifth-root center $v$ modulo $2\pi$. Hence $|u-v|\le d+2.3\sqrt d$. The scalar formula and the derivative bound $|2w-1+c|\le4$ give $|b-b(v)|\le(4+2\epsilon)|u-v|+(65+|\nu|)d+2\lambda(1+\epsilon)<1/4$, whereas $|b(v)|>0.99$ at every center. The positive kinetic bound for $0<d\le1/4$ excludes additional light zeros there. The kernel has gap at least $1/300$, exactly three positive-orientation nondegenerate overlap zeros, and two heavy centers with overlap $2I$.
+
+## A cubic rank test using only light masses and gradients
+
+Normalize $b_0(0)=1$ and write $x=ik$ for the formal residual coordinates. Let $m_s$ be the two outer masses and $i a_s$ the linear terms of $b_s/b_0$, with $a_s$ real covectors. At unequal positive masses, fourth-order matching requires the following cubic matrix to have rank at most 262. Its generic rank is 263 on the full parameter space and on each of the three strata where exactly one pair of masses coincides. Thus generic first-order scalar data exclude *every* choice of the scalar's higher coefficients.
+
+Use the inverse common velocity and the factor $i$ on the kinetic output to give the unit slope $x$. For each component let $Z$ have 61 complex frequency coefficients. Add a common slope scale $\lambda$ and two unknown homogeneous quadratics $H_s$. Set $Z_{0,0}=0$, $Z_{0,1}=\lambda x$, and impose through degree three
+$$
+ Z_s-m_s Z_0-i a_s Z_0-H_s x=0,\qquad s=+,- .
+$$
+The product uses the linear polynomial $a_s(x)$. The four vector components give 300 rows and 265 columns. A physical match supplies a solution at $\lambda=1$. No heavy-center condition is needed in the matrix.
+
+**Two complex solutions.** Write $v_s=\exp(2\pi i s/5)$. Choose a complex one-step scalar $f$ so that $v_sf_s(0)=A v_s+\beta v_s^2+\gamma=m_s$, also at $s=0$ with $m_0=1$. The three interpolation nodes determine $A,\beta,\gamma$. The linear term of $v_s f_s$ is $v_s^2 U+V$, where $U,V$ can be chosen arbitrarily: add zero-sum coefficient arrays to the positive and negative one-step frequencies of $f$. Put $d_s=1-m_s$ and solve
+$$
+ i a_s=(v_s^2-m_s)U+d_s V .
+$$
+Its determinant is nonzero: the complex numbers $v_+^2-1$ and $v_-^2-1$ are real-linearly independent and $(d_+,d_-)\ne0$. Now $Z^+=f Pz$ has normalized scalar ratio $R_s^+=v_s f_s/f_0$ relative to its central vector. Its conjugate partner on the real torus is $Z^-=-\overline{f Pz}$ with ratio $R_s^-$. Both have unit slope, the given masses and the given linear scalar terms. Write $h_s^\pm$ for their quadratic ratio terms. Their central kinetic quadratic terms differ by $p=P(x_i^2)_i$ modulo multiples of $x$, by expanding $P e^{\pm x}$. They give independent solutions, so rank is at most 263.
+
+At rank 263 any unit-slope solution is $uZ^++(1-u)Z^-$. For a physical vector, multiplication by $i$ in the normalization makes the chosen vector anti-real on the real torus, hence $1-u=\bar u$ and $u(1-u)>0$. The cubic equations fix $H_s=u h_s^++(1-u)h_s^-$. At degree four the unknown relative scalar cubic multiplies $x$. Wedge with $x$ to eliminate this term. Expanding each exact relation $Z_s^\pm=R_s^\pm Z_0^\pm$ then gives $u(1-u)(h_s^+-h_s^-)x\wedge p=0$. Since $x\wedge p$ is a nonzero polynomial, both outer quadratic differences must vanish.
+
+**Why the two differences cannot vanish.** Write $L=\langle x^2\rangle$, $R=2\Re(U+V)$ and $\kappa_s=\Im[(v_s^2-m_s)\beta+d_s\gamma]$. Expansion of the scalar quotient gives
+$$
+ (h_s^+-h_s^-)/i=(a_s-2d_s\Im V)(p)+\kappa_s L-a_s(x)R(x).
+$$
+Indeed the quadratic term of $v_s f_s$ is $[(\beta v_s^2+\gamma)L+(v_s^2U-V)(p)]/2$ and dividing by $f_0$ subtracts $ia_s(U+V)$. Set $T=(d_-,-d_+)$ and $g=Ta$. The case $g=0$ is the affine mass-gradient case excluded above: subtracting $m_s db_0$ in the relative gradient only adds a multiple of $d_s$ to the raw gradient contrasts. Otherwise the slope system shows $U$ is a complex multiple of $g$. Taking its real part at an index with $d_s\ne0$ also makes $R$ a real multiple of $g$.
+
+If both displayed differences vanish, applying $T$ yields $g(p)+(T\kappa)L=g(x)R(x)$, a diagonal quadratic form of restricted rank at most one on $\sum x_i=0$. A nonsingular diagonal form on five coordinates has restricted rank at least three. When a diagonal entry is zero, that coordinate can absorb the sum constraint and the restricted rank equals the number of nonzero entries. Hence at most one diagonal entry survives, and $g$ is proportional to one coordinate $x_j$. On $x_j=0$, the two original diagonal equations now vanish on the zero-sum space of the other four coordinates. A diagonal form vanishing there has all four entries zero, by the same restriction argument. Thus $a_s-2d_s\Im V$ is proportional to $x_j$. The slope equation modulo $x_j$ gives $a_s=d_s\Im V$ there, so $V$ and both $a_s$ are proportional to $x_j$.
+
+Identify these covectors with their coefficients on $x_j$. Comparison of $x_j^2$ gives $a_s(1-R)=2d_s\Im V$. Applying $T$ gives $R=1$ and hence $\Im V=0$. Comparison of $L$ then gives $\kappa_s=a_s$. With $U=P_0+iQ_0$, the real and imaginary parts of the slope equations become
+$$
+ m_s=1+2\Re[(v_s^2-1)U],\qquad a_s=\Im[(v_s^2-m_s)U].
+$$
+For $\phi=1+2\cos(2\pi/5)$ the identity $v_s^{-2}=1-\phi v_s+\phi v_s^2$ at the nodes gives $\beta=U+\phi\bar U$, $\gamma=1-U$. Therefore $\kappa_s=a_s$ reduces to
+$$
+ \phi P_0\sin(4\pi s/5)-\phi Q_0\cos(4\pi s/5)-Q_0+(1+\phi)Q_0 m_s=0 .
+$$
+If $Q_0\ne0$, averaging the outer equations forces $(m_++m_-)/2=(1-\phi)/(2(1+\phi))<0$. If $Q_0=0$ the sine term forces $P_0=0$, and the masses would all equal one. These contradictions exclude rank 263 throughout the positive unequal-mass domain.
+
+The matrix has polynomial entries in the masses and gradients. At $(m_+,m_-)=(2,3),(2,2),(1,2),(2,1)$ with $a_+=(1,2,3,4)$ and $a_-=(3,4,1,2)$ its rank is 263 at both primes 101 and 181. Each sample gives a nonzero characteristic-zero minor on its own stratum. The remaining locus of rank at most 262 is therefore a proper algebraic subset in each case. Whether any such point has a real physical fourth-order lift remains open. [Cubic coefficient matrices and minors](ch39-two-step-central-jets.py)

@@ -1,6 +1,6 @@
 """Modular minors for the five-center, two-step Fourier jet constraints."""
 
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import factorial, prod
 
 import numpy as np
@@ -72,6 +72,186 @@ def verify_quadratic_projection(prime):
     print(f"Prime {prime}: projected quartic span 96, with quadratic forms 105.")
 
 
+def verify_paired_first_jet(prime):
+    # Cubic frequency powers after eliminating the fifth tangent coordinate.
+    coordinates = np.vstack((np.eye(4, dtype=int), -np.ones(4, dtype=int)))
+    frequencies = list(coordinates) + [
+        coordinates[i] + coordinates[j] for i, j in combinations(range(5), 2)
+    ]
+    cubics = list(combinations_with_replacement(range(4), 3))
+    quadratics = list(combinations_with_replacement(range(4), 2))
+    powers = np.array([
+        [6 // prod(factorial(alpha.count(i)) for i in range(4))
+         * prod(v[i] for i in alpha) for v in frequencies]
+        for alpha in cubics
+    ])
+    blocks = np.kron(np.eye(4, dtype=int), powers)
+    products = np.array([
+        [tuple(sorted((j, *beta))) == alpha for beta in quadratics]
+        for j in range(4) for alpha in cubics
+    ])
+    assert modular_rank(powers, prime) == 14
+    assert modular_rank(np.column_stack((blocks, products)), prime) == 65
+    print(f"Prime {prime}: paired cubic span 14, augmented vector rank 65.")
+
+
+def verify_log_gradient_projections(prime):
+    # Evaluate each projected x_j Q on an integer grid. Lower rank bounds
+    # on these evaluations also hold for the polynomial coefficient maps.
+    points = np.array([x for x in product(range(4), repeat=4) if sum(x) == 3])
+    points = np.column_stack((points, -points.sum(axis=1)))
+    quadratics = list(combinations_with_replacement(range(4), 2))
+    quadratic_i, quadratic_j = np.transpose(quadratics)
+
+    def values(perm):
+        y = points[:, perm]
+        square = y[:, quadratic_i] * y[:, quadratic_j]
+        return (y[:, :4, None] * square[:, None, :]).reshape(-1, 10)
+
+    alternators = []
+    for triple in combinations(range(5), 3):
+        projection = 0
+        for image in permutations(triple):
+            perm = list(range(5))
+            for old, new in zip(triple, image):
+                perm[old] = new
+            inversions = sum(a > b for a, b in combinations(image, 2))
+            projection = projection + (-1)**inversions * values(perm)
+        alternators.append(projection)
+
+    pair_operators = []
+    for four in combinations(range(5), 4):
+        i = four[0]
+        for j in four[1:]:
+            k, l = [t for t in four if t not in (i, j)]
+            projection = 0
+            for first, second, exchange in product(range(2), repeat=3):
+                perm = list(range(5))
+                if first:
+                    perm[i], perm[j] = perm[j], perm[i]
+                if second:
+                    perm[k], perm[l] = perm[l], perm[k]
+                if exchange:
+                    perm[i], perm[k] = perm[k], perm[i]
+                    perm[j], perm[l] = perm[l], perm[j]
+                projection = projection + (-1)**(first + second) * values(perm)
+            pair_operators.append(projection)
+
+    assert modular_rank(np.vstack(alternators), prime) == 9
+    assert modular_rank(np.vstack(pair_operators), prime) == 9
+    print(f"Prime {prime}: triple and paired projections have ranks 9 and 9.")
+
+
+def verify_affine_gradient_contrast(prime):
+    # Integer evaluation minors for the two charged moment equations.
+    x = np.array([v for v in product(range(5), repeat=4) if sum(v) == 4])
+    tangent = np.column_stack((x, -x.sum(axis=1)))
+    pairs = list(combinations(range(5), 2))
+    frequencies = np.column_stack((tangent, 2*tangent,
+                                   *[tangent[:, i] + tangent[:, j] for i, j in pairs]))
+    charge_sums = np.array([[1]*5 + [0]*15, [0]*5 + [1]*15])
+    assert modular_rank(np.vstack((charge_sums, frequencies, frequencies**3)), prime) == 20
+
+    low = np.vstack((charge_sums, frequencies, frequencies**2))
+    quartic = 5*frequencies**4
+    sum_squares = (tangent**2).sum(axis=1)
+    quartic[:, :5] += 6 * sum_squares[:, None] * tangent**2
+    moments = np.kron(np.eye(4, dtype=int), np.vstack((low, quartic)))
+    cubics = np.column_stack([
+        x[:, i]*x[:, j]*x[:, k] for i, j, k in combinations_with_replacement(range(4), 3)
+    ])
+    radial = np.vstack([
+        np.vstack((np.zeros((len(low), 20), dtype=int), -120*x[:, j, None]*cubics))
+        for j in range(4)
+    ])
+    assert modular_rank(np.column_stack((moments, radial)), prime) == 99
+    print(f"Prime {prime}: affine-gradient charged moment ranks 20 and 99.")
+
+
+def verify_independent_gradient_example(prime, root, modes, imaginary, jets, contrast_rows):
+    def inv(n):
+        return pow(n, -1, prime)
+
+    c = (root + inv(root))*inv(2) % prime
+    eps = lam = inv(1000)
+    phi = 1 + 2*c
+    gamma = c*eps % prime
+    nu = (125-c)*eps*inv(2) % prime
+    d_coeff = -64-inv(4)+c*inv(2)
+    unit = np.eye(5, dtype=int)
+    index = {v: i for i, v in enumerate(modes)}
+
+    def add(coeffs, v, real=0, imag=0):
+        # Coefficients of Re(z^v) and Im(z^v), including their reversals.
+        for sign in (1, -1):
+            i = index[tuple(sign*v)]
+            coeffs[i] = (coeffs[i] + (real-sign*imaginary*imag)*inv(2)) % prime
+
+    b = np.zeros(len(modes), dtype=np.int64)
+    b[index[(0,)*5]] = (1-c+d_coeff) % prime
+    vector = np.zeros((5, len(modes)), dtype=np.int64)
+    for j in range(5):
+        v = unit[j]
+        add(b, v, (1+c)*inv(5))
+        add(b, 2*v, inv(20), nu*inv(5))
+        add(vector[j], v, -gamma*(1+phi))
+        for k in range(5):
+            w = unit[k]
+            add(b, v+w, -3*inv(100), (eps-nu)*inv(25))
+            add(b, v-w, (-inv(2)-d_coeff)*inv(25))
+            add(vector[j], v-w, gamma*phi*inv(5), inv(5))
+            add(vector[j], v+w, gamma*inv(5))
+        for k, sign in ((0, 1), (1, -1)):
+            add(b, v-unit[k], real=sign*lam*inv(5))
+            add(b, v+unit[k], imag=-sign*lam*eps*inv(5))
+            add(vector[j], v+unit[k], real=sign*lam*eps)
+            add(vector[j], v-unit[k], imag=sign*lam)
+    vector = (vector-vector.sum(axis=0)*inv(5)) % prime
+    centers = np.stack([jets[s][0] for s in range(-2, 3)])
+    assert np.all(centers @ vector.T % prime == 0)
+    cubic = contrast_rows(b, (1, 2, 3))
+    assert np.all(cubic @ vector.T % prime == 0)
+    fourth = contrast_rows(b, (0, 1, 2, 3, 4))
+    # Rows are ordered by the center s=-1,+1 and then the 70 monomials.
+    for side in np.split(fourth, 2):
+        rank = modular_rank(np.vstack((centers, side)), prime)
+        assert rank == 61
+    print(f"Prime {prime}: distinct-mass cubic match, both separate quartic pair ranks 61.")
+
+
+def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
+    # Unknowns are four full scalar frequency tables, a quadratic at each
+    # outer center and a common velocity scale. Degrees above three are unused.
+    basis = [a for a in powers if sum(a) <= 3]
+    index = {a: i for i, a in enumerate(basis)}
+    quadratics = [a for a in basis if sum(a) == 2]
+    covectors = [(1, 2, 3, 4), (3, 4, 1, 2)]
+    for masses in ((2, 3), (2, 2), (1, 2), (2, 1)):
+        rows = []
+        for j in range(4):
+            block = slice(61*j, 61*(j+1))
+            for i, alpha in enumerate(basis[:5]):
+                row = np.zeros(265, dtype=np.int64)
+                row[block] = jets[0][i]
+                row[-1] = -alpha[j]
+                rows.append(row)
+            for side, (s, mass, covector) in enumerate(zip((1, -1), masses, covectors)):
+                for i, alpha in enumerate(basis):
+                    row = np.zeros(265, dtype=np.int64)
+                    row[block] = jets[s][i] - mass*jets[0][i]
+                    for k in range(4):
+                        if alpha[k]:
+                            beta = tuple(a-int(h == k) for h, a in enumerate(alpha))
+                            row[block] -= imaginary*covector[k]*jets[0][index[beta]]
+                            if j == k and beta in quadratics:
+                                row[244 + 10*side + quadratics.index(beta)] = -1
+                    rows.append(row)
+        matrix = np.stack(rows)
+        assert matrix.shape == (300, 265)
+        assert modular_rank(matrix, prime) == 263
+    print(f"Prime {prime}: cubic rank 263 for distinct masses and all three repeated-pair strata.")
+
+
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
     # Jets use x=ik. Specialize i and the fifth root in the same finite field.
     imaginary = next(j for j in range(2, prime) if (j*j + 1) % prime == 0)
@@ -105,6 +285,8 @@ def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
             for s in (-1, 1) for alpha, terms in zip(powers, splits) if sum(alpha) in orders
         ])
 
+    verify_cubic_gradient_rank(prime, powers, jets, imaginary)
+    verify_independent_gradient_example(prime, root, modes, imaginary, jets, contrast_rows)
     centers = [phases[s] for s in range(-2, 3)]
     slopes = [jets[s][j] for s in (-1, 0, 1) for j in range(1, 5)]
     assert modular_rank(centers + slopes, prime) == 17
@@ -224,3 +406,6 @@ if __name__ == "__main__":
     for p, zeta in [(31, 2), (101, 95), (181, 42)]:
         verify(p, zeta)
         verify_quadratic_projection(p)
+        verify_paired_first_jet(p)
+        verify_log_gradient_projections(p)
+        verify_affine_gradient_contrast(p)
