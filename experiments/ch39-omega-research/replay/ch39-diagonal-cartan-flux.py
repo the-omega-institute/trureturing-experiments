@@ -43,7 +43,29 @@ def at_index(row, target):
     return solutions
 
 
+def classify_index_three():
+    small = []
+    for low in range(-5, 1):
+        for high in range(0, 6):
+            mid = -low-high
+            if low <= mid <= high and high-low <= 5:
+                small.append((low, mid, high))
+    matches = [r for r in small if r != (0,0,0) and 3 in all_aspects(r)]
+    assert set(matches) == {(-3,1,2),(-2,-1,3)}
+    for r in matches:
+        assert ground(r,Fraction(1,5)) == {0,3}
+        assert ground(r,Fraction(1,2)) == {3}
+    a,b = profiles[:2]
+    t = Fraction(1,6)
+    assert ground(a,t) == {0,4} and ground(b,t) == {21}
+    mixing = Fraction(3*49-3*21,46*4)
+    assert mixing == Fraction(21,46)
+    assert Fraction(46,49)*4*mixing + Fraction(3,49)*21 == 3
+    print("全格可达到基态指标三的色型、两型制备在退化点所需的条件概率", matches, mixing)
+
+
 def verify():
+    classify_index_three()
     expected = (([0,4,6], (0,0)), ([0,12,21,27,30], (0,4)),
                 ([0,10,18,22,24], (0,0)), ([0,9,14,15], (2,4)))
     for row, (allowed, counts) in zip(profiles, expected, strict=True):
