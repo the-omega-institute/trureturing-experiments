@@ -83,3 +83,53 @@ There are now six coefficients free between $y$ and $b$. For each $z=\pm1$ take 
 The real implicit function theorem gives nearby profiles for each choice of lower data. There are only ten circles, so a common open parameter neighborhood suffices. The six kinetic roots of the original profile are simple. Nearby profiles keep the prescribed five zeros and a single extra zero near $\pi$, by simplicity, compactness away from the roots and convergence in the first derivative. The strict scalar signs persist, giving a positive gap on every circle. The raw lift criterion applies to these profiles with their prescribed common center values and linear derivative maps.
 
 Finally full transverse completion is closed locally on this parameter family. Use the linear raw lift above as a continuous choice of representatives. The disparity $m_0-m_+$ stays bounded away from zero. The cubic equation uniquely fixes the candidate invisible kinetic cubic $T$ by division by this difference. The quartic map from the invisible scalar cubic $h_0$ to $(m_+-m_0)h_0 Vk$ has a continuous left inverse on its image, since $V$ is the identity here. A converging sequence of completed data would thus have converging invisible corrections, satisfying both pairs of matching equations at the limit. This contradicts the failure of completion at the base example. This argument gives an open parameter neighborhood without a numerical radius. General two-step fourth-order feasibility remains open.
+
+## A full-torus gap from fifteen fixed circles
+
+For compatible ten-circle data for $(b,Y)$, a globally gapped raw extension exists exactly when the five-vector $(b,Y)$ never vanishes on the fifteen circles with at most two distinct coordinate phases. These are the ten measured pair circles and the five singleton circles with one coordinate evolving at rate $-4$ and the others at rate $1$. One may compute the five additional restrictions using any raw extension.
+
+Indeed, all six invisible triangle currents vanish precisely at these two-level points. For three phases the cyclic sum of their three difference sines is, up to sign, four times the product of the three half-difference sines. It vanishes if and only if two of the phases coincide. If there are three distinct phases, a triangle through the first coordinate and two other phase classes therefore has a nonzero current. With at most two distinct phases the product-one constraint gives the listed circles, since each pair of block sizes is coprime. All raw extensions consequently agree there.
+
+Elsewhere the thirty independent invisible coefficients, six for each of the five outputs, can vary the field value in any of its five directions. On an open chart where one particular triangle current is nonzero, solve the five equations of vanishing for the five coefficients of that current. The solutions are a smooth graph over four torus variables and the twenty-five remaining coefficients, of dimension twenty-nine. Its projection to the thirty-dimensional space of coefficients has measure zero, by the regularity of smooth maps from a lower-dimensional space. The charts admit a countable cover. If the fifteen fixed circles are gapped, almost every invisible correction avoids simultaneous zeros everywhere. Compactness gives a positive minimum and makes the set of good corrections open. This parameter choice concerns raw extensions. The full transverse jet equations can fix the same invisible coefficients uniquely.
+
+For the symmetric ten-circle example, one can calculate its determined singleton profile by a permutation-equivariant lift. Put $p=\sum_jz_j$. Express the even scalar using $1,\operatorname{Re}p,\operatorname{Re}\sum_jz_j^2,\operatorname{Re}(p^2),|p|^2$ and the odd kinetic vector using the projected imaginary parts of $z,z^2,zp,z\bar p$. The pair profiles determine coefficients in these bases by exact linear solution. On a singleton circle write the results as $b=B_1(\cos t)$ and $Y=w\sin t\,S_1(\cos t)$. The two polynomials have degrees eight and seven. Over $\mathbb Q(\sqrt5)$ the greatest common divisor of $B_1$ and $(1-x^2)S_1$ is one. All fifteen circles are therefore gapped. The example admits a globally gapped raw extension, and one such extension stays gapped under sufficiently small perturbations of its raw readings, using the continuous lift above with its invisible coefficients held fixed.
+
+The five additional circles also detect unwanted light zeros. On each of the intervals $[259/1000,261/1000]$ and $[354/1000,356/1000]$ the scalar polynomial is positive and the kinetic factor has opposite signs at the endpoints. The intervals avoid the uniform centers. Each gives two opposite angles on each singleton circle. These circles intersect only at the centers, so all raw extensions of the symmetric example have at least twenty additional overlap zeros. The sign certificates expand $(1+t)^8 B_1((a+bt)/(1+t))$ for each interval $[a,b]$ and find positive coefficients throughout. [Exact singleton reconstruction, polynomial gcd and signs](ch39-two-step-ten-circle-example.py)
+
+## Three light zeros on each of the fifteen circles
+
+The twenty extra singleton zeros depend on the chosen profiles. In the pair-circle construction replace $Q$ by
+$$
+ Q(x)=1+k(x-a)+3(x-a)^2-(x-a)^3
+$$
+and prescribe $b(2h)=-3$ in the seven scalar equations, keeping $k=-(3+\sqrt5)/2$ and the normalization $y'(0)=1$. The two equal outer masses are now $m=(14+10\sqrt5)/19>1$. The same interpolation enforces a fourth-order match on each of the ten pair circles. The middle mass differs from the equal outer first jets, so transverse fourth-order completion is still excluded.
+
+For a circle of either type write $Y=w\sin t\,S(\cos t)$ and $b=B(\cos t)$. At the middle $B(1)=1$. The outer light value is $B(\ell)=m$, where $\ell=a$ for a pair and $\ell=d$ for a singleton. Both types have $B(-1)<0$. Remove the outer root by setting $F(x)=S(x)/(x-\ell)$. In both cases $F$ is square-free, has no endpoint root and is coprime to $B$. On $(-1,1)$ the root counts of $F$ are respectively one and three. The sums of $\operatorname{sign}B$ over those roots are $-1$ and $-3$. For the counts the signed remainder sequence starts at $(F,F')$, and for the sign sums at $(F,F'B\bmod F)$. The sign variations at the two endpoints use exact arithmetic in $\mathbb Q(\sqrt5)$. Thus every other kinetic zero has the heavy sign, and all fifteen circles have a positive gap and only the three designated light species. The full-torus gap criterion gives a globally gapped raw extension. Any additional light species on such an extension would have to lie away from all fifteen circles. [Exact interpolation and root-sign queries](ch39-two-step-ten-circle-example.py)
+
+## A globally gapped three-species kernel that passes all ten circle matches
+
+For the second example above, take the explicit permutation-equivariant raw lift in the five scalar and four vector basis functions. Its kinetic zeros all lie on the fifteen two-level circles. It therefore has a positive gap on the whole torus, exactly three nondegenerate overlap zeros, and the same positive normalized velocity at all three. It passes the full fourth-order comparisons along each of the ten pair circles, while its mixed four-dimensional jet fails the paired first-jet test.
+
+To locate every kinetic zero put $p=\sum z_j$ and write $Y=P\operatorname{Im}(A z+D z^2)$ componentwise, with $A=a_0+Ep+F\bar p$. Interpolation on the pair circle gives
+$$
+ (a_0,D,E,F)=\left(\frac{61+11\sqrt5}{38},-\frac{6+7\sqrt5}{19},
+ \frac{-1+2\sqrt5}{19},\frac{11-3\sqrt5}{190}\right).
+$$
+At a kinetic zero the five imaginary parts have a common value $k$. Every coordinate phase $z$ then solves $Dz^4+Az^3-2ikz^2-\bar A z-D=0$. Its four roots counted with multiplicity have product $-1$ and sum $-A/D$.
+
+If four phases are distinct, the repeated one must be $-1$, since the torus product is one. The root sum gives $(D+E)p+F\bar p=-(a_0+D)$. The coefficients imply $p$ is real. The other three unit phases have product one and real sum, so their cubic has real coefficients. They are $1,e^{it},e^{-it}$, hence $\cos t=(p+1)/2$. The exact weights give $(p+1)/2>1$.
+
+For three distinct phases the multiplicity partitions are $(3,1,1)$ and $(2,2,1)$. In the first case let $z=e^{it}$ be the tripled phase and $U$ the sum of the other two. Their product is $z^{-3}$ and the fourth quartic root is $-z^2$. In the second case let $z$ be the product of the two doubled phases and $U$ their sum. The singleton is $z^{-2}$ and the fourth root is $-z$. The root-sum equations in the respective cases are
+$$
+ (D+E)p+F\bar p=D(2z+z^2)-a_0,\quad U=p-3z,
+$$
+$$
+ (D+2E)p+2F\bar p=D(2z-z^{-2})-2a_0,\quad U=(p-z^{-2})/2 .
+$$
+Both real-linear equations for $p$ are invertible. With $x=\cos t$ write the resulting $U=u(x)+i\sin(t)v(x)$. At a nonreal $z$ the product constraints $U=z^{-3}\bar U$ and $U=z\bar U$ respectively require
+$$
+ (1+2x)u+(1+x)(2x-1)v=0,\qquad (1+x)v-u=0 .
+$$
+The first polynomial has degree three and the second has degree two. Each has exactly one root in $(-1,1)$. At that root $u^2+(1-x^2)v^2-4$ is strictly positive, although a sum of two unit phases must have modulus at most two. At $z=1$ both sums also have modulus greater than two. At $z=-1$ both products are $-1$, requiring the real part of $U$ to vanish, and both give $u(-1)\ne0$. The root counts and signs follow from signed remainder sequences over $\mathbb Q(\sqrt5)$. This exhausts all partitions with at least three distinct phases. [Exact phase classification and light counting](ch39-two-step-ten-circle-example.py)
+
+The same open perturbation argument applies at this second example. Its six by six implicit determinant reduces to 77 modulo 101 and 136 modulo 181. Use the continuous raw lifting construction for small independent changes in the two masses and the eight relative gradient coordinates, keeping the invisible correction of this explicit lift fixed. Near each of its three light zeros the kinetic derivative is invertible, so the prescribed zero remains unique there under small perturbations. Away from these neighborhoods the original overlap operator has no zero on a compact set, and the original raw gap is positive everywhere. Both properties persist. Thus three distinct light masses and two independent relative gradients are possible within an open family of globally gapped three-species examples that pass the ten circle matches and fail full transverse fourth-order completion. Unrestricted full fourth-order feasibility is still open.
