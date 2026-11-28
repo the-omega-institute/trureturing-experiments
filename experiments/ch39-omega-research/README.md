@@ -515,7 +515,7 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
-本图更新于 2026 年 11 月 28 日。书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
+本图更新于 2026 年 11 月 29 日。书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
 
 **4/4 问有模型内结果。依原书标准，从同一主联络无事后拟合地完整推出的有 0/4。**
 
@@ -526,6 +526,16 @@ python3 ch39-proton-all-vacua-floor.py
                          |
                          v
 19 点贝伦德球壳 + 黎曼正零点的实际高度
+    |
+    +-- 同三个高度、同一规范流 -> 选择哪种质量谱会改变一个可检验的符号
+    |     2346292、2346312、4000011，等权五场，动量平方 0 -> 1
+    |     十九站原谱给 -0.0746255；三射线十六重谱给 +0.00279422
+    |     同一批重 Dirac 场 -> 加共同质量源 -> 牛顿曲率的混合响应也给相反号
+    |                                ^
+    |     原壳五条闭路 -> 有理五场质量源 ┘
+    |       有限阶相位最长 120 步，误差增益 23/24；四步读法的误差增益至少 6.38e13
+    |       同一跳跃生成元 + 一绕/两绕已能实现五场方向；速率由指定读数校准
+    |     待解  由同一极小圆弧物质作用选出质量块、顶角与跳率
     |
     +-- 同一未知源，逐线读取五荷谱占据
     |     两壳的十种“荷 × 高度”设置 -> 任取八种，恰恢复 121 个字符内实坐标
