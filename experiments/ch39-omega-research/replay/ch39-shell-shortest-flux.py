@@ -234,22 +234,111 @@ def certify_grid():
                 walk.extend(links[i,j][1:])
             assert path_phase(walk) == (-1, 1)
     print("十二分之一圈、三分之一圈的最短原边数", len(SHORT)-1, len(THIRD)-1)
-    print("精确实现同一三分之一圈的方胞数、单条有效边长度上界", 9, 82)
+    print("经极点插入完整闭路的构造，方胞数与最长有效边", 9, 82)
 
 
-def check_original_transport():
+def split_sixty_degree_loops():
+    # 每个片段略去共同的出发点 14，末尾仍回到 14。
+    short = (4, 13, 12, 16, 14)
+    repeated = (4,) + (6, 7, 8) * 4 + (2, 14)
+    triangle = (3, 8, 2, 14)
+    segments = (short, short, (4, 13, 12, 16, 2, 14), repeated, triangle, (3, 17, 16, 2, 14))
+    prefix, suffix = {}, {}
+    for first in (short, repeated, triangle):
+        rest = list(segments)
+        rest.remove(first)
+        loop = (POLE,) + first + sum(rest, ())
+        for rotation in range(3):
+            path = tuple(sites.index(sites[i][rotation:] + sites[i][:rotation]) for i in loop)
+            assert len(path) == 41 and path_phase(path) == (1, 1)
+            i = path[3]
+            assert i not in prefix
+            prefix[i], suffix[i] = path[:4], path[3:]
+    return prefix, suffix
+
+
+def certify_optimal_grid():
+    prefix, suffix = split_sixty_degree_loops()
+    grid = ((1, 2, 5), (6, 7, 8), (11, 12, 18))
+    assert set(prefix) == {i for row in grid for i in row}
+
+    def site(x, y):
+        return grid[y % 3][x % 3]
+
+    def marked(x, y):
+        return int((x-y) % 3 == 0)
+
+    links = {}
+    edge_lengths = Counter()
+    for y in range(3):
+        for x in range(3):
+            i = site(x, y)
+            right = (site(x+1, y), marked(x, y-1) - marked(x, y))
+            up = (site(x, y+1), marked(x, y) - marked(x-1, y))
+            for j, exponent in (right, up):
+                if exponent == 1:
+                    path = suffix[i] + prefix[j][1:]
+                elif exponent == -1:
+                    path = (suffix[j] + prefix[i][1:])[::-1]
+                else:
+                    path = prefix[i][::-1] + prefix[j][1:]
+                assert (path[0], path[-1]) == (i, j)
+                links[i, j], links[j, i] = path, path[::-1]
+                edge_lengths[len(path)-1] += 1
+    assert len(links) == 36 and edge_lengths == {40: 12, 6: 6}
+
+    # 从原边型重算每个方胞的整数 c=x[15]−2*x[19]，取反向时变号。
+    _, _, _, tagged = type_data()
+    c_step = {}
+    c_weights = {15: 1, 19: -2}
+    for i, j, tag, sign in tagged:
+        value = sign * c_weights.get(tag, 0)
+        c_step[i, j], c_step[j, i] = value, -value
+
+    walks = []
+    face_data = Counter()
+    boundary_use = Counter()
+    for y in range(3):
+        for x in range(3):
+            i = site(x, y)
+            boundary = (i, site(x+1, y), site(x+1, y+1), site(x, y+1), i)
+            walk = [i]
+            for edge in pairwise(boundary):
+                walk.extend(links[edge][1:])
+                boundary_use[edge] += 1
+            assert path_phase(walk) == (-1, 1)
+            c = sum(c_step[edge] for edge in pairwise(walk))
+            assert c == (8 if marked(x, y) else -4)
+            face_data[len(walk)-1, c] += 1
+            walks.append(walk)
+    assert set(boundary_use) == set(links) and all(count == 1 for count in boundary_use.values())
+    assert face_data == {(160, 8): 3, (92, -4): 6}
+    print("最优九站格，有效边长度与条数", dict(edge_lengths))
+    print("方胞的（长度，c）与个数", dict(face_data))
+    return walks
+
+
+def check_original_transport(grid_walks=()):
     edge_phases = {(i, j): z for i, j, _, z in geo["edges"]}
+    third_turn = acb(-arb(1)/2, arb(3).sqrt()/2)
     for index in (2345698, 2346228):
         clocks = geo["phases"](acb.zeta_zero(index).imag)
-        for path, target in ((SHORT, acb(arb(3).sqrt()/2, arb(1)/2)),
-                             (THIRD, acb(-arb(1)/2, arb(3).sqrt()/2))):
+        def transport(path):
             u = acb(1)
             for i, j in pairwise(path):
                 edge = tuple(sorted((i, j)))
                 z = edge_phases[edge] * clocks.get(edges[edge], 1)
                 u *= z if i < j else z.conjugate()
+            return u
+
+        for path, target in ((SHORT, acb(arb(3).sqrt()/2, arb(1)/2)), (THIRD, third_turn)):
+            u = transport(path)
             assert u.overlaps(target) and u.rad() < arb("1e-40")
         print("原边区间算术核对实际零点", index)
+        if grid_walks:
+            balls = [transport(path) for path in grid_walks]
+            assert all(u.contains(third_turn) and u.rad() < arb("4e-47") for u in balls)
+            print("九个方胞相位的最大球半径上界", max(u.rad().upper() for u in balls))
 
 
 def certify_characters():
@@ -273,5 +362,5 @@ def certify_characters():
 if __name__ == "__main__":
     certify_grid()
     certify_lengths()
-    check_original_transport()
+    check_original_transport(certify_optimal_grid())
     certify_characters()

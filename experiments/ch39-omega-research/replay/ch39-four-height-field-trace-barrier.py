@@ -34,8 +34,7 @@ def positive_half(terms,split,radius):
     raise AssertionError("分段未覆盖分界点")
 
 
-def verify():
-    ctx.prec=320
+def four_height_weights():
     graph=order["graph"]
     heights=[acb.zeta_zero(n).imag for n in NODES]
     offset=graph["soft"]["point"]["study"]["offset"]
@@ -44,6 +43,13 @@ def verify():
     beta=[arb(1) if i==1 else denominators[1]/d for i,d in enumerate(denominators)]
     assert all(sum(b*x**k for b,x in zip(beta,delta)).contains(0) for k in range(3))
     assert 19*(abs(beta[0])+abs(beta[3]))<arb(".01")
+    return heights, beta
+
+
+def verify():
+    ctx.prec=320
+    graph=order["graph"]
+    heights,beta=four_height_weights()
     coeff=tuple(a-2*b for a,b in zip(order["COLOR_WEAK"],order["HYPERCHARGE"]))
     assert coeff==(3,-1,1,-1,-2)
     radius=arb(1)/50
