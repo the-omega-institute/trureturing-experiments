@@ -67,16 +67,11 @@ def verify_selection(shell):
             return valid
 
 
-def verify():
-    shell = load("three-ray-chiral-boundary")
-    ctx.prec = 320
-    verify_selection(shell)
-    ks = {n:count(prefixes(levels(shell,n,6)[1],32),BANDS) for n in TARGETS}
-    print("目标谱给出的预测计数",ks,flush=True)
+def compare(priors):
     geometry = load("three-share-energy-interval")
     entropy = load("one-of-nineteen-forward")
     locate = load("three-share-forward-feasibility")["locate"]
-    shared = load("two-share-global-forward")["context"](TARGETS,20)
+    shared = load("two-share-global-forward")["context"](tuple(priors),20)
     *_,baseline,increments,loss = shared
     small = (baseline+sum(increments[i] for i in geometry["LINES"]))/20+loss
     assert small<1
@@ -84,10 +79,10 @@ def verify():
     beta = [v/(2*arb.pi()) for v in model["beta"]]
     low,high = arb(10)**13,arb(10)**17
     selected,available = [],[]
-    for heavy,k in ks.items():
+    for heavy,q in priors.items():
         point,mz = geometry["setup"](heavy,batch_context=shared)
-        roots,boxes = entropy["search"](point,(arb(k)/(19-k)).log()) if 0<k<19 else ([],0)
-        print("目标、计数、内点数、覆盖盒",heavy,k,len(roots),boxes,flush=True)
+        roots,boxes = entropy["search"](point,(q/(1-q)).log()) if 0<q<1 else ([],0)
+        print("目标、参考概率、内点数、覆盖盒",heavy,q.str(8),len(roots),boxes,flush=True)
         for s in roots:
             energy,common = point(s,common_readout=True)
             ell = (energy/mz).log()
@@ -103,6 +98,16 @@ def verify():
         if witness is not None:
             available.append(heavy)
         print("放开计数高能域、覆盖或见证前盒数",heavy,witness is not None,boxes,flush=True)
+    return selected,available
+
+
+def verify():
+    shell = load("three-ray-chiral-boundary")
+    ctx.prec = 320
+    verify_selection(shell)
+    ks = {n:count(prefixes(levels(shell,n,6)[1],32),BANDS) for n in TARGETS}
+    print("目标谱给出的预测计数",ks,flush=True)
+    selected,available = compare({n:arb(k)/19 for n,k in ks.items()})
     assert list(ks.values()) == [7,2,7,4,7,5,6,6,7,5,7,2]
     assert not selected and available == [2346136,2346144]
     print("选中、全部高能、漏选",selected,available,sorted(set(available)-set(selected)),flush=True)

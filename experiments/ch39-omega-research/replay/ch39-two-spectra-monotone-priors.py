@@ -19,7 +19,7 @@ def probabilities():
     context = load("two-share-global-forward")["context"](TARGETS,20)
     *_,baseline,increments,loss = context
     assert (baseline+sum(increments[i] for i in model["LINES"]))/20+loss < 1
-    bounds = [arb(".477"),arb(".261")]
+    bounds = [arb(".480"),arb(".256")]
     for index,heavy in enumerate(TARGETS):
         point,_ = model["setup"](heavy,batch_context=context)
         def accept(span):
