@@ -72,6 +72,29 @@ def verify_quadratic_projection(prime):
     print(f"Prime {prime}: projected quartic span 96, with quadratic forms 105.")
 
 
+def verify_paired_first_jet(prime):
+    # Cubic frequency powers after eliminating the fifth tangent coordinate.
+    coordinates = np.vstack((np.eye(4, dtype=int), -np.ones(4, dtype=int)))
+    frequencies = list(coordinates) + [
+        coordinates[i] + coordinates[j] for i, j in combinations(range(5), 2)
+    ]
+    cubics = list(combinations_with_replacement(range(4), 3))
+    quadratics = list(combinations_with_replacement(range(4), 2))
+    powers = np.array([
+        [6 // prod(factorial(alpha.count(i)) for i in range(4))
+         * prod(v[i] for i in alpha) for v in frequencies]
+        for alpha in cubics
+    ])
+    blocks = np.kron(np.eye(4, dtype=int), powers)
+    products = np.array([
+        [tuple(sorted((j, *beta))) == alpha for beta in quadratics]
+        for j in range(4) for alpha in cubics
+    ])
+    assert modular_rank(powers, prime) == 14
+    assert modular_rank(np.column_stack((blocks, products)), prime) == 65
+    print(f"Prime {prime}: paired cubic span 14, augmented vector rank 65.")
+
+
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
     # Jets use x=ik. Specialize i and the fifth root in the same finite field.
     imaginary = next(j for j in range(2, prime) if (j*j + 1) % prime == 0)
@@ -224,3 +247,4 @@ if __name__ == "__main__":
     for p, zeta in [(31, 2), (101, 95), (181, 42)]:
         verify(p, zeta)
         verify_quadratic_projection(p)
+        verify_paired_first_jet(p)
