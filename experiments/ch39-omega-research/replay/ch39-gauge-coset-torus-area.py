@@ -84,7 +84,7 @@ def light_count(size, i, j, charge):
     return a_lo + max(0,c_lo-b_hi), a_hi + max(0,c_hi-b_lo)
 
 
-def cover(last=4096):
+def cover(last=4096, *, possible_at_256=None):
     ctx.prec = 160
     assert len(edges) == 135 and len(right) == 3 and len(left) == 16
     assert set(i for i,j in clocks).isdisjoint(right)
@@ -104,7 +104,9 @@ def cover(last=4096):
                     break
                 definite = definite and low == high == 3
             else:
-                if definite:
+                if size == 256 and possible_at_256 is not None and not possible_at_256(i,j):
+                    continue
+                if definite and (possible_at_256 is None or size >= 256):
                     inside += 1
                 else:
                     uncertain.append((i,j))
