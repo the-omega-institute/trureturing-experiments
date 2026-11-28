@@ -5,6 +5,21 @@ from runpy import run_path
 import sympy as sp
 from flint import arb, arb_mat, ctx
 
+def response(coeff,direction,period=48):
+    kept = [mask-1 for mask in range(1, 16) if mask.bit_count() != 1]
+    index = {a: i for i, a in enumerate(kept)}
+
+    matrix = arb_mat(11, 11)
+    for (a, b, delta), weight in coeff.items():
+        if a in index and b in index:
+            phase = sum(k*s for k, s in zip(direction, delta))
+            matrix[index[a], index[b]] += weight*(arb.pi()*phase/period).cos()
+    rhs = arb_mat(11, 1)
+    rhs[index[14], 0] = arb(5)/4
+    return (-240*rhs.transpose()*matrix.solve(rhs))[0, 0]
+
+
+
 def verify():
     coeff = run_path(str(Path(__file__).with_name("ch39-regge-fierz-pauli.py")))["coefficients"]()
     x, y, z = sp.symbols("x y z")
@@ -42,20 +57,7 @@ def verify():
     print("全体静态方向的有限项两端与差",*bounds,bounds[1]-bounds[0])
 
     ctx.prec = 192
-    kept = [mask-1 for mask in range(1, 16) if mask.bit_count() != 1]
-    index = {a: i for i, a in enumerate(kept)}
-
-    def response(direction):
-        matrix = arb_mat(11, 11)
-        for (a, b, delta), weight in coeff.items():
-            if a in index and b in index:
-                phase = sum(k*s for k, s in zip(direction, delta))
-                matrix[index[a], index[b]] += weight*(arb.pi()*phase/48).cos()
-        rhs = arb_mat(11, 1)
-        rhs[index[14], 0] = arb(5)/4
-        return (-240*rhs.transpose()*matrix.solve(rhs))[0, 0]
-
-    difference = response((7, 1, -1, -7)) - response((5, 5, -5, -5))
+    difference = response(coeff,(7, 1, -1, -7)) - response(coeff,(5, 5, -5, -5))
     assert arb("0.04643391207198") < difference < arb("0.04643391207200")
     print(difference.str(17))
 
