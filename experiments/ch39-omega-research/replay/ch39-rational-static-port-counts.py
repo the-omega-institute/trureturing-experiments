@@ -37,15 +37,15 @@ def powers(a, b, maximum=12):
     return values
 
 
-def double_winding(pairs):
+def double_winding(pairs, winding):
     basis = ((354, 5), (719, 34), (2109, 106), (2181, 52), (2235, 76))
-    values = {pair: powers(*pair, maximum=24) for pair in pairs}
+    values = {pair: powers(*pair, maximum=12*winding) for pair in pairs}
     def column(pair):
         v = values[pair]
         result = []
         for q in source["CHARGES"]:
-            assert v[4*q][0] == v[2*q][0] == 1
-            result.append((v[4*q][1]-v[2*q][1])/36)
+            assert v[2*winding*q][0] == v[winding*q][0] == 1
+            result.append((v[2*winding*q][1]-v[winding*q][1])/36)
         return result
 
     matrix = fmpq_mat([column(pair) for pair in basis]).transpose()
@@ -66,18 +66,13 @@ def double_winding(pairs):
     count = lcm(*(int(v.denominator) for v in probability))
     assert sum(v*count for v in probability) == count
     amplitude = 1/total
-    print("二绕与四绕的精确最优有理倍率（十进制近似）", float(amplitude))
+    print("第一、第二绕数及精确最优倍率的十进制近似", winding, 2*winding, float(amplitude))
     print("所列五类制备概率的最小共同分母", count)
-    assert len(str(count)) == 241
-    assert fmpq(15331214252, 10**21) < amplitude < fmpq(15331214253, 10**21)
     print("概率分母的十进制位数", len(str(count)))
+    return amplitude, count
 
 
-def cancel_clocks():
-    indices = (2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15, 17, 18, 19, 20, 21, 22,
-               23, 24, 25, 26, 27, 28, 29, 31, 33, 34, 37, 38, 42, 44, 45, 46, 47,
-               55, 56, 57, 59, 61, 62, 63, 66, 67, 74)
-    frequencies = sorted({q*k for q in source["CHARGES"] for k in range(1, 5)})
+def cancel_clocks(indices, frequencies, minimum_weight):
     columns = []
     for n in indices:
         phases = shell["geo"]["phases"](acb.zeta_zero(n).imag)
@@ -90,15 +85,33 @@ def cancel_clocks():
     assert len(columns) == 1+4*len(frequencies)
     target = arb_mat([[1]]+[[0]]*(len(columns)-1))
     weights = arb_mat(columns).transpose().solve(target)
-    assert all(w > arb(".0000139") for w in weights.entries())
-    print("可同时消去一至四绕钟项的实际正零点数", len(columns))
+    assert all(w > arb(minimum_weight) for w in weights.entries())
+    print("消去钟项的实际正零点数", len(columns))
 
 
 def verify():
     ctx.prec = 256
-    cancel_clocks()
+    indices = (2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15, 17, 18, 19, 20, 21, 22,
+               23, 24, 25, 26, 27, 28, 29, 31, 33, 34, 37, 38, 42, 44, 45, 46, 47,
+               55, 56, 57, 59, 61, 62, 63, 66, 67, 74)
+    frequencies = sorted({q*k for q in source["CHARGES"] for k in range(1, 5)})
+    cancel_clocks(indices, frequencies, ".0000139")
     pairs = primitive_pairs()
-    double_winding(pairs)
+    amplitude, count = double_winding(pairs, 2)
+    assert len(str(count)) == 241
+    assert fmpq(15331214252, 10**21) < amplitude < fmpq(15331214253, 10**21)
+    quotient_indices = (1, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 16, 21, 22, 24, 25,
+                        28, 29, 32, 33, 34, 38, 39, 45, 48, 51, 53, 59, 60)
+    cancel_clocks(quotient_indices, (6, 12, 18, 24, 36, 48, 72), ".00205")
+    quotient_amplitude, quotient_count = double_winding(pairs, 6)
+    assert fmpq(159347725, 10**14) < quotient_amplitude < fmpq(159347727, 10**14)
+    assert len(str(quotient_count)) == 771 and quotient_count > count
+    # Z6 中心经三种因子各自的试探荷投影。只保留 U(1) 时六个剩余类只有一个合法。
+    signed_charges = (1, -4, 2, -3, 6)
+    weak = (1, 0, 0, 1, 0)
+    triality = (1, -1, -1, 0, 0)
+    assert all((q+3*s+2*t) % 6 == 0 for q, s, t in zip(signed_charges, weak, triality))
+    assert [k for k in range(6) if all(k*q % 6 == 0 for q in signed_charges)] == [0]
     columns = [powers(a, b, maximum=18) for a, b in pairs]
     assert len(columns) == 19
     classes = sorted(set(c[1][0] for c in columns))
