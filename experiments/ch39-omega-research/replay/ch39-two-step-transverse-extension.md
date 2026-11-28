@@ -50,3 +50,24 @@ The ten values $H(w,w)$ specify an arbitrary quadratic form by the [invertible d
 ## Remote zero signs on radial circles
 
 Suppose both heavy velocities are scalar in the common light frame. At unequal light masses the [transverse profile bound](ch39-two-step-heavy-velocities.md) gives at least four circles on which the kinetic vector stays on its tangent line $\mathbb R Vw$ everywhere. Outside the fifteen possible shared gradient shapes that bound gives at least six such circles. On each write $Y(tw)=y(t)Vw$. The three light zeros have positive derivatives $y'=m_s$. Let $p$ of the two heavy scalar derivatives be strictly positive. There are at least $3+p$ upward crossings. Between consecutive upward crossings a periodic scalar has a downward crossing. The trigonometric polynomial has finitely many zeros because its light derivatives are nonzero. At most $2-p$ uniform centers can account for downward crossings. Thus every radial circle contains at least $1+2p$ distinct kinetic zeros away from the five centers, including when a remaining heavy derivative vanishes. These points from different circles are distinct: a noncentral point has two unequal coordinate values, and its unique two-element block identifies the circle. Consequently at least $4(1+2p)$ such points occur, or $6(1+2p)$ outside the fifteen shared patterns. A gapped kernel with exactly the three light overlap zeros needs $b=-B<0$ at every one of these additional kinetic zeros. Satisfying these signs on the circles leaves the gap and possible additional zeros elsewhere on the torus to check.
+
+## Ten gapped circle matches can all miss a transverse obstruction
+
+Use $h=4\pi/5$, $a=\cos h=-(1+\sqrt5)/4$, $d=\cos(2h)=(\sqrt5-1)/4$. Take the same scalar $b(t)=P(\cos t)$ on every circle and the kinetic vector $Y(tw)=y(t)w$. Set
+$$
+ k=-\frac{3+\sqrt5}{2},\quad Q(x)=1+k(x-a)+10(x-a)^2,\quad
+ S(x)=\frac{(x-a)(x-d)Q(x)}{(1-a)(1-d)Q(1)},\qquad y(t)=\sin t\,S(\cos t).
+$$
+The quadratic is positive everywhere since $k^2<40$. The only kinetic zeros are $0,\pm h,\pm2h,\pi$ modulo $2\pi$. The central derivative is one. At both outer lights the slope is $m=(15\sqrt5-29)/426\in(0,1)$. Also $y''(h)=0$, since $k=3a/(2(1-a^2))-1/(a-d)$.
+
+Choose the real polynomial $P$ of degree at most six by the following seven linear equations for $b$. Evenness gives the remaining parity-related conditions:
+$$
+ b(0)=1,\quad b(h)=m,\quad b(2h)=-2,\quad b'(h)=b'(2h)=0,
+$$
+$$
+ b''(h)-m b''(0)=\frac{y'''(h)-m y'''(0)}{3},\qquad
+ b'''(h)=\frac{y''''(h)}4.
+$$
+The equations have an invertible coefficient matrix over $\mathbb Q(\sqrt5)$ after cancelling the common sine factors in the odd derivatives. They give $b(\pi)=(510363\sqrt5-1159885)/2573750<0$. For exact evaluation, the derivative of $\sin t\,T(\cos t)$ is $xT-(1-x^2)T'$ at $x=\cos t$, and the derivative of $T(\cos t)$ is $-\sin t\,T'$. [Exact matrix, mass and sign certificate](ch39-two-step-ten-circle-example.py)
+
+These equations give $y(t\pm h)=[b(t\pm h)/b(t)]y(t)+O(t^5)$, by differentiating the product through fourth order. At both heavies and at the extra zero $\pi$ the scalar is negative. Compactness therefore gives a positive gap on every circle and exactly the three desired overlap zeros on each. The scalar has zero first derivative at all five centers, and the kinetic derivatives at each center are common scalar multiples of $w$. The construction above gives one four-dimensional two-step raw symbol realizing all ten profiles together. At the lights its normalized velocity is the identity. Moreover, every raw lift has zero scalar gradient at both outer lights because the directions span the tangent space. The two outer scalar first jets thus coincide while the middle mass is different. The [paired first-jet obstruction](ch39-three-step-fifth-jet.md#coinciding-scalar-first-jets-at-any-pair-of-light-centers) excludes a full four-dimensional fourth-order match for any extension of these data. The example certifies its gap on the ten circles.
