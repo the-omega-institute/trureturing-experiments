@@ -105,3 +105,31 @@ $$
 and prescribe $b(2h)=-3$ in the seven scalar equations, keeping $k=-(3+\sqrt5)/2$ and the normalization $y'(0)=1$. The two equal outer masses are now $m=(14+10\sqrt5)/19>1$. The same interpolation enforces a fourth-order match on each of the ten pair circles. The middle mass differs from the equal outer first jets, so transverse fourth-order completion is still excluded.
 
 For a circle of either type write $Y=w\sin t\,S(\cos t)$ and $b=B(\cos t)$. At the middle $B(1)=1$. The outer light value is $B(\ell)=m$, where $\ell=a$ for a pair and $\ell=d$ for a singleton. Both types have $B(-1)<0$. Remove the outer root by setting $F(x)=S(x)/(x-\ell)$. In both cases $F$ is square-free, has no endpoint root and is coprime to $B$. On $(-1,1)$ the root counts of $F$ are respectively one and three. The sums of $\operatorname{sign}B$ over those roots are $-1$ and $-3$. For the counts the signed remainder sequence starts at $(F,F')$, and for the sign sums at $(F,F'B\bmod F)$. The sign variations at the two endpoints use exact arithmetic in $\mathbb Q(\sqrt5)$. Thus every other kinetic zero has the heavy sign, and all fifteen circles have a positive gap and only the three designated light species. The full-torus gap criterion gives a globally gapped raw extension. Any additional light species on such an extension would have to lie away from all fifteen circles. [Exact interpolation and root-sign queries](ch39-two-step-ten-circle-example.py)
+
+## A globally gapped three-species kernel that passes all ten circle matches
+
+For the second example above, take the explicit permutation-equivariant raw lift in the five scalar and four vector basis functions. Its kinetic zeros all lie on the fifteen two-level circles. It therefore has a positive gap on the whole torus, exactly three nondegenerate overlap zeros, and the same positive normalized velocity at all three. It passes the full fourth-order comparisons along each of the ten pair circles, while its mixed four-dimensional jet fails the paired first-jet test.
+
+To locate every kinetic zero put $p=\sum z_j$ and write $Y=P\operatorname{Im}(A z+D z^2)$ componentwise, with $A=a_0+Ep+F\bar p$. Interpolation on the pair circle gives
+$$
+ (a_0,D,E,F)=\left(\frac{61+11\sqrt5}{38},-\frac{6+7\sqrt5}{19},
+ \frac{-1+2\sqrt5}{19},\frac{11-3\sqrt5}{190}\right).
+$$
+At a kinetic zero the five imaginary parts have a common value $k$. Every coordinate phase $z$ then solves $Dz^4+Az^3-2ikz^2-\bar A z-D=0$. Its four roots counted with multiplicity have product $-1$ and sum $-A/D$.
+
+If four phases are distinct, the repeated one must be $-1$, since the torus product is one. The root sum gives $(D+E)p+F\bar p=-(a_0+D)$. The coefficients imply $p$ is real. The other three unit phases have product one and real sum, so their cubic has real coefficients. They are $1,e^{it},e^{-it}$, hence $\cos t=(p+1)/2$. The exact weights give $(p+1)/2>1$.
+
+For three distinct phases the multiplicity partitions are $(3,1,1)$ and $(2,2,1)$. In the first case let $z=e^{it}$ be the tripled phase and $U$ the sum of the other two. Their product is $z^{-3}$ and the fourth quartic root is $-z^2$. In the second case let $z$ be the product of the two doubled phases and $U$ their sum. The singleton is $z^{-2}$ and the fourth root is $-z$. The root-sum equations in the respective cases are
+$$
+ (D+E)p+F\bar p=D(2z+z^2)-a_0,\quad U=p-3z,
+$$
+$$
+ (D+2E)p+2F\bar p=D(2z-z^{-2})-2a_0,\quad U=(p-z^{-2})/2 .
+$$
+Both real-linear equations for $p$ are invertible. With $x=\cos t$ write the resulting $U=u(x)+i\sin(t)v(x)$. At a nonreal $z$ the product constraints $U=z^{-3}\bar U$ and $U=z\bar U$ respectively require
+$$
+ (1+2x)u+(1+x)(2x-1)v=0,\qquad (1+x)v-u=0 .
+$$
+The first polynomial has degree three and the second has degree two. Each has exactly one root in $(-1,1)$. At that root $u^2+(1-x^2)v^2-4$ is strictly positive, although a sum of two unit phases must have modulus at most two. At $z=1$ both sums also have modulus greater than two. At $z=-1$ both products are $-1$, requiring the real part of $U$ to vanish, and both give $u(-1)\ne0$. The root counts and signs follow from signed remainder sequences over $\mathbb Q(\sqrt5)$. This exhausts all partitions with at least three distinct phases. [Exact phase classification and light counting](ch39-two-step-ten-circle-example.py)
+
+The same open perturbation argument applies at this second example. Its six by six implicit determinant reduces to 77 modulo 101 and 136 modulo 181. Use the continuous raw lifting construction for small independent changes in the two masses and the eight relative gradient coordinates, keeping the invisible correction of this explicit lift fixed. Near each of its three light zeros the kinetic derivative is invertible, so the prescribed zero remains unique there under small perturbations. Away from these neighborhoods the original overlap operator has no zero on a compact set, and the original raw gap is positive everywhere. Both properties persist. Thus three distinct light masses and two independent relative gradients are possible within an open family of globally gapped three-species examples that pass the ten circle matches and fail full transverse fourth-order completion. Unrestricted full fourth-order feasibility is still open.
