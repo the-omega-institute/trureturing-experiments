@@ -13,7 +13,7 @@ def load(name):
     return run_path(str(ROOT/f"ch39-{name}.py"))
 
 
-def weights(graph,number):
+def sector_spectrum(graph,number):
     sites = graph["geo"]["sites"]
     rotation = [sites.index((y,z,x)) for x,y,z in sites]
     cycles = []
@@ -23,7 +23,6 @@ def weights(graph,number):
             cycles.append([i] if i==j else [i,j,k])
     h = acb.zeta_zero(number).imag
     matrix = graph["laplacian"](1,h)
-    folded_center = 15-arb(23)/75*arb(2)**-20/(h*h+graph["soft"]["point"]["study"]["offset"])
     omega = acb(-arb(1)/2,arb(3).sqrt()/2)
     out = {}
     for sector in range(3):
@@ -35,9 +34,15 @@ def weights(graph,number):
         levels = sorted((e.real for e in eig),key=lambda x:float(x.mid()))
         assert all(a<b for a,b in zip(levels,levels[1:]))
         for rank,e in enumerate(levels,1):
-            out[sector,rank] = (e*(e-folded_center))**2
+            out[sector,rank] = e
     assert len(out)==19
-    return out
+    return h,out
+
+
+def weights(graph,number):
+    h,levels = sector_spectrum(graph,number)
+    center = 15-arb(23)/75*arb(2)**-20/(h*h+graph["soft"]["point"]["study"]["offset"])
+    return {key:(e*(e-center))**2 for key,e in levels.items()}
 
 
 @cache
