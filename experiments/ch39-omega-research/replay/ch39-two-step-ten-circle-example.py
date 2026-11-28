@@ -55,6 +55,58 @@ def verify_perturbations(kinetic, scalar, prime, root):
     print(prime, "six-variable implicit determinant:", determinant)
 
 
+def verify_singleton_circles(kinetic, scalar):
+    """Extend the symmetric base profiles from the pair to the singleton orbit."""
+    x = kinetic.gens[0]
+    root = sp.sqrt(5)
+    field = sp.QQ.algebraic_field(root)
+
+    def basis(size):
+        high, low = 5-size, size
+
+        def cosine(n):
+            return sp.chebyshevt(abs(n), x)
+
+        def sine(n):
+            return sp.sign(n)*sp.chebyshevu(abs(n)-1, x) if n else 0
+
+        # Re p, Re sum(z_i^2), Re(p^2), |p|^2 with p=sum z_i.
+        scalars = [1, high*cosine(size)+low*cosine(size-5),
+                   high*cosine(2*size)+low*cosine(2*size-10),
+                   high**2*cosine(2*size)+2*high*low*cosine(2*size-5)+low**2*cosine(2*size-10),
+                   high**2+low**2+2*high*low*cosine(5)]
+        # Difference between the two component levels, divided by 5 sin(t).
+        vectors = [(sine(size)-sine(size-5))/5, (sine(2*size)-sine(2*size-10))/5,
+                   (high*sine(2*size)+(low-high)*sine(2*size-5)-low*sine(2*size-10))/5, sine(5)]
+        return [[sp.Poly(f, x, extension=root) for f in group] for group in (scalars, vectors)]
+
+    pair, single = basis(2), basis(1)
+    determined = []
+    for target, pairs, singles in zip([scalar, kinetic], pair, single):
+        inputs = sp.Matrix([[poly.nth(i) for poly in pairs] for i in range(7)])
+        rhs = sp.Matrix([target.nth(i) for i in range(7)])
+        matrix = DomainMatrix.from_Matrix(inputs).convert_to(field)
+        values = DomainMatrix.from_Matrix(rhs, extension=True).convert_to(field)
+        pivots = matrix.transpose().rref()[1]
+        chosen = matrix.extract(pivots, range(len(pairs)))
+        coefficients = chosen.inv()*values.extract(pivots, [0])
+        assert matrix*coefficients == values
+        determined.append(sum((poly*c for poly, c in zip(singles, coefficients.to_Matrix())), target*0))
+
+    b, f = determined
+    assert (b.degree(), f.degree()) == (8, 7)
+    assert b.gcd(f*(1-x*x)).degree() == 0
+    for left, right in [(sp.Rational(259,1000), sp.Rational(261,1000)),
+                        (sp.Rational(354,1000), sp.Rational(356,1000))]:
+        assert (f.eval(left)*f.eval(right)).is_negative
+        # The power coefficients after x=(a+b*t)/(1+t) certify positivity for t >= 0.
+        coeffs = [sum(b.nth(j)*sp.binomial(j,i)*left**(j-i)*right**i*sp.binomial(8-j,k-i)
+                      for j in range(9) for i in range(max(0,k+j-8), min(k,j)+1))
+                  for k in range(9)]
+        assert all(c.expand().is_positive for c in coeffs)
+    print("singleton scalar and kinetic polynomials are coprime, with two extra positive-scalar root intervals")
+
+
 def main():
     root = sp.sqrt(5)
     field = sp.QQ.algebraic_field(root)
@@ -107,6 +159,7 @@ def main():
     print("seven scalar equations, positive kinetic quadratic and remote signs verified")
     verify_perturbations(kinetic, scalar, 101, 95)
     verify_perturbations(kinetic, scalar, 181, 59)
+    verify_singleton_circles(kinetic, scalar)
 
 
 if __name__ == "__main__":
