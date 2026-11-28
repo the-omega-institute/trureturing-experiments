@@ -13,7 +13,7 @@ def load(name):
     return run_path(str(ROOT/f"ch39-{name}.py"))
 
 
-def sector_spectrum(graph,number):
+def sector_matrices(graph,number):
     sites = graph["geo"]["sites"]
     rotation = [sites.index((y,z,x)) for x,y,z in sites]
     cycles = []
@@ -29,6 +29,14 @@ def sector_spectrum(graph,number):
         orbits = [c for c in cycles if sector==0 or len(c)==3]
         block = acb_mat([[sum(matrix[row[0],j]*omega**((-sector*k)%3) for k,j in enumerate(col))
                           for col in orbits] for row in orbits])
+        out[sector] = block
+    return h,out
+
+
+def sector_spectrum(graph,number):
+    h,blocks = sector_matrices(graph,number)
+    out = {}
+    for sector,block in blocks.items():
         eig = block.eig(multiple=True)
         assert all(e.imag.contains(0) for e in eig)
         levels = sorted((e.real for e in eig),key=lambda x:float(x.mid()))
