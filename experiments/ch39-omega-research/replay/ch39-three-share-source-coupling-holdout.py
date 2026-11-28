@@ -8,6 +8,45 @@ ROOT = Path(__file__).resolve().parent
 TARGETS = tuple(range(2346100,2346123,2))
 
 
+def roots_for_readout(point,mz,reference,excluded,isolate):
+    roots = []
+    pending = [(arb(1)/20,arb(1000)/7)]
+    while pending:
+        a,b = pending.pop()
+        span = a.union(b)
+        possible = point(span,physical_only=True,common_readout=True)
+        if possible is excluded or (possible is not None and not possible[1].overlaps(reference)):
+            continue
+        if possible is not None:
+            fit = point(span,derivatives=True,common_readout=True)
+            slope = fit[3]
+            if not slope.contains(0):
+                sign = 1 if slope>0 else -1
+                def residual(s):
+                    return sign*(point(s,common_readout=True)[1]-reference)
+                fa,fb = residual(a),residual(b)
+                if fa>0 or fb<0:
+                    continue
+                if fa<0<fb:
+                    box = isolate(a,b,residual)
+                    if point(box,physical_only=True) is excluded:
+                        continue
+                    energy,shares,floor = point(box)
+                    mid = box.mid()
+                    dl = point(box,derivatives=True,common_readout=True)[2]
+                    energy = energy.intersection(point(mid)[0]*((box-mid)*dl).exp())
+                    if any(v<0 or v>1 for v in shares) or energy<mz or energy>arb("1.22089e19"):
+                        continue
+                    assert all(0<v<1 for v in shares) and mz<energy<arb("1.22089e19") and floor>0
+                    assert not energy.overlaps(arb(10)**13) and not energy.overlaps(arb(10)**17)
+                    roots.append((box,energy))
+                    continue
+        assert b-a>arb("1e-10"),(span,possible)
+        mid = ((a+b)/2).mid()
+        pending.extend(((a,mid),(mid,b)))
+    return roots
+
+
 def verify_transfer():
     local = run_path(str(ROOT/"ch39-three-share-energy-interval.py"))
     domain = run_path(str(ROOT/"ch39-three-share-global-energy.py"))
@@ -21,41 +60,7 @@ def verify_transfer():
     outcomes = {}
     for number in TARGETS:
         point,mz = local["setup"](number,batch_context=context)
-        roots = []
-        pending = [(arb(1)/20,arb(1000)/7)]
-        while pending:
-            a,b = pending.pop()
-            span = a.union(b)
-            possible = point(span,physical_only=True,common_readout=True)
-            if possible is local["EXCLUDED"] or (possible is not None and not possible[1].overlaps(reference)):
-                continue
-            if possible is not None:
-                fit = point(span,derivatives=True,common_readout=True)
-                slope = fit[3]
-                if not slope.contains(0):
-                    sign = 1 if slope>0 else -1
-                    def residual(s):
-                        return sign*(point(s,common_readout=True)[1]-reference)
-                    fa,fb = residual(a),residual(b)
-                    if fa>0 or fb<0:
-                        continue
-                    if fa<0<fb:
-                        box = domain["isolate"](a,b,residual)
-                        if point(box,physical_only=True) is local["EXCLUDED"]:
-                            continue
-                        energy,shares,floor = point(box)
-                        mid = box.mid()
-                        dl = point(box,derivatives=True,common_readout=True)[2]
-                        energy = energy.intersection(point(mid)[0]*((box-mid)*dl).exp())
-                        if any(v<0 or v>1 for v in shares) or energy<mz or energy>arb("1.22089e19"):
-                            continue
-                        assert all(0<v<1 for v in shares) and mz<energy<arb("1.22089e19") and floor>0
-                        assert not energy.overlaps(arb(10)**13) and not energy.overlaps(arb(10)**17)
-                        roots.append((box,energy))
-                        continue
-            assert b-a>arb("1e-10"),(number,span,possible)
-            mid = ((a+b)/2).mid()
-            pending.extend(((a,mid),(mid,b)))
+        roots = roots_for_readout(point,mz,reference,local["EXCLUDED"],domain["isolate"])
         outcomes[number] = roots
         print(number,"全域物理解数、标尺比及交汇能标（GeV）",len(roots),
               [(s.str(10),e.str(11)) for s,e in roots],flush=True)
