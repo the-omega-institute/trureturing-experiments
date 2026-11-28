@@ -60,16 +60,22 @@ def transport(path, clocks):
     return result
 
 
-def read_cosine(v):
+def cosine_candidates(v, windings):
     counts = ((1,6),(-4,3),(2,3),(-3,2),(6,1))
-    traces = [sum(m*(v**(n*q)).real for q,m in counts) for n in (1,2,3)]
+    traces = [sum(m*(v**(n*q)).real for q,m in counts) for n in range(1, windings+1)]
     roots = acb_poly([-1-traces[0], 0, 0, 8, -24, 0, 32]).roots(tol=arb("1e-30"))
     matches = []
     for z in roots:
         x = z.real
         if (z.imag.contains(0) and not (x > 1 or x < -1) and
-                character(double(x)).overlaps(traces[1]) and character(4*x**3-3*x).overlaps(traces[2])):
+                character(double(x)).overlaps(traces[1]) and
+                (windings == 2 or character(4*x**3-3*x).overlaps(traces[2]))):
             matches.append(x)
+    return matches
+
+
+def read_cosine(v):
+    matches = cosine_candidates(v, 3)
     assert len(matches) == 1
     return matches[0]
 
