@@ -10,6 +10,29 @@ ladder = run_path(str(ROOT / "ch39-portal-residual-resolution-ladder.py"))
 two, sm = fixed["two"], fixed["sm"]
 
 
+def jacobian(B, gauge, y):
+    """Jacobian in the three inverse gauge couplings and three log Yukawas."""
+    pi = arb.pi()
+    yukawa = [[9,3,2],[3,9,2],[6,6,5]]
+    return arb_mat([
+        [B[i][j]*gauge[j]**2/(8*pi**2) for j in range(3)]
+        + [sm["D"][i][j]*y[j]/(16*pi**3) for j in range(3)]
+        for i in range(3)
+    ] + [
+        [sm["C"][i][j]*gauge[j]**2/(4*pi) for j in range(3)]
+        + [yukawa[i][j]*y[j]/(16*pi**2) for j in range(3)]
+        for i in range(3)
+    ])
+
+
+def variation_step(J, step, column):
+    pad = step.upper()/4
+    enclosure = [v + arb(0, pad) for v in column]
+    ds = (J * arb_mat([[v] for v in enclosure])).entries()
+    assert all(abs(step*v) < pad for v in ds)
+    return enclosure, [v + step*dv for v, dv in zip(column, ds)]
+
+
 def bound(model, initial, read, index, *, wide, observe_terminal=None):
     ctx.prec = 192
     levels = ladder["levels_of"](model, read, index)
@@ -32,27 +55,13 @@ def bound(model, initial, read, index, *, wide, observe_terminal=None):
     transform = matrix.inv()
     schedule = ((b, B) for _, b, B, steps in segments for _ in range(steps))
     sensitivity = [arb(i == 2) for i in range(6)]
-    yukawa = [[9,3,2],[3,9,2],[6,6,5]]
     lip = arb(0)
 
     def observe(t, step, gauge, y):
         nonlocal sensitivity, lip
         b, B = next(schedule)
-        # X_i are inverse gauge couplings and h_i are logarithms of Yukawas.
-        # Differentiate the six-dimensional flow with respect to X_3(0).
-        J = arb_mat([
-            [B[i][j]*gauge[j]**2/(8*pi**2) for j in range(3)]
-            + [sm["D"][i][j]*y[j]/(16*pi**3) for j in range(3)]
-            for i in range(3)
-        ] + [
-            [sm["C"][i][j]*gauge[j]**2/(4*pi) for j in range(3)]
-            + [yukawa[i][j]*y[j]/(16*pi**2) for j in range(3)]
-            for i in range(3)
-        ])
-        pad = step.upper()/4
-        enclosure = [v + arb(0, pad) for v in sensitivity]
-        ds = (J * arb_mat([[v] for v in enclosure])).entries()
-        assert all(abs(step*v) < pad for v in ds)
+        J = jacobian(B, gauge, y)
+        enclosure, updated = variation_step(J, step, sensitivity)
         if not (t+step < limit.lower() or t > limit.upper()):
             flow = [-(sum(B[i][j]*gauge[j] for j in range(3)))/(8*pi**2)
                     + sum(sm["D"][i][j]*y[j] for j in range(3))/(32*pi**3)
@@ -69,7 +78,7 @@ def bound(model, initial, read, index, *, wide, observe_terminal=None):
             rows = [abs(derivative[0,0]) + factor*abs(derivative[0,1]),
                     abs(derivative[2,0])/factor + abs(derivative[2,1])]
             lip = lip.max(rows[0]).max(rows[1])
-        sensitivity = [v+step*dv for v,dv in zip(sensitivity, ds)]
+        sensitivity = updated
 
     two["flow"]([*initial[:2],strong],segments,sm["D"],sm["C"],record=observe)
     target = arb(".42") if wide else arb(".152")
