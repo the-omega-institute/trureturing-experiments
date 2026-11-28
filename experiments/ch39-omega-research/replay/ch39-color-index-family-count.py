@@ -29,6 +29,18 @@ def verify():
         assert Fraction(3*matter, 2*adjoint) == copies
         print("完整复制数、物质与伴随的相对指标", copies, matter, adjoint)
     assert 19-16 == 3 and 19-135 == -116
+    # 相同的原始读数可以来自不同内部虚秩；电子单态读取共同内部丛的拓扑改变量。
+    first, second = (-4,2,2), (-5,2,3)
+    j = sum(a*b for a,b in zip(first,second,strict=True))
+    assert j == 30
+    for virtual_rank, internal_index in ((3,0), (1,2*1*8)):
+        matter = 4*virtual_rank*j + 15*internal_index
+        adjoint = 6*j
+        assert (matter,adjoint) == (360,180)
+        measured = Fraction(3*(matter - 15*internal_index), 2*adjoint)
+        assert measured == virtual_rank
+        print("物质、伴随、电子单态的相对指标与净复制数",
+              matter,adjoint,internal_index,measured)
 
 
 if __name__ == "__main__":
