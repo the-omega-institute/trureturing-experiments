@@ -27,6 +27,7 @@ def verify():
     assert three["trace_polynomial"](graph, ()) == (4290, -180, 18)
     slopes = [[arb(0), arb(0)] for _ in range(2)]
     increments = [[arb(0), arb(0), arb(0), arb(0)] for _ in range(2)]
+    curvature = [arb(0), arb(0)]
     total = 0
     for charge, coeff in zip(three["CHARGES"], coefficients):
         terms = []
@@ -43,11 +44,17 @@ def verify():
                     assert mass_squared > 0
                     for p in (1, 2, 3):
                         increments[model][p] -= coeff * weight * subtracted_kernel(mass_squared, arb(p))
+                    # [1/100,1/20] 上的有界固有时曲率混合导数，已除去 1/(6π)。
+                    band = (-mass_squared / 100).exp() * (-(-mass_squared / 25).expm1())
+                    curvature[model] -= coeff * weight * band / mass_squared
                     result[0] -= coeff * weight / (30 * mass_squared)
                     result[1] -= coeff * weight * polarization["slope_kernel"](mass_squared, arb(1))
         total += barrier["positive_half"](terms, arb(11), arb(1) / 50)
         total += barrier["positive_half"]([(-x, -w) for x, w in terms], arb(-11), arb(1) / 50)
     assert total == 285
+    assert arb("-.000485287") < curvature[0] < arb("-.000485285")
+    assert arb(".03712043") < curvature[1] < arb(".03712044")
+    print("有限固有时带上的归一化混合曲率导数", *(x.str(14) for x in curvature))
     full, heavy = slopes
     assert arb("-.086304") < full[0] < full[1] < arb("-.064590")
     assert arb(".0027751") < heavy[1] < heavy[0] < arb(".0028134")
