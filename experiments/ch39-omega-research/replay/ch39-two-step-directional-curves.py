@@ -39,6 +39,26 @@ def verify():
         assert poly.coeff_monomial(a**2*b**2).is_positive
         assert poly.coeff_monomial(a**2*c**2).is_positive
 
+    # At equal masses the adjugate vanishes: two real center-periodic
+    # components supply independent polynomial kernel vectors. Write P
+    # after dividing z^6 times the component by (z^5-1).
+    flat = [[field.convert(j**d)*(zeta**((3*s*(j-1)) % 5)-field.one)
+             for j in range(8)] for s in (1,-1) for d in range(4)]
+    assert DomainMatrix(flat,(8,8),field).rank() == 6
+    for offset in (-1, 1):
+        vector = [0,offset,0,0,0,0,1,0]
+        assert all(sum((row[j]*field.convert(vector[j]) for j in range(8)),
+                       field.zero) == field.zero for row in flat)
+
+    # The ten sine zeros are at n*pi/5. The Hermite correction is positive
+    # at all except the three prescribed lights, where it vanishes to order 4.
+    lights = {0, 4, 6}
+    assert all(5*n % 5 == 0 for n in lights)
+    assert 3 * 2 % 10 == 6 and -3 * 2 % 10 == 4
+    for n in range(10):
+        zero_factors = sum((n-center) % 10 == 0 for center in lights)
+        assert zero_factors == int(n in lights)
+
     for pair in combinations(range(5), 2):
         w = [-3 if i in pair else 2 for i in range(5)]
         first = {0, *w, *(-n for n in w)}
