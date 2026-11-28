@@ -28,3 +28,25 @@ $$
 where the differentials are evaluated at $k$. On a differing pair the map $h\mapsto h\,Vk$ is injective, so this linear system determines at most one $h\in\mathcal H$. Check both outer equations again. These checks are necessary and sufficient for local completion: they are exactly the coefficients of $(b_0+h)(Y_s+T)-(b_s+h)(Y_0+T)$ through order four. Inverting the current-to-cubic isomorphism gives the unique raw symbols. Thus at unequal masses even in the exceptional gradient locus there is at most one completion of the measured circle data, with no remaining transverse parameter search for those data. Existence for some choice of circle data and the full-torus requirements remain open.
 
 If the three masses agree and the normalized velocities match, the quartic coefficient multiplying $h$ vanishes. The light-center equations then leave an invisible scalar perturbation undetermined. With the required heavy-center signs, the [equal-mass two-step obstruction](ch39-three-step-fifth-jet.md) already excludes this case.
+
+## Exactly which ten raw profiles have a common lift?
+
+Prescribe ten real trigonometric polynomials with frequencies in $[-6,6]$, one per labeled direction $w=2\mathbf1-5(e_i+e_j)$. Their values may lie in any real vector space of finite dimension. They are the restrictions of a common two-step symbol if and only if, at each uniform center, the ten values agree and the ten derivatives are evaluations $D_s w$ of one linear map on the zero-sum tangent space. These are requirements on the raw fields, before testing fourth-order matching. Necessity follows by evaluating and differentiating any lift.
+
+For sufficiency first interpolate the five center values using the constant and the real and imaginary parts of $\operatorname{mean}(z)$ and $\operatorname{mean}(z^2)$, with squares taken entry by entry. At the centers these are the five cyclic Fourier modes, and all have zero tangent derivative. Put $Pz=z-\operatorname{mean}(z)\mathbf1$. The real and imaginary parts of $Pz$ and $P(z^2)$ have zero center values, and their derivatives give the two nonconstant Fourier harmonics of the site label times the identity on the tangent space. The neutral vector $\operatorname{Im}(z\,\overline{\operatorname{mean}(z)})$ has tangent derivative equal to the identity at all five centers and zero center values. Taking linear maps of these five vectors therefore realizes arbitrary prescribed $D_s$ by five-point Fourier interpolation.
+
+Subtract this common symbol. The residual on each circle vanishes to second order at five points and hence is $\sin^2(5t/2)(a_w+b_w\cos t+c_w\sin t)$. On that circle,
+$$
+ Pz=-\tfrac15(e^{-3it}-e^{2it})w.
+$$
+For real symmetric bilinear forms $H,K,J$ on the tangent space take their complex bilinear extensions. The restrictions of $H(Pz,\overline{Pz})$, $\operatorname{Re}K(Pz,Pz)$ and $\operatorname{Im}J(Pz,Pz)$ are, respectively,
+$$
+ \tfrac4{25}\sin^2(5t/2)H(w,w),\quad
+ -\tfrac4{25}\sin^2(5t/2)\cos(t)K(w,w),\quad
+ \tfrac4{25}\sin^2(5t/2)\sin(t)J(w,w).
+$$
+The ten values $H(w,w)$ specify an arbitrary quadratic form by the [invertible directional evaluation matrix](ch39-two-step-heavy-velocities.py). Choose each form independently in each output component to give the desired residuals. Each expression is a sum of words of length at most two. This constructs a common raw lift. The 55 visible parameters per real component separate into five common values, twenty derivative entries, and thirty residual coefficients. For zero center values the count is fifty. The six invisible currents and the transverse matching equations above still apply.
+
+## Remote zero signs on radial circles
+
+Suppose both heavy velocities are scalar in the common light frame. At unequal light masses the [transverse profile bound](ch39-two-step-heavy-velocities.md) gives at least four circles on which the kinetic vector stays on its tangent line $\mathbb R Vw$ everywhere. Outside the fifteen possible shared gradient shapes that bound gives at least six such circles. On each write $Y(tw)=y(t)Vw$. The three light zeros have positive derivatives $y'=m_s$. Let $p$ of the two heavy scalar derivatives be strictly positive. There are at least $3+p$ upward crossings. Between consecutive upward crossings a periodic scalar has a downward crossing. The trigonometric polynomial has finitely many zeros because its light derivatives are nonzero. At most $2-p$ uniform centers can account for downward crossings. Thus every radial circle contains at least $1+2p$ distinct kinetic zeros away from the five centers, including when a remaining heavy derivative vanishes. These points from different circles are distinct: a noncentral point has two unequal coordinate values, and its unique two-element block identifies the circle. Consequently at least $4(1+2p)$ such points occur, or $6(1+2p)$ outside the fifteen shared patterns. A gapped kernel with exactly the three light overlap zeros needs $b=-B<0$ at every one of these additional kinetic zeros. Satisfying these signs on the circles leaves the gap and possible additional zeros elsewhere on the torus to check.
