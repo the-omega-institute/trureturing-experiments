@@ -3,12 +3,47 @@ from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
 
+from flint import nmod_mat
+
 paths = run_path(str(Path(__file__).with_name("ch39-shell-shortest-flux.py")))
 # 2 cos(kπ/6) 的坐标，基底为 1,√3。
 TRACE = ((2, 0), (0, 1), (1, 0), (0, 0), (-1, 0), (0, -1),
          (-2, 0), (0, -1), (-1, 0), (0, 0), (1, 0), (0, 1))
 SOURCE = {1: Fraction(2, 9), 3: Fraction(1, 18), 4: Fraction(-1, 3),
           5: Fraction(2, 9), 6: Fraction(-1, 8)}
+
+
+def minimum_five_twelfths():
+    # 指数 5 要求 c≡−5 mod 12。全局逐边评分先给 L≥100。
+    cols = paths["columns"]()
+    pairing = paths["pairing"]
+    scores = [paths[name] for name in ("GLOBAL", "FACE_ZERO", "FACE_ONE", "OTHER", "OTHER_TWO")]
+    assert all(abs(pairing(s, col)) <= 1 for s in scores for col in cols)
+    for length, expected in ((100, {(0, 2)}), (101, {(-1, 2), (0, 2), (0, 3), (1, 2)})):
+        candidates = set()
+        for a in range(-(length // 4), length // 4 + 1):
+            for b in range(-length, length + 1):
+                x = paths["basis"](a, b, -5)
+                if sum(map(abs, x)) <= length and all(abs(pairing(s[:23], x)) <= length for s in scores):
+                    candidates.add((a, b))
+        assert candidates == expected
+        for a, b in candidates:
+            target = paths["basis"](a, b, -5) + [0] * 19
+            excluded = False
+            for score in scores:
+                score = score if pairing(score, target) >= 0 else [-v for v in score]
+                gap = length - pairing(score, target)
+                if gap > 1:
+                    continue
+                tight = [col for col in cols if pairing(score, col) == 1]
+                # 总缺额一恰有一条零分边；缺额零时所有边都在 tight 中。
+                extras = [col for col in cols if pairing(score, col) == 0] if gap else [[0] * 42]
+                rank = nmod_mat(tight, 2).rank()
+                if all(nmod_mat(tight + [[u-v for u, v in zip(target, edge)]], 2).rank() > rank
+                       for edge in extras):
+                    excluded = True
+                    break
+            assert excluded
 
 
 def verify():
@@ -34,6 +69,18 @@ def verify():
         assert forward.get(k, 0) - reference.get(k, 0) == 2 * SOURCE.get(k, 0)
     assert all(TRACE[(6 * k) % 12] == (-2, 0) for k in forward)
     assert all(TRACE[(6 * k) % 12] == (2, 0) for k in reference)
+    # 取 v=3/2 的实代数最优核，以下有符号类权以 1,√3 为基。
+    alternative = [(Fraction(-1, 3), 0), (Fraction(4, 9), Fraction(1, 4)),
+                   (Fraction(-1, 4), 0), (Fraction(1, 9), 0),
+                   (Fraction(-5, 12), 0), (Fraction(4, 9), Fraction(-1, 4)), (0, 0)]
+    assert Fraction(4, 9)**2 > Fraction(3, 16)
+    for q, dim, c in zip(charges, dimensions, contrast):
+        real = radical = Fraction(0)
+        for k, (u, v) in enumerate(alternative):
+            a, b = TRACE[(k*q) % 12]
+            real -= (u*a + 3*v*b) * Fraction(1, 2)
+            radical -= (u*b + v*a) * Fraction(1, 2)
+        assert real == Fraction(-c, dim) and radical == 0
     first = tuple(paths["SHORT"])
     third = tuple(paths["THIRD"])
     prefix, suffix = paths["split_sixty_degree_loops"]()
@@ -48,6 +95,8 @@ def verify():
             based = loop if station == paths["POLE"] else (station,) + loop + (station,)
             assert paths["path_phase"](based) == expected[k] and len(based)-1 <= 122
     assert max(map(len, loops.values())) - 1 == 120
+    minimum_five_twelfths()
+    assert len(loops[5])-1 == 102
     # 共用原闭路的整数长度对偶及标号核：半圈的 c≡6 (mod 12)，故长至少 120。
     score, pairing = paths["GLOBAL"], paths["pairing"]
     assert all(pairing(score, col) <= 1 for col in paths["columns"]())
