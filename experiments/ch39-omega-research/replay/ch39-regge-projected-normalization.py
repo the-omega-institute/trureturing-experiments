@@ -55,13 +55,17 @@ def chart_bounds():
     return arb(full)/arb(5).root(4), arb(projected)
 
 
-def main():
-    ctx.prec = 192
-    check_geometry()
+def normalization_bound():
     full, projected = chart_bounds()
     j10 = 120 * 6**5 * full
     j5 = 15 * arb.pi().sqrt()/8 * arb(12)**2 * arb(12).sqrt() * projected
-    normalization = (j10*j5)**256/factorial(1920)
+    return (j10*j5)**256/factorial(1920)
+
+
+def main():
+    ctx.prec = 192
+    check_geometry()
+    normalization = normalization_bound()
     half["check_corners"]()
     volume = half["curvature_bounds"]()
     probability = (2*arb(half["width"]))**3840/(2*volume**1920*normalization)
