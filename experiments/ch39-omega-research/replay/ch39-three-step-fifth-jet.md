@@ -194,3 +194,47 @@ $$
    =\frac{-2cV+2isU}{U^2-V^2}.
 $$
 The imaginary part condition yields $CsU=(1+c)DV$ and hence $(m_0-U)U=V^2$, giving the displayed mass relation. For example, positive outer masses $1,2$ require middle mass $5/3$, and the normalized curvatures must still differ. This mass test is necessary. It supplies neither a fourth-order kinetic vector nor a global gap for that example.
+
+## The Wilson gradient contrasts cannot be affine in the mass contrasts
+
+Let $m_s=b_s(0)>0$ and let $g_s=db_s(0)$ in common real residual coordinates on the three lights. A two-step solution with a two-step Wilson scalar requires the three points $(m_s,g_s)$ to be affinely independent. Equal masses are already excluded above. For unequal masses this excludes any dependence $g_s=g_*+m_s v$ with fixed covectors $g_*,v$, including a shared offset $g_*\ne0$.
+
+Write $Ef=(f_++f_-)/2-f_0$, $Of=(f_+-f_-)/2$, $e=Em$, $o=Om$ and $T=eO-oE$. For unequal masses the affine-gradient condition is exactly $Tg=0$. Since $T$ kills constants, masses and gradients, matching $C_s=b_s F$ with $F_1=x$ gives $TC_1=TC_2=0$, $TC_3=Hx$ and $TC_4=HF_2+xTb_3$, where $H=Tb_2$. Neutral frequencies disappear under $T$. The paired cubic rank test above, which used only the charged cubic span, now gives $H=hL$, with $L=\sum_k x_k^2/5$. This permits permutation averaging in both displayed degrees.
+
+Use real residual coordinates in this section. Write the averaged vector as the real part of $P(Az+D z^{\circ2}+M z\langle z\rangle+J z\langle\bar z\rangle)$, with $z_k=z_s e^{ix_k}$ at center $z_s$. The four pure coefficients of $TC$ vanish. Separating charges $1,-1,2,-2$ by the four power moments gives $D T(z^2)=0$. The real functional $T$ on profiles of three centers is nonzero and kills constants, so $T(z^2)\ne0$ since the three squared phases are noncollinear. Thus $D=0$. Write the average of $F_2$ as $f p_2$, $p_2=P(x_k^2)_k$. At all three centers the quadratic average of $b_{s,1}x$ vanishes. The slope and quadratic coefficients now give
+$$
+ A z_s+M z_s^2+J=(-2f-i)m_s .
+$$
+In particular $A=(-2f-i)\beta_1$ for the linear coefficient $\beta_1$ of the quadratic interpolation of $m_s$ at $z_s$. The coefficients of $Lx$ in degree three and $Lp_2$ in degree four are $\Im(M z_s^2+J)/2$ and $\Re(M z_s^2+J)/4$, respectively. After applying $T$ they are $h$ and $hf$. Using $T(Mz^2+J)=-ATz$ yields $\Im(\beta_1Tz)=0$. With $\alpha=2\pi/5$, $c=\cos\alpha$, $s=\sin\alpha$, the same interpolation as above gives
+$$
+ \beta_1=ce/(1-c)-i(1+c)o/s,\qquad Tz=(1-c)o+ise .
+$$
+Consequently $o^2=ce^2/(1-c)=e^2/\sqrt5$. This forces $e\ne0$.
+
+To eliminate this exceptional mass ratio divide both scalar and kinetic coefficients by $e$ for the moment calculation. The common quotient is unchanged. In these units $e=1$, $o=\rho$, $T=O-\rho E$, and $\rho^2=1/\sqrt5$. The product $\beta_1Tz=(1+2c)\rho$ is real, so $h=(1+2c)\rho/2$ by the cubic coefficient above. For each charged frequency $\ell$ of charge $q=1,2$ let $C_\ell,D_\ell$ be its vector cosine and sine coefficients. Set $a_q=\cos(q\alpha)-1$, $s_q=\sin(q\alpha)$ and define
+$$
+ w_\ell=-s_q C_\ell-\rho a_qD_\ell,\qquad
+ v_\ell=s_qD_\ell-\rho a_qC_\ell.
+$$
+The five kinetic center zeros imply that both coefficient sums in each charged sector vanish, by the five-point Fourier transform. Also $\sum w_\ell\ell=0$ and $-\sum w_\ell\ell^3/6=hLx$. Here the frequencies comprise the five $x_k$, five $2x_k$ and ten $x_k+x_l$. Each scalar component is uniquely determined by its two sector sums and first and third power moments: the matrix on its twenty coefficients has rank twenty. Thus $w$ is equivariant, since its equations and right sides are equivariant. [Exact evaluation minors](ch39-two-step-central-jets.py)
+
+Subtract the permutation average from each coefficient. In the following equations $w=0$ and $v$ denotes the residual vector of coefficients. Put $t_q=s_q/a_q$. Since $t_1t_2=\rho^2$, $w=0$ gives
+$$
+ a_q D_\ell=v_\ell/(t_1+t_2),\qquad
+ a_q C_\ell=-\rho v_\ell/[t_q(t_1+t_2)].
+$$
+In addition to its sector sums, $v$ has zero first and second moments by $EC_1=x$ and $TC_2=0$. Therefore the residual of $EC_2=-\sum a_q C_\ell\ell^2/2$ is $K\sum_{\ell\text{ single}} v_\ell\ell^2$, with $K=\rho(t_2-t_1)/[2t_1t_2(t_1+t_2)]$; the sum here is over the five single-step frequencies. Since $EC_2=F_2+(Eb_1)x$, the residual quartic equation $TC_4=hL F_2$ modulo multiples of $x$ becomes
+$$
+ \frac1{24}\sum_{\ell}v_\ell\ell^4+
+ \frac{\sum_k x_k^2}{20}\sum_{\ell\text{ single}}v_\ell\ell^2=J'(x)x .
+$$
+Indeed $hK=-1/4$ because $(t_2-t_1)/(t_1+t_2)=-1/(1+2c)$.
+
+The sector sums, two lower moments and quartic equation have rank at least 99 on the 80 vector coefficients and 20 coefficients of the cubic $J'$, by evaluation minors at primes 31, 101 and 181. An exact nonzero kernel vector is
+$$
+ v_{x_k}=-5P e_k,\quad v_{2x_k}=P e_k,\quad
+ v_{x_k+x_l}=P(e_k+e_l),\qquad J'=\tfrac16\sum_k x_k^3 .
+$$
+The degree-one, two and four rows follow by expanding the pair powers as in the coefficient table above. This spans the kernel and is equivariant, so the deviation from the permutation average vanishes. The invertible change from $(C_\ell,D_\ell)$ to $(w_\ell,v_\ell)$ now makes every charged coefficient equivariant.
+
+Return to the original units. The neutral part cancels in $EC$, so $F^*=EC/e$ is equivariant and has derivative the identity. Through degree four $C_s=(e b_s/Eb) F^*$, since $Eb(0)=e\ne0$. Average this identity at each light. The averaged vector still has range two and its three local scalar amplitudes, the averages of $e b_s/Eb$, have the original positive masses and zero gradients by permutation invariance. The common-logarithmic-gradient obstruction above applies to arbitrary analytic local scalar amplitudes and excludes this match. Thus the exceptional mass ratio also fails. A two-step solution, if one exists, must satisfy $(Em)Og-(Om)Eg\ne0$ as a covector. This leaves an explicit nonzero cubic forcing term in the remaining case.
