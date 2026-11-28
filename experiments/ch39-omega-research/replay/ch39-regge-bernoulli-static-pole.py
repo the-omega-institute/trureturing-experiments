@@ -17,7 +17,7 @@ def level(mask):
     return (mask & 1) - ((mask >> 1) & 1)
 
 
-def deficit_rows():
+def deficit_rows(level_fn=level):
     edges = flat["EDGES"]
     q = sp.Matrix([sp.Rational((j-i)*(5-j+i),5) for i,j in edges])
     # q^T 乘原面积梯度给原面积；原局部 Hessian 已除以 √5。
@@ -31,7 +31,7 @@ def deficit_rows():
             face = vertices[j]-vertices[i], vertices[k]-vertices[j]
             assert weights.setdefault(face, factor) == factor
             for (a,b), value in zip(edges, angle):
-                shift = level(vertices[a])+level(vertices[b])-2*level(vertices[i])
+                shift = level_fn(vertices[a])+level_fn(vertices[b])-2*level_fn(vertices[i])
                 stars[face][vertices[b]-vertices[a]-1,shift] += value
     assert len(stars)==50
     return stars, weights
