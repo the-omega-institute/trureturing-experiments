@@ -219,6 +219,39 @@ def verify_independent_gradient_example(prime, root, modes, imaginary, jets, con
     print(f"Prime {prime}: distinct-mass cubic match, both separate quartic pair ranks 61.")
 
 
+def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
+    # Unknowns are four full scalar frequency tables, a quadratic at each
+    # outer center and a common velocity scale. Degrees above three are unused.
+    basis = [a for a in powers if sum(a) <= 3]
+    index = {a: i for i, a in enumerate(basis)}
+    quadratics = [a for a in basis if sum(a) == 2]
+    covectors = [(1, 2, 3, 4), (3, 4, 1, 2)]
+    for masses in ((2, 3), (2, 2), (1, 2), (2, 1)):
+        rows = []
+        for j in range(4):
+            block = slice(61*j, 61*(j+1))
+            for i, alpha in enumerate(basis[:5]):
+                row = np.zeros(265, dtype=np.int64)
+                row[block] = jets[0][i]
+                row[-1] = -alpha[j]
+                rows.append(row)
+            for side, (s, mass, covector) in enumerate(zip((1, -1), masses, covectors)):
+                for i, alpha in enumerate(basis):
+                    row = np.zeros(265, dtype=np.int64)
+                    row[block] = jets[s][i] - mass*jets[0][i]
+                    for k in range(4):
+                        if alpha[k]:
+                            beta = tuple(a-int(h == k) for h, a in enumerate(alpha))
+                            row[block] -= imaginary*covector[k]*jets[0][index[beta]]
+                            if j == k and beta in quadratics:
+                                row[244 + 10*side + quadratics.index(beta)] = -1
+                    rows.append(row)
+        matrix = np.stack(rows)
+        assert matrix.shape == (300, 265)
+        assert modular_rank(matrix, prime) == 263
+    print(f"Prime {prime}: cubic rank 263 for distinct masses and all three repeated-pair strata.")
+
+
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
     # Jets use x=ik. Specialize i and the fifth root in the same finite field.
     imaginary = next(j for j in range(2, prime) if (j*j + 1) % prime == 0)
@@ -252,6 +285,7 @@ def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
             for s in (-1, 1) for alpha, terms in zip(powers, splits) if sum(alpha) in orders
         ])
 
+    verify_cubic_gradient_rank(prime, powers, jets, imaginary)
     verify_independent_gradient_example(prime, root, modes, imaginary, jets, contrast_rows)
     centers = [phases[s] for s in range(-2, 3)]
     slopes = [jets[s][j] for s in (-1, 0, 1) for j in range(1, 5)]

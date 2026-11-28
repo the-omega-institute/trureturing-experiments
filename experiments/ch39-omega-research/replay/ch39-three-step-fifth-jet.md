@@ -298,3 +298,41 @@ The full overlap matrix hence agrees through degree three. Its scalar dispersion
 For the global gap, $|E|\le d$ by the triangle inequality on $\langle(z-u)^2\rangle$. When $d\ge1/4$ one has $|H|<7$ and $b<-1$ directly. For $0<d\le1/4$ put $r=|u|$, and measure vector size by root mean square over the five components. After rotating the phases by $\bar u/r$, their real parts have mean $r$ and variance at most $5(1-r)^2$: the nonnegative deficits from one sum to $5(1-r)$. Consequently $\|\Im(\bar u V)\|_{\rm RMS}\ge r\sqrt{d-5(1-r)^2}>\sqrt d/2$. The other kinetic terms have RMS at most $[\gamma(2+2\phi)+2\lambda(1+\epsilon)]\sqrt d<\sqrt d/100$. For $d\ge10^{-4}$ in this region this gives $\|Y\|>1/300$.
 
 If $d<10^{-4}$, each phase is within $\sqrt{5d}+1-r$ in chord distance of $u/r$. Its principal angular offset is therefore at most $2.3\sqrt d$. The product of phases is one, so adding the mean angular offset to $\arg u$ gives a uniform fifth-root center $v$ modulo $2\pi$. Hence $|u-v|\le d+2.3\sqrt d$. The scalar formula and the derivative bound $|2w-1+c|\le4$ give $|b-b(v)|\le(4+2\epsilon)|u-v|+(65+|\nu|)d+2\lambda(1+\epsilon)<1/4$, whereas $|b(v)|>0.99$ at every center. The positive kinetic bound for $0<d\le1/4$ excludes additional light zeros there. The kernel has gap at least $1/300$, exactly three positive-orientation nondegenerate overlap zeros, and two heavy centers with overlap $2I$.
+
+## A cubic rank test using only light masses and gradients
+
+Normalize $b_0(0)=1$ and write $x=ik$ for the formal residual coordinates. Let $m_s$ be the two outer masses and $i a_s$ the linear terms of $b_s/b_0$, with $a_s$ real covectors. At unequal positive masses, fourth-order matching requires the following cubic matrix to have rank at most 262. Its generic rank is 263 on the full parameter space and on each of the three strata where exactly one pair of masses coincides. Thus generic first-order scalar data exclude *every* choice of the scalar's higher coefficients.
+
+Use the inverse common velocity and the factor $i$ on the kinetic output to give the unit slope $x$. For each component let $Z$ have 61 complex frequency coefficients. Add a common slope scale $\lambda$ and two unknown homogeneous quadratics $H_s$. Set $Z_{0,0}=0$, $Z_{0,1}=\lambda x$, and impose through degree three
+$$
+ Z_s-m_s Z_0-i a_s Z_0-H_s x=0,\qquad s=+,- .
+$$
+The product uses the linear polynomial $a_s(x)$. The four vector components give 300 rows and 265 columns. A physical match supplies a solution at $\lambda=1$. No heavy-center condition is needed in the matrix.
+
+**Two complex solutions.** Write $v_s=\exp(2\pi i s/5)$. Choose a complex one-step scalar $f$ so that $v_sf_s(0)=A v_s+\beta v_s^2+\gamma=m_s$, also at $s=0$ with $m_0=1$. The three interpolation nodes determine $A,\beta,\gamma$. The linear term of $v_s f_s$ is $v_s^2 U+V$, where $U,V$ can be chosen arbitrarily: add zero-sum coefficient arrays to the positive and negative one-step frequencies of $f$. Put $d_s=1-m_s$ and solve
+$$
+ i a_s=(v_s^2-m_s)U+d_s V .
+$$
+Its determinant is nonzero: the complex numbers $v_+^2-1$ and $v_-^2-1$ are real-linearly independent and $(d_+,d_-)\ne0$. Now $Z^+=f Pz$ has normalized scalar ratio $R_s^+=v_s f_s/f_0$ relative to its central vector. Its conjugate partner on the real torus is $Z^-=-\overline{f Pz}$ with ratio $R_s^-$. Both have unit slope, the given masses and the given linear scalar terms. Write $h_s^\pm$ for their quadratic ratio terms. Their central kinetic quadratic terms differ by $p=P(x_i^2)_i$ modulo multiples of $x$, by expanding $P e^{\pm x}$. They give independent solutions, so rank is at most 263.
+
+At rank 263 any unit-slope solution is $uZ^++(1-u)Z^-$. For a physical vector, multiplication by $i$ in the normalization makes the chosen vector anti-real on the real torus, hence $1-u=\bar u$ and $u(1-u)>0$. The cubic equations fix $H_s=u h_s^++(1-u)h_s^-$. At degree four the unknown relative scalar cubic multiplies $x$. Wedge with $x$ to eliminate this term. Expanding each exact relation $Z_s^\pm=R_s^\pm Z_0^\pm$ then gives $u(1-u)(h_s^+-h_s^-)x\wedge p=0$. Since $x\wedge p$ is a nonzero polynomial, both outer quadratic differences must vanish.
+
+**Why the two differences cannot vanish.** Write $L=\langle x^2\rangle$, $R=2\Re(U+V)$ and $\kappa_s=\Im[(v_s^2-m_s)\beta+d_s\gamma]$. Expansion of the scalar quotient gives
+$$
+ (h_s^+-h_s^-)/i=(a_s-2d_s\Im V)(p)+\kappa_s L-a_s(x)R(x).
+$$
+Indeed the quadratic term of $v_s f_s$ is $[(\beta v_s^2+\gamma)L+(v_s^2U-V)(p)]/2$ and dividing by $f_0$ subtracts $ia_s(U+V)$. Set $T=(d_-,-d_+)$ and $g=Ta$. The case $g=0$ is the affine mass-gradient case excluded above: subtracting $m_s db_0$ in the relative gradient only adds a multiple of $d_s$ to the raw gradient contrasts. Otherwise the slope system shows $U$ is a complex multiple of $g$. Taking its real part at an index with $d_s\ne0$ also makes $R$ a real multiple of $g$.
+
+If both displayed differences vanish, applying $T$ yields $g(p)+(T\kappa)L=g(x)R(x)$, a diagonal quadratic form of restricted rank at most one on $\sum x_i=0$. A nonsingular diagonal form on five coordinates has restricted rank at least three. When a diagonal entry is zero, that coordinate can absorb the sum constraint and the restricted rank equals the number of nonzero entries. Hence at most one diagonal entry survives, and $g$ is proportional to one coordinate $x_j$. On $x_j=0$, the two original diagonal equations now vanish on the zero-sum space of the other four coordinates. A diagonal form vanishing there has all four entries zero, by the same restriction argument. Thus $a_s-2d_s\Im V$ is proportional to $x_j$. The slope equation modulo $x_j$ gives $a_s=d_s\Im V$ there, so $V$ and both $a_s$ are proportional to $x_j$.
+
+Identify these covectors with their coefficients on $x_j$. Comparison of $x_j^2$ gives $a_s(1-R)=2d_s\Im V$. Applying $T$ gives $R=1$ and hence $\Im V=0$. Comparison of $L$ then gives $\kappa_s=a_s$. With $U=P_0+iQ_0$, the real and imaginary parts of the slope equations become
+$$
+ m_s=1+2\Re[(v_s^2-1)U],\qquad a_s=\Im[(v_s^2-m_s)U].
+$$
+For $\phi=1+2\cos(2\pi/5)$ the identity $v_s^{-2}=1-\phi v_s+\phi v_s^2$ at the nodes gives $\beta=U+\phi\bar U$, $\gamma=1-U$. Therefore $\kappa_s=a_s$ reduces to
+$$
+ \phi P_0\sin(4\pi s/5)-\phi Q_0\cos(4\pi s/5)-Q_0+(1+\phi)Q_0 m_s=0 .
+$$
+If $Q_0\ne0$, averaging the outer equations forces $(m_++m_-)/2=(1-\phi)/(2(1+\phi))<0$. If $Q_0=0$ the sine term forces $P_0=0$, and the masses would all equal one. These contradictions exclude rank 263 throughout the positive unequal-mass domain.
+
+The matrix has polynomial entries in the masses and gradients. At $(m_+,m_-)=(2,3),(2,2),(1,2),(2,1)$ with $a_+=(1,2,3,4)$ and $a_-=(3,4,1,2)$ its rank is 263 at both primes 101 and 181. Each sample gives a nonzero characteristic-zero minor on its own stratum. The remaining locus of rank at most 262 is therefore a proper algebraic subset in each case. Whether any such point has a real physical fourth-order lift remains open. [Cubic coefficient matrices and minors](ch39-two-step-central-jets.py)
