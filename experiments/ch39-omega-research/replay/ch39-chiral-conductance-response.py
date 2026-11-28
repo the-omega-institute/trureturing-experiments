@@ -1,5 +1,6 @@
 """逐边改变原电导，在同一高度比较边关联作用和三步手征作用。"""
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
 
@@ -30,12 +31,21 @@ def verify():
     gap = (arb(3267)/3268).sqrt()/817
     weights = [arb(gap if i==pole else 18-degree[i]).sqrt() for i in interior]
     site_unit, inside_unit = identity(19), identity(16)
+    mean_bound = Fraction(2*len(edges),19)
+    edge_upper = ((1+2*mean_bound)/(1+mean_bound))**19
+    chiral_lower = Fraction(73,19)**15
+    assert chiral_lower/edge_upper > 2112
 
     for number in (1,14,2346292):
         lap = shell["laplacian"](1,acb.zeta_zero(number).imag)
         block = acb_mat([[w*lap[i,j] for j in range(19)] for i,w in zip(interior,weights,strict=True)])
         edge_base = determinant(site_unit+lap)
-        boundary_base = determinant(inside_unit+block*block.conjugate().transpose())
+        squared = block*block.conjugate().transpose()
+        boundary_base = determinant(inside_unit+squared)
+        all_edge_ratio = determinant(site_unit+2*lap)/edge_base
+        all_boundary_ratio = determinant(inside_unit+4*squared)/boundary_base
+        assert all_boundary_ratio>2112*all_edge_ratio
+        print("全部电导同倍增强时两个配分函数响应之比",number,(all_boundary_ratio/all_edge_ratio).str(13))
         invisible, second_differences = set(), []
         edge_reading = None
         for i,j in edges:
