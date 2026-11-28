@@ -25,6 +25,12 @@ def verify():
     a = radius*(radius+geo["dot"](p,x)+geo["dot"](x,y)+geo["dot"](y,p))
     b = radius*geo["det"](p,x,y)**2
     assert Fraction(a*a, a*a+b) == Fraction(3267,3268)
+    # 该原面含极点，三边都没有钟。若其单位相位为单位根，
+    # z²+z⁻² 既是代数整数又是有理数，故必须为整数。
+    double_trace = 4*Fraction(a*a,a*a+b)-2
+    assert double_trace == Fraction(1633,817) and double_trace.denominator>1
+    assert degree[pole]==18 and all(i==pole or (min(i,pole),max(i,pole)) in edges for i in range(19))
+    print("无钟面 z²+z⁻² 的精确有理值",double_trace)
     cosine = (arb(3267)/3268).sqrt()
     gap = cosine/817
     print("四面实 Wilson 读数的间距、平方质量统一下界",gap.str(14),(9*gap).str(14))
