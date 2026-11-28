@@ -219,6 +219,46 @@ def verify_independent_gradient_example(prime, root, modes, imaginary, jets, con
     print(f"Prime {prime}: distinct-mass cubic match, both separate quartic pair ranks 61.")
 
 
+def verify_longitudinal_quadratics(prime, fixed, jets, index, free, gradient_columns):
+    # Evaluate the ten transverse projections on both the raw quadratic
+    # coefficient table and its 35-coordinate nonradial representative.
+    exponents = [beta for beta in index if sum(beta) == 2]
+    table_rows = []
+    free_rows = []
+    for pair in combinations(range(5), 2):
+        w = [2-5*int(i in pair) for i in range(4)]
+        values = {beta: prod(v**k for v, k in zip(w, beta)) for beta in exponents}
+        evaluated = sum(val * jets[0][index[beta]] for beta, val in values.items())
+        for k in range(1, 4):
+            row = np.zeros(264, dtype=np.int64)
+            row[:61] = -w[k] * evaluated
+            row[k*61:(k+1)*61] = w[0] * evaluated
+            table_rows.append(row)
+            free_rows.append([(w[0]*(j == k)-w[k]*(j == 0))*values[beta]
+                              for j, beta in free])
+    allowed = modular_kernel(free_rows, prime)
+    assert allowed.shape == (35, 5)
+    augmented = np.vstack((fixed, table_rows))
+    left = modular_kernel(augmented.T, prime).T
+    assert left.shape == (75, 339)
+    coord = {entry: i for i, entry in enumerate(free)}
+    products = np.zeros((8, 339, 35), dtype=np.int64)
+    for row_id, j, beta, k in gradient_columns:
+        col = coord.get((j, beta))
+        if col is not None:
+            products[k, row_id, col] = 1
+    # The 75 equations are now bilinear in five quadratic amplitudes and
+    # eight relative gradients. Multiply each row by each amplitude.
+    blocks = (left @ products @ allowed % prime).transpose(2, 1, 0)
+    monomials = list(combinations_with_replacement(range(5), 2))
+    matrix = np.zeros((375, 120), dtype=np.int64)
+    for i in range(5):
+        for j, block in enumerate(blocks):
+            k = monomials.index(tuple(sorted((i, j))))
+            matrix[75*i:75*(i+1), 8*k:8*(k+1)] += block
+    assert modular_rank(matrix, prime) == 120
+
+
 def verify_projective_gradients(prime, constant, jets, index, quadratic_terms, gradient_columns):
     heavy = np.zeros((9, 264), dtype=np.int64)
     for j in range(4):
@@ -226,6 +266,7 @@ def verify_projective_gradients(prime, constant, jets, index, quadratic_terms, g
             heavy[2*j+i, 61*j:61*(j+1)] = jets[s][0]
     heavy[-1, :61] = jets[0][index[(0, 2, 0, 0)]]
     fixed = np.vstack((constant[:, :-1], heavy))
+    verify_longitudinal_quadratics(prime, fixed, jets, index, quadratic_terms, gradient_columns)
     left = modular_kernel(fixed.T, prime).T
     assert left.shape == (45, 309)
 
@@ -299,6 +340,7 @@ def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
         verify_projective_gradients(prime, constant, jets, index, free, gradient_columns)
     print(f"Prime {prime}: cubic rank 263 for distinct masses and all three repeated-pair strata.")
     print(f"Prime {prime}: projective gradient plane rank 1260 on all four mass strata.")
+    print(f"Prime {prime}: longitudinal quadratic coefficient rank 120 on all four mass strata.")
 
 
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
