@@ -2,7 +2,7 @@
 from pathlib import Path
 from runpy import run_path
 
-from flint import acb, arb, arb_mat, ctx
+from flint import acb, acb_mat, arb, arb_mat, ctx
 
 source = run_path(str(Path(__file__).with_name("ch39-native-winding-preparation.py")))
 graph = source["graph"]
@@ -48,6 +48,26 @@ def six_charge_static_sign():
     print("静态边荷六差的最大绝对值", maximum.str(15))
 
 
+def frobenius_upper(matrix):
+    return sum(abs(z).upper()**2 for z in matrix.entries()).sqrt().upper()
+
+
+def neutral_preparations():
+    uniform = acb_mat([[arb(1)/19 for _ in range(19)] for _ in range(19)])
+    for n in source["order"]["HEIGHTS"]:
+        h = acb.zeta_zero(n).imag
+        neutral = source["step"](0, h)
+        diff = source["step"](2, h)-source["step"](1, h)
+        power = neutral
+        for _ in range(1, 40):
+            assert (diff*power).trace().real > arb(".0012")
+            power = power*neutral
+        limiting = (diff*uniform).trace().real
+        floor = limiting-frobenius_upper(diff)*frobenius_upper(power-uniform)
+        assert floor > arb(".0023")
+        print("中性制备编号及 40 步起未归一化迹差下界", n, floor.lower().str(12))
+
+
 def verify():
     columns = {index: clock_column(index) for index in range(1, 45)}
     weights = arb_mat([columns[n] for n in INDICES]).transpose().solve(
@@ -62,6 +82,7 @@ def verify():
           "正权支撑数", len(INDICES), "最小权", min(weights.entries()).str(14))
     source["coherent_pairs"]()
     six_charge_static_sign()
+    neutral_preparations()
 
 
 if __name__ == "__main__":
