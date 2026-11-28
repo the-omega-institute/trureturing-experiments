@@ -11,7 +11,7 @@ graph = base["graph"]
 step = 802639664320163114911560013340011821848408767480472282765005544491455800745441780429574763748
 
 
-def large_gain():
+def large_gain(row=(step-1,step-1,2-2*step)):
     geo, soft = graph["geo"], graph["soft"]
     pole = soft["pole"]
     degree = Counter(i for u,v,_,_ in geo["edges"] for i in (u,v))
@@ -50,7 +50,7 @@ def large_gain():
 
         def score(row):
             return sum(logdet(abs(q+s*k)) for k in row for q,s in ((1,1),(1,1),(-4,-1),(2,-1)))
-        gain += (score((step-1,step-1,2-2*step))-score((-1,-1,2)))/14
+        gain += (score(row)-score((-1,-1,2)))/14
     return gain
 
 
@@ -58,6 +58,12 @@ def verify():
     ctx.prec = 768
     gain = large_gain()
     assert arb(".00848") < gain < arb(".00849")
+    n = -16636541558194490407545770140025869588346
+    witness = (n-1, -1, 2-n)
+    witness_gain = large_gain(witness)
+    assert arb(".02863943901073898210418") < witness_gain < arb(".02863943901073898210419")
+    slope = witness_gain / (sum(k*k for k in witness)-6)
+    assert arb("5.17378542040e-83") < slope < arb("5.17378542041e-83")
     ctx.prec = 256
     scores, ceiling = base["charge_scores"](8)
     def s(row):
@@ -77,6 +83,10 @@ def verify():
     print("最优高色型的平方范数上界、小色型最少概率",
           cutoff.str(9), fmpq(1)-fmpq(24,6144-6))
     assert cutoff < arb("5.932e189")
+    tighter_cutoff = 6 + (ceiling-a)/slope
+    assert tighter_cutoff < arb("2.516e83")
+    print("单荷固定见证的斜率与最优高型的平方范数上界",
+          slope.str(14), tighter_cutoff.str(13))
     assert 2*(6**2+24*(6144+6)) == 295272
 
 
