@@ -4,6 +4,57 @@ import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
 
+def verify_perturbations(kinetic, scalar, prime, root):
+    """Rank of the six missing matching equations after fixing all five first jets."""
+    from math import comb
+
+    x, y = sp.symbols("x y")
+    field = sp.GF(prime)
+    imaginary = next(k for k in range(1, prime) if k*k % prime == prime-1)
+    half = pow(2, -1, prime)
+    cosine = (pow(root, 2, prime)+pow(root, -2, prime))*half % prime
+    sine = (pow(root, 2, prime)-pow(root, -2, prime))*pow(2*imaginary, -1, prime) % prime
+    root5 = (-4*cosine-1) % prime  # cos h=-(1+sqrt(5))/4
+    assert root5**2 % prime == 5
+
+    def as_poly(expr):
+        poly = sp.Poly(expr.expand(), x, y)
+        reduced = {}
+        for monomial, coeff in poly.terms():
+            num, den = sp.fraction(coeff.subs(sp.sqrt(5), root5))
+            reduced[monomial] = int(num)*pow(int(den), -1, prime) % prime
+        return sp.Poly.from_dict(reduced, (x, y), modulus=prime)
+
+    xp, yp = as_poly(x), as_poly(y)
+
+    def jets(expr):
+        poly = as_poly(expr)
+        readings = []
+        for degree in range(5):
+            readings.append({site: int(poly.eval({x: c, y: s})) % prime
+                             for site, c, s in [(0, 1, 0), (1, cosine, sine), (-1, cosine, -sine)]})
+            poly = poly.diff(y)*xp-poly.diff(x)*yp
+        return readings
+
+    base_y = jets(y*kinetic.as_expr())
+    base_b = jets(scalar.as_expr())
+    double = 1-sp.chebyshevt(5, x)
+    variations = [jets(double*f) for f in [1, x, y]]
+    rows = []
+    for site in [1, -1]:
+        for degree in [2, 3, 4]:
+            y_cols = [sum(comb(degree, j)*(base_b[j][0]*f[degree-j][site]
+                          -base_b[j][site]*f[degree-j][0]) for j in range(degree+1))
+                      for f in variations]
+            b_cols = [sum(comb(degree, j)*(f[j][0]*base_y[degree-j][site]
+                          -f[j][site]*base_y[degree-j][0]) for j in range(degree+1))
+                      for f in variations]
+            rows.append([field(value) for value in y_cols+b_cols])
+    determinant = DomainMatrix(rows, (6, 6), field).det()
+    assert determinant != field.zero
+    print(prime, "six-variable implicit determinant:", determinant)
+
+
 def main():
     root = sp.sqrt(5)
     field = sp.QQ.algebraic_field(root)
@@ -54,6 +105,8 @@ def main():
     assert remote == (510363*root-1159885)/2573750 and remote.is_negative
     print("outer light mass:", mass, "remote scalar at pi:", remote)
     print("seven scalar equations, positive kinetic quadratic and remote signs verified")
+    verify_perturbations(kinetic, scalar, 101, 95)
+    verify_perturbations(kinetic, scalar, 181, 59)
 
 
 if __name__ == "__main__":
