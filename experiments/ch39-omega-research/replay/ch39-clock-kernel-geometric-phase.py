@@ -37,11 +37,16 @@ def character_data():
         yield basis, v, w, (adjoint(v) * w)[0, 0] / norm
 
 
-def edge_kernel(z):
+def incidence_at(z):
     incidence = acb_mat(12, 9)
     for j, ((i, h), length) in enumerate(edges):
         incidence[j, i] = -1
         incidence[j, h] = raw[i, h] * (z if length == 724 else 1)
+    return incidence
+
+
+def edge_kernel(z):
+    incidence = incidence_at(z)
     return identity(12) - incidence * (adjoint(incidence) * incidence).inv() * adjoint(incidence)
 
 
