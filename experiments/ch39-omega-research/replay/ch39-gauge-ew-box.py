@@ -13,8 +13,8 @@ def inverse_inputs(e, s):
     return [3*(1-s)*e/5, s*e]
 
 
-def crossing_enclosures(model, table, initial, *, steps=8192, iterations=6):
-    """Yield successive outer bounds for the fitted initial strong coupling."""
+def crossing_boxes(model, table, initial, *, steps=8192, iterations=6):
+    """Yield successive outer bounds on the crossing scale and fitted strong input."""
     scale, strong = arb("29.040"), 1/arb(".1184")
     for _ in range(2):
         guess = ladder["image"](model, [x.mid() for x in initial],
@@ -28,7 +28,12 @@ def crossing_enclosures(model, table, initial, *, steps=8192, iterations=6):
         if iteration == 0:
             assert scale.contains_interior(image[0]) and strong.contains_interior(image[2])
         scale, strong = scale.intersection(image[0]), strong.intersection(image[2])
-        yield 1/strong
+        yield scale, 1/strong
+
+
+def crossing_enclosures(model, table, initial, *, steps=8192, iterations=6):
+    for _, coupling in crossing_boxes(model, table, initial, steps=steps, iterations=iterations):
+        yield coupling
 
 
 def verify(model, read, index):
