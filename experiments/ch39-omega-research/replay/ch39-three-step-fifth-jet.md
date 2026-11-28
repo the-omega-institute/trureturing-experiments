@@ -109,3 +109,38 @@ Keep the 48-dimensional space $V_m$ of center-zero components with velocities in
 In a basis of $W$ the quartic equations form a $70\times24$ matrix $A(v)$ linear in four independent coordinates of $v$. For each of its rows, take the four multiples by the coordinates of $v$. Their coefficient rows span all row vectors of homogeneous quadratics with 24 components: the $280\times240$ matrix has rank 240 modulo both 101 and 181. The pivot minor defining the basis of $W$ is invertible at the chosen prime, so it lifts to a basis over the cyclotomic field where the quartic coefficient minor is still nonzero. If $A(v)y=0$ for $v\ne0$, evaluating the span identities gives $v_j^2 y_i=0$ for all $i,j$, hence $y=0$. This proves $K_{g_v}|_{V_m}$ injective for every complex $v\ne0$. [Matrix of quadratic coefficients](ch39-two-step-central-jets.py)
 
 The homogenized rank conditions on $t K_b+K_{g_v}$ restricted to $V_m$ therefore have no projective solution on $t=0$. Every positive-dimensional projective variety intersects a hyperplane, so the projective rank-drop locus is finite. Nondegenerate matching requires at least four independent elements in the kernel there. For each fixed mass profile the five center values leave an affine space of dimension 56. Linear projection along the four chosen scalar directions has finite fibers on the rank-drop set and target dimension 52. This proves the stated codimension bound and leaves existence on the finite fibers open.
+
+## Coinciding scalar first jets at any pair of light centers
+
+Suppose two light centers have the same value and gradient of the Wilson scalar. A two-step kinetic vector with invertible light velocity can match all three overlap jets through order four only if the third light mass equals the paired mass. For a two-step Wilson scalar as well, the equal-mass obstruction above then excludes the entire case.
+
+Shift the center phases so the pair is at $+t,-t$ and the third is at $r$. This is a fifth-root shift since doubling permutes the five residues. Work on $\sum_i x_i=0$ in real residual momentum, write $a=-B$, and project onto this hyperplane with $P$. The vector and scalar components of the normalized kernel determine $Y/a$ at each light by division, since the scalar component there is $-1$. Apply the inverse common velocity to the output, so $Y_s=a_s F$ through degree four with $F_1=x$. Write $L=\sum_i x_i^2$, $S_3=\sum_i x_i^3$ and $p_d=P(x_i^d)_i$.
+
+The degree-two part $H$ of $a_t-a_{-t}$ gives $Y_{t,3}-Y_{-t,3}=Hx$. Every component of this difference belongs to the span $V$ of $x_i^3,(x_i+x_j)^3$ with $i<j$ for the pair terms. Neutral modes cancel and all charged two-step frequencies are single, doubled, or paired coordinates up to sign. In the twenty cubic monomials after eliminating $x_5$, the fifteen generators have rank 14. Four diagonal copies augmented by the ten columns $(x_j m)_{j=1}^4$ for quadratic monomials $m$ have rank at least 65 by modular minors. For the upper bound on the first rank use $\sum_{i<j}(x_i+x_j)^3=\sum_i x_i^3$. Also
+$$
+\sum_{k\ne j}(x_j+x_k)^3=-3x_j^3+3Lx_j+S_3 .
+$$
+Thus $Lx_j\in V$ for every $j$, while the augmented rank forces at least nine independent constraints on $H$. Hence $H=hL$. [Modular minors](ch39-two-step-central-jets.py)
+
+Average the kinetic vector over simultaneous coordinate permutations of input and output. The average of $F_2$ is $\lambda p_2$ for a real $\lambda$: its $i$th entry is a quadratic symmetric in the four other coordinates, hence a linear combination of $x_i^2$ and $L$, and the entries sum to zero. The paired differences of the averaged kinetic terms of degrees one and two vanish. The cubic difference is $hLx$. The quartic difference is $h\lambda Lp_2$ modulo polynomial multiples of $x$, since before averaging it is $hLF_2+(a_t-a_{-t})_3x$. At degree two the difference between the third center and the mean of the pair averages to $\lambda[a_r(0)-a_t(0)]p_2$: the other term is a linear scalar times $x$, and an invariant linear scalar vanishes.
+
+Write $z_i=e^{i(s+x_i)}$. The charged terms of the averaged vector are the real and imaginary parts of the three fields $Pz$, $Pz^{\circ2}$ and $E=P(z_i\sum_{j\ne i}z_j)_i$. Indeed the stabilizer of a distinguished output coordinate distinguishes membership in the frequency support, and projection removes the part shared by all coordinates. Denote the real multiplying coefficients of these real and imaginary parts by $C_j,D_j$ for $j=1,2,E$. The following table gives the residual degree-$d$ coefficients after removing $i^d/d!$ and the center phase $e^{is}$ for the first column, $e^{2is}$ for the other two.
+
+| $d$ | $Pz$ | $Pz^{\circ2}$ | $E$ |
+|---|---|---|---|
+| 1 | $x$ | $2x$ | $3x$ |
+| 2 | $p_2$ | $4p_2$ | $p_2$ |
+| 3 | $p_3$ | $8p_3$ | $-3p_3+3Lx$ |
+| 4 | $p_4$ | $16p_4$ | $-11p_4+6Lp_2+4S_3x$ |
+
+In the paired cubic difference $p_3$ and $Lx$ are independent, as the zero coordinate at $(1,2,-3,0,0)$ distinguishes them. Modulo multiples of $x$, the quartic forms $p_4,Lp_2$ are independent by their first components at $(0,1,-1,0,0)$ and $(0,1,-1,1,-1)$. Comparing degrees one and three and then two and four in the table therefore gives
+$$
+ C_2=C_E,\quad C_1=-10\cos(t) C_E,\quad h=\sin(2t)C_E,
+ \qquad D_2=D_E,\quad D_1=-10\cos(t)D_E,\quad D_E=2\lambda C_E.
+$$
+Now set $Z=C_E+iD_E$ and $\xi=1+e^{-2ir}-2\cos(t)e^{-ir}$. Subtracting the mean of the pair from the third center in the first two rows gives
+$$
+ a_r(0)-a_t(0)=5\Im(Z\xi),\qquad
+ \lambda[a_r(0)-a_t(0)]=-\tfrac52\Re(Z\xi).
+$$
+Substitution yields $C_E(1+4\lambda^2)\Re\xi=0$. The distinct fifth-root phases satisfy $\Re\xi=2\cos r(\cos r-\cos t)\ne0$. Consequently $C_E=D_E=0$ and $a_r(0)=a_t(0)$. For unequal light masses a repeated mass therefore requires different gradients at the two centers where it occurs. Existence with such distinct gradients or with three different masses remains open.
