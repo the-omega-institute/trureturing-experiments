@@ -219,6 +219,43 @@ def verify_independent_gradient_example(prime, root, modes, imaginary, jets, con
     print(f"Prime {prime}: distinct-mass cubic match, both separate quartic pair ranks 61.")
 
 
+def verify_projective_gradients(prime, constant, jets, index, quadratic_terms, gradient_columns):
+    heavy = np.zeros((9, 264), dtype=np.int64)
+    for j in range(4):
+        for i, s in enumerate((-2, 2)):
+            heavy[2*j+i, 61*j:61*(j+1)] = jets[s][0]
+    heavy[-1, :61] = jets[0][index[(0, 2, 0, 0)]]
+    fixed = np.vstack((constant[:, :-1], heavy))
+    left = modular_kernel(fixed.T, prime).T
+    assert left.shape == (45, 309)
+
+    # Remove x times a linear form using the four radial pivot coordinates
+    # of component one. Its x_2^2 coefficient fixes the remaining known lift.
+    free = {(j, beta): i for i, (j, beta) in enumerate(quadratic_terms)}
+    directions = ((1, -4, -3, -1, -2, -4, 0, 0),
+                  (4, 0, 2, 2, 1, -2, -3, 1),
+                  (0, 1, -4, -4, 2, -4, 0, -1))
+    pencil = []
+    for pair in directions:
+        products = np.zeros((309, 35), dtype=np.int64)
+        for row_id, j, beta, k in gradient_columns:
+            col = free.get((j, beta))
+            if col is not None:
+                products[row_id, col] = pair[k]
+        pencil.append(left @ products % prime)
+
+    sextics = list(combinations_with_replacement(range(3), 6))
+    septics = list(combinations_with_replacement(range(3), 7))
+    septic_index = {alpha: i for i, alpha in enumerate(septics)}
+    macaulay = np.zeros((45*len(sextics), 35*len(septics)), dtype=np.int64)
+    for i, alpha in enumerate(sextics):
+        for k, block in enumerate(pencil):
+            j = septic_index[tuple(sorted((*alpha, k)))]
+            macaulay[45*i:45*(i+1), 35*j:35*(j+1)] = block
+    assert macaulay.shape == (1260, 1260)
+    assert modular_rank(macaulay, prime) == 1260
+
+
 def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
     # Unknowns are four full scalar frequency tables, a quadratic at each
     # outer center and a common velocity scale. Degrees above three are unused.
@@ -226,8 +263,12 @@ def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
     index = {a: i for i, a in enumerate(basis)}
     quadratics = [a for a in basis if sum(a) == 2]
     covectors = [(1, 2, 3, 4), (3, 4, 1, 2)]
+    free = [(j, beta) for j in range(4) for beta in quadratics
+            if j != 0 or (beta[0] == 0 and beta != (0, 2, 0, 0))]
     for masses in ((2, 3), (2, 2), (1, 2), (2, 1)):
         rows = []
+        corrections = []
+        gradient_columns = []
         for j in range(4):
             block = slice(61*j, 61*(j+1))
             for i, alpha in enumerate(basis[:5]):
@@ -242,14 +283,22 @@ def verify_cubic_gradient_rank(prime, powers, jets, imaginary):
                     for k in range(4):
                         if alpha[k]:
                             beta = tuple(a-int(h == k) for h, a in enumerate(alpha))
-                            row[block] -= imaginary*covector[k]*jets[0][index[beta]]
-                            if j == k and beta in quadratics:
-                                row[244 + 10*side + quadratics.index(beta)] = -1
+                            corrections.append((len(rows), block, imaginary*covector[k],
+                                                jets[0][index[beta]]))
+                            if beta in quadratics:
+                                gradient_columns.append((len(rows), j, beta, 4*side+k))
+                                if j == k:
+                                    row[244 + 10*side + quadratics.index(beta)] = -1
                     rows.append(row)
-        matrix = np.stack(rows)
+        constant = np.stack(rows)
+        matrix = constant.copy()
+        for row_id, block, weight, lower in corrections:
+            matrix[row_id, block] -= weight*lower
         assert matrix.shape == (300, 265)
         assert modular_rank(matrix, prime) == 263
+        verify_projective_gradients(prime, constant, jets, index, free, gradient_columns)
     print(f"Prime {prime}: cubic rank 263 for distinct masses and all three repeated-pair strata.")
+    print(f"Prime {prime}: projective gradient plane rank 1260 on all four mass strata.")
 
 
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
