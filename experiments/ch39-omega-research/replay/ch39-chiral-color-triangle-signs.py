@@ -47,6 +47,7 @@ def verify():
             fixed[signs(z)] += 1
             light = [sum((z**abs(k)).real for k in r)/3 for r in dominant]
             assert all(abs(x)>error for x in light)
+            assert all(abs(x)>arb(".32") for x in light)
             conditional[tuple(1 if x>0 else -1 for x in light)] += 1
     assert len(triangles) == 529 and fixed == {(-1,1):70,(1,1):363}
     assert conditional == {(1,-1,-1,-1):70,(1,1,1,1):363}

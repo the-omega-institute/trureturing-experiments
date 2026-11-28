@@ -34,6 +34,7 @@ def verify():
     charges = set().union(*counts.values())
     inside = {r:arb_poly([]) for r in profiles}
     outside = {r:arb_poly([]) for r in profiles}
+    height_weights = {r:[] for r in profiles}
     degree = Counter(i for u,v,_,_ in shell["geo"]["edges"] for i in (u,v))
     keep = sorted(set(range(19))-set(shell["boundary_sites"]()))
     pole = shell["soft"]["pole"]
@@ -53,9 +54,12 @@ def verify():
             for q,n in multiplicity.items():
                 weight *= factors[q]**n
             subtotal[row] += weight
+            height_weights[row].append(weight)
     for row in profiles:
         a,b = inside[row],outside[row]
         assert a.degree()==b.degree()==240 and a[240]==14 and b[240]==22
+        total = a+b
+        assert all(all(c>0 for c in (1100*z-total).coeffs()) for z in height_weights[row])
         wronskian = a.derivative()*b-a*b.derivative()
         # 两首项的 479 次项精确相消，因此最高可能次数为 478。
         assert wronskian[479].contains(0)

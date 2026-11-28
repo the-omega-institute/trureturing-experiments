@@ -11,7 +11,7 @@ shell = run_path(str(Path(__file__).with_name("ch39-three-ray-chiral-boundary.py
 
 def verify():
     ctx.prec = 448
-    heights = [z.imag for z in acb.zeta_zeros(1,14)]
+    heights = [z.imag for z in acb.zeta_zeros(1,36)]
     degree = Counter(i for u,v,_,_ in shell["geo"]["edges"] for i in (u,v))
     keep = sorted(set(range(19))-set(shell["boundary_sites"]()))
     pole = shell["soft"]["pole"]
@@ -23,9 +23,11 @@ def verify():
     cap = 1024
     min_high = 3*cap**2//2
     ticks = 2**40
-    low_at = {1:(0,0,0),9:(-3,-1,4),11:(-1,0,1),14:(-1,0,1)}
-    bases = [low_at.get(j,(-1,-1,2)) for j in range(1,15)]
-    assert sum(map(norm,bases))==90
+    low_at = {j:(0,0,0) for j in (1,26,27,33)}
+    low_at.update({j:(-1,0,1) for j in (11,14,32,36)})
+    low_at[9] = (-3,-1,4)
+    bases = [low_at.get(j,(-1,-1,2)) for j in range(1,37)]
+    assert sum(map(norm,bases[:14]))==90
     base = bases[8]
     n = -3706622427351586928122
     witness = (base[0]+n,base[1],base[2]-n)
@@ -69,10 +71,12 @@ def verify():
             gain = score(witness)-ref
             assert arb(".01044756")<gain<arb(".01044758")
             slope = gain/(norm(witness)-norm(base))
-    bound = max((d+width/slope).upper() for d,width in ceilings)
-    assert slope>arb("3.80214e-46") and bound<arb("3.616e46")
-    print("逐高度枚举的非基准型数、见证得分增益、乘子下界及统一平方范数上界",
-          count,gain.str(13),slope.str(13),bound.str(13))
+    bounds = [(d+width/slope).upper() for d,width in ceilings]
+    assert slope>arb("3.80214e-46") and max(bounds[:14])<arb("3.616e46")
+    assert max(bounds)<arb("4e46")
+    assert (arb(30)*8192/(min_high-26))*2 < arb(".32")
+    print("逐高度枚举的非基准型数、见证得分增益、乘子下界、前十四与前三十六枚的统一平方范数上界",
+          count,gain.str(13),slope.str(13),max(bounds[:14]).str(13),max(bounds).str(13))
 
 
 if __name__=="__main__":
