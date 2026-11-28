@@ -6,6 +6,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 在二十五态提升上同时保护邻接和拉普拉斯谱隙，六个隐藏模对内部热迹增加多少？ | 在 $1/4\le d\le g$，上下界在所有正热时间分别由同一组微观权取得。达到最大共同谱隙时，隐藏热迹唯一。 | [精确热迹区间与实谱复算](replay/ch39-hidden-heat-gap.md) |
 | 在首个中心偶阈值以前，电弱两条线相交几次？ | 十四枚固定谱上，每个允许的初始强耦合恰给两个简根。早根的弱、强逆耦合差大于 4.80，晚根上每枚谱恰有一个初值实现三线交汇。 | [两根的尺度、斜率与复算](replay/ch39-gauge-pairwise-crossings.md) · [晚根的强弱逆耦合差与初值误差界](replay/ch39-gauge-crossing-response.md) · [弱混合角与三线标定](replay/ch39-gauge-weak-mixing.md) · [联合电弱盒对标称强耦合的排除](replay/ch39-gauge-ew-box.md) |
 | 逐单形脂肪度至少为 $1/16$ 时，四维周期格容许何种实际总曲率？ | 全维形状律绝对连续，支撑含 $[-153.825,2.23]$。负尾 $T<-153.825$ 有正概率，全域上界 $T<97.98$ 证明反射不对称。首个非零奇矩的阶数至多为 $15277$。 | [曲率支撑](replay/ch39-regge-shape-support.md) · [全域上界](replay/ch39-regge-global-upper.md) · [奇矩判据](replay/ch39-regge-first-odd-moment.md) · [低阶矩条件积分](replay/ch39-regge-local-moment-integral.md) |
 | 全程保持牛顿标定时，能否仅移动两个截止使真空翻负？ | 三个四点布局和一个六点布局均可。全部节点可动时，最小对数平方截止位移的上下界之比小于 1.001。 | [保持牛顿读数的截止路径](replay/ch39-newton-preserving-cutoff.md) |
@@ -1038,7 +1039,7 @@ trureturing 新冻结的 RH 有理倍频壳能量具有显式整数逆变换。�
 
 | 原书分支 | 可核查的代表推导 |
 |---|---|
-| 1. 规范与希格斯 | [部分两圈交点](replay/ch39-ten-two-loop-crossing.py) · [相同质量和一圈阈值的两种标量势](replay/ch39-shell-renormalizable-radial-pair.py) · [两枚谱在共同电弱输入上的间距](replay/ch39-gauge-common-spectrum.md) · [十四谱共同标定的重数上界](replay/ch39-gauge-spectrum-multiplicity.md) · [联合能标与强耦合的谱对辨识](replay/ch39-gauge-joint-readout.md) · [全部十四谱的同步差分证书](replay/ch39-gauge-difference-flow.md) |
+| 1. 规范与希格斯 | [部分两圈交点](replay/ch39-ten-two-loop-crossing.py) · [相同质量和一圈阈值的两种标量势](replay/ch39-shell-renormalizable-radial-pair.py) · [两枚谱在共同电弱输入上的间距](replay/ch39-gauge-common-spectrum.md) · [十四谱共同标定的重数上界](replay/ch39-gauge-spectrum-multiplicity.md) · [联合能标与强耦合的谱对辨识](replay/ch39-gauge-joint-readout.md) · [全部十四谱的同步差分证书](replay/ch39-gauge-difference-flow.md) · [能标独立时十四种强耦合的严格次序](replay/ch39-gauge-floating-scales.md) |
 | 2. 手征三代 | [单锥五步核、三份账本和指数](replay/Ω复算说明.md#单锥五步核与三代重子轻子指数) |
 | 3. 味谱与质子 | [三拍制备的夸克读数](replay/ch39-separated-three-tick-pulse.py) · [三代轮换与质子选择定则](replay/ch39-三代轮换与质子选择定则.md) |
 | 4. 引力与宇宙学常数 | [欧氏长波动能与牛顿标定](replay/Ω复算说明.md#共同度量上的-regge-长波动能与牛顿标定) · [微观体积系数与视界曲率](replay/Ω复算说明.md#微观体积系数能否直接给出书中的视界曲率) |

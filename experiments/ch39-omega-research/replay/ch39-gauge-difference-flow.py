@@ -33,7 +33,7 @@ def joint_schedule(tables, cap):
     return segments, coefficients
 
 
-def bound_at_crossing(tables, initial):
+def bound_at_crossing(tables, initial, observe_gaps=None):
     segments, coefficients = joint_schedule(tables, arb("29.140"))
     schedule = ((segment, a, A, b, B) for segment, (a, A, b, B, n) in enumerate(coefficients)
                 for _ in range(n))
@@ -63,7 +63,10 @@ def bound_at_crossing(tables, initial):
         drift = (jacobian*arb_mat([[z] for z in enclosure])).entries()
         assert all(abs(dt*z) < pad for z in drift)
         if not t+dt < arb("28.940") and all((1/gauge[i]-1/gauge[1]).contains(0) for i in (0, 2)):
-            lower = max(abs(enclosure[i]-enclosure[1]).lower() for i in (0, 2))
+            gaps = [enclosure[i]-enclosure[1] for i in (0, 2)]
+            if observe_gaps is not None:
+                observe_gaps(*gaps)
+            lower = max(abs(x).lower() for x in gaps)
             assert lower > arb(".00009")
             margins.append(lower)
         delta = [v+dt*(q+r) for v, q, r in zip(delta, forcing, drift)]
