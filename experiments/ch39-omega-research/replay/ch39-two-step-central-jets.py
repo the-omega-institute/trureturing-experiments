@@ -168,6 +168,57 @@ def verify_affine_gradient_contrast(prime):
     print(f"Prime {prime}: affine-gradient charged moment ranks 20 and 99.")
 
 
+def verify_independent_gradient_example(prime, root, modes, imaginary, jets, contrast_rows):
+    def inv(n):
+        return pow(n, -1, prime)
+
+    c = (root + inv(root))*inv(2) % prime
+    eps = lam = inv(1000)
+    phi = 1 + 2*c
+    gamma = c*eps % prime
+    nu = (125-c)*eps*inv(2) % prime
+    d_coeff = -64-inv(4)+c*inv(2)
+    unit = np.eye(5, dtype=int)
+    index = {v: i for i, v in enumerate(modes)}
+
+    def add(coeffs, v, real=0, imag=0):
+        # Coefficients of Re(z^v) and Im(z^v), including their reversals.
+        for sign in (1, -1):
+            i = index[tuple(sign*v)]
+            coeffs[i] = (coeffs[i] + (real-sign*imaginary*imag)*inv(2)) % prime
+
+    b = np.zeros(len(modes), dtype=np.int64)
+    b[index[(0,)*5]] = (1-c+d_coeff) % prime
+    vector = np.zeros((5, len(modes)), dtype=np.int64)
+    for j in range(5):
+        v = unit[j]
+        add(b, v, (1+c)*inv(5))
+        add(b, 2*v, inv(20), nu*inv(5))
+        add(vector[j], v, -gamma*(1+phi))
+        for k in range(5):
+            w = unit[k]
+            add(b, v+w, -3*inv(100), (eps-nu)*inv(25))
+            add(b, v-w, (-inv(2)-d_coeff)*inv(25))
+            add(vector[j], v-w, gamma*phi*inv(5), inv(5))
+            add(vector[j], v+w, gamma*inv(5))
+        for k, sign in ((0, 1), (1, -1)):
+            add(b, v-unit[k], real=sign*lam*inv(5))
+            add(b, v+unit[k], imag=-sign*lam*eps*inv(5))
+            add(vector[j], v+unit[k], real=sign*lam*eps)
+            add(vector[j], v-unit[k], imag=sign*lam)
+    vector = (vector-vector.sum(axis=0)*inv(5)) % prime
+    centers = np.stack([jets[s][0] for s in range(-2, 3)])
+    assert np.all(centers @ vector.T % prime == 0)
+    cubic = contrast_rows(b, (1, 2, 3))
+    assert np.all(cubic @ vector.T % prime == 0)
+    fourth = contrast_rows(b, (0, 1, 2, 3, 4))
+    # Rows are ordered by the center s=-1,+1 and then the 70 monomials.
+    for side in np.split(fourth, 2):
+        rank = modular_rank(np.vstack((centers, side)), prime)
+        assert rank == 61
+    print(f"Prime {prime}: distinct-mass cubic match, both separate quartic pair ranks 61.")
+
+
 def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
     # Jets use x=ik. Specialize i and the fifth root in the same finite field.
     imaginary = next(j for j in range(2, prime) if (j*j + 1) % prime == 0)
@@ -201,6 +252,7 @@ def verify_mass_preserving_direction(prime, root, modes, powers, exponential):
             for s in (-1, 1) for alpha, terms in zip(powers, splits) if sum(alpha) in orders
         ])
 
+    verify_independent_gradient_example(prime, root, modes, imaginary, jets, contrast_rows)
     centers = [phases[s] for s in range(-2, 3)]
     slopes = [jets[s][j] for s in (-1, 0, 1) for j in range(1, 5)]
     assert modular_rank(centers + slopes, prime) == 17
