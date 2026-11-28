@@ -74,13 +74,15 @@ def verify():
                 directions.append((0,) if sign>0 else (8,))
         # 顶点形成平行四边形；在两种可能朝向中，逐一与两邻点比较。
         for choice in product(*directions):
-            for other in (1,2):
-                delta = [sum(int(28600*(p-w))*counts[i+d][q]
-                             for i,(p,w,d) in enumerate(zip(vertices[3],vertices[other],choice)))
-                         for q in range(12)]
-                gap = comparison(determinants, delta, n)
-                coeff = [c for c in gap.coeffs() if not c.is_zero()]
-                assert coeff and all(c>0 for c in coeff)
+            for statistics in (1,-1):
+                chosen = choice if statistics == 1 else tuple(8-d for d in choice)
+                for other in (1,2):
+                    delta = [sum(int(28600*(p-w))*counts[i+d][q]
+                                 for i,(p,w,d) in enumerate(zip(vertices[3],vertices[other],chosen)))
+                             for q in range(12)]
+                    gap = comparison(determinants, delta, n)
+                    coeff = [c for c in gap.coeffs() if not c.is_zero()]
+                    assert coeff and all(statistics*c>0 for c in coeff)
         print("等权零点数与全正质量上最优的无向顶点", n, 3)
 
 
