@@ -7,7 +7,7 @@
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
 | 在二十五态提升上同时保护邻接和拉普拉斯谱隙，六个隐藏模对内部热迹增加多少？ | 在 $1/4\le d\le g$，上下界在所有正热时间分别由同一组微观权取得。达到最大共同谱隙时，隐藏热迹唯一。 | [精确热迹区间与实谱复算](replay/ch39-hidden-heat-gap.md) |
-| 规范三线交点能测出中心偶质量的共同倍率吗？ | 锐阈值下，对十四枚定版谱和整个电弱盒，首个中心偶阈值都在交点之上的最小整数倍率为 $23$。临界实数最大值介于 $22.5106$ 与 $22.5143$，由第 58214 枚给出。 | [临界倍率与端点复算](replay/ch39-gauge-even-multiplier.md) · [有限动量下的电弱差响应](replay/ch39-gauge-smooth-multiplier.md) · [任意正倍率的三线排除带](replay/ch39-gauge-smooth-crossing-box.md) |
+| 规范三线交点能测出中心偶质量的共同倍率吗？ | 锐阈值下，对十四枚定版谱和整个电弱盒，首个中心偶阈值都在交点之上的最小整数倍率为 $23$。临界实数最大值介于 $22.5106$ 与 $22.5143$，由第 58214 枚给出。 | [临界倍率与端点复算](replay/ch39-gauge-even-multiplier.md) · [有限动量下的电弱差响应](replay/ch39-gauge-smooth-multiplier.md) · [任意正倍率的三线排除带](replay/ch39-gauge-smooth-crossing-box.md) · [任意能标与共同正倍率的全域排除](replay/ch39-gauge-finite-global-obstruction.md) |
 | 在首个中心偶阈值以前，电弱两条线相交几次？ | 十四枚固定谱上，每个允许的初始强耦合恰给两个简根。早根的弱、强逆耦合差大于 4.80，晚根上每枚谱恰有一个初值实现三线交汇。 | [两根的尺度、斜率与复算](replay/ch39-gauge-pairwise-crossings.md) · [晚根的强弱逆耦合差与初值误差界](replay/ch39-gauge-crossing-response.md) · [弱混合角与三线标定](replay/ch39-gauge-weak-mixing.md) · [联合电弱盒对标称强耦合的排除](replay/ch39-gauge-ew-box.md) |
 | 逐单形脂肪度至少为 $1/16$ 时，四维周期格容许何种实际总曲率？ | 全维形状律绝对连续，支撑含 $[-153.825,2.23]$。负尾 $T<-153.825$ 有正概率，全域上界 $T<97.98$ 证明反射不对称。首个非零奇矩的阶数至多为 $15277$。 | [曲率支撑](replay/ch39-regge-shape-support.md) · [全域上界](replay/ch39-regge-global-upper.md) · [奇矩判据](replay/ch39-regge-first-odd-moment.md) · [低阶矩条件积分](replay/ch39-regge-local-moment-integral.md) |
 | 全程保持牛顿标定时，能否仅移动两个截止使真空翻负？ | 三个四点布局和一个六点布局均可。全部节点可动时，最小对数平方截止位移的上下界之比小于 1.001。 | [保持牛顿读数的截止路径](replay/ch39-newton-preserving-cutoff.md) |
