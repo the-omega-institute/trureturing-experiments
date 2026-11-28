@@ -17,7 +17,7 @@ def level(mask):
     return (mask & 1) - ((mask >> 1) & 1)
 
 
-def variance_matrix(c):
+def deficit_rows():
     edges = flat["EDGES"]
     q = sp.Matrix([sp.Rational((j-i)*(5-j+i),5) for i,j in edges])
     # q^T 乘原面积梯度给原面积；原局部 Hessian 已除以 √5。
@@ -34,6 +34,11 @@ def variance_matrix(c):
                 shift = level(vertices[a])+level(vertices[b])-2*level(vertices[i])
                 stars[face][vertices[b]-vertices[a]-1,shift] += value
     assert len(stars)==50
+    return stars, weights
+
+
+def variance_matrix(c):
+    stars, weights = deficit_rows()
     coeff = defaultdict(int)
     for face, row in stars.items():
         for (a,r), f in row.items():
