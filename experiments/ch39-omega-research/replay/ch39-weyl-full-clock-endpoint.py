@@ -21,7 +21,7 @@ def transport(index=39):
     x = acb_mat([[0, 1], [1, 0]])
     y = acb_mat([[0, -1j], [1j, 0]])
     z = acb_mat([[1, 0], [0, -1]])
-    h = acb.zeta_zero(index).imag
+    h = acb.zeta_zero(index).imag if index is not None else arb(0)
     cos_axis = (arb(8741547)/12563572).sqrt()
     sin_axis = (1-cos_axis*cos_axis).sqrt()
     def clock(chord, generator):
@@ -90,7 +90,7 @@ def matrix_sign(h, d, scale, newton_steps):
     return sign, ds
 
 
-def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False, lower_derivatives=False):
+def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False, lower_derivatives=False, spectral_projection=False):
     h, coeff = matrices
     d = [acb_mat(8,8), acb_mat(8,8)]
     angles = [*point,-sum(point)]
@@ -103,6 +103,8 @@ def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False, l
     original = h
     sign, ds = matrix_sign(h, d, arb(11).sqrt(), newton_steps)
     assert abs(sum(sign[j,j] for j in range(8))) < 1
+    if spectral_projection:
+        return (eye(8)+sign)/2, [v/2 for v in ds]
     lower = (eye(4)+submatrix(sign,4,4))/2
     assert abs(lower.det()) > 0
     if not newton_steps:
