@@ -28,9 +28,15 @@ def single_pole_strips(needed, h, eps, pole):
              tuple(-scaled_floor(-x) for x in (band,*high_coeffs))) for band in bands]
 
 
-def feasible(strips):
+def feasible(strips, *, weight_min=None, weight_max=None):
     # 消去同一自由截距。所得 a*m+b*w<=c 连同 m,w>=0 只含整数。
     upper_w, lower_w, one_variable = [], [(0,-1,0)], [(-1,0)]
+    if weight_min is not None:
+        numerator, denominator = weight_min
+        lower_w.append((0,-denominator,-numerator))
+    if weight_max is not None:
+        numerator, denominator = weight_max
+        upper_w.append((0,denominator,numerator))
     for (low,_),(_,high) in product(strips, repeat=2):
         a, b, c = low[1]-high[1], low[2]-high[2], high[0]-low[0]
         if b > 0:
