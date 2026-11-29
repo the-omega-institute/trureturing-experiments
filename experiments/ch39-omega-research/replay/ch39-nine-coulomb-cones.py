@@ -19,13 +19,13 @@ centers = {
 }
 
 
-def verify():
+def verify_crossings(locations):
     ctx.prec = 160
     pub, basis = edge["pub"],edge["F"]
     adj, norm = edge["adj"],edge["norm"]
     first_floor = arb(".35")
     signs = []
-    for n, text in centers.items():
+    for n, text in locations:
         center = arb(text)
         width = arb("2e-11")
         a,b = center-width,center+width
@@ -57,7 +57,11 @@ def verify():
         assert interaction > 0 and jac > 0
         print(n, slope.str(6), interaction.str(6), jac.str(6))
         signs.append(sign)
-    assert signs == [-1,1,-1,1,-1,1,-1,1,-1]
+    return signs
+
+
+def verify():
+    assert verify_crossings(centers.items()) == [-1,1,-1,1,-1,1,-1,1,-1]
 
 
 if __name__ == "__main__":
