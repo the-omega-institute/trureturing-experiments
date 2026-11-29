@@ -3,10 +3,66 @@ from itertools import product
 from pathlib import Path
 from runpy import run_path
 
-from flint import arb
+from flint import acb_mat, arb
 
 native = run_path(str(Path(__file__).with_name("ch39-native-color-masses.py")))
 six = native["six"]
+
+
+def rank_one_contact(small, large, data, means, linear, constant):
+    dimension = {g: len(data[g, 36]) + 1 for g in small + large}
+
+    def bare(g, k):
+        return dimension[g]*k + linear[g]/2
+
+    def floor_moment(g, k):
+        return dimension[g]*k**2 + linear[g]*k + constant[g]
+
+    # 对所有实 k 的下界。第一段是开口向下的二次式，第二段为递增直线。
+    lower = arb("20.586021")
+    switch = arb("233025.64")
+    a, b, c = (37257, (804,)), (78597, (632,)), (78597, (804,))
+    def gap(x, k):
+        return floor_moment(b, k) - floor_moment(x, k) - 2*lower*bare(x, k)/dimension[x]
+
+    assert bare(a, arb(94392)) < 0
+    assert dimension[b] < dimension[a] and gap(a, arb(94392)) > 0 and gap(a, switch) > 0
+    assert dimension[b] == dimension[c] and linear[b] - linear[c] > 2*lower
+    assert gap(c, switch) > 0
+
+    k, l = arb(233026), arb(861467208096)
+    normalized = six["spectrum"].__globals__["normalized_stiffness"]
+    inertia = six["spectrum"].__globals__["finite"]["negative_inertia"]
+    completed = {}
+    ratios = []
+    for g in small + large:
+        d = dimension[g]
+        matrix = normalized(g[0], 36, g[1]) / means[g]
+        green = matrix.inv()
+        # 九站支撑对任何方向的上界；坐标 9 给出同一重站的充分条件。
+        light = acb_mat([[green[i, j] for j in range(9)] for i in range(9)])
+        assert inertia(light, [1]*9, 1/arb("2.313")) == 0
+        assert data[g, 36][8] < means[g]*arb("2.313")
+        contact = green[9, 9]
+        assert contact.imag.contains(0) and 0 < contact.real < 1/arb(216000)
+        mass = bare(g, k)
+        norm_squared = d*(l - floor_moment(g, k))/2
+        assert mass > 0 and 0 < norm_squared < arb("20.58603")*mass
+        assert mass - norm_squared*contact.real > 0
+        ratios.append(norm_squared/mass)
+
+        extended = acb_mat(d, d)
+        for i in range(d-1):
+            for j in range(d-1):
+                extended[i, j] = matrix[i, j]
+        extended[d-1, d-1] = mass
+        extended[9, d-1] = extended[d-1, 9] = norm_squared.sqrt()
+        square = extended*extended
+        completed[g] = (sum(extended[i, i].real for i in range(d))/d,
+                        sum(square[i, i].real for i in range(d))/d)
+    assert max(ratios) > lower
+    print("单模接触的最优最大混合强度下界与重站构造上界", lower.str(9), max(ratios).str(14))
+    return completed
 
 
 def endpoint_modes(small, large, data, means, signed_moments):
@@ -61,16 +117,19 @@ def endpoint_modes(small, large, data, means, signed_moments):
     def squares(grid, height):
         return sum(v*v for v in data[grid, height])
 
+    coupled = rank_one_contact(small, large, data, means, linear, constant)
     for a, b in product(small, large):
         scale = means[b]/means[a]
         # 从原四行直接求目标，核验每对网格的两个带号矩。
         target_first = signed_moments[a[1], b[1]]
         target_second = (scale**2 * (squares(a, 36) - squares(a, 35))
                          - (squares(b, 36) - squares(b, 35)))
-        for index, target in enumerate((target_first, target_second)):
-            residual = means[b]**(index+1)*(completed[a][index] - completed[b][index]) - target
-            assert residual.contains(0) and abs(residual) < arb("1e-150")
-    print("每网格两个解耦正裸模，两个质量矩的网格对数", len(small)*len(large))
+        for realization in (completed, coupled):
+            for index, target in enumerate((target_first, target_second)):
+                residual = (means[b]**(index+1)*(realization[a][index] - realization[b][index])
+                            - target)
+                assert residual.contains(0) and abs(residual) < arb("1e-150")
+    print("两个解耦模与一个重站接触模分别配平两个质量矩的网格对数", len(small)*len(large))
 
 
 def verify():
