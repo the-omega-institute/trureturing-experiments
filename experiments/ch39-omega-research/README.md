@@ -602,6 +602,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
+第四问在八层格上将全部 7680 条弱链逐边 Haar 积分后，临界原体积分布可归一。固定分母网格和连续场的体积矩门槛分别为 1920 与 2176，尽管原体积分布在全变差下趋同。[临界体积的尾与场网格](replay/逐边Haar联络下临界体积的尾与场网格.md)
+
 第二问的物质表示已有绝对迹分类。在全局商群、完全手征和反常抵消的条件下，书中迹比例在双倍非阿贝尔总指标不超过 12 时只允许一至三整代标准模型；首个不同解出现在 14。采用直积群时，单代绝对迹处已有 166 个整体共轭类。独立确定全局形式和取值 12 仍是开放问题。[全部候选与两种有限复算](replay/圆弧迹比例下最低的完全手征规范表示.md)
 
 本图更新于 2026 年 11 月 29 日。书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
