@@ -16,13 +16,16 @@ def restriction(height, charge):
     return acb_mat([[frame[i,k] for k in range(3)] for i in boundary])
 
 
-def volume_bounds(center):
+def volume_bounds(center, ratio_of_charges=False):
     parts = 64
     radius = arb(1)/(200*parts)
     values = []
     for i in range(parts):
         height = center+(2*i+1-parts)*radius+arb(0,radius.upper())
-        values.append(abs(restriction(height,1).det()*restriction(height,4).det()))
+        up = abs(restriction(height,4).det())
+        factor = (1/abs(restriction(height,-2).det()) if ratio_of_charges
+                  else abs(restriction(height,1).det()))
+        values.append(up*factor)
     return min(x.lower() for x in values).union(max(x.upper() for x in values))
 
 
@@ -55,6 +58,15 @@ def verify():
     broad = volume_bounds(centers[1])/volume_bounds(centers[0])
     print("两个闭窗的固定顶角上型行列式倍率",broad.str(10))
     assert broad < arb(".91605")
+    all_six = ratio
+    for x,y in zip(masses[3:],widths[3:]):
+        all_six *= (x-y)/(x+y)
+    assert all_six > arb(".85852")
+    initial = volume_bounds(centers[0],True)
+    for n in (11429,11430,11433,2346312):
+        relative = volume_bounds(acb.zeta_zero(n).imag,True)/initial
+        print(n,"上下型味行列式双比值的闭窗",relative.str(10))
+        assert relative < arb(".80")
     print("单高度任意轻矩阵的夸克割上界 0.2341，两窗上型质量盒需要倍率大于 0.91605。")
 
 
