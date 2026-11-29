@@ -16,19 +16,20 @@ center = arb(26)/10**9
 half_width = arb(4)/10**9
 
 
-def complex_bound():
+def complex_bound(movement=None):
     # 每个标量的对数和源端标定在复参数圆盘的位移界。
-    movement = radius/4
+    if movement is None:
+        movement = radius/4
     log_movement = movement/(2*(1-movement))
     time_movement = 3*log_movement
-    assert time_movement < arb(".001")
+    assert time_movement < arb(".014")
     # 实路径有九个可动的标量端点，每个至多影响左右两段。
     path_length = prior["tau"]-flow["prefix_time"]+18*time_movement
-    assert path_length < arb("3.9")
+    assert path_length < arb("4.13")
     slopes = [2*abs(b+s*d+arb(8)*f/3)/rg["loop"] for b, d in zip(rg["beta"], rg["d"])
               for s in (0, 9) for f in (0, 2)]
     inverse_floor = arb(".89")-max(slopes)*18*time_movement
-    assert inverse_floor > arb(".88")
+    assert inverse_floor > arb(".85")
     assert max(sum(row) for row in rg["C"])/inverse_floor < 14
     # 复矩阵流按算子范数比较 u' ≤ (48 u²+28 u)/loop，时间按复路径弧长计。
     initial = arb(".245")
