@@ -1,5 +1,6 @@
 """对十二种格点选择的完整有限算子包围共同的九层阈值窗口。"""
 
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 from runpy import run_path
@@ -46,6 +47,15 @@ def verify():
     drift = [later-earlier for earlier, later in zip(gaps_by_height[35], gaps_by_height[36], strict=True)]
     assert all(arb("5.7759e-16") < delta < arb("5.7792e-16") for delta in drift)
     print("一次共同质量标定后的阈值残差界", min(drift).str(17), max(drift).str(17))
+    projection = tuple(Fraction(n, 134) for n in (-115, 333, -218))
+    slope = (Fraction(41, 10), Fraction(-19, 6), -7)
+    scalar = (Fraction(2, 15), Fraction(2, 3), Fraction(1, 3))
+    assert sum(projection) == sum(a*b for a, b in zip(projection, slope)) == 0
+    assert sum(a*b for a, b in zip(projection, scalar)) == 1
+    assert sum(abs(a) for a in projection) == Fraction(333, 67)
+    projected = [value/(2*arb.pi()) for value in drift]
+    assert all(arb("9.1926e-17") < value < arb("9.1980e-17") for value in projected)
+    assert all(value*67/333 > arb("1.8495e-17") for value in projected)
     left, right = max(ninth), min(tenth)
     print("共同九层开启窗的端点", left.str(14), right.str(14))
     assert all(arb(".000022043") < x < arb(".000067758") for x in all_gaps)
