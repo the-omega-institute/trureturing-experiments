@@ -35,6 +35,28 @@ def scalar_ground_state():
           periodic.lower().str(12), continuous.lower().str(12), actual.lower().str(12))
 
 
+def aligned_action():
+    a, b, _, _, q = (word[3] for word in base["words"])
+    cosine_squared = arb(8741547)/12563572
+    s, t = 1 - a*a, 1 - b*b
+    kinetic_floor = s + t - ((s-t)**2 + 4*s*t*cosine_squared).sqrt()
+    noncommuting_top = 5 - kinetic_floor/2
+    # 至 51 点时，第五链离散动量的最佳相位是零。
+    assert arb.pi()/51 > q.acos()
+    # 52 点时两只钟各用第二个正动量；自 53 点用统一的就近取整界。
+    phase = 4*arb.pi()/52
+    aligned_52 = 1 + 2*((a.acos() - phase).cos() + (b.acos() - phase).cos())
+    assert aligned_52 - noncommuting_top > 1 - q
+    assert 1 + 4*(arb.pi()/53).cos() - noncommuting_top > 1 - q
+    scalar_gap = (1 - q)*(4*a + 4*b + q - 7)
+    commutator = (1 - q)/2
+    gauge_gap = 8*commutator*(1 + 2*(s + t) - 4*commutator)
+    assert arb(".00327376694") < scalar_gap < arb(".00327376695")
+    assert arb(".01226181908") < scalar_gap + gauge_gap < arb(".01226181909")
+    print("所有等边周期格的锐标量与单位规范联合每胞作用差",
+          scalar_gap.str(13), (scalar_gap + gauge_gap).str(13))
+
+
 def verify():
     words = base["words"]
     for word in words:
@@ -60,6 +82,7 @@ def verify():
     b, v = dressed(arb(-1), [arb(0)]*3)
     assert b == 1 and all(x == 0 for x in v)
     scalar_ground_state()
+    aligned_action()
 
 
 if __name__ == "__main__":
