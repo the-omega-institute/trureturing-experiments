@@ -49,7 +49,37 @@ def determinant_loss(core,boundary):
     assert n == 132 and radius < 1 and radius < max_trace < 2*radius
     det_floor = arb((1-radius)*(1-max_trace+radius))
     assert det_floor > arb(".03698982")
-    return -det_floor.log()
+    stars = {frozenset(i for i,e in enumerate(edges) if site in e)
+             for site in range(19) if sum(site in e for e in edges) == 9}
+    sites = [i for i in range(19) if sum(i in e for e in edges) == 9]
+    assert set(sites) == set(chiral["soft"]["star"]["orbit"])
+    nonstar = 0
+    for i,d in enumerate(diagonal):
+        order = sorted((j for j in range(n) if i!=j),key=lambda j:abs(transfer[i,j]),reverse=True)
+        biggest = d+sum(abs(transfer[i,j]) for j in order[:8])
+        if frozenset([i,*order[:8]]) in stars:
+            biggest += abs(transfer[i,order[8]])-abs(transfer[i,order[7]])
+        nonstar = max(nonstar,biggest)
+    trace9 = 9*max(diagonal)
+    assert nonstar < 1 and nonstar < trace9 < 2*nonstar
+    nonstar_floor = arb((1-nonstar)*(1-trace9+nonstar))
+    assert nonstar_floor > arb(".00274174")
+
+    pole = chiral["soft"]["pole"]
+    ratios = []
+    for site in sites:
+        e = fmpq_mat([[int(i == site)-int(i == pole)] for i in keep])
+        remaining = grounded
+        for j,edge in enumerate(edges):
+            if site in edge:
+                col = fmpq_mat([[incidence[i,j]] for i in range(len(keep))])
+                remaining = remaining-col*col.transpose()
+        assert remaining.det() == 0
+        ratio = (remaining+e*e.transpose()).det()/(grounded+e*e.transpose()).det()
+        assert ratio > 0
+        ratios.append(ratio)
+    assert ratios.count(ratios[0]) == 3
+    return -det_floor.log(), -nonstar_floor.log(), arb(ratios[0])
 
 
 def verify():
@@ -90,14 +120,23 @@ def verify():
     assert bound(lo) < target < bound(hi)
     print("单位硬边下的强耦合上界",ceiling.str(13))
     print("必要电导下限比较函数达到窗口下缘处",lo.str(13),hi.str(13))
-    loss_f = determinant_loss(core,chiral["boundary_sites"]())
-    loss_h = determinant_loss(core,[chiral["soft"]["pole"]])
+    loss_f,nonstar_f,ratio_f = determinant_loss(core,chiral["boundary_sites"]())
+    loss_h,nonstar_h,ratio_h = determinant_loss(core,[chiral["soft"]["pole"]])
     fermion_weight = 2*sum(positive)
     eight = bound(arb(1))-(fermion_weight*loss_f+higgs_weight*loss_h)/(2*arb.pi())
     critical = 9-(-(eight-target)*2*arb.pi()/(fermion_weight+higgs_weight)).exp()
     assert arb(".08641785449") < 1/eight < arb(".08641785451")
     assert arb("8.99922321054") < critical < arb("8.99922321055")
     print("总亏额至多八时的强耦合上界、入窗总亏额必要界", (1/eight).str(13),critical.str(14))
+
+    nonstar_inverse = bound(arb(1))-(fermion_weight*nonstar_f+higgs_weight*nonstar_h)/(2*arb.pi())
+    assert 0 < 1/nonstar_inverse < arb(".095513")
+    # The same transfer comparison now uses the full core plus the unit pole spoke.
+    critical_star = ((target-bound(arb(1)))*2*arb.pi()-fermion_weight*ratio_f.log()
+                     -higgs_weight*ratio_h.log())/(fermion_weight+higgs_weight)
+    assert arb(".00046151359") < critical_star.exp() < arb(".00046151360")
+    print("非星九边强耦合上界、必要星形的十边电导和上限",
+          (1/nonstar_inverse).str(12),critical_star.exp().str(13))
 
 
 
