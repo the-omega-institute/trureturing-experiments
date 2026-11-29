@@ -13,17 +13,31 @@ normalized_stiffness = run_path(str(root / "ch39-refined-nine-thresholds.py"))["
 
 
 @cache
-def shifted_masses(denominator, scale, zero, far):
+def density_kernel(scale, zero, far):
     a = normalized_stiffness(scale, zero, far)
     n = a.nrows()
     eye = acb_mat([[int(i == j) for j in range(n)] for i in range(n)])
     cov = (a+4*eye).inv()
+    diagonal = [cov[i, i] for i in range(n)]
+    assert all(v.imag.contains(0) and v.real > 0 for v in diagonal)
+    return a, tuple(v.real for v in diagonal)
+
+
+def density_spectrum(coupling, scale, zero, far):
+    base, diagonal = density_kernel(scale, zero, far)
+    a = acb_mat(base)
+    n = a.nrows()
     for i in range(n):
-        assert cov[i, i].imag.contains(0) and cov[i, i].real > 0
-        a[i, i] += cov[i, i].real/denominator
+        a[i, i] += coupling*diagonal[i]
     vals = a.eig(multiple=True)
     assert all(v.real > 0 and v.imag.contains(0) for v in vals)
     ordered = sorted((v.real for v in vals), key=lambda x:float(x.mid()))
+    return ordered
+
+
+@cache
+def shifted_masses(denominator, scale, zero, far):
+    ordered = density_spectrum(arb(1)/denominator, scale, zero, far)
     assert all(v < 16 for v in ordered[:9]) and all(v > 100000 for v in ordered[9:])
     return [v.log()/2 for v in ordered[:10]]
 
