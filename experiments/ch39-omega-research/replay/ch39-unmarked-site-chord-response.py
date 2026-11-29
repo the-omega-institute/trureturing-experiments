@@ -42,8 +42,8 @@ def kinetic_readout(m):
     return ip*blocks(-ip*n, -g, -adjoint(g), -ip*n.conjugate())
 
 
-def light_basis(height):
-    lap = shell["laplacian"](-3, height)
+def light_basis(height, charge=-3):
+    lap = shell["laplacian"](charge, height)
     embedding = native["boundary_embedding"](lap)
     omega = acb(-1, arb(3).sqrt())/2
     fourier = acb_mat([[omega**((j*k)%3) for k in range(3)] for j in range(3)])
