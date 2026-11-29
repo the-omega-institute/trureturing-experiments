@@ -12,8 +12,8 @@ energy_scale = 32768
 weight_scale = 2**48
 
 
-def coefficients():
-    phases = local["shell"]["phases"](acb.zeta_zero(39).imag)
+def coefficients(number=39):
+    phases = local["shell"]["phases"](acb.zeta_zero(number).imag)
     a, b = phases[724], phases[804]
     c = local["axis"]
     d = (1-c*c).sqrt()
@@ -33,8 +33,8 @@ def coefficients():
     return pauli(u), pauli(v), pauli(dv), pauli(w), pauli(dw)
 
 
-def accumulate(length):
-    u, v, dv, w, dw = coefficients()
+def accumulate(length, number=39):
+    u, v, dv, w, dw = coefficients(number)
     phases = [2*j*arb.pi()/length for j in range(length)]
     cosines = [phi.cos() for phi in phases]
     sines = [phi.sin() for phi in phases]

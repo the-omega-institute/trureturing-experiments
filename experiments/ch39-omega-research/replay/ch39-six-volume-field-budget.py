@@ -13,6 +13,22 @@ degree = 100
 masses = (".000001", ".00852", ".03814", ".11130", ".32481", "1.05501")
 
 
+def add_response(series, table, length, coefficient):
+    tail = arb(0)
+    for energy, positive, negative in table:
+        root = energy.sqrt()
+        r = (root-1)/(root+1)
+        norm = abs(r).upper()
+        assert norm < arb(".71")
+        factor = coefficient/(2*length**4*root)
+        for j in range(len(series)):
+            term = negative*factor-positive*factor
+            series[j] += term if j == 0 else 2*term
+            factor *= r
+        tail += 4*(positive+negative)*abs(factor).upper()/(1-norm)
+    return tail
+
+
 def spectral_expansion():
     series = [arb(0) for _ in range(degree+1)]
     tail = arb(0)
@@ -21,25 +37,13 @@ def spectral_expansion():
         _, _, _, atoms = source["accumulate"](length)
         table = source["compact"](atoms)
         matrix.append([source["positive_response"](table,length,arb(x)) for x in masses])
-        for energy, positive, negative in table:
-            root = energy.sqrt()
-            r = (root-1)/(root+1)
-            norm = abs(r).upper()
-            assert norm < arb(".71")
-            factor = coefficient/(2*length**4*root)
-            # 用并球内各能量的权之和；把同号质量分别与区间系数相乘。
-            for j in range(degree+1):
-                term = negative*factor-positive*factor
-                series[j] += term if j == 0 else 2*term
-                factor *= r
-            tail += 4*(positive+negative)*abs(factor).upper()/(1-norm)
+        tail += add_response(series, table, length, coefficient)
     return series, tail, arb_mat(matrix)
 
 
-def upper_norm(series, tail):
+def upper_norm(series, tail, count=8192):
     # (1-cos θ)Σa_j cos(jθ) 的线性插值误差由二阶导数控制。
     second = sum(abs(a).upper()*(1+2*j+2*j*j) for j,a in enumerate(series))
-    count = 8192
     cosines = [(j*arb.pi()/count).cos() for j in range(2*count)]
     maximum = arb(0)
     for k in range(count+1):
