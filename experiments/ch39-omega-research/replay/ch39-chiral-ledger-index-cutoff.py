@@ -33,7 +33,7 @@ def color_moments(p,q):
             -sum(m*x**3 for x,m in weights.items())//6)
 
 
-def species(limit):
+def species(limit, quotient=6):
     output = []
     for p,q,s in product(range(4),repeat=3):
         color_dim,color_index,color_anomaly = color_moments(p,q)
@@ -46,7 +46,7 @@ def species(limit):
         if col>limit or weak>limit:
             continue
         for n in range(isqrt(30*limit//dim)+1):
-            if (2*(p-q)+3*s+n)%6 or (n==0 and p<=q):
+            if (2*(p-q)+3*s+n)%quotient or (n==0 and p<=q):
                 continue
             costs = (col,weak,dim*n*n)
             anomalies = (color_anomaly*(s+1), col*n, weak*n, dim*n, dim*n**3)
