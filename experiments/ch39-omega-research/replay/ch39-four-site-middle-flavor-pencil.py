@@ -47,13 +47,21 @@ def window(number):
     center = acb.zeta_zero(number).imag
     rows = (0,1,6,9,10,11)
     samples = {site:[[],[]] for site in rows}
+    condition = {site:arb(1) for site in rows}
     for j in range(64):
         h = center+(2*j+1-64)*halfpiece+arb(0,halfpiece.upper())
         up,down = (geom["light_basis"](h,q)[1] for q in (4,-2))
+        left = geom["light_basis"](h,1)[1]
         for site in rows:
+            left_moduli = [abs(left[site,k]) for k in range(3)]
+            lo = min(x.lower() for x in left_moduli)
+            if lo>0:
+                condition[site] = max(condition[site],max(x.upper() for x in left_moduli)/lo)
+            else:
+                condition[site] = arb.pos_inf()
             for k in (1,2):
                 samples[site][k-1].append(abs(up[site,k])**2/abs(down[site,k])**2)
-    return {i:[(min(x.lower() for x in arr),max(x.upper() for x in arr)) for arr in values]
+    return {i:([(min(x.lower() for x in arr),max(x.upper() for x in arr)) for arr in values],condition[i])
             for i,values in samples.items()}
 
 
@@ -72,10 +80,15 @@ def verify():
             x,y,z = sites[site]
             support = sorted((site,sites.index((y,z,x)),sites.index((z,x,y)),pole))
             assert all(tag.get(e) not in (724,804) for e in combinations(support,2))
-            low,high = window(lo)[site], window(hi)[site]
+            (low,klo),(high,khi) = window(lo)[site], window(hi)[site]
             bound = min(x[0] for x in high)/(arb("1.107")*max(x[1] for x in low))
             assert bound>arb(floor)
-            print(site,lo,hi,bound)
+            assert klo.is_finite() and khi.is_finite()
+            mass_cond = (arb(data["CENTERS"][5])+arb(data["WIDTHS"][5]))/(arb(data["CENTERS"][3])-arb(data["WIDTHS"][3]))
+            defect = (bound.sqrt()-1)/(mass_cond*(klo+bound.sqrt()*khi))
+            floors_phase = {0:"0.000525",1:"0.000517",6:"0.00000448",9:"0.00000194",10:"0.000000700",11:"0.0000114"}
+            assert defect>arb(floors_phase[site])
+            print(site,lo,hi,bound,defect)
 
 
 if __name__=="__main__":
