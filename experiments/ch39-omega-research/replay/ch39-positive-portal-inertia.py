@@ -37,6 +37,14 @@ def verify():
     remaining = budget-90*weight
     lower = arb(remaining.numerator)/remaining.denominator * 3/(64*arb.pi()**2*arb("5e16")**2)
     assert lower > arb("6.587e-29")
+    assert 2*Q("33.0441")**6/19**2 > 70*6**6
+    assert 16*arb.pi() < 51
+    contact = 51**3/(1-Q(51,1152))**3
+    assert contact < 151952
+    unitary_remainder = budget-contact
+    converted = arb(unitary_remainder.numerator)/unitary_remainder.denominator
+    assert converted*3/(64*arb.pi()**2*arb("5e16")**2) > arb("6.558e-29")
+    print("树级标量接触偏波预算下，任意场数的一圈窗读数均小于 −6.558e-29 GeV^-2。")
     print("单位正门户上界下，抵消负的四背景窗读数至少需要 32671726 个正门户方向。")
     print("不超过九十个正方向时，负读数绝对值除以步长立方大于 6.587e-29 GeV^-2。")
 
