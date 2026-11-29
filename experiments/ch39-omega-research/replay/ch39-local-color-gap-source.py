@@ -58,6 +58,7 @@ def verify():
     ranges = {16: [], 160000: []}
     inner_sources = []
     ratios, residuals, low_weights = [], [], []
+    ground_gaps, opposite_weights, lighter_small = [], [], 0
     for a,b in product(small,large):
         calibration = means[b]/means[a]
         rows = [[calibration*z for z in levels[a,h]] for h in (35,36)]
@@ -65,6 +66,12 @@ def verify():
         assert 1 < calibration < arb("1.0001")
         assert arb("1.01")*arb("1.54") < arb("1.56") < arb("1.63") < arb(".99")*arb("1.65")
         assert all(row[0] > arb("1.63") for row in (rows[0],rows[3]))
+        va, vb = rows[1][0], rows[2][0]
+        assert (va < vb or vb < va) and max(va,vb) < min(rows[1][1],rows[2][1],rows[0][0],rows[3][0])
+        lighter_small += int(va < vb)
+        vlight, vheavy = min(va,vb), max(va,vb)
+        ground_gaps.append(vheavy-vlight)
+        opposite_weights.append(1-vlight/vheavy)
         low_weights.append(abs(rows[2][0]-rows[1][0])*(1/arb("1.56")-1/arb("1.63")))
         signs = (1,-1,1,-1)
         density = sum(sign*sum(row[:9]) for sign,row in zip(signs,rows))
@@ -102,6 +109,12 @@ def verify():
     print("单站正源在低窗漏去的绝对色权下界", min(x.lower() for x in low_weights).str(12))
     print("单动量所需小壳整塔权重/窗内目标，最小值", min(x.lower() for x in ratios).str(12))
     print("配平后单侧填窗在该动量的最小残差下界", min(x.lower() for x in residuals).str(12))
+    assert lighter_small == 14 and len(ground_gaps) == 32
+    assert all(arb("7.3139e-8") < x < arb("7.696e-6") for x in ground_gaps)
+    assert all(arb("5.1386e-8") < x < arb("5.407e-6") for x in opposite_weights)
+    for label, values in (("两端最低平方质量的间距",ground_gaps),("相反一端必须补入的窗内色权",opposite_weights)):
+        print(label,min(x.lower() for x in values).str(14),max(x.upper() for x in values).str(14))
+    print("小壳最低层较轻、大壳最低层较轻的网格对",lighter_small,32-lighter_small)
 
 
 if __name__ == "__main__":
