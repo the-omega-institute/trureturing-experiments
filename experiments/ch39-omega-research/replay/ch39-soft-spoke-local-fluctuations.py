@@ -10,7 +10,7 @@ colors = ((-5,1,4),(-3,0,3))
 entries = [(i,j) for i in range(3) for j in range(i,3)]
 
 
-def hessians_at_offsets(compressions, charges, radius):
+def hessians_at_offsets(compressions, charges, radius, selected=colors):
     """Hessians of W(t)/W(t0) throughout the box of independent real offsets."""
     identity = acb_mat([[int(i == j) for j in range(3)] for i in range(3)])
     offset = acb_mat([[arb(0,radius) if i == j else 0 for j in range(3)] for i in range(3)])
@@ -22,7 +22,7 @@ def hessians_at_offsets(compressions, charges, radius):
         assert z.imag.contains(0) and z.real > 0
         ratios[q] = z.real
     hessians = []
-    for r in colors:
+    for r in selected:
         qs = charges[r]
         g = [sum(kernels[q][i,i].real for q in qs) for i in range(3)]
         w = prod(ratios[q] for q in qs)
