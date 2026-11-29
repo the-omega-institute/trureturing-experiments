@@ -42,7 +42,8 @@ def field_readings(masses, shift, prefix):
     return pure+yukawa, scalar, fermion
 
 
-def matching_rows(small, large, zeros, prefix, large_readings, mass_spectrum=log_masses):
+def matching_rows(small, large, zeros, prefix, large_readings, mass_spectrum=log_masses,
+                  *, factor_fermion=False):
     normalization = 32*arb.pi()**3
     for z in (35, *zeros):
         a, b = mass_spectrum(37257, z, small), mass_spectrum(78597, z, large)
@@ -68,9 +69,12 @@ def matching_rows(small, large, zeros, prefix, large_readings, mass_spectrum=log
             inverse_gap = 2*d*drift/rg["loop"]
             for left, right in zip(fa, fb):
                 assert (right[j]-left[j]-inverse_gap).contains(0)
-            fermion.append(inverse_gap*sum(1/(left[j]*right[j]) for left, right in zip(fa, fb))
-                           /normalization)
-        yield [*scalar, *fermion, residual]
+            factor = (2*d/rg["loop"])*sum(1/(left[j]*right[j]) for left, right in zip(fa, fb))/normalization
+            fermion.append(factor)
+        if factor_fermion:
+            yield scalar, drift, fermion, residual
+        else:
+            yield [*scalar, *(drift*v for v in fermion), residual]
 
 
 def verify():
