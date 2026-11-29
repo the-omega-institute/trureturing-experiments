@@ -42,10 +42,10 @@ def field_readings(masses, shift, prefix):
     return pure+yukawa, scalar, fermion
 
 
-def matching_rows(small, large, zeros, prefix, large_readings):
+def matching_rows(small, large, zeros, prefix, large_readings, mass_spectrum=log_masses):
     normalization = 32*arb.pi()**3
     for z in (35, *zeros):
-        a, b = log_masses(37257, z, small), log_masses(78597, z, large)
+        a, b = mass_spectrum(37257, z, small), mass_spectrum(78597, z, large)
         gap = sum(b[:9])-sum(a[:9])
         if z == 35:
             source_gap = gap
