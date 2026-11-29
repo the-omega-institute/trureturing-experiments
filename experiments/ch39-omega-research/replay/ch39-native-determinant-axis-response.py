@@ -10,7 +10,7 @@ shell = run_path(str(Path(__file__).with_name("ch39-arc-relative-determinant.py"
 size = 38
 
 
-def matrices(number):
+def matrices(number, *, site_potential=True):
     # 在证书精度重新取球面自旋和钟角；站点势为有理数。
     radius = shell["R"]
     def theta(chord):
@@ -27,7 +27,7 @@ def matrices(number):
     dv = acb(0, beta.sin())*(z - axis/transverse*x)
     ddv = -acb(0, beta.sin())*x/(transverse**3)
     k, dk, ddk = [acb_mat(size, size) for _ in range(3)]
-    for site, point in enumerate(shell["sites"]):
+    for site, point in enumerate(shell["sites"] if site_potential else ()):
         total = sum(point)
         potential = 20000*(total-35)*(total-49)**2 - 6 - arb(2)*(total-35)/7
         for color in range(2):
@@ -61,8 +61,8 @@ def interpolate(values):
     return result
 
 
-def polynomials(number):
-    k, dk, ddk = matrices(number)
+def polynomials(number, *, site_potential=True):
+    k, dk, ddk = matrices(number, site_potential=site_potential)
     values, derivatives, seconds = [], [], []
     for mass in range(size+1):
         shifted = acb_mat(k)
