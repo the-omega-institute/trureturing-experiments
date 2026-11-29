@@ -88,6 +88,32 @@ def min_relays(scale, target):
     return relays
 
 
+def check_long_arc_intersections(long_edges, sites):
+    """正规化后的有理球壳上，不同超限弧没有可共用的内部站。"""
+    def interior(a, b, normal, direction):
+        return dot(cross(normal, a), direction) > 0 and dot(cross(b, normal), direction) > 0
+
+    planes = []
+    for pair in long_edges:
+        a, b = sorted(pair)
+        normal = cross(a, b)
+        assert not any(dot(normal, p) == 0 and interior(a, b, normal, p) for p in sites)
+        planes.append((a, b, normal))
+
+    crossings = set()
+    for (a, b, n), (c, d, m) in combinations(planes, 2):
+        axis = cross(n, m)
+        common = gcd(*axis)
+        assert common > 0
+        for sign in (-1, 1):
+            direction = tuple(sign * x // common for x in axis)
+            if interior(a, b, n, direction) and interior(c, d, m, direction):
+                square_test = R * dot(direction, direction)
+                assert isqrt(square_test)**2 != square_test
+                crossings.add(direction)
+    assert len(crossings) == 33
+
+
 def verify():
     sites = [(x, y, isqrt(n)) for x in range(isqrt(R) + 1)
              for y in range(isqrt(R) + 1)
@@ -98,6 +124,8 @@ def verify():
                for perm in permutations(range(3))} for target in TARGETS]
     assert len(sites) == 19 and len(edges) == 135 and len(long_edges) == 18
     assert set.union(*orbits) == long_edges and all(len(orbit) == 6 for orbit in orbits)
+
+    check_long_arc_intersections(long_edges, sites)
 
     limit = 78597
     unrestricted_limit = 37257
