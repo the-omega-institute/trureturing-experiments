@@ -112,8 +112,22 @@ def verify():
         tick = eig_ticks[item[0][2]]
         assert positive_definite(gram-arb(tick)/2**32*eye)
         assert not positive_definite(gram-arb(tick+1)/2**32*eye)
+    active = sorted({i for edge, _ in base+extra for i in edge[:2]})
+    assert len(active) == 16
+    signed_rows = []
+    for edge, point in base+extra:
+        values = row(edge, point)
+        values[edge[1]] = -values[edge[1]]
+        signed_rows.append([values[i] for i in active])
+    matrix = arb_mat(signed_rows)
+    gram = matrix.transpose()*matrix
+    eye = arb_mat([[int(i == j) for j in active] for i in active])
+    tick = 1513249455
+    assert positive_definite(gram-arb(tick)/2**32*eye)
+    assert not positive_definite(gram-arb(tick+1)/2**32*eye)
     print("交点轨道的分母和数量", [(k[1],len(v)) for k,v in representatives.items()],
-          "任意非空交点集合的单位频率响应下界", arb(min(eig_ticks.values()))/2**32)
+          "任意非空交点集合的单位频率响应下界", arb(min(eig_ticks.values()))/2**32,
+          "十二点全部识别时第四个响应特征值下界", arb(tick)/2**32)
 
 
 if __name__ == "__main__":
