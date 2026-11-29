@@ -171,7 +171,7 @@ def rectangle_area(lower, upper, reference):
     return np.where(valid,area,10*P**2)
 
 
-def verify():
+def certified_cells():
     reference = certify_reductions()
     pending = np.array([[0,0]],dtype=np.int64)
     leaves = []
@@ -194,7 +194,7 @@ def verify():
     assert len(pending)==0
     assert sum(4**(depth-d) for d,*_ in leaves)==4**depth
     print("覆盖全相位的二分胞数与最大深度",len(leaves),depth,flush=True)
-    return group_backgrounds(reference,leaves,depth)
+    return reference, leaves, depth
 
 
 def group_backgrounds(reference, leaves, depth):
@@ -254,6 +254,10 @@ def group_backgrounds(reference, leaves, depth):
     print("合并后的相位块数、固定背景份数、最大构造质量上界",
           len(tiles),len(catalogs),(arb(maximum)/P**2).str(13))
     return catalogs, routing
+
+
+def verify():
+    return group_backgrounds(*certified_cells())
 
 
 if __name__ == "__main__":
