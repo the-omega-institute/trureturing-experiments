@@ -2,7 +2,7 @@
 from pathlib import Path
 from runpy import run_path
 
-from flint import arb, ctx, fmpz_mat
+from flint import arb, ctx, fmpq_mat, fmpz_mat
 
 chiral = run_path(str(Path(__file__).with_name("ch39-three-ray-chiral-boundary.py")))
 
@@ -33,6 +33,23 @@ def dirichlet_spectrum(core, boundary):
         spectrum.extend([value.real]*multiplicity)
     assert len(spectrum) == len(keep)
     return spectrum
+
+
+def determinant_loss(core,boundary):
+    keep = [i for i in range(19) if i not in boundary]
+    edges = [(i,j) for i in range(19) for j in range(i+1,19) if core[i,j] == -1]
+    grounded = fmpq_mat([[core[i,j] for j in keep] for i in keep])
+    incidence = fmpq_mat([[int(i == a)-int(i == b) for a,b in edges] for i in keep])
+    transfer = incidence.transpose()*grounded.inv()*incidence
+    n = len(edges)
+    diagonal = [transfer[i,i] for i in range(n)]
+    max_trace = 8*max(diagonal)
+    radius = max(diagonal[i]+sum(sorted((abs(transfer[i,j]) for j in range(n) if j != i),
+                                        reverse=True)[:7]) for i in range(n))
+    assert n == 132 and radius < 1 and radius < max_trace < 2*radius
+    det_floor = arb((1-radius)*(1-max_trace+radius))
+    assert det_floor > arb(".03698982")
+    return -det_floor.log()
 
 
 def verify():
@@ -73,6 +90,15 @@ def verify():
     assert bound(lo) < target < bound(hi)
     print("单位硬边下的强耦合上界",ceiling.str(13))
     print("必要电导下限比较函数达到窗口下缘处",lo.str(13),hi.str(13))
+    loss_f = determinant_loss(core,chiral["boundary_sites"]())
+    loss_h = determinant_loss(core,[chiral["soft"]["pole"]])
+    fermion_weight = 2*sum(positive)
+    eight = bound(arb(1))-(fermion_weight*loss_f+higgs_weight*loss_h)/(2*arb.pi())
+    critical = 9-(-(eight-target)*2*arb.pi()/(fermion_weight+higgs_weight)).exp()
+    assert arb(".08641785449") < 1/eight < arb(".08641785451")
+    assert arb("8.99922321054") < critical < arb("8.99922321055")
+    print("总亏额至多八时的强耦合上界、入窗总亏额必要界", (1/eight).str(13),critical.str(14))
+
 
 
 if __name__ == "__main__":
