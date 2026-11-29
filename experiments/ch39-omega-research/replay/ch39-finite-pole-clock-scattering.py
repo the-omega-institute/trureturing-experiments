@@ -5,18 +5,22 @@ from runpy import run_path
 from flint import acb, arb
 
 
+def mass_bound(shell):
+    degrees = [arb(0) for _ in shell["mass"]]
+    for i,j,w in shell["edges"]:
+        degrees[i] += w/shell["mass"][i]
+        degrees[j] += w/shell["mass"][j]
+    largest = max(x.lower() for x in degrees).union(max(x.upper() for x in degrees))
+    return (2*largest)**2
+
+
 def verify():
     directory = Path(__file__).parent
     shell = run_path(str(directory / "ch39-three-spoke-visible-spectrum.py"))
     wave = run_path(str(directory / "ch39-kirchhoff-circle-spectrum.py"))
     state,count = wave["circle_spectrum"]()
     pi,eps = arb.pi(),arb(".005")
-    degrees = [arb(0) for _ in shell["mass"]]
-    for i,j,w in shell["edges"]:
-        degrees[i] += w/shell["mass"][i]
-        degrees[j] += w/shell["mass"][j]
-    largest = max(x.lower() for x in degrees).union(max(x.upper() for x in degrees))
-    bound = (2*largest)**2
+    bound = mass_bound(shell)
     assert arb("164.4008") < bound < arb("164.4009")
     print("各荷 H=DD* 的统一上界", bound.str(16))
 

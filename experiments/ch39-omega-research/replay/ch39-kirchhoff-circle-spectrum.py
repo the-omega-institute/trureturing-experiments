@@ -52,23 +52,29 @@ def circle_spectrum():
     return state, count
 
 
+def propagation_matrix(short,h):
+    pi = arb.pi()
+    bonds = list(short) + [(j,i) for i,j in short]
+    full = acb_mat(36,36)
+    for col,(i,j) in enumerate(bonds):
+        if (i,j) in short:
+            phase = short[i,j]
+        else:
+            phase = -acb(0,2*pi*h).exp()*short[j,i].conjugate()
+        degree = 6 if j >= 6 else 3
+        for row,(k,l) in enumerate(bonds):
+            if k == j:
+                full[row,col] = (arb(2)/degree-int(i==l))*phase
+    return bonds, full
+
+
 def verify():
     state, count = circle_spectrum()
     pi = arb.pi()
     # 与直接构造的 36 阶传播矩阵独立核对整条特征多项式。
     for h in (arb(2)/7,acb.zeta_zero(11431).imag):
         short,angles = state(h)
-        bonds = list(short) + [(j,i) for i,j in short]
-        full = acb_mat(36,36)
-        for col,(i,j) in enumerate(bonds):
-            if (i,j) in short:
-                phase = short[i,j]
-            else:
-                phase = -acb(0,2*pi*h).exp()*short[j,i].conjugate()
-            degree = 6 if j >= 6 else 3
-            for row,(k,l) in enumerate(bonds):
-                if k == j:
-                    full[row,col] = (arb(2)/degree-int(i==l))*phase
+        _,full = propagation_matrix(short,h)
         if h < 1:
             eigenangles = [acb(0,t).exp() for t,_ in angles]
             assert len(eigenangles) == 16
