@@ -9,7 +9,7 @@ dirac = run_path(str(Path(__file__).with_name("ch39-hypercharge-dirac-polarizati
 graph = dirac["ledger"]["graph"]
 
 
-def spectral_bounds(q):
+def bounding_matrices(q):
     geo, soft = graph["geo"], graph["soft"]
     pole, tuned = soft["pole"], soft["star"]["orbit"]
     offset = soft["point"]["study"]["offset"]
@@ -29,6 +29,12 @@ def spectral_bounds(q):
             matrix[j, j] += w
             matrix[i, j] -= w*phase
             matrix[j, i] -= w*phase.conjugate()
+
+    return low, high
+
+
+def spectral_bounds(q):
+    low, high = bounding_matrices(q)
 
     def endpoints(matrix, upper):
         values = matrix.eig(multiple=True)
