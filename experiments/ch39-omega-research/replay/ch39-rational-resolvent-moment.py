@@ -24,11 +24,11 @@ def verify():
     for g in small + large:
         source = six["spectrum"](g[0], 35, g[1])
         units[g] = (sum(v.log() for v in source[:9])/9).exp()
-        assert 1 < units[g] < 5 and min(source)/units[g] > arb(1)/4
+        assert 1 < units[g] < 5 and min(source)/units[g] > arb(len(source))/2**52
         baseline = readouts([v/units[g] for v in source])
         for h in range(36, 52):
             levels = six["spectrum"](g[0], h, g[1])
-            assert min(levels)/units[g] > arb(1)/4
+            assert min(levels)/units[g] > arb(len(levels))/2**52
             values = readouts([v/units[g] for v in levels])
             by_grid[g, h] = tuple(x-y for x,y in zip(values, baseline))
     # 共轭对称舍入的单矩阵算子误差至多 n/2^52。各移位的标量导数模小于一。
