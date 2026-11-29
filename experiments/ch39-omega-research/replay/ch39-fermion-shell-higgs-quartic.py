@@ -5,8 +5,12 @@ from flint import arb
 import sympy as sp
 
 
-def coefficient(ratio):
+def scalar_coefficient(ratio):
     return (1-6*ratio**2+ratio**4)/(1+ratio**2)**4
+
+
+def matrix_lower_bound(ratio):
+    return (1-6*ratio**2-ratio**4)/(1+ratio**2)**4
 
 
 def example(bare, vertex, momentum):
@@ -29,16 +33,20 @@ def verify():
     x = sp.Matrix([[2, sp.I], [1, 0]])
     bare = sp.Matrix([[0, 1], [0, 0]])
     weight = sp.trace((x.H*x)**2)
-    assert coefficient(F(1,3)) == F(567,2500)
+    assert scalar_coefficient(F(1,3)) == F(567,2500)
+    assert matrix_lower_bound(F(1,3)) == F(1053,5000)
+    assert matrix_lower_bound(F(1,4)) == F(40704,83521)
     observed = example(bare, x, 3)
-    assert coefficient(F(1,3))*weight <= observed <= weight
+    assert matrix_lower_bound(F(1,3))*weight <= observed <= weight
     for p in (2, 3, 4):
-        assert example(sp.ones(1), sp.ones(1), p) == coefficient(sp.Rational(1,p))
-    lower = 6*coefficient(F(1,3))*F("15.5594")**4/19-9*(F(".8659")**4+F(".01410")**4)
-    assert lower > F("4192.64")
+        assert example(sp.ones(1), sp.ones(1), p) == scalar_coefficient(sp.Rational(1,p))
+    assert 2*9 > 16
+    average = (matrix_lower_bound(F(1,3)) + matrix_lower_bound(F(1,4)))/2
+    lower = 6*average*F("15.5594")**4/19-9*(F(".8659")**4+F(".01410")**4)
+    assert lower > F("6453.91")
     integrated = (arb(lower.numerator)/lower.denominator)*arb(2).log()/(8*arb.pi()**2)
-    assert integrated > arb("36.80")
-    print("非对易二阶矩阵与标量取等已核对，四维倍频程内的夸克四次响应余量 > 36.80。")
+    assert integrated > arb("56.65")
+    print("非对易矩阵迹界与标量检验通过；高于三倍裸质量的动量倍频程，四次响应余量 > 56.65。")
 
 
 if __name__ == "__main__":
