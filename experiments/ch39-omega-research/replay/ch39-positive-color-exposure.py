@@ -84,6 +84,16 @@ def check_nodes(nodes, small, large, spectra, means, budget, narrow):
     raw = (least-cap)*h**n*abs(coefficient(1,n))/(norm*6*arb.pi())
     print("阶数、最大动量平方比、目标/H^n 的全网格下界与色预算上界、强支原读数残差",
           n, nodes[-1].str(6), least.str(12), cap.upper().str(12), raw.lower().str(9))
+    # 将每个端点截在开启点，未开启部分每块另至多贡献 (1/1024)^n，色权最多为四。
+    required_heavy = (least-cap)*(1024*h)**n/4
+    assert required_heavy > (arb("1.35e16") if n==9 else arb("3.14e24"))
+    # 用同一动量减法核计算新增费米的匹配处响应时，所有质量均计入色预算。
+    test_h = arb(".03499") if n==9 else arb(".03486")
+    endpoint = arb(1024)
+    smooth_cap = 10*budget*test_h**(n-1)*(1+test_h*endpoint/4)/(endpoint-nodes[0])
+    assert smooth_cap < least*h**n
+    print("尖阈值下至少一端超出匹配点的块数下界；平滑匹配排除至 s 上限",
+          required_heavy.lower().str(10), test_h.str(6))
     return least, raw
 
 
