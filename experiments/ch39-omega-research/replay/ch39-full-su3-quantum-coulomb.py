@@ -24,17 +24,12 @@ def full_blocks(height, basis):
 
 
 def charge_blocks(height, basis, green, roots, groups):
-    shell = native["shell"]
-    matrices = cartan["blocks"](height,green,basis,groups)
-    modes = []
-    for q in charges:
-        frame = native["boundary_embedding"](shell["laplacian"](q,height))*basis
-        for k in range(3):
-            norm = sum(abs(frame[i,k])**2 for i in range(19)).sqrt()
-            for i in range(19):
-                frame[i,k] /= norm
-        modes.append(frame)
+    modes = cartan["normalized_modes"](height,basis)
+    return blocks_from_modes(modes,green,roots,groups)
 
+
+def blocks_from_modes(modes,green,roots,groups):
+    matrices = cartan["blocks_from_modes"](modes,green,groups)
     for a,b in combinations(range(3),2):
         remaining = 3-a-b
         g = roots[charges[a]-charges[b]]

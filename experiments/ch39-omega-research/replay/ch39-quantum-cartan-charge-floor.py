@@ -13,8 +13,11 @@ sectors = [[label for label in triples if sum(label)%3 == k] for k in range(3)]
 
 
 def blocks(height, green, basis, groups=sectors):
-    effects = []
-    self_energy = []
+    return blocks_from_modes(normalized_modes(height,basis),green,groups)
+
+
+def normalized_modes(height,basis):
+    frames = []
     for q in charges:
         lap = native["shell"]["laplacian"](q,height)
         modes = native["boundary_embedding"](lap)*basis
@@ -22,6 +25,14 @@ def blocks(height, green, basis, groups=sectors):
             norm = sum(abs(modes[i,k])**2 for i in range(19)).sqrt()
             for i in range(19):
                 modes[i,k] /= norm
+        frames.append(modes)
+    return frames
+
+
+def blocks_from_modes(frames,green,groups):
+    effects = []
+    self_energy = []
+    for modes in frames:
         pairs = acb_mat([[modes[i,a].conjugate()*modes[i,b]
                           for a,b in product(range(3), repeat=2)] for i in range(19)])
         effects.append(pairs)
