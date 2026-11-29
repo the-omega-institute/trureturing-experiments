@@ -58,7 +58,7 @@ def traces(matrix):
     return fourth, fifth
 
 
-def moments_at_grid(g, clocks):
+def moments_at_grid(g, clocks, tower_dimension=None):
     size, rings = charged_cycles(*g)
     dimension = size + sum(len(edges) for edges, _ in rings)
     expected = (36,492,0,2647) if size == 43 else (72,936,12,5005)
@@ -68,6 +68,9 @@ def moments_at_grid(g, clocks):
     unit = (sum(v.log() for v in levels[:9])/9).exp()
     base = normalized(g[0], 35, g[1])/unit
     raw_ref = traces(base)
+    if tower_dimension is not None:
+        assert tower_dimension >= dimension
+        dimension = tower_dimension
     fourth, fifth = defaultdict(acb), defaultdict(acb)
     block4, block5 = defaultdict(acb), defaultdict(acb)
     factor4, factor5 = arb(dimension)/3-1, arb(dimension)/4-1
