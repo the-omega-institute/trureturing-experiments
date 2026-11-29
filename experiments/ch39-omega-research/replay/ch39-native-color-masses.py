@@ -3,7 +3,7 @@ from itertools import product
 from pathlib import Path
 from runpy import run_path
 
-from flint import arb, arb_mat, arb_series, fmpz_mat, ctx
+from flint import acb_mat, arb, arb_mat, arb_series, fmpz_mat, ctx
 
 six = run_path(str(Path(__file__).with_name("ch39-six-moving-thresholds.py")))
 ctx.prec = 768
@@ -29,14 +29,26 @@ def refresh_geometry():
 
 def connection_bound(grids):
     finite = six["spectrum"].__globals__["finite"]
-    potential = finite["pencil"].__globals__["model"]["V"]
+    model = finite["pencil"].__globals__["model"]
+    potential = model["V"]
     gamma = arb(34)/1000
+    # 细分每条原边后的调和延拓仍给总电导 1。九站正比较阵的两个行和类型。
+    for i in range(9):
+        neighbors = [b if a == i else a for a,b,_,_ in model["edges"] if i in (a,b)]
+        counts = (sum(j < 6 for j in neighbors), sum(6 <= j < 9 for j in neighbors))
+        assert counts == ((1,3) if i < 6 else (6,2))
+        assert (potential[i]+len(neighbors)-(4 if i < 6 else 8)).contains(0)
+    assert (15+arb(97).sqrt())/2 < arb("12.5")
     for scale, far in grids:
         stiffness, mass = finite["pencil"](scale, 36, far)
         degree = [stiffness[i,i].real-(potential[i] if i < len(potential) else 0)
                   for i in range(len(mass))]
         assert all(d > 0 for d in degree)
         assert finite["negative_inertia"](stiffness, degree, gamma) == 0
+        high = range(9,len(mass))
+        flat = acb_mat([[stiffness[i,i] if i == j else -abs(stiffness[i,j])
+                         for j in high] for i in high])
+        assert finite["negative_inertia"](flat, mass[9:], arb(165000)) == 0
     print("边上酉输运算子距离的必要下限", (gamma/2000001).str(12))
 
 
@@ -162,17 +174,25 @@ def verify():
     data = {(g, h): six["spectrum"](g[0], h, g[1]) for g, h in product(small+large, (35, 36))}
     means = {g: (sum(v.log() for v in data[g,35][:9])/9).exp() for g in small+large}
     fixed = {(g,h):responses(data[g,h], nodes, h==36) for g,h in product(large,(35,36))}
-    gaps, sharp = [], []
+    gaps, sharp, band_weights = [], [], []
     for a,b in product(small,large):
         c = means[b]/means[a]
+        assert arb(".99") < c < arb("1.01")
         first = {h:[c*v for v in data[a,h]] for h in (35,36)}
         for levels in [first[35],first[36],data[b,35],data[b,36]]:
-            assert all(x0 < v < 1024 for v in levels[:9])
-            assert all(v > 1024 for v in levels[9:])
+            assert all(x0 < v < 16 for v in levels[:9])
+            assert all(v > 400**2 for v in levels[9:])
+        density = sum(first[35][:9])-sum(first[36][:9])+sum(data[b,36][:9])-sum(data[b,35][:9])
+        band_weights.append(density*(arb(1)/16-arb(1)/400**2))
         rows = [responses(first[h],nodes,h==36) for h in (35,36)]
         sharp.append(lattice_gap(first[36][:9]+data[b,36][:9]))
         gaps.append(separation(rows+[fixed[b,36],fixed[b,35]],nodes,powers))
     assert len(sharp) == len(gaps) == 32 and len(nodes) == 24
+    assert arb(".99")*165000 > 400**2 and arb("1.01")*arb("12.5") < 16
+    assert arb("1.01")*arb("12.5")*113 < 38**2 < arb(".99")*165000/113
+    assert all(w > arb("7.51e-12") for w in band_weights)
+    print("任意酉输运的质量空窗 [4M,400M] 内所需带号色权下界",
+          min(w.lower() for w in band_weights).str(12))
     assert all(g > arb("2.30e-54") for g in sharp)
     print("原谱整数色权尖阈值残差下界", min(g.lower() for g in sharp).str(12))
     for values, radius, lower in zip(zip(*gaps), ("0", "5e-7"), ("1.03e-25", "4.65e-26"), strict=True):
