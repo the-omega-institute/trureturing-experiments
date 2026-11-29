@@ -12,7 +12,7 @@ triples = list(product(range(3), repeat=3))
 sectors = [[label for label in triples if sum(label)%3 == k] for k in range(3)]
 
 
-def blocks(height, green, basis):
+def blocks(height, green, basis, groups=sectors):
     effects = []
     self_energy = []
     for q in charges:
@@ -39,7 +39,7 @@ def blocks(height, green, basis):
             if row[k] == col[k]:
                 value -= pair[ids[c],ids[d]]
         return value*2/3
-    return [acb_mat([[entry(a,b) for b in sector] for a in sector]) for sector in sectors]
+    return [acb_mat([[entry(a,b) for b in sector] for a in sector]) for sector in groups]
 
 
 def verify():

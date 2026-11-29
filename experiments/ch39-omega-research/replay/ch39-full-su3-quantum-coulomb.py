@@ -14,7 +14,18 @@ def full_blocks(height, basis):
     shell = native["shell"]
     ones = acb_mat([[1]*19 for _ in range(19)])
     green = (shell["laplacian"](0,height) + ones).inv() - ones/361
-    matrices = cartan["blocks"](height,green,basis)
+    roots = {}
+    for a,b in combinations(charges,2):
+        lap = shell["laplacian"](a-b, height)
+        # 协变图拉普拉斯是磁边差的 Gram 矩阵。
+        assert lap.det().real > 0
+        roots[a-b] = lap.inv()
+    return charge_blocks(height,basis,green,roots,sectors)
+
+
+def charge_blocks(height, basis, green, roots, groups):
+    shell = native["shell"]
+    matrices = cartan["blocks"](height,green,basis,groups)
     modes = []
     for q in charges:
         frame = native["boundary_embedding"](shell["laplacian"](q,height))*basis
@@ -26,10 +37,7 @@ def full_blocks(height, basis):
 
     for a,b in combinations(range(3),2):
         remaining = 3-a-b
-        lap = shell["laplacian"](charges[a]-charges[b], height)
-        # 协变图拉普拉斯是磁边差的 Gram 矩阵。
-        assert lap.det().real > 0
-        g = lap.inv()
+        g = roots[charges[a]-charges[b]]
         trace_terms = []
         for frame in (modes[a],modes[b]):
             trace_terms.append(acb_mat([[sum(g[i,i].real*frame[i,r].conjugate()*frame[i,c]
@@ -38,7 +46,7 @@ def full_blocks(height, basis):
                           for r,c in product(range(3),repeat=2)] for i in range(19)])
         # 后一因子行指标为原 a 颜色的列标，次指标为原 b 颜色的行标。
         exchange = cross.transpose()*g*cross.conjugate()
-        for sector, matrix in zip(sectors,matrices):
+        for sector, matrix in zip(groups,matrices):
             for i,row in enumerate(sector):
                 for j,col in enumerate(sector):
                     if row[remaining] != col[remaining]:
