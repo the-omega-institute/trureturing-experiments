@@ -82,6 +82,46 @@ def determinant_loss(core,boundary):
     return -det_floor.log(), -nonstar_floor.log(), arb(ratios[0])
 
 
+def isolated_star_bound(core,site,limit):
+    model,geo = chiral["model"],chiral["geo"]
+    cut = fmpz_mat(core)
+    for j in range(19):
+        if core[site,j] == -1:
+            cut[site,j] = cut[j,site] = 0
+            cut[site,site] -= 1
+            cut[j,j] -= 1
+    f = dirichlet_spectrum(cut,chiral["boundary_sites"]()+[site])
+    h = dirichlet_spectrum(cut,[chiral["soft"]["pole"],site])
+    assert len(f) == 15 and len(h) == 17
+    gap = min(min(f).lower(),min(h).lower())
+    assert gap > arb(".87102")
+    fraction = 1-limit/(gap-limit)
+    u = chiral["arc"]["first_arc"]()
+    span = (2*u**2/fraction**2).log()/2
+    radius_sq = (geo["theta"](804)/geo["theta"](12))**2
+    heavy_f = sum(model["sheet"](x*x/u,radius_sq,False) for x in f)
+    heavy_h = sum(model["scalar"](x*x/u,radius_sq) for x in h)
+    def project(row):
+        return -(115*row[0]-333*row[1]+218*row[2])/arb(218)
+    weak_weights = [v[1]-v[0] for v in model["weyl"]]
+    color_weights = [project(v) for v in model["weyl"]]
+    assert sum(weak_weights).contains(0) and sum(color_weights).contains(0)
+    assert all((w>0 and c>0) if q in (1,3) else (w<0 and c<0)
+               for q,w,c in zip(model["charges"],weak_weights,color_weights,strict=True))
+    ew_f = sum(w for w in weak_weights if w>0)/arb.pi()
+    ew_h = (model["higgs"][1]-model["higgs"][0])/(2*arb.pi())
+    p_f = sum(w for w in color_weights if w>0)/arb.pi()
+    p_h = project(model["higgs"])/(2*arb.pi())
+    em,weak = arb("127.930"),arb(".23129")
+    y,z = 3*(1-weak)*em/5,weak*em
+    slope = (model["beta"][0]-model["beta"][1])/(2*arb.pi())
+    assert 0 < ew_h < slope and p_h > 0
+    log_bound = (y-z+ew_f*(heavy_f+span)+ew_h*heavy_h)/(slope-ew_h)
+    inverse_floor = project((y,z,0))-p_f*(heavy_f+span)-p_h*(heavy_h+log_bound)
+    assert 0 < log_bound < arb("26.837") and inverse_floor > 1/arb(".086053")
+    return log_bound,1/inverse_floor
+
+
 def verify():
     ctx.prec = 224
     model,geo = chiral["model"],chiral["geo"]
@@ -137,6 +177,11 @@ def verify():
     assert arb(".00046151359") < critical_star.exp() < arb(".00046151360")
     print("非星九边强耦合上界、必要星形的十边电导和上限",
           (1/nonstar_inverse).str(12),critical_star.exp().str(13))
+
+    for site in sorted(chiral["soft"]["star"]["orbit"]):
+        log_limit,strong_limit = isolated_star_bound(core,site,arb(".00046151360"))
+        print("九边星中心、电弱交点对数上界、强耦合上界",
+              site,log_limit.str(11),strong_limit.str(12))
 
 
 
