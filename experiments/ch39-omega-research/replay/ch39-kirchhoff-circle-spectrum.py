@@ -6,7 +6,7 @@ from runpy import run_path
 from flint import acb, acb_mat, arb, ctx
 
 
-def verify():
+def circle_spectrum():
     geo = run_path(str(Path(__file__).with_name("ch39-arc-relative-determinant.py")))
     ctx.prec = 192
     pi = arb.pi()
@@ -49,6 +49,12 @@ def verify():
         assert k is not None and k >= 0
         return int(k)
 
+    return state, count
+
+
+def verify():
+    state, count = circle_spectrum()
+    pi = arb.pi()
     # 与直接构造的 36 阶传播矩阵独立核对整条特征多项式。
     for h in (arb(2)/7,acb.zeta_zero(11431).imag):
         short,angles = state(h)
