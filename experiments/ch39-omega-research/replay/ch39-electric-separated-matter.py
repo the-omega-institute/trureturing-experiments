@@ -72,6 +72,19 @@ def verify():
         assert lower > upper_next
         print("次隙吸收线/J、初态能量/J、βJ=700时相邻模型谱权比下界",
               lines[0], Fraction(d*d,12), (lower/upper_next).lower().str(6))
+        # 27 个含一软边的面也在吸收窗内。抽出这部分后，余态至少多一条边的费用。
+        w_min = 1-arb("1e-17")
+        soft_weight = 4*triangles[1]*(2+w_min*w_min)
+        soft_shift = gap/3*(1/w_min-1)
+        normalization = 1 + partition_bound/38*(-(t-144)*gap).exp()
+        ratio = (1 + soft_weight/triangle_weight*(-t*soft_shift).exp())/normalization
+        assert ratio > arb("1.05378")
+        next_band = 4*gap/3
+        t_bound = 2000
+        remainder = (324*partition_bound/triangle_weight
+                     * (144*next_band - t_bound*(next_band-gap)).exp())
+        assert remainder < arb("1e-8")
+        print("βJ=700 时相对纯硬三角首项的比例下界", ratio.lower().str(9))
 
 
 if __name__ == "__main__":
