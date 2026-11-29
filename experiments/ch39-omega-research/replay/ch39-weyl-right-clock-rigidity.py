@@ -89,6 +89,28 @@ def coefficient_row(phases):
     return even + odd[:3]
 
 
+def charge_conversion():
+    u, v, _, _, w = (word[:3] for word in base["words"])
+
+    def dot(x, y):
+        return sum(a*b for a, b in zip(x, y))
+
+    s, t, d = dot(u, u), dot(v, v), dot(u, v)
+    minimum_peak = (s*t - d*d)/(s + t + 2*abs(d))
+    assert dot(w, w) < minimum_peak
+    assert arb(".00455772855") < minimum_peak < arb(".00455772856")
+
+    cosine = abs(d)/(s*t).sqrt()
+    overlap = (1 + cosine)/2
+    assert overlap >= cosine and overlap > ((1 - cosine**2)/2).sqrt()
+    # 两个转动各自的相邻本征相位给出最小弦距。
+    assert 4*(1-s) > 1 and 4*(1-t) > 1
+    lower = (s + t - ((s-t)**2 + 4*s*t*overlap**2).sqrt())/10
+    assert lower > arb(".00090958883")
+    print("统一基底的最优最坏转换概率", minimum_peak.str(13))
+    print("任意周期逐站基底的五链平均概率下界", lower.lower().str(13))
+
+
 def verify():
     roots = [certified_root(base["fixed"] + arb(delta)) for delta in slices]
     secant_difference = 1/roots[0][4].cos() - 1/roots[1][4].cos()
@@ -102,6 +124,7 @@ def verify():
     assert all(sum(x*y for x, y in zip(row, witness)).contains(0) for row in rows)
     print("七个横截闭隙点。前两点第五相位正割差", secant_difference.str(12))
     print("七阶系数子式", determinant.str(12))
+    charge_conversion()
 
 
 if __name__ == "__main__":
