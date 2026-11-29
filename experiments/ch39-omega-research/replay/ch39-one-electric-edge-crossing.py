@@ -38,11 +38,12 @@ def seed(A):
     v = acb_mat([[acb(float(x.real), float(x.imag))] for x in V[:,0]])
     return v / (adj(v)*v)[0,0].real.sqrt()
 
-def enclosure(A, v):
+def enclosure(A, v, floor=None):
+    floor = arb(".38") if floor is None else floor
     rho = (adj(v)*A*v)[0,0].real
     r = norm(A*v-rho*v)
-    assert rho+r < arb(".38")
-    return rho+arb(0,r), 2*r/(arb(".38")-rho)
+    assert rho+r < floor
+    return rho+arb(0,r), 2*r/(floor-rho)
 
 def electric_response(height, strength, groups):
     # strength=None 给电导的一阶导数，其余给精确的有限电导格林函数。
