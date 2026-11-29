@@ -10,17 +10,21 @@ six = native["six"]
 normalized = six["spectrum"].__globals__["normalized_stiffness"]
 
 
-def site_source(matrix, scale, v):
+def site_source(matrix, scale, v, sites=(0,)):
     # 原站 0 的集总惯性为一。源以标定后的无量纲平方质量为单位。
     shifted = -scale*matrix
     for i in range(shifted.nrows()):
         shifted[i,i] += v
-    source = acb_mat(shifted.nrows(),1)
-    source[0,0] = 1
-    column = shifted.solve(source)
-    green = column[0,0]
-    assert green.imag.contains(0) and green.real > 0
-    return 1/green.real
+    source = acb_mat(shifted.nrows(),len(sites))
+    for j,site in enumerate(sites):
+        source[site,j] = 1
+    columns = shifted.solve(source)
+    result = []
+    for j,site in enumerate(sites):
+        green = columns[site,j]
+        assert green.imag.contains(0) and green.real > 0
+        result.append(1/green.real)
+    return result
 
 
 def low_band(matrix, levels):
@@ -52,12 +56,13 @@ def verify():
         matrices[grid] = normalized(scale,36,far)
         low_band(matrices[grid], levels[grid,36])
     ranges = {16: [], 160000: []}
+    inner_sources = []
     ratios, residuals, low_weights = [], [], []
     for a,b in product(small,large):
         calibration = means[b]/means[a]
         rows = [[calibration*z for z in levels[a,h]] for h in (35,36)]
         rows.extend([levels[b,36], levels[b,35]])
-        assert arb(".99") < calibration < arb("1.01")
+        assert 1 < calibration < arb("1.0001")
         assert arb("1.01")*arb("1.54") < arb("1.56") < arb("1.63") < arb(".99")*arb("1.65")
         assert all(row[0] > arb("1.63") for row in (rows[0],rows[3]))
         low_weights.append(abs(rows[2][0]-rows[1][0])*(1/arb("1.56")-1/arb("1.63")))
@@ -72,8 +77,17 @@ def verify():
         ratios.append(target/(cap*band))
         residuals.append(target-cap*band)
         for g,c in ((a,calibration),(b,arb(1))):
+            raised = c*matrices[g]
+            raised[6,6] += 3
+            raised[7,7] += 3
+            inertia = six["spectrum"].__globals__["finite"]["negative_inertia"]
+            assert inertia(raised, [arb(1)]*raised.nrows(), arb("1.63")) == 0
+            assert c*levels[g,36][8] < arb("10.4")
             for v,values in ranges.items():
-                values.append(site_source(matrices[g],c,v))
+                sites = (0,6,7) if v == 16 else (0,)
+                strengths = site_source(matrices[g],c,v,sites)
+                values.append(strengths[0])
+                inner_sources.extend(strengths[1:])
     for v, lo, hi in ((16, "11.6094", "11.6100"), (160000, "159998.46", "160038.66")):
         values = ranges[v]
         assert len(values) == 64 and all(arb(lo) < value < arb(hi) for value in values)
@@ -81,6 +95,10 @@ def verify():
               min(x.lower() for x in values).str(12),max(x.upper() for x in values).str(12))
     assert all(x > 1061 for x in ratios) and all(x > arb("2.419e-9") for x in residuals)
     assert all(x > arb("2.0e-9") for x in low_weights)
+    assert len(inner_sources)==128 and max(inner_sources) < arb("7.326")
+    assert arb("7.326")/(arb("1.56")-arb("1.54")*arb("1.0001")) < 370
+    assert (160000-arb("10.4"))/3 > 53329
+    print("两个高窗端点同时保留低窗时的强弱比", "<370", ">53329")
     print("单站正源在低窗漏去的绝对色权下界", min(x.lower() for x in low_weights).str(12))
     print("单动量所需小壳整塔权重/窗内目标，最小值", min(x.lower() for x in ratios).str(12))
     print("配平后单侧填窗在该动量的最小残差下界", min(x.lower() for x in residuals).str(12))
