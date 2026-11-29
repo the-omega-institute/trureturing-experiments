@@ -18,6 +18,9 @@ def verify():
     discrete = 7680//2
     continuous = (Fraction(7680) - 512 - Fraction(3*511, 2))/2
     assert 4*512 < discrete and 4*continuous == 12803
+    sparse_power = 4 + Fraction(4*512, discrete)
+    assert sparse_power == Fraction(68, 15)
+    assert sparse_power < 5 and Fraction(5, 2) < 3
     q = Fraction(4095, 4096)
     finite = q**(4*discrete)
     smooth = q**int(4*continuous)
