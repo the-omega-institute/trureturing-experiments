@@ -1,4 +1,6 @@
-"""用完整重叠核在第 39 枚零点两只钟均完全开启时认证二维零模片。"""
+"""用完整重叠核认证第 35 至 58 枚零点的原始钟角各自产生的二维零模片。"""
+
+import csv
 
 from pathlib import Path
 from runpy import run_path
@@ -15,11 +17,11 @@ def norm(mat):
     return max(bounds)
 
 
-def transport():
+def transport(index=39):
     x = acb_mat([[0, 1], [1, 0]])
     y = acb_mat([[0, -1j], [1j, 0]])
     z = acb_mat([[1, 0], [0, -1]])
-    h = acb.zeta_zero(39).imag
+    h = acb.zeta_zero(index).imag
     cos_axis = (arb(8741547)/12563572).sqrt()
     sin_axis = (1-cos_axis*cos_axis).sqrt()
     def clock(chord, generator):
@@ -51,7 +53,7 @@ def determinant_derivative(mat, derivative):
                         for i in range(4)]).det() for row in range(4))
 
 
-def evaluate(point, matrices):
+def evaluate(point, matrices, axes=(0,1), newton_steps=0):
     h, coeff = matrices
     d = [acb_mat(8,8), acb_mat(8,8)]
     angles = [*point,-sum(point)]
@@ -59,11 +61,18 @@ def evaluate(point, matrices):
     for j,(k,A) in enumerate(zip(angles,coeff)):
         term = (frequency*k).exp()*A
         h = h+term+adj(term)
-        for i in range(2):
-            d[i] += (int(i==j)-int(j==4))*frequency*(term-adj(term))
+        for i,axis in enumerate(axes):
+            d[i] += (int(axis==j)-int(j==4))*frequency*(term-adj(term))
     ident = eye(8)
-    v = h*h/11-ident
-    dv = [(di*h+h*di)/11 for di in d]
+    scale = arb(11).sqrt()
+    h = h/scale
+    d = [di/scale for di in d]
+    for _ in range(newton_steps):
+        inverse = h.inv()
+        d = [(di-inverse*di*inverse)/2 for di in d]
+        h = (h+inverse)/2
+    v = h*h-ident
+    dv = [di*h+h*di for di in d]
     degree = 52
     rho = norm(v).upper()
     assert rho < arb("0.2")
@@ -84,11 +93,14 @@ def evaluate(point, matrices):
     def enclose(mat,error):
         err = arb(0,error.upper())
         return acb_mat([[entry+acb(err,err) for entry in row] for row in mat.tolist()])
-    sign = enclose(h*total, norm(h)*tail)/arb(11).sqrt()
-    ds = [enclose(di*total+h*partial,norm(di)*tail+norm(h)*dtail*norm(dw))/arb(11).sqrt()
+    sign = enclose(h*total, norm(h)*tail)
+    ds = [enclose(di*total+h*partial,norm(di)*tail+norm(h)*dtail*norm(dw))
           for di,partial,dw in zip(d,dt,dv)]
     assert abs(sum(sign[j,j] for j in range(8))) < 1
-    assert norm((eye(4)-submatrix(sign,4,4))/2) < 1
+    lower = (eye(4)+submatrix(sign,4,4))/2
+    assert abs(lower.det()) > 0
+    if not newton_steps:
+        assert norm(eye(4)-lower) < 1
     block = submatrix(sign,0,4)
     value = block.det()
     derivatives = [determinant_derivative(block,submatrix(v,0,4)) for v in ds]
@@ -102,16 +114,40 @@ def verify():
     point = list(map(arb, ("-0.03722484261646772","0.03185547674803957",
                            "0.03560214221234717","-0.033478177152160116")))
     radius = arb("1e-9")
-    value, jac = evaluate(point, matrices)
-    inverse = arb_mat([[x.mid() for x in row] for row in jac.inv().tolist()])
-    box = [x+arb(0,radius.upper()) if i<2 else x for i,x in enumerate(point)]
-    _, ij = evaluate(box, matrices)
-    rate = norm(arb_mat([[1,0],[0,1]])-inverse*ij)
-    correction = norm(inverse*value)
+    rate, correction = certify(point, radius, matrices, (0,1), 0)
     assert rate < arb("0.000084") and correction < arb("4.5e-14")
-    assert correction+radius*rate < radius
     print("第39枚零点的完整钟端点：收缩率上界", rate.upper().str(10),
           "中心校正上界", correction.upper().str(10))
+
+    ctx.prec = 256
+    with Path(__file__).with_name("ch39-weyl-full-clock-endpoints.csv").open() as data:
+        rows = list(csv.DictReader(data))
+    assert [int(row["zero"]) for row in rows] == list(range(35,59))
+    rates, shifts = [], []
+    for row in rows:
+        index = int(row["zero"])
+        axes = tuple(int(row[k]) for k in ("axis1","axis2"))
+        assert 0 <= axes[0] < axes[1] <= 3
+        point = [arb(row[f"k{i}"]) for i in range(1,5)]
+        # 至少一个固定坐标和其反演像在环面上不同。
+        assert any(not (2*point[j]).contains_integer() for j in range(4) if j not in axes)
+        rate, shift = certify(point, arb("1e-22"), transport(index), axes, 5)
+        rates.append(rate)
+        shifts.append(shift)
+    assert max(rates) < arb("0.0053") and max(shifts) < arb("1e-40")
+    print("24 枚零点各有一处横截证书及反演像；最大收缩率和最大中心校正上界",
+          max(rates).str(8), max(shifts).str(8))
+
+
+def certify(point, radius, matrices, axes, newton_steps):
+    value, jac = evaluate(point, matrices, axes, newton_steps)
+    inverse = arb_mat([[x.mid() for x in row] for row in jac.inv().tolist()])
+    box = [x+arb(0,radius.upper()) if i in axes else x for i,x in enumerate(point)]
+    _, ij = evaluate(box, matrices, axes, newton_steps)
+    rate = norm(arb_mat([[1,0],[0,1]])-inverse*ij)
+    correction = norm(inverse*value)
+    assert rate < 1 and correction+radius*rate < radius
+    return rate, correction
 
 
 if __name__ == "__main__":
