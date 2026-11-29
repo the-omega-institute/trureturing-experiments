@@ -53,6 +53,20 @@ def verify():
     assert gain > arb(".00178730")
     print("第十四点格在平行轴上还可从第二只钟取得的增益", gain.str(14))
 
+    axis = local["axis"]
+    q = p*axis
+    first_gain = 2*(top_half_trace(alpha, 14)-a)
+    radial = 2*a+2*b-3+first_gain
+    extra = (2*radial+gain)*gain
+    coefficient = linear+4*first_gain-72*product+36*(p*p+2*q*p+3*q*q)
+    necessary = coefficient+extra/(p-q)**2
+    difference = (p-q)**2*(32-necessary)
+    assert arb("-.001724841047") < difference < arb("-.001724841045")
+    assert arb("52.6690619085") < necessary < arb("52.6690619086")
+    print("十四点平行减原角的每胞作用、与平行轴打平的刚度",
+          difference.str(15), necessary.str(15))
+
+
 
 if __name__ == "__main__":
     verify()
