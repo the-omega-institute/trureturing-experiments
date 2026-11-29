@@ -6,7 +6,7 @@ from runpy import run_path
 from flint import acb, acb_mat, arb, ctx
 
 
-def circle_spectrum():
+def circle_modes():
     geo = run_path(str(Path(__file__).with_name("ch39-arc-relative-determinant.py")))
     ctx.prec = 192
     pi = arb.pi()
@@ -17,7 +17,7 @@ def circle_spectrum():
             d = sum((x-y)**2 for x,y in zip(sites[i],sites[j],strict=True))
             edge[i,j] = (d,geo["unit"](i,j))
 
-    def state(h):
+    def modes(h):
         phases = {d:acb(0,h*geo["theta"](d)).exp() for d in (244,724,804)}
         short = {e:phases[d]*b for e,(d,b) in edge.items()}
         # 归一化邻接块的公共相位对奇异值消去，内站按原编号 6、7、8 排列。
@@ -26,6 +26,17 @@ def circle_spectrum():
         cube = acb(0,2*pi/3).exp()
         singular = [(arb(1)/3 + 2*(offdiag*cube**k).real).sqrt() for k in range(3)]
         assert all(0 < value < 1 for value in singular)
+        return short, singular
+
+    return modes
+
+
+def circle_spectrum():
+    modes = circle_modes()
+    pi = arb.pi()
+
+    def state(h):
+        short, singular = modes(h)
         phase = pi*(h+arb(".5"))
         angles = [(phase,9), (phase+pi,9), (phase+pi/2,3), (phase-pi/2,3)]
         for value in singular:
