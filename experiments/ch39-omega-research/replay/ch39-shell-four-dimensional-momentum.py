@@ -12,7 +12,7 @@ moment = arb(".9")
 endpoint = arb(".01")
 
 
-def momentum_bounds(scale, zero, far):
+def free_blocks(scale, zero, far):
     a, _ = model["density_kernel"](scale, zero, far)
     size = a.nrows()
     propagators = []
@@ -31,6 +31,12 @@ def momentum_bounds(scale, zero, far):
     mass = 16*sum(g[0][i, i].real*c[0][i, i].real for i in range(size))
     assert arb(".8") < mass < moment
     assert model["density_spectrum"](arb(0), scale, zero, far)[0] > 1
+    return a, propagators, g, c
+
+
+def momentum_bounds(scale, zero, far):
+    a, propagators, g, c = free_blocks(scale, zero, far)
+    size = a.nrows()
     source = acb_mat([[propagators[0][i, 0]] for i in range(size)])
     adj = source.conjugate().transpose()
     norm = (adj*source)[0, 0].real
@@ -46,7 +52,7 @@ def momentum_bounds(scale, zero, far):
             for k in range(1, 5)]
 
 
-def verify():
+def remainder_bound():
     # 给定 T，对 S 的正二次型取矩，再对其条件均值取 T 的高斯矩。
     h = arb(1)/4
     n1 = 2*moment
@@ -57,6 +63,11 @@ def verify():
     remainder = (j1*n2+j2*n1+endpoint*j2*n2+
                  (1+endpoint*j1+endpoint**2*j2)*n3+z3)/(1-endpoint*n1)
     assert remainder < arb("7.8")
+    return remainder
+
+
+def verify():
+    remainder = remainder_bound()
     results = [momentum_bounds(scale, zero, far) for scale, grids in zip((37257, 78597), prior["options"])
                for far, zero in product(grids, range(35, 44))]
     for k, values in enumerate(zip(*results), 1):
