@@ -17,7 +17,7 @@ spectrum = run_path(str(root / "ch39-refined-nine-thresholds.py"))["spectrum"]
 ctx.prec = 192
 rg = original["model"]
 tau, r = arb("26.87"), arb(32)
-fermion = original["geometry"](r)
+fermion = original["geometry"](r, iterations=128)
 projection = [arb(i)/134 for i in (-115, 333, -218)]
 
 

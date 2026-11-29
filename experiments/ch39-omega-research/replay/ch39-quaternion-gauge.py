@@ -18,13 +18,13 @@ def mass(s):
     return s*(1+s*s)
 def ratio(s):
     return arb(2).sqrt()*(1+2*s*s)/(1+s*s)
-def dirac_s(r):
+def dirac_s(r, iterations=52):
     def value(s):
         u=q(s)
         return mass(u)*mass(arb(2).sqrt()*u)-r*r/arb(1).exp()
     def endpoint(low):
         l,h=Fraction(1),Fraction(6)
-        for _ in range(52):
+        for _ in range(iterations):
             m=(l+h)/2
             y=value(m)
             if (y<0 if low else not y>0):l=m
@@ -33,8 +33,8 @@ def dirac_s(r):
     lo,hi=endpoint(True),endpoint(False)
     assert value(lo)<0 and value(hi)>0
     return q(lo).union(q(hi))
-def geometry(r):
-    s=dirac_s(r)
+def geometry(r, iterations=52):
+    s=dirac_s(r, iterations)
     t2=((1-ratio(s.upper()).log())/2).union((1-ratio(s.lower()).log())/2)
     t1=1-t2
     assert 0<t2 and t2<t1 and t1<1
