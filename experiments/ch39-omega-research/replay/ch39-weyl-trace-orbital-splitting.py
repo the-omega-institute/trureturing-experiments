@@ -49,7 +49,7 @@ def detour(probe):
     return total*(1 if probe else 3)/(2*dimension)
 
 
-def signed_harmonics():
+def signed_harmonics(face_weights=None):
     coefficients = defaultdict(acb)
     term_count = 0
     for v in range(19):
@@ -74,6 +74,8 @@ def signed_harmonics():
                 for n,amplitude in ((1,detour(False)),(-3,detour(True))):
                     p,q = n*x,n*y
                     value = static**n*amplitude.numerator/amplitude.denominator/(4*(degree[v]-10))
+                    if face_weights is not None:
+                        value *= face_weights[f]
                     if (p,q)<(0,0):
                         p,q = -p,-q
                         value = -value.conjugate()
