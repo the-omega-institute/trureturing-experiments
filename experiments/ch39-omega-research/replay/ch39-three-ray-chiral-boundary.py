@@ -135,6 +135,7 @@ def verify():
     assert arb("51.7005") < u < arb("51.7006")
     assert arb("5.1028e14") < scale < arb("5.1030e14") and coupling > 0
     print("中心三支匹配所需刚度、尺度 GeV、共同逆耦合", u, scale, coupling)
+    return u, scale, radius
 
 
 if __name__ == "__main__":
