@@ -19,12 +19,14 @@ def window_strips(h, eps, reference, modes, branch_data, sign=0):
     return bands,(lo-reference)*(lo+reference)/reference,(hi-reference)*(hi+reference)/reference,lo
 
 
-def exclude(heaviest, windows, y, reference, feasible):
+def exclude(heaviest, windows, y, reference, feasible, *, gain_floor=None):
     scale = 10**15
     def floor(x):
         return int((scale*x).lower().floor().unique_fmpz())
-    # K 范围等价于这个自由截距的第一个仿射条带。
-    spring = ((0,floor(-reference),0),(-floor(-arb(1200000)/reference),-floor(reference),0))
+    # 首条带来自 K≤1200000 或 a_*/K≥gain_floor，两者都保留 K≥0。
+    cap = (arb(1200000)/reference, arb(0)) if gain_floor is None else (arb(0), 1/gain_floor)
+    spring = ((0, floor(-reference), 0),
+              (-floor(-cap[0]), -floor(reference), -floor(-cap[1])))
     options = []
     for bands, a, b, lo in windows:
         by_flavor = []
