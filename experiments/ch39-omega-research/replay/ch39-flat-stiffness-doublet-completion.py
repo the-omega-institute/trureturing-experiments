@@ -10,6 +10,28 @@ def moments(weights):
     return tuple(sum(w**k for w in weights) for k in (2,4))
 
 
+def check_center_quotient(counts):
+    # q=6Y。相邻三个代表包含各同余类绝对值最小、次小的整数。
+    multiplets = (("弱双重态", 2, 3), ("色三重态", 3, -2),
+                  ("反三重态", 3, 2), ("全单态", 1, 0))
+    increments = []
+    for name, dimension, residue in multiplets:
+        absolute = sorted({abs(residue + 6*k) for k in (-1, 0, 1)})
+        first, second = absolute[:2]
+        increments.append(dimension*(second**2 - first**2))
+        print(name, "最小与次小绝对整数荷", first, second)
+    assert increments == [144, 36, 36, 36]
+    assert Fraction(min(increments), 60) == Fraction(3, 5)
+    for count in counts:
+        assert Fraction((2*3**2 + 3*2**2)*count, 60) == Fraction(count, 2)
+    # C=diag(1,1,-2)。一对共轭三重态的三次迹符号相反。
+    cubic = sum(h**3 for h in (1, 1, -2))
+    fermions = counts[1]
+    assert cubic == -6 and fermions % 2 == 1
+    assert abs(cubic*(2*(fermions//2) - fermions)) == 6
+    print("首个超荷二次迹偏差及单手征重层最小绝对色三次迹", Fraction(3, 5), abs(cubic))
+
+
 def verify():
     doublet = (1,-1)
     fundamental = (1,-1,0)
@@ -47,6 +69,7 @@ def verify():
     assert light_excess_floor > 10**14 and 24*heavy > 4500
     print("轻层有高权时最坏可辨差与仅重层有高权时的最小差",
           light_excess_floor.str(12),(24*heavy).str(12))
+    check_center_quotient(counts)
 
 
 if __name__ == "__main__":
