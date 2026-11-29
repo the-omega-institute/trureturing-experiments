@@ -13,6 +13,41 @@ def top_half_trace(angle, length):
     return max((angle-step*j).cos() for j in range(length))
 
 
+def verify_global_fourteen(a, b, p, product, linear, axis, first_gain):
+    # 对每一对频率选取有利的正弦符号，谱顶只依赖 |c|。
+    pairs = []
+    for j in range(8):
+        u = j*arb.pi()/7
+        for k in range(8):
+            v = k*arb.pi()/7
+            if (j, k) == (1, 0):
+                continue
+            pairs.append((a*u.cos()+b*v.cos(),
+                          (1-a*a)*u.sin()**2+(1-b*b)*v.sin()**2,
+                          2*abs(p*u.sin()*v.sin())))
+    best = a+b+first_gain/2
+    cutoff = arb(49)/50
+    def competing(upper):
+        return max(offset+(rad+coeff*upper).nonnegative_part().sqrt()
+                   for offset, rad, coeff in pairs)
+    assert competing(cutoff) < best
+    q = p*axis
+    # 中央段的增益为零，前面的统一平方刚度 32 已覆盖。
+    bound = arb(0)
+    for j in range(256):
+        left = cutoff + arb(j)/12800
+        right = cutoff + arb(j+1)/12800
+        extra = 2*(competing(right)-best).nonnegative_part()
+        for sign in (-1, 1):
+            h = sign*p*left.union(right)
+            radial = 2*a+2*b-3+first_gain-2*(product-h*h)
+            needed = (linear+4*first_gain-72*product+36*(h*h+2*q*h+3*q*q)
+                      + extra*(2*radial+extra)/(h-q)**2)
+            bound = max(bound, needed.upper())
+    assert bound < 53
+    print("十四点格两端全部角度要求的刚度上界", bound.str(14))
+
+
 def verify():
     a, b, p, product, linear, _ = local["torque"](39)
     alpha, beta = a.acos(), b.acos()
@@ -65,6 +100,7 @@ def verify():
     assert arb("52.6690619085") < necessary < arb("52.6690619086")
     print("十四点平行减原角的每胞作用、与平行轴打平的刚度",
           difference.str(15), necessary.str(15))
+    verify_global_fourteen(a, b, p, product, linear, axis, first_gain)
 
 
 
