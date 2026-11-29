@@ -53,7 +53,7 @@ def determinant_derivative(mat, derivative):
                         for i in range(4)]).det() for row in range(4))
 
 
-def evaluate(point, matrices, axes=(0,1), newton_steps=0):
+def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False):
     h, coeff = matrices
     d = [acb_mat(8,8), acb_mat(8,8)]
     angles = [*point,-sum(point)]
@@ -64,6 +64,7 @@ def evaluate(point, matrices, axes=(0,1), newton_steps=0):
         for i,axis in enumerate(axes):
             d[i] += (int(axis==j)-int(j==4))*frequency*(term-adj(term))
     ident = eye(8)
+    original = h
     scale = arb(11).sqrt()
     h = h/scale
     d = [di/scale for di in d]
@@ -102,6 +103,8 @@ def evaluate(point, matrices, axes=(0,1), newton_steps=0):
     if not newton_steps:
         assert norm(eye(4)-lower) < 1
     block = submatrix(sign,0,4)
+    if return_blocks:
+        return original, lower, block, [submatrix(v,0,4) for v in ds]
     value = block.det()
     derivatives = [determinant_derivative(block,submatrix(v,0,4)) for v in ds]
     jac = arb_mat([[x.real for x in derivatives],[x.imag for x in derivatives]])
