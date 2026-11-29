@@ -1,4 +1,4 @@
-"""满塔正色权与一阶平方质量迹对共同裸物质内容的跨网格约束。"""
+"""整塔色权、跨网格裸质量迹与两个质量矩的逐端点实现。"""
 from itertools import product
 from pathlib import Path
 from runpy import run_path
@@ -7,6 +7,70 @@ from flint import arb
 
 native = run_path(str(Path(__file__).with_name("ch39-native-color-masses.py")))
 six = native["six"]
+
+
+def endpoint_modes(small, large, data, means, signed_moments):
+    # 全部质量平方除以本端标定量，故 A、B 两端可用同一对矩常数。
+    linear = {}
+    constant = {}
+    without_modes = {}
+    completed = {}
+    for grid in small + large:
+        mean = means[grid]
+        old = [v / mean for v in data[grid, 35]]
+        levels = [v / mean for v in data[grid, 36]]
+        first = sum(v*v.log() for v in levels) - sum(v*v.log() for v in old)
+        square_sum = sum(v*v for v in levels)
+        second = square_sum - sum(v*v for v in old)
+        trace = sum(levels)
+        without_modes[grid] = (trace/len(levels) - first, square_sum/len(levels) - second)
+
+        # 一个自由裸值时，二阶矩减去目标等于 d*k² + linear*k + constant。
+        dim = len(levels) + 1
+        offset = dim*first - trace
+        linear[grid] = 2*offset
+        constant[grid] = (square_sum + offset**2)/dim - second
+
+        # 两个裸值的和与平方和。严格不等式保证两根实且均为正。
+        dim = len(levels) + 2
+        bare_sum = dim*(10**6 + first) - trace
+        bare_squares = dim*(25*10**12 + second) - square_sum
+        assert bare_sum > 0 and bare_sum**2/2 < bare_squares < bare_sum**2
+        difference = (2*bare_squares - bare_sum**2).sqrt()
+        masses = [(bare_sum - difference)/2, (bare_sum + difference)/2]
+        assert 0 < masses[0] < masses[1]
+        extended = levels + masses
+        completed[grid] = (sum(extended)/dim, sum(v*v for v in extended)/dim)
+
+    base, far632, far804 = (37257, ()), (37257, (632,)), (37257, (804,))
+    # 若任一小网格没有裸模，它独自固定两个常数。切换 632 类的网格
+    # 在零裸模与单裸模两种选择下均无法沿用这对常数。
+    for grid in small:
+        partner = grid[0], tuple(sorted(set(grid[1]) ^ {632}))
+        k, l = without_modes[grid]
+        assert not (without_modes[partner][0] - k).contains(0)
+        dim = len(data[partner, 36]) + 1
+        assert not (dim*k*k + linear[partner]*k + constant[partner] - l).contains(0)
+    for other, lower in ((far632, 97719), (far804, 98527)):
+        slope = linear[base] - linear[other]
+        assert not slope.contains(0)
+        required = (constant[other] - constant[base]) / slope
+        assert lower < required < lower + 1
+        print("单裸模所需共同一阶常数", other[1], required.str(14))
+
+    def squares(grid, height):
+        return sum(v*v for v in data[grid, height])
+
+    for a, b in product(small, large):
+        scale = means[b]/means[a]
+        # 从原四行直接求目标，核验每对网格的两个带号矩。
+        target_first = signed_moments[a[1], b[1]]
+        target_second = (scale**2 * (squares(a, 36) - squares(a, 35))
+                         - (squares(b, 36) - squares(b, 35)))
+        for index, target in enumerate((target_first, target_second)):
+            residual = means[b]**(index+1)*(completed[a][index] - completed[b][index]) - target
+            assert residual.contains(0) and abs(residual) < arb("1e-150")
+    print("每网格两个解耦正裸模，两个质量矩的网格对数", len(small)*len(large))
 
 
 def verify():
@@ -45,6 +109,7 @@ def verify():
     print("裸平均平方质量的互斥间距，常数项与 1/n 项",intercept_gap.str(12),slope_gap.str(12))
     print("固定大壳网格的两次反向要求，常数项",
           (intercepts[same_large]-intercepts[positive]).str(12))
+    endpoint_modes(small, large, data, means, signed_moments)
 
 
 if __name__ == "__main__":
