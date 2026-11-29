@@ -14,19 +14,28 @@ positions = list(combinations_with_replacement(range(19),3))
 ones = acb_mat([[1]*19 for _ in range(19)])
 
 
-def green_cost(height):
+def green_cost(height,transport=None):
     neutral = (shell["laplacian"](0,height)+ones).inv()-ones/361
-    greens = [neutral]
+    greens = [(0,neutral)]
     for a,b in combinations(charges,2):
-        greens.append(shell["laplacian"](a-b,height).inv())
-    pair = {(i,j):sum((g[i,i]+g[j,j]-2*g[i,j]).real for g in greens)/3
+        greens.append((a-b,shell["laplacian"](a-b,height).inv()))
+    if transport is None:
+        transport = [acb(1)]*19
+    pair = {(i,j):sum((g[i,i]+g[j,j]-2*g[i,j]*(transport[i]*transport[j].conjugate())**q).real
+                      for q,g in greens)/3
             for i,j in combinations_with_replacement(range(19),2)}
     return [pair[i,j]+pair[j,k]+pair[i,k] for i,j,k in positions]
 
 
-def singlet_blocks(height):
-    cost = green_cost(height)
+def singlet_blocks(height,transport=None):
+    cost = green_cost(height,transport)
     frames = [local["light_basis"](height,q)[1] for q in charges]
+    if transport is not None:
+        for q,frame in zip(charges,frames):
+            for i,phase in enumerate(transport):
+                factor = phase**q
+                for k in range(3):
+                    frame[i,k] *= factor
     blocks = []
     for sector in sectors:
         rows = []
