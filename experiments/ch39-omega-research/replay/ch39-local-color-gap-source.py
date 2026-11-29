@@ -41,6 +41,23 @@ def low_band(matrix, levels):
     assert inertia(compression, [arb(1)]*len(keep), arb("1.9")) == 0
 
 
+def finite_ground_test(vlight, vheavy):
+    # 将有理正函数作部分分式后积分，直接得到有限个 log 核的线性组合。
+    degree = 100000
+    heavy_s = 1/vheavy
+    light_y, heavy_y = 1/(4*vlight), heavy_s/4
+    assert heavy_y/(1+heavy_y) > arb(1)/8
+    r = 1-vlight/vheavy
+    left, right = light_y*(1-r/2), light_y*(1-r/4)
+    argument = 1+2*(left-heavy_y)/(heavy_y*(1+left))
+    growth = (degree*argument.acosh()).cosh()**2
+    tail = (r/4)*(r/4).sqrt()
+    first = tail*(right-left)*growth/(arb(1).exp()*(1+light_y)**2)
+    other_modes = 159*heavy_y
+    heavy_cost_cap = 2*776*(1+256*heavy_s)/(1024-native["x0"])
+    return (first-other_modes)/heavy_cost_cap
+
+
 def verify():
     native["refresh_geometry"]()
     small = six["grids"](37257,(632,804))
@@ -58,7 +75,7 @@ def verify():
     ranges = {16: [], 160000: []}
     inner_sources = []
     ratios, residuals, low_weights = [], [], []
-    ground_gaps, opposite_weights, lighter_small = [], [], 0
+    ground_gaps, opposite_weights, finite_ratios, lighter_small = [], [], [], 0
     for a,b in product(small,large):
         calibration = means[b]/means[a]
         rows = [[calibration*z for z in levels[a,h]] for h in (35,36)]
@@ -72,6 +89,7 @@ def verify():
         vlight, vheavy = min(va,vb), max(va,vb)
         ground_gaps.append(vheavy-vlight)
         opposite_weights.append(1-vlight/vheavy)
+        finite_ratios.append(finite_ground_test(vlight,vheavy))
         low_weights.append(abs(rows[2][0]-rows[1][0])*(1/arb("1.56")-1/arb("1.63")))
         signs = (1,-1,1,-1)
         density = sum(sign*sum(row[:9]) for sign,row in zip(signs,rows))
@@ -115,6 +133,9 @@ def verify():
     for label, values in (("两端最低平方质量的间距",ground_gaps),("相反一端必须补入的窗内色权",opposite_weights)):
         print(label,min(x.lower() for x in values).str(14),max(x.upper() for x in values).str(14))
     print("小壳最低层较轻、大壳最低层较轻的网格对",lighter_small,32-lighter_small)
+    assert all(x > 38 for x in finite_ratios)
+    print("200002 个预定动量处目标与较重端允许上限之比，下界",
+          min(x.lower() for x in finite_ratios).str(12))
 
 
 if __name__ == "__main__":
