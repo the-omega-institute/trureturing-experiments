@@ -31,7 +31,7 @@ def window_rows(modes, center, reference, eps, mass):
     return folded(arb(".5")), folded(arb(0)), rows, 6 * drift
 
 
-def exclude_five(windows):
+def exclude_angle_boxes(all_possible):
     visits = 0
     deepest = 0
     pi = arb.pi()
@@ -46,6 +46,20 @@ def exclude_five(windows):
         if z < 0 or z > 1 or abs(t - s) > half or abs(v - s) > half:
             return
         s, t, v = pi*s, pi*t, pi*v
+        if not all_possible(s, t, v):
+            return
+        if depth >= 16:
+            raise AssertionError(f"未排除的角度盒 {s}, {t}, {v}")
+        substep = step/2
+        for ds, dt, dv in product((arb(0), substep), repeat=3):
+            visit(s0 + ds, t0 + dt, v0 + dv, substep, depth + 1)
+
+    visit(arb(0), arb(0), arb(0), arb(1), 0)
+    print("五窗排除闭格数、最深层", visits, deepest)
+
+
+def exclude_five(windows):
+    def all_possible(s, t, v):
         total = t + v
         co, si = total.cos(), total.sin()
         diff, mix = (t - v).cos(), (total - 2*s).cos()
@@ -56,15 +70,10 @@ def exclude_five(windows):
                 residual = c*co + b*si + diff - q*(diff + mix)
                 return not (abs(residual) > margin)
             if not any(may_vanish(c, b, q) for c, b, squares in rows for q in squares):
-                return
-        if depth >= 16:
-            raise AssertionError(f"未排除的角度盒 {s}, {t}, {v}")
-        substep = step/2
-        for ds, dt, dv in product((arb(0), substep), repeat=3):
-            visit(s0 + ds, t0 + dt, v0 + dv, substep, depth + 1)
+                return False
+        return True
 
-    visit(arb(0), arb(0), arb(0), arb(1), 0)
-    print("五窗排除闭格数、最深层", visits, deepest)
+    exclude_angle_boxes(all_possible)
 
 
 def responses(t, mass):
