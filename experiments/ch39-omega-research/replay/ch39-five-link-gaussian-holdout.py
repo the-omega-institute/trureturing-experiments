@@ -10,8 +10,8 @@ source = run_path(str(Path(__file__).with_name("ch39-five-link-gaussian-torque.p
 local = source["local"]
 
 
-def link_jets():
-    phases = local["shell"]["phases"](acb.zeta_zero(39).imag)
+def link_jets(number=39):
+    phases = local["shell"]["phases"](acb.zeta_zero(number).imag)
     a, b = phases[724], phases[804]
     c = local["axis"]
     d = (1-c*c).sqrt()
@@ -32,13 +32,15 @@ def link_jets():
     return [pauli(jet) for jet in (u,v,w)]
 
 
-def background(length):
-    a, b, p, product, linear, _ = local["torque"](39)
+def background(length, number=39, two_moving=None):
+    a, b, p, product, linear, _ = local["torque"](number)
     axis = local["axis"]
     c = arb_series([axis, 1],prec=3)
     phase = 2*arb.pi()/length
     first = (a.acos()-phase).cos()+b
-    if length <= 15:
+    if two_moving is None:
+        two_moving = length >= 16
+    if not two_moving:
         best = first
     else:
         best = (a+b)*phase.cos()+phase.sin()*(2-a*a-b*b+2*abs(p)*c).sqrt()
@@ -49,12 +51,10 @@ def background(length):
     return (8*(1+2*(2-a*a-b*b))*e-32*e**2 - radial**2 +32*(p*c-center)**2)
 
 
-def frozen_response(length):
-    # 预先登记的质量盒同时覆盖精确公共根。
-    masses = [arb(".00145517", "1e-6"), arb(".22574054","1e-6")]
+def field_derivatives(length, number, masses, counts, second_order):
     cosine = [(2*j*arb.pi()/length).cos() for j in range(length)]
     sine = [(2*j*arb.pi()/length).sin() for j in range(length)]
-    links = link_jets()
+    links = link_jets(number)
     slope = arb(0)
     curvature = arb(0)
     for i,j,k,t in product(range(length),repeat=4):
@@ -69,25 +69,26 @@ def frozen_response(length):
         v0 = dot(v[0],v[0])
         v1 = 2*dot(v[0],v[1])
         v2 = dot(v[1],v[1])+2*dot(v[0],v[2])
-        for x, mult in zip(masses, (-12500,20000)):
+        for x, mult in zip(masses, counts):
             h0 = x+h[0]
             det = h0*h0-v0
             assert det > 0
             r = (2*h0*h[1]-v1)/det
             slope += mult*r
-            if length in (13,16):
+            if second_order:
                 curvature += mult*(2*(h[1]**2+2*h0*h[2]-v2)/det-r**2)
-    base = background(length)
-    slope = base[1]+slope/length**4
-    curvature = 2*base[2]+curvature/length**4
-    return slope,curvature
+    return slope/length**4, curvature/length**4
 
 
 def verify():
     signs = {13: (".374", ".376"), 16: (".920", ".922"), 14: (".061", ".063"),
              15: (".119", ".121"), 17: (".057", ".059"), 20: (".201", ".203")}
     for length, (lo, hi) in signs.items():
-        slope, curvature = frozen_response(length)
+        masses = [arb(".00145517", "1e-6"), arb(".22574054","1e-6")]
+        slope, curvature = field_derivatives(length, 39, masses, (-12500,20000), length in (13,16))
+        base = background(length)
+        slope += base[1]
+        curvature += 2*base[2]
         if length in (13,16):
             assert slope.contains(0) and arb(lo) < curvature < arb(hi)
             print(length, "驻点曲率", curvature.str(10),flush=True)
