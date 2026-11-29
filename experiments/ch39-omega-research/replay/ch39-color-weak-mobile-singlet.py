@@ -21,7 +21,7 @@ def singlet_component():
     return state
 
 
-def hopping_coefficient():
+def hopping_coefficient(charge_unit_energy):
     state = singlet_component()
     norm = sum(v*v for v in state.values())
     assert norm > 0
@@ -35,11 +35,11 @@ def hopping_coefficient():
             swap_overlap += value*state[spin, tuple(swapped)]
         triplet = Q(norm + swap_overlap, 2*norm)
         assert triplet == Q(1, 2)
-        middle[left, right] = (1-triplet)/color + triplet/(color+2)
-    endpoint = [color+weak]*3 + [weak]
+        electric = color + 4*charge_unit_energy
+        middle[left, right] = (1-triplet)/electric + triplet/(electric+2)
+    endpoint = [color+weak+charge_unit_energy]*3 + [weak+9*charge_unit_energy]
     coefficient = sum(middle[tuple(sorted((a,b)))] / (endpoint[a]*endpoint[d])
                       for a,b,c,d in permutations(range(4)))
-    assert coefficient == Q(17136, 3125)
     return coefficient
 
 
@@ -68,7 +68,9 @@ def verify():
     assert singlets == {-3:0, -1:1, 1:1, 3:0}
     assert len(sites)*sum(singlets.values()) == 38
 
-    hop = hopping_coefficient()
+    hop = hopping_coefficient(Q(0))
+    charged_hop = hopping_coefficient(Q(1,36))
+    assert hop == Q(17136,3125) and charged_hop == Q(598752,145483)
     eps, inverse_gap = Q(1,10**10), Q(4,3)
     coupling_sq, perturbation = 72, 186
     remainder = coupling_sq*inverse_gap**4*perturbation**3*eps/(1-inverse_gap*perturbation*eps)
@@ -80,6 +82,35 @@ def verify():
     assert 18*hop < 99
     # 低六站和外站只在四阶相连。外站消元误差以 τ⁴ 为单位。
     assert 5*slope + remainder + Q(99**2,12)*eps**3 < hop
+    assert Q(79,20)*slope + remainder + Q(99**2,12)*eps**3 < charged_hop
+    # 三条硬边上的纯超荷环达到三个较小商的带外阈值。
+    boundary = (6,7,8)
+    assert set(combinations(boundary,2)) <= edges and pole not in boundary
+    for order in (1,2,3,6):
+        # 中心生成元 (ω₃,−1,exp(iπ/3)) 在两种物质表示上平凡。
+        assert all((2*triality + 3*parity + charge) % order == 0
+                   for triality,parity,charge in ((1,1,1),(0,1,-3)))
+    # 核对低 Casimir 表。缺席的 p+q≥2、二倍弱自旋≥2 或 |n|>6
+    # 单独已超过最大全商候选最小电能 1。
+    edge_types = []
+    for (p,q), spin, n in product(((0,0),(1,0),(0,1)), range(2), range(-6,7)):
+        if (p,q,spin,n) == (0,0,0,0):
+            continue
+        color = Q(p*p+q*q+p*q+3*(p+q),3)
+        energy = color + Q(spin*(spin+2),4) + Q(n*n,36)
+        character = (2*(p-q)+3*spin+n) % 6
+        edge_types.append((character,energy))
+    quotient_gap = min(e for char,e in edge_types if char == 0)
+    assert quotient_gap == 1
+    gaps = []
+    for order in (1,2,3):
+        extra_edge = min(e for char,e in edge_types if char and char % order == 0)
+        assert extra_edge == Q(order*order,36)
+        gaps.append(min(quotient_gap, 3*extra_edge))
+    gaps.append(quotient_gap)
+    assert gaps == [Q(1,12), Q(1,3), Q(3,4), Q(1)]
+    print("四种全局规范群的纯电隙（以 J 为单位）", gaps)
+    print("量子超荷下的四步系数为", charged_hop, "第七与第六能级之差大于 7.9 τ⁴/J³。")
     print("19 个零通量位置各含一个自旋二重态，四步跃迁系数为", hop)
     print("同强电项、同动能、零磁项下，第七与第六能级之差大于 10 τ⁴/J³。")
 
