@@ -40,6 +40,18 @@ def verify():
     assert Q(235184,10**7) < common < Q(235185,10**7)
     assert Q(438880,10**7) < separate < Q(438881,10**7)
     assert 1-Q(1,10**500)-fixed > Q(9764,10000)
+    assert separate-common > Q(2036,100000)
+    shared_power = 4*d+2
+    independent_power = 4*512+12803
+    assert (shared_power,independent_power) == (15362,14851)
+    assert shared_power-independent_power == 511
+    # 一维闭盒上的商余数双射，两个端点也各出现一次。
+    for n in (2,3,5):
+        subdivisions = n*n
+        counts = Counter(m*subdivisions+a for a in range(subdivisions)
+                         for m in range(-2*n-1,2*n+1)
+                         if abs(m*subdivisions+a) <= 2*n*subdivisions)
+        assert counts == dict.fromkeys(range(-2*n*subdivisions,2*n*subdivisions+1),1)
     print("奇素数连乘、共享偏移、逐站偏移的极限百分数",
           *(round(float(100*v),9) for v in (fixed,common,separate)))
     print("二进分母下的概率下极限大于 1−10⁻⁵⁰⁰。")
