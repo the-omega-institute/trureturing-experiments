@@ -59,10 +59,10 @@ bell = matrix([[0], [1], [1], [0]])
 projector = (bell*adj(bell)).mul(one/2)
 
 
-def gauge_links():
+def gauge_links(a, b):
     links = []
     for row in frame[:4]:
-        generator = sum((p.mul(v*d) for p, v, d in zip(pauli, row, (1, 1, 2))), zero(2))
+        generator = sum((p.mul(v*d) for p, v, d in zip(pauli, row, (a, b, a+b))), zero(2))
         square = generator*generator
         links.append([eye(2), generator.mul(imag), square.mul(-one/2),
                       (square*generator).mul(-imag/6)])
@@ -77,11 +77,10 @@ def gamma(row):
     return zero(2).hstack(upper).vstack(adj(upper).hstack(zero(2)))
 
 
-links = gauge_links()
 clifford = [gamma(row) for row in frame]
 
 
-def schur_jet(phase, spatial, fourth):
+def schur_jet(links, phase, spatial, fourth):
     cosine = (phase+conjugate(phase))/2
     r = one*139/40 - 5 + 5*cosine
     hermitian = [chirality.mul(-r), zero(8), zero(8), zero(8)]
@@ -116,23 +115,24 @@ def schur_jet(phase, spatial, fourth):
     return expectation(linear), expectation(quadratic-linear*reduced_inverse*linear)
 
 
-def verify():
-    assert zeta**20 == one and imag*imag == -one and sqrt5*sqrt5 == 5*one
+def verify_ratio(b):
+    # 以齐次性置 a=1。清分母 b(1+b) 后，所有待证等式的次数至多为六。
+    links = gauge_links(1, b)
     origin = (0, 0, 0)
-    for exponent, label in ((0, "0"), (4, "+2π/5"), (16, "−2π/5")):
+    for exponent in (0, 4, 16):
         phase = zeta**exponent
-        first, _ = schur_jet(phase, origin, 0)
+        first, _ = schur_jet(links, phase, origin, 0)
         assert first == conjugate(first)
         drift = -first
 
         def value(spatial):
-            linear, quadratic = schur_jet(phase, spatial, drift)
+            linear, quadratic = schur_jet(links, phase, spatial, drift)
             assert linear == field.zero
             return (quadratic-conjugate(quadratic))/(2*imag)
 
         constant = value(origin)
         gradient, positive = [], []
-        for i, curvature in enumerate((-one, -one, one/2)):
+        for i, curvature in enumerate((-one, -one/b, one/(1+b))):
             step = tuple(int(k == i) for k in range(3))
             right = value(step)
             left = value(tuple(-v for v in step))
@@ -142,11 +142,15 @@ def verify():
         for i, j in ((0, 1), (0, 2), (1, 2)):
             step = tuple(int(k in (i, j)) for k in range(3))
             assert value(step)-positive[i]-positive[j]+constant == field.zero
-        gx, gy, gz = gradient
-        assert constant == 8*one/5 and gradient == [field.zero]*3
-        coefficient = constant + (gx*gx+gy*gy)/2 - gz*gz
-        assert coefficient == 8*one/5
-        print(f"锥 q={label}，临界强度的二阶系数为 8/5")
+        assert gradient == [field.zero]*3
+        assert constant == 2*one*(1+b)**2/(5*b)
+
+
+def verify():
+    assert zeta**20 == one and imag*imag == -one and sqrt5*sqrt5 == 5*one
+    for ratio in range(1, 8):
+        verify_ratio(ratio)
+    print("三锥共有二阶系数 2a²(a+b)²/(5b)，七个精确节点验证清分母后的次数六恒等式")
 
 
 if __name__ == "__main__":
