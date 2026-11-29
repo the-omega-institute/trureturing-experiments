@@ -10,13 +10,17 @@ from flint import arb
 finite = run_path(str(Path(__file__).with_name("ch39-refined-first-mass.py")))
 
 
-def spectrum(scale, zero, far):
+def normalized_stiffness(scale, zero, far):
     stiffness, mass = finite["pencil"](scale, zero, far)
     roots = [m.sqrt() for m in mass]
     for i, a in enumerate(roots):
         for j, b in enumerate(roots):
             stiffness[i, j] /= a*b
-    values = stiffness.eig(multiple=True)
+    return stiffness
+
+
+def spectrum(scale, zero, far):
+    values = normalized_stiffness(scale, zero, far).eig(multiple=True)
     assert all(z.imag.contains(0) and z.real > 0 for z in values)
     return [z.real for z in sorted(values, key=lambda z: float(z.real.mid()))]
 
