@@ -1,5 +1,6 @@
 """以固定的 804 钟相位门槛选正背景，在十六枚新零点上检验。"""
 from collections import defaultdict
+from itertools import product
 from pathlib import Path
 from runpy import run_path
 
@@ -50,6 +51,12 @@ def evaluate():
     groups += [tuple(a+b) for a,b in zip(train,test)]
     groups += [tuple(train[labels[h]]+[h]) for h in range(52,68)]
     groups += [tuple(g+[h]) for h in range(52,68) for g in train]
+    four_groups = [(36,37,42,43,45,48,49,50), (38,41,44,46,51),
+                   (47,*range(52,68)), (39,40)]
+    conflicts = [(38,53),(38,60),(39,46),(39,50),(39,53),(39,60),
+                 (40,46),(40,50),(40,53),(40,60),(46,53),(46,60),
+                 (38,39,40),(38,46,50),(50,53,60)]
+    groups += four_groups + conflicts
     areas = [0]*len(groups)
     last = max(events)
     for end in sorted([0,*events],reverse=True):
@@ -70,10 +77,19 @@ def evaluate():
     assert all(v > bounds[labels[h]] + arb(".20") if h in (56,57)
                else v > arb("1.06") for h,v in zip(range(52,68),singles))
     assert arb("1.53333") < singles[60-52] < arb("1.53334")
-    best = [min(bounds[k:k+3]) for k in range(22,len(bounds),3)]
+    best = [min(bounds[k:k+3]) for k in range(22,70,3)]
     assert [h for h,v in zip(range(52,68),best) if v < 1] == [56,57,58]
     assert all(v > arb("1.0276") for h,v in zip(range(52,68),best) if h not in (56,57,58))
     print("逐一并入，允许重新选择组", [v.str(9) for v in best])
+    assert sorted(h for group in four_groups for h in group) == list(range(36,68))
+    assert all(weight < 1 for weight in bounds[70:74])
+    assert all(weight > arb("1.00454") for weight in bounds[74:])
+    nodes = sorted(set().union(*conflicts))
+    assert len(nodes) == 7
+    for colors in product(range(3),repeat=len(nodes)-1):
+        coloring = dict(zip(nodes,(0,*colors)))
+        assert any(len({coloring[h] for h in edge}) == 1 for edge in conflicts)
+    print("全 32 枚四组达到式的色权", [v.str(12) for v in bounds[70:74]])
     return bounds
 
 
