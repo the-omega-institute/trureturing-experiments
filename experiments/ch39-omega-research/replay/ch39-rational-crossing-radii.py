@@ -46,6 +46,10 @@ def verify():
         assert (isqrt(ratio.numerator)**2 != ratio.numerator or
                 isqrt(ratio.denominator)**2 != ratio.denominator)
         assert smallest_denominator(ratio, q) == (p, q)
+        max_radius_sq = max(Fraction(dot(one, one), 2**32),
+                            Fraction(dot(two, two)*p*p, 2**32*q*q))
+        assert 16*867*max_radius_sq < Fraction(26, 1000) < 544
+        assert 2*max_radius_sq < Fraction(373, 10**8)
         scale = lcm(scale, *(x.denominator for x in point))
         for j in range(12):
             t = Fraction(1, 2**(16+j))
