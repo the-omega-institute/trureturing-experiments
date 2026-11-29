@@ -21,12 +21,12 @@ fermion = original["geometry"](r)
 projection = [arb(i)/134 for i in (-115, 333, -218)]
 
 
-def gauge_integral(log_masses, log_calibration):
+def gauge_segments(log_masses, log_calibration):
     thresholds = [(tau-r.log()+v+log_calibration, 1, 0) for v in log_masses]
     thresholds.extend((tau-t, 0, 1) for t in fermion)
     thresholds.append((tau, 0, 0))
     thresholds.sort(key=lambda row: float(row[0].mid()))
-    previous, result = arb(0), arb(0)
+    previous = arb(0)
     inverse = rg["G0"][:]
     scalars = families = 0
     for end, more_scalars, more_families in thresholds:
@@ -34,17 +34,23 @@ def gauge_integral(log_masses, log_calibration):
         assert length > 0
         slope = [2*(b+scalars*d+arb(8)*families/3)/rg["loop"]
                  for b, d in zip(rg["beta"], rg["d"])]
-        for j, k in enumerate(slope):
-            next_value = inverse[j]-k*length
-            assert next_value > 0
-            integral = length/inverse[j] if k.is_zero() else (inverse[j]/next_value).log()/k
-            projected_column = sum(projection[i]*(rg["B"][i][j]+scalars*rg["BD"][i][j]
-                                   + families*rg["BF"][i][j]/3) for i in range(3))
-            result -= projected_column*integral/(32*arb.pi()**3)
-            inverse[j] = next_value
+        following = [g-k*length for g, k in zip(inverse, slope)]
+        assert all(value > 0 for value in following)
+        yield length, inverse, slope, following, scalars, families
+        inverse = following
         previous = end
         scalars += more_scalars
         families += more_families
+
+
+def gauge_integral(log_masses, log_calibration):
+    result = arb(0)
+    for length, inverse, slope, following, scalars, families in gauge_segments(log_masses, log_calibration):
+        for j, k in enumerate(slope):
+            integral = length/inverse[j] if k.is_zero() else (inverse[j]/following[j]).log()/k
+            projected_column = sum(projection[i]*(rg["B"][i][j]+scalars*rg["BD"][i][j]
+                                   + families*rg["BF"][i][j]/3) for i in range(3))
+            result -= projected_column*integral/(32*arb.pi()**3)
     return result
 
 
