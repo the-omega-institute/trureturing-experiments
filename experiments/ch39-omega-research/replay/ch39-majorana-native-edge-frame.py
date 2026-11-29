@@ -20,8 +20,7 @@ def submatrix(matrix, rows, cols):
     return acb_mat([[matrix[i, j] for j in cols] for i in rows])
 
 
-def analysis_matrix(height):
-    lap = shell["laplacian"](-3, height)
+def boundary_embedding(lap):
     harmonic = -submatrix(lap, INTERIOR, INTERIOR).solve(submatrix(lap, INTERIOR, BOUNDARY))
     embedding = acb_mat(19, 3)
     for a, i in enumerate(BOUNDARY):
@@ -29,6 +28,12 @@ def analysis_matrix(height):
     for k, i in enumerate(INTERIOR):
         for a in range(3):
             embedding[i, a] = harmonic[k, a]
+    return embedding
+
+
+def analysis_matrix(height):
+    lap = shell["laplacian"](-3, height)
+    embedding = boundary_embedding(lap)
     result = []
     root_two = arb(2).sqrt()
     for i, j in EDGES:
