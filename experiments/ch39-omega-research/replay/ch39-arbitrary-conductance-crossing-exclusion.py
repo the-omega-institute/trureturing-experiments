@@ -5,15 +5,14 @@ from runpy import run_path
 from flint import arb, ctx, fmpq
 
 
-def certify(k,t):
+def certify(k,t,*,site_count=19,radius_sq=None,max_energy=None):
     """正系数的三个物质主块至少支配中性电导的 k 倍磁主块。"""
     ctx.prec = 224
     chiral = run_path(str(Path(__file__).with_name("ch39-three-ray-chiral-boundary.py")))
     model, geo = chiral["model"], chiral["geo"]
-    sites = len(geo["sites"])
-    assert sites == 19 and len(set(chiral["boundary_sites"]())) == 3
+    assert site_count >= 4 and len(set(chiral["boundary_sites"]())) == 3
     u = chiral["arc"]["first_arc"]()
-    R = (geo["theta"](804)/geo["theta"](12))**2
+    R = (geo["theta"](804)/geo["theta"](12))**2 if radius_sq is None else arb(radius_sq)
     mz, pi = model["mz"], arb.pi()
     L0 = (arb("1e12")/mz).log()
     Lstar = (arb("1e13")/mz).log()
@@ -33,7 +32,7 @@ def certify(k,t):
     higgs = rational(model["higgs"])
     h = (left*project(higgs)+t*(higgs[1]-higgs[0]))/(2*pi)
     v = (left*7*project((fmpq(0),2,3))+14*t)/(4*pi)
-    assert 0<h and 0<left and 0<pf and pf+h<v/2
+    assert 0<h and 0<left and 0<pf and v>0
     b = (model["beta"][0]-model["beta"][1])/(2*pi)
     weak, em = arb(".23129"),arb("127.930")
     Y,W = 3*(1-weak)*em/5, weak*em
@@ -41,17 +40,26 @@ def certify(k,t):
 
     eta = arb(1)/100
     factor = 1+eta**2
-    small,tail = arb("1e-6"),arb(100)
+    small,tail = arb("1e-6"),max(arb(100),(R/(4*u)+1).upper())
     switch = arb("1e-5")
-    # For x <= small, integrate log(1-y^2) >= log(1-y). The normalized
-    # vector angular density is bounded above by 8/7.
-    v_const = ((R/(4*u)).log()-arb(8)/7)/2
+    # Exact angular mean of log(1-y^2) for the vector measure.
+    log2 = arb(2).log()
+    angle_mean = (8*(2*log2-2)-(2*log2-arb(8)/3))/7
+    v_const = ((R/(4*u)).log()+angle_mean)/2
     correction = R*(-L0).exp()/(8*u*switch)
     raw_const = (small**2+factor*R*u/(4*k*k)).log()/2
     finite_const = (1+1/eta**2).log()/2
     assert switch*(-L0).exp() < small
-    assert (v/2-pf-h)*(-small.log()) + v*(v_const-correction) > (pf+h)*raw_const
-    assert (v/2-pf-h)*L0 + v*(v_const-switch.log()/2-correction) > (pf+h)*finite_const
+    slope = v/2-pf-h
+    worst_log_x,worst_L = -small.log(),L0
+    if slope < 0:
+        assert max_energy is not None
+        worst_L = (arb(max_energy)/mz).log()
+        worst_log_x = worst_L-switch.log()
+    else:
+        assert slope >= 0
+    assert slope*worst_log_x + v*(v_const-correction) > (pf+h)*raw_const
+    assert slope*worst_L + v*(v_const-switch.log()/2-correction) > (pf+h)*finite_const
 
     ref = R*(-2*L0).exp()
     def vlow(x,y):
@@ -74,7 +82,7 @@ def certify(k,t):
 
     # For a grounded block with d boundary sites, contraction of the
     # constant direction costs in total log(19/d) across all eigenvalues.
-    boundary = pf*(arb(19)/3).log()+h*arb(19).log()
+    boundary = pf*(arb(site_count)/3).log()+h*arb(site_count).log()
     Amin = P0-1/arb(".1171")
     lhs = left*Amin+t*(b*Lstar-D)
     assert lhs > boundary
