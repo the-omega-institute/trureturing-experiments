@@ -5,6 +5,16 @@ from runpy import run_path
 from flint import acb, arb, fmpz
 
 
+def arc_cosines(squared_chord, count):
+    # cos(theta)=(1734-d)/1734；本壳弦长平方均为偶数。
+    p, q = 867 - squared_chord//2, 867
+    previous_numerator, numerator, denominator = fmpz(1), fmpz(p), fmpz(q)
+    for _ in range(count):
+        yield arb(numerator)/denominator
+        previous_numerator, numerator = numerator, 2*p*numerator - q**2*previous_numerator
+        denominator *= q
+
+
 def contact_coefficients(t, reference):
     a = (t-reference)*(t+reference)/reference
     entries = {}
@@ -59,12 +69,7 @@ def verify():
     print("单点任意强度：四种截止范围都排除五窗")
 
     # cos(theta)=745/867。用整数 Chebyshev 递推生成各傅里叶权重。
-    previous_numerator, numerator, denominator = fmpz(1), fmpz(745), fmpz(867)
-    weights = []
-    for _ in range(11090):
-        weights.append((44+38*arb(numerator)/denominator)/25)
-        previous_numerator, numerator = numerator, 1490*numerator - 867**2*previous_numerator
-        denominator *= 867
+    weights = [(44+38*c)/25 for c in arc_cosines(244,11090)]
     assert all(w > 0 for w in weights)
 
     def reaction(t):
