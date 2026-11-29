@@ -22,6 +22,7 @@ def spectrum(scale, zero, far):
 
 def verify():
     ninth, tenth, all_gaps = [], [], []
+    gaps_by_height = {}
     for zero in (35, 36):
         sums = {}
         for scale, classes in ((37257, (632, 804)), (78597, (632, 724, 804))):
@@ -40,6 +41,11 @@ def verify():
         assert len(gaps) == 32
         print(f"第 {zero} 个零点，跨倍率阈值差的最小、最大值", min(gaps).str(14), max(gaps).str(14))
         all_gaps.extend(gaps)
+        gaps_by_height[zero] = gaps
+    # 相同的有序网格对必须同时用于两个零点。
+    drift = [later-earlier for earlier, later in zip(gaps_by_height[35], gaps_by_height[36], strict=True)]
+    assert all(arb("5.7759e-16") < delta < arb("5.7792e-16") for delta in drift)
+    print("一次共同质量标定后的阈值残差界", min(drift).str(17), max(drift).str(17))
     left, right = max(ninth), min(tenth)
     print("共同九层开启窗的端点", left.str(14), right.str(14))
     assert all(arb(".000022043") < x < arb(".000067758") for x in all_gaps)
