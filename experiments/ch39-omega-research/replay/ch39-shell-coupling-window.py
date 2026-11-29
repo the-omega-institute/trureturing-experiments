@@ -29,6 +29,16 @@ def samples(scale, far, z):
     return logs
 
 
+def derivative_controls(values, transform):
+    coeff = (transform*arb_mat([[v] for v in values])).entries()
+    return [100*degree*(b-a) for a, b in zip(coeff, coeff[1:])]
+
+
+def derivative_error():
+    distance = arb(99)/2
+    return 100*80*50/distance**(degree+1)*((degree+1)/distance+1/distance**2)
+
+
 def calibrated_fermion_cost():
     prior = model["model"]["prior"]
     rg = prior["rg"]
@@ -54,8 +64,7 @@ def verify():
     data = {(d, g, z): samples(d, g, z) for d, choices in zip((37257, 78597), options)
             for g in choices for z in range(35, 44)}
     transform = control_matrix()
-    distance = arb(99)/2
-    derivative_tail = 80*50/distance**(degree+1)*((degree+1)/distance+1/distance**2)
+    error = derivative_error()
     rows = {z: [] for z in range(36, 44)}
     for small, large in product(*options):
         def gap(z):
@@ -65,10 +74,9 @@ def verify():
         assert abs(source[0]/9) < arb(".001")
         for z in rows:
             values = [b-a for a, b in zip(source, gap(z))]
-            coeff = (transform*arb_mat([[v] for v in values])).entries()
-            slopes = [100*degree*(b-a) for a, b in zip(coeff, coeff[1:])]
-            enclosure = (min(v.lower() for v in slopes)-100*derivative_tail).union(
-                max(v.upper() for v in slopes)+100*derivative_tail)
+            slopes = derivative_controls(values, transform)
+            enclosure = (min(v.lower() for v in slopes)-error).union(
+                max(v.upper() for v in slopes)+error)
             assert not enclosure.contains(0), (small, large, z, enclosure)
             assert not values[0].contains(0) and not values[-1].contains(0)
             crosses = (values[0] > 0) != (values[-1] > 0)
