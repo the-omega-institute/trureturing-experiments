@@ -28,6 +28,18 @@ def verify():
         vector = kernel[0]
         return sp.simplify((vector.H*generator*vector)[0]/(vector.H*vector)[0])
 
+    critical = block.subs({x: 0, y: 0, z: 0, c: a+b})
+    bell = sp.Matrix([0, 1, 1, 0])/sp.sqrt(2)
+    assert (critical*bell).applyfunc(sp.expand) == sp.zeros(4, 1)
+    assert (bell.H*block.diff(c)*bell)[0] == -1
+    for g in pauli:
+        assert (bell.H*sp.kronecker_product(ident, g)*bell)[0] == 0
+    hessian = sp.hessian(determinant.subs(c, a+b), (x, y, z)).subs({x: 0, y: 0, z: 0})
+    assert (hessian/(-8*a*b*(a+b)) - sp.diag(-1/a, -1/b, 1/(a+b))).applyfunc(sp.factor) == sp.zeros(3)
+    for row in range(4):
+        gauge = sum((axes[row, j]*strength*g for j, (strength, g) in enumerate(zip((a,b,c), pauli))),
+                    sp.zeros(2))
+        assert (gauge**2 - norm*ident/4).applyfunc(sp.expand) == sp.zeros(2)
     assert pole_weight(1, -1)-pole_weight(1, 1) == 2
     for sign in (-1, 1):
         south = pole_weight(3, sign*sp.sqrt(5))
