@@ -15,7 +15,7 @@ faces = [v for v in combinations(range(19),3) if all(e in edges for e in combina
 
 
 @cache
-def hard_bridge():
+def hard_bridge(charge_unit=Q(1,36)):
     # q 是已沿直边移动的夸克数，s 是探针已完成的五步数，a 表示磁面已插入。
     # 第三步探针逆行直边，第一、四步以及第二、五步分别通过两条旁边。
     @cache
@@ -36,7 +36,7 @@ def hard_bridge():
         scalar_direct = int(s>=3)
         direct_count = q+scalar_direct
         charge = (q+3*scalar_direct-6*a, 3*side_one-6*a, 3*side_two-6*a)
-        electric = sum(Q(n*n,36) for n in charge)
+        electric = charge_unit*sum(n*n for n in charge)
         if q in (1,2):
             electric += Q(4,3)
         electric += Q(3,4)*(side_one%2+side_two%2+direct_count%2)
@@ -47,13 +47,19 @@ def hard_bridge():
     return (paths(0,0,0,0)+paths(0,0,0,1))/8
 
 
+@cache
+def four_step(charge_unit):
+    source = run_path(str(Path(__file__).with_name("ch39-color-weak-mobile-singlet.py")))
+    return source["hopping_coefficient"](charge_unit)
+
+
 def bare_phase(i,j,clocks):
     tag,z = edges[tuple(sorted((i,j)))]
     u = acb(1) if model["pole"] in (i,j) else z*clocks.get(tag,1)
     return u if i<j else u.conjugate()
 
 
-def coefficient(h):
+def coefficient(h,charge_unit=Q(1,36)):
     clocks = geo["phases"](h)
     oriented = {}
     # 先按全硬边计算振幅；下面的有向求和用逐项绝对界包入真实软边。
@@ -74,12 +80,12 @@ def coefficient(h):
     assert terms<220 and 0<d<arb("6e-19")
     # A(soft)/A(hard) ∈ [(1−δ)^16,1]；另有四步 w^7 和公共邻站度分母。
     geom += arb(0,"1e-14")
-    bridge = hard_bridge()
-    hop = Q(598752,145483)
+    bridge = hard_bridge(charge_unit)
+    hop = four_step(charge_unit)
     return 2*arb(3).sqrt() * bridge.numerator/bridge.denominator * hop.numerator/hop.denominator * geom
 
 
-def clock_bounds():
+def clock_bounds(charge_unit=Q(1,36)):
     # 同类钟单项式先合并，每类共同取一次绝对值。
     harmonics = {}
     for v in range(19):
@@ -108,7 +114,8 @@ def clock_bounds():
                 harmonics[key] = harmonics.get(key,acb(0)) + static
     center = harmonics.pop((0,0)).imag
     radius = sum(abs(z) for z in harmonics.values()) + arb("1e-14")
-    factor = 2*arb(3).sqrt()*arb(hard_bridge().numerator)/hard_bridge().denominator*598752/145483
+    scale = hard_bridge(charge_unit)*four_step(charge_unit)
+    factor = 2*arb(3).sqrt()*scale.numerator/scale.denominator
     return (center-radius)*factor,(center+radius)*factor
 
 
