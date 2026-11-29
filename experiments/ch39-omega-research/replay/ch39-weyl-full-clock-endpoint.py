@@ -1,0 +1,118 @@
+"""用完整重叠核在第 39 枚零点两只钟均完全开启时认证二维零模片。"""
+
+from pathlib import Path
+from runpy import run_path
+
+from flint import acb, acb_mat, arb, arb_mat, ctx
+
+base = run_path(str(Path(__file__).with_name("ch39-weyl-two-zero-clocks.py")))
+eye, adj, kron = (base[key] for key in ("eye", "adj", "kron"))
+
+
+def norm(mat):
+    bounds = [sum(abs(mat[i,j]) for j in range(mat.ncols())).upper() for i in range(mat.nrows())]
+    assert all(x.is_finite() for x in bounds)
+    return max(bounds)
+
+
+def transport():
+    x = acb_mat([[0, 1], [1, 0]])
+    y = acb_mat([[0, -1j], [1j, 0]])
+    z = acb_mat([[1, 0], [0, -1]])
+    h = acb.zeta_zero(39).imag
+    cos_axis = (arb(8741547)/12563572).sqrt()
+    sin_axis = (1-cos_axis*cos_axis).sqrt()
+    def clock(chord, generator):
+        angle = h*((1-arb(chord)/1734).acos()-(1-arb(244)/1734).acos())
+        return angle.cos()*eye(2)+acb(0,1)*angle.sin()*generator
+
+    u, v = clock(724,x), clock(804,cos_axis*x+sin_axis*y)
+    words = (u, v, adj(u), adj(v), adj(u*v*adj(u)*adj(v)))
+    chirality = acb_mat([[int(i == j)*(1 if i<4 else -1) for j in range(8)] for i in range(8)])
+    coefficients = []
+    for j, (row, word) in enumerate(zip(((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1),(0,0,0)),words)):
+        up = ((-1 if j<4 else 4)/(2*arb(5).sqrt()))*eye(2)
+        up += acb(0,1)*sum((k*p for k,p in zip(row,(x,y,z))), acb_mat(2,2))/2
+        gamma = acb_mat(4,4)
+        for k in range(2):
+            for l in range(2):
+                gamma[k,l+2] = up[k,l]
+                gamma[l+2,k] = up[k,l].conjugate()
+        coefficients.append(chirality*kron(gamma-eye(4),word)/2)
+    return chirality*(5-arb(139)/40), coefficients
+
+
+def submatrix(mat, start_i, start_j):
+    return acb_mat([[mat[i+start_i,j+start_j] for j in range(4)] for i in range(4)])
+
+
+def determinant_derivative(mat, derivative):
+    return sum(acb_mat([[derivative[i,j] if i==row else mat[i,j] for j in range(4)]
+                        for i in range(4)]).det() for row in range(4))
+
+
+def evaluate(point, matrices):
+    h, coeff = matrices
+    d = [acb_mat(8,8), acb_mat(8,8)]
+    angles = [*point,-sum(point)]
+    frequency = acb(0,2*arb.pi())
+    for j,(k,A) in enumerate(zip(angles,coeff)):
+        term = (frequency*k).exp()*A
+        h = h+term+adj(term)
+        for i in range(2):
+            d[i] += (int(i==j)-int(j==4))*frequency*(term-adj(term))
+    ident = eye(8)
+    v = h*h/11-ident
+    dv = [(di*h+h*di)/11 for di in d]
+    degree = 52
+    rho = norm(v).upper()
+    assert rho < arb("0.2")
+    power = ident
+    deriv = [acb_mat(8,8), acb_mat(8,8)]
+    total = ident
+    dt = [acb_mat(8,8), acb_mat(8,8)]
+    coeff = arb(1)
+    for k in range(1,degree+1):
+        deriv = [dp*v+power*di for dp,di in zip(deriv,dv)]
+        power = power*v
+        coeff = -coeff*(2*k-1)/(2*k)
+        total = total+coeff*power
+        dt = [value+coeff*dp for value,dp in zip(dt,deriv)]
+    # 所有二项系数绝对值至多一，尾部及其 Frechet 导数用算子范数控制。
+    tail = rho**(degree+1)/(1-rho)
+    dtail = rho**degree*((degree+1)-degree*rho)/(1-rho)**2
+    def enclose(mat,error):
+        err = arb(0,error.upper())
+        return acb_mat([[entry+acb(err,err) for entry in row] for row in mat.tolist()])
+    sign = enclose(h*total, norm(h)*tail)/arb(11).sqrt()
+    ds = [enclose(di*total+h*partial,norm(di)*tail+norm(h)*dtail*norm(dw))/arb(11).sqrt()
+          for di,partial,dw in zip(d,dt,dv)]
+    assert abs(sum(sign[j,j] for j in range(8))) < 1
+    assert norm((eye(4)-submatrix(sign,4,4))/2) < 1
+    block = submatrix(sign,0,4)
+    value = block.det()
+    derivatives = [determinant_derivative(block,submatrix(v,0,4)) for v in ds]
+    jac = arb_mat([[x.real for x in derivatives],[x.imag for x in derivatives]])
+    return arb_mat([[value.real],[value.imag]]), jac
+
+
+def verify():
+    ctx.prec = 224
+    matrices = transport()
+    point = list(map(arb, ("-0.03722484261646772","0.03185547674803957",
+                           "0.03560214221234717","-0.033478177152160116")))
+    radius = arb("1e-9")
+    value, jac = evaluate(point, matrices)
+    inverse = arb_mat([[x.mid() for x in row] for row in jac.inv().tolist()])
+    box = [x+arb(0,radius.upper()) if i<2 else x for i,x in enumerate(point)]
+    _, ij = evaluate(box, matrices)
+    rate = norm(arb_mat([[1,0],[0,1]])-inverse*ij)
+    correction = norm(inverse*value)
+    assert rate < arb("0.000084") and correction < arb("4.5e-14")
+    assert correction+radius*rate < radius
+    print("第39枚零点的完整钟端点：收缩率上界", rate.upper().str(10),
+          "中心校正上界", correction.upper().str(10))
+
+
+if __name__ == "__main__":
+    verify()
