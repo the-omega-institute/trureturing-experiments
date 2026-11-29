@@ -8,7 +8,7 @@ from flint import arb
 local = run_path(str(Path(__file__).with_name("ch39-native-loop-axis-torque.py")))
 
 
-def verify():
+def crossing():
     c = local["axis"]
     a, h = arb(1)/4, arb.pi()/8
     def gap(b):
@@ -42,6 +42,12 @@ def verify():
             rad = (a.sin()*u.sin())**2+(b.sin()*v.sin())**2+2*c*p*u.sin()*v.sin()
             top = a.cos()*u.cos()+b.cos()*v.cos()+rad.nonnegative_part().sqrt()
             assert top < single-arb(".001")
+    return a,b,h,c,single,root
+
+
+def verify():
+    a,b,h,c,single,root = crossing()
+    p = a.sin()*b.sin()
     y = 2*single-3-2*p*p*(1-c*c)
     jump = 4*y*h.sin()*p/root
     print("两动量相交时的第二钟角、所需力矩跳跃及最坏误差下界",
