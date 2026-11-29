@@ -25,8 +25,14 @@ def reconnect(base, original_star, i, j):
     return tree
 
 
-def joint_readout(matrices, higgs, original_star, i, j):
-    moving = [(w, base, reconnect(base, original_star, i, j)) for w, base in matrices if w > 0]
+def joint_readout(matrices, higgs, original_star, edges):
+    def changed_tree(base):
+        tree = original_star
+        for i, j in edges:
+            tree = reconnect(base, tree, i, j)
+        return tree
+
+    moving = [(w, base, changed_tree(base)) for w, base in matrices if w > 0]
     fixed = [(w, [v.real for v in matrix.eig(multiple=True)])
              for w, matrix in matrices if w < 0]
 
@@ -48,7 +54,7 @@ def joint_readout(matrices, higgs, original_star, i, j):
             left = middle
         else:
             right = middle
-    tree = reconnect(higgs, original_star, i, j)
+    tree = changed_tree(higgs)
     low = full["lowest_two"](higgs+4*left*tree)[0][0]
     high = full["lowest_two"](higgs+4*right*tree)[1]
     return left.union(right), low.union(high)
@@ -65,7 +71,7 @@ def verify():
         matrices = [(w, graph["laplacian"](q, h)) for q, w in zip(charges, weights)]
         higgs = graph["laplacian"](3, h)
         relay = star["star"](h)
-        results.append([joint_readout(matrices, higgs, relay, i, j) for i, j in edges])
+        results.append([joint_readout(matrices, higgs, relay, [(i, j)]) for i, j in edges])
     differences = [(abs(t-u), abs(a-b)/2) for (t, a), (u, b) in zip(*results)]
     assert min(t for t, _ in differences) > arb(".08203")
     assert min(a for _, a in differences) > arb(".12624")
