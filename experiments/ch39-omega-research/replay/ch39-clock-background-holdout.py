@@ -12,6 +12,11 @@ ticks = source["ticks"]
 phase = six["spectrum"].__globals__["finite"]["pencil"].__globals__["model"]["phases"]
 
 
+conflicts = [(38,53),(38,60),(39,46),(39,50),(39,53),(39,60),
+             (40,46),(40,50),(40,53),(40,60),(46,53),(46,60),
+             (38,39,40),(38,46,50),(50,53,60)]
+
+
 def label(h):
     clock = phase(acb.zeta_zero(h).imag)[804]
     score = clock.real + clock.imag
@@ -53,9 +58,6 @@ def evaluate():
     groups += [tuple(g+[h]) for h in range(52,68) for g in train]
     four_groups = [(36,37,42,43,45,48,49,50), (38,41,44,46,51),
                    (47,*range(52,68)), (39,40)]
-    conflicts = [(38,53),(38,60),(39,46),(39,50),(39,53),(39,60),
-                 (40,46),(40,50),(40,53),(40,60),(46,53),(46,60),
-                 (38,39,40),(38,46,50),(50,53,60)]
     groups += four_groups + conflicts
     areas = [0]*len(groups)
     last = max(events)
