@@ -36,8 +36,8 @@ def det_derivative(matrix, derivative):
     return sum(arb_mat(rows[:i] + [changes[i]] + rows[i+1:]).det()
                for i in range(4))
 
-def evaluate(point):
-    phases = [*point, fixed, -sum(point) - fixed]
+def evaluate(point, fourth=fixed):
+    phases = [*point, fourth, -sum(point) - fourth]
     terms = [chain(j, k.sin(), k.cos()) for j, k in enumerate(phases)]
     derivatives = [chain(j, k.cos(), -k.sin()) for j, k in enumerate(phases)]
     M = mass + sum(terms, arb_mat(5, 4))
