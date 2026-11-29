@@ -5,6 +5,8 @@ from itertools import combinations, combinations_with_replacement, permutations,
 from pathlib import Path
 from runpy import run_path
 
+from flint import acb, arb, ctx
+
 
 def singlet_component():
     # 两个夸克的自旋、弱指标分别缩成单态，余下夸克取自旋向上，
@@ -48,6 +50,13 @@ def verify():
     base = run_path(str(chapter))
     base["verify"]()
     shell = base["shell"]
+    with ctx.workprec(180):
+        low,high = (acb.zeta_zero(n).imag for n in (2346312,2346344))
+        offset = shell["soft"]["point"]["study"]["offset"]
+        loss_low,loss_high = [arb(23)/(25*2**20)/(h*h+offset) for h in (low,high)]
+        distortion = (loss_low-loss_high)/(1-loss_low)
+        assert arb("1.25141515e-23") < distortion < arb("1.25141516e-23")
+        print("跨整段零点高度的电导比减一", distortion)
     sites = shell["geo"]["sites"]
     edges = {(i,j) for i,j,_,_ in shell["geo"]["edges"]}
     rotation = [sites.index((y,z,x)) for x,y,z in sites]
