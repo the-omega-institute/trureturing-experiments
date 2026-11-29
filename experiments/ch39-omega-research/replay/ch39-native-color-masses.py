@@ -190,7 +190,7 @@ def verify():
     assert len(sharp) == len(gaps) == 32 and len(nodes) == 24
     assert arb(".99")*165000 > 400**2 and arb("1.01")*arb("12.5") < 16
     assert arb("1.01")*arb("12.5")*113 < 38**2 < arb(".99")*165000/113
-    assert all(w > arb("7.51e-12") for w in band_weights)
+    assert all(arb("7.51e-12") < w < arb("7.53e-12") for w in band_weights)
     print("任意酉输运的质量空窗 [4M,400M] 内所需带号色权下界",
           min(w.lower() for w in band_weights).str(12))
     assert all(g > arb("2.30e-54") for g in sharp)
