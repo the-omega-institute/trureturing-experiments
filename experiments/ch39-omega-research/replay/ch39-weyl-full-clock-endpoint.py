@@ -53,19 +53,9 @@ def determinant_derivative(mat, derivative):
                         for i in range(4)]).det() for row in range(4))
 
 
-def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False):
-    h, coeff = matrices
-    d = [acb_mat(8,8), acb_mat(8,8)]
-    angles = [*point,-sum(point)]
-    frequency = acb(0,2*arb.pi())
-    for j,(k,A) in enumerate(zip(angles,coeff)):
-        term = (frequency*k).exp()*A
-        h = h+term+adj(term)
-        for i,axis in enumerate(axes):
-            d[i] += (int(axis==j)-int(j==4))*frequency*(term-adj(term))
-    ident = eye(8)
-    original = h
-    scale = arb(11).sqrt()
+def matrix_sign(h, d, scale, newton_steps):
+    size = h.nrows()
+    ident = eye(size)
     h = h/scale
     d = [di/scale for di in d]
     for _ in range(newton_steps):
@@ -78,9 +68,9 @@ def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False):
     rho = norm(v).upper()
     assert rho < arb("0.2")
     power = ident
-    deriv = [acb_mat(8,8), acb_mat(8,8)]
+    deriv = [acb_mat(size,size), acb_mat(size,size)]
     total = ident
-    dt = [acb_mat(8,8), acb_mat(8,8)]
+    dt = [acb_mat(size,size), acb_mat(size,size)]
     coeff = arb(1)
     for k in range(1,degree+1):
         deriv = [dp*v+power*di for dp,di in zip(deriv,dv)]
@@ -97,12 +87,29 @@ def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False):
     sign = enclose(h*total, norm(h)*tail)
     ds = [enclose(di*total+h*partial,norm(di)*tail+norm(h)*dtail*norm(dw))
           for di,partial,dw in zip(d,dt,dv)]
+    return sign, ds
+
+
+def evaluate(point, matrices, axes=(0,1), newton_steps=0, return_blocks=False, lower_derivatives=False):
+    h, coeff = matrices
+    d = [acb_mat(8,8), acb_mat(8,8)]
+    angles = [*point,-sum(point)]
+    frequency = acb(0,2*arb.pi())
+    for j,(k,A) in enumerate(zip(angles,coeff)):
+        term = (frequency*k).exp()*A
+        h = h+term+adj(term)
+        for i,axis in enumerate(axes):
+            d[i] += (int(axis==j)-int(j==4))*frequency*(term-adj(term))
+    original = h
+    sign, ds = matrix_sign(h, d, arb(11).sqrt(), newton_steps)
     assert abs(sum(sign[j,j] for j in range(8))) < 1
     lower = (eye(4)+submatrix(sign,4,4))/2
     assert abs(lower.det()) > 0
     if not newton_steps:
         assert norm(eye(4)-lower) < 1
     block = submatrix(sign,0,4)
+    if lower_derivatives:
+        return lower, block, [submatrix(v,4,4)/2 for v in ds], [submatrix(v,0,4) for v in ds]
     if return_blocks:
         return original, lower, block, [submatrix(v,0,4) for v in ds]
     value = block.det()
