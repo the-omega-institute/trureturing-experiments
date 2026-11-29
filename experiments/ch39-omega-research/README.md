@@ -602,6 +602,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
+第二问的物质表示已有绝对迹分类。在全局商群、完全手征和反常抵消的条件下，书中迹比例在双倍非阿贝尔总指标不超过 12 时只允许一至三整代标准模型；首个不同解出现在 14。独立确定取值 12 仍是开放问题。[全部候选与两种有限复算](replay/圆弧迹比例下最低的完全手征规范表示.md)
+
 本图更新于 2026 年 11 月 29 日。书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
 
 **4/4 问有模型内结果。依原书标准，从同一主联络无事后拟合地完整推出的有 0/4。**
