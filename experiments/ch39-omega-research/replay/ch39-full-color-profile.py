@@ -1,5 +1,6 @@
 """以两枚零点的完整标量谱重建平滑色响应，检验尖阈值和有限动量证书。"""
 from itertools import product
+from math import comb, factorial
 from pathlib import Path
 from runpy import run_path
 
@@ -58,6 +59,20 @@ def finite_witness(rows):
     return (abs(signed)-error)/cap
 
 
+def threshold_approximation(delta, order):
+    # 最右端只有负的一对 Q+L，其余端点均在尖阈值以下或恰在阈值上。
+    weights = [-4*(-1)**(order-j)*comb(order, j) for j in range(order+1)]
+    assert weights[-1] == -4 and sum(weights) == 0
+    assert sum(w for w in weights if w > 0) == 4*2**(order-1)
+    step = (delta/2).expm1()
+    assert step > 0 and (2*step.log1p()-delta).contains(0)
+    min_ratio = 1-(order-1)*step
+    assert min_ratio > 0 and (1+step)/1024 < 1/six["x"][0]
+    error = 2*factorial(order-1)*(step/min_ratio)**order
+    exposure = 2**order*((1+step)/4).log1p()
+    return error, exposure
+
+
 def verify():
     small = six["grids"](37257, (632, 804))
     large = six["grids"](78597, (632, 724, 804))
@@ -82,6 +97,13 @@ def verify():
         print(label, min(v.lower() for v in values).str(12), max(v.upper() for v in values).str(12))
     assert min(ratios) > 1
     print("4096 个固定动量的目标/色预算上界，下界", min(r.lower() for r in ratios).str(12))
+    for order, tolerance, budget in ((8, "5.62e-105", 58), (11, "1.03e-142", 457)):
+        bounds = [threshold_approximation(d, order) for d in errors]
+        error = max(e.upper() for e, _ in bounds)
+        exposure = max(b.upper() for _, b in bounds)
+        assert error < arb(tolerance) and exposure < budget
+        print("二项差阶数、全动量误差上界、每端新增暴露上界",
+              order, error.str(12), exposure.str(12))
 
 
 if __name__ == "__main__":
