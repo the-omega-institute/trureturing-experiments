@@ -29,6 +29,17 @@ def verify():
         if face <= edges:
             triangles[len(face & spokes)] += 1
     assert triangles == {0:502, 1:27} and sum(common) == 3*triangles[0]
+    # 固定 βJ=144 的未施加 Gauss 约束的热迹上界。三个群因子逐边分解。
+    u1 = 1 + 2/((arb(4)).exp()-1)
+    su2 = 1/(1-4*(-arb(108)).exp())
+    su3 = 1/(1-128*(-arb(144)).exp())
+    matter = 38*comb(19*3*2*2,3)
+    partition_bound = arb(2*10**10)
+    assert matter*(u1*su2*su3)**135 < partition_bound
+    t = 700
+    assert partition_bound*(-arb(t-144)/12).exp() < 1
+    triangle_weight = 2*2*3*triangles[0]
+    assert triangle_weight == 6024
     for index in (2346312,2346344):
         height = acb.zeta_zero(index).imag
         loss = arb(23)/25 * arb(2)**-20 / (height**2 + soft["point"]["study"]["offset"])
@@ -50,6 +61,17 @@ def verify():
         assert energy < 1 + Fraction(d*d,12)
         print("中心子群阶数、额外分站态最低电能/J、重数、低温首项系数",
               d, energy, multiplicity, Fraction(multiplicity,38))
+        # 携荷 -3 的弱探针逆着背景纯超荷流走一步；另一个方向电能升得更高。
+        lines = [Fraction(3,4) + Fraction((d+q)**2-d*d,36) for q in (-3,3)]
+        assert lines == [1-Fraction(d,6), 1+Fraction(d,6)]
+        assert Fraction(9,20)<lines[0]<Fraction(9,10)<lines[1]
+        gap = arb(d*d)/12
+        next_gap = {1:arb(1)/3, 2:arb(3)/4, 3:arb(1)}[d]
+        lower = arb(triangle_weight)/39*(-t*gap).exp()
+        upper_next = 324*partition_bound/38*(-(t-144)*next_gap).exp()
+        assert lower > upper_next
+        print("次隙吸收线/J、初态能量/J、βJ=700时相邻模型谱权比下界",
+              lines[0], Fraction(d*d,12), (lower/upper_next).lower().str(6))
 
 
 if __name__ == "__main__":
