@@ -105,6 +105,18 @@ def verify():
     assert abs(noisy-shape) < arb(".000044")
     print("正零点数、系数行列式、恢复平方正弦、每次另加十亿分之一的误差",
           len(heights),det.str(13),inferred.str(13),abs(noisy-shape).upper().str(13))
+    # 用纯规范的反演预测独立标量两站读数；直接矩阵复核沿用十三格基态。
+    ground = run_path(str(here/"ch39-higgs-first-ground-wave.py"))
+    delta = 2*arb.pi()/13
+    strength = 2*(1-ground["words"][1][3]**2)*delta.sin()**2
+    prediction = 1-strength*inferred
+    direct = ground["texture"](delta)
+    assert direct.overlaps(prediction) and abs(prediction-direct) < arb("3e-9")
+    assert abs((1-strength*noisy)-direct) < arb("1e-6")
+    other = 1-strength*reflected
+    assert other-direct > arb(".00235")
+    print("原轴标量两站半迹、窄窗简并的另一几何及其差",
+          direct.str(14),other.str(14),(other-direct).str(14))
 
 
 if __name__=="__main__":
