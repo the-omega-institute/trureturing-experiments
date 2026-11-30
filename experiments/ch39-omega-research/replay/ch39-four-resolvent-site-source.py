@@ -33,7 +33,7 @@ def inverse_moment(model, height, charge, order):
     return (-1)**order*inverse[-1]
 
 
-def verify():
+def fit():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
     forces,slopes = zip(*(ball["radial_force_and_slope"](parts) for _,parts in rows))
@@ -52,6 +52,11 @@ def verify():
     assert all(v>0 for v in weights.entries()), weights
     for (w,_),a,r in zip(rows,forces,slopes):
         assert -40*a/(1+5*w)-r>arb(".012")
+    return model,inverse,products,weights
+
+
+def verify():
+    _,_,_,weights = fit()
     print("十二站的单一正源密度、四次静态上型传播与同一弧长一次势使六处严格局部稳定",
           [v.str(6) for v in weights.entries()],flush=True)
 

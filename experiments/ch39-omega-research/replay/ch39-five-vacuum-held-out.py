@@ -10,13 +10,12 @@ decade = run_path(str(here/"ch39-charged-unification-decade.py"))
 pair, q = quartic["pair"], quartic["q"]
 
 
-def verify():
+def classify_sample(start,stop,selected,matched,center):
     model = decade["equal"]["shell"]()[0]
     ctx.prec = 80
     anchor = acb.zeta_zero(36).imag
-    selected = {2630,2183,2858,2737,2301,2965,2406,2524,2966,2405}
     near,far = [],[]
-    for h in range(2001,3001):
+    for h in range(start,stop+1):
         phases = model["phases"](acb.zeta_zero(h).imag-anchor)
         chords = [abs(v-1) for v in phases.values()]
         distance = max(v.lower() for v in chords).union(max(v.upper() for v in chords))
@@ -29,13 +28,18 @@ def verify():
         current = charged["spectra"](model,h)
         tables = [a+12*b for a,b in zip(ref,current)]
         box = None
-        if h==2183:
-            box = decade["branches"]["root_box"](tables,"-.411262446","28.39825680",117)
+        if h==matched:
+            box = decade["branches"]["root_box"](tables,*center,117)
             w,ell = box
             assert q("-.45")<w<q("-.40") and q("1e15")<1000*ell.exp()<q("1e16")
         _,contained = decade["classify"](tables,box)
-        assert bool(contained) == (h==2183)
-        print(h,"整个矩形内的纯规范根数",int(h==2183),flush=True)
+        assert bool(contained) == (h==matched)
+        print(h,"整个矩形内的纯规范根数",int(h==matched),flush=True)
+
+
+def verify():
+    selected = {2630,2183,2858,2737,2301,2965,2406,2524,2966,2405}
+    classify_sample(2001,3000,selected,2183,("-.411262446","28.39825680"))
     system,rhs,_,_,_ = quartic["fit"]()
     (w,parts), = pair["matched_rows"]((2183,),refine=True)
     z = (w+q(".423"))/q(".025")
