@@ -1,4 +1,4 @@
-"""两个真实高能交点不能由同一二次裸势与完整相对作用同时稳定。"""
+"""完整弧相对作用在两个真实交点的稳定性与共同裸势的最低次数。"""
 from functools import lru_cache
 from math import factorial, prod
 from pathlib import Path
@@ -28,7 +28,7 @@ def narrow_pair(ref, cur, floor, trace_sum, low, high, need_prime):
     return bound(values,err), bound(derivs,7*err) if need_prime else arb(0)
 
 
-def verify():
+def matched_rows():
     model, _, _ = charged["equal"]["shell"]()
     def phases(h):
         return model["phases"](full["acb"].zeta_zero(h).imag)
@@ -54,6 +54,29 @@ def verify():
             b,db = slopes[j]
             parts.append((ref,cur,floor,trace_sum,scale,dim,b,db))
         rows.append((w,parts))
+    return rows
+
+
+def cubic_curvature(rows, s):
+    # a = -∂w F, r = -∂w² F。三次势在两个驻点处的总曲率之和已被这四个数固定。
+    forces, slopes = [], []
+    for _, parts in rows:
+        force, slope = arb(0), arb(0)
+        for ref,cur,floor,trace_sum,scale,dim,b,db in parts:
+            u = s/scale
+            f, g = narrow_pair(ref,cur,floor,trace_sum,u.lower(),u.upper(),True)
+            force += 2*s*dim*b*f/scale
+            slope += 2*s*dim*((db-2*b*b)*f-2*b*b*g)/scale
+        forces.append(force)
+        slopes.append(slope)
+    width = rows[1][0]-rows[0][0]
+    assert width > 0
+    secant = (forces[1]-forces[0])/width
+    return secant-(slopes[0]+slopes[1])/2
+
+
+def verify():
+    rows = matched_rows()
 
     dw = rows[1][0]-rows[0][0]
     assert dw > 0
@@ -107,6 +130,10 @@ def verify():
         mid = (a+b)/2
         pending.extend(((a,mid),(mid,b)))
     print("第1649、236枚共用二次裸势时，第236枚的稳定性余量为负；闭区间数",covered,flush=True)
+    for s, lower, upper in ((1,"-11.68","-11.00"),(20,".77",".95")):
+        margin = cubic_curvature(rows,arb(s))
+        assert q(lower) < margin < q(upper), (s,margin)
+        print("s =",s,"共同三次势在两交点的平均总曲率位于",lower,upper,flush=True)
 
 
 if __name__ == "__main__":
