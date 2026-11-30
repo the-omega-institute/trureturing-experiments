@@ -9,13 +9,13 @@ equal = run_path(str(Path(__file__).with_name("ch39-equal-determinant-two-loop.p
 q = equal["q"]
 
 
-def light_levels(model, phase):
+def light_levels(model, phase, *, charge=1, scan=(.84, 12.145), heavy_bound=None):
     edges = model["edges"]
     n = len(model["sites"])
     weights = {d:model["rho"]*model["theta"](d) for _,_,d,_ in edges}
     ei,ej = np.array([(i,j) for i,j,_,_ in edges]).T
     lengths = np.array([float(weights[d]) for _,_,d,_ in edges])
-    links = np.array([complex(v*phase.get(d,1)) for _,_,d,v in edges])
+    links = np.array([complex((v*phase.get(d,1))**charge) for _,_,d,v in edges])
     potential = np.array(list(map(float,model["V"])))
     def guess_count(energy):
         angle = np.sqrt(energy*lengths)
@@ -40,14 +40,14 @@ def light_levels(model, phase):
             on, off = coeff[d]
             matrix[i,i] += on
             matrix[j,j] += on
-            matrix[i,j] = -off*g*phase.get(d,1)
+            matrix[i,j] = -off*(g*phase.get(d,1))**charge
             matrix[j,i] = matrix[i,j].conjugate()
         inertia = equal["native"]["six"]["spectrum"].__globals__["finite"]["negative_inertia"]
         return inertia(matrix,[1]*n,arb(0))
 
     result = []
     for index in range(9):
-        low,high = .84,12.145
+        low,high = scan
         for _ in range(45):
             mid = (low+high)/2
             if guess_count(mid) <= index:
@@ -59,6 +59,8 @@ def light_levels(model, phase):
         left,right = center-radius,center+radius
         assert count(left) == index and count(right) == index+1
         result.append(left.union(right))
+    if heavy_bound is not None:
+        assert count(heavy_bound) == len(result)
     return result
 
 

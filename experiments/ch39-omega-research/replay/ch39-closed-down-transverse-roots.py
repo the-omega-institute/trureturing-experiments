@@ -10,9 +10,9 @@ q, hull, dot, pi = flow["q"], flow["hull"], flow["dot"], flow["pi"]
 sm = flow["sm"]
 
 
-def sensitivity(masses, w, length, steps=1024):
+def sensitivity(masses, w, length, steps=1024, *, species_light=None):
     phases = []
-    flow["evolve"](masses, w, length, False, steps, heavy_span=6, closed=(3,),
+    flow["evolve"](masses, w, length, False, steps, heavy_span=6, closed=(3,), species_light=species_light,
                    observe_heavy=lambda n, g: phases.append((n, g)))
     dt = arb(6)/steps
     earliest = [[arb(0) for _ in range(3)] for _ in range(steps+1)]
@@ -20,7 +20,7 @@ def sensitivity(masses, w, length, steps=1024):
     for tag, derivative in ((1, 5/(1+5*w)), (2, -5/(1-5*w))):
         shift = flow["mass_shifts"](w, omit_down=True)[tag]
         beta, matrix = flow["species"][tag]
-        for mass in masses[0]:
+        for mass in (masses[0] if species_light is None else species_light[tag]):
             time = (6+mass+shift)/dt
             lo = int(time.lower().floor().unique_fmpz())
             hi = int(time.upper().floor().unique_fmpz())

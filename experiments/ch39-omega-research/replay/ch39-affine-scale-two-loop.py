@@ -85,7 +85,7 @@ monitor = (115, -333, 218)
 
 
 def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
-           heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None):
+           heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None, species_light=None):
     weights = monitor if heavy_projection is None else heavy_projection
     def rows(matrix):
         return [*matrix, [dot(weights, col) for col in zip(*matrix)]]
@@ -94,8 +94,10 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
     light, high = masses
     shifts = mass_shifts(w, omit_down=3 in closed)
     assert length > heavy_span
-    smallest, largest = min(x.lower() for x in light), max(x.upper() for x in light)
-    for tag, shift in enumerate(shifts):
+    tables = [light]*len(shifts) if species_light is None else species_light
+    assert len(tables) == len(shifts)
+    for tag, (shift, table) in enumerate(zip(shifts, tables)):
+        smallest, largest = min(x.lower() for x in table), max(x.upper() for x in table)
         if shift is None:
             # 负四分之一处只延拓运行方程；物理质量的表示归一在该点奇异。
             reciprocal = abs((1+4*w)/(1-w))
@@ -104,7 +106,7 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
             assert smallest+shift > 0 and high+shift > 0
         else:
             assert smallest+shift > -heavy_span and largest+shift < 0 and high+shift > 0
-    grid = Thresholds(light)
+    grids = [Thresholds(light)]*len(shifts) if species_light is None else [Thresholds(t) for t in tables]
     correction = [arb(0) for _ in range(4)]
     logs = [2*q(x).log() for x in
             ".00000615 .00311 .8616 .0000135 .000268 .01401 .0000028227 .00059465 .010101".split()] if yukawa else []
@@ -118,7 +120,7 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
             if heavy:
                 z -= heavy_span
                 time = length+z
-                counts, exposure = zip(*((0, 0) if s is None else grid.read(z-s) for s in shifts))
+                counts, exposure = zip(*((0, 0) if s is None else g.read(z-s) for s,g in zip(shifts,grids)))
             else:
                 time = z
                 counts = exposure = zero
