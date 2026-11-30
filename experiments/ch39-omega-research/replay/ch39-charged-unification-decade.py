@@ -9,7 +9,7 @@ charged, equal = branches["charged"], branches["equal"]
 flow, q = branches["flow"], branches["q"]
 
 
-def classify(tables, known_root):
+def classify(tables, known_root, *, certify_small=None):
     mass = (tables[0], charged["high"])
     wbox = flow["hull"]("-.45","-.4")
     lbox = arb("1e12").log().union(arb("1e13").log())
@@ -38,6 +38,10 @@ def classify(tables, known_root):
             excluded += 1
             continue
         small = (w.intersection(new[0]), ell.intersection(new[1]))
+        if certify_small is not None and known_root is None:
+            if small[0].rad() < q("5e-8") and small[1].rad() < q("2e-6"):
+                known_root = certify_small(tables, *small)
+                assert wbox.contains(known_root[0]) and lbox.contains(known_root[1])
         if known_root and all(box.contains(s) for box,s in zip(known_root,small)):
             contained += 1
             continue
