@@ -8,7 +8,8 @@ light = run_path(str(Path(__file__).with_name("ch39-high-branch-light-yukawa.py"
 charged, q = light["charged"], light["q"]
 
 
-def exclude(tables):
+def exclude(tables, *, heavy_rows=None, margin=None):
+    margin = q(".20") if margin is None else margin
     lo, hi = q("-.45"), q("-.40")
     length = arb("1e12").log().union(arb("1e13").log())
     pending = [((lo+(hi-lo)*i/4).union(lo+(hi-lo)*(i+1)/4),length,0) for i in range(4)]
@@ -16,8 +17,8 @@ def exclude(tables):
     while pending:
         w,ell,depth = pending.pop()
         assert depth < 15
-        value = light["projected"](tables,w,ell,(1,-3,2),512)
-        if value > q(".20"):
+        value = light["projected"](tables,w,ell,(1,-3,2),512,heavy_rows=heavy_rows)
+        if value > margin:
             bounds.append(value.lower())
         elif 100*w.rad() > ell.rad():
             pending.extend((part,ell,depth+1) for part in

@@ -9,7 +9,8 @@ flow = run_path(str(root / "ch39-affine-scale-two-loop.py"))
 vertices = run_path(str(root / "ch39-baryon-triality-yukawa-directions.py"))
 
 
-def trace_bounds(cap):
+def trace_bounds(cap, weights=None):
+    weights = flow["monitor"] if weights is None else weights
     # 每一类标准模型 Weyl 场的三代分量共同参与算子迹。
     maxima = [F(0)]*3
     negative, positive = F(0), F(0)
@@ -18,10 +19,12 @@ def trace_bounds(cap):
         double_leg = vertices["gauge_row"](name, name)
         row = [dim*c/2 for c in double_leg]
         maxima = [x+y for x, y in zip(maxima, row)]
-        coeff = flow["dot"](flow["monitor"], row)
+        coeff = flow["dot"](weights, row)
         negative += min(0, coeff)
         positive += max(0, coeff)
-    assert maxima == [6, 6, 6] and (negative, positive) == (-1206, 1206)
+    assert maxima == [6, 6, 6]
+    if weights == flow["monitor"]:
+        assert (negative, positive) == (-1206, 1206)
     hull, q = flow["hull"], flow["q"]
     return [hull(0, q(v)*cap) for v in maxima]+[hull(q(negative)*cap, q(positive)*cap)]
 

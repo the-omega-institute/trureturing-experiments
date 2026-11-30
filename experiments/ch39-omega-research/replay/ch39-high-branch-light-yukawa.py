@@ -9,7 +9,7 @@ flow = charged["flow"]
 q, pi = charged["q"], flow["pi"]
 
 
-def projected(tables, w, ell, row, steps):
+def projected(tables, w, ell, row, steps, *, heavy_rows=None):
     shifts = flow["mass_shifts"](w)
     value = flow["dot"](row, flow["source"])-flow["dot"](row,flow["sm"]["BETA"])*ell/(2*pi)
     for logs, shift, (beta, _) in zip(tables, shifts, flow["species"]):
@@ -17,7 +17,7 @@ def projected(tables, w, ell, row, steps):
         value += flow["dot"](row,beta)*(sum(logs)+len(logs)*shift)/(2*pi)
     corr = flow["evolve"]((tables[0],charged["high"]), w, ell, True, steps,
                           heavy_span=6, heavy_projection=row, species_light=tables,
-                          split_down=True, reset_light_projection=False)
+                          split_down=True, reset_light_projection=False, heavy_yukawa_rows=heavy_rows)
     return value+corr[3]
 
 
