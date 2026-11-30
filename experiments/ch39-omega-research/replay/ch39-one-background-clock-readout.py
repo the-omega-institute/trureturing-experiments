@@ -16,6 +16,9 @@ def verify():
     assert all(len({i for i,k in edges if k == j}) == 4 for j in inner)
     fixed = model["matrix"](0,{})
     minor = caps["block"](fixed,rest,rest).det().real
+    outer_and_inner = (0, *inner)
+    smaller_rest = [i for i in rest if i != 0]
+    smaller_minor = caps["block"](fixed,smaller_rest,smaller_rest).det().real
     heavy = list(range(9,19))
     heavy_det = caps["block"](fixed,heavy,heavy).det().real
     inner_det = caps["block"](fixed,inner,inner).det().real
@@ -50,6 +53,21 @@ def verify():
             intensity = (1+g[representatives[i]])*(1+g[representatives[j]])-ratio((i,j),1)
             assert (intensity-abs(green[i,j])**2).contains(0)
         print(height, "三次系数、同一背景重建的九站行列式", cubic.str(15), recovered.str(16))
+        # 额外三次测量辨认统一但未知的源强。选取几种强度作为实际输入复核。
+        for strength in (arb(1)/4, arb(1), arb(7)/3):
+            single = {i:ratio((i,),strength)-1 for i in caps["decoder"]["SITES"]}
+            third = (ratio(inner,2*strength)-4*ratio(inner,strength)+3+6*single[6])/4
+            linear = single[0]+3*single[6]
+            reduced = [(ratio(outer_and_inner,k*strength)-1-k*linear)/k**2 for k in (1,2,3)]
+            fourth = (reduced[0]-2*reduced[1]+reduced[2])/2
+            inferred = fourth*minor/(third*smaller_minor)
+            assert inferred > 0 and (inferred-strength).contains(0)
+            calibrated_det = inferred**3*minor/(third*heavy_det)
+            assert (calibrated_det-s.det().real).contains(0)
+            for i,j in caps["decoder"]["PAIRS"]:
+                mixed = (1+single[representatives[i]])*(1+single[representatives[j]])
+                scaled_power = mixed-ratio((i,j),strength)
+                assert (scaled_power/inferred**2-abs(green[i,j])**2).contains(0)
 
 
 if __name__ == "__main__":
