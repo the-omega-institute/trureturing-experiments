@@ -56,9 +56,9 @@ species = [scalar_terms(*r) for r in ((3, 2, "1/6"), (3, 1, "-2/3"), (1, 1, "1")
 assert all((sum(b[i] for b, _ in species)-q("2/3")).contains(0) for i in range(3))
 
 
-def mass_shifts(w):
+def mass_shifts(w, *, omit_down=False):
     return [arb(0), abs(1+5*w).log(), abs(1-5*w).log(),
-            abs((1-w)/(1+4*w)).log(), arb(0)]
+            None if omit_down else abs((1-w)/(1+4*w)).log(), arb(0)]
 
 
 class Thresholds:
@@ -85,18 +85,22 @@ monitor = (115, -333, 218)
 
 
 def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
-           heavy_span=4, closed=(), heavy_projection=None):
+           heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None):
     weights = monitor if heavy_projection is None else heavy_projection
     def rows(matrix):
         return [*matrix, [dot(weights, col) for col in zip(*matrix)]]
     sm_rows, yukawa_rows = rows(sm["B"]), rows(sm["D"])
     scalar_rows = [rows(matrix) for _, matrix in species]
     light, high = masses
-    shifts = mass_shifts(w)
+    shifts = mass_shifts(w, omit_down=3 in closed)
     assert length > heavy_span
     smallest, largest = min(x.lower() for x in light), max(x.upper() for x in light)
     for tag, shift in enumerate(shifts):
-        if tag in closed:
+        if shift is None:
+            # 负四分之一处只延拓运行方程；物理质量的表示归一在该点奇异。
+            reciprocal = abs((1+4*w)/(1-w))
+            assert smallest.exp() > reciprocal and high.exp() > reciprocal
+        elif tag in closed:
             assert smallest+shift > 0 and high+shift > 0
         else:
             assert smallest+shift > -heavy_span and largest+shift < 0 and high+shift > 0
@@ -114,7 +118,7 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
             if heavy:
                 z -= heavy_span
                 time = length+z
-                counts, exposure = zip(*(grid.read(z-s) for s in shifts))
+                counts, exposure = zip(*((0, 0) if s is None else grid.read(z-s) for s in shifts))
             else:
                 time = z
                 counts = exposure = zero
@@ -125,6 +129,8 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
                 inverse = source[i]-cost/(2*pi)+correction[i]+arb(0, xpad)
                 assert inverse > 3
                 gauge.append(1/inverse)
+            if heavy and observe_heavy is not None:
+                observe_heavy(counts, gauge)
             squares = [(v+arb(0, ypad)).exp() for v in logs]
             traces = [sum(squares[i:i+3]) for i in (0, 3, 6)]
             dx = []

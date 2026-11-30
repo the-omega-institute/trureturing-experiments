@@ -14,8 +14,11 @@ for a, b in (("-.003791", "-.008083"), ("-.42064", ".65399")):
 
 def projection(masses, w, length, axis, steps, yukawa=False):
     corr = flow["evolve"](masses, w, length, yukawa, steps, heavy_span=6, closed=(3,))
-    row = projectors[axis]
-    shifts, log_sum = flow["mass_shifts"](w), sum(masses[0])
+    return projected_residual(masses, w, length, projectors[axis], corr)
+
+
+def projected_residual(masses, w, length, row, corr):
+    shifts, log_sum = flow["mass_shifts"](w, omit_down=True), sum(masses[0])
     base = dot(row, flow["source"])-dot(row, flow["sm"]["BETA"])*length/(2*pi)
     for i, (beta, _) in enumerate(flow["species"]):
         if i != 3:
