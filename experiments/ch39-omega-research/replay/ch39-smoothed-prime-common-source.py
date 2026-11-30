@@ -10,7 +10,7 @@ heights = (1342,36,1138,1649,2183,236,4725,3539,5457,6447,7975)
 dual = (154156,-74146,421797,786892,-295011,517739,-179721,919097,-1000000,-440422,-810499)
 
 
-def fit():
+def fit_system():
     bands = gw["frequencies"](27)
     ctx.prec = 160
     rates = [arb(1)]*8+[arb(gw["returns"]["expected_ratios"][h][1],arb(".000001"))**2
@@ -31,7 +31,12 @@ def fit():
         G = gw["toeplitz"](table,27)
         matrix.append([(v.conjugate().transpose()*G*v)[0,0].real for v in vectors])
     system = arb_mat(matrix)
-    weights = system.solve(arb_mat([[1/r] for r in rates])).entries()
+    return bands,vectors,system,arb_mat([[1/r] for r in rates])
+
+
+def fit():
+    bands,vectors,system,rhs = fit_system()
+    weights = system.solve(rhs).entries()
     assert all(w > 0 for w in weights),weights
     return bands,vectors,weights
 
