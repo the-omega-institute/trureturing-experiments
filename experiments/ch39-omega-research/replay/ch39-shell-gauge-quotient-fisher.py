@@ -7,8 +7,7 @@ from flint import acb, arb, arb_mat
 ward = run_path(str(Path(__file__).with_name("ch39-native-clock-ward-curvature.py")))
 
 
-def fisher(t, charge, site_gauge=False):
-    h, current, _ = ward["clock_kernel_and_derivatives"](t, charge, site_gauge)
+def geometry(h, current):
     g = h.inv()
     gj = g*current
     total = ward["trace_real"](gj*gj)
@@ -16,6 +15,12 @@ def fisher(t, charge, site_gauge=False):
     # 末站的规范速度设为零，剔除对所有站点取同一相位的自由度。
     gram = arb_mat([[2*(g[i,j]*h[j,i]).real-2*int(i==j) for j in range(n)] for i in range(n)])
     change = arb_mat([[2*gj[i,i].imag] for i in range(n)])
+    return gj, total, gram, change
+
+
+def fisher(t, charge, site_gauge=False):
+    h, current, _ = ward["clock_kernel_and_derivatives"](t, charge, site_gauge)
+    _, total, gram, change = geometry(h, current)
     coefficients = gram.solve(change)
     projected = total - (change.transpose()*coefficients)[0,0]
     assert 0 < projected < total
