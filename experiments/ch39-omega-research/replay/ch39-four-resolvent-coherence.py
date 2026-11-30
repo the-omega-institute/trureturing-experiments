@@ -50,10 +50,13 @@ def check_diagonal(moments, scales):
     print("十九站对角制备的最优最大平方谱力误差在 97.806% 至 97.808% 之间")
 
 
-def check_three(moments, scales):
+def certificate_matrix(moments, scales, weights):
     # 每个逆矩半正定。先取整个实系数的下端，可保持同一矩阵各元素之间的相关性。
-    certificate = sum((M*(s*y).lower() for M, s, y in zip(moments, scales, dual)),
-                      acb_mat(19,19))
+    return sum((M*(s*y).lower() for M, s, y in zip(moments, scales, weights)), acb_mat(19,19))
+
+
+def check_three(moments, scales):
+    certificate = certificate_matrix(moments, scales, dual)
     for size in (1, 2, 3):
         for sites in combinations(range(19), size):
             block = acb_mat([[certificate[i,j] for j in sites] for i in sites])
@@ -69,13 +72,18 @@ def response(moment, ray):
                for j, u in zip(sites, values)).real
 
 
-def check_four(moments, scales):
-    column_values = [[s*response(M, ray) for ray in rays] for M, s in zip(moments, scales)]
+def positive_weights(moments, scales, source_rays):
+    column_values = [[s*response(M, ray) for ray in source_rays] for M, s in zip(moments, scales)]
     factors = [sum(column).mid() for column in zip(*column_values)]
     assert all(f > 0 for f in factors)
     system = arb_mat([[x/f for x, f in zip(row, factors)] for row in column_values])
     weights = system.solve(arb_mat([[1]]*6)).entries()
     assert all(w > 0 for w in weights), weights
+    return weights
+
+
+def check_four(moments, scales):
+    weights = positive_weights(moments, scales, rays)
     print("六个至多四站的源分量共同稳定六处，归一后的正系数", [w.str(6) for w in weights])
 
 
