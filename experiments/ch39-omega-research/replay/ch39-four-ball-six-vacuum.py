@@ -119,7 +119,7 @@ def constant_metric_linear_test(rows, forces):
     indices = (0,2,5)
     basis = [w[i] for i in indices]
     det = determinant(*basis)
-    equations,target = [],[]
+    equations,target,noise = [],[],[]
     for j in (1,3,4):
         normalized = []
         for k,i in enumerate(indices):
@@ -129,6 +129,7 @@ def constant_metric_linear_test(rows, forces):
         x,y,z = normalized
         equations.append([2*x*y,2*x*z,2*y*z])
         target.append(1-x*x-y*y-z*z)
+        noise.append(1+x*x+y*y+z*z)
     # 消去前后两个非对角元。若 Gram 半正定，三个归一非对角元的绝对值均至多为一。
     first = [r[0].mid() for r in equations]
     last = [r[2].mid() for r in equations]
@@ -137,6 +138,9 @@ def constant_metric_linear_test(rows, forces):
     bound = sum(abs(sum(a*r[k] for a,r in zip(dual,equations))).upper() for k in range(3))
     assert magnitude>bound>0, (magnitude,bound)
     print("任意常正半定对数质量度量的线性势排除，证书比值下界",(magnitude/bound).lower(),flush=True)
+    error = (magnitude-bound)/(bound+sum(abs(a)*n for a,n in zip(dual,noise)))
+    assert error>q(".0011")
+    print("常度量在六个平方谱力上的最大相对误差下界",error.lower(),flush=True)
 
 
 def verify():
