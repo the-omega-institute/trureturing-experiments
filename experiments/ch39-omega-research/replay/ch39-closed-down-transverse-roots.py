@@ -10,17 +10,23 @@ q, hull, dot, pi = flow["q"], flow["hull"], flow["dot"], flow["pi"]
 sm = flow["sm"]
 
 
-def sensitivity(masses, w, length, steps=1024, *, species_light=None):
+def sensitivity(masses, w, length, steps=1024, *, species_light=None, split_down=False):
     phases = []
-    flow["evolve"](masses, w, length, False, steps, heavy_span=6, closed=(3,), species_light=species_light,
+    flow["evolve"](masses, w, length, False, steps, heavy_span=6, closed=() if split_down else (3,),
+                   species_light=species_light, split_down=split_down,
                    observe_heavy=lambda n, g: phases.append((n, g)))
     dt = arb(6)/steps
     earliest = [[arb(0) for _ in range(3)] for _ in range(steps+1)]
     latest = [[arb(0) for _ in range(3)] for _ in range(steps+1)]
-    for tag, derivative in ((1, 5/(1+5*w)), (2, -5/(1-5*w))):
-        shift = flow["mass_shifts"](w, omit_down=True)[tag]
+    changing = [(1, 5/(1+5*w)), (2, -5/(1-5*w))]
+    if split_down:
+        changing.append((3, -1/(1-w)-4/(1+4*w)))
+    for tag, derivative in changing:
+        shift = flow["mass_shifts"](w, omit_down=not split_down)[tag]
         beta, matrix = flow["species"][tag]
         for mass in (masses[0] if species_light is None else species_light[tag]):
+            if split_down and tag == 3 and mass+shift > 0:
+                continue
             time = (6+mass+shift)/dt
             lo = int(time.lower().floor().unique_fmpz())
             hi = int(time.upper().floor().unique_fmpz())
@@ -30,9 +36,10 @@ def sensitivity(masses, w, length, steps=1024, *, species_light=None):
                 gauge = [a.union(b) for a, b in zip(gauge, gs)]
             for i in range(3):
                 jump = derivative*(beta[i]/(2*pi)+dot(matrix[i], gauge)/(8*pi**2))
-                assert jump <= 0
-                earliest[lo][i] += jump.lower()
-                latest[hi+1][i] += jump.upper()
+                assert jump <= 0 or jump >= 0
+                lower_tick, upper_tick = (lo, hi+1) if jump <= 0 else (hi+1, lo)
+                earliest[lower_tick][i] += jump.lower()
+                latest[upper_tick][i] += jump.upper()
     # 两列的连续部分。尺度导数在固定的首个重段坐标处等于纯轻场速度。
     y = [[arb(0)]*3, [-b/(2*pi)-dot(row, phases[0][1])/(8*pi**2)
                        for b, row in zip(sm["BETA"], sm["B"])]]

@@ -85,13 +85,15 @@ monitor = (115, -333, 218)
 
 
 def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
-           heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None, species_light=None):
+           heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None, species_light=None,
+           split_down=False):
     weights = monitor if heavy_projection is None else heavy_projection
     def rows(matrix):
         return [*matrix, [dot(weights, col) for col in zip(*matrix)]]
     sm_rows, yukawa_rows = rows(sm["B"]), rows(sm["D"])
     scalar_rows = [rows(matrix) for _, matrix in species]
     light, high = masses
+    assert not (split_down and 3 in closed)
     shifts = mass_shifts(w, omit_down=3 in closed)
     assert length > heavy_span
     tables = [light]*len(shifts) if species_light is None else species_light
@@ -102,6 +104,8 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
             # 负四分之一处只延拓运行方程；物理质量的表示归一在该点奇异。
             reciprocal = abs((1+4*w)/(1-w))
             assert smallest.exp() > reciprocal and high.exp() > reciprocal
+        elif split_down and tag == 3:
+            assert smallest+shift > -heavy_span and high+shift > 0
         elif tag in closed:
             assert smallest+shift > 0 and high+shift > 0
         else:

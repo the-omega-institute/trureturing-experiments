@@ -39,13 +39,14 @@ def advance(values, duration, beta, matrix, resolution):
     return values
 
 
-def end(masses, w, length, resolution=64, *, species_light=None):
+def end(masses, w, length, resolution=64, *, species_light=None, split_down=False):
     light, high = masses
-    shifts = flow["mass_shifts"](w, omit_down=True)
+    shifts = flow["mass_shifts"](w, omit_down=not split_down)
     tables = [light]*len(shifts) if species_light is None else species_light
     assert len(tables) == len(shifts)
     reciprocal = abs((1+4*w)/(1-w))
-    assert min(x.lower() for x in tables[3]).exp() > reciprocal and high.exp() > reciprocal
+    if not split_down:
+        assert min(x.lower() for x in tables[3]).exp() > reciprocal and high.exp() > reciprocal
     grid = 2**64
     brackets = []
     for early in (True, False):
@@ -55,6 +56,8 @@ def end(masses, w, length, resolution=64, *, species_light=None):
                 continue
             assert high+shift > 0
             for mass in tables[species]:
+                if split_down and species == 3 and mass+shift > 0:
+                    continue
                 time = grid*(length+mass+shift)
                 assert time > 0 and time < grid*length
                 tick = time.lower().floor() if early else time.upper().ceil()
