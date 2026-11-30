@@ -11,9 +11,9 @@ N = 13
 LEFT, RIGHT = (3,3,10,10), (3,4,10,9)
 
 
-def verify():
+def verify(lower_endpoint=None):
     ctx.prec = 160
-    low = acb.zeta_zero(10995).imag
+    low = acb.zeta_zero(10995).imag if lower_endpoint is None else lower_endpoint
     high = regge["smooth"](10995)
     assert low < high
     a, b = (regge["native"][key] for key in ("a", "b"))
@@ -90,11 +90,12 @@ def verify():
     peak = 2*cosine_a*trig[3][1]+fifth+branch(root,3)[0]
     jump = 2*(peak-4)*difference(root)[1]
     assert peak > 4 and jump < arb("-.1")
-    print("实际高度、唯一穿越、平滑中点", low.str(16),root.str(16),high.str(16))
-    print("相对平滑高度的穿越距离与实际位移", (high-root).str(12),(high-low).str(12))
+    print("区间左端、唯一穿越、平滑中点", low.str(16),root.str(16),high.str(16))
+    print("平滑高度至交叉点、至左端的距离", (high-root).str(12),(high-low).str(12))
     print("连续动量排除的叶片、全段峰值下界、左右支之差导数上界",pieces,
           minimum_ground.str(12),max(slopes).str(12))
     print("穿越处峰值与每胞最小作用对高度的一阶导数跳量",peak.str(12),jump.str(12))
+    return root
 
 
 if __name__ == "__main__":
