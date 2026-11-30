@@ -30,13 +30,14 @@ def steps(scale, length, use_far):
     return tuple(sizes)
 
 
-def pencil(scale, zero, far_classes=()):
+def pencil(scale, zero, far_classes=(), *, phases=None):
     size = {37257: 43, 78597: 37}[scale]
     matrix = acb_mat(size, size)
     mass = [arb(1)]*19
     for i, v in enumerate(model["V"]):
         matrix[i, i] = v
-    phases = model["phases"](acb.zeta_zero(zero).imag)
+    if phases is None:
+        phases = model["phases"](acb.zeta_zero(zero).imag)
     for i, j, length, rotation in model["edges"]:
         lengths = steps(scale, length, length in far_classes)
         if length in targets:
