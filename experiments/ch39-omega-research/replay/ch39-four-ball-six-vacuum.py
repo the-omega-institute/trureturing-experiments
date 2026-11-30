@@ -106,6 +106,39 @@ def mass_curve_coordinate(rows, forces, slopes):
     print("沿对数质量曲线的弧长坐标，六次势两端曲率均负，八次势六处曲率均大于 0.00003",flush=True)
 
 
+def constant_metric_linear_test(rows, forces):
+    # 三个对数质量切向量行的行列式，已提出公共常数 120·5³。
+    def determinant(x,y,z):
+        def denominator(t):
+            return (1-25*t*t)*(1-t)*(1+4*t)
+        numerator = (x-y)*(x-z)*(y-z)*(25*x*y*z+7*(x*y+x*z+y*z)+x+y+z+1)
+        return numerator/(denominator(x)*denominator(y)*denominator(z))
+
+    w = [row[0] for row in rows]
+    assert all(a>0 for a in forces)
+    indices = (0,2,5)
+    basis = [w[i] for i in indices]
+    det = determinant(*basis)
+    equations,target = [],[]
+    for j in (1,3,4):
+        normalized = []
+        for k,i in enumerate(indices):
+            nodes = basis.copy()
+            nodes[k] = w[j]
+            normalized.append(determinant(*nodes)/det*forces[i]/forces[j])
+        x,y,z = normalized
+        equations.append([2*x*y,2*x*z,2*y*z])
+        target.append(1-x*x-y*y-z*z)
+    # 消去前后两个非对角元。若 Gram 半正定，三个归一非对角元的绝对值均至多为一。
+    first = [r[0].mid() for r in equations]
+    last = [r[2].mid() for r in equations]
+    dual = [first[(i+1)%3]*last[(i+2)%3]-first[(i+2)%3]*last[(i+1)%3] for i in range(3)]
+    magnitude = abs(sum(a*b for a,b in zip(dual,target))).lower()
+    bound = sum(abs(sum(a*r[k] for a,r in zip(dual,equations))).upper() for k in range(3))
+    assert magnitude>bound>0, (magnitude,bound)
+    print("任意常正半定对数质量度量的线性势排除，证书比值下界",(magnitude/bound).lower(),flush=True)
+
+
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True)
@@ -134,6 +167,7 @@ def verify():
     assert q("5e11")<eighth<q("7e11") and 4<normalized<6
     squared_mass_coordinate(rows,forces,slopes)
     mass_curve_coordinate(rows,forces,slopes)
+    constant_metric_linear_test(rows,forces)
 
 
 if __name__=="__main__":
