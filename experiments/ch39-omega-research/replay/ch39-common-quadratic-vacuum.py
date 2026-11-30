@@ -37,7 +37,7 @@ def matched_rows(heights=(1649,236), *, refine=False):
     rows = []
     centers = {36:("-.4309725","28.6365238"), 236:("-.402443070","28.28389831"),
                1138:("-.425272032","28.56983308"), 1342:("-.443762234","28.77764667"),
-               1649:("-.419100887","28.49569335")}
+               1649:("-.419100887","28.49569335"),2183:("-.411262446","28.39825680")}
     for h in heights:
         logs = charged["spectra"](model,h)
         w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*centers[h],117,refine=refine)

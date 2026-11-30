@@ -8,7 +8,7 @@ pair = run_path(str(Path(__file__).with_name("ch39-common-quadratic-vacuum.py"))
 q = pair["q"]
 
 
-def verify():
+def fit():
     heights = (1342,36,1138,1649,236)
     rows = pair["matched_rows"](heights,refine=True)
     coordinates, matrix, target, slopes = [], [], [], []
@@ -23,17 +23,26 @@ def verify():
         slopes.append((low_prime,high_prime))
     # V'(w) = c0 + c1 z + c2 z² + c3 z³。最后一个未知量为低动量的共同权重。
     system, rhs = arb_mat(matrix), arb_mat(target)
+    return system,rhs,heights,coordinates,slopes
+
+
+def linear_readout(system, rhs, row):
+    # 直接围住指定线性泛函，保留五个拟合参数的相关性。
+    center = system.mid().inv()*rhs.mid()
+    dual = system.transpose().solve(row.transpose())
+    return (row*center+dual.transpose()*(rhs-system*center))[0,0]
+
+
+def verify():
+    system,rhs,heights,coordinates,slopes = fit()
+    width = q(".025")
     solution = system.solve(rhs)
     c3, mass = solution[3,0], solution[4,0]
     assert q(".25") < mass < q(".32") and q(".10") < c3 < q(".12")
     print("低动量相对权重在 (.25,.32)，V' 的三次项系数在 (.10,.12)",flush=True)
-    # 直接围住每个曲率的线性泛函，保留五个拟合参数的相关性。
-    center = system.mid().inv()*rhs.mid()
-    residual = rhs-system*center
     for height,z,(low_prime,high_prime) in zip(heights,coordinates,slopes):
         row = arb_mat([[0,1/width,2*z/width,3*z*z/width,-low_prime]])
-        dual = system.transpose().solve(row.transpose())
-        curvature = (row*center+dual.transpose()*residual)[0,0]-high_prime
+        curvature = linear_readout(system,rhs,row)-high_prime
         assert q(".9") < curvature < q("1.8"), (height,curvature)
         print(height,"总曲率在 (.9,1.8)",flush=True)
 
