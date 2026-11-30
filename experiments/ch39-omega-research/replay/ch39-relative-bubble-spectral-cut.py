@@ -31,6 +31,17 @@ def dispersion_slope(modes):
     return slope
 
 
+def ultraviolet_bound(model, parts):
+    length = sum((model["rho"]*model["theta"](d)).sqrt() for _,_,d,_ in model["edges"])
+    edges = len(model["edges"])
+    assert edges==135 and len(model["V"])==19
+    leading = sum(dim*b*b/scale.sqrt() for _,_,_,_,scale,dim,b,_ in parts)*length/(8192*arb.pi())
+    variation = sum(dim*b*b for _,_,_,_,_,dim,b,_ in parts)/(100*arb.pi()*arb(5).sqrt())
+    # 单塔计数相对 Weyl 主项误差至多为边数，同一模型两高度的计数差至多为站数。
+    assert (1-q(".010007"))*leading*q("5e8").sqrt()>2*edges*variation
+    return leading
+
+
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
@@ -38,6 +49,7 @@ def verify():
     model = charged["equal"]["shell"]()[0]
     moments = []
     for h,(_,parts) in zip(heights,rows):
+        leading = ultraviolet_bound(model,parts)
         towers = []
         for n in (h,35):
             modes = []
@@ -69,7 +81,8 @@ def verify():
             assert right-left>q("1e-10"), (h,left,right)
             mid = (left+right)/2
             pending.extend(((left,mid),(mid,right)))
-        print(h,"完整类时窗所需的目标与参考吸收比下界 0.010004，区间数",count,flush=True)
+        print(h,"完整类时窗所需的目标与参考吸收比下界 0.010004，区间数",count,
+              "无衰减单塔的高能首项系数",leading.str(6),flush=True)
     forces = [ball["radial_force_and_slope"](parts)[0] for _,parts in rows]
     # 加共同非负线性项及少量参考扣除均使末首比减小，最优端点在完全恢复参考处。
     t0,r0 = moments[0]
