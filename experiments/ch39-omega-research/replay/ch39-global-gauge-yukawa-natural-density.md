@@ -2,7 +2,7 @@
 
 固定十九站贝伦德壳、第 35 枚实际正零点参考塔、十二份目标塔及原五链 $13^4$ 物质格。令 $E$ 为全部双角相位中满足下列两项的集合：三支逆规范耦合在闭窗 $-0.45\le w\le-0.40$、$10^{15}\le\mu=1000e^L\le10^{16}$ GeV 内恰有一组共同交点 $(w,L)$，并且原平坦零动量单态的最低模强度 $J>0.49196$。采用原来的基态等权制备。计数按不同的参数对；边上的解也计入，切触解只计一组。[模型窗与已认证的开通区域](ch39-joint-gauge-yukawa-rh-density.md)
 
-在 RH 下，沿按高度计重的正零点取样，**整个条件的自然密度存在，等于 $D=\operatorname{area}(E)/(2\pi)^2$**。六个不交的完整方盒及一片无规范根的区域给出 $146\times10^{-6}/\pi^2\le D\le2669/8192$。全环面面积的精确数值仍待积分。对于任意非负整数序列 $k_N=o(\log N)$，在前 $N$ 个起点中，要求其后连续 $k_N$ 枚连同起点都满足同一条件，起点比例仍趋于 $D$。[无交点相位盒](ch39-continuous-gauge-yukawa-local-exclusion.md) · [反号同谱与短窗论证](ch39-consecutive-zeros-joint-gauge-yukawa.md)
+在 RH 下，沿按高度计重的正零点取样，**整个条件的自然密度存在，等于 $D=\operatorname{area}(E)/(2\pi)^2$**。六个不交的完整阳性方盒给出下界。把环面分成 $128^2$ 个等面积格，其中 $15068$ 个整格在整个闭参数窗内都没有规范交点，两端合起来给出 $146\times10^{-6}/\pi^2\le D\le329/4096$。全环面面积的精确数值仍待积分。对于任意非负整数序列 $k_N=o(\log N)$，在前 $N$ 个起点中，要求其后连续 $k_N$ 枚连同起点都满足同一条件，起点比例仍趋于 $D$。[无交点相位盒](ch39-continuous-gauge-yukawa-local-exclusion.md) · [反号同谱与短窗论证](ch39-consecutive-zeros-joint-gauge-yukawa.md)
 
 ## 全部阈值都在正规流域内
 
@@ -30,4 +30,4 @@ $$
 
 对连续编号的条件，用高度单调性及有限恒等式 $\sum_{n\le N}(\gamma_{n+k}-\gamma_n)\le k\gamma_{N+k}$。当 $k=k_N=o(\log N)$ 时，跨度超过任何固定正数的起点只占 $o(N)$。其余起点只要位于 $E$ 内且远离边界，整段高度及相应的每个中间相位都在 $E$ 内。令边界邻域缩小便得同一个 $D$。同编号的零密度分歧与单点面积描述都针对这一给定联合条件；光滑化前后的具体交点能标仍须逐例比较。
 
-六个开通盒计入的面积约为全环面的 0.00147929%；同一完整高能窗中，至少 67.4194% 的面积可排除任何规范根。从壳钟的代数相位还可估计同编号分歧的渐近个数。[阳性面积](ch39-adjacent-phase-density-lower-six-boxes.md) · [无规范根面积](ch39-global-density-gauge-exclusion-area.md) · [真实与平滑判定的计数误差](ch39-joint-phase-disagreement-rate.md)
+六个开通盒计入的面积约为全环面的 0.00147929%；同一完整高能窗中，至少 91.9677% 的面积可排除任何规范根。其余 1316 格中符合联合条件的精确面积仍待求出。从壳钟的代数相位还可估计同编号分歧的渐近个数。[阳性面积](ch39-adjacent-phase-density-lower-six-boxes.md) · [五个投影的整格排除证书](ch39-gauge-density-projection-compensated.md) · [真实与平滑判定的计数误差](ch39-joint-phase-disagreement-rate.md)
