@@ -19,7 +19,7 @@ def polar(A):
     return A*Q*D*Q.inv()
 
 
-def spectra_at(heights, *, shared_character=False):
+def spectra_at(heights, *, shared_character=False, common_window=False):
     model = inv["pair"]["charged"]["equal"]["shell"]()[0]
     table = inv["band_table"](model)
     char = {pow(2,k,13):k%3 for k in range(12)}
@@ -59,9 +59,15 @@ def spectra_at(heights, *, shared_character=False):
                 weight = arb(0)
                 groups = (None,) if shared_character else {label[2] for label,_,_ in terms}
                 for n in groups:
-                    amplitude = sum(row[0,i]*b*acb(0,T*g).exp() for i,(label,g,b) in enumerate(terms)
-                                    if n is None or label[2]==n)
-                    weight += abs(amplitude)**2
+                    rays = [(g,row[0,i]*b*acb(0,T*g).exp()) for i,(label,g,b) in enumerate(terms)
+                            if n is None or label[2]==n]
+                    if common_window:
+                        for i,(g,z) in enumerate(rays):
+                            weight += abs(z)**2
+                            for f,v in rays[:i]:
+                                weight += 2*(z*v.conjugate()).real*window_overlap(g-f)
+                    else:
+                        weight += abs(sum(z for _,z in rays))**2
                 assert weight>0
                 levels.append(weight)
                 total += weight
@@ -69,6 +75,15 @@ def spectra_at(heights, *, shared_character=False):
             cumulative[h] = values
             layers[h] = levels
         yield perm,cumulative,layers
+
+
+def window_overlap(gap):
+    win = inv["gw"]["window"]
+    d = abs(gap)
+    if d>win["B"]:
+        return arb(0)
+    assert d<win["B"] and (d<2*win["a"] or d>2*win["a"])
+    return win["density"](d,d<2*win["a"])/win["f0"]
 
 
 def verify():
