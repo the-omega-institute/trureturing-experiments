@@ -691,6 +691,8 @@ python3 ch39-proton-all-vacua-floor.py
                   尚缺连续统自旋二、牛顿常数与真空能的非循环标定
 ~~~
 
+对高度不超过 56000 的全部 72152 枚实际正零点，在原高能窗逐项核对，562 枚恰有一个三支规范交点，71590 枚无根，首次命中第 36 枚。最长连续命中 2 枚，最早是第 5332–5333 枚。最长连续无根 570 枚，从 2798 到 3367。该编号目录的命中比例为 0.778911%，双钟环面的渐近面积另由等分布分析。[完整清单与逐编号复算](replay/ch39-decoded-catalog-gauge-first-hit-counts.md)
+
 第一支的 512 格预注册盲测保留全部样本，整格通过 6、排除 505、未判 1，独立均匀抽格下同时 95% 面积区间约为 0.431% 至 2.797%。第二支的表示顺序为 $Q,L,u^c,d^c,e^c$，夸克按每色计，双重态已合计其两个弱分量。在共同超荷与对角弱链的嵌入中，普通光滑四环面要求一至三倍荷指数为 $(n,4n,9n)$；第 38 枚给 $(3,2,0)$。空间方盒与输运角的分配是模型输入。[规范与汤川盲测](replay/ch39-phase-density-audit512-result.md) · [闭合五链净指数](replay/ch39-closed-five-link-three-clock38.md) · [五种物质表示](replay/ch39-sm-clock38-representation-indices.md) · [五表示的连续统充要条件](replay/ch39-sm-five-index-image.md) · [第五链的分支次数](replay/ch39-fifth-link-threshold-fifteen-yukawa.md) · [四球相对权重](replay/ch39-regge-independent-shape-ratios.md) · [相邻零点的28胞标定](replay/ch39-adjacent-regge-transfer-calibration.md) · [单族与三族的 QQQL 选择定则](replay/ch39-flavor-remnant-proton-selection.md)
 
 原高能闭窗中凡有三支规范交点，同一双角上的严格闭合单位荷磁核在整个质量带 $[3.47364,3.47636]$ 可逆，净手征指数恰为零。第 48067、48068 枚都有唯一规范交点。两处若逐边取同站整数次幂，则在整个自由三锥质量窗内，产生 $+3$ 的最小正整数荷都恰为 16。在原质量 $139/40$ 改将单胞十六个角点的输运相乘，两处都给零。选择物质探针及其空间输运会改变手征预测。[全规范根的闭质量带](replay/ch39-unit-gauge-mass-escape-band.md) · [整窗最小同站荷](replay/ch39-adjacent-mass-charge-threshold-window.md) · [单胞角点的指标](replay/ch39-cell-determinant-probe-boundary.md) · [有限素数重放](replay/ch39-prime-clock-index-witnesses.md)
