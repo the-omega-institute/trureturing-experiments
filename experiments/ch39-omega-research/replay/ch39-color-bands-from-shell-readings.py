@@ -1,6 +1,7 @@
 """由十二张网格的参考和目标读数当场生成单位正带谱。"""
 from collections import defaultdict
 from fractions import Fraction
+from math import prod
 from pathlib import Path
 from runpy import run_path
 
@@ -8,6 +9,28 @@ from flint import arb, ctx
 
 quantiles = run_path(str(Path(__file__).with_name("ch39-single-particle-color-quantiles.py")))
 source = run_path(str(Path(__file__).with_name("ch39-monotone-color-matter.py")))
+
+
+def normalize_readings(reference, target, bits):
+    """用最低九个原始读数的几何均值标定，在二进格上向上舍入。"""
+    floor_energy, ceiling = Fraction(1, 16), Fraction(2**22)
+    if len(reference) != len(target) or len(reference) < 9:
+        raise ValueError("两份读数应为同一张至少九站的网格")
+    def clip(row):
+        return sorted(max(floor_energy, min(ceiling, x)) for x in row)
+    reference, target = clip(reference), clip(target)
+    scale = 2**bits
+    power = prod(reference[:9]) * scale**9
+    lo, hi = 0, scale*max(1, int(reference[8])+1)
+    while hi-lo > 1:
+        middle = (lo+hi)//2
+        if middle**9 * power.denominator >= power.numerator:
+            hi = middle
+        else:
+            lo = middle
+    unit = Fraction(hi, scale)
+    assert (unit-Fraction(1, scale))**9 < prod(reference[:9]) <= unit**9
+    return [x/unit for x in reference], [x/unit for x in target]
 
 
 def assemble(spectra):
@@ -41,12 +64,16 @@ def assemble(spectra):
 
 
 def verify():
-    spectra = source["endpoints"]()
-    # 第 36 枚真实输入作 42 位有理近似，用有理面积重建全部端点并核对成对差。
+    six = source["source"]["six"]
+    source["source"]["native"]["refresh_geometry"]()
+    grids = six["grids"](37257, (632, 804)) + six["grids"](78597, (632, 724, 804))
+    # 先取得原始壳读数，再单独标定每张网格。归一化及面积计算全用有理数。
     denominator = 2**42
-    def energy(width):
-        return Fraction(int((denominator/width).mid().floor().unique_fmpz()), denominator)
-    rows = [([energy(x) for x in a], [energy(x) for x in b]) for a, b in spectra]
+    rows = []
+    for scale, far in grids:
+        read = [[Fraction(int((z*denominator).mid().floor().unique_fmpz()), denominator)
+                 for z in six["spectrum"](scale, h, far)] for h in (35, 36)]
+        rows.append(normalize_readings(*read, bits=62))
     area, output = assemble(rows)
     assert area < 1 and len(output) <= 937
     for g, (a, b) in enumerate(rows):
@@ -63,13 +90,14 @@ def verify():
     for s, level, limit in ((38, 51, "6.26e-10"), (78, 83, "5.70e-22")):
         count = 2*43**2*level
         eta = (1+arb(2)**-s).log()
-        assert 3744*eta < arb(".015")
+        log_error = 2*eta + arb(2)**(-s-16)
+        assert 1872*log_error < arb(".015")
         register = s+33
         rounding = 5*2*arb.pi()*2**23/2**register + arb(2)**(23-s-34)
         assert rounding < arb(2)**(-4-s)
         def error(r):
             failure = 24*(86*arb(-level).exp()+count*quantiles["median_tail"](r))
-            return 160*eta + 80*52*arb(2).log()*failure
+            return 80*log_error + 80*52*arb(2).log()*failure
         rounds = next(r for r in range(1, 251, 2) if error(r) < arb(limit))
         print("二十四个输入合计独立制备数、相位位数、轮数、跨壳误差上界",
               24*count, register, rounds, error(rounds).str(12))
