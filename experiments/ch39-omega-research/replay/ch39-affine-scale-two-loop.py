@@ -93,7 +93,7 @@ yukawa_rows = [*sm["D"], project(sm["D"])]
 scalar_rows = [[*matrix, project(matrix)] for _, matrix in species]
 
 
-def evolve(masses, w, length, yukawa, steps=1024):
+def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None):
     light, high = masses
     shifts = mass_shifts(w)
     assert length > 4
@@ -106,6 +106,8 @@ def evolve(masses, w, length, yukawa, steps=1024):
     zero = [arb(0)]*5
     for heavy in (False, True):
         dt = (arb(4) if heavy else length-4)/steps
+        if heavy and heavy_yukawa_rows is not None:
+            logs = []
         for k in range(steps):
             z = hull(k, k+1)*dt
             if heavy:
@@ -129,12 +131,14 @@ def evolve(masses, w, length, yukawa, steps=1024):
                 gauge_term = dot(sm_rows[i], gauge)
                 if heavy:
                     gauge_term += sum(n*dot(mat[i], gauge) for n, mat in zip(counts, scalar_rows))
-                dx.append(-gauge_term/(8*pi**2)+dot(yukawa_rows[i], traces)/(32*pi**3))
+                yukawa_term = (heavy_yukawa_rows[i] if heavy and heavy_yukawa_rows is not None
+                               else dot(yukawa_rows[i], traces))
+                dx.append(-gauge_term/(8*pi**2)+yukawa_term/(32*pi**3))
             trace = 3*(traces[0]+traces[1])+traces[2]
             dy = []
             for f, row in enumerate(sm["C"]):
                 # 任意夸克混合时，对面味平方的对角元在零与其总迹之间。
-                other = hull(0, traces[1-f].upper()) if yukawa and f < 2 else 0
+                other = hull(0, traces[1-f].upper()) if logs and f < 2 else 0
                 dy.extend((3*(v-other)+2*(trace-4*pi*dot(row, gauge)))/(16*pi**2)
                           for v in squares[3*f:3*f+3])
             assert all(abs(dt*d) < xpad for d in dx[:3]) and all(abs(dt*d) < ypad for d in dy)
