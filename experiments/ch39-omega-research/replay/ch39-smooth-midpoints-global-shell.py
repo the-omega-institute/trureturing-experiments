@@ -51,6 +51,12 @@ def verify():
     residual = total/pairs
     assert arb(".5374393") < residual < arb(".5374394")
     assert residual > arb("1e-16")
+    # 两种共同编号对照：把实际表去掉最后一项，或把光滑表补入第 72152 项。
+    highest = acb.zeta_zero(count).imag
+    smooth_extra = control["smooth"](count)
+    influence = max((2*(384/t)**12).upper() for t in (highest, smooth_extra))
+    assert influence < arb("2.162e-26")
+    print("实际或平滑末一项的最大影响",influence.str(13))
     print("高度截止、平滑中点个数、同一高窗读数",window["HEIGHT"],count-1,residual.str(23))
 
 
