@@ -5,19 +5,19 @@ from math import comb, isqrt
 R = 867
 BITS = 36
 TERMS = 24
-ONE = 1 << BITS
 
 
-def arc(chord):
+def arc(chord, bits=BITS, terms=TERMS):
     # x=sin(theta/2)。先包住平方根，再算 arcsin 的正项展开。
-    k = isqrt(chord*ONE**2//(4*R))
-    assert 4*R*k*k <= chord*ONE**2 < 4*R*(k+1)**2
+    unit = 1 << bits
+    k = isqrt(chord*unit**2//(4*R))
+    assert 4*R*k*k <= chord*unit**2 < 4*R*(k+1)**2
     limits = []
-    for x in (Q(k, ONE), Q(k+1, ONE)):
+    for x in (Q(k, unit), Q(k+1, unit)):
         limits.append(2*sum(Q(comb(2*j, j), 4**j*(2*j+1))*x**(2*j+1)
-                            for j in range(TERMS)))
-    upper = Q(k+1, ONE)
-    return limits[0], limits[1]+2*upper**(2*TERMS+1)/(1-upper**2)
+                            for j in range(terms)))
+    upper = Q(k+1, unit)
+    return limits[0], limits[1]+2*upper**(2*terms+1)/(1-upper**2)
 
 
 def log_unit(value):
