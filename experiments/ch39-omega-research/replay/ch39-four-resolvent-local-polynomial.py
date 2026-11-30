@@ -36,9 +36,9 @@ def rational_vector(values):
     return arb_mat([[fmpq(t.numerator,t.denominator)] for t in entries])
 
 
-def responses(gram):
+def responses(gram, rows=coefficients):
     values = []
-    for row in coefficients:
+    for row in rows:
         v = rational_vector(row)
         values.append((v.transpose()*gram*v)[0,0])
     return values

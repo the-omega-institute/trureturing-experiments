@@ -52,7 +52,7 @@ coefficients = (
 )
 
 
-def verify():
+def fit_system():
     heights = (*poly["coherence"]["heights"],4725,3539)
     rows = source["pair"]["matched_rows"](heights,refine=True,radius_text="1e-12")
     ctx.prec = 768
@@ -69,9 +69,13 @@ def verify():
         block = arb_mat([[certificate[i,j] for j in range(k)] for i in range(k)])
         assert block.det() > 0, k
     assert sum(dual) < 0
-    vectors = [poly["rational_vector"](row) for row in coefficients]
-    system = arb_mat([[s.mid()*(v.transpose()*G*v)[0,0] for v in vectors] for G,s in zip(grams,scales)])
-    weights = system.solve(arb_mat([[s.mid()/s] for s in scales])).entries()
+    system = arb_mat([[s.mid()*x for x in poly["responses"](G,coefficients)] for G,s in zip(grams,scales)])
+    return model, system, arb_mat([[s.mid()/s] for s in scales])
+
+
+def verify():
+    _, system, rhs = fit_system()
+    weights = system.solve(rhs).entries()
     assert all(w > 0 for w in weights), weights
     print("八处的共同复多项式最低次数为九，八次及以下的最大相对误差下界",
           -arb(sum(dual))/sum(map(abs,dual)), "九次构造的正权", [w.str(4) for w in weights])

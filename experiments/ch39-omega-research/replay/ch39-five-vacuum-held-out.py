@@ -11,16 +11,21 @@ pair, q = quartic["pair"], quartic["q"]
 
 
 def classify_sample(start,stop,selected,matched,center):
+    assert len(selected)==10
+    classify_signed_sample(start,stop,selected,{matched:center},sign=1)
+
+
+def classify_signed_sample(start,stop,selected,centers,*,sign):
     model = decade["equal"]["shell"]()[0]
     ctx.prec = 80
     anchor = acb.zeta_zero(36).imag
     near,far = [],[]
     for h in range(start,stop+1):
         phases = model["phases"](acb.zeta_zero(h).imag-anchor)
-        chords = [abs(v-1) for v in phases.values()]
+        chords = [abs(v-sign) for v in phases.values()]
         distance = max(v.lower() for v in chords).union(max(v.upper() for v in chords))
         (near if h in selected else far).append(distance)
-    assert len(near)==10 and max(v.upper() for v in near)<min(v.lower() for v in far)
+    assert len(near)==len(selected) and max(v.upper() for v in near)<min(v.lower() for v in far)
     ctx.prec = 384
     charged = decade["charged"]
     ref = charged["spectra"](model,35)
@@ -28,13 +33,13 @@ def classify_sample(start,stop,selected,matched,center):
         current = charged["spectra"](model,h)
         tables = [a+12*b for a,b in zip(ref,current)]
         box = None
-        if h==matched:
-            box = decade["branches"]["root_box"](tables,*center,117)
+        if h in centers:
+            box = decade["branches"]["root_box"](tables,*centers[h],117)
             w,ell = box
             assert q("-.45")<w<q("-.40") and q("1e15")<1000*ell.exp()<q("1e16")
         _,contained = decade["classify"](tables,box)
-        assert bool(contained) == (h==matched)
-        print(h,"整个矩形内的纯规范根数",int(h==matched),flush=True)
+        assert bool(contained) == (h in centers)
+        print(h,"整个矩形内的纯规范根数",int(h in centers),flush=True)
 
 
 def verify():
