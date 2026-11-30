@@ -755,6 +755,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 十九站阈值与一个固定站点的局域响应可以同时相同，而格上的汤川通道一开一闭。在两个共同误判的实际背景，加入第二个站点的响应可以恢复零／正判定。[十九站整壳阈值完全相同而汤川通道翻转，单站枢轴给出局部逆界](replay/十九站整壳阈值相等时汤川通道可以翻转而单站枢轴能局部反演双钟.md) · [两读数同时相等的另一组相位给出正汤川强度](replay/ch39-two-readout-fiber.md) · [两种汤川判定在任意正读数误差下各有正密度的实际编号](replay/ch39-two-readout-zero-density.md) · [第 12182 枚的三项壳读数各有十的负八次方误差也能判定通道严格关闭](replay/ch39-global-12182-three-readout-zero-strength.md) · [第 12177 枚正强度的全环面误差界](replay/ch39-global-12177-three-readout-positive.md)
 
+在同一规范交点窗，原联络的两个基本方环选出希格斯纯色线；真实零点中，同时有唯一规范交点与正汤川通道的下自然密度至少为 $2\times10^{-6}/\pi^2$，任意固定串长也有这个下界。全体左能级的严格递减正读出至少有六十档。高能权重取常数的光滑读出能给三档，重数为 $57120,1,1$。固定链背景的正方环耦合可从希格斯作用极小化选出所需纯态。三档对应的粒子态与轻子质量比仍待推出。[联合条件与连续零点](replay/ch39-consecutive-zeros-joint-gauge-yukawa.md) · [方环变分选态](replay/ch39-variational-plaquette-higgs-minima.md) · [三档重数与质量比界](replay/ch39-plateau-left-three-levels.md)
+
 在千枚零点中，八个有三支规范交点的双角格也都开启了零动量汤川通道，整格共同下界超过 0.4926。对另两个指定目标，无站点标签的整壳谱读数可以认证关闭或开启。[八个交点的全格检验](replay/ch39-eight-gauge-hit-yukawa-cells.md) · [RH 下兼有规范交点与正投影的实际零点密度下界](replay/ch39-joint-gauge-yukawa-rh-density.md) · [两个零能带荷阈值的全部相位解](replay/ch39-unlabelled-two-charge-fiber.md) · [三个有限能移的标量全谱读数](replay/ch39-scalar-three-energy-yukawa.md)
 
 单个局域顶角的强度也可以从三项弱输运半迹重算。对另一段连续十六枚真实零点，匿名测试直接给十九站读数的三个量化整数，输入均可用有限素数相位与端点计数独立重建。[三锚半迹合起来可重算汤川强度，任删一项都能翻转通道](replay/ch39-three-weak-characters-yukawa.md) · [连续十六枚的匿名三读数量化判定预注册](replay/连续十六枚零点的三读数量化汤川通道预注册.md) · [匿名判定命中 15/16，一行弃权](replay/ch39-three-readout-holdout16-reveal.md) · [有限素数重建 48 项取整读数](replay/ch39-prime-to-three-readout-holdout16.py) · [用物质换支高度反推独立规范读数](replay/由希格斯能级交叉高度反演两钟轴角并预测独立素数移窗的比值.md)

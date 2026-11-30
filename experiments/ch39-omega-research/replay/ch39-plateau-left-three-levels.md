@@ -35,3 +35,5 @@ $$
 若直接按同一质量尺度认领轻子，观测的 $m_\tau/m_\mu\ge1776.8/105.67$ 要求乘性误差因子 $G>3.77549$，不论选取何种 $A,B$ 和色制备。每个固定 $A,B$ 同样可用前述偶核磨平其截止。此处的自由度限于两段函数的增益和基线；更复杂的低能响应需单独判定。[书中带电轻子静止质量](https://github.com/the-omega-institute/trureturing-books/blob/f2aebf8416cbef78e45e4a2170616fa333468aec/books/quantum-geometry/zh/ch34-s14-lorentz-and-standard-model-octave.md)
 
 原联络的两个有向基本方环可以在同一基点选出上述纯色线，所得全格纯态在周期局域换标下协变。这一制备也保有原平坦右源的强度下界，反转两个方环的绕向给出相同的三档谱。[双方环希格斯制备及其原汤川通道](ch39-covariant-plaquette-higgs-color.md)
+
+若要求有共同正下界的解析读出在整个盒上精确达到高能基线，一条移动的非零动量本征值已迫使读出恒定。放宽到有限精度后，插值仍能限制拟合次数。[解析读出](ch39-analytic-plateau-rigidity.md) · [有限精度下的多项式误差下界](ch39-finite-error-polynomial-plateau.md)

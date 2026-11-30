@@ -100,6 +100,7 @@ def verify():
         print(i+1, CHAIN[i], lower.str(13), upper.str(13))
     print("纤维数、相邻完整谱最小分隔下界、两盒面积份额",len(CHAIN),spacing.str(13),
           (2*(radius/arb.pi())**2).str(13))
+    return combined
 
 
 if __name__ == "__main__":
