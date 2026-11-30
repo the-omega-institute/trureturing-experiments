@@ -16,24 +16,26 @@ for k in range(2,int(N**.5)+1):
 logs={p:arb(p).log() for p in range(2,N+1) if spf[p]==p}
 berns=[arb.bernoulli(2*k)/factorial(2*k) for k in range(1,49)]
 
-def hardy(t, order=M):
-    assert 1 <= order <= len(berns)
+def hardy(t, order=M, *, cutoff=N, prime_logs=None):
+    assert 1 <= order <= len(berns) and 2 <= cutoff <= N
+    if prime_logs is None:
+        prime_logs = logs
     s=acb(arb(1)/2,t)
     coeff=[acb(0),acb(1)]
-    for n in range(2,N+1):
+    for n in range(2,cutoff+1):
         p=spf[n]
-        coeff.append((-s*logs[p]).exp() if p==n else coeff[p]*coeff[n//p])
-    edge=coeff[N]
-    val=sum(coeff[1:N]) + N*edge/(s-1)+edge/2
+        coeff.append((-s*prime_logs[p]).exp() if p==n else coeff[p]*coeff[n//p])
+    edge=coeff[cutoff]
+    val=sum(coeff[1:cutoff]) + cutoff*edge/(s-1)+edge/2
     rising=s
-    scale=edge/N
+    scale=edge/cutoff
     for k,b in enumerate(berns[:order],1):
         val += b*rising*scale
         if k<order:
             rising *= (s+2*k-1)*(s+2*k)
-            scale /= N*N
+            scale /= cutoff*cutoff
     # 偶阶周期伯努利函数的傅里叶级数绝对收敛，其绝对值以 |B_{2M}| 为上界。
-    err=abs(berns[order-1])*abs(rising*(s+2*order-1))*arb(N)**(arb(1)/2-2*order)/(arb(2*order)-arb(1)/2)
+    err=abs(berns[order-1])*abs(rising*(s+2*order-1))*arb(cutoff)**(arb(1)/2-2*order)/(arb(2*order)-arb(1)/2)
     theta=acb(arb(1)/4,t/2).lgamma().imag-t*arb.pi().log()/2
     z=acb(0,theta).exp()*val
     assert (z.imag+arb(0,err.upper())).contains(0)
