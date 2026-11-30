@@ -95,6 +95,15 @@ def verify():
         print("质量的最小对数斜率下界",(ratio.log()/radius_ratio.log()).lower().str(12))
     assert eu > radius_ratio**53 and dl > radius_ratio**192
     assert eu**2 > radius_ratio**107 and dl**2 > radius_ratio**384
+    # 三个高度的正谱响应在对数凸条件下必线性无关。
+    a, b, c = values[36], values[38], values[41]
+    assert b[0] < b[1] and c[1] < c[2] < c[0]
+    assert a[1] < c[1] < b[1] and b[1]*c[2]/c[1] > c[0]
+    gain_x = (a[0]/c[0])**53
+    gain_y = ((b[2]/b[1])/(c[2]/c[1]))**53
+    assert gain_x > 3_800_000_000 and gain_y > q("1.268")
+    assert (1-1/gain_x)*gain_y > 1
+    print("三高度的 X 和 Y 放大下界", gain_x.lower().str(10), gain_y.lower().str(10))
 
 
 if __name__ == "__main__":
