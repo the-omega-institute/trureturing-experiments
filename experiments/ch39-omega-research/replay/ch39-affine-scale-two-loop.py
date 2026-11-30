@@ -93,25 +93,30 @@ yukawa_rows = [*sm["D"], project(sm["D"])]
 scalar_rows = [[*matrix, project(matrix)] for _, matrix in species]
 
 
-def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None):
+def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
+           heavy_span=4, closed=()):
     light, high = masses
     shifts = mass_shifts(w)
-    assert length > 4
-    assert all(min(x.lower() for x in light)+s > -4 and
-               max(x.upper() for x in light)+s < 0 and high+s > 0 for s in shifts)
+    assert length > heavy_span
+    smallest, largest = min(x.lower() for x in light), max(x.upper() for x in light)
+    for tag, shift in enumerate(shifts):
+        if tag in closed:
+            assert smallest+shift > 0 and high+shift > 0
+        else:
+            assert smallest+shift > -heavy_span and largest+shift < 0 and high+shift > 0
     grid = Thresholds(light)
     correction = [arb(0) for _ in range(4)]
     logs = [2*q(x).log() for x in
             ".00000615 .00311 .8616 .0000135 .000268 .01401 .0000028227 .00059465 .010101".split()] if yukawa else []
     zero = [arb(0)]*5
     for heavy in (False, True):
-        dt = (arb(4) if heavy else length-4)/steps
+        dt = (arb(heavy_span) if heavy else length-heavy_span)/steps
         if heavy and heavy_yukawa_rows is not None:
             logs = []
         for k in range(steps):
             z = hull(k, k+1)*dt
             if heavy:
-                z -= 4
+                z -= heavy_span
                 time = length+z
                 counts, exposure = zip(*(grid.read(z-s) for s in shifts))
             else:
