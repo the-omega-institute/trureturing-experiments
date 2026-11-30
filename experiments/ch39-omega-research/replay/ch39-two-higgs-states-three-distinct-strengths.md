@@ -40,3 +40,5 @@ $$
 这一误差下界只检验把七格的完整最低模奇异值直接认作低能静止质量的处方。另行选择三维味子空间、加入更高谱带、或从高能经重整化群演化到低能，均需各自的动力学与质量识别。[书中质量值及其物理背景](https://github.com/the-omega-institute/trureturing-books/blob/f2aebf8416cbef78e45e4a2170616fa333468aec/books/quantum-geometry/zh/ch34-s14-lorentz-and-standard-model-octave.md)
 
 希格斯与费米最低动量对分开时，四个输入动量彼此不同，仍得到同一三档约束。第 12546 枚的整格若同时接收全格第二条左谱带，则三档可分离为非等比谱，奇异值跨度仍小于 9.87556。[分离动量对](ch39-disjoint-momenta-three-strengths.md) · [第二条左谱带](ch39-second-left-band-three-levels.md)
+
+若给全部左平方能级施加严格递减的正权重，规范交点认证两盒内至少有六十个不同的正响应强度，对任意归一化零动量希格斯色制备均成立。[全谱平滑读出的档数与有限分辨率界](ch39-smooth-left-response-ordered-fibers.md)
