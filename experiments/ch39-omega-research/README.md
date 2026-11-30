@@ -683,15 +683,15 @@ python3 ch39-proton-all-vacua-floor.py
 |
 +-- 规范与希格斯   固定塔与匹配窗后，能测出三支交点同时开启汤川通道的相位占比
 |                 缺口是从作用推出参考塔、阈值与希格斯质量
-+-- 手征与三代     同一闭合五链读第37、38枚，整格净指数从 +2 变为 +3
++-- 手征与三代     固定闭合单位荷核在原高能窗所有规范交点净零；第38枚在窗外给 +3
 |                 第38枚的五表示却给 (3,5,2,3,0)，尚缺共同三代与选态原理
-+-- 汤川与混合     指定四模凝聚和第五链顶角，正负两支分别在十三、十五次开启
-|                 尚缺无外给制备的质量比、混合角与重子选择定则
-+-- 引力与尺度     两对四球的相对权重之商有不依赖共同尺度的锐界
++-- 汤川与混合     第五链顶角的两支在十三、十五次开启；三轻族加中微子单态可构造禁 QQQL 的 Z3
+|                 尚缺从同一作用推出质量比、混合角及保护 QQQL 的对称性
++-- 引力与尺度     两对四球权比之商有锐界；第48067、48068枚的排序可由独立28胞标定检验
                   尚缺连续统自旋二、牛顿常数与真空能的非循环标定
 ~~~
 
-第一支的 512 格预注册盲测保留全部样本，整格通过 6、排除 505、未判 1，独立均匀抽格下同时 95% 面积区间约为 0.431% 至 2.797%。第二支的表示顺序为 $Q,L,u^c,d^c,e^c$，夸克按每色计，双重态已合计其两个弱分量。在共同超荷与对角弱链的嵌入中，普通光滑四环面要求一至三倍荷指数为 $(n,4n,9n)$；第 38 枚给 $(3,2,0)$。空间方盒与输运角的分配是模型输入。[规范与汤川盲测](replay/ch39-phase-density-audit512-result.md) · [闭合五链净指数](replay/ch39-closed-five-link-three-clock38.md) · [五种物质表示](replay/ch39-sm-clock38-representation-indices.md) · [五表示的连续统充要条件](replay/ch39-sm-five-index-image.md) · [第五链的分支次数](replay/ch39-fifth-link-threshold-fifteen-yukawa.md) · [四球相对权重](replay/ch39-regge-independent-shape-ratios.md)
+第一支的 512 格预注册盲测保留全部样本，整格通过 6、排除 505、未判 1，独立均匀抽格下同时 95% 面积区间约为 0.431% 至 2.797%。第二支的表示顺序为 $Q,L,u^c,d^c,e^c$，夸克按每色计，双重态已合计其两个弱分量。在共同超荷与对角弱链的嵌入中，普通光滑四环面要求一至三倍荷指数为 $(n,4n,9n)$；第 38 枚给 $(3,2,0)$。空间方盒与输运角的分配是模型输入。[规范与汤川盲测](replay/ch39-phase-density-audit512-result.md) · [闭合五链净指数](replay/ch39-closed-five-link-three-clock38.md) · [五种物质表示](replay/ch39-sm-clock38-representation-indices.md) · [五表示的连续统充要条件](replay/ch39-sm-five-index-image.md) · [第五链的分支次数](replay/ch39-fifth-link-threshold-fifteen-yukawa.md) · [四球相对权重](replay/ch39-regge-independent-shape-ratios.md) · [相邻零点的28胞标定](replay/ch39-adjacent-regge-transfer-calibration.md) · [单族与三族的 QQQL 选择定则](replay/ch39-flavor-remnant-proton-selection.md)
 
 原高能闭窗中凡有三支规范交点，同一双角上的严格闭合单位荷磁核在 $m=139/40$ 处必可逆，完整净手征指数恰为零。在覆盖所有这些相位的 297 个代表闭盒内，改边 Schur 块各有 518 个正方向和 518 个负方向，与自由块相同。第 48067、48068 枚都有唯一规范交点，单位荷在两处均给零。即使固定附加探针的总荷为 16，逐边取同站十六次幂在两处都给 $+3$，将单胞十六个角点的输运相乘在两处都给零。[有规范交点处的完整指数](replay/ch39-unit-gauge-root-index-range-zero.md) · [恰好在第十六倍首次净三](replay/ch39-adjacent-minimum-onsite-charge.md) · [十六个角点与同站幂的边界曲率和全格指数](replay/ch39-cell-determinant-probe-boundary.md) · [十八个素数重放六个编号的指数](replay/ch39-prime-clock-index-witnesses.md)
 
@@ -1809,7 +1809,7 @@ trureturing 新冻结的 RH 有理倍频壳能量具有显式整数逆变换。�
 | 原书分支 | 可核查的代表推导 |
 |---|---|
 | 1. 规范与希格斯 | [部分两圈交点](replay/ch39-ten-two-loop-crossing.py) · [相同质量和一圈阈值的两种标量势](replay/ch39-shell-renormalizable-radial-pair.py) |
-| 2. 手征三代 | [单锥五步核、三份账本和指数](replay/Ω复算说明.md#单锥五步核与三代重子轻子指数) |
+| 2. 手征三代 | [单锥五步核、三份账本和指数](replay/Ω复算说明.md#单锥五步核与三代重子轻子指数) · [第 38 枚辅助线的最小局部消反常扩充](replay/ch39-flavor-spectator-minimum.md) |
 | 3. 味谱与质子 | [三拍制备的夸克读数](replay/ch39-separated-three-tick-pulse.py) · [三代轮换与质子选择定则](replay/ch39-三代轮换与质子选择定则.md) |
 | 4. 引力与宇宙学常数 | [欧氏长波动能与牛顿标定](replay/Ω复算说明.md#共同度量上的-regge-长波动能与牛顿标定) · [微观体积系数与视界曲率](replay/Ω复算说明.md#微观体积系数能否直接给出书中的视界曲率) |
 
