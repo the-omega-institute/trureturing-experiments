@@ -1,0 +1,65 @@
+"""算出对任意整数上限都足够的高度与舍入格，并用 2 至 16 的实际零点和复核。"""
+from math import comb, factorial, lcm
+from pathlib import Path
+from runpy import run_path
+
+from flint import arb, ctx
+
+
+ROOT = Path(__file__).resolve().parent
+source = run_path(str(ROOT/"ch39-yukawa-loop-prime-square.py"))
+
+
+def correction(f, d):
+    def hyper(y):
+        z = y*d
+        return (z.sinh()/z)**12
+    total = (f/2).exp()*hyper(arb(1)/2)
+    for j in range(32):
+        r = arb(5)/2+2*j
+        total -= (-r*f).exp()*hyper(r)
+    width = 12*d
+    tail = (-(arb(5)/2+64)*(f-width)).exp()/(1-(-2*(f-width)).exp())
+    return total+arb(0,tail.upper())
+
+
+def verify():
+    ctx.prec = 192
+    assert (2*arb.pi()).log() > 1 and arb.pi() > 3
+    assert 128*24**12 < 128*64**10
+    x = 16
+    height = 64*x*x
+    width = arb(1)/(2*x)
+    assert width == arb(1)/32
+    d = width/12
+    # 十二个均匀分布卷积在中心为分段多项式的整节点。
+    density = sum((-1)**j*comb(12,j)*(6-j)**11 for j in range(6))/(2*d*factorial(11))
+    assert density >= x
+    zeros = source["certified_heights"](height)
+    count = len(zeros)
+    bits = ((64*count*x*(x+1))-1).bit_length()
+    scale = 2**bits
+    rounded = []
+    for t in zeros:
+        j = (t*scale+arb(1)/2).floor().unique_fmpz()
+        assert j is not None
+        midpoint = arb(j)/scale
+        rounded.append((midpoint, 2*(d*midpoint).sinc()**12))
+    err_tail = 2*arb(24)**12/(64**10*arb(x)**8)
+    err_round = arb(count)*(x+1)/scale
+    assert err_tail < arb(1)/(64*x) and err_round <= arb(1)/(64*x)
+    running = 1
+    for n in range(2, x+1):
+        f = arb(n).log()
+        spectral = correction(f,d)-sum(w*(f*t).cos() for t,w in rounded)
+        delta = (err_tail+err_round).upper()
+        value = ((spectral+arb(0,delta))*arb(n).sqrt()/density).exp()
+        result = (value+arb(1)/2).floor().unique_fmpz()
+        updated = lcm(running,n)
+        assert result is not None and result == updated//running
+        running = updated
+    print("上限、高度、零点数、小数位数、末项最小公倍数",x,height,count,bits,running)
+
+
+if __name__ == "__main__":
+    verify()
