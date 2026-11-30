@@ -21,6 +21,10 @@ coefficients = (
 
 def gram_matrix(model, height, moment, nodes=(0,960000,1280000,5)):
     phases = model["phases"](acb.zeta_zero(height).imag)
+    return phase_gram_matrix(model, phases, moment, nodes)
+
+
+def phase_gram_matrix(model, phases, moment, nodes):
     stiffness = source["station"]["stiffness"](model, phases, -4)
     identity = acb_mat(19,19)
     for i in range(19):

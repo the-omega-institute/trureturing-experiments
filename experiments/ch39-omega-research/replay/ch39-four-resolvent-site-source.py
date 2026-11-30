@@ -12,6 +12,10 @@ ball, pair = station["ball"],station["pair"]
 
 def inverse_moment(model, height, charge, order):
     phases = model["phases"](acb.zeta_zero(height).imag)
+    return phase_inverse_moment(model, phases, charge, order)
+
+
+def phase_inverse_moment(model, phases, charge, order):
     size = len(model["V"])
     initial = station["stiffness"](model,phases,charge).inv()
     coefficients, inverse = [],[initial]

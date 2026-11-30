@@ -28,12 +28,30 @@ def narrow_pair(ref, cur, floor, trace_sum, low, high, need_prime):
     return bound(values,err), bound(derivs,7*err) if need_prime else arb(0)
 
 
+def matched_phase_row(model, reference, current, ref_logs, logs, center, *, refine=False):
+    interior = sum(model["rho"]*model["theta"](d)/6 for _,_,d,_ in model["edges"])
+    w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*center,117,refine=refine)
+    shifts = charged["flow"]["mass_shifts"](w)
+    slopes = {1:(5/(1+5*w),-25/(1+5*w)**2), 2:(-5/(1-5*w),-25/(1-5*w)**2),
+              3:(-1/(1-w)-4/(1+4*w), -1/(1-w)**2+16/(1+4*w)**2)}
+    parts = []
+    for j,dim in ((1,3),(2,1),(3,3)):
+        charge = charged["charges"][j]
+        ref = full["trace_reader"](model,reference,charge)
+        cur = full["trace_reader"](model,current,charge)
+        trace_sum = (cur(arb(0))+ref(arb(0))+2*interior).upper()
+        floor = (1024*min(ref_logs[j][0].lower(),logs[j][0].lower()).exp()**2).lower()
+        scale = (2*shifts[j]).exp()
+        b,db = slopes[j]
+        parts.append((ref,cur,floor,trace_sum,scale,dim,b,db))
+    return w, parts
+
+
 def matched_rows(heights=(1649,236), *, refine=False, radius_text="1e-8"):
     model, _, _ = charged["equal"]["shell"]()
     def phases(h):
         return model["phases"](full["acb"].zeta_zero(h).imag)
     ref_logs = charged["spectra"](model,35,radius_text=radius_text)
-    interior = sum(model["rho"]*model["theta"](d)/6 for _,_,d,_ in model["edges"])
     rows = []
     centers = {36:("-.4309725","28.6365238"), 236:("-.402443070","28.28389831"),
                1138:("-.425272032","28.56983308"), 1342:("-.443762234","28.77764667"),
@@ -43,21 +61,7 @@ def matched_rows(heights=(1649,236), *, refine=False, radius_text="1e-8"):
                7975:("-.4147667963","28.44110021")}
     for h in heights:
         logs = charged["spectra"](model,h,radius_text=radius_text)
-        w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*centers[h],117,refine=refine)
-        shifts = charged["flow"]["mass_shifts"](w)
-        slopes = {1:(5/(1+5*w),-25/(1+5*w)**2), 2:(-5/(1-5*w),-25/(1-5*w)**2),
-                  3:(-1/(1-w)-4/(1+4*w), -1/(1-w)**2+16/(1+4*w)**2)}
-        parts = []
-        for j,dim in ((1,3),(2,1),(3,3)):
-            charge = charged["charges"][j]
-            ref = full["trace_reader"](model,phases(35),charge)
-            cur = full["trace_reader"](model,phases(h),charge)
-            trace_sum = (cur(arb(0))+ref(arb(0))+2*interior).upper()
-            floor = (1024*min(ref_logs[j][0].lower(),logs[j][0].lower()).exp()**2).lower()
-            scale = (2*shifts[j]).exp()
-            b,db = slopes[j]
-            parts.append((ref,cur,floor,trace_sum,scale,dim,b,db))
-        rows.append((w,parts))
+        rows.append(matched_phase_row(model, phases(35), phases(h), ref_logs, logs, centers[h], refine=refine))
     return rows
 
 
