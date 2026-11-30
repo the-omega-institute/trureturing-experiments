@@ -1,0 +1,62 @@
+"""六处相对标量泡图的吸收谱符号与恢复匹配窗非负性的参考塔权重。"""
+from pathlib import Path
+from runpy import run_path
+
+from flint import acb, arb
+
+ball = run_path(str(Path(__file__).with_name("ch39-four-ball-six-vacuum.py")))
+pair, q = ball["pair"], ball["q"]
+
+
+def absorption(modes,sigma):
+    if sigma.is_zero():
+        return arb(0)
+    total = arb(0)
+    for x,weight in modes:
+        speed_sq = 1-4*x/sigma
+        low,high = max(arb(0),speed_sq.lower()),max(arb(0),speed_sq.upper())
+        total += weight*low.sqrt().union(high.sqrt())
+    return total
+
+
+def verify():
+    heights = (1342,36,1138,1649,2183,236)
+    rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
+    charged = pair["charged"]
+    model = charged["equal"]["shell"]()[0]
+    for h,(_,parts) in zip(heights,rows):
+        towers = []
+        for n in (h,35):
+            modes = []
+            phases = model["phases"](acb.zeta_zero(n).imag)
+            for charge,(_,_,_,_,scale,dim,b,_) in zip((-4,6,2),parts):
+                logs = charged["arc"]["light_levels"](model,phases,charge=charge,scan=(0,16),
+                          heavy_bound=arb(100000),radius_text="1e-12")
+                assert 4*scale*100000>1024
+                for eigenvalue in logs:
+                    x = scale*eigenvalue
+                    modes.append((x,dim*b*b*x*x/(8*arb.pi())))
+            towers.append(modes)
+        target,ref = towers
+        assert absorption(target,q(".99"))-absorption(ref,q("1.01"))>0
+        assert absorption(target,q("36.05"))-absorption(ref,q("35.95")) < -100
+        if h==2183:
+            # 第 10 项是当前 E 的第一模；在开启边界处用区间包围其值。
+            cusp = 4*target[9][0]
+            assert 12<cusp<13 and absorption(target,cusp)<q(".010007")*absorption(ref,cusp)
+        pending = [(arb(0),arb(1024))]
+        count = 0
+        while pending:
+            left,right = pending.pop()
+            # 每座正塔的吸收强度均非减；这一步也覆盖越过开启边界的区间。
+            if absorption(target,left)>=q(".010004")*absorption(ref,right):
+                count += 1
+                continue
+            assert right-left>q("1e-10"), (h,left,right)
+            mid = (left+right)/2
+            pending.extend(((left,mid),(mid,right)))
+        print(h,"完整类时窗所需的目标与参考吸收比下界 0.010004，区间数",count,flush=True)
+
+
+if __name__=="__main__":
+    verify()
