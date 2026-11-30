@@ -33,12 +33,10 @@ def inverse_moment(model, height, charge, order):
     return (-1)**order*inverse[-1]
 
 
-def fit():
-    heights = (1342,36,1138,1649,2183,236)
+def source_system(heights,scales):
     rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
     forces,slopes = zip(*(ball["radial_force_and_slope"](parts) for _,parts in rows))
     model = pair["charged"]["equal"]["shell"]()[0]
-    scales = (49600,51442,54132,58783,66424,78125)
     size = 12
     moments = []
     for h,d in zip(heights,scales):
@@ -48,10 +46,17 @@ def fit():
     products = [M*inverse for M in moments]
     response = arb_mat([[(left*right).trace().real for right in products] for left in products])
     target = arb_mat([[d*a*a*(1+5*w)**16/25] for d,a,(w,_) in zip(scales,forces,rows)])
-    weights = response.solve(target)
-    assert all(v>0 for v in weights.entries()), weights
     for (w,_),a,r in zip(rows,forces,slopes):
         assert -40*a/(1+5*w)-r>arb(".012")
+    return model,inverse,products,response,target
+
+
+def fit():
+    heights = (1342,36,1138,1649,2183,236)
+    scales = (49600,51442,54132,58783,66424,78125)
+    model,inverse,products,response,target = source_system(heights,scales)
+    weights = response.solve(target)
+    assert all(v>0 for v in weights.entries()), weights
     return model,inverse,products,weights
 
 
