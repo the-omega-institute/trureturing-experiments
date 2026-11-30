@@ -18,7 +18,7 @@ def trace_real(matrix):
     return tr.real
 
 
-def clock_curvature(height, charge, site_gauge=False):
+def clock_kernel_and_derivatives(height, charge, site_gauge=False):
     phases = shell["phases"](height)
     clocks = {724: shell["a"], 804: shell["b"]}
     h = shell["matrix"](0, {})
@@ -35,6 +35,11 @@ def clock_curvature(height, charge, site_gauge=False):
     for k in range(1, 20):
         minor = acb_mat([[h[i, j] for j in range(k)] for i in range(k)]).det()
         assert minor.imag.contains(0) and minor.real > 0
+    return h, current, contact
+
+
+def clock_curvature(height, charge, site_gauge=False):
+    h, current, contact = clock_kernel_and_derivatives(height, charge, site_gauge)
     g = h.inv()
     gj = g*current
     seagull = trace_real(g*contact)
