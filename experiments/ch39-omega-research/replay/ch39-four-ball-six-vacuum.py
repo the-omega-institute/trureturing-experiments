@@ -40,21 +40,50 @@ def radial_force_and_slope(parts):
     return force,slope
 
 
+def interpolated_curvatures(z, width, forces, slopes):
+    assert all(a<b for a,b in zip(z,z[1:]))
+    product_prime = [prod(x-y for j,y in enumerate(z) if i!=j) for i,x in enumerate(z)]
+    base = []
+    for i in range(len(z)):
+        # 五次插值多项式在节点的导数，由重心权重计算。
+        derivative = sum((forces[j]-forces[i])*product_prime[i]/((z[i]-y)*product_prime[j])
+                         for j,y in enumerate(z) if i!=j)
+        base.append(derivative/width-slopes[i])
+    return product_prime,base
+
+
+def squared_mass_coordinate(rows, forces, slopes):
+    masses,readings,derivatives = [],[],[]
+    for (w,_),force,slope in zip(rows,forces,slopes):
+        d = (w-1)/(1+4*w)
+        dp, dpp = 5/(1+4*w)**2,-40/(1+4*w)**3
+        first,second = 2*d*dp,2*(dp**2+d*dpp)
+        assert first>0
+        masses.append(d*d)
+        readings.append(force/first)
+        derivatives.append((slope-force*second/first)/first**2)
+    center = (masses[0]+masses[-1])/2
+    width = (masses[-1]-masses[0])/2
+    z = [(y-center)/width for y in masses]
+    z[0],z[-1] = arb(-1),arb(1)
+    product_prime,base = interpolated_curvatures(z,width,readings,derivatives)
+    assert base[-1]<0
+    correction = q(".00000665")
+    curvatures = [v+correction*d/width for v,d in zip(base,product_prime)]
+    for curvature in curvatures:
+        assert curvature>q("2e-7"), curvature
+    print("用右下型平方质量倍率为坐标，六次势的最右端曲率",base[-1].str(6),
+          "七次势的最小曲率下界",min(c.lower() for c in curvatures).str(6),flush=True)
+
+
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True)
     width = q(".025")
     z = [(w+q(".423"))/width for w,_ in rows]
-    assert all(a<b for a,b in zip(z,z[1:]))
     forces,slopes = zip(*(radial_force_and_slope(parts) for _,parts in rows))
-    product_prime = [prod(x-y for j,y in enumerate(z) if i!=j) for i,x in enumerate(z)]
-    base = []
-    for i,h in enumerate(heights):
-        # 五次插值多项式在节点的导数，由重心权重计算。
-        derivative = sum((forces[j]-forces[i])*product_prime[i]/((z[i]-y)*product_prime[j])
-                         for j,y in enumerate(z) if i!=j)
-        base_curvature = derivative/width-slopes[i]
-        base.append(base_curvature)
+    product_prime,base = interpolated_curvatures(z,width,forces,slopes)
+    for i,(h,base_curvature) in enumerate(zip(heights,base)):
         if i in (0,5):
             assert base_curvature < q("-.01"), (h,base_curvature)
         correction = q(".00025")+q(".001")*z[i]
@@ -73,6 +102,7 @@ def verify():
     normalized = eighth*(width*span)**8
     print("共同 C⁸ 势的八阶导数峰值下确界",eighth,"横坐标归一后",normalized,flush=True)
     assert q("5e11")<eighth<q("7e11") and 4<normalized<6
+    squared_mass_coordinate(rows,forces,slopes)
 
 
 if __name__=="__main__":
