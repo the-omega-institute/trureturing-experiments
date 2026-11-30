@@ -12,7 +12,7 @@ native = flow["native"]
 q = flow["q"]
 
 
-def spectra():
+def shell():
     ctx.prec = 384
     native["refresh_geometry"]()
     six = native["six"]
@@ -26,6 +26,10 @@ def spectra():
     def schur(ph):
         return block(model["matrix"](0,ph),light,light)-correction
     actual = model["phases"](acb.zeta_zero(36).imag)
+    return model, schur, actual
+
+
+def equal_determinant(schur, actual):
     target = schur(actual).det().real
     def phases(u):
         return {724:acb(-1),804:acb(0,arb.pi()*u).exp()}
@@ -52,6 +56,11 @@ def spectra():
     local = (schur(other).inv()[0,0]-schur(actual).inv()[0,0]).real
     assert not local.contains(0)
     print("另一相位减原相位的第零站势导数", local.str(15), flush=True)
+    return other
+
+
+def spectra(phases):
+    six = native["six"]
     grids = six["grids"](37257,(632,804))+six["grids"](78597,(632,724,804))
     refs = [six["spectrum"](g,35,far) for g,far in grids]
     units = [sum(x.log() for x in row[:9])/9 for row in refs]
@@ -65,26 +74,25 @@ def spectra():
             high.extend(logs[9:])
         assert len(low) == 117
         return low, min(x.lower() for x in high)
-    return [levels(ph) for ph in (actual, other)]
+    return [levels(ph) for ph in phases]
 
 
-def verify():
-    tables = spectra()
+def root_boxes(tables, *, resolution=64, rw_text="1e-12", rl_text="3e-11"):
     ctx.prec = 160
     roots = []
     for mass in tables:
         w, length = q("-.2495402729"), q("24.2058155715")
         rows = transverse["crossing"]["projectors"]
         for _ in range(2):
-            end = taylor["end"](mass,w,length)
+            end = taylor["end"](mass,w,length,resolution)
             ds = [flow["dot"](row,end) for row in rows]
             w, length = (w-ds[0]).mid(), (length-ds[1]).mid()
         derivatives = transverse["sensitivity"](mass,flow["hull"]("-.251","-.249"),
                                                  flow["hull"]("24.15","24.27"))
         (a,c), (b,d) = derivatives
         assert a < 0 and c < 0 and b < 0 and d > 0
-        rw, rl = radius = (q("1e-12"), q("3e-11"))
-        end = taylor["end"](mass,w,length)
+        rw, rl = radius = (q(rw_text), q(rl_text))
+        end = taylor["end"](mass,w,length,resolution)
         for i,row in enumerate(rows):
             norm = sum(abs(int(i==j)-row[0]*u-row[2]*v)*radius[j]/radius[i]
                        for j,(u,v) in enumerate(derivatives))
@@ -94,6 +102,12 @@ def verify():
         assert q("-.25") < wb < q("-.249") and q("24.15") < lb < q("24.27")
         roots.append((wb,lb))
         print("已包围的唯一参数中心",w.str(19),length.str(19),flush=True)
+    return roots
+
+
+def verify():
+    _, schur, actual = shell()
+    roots = root_boxes(spectra((actual, equal_determinant(schur, actual))))
     dw = roots[1][0]-roots[0][0]
     dl = roots[1][1]-roots[0][1]
     dq = 1000*roots[0][1].exp()*dl.expm1()
