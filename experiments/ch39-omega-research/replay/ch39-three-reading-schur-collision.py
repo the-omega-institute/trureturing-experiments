@@ -67,6 +67,27 @@ def verify():
     assert q("9.325e-11") < dw < q("9.330e-11") and -22377 < dq < -22323
 
 
+def two_pair_box(functions, seed):
+    def mismatch(point):
+        left, a = fiber["evaluate"](functions, point[:2])
+        right, b = fiber["evaluate"](functions, point[2:])
+        residual = arb_mat([[u-v] for u,v in zip(left,right)])
+        jac = arb_mat([[a[i,0],a[i,1],-b[i,0],-b[i,1]] for i in range(4)])
+        return residual, jac
+    return root_box(mismatch, seed)
+
+
+def verify_two_ports():
+    _, schur, ref = fiber["equal"]["shell"]()
+    functions = fiber["fourier"](schur, ref, sites=(0,1), pairs=((0,1),))
+    box, det = two_pair_box(functions, (".2612363", "1.0709829", "1.0702816", ".2621334"))
+    assert box[0] < box[2]
+    print("行列式、两个同站和站间强度均相同", [v.str(16) for v in box], det.str(12))
+    dw, dq = scale_difference(phases(box[:2]), phases(box[2:]), ("-.25026725", "24.2189555"))
+    assert fiber["q"]("9.274e-10") < dw < fiber["q"]("9.275e-10")
+    assert -125885 < dq < -125831
+
+
 def verify_all_sites():
     model, schur, ref = fiber["equal"]["shell"]()
     q = fiber["q"]
@@ -79,14 +100,7 @@ def verify_all_sites():
     assert all(i < 6 <= j < 9 for i,j,d,_ in model["edges"] if d in (724,804))
     functions = fiber["fourier"](schur, ref, sites=(0,1,6))
 
-    def mismatch(point):
-        left, a = fiber["evaluate"](functions, point[:2])
-        right, b = fiber["evaluate"](functions, point[2:])
-        residual = arb_mat([[u-v] for u,v in zip(left,right)])
-        jac = arb_mat([[a[i,0],a[i,1],-b[i,0],-b[i,1]] for i in range(4)])
-        return residual, jac
-
-    box, det = root_box(mismatch, (".002664", ".446718", "1.552891", "1.996945"))
+    box, det = two_pair_box(functions, (".002664", ".446718", "1.552891", "1.996945"))
     assert box[0] < box[2]
     left, right = phases(box[:2]), phases(box[2:])
     transmission = abs(schur(left).inv()[0,1])**2-abs(schur(right).inv()[0,1])**2
@@ -100,3 +114,4 @@ def verify_all_sites():
 if __name__ == "__main__":
     verify()
     verify_all_sites()
+    verify_two_ports()

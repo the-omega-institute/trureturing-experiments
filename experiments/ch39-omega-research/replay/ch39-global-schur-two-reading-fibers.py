@@ -22,12 +22,13 @@ SEEDS = {
 }
 
 
-def fourier(schur, actual, *, sites=(0,)):
+def fourier(schur, actual, *, sites=(0,), pairs=()):
+    deletions = [(site,) for site in sites] + list(pairs)
     def determinants(phase):
         s = schur(phase)
         result = [s.det().real]
-        for site in sites:
-            keep = [i for i in range(9) if i != site]
+        for deleted in deletions:
+            keep = [i for i in range(9) if i not in deleted]
             minor = type(s)([[s[i,j] for j in keep] for i in keep])
             result.append(minor.det().real)
         return result
