@@ -73,6 +73,20 @@ def verify():
     combined = [(a.min(c).lower(),b.max(d).upper()) for (a,b),(c,d) in zip(*boxes,strict=True)]
     spacing = min((new[0]-old[1]).lower() for old,new in zip(combined,combined[1:]))
     assert spacing > arb(".00053694")
+    # 正的非单调二次读出。把各谱区间移到响应轴，以区间右端排序找互不相交的像。
+    quadratic = []
+    for lower, upper in combined:
+        band = lower.union(upper)
+        result = 1 + (band - 2)**2
+        quadratic.append((result.lower(), result.upper()))
+    last = None
+    separated = 0
+    for lower, upper in sorted(quadratic, key=lambda interval: interval[1]):
+        if last is None or lower > last:
+            last = upper
+            separated += 1
+    assert separated >= 36
+    print("二次读出 1+(x−2)² 的可分强度档数下界", separated)
     picks = ((0,0,0,0),(4,12,1,9),(4,11,3,9),(5,6,5,5))
     four = [combined[CHAIN.index(k)] for k in picks]
     gaps = [(right[0]-left[1]).lower() for left,right in zip(four,four[1:])]
