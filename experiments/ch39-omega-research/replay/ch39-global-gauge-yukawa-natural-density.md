@@ -2,7 +2,7 @@
 
 固定十九站贝伦德壳、第 35 枚实际正零点参考塔、十二份目标塔及原五链 $13^4$ 物质格。令 $E$ 为全部双角相位中满足下列两项的集合：三支逆规范耦合在闭窗 $-0.45\le w\le-0.40$、$10^{15}\le\mu=1000e^L\le10^{16}$ GeV 内恰有一组共同交点 $(w,L)$，并且原平坦零动量单态的最低模强度 $J>0.49196$。采用原来的基态等权制备。计数按不同的参数对；边上的解也计入，切触解只计一组。[模型窗与已认证的开通区域](ch39-joint-gauge-yukawa-rh-density.md)
 
-在 RH 下，沿按高度计重的正零点取样，**整个条件的自然密度存在，等于 $D=\operatorname{area}(E)/(2\pi)^2$**。六个不交的完整阳性方盒给出下界。把环面分成 $128^2$ 个等面积格，其中 $15068$ 个整格在整个闭参数窗内都没有规范交点，两端合起来给出 $146\times10^{-6}/\pi^2\le D\le329/4096$。全环面面积的精确数值仍待积分。对于任意非负整数序列 $k_N=o(\log N)$，在前 $N$ 个起点中，要求其后连续 $k_N$ 枚连同起点都满足同一条件，起点比例仍趋于 $D$。[无交点相位盒](ch39-continuous-gauge-yukawa-local-exclusion.md) · [反号同谱与短窗论证](ch39-consecutive-zeros-joint-gauge-yukawa.md)
+用经典 RH 定理，沿按高度计重的正零点取样，**整个条件的自然密度存在，等于 $D=\operatorname{area}(E)/(2\pi)^2$**。六个不交的完整阳性方盒给出下界。把环面分成 $128^2$ 个等面积格，其中 $15068$ 个整格在整个闭参数窗内都没有规范交点，两端合起来给出 $146\times10^{-6}/\pi^2\le D\le329/4096$。全环面面积的精确数值仍待积分。对于任意非负整数序列 $k_N=o(\log N)$，在前 $N$ 个起点中，要求其后连续 $k_N$ 枚连同起点都满足同一条件，起点比例仍趋于 $D$。[无交点相位盒](ch39-continuous-gauge-yukawa-local-exclusion.md) · [反号同谱与短窗论证](ch39-consecutive-zeros-joint-gauge-yukawa.md)
 
 ## 全部阈值都在正规流域内
 
@@ -25,6 +25,9 @@ $$
 物质模型只含有限个动量。希格斯得分、完整最低投影、Wilson 核的符号 $H(H^2)^{-1/2}$、左余域最低投影及迹强度都在可逆核域上可定义；谱简并时使用完整子空间。若某个 Wilson 核奇异，将该相位从定义域中去掉。每个核行列式均为实解析函数，而第 12546 格已有全格正核隙，故单个行列式不恒为零。异常集是有限个面积为零的解析零集的并，不改变任一密度。于是 $E$ 在二维环面中的相对边界维数至多为一，边界面积为零。这里用到限制解析结构的胞腔分解。 [全格 Wilson 核隙](ch39-second-left-band-three-levels.py) · [次解析几何与胞腔分解](https://doi.org/10.1017/CBO9780511525919)
 
 ## 真实零点、平滑中点与逐编号差异
+
+这里用到经典黎曼猜想的两个具体后果。将朗道零点和中的 $x^\rho$ 写成 $\sqrt{x}e^{i\gamma\log x}$，就能把零点和转成双钟各个非零整数频率的平均；在两个角的代数性质给定后，这一步用于证明相位等分布。比较同编号的真实高度与平滑高度时，使用 RH 上零点计数余项 $S(t)$ 的界。trureturing 在固定版本中给出声明 `riemannHypothesis : RiemannHypothesis`。冻结记录列出的三个公理为 `Classical.choice`、`Quot.sound`、`propext`。本文的两圈流、相位可行集及其密度推导由上述模型论证与区间复算支持。[经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/102677d221060afbef9b25335940fc4745927f74/D5/S3/Zeros/GRH.lean#L18) · [所钉声明的冻结记录](https://github.com/the-omega-institute/trureturing/blob/102677d221060afbef9b25335940fc4745927f74/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
 
 两条壳钟在 RH 上的零点等分布给 $E$ 的编号比例以其归一化面积为极限。以平滑计数中点 $g_n$ 对照时，RH 上的 $S(t)$ 界给 $\gamma_n-g_n=o(1)$。若真实零点的双角距 $\partial E$ 超过 $\varepsilon$，当两套相位之差小于 $\varepsilon$ 时，这个编号在两套输入中的分类相同。边界邻域仍可定义，其面积随 $\varepsilon$ 下降到零。因此**真实与平滑输入在同一编号上对此联合判据作出不同分类的自然密度为零**。有限窗中已认证的个别规范根与强度仍可有实质差异。[平滑计数与 RH 高度误差](ch39-consecutive-zeros-joint-gauge-yukawa.md) · [有限高度对照](零点相对平滑计数的偏移如何改变规范交点.md)
 
