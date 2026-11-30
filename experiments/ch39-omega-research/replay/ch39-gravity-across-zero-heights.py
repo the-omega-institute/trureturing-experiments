@@ -43,6 +43,7 @@ def verify():
     print("35 至 43 枚的互异阈值", len(total))
     print("八个目标高度共用的最小总标量权", len(total))
     print("八个高度同时固定规范背景所需的带电、中性权", len(all_target), len(all_reference))
+    return ordered
 
 
 if __name__ == "__main__":
