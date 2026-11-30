@@ -6,7 +6,7 @@ source = run_path(str(Path(__file__).with_name("ch39-common-color-background.py"
 six = source["six"]
 
 
-def verify():
+def geometry():
     source["native"]["refresh_geometry"]()
     grids = six["grids"](37257, (632, 804)) + six["grids"](78597, (632, 724, 804))
     heights = range(36, 44)
@@ -23,13 +23,18 @@ def verify():
             for value in values:
                 locations.add(len(coordinates))
                 coordinates.append(unit/value)
+    return coordinates, ref_locations, targets
+
+
+def verify():
+    coordinates, ref_locations, targets = geometry()
     ordered = sorted(coordinates, key=lambda x: x.mid())
     assert ordered[0] > 0 and all(a < b for a, b in zip(ordered, ordered[1:]))
     total = set(range(len(ordered)))
     all_reference = set.union(*ref_locations)
     all_target = total - all_reference
     assert len(total) == 4212 and len(all_target) == 3744
-    for h in heights:
+    for h in targets:
         height_target = set.union(*targets[h])
         excluded = (all_target - height_target)
         # 非活跃位置在约束中是公共项，可以分给任一种标量。
