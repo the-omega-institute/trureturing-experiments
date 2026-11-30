@@ -19,7 +19,7 @@ def polar(A):
     return A*Q*D*Q.inv()
 
 
-def verify():
+def spectra_at(heights, *, shared_character=False):
     model = inv["pair"]["charged"]["equal"]["shell"]()[0]
     table = inv["band_table"](model)
     char = {pow(2,k,13):k%3 for k in range(12)}
@@ -41,11 +41,8 @@ def verify():
             spectrum.append((z.real,sector,bra))
     spectrum.sort(key=lambda row:float(row[0].mid()))
     assert len(spectrum)==19 and all(a[0]<b[0] for a,b in zip(spectrum,spectrum[1:]))
-    heights = [36,*joint["gw"]["returns"]["expected_ratios"]]
     times = {h:acb.zeta_zero(h).imag for h in heights}
     roots = [acb(0,2*arb.pi()*k/13).exp() for k in range(13)]
-    best = {h:[] for h in heights[1:]}
-    unrestricted = {h:[] for h in heights[1:]}
     for perm in permutations(range(3)):
         maps = []
         for V,terms in zip(low,src):
@@ -60,9 +57,10 @@ def verify():
                 row = bra*maps[sector]
                 terms = src[sector]
                 weight = arb(0)
-                for n in {label[2] for label,_,_ in terms}:
+                groups = (None,) if shared_character else {label[2] for label,_,_ in terms}
+                for n in groups:
                     amplitude = sum(row[0,i]*b*acb(0,T*g).exp() for i,(label,g,b) in enumerate(terms)
-                                    if label[2]==n)
+                                    if n is None or label[2]==n)
                     weight += abs(amplitude)**2
                 assert weight>0
                 levels.append(weight)
@@ -70,6 +68,14 @@ def verify():
                 values.append(total)
             cumulative[h] = values
             layers[h] = levels
+        yield perm,cumulative,layers
+
+
+def verify():
+    heights = [36,*joint["gw"]["returns"]["expected_ratios"]]
+    best = {h:[] for h in heights[1:]}
+    unrestricted = {h:[] for h in heights[1:]}
+    for _,cumulative,layers in spectra_at(heights):
         for h in best:
             best[h].extend(v/base for v,base in zip(cumulative[h],cumulative[36]))
             ratios = [v/base for v,base in zip(layers[h],layers[36])]
