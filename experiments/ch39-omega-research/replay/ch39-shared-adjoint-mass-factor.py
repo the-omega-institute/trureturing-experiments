@@ -66,6 +66,13 @@ def verify():
             min_heavy=tenth if min_heavy is None else min(min_heavy,tenth)
     print("最大第九层与最小第十层质量除以匹配尺度",max_light.str(12),min_heavy.str(12))
     assert max_light<1 and min_heavy>1
+    upper = p.sqrt()+2
+    tested_low = min(multipliers)
+    tested_high = max(multipliers)
+    assert arb(5)/4 < p and tested_low < arb(1)/2 < upper < tested_high
+    assert tested_low < h/upper and 2*h < tested_high
+    print("无需预设开启数的 U/E 倍率上界、D 倍率的包围",
+          upper.str(12),(h/upper).str(12),(2*h).str(12))
 
 
 if __name__=="__main__":
