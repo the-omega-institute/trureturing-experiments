@@ -106,6 +106,10 @@ def verify(workers):
     low_threshold, high_threshold = arb("7e-17"), arb("1.6e-22")
     assert error < low_threshold < low_small-error
     assert error < high_threshold < expected[1]-error
+    # 高窗素数权逐角大于等于低窗素数权，原统一小角壳下界也适用。
+    margin = error + arb("4.7e-23")
+    assert margin < arb("1e-22") < expected[1]-margin
+    assert expected[1]+margin < arb("1e-16") < low_small-margin
     count = count_zeros(HEIGHT)
     assert count == 72152
     print("正零点", count, "截止", HEIGHT, "两项统一尾界", error.str(14), flush=True)
