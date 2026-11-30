@@ -24,4 +24,4 @@ $$
 
 在这两根轴上，$z=\cos\alpha\cos\beta+c\sin\alpha\sin\beta$。首行用 $(\alpha,\beta)\mapsto(-\alpha,\beta)$。第二行固定 $\alpha$，写 $A=\cos\alpha+i c\sin\alpha$，便有 $z=|A|\cos(\beta-\arg A)$。用 $\beta'=2\arg A-\beta$ 精确保持 $x,z$。第三行交换两只钟的角色便精确保持 $y,z$。这里 $c>0$ 保证所用复数从不为零。每次删去的那项在两端都经区间核验不同。每个第二端由连续相位方程给出。[三组等式与全格重放](ch39-three-weak-characters-yukawa.py) · [实际编号的高度与真值](ch39-yukawa-strength-holdout16-results.tsv)
 
-三项的必要性针对这三个母核比较量的子集。这个结果把已有的同时共轭判据接到了固定物质顶角；由统一主联络选择各表示、确定作用系数以及推出三代耦合仍然开放。
+三项的必要性针对这三个母核比较量的子集。这个结果把已有的同时共轭判据接到了固定物质顶角；由统一主联络选择各表示、确定作用系数以及推出三代耦合仍然开放。 [两个有理圆参数的显式开闭见证及有限代数算法](ch39-algebraic-three-anchor-yukawa.md)
