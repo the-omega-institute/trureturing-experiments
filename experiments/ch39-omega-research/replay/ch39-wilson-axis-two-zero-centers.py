@@ -26,7 +26,7 @@ def recover(first, second, z, t):
     return ratio, gain
 
 
-def verify():
+def verify(indices=(35,39)):
     ctx.prec = 160
     a,b = native["shell"]["a"],native["shell"]["b"]
     width = b-a
@@ -52,9 +52,12 @@ def verify():
     for h in heights:
         x,y = (a*h).sin()**2, (b*h).sin()**2
         inputs.append(8*shape*x*y*(1+2*(x+y)-4*shape*x*y)-(8*shape-9*shape**2/2))
-    rows, readings = [], []
-    for index in (35,39):
+    assert indices[:2] == (35,39)
+    rows, readings, centers = [], [], []
+    for index in indices:
         center = acb.zeta_zero(index).imag
+        assert 0 < center < cutoff
+        centers.append(center)
         sigma = arb(cutoff+1)
         xi = 1/sigma+1/(sigma-1)-arb.pi().log()/2+(sigma/2).digamma()/2
         tail = ((1+(1+arb(1)/cutoff)**2)*cutoff*xi*(step/2).cosh()**12
@@ -89,7 +92,7 @@ def verify():
         difference = expected-(row[0]*reflected+row[1]*reflected**2)
         if index == 35:
             assert arb("-.00001144") < difference < arb("-.00001142")
-        else:
+        elif index == 39:
             assert arb(".000000677") < difference < arb(".000000679")
         assert abs(expected-observed)<error
         assert error < arb("1e-12")
@@ -98,10 +101,10 @@ def verify():
         print(index,"一次、二次系数、有限读数、临界带尾界", *(v.str(14) for v in (*row,observed,error)))
     det = rows[0][0]*rows[1][1]-rows[0][1]*rows[1][0]
     assert abs(det) > arb(".0004")
-    inferred, gain = recover(*rows,*readings)
+    inferred, gain = recover(*rows[:2],*readings[:2])
     assert abs(inferred-shape) < arb("1e-7") and abs(gain-1) < arb("1e-6")
     noise = arb(0,arb("1e-9"))
-    noisy, gain = recover(*rows,*(v+noise for v in readings))
+    noisy, gain = recover(*rows[:2],*(v+noise for v in readings[:2]))
     assert abs(noisy-shape) < arb(".000044")
     print("正零点数、系数行列式、恢复平方正弦、每次另加十亿分之一的误差",
           len(heights),det.str(13),inferred.str(13),abs(noisy-shape).upper().str(13))
@@ -117,6 +120,7 @@ def verify():
     assert other-direct > arb(".00235")
     print("原轴标量两站半迹、窄窗简并的另一几何及其差",
           direct.str(14),other.str(14),(other-direct).str(14))
+    return centers, readings, width
 
 
 if __name__=="__main__":
