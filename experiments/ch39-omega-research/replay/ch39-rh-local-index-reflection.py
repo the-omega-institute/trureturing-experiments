@@ -1,5 +1,7 @@
 """精确核验单纯形坐标对换的自旋提升及两种取向背景的逐边关系。"""
 from itertools import product
+from pathlib import Path
+from runpy import run_path
 import sympy as sp
 
 
@@ -24,6 +26,14 @@ def verify():
         reflected = [(-y,0),(x,0),(0,-z),(0,w),(0,0)]
         for j,k in enumerate(perm):
             assert angles[j] == reflected[k]
+    closed = run_path(str(Path(__file__).with_name("ch39-closed-five-link-three-clock38.py")))
+    edges, _ = closed["paths"]()
+    for field, axes, slopes in ((0,(0,1,3,2,4),(3,3,0,0,3)), (1,(1,0,2,3,4),(0,0,2,2,2))):
+        assert tuple(max(abs(v[field]) for (_,k),v in edges.items() if k==j) for j in range(5)) == slopes
+        for (x,j), value in edges.items():
+            image = tuple(x[k] for k in axes[:4])
+            assert edges.get((image,axes[j]), (0,0))[field] == value[field]
+    print("严格闭合的两条单钟轴逐边满足反射；两角的总扰动系数为 9、6")
     print("五步系数在对换下同时变号，144 站整数角系数逐项对应")
 
 
