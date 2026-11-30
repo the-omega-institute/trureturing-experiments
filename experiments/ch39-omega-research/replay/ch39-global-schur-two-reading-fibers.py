@@ -1,5 +1,6 @@
-"""在整张双钟环面上清点第 36 枚的行列式与第零站响应的逆像。"""
+"""在整张双钟环面上清点第 36 至 43 枚的行列式与第零站响应的逆像。"""
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 from runpy import run_path
 
@@ -7,6 +8,18 @@ from flint import acb, arb, arb_mat
 
 equal = run_path(str(Path(__file__).with_name("ch39-equal-determinant-two-loop.py")))
 q = equal["q"]
+
+# 用 π 的百万分之一列出粗略中心。存在性、互异性和有没有漏根均另作区间验证。
+SEEDS = {
+    36: [(978100, 1004956), (996303, 1022334)],
+    37: [(685452, 766886), (1246389, 1306206)],
+    38: [(311349, 416622), (417171, 311816), (1582743, 1688003), (1687163, 1582671)],
+    39: [(1921096, 72068), (1924234, 75235)],
+    40: [(127925, 306840), (297165, 107639), (1691593, 1869001), (1888913, 1701250)],
+    41: [(299767, 501898), (508946, 305175), (1498577, 1701111), (1695542, 1492517)],
+    42: [(727390, 987293), (1032189, 1274308)],
+    43: [(711168, 1028056), (997882, 1294329)],
+}
 
 
 def fourier(schur, actual, *, sites=(0,)):
@@ -65,7 +78,7 @@ def evaluate(functions, center):
     return val, arb_mat(rows)
 
 
-def cover(functions, centers, radius, tolerance=0):
+def certify_root_boxes(functions, centers, radius):
     for center in centers:
         values, jac = evaluate(functions,center)
         left = arb_mat([[jac[i,j] for j in range(2)] for i in range(2)]).inv()
@@ -74,6 +87,10 @@ def cover(functions, centers, radius, tolerance=0):
             # 行和范数控制根盒自映射和整盒导数收缩。
             lipschitz = sum(abs(left[i,j])*functions[j][2] for j in range(2))
             assert abs(residual)/radius+lipschitz*radius < 1
+
+
+def cover(functions, centers, radius, tolerance=0):
+    certify_root_boxes(functions, centers, radius)
     # [0,2]² 的每个叶格，要么有一条读数严格排除，要么属于已证单根盒。
     counts = Counter()
     stack = [(0,0,0)]
@@ -96,20 +113,41 @@ def cover(functions, centers, radius, tolerance=0):
     return counts
 
 
+def check_fiber(functions, seeds, schur, radius):
+    centers = []
+    readings = []
+    narrow = q("1e-18")
+    for seed in seeds:
+        point = [arb(v)/10**6 for v in seed]
+        for _ in range(3):
+            residual, jac = evaluate(functions, point)
+            step = jac.solve(arb_mat([[v] for v in residual])).entries()
+            point = [(u-s).mid() for u,s in zip(point, step)]
+        assert all(radius < v < 2-radius for v in point)
+        centers.append(point)
+        box = [v+arb(0,narrow) for v in point]
+        phases = {d:acb(0,arb.pi()*u).exp() for d,u in zip((724,804),box)}
+        readings.append(schur(phases).inv()[1,1].real)
+    for a,b in combinations(centers, 2):
+        assert any(abs(x-y) > 2*radius for x,y in zip(a,b))
+    certify_root_boxes(functions, centers, narrow)
+    leaves = cover(functions, centers, radius)
+    gaps = [abs(a-b) for a,b in combinations(readings,2)]
+    assert all(g > q("9.32e-7") for g in gaps)
+    return leaves, min(g.lower() for g in gaps)
+
+
 def verify():
-    model, schur, actual = equal["shell"]()
+    model, schur, _ = equal["shell"]()
     for height in range(36, 44):
         actual = model["phases"](acb.zeta_zero(height).imag)
         center = [actual[d].arg()/arb.pi() for d in (724,804)]
         center = [v if v>0 else v+2 for v in center]
         functions = fourier(schur, actual, sites=(0,1))
         radius = arb(1)/32768
-        if height == 36:
-            alternative = [q(".978099920367836546"),q("1.00495636083734026")]
-            assert all(radius < v < 2-radius for v in center+alternative)
-            assert abs(center[0]-alternative[0]) > 2*radius
-            print("第36枚双读数、两个根盒", dict(cover(functions[:2],[center,alternative],radius)),
-                  flush=True)
+        leaves, gap = check_fiber(functions[:2], SEEDS[height], schur, radius)
+        print(height, "双读数相位数", len(SEEDS[height]), dict(leaves),
+              "第一站任意两支的最小绝对差下界", gap.str(13), flush=True)
         print(height, "三读数、唯一根盒",dict(cover(functions,[center],radius,q("1.01e-8"))),flush=True)
 
 
