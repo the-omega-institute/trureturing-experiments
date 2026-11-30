@@ -59,6 +59,17 @@ def verify():
     reference = {724:acb(1),804:acb(1)}
     baseline = observed_minors(schur(reference))
     functions = fiber["fourier"](schur, reference, sites=SITES, pairs=PAIRS)
+    def read(z, w):
+        observed = observed_minors(schur({724:z,804:w}))
+        ratios = [a/b for a,b in zip(observed, baseline)]
+        return [ratios[0]-1]+[v-ratios[0] for v in ratios[1:]]
+
+    contraction, inverse_norm = certify_decoder(functions, read)
+    assert contraction < arb(413)/1000
+    assert inverse_norm < 258000
+
+
+def certify_decoder(functions, read):
     constants, scales, products, matrix, max_input = suggest_decoder(functions)
 
     # 原行列式或主子式每角次数至多九，二次式的次数至多十八。
@@ -68,9 +79,7 @@ def verify():
     for z in roots:
         row = []
         for w in roots:
-            observed = observed_minors(schur({724:z,804:w}))
-            ratios = [a/b for a,b in zip(observed, baseline)]
-            readings = [ratios[0]-1]+[v-ratios[0] for v in ratios[1:]]
+            readings = read(z, w)
             x = [(v-c)/s for v,c,s in zip(readings,constants,scales)]
             basis = x+[x[i]*x[j] for i,j in products]
             h = (matrix*arb_mat([[v] for v in basis])).entries()
@@ -89,12 +98,13 @@ def verify():
         bounds.append(bound.upper())
     contraction = max(bounds)
     print("二次读数减时钟的弦距离 Lipschitz 上界", [v.str(10) for v in bounds])
-    assert contraction < arb(413)/1000
+    if not contraction < 1:
+        raise ValueError(f"误差变化上界 {contraction} 尚不足以辨认整个环面")
     row_norms = [sum(abs(matrix[i,j]) for j in range(matrix.ncols())) for i in range(4)]
     output_norm = max((a*a+b*b).sqrt().upper() for a,b in zip(row_norms[::2],row_norms[1::2]))
     inverse_norm = output_norm*max(arb(1),2*max_input)/(1-contraction)
-    print("两组归一化主子式读数之间的相位弦距离放大上界", inverse_norm.str(12))
-    assert inverse_norm < 258000
+    print("两组归一化读数之间的相位弦距离放大上界", inverse_norm.str(12))
+    return contraction, inverse_norm
 
 
 if __name__ == "__main__":
