@@ -1,6 +1,6 @@
 # Natural density of the finite-stiffness gauge fit
 
-Assume RH and the two-clock Landau–Weyl equidistribution of the positive zeta zeros counted with analytic multiplicity. On the native $R=76$, $M_X=5\times10^{15}$ GeV one-loop branch $30.21<L<30.33$, let $d_{\rm all}$ be the natural density of zeros giving the five three-generation cuts and matching for every electroweak input in the box. Let $d_{\rm some}$ allow any one such input. Each input can use its own scale and strong input in the measured interval, with positive common coupling. Both natural densities exist for the actual height-dependent radial conductance, and
+Use the proved critical-line theorem for the nontrivial zeta zeros. The density argument also uses two-clock Landau–Weyl equidistribution of the positive zeros counted with analytic multiplicity. On the native $R=76$, $M_X=5\times10^{15}$ GeV one-loop branch $30.21<L<30.33$, let $d_{\rm all}$ be the natural density of zeros giving the five three-generation cuts and matching for every electroweak input in the box. Let $d_{\rm some}$ allow any one such input. Each input can use its own scale and strong input in the measured interval, with positive common coupling. Both natural densities exist for the actual height-dependent radial conductance, and
 $$
  1/16384\ \le d_{\rm all}\ \le d_{\rm some}\ \le 44486/16777216 .
 $$

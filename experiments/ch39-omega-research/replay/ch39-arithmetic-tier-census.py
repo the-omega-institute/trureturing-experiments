@@ -442,18 +442,18 @@ def classification(scripts):
     assert "0.2976" in (R / "每腿至多两次邻边输运时第九项即解除三零点共同系数的质量比障碍.md").read_text(encoding="utf-8")
     assert "Q(3141,1000)" in SOURCES["ch39-shell-bulk-parent-couplings.py"] and "Q(22,7)" in SOURCES["ch39-shell-bulk-parent-couplings.py"]
     assert "1.72781" in (R / "六项算术时间强迫的第八至第十二项二进制码.md").read_text(encoding="utf-8")
-    # Quoted anchors of the RH/zero-count section must be present in the cited sources.
+    # The RH and zero-count claims must have matching anchors in the current sources.
     for name, text in (("ch39-scale-weight-contrast.py", "0.28 log(t)"),
                        ("Ω复算说明.md", "t[log(t/(2π))−1]/(2π)+7/8"),
                        ("Ω复算说明.md", "Brent、Platt、Trudgian"),
                        ("Ω复算说明.md", "0.00093642<W<0.00771815"),
-                       ("Ω复算说明.md", "由 RH 下完成 ξ 函数的乘积展开"),
-                       ("Ω复算说明.md", "在 RH 下，经典的 ξ 函数对数导数恒等式给出全部正零点的权重和"),
+                       ("Ω复算说明.md", "由临界线上配对的 ξ 函数乘积展开"),
+                       ("Ω复算说明.md", "由已证的临界线结论与经典的 ξ 函数对数导数恒等式，得到全部正零点的权重和"),
                        ("Ω复算说明.md", "由 RH 的成对零点表示得到"),
                        ("Ω复算说明.md", "黎曼–冯·曼戈尔特零点计数公式"),
-                       ("ch39-双时钟的三代手征环面.md", "由 RH 和完成函数的对称 Hadamard 乘积"),
+                       ("ch39-双时钟的三代手征环面.md", "由已证的临界线结论和完成函数的对称 Hadamard 乘积"),
                        ("ch39-双时钟的三代手征环面.md", "经典 RH 给 $\\rho(1-\\rho)=1/4+\\gamma^2$"),
-                       ("三窗味概率下CP亏额与Vcb偏移之比的双侧界.md", "RH 下的双钟联合等分布"),
+                       ("三窗味概率下CP亏额与Vcb偏移之比的双侧界.md", "双钟沿正零点的联合等分布"),
                        ("两步质量读数下容许秩含二三四时五荷一致的三代费米能级窗为空而全环面共同两步分界只剩秩15.md", "零点相位在环面上稠密"),
                        ("ch39-零点与标准模型规范群积分.md", "Landau 零点显式公式"),
                        ("ch39-双时钟的三代手征环面.md", "Guinand–Weil 显式公式")):
