@@ -26,7 +26,7 @@ def stiffness(model,phases,charge):
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
-    forces = [ball["radial_force_and_slope"](parts)[0] for _,parts in rows]
+    forces,slopes = zip(*(ball["radial_force_and_slope"](parts) for _,parts in rows))
     model = pair["charged"]["equal"]["shell"]()[0]
     weights = (241890,138429,-592270,0,0,27415)
     for j,charge in enumerate((-4,6,2)):
@@ -54,6 +54,16 @@ def verify():
     upper = (high-low)/(high+low)
     assert q(".18453")<lower<upper<q(".18455"), (lower,upper)
     print("有限能量站点制备的六点最优最大平方谱力误差在 18.453% 与 18.455% 之间",flush=True)
+    for h,(w,parts),a,r in zip(heights,rows,forces,slopes):
+        loop_speed = -8/(1+4*w)
+        fisher_speed = max((db/b+max(arb(0),2*b)).upper() for _,_,_,_,_,_,b,db in parts)
+        loop_deficit = r-a*loop_speed
+        fisher_deficit = r-a*fisher_speed
+        assert loop_deficit>q(".091") and fisher_deficit>q(".070")
+        assert loop_deficit/a**2>1010 and fisher_deficit/a**2>649
+        assert 2*fisher_deficit/a>q("20.6")
+        print(h,"独立标量圈和 Fisher 动能的驻点曲率负缺口分别超过",
+              loop_deficit.lower().str(6),fisher_deficit.lower().str(6),flush=True)
 
 
 if __name__=="__main__":
