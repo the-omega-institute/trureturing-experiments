@@ -19,11 +19,24 @@ def absorption(modes,sigma):
     return total
 
 
+def dispersion_slope(modes):
+    # 把有限窗中的虚部除以 πσ² 积分；单模可在阈值起解析积分。
+    slope = arb(0)
+    for x,weight in modes:
+        speed_sq = 1-4*x/1024
+        if speed_sq>0:
+            slope += weight*speed_sq*speed_sq.sqrt()/(6*arb.pi()*x)
+        else:
+            assert speed_sq<0
+    return slope
+
+
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True,radius_text="1e-12")
     charged = pair["charged"]
     model = charged["equal"]["shell"]()[0]
+    moments = []
     for h,(_,parts) in zip(heights,rows):
         towers = []
         for n in (h,35):
@@ -38,6 +51,7 @@ def verify():
                     modes.append((x,dim*b*b*x*x/(8*arb.pi())))
             towers.append(modes)
         target,ref = towers
+        moments.append((dispersion_slope(target),dispersion_slope(ref)))
         assert absorption(target,q(".99"))-absorption(ref,q("1.01"))>0
         assert absorption(target,q("36.05"))-absorption(ref,q("35.95")) < -100
         if h==2183:
@@ -56,6 +70,21 @@ def verify():
             mid = (left+right)/2
             pending.extend(((left,mid),(mid,right)))
         print(h,"完整类时窗所需的目标与参考吸收比下界 0.010004，区间数",count,flush=True)
+    forces = [ball["radial_force_and_slope"](parts)[0] for _,parts in rows]
+    # 加共同非负线性项及少量参考扣除均使末首比减小，最优端点在完全恢复参考处。
+    t0,r0 = moments[0]
+    t5,r5 = moments[-1]
+    assert r0*t5-r5*t0<0
+    assert (t5-t0)-q(".010007")*abs(r5-r0)>0
+    values = [t/a**2 for (t,_),a in zip(moments,forces)]
+    assert all(a>b for a,b in zip(values,values[1:]))
+    best = (values[0]-values[-1])/(values[0]+values[-1])
+    assert q(".72745")<best<q(".72747")
+    # 若用各高度额外正谱补足差额，首点最低限度已经固定了共用比例的下限。
+    min_ratio = (forces[-1]/forces[0])**2
+    lower_extra = min_ratio*t0-t5-q(".010007")*abs(min_ratio*r0-r5)
+    assert lower_extra>275
+    print("有限吸收窗色散补全的最优平方谱力误差约 72.746%；第236枚至少还需 275 个斜率单位",flush=True)
 
 
 if __name__=="__main__":
