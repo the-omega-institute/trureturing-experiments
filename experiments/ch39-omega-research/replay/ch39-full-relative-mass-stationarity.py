@@ -18,21 +18,28 @@ def trace_reader(model, phases, charge):
     size = len(model["V"])
     edges = [(i,j,d,(u*phases.get(d,1))**charge) for i,j,d,u in model["edges"]]
     density = {d:model["rho"]*model["theta"](d) for _,_,d,_ in edges}
-    def read(u):
+    def read(u, *, second=False):
         coeff = {}
         for d,h in density.items():
             if u.is_zero():
                 coeff[d] = arb(1),arb(1),h/3,-h/6
+                if second:
+                    coeff[d] += (-2*h*h/45, 7*h*h/180)
             else:
                 x = (u*h).sqrt()
                 off = x/x.sinh()
                 on = off*x.cosh()
-                coeff[d] = on,off,(on-off*off)/(2*u),off*(1-on)/(2*u)
+                dp,bp = (on-off*off)/(2*u),off*(1-on)/(2*u)
+                coeff[d] = on,off,dp,bp
+                if second:
+                    coeff[d] += ((-dp-2*off*bp)/(2*u), (-(1+on)*bp-off*dp)/(2*u))
         A, D = acb_mat(size,size), acb_mat(size,size)
+        if second:
+            D2 = acb_mat(size,size)
         for i,v in enumerate(model["V"]):
             A[i,i],D[i,i] = u+v,1
         for i,j,d,link in edges:
-            on,off,dp,bp = coeff[d]
+            on,off,dp,bp = coeff[d][:4]
             A[i,i] += on
             A[j,j] += on
             D[i,i] += dp
@@ -41,8 +48,20 @@ def trace_reader(model, phases, charge):
             A[j,i] = A[i,j].conjugate()
             D[i,j] = -bp*link
             D[j,i] = D[i,j].conjugate()
-        value = (A.inv()*D).trace()
+            if second:
+                dd,bd = coeff[d][4:]
+                D2[i,i] += dd
+                D2[j,j] += dd
+                D2[i,j] = -bd*link
+                D2[j,i] = D2[i,j].conjugate()
+        inverse = A.inv()
+        product = inverse*D
+        value = product.trace()
         assert value.imag.contains(0)
+        if second:
+            prime = (inverse*D2-product*product).trace()
+            assert prime.imag.contains(0)
+            return value.real,prime.real
         return value.real
     return read
 
