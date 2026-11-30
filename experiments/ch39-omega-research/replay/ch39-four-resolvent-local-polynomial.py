@@ -19,14 +19,14 @@ coefficients = (
 )
 
 
-def gram_matrix(model, height, moment):
+def gram_matrix(model, height, moment, nodes=(0,960000,1280000,5)):
     phases = model["phases"](acb.zeta_zero(height).imag)
     stiffness = source["station"]["stiffness"](model, phases, -4)
     identity = acb_mat(19,19)
     for i in range(19):
         identity[i,i] = 1
     basis = [identity]
-    for root in (0,960000,1280000,5):
+    for root in nodes:
         basis.append((stiffness-identity*root)*basis[-1])
     return arb_mat([[(moment*a*b).trace().real for b in basis] for a in basis])
 
