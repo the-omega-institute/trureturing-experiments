@@ -3,7 +3,7 @@ from math import comb, factorial, prod
 from pathlib import Path
 from runpy import run_path
 
-from flint import arb
+from flint import acb, arb
 
 pair = run_path(str(Path(__file__).with_name("ch39-common-quadratic-vacuum.py")))
 q = pair["q"]
@@ -76,6 +76,36 @@ def squared_mass_coordinate(rows, forces, slopes):
           "七次势的最小曲率下界",min(c.lower() for c in curvatures).str(6),flush=True)
 
 
+def mass_curve_coordinate(rows, forces, slopes):
+    def log_slopes(w):
+        return 5/(1+5*w),-5/(1-5*w),-1/(1-w)-4/(1+4*w)
+
+    def speed(w, analytic):
+        u,e,d = log_slopes(w)
+        return (3*u*u+e*e+3*d*d).sqrt(analytic=analytic)
+
+    positions,readings,derivatives = [],[],[]
+    for (w,_),force,slope in zip(rows,forces,slopes):
+        length = acb.integral(speed,q("-.45"),w.mid(),abs_tol=q("1e-25"),rel_tol=q("1e-25"))
+        assert length.is_finite() and length.imag.contains(0)
+        u,e,d = log_slopes(w)
+        dprime = -1/(1-w)**2+16/(1+4*w)**2
+        first = (3*u*u+e*e+3*d*d).sqrt()
+        second = (-3*u**3-e**3+3*d*dprime)/first
+        positions.append(length.real+(w-w.mid())*first)
+        readings.append(force/first)
+        derivatives.append((slope-force*second/first)/first**2)
+    center = (positions[0]+positions[-1])/2
+    width = (positions[-1]-positions[0])/2
+    z = [(s-center)/width for s in positions]
+    z[0],z[-1] = arb(-1),arb(1)
+    product_prime,base = interpolated_curvatures(z,width,readings,derivatives)
+    assert base[0]<0 and base[-1]<0
+    for t,d,c in zip(z,product_prime,base):
+        assert c+(q(".000009")+q(".000021")*t)*d/width > q(".00003")
+    print("沿对数质量曲线的弧长坐标，六次势两端曲率均负，八次势六处曲率均大于 0.00003",flush=True)
+
+
 def verify():
     heights = (1342,36,1138,1649,2183,236)
     rows = pair["matched_rows"](heights,refine=True)
@@ -103,6 +133,7 @@ def verify():
     print("共同 C⁸ 势的八阶导数峰值下确界",eighth,"横坐标归一后",normalized,flush=True)
     assert q("5e11")<eighth<q("7e11") and 4<normalized<6
     squared_mass_coordinate(rows,forces,slopes)
+    mass_curve_coordinate(rows,forces,slopes)
 
 
 if __name__=="__main__":
