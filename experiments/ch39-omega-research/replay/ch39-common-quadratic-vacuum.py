@@ -28,18 +28,18 @@ def narrow_pair(ref, cur, floor, trace_sum, low, high, need_prime):
     return bound(values,err), bound(derivs,7*err) if need_prime else arb(0)
 
 
-def matched_rows(heights=(1649,236), *, refine=False):
+def matched_rows(heights=(1649,236), *, refine=False, radius_text="1e-8"):
     model, _, _ = charged["equal"]["shell"]()
     def phases(h):
         return model["phases"](full["acb"].zeta_zero(h).imag)
-    ref_logs = charged["spectra"](model,35)
+    ref_logs = charged["spectra"](model,35,radius_text=radius_text)
     interior = sum(model["rho"]*model["theta"](d)/6 for _,_,d,_ in model["edges"])
     rows = []
     centers = {36:("-.4309725","28.6365238"), 236:("-.402443070","28.28389831"),
                1138:("-.425272032","28.56983308"), 1342:("-.443762234","28.77764667"),
                1649:("-.419100887","28.49569335"),2183:("-.411262446","28.39825680")}
     for h in heights:
-        logs = charged["spectra"](model,h)
+        logs = charged["spectra"](model,h,radius_text=radius_text)
         w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*centers[h],117,refine=refine)
         shifts = charged["flow"]["mass_shifts"](w)
         slopes = {1:(5/(1+5*w),-25/(1+5*w)**2), 2:(-5/(1-5*w),-25/(1-5*w)**2),

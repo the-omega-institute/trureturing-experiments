@@ -106,27 +106,38 @@ def mass_curve_coordinate(rows, forces, slopes):
     print("沿对数质量曲线的弧长坐标，六次势两端曲率均负，八次势六处曲率均大于 0.00003",flush=True)
 
 
-def constant_metric_linear_test(rows, forces):
-    # 三个对数质量切向量行的行列式，已提出公共常数 120·5³。
-    def determinant(x,y,z):
-        def denominator(t):
-            return (1-25*t*t)*(1-t)*(1+4*t)
-        numerator = (x-y)*(x-z)*(y-z)*(25*x*y*z+7*(x*y+x*z+y*z)+x+y+z+1)
-        return numerator/(denominator(x)*denominator(y)*denominator(z))
+def normalized_tangent_rows(rows, forces):
+    # Cramer 行列式比值中约去未被替换的两行的分母，以及公共常数 120·5³。
+    def numerator(x,y,z):
+        return (x-y)*(x-z)*(y-z)*(25*x*y*z+7*(x*y+x*z+y*z)+x+y+z+1)
+
+    def denominator(t):
+        return (1-25*t*t)*(1-t)*(1+4*t)
 
     w = [row[0] for row in rows]
     assert all(a>0 for a in forces)
     indices = (0,2,5)
     basis = [w[i] for i in indices]
-    det = determinant(*basis)
-    equations,target,noise = [],[],[]
-    for j in (1,3,4):
-        normalized = []
+    det = numerator(*basis)
+    coordinates = []
+    for j in range(len(rows)):
+        if j in indices:
+            coordinates.append([arb(int(i==j)) for i in indices])
+            continue
+        row = []
         for k,i in enumerate(indices):
             nodes = basis.copy()
             nodes[k] = w[j]
-            normalized.append(determinant(*nodes)/det*forces[i]/forces[j])
-        x,y,z = normalized
+            row.append(numerator(*nodes)/det*denominator(w[i])/denominator(w[j])*forces[i]/forces[j])
+        coordinates.append(row)
+    return coordinates
+
+
+def constant_metric_linear_test(rows, forces):
+    coordinates = normalized_tangent_rows(rows,forces)
+    equations,target,noise = [],[],[]
+    for j in (1,3,4):
+        x,y,z = coordinates[j]
         equations.append([2*x*y,2*x*z,2*y*z])
         target.append(1-x*x-y*y-z*z)
         noise.append(1+x*x+y*y+z*z)

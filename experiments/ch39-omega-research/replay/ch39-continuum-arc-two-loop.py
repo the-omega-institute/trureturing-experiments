@@ -9,7 +9,7 @@ equal = run_path(str(Path(__file__).with_name("ch39-equal-determinant-two-loop.p
 q = equal["q"]
 
 
-def light_levels(model, phase, *, charge=1, scan=(.84, 12.145), heavy_bound=None):
+def light_levels(model, phase, *, charge=1, scan=(.84, 12.145), heavy_bound=None, radius_text="1e-8"):
     edges = model["edges"]
     n = len(model["sites"])
     weights = {d:model["rho"]*model["theta"](d) for _,_,d,_ in edges}
@@ -45,6 +45,8 @@ def light_levels(model, phase, *, charge=1, scan=(.84, 12.145), heavy_bound=None
         inertia = equal["native"]["six"]["spectrum"].__globals__["finite"]["negative_inertia"]
         return inertia(matrix,[1]*n,arb(0))
 
+    target_radius = q(radius_text)
+    assert target_radius > 0
     result = []
     for index in range(9):
         low,high = scan
@@ -58,6 +60,13 @@ def light_levels(model, phase, *, charge=1, scan=(.84, 12.145), heavy_bound=None
         radius = q("1e-8")
         left,right = center-radius,center+radius
         assert count(left) == index and count(right) == index+1
+        if target_radius < radius:
+            while right-left > 2*target_radius:
+                mid = ((left+right)/2).mid()
+                if count(mid) == index:
+                    left = mid
+                else:
+                    right = mid
         result.append(left.union(right))
     if heavy_bound is not None:
         assert count(heavy_bound) == len(result)

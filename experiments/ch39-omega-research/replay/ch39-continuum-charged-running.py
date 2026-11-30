@@ -11,14 +11,15 @@ charges = (1, -4, 6, 2, -3)
 high = arb(20000).log()/2-arb(32).log()
 
 
-def phase_spectra(model, phases):
+def phase_spectra(model, phases, *, radius_text="1e-8"):
     return [[v.log()/2-arb(32).log() for v in
-             arc["light_levels"](model, phases, charge=k, scan=(0, 16), heavy_bound=arb(20000))]
+             arc["light_levels"](model, phases, charge=k, scan=(0, 16), heavy_bound=arb(20000),
+                                 radius_text=radius_text)]
             for k in charges]
 
 
-def spectra(model, height):
-    return phase_spectra(model, model["phases"](acb.zeta_zero(height).imag))
+def spectra(model, height, *, radius_text="1e-8"):
+    return phase_spectra(model, model["phases"](acb.zeta_zero(height).imag),radius_text=radius_text)
 
 
 def endpoint(tables, w, length):
