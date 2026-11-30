@@ -77,15 +77,11 @@ def interpolate(modes, atoms, width):
     assert arb(".87741728") < abs(prediction[-1]-target[-1]) < arb(".87741729")
 
 
-def single_band(modes, atoms, width):
-    key = (2, 1)
-    freq, _ = modes[key]
-    assert [n for k, n, _, _ in atoms if k == key] == [13]
+def band_readings(freq, width, heights, oscillations):
     gap = abs(freq-arb(13).log())
     step = width/12
-    heights = native["prior"]["certified_heights"](8000)
     assert len(heights) == 7830 and 32*width < arb.pi()
-    oscillations = [(freq*t).cos() for t in heights]
+    assert len(oscillations) == len(heights)
     centered = []
     sigma = arb(8001)
     xi = 1/sigma+1/(sigma-1)-arb.pi().log()/2+(sigma/2).digamma()/2
@@ -104,6 +100,16 @@ def single_band(modes, atoms, width):
         centered.append(reading+arb(0, error.upper()))
         expected = arb(13).log()/arb(13).sqrt()*axis["spline"](gap, width)*(h*gap).cos()
         assert centered[-1].contains(expected)
+    return centered
+
+
+def single_band(modes, atoms, width):
+    key = (2, 1)
+    freq, _ = modes[key]
+    assert [n for k, n, _, _ in atoms if k == key] == [13]
+    gap = abs(freq-arb(13).log())
+    heights = native["prior"]["certified_heights"](8000)
+    centered = band_readings(freq, width, heights, [(freq*t).cos() for t in heights])
     def variance(readings):
         a, b, c = readings
         return (1+c/a)/2-(b/a)**2
