@@ -24,6 +24,28 @@ def same_site_inverse(model, height):
     return matrix.inv()[0,0].real
 
 
+def root_box(tables, w0, l0, expected):
+    masses = (tables[0], high)
+    w, ell = q(w0),q(l0)
+    rw, rl = q("2e-6"), q("1e-4")
+    wb, lb = w+arb(0,rw), ell+arb(0,rl)
+    down = [m+flow["mass_shifts"](wb)[3] for m in tables[3]]
+    assert all(not v.contains(0) for v in down)
+    assert sum(v<0 for v in down) == expected
+    (a,c),(b,d) = equal["transverse"]["sensitivity"](masses,wb,lb,4096,
+                                                   species_light=tables,split_down=True)
+    det = a.mid()*d.mid()-b.mid()*c.mid()
+    rows = [(d.mid()/det,-b.mid()/det),(-c.mid()/det,a.mid()/det)]
+    values = equal["taylor"]["end"](masses,w,ell,species_light=tables,split_down=True)
+    f,g = values[0]-values[1], values[2]-values[1]
+    for i,(u,v) in enumerate(rows):
+        radius = (rw,rl)
+        cost = (abs(u*f+v*g)+abs(int(i==0)-u*a-v*c)*rw+
+                abs(int(i==1)-u*b-v*d)*rl)/radius[i]
+        assert cost < 1
+    return wb, lb
+
+
 def verify():
     model, _, _ = equal["shell"]()
     ref = charged["spectra"](model, 35)
@@ -33,29 +55,9 @@ def verify():
     for h, group in centers.items():
         target = charged["spectra"](model, h)
         tables = [r+12*t for r,t in zip(ref,target)]
-        masses = (tables[0], high)
         static = same_site_inverse(model, h)
-        def residual(w, length):
-            a,b,c = equal["taylor"]["end"](masses,w,length,species_light=tables,split_down=True)
-            return a-b,c-b
         for w0,l0,expected in group:
-            w, ell = q(w0),q(l0)
-            rw, rl = q("2e-6"), q("1e-4")
-            wb, lb = w+arb(0,rw), ell+arb(0,rl)
-            down = [m+flow["mass_shifts"](wb)[3] for m in tables[3]]
-            assert all(not v.contains(0) for v in down)
-            assert sum(v<0 for v in down) == expected
-            (a,c),(b,d) = equal["transverse"]["sensitivity"](masses,wb,lb,4096,
-                                                           species_light=tables,split_down=True)
-            det = a.mid()*d.mid()-b.mid()*c.mid()
-            rows = [(d.mid()/det,-b.mid()/det),(-c.mid()/det,a.mid()/det)]
-            f,g = residual(w,ell)
-            for i,(u,v) in enumerate(rows):
-                radius = (rw,rl)
-                cost = (abs(u*f+v*g)+abs(int(i==0)-u*a-v*c)*rw+
-                        abs(int(i==1)-u*b-v*d)*rl)/radius[i]
-                print(h, expected, i, "压缩与中心误差之和", float(cost.upper()), flush=True)
-                assert cost < 1
+            wb, lb = root_box(tables, w0, l0, expected)
             scale = 1000*lb.exp()
             exchange = static*(32/scale*(1+4*wb)/(1-wb))**2
             intervals = {15:("4.54e-27","4.55e-27"), 79:("5.40e-27","5.41e-27"),
