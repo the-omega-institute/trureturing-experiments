@@ -77,13 +77,14 @@ def spectra(phases):
     return [levels(ph) for ph in phases]
 
 
-def root_boxes(tables, *, resolution=64, rw_text="1e-12", rl_text="3e-11"):
+def root_boxes(tables, *, resolution=64, rw_text="1e-12", rl_text="3e-11",
+               center=("-.2495402729", "24.2058155715"), iterations=2):
     ctx.prec = 160
     roots = []
     for mass in tables:
-        w, length = q("-.2495402729"), q("24.2058155715")
+        w, length = map(q, center)
         rows = transverse["crossing"]["projectors"]
-        for _ in range(2):
+        for _ in range(iterations):
             end = taylor["end"](mass,w,length,resolution)
             ds = [flow["dot"](row,end) for row in rows]
             w, length = (w-ds[0]).mid(), (length-ds[1]).mid()
@@ -99,7 +100,8 @@ def root_boxes(tables, *, resolution=64, rw_text="1e-12", rl_text="3e-11"):
             cost = norm+abs(flow["dot"](row,end))/radius[i]
             assert cost < 1
         wb, lb = w+arb(0,rw), length+arb(0,rl)
-        assert q("-.25") < wb < q("-.249") and q("24.15") < lb < q("24.27")
+        assert q("-.251") < wb < q("-.249") and q("24.15") < lb < q("24.27")
+        assert (wb+q(".25"))*(q(center[0])+q(".25")) > 0
         roots.append((wb,lb))
         print("已包围的唯一参数中心",w.str(19),length.str(19),flush=True)
     return roots
