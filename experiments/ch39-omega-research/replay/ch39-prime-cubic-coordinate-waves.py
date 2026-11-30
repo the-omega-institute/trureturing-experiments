@@ -80,6 +80,13 @@ def spectra_at(heights, *, shared_character=False, common_window=False):
 def window_overlap(gap):
     win = inv["gw"]["window"]
     d = abs(gap)
+    if d.contains(0):
+        assert d<2*win["a"]
+        # 内段密度随 |gap| 减小而增加，在零处等于 f0。
+        right = d.upper()
+        if right.is_zero():
+            return arb(1)
+        return (win["density"](right,True)/win["f0"]).union(arb(1))
     if d>win["B"]:
         return arb(0)
     assert d<win["B"] and (d<2*win["a"] or d>2*win["a"])
