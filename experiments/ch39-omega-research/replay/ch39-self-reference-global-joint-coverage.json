@@ -1,0 +1,254 @@
+{
+  "size": 512,
+  "representative_cells": [],
+  "normalized_area_upper": "0",
+  "stages": [
+    {
+      "stage": "global coarse gauge",
+      "size": 128,
+      "representative_count": 800,
+      "full_count": 1600,
+      "normalized_area_upper": "25/256"
+    },
+    {
+      "stage": "existing zero boxes removed",
+      "size": 256,
+      "representative_count": 1404,
+      "full_count": 2808,
+      "normalized_area_upper": "351/8192"
+    },
+    {
+      "stage": "global fine gauge",
+      "size": 256,
+      "representative_count": 1028,
+      "full_count": 2056,
+      "normalized_area_upper": "257/8192"
+    },
+    {
+      "stage": "local spectra",
+      "size": 256,
+      "representative_count": 326,
+      "full_count": 652,
+      "normalized_area_upper": "163/16384"
+    },
+    {
+      "stage": "local groups",
+      "size": 256,
+      "representative_count": 34,
+      "full_count": 68,
+      "normalized_area_upper": "17/16384"
+    },
+    {
+      "stage": "final sparse gauge",
+      "size": 512,
+      "representative_count": 0,
+      "full_count": 0,
+      "normalized_area_upper": "0"
+    }
+  ],
+  "fine_parent_size": 256,
+  "fine_parent_representatives": [
+    [
+      61,
+      189
+    ],
+    [
+      61,
+      190
+    ],
+    [
+      61,
+      191
+    ],
+    [
+      61,
+      192
+    ],
+    [
+      62,
+      189
+    ],
+    [
+      62,
+      190
+    ],
+    [
+      62,
+      191
+    ],
+    [
+      62,
+      192
+    ],
+    [
+      62,
+      193
+    ],
+    [
+      63,
+      63
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      63,
+      189
+    ],
+    [
+      63,
+      190
+    ],
+    [
+      63,
+      191
+    ],
+    [
+      63,
+      192
+    ],
+    [
+      63,
+      193
+    ],
+    [
+      63,
+      194
+    ],
+    [
+      64,
+      63
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      64,
+      189
+    ],
+    [
+      64,
+      190
+    ],
+    [
+      64,
+      191
+    ],
+    [
+      64,
+      192
+    ],
+    [
+      64,
+      193
+    ],
+    [
+      64,
+      194
+    ],
+    [
+      65,
+      190
+    ],
+    [
+      65,
+      191
+    ],
+    [
+      65,
+      192
+    ],
+    [
+      65,
+      193
+    ],
+    [
+      65,
+      194
+    ],
+    [
+      66,
+      191
+    ],
+    [
+      66,
+      192
+    ],
+    [
+      66,
+      193
+    ],
+    [
+      66,
+      194
+    ]
+  ],
+  "fine_groups": [
+    {
+      "tile": [
+        7,
+        23
+      ],
+      "input_representatives": 36,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        7,
+        24
+      ],
+      "input_representatives": 24,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        7,
+        7
+      ],
+      "input_representatives": 4,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        7,
+        8
+      ],
+      "input_representatives": 4,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        8,
+        7
+      ],
+      "input_representatives": 4,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        8,
+        8
+      ],
+      "input_representatives": 4,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        8,
+        23
+      ],
+      "input_representatives": 24,
+      "remaining_representatives": 0
+    },
+    {
+      "tile": [
+        8,
+        24
+      ],
+      "input_representatives": 36,
+      "remaining_representatives": 0
+    }
+  ]
+}
