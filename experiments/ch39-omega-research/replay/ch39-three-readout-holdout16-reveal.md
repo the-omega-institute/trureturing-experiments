@@ -26,3 +26,5 @@
 匿名决定在解盲前公开于提交 `804dea201c23c3254af2fdb49c3b99834c394765`，决定表 SHA-256 为 `28d446f6174409877558b7115ac02c0d2f1a66e5ec9391ed629fdb28abf4d7a6`。冻结观察者核对该摘要、还原编号，并在每个真实高度上独立认证原五链 $13^4$ 周期格的凝聚与最低动量投影，Wilson 参数为 $139/40$。评分表 SHA-256 为 `0153ae1467f7f70d37ced1c279b8e58c8ea017b46013ee400de307f649ef8828`。[冻结决定](ch39-three-readout-holdout16-decisions.tsv) · [解盲评分程序](ch39-three-readout-holdout16-observer.py)
 
 另从 Gram 点、端点计数与有限素数相位围出同组十六个实际高度，用区间运算重算三个壳读数。全部 48 项取整整数与匿名输入表一致，到取整边界的最小认证距离大于 $1.5491\times10^{-10}$。[素数侧独立重建](ch39-prime-to-three-readout-holdout16.py)
+
+唯一弃权行在冻结后另获逐动量扰动证书。仅凭该行三个整数，整份相容相位集都满足 $J=0$。预注册评分仍为 15/16。[弃权原因与事后补证](ch39-three-readout-abstention-retrospective.md)
