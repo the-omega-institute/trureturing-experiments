@@ -28,18 +28,19 @@ def narrow_pair(ref, cur, floor, trace_sum, low, high, need_prime):
     return bound(values,err), bound(derivs,7*err) if need_prime else arb(0)
 
 
-def matched_rows():
+def matched_rows(heights=(1649,236), *, refine=False):
     model, _, _ = charged["equal"]["shell"]()
     def phases(h):
         return model["phases"](full["acb"].zeta_zero(h).imag)
     ref_logs = charged["spectra"](model,35)
     interior = sum(model["rho"]*model["theta"](d)/6 for _,_,d,_ in model["edges"])
     rows = []
-    heights = (1649,236)
-    centers = (("-.419100887","28.49569335"),("-.402443070","28.28389831"))
-    for h, center in zip(heights,centers):
+    centers = {36:("-.4309725","28.6365238"), 236:("-.402443070","28.28389831"),
+               1138:("-.425272032","28.56983308"), 1342:("-.443762234","28.77764667"),
+               1649:("-.419100887","28.49569335")}
+    for h in heights:
         logs = charged["spectra"](model,h)
-        w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*center,117)
+        w,_ = branches["root_box"]([a+12*b for a,b in zip(ref_logs,logs)],*centers[h],117,refine=refine)
         shifts = charged["flow"]["mass_shifts"](w)
         slopes = {1:(5/(1+5*w),-25/(1+5*w)**2), 2:(-5/(1-5*w),-25/(1-5*w)**2),
                   3:(-1/(1-w)-4/(1+4*w), -1/(1-w)**2+16/(1+4*w)**2)}
@@ -57,18 +58,19 @@ def matched_rows():
     return rows
 
 
+def force_and_slope(parts, s):
+    force, slope = arb(0), arb(0)
+    for ref,cur,floor,trace_sum,scale,dim,b,db in parts:
+        u = s/scale
+        f, g = narrow_pair(ref,cur,floor,trace_sum,u.lower(),u.upper(),True)
+        force += 2*s*dim*b*f/scale
+        slope += 2*s*dim*((db-2*b*b)*f-2*b*b*g)/scale
+    return force, slope
+
+
 def cubic_curvature(rows, s):
     # a = -∂w F, r = -∂w² F。三次势在两个驻点处的总曲率之和已被这四个数固定。
-    forces, slopes = [], []
-    for _, parts in rows:
-        force, slope = arb(0), arb(0)
-        for ref,cur,floor,trace_sum,scale,dim,b,db in parts:
-            u = s/scale
-            f, g = narrow_pair(ref,cur,floor,trace_sum,u.lower(),u.upper(),True)
-            force += 2*s*dim*b*f/scale
-            slope += 2*s*dim*((db-2*b*b)*f-2*b*b*g)/scale
-        forces.append(force)
-        slopes.append(slope)
+    forces, slopes = zip(*(force_and_slope(parts,s) for _,parts in rows))
     width = rows[1][0]-rows[0][0]
     assert width > 0
     secant = (forces[1]-forces[0])/width

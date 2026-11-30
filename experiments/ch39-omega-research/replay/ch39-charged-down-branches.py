@@ -24,7 +24,7 @@ def same_site_inverse(model, height):
     return matrix.inv()[0,0].real
 
 
-def root_box(tables, w0, l0, expected):
+def root_box(tables, w0, l0, expected, *, refine=False):
     masses = (tables[0], high)
     w, ell = q(w0),q(l0)
     rw, rl = q("2e-6"), q("1e-4")
@@ -38,11 +38,27 @@ def root_box(tables, w0, l0, expected):
     rows = [(d.mid()/det,-b.mid()/det),(-c.mid()/det,a.mid()/det)]
     values = equal["taylor"]["end"](masses,w,ell,species_light=tables,split_down=True)
     f,g = values[0]-values[1], values[2]-values[1]
+    enclosed = []
     for i,(u,v) in enumerate(rows):
-        radius = (rw,rl)
-        cost = (abs(u*f+v*g)+abs(int(i==0)-u*a-v*c)*rw+
-                abs(int(i==1)-u*b-v*d)*rl)/radius[i]
+        remainder = abs(int(i==0)-u*a-v*c)*rw + abs(int(i==1)-u*b-v*d)*rl
+        cost = (abs(u*f+v*g)+remainder)/(rw,rl)[i]
         assert cost < 1
+        if refine:
+            enclosed.append((w,ell)[i]-u*f-v*g+arb(0,remainder.upper()))
+    if refine:
+        # 用已覆盖原盒的雅可比反复收紧真根，每步在新的中点重算规范偏差。
+        for _ in range(5):
+            wb,lb = enclosed
+            if wb.rad() < q("1e-10"):
+                break
+            wm,lm = wb.mid(),lb.mid()
+            values = equal["taylor"]["end"](masses,wm,lm,species_light=tables,split_down=True)
+            f,g = values[0]-values[1], values[2]-values[1]
+            for i,(u,v) in enumerate(rows):
+                error = abs(int(i==0)-u*a-v*c)*wb.rad()+abs(int(i==1)-u*b-v*d)*lb.rad()
+                new = (wm,lm)[i]-u*f-v*g+arb(0,error.upper())
+                enclosed[i] = (wb,lb)[i].intersection(new)
+        return tuple(enclosed)
     return wb, lb
 
 
