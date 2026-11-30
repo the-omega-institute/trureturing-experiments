@@ -77,18 +77,7 @@ def cubic_curvature(rows, s):
     return secant-(slopes[0]+slopes[1])/2
 
 
-def verify():
-    rows = matched_rows()
-
-    dw = rows[1][0]-rows[0][0]
-    assert dw > 0
-    terms = []
-    for index,(_,parts) in enumerate(rows):
-        for ref,cur,floor,trace_sum,scale,dim,b,db in parts:
-            A = -b if index==0 else b-dw*(db-2*b*b)
-            B = arb(0) if index==0 else 2*dw*b*b
-            terms.append((ref,cur,floor,trace_sum,scale,A*dim/scale,B*dim/scale))
-
+def negative_on_window(terms):
     def evaluate(s):
         total = arb(0)
         for ref,cur,floor,trace_sum,scale,A,B in terms:
@@ -131,6 +120,20 @@ def verify():
         assert b-a > rational(1,1000000), (float(a),values[0].str(6),max(x.upper() for x in coeff).str(6))
         mid = (a+b)/2
         pending.extend(((a,mid),(mid,b)))
+    return covered
+
+
+def verify():
+    rows = matched_rows()
+    dw = rows[1][0]-rows[0][0]
+    assert dw > 0
+    terms = []
+    for index,(_,parts) in enumerate(rows):
+        for ref,cur,floor,trace_sum,scale,dim,b,db in parts:
+            A = -b if index==0 else b-dw*(db-2*b*b)
+            B = arb(0) if index==0 else 2*dw*b*b
+            terms.append((ref,cur,floor,trace_sum,scale,A*dim/scale,B*dim/scale))
+    covered = negative_on_window(terms)
     print("第1649、236枚共用二次裸势时，第236枚的稳定性余量为负；闭区间数",covered,flush=True)
     for s, lower, upper in ((1,"-11.68","-11.00"),(20,".77",".95")):
         margin = cubic_curvature(rows,arb(s))
