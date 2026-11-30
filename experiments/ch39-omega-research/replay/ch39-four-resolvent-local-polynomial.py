@@ -44,7 +44,7 @@ def responses(gram):
     return values
 
 
-def fit():
+def fit_system():
     model = source["pair"]["charged"]["equal"]["shell"]()[0]
     moments, scales = coherence["moments_and_scales"]()
     grams = [gram_matrix(model, h, M) for h, M in zip(coherence["heights"], moments)]
@@ -55,7 +55,12 @@ def fit():
     assert -sum(dual)*100000 > 6908*sum(map(abs,dual))
     # 未知谱力对整行的所有通道作用相同，只在右侧使用其区间。
     system = arb_mat([[s.mid()*x for x in responses(G)] for G, s in zip(grams, scales)])
-    weights = system.solve(arb_mat([[s.mid()/s] for s in scales])).entries()
+    return model, system, arb_mat([[s.mid()/s] for s in scales])
+
+
+def fit():
+    model, system, rhs = fit_system()
+    weights = system.solve(rhs).entries()
     assert all(t > 0 for t in weights), weights
     return model, weights
 
