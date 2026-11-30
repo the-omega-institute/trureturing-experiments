@@ -86,7 +86,7 @@ monitor = (115, -333, 218)
 
 def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
            heavy_span=4, closed=(), heavy_projection=None, observe_heavy=None, species_light=None,
-           split_down=False):
+           split_down=False, reset_light_projection=True):
     weights = monitor if heavy_projection is None else heavy_projection
     def rows(matrix):
         return [*matrix, [dot(weights, col) for col in zip(*matrix)]]
@@ -157,7 +157,7 @@ def evolve(masses, w, length, yukawa, steps=1024, *, heavy_yukawa_rows=None,
             assert all(abs(dt*d) < xpad for d in dx[:3]) and all(abs(dt*d) < ypad for d in dy)
             correction = [v+dt*d for v, d in zip(correction, dx)]
             logs = [v+dt*d for v, d in zip(logs, dy)]
-        if not heavy and heavy_projection is not None:
+        if not heavy and heavy_projection is not None and reset_light_projection:
             # 同参数、同源端的两个高度在首个重阈值以下有完全相同的流。
             correction[3] = arb(0)
     return correction
