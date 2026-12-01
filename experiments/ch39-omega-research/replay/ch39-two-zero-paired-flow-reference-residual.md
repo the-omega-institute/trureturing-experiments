@@ -69,10 +69,10 @@ P_1=(115,-333,218)/128,\qquad P_2=(0,-1,1),\qquad S=P_2-P_1/8 .
 
 ## 复算
 
-从书库根目录运行。固定提交须存在于实验仓的 Git 对象库。复算只从该提交读取依赖，把临时提取的程序放到项目缓存，成功时向标准输出写一行 JSON。后缀 _e12 表示以 \(10^{-12}\) 为单位的外包整数。复算环境为 Python 3.12.13、NumPy 2.5.4 和 python-flint 0.9.0。谱和流用 160 位 Arb，零点切口用 192 位。完整标准输出含末尾换行，其 SHA-256 为 \(\texttt{3c31a2a8604f096745b60d413e83cc455e26651c3f2ca219e2394207dcc3ed2a}\)。 [复算源码](ch39-two-zero-paired-flow-reference-residual.py)
+在公开实验仓库的根目录运行，先将环境变量 `cache` 设为已有缓存目录的绝对路径。固定提交须存在于该仓库的 Git 对象库。复算只从该提交读取依赖，把临时提取的程序放到项目缓存，成功时向标准输出写一行 JSON。后缀 _e12 表示以 \(10^{-12}\) 为单位的外包整数。复算环境为 Python 3.12.13、NumPy 2.5.4 和 python-flint 0.9.0。谱和流用 160 位 Arb，零点切口用 192 位。完整标准输出含末尾换行，其 SHA-256 为 \(\texttt{3c31a2a8604f096745b60d413e83cc455e26651c3f2ca219e2394207dcc3ed2a}\)。 [复算源码](ch39-two-zero-paired-flow-reference-residual.py)
 
 ~~~sh
-python3 -B .cache/ch39-experiments-public/experiments/ch39-omega-research/replay/ch39-two-zero-paired-flow-reference-residual.py \
-  > .cache/ch39-two-zero-paired-flow-replay.json
-shasum -a 256 .cache/ch39-two-zero-paired-flow-replay.json
+python3 -B experiments/ch39-omega-research/replay/ch39-two-zero-paired-flow-reference-residual.py \
+  --repository . --scratch "$cache" > "$cache/ch39-two-zero-paired-flow-replay.json"
+shasum -a 256 "$cache/ch39-two-zero-paired-flow-replay.json"
 ~~~
