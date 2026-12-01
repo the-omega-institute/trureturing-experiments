@@ -35,6 +35,8 @@
 | 同一度量上怎样构造一个秩二的荷三例子？ | 反向取向后，主极化的自交数为二。取五个一般点构造稳定扩张，回到原取向得到自对偶联络。固定联络后，所有平坦扭转都有三个同手征零模及一致正谱隙。荷由五点输入，隙值待算。 | [五点构造与有理复算](replay/ch39-metric-serre-three-charge-self-dual-bundle.md) |
 | 首枚实际零点能确定五点的位置吗？ | 将第一枚正零点高度乘原贝伦德壳弧角差，除以 $2\pi$ 后得到 $t=0.92708282782569018223\ldots$ 周。选定循环不变主极化，沿五个原步取 $tv_i$。五份四点行列式都严格非零，五点给出荷三稳定丛及三个同手征零模。循环规则和极化属于输入。原先另一主极化也有明确的二阶扭点见证。 | [首枚零点的五步轨道及区间证书](replay/ch39-cyclic-serre-explicit-first-zero-theta.md) · [二阶扭点的有限整数检验](replay/ch39-five-torsion-serre-frame-native-metric.md) |
 | 五步循环还怎样约束三代与耦合？ | 循环不变平坦扭转上的三个核角色互异。另给非平凡的循环不变超荷线及单角色希格斯时，下型质量矩阵的秩至多二。原短线超荷在五循环下保持时只能平凡。 | [核角色、共同超荷与汤川矩阵](replay/ch39-cyclic-serre-family-characters-and-ckm.md) |
+| 为什么会得到三代？同一循环对称能否容许两代？ | 在固定极化、五循环等变且标记截面的零点互异的秩二 Serre 对中，最小正荷恰为三。原生五步首钟除有限个相位外都给出见证，所以合格实际零点的自然密度为一。若允许四份局部重数集中在一点，同一度量与对称性容许荷二的光滑稳定联络和两个同手征零模，其普通杨–米尔斯作用是荷三例的三分之二。 | [约化零点的最小性](replay/ch39-cyclic-serre-minimal-reduced-equivariant-charge.md) · [零点密度](replay/ch39-cyclic-five-step-orbit-serre-index.md) · [半周期的整数证书](replay/ch39-native-half-step-kummer-serre-witness.md) · [局部分类](replay/ch39-cyclic-serre-punctual-charge-two.md) · [四阶喷射反例](replay/ch39-four-jet-weierstrass-cyclic-charge-two.md) |
+| 光滑固有时阈值能否用高重数闭合？ | 轻伙伴劈裂至多 130 GeV 且额外标量曝光量至多 80 时，原能窗内的正交点要求有限四维谱有超过 $\exp(10^{18})$ 个带荷 Dirac 多重态。若全部配对质量低于交汇能量的 $10^9$ 倍，任意有限重数均受排除。 | [固有时配对、指数尾和绝对归一化](replay/ch39-proper-time-high-window-arbitrary-multiplicity.md) |
 | 稳定自对偶块在哪些能量能与轻标量相容？ | 给荷三块添平坦线、取绕数 32 并逐零点选足够大的标尺，可得约 $1.2231\times10^{10}$ GeV 的尖阈值交点和约 97.49 GeV 的几何质量。另在秩五块加四条平坦线的尖阈值模型，轻几何质量和指定 KK 标尺窗排除原高能窗的正交点。分裂短磁线模型在 $M\ge10\mu$ 的原生和乐下另有超过 $2.49149\times10^{12}$ 条短线的必要条件。 | [低能交点与正谱隙所需标尺](replay/ch39-self-dual-flat-flavor-bulk-higgs-crossing.md) · [高能热核计数和弱支正性](replay/ch39-self-dual-full-spectrum-high-window-bound.md) · [短磁线的模三分类与高能重数](replay/ch39-positive-high-window-higgs-multiplicity.md) |
 | 自对偶内应力消去后，外部能否平直或加速膨胀？ | 在普通八维 Einstein–Yang–Mills、闭四环面、纯内非零自对偶场和最大对称外时空的假设下，翘曲为常数，内度量平坦，规范能量密度为常正数。外部截面曲率为 $K=-\kappa_8\rho/3<0$。改变标记度量后可构造荷三的分裂反德西特解。 | [场方程、曲率符号与适用范围](replay/ch39-self-dual-torus-warp-einstein-obstruction.md) |
 | 两枚预先指定的零点能共用一组整数绕数吗？ | 针对第 99596 和第 4194321 枚共同选取整数绕数后，固定同一标尺及能量，有限固有时三线极差均约为 $2.623\times10^{-28}$。在认证的尺度盒内，两枚实现严格相交所需的标尺仍有正差。 | [双零点合拟与严格标尺差](replay/ch39-two-fixed-zeros-common-winding-resonance.md) |
@@ -723,6 +725,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 待解：从原作用同时推出 10^13 至 10^17 GeV 交点和希格斯极点质量
 +-- 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
 |                 首枚实际零点的贝伦德弧首钟沿五步循环给出五点，稳定秩二丛的荷为 5 − 2 = 3
+|                 五循环等变且标记截面零点互异时，最小正荷为三。允许点带重数后已构造荷二反例
 |                 十三格的指定表示另有净指标 +3
 |                 待解：从主联络选定拓扑荷，并在相互作用四维格点排除镜像
 +-- 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
