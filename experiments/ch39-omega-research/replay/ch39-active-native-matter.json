@@ -63,6 +63,958 @@
     12,
     12
   ],
+  "body_memory": {
+    "moment_monomials": 45,
+    "second_coordinate_sums": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "fourth_coordinate_sums": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "mixed_fourth_sum": 1,
+    "mixed_fourth_mean": "1/24",
+    "moment2_polynomial": "6*sum x_i^2",
+    "moment4_polynomial": "3*(sum x_i^2)^2",
+    "order3_columns": 256,
+    "two_inverse_columns": 256,
+    "field_return_pairs": 768,
+    "three_step_field_actions": 768,
+    "legal_cycle_records": 12096,
+    "native_U_components": 24,
+    "native_U_component_size": 12,
+    "U": "17/18",
+    "B": "8/9",
+    "native_projection_squared": "529/729",
+    "joint_U_components": 48,
+    "joint_U_component_size": 72,
+    "joint_B_connected_states": 3456,
+    "hurwitz_half_threshold_connected_states": 288,
+    "U_rejection_records_checked": 13824,
+    "joint_components": [
+      {
+        "root": [
+          "-1",
+          "-1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "-1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          2,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          2,
+          5,
+          6,
+          9,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "0",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          1,
+          7,
+          8,
+          9,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "-1",
+          "1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          1,
+          3,
+          5,
+          8,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          3,
+          4,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "-1",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        "field_indices": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        "field_indices": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          1,
+          4,
+          5,
+          8,
+          9
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        "field_indices": [
+          2,
+          3,
+          6,
+          7,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          1,
+          3,
+          6,
+          7,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "field_indices": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          3,
+          4,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          1,
+          3,
+          5,
+          8,
+          10,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          11
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10
+        ],
+        "native_mean": "-23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          1,
+          7,
+          8,
+          9,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          2,
+          5,
+          6,
+          9,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "-1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          0,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "field_indices": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          0,
+          4,
+          6,
+          8,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "field_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "field_indices": [
+          1,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      },
+      {
+        "root": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "field_indices": [
+          2,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "native_mean": "23/27",
+        "states": 72
+      }
+    ],
+    "sparse_U_polynomial_columns": 288,
+    "metropolis_psd_probes": 9,
+    "zero_projection": {
+      "definition": "g=Phi-Pi_U Phi; f=(I-P_U)g; c=(1/4)Pi_U M_B g (M_B raw count)",
+      "mean": 0,
+      "component_projection": 0,
+      "variance": "13/162",
+      "f_value_counts": {
+        "1/2": 48,
+        "-1/9": 72,
+        "-7/18": 48,
+        "1/3": 24,
+        "-1/18": 96
+      },
+      "coupling_value_counts": {
+        "1/6": 144,
+        "-1/6": 144
+      },
+      "coupling_squared": "1/36",
+      "s0_projected_squared": "1/72900",
+      "delta": "(16/17)^s",
+      "projector_derivative": "E_s f=delta*c+o(delta)",
+      "conclusion": "C_f(n)->0, C_f(n)^(1/n)->1; no quantitative power law"
+    }
+  },
+  "full_source_memory": {
+    "books": "985457f7086ed841e3f9322d9b5a15517118345d",
+    "experiments": "6361cd09223660833000c27aa342bab1a8eaf65b",
+    "main": "7c9317fd489a22e428b0a496163789aac92a991b",
+    "observable": "Phi(q)=4*Re(q)^2-1=4*(1+|W|-U_body)^2-1; F=Phi*J",
+    "preparation": "unchanged eta(q)=h(O)^-6/Z_eta, nu(dX), complete signed occurrence p; persistent X,lambda",
+    "epoch_pair": [
+      0,
+      "2n"
+    ],
+    "scale": "L_n=log(log n)/log n",
+    "tail": "T(R)=Kp*(log(R/(2*pi))+1)/R+O(log R/R^2); Kp=a0/(pi*Zp)",
+    "native_gap_constant": "1/2644992",
+    "joint_gap_constant": "exp(-4/15)/764190720",
+    "two_step_comparison_constant": "exp(-2/15)/677117952",
+    "eta_Pell": "288*3^-6/Z_eta",
+    "body_liminf": "eta_Pell*(529/729)*Kp*kappa*log(17/16)",
+    "body_limsup": "Kp*kappa*log(2) (w=1)",
+    "joint_reducing_identity": "C_F(n)=E_nu[a_X^2]*C_Phi(n)+E_nu,sum_p ||A_(X,kappa*lambda)^n G_X||^2",
+    "joint_limsup": "N_F*Kp*kappa*log(2), N_F=E_nu E_mX J^2 (w=1)",
+    "joint_independent_limsup": "2*N_F*Kp*kappa*log(2) (two-step observable comparison)",
+    "pell_joint_leading": "Kp*kappa*log(17/16)*integral K_X nu(dX); full-eta Pell contribution multiplies eta_Pell",
+    "epsilon0_K": "59248/177147",
+    "epsilon0_reducing": "2116/6561",
+    "epsilon0_extra": "2116/177147",
+    "w_scope": "full-source Theta for w=1 or uniform orbitwise max(w)/min(w) bound; pointwise positivity alone gives zero limit and Pell lower boundary",
+    "proof": "written proof plus exact finite arithmetic; no new Lean/freeze/zero-axiom evidence; global leading constants unknown"
+  },
   "inverse_address_labels": {
     "1": 30030,
     "2": 15015,
@@ -362,7 +1314,11 @@
                 "[0.003131237807393330319591140993 +/- 2.62e-31]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 3456
+              "native_projection_checked_rows": 3456,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.3168266601450380058340828027 +/- 2.16e-29]",
+              "fixed_F_reducing_native": "[0.2945638587999803686493867132 +/- 1.33e-31]",
+              "fixed_F_even_complement": "[0.02226280134505763718469608952 +/- 1.66e-30]"
             },
             {
               "joint_states": 288,
@@ -380,9 +1336,24 @@
                 "[0.001213821801904780124477094174 +/- 6.39e-32]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 288
+              "native_projection_checked_rows": 288,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.004572473708276177411979881116 +/- 3.17e-31]",
+              "fixed_F_reducing_native": "[3.010868499130255154925781446e-118 +/- 3.68e-113]",
+              "fixed_F_even_complement": "[0.004572473708276177411979881116 +/- 3.17e-31]"
             }
-          ]
+          ],
+          "body_field_memory": {
+            "a_X": "[0.6666666666666666666666666667 +/- 3.34e-29]",
+            "J_second_moment": "[0.5925925925925925925925925926 +/- 7.41e-30]",
+            "K_X": "[0.3344566941579592090184987609 +/- 1.61e-29]",
+            "reducing_slow_weight": "[0.3225118122237463801249809480 +/- 2.63e-29]",
+            "extra_slow_weight": "[0.01194488193421282889351781289 +/- 1.41e-31]",
+            "component_mass_min": "[0.02083333333333333333333333333 +/- 3.34e-30]",
+            "component_mass_max": "[0.02083333333333333333333333333 +/- 3.34e-30]",
+            "weighted_formula": "sum_C (sum_C pi_X Phi J)^2/pi_X(C); pi_X(q,h)=m_X(h)/288",
+            "meaning": "conditional X; not an expectation under nu"
+          }
         },
         {
           "epsilon": "1/540",
@@ -420,7 +1391,11 @@
                 "[0.003033641351801883593900166361 +/- 4.00e-31]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 3456
+              "native_projection_checked_rows": 3456,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.3162760106115701095427870564 +/- 3.72e-29]",
+              "fixed_F_reducing_native": "[0.2944170667242516110761679077 +/- 1.55e-29]",
+              "fixed_F_even_complement": "[0.02185894388731849846661914865 +/- 2.58e-30]"
             },
             {
               "joint_states": 288,
@@ -438,9 +1413,24 @@
                 "[0.001165183583218062035926453879 +/- 8.16e-32]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 288
+              "native_projection_checked_rows": 288,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.004462138309649336171920654643 +/- 4.46e-31]",
+              "fixed_F_reducing_native": "[3.009368071893410142065733762e-118 +/- 3.68e-113]",
+              "fixed_F_even_complement": "[0.004462138309649336171920654643 +/- 4.46e-31]"
             }
-          ]
+          ],
+          "body_field_memory": {
+            "a_X": "[0.6665005336263739590109486806 +/- 4.60e-29]",
+            "J_second_moment": "[0.5924449187789990746763988272 +/- 4.09e-29]",
+            "K_X": "[0.3343203999118378992673318327 +/- 8.56e-30]",
+            "reducing_slow_weight": "[0.3223510926481805463976384287 +/- 1.52e-30]",
+            "extra_slow_weight": "[0.01196930726365735286969340401 +/- 6.51e-32]",
+            "component_mass_min": "[0.02052353763613179981517049150 +/- 2.57e-30]",
+            "component_mass_max": "[0.02114312903053486685149617516 +/- 4.11e-30]",
+            "weighted_formula": "sum_C (sum_C pi_X Phi J)^2/pi_X(C); pi_X(q,h)=m_X(h)/288",
+            "meaning": "conditional X; not an expectation under nu"
+          }
         }
       ]
     },
@@ -660,7 +1650,11 @@
                 "[0.003131237807393330319591140993 +/- 2.62e-31]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 3456
+              "native_projection_checked_rows": 3456,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.3168266601450380058340828027 +/- 2.16e-29]",
+              "fixed_F_reducing_native": "[0.2945638587999803686493867132 +/- 1.33e-31]",
+              "fixed_F_even_complement": "[0.02226280134505763718469608952 +/- 1.66e-30]"
             },
             {
               "joint_states": 288,
@@ -678,9 +1672,24 @@
                 "[0.001213821801904780124477094174 +/- 6.39e-32]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 288
+              "native_projection_checked_rows": 288,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.004572473708276177411979881116 +/- 3.17e-31]",
+              "fixed_F_reducing_native": "[3.010868499130255154925781446e-118 +/- 3.68e-113]",
+              "fixed_F_even_complement": "[0.004572473708276177411979881116 +/- 3.17e-31]"
             }
-          ]
+          ],
+          "body_field_memory": {
+            "a_X": "[0.6666666666666666666666666667 +/- 3.34e-29]",
+            "J_second_moment": "[0.5925925925925925925925925926 +/- 7.41e-30]",
+            "K_X": "[0.3344566941579592090184987609 +/- 1.61e-29]",
+            "reducing_slow_weight": "[0.3225118122237463801249809480 +/- 2.63e-29]",
+            "extra_slow_weight": "[0.01194488193421282889351781289 +/- 1.41e-31]",
+            "component_mass_min": "[0.02083333333333333333333333333 +/- 3.34e-30]",
+            "component_mass_max": "[0.02083333333333333333333333333 +/- 3.34e-30]",
+            "weighted_formula": "sum_C (sum_C pi_X Phi J)^2/pi_X(C); pi_X(q,h)=m_X(h)/288",
+            "meaning": "conditional X; not an expectation under nu"
+          }
         },
         {
           "epsilon": "1/540",
@@ -718,7 +1727,11 @@
                 "[0.003033299013919738154276573134 +/- 9.12e-32]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 3456
+              "native_projection_checked_rows": 3456,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.3162778460418521418072732814 +/- 3.57e-29]",
+              "fixed_F_reducing_native": "[0.2944178791226560036216265518 +/- 9.78e-31]",
+              "fixed_F_even_complement": "[0.02185996691919613818564672963 +/- 4.69e-30]"
             },
             {
               "joint_states": 288,
@@ -736,9 +1749,24 @@
                 "[0.001165239786851393286959538073 +/- 2.32e-31]"
               ],
               "sparse_passes": 4,
-              "native_projection_checked_rows": 288
+              "native_projection_checked_rows": 288,
+              "memory_sparse_passes": 2,
+              "fixed_F_even_pairing": "[0.004462495954396773812207440307 +/- 6.13e-32]",
+              "fixed_F_reducing_native": "[3.009376375779618361987547145e-118 +/- 3.68e-113]",
+              "fixed_F_even_complement": "[0.004462495954396773812207440307 +/- 6.13e-32]"
             }
-          ]
+          ],
+          "body_field_memory": {
+            "a_X": "[0.6665014531783594268762414239 +/- 4.44e-29]",
+            "J_second_moment": "[0.5924457361585417127788812656 +/- 4.95e-29]",
+            "K_X": "[0.3343211523044543540235865909 +/- 1.70e-29]",
+            "reducing_slow_weight": "[0.3223519821262133088380081735 +/- 4.77e-29]",
+            "extra_slow_weight": "[0.01196917017824104518557841734 +/- 4.62e-30]",
+            "component_mass_min": "[0.02052453517374407159187904287 +/- 4.02e-30]",
+            "component_mass_max": "[0.02114213149292259507478762380 +/- 6.79e-31]",
+            "weighted_formula": "sum_C (sum_C pi_X Phi J)^2/pi_X(C); pi_X(q,h)=m_X(h)/288",
+            "meaning": "conditional X; not an expectation under nu"
+          }
         }
       ]
     }
@@ -796,8 +1824,8 @@
   "resources": {
     "python": "3.12.13",
     "python_flint": "0.9.0",
-    "wall_seconds_before_serialization": 31.112174874870107,
-    "peak_rss_bytes": 60588032,
+    "wall_seconds_before_serialization": 10.202925458084792,
+    "peak_rss_bytes": 63668224,
     "rss_convention": "macOS ru_maxrss bytes; one process, no children"
   }
 }
