@@ -384,7 +384,8 @@ Pell 的 \(U=17/18\) 四地址图有 24 个十二态分量。
 右式对 \(h,h'\) 对称，且 \(M_a=M_{a^{-1}}\)。将其与源地址平衡相乘，得到
 
 \[
- (A_{X,\lambda}f)(q,h)=\sum_{a\ {m legal}}K_{\kappa\lambda}(q,a)
+ (A_{X,\lambda}f)(q,h)=\sum_{a\ {
+m legal}}K_{\kappa\lambda}(q,a)
        \sum_{h'}M_{X,a}(h,h')f(g_aq,h')
 \]
 
@@ -959,6 +960,180 @@ application to these joint blocks has not been compiled; there is no fresh
 Lean or freeze claim. The frozen true RH input supplies only the classical
 zero-location step in the occurrence source, not this quantum separation theorem.
 
+### Four return ensembles: positive identification at the committed source
+
+The preceding counterexample allows the supplied inputs \(\sigma_\pm\).
+A smaller domain has a different answer. Fix exactly the committed
+\(X=\gamma_{8359}\), its original clocks and \(\delta\), the physical
+\(m_X\), and \(\rho=e^{-H/540}/\operatorname{tr}e^{-H/540}\).
+Prepare \(h\sim m_X\) independently of \(\sigma\in\{\rho,D_p\}\),
+where \(D_p=|e_{14}\rangle\langle e_{14}|\); the filters always retain
+this same \(\rho\). Postselect either literal record
+\((4290,7)\), denoted \(+-\), or \((7,4290)\), denoted \(-+\).
+The four resulting joint states, in column order, are
+\[
+ (\rho,+-),\quad(\rho,-+),\quad(D_p,+-),\quad(D_p,-+).
+\]
+Their explicit classical random mixing is an additional **MODEL** preparation
+operation. Mixing the normalized heralded states is distinct from mixing
+inputs before postselection. No additional input or history enters this test.
+
+Use the actual field action \(g=g_{4290}\), with
+\(L=(1,1,1,1)/2\), \(R=(1,-1,1,1)/2\), \(gq=Lq\bar R\).
+Literal 4290 is the positive branch despite \(7<4290\).
+The original twelve-class order and the exact permutations \(g,g^{-1}\)
+are recorded in JSON. Both have order three. At the intermediate field label,
+chronological Kraus multiplication gives
+\[
+ B_{+-}(h)=A_-(gh)A_+(h),\qquad
+ B_{-+}(h)=A_+(g^{-1}h)A_-(h).
+\]
+Both end at the original \(h\), without resetting its quantum block.
+Unitary covariance gives \(C_-(gh)=VC_+(h)V^*\) and its reverse counterpart.
+Thus the same products can be checked as the ordered sandwiches
+\[
+ \begin{aligned}
+ B_{+-}(h)&=\sqrt{C_+(h)}M_1(h)^{-1/2}
+             \sqrt{C_+(h)}M_0(h)^{-1/2},\\
+ B_{-+}(h)&=\sqrt{C_-(h)}M_2(h)^{-1/2}
+             \sqrt{C_-(h)}M_0(h)^{-1/2}.
+ \end{aligned}
+\]
+These identities preserve the updated field and the order of noncommuting roots.
+
+For each column \(j=(\sigma,w)\), define all twelve actual joint blocks by
+\[
+ Y_{j,h}=m_X(h)B_w(h)\sigma B_w(h)^*,\qquad
+ z_j=\sum_h\operatorname{tr}Y_{j,h},\qquad
+ \Xi_{j,h}=Y_{j,h}/z_j.
+\]
+Every block is positive by conjugation, and the total trace is exactly one.
+The producer reconstructs these 48 matrices of size \(19\times19\), retaining
+h/quantum correlations; JSON stores their reconstruction formulas and interval
+hashes rather than replacing them by products of marginals. With
+\(w_h=e^{-E_r(h)/540}\), the actual normalizers are
+\[
+ Z_m=\sum_h w_h,\quad
+ Z_{\mathrm{class}}=e^{-E_{\rm rest}/540}Z_m,\quad
+ Z_\rho=\operatorname{tr}e^{-H/540}.
+\]
+The common rest energy cancels only from the normalized class law
+\(m_X(h)=w_h/Z_m\). JSON retains all three partitions and each \(z_j\).
+For orientation, \(Z_\rho\simeq18.50728135349964334\).
+
+At \(q_0=1\), the Hurwitz component has 24 legal addresses, each with
+\(u=1/2\), hence each unordered inverse pair has probability \(1/12\).
+The full word blocks are \(Y_{j,h}/144\), with word likelihood \(z_j/144\).
+These factors cancel only when normalizing the complete history. The computed
+centers, with enclosing balls supplied in JSON, are:
+
+| Column | \(z_j\) | \(z_j/144\) | Original \(Q\) mean | Next literal 4290 |
+|---|---:|---:|---:|---:|
+| \(\rho,+-\) | 0.2503142354327835221 | 0.001738293301616552237 | 171.2789398685676598 | 0.04174426341731474861 |
+| \(\rho,-+\) | 0.2503142354327835221 | 0.001738293301616552237 | 171.2841178809602008 | 0.04158906991601858473 |
+| \(D_p,+-\) | 0.2503142709912907538 | 0.001738293548550630235 | 338.9681774933062544 | 0.04174428640123358640 |
+| \(D_p,-+\) | 0.2503142674517639906 | 0.001738293523970583268 | 339.0262074289223170 | 0.04158904732446090213 |
+
+Coincident printed centers do not assert an additional exact equality.
+The uniform operator bound gives
+\(E_\pm>(2-R)/(2R)I>(7/22)I\), \(R\le e^{1/5}<11/9\).
+Consequently every specified word has probability
+\(z_j/144>49/69696\), conditional on \(X,q_0=1\).
+Independent repeated preparations have expected attempts less than
+\(69696/49\) under these conditions. If sampling the initial source instead,
+the event likelihood is
+\(\nu_{H,\beta}(\{X\})\eta(\{1\})z_j/144\); neither atom nor any
+of the original source normalizers is silently set to one. This is a
+heralding bound, with no physical reset, energy or readout accuracy budget.
+
+**Root enclosure.** Computation uses the common rescaling
+\[
+ \widetilde M_j=w_{g^jh}V^{-j}e^{-H/540}V^j,
+ \qquad M_j=\widetilde M_j/(Z_mZ_\rho).
+\]
+The common factor cancels exactly from each ordered filter. The geometric
+edge-projector bounds already proved above imply
+\(\ell I\le\widetilde M_j\le I\), \(\ell=e^{-1/5}\), and therefore
+\[
+ \frac{2\ell-1}{2}I\le\widetilde C_\pm\le\frac{2-\ell}{2}I,
+ \qquad \|2\widetilde C_\pm-I\|\le r=2(1-\ell)<0.363.
+\]
+In particular these matrices are strictly positive. Positive functional
+calculus identifies their principal roots with the convergent binomial series
+\[
+ \sqrt{\widetilde C}
+ =\frac1{\sqrt2}\sum_{k=0}^{90}{1/2\choose k}(2\widetilde C-I)^k
+   +\mathcal E,\qquad
+ \|\mathcal E\|\le\frac{r^{91}}{\sqrt2(1-r)}
+ <8.837\times10^{-41}.
+\]
+Here \(|{1/2\choose k}|\le1\) bounds the omitted series geometrically.
+Adding this norm error to both real and imaginary parts of every entry gives
+an enclosure; root residuals alone are not the proof of the selected root.
+The inverse roots use the exact expression
+\[
+ \widetilde M_j^{-1/2}
+ =w_{g^jh}^{-1/2}V^{-j}e^{H/1080}V^j.
+\]
+Arb/Acb exponentials and all subsequent products retain source uncertainty.
+The finite check reopens the canonical geometry and distance reconstruction,
+checks all 135 directed source edges, chirality, the three softened edges,
+\(H_{pr}=-1\), the signed charge-one r-y edge and its charge-two square,
+the original row deletion and column norms, and all twelve incident energies
+against the committed source data. It also checks the locked-phase and delta
+formulas by interval overlap. The committed source enclosures remain premises;
+no new zero evaluation or spectral eigensolve supplies them here.
+
+**Positive minor and exact factor.** Let \(L\) be the actual \(14\times4\)
+column matrix of normalization, all twelve h masses, and
+\(\sum_h\operatorname{tr}(Q\Xi_{j,h})\), with the original
+\(Q=B_2^*B_2\). Set
+\[
+ t_j=\frac1{12}\sum_h\operatorname{tr}(E_+(h)\Xi_{j,h}).
+\]
+The factor \(1/12\) makes this the next literal-address probability.
+Let \(S\) select normalization and the three masses at
+\(h=(0,0,0,1),(0,0,1,0),(0,1,0,0)\), and put \(M=SL\).
+The producer certifies
+\[
+ \det M=[1.896312939436074268449071828\times10^{-23}
+                  \ \pm1.70\times10^{-40}]>0.
+\]
+As a separate exact rational check, every printed h entry of this minor is
+rounded to 22 significant digits and independently widened by \(10^{-22}\).
+Column subtraction followed by rational interval determinant expansion gives
+\[
+ \frac{189630}{10^{28}}<\det M<\frac{189633}{10^{28}}.
+\]
+JSON records the rational centers, independent radii and exact determinant
+endpoints. This proves invertibility without a numerical rank tolerance.
+For every real coefficient vector \(c\), and hence every convex mixture,
+\[
+ c=M^{-1}SLc,\qquad T(c)=tc=tM^{-1}SLc.
+\]
+This exact source-matrix definition determines the factor. Its four coefficient
+enclosures are near
+\((-2539.24098092306,25948.6755232273,24147.7444305699,-18972.3609962374)\);
+rounded coefficients are not exact definitions. Thus normalization plus three
+actual h masses already identifies this fixed hull; including Q in L preserves
+injectivity. No distinct equal-readout mixtures exist in this domain.
+
+Both records have the common cut \(q=1\), epoch two and elapsed \(2\log2\).
+On this component every future duration is \(\log2\), for every persistent
+occurrence. Word likelihoods are independent of that occurrence, so the full
+signed \(p_{\rm occ}\), with its multiplicities, is retained after conditioning.
+The shell X and native occurrence remain distinct. This is the original
+conditional clock law, not an inference from a quantum marginal.
+
+这个正结果与上面的纤维反例有自然的域区别：反例允许明示的额外输入
+\(\sigma_\pm\)；本结果只识别物理 \(\rho,D_p\) 的两个指定返回记录的凸包，
+而且识别了全部四个混合系数，并非证明了新的非平凡压缩。
+同词下 \(\rho,D_p\) 的 h 质量差约 \(10^{-9}\)，小行列式和大的逆系数
+没有认证实验噪声、样本数或物理控制精度。本结果只保留一个固定源、四个
+后选择联合态及一个下一字面地址；没有给出任意制备、所有历史上的闭合状态，
+也没有选择物理生成或耦合。原完整源律、四个物理问题和共同动力学桥梁仍开放。
+这是书面分析与有限区间证书，不是新的 Lean 应用、冻结、strict 后端或零公理结果。
+
 ### 非标量效果与确实改变的历史
 
 源上 \([P_{pr},H]_{p,y}=(t_{ry}-1)/2=(-1+33i\sqrt3)/3268\ne0\)。
@@ -1070,7 +1245,7 @@ python3.12 -B experiments/ch39-omega-research/replay/ch39-active-native-matter.p
 
 全部断言通过后，程序将生成结果写入并覆盖同目录的 `ch39-active-native-matter.json`，末行标准输出的 `checks` 字段为 `"passed"`，并列出输出文件名、字节数、计时及峰值 RSS。复核数学结果应比较精确结构、断言及认证包围；计时、RSS 和 Python 补丁版本是随环境变化的测量记录。已记录的 RSS 按 macOS 的字节约定报告；其他系统的 RSS 须按其 `resource.getrusage` 单位解释。
 
-当前完整复算使用 Python 3.14.4、python-flint 0.9.0，退出码 0，壁钟 **10.526848 秒**，
+原完整入口的资源记录使用 Python 3.14.4、python-flint 0.9.0，退出码 0，壁钟 **10.526848 秒**，
 终了峰值 RSS **68,026,368 字节（64.88 MiB）**，单进程、无子进程；JSON 为 **60,524 字节**。
 JSON 内的序列化前计时为 10.525719 秒，RSS 为 67,977,216 字节；
 终了值来自唯一入口最后的资源输出。调用时设置
@@ -1083,12 +1258,37 @@ PYTHONPATH=/private/tmp/omega-unification-01a2319e/python-deps 和 PYTHONDONTWRI
 用精确 \(\mathbb Q(\sqrt{-3})\) 验证两个投影、三阶酉和两级未读密度控制，
 保留四条指定两对分支、全部 64 个地址绑定及两项唯一端点地址检查。
 原生复合立方用四个基列检查，统一响应常数用 Fraction 及 Arb 交叉检查。
-没有计算物理 epsilon 的 Gibbs 矩阵或矩阵根；其全源结论来自上述书面算子/Sylvester 证明。
+原完整入口没有计算物理 epsilon 的 Gibbs 矩阵或矩阵根；其全源结论来自上述书面算子/Sylvester 证明。
 有限记忆证书另检查 45 个矩单项式、256 个三周期矩阵列、256 个双逆列、
 768 个两步场返回与 768 个三步场作用、24 个原生分量的 384 个二次张量项、
 48 个 Cartesian 分量与 13,824 条拒绝边、288 个稀疏算子多项式列，以及九个 Metropolis 二次型探针。
 每个固定源输入、每个 epsilon 的 \(K_X\) 都保留所有加权分母；\(\epsilon=0\) 另以有理数独立求和。
 计算范围不含参数扫描、轨迹、巨大零点搜索、稠密谱求解、新 Regge 积分、子验证器或 Lean 构建。
 时间与内存分别低于 300 秒和 256 MiB；JSON 加本报告低于 1 MiB。资源数是本进程的实际口径，不代表整机或其他工作进程。
+
+有限返回证书使用同一现有程序的有界入口：
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/omega-unification-01a2319e/python-deps \
+  python3.14 -B experiments/ch39-omega-research/replay/ch39-active-native-matter.py --return-certificate
+```
+
+此入口从现有 JSON 的 `support` 读取源区间，增加
+`return_ensemble_certificate` 并以实际测量更新 `resources`；全部二十一个
+既有非资源字段原值保留，不运行原完整入口。规范几何 helper 的无关 `h0`
+导入赋值会求零点，因此此入口仅略过该赋值和脚本入口；原边界函数也从定义加载，
+避开无关的导入链。所有旧函数体和直接 helper 文件均保持原样。
+固定源检查使用包含零及宽度界，容纳已提交输入区间的宽度；它不改变旧 `close`。
+24 个正根使用上述级数及解析尾界；48 个实际联合块只在内存中重建。
+数学字段和块摘要的重复执行一致性、逐字段保留及函数体保留均可直接核查。
+本入口没有新零点求值、原生/Fock 枚举、轨迹、扫描、稠密谱求解或 Lean 构建。
+
+该有限入口在 Python 3.14.4、python-flint 0.9.0 下退出码为 0，标准输出计时
+**1.106014 秒**、峰值 RSS **50,020,352 字节**；JSON 内序列化前测量为
+1.105539 秒和 49,954,816 字节。外部 `/usr/bin/time -l` 测得壁钟
+1.18 秒、峰值 RSS 50,036,736 字节。数据为 **73,729 字节**，
+数据与报告合计低于 1 MiB；单次运行低于 300 秒和 256 MiB。
+两次完成执行的全部非资源数学字段及 48 块摘要完全一致，二十一个旧字段
+与原基线逐字段相同，原四十二个函数体和 156 行纤维证明原文保留。
 
 源码、生成结果及本报告按本仓 [Apache-2.0](../../../LICENSE) 提供，沿用 Copyright 2026 The Omega Institute；复用源码来自相同许可的 experiments，书与 main 的数学定义归属上述固定版本。

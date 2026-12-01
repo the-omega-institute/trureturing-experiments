@@ -5,6 +5,7 @@ Source definitions and proof scope: ch39-active-native-matter.md.
 Python 3.12 + python-flint 0.9.0; no trajectories, children or dense A^2.
 The only generated file is the adjacent compact JSON result.
 """
+import ast
 from collections import Counter
 from contextlib import redirect_stdout
 from fractions import Fraction as F
@@ -986,5 +987,295 @@ def main():
         wall_seconds=perf_counter()-start, peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss), ensure_ascii=False))
 
 
+def return_ensemble_certificate(data):
+    """One committed source, four normalized return ensembles, one next effect.
+
+    This entry uses stored source enclosures, never source_case/native_tables.
+    The geometry module's unused h0 assignment evaluates zeta at import, so
+    omit just that assignment and its script entry when loading its definitions.
+    Load the original boundary function without its unrelated import chain.
+    All loaded function bodies and the distance reconstruction are unchanged.
+    """
+    ctx.prec = 256
+    names = ("ch39-arc-relative-determinant.py", "ch39-three-ray-chiral-boundary.py",
+             "ch39-unlabeled-native-connection.py")
+    hashes = {name: sha256((ROOT/name).read_bytes()).hexdigest() for name in names}
+    assert all(hashes[name] == data["helper_sha256"][name] for name in names)
+    path = ROOT/names[0]
+    tree = ast.parse(path.read_text())
+    tree.body = [node for node in tree.body if not isinstance(node, ast.If)
+                 and not (isinstance(node, ast.Assign)
+                          and any(isinstance(t, ast.Name) and t.id == "h0" for t in node.targets))]
+    geo = {"__name__": "committed_geometry"}
+    exec(compile(tree, str(path), "exec"), geo)
+    ctx.prec = 256  # The canonical geometry module selects 192 bits at load.
+    sites = geo["sites"]
+    distances = [[sum((x-y)**2 for x, y in zip(a, b)) for b in sites] for a in sites]
+    reconstruct = run_path(str(ROOT/names[2]))
+    recovered = reconstruct["reconstruct"](distances, sites.index((1, 5, 29)))
+    assert recovered[:5] == (867, (244, 724, 804), 14, {0, 3, 4}, 200)
+    shell = {"geo": geo, "soft": {"star": {"orbit": recovered[3]}}}
+    path = ROOT/names[1]
+    tree = ast.parse(path.read_text())
+    tree.body = [node for node in tree.body
+                 if isinstance(node, ast.FunctionDef) and node.name == "boundary_sites"]
+    exec(compile(tree, str(path), "exec"), shell)
+    r, p, softened = geometry_checks(shell)
+    keep = [i for i in range(19) if i not in shell["boundary_sites"]()]
+    assert (p, r, keep) == (14, 6, [i for i in range(19) if i not in (6, 7, 8)])
+
+    def zero(x):
+        # Stored source balls have finite input width; containment replaces the
+        # legacy 1e-40 close check only in these new source-interval checks.
+        assert x.contains(0) and abs(x) < arb("1e-20"), str(x)
+
+    def matrix_zero(A):
+        for x in A.entries():
+            zero(x)
+
+    support = data["support"]
+    assert (support["zero_index"], support["cutoff_H"]) == (8359, 8463)
+    height, delta = arb(support["height"]), arb(support["delta"])
+    assert 8462 < height < 8463 and 0 < delta < ball(F(1, 100))
+    zero(arb(support["offset"])-ball(F(1823, 60)))
+    zero(delta-ball(F(23, 25))*arb(2)**-20/(height**2+ball(F(1823, 60))))
+    ph = {}
+    for d in (724, 804):
+        re, im = support["clocks"][str(d)].removesuffix("j").split(" + ")
+        ph[d] = acb(arb(re), arb(im))
+        zero(ph[d]-acb(0, (geo["theta"](d)-geo["theta"](244))*height).exp())
+        zero(abs(ph[d])**2-1)
+    H = reconstruct["matrix"](recovered, 2, [acb(1), ph[724], ph[804]], delta)
+    for i, j, d, z in geo["edges"]:
+        link, clock, sense, soft = recovered[-1][i, j]
+        zero(link-z)
+        assert clock == (1 if d == 724 else 2 if d == 804 else 0)
+        assert sense == int(bool(clock)) and soft == ((i, j) in softened)
+        w = 1-delta if soft else arb(1)
+        assert 0 < w < 1+arb("1e-40")
+        phase = acb(1) if p in (i, j) else (z*ph.get(d, 1))**2
+        zero(H[i, j]+w*phase)
+        zero(abs(phase)**2-1)
+    matrix_zero(H-adj(H))
+    zero(H.trace()-(270-6*delta))
+    zero(H[p, r]+1)
+    t_ry = acb(ball(F(1633, 1634)), ball(F(33, 1634))*arb(3).sqrt())
+    zero(-H[r, 7]-t_ry)
+    B2 = acb_mat([[H[i, j] for j in range(19)] for i in keep])
+    Q = adj(B2)*B2
+    zero(Q[p, p]-(339-114*delta+12*delta**2))
+    zero(Q[r, r]-16)
+    zero(Q[7, 7]-16)
+
+    source = next(c for c in data["cases"] if c["name"] == "source_gamma8359")
+    reps = [tuple(F(x) for x in row["h"]) for row in source["incident_energy_table"]]
+    assert len(reps) == len(set(reps)) == 12 and reps == sorted(map(canonical, reps))
+    C_r = 18-sum(H[r, j] for j in range(19))
+    er = [36-2*(amplitude(h).conjugate()*C_r).real for h in reps]
+    for e, row in zip(er, source["incident_energy_table"], strict=True):
+        assert 0 < e < 72
+        zero(e-arb(row["E"]))
+    rest = sum((1-delta if (i, j) in softened else arb(1))
+               *(2-2*(acb(1) if p in (i, j) else (z*ph.get(d, 1))**2).real)
+               for i, j, d, z in geo["edges"] if r not in (i, j))
+    zero(rest-arb(source["E_rest"]))
+    weights = [(-e/540).exp() for e in er]
+    Zm = sum(weights)
+    mass = [w/Zm for w in weights]
+    R, R_invroot = (-H/540).exp(), (H/1080).exp()
+    Zrho = R.trace().real
+    rho = R/Zrho
+    I = acb_mat([[int(i == j) for j in range(19)] for i in range(19)])
+    P = acb_mat(19, 19)
+    P[p, p] = P[r, r] = arb(1)/2
+    P[p, r] = P[r, p] = -arb(1)/2
+    V = I+P*(acb(-1, arb(3).sqrt())/2-1)
+    matrix_zero(P*P-P)
+    matrix_zero(adj(V)*V-I)
+    matrix_zero(V**3-I)
+    L = tuple(F(x, 2) for x in (1, 1, 1, 1))
+    right = tuple(F(x, 2) for x in (1, -1, 1, 1))
+    assert prod(pr for pr, x in zip(PRIMES, L[1:]+right[1:]) if x > 0) == 4290
+    assert data["inverse_address_labels"]["4290"] == 7
+
+    def act(q, reverse=False):
+        return mul(mul(inv(L) if reverse else L, q), right if reverse else inv(right))
+
+    g = [reps.index(canonical(act(h))) for h in reps]
+    gi = [reps.index(canonical(act(h, True))) for h in reps]
+    assert sorted(g) == list(range(12)) and all(g[g[g[i]]] == gi[g[i]] == i for i in range(12))
+    for reverse in (False, True):
+        q1 = act(ONE, reverse)
+        assert act(q1, not reverse) == ONE and dot(ONE, q1) == F(1, 2)
+    # The stored native certificate is retained; no native table is rebuilt.
+    native = next(c for c in data["native_components"] if c["name"] == "hurwitz")
+    assert native["states"] == 24 and native["overlaps"] == {"1/2": 24}
+    lower = (-ball(F(1, 5))).exp()
+    radius = 2*(1-lower)
+    assert 2*lower > 1 and radius < arb(".363")
+    degree = 90
+    tail = radius**(degree+1)/(arb(2).sqrt()*(1-radius))
+    coeff = [F(1)]
+    for k in range(1, degree+1):
+        coeff.append(coeff[-1]*F(3-2*k, 2*k))
+
+    def positive_root(C):
+        Y = 2*C-I
+        root = I*ball(coeff[-1])
+        for b in reversed(coeff[:-1]):
+            root = root*Y+I*ball(b)
+        root /= arb(2).sqrt()
+        error = arb(0, tail.upper())
+        root = acb_mat([[root[i, j]+acb(error, error) for j in range(19)] for i in range(19)])
+        matrix_zero(root*root-C)
+        return root
+
+    plus, minus, effects, sandwiches = [], [], [], []
+    for i in range(12):
+        indices = [i, g[i], gi[i]]
+        powers = [I, V, adj(V)]
+        M = [adj(U)*R*U*weights[j] for U, j in zip(powers, indices)]
+        inverse_roots = [adj(U)*R_invroot*U/weights[j].sqrt() for U, j in zip(powers, indices)]
+        Cp, Cm = (M[0]+M[1]-M[2])/2, (M[0]+M[2]-M[1])/2
+        sp, sm = positive_root(Cp), positive_root(Cm)
+        plus.append(V*sp*inverse_roots[0])
+        minus.append(adj(V)*sm*inverse_roots[0])
+        effect = inverse_roots[0]*Cp*inverse_roots[0]
+        matrix_zero(effect+inverse_roots[0]*Cm*inverse_roots[0]-I)
+        effects.append(effect)
+        sandwiches.append((sp*inverse_roots[1]*sp*inverse_roots[0],
+                           sm*inverse_roots[2]*sm*inverse_roots[0]))
+    Dp = acb_mat(19, 19)
+    Dp[p, p] = 1
+    columns, targets, normalizers, block_hashes = [], [], [], []
+    for sigma in (rho, Dp):
+        for word in (0, 1):
+            blocks = []
+            for i in range(12):
+                B = minus[g[i]]*plus[i] if word == 0 else plus[gi[i]]*minus[i]
+                matrix_zero(B-sandwiches[i][word])
+                blocks.append(B*sigma*adj(B)*mass[i])
+            z = sum(block.trace().real for block in blocks)
+            assert z/144 > ball(F(49, 69696))
+            blocks = [block/z for block in blocks]
+            masses = [block.trace().real for block in blocks]
+            zero(sum(masses)-1)
+            qmean = sum((Q*block).trace().real for block in blocks)
+            target = sum((effect*block).trace().real for effect, block in zip(effects, blocks))/12
+            columns.append([arb(1), *masses, qmean])
+            targets.append(target)
+            normalizers.append(z)
+            block_hashes.append(sha256(json.dumps(serialize([b.tolist() for b in blocks]),
+                separators=(",", ":")).encode()).hexdigest())
+    readout = [[col[i] for col in columns] for i in range(14)]
+    M = acb_mat(readout[:4])
+    determinant = M.det()
+    assert determinant.real > 0 and determinant.imag.contains(0)
+    differences = ((1, 0), (2, 0), (3, 1))
+    reduced_M = acb_mat([[readout[i][j]-readout[i][k] for j, k in differences]
+                        for i in (1, 2, 3)])
+    reduced_t = acb_mat([[targets[j]-targets[k] for j, k in differences]])
+    h_factor = reduced_t*reduced_M.inv()
+    constant = targets[0]-sum(h_factor[0, j]*readout[j+1][0] for j in range(3))
+    factor = acb_mat([[constant, *(h_factor[0, j] for j in range(3))]])
+    # Inversion magnifies input interval width; the exact identity follows
+    # from det(M)>0, while this residual supplies a containment cross-check.
+    assert all(x.contains(0) for x in (factor*M-acb_mat([targets])).entries())
+
+    # An exact rational, independent-entry certificate for the printed minor.
+    centers = [[F(1)]*4] + [[F(x.mid().str(22, radius=False)) for x in row] for row in readout[1:4]]
+    entry_radius = F(1, 10**22)
+    intervals = [[(x, x) for x in centers[0]]]
+    for centers_row, row in zip(centers[1:], readout[1:4]):
+        assert all(arb(str(x), str(entry_radius)).contains(v) for x, v in zip(centers_row, row))
+        intervals.append([(x-entry_radius, x+entry_radius) for x in centers_row])
+    # Subtract column0 from columns1,2, then column1 from column3.
+    # Expansion along the exact normalization row leaves this 3x3 minor.
+    reduced = []
+    for row in intervals[1:]:
+        reduced.append([(row[j][0]-row[k][1], row[j][1]-row[k][0])
+                        for j, k in ((1, 0), (2, 0), (3, 1))])
+    det_lo = det_hi = F(0)
+    for perm in permutations(range(3)):
+        lo = hi = F(1)
+        for i, j in enumerate(perm):
+            a, b = reduced[i][j]
+            products = (lo*a, lo*b, hi*a, hi*b)
+            lo, hi = min(products), max(products)
+        sign = (-1)**sum(perm[i] > perm[j] for i, j in combinations(range(3), 2))
+        det_lo += lo if sign == 1 else -hi
+        det_hi += hi if sign == 1 else -lo
+    assert F(189630, 10**28) < det_lo < det_hi < F(189633, 10**28)
+    return dict(evidence="finite interval certificate and written proof; conditional on committed source enclosures",
+        source=dict(zero_index=8359, cutoff_H=8463, height=height, delta=delta, clocks=ph,
+                    helper_sha256=hashes, source_edges_checked=135, softened_edges=softened,
+                    deleted_rows=[6, 7, 8], t_ry=t_ry, shared_c=15-delta/3),
+        precision_bits=256, epsilon=EPSILON,
+        column_order=["rho,+-", "rho,-+", "Dp,+-", "Dp,-+"],
+        h_order=reps, g_zero_based=g, inverse_g_zero_based=gi,
+        partitions=dict(incident=Zm, full_classical=(-rest/540).exp()*Zm, quantum=Zrho, E_rest=rest),
+        m_X=mass,
+        blocks=dict(count=48, shape=[19, 19],
+            definition="Y_j,h=m_X(h) B_word(h) sigma B_word(h)*; z_j=sum_h tr Y_j,h; Xi_j,h=Y_j,h/z_j",
+            word_order="B_+-(h)=A_-(g h) A_+(h); B_-+(h)=A_+(g^-1 h) A_-(h)",
+            return_sandwich="B_+,-=sqrt(C_+,-) M_1,2^(-1/2) sqrt(C_+,-) M0^(-1/2)",
+            serialized_interval_sha256=block_hashes),
+        root_certificate=dict(common_scale="Mtilde_j=exp(-E_r(g^j h)/540) V^-j exp(-H/540) V^j; M=Mtilde/(Zm Zrho)",
+            H_range=[0, 36], incident_range=[0, 72], ell=lower,
+            C_range=[(2*lower-1)/2, (2-lower)/2], binomial_degree=degree,
+            norm_2C_minus_I_upper=radius, entry_tail_bound=tail,
+            inverse_root="Mtilde_j^(-1/2)=exp(E_r(g^j h)/1080) V^-j exp(H/1080) V^j",
+            effect_lower_strict=F(7, 22)),
+        quantum_word_normalizers=normalizers, pair_factor_word=F(1, 144),
+        full_word_probabilities_given_X_q0=[z/144 for z in normalizers],
+        source_event_probability="nu_H,beta({X}) eta({1}) z_j/144; source atoms not numerically evaluated",
+        word_probability_strict_lower_given_X_q0=F(49, 69696),
+        L_row_order="normalization; twelve h masses in h_order; original Q=B2*B2 mean",
+        L=readout, Q_means=readout[-1], next_address=4290, pair_factor_next=F(1, 12),
+        t=targets, minor=dict(rows_zero_based=[0, 1, 2, 3], determinant=determinant,
+            rounded_centers=centers, independent_entry_radius=entry_radius,
+            exact_rational_determinant_bounds=[det_lo, det_hi],
+            strict_bounds=[F(189630, 10**28), F(189633, 10**28)]),
+        exact_factor="M=S L; T=t M^-1 S L on R^4, with S selecting rows0,1,2,3; coefficients below are enclosures",
+        factor_coefficients=[factor[0, j] for j in range(4)],
+        clock_scope=dict(q=ONE, epoch=2, elapsed="2 log 2", durations="every future duration cylinder is n log 2 on this Hurwitz component",
+            occurrence="complete signed persistent p_occ, multiplicities retained; these word likelihoods are independent of o",
+            source="X distinct from occurrence; eta, nu_H,beta and their normalizers remain the original laws"),
+        model_controls="independent h~m_X and sigma in {rho,Dp} before postselection; classical mixing of normalized heralded Xi is an additional MODEL assumption",
+        conclusion="normalization plus three actual h masses identifies the fixed four-ensemble hull; therefore L including Q identifies it and the next literal4290 factors exactly",
+        limits=["one source, four postselected ensembles and one next literal effect; no all-history closure",
+                "small minor and h differences near1e-9 give no physical noise/sample precision certificate",
+                "no physical preparation/coupling selection or new Lean/freeze/strict claim",
+                "the broader arbitrary-input mean-fiber counterexample remains valid"])
+
+
+def return_certificate_main():
+    start = perf_counter()
+    assert sys.version_info[:2] >= (3, 12) and flint.__version__ == "0.9.0"
+    out = ROOT/"ch39-active-native-matter.json"
+    data = json.loads(out.read_text())
+    preserved = {k: v for k, v in data.items() if k not in ("resources", "return_ensemble_certificate")}
+    assert len(preserved) == 21
+    data["return_ensemble_certificate"] = serialize(return_ensemble_certificate(data))
+    data["resources"] = dict(python=platform.python_version(), python_flint=flint.__version__,
+        producer="--return-certificate; retained legacy mathematical fields are not rerun",
+        wall_seconds_before_serialization=perf_counter()-start,
+        peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        rss_convention="macOS ru_maxrss bytes; one process, no children")
+    assert preserved == {k: data[k] for k in preserved}
+    assert data["resources"]["wall_seconds_before_serialization"] < 300
+    assert data["resources"]["peak_rss_bytes"] < 256*2**20
+    encoded = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n"
+    assert len(encoded.encode()) <= 2**20
+    out.write_text(encoded)
+    print(json.dumps(dict(checks="passed", producer="return-certificate", bytes=len(encoded.encode()),
+        wall_seconds=perf_counter()-start, peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--return-certificate"]:
+        return_certificate_main()
+    elif not sys.argv[1:]:
+        main()
+    else:
+        raise SystemExit("usage: ch39-active-native-matter.py [--return-certificate]")
