@@ -36,6 +36,9 @@
 | 首枚实际零点能确定五点的位置吗？ | 将第一枚正零点高度乘原贝伦德壳弧角差，除以 $2\pi$ 后得到 $t=0.92708282782569018223\ldots$ 周。选定循环不变主极化，沿五个原步取 $tv_i$。五份四点行列式都严格非零，五点给出荷三稳定丛及三个同手征零模。循环规则和极化属于输入。原先另一主极化也有明确的二阶扭点见证。 | [首枚零点的五步轨道及区间证书](replay/ch39-cyclic-serre-explicit-first-zero-theta.md) · [二阶扭点的有限整数检验](replay/ch39-five-torsion-serre-frame-native-metric.md) |
 | 五步循环还怎样约束三代与耦合？ | 循环不变平坦扭转上的三个核角色互异。另给非平凡的循环不变超荷线及单角色希格斯时，下型质量矩阵的秩至多二。原短线超荷在五循环下保持时只能平凡。 | [核角色、共同超荷与汤川矩阵](replay/ch39-cyclic-serre-family-characters-and-ckm.md) |
 | 为什么会得到三代？同一循环对称能否容许两代？ | 在固定极化、五循环等变且标记截面的零点互异的秩二 Serre 对中，最小正荷恰为三。原生五步首钟除有限个相位外都给出见证，所以合格实际零点的自然密度为一。若允许四份局部重数集中在一点，同一度量与对称性容许荷二的光滑稳定联络和两个同手征零模，其普通杨–米尔斯作用是荷三例的三分之二。 | [约化零点的最小性](replay/ch39-cyclic-serre-minimal-reduced-equivariant-charge.md) · [零点密度](replay/ch39-cyclic-five-step-orbit-serre-index.md) · [半周期的整数证书](replay/ch39-native-half-step-kummer-serre-witness.md) · [局部分类](replay/ch39-cyclic-serre-punctual-charge-two.md) · [四阶喷射反例](replay/ch39-four-jet-weierstrass-cyclic-charge-two.md) |
+| 哪些实相位会使五点退化？ | 对全部 $0<t<1$，五个四点行列式都非零，唯一例外为整周。实际零点序列中合格编号的自然密度为一。逐枚排除钟角恰逢整周仍开放。 | [Fourier 分解、端点六阶零点与全圆区间证书](replay/ch39-cyclic-serre-phase-exception-set.md) |
+| 荷三秩二瞬子能产生常规范能量密度吗？ | 平坦四环面上的常正能量密度迫使自对偶 $SU(2)$ 曲率协变平行并分裂为两条对偶线，拓扑荷必为偶数。故荷三构造无法满足普通八维纯规范引力方程所需的常密度条件，原标记度量上任意非零荷均被排除。 | [最大值原理、荷奇偶性与引力方程](replay/ch39-constant-density-su2-instanton-rigidity.md) |
+| 三个不同的五循环字符能否禁止六维质子算符？ | 每种多重态各有三个不同字符时，$duq\ell$ 有 14 至 19 个允许的有序味组合。首代质子的具体介子与轻子通道还受赋值和混合限制。允许的算符及其系数、寿命需要分别确定。 | [全味计数与首代通道条件](replay/ch39-cyclic-three-characters-proton-operators.md) |
 | 光滑固有时阈值能否用高重数闭合？ | 轻伙伴劈裂至多 130 GeV 且额外标量曝光量至多 80 时，原能窗内的正交点要求有限四维谱有超过 $\exp(10^{18})$ 个带荷 Dirac 多重态。若全部配对质量低于交汇能量的 $10^9$ 倍，任意有限重数均受排除。 | [固有时配对、指数尾和绝对归一化](replay/ch39-proper-time-high-window-arbitrary-multiplicity.md) |
 | 万亿条短线给出的高能尖阈值交点能延拓多远？ | 在原高能窗、轻体希格斯和固定输入盒中，任意有限短线数的正交点上方，弱支一圈逆耦合在不足 1,508 GeV 内到零，交点高侧重数加权圈参数超过 $3.31\times10^9$。若保留至多四份指定的 Wilson 零标量，统一距离界为 4,008 GeV。物理高圈行为仍需单独求解。 | [活跃谱、弱支斜率与原窗上的距离界](replay/ch39-all-crossings-weak-landau-distance.md) |
 | 稳定自对偶块在哪些能量能与轻标量相容？ | 给荷三块添平坦线、取绕数 32 并逐零点选足够大的标尺，可得约 $1.2231\times10^{10}$ GeV 的尖阈值交点和约 97.49 GeV 的几何质量。另在秩五块加四条平坦线的尖阈值模型，轻几何质量和指定 KK 标尺窗排除原高能窗的正交点。分裂短磁线模型在 $M\ge10\mu$ 的原生和乐下另有超过 $2.49149\times10^{12}$ 条短线的必要条件。 | [低能交点与正谱隙所需标尺](replay/ch39-self-dual-flat-flavor-bulk-higgs-crossing.md) · [高能热核计数和弱支正性](replay/ch39-self-dual-full-spectrum-high-window-bound.md) · [短磁线的模三分类与高能重数](replay/ch39-positive-high-window-higgs-multiplicity.md) |
@@ -733,6 +736,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 秩五轻谱有弱混合反常，保留的味群限制单重子数破坏算符
 |                 待解：从同一作用推出质量比、混合角、选择定则与寿命
 +-- 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
+|                 纯 SU(2) 荷三在任何平坦四环面均无法满足该方程所需的常能量密度
 |                 两对四球的形状权比受同一正质量谱约束
                   待解：无质量自旋二传播子、牛顿常数与真空能的非循环标定
 ~~~
