@@ -1,4 +1,4 @@
-"""actual19 固定背景、原生地址驱动的十二态受限 spin-1 场。
+"""注册弧体的原律记忆与 actual19 十二态受限 spin-1 联合场。
 
 Copyright 2026 The Omega Institute. Apache-2.0 (repository LICENSE).
 Source definitions and proof scope: ch39-active-native-matter.md.
@@ -403,9 +403,242 @@ def sparse_checks(component, reps, table, mass, z, selector):
     close(sum(ball(C(q, sectors[0]))/n for q in states)-ball(F(1, 8)))
     selected = [ball(C(q, sectors[0]))*Af[qi*nh+hi] for qi, q in enumerate(states) for hi in range(nh)]
     close(inner(f, apply(selected))-norms[0])
+    phi = [ball(4*q[0]**2-1) for q in states]
+    J = [ball(leakage(h)) for h in reps]
+    a_X = sum(m*j for m, j in zip(mass, J))
+    fixed_F = [p*j for p in phi for j in J]
+    G = [p*(j-a_X) for p in phi for j in J]
+    AF, AG = apply(fixed_F), apply(G)
+    Pphi = [sum(K[u]*phi[j] for _, j, u in row) for row in rows]
+    for qi in range(n):
+        close(sum(mass[h]*AG[qi*nh+h] for h in range(nh)))
+        for hi in range(nh):
+            close(AF[qi*nh+hi]-a_X*Pphi[qi]-AG[qi*nh+hi])
+    native_even = sum(x*x for x in Pphi)/n
+    close(inner(AF, AF)-a_X*a_X*native_even-inner(AG, AG))
     return dict(joint_states=n*nh, normalizer=D, norm_Af_squared=norm,
                 epoch_pairing=inner(f, AAf), sector_norms=norms,
-                sparse_passes=4, native_projection_checked_rows=n*nh)
+                sparse_passes=4, native_projection_checked_rows=n*nh,
+                memory_sparse_passes=2, fixed_F_even_pairing=inner(AF, AF),
+                fixed_F_reducing_native=a_X*a_X*native_even,
+                fixed_F_even_complement=inner(AG, AG))
+
+
+def connected_parts(size, edges):
+    """Sparse support certificate; addresses are retained by the calling sums."""
+    adjacency = [set() for _ in range(size)]
+    for i, j in edges:
+        adjacency[i].add(j)
+        adjacency[j].add(i)
+    unseen, parts = set(range(size)), []
+    while unseen:
+        seed = min(unseen)
+        unseen.remove(seed)
+        part, pending = [], [seed]
+        while pending:
+            i = pending.pop()
+            part.append(i)
+            for j in adjacency[i] & unseen:
+                unseen.remove(j)
+                pending.append(j)
+        parts.append(sorted(part))
+    return parts
+
+
+def memory_tables(H, reps, gates, inverse, act, components, proposal):
+    # These 45 monomials certify the polynomial identities for arbitrary q,
+    # not merely moments of the unit orbit H.
+    monomials = 0
+    for degree in (2, 4):
+        for powers in product(range(degree+1), repeat=4):
+            if sum(powers) != degree:
+                continue
+            observed = sum(prod(h[i]**powers[i] for i in range(4)) for h in H)
+            nonzero = sorted(p for p in powers if p)
+            expected = (6 if nonzero == [2] else 0) if degree == 2 else (
+                3 if nonzero == [4] else 1 if nonzero == [2, 2] else 0)
+            assert observed == expected, (powers, observed)
+            monomials += 1
+    assert monomials == 45
+    basis = [tuple(F(i == j) for i in range(4)) for j in range(4)]
+    for a in gates:
+        for e in basis:
+            assert act(a, act(a, act(a, e))) == e
+            assert act(inverse[a], act(inverse[a], e)) == act(a, e)
+        for hi, h in enumerate(reps):
+            j, k = proposal[a][hi]
+            assert proposal[a][j][1] == hi and proposal[a][k][0] == hi
+            assert proposal[a][proposal[a][j][0]][0] == hi
+            # Three native a steps with field branches a,a,a^-1 give (q,g_a h).
+            assert proposal[a][proposal[a][j][0]][1] == j
+        for states, rows in components:
+            for qi, row in enumerate(rows):
+                records = {aa: (qj, u) for aa, qj, u in row}
+                if a in records:
+                    qj, u = records[a]
+                    qk, v = next((j, t) for aa, j, t in rows[qj] if aa == a)
+                    ql, w = next((j, t) for aa, j, t in rows[qk] if aa == a)
+                    assert ql == qi and u == v == w and records[inverse[a]] == (qk, u)
+
+    states, rows = components[0]
+    n, nh = len(states), len(reps)
+    U, B = F(17, 18), F(8, 9)
+    phi = [4*q[0]**2-1 for q in states]
+    for qs, _ in components:
+        values = [4*q[0]**2-1 for q in qs]
+        assert sum(values) == 0 and sum(v*v for v in values) == len(qs)
+    native_parts = connected_parts(n, ((i, j) for i, row in enumerate(rows)
+                                      for _, j, u in row if u == U))
+    assert len(native_parts) == 24 and all(len(c) == 12 for c in native_parts)
+    assert len(connected_parts(n, ((i, j) for i, row in enumerate(rows)
+                                  for _, j, u in row if u >= B))) == 1
+    roots = sorted({tuple(F(s*(i == a)+t*(i == b)) for i in range(4))
+                    for a, b in combinations(range(4), 2) for s, t in product((-1, 1), repeat=2)})
+    labels, means, projection = [], [], [F(0)]*n
+    for part in native_parts:
+        root, = [r for r in roots if all(dot(r, states[i])*6 == 8 for i in part)]
+        mean = sum(phi[i] for i in part)/len(part)
+        labels.append(root)
+        means.append(mean)
+        for i in part:
+            projection[i] = mean
+        # Independent second-moment tensor description of each component.
+        for a, b in product(range(4), repeat=2):
+            assert sum(states[i][a]*states[i][b] for i in part)/12 == (
+                F(a == b, 27)+F(23, 54)*root[a]*root[b])
+    assert Counter(means) == {F(23, 27): 12, F(-23, 27): 12}
+    assert sum(v*v for v in projection)/n == F(529, 729)
+
+    def joint_edges(qrows, threshold):
+        for qi, row in enumerate(qrows):
+            for a, qj, u in row:
+                if u >= threshold:
+                    for hi, targets in enumerate(proposal[a]):
+                        for hj in targets:
+                            yield qi*nh+hi, qj*nh+hj
+
+    joint_parts = connected_parts(n*nh, joint_edges(rows, U))
+    assert len(joint_parts) == 48 and all(len(c) == 72 for c in joint_parts)
+    assert len(connected_parts(n*nh, joint_edges(rows, B))) == 1
+    hstates, hrows = components[1]
+    assert len(connected_parts(len(hstates)*nh, joint_edges(hrows, F(1, 2)))) == 1
+    joint_index = {i: k for k, part in enumerate(joint_parts) for i in part}
+    certificates = []
+    for part in joint_parts:
+        qs, hs = sorted({i//nh for i in part}), sorted({i % nh for i in part})
+        assert len(qs) == 12 and len(hs) == 6
+        assert set(part) == {q*nh+h for q in qs for h in hs}
+        ni = native_parts.index(qs)
+        certificates.append(dict(root=labels[ni], field_indices=hs, native_mean=means[ni],
+                                 states=len(part)))
+    assert set(Counter(tuple(c['field_indices']) for c in certificates).values()) == {2}
+    rejection_edges = 0
+    for qi, row in enumerate(rows):
+        for _, qj, u in row:
+            if u == U:
+                for hi in range(nh):
+                    assert joint_index[qi*nh+hi] == joint_index[qj*nh+hi]
+                    rejection_edges += 1
+
+    def project(v):
+        out = [F(0)]*n
+        for part in native_parts:
+            mean = sum(v[i] for i in part)/len(part)
+            for i in part:
+                out[i] = mean
+        return out
+
+    def band(v, u, normalized=False):
+        out = [sum((v[j] for _, j, t in row if t == u), F(0)) for row in rows]
+        return [v/4 for v in out] if normalized else out
+
+    g = [a-b for a, b in zip(phi, projection)]
+    pu_g = band(g, U, True)
+    f = [a-b for a, b in zip(g, pu_g)]
+    c = [x/4 for x in project(band(g, B))]
+    assert sum(f) == 0 and project(f) == [0]*n
+    assert sum(x*x for x in f)/n == F(13, 162)
+    assert sum(x*x for x in c)/n == F(1, 36)
+    assert c == [F(9, 46)*x for x in projection]
+    index = {q: i for i, q in enumerate(states)}
+    assert all(f[i] == f[index[neg(q)]] for i, q in enumerate(states))
+    expected_f = {F(1, 2): 48, F(-1, 9): 72, F(-7, 18): 48,
+                  F(1, 3): 24, F(-1, 18): 96}
+    assert Counter(f) == expected_f
+    boundary = project([sum(f[j] for _, j, _ in row)/40 for row in rows])
+    assert sum(x*x for x in boundary)/n == F(1, 72900)
+    # An exact sparse operator polynomial on every basis column certifies the
+    # separated U spectrum without a matrix or an eigenvalue tolerance.
+    for i in range(n):
+        v = [F(j == i) for j in range(n)]
+        for eigenvalue in (F(1), F(1, 2), F(0), F(-1, 2)):
+            pv = band(v, U, True)
+            v = [x-eigenvalue*y for x, y in zip(pv, v)]
+        assert not any(v)
+
+    # Exact triangle Metropolis quadratic-form identity at nontrivial probes;
+    # the report proves it for all ordered positive masses and all real values.
+    for x, y, z in ((F(1), F(1), F(1)), (F(1), F(2), F(5)), (F(2), F(3), F(3))):
+        M = ((0, F(1, 2), F(1, 2)), (x/(2*y), (y-x)/(2*y), F(1, 2)),
+             (x/(2*z), y/(2*z), 1-(x+y)/(2*z)))
+        for v in ((F(1), F(-2), F(3)), (F(0), F(2), F(-1)), (F(1), F(1), F(1))):
+            lhs = sum(m*v[i]*(sum(M[i][j]*v[j] for j in range(3))+v[i]/2)
+                      for i, m in enumerate((x, y, z)))
+            rhs = x*sum(v)**2/2+(y-x)*(v[1]**2+v[1]*v[2]+v[2]**2)+F(3, 2)*(z-y)*v[2]**2
+            assert lhs == rhs >= 0
+    return dict(moment_monomials=monomials, second_coordinate_sums=[6]*4,
+        fourth_coordinate_sums=[3]*4, mixed_fourth_sum=1, mixed_fourth_mean=F(1, 24),
+        moment2_polynomial="6*sum x_i^2", moment4_polynomial="3*(sum x_i^2)^2",
+        order3_columns=256, two_inverse_columns=256, field_return_pairs=768,
+        three_step_field_actions=768, legal_cycle_records=12096,
+        native_U_components=24, native_U_component_size=12, U=U, B=B,
+        native_projection_squared=F(529, 729), joint_U_components=48,
+        joint_U_component_size=72, joint_B_connected_states=3456,
+        hurwitz_half_threshold_connected_states=288, U_rejection_records_checked=rejection_edges,
+        joint_components=certificates, sparse_U_polynomial_columns=n,
+        metropolis_psd_probes=9,
+        zero_projection=dict(definition="g=Phi-Pi_U Phi; f=(I-P_U)g; c=(1/4)Pi_U M_B g (M_B raw count)",
+            mean=0, component_projection=0, variance=F(13, 162),
+            f_value_counts=expected_f, coupling_value_counts=Counter(c), coupling_squared=F(1, 36),
+            s0_projected_squared=F(1, 72900), delta="(16/17)^s",
+            projector_derivative="E_s f=delta*c+o(delta)",
+            conclusion="C_f(n)->0, C_f(n)^(1/n)->1; no quantitative power law")), joint_parts, phi
+
+
+def memory_projection(parts, phi, reps, mass, epsilon):
+    n, nh = len(phi), len(reps)
+    J = [ball(leakage(h)) for h in reps]
+    a = sum(m*j for m, j in zip(mass, J))
+    j2 = sum(m*j*j for m, j in zip(mass, J))
+    close(j2-ball(F(8, 9))*a)
+    masses, numerators, K = [], [], arb(0)
+    # pi_X(q,h)=m_X(h)/288; every weighted denominator is retained.
+    for part in parts:
+        weight = sum(mass[i % nh]/n for i in part)
+        numerator = sum(mass[i % nh]*ball(phi[i//nh])*J[i % nh]/n for i in part)
+        assert weight > 0
+        masses.append(weight)
+        numerators.append(numerator)
+        K += numerator**2/weight
+    close(sum(masses)-1)
+    close(sum(numerators))
+    native = ball(F(529, 729))*a*a
+    assert K-native > 0
+    assert a >= ball(F(2, 3))*(-ball(F(2, 15))).exp()
+    if epsilon == 0:
+        # Independent rational evaluation of the exact uniform-field control.
+        exact_K = sum(sum(phi[i//nh]*leakage(reps[i % nh]) for i in part)**2
+                      /F(n*nh*len(part)) for part in parts)
+        assert exact_K == F(59248, 177147)
+        close(a-ball(F(2, 3)))
+        close(K-ball(exact_K))
+        close(native-ball(F(2116, 6561)))
+        close(K-native-ball(F(2116, 177147)))
+    return dict(a_X=a, J_second_moment=j2, K_X=K, reducing_slow_weight=native,
+        extra_slow_weight=K-native, component_mass_min=min(x.lower() for x in masses),
+        component_mass_max=max(x.upper() for x in masses),
+        weighted_formula="sum_C (sum_C pi_X Phi J)^2/pi_X(C); pi_X(q,h)=m_X(h)/288",
+        meaning="conditional X; not an expectation under nu")
 
 
 def serialize(value):
@@ -422,9 +655,10 @@ def serialize(value):
 
 def main():
     start = perf_counter()
-    assert sys.version_info[:2] == (3, 12) and flint.__version__ == "0.9.0"
+    assert sys.version_info[:2] >= (3, 12) and flint.__version__ == "0.9.0"
     ctx.prec = 192
     H, reps, gates, inverse, act, components, selector, native, proposal, b, c = native_tables()
+    memory, joint_parts, phi = memory_tables(H, reps, gates, inverse, act, components, proposal)
     shell, height, ph, delta, support = source_case()
     r, p, softened = geometry_checks(shell)
     reconstruct = run_path(str(ROOT/"ch39-unlabeled-native-connection.py"))
@@ -467,7 +701,8 @@ def main():
             probes = [sparse_checks(comp, reps, table, mass, z, selector) for comp in components]
             controls.append(dict(epsilon=epsilon, complete_deltaE_4290=changes, alpha_b_c=alphas,
                 R_X=R, F_X_at_native_lambda1_w1=response, derivative_at_native_lambda1_w1=derivative,
-                counts=counts, factor_checks=probes))
+                counts=counts, factor_checks=probes,
+                body_field_memory=memory_projection(joint_parts, phi, reps, mass, epsilon)))
         cases.append(dict(name=label, C_r=C, harmonic_coefficients=harmonic, E_rest=rest,
                           incident_energy_table=[dict(h=h, a_pair=amplitude_pair(h), J=leakage(h), E=e)
                                                  for h, e in zip(reps, er)], controls=controls))
@@ -483,6 +718,28 @@ def main():
         source_baseline="de401d333eeeb74771af6449fa21daf6f0b5f066",
         helper_sha256={name: sha256((ROOT/name).read_bytes()).hexdigest() for name in names},
         native_components=native, integer_selector_states=96, sector_counts=[12]*8,
+        body_memory=memory,
+        full_source_memory=dict(books="985457f7086ed841e3f9322d9b5a15517118345d",
+            experiments="6361cd09223660833000c27aa342bab1a8eaf65b",
+            main="7c9317fd489a22e428b0a496163789aac92a991b",
+            observable="Phi(q)=4*Re(q)^2-1=4*(1+|W|-U_body)^2-1; F=Phi*J",
+            preparation="unchanged eta(q)=h(O)^-6/Z_eta, nu(dX), complete signed occurrence p; persistent X,lambda",
+            epoch_pair=[0, "2n"], scale="L_n=log(log n)/log n",
+            tail="T(R)=Kp*(log(R/(2*pi))+1)/R+O(log R/R^2); Kp=a0/(pi*Zp)",
+            native_gap_constant=F(1, 2644992),
+            joint_gap_constant="exp(-4/15)/764190720",
+            two_step_comparison_constant="exp(-2/15)/677117952",
+            eta_Pell="288*3^-6/Z_eta",
+            body_liminf="eta_Pell*(529/729)*Kp*kappa*log(17/16)",
+            body_limsup="Kp*kappa*log(2) (w=1)",
+            joint_reducing_identity="C_F(n)=E_nu[a_X^2]*C_Phi(n)+E_nu,sum_p ||A_(X,kappa*lambda)^n G_X||^2",
+            joint_limsup="N_F*Kp*kappa*log(2), N_F=E_nu E_mX J^2 (w=1)",
+            joint_independent_limsup="2*N_F*Kp*kappa*log(2) (two-step observable comparison)",
+            pell_joint_leading="Kp*kappa*log(17/16)*integral K_X nu(dX); full-eta Pell contribution multiplies eta_Pell",
+            epsilon0_K=F(59248, 177147), epsilon0_reducing=F(2116, 6561),
+            epsilon0_extra=F(2116, 177147),
+            w_scope="full-source Theta for w=1 or uniform orbitwise max(w)/min(w) bound; pointwise positivity alone gives zero limit and Pell lower boundary",
+            proof="written proof plus exact finite arithmetic; no new Lean/freeze/zero-axiom evidence; global leading constants unknown"),
         inverse_address_labels=inverse, support=support, cases=cases,
         source_contrast=dict(deltaE_actual_minus_boundary=contrast, R_actual_minus_boundary=response_contrast),
         conditional_response=dict(qstar=[F(3, 5), 0, F(4, 5), 0], addresses=[4290, 462],
