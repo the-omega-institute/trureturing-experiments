@@ -53,6 +53,6 @@ python3 -B ch39-actual-double-singlet-witness.py 43001
 
 | 核对对象 | SHA-256 |
 | --- | --- |
-| 本次使用的公开 ZIP | `3c08f6648e4eba67a0fa431d5a824cb0bc3e97ec70b302bf404f18bcae6e57b1` |
+| 独立复算使用的 [cf47565e 版公开 ZIP](https://github.com/the-omega-institute/trureturing-experiments/blob/cf47565e667ce7c55ad6071f861a98bd0454e11a/experiments/ch39-omega-research/ch39-omega-math-replay.zip) | `fe9732bad0566cc192dfa5e138795743e66bceebb69902a542862f0995cb25e6` |
 | 单号复算脚本 | `dd3016888b9e1990754a146ce3ad82ce2d153c230f42586535f740285ad9e6c6` |
 | 完整标准输出（含末尾换行） | `b97cdc53554c45ab8353b97affc9f9a3aa1058e8e63cb6fe8a3961f41132507f` |
