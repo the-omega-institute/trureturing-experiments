@@ -258,6 +258,10 @@ python3 ch39-margin-metric-maximin.py
 
 ## 统一问题研究图谱
 
+四维 Regge 平坦背景上的局域曲率可由实际铰链亏损构造。十个截面组合满足顶点位移恒等式，可检验修正交叉偏振核及有限盒上的反射负方向。加入其余十五个三角平面后，长波读数张成二十维代数曲率张量空间。逐格距的傅里叶秩另由角色分类和铰链矩阵子式检验。该二次作用的系数仍需共同的物质–引力动力学确定。[铰链作用与有限盒](replay/regge_ambient_hinge_action.py) · [截面秩和曲率谱](replay/regge_sectional_curvature_frame.py) · [傅里叶秩与子式](replay/regge_hinge_character_ranks.py)
+
+在本目录使用安装了 SymPy 和 python-flint 的 Python，依次运行上述三个脚本即可重算。有限盒沿用同目录的 Regge 向量扇区及其钉版单纯形算子。
+
 截至 2026 年 11 月 26 日，书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
 
 **4/4 问有模型内结果。依原书标准，从同一主联络无事后拟合地完整推出的有 0/4。**
