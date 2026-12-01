@@ -703,6 +703,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 在第 75153–76152 枚的事前比较中，实际规范交点有 9 个，7 个同时通过汤川条件。有理网格找到 7 个规范交点、误报 2 个，联合条件找出 4 个、误报 3 个。两种标签的错判数依次为有理网格 4、6 个，三素数单步 6、7 个，平滑中点 9、11 个。三列的规则与阈值均在读取本段真实高度前公开。[冻结清单](replay/ch39-rational-grid-fourth-thousand-forecast.md) · [逐号高度、六张评分和双入口复算](replay/ch39-rational-grid-fourth-thousand-verification.md)
 
+在随后的第 76153–77152 枚，单独加入素数平方项 $4=2^2$，使高度平均绝对误差从 0.12658 降至 0.12118，均方根误差从 0.15688 降至 0.15121。两种网格都找到了六个真实联合命中的三个。唯一改变预测的是第 76290 枚；在其实际高度，汤川强度约为 0.94351，原规范窗中无交点。平方项在此增加一次误报，使本段规范和联合两项的错判数各从 5 增至 6。[事前冻结的两种网格](replay/ch39-prime-square-fifth-thousand-forecast.md) · [实际零点与两种分类的逐项复算](replay/ch39-prime-square-fifth-thousand-verification.md)
+
 三个连续的事前检验共 3,000 枚，有 17 个真实规范交点。平滑中点找到 10 个、误报 11 个，一次割线找到 16 个、误报 4 个。后两段的汤川联合标签也在揭盲前公开。在这 2,000 枚的 9 个真实联合命中中，平滑中点找到 6 个、误报 5 个，一次割线找到 7 个、误报 3 个。首段的汤川评分是在揭盲后计算。
 
 第一支的 512 格预注册盲测保留全部样本，整格通过 6、排除 505、未判 1，独立均匀抽格下同时 95% 面积区间约为 0.431% 至 2.797%。第二支的表示顺序为 $Q,L,u^c,d^c,e^c$，夸克按每色计，双重态已合计其两个弱分量。在共同超荷与对角弱链的嵌入中，普通光滑四环面要求一至三倍荷指数为 $(n,4n,9n)$；第 38 枚给 $(3,2,0)$。空间方盒与输运角的分配是模型输入。[规范与汤川盲测](replay/ch39-phase-density-audit512-result.md) · [闭合五链净指数](replay/ch39-closed-five-link-three-clock38.md) · [五种物质表示](replay/ch39-sm-clock38-representation-indices.md) · [五表示的连续统充要条件](replay/ch39-sm-five-index-image.md) · [第五链的分支次数](replay/ch39-fifth-link-threshold-fifteen-yukawa.md) · [四球相对权重](replay/ch39-regge-independent-shape-ratios.md) · [相邻零点的28胞标定](replay/ch39-adjacent-regge-transfer-calibration.md) · [单族与三族的 QQQL 选择定则](replay/ch39-flavor-remnant-proton-selection.md)
