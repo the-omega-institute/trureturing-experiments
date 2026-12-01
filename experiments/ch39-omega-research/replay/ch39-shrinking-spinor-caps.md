@@ -33,7 +33,7 @@ where each summand uses the three distinct indices $i,j,l$. The three summands a
 $$
  T=a\cdot b+b\cdot d+d\cdot a+k(3|h|^2-D/2),\qquad 0\le D\le3 .
 $$
-The cross-product sum equals $|V|^2/3-\tfrac12\sum_{i<j}|h\times(x_i-x_j)|^2$. Indeed the three centered cross products $(x_i-h)\times(x_j-h)$ in cyclic order all equal $V/3$. Also $|V|^2\le3D^2/4$. To see this, choose two orthonormal coordinates on the span of the centered triangle, whose covariance sum has trace $D$. Its determinant is the sum of three squared minors $|V|^2/9$ by Cauchy–Binet and is at most $D^2/4$. Degenerate triangles satisfy the same bound by continuity.
+The cross-product sum equals $|V|^2/3-\tfrac12\sum_{i<j}|h\times(x_i-x_j)|^2$. Indeed the three centered cross products $(x_i-h)\times(x_j-h)$ in cyclic order all equal $V/3$. Also $|V|^2\le3D^2/4$. To see this, choose two orthonormal coordinates on the span of the centered triangle, whose covariance sum has trace $D$. Each of the three squared minors is $|V|^2/9$. Their sum $|V|^2/3$ is the determinant by Cauchy–Binet and is at most $D^2/4$. Degenerate triangles satisfy the same bound by continuity.
 
 Since $|h|^2\le1-D/3$, these facts imply
 $$
