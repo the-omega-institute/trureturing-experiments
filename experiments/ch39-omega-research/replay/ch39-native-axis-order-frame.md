@@ -20,14 +20,28 @@ $G(w,x,y,z)=(z,x,y,-w)$ 逐点将正支送至负支。正支的两端 $j,i$ 与�
 $$C=\frac{1}{2\pi^2}\sum_{r\ge0}\zeta(2r+2)(-A^2/4)^r S_{r+1}/S_1.$$
 相邻项绝对值之比至多 $A^2/(4\gamma_1^2)<0.055$。从中心 $\log\xi$ 的偶次系数提取 $S_n$，以 22 项与下一项的交错包围得到 $0.08241472225465820347921216<C<0.08241472225465820347921218$。[896 位区间证书](native-axis-order/small-orthogonal-order.py)
 
+### 用有限素数幂独立复算
+
+在同一临界线输入下，记 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，其中 $H(0)=A^{-2}$。令 $s=1/2+\sqrt z$。配对的中心 $\xi$ 乘积给出 $H(z)=\xi'(s)/(2\sqrt z\,\xi(s))$。由上述余弦级数按 $n$ 求和，小球二次系数也可写为
+$$C=\frac{1}{2\pi^2H(0)}\sum_{n=1}^{\infty}\frac{H(1/(4H(0)n^2))}{n^2}.$$
+取 $y=16-z$，把 $H(16-y)$ 在 $y=0$ 展开。完成化因子的对数导数用 Arb 计算，$\zeta'(s)/\zeta(s)=-\sum_{p^m}\log(p)(p^m)^{-s}$ 取到 $p^m\le N$。在 $|y|\le8$ 上，$\Re s\ge\sigma=1/2+\sqrt8$，所以省略项对 $H$ 的误差至多 $E=(2\sqrt8)^{-1}\int_N^\infty(\log t)t^{-\sigma}dt$。Cauchy 估计将第 $j$ 个 Taylor 系数的误差界为 $E/8^j$。[ξ 的完成化因子](https://dlmf.nist.gov/25.4.E4) · [von Mangoldt 级数与对数导数](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/Dirichlet.lean#L435)
+
+写 $B_k=\sum_\gamma(\gamma^2+16)^{-k}$，则 $[y^j]H(16-y)=B_{j+1}$。每个 $(\gamma^2+16)^{-1}\le\sqrt{B_2}$，两档均由素数数据得到 $q=16\sqrt{B_2}<0.092$。在 $0\le z\le16$，$J$ 阶截断的正余项至多 $B_1q^{J+1}/(1-q)$。先包围 $H(0)$ 并核验 $0<1/(4H(0))<16$，再将各个 $(16-1/(4H(0)n^2))^j$ 展开，以 Bernoulli 数给出的偶数 $\zeta$ 值求完整谐波和。[偶数自变量的精确值](https://dlmf.nist.gov/25.6.E2)
+
+| 素数幂上限 $N$ | 个数 | 阶数 $J$ | $C$ 的严格区间 |
+| ---: | ---: | ---: | --- |
+| $2^{17}$ | 12,370 | 8 | $(0.08241471963,\ 0.08241472488)$ |
+| $2^{20}$ | 82,267 | 10 | $(0.08241472216,\ 0.08241472235)$ |
+
 ## 复算
 
-在本文件所在目录运行。整数与门字枚举仅依赖标准库，两个全谱脚本使用 python-flint 0.9.0。
+在本文件所在目录运行。整数与门字枚举仅依赖标准库，三个全谱脚本使用 python-flint 0.9.0。
 
 ```sh
 python3 ch39-native-axis-order-frame.py
 uv run --no-project --with python-flint==0.9.0 native-axis-order/native-ray-axis-gap.py
 uv run --no-project --with python-flint==0.9.0 native-axis-order/small-orthogonal-order.py
+uv run --no-project --with python-flint==0.9.0 native-axis-order/prime-power-small-arc.py
 ```
 
 以下命令从本文件所在目录启动。将 `core` 设为已构建严格 Quaternion、Fidelity 和宿主 StrictReplay 的 trureturing 钉版检出。三组独立空内核重放依次含 7、4、5 个根，传递声明数分别为 195、204、198，均为零公理。最后一个 Mathlib 文件核对三条实数坐标公式，其公理闭包为 `propext, Classical.choice, Quot.sound`。[严格内核检查器](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean) · [证明与重放入口](native-axis-order/)
