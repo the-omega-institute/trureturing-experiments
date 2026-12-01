@@ -53,4 +53,4 @@ python3 -B ch39-joint-window-inradius.py \
   --depth3 feedback-inputs/magnetic-independent-depth3.out > certificate.json
 ~~~
 
-带四份固定输入的本地重放退出 0。证书 JSON 的 SHA-256 为 `a623a36a4ee2f2ca0bd8fe70f563bd8000cfbee86085c5ffbccfd21f135a5692`。
+带两份高度码、两份角罩和深度三磁叶的本地重放退出 0。证书 JSON 的 SHA-256 为 `a623a36a4ee2f2ca0bd8fe70f563bd8000cfbee86085c5ffbccfd21f135a5692`。
