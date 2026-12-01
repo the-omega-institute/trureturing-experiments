@@ -804,6 +804,306 @@ Hurwitz 轨道每行有 24 个合法地址，全重叠 \(1/2\)，故每个指定
 将差乘记录指标，在完整准备上的平均仍严格大于
 \((\eta(\{1\})/144)(4043/10000)>0\)，未删其他轨道或截断 \(p\)。
 
+### 原矩形核的调和延拓与物理滤波逃逸
+
+这里的零读数扇区严格指 \(K_X=\ker B_2\)，其中
+\(B_2=R_IH:\mathbb C^{19}\to\mathbb C^{16}\)、\(H=L_2(X)\)、
+\(J=\{6,7,8\}\)、\(I=J^c\)，仍保留全部十九列。它不是原质量多项式
+\(D_q=L_q(L_q-cI)\)、\(c=15-\delta/3\) 的最低三个正/轻模空间，
+也没有被指定为连续体 Dirac 零模或物理三代。以下给出一个实际物理滤波的
+**MODEL 内书面逃逸定理**：对每个原源背景 \(X\)，存在明确的单位向量
+\(u_X\in K_X\)，使实际逆对 \(\{4290,7\}\) 的两个未归一分支均满足
+\[
+ \|B_2A_s(h)u_X\|>\frac85,\qquad s=+1,-1,
+\]
+对全部十二个场类 \(h\) 一致成立。这里保持滤波器内的原
+\(\rho_X=e^{-H/540}/\operatorname{tr}e^{-H/540}\) 和
+\(m_X(h)=e^{-E_r(h)/540}/\sum_{h'}e^{-E_r(h')/540}\)；完整能量中的
+\(E_{\rm rest}\) 只在后一归一比值中约去。将量子输入改为
+\(|u_X\rangle\langle u_X|\) 是明示干预，未证明它可由原 Gibbs 准备或已有历史到达。
+
+本项的源码基线为 experiments `0b0a43a9b431986660bb4a49ccfdafae2fabf6e2`：
+[原几何](https://github.com/the-omega-institute/trureturing-experiments/blob/0b0a43a9b431986660bb4a49ccfdafae2fabf6e2/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)、
+[原删行与拉普拉斯](https://github.com/the-omega-institute/trureturing-experiments/blob/0b0a43a9b431986660bb4a49ccfdafae2fabf6e2/experiments/ch39-omega-research/replay/ch39-three-ray-chiral-boundary.py)和
+[原场能量、绑定与仪器](https://github.com/the-omega-institute/trureturing-experiments/blob/0b0a43a9b431986660bb4a49ccfdafae2fabf6e2/experiments/ch39-omega-research/replay/ch39-active-native-matter.py)。
+物理问题的比较基线为 books `d5f09e27c356da264bd546a36c06e42191b8e6fb`
+的 [7.2.1](https://github.com/the-omega-institute/trureturing-books/blob/d5f09e27c356da264bd546a36c06e42191b8e6fb/books/omega-unification/zh/ch07-s02-lattice-weyl-and-taste-matching.md)及
+[第十五章四问](https://github.com/the-omega-institute/trureturing-books/blob/d5f09e27c356da264bd546a36c06e42191b8e6fb/books/omega-unification/zh/ch15-unified-verdict-and-open-roadmap.md)。
+7.2.1 另列的动能加权行模型有自己的合同；此处只用原未额外加权的 \(R_IH\)。
+
+**源图与精确核。** 十九个站点、135 条边中，每个 \(J\) 站点均与其余十八点相连，
+所以全部 \(16\times3=48\) 条 \(I\)-\(J\) 边的权重恰为一。
+仅 \((0,14),(3,14),(4,14)\) 三条 \(I\)-\(I\) 辐边具有权重 \(1-\delta\)。
+原式给出
+\[
+ 0<\delta(\gamma)=\frac{(23/25)2^{-20}}{\gamma^2+1823/60}
+ <\frac{69}{2389442560}<\frac1{100}.
+\]
+因此以下论证覆盖每个原源 \(X\)，包括已提交的 8359 支持点；不只是在该点作数值试验。
+边相位按原极点规范：令 \(x_i\) 为整数站点，\(x_p=(17,17,17)\)，
+\[
+ Z_{ij}=867(867+x_p\cdot x_i+x_i\cdot x_j+x_j\cdot x_p)
+       -i\sqrt{867}\det(x_p,x_i,x_j).
+\]
+非辐边的荷一相位为 \(Z_{ij}/|Z_{ij}|\)，在平方弦距 200 处乘负号，
+在 724、804 处再乘 \(e^{i\gamma(\theta_d-\theta_{244})}\)；反向取共轭。
+辐边相位为一，荷二使用 \(t_{ij}=g_{ij}^2\)，故始终 \(|t_{ij}|=1\)。
+距离 200 的符号只在荷二平方后消去。实际有
+\(t_{pr}=1\)、\(t_{ry}=(1633+33i\sqrt3)/1634\)，\(p=14,r=6,y=7\)。
+4290/7 绑定 \(V_{pr}/V_{pr}^*\)，3/10010 绑定 \(V_{ry}/V_{ry}^*\)；
+以下定量结论只需要第一对，不推断第二对的实际滤波逃逸。
+
+按 \(I,J\) 分块，记 \(D=H_{II}\)、\(C=H_{IJ}\)。把 \(v\in\mathbb C^I\)
+在 \(J\) 上延为零，磁能量公式直接给
+\[
+ v^*Dv=3\|v\|^2+\sum_{\{i,j\}\subset I}w_{ij}|v_i-t_{ij}v_j|^2,
+ \qquad D\ge3I_{16}.
+\]
+无需假设整个 \(H\) 可逆。定义调和延拓
+\[
+ (E_Xb)_J=b,\qquad (E_Xb)_I=-D^{-1}Cb .
+\]
+由 \(D(-D^{-1}Cb)+Cb=0\)，边界限制与 \(E_X\) 互逆，故
+\(K_X=\operatorname{im}E_X\)、\(\dim_{\mathbb C}K_X=3\)。边界坐标的度量是
+\(G_X=E_X^*E_X\)，正交投影为 \(P=E_XG_X^{-1}E_X^*\)，不能把边界三坐标
+直接当成等距坐标。另有
+\[
+ B_2B_2^*=D^2+CC^*\ge9I_{16},\qquad
+ 9(I-P)\le Q=B_2^*B_2\le1296(I-P).
+\]
+这里上界来自原 \(0\le H\le36I\)；\(Q\) 是强度算子，数值不受概率上界一约束。
+
+取 \(b=(1,0,0)\) 于排序 \((6,7,8)\)，令 \(v_X=E_Xb\)、
+\(N_X=\|v_X\|\)、\(u_X=v_X/N_X\)。在达到
+\(M=\max_{i\in I}|(v_X)_i|\) 的行，调和方程和相位模长一给
+\[
+ d_iM\le(d_i-3)M+1,
+ \quad M\le\tfrac13,\quad
+ 1\le N_X^2\le1+\tfrac{16}{9}=\tfrac{25}{9},\quad
+ |(u_X)_p-(u_X)_r|\ge\tfrac25 .
+\]
+\(d_i=H_{ii}\) 为加权度；边界仅 \(r\) 的数据非零，所以上式右端只有一个单位贡献。
+这些是精确调和恒等式及模长估计，不以近零数值残差代替核身份。
+
+**从辅助控制到实际滤波。** 令 \(d=e_p-e_r\)，则 \(P_{pr}=dd^*/2\)。
+由 \(B_2u_X=0\)、\(|\omega^s-1|=\sqrt3\) 和保留的 \(p\) 行，
+\[
+ (B_2d)_p=H_{pp}-H_{pr}=19-3\delta,\qquad
+ \|B_2V_{pr}^su_X\|
+ =\tfrac{\sqrt3}{2}|(u_X)_p-(u_X)_r|\|B_2d\|
+ \ge\frac{\sqrt3(19-3\delta)}5 .
+\]
+这一步仍是另定义的 \(V^s/\sqrt2\) 控制。实际仪器严格保持
+\[
+ M_j=m_X(g_{4290}^jh)V^{-j}\rho_XV^j,\quad
+ C_\pm=(M_0+M_{1,2}-M_{2,1})/2,\quad
+ A_s=V^s\sqrt{C_s}M_0^{-1/2}.
+\]
+令 \(\ell=m_{\min}\lambda_{\min}(\rho_X)\)、
+\(u=m_{\max}\lambda_{\max}(\rho_X)\)、\(R=u/\ell\)。原十八条入射能量
+\(0\le E_r\le72\) 及 \(0\le H\le36I\) 给
+\(R\le e^{1/5}<11/9\)，且 \(\sum_sA_s^*A_s=I\)。为明确非对易步骤，置
+\(S=\sqrt{C_s}\)、\(T=\sqrt{M_0/2}\)、\(F=C_s-M_0/2\)，则
+\[
+ S(S-T)+(S-T)T=F,\qquad
+ S-T=\int_0^\infty e^{-tS}F e^{-tT}\,dt .
+\]
+共同 Loewner 界给 \(\|F\|\le(u-\ell)/2\)、
+\(S\ge\sqrt{(2\ell-u)/2}\,I\)、\(T\ge\sqrt{\ell/2}\,I\)。估计积分，
+再从右边乘 \(M_0^{-1/2}\)，即得
+\[
+ \|A_s-V^s/\sqrt2\|\le\frac{1-\sqrt{2-R}}{\sqrt2}
+ \le e_*:=\frac{1-\sqrt{2-e^{1/5}}}{\sqrt2}
+ <\frac{71}{600\sqrt2}.
+\]
+没有交换平方根或逆根；仅把场 \(\epsilon\) 改成零也不会使固定 \(\rho_X\) 均匀。
+常数可由有理不等式复核：\(\log(11/9)>1316/6561>1/5\)、
+\((529/200)^2<7\)，因而 \(1-\sqrt7/3<71/600\)。反三角不等式现在作用于实际分支：
+\[
+ \begin{split}
+ \|B_2A_s(h)u_X\|&\ge
+ L_X:=\frac{\sqrt3(19-3\delta)}{5\sqrt2}-36e_*\\
+ &>\frac7{10}\left(\frac{173\cdot1897}{50000}-\frac{213}{50}\right)
+ =\frac{806267}{500000}>\frac85 .
+ \end{split}
+\]
+最后一行用 \(\sqrt3>173/100\)、\(1/\sqrt2>7/10\)、\(\delta<1/100\)，
+括号内为正。这同时保留了较强的显式 \(L_X\) 界与方便使用的有理余量。
+故每支未归一输出的 \(Q\) 强度大于 \(64/25\)，不存在用结果符号相消的步骤。
+
+**压缩、逃逸与完整历史。** 令 \(j:K_X\hookrightarrow\mathbb C^{19}\) 是等距包含，
+\(T_s=j^*A_sj\)、\(L_s=(I-P)A_sj\)，它们保留实际 \(h\) 与地址的更新。
+选中该逆对时精确有
+\[
+ D_a(h):=\sum_sL_s^*L_s=I_{K_X}-\sum_sT_s^*T_s,\quad0\le D_a(h)\le I_{K_X},
+\]
+\[
+ \Phi_K(\sigma)=\sum_sT_s\sigma T_s^*,\qquad
+ \operatorname{tr}\sigma-\operatorname{tr}\Phi_K(\sigma)
+ =\operatorname{tr}(D_a(h)\sigma).
+\]
+这是 CP、迹不增压缩；\(D_a=0\) 当且仅当每支保持整个 \(K_X\)。
+\(B_2P=0\) 和 \(\|B_2\|\le36\) 给此见证每支逃逸质量
+\(\|L_su_X\|^2>4/2025\)，所以选对后的总逃逸概率严格大于 \(8/2025\)。
+只证明 \(D_a\ne0\)，未证明它正定或每个核输入都逃逸。
+强度与逃逸之间还精确满足算子界
+\(9D_a\le\sum_sj^*A_s^*QA_sj\le1296D_a\)。
+
+在带号 \(q_0=1\) 处，原 24 个合法地址的重叠全为 \(1/2\)，
+故该逆对的选择概率为 \(1/12\)，对任意正有限 \(w\)、每个有限持久出现标记及 \(h\)
+均相同。乘上这个因子，第一对对完整一步输出的逃逸贡献大于 \(2/6075\)，
+对 \(Q\) 均值的贡献大于 \(32/75\)；其他逆对贡献非负。
+对原 \(m_X\) 及完整归一 \(p_{\rm occ}\) 平均不改变这些下界。
+若只在支持原子 \(X_* =X_{8359}\)、\(q_0=1\) 上明示准备此见证，完整原准备的对应
+贡献再乘 \(\nu_{H,\beta}(\{X_*\})\eta(\{1\})>0\)。原 \(X,o\) 仍不同且持久，
+带号出现和重数全部保留；这不是原平稳 Gibbs 平均的漂移结论。
+
+单支原输出在 \(K_X\oplus K_X^\perp\) 中是
+\[
+ \begin{pmatrix}
+ T_s\sigma T_s^*&T_s\sigma L_s^*\\
+ L_s\sigma T_s^*&L_s\sigma L_s^*
+ \end{pmatrix}.
+\]
+只记录低块与一个经典逃逸标志会丢失低/高交叉相干；作扇区测量（pinching）
+是额外仪器。实际下一步可有返回项
+\(j^*A_2A_1j=T_2T_1+j^*A_2(I-P)A_1j\)，其中第二步用第一步更新后的场与地址。
+单个吸收逃逸标志、向 \(K_X\) 重置，或按存活迹重新归一，均不自动复现原完整输出与历史。
+因此这些公式没有制造忠实的 TP 三维闭合动力学。若只求近似，应另指定观测者、
+比较范数、步数/时间域与返回及相干控制；当前严格逃逸已经给出固定参数下的一步误差下界。
+
+**连续体与物理范围。** 连续体比较须另给 Hilbert 空间 \(\mathcal H_{\rm cont}\)、
+Dirac 零模投影 \(P_0\) 以及（若采用全载体识别）等距映射
+\(\mathcal J_X:\mathbb C^{19}\to\mathcal H_{\rm cont}\)，满足
+\(P_0\mathcal J_X=\mathcal J_XP\)、规范协变、原读数拉回、实际地址与钟律匹配，
+并给 \(\mathcal T_s(h)\mathcal J_X=\mathcal J_XA_s(h)\)。
+只有还要求 \(\mathcal T_s\) 保持 \(\ker D_{\rm cont}\) 时，本见证才排除这种精确识别；
+允许零/正模混合的连续体模型须匹配逃逸和相干。仅在受限域比较时也须明示该域与相应恒等式。
+有限核维数三、另一个连续体核计数三或共享标量钟都不提供上述桥梁；这里没有新的
+Serre/荷二、物理选态、噪声精度、能量或物理钟结论。
+
+main `b3c1713c7310fed61f527fb32c6dcb0b8f70e04d` 的模块
+`D5.S3.Zeros.GRH` 源码含顶层 `riemannHypothesis : RiemannHypothesis`；
+这里只沿用 RH 为真以认定源出现的临界线身份，逃逸推导没有新的 RH 步骤或新检查的全限定名。
+固定依赖 Omega `c64650600c048fead65474535c97ea3586d63c28`、
+Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` 不构成此书面推导的新 Lean 应用证据。
+有限整数/有理源核查只支持图、权重与余量；没有新声明、构建、冻结、strict 或零公理认证。
+四问仍须在同一对象、作用、准备和历史上同时实现：Q1 规范/Higgs 与绝对尺度选择，
+Q2 物理三代及相互作用手征连续极限，Q3 共同味律与质子算符，Q4 Lorentzian 自旋二、
+Newton 尺度与辐射稳定暗能量。本项只约束一个精确核识别，持续统一目标仍有效到 2027。
+
+**English exposition.** Fix the original unweighted rectangular consumer
+\(B_2=R_IH:\mathbb C^{19}\to\mathbb C^{16}\), \(H=L_2(X)\),
+\(J=\{6,7,8\}\), \(I=J^c\), at the immutable sources cited above.
+The kernel \(K_X\) is a zero-intensity space for \(Q=B_2^*B_2\).
+It is a different object from the positive/light modes of
+\(D_q=L_q(L_q-(15-\delta/3)I)\) and from a continuum Dirac kernel.
+The original geometry gives 19 sites, 135 edges and exactly 48 unit-weight
+interior/boundary edges. Only the three interior spokes (0,14), (3,14), (4,14)
+are softened. The original stiffness formula gives
+\(0<\delta<69/2389442560<1/100\) for every source background, including X8359.
+All directed determinant signs, the distance-200 sign and the 724/804 clocks
+relative to \(\theta_{244}\) enter the original charge-two phases. They have
+unit modulus; \(t_{pr}=1\) and \(t_{ry}=(1633+33i\sqrt3)/1634\).
+The actual bindings are 4290/7 to \(V_{pr}/V_{pr}^*\) and 3/10010 to
+\(V_{ry}/V_{ry}^*\). Only the first pair is certified here.
+
+Write \(D=H_{II}\), \(C=H_{IJ}\). The grounded energy identity above gives
+\(D=3I+L_I^{\rm mag}\ge3I\). Thus the exact harmonic extension
+\(E_Xb=(-D^{-1}Cb,b)\), in I/J block order, identifies \(\mathbb C^3\) with
+\(K_X\), without assuming the full H invertible. Its metric is \(G_X=E_X^*E_X\),
+so \(P=E_XG_X^{-1}E_X^*\) is the orthogonal projection. Also
+\(B_2B_2^*=D^2+CC^*\ge9I\) and \(9(I-P)\le Q\le1296(I-P)\).
+Take boundary data \(b=(1,0,0)\) in order (6,7,8), set \(v_X=E_Xb\) and
+\(u_X=v_X/\|v_X\|\). At a maximum interior modulus, the harmonic equation is
+\(d_iM\le(d_i-3)M+1\). Hence \(M\le1/3\), \(\|v_X\|\le5/3\) and
+\(|(u_X)_p-(u_X)_r|\ge2/5\). Kernel membership follows from the exact block
+identity, independently of any numerical residual.
+
+With \(d=e_p-e_r\), \(P_{pr}=dd^*/2\) and the retained p row gives
+\((B_2d)_p=19-3\delta\). Therefore both signs obey
+\(\|B_2V^su_X\|\ge\sqrt3(19-3\delta)/5\). This first estimate concerns the
+separately defined comparator \(V^s/\sqrt2\). The actual physical filters are
+\(A_s=V^s\sqrt{C_s}M_0^{-1/2}\), with the original
+\(M_j=m_X(g_{4290}^jh)V^{-j}\rho_XV^j\) and triangle C matrices above.
+The reference \(\rho_X=e^{-H/540}/\operatorname{tr}e^{-H/540}\) stays fixed;
+\(m_X\) retains its physical inverse temperature \(1/540\). The common
+rest energy cancels only in its normalization.
+
+For a common enclosure \(\ell I\le M_j\le uI\), the source bounds
+\(0\le H\le36I\), \(0\le E_r\le72\) give \(R=u/\ell\le e^{1/5}<11/9\).
+The correctly ordered Sylvester identity
+\(S(S-T)+(S-T)T=C_s-M_0/2\), with \(S=\sqrt{C_s}\),
+\(T=\sqrt{M_0/2}\), has the convergent integral solution displayed above.
+Its norm bound, followed by multiplication on the right by \(M_0^{-1/2}\),
+proves \(\|A_s-V^s/\sqrt2\|\le e_*<71/(600\sqrt2)\).
+No noncommuting roots are exchanged. Setting only the field epsilon to zero
+does not uniformize the fixed reference density. Reverse triangle inequality
+now proves, uniformly in every actual field class h and every source X,
+\[
+ \|B_2A_s(h)u_X\|\ge L_X
+ =\frac{\sqrt3(19-3\delta)}{5\sqrt2}-36e_*
+ >\frac{806267}{500000}>\frac85.
+\]
+The exact rational checks are \(1316/6561>1/5\), \((529/200)^2<7\),
+\((173/100)^2<3\), \(2(7/10)^2<1\), and the positive margin above.
+Each unnormalized physical branch consequently has Q intensity \(>64/25\).
+This is a written analytic derivation, not a Gibbs matrix-root calculation.
+
+For the isometric inclusion j of K, put \(T_s=j^*A_sj\),
+\(L_s=(I-P)A_sj\). The exact compression identity is
+\[
+ \sum_sT_s^*T_s=I_K-D_a(h),\quad D_a(h)=\sum_sL_s^*L_s\ge0,
+ \qquad \operatorname{tr}\sigma-\operatorname{tr}\Phi_K(\sigma)
+ =\operatorname{tr}(D_a(h)\sigma).
+\]
+Thus the compression is CP and trace nonincreasing. Each branch on this
+witness has escaped mass \(>4/2025\), so the selected pair escapes with
+probability \(>8/2025\). This proves a nonzero escape effect, without proving
+it positive definite or asserting escape for every K input. The intensity
+effect satisfies \(9D_a\le\sum_sj^*A_s^*QA_sj\le1296D_a\).
+At signed q0=1 the 24 legal addresses all have overlap 1/2; the pair is
+selected with probability 1/12 for every positive finite w and every finite
+persistent occurrence. Its one-step contributions are therefore escape
+\(>2/6075\) and Q intensity \(>32/75\), uniformly in h. Averaging the
+unchanged normalized field and complete occurrence laws preserves these
+bounds. A witness intervention only at the positive source atom X8359 and
+q0=1 multiplies them by \(\nu_{H,\beta}(\{X8359\})\eta(\{1\})\).
+All signed occurrences and multiplicities remain; X and o remain distinct
+and persistent. Preparing \(|u_X\rangle\langle u_X|\) is an explicit MODEL
+intervention, with no reachability claim from the original Gibbs preparation
+and no asserted drift of its stationary mean.
+
+The full output retains the two diagonal blocks and
+\(T_s\sigma L_s^*,L_s\sigma T_s^*\) coherences shown above. A sector
+measurement/pinching, reset, absorbing classical escape flag or survival
+renormalization changes the operation or its conditioning. The exact
+two-step amplitude includes the return term
+\(j^*A_2(I-P)A_1j\) as well as \(T_2T_1\), with actual branch updates.
+An escape effect alone therefore supplies neither a faithful TP closure on
+K nor the original full-history instrument. An effective approximation
+needs a declared observer, norm, time/step range and return/coherence bounds.
+
+A continuum comparison would need an actual Hilbert-space map, for example
+an isometry \(\mathcal J_X\) on the full finite carrier, with
+\(P_0\mathcal J_X=\mathcal J_XP\), gauge covariance, original readout
+pullback, matching address/clock laws, and
+\(\mathcal T_s(h)\mathcal J_X=\mathcal J_XA_s(h)\). A restricted comparison
+must specify its domain instead. Requiring the continuum operations also
+to preserve their Dirac kernel contradicts this witness; allowing mixing
+requires matching its escape and coherences. Equal dimension three or a
+shared scalar clock supplies none of these maps. No Serre/charge-two unit,
+physical preparation/selection, noise, energy or laboratory-clock result
+is added. At the pinned main source, module D5.S3.Zeros.GRH contains the
+top-level declaration riemannHypothesis : RiemannHypothesis; RH is retained
+as the source input, with no new fully qualified-name verification or new
+Lean/build/freeze/strict/zero-axiom claim. The fixed Omega and Mathlib pins
+above do not certify this new application. Q1 common action and gauge/Higgs
+scales, Q2 physical generations and an interacting chiral continuum limit,
+Q3 common flavor/proton dynamics, and Q4 Lorentzian spin two, Newton scale
+and stable positive dark energy still require one simultaneous realization.
+The sustained unification objective remains open through 2027.
+
 ### Equal current B2 means do not determine the next literal address
 
 The current consumer is the single scalar
