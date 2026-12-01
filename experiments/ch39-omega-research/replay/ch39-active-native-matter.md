@@ -803,6 +803,162 @@ Hurwitz 轨道每行有 24 个合法地址，全重叠 \(1/2\)，故每个指定
 将差乘记录指标，在完整准备上的平均仍严格大于
 \((\eta(\{1\})/144)(4043/10000)>0\)，未删其他轨道或截断 \(p\)。
 
+### Equal current B2 means do not determine the next literal address
+
+The current consumer is the single scalar
+\(I(\sigma)=\operatorname{tr}(Q\sigma)\), with the same
+\(Q=B_2^*B_2\) defined above. Even together with the complete native clock law,
+this scalar does not determine the next literal address on the following
+explicit two-input **MODEL intervention domain**. Fix a supported source \(X\),
+retain the physical \(m_X\) at \(\epsilon=1/540\), and prepare
+\(h\sim m_X\) independently of either supplied quantum input, conditional on
+\(X\). The inputs are also independent of the initial native state and persistent
+occurrence. Throughout the filters, keep
+\(\rho=\rho_X=e^{-H/540}/\operatorname{tr}(e^{-H/540})\) fixed: the input
+\(\sigma\) is acted on by the instrument and never replaces \(\rho\) in
+\(M_j,C_\pm,A_\pm\). Supplying the two inputs conditional on \(X\) leaves the
+original \(\nu_{H,\beta},\eta,p_{\rm occ}\) unchanged; their preparation is an
+additional MODEL assumption, not a consequence of the Gibbs or \(D_p\) preparation.
+
+For the selected inverse pair \(\{4290,7\}\), let
+\(P=P_{pr}\), \(V=V_{pr}\), and \(m_j=m_X(g_{4290}^jh)\).
+The positive branch is literal address 4290. From the ordered filters and
+\(V^3=I\), its effect is exactly
+\[
+ E_+(h)=A_+(h)^*A_+(h)
+ =\frac I2+\frac1{2m_0}\rho^{-1/2}
+   \bigl(m_1V^*\rho V-m_2V\rho V^*\bigr)\rho^{-1/2}.
+\]
+Both \(h\mapsto g_{4290}h\) and \(h\mapsto g_{4290}^2h\) permute the actual
+twelve classes. Consequently \(\sum_hm_0=\sum_hm_1=\sum_hm_2=1\), so the
+physical average, without making \(m_X\) uniform, is
+\[
+ \overline E_+=\sum_hm_X(h)E_+(h)=\frac I2+D,\qquad
+ D=\frac12\rho^{-1/2}(V^*\rho V-V\rho V^*)\rho^{-1/2}
+  =\frac{i\sqrt3}{2}\rho^{-1/2}[\rho,P]\rho^{-1/2}.
+\]
+Here \([\rho,P]=\rho P-P\rho\); expanding
+\(V=I+(\omega-1)P\) gives
+\(V^*\rho V-V\rho V^*=i\sqrt3[\rho,P]\), fixing the orientation and sign.
+
+The source supplies a strict nonzero witness:
+\[
+ [P,H]_{p,y}=\frac{t_{ry}-1}{2}
+ =\frac{-1+33i\sqrt3}{3268}\ne0.
+\]
+If \(P\) commuted with \(\rho\), it would commute with
+\(\log\rho=-H/540-\log(\operatorname{tr}e^{-H/540})I\), contradicting this entry.
+For a rank-one projection, the nonzero commutator has, relative to
+\(\operatorname{ran}P\oplus\ker P\), the form
+\(\left(\begin{smallmatrix}0&-b^*\\b&0\end{smallmatrix}\right)\) with \(b\ne0\),
+and hence rank two. Congruence by invertible \(\rho^{-1/2}\) preserves rank.
+Thus \(D\) is nonzero Hermitian of rank two, and cyclicity of trace gives
+\[
+ \operatorname{tr}D=\frac{i\sqrt3}{2}
+   \operatorname{tr}(\rho^{-1}[\rho,P])=0.
+\]
+Since each \(E_+(h)\) is an effect, \(0\le\overline E_+\le I\).
+Therefore \(\|D\|_{\rm op}\le1/2\) and, using rank two,
+\(\|D\|_{\rm HS}^2=\operatorname{tr}(D^2)\le1/2\).
+
+Center the original consumer and remove its component from this effect:
+\[
+ Q_c=Q-\frac{\operatorname{tr}Q}{19}I,\qquad
+ F=D-\frac{\operatorname{tr}(DQ_c)}{\operatorname{tr}(Q_c^2)}Q_c.
+\]
+The denominator is positive. Indeed \(Q\ge0\) and \(Q_{rr}=16\) imply
+\(\operatorname{tr}Q>0\), while the \(16\times19\) shape of \(B_2\) gives
+\(\dim\ker Q\ge3\). On that kernel, \(Q_c\) is the nonzero scalar
+\(-\operatorname{tr}Q/19\), so \(\operatorname{rank}Q_c\ge3\).
+The projection coefficient is real, and the real Hilbert--Schmidt projection
+gives
+\[
+ F=F^*,\quad \operatorname{tr}F=\operatorname{tr}(Q_cF)
+ =\operatorname{tr}(QF)=0,\qquad
+ \|F\|_{\rm HS}\le\|D\|_{\rm HS}\le1/\sqrt2.
+\]
+Moreover \(F\ne0\): otherwise the nonzero rank-two \(D\) would be a scalar
+multiple of \(Q_c\), whose rank is at least three. The same orthogonality gives
+\(\operatorname{tr}(DF)=\operatorname{tr}(F^2)>0\).
+
+The two supplied inputs can now be chosen explicitly as
+\[
+ \sigma_\pm=\frac I{19}\ \pm\ \frac F{38}.
+\]
+They have trace one. Since
+\(\|F\|_{\rm op}\le\|F\|_{\rm HS}\le1/\sqrt2<1\), both satisfy
+\(\sigma_\pm\ge I/38\), so they are full-rank density matrices. Nevertheless
+\[
+ I(\sigma_+)=I(\sigma_-)=\frac{\operatorname{tr}Q}{19},\qquad
+ \sigma_+-\sigma_-=\frac F{19}.
+\]
+At \(q_0=1\), the Hurwitz component has 24 legal literal addresses, all with
+overlap \(1/2\). Thus the selected inverse pair has probability \(1/12\) for
+every positive finite source weight and every finite persistent mark. Applying
+the averaged effect to the independent preparations yields the exact gap
+\[
+ \begin{aligned}
+ &\Pr_{\sigma_+}(a_1=4290\mid X,q_0=1)
+   -\Pr_{\sigma_-}(a_1=4290\mid X,q_0=1)\\
+ &\qquad=\frac1{12}\operatorname{tr}
+       \bigl(\overline E_+(\sigma_+-\sigma_-)\bigr)
+   =\frac{\operatorname{tr}(DF)}{228}
+   =\frac{\operatorname{tr}(F^2)}{228}>0.
+ \end{aligned}
+\]
+This is a literal-address statement; no aggregation over addresses sharing a
+native endpoint is used.
+
+The two preparations have the same **whole clock law**. To see this for all
+histories, keep a native orbit \(O\) and occurrence \(o\) fixed, with
+\(z=\kappa|\gamma_o|\). The complete legal overlap histogram is constant on
+\(O\), and the two members of each inverse pair have the same duration.
+For any past and any current joint internal state, normalization
+\(E_+(h)+E_-(h)=I\) makes the sum of the two outcome probabilities one.
+Writing \(c_O(t)\) for the number of literal addresses of duration \(t\) and
+\(D_O(z)=\sum_{a\ {\rm legal}}w(u_a)u_a^z\), it follows that
+\[
+ \Pr(\tau_{\rm next}=t\mid O,o,\mathrm{past})
+ =\frac{c_O(t)w(e^{-t})e^{-zt}}{D_O(z)}.
+\]
+Iteration proves equality of every finite duration-cylinder law. Mixing the
+unchanged \(\eta,p_{\rm occ},\nu_{H,\beta}\) and using the same initial clock
+cut also preserves the completion-count, age and residual-life laws. This
+clock equality does not assert equality of addressed or endpoint histories;
+the displayed literal-address gap already separates addressed histories.
+
+Geometrically, one expectation cuts the convex density-state set into affine
+fibers. The nonzero direction \(F\) lies within a fiber of the current B2
+consumer, while the next-address effect has a nonzero component along it.
+The full-rank center \(I/19\) lets both perturbations remain positive.
+This is loss of information under a projection; it gives no claim that every
+linear operation amplifies error. The equality proved for the current mean
+does not establish equality of the full spectral measurement law of \(Q\)
+or of the two 2592 route-parent means.
+
+For the product preparation \(m_X(h)\sigma\), adding the single scalar
+\(\operatorname{tr}(D\sigma)\) fixes this particular \(h\)-hidden one-step
+target. After recorded branches, predictions instead use the actual joint
+\(h\)/C19 blocks \(\Gamma_h\), conditioned on the native state, source,
+persistent occurrence and available history: the selected-pair positive
+probability is \(\sum_h\operatorname{tr}(E_+(h)\Gamma_h)\), with
+\(\sum_h\operatorname{tr}\Gamma_h=1\). The blocks need not factor as
+\(m_X(h)\) times their quantum marginal. No all-history closure follows from
+the extra scalar. Physical preparation and coupling resources remain unproved.
+
+This derivation uses the operator and consumer definitions in experiments
+`ee6b81b97e76301318e324b53141b0775ccb2ecd` and is a written proof, separate
+from the existing finite certificates in the program and JSON; those
+certificates do not certify this supplied input pair. At main
+`15f9241f1d11bc53fd34b924389d2147acff4779`, the declarations
+`OperationalObservationKernel.OperationalStateQuotient` in
+`D5/S3/Quantum/Measurement/OperationalObservationKernel.lean` and
+`ContinuationEffectClosure.continuationSpace_closure` in the same directory
+supply reusable observation-fiber and branch-closure vocabulary. Their exact
+application to these joint blocks has not been compiled; there is no fresh
+Lean or freeze claim. The frozen true RH input supplies only the classical
+zero-location step in the occurrence source, not this quantum separation theorem.
+
 ### 非标量效果与确实改变的历史
 
 源上 \([P_{pr},H]_{p,y}=(t_{ry}-1)/2=(-1+33i\sqrt3)/3268\ne0\)。
