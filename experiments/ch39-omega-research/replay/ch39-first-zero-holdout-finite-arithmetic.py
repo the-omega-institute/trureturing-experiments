@@ -1,0 +1,602 @@
+#!/usr/bin/env python3
+"""Finite rational replay of the fixed first-zero sharp-threshold holdout."""
+
+import argparse
+from fractions import Fraction as F
+from hashlib import sha256
+import json
+from math import isqrt
+
+
+GRID = 2**240
+HEIGHT_DENOMINATOR = 2**128
+HEIGHT_DIGEST = "2e1a2d4c123f7c0684fbe0a47931fa02d4d7e6ca2fc6b58f0852b0ec4783c58e"
+COUNT_CUT = F(3855, 8)
+NUM_ZEROS = 257
+MU0 = 10**3
+WINDOW = (49 * 10**12, 51 * 10**12)
+WINDING = (905759, -726773)
+CENTER = tuple(map(F, ("0.467453", "0.63811", "1.0583")))
+WIDTH = tuple(map(F, ("0.000027", "0.00003", "0.0030")))
+B = (F(41, 10), F(-19, 6), F(-7))
+PAIRS = ((0, 1), (0, 2), (1, 2))
+# Name, color dimension, weak dimension, integer 6Y, and flavor sign.
+FIELDS = (
+    ("Q", 3, 2, 1, 1), ("U", 3, 1, -4, -1), ("D", 3, 1, 2, -1),
+    ("L", 1, 2, -3, 1), ("E", 1, 1, 6, -1), ("N", 1, 1, 0, -1),
+)
+
+# The committed replay supplies [a, a+3]/2**128, in ordinal order.
+HEIGHT_LEFT_TICKS = """
+4809797727006379000808580693691434228779
+7153429405786974950187162023256045277850
+8510753816094470346806668801181117806941
+10353048861383827609225757770469875438492
+11207220711762773071545539250804180363448
+12789913667397280357993819256214556676929
+13923918556826354617278135916526687729338
+14743439047786706975073896042111609946565
+16335306366240335844553728609256193787322
+16937157526228609961800547779336201504436
+18024866368999699411251672201339299619808
+19207662770162303858428978621172214102712
+20194752602966614377961822293960404486344
+20699981580364539964813318357689066874841
+22156650604925073143475495565652079156402
+22826076699584367853224525732586637094962
+23665414185112686629116034474072598272808
+24523182990737178791284076333772256594368
+25760971338101836340488543750733907772625
+26251028774373972207163306346132312951380
+26997109757184593073128472419072287739621
+28212940639344853867199925357661994977970
+28833994113622908419609098732259963192075
+29749279374067285786822492489882036185553
+30220174565878699574622667332245539762635
+31473362404798662774742453450314016241118
+32208183382356170352466128978709071770780
+32623086333398852610526730859922102858289
+33630512694189917984985109114869624906214
+34476678151573263394432150596193010864659
+35295971594561810733273043666946272955794
+35881626476065516249056732478734682096744
+36467588673415334062777692628510947307292
+37781393152762241848878839899224467286587
+38068973823220344035019743141563157271518
+38901155360034823653766333966310893029475
+39549889878944668142274742025193472012353
+40422408762025649176597032779691763544434
+41300113409313869550634005143334946269430
+41836638077434647315695983681678881855422
+42282404323738360793992294066648893355371
+43391679012458173404217698949932538321138
+44093348167709194868936430357317841359457
+44606828927500523071203528230903577876887
+45426925994025441985105922668575085423936
+45855264096882590453162589962945564717611
+46998453700068516627632652183300126971046
+47549767926786696513829122092432090539477
+48021909184098276162605960602736064868841
+48698437625841533120459371554694294252665
+49681559893379054814031910876144660003110
+50165367528796276875527992416965297303125
+51060567093604053196600083523833142206125
+51357203888445911716265174022744155534226
+52071605007426644085370023028387955732934
+53122470281557034555661859022744276966747
+53627681564730831180097745623366420990108
+54053849960334044914525474151466660627409
+54849762238275442756645929527346336303677
+55476475773154657768392579258833386029945
+56329345716413907236011939714901100312958
+56889916948124793063072720799186853871281
+57539881938958875019178563449330028474786
+57818049524629037755442834580330659127097
+59008888098283372983966257079445301352394
+59465769920925890088396514754282456984801
+60039908885750153115770876962180306853652
+60698686523272714357270131497626685127314
+61222407030506252919695762379826750487779
+62001855936409420563166550909755169400691
+62909521502698239133539755250761656449443
+63155993407497538507326706675468697851001
+63710700932771159041050908887372707781735
+64454978800541449595113701594768317408410
+65343285138337370587973849647915753926515
+65701626373204307616659913833986795927241
+66445371359866166346970248203442671252451
+66993595231908456477342209748501988498396
+67381118263217609807448277512644878822117
+68486846169159075437606677343724328440506
+68904999627600501253543523157620630166344
+69482144821970026498473592036203196887883
+69892193716961580131879348203262464549300
+70746833872020096245719243399758318150531
+71315190777480907021292326905864543794675
+72034667779486065219976223413289785972614
+72598534977380536169760622796423945098274
+73006576214819044998527209955777969092266
+73558682219798925119772084032171320344444
+74544840201325732202111458761442029709533
+75105394997404601102695896297589664840072
+75348964595124445445347781044235096053921
+76225632253496028199219293663330802059075
+76557858236307426349566005560680648528051
+77387507348067590421876369185554969186618
+78039477823129691351337621461507262726713
+78690361561919514627707757606725961293983
+78941165507396751996539847970025045563658
+79521744707810448405107418205220872047870
+80485024704835588471904396785927266685683
+80908877295615859418919706145260849706703
+81516504917527717431523553255104874557522
+82024777959195366872992169843756928191156
+82628477717263953652649489207483607167091
+83053023037105878009770742266376651724255
+84096359936402598230841347477625787833987
+84424732415462465535344185074697656023423
+84925525833492678783504715201855318010169
+85415960568223848205464372175240524025690
+86115254087259792610940407446751349743765
+86876217236202267521172890501347015373435
+87241836088821625665533172155270263389596
+88000572460642431718288848281368706128369
+88430678312622904604005501085427998297173
+88747371460239594650162551751477375925290
+89689548476517524380815483691034764798253
+90364654378172725083627238099158596359102
+90724374334933136271044669265029357836190
+91169103414374053712637510110302034855163
+91866183392594465493927698118663288510294
+92384639858703926840030244587194472138865
+93053483071904682583355834903741495119603
+93777564292525452677860642145450543471767
+94071757745070526477241004051480219463059
+94683821605845624084770886695955072467436
+95016790419253785339187751693735096934929
+96117897824846450193167028649298106103285
+96371772619790339461980757954974752140398
+96924656007629433356291689706907125134836
+97547876827301426989569194705792062868387
+97971349772977009889453692867490675455991
+98538918447936574065717018551592609463038
+99310146790552813132442644402696818125478
+99892758798544583771188158048375109090938
+100371514133753152145677163302960643309955
+100578366768737750538361484607321401075407
+101397093692028211447108614338253781440966
+102030375847906220638935823622419028420921
+102645946448379946650749372671017801807831
+103002366409626050206746199545766347594146
+103739969869730839437149752405295263483812
+104034158016385816892075644593864266193781
+104541377306751796204359172583630234647592
+105524782124141259717760867937791394614132
+105884010863238348939669661868548075774571
+106313671677639243987333476756448506746512
+106843656206945924824684688748908282970082
+107350789348768099561995449153643429571115
+108119551819234788606276966346859167986070
+108500089016428170285098240675265452095265
+109285130663351664400227353822936473050329
+109620112915773626174189585312199081398369
+110070106021773347545214645340235604046725
+110545104984805742715729569888029799254652
+111423385755227257991739957280064558227456
+111964152426700859712904851944013534329248
+112277269387955246650909568492310528821344
+112794916402886597481130485201959178325973
+113533639116675164839466889306243358646917
+113726230874510025774673718469343824881754
+114621342141801511957967315906539290389866
+115131133591285872045330356632250546780226
+115647758404835981573239833373913376170628
+116050667830935648260862691561802434747386
+116395243336078203692193923167741146767630
+117282300063510441006889470625076583932655
+117856073174228699822297746887782408379664
+118170768695398533293698599550754749328715
+118866164053052484538334601850505571121083
+119237806325167859000162486152829127332220
+119738099559291432306044801263912029034556
+120286039738581316748459967642868663698259
+121146503078716390947740050832904642819338
+121532290479219543375900639101448003600497
+121804986932088776385441383107841687052252
+122414456420471864633274914880830865130410
+122940399141203448334408875237564127848177
+123635245145947163651419554855955518607191
+124113237586874690333698267296249921508383
+124615727853445293407076824927280634897936
+125221724876625618181938600494799429368407
+125553453434338259146239152485590856918352
+125921802670764410580779571746690016643031
+126946395994552164178139232945195288082453
+127219624203002183844862137539822875668791
+127886931146488205348624520945442184078810
+128056452833625273798209707255708011313427
+128775329285160619686422313928941587346313
+129264075180217331040838525884104769880461
+129812437924632699326434432582480900891446
+130479071781606848475594046136826933947236
+130993778590455094135456185614203767053427
+131301796755060425791658299902320897840055
+131765121610840901875711719824326851069137
+132317480924421193679306609229498976240412
+133205602660635429892915846261988654984855
+133474085371872323895697830668308413551994
+133876523887748688176600495237110609080149
+134609875320718869863470492297351025167704
+134881755559374055794852450087589684392887
+135404729399596076195191834738051464416565
+136107883324626909188002398740112586613864
+136738803829873513532474148308158476939969
+137086806919003631819844418028687203938319
+137554533211472966732529346508999275922534
+137860088285922720477570228769495804707616
+138692784053545752098159673934269332072662
+139157536645338143041427958300212447833699
+139690631062991323229533454375642162663132
+140186898394226705500882218642238109745312
+140626021990185658975422820326552145752094
+141223582900194848413444257044824928518100
+141372083908586494668658173792337980345559
+142369958816684123616107087470480052750197
+142871418998976512636164799787519273867254
+143137677294932460158491316396518123311704
+143625261921020245776207651268506961812396
+144183280619283807644874889944359488352313
+144643785722020493710774305442007574051565
+145371630169122086133495218712489189104859
+145684379946915293219063517264974374809174
+146433284049357782488147428509085202567016
+146764229578473979231603408365472587831854
+147049159847445238782006191705175707402134
+147644850246166112281051299547872278227390
+148417899627519782469437896182157305291530
+148901335973777946249177477970447230002127
+149255243412933593733630161677069657716082
+149696488768878140386347201584960708469781
+150297004453392957867075398477872223630822
+150712607335896327772383022210516411340813
+151194035417268229120046314321890671519281
+152058790374905472926707667575561709068235
+152256522162440576464932224825501613285712
+152837330224796992436472558734063058468346
+153170262525018019989125496435325486054795
+153604586233739350391718059012031595087738
+154483681691571860617916682525532171252164
+154819862281890403650417483533969698491504
+155280517127124593176683441961050399296760
+155816620554165256527421821274982095388026
+156364312583778887386267645484797114963481
+156559814719767182724585302420625224086777
+157232696848489769366210821011585328869636
+157910511976830405399229043961384110568964
+158459813570561961958437897147303742153644
+158765641571802959587020860968609519876818
+159061265035693760928840408945632719236838
+159774822985975195752701047944290722032443
+160195973770110856779531106499913820042214
+160885222232220527648635836695271141142546
+161237774392936952128718184992055282366215
+161838409189012786030416507102799126590968
+162236088979576208963938919691246621163203
+162680582320874768175971309252586980549765
+162975579150883326470761356817146077211726
+163958368337281847791092201120218461656176
+"""
+
+
+def require(condition, message):
+    if not condition:
+        raise ArithmeticError(message)
+
+
+class Interval:
+    """Closed rational intervals with outward rounding on the dyadic grid."""
+
+    def __init__(self, lo, hi=None):
+        lo = F(lo)
+        hi = lo if hi is None else F(hi)
+        require(lo <= hi, "reversed interval")
+        self.lo = F((lo * GRID).__floor__(), GRID)
+        self.hi = F((hi * GRID).__ceil__(), GRID)
+
+    @staticmethod
+    def coerce(value):
+        return value if isinstance(value, Interval) else Interval(value)
+
+    def __add__(self, other):
+        other = self.coerce(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-self.coerce(other))
+
+    def __mul__(self, other):
+        other = self.coerce(other)
+        products = (self.lo * other.lo, self.lo * other.hi,
+                    self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(products), max(products))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = self.coerce(other)
+        require(other.hi < 0 or other.lo > 0, "division interval meets zero")
+        return self * Interval(1 / other.hi, 1 / other.lo)
+
+    def square(self):
+        low = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
+        return Interval(low, max(self.lo**2, self.hi**2))
+
+    def sqrt(self):
+        require(self.lo >= 0, "square root interval meets negative numbers")
+        lower_tick = isqrt((self.lo * GRID**2).__floor__())
+        upper_tick = isqrt((self.hi * GRID**2).__floor__()) + 1
+        return Interval(F(lower_tick, GRID), F(upper_tick, GRID))
+
+
+def atan_small(x):
+    require(0 <= x.lo <= x.hi <= F(3, 5), "arctan argument outside series bound")
+    power, square, total = x, x.square(), Interval(0)
+    for k in range(160):
+        term = power / (2*k + 1)
+        total = total - term if k % 2 else total + term
+        power = power * square
+    # The even number of terms makes the first omitted term positive.
+    return total + Interval(0, (power / 321).hi)
+
+
+def log_unit(value):
+    require(1 <= value <= 2, "log argument outside reduced range")
+    z = Interval((value - 1) / (value + 1))
+    power, square, total = z, z.square(), Interval(0)
+    for k in range(96):
+        total += 2 * power / (2*k + 1)
+        power = power * square
+    tail = 2 * power / (193 * (Interval(1) - square))
+    return total + Interval(0, tail.hi)
+
+
+def log_positive(value, log2):
+    def at_endpoint(endpoint):
+        require(endpoint > 0, "log argument meets zero")
+        exponent = 0
+        while endpoint > 2:
+            endpoint /= 2
+            exponent += 1
+        while endpoint < 1:
+            endpoint *= 2
+            exponent -= 1
+        return log_unit(endpoint) + exponent * log2
+
+    lower = at_endpoint(value.lo)
+    upper = at_endpoint(value.hi)
+    return Interval(lower.lo, upper.hi)
+
+
+def exp_bounded(value):
+    require(0 <= value.lo <= value.hi <= 32, "exponential argument outside series bound")
+    x = value / 32
+    term = total = Interval(1)
+    for k in range(1, 80):
+        term = term * x / k
+        total += term
+    first_omitted = term * x / 80
+    total += Interval(0, (2 * first_omitted).hi)
+    for _ in range(5):
+        total = total.square()
+    return total
+
+
+def replay_height_ticks(stream):
+    rows = [json.loads(line) for line in stream]
+    require(len(rows) == NUM_ZEROS + 2, "wrong number of scored JSONL records")
+    meta, *samples, summary = rows
+    require(meta["type"] == "metadata" and summary["type"] == "summary",
+            "missing scored replay framing")
+    require((meta["height_bits"], meta["count_cut"], meta["count_at_cut"])
+            == (128, "3855/8", NUM_ZEROS), "unexpected scored height metadata")
+    for n, row in enumerate(samples, 1):
+        expected_type = "calibration" if n == 1 else "holdout"
+        require(row["type"] == expected_type and type(row["n"]) is int and row["n"] == n,
+                f"wrong scored ordinal {n}")
+        require(row["hardy_signs"] in ([-1, 1], [1, -1]), f"missing scored signs at {n}")
+    return [row["height_ticks"] for row in samples]
+
+
+def height_boxes(stream):
+    if stream is None:
+        ticks = [(a, a+3) for a in map(int, HEIGHT_LEFT_TICKS.split())]
+    else:
+        ticks = replay_height_ticks(stream)
+    require(len(ticks) == NUM_ZEROS, "wrong number of height intervals")
+    previous_hi = 0
+    for n, (lo, hi) in enumerate(ticks, 1):
+        require(type(lo) is int and type(hi) is int and lo > previous_hi
+                and hi-lo == 3 and F(hi, HEIGHT_DENOMINATOR) < COUNT_CUT,
+                f"invalid or overlapping height interval {n}")
+        previous_hi = hi
+    data = "".join(f"{lo} {hi}\n" for lo, hi in ticks).encode("ascii")
+    require(sha256(data).hexdigest() == HEIGHT_DIGEST, "height interval digest mismatch")
+    return [Interval(F(lo, HEIGHT_DENOMINATOR), F(hi, HEIGHT_DENOMINATOR)) for lo, hi in ticks]
+
+
+def wrap(value, origin):
+    cell = (value.lo - origin).__floor__()
+    wrapped = value - cell
+    require(origin < wrapped.lo and wrapped.hi < origin + 1, "phase box meets a cut")
+    return wrapped
+
+
+def clock_frequencies(pi):
+    angles = [2 * atan_small(Interval(F(d, 3468-d)).sqrt()) for d in (244, 724, 804)]
+    return tuple((angle - angles[0]) / (2*pi) for angle in angles[1:])
+
+
+def clocks(height, frequencies, winding_frequency):
+    x, y = (wrap(height * frequency, F(0)) for frequency in frequencies)
+    # The original winding applied to x,y differs by an integer.
+    eta = wrap(height * winding_frequency, F(-1, 2))
+    return x, y, eta
+
+
+def inverse_couplings(couplings, pi):
+    return tuple(4*pi / Interval.coerce(g).square() for g in couplings)
+
+
+def dirac_beta(color, weak, charge):
+    traces = (F(3, 5) * color * weak * F(charge, 6)**2,
+              F(color, 2) if weak == 2 else F(0),
+              F(weak, 2) if color == 3 else F(0))
+    return tuple(F(4, 3) * trace for trace in traces)
+
+
+def phase_squares(x, y, eta):
+    d = x-y
+    for line, a, b in (("u", x, y), ("added", 3*d+eta, -3*d+eta)):
+        for name, _, _, charge, sign in FIELDS:
+            p = wrap(sign*a + charge*d, F(-1, 2))
+            r = wrap(sign*b - charge*d, F(-1, 2))
+            yield f"{line}/{name}", F(5, 6)*(p+r).square() + F(1, 2)*(p-r).square()
+    p, r = wrap(x, F(-1, 2)), wrap(y+F(1, 2), F(-1, 2))
+    yield "v/family", 2*(p-r/2).square() + r.square()/6
+
+
+def spectrum(n, x, y, eta, scale2):
+    active, above = {}, {}
+    for name, square in phase_squares(x, y, eta):
+        mass2 = scale2 * square
+        require(mass2.lo > MU0**2, f"positive mass above 1 TeV unresolved at {n} {name}")
+        if mass2.lo > WINDOW[1]**2:
+            above[name] = mass2
+        else:
+            require(mass2.hi < WINDOW[0]**2, f"threshold separation unresolved at {n} {name}")
+            active[name] = mass2
+    expected = {"added/L"} if n in (1, 160) else set()
+    require(active.keys() == expected, f"unexpected active spectrum at {n}")
+    return active, above
+
+
+def calibrate(ai, eta, times, pi):
+    b12, b23 = B[0]-B[1], B[1]-B[2]
+    d12, d23 = ai[0]-ai[1], ai[1]-ai[2]
+    w_star = -F(15, 44)*pi*(b23*d12 - b12*d23)
+    t_star = (2*pi*d23 - F(2, 3)*w_star) / b23
+    log_mass_ratio = t_star - w_star/2
+    require(times[0].hi < t_star.lo and t_star.hi < times[1].lo
+            and 0 < log_mass_ratio.lo and w_star.lo > 0
+            and (ai[2]+7*t_star/(2*pi)).lo > 0, "invalid calibration crossing")
+    mass2 = MU0**2 * exp_bounded(2*log_mass_ratio)
+    scale2 = mass2 / (F(10, 3)*eta.square())
+    require((Interval(WINDOW[1]**2) / scale2).hi < F(694, 10**8) < F(1, 32)
+            and (Interval(3).sqrt() / pi).lo > F(1, 32), "omitted modes not excluded")
+    return mass2, scale2
+
+
+def differences(ai, time, exposure, extra_beta, pi):
+    return tuple(ai[i]-ai[j] - ((B[i]-B[j])*time
+                 + (extra_beta[i]-extra_beta[j])*exposure)/(2*pi) for i, j in PAIRS)
+
+
+def decimal_ticks(value, digits):
+    denominator = 10**digits
+
+    def decimal(tick):
+        integer, fraction = divmod(abs(tick), denominator)
+        sign = "-" if tick < 0 else ""
+        return f"{sign}{integer}.{fraction:0{digits}d}"
+
+    return [decimal((value.lo * denominator).__floor__()),
+            decimal((value.hi * denominator).__ceil__())]
+
+
+def validate(heights, emit_rows):
+    pi = 16*atan_small(Interval(F(1, 5))) - 4*atan_small(Interval(F(1, 239)))
+    frequencies = clock_frequencies(pi)
+    winding_frequency = sum(k*f for k, f in zip(WINDING, frequencies))
+    log2 = log_unit(F(2))
+    times = tuple(log_positive(Interval(F(mu, MU0)), log2) for mu in WINDOW)
+    central_ai = inverse_couplings(CENTER, pi)
+    box_ai = inverse_couplings((Interval(g-h, g+h) for g, h in zip(CENTER, WIDTH)), pi)
+    # D23 decreases with g2, increases with g3, and is independent of g1.
+    corner = (CENTER[0], CENTER[1]+WIDTH[1], CENTER[2]-WIDTH[2])
+    corner_ai = inverse_couplings(corner, pi)
+    beta = {name: dirac_beta(color, weak, q) for name, color, weak, q, _ in FIELDS}
+    family_beta = tuple(map(sum, zip(*beta.values())))
+    require(family_beta == (F(8, 3),)*3 and beta["L"] == (F(2, 5), F(2, 3), F(0)),
+            "family and doublet traces disagree")
+    first = clocks(heights[0], frequencies, winding_frequency)
+    mass2, scale2 = calibrate(central_ai, first[2], times, pi)
+    spectrum(1, *first, scale2)
+
+    minima = {}
+    above_masses = []
+    for n, height in enumerate(heights[1:], 2):
+        active, above = spectrum(n, *clocks(height, frequencies, winding_frequency), scale2)
+        above_masses.extend((n, name, value) for name, value in above.items())
+        if active:
+            log_mass = log_positive(active["added/L"] / MU0**2, log2) / 2
+            exposures = tuple(t-log_mass for t in times)
+            doubled_beta = tuple(2*b for b in beta["L"])
+        else:
+            exposures = (Interval(0),)*2
+            doubled_beta = (F(0),)*3
+        endpoint_differences = [differences(box_ai, t, w, doubled_beta, pi)
+                                for t, w in zip(times, exposures)]
+        for d12, d13, d23 in endpoint_differences:
+            require(d12.hi < 0 < d13.lo and d23.lo > 0, f"ordering unresolved at {n}")
+        require(B[1]-B[2]+doubled_beta[1]-doubled_beta[2] > 0,
+                f"nonnegative spread slope at {n}")
+        center_min, box_min = (differences(ai, times[1], exposures[1], doubled_beta, pi)[2]
+                               for ai in (central_ai, corner_ai))
+        require(center_min.lo > F("4.2953") and box_min.lo > F("4.2285"),
+                f"positive spread bounds not met at {n}")
+        minima[n] = (center_min, box_min)
+        if emit_rows:
+            print(json.dumps({"n": n, "active_added_L_pairs": 2 if active else 0,
+                              "minimum_center": decimal_ticks(center_min, 24),
+                              "minimum_box": decimal_ticks(box_min, 24)}, sort_keys=True))
+
+    best = minima[160]
+    for n, values in minima.items():
+        if n != 160:
+            require(all(a.hi < b.lo for a, b in zip(best, values)), f"minimizer unresolved at {n}")
+    closest = min(above_masses, key=lambda row: row[2].lo)
+    require(all(value.lo > closest[2].hi for n, name, value in above_masses
+                if (n, name) != closest[:2]), "least inactive mass unresolved")
+    return {
+        "calibration_mass_GeV": decimal_ticks(mass2.sqrt(), 8),
+        "excluded": len(minima),
+        "height_boxes_checked": len(heights),
+        "height_boxes_sha256": HEIGHT_DIGEST,
+        "index_evidence": "external FLINT Hardy signs and critical-strip count",
+        "least_inactive_GeV": decimal_ticks(closest[2].sqrt(), 2),
+        "least_inactive_level": closest[:2],
+        "minimum_center": decimal_ticks(best[0], 24),
+        "minimum_center_other_255": decimal_ticks(minima[2][0], 24),
+        "minimum_fixed_scale_input_box": decimal_ticks(best[1], 24),
+        "minimizer": {"energy_GeV": WINDOW[1], "ordinal": 160},
+        "scale_GeV": decimal_ticks(scale2.sqrt(), 6),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scored-jsonl", type=argparse.FileType("r", encoding="utf-8"),
+                        help="read the scored replay's height boxes from a path or stdin (-)")
+    parser.add_argument("--rows", action="store_true", help="print each holdout before the summary")
+    args = parser.parse_args()
+    summary = validate(height_boxes(args.scored_jsonl), args.rows)
+    print(json.dumps(summary, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
