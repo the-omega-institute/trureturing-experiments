@@ -20,6 +20,7 @@
 | 有限带噪热迹能将两座正质量塔约束到多近？ | d 个参考层在紧化坐标的输运误差有锐幂 1/(2d)，含无质量端点时为 1/(2d−1)。无界原质量仍可相距任意远。 | [热迹与谱输运](replay/ch05-heat-trace-transport.md) |
 | 三个同量子数标量的厄米门户，能从背景读数恢复到什么程度？ | 三条质量曲线与一个低动量泡系数决定质量基重相位和复共轭下的等价类。固定反项后，一个背景势也能确定谱曲线，涵盖奇异门户与重根。 | [三层厄米门户的识别](replay/ch39-three-mass-hermitian-portal.md) |
 | 单层两体 Gibbs 平衡能否产生两两独立的三自旋子差？加入共同旋子和零点序号后可做到哪一步？ | 固定可见层乘积参考律，两端的相对熵障碍至少为 1/81、2/81。引入共同旋子和逆平方零点旗标，从六个二体因子精确得到三体倾斜；规定重叠核下，保持可见对独立的可行参数恰为 $[-4/9,2/3]$。 | [两体作用量与相对熵](replay/ch39-three-spinor-gibbs.md) · [隐旋子、谱旗标及锐区间](replay/ch39-hidden-rotor-flags.md) |
+| 一枚逆平方零点序号能否同时供给共同方向与旗标，使可见各对独立而三体仍有信号？ | 精确复位到固定种子后，两个原生双侧门给出 72 射线的六阶精确方向求积。在 RH 下，重原子用零增益，谱尾在方向及四个旗型上分配，以一枚序号达到两种三体制备，正奇偶概率相差超过 0.00032820。 | [两步 72 射线](replay/ch39-two-step-rotor-design.md) · [单一零点共因与区间证书](replay/ch39-single-ordinal-direction.md) |
 | 三只 Haar 自旋子的全部二体边缘相同时，双侧 64 门能否消除三体差别？ | 同一组三只自旋子上，三个独立比较位取正奇偶的概率可以分别是 151/288 和 157/288。两种制备都保持每一对独立 Haar，且共同双侧门保持全分布。 | [原生三边比较与精确概率](replay/ch39-spinor-triangle-law.md) |
 | 给定同一正零点，沿三条各向同性方向走与 ξ 钟匹配的精确弧长，哪项三体预测可由素数检验？ | 同组三边比较的两制备均值差在 6、9、12 三个尺度的差分比介于 1.227、1.229。按定长球壳的明示弧长标定，50,000 内素数幂与尾界消去共同制备强度及全谱归一。 | [球帽与等长壳层](replay/ch39-shrinking-spinor-caps.md) · [素数幂与 ξ 导数](replay/ch39-shell-prime-readout.md) |
 | 限制到同一条极小大圆弧后，哪种三点读数区分相同的成对边缘？ | 制备前指定端点可产生四阶谐波差；对三个可交换端点，固定光滑的旋转、反射对称读数最早能在六阶分开。三边保真度全失败率的相对差趋于 $c/8$。 | [指定端点的解析构造](replay/ch39-labelled-circle-arcs.md) · [可交换三边与六阶锐界](replay/ch39-exchangeable-circle-arcs.md) |
@@ -156,6 +157,8 @@
 
 ```sh
 cd experiments/ch39-omega-research/replay
+python3 ch39-two-step-rotor-design.py
+python3 ch39-single-ordinal-direction.py
 python3 ch39-joint-integer-scale-pairs.py
 python3 ch39-winding-difference-prefix.py
 python3 ch39-coherent-intrinsic-weights.py
