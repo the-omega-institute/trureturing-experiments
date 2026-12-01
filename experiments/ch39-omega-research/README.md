@@ -37,6 +37,7 @@
 | 零点时钟接近整周时，三单位拓扑荷去了哪里？ | 在固定五角星极化和原生五步轨道上，五点向原点合拢时，曲率能量测度趋于 $24\pi^2\delta_0$。原点外的极限由两条互逆的五阶平坦线组成。实际零点有从两侧逼近整周的子列，每条合格的趋整周子列都有同一极限。 | [相对扩张、曲率集中与有限复算](replay/ch39-cyclic-serre-integer-phase-bubbling.md) |
 | 碰撞后能读出哪些谱量？ | 原生极限的两条平坦线在各基周期有相反的五分之一周和乐。对全部自旋结构与原短线角取最小，端点带荷平方质量为 $7M_{\rm KK}^2/40$，中性为 $3M_{\rm KK}^2/10$。沿合格的趋整周零点子列，负手征热迹的六阶积分系数无界增长。 | [紧化与固定纤维](replay/ch39-cyclic-bubble-charge-boundary.md) · [中心层与平坦双对偶](replay/ch39-cyclic-serre-flat-double-dual-at-collision.md) · [逐序号谱收敛与精确格谱](replay/ch39-instantonic-collision-twist-spectrum.md) · [六阶系数与曲率](replay/ch39-selfdual-spectral-heat-sixth-coefficient.md) · [实际零点的热系数分布与不等谱子列](replay/ch39-actual-zero-heat-spectrum-collision-law.md) |
 | 五种带荷费米子的整座质量塔可以在碰撞附近实现规范统一吗？ | 采用给定的一圈标准模型中心边界、五种表示和共同固有时窗。端点的三支逆耦合极差大于 3.059，整周两侧也存在对短线角、自旋和共同 KK 标尺一致的排除邻域。在任一满足同样假设的光滑自对偶背景，交点都要求至少一个带荷质量小于 $M_{\rm KK}/\sqrt{3000}$。 | [端点及其邻域](replay/ch39-flat-collision-three-gauge-threshold.md) · [曲率背景上的必要质量条件](replay/ch39-uniform-collision-gauge-window-on-interior.md) |
+| 十六种自旋结构中，哪些可能保留规范交点？ | 对原生五循环等变自对偶背景，14 种在整个正则相位域内都被一圈必要条件排除。余下两种各须让夸克或轻子双重态处于窄弧内。即使允许任选自旋，同时排除全部 16 种的实际零点编号下自然密度仍至少为 $5551/6250=88.816\%$。 | [热核、秩二纤维恒等式与有限有理枚举](replay/ch39-equivariant-low-spectrum-spin-gauge-obstruction.md) |
 | 实际双钟趋近碰撞时，五种带荷表示能同时变得多轻？ | 固定自旋 $(0,0,1/2,0)$。共用短线角时，按五种表示的最低平方质量排序，第三、第四和第五项能达到的最低值分别为 $9/50,97/490,11/50$，单位为 $M_{\rm KK}^2$。以 $39/200$ 为截止，实际零点在趋整周的条件极限中恰有三种通过的比例为 $17/60$，四种同时通过的情形在充分窄的穿孔邻域中被排除。 | [有限有理计算、取等相位与双钟条件频率](replay/ch39-actual-zero-joint-collision-mass-floors.md) |
 | 实际零点相对同编号平滑高度的波动会传进几何读数吗？ | 四点行列式的差除以平滑相位处的有向导数和固定钟频，再乘 $\log n/\sqrt{2\log\log n}$，经验分布趋于标准正态。适用范围包括 Korolev 的编号窗和全前缀，按重数计入全临界带零点。这一步无条件成立。 | [离散涨落定理、归一化与逐号复算](replay/ch39-selberg-fluctuations-geometric-readout.md) · [RH 下覆盖每个充分大编号的高度与几何误差界](replay/ch39-rh-uniform-smooth-clock-geometry.md) |
 | 书中的五步 Wilson 核能选定荷三和手征吗？ | 在给定三物种质量窗并用五角星极化识别两座环面后，正谱在五个固定点上的纤维权与荷三模型逐点相同。保留这五处共轭类而允许改变全局丛，荷 $-2$ 的反自对偶联络达到普通作用的最小值 $16\pi^2$。固定原荷三丛时最小值为 $24\pi^2$。 | [Wilson 核的局部字符](replay/ch39-native-isotropy-lifts-from-books.md) · [反手征见证与最小作用](replay/ch39-opposite-chirality-fixed-fiber-action-minimum.md) |
@@ -746,6 +747,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 秩九谱可兼得轻内动量和交汇，所得能量约 1.27 × 10^10 GeV。其正几何质量单独给出 v = 0（正四次项）
 |                 若允许万亿条短线及逐相位调扭转，尖阈值可达 10^13 GeV，高圈控制缺失
 |                 原生荷三族的五座正费米子塔在碰撞邻域无一圈交点，任一交点要求有带荷质量低于 KK 标尺的 1/√3000
+|                 保持五循环的联络在全部规则相位排除 14 种自旋。合并余下两种，至少 88.816% 的零点编号也被排除
 |                 待解：从原作用同时推出 10^13 至 10^17 GeV 交点和希格斯极点质量
 +-- 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
 |                 首枚实际零点的贝伦德弧首钟沿五步循环给出五点，稳定秩二丛的荷为 5 − 2 = 3
