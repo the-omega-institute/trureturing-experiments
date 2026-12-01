@@ -54,6 +54,14 @@ run_feedback --refine refine-width8.jsonl --minimum-width 1 --local-width 8 > re
 
 每次细化读取前一阶段终行，其 SHA-256 固定了全部编号、判定及参数余盒。运行首部另记录前一文件的整份摘要，故分块方式可从运行元数据追溯。 [公开逐行磁审计](ch39-full-candidate-magnetic-audit.md)
 
+在同一目录把这三份输出交给[独立整数叶格核验器](ch39-real-zero-full-feedback-leaves.py)，只需 Python 标准库。
+
+~~~sh
+python3 -B ch39-real-zero-full-feedback-leaves.py direct-depth1.jsonl refine-width8.jsonl refine-width1.jsonl
+~~~
+
+核验器用[已公布的 287 枚候选编号摘要](ch39-full-feedback-magnetic-catalog.md)绑定逐号轨迹。首轮按目标父格核对上游已排除和留待计算的全部参考父格，检查二者恰好覆盖整环面，再检查每个待算父格的四分树。这 287 枚涉及 40 个目标父格，每个的待算参考父格都是整个环面，已排除参考格清单均为空。父格清单摘要来自固定反馈罩 `feedback-deep-1664.out` 的 `pair_partition`。后两轮逐项承接上一轮的全部未决参考格及其参数盒。程序以输出中的外舍入整数端点重算分离距离、残差符号和叶格面积，核对每一轮的未决清单以及最终全部编号。零点高度、磁惯性、上游裁剪和产生这些区间端点的流方程包围沿用前述证书。
+
 首条 JSON 列出输入摘要和 736 枚初始余项的完整编号。末行 `rows` 逐号给出真实编号、目标格坐标和判定，`remaining` 给出未决编号及参数余盒。参考格 `[i,j,s]` 代表 \([i,i+s]/1024\times[j,j+s]/1024\)。若原目标第一角大于半周，对参考格作同时反号。参数端点以 \(10^{12}\) 倍整数向外取整，顺序为 \(w,L\)。 [复算程序](ch39-real-zero-full-feedback.py)
 
 | 对象 | SHA-256 |
