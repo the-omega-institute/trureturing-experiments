@@ -49,7 +49,8 @@ def harmonic_weight(k):
     return abs(arb(fmpq.bernoulli(m))) * 2**(m-2) * arb.pi()**(m-2)/factorial(m)
 
 
-def certify(limit, degree, expected_count, lower, upper):
+def resolvent_bounds(limit, degree):
+    """Bound the shifted coefficients, their uniform remainder, and H(0)."""
     ctx.prec, ctx.cap = 192, degree+2
     moments, count = shifted_resolvent(degree, limit)
     # Positivity on the RH line bounds each reciprocal gamma-shift
@@ -60,17 +61,26 @@ def certify(limit, degree, expected_count, lower, upper):
     tail = moments[0]*ratio**(degree+1)/(1-ratio)
     remainder = arb(0).union(tail)
     mass = sum(value * 16**j for j, value in enumerate(moments)) + remainder
+    return moments, remainder, mass, ratio, count
+
+
+def harmonic_mean(moments, remainder, mass, offset=0):
+    """Sum H(A²/(4n²)) / (2π² H(0) n^(2+2*offset)) on positive integers."""
     quarter_rate_squared = 1/(4*mass)
     assert quarter_rate_squared > 0 and quarter_rate_squared < 16
 
-    # Integrate (16-A**2/(4*n**2))**j against 1/(2*pi**2*n**2).
-    weights = [harmonic_weight(k) for k in range(degree+1)]
+    weights = [harmonic_weight(k+offset) for k in range(len(moments))]
     numerator = arb(0)
     for j, value in enumerate(moments):
         integral = sum(comb(j,k)*16**(j-k)*(-quarter_rate_squared)**k*weights[k]
                        for k in range(j+1))
         numerator += value*integral
-    coefficient = (numerator + weights[0]*remainder)/mass
+    return (numerator + weights[0]*remainder)/mass
+
+
+def certify(limit, degree, expected_count, lower, upper):
+    moments, remainder, mass, ratio, count = resolvent_bounds(limit, degree)
+    coefficient = harmonic_mean(moments, remainder, mass)
     assert count == expected_count
     assert arb(lower) < coefficient < arb(upper)
     print(f"{count} prime powers, cutoff {limit}, degree {degree}")
