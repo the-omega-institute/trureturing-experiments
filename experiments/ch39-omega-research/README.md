@@ -699,6 +699,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 用同一高度块确定的素数 2、3、5 校正中点，在有完整真值的旧目录 32,728 枚上，高度均方误差下降 49.43%，规范误判从 220 个降至 155 个。第 74153–75152 枚构成另一次独立的事前检验。真实规范交点有 5 个，全部通过汤川条件。三素数找齐 5 个规范交点，误报 4 个。加入汤川条件后，它漏掉第 74894 枚，误报仍为 4 个。该千枚的高度均方根误差以三素数最小，规范和联合误判数均以一次割线最少。三类高度与两类标签均在揭盲前固定。[旧目录全块比较](replay/ch39-prime-sum-published-height-block.md) · [千枚事前预测](replay/ch39-prime-sum-third-thousand-forecast.md) · [逐号验真与高度误差](replay/ch39-prime-sum-third-thousand-verification.md)
 
+三个连续的事前检验共 3,000 枚，有 17 个真实规范交点。平滑中点找到 10 个、误报 11 个，一次割线找到 16 个、误报 4 个。后两段的汤川联合标签也在揭盲前公开。在这 2,000 枚的 9 个真实联合命中中，平滑中点找到 6 个、误报 5 个，一次割线找到 7 个、误报 3 个。首段的汤川评分是在揭盲后计算。
+
 第一支的 512 格预注册盲测保留全部样本，整格通过 6、排除 505、未判 1，独立均匀抽格下同时 95% 面积区间约为 0.431% 至 2.797%。第二支的表示顺序为 $Q,L,u^c,d^c,e^c$，夸克按每色计，双重态已合计其两个弱分量。在共同超荷与对角弱链的嵌入中，普通光滑四环面要求一至三倍荷指数为 $(n,4n,9n)$；第 38 枚给 $(3,2,0)$。空间方盒与输运角的分配是模型输入。[规范与汤川盲测](replay/ch39-phase-density-audit512-result.md) · [闭合五链净指数](replay/ch39-closed-five-link-three-clock38.md) · [五种物质表示](replay/ch39-sm-clock38-representation-indices.md) · [五表示的连续统充要条件](replay/ch39-sm-five-index-image.md) · [第五链的分支次数](replay/ch39-fifth-link-threshold-fifteen-yukawa.md) · [四球相对权重](replay/ch39-regge-independent-shape-ratios.md) · [相邻零点的28胞标定](replay/ch39-adjacent-regge-transfer-calibration.md) · [单族与三族的 QQQL 选择定则](replay/ch39-flavor-remnant-proton-selection.md)
 
 原高能闭窗中凡有三支规范交点，同一双角上的严格闭合单位荷磁核在整个质量带 $[3.47364,3.47636]$ 可逆，净手征指数恰为零。第 48067、48068 枚都有唯一规范交点。两处若逐边取同站整数次幂，则在整个自由三锥质量窗内，产生 $+3$ 的最小正整数荷都恰为 16。在原质量 $139/40$ 改将单胞十六个角点的输运相乘，两处都给零。选择物质探针及其空间输运会改变手征预测。[全规范根的闭质量带](replay/ch39-unit-gauge-mass-escape-band.md) · [整窗最小同站荷](replay/ch39-adjacent-mass-charge-threshold-window.md) · [单胞角点的指标](replay/ch39-cell-determinant-probe-boundary.md) · [有限素数重放](replay/ch39-prime-clock-index-witnesses.md)
