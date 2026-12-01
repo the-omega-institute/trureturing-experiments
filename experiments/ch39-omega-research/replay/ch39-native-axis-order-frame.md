@@ -33,15 +33,30 @@ $$C=\frac{1}{2\pi^2H(0)}\sum_{n=1}^{\infty}\frac{H(1/(4H(0)n^2))}{n^2}.$$
 | $2^{17}$ | 12,370 | 8 | $(0.08241471963,\ 0.08241472488)$ |
 | $2^{20}$ | 82,267 | 10 | $(0.08241472216,\ 0.08241472235)$ |
 
+### 两个原生参考给出四阶读数
+
+令 $a=Lt,b=L(1-t),m=t(1-t)$，其中 $0<L\le\pi/2$，并写 $w=\cos a\cos b$、$z=\sin a\sin b$。在同一折叠角分布与角长下，分别以 $U=(1+i+j+k)/2$ 和 $U'=(1-i-j+k)/2$ 为固定参考。将单弧命中概率减去公平双序命中概率，两项差分别为 $\Delta_U=(w+\sin L)z/2$ 和 $\Delta_{U'}=(w-\sin L)z/2$。由于 $w-z=\cos L$，有逐点恒等式
+$$\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})=z^2.$$
+由 $0\le 1-\sin u/u\le u^2/6$（在零处取连续值），得到 $0\le m-z/L^2\le m(1-2m)L^2/6$。乘以 $m+z/L^2\le2m$ 并用 $m\le1/4$，对任意分割比的分布均有
+$$\mathbb E[m^2]-L^2/48\ \le\ \mathbb E[z^2]/L^4\ \le\ \mathbb E[m^2].$$
+左边组合的差分读数所带噪声会乘以 $|\cot L|$。[两参考的恒等式与测量条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+对 $t\in[0,1]$ 一致展开 $\Delta_U=m(L^2+L^3)/2-m(1-2m)L^4/3+O(L^5)$。平均后，二、三阶系数均为 $C$，四阶系数为 $D_4=(-2C+2\mathbb E[m^2])/3$。另一个两参考组合 $(\Delta_U+\Delta_{U'})/2-(\Delta_U-\Delta_{U'})/(2\sin L)=(w-1)z/2$ 的四阶系数为 $3D_4/4$。
+
+对上述临界线逆平方钟，$m^2=1/30-(3/\pi^4)\sum_{n\ge1}\cos(2\pi nt)/n^4$。取条件余弦矩并对零点求和，得到
+$$\mathbb E[m^2]=\frac{3}{\pi^4H(0)}\sum_{n\ge1}\frac{H(A^2/(4n^2))}{n^4}.$$
+复用相同的 $2^{20}$ 截止、82,267 个素数幂和十阶系数，将谐波权重换为 $n^{-4}$；Cauchy 截断界和正余项界仍按前节计算。区间算术给出 $0.03280942772<\mathbb E[m^2]<0.03280942779$ 与 $-0.03307019642<D_4<-0.03307019625$。[多项式恒等式与区间复算](native-axis-order/prime-small-arc-quartic.py)
+
 ## 复算
 
-在本文件所在目录运行。整数与门字枚举仅依赖标准库，三个全谱脚本使用 python-flint 0.9.0。
+在本文件所在目录运行。整数与门字枚举仅依赖标准库，全谱脚本使用 python-flint 0.9.0。
 
 ```sh
 python3 ch39-native-axis-order-frame.py
 uv run --no-project --with python-flint==0.9.0 native-axis-order/native-ray-axis-gap.py
 uv run --no-project --with python-flint==0.9.0 native-axis-order/small-orthogonal-order.py
 uv run --no-project --with python-flint==0.9.0 native-axis-order/prime-power-small-arc.py
+uv run --no-project --with python-flint==0.9.0 native-axis-order/prime-small-arc-quartic.py
 ```
 
 以下命令从本文件所在目录启动。将 `core` 设为已构建严格 Quaternion、Fidelity 和宿主 StrictReplay 的 trureturing 钉版检出。三组独立空内核重放依次含 7、4、5 个根，传递声明数分别为 195、204、198，均为零公理。最后一个 Mathlib 文件核对三条实数坐标公式，其公理闭包为 `propext, Classical.choice, Quot.sound`。[严格内核检查器](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean) · [证明与重放入口](native-axis-order/)
