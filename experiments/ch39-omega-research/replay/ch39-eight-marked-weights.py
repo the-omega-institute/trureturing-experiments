@@ -36,6 +36,14 @@ def certify(replay_directory):
         return mass, intercept
     left_mass,left_intercept = linear_part(1)
     right_mass,right_intercept = linear_part(5)
+    cutoff = thresholds[6]
+    heavy_count_lower = right_mass**2 / right_intercept
+    four_group_bound = (right_mass - 3 * cutoff)**2 + 3 * cutoff**2
+    assert heavy_count_lower > arb("2.40213")
+    assert four_group_bound < arb(".061287824") < right_intercept
+    print("heavy count lower bound, four-group square bound, observed square sum:",
+          heavy_count_lower.lower().str(14), four_group_bound.upper().str(14),
+          right_intercept.lower().str(14))
     m = left_mass-right_mass
     q = left_intercept-right_intercept
     lo,hi = thresholds[2],thresholds[5]
@@ -45,7 +53,8 @@ def certify(replay_directory):
     assert minimum > arb("1.98") and maximum < arb("2.05")
     delta=(2*q-m*m).sqrt()
     heavier,lighter=(m+delta)/2,(m-delta)/2
-    print("weights:",heavier.str(14),lighter.str(14))
+    print("weight enclosure endpoints:",
+          [(x.lower().str(14), x.upper().str(14)) for x in (heavier, lighter)])
     for ball,i,lb,ub in ((heavier,3,'.046752','.046760'),(lighter,4,'.039896','.039905')):
         assert ball>arb(lb) and ball<arb(ub) and ball.contains(weights[i])
     for group in ((20,23,23),(21,21,24)):
