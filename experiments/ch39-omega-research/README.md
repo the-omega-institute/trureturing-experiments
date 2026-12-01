@@ -701,9 +701,11 @@ python3 ch39-proton-all-vacua-floor.py
 
 在有理网格上先近似计数、再按绝对编号反演，可以把高度均方根误差界压到与当地平均零点间距同阶。在同一旧块的 32,728 枚上，这个预报的均方根误差是 0.15748，规范误判 161 个。作为对照，同块的三素数单步修正分别给出 0.15871 和 155 个。[有理网格计数反演的误差界](replay/ch39-prime-grid-quantile-height.md) · [整块有理高度和计分](replay/ch39-rational-prime-grid-height-block.md) · [最近格点与计数反演分别造成多少错判](replay/ch39-prime-grid-rounding-vs-count-error.md)
 
+RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑中点，对每个固定 $\varepsilon>0$ 和充分大的 $T$，每个 $T\le g_n\le 2T$ 对应的实际零点纵坐标均距 $g_n$ 至多 $(\pi/2+\varepsilon)/\log\log T$，重数逐枚计入。把有理网格预测截在经过认证的内侧有理端点之间，每一枚的高度误差都不会增大。证明用 RH 控制零点计数余项的两个单侧值。第五批的数值评分使用实际高度证书，渐近式的起算高度尚未标定。[逐号包含、有限端点及物理窗判据](replay/ch39-rh-capped-prime-grid.md)
+
 在第 75153–76152 枚的事前比较中，实际规范交点有 9 个，7 个同时通过汤川条件。有理网格找到 7 个规范交点、误报 2 个，联合条件找出 4 个、误报 3 个。两种标签的错判数依次为有理网格 4、6 个，三素数单步 6、7 个，平滑中点 9、11 个。三列的规则与阈值均在读取本段真实高度前公开。[冻结清单](replay/ch39-rational-grid-fourth-thousand-forecast.md) · [逐号高度、六张评分和双入口复算](replay/ch39-rational-grid-fourth-thousand-verification.md)
 
-在随后的第 76153–77152 枚，单独加入素数平方项 $4=2^2$，使高度平均绝对误差从 0.12658 降至 0.12118，均方根误差从 0.15688 降至 0.15121。两种网格都找到了六个真实联合命中的三个。唯一改变预测的是第 76290 枚；在其实际高度，汤川强度约为 0.94351，原规范窗中无交点。平方项在此增加一次误报，使本段规范和联合两项的错判数各从 5 增至 6。[事前冻结的两种网格](replay/ch39-prime-square-fifth-thousand-forecast.md) · [实际零点与两种分类的逐项复算](replay/ch39-prime-square-fifth-thousand-verification.md)
+在随后的第 76153–77152 枚，单独加入素数平方项 $4=2^2$，使高度平均绝对误差从 0.12658 降至 0.12118，均方根误差从 0.15688 降至 0.15121。其中 311 枚高度更准、228 枚更差、461 枚相同。两种网格都找到了六个真实联合命中的三个。唯一改变预测的是第 76290 枚；在其实际高度，汤川强度约为 0.94351，原规范窗中无交点。平方项在此增加一次误报，使本段规范和联合两项的错判数各从 5 增至 6。[事前冻结的两种网格](replay/ch39-prime-square-fifth-thousand-forecast.md) · [实际零点与两种分类的逐项复算](replay/ch39-prime-square-fifth-thousand-verification.md) · [平方项的逐号贡献与唯一窗边穿越](replay/ch39-square-height-gain-decomposition.md)
 
 第 75153–77152 枚共用同一张三素数计数表、第 35 枚参考塔和同一个汤川阈值。合并两段事前清单，原网格找出 15 个实际规范交点中的 10 个，另有 4 个误报。进一步要求汤川条件时，原网格找出 13 个实际联合命中的 7 个，另有 5 个误报。两段的替代预报采用不同公式，各自的比较保留在对应区间。[前一千枚的逐号结果](replay/ch39-rational-grid-fourth-thousand-verification.md) · [后一千枚的逐号结果](replay/ch39-prime-square-fifth-thousand-verification.md)
 
@@ -723,7 +725,9 @@ python3 ch39-proton-all-vacua-floor.py
 
 在具有三个同手征零模的紧欧氏模型中，固定作用与通量后，分歧点仍可按两个实参数移动。三盖上的味反射与普通 CP 都把单复场送到其共轭，两者的复合因此保持每个单场真空，非简并 CKM 的 $J$ 为零。原十九站的两条镜像三角回路在镜像与复共轭合成的 CP 约定下能读出反射奇、CP 偶的取向。要使带三阶旋转荷的复读数非零，仍需选择破缺旋转的制备。在另一个允许横向三挠平移的通量模型中，三个同手征零模组成不可约三重态，保持该群的质量平方在三重态上为标量。[等作用的连续几何](replay/ch39-three-mode-saddle-moduli.md) · [单复场障碍与双场例](replay/ch39-three-cover-reflection-flavor-cp.md) · [有向壳三角的读数](replay/ch39-shell-reflection-flavor-source.md) · [六外站增加局域吸引时，每个经典极小元自发选出一站](replay/ch39-six-site-flavor-vacuum.md) · [固定粒子数时的旋转选择定则与低带关联](replay/ch39-six-site-boson-flavor-readout.md) · [横向三挠提升](replay/ch39-finite-heisenberg-three-mode.md)
 
-在单位通量紧欧氏鞍点中，允许二维环面逐点改变形状并固定面积，完整 Einstein–Maxwell 二次变分有两种横向无迹形变，其算子各为曲面标量拉普拉斯除以 $32\pi G$。三盖分歧点碰撞时，平凡三挠根支在这两种形变中有 6 枚正本征值趋零，八个非平凡根支各有 2 枚。四维洛伦兹引力的传播与标定仍是第四问的缺口。[紧欧氏形状算子](replay/ch39-torus-shape-metric-hessian.md) · [小谱首项系数](replay/ch39-three-cover-collision-small-spectrum-coefficients.md)
+齐次五链的两个背景可以有完全相同的 Wilson 算子、重叠算子和手征算子联合谱。在指定闭窗上，两者对固定同站弱作用都含 452 个基本双重态。进一步取 Wilson 正支后，两者分别含 226 和 0 个。完整闭窗与选支给出不同的物理读数，生成该选支需要独立依据。[闭窗投影和弱双重态的逐项比较](replay/ch39-isospectral-two-link-weak-window.md)
+
+在单位通量紧欧氏鞍点中，允许二维环面逐点改变形状并固定面积，完整 Einstein–Maxwell 二次变分有两种横向无迹形变，其算子各为曲面标量拉普拉斯除以 $32\pi G$。三盖分歧点碰撞时，平凡三挠根支在这两种形变中有 6 枚正本征值趋零，八个非平凡根支各有 2 枚。任意正翘曲的平坦洛伦兹二维纤维，在亏格至少二的闭曲面上都违反零向能量条件。更一般地，取该曲面与圆的直积为闭空间截面，任意光滑的全局静态度量都必有一条负的零向 Ricci 收缩。其违反幅度可由指定生成环路的光学长度和时间系数界定。[翘曲情形与环面等号分类](replay/ch39-lorentz-warped-null-energy.md) · [全局静态情形的体积比较](replay/ch39-static-null-volume-growth.md) · [负零向收缩的定量下界](replay/ch39-static-negative-null-bound.md) 四维洛伦兹引力的传播与标定仍是第四问的缺口。[紧欧氏形状算子](replay/ch39-torus-shape-metric-hessian.md) · [小谱首项系数](replay/ch39-three-cover-collision-small-spectrum-coefficients.md)
 
 沿真实高度轨道还可利用两只钟共有一个输入。两条弧差之比无理，因此任意两个不同实高度都不能同时给出相同的两组精确三倍角。九支计数描述整个双角环面。在高度不超过 56000 的全部 72152 枚正零点中，两只三倍钟的每角误差均小于 $3.8581178859\times10^{-5}$ 弧度就足以唯一辨认编号，最近对是第 21102、66463 枚。若只辨认原规范窗有根或无根，锐半径放宽至约 $5.96433881373\times10^{-5}$ 弧度，由第 55972 枚与第 11977 枚决定。按固定零相位分别截断两只钟时，判标签最少共需 25 位，辨编号最少共需 31 位。取两角 17 位和 8 位时，将封存高度整数码分别乘以两个固定整数再移位，即可在所有编号上判标签。两斜率均采用最近二进有理数时，最小公共分母是 $2^{44}$。[无浮点的整数读表](replay/ch39-integer-gauge-clock-readout.md) · [异标签最近对与全部最省位宽](replay/ch39-gauge-label-clock-resolution.md)规范端的参考选择也可单独检验。改用十三份同角目标塔时，第 10593 枚开通而第 48068 枚失去原交点。整环面上，变体的所有规范交点仍只落在原单位荷磁核可逆且净指数为零的区域。在第 38、57、68、71 枚及五等分相位的已认证净三方盒内，即使让第十三塔自由选择参考角也始终无根。[频率独立性](replay/其余二十八种弧钟不能连续预测两条原零点钟.md) · [同角与自由参考塔检验](replay/ch39-self-reference-gauge-index-reference-stability.md) · [同角十三塔全环面结论](replay/ch39-self-reference-global-joint.md) · [三倍钟的锐精度界](replay/ch39-tripled-clock-height-decoding.md)
 
