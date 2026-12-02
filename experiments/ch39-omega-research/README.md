@@ -202,6 +202,7 @@ python3 ch39-joint-zero-individual-light-leakage.py
 python3 ch39-joint-zero-diagonal-light-filters.py
 python3 ch39-proton-weighted-zero-mean.py
 python3 ch39-twelve-face-six-zero-prefix.py
+python3 ch39-twelve-face-winding-tail.py
 python3 ch39-intrinsic-convolution-weights.py
 python3 ch39-six-time-proton-small-mean.py
 python3 ch39-joint-zero-distance-class-transfer.py
