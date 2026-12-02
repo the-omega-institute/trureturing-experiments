@@ -1821,11 +1821,1036 @@
     "one registered normalized Regge cut, symbolic Z_s, no shared geometry sewing",
     "no fresh Lean or full-goal completion"
   ],
+  "original_c19_instrument": {
+    "evidence": "conditional MODEL: written uniform operator proof and exact/Arb certificate",
+    "pins": {
+      "books": "fcacc3dc26336f5534550a19960da3138fb361a1",
+      "main": "82678c5e0b2e1eb033bd90471e45b5191073110d",
+      "experiments": "13848163b3236fe2d094433208c37e4797ea1726"
+    },
+    "preparation": "nu_H,beta(dX) p_occ(o) eta(q) m_X(h) rho_X; persistent X,o; rho=exp(-L2/540)/tr",
+    "assignment": [
+      {
+        "plus": 1,
+        "minus": 30030,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 2,
+        "minus": 15015,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 3,
+        "minus": 10010,
+        "edge": [
+          6,
+          7
+        ]
+      },
+      {
+        "plus": 5,
+        "minus": 6006,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 6,
+        "minus": 5005,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 4290,
+        "minus": 7,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 10,
+        "minus": 3003,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 11,
+        "minus": 2730,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 13,
+        "minus": 2310,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 14,
+        "minus": 2145,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 15,
+        "minus": 2002,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 21,
+        "minus": 1430,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 22,
+        "minus": 1365,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 26,
+        "minus": 1155,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 30,
+        "minus": 1001,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 33,
+        "minus": 910,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 35,
+        "minus": 858,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 39,
+        "minus": 770,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 42,
+        "minus": 715,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 55,
+        "minus": 546,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 65,
+        "minus": 462,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 66,
+        "minus": 455,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 70,
+        "minus": 429,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 77,
+        "minus": 390,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 78,
+        "minus": 385,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 91,
+        "minus": 330,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 105,
+        "minus": 286,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 110,
+        "minus": 273,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 130,
+        "minus": 231,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 143,
+        "minus": 210,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 154,
+        "minus": 195,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 165,
+        "minus": 182,
+        "edge": [
+          14,
+          6
+        ]
+      }
+    ],
+    "source_cases": [
+      {
+        "name": "zero_clock_delta0_boundary",
+        "shape": [
+          16,
+          19
+        ],
+        "deleted_rows": [
+          6,
+          7,
+          8
+        ],
+        "retained_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "indices": {
+          "p": 14,
+          "r": 6,
+          "y": 7
+        },
+        "p_column_squared_polynomial": [
+          339,
+          -114,
+          12
+        ],
+        "p_column_retained_unit_edges": 12,
+        "p_column_retained_soft_edges": 3,
+        "column_squared_norms": [
+          "339.0000000000000000000000000",
+          "[16.00000000000000000000000000 +/- 3e-31]",
+          "[16.00000000000000000000000000 +/- 3e-31]"
+        ],
+        "shared_c": "15.00000000000000000000000000",
+        "mass_polynomial": "D_q=L_q(L_q-cI); c=tr(L0)/18=15-delta/3",
+        "source_edge_projectors_checked": 135,
+        "t_ry": "[0.9993880048959608323133414933 +/- 3.20e-29] + [0.03498021826791490250086029943 +/- 6.58e-31]j",
+        "commutator_p_y": "[-0.0003059975520195838433292533660 +/- 2.70e-32] + [0.01749010913395745125043014972 +/- 4.68e-30]j"
+      },
+      {
+        "name": "source_gamma8359",
+        "shape": [
+          16,
+          19
+        ],
+        "deleted_rows": [
+          6,
+          7,
+          8
+        ],
+        "retained_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "indices": {
+          "p": 14,
+          "r": 6,
+          "y": 7
+        },
+        "p_column_squared_polynomial": [
+          339,
+          -114,
+          12
+        ],
+        "p_column_retained_unit_edges": 12,
+        "p_column_retained_soft_edges": 3,
+        "column_squared_norms": [
+          "[338.9999999999986031834707688 +/- 7.32e-27]",
+          "[16.00000000000000000000000000 +/- 3e-31]",
+          "[16.00000000000000000000000000 +/- 3e-31]"
+        ],
+        "shared_c": "[14.99999999999999591574114260 +/- 1.16e-27]",
+        "mass_polynomial": "D_q=L_q(L_q-cI); c=tr(L0)/18=15-delta/3",
+        "source_edge_projectors_checked": 135,
+        "t_ry": "[0.9993880048959608323133414933 +/- 3.20e-29] + [0.03498021826791490250086029943 +/- 6.58e-31]j",
+        "commutator_p_y": "[-0.0003059975520195838433292533660 +/- 2.70e-32] + [0.01749010913395745125043014972 +/- 4.68e-30]j"
+      }
+    ],
+    "operator_triangle": {
+      "H_range": [
+        0,
+        36
+      ],
+      "incident_range": [
+        0,
+        72
+      ],
+      "epsilon": "1/540",
+      "log_11_over_9_lower": "1316/6561",
+      "R_upper_exp": "1/5",
+      "R_strict_upper": "11/9",
+      "C_lower": "(2*ell-u)I/2 > 7*ell*I/18",
+      "M": "M_j=m(g_a^j h) V^(-j) rho V^j, j=0,1,2",
+      "C": "C_plus=(M0+M1-M2)/2; C_minus=(M0+M2-M1)/2",
+      "A": "A_plus=V sqrt(C_plus) M0^(-1/2); A_minus=V* sqrt(C_minus) M0^(-1/2)",
+      "normalized_effect_sum": "M0^(-1/2)(C_plus+C_minus)M0^(-1/2)=I",
+      "reverse": "A_minus(g_a h)=sqrt(m_h rho) A_plus(h)* (m_(g_a h) rho)^(-1/2)",
+      "symmetry": "symmetric KMS/Petz; no GNS/modular covariance or inverse measurement claim",
+      "filter_bound": "(1-sqrt(2-R))/sqrt(2)",
+      "pair_isometry_bound": "[0.1176184261670973865717834738 +/- 2.34e-29]",
+      "pair_isometry_strict_upper": "71/600"
+    },
+    "exact_control": {
+      "coefficient_field": "a+b*sqrt(-3); matrices embedded on p14,r6,y7 in C19",
+      "t_ry": [
+        "1633/1634",
+        "33/1634"
+      ],
+      "commutator_p_y": [
+        "-1/3268",
+        "33/3268"
+      ],
+      "first_populations": [
+        "1/4",
+        "3/4",
+        "0"
+      ],
+      "second_populations": [
+        "1/4",
+        "3/16",
+        "9/16"
+      ],
+      "coherence": "all off-diagonal entries vanish in both unread controls",
+      "active_composite_trace": [
+        "3/8",
+        "5/8"
+      ],
+      "normalized_active_eigenvalue_sum": "5/4",
+      "native_composite_cube": "identity on four basis columns; edge-unitary composite has infinite order"
+    },
+    "response": {
+      "intervention": "reset only quantum C19 input to |p><p|; retain m_X,nu,p,eta",
+      "q0": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "pair_record": [
+        [
+          4290,
+          7
+        ],
+        [
+          3,
+          10010
+        ]
+      ],
+      "branches": [
+        {
+          "addresses": [
+            4290,
+            3
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "-1/2",
+              "-1/2"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            4290,
+            10010
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            7,
+            3
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            7,
+            10010
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "-1/2",
+              "-1/2"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        }
+      ],
+      "pair_selection_probability": "1/12",
+      "record_probability_given_q0": "1/144",
+      "full_record_probability": "eta({1})/144 > 0",
+      "delta_source_upper": "69/2389442560",
+      "delta_comparison_upper": "1/100",
+      "B2_norm_upper": 36,
+      "control_intensity_upper": "387/4",
+      "control_root_upper": "197/20",
+      "two_pair_output_root_strict_upper": "1837/100",
+      "input_intensity_strict_lower": "844653/2500",
+      "output_intensity_strict_upper": "3374569/10000",
+      "drop_strict_lower": "4043/10000",
+      "required_drop": "2/5",
+      "uniform_in": "X,h,finite native mark; arbitrary positive finite w"
+    },
+    "path_laws": {
+      "duration": "all finite duration cylinders, S_n convolutions, counts/age/residual laws at the same initial cut preserved",
+      "duration_laplace": "E(exp(-s*S_n)|O,o)=[D_O(z+s)/D_O(z)]^n",
+      "stationary_address": "one-step K_z after m/rho average; full addressed histories generally changed",
+      "equilibrium_return": "P(+,- | same pair selected twice)=1/4+||E_minus-I/2||_R^2 > 1/4",
+      "unique_endpoint_witness": {
+        "q": [
+          "83/205",
+          "144/205",
+          "96/205",
+          "72/205"
+        ],
+        "target": [
+          "-37/410",
+          "-17/82",
+          "79/82",
+          "-59/410"
+        ],
+        "addresses": [
+          4290,
+          7
+        ],
+        "overlap": "18361/84050"
+      },
+      "word_likelihood": "product_j(2*K_z(q_j,a_j))*Q_X(word); Q_X independent of native occurrence",
+      "native_mark_posterior": "p_occ(o)*exp(-z*S_n)*D_O(z)^(-n), normalized, for independent preparation",
+      "shell_posterior": "nu(dX)*Q_X(word), normalized; quantum density uses composed Kraus maps",
+      "old_memory": "previous reducing/Theta/Regge results concern the earlier auxiliary process only"
+    },
+    "scalar_comparator": "r_plus=(m0+m1-m2)/(2*m0), r_minus=(m0+m2-m1)/(2*m0); J_plus=sqrt(r_plus)V, J_minus=sqrt(r_minus)V*; stationary m_X I19/19; no quantum-to-native feedback",
+    "limits": [
+      "no numerical Gibbs matrix or matrix-root replay; uniform claim uses the written Sylvester proof",
+      "rho, assignment, instrument and reset are MODEL choices, not selected by RH",
+      "stationary B2 mean and fixed mass spectra do not drift; intervention response is distinct",
+      "no state-only native group representation; no rational Omega spinor identification",
+      "waist history transport does not supply a full-V physical amplitude map",
+      "no physical clock/dilation/energy law; finite kicks as native tau tends to zero need additional control",
+      "no new Lean/freeze/strict backend/zero-axiom or four-goal closure; goal active through 2027"
+    ],
+    "checks": {
+      "exact_projectors": 2,
+      "exact_cubic_unitaries": 2,
+      "exact_density_controls": 2,
+      "addressed_continuations": 4,
+      "assigned_addresses": 64,
+      "native_composite_columns": 4,
+      "unique_endpoint_address_checks": 2,
+      "all_passed": true
+    }
+  },
   "resources": {
-    "python": "3.12.13",
+    "python": "3.14.4",
     "python_flint": "0.9.0",
-    "wall_seconds_before_serialization": 10.202925458084792,
-    "peak_rss_bytes": 63668224,
+    "producer": "--return-certificate; retained legacy mathematical fields are not rerun",
+    "wall_seconds_before_serialization": 1.1055390001274645,
+    "peak_rss_bytes": 49954816,
     "rss_convention": "macOS ru_maxrss bytes; one process, no children"
+  },
+  "return_ensemble_certificate": {
+    "evidence": "finite interval certificate and written proof; conditional on committed source enclosures",
+    "source": {
+      "zero_index": 8359,
+      "cutoff_H": 8463,
+      "height": "[8462.069886427542369839374994 +/- 2.66e-25]",
+      "delta": "[1.225277657220346041246177563e-14 +/- 4.52e-42]",
+      "clocks": {
+        "724": "[0.9929530468667166623575079786 +/- 4.20e-29] + [0.1185084246714299355812118987 +/- 4.22e-29]j",
+        "804": "[0.9998151930926802505136492115 +/- 2.58e-29] + [0.01922445476590964028439307236 +/- 4.47e-30]j"
+      },
+      "helper_sha256": {
+        "ch39-arc-relative-determinant.py": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b",
+        "ch39-three-ray-chiral-boundary.py": "a53db819e86fd4f7c10f0fd5c7846d8f119918971f852abecbbae73978135f3d",
+        "ch39-unlabeled-native-connection.py": "498a7f68301c715ecc1bdfa42fc5a33d2d7899db525248c9913c1d8b3d16c4e3"
+      },
+      "source_edges_checked": 135,
+      "softened_edges": [
+        [
+          0,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "deleted_rows": [
+        6,
+        7,
+        8
+      ],
+      "t_ry": "[0.9993880048959608323133414933 +/- 3.20e-29] + [0.03498021826791490250086029943 +/- 6.58e-31]j",
+      "shared_c": "[14.99999999999999591574114260 +/- 1.16e-27]"
+    },
+    "precision_bits": 256,
+    "epsilon": "1/540",
+    "column_order": [
+      "rho,+-",
+      "rho,-+",
+      "Dp,+-",
+      "Dp,-+"
+    ],
+    "h_order": [
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "-1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "-1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "g_zero_based": [
+      3,
+      6,
+      8,
+      7,
+      2,
+      11,
+      10,
+      0,
+      4,
+      5,
+      1,
+      9
+    ],
+    "inverse_g_zero_based": [
+      7,
+      10,
+      4,
+      0,
+      8,
+      9,
+      1,
+      3,
+      2,
+      11,
+      6,
+      5
+    ],
+    "partitions": {
+      "incident": "[11.23023536333870454905969686 +/- 1.33e-27]",
+      "full_classical": "[11.20994755927878528759788758 +/- 4.90e-27]",
+      "quantum": "[18.50728135349964333911051946 +/- 1.73e-27]",
+      "E_rest": "[0.9764106839059610366964218836 +/- 1.26e-27]"
+    },
+    "m_X": [
+      "[0.08148077272650633144841022037 +/- 2.73e-30]",
+      "[0.08148077272650633144841022037 +/- 2.73e-30]",
+      "[0.08148077272650633144841022037 +/- 2.73e-30]",
+      "[0.08072564055562062202748655040 +/- 9.11e-31]",
+      "[0.08427763139146933280564172476 +/- 1.84e-30]",
+      "[0.08427763139146933280564172476 +/- 1.84e-30]",
+      "[0.08417964082390912082453858881 +/- 5.06e-30]",
+      "[0.08427763139146933280564172476 +/- 1.84e-30]",
+      "[0.08417964082390912082453858881 +/- 5.06e-30]",
+      "[0.08417964082390912082453858881 +/- 5.06e-30]",
+      "[0.08044438594584597965060972407 +/- 4.31e-30]",
+      "[0.08901583867287904308613212370 +/- 2.84e-30]"
+    ],
+    "blocks": {
+      "count": 48,
+      "shape": [
+        19,
+        19
+      ],
+      "definition": "Y_j,h=m_X(h) B_word(h) sigma B_word(h)*; z_j=sum_h tr Y_j,h; Xi_j,h=Y_j,h/z_j",
+      "word_order": "B_+-(h)=A_-(g h) A_+(h); B_-+(h)=A_+(g^-1 h) A_-(h)",
+      "return_sandwich": "B_+,-=sqrt(C_+,-) M_1,2^(-1/2) sqrt(C_+,-) M0^(-1/2)",
+      "serialized_interval_sha256": [
+        "5565893895000d4532558d19ee21eb7109334d110c8d303686f21bfbb748f803",
+        "3feefa4a11d171a5650bec2ae3c1ae1ad5cd50aaaec0d0f0075e3f525b535d90",
+        "ada95ac6b479d2e81cb2d3c0626e5c6edc9ed392509e47eb37eacbf9b40dd404",
+        "6f81e9d3a0ddab8e45937e00c3c4108391bd237673ac86dfa21a57cffb650e96"
+      ]
+    },
+    "root_certificate": {
+      "common_scale": "Mtilde_j=exp(-E_r(g^j h)/540) V^-j exp(-H/540) V^j; M=Mtilde/(Zm Zrho)",
+      "H_range": [
+        0,
+        36
+      ],
+      "incident_range": [
+        0,
+        72
+      ],
+      "ell": "[0.8187307530779818586699355086 +/- 1.91e-29]",
+      "C_range": [
+        "[0.3187307530779818586699355086 +/- 1.91e-29]",
+        "[0.5906346234610090706650322457 +/- 9.53e-30]"
+      ],
+      "binomial_degree": 90,
+      "norm_2C_minus_I_upper": "[0.3625384938440362826601289828 +/- 3.81e-29]",
+      "entry_tail_bound": "[8.836016486479029311396269557e-41 +/- 7.17e-70]",
+      "inverse_root": "Mtilde_j^(-1/2)=exp(E_r(g^j h)/1080) V^-j exp(H/1080) V^j",
+      "effect_lower_strict": "7/22"
+    },
+    "quantum_word_normalizers": [
+      "[0.2503142354327835221061281164 +/- 1.88e-29]",
+      "[0.2503142354327835221061281164 +/- 1.88e-29]",
+      "[0.2503142709912907537911077914 +/- 2.61e-29]",
+      "[0.2503142674517639906068246213 +/- 4.84e-29]"
+    ],
+    "pair_factor_word": "1/144",
+    "full_word_probabilities_given_X_q0": [
+      "[0.001738293301616552236848111920 +/- 4.47e-31]",
+      "[0.001738293301616552236848111920 +/- 4.47e-31]",
+      "[0.001738293548550630234660470774 +/- 2.30e-31]",
+      "[0.001738293523970583268102948759 +/- 3.08e-31]"
+    ],
+    "source_event_probability": "nu_H,beta({X}) eta({1}) z_j/144; source atoms not numerically evaluated",
+    "word_probability_strict_lower_given_X_q0": "49/69696",
+    "L_row_order": "normalization; twelve h masses in h_order; original Q=B2*B2 mean",
+    "L": [
+      [
+        "1.000000000000000000000000000",
+        "1.000000000000000000000000000",
+        "1.000000000000000000000000000",
+        "1.000000000000000000000000000"
+      ],
+      [
+        "[0.07513439320504967756481475862 +/- 4.56e-30]",
+        "[0.08568696579453023687857566964 +/- 2.70e-30]",
+        "[0.07513439525259162630632835615 +/- 2.50e-30]",
+        "[0.08568696460156130291921867539 +/- 2.10e-30]"
+      ],
+      [
+        "[0.08615688732842489757104526031 +/- 2.57e-30]",
+        "[0.07504287913813671674856080402 +/- 2.36e-30]",
+        "[0.08615688594141932687596709683 +/- 1.20e-30]",
+        "[0.07504288112006891885726834190 +/- 1.10e-30]"
+      ],
+      [
+        "[0.07858008611378405520718044950 +/- 3.99e-30]",
+        "[0.07886719892362229303217804821 +/- 3.87e-30]",
+        "[0.07858008714765441473811686285 +/- 1.45e-30]",
+        "[0.07886719981575269681667383549 +/- 1.93e-30]"
+      ],
+      [
+        "[0.08267022897338973947856467604 +/- 5.49e-30]",
+        "[0.07443807674605728491164615661 +/- 4.52e-30]",
+        "[0.08267022848197916088143817078 +/- 5.94e-30]",
+        "[0.07443807875584480356768019219 +/- 1.37e-30]"
+      ],
+      [
+        "[0.08157434593976397416556431441 +/- 1.61e-30]",
+        "[0.08975347647301529159170629885 +/- 3.69e-30]",
+        "[0.08157434663258298374527993624 +/- 1.05e-30]",
+        "[0.08975347476111836698441663333 +/- 9.90e-31]"
+      ],
+      [
+        "[0.08909994196121211230952639678 +/- 4.95e-30]",
+        "[0.07487581916454392681375495506 +/- 5.33e-30]",
+        "[0.08909994065477926774301580181 +/- 1.94e-30]",
+        "[0.07487582221633291034425770115 +/- 1.81e-30]"
+      ],
+      [
+        "[0.08582479928237682359281247877 +/- 3.21e-30]",
+        "[0.08901064152154680106933488006 +/- 6.04e-30]",
+        "[0.08582479851391571569837285745 +/- 3.96e-30]",
+        "[0.08901063988503125966762473662 +/- 3.36e-30]"
+      ],
+      [
+        "[0.08862820392642901869618299956 +/- 1.44e-30]",
+        "[0.08630778356428091394934060797 +/- 5.11e-30]",
+        "[0.08862820235091835609007076434 +/- 1.12e-30]",
+        "[0.08630778272504652351154926226 +/- 5.01e-30]"
+      ],
+      [
+        "[0.08964911906786239987642972296 +/- 4.70e-30]",
+        "[0.08118287572477284462529013981 +/- 2.75e-30]",
+        "[0.08964911729017099714949369680 +/- 2.85e-30]",
+        "[0.08118287649021745978723487677 +/- 5.68e-30]"
+      ],
+      [
+        "[0.07478876018283945999474757818 +/- 3.46e-30]",
+        "[0.08870847174622098276925222218 +/- 6.09e-30]",
+        "[0.07478876337000369168837213943 +/- 3.04e-30]",
+        "[0.08870847057537242843444978814 +/- 3.19e-30]"
+      ],
+      [
+        "[0.07408837842450387183681909295 +/- 4.55e-30]",
+        "[0.08201654437562207518278114795 +/- 1.94e-30]",
+        "[0.07408838056550430602041552766 +/- 2.20e-30]",
+        "[0.08201654401677753508424248912 +/- 3.43e-30]"
+      ],
+      [
+        "[0.09380485559436396970631227194 +/- 3.55e-30]",
+        "[0.09410926682765063242757906966 +/- 4.74e-30]",
+        "[0.09380485379848015306312878966 +/- 4.87e-30]",
+        "[0.09410926503687579402538346763 +/- 3.03e-30]"
+      ],
+      [
+        "[171.2789398685676597813447678 +/- 4.90e-26]",
+        "[171.2841178809602008076500224 +/- 4.02e-26]",
+        "[338.9681774933062543746581775 +/- 6.42e-27]",
+        "[339.0262074289223169663897186 +/- 1.81e-26]"
+      ]
+    ],
+    "Q_means": [
+      "[171.2789398685676597813447678 +/- 4.90e-26]",
+      "[171.2841178809602008076500224 +/- 4.02e-26]",
+      "[338.9681774933062543746581775 +/- 6.42e-27]",
+      "[339.0262074289223169663897186 +/- 1.81e-26]"
+    ],
+    "next_address": 4290,
+    "pair_factor_next": "1/12",
+    "t": [
+      "[0.04174426341731474860643095146 +/- 2.85e-30]",
+      "[0.04158906991601858472690238187 +/- 1.72e-30]",
+      "[0.04174428640123358640396258976 +/- 8.49e-31]",
+      "[0.04158904732446090212923667700 +/- 2.63e-30]"
+    ],
+    "minor": {
+      "rows_zero_based": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": "[1.896312939436074268449071828e-23 +/- 1.70e-40]",
+      "rounded_centers": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "7513439320504967756481/100000000000000000000000",
+          "4284348289726511843929/50000000000000000000000",
+          "7513439525259162630633/100000000000000000000000",
+          "4284348230078065145961/50000000000000000000000"
+        ],
+        [
+          "1723137746568497951421/20000000000000000000000",
+          "938035989226708959357/12500000000000000000000",
+          "8615688594141932687597/100000000000000000000000",
+          "7504288112006891885727/100000000000000000000000"
+        ],
+        [
+          "3929004305689202760359/50000000000000000000000",
+          "3943359946181114651609/50000000000000000000000",
+          "1964502178691360368453/25000000000000000000000",
+          "7886719981575269681667/100000000000000000000000"
+        ]
+      ],
+      "independent_entry_radius": "1/10000000000000000000000",
+      "exact_rational_determinant_bounds": [
+        "9481564685652357472305195413241433743963192783/500000000000000000000000000000000000000000000000000000000000000000000",
+        "9481564708691066560802870015090068633590686603/500000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "strict_bounds": [
+        "18963/1000000000000000000000000000",
+        "189633/10000000000000000000000000000"
+      ]
+    },
+    "exact_factor": "M=S L; T=t M^-1 S L on R^4, with S selecting rows0,1,2,3; coefficients below are enclosures",
+    "factor_coefficients": [
+      "[-2539.240980923061387475985923 +/- 3.26e-14]",
+      "[25948.67552322727490271554403 +/- 1.53e-13]",
+      "[24147.74443056987785198638904 +/- 1.43e-13]",
+      "[-18972.36099623744595773888475 +/- 1.13e-13]"
+    ],
+    "clock_scope": {
+      "q": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "epoch": 2,
+      "elapsed": "2 log 2",
+      "durations": "every future duration cylinder is n log 2 on this Hurwitz component",
+      "occurrence": "complete signed persistent p_occ, multiplicities retained; these word likelihoods are independent of o",
+      "source": "X distinct from occurrence; eta, nu_H,beta and their normalizers remain the original laws"
+    },
+    "model_controls": "independent h~m_X and sigma in {rho,Dp} before postselection; classical mixing of normalized heralded Xi is an additional MODEL assumption",
+    "conclusion": "normalization plus three actual h masses identifies the fixed four-ensemble hull; therefore L including Q identifies it and the next literal4290 factors exactly",
+    "limits": [
+      "one source, four postselected ensembles and one next literal effect; no all-history closure",
+      "small minor and h differences near1e-9 give no physical noise/sample precision certificate",
+      "no physical preparation/coupling selection or new Lean/freeze/strict claim",
+      "the broader arbitrary-input mean-fiber counterexample remains valid"
+    ]
   }
 }
