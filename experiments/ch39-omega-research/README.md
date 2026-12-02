@@ -37,8 +37,8 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定微观温度时，十九点壳能否构造出 29/21 的有效温比？ | 七个坐标循环轨道的二字反转加空字给出 21 个奇源和 29 个偶接受端。每源预算相同，均衡列荷载时，每源 Gibbs 势逐点等于原十九态势，含实际素数相位。对非标量壳，等势要求列荷载均衡。等权双正则需全连，有理加权最少 49 边。移除空字所得 4/3 落入已证失败集。原规范流需要独立匹配。 | [张量迹、整数证书及物理边界](replay/ch39-berend-c3-orbit-word-gibbs.md) · [复算](replay/ch39-berend-c3-orbit-word-gibbs.py) |
 | 21 源的十九点复本能否稀疏接线？精确普通迹需要多大维数？ | 在七轨道标签的 $S_7$ 等变接线中，等列和的行随机解最少每源四条边，且唯一。无偏置线性厄米源的普通归一迹若精确匹配 29 份十九态迹，维数须为 $19^{29}$ 的倍数。 | [证明与适用条件](replay/ch39-sparse-orbit-replica-trace.md) · [精确复算](replay/ch39-sparse-orbit-replica-trace.py) |
 | 在十九点壳的坐标子群字语法中，哪些投影通过原规范流？ | 对四类子群、逐字母或对角投影、连续偶长度与可选空字，唯有含空字的逐字母 C3 二字层给出通过温比 29/21。同一运行能标的全顶带极差小于 0.000385307。完整一字层及源汇倒置也已检验。 | [整数分类、原规范全窗证书与范围](replay/ch39-berend-shell-word-grammar.md) · [复算](replay/ch39-berend-shell-word-grammar.py) |
-| 高度 $10^8$ 内的实际零点能否进入两支原选角盒？ | 前 248,008,025 个计重编号中，$29/21$ 与 $29/15$ 的完整正负闭窄盒均无命中。Arb 排除全部 3,544,482 个非空闭高度窗，无素数门。较宽规范容差已有独立的高编号见证。 | [证明和分段方式](replay/ch39-two-gauge-angle-zero-prefix.md) · [32 段证书](replay/ch39-two-gauge-angle-zero-prefix.json) · [复算脚本](replay/ch39-two-gauge-angle-zero-prefix.py) · [ZIP](ch39-omega-math-replay.zip) |
-| 居中 Poisson 制备命中两支原窄规范角窗的概率有多大？ | 两支并集的单次概率严格小于 $1.282319398\times10^{-6}$。对 $29/21$ 加 $p=2,3$ 各 $0.001$ 周的门后，高度 $10^{10}$ 内 707 个整盒逐一排除，单次概率严格小于 $1.617614666\times10^{-8}$。独立重制备的平均首次命中次数分别严格大于 779836.91 和 61819419.74。 | [推导与范围](replay/ch39-centered-poisson-gauge-windows.md) · [逐盒与逐格证书](replay/ch39-centered-poisson-gauge-windows.json) · [复算](replay/ch39-centered-poisson-gauge-windows.py) |
+| 高度 $10^9$ 内的实际零点能否进入两支原选角盒？ | 前 2,846,548,032 个计重编号中，$29/21$ 与 $29/15$ 的完整正负闭窄盒均无命中。Arb 排除 35,444,830 个非空闭高度窗，其中 32 个新增段排除 31,900,348 盒。较宽规范容差已有独立的高编号见证。 | [证明与图](replay/ch39-two-gauge-angle-zero-billion.md) · [分段证书](replay/ch39-two-gauge-angle-zero-billion.json) · [复算脚本](replay/ch39-two-gauge-angle-zero-billion.py) · [ZIP](ch39-omega-math-replay.zip) |
+| 居中 Poisson 制备命中两支原窄规范角窗的概率有多大？ | 两支并集的单次概率严格小于 $1.449967033424\times10^{-7}$，独立重制备的平均首次命中次数严格大于 6,896,708.52。对 $29/21$ 加 $p=2,3$ 各 $0.001$ 周的门后，高度 $10^{10}$ 内 707 个整盒逐一排除，单次概率严格小于 $1.617614666\times10^{-8}$，平均首次命中次数严格大于 61,819,419.74。 | [推导与范围](replay/ch39-centered-poisson-gauge-windows.md) · [逐盒与逐格证书](replay/ch39-centered-poisson-gauge-windows.json) · [复算](replay/ch39-centered-poisson-gauge-windows.py) |
 | 固定等幅两臂的有限 Haar 相位积分能否选中六枚实际 Wilson 角？ | 原 $\lambda=5\times10^{-8}$ 下，低、中四枚各有唯一 $\tau>0$，其实际绝对角是自身固定联络短线圆的唯一极小绝对角。两枚外支对每个 $\tau>0$ 均有向零降能方向。四枚的共同 $\tau$ 尚待确定。 | [条件配分、全圆证明和 Arb 证书](replay/ch39-two-arm-finite-haar-wilson.md) |
 | 实际零点与同编号平滑高度给两臂 Wilson 干涉的低能权带来多大差异？ | 在除以 $T$ 的尺度上，严格递减多项式权重在每个固定素数幂载频有严格正的 Poisson 核偏差，混合质因子载频的极限为零。按编号平均后差在 $1/\log T$ 尺度，低能权的有限阶系数可精确复算。 | [逐谐波证明与有理复算](replay/ch39-two-arm-prime-power-energy-bias.md) |
 | 六枚实际零点在等幅两臂的自由素数相位上能否驻定？ | 固定 p=2、零偏移和原势独立于素数相位。对 $1\le\lvert\ell\rvert\le2^{53}$ 的全部有号绕数，两种到整数格的距离都严格大于 $12096177\,2^{-80}$ 周。 | [两种驻点条件、24 行整数证书及复算](replay/ch39-six-zero-two-arm-stationarity.md) |
@@ -940,14 +940,15 @@ python3 ch39-proton-all-vacua-floor.py
 |                 指定路由相对熵时，21 源在 6.8 纳周带内唯一均分给 29 汇，有限随机路由有统一值误差界
                   待解：无质量自旋二传播子、牛顿常数与真空能的非循环标定
 +-- 十九点迹算术   原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
-                  高度 10^8 内，两支原选角窄盒的正负窗口均无实际零点，另有更高编号通过较宽规范容差
+                  高度 10^9 内，两支原选角窄盒的四个有号闭窗均无实际零点，覆盖前 2,846,548,032 枚计重编号
+                  另有更高编号通过较宽规范容差
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
                   宽至 20 纳周的两符号双门全部排除，609 角盒有严格每源自由能差
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
 
-用零中心、宽度 $1/2$ 的 Poisson 制备，原两支窄角的命中率上界为 $1.282319398\times10^{-6}$。$29/21$ 再加两素数实际相位门后为 $1.617614666\times10^{-8}$。精确计重尾界覆盖全谱，Haar 开窗给出正质量。 [推导与范围](replay/ch39-centered-poisson-gauge-windows.md) · [逐盒与逐格证书](replay/ch39-centered-poisson-gauge-windows.json) · [复算](replay/ch39-centered-poisson-gauge-windows.py)
+用零中心、宽度 $1/2$ 的 Poisson 制备，原两支窄角的命中率严格小于 $1.449967033424\times10^{-7}$。$29/21$ 再加两素数实际相位门后严格小于 $1.617614666\times10^{-8}$。精确计重尾界覆盖全谱，Haar 开窗给出正质量。[十亿高度的闭窗覆盖图](replay/ch39-two-gauge-angle-zero-billion.md) · [推导与范围](replay/ch39-centered-poisson-gauge-windows.md) · [逐盒与逐格证书](replay/ch39-centered-poisson-gauge-windows.json) · [复算](replay/ch39-centered-poisson-gauge-windows.py)
 
 对高度不超过 56000 的全部 72152 枚实际正零点，在原高能窗逐项核对，562 枚恰有一个三支规范交点，71590 枚无根，首次命中第 36 枚。对 562 个规范根再施加原零动量右手源的汤川强度条件 $J>0.49196$，有 515 枚通过、47 枚低于阈值；联合条件最长连续无命中为 743 枚。[完整的规范与汤川交集](replay/ch39-full-catalog-gauge-yukawa-report.md) 只看规范根时，最长连续命中 2 枚，最早是第 5332–5333 枚。最长连续无根 570 枚，从 2798 到 3367。该编号目录的命中比例为 0.778911%，双钟环面的渐近面积另由等分布分析。把目标塔逐一换成同编号平滑计数中点，保持第 35 枚真实参考塔，命中总数为 560。两侧共同命中 322 枚，仅真实侧命中 240 枚，仅平滑侧命中 238 枚，两侧均无根 71352 枚。首个分歧是第 236 枚，只有真实高度打开规范窗。两份命中名单的并集有 800 枚，其中重合占 40.25%。采用事先固定的有限 Riemann–Siegel 主和作一次割线修正，挽回 431 次、新增 66 次误判，使全表的误判从 478 降到 113。少数过大的割线步使高度的均方根误差由 0.239 升到 2.287。将修正值截在同编号的固定 Gram 区间后，均方根误差降到 0.0733，规范根误判为 108 项；真实高度落在该区间外的有 7738 枚。[固定 Gram 截断的全目录核验](replay/ch39-gram-clipped-secant-gauge-results.md) · [有界 Gram 尺度修正保留高度均方误差的渐近首项](replay/ch39-gram-scale-height-variance.md) · 在原目录之后的连续一千枚零点上，先公开两份名单再求全部真实交点，平滑中点找出六个交点中的四个，有限主和修正找齐六个，两列各有两个误报。[事前预测](replay/ch39-next-thousand-secant-forecast.md) · [逐项验真](replay/ch39-next-thousand-secant-verification.md) · [揭盲后逐动量复核六个实际交点，全数通过原汤川条件](replay/ch39-next-thousand-gauge-yukawa.md) · [八种逐号判定与高度误差](replay/ch39-catalog-prime-secant-gauge-results.md) 当编号上限 $N$ 增加时，对每个固定的 $\varepsilon>0$，两种判断有分歧的编号比例为 $O_{E,\varepsilon}((\log N)^{-1+\varepsilon})$。这个渐近界的隐常数与起算编号尚未标定。[素数和矩估计与有序匹配证明](replay/ch39-actual-smooth-gauge-disagreement-rate.md) · [真实和平滑高度全目录对照](replay/ch39-catalog-smooth-gauge-comparison-results.md) · [完整清单与逐编号复算](replay/ch39-decoded-catalog-gauge-first-hit-counts.md)
 

@@ -1,0 +1,656 @@
+{
+  "inputs": {
+    "height": 1000000000,
+    "count_probe_offset_power_of_two": -40,
+    "count_below_above": [
+      2846548032,
+      2846548032
+    ],
+    "positive_nontrivial_zeros_counted_with_multiplicity": 2846548032,
+    "window_denominator_in_turns": 1000000000000000,
+    "absolute_windows": {
+      "29/21": [
+        6790266,
+        6790273
+      ],
+      "29/15": [
+        2281899,
+        2281901
+      ]
+    },
+    "prefix_inclusive_k": [
+      0,
+      886120
+    ],
+    "prefix_excluded_signed_boxes": 3544482,
+    "extension_inclusive_k": [
+      886121,
+      8861207
+    ]
+  },
+  "totals": {
+    "extension_excluded_signed_boxes": 31900348,
+    "full_inclusive_k": [
+      0,
+      8861207
+    ],
+    "full_excluded_signed_boxes": 35444830,
+    "zeros": 0,
+    "unresolved": 0
+  },
+  "sources": {
+    "published_prefix_commit": "f011efbcb7f96788e09c5facfd281846e8702d71",
+    "extension_receipts": "Dispatcher-accepted after numerical completion. Each digest is local to its receipt serialization.",
+    "public_replay_comparison": "Compare range, excluded box count and zero/unresolved outcome only."
+  },
+  "extension_segments": [
+    {
+      "outcome": {
+        "segment": 1,
+        "inclusive_k": [
+          886121,
+          1135341
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "7def12d09e4491107a86c6b73fd95a9586217204b5b822d65298f4ec24e3cddd",
+        "trace_encoding": "ASCII tab-separated evaluations with geometry header and dyadic modulus bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 2,
+        "inclusive_k": [
+          1135342,
+          1384562
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "d5daab52056e44a0759461946d1b3a7b29479d7f58de61eedde3a4de76338a01",
+        "trace_encoding": "ASCII comma-separated zeta evaluations with dyadic modulus bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 3,
+        "inclusive_k": [
+          1384563,
+          1633784
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "b72f51352b83ab4f9e7efb3029c27ec5af88597d01dafbb812ebb5af3ae6608d",
+        "trace_encoding": "ASCII comma-separated evaluated spans, precision, depth and dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 4,
+        "inclusive_k": [
+          1633785,
+          1883005
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "e3c1ed3ca0146d6d6ff3f3c3777dfa690f25474de09a0511afd0735cb13481d5",
+        "trace_encoding": "ASCII comma-separated wide or narrow successes with lower bound scaled by 2^64"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 5,
+        "inclusive_k": [
+          1883006,
+          2132227
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "f7b9efb17e9e027d958e1009345a1ed5a7583f97794962948342164347c838df",
+        "trace_encoding": "Versioned ASCII pipe-separated evaluations with angle endpoints and dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 6,
+        "inclusive_k": [
+          2132228,
+          2381448
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "052d6ca1f175569d464d3e7fffbcd5d61118897572aa2208946de78807c9805e",
+        "trace_encoding": "ASCII compact JSON arrays with settings, height balls, dyadic bounds and coverage"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 7,
+        "inclusive_k": [
+          2381449,
+          2630670
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "parent_observed_numerical_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "778eeb77bf80afb504e239ec8d4e29bfb8eaa18be804935a6e1c6aa91af652c2",
+        "trace_encoding": "original numerical trace serialization unspecified here"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 8,
+        "inclusive_k": [
+          2630671,
+          2879891
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "51191844cf82d83d32d8f08c389f0258dec38d342581d74d86e15173823c8564",
+        "trace_encoding": "ASCII pipe-separated evaluations with subdivision path and dyadic bound"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 9,
+        "inclusive_k": [
+          2879892,
+          3129113
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "da764d82fa9f3fe977f3983410d656f7711e76be4bf7080003b4a89626323295",
+        "trace_encoding": "ASCII space-separated computation trace records"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 10,
+        "inclusive_k": [
+          3129114,
+          3378334
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "9f8700a37b722234aac0483fea29a44445c73fc4e23432f0ad59eaba0987420a",
+        "trace_encoding": "ASCII compact JSON with header, wide results and narrow dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 11,
+        "inclusive_k": [
+          3378335,
+          3627556
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "a3a52cd5b0f60c10681fcb8c950495f15933937d9dd5aab888feb57a409b1a4e",
+        "trace_encoding": "ASCII compact JSON with rational endpoints, precision and decimal Arb bound"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 12,
+        "inclusive_k": [
+          3627557,
+          3876777
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "5b6504dba9098d0e54823125b4558ae1c4588a94b7f06429a3acdf83dc701892",
+        "trace_encoding": "ASCII pipe-separated integral angle endpoints, precision and decimal Arb bound"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 13,
+        "inclusive_k": [
+          3876778,
+          4125999
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "parent_completion_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "ae87922e47df3d6410f39e007b949f7f23d3e7bf54c2864d784ade699746e778",
+        "trace_encoding": "original numerical trace serialization unspecified here"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 14,
+        "inclusive_k": [
+          4126000,
+          4375220
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "7ac1e33c01842b4ff43d25f6d0b60e8457619826960eb895e39df4a82e5114c3",
+        "trace_encoding": "ASCII compact JSON arrays per winding with broad or narrow dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 15,
+        "inclusive_k": [
+          4375221,
+          4624442
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "bc579743591122c6e5abe02a7d41aba2579850e282c043864293c99cfcc6f383",
+        "trace_encoding": "ASCII pipe-separated per-call label, precision and dyadic bound"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 16,
+        "inclusive_k": [
+          4624443,
+          4873663
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "21fcc3ea4ba602747770cfdba913e71fbac132896fe05f2e23f83c7ad744089a",
+        "trace_encoding": "ch39-extension16-jsonl-dyadic-v1"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 17,
+        "inclusive_k": [
+          4873664,
+          5122884
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "5db82de754d9f611639445ae4e6846d188343d08d339437e99f47dd9679f6229",
+        "trace_encoding": "original numerical trace serialization unspecified here"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 18,
+        "inclusive_k": [
+          5122885,
+          5372106
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "acdb3df9952b914b225df3d4f6f06caeb447d9ffa26f807959231e014f51b37b",
+        "trace_encoding": "ASCII compact JSON evaluations in order, with dyadic positive bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 19,
+        "inclusive_k": [
+          5372107,
+          5621327
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "fad21de728e03edf8abf9bec3e36111cde93ba362763b2be6d7d097a005c02ee",
+        "trace_encoding": "ASCII NDJSON with software and clock header, then dyadic results per winding"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 20,
+        "inclusive_k": [
+          5621328,
+          5870549
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "0ade5cddc0c882573685aaf59af3295f5522323a2c78606c67e15304893a71ac",
+        "trace_encoding": "ASCII compact sorted-key JSON records with dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 21,
+        "inclusive_k": [
+          5870550,
+          6119770
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "dae4c7eb2df569958b9861ad5257f30fea1d203eb46237abf0d1258ddd9a739b",
+        "trace_encoding": "ASCII pipe-separated evaluations with exact rational endpoints and dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 22,
+        "inclusive_k": [
+          6119771,
+          6368992
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "5487ccd69aef5630d631f2d4078ea0058d472bb0d6c1f0d1c12921b3b5bcc80b",
+        "trace_encoding": "ASCII pipe-separated inputs and evaluations with exact dyadic balls"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 23,
+        "inclusive_k": [
+          6368993,
+          6618213
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "727a2ca5503e5bc3ee3be2f2925494a27b72c4a78e7a15906592fd0799bb20b8",
+        "trace_encoding": "ASCII comma-separated broad or narrow dyadic bounds in winding order"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 24,
+        "inclusive_k": [
+          6618214,
+          6867435
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "parent_completion_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "97425f8c6c37d0d862f9120f783a42105c30580fbe5546d2191ad4e5bafbef44",
+        "trace_encoding": "original numerical trace serialization unspecified here"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 25,
+        "inclusive_k": [
+          6867436,
+          7116656
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "ec017020fde7c0422c7b3f2df940f61648f9736df939839e128bce39a80b412f",
+        "trace_encoding": "ch39-extension25-zeta-abs-lower-v1, ASCII comma-separated evaluation records"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 26,
+        "inclusive_k": [
+          7116657,
+          7365878
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "80b580e46e567b93cf26675f0ff5aa45caccffc15c871726db5b3571a62367da",
+        "trace_encoding": "ASCII compact JSON per winding, wide or narrow dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 27,
+        "inclusive_k": [
+          7365879,
+          7615099
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "1367a85da300819086dd19e2eaa4cbcede1778bd9e5953c9fb21ebcdee5338e2",
+        "trace_encoding": "ASCII comma-separated computation trace records"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 28,
+        "inclusive_k": [
+          7615100,
+          7864321
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "add22906ecc78c22e3fdac5ce650e0d19bed0ab441032158367884a1f6938088",
+        "trace_encoding": "ASCII compact JSON arrays with header, precision and downward powers of two"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 29,
+        "inclusive_k": [
+          7864322,
+          8113542
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "a3cc1729ca60ac64d654dcee2a4b3e538417da88f9fa1a3697dfc8fb0e446c00",
+        "trace_encoding": "ASCII pipe-separated per-winding floored binary logarithms of the positive lower bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 30,
+        "inclusive_k": [
+          8113543,
+          8362764
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "2cb8fedeaead3efb7acd8fabe28bc7a15b140ed1791a42b3f9c03fbe75fb0029",
+        "trace_encoding": "Versioned ASCII pipe-separated geometry and evaluation records with dyadic bounds"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 31,
+        "inclusive_k": [
+          8362765,
+          8611985
+        ],
+        "excluded_signed_boxes": 996884,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "accepted_parallel_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "e582ba31649e1a4c195514d4b97da7296d0ca804b2aaa4a6cb1efa1000b086ea",
+        "trace_encoding": "ch39-extension31-zeta-trace-v1"
+      }
+    },
+    {
+      "outcome": {
+        "segment": 32,
+        "inclusive_k": [
+          8611986,
+          8861207
+        ],
+        "excluded_signed_boxes": 996888,
+        "zeros": 0,
+        "unresolved": 0,
+        "all_signed_boxes_nonvanishing": true
+      },
+      "receipt": {
+        "provenance": "parent_independent_receipt",
+        "hash_algorithm": "SHA-256",
+        "digest": "34a8fb4c3226bc1c687fcfc220bb31549a0944811a4b7bf58cf82ac8f01c70b9",
+        "trace_encoding": "original numerical trace serialization unspecified here"
+      }
+    }
+  ]
+}

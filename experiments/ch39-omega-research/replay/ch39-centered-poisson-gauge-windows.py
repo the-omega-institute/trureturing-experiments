@@ -11,7 +11,7 @@ from flint import acb, arb, ctx
 
 Q = 2**64
 LIMIT = 18446744119457477
-H_ANGLE = 10**8
+H_ANGLE = 10**9
 H_PRIMES = 10**10
 EXPECTED_DIGEST = "80f51426fb6bcbc841ea651360344cc3bff2c23b824b0d3af50e908968068920"
 
@@ -165,7 +165,7 @@ def probability_certificate():
         "width": "1/2",
         "center": 0,
         "normalizer_1e30": outward_ticks(d, 10**30),
-        "union": tail_certificate(H_ANGLE, 248008025, d, "1.282319398e-6", "779836.91"),
+        "union": tail_certificate(H_ANGLE, 2846548032, d, "1.449967033424e-7", "6896708.52"),
         "29_over_21_with_two_prime_gate": tail_certificate(
             H_PRIMES, 32130158315, d, "1.617614666e-8", "61819419.74"),
     }

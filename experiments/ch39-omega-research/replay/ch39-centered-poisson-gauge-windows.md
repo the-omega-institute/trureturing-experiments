@@ -1,10 +1,10 @@
 # 居中 Poisson 制备下的原规范选角命中率
 
-在《OMEGA UNIFICATION》第 3 章的零中心、宽度 \(a=1/2\) 制备下，折叠正负零点并按重数抽取正编号。对原差钟的两支闭窄角窗，单次命中概率严格小于 \(1.282319398\times10^{-6}\)。对 \(29/21\) 窄窗另加两个实际素数相位门，单次命中概率严格小于 \(1.617614666\times10^{-8}\)。投影测量后每次重新独立制备时，平均首次命中次数的严格下界分别为 \(779836.91\) 和 \(61819419.74\)。[书中制备][preparation] · [复算程序][replay] · [逐盒与逐格证书][certificate]
+在《OMEGA UNIFICATION》第 3 章的零中心、宽度 \(a=1/2\) 制备下，折叠正负零点并按重数抽取正编号。对原差钟的两支闭窄角窗，单次命中概率严格小于 \(1.449967033424\times10^{-7}\)。对 \(29/21\) 窄窗另加两个实际素数相位门，单次命中概率严格小于 \(1.617614666\times10^{-8}\)。投影测量后每次重新独立制备时，平均首次命中次数的严格下界分别为 \(6{,}896{,}708.52\) 和 \(61819419.74\)。[书中制备][preparation] · [复算程序][replay] · [逐盒与逐格证书][certificate]
 
 | 正编号上的验收条件 | 完全排除的高度 \((0,H]\) | 该高度内计重数 | 单次命中概率上界 | 平均首次命中次数下界 |
 | --- | ---: | ---: | ---: | ---: |
-| \(29/21\) 与 \(29/15\) 原窄角窗的并集 | \(10^8\) | 248,008,025 | \(1.282319398\times10^{-6}\) | \(779836.91\) |
+| \(29/21\) 与 \(29/15\) 原窄角窗的并集 | \(10^9\) | 2,846,548,032 | \(1.449967033424\times10^{-7}\) | \(6{,}896{,}708.52\) |
 | \(29/21\) 原窄角窗，且 \(p=2,3\) 各距最优相位至多 \(0.001\) 周 | \(10^{10}\) | 32,130,158,315 | \(1.617614666\times10^{-8}\) | \(61819419.74\) |
 
 ## 全谱制备和测量
@@ -23,7 +23,7 @@ w_n=\frac{1}{D(1/4+\gamma_n^2)},\qquad \sum_{n\ge1}w_n=1 .
 
 ## 有限高度证书
 
-原差钟是 \(d=k-v\gamma\) 的近零代表，\(v=\delta/(2\pi)\)，\(\delta=\theta_{804}-\theta_{724}>0\)，\(\theta_j=\arccos(1-j/1734)\)。两支原选角闭盒是 \(10^9|d|\in[6.790266,6.790273]\) 与 \(10^9|d|\in[2.281899,2.281901]\)。并集沿用提交 \(f011efbc\) 的完整闭盒排除。它以 \(3{,}544{,}482\) 个非空高度窗覆盖到 \(10^8\)，无额外素数门或首钟预筛。[固定并集前缀][prefix]
+原差钟是 \(d=k-v\gamma\) 的近零代表，\(v=\delta/(2\pi)\)，\(\delta=\theta_{804}-\theta_{724}>0\)，\(\theta_j=\arccos(1-j/1734)\)。两支原选角闭盒是 \(10^9|d|\in[6.790266,6.790273]\) 与 \(10^9|d|\in[2.281899,2.281901]\)。并集由高度 \(10^8\) 的已公开前缀和 32 段扩展拼接，共排除 \(35{,}444{,}830\) 个非空闭高度窗直到 \(10^9\)，无素数门或首钟预筛。[固定并集前缀][prefix]
 
 对第一支定义 \([d_-,d_+]=[6.790266,6.790273]\times10^{-9}\)、\(d_c=(d_-+d_+)/2\) 及 \(r=(d_+-d_-)/2\)。原未旋转素数 \(p\) 的实际相位到连续最优位置的短弧距为
 
@@ -66,7 +66,7 @@ W(K)<\frac{1/s+1/(s-1)+\tfrac12\log(s/(2\pi))}{K}
        -\frac{N(K)}{K^2}.
 \]
 
-格和上界加这一余项再除以 \(D\)，给出表中的严格单次概率上界。证书保留全部端点的计数、未归一格和与解析余项的向上舍入值、归一上界和倒数向下舍入值。[FLINT 计数接口][count] · [逐格证书][certificate]
+格和上界加这一余项再除以 \(D\)，给出表中的严格单次概率上界。在 \(H=10^9\) 时，归一尾质量的计算上界向上取整为 \(14499670334237/10^{20}\)，仍低于 \(1.449967033424\times10^{-7}\)。同一个 Arb 上界的倒数向下取整为 \(689670852473/10^5\)，高于 \(6{,}896{,}708.52\)。证书保留全部端点的计数、未归一格和与解析余项的向上舍入值、归一上界和倒数向下舍入值。[FLINT 计数接口][count] · [逐格证书][certificate]
 
 ## 适用范围与复算
 
@@ -82,7 +82,7 @@ python3 -B ch39-centered-poisson-gauge-windows.py --compare ch39-centered-poisso
 [omega]: https://github.com/the-omega-institute/trureturing-books/blob/849a01798afed4cdf56acab0d44b2a4e22d42908/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology
 [rh]: https://github.com/the-omega-institute/trureturing/blob/23358dcfdaaf2c194b0f816c26833ccb9ee542e5/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json
 [prior]: ch39-c3-poisson-map.md
-[prefix]: https://github.com/the-omega-institute/trureturing-experiments/blob/f011efbcb7f96788e09c5facfd281846e8702d71/experiments/ch39-omega-research/replay/ch39-two-gauge-angle-zero-prefix.md
+[prefix]: ch39-two-gauge-angle-zero-billion.md
 [old]: https://github.com/the-omega-institute/trureturing-experiments/blob/f9d1dd981826ee214eb00f69e1d2ef15e3eeb103/experiments/ch39-omega-research/replay/ch39-two-prime-height-fixed-point.md
 [haar]: ch39-two-clocks-prime-phases.md
 [model]: ch39-berend-c3-minimum-count-temperature.md
