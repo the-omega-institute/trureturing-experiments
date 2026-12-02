@@ -741,6 +741,394 @@ main 固定版的 FiniteStateChannel、finite_kraus_quantum_channel
 采用算子版本的额外理由是指定 Gibbs 平衡及非标量反馈，
 不声称它对振幅响应本身必要。比较器只作书面比较，没有新增仿真。
 
+### 实际 Gibbs 制备的一对条件输出 / One-pair Gibbs outputs
+
+固定任一原源背景 \(X\)，只使用实际准备 \(N_h=m_X(h)\rho_X\)、
+带号原生态 \(q_0=1\) 和一个无序逆对 \(\{4290,7\}\)。
+以下定义对应 experiments `3caa04c6b714a198de53da763dca0ce12d855a6e` 的
+[原场能量、源边与仪器定义](https://github.com/the-omega-institute/trureturing-experiments/blob/3caa04c6b714a198de53da763dca0ce12d855a6e/experiments/ch39-omega-research/replay/ch39-active-native-matter.py)
+（`energy_case`、`original_c19_source`、`original_c19_certificate`）及
+[原删行与拉普拉斯](https://github.com/the-omega-institute/trureturing-experiments/blob/3caa04c6b714a198de53da763dca0ce12d855a6e/experiments/ch39-omega-research/replay/ch39-three-ray-chiral-boundary.py)
+（`boundary_sites`、`laplacian`、`high_squares`）。
+本项不改用其他量子输入或增加历史。\(h\) 始终遍历原十二个
+\(H_{\rm Hurwitz}/\{\pm1\}\) 场类；它的中心商不商掉原生 \(q\) 的符号。
+
+For every admitted source background \(X\), this result concerns the actual
+preparation \(N_h=m_X(h)\rho_X\), signed native state \(q_0=1\), and just the
+unordered inverse pair \(\{4290,7\}\). The linked immutable source defines the
+field energy, oriented edges, rectangular consumer and ordered instrument.
+The twelve field classes retain their original law; the native sign is retained.
+No alternative input or additional history is assumed.
+
+为区分算子 \(H=L_2(X)\) 和壳截点，把后者在本项记为 \(H_{\rm cut}\)。
+完整准备和各归一量为
+\[
+ \nu_{H_{\rm cut},\beta}(dX)\,p_{\rm occ}(o)\,\eta(q)\,N_h,
+ \qquad \rho=\frac{e^{-H/540}}{Z_\rho},\quad
+ Z_\rho=\operatorname{tr}e^{-H/540},
+\]
+\[
+ E_X(h)=E_{\rm rest}(X)+E_r(h),\qquad
+ Z_m=\sum_k e^{-E_r(k)/540},\quad
+ Z_{\rm class}=e^{-E_{\rm rest}/540}Z_m,\quad
+ m_X(h)=\frac{e^{-E_X(h)/540}}{Z_{\rm class}}
+       =\frac{e^{-E_r(h)/540}}{Z_m}.
+\]
+\(E_{\rm rest}\) 只在这个归一比值中约去。原
+\(\eta(q)=h(O_q)^{-6}/Z_\eta\) 与壳律的 \(Z_\nu\) 均保留；完整持久出现律为
+\[
+ p_{\rm occ}(o)=\frac{a_0}{Z_p[a_0^2+(u_0-\gamma_o)^2]},\qquad
+ Z_p=\sum_{o\ {\rm signed}}
+       \frac{a_0}{a_0^2+(u_0-\gamma_o)^2}.
+\]
+求和计入所有带号出现及其解析重数，不截断为若干高度。\(X,o\) 持久且不同，
+\(\beta\) 不等于这里的 \(1/540\)；\(Z_\nu,Z_\eta,Z_p\) 不设为一。
+
+These are the full source normalizers. Only the common rest-energy factor
+cancels from the normalized \(m_X\); the quantum partition \(Z_\rho\) remains.
+The shell law, height preparation and complete signed occurrence law keep
+\(Z_\nu,Z_\eta,Z_p\), including multiplicities. The persistent shell \(X\) is
+distinct from occurrence \(o\), and the shell parameter \(\beta\) is distinct
+from the fixed inverse temperature \(1/540\).
+
+令 \(g=g_{4290}\)、\(P=P_{pr}\)、\(V=I+(\omega-1)P\)，其中
+\(p=14,r=6\)、\(P=(e_p-e_r)(e_p-e_r)^*/2\)、\(\omega=(-1+i\sqrt3)/2\)。
+实际双侧门为 \(gq=Lq\bar R\)，
+\(L=(1,1,1,1)/2\)、\(R=(1,-1,1,1)/2\)；\(g^3=I,V^3=I\)。
+在全部 64 个地址上，\(u_a(1)=1-d/2\)，\(d\) 是左右三符号的 Hamming 距离。
+四个重叠 \(1,1/2,0,-1/2\) 的重数分别为 \(8,24,24,8\)。
+严格守卫 \(0<u<1\) 只接受 24 个重叠 \(1/2\) 的地址，故对任意原正有限权
+\(w\) 和有限 \(z=\kappa|\gamma_o|\)，
+\[
+ D_O(z)=24w(1/2)2^{-z},\quad K_z(1,a)=\frac1{24},\quad
+ \Pr(\{4290,7\}\mid q_0=1,X,o)=2K_z=\frac1{12}.
+\]
+正结果是字面地址 4290，负结果是 7，分别给
+\[
+ q_+=\frac{(1,1,1,-1)}2,\qquad
+ q_-=\frac{(1,-1,1,-1)}2,\qquad \tau_+=\tau_-=\log2
+ \quad\text{（本式的 \(\tau\) 为原生时长）}.
+\]
+后文 \(\tau_s\) 表示密度态；时长相同不把它们认作相同状态。
+
+All 64 address slots and their multiplicities enter the strict signed guard.
+Exactly 24 survive at \(q_0=1\), so the selected pair has probability \(1/12\)
+for every \(X,o\), without changing \(w\) or the occurrence law. Literal 4290
+is the positive branch despite \(7<4290\). The two distinct signed successors
+above both have native elapsed time \(\log2\). Below, \(\tau_s\) denotes a
+density state; equality of these durations does not identify the states or a
+laboratory clock.
+
+对初始场类 \(h\) 写 \(m_j=m_X(g^jh)\)，保持源的非对易次序：
+\[
+ M_j=m_jV^{-j}\rho V^j,\quad
+ C_+=\frac{M_0+M_1-M_2}{2},\quad
+ C_-=\frac{M_0+M_2-M_1}{2},\quad
+ A_+=V\sqrt{C_+}M_0^{-1/2},\quad
+ A_-=V^*\sqrt{C_-}M_0^{-1/2}.
+\]
+这里 \(0\le H\le36I\)、\(0\le E_r\le72\)。同一归一量给出
+\[
+ \ell=m_{\min}\lambda_{\min}(\rho)>0,\quad
+ u=m_{\max}\lambda_{\max}(\rho),\quad
+ \frac u\ell\le e^{(72+36)/540}=e^{1/5}<\frac{11}{9},\quad
+ C_\pm>\frac{7\ell}{18}I.
+\]
+所以两分支严格正，且 \(C_++C_-=M_0\) 保证 \(\sum_s A_s^*A_s=I\)。
+直接相邻约去 \(M_0^{-1/2}N_hM_0^{-1/2}=I\)，得到
+\[
+ A_+N_hA_+^*=VC_+(h)V^*,\qquad
+ A_-N_hA_-^*=V^*C_-(h)V.
+\]
+没有交换 \(\rho\) 与任何平方根。记
+\[
+ b_+(h)=\frac{m_0+m_1-m_2}{2},\quad
+ b_-(h)=\frac{m_0+m_2-m_1}{2}.
+\]
+固定初始 \(h\) 的结果概率为 \(b_s(h)/m_0\)，一般不是 \(1/2\)；
+相应量子态为上面未归一块除以 \(b_s(h)\)，场更新为 \(gh\) 或 \(g^{-1}h\)。
+结果条件下的初始场后验是 \(2b_s(h)\)。必须先求和未归一块再归一，
+不能用原 \(m_X\) 去平均已分别归一的分支态。
+
+The source bounds give the displayed common enclosure and strict positivity
+at the actual \(1/540\). Ordered adjacent cancellation gives the two output
+blocks without commuting any roots. At fixed initial \(h\), the outcome
+probabilities are \(b_s(h)/m_0\), generally unequal to \(1/2\); the normalized
+state is its output block divided by \(b_s(h)\). The initial-h posterior given
+the outcome is \(2b_s(h)\). One must sum unnormalized blocks before conditioning.
+Positivity here follows from this source enclosure, not from a commutator
+formula asserted for an arbitrary density matrix.
+
+令 \(k\) 为实际最终场类。只条件于选对、尚未按结果归一的块为
+\[
+ B_+(k)=VC_+(g^{-1}k)V^*=C_-(k),\qquad
+ B_-(k)=V^*C_-(gk)V=C_+(k).
+\]
+因 \(g\) 置换完整十二类，\(\sum_hm_X(g^jh)=1\)，于是
+\(\sum_k\operatorname{tr}B_s(k)=1/2\)。保留最终 \(h\) 的归一联合态为
+\[
+ \Gamma_s=\bigoplus_k\Theta_s(k),\qquad
+ \Theta_+(k)=2C_-(k),\quad \Theta_-(k)=2C_+(k),\quad
+ \operatorname{tr}\Gamma_s=1.
+\]
+此处以下各 \(m_j\) 改在最终类 \(k\) 取值，即 \(m_j=m_X(g^jk)\)。
+最终场后验和固定 \((k,s)\) 的量子态分别为
+\[
+ p_+(k)=m_0+m_2-m_1,\qquad p_-(k)=m_0+m_1-m_2,\qquad
+ \frac{\Theta_s(k)}{p_s(k)}.
+\]
+两后验严格正、各和为一。丢弃原生结果记录后，
+\((\Gamma_++\Gamma_-)/2=\bigoplus_km_X(k)\rho\)，
+并不表示每个结果都保留原 \(h\) 边缘。
+完整源上的 \((q_0=1,\{4290,7\},s,k)\) 未归一量子块是
+\[
+ \nu_{H_{\rm cut},\beta}(dX)\,p_{\rm occ}(o)\,\eta(\{1\})
+ \frac{B_s(k)}{12}.
+\]
+只条件于 \(q_0=1,X,o\) 时，每个结果概率为 \(1/24\)；恢复全源且不筛选
+\(X,o\) 时为 \(\eta(\{1\})/24\)。若还筛选壳事件，须再乘相应 \(\nu\) 质量。
+一个隐藏 \(h\) 的结果不重标 \(\nu,p_{\rm occ}\)，因为其迹与 \(X,o\) 无关；
+进一步记录 \(k\) 则必须把 \(p_s(k;X)\) 放进 Bayes 归一，通常会重标壳律。
+
+At the actual final field label, the pair-conditioned blocks are
+\(B_+=C_-\) and \(B_-=C_+\). Each outcome has probability \(1/2\) only after
+the true class-law average. The normalized joint states are \(\Gamma_s\),
+with the displayed outcome-dependent h posteriors; each also carries its
+separate native record \(q_s\). The full source block includes the pair
+factor \(1/12\), \(\eta(\{1\})\), \(\nu\) and \(p_{\rm occ}\).
+Each h-hidden outcome has total probability \(\eta(\{1\})/24\), or \(1/24\)
+conditional on \(q_0=1,X,o\). It leaves the shell and occurrence priors
+unchanged. Further h conditioning uses \(p_s(k;X)\) in Bayes normalization
+and can change the shell posterior. Averaging the outcomes recovers the joint
+equilibrium only after discarding the native outcome record.
+
+隐藏最终 \(h\) 后，令 \(Y_s=\sum_kB_s(k)\)、\(\tau_s=2Y_s\)。精确有
+\[
+ Y_+=\frac{\rho+V\rho V^*-V^*\rho V}{2},\qquad
+ Y_-=\frac{\rho+V^*\rho V-V\rho V^*}{2},\qquad
+ \operatorname{tr}Y_s=\frac12,
+\]
+\[
+ \boxed{\tau_+=\rho-i\sqrt3[\rho,P],\qquad
+        \tau_-=\rho+i\sqrt3[\rho,P]},\qquad
+ \tau_s>0,\quad \operatorname{tr}\tau_s=1,\quad
+ \frac{\tau_++\tau_-}{2}=\rho .
+\]
+这里 \([\rho,P]=\rho P-P\rho\)。展开 \(V=I+(\omega-1)P\) 时，
+两个 \(P\rho P\) 项约去，
+\(V\rho V^*-V^*\rho V=-i\sqrt3[\rho,P]\)，固定了正负方向。
+这些是实际滤波输出，并非单独的 \(V^{\pm1}\rho V^{\mp1}\)。
+
+Summing the unnormalized blocks over the complete field law gives
+\(Y_s\) with trace \(1/2\), hence exactly the boxed states \(\tau_s\).
+The expansion of \(V\) fixes the signs; the positivity bound above proves
+that these particular source outputs are faithful density states. They are
+filtered outputs, and their unread quantum marginal is exactly \(\rho\).
+
+### 能量分块与完整 h pinching / Energy blocks and full h pinching
+
+实际未加钟、未软化的 \(p,r,y\) 三角给出
+\[
+ t_{pr}=t_{py}=1,\quad t_{ry}=\frac{1633+33i\sqrt3}{1634},\quad
+ [P,H]_{p,y}=\frac{t_{ry}-1}{2}
+            =\frac{-1+33i\sqrt3}{3268}\ne0.
+\]
+这是保持荷一负号、方向及荷二平方后的源相位。写
+\(H=\sum_\lambda\lambda\Pi_\lambda\)、
+\(\rho=\sum_\lambda r_\lambda\Pi_\lambda\)，
+\(r_\lambda=e^{-\lambda/540}/Z_\rho\)。不同能量的 \(r_\lambda\) 严格不同，且
+\[
+ \Pi_\lambda[\rho,P]\Pi_\mu
+  =(r_\lambda-r_\mu)\Pi_\lambda P\Pi_\mu,\qquad
+ \Pi_\lambda[H,\tau_+]\Pi_\mu
+  =-i\sqrt3(\lambda-\mu)(r_\lambda-r_\mu)\Pi_\lambda P\Pi_\mu .
+\]
+非零源交换子保证至少一个 \(\lambda\ne\mu\) 块非零，负支取相反号，故
+\([H,\tau_+]\ne0,[H,\tau_-]\ne0\)。另一方面，整个同能量空间上的
+\(\Pi_\lambda[\rho,P]\Pi_\lambda=0\)，不要求谱简单。因此
+\[
+ \Delta_H(T)=\sum_\lambda\Pi_\lambda T\Pi_\lambda,\qquad
+ \Delta_H(\tau_s)=\rho,\qquad
+ \operatorname{tr}(f(H)\tau_s)=\operatorname{tr}(f(H)\rho)
+\]
+对每个定义在有限谱上的 \(f\) 成立。隐藏 \(h\) 的条件态保留全部 H 能量概率，
+同时具有非零跨能量相干；这不保证各支的 \(B_2^*B_2\) 强度相同。
+
+The exact oriented source phase gives the nonzero commutator above uniformly
+in the admitted background. Strict Gibbs monotonicity makes an off-energy
+block of each \([H,\tau_s]\) nonzero. Within any degenerate energy eigenspace
+\(\rho\) is scalar, so the entire diagonal block of \([\rho,P]\) vanishes.
+Thus the h-hidden states have the Gibbs H-energy distribution and all
+\(f(H)\) expectations while carrying inter-energy coherence. This does not
+equate the individual branches' original \(B_2^*B_2\) intensities.
+
+保留最终 \(k\) 时，必须在每个实际联合块上使用更细的式子。定义
+\[
+ D_X=\Delta_H(V\rho V^*)=\Delta_H(V^*\rho V).
+\]
+两式相等是因为二者之差为 \(-i\sqrt3[\rho,P]\)，其 pinching 为零。
+对归一联合态的块 \(\Theta_s(k)\)，其中 \(m_j=m_X(g^jk)\)，精确有
+\[
+ \boxed{\begin{aligned}
+ \Delta_H(\Theta_+(k))&=m_0\rho+(m_2-m_1)D_X,\\
+ \Delta_H(\Theta_-(k))&=m_0\rho+(m_1-m_2)D_X.
+ \end{aligned}}
+\]
+相应未按结果归一的 \(B_s(k)\) 的 pinching 是上述各式的一半。
+它们一般不能写成初始 \(m_0\rho\)，也不能把完整条件态的 pinching
+写成“结果条件的 h 后验乘 \(\rho\)”：在给定 \(k\)，后者精确等价于额外条件
+\[
+ (m_2-m_1)(D_X-\rho)=0.
+\]
+对全部 \(k\) 求和，\(\sum_k(m_2-m_1)=0\)，才恢复
+\(\sum_k\Delta_H(\Theta_s(k))=\rho\)；对正负结果取平均则逐 \(k\) 恢复
+\(m_X(k)\rho\)。不能把这两个平均恒等式代替完整 h 分块。
+
+For the full retained h state the boxed block formulas are essential.
+The pinching of \(B_s(k)\) is half the corresponding formula. In general
+neither the initial product block nor the outcome-posterior-times-\(\rho\)
+expression gives the full pinched state. The latter holds at a given \(k\)
+exactly when \((m_2-m_1)(D_X-\rho)=0\). Only summation over h yields
+the Gibbs pinched quantum marginal; averaging both outcomes instead restores
+the initial joint block at every h.
+
+### 条件能量解释与协变性 / Conditional energy interpretation and covariance
+
+把 \(K_S=E_0H\)、\(E_0>0\) 当作物理能量是额外的 **MODEL 解释**。
+图拉普拉斯、Gibbs 形式和原生时长都没有选择这一解释。
+对该解释，令 \(W_t=e^{-itK_S/\hbar}\)，合并全部辅助装置、时钟和控制为
+\(A\)，生成元为 \(K_A\)。假设装置输入 \(\xi_A\) 与任意系统输入 \(\sigma\)
+独立、\([\xi_A,K_A]=0\)，固定酉 \(U\) 严格满足
+\([U,K_S\otimes I+I\otimes K_A]=0\)，并且每个保留的选对/结果记录效应
+\(F_s\) 满足 \([F_s,K_A]=0\)。定义
+\[
+ \Phi_s(\sigma)=\operatorname{tr}_A\!\left[
+ (I\otimes\sqrt{F_s})U(\sigma\otimes\xi_A)U^*
+ (I\otimes\sqrt{F_s})\right].
+\]
+把 \(W_t\otimes e^{-itK_A/\hbar}\) 依次穿过 \(U\)、\(\xi_A\)、\(F_s\)，
+并利用辅助偏迹不变性，得对每个输入和每个实数 \(t\)，
+\[
+ \Phi_s(W_t\sigma W_t^*)=W_t\Phi_s(\sigma)W_t^*.
+\]
+实际 \([\rho,H]=0\)，故每个正概率的归一条件输出都必须与 \(H\) 对易，
+与上述两个 \(\tau_s\) 矛盾。这只排除同时满足全部所列前提的实现。
+
+Declaring \(K_S=E_0H\) is an additional MODEL interpretation, not a physical
+selection by the source. The apparatus, including every clock and control,
+is assumed invariant and independent of the input; the fixed unitary strictly
+conserves additive total energy; every retained pair/outcome pointer effect
+is invariant. Commuting the joint translations through this dilation proves
+the displayed covariance for every input and time. It forces each conditional
+output from invariant \(\rho\) to commute with H, excluding these \(\tau_s\)
+within precisely this premise set. This is a conditional mathematical
+exclusion, not a universal physical impossibility or an observed device failure.
+
+保留场类时，可另声明联合生成元
+\[
+ K_{hS}=E_0\bigoplus_k\bigl(H+E_r(k)I\bigr).
+\]
+初始 \(\bigoplus_km_X(k)\rho\) 与它对易；标量偏移不改变各块的
+\(E_0[H,\Theta_s(k)]\)。若每块都对易，求和后的 \(\tau_s\) 也应对易，矛盾。
+因此同样的完整独立性、守恒与记录不变性前提也排除这一联合解释下的实际输出。
+前述 symmetric KMS/Petz 平衡是加权伴随/平稳恒等式，并没有给出对所有
+\(W_t\) 的交织关系，不能代替这里的时间协变证明。
+
+Under the separately declared block generator \(K_{hS}\), the initial joint
+state is invariant. Scalar h offsets leave each within-block commutator equal
+to \(E_0[H,\Theta_s(k)]\); invariance of every block would contradict the
+noninvariant summed marginal. The same full dilation hypotheses therefore
+exclude the joint output too. Symmetric KMS/Petz balance is a weighted
+equilibrium identity and does not supply time-translation covariance.
+
+另一个已有算子是原矩形强度
+\[
+ Q=B_2^*B_2=HE_IH,\qquad B_2=R_IH,\quad
+ I=\{0,\ldots,18\}\setminus\{6,7,8\},\quad E_I=R_I^*R_I.
+\]
+源图上所有极点辐边均有正权且相位一。若 \(f^*Hf=0\)，它们迫使
+\(f_i=f_p\)；未加钟的 \(r,y\) 边上 \(t_{ry}\ne1\) 又迫使 \(f_p=0\)，故
+\(H>0\)。实际 \(H_{pr}=-1\)、\((E_I)_{pp}=1\)、\((E_I)_{rr}=0\)，于是
+\[
+ [H,E_I]_{pr}=1,\qquad [H,Q]=H[H,E_I]H\ne0,\qquad [\rho,Q]\ne0.
+\]
+最后一步也可由 \(\log\rho=-H/540-\log Z_\rho I\) 得到。
+若另选与 \(Q\) 成比例的能量，实际输入已不满足“不变输入”前提；
+上述矛盾不能照搬，也没有据此证明 Q 能量实现存在。
+非不变时钟、指针或控制，相关的初始装置，外加驱动或不同生成元，
+都明确改变相应前提，须用其自身的生成元、态、守恒和读出合同判断。
+
+The existing intensity operator Q is distinct from H. Positive pole spokes
+and the nontrivial unclocked triangle prove \(H>0\); the retained/deleted rows
+then give the displayed nonzero commutators, including \([\rho,Q]\ne0\).
+With energy proportional to Q the invariant-input step is unavailable.
+This establishes neither a Q-energy realization nor a physical choice of Q.
+A noninvariant clock, pointer or control, correlated initial apparatus,
+external drive or different generator changes an explicit premise and requires
+its own implementation analysis.
+
+### 已知态的关系式构造 / Relational construction for the known state
+
+仍固定实际 \(\rho\) 和 \(K_S=E_0H\)。在同一站点基及其共轭参考基上取
+\[
+ |\Psi_\rho\rangle=\operatorname{vec}\sqrt\rho
+   \in\mathbb C^{19}\otimes\mathbb C^{19},\qquad
+ K_R=E_0(36I-H^T).
+\]
+\(K_R\ge0\)，且
+\((K_S\otimes I+I\otimes K_R)|\Psi_\rho\rangle=36E_0|\Psi_\rho\rangle\)，
+所以联合密度在此生成元下平稳。令 \(Y_s=\tau_s/2\)，使用两个参考记录效应
+\[
+ F_s=\bigl(\rho^{-1/2}Y_s\rho^{-1/2}\bigr)^T,
+ \qquad F_s\ge0,\quad F_++F_-=I.
+\]
+同一基上的直接偏迹恒等式为
+\[
+ \operatorname{tr}_R\!\left[(I\otimes F_s)
+             |\Psi_\rho\rangle\langle\Psi_\rho|\right]
+   =\sqrt\rho F_s^T\sqrt\rho=Y_s.
+\]
+等价地可在密度两侧放 \(I\otimes\sqrt{F_s}\)。因此此 POVM 以概率 \(1/2\)
+制备实际的隐藏 h 条件态 \(\tau_s\)。但匹配的对称性条件精确给出
+\[
+ [K_R,F_s]=\frac{E_0}{2}
+   \bigl(\rho^{-1/2}[H,\tau_s]\rho^{-1/2}\bigr)^T\ne0.
+\]
+联合纯化的平稳性没有使记录测量不变。在这个构造中，强制
+\([K_R,F_s]=0\) 就只能导出 H 不变的系统块，不能得到实际 \(\tau_s\)。
+实现所显示的测量必须明示其非不变参考或控制；初始纯化也已含系统与参考的相关。
+
+The actual known \(\rho\) has the displayed stationary purification with its
+matched nonnegative reference Hamiltonian. The two positive effects sum to
+the identity and the partial-trace identity steers exactly \(Y_s=\tau_s/2\).
+Their commutators with that same reference Hamiltonian are nonzero.
+An invariant reference effect in this construction would instead steer an
+H-invariant block. The successful mathematical POVM thus uses a noninvariant
+readout, and its initial purification already contains system/reference
+correlations; it does not satisfy the independent symmetric-apparatus premises.
+
+此构造只实现一个已知输入的两个隐藏 h 输出。它没有规定完整
+\(\Theta_s(k)\) 的源 h 更新，没有实现任意未知输入上的原线性 CP 仪器、
+顺序原生历史、无代价不变测量或可重复使用的有限物理钟。
+原生 \(q,h,o\) 载体到物理生成元、参考态、记录 POVM、组合律和实验室时间单位
+仍需实际映射。\(\rho\)、地址绑定、仪器与能量解释均保持 MODEL 身份。
+RH 输入在原零点出现认作临界线零点时使用；此有限算子推导没有额外 RH 步骤。
+RH 的临界线结论及 Omega 的射线关系都不选择物理能量、耦合或读出。
+共同作用及四个物理方向的同时实现仍是开放条件。
+
+This is an ensemble identity for one known input and two h-hidden outputs.
+It supplies neither the full final-h update nor the original instrument on
+every unknown input, sequential native histories, a free invariant measurement
+or a reusable finite physical clock. An actual map must still identify the
+native \(q,h,o\) carrier with physical generators, reference states, record
+effects, composition and laboratory-time units. The preparation, assignment,
+instrument and energy interpretation remain MODEL choices. RH identifies the
+source occurrences with critical-line zeros; this finite operator argument
+uses no additional RH step. Neither that input nor Omega ray relations selects
+physical energy or coupling. The common action and simultaneous four-direction
+physical realization remain open. These are written finite-dimensional results,
+without an additional formal-verification or physical-realization claim.
+
 ### 原矩形消费者的两对响应
 
 边界函数给删行 \(\{6,7,8\}\)，保留其余十六行与全部十九列。
