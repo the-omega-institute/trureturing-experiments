@@ -1,0 +1,24 @@
+{
+  "ordinal": 2852211511,
+  "top_input_bracket": [
+    "0.86198",
+    "0.86213"
+  ],
+  "continuum_root_time_ticks": [
+    26903201749,
+    26903203563
+  ],
+  "time_tick_denominator": 1000000000,
+  "heat_tolerance": "1/10000000000",
+  "state_and_gap_error_lt": "1/15625000",
+  "D12_velocity_change_lt": "53/12500000000",
+  "time_shift_lt": "1/13281250",
+  "endpoint_residual_change_lt": "77/265625000",
+  "finite_endpoint_signed_margins_gt": [
+    "18600547/8500000000000",
+    "27059/2125000000000"
+  ],
+  "D12_time_face_magnitude_gt_continuum": "1/4000",
+  "D12_slope_magnitude_gt_continuum": "17/20",
+  "D23_velocity_abs_lt_continuum": "3"
+}
