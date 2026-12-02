@@ -15,6 +15,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 各素数各取等步长时，突破不相干味谱排除至少需要多强的跨源相干？ | 对任意正对角比较，完整 1 TeV CKM 角盒上的相对算子误差严格超过 0.296（校准质量比）或 0.309（表 2 质量比），两盒均容许表 2 公共基线窗。双源秩条件迫使零移量，两下界分别升为 0.304 和 0.317，且误差最优值恰等于归一化交叉协方差的模。 | [必要条件与证明](replay/ch39-rh-prime-power-coherence.md) · [有理复算](replay/ch39-rh-prime-power-coherence.py) |
 | 素数 2、3 共用任意两个正整数幂距时能复现 1 TeV CKM 吗？ | 两套质量输入均只留下 (6,5)、(8,6) 两个对角区间重叠。首尾非对角模将两对全部排除，归一化的最近严格间隔分别大于 0.036129 和 0.018038。结论覆盖所有高度与正源权。 | [推导和范围](replay/ch39-rh-unequal-prime-power-ckm.md) · [逐格有理复算](replay/ch39-rh-unequal-prime-power-ckm.py) |
 | 放开双源的正相干核和所有实高度，自然 Dirichlet 源能否拟合中央 CKM？ | 任意不同整数底均受轻列端点整数比约束。素数轻列锐距离约 3.1172948×10⁻⁶（19、653），整数约 5.3475079×10⁻⁸（16、776）。参考盒内另有自由高度的轻列精确交点。 | [证明与范围](replay/ch39-dirichlet-light-column.md) · [192 位 Arb 复算](replay/ch39-dirichlet-light-column.py) · [有向数据](replay/ch39-dirichlet-light-column.json) |
+| 前 961 枚正零点在自然双素数相干模型中有多少 CKM 命中？ | 逐号重选素数对与正核时 444 枚可行，517 枚排除，未决为零。固定 (31,389) 可覆盖 43 枚，归一正核须随高度变化。 | [计数与范围](replay/ch39-natural-coherent-prime-first-961.md) · [逐号证书](replay/ch39-natural-coherent-prime-first-961.json) · [复算](replay/ch39-natural-coherent-prime-first-961.py) |
 | 五枚实际零点的自然双素数连续幂，在任意正定相干核下能否复现 1 TeV CKM？ | 全部 9744 素数对与六排列；首枚对照及第 9,246,927,185、17,407,131,733 枚严格可行，第 8,533,062,591、11,261,467,729 枚排除，未决为零。高编号分别用 (29,443)、(31,389)。 | [逐号判定与重构](replay/ch39-natural-coherent-two-prime-five-zeros.md) · [有向证书](replay/ch39-natural-coherent-two-prime-five-zeros.json) · [Arb 复算](replay/ch39-natural-coherent-two-prime-five-zeros.py) |
 | 两源各取等距素数幂，五枚实际零点有共用幂对吗？ | 4,860 个新增幂对含 84 个同底不同幂。新增三个见证，其中一对是 (23,529)。五枚编号合计六个可行幂对，跨编号交集均为空。 | [全域判定](replay/ch39-natural-coherent-prime-powers-five-zeros.md) · [有向证书](replay/ch39-natural-coherent-prime-powers-five-zeros.json) · [Arb 复算](replay/ch39-natural-coherent-prime-powers-five-zeros.py) |
 | 两枚高位自然双素数见证各自固定核以后，完整 1 TeV 味盒允许哪些相位？ | 有号相位 $\phi=-\gamma\log(q/p)$ 全圆各有恰一条闭弧。(29,443) 的弧宽约 0.00675417349367，(31,389) 约 0.00158221275981。四端点均单约束，提供有理内外弧与双向高度容差。原全相位分类逐相位反演核，此处两组核各由实际高度设定一次。 | [整圆证明](replay/ch39-frozen-two-prime-ckm-phase-arcs.md) · [有向证书](replay/ch39-frozen-two-prime-ckm-phase-arcs.json) · [Arb 复算](replay/ch39-frozen-two-prime-ckm-phase-arcs.py) |
@@ -984,6 +985,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 各源步长可以不同。对允许的基线，源协方差离正对角的最小相对算子误差必须超过 0.296，两源须超过 0.304
 |                 自然双素数连续幂与任意正定相干核：高编号 9,246,927,185、17,407,131,733 可行，另两枚原规范候选排除
 |                 允许各源独立的等距幂次后，五枚零点各有味谱见证，新增三对。固定同一幂对时任意两枚不能同时通过
+|                 自然双素数相干模型的前 961 枚正零点中有 444 枚通过 CKM 闭盒。固定素数对仍须重选归一正核
 |                 自然双素数幂幅允许跨源正定相干核时，六种分配只剩一种，35 对素数各有正长度的可行相位弧
 |                 固定同一编号和素数角色，六正整数拟合四角及独立质量差比的最小最大系数为 2483
 |                 六振幅冻结后，中支角与质量比的首枚共同零点是原标定编号 8,533,062,591。下一次回归待定
