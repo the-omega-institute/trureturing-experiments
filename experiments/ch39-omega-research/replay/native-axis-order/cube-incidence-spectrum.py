@@ -21,10 +21,12 @@ def main():
     vertices = [Matrix(v) for v in product((-1, 1), repeat=3)]
     tetrahedron = [v for v in vertices if v[0]*v[1]*v[2] == 1]
     actions = set()
+    proper_cube = set()
     for axes in permutations(range(3)):
         for signs in product((-1, 1), repeat=3):
             rotation = Matrix(3, 3, lambda i, j: signs[i]*int(axes[i] == j))
             if rotation.det() == 1:
+                proper_cube.add(tuple(rotation))
                 images = [rotation*v for v in tetrahedron]
                 action = tuple(tetrahedron.index(v if v in tetrahedron else -v) for v in images)
                 actions.add(action)
@@ -37,7 +39,7 @@ def main():
     rows = [sum(simplify((rotation*v).dot(m) + 1) == 0 for m in vertices) for v in vertices]
     assert rows == [3, 2, 2, 2, 2, 2, 2, 3]
 
-    real_spectrum(vertices, rotation, b)
+    real_spectrum(vertices, rotation, b, proper_cube)
 
     w, x, y, z, t = symbols("w x y z t", real=True)
     u = Matrix([x, y, z])
@@ -56,7 +58,7 @@ def main():
     print("Tetrahedral permutations", len(actions))
 
 
-def real_spectrum(vertices, base, axis):
+def real_spectrum(vertices, base, axis, proper_cube):
     parameter = symbols("t", real=True)
     root = sqrt(5)
     cross = Matrix([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]],
@@ -82,6 +84,30 @@ def real_spectrum(vertices, base, axis):
     eighteen = {0, -1, 1, -root/5, root-2, root+2}
     assert permanent == at_infinity == 4
     assert by_root == Counter({**dict.fromkeys(six, 2), **dict.fromkeys(eighteen, 14)})
+
+    for count, parameters, profile in [
+        (6, six, [0, 0, 0, 0, 1, 1, 2, 2]),
+        (18, eighteen, [2, 2, 2, 2, 2, 2, 3, 3]),
+    ]:
+        for setting in parameters:
+            matrix = scaled_rotation.subs(parameter, setting)
+            norm_squared = 1 + 3*setting**2
+            incidences = Matrix([
+                [int(expand((matrix*v).dot(m) + norm_squared) == 0) for m in vertices]
+                for v in vertices
+            ])
+            assert sorted(sum(incidences.row(i)) for i in range(8)) == profile
+            assert sorted(sum(incidences.col(i)) for i in range(8)) == profile
+        representative = -root if count == 6 else 0
+        rotation = simplify(scaled_rotation.subs(parameter, representative)/(1+3*representative**2))
+        stabilizer = 0
+        for entries in proper_cube:
+            conjugate = rotation*Matrix(3, 3, entries)*rotation.T
+            stabilizer += tuple(conjugate.applyfunc(expand)) in proper_cube
+        by_orbit = len(proper_cube)**2 // stabilizer
+        by_double_count = 8*24*len(parameters) // profile.count(2)
+        assert by_orbit == by_double_count == (576 if count == 6 else 192)
+        print("Cube orbit", count, "rays", by_orbit, "stabilizer", stabilizer)
 
     candidates = []
     for sign, first, second in product((-1, 1), repeat=3):
