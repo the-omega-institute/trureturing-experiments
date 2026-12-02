@@ -17,10 +17,10 @@ TMAX = Fraction(4, 10000)
 MAX_ORDINATE_INDEX = 16384
 
 
-def refine_ordinate_tail():
+def refine_ordinate_tail(last=MAX_ORDINATE_INDEX):
     """Integrate more discrete atoms directly and remove them from the residual moments."""
-    for first in range(len(calibration.atoms) + 1, MAX_ORDINATE_INDEX + 1, 256):
-        count = min(256, MAX_ORDINATE_INDEX + 1 - first)
+    for first in range(len(calibration.atoms) + 1, last + 1, 256):
+        count = min(256, last + 1 - first)
         for zero in calibration.acb.zeta_zeros(first, count):
             angle = calibration.freq * zero.imag
             weight = 1 / (zero.imag**2 * calibration.mass)
@@ -35,7 +35,7 @@ def refine_ordinate_tail():
             values.append(signed_cp)
             centered = [v-center for v, center in zip(values, calibration.centers)]
             calibration.atoms.append((weight, (1+u)/2, centered))
-    assert len(calibration.atoms) == MAX_ORDINATE_INDEX and calibration.mu[0] > 0
+    assert len(calibration.atoms) == last and calibration.mu[0] > 0
     calibration.read.cache_clear()
 
 
