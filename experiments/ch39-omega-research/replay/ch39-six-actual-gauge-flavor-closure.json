@@ -1,0 +1,282 @@
+{
+  "sources": {
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-two-fixed-mass-actual-zeros.py": "674c5728b57fd65c313c098069693a6f127e72a6e6bf361a91399182f95868e6",
+    "ch39-three-scale-reflected-zero-pairs.py": "9b2a8ed01d3855e841b8c79a0f9aa55bb5cef98a2ab6a3b333d6f5dc39171473",
+    "ch39-c5-winding-toeplitz.py": "de8956e0f85b0117468413b12ff7dfa36041db9a7a62bec242703edceb7572d7",
+    "ch39-c5-winding-toeplitz.md": "9f83cbffa44262f3561619838504d4208f9b8b583200ca14d670381e8dd8b7d4"
+  },
+  "precision_bits": 192,
+  "clock_force_gauge_denominator": 100000000000000000000000000,
+  "flavor_bounds_denominator": 1000000000000000000,
+  "prime_pairs": 9744,
+  "permutations": 6,
+  "endpoint_survivors": 480,
+  "endpoint_excluded": 57984,
+  "angle_box": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "rho": "1/2500",
+  "matter_stiffness_strict_lower": "359059/50000",
+  "pi_strict_upper": "355/113",
+  "lambda": "1/20000000",
+  "stationary_radius_strict_upper_rational_turns": "71/1622946680",
+  "outer_rows": [
+    {
+      "ordinal": 1665780304,
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "32a07d2270399ed20447eff0fbadfecd4c3d6b36",
+        "recounted": true,
+        "outer": [
+          10595201749076127252480,
+          10595201749351005159424
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          1665780303,
+          1665780304
+        ],
+        "inner": [
+          [
+            93196380175018943579631194317703351,
+            -87
+          ],
+          [
+            2982284165600606194548198218166507233,
+            -92
+          ]
+        ],
+        "hardy_signs": [
+          1,
+          -1
+        ],
+        "height": [
+          [
+            3202203239658312950839881210687655410996871167,
+            -122
+          ],
+          [
+            3202203239658312950839881210687655412070612993,
+            -122
+          ]
+        ],
+        "height_decimal": "[602267490.944507924190745133419982241 +/- 4.91e-28]"
+      },
+      "phase_excluded": 479,
+      "phase_minimum_separating_squared_gap": [
+        212466308606731,
+        212466308606732
+      ],
+      "component_survivors": [
+        {
+          "status": "outside",
+          "boxes_examined": 5,
+          "boxes_excluded": 3,
+          "unresolved_boxes_theta23_theta13": [],
+          "p": 31,
+          "q": 379,
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "light_moduli_squared": [
+            [
+              949370708012722525,
+              949370708012722526
+            ],
+            [
+              50548487603243708,
+              50548487603243709
+            ],
+            [
+              80804384033766,
+              80804384033767
+            ]
+          ],
+          "cos_delta_exclusion": {
+            "allowed_cos_delta_lower_ticks": 39750512466731572906220030,
+            "cells": [
+              {
+                "theta23_theta13": [
+                  [
+                    "0.04233",
+                    "0.04275"
+                  ],
+                  [
+                    "0.00369",
+                    "0.00385"
+                  ]
+                ],
+                "cos_delta_upper_ticks": 37569377856125833799249113
+              },
+              {
+                "theta23_theta13": [
+                  [
+                    "0.04275",
+                    "0.04317"
+                  ],
+                  [
+                    "0.00369",
+                    "0.00377"
+                  ]
+                ],
+                "cos_delta_upper_ticks": 39001111597809999793936151
+              },
+              {
+                "theta23_theta13": [
+                  [
+                    "0.04275",
+                    "0.04317"
+                  ],
+                  [
+                    "0.00377",
+                    "0.00385"
+                  ]
+                ],
+                "cos_delta_upper_ticks": 38990802275621995331649172
+              }
+            ]
+          }
+        }
+      ],
+      "status": "outside",
+      "clocks": {
+        "u": [
+          97213736899854510321444510,
+          97213736899854510321444511
+        ],
+        "d": [
+          -9337953553983591202,
+          -9337953553983591201
+        ],
+        "lift": 5336817
+      },
+      "dynamics": {
+        "K_req_absolute_upper_ticks": 336432699326692619904700028,
+        "outward_slope_strict_lower_ticks": 35641596099256062458,
+        "signed_derivative": "negative",
+        "descent_direction": "increase d"
+      },
+      "gauge": {
+        "log_scale": "26.90320645",
+        "top_band": [
+          "0.8573",
+          "0.8659"
+        ],
+        "D12": [
+          4393122718643487993952,
+          11031111813281776365665
+        ],
+        "D23": [
+          -14202976551077821350008,
+          744232431557999525769
+        ],
+        "spread_upper_ticks": 14202976526427804487625,
+        "published_spread_cap": "0.0001421",
+        "grid_spread_error_strict_upper": "4e-8"
+      }
+    },
+    {
+      "ordinal": 2852211511,
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "32a07d2270399ed20447eff0fbadfecd4c3d6b36",
+        "recounted": true,
+        "outer": [
+          17625332364500365475840,
+          17625332365050121289728
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          2852211510,
+          2852211511
+        ],
+        "inner": [
+          [
+            310068126055256540103252196749042973,
+            -88
+          ],
+          [
+            2480545008442052320826017573992343785,
+            -91
+          ]
+        ],
+        "hardy_signs": [
+          -1,
+          1
+        ],
+        "height": [
+          [
+            2663464921878664657267161296554594176667222015,
+            -121
+          ],
+          [
+            2663464921878664657267161296554594177740963841,
+            -121
+          ]
+        ],
+        "height_decimal": "[1001884150.170142599467515919227353638 +/- 2.72e-28]"
+      },
+      "phase_excluded": 480,
+      "phase_minimum_separating_squared_gap": [
+        58249211616292,
+        58249211616293
+      ],
+      "component_survivors": [],
+      "status": "outside",
+      "clocks": {
+        "u": [
+          66082244122865152317109309,
+          66082244122865152317109310
+        ],
+        "d": [
+          9341523259547707497,
+          9341523259547707498
+        ],
+        "lift": 8877903
+      },
+      "dynamics": {
+        "K_req_absolute_upper_ticks": 336304137244752751451418558,
+        "outward_slope_strict_lower_ticks": 35667230797458983119,
+        "signed_derivative": "positive",
+        "descent_direction": "decrease d"
+      },
+      "gauge": {
+        "log_scale": "26.90320645",
+        "top_band": [
+          "0.8573",
+          "0.8659"
+        ],
+        "D12": [
+          -3883231593406818249037,
+          2754722176121892935348
+        ],
+        "D23": [
+          -7014254461535801089153,
+          7932957124743554360192
+        ],
+        "spread_upper_ticks": 10897486022574317010975,
+        "published_spread_cap": "0.0001090",
+        "grid_spread_error_strict_upper": "4e-8"
+      }
+    }
+  ]
+}
