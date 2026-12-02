@@ -1,4 +1,4 @@
-"""Detect the lowest informative moment in a fixed native (6,6,6) schedule.
+"""Find the lowest total moment degree identifying every partition law in a fixed native (6,6,6) schedule.
 
 Once per batch draw one unknown partition of the six labeled clocks. Reset the
 known frame and independently redraw all block heights and offsets each trial.
