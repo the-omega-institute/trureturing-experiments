@@ -148,6 +148,18 @@
         "multiplicity_vector_sha256": "42ea353427092f7e00b2a9ab799b9963fcd04da8057a394766b70f67000c7134"
       }
     },
+    "minimum_ordinary_trace": {
+      "raw_aligned_polynomial_at_i_mod_361": [
+        95,
+        266
+      ],
+      "raw_top_coefficient_mod_841": 406,
+      "raw_aligned_coefficient_gcd": 551,
+      "dimension_factorization": "29^12788 * 19^17660",
+      "dimension_decimal_digits": 41284,
+      "ground_multiplicity_lower_bound": "7^609 * 19^(28*609-1)",
+      "ground_multiplicity_lower_bound_decimal_digits": 22319
+    },
     "neutral_trace_total_variation_upper_bound": "27/(29^12788 * (19^609)^14)"
   },
   "small_models": [
@@ -163,6 +175,11 @@
       "quotient_states_enumerated": 20577,
       "labeled_states_enumerated": 61731,
       "joint_sectors": 9,
+      "shell_divisor_checked": null,
+      "occupied_sink_counts": [
+        1,
+        2
+      ],
       "odd_roles_at_maximum": [
         0
       ],
@@ -181,6 +198,12 @@
       "quotient_states_enumerated": 421875,
       "labeled_states_enumerated": 0,
       "joint_sectors": 207,
+      "shell_divisor_checked": null,
+      "occupied_sink_counts": [
+        1,
+        2,
+        3
+      ],
       "odd_roles_at_maximum": [
         1
       ],
@@ -199,6 +222,11 @@
       "quotient_states_enumerated": 15625,
       "labeled_states_enumerated": 0,
       "joint_sectors": 9,
+      "shell_divisor_checked": null,
+      "occupied_sink_counts": [
+        1,
+        2
+      ],
       "odd_roles_at_maximum": [
         1,
         2,
@@ -219,12 +247,43 @@
       "quotient_states_enumerated": 546875,
       "labeled_states_enumerated": 0,
       "joint_sectors": 9,
+      "shell_divisor_checked": null,
+      "occupied_sink_counts": [
+        1,
+        2
+      ],
       "odd_roles_at_maximum": [
         1,
         2,
         3,
         4,
         5
+      ],
+      "largest_fft_error_lt": "1e-8",
+      "largest_fft_error_ceil_in_units_1e_12": 0
+    },
+    {
+      "p": 5,
+      "sources": 5,
+      "copies": 1,
+      "shell_weights": [
+        1,
+        2,
+        0
+      ],
+      "quotient_states_enumerated": 151875,
+      "labeled_states_enumerated": 0,
+      "joint_sectors": 32,
+      "shell_divisor_checked": 3,
+      "occupied_sink_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "odd_roles_at_maximum": [
+        2
       ],
       "largest_fft_error_lt": "1e-8",
       "largest_fft_error_ceil_in_units_1e_12": 0

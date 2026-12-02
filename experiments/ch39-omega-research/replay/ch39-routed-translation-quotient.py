@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import product
 import json
-from math import comb, gcd
+from math import comb, factorial, gcd
 from pathlib import Path
 
 import numpy as np
@@ -83,7 +83,7 @@ def charge(route, shell, tags, sources, copies):
     return tuple(counts)
 
 
-def small_model(p, sources, copies, weights, compare_labeled_trace=False):
+def small_model(p, sources, copies, weights, compare_labeled_trace=False, shell_divisor=None):
     n = p - 1
     generator = next(
         a for a in range(2, p) if len({pow(a, k, p) for k in range(n)}) == n
@@ -94,6 +94,13 @@ def small_model(p, sources, copies, weights, compare_labeled_trace=False):
     batches = tuple(product(range(len(tags)), repeat=copies))
     marks = sources * copies
     routes = tuple((0,) + tail for tail in product(range(p), repeat=marks - 1))
+    occupancies = {len(set(route)) for route in routes}
+    if shell_divisor is not None:
+        require(shell_divisor == len(tags) and gcd(shell_divisor, p * n) == 1
+                and factorial(p) % shell_divisor == 0,
+                "small-model divisor must meet the shell and orbit count conditions")
+        require(p in occupancies and min(occupancies) < p,
+                "small model must cover empty sinks and full occupancy")
     orbit_counts = defaultdict(Counter)
     histogram = Counter()
     for route in routes:
@@ -145,6 +152,14 @@ def small_model(p, sources, copies, weights, compare_labeled_trace=False):
                 "cycle enumeration disagrees with a joint fixed-point formula")
         require(enumerated == character_multiplicities(theoretical),
                 "enumerated spectrum disagrees with exact Fourier coefficients")
+        if shell_divisor is not None:
+            require(all(count % shell_divisor == 0 for count in theoretical.values()),
+                    "a joint fixed trace is not divisible by the shell size")
+            reduced_traces = {d: count // shell_divisor for d, count in theoretical.items()}
+            require(character_multiplicities(reduced_traces)
+                    == [count // shell_divisor for count in enumerated]
+                    and all(count % shell_divisor == 0 for count in enumerated),
+                    "joint character multiplicities do not scale by the shell size")
         fft = np.fft.fft(trace) / n
         error = float(np.max(np.abs(fft - enumerated)))
         max_fft_error = max(max_fft_error, error)
@@ -158,6 +173,12 @@ def small_model(p, sources, copies, weights, compare_labeled_trace=False):
     require(set(odd_by_charge) == {maximum}, "unexpected odd joint sector")
     require(total_traces == fixed_traces(p, len(batches), sum(histogram.values()), len(batches)),
             "joint trace census does not recover the total")
+    aligned = Counter()
+    for readout, count in histogram.items():
+        aligned[sum(readout[::3]) % 4] += p * count
+    require(gaussian_trace(p, copies, marks, weights[0], sum(weights) - weights[0], 19**2)
+            == ((aligned[0] - aligned[2]) % 19**2, (aligned[1] - aligned[3]) % 19**2),
+            "Gaussian evaluation disagrees with enumerated aligned loads")
     return {
         "p": p,
         "sources": sources,
@@ -166,10 +187,44 @@ def small_model(p, sources, copies, weights, compare_labeled_trace=False):
         "quotient_states_enumerated": sum(histogram.values()),
         "labeled_states_enumerated": sum(histogram.values()) * p if compare_labeled_trace else 0,
         "joint_sectors": len(histogram),
+        "shell_divisor_checked": shell_divisor,
+        "occupied_sink_counts": sorted(occupancies),
         "odd_roles_at_maximum": odd_by_charge[maximum],
         "largest_fft_error_lt": "1e-8",
         "largest_fft_error_ceil_in_units_1e_12": int(np.ceil(max_fft_error * 1e12)),
     }
+
+
+def gaussian_power(real, imag, exponent, modulus):
+    """Exponentiate real + i*imag over Z/modulus with i*i = -1."""
+    x, y = 1, 0
+    while exponent:
+        if exponent % 2:
+            x, y = (x * real - y * imag) % modulus, (x * imag + y * real) % modulus
+        real, imag = (real * real - imag * imag) % modulus, 2 * real * imag % modulus
+        exponent //= 2
+    return x, y
+
+
+def gaussian_trace(receivers, copies, marks, low, high, modulus):
+    """Evaluate the unnormalized aligned polynomial at i by sink residue counts."""
+    weights = [0] * 4
+    for k in range(copies + 1):
+        weights[k % 4] += comb(copies, k) * pow(low, k, modulus) * pow(high, copies - k, modulus)
+    weights = [value % modulus for value in weights]
+    powers = [[pow(weight, k, modulus) for k in range(receivers + 1)] for weight in weights]
+    real = imag = 0
+    for n0 in range(receivers + 1):
+        for n1 in range(receivers - n0 + 1):
+            remaining = receivers - n0 - n1
+            for n2 in range(remaining + 1):
+                n3 = remaining - n2
+                multiplicity = comb(receivers, n0) * comb(receivers - n0, n1) * comb(remaining, n2)
+                weight = multiplicity * powers[0][n0] * powers[1][n1] * powers[2][n2] * powers[3][n3]
+                x, y = gaussian_power(n0 - n2, n1 - n3, marks, modulus)
+                real = (real + weight * x) % modulus
+                imag = (imag + weight * y) % modulus
+    return real, imag
 
 
 def full_model():
@@ -196,6 +251,13 @@ def full_model():
                         for d, value in traces.items()) % (2 * n) for j in range(n)]
         require(residues == [n * (value % 2) for value in ramanujan_result],
                 "modular and exact calculations disagree")
+        require(all(count % 19 == 0 for count in traces.values()),
+                "a full-model fixed trace is not divisible by 19")
+        reduced_traces = {d: count // 19 for d, count in traces.items()}
+        reduced = character_multiplicities(reduced_traces)
+        require([19 * value for value in reduced] == ramanujan_result
+                and [value % 2 for value in reduced] == [value % 2 for value in ramanujan_result],
+                "division by 19 changed a normalized character weight or parity")
         encoded = b"".join(
             value.to_bytes((dimension.bit_length() + 7) // 8, "big") for value in ramanujan_result
         )
@@ -216,6 +278,26 @@ def full_model():
     nonidentity_sum = sum(ramanujan(d, 0) * count
                           for d, count in all_traces.items() if d != 1)
     require(0 < nonidentity_sum <= 27 * b**15, "invalid neutral trace deviation bound")
+    # The aligned raw polynomial's coefficient gcd divides its value at 1.
+    # The universal construction gives 29*19. These two residues exclude both squares.
+    top_coefficient = p * maximum_dimension
+    gaussian = gaussian_trace(p, copies, marks, 7, 12, 19**2)
+    require(gaussian == (95, 266) and top_coefficient % p**2 == 406,
+            "aligned coefficient divisibility witnesses differ")
+    require(all(value % 19 == 0 for value in gaussian)
+            and any(value % 19**2 for value in gaussian)
+            and top_coefficient % p == 0 and top_coefficient % p**2 != 0,
+            "aligned coefficient gcd is not forced to be 29*19")
+    minimum_dimension, remainder = divmod(dimension, 19)
+    require(remainder == 0 and minimum_dimension == p**12788 * 19**17660,
+            "unexpected minimum dimension")
+    ground_multiplicity, remainder = divmod(top_coefficient, p * 19)
+    ground_lower_bound = active_max * b**(p - 1) // 19
+    require(remainder == 0 and ground_multiplicity >= ground_lower_bound,
+            "minimum trace ground multiplicity misses the single-sink lower bound")
+    require(10**41283 <= minimum_dimension < 10**41284
+            and 10**22318 <= ground_lower_bound < 10**22319,
+            "decimal digit counts differ")
     return {
         "p": p,
         "sources": sources,
@@ -226,6 +308,15 @@ def full_model():
         "quotient_dimension_bits": dimension.bit_length(),
         "maximum_charge_per_source": [copies * copies, 0, 0],
         "integer_certificates": rows,
+        "minimum_ordinary_trace": {
+            "raw_aligned_polynomial_at_i_mod_361": gaussian,
+            "raw_top_coefficient_mod_841": top_coefficient % p**2,
+            "raw_aligned_coefficient_gcd": p * 19,
+            "dimension_factorization": "29^12788 * 19^17660",
+            "dimension_decimal_digits": 41284,
+            "ground_multiplicity_lower_bound": "7^609 * 19^(28*609-1)",
+            "ground_multiplicity_lower_bound_decimal_digits": 22319,
+        },
         "neutral_trace_total_variation_upper_bound": "27/(29^12788 * (19^609)^14)",
     }
 
@@ -269,6 +360,7 @@ def main():
         small_model(3, 2, 2, (1, 2, 2)),
         small_model(5, 2, 1, (1, 2, 2)),
         small_model(7, 2, 1, (1, 2, 2)),
+        small_model(5, 5, 1, (1, 2, 0), shell_divisor=3),
     ]
     full = full_model()
     certificate = json.dumps({"full_model": full, "small_models": small}, indent=2) + "\n"
