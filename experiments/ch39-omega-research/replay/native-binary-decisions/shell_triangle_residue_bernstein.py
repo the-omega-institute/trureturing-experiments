@@ -8,34 +8,42 @@ ctx.prec=168
 K=276
 grid=8192
 N=int(argv[2]) if len(argv)>2 else 4000
-end=int((freq*K).exp().upper().floor().unique_fmpz())+2
-sieve=bytearray([1])*(end+1)
-for p in range(2,isqrt(end)+1):
-    if sieve[p]:sieve[p*p::p]=bytes((end-p*p)//p+1)
-other={}
-for p in range(2,isqrt(end)+1):
-    if sieve[p]:
-        n=p*p
-        while n<=end:
-            other[n]=p
-            n*=p
-mu=[arb(1)];a=b=arb(0);n=2
-for k in range(1,K+1):
-    t=k*freq; exp_t=t.exp()
-    ceil=int(exp_t.upper().floor().unique_fmpz())
-    assert ceil<exp_t<ceil+1
-    while n<=ceil:
-        p=n if sieve[n] else other.get(n,0)
-        if p:
-            value=arb(p).log()/arb(n).sqrt()
-            a+=value; b+=value*arb(n).log()
-        n+=1
-    z=(-2*t).exp()
-    psi=4*((t/2).exp()+(-t/2).exp()-2)-(t*a-b)
-    psi+=t/2*((arb(1)/4).digamma()-arb.pi().log())
-    psi+=(arb(2).zeta(arb(1)/4)-(-t/2).exp()*acb(z).lerch_phi(2,arb(1)/4).real)/4
-    mu.append(1-psi/(2*mass))
-assert all(abs(t)<1 for t in mu[1:])
+
+
+def prime_moments(cutoff):
+    """Return the first cosine moments of the full inverse-square ordinate prior."""
+    end=int((freq*cutoff).exp().upper().floor().unique_fmpz())+2
+    sieve=bytearray([1])*(end+1)
+    for p in range(2,isqrt(end)+1):
+        if sieve[p]:sieve[p*p::p]=bytes((end-p*p)//p+1)
+    other={}
+    for p in range(2,isqrt(end)+1):
+        if sieve[p]:
+            n=p*p
+            while n<=end:
+                other[n]=p
+                n*=p
+    mu=[arb(1)];a=b=arb(0);n=2
+    for k in range(1,cutoff+1):
+        t=k*freq; exp_t=t.exp()
+        ceil=int(exp_t.upper().floor().unique_fmpz())
+        assert ceil<exp_t<ceil+1
+        while n<=ceil:
+            p=n if sieve[n] else other.get(n,0)
+            if p:
+                value=arb(p).log()/arb(n).sqrt()
+                a+=value; b+=value*arb(n).log()
+            n+=1
+        z=(-2*t).exp()
+        psi=4*((t/2).exp()+(-t/2).exp()-2)-(t*a-b)
+        psi+=t/2*((arb(1)/4).digamma()-arb.pi().log())
+        psi+=(arb(2).zeta(arb(1)/4)-(-t/2).exp()*acb(z).lerch_phi(2,arb(1)/4).real)/4
+        mu.append(1-psi/(2*mass))
+    assert all(abs(t)<1 for t in mu[1:])
+    return mu
+
+
+mu=prime_moments(K)
 limits=[(arb('.003731')**2,arb('.003733')**2),(arb('.04182')**2,arb('.04184')**2),
         (arb('.22500')**2,arb('.22502')**2),(arb('.00003079'),arb('.00003081'))]
 centers=[(lo+hi)/2 for lo,hi in limits]
@@ -62,11 +70,13 @@ for start in range(1,keep+1,256):
         vals.append(horner(P,c)*((1-c*c)/horner(D,c)).sqrt())
         atoms.append((prior,(1+c)/2,[v-ref for v,ref in zip(vals,centers)]))
 print('residual mass',mu[0].str(10),flush=True)
-def Fourier(row,degree,cap=0):
+def Fourier(row,degree,cap=0,moments=None):
+    moments = mu if moments is None else moments
+    cutoff = len(moments)
     transform=acb.dft(row+row[-2:0:-1])
-    s=mu[0]*transform[0].real+2*sum(v.real*m for v,m in zip(transform[1:K+1],mu[1:]))
-    tail=2*sum(abs(v.real) for v in transform[K+1:degree+1])
-    return (s+arb(0,mu[0]*tail))/grid+arb(0,mu[0]*cap)
+    s=moments[0]*transform[0].real+2*sum(v.real*m for v,m in zip(transform[1:cutoff],moments[1:]))
+    tail=2*sum(abs(v.real) for v in transform[cutoff:degree+1])
+    return (s+arb(0,moments[0]*tail))/grid+arb(0,moments[0]*cap)
 @cache
 def read(s,r,allrows):
     n=s+r
