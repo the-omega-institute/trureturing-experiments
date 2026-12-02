@@ -1,0 +1,442 @@
+{
+  "combined_prefix": {
+    "height": 110000000,
+    "k_inclusive": [
+      0,
+      974732
+    ],
+    "positive_nontrivial_zeros_with_multiplicity": 274477426,
+    "prior_census_commit": "7fe79f9f661c9a912b0e4032456c2ff514ee2810",
+    "signed_closed_window_hits": 0
+  },
+  "direct_extension": {
+    "complete_prefix_excluded": false,
+    "cutoff_count_guard_denominator": 16777216,
+    "cutoff_guard_counts": [
+      274477426,
+      274477426,
+      274477426
+    ],
+    "first_hit_in_segment": null,
+    "flint_version": "3.6.0",
+    "height": 110000000,
+    "last_box_below_cutoff": true,
+    "last_k": 974732,
+    "lowest_guard_counts": [
+      0,
+      0
+    ],
+    "methods": {
+      "signed_zeta_boxes": 10834,
+      "split_cells": 5417,
+      "whole_zeta_cells": 83195
+    },
+    "next_box_above_cutoff": true,
+    "precision_bits": 144,
+    "prefix_count_with_multiplicity": 274477426,
+    "python_flint_version": "0.9.0",
+    "searched_k_inclusive": [
+      886121,
+      974732
+    ],
+    "slope_ball": "[0.00886120715503108594440810768989877334 +/- 4.81e-39]",
+    "status": "excluded",
+    "vH_ball": "[974732.78705341945388489185 +/- 4.12e-21]",
+    "window_denominator": 1000000000000000,
+    "window_numerators": [
+      [
+        -6790273,
+        -6790266
+      ],
+      [
+        6790266,
+        6790273
+      ]
+    ]
+  },
+  "direct_prefix": {
+    "complete_prefix_excluded": true,
+    "cutoff_count_guard_denominator": 16777216,
+    "cutoff_guard_counts": [
+      21136125,
+      21136125,
+      21136125
+    ],
+    "first_hit_in_segment": null,
+    "flint_version": "3.6.0",
+    "height": 10000000,
+    "last_box_below_cutoff": true,
+    "last_k": 88612,
+    "lowest_guard_counts": [
+      0,
+      0
+    ],
+    "methods": {
+      "signed_zeta_boxes": 3304,
+      "split_cells": 1652,
+      "whole_zeta_cells": 86960,
+      "zero_cell_strip_count": 1
+    },
+    "next_box_above_cutoff": true,
+    "precision_bits": 144,
+    "prefix_count_with_multiplicity": 21136125,
+    "python_flint_version": "0.9.0",
+    "searched_k_inclusive": [
+      0,
+      88612
+    ],
+    "slope_ball": "[0.00886120715503108594440810768989877334 +/- 4.81e-39]",
+    "status": "excluded",
+    "vH_ball": "[88612.071550310859444081077 +/- 1.02e-22]",
+    "window_denominator": 1000000000000000,
+    "window_numerators": [
+      [
+        -6790273,
+        -6790266
+      ],
+      [
+        6790266,
+        6790273
+      ]
+    ]
+  },
+  "direct_prefix_segments": [
+    {
+      "complete_prefix_excluded": false,
+      "cutoff_count_guard_denominator": 16777216,
+      "cutoff_guard_counts": [
+        21136125,
+        21136125,
+        21136125
+      ],
+      "first_hit_in_segment": null,
+      "flint_version": "3.6.0",
+      "height": 10000000,
+      "last_box_below_cutoff": true,
+      "last_k": 88612,
+      "lowest_guard_counts": [
+        0,
+        0
+      ],
+      "methods": {
+        "signed_zeta_boxes": 1306,
+        "split_cells": 653,
+        "whole_zeta_cells": 43653,
+        "zero_cell_strip_count": 1
+      },
+      "next_box_above_cutoff": true,
+      "precision_bits": 144,
+      "prefix_count_with_multiplicity": 21136125,
+      "python_flint_version": "0.9.0",
+      "searched_k_inclusive": [
+        0,
+        44306
+      ],
+      "slope_ball": "[0.00886120715503108594440810768989877334 +/- 4.81e-39]",
+      "status": "excluded",
+      "vH_ball": "[88612.071550310859444081077 +/- 1.02e-22]",
+      "window_denominator": 1000000000000000,
+      "window_numerators": [
+        [
+          -6790273,
+          -6790266
+        ],
+        [
+          6790266,
+          6790273
+        ]
+      ]
+    },
+    {
+      "complete_prefix_excluded": false,
+      "cutoff_count_guard_denominator": 16777216,
+      "cutoff_guard_counts": [
+        21136125,
+        21136125,
+        21136125
+      ],
+      "first_hit_in_segment": null,
+      "flint_version": "3.6.0",
+      "height": 10000000,
+      "last_box_below_cutoff": true,
+      "last_k": 88612,
+      "lowest_guard_counts": [
+        0,
+        0
+      ],
+      "methods": {
+        "signed_zeta_boxes": 1998,
+        "split_cells": 999,
+        "whole_zeta_cells": 43307
+      },
+      "next_box_above_cutoff": true,
+      "precision_bits": 144,
+      "prefix_count_with_multiplicity": 21136125,
+      "python_flint_version": "0.9.0",
+      "searched_k_inclusive": [
+        44307,
+        88612
+      ],
+      "slope_ball": "[0.00886120715503108594440810768989877334 +/- 4.81e-39]",
+      "status": "excluded",
+      "vH_ball": "[88612.071550310859444081077 +/- 1.02e-22]",
+      "window_denominator": 1000000000000000,
+      "window_numerators": [
+        [
+          -6790273,
+          -6790266
+        ],
+        [
+          6790266,
+          6790273
+        ]
+      ]
+    }
+  ],
+  "prior_census_comparison": {
+    "all_17_wide_hits_outside_signed_windows": [
+      {
+        "d_ball": "[-1.87334035640566e-9 +/- 7.57e-24]",
+        "height_guard_numerators": [
+          272484994476216823188820224579,
+          272484994476216823188820224582
+        ],
+        "k": 511300,
+        "ordinal": 138053051,
+        "strip_counts": [
+          138053050,
+          138053051
+        ]
+      },
+      {
+        "d_ball": "[-5.40830732780509e-9 +/- 5.92e-24]",
+        "height_guard_numerators": [
+          148366560653588811494805945041,
+          148366560653588811494805945044
+        ],
+        "k": 278400,
+        "ordinal": 72129444,
+        "strip_counts": [
+          72129443,
+          72129444
+        ]
+      },
+      {
+        "d_ball": "[1.036677757032386e-8 +/- 4.80e-24]",
+        "height_guard_numerators": [
+          88629301733528653217067165556,
+          88629301733528653217067165559
+        ],
+        "k": 166307,
+        "ordinal": 41548776,
+        "strip_counts": [
+          41548775,
+          41548776
+        ]
+      },
+      {
+        "d_ball": "[-1.274620158306744e-8 +/- 6.65e-24]",
+        "height_guard_numerators": [
+          468588389434926936304473667634,
+          468588389434926936304473667637
+        ],
+        "k": 879275,
+        "ordinal": 245969563,
+        "strip_counts": [
+          245969562,
+          245969563
+        ]
+      },
+      {
+        "d_ball": "[1.486392224194644e-8 +/- 3.31e-24]",
+        "height_guard_numerators": [
+          265349117151669413551663973188,
+          265349117151669413551663973191
+        ],
+        "k": 497910,
+        "ordinal": 134200379,
+        "strip_counts": [
+          134200378,
+          134200379
+        ]
+      },
+      {
+        "d_ball": "[-1.713437922029948e-8 +/- 3.15e-24]",
+        "height_guard_numerators": [
+          427516858916069503337524450122,
+          427516858916069503337524450125
+        ],
+        "k": 802207,
+        "ordinal": 223088767,
+        "strip_counts": [
+          223088766,
+          223088767
+        ]
+      },
+      {
+        "d_ball": "[-2.152372757177095e-8 +/- 6.23e-24]",
+        "height_guard_numerators": [
+          93587111050213428305232253977,
+          93587111050213428305232253980
+        ],
+        "k": 175610,
+        "ordinal": 44044639,
+        "strip_counts": [
+          44044638,
+          44044639
+        ]
+      },
+      {
+        "d_ball": "[-2.521225463440908e-8 +/- 3.31e-24]",
+        "height_guard_numerators": [
+          332517494325167817760254786558,
+          332517494325167817760254786561
+        ],
+        "k": 623947,
+        "ordinal": 170699532,
+        "strip_counts": [
+          170699531,
+          170699532
+        ]
+      },
+      {
+        "d_ball": "[-4.115457875080511e-8 +/- 7.79e-24]",
+        "height_guard_numerators": [
+          393253989241009220398931150945,
+          393253989241009220398931150948
+        ],
+        "k": 737915,
+        "ordinal": 204102383,
+        "strip_counts": [
+          204102382,
+          204102383
+        ]
+      },
+      {
+        "d_ball": "[-4.387752011252865e-8 +/- 5.05e-24]",
+        "height_guard_numerators": [
+          470910347426206723446999809547,
+          470910347426206723446999809550
+        ],
+        "k": 883632,
+        "ordinal": 247266845,
+        "strip_counts": [
+          247266844,
+          247266845
+        ]
+      },
+      {
+        "d_ball": "[4.886997869859756e-8 +/- 6.26e-24]",
+        "height_guard_numerators": [
+          290883194093444619253450392763,
+          290883194093444619253450392766
+        ],
+        "k": 545823,
+        "ordinal": 148014940,
+        "strip_counts": [
+          148014939,
+          148014940
+        ]
+      },
+      {
+        "d_ball": "[-5.078363527837369e-8 +/- 7.64e-24]",
+        "height_guard_numerators": [
+          102497098577410426664795101283,
+          102497098577410426664795101286
+        ],
+        "k": 192329,
+        "ordinal": 48552071,
+        "strip_counts": [
+          48552070,
+          48552071
+        ]
+      },
+      {
+        "d_ball": "[5.340207034079175e-8 +/- 7.02e-24]",
+        "height_guard_numerators": [
+          131040607875508863075640379228,
+          131040607875508863075640379231
+        ],
+        "k": 245889,
+        "ordinal": 63157891,
+        "strip_counts": [
+          63157890,
+          63157891
+        ]
+      },
+      {
+        "d_ball": "[-5.384360455825248e-8 +/- 7.76e-24]",
+        "height_guard_numerators": [
+          208023880694003882825647345510,
+          208023880694003882825647345513
+        ],
+        "k": 390343,
+        "ordinal": 103501720,
+        "strip_counts": [
+          103501719,
+          103501720
+        ]
+      },
+      {
+        "d_ball": "[-5.654481899065821e-8 +/- 3.65e-24]",
+        "height_guard_numerators": [
+          226583023922313978934308342119,
+          226583023922313978934308342122
+        ],
+        "k": 425168,
+        "ordinal": 113388366,
+        "strip_counts": [
+          113388365,
+          113388366
+        ]
+      },
+      {
+        "d_ball": "[-5.676243891493263e-8 +/- 6.44e-24]",
+        "height_guard_numerators": [
+          289321721310760228253952384111,
+          289321721310760228253952384114
+        ],
+        "k": 542893,
+        "ordinal": 147167906,
+        "strip_counts": [
+          147167905,
+          147167906
+        ]
+      },
+      {
+        "d_ball": "[5.771039903594412e-8 +/- 3.19e-24]",
+        "height_guard_numerators": [
+          17780005614500808422225747870,
+          17780005614500808422225747873
+        ],
+        "k": 33363,
+        "ordinal": 7372546,
+        "strip_counts": [
+          7372545,
+          7372546
+        ]
+      }
+    ],
+    "covered_k_inclusive": [
+      0,
+      886120
+    ],
+    "cutoff_guard_counts": [
+      248008025,
+      248008025,
+      248008025
+    ],
+    "extension_starts_at_k": 886121,
+    "height": 100000000,
+    "height_guard_denominator": 4722366482869645213696,
+    "prior_source_sha256": "730d5c87a251ac77b8d6b7c23c0115b4c95de964deb1ff4b7eef887044287376",
+    "wide_radius_cycles": "5.78e-8"
+  },
+  "stdout_sha256": {
+    "base": "f4af55a70f20490d7e087e6a3ed027e9bc9f80d5bc9f14414e683242abdbb256",
+    "extension": "fbd04af300c4dc098426ba00751e7695ed6b5e138b730ae56f029788bed6d09d",
+    "left": "2879eb5cca0dfc91f0d10838c8e19de6be1d53ca385f9dfac3120b70514324cb",
+    "prior": "8bf375f3cb7bd720ec6a2d4ef1bd140b4abef16754d20646485d36cdfd3a72a0",
+    "right": "0d27bff096c7d47ef6916a82d5103ada8df633796bbf20afd028a7fa6d1803ce"
+  }
+}
