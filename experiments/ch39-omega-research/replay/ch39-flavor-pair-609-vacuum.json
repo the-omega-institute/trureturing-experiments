@@ -1,0 +1,92 @@
+{
+  "arb_bits": 256,
+  "source_sha256": {
+    "ch39-flavor-pair-609.py": "242f584f43a088326106f3e6d5f07f4e97e872679e39bd109c82bf45ec63f884",
+    "ch39-flavor-pair-609.json": "d6fc04da46dd05822917fc378a7bb9cda613b86f681d06b48b4fc3381981d884"
+  },
+  "ordinal": 9246927185,
+  "primes": [
+    29,
+    443
+  ],
+  "prime_weights": [
+    "1/2",
+    "1/2"
+  ],
+  "marks_sources_receivers": [
+    609,
+    21,
+    29
+  ],
+  "angle_ticks_per_turn": 100000000000000000000000000,
+  "candidate_angle_ticks": [
+    -681513400165535469,
+    -681513400165535395
+  ],
+  "first_clock_ticks": [
+    68322251773328054468272545,
+    68322251773328054468273083
+  ],
+  "energy_ticks_per_M0_fourth": 1000000000000000000000000,
+  "curvature_ticks_per_unit": 1000000000,
+  "slope_ticks_per_unit": 100000000000000000000,
+  "required_stiffness_ticks": [
+    12292077917,
+    12292077919
+  ],
+  "conditional_at_candidate_curvature_ticks": [
+    1413685296,
+    1413687007
+  ],
+  "candidate_minus_mirror_energy_ticks": [
+    -1892470,
+    -1892469
+  ],
+  "smooth_if_candidate_stationary": {
+    "full_drift_window_nanoturns": [
+      "-93.49",
+      "93.49"
+    ],
+    "zero_minus_candidate_ticks": [
+      11912903,
+      11912905
+    ],
+    "positive_trials_minus_candidate_ticks": {
+      "10.4": [
+        -5524211,
+        -5524209
+      ],
+      "10.5": [
+        -5537254,
+        -5537253
+      ],
+      "10.65": [
+        -5526150,
+        -5526148
+      ]
+    },
+    "competing_local_minimum_open_interval_nanoturns": [
+      "10.4",
+      "10.65"
+    ],
+    "competing_local_minimum_minus_candidate_ticks": [
+      -5621215,
+      -5537253
+    ],
+    "candidate_neighborhood_radius_nanoturns": "0.00002",
+    "candidate_neighborhood_curvature_ticks": [
+      706758914,
+      2077477251
+    ]
+  },
+  "flat_integer_wall": {
+    "candidate_signed_slope_ticks": [
+      -4034910095566,
+      -4034910094595
+    ],
+    "zero_minus_candidate_ticks": [
+      -125579361,
+      -125579360
+    ]
+  }
+}
