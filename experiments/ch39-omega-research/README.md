@@ -13,6 +13,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 完整 609 路由能否与中性磁线稳定同一个半径和 Wilson 角？ | 指定截断中，壁上一次标定 \((a,c)\) 后，在 6.899–6.8995 纳周角盒得正真空能严格联合局部极小，归一半径 Schur 补 \(>0.00034385\)。同系数的充分邻壁固定联络保留正极小。原规范流在移动半径盒的共同能标上全顶带极差 \(<0.000736\)。 | [证明与模型范围](replay/ch39-finite-routed-radion.md) · [Arb 复算](replay/ch39-finite-routed-radion.py) · [研究图](replay/ch39-finite-routed-radion.png) · [下载包](ch39-omega-math-replay.zip) |
 | 同一微温下，609 整路由的两个力读数需要多少普通等权态？ | 在角盒左端的 $x$ 和 $x/2$，同一每标记归一 $N=12789$，两力各用闭容差 $0.001$，精确最小维数为 $\lfloor we^{w+1}+w(w+1)^2\rfloor+2$，是首十二位为 133570406332、末十二位为 831058884653 的 421 位整数，约 $1.3357040633\times10^{420}$。两能级达到，谱由两读数选取。 | [完整整数与证明](replay/ch39-two-force-minimum-ordinary-trace.md) · [1690 位 Arb 复算](replay/ch39-two-force-minimum-ordinary-trace.py) · [任意维的一维极值判据](replay/ch39-routed-two-reading-state-bound.md) |
 | 同时要求对数迹读数时还有什么维数限制？ | 同一归一的两个对数迹各容许 $0.001$ 时，$\log_{10}D>405.24659$。同点对数迹与力各容许 $0.001$ 时，$\log_{10}D>830.37190$。 | [熵界与适用范围](replay/ch39-finite-routing-dimension-stability.md) · [Arb 复算](replay/ch39-finite-routing-dimension-stability.py) |
+| 609 整路由的两力能区分独立十九态壳和配对壳吗？ | 两力各容许 $0.001$，普通等重迹至少需 742 个独立十九态因子。整体固定 609 个位点时，193 个不相交双点块不足，194 个双点块加 221 个单点块达到两个闭窗。双点构造用对角乘积投影。 | [全维极值证明与范围](replay/ch39-nineteen-state-two-force-blocks.md) · [Arb 复算](replay/ch39-nineteen-state-two-force-blocks.py) · [下载包](ch39-omega-math-replay.zip) |
 | 有限路由后的完整迹还能由一个十九态温比复现吗？ | 每源预算 $M$ 时，归一化前的整数迹次数为 $21M^2$，正有理输入可精确求力。在任一开区间，十九态单温势都无法复现该力。$M=609$ 匹配一阶后的二阶差为 $1150920/4851240379$。原弧恢复界给出全有限预算的粗极小角盒。 | [整数迹、单温排除与弧角范围](replay/ch39-finite-routing-integer-trace.md) · [有理复算](replay/ch39-finite-routing-integer-trace.py) |
 | 十九态的各源预算允许自由分流时，等分能由有限谱推出吗？ | 系数一的路由相对熵与谱宽收缩使任意相位在参考半径的 6.8 纳周带内都有唯一 $P_{ba}=1/29$。有限等概标记与每汇壳复本的配分对所有标记数 $N$ 都有单侧误差界。 | [判据与制备](replay/ch39-free-source-routing.md) · [有理证书与穷举](replay/ch39-free-source-routing.py) |
 | 实际零点距十九态最优自由能有多远？ | 高度至 10¹⁰、非零角至 20 纳周，707 个双素数候选盒全部排除，至少一个相位误差严格大于 0.001 周。609 角盒的等权双素数自由能每源差严格大于 1.1257 × 10⁻²¹。有限路由下界与复本数无关。 | [推导与适用范围](replay/ch39-routed-two-prime-energy-gap.md) · [逐盒证书](replay/ch39-routed-two-prime-energy-gap.json) · [复算](replay/ch39-routed-two-prime-energy-gap.py) |
@@ -955,6 +956,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 指定路由相对熵时，21 源在 6.8 纳周带内唯一均分给 29 汇，有限随机路由有统一值误差界
                   待解：无质量自旋二传播子、牛顿常数与真空能的非循环标定
 +-- 十九点迹算术   原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
+                  同两力下，742 个独立十九态因子为锐阈值。固定 609 位点时，194 个不相交对为锐阈值
                   高度 10^9 内，两支原选角窄盒的四个有号闭窗均无实际零点，覆盖前 2,846,548,032 枚计重编号
                   另有更高编号通过较宽规范容差
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
