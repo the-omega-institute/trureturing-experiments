@@ -1,0 +1,1744 @@
+{
+  "summary": {
+    "ordinals": 83,
+    "windows": 332,
+    "new_prefixes_per_ordinal": 586081,
+    "maximum_block_envelope": "[0.032902544741100 +/- 9.69e-17]",
+    "large_cutoff": 10000000,
+    "large_cutoff_modulus_bound": "0.402"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "indices": [
+        0,
+        2
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 620326955,
+          "winding": 2100106,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02871640033848106 +/- 4.48e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1214168562,
+          "winding": 3958019,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02876985302179305 +/- 2.57e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "indices": [
+        2,
+        5
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 1307767803,
+          "winding": 4245698,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02857752038610007 +/- 4.15e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1312004631,
+          "winding": 4258694,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02848237179818134 +/- 3.74e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1699576995,
+          "winding": 5439150,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02668041180098336 +/- 5.96e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "indices": [
+        5,
+        8
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 1799295591,
+          "winding": 5740487,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02821093767216302 +/- 2.92e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1799879523,
+          "winding": 5742249,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03081869815298111 +/- 4.07e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1875332677,
+          "winding": 5969684,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02680444946270590 +/- 2.66e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "indices": [
+        8,
+        11
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 1974441618,
+          "winding": 6267716,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03050717940844320 +/- 1.20e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2006067121,
+          "winding": 6362655,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02832058703799200 +/- 2.06e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2007058215,
+          "winding": 6365629,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03145529056946733 +/- 6.74e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "indices": [
+        11,
+        13
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 2261580801,
+          "winding": 7127010,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02914677848235469 +/- 3.38e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2313679241,
+          "winding": 7282305,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02907511522453942 +/- 1.42e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "indices": [
+        13,
+        16
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 2384494469,
+          "winding": 7493108,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03160796063317759 +/- 3.49e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2490990770,
+          "winding": 7809534,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02796251185440691 +/- 3.38e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2592213798,
+          "winding": 8109659,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03087071903865914 +/- 9.30e-20]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "indices": [
+        16,
+        19
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 2671734878,
+          "winding": 8345023,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02874622887597716 +/- 2.29e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2757305766,
+          "winding": 8597900,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02715619699232727 +/- 3.72e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2966080464,
+          "winding": 9213239,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03222400949094921 +/- 3.87e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "indices": [
+        19,
+        22
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 2999145035,
+          "winding": 9310490,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02901415734725965 +/- 1.36e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3061842200,
+          "winding": 9494751,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03034516909742153 +/- 1.82e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3066566643,
+          "winding": 9508628,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03091264546048653 +/- 5.5e-21]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "indices": [
+        22,
+        24
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3103438396,
+          "winding": 9616894,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02739535816276227 +/- 4.68e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3120062138,
+          "winding": 9665685,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02892030055871375 +/- 4.70e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 10,
+      "indices": [
+        24,
+        27
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3137178060,
+          "winding": 9715907,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02800666740447121 +/- 2.58e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3199300830,
+          "winding": 9898075,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02632499629266815 +/- 2.28e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3297339143,
+          "winding": 10185204,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02992510786021433 +/- 1.47e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 11,
+      "indices": [
+        27,
+        30
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3318756193,
+          "winding": 10247872,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02627159149621886 +/- 4.70e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3344737031,
+          "winding": 10323867,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02781897804325806 +/- 3.72e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3359614857,
+          "winding": 10367372,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02907482975889520 +/- 2.90e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 12,
+      "indices": [
+        30,
+        33
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3444913005,
+          "winding": 10616613,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02744749632860883 +/- 2.10e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3459812635,
+          "winding": 10660118,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02983305160754896 +/- 1.15e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3485129958,
+          "winding": 10734020,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02678136563194622 +/- 2.18e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 13,
+      "indices": [
+        33,
+        35
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3800928547,
+          "winding": 11653670,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02910776079486167 +/- 4.31e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3822800013,
+          "winding": 11717219,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02832540950775727 +/- 1.05e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 14,
+      "indices": [
+        35,
+        38
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 3843881622,
+          "winding": 11778456,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02866559983167184 +/- 2.54e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3902036795,
+          "winding": 11947297,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02849373149904817 +/- 4.00e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3953209485,
+          "winding": 12095763,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02630053320810382 +/- 1.49e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 15,
+      "indices": [
+        38,
+        41
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4005630715,
+          "winding": 12247753,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02794041333609035 +/- 2.28e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4032043878,
+          "winding": 12324298,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02938051239548781 +/- 3.59e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4337943836,
+          "winding": 13209034,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02936728816889503 +/- 2.07e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 16,
+      "indices": [
+        41,
+        44
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4419733391,
+          "winding": 13445060,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03137099996629504 +/- 2.62e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4469346732,
+          "winding": 13588128,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02693283731423878 +/- 2.54e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4487725056,
+          "winding": 13641105,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02658882643809986 +/- 1.85e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 17,
+      "indices": [
+        44,
+        47
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4497354711,
+          "winding": 13668859,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02794672825610968 +/- 5.15e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4533896491,
+          "winding": 13774151,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02755451600765607 +/- 1.13e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4544984189,
+          "winding": 13806091,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02766406572748825 +/- 3.63e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 18,
+      "indices": [
+        47,
+        49
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4548884292,
+          "winding": 13817325,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03281269765362570 +/- 3.77e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4605684120,
+          "winding": 13980880,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02978757100496637 +/- 4.31e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 19,
+      "indices": [
+        49,
+        52
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4621486747,
+          "winding": 14026366,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02761362067124994 +/- 2.44e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4624471708,
+          "winding": 14034957,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02796259189897154 +/- 2.10e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4625696156,
+          "winding": 14038481,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02803598701927900 +/- 3.90e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 20,
+      "indices": [
+        52,
+        55
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4669485805,
+          "winding": 14164479,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02658968750629142 +/- 1.43e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4677296508,
+          "winding": 14186947,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02715382702743333 +/- 4.57e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4728618321,
+          "winding": 14334532,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02613250794188611 +/- 4.04e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 21,
+      "indices": [
+        55,
+        58
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4794265518,
+          "winding": 14523198,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03031745869662141 +/- 1.43e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4839857127,
+          "winding": 14654151,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03136147308839449 +/- 4.10e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4914751570,
+          "winding": 14869140,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03149255712715879 +/- 2.12e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 22,
+      "indices": [
+        58,
+        60
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4922274803,
+          "winding": 14890727,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02852125853894014 +/- 4.41e-20]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4931142254,
+          "winding": 14916169,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03061659933145207 +/- 1.92e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 23,
+      "indices": [
+        60,
+        63
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 4982903493,
+          "winding": 15064635,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03035364877733047 +/- 1.15e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5001148888,
+          "winding": 15116950,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02955994055010325 +/- 4.97e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5022817402,
+          "winding": 15179068,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02954864231069042 +/- 3.08e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 24,
+      "indices": [
+        63,
+        66
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5042722426,
+          "winding": 15236119,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02849158679036345 +/- 2.07e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5052830098,
+          "winding": 15265085,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02640566511749850 +/- 2.49e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5100307381,
+          "winding": 15401105,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02861616061497528 +/- 2.65e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 25,
+      "indices": [
+        66,
+        69
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5172506638,
+          "winding": 15607834,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03065944771248609 +/- 4.17e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5215687879,
+          "winding": 15731408,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03290254474110009 +/- 2.57e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5223964525,
+          "winding": 15755088,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02865976196536685 +/- 8.18e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 26,
+      "indices": [
+        69,
+        71
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5263354093,
+          "winding": 15867759,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02783778606827252 +/- 3.38e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5271402914,
+          "winding": 15890777,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03130947551786003 +/- 2.27e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 27,
+      "indices": [
+        71,
+        74
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5293550922,
+          "winding": 15954107,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02740509626704778 +/- 1.60e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5384075725,
+          "winding": 16212820,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02646740440335228 +/- 1.51e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5407171877,
+          "winding": 16278793,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02743998608971192 +/- 3.80e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 28,
+      "indices": [
+        74,
+        77
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5472706879,
+          "winding": 16465916,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02738651597628053 +/- 1.93e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5498406968,
+          "winding": 16539268,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02635439582017544 +/- 4.85e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5523804123,
+          "winding": 16611739,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02767897730261058 +/- 2.52e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 29,
+      "indices": [
+        77,
+        80
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5604973395,
+          "winding": 16843248,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02768116769976695 +/- 2.02e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5658602811,
+          "winding": 16996119,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03131360141990144 +/- 2.85e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5708120144,
+          "winding": 17137206,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02864090102637256 +/- 1.11e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 30,
+      "indices": [
+        80,
+        83
+      ],
+      "constants": {
+        "zero_mass": "[19.7082065092531782 +/- 3.26e-17]",
+        "vertical_integral": "[320.498478111038139 +/- 2.10e-16]",
+        "zero_fraction": "[0.178965360101909850 +/- 2.93e-19]",
+        "vertical_fraction": "[0.0383262630666566957 +/- 2.74e-20]",
+        "pole_fraction": "[2.21000000000000000e-5 +/- 3e-27]",
+        "theta_relative_bound": "[0.331673283462926320 +/- 3.57e-19]",
+        "Abel_anchor": "[0.0694971390965210029 +/- 4.70e-20]",
+        "prime_modulus_ceiling": "[0.401170422559447323 +/- 4.10e-19]"
+      },
+      "records": [
+        {
+          "ordinal": 5732519200,
+          "winding": 17206703,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02641273384805177 +/- 2.72e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5746828085,
+          "winding": 17247453,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.02821280442396907 +/- 7.84e-19]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5818825987,
+          "winding": 17452420,
+          "first_new_prefix": 78499,
+          "last_prefix": 664579,
+          "block_length": 2048,
+          "block_envelope": "[0.03087452873662101 +/- 4.47e-18]",
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}
