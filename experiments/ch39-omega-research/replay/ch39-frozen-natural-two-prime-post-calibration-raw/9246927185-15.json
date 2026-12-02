@@ -1,0 +1,280 @@
+{
+  "public_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "source_sha256": "e1a31499795d5929ae6cccf4bc567290392aeb73374a22da4eb57d94a4a64448",
+  "public_inputs_sha256": {
+    "ch39-frozen-natural-coherent-kernel-first-return.py": "1ef10fe0d16ec437b4282b06652459f7d82e8464aed4e35d821cb0eb457c5d45",
+    "ch39-frozen-natural-coherent-kernel-first-return.json": "188c9b591d76d0cb4a6cd422772617c03e8b6a0be9b8e5f4e249fcbe3e61e434",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9",
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b"
+  },
+  "python_flint": "0.9.0",
+  "setup_precision_bits": 192,
+  "numeric_threads": 1,
+  "height_bits": 90,
+  "calibration_ordinal": 9246927185,
+  "pair": [
+    29,
+    443
+  ],
+  "log_gauge_scale": "26.6508",
+  "sample_ordinals_inclusive": [
+    9246927186,
+    32130158315
+  ],
+  "physical_height_cap_inclusive": 10000000000,
+  "full_strip_count_at_height_cap": 32130158315,
+  "abs_d_turns_closed": [
+    "6.812e-9",
+    "6.816e-9"
+  ],
+  "readout_windows_closed": {
+    "theta12": [
+      "0.22622",
+      "0.22786"
+    ],
+    "theta23": [
+      "0.04233",
+      "0.04317"
+    ],
+    "theta13": [
+      "0.00369",
+      "0.00385"
+    ],
+    "delta": [
+      "1.116",
+      "1.162"
+    ],
+    "rho": [
+      "0.000396",
+      "0.000404"
+    ]
+  },
+  "relative_phase_turns": "-gamma * log(q/p) / (2*pi) mod 1",
+  "outer_arc_rational_t": [
+    "29590804587723857/144115188075855872",
+    "60196732951510643/288230376151711744"
+  ],
+  "fixed_kernel": {
+    "K00": [
+      4162838855577241,
+      4162838855577242
+    ],
+    "Re_K01": [
+      -2997079134139796,
+      -2997079134139795
+    ],
+    "Im_K01": [
+      -15138536972573239,
+      -15138536972573238
+    ],
+    "K11": [
+      101649114627982502,
+      101649114627982503
+    ],
+    "det_K": [
+      1849910990021274,
+      1849910990021275
+    ]
+  },
+  "fixed_kernel_report_denominator": 100000000000000000,
+  "free_theta23_theta13": [
+    "2127/50000",
+    "377/100000"
+  ],
+  "positive_control": {
+    "ordinal": 9246927185,
+    "k": 27092488,
+    "d_sign": -1,
+    "role": "calibration",
+    "state": "hit",
+    "height_ticks_2pow90": [
+      3784910461100832327137377737645442359,
+      3784910461100832327137377737645442360
+    ],
+    "signed_d_ticks_1e24": [
+      -6815134001655355,
+      -6815134001655354
+    ],
+    "phase_chart_t_ticks_1e24": [
+      206183178316135319072254,
+      206183178316135319072255
+    ],
+    "readout_ticks_1e24": {
+      "theta12": [
+        226293707630032054405782,
+        226293707630032054405783
+      ],
+      "theta23": [
+        42539999999999999999999,
+        42540000000000000000001
+      ],
+      "theta13": [
+        3769999999999999999999,
+        3770000000000000000001
+      ],
+      "delta": [
+        1118741201604414598292340,
+        1118741201604414598292341
+      ],
+      "rho": [
+        399999999999999999999,
+        400000000000000000001
+      ],
+      "J": [
+        31504814134769189344,
+        31504814134769189345
+      ]
+    },
+    "decisions": {
+      "theta12": "inside",
+      "theta23": "inside",
+      "theta13": "inside",
+      "delta": "inside",
+      "rho": "inside",
+      "signed_d": "inside",
+      "height": "inside"
+    },
+    "in_holdout": false,
+    "full_strip_counts": [
+      9246927184,
+      9246927185
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "refined_height_dyadic": [
+      [
+        266339395972568760376272661420206374572765133146331,
+        -136
+      ],
+      [
+        133169697986284380188136330710103187286382566775667,
+        -135
+      ]
+    ]
+  },
+  "endpoint_checks": {
+    "by_boundary_k": {
+      "84510766": [
+        {
+          "d_sign": -1,
+          "angle_height_ticks_2pow90": [
+            11806434400157139075758561636505069879,
+            11806434400157139076317374907711587550
+          ],
+          "strictly_above_calibration": true,
+          "strictly_below_physical_cap": true,
+          "word_residue": 6180328427393205636,
+          "passes_word_filter": false
+        },
+        {
+          "d_sign": 1,
+          "angle_height_ticks_2pow90": [
+            11806434400157137171881746635899367698,
+            11806434400157137172440559907105885369
+          ],
+          "strictly_above_calibration": true,
+          "strictly_below_physical_cap": true,
+          "word_residue": 6180328427393205636,
+          "passes_word_filter": false
+        }
+      ],
+      "88612071": [
+        {
+          "d_sign": -1,
+          "angle_height_ticks_2pow90": [
+            12379400315973550814045966925095279372,
+            12379400315973550814604780196301797043
+          ],
+          "strictly_above_calibration": true,
+          "strictly_below_physical_cap": true,
+          "word_residue": 16286324519428720162,
+          "passes_word_filter": false
+        },
+        {
+          "d_sign": 1,
+          "angle_height_ticks_2pow90": [
+            12379400315973548910169151924489577192,
+            12379400315973548910727965195696094863
+          ],
+          "strictly_above_calibration": true,
+          "strictly_below_physical_cap": true,
+          "word_residue": 16286324519428720162,
+          "passes_word_filter": false
+        }
+      ]
+    },
+    "first_k_has_both_signs": true,
+    "last_k_has_both_signs": true,
+    "first_height_above_next_k_lower_ticks_2pow90": [
+      12379400455676866711798569460470268360,
+      12379400455676866711798569460470268361
+    ],
+    "all_larger_k_above_physical_cap": true
+  },
+  "k_inclusive": [
+    84510766,
+    88612071
+  ],
+  "branches": [
+    {
+      "d_sign": -1,
+      "k_inclusive": [
+        84510766,
+        88612071
+      ],
+      "word": 17823935237830595214,
+      "residue_inclusive": [
+        17237797449940481743,
+        17257626967400660750
+      ],
+      "eligible": 4101306,
+      "word_candidates": 4406,
+      "word_excluded": 4096900,
+      "classifications": {
+        "zeta_nonzero": 4406
+      },
+      "candidate_digest_sha256": "ea62c97f5ab0c47c137fdd589e2b040a8d9a04ac041cdc47948fcc6a67fb3512"
+    },
+    {
+      "d_sign": 1,
+      "k_inclusive": [
+        84510766,
+        88612071
+      ],
+      "word": 17823935237830595214,
+      "residue_inclusive": [
+        17237809759672026517,
+        17257639277132205523
+      ],
+      "eligible": 4101306,
+      "word_candidates": 4408,
+      "word_excluded": 4096898,
+      "classifications": {
+        "zeta_nonzero": 4407,
+        "equal_full_strip_counts": 1
+      },
+      "candidate_digest_sha256": "d1930fc58b0d4dad52488db2efdd38403b2387c62ac148248bab098e77e25ceb"
+    }
+  ],
+  "occupied_boxes": [],
+  "candidate_totals": {
+    "eligible": 8202612,
+    "word_candidates": 8814,
+    "word_excluded": 8193798,
+    "classifications": {
+      "zeta_nonzero": 8813,
+      "equal_full_strip_counts": 1
+    }
+  },
+  "actual_zero_classifications": {},
+  "joint_hits": [],
+  "unresolved": [],
+  "assigned_interval_exclusion_certified_under_rh": true,
+  "scope": "RH supplies critical-line location for the Arb nonzero cover. This is a finite screen for the published fixed kernel and the original Wilson and flavor windows."
+}

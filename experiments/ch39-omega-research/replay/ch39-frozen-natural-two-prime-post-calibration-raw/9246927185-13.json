@@ -1,0 +1,307 @@
+{
+  "calibration_ordinal": 9246927185,
+  "pair": [
+    29,
+    443
+  ],
+  "log_gauge_scale": "26.6508",
+  "sample_ordinal_exclusive_lower_inclusive_upper": [
+    9246927185,
+    32130158315
+  ],
+  "height_cap_inclusive": 10000000000,
+  "full_strip_count_at_height_cap": 32130158315,
+  "k_inclusive": [
+    76308155,
+    80409459
+  ],
+  "physical_last_possible_k": 88612071,
+  "endpoints": [
+    {
+      "k": 76308155,
+      "d_sign": -1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        10660502428820997797554333523343959724,
+        10660502428820997798113146794550477395
+      ]
+    },
+    {
+      "k": 76308155,
+      "d_sign": 1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        10660502428820995893677518522738257543,
+        10660502428820995894236331793944775214
+      ]
+    },
+    {
+      "k": 80409459,
+      "d_sign": -1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        11233468204934091734212321275953478049,
+        11233468204934091734771134547159995720
+      ]
+    },
+    {
+      "k": 80409459,
+      "d_sign": 1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        11233468204934089830335506275347775869,
+        11233468204934089830894319546554293540
+      ]
+    },
+    {
+      "k": 88612071,
+      "d_sign": -1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        12379400315973550814045966925095279372,
+        12379400315973550814604780196301797043
+      ]
+    },
+    {
+      "k": 88612071,
+      "d_sign": 1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "below",
+      "height_ticks_2pow90": [
+        12379400315973548910169151924489577192,
+        12379400315973548910727965195696094863
+      ]
+    },
+    {
+      "k": 88612072,
+      "d_sign": -1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "above",
+      "height_ticks_2pow90": [
+        12379400455676868615675384461075970540,
+        12379400455676868616234197732282488211
+      ]
+    },
+    {
+      "k": 88612072,
+      "d_sign": 1,
+      "strictly_above_calibration": true,
+      "relative_to_height_cap": "above",
+      "height_ticks_2pow90": [
+        12379400455676866711798569460470268360,
+        12379400455676866712357382731676786031
+      ]
+    }
+  ],
+  "signed_d_abs_window_closed": [
+    "6.812e-9",
+    "6.816e-9"
+  ],
+  "angles_closed": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "rho_closed": [
+    "0.000396",
+    "0.000404"
+  ],
+  "outer_arc_rational_t": [
+    "29590804587723857/144115188075855872",
+    "60196732951510643/288230376151711744"
+  ],
+  "fixed_kernel": {
+    "K00": [
+      4162838855577241,
+      4162838855577242
+    ],
+    "Re_K01": [
+      -2997079134139796,
+      -2997079134139795
+    ],
+    "Im_K01": [
+      -15138536972573239,
+      -15138536972573238
+    ],
+    "K11": [
+      101649114627982502,
+      101649114627982503
+    ],
+    "det_K": [
+      1849910990021274,
+      1849910990021275
+    ]
+  },
+  "fixed_kernel_report_denominator": 100000000000000000,
+  "free_theta23_theta13": [
+    "2127/50000",
+    "377/100000"
+  ],
+  "calibration_control": {
+    "ordinal": 9246927185,
+    "k": 27092488,
+    "d_sign": -1,
+    "role": "calibration",
+    "state": "hit",
+    "height_ticks_2pow90": [
+      3784910461100832327137377737645442359,
+      3784910461100832327137377737645442360
+    ],
+    "signed_d_ticks_1e24": [
+      -6815134001655355,
+      -6815134001655354
+    ],
+    "phase_chart_t_ticks_1e24": [
+      206183178316135319072254,
+      206183178316135319072255
+    ],
+    "readout_ticks_1e24": {
+      "theta12": [
+        226293707630032054405782,
+        226293707630032054405783
+      ],
+      "theta23": [
+        42539999999999999999999,
+        42540000000000000000001
+      ],
+      "theta13": [
+        3769999999999999999999,
+        3770000000000000000001
+      ],
+      "delta": [
+        1118741201604414598292340,
+        1118741201604414598292341
+      ],
+      "rho": [
+        399999999999999999999,
+        400000000000000000001
+      ],
+      "J": [
+        31504814134769189344,
+        31504814134769189345
+      ]
+    },
+    "decisions": {
+      "theta12": "inside",
+      "theta23": "inside",
+      "theta13": "inside",
+      "delta": "inside",
+      "rho": "inside",
+      "signed_d": "inside",
+      "height": "inside"
+    },
+    "sample_ordinal_inside": false,
+    "zero_certificate": {
+      "refined_height_dyadic": [
+        [
+          266339395972568760376272661420206374572765133146331,
+          -136
+        ],
+        [
+          133169697986284380188136330710103187286382566775667,
+          -135
+        ]
+      ],
+      "outer": [
+        53786812672752152966864,
+        53786812672752153371867
+      ],
+      "outer_denominator": 17592186044416,
+      "full_strip_counts": [
+        9246927184,
+        9246927185
+      ],
+      "hardy_signs": [
+        -1,
+        1
+      ]
+    }
+  },
+  "public_replay_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "public_source_sha256": {
+    "ch39-frozen-natural-coherent-kernel-first-return.py": "1ef10fe0d16ec437b4282b06652459f7d82e8464aed4e35d821cb0eb457c5d45",
+    "ch39-frozen-natural-coherent-kernel-first-return.json": "188c9b591d76d0cb4a6cd422772617c03e8b6a0be9b8e5f4e249fcbe3e61e434",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-coherent-prime-ckm.json": "7be107e2af6ee90850e4ef7050cbb68f66d83e2322e2a8bcdf96c23c5ee796d1",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9",
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b"
+  },
+  "source_sha256": "73e15636a47e85a7e26261b125e370d69a66a04555f175f433a87fca61d3b752",
+  "python_flint": "0.9.0",
+  "setup_precision_bits": 192,
+  "numeric_threads": 1,
+  "frozen_rh_for_critical_line_exclusions": "https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json",
+  "floor_sum_matches_both_signed_enumerations": true,
+  "word_candidates": 8818,
+  "word_excluded": 8193792,
+  "candidate_classifications": {
+    "zeta_nonzero": 8818
+  },
+  "branches": [
+    {
+      "d_sign": -1,
+      "k_inclusive": [
+        76308155,
+        80409459
+      ],
+      "word": 17823935237830595214,
+      "residue_inclusive": [
+        17237797449941847898,
+        17257626967399294595
+      ],
+      "eligible": 4101305,
+      "word_candidates": 4409,
+      "word_excluded": 4096896,
+      "classifications": {
+        "zeta_nonzero": 4409
+      },
+      "candidate_digest_sha256": "eb079908b7ffff0e9dce7eba3f208ef6e4fed5711bbfc82331f6015fed8eb6ea"
+    },
+    {
+      "d_sign": 1,
+      "k_inclusive": [
+        76308155,
+        80409459
+      ],
+      "word": 17823935237830595214,
+      "residue_inclusive": [
+        17237809759673392672,
+        17257639277130839369
+      ],
+      "eligible": 4101305,
+      "word_candidates": 4409,
+      "word_excluded": 4096896,
+      "classifications": {
+        "zeta_nonzero": 4409
+      },
+      "candidate_digest_sha256": "37ca0034da19d78c9eab6bf9cfca34a65c67dbf009613c4db67f0ca29da4646d"
+    }
+  ],
+  "occupied_boxes": [],
+  "unresolved": [],
+  "actual_zero_state_counts": {},
+  "joint_hit_ordinals": [],
+  "actual_hits": [],
+  "assigned_windings_decided": true
+}

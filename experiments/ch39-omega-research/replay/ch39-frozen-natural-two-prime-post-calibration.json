@@ -1,0 +1,1963 @@
+{
+  "input_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "source_sha256": "623e7627eedb85364d5412cebe16d6ce7aaa1b71199f3a8a173a681a22dc88b2",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "setup_precision_bits": 192,
+  "height_bits": 90,
+  "height_cap_inclusive": 10000000000,
+  "full_strip_count_at_cap": 32130158315,
+  "critical_line_input": "D5/S3/Zeros/GRH.riemannHypothesis",
+  "cases": [
+    {
+      "calibration_ordinal": 9246927185,
+      "pair": [
+        29,
+        443
+      ],
+      "log_gauge_scale": "26.6508",
+      "sample_ordinals_inclusive": [
+        9246927186,
+        32130158315
+      ],
+      "abs_d_turns_closed": [
+        "6.812e-9",
+        "6.816e-9"
+      ],
+      "outer_arc_rational_t": [
+        "29590804587723857/144115188075855872",
+        "60196732951510643/288230376151711744"
+      ],
+      "fixed_kernel": {
+        "K00": [
+          4162838855577241,
+          4162838855577242
+        ],
+        "Re_K01": [
+          -2997079134139796,
+          -2997079134139795
+        ],
+        "Im_K01": [
+          -15138536972573239,
+          -15138536972573238
+        ],
+        "K11": [
+          101649114627982502,
+          101649114627982503
+        ],
+        "det_K": [
+          1849910990021274,
+          1849910990021275
+        ]
+      },
+      "fixed_kernel_report_denominator": 100000000000000000,
+      "free_theta23_theta13": [
+        "2127/50000",
+        "377/100000"
+      ],
+      "calibration_positive_control": {
+        "ordinal": 9246927185,
+        "k": 27092488,
+        "d_sign": -1,
+        "role": "calibration",
+        "state": "hit",
+        "height_ticks_2pow90": [
+          3784910461100832327137377737645442359,
+          3784910461100832327137377737645442360
+        ],
+        "signed_d_ticks_1e24": [
+          -6815134001655355,
+          -6815134001655354
+        ],
+        "phase_chart_t_ticks_1e24": [
+          206183178316135319072254,
+          206183178316135319072255
+        ],
+        "readout_ticks_1e24": {
+          "theta12": [
+            226293707630032054405782,
+            226293707630032054405783
+          ],
+          "theta23": [
+            42539999999999999999999,
+            42540000000000000000001
+          ],
+          "theta13": [
+            3769999999999999999999,
+            3770000000000000000001
+          ],
+          "delta": [
+            1118741201604414598292340,
+            1118741201604414598292341
+          ],
+          "rho": [
+            399999999999999999999,
+            400000000000000000001
+          ],
+          "J": [
+            31504814134769189344,
+            31504814134769189345
+          ]
+        },
+        "decisions": {
+          "theta12": "inside",
+          "theta23": "inside",
+          "theta13": "inside",
+          "delta": "inside",
+          "rho": "inside",
+          "signed_d": "inside",
+          "height": "inside"
+        }
+      },
+      "boundary": {
+        "calibration_winding": 27092488,
+        "previous_k_upper_height_ticks_2pow90": [
+          3784910321397514525628943043622434127,
+          3784910321397514525628943043622434128
+        ],
+        "last_k": 88612071,
+        "last_k_upper_height_ticks_2pow90": [
+          12379400315973550814604780196301797042,
+          12379400315973550814604780196301797043
+        ],
+        "next_k_lower_height_ticks_2pow90": [
+          12379400455676866711798569460470268360,
+          12379400455676866711798569460470268361
+        ]
+      },
+      "angles_closed": [
+        [
+          "0.22622",
+          "0.22786"
+        ],
+        [
+          "0.04233",
+          "0.04317"
+        ],
+        [
+          "0.00369",
+          "0.00385"
+        ],
+        [
+          "1.116",
+          "1.162"
+        ]
+      ],
+      "rho_closed": [
+        "0.000396",
+        "0.000404"
+      ],
+      "segments": [
+        {
+          "k_inclusive": [
+            27092488,
+            31193792
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                27092488,
+                31193792
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449950044824,
+                17257626967391097669
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4411,
+              "word_excluded": 4096894,
+              "classifications": {
+                "occupied": 1,
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "c228fd41cf9f8450af3c29e49b511aff967177c9eb34790748869188c0e31c5c"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                27092488,
+                31193792
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759681589597,
+                17257639277122642443
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4410,
+              "word_excluded": 4096895,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "6b7529aa7efc2fd34d7d3e8befe92bc01959360e7baab9175641fd79cc58ccb0"
+            }
+          ],
+          "occupied_boxes": [
+            {
+              "height_ticks_2pow90": [
+                3784910461100832326699547308396607624,
+                3784910461100832327258360579603125297
+              ],
+              "endpoint_counts": [
+                9246927184,
+                9246927185
+              ],
+              "multiplicity": 1,
+              "zeros": [
+                {
+                  "ordinal": 9246927185,
+                  "k": 27092488,
+                  "d_sign": -1,
+                  "role": "calibration",
+                  "state": "hit",
+                  "height_ticks_2pow90": [
+                    3784910461100832327137377737645442359,
+                    3784910461100832327137377737645442360
+                  ],
+                  "signed_d_ticks_1e24": [
+                    -6815134001655355,
+                    -6815134001655354
+                  ],
+                  "phase_chart_t_ticks_1e24": [
+                    206183178316135319072254,
+                    206183178316135319072255
+                  ],
+                  "readout_ticks_1e24": {
+                    "theta12": [
+                      226293707630032054405782,
+                      226293707630032054405783
+                    ],
+                    "theta23": [
+                      42539999999999999999999,
+                      42540000000000000000001
+                    ],
+                    "theta13": [
+                      3769999999999999999999,
+                      3770000000000000000001
+                    ],
+                    "delta": [
+                      1118741201604414598292340,
+                      1118741201604414598292341
+                    ],
+                    "rho": [
+                      399999999999999999999,
+                      400000000000000000001
+                    ],
+                    "J": [
+                      31504814134769189344,
+                      31504814134769189345
+                    ]
+                  },
+                  "decisions": {
+                    "theta12": "inside",
+                    "theta23": "inside",
+                    "theta13": "inside",
+                    "delta": "inside",
+                    "rho": "inside",
+                    "signed_d": "inside",
+                    "height": "inside"
+                  },
+                  "zero_certificate": {
+                    "height_ticks_2pow90": [
+                      3784910461100832326699547308396607624,
+                      3784910461100832327258360579603125297
+                    ],
+                    "counts": [
+                      9246927184,
+                      9246927185
+                    ],
+                    "hardy_signs": [
+                      -1,
+                      1
+                    ]
+                  },
+                  "sample_state": "outside_sample_ordinals"
+                }
+              ]
+            }
+          ],
+          "unresolved": [],
+          "shard": 1
+        },
+        {
+          "k_inclusive": [
+            31193793,
+            35295098
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                31193793,
+                35295098
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449949361746,
+                17257626967391780747
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4409,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "89ed38efc7bea816e90a23035f14b4ef1476cd771bd32f23a2805bab050e7934"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                31193793,
+                35295098
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759680906520,
+                17257639277123325520
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4409,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "a4a9cb95abf41803813bbea79ccd5b3f4b2f3e885f48d20fbda088322e56d3cb"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 2
+        },
+        {
+          "k_inclusive": [
+            35295099,
+            39396403
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                35295099,
+                39396403
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449948678669,
+                17257626967392463824
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4410,
+              "word_excluded": 4096895,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "803eb5fde1610ab476aff0f70ce4a0df244cd1c6846d78f6403530777626d7da"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                35295099,
+                39396403
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759680223443,
+                17257639277124008597
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "67c20053c6ebc0d9a808867386b2ad51c81276e55cffc44ca92a448fce22a790"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 3
+        },
+        {
+          "k_inclusive": [
+            39396404,
+            43497709
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                39396404,
+                43497709
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449947995592,
+                17257626967393146901
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4406,
+              "word_excluded": 4096900,
+              "classifications": {
+                "zeta_nonzero": 4406
+              },
+              "candidate_digest_sha256": "3c26b138490f0a7b1a1f8c20cba03c86974a529d10aaafa8492850f33ff67268"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                39396404,
+                43497709
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759679540366,
+                17257639277124691675
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4407,
+              "word_excluded": 4096899,
+              "classifications": {
+                "zeta_nonzero": 4407
+              },
+              "candidate_digest_sha256": "8015c0db8da95cc14b6aeb82dc5ca4db070b1fce8c481d452ca7d2ea542f7041"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 4
+        },
+        {
+          "k_inclusive": [
+            43497710,
+            47599015
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                43497710,
+                47599015
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449947312515,
+                17257626967393829978
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4410,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "c43ea6d56ef243078e0da0254d29a3987a62df5d6e3b1a7bd9a9022f23eaff61"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                43497710,
+                47599015
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759678857289,
+                17257639277125374752
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4410,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "695bed533dbcbdaf4a7d392c972bacab652330e6b1c09e968d32622040577dae"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 5
+        },
+        {
+          "k_inclusive": [
+            47599016,
+            51700320
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                47599016,
+                51700320
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449946629438,
+                17257626967394513055
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "708d4e5d4401f5efbd0af1ba27613a26426e056682a8fed07bc5b24817419aa4"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                47599016,
+                51700320
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759678174212,
+                17257639277126057829
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4408,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4408
+              },
+              "candidate_digest_sha256": "11275b940316d00933dac3db7ea42412e537ac89ecbbf6554b729cf0b2b0cfe2"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 6
+        },
+        {
+          "k_inclusive": [
+            51700321,
+            55801626
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                51700321,
+                55801626
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449945946361,
+                17257626967395196132
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4407,
+              "word_excluded": 4096899,
+              "classifications": {
+                "zeta_nonzero": 4407
+              },
+              "candidate_digest_sha256": "3acee1d6d494983ac90dc39b22dfd68ba5e73548a5cc26120690bb65a416c196"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                51700321,
+                55801626
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759677491134,
+                17257639277126740906
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4409,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "dad207383c6333ec613ec73c14fd34b4d0bd4aa3fb64281084834f5bd01e83ae"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 7
+        },
+        {
+          "k_inclusive": [
+            55801627,
+            59902931
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                55801627,
+                59902931
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449945263284,
+                17257626967395879209
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4410,
+              "word_excluded": 4096895,
+              "classifications": {
+                "zeta_nonzero": 4409,
+                "equal_full_strip_counts": 1
+              },
+              "candidate_digest_sha256": "84ccb89d23dbc9cbedd53ff9b94ea0adae79001d56ea2902f1a5fbb373e8fe1a"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                55801627,
+                59902931
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759676808057,
+                17257639277127423983
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4408,
+                "equal_full_strip_counts": 1
+              },
+              "candidate_digest_sha256": "e8620b338202f4e06613aff70d5562ac4d8841aff7ef5e2c02ab963ef47d2c44"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 8
+        },
+        {
+          "k_inclusive": [
+            59902932,
+            64004237
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                59902932,
+                64004237
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449944580206,
+                17257626967396562287
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4409,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "24be303eb108e3cf7c7bcff1cf9aee32b0e378b7f81713346641a9276f2c21c1"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                59902932,
+                64004237
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759676124980,
+                17257639277128107060
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4408,
+              "word_excluded": 4096898,
+              "classifications": {
+                "zeta_nonzero": 4408
+              },
+              "candidate_digest_sha256": "f5ad6137b7005373e795446a936997e3dcf0d925a931bebc000075350f8be49f"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 9
+        },
+        {
+          "k_inclusive": [
+            64004238,
+            68105543
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                64004238,
+                68105543
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449943897129,
+                17257626967397245364
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4410,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "01a204faafbcc23e1cbfd31e00ca81afeae298f0a7b0b23f6f423a0711315cac"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                64004238,
+                68105543
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759675441903,
+                17257639277128790138
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4411,
+              "word_excluded": 4096895,
+              "classifications": {
+                "zeta_nonzero": 4411
+              },
+              "candidate_digest_sha256": "d6be8187a5d705d29eb30b3815f395afa0f0db01e4cf6a24e27454802b8c5cb0"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 10
+        },
+        {
+          "k_inclusive": [
+            68105544,
+            72206848
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                68105544,
+                72206848
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449943214052,
+                17257626967397928441
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "b0416f21274235e35b15a2bbf44503a8582236ce57dfea4f2c4fc20268b703f9"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                68105544,
+                72206848
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759674758826,
+                17257639277129473215
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4408,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4408
+              },
+              "candidate_digest_sha256": "d1081e39c2c73294c892c078c4499568663712b998aa6d4883d592e7b96397d2"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 11
+        },
+        {
+          "k_inclusive": [
+            72206849,
+            76308154
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                72206849,
+                76308154
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449942530975,
+                17257626967398611518
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4407,
+              "word_excluded": 4096899,
+              "classifications": {
+                "zeta_nonzero": 4407
+              },
+              "candidate_digest_sha256": "3e7b54782d1e840c7e8081b76a5360f70a5f06a47e94a37ec56617bd922ac5b9"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                72206849,
+                76308154
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759674075749,
+                17257639277130156292
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4408,
+              "word_excluded": 4096898,
+              "classifications": {
+                "zeta_nonzero": 4408
+              },
+              "candidate_digest_sha256": "bc57a2c8cfce827b970931b9e459eb38c06b4ec8b4ece73cbed85d9629f4519c"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 12
+        },
+        {
+          "k_inclusive": [
+            76308155,
+            80409459
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                76308155,
+                80409459
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449941847898,
+                17257626967399294595
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "eb079908b7ffff0e9dce7eba3f208ef6e4fed5711bbfc82331f6015fed8eb6ea"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                76308155,
+                80409459
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759673392672,
+                17257639277130839369
+              ],
+              "eligible": 4101305,
+              "word_candidates": 4409,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "37ca0034da19d78c9eab6bf9cfca34a65c67dbf009613c4db67f0ca29da4646d"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 13
+        },
+        {
+          "k_inclusive": [
+            80409460,
+            84510765
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                80409460,
+                84510765
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449941164821,
+                17257626967399977672
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4410,
+              "word_excluded": 4096896,
+              "classifications": {
+                "zeta_nonzero": 4410
+              },
+              "candidate_digest_sha256": "5c2ba7b462ce341e7103275ff40b2a5aa3bb6626dbfaec4733a7324d7fb730ed"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                80409460,
+                84510765
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759672709594,
+                17257639277131522446
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4409,
+              "word_excluded": 4096897,
+              "classifications": {
+                "zeta_nonzero": 4409
+              },
+              "candidate_digest_sha256": "3c812dc6cc4870338707d30cc6dd1507771f2b290f0cb8808f29c967c27ccdd7"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 14
+        },
+        {
+          "k_inclusive": [
+            84510766,
+            88612071
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                84510766,
+                88612071
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237797449940481743,
+                17257626967400660750
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4406,
+              "word_excluded": 4096900,
+              "classifications": {
+                "zeta_nonzero": 4406
+              },
+              "candidate_digest_sha256": "ea62c97f5ab0c47c137fdd589e2b040a8d9a04ac041cdc47948fcc6a67fb3512"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                84510766,
+                88612071
+              ],
+              "word": 17823935237830595214,
+              "residue_inclusive": [
+                17237809759672026517,
+                17257639277132205523
+              ],
+              "eligible": 4101306,
+              "word_candidates": 4408,
+              "word_excluded": 4096898,
+              "classifications": {
+                "zeta_nonzero": 4407,
+                "equal_full_strip_counts": 1
+              },
+              "candidate_digest_sha256": "d1930fc58b0d4dad52488db2efdd38403b2387c62ac148248bab098e77e25ceb"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 15
+        }
+      ],
+      "signed_windings_tested": 123039168,
+      "candidate_box_classifications": {
+        "equal_full_strip_counts": 3,
+        "occupied": 1,
+        "zeta_nonzero": 132260
+      },
+      "word_candidates": 132264,
+      "actual_hits": [],
+      "distinct_occupied_ordinals": [
+        9246927185
+      ],
+      "unresolved": [],
+      "full_winding_coverage": true,
+      "joint_exclusion_certified_under_critical_line_input": true
+    },
+    {
+      "calibration_ordinal": 17407131733,
+      "pair": [
+        31,
+        389
+      ],
+      "log_gauge_scale": "26.62457383",
+      "sample_ordinals_inclusive": [
+        17407131734,
+        32130158315
+      ],
+      "abs_d_turns_closed": [
+        "2.210e-9",
+        "2.222e-9"
+      ],
+      "outer_arc_rational_t": [
+        "2090100503125181/36028797018963968",
+        "16949602840784797/288230376151711744"
+      ],
+      "fixed_kernel": {
+        "K00": [
+          4913465035260772,
+          4913465035260773
+        ],
+        "Re_K01": [
+          -11345063002035393,
+          -11345063002035392
+        ],
+        "Im_K01": [
+          -14904375608352436,
+          -14904375608352435
+        ],
+        "K11": [
+          117589238153368640,
+          117589238153368641
+        ],
+        "det_K": [
+          2269197433945254,
+          2269197433945255
+        ]
+      },
+      "fixed_kernel_report_denominator": 100000000000000000,
+      "free_theta23_theta13": [
+        "6903/160000",
+        "12/3125"
+      ],
+      "calibration_positive_control": {
+        "ordinal": 17407131733,
+        "k": 49436372,
+        "d_sign": -1,
+        "role": "calibration",
+        "state": "hit",
+        "height_ticks_2pow90": [
+          6906425188475574401820354662701676325,
+          6906425188475574401820354662701676326
+        ],
+        "signed_d_ticks_1e24": [
+          -2221624330139497,
+          -2221624330139496
+        ],
+        "phase_chart_t_ticks_1e24": [
+          58465789383153430171922,
+          58465789383153430171923
+        ],
+        "readout_ticks_1e24": {
+          "theta12": [
+            226243336498866119884663,
+            226243336498866119884664
+          ],
+          "theta23": [
+            43143749999999999999999,
+            43143750000000000000001
+          ],
+          "theta13": [
+            3839999999999999999999,
+            3840000000000000000001
+          ],
+          "delta": [
+            1160892540070501879317686,
+            1160892540070501879317687
+          ],
+          "rho": [
+            399999999999999999999,
+            400000000000000000001
+          ],
+          "J": [
+            33174221278645419048,
+            33174221278645419049
+          ]
+        },
+        "decisions": {
+          "theta12": "inside",
+          "theta23": "inside",
+          "theta13": "inside",
+          "delta": "inside",
+          "rho": "inside",
+          "signed_d": "inside",
+          "height": "inside"
+        }
+      },
+      "boundary": {
+        "calibration_winding": 49436372,
+        "previous_k_upper_height_ticks_2pow90": [
+          6906425048772256600243419452631429744,
+          6906425048772256600243419452631429745
+        ],
+        "last_k": 88612071,
+        "last_k_upper_height_ticks_2pow90": [
+          12379400315973550172807738215616252882,
+          12379400315973550172807738215616252883
+        ],
+        "next_k_lower_height_ticks_2pow90": [
+          12379400455676867353595611441155812520,
+          12379400455676867353595611441155812521
+        ]
+      },
+      "angles_closed": [
+        [
+          "0.22622",
+          "0.22786"
+        ],
+        [
+          "0.04233",
+          "0.04317"
+        ],
+        [
+          "0.00369",
+          "0.00385"
+        ],
+        [
+          "1.116",
+          "1.162"
+        ]
+      ],
+      "rho_closed": [
+        "0.000396",
+        "0.000404"
+      ],
+      "segments": [
+        {
+          "k_inclusive": [
+            49436372,
+            52048084
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                49436372,
+                52048084
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936725960674,
+                18106490150231594362
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "occupied": 1,
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "1cd96c0925ffeddb003bd7bfa368dfc809c164b654255abb0cf71f8a61ed5404"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                49436372,
+                52048084
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651199075972,
+                18106493864704709659
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "dcc9708e436cc929f13a74ea2170411b1f50e86beaf67fa435d3f24c60b19e56"
+            }
+          ],
+          "occupied_boxes": [
+            {
+              "height_ticks_2pow90": [
+                6906425188475574400196397174992567901,
+                6906425188475574401872836988612120914
+              ],
+              "endpoint_counts": [
+                17407131732,
+                17407131733
+              ],
+              "multiplicity": 1,
+              "zeros": [
+                {
+                  "ordinal": 17407131733,
+                  "k": 49436372,
+                  "d_sign": -1,
+                  "role": "calibration",
+                  "state": "hit",
+                  "height_ticks_2pow90": [
+                    6906425188475574401820354662701676325,
+                    6906425188475574401820354662701676326
+                  ],
+                  "signed_d_ticks_1e24": [
+                    -2221624330139497,
+                    -2221624330139496
+                  ],
+                  "phase_chart_t_ticks_1e24": [
+                    58465789383153430171922,
+                    58465789383153430171923
+                  ],
+                  "readout_ticks_1e24": {
+                    "theta12": [
+                      226243336498866119884663,
+                      226243336498866119884664
+                    ],
+                    "theta23": [
+                      43143749999999999999999,
+                      43143750000000000000001
+                    ],
+                    "theta13": [
+                      3839999999999999999999,
+                      3840000000000000000001
+                    ],
+                    "delta": [
+                      1160892540070501879317686,
+                      1160892540070501879317687
+                    ],
+                    "rho": [
+                      399999999999999999999,
+                      400000000000000000001
+                    ],
+                    "J": [
+                      33174221278645419048,
+                      33174221278645419049
+                    ]
+                  },
+                  "decisions": {
+                    "theta12": "inside",
+                    "theta23": "inside",
+                    "theta13": "inside",
+                    "delta": "inside",
+                    "rho": "inside",
+                    "signed_d": "inside",
+                    "height": "inside"
+                  },
+                  "zero_certificate": {
+                    "height_ticks_2pow90": [
+                      6906425188475574400196397174992567901,
+                      6906425188475574401872836988612120914
+                    ],
+                    "counts": [
+                      17407131732,
+                      17407131733
+                    ],
+                    "hardy_signs": [
+                      -1,
+                      1
+                    ]
+                  },
+                  "sample_state": "outside_sample_ordinals"
+                }
+              ]
+            }
+          ],
+          "unresolved": [],
+          "shard": 1
+        },
+        {
+          "k_inclusive": [
+            52048085,
+            54659797
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                52048085,
+                54659797
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936725140453,
+                18106490150232414583
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "62d60bbe71e63bd6417f9201f983f1c03202185e9a3ea2d66bc1fba31e20d383"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                52048085,
+                54659797
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651198255751,
+                18106493864705529880
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "7d70c3c5d08b44799680c5a64c6f0430b457cf04a0511b6b549d22b84c6719cb"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 2
+        },
+        {
+          "k_inclusive": [
+            54659798,
+            57271511
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                54659798,
+                57271511
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936724320232,
+                18106490150233234804
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "c32056a059ef73d00853fb0d5e78954224710bbf7f8f0c303a216b89e24b8afa"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                54659798,
+                57271511
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651197435530,
+                18106493864706350101
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "fd56c0b4900c9fcc4f41f94ae636308996bc926d2847110f78013fb076d5bb2a"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 3
+        },
+        {
+          "k_inclusive": [
+            57271512,
+            59883224
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                57271512,
+                59883224
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936723500011,
+                18106490150234055024
+              ],
+              "eligible": 2611713,
+              "word_candidates": 659,
+              "word_excluded": 2611054,
+              "classifications": {
+                "zeta_nonzero": 659
+              },
+              "candidate_digest_sha256": "79c91f0de9538d4f69ad48cc11b4f65ec7758d7b6bd9a6b000d43a941e485c69"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                57271512,
+                59883224
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651196615309,
+                18106493864707170322
+              ],
+              "eligible": 2611713,
+              "word_candidates": 659,
+              "word_excluded": 2611054,
+              "classifications": {
+                "zeta_nonzero": 659
+              },
+              "candidate_digest_sha256": "6b429634996fba3c05098c92847988d725523a567e4264f8650bc08644b87d0b"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 4
+        },
+        {
+          "k_inclusive": [
+            59883225,
+            62494937
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                59883225,
+                62494937
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936722679791,
+                18106490150234875245
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "ae318b7cfb9d5025c788b69854644563a6bc3884463956363e382d1836479342"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                59883225,
+                62494937
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651195795088,
+                18106493864707990543
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "cc9ba0ddc0b02cf1d13ba90feaf6824356bb291cc4c68692bbb0f0445fd2ffcf"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 5
+        },
+        {
+          "k_inclusive": [
+            62494938,
+            65106651
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                62494938,
+                65106651
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936721859569,
+                18106490150235695466
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "5c0fcf92537f4224bfc403174d0ee87b6793e9e71154f411eb15a4c490de8b15"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                62494938,
+                65106651
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651194974867,
+                18106493864708810764
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "c37727e2fc79519862e560ed21f196f093a2721a7c21c5ad2c4817a7f65ad6fb"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 6
+        },
+        {
+          "k_inclusive": [
+            65106652,
+            67718364
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                65106652,
+                67718364
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936721039349,
+                18106490150236515687
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "68d8df90b957d0bb9ff9f971aeffd4f3235ad0a2784b8b529571da938b39d64f"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                65106652,
+                67718364
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651194154646,
+                18106493864709630985
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "9dc1143f48b5bf86bc9d6e3abc82ebeb7ebdce84a1eec6d427fcd5fd03ecb77d"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 7
+        },
+        {
+          "k_inclusive": [
+            67718365,
+            70330077
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                67718365,
+                70330077
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936720219128,
+                18106490150237335908
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "afda91f5ba7e5de6378474037f6f76b17d10fdfea66134b1ef17e444536f51ee"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                67718365,
+                70330077
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651193334426,
+                18106493864710451206
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "6deba4575f5055f883e3712a063928fcf7e3bb2fb2e79424af249be67b124aa6"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 8
+        },
+        {
+          "k_inclusive": [
+            70330078,
+            72941791
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                70330078,
+                72941791
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936719398907,
+                18106490150238156129
+              ],
+              "eligible": 2611714,
+              "word_candidates": 659,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 659
+              },
+              "candidate_digest_sha256": "e62ca87deb6d18532b7ef1695fef72a65aabad07b1a03fa5168735b07d85de18"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                70330078,
+                72941791
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651192514204,
+                18106493864711271427
+              ],
+              "eligible": 2611714,
+              "word_candidates": 659,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 659
+              },
+              "candidate_digest_sha256": "f20d9e19c12bc06b4dc32e14a19c7cc783a297be37aca70676418671e0822014"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 9
+        },
+        {
+          "k_inclusive": [
+            72941792,
+            75553504
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                72941792,
+                75553504
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936718578686,
+                18106490150238976350
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "fefc87cc6f6c6a25e64b9f3c492651643297b50edff72f87bf369e44fe6fd11c"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                72941792,
+                75553504
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651191693984,
+                18106493864712091648
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "28e14b764c8c08618a3d37672d1b9f70d91660f92efcad90ed63e7804764a8b9"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 10
+        },
+        {
+          "k_inclusive": [
+            75553505,
+            78165217
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                75553505,
+                78165217
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936717758465,
+                18106490150239796571
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "3eecfa9f4c9b4c84424cb5d25436d7d9bc6399ef7cf4b423d160669230d99ea9"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                75553505,
+                78165217
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651190873763,
+                18106493864712911869
+              ],
+              "eligible": 2611713,
+              "word_candidates": 657,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "0b550eceb80aebc0002b228629e4bf8221be183ac2b967bc44a8804b191c97a5"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 11
+        },
+        {
+          "k_inclusive": [
+            78165218,
+            80776931
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                78165218,
+                80776931
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936716938244,
+                18106490150240616792
+              ],
+              "eligible": 2611714,
+              "word_candidates": 658,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "a945e7fcb7179fc03a0e29f64106ee4b5ac137968f0025b6b46e423edc2e4c7b"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                78165218,
+                80776931
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651190053542,
+                18106493864713732090
+              ],
+              "eligible": 2611714,
+              "word_candidates": 658,
+              "word_excluded": 2611056,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "b91b508f550963c05dd405cb9156301c97c47e1f4849365ae35eab76ec3f96fb"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 12
+        },
+        {
+          "k_inclusive": [
+            80776932,
+            83388644
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                80776932,
+                83388644
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936716118023,
+                18106490150241437013
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "b996fc802168b270aca4fa1acef67f3b2a69ff5c0039c4e5a474ec080ea5fa4f"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                80776932,
+                83388644
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651189233321,
+                18106493864714552311
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "247f2252ec3fccd20ea610ac18e52d74ecf9865336cb6b01caed02669522c7bf"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 13
+        },
+        {
+          "k_inclusive": [
+            83388645,
+            86000357
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                83388645,
+                86000357
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936715297802,
+                18106490150242257234
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "523f420dbb9e94c49fd68d71f789c347e5ad97f78d96369a6ab98e90bc0c213a"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                83388645,
+                86000357
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651188413100,
+                18106493864715372531
+              ],
+              "eligible": 2611713,
+              "word_candidates": 658,
+              "word_excluded": 2611055,
+              "classifications": {
+                "zeta_nonzero": 658
+              },
+              "candidate_digest_sha256": "6a0c2e07b32847b17357657195093a1d8bcc1b0789eb1d6e1ae4896a67085cf7"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 14
+        },
+        {
+          "k_inclusive": [
+            86000358,
+            88612071
+          ],
+          "branches": [
+            {
+              "d_sign": -1,
+              "k_inclusive": [
+                86000358,
+                88612071
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101844936714477581,
+                18106490150243077455
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "6f7587f6b56635983c4514cb18506fa6cfd0502da47792e7a91af819cc65a263"
+            },
+            {
+              "d_sign": 1,
+              "k_inclusive": [
+                86000358,
+                88612071
+              ],
+              "word": 7999656416316275504,
+              "residue_inclusive": [
+                18101848651187592879,
+                18106493864716192753
+              ],
+              "eligible": 2611714,
+              "word_candidates": 657,
+              "word_excluded": 2611057,
+              "classifications": {
+                "zeta_nonzero": 657
+              },
+              "candidate_digest_sha256": "60a29ce563c8dee93c3111af39705e9a29cfe6c8bab32de19668b5ef0ecc2fa3"
+            }
+          ],
+          "occupied_boxes": [],
+          "unresolved": [],
+          "shard": 15
+        }
+      ],
+      "signed_windings_tested": 78351400,
+      "candidate_box_classifications": {
+        "occupied": 1,
+        "zeta_nonzero": 19729
+      },
+      "word_candidates": 19730,
+      "actual_hits": [],
+      "distinct_occupied_ordinals": [
+        17407131733
+      ],
+      "unresolved": [],
+      "full_winding_coverage": true,
+      "joint_exclusion_certified_under_critical_line_input": true
+    }
+  ]
+}

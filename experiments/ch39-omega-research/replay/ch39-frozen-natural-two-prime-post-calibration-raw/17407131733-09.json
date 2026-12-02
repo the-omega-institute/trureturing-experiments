@@ -1,0 +1,317 @@
+{
+  "source_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "source_sha256": "c6a919503ac534062b6e8d77310c80e2f99c9feac17211f57e79cd4f21e5df55",
+  "input_sha256": {
+    "ch39-frozen-natural-coherent-kernel-first-return.py": "1ef10fe0d16ec437b4282b06652459f7d82e8464aed4e35d821cb0eb457c5d45",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9"
+  },
+  "python_flint": "0.9.0",
+  "precision_bits": 192,
+  "numeric_threads": 1,
+  "height_bits": 90,
+  "phase_word_modulus": 18446744073709551616,
+  "readout_denominator": 1000000000000000000000000,
+  "n0": 17407131733,
+  "calibration_ordinal": 17407131733,
+  "ordinal_range_exclusive_inclusive": [
+    17407131733,
+    32130158315
+  ],
+  "height_ceiling_inclusive": 10000000000,
+  "N_at_height_ceiling": 32130158315,
+  "k_inclusive": [
+    70330078,
+    72941791
+  ],
+  "physical_last_k": 88612071,
+  "endpoint_checks": [
+    {
+      "k": 70330078,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        9825345237847385771144422157930679463,
+        9825345237847385772820861971550232475
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true,
+      "word_residue": 7303363733063168928,
+      "word_candidate": false
+    },
+    {
+      "k": 70330078,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        9825345237847385151979317661109100944,
+        9825345237847385153655757474728653955
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true,
+      "word_residue": 7303363733063168928,
+      "word_candidate": false
+    },
+    {
+      "k": 72941791,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        10190210209093032742105570896802770617,
+        10190210209093032743782010710422323628
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true,
+      "word_residue": 13176762850038714064,
+      "word_candidate": false
+    },
+    {
+      "k": 72941791,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        10190210209093032122940466399981192097,
+        10190210209093032124616906213600745109
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true,
+      "word_residue": 13176762850038714064,
+      "word_candidate": false
+    },
+    {
+      "k": 72941792,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        10190210348796350543734988432783461784,
+        10190210348796350545411428246403014796
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true
+    },
+    {
+      "k": 72941792,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        10190210348796349924569883935961883265,
+        10190210348796349926246323749581436276
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true
+    },
+    {
+      "k": 88612071,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        12379400315973550171131298401996699872,
+        12379400315973550172807738215616252883
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true
+    },
+    {
+      "k": 88612071,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        12379400315973549551966193905175121352,
+        12379400315973549553642633718794674364
+      ],
+      "above_calibration": true,
+      "entirely_at_or_below_height_limit": true
+    }
+  ],
+  "next_physical_winding_strictly_above_ceiling": true,
+  "pair": [
+    31,
+    389
+  ],
+  "log_gauge_scale": "26.62457383",
+  "abs_d_turns_closed": [
+    "2.210e-9",
+    "2.222e-9"
+  ],
+  "angles_closed": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "rho_closed": [
+    "0.000396",
+    "0.000404"
+  ],
+  "free_theta23_theta13": [
+    "6903/160000",
+    "12/3125"
+  ],
+  "fixed_kernel": {
+    "K00": [
+      4913465035260772,
+      4913465035260773
+    ],
+    "Re_K01": [
+      -11345063002035393,
+      -11345063002035392
+    ],
+    "Im_K01": [
+      -14904375608352436,
+      -14904375608352435
+    ],
+    "K11": [
+      117589238153368640,
+      117589238153368641
+    ],
+    "det_K": [
+      2269197433945254,
+      2269197433945255
+    ]
+  },
+  "fixed_kernel_report_denominator": 100000000000000000,
+  "outer_arc_rational_t": [
+    "2090100503125181/36028797018963968",
+    "16949602840784797/288230376151711744"
+  ],
+  "positive_control": {
+    "ordinal": 17407131733,
+    "k": 49436372,
+    "d_sign": -1,
+    "role": "calibration",
+    "state": "hit",
+    "height_ticks_2pow90": [
+      6906425188475574401820354662701676325,
+      6906425188475574401820354662701676326
+    ],
+    "signed_d_ticks_1e24": [
+      -2221624330139497,
+      -2221624330139496
+    ],
+    "phase_chart_t_ticks_1e24": [
+      58465789383153430171922,
+      58465789383153430171923
+    ],
+    "readout_ticks_1e24": {
+      "theta12": [
+        226243336498866119884663,
+        226243336498866119884664
+      ],
+      "theta23": [
+        43143749999999999999999,
+        43143750000000000000001
+      ],
+      "theta13": [
+        3839999999999999999999,
+        3840000000000000000001
+      ],
+      "delta": [
+        1160892540070501879317686,
+        1160892540070501879317687
+      ],
+      "rho": [
+        399999999999999999999,
+        400000000000000000001
+      ],
+      "J": [
+        33174221278645419048,
+        33174221278645419049
+      ]
+    },
+    "decisions": {
+      "theta12": "inside",
+      "theta23": "inside",
+      "theta13": "inside",
+      "delta": "inside",
+      "rho": "inside",
+      "signed_d": "inside",
+      "height": "inside"
+    },
+    "sample_state": "excluded",
+    "sample_reason": "ordinal_equals_n0",
+    "outer_height": [
+      98146204954838003659757,
+      98146204954838003820567
+    ],
+    "outer_denominator": 17592186044416,
+    "full_strip_counts": [
+      17407131732,
+      17407131733
+    ],
+    "refined_height_dyadic": [
+      [
+        121499116817503142504993530443468025125511065243803,
+        -134
+      ],
+      [
+        242998233635006285009987060886936050251022130568011,
+        -135
+      ]
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ]
+  },
+  "branches": [
+    {
+      "d_sign": -1,
+      "k_inclusive": [
+        70330078,
+        72941791
+      ],
+      "word": 7999656416316275504,
+      "residue_inclusive": [
+        18101844936719398907,
+        18106490150238156129
+      ],
+      "eligible": 2611714,
+      "word_candidates": 659,
+      "word_excluded": 2611055,
+      "classifications": {
+        "zeta_nonzero": 659
+      },
+      "candidate_digest_sha256": "e62ca87deb6d18532b7ef1695fef72a65aabad07b1a03fa5168735b07d85de18"
+    },
+    {
+      "d_sign": 1,
+      "k_inclusive": [
+        70330078,
+        72941791
+      ],
+      "word": 7999656416316275504,
+      "residue_inclusive": [
+        18101848651192514204,
+        18106493864711271427
+      ],
+      "eligible": 2611714,
+      "word_candidates": 659,
+      "word_excluded": 2611055,
+      "classifications": {
+        "zeta_nonzero": 659
+      },
+      "candidate_digest_sha256": "f20d9e19c12bc06b4dc32e14a19c7cc783a297be37aca70676418671e0822014"
+    }
+  ],
+  "signed_windings": 5223428,
+  "word_candidates": 1318,
+  "word_excluded": 5222110,
+  "candidate_classifications": {
+    "zeta_nonzero": 1318
+  },
+  "floor_sum_agreement": true,
+  "occupied_boxes": [],
+  "actual_zero_classifications": {},
+  "joint_hits": [],
+  "joint_hit_ordinals": [],
+  "unresolved": [],
+  "segment_exclusion_certified": true
+}

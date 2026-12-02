@@ -1,0 +1,872 @@
+{
+  "input_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "runner_count": 30,
+  "same_worktree": true,
+  "common_runner_interval_utc": [
+    "2026-12-02T22:30:49Z",
+    "2026-12-02T22:34:28Z"
+  ],
+  "common_runner_interval_seconds": 219,
+  "execution_scope": "Runner/carrier start-to-finish timestamps. The logs and precise numerical subprocess start/stop times are not part of the evidence.",
+  "raw_parent_sha256": {
+    "two-frozen-kernels-after-calibration-through-height-ten-billion-report.json": "de2b121cd267e0afd2f34807d9718d1ec030795a5e647966561ef2f68a9172ac",
+    "collected-two-frozen-kernels-after-calibration-through-height-ten-billion.json": "300e1df0b21a47c2fb6d72406affc2de917a92a760ff059dbf35e11c323dfa65",
+    "two-frozen-kernels-after-calibration-through-height-ten-billion-resolved.json": "5063bbf452fb67050cdb26e5d7df54ca4deb33bff833dcb82d930d2d6cd77a64",
+    "two-frozen-kernels-after-calibration-through-height-ten-billion-manifest.json": "cea8e6cc9f183a8e6347cc85b48532288cf287a3047a7ef1a80ae2e993661fbe"
+  },
+  "raw_candidate_box_classifications": {
+    "9246927185": {
+      "occupied": 1,
+      "zeta_nonzero": 132260,
+      "equal_full_strip_counts": 3
+    },
+    "17407131733": {
+      "occupied": 1,
+      "zeta_nonzero": 19729
+    }
+  },
+  "workers": [
+    {
+      "flight_id": "6b109c1843f70ad6e2260e9d",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:47Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 1,
+      "k_inclusive": [
+        27092488,
+        31193792
+      ],
+      "raw_numeric_sha256": "03fce05795cb94be14a778584352d51f80e48f420a468632c8b58de9a83f6ea5",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "ca9e07238a56df662cfc77224114f469653ccbc892f6fa1fd982ed597f1e4d7b",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "b75cb2eb0f95f1d09cc8238c0968dbbd1399aa0cdd930e9c23ef10963d7d9f4d",
+      "runner_envelope_sha256": "729aea98b8ca30d4e3f73275eddaad64fc75b43ae8f08fa30e05a7ecb7f75e38",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-01.json",
+      "public_numeric_sha256": "03fce05795cb94be14a778584352d51f80e48f420a468632c8b58de9a83f6ea5",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18d5c2b56f1b3aaaa7",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:24Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 2,
+      "k_inclusive": [
+        31193793,
+        35295098
+      ],
+      "raw_numeric_sha256": "2a1c842bc3559c69181145eef3f0df71a0303c661fb61cf1ac2ca25469d3351a",
+      "matched_collected_sha256_fields": [
+        "artifacts.numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "1bd83e1a883ab09b17595b8b0161199cfec07401cb2761dde8997b48f8314afc",
+      "matched_numeric_source_sha256_fields": [
+        "wrapper_sha256"
+      ],
+      "runner_status_sha256": "5c54b05a13d88988df3740bf9e781592f97dd2e89ce768957451ae148cac6c0d",
+      "runner_envelope_sha256": "2fe4b734313d93e97595aaf6bafed5120565e55e06829c477519279856f5add4",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-02.json",
+      "public_numeric_sha256": "2a1c842bc3559c69181145eef3f0df71a0303c661fb61cf1ac2ca25469d3351a",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c180c931f927b526cc3",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:06Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 3,
+      "k_inclusive": [
+        35295099,
+        39396403
+      ],
+      "raw_numeric_sha256": "9f97deb49650bb11132ea1120209d409196a0f07f532754cd31766a04701f6a3",
+      "matched_collected_sha256_fields": [
+        "numerical_json_sha256"
+      ],
+      "numeric_source_sha256": "19a8264aa9dd44495b17e4cf59c0fc726fa14da12ed35884d6e50fc29e97778b",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "adb5856bc7690df783f6aa469110040b3e57553c28aba24dd2693c737d1c8a44",
+      "runner_envelope_sha256": "1fbb825a48941ab1dfdd129aac06ccb31c5328f9b1941ce9fe1a5a96c7c360dc",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-03.json",
+      "public_numeric_sha256": "9f97deb49650bb11132ea1120209d409196a0f07f532754cd31766a04701f6a3",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18ffdf054e51b3332b",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:22Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 4,
+      "k_inclusive": [
+        39396404,
+        43497709
+      ],
+      "raw_numeric_sha256": "d10f1f8b11c34812d3d5959202ced4521e818c3a39a6a807edd676a50b5608d2",
+      "matched_collected_sha256_fields": [
+        "numeric_artifact_sha256"
+      ],
+      "numeric_source_sha256": "6a3644537b3b82cbcfd0cf3812f2ffbf347a2fbdc50be096169c38be118e63e1",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "b6d09e9f467b01127e859cc450c67fd8bce24de71169095be303460bae29a72e",
+      "runner_envelope_sha256": "ad8568b53806e32b3e64407773a526a90226a3b803ea549623a0351192831d7b",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-04.json",
+      "public_numeric_sha256": "d10f1f8b11c34812d3d5959202ced4521e818c3a39a6a807edd676a50b5608d2",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18dbbcd26b895f077b",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:18Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 5,
+      "k_inclusive": [
+        43497710,
+        47599015
+      ],
+      "raw_numeric_sha256": "94662f817c96e6eaec4dc1640c7e312e0791ec49ae03578a4f904578da19d049",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "1c05867807399ac4fcbca11fe84c8440a70b9dbefd478be4e3e50348b3f19ca5",
+      "matched_numeric_source_sha256_fields": [
+        "wrapper_sha256"
+      ],
+      "runner_status_sha256": "42b54f70de3ad38924f21b978721d3d47c8c6477700ac23e333249b61ad44e39",
+      "runner_envelope_sha256": "2e4edc5f466fe17f223bdb34d8eace9d1eccb557a4d6abdb07681c95a523c94f",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-05.json",
+      "public_numeric_sha256": "94662f817c96e6eaec4dc1640c7e312e0791ec49ae03578a4f904578da19d049",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18e98d7ed9129ff688",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:36:02Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 6,
+      "k_inclusive": [
+        47599016,
+        51700320
+      ],
+      "raw_numeric_sha256": "05c3080c2ef1e6c75d76f46547973a01092c59d9a6a6f2ea38beb3a3653a5c52",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "6bea43deb216e92151b51fa62d0ee336513e88d94816b649ccaf40d9e124499b",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "e2ad70cfe15a7cc59f2db2e5d03589b80cbc4f97435ae9b8b130a1e23f5c2833",
+      "runner_envelope_sha256": "2ebfc0fa37fb2859ce5abb79eaaef9c0b797d53c0a7b43c33a79d1a9400023e6",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-06.json",
+      "public_numeric_sha256": "05c3080c2ef1e6c75d76f46547973a01092c59d9a6a6f2ea38beb3a3653a5c52",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c186aad79db5bb56ddd",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:05Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 7,
+      "k_inclusive": [
+        51700321,
+        55801626
+      ],
+      "raw_numeric_sha256": "3487bbbaa8b710806528b3108d4bec0db29e8f1def8a669b9eaddc2cba0cf12e",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "f25d7e53356c66d233aa29cff5d64386bdf8e50c5fcc3091984122ae928415c2",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "20428a6df67c1dc3751d3a06648e70f44ab4a9e96c91ce2782ed21ec497a55ed",
+      "runner_envelope_sha256": "91c02fc5e2ec68cedb4766155773b9bd6555889df1f3622d5ab91147e30b4a6d",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-07.json",
+      "public_numeric_sha256": "3487bbbaa8b710806528b3108d4bec0db29e8f1def8a669b9eaddc2cba0cf12e",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18178c91cd63c26599",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:34:36Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 8,
+      "k_inclusive": [
+        55801627,
+        59902931
+      ],
+      "raw_numeric_sha256": "80cb53ffa8c57eb373b493ffd9bd1691d5337383f7f69d350aa48c6349c62392",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "4be24608f22922e2d49d743975d2bf2e13912459d3e47c39ca42f887715925e8",
+      "matched_numeric_source_sha256_fields": [
+        "numeric_result.source_sha256"
+      ],
+      "runner_status_sha256": "e6dba2ca767dc989909d509d6ce98a144998b67cdbb124708153289f360f8fbd",
+      "runner_envelope_sha256": "9f9e273d1774cb3651276be96d851cc59facdac6401cc19b4e362ff4c9653fad",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-08.json",
+      "public_numeric_sha256": "80cb53ffa8c57eb373b493ffd9bd1691d5337383f7f69d350aa48c6349c62392",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c186e104aa35c766fa0",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:28Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 9,
+      "k_inclusive": [
+        59902932,
+        64004237
+      ],
+      "raw_numeric_sha256": "c8723e647b40c8b799383d508286e05707ba4d7345986303a63d4001bd3d5c17",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "38e4c90f5cb2791ec69895f3b81b4546265fc496b8793432189b494929ca6e43",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "d414434614b94ba42749a91855fabcd5872f6480e290e119d0da516c2f3c7ddc",
+      "runner_envelope_sha256": "8337e38f3edbf17bfd639487c4a96037c5059aeafdc7677e4fb900cef071ae2c",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-09.json",
+      "public_numeric_sha256": "c8723e647b40c8b799383d508286e05707ba4d7345986303a63d4001bd3d5c17",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c181998d84dced0d371",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:53Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 10,
+      "k_inclusive": [
+        64004238,
+        68105543
+      ],
+      "raw_numeric_sha256": "8e1c07c5c9fed2ed07fcb8dc14239dcdf622879ba3b729ad66f3fd97759098b0",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "dcd4ac661be8b9cce598abfcb198b6cf691898cc2165ea45b9ea1c1f7befc6ac",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "0100347dac75a71722391320e26e64e37d443213b95fcf725850751f78a9ec5a",
+      "runner_envelope_sha256": "e83a65ce3891b7718de40866a79172c7fd26e606deea3e4887afac3b90aeed54",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-10.json",
+      "public_numeric_sha256": "8e1c07c5c9fed2ed07fcb8dc14239dcdf622879ba3b729ad66f3fd97759098b0",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18da47a0dd638e592c",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:43Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 11,
+      "k_inclusive": [
+        68105544,
+        72206848
+      ],
+      "raw_numeric_sha256": "0149edbb6e435c617f86271a9e79809cb8348c0bc7b6ed5765127132a8ca58c9",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "dfd73e12b049ea0e1c286b7c56eace1becf9953a104dcf370e74e831dfcef0f9",
+      "matched_numeric_source_sha256_fields": [
+        "wrapper_source_sha256"
+      ],
+      "runner_status_sha256": "5d5129317f134b95eeac24322969892cca514d3830cb5fa656646fbeedba1d0a",
+      "runner_envelope_sha256": "f1a0f73d6247c4bdcd72bbdef4774954280ce03533ea801b1cc075a5cfb376f4",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-11.json",
+      "public_numeric_sha256": "0149edbb6e435c617f86271a9e79809cb8348c0bc7b6ed5765127132a8ca58c9",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c189e26cb9fb965c761",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:55Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 12,
+      "k_inclusive": [
+        72206849,
+        76308154
+      ],
+      "raw_numeric_sha256": "61627fd48d25450b85a527182fbfd0e3866a77e9d31d2fe91d7559e0ee6c1b28",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "bf21c8a22943053e738dde5527d2d33e57b2681af664cf1dde04dfa7d64a0767",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "c48a22bf5a73d350797e73c36952c6838e43fbd2f24849b107535439356ace5d",
+      "runner_envelope_sha256": "31a5910d2ea02dbf1b735fa215adc9d44f5851fcbe0ad25ec35f2c27e7b2e957",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-12.json",
+      "public_numeric_sha256": "61627fd48d25450b85a527182fbfd0e3866a77e9d31d2fe91d7559e0ee6c1b28",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c187dee34b76b8be83c",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:18Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 13,
+      "k_inclusive": [
+        76308155,
+        80409459
+      ],
+      "raw_numeric_sha256": "fed20c9890fc259d2ef49f29f80b5e1a061803aa55c853b413880e1edaddc6c1",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "73e15636a47e85a7e26261b125e370d69a66a04555f175f433a87fca61d3b752",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "71bd4e66402d7bbd32c5e942e5aaf978c1b5cb25d48cec9dbee2343870287955",
+      "runner_envelope_sha256": "8fcaf7e8720f7f7d446ffc3f7f49239e70ac552d1d14dfe9d9b7d206a114742f",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-13.json",
+      "public_numeric_sha256": "fed20c9890fc259d2ef49f29f80b5e1a061803aa55c853b413880e1edaddc6c1",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c185942bee2a3c7faf0",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:29Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 14,
+      "k_inclusive": [
+        80409460,
+        84510765
+      ],
+      "raw_numeric_sha256": "0a9463fb01cac7ace08904ae52f494fd402ab7a388aeb4caec07be321899bb0d",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "52c93872140a7eebba59abb34bdc51182e4cbb2c760ec3fbd8ce97f02df9c7f4",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "6d4fb3e9ec936cfea31a355993f7c15a20c70f1de72f9d5fd14ec8325be39cf5",
+      "runner_envelope_sha256": "4ef8865795ce27cb6a9537029c7383e21b43e2db61041dfd46060f61a0e42c03",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-14.json",
+      "public_numeric_sha256": "0a9463fb01cac7ace08904ae52f494fd402ab7a388aeb4caec07be321899bb0d",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18225895b27973aa95",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:35Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 9246927185,
+      "shard": 15,
+      "k_inclusive": [
+        84510766,
+        88612071
+      ],
+      "raw_numeric_sha256": "4024e4e19145231ce29af06954767c65ad5cbe883e8ba4d68cbe8d4702c649b3",
+      "matched_collected_sha256_fields": [
+        "numeric_result_sha256"
+      ],
+      "numeric_source_sha256": "e1a31499795d5929ae6cccf4bc567290392aeb73374a22da4eb57d94a4a64448",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "897bfcd6b74ffb2d1eb857ba27e3473bbc61719e0ac60b70cb6a31b5e8e4defc",
+      "runner_envelope_sha256": "8d7b00a0beb3e4bdad573014c10a4f63d850f2667a897ca1386e8bdc6577bcc8",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/9246927185-15.json",
+      "public_numeric_sha256": "4024e4e19145231ce29af06954767c65ad5cbe883e8ba4d68cbe8d4702c649b3",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1892fe98a0a91ec6b3",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:35Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 1,
+      "k_inclusive": [
+        49436372,
+        52048084
+      ],
+      "raw_numeric_sha256": "6400790fd2a1cc5007ec00b0c0a8d78c694849aa8a52b5efe87454ceeef1aa56",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "95c05b9192a4b8e335e3db5523d45d753a7600e735d06cb63860161e7dcdb864",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "81101cc9f642513d2ccba3e8b2a702d389f5fd756e79ca9e65fd48667654dccc",
+      "runner_envelope_sha256": "b90dd9abd477f858cec7a7d5d5a07f0277668057854af45c3aae90d4a97ca198",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-01.json",
+      "public_numeric_sha256": "6400790fd2a1cc5007ec00b0c0a8d78c694849aa8a52b5efe87454ceeef1aa56",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1895b92f5cebc287f5",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:56Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 2,
+      "k_inclusive": [
+        52048085,
+        54659797
+      ],
+      "raw_numeric_sha256": "fa8bce41b6f062ad217b5d55629c44c6a1a6dde9cf42a3e1b887e697d95573e2",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "6970bcd5863a1ee67e3a4ce53927356e8b87f32f6bad014d80e8a362c9f87fac",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "55d4a868c55155458582d1e249b60942b9f00b7b5e06749b7ac34abf0da58e01",
+      "runner_envelope_sha256": "f5ed40f4fd04d0a42de7e9fb6e329ec0cfabddf5678de020968be099edbbaf33",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-02.json",
+      "public_numeric_sha256": "fa8bce41b6f062ad217b5d55629c44c6a1a6dde9cf42a3e1b887e697d95573e2",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18c7342810418fdade",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:25Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 3,
+      "k_inclusive": [
+        54659798,
+        57271511
+      ],
+      "raw_numeric_sha256": "f2a3cef20b2ce645a038143c49d358bb20d94306563f19e6f32863e2d0405e51",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "ea8b51b117650314bd281501f1e08d384f1a3142c1471ff6340bced6cad32b12",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "543635071c2c20c5ee1f0326c54ea7431d1cce1d66a27cc7797ef84f029d408a",
+      "runner_envelope_sha256": "cacdd8dd83d1bb16ca2e3c713c09c69bc4601fb9723f8c5616dd044ed6b1e80b",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-03.json",
+      "public_numeric_sha256": "f2a3cef20b2ce645a038143c49d358bb20d94306563f19e6f32863e2d0405e51",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18e4d077de9d60953e",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:54Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 4,
+      "k_inclusive": [
+        57271512,
+        59883224
+      ],
+      "raw_numeric_sha256": "9ea1b58de1e1b1dc8bddc8fec28d1248761681e32aa93cdd156d232c2a8cf6c7",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "b36c7eec4da9f51923d573a1076164ee6c40c759291cdbe6f9cc064aea5dcc6c",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "f1aa87975c9d77478269b3f7a1aadb0159405f84413c4131182a8b3df7a0cfb7",
+      "runner_envelope_sha256": "b0fb3791ea62cccebc7941bc47ef879855b69ae8ea541d7960d0382e572aeffb",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-04.json",
+      "public_numeric_sha256": "9ea1b58de1e1b1dc8bddc8fec28d1248761681e32aa93cdd156d232c2a8cf6c7",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1886a4fdb2d3095610",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:28Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 5,
+      "k_inclusive": [
+        59883225,
+        62494937
+      ],
+      "raw_numeric_sha256": "7e3f35d90e62e9197f4efb11aacef33ca74781c347a6c4fe95c1cd25e526fad9",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "221c2731c76883af6343cd3c5a4cab22793ac126a7e94a8c7badf812c7cc6d50",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "27b8eb347757766f40992f06af7a8fcedac392f4f38e3c90fd756d87145b68bc",
+      "runner_envelope_sha256": "daf7dea9887d10cfa1c4892228b0cb5a86aebe8b363a0c23eb18c32b873e294d",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-05.json",
+      "public_numeric_sha256": "7e3f35d90e62e9197f4efb11aacef33ca74781c347a6c4fe95c1cd25e526fad9",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18048cc61f80b2f724",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:30Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 6,
+      "k_inclusive": [
+        62494938,
+        65106651
+      ],
+      "raw_numeric_sha256": "b28377747285cc1226e13d94b476dbac3fae8529af9ea422e86102b290668908",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "ea18b62236d8e8b0ed4b641b06812ab3a6dfc1f6020c6444aa3ef8918a7e7092",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "21f559ca1a78a2e0902ad269ac7f77d576416a052d9923ccd4d356209edbbf1d",
+      "runner_envelope_sha256": "05672aef01837ad287ca641b2cdda826659a644dd5711ac0a0a58b816858c0b9",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-06.json",
+      "public_numeric_sha256": "aee9f40f093f6678e84ee424ce9bb338d884553da1f08cefcf10d10a4cbb52cb",
+      "public_numeric_redactions": [
+        "execution.worktree"
+      ]
+    },
+    {
+      "flight_id": "6b109c187c27ba84491b2a71",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:48Z",
+      "finished_at": "2026-12-02T22:35:06Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 7,
+      "k_inclusive": [
+        65106652,
+        67718364
+      ],
+      "raw_numeric_sha256": "7de5e898a87d7b243a903371295a5346f696ff15c0107aa3f6d0830d0e4824bf",
+      "matched_collected_sha256_fields": [
+        "numeric_result_sha256"
+      ],
+      "numeric_source_sha256": "2ed6fe0ec4e4c7615a49c5cd7d960be05a1940076fdd8610bba5ad67a16ea983",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "1dfae78b03dbbe95a2c91d75b8ab266e5bf944af6fc945cb554989cc0d271886",
+      "runner_envelope_sha256": "eff5ece54d66f6c205eb1ad785994b01a09be116840667751c7603f675e84a05",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-07.json",
+      "public_numeric_sha256": "7de5e898a87d7b243a903371295a5346f696ff15c0107aa3f6d0830d0e4824bf",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18b3177376c2bdc0d6",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:12Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 8,
+      "k_inclusive": [
+        67718365,
+        70330077
+      ],
+      "raw_numeric_sha256": "cc370bc43c8f30e4cb2477f7d8f505fac27983734afd02117d98736682f0ad34",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "b2d989f785c77237c150372318e9bd0615ab16a463618fa3e10042259c43e5b3",
+      "matched_numeric_source_sha256_fields": [
+        "wrapper_sha256"
+      ],
+      "runner_status_sha256": "44ec828efa83f666b5f3c0cc7f8c8ff89f57679ab42e212f5fbf0125667ed904",
+      "runner_envelope_sha256": "37c552e19743474c840cd2e4ef26de169428876426e304d561be7b362d76b080",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-08.json",
+      "public_numeric_sha256": "cc370bc43c8f30e4cb2477f7d8f505fac27983734afd02117d98736682f0ad34",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1893b2036ccd5a97a5",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:38:06Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 9,
+      "k_inclusive": [
+        70330078,
+        72941791
+      ],
+      "raw_numeric_sha256": "f0a7cb50f7c6f4606986fa0f919146a3a16266e62eaec56b841b815878a21c89",
+      "matched_collected_sha256_fields": [
+        "numeric_result_sha256"
+      ],
+      "numeric_source_sha256": "c6a919503ac534062b6e8d77310c80e2f99c9feac17211f57e79cd4f21e5df55",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "ac4569ffcb786d7351ee11544ea20066713935aa677efd71ecfe59c541b3d61f",
+      "runner_envelope_sha256": "aca45511635282dc99365b0998099f224ef762c4e241a71bb680b25f91047a99",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-09.json",
+      "public_numeric_sha256": "f0a7cb50f7c6f4606986fa0f919146a3a16266e62eaec56b841b815878a21c89",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1851f935db6864e30d",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:43Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 10,
+      "k_inclusive": [
+        72941792,
+        75553504
+      ],
+      "raw_numeric_sha256": "d1324022f0604ec1aab834f5feeaf7fd06ee4c0e1e7cd00f296afae1f1a82faa",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "b4db0a7872a24325bf62645dd7fb0d0299aa1bb6c7833941ceda5da7534c7d23",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "4fbeaedbaf66631eb682c26fad8a97eafe492154e42717ed2fb2798fb7156ec8",
+      "runner_envelope_sha256": "e104a2bd891ef65df5c6f978380d99032784f6f636f941b9b696c1cf9007c18c",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-10.json",
+      "public_numeric_sha256": "d1324022f0604ec1aab834f5feeaf7fd06ee4c0e1e7cd00f296afae1f1a82faa",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c181cc03a7b69046699",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:28Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 11,
+      "k_inclusive": [
+        75553505,
+        78165217
+      ],
+      "raw_numeric_sha256": "50dd30c90fe8c617cf044b7c2ee8873ae4a70501010a6cfbf967c50f0843f33e",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "904e44f424dd0dbf6f17afca552413e97887d60c421e4ebc8189a40e97227434",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "4da3ebd7a2adbd416aeb42021b80bcd8c6f720b748fd0796d65ff3d279c5edd1",
+      "runner_envelope_sha256": "63aeaaf696dce661e474d50919acf46cd7e16f74ac5c892f58c527ec1fe695c3",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-11.json",
+      "public_numeric_sha256": "50dd30c90fe8c617cf044b7c2ee8873ae4a70501010a6cfbf967c50f0843f33e",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1861290e2f2fceef58",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:18Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 12,
+      "k_inclusive": [
+        78165218,
+        80776931
+      ],
+      "raw_numeric_sha256": "81d17b9c911247960c02b5369061c79c0271824399f478e0a95c23cd14ab2b41",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "4fbd672dddd37bd3c8e0a1e2d774a949a359373bac286d9be99ef9817050ee4e",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "e67e8ed9e7cadcae1f7103ab2121abc0751d87ac7c93a6e17b602ba617ac29bf",
+      "runner_envelope_sha256": "794e8aa71a1f3ad53104a77dd1c45c4dcdf6c223d3a3efd2ace32a73b3d4d350",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-12.json",
+      "public_numeric_sha256": "81d17b9c911247960c02b5369061c79c0271824399f478e0a95c23cd14ab2b41",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c18b32ca7751de803e3",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:15Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 13,
+      "k_inclusive": [
+        80776932,
+        83388644
+      ],
+      "raw_numeric_sha256": "35d896bf9b6f0f4652963750eefd85681a2855a2142df69579920f06c65406d5",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "c552e936b17f0482f899b84bb82f27bfea262b6200ddb1d02c7b1f0bc950d645",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "a9d33f857dbd31b635974ad4353e11a3029e4e5f6c0eb42b935ef257fb82f59e",
+      "runner_envelope_sha256": "5febcebb5bca4971d38ddac3eb0bd193b9c6f73f604eb1708d838094cc997d16",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-13.json",
+      "public_numeric_sha256": "35d896bf9b6f0f4652963750eefd85681a2855a2142df69579920f06c65406d5",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c183ce2a750bac4a5d7",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:35:26Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 14,
+      "k_inclusive": [
+        83388645,
+        86000357
+      ],
+      "raw_numeric_sha256": "58f23ae91bb6f726749ee2dac81c74a051e23ca5e4d2b1366ab9ba8b9e4ab541",
+      "matched_collected_sha256_fields": [
+        "numeric_json_sha256"
+      ],
+      "numeric_source_sha256": "1c70689a6abe52ece3b089dd83c9179e7939b9d0f58f74fe88009cc1d5d299f6",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "2065c22cb5b3f34b4342cebea97cbd5d199f9d31f2c7fec3a25962086eeadaeb",
+      "runner_envelope_sha256": "235e3cc46c4713f892fdd169e8feabbff0ce87f752163c914ad1b93ea40b24b7",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-14.json",
+      "public_numeric_sha256": "58f23ae91bb6f726749ee2dac81c74a051e23ca5e4d2b1366ab9ba8b9e4ab541",
+      "public_numeric_redactions": []
+    },
+    {
+      "flight_id": "6b109c1803ba7d0022ded519",
+      "attempt": 1,
+      "started_at": "2026-12-02T22:30:49Z",
+      "finished_at": "2026-12-02T22:34:57Z",
+      "runner_exit_code": 0,
+      "carrier_exit": 0,
+      "terminal_status": "COMPLETE",
+      "calibration_ordinal": 17407131733,
+      "shard": 15,
+      "k_inclusive": [
+        86000358,
+        88612071
+      ],
+      "raw_numeric_sha256": "4f41262ed295059924bbf1ba32e2883460fc60cbd8be9a0d9a8e010f17293d6e",
+      "matched_collected_sha256_fields": [
+        "numeric_sha256"
+      ],
+      "numeric_source_sha256": "45a92b26e47f4477a4b81c0e25385780621ff096516084edbcdc01957ea3e750",
+      "matched_numeric_source_sha256_fields": [
+        "source_sha256"
+      ],
+      "runner_status_sha256": "2fd39d946add2fc9f0f5bc34ff031b634c4d4d5b9065eeecb3b7414687db0ca5",
+      "runner_envelope_sha256": "fc23a0101b4cf5cecdc7f21e8e5e632e4116944da1c6fac7850614e1005aa74d",
+      "public_numeric_path": "ch39-frozen-natural-two-prime-post-calibration-raw/17407131733-15.json",
+      "public_numeric_sha256": "4f41262ed295059924bbf1ba32e2883460fc60cbd8be9a0d9a8e010f17293d6e",
+      "public_numeric_redactions": []
+    }
+  ]
+}

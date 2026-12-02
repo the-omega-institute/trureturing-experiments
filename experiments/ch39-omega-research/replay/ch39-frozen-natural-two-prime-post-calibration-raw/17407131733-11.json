@@ -1,0 +1,313 @@
+{
+  "public_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "source_sha256": "904e44f424dd0dbf6f17afca552413e97887d60c421e4ebc8189a40e97227434",
+  "public_source_sha256": {
+    "ch39-frozen-natural-coherent-kernel-first-return.py": "1ef10fe0d16ec437b4282b06652459f7d82e8464aed4e35d821cb0eb457c5d45",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5",
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-coherent-prime-ckm.json": "7be107e2af6ee90850e4ef7050cbb68f66d83e2322e2a8bcdf96c23c5ee796d1",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9"
+  },
+  "python": "3.12.13",
+  "python_flint": "0.9.0",
+  "setup_precision_bits": 192,
+  "threads": 1,
+  "calibration_ordinal": 17407131733,
+  "sample_ordinals": {
+    "exclusive_lower": 17407131733,
+    "inclusive_upper": 32130158315
+  },
+  "physical_height_cap": 10000000000,
+  "N_at_physical_height_cap": 32130158315,
+  "pair": [
+    31,
+    389
+  ],
+  "log_gauge_scale": "26.62457383",
+  "abs_d_turns_closed": [
+    "2.210e-9",
+    "2.222e-9"
+  ],
+  "relative_phase_turns": "-gamma * log(q/p) / (2*pi) mod 1",
+  "flavor_readout_closed": {
+    "theta12": [
+      "0.22622",
+      "0.22786"
+    ],
+    "theta23": [
+      "0.04233",
+      "0.04317"
+    ],
+    "theta13": [
+      "0.00369",
+      "0.00385"
+    ],
+    "delta": [
+      "1.116",
+      "1.162"
+    ],
+    "rho": [
+      "0.000396",
+      "0.000404"
+    ]
+  },
+  "free_theta23_theta13": [
+    "6903/160000",
+    "12/3125"
+  ],
+  "fixed_kernel": {
+    "K00": [
+      4913465035260772,
+      4913465035260773
+    ],
+    "Re_K01": [
+      -11345063002035393,
+      -11345063002035392
+    ],
+    "Im_K01": [
+      -14904375608352436,
+      -14904375608352435
+    ],
+    "K11": [
+      117589238153368640,
+      117589238153368641
+    ],
+    "det_K": [
+      2269197433945254,
+      2269197433945255
+    ]
+  },
+  "fixed_kernel_report_denominator": 100000000000000000,
+  "outer_arc_rational_t": [
+    "2090100503125181/36028797018963968",
+    "16949602840784797/288230376151711744"
+  ],
+  "inner_arc_rational_t": [
+    "16720804025001449/288230376151711744",
+    "4237400710196199/72057594037927936"
+  ],
+  "height_bits": 90,
+  "calibration_control": {
+    "ordinal": 17407131733,
+    "k": 49436372,
+    "d_sign": -1,
+    "role": "calibration_control",
+    "state": "hit",
+    "height_ticks_2pow90": [
+      6906425188475574401820354662701676325,
+      6906425188475574401820354662701676326
+    ],
+    "signed_d_ticks_1e24": [
+      -2221624330139497,
+      -2221624330139496
+    ],
+    "phase_chart_t_ticks_1e24": [
+      58465789383153430171922,
+      58465789383153430171923
+    ],
+    "readout_ticks_1e24": {
+      "theta12": [
+        226243336498866119884663,
+        226243336498866119884664
+      ],
+      "theta23": [
+        43143749999999999999999,
+        43143750000000000000001
+      ],
+      "theta13": [
+        3839999999999999999999,
+        3840000000000000000001
+      ],
+      "delta": [
+        1160892540070501879317686,
+        1160892540070501879317687
+      ],
+      "rho": [
+        399999999999999999999,
+        400000000000000000001
+      ],
+      "J": [
+        33174221278645419048,
+        33174221278645419049
+      ]
+    },
+    "decisions": {
+      "theta12": "inside",
+      "theta23": "inside",
+      "theta13": "inside",
+      "delta": "inside",
+      "rho": "inside",
+      "signed_d": "inside",
+      "height": "inside"
+    },
+    "holdout_state": "excluded_calibration_ordinal",
+    "refined_height_dyadic": [
+      [
+        121499116817503142504993530443468025125511065243803,
+        -134
+      ],
+      [
+        242998233635006285009987060886936050251022130568011,
+        -135
+      ]
+    ],
+    "full_strip_counts": [
+      17407131732,
+      17407131733
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "outer_height_numerators": [
+      98146204954838003659757,
+      98146204954838003820567
+    ],
+    "outer_height_denominator": 17592186044416
+  },
+  "global_winding_endpoints": [
+    49436372,
+    88612071
+  ],
+  "signed_endpoint_geometry": {
+    "49436372": {
+      "-1": {
+        "height_ticks_2pow90": [
+          6906425188475574400196397174992567902,
+          6906425188475574401872836988612120913
+        ],
+        "relative_to_calibration_height": "overlaps",
+        "relative_to_physical_height_cap": "below"
+      },
+      "1": {
+        "height_ticks_2pow90": [
+          6906425188475573781031292678170989382,
+          6906425188475573782707732491790542394
+        ],
+        "relative_to_calibration_height": "below",
+        "relative_to_physical_height_cap": "below"
+      }
+    },
+    "75553505": {
+      "-1": {
+        "height_ticks_2pow90": [
+          10555075320041997514696137171655552938,
+          10555075320041997516372576985275105949
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      },
+      "1": {
+        "height_ticks_2pow90": [
+          10555075320041996895531032674833974418,
+          10555075320041996897207472488453527430
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      }
+    },
+    "78165217": {
+      "-1": {
+        "height_ticks_2pow90": [
+          10919940151584326684027868374546952923,
+          10919940151584326685704308188166505934
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      },
+      "1": {
+        "height_ticks_2pow90": [
+          10919940151584326064862763877725374404,
+          10919940151584326066539203691344927415
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      }
+    },
+    "88612071": {
+      "-1": {
+        "height_ticks_2pow90": [
+          12379400315973550171131298401996699872,
+          12379400315973550172807738215616252883
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      },
+      "1": {
+        "height_ticks_2pow90": [
+          12379400315973549551966193905175121352,
+          12379400315973549553642633718794674364
+        ],
+        "relative_to_calibration_height": "above",
+        "relative_to_physical_height_cap": "below"
+      }
+    }
+  },
+  "k_inclusive": [
+    75553505,
+    78165217
+  ],
+  "signed_windings": 5223426,
+  "word_candidates": 1314,
+  "word_excluded": 5222112,
+  "candidate_classifications": {
+    "zeta_nonzero": 1314
+  },
+  "branches": [
+    {
+      "d_sign": -1,
+      "k_inclusive": [
+        75553505,
+        78165217
+      ],
+      "word": 7999656416316275504,
+      "residue_inclusive": [
+        18101844936717758465,
+        18106490150239796571
+      ],
+      "eligible": 2611713,
+      "word_candidates": 657,
+      "word_excluded": 2611056,
+      "classifications": {
+        "zeta_nonzero": 657
+      },
+      "candidate_digest_sha256": "3eecfa9f4c9b4c84424cb5d25436d7d9bc6399ef7cf4b423d160669230d99ea9"
+    },
+    {
+      "d_sign": 1,
+      "k_inclusive": [
+        75553505,
+        78165217
+      ],
+      "word": 7999656416316275504,
+      "residue_inclusive": [
+        18101848651190873763,
+        18106493864712911869
+      ],
+      "eligible": 2611713,
+      "word_candidates": 657,
+      "word_excluded": 2611056,
+      "classifications": {
+        "zeta_nonzero": 657
+      },
+      "candidate_digest_sha256": "0b550eceb80aebc0002b228629e4bf8221be183ac2b967bc44a8804b191c97a5"
+    }
+  ],
+  "occupied_boxes": [],
+  "actual_zeros": [],
+  "actual_hits": [],
+  "joint_hit_ordinals": [],
+  "unresolved": [],
+  "checks": {
+    "public_input_digests_match": true,
+    "original_exact_kernel_reconstruction": true,
+    "calibration_ordinal_excluded_from_sample": true,
+    "both_signed_winding_endpoints_checked": true,
+    "inclusive_physical_cutoff_count_recomputed": true,
+    "floor_sum_matches_each_signed_enumeration": true,
+    "closed_joint_exclusion_on_assigned_windings": true
+  }
+}

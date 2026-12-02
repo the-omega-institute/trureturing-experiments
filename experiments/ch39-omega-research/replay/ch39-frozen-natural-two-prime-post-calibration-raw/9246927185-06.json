@@ -1,0 +1,289 @@
+{
+  "public_commit": "9ff70a2da119e9c95b06c1204c4a1255dffbf408",
+  "public_source_sha256": {
+    "ch39-frozen-natural-coherent-kernel-first-return.py": "1ef10fe0d16ec437b4282b06652459f7d82e8464aed4e35d821cb0eb457c5d45",
+    "ch39-frozen-natural-coherent-kernel-first-return.json": "188c9b591d76d0cb4a6cd422772617c03e8b6a0be9b8e5f4e249fcbe3e61e434",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5",
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-two-clocks-prime-phases.py": "b9dc323da87b5e42e637e058197c735c73375d09d027bfd5f2a638010a5380ab",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9"
+  },
+  "source_sha256": "6bea43deb216e92151b51fa62d0ee336513e88d94816b649ccaf40d9e124499b",
+  "python_flint": "0.9.0",
+  "numerical_threads": 1,
+  "setup_precision_bits": 192,
+  "height_bits": 90,
+  "rh_frozen_declaration": "D5/S3/Zeros/GRH.riemannHypothesis",
+  "rh_frozen_commit": "93394d06a301dd998426a4ae852714d756ead3f8",
+  "calibration_ordinal": 9246927185,
+  "pair": [
+    29,
+    443
+  ],
+  "log_gauge_scale": "26.6508",
+  "fixed_kernel": {
+    "K00": [
+      4162838855577241,
+      4162838855577242
+    ],
+    "Re_K01": [
+      -2997079134139796,
+      -2997079134139795
+    ],
+    "Im_K01": [
+      -15138536972573239,
+      -15138536972573238
+    ],
+    "K11": [
+      101649114627982502,
+      101649114627982503
+    ],
+    "det_K": [
+      1849910990021274,
+      1849910990021275
+    ]
+  },
+  "fixed_kernel_report_denominator": 100000000000000000,
+  "free_theta23_theta13": [
+    "2127/50000",
+    "377/100000"
+  ],
+  "calibration_rho": "1/2500",
+  "outer_arc_rational_t": [
+    "29590804587723857/144115188075855872",
+    "60196732951510643/288230376151711744"
+  ],
+  "abs_d_turns_closed": [
+    "6.812e-9",
+    "6.816e-9"
+  ],
+  "angles_closed": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "rho_closed": [
+    "0.000396",
+    "0.000404"
+  ],
+  "sample_ordinal_lower_exclusive": 9246927185,
+  "sample_ordinal_upper_inclusive": 32130158315,
+  "physical_height_upper_inclusive": 10000000000,
+  "physical_upper_endpoint_zeta_nonzero": true,
+  "physical_upper_endpoint_winding": 88612071,
+  "physical_upper_endpoint_speed_times_height_ticks_1e24": [
+    88612071550310859444081076898987,
+    88612071550310859444081076898988
+  ],
+  "next_physical_winding_above_cap": true,
+  "calibration_control": {
+    "ordinal": 9246927185,
+    "k": 27092488,
+    "d_sign": -1,
+    "role": "calibration",
+    "state": "hit",
+    "height_ticks_2pow90": [
+      3784910461100832327137377737645442359,
+      3784910461100832327137377737645442360
+    ],
+    "signed_d_ticks_1e24": [
+      -6815134001655355,
+      -6815134001655354
+    ],
+    "phase_chart_t_ticks_1e24": [
+      206183178316135319072254,
+      206183178316135319072255
+    ],
+    "readout_ticks_1e24": {
+      "theta12": [
+        226293707630032054405782,
+        226293707630032054405783
+      ],
+      "theta23": [
+        42539999999999999999999,
+        42540000000000000000001
+      ],
+      "theta13": [
+        3769999999999999999999,
+        3770000000000000000001
+      ],
+      "delta": [
+        1118741201604414598292340,
+        1118741201604414598292341
+      ],
+      "rho": [
+        399999999999999999999,
+        400000000000000000001
+      ],
+      "J": [
+        31504814134769189344,
+        31504814134769189345
+      ]
+    },
+    "decisions": {
+      "theta12": "inside",
+      "theta23": "inside",
+      "theta13": "inside",
+      "delta": "inside",
+      "rho": "inside",
+      "signed_d": "inside",
+      "height": "inside"
+    },
+    "sample_eligible": false,
+    "refined_height_dyadic": [
+      [
+        266339395972568760376272661420206374572765133146331,
+        -136
+      ],
+      [
+        133169697986284380188136330710103187286382566775667,
+        -135
+      ]
+    ],
+    "outer": [
+      53786812672752152966864,
+      53786812672752153371867
+    ],
+    "outer_denominator": 17592186044416,
+    "endpoint_counts": [
+      9246927184,
+      9246927185
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ]
+  },
+  "assigned_endpoint_checks": [
+    {
+      "k": 47599016,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        6649740459292844423024826359289728597,
+        6649740459292844423583639630496246268
+      ],
+      "strictly_above_calibration_height": true,
+      "strictly_below_physical_cap": true,
+      "integer_residue": 10574128147016114992,
+      "passes_word_filter": false
+    },
+    {
+      "k": 51700320,
+      "d_sign": -1,
+      "wilson_height_ticks_2pow90": [
+        7222706235405938359682814111899246922,
+        7222706235405938360241627383105764594
+      ],
+      "strictly_above_calibration_height": true,
+      "strictly_below_physical_cap": true,
+      "integer_residue": 2856189001221034304,
+      "passes_word_filter": false
+    },
+    {
+      "k": 47599016,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        6649740459292842519148011358684026416,
+        6649740459292842519706824629890544088
+      ],
+      "strictly_above_calibration_height": true,
+      "strictly_below_physical_cap": true,
+      "integer_residue": 10574128147016114992,
+      "passes_word_filter": false
+    },
+    {
+      "k": 51700320,
+      "d_sign": 1,
+      "wilson_height_ticks_2pow90": [
+        7222706235405936455805999111293544742,
+        7222706235405936456364812382500062413
+      ],
+      "strictly_above_calibration_height": true,
+      "strictly_below_physical_cap": true,
+      "integer_residue": 2856189001221034304,
+      "passes_word_filter": false
+    }
+  ],
+  "scan": {
+    "k_inclusive": [
+      47599016,
+      51700320
+    ],
+    "branches": [
+      {
+        "d_sign": -1,
+        "k_inclusive": [
+          47599016,
+          51700320
+        ],
+        "word": 17823935237830595214,
+        "residue_inclusive": [
+          17237797449946629438,
+          17257626967394513055
+        ],
+        "eligible": 4101305,
+        "word_candidates": 4409,
+        "word_excluded": 4096896,
+        "classifications": {
+          "zeta_nonzero": 4409
+        },
+        "candidate_digest_sha256": "708d4e5d4401f5efbd0af1ba27613a26426e056682a8fed07bc5b24817419aa4",
+        "integer_floor_sum_agrees": true
+      },
+      {
+        "d_sign": 1,
+        "k_inclusive": [
+          47599016,
+          51700320
+        ],
+        "word": 17823935237830595214,
+        "residue_inclusive": [
+          17237809759678174212,
+          17257639277126057829
+        ],
+        "eligible": 4101305,
+        "word_candidates": 4408,
+        "word_excluded": 4096897,
+        "classifications": {
+          "zeta_nonzero": 4408
+        },
+        "candidate_digest_sha256": "11275b940316d00933dac3db7ea42412e537ac89ecbbf6554b729cf0b2b0cfe2",
+        "integer_floor_sum_agrees": true
+      }
+    ],
+    "occupied_boxes": []
+  },
+  "totals": {
+    "eligible": 8202610,
+    "word_candidates": 8817,
+    "word_excluded": 8193793
+  },
+  "candidate_classifications": {
+    "zeta_nonzero": 8817,
+    "empty_continuous_intersection": 0,
+    "equal_full_strip_counts": 0,
+    "occupied": 0,
+    "unresolved_count": 0
+  },
+  "actual_hits": [],
+  "actual_exclusions": [],
+  "unresolved_boxes": [],
+  "unresolved_zeros": [],
+  "no_joint_return_certified_in_assigned_range": true
+}
