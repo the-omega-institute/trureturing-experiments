@@ -1,0 +1,423 @@
+{
+  "any_one_fixed_shape_density_upper_ticks": 211835229255312692,
+  "closed_box": {
+    "delta": [
+      "1.116",
+      "1.162"
+    ],
+    "rho": [
+      "0.000396",
+      "0.000404"
+    ],
+    "theta12": [
+      "0.22622",
+      "0.22786"
+    ],
+    "theta13": [
+      "0.00369",
+      "0.00385"
+    ],
+    "theta23": [
+      "0.04233",
+      "0.04317"
+    ]
+  },
+  "cofactor_identity_crosschecks": 384,
+  "excluded_band_proofs": [
+    {
+      "excluded_leaves": {
+        "cp": 7322,
+        "minor": 18789,
+        "oriented_cofactor": 198
+      },
+      "interval": [
+        0,
+        746
+      ],
+      "phase_cell_max_width_ticks": 2
+    },
+    {
+      "excluded_leaves": {
+        "cp": 814,
+        "minor": 4348,
+        "oriented_cofactor": 384
+      },
+      "interval": [
+        1020,
+        1112
+      ],
+      "phase_cell_max_width_ticks": 2
+    },
+    {
+      "excluded_leaves": {
+        "cp": 2299,
+        "minor": 15125,
+        "oriented_cofactor": 223
+      },
+      "interval": [
+        2169,
+        3142
+      ],
+      "phase_cell_max_width_ticks": 2
+    }
+  ],
+  "fixed_phase_denominator": 1000000,
+  "fixed_upper_half_witnesses": [
+    {
+      "A": [
+        10,
+        50,
+        342
+      ],
+      "B": [
+        11,
+        107,
+        2483
+      ],
+      "cell_width_ticks": 100,
+      "interval": [
+        1371235,
+        1398500
+      ],
+      "ordinal": 8533062591,
+      "strict_margin_lower_ticks": [
+        155625539408288,
+        8743834715002,
+        42681702748692,
+        22921909486355,
+        1111924669476,
+        254763090,
+        585177281338,
+        38567194317,
+        1721610077106,
+        33213945733,
+        15755115608228186580879739234,
+        6291337962660293289549772,
+        32863129660463
+      ]
+    },
+    {
+      "A": [
+        5,
+        25,
+        232
+      ],
+      "B": [
+        6,
+        57,
+        1293
+      ],
+      "cell_width_ticks": 10,
+      "interval": [
+        1482400,
+        1483950
+      ],
+      "ordinal": 2852211511,
+      "strict_margin_lower_ticks": [
+        670639579162869,
+        662123312708,
+        67441061075584,
+        3851087930399,
+        1078307676323,
+        124784877777,
+        1607437145396,
+        133227236,
+        7412627465746,
+        142094504550,
+        1205853448858436617989689724,
+        1728211532246125831225703,
+        33316755598745
+      ]
+    }
+  ],
+  "fixed_witness_density_lower_ticks": {
+    "2852211511": 246690161792437,
+    "8533062591": 4339359523400526
+  },
+  "free_shape_density_lower_ticks": 412211302608008919,
+  "free_shape_density_upper_ticks": 423670458510625384,
+  "length_radians_ticks": {
+    "exclude": [
+      3621185307179586476,
+      3621185307179586477
+    ],
+    "pass": [
+      2589999999999999999,
+      2590000000000000001
+    ],
+    "unresolved": [
+      71999999999999999,
+      72000000000000001
+    ]
+  },
+  "open_unresolved_bands": [
+    [
+      746,
+      758
+    ],
+    [
+      1013,
+      1020
+    ],
+    [
+      1112,
+      1120
+    ],
+    [
+      2160,
+      2169
+    ]
+  ],
+  "outward_denominator": 1000000000000000000,
+  "passed_band_proofs": [
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 164675553272240213,
+      "interval": [
+        758,
+        785
+      ],
+      "inward_margin_lower": 181868130040009,
+      "seed": [
+        "3.13",
+        "1.76",
+        "1.4"
+      ],
+      "target_parameters": [
+        "0.227778",
+        "0.043128",
+        "0.003698",
+        "1.1183",
+        "0.0003964"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 167787938489971173,
+      "interval": [
+        782,
+        844
+      ],
+      "inward_margin_lower": 133833376442767,
+      "seed": [
+        "3.12",
+        "1.75",
+        "1.394"
+      ],
+      "target_parameters": [
+        "0.22704",
+        "0.04275",
+        "0.00377",
+        "1.139",
+        "0.0004"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 164777780054136383,
+      "interval": [
+        844,
+        994
+      ],
+      "inward_margin_lower": 705933046067288,
+      "seed": [
+        "1.75",
+        "0.56",
+        "1.17"
+      ],
+      "target_parameters": [
+        "0.22704",
+        "0.04275",
+        "0.00377",
+        "1.139",
+        "0.0004"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 165006915627122712,
+      "interval": [
+        991,
+        1013
+      ],
+      "inward_margin_lower": 677526300459874,
+      "seed": [
+        "1.39",
+        ".05",
+        ".87"
+      ],
+      "target_parameters": [
+        "0.227778",
+        "0.043128",
+        "0.003698",
+        "1.1183",
+        "0.0004036"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 168114112843644425,
+      "interval": [
+        1120,
+        1150
+      ],
+      "inward_margin_lower": 341422527694328,
+      "seed": [
+        "1.39",
+        "2.28",
+        "3.139"
+      ],
+      "target_parameters": [
+        "0.226302",
+        "0.042372",
+        "0.003842",
+        "1.1183",
+        "0.0003964"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 168059248861839184,
+      "interval": [
+        1145,
+        2141
+      ],
+      "inward_margin_lower": 227611206125607,
+      "seed": [
+        "1.398",
+        "2.282",
+        "3.135"
+      ],
+      "target_parameters": [
+        "0.22704",
+        "0.04275",
+        "0.00377",
+        "1.139",
+        "0.0004"
+      ]
+    },
+    {
+      "cell_width_ticks": 1,
+      "cp_lower": 170876499694840562,
+      "interval": [
+        2138,
+        2160
+      ],
+      "inward_margin_lower": 655213740386549,
+      "seed": [
+        "1.78",
+        "3.1",
+        "2.29"
+      ],
+      "target_parameters": [
+        "0.226302",
+        "0.042372",
+        "0.003842",
+        "1.1597",
+        "0.0003964"
+      ]
+    }
+  ],
+  "passed_bands": [
+    [
+      758,
+      1013
+    ],
+    [
+      1120,
+      2160
+    ]
+  ],
+  "phase_coordinate": "acos(Re eta) in [0,pi]; reflect closed bands and clip final exclusion at pi",
+  "phase_denominator": 1000,
+  "precision_bits": 176,
+  "published_ordinals": {
+    "1": {
+      "absolute_radians_ticks": [
+        552047449506939742,
+        552047449506939745
+      ],
+      "classification": "excluded"
+    },
+    "11261467729": {
+      "absolute_radians_ticks": [
+        2995920338510981355,
+        2995920338510981363
+      ],
+      "classification": "excluded"
+    },
+    "1665780304": {
+      "absolute_radians_ticks": [
+        363141917211696149,
+        363141917211696153
+      ],
+      "classification": "excluded"
+    },
+    "17407131733": {
+      "absolute_radians_ticks": [
+        548131931681190976,
+        548131931681190979
+      ],
+      "classification": "excluded"
+    },
+    "2852211511": {
+      "absolute_radians_ticks": [
+        1483940350476910723,
+        1483940350476910725
+      ],
+      "classification": "feasible"
+    },
+    "8533062591": {
+      "absolute_radians_ticks": [
+        1371235213897107035,
+        1371235213897107037
+      ],
+      "classification": "feasible"
+    },
+    "9246927185": {
+      "absolute_radians_ticks": [
+        1107383133745969193,
+        1107383133745969195
+      ],
+      "classification": "excluded"
+    }
+  },
+  "source_max_dyadic_depth_per_axis": 11,
+  "sources_sha256": {
+    "ch39-seven-anchor-oriented-triangle.json": "267b8efc2d6c8ebd4a266b3e0f899a8c1ce55becc9d75a666e3c88d188a9a628",
+    "ch39-seven-anchor-oriented-triangle.py": "898b872e088dc958e1442b7c06dcbfe8b81174734b12b16e88790c9a76f10ab3"
+  },
+  "target_M_ticks": [
+    [
+      379445384213098238,
+      425422214480719615
+    ],
+    [
+      571232617770337846,
+      605271293844080183
+    ],
+    [
+      168186106935764250,
+      176906276277576987
+    ]
+  ],
+  "target_P_ticks": [
+    162929718834565574,
+    174879031269593543
+  ],
+  "target_cyclic_cofactor_arg_ticks": [
+    [
+      -1165567839565453881,
+      -1112770155024947768
+    ],
+    [
+      -815351748980864659,
+      -734358298450425490
+    ],
+    [
+      -2039764107521502789,
+      -1948883364713410116
+    ]
+  ],
+  "target_divisions_per_axis": 8
+}
