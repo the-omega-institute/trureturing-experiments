@@ -8,7 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
-| 五条方线能补足六场辅助 Wilson 角并消去经典形状应力吗？ | 六种完整赛程均将三角读出从秩 15 提至 20。四维平移商上，每个允许的单位方线末角目标恰有两支整数提升。足量三角塔给出严格局部极小，五方线等权的经典 Maxwell 形状应力为零。 | [证明与复算](replay/ch39-square-lines-wilson-isolation.md) · [脚本](replay/ch39-square-lines-wilson-isolation.py) |
+| 五条方线能补足六场辅助 Wilson 角并消去经典形状应力吗？ | 六种完整赛程均将三角读出从秩 15 提至 20。四维平移商上，每个允许的单位方线末角目标恰有两支整数提升。固定单位磁度数与原自旋 0011 时，每条三角线的锐利重数为 24。六赛程各八支的 20 维角 Hessian 在 24 份时正定，23 份时各有有理下降方向。等权五方线的经典 Maxwell 形状应力为零。 | [锐阈值证明](replay/ch39-square-lines-wilson-threshold.md) · [区间与有理复算](replay/ch39-square-lines-wilson-threshold.py) · [原整数读出](replay/ch39-square-lines-wilson-isolation.md) |
 | 六个 $U(1)$ 能否让十条短磁线同时选择半周？ | 固定体积的经典平方和在五步形状唯一取最小值 $30$。十个核面的二十角在参考形状同时半周，读出秩 $15$，最低集是连通九维环面陪集。若整体平移是对称性，商后为五维环面。正 Maxwell 项在参考点的径向消元为 $-16E_8$，原五塔与完整引力方程仍需独立计算。 | [整格、形状与势的证书](replay/ch39-ten-short-curvatures.md) · [有理重放](replay/ch39-ten-short-curvatures.py) · [独立测试](replay/ch39-ten-short-curvatures-test.py) |
 | 辅助磁线的一圈对数能否支付 Maxwell 径向代价并保持弱光子极化？ | 有限多份无体质量完整 Dirac、任意非零整荷和任意核面角色。令 $R=BM_0^4/E_0$、$K=\max_i\lvert kq_i\rvert$，覆盖 $2\sqrt K M_0$ 的 Maxwell 归一模型在该能标上有 $\lvert\operatorname{Im}\Pi_1\rvert>13R$。$N=10000$、$k=16$ 的固定扭转例在较低能标已有吸收部大于 16。额外径向项按实际 Hessian 计入。 | [类时切口与径向条件](replay/ch39-auxiliary-photon-absorptive-bound.md) · [有向复算](replay/ch39-auxiliary-photon-absorptive-bound.py) |
 | 一次标定能否在平滑邻壁味联络上保留正真空能极小？ | 固定形状、辅助通量和共同非零绕行减除。壁上选一次 \(a,b,c\)，得 \(V_*/Q_0=10^{-8}\)、径向 Schur 补除以 \(Q_0\) 严格大于 \(0.00034385\)。释放的两个辅助核面角色在半/半取严格最小。每个充分邻壁的固定平滑味联络沿用同组系数，在稍移的半径和原短线角上保留正能量极小。原共同能标全顶带极差 \(<0.000385307\)。完整局域匹配及单位荷微扰控制另有缺口。 | [书面论证与复算](replay/ch39-positive-winding-vacuum.md) · [脚本](replay/ch39-positive-winding-vacuum.py) |
@@ -687,6 +687,7 @@ m KK}\) 全程 \(A_i>7\)、\(\Delta>3.2427\)，覆盖纯规范与整个顶输入
 
 ```sh
 cd experiments/ch39-omega-research/replay
+python3 -B ch39-square-lines-wilson-threshold.py
 python3 -B -O ch39-berend-c3-minimum-count-temperature.py
 python3 ch39-joint-integer-scale-pairs.py
 python3 ch39-winding-difference-prefix.py
