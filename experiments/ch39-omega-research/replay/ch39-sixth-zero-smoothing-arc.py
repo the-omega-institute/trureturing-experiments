@@ -37,31 +37,43 @@ def verify(root):
     scale = 10**10
 
     # 一行给出 -F_6(t) 的下界，只需在整段上选取至少一行各列为正。
-    constants = []
-    for cert in data["separators"]:
-        row = []
-        for q in orders:
-            s = sum(m*v for m,v in zip(cert["grad"],grad[q],strict=True))
-            s += sum(m*v for m,v in zip(cert["first_five"],first[q],strict=True))
-            ref = action["energy"](q,coeff[q],x,y)
-            for i,j,m in cert["comparisons"]:
-                assert m >= 0
-                rival = action["energy"](q,coeff[q],arb(i)/10**8,arb(j)/10**8)
-                s += m*(ref-rival)
-            row.append(s/scale)
-        constants.append(row)
-    cells = [(arb(0),arb(82)/100)]
-    accepted = 0
-    while cells:
-        left,right = cells.pop()
-        phase = start+left.union(right)*displacement
-        readings = [factors[q]*(q*phase).cos() for q in orders]
-        if any(all(v>f for v,f in zip(row,readings,strict=True)) for row in constants):
-            accepted += 1
-            continue
-        assert right-left > arb("1e-9"), (left,right)
-        middle = (left+right)/2
-        cells.extend(((left,middle),(middle,right)))
+    def correction_rows(certificates):
+        constants = []
+        for cert in certificates:
+            row = []
+            for q in orders:
+                s = sum(m*v for m,v in zip(cert["grad"],grad[q],strict=True))
+                s += sum(m*v for m,v in zip(cert["first_five"],first[q],strict=True))
+                ref = action["energy"](q,coeff[q],x,y)
+                for i,j,m in cert["comparisons"]:
+                    assert m >= 0
+                    rival = action["energy"](q,coeff[q],arb(i)/10**8,arb(j)/10**8)
+                    s += m*(ref-rival)
+                row.append(s/scale)
+            constants.append(row)
+        return constants
+
+    def cover_parameter(left, right, constants, columns, minimum):
+        cells = [(left,right)]
+        accepted = 0
+        while cells:
+            left,right = cells.pop()
+            phase = start+left.union(right)*displacement
+            values = columns(phase)
+            if any(all(v+f > minimum for v,f in zip(row,values,strict=True)) for row in constants):
+                accepted += 1
+                continue
+            assert right-left > arb("1e-9"), (left,right)
+            middle = (left+right)/2
+            cells.extend(((left,middle),(middle,right)))
+        return accepted
+
+    split = arb(82)/100
+    accepted = cover_parameter(arb(0), split, correction_rows(data["separators"]),
+        lambda phase: [-factors[q]*(q*phase).cos() for q in orders], arb(0))
+    slope_cells = cover_parameter(split, arb(1), correction_rows(data["slope_separators"]),
+        lambda phase: [-q*displacement*factors[q]*(q*phase).sin() for q in orders], arb(".04"))
+    print("全部合格权的弧导数严格大于 0.04，覆盖子区间", slope_cells)
 
     hit = arb(83)/100
     witness = data["witness"]
