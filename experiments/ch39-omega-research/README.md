@@ -205,6 +205,7 @@ python3 ch39-twelve-face-six-zero-prefix.py
 python3 ch39-twelve-face-winding-tail.py
 python3 ch39-twelve-face-vacuum-height-count.py
 python3 ch39-twelve-face-smooth-height-control.py
+python3 ch39-sixth-zero-smoothing-arc.py
 python3 ch39-intrinsic-convolution-weights.py
 python3 ch39-six-time-proton-small-mean.py
 python3 ch39-joint-zero-distance-class-transfer.py
