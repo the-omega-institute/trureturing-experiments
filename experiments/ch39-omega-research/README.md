@@ -21,6 +21,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 前 961 枚正零点在自然双素数相干模型中有多少 CKM 命中？ | 逐号重选素数对与正核时 444 枚可行，517 枚排除，未决为零。固定 (31,389) 可覆盖 43 枚，归一正核须随高度变化。 | [计数与范围](replay/ch39-natural-coherent-prime-first-961.md) · [逐号证书](replay/ch39-natural-coherent-prime-first-961.json) · [复算](replay/ch39-natural-coherent-prime-first-961.py) |
 | 五枚实际零点的自然双素数连续幂，在任意正定相干核下能否复现 1 TeV CKM？ | 全部 9744 素数对与六排列；首枚对照及第 9,246,927,185、17,407,131,733 枚严格可行，第 8,533,062,591、11,261,467,729 枚排除，未决为零。高编号分别用 (29,443)、(31,389)。 | [逐号判定与重构](replay/ch39-natural-coherent-two-prime-five-zeros.md) · [有向证书](replay/ch39-natural-coherent-two-prime-five-zeros.json) · [Arb 复算](replay/ch39-natural-coherent-two-prime-five-zeros.py) |
 | 固定两枚高编号自然双源见证，实际相邻零点的正权相位能否给出相干核？ | 两个完整相容盒都首次在中心半径 3 可达。七枚连续编号中，相对编号 (−3,−2,+3) 的三枚逐点取正权即可覆盖整盒。两组固定见证均排除最短窗内的任意两点支撑。 | [构造与范围](replay/ch39-adjacent-zero-coherent-kernel.md) · [有向证书](replay/ch39-adjacent-zero-coherent-kernel.json) · [Arb 复算](replay/ch39-adjacent-zero-coherent-kernel.py) |
+| 两枚高编号规范锚能否共用实际零点的相对编号权重？ | 已发表的固定 CKM 点对最小中心半径 4、最小支撑五枚。半径 3 排除固定点对。可从原两个相容闭盒选出一对点共用五枚零点。半径 2 对整直积严格分离。 | [共同权重与范围](replay/ch39-common-offset-ckm.md) · [向外区间](replay/ch39-common-offset-ckm.json) · [Arb 复算](replay/ch39-common-offset-ckm.py) |
 | 十九个等权微态送入七枚实际零点，能否命中两枚锚的 CKM 闭盒？ | 每锚穷举 177,100 个占数。两个锚分别有 3 个和 1 个命中，交集为空。逐一检查总数 1 至 19，首次命中分别在 13 和 19。 | [反演及模型条件](replay/ch39-nineteen-state-zero-occupations.md) · [完整命中和区间](replay/ch39-nineteen-state-zero-occupations.json) · [独立复算](replay/ch39-nineteen-state-zero-occupations.py) |
 | 实际相邻零点的序号对称单调窗能否补足自然双源 CKM 相干核？ | 两个锚分别计重核对 1,219 枚正零点。所有半径至 609 的窗，其有向虚部绝对值分别小于 0.128189 和 0.199653。两种指数号都与完整相容核集合严格分离。 | [定向界与距离](replay/ch39-actual-zero-phase-windows.md) · [全前缀证书](replay/ch39-actual-zero-phase-windows.json) · [Arb 复算](replay/ch39-actual-zero-phase-windows.py) |
 | 两枚自然双素数源需要多大的正定整数相干核迹？ | 原 1 TeV 四角及质量平方差比闭盒内，(29,443) 主例最小为 200，(31,389) 对照为 552。两例在 609 内分别有 114、6 个核，单份十九态等权配对均无法精确生成。 | [证明与模型范围](replay/ch39-natural-integer-coherent-kernel.md) · [有向证书](replay/ch39-natural-integer-coherent-kernel.json) · [Arb 复算](replay/ch39-natural-integer-coherent-kernel.py) |
@@ -1001,6 +1002,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 各源步长可以不同。对允许的基线，源协方差离正对角的最小相对算子误差必须超过 0.296，两源须超过 0.304
 |                 原六枚规范候选的自然双素数连续幂与正定核：9,246,927,185、17,407,131,733 可行，其余四枚排除
 |                 允许逐态正权的原十九态三角色生成律排除 9,246,927,185 枚，17,407,131,733 枚有正权见证但无等重恒模配对
+|                 两锚共用相对编号权重时，固定 CKM 点对最小半径 4 且至少五枚。闭盒内可在半径 3 选取点对
 |                 允许各源独立的等距幂次后，五枚零点各有味谱见证，新增三对。固定同一幂对时任意两枚不能同时通过
 |                 自然双素数相干模型的前 961 枚正零点中有 444 枚通过 CKM 闭盒。固定素数对仍须重选归一正核
 |                 自然双素数幂幅允许跨源正定相干核时，六种分配只剩一种，35 对素数各有正长度的可行相位弧
