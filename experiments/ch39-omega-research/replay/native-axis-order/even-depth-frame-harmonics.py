@@ -18,6 +18,7 @@ books/omega-unification/films/two-quaternion-clocks/data/zeros.json
 
 import argparse
 import json
+from decimal import Decimal
 from itertools import product
 from math import cos, fsum, isfinite, log, pi, sqrt
 from pathlib import Path
@@ -104,15 +105,18 @@ def weighted_readout(catalogue, cutoff, contrast):
     if not isfinite(cutoff) or cutoff <= heights[0]:
         raise ValueError("The finite positive cutoff must include at least one ordinate")
     sample = [t for t in heights if t < cutoff]
-    weights = [(t/cutoff)**2 * (1 - t/cutoff)**2 for t in sample]
-    total = fsum(weights)
+    # Keep the common weight scale until normalization, including at large cutoffs.
+    limit = Decimal(cutoff)
+    weights = [(t * (limit - t) / limit**2)**2 for t in map(Decimal, sample)]
+    total = sum(weights)
+    normalized = [float(w/total) for w in weights]
     omega = log(77/6)
-    raw = fsum(w*cos(omega*t) for t, w in zip(sample, weights))
+    raw = fsum(w*cos(omega*t) for t, w in zip(sample, normalized))
     # A conditionally independent sign tag has mean cos((omega+log(2))*t).
-    tagged = fsum(w*cos(omega*t)*cos((omega + log(2))*t) for t, w in zip(sample, weights))
+    tagged = fsum(w*cos(omega*t)*cos((omega + log(2))*t) for t, w in zip(sample, normalized))
     print(f"Catalogue entries below {cutoff:g}: {len(sample)}, total weight {total:.12g}")
-    print(f"Raw and tagged probability contrasts: {contrast*raw/total:.12g}, "
-          f"{contrast*tagged/total:.12g}")
+    print(f"Raw and tagged probability contrasts: {contrast*raw:.12g}, "
+          f"{contrast*tagged:.12g}")
 
 
 if __name__ == "__main__":
