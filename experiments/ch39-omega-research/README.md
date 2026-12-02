@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 两枚规范锚共用一份十九点壳与同一个 $S_3$ 符号等变偏移律，能同时复现 CKM 吗？ | 半径 609 内的 185,745 对不同偏移和全部退化情形均排除。固定见证最近的偏移对为 (314,452)，联合距离约 0.301027。完整相容集的联合距离严格大于 0.2852894。 | [证明与模型范围](replay/ch39-shared-s3-zero-shell.md) · [整数复算](replay/ch39-shared-s3-zero-shell.py) · [证书](replay/ch39-shared-s3-zero-shell.json) |
 | 原三尺度六枚实际规范候选能同时给出自然味谱和 609 短线真空吗？ | 两枚外支均通过原全顶带容差，完整自然双素数筛均为空。固定正占据及任意相位的 609 路由在 93.49 纳周内仅容许 43.75 纳周以内的驻点。六枚均无规范、自然味三角色及局部真空的共同命中，表列等权模型均排除全局最低。 | [六枚闭合表](replay/ch39-six-actual-gauge-flavor-closure.md) · [有向证书](replay/ch39-six-actual-gauge-flavor-closure.json) · [Arb 复算](replay/ch39-six-actual-gauge-flavor-closure.py) |
 | 十九态壳的等权字符在自由相位下能给足自然双源 CKM 相干模吗？ | 第 9,246,927,185 枚与 (29,443) 的全盒模平方严格在 (0.553, 0.576) 内。一壳、二壳半径皆不符，三壳的两种候选皆无相同边缘的运输表。四壳首次可达。第 17,407,131,733 枚与 (31,389) 一壳可达。 | [严格区间与见证](replay/ch39-equal-shell-coherence-modulus.md) · [有向证书](replay/ch39-equal-shell-coherence-modulus.json) · [Arb 复算](replay/ch39-equal-shell-coherence-modulus.py) |
 | 原十九态壳能否用五步置换生成两枚自然双源的 CKM 味核？ | 两个有向全盒都排除一壳均匀置换迹。抽象五阶提升分别至少需 13 及 7 份独立块，两者均可与三坐标轮换对易。保留原壳边与弦长标签时根本没有非平凡五阶置换。 | [证明与模型边界](replay/ch39-nineteen-shell-permutation-gram.md) · [有向证书](replay/ch39-nineteen-shell-permutation-gram.json) · [Arb 复算](replay/ch39-nineteen-shell-permutation-gram.py) |
@@ -1008,6 +1009,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 允许逐态正权的原十九态三角色生成律排除 9,246,927,185 枚，17,407,131,733 枚有正权见证但无等重恒模配对
 |                 十九态均匀壳按置换符号翻转整数编号时，两个高位 CKM 盒在任意半径都因七态固定锚点而排除
 |                 两锚共用相对编号权重时，固定 CKM 点对最小半径 4 且至少五枚。闭盒内可在半径 3 选取点对
+|                 同一十九点壳作 S3 不变制备，符号等变的共同偏移在半径 609 内排除两锚的全 CKM 相容集对，联合距离 > 0.2852894
 |                 允许各源独立的等距幂次后，五枚零点各有味谱见证，新增三对。固定同一幂对时任意两枚不能同时通过
 |                 自然双素数相干模型的前 961 枚正零点中有 444 枚通过 CKM 闭盒。固定素数对仍须重选归一正核
 |                 自然双素数幂幅允许跨源正定相干核时，六种分配只剩一种，35 对素数各有正长度的可行相位弧
