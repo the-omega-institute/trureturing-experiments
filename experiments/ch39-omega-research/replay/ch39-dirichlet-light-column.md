@@ -81,7 +81,9 @@ v_0=\frac{M(1+h^2)}{X+hZ}
 \delta_*=\arccos\!\left(\frac{A^2+B^2-x_u^2/12407}{2AB}\right)
    \simeq 1.13985015007395887245.
 \]
-该角严格在 \([1.116,1.162]\) 内。\(x_t=x_u/\sqrt{12407}\)，且此时 \(x_c/x_u\) 严格在同一素数对的允许弧内。于是参考盒中的四角存在一个目标，其轻列在自由实高度下可以精确匹配。整张 CKM 的其余两列和有号 CP 仍需检验。对中央值，无论怎样重相位，轻列的逐项模长差的二范数都是全矩阵 Frobenius 偏差的下界。这来自 \(|\,|z|-|w|\,|\le |z-w|\)。已求得的锐值针对轻列模长，对整张矩阵给出下界。相干核可改变同一二维像空间内的重态和谱比；它不能旋转该空间的正交补。[参考四角与独立质量差比盒][box]
+该角严格在 \([1.116,1.162]\) 内。\(x_t=x_u/\sqrt{12407}\)，且此时 \(x_c/x_u\) 严格在同一素数对的允许弧内。于是参考盒中的四角存在一个目标，其轻列在自由实高度下可以精确匹配。采用行重相位令目标轻射线重合，设 \(G\) 是扣除公共谱移量后的目标 Gram 矩阵，\(Q=(S^\dagger S)^{-1}S^\dagger\)。由 \(SQ\) 是 \(\operatorname{im}S\) 上的正交投影，\(K=QGQ^\dagger\) 正定且 \(SKS^\dagger=G\)。同一个交点已有完整 CKM、带符号 \(J\) 和质量平方差比 \(1/2500\) 的独立复算。另有五枚指定实际零点的实验，其中三枚能以各自选择的素数对及正定核拟合参考盒。[自由实高度的全矩阵与核][coherent] · [五枚实际零点的有限盒证书][fivezeros]
+
+对中央值，无论怎样重相位，轻列的逐项模长差的二范数都是全矩阵 Frobenius 偏差的下界。这来自 \(|\,|z|-|w|\,|\le |z-w|\)。已求得的锐值针对轻列模长，对整张矩阵给出下界。相干核可改变同一二维像空间内的重态和谱比；它不能旋转该空间的正交补。[参考四角与独立质量差比盒][box]
 
 ## 重放
 
@@ -99,3 +101,5 @@ python3 -B ch39-dirichlet-light-column.py | diff - ch39-dirichlet-light-column.j
 [archive]: ../ch39-omega-math-replay.zip
 [rh]: https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json
 [omega]: https://github.com/the-omega-institute/trureturing-books/blob/2402fc09e93ec21c87524cf612d4c2296c403411/books/omega-math/en/ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology
+[coherent]: ch39-coherent-prime-ckm.md
+[fivezeros]: ch39-natural-coherent-two-prime-five-zeros.md
