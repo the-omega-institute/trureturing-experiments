@@ -9,6 +9,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
 | 任意有限正零点前缀上的 168 个周期标量极小点能否在同一尺度匹配？ | 每个包含第 138053051 枚正零点的前缀均有 \(\lvert d_{\min}\rvert<1.874\times10^{-9}\) 周。首钟稳定时，整个闭角段和整个顶输入带在 \(t=26.90320645\) 的全塔极差均严格大于 \(0.248\)。先限制到首钟距半整数格至少 \(0.0259\) 的紧集，也有同一结论。 | [全前缀证明和独立 Arb 复算](replay/ch39-periodic-scalars-arbitrary-prefix-minimum.md) |
+| 加入原五座 Dirac 塔后，任意实际零点前缀的相对势极小点能否在同一尺度匹配？ | 每个含第 138053051 枚的有限前缀中，稳定首钟各自以零角为基线的完整物质一圈能量极小点均有 \(|d|<5.30\times10^{-9}\) 周。固定 \(t=26.90320645\)，整个顶带的全塔极差严格大于 \(0.1\)。 | [相对势曲率、闭角窗证明与 Arb 复算](replay/ch39-two-fixed-mass-prefix-angle-obstruction.md) |
 | 用有限最近邻周期格替换原标量塔后，两枚实际零点还能通过全顶规范窗吗？ | 对每个整数格边长 L≥2，在原固定尺度和全部顶输入上，整个差角带的极差小于 0.000464424074。保留原五座连续 Dirac 塔，两枚实际编号均通过，十三味联合自然下密度至少为 3×10⁻¹⁰。 | [色散、热权与全轨道复算](replay/ch39-finite-scalar-grid-retains-two-zero-full-top-gauge-window.md) |
 | 两枚实际零点的非零匹配角能否使原一圈物质势驻定？ | 固定半径及各自的味联络，在整个匹配带内沿短线向零角移动都降低能量；任一新偶角势要使带内驻定，傅里叶系数的加权绝对和必须超过 0.00041469685。 | [全窗回复力与场表](replay/ch39-two-fixed-mass-short-line-restoring-force.md) |
 | 与两枚零点共用的规范窗能否同时给出 Higgs 四次边界和小质量项？ | 从零门户出发的首项规范再生不足。指定两组标量边界可以逐轨道实现四次临界并抵消分别在各自阈值上计算的有限二次项，轻质量尺度仍需边界动力学。 | [临界弱尺度](replay/ch39-two-fixed-mass-higgs-weak-critical-quartic.md) · [规范再生](replay/ch39-two-fixed-mass-gauge-induced-higgs-portals.md) · [门户必要下界](replay/ch39-critical-quartic-requires-a-bare-portal.md) · [反号配对](replay/ch39-paired-critical-higgs-radiative-mass-floor.md) · [同时调节的精度](replay/ch39-simultaneous-critical-quartic-and-zero-finite-threshold.md) |
