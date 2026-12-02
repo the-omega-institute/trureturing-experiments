@@ -1,0 +1,451 @@
+{
+  "ordinal": 2852211511,
+  "zero_certificate": {
+    "method": "published dyadic outer endpoints, Hardy-refined",
+    "count_source": "32a07d2270399ed20447eff0fbadfecd4c3d6b36",
+    "recounted": true,
+    "outer": [
+      17625332364500365475840,
+      17625332365050121289728
+    ],
+    "outer_denominator": 17592186044416,
+    "counts": [
+      2852211510,
+      2852211511
+    ],
+    "inner": [
+      [
+        310068126055256540103252196749042973,
+        -88
+      ],
+      [
+        2480545008442052320826017573992343785,
+        -91
+      ]
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "height": [
+      [
+        2663464921878664657267161296554594176667222015,
+        -121
+      ],
+      [
+        2663464921878664657267161296554594177740963841,
+        -121
+      ]
+    ],
+    "height_decimal": "[1001884150.170142599467515919227353638 +/- 2.72e-28]"
+  },
+  "source_sha256": "28d6878498d172563bb1b4a8a4bb5f3a46993b8378881c3878f595361617f39f",
+  "inputs_sha256": {
+    "ch39-natural-coherent-prime-powers-five-zeros.py": "3f7630b42ecb9500c78fcabd433e7c33536563c3a315effb041f1615d3d0c805",
+    "ch39-natural-coherent-two-prime-five-zeros.py": "7c4ae58a80ea48fe793a88141cab61993d6f6d5102fce2e79036f0674c81022d",
+    "ch39-six-actual-gauge-flavor-closure.json": "6cd72f20609ae46d88f0e8d23a45348799585b1fcac3a2524bf893ccefffd9f9",
+    "ch39-two-fixed-mass-actual-zeros.py": "674c5728b57fd65c313c098069693a6f127e72a6e6bf361a91399182f95868e6"
+  },
+  "precision_bits": 224,
+  "decimal_bounds_denominator": 1000000000000000000000000,
+  "product_strict_upper": 40000,
+  "power_prefix_count": 2328,
+  "rho": "1/2500",
+  "angle_closed_rad": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "pdg_light_squared_box": [
+    [
+      948958053026446618565520,
+      949678626077309340130193
+    ],
+    [
+      50240447283057917342996,
+      50968562759386810201365
+    ],
+    [
+      70823102455482659784,
+      82112919941482263497
+    ]
+  ],
+  "repeated_identical_column": "rank at most one for all positive exponents",
+  "categories": {
+    "unit_steps": {
+      "pairs": 9744,
+      "endpoint_excluded": 57984,
+      "phase_excluded": 480,
+      "angular_excluded": 0,
+      "compatible": 0,
+      "unresolved": 0
+    },
+    "same_prime_distinct_steps": {
+      "pairs": 84,
+      "endpoint_excluded": 502,
+      "phase_excluded": 2,
+      "angular_excluded": 0,
+      "compatible": 0,
+      "unresolved": 0
+    },
+    "different_primes_nonunit_step": {
+      "pairs": 4776,
+      "endpoint_excluded": 28413,
+      "phase_excluded": 242,
+      "angular_excluded": 1,
+      "compatible": 0,
+      "unresolved": 0
+    }
+  },
+  "candidates_after_endpoint_and_phase_screens": [
+    {
+      "U_V": [
+        27,
+        487
+      ],
+      "p_q": [
+        3,
+        487
+      ],
+      "a_b": [
+        3,
+        1
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "outcome": "angular_excluded",
+      "light_squared": [
+        [
+          949212562705194292381540,
+          949212562705194292381541
+        ],
+        [
+          50715248340306871639116,
+          50715248340306871639117
+        ],
+        [
+          72188954498835979343,
+          72188954498835979344
+        ]
+      ],
+      "closed_rectangles_examined": 5,
+      "excluded_leaves_by_coordinate": {
+        "cos_delta": 3
+      },
+      "strict_gap_lower_bound_by_coordinate": {
+        "cos_delta": 6736762570598353594419
+      },
+      "unresolved_rectangles": [],
+      "sharp_delta_relaxation": {
+        "phase_arguments_rad": [
+          [
+            -2675372535053396644495194,
+            -2675372535053396644495193
+          ],
+          [
+            -2069633937854778203088694,
+            -2069633937854778203088693
+          ]
+        ],
+        "corner_angles_rad": [
+          [
+            227281183807083426955192,
+            227281183807083426955193
+          ],
+          [
+            42329999999999999999999,
+            42330000000000000000001
+          ],
+          [
+            3849999999999999999999,
+            3850000000000000000001
+          ],
+          [
+            1094337056919272715091746,
+            1094337056919272715091747
+          ]
+        ],
+        "min_cos_delta": [
+          458635677853818710212509,
+          458635677853818710212510
+        ],
+        "cos_delta_gap": [
+          19356324864387161720855,
+          19356324864387161720856
+        ],
+        "minimum_delta_shortfall_rad": [
+          21662943080727284908253,
+          21662943080727284908254
+        ]
+      }
+    }
+  ],
+  "endpoint_exclusion_minimum": {
+    "unit_steps": {
+      "U_V": [
+        5,
+        2311
+      ],
+      "p_q": [
+        5,
+        2311
+      ],
+      "a_b": [
+        1,
+        1
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 13064962062760009
+    },
+    "same_prime_distinct_steps": {
+      "U_V": [
+        11,
+        1331
+      ],
+      "p_q": [
+        11,
+        11
+      ],
+      "a_b": [
+        1,
+        3
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 6274516535872026290
+    },
+    "different_primes_nonunit_step": {
+      "U_V": [
+        32,
+        361
+      ],
+      "p_q": [
+        2,
+        19
+      ],
+      "a_b": [
+        5,
+        2
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 35539673517431213
+    }
+  },
+  "phase_exclusion_minimum": {
+    "unit_steps": {
+      "U_V": [
+        17,
+        709
+      ],
+      "p_q": [
+        17,
+        709
+      ],
+      "a_b": [
+        1,
+        1
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 58249211617807165877
+    },
+    "different_primes_nonunit_step": {
+      "U_V": [
+        25,
+        521
+      ],
+      "p_q": [
+        5,
+        521
+      ],
+      "a_b": [
+        2,
+        1
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 85159390429586968888
+    },
+    "same_prime_distinct_steps": {
+      "U_V": [
+        23,
+        529
+      ],
+      "p_q": [
+        23,
+        23
+      ],
+      "a_b": [
+        1,
+        2
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "gap_lower_bound": 951629475300034349141
+    }
+  },
+  "nearest_marginal_exclusion_by_category": {
+    "unit_steps": {
+      "U_V": [
+        29,
+        463
+      ],
+      "p_q": [
+        29,
+        463
+      ],
+      "a_b": [
+        1,
+        1
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "light_squared": [
+        [
+          949428337065021186944605,
+          949428337065021186944606
+        ],
+        [
+          50500952550152342422569,
+          50500952550152342422570
+        ],
+        [
+          70710384826470632825,
+          70710384826470632826
+        ]
+      ],
+      "gap_to_marginal_box": [
+        112717646667762190,
+        112717646667762191
+      ],
+      "direct_complex_gap": [
+        112717646667762190,
+        112717646667762191
+      ],
+      "next_gap_lower_bound": 3591127673283560797
+    },
+    "same_prime_distinct_steps": {
+      "U_V": [
+        23,
+        529
+      ],
+      "p_q": [
+        23,
+        23
+      ],
+      "a_b": [
+        1,
+        2
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "light_squared": [
+        [
+          948006423552095000484112,
+          948006423552095000484113
+        ],
+        [
+          51915660246413087376454,
+          51915660246413087376455
+        ],
+        [
+          77916201491912139433,
+          77916201491912139434
+        ]
+      ],
+      "gap_to_marginal_box": [
+        951629475300034349141,
+        951629475300034349142
+      ],
+      "direct_complex_gap": [
+        951629475300034349141,
+        951629475300034349142
+      ],
+      "next_gap_lower_bound": 1260086571049156082615
+    },
+    "different_primes_nonunit_step": {
+      "U_V": [
+        32,
+        343
+      ],
+      "p_q": [
+        2,
+        7
+      ],
+      "a_b": [
+        5,
+        3
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "light_squared": [
+        [
+          949612971309433401920189,
+          949612971309433401920190
+        ],
+        [
+          50300511473792779438964,
+          50300511473792779438965
+        ],
+        [
+          86517216773818640845,
+          86517216773818640846
+        ]
+      ],
+      "gap_to_marginal_box": [
+        4404296849992112580,
+        4404296849992112581
+      ],
+      "direct_complex_gap": [
+        4404296849992112580,
+        4404296849992112581
+      ],
+      "next_gap_lower_bound": 4409394794366054012
+    }
+  }
+}

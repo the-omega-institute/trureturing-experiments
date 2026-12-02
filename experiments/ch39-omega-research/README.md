@@ -40,6 +40,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 两枚自然双素数源需要多大的正定整数相干核迹？ | 原 1 TeV 四角及质量平方差比闭盒内，(29,443) 主例最小为 200，(31,389) 对照为 552。两例在 609 内分别有 114、6 个核，单份十九态等权配对均无法精确生成。 | [证明与模型范围](replay/ch39-natural-integer-coherent-kernel.md) · [有向证书](replay/ch39-natural-integer-coherent-kernel.json) · [Arb 复算](replay/ch39-natural-integer-coherent-kernel.py) |
 | 两枚最小迹整数相干核最少需要几个高斯整数通道？ | 第 9,246,927,185 枚的 (29,443) 核最少 3 路，最优路径系数 7。第 17,407,131,733 枚的 (31,389) 核最少 2 路，最优路径系数 15。保留同一零点的有号味谱。 | [手算与模型范围](replay/ch39-gaussian-integer-coherent-channels.md) · [整数证书](replay/ch39-gaussian-integer-coherent-channels.json) · [复算](replay/ch39-gaussian-integer-coherent-channels.py) |
 | 两源各取等距素数幂，五枚实际零点有共用幂对吗？ | 4,860 个新增幂对含 84 个同底不同幂。新增三个见证，其中一对是 (23,529)。五枚编号合计六个可行幂对，跨编号交集均为空。 | [全域判定](replay/ch39-natural-coherent-prime-powers-five-zeros.md) · [有向证书](replay/ch39-natural-coherent-prime-powers-five-zeros.json) · [Arb 复算](replay/ch39-natural-coherent-prime-powers-five-zeros.py) |
+| 第 2,852,211,511 枚实际零点容许独立整数步长的两列 CKM 吗？ | 14,520 对异素数幂及 84 对同素数不同幂的全部排列均排除。唯有 (3³,487) 通过轻列分量筛，其 CP 相位距闭盒至少 0.021662943080727 弧度。 | [严格证明](replay/ch39-outer-zero-prime-power-ckm.md) · [有向证书](replay/ch39-outer-zero-prime-power-ckm.json) · [Arb 复算](replay/ch39-outer-zero-prime-power-ckm.py) |
 | 两枚高位自然双素数见证各自固定核以后，完整 1 TeV 味盒允许哪些相位？ | 有号相位 $\phi=-\gamma\log(q/p)$ 全圆各有恰一条闭弧。(29,443) 的弧宽约 0.00675417349367，(31,389) 约 0.00158221275981。四端点均单约束，提供有理内外弧与双向高度容差。原全相位分类逐相位反演核，此处两组核各由实际高度设定一次。 | [整圆证明](replay/ch39-frozen-two-prime-ckm-phase-arcs.md) · [有向证书](replay/ch39-frozen-two-prime-ckm-phase-arcs.json) · [Arb 复算](replay/ch39-frozen-two-prime-ckm-phase-arcs.py) |
 | 在两个原规范角闭窗内，固定自然双素数核后，最早哪枚实际零点同时通过质量差比及四项 CKM？ | 中支 (29,443) 的首枚是 9,246,927,185，低支 (31,389) 的首枚是 17,407,131,733。两支更早的同核样本外命中和未决均为零。更早的两个已验规范流对照进入原角窗，五项味读数逐项出窗。 | [首返、范围和复算](replay/ch39-frozen-natural-coherent-kernel-first-return.md) · [逐段证书](replay/ch39-frozen-natural-coherent-kernel-first-return.json) · [30 路核对](replay/ch39-frozen-natural-coherent-kernel-first-return-runners.json) |
 | 两个固定自然双素数核分别与原 Wilson 角窗同时命中的长期比例是多少？ | 计重正 ζ 零点上，中支约 $8.59968\times10^{-15}$，低支约 $6.04361\times10^{-15}$。两支共享同一差钟时交集为空。给出严格正的有理包围、倒数、稳定首钟门与 $N(10^{10})$ 的 Haar 体积换算。 | [密度证明](replay/ch39-frozen-kernel-wilson-density.md) · [可执行复算](replay/ch39-frozen-kernel-wilson-density.py) · [有理证书](replay/ch39-frozen-kernel-wilson-density.json) |
@@ -1029,6 +1030,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 再共用对角源强比时，整盒在半径 3 严格分离。半径 4 用同一密度 1/25 与同一五权命中两套四角及精确质量差比
 |                 同一十九点壳作 S3 不变制备，符号等变的共同偏移在半径 609 内排除两锚的全 CKM 相容集对，联合距离 > 0.2852894
 |                 允许各源独立的等距幂次后，五枚零点各有味谱见证，新增三对。固定同一幂对时任意两枚不能同时通过
+|                 第 2,852,211,511 枚实际零点即使允许独立整数幂距，两列正核模型也无法复现 1 TeV 味盒
 |                 自然双素数相干模型的前 961 枚正零点中有 444 枚通过 CKM 闭盒。固定素数对仍须重选归一正核
 |                 自然双素数幂幅允许跨源正定相干核时，六种分配只剩一种，35 对素数各有正长度的可行相位弧
 |                 固定同一编号和素数角色，六正整数拟合四角及独立质量差比的最小最大系数为 2483
