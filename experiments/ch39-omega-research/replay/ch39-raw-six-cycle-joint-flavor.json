@@ -1,0 +1,453 @@
+{
+  "cycle": [
+    0,
+    7,
+    2,
+    9,
+    12,
+    13,
+    0
+  ],
+  "edge_clock_exponents": [
+    1,
+    -1
+  ],
+  "gauge": [
+    {
+      "case": "pure gauge",
+      "difference_clock_e30": [
+        91835922873108973644746,
+        91835922873108973644749
+      ],
+      "difference_lift": 3269801,
+      "first_clock_e23": [
+        5990852854026309455177,
+        5990852854026309455178
+      ],
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "height_cuts_e10": [
+        3690017559375000000,
+        3690017559531250000
+      ],
+      "height_e23": [
+        36900175594511732143399178356207,
+        36900175594511732143399178356208
+      ],
+      "inverse_coupling_e9": [
+        [
+          27616165520,
+          27616166632
+        ],
+        [
+          27616101520,
+          27616102936
+        ],
+        [
+          27616157513,
+          27616158720
+        ]
+      ],
+      "log_scale": "26.9053541",
+      "ordinal": 991831665,
+      "scale_gev": [
+        484001624469813,
+        484001624469814
+      ],
+      "spread_upper_e9": 64796,
+      "zero_counts": [
+        991831664,
+        991831665
+      ]
+    },
+    {
+      "case": "pure gauge",
+      "difference_clock_e30": [
+        -91908832978091658788648,
+        -91908832978091658788646
+      ],
+      "difference_lift": 6164177,
+      "first_clock_e23": [
+        38231537279099352206081,
+        38231537279099352206082
+      ],
+      "hardy_signs": [
+        1,
+        -1
+      ],
+      "height_cuts_e10": [
+        6956362595000000000,
+        6956362595078125000
+      ],
+      "height_e23": [
+        69563625950221535010957863680979,
+        69563625950221535010957863680980
+      ],
+      "inverse_coupling_e9": [
+        [
+          27617076400,
+          27617077512
+        ],
+        [
+          27617182131,
+          27617183546
+        ],
+        [
+          27617089552,
+          27617090760
+        ]
+      ],
+      "log_scale": "26.9053541",
+      "ordinal": 1939980794,
+      "scale_gev": [
+        484001624469813,
+        484001624469814
+      ],
+      "spread_upper_e9": 106831,
+      "zero_counts": [
+        1939980793,
+        1939980794
+      ]
+    },
+    {
+      "case": "full top band",
+      "difference_clock_e30": [
+        -93379535539835912019531,
+        -93379535539835912019528
+      ],
+      "difference_lift": 5336817,
+      "first_clock_e23": [
+        97213736899854510321444,
+        97213736899854510321445
+      ],
+      "hardy_signs": [
+        1,
+        -1
+      ],
+      "height_cuts_e10": [
+        6022674909375000000,
+        6022674909531250000
+      ],
+      "height_e23": [
+        60226749094450792419074513341998,
+        60226749094450792419074513341999
+      ],
+      "inverse_coupling_e9": [
+        [
+          27656875713,
+          27657362946
+        ],
+        [
+          27656822413,
+          27657262002
+        ],
+        [
+          27656820143,
+          27657398861
+        ]
+      ],
+      "log_scale": "26.90320645",
+      "ordinal": 1665780304,
+      "scale_gev": [
+        482963273787050,
+        482963273787051
+      ],
+      "spread_upper_e9": 142672,
+      "zero_counts": [
+        1665780303,
+        1665780304
+      ]
+    },
+    {
+      "case": "full top band",
+      "difference_clock_e30": [
+        93415232595477074977618,
+        93415232595477074977623
+      ],
+      "difference_lift": 8877903,
+      "first_clock_e23": [
+        66082244122865152317109,
+        66082244122865152317110
+      ],
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "height_cuts_e10": [
+        10018841501562500000,
+        10018841501875000000
+      ],
+      "height_e23": [
+        100188415017014259946751591922735,
+        100188415017014259946751591922736
+      ],
+      "inverse_coupling_e9": [
+        [
+          27657314625,
+          27657801859
+        ],
+        [
+          27657344090,
+          27657783678
+        ],
+        [
+          27657269932,
+          27657848650
+        ]
+      ],
+      "log_scale": "26.90320645",
+      "ordinal": 2852211511,
+      "scale_gev": [
+        482963273787050,
+        482963273787051
+      ],
+      "spread_upper_e9": 110563,
+      "zero_counts": [
+        2852211510,
+        2852211511
+      ]
+    }
+  ],
+  "minimum_length": 6,
+  "orbit_average": {
+    "radius_turns": ".001",
+    "relative_j_error_upper_e9": 541800,
+    "relative_u_error_upper_e9": 884703
+  },
+  "permutation_orbit": [
+    {
+      "cycle": [
+        0,
+        7,
+        2,
+        9,
+        12,
+        13,
+        0
+      ],
+      "parity": 1,
+      "permutation": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "cycle": [
+        1,
+        6,
+        3,
+        10,
+        11,
+        15,
+        1
+      ],
+      "parity": -1,
+      "permutation": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "cycle": [
+        2,
+        8,
+        0,
+        13,
+        18,
+        9,
+        2
+      ],
+      "parity": -1,
+      "permutation": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "cycle": [
+        3,
+        8,
+        1,
+        15,
+        18,
+        10,
+        3
+      ],
+      "parity": 1,
+      "permutation": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "cycle": [
+        4,
+        6,
+        5,
+        16,
+        11,
+        17,
+        4
+      ],
+      "parity": 1,
+      "permutation": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "cycle": [
+        5,
+        7,
+        4,
+        17,
+        12,
+        16,
+        5
+      ],
+      "parity": -1,
+      "permutation": [
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "raw_geometry_turns_e26": [
+    2380402282309816570552714,
+    2380402282309816570552715
+  ],
+  "short_loop_exclusion": {
+    "cycles": [
+      {
+        "character": "constant",
+        "excluded": 135,
+        "length": 2
+      },
+      {
+        "character": "constant",
+        "excluded": 433,
+        "length": 3
+      },
+      {
+        "character": "difference_clock",
+        "excluded": 12,
+        "length": 3
+      },
+      {
+        "character": "first_clock",
+        "excluded": 84,
+        "length": 3
+      },
+      {
+        "character": "constant",
+        "excluded": 3780,
+        "length": 4
+      },
+      {
+        "character": "difference_clock",
+        "excluded": 129,
+        "length": 4
+      },
+      {
+        "character": "first_clock",
+        "excluded": 1116,
+        "length": 4
+      },
+      {
+        "character": "constant",
+        "excluded": 33096,
+        "length": 5
+      },
+      {
+        "character": "difference_clock",
+        "excluded": 1428,
+        "length": 5
+      },
+      {
+        "character": "first_clock",
+        "excluded": 13176,
+        "length": 5
+      }
+    ],
+    "minimum_exclusion_margin_lower_e12": {
+      "1665780304": 4096769,
+      "2852211511": 31023724
+    }
+  },
+  "source_sha256": {
+    "ch39-arc-relative-determinant.py": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b",
+    "ch39-chiral-neutral-flavor-phase.py": "891e3439f4b50c84180c2c351ab48601f9fc9692e9c203252cc10ae4c820ba12",
+    "ch39-two-fixed-mass-actual-zeros.py": "674c5728b57fd65c313c098069693a6f127e72a6e6bf361a91399182f95868e6",
+    "ch39-two-gauge-zeros-minimal-flavor-character.py": "c20b1a436e6e927c8fc5d32f2e672f2e052ca84cbb831744b3a073d3a4484dbf"
+  },
+  "witnesses": [
+    {
+      "flavor_coordinate_e23": [
+        98765959852364378592035,
+        98765959852364378592036
+      ],
+      "ordinal": 991831665,
+      "relative_j_error_e12": [
+        536915863,
+        536915864
+      ],
+      "relative_u_error_e12": [
+        879074217,
+        879074218
+      ]
+    },
+    {
+      "flavor_coordinate_e23": [
+        98765977034918932191958,
+        98765977034918932191959
+      ],
+      "ordinal": 1939980794,
+      "relative_j_error_e12": [
+        543795519,
+        543795520
+      ],
+      "relative_u_error_e12": [
+        890334842,
+        890334843
+      ]
+    },
+    {
+      "flavor_coordinate_e23": [
+        98765977172448459517677,
+        98765977172448459517678
+      ],
+      "ordinal": 1665780304,
+      "relative_j_error_e12": [
+        543850584,
+        543850585
+      ],
+      "relative_u_error_e12": [
+        890424972,
+        890424973
+      ]
+    },
+    {
+      "flavor_coordinate_e23": [
+        98765959704677549753121,
+        98765959704677549753122
+      ],
+      "ordinal": 2852211511,
+      "relative_j_error_e12": [
+        536856731,
+        536856732
+      ],
+      "relative_u_error_e12": [
+        878977430,
+        878977431
+      ]
+    }
+  ]
+}
