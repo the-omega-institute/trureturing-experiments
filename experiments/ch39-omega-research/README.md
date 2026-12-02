@@ -129,6 +129,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 21 源的十九点复本能否稀疏接线？精确普通迹需要多大维数？ | 在七轨道标签的 $S_7$ 等变接线中，等列和的行随机解最少每源四条边，且唯一。无偏置线性厄米源的普通归一迹若精确匹配 29 份十九态迹，维数须为 $19^{29}$ 的倍数。 | [证明与适用条件](replay/ch39-sparse-orbit-replica-trace.md) · [精确复算](replay/ch39-sparse-orbit-replica-trace.py) |
 | 在十九点壳的坐标子群字语法中，哪些投影通过原规范流？ | 对四类子群、逐字母或对角投影、连续偶长度与可选空字，唯有含空字的逐字母 C3 二字层给出通过温比 29/21。同一运行能标的全顶带极差小于 0.000385307。完整一字层及源汇倒置也已检验。 | [整数分类、原规范全窗证书与范围](replay/ch39-berend-shell-word-grammar.md) · [复算](replay/ch39-berend-shell-word-grammar.py) |
 | 高度 $3\times10^9$ 内的实际零点能否进入两支原选角盒？ | 前 9,064,192,826 个计重编号中，$29/21$ 与 $29/15$ 的四个有号闭窗均无命中。接续二十亿高度的固定前缀，新增 32 段排除 35,444,828 个闭高度窗，合计 106,334,486 个。 | [证明与图](replay/ch39-two-gauge-angle-zero-three-billion.md) · [分段证书](replay/ch39-two-gauge-angle-zero-three-billion.json) · [复算](replay/ch39-two-gauge-angle-zero-three-billion.py) · [ZIP](ch39-omega-math-replay.zip) |
+| 两温比的原有号窄窗在 \(3\times10^9<\gamma\le4\times10^9\) 内有命中吗？ | 完整目标带的 35,444,828 个闭高度窗均排除，覆盖 3,204,541,703 个按重数计的零点。 | [证明与范围](replay/ch39-two-gauge-angle-zero-three-to-four-billion.md) · [数值证书](replay/ch39-two-gauge-angle-zero-three-to-four-billion.json) · [复算](replay/ch39-two-gauge-angle-zero-three-to-four-billion.py) · [ZIP](ch39-omega-math-replay.zip) |
 | 原四个闭角窗对差钟的校准有多敏感？ | 高度一百万内，向下调约 $1.12346\times10^{-12}$ 或向上调约 $1.73105\times10^{-12}$ 才首次触窗，分别由第 151,487 和 1,478,793 枚实际零点取得。同时要求首钟距整周至多 $1/1024$ 周且双钟共同变速后，最小调慢、调快量增至约 $9.92535\times10^{-10}$、$9.37550\times10^{-10}$。 | [证明与有理见证](replay/ch39-wilson-clock-stability.md) · [逐项复算](replay/ch39-wilson-clock-stability.py) |
 | 两枚不同零点能否共用一档校准？ | 高度一百万且绝对改变量至多 $2^{-28}$ 时，13 枚候选的允许钟速跨编号两两分离，最小间隔约为 $3.56576\times10^{-11}$。高度二十亿、改变量至多 $2^{-48}$ 时，整数筛将正绕数从 17,722,414 个缩到 34,616 个。 | [区间与整数筛](replay/ch39-common-clock-repeatability.md) · [跨编号复算](replay/ch39-common-clock-repeatability.py) |
 | 同一实际零点的素数相位能把十九态壳降至独立调相极小吗？ | 高度一百万内，13 枚双钟候选的全部 52 个允许区间，在原 2、3、5 素数钟的任意非负归一权上均有自由能差大于 $\tau/40000$。最小有理共同尺度选出第 813,227 枚。 | [能量差与整数证书](replay/ch39-common-clock-prime-gibbs.md) · [复算](replay/ch39-common-clock-prime-gibbs.py) |
@@ -1091,6 +1092,7 @@ python3 ch39-proton-all-vacua-floor.py
                   同两力下，742 个独立十九态因子为锐阈值。固定 609 位点时，194 个不相交对为锐阈值
                   等距有限阶梯需 1920 个独立占据模，1920 模每模至多 248 层时不足。二层费米占据的锐阈值为 4618 模
                   高度 3×10^9 内，两支原选角窄盒的四个有号闭窗均无实际零点，覆盖前 9,064,192,826 枚计重编号
+                  高度 (3×10^9, 4×10^9] 的两支原选角窄盒四个有号闭窗均无实际零点，排除 35,444,828 个闭高度窗
                   另有更高编号通过较宽规范容差
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
                   宽至 20 纳周的两符号双门全部排除，609 角盒有严格每源自由能差
