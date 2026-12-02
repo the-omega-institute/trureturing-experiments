@@ -11,6 +11,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 双素数质量与 CP 固定后，完整 609 路由选出哪个 Wilson 真空？ | 同一固定联络上，高振幅支全圆根在 6.87357–6.87362 纳周，全顶带共同能标约 3.7558851 × 10¹⁴ GeV，极差小于 0.00077432。低支根在 0.0000817165–0.0000817168 纳周，整个物理窗的极差大于 0.76949898。高支取联合约束最低能。新根盒到高度 10¹⁰ 的八个整数带计数全零。 | [推导与范围](replay/ch39-mass-cp-routed-vacuum.md) · [Arb 复算](replay/ch39-mass-cp-routed-vacuum.py) · [有向证书](replay/ch39-mass-cp-routed-vacuum.json) |
 | 任意多个正相位源共用三个不等振幅能否匹配下型质量与 CKM？ | 指定模型层级 0.000396–0.000404 与表 2 自身质量比盒分别认证。中间 c,t 的唯一归一相关移量为正，与半正定冲突。中间 u 的移量分别严格低于 -0.000783、-0.000633，而表 2 最轻平方质量除以谱宽小于 9.687×10⁻⁷，故公共移量非负时六排列皆失败。允许负移量时中间 u 有三个自由正相位原子的精确分解。 | [充分性证明、模型边界及复算](replay/ch39-common-amplitude-prime-clock.md) · [Arb 证书](replay/ch39-common-amplitude-prime-clock.py) |
 | 两支质量与 CP 选角在同一实际零点上能满足精确相对相位吗？ | 正、负支采用各自闭窗，高度 \(10^{12}\) 内的 23 个连续候选全部由 Arb 排除。两支的全符号首次连续高度分别约为 \(9.2082\times10^9\)、\(1.7167\times10^{14}\)，均非零点。固定相对相位扰动 \(\pm10^{-6}\) 周时，\(10^{10}\) 内 1,413 个候选盒也全部排除。 | [推导与复算直推](replay/ch39-mass-cp-short-angle-height-screen.md) · [精确证书](replay/ch39-mass-cp-short-angle-height-screen.json) · [定宽证书](replay/ch39-mass-cp-short-angle-height-screen-perturbed.json) |
+| 质量差比与有号 CP 均放宽 ±1% 后，两支选角还能在同一实际零点命中吗？ | 给定模型盒，低幅 0.00007–0.000095 纳周、高幅 6.85–6.95 纳周，两角号与两相位号的 29,735 个百亿高度闭盒全部排除。固定 609 背景、允许共同旋转时，两闭窗也包含全模型盒各支的唯一最小绝对角。 | [证明与适用范围](replay/ch39-tolerant-mass-cp-wilson.md) · [百亿证书](replay/ch39-tolerant-mass-cp-wilson.json) · [十亿证书](replay/ch39-tolerant-mass-cp-wilson-billion.json) · [极小证书](replay/ch39-tolerant-mass-cp-wilson-dynamics.json) · [复算](replay/ch39-tolerant-mass-cp-wilson.py) |
 | 同一高度的素数 2、3 相对钟怎样同时限制下型层级、CP 与规范角自由能？ | 正双投影消元至三次式。模型输入 $\rho=1/2500$、$J=3/100000$ 恰有两个可行余弦。609 角盒的每源同角自由能差分别大于 $6.265664082615344\times10^{-18}$ 和 $3.4124202864596\times10^{-20}$。高度至 $10^{10}$，八支整字计数排除同高度联合命中。 | [推导和适用范围](replay/ch39-two-prime-mass-cp-routing.md) · [有向证书](replay/ch39-two-prime-mass-cp-routing.json) · [复算](replay/ch39-two-prime-mass-cp-routing.py) |
 | 相同十九点壳的三个字符能否用实际双素数相位产生夸克 CP？ | 指定双秩一投影时，第 8,533,062,591 枚给出 $\lvert J\rvert\in(0.04494806,0.04494807)$。$z\ne1$ 时最轻下型列恒有两个等模分量，较 1 TeV 参考窗的最大单项模偏差严格大于 0.107。正温相位最优处最轻下型谱二重简并。 任意多个实权非相干等幅投影使整张 CKM 模矩阵有两条相等行。任意上型行排列后最大单项模偏差严格大于 0.374191310。 | [推导、相对与绝对相位误差及复算](replay/ch39-three-character-prime-clock-cp.md) · [任意相位数、全矩阵区间与破缺阈值](replay/ch39-three-character-antiunitary-ckm.md) |
 | 固定同一实际零点反演的六个正振幅后，质量和 CP 能区分其它规范合格编号吗？ | 三个留出质量比偏离中央值约 64.19%、38.11%、14.24%。前两枚有号 CP 为负，第三枚为正且低于 1 TeV 四角盒导出的有号 CP 区间。 全圆质量比严格随相位余弦下降，精确质量与有号 CP 选出一个相位，等距候选高度的真实零点命中另证。 | [两通道证书、留出与范围](replay/ch39-frozen-prime-amplitude-holdouts.md) · [Arb 复算](replay/ch39-frozen-prime-amplitude-holdouts.py) |
@@ -955,6 +956,7 @@ python3 ch39-proton-all-vacua-floor.py
 +-- 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
 |                 秩五轻谱有弱混合反常，保留的味群限制单重子数破坏算符
 |                 等权双素数的正双投影把下型质量层级、CP 与 609 角盒的路由自由能差联系起来
+|                 质量差比与有号 CP 各放宽 ±1% 的预设盒内，低高幅各自闭窗与实际相对相位在高度 10¹⁰ 内无共同零点
 |                 两质量/CP 支的完整 609 真空判定择高振幅支，低支在整个物理能标窗失配
 |                 一处源零点与独立非负振幅给出唯一相位方程。实际双素数钟排除既有六枚规范候选
 |                 两个新短线窗与精确质量/CP 相对钟在高度 10^12 内无实际零点命中
