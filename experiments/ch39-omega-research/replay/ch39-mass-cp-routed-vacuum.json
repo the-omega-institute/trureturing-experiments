@@ -1,0 +1,374 @@
+{
+  "branches": {
+    "high": {
+      "angle_nanoturns": [
+        "6.87357",
+        "6.87362"
+      ],
+      "c_ticks_1e24": [
+        998800334212031286193878,
+        998800334212031286193881
+      ],
+      "curvature_floor_ticks_1e6": 2313793,
+      "curvature_zone_nanoturns": [
+        "6.85",
+        "6.95"
+      ],
+      "endpoint_derivative_ticks_1e20": [
+        [
+          -6656151,
+          -5240194
+        ],
+        [
+          6901306,
+          8317273
+        ]
+      ],
+      "exterior_chord_count": 19,
+      "exterior_min_energy_margin_ticks_1e25": 4764,
+      "new_angle_height_screen": {
+        "height_limit": 10000000000,
+        "rate_word": 5211278270351105641,
+        "row_fields": [
+          "angle_sign",
+          "phase_sign",
+          "offset",
+          "radius",
+          "count"
+        ],
+        "rows": [
+          [
+            -1,
+            -1,
+            143823947345437148,
+            47664499,
+            0
+          ],
+          [
+            -1,
+            1,
+            18302921973140816632,
+            47664499,
+            0
+          ],
+          [
+            1,
+            -1,
+            143822100568734984,
+            47664499,
+            0
+          ],
+          [
+            1,
+            1,
+            18302920126364114468,
+            47664499,
+            0
+          ]
+        ],
+        "windings_inclusive": [
+          0,
+          88612071
+        ],
+        "word_modulus": 18446744073709551616
+      },
+      "phase_abs_turns_ticks_1e21": [
+        7796661751385373167,
+        7796661751385373168
+      ],
+      "r_ticks_1e21": [
+        999700038564576450870,
+        999700038564576450871
+      ],
+      "vacuum_energy_ticks_1e30": [
+        -54744576255528,
+        -54744527589750
+      ]
+    },
+    "ideal": {
+      "angle_nanoturns": [
+        "6.89926",
+        "6.89928"
+      ],
+      "curvature_floor_ticks_1e6": 2304900,
+      "curvature_zone_nanoturns": [
+        "6.85",
+        "6.95"
+      ],
+      "endpoint_derivative_ticks_1e20": [
+        [
+          -2986976,
+          -1565727
+        ],
+        [
+          2440386,
+          3861638
+        ]
+      ],
+      "exterior_chord_count": 16,
+      "exterior_min_energy_margin_ticks_1e25": 12188,
+      "vacuum_energy_ticks_1e30": [
+        -55003690130973,
+        -55003641102660
+      ]
+    },
+    "low": {
+      "angle_nanoturns": [
+        "8.17165e-05",
+        "8.17168e-05"
+      ],
+      "c_ticks_1e24": [
+        -999999983796756101149959,
+        -999999983796756101149955
+      ],
+      "curvature_floor_ticks_1e6": 18210290,
+      "curvature_zone_nanoturns": [
+        "0.0",
+        "93.49"
+      ],
+      "endpoint_derivative_ticks_1e20": [
+        [
+          -260,
+          -242
+        ],
+        [
+          287,
+          305
+        ]
+      ],
+      "exterior_chord_count": 0,
+      "exterior_min_energy_margin_ticks_1e25": null,
+      "new_angle_height_screen": {
+        "height_limit": 10000000000,
+        "rate_word": 5211278270351105641,
+        "row_fields": [
+          "angle_sign",
+          "phase_sign",
+          "offset",
+          "radius",
+          "count"
+        ],
+        "rows": [
+          [
+            -1,
+            -1,
+            9222843523667476239,
+            44306057,
+            0
+          ],
+          [
+            -1,
+            1,
+            9223900550064030759,
+            44306057,
+            0
+          ],
+          [
+            1,
+            -1,
+            9222843523645520857,
+            44306057,
+            0
+          ],
+          [
+            1,
+            1,
+            9223900550042075377,
+            44306057,
+            0
+          ]
+        ],
+        "windings_inclusive": [
+          0,
+          88612071
+        ],
+        "word_modulus": 18446744073709551616
+      },
+      "phase_abs_turns_ticks_1e21": [
+        499971349242112026617,
+        499971349242112026620
+      ],
+      "r_ticks_1e21": [
+        90009010379100497,
+        90009010379100503
+      ],
+      "vacuum_energy_ticks_1e30": [
+        -60809,
+        -60808
+      ]
+    }
+  },
+  "cosine_ticks_1e24": [
+    [
+      -1998800479808076787939769,
+      -1998800479808076787939768
+    ],
+    [
+      -999999983796756101149958,
+      -999999983796756101149956
+    ],
+    [
+      998800334212031286193879,
+      998800334212031286193880
+    ]
+  ],
+  "differences_in_vacuum_energies_ticks_1e30": {
+    "high_minus_ideal": [
+      259064847133,
+      259162541222
+    ],
+    "low_minus_high": [
+      54744527528941,
+      54744576194720
+    ],
+    "low_minus_ideal": [
+      55003641041852,
+      55003690070164
+    ]
+  },
+  "gauge": {
+    "common_scale_GeV": [
+      375588512719903,
+      375588512719904
+    ],
+    "common_time": "26.65176",
+    "high_top_cells": [
+      {
+        "common_spread_ceiling_ticks_1e8": 65752,
+        "optimal_signed_gap_ticks_1e8": [
+          -40868,
+          -37729
+        ],
+        "optimal_time_ticks_1e8": [
+          2665144858,
+          2665148526
+        ],
+        "top_interval": [
+          "0.8573",
+          "0.858375"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 67404,
+        "optimal_signed_gap_ticks_1e8": [
+          -41982,
+          -38838
+        ],
+        "optimal_time_ticks_1e8": [
+          2665144221,
+          2665147894
+        ],
+        "top_interval": [
+          "0.858375",
+          "0.85945"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 69062,
+        "optimal_signed_gap_ticks_1e8": [
+          -43100,
+          -39951
+        ],
+        "optimal_time_ticks_1e8": [
+          2665143581,
+          2665147260
+        ],
+        "top_interval": [
+          "0.85945",
+          "0.860525"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 70725,
+        "optimal_signed_gap_ticks_1e8": [
+          -44221,
+          -41068
+        ],
+        "optimal_time_ticks_1e8": [
+          2665142940,
+          2665146624
+        ],
+        "top_interval": [
+          "0.860525",
+          "0.8616"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 72394,
+        "optimal_signed_gap_ticks_1e8": [
+          -45346,
+          -42188
+        ],
+        "optimal_time_ticks_1e8": [
+          2665142296,
+          2665145986
+        ],
+        "top_interval": [
+          "0.8616",
+          "0.862675"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 74068,
+        "optimal_signed_gap_ticks_1e8": [
+          -46475,
+          -43312
+        ],
+        "optimal_time_ticks_1e8": [
+          2665141651,
+          2665145346
+        ],
+        "top_interval": [
+          "0.862675",
+          "0.86375"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 75747,
+        "optimal_signed_gap_ticks_1e8": [
+          -47607,
+          -44439
+        ],
+        "optimal_time_ticks_1e8": [
+          2665141003,
+          2665144704
+        ],
+        "top_interval": [
+          "0.86375",
+          "0.864825"
+        ]
+      },
+      {
+        "common_spread_ceiling_ticks_1e8": 77432,
+        "optimal_signed_gap_ticks_1e8": [
+          -48743,
+          -45570
+        ],
+        "optimal_time_ticks_1e8": [
+          2665140353,
+          2665144059
+        ],
+        "top_interval": [
+          "0.864825",
+          "0.8659"
+        ]
+      }
+    ],
+    "low_cut_time": "27.171875",
+    "low_spread_floor_ticks_1e8": 76949898,
+    "top_band": [
+      "0.8573",
+      "0.8659"
+    ],
+    "window_GeV": [
+      10000000000000,
+      1000000000000000
+    ]
+  },
+  "primitive_polynomial_ascending": [
+    31218750953239352,
+    15581246429859028,
+    -31275008035070486,
+    -15637503005845081
+  ]
+}
