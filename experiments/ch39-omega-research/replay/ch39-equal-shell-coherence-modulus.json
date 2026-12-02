@@ -1,0 +1,5444 @@
+{
+  "source_sha256": "5880b9289fd99dba64da4a3d53947c8d2cd9b3f81d929a645555fa042e0737ea",
+  "verified_cp_phase_source_sha256": "7f63fbd627256f5de2ec7ad89fde7fa038778c83431aa077b7424d78d87bc287",
+  "precision_bits": 192,
+  "outward_denominator": 1000000000000000000,
+  "closed_ckm_angle_box": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "normalized_squared_mass_spectrum": [
+    "0",
+    "1/2500",
+    "1"
+  ],
+  "margins_per_source_per_shell": [
+    7,
+    6,
+    6
+  ],
+  "unit_phase_multiplier_free": true,
+  "results": [
+    {
+      "ordinal": 9246927185,
+      "primes": [
+        29,
+        443
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "7ef93fa36",
+        "recounted": true,
+        "outer": [
+          53786812672752152966864,
+          53786812672752153371867
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          9246927184,
+          9246927185
+        ],
+        "inner": [
+          [
+            15139641844403329308549510950581415909,
+            -92
+          ],
+          [
+            946227615275208081784344434411363807,
+            -88
+          ]
+        ],
+        "hardy_signs": [
+          -1,
+          1
+        ],
+        "height": [
+          [
+            62011972994676036847818796853581479563263,
+            -104
+          ],
+          [
+            62011972994676036847818796853583138455553,
+            -104
+          ]
+        ]
+      },
+      "whole_ckm_box": {
+        "counts": {
+          "examined": 615,
+          "split": 307,
+          "excluded_cos_delta": 18,
+          "retained": 290
+        },
+        "unresolved": 0,
+        "terminal_depth_counts": {
+          "3": 2,
+          "4": 4,
+          "6": 6,
+          "7": 13,
+          "8": 33,
+          "9": 46,
+          "10": 46,
+          "11": 53,
+          "12": 39,
+          "13": 34,
+          "14": 17,
+          "15": 13,
+          "16": 2
+        },
+        "squared_radius_strictly_inside": [
+          "553/1000",
+          "72/125"
+        ],
+        "squared_radius_outward": [
+          553002909753558924,
+          575996890205715318
+        ]
+      },
+      "minimum_shell_copies": 4,
+      "integer_enumeration": [
+        {
+          "h": 1,
+          "N": 19,
+          "all_ordered_triples": 210,
+          "transport_tables": 462,
+          "transport_feasible_ordered_triples": 70,
+          "nearest_transport_numerator_below_outer_box": 181,
+          "nearest_transport_numerator_above_outer_box": 211,
+          "unrestricted_hits": [],
+          "transport_hits": []
+        },
+        {
+          "h": 2,
+          "N": 38,
+          "all_ordered_triples": 780,
+          "transport_tables": 4836,
+          "transport_feasible_ordered_triples": 258,
+          "nearest_transport_numerator_below_outer_box": 793,
+          "nearest_transport_numerator_above_outer_box": 841,
+          "unrestricted_hits": [],
+          "transport_hits": []
+        },
+        {
+          "h": 3,
+          "N": 57,
+          "all_ordered_triples": 1711,
+          "transport_tables": 21070,
+          "transport_feasible_ordered_triples": 565,
+          "nearest_transport_numerator_below_outer_box": 1791,
+          "nearest_transport_numerator_above_outer_box": 1899,
+          "unrestricted_hits": [
+            {
+              "counts": [
+                0,
+                10,
+                47
+              ],
+              "numerator": 1839
+            },
+            {
+              "counts": [
+                0,
+                47,
+                10
+              ],
+              "numerator": 1839
+            },
+            {
+              "counts": [
+                1,
+                9,
+                47
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                1,
+                47,
+                9
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                9,
+                1,
+                47
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                9,
+                47,
+                1
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                10,
+                0,
+                47
+              ],
+              "numerator": 1839
+            },
+            {
+              "counts": [
+                10,
+                47,
+                0
+              ],
+              "numerator": 1839
+            },
+            {
+              "counts": [
+                47,
+                0,
+                10
+              ],
+              "numerator": 1839
+            },
+            {
+              "counts": [
+                47,
+                1,
+                9
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                47,
+                9,
+                1
+              ],
+              "numerator": 1812
+            },
+            {
+              "counts": [
+                47,
+                10,
+                0
+              ],
+              "numerator": 1839
+            }
+          ],
+          "transport_hits": []
+        },
+        {
+          "h": 4,
+          "N": 76,
+          "all_ordered_triples": 3003,
+          "transport_tables": 61670,
+          "transport_feasible_ordered_triples": 991,
+          "nearest_transport_numerator_below_outer_box": 3193,
+          "nearest_transport_numerator_above_outer_box": 3364,
+          "unrestricted_hits": [
+            {
+              "counts": [
+                0,
+                13,
+                63
+              ],
+              "numerator": 3319
+            },
+            {
+              "counts": [
+                0,
+                63,
+                13
+              ],
+              "numerator": 3319
+            },
+            {
+              "counts": [
+                1,
+                12,
+                63
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                1,
+                63,
+                12
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                2,
+                11,
+                63
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                2,
+                63,
+                11
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                3,
+                10,
+                63
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                3,
+                63,
+                10
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                4,
+                9,
+                63
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                4,
+                63,
+                9
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                5,
+                8,
+                63
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                5,
+                63,
+                8
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                8,
+                5,
+                63
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                8,
+                63,
+                5
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                9,
+                4,
+                63
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                9,
+                63,
+                4
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                10,
+                3,
+                63
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                10,
+                63,
+                3
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                11,
+                2,
+                63
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                11,
+                63,
+                2
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                12,
+                1,
+                63
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                12,
+                63,
+                1
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                13,
+                0,
+                63
+              ],
+              "numerator": 3319
+            },
+            {
+              "counts": [
+                13,
+                63,
+                0
+              ],
+              "numerator": 3319
+            },
+            {
+              "counts": [
+                63,
+                0,
+                13
+              ],
+              "numerator": 3319
+            },
+            {
+              "counts": [
+                63,
+                1,
+                12
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                63,
+                2,
+                11
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                63,
+                3,
+                10
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                63,
+                4,
+                9
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                63,
+                5,
+                8
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                63,
+                8,
+                5
+              ],
+              "numerator": 3199
+            },
+            {
+              "counts": [
+                63,
+                9,
+                4
+              ],
+              "numerator": 3211
+            },
+            {
+              "counts": [
+                63,
+                10,
+                3
+              ],
+              "numerator": 3229
+            },
+            {
+              "counts": [
+                63,
+                11,
+                2
+              ],
+              "numerator": 3253
+            },
+            {
+              "counts": [
+                63,
+                12,
+                1
+              ],
+              "numerator": 3283
+            },
+            {
+              "counts": [
+                63,
+                13,
+                0
+              ],
+              "numerator": 3319
+            }
+          ],
+          "transport_hits": [
+            [
+              1,
+              12,
+              63
+            ],
+            [
+              1,
+              63,
+              12
+            ],
+            [
+              4,
+              9,
+              63
+            ],
+            [
+              4,
+              63,
+              9
+            ],
+            [
+              10,
+              3,
+              63
+            ],
+            [
+              10,
+              63,
+              3
+            ],
+            [
+              13,
+              0,
+              63
+            ],
+            [
+              13,
+              63,
+              0
+            ],
+            [
+              63,
+              2,
+              11
+            ],
+            [
+              63,
+              5,
+              8
+            ],
+            [
+              63,
+              8,
+              5
+            ],
+            [
+              63,
+              11,
+              2
+            ]
+          ]
+        }
+      ],
+      "one_shell_distance_by_numerator": [
+        {
+          "numerator": 1,
+          "squared_radius": "1/361",
+          "ordered_triples": [
+            [
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              6,
+              6
+            ]
+          ],
+          "squared_distance_gt": "198633/361000",
+          "radius_distance_gt": "13820162375115197/20000000000000000"
+        },
+        {
+          "numerator": 4,
+          "squared_radius": "4/361",
+          "ordered_triples": [
+            [
+              5,
+              7,
+              7
+            ],
+            [
+              7,
+              5,
+              7
+            ],
+            [
+              7,
+              7,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              7,
+              7
+            ]
+          ],
+          "squared_distance_gt": "195633/361000",
+          "radius_distance_gt": "638376539808391429/1000000000000000000"
+        },
+        {
+          "numerator": 7,
+          "squared_radius": "7/361",
+          "ordered_triples": [
+            [
+              5,
+              6,
+              8
+            ],
+            [
+              5,
+              8,
+              6
+            ],
+            [
+              6,
+              5,
+              8
+            ],
+            [
+              6,
+              8,
+              5
+            ],
+            [
+              8,
+              5,
+              6
+            ],
+            [
+              8,
+              6,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              6,
+              5,
+              8
+            ],
+            [
+              6,
+              8,
+              5
+            ]
+          ],
+          "squared_distance_gt": "192633/361000",
+          "radius_distance_gt": "302194814349864383/500000000000000000"
+        },
+        {
+          "numerator": 13,
+          "squared_radius": "13/361",
+          "ordered_triples": [
+            [
+              4,
+              7,
+              8
+            ],
+            [
+              4,
+              8,
+              7
+            ],
+            [
+              7,
+              4,
+              8
+            ],
+            [
+              7,
+              8,
+              4
+            ],
+            [
+              8,
+              4,
+              7
+            ],
+            [
+              8,
+              7,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              8,
+              4,
+              7
+            ],
+            [
+              8,
+              7,
+              4
+            ]
+          ],
+          "squared_distance_gt": "186633/361000",
+          "radius_distance_gt": "553873841099760413/1000000000000000000"
+        },
+        {
+          "numerator": 16,
+          "squared_radius": "16/361",
+          "ordered_triples": [
+            [
+              5,
+              5,
+              9
+            ],
+            [
+              5,
+              9,
+              5
+            ],
+            [
+              9,
+              5,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              9,
+              5,
+              5
+            ]
+          ],
+          "squared_distance_gt": "183633/361000",
+          "radius_distance_gt": "266556690956827293/500000000000000000"
+        },
+        {
+          "numerator": 19,
+          "squared_radius": "1/19",
+          "ordered_triples": [
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              4,
+              9,
+              6
+            ],
+            [
+              6,
+              4,
+              9
+            ],
+            [
+              6,
+              9,
+              4
+            ],
+            [
+              9,
+              4,
+              6
+            ],
+            [
+              9,
+              6,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              4,
+              9,
+              6
+            ]
+          ],
+          "squared_distance_gt": "9507/19000",
+          "radius_distance_gt": "102844792766513301/200000000000000000"
+        },
+        {
+          "numerator": 25,
+          "squared_radius": "25/361",
+          "ordered_triples": [
+            [
+              3,
+              8,
+              8
+            ],
+            [
+              8,
+              3,
+              8
+            ],
+            [
+              8,
+              8,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              8,
+              8
+            ]
+          ],
+          "squared_distance_gt": "174633/361000",
+          "radius_distance_gt": "96096360593257233/200000000000000000"
+        },
+        {
+          "numerator": 28,
+          "squared_radius": "28/361",
+          "ordered_triples": [
+            [
+              3,
+              7,
+              9
+            ],
+            [
+              3,
+              9,
+              7
+            ],
+            [
+              7,
+              3,
+              9
+            ],
+            [
+              7,
+              9,
+              3
+            ],
+            [
+              9,
+              3,
+              7
+            ],
+            [
+              9,
+              7,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              3,
+              9
+            ],
+            [
+              7,
+              9,
+              3
+            ]
+          ],
+          "squared_distance_gt": "171633/361000",
+          "radius_distance_gt": "465139559696329261/1000000000000000000"
+        },
+        {
+          "numerator": 31,
+          "squared_radius": "31/361",
+          "ordered_triples": [
+            [
+              4,
+              5,
+              10
+            ],
+            [
+              4,
+              10,
+              5
+            ],
+            [
+              5,
+              4,
+              10
+            ],
+            [
+              5,
+              10,
+              4
+            ],
+            [
+              10,
+              4,
+              5
+            ],
+            [
+              10,
+              5,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              4,
+              10
+            ],
+            [
+              5,
+              10,
+              4
+            ]
+          ],
+          "squared_distance_gt": "168633/361000",
+          "radius_distance_gt": "225299734040247769/500000000000000000"
+        },
+        {
+          "numerator": 37,
+          "squared_radius": "37/361",
+          "ordered_triples": [
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              3,
+              10,
+              6
+            ],
+            [
+              6,
+              3,
+              10
+            ],
+            [
+              6,
+              10,
+              3
+            ],
+            [
+              10,
+              3,
+              6
+            ],
+            [
+              10,
+              6,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              10,
+              3,
+              6
+            ],
+            [
+              10,
+              6,
+              3
+            ]
+          ],
+          "squared_distance_gt": "162633/361000",
+          "radius_distance_gt": "26468393835727689/62500000000000000"
+        },
+        {
+          "numerator": 43,
+          "squared_radius": "43/361",
+          "ordered_triples": [
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              2,
+              9,
+              8
+            ],
+            [
+              8,
+              2,
+              9
+            ],
+            [
+              8,
+              9,
+              2
+            ],
+            [
+              9,
+              2,
+              8
+            ],
+            [
+              9,
+              8,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              9,
+              2,
+              8
+            ],
+            [
+              9,
+              8,
+              2
+            ]
+          ],
+          "squared_distance_gt": "156633/361000",
+          "radius_distance_gt": "398511354318812447/1000000000000000000"
+        },
+        {
+          "numerator": 49,
+          "squared_radius": "49/361",
+          "ordered_triples": [
+            [
+              2,
+              7,
+              10
+            ],
+            [
+              2,
+              10,
+              7
+            ],
+            [
+              4,
+              4,
+              11
+            ],
+            [
+              4,
+              11,
+              4
+            ],
+            [
+              7,
+              2,
+              10
+            ],
+            [
+              7,
+              10,
+              2
+            ],
+            [
+              10,
+              2,
+              7
+            ],
+            [
+              10,
+              7,
+              2
+            ],
+            [
+              11,
+              4,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              7,
+              10
+            ],
+            [
+              2,
+              10,
+              7
+            ],
+            [
+              11,
+              4,
+              4
+            ]
+          ],
+          "squared_distance_gt": "150633/361000",
+          "radius_distance_gt": "375218645071549323/1000000000000000000"
+        },
+        {
+          "numerator": 52,
+          "squared_radius": "52/361",
+          "ordered_triples": [
+            [
+              3,
+              5,
+              11
+            ],
+            [
+              3,
+              11,
+              5
+            ],
+            [
+              5,
+              3,
+              11
+            ],
+            [
+              5,
+              11,
+              3
+            ],
+            [
+              11,
+              3,
+              5
+            ],
+            [
+              11,
+              5,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              5,
+              11
+            ],
+            [
+              3,
+              11,
+              5
+            ]
+          ],
+          "squared_distance_gt": "147633/361000",
+          "radius_distance_gt": "91026996124098139/250000000000000000"
+        },
+        {
+          "numerator": 61,
+          "squared_radius": "61/361",
+          "ordered_triples": [
+            [
+              2,
+              6,
+              11
+            ],
+            [
+              2,
+              11,
+              6
+            ],
+            [
+              6,
+              2,
+              11
+            ],
+            [
+              6,
+              11,
+              2
+            ],
+            [
+              11,
+              2,
+              6
+            ],
+            [
+              11,
+              6,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              6,
+              2,
+              11
+            ],
+            [
+              6,
+              11,
+              2
+            ]
+          ],
+          "squared_distance_gt": "138633/361000",
+          "radius_distance_gt": "166286962643494283/500000000000000000"
+        },
+        {
+          "numerator": 64,
+          "squared_radius": "64/361",
+          "ordered_triples": [
+            [
+              1,
+              9,
+              9
+            ],
+            [
+              9,
+              1,
+              9
+            ],
+            [
+              9,
+              9,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              9,
+              9
+            ]
+          ],
+          "squared_distance_gt": "135633/361000",
+          "radius_distance_gt": "161293533062090451/500000000000000000"
+        },
+        {
+          "numerator": 67,
+          "squared_radius": "67/361",
+          "ordered_triples": [
+            [
+              1,
+              8,
+              10
+            ],
+            [
+              1,
+              10,
+              8
+            ],
+            [
+              8,
+              1,
+              10
+            ],
+            [
+              8,
+              10,
+              1
+            ],
+            [
+              10,
+              1,
+              8
+            ],
+            [
+              10,
+              8,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              8,
+              1,
+              10
+            ],
+            [
+              8,
+              10,
+              1
+            ]
+          ],
+          "squared_distance_gt": "132633/361000",
+          "radius_distance_gt": "312831657078262483/1000000000000000000"
+        },
+        {
+          "numerator": 73,
+          "squared_radius": "73/361",
+          "ordered_triples": [
+            [
+              3,
+              4,
+              12
+            ],
+            [
+              3,
+              12,
+              4
+            ],
+            [
+              4,
+              3,
+              12
+            ],
+            [
+              4,
+              12,
+              3
+            ],
+            [
+              12,
+              3,
+              4
+            ],
+            [
+              12,
+              4,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              3,
+              12
+            ],
+            [
+              4,
+              12,
+              3
+            ]
+          ],
+          "squared_distance_gt": "126633/361000",
+          "radius_distance_gt": "293955290054837157/1000000000000000000"
+        },
+        {
+          "numerator": 76,
+          "squared_radius": "4/19",
+          "ordered_triples": [
+            [
+              1,
+              7,
+              11
+            ],
+            [
+              1,
+              11,
+              7
+            ],
+            [
+              7,
+              1,
+              11
+            ],
+            [
+              7,
+              11,
+              1
+            ],
+            [
+              11,
+              1,
+              7
+            ],
+            [
+              11,
+              7,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              11,
+              1,
+              7
+            ],
+            [
+              11,
+              7,
+              1
+            ]
+          ],
+          "squared_distance_gt": "6507/19000",
+          "radius_distance_gt": "284808229962004739/1000000000000000000"
+        },
+        {
+          "numerator": 79,
+          "squared_radius": "79/361",
+          "ordered_triples": [
+            [
+              2,
+              5,
+              12
+            ],
+            [
+              2,
+              12,
+              5
+            ],
+            [
+              5,
+              2,
+              12
+            ],
+            [
+              5,
+              12,
+              2
+            ],
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              12,
+              5,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              12,
+              5,
+              2
+            ]
+          ],
+          "squared_distance_gt": "120633/361000",
+          "radius_distance_gt": "137919995764311797/500000000000000000"
+        },
+        {
+          "numerator": 91,
+          "squared_radius": "91/361",
+          "ordered_triples": [
+            [
+              0,
+              9,
+              10
+            ],
+            [
+              0,
+              10,
+              9
+            ],
+            [
+              1,
+              6,
+              12
+            ],
+            [
+              1,
+              12,
+              6
+            ],
+            [
+              6,
+              1,
+              12
+            ],
+            [
+              6,
+              12,
+              1
+            ],
+            [
+              9,
+              0,
+              10
+            ],
+            [
+              9,
+              10,
+              0
+            ],
+            [
+              10,
+              0,
+              9
+            ],
+            [
+              10,
+              9,
+              0
+            ],
+            [
+              12,
+              1,
+              6
+            ],
+            [
+              12,
+              6,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              6,
+              12
+            ],
+            [
+              1,
+              12,
+              6
+            ],
+            [
+              10,
+              0,
+              9
+            ],
+            [
+              10,
+              9,
+              0
+            ]
+          ],
+          "squared_distance_gt": "108633/361000",
+          "radius_distance_gt": "120783216899736333/500000000000000000"
+        },
+        {
+          "numerator": 97,
+          "squared_radius": "97/361",
+          "ordered_triples": [
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              11,
+              8
+            ],
+            [
+              8,
+              0,
+              11
+            ],
+            [
+              8,
+              11,
+              0
+            ],
+            [
+              11,
+              0,
+              8
+            ],
+            [
+              11,
+              8,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              11,
+              8
+            ]
+          ],
+          "squared_distance_gt": "102633/361000",
+          "radius_distance_gt": "11263938038324559/50000000000000000"
+        },
+        {
+          "numerator": 100,
+          "squared_radius": "100/361",
+          "ordered_triples": [
+            [
+              3,
+              3,
+              13
+            ],
+            [
+              3,
+              13,
+              3
+            ],
+            [
+              13,
+              3,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              13,
+              3,
+              3
+            ]
+          ],
+          "squared_distance_gt": "99633/361000",
+          "radius_distance_gt": "10866195411472203/50000000000000000"
+        },
+        {
+          "numerator": 103,
+          "squared_radius": "103/361",
+          "ordered_triples": [
+            [
+              2,
+              4,
+              13
+            ],
+            [
+              2,
+              13,
+              4
+            ],
+            [
+              4,
+              2,
+              13
+            ],
+            [
+              4,
+              13,
+              2
+            ],
+            [
+              13,
+              2,
+              4
+            ],
+            [
+              13,
+              4,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              4,
+              13
+            ],
+            [
+              2,
+              13,
+              4
+            ]
+          ],
+          "squared_distance_gt": "96633/361000",
+          "radius_distance_gt": "209487510066695667/1000000000000000000"
+        },
+        {
+          "numerator": 109,
+          "squared_radius": "109/361",
+          "ordered_triples": [
+            [
+              0,
+              7,
+              12
+            ],
+            [
+              0,
+              12,
+              7
+            ],
+            [
+              7,
+              0,
+              12
+            ],
+            [
+              7,
+              12,
+              0
+            ],
+            [
+              12,
+              0,
+              7
+            ],
+            [
+              12,
+              7,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              0,
+              12
+            ],
+            [
+              7,
+              12,
+              0
+            ]
+          ],
+          "squared_distance_gt": "90633/361000",
+          "radius_distance_gt": "194149881444678261/1000000000000000000"
+        },
+        {
+          "numerator": 112,
+          "squared_radius": "112/361",
+          "ordered_triples": [
+            [
+              1,
+              5,
+              13
+            ],
+            [
+              1,
+              13,
+              5
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              13,
+              1
+            ],
+            [
+              13,
+              1,
+              5
+            ],
+            [
+              13,
+              5,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              13,
+              1
+            ]
+          ],
+          "squared_distance_gt": "87633/361000",
+          "radius_distance_gt": "46659855422382563/250000000000000000"
+        },
+        {
+          "numerator": 127,
+          "squared_radius": "127/361",
+          "ordered_triples": [
+            [
+              0,
+              6,
+              13
+            ],
+            [
+              0,
+              13,
+              6
+            ],
+            [
+              6,
+              0,
+              13
+            ],
+            [
+              6,
+              13,
+              0
+            ],
+            [
+              13,
+              0,
+              6
+            ],
+            [
+              13,
+              6,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              13,
+              0,
+              6
+            ],
+            [
+              13,
+              6,
+              0
+            ]
+          ],
+          "squared_distance_gt": "72633/361000",
+          "radius_distance_gt": "37627981404931477/250000000000000000"
+        },
+        {
+          "numerator": 133,
+          "squared_radius": "7/19",
+          "ordered_triples": [
+            [
+              2,
+              3,
+              14
+            ],
+            [
+              2,
+              14,
+              3
+            ],
+            [
+              3,
+              2,
+              14
+            ],
+            [
+              3,
+              14,
+              2
+            ],
+            [
+              14,
+              2,
+              3
+            ],
+            [
+              14,
+              3,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              2,
+              14
+            ],
+            [
+              3,
+              14,
+              2
+            ]
+          ],
+          "squared_distance_gt": "3507/19000",
+          "radius_distance_gt": "34165679759061069/250000000000000000"
+        },
+        {
+          "numerator": 139,
+          "squared_radius": "139/361",
+          "ordered_triples": [
+            [
+              1,
+              4,
+              14
+            ],
+            [
+              1,
+              14,
+              4
+            ],
+            [
+              4,
+              1,
+              14
+            ],
+            [
+              4,
+              14,
+              1
+            ],
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              14,
+              4,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              14,
+              4,
+              1
+            ]
+          ],
+          "squared_distance_gt": "60633/361000",
+          "radius_distance_gt": "12312253335830743/100000000000000000"
+        },
+        {
+          "numerator": 151,
+          "squared_radius": "151/361",
+          "ordered_triples": [
+            [
+              0,
+              5,
+              14
+            ],
+            [
+              0,
+              14,
+              5
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              14,
+              0
+            ],
+            [
+              14,
+              0,
+              5
+            ],
+            [
+              14,
+              5,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              5,
+              14
+            ],
+            [
+              0,
+              14,
+              5
+            ]
+          ],
+          "squared_distance_gt": "48633/361000",
+          "radius_distance_gt": "96892027837627871/1000000000000000000"
+        },
+        {
+          "numerator": 169,
+          "squared_radius": "169/361",
+          "ordered_triples": [
+            [
+              2,
+              2,
+              15
+            ],
+            [
+              2,
+              15,
+              2
+            ],
+            [
+              15,
+              2,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              15,
+              2,
+              2
+            ]
+          ],
+          "squared_distance_gt": "30633/361000",
+          "radius_distance_gt": "59429171387338797/1000000000000000000"
+        },
+        {
+          "numerator": 172,
+          "squared_radius": "172/361",
+          "ordered_triples": [
+            [
+              1,
+              3,
+              15
+            ],
+            [
+              1,
+              15,
+              3
+            ],
+            [
+              3,
+              1,
+              15
+            ],
+            [
+              3,
+              15,
+              1
+            ],
+            [
+              15,
+              1,
+              3
+            ],
+            [
+              15,
+              3,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              3,
+              15
+            ],
+            [
+              1,
+              15,
+              3
+            ]
+          ],
+          "squared_distance_gt": "27633/361000",
+          "radius_distance_gt": "53383010934496623/1000000000000000000"
+        },
+        {
+          "numerator": 181,
+          "squared_radius": "181/361",
+          "ordered_triples": [
+            [
+              0,
+              4,
+              15
+            ],
+            [
+              0,
+              15,
+              4
+            ],
+            [
+              4,
+              0,
+              15
+            ],
+            [
+              4,
+              15,
+              0
+            ],
+            [
+              15,
+              0,
+              4
+            ],
+            [
+              15,
+              4,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              0,
+              15
+            ],
+            [
+              4,
+              15,
+              0
+            ]
+          ],
+          "squared_distance_gt": "18633/361000",
+          "radius_distance_gt": "35554221541354043/1000000000000000000"
+        },
+        {
+          "numerator": 211,
+          "squared_radius": "211/361",
+          "ordered_triples": [
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              1,
+              16,
+              2
+            ],
+            [
+              2,
+              1,
+              16
+            ],
+            [
+              2,
+              16,
+              1
+            ],
+            [
+              16,
+              1,
+              2
+            ],
+            [
+              16,
+              2,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              1,
+              16
+            ],
+            [
+              2,
+              16,
+              1
+            ]
+          ],
+          "squared_distance_gt": "383/45125",
+          "radius_distance_gt": "1392801525870267/250000000000000000"
+        },
+        {
+          "numerator": 217,
+          "squared_radius": "217/361",
+          "ordered_triples": [
+            [
+              0,
+              3,
+              16
+            ],
+            [
+              0,
+              16,
+              3
+            ],
+            [
+              3,
+              0,
+              16
+            ],
+            [
+              3,
+              16,
+              0
+            ],
+            [
+              16,
+              0,
+              3
+            ],
+            [
+              16,
+              3,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              16,
+              0,
+              3
+            ],
+            [
+              16,
+              3,
+              0
+            ]
+          ],
+          "squared_distance_gt": "1133/45125",
+          "radius_distance_gt": "4091233319584547/250000000000000000"
+        },
+        {
+          "numerator": 256,
+          "squared_radius": "256/361",
+          "ordered_triples": [
+            [
+              1,
+              1,
+              17
+            ],
+            [
+              1,
+              17,
+              1
+            ],
+            [
+              17,
+              1,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              17,
+              1,
+              1
+            ]
+          ],
+          "squared_distance_gt": "6008/45125",
+          "radius_distance_gt": "5197414044842731/62500000000000000"
+        },
+        {
+          "numerator": 259,
+          "squared_radius": "259/361",
+          "ordered_triples": [
+            [
+              0,
+              2,
+              17
+            ],
+            [
+              0,
+              17,
+              2
+            ],
+            [
+              2,
+              0,
+              17
+            ],
+            [
+              2,
+              17,
+              0
+            ],
+            [
+              17,
+              0,
+              2
+            ],
+            [
+              17,
+              2,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              2,
+              17
+            ],
+            [
+              0,
+              17,
+              2
+            ]
+          ],
+          "squared_distance_gt": "6383/45125",
+          "radius_distance_gt": "88078463634909021/1000000000000000000"
+        },
+        {
+          "numerator": 307,
+          "squared_radius": "307/361",
+          "ordered_triples": [
+            [
+              0,
+              1,
+              18
+            ],
+            [
+              0,
+              18,
+              1
+            ],
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              18,
+              0
+            ],
+            [
+              18,
+              0,
+              1
+            ],
+            [
+              18,
+              1,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              18,
+              0
+            ]
+          ],
+          "squared_distance_gt": "12383/45125",
+          "radius_distance_gt": "255051754734163/1562500000000000"
+        },
+        {
+          "numerator": 361,
+          "squared_radius": "1",
+          "ordered_triples": [
+            [
+              0,
+              0,
+              19
+            ],
+            [
+              0,
+              19,
+              0
+            ],
+            [
+              19,
+              0,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              19,
+              0,
+              0
+            ]
+          ],
+          "squared_distance_gt": "53/125",
+          "radius_distance_gt": "241053361559588959/1000000000000000000"
+        }
+      ],
+      "witness": {
+        "squared_radius_exact": "3253/5776",
+        "difference_counts": [
+          63,
+          2,
+          11
+        ],
+        "transport_aggregate": [
+          [
+            25,
+            0,
+            3
+          ],
+          [
+            3,
+            19,
+            2
+          ],
+          [
+            0,
+            5,
+            19
+          ]
+        ],
+        "transport_per_shell": [
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              6
+            ]
+          ],
+          [
+            [
+              4,
+              0,
+              3
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        ],
+        "theta13_fixed": "1881/500000",
+        "segment_subdivisions_verified": 64,
+        "endpoints": [
+          {
+            "theta23": "2117/50000",
+            "squared_radius": [
+              565273773652900812,
+              565273773652900814
+            ],
+            "direct_gram_readout": {
+              "angles": [
+                [
+                  226293838486933976,
+                  226293838486933977
+                ],
+                [
+                  42339999999999999,
+                  42340000000000001
+                ],
+                [
+                  3761999999999999,
+                  3762000000000001
+                ],
+                [
+                  1129932026324016069,
+                  1129932026324016070
+                ]
+              ],
+              "row_phases": [
+                [
+                  [
+                    999999999999999999,
+                    1000000000000000001
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    983149070500687937,
+                    983149070500687938
+                  ],
+                  [
+                    182805648637106776,
+                    182805648637106777
+                  ]
+                ],
+                [
+                  [
+                    867166559720965318,
+                    867166559720965319
+                  ],
+                  [
+                    498018230290524093,
+                    498018230290524094
+                  ]
+                ]
+              ],
+              "alpha_beta": [
+                [
+                  [
+                    179153214310810525,
+                    179153214310810526
+                  ],
+                  [
+                    -48855751174190845,
+                    -48855751174190844
+                  ]
+                ],
+                [
+                  [
+                    47043677070527470,
+                    47043677070527471
+                  ],
+                  [
+                    6650472975589934,
+                    6650472975589935
+                  ]
+                ]
+              ],
+              "K": [
+                [
+                  [
+                    [
+                      41745238517631283,
+                      41745238517631285
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      -31455674736104692,
+                      -31455674736104691
+                    ],
+                    [
+                      -151871332732157056,
+                      -151871332732157055
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -31455674736104692,
+                      -31455674736104691
+                    ],
+                    [
+                      151871332732157055,
+                      151871332732157056
+                    ]
+                  ],
+                  [
+                    [
+                      1019361071830629823,
+                      1019361071830629824
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              "det_K": [
+                18499109900212744,
+                18499109900212745
+              ],
+              "gram_residual_abs_upper": 1,
+              "eigenvalues": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  399999999999999,
+                  400000000000001
+                ],
+                [
+                  999999999999999999,
+                  1000000000000000001
+                ]
+              ],
+              "rho": [
+                399999999999999,
+                400000000000001
+              ],
+              "J": [
+                31458604965672,
+                31458604965673
+              ],
+              "readout_angles": [
+                [
+                  226293838486933971,
+                  226293838486933983
+                ],
+                [
+                  42339999999999999,
+                  42340000000000001
+                ],
+                [
+                  3761999999999999,
+                  3762000000000001
+                ],
+                [
+                  1129932026323090861,
+                  1129932026324941278
+                ]
+              ],
+              "CKM_modulus_squared": [
+                [
+                  [
+                    949645829165880678,
+                    949645829165880684
+                  ],
+                  [
+                    50340018256884967,
+                    50340018256884973
+                  ],
+                  [
+                    14152577234348,
+                    14152577234349
+                  ]
+                ],
+                [
+                  [
+                    50280251177454979,
+                    50280251177455118
+                  ],
+                  [
+                    947928169550954091,
+                    947928169550954229
+                  ],
+                  [
+                    1791579271590791,
+                    1791579271590792
+                  ]
+                ],
+                [
+                  [
+                    73919656660057,
+                    73919656668484
+                  ],
+                  [
+                    1731812192156658,
+                    1731812192165081
+                  ],
+                  [
+                    998194268151174858,
+                    998194268151174862
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "theta23": "2129/50000",
+            "squared_radius": [
+              561266217574516742,
+              561266217574516744
+            ],
+            "direct_gram_readout": {
+              "angles": [
+                [
+                  226293838486933976,
+                  226293838486933977
+                ],
+                [
+                  42579999999999999,
+                  42580000000000001
+                ],
+                [
+                  3761999999999999,
+                  3762000000000001
+                ],
+                [
+                  1116350028085778603,
+                  1116350028085778604
+                ]
+              ],
+              "row_phases": [
+                [
+                  [
+                    999999999999999999,
+                    1000000000000000001
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    983148970692539091,
+                    983148970692539092
+                  ],
+                  [
+                    182806185415595032,
+                    182806185415595033
+                  ]
+                ],
+                [
+                  [
+                    868516373761692849,
+                    868516373761692850
+                  ],
+                  [
+                    495660477048391914,
+                    495660477048391915
+                  ]
+                ]
+              ],
+              "alpha_beta": [
+                [
+                  [
+                    179153214310810525,
+                    179153214310810526
+                  ],
+                  [
+                    -48855751174190845,
+                    -48855751174190844
+                  ]
+                ],
+                [
+                  [
+                    47043677070527470,
+                    47043677070527471
+                  ],
+                  [
+                    6650472975589934,
+                    6650472975589935
+                  ]
+                ]
+              ],
+              "K": [
+                [
+                  [
+                    [
+                      41506498140524661,
+                      41506498140524662
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      -29595711149584591,
+                      -29595711149584590
+                    ],
+                    [
+                      -150962763525256646,
+                      -150962763525256645
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -29595711149584591,
+                      -29595711149584590
+                    ],
+                    [
+                      150962763525256645,
+                      150962763525256646
+                    ]
+                  ],
+                  [
+                    [
+                      1015859537152270241,
+                      1015859537152270242
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              "det_K": [
+                18499109900212744,
+                18499109900212745
+              ],
+              "gram_residual_abs_upper": 1,
+              "eigenvalues": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  399999999999999,
+                  400000000000001
+                ],
+                [
+                  999999999999999999,
+                  1000000000000000001
+                ]
+              ],
+              "rho": [
+                399999999999999,
+                400000000000001
+              ],
+              "J": [
+                31430841034924,
+                31430841034925
+              ],
+              "readout_angles": [
+                [
+                  226293838486933971,
+                  226293838486933983
+                ],
+                [
+                  42579999999999999,
+                  42580000000000001
+                ],
+                [
+                  3761999999999999,
+                  3762000000000001
+                ],
+                [
+                  1116350028084861571,
+                  1116350028086695636
+                ]
+              ],
+              "CKM_modulus_squared": [
+                [
+                  [
+                    949645829165880678,
+                    949645829165880684
+                  ],
+                  [
+                    50340018256884967,
+                    50340018256884973
+                  ],
+                  [
+                    14152577234348,
+                    14152577234349
+                  ]
+                ],
+                [
+                  [
+                    50280251177454979,
+                    50280251177455118
+                  ],
+                  [
+                    947907813526118154,
+                    947907813526118293
+                  ],
+                  [
+                    1811935296426728,
+                    1811935296426729
+                  ]
+                ],
+                [
+                  [
+                    73919656660056,
+                    73919656668485
+                  ],
+                  [
+                    1752168216992594,
+                    1752168217001020
+                  ],
+                  [
+                    998173912126338921,
+                    998173912126338925
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "theta23_exact_root_bracket": [
+          "142489827281/3355443200000",
+          "35622456821/838860800000"
+        ],
+        "angles_at_root_outward": [
+          [
+            226293838486933976,
+            226293838486933977
+          ],
+          [
+            42465277695953845,
+            42465277696847916
+          ],
+          [
+            3761999999999999,
+            3762000000000001
+          ],
+          [
+            1122845771751744997,
+            1122845771822663488
+          ]
+        ],
+        "squared_radius_outward": [
+          563192520689621155,
+          563192520848810865
+        ],
+        "det_K": [
+          18499109900212744,
+          18499109900212745
+        ],
+        "K_pp": [
+          41620991126498055,
+          41620991134936860
+        ],
+        "K_qq": [
+          1017532638296708663,
+          1017532638461223292
+        ],
+        "C_at_root_real_imag": [
+          [
+            -148132603994479313,
+            -148132603770750721
+          ],
+          [
+            -735696440579728521,
+            -735696440246017863
+          ]
+        ],
+        "J_at_root": [
+          31445177300219,
+          31445177301967
+        ]
+      }
+    },
+    {
+      "ordinal": 17407131733,
+      "primes": [
+        31,
+        389
+      ],
+      "permutation": [
+        2,
+        1,
+        0
+      ],
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "7ef93fa36",
+        "recounted": true,
+        "outer": [
+          98146204954838003659757,
+          98146204954838003820567
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          17407131732,
+          17407131733
+        ],
+        "inner": [
+          [
+            6906425188475574401820354662701651853,
+            -90
+          ],
+          [
+            13812850376951148803640709325403384111,
+            -91
+          ]
+        ],
+        "hardy_signs": [
+          -1,
+          1
+        ],
+        "height": [
+          [
+            226309740575967621998849381587407727919103,
+            -105
+          ],
+          [
+            226309740575967621998849381587409045274625,
+            -105
+          ]
+        ]
+      },
+      "whole_ckm_box": {
+        "counts": {
+          "examined": 99,
+          "split": 49,
+          "retained": 40,
+          "excluded_cos_delta": 10
+        },
+        "unresolved": 0,
+        "terminal_depth_counts": {
+          "2": 2,
+          "4": 4,
+          "5": 2,
+          "6": 6,
+          "7": 5,
+          "8": 8,
+          "9": 7,
+          "10": 7,
+          "11": 4,
+          "12": 3,
+          "13": 2
+        },
+        "squared_radius_strictly_inside": [
+          "59/100",
+          "61/100"
+        ],
+        "squared_radius_outward": [
+          590028216116479597,
+          609862217683257768
+        ]
+      },
+      "minimum_shell_copies": 1,
+      "integer_enumeration": [
+        {
+          "h": 1,
+          "N": 19,
+          "all_ordered_triples": 210,
+          "transport_tables": 462,
+          "transport_feasible_ordered_triples": 70,
+          "nearest_transport_numerator_below_outer_box": 211,
+          "nearest_transport_numerator_above_outer_box": 256,
+          "unrestricted_hits": [
+            {
+              "counts": [
+                0,
+                3,
+                16
+              ],
+              "numerator": 217
+            },
+            {
+              "counts": [
+                0,
+                16,
+                3
+              ],
+              "numerator": 217
+            },
+            {
+              "counts": [
+                3,
+                0,
+                16
+              ],
+              "numerator": 217
+            },
+            {
+              "counts": [
+                3,
+                16,
+                0
+              ],
+              "numerator": 217
+            },
+            {
+              "counts": [
+                16,
+                0,
+                3
+              ],
+              "numerator": 217
+            },
+            {
+              "counts": [
+                16,
+                3,
+                0
+              ],
+              "numerator": 217
+            }
+          ],
+          "transport_hits": [
+            [
+              16,
+              0,
+              3
+            ],
+            [
+              16,
+              3,
+              0
+            ]
+          ]
+        }
+      ],
+      "one_shell_distance_by_numerator": [
+        {
+          "numerator": 1,
+          "squared_radius": "1/361",
+          "ordered_triples": [
+            [
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              6,
+              6
+            ]
+          ],
+          "squared_distance_gt": "21199/36100",
+          "radius_distance_gt": "143096599167898479/200000000000000000"
+        },
+        {
+          "numerator": 4,
+          "squared_radius": "4/361",
+          "ordered_triples": [
+            [
+              5,
+              7,
+              7
+            ],
+            [
+              7,
+              5,
+              7
+            ],
+            [
+              7,
+              7,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              7,
+              7
+            ]
+          ],
+          "squared_distance_gt": "20899/36100",
+          "radius_distance_gt": "331425708446061987/500000000000000000"
+        },
+        {
+          "numerator": 7,
+          "squared_radius": "7/361",
+          "ordered_triples": [
+            [
+              5,
+              6,
+              8
+            ],
+            [
+              5,
+              8,
+              6
+            ],
+            [
+              6,
+              5,
+              8
+            ],
+            [
+              6,
+              8,
+              5
+            ],
+            [
+              8,
+              5,
+              6
+            ],
+            [
+              8,
+              6,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              6,
+              5,
+              8
+            ],
+            [
+              6,
+              8,
+              5
+            ]
+          ],
+          "squared_distance_gt": "20599/36100",
+          "radius_distance_gt": "628864505783461311/1000000000000000000"
+        },
+        {
+          "numerator": 13,
+          "squared_radius": "13/361",
+          "ordered_triples": [
+            [
+              4,
+              7,
+              8
+            ],
+            [
+              4,
+              8,
+              7
+            ],
+            [
+              7,
+              4,
+              8
+            ],
+            [
+              7,
+              8,
+              4
+            ],
+            [
+              8,
+              4,
+              7
+            ],
+            [
+              8,
+              7,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              8,
+              4,
+              7
+            ],
+            [
+              8,
+              7,
+              4
+            ]
+          ],
+          "squared_distance_gt": "19999/36100",
+          "radius_distance_gt": "578348718183492959/1000000000000000000"
+        },
+        {
+          "numerator": 16,
+          "squared_radius": "16/361",
+          "ordered_triples": [
+            [
+              5,
+              5,
+              9
+            ],
+            [
+              5,
+              9,
+              5
+            ],
+            [
+              9,
+              5,
+              5
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              9,
+              5,
+              5
+            ]
+          ],
+          "squared_distance_gt": "19699/36100",
+          "radius_distance_gt": "139397064749346783/250000000000000000"
+        },
+        {
+          "numerator": 19,
+          "squared_radius": "1/19",
+          "ordered_triples": [
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              4,
+              9,
+              6
+            ],
+            [
+              6,
+              4,
+              9
+            ],
+            [
+              6,
+              9,
+              4
+            ],
+            [
+              9,
+              4,
+              6
+            ],
+            [
+              9,
+              6,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              4,
+              9,
+              6
+            ]
+          ],
+          "squared_distance_gt": "1021/1900",
+          "radius_distance_gt": "10773976818325981/20000000000000000"
+        },
+        {
+          "numerator": 25,
+          "squared_radius": "25/361",
+          "ordered_triples": [
+            [
+              3,
+              8,
+              8
+            ],
+            [
+              8,
+              3,
+              8
+            ],
+            [
+              8,
+              8,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              8,
+              8
+            ]
+          ],
+          "squared_distance_gt": "18799/36100",
+          "radius_distance_gt": "504956680050018711/1000000000000000000"
+        },
+        {
+          "numerator": 28,
+          "squared_radius": "28/361",
+          "ordered_triples": [
+            [
+              3,
+              7,
+              9
+            ],
+            [
+              3,
+              9,
+              7
+            ],
+            [
+              7,
+              3,
+              9
+            ],
+            [
+              7,
+              9,
+              3
+            ],
+            [
+              9,
+              3,
+              7
+            ],
+            [
+              9,
+              7,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              3,
+              9
+            ],
+            [
+              7,
+              9,
+              3
+            ]
+          ],
+          "squared_distance_gt": "18499/36100",
+          "radius_distance_gt": "489614436780061807/1000000000000000000"
+        },
+        {
+          "numerator": 31,
+          "squared_radius": "31/361",
+          "ordered_triples": [
+            [
+              4,
+              5,
+              10
+            ],
+            [
+              4,
+              10,
+              5
+            ],
+            [
+              5,
+              4,
+              10
+            ],
+            [
+              5,
+              10,
+              4
+            ],
+            [
+              10,
+              4,
+              5
+            ],
+            [
+              10,
+              5,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              4,
+              10
+            ],
+            [
+              5,
+              10,
+              4
+            ]
+          ],
+          "squared_distance_gt": "18199/36100",
+          "radius_distance_gt": "475074345164228083/1000000000000000000"
+        },
+        {
+          "numerator": 37,
+          "squared_radius": "37/361",
+          "ordered_triples": [
+            [
+              3,
+              6,
+              10
+            ],
+            [
+              3,
+              10,
+              6
+            ],
+            [
+              6,
+              3,
+              10
+            ],
+            [
+              6,
+              10,
+              3
+            ],
+            [
+              10,
+              3,
+              6
+            ],
+            [
+              10,
+              6,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              10,
+              3,
+              6
+            ],
+            [
+              10,
+              6,
+              3
+            ]
+          ],
+          "squared_distance_gt": "17599/36100",
+          "radius_distance_gt": "447969178455375569/1000000000000000000"
+        },
+        {
+          "numerator": 43,
+          "squared_radius": "43/361",
+          "ordered_triples": [
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              2,
+              9,
+              8
+            ],
+            [
+              8,
+              2,
+              9
+            ],
+            [
+              8,
+              9,
+              2
+            ],
+            [
+              9,
+              2,
+              8
+            ],
+            [
+              9,
+              8,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              9,
+              2,
+              8
+            ],
+            [
+              9,
+              8,
+              2
+            ]
+          ],
+          "squared_distance_gt": "16999/36100",
+          "radius_distance_gt": "13218319731329531/31250000000000000"
+        },
+        {
+          "numerator": 49,
+          "squared_radius": "49/361",
+          "ordered_triples": [
+            [
+              2,
+              7,
+              10
+            ],
+            [
+              2,
+              10,
+              7
+            ],
+            [
+              4,
+              4,
+              11
+            ],
+            [
+              4,
+              11,
+              4
+            ],
+            [
+              7,
+              2,
+              10
+            ],
+            [
+              7,
+              10,
+              2
+            ],
+            [
+              10,
+              2,
+              7
+            ],
+            [
+              10,
+              7,
+              2
+            ],
+            [
+              11,
+              4,
+              4
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              7,
+              10
+            ],
+            [
+              2,
+              10,
+              7
+            ],
+            [
+              11,
+              4,
+              4
+            ]
+          ],
+          "squared_distance_gt": "16399/36100",
+          "radius_distance_gt": "399693522155281869/1000000000000000000"
+        },
+        {
+          "numerator": 52,
+          "squared_radius": "52/361",
+          "ordered_triples": [
+            [
+              3,
+              5,
+              11
+            ],
+            [
+              3,
+              11,
+              5
+            ],
+            [
+              5,
+              3,
+              11
+            ],
+            [
+              5,
+              11,
+              3
+            ],
+            [
+              11,
+              3,
+              5
+            ],
+            [
+              11,
+              5,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              5,
+              11
+            ],
+            [
+              3,
+              11,
+              5
+            ]
+          ],
+          "squared_distance_gt": "16099/36100",
+          "radius_distance_gt": "388582861580125101/1000000000000000000"
+        },
+        {
+          "numerator": 61,
+          "squared_radius": "61/361",
+          "ordered_triples": [
+            [
+              2,
+              6,
+              11
+            ],
+            [
+              2,
+              11,
+              6
+            ],
+            [
+              6,
+              2,
+              11
+            ],
+            [
+              6,
+              11,
+              2
+            ],
+            [
+              11,
+              2,
+              6
+            ],
+            [
+              11,
+              6,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              6,
+              2,
+              11
+            ],
+            [
+              6,
+              11,
+              2
+            ]
+          ],
+          "squared_distance_gt": "15199/36100",
+          "radius_distance_gt": "357048802370721111/1000000000000000000"
+        },
+        {
+          "numerator": 64,
+          "squared_radius": "64/361",
+          "ordered_triples": [
+            [
+              1,
+              9,
+              9
+            ],
+            [
+              9,
+              1,
+              9
+            ],
+            [
+              9,
+              9,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              9,
+              9
+            ]
+          ],
+          "squared_distance_gt": "14899/36100",
+          "radius_distance_gt": "43382742900989181/125000000000000000"
+        },
+        {
+          "numerator": 67,
+          "squared_radius": "67/361",
+          "ordered_triples": [
+            [
+              1,
+              8,
+              10
+            ],
+            [
+              1,
+              10,
+              8
+            ],
+            [
+              8,
+              1,
+              10
+            ],
+            [
+              8,
+              10,
+              1
+            ],
+            [
+              10,
+              1,
+              8
+            ],
+            [
+              10,
+              8,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              8,
+              1,
+              10
+            ],
+            [
+              8,
+              10,
+              1
+            ]
+          ],
+          "squared_distance_gt": "14599/36100",
+          "radius_distance_gt": "84326633540498757/250000000000000000"
+        },
+        {
+          "numerator": 73,
+          "squared_radius": "73/361",
+          "ordered_triples": [
+            [
+              3,
+              4,
+              12
+            ],
+            [
+              3,
+              12,
+              4
+            ],
+            [
+              4,
+              3,
+              12
+            ],
+            [
+              4,
+              12,
+              3
+            ],
+            [
+              12,
+              3,
+              4
+            ],
+            [
+              12,
+              4,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              3,
+              12
+            ],
+            [
+              4,
+              12,
+              3
+            ]
+          ],
+          "squared_distance_gt": "13999/36100",
+          "radius_distance_gt": "159215083569284851/500000000000000000"
+        },
+        {
+          "numerator": 76,
+          "squared_radius": "4/19",
+          "ordered_triples": [
+            [
+              1,
+              7,
+              11
+            ],
+            [
+              1,
+              11,
+              7
+            ],
+            [
+              7,
+              1,
+              11
+            ],
+            [
+              7,
+              11,
+              1
+            ],
+            [
+              11,
+              1,
+              7
+            ],
+            [
+              11,
+              7,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              11,
+              1,
+              7
+            ],
+            [
+              11,
+              7,
+              1
+            ]
+          ],
+          "squared_distance_gt": "721/1900",
+          "radius_distance_gt": "77320776761434321/250000000000000000"
+        },
+        {
+          "numerator": 79,
+          "squared_radius": "79/361",
+          "ordered_triples": [
+            [
+              2,
+              5,
+              12
+            ],
+            [
+              2,
+              12,
+              5
+            ],
+            [
+              5,
+              2,
+              12
+            ],
+            [
+              5,
+              12,
+              2
+            ],
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              12,
+              5,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              12,
+              2,
+              5
+            ],
+            [
+              12,
+              5,
+              2
+            ]
+          ],
+          "squared_distance_gt": "13399/36100",
+          "radius_distance_gt": "15015743430617807/50000000000000000"
+        },
+        {
+          "numerator": 91,
+          "squared_radius": "91/361",
+          "ordered_triples": [
+            [
+              0,
+              9,
+              10
+            ],
+            [
+              0,
+              10,
+              9
+            ],
+            [
+              1,
+              6,
+              12
+            ],
+            [
+              1,
+              12,
+              6
+            ],
+            [
+              6,
+              1,
+              12
+            ],
+            [
+              6,
+              12,
+              1
+            ],
+            [
+              9,
+              0,
+              10
+            ],
+            [
+              9,
+              10,
+              0
+            ],
+            [
+              10,
+              0,
+              9
+            ],
+            [
+              10,
+              9,
+              0
+            ],
+            [
+              12,
+              1,
+              6
+            ],
+            [
+              12,
+              6,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              6,
+              12
+            ],
+            [
+              1,
+              12,
+              6
+            ],
+            [
+              10,
+              0,
+              9
+            ],
+            [
+              10,
+              9,
+              0
+            ]
+          ],
+          "squared_distance_gt": "12199/36100",
+          "radius_distance_gt": "266041310883205211/1000000000000000000"
+        },
+        {
+          "numerator": 97,
+          "squared_radius": "97/361",
+          "ordered_triples": [
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              11,
+              8
+            ],
+            [
+              8,
+              0,
+              11
+            ],
+            [
+              8,
+              11,
+              0
+            ],
+            [
+              11,
+              0,
+              8
+            ],
+            [
+              11,
+              8,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              8,
+              11
+            ],
+            [
+              0,
+              11,
+              8
+            ]
+          ],
+          "squared_distance_gt": "11599/36100",
+          "radius_distance_gt": "9990145514008949/40000000000000000"
+        },
+        {
+          "numerator": 100,
+          "squared_radius": "100/361",
+          "ordered_triples": [
+            [
+              3,
+              3,
+              13
+            ],
+            [
+              3,
+              13,
+              3
+            ],
+            [
+              13,
+              3,
+              3
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              13,
+              3,
+              3
+            ]
+          ],
+          "squared_distance_gt": "11299/36100",
+          "radius_distance_gt": "120899392656588303/500000000000000000"
+        },
+        {
+          "numerator": 103,
+          "squared_radius": "103/361",
+          "ordered_triples": [
+            [
+              2,
+              4,
+              13
+            ],
+            [
+              2,
+              13,
+              4
+            ],
+            [
+              4,
+              2,
+              13
+            ],
+            [
+              4,
+              13,
+              2
+            ],
+            [
+              13,
+              2,
+              4
+            ],
+            [
+              13,
+              4,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              4,
+              13
+            ],
+            [
+              2,
+              13,
+              4
+            ]
+          ],
+          "squared_distance_gt": "10999/36100",
+          "radius_distance_gt": "58490596787607053/250000000000000000"
+        },
+        {
+          "numerator": 109,
+          "squared_radius": "109/361",
+          "ordered_triples": [
+            [
+              0,
+              7,
+              12
+            ],
+            [
+              0,
+              12,
+              7
+            ],
+            [
+              7,
+              0,
+              12
+            ],
+            [
+              7,
+              12,
+              0
+            ],
+            [
+              12,
+              0,
+              7
+            ],
+            [
+              12,
+              7,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              7,
+              0,
+              12
+            ],
+            [
+              7,
+              12,
+              0
+            ]
+          ],
+          "squared_distance_gt": "10399/36100",
+          "radius_distance_gt": "218624758528410807/1000000000000000000"
+        },
+        {
+          "numerator": 112,
+          "squared_radius": "112/361",
+          "ordered_triples": [
+            [
+              1,
+              5,
+              13
+            ],
+            [
+              1,
+              13,
+              5
+            ],
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              13,
+              1
+            ],
+            [
+              13,
+              1,
+              5
+            ],
+            [
+              13,
+              5,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              5,
+              1,
+              13
+            ],
+            [
+              5,
+              13,
+              1
+            ]
+          ],
+          "squared_distance_gt": "10099/36100",
+          "radius_distance_gt": "211114298773262797/1000000000000000000"
+        },
+        {
+          "numerator": 127,
+          "squared_radius": "127/361",
+          "ordered_triples": [
+            [
+              0,
+              6,
+              13
+            ],
+            [
+              0,
+              13,
+              6
+            ],
+            [
+              6,
+              0,
+              13
+            ],
+            [
+              6,
+              13,
+              0
+            ],
+            [
+              13,
+              0,
+              6
+            ],
+            [
+              13,
+              6,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              13,
+              0,
+              6
+            ],
+            [
+              13,
+              6,
+              0
+            ]
+          ],
+          "squared_distance_gt": "8599/36100",
+          "radius_distance_gt": "87493401351729227/500000000000000000"
+        },
+        {
+          "numerator": 133,
+          "squared_radius": "7/19",
+          "ordered_triples": [
+            [
+              2,
+              3,
+              14
+            ],
+            [
+              2,
+              14,
+              3
+            ],
+            [
+              3,
+              2,
+              14
+            ],
+            [
+              3,
+              14,
+              2
+            ],
+            [
+              14,
+              2,
+              3
+            ],
+            [
+              14,
+              3,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              3,
+              2,
+              14
+            ],
+            [
+              3,
+              14,
+              2
+            ]
+          ],
+          "squared_distance_gt": "421/1900",
+          "radius_distance_gt": "80568798059988411/500000000000000000"
+        },
+        {
+          "numerator": 139,
+          "squared_radius": "139/361",
+          "ordered_triples": [
+            [
+              1,
+              4,
+              14
+            ],
+            [
+              1,
+              14,
+              4
+            ],
+            [
+              4,
+              1,
+              14
+            ],
+            [
+              4,
+              14,
+              1
+            ],
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              14,
+              4,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              14,
+              1,
+              4
+            ],
+            [
+              14,
+              4,
+              1
+            ]
+          ],
+          "squared_distance_gt": "7399/36100",
+          "radius_distance_gt": "18449676305254997/125000000000000000"
+        },
+        {
+          "numerator": 151,
+          "squared_radius": "151/361",
+          "ordered_triples": [
+            [
+              0,
+              5,
+              14
+            ],
+            [
+              0,
+              14,
+              5
+            ],
+            [
+              5,
+              0,
+              14
+            ],
+            [
+              5,
+              14,
+              0
+            ],
+            [
+              14,
+              0,
+              5
+            ],
+            [
+              14,
+              5,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              5,
+              14
+            ],
+            [
+              0,
+              14,
+              5
+            ]
+          ],
+          "squared_distance_gt": "6199/36100",
+          "radius_distance_gt": "121366904921360417/1000000000000000000"
+        },
+        {
+          "numerator": 169,
+          "squared_radius": "169/361",
+          "ordered_triples": [
+            [
+              2,
+              2,
+              15
+            ],
+            [
+              2,
+              15,
+              2
+            ],
+            [
+              15,
+              2,
+              2
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              15,
+              2,
+              2
+            ]
+          ],
+          "squared_distance_gt": "4399/36100",
+          "radius_distance_gt": "41952024235535671/500000000000000000"
+        },
+        {
+          "numerator": 172,
+          "squared_radius": "172/361",
+          "ordered_triples": [
+            [
+              1,
+              3,
+              15
+            ],
+            [
+              1,
+              15,
+              3
+            ],
+            [
+              3,
+              1,
+              15
+            ],
+            [
+              3,
+              15,
+              1
+            ],
+            [
+              15,
+              1,
+              3
+            ],
+            [
+              15,
+              3,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              3,
+              15
+            ],
+            [
+              1,
+              15,
+              3
+            ]
+          ],
+          "squared_distance_gt": "4099/36100",
+          "radius_distance_gt": "4866118001139323/62500000000000000"
+        },
+        {
+          "numerator": 181,
+          "squared_radius": "181/361",
+          "ordered_triples": [
+            [
+              0,
+              4,
+              15
+            ],
+            [
+              0,
+              15,
+              4
+            ],
+            [
+              4,
+              0,
+              15
+            ],
+            [
+              4,
+              15,
+              0
+            ],
+            [
+              15,
+              0,
+              4
+            ],
+            [
+              15,
+              4,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              4,
+              0,
+              15
+            ],
+            [
+              4,
+              15,
+              0
+            ]
+          ],
+          "squared_distance_gt": "3199/36100",
+          "radius_distance_gt": "60029098625086589/1000000000000000000"
+        },
+        {
+          "numerator": 211,
+          "squared_radius": "211/361",
+          "ordered_triples": [
+            [
+              1,
+              2,
+              16
+            ],
+            [
+              1,
+              16,
+              2
+            ],
+            [
+              2,
+              1,
+              16
+            ],
+            [
+              2,
+              16,
+              1
+            ],
+            [
+              16,
+              1,
+              2
+            ],
+            [
+              16,
+              2,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              2,
+              1,
+              16
+            ],
+            [
+              2,
+              16,
+              1
+            ]
+          ],
+          "squared_distance_gt": "199/36100",
+          "radius_distance_gt": "3596730242968707/1000000000000000000"
+        },
+        {
+          "numerator": 217,
+          "squared_radius": "217/361",
+          "ordered_triples": [
+            [
+              0,
+              3,
+              16
+            ],
+            [
+              0,
+              16,
+              3
+            ],
+            [
+              3,
+              0,
+              16
+            ],
+            [
+              3,
+              16,
+              0
+            ],
+            [
+              16,
+              0,
+              3
+            ],
+            [
+              16,
+              3,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              16,
+              0,
+              3
+            ],
+            [
+              16,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "numerator": 256,
+          "squared_radius": "256/361",
+          "ordered_triples": [
+            [
+              1,
+              1,
+              17
+            ],
+            [
+              1,
+              17,
+              1
+            ],
+            [
+              17,
+              1,
+              1
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              17,
+              1,
+              1
+            ]
+          ],
+          "squared_distance_gt": "3579/36100",
+          "radius_distance_gt": "3817518472951831/62500000000000000"
+        },
+        {
+          "numerator": 259,
+          "squared_radius": "259/361",
+          "ordered_triples": [
+            [
+              0,
+              2,
+              17
+            ],
+            [
+              0,
+              17,
+              2
+            ],
+            [
+              2,
+              0,
+              17
+            ],
+            [
+              2,
+              17,
+              0
+            ],
+            [
+              17,
+              0,
+              2
+            ],
+            [
+              17,
+              2,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              0,
+              2,
+              17
+            ],
+            [
+              0,
+              17,
+              2
+            ]
+          ],
+          "squared_distance_gt": "3879/36100",
+          "radius_distance_gt": "33000067242327311/500000000000000000"
+        },
+        {
+          "numerator": 307,
+          "squared_radius": "307/361",
+          "ordered_triples": [
+            [
+              0,
+              1,
+              18
+            ],
+            [
+              0,
+              18,
+              1
+            ],
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              18,
+              0
+            ],
+            [
+              18,
+              0,
+              1
+            ],
+            [
+              18,
+              1,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              18,
+              0
+            ]
+          ],
+          "squared_distance_gt": "8679/36100",
+          "radius_distance_gt": "441108730873781/3125000000000000"
+        },
+        {
+          "numerator": 361,
+          "squared_radius": "1",
+          "ordered_triples": [
+            [
+              0,
+              0,
+              19
+            ],
+            [
+              0,
+              19,
+              0
+            ],
+            [
+              19,
+              0,
+              0
+            ]
+          ],
+          "transport_feasible_triples": [
+            [
+              19,
+              0,
+              0
+            ]
+          ],
+          "squared_distance_gt": "39/100",
+          "radius_distance_gt": "218975032409334559/1000000000000000000"
+        }
+      ],
+      "witness": {
+        "squared_radius_exact": "217/361",
+        "difference_counts": [
+          16,
+          3,
+          0
+        ],
+        "transport_aggregate": [
+          [
+            6,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            1
+          ],
+          [
+            1,
+            0,
+            5
+          ]
+        ],
+        "transport_per_shell": [
+          [
+            [
+              6,
+              1,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ],
+            [
+              1,
+              0,
+              5
+            ]
+          ]
+        ],
+        "theta13_fixed": "1889/500000",
+        "segment_subdivisions_verified": 64,
+        "endpoints": [
+          {
+            "theta23": "539/12500",
+            "squared_radius": [
+              601163564462434842,
+              601163564462434843
+            ],
+            "direct_gram_readout": {
+              "angles": [
+                [
+                  226244362453632044,
+                  226244362453632045
+                ],
+                [
+                  43119999999999999,
+                  43120000000000001
+                ],
+                [
+                  3777999999999999,
+                  3778000000000001
+                ],
+                [
+                  1161948086620397264,
+                  1161948086620397265
+                ]
+              ],
+              "row_phases": [
+                [
+                  [
+                    999999999999999999,
+                    1000000000000000001
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    19329180232109981,
+                    19329180232109982
+                  ],
+                  [
+                    -999813173943789665,
+                    -999813173943789664
+                  ]
+                ],
+                [
+                  [
+                    -934234885545633621,
+                    -934234885545633620
+                  ],
+                  [
+                    -356658350006749246,
+                    -356658350006749245
+                  ]
+                ]
+              ],
+              "alpha_beta": [
+                [
+                  [
+                    8199292575393841,
+                    8199292575393842
+                  ],
+                  [
+                    179418048471696747,
+                    179418048471696748
+                  ]
+                ],
+                [
+                  [
+                    -3603445238874267,
+                    -3603445238874266
+                  ],
+                  [
+                    50573800231088362,
+                    50573800231088363
+                  ]
+                ]
+              ],
+              "K": [
+                [
+                  [
+                    [
+                      48444490928689519,
+                      48444490928689520
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      -112381111907990184,
+                      -112381111907990183
+                    ],
+                    [
+                      -146880737248170463,
+                      -146880737248170461
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -112381111907990184,
+                      -112381111907990183
+                    ],
+                    [
+                      146880737248170461,
+                      146880737248170463
+                    ]
+                  ],
+                  [
+                    [
+                      1174446021353494252,
+                      1174446021353494253
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              "det_K": [
+                22691974339452547,
+                22691974339452548
+              ],
+              "gram_residual_abs_upper": 1,
+              "eigenvalues": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  399999999999999,
+                  400000000000001
+                ],
+                [
+                  999999999999999999,
+                  1000000000000000001
+                ]
+              ],
+              "rho": [
+                399999999999999,
+                400000000000001
+              ],
+              "J": [
+                32635772462735,
+                32635772462736
+              ],
+              "readout_angles": [
+                [
+                  226244362453632042,
+                  226244362453632046
+                ],
+                [
+                  43119999999999999,
+                  43120000000000001
+                ],
+                [
+                  3777999999999999,
+                  3778000000000001
+                ],
+                [
+                  1161948086620142182,
+                  1161948086620652346
+                ]
+              ],
+              "CKM_modulus_squared": [
+                [
+                  [
+                    949667347669342680,
+                    949667347669342682
+                  ],
+                  [
+                    50318379114566067,
+                    50318379114566070
+                  ],
+                  [
+                    14273216091250,
+                    14273216091251
+                  ]
+                ],
+                [
+                  [
+                    50253900581120079,
+                    50253900581120118
+                  ],
+                  [
+                    947887943630272473,
+                    947887943630272512
+                  ],
+                  [
+                    1858155788607409,
+                    1858155788607410
+                  ]
+                ],
+                [
+                  [
+                    78751749536151,
+                    78751749538291
+                  ],
+                  [
+                    1793677255160369,
+                    1793677255162509
+                  ],
+                  [
+                    998127570995301340,
+                    998127570995301341
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "theta23": "1079/25000",
+            "squared_radius": [
+              600438265394747820,
+              600438265394747821
+            ],
+            "direct_gram_readout": {
+              "angles": [
+                [
+                  226244362453632044,
+                  226244362453632045
+                ],
+                [
+                  43159999999999999,
+                  43160000000000001
+                ],
+                [
+                  3777999999999999,
+                  3778000000000001
+                ],
+                [
+                  1159693440478101879,
+                  1159693440478101880
+                ]
+              ],
+              "row_phases": [
+                [
+                  [
+                    999999999999999999,
+                    1000000000000000001
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    19329214807397331,
+                    19329214807397332
+                  ],
+                  [
+                    -999813173275352225,
+                    -999813173275352224
+                  ]
+                ],
+                [
+                  [
+                    -934378697937022161,
+                    -934378697937022160
+                  ],
+                  [
+                    -356281418041293727,
+                    -356281418041293726
+                  ]
+                ]
+              ],
+              "alpha_beta": [
+                [
+                  [
+                    8199292575393841,
+                    8199292575393842
+                  ],
+                  [
+                    179418048471696747,
+                    179418048471696748
+                  ]
+                ],
+                [
+                  [
+                    -3603445238874267,
+                    -3603445238874266
+                  ],
+                  [
+                    50573800231088362,
+                    50573800231088363
+                  ]
+                ]
+              ],
+              "K": [
+                [
+                  [
+                    [
+                      48386527502131960,
+                      48386527502131961
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      -111990076409296729,
+                      -111990076409296728
+                    ],
+                    [
+                      -146827822268490197,
+                      -146827822268490196
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    [
+                      -111990076409296729,
+                      -111990076409296728
+                    ],
+                    [
+                      146827822268490196,
+                      146827822268490197
+                    ]
+                  ],
+                  [
+                    [
+                      1173718468290945062,
+                      1173718468290945063
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ]
+                ]
+              ],
+              "det_K": [
+                22691974339452547,
+                22691974339452548
+              ],
+              "gram_residual_abs_upper": 1,
+              "eigenvalues": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  399999999999999,
+                  400000000000001
+                ],
+                [
+                  999999999999999999,
+                  1000000000000000001
+                ]
+              ],
+              "rho": [
+                399999999999999,
+                400000000000001
+              ],
+              "J": [
+                32633978761457,
+                32633978761458
+              ],
+              "readout_angles": [
+                [
+                  226244362453632042,
+                  226244362453632046
+                ],
+                [
+                  43159999999999999,
+                  43160000000000001
+                ],
+                [
+                  3777999999999999,
+                  3778000000000001
+                ],
+                [
+                  1159693440477847208,
+                  1159693440478356550
+                ]
+              ],
+              "CKM_modulus_squared": [
+                [
+                  [
+                    949667347669342680,
+                    949667347669342682
+                  ],
+                  [
+                    50318379114566067,
+                    50318379114566070
+                  ],
+                  [
+                    14273216091250,
+                    14273216091251
+                  ]
+                ],
+                [
+                  [
+                    50253900581120079,
+                    50253900581120118
+                  ],
+                  [
+                    947884496759804448,
+                    947884496759804487
+                  ],
+                  [
+                    1861602659075434,
+                    1861602659075435
+                  ]
+                ],
+                [
+                  [
+                    78751749536151,
+                    78751749538291
+                  ],
+                  [
+                    1797124125628395,
+                    1797124125630534
+                  ],
+                  [
+                    998124124124833314,
+                    998124124124833316
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        "theta23_exact_root_bracket": [
+          "289394010327/6710886400000",
+          "36174251291/838860800000"
+        ],
+        "angles_at_root_outward": [
+          [
+            226244362453632044,
+            226244362453632045
+          ],
+          [
+            43123067964166402,
+            43123067964315415
+          ],
+          [
+            3777999999999999,
+            3778000000000001
+          ],
+          [
+            1161775174833299128,
+            1161775174844707986
+          ]
+        ],
+        "squared_radius_outward": [
+          601108033234307509,
+          601108033247923869
+        ],
+        "det_K": [
+          22691974339452547,
+          22691974339452548
+        ],
+        "K_pp": [
+          48440047721960866,
+          48440047722489513
+        ],
+        "K_qq": [
+          1174390234488183537,
+          1174390234515454679
+        ],
+        "C_at_root_real_imag": [
+          [
+            -471052099695007022,
+            -471052099663925482
+          ],
+          [
+            -615806749435010648,
+            -615806749400856901
+          ]
+        ],
+        "J_at_root": [
+          32635643110311,
+          32635643110588
+        ]
+      }
+    }
+  ]
+}
