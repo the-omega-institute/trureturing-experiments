@@ -1,0 +1,389 @@
+{
+  "summary": {
+    "parts": 30,
+    "checked_anchor_intervals": 2520,
+    "witnesses": 18,
+    "smallest_found_ordinal": 42323868196,
+    "closest_found_to_wall": 711188236716
+  },
+  "parts": [
+    {
+      "part": 1,
+      "ranked_candidates": 142,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 2,
+      "ranked_candidates": 259,
+      "tried": 69,
+      "witness": {
+        "ordinal": 42323868196,
+        "winding": 115226391,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[13003464311.810790191608038 +/- 2.78e-16]",
+        "first_clock_distance": "[0.0002437718745 +/- 3.33e-14]",
+        "detuning": "[-7.03484754e-16 +/- 2.17e-25]",
+        "upper_inner_radial_slope": "[-1.44805969954334381e-8 +/- 4.32e-26]",
+        "lower_outer_radial_slope": "[1.52557918301859954e-8 +/- 2.55e-26]"
+      }
+    },
+    {
+      "part": 3,
+      "ranked_candidates": 395,
+      "tried": 73,
+      "witness": {
+        "ordinal": 60960434737,
+        "winding": 163187394,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[18415932631.401190427295241 +/- 6.07e-17]",
+        "first_clock_distance": "[0.00018697372033 +/- 7.43e-15]",
+        "detuning": "[3.112486084e-15 +/- 5.11e-25]",
+        "upper_inner_radial_slope": "[-1.51858184456208818e-8 +/- 1.74e-27]",
+        "lower_outer_radial_slope": "[1.45505699639036096e-8 +/- 2.30e-26]"
+      }
+    },
+    {
+      "part": 4,
+      "ranked_candidates": 501,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 5,
+      "ranked_candidates": 652,
+      "tried": 26,
+      "witness": {
+        "ordinal": 119074027045,
+        "winding": 309249147,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[34899211991.050498510100610 +/- 3.52e-16]",
+        "first_clock_distance": "[5.21797012e-5 +/- 3.95e-14]",
+        "detuning": "[-1.2420350916e-15 +/- 6.15e-26]",
+        "upper_inner_radial_slope": "[-1.44072670370929404e-8 +/- 2.37e-26]",
+        "lower_outer_radial_slope": "[1.53291218315621576e-8 +/- 4.35e-26]"
+      }
+    },
+    {
+      "part": 6,
+      "ranked_candidates": 752,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 7,
+      "ranked_candidates": 895,
+      "tried": 4,
+      "witness": {
+        "ordinal": 169612017289,
+        "winding": 433662454,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[48939433015.476051598281196 +/- 3.73e-16]",
+        "first_clock_distance": "[1.01965549e-5 +/- 5.28e-14]",
+        "detuning": "[2.0241271276e-15 +/- 6.32e-26]",
+        "upper_inner_radial_slope": "[-1.40488466703203873e-8 +/- 4.14e-26]",
+        "lower_outer_radial_slope": "[1.56875424097297546e-8 +/- 2.63e-26]"
+      }
+    },
+    {
+      "part": 8,
+      "ranked_candidates": 1002,
+      "tried": 109,
+      "witness": {
+        "ordinal": 195314033188,
+        "winding": 496302169,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[56008415142.207758641436776 +/- 4.63e-16]",
+        "first_clock_distance": "[0.0001116502337 +/- 1.24e-14]",
+        "detuning": "[-1.4784486831e-15 +/- 1.82e-26]",
+        "upper_inner_radial_slope": "[-7.35884542279035480e-9 +/- 2.81e-27]",
+        "lower_outer_radial_slope": "[2.23775476039242831e-8 +/- 4.34e-26]"
+      }
+    },
+    {
+      "part": 9,
+      "ranked_candidates": 1144,
+      "tried": 24,
+      "witness": {
+        "ordinal": 210620151184,
+        "winding": 533438949,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[60199354294.186114219327002 +/- 2.71e-16]",
+        "first_clock_distance": "[2.784632357e-5 +/- 8.55e-15]",
+        "detuning": "[1.7720076305e-15 +/- 3.64e-26]",
+        "upper_inner_radial_slope": "[-6.02798273264308431e-9 +/- 4.84e-27]",
+        "lower_outer_radial_slope": "[2.37084110783567658e-8 +/- 6.24e-27]"
+      }
+    },
+    {
+      "part": 10,
+      "ranked_candidates": 1256,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 11,
+      "ranked_candidates": 1388,
+      "tried": 91,
+      "witness": {
+        "ordinal": 258921819101,
+        "winding": 649933025,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[73345878685.504748246446413 +/- 1.66e-17]",
+        "first_clock_distance": "[6.299271427e-5 +/- 8.91e-15]",
+        "detuning": "[-5.002813249e-16 +/- 3.18e-26]",
+        "upper_inner_radial_slope": "[-1.20699680586548314e-8 +/- 4.86e-26]",
+        "lower_outer_radial_slope": "[1.76664221890191541e-8 +/- 1.19e-26]"
+      }
+    },
+    {
+      "part": 12,
+      "ranked_candidates": 1508,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 13,
+      "ranked_candidates": 1634,
+      "tried": 65,
+      "witness": {
+        "ordinal": 311835866440,
+        "winding": 776525076,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[87631974110.808566938330258 +/- 2.14e-16]",
+        "first_clock_distance": "[3.621690158e-5 +/- 7.88e-15]",
+        "detuning": "[-2.2338488308e-15 +/- 3.12e-26]",
+        "upper_inner_radial_slope": "[-8.18538663543430452e-9 +/- 3.67e-27]",
+        "lower_outer_radial_slope": "[2.15510059037162810e-8 +/- 5.59e-27]"
+      }
+    },
+    {
+      "part": 14,
+      "ranked_candidates": 1762,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 15,
+      "ranked_candidates": 1876,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 16,
+      "ranked_candidates": 2015,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 17,
+      "ranked_candidates": 2125,
+      "tried": 68,
+      "witness": {
+        "ordinal": 398475977121,
+        "winding": 981964926,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[110816157304.54917239675705 +/- 2.79e-15]",
+        "first_clock_distance": "[2.43951276e-5 +/- 3.47e-14]",
+        "detuning": "[-1.0961188496e-15 +/- 1.25e-26]",
+        "upper_inner_radial_slope": "[-5.40075564718478072e-9 +/- 4.47e-27]",
+        "lower_outer_radial_slope": "[2.43356385337791862e-8 +/- 9.36e-27]"
+      }
+    },
+    {
+      "part": 18,
+      "ranked_candidates": 2272,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 19,
+      "ranked_candidates": 2370,
+      "tried": 60,
+      "witness": {
+        "ordinal": 446319442660,
+        "winding": 1094604513,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[123527697056.33760562403852 +/- 3.02e-15]",
+        "first_clock_distance": "[1.935518651e-5 +/- 8.87e-15]",
+        "detuning": "[-1.0621622509e-15 +/- 1.32e-26]",
+        "upper_inner_radial_slope": "[-1.50289349537549071e-8 +/- 3.16e-26]",
+        "lower_outer_radial_slope": "[1.47074535482638020e-8 +/- 2.58e-26]"
+      }
+    },
+    {
+      "part": 20,
+      "ranked_candidates": 2516,
+      "tried": 67,
+      "witness": {
+        "ordinal": 477112066224,
+        "winding": 1166839204,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[131679486054.82877293313970 +/- 2.76e-15]",
+        "first_clock_distance": "[3.368355413e-5 +/- 8.24e-15]",
+        "detuning": "[1.0265191941e-15 +/- 1.50e-26]",
+        "upper_inner_radial_slope": "[-6.70757902838808653e-9 +/- 2.60e-27]",
+        "lower_outer_radial_slope": "[2.30288143817586572e-8 +/- 3.92e-26]"
+      }
+    },
+    {
+      "part": 21,
+      "ranked_candidates": 2621,
+      "tried": 109,
+      "witness": {
+        "ordinal": 492103122887,
+        "winding": 1201937115,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[135640335901.34318529831095 +/- 4.77e-15]",
+        "first_clock_distance": "[3.579198839e-5 +/- 8.19e-15]",
+        "detuning": "[1.45890721499e-15 +/- 8.75e-27]",
+        "upper_inner_radial_slope": "[-9.95996566730088489e-9 +/- 4.62e-27]",
+        "lower_outer_radial_slope": "[1.97764258244678314e-8 +/- 1.18e-27]"
+      }
+    },
+    {
+      "part": 22,
+      "ranked_candidates": 2771,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 23,
+      "ranked_candidates": 2875,
+      "tried": 67,
+      "witness": {
+        "ordinal": 560115934134,
+        "winding": 1360651707,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[153551506380.02300905295592 +/- 7.20e-16]",
+        "first_clock_distance": "[2.15866114e-5 +/- 5.06e-14]",
+        "detuning": "[-3.00438728847e-15 +/- 7.78e-27]",
+        "upper_inner_radial_slope": "[-1.18097111449913034e-8 +/- 4.25e-26]",
+        "lower_outer_radial_slope": "[1.79266792557407818e-8 +/- 1.16e-26]"
+      }
+    },
+    {
+      "part": 24,
+      "ranked_candidates": 2998,
+      "tried": 112,
+      "witness": {
+        "ordinal": 565829494247,
+        "winding": 1373948301,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[155052046178.54464869034626 +/- 9.42e-17]",
+        "first_clock_distance": "[3.91133894e-5 +/- 1.24e-14]",
+        "detuning": "[3.03001463026e-15 +/- 6.57e-27]",
+        "upper_inner_radial_slope": "[-4.75827027539716165e-9 +/- 8.78e-28]",
+        "lower_outer_radial_slope": "[2.49781242845313009e-8 +/- 3.74e-27]"
+      }
+    },
+    {
+      "part": 25,
+      "ranked_candidates": 3139,
+      "tried": 24,
+      "witness": {
+        "ordinal": 591182781018,
+        "winding": 1432886398,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": -1,
+        "height": "[161703295378.51498467912065 +/- 2.94e-15]",
+        "first_clock_distance": "[7.25824374e-6 +/- 8.23e-15]",
+        "detuning": "[-1.2498995875e-15 +/- 5.20e-26]",
+        "upper_inner_radial_slope": "[-5.55677596743717322e-9 +/- 1.56e-27]",
+        "lower_outer_radial_slope": "[2.41796181214996061e-8 +/- 1.97e-26]"
+      }
+    },
+    {
+      "part": 26,
+      "ranked_candidates": 3250,
+      "tried": 26,
+      "witness": {
+        "ordinal": 633825057247,
+        "winding": 1531790272,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[172864740119.50854698664556 +/- 4.98e-15]",
+        "first_clock_distance": "[5.6306161e-6 +/- 5.18e-14]",
+        "detuning": "[2.4391462054e-15 +/- 3.10e-26]",
+        "upper_inner_radial_slope": "[-1.21676836888558150e-8 +/- 1.41e-26]",
+        "lower_outer_radial_slope": "[1.75687065007347684e-8 +/- 3.97e-26]"
+      }
+    },
+    {
+      "part": 27,
+      "ranked_candidates": 3383,
+      "tried": 73,
+      "witness": {
+        "ordinal": 656368511593,
+        "winding": 1583968888,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[178753172145.44216980617353 +/- 6.08e-16]",
+        "first_clock_distance": "[2.20241626e-5 +/- 2.08e-14]",
+        "detuning": "[1.70307926383e-15 +/- 9.56e-27]",
+        "upper_inner_radial_slope": "[-8.38901170541465939e-9 +/- 2.50e-27]",
+        "lower_outer_radial_slope": "[2.13473807129584771e-8 +/- 3.92e-26]"
+      }
+    },
+    {
+      "part": 28,
+      "ranked_candidates": 3488,
+      "tried": 120,
+      "witness": null
+    },
+    {
+      "part": 29,
+      "ranked_candidates": 3641,
+      "tried": 13,
+      "witness": {
+        "ordinal": 711188236716,
+        "winding": 1710560939,
+        "prime": 2,
+        "temperature": "29/15",
+        "sign": 1,
+        "height": "[193039267570.74700665810243 +/- 6.56e-16]",
+        "first_clock_distance": "[4.7516501e-6 +/- 3.28e-14]",
+        "detuning": "[7.0631061711e-16 +/- 6.79e-27]",
+        "upper_inner_radial_slope": "[-1.35682779575892715e-8 +/- 1.28e-26]",
+        "lower_outer_radial_slope": "[1.61681114062268256e-8 +/- 2.87e-26]"
+      }
+    },
+    {
+      "part": 30,
+      "ranked_candidates": 3745,
+      "tried": 120,
+      "witness": null
+    }
+  ]
+}
