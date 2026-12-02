@@ -18,7 +18,7 @@ def window_margins(displacement):
     return count_margins(settings)
 
 
-def count_margins(settings, moments=None):
+def count_margins(settings, moments=None, indices=range(8)):
     """Evaluate the eight signed margins of a weighted menu of exact counts."""
     degree = max(length for _, length, _ in settings)
     assert degree + 7 < calibration.grid // 2
@@ -39,7 +39,9 @@ def count_margins(settings, moments=None):
     strip_weight = sum(tickets * width.cosh()**n for tickets, n, _ in settings)
     margins = []
     for j, endpoints in enumerate(calibration.limits):
-        for sign, boundary in zip((1, -1), endpoints):
+        for side, (sign, boundary) in enumerate(zip((1, -1), endpoints)):
+            if 2*j + side not in indices:
+                continue
             offset = calibration.centers[j] - boundary
             grid = [weight * sign * (observed[j] + offset)
                     for weight, (_, observed) in zip(grid_weights, calibration.data)]
