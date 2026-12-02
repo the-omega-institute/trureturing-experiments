@@ -80,8 +80,12 @@ def main():
     print("Frame contrast conditional on four all-positive sign cells:", locked_gap)
     print("Matched cosine coefficient for the selected orders:",
           matched_coefficient(args.depth, args.a, args.b))
-    print("Lower bound on the largest matched coefficient across all orders:",
-          2 / (arb.pi()**4 * cells**2 * (cells-1)**4))
+    # The scale in the existence bound is rational. Keep its pi factor
+    # positive even when a coarse precision is requested for the selected mode.
+    with ctx.workprec(max(32, args.bits)):
+        scale = fmpq(2, cells**2 * (cells-1)**4)
+        print("Lower bound on the largest matched coefficient across all orders:",
+              arb(scale) / arb.pi()**4)
 
 
 if __name__ == "__main__":
