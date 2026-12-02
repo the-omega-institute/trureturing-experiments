@@ -1,5 +1,6 @@
 """Recompute the two first detunings of the fixed Wilson windows below height 10**6."""
 
+import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,7 +10,6 @@ from flint import acb, arb, ctx
 
 SOURCE = run_path(str(Path(__file__).with_name("ch39-two-gauge-angle-zero-prefix.py")))
 HEIGHT = 10**6
-CAP = arb(2) ** -37
 
 
 def require(condition, message):
@@ -33,15 +33,13 @@ class Hit:
     nearest: arb
 
 
-def enclosing_counts(v, radius):
-    # Every possible hit with |delta| <= CAP is inside one of these height intervals.
-    require(v > CAP and radius / (v - CAP) < 1 and integer(arb(1).zeta_nzeros()) == 0,
+def enclosing_counts(v, radius, cap, winding_numbers):
+    # Every possible hit with |delta| <= cap is inside one of these height intervals.
+    require(v > cap and radius / (v - cap) < 1 and integer(arb(1).zeta_nzeros()) == 0,
             "unexpected zero or winding near the origin")
-    last = integer(((v + CAP) * HEIGHT + radius).floor())
-    require((last + radius) / (v - CAP) < HEIGHT, "last height interval crosses cutoff")
-    for k in range(1, last + 1):
-        left = (k - radius) / (v + CAP)
-        right = (k + radius) / (v - CAP)
+    for k in winding_numbers:
+        left = (k - radius) / (v + cap)
+        right = (k + radius) / (v - cap)
         # Exact dyadic guards strictly outside the closed interval include both endpoints.
         margin = arb(2) ** -72
         low = (left - margin).lower()
@@ -67,7 +65,21 @@ def smallest_dyadic(k, gamma, lo, hi, denominator):
     raise ArithmeticError("no dyadic witness below the chosen depth cap")
 
 
-def certify():
+def near_wall_windings(last, ratio, radius):
+    eligible = []
+    tolerance = arb(1) / 1024
+    for k in range(1, last + 1):
+        center = ratio * k
+        nearest = integer((center + arb(1) / 2).floor())
+        distance = abs(center - nearest)
+        if distance - ratio * radius > tolerance:
+            continue
+        require(distance + ratio * radius < tolerance, f"partial first-clock window at {k}")
+        eligible.append(k)
+    return eligible
+
+
+def certify(common_clock=False):
     ctx.prec, ctx.threads = 192, 1
     v = SOURCE["clock"]()
     denominator = SOURCE["DENOMINATOR"]
@@ -75,7 +87,16 @@ def certify():
     radius = arb(max(b for _, b in windows.values())) / denominator
     candidates = {"slower": [], "faster": []}
     pairs = []
-    for k, below, above in enclosing_counts(v, radius):
+    cap_exponent = -28 if common_clock else -37
+    cap = arb(2) ** cap_exponent
+    last = integer(((v + cap) * HEIGHT + radius).floor())
+    require((last + radius) / (v - cap) < HEIGHT, "last height interval crosses cutoff")
+    windings = range(1, last + 1)
+    if common_clock:
+        alpha = ((1 - arb(724) / 1734).acos() - (1 - arb(244) / 1734).acos()) / (2 * arb.pi())
+        ratio = alpha / v
+        windings = near_wall_windings(last, ratio, radius)
+    for k, below, above in enclosing_counts(v, radius, cap, windings):
         require(below <= above, f"reversed counts at {k}")
         for n in range(below + 1, above + 1):
             gamma = acb.zeta_zero(n).imag
@@ -91,11 +112,12 @@ def certify():
                         require(lower > 0, "zero hit or indeterminate at original speed")
                         candidates["faster"].append(Hit(k, n, branch, lo, hi, lower))
 
+    guard_bits = 30 if common_clock else 40
     winners = {}
     for direction, group in candidates.items():
         # Midpoints select a candidate only. Strict ball comparisons certify its rank.
         best = min(group, key=lambda hit: hit.nearest.mid())
-        require(0 < best.nearest < CAP and
+        require(0 < best.nearest < cap and
                 all(best.nearest < other.nearest for other in group if other is not best),
                 f"uncertified minimum for {direction}")
         gamma = acb.zeta_zero(best.n).imag
@@ -107,12 +129,29 @@ def certify():
             "dyadic_speed_numerator_and_bits": smallest_dyadic(
                 best.k, gamma, best.lo, best.hi, denominator),
         }
-        require(arb(2) ** -40 < best.nearest < arb(2) ** -39,
+        if common_clock:
+            signed_delta = -best.nearest if direction == "slower" else best.nearest
+            wall_phase = alpha * (1 + signed_delta / v) * gamma
+            wall_integer = integer((wall_phase + arb(1) / 2).floor())
+            distance = abs(wall_phase - wall_integer)
+            require(distance < arb(1) / 1024, "first contact misses the wall")
+            numerator, bits = winners[direction]["dyadic_speed_numerator_and_bits"]
+            witness_phase = ratio * arb(numerator) / (1 << bits) * gamma
+            require(abs(witness_phase - wall_integer) < arb(1) / 1024, "dyadic speed misses wall")
+            winners[direction]["wall_integer"] = wall_integer
+            winners[direction]["distance_to_wall"] = distance.str(23)
+        require(arb(2) ** -guard_bits < best.nearest < arb(2) ** (1 - guard_bits),
                 "unexpected dyadic error threshold")
-    return {"height_cap": HEIGHT, "positive_zero_count": integer(arb(HEIGHT).zeta_nzeros()),
-            "detuning_cap_exponent": -37, "last_positive_winding": k,
+    result = {"height_cap": HEIGHT, "positive_zero_count": integer(arb(HEIGHT).zeta_nzeros()),
+            "detuning_cap_exponent": cap_exponent, "last_positive_winding": last,
             "candidate_windings_and_ordinals": pairs, "first_contacts": winners}
+    if common_clock:
+        result["near_wall_windings"] = windings
+    return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(certify(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--common-clock", action="store_true",
+                        help="rescale both clocks and require first phase within 1/1024 turn of an integer")
+    print(json.dumps(certify(parser.parse_args().common_clock), indent=2))
