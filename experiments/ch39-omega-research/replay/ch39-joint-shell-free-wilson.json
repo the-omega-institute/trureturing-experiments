@@ -1,0 +1,32 @@
+{
+  "outer_radius_turns_exact": [
+    "18681/200000000000",
+    "93423/1000000000000"
+  ],
+  "source_occupations_exact": [
+    "1/25",
+    "24/25"
+  ],
+  "certified_family_density_exact": "441/3125000000000000000000000",
+  "stiffness_floor_exact": "359059/50000",
+  "reference_mass_GeV": 20000000000000000,
+  "coupling_exact": "1/20000000",
+  "force_unit_ceiling_per_turn_exact": "71/226000000",
+  "stationary_total_winding_weight_floor_exact": "757956673227/355000000000",
+  "bounds": [
+    {
+      "total_winding_budget": 1,
+      "comparison_radius_turns_exact": "71/1622946680",
+      "slope_floor_per_turn_exact": "402956673227/1130000000000000000",
+      "gap_floor_in_M0_fourth_exact": "162374080498171258593529/18339297484000000000000000000000000000",
+      "gap_floor_in_GeV_fourth_exact": "6494963219926850343741160000000000000000000000000000000000000/4584824371"
+    },
+    {
+      "total_winding_budget": 2,
+      "comparison_radius_turns_exact": "71/811473340",
+      "slope_floor_per_turn_exact": "47956673227/1130000000000000000",
+      "gap_floor_in_M0_fourth_exact": "2299842507001258593529/18339297484000000000000000000000000000",
+      "gap_floor_in_GeV_fourth_exact": "91993700280050343741160000000000000000000000000000000000000/4584824371"
+    }
+  ]
+}
