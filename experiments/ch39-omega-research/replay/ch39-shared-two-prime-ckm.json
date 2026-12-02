@@ -1,0 +1,997 @@
+{
+  "cells_per_row_axis": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "closed_box_endpoints": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ],
+    [
+      "0.000396",
+      "0.000404"
+    ]
+  ],
+  "closed_box_order": [
+    "theta12",
+    "theta23",
+    "theta13",
+    "delta",
+    "rho"
+  ],
+  "closed_box_tiles_per_axis": 2,
+  "excluded_pairs": 19,
+  "fixed_integer_holdout": {
+    "A": [
+      6,
+      57,
+      1293
+    ],
+    "B": [
+      5,
+      25,
+      232
+    ],
+    "results": {
+      "1": {
+        "five_intervals": [
+          [
+            2630039034956472,
+            2630039034956473
+          ],
+          [
+            455804955171513,
+            455804955171514
+          ],
+          [
+            48323893196400,
+            48323893196401
+          ],
+          [
+            3581173699719863,
+            3581173699719864
+          ],
+          [
+            1763967838290,
+            1763967838291
+          ]
+        ],
+        "five_statuses": [
+          "above",
+          "above",
+          "above",
+          "below",
+          "below"
+        ],
+        "signed_J": [
+          193542797608,
+          193542797609
+        ]
+      },
+      "1665780304": {
+        "five_intervals": [
+          [
+            2621794373650166,
+            2621794373650167
+          ],
+          [
+            458404301593397,
+            458404301593398
+          ],
+          [
+            50145239477576,
+            50145239477577
+          ],
+          [
+            2379245217433857,
+            2379245217433858
+          ],
+          [
+            1507714232481,
+            1507714232482
+          ]
+        ],
+        "five_statuses": [
+          "above",
+          "above",
+          "above",
+          "below",
+          "below"
+        ],
+        "signed_J": [
+          135426098315,
+          135426098316
+        ]
+      },
+      "2852211511": {
+        "five_intervals": [
+          [
+            2277499494600942,
+            2277499494600943
+          ],
+          [
+            431202371980363,
+            431202371980364
+          ],
+          [
+            38333325211306,
+            38333325211307
+          ],
+          [
+            11619850717639524,
+            11619850717639525
+          ],
+          [
+            4038551334047,
+            4038551334048
+          ]
+        ],
+        "five_statuses": [
+          "inside",
+          "inside",
+          "inside",
+          "inside",
+          "inside"
+        ],
+        "signed_J": [
+          333194184491,
+          333194184492
+        ]
+      },
+      "8533062591": {
+        "five_intervals": [
+          [
+            2353397280202309,
+            2353397280202310
+          ],
+          [
+            434878086897264,
+            434878086897265
+          ],
+          [
+            38833113115224,
+            38833113115225
+          ],
+          [
+            -10377879928163878,
+            -10377879928163875
+          ],
+          [
+            3715569765833,
+            3715569765834
+          ]
+        ],
+        "five_statuses": [
+          "above",
+          "above",
+          "above",
+          "below",
+          "below"
+        ],
+        "signed_J": [
+          -329381760527,
+          -329381760526
+        ]
+      },
+      "9246927185": {
+        "five_intervals": [
+          [
+            2499507471715592,
+            2499507471715593
+          ],
+          [
+            442967075413799,
+            442967075413800
+          ],
+          [
+            41254939782548,
+            41254939782549
+          ],
+          [
+            -7748731573305056,
+            -7748731573305053
+          ],
+          [
+            2984278249589,
+            2984278249590
+          ]
+        ],
+        "five_statuses": [
+          "above",
+          "above",
+          "above",
+          "below",
+          "below"
+        ],
+        "signed_J": [
+          -306019406619,
+          -306019406618
+        ]
+      },
+      "11261467729": {
+        "five_intervals": [
+          [
+            1130513781571648,
+            1130513781571649
+          ],
+          [
+            393926801294895,
+            393926801294896
+          ],
+          [
+            51361301558299,
+            51361301558300
+          ],
+          [
+            29261027773059783,
+            29261027773059784
+          ],
+          [
+            7003977347977,
+            7003977347978
+          ]
+        ],
+        "five_statuses": [
+          "below",
+          "below",
+          "above",
+          "above",
+          "above"
+        ],
+        "signed_J": [
+          48441600552,
+          48441600553
+        ]
+      },
+      "17407131733": {
+        "five_intervals": [
+          [
+            2630077085760883,
+            2630077085760884
+          ],
+          [
+            455868984619457,
+            455868984619458
+          ],
+          [
+            48367384923438,
+            48367384923439
+          ],
+          [
+            3555997101647422,
+            3555997101647423
+          ],
+          [
+            1757693247513,
+            1757693247514
+          ]
+        ],
+        "five_statuses": [
+          "above",
+          "above",
+          "above",
+          "below",
+          "below"
+        ],
+        "signed_J": [
+          192442683798,
+          192442683799
+        ]
+      }
+    }
+  },
+  "fixed_model_commit": "32aba0a60bb11c06c7a4e5e2d2b587c59e4523f5",
+  "flint": "3.6.0",
+  "outward_denominator": 10000000000000000,
+  "pair_tests": [
+    {
+      "compatible_cell_triples": [
+        26,
+        36,
+        18,
+        4
+      ],
+      "cp_separation_lower": 558553534798452,
+      "excluding_tests": [
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1,
+        1665780304
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -2641695268394298,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        1,
+        2852211511
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "cp_separation_lower": 1339384463991993,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1,
+        8533062591
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        16,
+        6,
+        4,
+        0
+      ],
+      "cp_separation_lower": 2736858015065904,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1,
+        9246927185
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -1819304125805147,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        1,
+        11261467729
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        26,
+        36,
+        24,
+        12
+      ],
+      "cp_separation_lower": -445051137100074,
+      "excluding_tests": [],
+      "ordinals": [
+        1,
+        17407131733
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -1629107149093574,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        1665780304,
+        2852211511
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        12,
+        2,
+        0,
+        0
+      ],
+      "cp_separation_lower": 2351972582244142,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1665780304,
+        8533062591
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        20,
+        6,
+        2,
+        0
+      ],
+      "cp_separation_lower": 3749446133318053,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1665780304,
+        9246927185
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -3881516434507496,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        1665780304,
+        11261467729
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        26,
+        36,
+        20,
+        4
+      ],
+      "cp_separation_lower": 546661749662621,
+      "excluding_tests": [
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        1665780304,
+        17407131733
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        10,
+        16,
+        30
+      ],
+      "cp_separation_lower": 2627145041766550,
+      "excluding_tests": [
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        2852211511,
+        8533062591
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        8,
+        4,
+        0
+      ],
+      "cp_separation_lower": 1536971171654310,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        2852211511,
+        9246927185
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": 3640092681625105,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        2852211511,
+        11261467729
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -2632711822040676,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        2852211511,
+        17407131733
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        16,
+        12,
+        10,
+        2
+      ],
+      "cp_separation_lower": -1333105257184753,
+      "excluding_tests": [],
+      "ordinals": [
+        8533062591,
+        9246927185
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": 6506248792557224,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        8533062591,
+        11261467729
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        8,
+        2,
+        0,
+        0
+      ],
+      "cp_separation_lower": 1348367910345616,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        8533062591,
+        17407131733
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": 5416074923493560,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        9246927185,
+        11261467729
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        16,
+        6,
+        4,
+        0
+      ],
+      "cp_separation_lower": 2745841461419527,
+      "excluding_tests": [
+        "principal_minors",
+        "signed_CP_transfer"
+      ],
+      "ordinals": [
+        9246927185,
+        17407131733
+      ]
+    },
+    {
+      "compatible_cell_triples": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "cp_separation_lower": -1851664803344011,
+      "excluding_tests": [
+        "principal_minors"
+      ],
+      "ordinals": [
+        11261467729,
+        17407131733
+      ]
+    }
+  ],
+  "precision_bits": 192,
+  "primes": [
+    2,
+    3
+  ],
+  "python_flint": "0.9.0",
+  "row_characters": [
+    0,
+    1,
+    2
+  ],
+  "sources_sha256": {
+    "ch39-2852211511-two-prime-ckm.json": "c360bbcde7fca981b7ee9443609e08589474de3b2e832590157221f243f76dd8",
+    "ch39-frozen-prime-amplitude-holdouts.py": "a4d54f6380e487a61de383ac00c21e1e0801d7dcfa3c10fe2ca809a44cb8c4e8",
+    "ch39-integer-prime-clock-ckm.py": "1b0f2102c72fe5adaba4a4cdd3a8a1120049d9dd114b66bfa4d56024bb21e61d",
+    "ch39-natural-coherent-two-prime-five-zeros.json": "1bbef722d770a9c0b2fea903873a204b32b2af9d665e9940a4933cc4ea34f0b3",
+    "ch39-six-actual-gauge-flavor-closure.json": "6cd72f20609ae46d88f0e8d23a45348799585b1fcac3a2524bf893ccefffd9f9",
+    "ch39-two-fixed-mass-actual-zeros.py": "674c5728b57fd65c313c098069693a6f127e72a6e6bf361a91399182f95868e6",
+    "ch39-two-prime-schur-ckm.py": "7a3fe3882623062a9b5577b31d585a7380dcbac56f16c377a3b9e1bc4da68cf9"
+  },
+  "target_diagonal_ratios_then_minors_01_02_12": [
+    [
+      333369991367,
+      357686591894
+    ],
+    [
+      21696520488580,
+      22496500787708
+    ],
+    [
+      3674262193639572,
+      4392111362269432
+    ],
+    [
+      5638059135155513,
+      6135617914241235
+    ],
+    [
+      1679590814687669,
+      1771594272049702
+    ]
+  ],
+  "target_signed_CP": [
+    1573397449585944,
+    1811507530700542
+  ],
+  "undecided_pairs": [
+    [
+      1,
+      17407131733
+    ],
+    [
+      8533062591,
+      9246927185
+    ]
+  ],
+  "zero_certificates": {
+    "1": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          8514525601861857,
+          8514525601861858
+        ],
+        [
+          4499429244952206,
+          4499429244952207
+        ],
+        [
+          -5244316330584852,
+          -5244316330584851
+        ]
+      ],
+      "full_strip_counts": [
+        0,
+        1
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          7,
+          1
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          4479473202495257370926980575259,
+          -98
+        ],
+        [
+          17917892809981029483707922301037,
+          -100
+        ]
+      ]
+    },
+    "1665780304": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          9347853896059641,
+          9347853896059642
+        ],
+        [
+          7476474492415484,
+          7476474492415485
+        ],
+        [
+          -3552130000143939,
+          -3552130000143938
+        ]
+      ],
+      "full_strip_counts": [
+        1665780303,
+        1665780304
+      ],
+      "inner_hardy_signs": [
+        1,
+        -1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          9636279855,
+          -4
+        ],
+        [
+          38545119421,
+          -6
+        ],
+        [
+          93196380175018943579631194317703351,
+          -87
+        ],
+        [
+          2982284165600606194548198218166507233,
+          -92
+        ]
+      ]
+    },
+    "2852211511": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          867468111588155,
+          867468111588156
+        ],
+        [
+          -9849499815075536,
+          -9849499815075535
+        ],
+        [
+          -9962303903986150,
+          -9962303903986149
+        ]
+      ],
+      "full_strip_counts": [
+        2852211510,
+        2852211511
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          32060292805,
+          -5
+        ],
+        [
+          16030146403,
+          -4
+        ],
+        [
+          310068126055256540103252196749042973,
+          -88
+        ],
+        [
+          2480545008442052320826017573992343785,
+          -91
+        ]
+      ]
+    },
+    "8533062591": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          1982391730945176,
+          1982391730945177
+        ],
+        [
+          -9214024605016038,
+          -9214024605016037
+        ],
+        [
+          9801536768541971,
+          9801536768541972
+        ]
+      ],
+      "full_strip_counts": [
+        8533062590,
+        8533062591
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          12458650843937985797737,
+          -42
+        ],
+        [
+          49834603375751943595951,
+          -44
+        ],
+        [
+          14027193824574557152021492127028973633,
+          -92
+        ],
+        [
+          3506798456143639288005373031757344659,
+          -90
+        ]
+      ]
+    },
+    "9246927185": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          4470039152131327,
+          4470039152131328
+        ],
+        [
+          -6003749995682609,
+          -6003749995682608
+        ],
+        [
+          8945320004248760,
+          8945320004248761
+        ]
+      ],
+      "full_strip_counts": [
+        9246927184,
+        9246927185
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          3361675792047009560429,
+          -40
+        ],
+        [
+          53786812672752153371867,
+          -44
+        ],
+        [
+          15139641844403329308549510950581415909,
+          -92
+        ],
+        [
+          946227615275208081784344434411363807,
+          -88
+        ]
+      ]
+    },
+    "11261467729": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          -9894085378083754,
+          -9894085378083753
+        ],
+        [
+          9578585093762146,
+          9578585093762147
+        ],
+        [
+          -1451576567456664,
+          -1451576567456663
+        ]
+      ],
+      "full_strip_counts": [
+        11261467728,
+        11261467729
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          253381012003017325639,
+          -36
+        ],
+        [
+          32432769536386217762197,
+          -43
+        ],
+        [
+          9129013049916384034613665430901236387,
+          -91
+        ],
+        [
+          1141126631239548004326708178862664599,
+          -88
+        ]
+      ]
+    },
+    "17407131733": {
+      "cos_theta_cos_2theta_sin_theta": [
+        [
+          8534994494264890,
+          8534994494264891
+        ],
+        [
+          4569226203426398,
+          4569226203426399
+        ],
+        [
+          -5210937438011323,
+          -5210937438011322
+        ]
+      ],
+      "full_strip_counts": [
+        17407131732,
+        17407131733
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "outer_then_inner_dyadic_endpoints": [
+        [
+          98146204954838003659757,
+          -44
+        ],
+        [
+          98146204954838003820567,
+          -44
+        ],
+        [
+          6906425188475574401820354662701651853,
+          -90
+        ],
+        [
+          13812850376951148803640709325403384111,
+          -91
+        ]
+      ]
+    }
+  }
+}
