@@ -1,0 +1,2451 @@
+{
+  "source_sha256": "a49ed6113f9b9fbe39abf365671deb034c0dfac652006f8b1b664e251b7717df",
+  "prior_phase_certificate_sha256": "5593dc72a3958eccf220915052d37d7d822c635b4afc8a8e55ff9b6b76188383",
+  "precision_bits": 192,
+  "bounds_denominator": 1000000000000000000,
+  "angle_box_closed": [
+    [
+      "0.22622",
+      "0.22786"
+    ],
+    [
+      "0.04233",
+      "0.04317"
+    ],
+    [
+      "0.00369",
+      "0.00385"
+    ],
+    [
+      "1.116",
+      "1.162"
+    ]
+  ],
+  "normalized_squared_mass_spectrum": [
+    "0",
+    "1/2500",
+    "1"
+  ],
+  "start_range": [
+    1,
+    609
+  ],
+  "rotation": "exp(-i*m*gamma*log(q/p)) K_pq, p<q",
+  "shared_start_all": [],
+  "shared_start_at_least_two": [],
+  "results": [
+    {
+      "ordinal": 9246927185,
+      "p": 29,
+      "q": 443,
+      "min_real_spd_start": 267,
+      "min_nonnegative_cross_start": 267,
+      "unshifted_kernel_determinant": [
+        18499109900212744,
+        18499109900212745
+      ],
+      "outer_excluded_count": 602,
+      "outer_strict_gap_floor": 392531670298810,
+      "closed_box_exclusions": [
+        {
+          "m": 43,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 1135,
+            "split": 567,
+            "excluded_cos_delta": 15,
+            "excluded_phase": 553
+          },
+          "leaves_by_depth": {
+            "3": 2,
+            "4": 4,
+            "6": 3,
+            "7": 14,
+            "8": 17,
+            "9": 42,
+            "10": 83,
+            "11": 123,
+            "12": 164,
+            "13": 116
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 504138627551
+        },
+        {
+          "m": 128,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 207,
+            "split": 103,
+            "excluded_cos_delta": 7,
+            "excluded_phase": 97
+          },
+          "leaves_by_depth": {
+            "3": 2,
+            "4": 4,
+            "5": 1,
+            "6": 8,
+            "7": 15,
+            "8": 42,
+            "9": 32
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 25283601562796
+        },
+        {
+          "m": 182,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 441,
+            "split": 220,
+            "excluded_cos_delta": 33,
+            "excluded_phase": 188
+          },
+          "leaves_by_depth": {
+            "3": 2,
+            "4": 4,
+            "6": 3,
+            "7": 6,
+            "8": 37,
+            "9": 99,
+            "10": 70
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 7338116655193
+        },
+        {
+          "m": 437,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 313,
+            "split": 156,
+            "excluded_cos_delta": 9,
+            "excluded_phase": 148
+          },
+          "leaves_by_depth": {
+            "3": 2,
+            "4": 4,
+            "6": 8,
+            "7": 15,
+            "8": 23,
+            "9": 67,
+            "10": 38
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 75389874113
+        },
+        {
+          "m": 576,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 3049,
+            "split": 1524,
+            "excluded_cos_delta": 161,
+            "excluded_phase": 1364
+          },
+          "leaves_by_depth": {
+            "3": 2,
+            "4": 4,
+            "6": 3,
+            "7": 6,
+            "8": 8,
+            "9": 47,
+            "10": 90,
+            "11": 149,
+            "12": 189,
+            "13": 317,
+            "14": 526,
+            "15": 184
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 73627597126
+        }
+      ],
+      "witnesses": [
+        {
+          "m": 267,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "2127/50000",
+            "3/800",
+            "1877/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              5408951313883,
+              5408951313884
+            ],
+            [
+              -133575800130,
+              -133575800129
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "2127/50000",
+            "7872508109/2097152000000",
+            "15745016219/4194304000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              219077,
+              219078
+            ],
+            [
+              -113965,
+              -113963
+            ]
+          ],
+          "root_angles": [
+            [
+              226293970624597420,
+              226293970624605559
+            ],
+            [
+              42539999999999999,
+              42540000000000001
+            ],
+            [
+              3753904394626617,
+              3753904394865037
+            ],
+            [
+              1118486031115291941,
+              1118486031173323240
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            749029501028883632,
+            749029501363665064
+          ],
+          "root_unshifted_diagonal": [
+            [
+              41463766595750731,
+              41463766603175787
+            ],
+            [
+              1016394421045753736,
+              1016394421203908721
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            443
+          ],
+          "intensity_multiplier_exponent": 267,
+          "log10_intensity_multipliers": [
+            [
+              390460265439021275317,
+              390460265439021275318
+            ],
+            [
+              706589794901559572581,
+              706589794901559572582
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              389077934190166689045,
+              389077934190244460795
+            ],
+            [
+              706596857174116875112,
+              706596857174184454081
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            316129529462538297263,
+            316129529462538297264
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            317504169938458181387,
+            317528844370887769868
+          ]
+        },
+        {
+          "m": 352,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "42351/1000000",
+            "1921/500000",
+            "1923/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -3223148013174,
+              -3223148013173
+            ],
+            [
+              3619630507281,
+              3619630507282
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42351/1000000",
+            "16122447143/4194304000000",
+            "2015305893/524288000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -8567,
+              -8566
+            ],
+            [
+              399142,
+              399143
+            ]
+          ],
+          "root_angles": [
+            [
+              226292485842844881,
+              226292485842853019
+            ],
+            [
+              42350999999999999,
+              42351000000000001
+            ],
+            [
+              3843890939474105,
+              3843890939712525
+            ],
+            [
+              1130207355008179182,
+              1130207355064559466
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -757587059356859392,
+            -757587059023432944
+          ],
+          "root_unshifted_diagonal": [
+            [
+              42578419362780956,
+              42578419370322821
+            ],
+            [
+              1019738111415745837,
+              1019738111573050687
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            443
+          ],
+          "intensity_multiplier_exponent": 352,
+          "log10_intensity_multipliers": [
+            [
+              514764095260432542741,
+              514764095260432542742
+            ],
+            [
+              931534111630520485200,
+              931534111630520485201
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              513393284795534758618,
+              513393284795611685856
+            ],
+            [
+              931542600281330762952,
+              931542600281397758263
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            416770016370087942459,
+            416770016370087942460
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            418144656846007826583,
+            418169331278437415064
+          ]
+        }
+      ],
+      "unresolved": 0,
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "7ef93fa36",
+        "recounted": true,
+        "outer": [
+          53786812672752152966864,
+          53786812672752153371867
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          9246927184,
+          9246927185
+        ],
+        "inner": [
+          [
+            15139641844403329308549510950581415909,
+            -92
+          ],
+          [
+            946227615275208081784344434411363807,
+            -88
+          ]
+        ],
+        "hardy_signs": [
+          -1,
+          1
+        ],
+        "height": [
+          [
+            62011972994676036847818796853581479563263,
+            -104
+          ],
+          [
+            62011972994676036847818796853583138455553,
+            -104
+          ]
+        ]
+      }
+    },
+    {
+      "ordinal": 17407131733,
+      "p": 31,
+      "q": 389,
+      "min_real_spd_start": 288,
+      "min_nonnegative_cross_start": 288,
+      "unshifted_kernel_determinant": [
+        22691974339452547,
+        22691974339452548
+      ],
+      "outer_excluded_count": 601,
+      "outer_strict_gap_floor": 264216043408354,
+      "closed_box_exclusions": [
+        {
+          "m": 19,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 737,
+            "split": 368,
+            "excluded_phase": 327,
+            "excluded_cos_delta": 42
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "7": 14,
+            "8": 4,
+            "9": 20,
+            "10": 25,
+            "11": 63,
+            "12": 66,
+            "13": 84,
+            "14": 57,
+            "15": 30
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 438706452456
+        },
+        {
+          "m": 46,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 199,
+            "split": 99,
+            "excluded_phase": 70,
+            "excluded_cos_delta": 30
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "7": 14,
+            "8": 13,
+            "9": 28,
+            "10": 33,
+            "11": 6
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 8563802597950
+        },
+        {
+          "m": 261,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 75,
+            "split": 37,
+            "excluded_phase": 32,
+            "excluded_cos_delta": 6
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "6": 8,
+            "7": 8,
+            "8": 16
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 32515769359418
+        },
+        {
+          "m": 315,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 119,
+            "split": 59,
+            "excluded_phase": 36,
+            "excluded_cos_delta": 24
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "7": 17,
+            "8": 23,
+            "9": 14
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 37159349469519
+        },
+        {
+          "m": 530,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 129,
+            "split": 64,
+            "excluded_phase": 46,
+            "excluded_cos_delta": 19
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "6": 1,
+            "7": 16,
+            "8": 16,
+            "9": 22,
+            "10": 4
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 18806967987866
+        },
+        {
+          "m": 584,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 75,
+            "split": 37,
+            "excluded_phase": 26,
+            "excluded_cos_delta": 12
+          },
+          "leaves_by_depth": {
+            "2": 2,
+            "4": 4,
+            "6": 4,
+            "7": 20,
+            "8": 8
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 17379790989030
+        }
+      ],
+      "witnesses": [
+        {
+          "m": 288,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "431259/10000000",
+            "9601/2500000",
+            "4801/1250000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -781979792125,
+              -781979792124
+            ],
+            [
+              1040412130042,
+              1040412130043
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "431259/10000000",
+            "40271312189/10485760000000",
+            "161085248757/41943040000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -15450,
+              -15449
+            ],
+            [
+              93177,
+              93178
+            ]
+          ],
+          "root_angles": [
+            [
+              226243326962306549,
+              226243326962307361
+            ],
+            [
+              43125899999999999,
+              43125900000000001
+            ],
+            [
+              3840571612262725,
+              3840571612286568
+            ],
+            [
+              1161881371336734121,
+              1161881371342051885
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            779502317779158316,
+            779502317805117238
+          ],
+          "root_unshifted_diagonal": [
+            [
+              49167222068555450,
+              49167222069064241
+            ],
+            [
+              1176234803623776240,
+              1176234803637655225
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            31,
+            389
+          ],
+          "intensity_multiplier_exponent": 288,
+          "log10_intensity_multipliers": [
+            [
+              429512167824270531744,
+              429512167824270531745
+            ],
+            [
+              745905485181803828038,
+              745905485181803828039
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              428203843495762268047,
+              428203843495766762255
+            ],
+            [
+              745975979207403884210,
+              745975979207409008747
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            316393317357533296294,
+            316393317357533296295
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            317768946538534037745,
+            317788742353146243314
+          ]
+        },
+        {
+          "m": 557,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "17247/400000",
+            "9357/2500000",
+            "4679/1250000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -78519403744,
+              -78519403743
+            ],
+            [
+              2023459617415,
+              2023459617416
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "17247/400000",
+            "78492518343/20971520000000",
+            "156985036687/41943040000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -114642,
+              -114641
+            ],
+            [
+              10673,
+              10674
+            ]
+          ],
+          "root_angles": [
+            [
+              226244937254117188,
+              226244937254117999
+            ],
+            [
+              43117499999999999,
+              43117500000000001
+            ],
+            [
+              3742814938688278,
+              3742814938712121
+            ],
+            [
+              1161890471997978506,
+              1161890472003367200
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            772966393798088352,
+            772966393823962197
+          ],
+          "root_unshifted_diagonal": [
+            [
+              48041821934600255,
+              48041821935101858
+            ],
+            [
+              1173443445172678166,
+              1173443445186373168
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            31,
+            389
+          ],
+          "intensity_multiplier_exponent": 557,
+          "log10_intensity_multipliers": [
+            [
+              830688463465689882574,
+              830688463465689882575
+            ],
+            [
+              1442601927938419209088,
+              1442601927938419209089
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              829370082934885765955,
+              829370082934890300466
+            ],
+            [
+              1442671390101768990071,
+              1442671390101774058705
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            611913464472729326514,
+            611913464472729326515
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            613289093653730067964,
+            613308889468342273533
+          ]
+        }
+      ],
+      "unresolved": 0,
+      "zero": {
+        "method": "published dyadic outer endpoints, Hardy-refined",
+        "count_source": "7ef93fa36",
+        "recounted": true,
+        "outer": [
+          98146204954838003659757,
+          98146204954838003820567
+        ],
+        "outer_denominator": 17592186044416,
+        "counts": [
+          17407131732,
+          17407131733
+        ],
+        "inner": [
+          [
+            6906425188475574401820354662701651853,
+            -90
+          ],
+          [
+            13812850376951148803640709325403384111,
+            -91
+          ]
+        ],
+        "hardy_signs": [
+          -1,
+          1
+        ],
+        "height": [
+          [
+            226309740575967621998849381587407727919103,
+            -105
+          ],
+          [
+            226309740575967621998849381587409045274625,
+            -105
+          ]
+        ]
+      }
+    },
+    {
+      "ordinal": 1,
+      "p": 29,
+      "q": 431,
+      "min_real_spd_start": 78,
+      "min_nonnegative_cross_start": 78,
+      "unshifted_kernel_determinant": [
+        18370469521017583,
+        18370469521017584
+      ],
+      "outer_excluded_count": 582,
+      "outer_strict_gap_floor": 242508221349690,
+      "closed_box_exclusions": [
+        {
+          "m": 43,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 87,
+            "split": 43,
+            "excluded_phase": 44
+          },
+          "leaves_by_depth": {
+            "4": 3,
+            "5": 13,
+            "6": 24,
+            "7": 4
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 129606966389684
+        },
+        {
+          "m": 50,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 125,
+            "split": 62,
+            "excluded_phase": 63
+          },
+          "leaves_by_depth": {
+            "4": 1,
+            "5": 11,
+            "6": 25,
+            "7": 26
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 6136543264050
+        },
+        {
+          "m": 57,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 187,
+            "split": 93,
+            "excluded_phase": 94
+          },
+          "leaves_by_depth": {
+            "5": 9,
+            "6": 20,
+            "7": 40,
+            "8": 23,
+            "9": 2
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 30390740044603
+        },
+        {
+          "m": 64,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 325,
+            "split": 162,
+            "excluded_phase": 163
+          },
+          "leaves_by_depth": {
+            "5": 5,
+            "6": 18,
+            "7": 36,
+            "8": 47,
+            "9": 43,
+            "10": 14
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 6134637798381
+        },
+        {
+          "m": 71,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 887,
+            "split": 443,
+            "excluded_phase": 444
+          },
+          "leaves_by_depth": {
+            "5": 2,
+            "6": 14,
+            "7": 33,
+            "8": 47,
+            "9": 78,
+            "10": 69,
+            "11": 74,
+            "12": 58,
+            "13": 51,
+            "14": 18
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 3058947809042
+        },
+        {
+          "m": 127,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 727,
+            "split": 363,
+            "excluded_phase": 364
+          },
+          "leaves_by_depth": {
+            "5": 2,
+            "6": 13,
+            "7": 37,
+            "8": 49,
+            "9": 78,
+            "10": 61,
+            "11": 60,
+            "12": 40,
+            "13": 24
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 2379755483741
+        },
+        {
+          "m": 134,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 281,
+            "split": 140,
+            "excluded_phase": 141
+          },
+          "leaves_by_depth": {
+            "5": 4,
+            "6": 21,
+            "7": 41,
+            "8": 42,
+            "9": 31,
+            "10": 2
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 8730609193715
+        },
+        {
+          "m": 520,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 87,
+            "split": 43,
+            "excluded_phase": 44
+          },
+          "leaves_by_depth": {
+            "4": 3,
+            "5": 13,
+            "6": 24,
+            "7": 4
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 104833416463993
+        },
+        {
+          "m": 527,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 127,
+            "split": 63,
+            "excluded_phase": 64
+          },
+          "leaves_by_depth": {
+            "5": 13,
+            "6": 25,
+            "7": 26
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 8581800847640
+        },
+        {
+          "m": 534,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 187,
+            "split": 93,
+            "excluded_phase": 94
+          },
+          "leaves_by_depth": {
+            "5": 9,
+            "6": 20,
+            "7": 40,
+            "8": 23,
+            "9": 2
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 6382695529278
+        },
+        {
+          "m": 541,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 331,
+            "split": 165,
+            "excluded_phase": 166
+          },
+          "leaves_by_depth": {
+            "5": 5,
+            "6": 18,
+            "7": 35,
+            "8": 49,
+            "9": 41,
+            "10": 18
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 5468156918513
+        },
+        {
+          "m": 548,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 933,
+            "split": 466,
+            "excluded_phase": 467
+          },
+          "leaves_by_depth": {
+            "5": 2,
+            "6": 14,
+            "7": 32,
+            "8": 49,
+            "9": 74,
+            "10": 73,
+            "11": 78,
+            "12": 61,
+            "13": 57,
+            "14": 25,
+            "15": 2
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 857745364421
+        },
+        {
+          "m": 604,
+          "method": "closed_CKM_box",
+          "box_counts": {
+            "examined": 701,
+            "split": 350,
+            "excluded_phase": 351
+          },
+          "leaves_by_depth": {
+            "5": 2,
+            "6": 13,
+            "7": 38,
+            "8": 49,
+            "9": 75,
+            "10": 62,
+            "11": 57,
+            "12": 37,
+            "13": 18
+          },
+          "unresolved": 0,
+          "strict_gap_floor": 1257533966346
+        }
+      ],
+      "witnesses": [
+        {
+          "m": 78,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "21543/500000",
+            "1921/500000",
+            "1923/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -5670251105530,
+              -5670251105529
+            ],
+            [
+              23355442889132,
+              23355442889133
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "21543/500000",
+            "16117790161/4194304000000",
+            "8058895081/2097152000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -111489,
+              -111488
+            ],
+            [
+              1619892,
+              1619893
+            ]
+          ],
+          "root_angles": [
+            [
+              226259003241877699,
+              226259003241885839
+            ],
+            [
+              43085999999999999,
+              43086000000000001
+            ],
+            [
+              3842780628442764,
+              3842780628681183
+            ],
+            [
+              1121775250259542536,
+              1121775250316225455
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            690312928972815535,
+            690312929310011217
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29009120824040166,
+              29009120829402985
+            ],
+            [
+              1209749640312427057,
+              1209749640467429992
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 78,
+          "log10_intensity_multipliers": [
+            [
+              114067043836118574811,
+              114067043836118574812
+            ],
+            [
+              205489227072537064858,
+              205489227072537064859
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              112529578403009696601,
+              112529578403089984374
+            ],
+            [
+              205571922574191583111,
+              205571922574247229293
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            91422183236418490046,
+            91422183236418490047
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            93026332196058841323,
+            93064232923502362860
+          ]
+        },
+        {
+          "m": 85,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "537/12500",
+            "1913/500000",
+            "383/100000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              28836734731602,
+              28836734731603
+            ],
+            [
+              -1164996855471,
+              -1164996855470
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "537/12500",
+            "3212706419/838860800000",
+            "250992689/65536000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              1298866,
+              1298867
+            ],
+            [
+              -487407,
+              -487406
+            ]
+          ],
+          "root_angles": [
+            [
+              226259218824450768,
+              226259218824458908
+            ],
+            [
+              42959999999999999,
+              42960000000000001
+            ],
+            [
+              3829844497442245,
+              3829844497680665
+            ],
+            [
+              1128590192228195524,
+              1128590192284449129
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -691079269845356416,
+            -691079269511748064
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29041240297785596,
+              29041240303108692
+            ],
+            [
+              1210860403030700337,
+              1210860403184268000
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 85,
+          "log10_intensity_multipliers": [
+            [
+              124303829821411267423,
+              124303829821411267424
+            ],
+            [
+              223930567963662186063,
+              223930567963662186064
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              122766844981751360392,
+              122766844981830965331
+            ],
+            [
+              224013662041001735311,
+              224013662041056815656
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            99626738142250918640,
+            99626738142250918641
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            101230887101891269917,
+            101268787829334791454
+          ]
+        },
+        {
+          "m": 92,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "42813/1000000",
+            "383/100000",
+            "1917/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -23307156790330,
+              -23307156790329
+            ],
+            [
+              7259167581603,
+              7259167581604
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42813/1000000",
+            "16076973607/4194304000000",
+            "2009621701/524288000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -287464,
+              -287463
+            ],
+            [
+              1533323,
+              1533324
+            ]
+          ],
+          "root_angles": [
+            [
+              226259165485297087,
+              226259165485305226
+            ],
+            [
+              42812999999999999,
+              42813000000000001
+            ],
+            [
+              3833049203634262,
+              3833049203872681
+            ],
+            [
+              1136773073849588387,
+              1136773073905184757
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            693896021134208928,
+            693896021464721077
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29202748445486411,
+              29202748450801496
+            ],
+            [
+              1213223478861720712,
+              1213223479014202405
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 92,
+          "log10_intensity_multipliers": [
+            [
+              134540615806703960034,
+              134540615806703960035
+            ],
+            [
+              242371908854787307269,
+              242371908854787307270
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              133006039534129663473,
+              133006039534208709016
+            ],
+            [
+              242455849661174877702,
+              242455849661229462015
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            107831293048083347234,
+            107831293048083347235
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            109435442007723698511,
+            109473342735167220048
+          ]
+        },
+        {
+          "m": 99,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "21333/500000",
+            "1917/500000",
+            "1919/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              9158041434219,
+              9158041434220
+            ],
+            [
+              -21977334660840,
+              -21977334660839
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "21333/500000",
+            "16085892403/4194304000000",
+            "4021473101/1048576000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              856704,
+              856705
+            ],
+            [
+              -999970,
+              -999969
+            ]
+          ],
+          "root_angles": [
+            [
+              226259130068738902,
+              226259130068747042
+            ],
+            [
+              42665999999999999,
+              42666000000000001
+            ],
+            [
+              3835175610303878,
+              3835175610542298
+            ],
+            [
+              1144923765589433507,
+              1144923765644391665
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -696554174932735873,
+            -696554174605425825
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29357198208718734,
+              29357198214022070
+            ],
+            [
+              1215505006956939380,
+              1215505007108282984
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 99,
+          "log10_intensity_multipliers": [
+            [
+              144777401791996652645,
+              144777401791996652646
+            ],
+            [
+              260813249745912428474,
+              260813249745912428475
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              143245116397036474182,
+              143245116397114930051
+            ],
+            [
+              260898006498058702607,
+              260898006498112777823
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            116035847953915775828,
+            116035847953915775829
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            117639996913556127105,
+            117677897640999648642
+          ]
+        },
+        {
+          "m": 106,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "42519/1000000",
+            "1917/500000",
+            "1919/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -18209001152986,
+              -18209001152985
+            ],
+            [
+              13569184629067,
+              13569184629068
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42519/1000000",
+            "16090570453/4194304000000",
+            "8045285227/2097152000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -1704098,
+              -1704097
+            ],
+            [
+              189729,
+              189730
+            ]
+          ],
+          "root_angles": [
+            [
+              226259111484336641,
+              226259111484344781
+            ],
+            [
+              42518999999999999,
+              42519000000000001
+            ],
+            [
+              3836290944337844,
+              3836290944576264
+            ],
+            [
+              1153051932080869289,
+              1153051932135206149
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            699066391851236024,
+            699066392174830559
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29504995341097415,
+              29504995346378350
+            ],
+            [
+              1217709416178122072,
+              1217709416328132412
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 106,
+          "log10_intensity_multipliers": [
+            [
+              155014187777289345257,
+              155014187777289345258
+            ],
+            [
+              279254590637037549679,
+              279254590637037549680
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              153484083327688329959,
+              153484083327766063088
+            ],
+            [
+              279340134301355180348,
+              279340134301408682159
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            124240402859748204422,
+            124240402859748204423
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            125844551819388555699,
+            125882452546832077236
+          ]
+        },
+        {
+          "m": 113,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "10593/250000",
+            "1917/500000",
+            "1919/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              19946299327287,
+              19946299327288
+            ],
+            [
+              -12477595981315,
+              -12477595981314
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "10593/250000",
+            "16091278219/4194304000000",
+            "804563911/209715200000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              440109,
+              440110
+            ],
+            [
+              -1492036,
+              -1492035
+            ]
+          ],
+          "root_angles": [
+            [
+              226259108672137031,
+              226259108672145171
+            ],
+            [
+              42371999999999999,
+              42372000000000001
+            ],
+            [
+              3836459688901901,
+              3836459689140320
+            ],
+            [
+              1161166331201712044,
+              1161166331255442622
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -701444342915413753,
+            -701444342594139695
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29646538867030883,
+              29646538872310901
+            ],
+            [
+              1219840942920552639,
+              1219840943069807224
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 113,
+          "log10_intensity_multipliers": [
+            [
+              165250973762582037868,
+              165250973762582037869
+            ],
+            [
+              297695931528162670884,
+              297695931528162670885
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              163722947760832399751,
+              163722947760909748313
+            ],
+            [
+              297782234734152756431,
+              297782234734205895681
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            132444957765580633016,
+            132444957765580633017
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            134049106725220984293,
+            134087007452664505830
+          ]
+        },
+        {
+          "m": 120,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "10593/250000",
+            "373/100000",
+            "1867/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -34405212337101,
+              -34405212337100
+            ],
+            [
+              785753829959,
+              785753829960
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "10593/250000",
+            "15661156173/4194304000000",
+            "7830578087/2097152000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -1612612,
+              -1612611
+            ],
+            [
+              482988,
+              482989
+            ]
+          ],
+          "root_angles": [
+            [
+              226260794885246564,
+              226260794885254704
+            ],
+            [
+              42371999999999999,
+              42372000000000001
+            ],
+            [
+              3733910601854324,
+              3733910602092743
+            ],
+            [
+              1160835994117287321,
+              1160835994171790367
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            690964422483551000,
+            690964422799041728
+          ],
+          "root_unshifted_diagonal": [
+            [
+              28960667467556157,
+              28960667472625390
+            ],
+            [
+              1213860387400712822,
+              1213860387547314680
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 120,
+          "log10_intensity_multipliers": [
+            [
+              175487759747874730479,
+              175487759747874730480
+            ],
+            [
+              316137272419287792090,
+              316137272419287792091
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              173949568314865861445,
+              173949568314941880864
+            ],
+            [
+              316221441158359647220,
+              316221441158412099175
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            140649512671413061610,
+            140649512671413061611
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            142253661631053412887,
+            142291562358496934424
+          ]
+        },
+        {
+          "m": 555,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "21543/500000",
+            "1919/500000",
+            "1921/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -9551138825979,
+              -9551138825978
+            ],
+            [
+              19576860300121,
+              19576860300122
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "21543/500000",
+            "16103235451/4194304000000",
+            "4025808863/1048576000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -1231589,
+              -1231588
+            ],
+            [
+              505318,
+              505319
+            ]
+          ],
+          "root_angles": [
+            [
+              226259061143207206,
+              226259061143215346
+            ],
+            [
+              43085999999999999,
+              43086000000000001
+            ],
+            [
+              3839310515165328,
+              3839310515403748
+            ],
+            [
+              1121727432895698275,
+              1121727432952412577
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            689940548428361812,
+            689940548765288447
+          ],
+          "root_unshifted_diagonal": [
+            [
+              28985595019150639,
+              28985595024504944
+            ],
+            [
+              1209543899470109959,
+              1209543899624986537
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 555,
+          "log10_intensity_multipliers": [
+            [
+              811630888833920628469,
+              811630888833920628470
+            ],
+            [
+              1462134884939206038416,
+              1462134884939206038417
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              810093071053958843606,
+              810093071054039068972
+            ],
+            [
+              1462217506574575819783,
+              1462217506574631430060
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            650503996105285409946,
+            650503996105285409947
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            652108145064925761223,
+            652146045792369282760
+          ]
+        },
+        {
+          "m": 562,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "42939/1000000",
+            "1921/500000",
+            "1923/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              10059164897220,
+              10059164897221
+            ],
+            [
+              -19633023753155,
+              -19633023753154
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42939/1000000",
+            "16120195253/4194304000000",
+            "8060097627/2097152000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              192352,
+              192353
+            ],
+            [
+              -1578129,
+              -1578128
+            ]
+          ],
+          "root_angles": [
+            [
+              226258993668939027,
+              226258993668947167
+            ],
+            [
+              42938999999999999,
+              42939000000000001
+            ],
+            [
+              3843354047060012,
+              3843354047298432
+            ],
+            [
+              1129909262186266935,
+              1129909262242312754
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -692867849205211731,
+            -692867848871799356
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29152763344145156,
+              29152763349486719
+            ],
+            [
+              1211970896037972724,
+              1211970896191522552
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 562,
+          "log10_intensity_multipliers": [
+            [
+              821867674819213321081,
+              821867674819213321082
+            ],
+            [
+              1480576225830331159621,
+              1480576225830331159622
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              820332354546343825580,
+              820332354546423401101
+            ],
+            [
+              1480659718021248991033,
+              1480659718021304014518
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            658708551011117838540,
+            658708551011117838541
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            660312699970758189817,
+            660350600698201711354
+          ]
+        },
+        {
+          "m": 569,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "42813/1000000",
+            "1913/500000",
+            "383/100000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -28491575738947,
+              -28491575738946
+            ],
+            [
+              2175332490610,
+              2175332490611
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42813/1000000",
+            "16062992963/4194304000000",
+            "4015748241/1048576000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -249336,
+              -249335
+            ],
+            [
+              1576742,
+              1576743
+            ]
+          ],
+          "root_angles": [
+            [
+              226259220962925371,
+              226259220962933511
+            ],
+            [
+              42812999999999999,
+              42813000000000001
+            ],
+            [
+              3829715958356857,
+              3829715958595276
+            ],
+            [
+              1136741792866505585,
+              1136741792922129883
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            693546279190601221,
+            693546279520859624
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29180173874954164,
+              29180173880261202
+            ],
+            [
+              1213026848346224460,
+              1213026848498586312
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 569,
+          "log10_intensity_multipliers": [
+            [
+              832104460804506013692,
+              832104460804506013693
+            ],
+            [
+              1499017566721456280826,
+              1499017566721456280827
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              830569548679887577366,
+              830569548679966564281
+            ],
+            [
+              1499101437134820441311,
+              1499101437134874991565
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            666913105916950267134,
+            666913105916950267135
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            668517254876590618411,
+            668555155604034139948
+          ]
+        },
+        {
+          "m": 576,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "21333/500000",
+            "383/100000",
+            "1917/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              14707241967659,
+              14707241967660
+            ],
+            [
+              -16527851363651,
+              -16527851363650
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "21333/500000",
+            "16072079289/4194304000000",
+            "1607207929/419430400000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              108743,
+              108744
+            ],
+            [
+              -1753136,
+              -1753135
+            ]
+          ],
+          "root_angles": [
+            [
+              226259184912294944,
+              226259184912303084
+            ],
+            [
+              42665999999999999,
+              42666000000000001
+            ],
+            [
+              3831882307291030,
+              3831882307529450
+            ],
+            [
+              1144901455517622647,
+              1144901455572607065
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -696213559559327045,
+            -696213559232264586
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29334850623161693,
+              29334850628457143
+            ],
+            [
+              1215311085128275048,
+              1215311085279501050
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 576,
+          "log10_intensity_multipliers": [
+            [
+              842341246789798706303,
+              842341246789798706304
+            ],
+            [
+              1517458907612581402032,
+              1517458907612581402033
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              840808630670873238800,
+              840808630670951637674
+            ],
+            [
+              1517543595071801269769,
+              1517543595071855311588
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            675117660822782695728,
+            675117660822782695729
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            676721809782423047005,
+            676759710509866568542
+          ]
+        },
+        {
+          "m": 583,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "42519/1000000",
+            "383/100000",
+            "1917/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -24227419908127,
+              -24227419908126
+            ],
+            [
+              7649627873605,
+              7649627873606
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "42519/1000000",
+            "502404129/131072000000",
+            "16076932129/4194304000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -958797,
+              -958796
+            ],
+            [
+              940150,
+              940151
+            ]
+          ],
+          "root_angles": [
+            [
+              226259165649964384,
+              226259165649972524
+            ],
+            [
+              42518999999999999,
+              42519000000000001
+            ],
+            [
+              3833039314270019,
+              3833039314508439
+            ],
+            [
+              1153038235152413334,
+              1153038235206774856
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            698734745895060282,
+            698734746219062992
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29482895969272781,
+              29482895974556380
+            ],
+            [
+              1217518308145980501,
+              1217518308296204798
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 583,
+          "log10_intensity_multipliers": [
+            [
+              852578032775091398915,
+              852578032775091398916
+            ],
+            [
+              1535900248503706523237,
+              1535900248503706523238
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              851047602915123177918,
+              851047602915201008559
+            ],
+            [
+              1535985724004243700979,
+              1535985724004297287508
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            683322215728615124322,
+            683322215728615124323
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            684926364688255475599,
+            684964265415698997136
+          ]
+        },
+        {
+          "m": 590,
+          "cross_sign": -1,
+          "theta23_theta13_seed": [
+            "10593/250000",
+            "383/100000",
+            "1917/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              26437776067380,
+              26437776067381
+            ],
+            [
+              -6084141760155,
+              -6084141760154
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "10593/250000",
+            "16077820191/4194304000000",
+            "502431881/131072000000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              577009,
+              577010
+            ],
+            [
+              -1360169,
+              -1360168
+            ]
+          ],
+          "root_angles": [
+            [
+              226259162124354187,
+              226259162124362327
+            ],
+            [
+              42371999999999999,
+              42372000000000001
+            ],
+            [
+              3833251044988632,
+              3833251045227051
+            ],
+            [
+              1161160903617370409,
+              1161160903671124113
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            -701121485462248297,
+            -701121485141210561
+          ],
+          "root_unshifted_diagonal": [
+            [
+              29624705308901442,
+              29624705314173883
+            ],
+            [
+              1219652727410548703,
+              1219652727559689910
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 590,
+          "log10_intensity_multipliers": [
+            [
+              862814818760384091526,
+              862814818760384091527
+            ],
+            [
+              1554341589394831644442,
+              1554341589394831644443
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              861286472799289018470,
+              861286472799366312970
+            ],
+            [
+              1554427825586130476936,
+              1554427825586183584014
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            691526770634447552916,
+            691526770634447552917
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            693130919594087904193,
+            693168820321531425730
+          ]
+        },
+        {
+          "m": 597,
+          "cross_sign": 1,
+          "theta23_theta13_seed": [
+            "10593/250000",
+            "373/100000",
+            "1867/500000"
+          ],
+          "seed_endpoint_scaled_imag": [
+            [
+              -9135102888409,
+              -9135102888408
+            ],
+            [
+              26084953554359,
+              26084953554360
+            ]
+          ],
+          "certified_theta23_theta13_segment": [
+            "10593/250000",
+            "15649102339/4194304000000",
+            "782455117/209715200000"
+          ],
+          "certified_endpoint_scaled_imag": [
+            [
+              -865577,
+              -865576
+            ],
+            [
+              1234683,
+              1234684
+            ]
+          ],
+          "root_angles": [
+            [
+              226260841481801824,
+              226260841481809963
+            ],
+            [
+              42371999999999999,
+              42372000000000001
+            ],
+            [
+              3731036743879318,
+              3731036744117737
+            ],
+            [
+              1160821942926576751,
+              1160821942981102473
+            ]
+          ],
+          "root_normalized_real_correlation": [
+            690665931108740949,
+            690665931424011780
+          ],
+          "root_unshifted_diagonal": [
+            [
+              28941801410841832,
+              28941801415904334
+            ],
+            [
+              1213693823592941955,
+              1213693823739442103
+            ]
+          ],
+          "intensity_multiplier_bases": [
+            29,
+            431
+          ],
+          "intensity_multiplier_exponent": 597,
+          "log10_intensity_multipliers": [
+            [
+              873051604745676784137,
+              873051604745676784138
+            ],
+            [
+              1572782930285956765647,
+              1572782930285956765648
+            ]
+          ],
+          "log10_shifted_kernel_diagonal": [
+            [
+              871513130304886901312,
+              871513130304962869278
+            ],
+            [
+              1572867039427807363593,
+              1572867039427859786351
+            ]
+          ],
+          "log10_intensity_multiplier_ratio_q_over_p": [
+            699731325540279981510,
+            699731325540279981511
+          ],
+          "all_fit_log10_shifted_diagonal_ratio_q_over_p": [
+            701335474499920332787,
+            701373375227363854324
+          ]
+        }
+      ],
+      "unresolved": 0,
+      "zero": {
+        "method": "acb.zeta_zero(1)",
+        "height": [
+          [
+            346582452017174193813233793676667525736315746532037894797,
+            -184
+          ],
+          [
+            1386329808068696775252935174706670102945262986128151579189,
+            -186
+          ]
+        ]
+      }
+    }
+  ]
+}
