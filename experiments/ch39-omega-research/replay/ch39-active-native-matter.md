@@ -1105,13 +1105,30 @@ For three independent accepted slots multiply this vector by three,
 retaining accepted reports while preparing the next slot; no cubed
 simultaneous-success penalty is needed. Add 18 fresh biased offsets,
 acceptance coins on eligible trials, initial-ray recognition, scalar
-computation, preparation, C19 control and calibration costs. At fixed gain
-and bounded weight ratios, growing Pell has \(g=\Theta(T^{-3})\), and
-\(\widehat A=\Theta(\log T/T)\) when error fractions are small. Thus complete
-draws have order \(Z_\eta T^4/\log T\), with original source constants, and
-epochs have order \(T^3r_0^{-2}\log(4/\beta)/\log T\), retaining weight/gain
-constants. Raw time carries an additional \(\tau_{\max}=O(\log T)\).
-These are sufficient MODEL counts, not numeric ROI or laboratory throughput.
+computation, preparation, C19 control and calibration costs.
+
+固定源参数与增益、\(0<r_0\le1\) 且权比有界时，增长 Pell 有
+\(g=\Theta(T^{-3})\)。平方高度规则，或采用上文显示的充分 \(c\) 的逆密度规则，
+在 \(d_{\rm acc}/A_{\rm ideal}\le\epsilon_*<1\) 的固定相对误差裕量下有
+\(\widehat A=\Theta(\log T/T)\)。选用上文充分 \(n\) 预算，完整准备与历元的
+期望成本分别充分为 \(O(Z_\eta T^4/\log T)\) 与
+\(O(T^3r_0^{-2}\log(4/\beta)/\log T)\)，保留原源、权重与增益常数；原始钟
+上界再乘 \(\tau_{\max}=O(\log T)\)。任意其他准许的 \(c=c_T>0\) 仍有
+\(A_F=c_TN(T)\)，应在上表使用实际 \(\widehat A_F\)，没有统一多项式成本保证。
+这些是充分的 MODEL 计数，不是数值收益或实验室吞吐量。
+
+At fixed source parameters and gain, \(0<r_0\le1\) and bounded weight
+ratios, growing Pell has \(g=\Theta(T^{-3})\). For the squared-height rule,
+or inverse density using the displayed sufficient \(c\), a fixed relative
+error margin \(d_{\rm acc}/A_{\rm ideal}\le\epsilon_*<1\) gives
+\(\widehat A=\Theta(\log T/T)\). Choosing the sufficient \(n\) budget above
+gives sufficient expected costs \(O(Z_\eta T^4/\log T)\) for complete draws
+and \(O(T^3r_0^{-2}\log(4/\beta)/\log T)\) for epochs, retaining original
+source, weight and gain constants. The raw-time upper bound has the extra
+factor \(\tau_{\max}=O(\log T)\). For any other admitted \(c=c_T>0\),
+\(A_F=c_TN(T)\) still holds: use the actual \(\widehat A_F\) in the table,
+with no uniform polynomial-cost guarantee. These are sufficient MODEL
+counts, not numeric ROI or laboratory throughput.
 A cap of \(K\) complete draws has failure \((1-g\widehat A)^K\) per slot,
 to be charged separately.
 
