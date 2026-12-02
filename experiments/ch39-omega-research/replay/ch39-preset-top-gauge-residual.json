@@ -1,0 +1,452 @@
+[
+  {
+    "part": 1,
+    "angle_ticks": [
+      22333848,
+      22333928
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1559443354,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.143837018557029e-6 +/- 2.19e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1980350575642e-8 +/- 2.70e-22]",
+    "outer_lower": "[8.1980888344600e-8 +/- 1.17e-22]"
+  },
+  {
+    "part": 2,
+    "angle_ticks": [
+      22335272,
+      22335352
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1557102483,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.149974222542036e-6 +/- 3.75e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1975923044774e-8 +/- 3.71e-22]",
+    "outer_lower": "[8.1976374391499e-8 +/- 4.75e-22]"
+  },
+  {
+    "part": 3,
+    "angle_ticks": [
+      22336697,
+      22336777
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1554756741,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.155261057415832e-6 +/- 2.25e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1971261960541e-8 +/- 1.09e-22]",
+    "outer_lower": "[8.1972087288672e-8 +/- 1.11e-22]"
+  },
+  {
+    "part": 4,
+    "angle_ticks": [
+      22338124,
+      22338204
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1552404457,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.161766176065172e-6 +/- 2.35e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1966321841360e-8 +/- 1.19e-22]",
+    "outer_lower": "[8.1968066237882e-8 +/- 1.11e-22]"
+  },
+  {
+    "part": 5,
+    "angle_ticks": [
+      22339552,
+      22339632
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1550047254,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.167403008678745e-6 +/- 3.82e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1961532496801e-8 +/- 1.90e-22]",
+    "outer_lower": "[8.1963887723257e-8 +/- 1.61e-22]"
+  },
+  {
+    "part": 6,
+    "angle_ticks": [
+      22340981,
+      22341061
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1547685110,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.172174314380694e-6 +/- 4.09e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1957074223613e-8 +/- 6.31e-23]",
+    "outer_lower": "[8.1959371423760e-8 +/- 1.99e-22]"
+  },
+  {
+    "part": 7,
+    "angle_ticks": [
+      22342411,
+      22342491
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1545318003,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.176068637622601e-6 +/- 2.88e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1952879315539e-8 +/- 2.32e-22]",
+    "outer_lower": "[8.1954585066466e-8 +/- 1.35e-22]"
+  },
+  {
+    "part": 8,
+    "angle_ticks": [
+      22343843,
+      22343923
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1542944252,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.181911754083614e-6 +/- 1.35e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1948881051041e-8 +/- 4.04e-22]",
+    "outer_lower": "[8.1949589065338e-8 +/- 2.94e-22]"
+  },
+  {
+    "part": 9,
+    "angle_ticks": [
+      22345275,
+      22345355
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1540567151,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.185462294881468e-6 +/- 7.80e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1943540853035e-8 +/- 1.83e-22]",
+    "outer_lower": "[8.1945934595263e-8 +/- 3.65e-22]"
+  },
+  {
+    "part": 10,
+    "angle_ticks": [
+      22346709,
+      22346789
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1538183355,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.190208177702687e-6 +/- 5.03e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1940119514724e-8 +/- 1.75e-22]",
+    "outer_lower": "[8.1940348268704e-8 +/- 3.91e-22]"
+  },
+  {
+    "part": 11,
+    "angle_ticks": [
+      22348144,
+      22348224
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1535794503,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.194069956507387e-6 +/- 3.12e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1934512386065e-8 +/- 2.31e-22]",
+    "outer_lower": "[8.1936941029401e-8 +/- 4.24e-22]"
+  },
+  {
+    "part": 12,
+    "angle_ticks": [
+      22349581,
+      22349661
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1533398901,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.199110981032829e-6 +/- 1.76e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1930389225396e-8 +/- 2.49e-22]",
+    "outer_lower": "[8.1932036832259e-8 +/- 2.86e-22]"
+  },
+  {
+    "part": 13,
+    "angle_ticks": [
+      22351019,
+      22351099
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1530998191,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.203259895709414e-6 +/- 2.16e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1925394976199e-8 +/- 2.97e-22]",
+    "outer_lower": "[8.1927997013615e-8 +/- 3.73e-22]"
+  },
+  {
+    "part": 14,
+    "angle_ticks": [
+      22352457,
+      22352537
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1528594021,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.204431421394390e-6 +/- 4.79e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1921755688284e-8 +/- 4.08e-22]",
+    "outer_lower": "[8.1922601806946e-8 +/- 6.85e-23]"
+  },
+  {
+    "part": 15,
+    "angle_ticks": [
+      22353898,
+      22353978
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1526181350,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.208846391144475e-6 +/- 3.83e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1916854467026e-8 +/- 1.59e-22]",
+    "outer_lower": "[8.1918449260483e-8 +/- 4.77e-22]"
+  },
+  {
+    "part": 16,
+    "angle_ticks": [
+      22355339,
+      22355419
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1523765172,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.210280740011905e-6 +/- 4.73e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1912624892534e-8 +/- 1.10e-22]",
+    "outer_lower": "[8.1913624637042e-8 +/- 2.89e-22]"
+  },
+  {
+    "part": 17,
+    "angle_ticks": [
+      22356782,
+      22356862
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1521342110,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.212882773688463e-6 +/- 3.48e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1908305149377e-8 +/- 1.23e-22]",
+    "outer_lower": "[8.1908877188947e-8 +/- 3.60e-22]"
+  },
+  {
+    "part": 18,
+    "angle_ticks": [
+      22358225,
+      22358305
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1518915498,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.212493426322521e-6 +/- 4.45e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1904026741211e-8 +/- 1.51e-22]",
+    "outer_lower": "[8.1904087975649e-8 +/- 1.63e-22]"
+  },
+  {
+    "part": 19,
+    "angle_ticks": [
+      22359671,
+      22359751
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1516480264,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.215330831120961e-6 +/- 1.93e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1898238153833e-8 +/- 1.57e-22]",
+    "outer_lower": "[8.1900789671895e-8 +/- 2.76e-22]"
+  },
+  {
+    "part": 20,
+    "angle_ticks": [
+      22361117,
+      22361197
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1514041429,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.215167525919762e-6 +/- 3.54e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1894859850234e-8 +/- 4.17e-22]",
+    "outer_lower": "[8.1895080643742e-8 +/- 4.04e-22]"
+  },
+  {
+    "part": 21,
+    "angle_ticks": [
+      22362565,
+      22362645
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1511595598,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.216140112412514e-6 +/- 4.55e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1889612530067e-8 +/- 4.73e-23]",
+    "outer_lower": "[8.1891227628430e-8 +/- 2.07e-22]"
+  },
+  {
+    "part": 22,
+    "angle_ticks": [
+      22364014,
+      22364094
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1509144429,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.216190771113146e-6 +/- 1.63e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1885398729788e-8 +/- 2.22e-22]",
+    "outer_lower": "[8.1886334386669e-8 +/- 3.15e-22]"
+  },
+  {
+    "part": 23,
+    "angle_ticks": [
+      22365464,
+      22365544
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1506687898,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.215301332567366e-6 +/- 1.27e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1880321015797e-8 +/- 7.03e-23]",
+    "outer_lower": "[8.1882298345119e-8 +/- 3.15e-22]"
+  },
+  {
+    "part": 24,
+    "angle_ticks": [
+      22366915,
+      22366995
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1504225978,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.213474740434632e-6 +/- 7.12e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1876195067646e-8 +/- 4.39e-22]",
+    "outer_lower": "[8.1877303813822e-8 +/- 1.87e-22]"
+  },
+  {
+    "part": 25,
+    "angle_ticks": [
+      22368368,
+      22368448
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1501756944,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.212763847741103e-6 +/- 1.65e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1871126663838e-8 +/- 4.66e-22]",
+    "outer_lower": "[8.1873238737923e-8 +/- 1.14e-22]"
+  },
+  {
+    "part": 26,
+    "angle_ticks": [
+      22369822,
+      22369902
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1499282464,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.211109228639205e-6 +/- 4.19e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1866838624783e-8 +/- 8.19e-23]",
+    "outer_lower": "[8.1868386573364e-8 +/- 4.04e-22]"
+  },
+  {
+    "part": 27,
+    "angle_ticks": [
+      22371277,
+      22371357
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1496802512,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.208497044947570e-6 +/- 6.17e-23]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1862836536942e-8 +/- 4.78e-22]",
+    "outer_lower": "[8.1863241744091e-8 +/- 4.55e-22]"
+  },
+  {
+    "part": 28,
+    "angle_ticks": [
+      22372733,
+      22372813
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1494317062,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.204935438845250e-6 +/- 5.98e-24]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1858318274587e-8 +/- 1.64e-22]",
+    "outer_lower": "[8.1858606365422e-8 +/- 3.44e-22]"
+  },
+  {
+    "part": 29,
+    "angle_ticks": [
+      22374191,
+      22374271
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1491824376,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.202475871182667e-6 +/- 1.56e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1853523052013e-8 +/- 4.03e-23]",
+    "outer_lower": "[8.1854234932838e-8 +/- 3.54e-22]"
+  },
+  {
+    "part": 30,
+    "angle_ticks": [
+      22375650,
+      22375730
+    ],
+    "ticks_per_nanoturn": 10000000,
+    "phase_ticks": 1489326132,
+    "phase_ticks_per_radian": 10000000000,
+    "phase_box_radius": "1e-9",
+    "gauge_residual_upper": "[3.199046237329005e-6 +/- 3.09e-22]",
+    "stricter_than_1e5": true,
+    "inner_upper": "[-8.1849255018238e-8 +/- 3.71e-22]",
+    "outer_lower": "[8.1849329594484e-8 +/- 2.79e-22]"
+  }
+]
