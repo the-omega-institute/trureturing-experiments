@@ -1,0 +1,104 @@
+{
+  "input_sha256": {
+    "ch39-fixed-angle-top-exact-gauge-density.json": "b1be6ba210ac06a779be036f6d72889afe0261ebb476f9a673584c8f8bb90f9b",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-kernel-wilson-density.json": "17eef961e9e6f8be715cf9a1d48d3b4bda26c859379c5bdc6b68d2da06c29534"
+  },
+  "haar_tick_denominator": 1000000000000000000000000000000,
+  "top_input_interval": [
+    "0.8573",
+    "0.8659"
+  ],
+  "first_clock_intervals": [
+    [
+      "0.005",
+      "0.495"
+    ],
+    [
+      "0.505",
+      "0.995"
+    ]
+  ],
+  "first_clock_measure": "49/50",
+  "native_disjoint_union_haar_ticks": [
+    4707404868455803,
+    4707404868455817
+  ],
+  "cases": [
+    {
+      "branch": "middle",
+      "pair": [
+        29,
+        443
+      ],
+      "absolute_nanoturns": [
+        "6.824",
+        "6.826"
+      ],
+      "reflected_angle_length_turns": "1/250000000000",
+      "gauge_scale_interval_gev": [
+        375197532671872,
+        375265401856128
+      ],
+      "phase_length_ticks_1e21": [
+        1074960098018200502,
+        1074960098018202621
+      ],
+      "native_haar_ticks": [
+        4213843584231345,
+        4213843584231355
+      ],
+      "both_windows_one_fixed_kernel_haar_ticks": [
+        6320765376347018,
+        6320765376347032
+      ],
+      "calibration_ordinal": 9246927185,
+      "calibration_signed_nanoturn_ticks": [
+        -68151340017,
+        -68151340016
+      ]
+    },
+    {
+      "branch": "low",
+      "pair": [
+        31,
+        389
+      ],
+      "absolute_nanoturns": [
+        "2.235",
+        "2.236"
+      ],
+      "reflected_angle_length_turns": "1/500000000000",
+      "gauge_scale_interval_gev": [
+        365486041087872,
+        365543351296128
+      ],
+      "phase_length_ticks_1e21": [
+        251816981747172212,
+        251816981747174414
+      ],
+      "native_haar_ticks": [
+        493561284224457,
+        493561284224462
+      ],
+      "both_windows_one_fixed_kernel_haar_ticks": [
+        1480683852673372,
+        1480683852673386
+      ],
+      "calibration_ordinal": 17407131733,
+      "calibration_signed_nanoturn_ticks": [
+        -22216243302,
+        -22216243301
+      ]
+    }
+  ],
+  "finite_prefix_exclusion": {
+    "height_cap": 100000000,
+    "positive_zero_count_with_multiplicity": 248008025,
+    "census_radius_turns": "5.78e-8",
+    "number_of_census_candidate_ordinals": 17,
+    "both_windows_angle_hit_count": 0,
+    "gap_from_census_candidates_to_new_windows_nanoturns_at_least": "723319287/2000000000",
+    "angle_tick_denominator_per_nanoturn": 10000000000
+  }
+}
