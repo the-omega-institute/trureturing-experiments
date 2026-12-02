@@ -44,7 +44,7 @@ def verify_source(name, digest):
     require(sha256((HERE / name).read_bytes()).hexdigest() == digest, name)
 
 
-def gap_and_exposure_bound(max_charge):
+def exposure_constants():
     gram = run_path(str(HERE / f"{GRAM}.py"))
     spectrum = run_path(str(HERE / f"{SPECTRUM}.py"))
     window = run_path(str(HERE / f"{WINDOW}.py"))
@@ -69,12 +69,6 @@ def gap_and_exposure_bound(max_charge):
     gram_ceiling = (3 * gap_at_h).exp() * theta_upper(3) + 4 * gap_at_h
     require(gram_ceiling < ball("1.985"), "Gram inequality excludes s(h) <= 0.12")
 
-    radius = ball(F(1, 1000))
-    root_shift = max_charge * radius * ball(norm_squared).sqrt()
-    require(root_shift < gap_at_h.sqrt(), "the shifted square root stays positive")
-    gap = (gap_at_h.sqrt() - root_shift)**2
-    require(gap > ball("0.11419"), "whole-band gap > 0.11419")
-
     theta_one = (1 + 2 / (arb(1).exp() - 1))**4
     require(theta_one < 25, "Theta_0(1) < 25")
     theta_five = ball("1.025")
@@ -89,19 +83,12 @@ def gap_and_exposure_bound(max_charge):
         sqrt_five * 25 / pi**2 - 1
     )
     middle = (4 * 25 + 55 * theta_five) / pi**2
-    late = trace_five * (-55 * gap).exp() / (60 * gap)
-    exposure = 4 * pi**2 * (max_charge * radius)**2 * (early + middle) + late
-    eta = ball("0.030319")
-    require(exposure < eta, "uniform single-tower exposure difference < 0.030319")
-    print(f"band squared gap formula = {gap.str(18)} > 0.11419")
     print(f"winding integral upper bounds on (0,1] and [1,60] = "
           f"{early.str(18)}, {middle.str(18)}")
-    print(f"late exposure bound = {late.str(18)}")
-    print(f"combined exposure bound = {exposure.str(18)} < 0.030319")
-    return eta
+    return gap_at_h.sqrt(), ball(norm_squared).sqrt(), 4 * pi**2 * (early + middle), trace_five
 
 
-def check_gauge_bound(model, weights, eta):
+def check_gauge_bound(model, constants):
     dot = model["dot"]
     j = model["J_PROJECTOR"]
     beta = model["SM"]
@@ -109,6 +96,10 @@ def check_gauge_bound(model, weights, eta):
     require(span > 0 and j == (beta[1] - beta[2], -span, beta[0] - beta[1]),
             "the source scalar projection and the spread normalization agree")
     require(sum(j) == dot(j, beta) == 0, "the scalar projection kills shifts and running")
+    fields = model["FIELDS"]
+    weights = tuple(model["dirac_weights"](q, color, weak) for _, q, color, weak in fields)
+    require(tuple(q for _, q, _, _ in fields) == (1, -4, 2, -3, 6),
+            "original five-tower charges in Q,U,D,L,E order")
     totals = tuple(map(sum, zip(*weights, strict=True)))
     require(totals == (F(8, 3),) * 3 and all(w >= 0 for row in weights for w in row),
             "the five Dirac weights in each gauge component sum to 8/3")
@@ -126,16 +117,28 @@ def check_gauge_bound(model, weights, eta):
     require(ball("239515599633069") < mu < ball("239515599633072"),
             "the exact-degeneracy optimal scale is reproduced")
 
-    spread_floor = reference_spread - 8 * eta / (3 * pi)
-    require(spread_floor > ball("3.63029"), "the common-shift error leaves spread > 3.63029")
-    projected_weight = sum(abs(dot(j, row)) for row in weights)
-    require(projected_weight == F(536, 15), "sum of absolute projected Dirac weights")
-    projected_floor = reference_spread - ball(projected_weight / span) * eta / (2 * pi)
-    require(projected_floor > ball("3.6404"), "the direct projection leaves spread > 3.6404")
+    projected_weights = tuple(dot(j, row) for row in weights)
+    require(projected_weights == tuple(F(n, 15) for n in (-180, 134, 88, -88, 46)),
+            "signed projections of the original five Dirac weights")
     print(f"published d=0 spread = {reference_spread.str(21)}")
     print(f"published d=0 optimal mu/GeV = {mu.str(21)}")
-    print(f"band spread floor, common-shift bound = {spread_floor.str(18)} > 3.63029")
-    print(f"band spread floor, direct projection = {projected_floor.str(18)} > 3.6404")
+
+    root_gap, direction_norm, winding_coefficient, trace_five = constants
+    for radius, target in ((F(1, 1000), "3.65158437"), (F(1, 40), "1.08486024")):
+        projected_error = arb(0)
+        for (name, charge, _, _), weight in zip(fields, projected_weights, strict=True):
+            charge_radius = ball(abs(charge) * radius)
+            shifted_root = root_gap - direction_norm * charge_radius
+            require(shifted_root > 0, f"{name}: the shifted square root stays positive")
+            gap = shifted_root**2
+            late = trace_five * (-55 * gap).exp() / (60 * gap)
+            exposure = winding_coefficient * charge_radius**2 + late
+            projected_error += ball(abs(weight)) * exposure
+            print(f"r={radius} {name} q={charge:+d}: g_q={gap.str(15)}, "
+                  f"exposure bound={exposure.str(15)}")
+        spread_floor = reference_spread - projected_error / (2 * pi * ball(span))
+        require(spread_floor > ball(target), f"r={radius}: spread > {target}")
+        print(f"r={radius} spread floor = {spread_floor.str(21)} > {target}")
 
 
 def main():
@@ -144,11 +147,7 @@ def main():
     ctx.prec = 192
     ctx.threads = 1
     model = run_path(str(HERE / f"{MODEL}.py"))
-    weights = [model["dirac_weights"](q, color, weak)
-               for _, q, color, weak in model["FIELDS"]]
-    max_charge = max(abs(q) for _, q, _, _ in model["FIELDS"])
-    require(max_charge == 6 and len(weights) == 5, "the original five-tower field table")
-    check_gauge_bound(model, weights, gap_and_exposure_bound(max_charge))
+    check_gauge_bound(model, exposure_constants())
 
 
 if __name__ == "__main__":
