@@ -9,6 +9,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
 | 两枚已通过规范容差的实际零点共用一个整数味角色，最短需要多大系数？ | 对固定双钟基下的最大系数范数，两枚各自的六面味读数相对误差均小于千分之一时，最小值为 121565。本原角色的最小值为 121567。整数系数仍由读数选定。 | [六面逆像、整数穷举与两编号复算](replay/ch39-two-gauge-zeros-minimal-flavor-character.md) |
+| 固定两枚全顶带编号，只改变原差钟的有界中性函数，最低 Fourier 次数是多少？ | 对整圆 \( |p|\le1\)、\(p(0)=1\) 和固定六面坐标 \(c=A p(2\pi d)\)，两枚的 \(U,J\) 均满足相对千分之一时的最小次数为 254897。交错比较排除所有更低次数，单一余弦在两个完整钟盒上达到。从同一物理作用导出该函数仍是开放问题。 | [锐次数证明与两盒复算](replay/ch39-native-neutral-fourier-degree.md) |
 | 原生七权连续 Dirac 塔能改变三支的一圈耦合差吗？ | 平凡 SM 联络使味基本和对偶的两种手征全谱分别相等，完整家族塔的一圈差恒为零。外尔家族的两圈纯规范增量投影秩为二。沿第三坐标圆加 \(1/30\) 周的平坦 SM 中心 Wilson 线保持三个手征零模，并使 \(e^c,L\) 先后在两个独立方向开启。对同源双钟的全正谱固有时行列式，匹配 1 TeV 耦合要求额外 \(L\) 双重态的质量小于 \(1.84\times10^{-19}M_{\rm KK}\)。 | [等谱、精确迹和 Wilson 线见证](replay/ch39-native-dirac-tower-gauge-threshold-projection.md) · [固定七分之一周角色时两枚零点的十一层比较](replay/ch39-native-hypercharge-flat-first-tower-thresholds.md) · [整环面质量界与两个有限见证](replay/ch39-source-clock-gauge-mismatch-light-mode.md) |
 | 原壳双钟接入平坦 SM 中心角色后，相对全塔行列式能取哪些规范差？ | 指定一圈 KK 匹配下，两项差有 22 个非原点对数奇点，仅沿四个方向逃向无穷远，每个方向均含仿射半直线。消尺度标量取遍实数，实际零点的采样值稠密。 | [解析行列式、奇点和值域](replay/ch39-source-clock-dirac-threshold-range.md) · [实际零点的正负共振尾与精确衰减指数](replay/ch39-actual-zero-native-gauge-threshold-resonance-density.md) |
 | 一份不可约味联络能在七个权上同时留下三重手征核吗？ | 在标记四环面上，以稳定丛构造光滑不可约、自对偶的 $SU(3)$ 味联络。标准迹给逐点零应力。取平凡标准模型联络时，七权在全部 16 种自旋结构上均有核 $(3,0)$。 | [稳定丛、手征消失与整数复算](replay/ch39-native-nonabelian-instanton-three-modes.md) |
