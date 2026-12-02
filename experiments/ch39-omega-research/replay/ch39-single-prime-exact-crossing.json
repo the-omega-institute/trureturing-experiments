@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "witness_count": 8,
+    "checked_boxes": 6405,
+    "smallest_found_ordinal": 73872423533
+  },
+  "top_faces": {
+    "part": 15,
+    "angle_numerator": [
+      223530,
+      223550
+    ],
+    "denominator_nanoturns": 100000,
+    "top_endpoints": [
+      "0.8573",
+      "0.8659"
+    ],
+    "d12_at_d13_zero": [
+      [
+        "[-5.334697785022666e-5 +/- 3.64e-23]",
+        "[-3.340131202370042e-5 +/- 2.32e-21]"
+      ],
+      [
+        "[3.610601879271640e-5 +/- 1.42e-21]",
+        "[5.607374728382679e-5 +/- 3.92e-21]"
+      ]
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "opposite_faces": true
+  },
+  "coherent_phase": {
+    "shift_ticks": 1526077464,
+    "shift_denominator": 10000000000,
+    "phase_coordinate_radius": "1e-8",
+    "inside_upper": "[-2.243219738244020e-6 +/- 2.50e-22]",
+    "outside_lower": "[2.243214344146109e-6 +/- 2.07e-22]"
+  },
+  "search_parts": [
+    {
+      "part": 1,
+      "ranked": 279,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 2,
+      "ranked": 528,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 3,
+      "ranked": 768,
+      "tried": 53,
+      "witness": {
+        "ordinal": 73872423533,
+        "winding": 196024068,
+        "sign": -1,
+        "prime": 2,
+        "height": "[22121598623.1218532246096 +/- 2.03e-16]",
+        "inner_upper": "[-2.90711952297960e-6 +/- 2.19e-21]",
+        "outer_lower": "[1.60631966835790e-6 +/- 3.30e-21]",
+        "first_clock_distance": "[6.170844e-5 +/- 3.42e-12]",
+        "detuning": "[3.02045167e-15 +/- 9.43e-24]"
+      }
+    },
+    {
+      "part": 4,
+      "ranked": 1027,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 5,
+      "ranked": 1276,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 6,
+      "ranked": 1531,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 7,
+      "ranked": 1762,
+      "tried": 130,
+      "witness": {
+        "ordinal": 150132307664,
+        "winding": 385923819,
+        "sign": 1,
+        "prime": 2,
+        "height": "[43552059245.2130117410668 +/- 1.34e-14]",
+        "inner_upper": "[-1.73776804360911e-6 +/- 3.18e-22]",
+        "outer_lower": "[2.77573889530547e-6 +/- 9.93e-22]",
+        "first_clock_distance": "[7.266389e-5 +/- 2.04e-12]",
+        "detuning": "[-4.4310803e-16 +/- 6.42e-24]"
+      }
+    },
+    {
+      "part": 8,
+      "ranked": 2029,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 9,
+      "ranked": 2267,
+      "tried": 97,
+      "witness": {
+        "ordinal": 203934358955,
+        "winding": 517231746,
+        "sign": -1,
+        "prime": 2,
+        "height": "[58370348074.5549094619506 +/- 1.58e-14]",
+        "inner_upper": "[-1.52396301943435e-6 +/- 4.74e-21]",
+        "outer_lower": "[2.98955630635128e-6 +/- 2.13e-21]",
+        "first_clock_distance": "[4.022847e-5 +/- 4.95e-12]",
+        "detuning": "[1.69722605e-15 +/- 4.44e-24]"
+      }
+    },
+    {
+      "part": 10,
+      "ranked": 2528,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 11,
+      "ranked": 2762,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 12,
+      "ranked": 3023,
+      "tried": 136,
+      "witness": {
+        "ordinal": 279131519479,
+        "winding": 698397908,
+        "sign": 1,
+        "prime": 2,
+        "height": "[78815210589.3940747543738 +/- 4.88e-14]",
+        "inner_upper": "[-1.99160979163028e-6 +/- 3.31e-21]",
+        "outer_lower": "[2.52188246647024e-6 +/- 4.98e-21]",
+        "first_clock_distance": "[4.2720510e-5 +/- 8.11e-13]",
+        "detuning": "[-2.6124168e-16 +/- 5.50e-24]"
+      }
+    },
+    {
+      "part": 13,
+      "ranked": 3267,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 14,
+      "ranked": 3519,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 15,
+      "ranked": 3771,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 16,
+      "ranked": 4006,
+      "tried": 100,
+      "witness": {
+        "ordinal": 379894966821,
+        "winding": 938074282,
+        "sign": 1,
+        "prime": 2,
+        "height": "[105863034865.140714458046 +/- 3.31e-13]",
+        "inner_upper": "[-1.32844511786912e-6 +/- 3.48e-21]",
+        "outer_lower": "[3.18508553527802e-6 +/- 3.88e-21]",
+        "first_clock_distance": "[2.247856e-5 +/- 3.48e-12]",
+        "detuning": "[-2.74140723e-15 +/- 4.43e-24]"
+      }
+    },
+    {
+      "part": 17,
+      "ranked": 4279,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 18,
+      "ranked": 4512,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 19,
+      "ranked": 4769,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 20,
+      "ranked": 5007,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 21,
+      "ranked": 5265,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 22,
+      "ranked": 5516,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 23,
+      "ranked": 5759,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 24,
+      "ranked": 5997,
+      "tried": 1,
+      "witness": {
+        "ordinal": 565079429713,
+        "winding": 1372203059,
+        "sign": 1,
+        "prime": 2,
+        "height": "[154855093103.332806988958 +/- 1.81e-13]",
+        "inner_upper": "[-2.42554095345927e-6 +/- 2.00e-22]",
+        "outer_lower": "[2.08792616443666e-6 +/- 1.07e-21]",
+        "first_clock_distance": "[5.58941e-7 +/- 7.75e-13]",
+        "detuning": "[-1.66376632e-15 +/- 5.02e-24]"
+      }
+    },
+    {
+      "part": 25,
+      "ranked": 6264,
+      "tried": 133,
+      "witness": {
+        "ordinal": 608023543041,
+        "winding": 1471979554,
+        "sign": -1,
+        "prime": 2,
+        "height": "[166115014382.043634452909 +/- 2.81e-14]",
+        "inner_upper": "[-3.46256312854603e-6 +/- 6.52e-22]",
+        "outer_lower": "[1.05084388213570e-6 +/- 2.56e-22]",
+        "first_clock_distance": "[1.8275582e-5 +/- 7.76e-13]",
+        "detuning": "[-1.545898812e-15 +/- 8.12e-25]"
+      }
+    },
+    {
+      "part": 26,
+      "ranked": 6511,
+      "tried": 35,
+      "witness": {
+        "ordinal": 616955958883,
+        "winding": 1492697116,
+        "sign": 1,
+        "prime": 2,
+        "height": "[168453021115.979556886368 +/- 2.46e-13]",
+        "inner_upper": "[-3.01085777537249e-6 +/- 4.42e-21]",
+        "outer_lower": "[1.50257540571944e-6 +/- 1.98e-21]",
+        "first_clock_distance": "[5.38672e-6 +/- 2.99e-12]",
+        "detuning": "[2.845554187e-15 +/- 8.65e-25]"
+      }
+    },
+    {
+      "part": 27,
+      "ranked": 6755,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 28,
+      "ranked": 7007,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 29,
+      "ranked": 7254,
+      "tried": 260,
+      "witness": null
+    },
+    {
+      "part": 30,
+      "ranked": 7512,
+      "tried": 260,
+      "witness": null
+    }
+  ]
+}
