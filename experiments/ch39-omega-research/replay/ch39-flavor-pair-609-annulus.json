@@ -1,0 +1,171 @@
+{
+  "ordinal": 9246927185,
+  "arb_bits": 256,
+  "source_sha256": {
+    "ch39-flavor-pair-609-vacuum.py": "a5a8e9009009e827e3249d0d026753522556ce2f02af21949d37937679b0ff1c",
+    "ch39-c5-wall-angle-all-scale.py": "1014a2902d46dc581d229c0875af5df2d7c34e1b921710662c9d77867a088aef"
+  },
+  "first_clock_ticks_per_turn": 1000000000000000000000000000000,
+  "first_clock_ticks": [
+    683222517733280544682725457645,
+    683222517733280544682730822235
+  ],
+  "dynamics_if_stationary": {
+    "route": {
+      "primes": [
+        29,
+        443
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "marks_senders_receivers": [
+        609,
+        21,
+        29
+      ]
+    },
+    "candidate_signed_angle_ticks": [
+      -6815134001655354680532,
+      -6815134001655353955765
+    ],
+    "angle_ticks_per_turn": 1000000000000000000000000000000,
+    "conditional_stiffness_ticks": [
+      12292077917927,
+      12292077918031
+    ],
+    "reading_ticks_per_unit": 1000000000000,
+    "energy_ticks_per_M0_fourth": 1000000000000000000000000,
+    "candidate_statistical_slope_ticks": [
+      -8377215817017,
+      -8377215816946
+    ],
+    "slope_ticks_per_unit": 100000000000000000000,
+    "candidate_statistical_second_ticks": [
+      10878390913004,
+      10878392619686
+    ],
+    "matter_curvature_error_from_k_ticks": 1248,
+    "negative_branch_cells": [
+      {
+        "nanoturn_endpoints": [
+          "-69/10",
+          "-13709/2000"
+        ],
+        "curvature_lower_ticks": 794229218955
+      },
+      {
+        "nanoturn_endpoints": [
+          "-13709/2000",
+          "-6809/1000"
+        ],
+        "curvature_lower_ticks": 771029425140
+      },
+      {
+        "nanoturn_endpoints": [
+          "-6809/1000",
+          "-13527/2000"
+        ],
+        "curvature_lower_ticks": 747880206303
+      },
+      {
+        "nanoturn_endpoints": [
+          "-13527/2000",
+          "-3359/500"
+        ],
+        "curvature_lower_ticks": 724782410397
+      }
+    ],
+    "negative_branch_curvature_lower_ticks": 724782410397,
+    "mirror_minus_candidate_energy_ticks": [
+      1892469,
+      1892470
+    ],
+    "positive_endpoint_gap_ticks": [
+      [
+        2186725,
+        2186726
+      ],
+      [
+        1635960,
+        1635961
+      ]
+    ],
+    "positive_branch_gap_lower_ticks": 1585065
+  },
+  "fixed_scale_gauge": {
+    "stop_log_mu_over_1TeV": "26.6508",
+    "gauge_input": [
+      "0.467453",
+      "0.63811",
+      "1.0583"
+    ],
+    "top_band": [
+      "0.8573",
+      "0.8659"
+    ],
+    "limit": "0.001",
+    "finite_grid_spread_error_strict_upper": "4e-8",
+    "candidate_full_top_spread_upper_ticks_before_grid": 309078566,
+    "trial_signed_nanoturn": "10.5",
+    "trial_full_top_spread_lower_ticks_after_grid": 85041266299,
+    "full_top_pass_abs_nanoturns": [
+      "6.782",
+      "6.867"
+    ],
+    "full_top_pass_spread_upper_ticks_after_grid": 994418697,
+    "zero_layer_derivative_rows": [
+      "D12",
+      "D23",
+      "D13"
+    ],
+    "zero_layer_nanoturn_derivative_ticks": [
+      [
+        15853180138,
+        24156867331
+      ],
+      [
+        108493427,
+        4203844688
+      ],
+      [
+        15961673551,
+        28360712032
+      ]
+    ],
+    "zero_layer_log_top_squared_derivative_ticks": [
+      [
+        2238893380,
+        2362302833
+      ],
+      [
+        -6810496283,
+        -6538956610
+      ],
+      [
+        -4571602902,
+        -4176653778
+      ]
+    ],
+    "excluded_from_full_top_subset": [
+      {
+        "abs_nanoturns": [
+          "6.718",
+          "6.781"
+        ],
+        "failing_top": "0.8659",
+        "spread_lower_ticks_after_grid": 1000894871
+      },
+      {
+        "abs_nanoturns": [
+          "6.868",
+          "6.900"
+        ],
+        "failing_top": "0.8573",
+        "spread_lower_ticks_after_grid": 1016547011
+      }
+    ],
+    "reading_ticks_per_unit": 1000000000000
+  }
+}
