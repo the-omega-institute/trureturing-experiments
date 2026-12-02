@@ -1,0 +1,201 @@
+{
+  "source_commit": "9e1ba9669437ea0ed628ef220e1b6e9b4ac83bf3",
+  "source_certificate_sha256": "a5c3edbb01c5f8d95437aefb3293f87119a844c2c462ebe1878382cae537324e",
+  "source_readout_enclosure_denominator": 1000000000000000000,
+  "kernels": [
+    {
+      "ordinal": 9246927185,
+      "primes": [
+        29,
+        443
+      ],
+      "character_exponents_u_c_t": [
+        2,
+        1,
+        0
+      ],
+      "kernel_a_b_c_d": [
+        8,
+        -6,
+        -29,
+        192
+      ],
+      "determinant": 659,
+      "minimum_channels": 3,
+      "minimum_component_bound_at_minimum_channels": 7,
+      "gaussian_factor_real_imag_pairs": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            7,
+            7
+          ],
+          [
+            -5,
+            2
+          ],
+          [
+            -7,
+            4
+          ]
+        ]
+      ],
+      "bounded_solution_counts_after_first_row_normalization": {
+        "6": 0,
+        "7": 5
+      },
+      "determinant_prime_obstruction_at_every_positive_integer_scale": true,
+      "role_constraints": {
+        "in_C3_role_triangle": false,
+        "in_C4_role_diamond": true,
+        "equal_constant_modulus_19_state_remainder": 181
+      },
+      "published_zero_count_at_outer_endpoints": [
+        9246927184,
+        9246927185
+      ],
+      "published_height_dyadic_endpoints": [
+        [
+          62011972994676036847818796853581479563263,
+          -104
+        ],
+        [
+          62011972994676036847818796853583138455553,
+          -104
+        ]
+      ],
+      "published_readouts_times_denominator": {
+        "theta12": [
+          226292746344515719,
+          226292746344515720
+        ],
+        "theta23": [
+          42370130893816751,
+          42370130893816752
+        ],
+        "theta13": [
+          3828256047767350,
+          3828256047767351
+        ],
+        "delta": [
+          1128995069874625089,
+          1128995069874625251
+        ],
+        "rho": [
+          401704752353502,
+          401704752353503
+        ],
+        "J": [
+          32021039200101,
+          32021039200102
+        ]
+      }
+    },
+    {
+      "ordinal": 17407131733,
+      "primes": [
+        31,
+        389
+      ],
+      "character_exponents_u_c_t": [
+        2,
+        1,
+        0
+      ],
+      "kernel_a_b_c_d": [
+        22,
+        -51,
+        -67,
+        530
+      ],
+      "determinant": 4570,
+      "minimum_channels": 2,
+      "minimum_component_bound_at_minimum_channels": 15,
+      "gaussian_factor_real_imag_pairs": [
+        [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            14
+          ],
+          [
+            -15,
+            -10
+          ]
+        ]
+      ],
+      "bounded_solution_counts_after_first_row_normalization": {
+        "14": 0,
+        "15": 2
+      },
+      "determinant_prime_obstruction_at_every_positive_integer_scale": false,
+      "role_constraints": {
+        "in_C3_role_triangle": true,
+        "in_C4_role_diamond": false,
+        "equal_constant_modulus_19_state_remainder": 5950
+      },
+      "published_zero_count_at_outer_endpoints": [
+        17407131732,
+        17407131733
+      ],
+      "published_height_dyadic_endpoints": [
+        [
+          226309740575967621998849381587407727919103,
+          -105
+        ],
+        [
+          226309740575967621998849381587409045274625,
+          -105
+        ]
+      ],
+      "published_readouts_times_denominator": {
+        "theta12": [
+          226243550219453501,
+          226243550219453502
+        ],
+        "theta23": [
+          43128200469251987,
+          43128200469251988
+        ],
+        "theta13": [
+          3827167389136075,
+          3827167389136076
+        ],
+        "delta": [
+          1161706904915845381,
+          1161706904915845442
+        ],
+        "rho": [
+          396324265883733,
+          396324265883734
+        ],
+        "J": [
+          33063189291900,
+          33063189291901
+        ]
+      }
+    }
+  ]
+}
