@@ -1,0 +1,283 @@
+{
+  "absolute_angle_closed_interval_nanoturns": [
+    "93.3795",
+    "93.4153"
+  ],
+  "angle_difference_nanoturn_ticks": [
+    35697055641162,
+    35697055641163
+  ],
+  "arithmetic": {
+    "1665780304": {
+      "first_clock_ticks": [
+        972137368998545,
+        972137368998546
+      ],
+      "height_dyadics": [
+        [
+          93196380175018943579631194317703351,
+          -87
+        ],
+        [
+          2982284165600606194548198218166507233,
+          -92
+        ]
+      ],
+      "height_ticks": [
+        602267490944507924190745,
+        602267490944507924190746
+      ],
+      "inner_hardy_signs": [
+        1,
+        -1
+      ],
+      "signed_angle_nanoturn_ticks": [
+        -93379535539835913,
+        -93379535539835912
+      ],
+      "strip_counts": [
+        1665780303,
+        1665780304
+      ]
+    },
+    "2852211511": {
+      "first_clock_ticks": [
+        660822441228651,
+        660822441228652
+      ],
+      "height_dyadics": [
+        [
+          310068126055256540103252196749042973,
+          -88
+        ],
+        [
+          2480545008442052320826017573992343785,
+          -91
+        ]
+      ],
+      "height_ticks": [
+        1001884150170142599467515,
+        1001884150170142599467516
+      ],
+      "inner_hardy_signs": [
+        -1,
+        1
+      ],
+      "signed_angle_nanoturn_ticks": [
+        93415232595477074,
+        93415232595477075
+      ],
+      "strip_counts": [
+        2852211510,
+        2852211511
+      ]
+    }
+  },
+  "contrast": {
+    "1665780304": {
+      "endpoints": {
+        "0.8576": {
+          "full_D12_faces_ticks": [
+            [
+              13472531553670,
+              13507560902215
+            ],
+            [
+              -13396635963701,
+              -13361606615156
+            ]
+          ],
+          "full_residual_ticks": [
+            3440365878,
+            3499423186
+          ],
+          "full_root_scale_gev": [
+            482994418185200,
+            482994438401401
+          ],
+          "full_root_time_ticks": [
+            26903270933980281,
+            26903270975835342
+          ]
+        },
+        "0.8579": {
+          "full_D12_faces_ticks": [
+            [
+              13474184793130,
+              13509214242155
+            ],
+            [
+              -13394982211171,
+              -13359952762146
+            ]
+          ],
+          "full_residual_ticks": [
+            -2844675816,
+            -2785617419
+          ],
+          "full_root_scale_gev": [
+            482995347050258,
+            482995367266882
+          ],
+          "full_root_time_ticks": [
+            26903272857116719,
+            26903272898972576
+          ]
+        }
+      },
+      "open_top_bracket": [
+        "0.8576",
+        "0.8579"
+      ]
+    },
+    "2852211511": {
+      "endpoints": {
+        "0.8649": {
+          "full_D12_faces_ticks": [
+            [
+              13430445949342,
+              13465476669663
+            ],
+            [
+              -13438739214653,
+              -13403708494332
+            ]
+          ],
+          "full_residual_ticks": [
+            2133326349,
+            2192366525
+          ],
+          "full_root_scale_gev": [
+            482970773005925,
+            482970793215111
+          ],
+          "full_root_time_ticks": [
+            26903221977393656,
+            26903222019236240
+          ]
+        },
+        "0.8652": {
+          "full_D12_faces_ticks": [
+            [
+              13432136560589,
+              13467167388430
+            ],
+            [
+              -13437048061749,
+              -13402017233908
+            ]
+          ],
+          "full_residual_ticks": [
+            -4292971296,
+            -4233930831
+          ],
+          "full_root_scale_gev": [
+            482971722826843,
+            482971743036151
+          ],
+          "full_root_time_ticks": [
+            26903223944013661,
+            26903223985856416
+          ]
+        }
+      },
+      "open_top_bracket": [
+        "0.8649",
+        "0.8652"
+      ]
+    }
+  },
+  "contrast_initial_g3": "1.058303",
+  "contrast_maximum_step": "1/32",
+  "full_residual_difference_ticks": [
+    152202966713,
+    154332278000
+  ],
+  "heat_tail": {
+    "dirac_heat_tail_upper": "1.1e-20",
+    "gauge_row_forcing_in_1e-24_ticks": [
+      4667,
+      5093,
+      5274,
+      7893,
+      5530
+    ],
+    "gauge_row_heat_coefficient_norm_upper": [
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    "minimum_heat_parameter": 400,
+    "scalar_heat_tail_upper": "8.4e-172",
+    "top_row_direct_forcing": 0
+  },
+  "initial_g1_g2": [
+    "0.467453",
+    "0.63811"
+  ],
+  "initial_g3_closed_interval": [
+    "1.0553",
+    "1.0613"
+  ],
+  "initial_y_top_closed_interval": [
+    "0.8573",
+    "0.8659"
+  ],
+  "ordinals_in_difference_order": [
+    2852211511,
+    1665780304
+  ],
+  "physical_window_gev": [
+    10000000000000,
+    1000000000000000
+  ],
+  "sources": {
+    "ch39-adjacent-fixed-kk-coupled-two-loop-threshold-flow.py": "1eb4217abf64e6b6be38a20cf39a8ce4355d8a4163844f3d20b2d48e8dd4d883",
+    "ch39-outer-actual-zero-exact-gauge.py": "d7bb1df1514b3441820859ecd08380d30524cf5d4feb330502957dec4fe278c4"
+  },
+  "taylor_order": 5,
+  "tick_denominator": 1000000000000000,
+  "time_center": "538064129/20000000",
+  "time_face_half_width": "1/64",
+  "whole_rectangle": {
+    "full_D12_faces_ticks": [
+      [
+        11119656864006,
+        15817174665479
+      ],
+      [
+        -15749493986360,
+        -11051976184887
+      ]
+    ],
+    "full_residual_error_upper_ticks": 12,
+    "full_residual_ticks": [
+      -69643375590898,
+      68793484722703
+    ],
+    "full_root_scale_gev": [
+      481675723767808,
+      484292398088192
+    ],
+    "full_root_time_ticks": [
+      26900536972215718,
+      26905954658895271
+    ],
+    "full_window_D12_rate_upper_ticks": -857843929222694,
+    "truncated_D12_angle_ticks": [
+      -2335970788933,
+      -2301031351172
+    ],
+    "truncated_D23_angle_ticks": [
+      2002017689730,
+      2025616896803
+    ],
+    "truncated_angle_derivative_ticks": [
+      4263740076382,
+      4323389567967
+    ]
+  },
+  "whole_rectangle_maximum_step": "1/16"
+}
