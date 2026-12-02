@@ -1,4 +1,4 @@
-"""Least fair-bit budget at 3008 exposures with unrestricted exact-count preselection.
+"""Minimum fair-bit budget and the counts forced on every optimal five-bit selection.
 
 From the replay directory, use python-flint 0.9.0 and run
     python3 native-binary-decisions/shell_triangle_preselection_bits.py .
@@ -9,6 +9,36 @@ from math import lcm
 
 import shell_triangle_fair_budget as bounds
 from shell_triangle_count_bits import conditional_readings, MAX_EXPOSURES
+
+
+def check_five_bit_counts(settings):
+    """Bound the ticket counts and their lengths for every passing five-bit menu."""
+    # Each row bounds L from above and D from below, in exact half-window units.
+    assert set(settings) == {17, 18, 19}
+    max_l = {k: max(score for _, score, _ in rows) for k, rows in settings.items()}
+    min_d = {k: min(excess for _, _, excess in rows) for k, rows in settings.items()}
+    survivors = []
+    for n17 in range(33):
+        for n19 in range(33 - n17):
+            counts = {17: n17, 18: 32 - n17 - n19, 19: n19}
+            if (sum(counts[k] * max_l[k] for k in counts) > 0
+                    and sum(counts[k] * min_d[k] for k in counts) < 0):
+                survivors.append((n17, counts[18], n19))
+    assert survivors == [(3, 29, 0)], survivors
+    print("five-bit ticket counts for 17, 18 and 19 destructive readings", survivors[0])
+
+    # A pass has positive total L - D/200. Each missing exposure on a
+    # count-18 ticket reduces the upper bound by at least the minimum slope.
+    def upper_scores(k):
+        return {n: score - excess / 200 for n, score, excess in settings[k]}
+    scores17 = upper_scores(17)
+    scores18 = upper_scores(18)
+    top = scores18[MAX_EXPOSURES]
+    penalty = min((top - score) / (MAX_EXPOSURES - n) for n, score in scores18.items()
+                  if n < MAX_EXPOSURES)
+    available = 3 * max(scores17.values()) + 29 * top
+    assert penalty > 0 and 0 < available < 18 * penalty
+    print("total exposure shortfall on the 29 count-18 tickets is at most 17")
 
 
 def exclude_sixteen_tickets():
@@ -41,6 +71,7 @@ def exclude_sixteen_tickets():
     floor18 = Fraction("0.00288")
     assert 2 * bad17 + 14 * ceiling < 0
     assert floor17 + 15 * floor18 > 0
+    five_bit_settings = {}
     tested = 0
     counts = set()
     while rows:
@@ -48,6 +79,11 @@ def exclude_sixteen_tickets():
             tested += 1
             separator = up_coeff * up + cp_coeff * cp
             assert separator < ceiling.numerator * unit // ceiling.denominator
+            # With 32 tickets, 31 other tickets can contribute at most 31 ceilings.
+            if separator * ceiling.denominator > -31 * ceiling.numerator * unit:
+                length = len(rows) - 1
+                five_bit_settings.setdefault(k, []).append(
+                    (length, Fraction(separator, unit), Fraction(-up, scale) / up_half))
             # One arm this far below zero makes the sum of sixteen nonpositive,
             # even if every other ticket receives the global maximum.
             if separator * cutoff.denominator <= cutoff.numerator * unit:
@@ -64,6 +100,7 @@ def exclude_sixteen_tickets():
     # With at least two 17-report tickets the separator fails. With at most
     # one, total D is positive. Repeating tickets covers every smaller bit budget.
     print("exact-count settings checked", tested, "sixteen tickets excluded")
+    check_five_bit_counts(five_bit_settings)
 
 
 if __name__ == "__main__":
