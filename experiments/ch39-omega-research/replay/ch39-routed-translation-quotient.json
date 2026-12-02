@@ -1,0 +1,233 @@
+{
+  "full_model": {
+    "p": 29,
+    "sources": 21,
+    "copies": 609,
+    "marks": 12789,
+    "shell_weights": [
+      7,
+      6,
+      6
+    ],
+    "sink_dimension_mod_56": 27,
+    "quotient_dimension_bits": 137147,
+    "maximum_charge_per_source": [
+      370881,
+      0,
+      0
+    ],
+    "integer_certificates": {
+      "all_charges": {
+        "traces_mod_56": {
+          "1": 27,
+          "2": 27,
+          "4": 1,
+          "7": 27,
+          "14": 27,
+          "28": 1
+        },
+        "fourier_numerators_mod_56": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "odd_roles": [
+          14
+        ],
+        "multiplicity_vector_sha256": "0b7b1f3c581867175ece119d50dce0ea545858302a943cf5575ac03225e5fc81"
+      },
+      "maximum_charge": {
+        "traces_mod_56": {
+          "1": 7,
+          "2": 7,
+          "4": 21,
+          "7": 7,
+          "14": 7,
+          "28": 21
+        },
+        "fourier_numerators_mod_56": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "odd_roles": [
+          14
+        ],
+        "multiplicity_vector_sha256": "48820c8c079a2e72f950ab1935fbfef5dc098605963dc0114dfcfb9e09875b13"
+      },
+      "other_charges": {
+        "traces_mod_56": {
+          "1": 20,
+          "2": 20,
+          "4": 36,
+          "7": 20,
+          "14": 20,
+          "28": 36
+        },
+        "fourier_numerators_mod_56": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "odd_roles": [],
+        "multiplicity_vector_sha256": "42ea353427092f7e00b2a9ab799b9963fcd04da8057a394766b70f67000c7134"
+      }
+    },
+    "neutral_trace_total_variation_upper_bound": "27/(29^12788 * (19^609)^14)"
+  },
+  "small_models": [
+    {
+      "p": 3,
+      "sources": 2,
+      "copies": 1,
+      "shell_weights": [
+        7,
+        6,
+        6
+      ],
+      "quotient_states_enumerated": 20577,
+      "labeled_states_enumerated": 61731,
+      "joint_sectors": 9,
+      "odd_roles_at_maximum": [
+        0
+      ],
+      "largest_fft_error_lt": "1e-8",
+      "largest_fft_error_ceil_in_units_1e_12": 0
+    },
+    {
+      "p": 3,
+      "sources": 2,
+      "copies": 2,
+      "shell_weights": [
+        1,
+        2,
+        2
+      ],
+      "quotient_states_enumerated": 421875,
+      "labeled_states_enumerated": 0,
+      "joint_sectors": 207,
+      "odd_roles_at_maximum": [
+        1
+      ],
+      "largest_fft_error_lt": "1e-8",
+      "largest_fft_error_ceil_in_units_1e_12": 0
+    },
+    {
+      "p": 5,
+      "sources": 2,
+      "copies": 1,
+      "shell_weights": [
+        1,
+        2,
+        2
+      ],
+      "quotient_states_enumerated": 15625,
+      "labeled_states_enumerated": 0,
+      "joint_sectors": 9,
+      "odd_roles_at_maximum": [
+        1,
+        2,
+        3
+      ],
+      "largest_fft_error_lt": "1e-8",
+      "largest_fft_error_ceil_in_units_1e_12": 0
+    },
+    {
+      "p": 7,
+      "sources": 2,
+      "copies": 1,
+      "shell_weights": [
+        1,
+        2,
+        2
+      ],
+      "quotient_states_enumerated": 546875,
+      "labeled_states_enumerated": 0,
+      "joint_sectors": 9,
+      "odd_roles_at_maximum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "largest_fft_error_lt": "1e-8",
+      "largest_fft_error_ceil_in_units_1e_12": 0
+    }
+  ]
+}
