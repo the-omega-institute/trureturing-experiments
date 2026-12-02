@@ -1,0 +1,2156 @@
+{
+  "base_commit": "7e56b2badcf9f8fb7c4d29e04fce4e6067a36b33",
+  "source_sha256": "3f7630b42ecb9500c78fcabd433e7c33536563c3a315effb041f1615d3d0c805",
+  "precision_bits": 224,
+  "decimal_bounds_denominator": 1000000000000000000000000,
+  "angles_closed_rad": [
+    [
+      "11311/50000",
+      "11393/50000"
+    ],
+    [
+      "4233/100000",
+      "4317/100000"
+    ],
+    [
+      "369/100000",
+      "77/20000"
+    ],
+    [
+      "279/250",
+      "581/500"
+    ]
+  ],
+  "rho": "1/2500",
+  "full_box_light_moduli_squared": [
+    [
+      948958053025347106937744,
+      949678626078408851757969
+    ],
+    [
+      50239136572868592098373,
+      50968563835838654274630
+    ],
+    [
+      71649902705479035640,
+      81129226446391257849
+    ]
+  ],
+  "strict_product_cap": 40000,
+  "rank_from_one": true,
+  "prefix_max": 19999,
+  "prefix_count": 2328,
+  "distinct_prime_pairs": 9744,
+  "composite_extension": [
+    {
+      "q_rank_residue": 0,
+      "pairs": 820,
+      "both_composite": 54,
+      "same_base": 16,
+      "by_ordered_exponents": {
+        "1,10": 12,
+        "1,2": 58,
+        "1,3": 41,
+        "1,5": 11,
+        "2,1": 371,
+        "2,10": 3,
+        "2,2": 11,
+        "2,3": 8,
+        "2,5": 3,
+        "3,1": 151,
+        "3,10": 2,
+        "3,2": 6,
+        "3,3": 3,
+        "3,5": 2,
+        "4,1": 71,
+        "4,10": 1,
+        "4,2": 3,
+        "4,3": 3,
+        "4,5": 1,
+        "5,1": 31,
+        "5,10": 1,
+        "5,2": 2,
+        "5,3": 1,
+        "6,1": 15,
+        "6,2": 2,
+        "6,3": 1,
+        "7,1": 5,
+        "7,2": 1
+      }
+    },
+    {
+      "q_rank_residue": 1,
+      "pairs": 775,
+      "both_composite": 32,
+      "same_base": 3,
+      "by_ordered_exponents": {
+        "1,2": 72,
+        "1,3": 2,
+        "1,9": 1,
+        "2,1": 381,
+        "2,2": 15,
+        "3,1": 157,
+        "3,2": 9,
+        "4,1": 73,
+        "4,2": 5,
+        "5,1": 34,
+        "5,2": 2,
+        "6,1": 17,
+        "6,2": 1,
+        "7,1": 6
+      }
+    },
+    {
+      "q_rank_residue": 2,
+      "pairs": 889,
+      "both_composite": 75,
+      "same_base": 22,
+      "by_ordered_exponents": {
+        "1,2": 36,
+        "1,3": 34,
+        "1,4": 28,
+        "1,5": 43,
+        "1,6": 17,
+        "1,7": 31,
+        "2,1": 362,
+        "2,2": 7,
+        "2,3": 5,
+        "2,4": 6,
+        "2,5": 7,
+        "2,6": 4,
+        "2,7": 5,
+        "3,1": 147,
+        "3,2": 4,
+        "3,3": 3,
+        "3,4": 3,
+        "3,5": 4,
+        "3,6": 2,
+        "3,7": 3,
+        "4,1": 67,
+        "4,2": 2,
+        "4,3": 2,
+        "4,4": 2,
+        "4,5": 2,
+        "4,6": 1,
+        "4,7": 2,
+        "5,1": 30,
+        "5,2": 1,
+        "5,3": 1,
+        "5,4": 1,
+        "5,5": 1,
+        "5,6": 1,
+        "5,7": 1,
+        "6,1": 14,
+        "6,3": 1,
+        "6,4": 1,
+        "6,5": 1,
+        "6,7": 1,
+        "7,1": 5,
+        "7,5": 1
+      }
+    },
+    {
+      "q_rank_residue": 3,
+      "pairs": 767,
+      "both_composite": 29,
+      "same_base": 14,
+      "by_ordered_exponents": {
+        "1,2": 17,
+        "1,3": 9,
+        "1,4": 1,
+        "1,5": 1,
+        "1,6": 18,
+        "1,9": 21,
+        "2,1": 380,
+        "2,2": 4,
+        "2,3": 3,
+        "2,6": 4,
+        "2,9": 4,
+        "3,1": 159,
+        "3,2": 2,
+        "3,3": 1,
+        "3,6": 2,
+        "3,9": 2,
+        "4,1": 75,
+        "4,2": 1,
+        "4,3": 1,
+        "4,6": 1,
+        "4,9": 1,
+        "5,1": 33,
+        "5,6": 1,
+        "5,9": 1,
+        "6,1": 17,
+        "6,9": 1,
+        "7,1": 7
+      }
+    },
+    {
+      "q_rank_residue": 4,
+      "pairs": 802,
+      "both_composite": 45,
+      "same_base": 22,
+      "by_ordered_exponents": {
+        "1,11": 8,
+        "1,12": 4,
+        "1,13": 2,
+        "1,2": 19,
+        "1,3": 10,
+        "1,4": 24,
+        "1,8": 36,
+        "2,1": 371,
+        "2,11": 2,
+        "2,12": 2,
+        "2,13": 1,
+        "2,2": 5,
+        "2,3": 3,
+        "2,4": 6,
+        "2,8": 5,
+        "3,1": 155,
+        "3,11": 1,
+        "3,12": 1,
+        "3,2": 1,
+        "3,3": 2,
+        "3,4": 3,
+        "3,8": 3,
+        "4,1": 73,
+        "4,11": 1,
+        "4,2": 1,
+        "4,3": 1,
+        "4,4": 1,
+        "4,8": 2,
+        "5,1": 33,
+        "5,4": 1,
+        "5,8": 1,
+        "6,1": 17,
+        "6,8": 1,
+        "7,1": 5,
+        "7,8": 1
+      }
+    },
+    {
+      "q_rank_residue": 5,
+      "pairs": 807,
+      "both_composite": 38,
+      "same_base": 7,
+      "by_ordered_exponents": {
+        "1,14": 1,
+        "1,2": 94,
+        "1,3": 3,
+        "1,7": 7,
+        "1,8": 3,
+        "2,1": 377,
+        "2,2": 14,
+        "2,3": 1,
+        "2,7": 2,
+        "2,8": 1,
+        "3,1": 157,
+        "3,2": 7,
+        "3,7": 1,
+        "4,1": 74,
+        "4,2": 5,
+        "4,7": 1,
+        "5,1": 32,
+        "5,2": 3,
+        "6,1": 16,
+        "6,2": 2,
+        "7,1": 5,
+        "7,2": 1
+      }
+    }
+  ],
+  "ordinal_results": [
+    {
+      "ordinal": 1,
+      "height_dyadic_bounds": [
+        [
+          23816964748500038284208074813492777940843431214158850790182596655237,
+          -220
+        ],
+        [
+          23816964748500038284208074813492777940843431214158850790182596655241,
+          -220
+        ]
+      ],
+      "height_decimal": "[14.13472514173469379045725198356247 +/- 2.71e-34]",
+      "coverage": {
+        "prime_only": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 9702,
+            "marginal_excluded": 9701,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 9942,
+            "marginal_excluded": 9942,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 9270,
+            "marginal_excluded": 9270,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 9996,
+            "marginal_excluded": 9996,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 9780,
+            "marginal_excluded": 9780,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 9774,
+            "marginal_excluded": 9774,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ],
+        "composite_extension": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 4920,
+            "marginal_excluded": 4919,
+            "refinement_excluded": 1,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 4650,
+            "marginal_excluded": 4650,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 5334,
+            "marginal_excluded": 5334,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 4602,
+            "marginal_excluded": 4602,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 4812,
+            "marginal_excluded": 4812,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 4842,
+            "marginal_excluded": 4842,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "candidates_after_marginal_screen": [
+        {
+          "p": 25,
+          "q": 529,
+          "bases": [
+            5,
+            23
+          ],
+          "exponents": [
+            2,
+            2
+          ],
+          "q_rank": 120,
+          "kind": "composite_extension",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "refinement_excluded",
+          "first_column_squared": [
+            [
+              949168002057760569201800,
+              949168002057760569201801
+            ],
+            [
+              50760227204843758921511,
+              50760227204843758921512
+            ],
+            [
+              71770737395671876688,
+              71770737395671876689
+            ]
+          ],
+          "closed_rectangles_examined": 1,
+          "excluded_leaves_by_coordinate": {
+            "cos_delta": 1
+          },
+          "strict_gap_lower_bound_by_coordinate": {
+            "cos_delta": 964859249451388567564
+          },
+          "unresolved_rectangles": []
+        },
+        {
+          "p": 29,
+          "q": 431,
+          "bases": [
+            29,
+            431
+          ],
+          "exponents": [
+            1,
+            1
+          ],
+          "q_rank": 102,
+          "kind": "prime_only",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949660477710126517099590,
+              949660477710126517099591
+            ],
+            [
+              50263543373343350368439,
+              50263543373343350368440
+            ],
+            [
+              75978916530132531970,
+              75978916530132531971
+            ]
+          ],
+          "closed_rectangles_examined": 1,
+          "free_angles_theta23_theta13": [
+            "171/4000",
+            "377/100000"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                226260206678908864762209,
+                226260206678908864762210
+              ],
+              [
+                42749999999999999999999,
+                42750000000000000000001
+              ],
+              [
+                3769999999999999999999,
+                3770000000000000000001
+              ],
+              [
+                1139673961373078856432362,
+                1139673961373078856432363
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              40206678908864762209,
+              419999999999999999999,
+              79999999999999999999,
+              22326038626921143567637
+            ],
+            "K": [
+              [
+                [
+                  [
+                    28839928781671063080889,
+                    28839928781671063080890
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -120563149291869124416379,
+                    -120563149291869124416378
+                  ],
+                  [
+                    -44757643108667781523407,
+                    -44757643108667781523406
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    -120563149291869124416379,
+                    -120563149291869124416378
+                  ],
+                  [
+                    44757643108667781523406,
+                    44757643108667781523407
+                  ]
+                ],
+                [
+                  [
+                    1210446439348358550058754,
+                    1210446439348358550058755
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              18370469521017583439715,
+              18370469521017583439716
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              31970411491409773659,
+              31970411491409773660
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949660477710126517099590,
+                  949660477710126517099591
+                ],
+                [
+                  50325309457208864099492,
+                  50325309457208864099493
+                ],
+                [
+                  14212832664618800917,
+                  14212832664618800918
+                ]
+              ],
+              [
+                [
+                  50263543373343350368439,
+                  50263543373343350368440
+                ],
+                [
+                  947910033142652577315931,
+                  947910033142652577315932
+                ],
+                [
+                  1826423484004072315629,
+                  1826423484004072315630
+                ]
+              ],
+              [
+                [
+                  75978916530132531970,
+                  75978916530132531971
+                ],
+                [
+                  1764657400138558584576,
+                  1764657400138558584577
+                ],
+                [
+                  998159363683331308883452,
+                  998159363683331308883453
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "weakest_composite_marginal_exclusion": {
+        "p": 25,
+        "q": 593,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "gap_lower_bound_squared": 7622679686789664654,
+        "direct_complex_gap_lower_bound_squared": 7622679686789664654
+      }
+    },
+    {
+      "ordinal": 8533062591,
+      "height_dyadic_bounds": [
+        [
+          4445395167809912542438809525366699122881936158576785578808195604579,
+          -190
+        ],
+        [
+          1111348791952478135609702381341674780720484039644196394702048901145,
+          -188
+        ]
+      ],
+      "height_decimal": "[2832769233.450104787698526586971733 +/- 4.48e-25]",
+      "coverage": {
+        "prime_only": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 9702,
+            "marginal_excluded": 9702,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 9942,
+            "marginal_excluded": 9942,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 9270,
+            "marginal_excluded": 9270,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 9996,
+            "marginal_excluded": 9996,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 9780,
+            "marginal_excluded": 9780,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 9774,
+            "marginal_excluded": 9774,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ],
+        "composite_extension": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 4920,
+            "marginal_excluded": 4919,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 4650,
+            "marginal_excluded": 4650,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 5334,
+            "marginal_excluded": 5334,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 4602,
+            "marginal_excluded": 4602,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 4812,
+            "marginal_excluded": 4812,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 4842,
+            "marginal_excluded": 4842,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "candidates_after_marginal_screen": [
+        {
+          "p": 23,
+          "q": 529,
+          "bases": [
+            23,
+            23
+          ],
+          "exponents": [
+            1,
+            2
+          ],
+          "q_rank": 120,
+          "kind": "composite_extension",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949045733324610430872267,
+              949045733324610430872268
+            ],
+            [
+              50876265053516912726739,
+              50876265053516912726740
+            ],
+            [
+              78001621872656400992,
+              78001621872656400993
+            ]
+          ],
+          "closed_rectangles_examined": 1,
+          "free_angles_theta23_theta13": [
+            "171/4000",
+            "377/100000"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                227662171635261535228592,
+                227662171635261535228593
+              ],
+              [
+                42749999999999999999999,
+                42750000000000000000001
+              ],
+              [
+                3769999999999999999999,
+                3770000000000000000001
+              ],
+              [
+                1156375041452324881281262,
+                1156375041452324881281263
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              197828364738464771407,
+              419999999999999999999,
+              79999999999999999999,
+              5624958547675118718737
+            ],
+            "K": [
+              [
+                [
+                  [
+                    25462214861751045062878,
+                    25462214861751045062879
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    77783933432932136335639,
+                    77783933432932136335640
+                  ],
+                  [
+                    -67315748302713584122358,
+                    -67315748302713584122357
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    77783933432932136335639,
+                    77783933432932136335640
+                  ],
+                  [
+                    67315748302713584122357,
+                    67315748302713584122358
+                  ]
+                ],
+                [
+                  [
+                    817129987009593909563180,
+                    817129987009593909563181
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              10224189029365015894591,
+              10224189029365015894592
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              32397194003072783396,
+              32397194003072783397
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949045733324610430872267,
+                  949045733324610430872268
+                ],
+                [
+                  50940053842724950326814,
+                  50940053842724950326815
+                ],
+                [
+                  14212832664618800917,
+                  14212832664618800918
+                ]
+              ],
+              [
+                [
+                  50876265053516912726739,
+                  50876265053516912726740
+                ],
+                [
+                  947297311462479014957630,
+                  947297311462479014957631
+                ],
+                [
+                  1826423484004072315629,
+                  1826423484004072315630
+                ]
+              ],
+              [
+                [
+                  78001621872656400992,
+                  78001621872656400993
+                ],
+                [
+                  1762634694796034715554,
+                  1762634694796034715555
+                ],
+                [
+                  998159363683331308883452,
+                  998159363683331308883453
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "weakest_composite_marginal_exclusion": {
+        "p": 25,
+        "q": 547,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "gap_lower_bound_squared": 2215778197653755888,
+        "direct_complex_gap_lower_bound_squared": 2215778197653755888
+      }
+    },
+    {
+      "ordinal": 9246927185,
+      "height_dyadic_bounds": [
+        [
+          19191776071298298437002988369067299756071489905102537035932761942159,
+          -192
+        ],
+        [
+          19191776071298298437002988369067299756071489905102537035932761942163,
+          -192
+        ]
+      ],
+      "height_decimal": "[3057426321.945067294892524395460273 +/- 2.95e-25]",
+      "coverage": {
+        "prime_only": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 9702,
+            "marginal_excluded": 9702,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 9942,
+            "marginal_excluded": 9942,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 9270,
+            "marginal_excluded": 9270,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 9996,
+            "marginal_excluded": 9995,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 9780,
+            "marginal_excluded": 9780,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 9774,
+            "marginal_excluded": 9774,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ],
+        "composite_extension": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 4920,
+            "marginal_excluded": 4920,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 4650,
+            "marginal_excluded": 4650,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 5334,
+            "marginal_excluded": 5334,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 4602,
+            "marginal_excluded": 4602,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 4812,
+            "marginal_excluded": 4812,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 4842,
+            "marginal_excluded": 4842,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "candidates_after_marginal_screen": [
+        {
+          "p": 29,
+          "q": 443,
+          "bases": [
+            29,
+            443
+          ],
+          "exponents": [
+            1,
+            1
+          ],
+          "q_rank": 105,
+          "kind": "prime_only",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949645829165880681335440,
+              949645829165880681335441
+            ],
+            [
+              50280251177455048353877,
+              50280251177455048353878
+            ],
+            [
+              73919656664270310682,
+              73919656664270310683
+            ]
+          ],
+          "closed_rectangles_examined": 13,
+          "free_angles_theta23_theta13": [
+            "2127/50000",
+            "377/100000"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                226293707630032054405782,
+                226293707630032054405783
+              ],
+              [
+                42539999999999999999999,
+                42540000000000000000001
+              ],
+              [
+                3769999999999999999999,
+                3770000000000000000001
+              ],
+              [
+                1118741201604414598292340,
+                1118741201604414598292341
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              73707630032054405782,
+              209999999999999999999,
+              79999999999999999999,
+              2741201604414598292340
+            ],
+            "K": [
+              [
+                [
+                  [
+                    41628388555772414117137,
+                    41628388555772414117138
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -29970791341397959397526,
+                    -29970791341397959397525
+                  ],
+                  [
+                    -151385369725732386194631,
+                    -151385369725732386194630
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    -29970791341397959397526,
+                    -29970791341397959397525
+                  ],
+                  [
+                    151385369725732386194630,
+                    151385369725732386194631
+                  ]
+                ],
+                [
+                  [
+                    1016491146279825020714237,
+                    1016491146279825020714238
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              18499109900212744251285,
+              18499109900212744251286
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              31504814134769189344,
+              31504814134769189345
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949645829165880681335440,
+                  949645829165880681335441
+                ],
+                [
+                  50339958001454699863642,
+                  50339958001454699863643
+                ],
+                [
+                  14212832664618800917,
+                  14212832664618800918
+                ]
+              ],
+              [
+                [
+                  50280251177455048353877,
+                  50280251177455048353878
+                ],
+                [
+                  947911214276922437338244,
+                  947911214276922437338245
+                ],
+                [
+                  1808534545622514307878,
+                  1808534545622514307879
+                ]
+              ],
+              [
+                [
+                  73919656664270310682,
+                  73919656664270310683
+                ],
+                [
+                  1748827721622862798113,
+                  1748827721622862798114
+                ],
+                [
+                  998177252621712866891204,
+                  998177252621712866891205
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "weakest_composite_marginal_exclusion": {
+        "p": 31,
+        "q": 361,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "gap_lower_bound_squared": 3677135122345191647,
+        "direct_complex_gap_lower_bound_squared": 3677135122345191647
+      }
+    },
+    {
+      "ordinal": 11261467729,
+      "height_dyadic_bounds": [
+        [
+          2893099718054460838986610805949966266284144814189376440886858746207,
+          -189
+        ],
+        [
+          5786199436108921677973221611899932532568289628378752881773717492415,
+          -190
+        ]
+      ],
+      "height_decimal": "[3687179007.145711892307014664827405 +/- 2.87e-25]",
+      "coverage": {
+        "prime_only": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 9702,
+            "marginal_excluded": 9702,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 9942,
+            "marginal_excluded": 9942,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 9270,
+            "marginal_excluded": 9270,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 9996,
+            "marginal_excluded": 9996,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 9780,
+            "marginal_excluded": 9780,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 9774,
+            "marginal_excluded": 9774,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ],
+        "composite_extension": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 4920,
+            "marginal_excluded": 4920,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 4650,
+            "marginal_excluded": 4650,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 5334,
+            "marginal_excluded": 5334,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 4602,
+            "marginal_excluded": 4602,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 4812,
+            "marginal_excluded": 4812,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 4842,
+            "marginal_excluded": 4841,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          }
+        ]
+      },
+      "candidates_after_marginal_screen": [
+        {
+          "p": 27,
+          "q": 457,
+          "bases": [
+            3,
+            457
+          ],
+          "exponents": [
+            3,
+            1
+          ],
+          "q_rank": 107,
+          "kind": "composite_extension",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949415696249713564366441,
+              949415696249713564366442
+            ],
+            [
+              50507359452024849316647,
+              50507359452024849316648
+            ],
+            [
+              76944298261586316911,
+              76944298261586316912
+            ]
+          ],
+          "closed_rectangles_examined": 1,
+          "free_angles_theta23_theta13": [
+            "171/4000",
+            "377/100000"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                226819412848302622566857,
+                226819412848302622566858
+              ],
+              [
+                42749999999999999999999,
+                42750000000000000000001
+              ],
+              [
+                3769999999999999999999,
+                3770000000000000000001
+              ],
+              [
+                1148851490317007632779327,
+                1148851490317007632779328
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              599412848302622566857,
+              419999999999999999999,
+              79999999999999999999,
+              13148509682992367220672
+            ],
+            "K": [
+              [
+                [
+                  [
+                    21184009767918825334533,
+                    21184009767918825334534
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -97015327114797580015906,
+                    -97015327114797580015905
+                  ],
+                  [
+                    -18858267743815013146674,
+                    -18858267743815013146673
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    -97015327114797580015906,
+                    -97015327114797580015905
+                  ],
+                  [
+                    18858267743815013146673,
+                    18858267743815013146674
+                  ]
+                ],
+                [
+                  [
+                    1171006713621815006422651,
+                    1171006713621815006422652
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              15039009702174459348108,
+              15039009702174459348109
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              32177859888899363397,
+              32177859888899363398
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949415696249713564366441,
+                  949415696249713564366442
+                ],
+                [
+                  50570090917621816832641,
+                  50570090917621816832642
+                ],
+                [
+                  14212832664618800917,
+                  14212832664618800918
+                ]
+              ],
+              [
+                [
+                  50507359452024849316647,
+                  50507359452024849316648
+                ],
+                [
+                  947666217063971078367722,
+                  947666217063971078367723
+                ],
+                [
+                  1826423484004072315629,
+                  1826423484004072315630
+                ]
+              ],
+              [
+                [
+                  76944298261586316911,
+                  76944298261586316912
+                ],
+                [
+                  1763692018407104799636,
+                  1763692018407104799637
+                ],
+                [
+                  998159363683331308883452,
+                  998159363683331308883453
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "weakest_composite_marginal_exclusion": {
+        "p": 16,
+        "q": 929,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "gap_lower_bound_squared": 7769942698331353818,
+        "direct_complex_gap_lower_bound_squared": 7769942698331353818
+      }
+    },
+    {
+      "ordinal": 17407131733,
+      "height_dyadic_bounds": [
+        [
+          2188733508900606065764937414512583302387445564492397924953889718287,
+          -188
+        ],
+        [
+          4377467017801212131529874829025166604774891128984795849907779436575,
+          -189
+        ]
+      ],
+      "height_decimal": "[5578965837.846567621489523771066236 +/- 3.77e-25]",
+      "coverage": {
+        "prime_only": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 9702,
+            "marginal_excluded": 9701,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 9942,
+            "marginal_excluded": 9942,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 9270,
+            "marginal_excluded": 9270,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 9996,
+            "marginal_excluded": 9996,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 9780,
+            "marginal_excluded": 9780,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 9774,
+            "marginal_excluded": 9773,
+            "refinement_excluded": 1,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ],
+        "composite_extension": [
+          {
+            "q_rank_residue": 0,
+            "assignments": 4920,
+            "marginal_excluded": 4920,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 1,
+            "assignments": 4650,
+            "marginal_excluded": 4650,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 2,
+            "assignments": 5334,
+            "marginal_excluded": 5334,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 3,
+            "assignments": 4602,
+            "marginal_excluded": 4601,
+            "refinement_excluded": 0,
+            "feasible": 1,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 4,
+            "assignments": 4812,
+            "marginal_excluded": 4812,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          },
+          {
+            "q_rank_residue": 5,
+            "assignments": 4842,
+            "marginal_excluded": 4842,
+            "refinement_excluded": 0,
+            "feasible": 0,
+            "unresolved": 0
+          }
+        ]
+      },
+      "candidates_after_marginal_screen": [
+        {
+          "p": 16,
+          "q": 769,
+          "bases": [
+            2,
+            769
+          ],
+          "exponents": [
+            4,
+            1
+          ],
+          "q_rank": 159,
+          "kind": "composite_extension",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949273454830556241199658,
+              949273454830556241199659
+            ],
+            [
+              50649393555754669378917,
+              50649393555754669378918
+            ],
+            [
+              77151613689089421423,
+              77151613689089421424
+            ]
+          ],
+          "closed_rectangles_examined": 1,
+          "free_angles_theta23_theta13": [
+            "171/4000",
+            "377/100000"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                227143776517101180875056,
+                227143776517101180875057
+              ],
+              [
+                42749999999999999999999,
+                42750000000000000000001
+              ],
+              [
+                3769999999999999999999,
+                3770000000000000000001
+              ],
+              [
+                1148664767449708397677056,
+                1148664767449708397677057
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              716223482898819124943,
+              419999999999999999999,
+              79999999999999999999,
+              13335232550291602322943
+            ],
+            "K": [
+              [
+                [
+                  [
+                    7163885020808759917798,
+                    7163885020808759917799
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -50423924360908967797097,
+                    -50423924360908967797096
+                  ],
+                  [
+                    12844661445608820205635,
+                    12844661445608820205636
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    -50423924360908967797097,
+                    -50423924360908967797096
+                  ],
+                  [
+                    -12844661445608820205636,
+                    -12844661445608820205635
+                  ]
+                ],
+                [
+                  [
+                    1091844032778221676400526,
+                    1091844032778221676400527
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              5114287635872352416639,
+              5114287635872352416640
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              32217967115643369968,
+              32217967115643369969
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949273454830556241199658,
+                  949273454830556241199659
+                ],
+                [
+                  50712332336779139999424,
+                  50712332336779139999425
+                ],
+                [
+                  14212832664618800917,
+                  14212832664618800918
+                ]
+              ],
+              [
+                [
+                  50649393555754669378917,
+                  50649393555754669378918
+                ],
+                [
+                  947524182960241258305452,
+                  947524182960241258305453
+                ],
+                [
+                  1826423484004072315629,
+                  1826423484004072315630
+                ]
+              ],
+              [
+                [
+                  77151613689089421423,
+                  77151613689089421424
+                ],
+                [
+                  1763484702979601695123,
+                  1763484702979601695124
+                ],
+                [
+                  998159363683331308883452,
+                  998159363683331308883453
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "p": 23,
+          "q": 569,
+          "bases": [
+            23,
+            569
+          ],
+          "exponents": [
+            1,
+            1
+          ],
+          "q_rank": 125,
+          "kind": "prime_only",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "refinement_excluded",
+          "first_column_squared": [
+            [
+              949052068361555610425759,
+              949052068361555610425760
+            ],
+            [
+              50875412950558582619979,
+              50875412950558582619980
+            ],
+            [
+              72518687885806954261,
+              72518687885806954262
+            ]
+          ],
+          "closed_rectangles_examined": 5,
+          "excluded_leaves_by_coordinate": {
+            "cos_delta": 3
+          },
+          "strict_gap_lower_bound_by_coordinate": {
+            "cos_delta": 5453983536371220797178
+          },
+          "unresolved_rectangles": []
+        },
+        {
+          "p": 31,
+          "q": 389,
+          "bases": [
+            31,
+            389
+          ],
+          "exponents": [
+            1,
+            1
+          ],
+          "q_rank": 96,
+          "kind": "prime_only",
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "status": "feasible",
+          "first_column_squared": [
+            [
+              949667347669342680846754,
+              949667347669342680846755
+            ],
+            [
+              50253900581120098597573,
+              50253900581120098597574
+            ],
+            [
+              78751749537220555671,
+              78751749537220555672
+            ]
+          ],
+          "closed_rectangles_examined": 8,
+          "free_angles_theta23_theta13": [
+            "6903/160000",
+            "12/3125"
+          ],
+          "witness": {
+            "angles_rad": [
+              [
+                226243336498866119884663,
+                226243336498866119884664
+              ],
+              [
+                43143749999999999999999,
+                43143750000000000000001
+              ],
+              [
+                3839999999999999999999,
+                3840000000000000000001
+              ],
+              [
+                1160892540070501879317686,
+                1160892540070501879317687
+              ]
+            ],
+            "angle_box_margin_lower_bounds_rad": [
+              23336498866119884663,
+              26249999999999999999,
+              9999999999999999999,
+              1107459929498120682313
+            ],
+            "K": [
+              [
+                [
+                  [
+                    49134650352607724642036,
+                    49134650352607724642037
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -113450630020353926119994,
+                    -113450630020353926119993
+                  ],
+                  [
+                    -149043756083524355073599,
+                    -149043756083524355073598
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    -113450630020353926119994,
+                    -113450630020353926119993
+                  ],
+                  [
+                    149043756083524355073598,
+                    149043756083524355073599
+                  ]
+                ],
+                [
+                  [
+                    1175892381533686407208959,
+                    1175892381533686407208960
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ],
+            "det_K": [
+              22691974339452547219210,
+              22691974339452547219211
+            ],
+            "gram_residual_abs_upper": 1,
+            "mass_squared_eigenvalues": [
+              [
+                0,
+                0
+              ],
+              [
+                399999999999999999999,
+                400000000000000000001
+              ],
+              [
+                999999999999999999999999,
+                1000000000000000000000001
+              ]
+            ],
+            "rho_readout": [
+              399999999999999999999,
+              400000000000000000001
+            ],
+            "J": [
+              33174221278645419048,
+              33174221278645419049
+            ],
+            "CKM_modulus_squared_readout": [
+              [
+                [
+                  949667347669342680846754,
+                  949667347669342680846755
+                ],
+                [
+                  50317906803134749776688,
+                  50317906803134749776689
+                ],
+                [
+                  14745527522569376556,
+                  14745527522569376557
+                ]
+              ],
+              [
+                [
+                  50253900581120098597573,
+                  50253900581120098597574
+                ],
+                [
+                  947885898314035618537318,
+                  947885898314035618537319
+                ],
+                [
+                  1860201104844282865108,
+                  1860201104844282865109
+                ]
+              ],
+              [
+                [
+                  78751749537220555671,
+                  78751749537220555672
+                ],
+                [
+                  1796194882829631685993,
+                  1796194882829631685994
+                ],
+                [
+                  998125053367633147758334,
+                  998125053367633147758335
+                ]
+              ]
+            ]
+          }
+        }
+      ],
+      "weakest_composite_marginal_exclusion": {
+        "p": 16,
+        "q": 857,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "gap_lower_bound_squared": 2439048559277174506,
+        "direct_complex_gap_lower_bound_squared": 2439048559277174506
+      }
+    }
+  ],
+  "pair_intersections": [
+    {
+      "ordinals": [
+        1,
+        8533062591
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        1,
+        9246927185
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        1,
+        11261467729
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        1,
+        17407131733
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        8533062591,
+        9246927185
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        8533062591,
+        11261467729
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        8533062591,
+        17407131733
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        9246927185,
+        11261467729
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        9246927185,
+        17407131733
+      ],
+      "pairs": []
+    },
+    {
+      "ordinals": [
+        11261467729,
+        17407131733
+      ],
+      "pairs": []
+    }
+  ]
+}
