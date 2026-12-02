@@ -18,6 +18,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 十九态的各源预算允许自由分流时，等分能由有限谱推出吗？ | 系数一的路由相对熵与谱宽收缩使任意相位在参考半径的 6.8 纳周带内都有唯一 $P_{ba}=1/29$。有限等概标记与每汇壳复本的配分对所有标记数 $N$ 都有单侧误差界。 | [判据与制备](replay/ch39-free-source-routing.md) · [有理证书与穷举](replay/ch39-free-source-routing.py) |
 | 固定联络时，前 32,130,158,315 个计重实际正零点距 609 连续全圆最优至少多远？ | 原差钟、素数 2 和 3 等权、全短线角上，每源无量纲自由能差严格大于 $1.1257436\times10^{-21}$。16 个弦闭盒接上局部曲率与连续远区证书。 | [证明](replay/ch39-609-prefix-circle-gap.md) · [证书](replay/ch39-609-prefix-circle-gap.json) · [复算](replay/ch39-609-prefix-circle-gap.py) · [研究图](replay/ch39-609-prefix-circle-gap.png) |
 | 实际零点距十九态最优自由能有多远？ | 高度至 10¹⁰、非零角至 20 纳周，707 个双素数候选盒全部排除，至少一个相位误差严格大于 0.001 周。609 角盒的等权双素数自由能每源差严格大于 1.1257 × 10⁻²¹。有限路由下界与复本数无关。 | [推导与适用范围](replay/ch39-routed-two-prime-energy-gap.md) · [逐盒证书](replay/ch39-routed-two-prime-energy-gap.json) · [复算](replay/ch39-routed-two-prime-energy-gap.py) |
+| 全高度的居中 Poisson 制备保留多大的 609 路由相对能差？ | 高度至 $10^{10}$ 的计重正编号在短线全角均有 $G>1.1257\times10^{-21}$。全编号平均严格超过 $1.1256999817905\times10^{-21}$，近最优样本质量小于 $1.617614666\times10^{-8}$。任意外层正温均有严格正界，低温极限为零。 | [推导与标定范围](replay/ch39-routed-poisson-annealing.md) · [有向证书](replay/ch39-routed-poisson-annealing.json) · [复算](replay/ch39-routed-poisson-annealing.py) |
 | 汇平移作规范商后，再取中性或二次角色会移走短线真空吗？ | 两种归一配分的相对扰动均小于 $27(19^{609})^{-14}$。两者仍在 6.899–6.8995 纳周取得唯一的最小绝对角，同一共同能标的全顶带极差仍小于 0.000736。二次扇区容许一条与原角作用相容的正手征内部核。 | [证明与模型范围](replay/ch39-routed-affine-vacuum.md) · [整数、全圆及规范流复算](replay/ch39-routed-affine-vacuum.py) |
 | 609 路由保留全源普通迹、残余角色和恰三个同手征零模需多少维？ | 固定的 $29^{12788}19^{17660}$ 维族保留 21 源全部普通归一热迹及平移商的 $C_{28}$ 扭迹。对齐线的普通迹已给锐下界。唯一奇块仍是 $J^*$ 的二次字符，可配出一个正手征内部核，标准偶积有三条。若要求热 Hamiltonian 扣掉基线后等于内部 Dirac 的平方，最小迹实现的基态重数下界已有 22,319 位。 | [证明与范围](replay/ch39-routed-translation-quotient.md) · [整数证书](replay/ch39-routed-translation-quotient.json) · [图](replay/ch39-routed-translation-quotient.svg) · [复算包](ch39-omega-math-replay.zip) |
 | 完整有限取迹能让十九态壳同时选出短线 Wilson 角和共同规范能标吗？ | 在指定整周平坦壁或充分靠壁的固定联络上，21 源、29 汇、每源每汇重数 609 的退火路由，选出 6.899–6.8995 纳周的唯一全局极小绝对角。原两圈流在该角盒内的逐顶最优极差介于 0.0005 与 0.00075。同一能标约 3.7558851 × 10¹⁴ GeV 在全顶带上给出极差小于 0.000736。609 经多种重数考察后选定。 | [有限配分、全圆与规范流证书](replay/ch39-finite-routed-wilson-trace.md) · [Arb 复算](replay/ch39-finite-routed-wilson-trace.py) |
@@ -963,6 +964,7 @@ python3 ch39-proton-all-vacua-floor.py
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
                   宽至 20 纳周的两符号双门全部排除，609 角盒有严格每源自由能差
                   609 整路由在 x、x/2 的两力逐处容差 0.001，普通等权迹的精确最小维数是约 1.3357040633 × 10^420 的 421 位整数
+                  609 路由在居中 Poisson 制备下有严格全号平均与正温下界，绝对真空基线仍需独立标定
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~

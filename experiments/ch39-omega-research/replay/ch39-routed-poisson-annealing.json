@@ -1,0 +1,33 @@
+{
+  "arb_precision_bits": 192,
+  "arithmetic": {
+    "height_inclusive": 10000000000,
+    "prefix_with_multiplicity": 32130158315,
+    "excluded_double_gate_boxes": 707,
+    "tail_grid_count_endpoints": 113,
+    "tail_upper_ticks_1e20": 1617614665496,
+    "tail_probability_strict_upper": "1.617614666e-8"
+  },
+  "all_angle": {
+    "gap_strict_lower": "1.1257e-21",
+    "inner_floor_lower_ticks_1e34": 11257436007990,
+    "exterior_cells": 16,
+    "energy_tick_denominator": 1000000000000000000000000000000000,
+    "min_exterior_margin_lower_ticks": 2279497710867,
+    "unpenalized_boundary_lower_ticks": 265095231601578888,
+    "far_zero_minus_trial_lower_ticks": 55003641102347998
+  },
+  "preparation": {
+    "number_of_route_marks": 12789,
+    "reference_mass_GeV": 20000000000000000,
+    "Q0_in_GeV4": 160000000000000000000000000000000000000000000000000000000000000000,
+    "prefix_mass_strict_lower": "0.99999998382385334",
+    "mean_gap_strict_lower_ticks_1e34": 11256999817905,
+    "mean_gap_GeV4_strict_lower": "1.80e44",
+    "annealed_gap_strict_lower_ticks_1e34": {
+      "lambda_squared_over_N": 11256999817379,
+      "delta": 11256999687109,
+      "delta_over_100": 2019475193139
+    }
+  }
+}
