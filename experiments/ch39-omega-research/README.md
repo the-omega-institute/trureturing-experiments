@@ -24,6 +24,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定两枚高编号自然双源见证，实际相邻零点的正权相位能否给出相干核？ | 两个完整相容盒都首次在中心半径 3 可达。七枚连续编号中，相对编号 (−3,−2,+3) 的三枚逐点取正权即可覆盖整盒。两组固定见证均排除最短窗内的任意两点支撑。 | [构造与范围](replay/ch39-adjacent-zero-coherent-kernel.md) · [有向证书](replay/ch39-adjacent-zero-coherent-kernel.json) · [Arb 复算](replay/ch39-adjacent-zero-coherent-kernel.py) |
 | 不拟合复相位和制备权，实际相邻零点的等权窗能复现双源 CKM 吗？ | 正相与共轭合计 2,974,360 段，命中 0，未决 0。 正相最近四角闭盒距离为 [0.000394833232, 0.000394833233] 弧度，共轭为 [0.000134209572, 0.000134209573] 弧度。 | [模型与排除余量](replay/ch39-equal-weight-zero-block-ckm.md) · [有向证书](replay/ch39-equal-weight-zero-block-ckm.json) · [Arb 复算](replay/ch39-equal-weight-zero-block-ckm.py) |
 | 两枚高编号规范锚能否共用实际零点的相对编号权重？ | 已发表的固定 CKM 点对最小中心半径 4、最小支撑五枚。半径 3 排除固定点对。可从原两个相容闭盒选出一对点共用五枚零点。半径 2 对整直积严格分离。 | [共同权重与范围](replay/ch39-common-offset-ckm.md) · [向外区间](replay/ch39-common-offset-ckm.json) · [Arb 复算](replay/ch39-common-offset-ckm.py) |
+| 两锚再共用对角源强比时，多少枚实际零点的中心窗足够？ | 最小半径 4。半径 3 对全部同强度 CKM 点严格分离，间隙大于 0.002792。取共同密度 1/25 和五枚偏移，两个锚均以精确质量差比 1/2500 通过完整闭盒。 | [解析消元与共同权重](replay/ch39-shared-strength-ckm.md) · [有向证书](replay/ch39-shared-strength-ckm.json) · [Arb 复算](replay/ch39-shared-strength-ckm.py) |
 | 十九个等权微态送入七枚实际零点，能否命中两枚锚的 CKM 闭盒？ | 每锚穷举 177,100 个占数。两个锚分别有 3 个和 1 个命中，交集为空。逐一检查总数 1 至 19，首次命中分别在 13 和 19。 | [反演及模型条件](replay/ch39-nineteen-state-zero-occupations.md) · [完整命中和区间](replay/ch39-nineteen-state-zero-occupations.json) · [独立复算](replay/ch39-nineteen-state-zero-occupations.py) |
 | 十九态壳的置换符号律能否用实际零点产生两个高位双源 CKM 核？ | 七态强制留在锚点。两个全相容盒均在锚定圆盘之外，任意编号半径皆排除。半径 3 内即使允许任意反射等权，也严格排除两个盒。 | [证明与模型范围](replay/ch39-s3-sign-zero-coherence.md) · [有理证书](replay/ch39-s3-sign-zero-coherence.json) · [复算](replay/ch39-s3-sign-zero-coherence.py) |
 | 实际相邻零点的序号对称单调窗能否补足自然双源 CKM 相干核？ | 两个锚分别计重核对 1,219 枚正零点。所有半径至 609 的窗，其有向虚部绝对值分别小于 0.128189 和 0.199653。两种指数号都与完整相容核集合严格分离。 | [定向界与距离](replay/ch39-actual-zero-phase-windows.md) · [全前缀证书](replay/ch39-actual-zero-phase-windows.json) · [Arb 复算](replay/ch39-actual-zero-phase-windows.py) |
@@ -1013,6 +1014,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 允许逐态正权的原十九态三角色生成律排除 9,246,927,185 枚，17,407,131,733 枚有正权见证但无等重恒模配对
 |                 十九态均匀壳按置换符号翻转整数编号时，两个高位 CKM 盒在任意半径都因七态固定锚点而排除
 |                 两锚共用相对编号权重时，固定 CKM 点对最小半径 4 且至少五枚。闭盒内可在半径 3 选取点对
+|                 再共用对角源强比时，整盒在半径 3 严格分离。半径 4 用同一密度 1/25 与同一五权命中两套四角及精确质量差比
 |                 同一十九点壳作 S3 不变制备，符号等变的共同偏移在半径 609 内排除两锚的全 CKM 相容集对，联合距离 > 0.2852894
 |                 允许各源独立的等距幂次后，五枚零点各有味谱见证，新增三对。固定同一幂对时任意两枚不能同时通过
 |                 自然双素数相干模型的前 961 枚正零点中有 444 枚通过 CKM 闭盒。固定素数对仍须重选归一正核
