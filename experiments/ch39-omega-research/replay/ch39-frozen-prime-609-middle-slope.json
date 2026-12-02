@@ -1,0 +1,87 @@
+{
+  "working_precision_bits": 160,
+  "trace_sha256": "304ca5086b82e639bd7426455423d953a688a1edfe4845e049a6b675280272eb",
+  "angle_window_nanoturns": [
+    "3359/500",
+    "69/10"
+  ],
+  "cover": {
+    "phase_step": "pi/12",
+    "reflect": true,
+    "x_secant_step": "0.25",
+    "angle_cells": [
+      {
+        "nanoturn_endpoints": [
+          "3359/500",
+          "6809/1000"
+        ],
+        "x_upper_endpoint_ticks_1e12": 855644175132,
+        "phase_box_R_upper_ticks_1e12": [
+          361389613100,
+          355560531292,
+          336603380577,
+          312997062400,
+          294795149429,
+          296617354453,
+          303706288002,
+          303502302846,
+          303593621286,
+          296368180804,
+          280992062259,
+          264930298192
+        ],
+        "phase_chain_K_upper_ticks_1e12": 774284,
+        "total_K_upper_ticks_1e9": 16899955428,
+        "outward_slope_lower_ticks_1e18": 8818289639
+      },
+      {
+        "nanoturn_endpoints": [
+          "6809/1000",
+          "69/10"
+        ],
+        "x_upper_endpoint_ticks_1e12": 867079572391,
+        "phase_box_R_upper_ticks_1e12": [
+          365002629920,
+          359156728906,
+          340022176423,
+          316178237057,
+          297821851821,
+          300101917864,
+          307446908606,
+          307328426476,
+          307407446418,
+          300201964266,
+          284663616699,
+          268364783312
+        ],
+        "phase_chain_K_upper_ticks_1e12": 774145,
+        "total_K_upper_ticks_1e9": 16840793559,
+        "outward_slope_lower_ticks_1e18": 9340572693
+      }
+    ]
+  },
+  "calibration_height_dyadic_endpoints": [
+    "919286174487318177514880508036996436907071",
+    "919286174487318177514880508036996437312074"
+  ],
+  "calibration_height_denominator": 324518553658426726783156020576256,
+  "frozen_relative_phase_real_ticks_1e17": [
+    19823917309451767,
+    19823917309451768
+  ],
+  "radius_ticks_1e17": [
+    77402815617215039,
+    77402815617215040
+  ],
+  "matter_stiffness_enclosure": [
+    "728503663/40000000",
+    "3642518727/200000000"
+  ],
+  "lambda": "1/20000000",
+  "kk_scale_GeV": 20000000000000000,
+  "marks": 609,
+  "senders": 21,
+  "receivers": 29,
+  "strict_uniform_K_req_upper": "16.9",
+  "strict_uniform_outward_slope_lower": "8.81e-9"
+}
