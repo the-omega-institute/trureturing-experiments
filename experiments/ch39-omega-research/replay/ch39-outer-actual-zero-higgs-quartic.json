@@ -1,0 +1,81 @@
+{
+  "gauge_inputs_at_1_tev": [
+    "0.467453",
+    "0.63811",
+    "1.0583"
+  ],
+  "ordinal": 2852211511,
+  "quartic_tick_denominator": 1000000000000,
+  "results_at_every_exact_gauge_root_in_box": {
+    "all_allowed_heat_weights": {
+      "jump_to_zero_ticks": [
+        18390348137,
+        23772395642
+      ],
+      "lambda_ticks": [
+        -23772395642,
+        -18390348137
+      ]
+    },
+    "saturated_heat_weights": {
+      "jump_to_zero_ticks": [
+        18390348142,
+        22474322515
+      ],
+      "lambda_ticks": [
+        -22474322515,
+        -18390348142
+      ]
+    },
+    "saturated_heat_weights_at_weak_midpoint": {
+      "jump_to_zero_ticks": [
+        20432004797,
+        20471126025
+      ],
+      "lambda_ticks": [
+        -20471126025,
+        -20432004797
+      ]
+    }
+  },
+  "root_heat_parameter_floor": 1714,
+  "root_scale_gev": [
+    482961602543786,
+    482961602545080
+  ],
+  "root_time_tick_denominator": 1000000000000000,
+  "root_time_ticks": [
+    26903202989599911,
+    26903202989602590
+  ],
+  "saturated_direct_feedback_integral_ticks": [
+    1365762204,
+    1366488432
+  ],
+  "signed_nanoturns_tick_denominator": 1000000000000000,
+  "signed_nanoturns_ticks": [
+    93415232595477074,
+    93415232595477075
+  ],
+  "source_sha256": {
+    "ch39-outer-actual-zero-exact-gauge.json": "d50f9b739ce9639d077b33c7df8a29b3417e14b66af232e894e89e9dbe940616",
+    "ch39-outer-actual-zero-exact-gauge.py": "d7bb1df1514b3441820859ecd08380d30524cf5d4feb330502957dec4fe278c4",
+    "ch39-outer-actual-zero-gauge-uniqueness.json": "794daeb8344f77a8ad2ae2b2cfe2c0bea4645c4def8b5a362ffa8e8f432c3b2c",
+    "ch39-two-fixed-mass-gauge-induced-higgs-portals.py": "b190ece1ce9fa88eb0557c820938540356bfcbc7fedbee52b19af8927c1bda23"
+  },
+  "steps_below_and_above_1_tev_and_in_root_box": [
+    2048,
+    32768,
+    1
+  ],
+  "top_input_interval_at_1_tev": [
+    "0.8621062783",
+    "0.8621062787"
+  ],
+  "weak_quartic_interval": [
+    ".125",
+    ".128"
+  ],
+  "weak_quartic_midpoint": "0.1265",
+  "weak_scale_gev": "173.34"
+}
