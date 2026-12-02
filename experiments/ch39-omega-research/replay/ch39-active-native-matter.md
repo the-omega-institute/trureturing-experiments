@@ -684,6 +684,573 @@ numerical certificate or physical common realization follows. The common
 action, preparation, readout and simultaneous four-direction realization
 remain open.
 
+<a id="native-same-height-label-bridge"></a>
+
+## 同一实际高度与六标签的条件桥 / Conditional bridge for the same actual height and six labels
+
+本节比较被接受路径上**实际隐藏的正高度**及其生成标签的联合律。有限联合钟的
+平方差 \(J\) 和下文 Gibbs/C19 结果保持各自原有范围。这里复用原条件时长律及
+概率比识别，另给有限记录的选择、联合误差与完整成本。两种选择有不同量词：
+校准逆密度规则服务于固定 \(T\) 精度；平方高度规则保留一般非零的有限 \(T\) 偏差，
+只在另述渐近范围中补偿原谱密度。
+
+The comparison retains the actual hidden positive height on the accepted
+path, together with labels generated from that path's estimate. It reuses
+the established clock identity. Calibrated inverse-density selection can
+meet a fixed-cutoff precision target under quantitative calibration and
+boundary certificates. Squared-height selection has a residual finite-cutoff
+bias; its asymptotic result has a separate range.
+
+### 源、目标与观测合同 / Source, target and observation contract
+
+沿用上文四中心的 \(p_j,u_j,a,Z_j,p_{\rm occ},\mu,N(T),m_t\)，定义简记
+\[
+ \alpha_j=\frac{p_ja}{Z_j},\quad A=\sum_{j=1}^4\alpha_j>0,\qquad
+ r(t)=\sum_j\alpha_j\left[
+ \frac1{a^2+(u_j-t)^2}+\frac1{a^2+(u_j+t)^2}\right],\quad
+ \mu\{t\}=m_t r(t).
+\]
+这只是既有折叠密度的简记；每个 \(Z_j\) 仍是完整带号出现和的各自归一量。
+本节 \(H=|\gamma_o|\) 是实际持久高度，能量算子仍为 \(H_X=L_2(X)\)。
+完整准备保持
+\(\nu_{H_{\rm shell},\beta}(dX)p_{\rm occ}(o)\eta(dq)m_X(h)\rho_X\)，
+\(\rho_X=e^{-H_X/540}/\operatorname{tr}e^{-H_X/540}\)；壳、出现、几何、场的
+所有归一量及原独立关系不变，\(X,o\) 沿路径持久。经典选择不更换 Gibbs 准备
+或实际 \(q,h\) 与条件量子态的分支更新。
+
+Fix these source parameters, known \(\kappa>0\), positive finite source
+weights \(w\), and finite \(T>0\) with \(N(T)>0\). The notation \(r\)
+abbreviates the existing folded density per positive occurrence, without
+merging normalizers. Clocks recover neither the original sign nor a
+multiplicity copy. The target concerns the actual folded height and makes
+no signed-occurrence recovery assertion.
+
+对六素数 \(\mathcal P=(2,3,5,7,11,13)\) 和给定相位 \(\phi_p\)，目标为
+\[
+ K_\phi(t,s)=2^{-6}\prod_{p\in\mathcal P}
+ \left[1+\frac2\pi s_p\cos(t\log p+\phi_p)\right],\qquad
+ Q_{T,\phi}\{t,s\}=\frac{m_t}{N(T)}1_{0<t\le T}K_\phi(t,s).
+\]
+它来自同一个 \(t\) 和六个独立偏移 \(v_p\)，各偏移在 \([0,1)\) 的密度为
+\(1+\cos(2\pi v_p)\)，符号为
+\(s_p=\operatorname{sgn}_+\cos(t\log p+2\pi v_p+\phi_p)\)。
+积分符号函数的一阶谐波给 \(2/\pi\)，故得此核。所有 TV 取概率的半 \(L^1\) 距离。
+
+Select a complete nonexceptional native orbit \(O\) by observing the initial
+full projective ray. This measurable herald has original probability
+\(g=\eta(O)>0\), independent of the occurrence and shell. Pay for it after
+each complete preparation. On a heralded path observe \(n\) actual completed
+durations at an epoch cut. No address is forced and no mark is refreshed.
+Independent repetitions of the **complete preparation**, and independent
+classical randomization, are additional MODEL access. Three independent
+slots require three such preparation/acceptance streams.
+
+源对应保持可核查：上文四中心与持久核来源表继续适用。固定 books
+`dc69d9bd9dd58b15e856cb3268d36bbe4b16c704` 的
+[原始钟历史](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)
+提供概率比、有限共同支持和固定轨道饱和界；
+[Pell 整数钟族](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap)
+提供种子与递推，H.2 的高度准备按**轨道最小分母**赋每点质量。
+experiments `3caa04c6b714a198de53da763dca0ce12d855a6e` 的原 C19 完整效应及
+本报告有序滤波证明，保证在任意实际内部过去下
+\[
+ B_t=c_O(t)w(e^{-t}),\quad D_O(z)=\sum_{t\in T_O}B_te^{-zt},\qquad
+ \Pr(\tau_{j+1}=t\mid O,o,\mathrm{past})
+ =\frac{B_te^{-\kappa Ht}}{D_O(\kappa H)}.
+\]
+逆对以 \(2K_z\) 选取，同对两个完整量子效应之和为 \(I\)，且两时长相同。
+逐次条件概率遂给条件 iid 时长；这不把改变的地址/端点历史恢复成旧辅助链。
+
+The consumer is the same fixed book's
+[actual-body TFT readout](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-a-actual-normal-frame-dynamics.md#ou-body-holonomy-ternary-readout),
+with independent slots and the fixed-frequency estimate from
+[the ternary bias theorem](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias).
+The counting formula already stated above and the consumer's reproduced
+Landau estimate are separate analytical inputs. RH supplies the source's
+critical-line identity only. No numerical four-center tuple, effective
+counting constant or new formal verification is supplied here.
+
+### 有守卫的双计数推断 / Guarded two-count inference
+
+在 \(O\) 取最短时长 \(t_0\) 和另一时长 \(t_1=t_0+\Delta\)，\(\Delta>0\)。
+写 \(B_i=B_{t_i}\)、\(W_O=\sum_{t\in T_O}B_t\)，所有桶均在和中。
+给定 \(0<r_0\le1\)，置 \(R=T+r_0\)、\(\delta=r_0/4\)、\(\nu=\kappa\Delta\)，
+\[
+ p_0=\frac{\min(B_0,B_1)}{W_O}e^{-\kappa R\Delta}>0,\quad
+ \varepsilon=\min\left(\frac{p_0}4,\frac{\nu p_0r_0}{64}\right),\quad
+ n\ge\left\lceil\frac{\log(4/\beta)}{2\varepsilon^2}\right\rceil.
+\]
+先述精确校准模型。对 \(n\) 条完整时长的桶频率 \(\widehat f_i\)，只保留
+\(\widehat f_0,\widehat f_1\ge p_0/2\) 的记录，输出
+\[
+ \widehat H=\max\left(0,
+ \frac{\log(\widehat f_0B_1/(\widehat f_1B_0))}{\kappa\Delta}\right).
+\]
+对每个有限实际 \(H\)，两个 Bernoulli Hoeffding 界及并集界给
+\(\Pr(\max_i|\widehat f_i-f_i|>\varepsilon\mid H,O)\le\beta\)。
+这是**全部支持高度**的条件概率界，未假定紧支撑先验。
+
+The full denominator gives \(f_0\ge B_0/W_O\) and
+\(f_1\ge(B_1/W_O)e^{-\kappa H\Delta}\). For \(H\le R\) both are at least
+\(p_0\), so the guards pass on the good event. At any height, a guarded
+record on that event has \(f_i\ge p_0/4\). The exact source identity is
+\(\log(f_0B_1/(f_1B_0))=\nu H\). The logarithm is Lipschitz with constant
+\(4/p_0\) between each true and empirical frequency, so the log-ratio
+error is at most \(8\varepsilon/p_0\). Projection onto \([0,\infty)\)
+cannot increase distance from \(H\). Every guarded good record therefore
+has \(|\widehat H-H|\le r_0/8\), even in the unbounded tail. The remaining
+\(r_0/8\) can pay for calibrated error.
+
+实际校准须使同一全高度好事件上的总误差不超过 \(\delta\)，并让 \(H\le T\)
+记录通过守卫。一个充分条件如下。若报告频率与精确经验频率逐项误差至多
+\(\xi_f\)，对数权比与计算误差至多 \(\xi_B+\xi_{\rm num}\)，
+增益/时差乘积报告为 \(\widehat\nu>0\)，则要求
+\[
+ \varepsilon+\xi_f\le p_0/4,\quad
+ H_g=\max\left(0,\frac{\log(4B_1/(p_0B_0))}{\nu}\right),\quad
+ \frac{8(\varepsilon+\xi_f)/p_0+\xi_B+\xi_{\rm num}
+       +H_g|\widehat\nu-\nu|}{\widehat\nu}\le\delta.
+\]
+守卫及好事件蕴含 \(f_1\ge p_0/4,f_0\le1\)，概率比遂给 \(H\le H_g\)，
+所以增益项也未偷用截断先验。校准失败概率加进下文 \(\beta\)；样本数中的
+失败预算应相应分配给纯计数。\(p_0\) 可用经认证的较小下界替代。
+
+Raw-clock categories, gain and relative weights require calibration.
+A sufficient exact-category timing error is less than one quarter of the
+minimum separation of the two durations from each other and all other buckets, with
+equally accurate centers; otherwise certify \(\xi_f\) and its failure
+probability. On the growing family below this separation is of order
+\(1/N\). Relative gain accuracy is typically of order \(r_0/R\), and
+log-weight-ratio accuracy of order \(\kappa\Delta r_0\). The gauge change
+\(z\mapsto z+c,\ w(u)\mapsto w(u)u^{-c}\) leaves clock probabilities
+unchanged, so unknown gain/weights are not inferred for free. Calibration
+cost is an explicit, unpriced input.
+
+### 全 Pell 直方图与付费几何 / Full Pell histogram and paid geometry
+
+为给双计数常数一个源支持的增长族，取
+\[
+ q_k=(1,0,k,k)/h_k,\qquad h_k^2-2k^2=1,\quad N=h_k^2=2k^2+1.
+\]
+原递推为 \((h_k,k)\mapsto(3h_k+4k,2h_k+3k)\)。首壳为 \((3,2)\)，其后
+\(k\ge12\)。直接四元数乘法给
+\[
+ M_k=N\operatorname{Ad}_{q_k}=
+ \begin{pmatrix}1-2k^2&-2k&2k\\2k&1&2k^2\\-2k&2k^2&1\end{pmatrix},\qquad
+ u_{\ell b}=\frac{N+\ell^{\mathsf T}M_kb}{4N}.
+\]
+\(\ell,b\in\{\pm1\}^3\) 对应全部 64 个原文字地址，严格保留 \(0<u<1\)。
+下表给完整推导的分组，每行原有 16 地址；“值:重数”均按带号重叠计。
+\(\epsilon=b_3/b_2\)、\(\zeta=\ell_3/\ell_2\)。
+
+| \((\epsilon,\zeta)\) | 合法值:重数（\(k\ge12\)） / Legal values:counts | 非法值:重数 / Excluded values:counts |
+| --- | --- | --- |
+| \((+,+)\) | \((k^2+1)/N:4;\ (2N-1)/(2N):4\) | \(-k^2/N:4;\ -1/(2N):4\) |
+| \((+,-)\) | \((2k+1)/(2N):4;\ (k^2+k)/N:4;\ (k^2-k)/N:4\) | \((1-2k)/(2N):4\) |
+| \((-,+)\) | \((2k+1)/(2N):4;\ (k^2+k)/N:4;\ (k^2-k)/N:4\) | \((1-2k)/(2N):4\) |
+| \((-,-)\) | \((2N-3)/(2N):4;\ (k^2+2k)/N:2;\ (k^2-2k)/N:2;\ (4k+1)/(2N):2\) | \((1-k^2)/N:4;\ (1-4k)/(2N):2\) |
+
+For completeness put \(c=1-2k^2\). In the first row the dot product is
+\(cx+2Ny\), where \(x=\ell_1b_1,y=\ell_2b_2\); each sign pair has four
+preimages. In the second row it is \(cx+4ky\), with
+\(x=\ell_1b_1,y=\ell_2b_1\); the third has \(cx-4ky\), with
+\(y=\ell_1b_2\). Each again has four preimages. In the last row put
+\(x=\ell_1b_1,y=\ell_2b_2,z=\ell_2b_1\); then
+\(\ell_1b_2=xyz\) and the dot product is
+\(c(x+2y)+4kz(1-xy)\), with two preimages per triple.
+For \(x=y\) the two values have four preimages each; for \(x=-y\) the four
+values have two each. Substitution yields every table entry.
+
+合并得到九个合法桶及重数
+\[
+ \begin{array}{c|rrrrrrrrr}
+ u&\frac{2N-1}{2N}&\frac{2N-3}{2N}&\frac{k^2+1}{N}
+ &\frac{2k+1}{2N}&\frac{k^2+k}{N}&\frac{k^2-k}{N}
+ &\frac{k^2+2k}{N}&\frac{k^2-2k}{N}&\frac{4k+1}{2N}\\\hline
+ c_k(u)&4&4&4&8&8&8&2&2&2
+ \end{array}
+\]
+共 42 合法、22 非法地址。\(k\ge12\) 时各合法值严格在 \((0,1)\)，前两值
+\(U_1,U_2\) 最大。其余桶不可删除，完整分母为
+\(D_k(z)=\sum_{\text{九桶}}c_k(u)w(u)u^z\)。
+首壳 \(k=2,N=9\) 使 \((k^2-2k)/N=0\) 的两地址被守卫排除，其余合并
+恰为上文 \((2/9,5/18,1/2,5/9,2/3,5/6,8/9,17/18)\) 与重数
+\((8,8,2,4,8,4,2,4)\)，共 40；首壳的第二大值为 \(8/9\)，不能误用后壳公式。
+Hurwitz 共轭双射全部字母，故整个直方图沿完整轨道恒定，包含分母改变的点。
+
+The orbit and source mass also need proof. The 96 integral actions are the
+even coordinate permutations with even sign parity. They act freely on
+\((1,0,k,k)\): the distinct 1 and 0 positions are fixed, the only
+nonidentity permutation of equal tails is odd, and sign parity fixes the
+zero-coordinate sign. To see the remaining actions explicitly, write the
+Hurwitz group as \(Q_8\cup tQ_8\cup t^2Q_8\),
+\(t=(1+i+j+k)/2\). Equal coset indices on the left and right give the
+96 integral actions: for each of three indices there are
+\(8\cdot8/2=32\) actions after simultaneous signs are identified.
+The six unequal index pairs give \(6\cdot32=192\) actions; multiplying
+\(t\) and the coordinate units shows that all their matrix entries are
+\(\pm1/2\). These are orthogonal matrices.
+Here \(k\) is even and \(h_k\) odd. Their image numerators after multiplying
+by 2 are all odd. Orthogonality makes two rows cancel the equal tails,
+giving numerators \(\pm1\). Such an image cannot fix the integral seed.
+Thus the full orbit has 288 points: 96 have reduced denominator \(h_k\),
+and 192 have reduced denominator \(2h_k\). Integral images also contain
+\(\pm1\) in their numerators, so the minimum orbit denominator is exactly
+\(h_k\).
+
+In the half-integral case the two columns multiplying the equal tails are
+orthogonal sign columns: they agree in two rows and disagree in two rows.
+The latter rows have doubled numerator \(\pm1\); all four are odd because
+\(k\) is even. This proves the denominator and nonstabilization assertions
+without assuming a free action from the first shell alone.
+
+因此每点用同一个**最小轨道分母**权重，而非逐点分母权重：
+\[
+ g_k=\eta(O_k)=\frac{288}{Z_\eta h_k^6}=\frac{288}{Z_\eta N^3}.
+\]
+射线空间是 144 原子、每个质量 \(2/(Z_\eta N^3)\)。初始完整射线的轨道事件
+独立于 \(o\)，不是强制准备 \(q_k\)，也不是免费限制到 96 态子轨道。
+
+For \(k\ge12\), elementary logarithm bounds give
+\[
+ \frac1N<\Delta_k=\log\frac{U_1}{U_2}\le\frac2N,\quad
+ \tau_{\max}=\log\frac{2N}{2k+1},\quad D_k(z)\le42w_{\max}U_1^z.
+\]
+Let \(R_w=\max_{\rm nine\ buckets}w/\min_{\rm nine\ buckets}w\). The exact
+constant needed is
+\(\min(4w(U_1),4w(U_2))/\sum c_k(u)w(u)\), not a minimum duration.
+Choose before sampling the first Pell \(N\ge\max(289,\kappa R)\).
+The recurrence has \(h_{\rm next}<6h\), hence
+\(N<36\max(289,\kappa R)\) and \(\kappa R\Delta_k\le2\). Consequently
+\[
+ p_0\ge\frac{2e^{-2}}{21R_w},\qquad
+ n=O\!\left(\frac{R_w^2N^2}{\kappa^2r_0^2}\log\frac4\beta\right)
+\]
+in the exact calibrated model, with the explicit \(\varepsilon\) formula
+covering small parameters. Fixed \(\kappa\), bounded \(R_w\) and
+\(R\asymp T\) give the quadratic count budget. Source-verified \(w=1\) is
+one MODEL member. Pointwise positivity alone gives no uniform \(p_0\) or
+polynomial growing-family cost: the fixed positive finite function
+\(w(u)=\exp((1-u)^{-2})\) has
+\(w(U_2)/w(U_1)=\exp(-32N^2/9)\), so the second bucket can be exponentially
+suppressed. No numerical cost advantage is inferred.
+
+### 固定截止的校准逆密度选择 / Calibrated inverse density at a fixed cutoff
+
+保持守卫及 \(|\widehat H-H|\le\delta\) 好事件，置 \(d=T+r_0/2\)。仅在守卫
+通过且 \(\widehat H\le d\) 时，以独立硬币按
+\(\min(1,c/\widetilde r(\widehat H))\) 接受。取已知
+\[
+ 0<c\le\inf_{0\le x\le d}r(x),\qquad
+ c=2\sum_j\frac{\alpha_j}{a^2+(|u_j|+d)^2}
+ \quad\hbox{为一个符号充分选择。}
+\]
+要求 \(|\log\widetilde r-\log r|\le\chi\) 在 \([0,d]\) 经校准成立，剩余硬币
+概率误差界记为 \(\xi_a\)。接受后才生成六个新偏移，使用 \(\widehat H\) 产生符号。
+
+The proof comparator, not an available hidden-height oracle, accepts the
+**actual** \(H\) with \(c/r(H)\,1_{H\le T}\) and uses that same \(H\) in
+its signs. Each positive occurrence up to \(T\) then has unnormalized mass
+exactly \(c\); its acceptance is \(A_F=cN(T)\) and its accepted joint law
+is \(Q_{T,\phi}\). Each Lorentzian has logarithmic derivative bounded by
+\(1/a\), and a positive mixture inherits the bound. Put
+\(v=\delta/a+\chi\), \(\theta=e^v-1\),
+\(J_T=N(T+r_0)-N(T)\), with the lower endpoint strictly excluded.
+On the good event all \(H\le T\) are eligible, and all \(H>T+r_0\) are
+rejected. An atom exactly at \(T\) is included, without a nearest-zero query.
+
+若第 \(p\) 个相位误差至多 \(e_{\phi,p}\)、偏移律 TV 误差至多 \(\zeta_p\)，
+共享偏移耦合给
+\[
+ L_\phi=\min\left(1,\frac2\pi\sum_{p\in\mathcal P}
+ (\delta\log p+e_{\phi,p})+\sum_p\zeta_p\right).
+\]
+相位移动 \(b\) 使符号不同的圆周集合长度至多 \(|b|/\pi\)，偏移密度至多 2；
+再用并集界即得。固定 \(H\le T\) 的接受误差至多 \((c/r(H))\theta\)。条带上
+接受概率至多 \(ce^v/r(H)\)，故保留其全部重数后，定义
+\[
+ d_F=A_F\theta+ce^vJ_T+\beta+\xi_a,\qquad
+ D_F=d_F+A_F(1+\theta)L_\phi.
+\]
+共享实际 \(H\)、硬币与偏移，非条带好记录的接受/标签不一致、条带及坏记录
+分别被这些项控制。若实际接受概率为 \(\widehat A_F\)，则
+\[
+ |\widehat A_F-A_F|\le d_F,\qquad
+ \operatorname{TV}\bigl(\mathcal L(H,s\mid\mathrm{accept}),Q_{T,\phi}\bigr)
+ \le\min\left(1,\frac{2D_F}{A_F-d_F}\right)\quad(d_F<A_F).
+\]
+条件化界来自两个未归一接受子测度的距离及总质量差；分母不能省去。
+
+This is a conditional fixed-\(T\) precision theorem. Local finiteness makes
+\(J_T=0\) for sufficiently small positive \(r_0\), even if \(T\) is a zero
+height. An effective bound needs a supplied quantitative boundary/counting
+certificate and calibration of the original mixture; none is numerically
+supplied here. Under arbitrarily accurate such inputs, shrinking
+\(r_0,\chi,\xi_a,L_\phi,\beta/A_F\) gives any prescribed positive TV
+accuracy at this fixed \(T\), with finite but possibly huge resources.
+An unknown boundary mass stays in the bound, rather than being set to zero.
+
+### 平方高度补偿及有限偏差 / Squared-height compensation and its finite bias
+
+另一规则不用 \(Z_j\) 作为观察者接受程序的输入：守卫通过且
+\(\widehat H\le d=T+r_0/2\) 时，以 \((\widehat H/d)^2\) 接受，然后同样用该
+路径估计值及新偏移生成标签。证明比较器以 \((H/d)^2 1_{H\le T}\) 接受实际高度。
+写
+\[
+ B_T=\sum_{t\le T}m_t r(t)t^2,\quad A_S=B_T/d^2,\qquad
+ Q^S_{T,\phi}\{t,s\}=\frac{m_t r(t)t^2}{B_T}1_{t\le T}K_\phi(t,s).
+\]
+有限 \(T\) 时它一般不是 \(Q_{T,\phi}\)。源归一量仍在 \(B_T,A_S\)、原准备与
+成本中；只从观察者接受规则的输入中消去了它们。
+
+To quantify the residual put \(D_j=a^2+u_j^2\), \(\vartheta_j=\alpha_j/A\) and
+\[
+ e_j(t)=\frac{t^2}{2}\left[
+ \frac1{a^2+(u_j-t)^2}+\frac1{a^2+(u_j+t)^2}\right],\qquad
+ e_j(t)-1=
+ \frac{(3u_j^2-a^2)t^2-D_j^2}{(t^2+D_j)^2-4u_j^2t^2}.
+\]
+Combining the fractions gives their half-sum
+\((t^2+D_j)/((t^2+D_j)^2-4u_j^2t^2)\), proving the identity and
+\(e_j(t)-1=O(t^{-2})\). Separate zero counting implies
+\(\sum m_t/t^2<\infty\), hence
+\[
+ C_{\rm src}=\sum_{t>0}m_t\max_j|e_j(t)-1|<\infty,\quad
+ E_T=\sum_{t\le T}m_t\left(\sum_j\vartheta_je_j(t)-1\right),\quad
+ |E_T|\le C_{\rm src},\quad B_T=2A(N(T)+E_T).
+\]
+For a symbolic majorant let \(D_* =\max D_j\),
+\(R_* =\max(1,2\sqrt{D_*})\). For \(t\ge R_*\), the denominator is at
+least \(t^4/16\), so \(|e_j(t)-1|\le52D_*/t^2\). Consequently
+\(C_{\rm src}\le N(R_*)(1+R_*^2/a^2)+52D_*\sum_{t>R_*}m_t/t^2\).
+No numerical value of this source-dependent constant is claimed.
+
+有限偏差的精确表达及充分界为
+\[
+ b_S(T)=\frac12\sum_{t\le T}m_t
+ \left|\frac{r(t)t^2}{B_T}-\frac1{N(T)}\right|,\qquad
+ b_S(T)\le\min\left(1,\frac{C_{\rm src}}{N(T)-C_{\rm src}}\right)
+ \quad(N(T)>C_{\rm src}).
+\]
+把 \(\sum\vartheta_je_j=1+\epsilon_t\) 代入，分子绝对和至多
+\(\sum m_t|\epsilon_t|+|E_T|\le2C_{\rm src}\)。相同条件标签核的 Markov
+收缩把高度 TV 界传到联合律。较小 \(T\) 仅保留精确表达或平凡界 1；
+增大 \(n\) 不能消除 \(b_S(T)\)。
+
+Let \(b_r=\mu\{T<H\le T+r_0\}\). On a good record with \(H\le T\),
+squared acceptance changes by at most \(2\delta/d\); outside that range
+only the strict strip can leak. With absolute acceptance-calibration
+error \(\xi_a\), set
+\[
+ d_S=\beta+b_r+2\delta/d+\xi_a,\qquad D_S=d_S+L_\phi.
+\]
+Coupling at the actual \(H\), shared coin and shared offsets gives
+\[
+ |\widehat A_S-A_S|\le d_S,\qquad
+ \operatorname{TV}\bigl(\mathcal L(H,s\mid\mathrm{accept}),Q_{T,\phi}\bigr)
+ \le\min\left(1,b_S(T)+\frac{2D_S}{A_S-d_S}\right)\quad(d_S<A_S).
+\]
+This conservative bound keeps bad records, strip leakage, calibration,
+phase error and the actual acceptance denominator.
+
+对固定源参数，原计数公式与配对尾论证给 \(r(t)\sim2A/t^2\)、
+\(A_S\sim(A/\pi)\log T/T\)。当 \(r_0\le1\) 时，\(J_T=O(\log T)\)、
+\(b_r=O(\log T/T^2)\)，故 \(b_r/A_S=O(1/T)\)、\(b_S(T)=O(1/N(T))\)。
+这些带源常数的渐近界不是任意固定 \(T\) 的有效数值证书。
+原固定频率误差 \(e_T=\log^2(3T)/N(T)\) 比这两项大一阶以上；原消费者条件
+\(e_T=o(a_T^3\eta_{\rm body}^2)\) 下二者均可忽略。例如取
+\(r_0,\beta\) 为 \(\eta_{\rm body}^2/T^3\) 量级，再把校准与偏移误差调到显示
+界所需精度，其余联合误差为 \(o(a_T^3\eta_{\rm body}^2)\)。所需有限 \(n\)、
+校准和重复准备仍全部支付；平方规则没有替代固定截止定理。
+
+### 精确性边界、完整成本与独立性 / Exactness, full costs and independence
+
+每个支持高度下，每个有限合法原始钟前缀都有正似然。任一正成功率的有限前缀
+接受事件在任意更高的支持高度也有正成功率；独立硬币不改变该事实。
+几乎必然有限停止也只是可数有限停止前缀的并。因此有限记录不能给非空精确硬
+截止或精确高度证书。Hurwitz 分量的原质量 \(24/Z_\eta\) 仍严格为正，所有时长
+为 \(\log2\)，任意长记录均盲于高度；本节只用付费初始几何选择排除它。
+
+On the fixed first Pell orbit retain all eight buckets,
+\(g=288/(Z_\eta3^6)\), \(\Delta=\log(17/16)\) and the original weights.
+The count lower bound \(p_0\) decays as \(e^{-\kappa R\Delta}\), giving a
+conservative sufficient epoch budget with factor \(e^{2\kappa R\Delta}\).
+The source's shortest-bucket coupling bounds two high-mark path laws by
+\(nC_O(e^{-\kappa H\Delta}+e^{-\kappa H'\Delta})\). Fixed records or raw-clock
+budgets cannot give uniform nonzero testing advantage over the unbounded
+spectrum on that orbit. This does not exclude finite-cutoff approximation
+or prove an optimal complexity bound. Growing geometry exchanges this
+conditioning for a paid \(N^{-3}\) herald, full-bucket weight conditions and
+increasingly precise clock bins.
+
+任一路线取实际接受概率 \(\widehat A\)、对应 \(d_{\rm acc}=d_F\) 或 \(d_S\)，
+并用 \(A_{\rm ideal}\) 表示对应 \(A_F\) 或 \(A_S\)。独立完整尝试、先识别几何再
+运行钟时，每个接受槽的准确计数与充分上界为
+\[
+ \begin{array}{c|c|c}
+ \text{资源 / resource}&\text{期望 / expectation}&\text{上界 / upper bound}\\\hline
+ \text{完整源准备 / complete draws}&1/(g\widehat A)&1/[g(A_{\rm ideal}-d_{\rm acc})]\\
+ \text{完成历元 / completed epochs}&n/\widehat A&n/(A_{\rm ideal}-d_{\rm acc})\\
+ \text{所有入选几何尝试的原始钟 / all eligible raw time}
+ &n\mathbb E_\mu[m_O(\kappa H)]/\widehat A
+ &n\tau_{\max}/(A_{\rm ideal}-d_{\rm acc})
+ \end{array}
+\]
+其中 \(m_O(z)=\sum_ttf_{O,z}(t)\)。最后等式来自 iid 尝试的总成本递推，不要求
+一次尝试的成本与接受事件独立。**仅接受路径**的原始钟为
+\(S_n\in[n\tau_{\min},n\tau_{\max}]\)，其条件均值不能替换成
+\(n\mathbb E_\mu m_O(\kappa H)\)。
+
+For three independent accepted slots multiply this vector by three,
+retaining accepted reports while preparing the next slot; no cubed
+simultaneous-success penalty is needed. Add 18 fresh biased offsets,
+acceptance coins on eligible trials, initial-ray recognition, scalar
+computation, preparation, C19 control and calibration costs. At fixed gain
+and bounded weight ratios, growing Pell has \(g=\Theta(T^{-3})\), and
+\(\widehat A=\Theta(\log T/T)\) when error fractions are small. Thus complete
+draws have order \(Z_\eta T^4/\log T\), with original source constants, and
+epochs have order \(T^3r_0^{-2}\log(4/\beta)/\log T\), retaining weight/gain
+constants. Raw time carries an additional \(\tau_{\max}=O(\log T)\).
+These are sufficient MODEL counts, not numeric ROI or laboratory throughput.
+A cap of \(K\) complete draws has failure \((1-g\widehat A)^K\) per slot,
+to be charged separately.
+
+同一路径的三个时间窗不产生三个目标高度。若保留至少两个不同高度，单路径的
+三实际高度恒在对角线，独立目标在该对角线的概率为
+\(\sum_{t\le T}(m_t/N(T))^3<1\)，所以 TV 至少为一减此和。
+相同单槽边缘不能推出独立乘积律；重复**完整**准备是附加合同。
+源测度 \(\eta\)、几何成功率 \(g\)、体尺度 \(\eta_{\rm body}\)、原始时长
+\(\sum\tau_j\)、坐标时、固有时和实验室时长都是不同对象，未给互换标定。
+
+### 一次普通 TFT 调用及仍缺的接口 / One ordinary TFT use and the remaining interface
+
+明确已知标签合成的数学对象：对单位四元数 \(q=a+bi+cj+dk\)，令
+\[
+ U(q)=\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix},\quad
+ L_s=\frac{1+s_2i+s_3j+s_5k}{2},\quad
+ R_s=\frac{1+s_7i+s_{11}j+s_{13}k}{2},\quad
+ V_s=U(L_s)\otimes\overline{U(R_s)},\quad \Phi_s(B)=V_sBV_s^*.
+\]
+矩阵中的 \(i\) 是复单位；直接乘法给 \(U(qr)=U(q)U(r)\)、
+\(U(\bar q)=U(q)^*\)，从而同一标签的逆是 \(V_s^*\)，不是对平均值的逆。
+这采用源 Choi 编码 \(J(Lq\bar R)=(U(L)\otimes\overline{U(R)})J(q)\)。
+
+对每个固定且独立于所有抽样的 \(G\in SO(3)\)，另要求可实际调用登记的左侧
+\(S,S^{-1}\)，\(S\sigma(v)S^*=\sigma(Gv)\)，其中 \(\sigma_j\) 依次为
+\(iU(i),iU(j),iU(k)\)，并满足
+\(\sigma(v)\sigma(w)=(v\cdot w)I+i\sigma(v\times w)\)。
+已知六标签须可实际合成上述酉门及逐样本逆。
+对抽到的 \(Y\) 用 \(Y^{-1}\)，不能把平均信道求逆。实际调用次序为
+\[
+ \Phi_X\circ\Phi_{Y^{-1}}\circ
+ (\mathcal C_S\otimes\mathrm{id}_R)\circ\Phi_Z\circ
+ (\mathcal C_{S^{-1}}\otimes\mathrm{id}_R),\qquad \mathcal C_S(A)=SAS^*,
+\]
+最右先作用，共轭仅在左子系统。一般 \(G\) 移动支撑到共轭子群，不能强制保持
+原 144 标签读出范围。一次普通协议不要求受控未知 \(G\)；多次保留调用、完整过程
+律及受控扩展仍各有自己的保留/逆/控制合同。
+
+Under this separately supplied interface, registered probe and Pauli
+frames, and independent slots, let \(\epsilon_i\) be the joint TV bounds
+(including calibration). The source streams, acceptance coins and offsets
+are independent of the supplied target input, probe preparation and finite
+ancilla, as well as the fixed \(G\); they are not extracted by measuring
+that input. Independent couplings give product-law TV at most
+\(\epsilon_3=1-\prod_{i=X,Y,Z}(1-\epsilon_i)\le\sum_i\epsilon_i\).
+Mixing the same supplied operations at matching labels gives output
+trace-norm error at most \(2\epsilon_3\), uniformly over input states and
+finite ancillas. This conservative bound also keeps height registers.
+It creates no quantum operation. Classical records independent of unknown
+\(G\) alone cannot implement its \(G\)-dependent matrix element.
+
+保留原消费者记号
+\[
+ a_T=\frac{T}{2\pi N(T)},\quad e_T=\frac{\log^2(3T)}{N(T)},\quad
+ \ell_p=-\frac{2\log p}{\pi\sqrt p},\quad
+ R_G=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8}.
+\]
+固定相位 \(\phi_p=\arccos(c_p/\ell_p)\) 实现左向量 \(x,y,z\) 的坐标
+\(|c_p|\le|\ell_p|\)，右侧三相位为 \(\pi/2\)。源固定频率展开及
+\(\mathcal D\mathcal K=\mathcal K\mathcal D=0\) 给
+\(\mathcal D\otimes\mathcal D+a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+O(e_T)\)，
+保持原 \(O(e_T)\) 范围。这里 \(\mathcal D(B)=\operatorname{tr}(B)I_2/2\)，
+\(\mathcal K_v(I)=0,\ \mathcal K_v(\sigma(r))=\sigma(v\times r)/2\)，
+\(\mathscr L_R(I)=0,\ \mathscr L_R(\sigma(r))=\sigma(Rr)\)。
+为核查消费者公式，单标签左 Bloch 旋转为
+\(-r/2+s(s\cdot r)/2+(s\times r)/2\)；八符号均匀和为零，
+以 \((v\cdot s)/8\) 加权的和为 \([v]_\times/2\)。
+源有限频率展开
+\(\Pr_T(s)=2^{-6}(1+a_T\sum_{p\in\mathcal P_L}c_ps_p)+R_T(s)\)，
+\(\sum_s|R_T(s)|\le Ce_T\)，所以三槽分别为
+\(\mathcal D\otimes\mathcal D+a_T\mathcal K_x\otimes\mathcal D+O(e_T)\)、
+\(\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T)\)、
+\(\mathcal D\otimes\mathcal D+a_T\mathcal K_{Gz}\otimes\mathcal D+O(e_T)\)。
+独立性给平均信道的复合；\(\mathcal D^2=\mathcal D\) 与上述零交叉项给所列
+三次块。有限酉信道有符号和的总绝对权控制余项，附加有限辅助系统亦同。
+这只是原 \(O(e_T)\) 公式的对应说明，不改进其尺度。
+登记单位 \(v,w\)，选单位 \(x_0\perp w\)，编程
+\(x=\lambda_{\rm prog}x_0,y=\lambda_{\rm prog}w,z=\lambda_{\rm prog}v\)，
+\(0<\lambda_{\rm prog}\le\min|\ell_p|\)，制备左探针轴 \(x_0\times w\)，测 \(\sigma(w)\)，则
+\[
+ M_{v,w}(G)=-\frac{\lambda_{\rm prog}^3}{8}a_T^3\langle w,Gv\rangle+O(e_T).
+\]
+这由 \(R_G=-\lambda_{\rm prog}^3w(x_0\times Gv)^{\mathsf T}/8\) 直接得到。
+交换 \(v,w\) 的半差读取 \((G-G^{\mathsf T})/2\)。
+
+For each Pauli mean add the systematic bound
+\[
+ B_{\rm mean}=Ce_T+2\epsilon_3+\sum_{\rm primitives}d_g
+              +2b_{\rm probe}+h_{\rm obs}+b_{\rm frame},
+\]
+where \(d_g\) are full diamond errors of the registered calls,
+\(b_{\rm probe}\) is probe trace distance, and \(h_{\rm obs}\) observable
+operator-norm error. Phase/offset terms already in \(\epsilon_i\) are not
+added twice. Any correlation defect needs its own TV term. Dividing by
+\(\lambda_{\rm prog}^3a_T^3/8\) amplifies absolute mean errors accordingly.
+For two settings on each of two routes, \(M\ge2u^{-2}\log(8/\rho)\)
+independent output trials per mean suffice for simultaneous statistical
+error at most \(u\), with failure probability \(\rho\). The route contrast
+has error at most \(2u+2B_{\rm mean}\). The four means use \(12M\) accepted
+slots: multiply the per-slot preparation/epoch/all-trial raw-time vector
+by \(12M\), and offset draws by \(72M\). Calibration failures also enter
+the output confidence budget. A full \(m\)-call adaptive transcript needs
+its own hybrid error budget, which can grow by \(m\).
+
+原实际体几何在其曲率、定向、理想接合及超静态共同速率合同下，给等长等时的
+一次/两次正交路线和非零系数
+\(c_{\rm body}=\lambda_{\rm prog}^3X_{\rm geom}M_{\rm geom}Y_{\rm geom}/
+(16\|L^{-1}d_{\rm geom}\|)\) 乘 \(s_T=a_T^3\eta_{\rm body}^2\) 的对比；
+\(d_{\rm geom}=(M_{\rm geom},-X_{\rm geom},Y_{\rm geom})\)，保持原可行几何。
+具体几何输入为源已证明的同起点 \(A\)、终点 \(D\) 两路线输运 \(P_1,P_2\)，
+共同短直达线输运 \(P_0\)，以及 \(G_j=P_0^{-1}P_j\)。登记已知可逆曲率算子
+\(L\)，取 \(X_{\rm geom}=1,M_{\rm geom}=Y_{\rm geom}=1/10\)，
+\(v\times w=L^{-1}d_{\rm geom}/\|L^{-1}d_{\rm geom}\|\)。源有向面积展开给
+\(A_{v,w}(G_1)=o(\eta_{\rm body}^2)\)、
+\(|A_{v,w}(G_2)|=X_{\rm geom}M_{\rm geom}Y_{\rm geom}
+\eta_{\rm body}^2/(2\|L^{-1}d_{\rm geom}\|)+o(\eta_{\rm body}^2)\)，
+其中 \(A_{v,w}(G)=\langle w,(G-G^{\mathsf T})v/2\rangle\)；代入两设置半差
+便得上述 \(c_{\rm body}s_T+o(s_T)\)。共同长度 \(\ell(\eta_{\rm body})\)
+满足 \(\ell/\eta_{\rm body}\to6/5\)，在 \(-c^2dt^2+g_B\)、共同速率
+\(0<V<c\) 及理想瞬时接合下，二路线精确同有
+\(\Delta t=\ell/V\)、\(\Delta\tau=(\ell/V)\sqrt{1-V^2/c^2}\)。
+这些为固定几何来源的输入与复用结论，不是从钟估计推导的几何实现。
+要求 **原条件** \(e_T=o(s_T)\)，即计数渐近层面
+\(T\eta_{\rm body}^2/(\log T)^4\to\infty\)，并另要求
+\(\sum_i\epsilon_i+\sum_gd_g+b_{\rm probe}+h_{\rm obs}+b_{\rm frame}+u=o(s_T)\)。
+\(u\) 为信号固定比例时，样本均值预算为
+\(O(a_T^{-6}\eta_{\rm body}^{-4}\log(1/\rho))\)；要求小 \(o\) 精度时需再增因子。
+没有改变 Landau 余项或宣称更宽尺度范围。
+
+The geometric equal-time statement requires the source's common speed,
+ultrastatic product metric and ideal joins, plus equal registered durations
+for corresponding spin and arithmetic operations in the complete readout.
+Native clocks establish none of those schedules. Report generation,
+Pell heralding and C19 Petz reversal implement neither ordinary \(S,S^{-1}\)
+nor the full C19/body intertwiner. Full \(V\) amplitude transport, a common
+physical action, calibrated energy/reset/retention costs and the simultaneous
+four physical directions remain open. This is conditional written
+mathematics with no new Lean, freeze, strict or physical realization claim.
+
 ## 零极限投影的实际反例
 
 在同一带号 Pell 轨道定义 \(P_U=M_U/4\)，其中 \(M_U\) 为四地址计数算子；
