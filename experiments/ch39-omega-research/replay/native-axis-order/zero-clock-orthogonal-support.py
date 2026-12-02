@@ -56,6 +56,8 @@ def main():
     assert witness_classes == {last_class}
     first = {}
     witness_hits = []
+    inactive_indices = []
+    observed_classes = {}
     previous = arb(0)
     for index, zero in enumerate(acb.zeta_zeros(1, 384), 1):
         height = zero.imag
@@ -63,7 +65,10 @@ def main():
         previous = height
         address = signed_address(height, logarithms)
         observed = classes[address]
-        if observed is not None:
+        observed_classes[index] = observed
+        if observed is None:
+            inactive_indices.append(index)
+        else:
             first.setdefault(observed, index)
         if observed == last_class:
             witness_hits.append(index)
@@ -73,6 +78,18 @@ def main():
             assert address == 3845 and observed == last_class
             assert arb("658.17561441860539") < height < arb("658.17561441860541")
     assert set(first) == set(multiplicities) and witness_hits == [384]
+    active_indices = sorted(first.values())
+    weighted = {i: 1 for i in active_indices}
+    weighted[inactive_indices[0]] = 96
+    uniform = {i: 1 for i in active_indices + inactive_indices[:96]}
+    target_units = Counter({**dict.fromkeys(multiplicities, 1), None: 96})
+    for design, expected_size in ((weighted, 33), (uniform, 128)):
+        units = Counter()
+        for index, weight in design.items():
+            units[observed_classes[index]] += weight
+        assert len(design) == expected_size and units == target_units
+    print("Inactive zero indices among the first 384", len(inactive_indices))
+    print("Weighted and equal-weight design sizes", len(weighted), len(uniform))
     print("First index for each of the 32 signed classes", sorted(first.values()))
     print("Separating ray and its positive prefix indices", witness, witness_hits)
 
