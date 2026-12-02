@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 任意多个正相位源共用三个不等振幅能否匹配下型质量与 CKM？ | 指定模型层级 0.000396–0.000404 与表 2 自身质量比盒分别认证。中间 c,t 的唯一归一相关移量为正，与半正定冲突。中间 u 的移量分别严格低于 -0.000783、-0.000633，而表 2 最轻平方质量除以谱宽小于 9.687×10⁻⁷，故公共移量非负时六排列皆失败。允许负移量时中间 u 有三个自由正相位原子的精确分解。 | [充分性证明、模型边界及复算](replay/ch39-common-amplitude-prime-clock.md) · [Arb 证书](replay/ch39-common-amplitude-prime-clock.py) |
 | 两支质量与 CP 选角在同一实际零点上能满足精确相对相位吗？ | 正、负支采用各自闭窗，高度 \(10^{12}\) 内的 23 个连续候选全部由 Arb 排除。两支的全符号首次连续高度分别约为 \(9.2082\times10^9\)、\(1.7167\times10^{14}\)，均非零点。固定相对相位扰动 \(\pm10^{-6}\) 周时，\(10^{10}\) 内 1,413 个候选盒也全部排除。 | [推导与复算直推](replay/ch39-mass-cp-short-angle-height-screen.md) · [精确证书](replay/ch39-mass-cp-short-angle-height-screen.json) · [定宽证书](replay/ch39-mass-cp-short-angle-height-screen-perturbed.json) |
 | 同一高度的素数 2、3 相对钟怎样同时限制下型层级、CP 与规范角自由能？ | 正双投影消元至三次式。模型输入 $\rho=1/2500$、$J=3/100000$ 恰有两个可行余弦。609 角盒的每源同角自由能差分别大于 $6.265664082615344\times10^{-18}$ 和 $3.4124202864596\times10^{-20}$。高度至 $10^{10}$，八支整字计数排除同高度联合命中。 | [推导和适用范围](replay/ch39-two-prime-mass-cp-routing.md) · [有向证书](replay/ch39-two-prime-mass-cp-routing.json) · [复算](replay/ch39-two-prime-mass-cp-routing.py) |
 | 相同十九点壳的三个字符能否用实际双素数相位产生夸克 CP？ | 指定双秩一投影时，第 8,533,062,591 枚给出 $\lvert J\rvert\in(0.04494806,0.04494807)$。$z\ne1$ 时最轻下型列恒有两个等模分量，较 1 TeV 参考窗的最大单项模偏差严格大于 0.107。正温相位最优处最轻下型谱二重简并。 | [推导、相对与绝对相位误差及复算](replay/ch39-three-character-prime-clock-cp.md) |
