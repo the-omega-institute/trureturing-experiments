@@ -15,6 +15,13 @@ def window_margins(displacement):
     """Positive margins at all eight endpoints certify a simultaneous pass."""
     settings = ((29, 3008, 18), (1, 2978 - displacement, 17),
                 (1, 2978, 17), (1, 2978 + displacement, 17))
+    return count_margins(settings)
+
+
+def count_margins(settings, moments=None):
+    """Evaluate the eight signed margins of a weighted menu of exact counts."""
+    degree = max(length for _, length, _ in settings)
+    assert degree + 7 < calibration.grid // 2
     coefficients = [(tickets * comb(length, count), length - count, count)
                     for tickets, length, count in settings]
 
@@ -23,10 +30,10 @@ def window_margins(displacement):
                    for coefficient, success, fail in coefficients)
 
     # The seed selects a setting before sampling. The ordinate stays fixed
-    # throughout the trial, so the four count likelihoods use the same p.
+    # throughout the trial, so all count likelihoods use the same p.
     grid_weights = [likelihood(p) for p, _ in calibration.data]
     atom_weights = [prior * likelihood(p) for prior, p, _ in calibration.atoms]
-    mass = calibration.Fourier(grid_weights, 3008) + sum(atom_weights)
+    mass = calibration.Fourier(grid_weights, degree, moments=moments) + sum(atom_weights)
     assert mass > 0
     width = calibration.width
     strip_weight = sum(tickets * width.cosh()**n for tickets, n, _ in settings)
@@ -42,9 +49,9 @@ def window_margins(displacement):
                 cutoff = calibration.grid // 2
                 strip_bound = strip_weight * (calibration.maximum + abs(boundary))
                 alias_error = 4 * strip_bound * (-width*cutoff).exp() / (1-(-width).exp())
-                residual = calibration.Fourier(grid, cutoff, alias_error)
+                residual = calibration.Fourier(grid, cutoff, alias_error, moments=moments)
             else:
-                residual = calibration.Fourier(grid, 3008 + (3, 3, 7)[j])
+                residual = calibration.Fourier(grid, degree + (3, 3, 7)[j], moments=moments)
             approximation = mass * calibration.arb(0, calibration.errors[j])
             margins.append(prefix + residual + approximation)
     return margins
