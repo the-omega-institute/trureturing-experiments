@@ -1,0 +1,122 @@
+{
+  "source_sha256": "139882ca3c220b9c5da3a885523ddcf27f64f853df128943dc9d2b6729cca056",
+  "input_sha256": {
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-natural-coherent-kernel-first-return.json": "188c9b591d76d0cb4a6cd422772617c03e8b6a0be9b8e5f4e249fcbe3e61e434"
+  },
+  "height": 10000000000,
+  "nzeros_at_height_counted_with_multiplicity": 32130158315,
+  "nzeros_python_flint_version": "0.9.0",
+  "nzeros_precision_bits": 192,
+  "stable_first_clock_minimum_wall_distance_turns": "1/50",
+  "stable_first_clock_length_turns": "23/25",
+  "same_index_intersection_empty": true,
+  "cases": [
+    {
+      "pair": [
+        29,
+        443
+      ],
+      "published_first_return_ordinal": 9246927185,
+      "log_gauge_scale": "26.6508",
+      "absolute_d_window_turns": [
+        "6.812e-9",
+        "6.816e-9"
+      ],
+      "reflected_wilson_length_turns": "1/125000000000",
+      "phase_inner_half_angle_chart": [
+        "59181609175447715/288230376151711744",
+        "30098366475755321/144115188075855872"
+      ],
+      "phase_outer_half_angle_chart": [
+        "29590804587723857/144115188075855872",
+        "60196732951510643/288230376151711744"
+      ],
+      "phase_length_turns_ticks_1e21": [
+        1074960098018200502,
+        1074960098018202621
+      ],
+      "all_first_clock": {
+        "density_ticks_1e30": [
+          8599680784145604,
+          8599680784145621
+        ],
+        "reciprocal_ticks_1e3": [
+          116283385988419579,
+          116283385988419809
+        ],
+        "haar_volume_times_nzeros_ticks_1e21": [
+          276309105053061599,
+          276309105053062144
+        ]
+      },
+      "with_stable_first_clock_window": {
+        "density_ticks_1e30": [
+          7911706321413955,
+          7911706321413972
+        ],
+        "reciprocal_ticks_1e3": [
+          126394984770021281,
+          126394984770021531
+        ],
+        "haar_volume_times_nzeros_ticks_1e21": [
+          254204376648816671,
+          254204376648817173
+        ]
+      }
+    },
+    {
+      "pair": [
+        31,
+        389
+      ],
+      "published_first_return_ordinal": 17407131733,
+      "log_gauge_scale": "26.62457383",
+      "absolute_d_window_turns": [
+        "2.210e-9",
+        "2.222e-9"
+      ],
+      "reflected_wilson_length_turns": "3/125000000000",
+      "phase_inner_half_angle_chart": [
+        "16720804025001449/288230376151711744",
+        "4237400710196199/72057594037927936"
+      ],
+      "phase_outer_half_angle_chart": [
+        "2090100503125181/36028797018963968",
+        "16949602840784797/288230376151711744"
+      ],
+      "phase_length_turns_ticks_1e21": [
+        251816981747172212,
+        251816981747174414
+      ],
+      "all_first_clock": {
+        "density_ticks_1e30": [
+          6043607561932133,
+          6043607561932186
+        ],
+        "reciprocal_ticks_1e3": [
+          165464085772023990,
+          165464085772025437
+        ],
+        "haar_volume_times_nzeros_ticks_1e21": [
+          194182067758610603,
+          194182067758612301
+        ]
+      },
+      "with_stable_first_clock_window": {
+        "density_ticks_1e30": [
+          5560118956977562,
+          5560118956977612
+        ],
+        "reciprocal_ticks_1e3": [
+          179852267143504337,
+          179852267143505910
+        ],
+        "haar_volume_times_nzeros_ticks_1e21": [
+          178647502337921755,
+          178647502337923317
+        ]
+      }
+    }
+  ]
+}
