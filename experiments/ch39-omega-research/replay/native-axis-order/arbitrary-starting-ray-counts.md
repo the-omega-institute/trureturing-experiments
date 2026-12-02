@@ -1,0 +1,33 @@
+# Orthogonal triples from an arbitrary real starting ray
+
+Give the six depth-two gate phases independent normalized Haar law. On each axis the signs of the first and second cosines take each of the four sign pairs with probability one quarter. Thus the two bilateral steps have 4,096 equally likely addresses. Reuse the entire sampled word for both applications of the orthogonal map $F(x)=Lx\bar R$ on the quaternions. For any real projective ray choose a unit representative $x$. Let $P(x)$ be the probability that $x,Fx,F^2x$ are pairwise orthogonal. Put $V=\{-1,1\}^3$, identifying its vectors with imaginary quaternions, and $O_xu=\bar xux$.
+
+Then
+$$
+P(x)=\frac{1}{256}\#\{(\ell,m)\in V^2:(O_x\ell)\cdot m=-1\}
+\leq\frac{3}{32}.
+$$
+
+Equality holds precisely when $O_x$ is a proper signed coordinate permutation. There are 24 real maximizing rays. With $e_0=1,e_1=i,e_2=j,e_3=k$, they have representatives $e_r$, $1\pm i\pm j\pm k$ with independent signs, and $e_r\pm e_s$ for $r<s$. The first twelve have rational unit representatives. The last twelve have representatives of squared norm two and irrational unit normalizations. On Haar-almost every initial ray $P(x)=0$.
+
+## Reduction to cube vertices
+
+Conjugate the left rotor by $x$ and write $\bar x L x=a+u$ and $R=b+v$, with $u,v$ imaginary. The first inner product is $ab+u\cdot v$. The adjacent second inner product $\langle Fx,F^2x\rangle$ equals the first by orthogonality of $F$. Since both rotors are unit, the endpoint inner product is
+$$
+\langle x,F^2x\rangle=(2a^2-1)(2b^2-1)+4ab(u\cdot v).
+$$
+When the first inner product vanishes, the endpoint inner product equals $1-2(a^2+b^2)$. The word on either side is a product of two rotors $(1+s_1 i+s_2 j+s_3 k)/2$ with signs in $V$. Its real part is $(1-s\cdot t)/4\in\{-1/2,0,1/2,1\}$. Thus orthogonality forces $a^2=b^2=1/4$. Signs of the two accumulated rotors may be chosen independently to make $a=b=1/2$ without changing any zero inner product. The two accumulated rotors now have the form $(1+\ell)/2,(1+m)/2$ before conjugating the left one, with $\ell,m\in V$. Indeed the product lies in the Hurwitz units, and a unit with real part $1/2$ has three imaginary entries $\pm1/2$. The remaining condition is $(O_x\ell)\cdot m=-1$.
+
+Among the 64 single-side sign pairs, $s\cdot t=3$ occurs eight times and $s\cdot t=-1$ occurs 24 times. Together these give 32 addresses with absolute real part $1/2$. Proper signed coordinate permutations permute the eight gate signs, commute with taking the positive-real representative, and act transitively on $V$. Hence each normalized imaginary sign triple occurs four times. The left and right words are independent. Each qualifying cube pair corresponds to 16 addresses out of 4,096.
+
+## Bound and equality
+
+Fix $y=O_x\ell$, so $\|y\|^2=3$, and consider vertices $m$ with $y\cdot m=-1$. An antipodal pair cannot both qualify. If two qualifying vertices differ in exactly two signs, their common coordinate $k$ has $m_k y_k=-1$ and the two other signed coordinates cancel. The norm then forces all three $|y_i|=1$. If there are three distinct qualifying vertices, some pair differs in two signs. Otherwise all pairs would differ in one sign, which is impossible because a single sign flip changes the parity of the number of minus signs. When $y$ is a cube vertex, precisely three $m$ qualify. Thus each of the eight rows contributes at most three, with equality exactly at cube vertices.
+
+Equality in the total count requires $O_xV=V$. Such a rotation preserves the cube, hence permutes its face normals. Conversely every proper signed coordinate permutation preserves $V$. The rotation group of the cube has $3!\,2^2=24$ elements, and conjugation identifies real projective unit quaternions with $SO(3)$. The listed rays induce cube rotations and exhaust them. The same exceptional rays occur in the book's classification of persistent mark erasure, which addresses conditional step kernels. [Unit lifts and their rational domains](https://github.com/the-omega-institute/trureturing-books/blob/471cb0ad00c40f7eca46abb5c3eb21b64166b0cf/books/omega-unification/en/ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)
+
+For a Haar-uniform initial ray, $O_x\ell$ is uniform on the sphere of radius $\sqrt3$. For fixed $m$ the qualifying points form a circle and have zero spherical area. The union over the 64 ordered pairs has measure zero.
+
+## Finite replay
+
+Run `python3 arbitrary-starting-ray-counts.py` from this directory. The program checks the one-side multiplicities and both counting methods on 30 representative rays, testing all 4,096 gate addresses on each. It also classifies the 6,928 primitive nonzero integer rays with largest coordinate magnitude at most five, taking one sign per ray. Incidence counts $0,2,4,12,24$ occur $5{,}016,576,288,1{,}024,24$ times in that box. In particular $[1+i]$ attains the maximum and $[1+2i+3j+4k]$ gives zero. The cube argument supplies the bound for all real rays. [Depth-two gate enumeration](even-depth-frame-harmonics.py) · [Two-frame application](https://github.com/the-omega-institute/trureturing-books/pull/6168)
