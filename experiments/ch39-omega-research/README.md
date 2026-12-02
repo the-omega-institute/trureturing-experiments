@@ -31,6 +31,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 原十九态贝伦德壳的三角色能产生两枚规范候选所需的 CKM 相干吗？ | 第 9,246,927,185 枚全盒到原角色三角形的距离大于 0.0563485，排除这条正权生成律。第 17,407,131,733 枚全盒可用三角色正权实现，普通等重恒模的 462 张双边配对表均不命中。 | [源核不变量、全盒界与证明](replay/ch39-nineteen-shell-source-coherence.md) · [逐格区间及整数表计数](replay/ch39-nineteen-shell-source-coherence.json) · [Arb 复算](replay/ch39-nineteen-shell-source-coherence.py) |
 | 自然幂幅允许双素数跨源相干时，哪些素数与相位通过完整 CKM 盒？ | 六种指数排列中仅平方幂、一次幂、常数分配给 $u,c,t$ 可行。274 对乘积候选中有 35 对留下正长度闭弧，未决为零。每个可达相位上的正定核由目标 CKM 与独立质量谱反演。RH 与零点相位等分布给出每对的渐近密度。 | [全相位证明](replay/ch39-coherent-prime-ckm.md) · [Arb 复算](replay/ch39-coherent-prime-ckm.py) · [有向索引](replay/ch39-coherent-prime-ckm.json) · [研究图](replay/ch39-coherent-prime-ckm.svg) |
 | 固定第 8,533,062,591 枚和原素数角色，六正整数振幅最小可多大？ | 通过同一 1 TeV 五维闭盒的最小最大系数为 2483，见证为 $A=(10,50,342), B=(11,107,2483)$。$K\le609$ 的整数筛无候选。在 $K\le2719$ 的 340,186 组终筛候选中，236 组通过，未决为零。 | [整数证明与范围](replay/ch39-integer-prime-clock-ckm.md) · [Arb 复算](replay/ch39-integer-prime-clock-ckm.py) |
+| 固定最小整数双源，中支规范角和完整 1 TeV 味盒在百亿高度有几枚实际共同零点？ | 覆盖前 32,130,158,315 个计重正编号。原标定 8,533,062,591 通过，其后无独立命中。筛后实际零点 1 枚，未决为零。 | [编号、余量与范围](replay/ch39-integer-prime-wilson-prefix.md) · [有向证书](replay/ch39-integer-prime-wilson-prefix.json) · [复算](replay/ch39-integer-prime-wilson-prefix.py) |
 | 双素数质量与 CP 固定后，完整 609 路由选出哪个 Wilson 真空？ | 同一固定联络上，高振幅支全圆根在 6.87357–6.87362 纳周，全顶带共同能标约 3.7558851 × 10¹⁴ GeV，极差小于 0.00077432。低支根在 0.0000817165–0.0000817168 纳周，整个物理窗的极差大于 0.76949898。高支取联合约束最低能。新根盒到高度 10¹⁰ 的八个整数带计数全零。 | [推导与范围](replay/ch39-mass-cp-routed-vacuum.md) · [Arb 复算](replay/ch39-mass-cp-routed-vacuum.py) · [有向证书](replay/ch39-mass-cp-routed-vacuum.json) |
 | 任意多个正相位源共用三个不等振幅能否匹配下型质量与 CKM？ | 指定模型层级 0.000396–0.000404 与表 2 自身质量比盒分别认证。中间 c,t 的唯一归一相关移量为正，与半正定冲突。中间 u 的移量分别严格低于 -0.000783、-0.000633，而表 2 最轻平方质量除以谱宽小于 9.687×10⁻⁷，故公共移量非负时六排列皆失败。允许负移量时中间 u 有三个自由正相位原子的精确分解。 | [充分性证明、模型边界及复算](replay/ch39-common-amplitude-prime-clock.md) · [Arb 证书](replay/ch39-common-amplitude-prime-clock.py) |
 | 两支质量与 CP 选角在同一实际零点上能满足精确相对相位吗？ | 正、负支采用各自闭窗，高度 \(10^{12}\) 内的 23 个连续候选全部由 Arb 排除。两支的全符号首次连续高度分别约为 \(9.2082\times10^9\)、\(1.7167\times10^{14}\)，均非零点。固定相对相位扰动 \(\pm10^{-6}\) 周时，\(10^{10}\) 内 1,413 个候选盒也全部排除。 | [推导与复算直推](replay/ch39-mass-cp-short-angle-height-screen.md) · [精确证书](replay/ch39-mass-cp-short-angle-height-screen.json) · [定宽证书](replay/ch39-mass-cp-short-angle-height-screen-perturbed.json) |
@@ -995,6 +996,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 自然双素数幂幅允许跨源正定相干核时，六种分配只剩一种，35 对素数各有正长度的可行相位弧
 |                 固定同一编号和素数角色，六正整数拟合四角及独立质量差比的最小最大系数为 2483
 |                 六振幅冻结后，中支角与质量比的首枚共同零点是原标定编号 8,533,062,591。下一次回归待定
+|                 最小整数双源冻结后，百亿高度中支角与完整味盒仅有标定编号，独立回归待定
 |                 质量差比与有号 CP 各放宽 ±1% 的预设盒内，低高幅各自闭窗与实际相对相位在高度 10¹⁰ 内无共同零点
 |                 两质量/CP 支的完整 609 真空判定择高振幅支，低支在整个物理能标窗失配
 |                 一处源零点与独立非负振幅给出唯一相位方程。实际双素数钟排除既有六枚规范候选
