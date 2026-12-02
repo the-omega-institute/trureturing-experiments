@@ -8,6 +8,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 80 座重周期塔的全短线 Gram 界能否排除大角匹配？ | 原五塔逐角色有 \(s>0.48r_q^2\)；80 塔模型在 \(10^{-5}\le\|d\|\le1/40\)、全原物理正流窗口及全顶带上严格有 \(\Delta>0.833\)。13 个零角色点逐荷分类。 | [全短线证明与 43 个闭角区间的 Arb 证书](replay/ch39-short-line-global-gram-heavy-flow.md) |
 | 一根有向轴何时保留素数门路径的奇偶性？ | 在三元域中，范数为负一的四元数将三坐标乘积变号。任意有限步的同一规律通过严格 Omega 的两个根重放。 | [Lean 证明与重放](replay/native-axis-order/prime-gate-parity-replay.md) |
 | 一个轴线读数的各层计数能恢复哪些素数壳副本数？ | 每个终点在同壳取相同副本数时，从最高层向下可恢复任意有限非负整数序列；一条严格 Omega 定理可重放。 | [严格恢复定理与重放](replay/native-axis-order/prime-shell-recovery.md) |
 | 任意两个素数高度分布，单次首败记录至少保留多少总变差？ | 在 $k$ 个可选素数的最短 Hurwitz 壳模型，保留比例的锐下界为 $2/\max_{1\le r\le k}2^r\binom{k}{r}$。六个可选素数时不交分布可达 $1/120$。 | [首败记录与层区间的有限复算](replay/native-axis-order/stopped-height-chain.py) |
