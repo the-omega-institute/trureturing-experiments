@@ -1,0 +1,29 @@
+{
+  "minimum_mass_gap_ratio": "99/250000",
+  "minimum_trace_normalized_product": "24750000/62549509801",
+  "strict_prime_product_cap": 40000,
+  "candidate_prime_pairs_before_phase_screen": 9744,
+  "width_certificates": {
+    "29,443": {
+      "width_strict_lower": "143/5000",
+      "log_strict_upper": "2727/1000",
+      "spectral_margin_strict_lower": "27066121074413891969097865157391233250000/58901808449085151315748620043041324978693428367"
+    },
+    "31,389": {
+      "width_strict_lower": "77/2500",
+      "log_strict_upper": "253/100",
+      "spectral_margin_strict_lower": "4386336944152001716543447354674750000/2270528637333321841805887991357673598951201"
+    },
+    "q>=1000": {
+      "width_strict_lower": "13/2000",
+      "log_strict_upper": "461/50",
+      "spectral_margin_strict_lower": "843201801511178441257320000/399957498411496584674062475200201"
+    },
+    "q<1000": {
+      "width_strict_lower": "13/2000",
+      "log_strict_upper": "25/4",
+      "spectral_margin_strict_lower": "50919755253653860400/377630531484725835870849"
+    }
+  },
+  "boundary_sum_fixture_cases": 3500
+}
