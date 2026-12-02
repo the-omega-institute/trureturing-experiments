@@ -52,6 +52,20 @@ def verify(root):
 
     # 同一组权在两个不同亏额上驻定。两个偏导对亏额都是仿射式，故其常数项和一次项均为零。
     gradient = {q: stationary["gradient_columns"](action, triangles, q, x, y) for q in orders}
+    # 势在目标盒内强凸。让权在中间亏额驻定，端点梯度正比于亏额差的一半。
+    soft_slope = [sum(w*gradient[q][k] for q, w in weights.items()) for k in (2, 3)]
+    slope_squared = sum(v**2 for v in soft_slope)
+    box = arb(".00002")
+    _, _, xx, xy, yy = action["derivatives"](modes, x + arb(0, box), y + arb(0, box))
+    curvature = 1000
+    assert xx > curvature and (xx-curvature)*(yy-curvature) > xy**2
+    upper = slope_squared/(8*curvature)
+    assert upper < arb(".178")
+    # 单位方向 Hessian 范数上界适用于全部允许权及整张环面。
+    faces = sum(len(triangles[i, j])*(i*i+j*j) for i, j in ((1,0),(0,1),(1,-1)))
+    smoothness = 105**2 * faces
+    assert faces == 108
+
     floors = {(1, 4, 6): ".0001683", (2, 4, 6): ".0022049", (3, 4, 6): ".0065862",
               (4, 5, 6): ".0086231", (1, 2, 3, 4, 5, 6): ".01194"}
     for cert in data["separators"]:
@@ -69,6 +83,21 @@ def verify(root):
         indices = tuple(cert["indices"])
         assert min(margins) > arb(floors[indices])
         print("双高度参考真空", indices, "检出下界", min(margins).str(10))
+        if len(indices) == 6:
+            # 将两个等式乘子的贡献改写为两端点实际梯度的贡献。
+            bare_dual = [arb(c)/norm for c in cert["stationary"][:2]]
+            soft_dual = [arb(c)/norm for c in cert["stationary"][2:]]
+            gradient_scale = 2*sum((s+deficit*b)**2 for s,b in
+                                   zip(soft_dual, bare_dual, strict=True)).sqrt()
+            compare_mass = sum(arb(c)/norm for _, _, c in cert["comparisons"])
+            lower = arb(".000003")
+            allowance = gradient_scale*(2*smoothness*lower).sqrt() + compare_mass*lower*deficit**2
+            assert min(margins) > allowance
+            first_deficit = arb(23)/25*arb(2)**-20/(heights[0]**2+shell["soft"]["point"]["study"]["offset"])
+            assert upper*first_deficit**2 < arb("2.60e-18")
+            print("两高度失配除以亏额差平方的下界与构造上界",lower.str(8),upper.str(12))
+            print("一组权在全部实际高度上的能隙上界", (upper*first_deficit**2).str(12))
+
 
 
 if __name__ == "__main__":
