@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 开放规范带怎样对实际零点编号赋予 Gibbs 质量？ | 等权标签配分在每个正温标发散。居中泊松制备下最大质量必达。原相对势取宽度 1/2 和标签温标 $M^4\tau$ 时，最高分搜索限于高度 170 亿以下。低温时所有最大质量编号离开任意固定前缀。 | [书面证明、有限截止和 Arb 复算](replay/ch39-c3-poisson-map.md) |
 | 五条方线能补足六场辅助 Wilson 角并消去经典形状应力吗？ | 六种完整赛程均将三角读出从秩 15 提至 20。四维平移商上，每个允许的单位方线末角目标恰有两支整数提升。固定单位磁度数与原自旋 0011 时，每条三角线的锐利重数为 24。六赛程各八支的 20 维角 Hessian 在 24 份时正定，23 份时各有有理下降方向。等权五方线的经典 Maxwell 形状应力为零。 | [锐阈值证明](replay/ch39-square-lines-wilson-threshold.md) · [区间与有理复算](replay/ch39-square-lines-wilson-threshold.py) · [原整数读出](replay/ch39-square-lines-wilson-isolation.md) |
 | 六个 $U(1)$ 能否让十条短磁线同时选择半周？ | 固定体积的经典平方和在五步形状唯一取最小值 $30$。十个核面的二十角在参考形状同时半周，读出秩 $15$，最低集是连通九维环面陪集。若整体平移是对称性，商后为五维环面。正 Maxwell 项在参考点的径向消元为 $-16E_8$，原五塔与完整引力方程仍需独立计算。 | [整格、形状与势的证书](replay/ch39-ten-short-curvatures.md) · [有理重放](replay/ch39-ten-short-curvatures.py) · [独立测试](replay/ch39-ten-short-curvatures-test.py) |
 | 辅助磁线的一圈对数能否支付 Maxwell 径向代价并保持弱光子极化？ | 有限多份无体质量完整 Dirac、任意非零整荷和任意核面角色。令 $R=BM_0^4/E_0$、$K=\max_i\lvert kq_i\rvert$，覆盖 $2\sqrt K M_0$ 的 Maxwell 归一模型在该能标上有 $\lvert\operatorname{Im}\Pi_1\rvert>13R$。$N=10000$、$k=16$ 的固定扭转例在较低能标已有吸收部大于 16。额外径向项按实际 Hessian 计入。 | [类时切口与径向条件](replay/ch39-auxiliary-photon-absorptive-bound.md) · [有向复算](replay/ch39-auxiliary-photon-absorptive-bound.py) |
@@ -924,6 +925,7 @@ python3 ch39-proton-all-vacua-floor.py
                   待解：无质量自旋二传播子、牛顿常数与真空能的非循环标定
 +-- 十九点迹算术   原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
+                  等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
 
 对高度不超过 56000 的全部 72152 枚实际正零点，在原高能窗逐项核对，562 枚恰有一个三支规范交点，71590 枚无根，首次命中第 36 枚。对 562 个规范根再施加原零动量右手源的汤川强度条件 $J>0.49196$，有 515 枚通过、47 枚低于阈值；联合条件最长连续无命中为 743 枚。[完整的规范与汤川交集](replay/ch39-full-catalog-gauge-yukawa-report.md) 只看规范根时，最长连续命中 2 枚，最早是第 5332–5333 枚。最长连续无根 570 枚，从 2798 到 3367。该编号目录的命中比例为 0.778911%，双钟环面的渐近面积另由等分布分析。把目标塔逐一换成同编号平滑计数中点，保持第 35 枚真实参考塔，命中总数为 560。两侧共同命中 322 枚，仅真实侧命中 240 枚，仅平滑侧命中 238 枚，两侧均无根 71352 枚。首个分歧是第 236 枚，只有真实高度打开规范窗。两份命中名单的并集有 800 枚，其中重合占 40.25%。采用事先固定的有限 Riemann–Siegel 主和作一次割线修正，挽回 431 次、新增 66 次误判，使全表的误判从 478 降到 113。少数过大的割线步使高度的均方根误差由 0.239 升到 2.287。将修正值截在同编号的固定 Gram 区间后，均方根误差降到 0.0733，规范根误判为 108 项；真实高度落在该区间外的有 7738 枚。[固定 Gram 截断的全目录核验](replay/ch39-gram-clipped-secant-gauge-results.md) · [有界 Gram 尺度修正保留高度均方误差的渐近首项](replay/ch39-gram-scale-height-variance.md) · 在原目录之后的连续一千枚零点上，先公开两份名单再求全部真实交点，平滑中点找出六个交点中的四个，有限主和修正找齐六个，两列各有两个误报。[事前预测](replay/ch39-next-thousand-secant-forecast.md) · [逐项验真](replay/ch39-next-thousand-secant-verification.md) · [揭盲后逐动量复核六个实际交点，全数通过原汤川条件](replay/ch39-next-thousand-gauge-yukawa.md) · [八种逐号判定与高度误差](replay/ch39-catalog-prime-secant-gauge-results.md) 当编号上限 $N$ 增加时，对每个固定的 $\varepsilon>0$，两种判断有分歧的编号比例为 $O_{E,\varepsilon}((\log N)^{-1+\varepsilon})$。这个渐近界的隐常数与起算编号尚未标定。[素数和矩估计与有序匹配证明](replay/ch39-actual-smooth-gauge-disagreement-rate.md) · [真实和平滑高度全目录对照](replay/ch39-catalog-smooth-gauge-comparison-results.md) · [完整清单与逐编号复算](replay/ch39-decoded-catalog-gauge-first-hit-counts.md)
