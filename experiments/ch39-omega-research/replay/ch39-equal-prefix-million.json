@@ -1,0 +1,1217 @@
+{
+  "segments": [
+    {
+      "part": 1,
+      "indices": [
+        0,
+        2
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 620326955,
+          "k": 2100106,
+          "small_coherence_prefixes": 78370,
+          "direct_prefixes": 128,
+          "smallest_direct_lower_bound": "[0.04003656737040728330612 +/- 1.83e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 1214168562,
+          "k": 3958019,
+          "small_coherence_prefixes": 78459,
+          "direct_prefixes": 39,
+          "smallest_direct_lower_bound": "[0.02959255129098892211914 +/- 6.25e-25]",
+          "closest": [
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "indices": [
+        2,
+        5
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 1307767803,
+          "k": 4245698,
+          "small_coherence_prefixes": 78395,
+          "direct_prefixes": 103,
+          "smallest_direct_lower_bound": "[0.01437046242793127426296 +/- 4.05e-26]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 1312004631,
+          "k": 4258694,
+          "small_coherence_prefixes": 78488,
+          "direct_prefixes": 10,
+          "smallest_direct_lower_bound": "[0.01078142275117899284709 +/- 2.45e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        },
+        {
+          "n": 1699576995,
+          "k": 5439150,
+          "small_coherence_prefixes": 78444,
+          "direct_prefixes": 54,
+          "smallest_direct_lower_bound": "[0.01063333866671123395520 +/- 2.29e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "indices": [
+        5,
+        8
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 1799295591,
+          "k": 5740487,
+          "small_coherence_prefixes": 78464,
+          "direct_prefixes": 34,
+          "smallest_direct_lower_bound": "[0.06016691040713340044022 +/- 3.94e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 1799879523,
+          "k": 5742249,
+          "small_coherence_prefixes": 78335,
+          "direct_prefixes": 163,
+          "smallest_direct_lower_bound": "[0.03461694309953600168228 +/- 1.50e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        },
+        {
+          "n": 1875332677,
+          "k": 5969684,
+          "small_coherence_prefixes": 78472,
+          "direct_prefixes": 26,
+          "smallest_direct_lower_bound": "[0.0009619806556520060780713 +/- 1.90e-26]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "indices": [
+        8,
+        11
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 1974441618,
+          "k": 6267716,
+          "small_coherence_prefixes": 78464,
+          "direct_prefixes": 34,
+          "smallest_direct_lower_bound": "[0.04372533760033547878265 +/- 3.81e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 2006067121,
+          "k": 6362655,
+          "small_coherence_prefixes": 78411,
+          "direct_prefixes": 87,
+          "smallest_direct_lower_bound": "[0.008728170406265445269156 +/- 8.93e-26]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 2007058215,
+          "k": 6365629,
+          "small_coherence_prefixes": 78453,
+          "direct_prefixes": 45,
+          "smallest_direct_lower_bound": "[0.04482440464198589324951 +/- 1.72e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "indices": [
+        11,
+        13
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 2261580801,
+          "k": 7127010,
+          "small_coherence_prefixes": 78391,
+          "direct_prefixes": 107,
+          "smallest_direct_lower_bound": "[0.01883899699447133535557 +/- 1.38e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 2313679241,
+          "k": 7282305,
+          "small_coherence_prefixes": 78468,
+          "direct_prefixes": 30,
+          "smallest_direct_lower_bound": "[0.001201200236738420024096 +/- 2.86e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "indices": [
+        13,
+        16
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 2384494469,
+          "k": 7493108,
+          "small_coherence_prefixes": 78447,
+          "direct_prefixes": 51,
+          "smallest_direct_lower_bound": "[0.05642453511245548725128 +/- 1.74e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 2490990770,
+          "k": 7809534,
+          "small_coherence_prefixes": 78419,
+          "direct_prefixes": 79,
+          "smallest_direct_lower_bound": "[0.003346590396419157897867 +/- 8.05e-26]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 2592213798,
+          "k": 8109659,
+          "small_coherence_prefixes": 78391,
+          "direct_prefixes": 107,
+          "smallest_direct_lower_bound": "[0.001402428360472551815974 +/- 7.06e-26]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "indices": [
+        16,
+        19
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 2671734878,
+          "k": 8345023,
+          "small_coherence_prefixes": 78424,
+          "direct_prefixes": 74,
+          "smallest_direct_lower_bound": "[0.004388727450842622168636 +/- 3.54e-25]",
+          "closest": [
+            3,
+            2
+          ]
+        },
+        {
+          "n": 2757305766,
+          "k": 8597900,
+          "small_coherence_prefixes": 78300,
+          "direct_prefixes": 198,
+          "smallest_direct_lower_bound": "[0.01343792346000494131175 +/- 1.74e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 2966080464,
+          "k": 9213239,
+          "small_coherence_prefixes": 78347,
+          "direct_prefixes": 151,
+          "smallest_direct_lower_bound": "[0.05084612220525741577148 +/- 4.38e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "indices": [
+        19,
+        22
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 2999145035,
+          "k": 9310490,
+          "small_coherence_prefixes": 78460,
+          "direct_prefixes": 38,
+          "smallest_direct_lower_bound": "[0.03923321201000362634659 +/- 1.87e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 3061842200,
+          "k": 9494751,
+          "small_coherence_prefixes": 78461,
+          "direct_prefixes": 37,
+          "smallest_direct_lower_bound": "[0.03550611564423888921738 +/- 3.30e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3066566643,
+          "k": 9508628,
+          "small_coherence_prefixes": 78477,
+          "direct_prefixes": 21,
+          "smallest_direct_lower_bound": "[0.02046497650076711805056 +/- 1.07e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "indices": [
+        22,
+        24
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3103438396,
+          "k": 9616894,
+          "small_coherence_prefixes": 78467,
+          "direct_prefixes": 31,
+          "smallest_direct_lower_bound": "[0.01739274555915798492478 +/- 7.49e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3120062138,
+          "k": 9665685,
+          "small_coherence_prefixes": 78466,
+          "direct_prefixes": 32,
+          "smallest_direct_lower_bound": "[0.006152860069905119466682 +/- 2.09e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 10,
+      "indices": [
+        24,
+        27
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3137178060,
+          "k": 9715907,
+          "small_coherence_prefixes": 78400,
+          "direct_prefixes": 98,
+          "smallest_direct_lower_bound": "[0.0001343251127523537036268 +/- 4.68e-27]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 3199300830,
+          "k": 9898075,
+          "small_coherence_prefixes": 78414,
+          "direct_prefixes": 84,
+          "smallest_direct_lower_bound": "[0.03215349593665450811386 +/- 1.09e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3297339143,
+          "k": 10185204,
+          "small_coherence_prefixes": 78447,
+          "direct_prefixes": 51,
+          "smallest_direct_lower_bound": "[0.03800250508356839418411 +/- 2.55e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 11,
+      "indices": [
+        27,
+        30
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3318756193,
+          "k": 10247872,
+          "small_coherence_prefixes": 78441,
+          "direct_prefixes": 57,
+          "smallest_direct_lower_bound": "[0.02782308150681667147097 +/- 1.87e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3344737031,
+          "k": 10323867,
+          "small_coherence_prefixes": 78461,
+          "direct_prefixes": 37,
+          "smallest_direct_lower_bound": "[0.03383405576460063457489 +/- 1.37e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 3359614857,
+          "k": 10367372,
+          "small_coherence_prefixes": 78442,
+          "direct_prefixes": 56,
+          "smallest_direct_lower_bound": "[0.03795758483465760946274 +/- 1.97e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 12,
+      "indices": [
+        30,
+        33
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3444913005,
+          "k": 10616613,
+          "small_coherence_prefixes": 78471,
+          "direct_prefixes": 27,
+          "smallest_direct_lower_bound": "[0.03797946218401193618774 +/- 4.15e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 3459812635,
+          "k": 10660118,
+          "small_coherence_prefixes": 78484,
+          "direct_prefixes": 14,
+          "smallest_direct_lower_bound": "[0.04208340903278440237045 +/- 2.89e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3485129958,
+          "k": 10734020,
+          "small_coherence_prefixes": 78427,
+          "direct_prefixes": 71,
+          "smallest_direct_lower_bound": "[0.004739941189441654323389 +/- 2.25e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 13,
+      "indices": [
+        33,
+        35
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3800928547,
+          "k": 11653670,
+          "small_coherence_prefixes": 78450,
+          "direct_prefixes": 48,
+          "smallest_direct_lower_bound": "[0.003646481146884039681311 +/- 3.04e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3822800013,
+          "k": 11717219,
+          "small_coherence_prefixes": 78454,
+          "direct_prefixes": 44,
+          "smallest_direct_lower_bound": "[0.05743023019749671220779 +/- 4.19e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 14,
+      "indices": [
+        35,
+        38
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 3843881622,
+          "k": 11778456,
+          "small_coherence_prefixes": 78344,
+          "direct_prefixes": 154,
+          "smallest_direct_lower_bound": "[0.04493238066788762807846 +/- 6.94e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3902036795,
+          "k": 11947297,
+          "small_coherence_prefixes": 78460,
+          "direct_prefixes": 38,
+          "smallest_direct_lower_bound": "[0.006666603349423705360266 +/- 1.26e-26]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 3953209485,
+          "k": 12095763,
+          "small_coherence_prefixes": 78464,
+          "direct_prefixes": 34,
+          "smallest_direct_lower_bound": "[0.01402976499887004235845 +/- 2.44e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 15,
+      "indices": [
+        38,
+        41
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4005630715,
+          "k": 12247753,
+          "small_coherence_prefixes": 78448,
+          "direct_prefixes": 50,
+          "smallest_direct_lower_bound": "[0.02511980560599352818585 +/- 1.39e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4032043878,
+          "k": 12324298,
+          "small_coherence_prefixes": 78471,
+          "direct_prefixes": 27,
+          "smallest_direct_lower_bound": "[0.01295929492493574919365 +/- 7.36e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4337943836,
+          "k": 13209034,
+          "small_coherence_prefixes": 78481,
+          "direct_prefixes": 17,
+          "smallest_direct_lower_bound": "[0.004251150612981868803786 +/- 2.00e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 16,
+      "indices": [
+        41,
+        44
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4419733391,
+          "k": 13445060,
+          "small_coherence_prefixes": 78250,
+          "direct_prefixes": 248,
+          "smallest_direct_lower_bound": "[0.01782211803204974964743 +/- 2.54e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4469346732,
+          "k": 13588128,
+          "small_coherence_prefixes": 78430,
+          "direct_prefixes": 68,
+          "smallest_direct_lower_bound": "[0.008967807791212367707345 +/- 2.66e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4487725056,
+          "k": 13641105,
+          "small_coherence_prefixes": 78477,
+          "direct_prefixes": 21,
+          "smallest_direct_lower_bound": "[0.03356925433035939931870 +/- 4.94e-24]",
+          "closest": [
+            13,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 17,
+      "indices": [
+        44,
+        47
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4497354711,
+          "k": 13668859,
+          "small_coherence_prefixes": 78473,
+          "direct_prefixes": 25,
+          "smallest_direct_lower_bound": "[0.03211709251627326011658 +/- 2.86e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4533896491,
+          "k": 13774151,
+          "small_coherence_prefixes": 78448,
+          "direct_prefixes": 50,
+          "smallest_direct_lower_bound": "[8.599661017849591360118e-6 +/- 2.12e-28]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4544984189,
+          "k": 13806091,
+          "small_coherence_prefixes": 78470,
+          "direct_prefixes": 28,
+          "smallest_direct_lower_bound": "[0.06098250369541347026825 +/- 4.89e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 18,
+      "indices": [
+        47,
+        49
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4548884292,
+          "k": 13817325,
+          "small_coherence_prefixes": 78447,
+          "direct_prefixes": 51,
+          "smallest_direct_lower_bound": "[0.04538898949977010488510 +/- 1.32e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4605684120,
+          "k": 13980880,
+          "small_coherence_prefixes": 78455,
+          "direct_prefixes": 43,
+          "smallest_direct_lower_bound": "[0.01997941259676649927712 +/- 3.34e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 19,
+      "indices": [
+        49,
+        52
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4621486747,
+          "k": 14026366,
+          "small_coherence_prefixes": 78392,
+          "direct_prefixes": 106,
+          "smallest_direct_lower_bound": "[0.02248974068451353724996 +/- 4.44e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4624471708,
+          "k": 14034957,
+          "small_coherence_prefixes": 78340,
+          "direct_prefixes": 158,
+          "smallest_direct_lower_bound": "[0.04554039856884628534317 +/- 1.67e-25]",
+          "closest": [
+            5,
+            1
+          ]
+        },
+        {
+          "n": 4625696156,
+          "k": 14038481,
+          "small_coherence_prefixes": 78371,
+          "direct_prefixes": 127,
+          "smallest_direct_lower_bound": "[0.03269395453389734029770 +/- 1.03e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 20,
+      "indices": [
+        52,
+        55
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4669485805,
+          "k": 14164479,
+          "small_coherence_prefixes": 78473,
+          "direct_prefixes": 25,
+          "smallest_direct_lower_bound": "[0.04314490000251680612564 +/- 8.70e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4677296508,
+          "k": 14186947,
+          "small_coherence_prefixes": 78335,
+          "direct_prefixes": 163,
+          "smallest_direct_lower_bound": "[0.04484239395242184400558 +/- 4.72e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4728618321,
+          "k": 14334532,
+          "small_coherence_prefixes": 78447,
+          "direct_prefixes": 51,
+          "smallest_direct_lower_bound": "[7.373080385331132191595e-5 +/- 3.16e-27]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 21,
+      "indices": [
+        55,
+        58
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4794265518,
+          "k": 14523198,
+          "small_coherence_prefixes": 78324,
+          "direct_prefixes": 174,
+          "smallest_direct_lower_bound": "[0.03177556989248842000961 +/- 3.04e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        },
+        {
+          "n": 4839857127,
+          "k": 14654151,
+          "small_coherence_prefixes": 78463,
+          "direct_prefixes": 35,
+          "smallest_direct_lower_bound": "[0.0006164694758152844400456 +/- 1.61e-26]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 4914751570,
+          "k": 14869140,
+          "small_coherence_prefixes": 78433,
+          "direct_prefixes": 65,
+          "smallest_direct_lower_bound": "[0.002149882648198264689654 +/- 2.46e-26]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 22,
+      "indices": [
+        58,
+        60
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4922274803,
+          "k": 14890727,
+          "small_coherence_prefixes": 78477,
+          "direct_prefixes": 21,
+          "smallest_direct_lower_bound": "[0.04354050534311681985855 +/- 1.03e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 4931142254,
+          "k": 14916169,
+          "small_coherence_prefixes": 78376,
+          "direct_prefixes": 122,
+          "smallest_direct_lower_bound": "[0.008444292827218702335301 +/- 2.60e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 23,
+      "indices": [
+        60,
+        63
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 4982903493,
+          "k": 15064635,
+          "small_coherence_prefixes": 78463,
+          "direct_prefixes": 35,
+          "smallest_direct_lower_bound": "[0.008801969217528626820979 +/- 1.58e-25]",
+          "closest": [
+            3,
+            1
+          ]
+        },
+        {
+          "n": 5001148888,
+          "k": 15116950,
+          "small_coherence_prefixes": 78473,
+          "direct_prefixes": 25,
+          "smallest_direct_lower_bound": "[0.04697994724847376346588 +/- 1.35e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 5022817402,
+          "k": 15179068,
+          "small_coherence_prefixes": 78455,
+          "direct_prefixes": 43,
+          "smallest_direct_lower_bound": "[0.03230296738911420106888 +/- 1.83e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 24,
+      "indices": [
+        63,
+        66
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5042722426,
+          "k": 15236119,
+          "small_coherence_prefixes": 78484,
+          "direct_prefixes": 14,
+          "smallest_direct_lower_bound": "[0.02362108855757955039323 +/- 1.63e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5052830098,
+          "k": 15265085,
+          "small_coherence_prefixes": 78460,
+          "direct_prefixes": 38,
+          "smallest_direct_lower_bound": "[0.05978432227857410907745 +/- 3.62e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        },
+        {
+          "n": 5100307381,
+          "k": 15401105,
+          "small_coherence_prefixes": 78356,
+          "direct_prefixes": 142,
+          "smallest_direct_lower_bound": "[0.03615362849086523056030 +/- 2.74e-24]",
+          "closest": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 25,
+      "indices": [
+        66,
+        69
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5172506638,
+          "k": 15607834,
+          "small_coherence_prefixes": 78480,
+          "direct_prefixes": 18,
+          "smallest_direct_lower_bound": "[0.04778475151397287845612 +/- 4.28e-24]",
+          "closest": [
+            3,
+            1
+          ]
+        },
+        {
+          "n": 5215687879,
+          "k": 15731408,
+          "small_coherence_prefixes": 78437,
+          "direct_prefixes": 61,
+          "smallest_direct_lower_bound": "[0.004113827178195084144363 +/- 1.37e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 5223964525,
+          "k": 15755088,
+          "small_coherence_prefixes": 78446,
+          "direct_prefixes": 52,
+          "smallest_direct_lower_bound": "[0.05796891124557490559965 +/- 3.45e-24]",
+          "closest": [
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "part": 26,
+      "indices": [
+        69,
+        71
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5263354093,
+          "k": 15867759,
+          "small_coherence_prefixes": 78422,
+          "direct_prefixes": 76,
+          "smallest_direct_lower_bound": "[0.009436569973032438163330 +/- 4.85e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 5271402914,
+          "k": 15890777,
+          "small_coherence_prefixes": 78479,
+          "direct_prefixes": 19,
+          "smallest_direct_lower_bound": "[0.002781103272085028166316 +/- 7.86e-26]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 27,
+      "indices": [
+        71,
+        74
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5293550922,
+          "k": 15954107,
+          "small_coherence_prefixes": 78454,
+          "direct_prefixes": 44,
+          "smallest_direct_lower_bound": "[0.04268483782652765512466 +/- 4.31e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5384075725,
+          "k": 16212820,
+          "small_coherence_prefixes": 78458,
+          "direct_prefixes": 40,
+          "smallest_direct_lower_bound": "[0.03906346810981631278992 +/- 3.01e-24]",
+          "closest": [
+            3,
+            1
+          ]
+        },
+        {
+          "n": 5407171877,
+          "k": 16278793,
+          "small_coherence_prefixes": 78436,
+          "direct_prefixes": 62,
+          "smallest_direct_lower_bound": "[0.006097242016114057250320 +/- 1.93e-27]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 28,
+      "indices": [
+        74,
+        77
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5472706879,
+          "k": 16465916,
+          "small_coherence_prefixes": 78439,
+          "direct_prefixes": 59,
+          "smallest_direct_lower_bound": "[0.01749848551666549623107 +/- 1.65e-25]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 5498406968,
+          "k": 16539268,
+          "small_coherence_prefixes": 78465,
+          "direct_prefixes": 33,
+          "smallest_direct_lower_bound": "[7.830450244994402453358e-6 +/- 9.35e-29]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5523804123,
+          "k": 16611739,
+          "small_coherence_prefixes": 78459,
+          "direct_prefixes": 39,
+          "smallest_direct_lower_bound": "[0.02156786456420167752412 +/- 4.54e-24]",
+          "closest": [
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 29,
+      "indices": [
+        77,
+        80
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5604973395,
+          "k": 16843248,
+          "small_coherence_prefixes": 78450,
+          "direct_prefixes": 48,
+          "smallest_direct_lower_bound": "[0.009765431519542677740731 +/- 4.04e-25]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5658602811,
+          "k": 16996119,
+          "small_coherence_prefixes": 78468,
+          "direct_prefixes": 30,
+          "smallest_direct_lower_bound": "[0.01164392752158760480086 +/- 3.25e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5708120144,
+          "k": 17137206,
+          "small_coherence_prefixes": 78348,
+          "direct_prefixes": 150,
+          "smallest_direct_lower_bound": "[0.05730486160609871149063 +/- 1.11e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "part": 30,
+      "indices": [
+        80,
+        83
+      ],
+      "number_of_primes": 78498,
+      "records": [
+        {
+          "n": 5732519200,
+          "k": 17206703,
+          "small_coherence_prefixes": 78461,
+          "direct_prefixes": 37,
+          "smallest_direct_lower_bound": "[0.05218170327134430408478 +/- 2.17e-24]",
+          "closest": [
+            2,
+            1
+          ]
+        },
+        {
+          "n": 5746828085,
+          "k": 17247453,
+          "small_coherence_prefixes": 78454,
+          "direct_prefixes": 44,
+          "smallest_direct_lower_bound": "[0.05735315673518925905228 +/- 3.39e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        },
+        {
+          "n": 5818825987,
+          "k": 17452420,
+          "small_coherence_prefixes": 78468,
+          "direct_prefixes": 30,
+          "smallest_direct_lower_bound": "[0.01517199959906329054249 +/- 1.15e-24]",
+          "closest": [
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
