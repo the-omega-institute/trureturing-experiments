@@ -956,10 +956,13 @@ python3 ch39-proton-all-vacua-floor.py
                   另有更高编号通过较宽规范容差
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
                   宽至 20 纳周的两符号双门全部排除，609 角盒有严格每源自由能差
+                  609 路由固定角盒左端的 x，两读数 x 与 x/2 各容许 0.001 时，均匀普通热迹最少约需 1.3357040633 × 10^420 态，能级按两读数选取
                   609 整路由两力各宽 0.001 仍要求普通等重 Gibbs 迹的 log10 D > 416.70936
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
+
+[双点维数、精确整数阈值和适用范围](replay/ch39-routed-two-reading-state-bound.md) · [Arb 复算](replay/ch39-routed-two-reading-state-bound.py) · [复算包](ch39-omega-math-replay.zip)
 
 用零中心、宽度 $1/2$ 的 Poisson 制备，原两支窄角的命中率严格小于 $1.449967033424\times10^{-7}$。$29/21$ 再加两素数实际相位门后严格小于 $1.617614666\times10^{-8}$。精确计重尾界覆盖全谱，Haar 开窗给出正质量。[十亿高度的闭窗覆盖图](replay/ch39-two-gauge-angle-zero-billion.md) · [推导与范围](replay/ch39-centered-poisson-gauge-windows.md) · [逐盒与逐格证书](replay/ch39-centered-poisson-gauge-windows.json) · [复算](replay/ch39-centered-poisson-gauge-windows.py)
 
