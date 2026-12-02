@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 放开 21 源的独立 Wilson 角与素数相位后，29/21 的有限壳真空是否稳定？ | 均衡输运的 log-trace 凸性给出全域每源下界，镜像振幅相同故固定半径有 2^21 个带标记全局极小配置。K7 四关联网络的 Gram 谱为 21/29、2009/3364（6）、441/841（14）。共同半径非退化局部极小由原证书提升，独立规范副本与共享规范场仍需物理匹配。 | [证明与范围](replay/ch39-independent-source-word-gibbs.md) · [有理及 Arb 复算](replay/ch39-independent-source-word-gibbs.py) |
 | 开放规范带怎样对实际零点编号赋予 Gibbs 质量？ | 等权标签配分在每个正温标发散。居中泊松制备下最大质量必达。原相对势取宽度 1/2 和标签温标 $M^4\tau$ 时，最高分搜索限于高度 170 亿以下。低温时所有最大质量编号离开任意固定前缀。 | [书面证明、有限截止和 Arb 复算](replay/ch39-c3-poisson-map.md) |
 | 五条方线能补足六场辅助 Wilson 角并消去经典形状应力吗？ | 六种完整赛程均将三角读出从秩 15 提至 20。四维平移商上，每个允许的单位方线末角目标恰有两支整数提升。固定单位磁度数与原自旋 0011 时，每条三角线的锐利重数为 24。六赛程各八支的 20 维角 Hessian 在 24 份时正定，23 份时各有有理下降方向。等权五方线的经典 Maxwell 形状应力为零。 | [锐阈值证明](replay/ch39-square-lines-wilson-threshold.md) · [区间与有理复算](replay/ch39-square-lines-wilson-threshold.py) · [原整数读出](replay/ch39-square-lines-wilson-isolation.md) |
 | 六个 $U(1)$ 能否让十条短磁线同时选择半周？ | 固定体积的经典平方和在五步形状唯一取最小值 $30$。十个核面的二十角在参考形状同时半周，读出秩 $15$，最低集是连通九维环面陪集。若整体平移是对称性，商后为五维环面。正 Maxwell 项在参考点的径向消元为 $-16E_8$，原五塔与完整引力方程仍需独立计算。 | [整格、形状与势的证书](replay/ch39-ten-short-curvatures.md) · [有理重放](replay/ch39-ten-short-curvatures.py) · [独立测试](replay/ch39-ten-short-curvatures-test.py) |
