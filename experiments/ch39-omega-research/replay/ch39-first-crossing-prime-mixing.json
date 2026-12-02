@@ -1,0 +1,189 @@
+{
+  "positive_absolute_angle_box": [
+    "2.230e-9",
+    "2.241e-9"
+  ],
+  "temperature": "29/15",
+  "rows": [
+    {
+      "ordinal": 42323868196,
+      "winding": 115226391,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950654816543 +/- 1.79e-18]",
+      "other_slope_lower": "[0.020049615407606 +/- 1.57e-16]",
+      "first_clock_distance": "[0.0002437722 +/- 5.87e-11]",
+      "detuning": "[-7.03488e-16 +/- 7.46e-22]"
+    },
+    {
+      "ordinal": 60960434737,
+      "winding": 163187394,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950724665736 +/- 2.76e-18]",
+      "other_slope_lower": "[0.048296659829270 +/- 3.24e-16]",
+      "first_clock_distance": "[0.0001869741 +/- 7.70e-11]",
+      "detuning": "[3.112484e-15 +/- 7.35e-22]"
+    },
+    {
+      "ordinal": 119074027045,
+      "winding": 309249147,
+      "sign": -1,
+      "other_prime": 5,
+      "prime_two_slope_upper": "[-0.00089950678099608 +/- 4.56e-18]",
+      "other_slope_lower": "[0.0016513862595808 +/- 3.59e-17]",
+      "first_clock_distance": "[5.21794e-5 +/- 8.30e-11]",
+      "detuning": "[-1.242036e-15 +/- 5.79e-22]"
+    },
+    {
+      "ordinal": 169612017289,
+      "winding": 433662454,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950654816543 +/- 1.79e-18]",
+      "other_slope_lower": "[0.0013022930310023 +/- 3.17e-17]",
+      "first_clock_distance": "[1.01962e-5 +/- 5.23e-11]",
+      "detuning": "[2.024126e-15 +/- 2.92e-22]"
+    },
+    {
+      "ordinal": 195314033188,
+      "winding": 496302169,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949863192355 +/- 2.45e-18]",
+      "other_slope_lower": "[0.086721238383776 +/- 4.73e-16]",
+      "first_clock_distance": "[0.0001116499 +/- 5.05e-11]",
+      "detuning": "[-1.478450e-15 +/- 5.87e-22]"
+    },
+    {
+      "ordinal": 210620151184,
+      "winding": 533438949,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949746777033 +/- 7.13e-19]",
+      "other_slope_lower": "[0.014760888175737 +/- 4.73e-16]",
+      "first_clock_distance": "[2.78467e-5 +/- 7.37e-11]",
+      "detuning": "[1.772008e-15 +/- 4.93e-22]"
+    },
+    {
+      "ordinal": 258921819101,
+      "winding": 649933025,
+      "sign": -1,
+      "other_prime": 5,
+      "prime_two_slope_upper": "[-0.00089950445268964 +/- 1.10e-18]",
+      "other_slope_lower": "[0.086303690443033 +/- 3.04e-16]",
+      "first_clock_distance": "[6.29931e-5 +/- 8.30e-11]",
+      "detuning": "[-5.00282e-16 +/- 1.18e-22]"
+    },
+    {
+      "ordinal": 311835866440,
+      "winding": 776525076,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949979607677 +/- 4.18e-18]",
+      "other_slope_lower": "[0.023555749322531 +/- 9.22e-17]",
+      "first_clock_distance": "[3.62172e-5 +/- 8.58e-11]",
+      "detuning": "[-2.233849e-15 +/- 4.24e-22]"
+    },
+    {
+      "ordinal": 398475977121,
+      "winding": 981964926,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949676927840 +/- 1.68e-18]",
+      "other_slope_lower": "[0.064626551460173 +/- 3.41e-16]",
+      "first_clock_distance": "[2.43948e-5 +/- 5.66e-11]",
+      "detuning": "[-1.0961184e-15 +/- 8.06e-23]"
+    },
+    {
+      "ordinal": 446319442660,
+      "winding": 1094604513,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950724665736 +/- 2.76e-18]",
+      "other_slope_lower": "[0.055325916845595 +/- 1.89e-16]",
+      "first_clock_distance": "[1.93548e-5 +/- 8.38e-11]",
+      "detuning": "[-1.0621619e-15 +/- 6.93e-23]"
+    },
+    {
+      "ordinal": 477112066224,
+      "winding": 1166839204,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949793343162 +/- 3.41e-18]",
+      "other_slope_lower": "[0.015763412340243 +/- 2.25e-16]",
+      "first_clock_distance": "[3.36832e-5 +/- 5.14e-11]",
+      "detuning": "[1.0265195e-15 +/- 8.83e-23]"
+    },
+    {
+      "ordinal": 492103122887,
+      "winding": 1201937115,
+      "sign": -1,
+      "other_prime": 5,
+      "prime_two_slope_upper": "[-0.00089950119306063 +/- 2.26e-18]",
+      "other_slope_lower": "[0.10740892178146 +/- 2.36e-15]",
+      "first_clock_distance": "[3.57916e-5 +/- 8.57e-11]",
+      "detuning": "[1.4589069e-15 +/- 6.77e-23]"
+    },
+    {
+      "ordinal": 560115934134,
+      "winding": 1360651707,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950352136706 +/- 4.29e-18]",
+      "other_slope_lower": "[0.0098524066794495 +/- 1.50e-17]",
+      "first_clock_distance": "[2.15863e-5 +/- 7.28e-11]",
+      "detuning": "[-3.0043876e-15 +/- 4.52e-23]"
+    },
+    {
+      "ordinal": 565829494247,
+      "winding": 1373948301,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949607078647 +/- 2.64e-18]",
+      "other_slope_lower": "[0.094491522520998 +/- 4.44e-16]",
+      "first_clock_distance": "[3.91137e-5 +/- 7.36e-11]",
+      "detuning": "[3.0300149e-15 +/- 6.50e-23]"
+    },
+    {
+      "ordinal": 591182781018,
+      "winding": 1432886398,
+      "sign": -1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949700210904 +/- 1.99e-18]",
+      "other_slope_lower": "[0.061596213135181 +/- 4.36e-16]",
+      "first_clock_distance": "[7.2579e-6 +/- 4.11e-11]",
+      "detuning": "[-1.2498999e-15 +/- 5.97e-23]"
+    },
+    {
+      "ordinal": 633825057247,
+      "winding": 1531790272,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089950421985900 +/- 4.75e-18]",
+      "other_slope_lower": "[0.10152657792208 +/- 3.77e-16]",
+      "first_clock_distance": "[5.6310e-6 +/- 8.13e-11]",
+      "detuning": "[2.4391465e-15 +/- 5.81e-23]"
+    },
+    {
+      "ordinal": 656368511593,
+      "winding": 1583968888,
+      "sign": 1,
+      "other_prime": 3,
+      "prime_two_slope_upper": "[-0.00089949979607677 +/- 4.18e-18]",
+      "other_slope_lower": "[0.023048775031475 +/- 3.03e-16]",
+      "first_clock_distance": "[2.20238e-5 +/- 5.99e-11]",
+      "detuning": "[1.7030795e-15 +/- 5.42e-23]"
+    },
+    {
+      "ordinal": 711188236716,
+      "winding": 1710560939,
+      "sign": 1,
+      "other_prime": 5,
+      "prime_two_slope_upper": "[-0.00089950561684286 +/- 2.83e-18]",
+      "other_slope_lower": "[0.096350377070935 +/- 3.94e-16]",
+      "first_clock_distance": "[4.7520e-6 +/- 4.72e-11]",
+      "detuning": "[7.063109e-16 +/- 7.11e-23]"
+    }
+  ]
+}
