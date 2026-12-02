@@ -28,6 +28,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 十九个等权微态送入七枚实际零点，能否命中两枚锚的 CKM 闭盒？ | 每锚穷举 177,100 个占数。两个锚分别有 3 个和 1 个命中，交集为空。逐一检查总数 1 至 19，首次命中分别在 13 和 19。 | [反演及模型条件](replay/ch39-nineteen-state-zero-occupations.md) · [完整命中和区间](replay/ch39-nineteen-state-zero-occupations.json) · [独立复算](replay/ch39-nineteen-state-zero-occupations.py) |
 | 两枚锚共用同一七点占数，最少需要多少等权微态？ | 最小总数为 490，共同占数为 (241,97,79,0,0,0,73)。排除 1 至 489。十九态壳按乘积基数计，361 无解，6859 有 36 个共同占数。 | [证明与读数](replay/ch39-joint-integer-zero-occupations.md) · [有向证书](replay/ch39-joint-integer-zero-occupations.json) · [Arb 复算](replay/ch39-joint-integer-zero-occupations.py) |
 | 十九态壳的置换符号律能否用实际零点产生两个高位双源 CKM 核？ | 七态强制留在锚点。两个全相容盒均在锚定圆盘之外，任意编号半径皆排除。半径 3 内即使允许任意反射等权，也严格排除两个盒。 | [证明与模型范围](replay/ch39-s3-sign-zero-coherence.md) · [有理证书](replay/ch39-s3-sign-zero-coherence.json) · [复算](replay/ch39-s3-sign-zero-coherence.py) |
+| 极点滤波或全图 Gibbs 制备能否解除十九站的 CKM 相干障碍？ | 极点制备在七个强制锚站的质量至少为 $1/3$，一阶滤波达到。全温 Gibbs 的最小值在 (0.27867253630, 0.27867253633)。两者都严格超过两个实际锚的完整 CKM 盒允许上界。 | [证明与范围](replay/ch39-shell-laplacian-preparation.md) · [区间证书](replay/ch39-shell-laplacian-preparation.json) · [复算源码](replay/ch39-shell-laplacian-preparation.py) · [温度图谱](replay/ch39-shell-laplacian-preparation.svg) |
 | 实际相邻零点的序号对称单调窗能否补足自然双源 CKM 相干核？ | 两个锚分别计重核对 1,219 枚正零点。所有半径至 609 的窗，其有向虚部绝对值分别小于 0.128189 和 0.199653。两种指数号都与完整相容核集合严格分离。 | [定向界与距离](replay/ch39-actual-zero-phase-windows.md) · [全前缀证书](replay/ch39-actual-zero-phase-windows.json) · [Arb 复算](replay/ch39-actual-zero-phase-windows.py) |
 | 显式公式的单零点振幅能把编号对称窗推入自然双源 CKM 相容集吗？ | 两锚各 1,219 枚计重零点。幅模和谱功率使相干量移动均小于 $1.252\times10^{-7}$。匹配分别要求正倍率比严格超过约 3.45957、2.53269。幂律 $|\rho|^{-k}$ 的整数指数绝对值至少分别为 9,918,096、13,959,881。 | [锐界与模型范围](replay/ch39-explicit-zero-amplitude-tilt.md) · [有向证书](replay/ch39-explicit-zero-amplitude-tilt.json) · [有理复算](replay/ch39-explicit-zero-amplitude-tilt.py) |
 | 只保留编号镜像、取消单调性后，实际零点能否给出完整 CKM 相干核？ | 第 9,246,927,185 枚在 609 内全排除。第 17,407,131,733 枚在 379 首次命中，至 609 的可达部分由同一条支撑边切出。固定见证最少五枚零点，最大锚权约 0.08232218。 | [闭盒判据与支撑](replay/ch39-index-symmetric-zero-coherence.md) · [有向证书](replay/ch39-index-symmetric-zero-coherence.json) · [复算](replay/ch39-index-symmetric-zero-coherence.py) |
@@ -1014,6 +1015,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 各源步长可以不同。对允许的基线，源协方差离正对角的最小相对算子误差必须超过 0.296，两源须超过 0.304
 |                 原六枚规范候选的自然双素数连续幂与正定核：9,246,927,185、17,407,131,733 可行，其余四枚排除
 |                 允许逐态正权的原十九态三角色生成律排除 9,246,927,185 枚，17,407,131,733 枚有正权见证但无等重恒模配对
+|                 十九站整数偏移保持置换符号律时，极点制备和全温图 Gibbs 均被两个 CKM 全盒排除
 |                 十九态均匀壳按置换符号翻转整数编号时，两个高位 CKM 盒在任意半径都因七态固定锚点而排除
 |                 两锚共用相对编号权重时，固定 CKM 点对最小半径 4 且至少五枚。闭盒内可在半径 3 选取点对
 |                 再共用对角源强比时，整盒在半径 3 严格分离。半径 4 用同一密度 1/25 与同一五权命中两套四角及精确质量差比

@@ -1,0 +1,387 @@
+{
+  "precision_bits": 192,
+  "shell_norm_squared": 867,
+  "edge_square_cutoff": 804,
+  "sites": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      5,
+      1,
+      29
+    ],
+    [
+      5,
+      29,
+      1
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      11,
+      25,
+      11
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      17,
+      7,
+      23
+    ],
+    [
+      17,
+      17,
+      17
+    ],
+    [
+      17,
+      23,
+      7
+    ],
+    [
+      23,
+      7,
+      17
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      23,
+      17,
+      7
+    ],
+    [
+      25,
+      11,
+      11
+    ],
+    [
+      29,
+      1,
+      5
+    ],
+    [
+      29,
+      5,
+      1
+    ]
+  ],
+  "edges": 135,
+  "transposition_fixed_sites": [
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      11,
+      25,
+      11
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      17,
+      17,
+      17
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      25,
+      11,
+      11
+    ]
+  ],
+  "pole_floor_attained_by_filter": "1/3",
+  "fixed_trace_moments": [
+    7,
+    114,
+    1998,
+    35550,
+    640170,
+    11640018,
+    213320046,
+    3934659774,
+    72958813194
+  ],
+  "resolvent_numerator_ascending": [
+    550291819,
+    -917318350,
+    397543872,
+    -82593438,
+    9765382,
+    -695514,
+    29640,
+    -698,
+    7
+  ],
+  "resolvent_denominator_ascending": [
+    0,
+    1493649223,
+    -885645964,
+    226881186,
+    -32826876,
+    2936392,
+    -166404,
+    5838,
+    -116,
+    1
+  ],
+  "spectrum_bound_denominator": 1000000000000000,
+  "spectrum": [
+    {
+      "eigenvalue_outer": [
+        0,
+        0
+      ],
+      "multiplicity": 1,
+      "fixed_site_trace_outer": [
+        368421052631578,
+        368421052631579
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        8246862376918510,
+        8246862376918511
+      ],
+      "multiplicity": 2,
+      "fixed_site_trace_outer": [
+        80022755926790,
+        80022755926791
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        11000000000000000,
+        11000000000000000
+      ],
+      "multiplicity": 3,
+      "fixed_site_trace_outer": [
+        0,
+        0
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        11763932022500210,
+        11763932022500211
+      ],
+      "multiplicity": 1,
+      "fixed_site_trace_outer": [
+        399999999999999,
+        400000000000001
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        15235243078476800,
+        15235243078476801
+      ],
+      "multiplicity": 2,
+      "fixed_site_trace_outer": [
+        1881099943895085,
+        1881099943895086
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        16236067977499789,
+        16236067977499790
+      ],
+      "multiplicity": 1,
+      "fixed_site_trace_outer": [
+        399999999999999,
+        400000000000001
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        17000000000000000,
+        17000000000000000
+      ],
+      "multiplicity": 3,
+      "fixed_site_trace_outer": [
+        0,
+        0
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        17517894544604688,
+        17517894544604689
+      ],
+      "multiplicity": 2,
+      "fixed_site_trace_outer": [
+        38877300178124,
+        38877300178125
+      ]
+    },
+    {
+      "eigenvalue_outer": [
+        19000000000000000,
+        19000000000000000
+      ],
+      "multiplicity": 4,
+      "fixed_site_trace_outer": [
+        3831578947368421,
+        3831578947368422
+      ]
+    }
+  ],
+  "gibbs": {
+    "derivative_cover": {
+      "derivative_numerator_negative": {
+        "closed_window": [
+          "0",
+          "9/50"
+        ],
+        "leaves": 12,
+        "maximum_bisection_depth": 7
+      },
+      "derivative_numerator_increasing": {
+        "closed_window": [
+          "9/50",
+          "19/100"
+        ],
+        "leaves": 1,
+        "maximum_bisection_depth": 0
+      },
+      "derivative_numerator_positive": {
+        "closed_window": [
+          "19/100",
+          "3/5"
+        ],
+        "leaves": 12,
+        "maximum_bisection_depth": 7
+      }
+    },
+    "minimizer_bracket": [
+      "22898702927/125000000000",
+      "183189623417/1000000000000"
+    ],
+    "minimum_strict_bracket": [
+      "2786725363/10000000000",
+      "27867253633/100000000000"
+    ],
+    "tail_strict_floor": "140/437"
+  },
+  "ckm_source": {
+    "commit": "36736632af80a26dfe64c6f1f6afc800a1fa08c7",
+    "file": "ch39-nineteen-shell-source-coherence.json",
+    "sha256": "f553e33ba942eda02322fb241f2f3ebfdbf82c6b57123099a97631e2774ef5c8"
+  },
+  "ckm": [
+    {
+      "ordinal": 9246927185,
+      "prime_pair": [
+        29,
+        443
+      ],
+      "full_compatible_bounds": {
+        "Re_C": [
+          -155334871728882718,
+          -142712689935251546
+        ],
+        "Im_C": [
+          -743256402203769540,
+          -729583384420038782
+        ],
+        "abs_C": [
+          743408652953803539,
+          759314824827015400
+        ]
+      },
+      "bounds_denominator": 1000000000000000000,
+      "fixed_mass_upper_bound": "447343574713411288688619952991075479/2285425379870503092000000000000000000",
+      "fixed_mass_upper_bound_rounded_up": 195738,
+      "fixed_mass_upper_bound_rounded_denominator": 1000000,
+      "pole_floor_disk_excess_outer_units_1e15": [
+        204488733415105,
+        204488733415106
+      ],
+      "gibbs_floor_disk_excess_outer_units_1e15": [
+        121202905907607,
+        121202905907608
+      ]
+    },
+    {
+      "ordinal": 17407131733,
+      "prime_pair": [
+        31,
+        389
+      ],
+      "full_compatible_bounds": {
+        "Re_C": [
+          -473244650755987096,
+          -466961325145348382
+        ],
+        "Im_C": [
+          -621528948658124137,
+          -609205762840247189
+        ],
+        "abs_C": [
+          767851734533905982,
+          780917339026927948
+        ]
+      },
+      "bounds_denominator": 1000000000000000000,
+      "fixed_mass_upper_bound": "34200309481105997964299902198717973/244493554190891397000000000000000000",
+      "fixed_mass_upper_bound_rounded_up": 139883,
+      "fixed_mass_upper_bound_rounded_denominator": 1000000,
+      "pole_floor_disk_excess_outer_units_1e15": [
+        339118201914720,
+        339118201914721
+      ],
+      "gibbs_floor_disk_excess_outer_units_1e15": [
+        241533646124084,
+        241533646124085
+      ]
+    }
+  ]
+}
