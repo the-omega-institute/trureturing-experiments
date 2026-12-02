@@ -41,6 +41,10 @@ ONE = rational(1)
 
 def one_step_at(t):
     """Conditional probabilities in the class order x, y, z, u, v, w."""
+    if not 0 <= t <= 1:
+        raise ValueError("Tolerance must lie in [0, 1]")
+    if t == 1:
+        return (ONE,) * 6
     capped = scale(t, INV_BREAK) if 4 * t * t < 3 else ONE
     mixed = rational((min(t, HALF) + t) * Fraction(2, 3))
     return rational(t), capped, ONE, mixed, rational(t >= HALF), ZERO
@@ -64,6 +68,8 @@ def weights_from_readings(readings):
 
 
 if __name__ == "__main__":
+    if one_step_at(1) != (ONE,) * 6:
+        raise AssertionError("Every class must pass at unit tolerance")
     for index, readings in enumerate(zip(*(one_step_at(t) for t in THRESHOLDS))):
         vertex = tuple(ONE if j == index else ZERO for j in range(6))
         if weights_from_readings(readings) != vertex:
