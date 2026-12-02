@@ -24,6 +24,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 两枚高编号规范锚能否共用实际零点的相对编号权重？ | 已发表的固定 CKM 点对最小中心半径 4、最小支撑五枚。半径 3 排除固定点对。可从原两个相容闭盒选出一对点共用五枚零点。半径 2 对整直积严格分离。 | [共同权重与范围](replay/ch39-common-offset-ckm.md) · [向外区间](replay/ch39-common-offset-ckm.json) · [Arb 复算](replay/ch39-common-offset-ckm.py) |
 | 十九个等权微态送入七枚实际零点，能否命中两枚锚的 CKM 闭盒？ | 每锚穷举 177,100 个占数。两个锚分别有 3 个和 1 个命中，交集为空。逐一检查总数 1 至 19，首次命中分别在 13 和 19。 | [反演及模型条件](replay/ch39-nineteen-state-zero-occupations.md) · [完整命中和区间](replay/ch39-nineteen-state-zero-occupations.json) · [独立复算](replay/ch39-nineteen-state-zero-occupations.py) |
 | 实际相邻零点的序号对称单调窗能否补足自然双源 CKM 相干核？ | 两个锚分别计重核对 1,219 枚正零点。所有半径至 609 的窗，其有向虚部绝对值分别小于 0.128189 和 0.199653。两种指数号都与完整相容核集合严格分离。 | [定向界与距离](replay/ch39-actual-zero-phase-windows.md) · [全前缀证书](replay/ch39-actual-zero-phase-windows.json) · [Arb 复算](replay/ch39-actual-zero-phase-windows.py) |
+| 两枚规范锚的真实高度正对称窗能否产生完整 CKM？ | 各 1,217 个径向前缀的凸包沿虚轴严格分离，间隔大于 0.1768745、0.3016843。两种连续 Voronoi 裁边约定也分离，间隔大于 0.5320706、0.5745240。 | [证明与极值](replay/ch39-actual-height-ckm-windows.md) · [区间证书](replay/ch39-actual-height-ckm-windows.json) · [Arb 复算](replay/ch39-actual-height-ckm-windows.py) · [图谱](replay/ch39-actual-height-ckm-windows.png) |
 | 两枚自然双素数源需要多大的正定整数相干核迹？ | 原 1 TeV 四角及质量平方差比闭盒内，(29,443) 主例最小为 200，(31,389) 对照为 552。两例在 609 内分别有 114、6 个核，单份十九态等权配对均无法精确生成。 | [证明与模型范围](replay/ch39-natural-integer-coherent-kernel.md) · [有向证书](replay/ch39-natural-integer-coherent-kernel.json) · [Arb 复算](replay/ch39-natural-integer-coherent-kernel.py) |
 | 两枚最小迹整数相干核最少需要几个高斯整数通道？ | 第 9,246,927,185 枚的 (29,443) 核最少 3 路，最优路径系数 7。第 17,407,131,733 枚的 (31,389) 核最少 2 路，最优路径系数 15。保留同一零点的有号味谱。 | [手算与模型范围](replay/ch39-gaussian-integer-coherent-channels.md) · [整数证书](replay/ch39-gaussian-integer-coherent-channels.json) · [复算](replay/ch39-gaussian-integer-coherent-channels.py) |
 | 两源各取等距素数幂，五枚实际零点有共用幂对吗？ | 4,860 个新增幂对含 84 个同底不同幂。新增三个见证，其中一对是 (23,529)。五枚编号合计六个可行幂对，跨编号交集均为空。 | [全域判定](replay/ch39-natural-coherent-prime-powers-five-zeros.md) · [有向证书](replay/ch39-natural-coherent-prime-powers-five-zeros.json) · [Arb 复算](replay/ch39-natural-coherent-prime-powers-five-zeros.py) |
@@ -1014,6 +1015,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 两质量/CP 支的完整 609 真空判定择高振幅支，低支在整个物理能标窗失配
 |                 一处源零点与独立非负振幅给出唯一相位方程。实际双素数钟排除既有六枚规范候选
 |                 两个新短线窗与精确质量/CP 相对钟在高度 10^12 内无实际零点命中
+|                 两枚高编号见证在所验有限高度窗排除正对称单调核及连续均匀高度的最近零点核
 |                 待解：从同一作用推出质量比、混合角、选择定则与寿命
 +-- 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
 |                 纯 SU(2) 荷三在任何平坦四环面均无法满足该方程所需的常能量密度
