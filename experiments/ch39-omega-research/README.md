@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 完整 609 路由能否与中性磁线稳定同一个半径和 Wilson 角？ | 指定截断中，壁上一次标定 \((a,c)\) 后，在 6.899–6.8995 纳周角盒得正真空能严格联合局部极小，归一半径 Schur 补 \(>0.00034385\)。同系数的充分邻壁固定联络保留正极小。原规范流在移动半径盒的共同能标上全顶带极差 \(<0.000736\)。 | [证明与模型范围](replay/ch39-finite-routed-radion.md) · [Arb 复算](replay/ch39-finite-routed-radion.py) · [研究图](replay/ch39-finite-routed-radion.png) · [下载包](ch39-omega-math-replay.zip) |
 | 有限路由后的完整迹还能由一个十九态温比复现吗？ | 每源预算 $M$ 时，归一化前的整数迹次数为 $21M^2$，正有理输入可精确求力。在任一开区间，十九态单温势都无法复现该力。$M=609$ 匹配一阶后的二阶差为 $1150920/4851240379$。原弧恢复界给出全有限预算的粗极小角盒。 | [整数迹、单温排除与弧角范围](replay/ch39-finite-routing-integer-trace.md) · [有理复算](replay/ch39-finite-routing-integer-trace.py) |
 | 十九态的各源预算允许自由分流时，等分能由有限谱推出吗？ | 系数一的路由相对熵与谱宽收缩使任意相位在参考半径的 6.8 纳周带内都有唯一 $P_{ba}=1/29$。有限等概标记与每汇壳复本的配分对所有标记数 $N$ 都有单侧误差界。 | [判据与制备](replay/ch39-free-source-routing.md) · [有理证书与穷举](replay/ch39-free-source-routing.py) |
 | 实际零点距十九态最优自由能有多远？ | 高度至 10¹⁰、非零角至 20 纳周，707 个双素数候选盒全部排除，至少一个相位误差严格大于 0.001 周。609 角盒的等权双素数自由能每源差严格大于 1.1257 × 10⁻²¹。有限路由下界与复本数无关。 | [推导与适用范围](replay/ch39-routed-two-prime-energy-gap.md) · [逐盒证书](replay/ch39-routed-two-prime-energy-gap.json) · [复算](replay/ch39-routed-two-prime-energy-gap.py) |
