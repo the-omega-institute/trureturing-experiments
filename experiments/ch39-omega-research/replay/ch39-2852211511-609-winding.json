@@ -1,0 +1,1888 @@
+{
+  "column_occupation_prime_2": "279189/288268",
+  "column_squared_norm": {
+    "force_above_smooth_ranges": [
+      [
+        11,
+        17037
+      ],
+      [
+        17038,
+        3143974
+      ]
+    ],
+    "force_below_smooth_range_after_peak": [
+      3143996,
+      3918593
+    ],
+    "global_competitor": {
+      "angle": "-1.8/(2*pi*k)",
+      "energy_improvement_lower": 7672302473,
+      "first_k": 3066726,
+      "last_k": 5352446
+    },
+    "global_survivors_of_necessary_tests": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "occupation_prime_2": [
+      968505002289536126,
+      968505002289536127
+    ],
+    "peak_rows": [
+      {
+        "flat_total_derivative": [
+          -9972433846352,
+          -9972433841727
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960058610636857585718413,
+          -18960058610636857585718401
+        ],
+        "gibbs_force": [
+          11673767418397,
+          11673767418398
+        ],
+        "k": 3143975,
+        "required_stiffness": [
+          124966422435080429603,
+          124966422435080430336
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960183577059243466147865,
+          18960183577059341866148890
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -9409087390122,
+          -9409087385497
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960070671972755711685856,
+          -18960070671972755711685845
+        ],
+        "gibbs_force": [
+          11110420962167,
+          11110420962168
+        ],
+        "k": 3143976,
+        "required_stiffness": [
+          118935859318362912195,
+          118935859318362912928
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960189607832024874597899,
+          18960189607832123274598924
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -8845740575521,
+          -8845740570896
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960082733305958458973330,
+          -18960082733305958458973319
+        ],
+        "gibbs_force": [
+          10547074147566,
+          10547074147567
+        ],
+        "k": 3143977,
+        "required_stiffness": [
+          112905292365313771887,
+          112905292365313772620
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960195638598274572745065,
+          18960195638598372972746090
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -8282393402547,
+          -8282393397922
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960094794636465815115441,
+          -18960094794636465815115429
+        ],
+        "gibbs_force": [
+          9983726974592,
+          9983726974593
+        ],
+        "k": 3143978,
+        "required_stiffness": [
+          106874721575935086212,
+          106874721575935086945
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960201669357992550201501,
+          18960201669358090950202526
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -7719045871203,
+          -7719045866578
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960106855964277767646787,
+          -18960106855964277767646776
+        ],
+        "gibbs_force": [
+          9420379443248,
+          9420379443249
+        ],
+        "k": 3143979,
+        "required_stiffness": [
+          100844146950228932707,
+          100844146950228933440
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960207700111178796579342,
+          18960207700111277196580367
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -7155697981487,
+          -7155697976862
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960118917289394304101964,
+          -18960118917289394304101952
+        ],
+        "gibbs_force": [
+          8857031553532,
+          8857031553533
+        ],
+        "k": 3143980,
+        "required_stiffness": [
+          94813568488197388909,
+          94813568488197389642
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960213730857833301490721,
+          18960213730857931701491746
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -6592349733400,
+          -6592349728775
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960130978611815412015558,
+          -18960130978611815412015547
+        ],
+        "gibbs_force": [
+          8293683305445,
+          8293683305446
+        ],
+        "k": 3143981,
+        "required_stiffness": [
+          88782986189842532360,
+          88782986189842533093
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960219761597956054547766,
+          18960219761598054454548791
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -6029001126942,
+          -6029001122317
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960143039931541078922153,
+          -18960143039931541078922142
+        ],
+        "gibbs_force": [
+          7730334698987,
+          7730334698988
+        ],
+        "k": 3143982,
+        "required_stiffness": [
+          82752400055166440603,
+          82752400055166441336
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960225792331547045362605,
+          18960225792331645445363630
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -5465652162113,
+          -5465652157488
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960155101248571292356326,
+          -18960155101248571292356314
+        ],
+        "gibbs_force": [
+          7166985734158,
+          7166985734159
+        ],
+        "k": 3143983,
+        "required_stiffness": [
+          76721810084171191185,
+          76721810084171191919
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960231823058606263547360,
+          18960231823058704663548385
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -4902302838914,
+          -4902302834289
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960167162562906039852647,
+          -18960167162562906039852635
+        ],
+        "gibbs_force": [
+          6603636410959,
+          6603636410960
+        ],
+        "k": 3143984,
+        "required_stiffness": [
+          70691216276858861656,
+          70691216276858862389
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960237853779133698714151,
+          18960237853779232098715176
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -4338953157345,
+          -4338953152720
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960179223874545308945682,
+          -18960179223874545308945670
+        ],
+        "gibbs_force": [
+          6040286729390,
+          6040286729391
+        ],
+        "k": 3143985,
+        "required_stiffness": [
+          64660618633231529566,
+          64660618633231530299
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960243884493129340475096,
+          18960243884493227740476121
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -3775603117406,
+          -3775603112781
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960191285183489087169991,
+          -18960191285183489087169979
+        ],
+        "gibbs_force": [
+          5476936689451,
+          5476936689452
+        ],
+        "k": 3143986,
+        "required_stiffness": [
+          58630017153291272470,
+          58630017153291273203
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960249915200593178442309,
+          18960249915200691578443334
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -3212252719097,
+          -3212252714472
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960203346489737362060127,
+          -18960203346489737362060116
+        ],
+        "gibbs_force": [
+          4913586291142,
+          4913586291143
+        ],
+        "k": 3143987,
+        "required_stiffness": [
+          52599411837040167925,
+          52599411837040168658
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960255945901525202227901,
+          18960255945901623602228926
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -2648901962418,
+          -2648901957793
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960215407793290121150641,
+          -18960215407793290121150629
+        ],
+        "gibbs_force": [
+          4350235534463,
+          4350235534464
+        ],
+        "k": 3143988,
+        "required_stiffness": [
+          46568802684480293490,
+          46568802684480294223
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960261976595925401443979,
+          18960261976596023801445004
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -2085550847370,
+          -2085550842745
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960227469094147351976073,
+          -18960227469094147351976062
+        ],
+        "gibbs_force": [
+          3786884419415,
+          3786884419416
+        ],
+        "k": 3143989,
+        "required_stiffness": [
+          40538189695613726729,
+          40538189695613727462
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960268007283793765702650,
+          18960268007283892165703675
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -1522199373952,
+          -1522199369327
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960239530392309042070962,
+          -18960239530392309042070950
+        ],
+        "gibbs_force": [
+          3223532945997,
+          3223532945998
+        ],
+        "k": 3143990,
+        "required_stiffness": [
+          34507572870442545205,
+          34507572870442545938
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          18960274037965130284616015,
+          18960274037965228684617040
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -958847542166,
+          -958847537541
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960251591687775178969838,
+          -18960251591687775178969827
+        ],
+        "gibbs_force": [
+          2660181114211,
+          2660181114212
+        ],
+        "k": 3143991,
+        "required_stiffness": [
+          28476952208968826486,
+          28476952208968827219
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          18960280068639934947796173,
+          18960280068640033347797198
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -395495352010,
+          -395495347385
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -18960263652980545750207228,
+          -18960263652980545750207216
+        ],
+        "gibbs_force": [
+          2096828924055,
+          2096828924056
+        ],
+        "k": 3143992,
+        "required_stiffness": [
+          22446327711194648143,
+          22446327711194648876
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          18960286099308207744855219,
+          18960286099308306144856244
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          167857196514,
+          167857201139
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -18960275714270620743317651,
+          -18960275714270620743317640
+        ],
+        "gibbs_force": [
+          1533476375531,
+          1533476375532
+        ],
+        "k": 3143993,
+        "required_stiffness": [
+          16415699377122087748,
+          16415699377122088481
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          18960292129969948665405247,
+          18960292129970047065406272
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          731210103407,
+          731210108032
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -18960287775558000145835622,
+          -18960287775558000145835611
+        ],
+        "gibbs_force": [
+          970123468638,
+          970123468639
+        ],
+        "k": 3143994,
+        "required_stiffness": [
+          10385067206753222877,
+          10385067206753223610
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          18960298160625157699058347,
+          18960298160625256099059372
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1294563368668,
+          1294563373293
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -18960299836842683945295650,
+          -18960299836842683945295638
+        ],
+        "gibbs_force": [
+          406770203377,
+          406770203378
+        ],
+        "k": 3143995,
+        "required_stiffness": [
+          4354431200090131107,
+          4354431200090131840
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          18960304191273834835426605,
+          18960304191273933235427630
+        ]
+      }
+    ],
+    "peak_smooth_stationarity_necessary_only": [
+      3143991,
+      3143992,
+      3143993,
+      3143994
+    ],
+    "periodic_reduction_starts_at": 5352447,
+    "small_rows": [
+      {
+        "flat_total_derivative": [
+          1407487642318,
+          1407487646943
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          270183056507358,
+          270183072097337
+        ],
+        "gibbs_force": [
+          293845929727,
+          293845929728
+        ],
+        "k": 1,
+        "required_stiffness": [
+          3145589017585831100,
+          3145589017585831138
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          3145318785313733571,
+          3145318883729323972
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1113637199827,
+          1113637204452
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          2093503755966,
+          2093628476500
+        ],
+        "gibbs_force": [
+          587696372218,
+          587696372219
+        ],
+        "k": 2,
+        "required_stiffness": [
+          6291226343821676901,
+          6291226343821677048
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          6291224200993200229,
+          6291224299517921254
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          819788867893,
+          819788872518
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          4680197085566,
+          4680618017656
+        ],
+        "gibbs_force": [
+          881544704152,
+          881544704153
+        ],
+        "k": 3,
+        "required_stiffness": [
+          9436841076765413532,
+          9436841076765413861
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          9436836346947395717,
+          9436836445768328454
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          525940438855,
+          525940443480
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          8320207553204,
+          8321205318858
+        ],
+        "gibbs_force": [
+          1175393133190,
+          1175393133191
+        ],
+        "k": 4,
+        "required_stiffness": [
+          12582456849199344817,
+          12582456849199345403
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          12582448478794025815,
+          12582448578191792344
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          232091912353,
+          274696526114
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1426637050548,
+          1469241659701
+        ],
+        "k": 5,
+        "required_stiffness": [
+          15271995916038738988,
+          15728073663510254637
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -61756711044,
+          -19150068867
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          1720483645561,
+          1763090283066
+        ],
+        "k": 6,
+        "required_stiffness": [
+          18417592055200774960,
+          18873691516416326449
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -355605431557,
+          -312996392260
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2014329968954,
+          2056939003579
+        ],
+        "k": 7,
+        "required_stiffness": [
+          21563185286981978269,
+          22019310409016510622
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -649454249187,
+          -606842444066
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2308176020728,
+          2350787821241
+        ],
+        "k": 8,
+        "required_stiffness": [
+          24708775611110662415,
+          25164930341575991568
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -943303164029,
+          -900688224188
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2602021800882,
+          2644636736051
+        ],
+        "k": 9,
+        "required_stiffness": [
+          27854363027315140897,
+          28310551314359953698
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -1237152176083,
+          -1194533732626
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2895867309320,
+          2938485748105
+        ],
+        "k": 10,
+        "required_stiffness": [
+          30999947535323727214,
+          31456173327633581423
+        ],
+        "smooth_force_screen": "necessary_only"
+      }
+    ],
+    "small_smooth_stationarity_necessary_only": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "support_reference_peak_k": [
+      3143995722051340893050793,
+      3143995722051340893050914
+    ]
+  },
+  "column_squared_norms": [
+    1675134,
+    54474
+  ],
+  "equal": {
+    "force_above_smooth_ranges": [
+      [
+        24,
+        17037
+      ],
+      [
+        17038,
+        4353075
+      ]
+    ],
+    "force_below_smooth_range_after_peak": [
+      4353097,
+      5352446
+    ],
+    "global_competitor": {
+      "angle": "-d",
+      "energy_improvement_lower": 5411,
+      "k_range": [
+        1,
+        17037
+      ]
+    },
+    "global_survivors_of_necessary_tests": [
+      4353092,
+      4353093,
+      4353094,
+      4353095
+    ],
+    "occupation_prime_2": [
+      500000000000000000,
+      500000000000000000
+    ],
+    "peak_rows": [
+      {
+        "flat_total_derivative": [
+          -10443500360155,
+          -10443500355530
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572200599901060846592448,
+          -27572200599901060846592426
+        ],
+        "gibbs_force": [
+          12144833932200,
+          12144833932201
+        ],
+        "k": 4353076,
+        "required_stiffness": [
+          130009138710731616137,
+          130009138710731617205
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572330609039722378208404,
+          27572330609039820778209813
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -9851814853384,
+          -9851814848759
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572213268008756195313313,
+          -27572213268008756195313291
+        ],
+        "gibbs_force": [
+          11553148425429,
+          11553148425430
+        ],
+        "k": 4353077,
+        "required_stiffness": [
+          123675209111336553472,
+          123675209111336554540
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572336943217818331866604,
+          27572336943217916731868013
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -9260129074761,
+          -9260129070136
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572225936109863064530141,
+          -27572225936109863064530119
+        ],
+        "gibbs_force": [
+          10961462646806,
+          10961462646807
+        ],
+        "k": 4353078,
+        "required_stiffness": [
+          117341276601792095079,
+          117341276601792096147
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572343277386415656625039,
+          27572343277386514056626448
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -8668443024286,
+          -8668443019661
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572238604204381441150454,
+          -27572238604204381441150431
+        ],
+        "gibbs_force": [
+          10369776596331,
+          10369776596332
+        ],
+        "k": 4353079,
+        "required_stiffness": [
+          111007341182100423008,
+          111007341182100424076
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572349611545514341573280,
+          27572349611545612741574689
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -8076756701959,
+          -8076756697334
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572251272292311312081769,
+          -27572251272292311312081746
+        ],
+        "gibbs_force": [
+          9778090274004,
+          9778090274005
+        ],
+        "k": 4353080,
+        "required_stiffness": [
+          104673402852263719310,
+          104673402852263720378
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572355945695114375800897,
+          27572355945695212775802306
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -7485070107780,
+          -7485070103155
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572263940373652664231602,
+          -27572263940373652664231580
+        ],
+        "gibbs_force": [
+          9186403679825,
+          9186403679826
+        ],
+        "k": 4353081,
+        "required_stiffness": [
+          98339461612284166041,
+          98339461612284167109
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572362279835215748397461,
+          27572362279835314148398870
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -6893383241750,
+          -6893383237125
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572276608448405484507466,
+          -27572276608448405484507444
+        ],
+        "gibbs_force": [
+          8594716813795,
+          8594716813796
+        ],
+        "k": 4353082,
+        "required_stiffness": [
+          92005517462163945257,
+          92005517462163946325
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572368613965818448452541,
+          27572368613965916848453950
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -6301696103868,
+          -6301696099243
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572289276516569759816872,
+          -27572289276516569759816849
+        ],
+        "gibbs_force": [
+          8003029675913,
+          8003029675914
+        ],
+        "k": 4353083,
+        "required_stiffness": [
+          85671570401905239016,
+          85671570401905240084
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572374948086922465055706,
+          27572374948087020865057115
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -5710008694136,
+          -5710008689511
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572301944578145477067326,
+          -27572301944578145477067303
+        ],
+        "gibbs_force": [
+          7411342266181,
+          7411342266182
+        ],
+        "k": 4353084,
+        "required_stiffness": [
+          79337620431510229378,
+          79337620431510230446
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572381282198527787296522,
+          27572381282198626187297931
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -5118321012552,
+          -5118321007927
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572314612633132623166333,
+          -27572314612633132623166311
+        ],
+        "gibbs_force": [
+          6819654584597,
+          6819654584598
+        ],
+        "k": 4353085,
+        "required_stiffness": [
+          73003667550981098407,
+          73003667550981099475
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572387616300634404264558,
+          27572387616300732804265967
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -4526633059118,
+          -4526633054493
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572327280681531185021395,
+          -27572327280681531185021373
+        ],
+        "gibbs_force": [
+          6227966631163,
+          6227966631164
+        ],
+        "k": 4353086,
+        "required_stiffness": [
+          66669711760320028166,
+          66669711760320029234
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572393950393242305049379,
+          27572393950393340705050788
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -3934944833834,
+          -3934944829209
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572339948723341149540012,
+          -27572339948723341149539990
+        ],
+        "gibbs_force": [
+          5636278405879,
+          5636278405880
+        ],
+        "k": 4353087,
+        "required_stiffness": [
+          60335753059529200721,
+          60335753059529201789
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572400284476351478740552,
+          27572400284476449878741961
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -3343256336699,
+          -3343256332074
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572352616758562503629679,
+          -27572352616758562503629657
+        ],
+        "gibbs_force": [
+          5044589908744,
+          5044589908745
+        ],
+        "k": 4353088,
+        "required_stiffness": [
+          54001791448610798142,
+          54001791448610799210
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572406618549961914427640,
+          27572406618550060314429049
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -2751567567714,
+          -2751567563089
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572365284787195234197891,
+          -27572365284787195234197869
+        ],
+        "gibbs_force": [
+          4452901139759,
+          4452901139760
+        ],
+        "k": 4353089,
+        "required_stiffness": [
+          47667826927567002499,
+          47667826927567003567
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572412952614073601200208,
+          27572412952614172001201617
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -2159878526879,
+          -2159878522254
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572377952809239328152138,
+          -27572377952809239328152116
+        ],
+        "gibbs_force": [
+          3861212098924,
+          3861212098925
+        ],
+        "k": 4353090,
+        "required_stiffness": [
+          41333859496399995863,
+          41333859496399996931
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572419286668686528147820,
+          27572419286668784928149229
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -1568189214195,
+          -1568189209570
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572390620824694772399909,
+          -27572390620824694772399886
+        ],
+        "gibbs_force": [
+          3269522786240,
+          3269522786241
+        ],
+        "k": 4353091,
+        "required_stiffness": [
+          34999889155111960311,
+          34999889155111961378
+        ],
+        "smooth_force_screen": "above",
+        "total_curvature_if_stationary": [
+          27572425620713800684360038,
+          27572425620713899084361447
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -976499629661,
+          -976499625036
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572403288833561553848688,
+          -27572403288833561553848666
+        ],
+        "gibbs_force": [
+          2677833201706,
+          2677833201707
+        ],
+        "k": 4353092,
+        "required_stiffness": [
+          28665915903705077917,
+          28665915903705078984
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          27572431954749416058926423,
+          27572431954749514458927832
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          -384809773279,
+          -384809768653
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_curvature": [
+          -27572415956835839659405959,
+          -27572415956835839659405937
+        ],
+        "gibbs_force": [
+          2086143345324,
+          2086143345325
+        ],
+        "k": 4353093,
+        "required_stiffness": [
+          22331939742181530760,
+          22331939742181531828
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          27572438288775532640936537,
+          27572438288775631040937946
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          206880354953,
+          206880359578
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -27572428624831529075979201,
+          -27572428624831529075979179
+        ],
+        "gibbs_force": [
+          1494453217092,
+          1494453217093
+        ],
+        "k": 4353094,
+        "required_stiffness": [
+          15997960670543500921,
+          15997960670543501989
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          27572444622792150419479941,
+          27572444622792248819481350
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          798570755034,
+          798570759659
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -27572441292820629790475893,
+          -27572441292820629790475870
+        ],
+        "gibbs_force": [
+          902762817011,
+          902762817012
+        ],
+        "k": 4353095,
+        "required_stiffness": [
+          9663978688793170482,
+          9663978688793171550
+        ],
+        "smooth_force_screen": "necessary_only",
+        "total_curvature_if_stationary": [
+          27572450956799269383646193,
+          27572450956799367783647602
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1390261426964,
+          1390261431589
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          -27572453960803141789803507,
+          -27572453960803141789803485
+        ],
+        "gibbs_force": [
+          311072145081,
+          311072145082
+        ],
+        "k": 4353096,
+        "required_stiffness": [
+          3329993796932721529,
+          3329993796932722597
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          27572457290796889522524854,
+          27572457290796987922526263
+        ]
+      }
+    ],
+    "peak_smooth_stationarity_necessary_only": [
+      4353092,
+      4353093,
+      4353094,
+      4353095
+    ],
+    "periodic_reduction_starts_at": 5352447,
+    "small_rows": [
+      {
+        "flat_total_derivative": [
+          1581633550675,
+          1581633555300
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          42982718200190552,
+          42982718204922102
+        ],
+        "gibbs_force": [
+          119700021370,
+          119700021371
+        ],
+        "k": 1,
+        "required_stiffness": [
+          1281375831805855574,
+          1281375831805855596
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          1238393064400933305,
+          1238393162805665210
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1455211230312,
+          1455211234937
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          119503377522302977,
+          119503377560695647
+        ],
+        "gibbs_force": [
+          246122341733,
+          246122341734
+        ],
+        "k": 2,
+        "required_stiffness": [
+          2634713150037825968,
+          2634713150037826053
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          2515209723277130154,
+          2515209821715523243
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1322620890932,
+          1322620895557
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          271662480838410622,
+          271662480969709065
+        ],
+        "gibbs_force": [
+          378712681113,
+          378712681114
+        ],
+        "k": 3,
+        "required_stiffness": [
+          4054078447284572162,
+          4054078447284572352
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          3782415917114862941,
+          3782416015646161886
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1190513603182,
+          1190513607807
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_curvature": [
+          79943694653663455,
+          79943694966776406
+        ],
+        "gibbs_force": [
+          510819968863,
+          510819968864
+        ],
+        "k": 4,
+        "required_stiffness": [
+          5468272728876917916,
+          5468272728876918253
+        ],
+        "smooth_force_screen": "below",
+        "total_curvature_if_stationary": [
+          5388328984710141354,
+          5388329083423254955
+        ]
+      },
+      {
+        "flat_total_derivative": [
+          1060433488871,
+          1103038102632
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          598295474030,
+          640900083183
+        ],
+        "k": 5,
+        "required_stiffness": [
+          6404688588278168824,
+          6860766335749684473
+        ],
+        "smooth_force_screen": "below"
+      },
+      {
+        "flat_total_derivative": [
+          932252793034,
+          974859435211
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          726474141483,
+          769080778988
+        ],
+        "k": 6,
+        "required_stiffness": [
+          7776827412644749307,
+          8232926873860300796
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          804071870833,
+          846680910130
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          854652666565,
+          897261701190
+        ],
+        "k": 7,
+        "required_stiffness": [
+          9148964713220326735,
+          9605089835254859088
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          675890722266,
+          718502527387
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          982831049275,
+          1025442849788
+        ],
+        "k": 8,
+        "required_stiffness": [
+          10521100489735047502,
+          10977255220200376655
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          547709347238,
+          590324287079
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1111009289615,
+          1153624224784
+        ],
+        "k": 9,
+        "required_stiffness": [
+          11893234741919058002,
+          12349423028963870803
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          419527745749,
+          462146189206
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1239187387488,
+          1281805826273
+        ],
+        "k": 10,
+        "required_stiffness": [
+          13265367469502504624,
+          13721593261812358833
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          291345917960,
+          333968233609
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1367365343053,
+          1409987654094
+        ],
+        "k": 11,
+        "required_stiffness": [
+          14637498673289275581,
+          15093765917939116222
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          163163863742,
+          205790420415
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1495543156279,
+          1538169708280
+        ],
+        "k": 12,
+        "required_stiffness": [
+          16009628353277952714,
+          16465940997342724811
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          34981583064,
+          77612749657
+        ],
+        "flat_total_derivative_sign": "positive",
+        "gibbs_force": [
+          1623720827037,
+          1666351988958
+        ],
+        "k": 13,
+        "required_stiffness": [
+          17381756508393376041,
+          17838118501095508266
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -93200923978,
+          -50564778761
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          1751898355423,
+          1794534496032
+        ],
+        "k": 14,
+        "required_stiffness": [
+          18753883139707869221,
+          19210298428122306598
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -221383657449,
+          -178742164776
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          1880075741470,
+          1922717229471
+        ],
+        "k": 15,
+        "required_stiffness": [
+          20126008246683143177,
+          20582480778958572554
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -349566617347,
+          -306919408386
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2008252985080,
+          2050900189369
+        ],
+        "k": 16,
+        "required_stiffness": [
+          21498131829317779743,
+          21954665553602887968
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -477749803610,
+          -435096509657
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2136430086351,
+          2179083375632
+        ],
+        "k": 17,
+        "required_stiffness": [
+          22870253888147231659,
+          23326852751516963756
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -605933216268,
+          -563273468555
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2264607045249,
+          2307266788290
+        ],
+        "k": 18,
+        "required_stiffness": [
+          24242374422901645298,
+          24699042372967817203
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -734116855321,
+          -691450285080
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2392783861774,
+          2435450427343
+        ],
+        "k": 19,
+        "required_stiffness": [
+          25614493433311167030,
+          26071234418222465591
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -862300720834,
+          -819626959169
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2520960535831,
+          2563634292888
+        ],
+        "k": 20,
+        "required_stiffness": [
+          26986610919105943221,
+          27443428887547926198
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -990484812743,
+          -947803490886
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2649137067580,
+          2691818384765
+        ],
+        "k": 21,
+        "required_stiffness": [
+          28358726880821426604,
+          28815625780405909933
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -1118669131014,
+          -1075979880261
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2777313456955,
+          2820002703036
+        ],
+        "k": 22,
+        "required_stiffness": [
+          29730841318993069910,
+          30187825096258127703
+        ],
+        "smooth_force_screen": "necessary_only"
+      },
+      {
+        "flat_total_derivative": [
+          -1246853675713,
+          -1204156127232
+        ],
+        "flat_total_derivative_sign": "negative",
+        "gibbs_force": [
+          2905489703894,
+          2948187247767
+        ],
+        "k": 23,
+        "required_stiffness": [
+          31102954232277277675,
+          31560026836445338604
+        ],
+        "smooth_force_screen": "necessary_only"
+      }
+    ],
+    "small_smooth_stationarity_necessary_only": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "support_reference_peak_k": [
+      4353096525734223658848505,
+      4353096525734223658848673
+    ]
+  },
+  "prime_phases_real_imag": [
+    [
+      [
+        -720785498234306343,
+        -720785498234306342
+      ],
+      [
+        693158182188685390,
+        693158182188685391
+      ]
+    ],
+    [
+      [
+        628019402948484170,
+        628019402948484171
+      ],
+      [
+        778197680233132969,
+        778197680233132970
+      ]
+    ]
+  ],
+  "sources_sha256": {
+    "ch39-2852211511-two-prime-ckm.json": "c360bbcde7fca981b7ee9443609e08589474de3b2e832590157221f243f76dd8",
+    "ch39-2852211511-two-prime-ckm.py": "a5938b4877c1ad27dc3835041f40b2e09d30c89e69c10a34a1fd5b696266fa6e",
+    "ch39-actual-phase-609-stiffness.py": "c4ea974dbfbfc53841dc651d171c8327aa0b91fcc60e68343edcb4f29d1f1669",
+    "ch39-c5-serre-curvature.md": "d65d98a2c167e787f185eb3d37145f0565f854e6d8bfd073fe127a1182e10448",
+    "ch39-c5-winding-toeplitz.md": "9f83cbffa44262f3561619838504d4208f9b8b583200ca14d670381e8dd8b7d4",
+    "ch39-serre-integer-wall-haar-curvature.md": "dce3b4ef47e9f6dd087ccfa66d19624c83ebd1678ae0019ab87d4f6dd0f3a5e0"
+  },
+  "tick_denominator": 1000000000000000000,
+  "zero": {
+    "counts": [
+      2852211510,
+      2852211511
+    ],
+    "d_nanoturns": [
+      93415232595477074977,
+      93415232595477074978
+    ],
+    "difference_clock_lift": 8877903,
+    "inner_dyadic_endpoints": [
+      [
+        310068126055256540103252196749042973,
+        -88
+      ],
+      [
+        2480545008442052320826017573992343785,
+        -91
+      ]
+    ],
+    "inner_hardy_signs": [
+      -1,
+      1
+    ],
+    "ordinal": 2852211511,
+    "outer": [
+      17625332364500365475840,
+      17625332365050121289728
+    ],
+    "outer_denominator": 17592186044416,
+    "relative_phase_real_imag": [
+      [
+        86746811158815558,
+        86746811158815559
+      ],
+      [
+        -996230390398614970,
+        -996230390398614969
+      ]
+    ],
+    "u_turns": [
+      660822441228651523,
+      660822441228651524
+    ]
+  }
+}
