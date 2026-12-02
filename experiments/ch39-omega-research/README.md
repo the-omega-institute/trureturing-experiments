@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 同一实际零点的十九态壳能否同时通过两套味盒和外支精确规范交汇？ | 三个固定有理高度偏移与重数 (6,7,6)，在每点误差至多 10⁻⁵ 的两个闭相位盒上全项通过。统一舍入高度为 $2^{2^{693879}}$，叠加外支稳定首钟及逐编号选顶的计重自然下密度至少 $1.4112\times10^{-22}$。原两枚各自舍入后均越出质量比盒。 | [证明与量词](replay/ch39-three-height-shell-outer-gauge.md) · [有向证书](replay/ch39-three-height-shell-outer-gauge.json) · [复算程序](replay/ch39-three-height-shell-outer-gauge.py) |
 | 同一真实零点能否用固定物理高度偏移及共同正有理权，满足两套自然双素数的完整 CKM 及质量差比窗？ | 五个整数偏移 −3、−1、0、2、4 与共同强度平方 1/24，两个半宽 10⁻⁶ 周相位盒和 10⁻⁵ 局部间距条件全部通过。计重自然下密度至少 4×10⁻¹²，叠加原固定角精确规范交汇至少 2.352×10⁻²³。物理参数为构造选取，实际首次命中待定位。 | [证明与有限条件](replay/ch39-fixed-height-offset-joint-ckm.md) · [复算](replay/ch39-fixed-height-offset-joint-ckm.py) · [证书](replay/ch39-fixed-height-offset-joint-ckm.json) · [图](replay/ch39-fixed-height-offset-joint-ckm.svg) |
 | 固定两枚规范锚、半步和等权十九态壳，能否只用一个共同平移读出两套实际零点味谱？ | 存在 $1\le j\le10^{28}$，令 $c=1216.2192923+j2^{2^{10^{15}}}$。半步 702.5938195、权数 (6,7,6) 与平方强度比 1/24 下，两锚的最近零点读数均严格通过四角、正向 $J$ 和质量差比 ±1%。显式计数确保每个所需开区间至少有 15,813 枚计重零点。 | [有限证明](replay/ch39-fixed-anchor-actual-zero-translation.md) · [有理复算](replay/ch39-fixed-anchor-actual-zero-translation.py) · [证书](replay/ch39-fixed-anchor-actual-zero-translation.json) |
 | 同一份等权十九态壳以共同物理平移和步长读最近零点，能同时复现两枚规范锚的 CKM 吗？ | 共同高度域穷举 5,763,811 个可行单元三元组，两个完整相容矩形的共同命中为零。两锚分别有 28 和 2 个单锚命中，强度根两两严格分离。连续相位读出有共同有理见证。 | [证明与见证](replay/ch39-equal-s3-height-ckm.md) · [有向证书](replay/ch39-equal-s3-height-ckm.json) · [Arb 复算](replay/ch39-equal-s3-height-ckm.py) |
