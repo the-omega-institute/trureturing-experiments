@@ -1,0 +1,1356 @@
+{
+  "certified_joint_exclusion": true,
+  "first_clock_closed": [
+    [
+      "0.005",
+      "0.495"
+    ],
+    [
+      "0.505",
+      "0.995"
+    ]
+  ],
+  "frozen_rh": "D5.S3.Zeros.GRH.riemannHypothesis",
+  "full_strip_endpoint_counts": [
+    248008025,
+    32130158315
+  ],
+  "height_open_closed": [
+    0,
+    10000000000
+  ],
+  "height_tick_denominator": 1237940039285380274899124224,
+  "input_sha256": {
+    "ch39-first-gauge-angle-mass-return.py": "a0bc059adb600d1e154369687333b26cd455ace25522b4cea50eb505ff042c8b",
+    "ch39-fixed-angle-top-exact-gauge-density.json": "b1be6ba210ac06a779be036f6d72889afe0261ebb476f9a673584c8f8bb90f9b",
+    "ch39-fixed-angle-top-exact-gauge-density.py": "41e4efd3fbcde6a973b2000cd29f83e614a323187b6ce0e5c3a9fd8174465761",
+    "ch39-frozen-two-prime-ckm-phase-arcs.json": "0188516e93e6ae0a282fa21fd118a9d8c8a553ac653e7bf7f83f460ae475a628",
+    "ch39-frozen-two-prime-ckm-phase-arcs.py": "974cdc966b93aa33a67bc531a6e9616f1bc0456f8e60eae36574be3dba78e9c5"
+  },
+  "joint_hit_ordinals": [],
+  "k_inclusive": [
+    886121,
+    88612071
+  ],
+  "kernels": [
+    {
+      "absolute_d_nanoturns": [
+        "6.824",
+        "6.826"
+      ],
+      "anchor_ordinal": 9246927185,
+      "prime_pair": [
+        29,
+        443
+      ],
+      "signed_branches": [
+        {
+          "classifications": {
+            "equal_full_strip_counts": 1,
+            "zeta_nonzero": 94299
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "word_candidates": 94300,
+          "word_excluded": 87631651
+        },
+        {
+          "classifications": {
+            "zeta_nonzero": 94300
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "word_candidates": 94300,
+          "word_excluded": 87631651
+        }
+      ]
+    },
+    {
+      "absolute_d_nanoturns": [
+        "2.235",
+        "2.236"
+      ],
+      "anchor_ordinal": 17407131733,
+      "prime_pair": [
+        31,
+        389
+      ],
+      "signed_branches": [
+        {
+          "classifications": {
+            "zeta_nonzero": 22092
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "word_candidates": 22092,
+          "word_excluded": 87703859
+        },
+        {
+          "classifications": {
+            "zeta_nonzero": 22092
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "word_candidates": 22092,
+          "word_excluded": 87703859
+        }
+      ]
+    }
+  ],
+  "lower_prefix_census": {
+    "103501720": [
+      -538436045583,
+      -538436045582
+    ],
+    "113388366": [
+      -565448189907,
+      -565448189906
+    ],
+    "134200379": [
+      148639222419,
+      148639222420
+    ],
+    "138053051": [
+      -18733403565,
+      -18733403564
+    ],
+    "147167906": [
+      -567624389150,
+      -567624389149
+    ],
+    "148014940": [
+      488699786985,
+      488699786986
+    ],
+    "170699532": [
+      -252122546345,
+      -252122546344
+    ],
+    "204102383": [
+      -411545787509,
+      -411545787508
+    ],
+    "223088767": [
+      -171343792203,
+      -171343792202
+    ],
+    "245969563": [
+      -127462015831,
+      -127462015830
+    ],
+    "247266845": [
+      -438775201126,
+      -438775201125
+    ],
+    "41548776": [
+      103667775703,
+      103667775704
+    ],
+    "44044639": [
+      -215237275718,
+      -215237275717
+    ],
+    "48552071": [
+      -507836352784,
+      -507836352783
+    ],
+    "63157891": [
+      534020703407,
+      534020703408
+    ],
+    "72129444": [
+      -54083073279,
+      -54083073278
+    ],
+    "7372546": [
+      577103990359,
+      577103990360
+    ]
+  },
+  "matching_scale_gev": [
+    10000000000000,
+    1000000000000000
+  ],
+  "scope": "same-ordinal necessary angle and five-observable phase conditions",
+  "shards": [
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "29a9cac08f6844aa3715bad4e616b5a0805e7bbf1e419185e3035b6aa9b56079",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440921442036,
+            17257626956547812140
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842111
+        },
+        {
+          "candidate_rows_sha256": "cc0d283ad008190c3b84679aba8c4d56d35123ccfffcc7ecd8b73317d4c55e96",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770524875127,
+            17257639286151245230
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842111
+        }
+      ],
+      "k_inclusive": [
+        886121,
+        6734516
+      ],
+      "shard": 1,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "88fe4763019d59720050eafcd2d61ab55c28ee4ba6ab56630ef1112fe0c9d6d7",
+          "classifications": {
+            "zeta_nonzero": 6289
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440920467979,
+            17257626956548786197
+          ],
+          "word_candidates": 6289,
+          "word_excluded": 5842108
+        },
+        {
+          "candidate_rows_sha256": "c787ffb727321e383109e1c4bcbae0eea035d84e795f2420ed1684299af8d2d9",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770523901070,
+            17257639286152219288
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842110
+        }
+      ],
+      "k_inclusive": [
+        6734517,
+        12582913
+      ],
+      "shard": 2,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "6dc04d88f306707bc66eed8090ba4d3c2f6c352a62e9521db24dc74031a83fb6",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440919493922,
+            17257626956549760254
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842110
+        },
+        {
+          "candidate_rows_sha256": "555e3d7a5248e8b20a8f6405a98552432b775eaba7f01c982119baf7931e7a32",
+          "classifications": {
+            "zeta_nonzero": 6289
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770522927013,
+            17257639286153193345
+          ],
+          "word_candidates": 6289,
+          "word_excluded": 5842108
+        }
+      ],
+      "k_inclusive": [
+        12582914,
+        18431310
+      ],
+      "shard": 3,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "d0c38ff5e69893748ad243b8cb7fe8ac61de007745a609bd8e519cb4c987b351",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440918519865,
+            17257626956550734311
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842110
+        },
+        {
+          "candidate_rows_sha256": "6bcd02184ae5f435c6ca65b47b50802d6ae5ba791361e8a67badc751c49715ab",
+          "classifications": {
+            "zeta_nonzero": 6284
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770521952956,
+            17257639286154167402
+          ],
+          "word_candidates": 6284,
+          "word_excluded": 5842112
+        }
+      ],
+      "k_inclusive": [
+        18431311,
+        24279706
+      ],
+      "shard": 4,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "618ea138b6746898b9f366a9322d93d4eb0c710fe2d5ab574df8ed48ebae0615",
+          "classifications": {
+            "equal_full_strip_counts": 1,
+            "zeta_nonzero": 6285
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440917545808,
+            17257626956551708368
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        },
+        {
+          "candidate_rows_sha256": "7aa5facb436d7ba361dfa683f834d2d4636718883162ad8691b4aae125000203",
+          "classifications": {
+            "zeta_nonzero": 6288
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770520978898,
+            17257639286155141459
+          ],
+          "word_candidates": 6288,
+          "word_excluded": 5842109
+        }
+      ],
+      "k_inclusive": [
+        24279707,
+        30128103
+      ],
+      "shard": 5,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "92ac5f087210c72cffe0443c11914a1e65bc4da6039e1c30c31b1d3f9d005971",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440916571750,
+            17257626956552682425
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842110
+        },
+        {
+          "candidate_rows_sha256": "8a50f286af0bdd55d3d9cecf495ea1f83bc7c0771b6a6c07e9c05add47036553",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770520004841,
+            17257639286156115516
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        }
+      ],
+      "k_inclusive": [
+        30128104,
+        35976500
+      ],
+      "shard": 6,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "d5a99a6c63c85d02c77f60c736da61e20acfcd4813a0f7c683db4ea9cf3aeef0",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440915597693,
+            17257626956553656483
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        },
+        {
+          "candidate_rows_sha256": "2dbac6258ae473d1764945c1090170464b79fee1f13d15736e6a07aa82aa9d47",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770519030784,
+            17257639286157089574
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        }
+      ],
+      "k_inclusive": [
+        35976501,
+        41824897
+      ],
+      "shard": 7,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "794596f6f1b47943df960e00a7ee22ebd2e95cebce493cb60e46357f00cc212c",
+          "classifications": {
+            "zeta_nonzero": 6289
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440914623636,
+            17257626956554630540
+          ],
+          "word_candidates": 6289,
+          "word_excluded": 5842107
+        },
+        {
+          "candidate_rows_sha256": "bd8c8dbce5709a48283fd510d6d798a832afbf5f0a4b8236f188b03063a47c88",
+          "classifications": {
+            "zeta_nonzero": 6289
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770518056727,
+            17257639286158063631
+          ],
+          "word_candidates": 6289,
+          "word_excluded": 5842107
+        }
+      ],
+      "k_inclusive": [
+        41824898,
+        47673293
+      ],
+      "shard": 8,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "847087e9d819eb5fa8759d834264c862bf93ae774aa913cace33c4712d7af094",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440913649579,
+            17257626956555604597
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        },
+        {
+          "candidate_rows_sha256": "a88b33446ca13a6c6fea24b1fa9adad7501ffffda99b5b64b38309a84f46bd11",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770517082670,
+            17257639286159037688
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842112
+        }
+      ],
+      "k_inclusive": [
+        47673294,
+        53521690
+      ],
+      "shard": 9,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "9c1a5d40dde4c085a156425441735954e6dd8740aebf5e44705133b12f1ea434",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440912675522,
+            17257626956556578654
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842112
+        },
+        {
+          "candidate_rows_sha256": "15e0ad2121aab524a71127fec2f69851a56cb42f3a1082eeeb10262668f2fbe6",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770516108613,
+            17257639286160011745
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        }
+      ],
+      "k_inclusive": [
+        53521691,
+        59370087
+      ],
+      "shard": 10,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "6977e7e75faf9fb9235371e0440a1004b068d07d14490860ec4d8ee3b82f6838",
+          "classifications": {
+            "zeta_nonzero": 6288
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440911701464,
+            17257626956557552711
+          ],
+          "word_candidates": 6288,
+          "word_excluded": 5842109
+        },
+        {
+          "candidate_rows_sha256": "861ca0cb6c3bf21256bc8d72e9a3d88c4934fb757551abd266f1bdf465e73d6d",
+          "classifications": {
+            "zeta_nonzero": 6288
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770515134555,
+            17257639286160985802
+          ],
+          "word_candidates": 6288,
+          "word_excluded": 5842109
+        }
+      ],
+      "k_inclusive": [
+        59370088,
+        65218484
+      ],
+      "shard": 11,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "4b5741f68aff0e10299bf6b8efcde8e8eaa54c3e55c4dbf56df0eb85623da91d",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440910727407,
+            17257626956558526769
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842109
+        },
+        {
+          "candidate_rows_sha256": "17af475fe9a594c3963d69d47bed87ccbf831fd37779584840138cde59b0d47a",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770514160498,
+            17257639286161959859
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842109
+        }
+      ],
+      "k_inclusive": [
+        65218485,
+        71066880
+      ],
+      "shard": 12,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "0e2a3dfaec71f880a692dcc1e6c0b38fc4cfdab7142c4325707b3d2afd5aa868",
+          "classifications": {
+            "zeta_nonzero": 6288
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440909753350,
+            17257626956559500826
+          ],
+          "word_candidates": 6288,
+          "word_excluded": 5842109
+        },
+        {
+          "candidate_rows_sha256": "54c28c7d89fd50b92aff81ad8d3973ae71884c34f5e640889b3b359abbfc7b9c",
+          "classifications": {
+            "zeta_nonzero": 6288
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770513186441,
+            17257639286162933917
+          ],
+          "word_candidates": 6288,
+          "word_excluded": 5842109
+        }
+      ],
+      "k_inclusive": [
+        71066881,
+        76915277
+      ],
+      "shard": 13,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "9c67297475c3f7f692e2ddb6ad92ab518f222f53ea9c2b6c3e16c0344d643714",
+          "classifications": {
+            "zeta_nonzero": 6286
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440908779293,
+            17257626956560474883
+          ],
+          "word_candidates": 6286,
+          "word_excluded": 5842111
+        },
+        {
+          "candidate_rows_sha256": "5f0ab8b0826830a236d18ab49ca77645bf475cab014b6ca4cfadf308d849d8f1",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770512212384,
+            17257639286163907974
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842112
+        }
+      ],
+      "k_inclusive": [
+        76915278,
+        82763674
+      ],
+      "shard": 14,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 9246927185,
+      "branches": [
+        {
+          "candidate_rows_sha256": "0a2a28629f217611c0592d5668df304bc0f28edcc64923e34b16a3a79ff885af",
+          "classifications": {
+            "zeta_nonzero": 6285
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237797440907805236,
+            17257626956561448940
+          ],
+          "word_candidates": 6285,
+          "word_excluded": 5842112
+        },
+        {
+          "candidate_rows_sha256": "4983b98a5cc715a91045b66f2d74b1abb190f48e99fab06957acb50ede4d55cb",
+          "classifications": {
+            "zeta_nonzero": 6287
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            17237809770511238327,
+            17257639286164882031
+          ],
+          "word_candidates": 6287,
+          "word_excluded": 5842110
+        }
+      ],
+      "k_inclusive": [
+        82763675,
+        88612071
+      ],
+      "shard": 15,
+      "word": 17823935237830595214
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "48c7972fc84e547399c736737b9418a8ac7b7439e55ab16fc39118ea2a1fbed8",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844925006747658,
+            18106490129264784928
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "53fd62fc0dc0f639422cb0ee30421956c78f778e29393cbc38f138226c201092",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672165885406,
+            18106493876423922675
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        886121,
+        6734516
+      ],
+      "shard": 1,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "9574741bc1062a496a42f02c771bfa60a8d99ab748ceb76e523277d9ecdd008f",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844925004910941,
+            18106490129266621645
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "9c282f112fd22f965f97126210fbb77afc4aa2fb140ac65c390057c9b5709968",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672164048689,
+            18106493876425759392
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        6734517,
+        12582913
+      ],
+      "shard": 2,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "b177a4cf953479d8b7026ccd85121655014487cf3b8442998d3b10d572e69259",
+          "classifications": {
+            "zeta_nonzero": 1474
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844925003074225,
+            18106490129268458362
+          ],
+          "word_candidates": 1474,
+          "word_excluded": 5846923
+        },
+        {
+          "candidate_rows_sha256": "458d24fca7966379b5bba09daf782e5bc4bf36650e4b2eee705a0ce2cc54ffa4",
+          "classifications": {
+            "zeta_nonzero": 1474
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672162211972,
+            18106493876427596109
+          ],
+          "word_candidates": 1474,
+          "word_excluded": 5846923
+        }
+      ],
+      "k_inclusive": [
+        12582914,
+        18431310
+      ],
+      "shard": 3,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "00bdd683571192262d38f52cbcd0d857aa4173c6daf3944093406614ca38a82a",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844925001237508,
+            18106490129270295078
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846923
+        },
+        {
+          "candidate_rows_sha256": "30c1f07ccadb8028cbae1848845b59228770e99d02f7a14227db49d1059156c1",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672160375256,
+            18106493876429432825
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846923
+        }
+      ],
+      "k_inclusive": [
+        18431311,
+        24279706
+      ],
+      "shard": 4,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "5c45869a86ecf4200abcea6a1aea0896419fc5134e153db297b5348a89fd8d68",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924999400792,
+            18106490129272131795
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "68ea6b92be1aa5bbca5c694ef39b341b855340c7debd0c2945a77f3bfe800257",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672158538539,
+            18106493876431269542
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        24279707,
+        30128103
+      ],
+      "shard": 5,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "f89e5f4173f4cea4c857b36e954952c7d81aa172d3bfb25c62fbabcce8a8f525",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924997564075,
+            18106490129273968511
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "d45633dc1cf257c01ed50843760ac37cd0b3c95e565cce0263c0b4b9f863f71c",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672156701822,
+            18106493876433106259
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        30128104,
+        35976500
+      ],
+      "shard": 6,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "0e54ba1f4fa19bf2dde83d4838a75c1713a90ed06a1104a1acbc681b84f5c2da",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924995727358,
+            18106490129275805228
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        },
+        {
+          "candidate_rows_sha256": "c0fe86d4b17420c7983db6e12bef2eb590eb199f6258b7c068032e704625ff37",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672154865105,
+            18106493876434942976
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        }
+      ],
+      "k_inclusive": [
+        35976501,
+        41824897
+      ],
+      "shard": 7,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "af6eea841cc4f606f625728345cab43008558167cf8c585c0ae1ca6b0415b122",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924993890642,
+            18106490129277641945
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "41d01c44f4c37f4275632c42df2703a6615452cb4be44b2bd078b1de5c38e88f",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672153028389,
+            18106493876436779692
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        41824898,
+        47673293
+      ],
+      "shard": 8,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "dbf86671aad1efbdcb7cf86b51286dfbcb0966ae75031b8b2ff7d9b18339aac1",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924992053925,
+            18106490129279478661
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "5f2a3e011d5636191deee51ef551425e05078cad4e5ee729df6659eb6b9df531",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672151191672,
+            18106493876438616409
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        47673294,
+        53521690
+      ],
+      "shard": 9,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "14c0d39c99e3b5e420df3b62c39f7bb8283be05ecdcd91b09e2d7e2c1008416d",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924990217208,
+            18106490129281315378
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "238d88425fc2641f01bc759d1136bc315b6e0e9dcb001cc7fa663667f782a5bf",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672149354956,
+            18106493876440453125
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        53521691,
+        59370087
+      ],
+      "shard": 10,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "281b865c8376316865fdbdb5d57830c24035faa8038424ebc3ba9bdd7f1553c3",
+          "classifications": {
+            "zeta_nonzero": 1474
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924988380491,
+            18106490129283152095
+          ],
+          "word_candidates": 1474,
+          "word_excluded": 5846923
+        },
+        {
+          "candidate_rows_sha256": "5da695331977de6c9a123c0b549361536a21c74dd6518062d8c889c4fb759ccf",
+          "classifications": {
+            "zeta_nonzero": 1474
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672147518239,
+            18106493876442289842
+          ],
+          "word_candidates": 1474,
+          "word_excluded": 5846923
+        }
+      ],
+      "k_inclusive": [
+        59370088,
+        65218484
+      ],
+      "shard": 11,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "3a08459994354de8b904aefaab6a38a3122309263cabd277a903af57588655f6",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924986543775,
+            18106490129284988811
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846923
+        },
+        {
+          "candidate_rows_sha256": "e35333f597e08542e6a04c81a10bdd68e55a39d81deeb69ef1123fe018093e12",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672145681522,
+            18106493876444126559
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846923
+        }
+      ],
+      "k_inclusive": [
+        65218485,
+        71066880
+      ],
+      "shard": 12,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "ddef19e986ff75332458857b7d66303cef18b142b1d0e77c4dadb1048aa74e69",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924984707058,
+            18106490129286825528
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        },
+        {
+          "candidate_rows_sha256": "f0ada3a47bc49ee5cd15bae6b357834c0265d495d940bad2e15e9070553878e9",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672143844806,
+            18106493876445963275
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        }
+      ],
+      "k_inclusive": [
+        71066881,
+        76915277
+      ],
+      "shard": 13,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "2878df1e4ffce349c97c845e98c2879ef7ae0d35684ca324cdfd11f1b755aff4",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924982870342,
+            18106490129288662245
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        },
+        {
+          "candidate_rows_sha256": "cf457a1a419da4d4d8878608f852dd594fd53955b337efc1b297e61c8d0c5416",
+          "classifications": {
+            "zeta_nonzero": 1473
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672142008089,
+            18106493876447799992
+          ],
+          "word_candidates": 1473,
+          "word_excluded": 5846924
+        }
+      ],
+      "k_inclusive": [
+        76915278,
+        82763674
+      ],
+      "shard": 14,
+      "word": 7999656416316275504
+    },
+    {
+      "anchor_ordinal": 17407131733,
+      "branches": [
+        {
+          "candidate_rows_sha256": "ad1c38882342dd232ee1e3c2fa63c79752d1a75bb7fbde0e19d13c4f93320c1c",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": -1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101844924981033625,
+            18106490129290498961
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        },
+        {
+          "candidate_rows_sha256": "27bb7e15cb71b6d32f264bad2d9293afdfe6640dd54e683f5ba5cbba4d6187f3",
+          "classifications": {
+            "zeta_nonzero": 1472
+          },
+          "d_sign": 1,
+          "open_boxes": [],
+          "residue_inclusive": [
+            18101848672140171372,
+            18106493876449636709
+          ],
+          "word_candidates": 1472,
+          "word_excluded": 5846925
+        }
+      ],
+      "k_inclusive": [
+        82763675,
+        88612071
+      ],
+      "shard": 15,
+      "word": 7999656416316275504
+    }
+  ],
+  "top_input_closed": [
+    "0.8573",
+    "0.8659"
+  ],
+  "upper_replay_height_open_closed": [
+    100000000,
+    10000000000
+  ]
+}

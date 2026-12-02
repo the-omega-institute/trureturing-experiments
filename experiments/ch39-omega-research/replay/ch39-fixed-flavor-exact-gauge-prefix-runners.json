@@ -1,0 +1,1276 @@
+{
+  "carrier_window_method": "Recorded synchronous CLI invocation bracket. Redirection file birth and carrier.exit write corroborate its wall clock endpoints. These timestamps include launch and teardown latency.",
+  "same_worktree": true,
+  "runner_count": 30,
+  "all_workers_waited": true,
+  "interrupted": false,
+  "common_runner_interval_utc": [
+    "2026-12-02T22:35:55Z",
+    "2026-12-02T22:40:16Z"
+  ],
+  "common_runner_interval_seconds": 261.0,
+  "common_carrier_invocation_bracket_utc": [
+    "2026-12-02T22:35:55.733537280Z",
+    "2026-12-02T22:40:16.612964253Z"
+  ],
+  "parent_input_sha256": {
+    "batch_report": "5a9958cf4555afe4110d4fd43ab895f2f309ca96f76dfd428867e81746c34df2",
+    "resolved_manifest": "d1da6722f2d2a6dadfba0524fbbd0a6b10fb830c02b1881410668c8b68a9ea5c",
+    "collected": "383f623c79063815c850ebd4829a4424afeaa1663666e680deb3ef6fcbe74441",
+    "submitted_manifest": "b2a96427a37e58b57d19796ecfce4186ae311909bbd02cc126e2ecc034fe9697"
+  },
+  "shards_zip_sha256": "534b1df10c321997fa9f8eeb75d922d5ccfd047a79187788543ab63ab68b35e9",
+  "worker_numeric_totals": [
+    {
+      "anchor": 9246927185,
+      "d_sign": -1,
+      "word_candidates": 94300,
+      "classifications": {
+        "zeta_nonzero": 83148,
+        "equal_full_strip_counts": 2,
+        "zeta_nonzero_shared_hull": 4863,
+        "zeta_nonzero_96_depth_0": 6286,
+        "zeta_nonzero_subdivided": 1
+      }
+    },
+    {
+      "anchor": 9246927185,
+      "d_sign": 1,
+      "word_candidates": 94300,
+      "classifications": {
+        "zeta_nonzero": 83151,
+        "zeta_nonzero_shared_hull": 4863,
+        "zeta_nonzero_96_depth_0": 6284,
+        "zeta_nonzero_128_depth_3": 1,
+        "zeta_nonzero_subdivided": 1
+      }
+    },
+    {
+      "anchor": 17407131733,
+      "d_sign": -1,
+      "word_candidates": 22092,
+      "classifications": {
+        "zeta_nonzero": 22091,
+        "equal_full_strip_counts": 1
+      }
+    },
+    {
+      "anchor": 17407131733,
+      "d_sign": 1,
+      "word_candidates": 22092,
+      "classifications": {
+        "zeta_nonzero": 22092
+      }
+    }
+  ],
+  "workers": [
+    {
+      "flight_id": "6b109d4b3fb3cbd8a5440c69",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 1,
+      "k_inclusive": [
+        886121,
+        6734516
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:40:16Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.331045888Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:40:16.612964253Z",
+      "status_sha256": "2fa45f048c664db68f8ddeda0edbf1d5ac89b89044aeaaf95326850dcdb1851b",
+      "envelope_sha256": "ecccbb3ca2989a88d2a857e6998f859e40affdab7f4d2dd40b64604be380f5c8",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "f2e8f542b79bb41cbef0f62a672cd19c25c98d79c2e91e10b2f8b3183c902c1e",
+      "numeric_sha256": "6451b9306d0b746c4c9f27e83f62da8accd7eb20a027881e693fd0454b601b3b",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6285,
+          "classifications": {
+            "zeta_nonzero": 6285
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6285,
+          "classifications": {
+            "zeta_nonzero": 6285
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b84f7d1d474559b91",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 2,
+      "k_inclusive": [
+        6734517,
+        12582913
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:16Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.369574144Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:16.960290702Z",
+      "status_sha256": "0075bde5f240c9eb86c45253b21c740a200254561d2e28696bf9e5146dbc0e17",
+      "envelope_sha256": "817ce7fd11f8e52ebffb52382421bd37fed20c65068066ce8bceac6090a66bf6",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "887231c6605e97ed4abb85d7d3248c50f98661a0958800d41d9966d8e3f4703a",
+      "numeric_sha256": "786e6563de45b0722e2ffb639f123f273d4e4f9c77afc16dbdab6a5e3a1769f8",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6289,
+          "classifications": {
+            "zeta_nonzero": 6289
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6287
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b33dadb8f9969c3a0",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 3,
+      "k_inclusive": [
+        12582914,
+        18431310
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:06Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.381203712Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:06.590585291Z",
+      "status_sha256": "9bb837fbed83a210d3630418c28e877efeb4c6ab5e9d252a5ade888b280ed42b",
+      "envelope_sha256": "80cbb12049276fa124d1e8e1e121e019b84d73c19ee2022641ba00781beee656",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "e4ca5a123d7b79bde4f78f86c67a8710b11fac76db1590ddd3e44193cbd1eb39",
+      "numeric_sha256": "d51897eb4d02f621d624f703cc107924978c955dea243aa92dd4a6135505a503",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6287
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6289,
+          "classifications": {
+            "zeta_nonzero": 6289
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b1805ab905b18a817",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 4,
+      "k_inclusive": [
+        18431311,
+        24279706
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:01Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.347287552Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:01.753080605Z",
+      "status_sha256": "62de57a1e1e4a637014b569d2bbe3ad4ba420ec4543e5665b9d3eb08678760f8",
+      "envelope_sha256": "c19f3450460bef61dd8441df5a25fac3c74be481b800a7551a9a4f78598d4ad1",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "b64670ffdb38ec2293d31448a1c0770f71ebcb3a4ff3cc55074d7032046bf285",
+      "numeric_sha256": "22f60e3e397faf9ac2e67c6934c6ddb2657f989ce7dc9dd8af02000a537df08e",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero": 6286
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6284,
+          "classifications": {
+            "zeta_nonzero": 6284
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b9ae81ab822e566bf",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 5,
+      "k_inclusive": [
+        24279707,
+        30128103
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:19Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.427051520Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:19.730709363Z",
+      "status_sha256": "8c0d113592a61935b69d07fd7de1737e437bd7d8dd99437b9c2dfcb8fd1a65b0",
+      "envelope_sha256": "5101ee84df4108bb24edbbffe867b8da679aa1f3668827859df4d6a3eee8f52c",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "21343012c39cb06d56879aff9c84ea98bf639919866b92ee44631a1a4d9969fa",
+      "numeric_sha256": "79e0cbe3fc1ab2dfa981b615ef1a5b5436b6f8debf5de32f61910c1275a0fa4f",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero": 6285,
+            "equal_full_strip_counts": 1
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6288,
+          "classifications": {
+            "zeta_nonzero": 6288
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b2418093da93a69c8",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 6,
+      "k_inclusive": [
+        30128104,
+        35976500
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:43:18Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.402755840Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:43:18.191973416Z",
+      "status_sha256": "1f61aae512cf1babe7b4843cbce2cecb7f5371912c14355028b83b6bccc02faf",
+      "envelope_sha256": "feea9518278d17c52e38a3af1b9155aeeb8fb9404e3ff0221e0989097d86056a",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "e5cf00b811e3b887438e782a7fac8288b530a335af16fe18cf07f4038e9cb2ae",
+      "numeric_sha256": "4b88cd33ffb20be54df79e41036609b406259d03856c20a92ee12c2c6da95b4c",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6287
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero": 6286
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bf488e38ae87253f0",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 7,
+      "k_inclusive": [
+        35976501,
+        41824897
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:52Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.357852672Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:52.555624636Z",
+      "status_sha256": "903d08cc7519dae9f428f0d552e7cf0c101c83376aa91a42e0496d45c02031e2",
+      "envelope_sha256": "44ba5ebdb2e1ddf35cb295a824c4ae293d47d80a63b2f02bed0f7cd50fefde2a",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "0fd7a9a4676af9c01e6297e40de69b2277a54655598f1d08c77ef5b0c6dc6265",
+      "numeric_sha256": "03860bd23f02b3803b92d027b429f4c1fb2ba5119352ec212d3c299041702b6e",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero_shared_hull": 4863,
+            "zeta_nonzero": 1423
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero_shared_hull": 4863,
+            "zeta_nonzero": 1423
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b89c2b95cd004324e",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 8,
+      "k_inclusive": [
+        41824898,
+        47673293
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:46Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.393300480Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:46.577971014Z",
+      "status_sha256": "d3f72dc06937183abe0709f125ad601f4e57af2a97daf98a9e48e0807fa75c23",
+      "envelope_sha256": "2700d3539aa31ea6f122cf2d3b21ad5c9c25b3fce534d078ba14e6f24fee08cc",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "c9c2b36e1cd9df9678d445a726e47136a08e74a8ef6adf55ae5e8d754e7f1160",
+      "numeric_sha256": "695ee4461d3e35b15bafac8c60677112fa4321f402247cb4893079edadf967ce",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6289,
+          "classifications": {
+            "zeta_nonzero": 6289
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6289,
+          "classifications": {
+            "zeta_nonzero": 6289
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b5a61ef9a57814ba0",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 9,
+      "k_inclusive": [
+        47673294,
+        53521690
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:03Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.440417536Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:02.996416066Z",
+      "status_sha256": "c8ac3249cf8da17b753f96645cc552a3252dc87e5e5bdbbb0672c03c89e4e4f8",
+      "envelope_sha256": "0d937067a09ea24ee151f14b9186fc301f26b9d788d11c43f2a2181eeb53f7f6",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "029a5241738ac3f8e6d1d3408faca02e99c5eec37bdf650d9cd251379d0a4ee2",
+      "numeric_sha256": "5a2eb4402b3c33966cd8cdbac5446d0b81e6712e5a5514de5e7587a765429af1",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero_96_depth_0": 6286
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6285,
+          "classifications": {
+            "zeta_nonzero_96_depth_0": 6284,
+            "zeta_nonzero_128_depth_3": 1
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b4d668d53e28119fa",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 10,
+      "k_inclusive": [
+        53521691,
+        59370087
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:33Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.484826368Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:33.289725206Z",
+      "status_sha256": "b7aa1c39067fb69cf36dce00b32c933940cab7e6f1e30e0681304920dc03544f",
+      "envelope_sha256": "873c2e97dc3c8c6a128b7697c6ae07e69ed3e462e2f1c78ac325783373e37924",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "cb3b76efac171d7b381a0865117372da8bdb00e6d56da413e29e8235fe10c85f",
+      "numeric_sha256": "a81d789bd3696fea3fb952a258f2eb1d4d8a7fc2791c7720ce487c7229e26545",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6285,
+          "classifications": {
+            "equal_full_strip_counts": 1,
+            "zeta_nonzero": 6284
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero": 6286
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b166c8592fbc361e2",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 11,
+      "k_inclusive": [
+        59370088,
+        65218484
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:06Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.453964288Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:06.109980793Z",
+      "status_sha256": "9ca0fe286b414e0f61833033a5e9884f52846637799469488ab2d51725f6e45a",
+      "envelope_sha256": "dbe6d759478c5a896625bd66df5011b481f79372db08ac31cfdc6bdb77ff8480",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "0deb9efd0a91861ffb553312435c9868b8087ccb3159b0470620e5bf0396ea56",
+      "numeric_sha256": "4ced56239eefe6804a22c3f514676137e93e37562136c0adfe42a6cff8df8b66",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6288,
+          "classifications": {
+            "zeta_nonzero": 6288
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6288,
+          "classifications": {
+            "zeta_nonzero": 6288
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b12f5a2fbd5d13955",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 12,
+      "k_inclusive": [
+        65218485,
+        71066880
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:48Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.513028864Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:48.838399860Z",
+      "status_sha256": "8c2c6b028ead03d31d5651dd99181c8747abb82e960067fe9b7e6cafc497f1af",
+      "envelope_sha256": "40812af8d3d7284666532b5c077d89b9f2ff90f66d689362ea8b6b72e10e65b0",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "f00f24a7512f944dd387a6aa85a312772efb8821fa5b6d410be90271fe6e1dcd",
+      "numeric_sha256": "32be293d4653663ea1504359186f4e793b7596ac87cb7d1bef5f8e7b63b7167b",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6287
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6287
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bce839b1331a8086c",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 13,
+      "k_inclusive": [
+        71066881,
+        76915277
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:55Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.578639872Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:55.638755493Z",
+      "status_sha256": "88b48be7d7d1d417b16434279467dd66d45b34027a9685a4a21e59c4ee5ee9db",
+      "envelope_sha256": "c08870d6998493ce42c9d9862b5f7d809be3f41b68461819eafa91980a98af9a",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "a159b3863a0f8b2ff180b039a152d6e36af224d0b2c3a30a8b5990bc1902953a",
+      "numeric_sha256": "086b732d2f59b1acd9251c2d00e01fa46a70202747e5b0060f4c41b8a50c181a",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6288,
+          "classifications": {
+            "zeta_nonzero": 6288
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6288,
+          "classifications": {
+            "zeta_nonzero": 6288
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b1ab5fa996ac57e55",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 14,
+      "k_inclusive": [
+        76915278,
+        82763674
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:06Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.416029184Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:06.684887107Z",
+      "status_sha256": "78de4d1fb31989efd5450899eadb871c87b5e73cb2570c0b1a9360c6bc604f59",
+      "envelope_sha256": "a47293b8e3067a42bc8f9483a1d5daa52b8f2ebe4e45f3951521681daa662082",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "f1d08fc6c46d855895f5ebc5a7d6a69b69a9a714a327d3117f8a05e2371600e7",
+      "numeric_sha256": "f6946a88d81f4923ae200475f08d45eead389a4c8fb4257088bd695676b0a07c",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6286,
+          "classifications": {
+            "zeta_nonzero": 6286
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6285,
+          "classifications": {
+            "zeta_nonzero": 6285
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b64a687d73d578c3e",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 9246927185,
+      "shard": 15,
+      "k_inclusive": [
+        82763675,
+        88612071
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:12Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.468544000Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:12.193828269Z",
+      "status_sha256": "e913624ff67c280786f8ad3e023a32538f0fdd2dbb48f0a67a4f0a8fac65b0d1",
+      "envelope_sha256": "3bc5f97ffdc847fc2379f4f9bbd43b484ad63b9a5ef0c23714aa631ad14c235b",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "1dcc767eb8cabebdd1ca5123a614748f56b8e345e0d4962222b42f9f221eedb4",
+      "numeric_sha256": "8efd6ceb34e7a9699e551a4877a700f65c2b1c0a39cc10488eb45894df42781a",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 6285,
+          "classifications": {
+            "zeta_nonzero": 6284,
+            "zeta_nonzero_subdivided": 1
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 6287,
+          "classifications": {
+            "zeta_nonzero": 6286,
+            "zeta_nonzero_subdivided": 1
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4ba65d6405ee8f7815",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 1,
+      "k_inclusive": [
+        886121,
+        6734516
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:11Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.496299008Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:11.140268301Z",
+      "status_sha256": "4ff86ab173fbb8217561024359cd24a4deae41edf467c8321807631c14912111",
+      "envelope_sha256": "0261d87b89df027aa0837db4a388740ab3120a318a3d0ac5d5ed8592c5e34a8a",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "7aa60777aa8d9976fbb7d012961d0d5619a23e689f03d71d81a0cd0d5f798409",
+      "numeric_sha256": "bd1a8d257d5ca7bc190ba209fd5ad321a7240a8d572e715aeaae9990a9b12911",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b74c438bd94c90a42",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 2,
+      "k_inclusive": [
+        6734517,
+        12582913
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:40:44Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.648927488Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:40:44.730270325Z",
+      "status_sha256": "36f15fce14a6241abb273680f1245c57e6d4098688a07599bef451d77aa2438b",
+      "envelope_sha256": "ddd03b4a2d7489ed1dc923b668629832af022bd3c4aa77b616e9b7d61c4b53a8",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "e878bf472c5621c7ffecb74b06ff7af19f3c8e553a7e8e554e197796d60a10f1",
+      "numeric_sha256": "48c516d086f3fd68e2efee50b1005e2daf44bcc9dd796cc7749213117fc572df",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b6dc1e5228ae7807d",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 3,
+      "k_inclusive": [
+        12582914,
+        18431310
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:06Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.589724416Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:06.038160943Z",
+      "status_sha256": "77130ed688cd1a817a11ce72578cc952bb84a6722feb997d4116bc5941629436",
+      "envelope_sha256": "a55d2ef343c900abd9030b2617bba4b7c09ea275989e3211d6478e0187abbc1f",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "f60b6fd0691e402f7f92d99347dbdec4d1eee98a386d187835a889bdace93a6a",
+      "numeric_sha256": "4f3c6d62139782c4ae9ed988ac0528267bbc3ffeba4a432a4a88b5f890f894a6",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1474,
+          "classifications": {
+            "zeta_nonzero": 1474
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1474,
+          "classifications": {
+            "zeta_nonzero": 1474
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b726d2e25441a7b22",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 4,
+      "k_inclusive": [
+        18431311,
+        24279706
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:40:40Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.547970048Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:40:40.247946200Z",
+      "status_sha256": "83edfaf2383e595fef3195b7d44fdd603f55e722889a0c71326d3e73512dc195",
+      "envelope_sha256": "8be48b3b255677c233e3c6dc92aa0f672a70a498755cb75ea4d38e9964b39c04",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "415ba4462d7f03be613e04a5d482de5b6f53ec65d6d3b2d7f6f343c438671c4e",
+      "numeric_sha256": "40a7bcfa567fb1315d9652f570d893afe78accf555aa2820a3e0dc2d2e5432ce",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bd9eb3159000c0325",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 5,
+      "k_inclusive": [
+        24279707,
+        30128103
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:08Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.526196224Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:08.305639111Z",
+      "status_sha256": "239abbe04fd938641d6e8c5ef43fb2dd80cf4074312af1c797a318f8848f4e76",
+      "envelope_sha256": "a554f5138383ea0c2ed93efffccca7f3998d1a9d4f47f96c76c45aee246d09f8",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "2c7bfea57a38ed3078209c4b4f7a7eb25bc1ccf42c4ce1ee280de15764f3fc42",
+      "numeric_sha256": "a51f989bae8edb48ee89e6fd9a612f563108c26489253f1ca184fe9e4def0e8c",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4baddb45997a865196",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 6,
+      "k_inclusive": [
+        30128104,
+        35976500
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:13Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.620608256Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:13.748543331Z",
+      "status_sha256": "1291ebcc24a72e963aa7c032bcfcb656441c62c959b0cba83a3bb5d5767420fd",
+      "envelope_sha256": "7864b2fb11f87256661f0a56846d40e711b38c97befbaa612db778918211644b",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "908bcbc8c22c63d86aae4ed1460e3ab8927692fec7908329a7571309cdbd32ab",
+      "numeric_sha256": "22b3037312c5eb50d533e9ef910328c33d139be9c80e82bce984ec3fd8baa54c",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bfadc90b88b10fe54",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 7,
+      "k_inclusive": [
+        35976501,
+        41824897
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:11Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.707758592Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:11.138324387Z",
+      "status_sha256": "28b133bd607ecea3bc0ed1fcba1fc6d389ccaef36101471237d0c40ed4f03ae5",
+      "envelope_sha256": "74711b85f8c0d272786b87f239f93ea35671f53f84f5854c75aaeee0d3fe857b",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "94c038850fb699ec53ec2db733115256434381e9c76f1289fa15764278fbfb29",
+      "numeric_sha256": "28e7b65e973fabb82609834a21b74f288508f5cc7ef5feb332ff077e2a26f99f",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bcc2eca0404eae016",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 8,
+      "k_inclusive": [
+        41824898,
+        47673293
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:40:48Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.660455936Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:40:48.378521455Z",
+      "status_sha256": "2f1dbb51062c17a7e305f8d91b75744d29514f61e5d73dd18242bb9888bebe65",
+      "envelope_sha256": "be0d9485b511fa438d5c7729ddcd49aa2f41a4ff0851b7e7566ac27a6eab80b3",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "feccbce642b9ab68c8dd11c6b66c9fb1c321a797add9ae53b7994d8abf3218a4",
+      "numeric_sha256": "76d146a3528a847e958448d19f61937c7a72a3ba921acdeff4b10eee7bcad7df",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b9fa294c183296521",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 9,
+      "k_inclusive": [
+        47673294,
+        53521690
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:14Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.719339008Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:14.409111141Z",
+      "status_sha256": "f13ecdf238eee54ffd5ec18530ac6fbb03a536c49d06ed9aea267c1b188d5682",
+      "envelope_sha256": "301deb75800725f16b4a1aa66699ed5a2dfd231c465aaa5e5e9247b9e00cfd07",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "7221ce505114fbaf7d4ab9f67ae64460bccc244f3e2b268c33ad42a64c8fb3d7",
+      "numeric_sha256": "de7a4e9475de86fc244f2cac087fb441ee8e2f3687a33320b58a2f6c68c847f9",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1472,
+            "equal_full_strip_counts": 1
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b350b286126989f1c",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 10,
+      "k_inclusive": [
+        53521691,
+        59370087
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:31Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.559141632Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:31.214759859Z",
+      "status_sha256": "fa74f9e00b2f008ced08055b015cb309f04033296795d301a8456f37b9bf870c",
+      "envelope_sha256": "30bd612c6cc4732b81afbab8c095211fc92394a622ca20e3eebbdf7d75ba8a84",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "4387bc614711102538c045af91a9b257a154547b17a1c4563c6db653cf6c38a3",
+      "numeric_sha256": "186f3db2ffff3d2129c928f898c7e154e073950d447f1985154934549cde0cf6",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b84218fd55a14898c",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 11,
+      "k_inclusive": [
+        59370088,
+        65218484
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:40:50Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.604608768Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:40:50.226856547Z",
+      "status_sha256": "a0481ad7bb2671321c62a2d462b573506253322a02905a47cc2f351ce1aba0e9",
+      "envelope_sha256": "27af43eb5f1386cf8b508185893778d1ae2e1e64c468b83530f5793ab9447307",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "6c96e12a751981005ca837d36f1b26a2571244ea20943986c469148ae5bd208d",
+      "numeric_sha256": "90934498f4883fb19848c74495b7150efe4131d5548d4c714bffbd78fa909727",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1474,
+          "classifications": {
+            "zeta_nonzero": 1474
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1474,
+          "classifications": {
+            "zeta_nonzero": 1474
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bf810a3c4f9adcc78",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 12,
+      "k_inclusive": [
+        65218485,
+        71066880
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:32Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.630562560Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:32.949173206Z",
+      "status_sha256": "4c8c825100894c9eb179658f3d2833269e2613a4e42aa2914f3815825b88fa51",
+      "envelope_sha256": "9bd0f561505acdcd49232e44ea1417ea8e4745fda0a9506c56001572b279ca3e",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "d622960417a9dda999fac0a3864b9c7d8176229e023234b64b81df751acbd4b6",
+      "numeric_sha256": "b6a19242305e7b4627ca5785d948c042280d5b98aacca83c720485d006cfe63e",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b7a870561ab7aba82",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 13,
+      "k_inclusive": [
+        71066881,
+        76915277
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:43:12Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.689257216Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:43:12.105444916Z",
+      "status_sha256": "74a901e868afc891de1a183a9840ab5429eb662b1e539ff0055c31ee6ab8c2d2",
+      "envelope_sha256": "42af4043684adfd345cb894a7e045321b144bcd2ea81d79945908c315b4d8e99",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "89f2d743f5859a69c47a54f92ad1281bceafcb2a5b44f8fbe26af8b5ad516d25",
+      "numeric_sha256": "f4521e8d56282b347c4364c148f72dbdd9161a0a73c9113047438192e64f064a",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4bae2cab74166660a6",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 14,
+      "k_inclusive": [
+        76915278,
+        82763674
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:42:07Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.671610624Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:42:07.200311873Z",
+      "status_sha256": "50a32a18a982a64db3ab675340747a37a5f6d7b834cdc45239c09ada0d5e44eb",
+      "envelope_sha256": "55d0385a62013cb45a7d028b7b32d59fd832e488336bf885793f37f1d24fe24f",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "dd1048186adf3f92ef2e2b9abd9eaa2a00e8b461bdacf2ff6813f8203e60fdc8",
+      "numeric_sha256": "c59501e7c7b79f7db444fafe4430ada8f66cb0e13b50d92a31ed7d75bcbb3002",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1473,
+          "classifications": {
+            "zeta_nonzero": 1473
+          }
+        }
+      ]
+    },
+    {
+      "flight_id": "6b109d4b0667f6a33920a9df",
+      "attempt": 1,
+      "stage": "implementation",
+      "calibration_ordinal": 17407131733,
+      "shard": 15,
+      "k_inclusive": [
+        82763675,
+        88612071
+      ],
+      "runner_exit_code": 0,
+      "carrier_exit_code": 0,
+      "status": "COMPLETE",
+      "runner_started_at": "2026-12-02T22:35:55Z",
+      "runner_finished_at": "2026-12-02T22:41:10Z",
+      "carrier_redirection_open_utc": "2026-12-02T22:35:55.733537280Z",
+      "carrier_exit_file_written_utc": "2026-12-02T22:41:10.238755408Z",
+      "status_sha256": "415fc6a9a1846207480a6217d27050f07adb74f68444a510ac335039e4f4bae1",
+      "envelope_sha256": "3e452429dfc68174d7b6360da13e098adec91cc40239e0a32efb3240f4d21256",
+      "source_named_in_worker_envelope": true,
+      "numeric_named_in_worker_envelope": true,
+      "source_sha256": "f95f113a2f9eaac1c72a637903b3bc46d1123f1e8f56380a6d95477ff35b1ab7",
+      "numeric_sha256": "8b1cbcae9fe21aeaf419e2fa8a9e9737b9298559c23eca2c9c6cb709c0ccea15",
+      "branches": [
+        {
+          "d_sign": -1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        },
+        {
+          "d_sign": 1,
+          "word_candidates": 1472,
+          "classifications": {
+            "zeta_nonzero": 1472
+          }
+        }
+      ]
+    }
+  ]
+}

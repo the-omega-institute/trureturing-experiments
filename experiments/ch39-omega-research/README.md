@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 两个固定双素数味核能否在精确三规范角子段上与同一个实际 ζ 零点匹配？ | 高度 $(0,10^{10}]$、两种差钟符号、稳定首钟和 1 TeV 五项味盒均纳入。$(29,443)$ 与 $(31,389)$ 各在对应子段联合命中 0，未决 0。规范交汇仍允许逐编号选择顶初值和共同匹配尺度。 | [范围与论证](replay/ch39-fixed-flavor-exact-gauge-prefix.md) · [机器证书](replay/ch39-fixed-flavor-exact-gauge-prefix.json) · [复算](replay/ch39-fixed-flavor-exact-gauge-prefix.py) · [30 路记录](replay/ch39-fixed-flavor-exact-gauge-prefix-runners.json) |
 | 同一实际零点的十九态壳能否同时通过两套味盒和外支精确规范交汇？ | 三个固定有理高度偏移与重数 (6,7,6)，在每点误差至多 10⁻⁵ 的两个闭相位盒上全项通过。统一舍入高度为 $2^{2^{693879}}$，叠加外支稳定首钟及逐编号选顶的计重自然下密度至少 $1.4112\times10^{-22}$。原两枚各自舍入后均越出质量比盒。 | [证明与量词](replay/ch39-three-height-shell-outer-gauge.md) · [有向证书](replay/ch39-three-height-shell-outer-gauge.json) · [复算程序](replay/ch39-three-height-shell-outer-gauge.py) |
 | 十九态双味盒的外支精确交汇能成为自由 Wilson 真空吗？ | 正密度充分判据族逐编号有同联络向内降能方向。原 609 势的能差大于 \(8.85388\times10^{-15}M_0^4\)。非交换有限 Gibbs 势按算子范数计总绕行预算，两单位仍无法驻定。 | [证明与模型范围](replay/ch39-joint-shell-free-wilson.md) · [有理证书](replay/ch39-joint-shell-free-wilson.json) · [复算](replay/ch39-joint-shell-free-wilson.py) |
 | 同一真实零点能否用固定物理高度偏移及共同正有理权，满足两套自然双素数的完整 CKM 及质量差比窗？ | 五个整数偏移 −3、−1、0、2、4 与共同强度平方 1/24，两个半宽 10⁻⁶ 周相位盒和 10⁻⁵ 局部间距条件全部通过。计重自然下密度至少 4×10⁻¹²，叠加原固定角精确规范交汇至少 2.352×10⁻²³。物理参数为构造选取，实际首次命中待定位。 | [证明与有限条件](replay/ch39-fixed-height-offset-joint-ckm.md) · [复算](replay/ch39-fixed-height-offset-joint-ckm.py) · [证书](replay/ch39-fixed-height-offset-joint-ckm.json) · [图](replay/ch39-fixed-height-offset-joint-ckm.svg) |
@@ -1037,6 +1038,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 609 壳的 Maxwell 短线是 SM 单态。若要求树级质量 ≤ 130 GeV，须有 g_q < 5.581 × 10^-15
 |                 固定两档模型的低、中支角带内可逐编号调顶初值取得精确交汇。
 |                 在 U_0.005 上认证计重下密度至少 5.88 × 10^-12，首个命中编号待定
+|                 配上两组固定正定味核后，两个对应精确角子段至高度 10^10 的同编号联合命中均为 0
 |                 外支第 2,852,211,511 枚固定自身双钟，可调顶初值使三规范精确交汇。第 1,665,780,304 枚全顶带排除
 |                 固定顶和电弱中心时，两枚外支均可在原边际带内分别调强输入，各有唯一交点，所需强输入相距逾 7.44649 × 10^-6
 |                 原两档物质势的五循环绕行下界为 6.45261。真实等权双素数 609 路由排除低角正支与两枚外支
