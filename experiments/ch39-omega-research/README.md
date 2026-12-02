@@ -16,6 +16,10 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 实际零点距十九态最优自由能有多远？ | 高度至 10¹⁰、非零角至 20 纳周，707 个双素数候选盒全部排除，至少一个相位误差严格大于 0.001 周。609 角盒的等权双素数自由能每源差严格大于 1.1257 × 10⁻²¹。有限路由下界与复本数无关。 | [推导与适用范围](replay/ch39-routed-two-prime-energy-gap.md) · [逐盒证书](replay/ch39-routed-two-prime-energy-gap.json) · [复算](replay/ch39-routed-two-prime-energy-gap.py) |
 | 609 路由的汇整体平移作规范后，能保留热迹和恰三个同手征零模吗？ | 原 21 源的联合荷逐点保迹。余下乘法群 $C_{28}$ 的唯一奇块是最大荷 $J^*$ 的二次字符。 可构造恰一条正手征内部核，标准偶积有三条。若继续取内部全仿射不变， 各中性荷块维数均偶，归一联合荷分布也会改变。 | [证明与范围](replay/ch39-routed-translation-quotient.md) · [整数证书](replay/ch39-routed-translation-quotient.json) · [图](replay/ch39-routed-translation-quotient.svg) · [复算包](ch39-omega-math-replay.zip) |
 | 完整有限取迹能让十九态壳同时选出短线 Wilson 角和共同规范能标吗？ | 在指定整周平坦壁或充分靠壁的固定联络上，21 源、29 汇、每源每汇重数 609 的退火路由，选出 6.899–6.8995 纳周的唯一全局极小绝对角。原两圈流在该角盒内的逐顶最优极差介于 0.0005 与 0.00075。同一能标约 3.7558851 × 10¹⁴ GeV 在全顶带上给出极差小于 0.000736。609 经多种重数考察后选定。 | [有限配分、全圆与规范流证书](replay/ch39-finite-routed-wilson-trace.md) · [Arb 复算](replay/ch39-finite-routed-wilson-trace.py) |
+| 609 壳真空的短线标量能直接充当希格斯吗？ | 极小角盒上 $H^{\prime\prime}>2.7134$。单位荷 Maxwell 单坐标截断在 $M_{\rm KK}=2\times10^{16}$ GeV 时，要使树级质量不超过 130 GeV，须有 $g_q<5.581\times10^{-15}$。短线内分量是 SM 单态。 | [归一、质量界与复算](replay/ch39-finite-routed-wilson-maxwell-mass.md) · [质量界图](replay/ch39-finite-routed-wilson-maxwell-mass.svg) |
+| 609 完整有标号有限路由能否与几何三核共用通常偶传播积？ | 保留汇循环对称及奇自伴内部 Dirac 时，29 个字符各有奇数核维，积核至少 87。净指标为 3 时最小正负核为 45/42。直接开方对齐微观 Hamiltonian 会产生更大的最低态核。循环商保留归一热迹，原十九点壳有单核等变 Dirac 正对照。 | [书面证明与边界](replay/ch39-routed-shell-chiral-kernel.md) · [整数复算](replay/ch39-routed-shell-chiral-kernel.py) |
+| 保留普通有标号路由并要求全汇置换等变，内部 Dirac 核最少多大？ | 三个模型参数取 29 汇、21 源和 609 重数时，自由分次的锐核为 22,406,631,069,732,323 维。内部指标 +1 的锐核多 16 维。核若只含正手征，其指标至少为原锐核维数。 | [证明与适用范围](replay/ch39-full-receiver-dirac-kernel.md) · [整数复算](replay/ch39-full-receiver-dirac-kernel.py) · [模 29 图](replay/ch39-full-receiver-dirac-kernel.svg) |
+| 609 壳上的带荷四维伴随场与原规范窗兼容吗？ | 每汇壳配一份指定超荷单态时共 17,661 份。质量在 [4.00,4.10] × 10¹⁴ GeV 时整个物理窗的规范极差大于 0.15。在 [9.30,9.32] × 10¹⁴ GeV 时旧尺度失败，另一共同尺度的极差小于 0.000586。质量至少 1.10 × 10¹⁵ GeV 时旧尺度的极差小于 0.000911。 | [模型与包围](replay/ch39-routed-shell-charged-threshold.md) · [研究图](replay/ch39-routed-shell-charged-threshold.svg) · [Arb 复算](replay/ch39-routed-shell-charged-threshold.py) |
 | 放开 21 源的独立 Wilson 角与素数相位后，29/21 的有限壳真空是否稳定？ | 均衡输运的 log-trace 凸性给出全域每源下界，镜像振幅相同故固定半径有 2^21 个带标记全局极小配置。K7 四关联网络的 Gram 谱为 21/29、2009/3364（6）、441/841（14）。共同半径非退化局部极小由原证书提升，独立规范副本与共享规范场仍需物理匹配。 | [证明与范围](replay/ch39-independent-source-word-gibbs.md) · [有理及 Arb 复算](replay/ch39-independent-source-word-gibbs.py) |
 | 开放规范带怎样对实际零点编号赋予 Gibbs 质量？ | 等权标签配分在每个正温标发散。居中泊松制备下最大质量必达。原相对势取宽度 1/2 和标签温标 $M^4\tau$ 时，最高分搜索限于高度 170 亿以下。低温时所有最大质量编号离开任意固定前缀。 | [书面证明、有限截止和 Arb 复算](replay/ch39-c3-poisson-map.md) |
 | 五条方线能补足六场辅助 Wilson 角并消去经典形状应力吗？ | 六种完整赛程均将三角读出从秩 15 提至 20。四维平移商上，每个允许的单位方线末角目标恰有两支整数提升。固定单位磁度数与原自旋 0011 时，每条三角线的锐利重数为 24。六赛程各八支的 20 维角 Hessian 在 24 份时正定，23 份时各有有理下降方向。等权五方线的经典 Maxwell 形状应力为零。 | [锐阈值证明](replay/ch39-square-lines-wilson-threshold.md) · [区间与有理复算](replay/ch39-square-lines-wilson-threshold.py) · [原整数读出](replay/ch39-square-lines-wilson-isolation.md) |
@@ -920,6 +924,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 相邻步取样：固定 KK 标尺为 2 × 10^16 GeV，同一连续相位兼有三个同手征零模与约 6.6994 × 10^14 GeV 的一圈交点
 |                              实际零点在两个固定能标可任意逼近该交点，逐容差有正下密度，精确命中编号待定
 |                 原五塔正交点：若周期味中性希格斯作质量探针且附加质量平方非负，探针质量大于 3.72 × 10^9 GeV
+|                 609 壳的 Maxwell 短线是 SM 单态。若要求树级质量 ≤ 130 GeV，须有 g_q < 5.581 × 10^-15
 |                 待解：从原作用同时推出 10^13 至 10^17 GeV 交点和希格斯极点质量
 +-- 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
 |                 首枚实际零点的贝伦德弧首钟沿五步循环给出五点，稳定秩二丛的荷为 5 − 2 = 3
@@ -930,6 +935,8 @@ python3 ch39-proton-all-vacua-floor.py
 |                 五处纤维相同仍容许荷 −2 的反手征场，跨等变丛的普通作用最小值为 16π²
 |                 五循环等变且标记截面零点互异时，最小正荷为三。允许点带重数后已构造荷二反例
 |                 十三格的指定表示另有净指标 +3
+|                 609 壳保留有标号路由且传播对全 S29 等变时，任取内部分次至少留 22,406,631,069,732,323 维核
+|                 内部指标 +1 至少多留 16 维且可达。物理分次与局域算子仍待确定
 |                 待解：从主联络选定拓扑荷，并在相互作用四维格点排除镜像
 +-- 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
 |                 秩五轻谱有弱混合反常，保留的味群限制单重子数破坏算符
