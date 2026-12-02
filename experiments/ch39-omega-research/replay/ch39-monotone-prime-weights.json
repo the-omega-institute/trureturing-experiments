@@ -1,0 +1,1479 @@
+{
+  "summary": {
+    "ordinals": 83,
+    "windows": 332,
+    "prefixes_per_ordinal": 78498,
+    "hull_side_checks_after_first_18": 6
+  },
+  "parts": [
+    {
+      "part": 1,
+      "case_indices": [
+        0,
+        2
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 620326955,
+          "winding": 2100106,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1214168562,
+          "winding": 3958019,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "case_indices": [
+        2,
+        5
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 1307767803,
+          "winding": 4245698,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1312004631,
+          "winding": 4258694,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1699576995,
+          "winding": 5439150,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "case_indices": [
+        5,
+        8
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 1799295591,
+          "winding": 5740487,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1799879523,
+          "winding": 5742249,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78474,
+          "side_checked_prefixes": 6,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 1875332677,
+          "winding": 5969684,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "case_indices": [
+        8,
+        11
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 1974441618,
+          "winding": 6267716,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2006067121,
+          "winding": 6362655,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2007058215,
+          "winding": 6365629,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "case_indices": [
+        11,
+        13
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 2261580801,
+          "winding": 7127010,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2313679241,
+          "winding": 7282305,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "case_indices": [
+        13,
+        16
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 2384494469,
+          "winding": 7493108,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2490990770,
+          "winding": 7809534,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2592213798,
+          "winding": 8109659,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "case_indices": [
+        16,
+        19
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 2671734878,
+          "winding": 8345023,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2757305766,
+          "winding": 8597900,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 2966080464,
+          "winding": 9213239,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "case_indices": [
+        19,
+        22
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 2999145035,
+          "winding": 9310490,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3061842200,
+          "winding": 9494751,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3066566643,
+          "winding": 9508628,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "case_indices": [
+        22,
+        24
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3103438396,
+          "winding": 9616894,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3120062138,
+          "winding": 9665685,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 10,
+      "case_indices": [
+        24,
+        27
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3137178060,
+          "winding": 9715907,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3199300830,
+          "winding": 9898075,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3297339143,
+          "winding": 10185204,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 11,
+      "case_indices": [
+        27,
+        30
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3318756193,
+          "winding": 10247872,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3344737031,
+          "winding": 10323867,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3359614857,
+          "winding": 10367372,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 12,
+      "case_indices": [
+        30,
+        33
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3444913005,
+          "winding": 10616613,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3459812635,
+          "winding": 10660118,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3485129958,
+          "winding": 10734020,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 13,
+      "case_indices": [
+        33,
+        35
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3800928547,
+          "winding": 11653670,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3822800013,
+          "winding": 11717219,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 14,
+      "case_indices": [
+        35,
+        38
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 3843881622,
+          "winding": 11778456,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3902036795,
+          "winding": 11947297,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 3953209485,
+          "winding": 12095763,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 15,
+      "case_indices": [
+        38,
+        41
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4005630715,
+          "winding": 12247753,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4032043878,
+          "winding": 12324298,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4337943836,
+          "winding": 13209034,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 16,
+      "case_indices": [
+        41,
+        44
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4419733391,
+          "winding": 13445060,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4469346732,
+          "winding": 13588128,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4487725056,
+          "winding": 13641105,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 17,
+      "case_indices": [
+        44,
+        47
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4497354711,
+          "winding": 13668859,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4533896491,
+          "winding": 13774151,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4544984189,
+          "winding": 13806091,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 18,
+      "case_indices": [
+        47,
+        49
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4548884292,
+          "winding": 13817325,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4605684120,
+          "winding": 13980880,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 19,
+      "case_indices": [
+        49,
+        52
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4621486747,
+          "winding": 14026366,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4624471708,
+          "winding": 14034957,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4625696156,
+          "winding": 14038481,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 20,
+      "case_indices": [
+        52,
+        55
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4669485805,
+          "winding": 14164479,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4677296508,
+          "winding": 14186947,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4728618321,
+          "winding": 14334532,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 21,
+      "case_indices": [
+        55,
+        58
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4794265518,
+          "winding": 14523198,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4839857127,
+          "winding": 14654151,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4914751570,
+          "winding": 14869140,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 22,
+      "case_indices": [
+        58,
+        60
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4922274803,
+          "winding": 14890727,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 4931142254,
+          "winding": 14916169,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 23,
+      "case_indices": [
+        60,
+        63
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 4982903493,
+          "winding": 15064635,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5001148888,
+          "winding": 15116950,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5022817402,
+          "winding": 15179068,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 24,
+      "case_indices": [
+        63,
+        66
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5042722426,
+          "winding": 15236119,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5052830098,
+          "winding": 15265085,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5100307381,
+          "winding": 15401105,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 25,
+      "case_indices": [
+        66,
+        69
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5172506638,
+          "winding": 15607834,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5215687879,
+          "winding": 15731408,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5223964525,
+          "winding": 15755088,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 26,
+      "case_indices": [
+        69,
+        71
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5263354093,
+          "winding": 15867759,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5271402914,
+          "winding": 15890777,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 27,
+      "case_indices": [
+        71,
+        74
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5293550922,
+          "winding": 15954107,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5384075725,
+          "winding": 16212820,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5407171877,
+          "winding": 16278793,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 28,
+      "case_indices": [
+        74,
+        77
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5472706879,
+          "winding": 16465916,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5498406968,
+          "winding": 16539268,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5523804123,
+          "winding": 16611739,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 29,
+      "case_indices": [
+        77,
+        80
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5604973395,
+          "winding": 16843248,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5658602811,
+          "winding": 16996119,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5708120144,
+          "winding": 17137206,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "part": 30,
+      "case_indices": [
+        80,
+        83
+      ],
+      "last_prime": 999983,
+      "prime_count": 78498,
+      "unnormalized_reserve": "[0.00247986631953136884 +/- 3.00e-21]",
+      "unnormalized_tail_ceiling": "1/500",
+      "records": [
+        {
+          "ordinal": 5732519200,
+          "winding": 17206703,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5746828085,
+          "winding": 17247453,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ordinal": 5818825987,
+          "winding": 17452420,
+          "polygon_prefixes": 18,
+          "disk_prefixes": 78480,
+          "side_checked_prefixes": 0,
+          "windows": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}
