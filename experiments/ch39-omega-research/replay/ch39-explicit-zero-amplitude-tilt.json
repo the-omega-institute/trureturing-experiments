@@ -1,0 +1,118 @@
+{
+  "source_commit": "cab0a4d8aecccd6aa8d10daee7c370fcfd08454d",
+  "source_certificate_sha256": "b6d6964ff0569d9a4dada52b6f89b190df57b3c2c66a5c56b7538c7ce1624856",
+  "source_height_and_distance_denominator": 1000000000000000000000000000000,
+  "source_window_radius_in_ordinals": 609,
+  "source_sha256": "43934e6bceb9e48bd7ec9feffa3045f7afa274e7811e217221b35e2e7ee3684b",
+  "atanh_series_terms": 24,
+  "results": [
+    {
+      "ordinal": 9246927185,
+      "primes": [
+        29,
+        443
+      ],
+      "endpoint_ordinals": [
+        9246926576,
+        9246927794
+      ],
+      "endpoint_height_numerators": [
+        [
+          3057426130828469344140095756168660293375,
+          3057426130828469344140095756168660293376
+        ],
+        [
+          3057426513432918593717918788759592392251,
+          3057426513432918593717918788759592392252
+        ]
+      ],
+      "height_span_interval": [
+        "382.604449249577823",
+        "382.604449249577824"
+      ],
+      "source_distance_lower_numerators": {
+        "+": 601394712084624768164269586180,
+        "-": 700953075896626213853297290222
+      },
+      "delta": "0.601394712084",
+      "strict_R_threshold_exact": "422953403003662328476441/122256046961662328476441",
+      "strict_R_threshold_interval": [
+        "3.459570414020454",
+        "3.459570414020455"
+      ],
+      "amplitude_R_interval": [
+        "1.00000012513939270411",
+        "1.00000012513939270412"
+      ],
+      "power_R_interval": [
+        "1.00000025027880106810",
+        "1.00000025027880106811"
+      ],
+      "amplitude_displacement_strict_upper": "0.000000062569697",
+      "power_displacement_strict_upper": "0.000000125139401",
+      "strict_abs_k_threshold_interval": [
+        "9918095.928086",
+        "9918095.928087"
+      ],
+      "necessary_minimum_integer_abs_k": 9918096,
+      "strict_log_lipschitz_threshold_interval_per_height": [
+        "0.003243936200946",
+        "0.003243936200947"
+      ]
+    },
+    {
+      "ordinal": 17407131733,
+      "primes": [
+        31,
+        389
+      ],
+      "endpoint_ordinals": [
+        17407131124,
+        17407132342
+      ],
+      "endpoint_height_numerators": [
+        [
+          5578965652315769321047347267799660677767,
+          5578965652315769321047347267799660677768
+        ],
+        [
+          5578966023696539363710140046998693555142,
+          5578966023696539363710140046998693555143
+        ]
+      ],
+      "height_span_interval": [
+        "371.380770042662792",
+        "371.380770042662793"
+      ],
+      "source_distance_lower_numerators": {
+        "+": 456458158909253277836233729998,
+        "-": 738682843151658360008836340416
+      },
+      "delta": "0.456458158909",
+      "strict_R_threshold_exact": "6034186686470593896070281/2382521415198593896070281",
+      "strict_R_threshold_interval": [
+        "2.532689380241149",
+        "2.532689380241150"
+      ],
+      "amplitude_R_interval": [
+        "1.00000006656803307052",
+        "1.00000006656803307053"
+      ],
+      "power_R_interval": [
+        "1.00000013313607057234",
+        "1.00000013313607057235"
+      ],
+      "amplitude_displacement_strict_upper": "0.000000033284017",
+      "power_displacement_strict_upper": "0.000000066568036",
+      "strict_abs_k_threshold_interval": [
+        "13959880.176233",
+        "13959880.176234"
+      ],
+      "necessary_minimum_integer_abs_k": 13959881,
+      "strict_log_lipschitz_threshold_interval_per_height": [
+        "0.002502234389236",
+        "0.002502234389237"
+      ]
+    }
+  ]
+}
