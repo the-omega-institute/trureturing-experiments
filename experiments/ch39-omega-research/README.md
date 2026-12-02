@@ -3273,3 +3273,5 @@ cd replay
 python3 ch39-native-hypercharge-filter.py
 python3 ch39-heldout-schur-threshold.py
 ```
+
+本轮新增 `replay/ch39-finite-cyclic-wilson-character-minima.py` 与同名说明。它把预设正 (K) 边形读出逐个归约为 (K=1,2) 的零角结论和 (K\ge3) 的共轭非零极小，并登记 39ca25cd 全塔闭盒左端扩展到 (8.0283\times10^{-9}) 的 32 个区间结果。扩展闭盒的最小严格极差下界为 (0.00296406257269546)，所以合并原区间后仍严格超过 (0.001)。RH 只作为已冻结的实际零点输入，连续背景、相互作用和完整真空选择仍保持模型输入。
