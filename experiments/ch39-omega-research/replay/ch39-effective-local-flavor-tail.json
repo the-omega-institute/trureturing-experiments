@@ -1,0 +1,34 @@
+{
+  "radii": [
+    3,
+    4,
+    9,
+    609
+  ],
+  "cases": {
+    "all_pairs_ckm_light_column": {
+      "strict_necessary_width_lower": "291/2000",
+      "power_in_k0_equals_two_to_power": 96,
+      "k0": 79228162514264337593543950336,
+      "log_log_t_lower": "13167/200",
+      "net_log_t_coefficient_lower": "331/5544000",
+      "open_interval_count_strictly_greater_than": 2365126424262400409763981
+    },
+    "29,443_ckm_light_column": {
+      "strict_necessary_width_lower": "161/500",
+      "power_in_k0_equals_two_to_power": 44,
+      "k0": 17592186044416,
+      "log_log_t_lower": "29799/1000",
+      "net_log_t_coefficient_lower": "13043/59598000",
+      "open_interval_count_strictly_greater_than": 1925021664
+    },
+    "31,389_ckm_light_column": {
+      "strict_necessary_width_lower": "371/1000",
+      "power_in_k0_equals_two_to_power": 39,
+      "k0": 549755813888,
+      "log_log_t_lower": "13167/500",
+      "net_log_t_coefficient_lower": "3611/2772000",
+      "open_interval_count_strictly_greater_than": 358075078
+    }
+  }
+}
