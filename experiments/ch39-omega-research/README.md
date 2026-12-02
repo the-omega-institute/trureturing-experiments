@@ -19,6 +19,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 十九点壳三循环在六枚真实素数相位上能选出 Wilson 角吗？ | 固定 $\tau=\lambda^2$，三枚有同联络低能镜像，两枚外支不满足固定相位驻定。11261467729 需要平均曲率约 $20.115$。原全塔流与连续相位独立基线下，每枚有正下密度的较晚编号在原定能标保持全顶带容差，能量低逾 $5.10\times10^{48}\,\mathrm{GeV}^4$。 | [镜像区间、密度证明与 Arb 复算](replay/ch39-nineteen-shell-gibbs-mirrors.md) |
 | 十九点贝伦德壳取迹后，哪些温比可预选通过原规范容差？ | 每个 \(T=\tau/\lambda^2>0\) 有唯一全圆极小绝对角，随 \(T\) 严格下降。在整周壁平坦底及充分靠壁的稳定首钟上，\([1.377061,1.383547]\) 对整个顶输入带均可逐输入按最优尺度满足 \(\Delta<0.001\)。\(T=1\) 失败。 | [全温证明、温比闭窗与 Arb 复算](replay/ch39-berend-c3-all-temperature.md) |
 | 单十九态计数的温比能否通过原规范全能窗？ | 固定 \(C_3=7,6,6\) 和 \(\lambda=5\times10^{-8}\)。整周平坦壁及充分靠壁的稳定首钟上，\(1\le p,q\le19\) 的 239 个不同温比在整个顶输入带与物理能窗均有 \(\Delta>0.001112633\)。\(29/21\) 在已证全顶通过窗内的约分分母最小。 | [计数排除、最小分母与 Arb 复算](replay/ch39-berend-c3-count-temperature.md) |
+| 两个互素计数的共同上限至少要多大，十九点壳选出的 Wilson 角才通过原规范窗？ | 最小上限 29。上限 28 的 483 个温比全部排除，上限 29 的 539 个中恰有 29/21 与 29/15 通过。其余温比全顶、全能标极差均大于 0.00103413。两支分别约为 6.79027 和 2.28190 纳周，29/15 在共同运行能标约 3.6534465 × 10¹⁴ GeV 也逐顶通过。 | [整数分类、两支逐顶最优尺度与 Arb 复算](replay/ch39-berend-c3-minimum-count-temperature.md) |
 | 固定等幅两臂的有限 Haar 相位积分能否选中六枚实际 Wilson 角？ | 原 $\lambda=5\times10^{-8}$ 下，低、中四枚各有唯一 $\tau>0$，其实际绝对角是自身固定联络短线圆的唯一极小绝对角。两枚外支对每个 $\tau>0$ 均有向零降能方向。四枚的共同 $\tau$ 尚待确定。 | [条件配分、全圆证明和 Arb 证书](replay/ch39-two-arm-finite-haar-wilson.md) |
 | 实际零点与同编号平滑高度给两臂 Wilson 干涉的低能权带来多大差异？ | 在除以 $T$ 的尺度上，严格递减多项式权重在每个固定素数幂载频有严格正的 Poisson 核偏差，混合质因子载频的极限为零。按编号平均后差在 $1/\log T$ 尺度，低能权的有限阶系数可精确复算。 | [逐谐波证明与有理复算](replay/ch39-two-arm-prime-power-energy-bias.md) |
 | 六枚实际零点在等幅两臂的自由素数相位上能否驻定？ | 固定 p=2、零偏移和原势独立于素数相位。对 $1\le\lvert\ell\rvert\le2^{53}$ 的全部有号绕数，两种到整数格的距离都严格大于 $12096177\,2^{-80}$ 周。 | [两种驻点条件、24 行整数证书及复算](replay/ch39-six-zero-two-arm-stationarity.md) |
@@ -683,6 +684,7 @@ m KK}\) 全程 \(A_i>7\)、\(\Delta>3.2427\)，覆盖纯规范与整个顶输入
 
 ```sh
 cd experiments/ch39-omega-research/replay
+python3 -B -O ch39-berend-c3-minimum-count-temperature.py
 python3 ch39-joint-integer-scale-pairs.py
 python3 ch39-winding-difference-prefix.py
 python3 ch39-coherent-intrinsic-weights.py
