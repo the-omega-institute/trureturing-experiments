@@ -1,0 +1,228 @@
+{
+  "arithmetic_input": {
+    "height_limit_inclusive": 10000000000,
+    "positive_zeros_counted_with_multiplicity": 32130158315,
+    "phase_gate_turns": "1/1000",
+    "angle_limit_nanoturns": 20,
+    "certificate_sha256": "f7b5961eec2ffdb1f3670c5969c9d2fce8c63cb3aa85945086ce23eb6c69d5b6",
+    "signed_candidates_sha256": "80f51426fb6bcbc841ea651360344cc3bff2c23b824b0d3af50e908968068920",
+    "boxes_by_method": {
+      "zeta": 226,
+      "zeta_bisect": 169,
+      "equal_counts": 312
+    }
+  },
+  "wall_model": {
+    "marks_per_source_and_receiver": 609,
+    "sources": 21,
+    "receivers": 29,
+    "lambda": "5e-8",
+    "primes_and_weights": [
+      [
+        2,
+        "1/2"
+      ],
+      [
+        3,
+        "1/2"
+      ]
+    ],
+    "reference_kk_scale_GeV": 20000000000000000
+  },
+  "arb_precision_bits": 160,
+  "threshold": {
+    "dimensionless_strict_lower": "1.1257436e-21",
+    "GeV4_strict_lower": "180118976000000000000000000000000000000000000"
+  },
+  "energy_scale": 1000000000000000000,
+  "ticks_per_scaled_energy_unit": 1000000000000000,
+  "trial": {
+    "angle_nanoturns": "27597/4000",
+    "energy_upper_tick": -55003641102347998
+  },
+  "local": {
+    "angle_nanoturns": [
+      "137/20",
+      "139/20"
+    ],
+    "stationary_bracket_nanoturns": [
+      "6899/1000",
+      "13799/2000"
+    ],
+    "curvature_lower_ticks_1e9": [
+      2304900624,
+      2315705401,
+      2326593293,
+      2337564051
+    ],
+    "B_at_bracket_left_lower_tick": 1125749377861,
+    "square_completion_loss_upper_tick": 5777063,
+    "margin_lower_tick": 1125743600799
+  },
+  "initial_chord_cells": 15,
+  "exterior_closed_cells": [
+    {
+      "angle_nanoturns": [
+        "0",
+        "3"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 11711455668126113,
+      "phase_lower_tick": 0,
+      "combined_minus_trial_lower_tick": 11711455668126113
+    },
+    {
+      "angle_nanoturns": [
+        "3",
+        "5"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 832438715472731,
+      "phase_lower_tick": 489552053100,
+      "combined_minus_trial_lower_tick": 832928267525832
+    },
+    {
+      "angle_nanoturns": [
+        "5",
+        "6"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 168994017312743,
+      "phase_lower_tick": 815898838354,
+      "combined_minus_trial_lower_tick": 169809916151097
+    },
+    {
+      "angle_nanoturns": [
+        "6",
+        "25/4"
+      ],
+      "depth": 1,
+      "chord_minus_trial_lower_tick": 551577304067964,
+      "phase_lower_tick": 979065856270,
+      "combined_minus_trial_lower_tick": 552556369924235
+    },
+    {
+      "angle_nanoturns": [
+        "25/4",
+        "13/2"
+      ],
+      "depth": 1,
+      "chord_minus_trial_lower_tick": 189298133265557,
+      "phase_lower_tick": 1019856946735,
+      "combined_minus_trial_lower_tick": 190317990212293
+    },
+    {
+      "angle_nanoturns": [
+        "13/2",
+        "168/25"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 1218849939268,
+      "phase_lower_tick": 1060647771599,
+      "combined_minus_trial_lower_tick": 2279497710867
+    },
+    {
+      "angle_nanoturns": [
+        "168/25",
+        "681/100"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 4930305090171,
+      "phase_lower_tick": 1096543477774,
+      "combined_minus_trial_lower_tick": 6026848567945
+    },
+    {
+      "angle_nanoturns": [
+        "681/100",
+        "137/20"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 2373696158980,
+      "phase_lower_tick": 1111228025564,
+      "combined_minus_trial_lower_tick": 3484924184544
+    },
+    {
+      "angle_nanoturns": [
+        "139/20",
+        "7"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 1755607755168,
+      "phase_lower_tick": 1134070587041,
+      "combined_minus_trial_lower_tick": 2889678342209
+    },
+    {
+      "angle_nanoturns": [
+        "7",
+        "709/100"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 8958656786047,
+      "phase_lower_tick": 1142228624526,
+      "combined_minus_trial_lower_tick": 10100885410573
+    },
+    {
+      "angle_nanoturns": [
+        "709/100",
+        "29/4"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 36106456974860,
+      "phase_lower_tick": 1156913065227,
+      "combined_minus_trial_lower_tick": 37263370040087
+    },
+    {
+      "angle_nanoturns": [
+        "29/4",
+        "38/5"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 90815199660008,
+      "phase_lower_tick": 1183018652593,
+      "combined_minus_trial_lower_tick": 91998218312602
+    },
+    {
+      "angle_nanoturns": [
+        "38/5",
+        "33/4"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 462781587300687,
+      "phase_lower_tick": 1240124245689,
+      "combined_minus_trial_lower_tick": 464021711546376
+    },
+    {
+      "angle_nanoturns": [
+        "33/4",
+        "19/2"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 1972888443736198,
+      "phase_lower_tick": 1346176108930,
+      "combined_minus_trial_lower_tick": 1974234619845128
+    },
+    {
+      "angle_nanoturns": [
+        "19/2",
+        "12"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 8875509349947430,
+      "phase_lower_tick": 1550116953629,
+      "combined_minus_trial_lower_tick": 8877059466901059
+    },
+    {
+      "angle_nanoturns": [
+        "12",
+        "69/4"
+      ],
+      "depth": 0,
+      "chord_minus_trial_lower_tick": 46474292029653620,
+      "phase_lower_tick": 1957978724777,
+      "combined_minus_trial_lower_tick": 46476250008378397
+    }
+  ],
+  "boundary_17_25_minus_trial_lower_tick": 265095231601578888,
+  "far_zone_starts_turns": "1/25000",
+  "nonnegative_far_zone_minus_trial_lower_tick": 55003641102347998
+}
