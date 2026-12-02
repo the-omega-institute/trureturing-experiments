@@ -8,6 +8,8 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 两枚实际零点的非零匹配角能否使原一圈物质势驻定？ | 固定半径及各自的味联络，在整个匹配带内沿短线向零角移动都降低能量；任一新偶角势要使带内驻定，傅里叶系数的加权绝对和必须超过 0.00041469685。 | [全窗回复力与场表](replay/ch39-two-fixed-mass-short-line-restoring-force.md) |
+| 与两枚零点共用的规范窗能否同时给出 Higgs 四次边界和小质量项？ | 从零门户出发的首项规范再生不足。指定两组标量边界可以逐轨道实现四次临界并抵消分别在各自阈值上计算的有限二次项，轻质量尺度仍需边界动力学。 | [临界弱尺度](replay/ch39-two-fixed-mass-higgs-weak-critical-quartic.md) · [规范再生](replay/ch39-two-fixed-mass-gauge-induced-higgs-portals.md) · [门户必要下界](replay/ch39-critical-quartic-requires-a-bare-portal.md) · [反号配对](replay/ch39-paired-critical-higgs-radiative-mass-floor.md) · [同时调节的精度](replay/ch39-simultaneous-critical-quartic-and-zero-finite-threshold.md) |
 | 两档固定质量的规范匹配与六边十三味读数有共同的实际零点密度吗？ | 原双钟取各编号自身首钟与差钟。纯规范与中心顶三个预设尺度分别给计重自然下密度至少 \(1.74\times10^{-10}\) 与 \(1.58\times10^{-10}\)。在同一个 \(t=26.90320645\) 对整个顶输入带，密度至少 \(1.4\times10^{-10}\)，全塔极差小于 \(0.000193\)。 | [联合计数、尺度量词与区间复算](replay/ch39-two-fixed-mass-joint-six-edge-density.md) |
 | 原十九站壳的原始 Wilson 闭路能同时通过四枚实际零点的味窗吗？ | 同一六步闭路的 U、J 相对误差分别小于 0.000891 和 0.000544。对两枚含顶编号各自穷尽五步以内闭路。六个坐标置换像的平均味坐标在差钟绝对值至多 0.001 周内全段通过味窗。 | [几何、编号、区间复算](replay/ch39-raw-six-cycle-joint-flavor.md) |
 | 原十九站球壳的距离矩阵能以最短有序迹精确读出差钟吗？ | 词 \(W=(724,804,296,504,224,296)\) 的无掩码迹除以 6 得 \(R e^{2\pi i d}\)，其中 \(R=9782883/\sqrt{97878025768341}\)。长度至多六的弦长词中恰有其六个循环旋转命中同一复系数与相位。首对边施原邻接掩码时恰有五个命中。 | [精确迹、极小性与复算](replay/ch39-unmasked-six-edge-clock-trace.md) |
