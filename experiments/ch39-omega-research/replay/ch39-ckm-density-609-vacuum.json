@@ -1,0 +1,321 @@
+{
+  "arb_bits": 256,
+  "inputs_sha256": {
+    "ch39-ckm-density-609.json": "cd28bee814290a2e9d17193c9d89d8d37f9ad2c7c4b1366007de14801e480eb7",
+    "ch39-flavor-pair-609.py": "242f584f43a088326106f3e6d5f07f4e97e872679e39bd109c82bf45ec63f884"
+  },
+  "ordinal": 9246927185,
+  "primes": [
+    29,
+    443
+  ],
+  "m_over_M0": "1/20000000",
+  "M0_GeV": 20000000000000000,
+  "temperature_ratio": "29/21",
+  "marks_sources_receivers": [
+    609,
+    21,
+    29
+  ],
+  "angle_ticks_per_turn": 100000000000000000000000000,
+  "candidate_angle_ticks": [
+    -681513400165535469,
+    -681513400165535395
+  ],
+  "first_clock_ticks": [
+    68322251773328054468272545,
+    68322251773328054468273083
+  ],
+  "count_and_hardy_certificate": {
+    "method": "published dyadic outer endpoints, Hardy-refined",
+    "count_source": "7ef93fa36",
+    "recounted": true,
+    "outer": [
+      53786812672752152966864,
+      53786812672752153371867
+    ],
+    "outer_denominator": 17592186044416,
+    "counts": [
+      9246927184,
+      9246927185
+    ],
+    "inner": [
+      [
+        15139641844403329308549510950581415909,
+        -92
+      ],
+      [
+        946227615275208081784344434411363807,
+        -88
+      ]
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "height": [
+      [
+        62011972994676036847818796853581479563263,
+        -104
+      ],
+      [
+        62011972994676036847818796853583138455553,
+        -104
+      ]
+    ]
+  },
+  "occupation_closed_box": [
+    "3853393/100000000",
+    "1005627/25000000"
+  ],
+  "curvature_ticks_per_turn_squared": 1000000000000,
+  "energy_ticks_per_M0_fourth": 1000000000000000000000000,
+  "conditional_trial_minus_candidate_gap_ticks": {
+    "0": [
+      -6236484,
+      -6021091
+    ],
+    "mirror": [
+      -3375189,
+      -3357257
+    ],
+    "1": [
+      -8290683,
+      -8068621
+    ],
+    "10.4": [
+      41559027,
+      41939471
+    ],
+    "10.5": [
+      43582713,
+      43977714
+    ],
+    "10.65": [
+      46709664,
+      47126864
+    ],
+    "-93.49": [
+      35309209869,
+      35352225485
+    ],
+    "93.49": [
+      38943819859,
+      39006851821
+    ]
+  },
+  "slope_ticks_per_turn": 100000000000000000000000,
+  "zero_angle_slope_ticks": [
+    -205764885059944,
+    -204637787234663
+  ],
+  "competing_minimum_open_interval_nanoturns": [
+    "0",
+    "10.5"
+  ],
+  "entire_box_common_lower_trial_nanoturns": [
+    "0",
+    "1",
+    "mirror"
+  ],
+  "occupation_subintervals": [
+    {
+      "occupation_rationals": [
+        "3853393/100000000",
+        "7875901/200000000"
+      ],
+      "stiffness_ticks": [
+        13419602047561,
+        13429068014970
+      ],
+      "zero_angle_stiffness_if_stationary_ticks": [
+        13419602046937,
+        13429068015594
+      ],
+      "trials": {
+        "0": {
+          "log_partition_difference_ticks_per_mark": [
+            -122250851605160096,
+            -122236157887783071
+          ],
+          "gap_ticks": [
+            -6236484,
+            -6053348
+          ]
+        },
+        "mirror": {
+          "log_partition_difference_ticks_per_mark": [
+            1346481501537913,
+            1350075585140346
+          ],
+          "gap_ticks": [
+            -3375189,
+            -3366203
+          ]
+        },
+        "1": {
+          "log_partition_difference_ticks_per_mark": [
+            -118743358458392556,
+            -118731242039635947
+          ],
+          "gap_ticks": [
+            -8290683,
+            -8105837
+          ]
+        },
+        "10.4": {
+          "log_partition_difference_ticks_per_mark": [
+            148975704381974310,
+            148976399386802983
+          ],
+          "gap_ticks": [
+            41648991,
+            41939471
+          ]
+        },
+        "10.5": {
+          "log_partition_difference_ticks_per_mark": [
+            153774069882677193,
+            153774452885663690
+          ],
+          "gap_ticks": [
+            43676560,
+            43977714
+          ]
+        },
+        "10.65": {
+          "log_partition_difference_ticks_per_mark": [
+            161035511196204051,
+            161035673750020628
+          ],
+          "gap_ticks": [
+            46809458,
+            47126864
+          ]
+        },
+        "-93.49": {
+          "log_partition_difference_ticks_per_mark": [
+            9207190428359623152,
+            9209396183051567601
+          ],
+          "gap_ticks": [
+            35316591394,
+            35352225485
+          ]
+        },
+        "93.49": {
+          "log_partition_difference_ticks_per_mark": [
+            7747545641024477382,
+            7749343169342593223
+          ],
+          "gap_ticks": [
+            38961209561,
+            39006851821
+          ]
+        }
+      }
+    },
+    {
+      "occupation_rationals": [
+        "7875901/200000000",
+        "1005627/25000000"
+      ],
+      "stiffness_ticks": [
+        13416635388539,
+        13426099362028
+      ],
+      "zero_angle_stiffness_if_stationary_ticks": [
+        13416635387907,
+        13426099362660
+      ],
+      "trials": {
+        "0": {
+          "log_partition_difference_ticks_per_mark": [
+            -122236165650933324,
+            -122221502986839627
+          ],
+          "gap_ticks": [
+            -6204257,
+            -6021091
+          ]
+        },
+        "mirror": {
+          "log_partition_difference_ticks_per_mark": [
+            1342903089522538,
+            1346497058236267
+          ],
+          "gap_ticks": [
+            -3366243,
+            -3357257
+          ]
+        },
+        "1": {
+          "log_partition_difference_ticks_per_mark": [
+            -118731249977301482,
+            -118719163913771497
+          ],
+          "gap_ticks": [
+            -8253497,
+            -8068621
+          ]
+        },
+        "10.4": {
+          "log_partition_difference_ticks_per_mark": [
+            148975072932284206,
+            148975729515760431
+          ],
+          "gap_ticks": [
+            41559027,
+            41849542
+          ]
+        },
+        "10.5": {
+          "log_partition_difference_ticks_per_mark": [
+            153773751985921491,
+            153774095326696916
+          ],
+          "gap_ticks": [
+            43582713,
+            43883902
+          ]
+        },
+        "10.65": {
+          "log_partition_difference_ticks_per_mark": [
+            161035647840525447,
+            161035851929519496
+          ],
+          "gap_ticks": [
+            46709664,
+            47027108
+          ]
+        },
+        "-93.49": {
+          "log_partition_difference_ticks_per_mark": [
+            9204984650538406458,
+            9207190436167537211
+          ],
+          "gap_ticks": [
+            35309209869,
+            35344835216
+          ]
+        },
+        "93.49": {
+          "log_partition_difference_ticks_per_mark": [
+            7749343160306540109,
+            7751140662626262606
+          ],
+          "gap_ticks": [
+            38943819859,
+            38989453386
+          ]
+        }
+      }
+    }
+  ],
+  "canonical_exclusions": {
+    "9246927185": "nonstationary or strictly lower same-connection trials",
+    "17407131733": "nonstationary or strictly negative short-line curvature",
+    "8533062591": "natural two-prime CKM excluded",
+    "11261467729": "natural two-prime CKM excluded"
+  }
+}
