@@ -35,12 +35,15 @@ def verify(root):
     assert heights[0] > 14 and all(a < b for a,b in zip(heights,heights[1:]))
     assert shell["soft"]["point"]["study"]["offset"] > 0
     deficit = arb(0).union(arb(23)/25*arb(2)**-20/14**2)
-    orders = range(1,110)
+    orders = range(1,112)
     readings = []
+    imaginary = []
     for height in heights:
         clocks = shell["geo"]["phases"](height)
         units = [geometry["unit"](label)*clocks[724]/clocks[804] for label in labels]
-        readings.append({q: [(u**q).real for u in units] for q in orders})
+        powers = {q: [u**q for u in units] for q in orders}
+        readings.append({q: [z.real for z in vs] for q,vs in powers.items()})
+        imaginary.append({q: [z.imag for z in vs] for q,vs in powers.items()})
     gradients = {q: fixed["gradient_columns"](action,tri,q,x,y) for q in orders}
     means = {q: [sum(table[q])/4 for table in readings] for q in orders}
     coeffs = {q: action["coeff"](tri,q,arb(0)) for q in orders}
@@ -54,7 +57,7 @@ def verify(root):
     covering["conjugation_symmetry"](root)
     attainable = set()
     scale_bounds = []
-    for witness in [*data["witnesses"], *data["extensions"]]:
+    for witness in [*data["witnesses"], *data["extensions"], data["oriented_witness"]]:
         cutoff = witness.get("cutoff", 106)
         targets = witness["targets"] if "targets" in witness else [witness["n"]]
         members = witness.get("members", [0,1,2])
@@ -64,10 +67,13 @@ def verify(root):
         columns = {q: [1, *gradients[q], *means[q],
                        *(readings[n-1][q][i] for n in targets for i in members)]
                    for q in [*w,*unknown]}
+        if cutoff == 111:
+            columns = {q: [1, *gradients[q], *(v for table in [*readings,*imaginary] for v in table[q])]
+                       for q in [*w,*unknown]}
         matrix = arb_mat([columns[q] for q in unknown]).transpose()
         assert not matrix.det().contains(0)
         rhs = [int(k == 0)-sum(mass*columns[q][k] for q,mass in w.items())
-               for k in range(11+len(members)*len(targets))]
+               for k in range(matrix.nrows())]
         w.update(zip(unknown,matrix.solve(arb_mat([[v] for v in rhs])).entries(),strict=True))
         assert min(w.values()) > 0
         modes = [(q,[mass*c for c in action["coeff"](tri,q,deficit)]) for q,mass in w.items()]
@@ -76,7 +82,13 @@ def verify(root):
         silent = tuple(range(4)) if len(members)==3 else tuple(members)
         if cutoff > 106:
             assert cutoff in w
-            assert (cutoff,targets,silent) in [(107,[4],(0,1,2,3)),(109,[1,2,3,4,5,6],(0,1,2,3))]
+            assert targets == ([4] if cutoff == 107 else list(range(1,7)))
+            assert silent == tuple(range(4))
+            if cutoff == 109:
+                odd = max(abs(sum(mass*table[q][j] for q,mass in w.items()))
+                          for table in imaginary for j in range(4))
+                print("109 圈逐面实部相消见证的最大虚部", odd.str(14))
+                assert odd < arb(".180654")
             print("扩展截止、同时静默的编号、支撑、最高阶权重", cutoff,targets,len(w),w[cutoff].str(12))
             continue
         n, = targets
@@ -119,21 +131,27 @@ def verify(root):
             loud = any(set(labels) <= set(subset) for labels in detected)
             assert quiet != loud
     # 到 108 圈为止，对任意共同真空逐圈分离 24 项读数，无须先令均值为零。
-    cert = data["all_lower"]
-    norm = sum(map(abs,cert["readout"]))
-    assert norm > 0
-    margins = []
-    for q in range(1,109):
-        rows = [value for table in readings for value in table[q]]
-        score = sum(c*v for c,v in zip(cert["readout"],rows,strict=True))
-        score += sum(c*v for c,v in zip(cert["gradient"],gradients[q],strict=True))
-        target = action["energy"](q,coeffs[q],x,y)
-        for i,j,m in cert["comparisons"]:
-            assert m >= 0
-            score += m*(target-action["energy"](q,coeffs[q],arb(i)/10**8,arb(j)/10**8))
-        margins.append(score/norm)
-    assert min(margins) > arb(".000779")
-    print("108 圈的 24 项读数统一下界",min(margins).str(12))
+    def exclusion(cert, tables, cutoff):
+        norm = sum(map(abs,cert["readout"]))
+        assert norm > 0
+        margins = []
+        for q in range(1,cutoff+1):
+            rows = [value for table in tables for value in table[q]]
+            score = sum(c*v for c,v in zip(cert["readout"],rows,strict=True))
+            score += sum(c*v for c,v in zip(cert["gradient"],gradients[q],strict=True))
+            target = action["energy"](q,coeffs[q],x,y)
+            for i,j,m in cert["comparisons"]:
+                assert m >= 0
+                score += m*(target-action["energy"](q,coeffs[q],arb(i)/10**8,arb(j)/10**8))
+            margins.append(score/norm)
+        return min(margins)
+
+    real_bound = exclusion(data["all_lower"], readings, 108)
+    assert real_bound > arb(".000779")
+    print("108 圈的 24 项实读数统一下界",real_bound.str(12))
+    complex_bound = exclusion(data["oriented_lower"], [*readings,*imaginary], 110)
+    assert complex_bound > arb(".000034")
+    print("110 圈的 48 项实、虚分量统一下界",complex_bound.str(12))
     print("已构造的第四枚均方根上界",min(scale_bounds).str(12))
 
 
