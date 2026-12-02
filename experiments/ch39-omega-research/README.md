@@ -11,7 +11,8 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 同一高度的素数 2、3 相对钟怎样同时限制下型层级、CP 与规范角自由能？ | 正双投影消元至三次式。模型输入 $\rho=1/2500$、$J=3/100000$ 恰有两个可行余弦。609 角盒的每源同角自由能差分别大于 $6.265664082615344\times10^{-18}$ 和 $3.4124202864596\times10^{-20}$。高度至 $10^{10}$，八支整字计数排除同高度联合命中。 | [推导和适用范围](replay/ch39-two-prime-mass-cp-routing.md) · [有向证书](replay/ch39-two-prime-mass-cp-routing.json) · [复算](replay/ch39-two-prime-mass-cp-routing.py) |
 | 相同十九点壳的三个字符能否用实际双素数相位产生夸克 CP？ | 指定双秩一投影时，第 8,533,062,591 枚给出 $\lvert J\rvert\in(0.04494806,0.04494807)$。$z\ne1$ 时最轻下型列恒有两个等模分量，较 1 TeV 参考窗的最大单项模偏差严格大于 0.107。正温相位最优处最轻下型谱二重简并。 | [推导、相对与绝对相位误差及复算](replay/ch39-three-character-prime-clock-cp.md) |
 | 完整 609 路由能否与中性磁线稳定同一个半径和 Wilson 角？ | 指定截断中，壁上一次标定 \((a,c)\) 后，在 6.899–6.8995 纳周角盒得正真空能严格联合局部极小，归一半径 Schur 补 \(>0.00034385\)。同系数的充分邻壁固定联络保留正极小。原规范流在移动半径盒的共同能标上全顶带极差 \(<0.000736\)。 | [证明与模型范围](replay/ch39-finite-routed-radion.md) · [Arb 复算](replay/ch39-finite-routed-radion.py) · [研究图](replay/ch39-finite-routed-radion.png) · [下载包](ch39-omega-math-replay.zip) |
-| 同一微温下，609 整路由的两个力读数能用低维 Gibbs 迹逼近吗？ | 每标记归一用同一 $N=12789$，两力各容许 $0.001$ 仍须 $\log_{10}D>416.70936$，十九态最坏绝对力误差严格大于 $0.08727432$。两迹各容许 $0.001$ 给 $\log_{10}D>405.24659$，同点迹与力各容许 $0.001$ 给 $\log_{10}D>830.37190$。 | [熵界、两态手算和适用范围](replay/ch39-finite-routing-dimension-stability.md) · [Arb 复算](replay/ch39-finite-routing-dimension-stability.py) · [下载包](ch39-omega-math-replay.zip) |
+| 同一微温下，609 整路由的两个力读数需要多少普通等权态？ | 在角盒左端的 $x$ 和 $x/2$，同一每标记归一 $N=12789$，两力各用闭容差 $0.001$，精确最小维数为 $\lfloor we^{w+1}+w(w+1)^2\rfloor+2$，是首十二位为 133570406332、末十二位为 831058884653 的 421 位整数，约 $1.3357040633\times10^{420}$。两能级达到，谱由两读数选取。 | [完整整数与证明](replay/ch39-two-force-minimum-ordinary-trace.md) · [1690 位 Arb 复算](replay/ch39-two-force-minimum-ordinary-trace.py) · [任意维的一维极值判据](replay/ch39-routed-two-reading-state-bound.md) |
+| 同时要求对数迹读数时还有什么维数限制？ | 同一归一的两个对数迹各容许 $0.001$ 时，$\log_{10}D>405.24659$。同点对数迹与力各容许 $0.001$ 时，$\log_{10}D>830.37190$。 | [熵界与适用范围](replay/ch39-finite-routing-dimension-stability.md) · [Arb 复算](replay/ch39-finite-routing-dimension-stability.py) |
 | 有限路由后的完整迹还能由一个十九态温比复现吗？ | 每源预算 $M$ 时，归一化前的整数迹次数为 $21M^2$，正有理输入可精确求力。在任一开区间，十九态单温势都无法复现该力。$M=609$ 匹配一阶后的二阶差为 $1150920/4851240379$。原弧恢复界给出全有限预算的粗极小角盒。 | [整数迹、单温排除与弧角范围](replay/ch39-finite-routing-integer-trace.md) · [有理复算](replay/ch39-finite-routing-integer-trace.py) |
 | 十九态的各源预算允许自由分流时，等分能由有限谱推出吗？ | 系数一的路由相对熵与谱宽收缩使任意相位在参考半径的 6.8 纳周带内都有唯一 $P_{ba}=1/29$。有限等概标记与每汇壳复本的配分对所有标记数 $N$ 都有单侧误差界。 | [判据与制备](replay/ch39-free-source-routing.md) · [有理证书与穷举](replay/ch39-free-source-routing.py) |
 | 实际零点距十九态最优自由能有多远？ | 高度至 10¹⁰、非零角至 20 纳周，707 个双素数候选盒全部排除，至少一个相位误差严格大于 0.001 周。609 角盒的等权双素数自由能每源差严格大于 1.1257 × 10⁻²¹。有限路由下界与复本数无关。 | [推导与适用范围](replay/ch39-routed-two-prime-energy-gap.md) · [逐盒证书](replay/ch39-routed-two-prime-energy-gap.json) · [复算](replay/ch39-routed-two-prime-energy-gap.py) |
@@ -958,8 +959,7 @@ python3 ch39-proton-all-vacua-floor.py
                   另有更高编号通过较宽规范容差
                   29/21 加两素数 0.001 周门，排除高度 10^10 内的实际零点
                   宽至 20 纳周的两符号双门全部排除，609 角盒有严格每源自由能差
-                  609 路由固定角盒左端的 x，两读数 x 与 x/2 各容许 0.001 时，均匀普通热迹最少约需 1.3357040633 × 10^420 态，能级按两读数选取
-                  609 整路由两力各宽 0.001 仍要求普通等重 Gibbs 迹的 log10 D > 416.70936
+                  609 整路由在 x、x/2 的两力逐处容差 0.001，普通等权迹的精确最小维数是约 1.3357040633 × 10^420 的 421 位整数
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
