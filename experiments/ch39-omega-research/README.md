@@ -12,6 +12,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 两支质量与 CP 选角在同一实际零点上能满足精确相对相位吗？ | 正、负支采用各自闭窗，高度 \(10^{12}\) 内的 23 个连续候选全部由 Arb 排除。两支的全符号首次连续高度分别约为 \(9.2082\times10^9\)、\(1.7167\times10^{14}\)，均非零点。固定相对相位扰动 \(\pm10^{-6}\) 周时，\(10^{10}\) 内 1,413 个候选盒也全部排除。 | [推导与复算直推](replay/ch39-mass-cp-short-angle-height-screen.md) · [精确证书](replay/ch39-mass-cp-short-angle-height-screen.json) · [定宽证书](replay/ch39-mass-cp-short-angle-height-screen-perturbed.json) |
 | 同一高度的素数 2、3 相对钟怎样同时限制下型层级、CP 与规范角自由能？ | 正双投影消元至三次式。模型输入 $\rho=1/2500$、$J=3/100000$ 恰有两个可行余弦。609 角盒的每源同角自由能差分别大于 $6.265664082615344\times10^{-18}$ 和 $3.4124202864596\times10^{-20}$。高度至 $10^{10}$，八支整字计数排除同高度联合命中。 | [推导和适用范围](replay/ch39-two-prime-mass-cp-routing.md) · [有向证书](replay/ch39-two-prime-mass-cp-routing.json) · [复算](replay/ch39-two-prime-mass-cp-routing.py) |
 | 相同十九点壳的三个字符能否用实际双素数相位产生夸克 CP？ | 指定双秩一投影时，第 8,533,062,591 枚给出 $\lvert J\rvert\in(0.04494806,0.04494807)$。$z\ne1$ 时最轻下型列恒有两个等模分量，较 1 TeV 参考窗的最大单项模偏差严格大于 0.107。正温相位最优处最轻下型谱二重简并。 任意多个实权非相干等幅投影使整张 CKM 模矩阵有两条相等行。任意上型行排列后最大单项模偏差严格大于 0.374191310。 | [推导、相对与绝对相位误差及复算](replay/ch39-three-character-prime-clock-cp.md) · [任意相位数、全矩阵区间与破缺阈值](replay/ch39-three-character-antiunitary-ckm.md) |
+| 若每个素数源的逐行振幅可独立取非负值，预置一处源零点后能否实现下型 CKM？ | 自由相对相位可精确复现 1 TeV 中央矩阵。固定实际钟后，六枚已有规范窗的编号全部排除。第 8,533,062,591 枚距三处零位置的全部支至少 0.03324801095208 周。最接近的第 9,246,927,185 枚仍差逾 0.00140748770807 周。 | [充要条件与区间证书](replay/ch39-two-prime-schur-ckm.md) · [Arb 复算](replay/ch39-two-prime-schur-ckm.py) |
 | 完整 609 路由能否与中性磁线稳定同一个半径和 Wilson 角？ | 指定截断中，壁上一次标定 \((a,c)\) 后，在 6.899–6.8995 纳周角盒得正真空能严格联合局部极小，归一半径 Schur 补 \(>0.00034385\)。同系数的充分邻壁固定联络保留正极小。原规范流在移动半径盒的共同能标上全顶带极差 \(<0.000736\)。 | [证明与模型范围](replay/ch39-finite-routed-radion.md) · [Arb 复算](replay/ch39-finite-routed-radion.py) · [研究图](replay/ch39-finite-routed-radion.png) · [下载包](ch39-omega-math-replay.zip) |
 | 同一微温下，609 整路由的两个力读数需要多少普通等权态？ | 在角盒左端的 $x$ 和 $x/2$，同一每标记归一 $N=12789$，两力各用闭容差 $0.001$，精确最小维数为 $\lfloor we^{w+1}+w(w+1)^2\rfloor+2$，是首十二位为 133570406332、末十二位为 831058884653 的 421 位整数，约 $1.3357040633\times10^{420}$。两能级达到，谱由两读数选取。 | [完整整数与证明](replay/ch39-two-force-minimum-ordinary-trace.md) · [1690 位 Arb 复算](replay/ch39-two-force-minimum-ordinary-trace.py) · [任意维的一维极值判据](replay/ch39-routed-two-reading-state-bound.md) |
 | 同时要求对数迹读数时还有什么维数限制？ | 同一归一的两个对数迹各容许 $0.001$ 时，$\log_{10}D>405.24659$。同点对数迹与力各容许 $0.001$ 时，$\log_{10}D>830.37190$。 | [熵界与适用范围](replay/ch39-finite-routing-dimension-stability.md) · [Arb 复算](replay/ch39-finite-routing-dimension-stability.py) |
@@ -951,6 +952,7 @@ python3 ch39-proton-all-vacua-floor.py
 +-- 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
 |                 秩五轻谱有弱混合反常，保留的味群限制单重子数破坏算符
 |                 等权双素数的正双投影把下型质量层级、CP 与 609 角盒的路由自由能差联系起来
+|                 一处源零点与独立非负振幅给出唯一相位方程。实际双素数钟排除既有六枚规范候选
 |                 两个新短线窗与精确质量/CP 相对钟在高度 10^12 内无实际零点命中
 |                 待解：从同一作用推出质量比、混合角、选择定则与寿命
 +-- 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
