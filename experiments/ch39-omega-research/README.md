@@ -131,6 +131,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定原双钟 Wilson 角，只调顶初值与共同尺度，何时精确规范交汇？ | 对两种角号，绝对角在 [2.235, 2.236] 或 [6.824, 6.826] 纳周时，顶带两端各自在唯一的 D12 根处给出 D23 异号。逐实际零点选择顶初值时，稳定首钟闭集上的计重自然下密度至少为 5.88×10⁻¹²。高度一亿以内两条认证角带无命中。 | [严格端点区间、证明与复算](replay/ch39-fixed-angle-top-exact-gauge-density.md) · [有向证书](replay/ch39-fixed-angle-top-exact-gauge-density.json) |
 | 原固定双素数核能否在同一实际零点取得精确规范交汇和完整 1 TeV 味盒？ | 在稳定首钟闭门内，逐编号选择顶初值和公共尺度。中、低支闭窗的计重密度下界分别为 $4.213843584231345\times10^{-15}$、$4.93561284224457\times10^{-16}$。高度一亿内的 248,008,025 个计重编号均未进入新角窗。 | [同编号证明与有限排除](replay/ch39-fixed-kernel-exact-gauge-flavor.md) · [有理证书](replay/ch39-fixed-kernel-exact-gauge-flavor.json) · [复算](replay/ch39-fixed-kernel-exact-gauge-flavor.py) |
 | 两枚外支实际零点固定自身 Wilson 角后，能否通过调顶初值精确交汇？ | 第 2,852,211,511 枚在顶带两端的残差严格异号，存在精确三规范交汇。第 1,665,780,304 枚在整个顶带的残差严格为负。绝对角在 [93.405, 93.423] 纳周的两有号闭带均可逐角调顶输入。两枚具名点的自然双素数味筛与 609 真空仍由原证书排除。 | [有向区间、证明与复算](replay/ch39-outer-actual-zero-exact-gauge.md) · [证书](replay/ch39-outer-actual-zero-exact-gauge.json) |
+| 固定 1 TeV 顶初值和电弱中心，两枚实际外支能否共用强输入？ | 第 2,852,211,511 枚与第 1,665,780,304 枚在表 2 的整个 $g_3$ 边际带及原物理窗内各有唯一交汇。所需强输入分别约为 1.058299478 与 1.058306927，严格相距超过 0.00000744649，即使两枚各自取不同的交汇尺度也无法共用。 | [全带证明与输入出处](replay/ch39-outer-actual-zero-strong-calibration.md) · [Arb 复算](replay/ch39-outer-actual-zero-strong-calibration.py) · [有向证书](replay/ch39-outer-actual-zero-strong-calibration.json) |
 | 第 2,852,211,511 枚的精确三规范交汇与五表示三手征零模能否在同一个有限格上成立？ | 每个充分细的原五步格用该零点的固定双钟。十二行热权误差至多 $10^{-10}$ 时，移动根处的残差变化小于 $2.899\times10^{-7}$，较窄顶带两端保留异号。逐格选顶初值和时标，任何聚点均为连续交汇。 | [同格证明](replay/ch39-outer-same-grid-gauge-budget.md) · [有理复算](replay/ch39-outer-same-grid-gauge-budget.py) · [误差预算](replay/ch39-outer-same-grid-gauge-budget.json) |
 | 固定第 2,852,211,511 枚的 Wilson 角后，原五塔模型的规范交汇是否唯一？ | 完整顶带的约化残差导数在 [−0.021753364495554, −0.020650490002625]。 唯一顶初值在 (0.8621062783, 0.8621062787)，原中心 0.8616 的残差约为 1.074×10⁻⁵。 | [变分与尾项证明](replay/ch39-outer-actual-zero-gauge-uniqueness.md) · [Arb 复算](replay/ch39-outer-actual-zero-gauge-uniqueness.py) · [有向证书](replay/ch39-outer-actual-zero-gauge-uniqueness.json) |
 | 同一外支编号的味读数能否确定规范流的顶初值？ | 第 2,852,211,511 枚的双素数和六边味读数都只使用上型质量轴。独立取表 2 中心 0.8616 时，唯一 D12 根处的 D23 严格为正，全物理窗无精确交汇。规范异号证书给出开区间 (0.86198,0.86213) 内的交汇输入，两案可保有完全相同的味读数。 | [输入审计、证明与复算](replay/ch39-outer-top-input-identifiability.md) · [有向证书](replay/ch39-outer-top-input-identifiability.json) |
@@ -1008,6 +1009,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 固定两档模型的低、中支角带内可逐编号调顶初值取得精确交汇。
 |                 在 U_0.005 上认证计重下密度至少 5.88 × 10^-12，首个命中编号待定
 |                 外支第 2,852,211,511 枚固定自身双钟，可调顶初值使三规范精确交汇。第 1,665,780,304 枚全顶带排除
+|                 固定顶和电弱中心时，两枚外支均可在原边际带内分别调强输入，各有唯一交点，所需强输入相距逾 7.44649 × 10^-6
 |                 原两档物质势的五循环绕行下界为 6.45261。真实等权双素数 609 路由排除低角正支与两枚外支
 |                 待解：从原作用同时推出 10^13 至 10^17 GeV 交点和希格斯极点质量
 +-- 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
