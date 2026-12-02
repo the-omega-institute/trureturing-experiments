@@ -241,6 +241,449 @@ Pell 的 \(U=17/18\) 四地址图有 24 个十二态分量。
 树界中 \(c_N\) 换成 \(c_N/R_*\)，同样的全源 \(\Theta(L_n)\) 和渐近上下系数成立。
 仅逐点正有限时不宣称该全局速率。
 
+<a id="native-finite-joint-clock"></a>
+
+## 有限联合钟读数与原谱律稳定性 / Finite joint clocks and original-law stability
+
+完整 Pell 轨道的三个时长类别，在一个明示的双路制备模型中给出非负的总体差值
+\(J\)。它精确为零当且仅当两路有限绝对速率几乎处处相等。若两边缘都是原完整
+四中心谱律 \(\mu\)，则小 \(J\) 控制原速率的截断平均距离；在另列的
+\(T_\mu(R)\sim K\log R/R\) 尾输入下，最坏距离恰为
+\(\log\log(1/\varepsilon)/\log(1/\varepsilon)\) 阶。
+这里的“有限”指有限个精确总体概率，有限样本须另付制备、筛选与误差成本。
+这是 **MODEL 内的条件书面定理**，不把一条持久路径变成任意双路制备。
+
+Three duration categories on the complete Pell orbit give a nonnegative
+population defect \(J\) in an explicitly supplied two-copy comparison model.
+Its exact zero set is equality of the two finite absolute rates almost surely.
+With both marginals equal to the original four-center law \(\mu\), a cutoff
+bound controls their truncated mean distance. Conditional on the separately
+stated tail \(T_\mu(R)\sim K\log R/R\), the worst distance has matching
+logarithmic order. A finite list of exact probabilities is a population
+observable; a finite sample requires the preparation and error contract below.
+
+### 原律、几何与源码对应 / Original law, geometry and source correspondence
+
+保持原中心先行的四分量制备。以 \(p_j\ge0\)、\(\sum_{j=1}^4p_j=1\)
+表示原四个中心概率，\(u_j\in\mathbb R\) 表示原有限中心，公共宽度为
+原 \(a=10^{-5}\)。以下推导也适用于任意另行固定的 \(a>0\)，却不替换原参数。
+\(o\) 遍历全部带号解析出现，含每个重数副本；定义
+\[
+ Z_j=\sum_o\frac{a}{a^2+(u_j-\gamma_o)^2},\qquad
+ p(j,o)=\frac{p_j}{Z_j}\frac{a}{a^2+(u_j-\gamma_o)^2},\qquad
+ p_{\rm occ}(o)=\sum_{j=1}^4p(j,o),\quad
+ \mu=(o\mapsto|\gamma_o|)_*p_{\rm occ}.
+\]
+每个 \(Z_j\) 单独归一，不合并成一个混合归一量。若正高度 \(t\) 的解析重数为
+\(m_t\)，原子质量严格为
+\[
+ \mu\{t\}=m_t\sum_{j=1}^4\frac{p_j a}{Z_j}
+ \left[\frac1{a^2+(u_j-t)^2}+\frac1{a^2+(u_j+t)^2}\right].
+\]
+两个符号都保留；不要求零点简单。原四中心数值表并未在此重新认证，
+\((p_j,u_j,Z_j)\) 保持原索引的符号输入，不能从单中心例子或某个概率下界反推它们。
+
+Keep the original center-first mixture with its four individual normalizers,
+all signed occurrences and every analytic multiplicity. The formulas define
+the original absolute-rate marginal, rather than a history posterior or a
+finite shell catalog. The original numerical center/weight tuple and effective
+counting constants remain unverified here. Each fixed \(Z_j\) is positive and
+finite: positivity is immediate, and the counting input below makes the
+paired kernel sum converge. Summing \(p(j,o)\) gives total mass one.
+
+本节的定义对应以下固定源码；这些对象的角色不同。
+The immutable definitions used here have the following distinct roles.
+
+| 对象 / Object | 固定来源与适用内容 / Fixed source and use |
+| --- | --- |
+| \(p_{\rm occ},\mu,Z_j\) | books `dc69d9bd9dd58b15e856cb3268d36bbe4b16c704` 的 [完整带号 Poisson 制备及四中心记号](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)；原中心/宽度/各归一量保持，不移植其他先验。 |
+| \(q,\eta,O_P,D_O,K_z\) | 同版 [H.2.1 原生核与后验](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)，及本报告“实际几何、符号与载体”的完整 Pell 直方图；带号守卫、全部地址重数与高度制备保持。 |
+| 原 C19 仪器 / Original instrument | experiments `3caa04c6b714a198de53da763dca0ce12d855a6e` 的 [源能量与算子三角定义](https://github.com/the-omega-institute/trureturing-experiments/blob/3caa04c6b714a198de53da763dca0ce12d855a6e/experiments/ch39-omega-research/replay/ch39-active-native-matter.py)，及本报告下文的有序滤波证明；复用其完整逆对效应，不改写仪器。 |
+| 历史识别与稳定性 / History and stability | 上述 books 版的 [原始钟历史](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)与 [固定校准的指数比较](https://github.com/the-omega-institute/trureturing-books/blob/dc69d9bd9dd58b15e856cb3268d36bbe4b16c704/books/omega-unification/zh/appendix-a-actual-normal-frame-dynamics.md#ou-rh-mark-persistence-stability)；复用概率比、无限历史及尾部分割/子质量交换思想，不重复计为新结果。 |
+
+取已定义的 \(O_P=G\cdot(1,0,2,2)/3\)，固定已知 \(\kappa>0\) 及原权函数在
+全部八个合法桶上的有限严格正值。沿用前表的 \(n_u\)，写
+\[
+ A_u=n_uw(u),\qquad W_P=\sum_{\text{全部八桶 }u}A_u,\qquad
+ D_P(z)=\sum_{\text{全部八桶 }u}A_uu^z,\quad z=\kappa\lambda.
+\]
+所有 64 地址槽仍在原严格守卫 \(0<q\cdot g_aq<1\) 下处理；本轨道恰有
+40 条合法地址。三个被读类别为
+\[
+ \begin{array}{c|ccc}
+  \text{类别/category}&B&M&L\\\hline
+  u&8/9&2/3&1/2\\
+  n_u&2&8&2\\
+  t_u=-\log u&\log(9/8)&\log(3/2)&\log2
+ \end{array}
+\]
+最大合法重叠仍是 \(U=17/18\)，不属于这三个桶。
+原 \(X\)、\(o\)、场类 \(h\)、\(H=L_2(X)\) 与壳截点各有原含义；
+\(m_X(h)\)、\(\rho_X\) 的逆温度仍为 \(1/540\)。轨道高度 \(h(O_P)=3\)
+不是场标签 \(h\)。原 \(\nu,\eta,p_{\rm occ},m_X,\rho_X\) 及各归一量均保留。
+
+Use the already established complete eight-bucket Pell histogram. The three
+categories above share its full denominator \(D_P\); the other five buckets
+are still present. In particular \(B\) is not the largest overlap. Fix the
+same known gain and positive finite weights throughout both the upper and
+lower results. The shell, occurrence, native geometry, classical field and
+quantum state retain their original meanings and preparation factors.
+
+### 完整效应与共同制备 / Complete effects and joint preparation
+
+复用下文的 \(M_j,C_\pm,A_\pm\)，其正性使用原
+\(0\le H\le36I\)、\(0\le E_r\le72\) 及 \(1/540\) 的共同包围。
+保持非对易乘法次序，单位酉因子相邻约去后恰有
+\[
+ A_+^*A_++A_-^*A_-
+ =M_0^{-1/2}(C_++C_-)M_0^{-1/2}=I.
+\]
+原先以 \(2K_z(q,a)\) 选择无序逆对。正交性给
+\(q\cdot g_a^{-1}q=q\cdot g_aq\)，故两向有相同守卫、重叠及时长。
+将该桶的全部逆对相加，其输入效应严格为
+\[
+ F_u(z)=f_u(z)I,\qquad f_u(z)=\frac{A_uu^z}{D_P(z)},\qquad
+ \sum_{\text{全部八桶 }u}f_u(z)=1.
+\]
+这对每个当前场类及每个归一量子输入成立，也逐块适用于相关的 \(h\)/C19 状态。
+共轭置换原字母表使完整直方图在 \(O_P\) 上恒定。这里没有断言单个地址的效应为标量。
+
+The existing ordered instrument has a complete inverse-pair effect equal to
+the identity. Multiplying by its actual pair-selection probability and summing
+all inverse pairs at overlap \(u\) gives precisely \(f_uI\). This is valid
+blockwise for correlated field/quantum inputs; scalar effects also remain
+scalar after tensoring with any reference. Conditional outputs and addressed
+histories may still change. No square roots are commuted in this argument.
+
+双路比较的制备合同如下：供给一个有限正速率对的共同概率律 \(\Pi\)，
+以同一个试验标签配对两路记录；条件于速率和初始几何，执行两个原局部完整仪器的
+乘积操作。初始 \(q_1,q_2\) 独立取自原 \(\eta\)，并与 \(\Pi\) 独立。
+两路各保留原归一的壳与内部制备。即使内部输入相关或纠缠，乘积桶效应仍为
+\(f_u(\kappa\lambda_1)f_v(\kappa\lambda_2)I\)，故以下条件概率仍成立。
+这种局部乘积操作和非对角 \(\Pi\) 的供给都是额外 **MODEL 前提**；
+只给出两个边缘律不能代替联合制备。原同一路径始终持有同一 \(o\)，只提供对角速率比较。
+
+The comparison contract supplies one rate-pair law and the product of the two
+complete local instruments, with a shared trial association. Native geometry
+draws are independent original \(\eta\) draws, independent of the rate pair.
+The scalar tensor-product effect makes conditional bucket probabilities factor
+even for correlated or entangled internal inputs. This is an assumption about
+the joint operation, beyond specifying two marginal sources. One persistent
+source path alone supplies the diagonal case, rather than arbitrary couplings.
+
+只按初始完整射线识别 \(\mathcal H_P=\{q_1,q_2\in O_P\}\)，其实际质量为
+\[
+ \eta_P=\eta(O_P)=\frac{288\,3^{-6}}{Z_\eta}>0,\qquad
+ r_P=\Pr(\mathcal H_P)=\eta_P^2.
+\]
+该事件在上述合同下与速率对独立，故不重标 \(\Pi\)。每路从历元零切口出发，
+只读首条完整已完成指令的原始时长 \(\tau=-\log u\)，无需读出潜在速率或地址。
+若用相邻完整射线重建，则 \(u=|q_0\cdot q_1|\) 来自原正守卫，不将负边合法化。
+单个终端体坐标或 Hopf 读数尚未提供这个读出合同。Hurwitz 的 \(q=1\) 分量
+只有 \(u=1/2\)，不能将本诊断无条件推广到全 \(\eta\)。
+
+The actual geometry herald has mass \(r_P\), not one. Its independence leaves
+the rate-pair law unchanged. Record the first complete instruction after each
+stipulated epoch-zero cut, using the original raw duration or the full
+consecutive-ray record. No latent rate measurement is required. A terminal
+body/Hopf observation alone has not been shown to implement this readout.
+The original positive Hurwitz mass remains in the source; that single-duration
+component does not provide this three-category diagnostic.
+
+### 三个联合格的平方恒等式 / The square from three joint cells
+
+令 \(P_{uv}=\Pr(u\text{ 在左},v\text{ 在右}\mid\mathcal H_P)\)。所有格都来自
+上述同一个联合制备，因而
+\[
+ P_{uv}=\int f_u(\kappa\lambda_1)f_v(\kappa\lambda_2)\,d\Pi,
+ \quad b(\lambda)=f_B(\kappa\lambda),\quad
+ \alpha_M=\frac{A_M}{A_B}=\frac{4w(2/3)}{w(8/9)},\quad
+ \alpha_L=\frac{A_L}{A_B}=\frac{w(1/2)}{w(8/9)},\quad
+ c=\kappa\log(4/3)>0.
+\]
+完整分母只在概率比中约去。由 \(u_M/u_B=3/4\)、\(u_L/u_B=9/16\)，
+\(f_M=\alpha_Mbe^{-c\lambda}\)、\(f_L=\alpha_Lbe^{-2c\lambda}\)。直接展开即得
+\[
+ \boxed{\quad
+ J(\Pi):=\frac{P_{LB}+P_{BL}}{2\alpha_L}-\frac{P_{MM}}{\alpha_M^2}
+ =\frac12\int b(\lambda_1)b(\lambda_2)
+       (e^{-c\lambda_1}-e^{-c\lambda_2})^2\,d\Pi\ge0 .\quad}
+\]
+两项有向格 \(LB,BL\) 都不可省略；不要求 \(\Pi\) 可交换。
+每个有限速率上的 \(b>0\)，且指数严格单调；有界非负被积函数的积分为零
+当且仅当它几乎处处为零。所以
+\[
+ J=0\quad\Longleftrightarrow\quad
+ \Pi\{\lambda_1=\lambda_2\}=1.
+\]
+这一步不要求同边缘；同一原 \(\mu\) 边缘用于后面的稳定性。
+已知共同 \(\kappa\) 才把有效标记相等解释为绝对速率相等；未知不同增益时不适用。
+
+Both directed cells and the \(MM\) cell refer to one joint law. Substitution
+gives the displayed square without exchangeability or marginal assumptions.
+It is bounded and strictly positive off the rate diagonal, proving the exact
+zero characterization. The diagonal coupling has \(J=0\); independent original
+rates have \(J>0\), since \(\mu\) has more than one rate. Equal absolute rates
+still do not identify signs, repeated occurrences or center labels.
+
+虽然 \(P_{BB}=\int b_1b_2\,d\Pi>0\)，除以它会换成
+\(d\Pi_{BB}=b_1b_2\,d\Pi/P_{BB}\)，其边缘一般不再是 \(\mu\)。
+本节保持未作该归一的 \(J\)。全部合法类别在每个有限速率下都有正概率，
+因此有限随机记录或经验 \(\widehat J=0\) 不证明精确总体为零；
+既有有限记录不识别与无限历史识别结论仍按其原条件使用。
+
+Dividing by \(P_{BB}\) would introduce a tilted pair law and an additional
+small denominator. It preserves the zero set but generally changes both
+marginals. The present theorem uses the unnormalized defect. Its population
+rigidity supplies no zero-error finite-record certificate and no closure of
+the joint field/C19 histories.
+
+### 原边缘的全截止界与误差成本 / Original-marginal bound and error costs
+
+现在要求 \(\Pi\) 的两个边缘严格都是上述原 \(\mu\)。对每个 \(R>0\) 定义
+\[
+ T_\mu(R)=\mu((R,\infty)),\quad
+ D(\Pi)=\int\min(1,|\lambda_1-\lambda_2|)\,d\Pi,\quad
+ b_0=\frac{A_B}{W_P}>0,\quad d=\kappa\log(17/16)>0,\quad
+ \beta_R=b_0e^{-dR}.
+\]
+因为 \(D_P(\kappa\lambda)\le W_PU^{\kappa\lambda}\)，当 \(0<\lambda\le R\)
+时 \(b(\lambda)\ge\beta_R\)。在两速率均不超过 \(R\) 的事件上，均值定理给
+\(|e^{-c\lambda_1}-e^{-c\lambda_2}|\ge ce^{-cR}|\lambda_1-\lambda_2|\)。
+将它代入平方恒等式，再用 Cauchy–Schwarz；补事件由原两边缘的并集界控制，得到
+\[
+ \boxed{\quad
+ D(\Pi)\le\min\left\{1,\;2T_\mu(R)
+       +\frac{\sqrt{2J(\Pi)}e^{cR}}{c\beta_R}\right\}
+ =\min\left\{1,\;2T_\mu(R)
+       +\frac{\sqrt{2J(\Pi)}}{b_0c}e^{(d+c)R}\right\}.\quad}
+\]
+这是所有原边缘耦合、每个有限 \(R>0\) 的界，不需要速率二阶矩。
+\(\beta_R\) 使用全部八桶的 \(W_P\)，没有任意正权族上的已知统一正常数。
+
+For every coupling of the fixed original law, the displayed cutoff inequality
+follows from a lower bound on the bucket probability and on the exponential
+slope inside \((0,R]^2\). The square controls the truncated second moment there;
+Cauchy–Schwarz controls its first moment. Outside, the two original marginals
+give probability at most \(2T_\mu(R)\). No tail renormalization, history
+posterior, global second moment or uniformity over arbitrary weights is used.
+
+若条件格的绝对概率误差分别不超过 \(e_{LB},e_{BL},e_{MM}\)，则
+\[
+ |\widehat J-J|\le e_J:=\frac{e_{LB}+e_{BL}}{2\alpha_L}
+                      +\frac{e_{MM}}{\alpha_M^2}.
+\]
+在此误差保证下可用 \(J_{\rm up}=\max(0,\widehat J+e_J)\) 代入上界。
+若 \(\widehat J+e_J<0\)，则误差保证或模型前提不相容，不能将截零当作通过。
+对于包含几何事件的原始格质量 \(Q_{uv}=r_PP_{uv}\)，同一线性式给
+\(J_{\rm raw}=r_PJ\)；误差先按原始格传播，再除以真实 \(r_P\)。
+仅有认证下界 \(r_->0\) 时，使用
+\(J_{\rm up}=\max(0,\widehat J_{\rm raw}+e_{\rm raw})/r_-\)。
+若读出的 herald 质量也有误差，\(r_-\) 必须包含该误差。
+
+Absolute cell errors propagate with the displayed inverse coefficients. Raw
+herald-inclusive scores estimate \(r_PJ\), so their error must also be divided
+by the true herald mass or a certified positive lower bound. Uncertainty in
+the coefficients requires its own propagated error bound; positivity alone
+does not calibrate them. A negative upper endpoint contradicts the asserted
+model/error event rather than certifying a negative square.
+
+统计结论另假设：各次试验是 **iid 完整双路制备**，每次重新供给同一个 \(\Pi\)
+及上述独立几何，并有给定的制备、herald、读出和系统误差界。
+在 \(N\) 次独立成功 herald 后，单次得分
+\[
+ Y=\frac{\mathbf1_{LB}+\mathbf1_{BL}}{2\alpha_L}
+       -\frac{\mathbf1_{MM}}{\alpha_M^2}
+ \in[-\alpha_M^{-2},(2\alpha_L)^{-1}]
+\]
+的均值为 \(J\)。以概率至少 \(1-\delta_{\rm fail}\)，其样本均值误差至多
+\[
+ \left[\alpha_M^{-2}+(2\alpha_L)^{-1}\right]
+ \sqrt{\frac{\log(2/\delta_{\rm fail})}{2N}}.
+\]
+获得这 \(N\) 次成功的期望完整尝试数为 \(N/r_P\)，还须加入已给定的系统误差。
+同一持久速率对的多次历元不是重新抽取 \(\Pi\) 的 iid 制备。
+八桶最小相邻时长间隙为 \(\log(17/16)\)；严格小于其一半的已知绝对时长误差
+足以正确按最近类别归桶，否则须把误分概率纳入格误差。
+每路首历元时长至多 \(\log(9/2)\)，却没有由此得到实验室时间或准备能量成本。
+
+Under iid complete paired preparations, accepted heralded scores are iid
+with the stated bounded range, so the displayed Hoeffding bound applies.
+The expected number of full attempts is \(N/r_P\). Repeated epochs at one
+persistent latent pair do not meet this sampling premise. Calibrated bucket,
+herald and preparation errors must be included; the duration-gap condition
+is one sufficient readout contract, not a demonstrated detector performance.
+Native duration bounds do not supply a laboratory-time conversion.
+
+例如要保证 \(D\le\delta_D\)，可选具有有效原尾上界的 \(R\)，使
+\(2T_\mu(R)\le\delta_D/2\)，并认证
+\[
+ J_{\rm up}\le\frac{b_0^2c^2\delta_D^2}{8}e^{-2(d+c)R}.
+\]
+这显示大截止处所需绝对得分精度会指数变小；样本得分误差按 \(N^{-1/2}\) 缩小，
+另乘实际 herald 成本。正权、尾渐近或再多样本都不能消除未校准的系统误差底。
+
+The sufficient tolerance above makes the precision cost explicit. To use it
+at finite \(R\), one needs an effective upper bound for the original tail,
+calibrated coefficients and readout/systematic errors. A symbolic asymptotic
+does not provide those numerical inputs, and more samples cannot remove an
+uncontrolled systematic floor.
+
+### 原原子边缘下的匹配阶 / Matching order with the original atomic marginals
+
+分别声明正高度计数输入
+\(N_+(T)=\sum_{0<t\le T}m_t
+=\frac{T}{2\pi}(\log(T/(2\pi))-1)+\frac78+O(\log T)\)。
+复用前面的 Abel 推导，对各中心先配对两个符号，得
+\[
+ \begin{split}
+ T_\mu(R)&=\sum_{j=1}^4\frac{p_ja}{Z_j}
+   \sum_{t>R}m_t\left[\frac1{a^2+(u_j-t)^2}+\frac1{a^2+(u_j+t)^2}\right]\\
+ &=K\frac{\log(R/(2\pi))+1}{R}
+       +O_{\rm original}\!\left(\frac{\log R}{R^2}\right),\qquad
+ K=\frac a\pi\sum_{j=1}^4\frac{p_j}{Z_j}>0.
+ \end{split}
+\]
+因为每个配对核为 \(2t^{-2}+O_{a,u_j}(t^{-4})\)，只须线性合并原四个归一分量。
+边界项仍是 \(-N_+(R)/R^2\)，严格排除 \(R\) 处的全部重数。
+RH 输入只给实际零点的临界线身份，计数与 Abel 步骤是另外的输入及推导。
+本定理甚至只须单独假设 \(T_\mu(R)\sim K\log R/R\)，不需要有效数值余项。
+
+The right-continuous counting formula is a separate analytic input. Pairing
+the two signs at each center and applying the preceding Abel argument gives
+the original four-center tail above, with every normalizer retained. Its
+strict open endpoint excludes all multiplicity at \(R\). The matching-order
+theorem needs only the conditional tail asymptotic with fixed \(K>0\), not
+an effective numerical counting constant or a new evaluation of the zeros.
+
+固定 \((\mu,O_P,\kappa,w)\)，定义
+\[
+ M_\mu(\varepsilon)=
+ \sup_{\substack{\Pi\text{ 的两边缘均为 }\mu\\J(\Pi)\le\varepsilon}}D(\Pi).
+\]
+存在依赖这一固定元组的 \(0<C_1\le C_2<\infty\) 和
+\(0<\varepsilon_0<e^{-1}\)，使对每个 \(0<\varepsilon<\varepsilon_0\)，
+\[
+ C_1\frac{\log\log(1/\varepsilon)}{\log(1/\varepsilon)}
+ \le M_\mu(\varepsilon)\le
+ C_2\frac{\log\log(1/\varepsilon)}{\log(1/\varepsilon)},\qquad M_\mu(0)=0.
+\]
+上界令 \(L_\varepsilon=\log(1/\varepsilon)\)、
+\(R=L_\varepsilon/[4(d+c)]\)。全截止界的中间项至多
+\(\sqrt2\,\varepsilon^{1/4}/(b_0c)\)，原尾为 \(O(\log L_\varepsilon/L_\varepsilon)\)，
+故一致控制所有上述耦合。
+
+For the fixed tuple, the displayed two-sided inequality is the precise
+matching-order assertion, for every sufficiently small positive epsilon.
+The cutoff choice gives the upper bound uniformly over all couplings with
+the two original marginals. It asserts neither an optimal leading coefficient
+nor constants uniform over changing weights, gains, centers or geometries.
+
+下界必须由一个同时满足原边缘和两项估计的耦合给出。对充分大的 \(R>1\)，置
+\[
+ I_R=(R,2R],\quad H_R=(3R,4R],\quad
+ s_R=\min\{\mu(I_R),\mu(H_R)\},\qquad
+ \alpha_R=\frac{s_R}{\mu(I_R)}\mu|_{I_R},\quad
+ \beta_R=\frac{s_R}{\mu(H_R)}\mu|_{H_R}.
+\]
+原尾输入给
+\(\mu(I_R)\sim(K/2)\log R/R\)、\(\mu(H_R)\sim(K/12)\log R/R\)，
+故 \(s_R\sim(K/12)\log R/R>0\)。记 \(\Delta(t)=(t,t)\)，定义
+\[
+ \Pi_R=\Delta_*(\mu-\alpha_R-\beta_R)
+       +\frac{\alpha_R\otimes\beta_R+\beta_R\otimes\alpha_R}{s_R}.
+\]
+两子测度支撑不交且均不超过原 \(\mu\)，各质量为 \(s_R\)，所以此式非负、总质量一。
+两个乘积项分别恢复每边被移走的子质量；对每个实际高度原子 \(t\)，行质量恰为
+\[
+ \mu\{t\}-\alpha_R\{t\}-\beta_R\{t\}
+  +\alpha_R\{t\}+\beta_R\{t\}=\mu\{t\},
+\]
+列质量同样。允许分割原子的概率质量，不将不等重原子当作等重的不可分对象交换。
+对这个同一个 \(\Pi_R\)，所有非对角点相距大于 \(R>1\)，且两速率都大于 \(R\)，
+\(0<b\le1\)，因而
+\[
+ D(\Pi_R)=2s_R,\qquad J(\Pi_R)\le s_Re^{-2cR}.
+\]
+对每个充分小的 \(\varepsilon\)，取 \(R=L_\varepsilon/(2c)\) 即有
+\(J(\Pi_R)\le\varepsilon\)，同时 \(D(\Pi_R)\) 为所述下界阶。
+
+For the lower bound, scale the restrictions of the actual atomic law on two
+separated annuli to equal submass, leave the residual diagonal, and cross-couple
+those two submeasures. The displayed row and column calculations preserve
+each original atom exactly, including unequal atom masses. This same coupling
+has \(D=2s_R\) and \(J\le s_Re^{-2cR}\). The stated choice of \(R\) therefore
+gives an admissible lower example for every sufficiently small epsilon,
+without simplicity, local spacing estimates or a continuous surrogate law.
+
+若还保留中心、符号与每个出现标签，在每对高度条件下以原
+\(p(j,o)/\mu\{|\gamma_o|\}\) 分别提升两侧标签。对耦合的精确原行/列求和，
+每侧即恢复原 \(p(j,o)\)。这是概率耦合的数学构造，不是已实现的物理制备。
+固定 \(d=\kappa\log(17/16)>0\) 不能被删去；把 \(B\) 当成最大桶、
+换成三桶归一或使用 \(BB\) 后验都会改变本题。此处只保留匹配阶，不给最优常数。
+
+Lifting each height using its original conditional center/sign/occurrence
+law preserves the full label marginals as well. This is a mathematical
+disintegration, with no demonstrated apparatus for preparing it. The actual
+Pell value \(d>0\) remains in the upper bound. All estimates concern one fixed
+source and complete histogram; no sharp-constant or physical-preparation
+claim is added.
+
+### 历元切口的必要性 / Why the epoch cut matters
+
+换成保持分量边缘 \(\mu\) 的平稳随机时刻切口时，固定速率 \(\lambda\) 的
+跨切口完整区间被时长偏置：
+\[
+ \overline t(\lambda)=\sum_{\text{全部八桶 }u}t_uf_u(\kappa\lambda)>0,
+ \qquad g_u(\lambda)=\frac{t_uf_u(\kappa\lambda)}{\overline t(\lambda)}.
+\]
+取对角速率律 \(\Delta_*\mu\) 和条件于速率的独立局部平稳相位。
+令 \(\ell=\log(4/3)\)，则 \(t_M=t_B+\ell\)、\(t_L=t_B+2\ell\)。
+对这些跨切口类别仍使用原 \(\alpha_L,\alpha_M\) 的同一公式，得到
+\[
+ J_{\rm straddle}
+ =\int\frac{b(\lambda)^2e^{-2c\lambda}}{\overline t(\lambda)^2}
+       (t_Lt_B-t_M^2)\,d\mu
+ =-\ell^2\int\frac{b(\lambda)^2e^{-2c\lambda}}
+                    {\overline t(\lambda)^2}\,d\mu<0.
+\]
+积分有限，因为固定轨道最小时长 \(\log(18/17)>0\)。这是同原速率边缘的
+明确反例：历元恒等式不可直接移植到随机实验室切片。
+若没有开始/年龄记录，切口后首完成只报告余时 \(R_0\)，其条件生存律是
+\[
+ \Pr(R_0>r\mid\lambda)
+   =\frac{\sum_u(t_u-r)_+f_u(\kappa\lambda)}{\overline t(\lambda)}
+   \quad(r\ge0),
+\]
+不是离散完整时长律。全局 Palm 制备还把速率边缘改为正比于
+\(\mu(d\lambda)\overline t(\lambda)\)，须与保持分量边缘的平稳律分别处理。
+
+At a component-preserving stationary cut, complete straddling intervals have
+the length-biased law \(g_u\). Even a diagonal original rate coupling then
+gives the strictly negative value above with the unchanged epoch coefficients.
+This explicit counterexample blocks automatic transfer to a stationary cut.
+Without its start/age record, the first completion reports a residual with
+the displayed survival law. A global Palm preparation also tilts the rate
+marginal by its mean duration. These are distinct sampling measures.
+
+有限联合钟只比较所列观察下的绝对速率，不决定原量子态、指定地址历史、
+壳后验、能量选择、体弧长或实验室钟。同源 \(o\) 与 \(X\) 不因速率相等而相同；
+完整场标签 \(h\) 不能由桶读数擦除。下文的非标量地址效应与返回超额保留其全部约束。
+冻结的 `D5.S3.Zeros.GRH.riemannHypothesis : RiemannHypothesis` 只用于源零点身份；
+一般 C19 正性不是 RH 证明方法。这些书面证明没有新的 Lean 应用、核验证、
+冻结、strict 或物理证书。共同作用、制备与物理读出，以及四个物理方向在同一
+动力学中的共同实现仍未闭合。
+
+The finite joint clock compares absolute rates under its stated observation.
+It does not determine signed occurrences, shell records, full field/quantum
+states, addressed histories, energy, body arc length or laboratory time.
+The existing non-scalar effects and return excess still obstruct clock-only
+closure. The frozen RH input supplies the critical-line identity; generic
+C19 positivity is not an RH proof method. No new formal verification, effective
+numerical certificate or physical common realization follows. The common
+action, preparation, readout and simultaneous four-direction realization
+remain open.
+
 ## 零极限投影的实际反例
 
 在同一带号 Pell 轨道定义 \(P_U=M_U/4\)，其中 \(M_U\) 为四地址计数算子；
