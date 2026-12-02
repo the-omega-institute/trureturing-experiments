@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 固定等幅两臂的有限 Haar 相位积分能否选中六枚实际 Wilson 角？ | 原 $\lambda=5\times10^{-8}$ 下，低、中四枚各有唯一 $\tau>0$，其实际绝对角是自身固定联络短线圆的唯一极小绝对角。两枚外支对每个 $\tau>0$ 均有向零降能方向。四枚的共同 $\tau$ 尚待确定。 | [条件配分、全圆证明和 Arb 证书](replay/ch39-two-arm-finite-haar-wilson.md) |
 | 实际零点与同编号平滑高度给两臂 Wilson 干涉的低能权带来多大差异？ | 在除以 $T$ 的尺度上，严格递减多项式权重在每个固定素数幂载频有严格正的 Poisson 核偏差，混合质因子载频的极限为零。按编号平均后差在 $1/\log T$ 尺度，低能权的有限阶系数可精确复算。 | [逐谐波证明与有理复算](replay/ch39-two-arm-prime-power-energy-bias.md) |
 | 六枚实际零点在等幅两臂的自由素数相位上能否驻定？ | 固定 p=2、零偏移和原势独立于素数相位。对 $1\le\lvert\ell\rvert\le2^{53}$ 的全部有号绕数，两种到整数格的距离都严格大于 $12096177\,2^{-80}$ 周。 | [两种驻点条件、24 行整数证书及复算](replay/ch39-six-zero-two-arm-stationarity.md) |
 | 三十个整数载频在六枚实际零点的等幅两臂自由相位上能否驻定？ | 对每个 $2\le m\le31$ 和 $1\le\lvert\ell\rvert\le2^{53}$，两个闭窗计数均为零。 相位弧度导数绝对值严格大于 $0.0048\,2^{-72}\lvert\lambda\rvert$。 | [统一有限界与单文件复算](replay/ch39-thirty-carrier-wilson-stationarity.md) |
