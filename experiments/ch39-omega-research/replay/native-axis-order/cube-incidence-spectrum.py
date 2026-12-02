@@ -3,11 +3,12 @@
 # dependencies = ["sympy==1.14.0"]
 # ///
 """Check exact witnesses and the mixed-sign exclusions for cube incidences."""
+from collections import Counter
 from itertools import permutations, product
 from pathlib import Path
 from runpy import run_path
 
-from sympy import Matrix, eye, simplify, sqrt, symbols, zeros
+from sympy import Matrix, Poly, expand, eye, simplify, sqrt, symbols, zeros
 
 incidence = run_path(str(Path(__file__).with_name("arbitrary-starting-ray-counts.py")))["incidence"]
 
@@ -36,6 +37,8 @@ def main():
     rows = [sum(simplify((rotation*v).dot(m) + 1) == 0 for m in vertices) for v in vertices]
     assert rows == [3, 2, 2, 2, 2, 2, 2, 3]
 
+    real_spectrum(vertices, rotation, b)
+
     w, x, y, z, t = symbols("w x y z t", real=True)
     u = Matrix([x, y, z])
     oriented = [a, Matrix([1, -1, -1]), Matrix([-1, 1, -1])]
@@ -51,6 +54,52 @@ def main():
     print("Rational witness counts", counts)
     print("Real witness rows", rows)
     print("Tetrahedral permutations", len(actions))
+
+
+def real_spectrum(vertices, base, axis):
+    parameter = symbols("t", real=True)
+    root = sqrt(5)
+    cross = Matrix([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]],
+                    [-axis[1], axis[0], 0]])
+    scaled_rotation = base*((1-3*parameter**2)*eye(3) + 2*parameter**2*axis*axis.T + 2*parameter*cross)
+    permanent = 0
+    at_infinity = 0
+    by_root = Counter()
+    for vertex, target in product(vertices, repeat=2):
+        hit = (scaled_rotation*vertex).dot(target) + 1 + 3*parameter**2
+        polynomial = Poly(hit, parameter, extension=root)
+        at_infinity += polynomial.nth(2) == 0
+        if polynomial.is_zero:
+            permanent += 1
+            continue
+        for factor, _ in polynomial.factor_list()[1]:
+            if factor.degree() == 2:
+                assert factor.discriminant().is_negative
+            else:
+                assert factor.degree() == 1
+                by_root[-factor.monic().nth(0)] += 1
+    six = {-2-root, -root, 2-root, (4+root)/11, (root-4)/11, root/5}
+    eighteen = {0, -1, 1, -root/5, root-2, root+2}
+    assert permanent == at_infinity == 4
+    assert by_root == Counter({**dict.fromkeys(six, 2), **dict.fromkeys(eighteen, 14)})
+
+    candidates = []
+    for sign, first, second in product((-1, 1), repeat=3):
+        total = first*sqrt(3+2*sign)
+        difference = second*sqrt(3-2*sign)
+        candidates.append((1, Matrix([0, (total+difference)/2, (total-difference)/2])))
+    for scalar, sign in product((-1, 1), repeat=2):
+        candidates.append((scalar, Matrix([-2+sign*root, 1, -1])))
+    for scalar, vector in candidates:
+        denom = scalar**2 + vector.dot(vector)
+        rows = []
+        for vertex in vertices:
+            image = ((scalar**2-vector.dot(vector))*vertex
+                     + 2*vector.dot(vertex)*vector + 2*scalar*vector.cross(vertex))
+            rows.append(sum(expand(image.dot(target) + denom) == 0 for target in vertices))
+        assert sorted(rows) == [2]*6 + [3]*2
+    print("Real counts in the two-hit-row family", [4, 6, 18])
+    print("Mixed-sign projective quaternion witnesses", len(candidates))
 
 
 if __name__ == "__main__":
