@@ -1,0 +1,165 @@
+{
+  "enclosure_unit": "10^-15",
+  "archived_height_denominator": 281474976710656,
+  "regenerated_actual_zero_boxes": 8050,
+  "model": {
+    "scalar_count": 299,
+    "scalar_trace_over_v_squared": 1506,
+    "massive_vector_trace_g5_squared_and_g10_squared": [
+      72,
+      99
+    ],
+    "vacuum_weights_positive_and_negative_magnitude": [
+      656,
+      210
+    ],
+    "six_times_einstein_weights_positive_and_negative_magnitude": [
+      404,
+      381
+    ],
+    "quadratic_vacuum_lower_coefficient": 223,
+    "uniform_bare_factor_upper_rational": "1/50000000",
+    "trace_cap_D_enclosure": [
+      8972643126,
+      8972643127
+    ],
+    "mean_x_cap_enclosure": [
+      40236067,
+      40236068
+    ],
+    "absolute_induced_Newton_cap_enclosure": [
+      431187118,
+      431187119
+    ]
+  },
+  "cutoffs": {
+    "2048": {
+      "positive_zero_count": 1561,
+      "last_included_ordinate": [
+        2047098336345607130,
+        2047098336345607134
+      ],
+      "first_excluded_ordinate": [
+        2048454094066161112,
+        2048454094066161113
+      ],
+      "v_over_g_low_range_GeV": [
+        1227452116166280680631690770265,
+        1227452170890989857115955249838
+      ],
+      "mean_P19_under_W": [
+        881128794316315,
+        881128794316317
+      ],
+      "tail_over_either_weight_denominator_upper_rational": "17009707/88473600",
+      "tail_over_either_weight_numerator_upper_rational": "13853435103487541/265420800000000000",
+      "W": {
+        "positive_ordinate_weight_sum": [
+          217042911505246497,
+          217042911505246506
+        ],
+        "positive_ordinate_weighted_b_sum": [
+          4375786430038260,
+          4375786430038261
+        ],
+        "finite_mean_b": [
+          20160927623441,
+          20160927623442
+        ],
+        "all_positive_mean_b": [
+          20143084802871,
+          20401406488811
+        ]
+      },
+      "W_P19": {
+        "positive_ordinate_weight_sum": [
+          191242758929520703,
+          191242758929520872
+        ],
+        "positive_ordinate_weighted_b_sum": [
+          3855893470748319,
+          3855893470748324
+        ],
+        "finite_mean_b": [
+          20162297868591,
+          20162297868592
+        ],
+        "all_positive_mean_b": [
+          20142048952514,
+          20435219224607
+        ]
+      }
+    },
+    "8192": {
+      "positive_zero_count": 8049,
+      "last_included_ordinate": [
+        8191317359421739386,
+        8191317359421739390
+      ],
+      "first_excluded_ordinate": [
+        8192334649942094885,
+        8192334649942094886
+      ],
+      "v_over_g_low_range_GeV": [
+        1227452116166280680631690770265,
+        1227452170893440616126902142213
+      ],
+      "mean_P19_under_W": [
+        881129280663122,
+        881129280663124
+      ],
+      "tail_over_either_weight_denominator_upper_rational": "30910146691/54380829081600",
+      "tail_over_either_weight_numerator_upper_rational": "403597597139714522333/163142487244800000000000",
+      "W": {
+        "positive_ordinate_weight_sum": [
+          217072787359174752,
+          217072787359174761
+        ],
+        "positive_ordinate_weighted_b_sum": [
+          4379870521098184,
+          4379870521098185
+        ],
+        "finite_mean_b": [
+          20176967248553,
+          20176967248554
+        ],
+        "all_positive_mean_b": [
+          20176914415633,
+          20188363869658
+        ]
+      },
+      "W_P19": {
+        "positive_ordinate_weight_sum": [
+          191269188977328678,
+          191269188977328846
+        ],
+        "positive_ordinate_weighted_b_sum": [
+          3859505220211129,
+          3859505220211133
+        ],
+        "finite_mean_b": [
+          20178394862481,
+          20178394862482
+        ],
+        "all_positive_mean_b": [
+          20178334897797,
+          20191328970285
+        ]
+      }
+    }
+  },
+  "two_height_control": {
+    "b_at_7003": [
+      999937737642633,
+      999937737642634
+    ],
+    "b_at_7004": [
+      1000165777188855,
+      1000165777188856
+    ],
+    "fitted_probability_on_7004_for_mean_b_equal_to_one": [
+      273033157615619,
+      273033157615626
+    ]
+  }
+}
