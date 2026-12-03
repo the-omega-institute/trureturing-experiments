@@ -1384,6 +1384,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 十九点壳的坐标三循环在三条定向素数线上给出共同几何荷。指定锁定轮廓的同站重质量满秩，轻场的直接同站 Yukawa 没有代际非对角元，且原单位幅磁跳跃漏出所选三线。[几何重子三重性与局域性证书](replay/ch39-geometric-baryon-triality.md)
 
+原双钟磁输运在六维定向字符上，经坐标镜像复共轭作幂差，一次和二次至多有一、两个正方向。首枚及八枚指定实际黎曼零点的三次差恰有三个正方向。在指定的自由 Wilson–overlap 质量规则下给出三份轻模。[次数证明、实际零点与换相证书](replay/ch39-magnetic-cubic-family-index.md)
+
 固定锁定真空中，单一轨道接触经分腿三循环协变传播和精确高斯消元后仍至多秩一。首枚实际正零点的原单位幅磁跳跃给出跨带条目。[单轨道秩界与磁输运复算](replay/ch39-single-orbit-chiral-rank.md)
 
 接地壳的四维标量单态与弱瞬子条件合并后只允许正家族数三。原零点窗的三条素数固定线中，仅 19 线属于该单态空间。[手征分支的轨道谱、反常容量与 CKM 下界](replay/ch39-grounded-family-selection.md)

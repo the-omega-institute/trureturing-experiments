@@ -1,0 +1,413 @@
+{
+  "arb_bits": 192,
+  "certificate_denominator": 100000000000000,
+  "charge": 1,
+  "orbit_representatives": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ]
+  ],
+  "common_clock_orbit": 2,
+  "clock_edge_orbit_counts": [
+    [
+      0,
+      2,
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      1,
+      2,
+      0,
+      1,
+      3
+    ],
+    [
+      1,
+      2,
+      1,
+      0,
+      3
+    ]
+  ],
+  "high_brackets_sha256": "2a005678dc14869808d05c9f40ee6880ac80b779ec0ef101882af328c3731829",
+  "zeros": [
+    {
+      "ordinal": 1,
+      "height_ticks": [
+        15914285720325187,
+        15914285720325188
+      ],
+      "height_denominator": 1125899906842624,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        0,
+        1
+      ],
+      "reachability_det_abs_sq_ticks": [
+        407422639,
+        407422640
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ],
+      "fixed_JK_degree_one_det_ticks": [
+        -153373267,
+        -153373266
+      ],
+      "fixed_JK_degree_one_inertia": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "ordinal": 35,
+      "height_ticks": [
+        125959668345426320,
+        125959668345426321
+      ],
+      "height_denominator": 1125899906842624,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        34,
+        35
+      ],
+      "reachability_det_abs_sq_ticks": [
+        53861165661044,
+        53861165667522
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 81150,
+      "height_ticks": [
+        70008656408832852171,
+        70008656408832852172
+      ],
+      "height_denominator": 1125899906842624,
+      "hardy_signs": [
+        1,
+        -1
+      ],
+      "full_strip_counts": [
+        81149,
+        81150
+      ],
+      "reachability_det_abs_sq_ticks": [
+        52689069527430,
+        52689069533848
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 116837,
+      "height_ticks": [
+        96947645686470911056,
+        96947645686470911057
+      ],
+      "height_denominator": 1125899906842624,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        116836,
+        116837
+      ],
+      "reachability_det_abs_sq_ticks": [
+        79148179816402,
+        79148179824635
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 137352,
+      "height_ticks": [
+        112065319053965917073,
+        112065319053965917074
+      ],
+      "height_denominator": 1125899906842624,
+      "hardy_signs": [
+        1,
+        -1
+      ],
+      "full_strip_counts": [
+        137351,
+        137352
+      ],
+      "reachability_det_abs_sq_ticks": [
+        53410640719373,
+        53410640725821
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 8533062591,
+      "height_ticks": [
+        876699614035909822001343257939234914,
+        876699614035909822001343257939639917
+      ],
+      "height_denominator": 309485009821345068724781056,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        8533062590,
+        8533062591
+      ],
+      "reachability_det_abs_sq_ticks": [
+        6359,
+        6360
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 9246927185,
+      "height_ticks": [
+        946227615275208081784344434410958804,
+        946227615275208081784344434411363807
+      ],
+      "height_denominator": 309485009821345068724781056,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        9246927184,
+        9246927185
+      ],
+      "reachability_det_abs_sq_ticks": [
+        1230256050639,
+        1230256050640
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 11261467729,
+      "height_ticks": [
+        1141126631239548004326708178862584194,
+        1141126631239548004326708178862745004
+      ],
+      "height_denominator": 309485009821345068724781056,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        11261467728,
+        11261467729
+      ],
+      "reachability_det_abs_sq_ticks": [
+        1950993348471,
+        1950993348472
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "ordinal": 17407131733,
+      "height_ticks": [
+        1726606297118893600455088665675392862,
+        1726606297118893600455088665675553672
+      ],
+      "height_denominator": 309485009821345068724781056,
+      "hardy_signs": [
+        -1,
+        1
+      ],
+      "full_strip_counts": [
+        17407131732,
+        17407131733
+      ],
+      "reachability_det_abs_sq_ticks": [
+        2067374636864,
+        2067374636865
+      ],
+      "inertia_by_degree": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          0
+        ]
+      ]
+    }
+  ]
+}
