@@ -1,0 +1,28 @@
+{
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "pole": 14,
+  "all_rooted_minors_checked": 19,
+  "weights": {
+    "unit": {
+      "tree_cofactor": "41501049051635045807",
+      "nonzero_eigenvalue_product": "788519931981065870333",
+      "simple_site_ratio": 19,
+      "degree_mass_ratio_at_pole": "15",
+      "unequal_test_mass_ratio_at_pole": "29"
+    },
+    "squared_chord": {
+      "tree_cofactor": "43143972210382526627581714006528502866442740096177873491066880000",
+      "nonzero_eigenvalue_product": "819735471997268005924052566124041554462412061827379596330270720000",
+      "simple_site_ratio": 19,
+      "degree_mass_ratio_at_pole": "7128/391",
+      "unequal_test_mass_ratio_at_pole": "29"
+    },
+    "positive_heterogeneous": {
+      "tree_cofactor": "66074285692023351113475333279276746",
+      "nonzero_eigenvalue_product": "1255411428148443671156031332306258174",
+      "simple_site_ratio": 19,
+      "degree_mass_ratio_at_pole": "100/7",
+      "unequal_test_mass_ratio_at_pole": "29"
+    }
+  }
+}
