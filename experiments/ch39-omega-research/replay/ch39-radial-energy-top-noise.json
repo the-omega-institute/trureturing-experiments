@@ -1,0 +1,32 @@
+{
+  "ordinal": 2852211511,
+  "phase_offsets_nanoturns": [
+    0,
+    200,
+    -1000
+  ],
+  "reference_stationary_for_all_models": true,
+  "reference_energy": "5e-16",
+  "local_powers": [
+    4,
+    8,
+    12
+  ],
+  "maximum_true_top_displacement": "[2.00000000000000000000000000000000000000000000000000000000e-10 +/- 2.07e-68]",
+  "candidate_stiffness": [
+    "[8.7232227911863215e-14 +/- 4.59e-31]",
+    "[8.7449677379179414e-14 +/- 1.32e-31]"
+  ],
+  "diagonal_energy_change_per_top": [
+    "[3.8578333487471195e-6 +/- 2.71e-23]",
+    "[3.8989446151938001e-6 +/- 1.05e-23]"
+  ],
+  "minimum_true_top_sup_distance_to_nonpositive": [
+    "[1.2823983043010190e-10 +/- 2.36e-27]",
+    "[1.2960642867092254e-10 +/- 4.51e-27]"
+  ],
+  "critical_per_read_absolute_error": [
+    "[6.4119915214627432e-11 +/- 3.47e-28]",
+    "[6.4803214335884784e-11 +/- 2.22e-28]"
+  ]
+}
