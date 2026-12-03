@@ -326,6 +326,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 五站每项误差 \(10^{-5}\) 时，三千亿高度内哪些实际零点与具名编号混淆？ | 覆盖全部 1,196 片，端点实际计重序号 1,126,299,962,135。续扫确认 1 个额外混淆编号，为 766,838,725,799。 | [范围与复算](replay/ch39-shell-zero-alias-height-300b.md) · [机器证书](replay/ch39-shell-zero-alias-height-300b.json) · [回执 ZIP](replay/ch39-shell-zero-alias-height-300b-receipts.zip) |
 | 极点接地后，用一个站点返回能否排除五站原始读数的实际零点混淆？ | 原编号 6 的中性返回概率分别约为 0.80245862、0.98177500。第六项绝对误差至多 0.08965818802599 时，三千亿高度内恢复具名参考零点的唯一辨识。 | [书面模型证明、运行条件与复算](standalone/ch39-grounded-site-return/README.md) · [区间证书](standalone/ch39-grounded-site-return/certificate.json) |
 | 原十九点壳的中性站点返回在固定黎曼零点窗中偏向哪一侧？ | 半宽 \(1/32\) 的角频带只含素数 19。高度 2048 的 1,561 枚实际零点给出约 −1.3933 个百分点的返回偏差。至 8192 的 8,049 枚零点在扣除极点与无穷位后距精确素数项小于 \(2.815\times10^{-5}\)。 | [证明与范围](standalone/ch39-grounded-site-prime19-window/README.md) · [区间证书](standalone/ch39-grounded-site-prime19-window/certificate.json) · [复算](standalone/ch39-grounded-site-prime19-window/replay.py) |
+| 严格正高度制备在有向立方壳上会留下 CKM 的 CP 奇均值吗？ | 计重实际正零点的无权均值趋零。有限前缀可有两种符号。原素数 19 固定窗在两个已发表截断及全正高度上给负均值。 | [定义域、证明和复算](standalone/ch39-positive-zero-cp-mean/README.md) · [区间证书](standalone/ch39-positive-zero-cp-mean/certificate.json) |
 | 素数 19 固定窗中，裸 Regge 平均值与方差是否都有限？ | 四次 sinc 在两种归一化权重下均值有限而方差发散。同尺度六次 sinc 的角频半宽为 3/64，仍只隔离素数 19，且两种权重的方差均有限。 | [书面证明、证书与复算](standalone/ch39-prime19-regge-fluctuations/README.md) |
 | 固定中心和宽度的 sinc 双窗何时给出有限裸 Regge 涨落，同时隔离素数 19？ | 实际零点上裸系数的 \(p\) 阶矩当且仅当 \(p<m-1/2\) 有限。调制带只留一个素数幂当且仅当 \(1\le m\le7\)。方差首次有限于 \(m=3\)，改用该窗使高度 8192 的中性返回均值增加约 \(5.961\times10^{-6}\)。 | [证明与范围](standalone/ch39-sinc-regge-moments/README.md) · [证书](standalone/ch39-sinc-regge-moments/certificate.json) · [复算](standalone/ch39-sinc-regge-moments/replay.py) |
 | 三千亿高度内，能否用接地壳顶底比 19:1 区分五站返回混淆？ | 原两枚零点的五站误差盒在每项 10⁻⁵ 时相交。素数 19 归一余弦异号，严格差大于 1.70。承接已公开的 1,196 片普查，前五项各保留 10⁻⁵，第六项误差至 109/128 时，参考编号 2,852,211,511 在原高度窗内唯一。 | [证明、Arb 复算与证书](standalone/ch39-prime19-zero-alias/README.md) |
@@ -1289,6 +1290,8 @@ python3 ch39-proton-all-vacua-floor.py
 **跨四问的算术输入。** 固定十九点接地返回窗，前 1,561 与 8,049 枚实际零点的均值均比同编号精确 theta 中点低约 1.393 个百分点，一阶位移项给出约 89.8% 的差值。对物理超荷幅值 1、2、3、4、6，只有第一谐波隔离素数 19。窗口随时间缩放时，第二、第四和第六谐波计入邻近素数幂后，相对仅保留主素数幂、极点和伽马项的读数反号。[书面推导、固定高度和复算](standalone/ch39-grounded-return-smooth-hypercharge/README.md)
 
 **Q3 的十九点壳单轨道立方 Higgs 响应。** 同一局部插入的三种位置相干求和。在五个指定实际零点，原算术三谱线与各荷正谱空间都从三次项起达到满秩。有向响应在原谱线上给零 CKM CP，在正谱空间可非零。四种投影与响应组合的六个部门内质量比和三个 CKM 角均越出 1 TeV 比较窗。[推导、Dirac 约定与 Arb 复算](standalone/ch39-cubic-shell-higgs-yukawa/README.md)
+
+**Q3 的正零点 CP 均值。** 正谱载体上的味简并位于 Haar 零测闭集。无权计重正零点遍历逆元对称的 Haar 测度。有向钟截面及固定正高度窗可留下非零均值。同一作用仍需推出该制备、物理味数据和量子重子选择。[证明与复算](standalone/ch39-positive-zero-cp-mean/README.md)
 
 **Q3 的接地素数族轻子检验。** 用同一极点星、原 Berry 双钟和固定立方锁定尺度，在两枚指定实际零点上，素数权跷跷板的质量平方差比和三个 PMNS 角均越出振荡数据范围，带电轻子质量比亦不符。首枚零点给出同样的排除。[证明与有向区间复算](standalone/ch39-grounded-prime-lepton-seesaw/README.md)
 
