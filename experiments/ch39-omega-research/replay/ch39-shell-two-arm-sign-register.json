@@ -1,0 +1,43 @@
+{
+  "native_s3_multiplicities_trivial_sign_standard": [
+    5,
+    2,
+    6
+  ],
+  "pole_augmented_path_s3_multiplicities_trivial_sign_standard": [
+    4,
+    3,
+    6
+  ],
+  "pole_augmented_per_sign_c3_multiplicities": [
+    7,
+    6,
+    6
+  ],
+  "vertices": 19,
+  "oriented_paths": 36,
+  "sign_counts": [
+    18,
+    18
+  ],
+  "admissible_closed_triangles_oriented": 24,
+  "center_orbit_counts": {
+    "(1, 5, 29)": 12,
+    "(13, 13, 23)": 24
+  },
+  "shell_c3_multiplicities": [
+    7,
+    6,
+    6
+  ],
+  "path_c3_multiplicities": [
+    12,
+    12,
+    12
+  ],
+  "product_per_sign_multiplicities": [
+    126,
+    108,
+    108
+  ]
+}
