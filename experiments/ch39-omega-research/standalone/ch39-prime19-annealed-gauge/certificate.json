@@ -1,0 +1,152 @@
+{
+  "bounds": {
+    "6Y": [
+      -4,
+      1,
+      6
+    ],
+    "L_dot_indices": [
+      201,
+      -270,
+      69
+    ],
+    "dynkin_indices": [
+      [
+        "4/5",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/10",
+        "3/2",
+        "1"
+      ],
+      [
+        "3/5",
+        "0",
+        "0"
+      ]
+    ],
+    "equal_posterior_two_point_tadpole_separation_floor": [
+      5542087314,
+      5542087315
+    ],
+    "fixed_cubic_target_mass_ratio": [
+      21698475822829,
+      21698483714315
+    ],
+    "light_displacement_at_matching_endpoints": [
+      [
+        6605787404078,
+        6605787404088
+      ],
+      [
+        6606491473981,
+        6606491473991
+      ]
+    ],
+    "matching_window_GeV": [
+      759000000000000,
+      763000000000000
+    ],
+    "physical_split_gap_floor": [
+      4393276315,
+      4393276316
+    ],
+    "pure_hypercharge_tadpole_sd_floor": [
+      2771043657,
+      2771043658
+    ],
+    "pure_hypercharge_tadpole_variance_floor": [
+      7678682950,
+      7678682951
+    ],
+    "split_mass_ratio_upper_cap": [
+      7739288405,
+      7739288406
+    ],
+    "unsplit_q2_proxy_gap_floor": [
+      3617521591,
+      3617521592
+    ]
+  },
+  "intervals": "integer endpoints at 1e-9, except light endpoints 1e-13, zero heights and individual returns 1e-12, and window measurements and harmonic mean 1e-15",
+  "pins": {
+    "charged_origin": "a96ad9f9abc5ed2239fe8ef0ec86e855974a0b1e",
+    "coupled_light_flow": "987b6b67a8148502f80564f6b235b60e1e407d8a",
+    "site_window": "31a3360bbac4e72767b4f10b344f66482c8b2904",
+    "split_bridge": "595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed"
+  },
+  "zeros": {
+    "cutoff": 2048,
+    "first_two_zero_witnesses": [
+      {
+        "cubic_target_mass_ratio": [
+          21698475848937,
+          21698475848938
+        ],
+        "height": [
+          14134725141734,
+          14134725141735
+        ],
+        "oriented_full_graph_trace_A_cubed_derivative": [
+          79463699399,
+          79463699400
+        ],
+        "site_return": [
+          820321899458,
+          820321899459
+        ],
+        "triangle_holonomy_separation_from_opposite_height": [
+          1416439712,
+          1416439713
+        ]
+      },
+      {
+        "cubic_target_mass_ratio": [
+          21698475834677,
+          21698475834678
+        ],
+        "height": [
+          21022039638771,
+          21022039638772
+        ],
+        "oriented_full_graph_trace_A_cubed_derivative": [
+          -123474665595,
+          -123474665594
+        ],
+        "site_return": [
+          957482332465,
+          957482332466
+        ],
+        "triangle_holonomy_separation_from_opposite_height": [
+          1841841100,
+          1841841101
+        ]
+      }
+    ],
+    "harmonic_mean": [
+      -132772665926869,
+      -132772665926868
+    ],
+    "positive_zero_count": 1561,
+    "window_at_2048": {
+      "mean_site_return": [
+        881128794316316,
+        881128794316317
+      ],
+      "site_return_bias": [
+        -13932934078746,
+        -13932934078745
+      ],
+      "two_sided_harmonic_sum": [
+        -57634731962161805,
+        -57634731962161804
+      ],
+      "two_sided_weight_sum": [
+        434085823010493003,
+        434085823010493004
+      ]
+    }
+  }
+}
