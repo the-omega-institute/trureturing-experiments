@@ -1,0 +1,10 @@
+{
+  "absolute_angle_nanoturns": [
+    "93.405",
+    "93.423"
+  ],
+  "any_ground_prime_upper": "[163.82001447677612 +/- 3.05e-15]",
+  "angular_derivative_at_plus_i": "[-1.57e-7 +/- 2.08e-10]",
+  "angular_derivative_at_minus_i": "[-3.14e-7 +/- 6.72e-10]",
+  "difference_magnitude_lower": "[1.5643517636745180e-7 +/- 3.28e-25]"
+}
