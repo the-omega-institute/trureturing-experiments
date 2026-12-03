@@ -1,0 +1,35 @@
+{
+  "ordinal": 2852211511,
+  "absolute_moment_errors": [
+    {
+      "independent_absolute_error": "1e-12",
+      "lower_nanoturns": "[70.75299751758575 +/- 4.40e-15]",
+      "upper_nanoturns": "[116.0774676799774 +/- 1.70e-14]"
+    },
+    {
+      "independent_absolute_error": "1e-14",
+      "lower_nanoturns": "[93.18860912322998 +/- 4.69e-16]",
+      "upper_nanoturns": "[93.64185595512390 +/- 1.37e-15]"
+    },
+    {
+      "independent_absolute_error": "1e-16",
+      "lower_nanoturns": "[93.41296529769897 +/- 4.61e-15]",
+      "upper_nanoturns": "[93.41749989986420 +/- 3.23e-15]"
+    },
+    {
+      "independent_absolute_error": "1e-17",
+      "lower_nanoturns": "[93.41500473022461 +/- 6.25e-16]",
+      "upper_nanoturns": "[93.41546034812927 +/- 2.47e-15]"
+    }
+  ],
+  "site_moments": {
+    "11": "[129.60528063279509010 +/- 5.83e-19]",
+    "14": "[173.10667568229447519 +/- 3.39e-19]",
+    "6": "[41.081508629873203014 +/- 4.15e-19]",
+    "0": "[43.490574336526156938 +/- 7.90e-21]",
+    "9": "[103.61871264865266700 +/- 7.82e-19]"
+  },
+  "true_difference_nanoturns": "[93.415232595477075 +/- 2.26e-17]",
+  "contains_direct_clock": true,
+  "certified_positive_orientation": true
+}
