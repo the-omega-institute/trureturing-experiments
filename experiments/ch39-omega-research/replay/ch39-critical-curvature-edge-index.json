@@ -1,0 +1,121 @@
+{
+  "scope": "marked coordinate edges of a flat four-torus, smooth Hermitian connections",
+  "curvature_norm": "physical volume and Hilbert-Schmidt two-form norm in radians",
+  "pinned_link_experiment": "34ce527434e039c3f82de6319c0d80cea1b4ac30",
+  "reference_index": 3,
+  "trivial_copy_index": 0,
+  "common_curvature_cap_example": 41,
+  "symbolic_upper_mesh": {
+    "p": "4",
+    "r": "7/2",
+    "trace_constant_upper": 3,
+    "subdivisions_per_axis_at_least": 9,
+    "smallness_condition_each": "3*M_i/N <= epsilon",
+    "invertibility_condition": "2*delta + 27*C_U*(M_0+M_1)/N < 1",
+    "analytic_constants": "epsilon and C_U from Feehan Theorem 2.3, in the stated norms"
+  },
+  "corner_weight_examples": [
+    {
+      "position": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_corner_path_length": "0"
+    },
+    {
+      "position": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "expected_corner_path_length": "2"
+    },
+    {
+      "position": [
+        "0",
+        "0",
+        "1/4",
+        "3/4"
+      ],
+      "expected_corner_path_length": "1/2"
+    },
+    {
+      "position": [
+        "1/7",
+        "5/8",
+        "1/3",
+        "9/10"
+      ],
+      "expected_corner_path_length": "799/840"
+    }
+  ],
+  "critical_tube_examples": [
+    {
+      "subdivisions_per_axis": 2,
+      "vertices": 16,
+      "positive_coordinate_links": 64,
+      "coordinate_plaquettes_checked": 96,
+      "principal_reference_cycles_checked": 4,
+      "sum_squared_logarithms_in_turns": "75/2",
+      "tube_axis_support_length": "1/64",
+      "tube_outer_radius": "1/256",
+      "K_N_in_L3_curvature_norm_cubed_upper_K_N_over_L_squared": "41450943283200/2401",
+      "integer_L_for_strict_L3_norm_caps": {
+        "1": 131393,
+        "1/10": 4155001,
+        "1/100": 131392668
+      }
+    },
+    {
+      "subdivisions_per_axis": 3,
+      "vertices": 81,
+      "positive_coordinate_links": 324,
+      "coordinate_plaquettes_checked": 486,
+      "principal_reference_cycles_checked": 4,
+      "sum_squared_logarithms_in_turns": "176/3",
+      "tube_axis_support_length": "1/96",
+      "tube_outer_radius": "1/384",
+      "K_N_in_L3_curvature_norm_cubed_upper_K_N_over_L_squared": "145907320356864/2401",
+      "integer_L_for_strict_L3_norm_caps": {
+        "1": 246515,
+        "1/10": 7795473,
+        "1/100": 246514495
+      }
+    },
+    {
+      "subdivisions_per_axis": 4,
+      "vertices": 256,
+      "positive_coordinate_links": 1024,
+      "coordinate_plaquettes_checked": 1536,
+      "principal_reference_cycles_checked": 4,
+      "sum_squared_logarithms_in_turns": "339/2",
+      "tube_axis_support_length": "1/128",
+      "tube_outer_radius": "1/512",
+      "K_N_in_L3_curvature_norm_cubed_upper_K_N_over_L_squared": "749433054560256/2401",
+      "integer_L_for_strict_L3_norm_caps": {
+        "1": 558690,
+        "1/10": 17667307,
+        "1/100": 558689285
+      }
+    },
+    {
+      "subdivisions_per_axis": 5,
+      "vertices": 625,
+      "positive_coordinate_links": 2500,
+      "coordinate_plaquettes_checked": 3750,
+      "principal_reference_cycles_checked": 4,
+      "sum_squared_logarithms_in_turns": "1304/5",
+      "tube_axis_support_length": "1/160",
+      "tube_outer_radius": "1/640",
+      "K_N_in_L3_curvature_norm_cubed_upper_K_N_over_L_squared": "1801734334709760/2401",
+      "integer_L_for_strict_L3_norm_caps": {
+        "1": 866263,
+        "1/10": 27393612,
+        "1/100": 866262067
+      }
+    }
+  ]
+}
