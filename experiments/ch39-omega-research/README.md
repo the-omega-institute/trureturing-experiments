@@ -1381,6 +1381,8 @@ python3 ch39-proton-all-vacua-floor.py
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
 
+十九点壳的坐标三循环在三条定向素数线上给出共同几何荷。指定锁定轮廓的同站重质量满秩，轻场的直接同站 Yukawa 没有代际非对角元，且原单位幅磁跳跃漏出所选三线。[几何重子三重性与局域性证书](replay/ch39-geometric-baryon-triality.md)
+
 接地壳的四维标量单态与弱瞬子条件合并后只允许正家族数三。原零点窗的三条素数固定线中，仅 19 线属于该单态空间。[手征分支的轨道谱、反常容量与 CKM 下界](replay/ch39-grounded-family-selection.md)
 
 [9 轻场耦合流](replay/ch39-cubic-bridge-coupled-light-flow.md) · [10 单位磁通平移](replay/ch39-unit-flux-translation-rank.md) · [11 高斯消元与诱导动能](standalone/ch39-family-schur/README.md) · [12 QQQL 中心方差](standalone/ch39-af-gut-qqql-centered-variance/README.md) · [13 共同正截断混合](standalone/ch39-locking-gravity-supertrace/cutoff-mixtures.md) · [14 四问留出检验](standalone/ch39-four-sector-alias-holdout/README.md) · [15 接地站点返回](standalone/ch39-grounded-site-return/README.md)
