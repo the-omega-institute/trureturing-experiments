@@ -1,0 +1,123 @@
+{
+  "A_minus_B": {
+    "complete_heat_above_for_t_at_least_0.002": 100000000,
+    "complete_heat_absolute_bound": 200000000,
+    "complete_heat_below_for_0_less_than_t_at_most_0.0001": -40000000,
+    "complete_heat_crossing_open_interval": [
+      "0.000373",
+      "0.000374"
+    ],
+    "complete_heat_sign_before_after_crossing": [
+      -1,
+      1
+    ],
+    "kernel_total": 164754720,
+    "positive_paired_heat_sign_for_all_positive_time": -1,
+    "sum_35_Pfaffian_squared_minus_Q_squared": 8736600201079458240,
+    "sum_Q": -527215104
+  },
+  "closed_interval_replay": {
+    "heat_below_minus_40_million": {
+      "cells": 33793,
+      "closed_interval": [
+        "0.000010",
+        "0.000100"
+      ],
+      "max_depth": 19
+    },
+    "heat_strictly_increasing": {
+      "cells": 1,
+      "closed_interval": [
+        "0.000373",
+        "0.000374"
+      ],
+      "max_depth": 0
+    },
+    "heat_strictly_negative": {
+      "cells": 389,
+      "closed_interval": [
+        "0.000100",
+        "0.000373"
+      ],
+      "max_depth": 13
+    },
+    "heat_strictly_positive": {
+      "cells": 160,
+      "closed_interval": [
+        "0.000374",
+        "0.002"
+      ],
+      "max_depth": 18
+    },
+    "positive_pairs_B_above_A": {
+      "cells": 8,
+      "closed_interval": [
+        "0.002",
+        "0.006"
+      ],
+      "max_depth": 4
+    }
+  },
+  "sectors_A_B": [
+    {
+      "a_b": [
+        6423,
+        -14534
+      ],
+      "first_frequency_open_interval": [
+        3541,
+        3542
+      ],
+      "first_pair_multiplicity": 840166938,
+      "kernel_positive_negative": [
+        1611988251,
+        2240445168
+      ],
+      "kernel_total": 3852433419,
+      "line_Pfaffians": [
+        -280055646,
+        -1400278230,
+        1611988251,
+        -280055646,
+        -280055646
+      ],
+      "signed_heat": -628456917,
+      "sum_35_Pfaffian_squared_minus_Q_squared": -335994833335236285861,
+      "sum_Q": 40491396858
+    },
+    {
+      "a_b": [
+        -5069,
+        14534
+      ],
+      "first_frequency_open_interval": [
+        2794,
+        2795
+      ],
+      "first_pair_multiplicity": 663055614,
+      "kernel_positive_negative": [
+        1919530395,
+        1768148304
+      ],
+      "kernel_total": 3687678699,
+      "line_Pfaffians": [
+        -221018538,
+        -1105092690,
+        1919530395,
+        -221018538,
+        -221018538
+      ],
+      "signed_heat": 151382091,
+      "sum_35_Pfaffian_squared_minus_Q_squared": -344731433536315744101,
+      "sum_Q": 41018611962
+    }
+  ],
+  "source_sha256": {
+    "ch39-equal-action-fermion-gap.py": "89d3bf769d45a72ec0a5eb6e058f868c20269460ff8a5acccf41bb854b9e6cb5",
+    "ch39-equal-action-opposite-indices.json": "dfc438e38c3aaa6c96674d7a063b6c5a2fb50b13c0ab8e311ef744084a82227f"
+  },
+  "thermal_free_energy_A_minus_B": {
+    "negative_for_positive_T_over_M_KK_at_most": "8",
+    "positive_for_T_over_M_KK_at_least": "100"
+  }
+}
