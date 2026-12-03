@@ -1251,6 +1251,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
+**Q1–Q4 的三次壳质量反例。** 首枚实际零点上，荷 −4、1、6 的三份质量方向与完整费米单圈对数阈值对全部首一三次式相同。固定尺度和固有时截断后，两组预定系数给出不同的有符号质量平方矩、绝对圈真空密度和诱导 Einstein 系数。[书面证明与区间复算](standalone/ch39-cubic-gauge-gravity-identifiability/README.md)
+
 **跨四问的算术输入。** 固定十九点接地返回窗，前 1,561 与 8,049 枚实际零点的均值均比同编号精确 theta 中点低约 1.393 个百分点，一阶位移项给出约 89.8% 的差值。对物理超荷幅值 1、2、3、4、6，只有第一谐波隔离素数 19。窗口随时间缩放时，第二、第四和第六谐波计入邻近素数幂后，相对仅保留主素数幂、极点和伽马项的读数反号。[书面推导、固定高度和复算](standalone/ch39-grounded-return-smooth-hypercharge/README.md)
 
 **Q3 的十九点壳单轨道立方 Higgs 响应。** 同一局部插入的三种位置相干求和。在五个指定实际零点，原算术三谱线与各荷正谱空间都从三次项起达到满秩。有向响应在原谱线上给零 CKM CP，在正谱空间可非零。四种投影与响应组合的六个部门内质量比和三个 CKM 角均越出 1 TeV 比较窗。[推导、Dirac 约定与 Arb 复算](standalone/ch39-cubic-shell-higgs-yukawa/README.md)
