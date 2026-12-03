@@ -56,3 +56,19 @@ hosted_lib="$TRURETURING_DIR/.lake/build/lib/lean"
 LEAN_PATH="$strict_lib" lean -R "$PROOF_DIR" -o "$result_dir/OmegaOrbitOverlaps.olean" "$PROOF_DIR/OmegaOrbitOverlaps.lean"
 LEAN_PATH="$hosted_lib" lean --run "$PROOF_DIR/ReplayOrbitOverlaps.lean" "$result_dir:$strict_lib"
 ```
+
+## Closest achievable orthogonal triple at any word depth
+
+For a fixed unit bilateral gate choose the starting ray after the gate is specified. Let $\delta$ be the minimum, over real unit starting rays, of the largest absolute value of the three pairwise overlaps among $x,Fx,F^2x$. In terms of $a=\operatorname{Re}L,b=\operatorname{Re}R$, put $m=ab$, $q=\sqrt{(1-a^2)(1-b^2)}$, $d=4ab$ and $c=1-2(a^2+b^2)$. The attainable adjacent overlaps form the interval $I=[m-q,m+q]$. The exact answer is
+$$
+\delta=\max\left\{0, |m|-q, |dm+c|-|d|q,\frac{|c|}{1+|d|}\right\}.
+$$
+To see this, permit overlap tolerance $e\ge0$. It must be possible to choose $s\in I$ with $|s|\le e$ and $|ds+c|\le e$. For $d\ne0$ these are three closed intervals for $s$. They have a joint point exactly when their three pairs intersect. The first pair requires $e\ge |m|-q$, the second $e\ge |dm+c|-|d|q$, and the third $e\ge |c|/(1+|d|)$. For $d=0$ the endpoint overlap is the constant $c$, giving the same formula. The minimum is attained, including when $q=0$.
+
+At any native word depth, both accumulated rotors belong to the 24 Hurwitz units. Let $J$ be the number of the two rotors whose four coordinates have absolute value $1/2$. Then $\delta=1-J/2$. When either rotor is a scalar unit, $q=0$, so the two overlaps are fixed. When one rotor is a pure coordinate unit, $d=0$, and a first overlap of zero is attainable. When both rotors have half-integer coordinates, $a^2=b^2=1/4$ gives $c=0$ with a feasible zero first overlap. These three cases exhaust the group.
+
+At a fixed depth $k$, let $p_k$ denote the marginal probability of belonging to the eight coordinate units $Q_8$ under a uniformly sampled native word. From $Q_8$ the next native rotor always moves the product into the 16 half-integer units. From any half-integer unit, four of the eight native next rotors return it to $Q_8$. Direct Hamilton multiplication gives these two rows. Therefore
+$$
+p_0=1,\qquad p_{k+1}=(1-p_k)/2,\qquad p_k=(1+2(-1/2)^k)/3.
+$$
+The two sides are independent under Haar phases. The probabilities of the respective optimum tolerances $0,1/2,1$ are $(1-p_k)^2,2p_k(1-p_k),p_k^2$. At depth two the 4,096 addresses divide as 1,024, 2,048 and 1,024. Taking depth large gives limiting proportions $4/9,4/9,1/9$. For each fixed depth the six-prime gate-word law from the critical-line theorem and prime-phase estimates gives the same limiting proportions along the positive zero ordinates as the height tends to infinity. Here the chosen ray may vary with the word. [Exact transition and depth-two certificate](nearest-orthogonal-triple.py) · [Fixed-depth zero-ordinate gate-word law](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-unification/en/ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
