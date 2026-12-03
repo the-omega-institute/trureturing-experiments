@@ -4024,3 +4024,8 @@ python3 ch39-heldout-schur-threshold.py
 <!-- ch39-nonuniform-einstein-minimum -->
 
 同一归一正热迹的线性曲率截断中，手选非均匀正 Yukawa 耦合与两点热时律给出 Einstein 势非零径向严格局部极小。有理数证书在极小点给出 $45<Rt_{\max}<47$ 及 $862\pi<\Lambda G<904\pi$。四问的共同原生作用仍待推导。[书面证明](replay/ch39-nonuniform-einstein-minimum.md) · [有理复算](replay/ch39-nonuniform-einstein-minimum.py)
+
+
+新增一枚严格正、归一、带限 Schwartz 探针。它由平方平移的 dyadic sinc 无穷积构成，
+载频仍只命中十九，实际零点加权回放在 2048 与 8192 高度分别为约 `0.881122869636` 与 `0.881122953858`。所有 `b` 多项式矩均有限，正向矩母函数对任意正参数发散。
+该构造不提供抽样密度或参数无关的唯一选择，也没有解决四个统一问题。[正带限十九探针与复算](replay/ch39-positive-bandlimited-prime19.md)

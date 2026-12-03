@@ -1,0 +1,74 @@
+{
+  "height_table_sha256": "0fd7547e4476c8091581f315f4b3b96a5a68fc2b92048ffeea060e8ecab243b0",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "enclosure_grid": 1000000000000,
+  "product_factors": 32,
+  "finite_prefixes": {
+    "2048": {
+      "actual": {
+        "unnormalized_mass": [
+          263259071404895,
+          263259071404896
+        ],
+        "unnormalized_harmonic": [
+          -34968472007802,
+          -34968472007799
+        ],
+        "weighted_return": [
+          881122869636,
+          881122869637
+        ]
+      },
+      "paired_smooth": {
+        "unnormalized_mass": [
+          263259071218168,
+          263259071218169
+        ],
+        "unnormalized_harmonic": [
+          -291763574,
+          -291763571
+        ],
+        "weighted_return": [
+          895061612094,
+          895061612095
+        ]
+      }
+    },
+    "8192": {
+      "actual": {
+        "unnormalized_mass": [
+          263264192908612,
+          263264192908613
+        ],
+        "unnormalized_harmonic": [
+          -34968941002239,
+          -34968941002236
+        ],
+        "weighted_return": [
+          881122953858,
+          881122953859
+        ]
+      },
+      "paired_smooth": {
+        "unnormalized_mass": [
+          263264192839524,
+          263264192839525
+        ],
+        "unnormalized_harmonic": [
+          -259149060,
+          -259149057
+        ],
+        "weighted_return": [
+          895061625097,
+          895061625098
+        ]
+      }
+    }
+  },
+  "positive_ordinate_unnormalized_tail_mass_upper_bound": "7680/13841287201",
+  "all_actual_positive_ordinate_weighted_return": [
+    881122953636,
+    881122954109
+  ]
+}
