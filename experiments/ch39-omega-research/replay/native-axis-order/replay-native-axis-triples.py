@@ -23,7 +23,9 @@ name = "OmegaNativeAxisTriples"
 """
 
 
-def rebuild(repo, temp):
+def rebuild(repo, temp, *, extra=(), roots=("OmegaNativeAxisTriples", "OmegaMath.Ternion.Heap.Core"),
+            entrypoint="ReplayNativeAxisTriples.lean",
+            expected="5 roots and 286 transitive declarations in fresh kernel, zero axioms"):
     def blob(file):
         return subprocess.check_output(["git", "-C", str(repo), "show", PIN + ":" + file])
 
@@ -41,7 +43,8 @@ def rebuild(repo, temp):
     env = os.environ.copy()
     env.pop("LEAN_PATH", None)
     write("lean-toolchain", blob("lean-toolchain"))
-    write("lakefile.toml", CONFIG.encode())
+    config = CONFIG + "".join(f'[[lean_lib]]\nname = "{name}"\n' for name in extra)
+    write("lakefile.toml", config.encode())
     print("Pin", PIN, flush=True)
     run("lean", "--version")
     for path in subprocess.check_output(
@@ -51,7 +54,7 @@ def rebuild(repo, temp):
         if path.endswith(".lean"):
             write(path.removeprefix("src/"), blob(path))
 
-    roots = ("OmegaNativeAxisTriples", "OmegaMath.Ternion.Heap.Core")
+    local = {"OmegaNativeAxisTriples", *extra}
     modules = set()
 
     def visit(name):
@@ -59,7 +62,7 @@ def rebuild(repo, temp):
             return
         modules.add(name)
         path = source_path(name)
-        if name == roots[0]:
+        if name in local:
             data = (PROOF / path).read_bytes()
         else:
             if not name.startswith(("OmegaInit.", "OmegaMath.")):
@@ -81,11 +84,11 @@ def rebuild(repo, temp):
     utility_out.parent.mkdir(parents=True)
     run("lean", "-o", str(utility_out), str(utility))
     env["LEAN_PATH"] = str(host)
-    result = run("lean", "--run", str(PROOF / "ReplayNativeAxisTriples.lean"), str(lib),
+    result = run("lean", "--run", str(PROOF / entrypoint), str(lib),
                  stdout=subprocess.PIPE, text=True).stdout
     print(result, end="")
     first, *observed = result.splitlines()
-    if first != "5 roots and 286 transitive declarations in fresh kernel, zero axioms" or set(observed) != modules:
+    if first != expected or set(observed) != modules:
         raise RuntimeError("the observed strict closure differs from the certificate")
 
 
