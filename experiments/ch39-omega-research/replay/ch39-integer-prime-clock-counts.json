@@ -1,0 +1,9 @@
+{
+  "theta_relative_bound": "[0.15166863511382835848 +/- 4.07e-21]",
+  "prime_mass_lower": "[1.9999361968667794958 +/- 1.84e-20]",
+  "small_label_share_upper": "[0.0082895707850731348729 +/- 4.73e-23]",
+  "moment_upper": "[0.15995820589890149335 +/- 1.12e-21]",
+  "mean_phase_curvature_lower": "[17.663991842362185865 +/- 4.73e-19]",
+  "mean_phase_angle_upper_turns": "[1.4973176386415345123e-10 +/- 4.07e-31]",
+  "joint_trace_angle_upper_turns": "[1.9654162558065747842e-9 +/- 1.08e-29]"
+}
