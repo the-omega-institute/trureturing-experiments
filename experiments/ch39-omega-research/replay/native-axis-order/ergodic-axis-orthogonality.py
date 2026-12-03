@@ -38,6 +38,10 @@ def periodic_word(flow):
     den = lcm(*(value.denominator for value in flow.values()))
     edges = defaultdict(list)
     for (a, b, c), value in flow.items():
+        if value == 0:
+            continue
+        if value < 0:
+            raise ValueError('A circulation has nonnegative edge weights')
         copies = int(den*value)
         edges[a,b].extend([(b,c)]*copies)
     stack = [next(iter(edges))]
@@ -62,8 +66,11 @@ def read(word):
 def period(flow):
     """GCD of positive closed-walk lengths on the reachable directed graph."""
     edges=defaultdict(set)
-    for a,b,c in flow:
-        edges[a,b].add((b,c))
+    for (a,b,c), value in flow.items():
+        if value < 0:
+            raise ValueError('A circulation has nonnegative edge weights')
+        if value:
+            edges[a,b].add((b,c))
     root=next(iter(edges))
     depth={root:0}
     stack=[root]
@@ -127,6 +134,9 @@ def faces_and_supports():
 def verify():
     boundary = pair_flow(1, Fraction(1, 3))
     assert read(periodic_word(boundary)) == boundary
+    triangle = pair_flow(1, 0)
+    padded = {w: triangle.get(w, Fraction(0)) for w in product(AXES, repeat=3)}
+    assert period(padded) == 3 and read(periodic_word(padded)) == triangle
     grid={Fraction(i,d) for d in range(1,13) for i in range(d+1)}
     tested=0
     maximum=0

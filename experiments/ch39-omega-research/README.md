@@ -8,6 +8,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 固定三个原生轴的一步概率时，哪些连续正交读数能沿单条遍历轨迹出现？ | 平稳可达域内每个 $t<s$ 都有遍历实现。$t=s$ 时遍历选轴只能重复一轴或交替固定两轴。有理可达点有周期字见证。 | [平稳可达域](replay/native-axis-order/stationary-axis-orthogonality.md) · [遍历分类](replay/native-axis-order/ergodic-axis-orthogonality.md) · [精确复算](replay/native-axis-order/ergodic-axis-orthogonality.py) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
 | 一根有向轴何时保留素数门路径的奇偶性？ | 在三元域中，范数为负一的四元数将三坐标乘积变号。任意有限步的同一规律通过严格 Omega 的两个根重放。 | [Lean 证明与重放](replay/native-axis-order/prime-gate-parity-replay.md) |
