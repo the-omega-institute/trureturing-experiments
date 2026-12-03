@@ -1,0 +1,40 @@
+{
+  "sites": 19,
+  "finite_orders": [
+    3,
+    15
+  ],
+  "tail_starts": 16,
+  "ordinals": [
+    2852211511,
+    2584528770
+  ],
+  "second_signed_nanoturns": "[-10846.14822 +/- 5.87e-6]",
+  "individual_clock_chord_changes": {
+    "724": "[1.1449814e-5 +/- 6.22e-13]",
+    "804": "[5.7285491e-5 +/- 8.19e-13]"
+  },
+  "criteria": [
+    {
+      "t_at_least": 17,
+      "allowed_absolute_error": "1e-16",
+      "finite_order_upper": "[5.60885706499e-17 +/- 1.31e-29]",
+      "tail_upper": "[2.59514218283e-29 +/- 7.39e-42]",
+      "largest_row_sum": "[0.0455977746050 +/- 6.05e-15]"
+    },
+    {
+      "t_at_least": 21,
+      "allowed_absolute_error": "1e-20",
+      "finite_order_upper": "[6.84280860462e-21 +/- 4.20e-33]",
+      "tail_upper": "[2.45850499399e-39 +/- 8.10e-52]",
+      "largest_row_sum": "[0.0125775097746 +/- 4.12e-14]"
+    },
+    {
+      "t_at_least": 25,
+      "allowed_absolute_error": "1e-24",
+      "finite_order_upper": "[7.61972637552e-25 +/- 3.18e-37]",
+      "tail_upper": "[3.25252876773e-49 +/- 9.26e-62]",
+      "largest_row_sum": "[0.00355561477156 +/- 2.61e-15]"
+    }
+  ]
+}
