@@ -1,0 +1,39 @@
+{
+  "reference_window": {
+    "part": 0,
+    "height": [
+      1001884150,
+      1001884151
+    ],
+    "counted_height_windows": 1,
+    "trace": "e4f7ca718750f0004c87f7b7f1d5359c03cf9de357e0bc226161d6ca110b8eed",
+    "hits": [
+      {
+        "ordinal": 2852211511,
+        "dyadic_height": [
+          4512085085374660267600152,
+          4512085085374660267600153,
+          -52
+        ],
+        "raw_distance": "[+/- 2.00e-15]",
+        "difference_nanoturns": "[93.41523259 +/- 5.96e-9]",
+        "prime_two_turns": "[0.3781093632206010 +/- 2.62e-17]"
+      }
+    ]
+  },
+  "window_above_first_modular_wrap": {
+    "part": 1,
+    "height": [
+      3000000000,
+      3000000001
+    ],
+    "counted_height_windows": 0,
+    "trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hits": []
+  },
+  "coverage_planned": [
+    1100000000,
+    300000000000
+  ],
+  "total_strips": 1196
+}
