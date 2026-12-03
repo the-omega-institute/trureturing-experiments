@@ -64,7 +64,7 @@ def read(word):
 
 
 def period(flow):
-    """GCD of positive closed-walk lengths on the reachable directed graph."""
+    """Period of a nonzero circulation with strongly connected positive support."""
     edges=defaultdict(set)
     for (a,b,c), value in flow.items():
         if value < 0:
