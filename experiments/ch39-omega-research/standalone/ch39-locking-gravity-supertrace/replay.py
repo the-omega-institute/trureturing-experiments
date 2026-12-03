@@ -1,4 +1,4 @@
-"""Replay the signed one-cutoff gravity calculation for the sextic locking bridge."""
+"""Replay signed gravity and the common cutoff-mixture bound for the locking bridge."""
 from argparse import ArgumentParser
 from fractions import Fraction
 from hashlib import sha256
@@ -109,6 +109,70 @@ def solve(rows, a):
     return x, x.sqrt(), sr, s0, -x*x*s0/(4*pi)
 
 
+def certify_mixtures(rows, result, a):
+    x, _, _, s0, _ = result
+    z_cap = Fraction(1, 5_000_000)
+    threshold = Fraction(1, 50)
+    x_lo, x_hi = Fraction(1639, 1000), Fraction(41, 25)
+    assert a(x_lo) < x < a(x_hi)
+    assert all(z.is_zero() or 0 < z < a(z_cap) for _, _, z in rows)
+
+    alpha_plus = sum(Fraction(n * kind[1], 6) for kind, n, _ in rows if kind[1] > 0)
+    alpha_minus = -sum(Fraction(n * kind[1], 6) for kind, n, _ in rows if kind[1] < 0)
+    g_plus = sum(n * kind[0] for kind, n, _ in rows if kind[0] > 0)
+    g_minus = -sum(n * kind[0] for kind, n, _ in rows if kind[0] < 0)
+    assert (alpha_plus, alpha_minus, g_plus, g_minus) == (
+        Fraction(404, 6), Fraction(381, 6), 656, 210)
+    alpha = alpha_plus - alpha_minus
+    g = g_plus - g_minus
+    u = z_cap / x_lo
+    alpha_low, alpha_high = alpha - alpha_plus*u, alpha + alpha_minus*u
+    assert alpha_low > 0
+    assert x_lo*(g-g_plus*u) > 190*alpha_high
+    assert x_hi*(g+g_minus*u) < 192*alpha_low
+
+    # Rational bounds for the intercept, curvature and small-cutoff gap.
+    pi = arb.pi()
+    pi_lower = Fraction(157, 50)
+    assert pi > a(pi_lower)
+    assert Fraction(g, 2)*x_hi**2 + g_minus*z_cap*x_hi - 190*2*pi_lower < -593
+    assert g - Fraction(g_plus, 2)*(z_cap/threshold)**2 - (
+        192*alpha_plus*z_cap/threshold**2) > 439
+    assert 593 - 192*alpha_plus*threshold - Fraction(g_minus, 2)*threshold**2 > 124*x_hi**2
+    assert Fraction(439, 2) > 124
+
+    # Enclose the actual tangent, separately from the rational inequalities.
+    terms = [(kind, n, (-z/x).exp()) for kind, n, z in rows]
+    d_a = sum(a(Fraction(n * kind[1], 6))*e for kind, n, e in terms)
+    d_b = x*sum(n*kind[0]*e for kind, n, e in terms)
+    assert d_a > 0
+    slope = d_b / d_a
+    b_star = x*x*s0
+    target = 2*pi
+    intercept = b_star - slope*target
+    assert 190 < slope < 192 and intercept < -593
+
+    # Use exact endpoint locations and weights defined by the Newton constraint.
+    def point(t):
+        if t == 0:
+            return arb(0), arb(0)
+        sr, s0 = moments(rows, t)
+        return t*sr, t*t*s0
+
+    for left, right in ((0, 2), (Fraction(1, 100), 20), (Fraction(8, 5), Fraction(17, 10))):
+        lo, hi = a(left), a(right)
+        a_lo, b_lo = point(lo)
+        a_hi, b_hi = point(hi)
+        assert a_lo < target < a_hi
+        p = (a_hi - target)/(a_hi - a_lo)
+        assert 0 < p < 1
+        assert (p*a_lo + (1-p)*a_hi - target).contains(0)
+        distance = p*(lo-x)**2 + (1-p)*(hi-x)**2
+        penalty = Fraction(439, 2) if left >= threshold else Fraction(124)
+        assert p*b_lo + (1-p)*b_hi - b_star > a(penalty)*distance
+    return slope, intercept
+
+
 def verify(directory):
     ctx.prec = 180
 
@@ -133,6 +197,7 @@ def verify(directory):
     num, den = fraction(graph["response"](3))
     value = graph["evaluated"]
     all_rows = []
+    mixtures = []
     for j in range(11485, 11491):
         zero = acb.zeta_zero(j)
         assert zero.real == a("1/2")
@@ -169,6 +234,8 @@ def verify(directory):
             assert a(q_lo) < result[1] < a(q_hi)
             assert a(c_lo) < result[-1] < a(c_hi)
             all_rows.append((j, include_h, result))
+            if include_h:
+                mixtures.append((j, *certify_mixtures(rows, result, a)))
     for include_h in (False, True):
         combined = [values for _, h, values in all_rows if include_h == h]
         description = "matched fundamental included" if include_h else "locking core"
@@ -180,6 +247,10 @@ def verify(directory):
             print(f"  {label}: {box.str(14)}")
     print("Six actual zeros verified. Inherited bare Einstein coefficient: 2.34 < b < 2.36.")
     print("Global one-loop lower bound: K_ind > -0.00007 in both spectra.")
+    for j, slope, intercept in mixtures:
+        print(f"  zero {j}: slope {slope.str(14)}, intercept {intercept.str(14)}")
+    print("Support gap >= 124*(x-x*)^2 globally and >= (439/2)*(x-x*)^2 for x >= 1/50.")
+    print("Checked three Newton-normalized two-atom laws per zero, including the zero endpoint.")
 
 
 def main():
