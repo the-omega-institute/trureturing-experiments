@@ -3852,3 +3852,9 @@ cd replay
 python3 ch39-native-hypercharge-filter.py
 python3 ch39-heldout-schur-threshold.py
 ```
+
+<!-- ch39-common-shift-higgs-frames -->
+
+## 同一四维正热迹的 Higgs 与引力变分
+
+在共同质量平方平移 $Q(s)=Q_0+sI$ 下，任意归一正 Laplace 法给出严格下降的固定平直 Jordan 势和严格增加的 Einstein 势。动态度量的唯一有限 Higgs 极小为对称点。独立场无关 EH 常数至多引入径向最大值。第 35 枚实际零点的十八站内部块在两种质量平方约定下均有有限区间及精确有理 Hankel 证书。结论限于裸局域作用的常数标量与线性曲率阶。[书面推导与复算](replay/ch39-common-shift-higgs-frames.md)
