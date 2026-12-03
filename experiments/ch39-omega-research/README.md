@@ -1270,7 +1270,7 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
-同一实际零点控制规范阈值和裸 Regge 项时，匹配实测牛顿常数与非负局域真空要求高度不超过 8192 的概率大于 21.25%。在固定中心输入和一圈作用下，三项规范余差最大绝对值的期望大于 0.345（单位为 $2\pi\alpha^{-1}$）。[有限证书与对全部更高零点的推导](standalone/ch39-gauge-residual-newton-budget/README.md)
+在十九点壳的固定中心输入下，实测牛顿常数和非负局域真空要求至少 21.25% 的零点权重落在高度 8192 以下。若九个重质量在每次取样时都落入物理窗，即使先平均带符号的规范余差，三个平均分量中仍至少一个绝对值大于 0.6406（单位为 $2\pi\alpha^{-1}$）。[同一高度分布的规范与引力约束](standalone/ch39-gauge-residual-newton-budget/README.md)
 
 **首枚共轭零点的同壳 CKM 符号。** 固定五荷的物理正谱、Berry 取向和实 Higgs 插入，零点共轭交换互补的三维载体，保持规范对数、固定 Regge 与有符号真空项及各带电部门奇异值。反射奇立方的 $J_{\rm CKM}$ 在首对零点分别约为 $-5.76393\times10^{-11}$ 和 $+5.76393\times10^{-11}$。对称系综的有符号均值为零，条件信号需要独立的时向选择。[推导与区间复算](standalone/ch39-zero-conjugation-flavor-sign/README.md)
 

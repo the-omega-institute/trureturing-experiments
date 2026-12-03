@@ -1,0 +1,55 @@
+{
+  "precision_bits": 192,
+  "cutoff_height": 19000,
+  "checked_ordinals": 21211,
+  "interval_units": "1e-12",
+  "target_pair": [
+    7238142737575,
+    7238142781765
+  ],
+  "mass_log_ceiling": [
+    28622857265455,
+    28622857933558
+  ],
+  "bare_at_tail_boundary": [
+    6835447139917,
+    6835447139918
+  ],
+  "prefix_maxima": {
+    "separator": {
+      "ordinal": 104,
+      "interval": [
+        6247405850721,
+        6247405850807
+      ]
+    },
+    "gauge_pair": {
+      "ordinal": 18139,
+      "interval": [
+        4142503773397,
+        4142503773398
+      ]
+    },
+    "pre_7004_log_R": {
+      "ordinal": 4847,
+      "interval": [
+        8163894827467,
+        8163899334243
+      ]
+    },
+    "high_log_R": {
+      "ordinal": 19873,
+      "interval": [
+        5691405958860,
+        5691405958861
+      ]
+    }
+  },
+  "affine_multiplier_on_b_minus_one": 4,
+  "uniform_affine_upper_bound": "6.25",
+  "uniform_target_lower_bound": "7.238",
+  "necessary_bare_mean_lower_bound": "1.247",
+  "positive_volume_mass_trace_upper_bound": "8.973e-6",
+  "maximum_absolute_cutoff_correction_for_nonnegative_vacuum": "4.4e-7",
+  "maximum_downward_cutoff_correction_for_pinned_light_census": "3.77e-5"
+}
