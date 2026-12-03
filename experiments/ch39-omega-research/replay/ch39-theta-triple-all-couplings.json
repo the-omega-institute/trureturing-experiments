@@ -1,0 +1,33 @@
+{
+  "source": "506bb234ef97b38d7e58aefc3809ac65da8b72d5",
+  "theta_space_dimension": 27,
+  "eigenspace_dimension": 3,
+  "generator": [
+    1,
+    1,
+    1,
+    2
+  ],
+  "finite_nonzero_modes_checked": 23456,
+  "uniform_absolute_fourier_mass_upper": "33/50",
+  "covariance_row_sum_uppers": [
+    "41/10",
+    "27/10"
+  ],
+  "log_density_gradient_uppers": [
+    14,
+    12
+  ],
+  "square": {
+    "kappa_open_lower": "12",
+    "opposite_gap_strict_lower": "3/5"
+  },
+  "shape_minimum": {
+    "kappa_open_lower": "6 sqrt(3)",
+    "opposite_gap_strict_lower": "1"
+  },
+  "chiral_kernels_per_weight_and_color": [
+    3,
+    0
+  ]
+}
