@@ -22,6 +22,7 @@
 | 前 384 个正零点中有多少条原生轨迹能用单个轴重命名对齐两种时钟？ | 三种回返率及十二个时间长度的逐条与共同校准精确计数。 | [零点前缀时钟](replay/native-axis-order/zero-clock-agreement.md) · [Arb 核验](replay/native-axis-order/zero-clock-agreement.py) |
 | 同一原生轨迹的两种时钟长期仍能吻合的概率怎样衰减？ | 用回返比特的奇偶递推及相邻门对约束求得对数吻合率的二阶项。 | [二阶衰减率](replay/native-axis-order/clock-survival-rate.md) · [精确计算](replay/native-axis-order/clock-survival-rate.py) |
 | 对同一非零输入，两组双门何时给出同一条射线？ | 两组各自缺失的坐标轴相同当且仅当输出射线等价。该判据也给出相邻重复和三拍回返的射线判定。 | [严格证明与重放](replay/native-axis-order/strict-clock-ray-readout.md) |
+| 改变整数四元数探针为何只能对齐第一拍增量？ | 严格核验第一拍的充要种子条件、虚坐标门无不动射线，以及任意第二组双门均不能同时吻合。 | [严格证明与重放](replay/native-axis-order/strict-seed-clock.md) |
 | 两拍读一次时，回返比特怎样由实际原生四元数乘法给出？ | 对任意非零整数四元数核验两步的带符号作用、射线等价、相邻重复及三拍回返位。 | [严格证明与重放](replay/native-axis-order/strict-clock-parity.md) |
 | 两种原生时钟以三循环对齐，至少需要几次回返？ | 求最短回返路径及其条数，并界定三循环与对换两类整段吻合的概率比。 | [推导](replay/native-axis-order/three-cycle-depth.md) · [有限核对](replay/native-axis-order/three-cycle-depth.py) |
 | 零点相位要精确到什么尺度才能观测到最短三循环？ | 给出圆周区间差异度下的锐下界、实际零点高度的充分条件和首 384 个正零点的区间检验。 | [界与算例](replay/native-axis-order/zero-minimal-cycles.md) · [认证计算](replay/native-axis-order/zero-minimal-cycles.py) |
