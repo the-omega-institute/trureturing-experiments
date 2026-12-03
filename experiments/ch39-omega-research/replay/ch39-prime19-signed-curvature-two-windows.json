@@ -1,0 +1,161 @@
+{
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "model_inputs_sha256": {
+    "ch39-prime-cubic-flux-selector.md": "70734fd9fcf81e3dd3f8f9f3eb4f8667a7b7e17c43cb1ef6d6b8fc14952752f5",
+    "ch39-prime-cubic-flux-selector.json": "70c2ee882f43e54413642c8599874b32c9697148205c7bd6df4b8d6ad4af7f70",
+    "ch39-vortex-flux-selection.md": "cb3ca49a5b7c55635364e8226ddfeccc497ae0398bc4606a08d862254cd3c69c",
+    "ch39-vortex-zeta-holonomy.md": "bd8d5234c055fcec371095e09c6a6eb7aa4e51c2b553780b8eb8676f198162f6"
+  },
+  "software": {
+    "python-flint": "0.9.0",
+    "FLINT": "3.6.0",
+    "precision_bits": 160
+  },
+  "prime": 19,
+  "origin_radians": 0,
+  "cutoff_neighbors_endpoints_times_1e9": {
+    "2048": {
+      "1561": [
+        2047098336345,
+        2047098336346
+      ],
+      "1562": [
+        2048454094066,
+        2048454094067
+      ]
+    },
+    "4096": {
+      "3573": [
+        4095137930751,
+        4095137930752
+      ],
+      "3574": [
+        4096510847296,
+        4096510847297
+      ]
+    }
+  },
+  "windows": [
+    {
+      "height_window": "[0,2048]",
+      "first_and_last_zero_indices_inclusive": [
+        1,
+        1561
+      ],
+      "count": 1561,
+      "first_and_last_ordinate_endpoints_times_1e9": [
+        [
+          14134725141,
+          14134725142
+        ],
+        [
+          2047098336345,
+          2047098336346
+        ]
+      ],
+      "signed_data_endpoints_times_1e15": {
+        "3": {
+          "paired_real": [
+            -44603706223770,
+            -44603706223769
+          ],
+          "forward_imaginary": [
+            -24390413701,
+            -24390413700
+          ]
+        },
+        "1": {
+          "paired_real": [
+            -210401778392,
+            -210401778391
+          ],
+          "forward_imaginary": [
+            -357677569160,
+            -357677569159
+          ]
+        }
+      },
+      "gap_endpoints_times_1e15": [
+        44393304445378,
+        44393304445379
+      ],
+      "second_difference_per_coupling_endpoints_times_1e15": [
+        89207412447539,
+        89207412447540
+      ],
+      "zero_source_threshold_endpoints_times_1e9": [
+        405466550077,
+        405466550078
+      ]
+    },
+    {
+      "height_window": "(2048,4096]",
+      "first_and_last_zero_indices_inclusive": [
+        1562,
+        3573
+      ],
+      "count": 2012,
+      "first_and_last_ordinate_endpoints_times_1e9": [
+        [
+          2048454094066,
+          2048454094067
+        ],
+        [
+          4095137930751,
+          4095137930752
+        ]
+      ],
+      "signed_data_endpoints_times_1e15": {
+        "3": {
+          "paired_real": [
+            -44351497300111,
+            -44351497300110
+          ],
+          "forward_imaginary": [
+            137276167257,
+            137276167258
+          ]
+        },
+        "1": {
+          "paired_real": [
+            -375266921866,
+            -375266921865
+          ],
+          "forward_imaginary": [
+            289830591098,
+            289830591099
+          ]
+        }
+      },
+      "gap_endpoints_times_1e15": [
+        43976230378245,
+        43976230378246
+      ],
+      "second_difference_per_coupling_endpoints_times_1e15": [
+        88702994600220,
+        88702994600221
+      ],
+      "zero_source_threshold_endpoints_times_1e9": [
+        409312027092,
+        409312027093
+      ]
+    }
+  ],
+  "common_worst_window": "(2048,4096]",
+  "sharp_common_condition_for_unique_three_and_one_runner_up": "|h| <= 9 and eta * min(gap_1, gap_2) > 2*(9+|h|)",
+  "strict_complete_ranking_additional_condition": "|h| < 9",
+  "source_radius_for_eta_410_open_endpoints_times_1e9": [
+    15127227,
+    15127228
+  ],
+  "required_coupling_for_closed_bounded_below_source_strip_endpoints_times_1e9": [
+    818624054184,
+    818624054185
+  ],
+  "all_real_sources_possible": false,
+  "active_positive_fluxes": [
+    1,
+    3
+  ],
+  "evidence": "analytic sector comparison with finite Arb enclosures"
+}
