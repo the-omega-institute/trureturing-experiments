@@ -122,4 +122,60 @@ theorem flip_active_address (a : Address) (beat : Beat) (axis : Axis)
     ((congrArg (fun (b : Bool) => l.and b) (flip_second a.rightFirst a.rightSecond axis)).trans (rightDies l r h))
     beat
 
+def Signs.pure (s : Signs) : Quaternion :=
+  ⟨Int.zero, signedUnit s.x, signedUnit s.y, signedUnit s.z⟩
+
+def Signs.opposite (s : Signs) : Signs := ⟨s.x.not, s.y.not, s.z.not⟩
+
+def Signs.same (s t : Signs) : Bool :=
+  (s.x.beq t.x).and ((s.y.beq t.y).and (s.z.beq t.z))
+
+/-- The reference pair and its simultaneous negative form one class. -/
+def inClass (l r s t : Signs) : Bool :=
+  ((s.same l).and (t.same r)).or ((s.same l.opposite).and (t.same r.opposite))
+
+/-- The integer numerator of the cube-pair incidence test, with its norm term. -/
+def incidenceResidual (x : Quaternion) (s t : Signs) : Int :=
+  (((x.conj.mul s.pure).mul x).dot t.pure).add (x.dot x)
+
+private def isZero (a : Nat) : Bool := Nat.rec true (fun _ _ => false) a
+
+private theorem eliminateFalse {P : Prop} (h : Eq false true) : P :=
+  @Eq.rec Bool false (fun b _ => Bool.rec (motive := fun _ => Prop) (Eq false false) P b)
+    rfl true h
+
+private theorem zeroOfTest (a : Nat) : Eq (isZero a) true → Eq a Nat.zero :=
+  Nat.rec (motive := fun n => Eq (isZero n) true → Eq n Nat.zero)
+    (fun _ => rfl) (fun _ _ h => eliminateFalse h) a
+
+private theorem exactIncidence (x : Quaternion) (l r : Signs)
+    (cert : Eq (wordTable fun s t => isZero (incidenceResidual x s t).natAbs)
+               (wordTable (inClass l r))) (s t : Signs) :
+    Iff (Eq (incidenceResidual x s t) Int.zero) (Eq (inClass l r s t) true) :=
+  let atPair := atWord cert s t
+  ⟨fun h => atPair.symm.trans (congrArg (fun (i : Int) => isZero i.natAbs) h),
+   fun h => Int.natAbs_eq_zero.mp (zeroOfTest _ (atPair.trans h))⟩
+
+def plusTwo : Int := Int.ofNat two
+def minusThree : Int := (Int.one.add plusTwo).neg
+
+def offsetRay : Quaternion := ⟨Int.one, Int.zero, plusTwo, plusTwo⟩
+def prefixRateRay : Quaternion := ⟨Int.one, plusTwo, plusTwo, minusThree⟩
+def allRateRay : Quaternion := ⟨Int.one, minusThree, plusTwo, plusTwo.neg⟩
+
+theorem isolate_offset (s t : Signs) :
+    Iff (Eq (incidenceResidual offsetRay s t) Int.zero)
+      (Eq (inClass ⟨true, false, true⟩ ⟨true, true, false⟩ s t) true) :=
+  exactIncidence offsetRay ⟨true, false, true⟩ ⟨true, true, false⟩ rfl s t
+
+theorem isolate_prefix_rate (s t : Signs) :
+    Iff (Eq (incidenceResidual prefixRateRay s t) Int.zero)
+      (Eq (inClass ⟨true, false, false⟩ ⟨true, false, true⟩ s t) true) :=
+  exactIncidence prefixRateRay ⟨true, false, false⟩ ⟨true, false, true⟩ rfl s t
+
+theorem isolate_all_rate (s t : Signs) :
+    Iff (Eq (incidenceResidual allRateRay s t) Int.zero)
+      (Eq (inClass ⟨true, true, true⟩ ⟨false, true, true⟩ s t) true) :=
+  exactIncidence allRateRay ⟨true, true, true⟩ ⟨false, true, true⟩ rfl s t
+
 end Omega.ActiveGateFlip
