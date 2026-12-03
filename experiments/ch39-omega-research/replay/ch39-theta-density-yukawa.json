@@ -1,0 +1,200 @@
+{
+  "model_inputs": {
+    "ch39-theta-triple-all-couplings.md": [
+      "9edb59975631295c9f001a9a7f455b77d8dd8e75",
+      "16d0826971062f93070cddb644d7572dbc55de3423b6e9fbdaab683f41901d25"
+    ],
+    "ch39-matched-neutral-yukawa.md": [
+      "506bb234ef97b38d7e58aefc3809ac65da8b72d5",
+      "c3fd71a1c9e69956b3eb1ee149ba915530fc741041381f2df9cc8f579c41778d"
+    ],
+    "ch39-vortex-zeta-holonomy.md": [
+      "fdb8a8885802c8bed006956c2852e89b879b04ae",
+      "bd8d5234c055fcec371095e09c6a6eb7aa4e51c2b553780b8eb8676f198162f6"
+    ]
+  },
+  "engine": {
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "precision_bits": 128
+  },
+  "spin_structure": "periodic",
+  "wavevector_cutoff": 13,
+  "finite_modes": 6561,
+  "omitted_absolute_weight_upper": "1/1000000000",
+  "probe_subgroup_in_ninth_turns": {
+    "up": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        6,
+        6,
+        3
+      ]
+    ],
+    "down": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        6
+      ],
+      [
+        0,
+        6,
+        6,
+        3
+      ]
+    ],
+    "lepton": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        6,
+        6
+      ]
+    ]
+  },
+  "character_multiplicities": [
+    1,
+    1,
+    1
+  ],
+  "zero_twist_protected_theta_indices": [
+    0,
+    3,
+    6
+  ],
+  "unprotected_theta_indices": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    8
+  ],
+  "prime19_first_zero": "[14.13472514173469379045725 +/- 1.99e-24]",
+  "strict_lower_mass_gaps_in_millionths_at_bradlow_excluding_protected_pairs": {
+    "square": {
+      "up": {
+        "zero_twist_by_theta_index": [
+          366,
+          126,
+          126,
+          366,
+          126,
+          126,
+          366,
+          126,
+          126
+        ],
+        "prime19_first_zero_theta_index_0": 17
+      },
+      "down": {
+        "zero_twist_by_theta_index": [
+          3117,
+          1231,
+          1231,
+          3117,
+          1231,
+          1231,
+          3117,
+          1231,
+          1231
+        ],
+        "prime19_first_zero_theta_index_0": 1784
+      },
+      "lepton": {
+        "zero_twist_by_theta_index": [
+          913,
+          360,
+          360,
+          913,
+          360,
+          360,
+          913,
+          360,
+          360
+        ],
+        "prime19_first_zero_theta_index_0": 514
+      }
+    },
+    "area_ratio_1_to_3": {
+      "up": {
+        "zero_twist_by_theta_index": [
+          308,
+          53,
+          53,
+          308,
+          53,
+          53,
+          308,
+          53,
+          53
+        ],
+        "prime19_first_zero_theta_index_0": 54
+      },
+      "down": {
+        "zero_twist_by_theta_index": [
+          1606,
+          634,
+          634,
+          1606,
+          634,
+          634,
+          1606,
+          634,
+          634
+        ],
+        "prime19_first_zero_theta_index_0": 919
+      },
+      "lepton": {
+        "zero_twist_by_theta_index": [
+          290,
+          115,
+          115,
+          290,
+          115,
+          115,
+          290,
+          115,
+          115
+        ],
+        "prime19_first_zero_theta_index_0": 163
+      }
+    }
+  },
+  "certified_positive_C_open_lower": "0",
+  "certified_positive_C_inclusive_upper": "1/20000000",
+  "normalized_eigenvalue_shift_upper_per_C": 140,
+  "all_coupling_singular_value_ratio_upper": "6889/289"
+}
