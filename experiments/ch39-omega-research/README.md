@@ -197,6 +197,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 原十九站壳的两只钟从哪一幂进入四站 Gram 压缩？ | 荷 −4 与 2 的单钟和差钟傅里叶系数都首次在二次幂非零。两枚原定实际零点的条件二次质量谱均缺少夸克层级，三项混合正弦均超出既定 CKM 比较区间。 | [书面证明与独立复算](standalone/ch39-first-clock-power/README.md) |
 | 积去十九站壳的补空间后，诱导动能能否补足夸克质量层级？ | 两枚实际零点的最大最小质量比约为 2.609 与 2.998。两荷的全高度上界为 14 与 27。原家族坐标的恒等电流经归一后严格收缩。 | [推导、区间证书与独立复算](standalone/ch39-family-schur/README.md) |
 | 三次弦权桥的轻场两圈跑动能补足多少投影缺口？ | 原匹配尺度的纯规范项使向上运行的逆耦合投影增加 $0.6581468$ 至 $0.6582171$，在低端匹配式中符号相反。计入指定的第三代汤川项后，固定磁壳试配仍缺少绝对值大于 $3.61276$ 的负投影。 | [推导及假设](replay/ch39-cubic-bridge-light-two-loop.md) · [区间复算](replay/ch39-cubic-bridge-light-two-loop.py) |
+| 三次弦权桥的轻场耦合两圈流能填补磁壳缺口吗？ | 固定匹配窗内，向上跑动的投影增加 $0.66057874$ 至 $0.66064915$，低端匹配仍需绝对值大于 $3.61752158$ 的负投影。 | [证明与范围](replay/ch39-cubic-bridge-coupled-light-flow.md) · [区间复算](replay/ch39-cubic-bridge-coupled-light-flow.py) |
 | 原跳跃矩阵的局部矩能区分差钟的方向吗？ | 四种弦符号下，两个镜像站的三次矩之和与差读出余弦和正弦。在所有有限非负谱参数上成立。 | [局部三次矩](replay/ch39-shell-local-cubic-clock.md) · [全部站点](replay/ch39-shell-local-cubic-clock.json) |
 | 原连接固定时能否同时恢复两只钟？ | 单位边幅下五个带站点标签的三次矩确定任意两钟，两组反演的行列式在整环面上都远离零。 | [固定连接反演](replay/ch39-shell-untwisted-clock.md) · [全域围证](replay/ch39-shell-untwisted-clock.json) |
 | 改变传播尺度后三步还够吗？ | 在无量纲尺度 13，全部十九个三步读数共同丢失恰一对共轭钟值。站点零的四步读数将它们分开。 | [返回阶数与反例](replay/ch39-shell-clock-transfer-map.md) · [区间与矩阵复算](replay/ch39-shell-clock-transfer-map.json) |
