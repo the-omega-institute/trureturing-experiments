@@ -1,0 +1,37 @@
+[
+  {
+    "wrapped_dimension": 0,
+    "skew_blocks": 0,
+    "degree_per_variable": 2,
+    "exact_interpolation_nodes": 1,
+    "unmagnetized_factor": -16
+  },
+  {
+    "wrapped_dimension": 1,
+    "skew_blocks": 0,
+    "degree_per_variable": 2,
+    "exact_interpolation_nodes": 1,
+    "unmagnetized_factor": -15
+  },
+  {
+    "wrapped_dimension": 2,
+    "skew_blocks": 1,
+    "degree_per_variable": 2,
+    "exact_interpolation_nodes": 3,
+    "unmagnetized_factor": -12
+  },
+  {
+    "wrapped_dimension": 3,
+    "skew_blocks": 1,
+    "degree_per_variable": 2,
+    "exact_interpolation_nodes": 3,
+    "unmagnetized_factor": -7
+  },
+  {
+    "wrapped_dimension": 4,
+    "skew_blocks": 2,
+    "degree_per_variable": 2,
+    "exact_interpolation_nodes": 9,
+    "unmagnetized_factor": 0
+  }
+]
