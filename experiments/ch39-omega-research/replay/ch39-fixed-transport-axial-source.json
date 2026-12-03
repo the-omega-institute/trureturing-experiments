@@ -1,0 +1,107 @@
+{
+  "exact_codes": {
+    "quarter_turn": {
+      "exact_2_3_4": [
+        2,
+        3,
+        0
+      ],
+      "same_zero_0_3_6": [
+        0,
+        3,
+        2
+      ],
+      "signed_0_plus_minus_3_order_minus_zero_plus": [
+        1,
+        0,
+        3
+      ],
+      "three_sector_1_1_1": [
+        1,
+        1,
+        1
+      ]
+    },
+    "optimal_known_sign_codes": {
+      "minus3_0_plus3_mod9": [
+        6,
+        0,
+        3
+      ],
+      "0_plus3_mod6": [
+        0,
+        3
+      ],
+      "minus3_plus3_mod12": [
+        9,
+        3
+      ]
+    },
+    "off_graph_guaranteed_period": 17,
+    "energy_cap_sufficient_period": 37,
+    "two_opposite_real_sources_at_minus3_0_3": [
+      [
+        "1/8",
+        "8"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "8",
+        "1/8"
+      ]
+    ],
+    "rank_five_block_indices": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "rank_five_positive_kernel_ranks": [
+      57122,
+      57122,
+      57119,
+      57122,
+      57122
+    ]
+  },
+  "finite_gw": {
+    "contact_ratio": "-i",
+    "bare_ratio": "(-77-14i)/333"
+  },
+  "actual_shell": {
+    "zeta_ordinate_number": 11366,
+    "shape": [
+      22,
+      19
+    ],
+    "character_shapes": [
+      [
+        8,
+        7
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "direct_ratios_at_i_minus_i_2": [
+      "-i",
+      "i",
+      "8"
+    ],
+    "quarter_turn_applied_to_one_character": [
+      "i",
+      "i",
+      "i"
+    ],
+    "absolute_residual_bound": "1e-35"
+  }
+}
