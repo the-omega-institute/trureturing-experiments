@@ -1,0 +1,45 @@
+{
+  "source": "1eb066040ce67cb02c7472e186880c8dcae9bb30",
+  "flux_periods": [
+    3,
+    9
+  ],
+  "self_intersection": 54,
+  "square_bradlow_parameter_strict_lower": 12,
+  "mean_norm_in_units_2pi_over_e2_at_parameter_13": "1",
+  "square_energy_in_units_4pi2_over_e2_at_parameter_13": 129,
+  "unit_log_area_energy_slope_in_same_units": 78,
+  "minimum_flux_trace_squared": 108,
+  "square_volume_scale_at_threshold_for_parameter_13": "12/13",
+  "square_energy_at_volume_scale_one_half": "529/8",
+  "optimal_area2_over_area1": "3",
+  "samples": [
+    {
+      "area1": "1",
+      "area2": "1",
+      "off_diagonal": [
+        "0",
+        "0"
+      ],
+      "normalized_flux_trace": "12"
+    },
+    {
+      "area1": "1/2",
+      "area2": "2",
+      "off_diagonal": [
+        "0",
+        "0"
+      ],
+      "normalized_flux_trace": "21/2"
+    },
+    {
+      "area1": "3/4",
+      "area2": "8/5",
+      "off_diagonal": [
+        "1/5",
+        "2/5"
+      ],
+      "normalized_flux_trace": "231/20"
+    }
+  ]
+}
