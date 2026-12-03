@@ -1,0 +1,374 @@
+{
+  "model_pin": "627e1b34486bafbd4cb674db319b2238376b7173",
+  "model_inputs_sha256": {
+    "ch39-shell-clock-holonomy.py": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84",
+    "ch39-prime19-signed-curvature-two-windows.py": "a9880c72f4ea398e33de6d90447774f4a56f2bfc13fe793268dfc1535b445c98"
+  },
+  "software": {
+    "python-flint": "0.9.0",
+    "FLINT": "3.6.0",
+    "primary_precision_bits": 160,
+    "cosine_precision_bits": 224
+  },
+  "word": {
+    "marked_loops_and_repetitions": [
+      [
+        [
+          0,
+          7,
+          2,
+          8,
+          0
+        ],
+        147
+      ],
+      [
+        [
+          0,
+          7,
+          1,
+          6,
+          0
+        ],
+        23
+      ],
+      [
+        [
+          0,
+          7,
+          3,
+          8,
+          0
+        ],
+        1
+      ]
+    ],
+    "steps": 684,
+    "address": [
+      342,
+      -295
+    ],
+    "berry_primitive_in_basis_1_i_sqrt3": [
+      842,
+      85
+    ],
+    "berry_radians_endpoints_times_1e15": [
+      173100832927669,
+      173100832927670
+    ],
+    "native_rate_endpoints_times_1e15": [
+      2944476699172770,
+      2944476699172771
+    ],
+    "native_rate_minus_log19_endpoints_times_1e15": [
+      37720006329,
+      37720006330
+    ],
+    "amplitude": 1,
+    "fitted_offset": null
+  },
+  "cutoff_neighbors_endpoints_times_1e9": {
+    "2048": {
+      "1561": [
+        2047098336345,
+        2047098336346
+      ],
+      "1562": [
+        2048454094066,
+        2048454094067
+      ]
+    },
+    "4096": {
+      "3573": [
+        4095137930751,
+        4095137930752
+      ],
+      "3574": [
+        4096510847296,
+        4096510847297
+      ]
+    }
+  },
+  "flux_scores": {
+    "marked": {
+      "windows": [
+        {
+          "height_window": "[0,2048]",
+          "zero_ordinals_inclusive": [
+            1,
+            1561
+          ],
+          "count": 1561,
+          "sectors_endpoints_times_1e12": {
+            "1": {
+              "forward_real": [
+                -396378760,
+                -396378759
+              ],
+              "forward_imaginary": [
+                -160142385,
+                -160142384
+              ],
+              "reverse_real": [
+                -396378760,
+                -396378759
+              ],
+              "reverse_imaginary": [
+                160142384,
+                160142385
+              ],
+              "paired_real": [
+                -396378760,
+                -396378759
+              ]
+            },
+            "3": {
+              "forward_real": [
+                -43607375540,
+                -43607375539
+              ],
+              "forward_imaginary": [
+                9379447331,
+                9379447332
+              ],
+              "reverse_real": [
+                -43607375540,
+                -43607375539
+              ],
+              "reverse_imaginary": [
+                -9379447332,
+                -9379447331
+              ],
+              "paired_real": [
+                -43607375540,
+                -43607375539
+              ]
+            }
+          },
+          "gap_endpoints_times_1e12": [
+            43210996779,
+            43210996780
+          ],
+          "sharp_coupling_lower_limit_endpoints_times_1e9": [
+            416560629045,
+            416560629046
+          ]
+        },
+        {
+          "height_window": "(2048,4096]",
+          "zero_ordinals_inclusive": [
+            1562,
+            3573
+          ],
+          "count": 2012,
+          "sectors_endpoints_times_1e12": {
+            "1": {
+              "forward_real": [
+                -9866847,
+                -9866846
+              ],
+              "forward_imaginary": [
+                486322981,
+                486322982
+              ],
+              "reverse_real": [
+                -9866847,
+                -9866846
+              ],
+              "reverse_imaginary": [
+                -486322982,
+                -486322981
+              ],
+              "paired_real": [
+                -9866847,
+                -9866846
+              ]
+            },
+            "3": {
+              "forward_real": [
+                -42466609579,
+                -42466609578
+              ],
+              "forward_imaginary": [
+                12782385217,
+                12782385218
+              ],
+              "reverse_real": [
+                -42466609579,
+                -42466609578
+              ],
+              "reverse_imaginary": [
+                -12782385218,
+                -12782385217
+              ],
+              "paired_real": [
+                -42466609579,
+                -42466609578
+              ]
+            }
+          },
+          "gap_endpoints_times_1e12": [
+            42456742732,
+            42456742733
+          ],
+          "sharp_coupling_lower_limit_endpoints_times_1e9": [
+            423960926851,
+            423960926852
+          ]
+        }
+      ],
+      "limiting_window": "(2048,4096]",
+      "sharp_common_coupling_lower_limit_endpoints_times_1e9": [
+        423960926851,
+        423960926852
+      ]
+    },
+    "zero_height_corrected": {
+      "windows": [
+        {
+          "height_window": "[0,2048]",
+          "zero_ordinals_inclusive": [
+            1,
+            1561
+          ],
+          "count": 1561,
+          "sectors_endpoints_times_1e12": {
+            "1": {
+              "forward_real": [
+                -264647766,
+                -264647765
+              ],
+              "forward_imaginary": [
+                -335742856,
+                -335742855
+              ],
+              "reverse_real": [
+                -264647766,
+                -264647765
+              ],
+              "reverse_imaginary": [
+                335742855,
+                335742856
+              ],
+              "paired_real": [
+                -264647766,
+                -264647765
+              ]
+            },
+            "3": {
+              "forward_real": [
+                -44571175873,
+                -44571175872
+              ],
+              "forward_imaginary": [
+                1728442943,
+                1728442944
+              ],
+              "reverse_real": [
+                -44571175873,
+                -44571175872
+              ],
+              "reverse_imaginary": [
+                -1728442944,
+                -1728442943
+              ],
+              "paired_real": [
+                -44571175873,
+                -44571175872
+              ]
+            }
+          },
+          "gap_endpoints_times_1e12": [
+            44306528106,
+            44306528107
+          ],
+          "sharp_coupling_lower_limit_endpoints_times_1e9": [
+            406260674648,
+            406260674649
+          ]
+        },
+        {
+          "height_window": "(2048,4096]",
+          "zero_ordinals_inclusive": [
+            1562,
+            3573
+          ],
+          "count": 2012,
+          "sectors_endpoints_times_1e12": {
+            "1": {
+              "forward_real": [
+                -249915854,
+                -249915853
+              ],
+              "forward_imaginary": [
+                417312189,
+                417312190
+              ],
+              "reverse_real": [
+                -249915854,
+                -249915853
+              ],
+              "reverse_imaginary": [
+                -417312190,
+                -417312189
+              ],
+              "paired_real": [
+                -249915854,
+                -249915853
+              ]
+            },
+            "3": {
+              "forward_real": [
+                -44033572251,
+                -44033572250
+              ],
+              "forward_imaginary": [
+                5277008227,
+                5277008228
+              ],
+              "reverse_real": [
+                -44033572251,
+                -44033572250
+              ],
+              "reverse_imaginary": [
+                -5277008228,
+                -5277008227
+              ],
+              "paired_real": [
+                -44033572251,
+                -44033572250
+              ]
+            }
+          },
+          "gap_endpoints_times_1e12": [
+            43783656396,
+            43783656397
+          ],
+          "sharp_coupling_lower_limit_endpoints_times_1e9": [
+            411112307225,
+            411112307226
+          ]
+        }
+      ],
+      "limiting_window": "(2048,4096]",
+      "sharp_common_coupling_lower_limit_endpoints_times_1e9": [
+        411112307225,
+        411112307226
+      ]
+    }
+  },
+  "strict_ranking_for_either_orientation_in_both_windows": [
+    3,
+    1,
+    2,
+    4,
+    5,
+    "ascending_tail"
+  ],
+  "sharp_common_lower_limit_all_cases_endpoints_times_1e9": [
+    423960926851,
+    423960926852
+  ],
+  "smallest_integer_coupling_for_all_cases": 424,
+  "evidence": "exact integer shell transport and finite Arb enclosures with analytic sector comparison"
+}
