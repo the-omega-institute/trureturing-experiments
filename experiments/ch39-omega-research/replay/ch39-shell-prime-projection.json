@@ -1,0 +1,62 @@
+{
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "prime": 19,
+  "precision_bits": 192,
+  "rooted_oriented_triangles": {
+    "-1,0": 126,
+    "-1,1": 36,
+    "0,-1": 126,
+    "0,0": 2598,
+    "0,1": 126,
+    "1,-1": 36,
+    "1,0": 126
+  },
+  "output_interval_units": "1e-6",
+  "ordinal_witness": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34
+  ],
+  "eight_ordinate_uniform_error_lower_witness": [
+    127681,
+    127682
+  ],
+  "heights_0_to_2048": {
+    "count": 1561,
+    "unexplained_centered_variance": [
+      999863,
+      999864
+    ],
+    "minimum_root_mean_square_error": [
+      684320,
+      684321
+    ]
+  },
+  "heights_2048_to_4096": {
+    "count": 2012,
+    "unexplained_centered_variance": [
+      999910,
+      999911
+    ],
+    "minimum_root_mean_square_error": [
+      691152,
+      691153
+    ]
+  },
+  "heights_0_to_4096": {
+    "count": 3573,
+    "unexplained_centered_variance": [
+      999998,
+      999999
+    ],
+    "minimum_root_mean_square_error": [
+      688398,
+      688399
+    ]
+  }
+}
