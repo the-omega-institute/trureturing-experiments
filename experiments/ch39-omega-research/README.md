@@ -153,6 +153,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 原作用能否自行选出素数权，RH 对这种选择有何限制？ | 最早单素数编号上截止未到 83 时自动选择 2，从 83 起第一盒均失败。RH 给出高度三千亿以内的统一大截止排除。 | [变分选择与 RH 素数竞争态](replay/ch39-free-prime-vacuum-saturation.md) · [全圆证书](replay/ch39-free-prime-vacuum-saturation.py) |
 | 以乘法标签成本取代人为素数截止，第一交点能否成为联合最低点？ | 在最早编号上，107 决定使 2 稳定的临界系数。对所有整数块长的位长成本也成立。RH 另排除低代价下的有界高度。 | [成本与临界竞争者](replay/ch39-prime-choice-cost.md) · [完整比较](replay/ch39-prime-choice-cost.py) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
+| 顶输入和素数权都预选后，有哪些实际编号？ | 已为 5 个顶输入闭段列出固定恢复背景的有限编号见证。 | [证书及适用范围](replay/ch39-preset-ordinal-search.md) · [数据](replay/ch39-preset-ordinal-search.json) |
 | 全部输入预选而共用钟允许有界周移时，精确交汇的编号有多常见？ | 精确角驻点与严格三耦合交汇的共同命中密度为零；逐步收紧容差时上密度趋零。 | [正则性与有界校准证明](replay/ch39-bounded-clock-exact-crossing-density.md) |
 | 把全部壳权固定给素数 2 后能否在极小角精确交汇？ | 原顶带两个端面在整个绝对角段异号。存在正下密度的光滑自洽编号，各可选带内顶初值。 | [单素数与顶输入带](replay/ch39-single-prime-exact-crossing.md) · [区间证书](replay/ch39-single-prime-exact-crossing.json) |
 | 固定单素数 2 的规范可达窄角段，其第一枚两钟编号是多少？ | 第 11,896,671,922 枚，全相位圆、全部较低绕数与实际零点已覆盖。 | [最小性与适用范围](replay/ch39-first-single-prime-crossing-ordinal.md) · [重放](replay/ch39-first-single-prime-crossing-ordinal.py) |
