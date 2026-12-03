@@ -1,0 +1,59 @@
+{
+  "source": "90853d2451c5f793e86caa5e1c6a4fb9a60715cf",
+  "weights": [
+    {
+      "z": 1,
+      "lambda": 2,
+      "squared_frequency_sum": 14,
+      "pfaffian": 3
+    },
+    {
+      "z": 1,
+      "lambda": -1,
+      "squared_frequency_sum": 11,
+      "pfaffian": 3
+    },
+    {
+      "z": 1,
+      "lambda": 0,
+      "squared_frequency_sum": 10,
+      "pfaffian": 3
+    },
+    {
+      "z": 1,
+      "lambda": -3,
+      "squared_frequency_sum": 19,
+      "pfaffian": 3
+    },
+    {
+      "z": -1,
+      "lambda": -2,
+      "squared_frequency_sum": 14,
+      "pfaffian": 3
+    },
+    {
+      "z": -1,
+      "lambda": 1,
+      "squared_frequency_sum": 11,
+      "pfaffian": 3
+    },
+    {
+      "z": -1,
+      "lambda": 3,
+      "squared_frequency_sum": 19,
+      "pfaffian": 3
+    }
+  ],
+  "C_strict_lower": 0,
+  "C_inclusive_upper": "1/10240",
+  "mean_one_holomorphic_density_upper": 320,
+  "sup_ball_radius": "1/4",
+  "contraction_upper": "3/4",
+  "unit_charge_connection_shift_upper": "3/16",
+  "reference_opposite_chiral_gap_strict_lower": "29/10",
+  "vortex_opposite_chiral_gap_strict_lower": "217/80",
+  "positive_and_negative_zero_modes_per_weight_per_color": [
+    3,
+    0
+  ]
+}
