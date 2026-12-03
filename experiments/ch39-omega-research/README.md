@@ -154,6 +154,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 以乘法标签成本取代人为素数截止，第一交点能否成为联合最低点？ | 在最早编号上，107 决定使 2 稳定的临界系数。对所有整数块长的位长成本也成立。RH 另排除低代价下的有界高度。 | [成本与临界竞争者](replay/ch39-prime-choice-cost.md) · [完整比较](replay/ch39-prime-choice-cost.py) |
 | 将素数标签计入 Gibbs 热迹后，临界线模长能把极小放入三个规范盒吗？ | 任意有限先验有唯一全圆角极小。RH 下，大截止的临界线模长在三千亿高度内将角压至 0.81 纳周以内。 | [有限热迹与显式角界](replay/ch39-prime-label-thermal-trace.md) · [区间程序](replay/ch39-prime-label-thermal-trace.py) |
 | 把临界线权换成整数份数后，原势和标签热迹的角能否进入规范盒？ | 在三千亿以内高度与至少十的十八次方的有限预算下，两者的唯一角极小分别小于 0.150 和 1.966 纳周，覆盖每个正整数块长。 | [平方预算与扭曲素数和](replay/ch39-integer-prime-clock-counts.md) · [复算](replay/ch39-integer-prime-clock-counts.py) |
+| 使素数 2 成为角与标签的最低点后，能否用同一相对成本稳定半径？ | 在原第一规范盒与两档物质谱下，任意随半径变化的相对系数都无法改善参考通道的负曲率。给出公共作用项所需的径向二阶导数及浅 AdS 界。 | [联合稳定性与成本零点](replay/ch39-prime-cost-radius.md) · [三十个固定顶带](replay/ch39-prime-cost-radius.json) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
 | 顶输入和素数权都预选后，有哪些实际编号？ | 已为 5 个顶输入闭段列出固定恢复背景的有限编号见证。 | [证书及适用范围](replay/ch39-preset-ordinal-search.md) · [数据](replay/ch39-preset-ordinal-search.json) |
 | 全部输入预选而共用钟允许有界周移时，精确交汇的编号有多常见？ | 精确角驻点与严格三耦合交汇的共同命中密度为零；逐步收紧容差时上密度趋零。 | [正则性与有界校准证明](replay/ch39-bounded-clock-exact-crossing-density.md) |
