@@ -1,0 +1,10 @@
+{
+  "log2_H": 1048576,
+  "log2_min_budget": 216,
+  "first_dyadic_power": 72,
+  "last_dyadic_power": 233,
+  "midpoint_mean_upper": "[0.100000000000000 +/- 8e-20]",
+  "far_mean_upper": "[0.0200931112277473 +/- 6.00e-18]",
+  "necessary_mean_for_first_box": "[0.181491731382960 +/- 2.36e-16]",
+  "exception_count_over_H_log_H": "[4.03672552211136e-9 +/- 1.05e-24]"
+}
