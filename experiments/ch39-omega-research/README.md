@@ -159,6 +159,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |
 | 通过双钟的八素数真空能否在原顶带精确交汇？ | 八枚素数的十二份整数标签通过规范容差，第一、第三支相等时另一规范差在全顶带有确定的负号。 | [完整角与规范残差](replay/ch39-square-clock-gauge-flow.md) · [分段流](replay/ch39-square-clock-gauge-flow.json) |
 | 连阈值和份额也由标签热迹的能量选择时，能否保持精确交点？ | 在所有按素数大小非增的有限份额中，两枚实际零点分别唯一选中最初两枚、三枚等权素数，保留精确交汇，并有到其他等权前缀的能隙。 | [全前缀变分与稳定性](replay/ch39-monotone-label-energy-selection.md) · [能量区间](replay/ch39-monotone-label-energy-selection.json) |
+| 单副本的非增份额在多个副本的素数标签交换下仍被动吗？ | 两枚等权素数到三个副本、三枚等权素数到两个副本即能用一次有限换位降低参考成本；加强被动性有严格的壳能量代价。 | [整数乘积与能隙](replay/ch39-prime-label-finite-passivity.md) · [有限复算](replay/ch39-prime-label-finite-passivity.py) |
 | 等权交点的素数相位需要读到多少位才能确定角窗？ | 两个实际编号只需各相位坐标二进小数二十位，即可用有理算术确认角力符号；整个角窗通过双钟、顶带交汇检查。 | [有限读数与有理重放](replay/ch39-equal-label-finite-readout.md) · [整数符号](replay/ch39-equal-label-finite-readout.json) |
 | 在看到实际素数相位后任意选整数预算与块长，能否使固定顶输入的精确交汇有正密度？ | 在有界提升和光滑恢复闭片上仍为零密度。大预算的一致估计结合 RH 平滑素数和与实际零点上的前缀最大值界。 | [自适应预算与密度](replay/ch39-adaptive-square-budget-density.md) · [有限高度例](replay/ch39-adaptive-square-budget-density.py) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
