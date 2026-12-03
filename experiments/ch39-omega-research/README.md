@@ -176,6 +176,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 两个径向系数只在参考零点标定一次，还能命中其他实际零点吗？ | 若让半径取平衡值并在原带内选顶输入，共同反射规则在一个开相位盒内同时给出精确交汇及五维稳定，实际零点下密度严格为正。 | [共享径向系数](replay/ch39-reflected-shared-radius.md) · [参考余量](replay/ch39-reflected-shared-radius.json) |
 | 让半径自行平衡，能否再统一固定顶输入？ | 在共同正体积相位盒内，逐零点选顶输入可精确交汇；任意固定顶输入的精确交汇编号计重自然密度为零。 | [解析切片及密度](replay/ch39-reflected-fixed-top-density.md) · [径向力差](replay/ch39-reflected-fixed-top-density.json) |
 | 两弧钟和有限奇素数相位能否共同预测顶输入？ | 参考处平衡对数尺度对素数二相位的响应在 4.39 与 5.58 之间。忽略该输入的连续顶规则在局部盒内精确命中密度为零。 | [尺度响应与必需相位](replay/ch39-reflected-prime-radius-response.md) · [区间证书](replay/ch39-reflected-prime-radius-response.json) |
+| 在参考素数相位的 60 纳周段，顶输入最少需多少个可选值？ | 完整规范残差容差 10⁻⁹、10⁻¹²、10⁻¹⁸ 各至少需 6、16、36 位。 | [相位段与表长下界](replay/ch39-prime-phase-top-code.md) · [区间数据](replay/ch39-prime-phase-top-code.json) |
 | 同一批实际零点可同时做到哪四项模型读出？ | 在正密度盒内，给定场表和味标定，三支交汇、五表示手征计数、十三个味容差及五维稳定可共同成立。 | [四部门的共同量词和输入](replay/ch39-shared-zero-four-sector-readout.md) |
 | 给顶输入一张可任意选项的有限表够吗？ | 对每个固定表长，即使逐容差重选整张表，能近似交汇的实际零点上密度也随误差收紧一致趋零。每个固定正容差可由充分细的有限表覆盖。 | [有限顶输入的密度界](replay/ch39-finite-top-menu.md) |
 | 反射符号能从原贝伦德壳的实际弦计数中读取吗？ | 724、804 两种弦的顺序各有 18 条路径。补上两份极点，38 态可保留各符号内的三循环热迹。 | [壳路径符号](replay/ch39-shell-two-arm-sign-register.md) · [整数枚举](replay/ch39-shell-two-arm-sign-register.json) |

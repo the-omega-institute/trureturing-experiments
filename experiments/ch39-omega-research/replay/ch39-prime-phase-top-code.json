@@ -1,0 +1,36 @@
+{
+  "ordinal": 2852211511,
+  "phase_offset_interval": [
+    "1e-8",
+    "7e-8"
+  ],
+  "log_scale_window": [
+    "0",
+    "5e-7"
+  ],
+  "radial_second_lower": "[8.724566617090886e-14 +/- 1.43e-30]",
+  "radial_second_upper": "[1.106703309870075e-13 +/- 1.12e-29]",
+  "response_lower": "[4.396750092506409 +/- 3.09e-16]",
+  "left_force_upper": "[-4.865788633222862e-21 +/- 4.64e-37]",
+  "right_force_lower": "[9.561070509752078e-21 +/- 1.05e-37]",
+  "codebooks": [
+    {
+      "residual_tolerance": "1e-9",
+      "phase_diameter_upper": "[1.14642996870468e-9 +/- 4.07e-24]",
+      "minimum_number": 53,
+      "minimum_bits": 6
+    },
+    {
+      "residual_tolerance": "1e-12",
+      "phase_diameter_upper": "[1.14642996870468e-12 +/- 4.07e-27]",
+      "minimum_number": 52337,
+      "minimum_bits": 16
+    },
+    {
+      "residual_tolerance": "1e-18",
+      "phase_diameter_upper": "[1.14642996870468e-18 +/- 4.07e-33]",
+      "minimum_number": 52336384811,
+      "minimum_bits": 36
+    }
+  ]
+}
