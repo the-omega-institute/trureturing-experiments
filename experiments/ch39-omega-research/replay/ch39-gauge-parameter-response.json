@@ -1,0 +1,21 @@
+{
+  "d_top": {
+    "derivative_lo": "[-0.02123685695862526 +/- 2.34e-19]",
+    "derivative_hi": "[-0.02121518299542152 +/- 9.45e-19]",
+    "full_variation_error": "[3.090622261e-71 +/- 4.38e-81]",
+    "root_time": "[26.9032 +/- 4.62e-5]"
+  },
+  "d_log_scale": {
+    "derivative_lo": "[0.4007705564025441 +/- 3.75e-17]",
+    "derivative_hi": "[0.4013270919138945 +/- 1.31e-17]",
+    "full_variation_error": "[2.129805548e-35 +/- 1.93e-45]",
+    "root_time": "[26.9032 +/- 4.62e-5]"
+  },
+  "effective_nanoturns": [
+    "93.414",
+    "93.417"
+  ],
+  "log_scale_abs_limit": ".001",
+  "matched_top_per_log_scale_lower": "[18.87146273255348 +/- 2.06e-15]",
+  "matched_top_per_log_scale_upper": "[18.91697531938553 +/- 1.44e-15]"
+}
