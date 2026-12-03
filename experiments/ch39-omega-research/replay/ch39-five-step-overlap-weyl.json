@@ -1,0 +1,117 @@
+{
+  "base_commit": "db57d859295da66e267e0b32afa5c9bf29a801ad",
+  "base_script_sha256": "740a084412e4df75b3cf65cd4484eabb75199b5e9ab51bc825ea2990687139bb",
+  "fourier_block_counts": {
+    "4": 65536,
+    "8": 65536
+  },
+  "interval_denominator": 1000000,
+  "momentum_in_period_units": [
+    0,
+    0,
+    1,
+    15
+  ],
+  "multiplet_e1_hessian_per_site": {
+    "gram_bubble": [
+      21861918,
+      21861919
+    ],
+    "kernel_motion": [
+      -19125,
+      -19124
+    ],
+    "sign_second_derivative": [
+      -256703,
+      -256702
+    ],
+    "sum": [
+      -1067184,
+      -1067183
+    ],
+    "wilson_second_derivative": [
+      -22653275,
+      -22653274
+    ]
+  },
+  "nonzero_weyl_gram_eigenvalue_strict_lower": "1/400",
+  "period": 16,
+  "singlet_and_doublet_weights": [
+    96,
+    12
+  ],
+  "special_orbit": {
+    "doublet_zero_orbit_hessian_unnormalized": [
+      1027026,
+      1027027
+    ],
+    "doublet_zero_orbit_ward": [
+      -1,
+      1
+    ],
+    "singlet_zero_orbit_hessian_unnormalized": [
+      -70084021,
+      -70084020
+    ],
+    "singlet_zero_orbit_ward": [
+      -1,
+      1
+    ],
+    "unit_charge_lifting_schur_determinant": [
+      11488523,
+      11488524
+    ]
+  },
+  "unit_charge_e1_hessian_per_site": {
+    "doublet": {
+      "gram_bubble": [
+        425076,
+        425077
+      ],
+      "kernel_motion": [
+        0,
+        0
+      ],
+      "sign_second_derivative": [
+        -27060,
+        -27059
+      ],
+      "sum": [
+        709,
+        710
+      ],
+      "wilson_second_derivative": [
+        -397308,
+        -397307
+      ]
+    },
+    "singlet": {
+      "gram_bubble": [
+        174593,
+        174594
+      ],
+      "kernel_motion": [
+        -200,
+        -199
+      ],
+      "sign_second_derivative": [
+        708,
+        709
+      ],
+      "sum": [
+        -11206,
+        -11205
+      ],
+      "wilson_second_derivative": [
+        -186309,
+        -186308
+      ]
+    }
+  },
+  "wilson_gap_strict_lower": {
+    "4": "0.065",
+    "8": "0.075"
+  },
+  "wilson_shift": "139/40",
+  "zero_index": 35
+}
