@@ -1,0 +1,94 @@
+{
+  "prime": 7,
+  "period": 342,
+  "quotient": [
+    [
+      1,
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      2,
+      6,
+      4
+    ],
+    [
+      4,
+      3,
+      5,
+      4
+    ],
+    [
+      6,
+      3,
+      6,
+      3
+    ]
+  ],
+  "base_lengths": [
+    8,
+    1,
+    6,
+    2
+  ],
+  "first_lift_matrix_mod_7": [
+    [
+      0,
+      5,
+      2,
+      3
+    ],
+    [
+      3,
+      6,
+      4,
+      2
+    ],
+    [
+      2,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      5,
+      5,
+      0
+    ]
+  ],
+  "unit_lift_coefficients": [
+    1,
+    4,
+    4,
+    2
+  ],
+  "examples": {
+    "top": {
+      "first_septenary_precision": 13,
+      "denominator": 96889010407,
+      "smallest_numerator": 83528624187,
+      "largest_numerator": 83528624187,
+      "prescribed_lengths": [
+        115654337684,
+        2538045702631,
+        33933537204,
+        3703992963446
+      ]
+    },
+    "squared_top": {
+      "first_septenary_precision": 14,
+      "denominator": 678223072849,
+      "smallest_numerator": 504073859403,
+      "largest_numerator": 504073859407,
+      "prescribed_lengths": [
+        19050535228652,
+        12005486148115,
+        9501373982688,
+        27372594077156
+      ]
+    }
+  }
+}
