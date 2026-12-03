@@ -8,6 +8,10 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 连续调节素数曝光和要求观测轴正交，何时能判路？ | 扩展协议在 13 到 17 之间恰有五个无理盲点；对同一未知素导子，在该区间选两个不同的精确曝光即可判路。正交标架的首次噪声阈值为 √(3−√3)。 | [实数曝光](replay/native-axis-order/prime-taiji-real-exposures.md) · [正交标架误差](replay/native-axis-order/prime-taiji-frame-noise.md) |
+| 校准后的一个素数窗口和两根有向 Hopf 轴能区分太极外弧与 S 弧吗？ | 二次符号指定门时，两套协议首次分得开的有理截止分别严格大于 7 和 13。边界处的具体碰撞通过零公理重放。 | [窗口、路径与精确误差界](replay/native-axis-order/prime-weighted-taiji-route-classifier.md) |
+| 六个原始素数的二次冲击读数能选择多少个双侧门？ | 一步选择 32 个标签，精确枚举得到 288 个可组合算子；要求每步整数时有 16 个门与 96 个算子。 | [严格门序见证与 Hurwitz 整数枚举](replay/native-axis-order/quadratic-clock-hexagram.md) |
+| 两条二次加权的素数余项在多长的初始区间给出相同的校准读数？ | 辅助素数 1559 与 5711 在小于 17 的六个素数上读数一致，在 17 处分别给出惰性与分裂符号。 | [两个辅助素数的严格模算术](replay/native-axis-order/weighted-prime-clock.md) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
 | 一根有向轴何时保留素数门路径的奇偶性？ | 在三元域中，范数为负一的四元数将三坐标乘积变号。任意有限步的同一规律通过严格 Omega 的两个根重放。 | [Lean 证明与重放](replay/native-axis-order/prime-gate-parity-replay.md) |
