@@ -1,0 +1,218 @@
+{
+  "evidence": "exact integer spectrum, written explicit-formula proof, Arb interval replay",
+  "python_flint": "0.9.0",
+  "precision_bits": 192,
+  "input_sources": {
+    "ch39-shell-clock-holonomy.py": {
+      "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+      "sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84"
+    },
+    "ch39-shell-prime-resolution.py": {
+      "commit": "55d382ed704ef9f71cd74110e169f018deec4b92",
+      "sha256": "96bd73e03543e3c6bf78263eca6380e075052a24a580cfc298c91d56dd39d038"
+    },
+    "ch39-vortex-prime19-finite-zero-bias.py": {
+      "commit": "dea01a679b0e75338f8f84a88a9c60a84a47ade2",
+      "sha256": "9f468e871ea274a3c00f3f46b99a415a0638f1222b00e8da9becd63fb6240d9b"
+    }
+  },
+  "interval_endpoint_units": "1e-12",
+  "graph": {
+    "vertices": 19,
+    "edges": 135,
+    "grounded_pole": [
+      17,
+      17,
+      17
+    ],
+    "grounded_pole_index_in_graph_source": 14,
+    "grounded_dimension": 18,
+    "characteristic_polynomial_ascending": [
+      41501049051635045807,
+      -93030804802650927564,
+      81465475440251925429,
+      -40744068869228926336,
+      13525107053258461512,
+      -3221345547365357760,
+      576306265012696752,
+      -79687649600093664,
+      8669988719545278,
+      -750017363260696,
+      51824804652162,
+      -2858366131392,
+      125068953840,
+      -4287108960,
+      112689432,
+      -2193376,
+      29787,
+      -252,
+      1
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "value": [
+        1000000000000,
+        1000000000000
+      ],
+      "integer": 1,
+      "multiplicity": 1
+    },
+    {
+      "level": 2,
+      "value": [
+        8246862376918,
+        8246862376919
+      ],
+      "integer": null,
+      "multiplicity": 2
+    },
+    {
+      "level": 3,
+      "value": [
+        11000000000000,
+        11000000000000
+      ],
+      "integer": 11,
+      "multiplicity": 3
+    },
+    {
+      "level": 4,
+      "value": [
+        11763932022500,
+        11763932022501
+      ],
+      "integer": null,
+      "multiplicity": 1
+    },
+    {
+      "level": 5,
+      "value": [
+        15235243078476,
+        15235243078477
+      ],
+      "integer": null,
+      "multiplicity": 2
+    },
+    {
+      "level": 6,
+      "value": [
+        16236067977499,
+        16236067977500
+      ],
+      "integer": null,
+      "multiplicity": 1
+    },
+    {
+      "level": 7,
+      "value": [
+        17000000000000,
+        17000000000000
+      ],
+      "integer": 17,
+      "multiplicity": 3
+    },
+    {
+      "level": 8,
+      "value": [
+        17517894544604,
+        17517894544605
+      ],
+      "integer": null,
+      "multiplicity": 2
+    },
+    {
+      "level": 9,
+      "value": [
+        19000000000000,
+        19000000000000
+      ],
+      "integer": 19,
+      "multiplicity": 3
+    }
+  ],
+  "sinc_scale": 131072,
+  "sinc_power": 4,
+  "frequency_half_width": "1/32768",
+  "possible_prime_powers": {
+    "2": 2,
+    "4": 2,
+    "8": 2,
+    "16": 2,
+    "3": 3,
+    "9": 3,
+    "5": 5,
+    "7": 7,
+    "11": 11,
+    "13": 13,
+    "17": 17,
+    "19": 19
+  },
+  "finite_height": 8388608,
+  "positive_zero_count": 17495678,
+  "direct_height": 4096,
+  "direct_positive_zero_count": 3573,
+  "line_bound_height": 1099511627776,
+  "tail_upper_rational": "42602785810797970933409694809/52225595407351980347306803200",
+  "tail_upper": 815745334802,
+  "arch_midpoint_corrected_error_upper": 832689455220,
+  "arch_midpoint_corrected_active_lower": 29512257076475993,
+  "ranks": {
+    "end_dimension": 324,
+    "excluded_same_level_dimension": 42,
+    "different_level_projection": 282,
+    "exact_prime_by_power": {
+      "11": 6,
+      "17": 6,
+      "19": 6
+    },
+    "exact_prime": 18,
+    "exact_prime_kernel_dimension": 306,
+    "exact_prime_kernel_dimension_on_different_levels": 264,
+    "finite_abs_threshold": 1,
+    "finite_thresholded": 18,
+    "finite_unthresholded_rank_bounds_from_this_certificate": [
+      18,
+      282
+    ]
+  },
+  "windows": [
+    {"levels": [1, 2], "dimension_per_direction": 2, "ratio": [8246862376918, 8246862376919], "positive_frequency_window": [2109802292479, 2109863327637], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [3219956616946, 3219956616947], "archimedean_A": [-353423753783, -353412324515], "raw_S4096_direct": [8357728423165, 8357728423166], "raw_ST": [2050787528361, 3682289627234], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815751049436, 815751049436], "arch_midpoint_corrected_error_upper": 815751049436},
+    {"levels": [1, 3], "dimension_per_direction": 3, "ratio": [11000000000000, 11000000000000], "positive_frequency_window": [2397864755220, 2397925790377], "prime_power": 11, "exact_prime_magnitude": "2^17*log(11)/(3*sqrt(11))", "prime_magnitude": [31588029906205627, 31588029906205628], "pole_P": [3618136134968, 3618136134969], "archimedean_A": [-304028732831, -304019145486], "raw_S4096_direct": [-936113173519011, -936113173519010], "raw_ST": [-31585531544138292, -31583900043881344], "corrected_P_plus_A_minus_ST": [31587214160870825, 31588845651540430], "corrected_P_plus_arch_midpoint_minus_ST": [31587214156077154, 31588845656334102], "arch_midpoint_corrected_error_upper": 815750128474},
+    {"levels": [1, 4], "dimension_per_direction": 1, "ratio": [11763932022500, 11763932022501], "positive_frequency_window": [2465007724662, 2465068759819], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [3721416076478, 3721416076479], "archimedean_A": [-293683907716, -293674684402], "raw_S4096_direct": [4619112135028, 4619112135029], "raw_ST": [2611986833961, 4243486726879], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815749946459, 815749946459], "arch_midpoint_corrected_error_upper": 815749946459},
+    {"levels": [1, 5], "dimension_per_direction": 2, "ratio": [15235243078476, 15235243078477], "positive_frequency_window": [2723580849998, 2723641885155], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [4159432697416, 4159432697417], "archimedean_A": [-257310281737, -257302293466], "raw_S4096_direct": [2685502210344, 2685502210345], "raw_ST": [3086377080878, 4717875738753], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815749328937, 815749328937], "arch_midpoint_corrected_error_upper": 815749328937},
+    {"levels": [1, 6], "dimension_per_direction": 1, "ratio": [16236067977499, 16236067977500], "positive_frequency_window": [2787204668227, 2787265703384], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [4277576328364, 4277576328365], "archimedean_A": [-249124774905, -249117056537], "raw_S4096_direct": [6660395810637, 6660395810638], "raw_ST": [3212706218658, 4844204606630], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815749193986, 815749193986], "arch_midpoint_corrected_error_upper": 815749193986},
+    {"levels": [1, 7], "dimension_per_direction": 3, "ratio": [17000000000000, 17000000000000], "positive_frequency_window": [2833182826478, 2833243861635], "prime_power": 17, "exact_prime_magnitude": "2^17*log(17)/(3*sqrt(17))", "prime_magnitude": [30022267448500921, 30022267448500922], "pole_P": [4365641250696, 4365641250697], "archimedean_A": [-243381527883, -243373997425], "raw_S4096_direct": [-890933542234798, -890933542234797], "raw_ST": [-30018960934112910, -30017329435912848], "corrected_P_plus_A_minus_ST": [30021451703166119, 30023083193835724], "corrected_P_plus_arch_midpoint_minus_ST": [30021451699400891, 30023083197600952], "arch_midpoint_corrected_error_upper": 815749100031},
+    {"levels": [1, 8], "dimension_per_direction": 2, "ratio": [17517894544604, 17517894544605], "positive_frequency_window": [2863192386313, 2863253421471], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [4424361991366, 4424361991367], "archimedean_A": [-239708414424, -239701003553], "raw_S4096_direct": [6702203372416, 6702203372417], "raw_ST": [3368908242141, 5000406322615], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815749040237, 815749040237], "arch_midpoint_corrected_error_upper": 815749040237},
+    {"levels": [1, 9], "dimension_per_direction": 3, "ratio": [19000000000000, 19000000000000], "positive_frequency_window": [2944408461588, 2944469496745], "prime_power": 19, "exact_prime_magnitude": "2^17*log(19)/(3*sqrt(19))", "prime_magnitude": [29513072825360129, 29513072825360130], "pole_P": [4588314677455, 4588314677456], "archimedean_A": [-230056549161, -230049450492], "raw_S4096_direct": [-876182906993815, -876182906993814], "raw_ST": [-29509530312566636, -29507898814798364], "corrected_P_plus_A_minus_ST": [29512257080025327, 29513888570694931], "corrected_P_plus_arch_midpoint_minus_ST": [29512257076475993, 29513888574244265], "arch_midpoint_corrected_error_upper": 815748884136},
+    {"levels": [2, 3], "dimension_per_direction": 6, "ratio": [1333840616861, 1333840616862], "positive_frequency_window": [288031945162, 288092980319], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2020780883341, 2020780883342], "archimedean_A": [-1977362027001, -1976991914156], "raw_S4096_direct": [-7211084770023, -7211084770022], "raw_ST": [-772326478461, 859534303988], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815930391225, 815930391225], "arch_midpoint_corrected_error_upper": 815930391225},
+    {"levels": [2, 4], "dimension_per_direction": 2, "ratio": [1426473667782, 1426473667783], "positive_frequency_window": [355174914604, 355235949761], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2031625723964, 2031625723965], "archimedean_A": [-1646493718819, -1646249266217], "raw_S4096_direct": [-1467742696921, -1467742696920], "raw_ST": [-430613329656, 1201121792550], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815867561103, 815867561103], "arch_midpoint_corrected_error_upper": 815867561103},
+    {"levels": [2, 5], "dimension_per_direction": 4, "ratio": [1847398729620, 1847398729621], "positive_frequency_window": [613748039940, 613809075097], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2094922526069, 2094922526070], "archimedean_A": [-1040692628680, -1040608222918], "raw_S4096_direct": [4796811695575, 4796811695576], "raw_ST": [238484562588, 1870059637953], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815787537683, 815787537683], "arch_midpoint_corrected_error_upper": 815787537683},
+    {"levels": [2, 6], "dimension_per_direction": 2, "ratio": [1968756993319, 1968756993320], "positive_frequency_window": [677371858169, 677432893326], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2115819391412, 2115819391413], "archimedean_A": [-960537918650, -960467838444], "raw_S4096_direct": [-9800458777415, -9800458777414], "raw_ST": [339536137960, 1971096887770], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815780374905, 815780374905], "arch_midpoint_corrected_error_upper": 815780374905},
+    {"levels": [2, 7], "dimension_per_direction": 6, "ratio": [2061390044240, 2061390044241], "positive_frequency_window": [723350016419, 723411051577], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2132252235527, 2132252235528], "archimedean_A": [-910880429089, -910818413512], "raw_S4096_direct": [5779965854076, 5779965854077], "raw_ST": [405626471637, 2037179156817], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815776342590, 815776342590], "arch_midpoint_corrected_error_upper": 815776342590},
+    {"levels": [2, 8], "dimension_per_direction": 4, "ratio": [2124189024135, 2124189024136], "positive_frequency_window": [753359576255, 753420611413], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2143585062775, 2143585062776], "archimedean_A": [-881510057979, -881452520284], "raw_S4096_direct": [212063237418, 212063237419], "raw_ST": [446329669995, 2077877877293], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815774103649, 815774103649], "arch_midpoint_corrected_error_upper": 815774103649},
+    {"levels": [2, 9], "dimension_per_direction": 6, "ratio": [2303906520033, 2303906520034], "positive_frequency_window": [834575651530, 834636686687], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2176683695070, 2176683695071], "archimedean_A": [-811775337355, -811727563019], "raw_S4096_direct": [550005923424, 550005923425], "raw_ST": [549163022913, 2180701466853], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815769221970, 815769221970], "arch_midpoint_corrected_error_upper": 815769221970},
+    {"levels": [3, 4], "dimension_per_direction": 3, "ratio": [1069448365681, 1069448365682], "positive_frequency_window": [67112451864, 67173487021], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2001127150462, 2001127150463], "archimedean_A": [-7698643606301, -7691872696662], "raw_S4096_direct": [-36236195397023, -36236195397022], "raw_ST": [-6513261790641, -4875000211398], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-819130789621, 819130789621], "arch_midpoint_corrected_error_upper": 819130789621},
+    {"levels": [3, 5], "dimension_per_direction": 6, "ratio": [1385022098043, 1385022098044], "positive_frequency_window": [325685577199, 325746612357], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2026581416797, 2026581416798], "archimedean_A": [-1775180362909, -1774890232803], "raw_S4096_direct": [6120918089069, 6120918089070], "raw_ST": [-564344280913, 1067436518796], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815890399854, 815890399854], "arch_midpoint_corrected_error_upper": 815890399854},
+    {"levels": [3, 6], "dimension_per_direction": 3, "ratio": [1476006179772, 1476006179773], "positive_frequency_window": [389309395429, 389370430586], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2038016221309, 2038016221310], "archimedean_A": [-1521587973696, -1521383957058], "raw_S4096_direct": [-4832762607442, -4832762607441], "raw_ST": [-299317087188, 1332377599054], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815847343121, 815847343121], "arch_midpoint_corrected_error_upper": 815847343121},
+    {"levels": [3, 7], "dimension_per_direction": 9, "ratio": [1545454545454, 1545454545455], "positive_frequency_window": [435287553679, 435348588836], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2047562787575, 2047562787576], "archimedean_A": [-1383840900114, -1383677011483], "raw_S4096_direct": [-4427972613212, -4427972613211], "raw_ST": [-152023447340, 1479631110895], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815827279117, 815827279117], "arch_midpoint_corrected_error_upper": 815827279117},
+    {"levels": [3, 8], "dimension_per_direction": 6, "ratio": [1592535867691, 1592535867692], "positive_frequency_window": [465297113515, 465358148672], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2054377085658, 2054377085659], "archimedean_A": [-1308333009261, -1308189124592], "raw_S4096_direct": [4904329560001, 4904329560002], "raw_ST": [-69701258404, 1561933295869], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815817277137, 815817277137], "arch_midpoint_corrected_error_upper": 815817277137},
+    {"levels": [3, 9], "dimension_per_direction": 9, "ratio": [1727272727272, 1727272727273], "positive_frequency_window": [546513188789, 546574223947], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2075143391618, 2075143391619], "archimedean_A": [-1144551908246, -1144446544089], "raw_S4096_direct": [5303430911867, 5303430911868], "raw_ST": [114846148570, 1746442182331], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815798016880, 815798016880], "arch_midpoint_corrected_error_upper": 815798016880},
+    {"levels": [4, 5], "dimension_per_direction": 2, "ratio": [1295080849611, 1295080849612], "positive_frequency_window": [258542607757, 258603642914], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2016738310926, 2016738310927], "archimedean_A": [-2176466956510, -2176008279998], "raw_S4096_direct": [-2976396870279, -2976396870278], "raw_ST": [-975473980385, 656475365731], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815974673058, 815974673058], "arch_midpoint_corrected_error_upper": 815974673058},
+    {"levels": [4, 6], "dimension_per_direction": 1, "ratio": [1380156562146, 1380156562147], "positive_frequency_window": [322166425986, 322227461144], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2026008894838, 2026008894839], "archimedean_A": [-1792092570159, -1791796134314], "raw_S4096_direct": [1531357673436, 1531357673437], "raw_ST": [-581829010123, 1049958095326], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815893552725, 815893552725], "arch_midpoint_corrected_error_upper": 815893552725},
+    {"levels": [4, 7], "dimension_per_direction": 3, "ratio": [1445095055588, 1445095055589], "positive_frequency_window": [368144584237, 368205619394], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2033984035579, 2033984035580], "archimedean_A": [-1596346226959, -1596118470688], "raw_S4096_direct": [585014561512, 585014561513], "raw_ST": [-378107526181, 1253610899693], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815859212937, 815859212937], "arch_midpoint_corrected_error_upper": 815859212937},
+    {"levels": [4, 8], "dimension_per_direction": 2, "ratio": [1489118987690, 1489118987691], "positive_frequency_window": [398154144073, 398215179230], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2039768858636, 2039768858637], "archimedean_A": [-1492664905228, -1492469703249], "raw_S4096_direct": [-1722491463117, -1722491463116], "raw_ST": [-268641381393, 1363044490190], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815842935792, 815842935792], "arch_midpoint_corrected_error_upper": 815842935792},
+    {"levels": [4, 9], "dimension_per_direction": 3, "ratio": [1615106238599, 1615106238600], "positive_frequency_window": [479370219347, 479431254504], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2057731895961, 2057731895962], "archimedean_A": [-1276101678296, -1275965901743], "raw_S4096_direct": [349351090040, 349351090041], "raw_ST": [-34115117137, 1597511329019], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-815813223078, 815813223078], "arch_midpoint_corrected_error_upper": 815813223078},
+    {"levels": [5, 6], "dimension_per_direction": 2, "ratio": [1065691429658, 1065691429659], "positive_frequency_window": [63593300651, 63654335808], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2001012082928, 2001012082929], "archimedean_A": [-8111012388659, -8103471927739], "raw_S4096_direct": [-900191600707, -900191600706], "raw_ST": [-6925745640532, -5286714510008], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-819515565262, 819515565262], "arch_midpoint_corrected_error_upper": 819515565262},
+    {"levels": [5, 7], "dimension_per_direction": 6, "ratio": [1115833853942, 1115833853943], "positive_frequency_window": [109571458901, 109632494058], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2003003899981, 2003003899982], "archimedean_A": [-4810575458143, -4808033305210], "raw_S4096_direct": [3480803998376, 3480803998377], "raw_ST": [-3623316892963, -1989284070427], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-817016411268, 817016411268], "arch_midpoint_corrected_error_upper": 817016411268},
+    {"levels": [5, 8], "dimension_per_direction": 4, "ratio": [1149827046038, 1149827046039], "positive_frequency_window": [139581018737, 139642053894], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2004874824327, 2004874824328], "archimedean_A": [-3828635059547, -3827067563614], "raw_S4096_direct": [-1051913596889, -1051913596888], "raw_ST": [-2639505570021, -1006447404485], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-816529082768, 816529082768], "arch_midpoint_corrected_error_upper": 816529082768},
+    {"levels": [5, 9], "dimension_per_direction": 6, "ratio": [1247108424994, 1247108424995], "positive_frequency_window": [220797094011, 220858129169], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2012203599027, 2012203599028], "archimedean_A": [-2508413368856, -2507785457621], "raw_S4096_direct": [-3393372026178, -3393372026177], "raw_ST": [-1311955104631, 320163476209], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-816059290420, 816059290420], "arch_midpoint_corrected_error_upper": 816059290420},
+    {"levels": [6, 7], "dimension_per_direction": 3, "ratio": [1047051541269, 1047051541270], "positive_frequency_window": [45947640672, 46008675829], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2000528521054, 2000528521055], "archimedean_A": [-11130928414366, -11116490959690], "raw_S4096_direct": [-17041532267958, -17041532267957], "raw_ST": [-9946145228113, -8300217103833], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-822964062140, 822964062140], "arch_midpoint_corrected_error_upper": 822964062140},
+    {"levels": [6, 8], "dimension_per_direction": 2, "ratio": [1078949322513, 1078949322514], "positive_frequency_window": [75957200508, 76018235665], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2001443707001, 2001443707002], "archimedean_A": [-6830892034308, -6825605250701], "raw_S4096_direct": [-10581575441959, -10581575441958], "raw_ST": [-5645193662108, -4008416208897], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-818388726605, 818388726605], "arch_midpoint_corrected_error_upper": 818388726605},
+    {"levels": [6, 9], "dimension_per_direction": 3, "ratio": [1170234075536, 1170234075537], "positive_frequency_window": [157173275782, 157234310939], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2006181439742, 2006181439743], "archimedean_A": [-3427160300015, -3425923556629], "raw_S4096_direct": [557234325371, 557234325372], "raw_ST": [-2236724195075, -603996782084], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-816363706495, 816363706495], "arch_midpoint_corrected_error_upper": 816363706495},
+    {"levels": [7, 8], "dimension_per_direction": 6, "ratio": [1030464384976, 1030464384977], "positive_frequency_window": [29979042257, 30040077414], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2000225147663, 2000225147664], "archimedean_A": [-16927665366270, -16893777125434], "raw_S4096_direct": [-41176291967720, -41176291967719], "raw_ST": [-15743185553408, -14077806642969], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-832689455220, 832689455220], "arch_midpoint_corrected_error_upper": 832689455220},
+    {"levels": [7, 9], "dimension_per_direction": 9, "ratio": [1117647058823, 1117647058824], "positive_frequency_window": [111195117532, 111256152689], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2003093582688, 2003093582689], "archimedean_A": [-4743898691462, -4741430161892], "raw_S4096_direct": [-3253065018503, -3253065018502], "raw_ST": [-3556550443576, -1922591244402], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-816979599587, 816979599587], "arch_midpoint_corrected_error_upper": 816979599587},
+    {"levels": [8, 9], "dimension_per_direction": 6, "ratio": [1084605227621, 1084605227622], "positive_frequency_window": [81185557696, 81246592853], "prime_power": null, "exact_prime_magnitude": "0", "prime_magnitude": [0, 0], "pole_P": [2001649239356, 2001649239357], "archimedean_A": [-6406833994205, -6402205769499], "raw_S4096_direct": [-13447080650997, -13447080650996], "raw_ST": [-5220930089651, -3584811195341], "corrected_P_plus_A_minus_ST": [-815745334802, 815745334802], "corrected_P_plus_arch_midpoint_minus_ST": [-818059447155, 818059447155], "arch_midpoint_corrected_error_upper": 818059447155}
+  ]
+}
