@@ -1,0 +1,55 @@
+{
+  "height_cut": 40000,
+  "positive_ordinates_below_cut": 49395,
+  "sector_weights_X_E_C": [
+    "1",
+    "-4/9",
+    "-5/9"
+  ],
+  "gauge_projection": [
+    "-5/27",
+    "-11/18",
+    "43/54"
+  ],
+  "bare_slope": "13/15",
+  "reference_bare_mean": "25000011/25000000",
+  "all_following_intervals_in_ticks_of": "1e-8",
+  "gauge_target": [
+    715216427,
+    715216433
+  ],
+  "bare_at_tail_cut": [
+    3029560861,
+    3029560862
+  ],
+  "tail_mass_log_span_cap": [
+    2862285761,
+    2862285762
+  ],
+  "tail_margin_lower_estimate_enclosure": [
+    391883377,
+    391883378
+  ],
+  "worst_finite_ordinal": 4847,
+  "worst_finite_margin_enclosure": [
+    387558942,
+    387559020
+  ],
+  "smallest_other_lower_endpoint": [
+    389059283,
+    389059284
+  ],
+  "uniform_margin_floor": "7751/2000",
+  "component_floor_from_margin": [
+    243345348,
+    243345349
+  ],
+  "sector_ratio_floor_from_margin": [
+    4820679566,
+    4820679567
+  ],
+  "bare_mean_floor_if_common_and_gauge_matched": [
+    547173120,
+    547173121
+  ]
+}
