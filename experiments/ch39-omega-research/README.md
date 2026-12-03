@@ -1302,24 +1302,43 @@ python3 ch39-proton-all-vacua-floor.py
 
 ~~~text
 Grounded 19-site Behrend shell + two clocks from actual zeta ordinates [1,2]
-Monic cubic comparison | Same-action closure 0/4
+49-point monic cubic | Original questions open | Same-action closure 0/4
 |
-+-- Q1 Gauge/Higgs [3]    Split benchmark inverse-coupling gap > 3.3056 at 3 fixed zeros.
-|   Heavy fermion one-loop logs leave cubic coefficients free. Need two-loop matching and Higgs.
-+-- Q2 Chirality [4]  Rank 3 at density one (q=1). Assigned Wilson mass gives 3 free Dirac species.
-|   Smooth Berry pullback has F wedge F = 0. Need a 4D interacting Weyl measure and mirror exclusion.
-+-- Q3 Flavor/proton [5]  Unreflected cubic S < 0.00404 pointwise, < 0.00884 after mass averaging.
-|   Both miss S > 0.035 at 1 TeV. Need matched Yukawas and a baryon selection rule.
-+-- Q4 Gravity [6]  Gapped clock metric rank <= 2. With G_eff > 0 and zero bare/tree vacuum,
-    Lambda >= 0 requires mean exp(-m_c^2/Q^2) < 0.351581 < exp(-1). Need spin-2, G and vacuum scale.
++-- Q1 Gauge thresholds and Higgs scale [3,4]
+|   At u=1 and a=2.45184315645915346 (rounded), all three gauge components
+|   match and nine heavy masses pass the window in the stipulated truncation.
+|   Actual-zero tolerance hits have positive lower density. The fixed phase
+|   box has least common finite cyclic order 4,779,106,014,302.
+|   Open   Action-selected phase and mass unit, higher-order matching in the
+|          10^13 to 10^17 GeV window, Higgs quartic and pole mass, and v/M_P.
+|
++-- Q2 Nonperturbative 4D chirality and three generations [5]
+|   In the single-orbit locking model, full heavy mass rank and separate
+|   cubic anomaly cancellation force three net copies per light representation.
+|   Open   Interacting Weyl operator and measure, mirror exclusion, and
+|          dynamical selection of a unique three-generation index.
+|
++-- Q3 Light Yukawas, flavor mixing and proton stability [6]
+|   Both Higgs derivatives at the Q1 root give full-rank charged Yukawas.
+|   Direct CKM and all nine within-sector mass ratios miss the 1 TeV targets.
+|   Open   Matched charged Yukawas, CKM/PMNS, neutrino masses and the
+|          all-orders selection rule or coefficient for Planck-scale QQQL.
+|
++-- Q4 Lorentzian spin 2, Newton normalization and the vacuum term [7]
+    Fixed Regge/one-loop ensemble with all nine heavy masses in the window.
+    With measured G_N and a nonnegative local vacuum coefficient,
+    the signed mean gauge residual satisfies max_i |E H_i| > 0.6406 in 2*pi*alpha^(-1) units.
+    Open   Covariant massless helicity +/-2, G_N and positive
+           Lambda_cos*l_P^2 ~ 1e-122 without a horizon input.
 ~~~
 
 - [1] 原四问与主联络。Higgs 势的形式、符号与系数仍为附加输入。[原四问](https://github.com/the-omega-institute/trureturing-books/blob/922710c051722190bc2a6c31150f900aed569464/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L585-L591) · [Higgs 势](https://github.com/the-omega-institute/trureturing-books/blob/922710c051722190bc2a6c31150f900aed569464/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L356)
 - [2] 在指定荷与权重下，49 点精确计算 Haar 变分，唯一选出两个低次系数。[变分前提与证书](https://github.com/the-omega-institute/trureturing-experiments/blob/dd7587830b7c503ea0de44bab3559ddb54503f08/experiments/ch39-omega-research/standalone/ch39-finite-cubic-selector/README.md)
-- [3] 缺口是预设匹配窗内计入耦合轻场跑动后的逆耦合投影余差。该投影在全环面可达目标，已认证的根窗仍排除联合匹配。三条重费米子一圈对数相同的两个首一三次式，在首零点的固定尺度与截断下仍给出不同的圈真空密度及诱导 Einstein 系数。[规范匹配](standalone/ch39-reflection-odd-cubic-gauge/README.md) · [环面范围](standalone/ch39-cubic-gauge-torus-range/README.md) · [同对数反例](standalone/ch39-cubic-gauge-gravity-identifiability/README.md)
-- [4] 荷一三次差在九枚零点有惯性证书，计重自然密度一对应镜像奇三次差的秩三正谱。物理手征及三代唯一性仍需从作用推出。[自由载体](replay/ch39-magnetic-cubic-family-index.md) · [密度](replay/ch39-cubic-signature-density.md) · [Berry 拉回](replay/ch39-cubic-clock-pullback.md)
-- [5] $S=\sqrt{|V_{ub}|^2+|V_{cb}|^2}$。两套矩阵共用同一概率测度，先平均质量矩阵，再取奇异向量。另一个固定锁定顶点的下夸克与带电轻子奇异值乘积之比与三次式的低次系数无关，仍需对动能作正则归一化并完成匹配。[全环面混合界](replay/ch39-unreflected-cubic-heavy-flavor.md) · [带符号输运的质量乘积](https://github.com/the-omega-institute/trureturing-experiments/blob/339dbe59dd751ea36c703a123aa99bea2445f66d/experiments/ch39-omega-research/standalone/ch39-common-cubic-down-lepton-determinant/README.md)
-- [6] $m_c$ 是最重带荷质量，$Q$ 来自同一固有时截断混合律。该界使用固定标量 Hessian 与有符号场计数。同时 $\mathbb{E}E_1(m_c^2/Q^2)<0.203441<E_1(1)$。绝对真空项仍需从壳钟之外的作用数据导出。[投影度量](replay/ch39-magnetic-cubic-projector-metric.md) · [共同截断的分辨率](standalone/ch39-averaged-charged-resolution/README.md)
+- [3] 在极限双钟环面上用一圈重阈值和耦合轻场跑动求解相位与一个质量单位。实际零点的固定容差命中计重下密度大于 $1.6\times10^{-38}$。此前 $a\approx0.3829$ 的根属于另一分支，其原单项式谱未通过质量窗。[绝对匹配与实际零点证书](https://github.com/the-omega-institute/trureturing-experiments/blob/dddd962e13793d2321c3d68979c9350863ba709d/experiments/ch39-omega-research/standalone/ch39-cubic-absolute-gauge-masses/README.md) · [早期根与质量谱](https://github.com/the-omega-institute/trureturing-experiments/blob/8a755b4f6286576ebefb19c9dafa68983c4b4001/experiments/ch39-omega-research/standalone/ch39-cubic-joint-gauge-root/README.md)
+- [4] 有理区间与完备格点枚举给出指定半宽 $4\times10^{-19}$ 弧度方窗内的共同循环阶数及唯一最小阶见证。最小性限于该方窗，实际零点首个通过编号仍待确定。[精确有限枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/21201a356a77a868fd84d41609cae074ea368152/experiments/ch39-omega-research/standalone/ch39-finite-cyclic-gauge-box/README.md)
+- [5] 两个同站顶角为指定 $SU(5)\times SU(10)$ 模型的全部非零重物质赋质量，每种重表示只有一个壳值场。单轨道满秩迫使每字符一份，两个因子的立方反常独立相消要求两种轻表示各净三份。纯左手投影还须由作用导出。[条件性族数证明](https://github.com/the-omega-institute/trureturing-experiments/blob/9823a9ce22188a8b8e6553253f76a42c2e070110/experiments/ch39-omega-research/standalone/ch39-heavy-gap-forces-three/README.md)
+- [6] 同一极限根、49 点立方与取向下，两种树级 Higgs 导数的直接 CKM 与 Yukawa 读数均未通过 1 TeV 比较。各部门单独作常数重标仍无法改变对应质量比。[同根直接比较](https://github.com/the-omega-institute/trureturing-experiments/blob/bc0f815eae87cc1d43c1e4aeba1cbf345a2b3d78/experiments/ch39-omega-research/standalone/ch39-cubic-passing-root-flavor/README.md)
+- [7] 固定中心输入、裸引力归一化和绝对真空项，在同一实际零点概率律下对有效作用系数取平均。九个重质量逐样本满足物理窗时，规范余差允许带符号相消，仍受图中下界约束。[带符号平均排除](https://github.com/the-omega-institute/trureturing-experiments/blob/10fb750b6d1fe1e266a9aa8e19f7406503d8d1c4/experiments/ch39-omega-research/standalone/ch39-gauge-residual-newton-budget/README.md)
 
 **Q1 的素数 19 窗与规范阈值。** 原立方桥采用物理荷 −4、1、6 的分裂磁壳质量与耦合轻场跑动时，在逐高度无规范单点项的标量背景上，以共同正权对实际零点作退火或淬火平均，投影逆耦合缺口仍大于 4.393276315。[推导与高度 2048 的复算](standalone/ch39-prime19-annealed-gauge/README.md)
 
