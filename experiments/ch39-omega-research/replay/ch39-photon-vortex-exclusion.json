@@ -1,0 +1,36 @@
+{
+  "evidence": "rational certificate for the numerical steps of a written proof",
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "lower_endpoint_bernstein_subintervals": 10,
+  "dimensionless_w": "g^2 v^2 / pi",
+  "square": {
+    "degree_one_necessary_open_interval_at_lambda_over_g_squared_one": [
+      "2.887074",
+      "4.126960"
+    ],
+    "strict_bracket_for_split_inequality_cutoff": [
+      "4.126959",
+      "4.126960"
+    ],
+    "strict_bracket_for_degree_two_center_inequality_cutoff": [
+      "25.636490",
+      "25.636491"
+    ],
+    "degree_two_lambda_over_g_squared_strict_lower_bound": "25.636490"
+  },
+  "one_to_three": {
+    "degree_one_necessary_open_interval_at_lambda_over_g_squared_one": [
+      "2.887074",
+      "4.014642"
+    ],
+    "strict_bracket_for_split_inequality_cutoff": [
+      "4.014641",
+      "4.014642"
+    ],
+    "strict_bracket_for_degree_two_center_inequality_cutoff": [
+      "46.943579",
+      "46.943580"
+    ],
+    "degree_two_lambda_over_g_squared_strict_lower_bound": "46.943579"
+  }
+}

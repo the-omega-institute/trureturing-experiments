@@ -1419,6 +1419,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 非平行希格斯相若仍有无质量电磁矢量，中性线必须在每个磁通切片携带一个或两个量子，其度数和耦合给出严格的允许窗口。[光子零模与弱通量窗口](replay/ch39-photon-flux-window.md)
 
+固定弱行列式的经典中间相中，带电变分及分裂试探把等耦合的无质量光子候选限制在 $2.887074<g^2v^2/\pi<4.126960$（方形）或 $2.887074<g^2v^2/\pi<4.014642$（$1:3$ 度规）。窗内存在性仍开放。[带电 Hessian、平移平均与有理端点证书](replay/ch39-photon-vortex-exclusion.md)
+
 七权涡旋匹配联络的带电弱根是 $A^3$。普通迹 Yang–Mills 的旋磁因子为 $g=2$。两个零曲率方向的根和乐平凡时，外部矢量的最低质量平方为 $+6\pi$，内部物理圆极化的最低质量平方为 $-6\pi$。两个方向的根和乐均取半周时，此带电块严格正。[精确谱、稳定性与复算](replay/ch39-vortex-charged-weak-vector.md)
 
 原高能闭窗中凡有三支规范交点，同一双角上的严格闭合单位荷磁核在整个质量带 $[3.47364,3.47636]$ 可逆，净手征指数恰为零。第 48067、48068 枚都有唯一规范交点。两处若逐边取同站整数次幂，则在整个自由三锥质量窗内，产生 $+3$ 的最小正整数荷都恰为 16。在原质量 $139/40$ 改将单胞十六个角点的输运相乘，两处都给零。选择物质探针及其空间输运会改变手征预测。[全规范根的闭质量带](replay/ch39-unit-gauge-mass-escape-band.md) · [一味质量 1/4 上原五步全角的统一谱隙与零指数](replay/ch39-single-species-full-torus.md) · [同一第 36 枚、三个绕数和两种调节质量的逐核惯性](replay/ch39-single-species-zero36-index.md) · [原角在 0 至 1/4 的低能四态与最小隙](replay/ch39-native-zero36-small-mass-cluster.md) · [原角自 1/4 至 7/2 的连续零指数](replay/ch39-native-zero36-continuous-mass-band.md) · [单味窗内改变磁绕数所得的净三](replay/ch39-single-flavor-window-net-three.md) · [自由谱隙唯一选出的有限格质量及其磁指数](replay/ch39-free-gap-selected-mass.md) · [整窗最小同站荷](replay/ch39-adjacent-mass-charge-threshold-window.md) · [单胞角点的指标](replay/ch39-cell-determinant-probe-boundary.md) · [有限素数重放](replay/ch39-prime-clock-index-witnesses.md)
