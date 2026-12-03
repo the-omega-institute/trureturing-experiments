@@ -1379,6 +1379,8 @@ python3 ch39-proton-all-vacua-floor.py
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
 
+接地壳的四维标量单态与弱瞬子条件合并后只允许正家族数三。原零点窗的三条素数固定线中，仅 19 线属于该单态空间。[手征分支的轨道谱、反常容量与 CKM 下界](replay/ch39-grounded-family-selection.md)
+
 [9 轻场耦合流](replay/ch39-cubic-bridge-coupled-light-flow.md) · [10 单位磁通平移](replay/ch39-unit-flux-translation-rank.md) · [11 高斯消元与诱导动能](standalone/ch39-family-schur/README.md) · [12 QQQL 中心方差](standalone/ch39-af-gut-qqql-centered-variance/README.md) · [13 共同正截断混合](standalone/ch39-locking-gravity-supertrace/cutoff-mixtures.md) · [14 四问留出检验](standalone/ch39-four-sector-alias-holdout/README.md) · [15 接地站点返回](standalone/ch39-grounded-site-return/README.md)
 
 - [1] Q2 的常曲率热模型对共同相位取均匀测度。β = 1 时，临界耦合在 (458.0375, 458.0378) 内。耦合与测度由模型指定。[推导][map-flux] · [有理区间证书][map-flux-receipt]

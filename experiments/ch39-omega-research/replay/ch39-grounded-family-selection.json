@@ -1,0 +1,509 @@
+{
+  "input_pins": {
+    "ch39-grounded-free-overlap.json": {
+      "commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+      "sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+    },
+    "ch39-grounded-triplet-cp.json": {
+      "commit": "22dfb2e3a1553b338723d3cb5733745eda4dd248",
+      "sha256": "37069a835a1a9b6b78504c4edceb52eeb33f51303012b1f89045869e31722fa9"
+    },
+    "ch39-positive-prime-ckm-box.md": {
+      "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+      "sha256": "86066654c420e376a2effb426c37803d0d12f4f71e171601f762029712b2e714"
+    }
+  },
+  "sites": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      5,
+      1,
+      29
+    ],
+    [
+      5,
+      29,
+      1
+    ],
+    [
+      29,
+      1,
+      5
+    ],
+    [
+      29,
+      5,
+      1
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      11,
+      25,
+      11
+    ],
+    [
+      17,
+      7,
+      23
+    ],
+    [
+      17,
+      23,
+      7
+    ],
+    [
+      23,
+      7,
+      17
+    ],
+    [
+      23,
+      17,
+      7
+    ],
+    [
+      25,
+      11,
+      11
+    ]
+  ],
+  "S3_orbits": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      13,
+      14,
+      15,
+      16
+    ],
+    [
+      11,
+      12,
+      17
+    ]
+  ],
+  "C3_orbits": [
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      5
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      14,
+      15
+    ],
+    [
+      10,
+      13,
+      16
+    ],
+    [
+      11,
+      12,
+      17
+    ]
+  ],
+  "grounded_characteristic_coefficients_ascending": [
+    41501049051635045807,
+    -93030804802650927564,
+    81465475440251925429,
+    -40744068869228926336,
+    13525107053258461512,
+    -3221345547365357760,
+    576306265012696752,
+    -79687649600093664,
+    8669988719545278,
+    -750017363260696,
+    51824804652162,
+    -2858366131392,
+    125068953840,
+    -4287108960,
+    112689432,
+    -2193376,
+    29787,
+    -252,
+    1
+  ],
+  "S3_orbit_matrix": [
+    [
+      9,
+      -3,
+      -4,
+      -1
+    ],
+    [
+      -6,
+      16,
+      -6,
+      -3
+    ],
+    [
+      -4,
+      -3,
+      11,
+      -3
+    ],
+    [
+      -2,
+      -3,
+      -6,
+      12
+    ]
+  ],
+  "C3_orbit_matrix": [
+    [
+      10,
+      -1,
+      -3,
+      -2,
+      -2,
+      -1
+    ],
+    [
+      -1,
+      10,
+      -3,
+      -2,
+      -2,
+      -1
+    ],
+    [
+      -3,
+      -3,
+      16,
+      -3,
+      -3,
+      -3
+    ],
+    [
+      -2,
+      -2,
+      -3,
+      14,
+      -3,
+      -3
+    ],
+    [
+      -2,
+      -2,
+      -3,
+      -3,
+      14,
+      -3
+    ],
+    [
+      -1,
+      -1,
+      -3,
+      -3,
+      -3,
+      12
+    ]
+  ],
+  "S3_characteristic_coefficients_ascending": [
+    3629,
+    -4352,
+    770,
+    -48,
+    1
+  ],
+  "C3_characteristic_coefficients_ascending": [
+    678623,
+    -915436,
+    269475,
+    -34888,
+    2301,
+    -76,
+    1
+  ],
+  "ground_line_eigenvalue": 1,
+  "prime_lines": {
+    "11": {
+      "integer_vector": [
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "transposition_eigenvalue": -1,
+      "norm_squared": 6,
+      "corrected_source_interval_1e_minus_12": [
+        31587214156077154,
+        31588845656334102
+      ]
+    },
+    "17": {
+      "integer_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        -1,
+        1,
+        1,
+        -1,
+        0
+      ],
+      "transposition_eigenvalue": -1,
+      "norm_squared": 6,
+      "corrected_source_interval_1e_minus_12": [
+        30021451699400891,
+        30023083197600952
+      ]
+    },
+    "19": {
+      "integer_vector": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -5,
+        -5,
+        -5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "transposition_eigenvalue": 1,
+      "norm_squared": 90,
+      "corrected_source_interval_1e_minus_12": [
+        29512257076475993,
+        29513888574244265
+      ]
+    }
+  },
+  "triality": {
+    "unit_instanton_exponent_per_family": 2,
+    "capacity": {
+      "untwisted_S3": 4,
+      "untwisted_S3_without_ground": 3,
+      "untwisted_C3": 6,
+      "untwisted_C3_without_ground": 5,
+      "whole_grounded_shell": 18,
+      "prime_carrier": 3,
+      "prime_carrier_S3_fixed": 1,
+      "prime_carrier_global_sign_twist_fixed": 2
+    },
+    "positive_mixed_anomaly_free_counts": {
+      "untwisted_S3": [
+        3
+      ],
+      "untwisted_S3_without_ground": [
+        3
+      ],
+      "untwisted_C3": [
+        3,
+        6
+      ],
+      "untwisted_C3_without_ground": [
+        3
+      ],
+      "whole_grounded_shell": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "prime_carrier": [
+        3
+      ],
+      "prime_carrier_S3_fixed": [],
+      "prime_carrier_global_sign_twist_fixed": []
+    }
+  },
+  "reflection": {
+    "star_degree": 18,
+    "clock_triangle_witnesses": {
+      "724": {
+        "triangle": [
+          [
+            17,
+            17,
+            17
+          ],
+          [
+            1,
+            5,
+            29
+          ],
+          [
+            13,
+            23,
+            13
+          ],
+          [
+            17,
+            17,
+            17
+          ]
+        ],
+        "berry_ratio_trace": "598/301"
+      },
+      "804": {
+        "triangle": [
+          [
+            17,
+            17,
+            17
+          ],
+          [
+            1,
+            5,
+            29
+          ],
+          [
+            23,
+            13,
+            13
+          ],
+          [
+            17,
+            17,
+            17
+          ]
+        ],
+        "berry_ratio_trace": "3166/1591"
+      }
+    },
+    "arc_phase_radicands": {
+      "244": 196664,
+      "724": 496664,
+      "804": 535464
+    }
+  },
+  "non_ground_S3_invariant_alternative": {
+    "eigenvalues": [
+      "14-sqrt(5)",
+      "14+sqrt(5)",
+      "19"
+    ],
+    "retained_prime_line_ranks_at_11_17_19": [
+      0,
+      0,
+      1
+    ],
+    "trace_B_both": 47,
+    "trace_B_squared_prime": 771,
+    "trace_B_squared_alternative": 763
+  },
+  "CKM": {
+    "reference_box_radians": {
+      "theta12": [
+        "0.22622",
+        "0.22786"
+      ],
+      "theta23": [
+        "0.04233",
+        "0.04317"
+      ],
+      "theta13": [
+        "0.00369",
+        "0.00385"
+      ],
+      "delta": [
+        "1.116",
+        "1.162"
+      ]
+    },
+    "largest_CKM_entry": "V_tb",
+    "cross_block_column_norm_strict_lower_bound": "0.04247",
+    "unitary_odd_Gram_norm_over_minimum_gap_strict_lower_bound": "0.021235",
+    "J_strict_lower_bound": "0.0000305",
+    "antiunitary_odd_Gram_norm_over_minimum_gap_strict_lower_bound": "0.000007625"
+  }
+}
