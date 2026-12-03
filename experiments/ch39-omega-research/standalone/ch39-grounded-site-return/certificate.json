@@ -1,0 +1,412 @@
+{
+  "schema": "ch39-grounded-site-return/v1",
+  "inputs": {
+    "ch39-shell-clock-holonomy.py": {
+      "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+      "sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84"
+    },
+    "ch39-shell-zero-alias-height-300b.json": {
+      "commit": "ff96ff0f69548b4e759fb0ce6e395c471e931b14",
+      "sha256": "84b1ac1e71c9ef23f7c9660b78392ae3acd81a6136af8c2de6929a02e2b20ee3"
+    }
+  },
+  "graph": {
+    "full_sites": 19,
+    "full_edges": 135,
+    "pole_native_site": 14,
+    "pole_lexicographic_site": 11,
+    "pole_coordinates": [
+      17,
+      17,
+      17
+    ],
+    "complement_edges": 36,
+    "complement_components_native_sites": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ]
+    ],
+    "site_weights": [
+      {
+        "native_site": 0,
+        "lexicographic_site": 0,
+        "coordinates": [
+          1,
+          5,
+          29
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 1,
+        "lexicographic_site": 1,
+        "coordinates": [
+          1,
+          29,
+          5
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 2,
+        "lexicographic_site": 2,
+        "coordinates": [
+          5,
+          1,
+          29
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 3,
+        "lexicographic_site": 3,
+        "coordinates": [
+          5,
+          29,
+          1
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 4,
+        "lexicographic_site": 17,
+        "coordinates": [
+          29,
+          1,
+          5
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 5,
+        "lexicographic_site": 18,
+        "coordinates": [
+          29,
+          5,
+          1
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 6,
+        "lexicographic_site": 8,
+        "coordinates": [
+          13,
+          13,
+          23
+        ],
+        "weights_over_90": [
+          5,
+          85,
+          0
+        ]
+      },
+      {
+        "native_site": 7,
+        "lexicographic_site": 9,
+        "coordinates": [
+          13,
+          23,
+          13
+        ],
+        "weights_over_90": [
+          5,
+          85,
+          0
+        ]
+      },
+      {
+        "native_site": 8,
+        "lexicographic_site": 14,
+        "coordinates": [
+          23,
+          13,
+          13
+        ],
+        "weights_over_90": [
+          5,
+          85,
+          0
+        ]
+      },
+      {
+        "native_site": 9,
+        "lexicographic_site": 4,
+        "coordinates": [
+          7,
+          17,
+          23
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 10,
+        "lexicographic_site": 5,
+        "coordinates": [
+          7,
+          23,
+          17
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 11,
+        "lexicographic_site": 6,
+        "coordinates": [
+          11,
+          11,
+          25
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 12,
+        "lexicographic_site": 7,
+        "coordinates": [
+          11,
+          25,
+          11
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 13,
+        "lexicographic_site": 10,
+        "coordinates": [
+          17,
+          7,
+          23
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 15,
+        "lexicographic_site": 12,
+        "coordinates": [
+          17,
+          23,
+          7
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 16,
+        "lexicographic_site": 13,
+        "coordinates": [
+          23,
+          7,
+          17
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 17,
+        "lexicographic_site": 15,
+        "coordinates": [
+          23,
+          17,
+          7
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      },
+      {
+        "native_site": 18,
+        "lexicographic_site": 16,
+        "coordinates": [
+          25,
+          11,
+          11
+        ],
+        "weights_over_90": [
+          5,
+          1,
+          84
+        ]
+      }
+    ]
+  },
+  "site_return_constant": "145/162",
+  "site_return_cos_coefficient": "17/162",
+  "interval_unit": "1e-16",
+  "witnesses": [
+    {
+      "ordinal": 2852211511,
+      "height_dyadics": [
+        4512085085374660267600152,
+        4512085085374660267600153,
+        -52
+      ],
+      "counts": [
+        2852211510,
+        2852211511
+      ],
+      "raw_readings": [
+        [
+          434905743365261559,
+          434905743365261589
+        ],
+        [
+          410815086298732004,
+          410815086298732070
+        ],
+        [
+          1036187126486526666,
+          1036187126486526681
+        ],
+        [
+          1296052806327950899,
+          1296052806327950907
+        ],
+        [
+          1731066756822944746,
+          1731066756822944768
+        ]
+      ],
+      "site_return": [
+        8024586225666737,
+        8024586225666738
+      ]
+    },
+    {
+      "ordinal": 766838725799,
+      "height_dyadics": [
+        934484258580389246494100978,
+        934484258580389246494100979,
+        -52
+      ],
+      "counts": [
+        766838725798,
+        766838725799
+      ],
+      "raw_readings": [
+        [
+          434905665480093672,
+          434905665480093701
+        ],
+        [
+          410815277519024479,
+          410815277519024545
+        ],
+        [
+          1036187223422777957,
+          1036187223422777972
+        ],
+        [
+          1296052854437724707,
+          1296052854437724716
+        ],
+        [
+          1731066900130883731,
+          1731066900130883753
+        ]
+      ],
+      "site_return": [
+        9817749986186650,
+        9817749986186652
+      ]
+    }
+  ],
+  "raw_native_sites": [
+    0,
+    6,
+    9,
+    11,
+    14
+  ],
+  "raw_coordinate_tolerance": "0.00001",
+  "raw_sup_distance": [
+    191220292410,
+    191220292540
+  ],
+  "site_gap": [
+    1793163760519912,
+    1793163760519914
+  ],
+  "site_sharp_common_radius": [
+    896581880259956,
+    896581880259957
+  ],
+  "certified_site_tolerance": "0.08965818802599",
+  "decision_threshold": "0.89211681059267",
+  "census_upper_height": 300000000000,
+  "census_upper_count_with_multiplicity": 1126299962135
+}
