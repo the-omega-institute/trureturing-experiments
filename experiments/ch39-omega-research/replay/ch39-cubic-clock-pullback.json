@@ -1,0 +1,154 @@
+{
+  "arb_bits": 192,
+  "dependency_sha256": {
+    "ch39-magnetic-cubic-family-index.py": "e26e25bad2d7e82a3350b1bfe28685dd55c103bbad6f4102c60f533880ee8945",
+    "ch39-grounded-overlap-unit-flux.py": "f26bae747253822c33ccd47302cf8c29ecc9c5d6f27b5c817b728cc0f73d3f9c"
+  },
+  "clock_curvature": {
+    "ordinal": 1,
+    "height_ticks": [
+      630429807674180108393982288683523667234686848,
+      630429807674180108393982288683523667234686849
+    ],
+    "height_denominator": 44601490397061246283071436545296723011960832,
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "full_strip_counts": [
+      0,
+      1
+    ],
+    "angle_units": "radians",
+    "closed_box_denominator": 1000000000000,
+    "unwrapped_angles": [
+      [
+        5825033202332,
+        5825033202333
+      ],
+      [
+        6612006733453,
+        6612006733454
+      ]
+    ],
+    "cubic_eigenvalues": [
+      [
+        -1160273910799609,
+        -1160273910799608
+      ],
+      [
+        -111747028547,
+        -111747028546
+      ],
+      [
+        -15567758,
+        -15567757
+      ],
+      [
+        15567757,
+        15567758
+      ],
+      [
+        111747028546,
+        111747028547
+      ],
+      [
+        1160273910799608,
+        1160273910799609
+      ]
+    ],
+    "berry_ab_frobenius_norm_squared": [
+      19232463173,
+      19232463174
+    ],
+    "berry_ab_trace_imaginary_part": [
+      -132651140301,
+      -132651140299
+    ]
+  },
+  "wilson_chirality": "Gamma = gamma1 gamma2 gamma3 gamma4",
+  "external_wilson": [
+    {
+      "periodic_side": 2,
+      "flux_in_planes_12_34": [
+        1,
+        1
+      ],
+      "positive_mass_H_inertia": [
+        32,
+        32,
+        0
+      ],
+      "negative_mass_H_inertia_by_accretivity": [
+        32,
+        32,
+        0
+      ],
+      "full_six_dimensional_family_H_inertia": [
+        192,
+        192,
+        0
+      ],
+      "kernel_gap_open_interval": [
+        "0.1715728751",
+        "0.1715728754"
+      ],
+      "negative_counts_at_minus_L_plus_L": [
+        32,
+        32
+      ],
+      "negative_counts_at_minus_U_plus_U": [
+        31,
+        32
+      ],
+      "single_flavor_index": 0,
+      "cubic_family_index": 0
+    },
+    {
+      "periodic_side": 3,
+      "flux_in_planes_12_34": [
+        1,
+        1
+      ],
+      "positive_mass_H_inertia": [
+        163,
+        161,
+        0
+      ],
+      "negative_mass_H_inertia_by_accretivity": [
+        162,
+        162,
+        0
+      ],
+      "full_six_dimensional_family_H_inertia": [
+        975,
+        969,
+        0
+      ],
+      "kernel_gap_open_interval": [
+        "0.3455097810",
+        "0.3455097812"
+      ],
+      "negative_counts_at_minus_L_plus_L": [
+        161,
+        161
+      ],
+      "negative_counts_at_minus_U_plus_U": [
+        161,
+        162
+      ],
+      "single_flavor_index": -1,
+      "cubic_family_index": -3,
+      "negative_inertia_of_gamma5D_minus_t": {
+        "-1": 161,
+        "1": 162
+      },
+      "nonzero_overlap_singular_values_strictly_above": 1,
+      "cubic_family_overlap_zero_modes_positive_negative": [
+        0,
+        3
+      ]
+    }
+  ],
+  "flat_links_cubic_family_index": 0
+}

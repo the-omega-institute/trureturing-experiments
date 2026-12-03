@@ -208,6 +208,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定锁定作用的一圈重场四次项能与同尺度 Higgs 耦合匹配吗？ | 六枚实际零点在 $\mu=v$ 给硬四次项 $+0.12037069439885$，纯 SM 输运给 $[-0.033242,-0.028975]$。在孤立玻色二次项过零处，原匹配全窗仍有大于 $0.080611$ 的四次余差。 | [书面推导、复算和区间证书](standalone/ch39-locking-higgs-quartic-matching/README.md) |
 | 原跳跃矩阵的局部矩能区分差钟的方向吗？ | 四种弦符号下，两个镜像站的三次矩之和与差读出余弦和正弦。在所有有限非负谱参数上成立。 | [局部三次矩](replay/ch39-shell-local-cubic-clock.md) · [全部站点](replay/ch39-shell-local-cubic-clock.json) |
 | 固定荷 $q=1$ 的原十九点壳三次差，在计重实际零点中呈现什么惯性？ | 完整六维轮换字符的惯性 $(3,3,0)$ 无条件计重自然密度为一。首枚实际零点的行列式严格在 $(-1.094595,-1.094594)\times10^{-6}$ 内。任给固定正阈值，阈值以下的非零谱隙仍有正下密度。 | [证明](replay/ch39-cubic-signature-density.md) · [256 位复算](replay/ch39-cubic-signature-density.py) |
+| 实际零点的秩三正谱丛能否仅靠双钟联络给出四维手征指标？ | 光滑拉回的 Berry 曲率平方恒零，首枚零点的局部二形式严格非零。外加双面单位磁通时，指定 Wilson 核在 $3^4$ 上给 $-3$，在 $2^4$ 上给零。 | [证明](replay/ch39-cubic-clock-pullback.md) · [复算](replay/ch39-cubic-clock-pullback.py) · [证书](replay/ch39-cubic-clock-pullback.json) |
 | 原连接固定时能否同时恢复两只钟？ | 单位边幅下五个带站点标签的三次矩确定任意两钟，两组反演的行列式在整环面上都远离零。 | [固定连接反演](replay/ch39-shell-untwisted-clock.md) · [全域围证](replay/ch39-shell-untwisted-clock.json) |
 | 改变传播尺度后三步还够吗？ | 在无量纲尺度 13，全部十九个三步读数共同丢失恰一对共轭钟值。站点零的四步读数将它们分开。 | [返回阶数与反例](replay/ch39-shell-clock-transfer-map.md) · [区间与矩阵复算](replay/ch39-shell-clock-transfer-map.json) |
 | 从实际外支零点的五个返回量能读回多小的差钟？ | 每站绝对误差至多 10⁻¹⁶ 时，反演给 93.41296 至 93.41751 纳周，落在精确规范交汇带内。 | [实际零点的反演](replay/ch39-shell-actual-clock-roundtrip.md) · [误差区间](replay/ch39-shell-actual-clock-roundtrip.json) |
