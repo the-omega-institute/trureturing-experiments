@@ -1,0 +1,47 @@
+{
+  "ordinal": 2852211511,
+  "degrees": [
+    {
+      "form_degree": 0,
+      "einstein_exponent": 4,
+      "radial_cost": 0,
+      "shear_norm_cap": "0",
+      "shape_trace": "0"
+    },
+    {
+      "form_degree": 1,
+      "einstein_exponent": 6,
+      "radial_cost": 12,
+      "shear_norm_cap": "3/4",
+      "shape_trace": "9/4"
+    },
+    {
+      "form_degree": 2,
+      "einstein_exponent": 8,
+      "radial_cost": 16,
+      "shear_norm_cap": "1",
+      "shape_trace": "3"
+    },
+    {
+      "form_degree": 3,
+      "einstein_exponent": 10,
+      "radial_cost": 12,
+      "shear_norm_cap": "3/4",
+      "shape_trace": "9/4"
+    },
+    {
+      "form_degree": 4,
+      "einstein_exponent": 12,
+      "radial_cost": 0,
+      "shear_norm_cap": "0",
+      "shape_trace": "0"
+    }
+  ],
+  "radial_budget_upper": "[1.6338296172266586e-13 +/- 2.93e-30]",
+  "shear_curvature_upper": "[1.0211435107666616e-14 +/- 6.74e-32]",
+  "shear_trace_upper": "[3.0634305322999848e-14 +/- 2.02e-31]",
+  "other_sector_subspace_contribution_required": "[0.18795715386408509 +/- 4.16e-18]",
+  "other_sector_trace_contribution_required": "[0.66772694934801670 +/- 4.79e-18]",
+  "residual_trace_with_all_flat_fermions": "[0.19068070930078297 +/- 1.75e-18]",
+  "flat_fermion_trace_upper": "[0.47704624004723373 +/- 3.05e-18]"
+}
