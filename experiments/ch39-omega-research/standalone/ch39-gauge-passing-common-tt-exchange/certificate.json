@@ -1,0 +1,32 @@
+{
+  "true_ordinate_cutoff": 8192,
+  "positive_zero_count_with_multiplicity": 8049,
+  "maximizing_ordinal": 4847,
+  "maximum_log_R_ticks_1e-10": [
+    81638946302,
+    81638995316
+  ],
+  "uniform_prefix_target_log_R_ticks_1e-10": [
+    89473189083,
+    89473189289
+  ],
+  "tail_locking_scale_GeV_ticks_1e-2": [
+    76057874502023511,
+    76057874502172198
+  ],
+  "tail_g_low_ticks_1e-12": [
+    619640229620,
+    619640229621
+  ],
+  "tail_b_at_cutoff_clock_factor_ticks_1e-10": [
+    12706904752,
+    12706904753
+  ],
+  "positive_mass_squared_over_M_P_squared_cap": "0.0000002",
+  "induced_loss_at_mass_cap_ticks_1e-12": [
+    37647294,
+    37647295
+  ],
+  "strict_uniform_total_K_lower_bound": "1.2699",
+  "strict_common_source_exchange_over_G_meas_upper_bound": "0.7875"
+}
