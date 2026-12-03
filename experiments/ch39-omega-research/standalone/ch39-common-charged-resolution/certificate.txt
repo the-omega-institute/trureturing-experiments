@@ -1,0 +1,12 @@
+scalar degrees 299, mass-squared trace 1506 v^2, charged maximum sqrt(12) v
+vectors 12 massless, 111 massive, 66 hypercharged, 109 charged under H
+signed ultraviolet census +656, -210
+E3(1) = [0.1096919671977601368385818877300608245155236467034541038 +/- 2.67e-56]
+hypercharge Jensen bound in (3.39063414961815, 3.39063414961817)
+hypercharge fixed-spectrum bound in (10.63597322153072, 10.63597322153073)
+hypercharge Jensen trace sign transition in (1617, 1618) v^2
+all H charges Jensen bound in (17.54089791812921, 17.54089791812922)
+all H charges fixed-spectrum bound in (24.78623699004177, 24.78623699004179)
+all H charges Jensen trace sign transition in (2159, 2160) v^2
+arbitrary-scalar-mass diagnostic has F < -21 at full mass resolution
+certificate passed
