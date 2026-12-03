@@ -8,6 +8,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 校准后的一个素数窗口和两根有向 Hopf 轴能区分太极外弧与 S 弧吗？ | 二次符号指定门时，两套协议首次分得开的有理截止分别严格大于 7 和 13。边界处的具体碰撞通过零公理重放。 | [窗口、路径与精确误差界](replay/native-axis-order/prime-weighted-taiji-route-classifier.md) |
 | 六个原始素数的二次冲击读数能选择多少个双侧门？ | 一步选择 32 个标签，精确枚举得到 288 个可组合算子；要求每步整数时有 16 个门与 96 个算子。 | [严格门序见证与 Hurwitz 整数枚举](replay/native-axis-order/quadratic-clock-hexagram.md) |
 | 两条二次加权的素数余项在多长的初始区间给出相同的校准读数？ | 辅助素数 1559 与 5711 在小于 17 的六个素数上读数一致，在 17 处分别给出惰性与分裂符号。 | [两个辅助素数的严格模算术](replay/native-axis-order/weighted-prime-clock.md) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
