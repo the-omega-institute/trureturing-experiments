@@ -1,0 +1,267 @@
+{
+  "source_pin": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "source_sha256": {
+    "ch39-arc-relative-determinant.py": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b"
+  },
+  "energy": 0,
+  "orbit_representatives": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      17,
+      17,
+      17
+    ]
+  ],
+  "native_orbit_indices": [
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      2
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      15,
+      16
+    ],
+    [
+      10,
+      17,
+      13
+    ],
+    [
+      11,
+      12,
+      18
+    ],
+    [
+      14
+    ]
+  ],
+  "orbit_diagonals_times_7": [
+    28,
+    28,
+    56,
+    6720046,
+    6720046,
+    6720032,
+    8960052
+  ],
+  "site_count": 19,
+  "edge_count": 135,
+  "marked_squared_chords": [
+    724,
+    804
+  ],
+  "inner_hopping_eigenvalue_numerators_over_sqrt_9804": [
+    -198,
+    96,
+    102
+  ],
+  "unmarked_link_first_rows": {
+    "inner_to_11_11_25": [
+      [
+        12,
+        1,
+        0,
+        0
+      ],
+      [
+        292,
+        69,
+        1,
+        0
+      ],
+      [
+        292,
+        69,
+        -1,
+        0
+      ]
+    ],
+    "outer_0_to_11_11_25": [
+      [
+        152,
+        327,
+        -2,
+        0
+      ],
+      null,
+      null
+    ],
+    "outer_1_to_11_11_25": [
+      null,
+      [
+        152,
+        327,
+        2,
+        0
+      ],
+      null
+    ],
+    "outer_plus_to_3": [
+      [
+        216,
+        755,
+        18,
+        0
+      ],
+      null,
+      [
+        632,
+        2109,
+        -106,
+        0
+      ]
+    ],
+    "outer_plus_to_4": [
+      [
+        504,
+        719,
+        34,
+        0
+      ],
+      null,
+      [
+        296,
+        2235,
+        -76,
+        0
+      ]
+    ],
+    "inner_to_pole": [
+      [
+        68,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "inner_leakage_rank": 3,
+  "common_invariant_ranks": [
+    0,
+    6,
+    7,
+    12,
+    13,
+    19
+  ],
+  "orbit_hopping_algebra_block_sizes": [
+    7,
+    6,
+    6
+  ],
+  "orbit_hopping_algebra_complex_dimension": 121,
+  "commutant_complex_dimension": 3,
+  "inner_orbit_projector_hopping_cyclic_hull_rank": 19,
+  "unprojected_krylov_det_abs_open_bounds_by_character": {
+    "0": [
+      [
+        3,
+        4,
+        63
+      ],
+      [
+        2,
+        3,
+        28
+      ],
+      [
+        1,
+        2,
+        28
+      ]
+    ],
+    "1": [
+      [
+        4,
+        5,
+        63
+      ],
+      [
+        2,
+        3,
+        30
+      ],
+      [
+        4,
+        5,
+        29
+      ]
+    ],
+    "35": [
+      [
+        1,
+        2,
+        63
+      ],
+      [
+        2,
+        3,
+        30
+      ],
+      [
+        7,
+        8,
+        29
+      ]
+    ],
+    "1561": [
+      [
+        2,
+        3,
+        63
+      ],
+      [
+        2,
+        3,
+        31
+      ],
+      [
+        1,
+        2,
+        31
+      ]
+    ]
+  },
+  "bounds_format": "[lower mantissa, upper mantissa, common decimal exponent]; index 0 is zero height"
+}
