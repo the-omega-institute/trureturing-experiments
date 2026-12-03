@@ -180,6 +180,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 四次内部动能能否同时固定九个形状方向？ | 十个整三角形通量的等系数形状刚度为 100 与 64。标定正系数可在同一交点构造十四维局部极小，新增 Abel 平坦和乐仍有四十维。 | [三角形通量](replay/ch39-ten-triangle-flux-shapes.md) · [精确格证书](replay/ch39-ten-triangle-flux-shapes.json) |
 | 十个中性磁通量的四十个平坦和乐如何随共同平移变化？ | 平移像有四维，三十六个相对角有饱和整基，每个基字符至多使用三条基本 Wilson 环。 | [相对和乐](replay/ch39-relative-triangle-holonomies.md) · [整数格](replay/ch39-relative-triangle-holonomies.json) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
+| 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
 | 84 个指定实际零点在所有整数平方预算上能否进入第一规范盒？ | 逐实际编号连接前三个素数谐波的 RH 上界与有限事件，认证 6 个命中编号。 | [全截止普查](replay/ch39-square-budget-ordinal-census.md) · [逐编号数据](replay/ch39-square-budget-ordinal-census.json) |
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |
