@@ -271,7 +271,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 用四条游走共同取得具名十三位七进读数，最少要并行走多久？ | 最长路径恰需 16,243,653,086 步，最短并行时间下的最小总步数为 42,454,653,963。 | [步数全局最优性](replay/ch39-shell-shortest-seven-adic-top.md) |
 | 只读五个原始返回量，在十一亿高度窗内能否认出交汇零点？ | 辨认参考编号的临界每站绝对误差位于 (0.0000295663639, 0.0000295663694)；最近竞争编号为 1,190,837,029。 | [实际零点计数](replay/ch39-raw-moment-zero-id.md) |
 | 五站每项误差一乘十的负五次方，扩大高度窗后能否识别具名交汇零点？ | 十三亿五千万以内仍可识别。新增高度片穷尽 1743 个端点计数窗，更远高度按片检验。 | [观测混淆普查](replay/ch39-shell-zero-alias-census.md) |
-| 五站原始返回量每项允许 \(10^{-5}\) 的绝对误差时，51 亿高度内能否辨认参考零点？ | 旧证书接续第 0–15 片。新增段的 27,927 个计数窗无混淆命中，51 亿内只有参考编号可与其共用容许观测。 | [数学说明](replay/ch39-shell-zero-alias-prefix.md) · [逐片证书](replay/ch39-shell-zero-alias-prefix.json) · [验证器](replay/ch39-shell-zero-alias-prefix.py) · [ZIP](ch39-omega-math-replay.zip) |
+| 五站原始返回量每项允许 \(10^{-5}\) 的绝对误差时，能否辨认参考零点？ | 续接 11 亿首项研究，第 0–88 片的 155,337 个计数窗内混淆命中为零。到高度 23,350,000,000 的 78,175,359,051 个计重正零点中，只有参考编号可与其共用容许观测。 | [数学说明与端点](replay/ch39-shell-zero-alias-prefix-000-088.md) · [89 片机器证书](replay/ch39-shell-zero-alias-prefix-000-088.json) · [复算](replay/ch39-shell-zero-alias-prefix-000-088.py) · [此前连续清单](replay/ch39-shell-zero-alias-prefix.json) · [ZIP](ch39-omega-math-replay.zip) |
 | 如何减少五站实际零点混淆普查的端点计数？ | 用已证有理外多边形裁剪绕线。第 0 片从 1,743 窗降到 380 窗，第 812 片从 1,745 窗降到 382 窗。两种方法的完整命中表一致，两片共 0 个混淆编号。 | [证明与复算](replay/ch39-polygon-zero-alias-scan.md) · [证书](replay/ch39-polygon-zero-alias-scan.json) |
 | 首钟漂移时，五站三步读数在什么精度下仍能辨认规范角带？ | 传播尺度从零到二十，给出各段保证局部参考差钟在带内的绝对误差阈值。 | [五站差钟分辨率](replay/ch39-shell-local-clock-resolution.md) |
 | 五站读数和平衡尺度的误差会传成多大的顶耦合不确定度？ | 在具名零点邻盒上分别给出测量误差与对数尺度误差的系数，并保留完整热塔的绝对余项。 | [观测到顶耦合的误差界](replay/ch39-shell-readout-top-precision.md) |
