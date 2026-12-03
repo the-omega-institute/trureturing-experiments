@@ -1,0 +1,70 @@
+{
+  "action_commit": "1a0d471afb998e76471822706e48643404d6bf94",
+  "affine_q_upper_bound_value": "[5.274075782302701426e-14 +/- 3.44e-33]",
+  "census_commit": "ff96ff0f69548b4e759fb0ce6e395c471e931b14",
+  "conservative_strict_qv_lower": "1e-13",
+  "domain": {
+    "H_norm_from_holdout_center_max": "2e-5",
+    "abs_log_M_over_M0_max": "0.2"
+  },
+  "eight_a": "[2e-14 +/- 3.70e-15]",
+  "holdout": {
+    "first_clock": "[0.6608192634967355 +/- 4.03e-17]",
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "height_dyadic": [
+      934484258580389246494100978,
+      934484258580389246494100979,
+      -52
+    ],
+    "ordinal": 766838725799,
+    "prime_turns": {
+      "2": "[-0.2488111277543312 +/- 5.10e-17]",
+      "3": "[-0.3804971034034883 +/- 3.50e-17]"
+    },
+    "signed_difference_clock": "[-6.48538108460e-6 +/- 2.63e-18]",
+    "strip_counts": [
+      766838725798,
+      766838725799
+    ]
+  },
+  "matter_hessian_cap_coefficient": "[16.94423598420577730 +/- 3.10e-18]",
+  "matter_q_cap_coefficient": "[1.951571895199852399e-15 +/- 3.05e-34]",
+  "matter_q_upper_bound_value": "[1.442027421472811712e-14 +/- 3.01e-33]",
+  "prime_three_over_two_negative_branch_log_lower_bound_value": "[220.7040488800 +/- 4.41e-11]",
+  "qv_lower_bound_value": "[1.309748742599e-13 +/- 4.51e-26]",
+  "reference": {
+    "first_clock": "[0.6608224412286515 +/- 3.42e-17]",
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "height_dyadic": [
+      4512085085374660267600152,
+      4512085085374660267600153,
+      -52
+    ],
+    "ordinal": 2852211511,
+    "prime_turns": {
+      "2": "[0.3781093632206010 +/- 2.62e-17]",
+      "3": "[0.1419329211886810 +/- 6.35e-17]"
+    },
+    "signed_difference_clock": "[9.341523259e-8 +/- 5.96e-18]",
+    "strip_counts": [
+      2852211510,
+      2852211511
+    ]
+  },
+  "reference_qw": "[1.57463782e-14 +/- 3.09e-23]",
+  "reflection_energy_difference_cap": "[6.86935701743e-8 +/- 2.62e-20]",
+  "reflection_entropy_q_upper_bound_value": "[7.07820987493e-15 +/- 6.13e-27]",
+  "stationary_energy_strict_upper": "-1e-13/12",
+  "thermal_q_lower_bound_value": "[2.052141161726e-13 +/- 3.20e-26]",
+  "toolchain": {
+    "arb_bits": 192,
+    "flint": "3.6.0",
+    "python_flint": "0.9.0"
+  }
+}

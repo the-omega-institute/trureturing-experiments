@@ -1,0 +1,20 @@
+{
+  "certificate_file_sha256": "0d06c6cb96ce22039e2c87658ddafc1fdeb7c5a7bf529c7242a9ecb1eadb66d4",
+  "certificate_sha256": "db935faa662cd9f0cef68079368b66c1d1ec48b3441cd801091a74c0351145fd",
+  "counts": [
+    766838725798,
+    766838725799
+  ],
+  "five_return_sup_distance": "[1.912202925e-5 +/- 5.05e-15]",
+  "hardy_Z_signs": [
+    -1,
+    1
+  ],
+  "height": [
+    934484258580389246494100978,
+    934484258580389246494100979,
+    -52
+  ],
+  "ordinal": 766838725799,
+  "part": 825
+}

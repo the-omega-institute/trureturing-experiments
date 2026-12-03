@@ -1,0 +1,14 @@
+{
+  "sha256_verified_pins": 22,
+  "byte_identical": [
+    "ch39-prime19-zero-alias.json",
+    "ch39-reflected-shared-radius.json",
+    "ordinate.json",
+    "gauge_825.json",
+    "gauge_825_finer.json",
+    "phase-certificate.json",
+    "observables.json",
+    "prime-selection-heldout.json",
+    "ch39-reflected-radius-heldout.json"
+  ]
+}

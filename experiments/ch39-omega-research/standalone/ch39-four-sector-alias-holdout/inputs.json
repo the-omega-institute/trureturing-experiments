@@ -1,0 +1,90 @@
+{
+  "experiments/ch39-omega-research/replay/ch39-adjacent-fixed-kk-coupled-two-loop-threshold-flow.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "1eb4217abf64e6b6be38a20cf39a8ce4355d8a4163844f3d20b2d48e8dd4d883"
+  },
+  "experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b"
+  },
+  "experiments/ch39-omega-research/replay/ch39-clock-reflected-sign-vacuum.json": {
+    "commit": "99c8d8d13fcff0e56e690eac71027fa5a7281b52",
+    "sha256": "febd3a80b8b7a1a6feae19ce6417118a60fd4573df4d302eb6e965f823929520"
+  },
+  "experiments/ch39-omega-research/replay/ch39-difference-clock-event-fft-certify.stdout.json": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "4c9d37ea786af4d0f0aad98c7c3fd036176437546838c434a6924de8ed5e4803"
+  },
+  "experiments/ch39-omega-research/replay/ch39-finite-residue-prime-vacuum.json": {
+    "commit": "487dc7002cad1fda5997de75b3b87a7556da3f4c",
+    "sha256": "0c14c4ab43451695802013e46746f16a27269cd9f785c00759e6755834c9cbd4"
+  },
+  "experiments/ch39-omega-research/replay/ch39-fixed-angle-top-exact-gauge-density.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "41e4efd3fbcde6a973b2000cd29f83e614a323187b6ce0e5c3a9fd8174465761"
+  },
+  "experiments/ch39-omega-research/replay/ch39-grounded-shell-prime-transitions.json": {
+    "commit": "0f66ffb57accee8b1a209ce261d3259de86f0de1",
+    "sha256": "0792cff1ab0e43f7cadf20401b8e14059aea1e715f9b72ce667ccb4885c3d126"
+  },
+  "experiments/ch39-omega-research/replay/ch39-outer-actual-zero-exact-gauge.json": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "d50f9b739ce9639d077b33c7df8a29b3417e14b66af232e894e89e9dbe940616"
+  },
+  "experiments/ch39-omega-research/replay/ch39-outer-actual-zero-exact-gauge.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "d7bb1df1514b3441820859ecd08380d30524cf5d4feb330502957dec4fe278c4"
+  },
+  "experiments/ch39-omega-research/replay/ch39-outer-actual-zero-gauge-uniqueness.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "44a1b2b18e9986a66d776af894a14ac608784a46f26e8927349ef9cf20db743b"
+  },
+  "experiments/ch39-omega-research/replay/ch39-periodic-scalars-arbitrary-prefix-minimum.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "449a75f6b6a8582905b32e28469ff15986c330f47db8bbd67bb2e2247a5cef05"
+  },
+  "experiments/ch39-omega-research/replay/ch39-polygon-zero-alias-scan.json": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "076476ba3109159c9e70545e2b62d473d27102616984254c0fb13e86c5ae7793"
+  },
+  "experiments/ch39-omega-research/replay/ch39-polygon-zero-alias-scan.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "2e5e2f3ff2cc85771d993c8721c7eae6275d0a8431ed2498614d71cade34680f"
+  },
+  "experiments/ch39-omega-research/replay/ch39-raw-moment-zero-id.json": {
+    "commit": "7c3fa614bab5b3b8a351c55cc3b3a1bc02b5052c",
+    "sha256": "eccc659b233277047e0b0f2dc09338b0de87f0160615094dc6a7149ed3ed6254"
+  },
+  "experiments/ch39-omega-research/replay/ch39-reflected-shared-radius.json": {
+    "commit": "1a0d471afb998e76471822706e48643404d6bf94",
+    "sha256": "6adb450bc8e46b41f87ad141e006166a6c1ac6a433bc7ecac55be81c0076cda6"
+  },
+  "experiments/ch39-omega-research/replay/ch39-reflected-shared-radius.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "61fff37aeecfd7df75c5f0764004df0d69c072ad6fe03c545984dbec693a35ea"
+  },
+  "experiments/ch39-omega-research/replay/ch39-shared-zero-four-sector-readout.md": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "f74a3f7313961c77232c907722498cdd71feaa083e38df6b20e8b0028b9d817f"
+  },
+  "experiments/ch39-omega-research/replay/ch39-shell-zero-alias-height-300b.json": {
+    "commit": "ff96ff0f69548b4e759fb0ce6e395c471e931b14",
+    "sha256": "84b1ac1e71c9ef23f7c9660b78392ae3acd81a6136af8c2de6929a02e2b20ee3"
+  },
+  "experiments/ch39-omega-research/replay/ch39-two-fixed-mass-actual-zeros.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "674c5728b57fd65c313c098069693a6f127e72a6e6bf361a91399182f95868e6"
+  },
+  "experiments/ch39-omega-research/replay/ch39-two-fixed-mass-all-scale-low-angle.py": {
+    "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+    "sha256": "d267256f805c36ec84c877605cd223679d4714fb625c38588bb995b00f0a85a3"
+  },
+  "experiments/ch39-omega-research/standalone/ch39-prime19-zero-alias/ch39-prime19-zero-alias.json": {
+    "commit": "9e76df62990acb6e3735e49e45ccaed6bbdabf30",
+    "sha256": "965b39831c8ccfbfbcdae56e4dafecc8cf8e806e4b940eb1d4eb8e3b64a32c23"
+  },
+  "experiments/ch39-omega-research/standalone/ch39-prime19-zero-alias/ch39-prime19-zero-alias.py": {
+    "commit": "9e76df62990acb6e3735e49e45ccaed6bbdabf30",
+    "sha256": "f90664dd12be92b91b294dc5a280ce192e67cd1a39d04e40963a81a3abdd94e5"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "actual_alias": {
+    "arm_magnitude": "[590.1557751225 +/- 9.74e-11]",
+    "energy_advantage_winner_over_two": "[9.93695543700e-13 +/- 7.60e-25]",
+    "log_peak": "[589.157246292 +/- 4.71e-10]",
+    "log_scores": {
+      "11": "[512.620272195 +/- 1.00e-10]",
+      "13": "[584.481693794 +/- 3.97e-10]",
+      "17": "[474.1596818624 +/- 8.49e-11]",
+      "19": "[584.414422949 +/- 2.65e-10]",
+      "2": "[297.0317105748 +/- 6.37e-11]",
+      "23": "[407.983573079 +/- 1.12e-10]",
+      "29": "[556.399521650 +/- 2.97e-10]",
+      "3": "[572.732742489 +/- 2.65e-10]",
+      "31": "[584.860764612 +/- 2.34e-10]",
+      "37": "[356.2209561881 +/- 6.53e-11]",
+      "41": "[430.772302053 +/- 3.29e-10]",
+      "43": "[550.999158832 +/- 3.54e-10]",
+      "47": "[553.360787319 +/- 2.51e-10]",
+      "5": "[310.141271122 +/- 4.27e-10]",
+      "53": "[339.482465847 +/- 1.97e-10]",
+      "59": "[584.798744686 +/- 5.09e-10]",
+      "61": "[301.4127850485 +/- 7.44e-11]",
+      "67": "[573.166362790 +/- 1.23e-10]",
+      "7": "[497.014165547 +/- 2.60e-10]",
+      "71": "[581.152355721 +/- 3.14e-10]",
+      "73": "[465.886930281 +/- 4.13e-10]"
+    },
+    "log_tail_cap": "[584.787798440 +/- 1.76e-10]",
+    "omitted_primes_at_least": 79,
+    "pure_two_partition_over_peak_over_three": "[4.060813737e-127 +/- 6.10e-137]",
+    "pure_two_vs_peak_over_three_log_margin": "[-291.026923429 +/- 2.41e-10]",
+    "ranking_top_two": [
+      31,
+      59
+    ],
+    "signed_angle_turns": "[-6.48538108460e-6 +/- 2.63e-18]",
+    "thermal_P_at_x0": {
+      "2": "[7.146378532e-12 +/- 8.99e-22]",
+      "31": "[1.405496054e-11 +/- 2.64e-21]",
+      "59": "[1.404235282e-11 +/- 4.83e-21]"
+    },
+    "thermal_radial_force_at_x0": {
+      "2": "[-1.1286490655e-11 +/- 1.11e-22]",
+      "31": "[-2.2226618720e-11 +/- 6.10e-22]",
+      "59": "[-2.2226485220e-11 +/- 5.35e-22]"
+    },
+    "winner_margin_energy_over_M0_fourth": "[2.14116410e-16 +/- 8.64e-25]",
+    "winner_margin_log": "[0.062019926 +/- 4.56e-10]"
+  },
+  "alias_height": "[207497188005.1433285028 +/- 4.42e-11]",
+  "alias_ordinal": 766838725799,
+  "alias_prime_two_turns": "[-0.2488111277543312 +/- 5.10e-17]",
+  "circular_prime_two_separation": "[0.3730795090250678 +/- 4.94e-17]",
+  "phase_only_control_at_reference_angle": {
+    "arm_magnitude": "[8.500585900 +/- 1.30e-10]",
+    "energy_advantage_winner_over_two": "0",
+    "log_peak": "[7.502062041 +/- 1.38e-10]",
+    "log_scores": {
+      "11": "[3.7387680847 +/- 8.71e-11]",
+      "13": "[1.5016760809 +/- 8.70e-11]",
+      "17": "[3.927156801 +/- 1.51e-10]",
+      "19": "[1.0959401306 +/- 6.18e-11]",
+      "2": "[6.808677688 +/- 1.24e-10]",
+      "23": "[3.949377778 +/- 5.36e-10]",
+      "29": "[1.822890064 +/- 1.01e-10]",
+      "3": "[3.7331279904 +/- 6.29e-11]",
+      "31": "[0.5215520221 +/- 6.56e-11]",
+      "37": "[3.660534466 +/- 1.05e-10]",
+      "41": "[3.238482350 +/- 1.55e-10]",
+      "43": "[1.5691485476 +/- 9.12e-11]",
+      "47": "[1.415134789 +/- 5.02e-10]",
+      "5": "[5.733190276 +/- 1.68e-10]",
+      "53": "[3.489361165 +/- 4.45e-10]",
+      "59": "[-0.207754089 +/- 5.03e-10]",
+      "61": "[3.234875497 +/- 1.72e-10]",
+      "67": "[0.325136389 +/- 2.54e-10]",
+      "7": "[4.412053268 +/- 2.53e-10]",
+      "71": "[-0.1895863159 +/- 7.05e-11]",
+      "73": "[2.535932758 +/- 1.37e-10]"
+    },
+    "log_tail_cap": "[3.132614188 +/- 5.75e-10]",
+    "omitted_primes_at_least": 79,
+    "pure_two_partition_over_peak_over_three": "[1.499644284 +/- 6.21e-10]",
+    "pure_two_vs_peak_over_three_log_margin": "[0.405227936 +/- 4.29e-10]",
+    "ranking_top_two": [
+      2,
+      5
+    ],
+    "signed_angle_turns": "[9.341523259e-8 +/- 5.96e-18]",
+    "thermal_P_at_x0": {
+      "2": "[1.353398818e-13 +/- 4.80e-23]",
+      "5": "[9.08705701e-14 +/- 5.40e-23]"
+    },
+    "thermal_radial_force_at_x0": {
+      "2": "[-2.644077144e-13 +/- 4.41e-23]",
+      "5": "[-2.272602928e-13 +/- 4.55e-23]"
+    },
+    "winner_margin_energy_over_M0_fourth": "[3.712992256e-15 +/- 7.20e-25]",
+    "winner_margin_log": "[1.075487412 +/- 2.92e-10]"
+  },
+  "radial_thermal_force_difference_alias_p31_minus_reference_p2": "[-2.1976950962e-11 +/- 5.47e-22]",
+  "reference": {
+    "arm_magnitude": "[8.500585900 +/- 1.30e-10]",
+    "energy_advantage_winner_over_two": "0",
+    "log_peak": "[7.502062041 +/- 1.38e-10]",
+    "log_scores": {
+      "11": "[2.2476820730 +/- 6.62e-11]",
+      "13": "[4.389714054 +/- 3.65e-10]",
+      "17": "[4.033628798 +/- 1.73e-10]",
+      "19": "[4.398603098 +/- 4.92e-10]",
+      "2": "[6.406548113 +/- 2.35e-10]",
+      "23": "[3.137315052 +/- 5.26e-10]",
+      "29": "[1.8381021353 +/- 7.58e-11]",
+      "3": "[5.679677508 +/- 5.63e-10]",
+      "31": "[3.907860643 +/- 2.17e-10]",
+      "37": "[3.677576135 +/- 2.26e-10]",
+      "41": "[1.484495697 +/- 3.72e-10]",
+      "43": "[0.3305981832 +/- 6.49e-11]",
+      "47": "[1.7411370335 +/- 8.59e-11]",
+      "5": "[5.715892143 +/- 1.43e-10]",
+      "53": "[1.401030807 +/- 2.05e-10]",
+      "59": "[3.115082311 +/- 5.18e-10]",
+      "61": "[3.1218776049 +/- 9.22e-11]",
+      "67": "[2.560907639 +/- 1.43e-10]",
+      "7": "[3.589471626 +/- 4.29e-10]",
+      "71": "[2.932526859 +/- 4.69e-10]",
+      "73": "[2.821320677 +/- 2.54e-10]"
+    },
+    "log_tail_cap": "[3.132614188 +/- 5.75e-10]",
+    "omitted_primes_at_least": 79,
+    "pure_two_partition_over_peak_over_three": "[1.003103165 +/- 6.27e-10]",
+    "pure_two_vs_peak_over_three_log_margin": "[0.003098361 +/- 6.09e-10]",
+    "ranking_top_two": [
+      2,
+      5
+    ],
+    "signed_angle_turns": "[9.341523259e-8 +/- 5.96e-18]",
+    "thermal_P_at_x0": {
+      "2": "[1.229574329e-13 +/- 6.20e-23]",
+      "5": "[9.04523166e-14 +/- 5.47e-23]"
+    },
+    "thermal_radial_force_at_x0": {
+      "2": "[-2.496677579e-13 +/- 3.72e-23]",
+      "5": "[-2.266033317e-13 +/- 5.35e-23]"
+    },
+    "winner_margin_energy_over_M0_fourth": "[2.384407515e-15 +/- 7.62e-25]",
+    "winner_margin_log": "[0.690655970 +/- 2.73e-10]"
+  },
+  "reference_height": "[1001884150.170142599468 +/- 4.85e-13]",
+  "reference_ordinal": 2852211511,
+  "reference_prime_two_turns": "[0.3781093632206010 +/- 2.62e-17]",
+  "reference_radial_lower": "[4.7248001496113112e-14 +/- 4.28e-31]",
+  "scale_exclusion": {
+    "applies_to": "all M/M0 >= 0.01 at actual alias reflection center",
+    "delta_max_k3_minus_k2": "[276.106990055 +/- 4.34e-10]",
+    "log_score_three_minus_two_lower_at_M_over_M0_eq_0_01": "[1.20292528250 +/- 1.80e-12]"
+  },
+  "schema": "ch39-residue-reflection-prime-selection-heldout/v1",
+  "scope": "Fixed reference action, finite arbitrary prime weights, symmetric reflection center. Interval ranking uses pinned actual-zero certificates. Rank alone supplies no radial root or full vacuum certificate.",
+  "source_digests": {
+    "census": {
+      "commit": "ff96ff0f69548b4e759fb0ce6e395c471e931b14",
+      "path": "experiments/ch39-omega-research/replay/ch39-shell-zero-alias-height-300b.json",
+      "sha256": "84b1ac1e71c9ef23f7c9660b78392ae3acd81a6136af8c2de6929a02e2b20ee3"
+    },
+    "fixed_action": {
+      "commit": "1a0d471afb998e76471822706e48643404d6bf94",
+      "path": "experiments/ch39-omega-research/replay/ch39-reflected-shared-radius.json",
+      "sha256": "6adb450bc8e46b41f87ad141e006166a6c1ac6a433bc7ecac55be81c0076cda6"
+    },
+    "reflection": {
+      "commit": "99c8d8d13fcff0e56e690eac71027fa5a7281b52",
+      "path": "experiments/ch39-omega-research/replay/ch39-clock-reflected-sign-vacuum.json",
+      "sha256": "febd3a80b8b7a1a6feae19ce6417118a60fd4573df4d302eb6e965f823929520"
+    },
+    "residues": {
+      "commit": "487dc7002cad1fda5997de75b3b87a7556da3f4c",
+      "path": "experiments/ch39-omega-research/replay/ch39-finite-residue-prime-vacuum.json",
+      "sha256": "0c14c4ab43451695802013e46746f16a27269cd9f785c00759e6755834c9cbd4"
+    }
+  },
+  "toolchain": {
+    "flint": "3.6.0",
+    "precision_bits": 192,
+    "python_flint": "0.9.0"
+  }
+}
