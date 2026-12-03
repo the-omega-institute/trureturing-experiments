@@ -1,0 +1,13 @@
+{
+  "source": "9714a9fd9f7e02b054158d6628d1c7b4eb93e60e",
+  "kappa_lower_open": "12",
+  "kappa_upper_closed": "40/3",
+  "variance_fraction_strict_upper": "4/7",
+  "early_gradient_strict_upper": "5829/1000",
+  "late_gradient_strict_upper": "299/100",
+  "opposite_chiral_gap_strict_lower": "1/60",
+  "zero_modes_per_weight_per_color": [
+    3,
+    0
+  ]
+}
