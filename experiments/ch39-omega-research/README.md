@@ -1273,6 +1273,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 在十九点壳的固定中心输入下，实测牛顿常数和非负局域真空要求至少 21.25% 的零点权重落在高度 8192 以下。若每次取样的九个重质量都通过物理窗，共用三次项归一化时，至少一个带符号的规范平均余差绝对值大于 2.433（单位为 $2\pi\alpha^{-1}$）。若三个扇区各用自己的固定归一化，精确匹配要求 $X$ 的归一化超过 $E,C$ 加权几何平均数的 48.2 倍。[低高度权重](standalone/ch39-gauge-residual-newton-budget/README.md) · [扇区归一化的必要条件](standalone/ch39-sector-normalization-gauge-gravity/README.md)
 
+**Q1 与 Q4 的固定仿射荷归一化。** 在同一物理三次壳、逐样本重质量窗和裸逆牛顿均值上界下，精确匹配要求 $|c_X|/|c_C|>e^{1.9476}$、$|c_X|/|c_E|>e^{1.3527}$。荷 −4、1、6 上的任何复仿射律均被排除。按全临界带计重的前 49,395 枚实际零点用 Arb 核对，更高零点由修正质量的物理窗覆盖。[书面证明与可复算区间证书](standalone/ch39-affine-charge-leading-law/README.md)
+
 **首枚共轭零点的同壳 CKM 符号。** 固定五荷的物理正谱、Berry 取向和实 Higgs 插入，零点共轭交换互补的三维载体，保持规范对数、固定 Regge 与有符号真空项及各带电部门奇异值。反射奇立方的 $J_{\rm CKM}$ 在首对零点分别约为 $-5.76393\times10^{-11}$ 和 $+5.76393\times10^{-11}$。对称系综的有符号均值为零，条件信号需要独立的时向选择。[推导与区间复算](standalone/ch39-zero-conjugation-flavor-sign/README.md)
 
 **Q2 与 Q3 的正频投影。** 给定有向厄米核和能量零点，正谱投影唯一。原接地壳的对数能谱低于首枚实际黎曼零点，自由 Wilson 核的正谱恰为指定的格点 Weyl 投影。前两枚正零点在同一三次味核上给出相反的 CKM 符号，两个反射正的有限传递实例也允许相反符号。[证明与复算](standalone/ch39-positive-frequency-clock/README.md)
