@@ -68,7 +68,7 @@ The published 49-point selector supplies a separate relative-window check at the
 
 ## Replay
 
-Use Python 3, python-flint 0.9.0 and SymPy 1.14.0. The checker verifies the SHA-256 digests of the inputs listed with their public commits in the certificate. If necessary, extract those exact versions into a directory with the same relative paths and pass it as `--inputs`. From the root of a checkout containing this experiment, run
+Use Python 3, python-flint 0.9.0 and SymPy 1.14.0. The checker downloads the exact public input revisions listed in the certificate and verifies their SHA-256 digests before running any source. For offline replay, extract those exact versions into a directory with the same relative paths and pass it as `--inputs`. From the root of a checkout containing this experiment, run
 
 ~~~sh
 proof=experiments/ch39-omega-research/standalone/ch39-all-monic-cubic-absolute-cap

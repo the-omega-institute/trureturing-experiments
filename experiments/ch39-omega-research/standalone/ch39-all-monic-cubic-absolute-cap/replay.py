@@ -8,6 +8,8 @@ from itertools import product
 import json
 from pathlib import Path
 from runpy import run_path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
 from flint import arb, arb_mat, ctx
 
@@ -44,6 +46,8 @@ PINS = (
 CENTER = ("0.3829148918222601554463827330", "-0.3414544857978294058408432059")
 RADIUS = "1.001e-9"
 CHARGES = (-4, 1, 6)
+RAW = "https://raw.githubusercontent.com/the-omega-institute/trureturing-experiments"
+RESEARCH_PATH = "experiments/ch39-omega-research"
 
 
 def require(condition, name):
@@ -248,13 +252,18 @@ def relative_window(shell, selector, inertia, root_box, products):
     return {"example_free_unit_GeV": 10**13, "spectral_bounds": bounds}
 
 
-def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", type=Path, default=Path(__file__).resolve().parents[2])
-    args = parser.parse_args()
-    require(__debug__, "run with assertions enabled for pinned source checks")
-    ctx.prec, ctx.threads = 256, 1
-    paths = [args.inputs / name for _, name, _ in PINS]
+def fetch_inputs(destination):
+    for commit, name, digest in PINS:
+        with urlopen(f"{RAW}/{commit}/{RESEARCH_PATH}/{name}", timeout=30) as response:
+            raw = response.read()
+        require(sha256(raw).hexdigest() == digest, f"source digest for fetched {name}")
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+
+def certify(inputs):
+    paths = [inputs / name for _, name, _ in PINS]
     for path, (_, _, digest) in zip(paths, PINS):
         require(sha256(path.read_bytes()).hexdigest() == digest, f"source digest for {path.name}")
     matrix, graph, flow, coefficients, hierarchy, spectrum = map(run_path, paths[:6])
@@ -292,6 +301,21 @@ def main():
         "relative_selector": relative_window(shell, selector, matrix["inertia_shift"],
                                              root_box, mass_products),
     }, indent=2))
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, help="offline directory of exact pinned inputs")
+    args = parser.parse_args()
+    require(__debug__, "run with assertions enabled for pinned source checks")
+    ctx.prec, ctx.threads = 256, 1
+    if args.inputs is not None:
+        certify(args.inputs)
+        return
+    with TemporaryDirectory() as directory:
+        inputs = Path(directory)
+        fetch_inputs(inputs)
+        certify(inputs)
 
 
 if __name__ == "__main__":
