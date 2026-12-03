@@ -1,0 +1,94 @@
+{
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "evidence": "written proof and outward-rounded arithmetic",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "precision_bits": 384,
+  "integer_interval_units": "1e-12",
+  "prime": 19,
+  "actual_positive_zero_index": 1,
+  "zero_ordinate": [
+    14134725141734,
+    14134725141735
+  ],
+  "relative_angle_unwrapped_radians": [
+    41618835667127,
+    41618835667128
+  ],
+  "residue_weights_modulo_three": [
+    "1/2",
+    "1/2",
+    "0"
+  ],
+  "trace_harmonic_cutoff": 8,
+  "all_nonzero_fluxes_at_their_own_bradlow_thresholds": {
+    "positive_trace_below_reflected_negative": true,
+    "unique_minimum_signed_flux": 1,
+    "unique_maximum_signed_flux": -1
+  },
+  "co_translated_threshold_trace_by_flux_magnitude": {
+    "1": [
+      1061687351407,
+      1061687351408
+    ],
+    "2": [
+      1007582336374,
+      1007582336375
+    ],
+    "3": [
+      1000933721371,
+      1000933721372
+    ]
+  },
+  "externally_marked_threshold_comparison_by_flux_magnitude": {
+    "1": {
+      "positive_trace": [
+        881088641979,
+        881088641980
+      ],
+      "negative_trace": [
+        1031207778726,
+        1031207778727
+      ],
+      "positive_minus_negative": [
+        -150119136748,
+        -150119136747
+      ]
+    },
+    "2": {
+      "positive_trace": [
+        985380965301,
+        985380965302
+      ],
+      "negative_trace": [
+        1003818389742,
+        1003818389743
+      ],
+      "positive_minus_negative": [
+        -18437424441,
+        -18437424440
+      ]
+    },
+    "3": {
+      "positive_trace": [
+        998199748777,
+        998199748778
+      ],
+      "negative_trace": [
+        1000470208825,
+        1000470208826
+      ],
+      "positive_minus_negative": [
+        -2270460049,
+        -2270460048
+      ]
+    }
+  },
+  "externally_marked_positive_condensate_magnitude_three": {
+    "common_C_range": "(0, 1e-11]",
+    "positive_minus_negative": [
+      -2459203730,
+      -2081716366
+    ]
+  }
+}
