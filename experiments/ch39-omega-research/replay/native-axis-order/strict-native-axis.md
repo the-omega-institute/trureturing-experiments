@@ -10,7 +10,7 @@ The [proof](OmegaNativeAxisTriples.lean) checks all nine ordered axis pairs and 
 
 ## Rebuild and replay
 
-With Git, Python 3, and the pinned Lean 4.35.0 toolchain installed, supply a trureturing Git checkout containing revision `3c2b40898227cb21e1bb59aaa3060dec83c488d8` to the following command from this directory.
+With Git, Python 3.12 or newer, and the pinned Lean 4.35.0 toolchain installed, supply a trureturing Git checkout containing revision `3c2b40898227cb21e1bb59aaa3060dec83c488d8` to the following command from this directory.
 
 ```sh
 python3 replay-native-axis-triples.py /path/to/trureturing
