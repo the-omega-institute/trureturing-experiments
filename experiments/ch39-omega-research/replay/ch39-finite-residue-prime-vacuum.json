@@ -1,0 +1,11 @@
+{
+  "ordinal": 2852211511,
+  "registers": 2,
+  "prior_condition": "any finite probability vector",
+  "pure_two_unrescaled": "[605.79891822633282 +/- 3.52e-15]",
+  "every_other_pure_prime_cap": "[603.92483953116967 +/- 3.19e-15]",
+  "pure_competitor_gap_lower": "[1.0696721007408671e-17 +/- 3.22e-34]",
+  "radial_curvature_loss": "[2.8716097480340591e-14 +/- 3.91e-31]",
+  "full_radial_schur_lower": "[1.0174891286464635e-14 +/- 9.99e-32]",
+  "six_equalities_radial_upper": "[-8.9136231593776913e-15 +/- 3.62e-32]"
+}
