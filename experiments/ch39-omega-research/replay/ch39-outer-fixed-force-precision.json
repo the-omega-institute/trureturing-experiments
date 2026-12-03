@@ -1,0 +1,79 @@
+{
+  "grid": 8192,
+  "arcs": [
+    {
+      "start": 0,
+      "stop": 578,
+      "kind": "rising"
+    },
+    {
+      "start": 578,
+      "stop": 788,
+      "kind": "concave"
+    },
+    {
+      "start": 788,
+      "stop": 2039,
+      "kind": "falling"
+    },
+    {
+      "start": 2039,
+      "stop": 2057,
+      "kind": "convex"
+    },
+    {
+      "start": 2057,
+      "stop": 3308,
+      "kind": "rising"
+    },
+    {
+      "start": 3308,
+      "stop": 3518,
+      "kind": "concave"
+    },
+    {
+      "start": 3518,
+      "stop": 4762,
+      "kind": "falling"
+    },
+    {
+      "start": 4762,
+      "stop": 4781,
+      "kind": "convex"
+    },
+    {
+      "start": 4781,
+      "stop": 6039,
+      "kind": "rising"
+    },
+    {
+      "start": 6039,
+      "stop": 6249,
+      "kind": "concave"
+    },
+    {
+      "start": 6249,
+      "stop": 7507,
+      "kind": "falling"
+    },
+    {
+      "start": 7507,
+      "stop": 7526,
+      "kind": "convex"
+    },
+    {
+      "start": 7526,
+      "stop": 8192,
+      "kind": "rising"
+    }
+  ],
+  "monotone_pieces": 7,
+  "curvature_pieces": 6,
+  "normalized_slope_lower": "1/2",
+  "normalized_curvature_lower": "5",
+  "eligible_prime_count_cap": 38,
+  "force_tolerance": "1e-18",
+  "single_prime_conditional_fraction_upper": "[1.9149318586036900e-5 +/- 2.52e-24]",
+  "any_prime_conditional_fraction_upper": "[0.00072767410626940220 +/- 9.54e-23]",
+  "actual_zero_density_upper": "[2.5672342469184510e-14 +/- 3.81e-31]"
+}
