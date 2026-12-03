@@ -1,0 +1,16 @@
+[
+  {
+    "ordinal": 4677296508,
+    "bits_per_coordinate": 20,
+    "dyadic_denominator": 5192296858534827628530496329220096,
+    "inner_numerator_upper": -243463307730964055471118180358,
+    "outer_numerator_lower": 134247108114183619900749523735
+  },
+  {
+    "ordinal": 5172506638,
+    "bits_per_coordinate": 20,
+    "dyadic_denominator": 5192296858534827628530496329220096,
+    "inner_numerator_upper": -104024992592472425999305494490,
+    "outer_numerator_lower": 370206115405710758878238470254
+  }
+]
