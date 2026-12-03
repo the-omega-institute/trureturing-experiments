@@ -214,6 +214,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定参考双弧钟，素数二相位能改变多少而保留带内交汇？ | 在所查局部径向支上，允许相位恰成一区间，宽在 1419.40 至 1810.92 纳周之间。 | [端点与全塔尺度响应](replay/ch39-prime-two-top-endpoints.md) |
 | 顶值穿出允许带的两个端点会不会同时失稳？ | 在所查 2400 纳周全段，四角与半径均局部稳定，能量为正，纯素数二保有严格优势。 | [五维曲率与真空能](replay/ch39-prime-two-stable-window.md) |
 | 固定顶输入后，容差缩小如何改变近交汇零点数？ | 对固定的 0.8621，参考邻盒的计重自然密度随小容差一阶缩放，系数由完整残差的素数二相位导数给出。 | [局部密度公式](replay/ch39-fixed-top-small-tolerance.md) |
+| 只读五个原始返回量，在十一亿高度窗内能否认出交汇零点？ | 辨认参考编号的临界每站绝对误差位于 (0.0000295663639, 0.0000295663694)；最近竞争编号为 1,190,837,029。 | [实际零点计数](replay/ch39-raw-moment-zero-id.md) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
 | 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
