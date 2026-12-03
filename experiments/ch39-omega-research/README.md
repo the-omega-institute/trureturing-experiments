@@ -159,6 +159,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 任意有限素数先验的角基态能否进入更外规范盒或在原势中稳定半径？ | 对所有 T≥29/21，绝对角小于 6.791 纳周；实际第 412 枚可达 6.789 纳周以上。原 Einstein 势在所有这些角基态的非负能径向驻点有负曲率。 | [全域证明](replay/ch39-universal-prime-angle-radial-gap.md) · [相位覆盖](replay/ch39-universal-prime-angle-radial-gap.json) |
 | 固定内部通量与正绕包张力能在原角基态补足半径曲率吗？ | 四紧维时全部尺度幂落在 4 至 12，均不能补足。更高正幂的二维 Hessian 条件由混合导数决定。 | [尺度律与 Schur 补](replay/ch39-radius-flux-tension-exponents.md) · [有限次数表](replay/ch39-radius-flux-tension-exponents.json) |
 | 高阶磁通项重求和为完整 DBI 行列式后能否稳定原壳半径？ | 对零至四维内部绕包和任意磁通强度，全能量与扣除零场后的增量对径向组合均非正。 | [精确行列式与平方分解](replay/ch39-dbi-flux-radial-concavity.md) · [有理恒等式](replay/ch39-dbi-flux-radial-concavity.json) |
+| 新通量有角力，能否在前两个规范角窗得到非负能稳定半径？ | 对整个 21.4 纳周角带，混合热迹的径向项服从单标签上界；固定电荷四形式仍无法补足径向亏额。 | [混合恒等式及尺度检验](replay/ch39-off-stationary-prime-radial-strip.md) · [连续角带证书](replay/ch39-off-stationary-prime-radial-strip.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
 | 84 个指定实际零点在所有整数平方预算上能否进入第一规范盒？ | 逐实际编号连接前三个素数谐波的 RH 上界与有限事件，认证 6 个命中编号。 | [全截止普查](replay/ch39-square-budget-ordinal-census.md) · [逐编号数据](replay/ch39-square-budget-ordinal-census.json) |
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |

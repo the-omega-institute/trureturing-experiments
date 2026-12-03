@@ -1,0 +1,18 @@
+{
+  "angle_ceiling_nanoturns": "21.4",
+  "temperature_lower": "29/21",
+  "B_over_s_cap": "1.69",
+  "phase_amplitude_leaves": {
+    "0": 5389,
+    "1": 1243,
+    "2": 732,
+    "3": 667,
+    "4": 754,
+    "5": 901,
+    "6": 945,
+    "7": 364
+  },
+  "least_certified_margin": "[1.2170547360611582e-6 +/- 3.23e-23]",
+  "radial_gap_lower": "[5.0416009027162333e-17 +/- 1.58e-34]",
+  "radial_shell_at_21_5": "[1.1480355189588988e-14 +/- 5.70e-32]"
+}
