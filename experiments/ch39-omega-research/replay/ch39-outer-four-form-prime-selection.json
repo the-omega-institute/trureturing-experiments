@@ -1,0 +1,17 @@
+{
+  "ordinal": 2852211511,
+  "unique_prior": {
+    "2": 1
+  },
+  "prime_count": 664579,
+  "prime_ceiling": 10000000,
+  "harmonics": 16,
+  "unrestricted_prime_five_lower": "[1518.2749308559998 +/- 3.91e-14]",
+  "weighted_harmonic_cap": "[0.32478318317405680 +/- 4.08e-18]",
+  "unweighted_harmonic_cap": "[0.37170882021331952 +/- 1.54e-18]",
+  "long_prefix_partition_cap": "[1102.9785862538024 +/- 4.92e-14]",
+  "finite_prefix_partition_cap": "[1202.8125602822334 +/- 4.84e-14]",
+  "largest_finite_upper_at": 5,
+  "pure_two_partition_lower": "[1211.5978364526656 +/- 3.30e-14]",
+  "other_prefix_energy_gap_lower": "[2.5124356663988875e-17 +/- 9.87e-35]"
+}
