@@ -1,0 +1,216 @@
+{
+  "arb_bits": 192,
+  "first_zero": {
+    "ordinal": 1,
+    "height_ticks": [
+      15914285720325187,
+      15914285720325188
+    ],
+    "height_denominator": 1125899906842624,
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "full_strip_counts": [
+      0,
+      1
+    ]
+  },
+  "cubic": {
+    "grounded_sites": 18,
+    "character_orbit_representatives": [
+      [
+        1,
+        5,
+        29
+      ],
+      [
+        1,
+        29,
+        5
+      ],
+      [
+        13,
+        13,
+        23
+      ],
+      [
+        7,
+        17,
+        23
+      ],
+      [
+        7,
+        23,
+        17
+      ],
+      [
+        11,
+        11,
+        25
+      ]
+    ],
+    "matrix_convention": "H[end,start], unit charge and unit edge magnitude",
+    "det_denominator": 100000000000000,
+    "characters": [
+      {
+        "geometric_residue": 0,
+        "dimension": 6,
+        "det_ticks": [
+          -5201447055175,
+          -5201446630432
+        ],
+        "inertia_positive_negative_zero": [
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "geometric_residue": 1,
+        "dimension": 6,
+        "det_ticks": [
+          -109459749,
+          -109459174
+        ],
+        "inertia_positive_negative_zero": [
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "geometric_residue": 2,
+        "dimension": 6,
+        "det_ticks": [
+          -407422795,
+          -407422485
+        ],
+        "inertia_positive_negative_zero": [
+          3,
+          3,
+          0
+        ]
+      }
+    ],
+    "full_shell_inertia_positive_negative_zero": [
+      9,
+      9,
+      0
+    ]
+  },
+  "charges": {
+    "ordered_quark_flavor_triples_checked": 27,
+    "representative_monomial_coefficients": {
+      "one_flavor": -2,
+      "three_flavors": -1
+    },
+    "nonempty_charge_set_pairs_checked": 49,
+    "protected_charge_set_pairs": [
+      [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "mass_compatible_geometric_residues_chi_bar5": [
+      [
+        1,
+        1
+      ]
+    ],
+    "F_em_charges_u_d_uc_dc_e_ec_nu": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      0
+    ]
+  },
+  "fixed_pointwise_vertices": {
+    "central_orbit_evaluation_positive_projection_norm_squared": [
+      1,
+      2
+    ],
+    "unnormalized_up_down_shell_factors": [
+      -15,
+      -15
+    ],
+    "up_down_ranks_for_nonzero_vertex_coefficients": [
+      1,
+      1
+    ]
+  }
+}
