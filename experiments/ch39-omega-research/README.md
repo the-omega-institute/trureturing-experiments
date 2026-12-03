@@ -9,6 +9,7 @@
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
 | 同一条三轴射线轨迹上，三射线与四射线的正交概率接近时，还需多少步才能混合？ | 取均匀选轴边缘，固定三射线概率 $s>0$。当两概率的差 $δ$ 趋零时，有序轴对的最优强混合时间为 $Θ_s(1/δ)$。部分重抽链给出精确谱并达到该阶。 | [判据和构造](replay/native-axis-order/refresh-spectrum.md) · [有理重放](replay/native-axis-order/refresh-spectrum.py) |
+| 从一个 ζ 零点的素数相位制备一条三轴历史，区间采样误差能保证多长的历史仍接近目标分布？ | 连续选中区间的总亏损给出总变差的精确最坏界。对独立的回返与换轴决策，保证长度由每次决策的熵确定。前 384 个正零点可逐个复算。 | [推导](replay/native-axis-order/phase-word-horizon.md) · [精确与区间算术重放](replay/native-axis-order/phase-word-horizon.py) |
 | 固定三个原生轴的一步概率时，哪些连续正交读数能沿单条遍历轨迹出现？ | 平稳可达域内每个 $t<s$ 都有遍历实现。$t=s$ 时遍历选轴只能重复一轴或交替固定两轴。若遍历可达且全部坐标 $(p,s,t)$ 均为有理数，则存在单个周期字见证。 | [平稳可达域](replay/native-axis-order/stationary-axis-orthogonality.md) · [遍历分类](replay/native-axis-order/ergodic-axis-orthogonality.md) · [精确复算](replay/native-axis-order/ergodic-axis-orthogonality.py) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
