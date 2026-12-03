@@ -1,0 +1,20 @@
+{
+  "projected_tail_coefficient_upper": 3,
+  "fixed_top_residual_difference_lower_at_002_nanoturn": "[8.580248914063332e-6 +/- 2.96e-23]",
+  "effective_angle_nanoturns": [
+    "93.414",
+    "93.417"
+  ],
+  "heat_parameter_lower": "[1708.731871842535 +/- 3.67e-13]",
+  "root_time_window": [
+    "26.902",
+    "26.904"
+  ],
+  "state_error_upper": "[4.944919207336469e-91 +/- 1.63e-107]",
+  "residual_error_upper": "[1.483475762200941e-90 +/- 3.49e-106]",
+  "matched_top_error_upper": "[6.992519284519449e-89 +/- 1.81e-105]",
+  "fixed_top_constant_range": [
+    "0.86198",
+    "0.86213"
+  ]
+}
