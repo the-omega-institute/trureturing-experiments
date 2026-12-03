@@ -1,0 +1,36 @@
+{
+  "zero": 2852211511,
+  "zero_layer_top_per_effective_nanoturn_upper": "0.202507",
+  "log_radius_error_coefficient_upper": "18.9555",
+  "uniform_additive_top_error": "7e-89",
+  "groups": [
+    {
+      "known_scale_closed": [
+        0,
+        5
+      ],
+      "moment_error_coefficient_upper": "5.48868E+10"
+    },
+    {
+      "known_scale_closed": [
+        5,
+        10
+      ],
+      "moment_error_coefficient_upper": "3.20754E+14"
+    },
+    {
+      "known_scale_closed": [
+        10,
+        15
+      ],
+      "moment_error_coefficient_upper": "8.78291E+18"
+    },
+    {
+      "known_scale_closed": [
+        15,
+        20
+      ],
+      "moment_error_coefficient_upper": "4.49922E+23"
+    }
+  ]
+}
