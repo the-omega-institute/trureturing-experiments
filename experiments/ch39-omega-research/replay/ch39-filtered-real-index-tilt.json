@@ -1,0 +1,164 @@
+{
+  "source_sha256": "7dd54272e12009159946affc774989eca4bb9e764a7c04b2a430eadfc6e7a4c1",
+  "coordinate_pair_order": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "face_pair_order": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "modulus": 169,
+  "seed": [
+    -3,
+    -1,
+    2,
+    -2,
+    -2,
+    -2
+  ],
+  "seed_faces": [
+    -3,
+    -1,
+    2,
+    2,
+    -2,
+    -2,
+    1,
+    -2,
+    -1,
+    -2
+  ],
+  "seed_face_residues": [
+    166,
+    168,
+    2,
+    2,
+    167,
+    167,
+    1,
+    167,
+    168,
+    167
+  ],
+  "sqrt5_star_seed": [
+    -3,
+    5,
+    -4,
+    -2,
+    4,
+    -4
+  ],
+  "sqrt5_star_seed_faces": [
+    -3,
+    5,
+    -4,
+    2,
+    -2,
+    4,
+    -5,
+    -4,
+    7,
+    -4
+  ],
+  "pell_unit_power_mod_169": 182,
+  "pell_half_period_residue": [
+    168,
+    0
+  ],
+  "pell_examples": [
+    {
+      "n": 1,
+      "absolute_index_digits": 458,
+      "weighted_energy_digits": 460
+    },
+    {
+      "n": 2,
+      "absolute_index_digits": 914,
+      "weighted_energy_digits": 916
+    }
+  ],
+  "weighted_action_formula": "1224*(p^2+5*q^2)",
+  "signed_index_formula": "sign*72*p*q",
+  "critical_tilt": "34*sqrt(5)",
+  "critical_tilt_rational_bracket": [
+    "760263/10000",
+    "95033/1250"
+  ],
+  "trial_abs_mu_77": {
+    "p": 339,
+    "q": 169,
+    "absolute_index": 4124952,
+    "weighted_action": 315456624,
+    "tilted_action": -2164680
+  },
+  "reference_line_weights": [
+    66,
+    26,
+    17,
+    66,
+    66
+  ],
+  "reference_weighted_action": 1290,
+  "reference_signed_index": 3
+}
