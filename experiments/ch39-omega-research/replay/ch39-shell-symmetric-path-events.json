@@ -1,0 +1,40 @@
+{
+  "stabilizer_counts": {
+    "all_coordinate_permutations": 1,
+    "reflection": 6,
+    "trivial": 12
+  },
+  "pole": 14,
+  "degree_classes": [
+    10,
+    14,
+    16,
+    18
+  ],
+  "walk_counts_mod_three": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "period_starts_at": 1,
+  "pole_orbit_sizes_at_positive_length": [
+    3,
+    6
+  ],
+  "common_probability_denominators_unchanged": true
+}
