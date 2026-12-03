@@ -1,0 +1,60 @@
+{
+  "form_flux": [
+    {
+      "degree": 0,
+      "exponent": 4,
+      "radial_factor": 0
+    },
+    {
+      "degree": 1,
+      "exponent": 6,
+      "radial_factor": -12
+    },
+    {
+      "degree": 2,
+      "exponent": 8,
+      "radial_factor": -16
+    },
+    {
+      "degree": 3,
+      "exponent": 10,
+      "radial_factor": -12
+    },
+    {
+      "degree": 4,
+      "exponent": 12,
+      "radial_factor": 0
+    }
+  ],
+  "wrapped_tension": [
+    {
+      "wrapped_dimension": 0,
+      "exponent": 8,
+      "radial_factor": -16
+    },
+    {
+      "wrapped_dimension": 1,
+      "exponent": 7,
+      "radial_factor": -15
+    },
+    {
+      "wrapped_dimension": 2,
+      "exponent": 6,
+      "radial_factor": -12
+    },
+    {
+      "wrapped_dimension": 3,
+      "exponent": 5,
+      "radial_factor": -7
+    },
+    {
+      "wrapped_dimension": 4,
+      "exponent": 4,
+      "radial_factor": 0
+    }
+  ],
+  "deficit_rational": "138321/25000000000000000000",
+  "first_even_power_above_twelve": 14,
+  "factor_at_fourteen": 20,
+  "necessary_M14_energy_GeV4_integer": 44262720000000000000000000000000000000000000000000
+}
