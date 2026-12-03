@@ -1,0 +1,176 @@
+{
+  "evidence": "written derivation and rational geometry with outward Arb intervals",
+  "filtered": {
+    "exact_masses_R_squared_with_real_multiplicity": [
+      [
+        [
+          "-83.1448699154",
+          "-83.1448699153"
+        ],
+        8
+      ],
+      [
+        [
+          "-81.2662026979",
+          "-81.2662026978"
+        ],
+        4
+      ]
+    ],
+    "fermion_K_times_R0_to_four": [
+      "0.0062410086",
+      "0.0062410087"
+    ],
+    "imag_lower_bound_coefficient_in_both_matched_frames": [
+      "1211.0486196436",
+      "1211.0486196437"
+    ],
+    "imag_lower_bound_over_D_y_cubed": [
+      "388093.8752920510",
+      "388093.8752920511"
+    ],
+    "imag_lower_bound_over_K_y_cubed": [
+      "194046.9376460255",
+      "194046.9376460256"
+    ],
+    "real_modes_bounded_by_witness": 24,
+    "real_modes_exact_at_e3_minus_e4": 12,
+    "real_negative_modes_at_least": 36,
+    "six_mixed_frequency_representatives": [
+      [
+        -1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "witness_mass_R_squared_upper_bound": [
+      "-82.1011659057",
+      "-82.1011659056"
+    ],
+    "witness_mass_denominator_turn": "198",
+    "witness_mass_over_MKK_squared_upper_bound": [
+      "-2.0796468270",
+      "-2.0796468269"
+    ],
+    "witness_weighted_Haar_norm_squared_turn": "99"
+  },
+  "ordinary_YM_comparator": {
+    "abs_Im_V_over_MKK_four": [
+      "0.087038310",
+      "0.087038312"
+    ],
+    "real_negative_count": 80,
+    "sum_m_four_over_MKK_four": [
+      "17.5000906",
+      "17.5000908"
+    ],
+    "sum_m_four_over_MKK_four_by_root": {
+      "12": [
+        "0.6966224",
+        "0.6966225"
+      ],
+      "13": [
+        "0.0508179",
+        "0.0508180"
+      ],
+      "14": [
+        "0.0000000",
+        "0.0000000"
+      ],
+      "15": [
+        "0.4360769",
+        "0.4360770"
+      ],
+      "23": [
+        "12.9697408",
+        "12.9697409"
+      ],
+      "24": [
+        "0.6966224",
+        "0.6966225"
+      ],
+      "25": [
+        "0.6966224",
+        "0.6966225"
+      ],
+      "34": [
+        "0.0508179",
+        "0.0508180"
+      ],
+      "35": [
+        "0.9026320",
+        "0.9026322"
+      ],
+      "45": [
+        "1.0001375",
+        "1.0001376"
+      ]
+    },
+    "sum_m_four_over_MKK_four_full_rank": [
+      "15.1612440",
+      "15.1612441"
+    ],
+    "sum_m_four_over_MKK_four_rank_two": [
+      "2.3388465",
+      "2.3388467"
+    ],
+    "zero_ordinal": 99596
+  },
+  "sources": {
+    "ch39-filtered-diagonal-hessian.json": {
+      "commit": "fbe472eed32833ec748b38b681cdede4dc8debe9",
+      "sha256": "ef28852e9c52501afda5d6055229819688023b03309f196a1b96d38305579744"
+    },
+    "ch39-filtered-diagonal-hessian.md": {
+      "commit": "fbe472eed32833ec748b38b681cdede4dc8debe9",
+      "sha256": "b130ef69a4ee6e281b752cad0f4b20ef8e5768e64fa88741541356e469aea92b"
+    },
+    "ch39-one-loop-radial-curvature.md": {
+      "commit": "62937875bde841108d52aab15ed10d4bc4c8763a",
+      "sha256": "5f77016d4bc945fcba1b50bbc9489a998c4456d3b4e257882f49f0d6091ded50"
+    },
+    "ch39-rank-five-dynamical-wilson-boson.md": {
+      "commit": "1b3e0270eb3f6a1be71e541f719614968c5e8491",
+      "sha256": "e5ba9a11ae20d82ea2179fc6005ebe4b8ca47d98dba0123e49bfd53c1c063bc0"
+    },
+    "ch39-rank-five-local-ym-morse.json": {
+      "commit": "d4a8ec186a6f0f0e3e9b7e241eae938fbfff8795",
+      "sha256": "fb6a6d09c8d70e47f500053b782a63a4c9889f5813fb5dbd5f672bff2d9f46d0"
+    },
+    "ch39-rank-five-local-ym-morse.md": {
+      "commit": "d4a8ec186a6f0f0e3e9b7e241eae938fbfff8795",
+      "sha256": "619384dabb9db1fed832dc8f40613c40b9fa6d3538c2a9e8c9540c95021b0f21"
+    }
+  }
+}
