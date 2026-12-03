@@ -1,0 +1,116 @@
+{
+  "source_pin": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "native_source_sha256": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b",
+  "site_count": 19,
+  "edge_count": 135,
+  "coordinate_cycle_eigenvalue_multiplicities": [
+    7,
+    6,
+    6
+  ],
+  "inner_sites": [
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      23,
+      13,
+      13
+    ]
+  ],
+  "two_arm_phase_ray": [
+    16,
+    1
+  ],
+  "four_hop_word": {
+    "chronological_paths_in_pinned_site_order_zero_based": [
+      [
+        6,
+        3,
+        8,
+        2,
+        7
+      ],
+      [
+        7,
+        4,
+        6,
+        1,
+        8
+      ],
+      [
+        8,
+        0,
+        7,
+        5,
+        6
+      ]
+    ],
+    "chronological_squared_chords": [
+      804,
+      724,
+      724,
+      804
+    ],
+    "phase_ray": [
+      253,
+      -32
+    ],
+    "phase_normalizer": 259,
+    "clock_address": [
+      0,
+      0
+    ],
+    "full_shell_rank": 3
+  },
+  "pole_neighbors": 18,
+  "inner_200_hop_eigenvalues_in_units_of_1_over_sqrt_9804": [
+    -198,
+    96,
+    102
+  ],
+  "pole_closed_word": {
+    "steps": 80,
+    "row_order_phase_ray": [
+      -1,
+      1
+    ],
+    "listed_propagation_order_phase_ray": [
+      -1,
+      -1
+    ],
+    "clock_address": [
+      0,
+      0
+    ],
+    "full_shell_rank": 1
+  },
+  "zeta_height": 2048,
+  "positive_zeros": 1561,
+  "marked_cubic_sums_units": "1e-9",
+  "marked_cubic_sums_bounds": {
+    "shell_single_arm_cubic_real": [
+      1398004,
+      1398005
+    ],
+    "shell_both_arms_cubic_real": [
+      2650976,
+      2650977
+    ],
+    "magnetic_flux_1_cubic_real": [
+      -210402,
+      -210401
+    ],
+    "magnetic_flux_3_cubic_real": [
+      -44603707,
+      -44603706
+    ]
+  }
+}
