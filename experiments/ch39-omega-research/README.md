@@ -8,6 +8,27 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 同一条三轴射线轨迹上，三射线与四射线的正交概率接近时，还需多少步才能混合？ | 取均匀选轴边缘，固定三射线概率 $s>0$。当两概率的差 $δ$ 趋零时，有序轴对的最优强混合时间为 $Θ_s(1/δ)$。部分重抽链给出精确谱并达到该阶。 | [判据和构造](replay/native-axis-order/refresh-spectrum.md) · [有理重放](replay/native-axis-order/refresh-spectrum.py) |
+| 从一个 ζ 零点的素数相位制备一条三轴历史，区间采样误差能保证多长的历史仍接近目标分布？ | 连续选中区间的总亏损给出总变差的精确最坏界。对独立的回返与换轴决策，保证长度由每次决策的熵确定。前 384 个正零点可逐个复算。 | [推导](replay/native-axis-order/phase-word-horizon.md) · [精确与区间算术重放](replay/native-axis-order/phase-word-horizon.py) |
+| 对前 384 个正零点制备的原生轴历史，能否通过一个共同相位起点同时最优化四个观测长度？ | 逐长度最小误差无法同时达到；任取一个共同起点，至少有一个长度的额外总变差达到 23/1536。相移 995/8192 圈取等。 | [定义和结论](replay/native-axis-order/phase-frame-offset.md) · [逐区间复算](replay/native-axis-order/phase-frame-offset.py) |
+| 三个原生坐标轴连续左乘任意非零整数四元数，何时整段射线两两正交？ | 三条射线要求前两轴不同；四条还要求第三轴回到第一轴。严格 Ω 后端从钉版源码重建，在空内核重放五个根的全部 286 个声明，零公理。 | [判据与定义范围](replay/native-axis-order/strict-native-axis.md) · [重放程序](replay/native-axis-order/replay-native-axis-triples.py) |
+| 同一相位制备的轴序列若只读取末端射线，一次与两次更新何时可区分，末端多快趋于均匀？ | 在均匀相位下两种深度的末端同分布；前 384 个零点相位给出 5/384 的距离。以 (15√2−18)/7 的概率转到第三轴时，末端分布渐近收敛最快。 | [递推与最优速率](replay/native-axis-order/axis-endpoint-memory.md) · [精确复算](replay/native-axis-order/axis-endpoint-memory.py) |
+| 同一相位的一次与两次正交更新，在改变观测角后能有多少末端逐点相同？ | 标准六区间顺序至多覆盖一半均匀相位。对前 384 个零点，共同旋转或反射至多匹配 220 个，允许固定重命名后仍取同一最优值。 | [证明与全部循环排列](replay/native-axis-order/rigid-endpoint-angles.md) · [逐点验证](replay/native-axis-order/rigid-endpoint-angles.py) |
+| 同一轨迹按一拍或两拍读完整射线序列，两种时钟何时有相同的记录律？ | 零回返率的三周期上任意有限记录同分布。回返概率 r 趋零时，区分时钟所需的记录长度为 1/r 量级，临界总变差由均值 λ 和 2λ 的泊松律决定。 | [完整记录的耦合证明](replay/native-axis-order/time-decimation.md) · [有理算术复算](replay/native-axis-order/time-decimation.py) |
+| 用实际零点的素数相位制备轨迹，当回返率 r 很小，怎样把两种时钟的整段记录距离转到零点样本？ | 在 log(1/r)=o(log log T) 下，理想制备的泊松临界律传到实际零点的经验律。仅给圆周差异度时，非整数对数分辨率的最坏误差恰趋于相应的泊松上尾。 | [条件、界与整数边界](replay/native-axis-order/rare-phase-resolution.md) · [有理验证](replay/native-axis-order/rare-phase-resolution.py) |
+| 相位差异度与 r 的整数幂同阶时，最坏历史误差取泊松临界层的多少？ | 设 nr→λ 且 D/rᵏ→c>0。按原字典序制备时，泊松第 k 层计入 min(1,6c exp λ) 的比例，高于 k 的层全部计入。 | [邻格隔离与整数阈值](replay/native-axis-order/integer-phase-resolution.md) · [有理证书](replay/native-axis-order/integer-phase-resolution.py) |
+| 同一条轨迹按一拍或两拍读取，一次重命名能让整段记录相同吗？ | 稀回返临界尺度的逐条校准与全体共用校准，以及零点相位的首回返区间界。 | [同轨迹时钟](replay/native-axis-order/pathwise-clock.md) · [精确计算](replay/native-axis-order/pathwise-clock.py) |
+| 相位的区间差异度与回返率同阶时，同轨迹两种时钟的吻合概率可以差多少？ | 临界尺度下最小值与最大值，含奇数门首次回返的可实现轨迹。 | [锐区间界](replay/native-axis-order/pathwise-discrepancy.md) · [精确计算](replay/native-axis-order/pathwise-discrepancy.py) |
+| 前 384 个正零点中有多少条原生轨迹能用单个轴重命名对齐两种时钟？ | 三种回返率及十二个时间长度的逐条与共同校准精确计数。 | [零点前缀时钟](replay/native-axis-order/zero-clock-agreement.md) · [Arb 核验](replay/native-axis-order/zero-clock-agreement.py) |
+| 同一原生轨迹的两种时钟长期仍能吻合的概率怎样衰减？ | 用回返比特的奇偶递推及相邻门对约束求得对数吻合率的二阶项。 | [二阶衰减率](replay/native-axis-order/clock-survival-rate.md) · [精确计算](replay/native-axis-order/clock-survival-rate.py) |
+| 对同一非零输入，两组双门何时给出同一条射线？ | 两组各自缺失的坐标轴相同当且仅当输出射线等价。该判据也给出相邻重复和三拍回返的射线判定。 | [严格证明与重放](replay/native-axis-order/strict-clock-ray-readout.md) |
+| 改变整数四元数探针为何只能对齐第一拍增量？ | 严格核验第一拍的充要种子条件、虚坐标门无不动射线，以及任意第二组双门均不能同时吻合。 | [严格证明与重放](replay/native-axis-order/strict-seed-clock.md) |
+| 两拍读一次时，回返比特怎样由实际原生四元数乘法给出？ | 对任意非零整数四元数核验两步的带符号作用、射线等价、相邻重复及三拍回返位。 | [严格证明与重放](replay/native-axis-order/strict-clock-parity.md) |
+| 两种原生时钟以三循环对齐，至少需要几次回返？ | 求最短回返路径及其条数，并界定三循环与对换两类整段吻合的概率比。 | [推导](replay/native-axis-order/three-cycle-depth.md) · [有限核对](replay/native-axis-order/three-cycle-depth.py) |
+| 零点相位要精确到什么尺度才能观测到最短三循环？ | 给出圆周区间差异度下的锐下界、实际零点高度的充分条件和首 384 个正零点的区间检验。 | [界与算例](replay/native-axis-order/zero-minimal-cycles.md) · [认证计算](replay/native-axis-order/zero-minimal-cycles.py) |
+| 一次改变起始射线能对齐单门和双门读数吗？ | 增量到第二拍就不能同时对齐。对累计末端求对齐所需回返的最小次数，并构造达到下界的无限轨迹。 | [判据和构造](replay/native-axis-order/seed-clock-alignment.md) · [有限枚举](replay/native-axis-order/seed-clock-alignment.py) |
+| 允许改变一次初始射线时，累计末端整段吻合有多罕见？ | 计数从第六个原生门出发的两层停止路径，给出稀疏回返时的概率渐近式及相对误差。 | [证明](replay/native-axis-order/seed-endpoint-rate.md) · [精确枚举](replay/native-axis-order/seed-endpoint-rate.py) |
+| 固定三个原生轴的一步概率时，哪些连续正交读数能沿单条遍历轨迹出现？ | 平稳可达域内每个 $t<s$ 都有遍历实现。$t=s$ 时遍历选轴只能重复一轴或交替固定两轴。若遍历可达且全部坐标 $(p,s,t)$ 均为有理数，则存在单个周期字见证。 | [平稳可达域](replay/native-axis-order/stationary-axis-orthogonality.md) · [遍历分类](replay/native-axis-order/ergodic-axis-orthogonality.md) · [精确复算](replay/native-axis-order/ergodic-axis-orthogonality.py) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
 | 一根有向轴何时保留素数门路径的奇偶性？ | 在三元域中，范数为负一的四元数将三坐标乘积变号。任意有限步的同一规律通过严格 Omega 的两个根重放。 | [Lean 证明与重放](replay/native-axis-order/prime-gate-parity-replay.md) |
