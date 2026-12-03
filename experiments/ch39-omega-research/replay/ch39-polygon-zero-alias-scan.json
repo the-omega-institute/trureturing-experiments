@@ -1,0 +1,225 @@
+{
+  "schema": "ch39-polygon-zero-alias-scan-validation/v1",
+  "source_commits": {
+    "polygon": "0ee5c918c43d36ef5a8f03be1100f849859e0884",
+    "box": "e96b1c4299e8f3daeb816586f973f72a20150140"
+  },
+  "reference_ordinal": 2852211511,
+  "sites": [
+    0,
+    6,
+    9,
+    11,
+    14
+  ],
+  "input_sha256": {
+    "ch39-outer-actual-zero-exact-gauge.json": "d50f9b739ce9639d077b33c7df8a29b3417e14b66af232e894e89e9dbe940616",
+    "ch39-raw-return-alias-density.json": "39b6f3b3c72c0bce060ea388c54a60019b0a7fec10b3a30e89430c14c7759895",
+    "ch39-raw-moment-zero-id.json": "eccc659b233277047e0b0f2dc09338b0de87f0160615094dc6a7149ed3ed6254"
+  },
+  "scanner_sha256": "2e5e2f3ff2cc85771d993c8721c7eae6275d0a8431ed2498614d71cade34680f",
+  "polygon": {
+    "vertices": [
+      [
+        "124358677018227689948056540670231880653883/91185698201977971901646091250000000000000000000",
+        "1588455370989225253315578098720628498143891/638299887413845803311522638750000000000000000000"
+      ],
+      [
+        "487405828094673207195750758895242928736609/91185698201977971901646091250000000000000000000",
+        "1394697042828428723285799167289878504772227/127659977482769160662304527750000000000000000000"
+      ],
+      [
+        "-124358677018227689948056540670231880653883/91185698201977971901646091250000000000000000000",
+        "-1588455370989225253315578098720628498143891/638299887413845803311522638750000000000000000000"
+      ],
+      [
+        "-487405828094673207195750758895242928736609/91185698201977971901646091250000000000000000000",
+        "-1394697042828428723285799167289878504772227/127659977482769160662304527750000000000000000000"
+      ]
+    ],
+    "box_radius": "109259641/10000000000000",
+    "linear_error_bound": "246261732166938962565142821/1250000000000000000000000000000000",
+    "tolerance": "1/50000"
+  },
+  "coverage_plan": {
+    "start": 1100000000,
+    "end": 300000000000,
+    "strip_width": 250000000,
+    "total_strips": 1196
+  },
+  "measurement": {
+    "cpu": "Apple M3 Ultra",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "arb_threads_per_scan": 1,
+    "arb_precision_bits": {
+      "polygon": 192,
+      "box": 160
+    },
+    "method": "perf_counter per scan on shared, concurrently loaded host. Polygon includes model setup. Box excludes module import. Both include candidate enumeration, endpoint counting and any isolation. Reference timings measured separately."
+  },
+  "comparisons": [
+    {
+      "polygon": {
+        "schema": "ch39-polygon-zero-alias-scan/v1",
+        "part": null,
+        "height": [
+          1001884150,
+          1001884151
+        ],
+        "polygon_sha256": "a3002d1defb52beca90bd7162f2cccd53ad23fe8d7ec05e17781bca9c103b8e0",
+        "counted_height_windows": 1,
+        "endpoint_count_calls": 2,
+        "isolation_count_calls": 33,
+        "candidate_zero_ordinals": 1,
+        "polygon_count_trace_sha256": "baf0b5cb9f01777442bd3cf423630d3bfb25e31f4d764de7619b9bee15e58324",
+        "hits": [
+          {
+            "ordinal": 2852211511,
+            "dyadic_height": [
+              4512085085374660267600152,
+              4512085085374660267600153,
+              -52
+            ],
+            "height_endpoint_counts": [
+              2852211510,
+              2852211511
+            ],
+            "raw_distance": "[+/- 2.00e-15]",
+            "difference_nanoturns": "[93.41523259 +/- 5.96e-9]",
+            "prime_two_turns": "[0.3781093632206010 +/- 2.62e-17]",
+            "direct_19x19": {
+              "reference_readings": [
+                "[43.490574336526156938 +/- 7.90e-21]",
+                "[41.081508629873203014 +/- 4.15e-19]",
+                "[103.61871264865266700 +/- 7.82e-19]",
+                "[129.60528063279509010 +/- 5.83e-19]",
+                "[173.10667568229447519 +/- 3.39e-19]"
+              ],
+              "readings": [
+                "[43.49057433652616 +/- 4.09e-15]",
+                "[41.08150862987320 +/- 6.93e-15]",
+                "[103.61871264865267 +/- 3.39e-15]",
+                "[129.605280632795090 +/- 6.23e-16]",
+                "[173.10667568229448 +/- 5.35e-15]"
+              ],
+              "signed_differences": [
+                "[+/- 1.87e-15]",
+                "[+/- 3.91e-15]",
+                "[+/- 1.07e-15]",
+                "[+/- 5.23e-16]",
+                "[+/- 1.55e-15]"
+              ],
+              "sup_distance": "[+/- 3.91e-15]"
+            }
+          }
+        ]
+      },
+      "box": {
+        "part": 0,
+        "height": [
+          1001884150,
+          1001884151
+        ],
+        "counted_height_windows": 1,
+        "trace": "e4f7ca718750f0004c87f7b7f1d5359c03cf9de357e0bc226161d6ca110b8eed",
+        "hits": [
+          {
+            "ordinal": 2852211511,
+            "dyadic_height": [
+              4512085085374660267600152,
+              4512085085374660267600153,
+              -52
+            ],
+            "raw_distance": "[+/- 2.00e-15]",
+            "difference_nanoturns": "[93.41523259 +/- 5.96e-9]",
+            "prime_two_turns": "[0.3781093632206010 +/- 2.62e-17]"
+          }
+        ]
+      },
+      "box_endpoint_count_calls": 2,
+      "wall_seconds": {
+        "polygon": 2.17,
+        "box": 2.512
+      },
+      "workers": {
+        "polygon": 1,
+        "box": 1
+      }
+    },
+    {
+      "polygon": {
+        "schema": "ch39-polygon-zero-alias-scan/v1",
+        "part": 0,
+        "height": [
+          1100000000,
+          1350000000
+        ],
+        "polygon_sha256": "a3002d1defb52beca90bd7162f2cccd53ad23fe8d7ec05e17781bca9c103b8e0",
+        "counted_height_windows": 380,
+        "endpoint_count_calls": 760,
+        "isolation_count_calls": 0,
+        "candidate_zero_ordinals": 0,
+        "polygon_count_trace_sha256": "a19c974b9b119ee410de00c832955c2d9c28846bd13847803421ede55c52e432",
+        "hits": []
+      },
+      "box": {
+        "part": 0,
+        "height": [
+          1100000000,
+          1350000000
+        ],
+        "counted_height_windows": 1743,
+        "trace": "7938570bbfbaea88f5dc1fa3b055b8d666fc8c96ddc3c18dab22891d9b4fb585",
+        "hits": []
+      },
+      "box_endpoint_count_calls": 3486,
+      "wall_seconds": {
+        "polygon": 49.053,
+        "box": 251.125
+      },
+      "workers": {
+        "polygon": 1,
+        "box": 1
+      }
+    },
+    {
+      "polygon": {
+        "schema": "ch39-polygon-zero-alias-scan/v1",
+        "part": 812,
+        "height": [
+          204100000000,
+          204350000000
+        ],
+        "polygon_sha256": "a3002d1defb52beca90bd7162f2cccd53ad23fe8d7ec05e17781bca9c103b8e0",
+        "counted_height_windows": 382,
+        "endpoint_count_calls": 764,
+        "isolation_count_calls": 0,
+        "candidate_zero_ordinals": 0,
+        "polygon_count_trace_sha256": "4a0b4fa1ba0e83f1bf52aef84e1b48fee8c4446d670bf6003fb3da1a525da11d",
+        "hits": []
+      },
+      "box": {
+        "part": 812,
+        "height": [
+          204100000000,
+          204350000000
+        ],
+        "counted_height_windows": 1745,
+        "trace": "7e3d7e15167c60bf20961e22af28d7480a5bed98be644f6911bfaa47e83c93aa",
+        "hits": []
+      },
+      "box_endpoint_count_calls": 3490,
+      "wall_seconds": {
+        "polygon": 798.768,
+        "box": 635.943
+      },
+      "workers": {
+        "polygon": 1,
+        "box": 10
+      }
+    }
+  ]
+}
