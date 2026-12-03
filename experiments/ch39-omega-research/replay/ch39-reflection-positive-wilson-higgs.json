@@ -1,0 +1,77 @@
+{
+  "connected_response_for_s_plus": {
+    "equal_time": [
+      "-0.06687257328",
+      "-0.06687257327"
+    ],
+    "equal_time_clocked": [
+      "0.04422114562",
+      "0.04422114563"
+    ],
+    "reflected_time": [
+      "-0.03343628664",
+      "-0.03343628663"
+    ],
+    "reflected_time_clocked": [
+      "0.02211057281",
+      "0.02211057282"
+    ]
+  },
+  "exact_marginals": {
+    "both_two_slice_gauge_and_full_higgs_laws_equal_between_signs": true,
+    "each_slice_is_published_one_triangle_law_for_its_sign": true,
+    "two_slice_gauge_density_relative_to_uniform": "1 + (1 + c^2) * x_plus * x_minus / 4",
+    "two_slice_higgs_density_relative_to_product_baseline": "1 + y_plus * y_minus / 4 + y_plus * y_minus * z_plus * z_minus / 16"
+  },
+  "inheritance": {
+    "cell_edges_and_faces": [
+      9,
+      7
+    ],
+    "common_action_constant_interval": [
+      "102.17983943791",
+      "102.17983943792"
+    ],
+    "uv_weak_angle": "3/8"
+  },
+  "reflection_form": {
+    "bridge_lower_bound": "1/2",
+    "centered_eigenvectors_in_order": [
+      "X + Y",
+      "X - Y"
+    ],
+    "centered_probe_determinant": "(1 - c^2)^2 / 16",
+    "centered_probe_diagonal": "(1 + c^2) / 4",
+    "centered_transfer_eigenvalues_for_s_plus": [
+      [
+        "0.23328185668",
+        "0.23328185669"
+      ],
+      [
+        "0.26671814331",
+        "0.26671814332"
+      ]
+    ],
+    "constant_transfer_eigenvalue": "1",
+    "full_form": "|E[f]|^2 + |E[X f]|^2/4 + |E[Y f]|^2/4",
+    "nullspace": "orthogonal complement of span(1, X, Y) in L^2(mu_s)",
+    "transfer_rank": 3
+  },
+  "s_minus_reverses_mixed_responses": true,
+  "source_commit": "ab5289292c169c77acd7c35600f5f4bb14ddee41",
+  "zero": {
+    "cosine_of_common_724_clock_interval": [
+      "-0.661275",
+      "-0.661274"
+    ],
+    "cosine_of_common_804_clock_interval": [
+      "-0.668613",
+      "-0.668612"
+    ],
+    "ordinate_interval": [
+      "11089.73646463452975",
+      "11089.73646463452977"
+    ],
+    "positive_zero_index": 11431
+  }
+}
