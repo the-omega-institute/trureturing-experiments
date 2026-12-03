@@ -1,0 +1,131 @@
+{
+  "graph_sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84",
+  "tested_directed_edges": 270,
+  "ordinary_center_exponents_mod_5_10": {
+    "psi": [
+      4,
+      0
+    ],
+    "chi": [
+      0,
+      1
+    ],
+    "S": [
+      2,
+      0
+    ],
+    "T": [
+      0,
+      9
+    ],
+    "X": [
+      3,
+      1
+    ],
+    "Y": [
+      3,
+      1
+    ],
+    "Higgs": [
+      1,
+      0
+    ]
+  },
+  "locked_profiles_and_characters": {
+    "profiles_fixed_by_JK": {
+      "X": 1,
+      "Y": 0,
+      "Higgs": 2
+    },
+    "insertion_fixed_by_JK": true,
+    "F_twist": "F inverse",
+    "F_light_exponents": {
+      "Q": 0,
+      "uc": 2,
+      "dc": 1,
+      "L": 2,
+      "ec": 2,
+      "Higgs_weak": 1,
+      "Higgs_color": 2
+    },
+    "F_QQQL_and_adjoint": [
+      2,
+      1
+    ]
+  },
+  "Weyl_CP_kinematics": {
+    "Weyl_temporal_sign": 1,
+    "Weyl_spatial_signs": [
+      -1,
+      -1,
+      -1
+    ],
+    "spin_lift_square": -1
+  },
+  "weak_current_control": {
+    "synthetic_J_over_sqrt3": [
+      "1/18",
+      "-1/18"
+    ],
+    "equal_mix_J_over_sqrt3": "0"
+  },
+  "first_actual_zero_cubic": {
+    "positive_zero_index": 1,
+    "height_ticks": [
+      15914285720325187,
+      15914285720325188
+    ],
+    "height_denominator": 1125899906842624,
+    "full_strip_endpoint_counts": [
+      0,
+      1
+    ],
+    "inertias_by_charge_then_character": {
+      "1": {
+        "0": [
+          3,
+          3,
+          0
+        ],
+        "1": [
+          3,
+          3,
+          0
+        ],
+        "2": [
+          3,
+          3,
+          0
+        ]
+      },
+      "-4": {
+        "1": [
+          3,
+          3,
+          0
+        ]
+      },
+      "2": {
+        "1": [
+          3,
+          3,
+          0
+        ]
+      },
+      "-3": {
+        "1": [
+          3,
+          3,
+          0
+        ]
+      },
+      "6": {
+        "1": [
+          3,
+          3,
+          0
+        ]
+      }
+    }
+  }
+}
