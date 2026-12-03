@@ -3900,7 +3900,7 @@ trureturing 新冻结的 RH 有理倍频壳能量具有显式整数逆变换。�
 
 加入每代一个中性右手分量后，可写出即使希格斯为零也有定义的局域 Wilson–Yukawa 多项式。自由破缺背景只有一个轻动量锥，希格斯恒零时十六个角点全部恢复。[有限作用量与镜像谱](replay/Ω复算说明.md#希格斯为零时仍有定义的-wilsonyukawa-有限调节器) · [协变性与角点证书](replay/ch39-polynomial-wilson-yukawa.py)
 
-壳三重性允许的轻场重子数破坏算符最低为维数 15，同时保持 $B-L$ 时最低为 18。只含守恒双线性的四步 Wilson–Yukawa 模型有过强的连续重子数对称性，无法直接产生三代弱瞬子顶点。[最低维数与瞬子检验](replay/Ω复算说明.md#重子三重性允许的最小重子数破坏算符) · [Grassmann 证书](replay/ch39-baryon-triality-operator-floor.py)
+壳三重性允许的轻场重子数破坏算符最低为维数 15，同时保持 $B-L$ 时最低为 18。只含守恒双线性的四步 Wilson–Yukawa 模型有过强的连续重子数对称性，无法直接产生三代弱瞬子顶点。[最低维数与瞬子检验](replay/Ω复算说明.md#重子三重性允许的最小重子数破坏算符) · [Grassmann 证书](replay/ch39-baryon-triality-operator-floor.py) · [饱和维数、导数范围与精确复算](standalone/ch39-baryon-triality-exterior-census/README.md)
 
 五步调节器取质量 $1/16$ 时每个显式家族只有一个自由锥。对平滑对角背景，三份账本的重子及轻子指数均为弱丛第二陈数的三倍，并有有限盒上恰等于三的例子。[单锥与三代指数](replay/Ω复算说明.md#单锥五步核与三代重子轻子指数) · [磁通权证书](replay/ch39-one-cone-baryon-index.py)
 
