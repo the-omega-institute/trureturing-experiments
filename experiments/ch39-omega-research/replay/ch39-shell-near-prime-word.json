@@ -1,0 +1,70 @@
+{
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "frequency": "log(19)",
+  "max_allowed_phase_drift_radians": 1,
+  "geometric_phase": "normalized by the same word at height zero",
+  "windows": [
+    {
+      "height": 2048,
+      "positive_zeros": 1561,
+      "minimum_edges_for_one_radian": 600,
+      "clock_address": [
+        300,
+        -258
+      ],
+      "berry_imaginary_part_is_nonzero": true,
+      "path_sha256": "c859d1a56192f82be0aa9363dd6cda3c17d5126897bb90261f5470a076a2882a",
+      "signed_frequency_error_times_1e12": [
+        -467798151,
+        -467798150
+      ],
+      "maximum_continuous_phase_drift_times_1e6": [
+        958050,
+        958051
+      ],
+      "maximum_continuous_complex_error_times_1e6": [
+        921828,
+        921829
+      ],
+      "maximum_actual_zero_complex_error_times_1e6": [
+        921454,
+        921455
+      ],
+      "root_mean_square_actual_zero_complex_error_times_1e6": [
+        576464,
+        576465
+      ]
+    },
+    {
+      "height": 4096,
+      "positive_zeros": 3573,
+      "minimum_edges_for_one_radian": 684,
+      "clock_address": [
+        342,
+        -295
+      ],
+      "berry_imaginary_part_is_nonzero": true,
+      "path_sha256": "4ebd8aace3ce3fb90ab491efe06de6acaefe51f533e9cdd2558cd5974b59c8a4",
+      "signed_frequency_error_times_1e12": [
+        37720006,
+        37720007
+      ],
+      "maximum_continuous_phase_drift_times_1e6": [
+        154501,
+        154502
+      ],
+      "maximum_continuous_complex_error_times_1e6": [
+        154347,
+        154348
+      ],
+      "maximum_actual_zero_complex_error_times_1e6": [
+        154315,
+        154316
+      ],
+      "root_mean_square_actual_zero_complex_error_times_1e6": [
+        94397,
+        94398
+      ]
+    }
+  ]
+}
