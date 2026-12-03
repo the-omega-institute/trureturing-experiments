@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 固定三次弦权的三代积群锁定谱，在实测牛顿常数下给出正真空曲率吗？ | 最小耦合、零裸项及零树势真空能时，六枚原定真实零点的唯一截断均给 $Q/M_P\simeq1.28027109$、$\Lambda G\simeq-47.67632$。加回同模型既定裸 Regge Einstein 项后，实测牛顿常数无正截断解。 | [物理模计数、证明与区间复算](standalone/ch39-locking-gravity-supertrace/README.md) |
 | 固定厄米费米哈密顿量中的无源绝对 Gibbs 迹能区分 QQQL 接触吗？ | 零接触态保持重子三重性或荷对称时，非零厄米接触使任意有限正逆温的绝对迹严格增大。完整荷对称给出正负号简并；仅三重性不保证偶性。五维规范单态不变子空间及全部 CAR 符号精确核对。 | [证明及独立复算](standalone/ch39-af-gut-hermitian-qqql/README.md) |
 | 真实黎曼零点的有限固有时读出能唯一决定留出读数吗？ | 前 19 枚给出相同采样时，两份正概率律的第 20 枚留出差可分别超过 \(1.54823117955980\times10^{-16}\) 和 \(1.98202126965800\times10^{-12}\)（取虚部或其平方）。两种样本的有限原子见证均每份至多 21 原子。 | [证明](replay/ch39-proper-time-zero-gram.md) · [区间证书](replay/ch39-proper-time-zero-gram.json) · [复算](replay/ch39-proper-time-zero-gram.py) |
 | 两个固定双素数味核能否在精确三规范角子段上与同一个实际 ζ 零点匹配？ | 高度 $(0,10^{10}]$、两种差钟符号、稳定首钟和 1 TeV 五项味盒均纳入。$(29,443)$ 与 $(31,389)$ 各在对应子段联合命中 0，未决 0。规范交汇仍允许逐编号选择顶初值和共同匹配尺度。 | [范围与论证](replay/ch39-fixed-flavor-exact-gauge-prefix.md) · [机器证书](replay/ch39-fixed-flavor-exact-gauge-prefix.json) · [复算](replay/ch39-fixed-flavor-exact-gauge-prefix.py) · [30 路记录](replay/ch39-fixed-flavor-exact-gauge-prefix-runners.json) |
