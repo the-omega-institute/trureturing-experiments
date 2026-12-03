@@ -1,0 +1,552 @@
+{
+  "positive_address": [
+    1,
+    -1
+  ],
+  "sites": [
+    {
+      "index": 0,
+      "coordinate": [
+        1,
+        5,
+        29
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "coordinate": [
+        1,
+        29,
+        5
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "coordinate": [
+        5,
+        1,
+        29
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "coordinate": [
+        5,
+        29,
+        1
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "coordinate": [
+        29,
+        1,
+        5
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "coordinate": [
+        29,
+        5,
+        1
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "coordinate": [
+        13,
+        13,
+        23
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "coordinate": [
+        13,
+        23,
+        13
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "coordinate": [
+        23,
+        13,
+        13
+      ],
+      "terms": [
+        {
+          "numerator": [
+            -1581,
+            -115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            -1581,
+            115
+          ],
+          "chord_squares": [
+            200,
+            724,
+            804
+          ],
+          "count": 2
+        },
+        {
+          "numerator": [
+            816,
+            -23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        },
+        {
+          "numerator": [
+            816,
+            23
+          ],
+          "chord_squares": [
+            32,
+            724,
+            804
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "coordinate": [
+        7,
+        17,
+        23
+      ],
+      "terms": []
+    },
+    {
+      "index": 10,
+      "coordinate": [
+        7,
+        23,
+        17
+      ],
+      "terms": []
+    },
+    {
+      "index": 11,
+      "coordinate": [
+        11,
+        11,
+        25
+      ],
+      "terms": []
+    },
+    {
+      "index": 12,
+      "coordinate": [
+        11,
+        25,
+        11
+      ],
+      "terms": []
+    },
+    {
+      "index": 13,
+      "coordinate": [
+        17,
+        7,
+        23
+      ],
+      "terms": []
+    },
+    {
+      "index": 14,
+      "coordinate": [
+        17,
+        17,
+        17
+      ],
+      "terms": []
+    },
+    {
+      "index": 15,
+      "coordinate": [
+        17,
+        23,
+        7
+      ],
+      "terms": []
+    },
+    {
+      "index": 16,
+      "coordinate": [
+        23,
+        7,
+        17
+      ],
+      "terms": []
+    },
+    {
+      "index": 17,
+      "coordinate": [
+        23,
+        17,
+        7
+      ],
+      "terms": []
+    },
+    {
+      "index": 18,
+      "coordinate": [
+        25,
+        11,
+        11
+      ],
+      "terms": []
+    }
+  ],
+  "real_imaginary_separation_sites": [
+    0,
+    1
+  ]
+}
