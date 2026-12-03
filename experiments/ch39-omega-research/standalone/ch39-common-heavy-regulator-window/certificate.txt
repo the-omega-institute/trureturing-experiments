@@ -1,0 +1,14 @@
+Full and projected Gram matrices checked on 24 x 24 basis pairs.
+Multiplicities: 12 massless; 12 axial H, 12 + 12 mixed, 75 pure target.
+Adjoint indices H=(0,2,3), mixed=(5,3,2), complement=(25,25,25).
+central V minimum > -82, with sample < -80. V(12)>16500 and V(48)>426600.
+all-height central root: 2.664210 < y_* < 2.664213
+central masses in GeV: v [7.605787e+14 +/- 4.51e+7] lightest heavy [4.68815e+10 +/- 8.21e+4]
+all-y regulated L margin: P(y) - L.goal + V(y)/20 > 5
+input box: 2.65 < y_* < 2.68, V minimum > -87
+all-y regulated L margin: P(y) - L.goal + V(y)/20 > 5
+fixed-spectrum law: mixture volume < -37 with high probability 1e-4 and |b-1|<1e-7
+ordinal 7003 fixed-spectrum threshold: 2.66421114082 < y_* < 2.66421114084
+refit, Q/v=1: .586<g_low<.588, 1.050<|x_a|<1.053,
+1.02e15<v/GeV<1.05e15, 1e-16<Lambda G<4e-16, |b-1|<3e-7
+certificate passed
