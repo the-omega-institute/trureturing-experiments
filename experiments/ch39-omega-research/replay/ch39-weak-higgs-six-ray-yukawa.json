@@ -1,0 +1,332 @@
+{
+  "H_under_x3_plus_one_third_with_Q": [
+    1,
+    0,
+    2
+  ],
+  "constant_flavor_reference": {
+    "1:3": {
+      "channels": {
+        "d": {
+          "rho": [
+            "0.38489",
+            "0.38491"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.16914",
+            "0.16919"
+          ]
+        },
+        "e": {
+          "rho": [
+            "0.38489",
+            "0.38491"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.16914",
+            "0.16919"
+          ]
+        },
+        "u": {
+          "rho": [
+            "0.38489",
+            "0.38491"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.16914",
+            "0.16919"
+          ]
+        }
+      },
+      "normalized_joined_block_determinant_strict_lower": "0.24",
+      "reference_joined_quark_rank_per_color": 6,
+      "six_ray_columns": [
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            0,
+            1
+          ],
+          "upper_residue": {
+            "d": 2,
+            "e": 2,
+            "u": 2
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            0,
+            2
+          ],
+          "upper_residue": {
+            "d": 1,
+            "e": 1,
+            "u": 1
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            1,
+            0
+          ],
+          "upper_residue": {
+            "d": 0,
+            "e": 0,
+            "u": 0
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            1,
+            1
+          ],
+          "upper_residue": {
+            "d": 2,
+            "e": 2,
+            "u": 2
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            2,
+            2
+          ],
+          "upper_residue": {
+            "d": 1,
+            "e": 1,
+            "u": 1
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            2,
+            0
+          ],
+          "upper_residue": {
+            "d": 0,
+            "e": 0,
+            "u": 0
+          }
+        }
+      ]
+    },
+    "square": {
+      "channels": {
+        "d": {
+          "rho": [
+            "0.45592",
+            "0.45595"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.19351",
+            "0.19355"
+          ]
+        },
+        "e": {
+          "rho": [
+            "0.47302",
+            "0.47306"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.19710",
+            "0.19715"
+          ]
+        },
+        "u": {
+          "rho": [
+            "0.46158",
+            "0.46161"
+          ],
+          "selected_largest_over_doublet": [
+            "1.10",
+            "1.15"
+          ],
+          "selected_split_numerator": [
+            "0.19479",
+            "0.19482"
+          ]
+        }
+      },
+      "normalized_joined_block_determinant_strict_lower": "0.24",
+      "reference_joined_quark_rank_per_color": 6,
+      "six_ray_columns": [
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            0,
+            1
+          ],
+          "upper_residue": {
+            "d": 2,
+            "e": 2,
+            "u": 2
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            0,
+            2
+          ],
+          "upper_residue": {
+            "d": 1,
+            "e": 1,
+            "u": 1
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            1,
+            0
+          ],
+          "upper_residue": {
+            "d": 0,
+            "e": 0,
+            "u": 0
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            1,
+            1
+          ],
+          "upper_residue": {
+            "d": 2,
+            "e": 2,
+            "u": 2
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            2,
+            2
+          ],
+          "upper_residue": {
+            "d": 1,
+            "e": 1,
+            "u": 1
+          }
+        },
+        {
+          "phase_exponents_in_rephased_basis": [
+            0,
+            2,
+            0
+          ],
+          "upper_residue": {
+            "d": 0,
+            "e": 0,
+            "u": 0
+          }
+        }
+      ]
+    }
+  },
+  "published_quartic_enclosures": [
+    {
+      "metric": "square",
+      "minimum_quartic_enclosure": [
+        "1.0304426477",
+        "1.0304426479"
+      ]
+    },
+    {
+      "metric": "minimum_shape",
+      "minimum_quartic_enclosure": [
+        "1.0163243701",
+        "1.0163243703"
+      ]
+    }
+  ],
+  "residual_translations_in_third_periods": {
+    "d": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2,
+        1
+      ]
+    ],
+    "e": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        2
+      ]
+    ],
+    "u": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2,
+        1
+      ]
+    ]
+  },
+  "weak_quartic_pin": "4f26411ee64dd6cc647955e9f1d18a0c9eabb567"
+}
