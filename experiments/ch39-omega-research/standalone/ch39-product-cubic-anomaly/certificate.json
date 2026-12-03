@@ -1,0 +1,92 @@
+{
+  "first_zero_character_positive_ranks": [
+    3,
+    3,
+    3
+  ],
+  "fixed_left_heavy_multiplicities_S_T": [
+    3,
+    3
+  ],
+  "heavy_mass_block_determinants": [
+    -675,
+    81000
+  ],
+  "sole_perturbatively_cubic_anomaly_free_signed_light_counts": [
+    3,
+    3
+  ],
+  "checks": [
+    {
+      "N_psi_N_chi": [
+        3,
+        3
+      ],
+      "UV_A5_A10": [
+        0,
+        0
+      ],
+      "UV_separate_factor_cubic_traces_on_diag_1_1_minus2": [
+        0,
+        0
+      ],
+      "diagonal_cubic_coefficient": 0,
+      "locked_6Y_cubic_trace": 0
+    },
+    {
+      "N_psi_N_chi": [
+        9,
+        9
+      ],
+      "UV_A5_A10": [
+        -6,
+        6
+      ],
+      "UV_separate_factor_cubic_traces_on_diag_1_1_minus2": [
+        36,
+        -36
+      ],
+      "diagonal_cubic_coefficient": 0,
+      "locked_6Y_cubic_trace": 0
+    },
+    {
+      "N_psi_N_chi": [
+        3,
+        9
+      ],
+      "UV_A5_A10": [
+        0,
+        6
+      ],
+      "UV_separate_factor_cubic_traces_on_diag_1_1_minus2": [
+        0,
+        -36
+      ],
+      "diagonal_cubic_coefficient": 6,
+      "locked_6Y_cubic_trace": 180
+    },
+    {
+      "N_psi_N_chi": [
+        9,
+        3
+      ],
+      "UV_A5_A10": [
+        -6,
+        0
+      ],
+      "UV_separate_factor_cubic_traces_on_diag_1_1_minus2": [
+        36,
+        0
+      ],
+      "diagonal_cubic_coefficient": -6,
+      "locked_6Y_cubic_trace": -180
+    }
+  ],
+  "weak_instanton_phase_exponents_mod_3": {
+    "uniform_r1_three_and_nine": [
+      0,
+      0
+    ],
+    "full_nine_with_actual_character_census": 0
+  }
+}
