@@ -1,0 +1,73 @@
+{
+  "parameters": {
+    "targets_ticks_1e-8": [
+      [
+        889688218,
+        900136986
+      ],
+      [
+        710251258,
+        738298911
+      ]
+    ],
+    "v_ticks_GeV": [
+      80321722271821,
+      7080680291722465
+    ],
+    "kappa_ticks_1e-23": [
+      195068531649,
+      17149354885587276169
+    ],
+    "gv_ticks_GeV": [
+      429191366443008,
+      517956075782144
+    ],
+    "induced_upper_bound_ticks_1e-10": 245201
+  },
+  "counterexample": {
+    "ordinal": 4847,
+    "v_ticks_GeV": [
+      80321724040830,
+      80321724040831
+    ],
+    "g_low_ticks_1e-8": [
+      644710378,
+      644710379
+    ],
+    "b_ticks_1e-8": [
+      5490,
+      5491
+    ],
+    "mass_unit_ticks_GeV": [
+      22558274181,
+      22558274182
+    ],
+    "max_mass_bound_ticks_GeV": 291944753021,
+    "L_margin_ticks_1e-8": [
+      -51225559,
+      -50841960
+    ],
+    "pair_affine_ticks_1e-8": [
+      712507249,
+      712507259
+    ],
+    "pair_margin_ticks_1e-8": [
+      -73952749,
+      -72937427
+    ]
+  },
+  "cutoff_height": 2400000,
+  "checked_ordinates": 4527553,
+  "slope": 2,
+  "uniform_affine_upper_bound": "4.142",
+  "finite_affine_upper_bound_ticks_1e-8": 414143302,
+  "finite_upper_bound_witness_ordinal": 18139,
+  "finite_upper_bound_witness_height_ticks_1e-8": [
+    1657035385200,
+    1657035385201
+  ],
+  "tail_affine_upper_bound_ticks_1e-8": 390292322,
+  "necessary_bare_mean_for_exact_gauge_ticks_1e-8": 148024999,
+  "pair_mean_lower_bound_at_newton_cap_ticks_1e-8": 96044999,
+  "max_component_mean_lower_bound_ticks_1e-8": 62274338
+}
