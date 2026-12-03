@@ -1,0 +1,13 @@
+{
+  "positive_angle_band_nanoturns": [
+    "93.405",
+    "93.423"
+  ],
+  "tolerance": "1e-18",
+  "codewords_necessary_lower": "[33811027.5970651561 +/- 7.40e-12]",
+  "fixed_midpoint_short_line_curvature_upper": "[33.888487894414022 +/- 2.55e-16]",
+  "lower_bound_bits": 26,
+  "sufficient_equispaced_bits": 29,
+  "worst_29_bit_angular_force_upper": "[5.6810004832172059e-19 +/- 4.23e-36]",
+  "missing_fraction_with_25_bits_lower": "[0.0075891096870249800 +/- 3.14e-20]"
+}
