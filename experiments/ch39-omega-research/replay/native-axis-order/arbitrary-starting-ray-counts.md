@@ -31,3 +31,28 @@ For a Haar-uniform initial ray, $O_x\ell$ is uniform on the sphere of radius $\s
 ## Finite replay
 
 Run `python3 arbitrary-starting-ray-counts.py` from this directory. The program checks the one-side multiplicities and both counting methods on 30 representative rays, testing all 4,096 gate addresses on each. It also classifies the 6,928 primitive nonzero integer rays with largest coordinate magnitude at most five, taking one sign per ray. Incidence counts $0,2,4,12,24$ occur $5{,}016,576,288,1{,}024,24$ times in that box. In particular $[1+i]$ attains the maximum and $[1+2i+3j+4k]$ gives zero. The cube argument supplies the bound for all real rays. [Depth-two gate enumeration](even-depth-frame-harmonics.py) · [Two-frame application](https://github.com/the-omega-institute/trureturing-books/pull/6168)
+
+## When does a second orthogonality test add information?
+
+Take one fixed bilateral isometry $F(x)=Lx\bar R$ of the unit quaternion sphere, and write $a=\operatorname{Re}L$, $b=\operatorname{Re}R$. For a unit starting ray with a unit lift $x$, set $h_1=\langle x,Fx\rangle$ and $h_2=\langle x,F^2x\rangle$. The two adjacent overlaps agree, $\langle Fx,F^2x\rangle=h_1$. The endpoint test has the exact dependence
+$$
+h_2=4ab\,h_1+1-2(a^2+b^2).
+$$
+The scalar and vector decomposition above gives this formula over the reals. At $h_1=0$, both tested endpoints are orthogonal precisely when $a^2+b^2=1/2$. A first-orthogonal ray exists for every gate on this locus. Indeed, as the unit lift varies, conjugation sweeps the left imaginary part through the sphere of its fixed length. The condition for achieving $h_1=0$ is $|ab|\le\sqrt{1-a^2}\sqrt{1-b^2}$, equivalent to $a^2+b^2\le1$. This also covers zero imaginary parts by direct evaluation.
+
+For a fixed gate on the simultaneous-orthogonality locus the endpoint error is exactly $|h_2|=4|ab|\,|h_1|$. The gain ranges from zero to one. Equality in $4|ab|\le2(a^2+b^2)=1$ requires $|a|=|b|=1/2$. In particular, the native active depth-two words have gain one. Outside this locus a second test can give a genuinely different result. For $x=1$, left rotor $i$ and right rotor 1, the first overlap vanishes while the endpoint overlap is $-1$. With unit rotors proportional to $(1,1,1,1)$ and $(1,-1,1,-1)$ the first and endpoint overlaps both vanish.
+
+The [strict OmegaMath proof](OmegaOrbitOverlaps.lean) uses arbitrary integer quaternions without dividing or taking square roots. For $l,r,x$ let $N=l\cdot l$, $M=r\cdot r$, $H=x\cdot x$, $u=\operatorname{Re}l$, $v=\operatorname{Re}r$, and $Gx=lx\bar r$. It proves
+$$
+(Gx)\cdot(G^2x)=MN\,(x\cdot Gx),\qquad
+x\cdot G^2x=4uv\,(x\cdot Gx)+(NM-2u^2M-2v^2N)H.
+$$
+For nonzero $x$ of vanishing first overlap, the endpoint vanishes if and only if the displayed coefficient of $H$ vanishes. The same file certifies the two integer examples. The [Lean 4.35.0 replay](ReplayOrbitOverlaps.lean) checks four roots and 236 transitive declarations in a fresh kernel with zero axioms. Rebuild against the strict and hosted libraries at [the pinned trureturing revision](https://github.com/the-omega-institute/trureturing/tree/3c2b40898227cb21e1bb59aaa3060dec83c488d8), with `PROOF_DIR` set to this proof directory.
+
+```sh
+result_dir=$(mktemp -d)
+strict_lib="$TRURETURING_DIR/.lake/build/omega-strict/lib/lean"
+hosted_lib="$TRURETURING_DIR/.lake/build/lib/lean"
+LEAN_PATH="$strict_lib" lean -R "$PROOF_DIR" -o "$result_dir/OmegaOrbitOverlaps.olean" "$PROOF_DIR/OmegaOrbitOverlaps.lean"
+LEAN_PATH="$hosted_lib" lean --run "$PROOF_DIR/ReplayOrbitOverlaps.lean" "$result_dir:$strict_lib"
+```
