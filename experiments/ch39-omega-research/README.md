@@ -17,6 +17,7 @@
 | 同一轨迹按一拍或两拍读完整射线序列，两种时钟何时有相同的记录律？ | 零回返率的三周期上任意有限记录同分布。回返概率 r 趋零时，区分时钟所需的记录长度为 1/r 量级，临界总变差由均值 λ 和 2λ 的泊松律决定。 | [完整记录的耦合证明](replay/native-axis-order/time-decimation.md) · [有理算术复算](replay/native-axis-order/time-decimation.py) |
 | 用实际零点的素数相位制备轨迹，当回返率 r 很小，怎样把两种时钟的整段记录距离转到零点样本？ | 在 log(1/r)=o(log log T) 下，理想制备的泊松临界律传到实际零点的经验律。仅给圆周差异度时，非整数对数分辨率的最坏误差恰趋于相应的泊松上尾。 | [条件、界与整数边界](replay/native-axis-order/rare-phase-resolution.md) · [有理验证](replay/native-axis-order/rare-phase-resolution.py) |
 | 相位差异度与 r 的整数幂同阶时，最坏历史误差取泊松临界层的多少？ | 设 nr→λ 且 D/rᵏ→c>0。按原字典序制备时，泊松第 k 层计入 min(1,6c exp λ) 的比例，高于 k 的层全部计入。 | [邻格隔离与整数阈值](replay/native-axis-order/integer-phase-resolution.md) · [有理证书](replay/native-axis-order/integer-phase-resolution.py) |
+| 同一条轨迹按一拍或两拍读取，一次重命名能让整段记录相同吗？ | 稀回返临界尺度的逐条校准与全体共用校准，以及零点相位的首回返区间界。 | [同轨迹时钟](replay/native-axis-order/pathwise-clock.md) · [精确计算](replay/native-axis-order/pathwise-clock.py) |
 | 固定三个原生轴的一步概率时，哪些连续正交读数能沿单条遍历轨迹出现？ | 平稳可达域内每个 $t<s$ 都有遍历实现。$t=s$ 时遍历选轴只能重复一轴或交替固定两轴。若遍历可达且全部坐标 $(p,s,t)$ 均为有理数，则存在单个周期字见证。 | [平稳可达域](replay/native-axis-order/stationary-axis-orthogonality.md) · [遍历分类](replay/native-axis-order/ergodic-axis-orthogonality.md) · [精确复算](replay/native-axis-order/ergodic-axis-orthogonality.py) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
