@@ -1,0 +1,18 @@
+{
+  "ordinal": 2852211511,
+  "max_height": 1100000000,
+  "p": -13177425,
+  "q": 97536874,
+  "error_in_each_arc_turns": "18/10000000000",
+  "rounding_error_bound": "[0.49467015796216 +/- 1.53e-15]",
+  "sufficient_error_ceiling": "[1.84814050295200e-9 +/- 3.30e-24]",
+  "input_nanoturns": [
+    660822441,
+    93
+  ],
+  "first_clock_winding": 65712603,
+  "height_center": "[1001884150.17014259598139 +/- 1.13e-15]",
+  "height_radius": "[2.74436161382e-8 +/- 4.62e-20]",
+  "prime_two_center_turns": "[0.37810936283601936 +/- 1.69e-18]",
+  "prime_two_radius_turns": "[3.02751935850e-9 +/- 2.89e-22]"
+}
