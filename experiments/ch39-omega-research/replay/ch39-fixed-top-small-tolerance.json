@@ -1,0 +1,22 @@
+{
+  "ordinal": 2852211511,
+  "fixed_top": "8621/10000",
+  "prime_slice_bounds_nanoturns": [
+    -85,
+    -51
+  ],
+  "matched_phase_offset_nanoturns": [
+    "[-75.79872291956318 +/- 4.47e-15]",
+    "[-59.41142338190448 +/- 4.14e-15]"
+  ],
+  "reference_residual_rate": [
+    "[1.759312276274667 +/- 2.86e-16]",
+    "[2.241974386398451 +/- 3.65e-16]"
+  ],
+  "reference_local_width_over_tolerance": [
+    "[0.8920708503574133 +/- 8.07e-18]",
+    "[1.136807851493359 +/- 3.88e-16]"
+  ],
+  "reference_face_upper_left": "[-1.22331553148e-8 +/- 7.12e-21]",
+  "reference_face_lower_right": "[1.08435560251e-8 +/- 3.14e-21]"
+}
