@@ -1,0 +1,1617 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "first_winding": 1,
+      "last_winding": 147686,
+      "counts": [
+        287,
+        574,
+        2,
+        0
+      ],
+      "count_digest": "719f0769340b355103e8d76451c467a42b948958a5477a7edf8a52fc37047581",
+      "survivors": []
+    },
+    {
+      "part": 2,
+      "first_winding": 147687,
+      "last_winding": 295373,
+      "counts": [
+        287,
+        574,
+        0,
+        0
+      ],
+      "count_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "survivors": []
+    },
+    {
+      "part": 3,
+      "first_winding": 295374,
+      "last_winding": 443060,
+      "counts": [
+        292,
+        584,
+        1,
+        0
+      ],
+      "count_digest": "e1fe82fd211a0639c062655797614625767f6b975fa156f31fe3ee201c70124b",
+      "survivors": []
+    },
+    {
+      "part": 4,
+      "first_winding": 443061,
+      "last_winding": 590747,
+      "counts": [
+        289,
+        578,
+        1,
+        0
+      ],
+      "count_digest": "b1d7b6a8b77744e7712a4ffc7528e8c468bf99df3bf949d59d791fa2d6b7631f",
+      "survivors": []
+    },
+    {
+      "part": 5,
+      "first_winding": 590748,
+      "last_winding": 738433,
+      "counts": [
+        287,
+        574,
+        4,
+        0
+      ],
+      "count_digest": "1748af35f5ae8f9cd34d5ce3be13fe9c9d7184c61008bd6b7ec268f923bff151",
+      "survivors": []
+    },
+    {
+      "part": 6,
+      "first_winding": 738434,
+      "last_winding": 886120,
+      "counts": [
+        288,
+        576,
+        1,
+        0
+      ],
+      "count_digest": "3793adf99f02a7f9bfbba4249bccc0a55919d09120e29f3cf6dc546511fecea9",
+      "survivors": []
+    },
+    {
+      "part": 7,
+      "first_winding": 886121,
+      "last_winding": 1033807,
+      "counts": [
+        288,
+        576,
+        3,
+        0
+      ],
+      "count_digest": "55afd6c330075bbff8d469dca4fe6ff74fb250044efde9d359d121fcd4b50511",
+      "survivors": []
+    },
+    {
+      "part": 8,
+      "first_winding": 1033808,
+      "last_winding": 1181494,
+      "counts": [
+        290,
+        576,
+        4,
+        0
+      ],
+      "count_digest": "49326b1990857eac26fcd0c885f9e48d5d270af289ec83137da0d20758056de3",
+      "survivors": []
+    },
+    {
+      "part": 9,
+      "first_winding": 1181495,
+      "last_winding": 1329181,
+      "counts": [
+        290,
+        580,
+        4,
+        0
+      ],
+      "count_digest": "d2cf135809b9ded724caee236e5b94608cab40cdcd936ea583a754c7f7302678",
+      "survivors": []
+    },
+    {
+      "part": 10,
+      "first_winding": 1329182,
+      "last_winding": 1476867,
+      "counts": [
+        289,
+        578,
+        4,
+        0
+      ],
+      "count_digest": "5b50ece5b4861a304b71ae9b49de6772e762272ac0d6665ff59e831a062955c9",
+      "survivors": []
+    },
+    {
+      "part": 11,
+      "first_winding": 1476868,
+      "last_winding": 1624554,
+      "counts": [
+        288,
+        576,
+        1,
+        0
+      ],
+      "count_digest": "94be2d71a3e1476ffe4dd6de55df8a80062776f184d6371bc9e94f93c1618516",
+      "survivors": []
+    },
+    {
+      "part": 12,
+      "first_winding": 1624555,
+      "last_winding": 1772241,
+      "counts": [
+        287,
+        574,
+        1,
+        0
+      ],
+      "count_digest": "94becd742c02c64d7c8e9542b9094965f89ecac738dcd4c7fb8bafccfba58278",
+      "survivors": []
+    },
+    {
+      "part": 13,
+      "first_winding": 1772242,
+      "last_winding": 1919928,
+      "counts": [
+        289,
+        574,
+        3,
+        0
+      ],
+      "count_digest": "5edcb8c06a96f4b83dbf455928bec649c76ece7a518888dc746485cf940d11f4",
+      "survivors": []
+    },
+    {
+      "part": 14,
+      "first_winding": 1919929,
+      "last_winding": 2067614,
+      "counts": [
+        291,
+        582,
+        7,
+        0
+      ],
+      "count_digest": "d9245fec850a28fbff90fde1e51bbad74b19dfc8bba6026f25c67c650e83b143",
+      "survivors": []
+    },
+    {
+      "part": 15,
+      "first_winding": 2067615,
+      "last_winding": 2215301,
+      "counts": [
+        290,
+        580,
+        7,
+        0
+      ],
+      "count_digest": "08581628db358b2c0db3e067661c511d6759e0abe847246c982b1a53e10ee634",
+      "survivors": []
+    },
+    {
+      "part": 16,
+      "first_winding": 2215302,
+      "last_winding": 2362988,
+      "counts": [
+        288,
+        576,
+        4,
+        0
+      ],
+      "count_digest": "ca9abdaa176de199d18cd3c22cc27a48fe74343bf522ea9dda031ae8c43d6431",
+      "survivors": []
+    },
+    {
+      "part": 17,
+      "first_winding": 2362989,
+      "last_winding": 2510675,
+      "counts": [
+        286,
+        572,
+        2,
+        0
+      ],
+      "count_digest": "4058d136caabbfc2aefb0623efe5c01c18508080e0345d2500f92c51ce36f41a",
+      "survivors": []
+    },
+    {
+      "part": 18,
+      "first_winding": 2510676,
+      "last_winding": 2658362,
+      "counts": [
+        288,
+        576,
+        1,
+        0
+      ],
+      "count_digest": "fe3c6f2391a5cfb16eea6c752faeeaa6072c160bb6639ea9cc5a41cc4722d390",
+      "survivors": []
+    },
+    {
+      "part": 19,
+      "first_winding": 2658363,
+      "last_winding": 2806048,
+      "counts": [
+        291,
+        576,
+        7,
+        0
+      ],
+      "count_digest": "e1fd56c41f00a1600fd338cf8a3a6cacf74051a2adadbbe8792c682e2754b84d",
+      "survivors": []
+    },
+    {
+      "part": 20,
+      "first_winding": 2806049,
+      "last_winding": 2953735,
+      "counts": [
+        291,
+        582,
+        5,
+        0
+      ],
+      "count_digest": "a5422163094f15c36fe90fbd4f8f64c166f13668bc1514c413d43726276bc79a",
+      "survivors": []
+    },
+    {
+      "part": 21,
+      "first_winding": 2953736,
+      "last_winding": 3101422,
+      "counts": [
+        289,
+        578,
+        3,
+        0
+      ],
+      "count_digest": "d5054d657a8db612967973f9e9af8c1021d39b0644e01eb59552005df89103ed",
+      "survivors": []
+    },
+    {
+      "part": 22,
+      "first_winding": 3101423,
+      "last_winding": 3249109,
+      "counts": [
+        287,
+        574,
+        3,
+        0
+      ],
+      "count_digest": "7b6e52c8d049e2c950425811ff9f1b8bdf637f1ab04e6b7b37627b8e3c16c4e3",
+      "survivors": []
+    },
+    {
+      "part": 23,
+      "first_winding": 3249110,
+      "last_winding": 3396796,
+      "counts": [
+        289,
+        578,
+        3,
+        0
+      ],
+      "count_digest": "3ad93a7e81b2ae11a81861e9b3f0c4cff0816c0b796b7adebe65d624b1e65120",
+      "survivors": []
+    },
+    {
+      "part": 24,
+      "first_winding": 3396797,
+      "last_winding": 3544482,
+      "counts": [
+        290,
+        574,
+        3,
+        0
+      ],
+      "count_digest": "5d6326dc429441a94c582ad78d134cea5ef17675ac85c7f31f9d5d2e7936f41f",
+      "survivors": []
+    },
+    {
+      "part": 25,
+      "first_winding": 3544483,
+      "last_winding": 3692169,
+      "counts": [
+        290,
+        578,
+        7,
+        0
+      ],
+      "count_digest": "4a2ed850c84f3da50f8c169fa6921a635b1739c9594abcc678b64cf45a398df8",
+      "survivors": []
+    },
+    {
+      "part": 26,
+      "first_winding": 3692170,
+      "last_winding": 3839856,
+      "counts": [
+        291,
+        582,
+        3,
+        0
+      ],
+      "count_digest": "7bfd6cdf231e789d8319c723422a115007e08b96c464d8d68afa2a8b3c866d11",
+      "survivors": []
+    },
+    {
+      "part": 27,
+      "first_winding": 3839857,
+      "last_winding": 3987543,
+      "counts": [
+        288,
+        576,
+        2,
+        0
+      ],
+      "count_digest": "28e5b611d453371d2b1719b5a6e1ed3c26938ee100803f30041d04f4e05b9b4b",
+      "survivors": []
+    },
+    {
+      "part": 28,
+      "first_winding": 3987544,
+      "last_winding": 4135229,
+      "counts": [
+        288,
+        576,
+        3,
+        0
+      ],
+      "count_digest": "206a3505b9513ad33e117f30abdff8f693c65610300d834629939a90d3afeec6",
+      "survivors": []
+    },
+    {
+      "part": 29,
+      "first_winding": 4135230,
+      "last_winding": 4282916,
+      "counts": [
+        288,
+        572,
+        3,
+        0
+      ],
+      "count_digest": "9398548bd1951b86d86acde6a9c303ce6550ab946fa04650b0c2d3ea47af3996",
+      "survivors": []
+    },
+    {
+      "part": 30,
+      "first_winding": 4282917,
+      "last_winding": 4430603,
+      "counts": [
+        291,
+        578,
+        4,
+        0
+      ],
+      "count_digest": "c098a6ead59a4fe9c58f6b1a51c4de115056663470c687cdc4c614d7608e557f",
+      "survivors": []
+    },
+    {
+      "part": 31,
+      "first_winding": 4430604,
+      "last_winding": 4578290,
+      "counts": [
+        291,
+        582,
+        6,
+        0
+      ],
+      "count_digest": "b3239a2777fafcb8b7fb500f12249a0cbb6a1b5fcde180a3de46bebf5c7a8ee9",
+      "survivors": []
+    },
+    {
+      "part": 32,
+      "first_winding": 4578291,
+      "last_winding": 4725977,
+      "counts": [
+        289,
+        578,
+        7,
+        0
+      ],
+      "count_digest": "5f218490c97eb4b871a3c02d0b11520ce760ef0a493c568ed3140bc3a77cce0a",
+      "survivors": []
+    },
+    {
+      "part": 33,
+      "first_winding": 4725978,
+      "last_winding": 4873663,
+      "counts": [
+        287,
+        574,
+        8,
+        0
+      ],
+      "count_digest": "a9dd0273e13a09c83576c4e5a29530bb859fa4f04d6c012ae08d0d4953b7bb6c",
+      "survivors": []
+    },
+    {
+      "part": 34,
+      "first_winding": 4873664,
+      "last_winding": 5021350,
+      "counts": [
+        289,
+        574,
+        4,
+        0
+      ],
+      "count_digest": "41882d75c8f83615946625b1da88c6085c8b4c941ff404873b2acb5fdd2973b3",
+      "survivors": []
+    },
+    {
+      "part": 35,
+      "first_winding": 5021351,
+      "last_winding": 5169037,
+      "counts": [
+        291,
+        576,
+        4,
+        0
+      ],
+      "count_digest": "f238bdcce86764e03d234442451fe708f914f8f16bd2d719a573d99c50b935bb",
+      "survivors": []
+    },
+    {
+      "part": 36,
+      "first_winding": 5169038,
+      "last_winding": 5316724,
+      "counts": [
+        291,
+        580,
+        7,
+        0
+      ],
+      "count_digest": "ab23cb706ca337b0fc3bc64a3da5ff9e6b33efcc2c9687ea98a96d1b1161bdf0",
+      "survivors": []
+    },
+    {
+      "part": 37,
+      "first_winding": 5316725,
+      "last_winding": 5464410,
+      "counts": [
+        289,
+        578,
+        7,
+        0
+      ],
+      "count_digest": "15aa1962b43eecae3f75301303c2ed9444f0a31204a5bffb1de7eb0e44a82d6c",
+      "survivors": []
+    },
+    {
+      "part": 38,
+      "first_winding": 5464411,
+      "last_winding": 5612097,
+      "counts": [
+        288,
+        576,
+        9,
+        0
+      ],
+      "count_digest": "62fc7038ee5ea25a49252e84589c75aca1a1b26565d09a3fc2eafad4fa89914c",
+      "survivors": []
+    },
+    {
+      "part": 39,
+      "first_winding": 5612098,
+      "last_winding": 5759784,
+      "counts": [
+        288,
+        576,
+        5,
+        0
+      ],
+      "count_digest": "f84430a9d6287e5ccc296e50b719868e189eb9666bbd489363c0783afd57ab0d",
+      "survivors": []
+    },
+    {
+      "part": 40,
+      "first_winding": 5759785,
+      "last_winding": 5907471,
+      "counts": [
+        291,
+        576,
+        4,
+        0
+      ],
+      "count_digest": "1798ba33a6b5e304ab250d507e74bd2243ebb9ebe13f4af48dd3cddebc0e05dc",
+      "survivors": []
+    },
+    {
+      "part": 41,
+      "first_winding": 5907472,
+      "last_winding": 6055158,
+      "counts": [
+        290,
+        574,
+        7,
+        0
+      ],
+      "count_digest": "1ebb18aeac79add8abcaf1f63f4acac0b5cc2fe660e7156a3d331d607f584242",
+      "survivors": []
+    },
+    {
+      "part": 42,
+      "first_winding": 6055159,
+      "last_winding": 6202844,
+      "counts": [
+        290,
+        580,
+        5,
+        0
+      ],
+      "count_digest": "66f2152a9662fe0f305a5d4f52cbee6e522524e50347d6c474f6275228b06249",
+      "survivors": []
+    },
+    {
+      "part": 43,
+      "first_winding": 6202845,
+      "last_winding": 6350531,
+      "counts": [
+        290,
+        580,
+        3,
+        0
+      ],
+      "count_digest": "fe3d3ea300db981198afc7a9fcce5a7f8abc952c37d3af87f39c45ba9199e987",
+      "survivors": []
+    },
+    {
+      "part": 44,
+      "first_winding": 6350532,
+      "last_winding": 6498218,
+      "counts": [
+        288,
+        576,
+        5,
+        0
+      ],
+      "count_digest": "4b89a05feab5eaf9f9a2394c87587d4c44437893392637439b0f59cdcc691840",
+      "survivors": []
+    },
+    {
+      "part": 45,
+      "first_winding": 6498219,
+      "last_winding": 6645905,
+      "counts": [
+        289,
+        574,
+        6,
+        0
+      ],
+      "count_digest": "50262675acb54d0154d292802c703e9fe8f264c3ca799cb17a9d8491262a05ed",
+      "survivors": []
+    },
+    {
+      "part": 46,
+      "first_winding": 6645906,
+      "last_winding": 6793592,
+      "counts": [
+        291,
+        576,
+        7,
+        0
+      ],
+      "count_digest": "1eb8221ba65261e660a9237d5dc6d6c5a8e9861b1753e05f88fb499952dd7ef4",
+      "survivors": []
+    },
+    {
+      "part": 47,
+      "first_winding": 6793593,
+      "last_winding": 6941278,
+      "counts": [
+        290,
+        576,
+        8,
+        0
+      ],
+      "count_digest": "49471ee13cbab2fbd3aff611f1c1a049232718d0893c2441518e3168e3c68c72",
+      "survivors": []
+    },
+    {
+      "part": 48,
+      "first_winding": 6941279,
+      "last_winding": 7088965,
+      "counts": [
+        292,
+        584,
+        4,
+        0
+      ],
+      "count_digest": "57e07cc53c1ca6c3bebb9f33df5a8767355fd1a3fdec1f6ae3d2a99138960886",
+      "survivors": []
+    },
+    {
+      "part": 49,
+      "first_winding": 7088966,
+      "last_winding": 7236652,
+      "counts": [
+        287,
+        574,
+        9,
+        0
+      ],
+      "count_digest": "e18790459fdca66f5d31a26c128a207ce972db757bad67f4e3ba932c45fb76f1",
+      "survivors": []
+    },
+    {
+      "part": 50,
+      "first_winding": 7236653,
+      "last_winding": 7384339,
+      "counts": [
+        290,
+        576,
+        11,
+        0
+      ],
+      "count_digest": "bb1b00e311f90b70e62028fcfb50d83d2258e393e47f318e86d584be93a5ac50",
+      "survivors": []
+    },
+    {
+      "part": 51,
+      "first_winding": 7384340,
+      "last_winding": 7532025,
+      "counts": [
+        291,
+        576,
+        9,
+        0
+      ],
+      "count_digest": "85ec4250680f57ef5dd4ede797cc9339d46690b2c4b7630b4b8aacf1a20beace",
+      "survivors": []
+    },
+    {
+      "part": 52,
+      "first_winding": 7532026,
+      "last_winding": 7679712,
+      "counts": [
+        291,
+        576,
+        4,
+        0
+      ],
+      "count_digest": "e3630ffccbe9bbd0886c0b7d9ab7a358219606ff1be2dda8794927e549c5766b",
+      "survivors": []
+    },
+    {
+      "part": 53,
+      "first_winding": 7679713,
+      "last_winding": 7827399,
+      "counts": [
+        290,
+        580,
+        5,
+        0
+      ],
+      "count_digest": "84c135efeffd8822a48befad5ec005250858de7452bb57c643d54ca8f35e131d",
+      "survivors": []
+    },
+    {
+      "part": 54,
+      "first_winding": 7827400,
+      "last_winding": 7975086,
+      "counts": [
+        289,
+        578,
+        10,
+        0
+      ],
+      "count_digest": "4971fbfa4ae2d9423c285748547b794944184e3d48f410e09b1be0a38a44cace",
+      "survivors": []
+    },
+    {
+      "part": 55,
+      "first_winding": 7975087,
+      "last_winding": 8122773,
+      "counts": [
+        288,
+        576,
+        10,
+        0
+      ],
+      "count_digest": "69f825ab49687638f246e2c065aadbd150cad9b3ff0b94848724d91c0c016fc3",
+      "survivors": []
+    },
+    {
+      "part": 56,
+      "first_winding": 8122774,
+      "last_winding": 8270459,
+      "counts": [
+        291,
+        576,
+        10,
+        0
+      ],
+      "count_digest": "ec1f5c26bdc572a23d4a3032232dd741c14c9f7be295b4dfb84e34e7a464ab7b",
+      "survivors": []
+    },
+    {
+      "part": 57,
+      "first_winding": 8270460,
+      "last_winding": 8418146,
+      "counts": [
+        290,
+        574,
+        7,
+        0
+      ],
+      "count_digest": "12f88620208b9ade50610a1794f0b518a373681153abdfbfc6ec428e6e0edc0b",
+      "survivors": []
+    },
+    {
+      "part": 58,
+      "first_winding": 8418147,
+      "last_winding": 8565833,
+      "counts": [
+        290,
+        574,
+        8,
+        0
+      ],
+      "count_digest": "5649e05512592511829b4ef64779d11b10982534f1d468600d3fbc761b6d4c62",
+      "survivors": []
+    },
+    {
+      "part": 59,
+      "first_winding": 8565834,
+      "last_winding": 8713520,
+      "counts": [
+        291,
+        582,
+        9,
+        0
+      ],
+      "count_digest": "43b75b257231e597769e16b3b6c0c8f2ba0086244059ce636d44e4b8cdce972d",
+      "survivors": []
+    },
+    {
+      "part": 60,
+      "first_winding": 8713521,
+      "last_winding": 8861207,
+      "counts": [
+        290,
+        580,
+        8,
+        0
+      ],
+      "count_digest": "587cdc88551370159161b928b6c22ecdd060980b9bde148390955ccbea384216",
+      "survivors": []
+    },
+    {
+      "part": 61,
+      "first_winding": 8861208,
+      "last_winding": 9008893,
+      "counts": [
+        290,
+        574,
+        7,
+        0
+      ],
+      "count_digest": "3eaa6c844942d51d3c2c49bcc4160e6476f7fc522427a32b1ff6c6461c0b3842",
+      "survivors": []
+    },
+    {
+      "part": 62,
+      "first_winding": 9008894,
+      "last_winding": 9156580,
+      "counts": [
+        290,
+        574,
+        6,
+        0
+      ],
+      "count_digest": "f6b6743138e916b5aae6bccc7b5af158ab5631ad5c656da5c8a27cf260c18762",
+      "survivors": []
+    },
+    {
+      "part": 63,
+      "first_winding": 9156581,
+      "last_winding": 9304267,
+      "counts": [
+        291,
+        576,
+        6,
+        0
+      ],
+      "count_digest": "0b042c68e91474b0671448ce309ac43c3aa245f6aab69bd393030fe7315dc6a7",
+      "survivors": []
+    },
+    {
+      "part": 64,
+      "first_winding": 9304268,
+      "last_winding": 9451954,
+      "counts": [
+        291,
+        580,
+        9,
+        0
+      ],
+      "count_digest": "32d2b90688812d3e17fc89a604d23372cb31229275ab8cf09824c2b9543247be",
+      "survivors": []
+    },
+    {
+      "part": 65,
+      "first_winding": 9451955,
+      "last_winding": 9599640,
+      "counts": [
+        290,
+        580,
+        11,
+        0
+      ],
+      "count_digest": "a57c60ba3e6a8857cf3973bc9100554100127aa9ae9782d5e011ab310d21e34f",
+      "survivors": []
+    },
+    {
+      "part": 66,
+      "first_winding": 9599641,
+      "last_winding": 9747327,
+      "counts": [
+        290,
+        576,
+        15,
+        1
+      ],
+      "count_digest": "d8fb56cc8a478564c34a9f33a7d9a2df13591b0b8e4c239186d0aec25a9fbc39",
+      "survivors": []
+    },
+    {
+      "part": 67,
+      "first_winding": 9747328,
+      "last_winding": 9895014,
+      "counts": [
+        290,
+        574,
+        11,
+        0
+      ],
+      "count_digest": "2d8d0702a4cea14e3620aef63778b76acc7cc28425f0f04b2aa47312013fd6fb",
+      "survivors": []
+    },
+    {
+      "part": 68,
+      "first_winding": 9895015,
+      "last_winding": 10042701,
+      "counts": [
+        292,
+        578,
+        4,
+        0
+      ],
+      "count_digest": "8a5f0a168e8d9cd5bb43156cd8bb81190c0fea22a9b8b8948378609daa823ad4",
+      "survivors": []
+    },
+    {
+      "part": 69,
+      "first_winding": 10042702,
+      "last_winding": 10190388,
+      "counts": [
+        290,
+        576,
+        8,
+        0
+      ],
+      "count_digest": "682ceedc47ee24b07084161a3402e25a7a940fca13cd946b79b52c150d93b39f",
+      "survivors": []
+    },
+    {
+      "part": 70,
+      "first_winding": 10190389,
+      "last_winding": 10338074,
+      "counts": [
+        289,
+        578,
+        13,
+        0
+      ],
+      "count_digest": "437dffee107bda1025bc7bde434d58accf79645c29c8f3b083f7144429b6cb4a",
+      "survivors": []
+    },
+    {
+      "part": 71,
+      "first_winding": 10338075,
+      "last_winding": 10485761,
+      "counts": [
+        292,
+        581,
+        16,
+        0
+      ],
+      "count_digest": "d79b2272c0b3dc3ff766b7e5d8ba8822c96deb43e2bec144395663f11efc8b85",
+      "survivors": []
+    },
+    {
+      "part": 72,
+      "first_winding": 10485762,
+      "last_winding": 10633448,
+      "counts": [
+        290,
+        574,
+        4,
+        0
+      ],
+      "count_digest": "816241aae45c02a5a7c0295e6f2227efa7c2b3e749c6cb2e971dc2d48dcd81a2",
+      "survivors": []
+    },
+    {
+      "part": 73,
+      "first_winding": 10633449,
+      "last_winding": 10781135,
+      "counts": [
+        292,
+        578,
+        9,
+        0
+      ],
+      "count_digest": "c67cd815928931416b18e9756c3a7f7a097a3d74ae6b83e4da1c9ee1975a330d",
+      "survivors": []
+    },
+    {
+      "part": 74,
+      "first_winding": 10781136,
+      "last_winding": 10928821,
+      "counts": [
+        290,
+        572,
+        4,
+        0
+      ],
+      "count_digest": "7966598cb9637832801c44a266814d7b6ab21b19addd802face4005ec7e11112",
+      "survivors": []
+    },
+    {
+      "part": 75,
+      "first_winding": 10928822,
+      "last_winding": 11076508,
+      "counts": [
+        291,
+        580,
+        7,
+        0
+      ],
+      "count_digest": "7f8c5c9c9e5064f9a5f18f9a45831d1a1c9741ed144da514edde273718a40345",
+      "survivors": []
+    },
+    {
+      "part": 76,
+      "first_winding": 11076509,
+      "last_winding": 11224195,
+      "counts": [
+        291,
+        582,
+        7,
+        0
+      ],
+      "count_digest": "bd0348cc3e12d61f57e140c58e816b38f66c73c76a5ffb5dd32a7bb56c0ff238",
+      "survivors": []
+    },
+    {
+      "part": 77,
+      "first_winding": 11224196,
+      "last_winding": 11371882,
+      "counts": [
+        290,
+        574,
+        12,
+        0
+      ],
+      "count_digest": "d0828519e9b07499d95ab7915c9e6b1c872fff3f1caf45043414c68ce2f2c369",
+      "survivors": []
+    },
+    {
+      "part": 78,
+      "first_winding": 11371883,
+      "last_winding": 11519569,
+      "counts": [
+        290,
+        574,
+        13,
+        0
+      ],
+      "count_digest": "0e4768323b06ee89b1c5bbe844b2065a46cc0bc889fa96c5c64faced91722c8e",
+      "survivors": []
+    },
+    {
+      "part": 79,
+      "first_winding": 11519570,
+      "last_winding": 11667255,
+      "counts": [
+        291,
+        576,
+        7,
+        0
+      ],
+      "count_digest": "3a353e86c495342d341c856c52c5642465fa2413d71babb285d816e898096de1",
+      "survivors": []
+    },
+    {
+      "part": 80,
+      "first_winding": 11667256,
+      "last_winding": 11814942,
+      "counts": [
+        291,
+        576,
+        10,
+        0
+      ],
+      "count_digest": "9fed84f66f070c2dca596b5cd94cae30e9a2e7f5662b5998a60c4ac08f370b71",
+      "survivors": []
+    },
+    {
+      "part": 81,
+      "first_winding": 11814943,
+      "last_winding": 11962629,
+      "counts": [
+        291,
+        582,
+        10,
+        0
+      ],
+      "count_digest": "092f3158578319704544bc53ee8a3191ad8a061706fa58b9b5c00d13ccbcfaf8",
+      "survivors": []
+    },
+    {
+      "part": 82,
+      "first_winding": 11962630,
+      "last_winding": 12110316,
+      "counts": [
+        290,
+        576,
+        13,
+        0
+      ],
+      "count_digest": "e7cc3f9153da556361927f1444f58fdb912471105a0192b1a556d5a41537d63b",
+      "survivors": []
+    },
+    {
+      "part": 83,
+      "first_winding": 12110317,
+      "last_winding": 12258003,
+      "counts": [
+        291,
+        576,
+        10,
+        0
+      ],
+      "count_digest": "479033319588e2c277bf2d9a18ddd2f526e9e176e4d25881f8fef43aa246fd52",
+      "survivors": []
+    },
+    {
+      "part": 84,
+      "first_winding": 12258004,
+      "last_winding": 12405689,
+      "counts": [
+        291,
+        576,
+        15,
+        0
+      ],
+      "count_digest": "5fd28f5c7d4c59ac826551602d09d0b2f1acb3b53de72485865c0b00048ce982",
+      "survivors": []
+    },
+    {
+      "part": 85,
+      "first_winding": 12405690,
+      "last_winding": 12553376,
+      "counts": [
+        291,
+        576,
+        3,
+        0
+      ],
+      "count_digest": "e84e559258f586c604d13c90b9eb6b8056c833e2fd5e0c77cfef77b6d8c4c280",
+      "survivors": []
+    },
+    {
+      "part": 86,
+      "first_winding": 12553377,
+      "last_winding": 12701063,
+      "counts": [
+        290,
+        576,
+        9,
+        0
+      ],
+      "count_digest": "05ac9a539426f4d155e737945e88a3a788f42d5b7913441b5ec4d46e7b47a8f6",
+      "survivors": []
+    },
+    {
+      "part": 87,
+      "first_winding": 12701064,
+      "last_winding": 12848750,
+      "counts": [
+        292,
+        580,
+        12,
+        0
+      ],
+      "count_digest": "58c2e0bf770bb5029d038aae076b03cfb92dc8f329dc3cf5d7f14c58f88858f2",
+      "survivors": []
+    },
+    {
+      "part": 88,
+      "first_winding": 12848751,
+      "last_winding": 12996436,
+      "counts": [
+        292,
+        578,
+        14,
+        0
+      ],
+      "count_digest": "e4438dcba6c87711ecae894c11ce9966ba6a41b4f409131d38e65a7a32123930",
+      "survivors": []
+    },
+    {
+      "part": 89,
+      "first_winding": 12996437,
+      "last_winding": 13144123,
+      "counts": [
+        291,
+        576,
+        11,
+        0
+      ],
+      "count_digest": "843b227528605d5064b57f4a059d28ad352d7b22abb5b1b9c2287936aaa2e523",
+      "survivors": []
+    },
+    {
+      "part": 90,
+      "first_winding": 13144124,
+      "last_winding": 13291810,
+      "counts": [
+        289,
+        572,
+        8,
+        0
+      ],
+      "count_digest": "d37e73e956a7788deaf346512c67ea60a41d9f0da11deca70fbb221199e7c808",
+      "survivors": []
+    },
+    {
+      "part": 91,
+      "first_winding": 13291811,
+      "last_winding": 13439497,
+      "counts": [
+        292,
+        578,
+        8,
+        0
+      ],
+      "count_digest": "8cfde1e637ea701281cc17a6dd0188e7d52972f3357bb8e0f3f481200ec72a36",
+      "survivors": []
+    },
+    {
+      "part": 92,
+      "first_winding": 13439498,
+      "last_winding": 13587184,
+      "counts": [
+        290,
+        580,
+        12,
+        0
+      ],
+      "count_digest": "9d4018fe6a8086427688b96a7f9273e56c7971f87dc23775659aa4d7b13b68c1",
+      "survivors": []
+    },
+    {
+      "part": 93,
+      "first_winding": 13587185,
+      "last_winding": 13734870,
+      "counts": [
+        294,
+        582,
+        16,
+        0
+      ],
+      "count_digest": "707d71ff61136fcfac711951db952846b801cffade0785b720204d7b1110aefa",
+      "survivors": []
+    },
+    {
+      "part": 94,
+      "first_winding": 13734871,
+      "last_winding": 13882557,
+      "counts": [
+        289,
+        572,
+        16,
+        0
+      ],
+      "count_digest": "3891d21fd3dfbca222a6fb8145b58f07724c5fe2086f34e11f339920c366092e",
+      "survivors": []
+    },
+    {
+      "part": 95,
+      "first_winding": 13882558,
+      "last_winding": 14030244,
+      "counts": [
+        291,
+        576,
+        11,
+        0
+      ],
+      "count_digest": "22a370198db94d61432cf7586188d280954f3b9474a7dc4d7cb5aa49b2111d7a",
+      "survivors": []
+    },
+    {
+      "part": 96,
+      "first_winding": 14030245,
+      "last_winding": 14177931,
+      "counts": [
+        291,
+        576,
+        7,
+        0
+      ],
+      "count_digest": "f3db5c11f0900466d01b4f20cae6236e11da37bc8df5dd68fae5ad7f7330e7bb",
+      "survivors": []
+    },
+    {
+      "part": 97,
+      "first_winding": 14177932,
+      "last_winding": 14325617,
+      "counts": [
+        291,
+        576,
+        9,
+        1
+      ],
+      "count_digest": "c23432efeee3f5fc516b3031717def16bd173e5c2f7c1dc6ea7d44831a01c831",
+      "survivors": [
+        {
+          "ordinal": 4677296508,
+          "winding": 14186947,
+          "sign": -1,
+          "prime_count": 2,
+          "strict_inside": true,
+          "whole_clock_box": true
+        }
+      ]
+    },
+    {
+      "part": 98,
+      "first_winding": 14325618,
+      "last_winding": 14473304,
+      "counts": [
+        293,
+        580,
+        16,
+        0
+      ],
+      "count_digest": "e9593ca9190b809bce797218e9a36c2ef84cda95b2cdd33b3fbf671f32a6bcae",
+      "survivors": []
+    },
+    {
+      "part": 99,
+      "first_winding": 14473305,
+      "last_winding": 14620991,
+      "counts": [
+        292,
+        578,
+        10,
+        0
+      ],
+      "count_digest": "27392b8c4d71cfe5db18b8f6d6f7c3f02463ea018c9141c9036d1133aaeadbea",
+      "survivors": []
+    },
+    {
+      "part": 100,
+      "first_winding": 14620992,
+      "last_winding": 14768678,
+      "counts": [
+        291,
+        576,
+        12,
+        0
+      ],
+      "count_digest": "a7e80166eb51ef2cb34ba713fb1c1aeb3c526477f46f867048b8721898df6f2d",
+      "survivors": []
+    },
+    {
+      "part": 101,
+      "first_winding": 14768679,
+      "last_winding": 14916365,
+      "counts": [
+        291,
+        576,
+        15,
+        0
+      ],
+      "count_digest": "80ae091b26507bee73988f03d09fa27dff0deced1e2399df377507ac4519dc7b",
+      "survivors": []
+    },
+    {
+      "part": 102,
+      "first_winding": 14916366,
+      "last_winding": 15064051,
+      "counts": [
+        289,
+        572,
+        8,
+        0
+      ],
+      "count_digest": "fbee6ba57a48e2d64cad566755c044b742964729653507ac8a26be3cdc68d494",
+      "survivors": []
+    },
+    {
+      "part": 103,
+      "first_winding": 15064052,
+      "last_winding": 15211738,
+      "counts": [
+        293,
+        580,
+        15,
+        0
+      ],
+      "count_digest": "cbe88acf763dd3d61bff743b8a6234ebf9ec48770720400686f4f35d8727cdc8",
+      "survivors": []
+    },
+    {
+      "part": 104,
+      "first_winding": 15211739,
+      "last_winding": 15359425,
+      "counts": [
+        294,
+        582,
+        14,
+        0
+      ],
+      "count_digest": "e369403b0e1087e56e1dab86a3b1959c381a752bc9f328ae523be345946fe1d3",
+      "survivors": []
+    },
+    {
+      "part": 105,
+      "first_winding": 15359426,
+      "last_winding": 15507112,
+      "counts": [
+        291,
+        576,
+        17,
+        0
+      ],
+      "count_digest": "06ddfb69f5a47750254b13266c3be739a4f91be977c06265a9cb5bb49589a931",
+      "survivors": []
+    },
+    {
+      "part": 106,
+      "first_winding": 15507113,
+      "last_winding": 15654799,
+      "counts": [
+        290,
+        574,
+        19,
+        1
+      ],
+      "count_digest": "169182f204dce84a0b1a1aa2bb136b1eb56e0fa0c1d7494c480a27a67b02a159",
+      "survivors": [
+        {
+          "ordinal": 5172506638,
+          "winding": 15607834,
+          "sign": -1,
+          "prime_count": 3,
+          "strict_inside": true,
+          "whole_clock_box": true
+        }
+      ]
+    },
+    {
+      "part": 107,
+      "first_winding": 15654800,
+      "last_winding": 15802485,
+      "counts": [
+        290,
+        574,
+        10,
+        1
+      ],
+      "count_digest": "33811fbb875ee02773ec843b7fcab28513cf1671dc42326583da69937aec3daa",
+      "survivors": [
+        {
+          "ordinal": 5223964525,
+          "winding": 15755088,
+          "sign": -1,
+          "prime_count": 2,
+          "strict_inside": true,
+          "whole_clock_box": true
+        }
+      ]
+    },
+    {
+      "part": 108,
+      "first_winding": 15802486,
+      "last_winding": 15950172,
+      "counts": [
+        291,
+        576,
+        7,
+        0
+      ],
+      "count_digest": "c4b2f4e3ca6c364bbb50b2099c218f42a9646ea6513e8a6e2d95a92a82b63b95",
+      "survivors": []
+    },
+    {
+      "part": 109,
+      "first_winding": 15950173,
+      "last_winding": 16097859,
+      "counts": [
+        294,
+        582,
+        19,
+        0
+      ],
+      "count_digest": "1dc7772a88bdae5f1cef97003419d718397ee36b9db33a68b0b7ab2139b1657b",
+      "survivors": []
+    },
+    {
+      "part": 110,
+      "first_winding": 16097860,
+      "last_winding": 16245546,
+      "counts": [
+        292,
+        578,
+        12,
+        0
+      ],
+      "count_digest": "f791d18ae8dc4cd37e51569b14a48d0ccbab4bdc96b0f28a6862a244b3351507",
+      "survivors": []
+    },
+    {
+      "part": 111,
+      "first_winding": 16245547,
+      "last_winding": 16393232,
+      "counts": [
+        291,
+        576,
+        13,
+        0
+      ],
+      "count_digest": "9b35ff41556c77c48bd7ea14e6366dabaed6eb6e41e75b513ea65e1c80264a61",
+      "survivors": []
+    },
+    {
+      "part": 112,
+      "first_winding": 16393233,
+      "last_winding": 16540919,
+      "counts": [
+        290,
+        574,
+        10,
+        0
+      ],
+      "count_digest": "4df3d1c43f932f5c82adc4b0f1226c518ec6dd6ceb15755a98856c0847df7076",
+      "survivors": []
+    },
+    {
+      "part": 113,
+      "first_winding": 16540920,
+      "last_winding": 16688606,
+      "counts": [
+        291,
+        576,
+        11,
+        0
+      ],
+      "count_digest": "9ad1b35bb65873cb17c36c067c89cc760c9961ac08c8b716db9ec3588df64b68",
+      "survivors": []
+    },
+    {
+      "part": 114,
+      "first_winding": 16688607,
+      "last_winding": 16836293,
+      "counts": [
+        294,
+        578,
+        11,
+        0
+      ],
+      "count_digest": "c00948f136b5f61f533c5d751c3e3a1b1e6cd56d0cbbfc6aba7fa5914f12e687",
+      "survivors": []
+    },
+    {
+      "part": 115,
+      "first_winding": 16836294,
+      "last_winding": 16983980,
+      "counts": [
+        293,
+        580,
+        15,
+        1
+      ],
+      "count_digest": "58da34f6f4616c17c468eaaa6d3f240b8054cd0d533ed6e059b44bedcdcba0c9",
+      "survivors": []
+    },
+    {
+      "part": 116,
+      "first_winding": 16983981,
+      "last_winding": 17131666,
+      "counts": [
+        292,
+        578,
+        11,
+        0
+      ],
+      "count_digest": "0f29f07837870d5c4b0418556fc1db5d4e2e73c9e4df54117e199f90edb71c73",
+      "survivors": []
+    },
+    {
+      "part": 117,
+      "first_winding": 17131667,
+      "last_winding": 17279353,
+      "counts": [
+        290,
+        574,
+        14,
+        0
+      ],
+      "count_digest": "203faf3dd63ba6f102ef813c7a6763343176cb396954b0c488d2b37f5e9daa2d",
+      "survivors": []
+    },
+    {
+      "part": 118,
+      "first_winding": 17279354,
+      "last_winding": 17427040,
+      "counts": [
+        291,
+        576,
+        11,
+        0
+      ],
+      "count_digest": "22f654c7c76c881a4e110d146ba0b036c37e81d19c36d892681e290f7b317b08",
+      "survivors": []
+    },
+    {
+      "part": 119,
+      "first_winding": 17427041,
+      "last_winding": 17574727,
+      "counts": [
+        292,
+        574,
+        9,
+        0
+      ],
+      "count_digest": "47b142af0ab93f23257a4e9a67e2a2ec5e59ac258cd2964a95bc9bc9caff3d05",
+      "survivors": []
+    },
+    {
+      "part": 120,
+      "first_winding": 17574728,
+      "last_winding": 17722414,
+      "counts": [
+        294,
+        582,
+        14,
+        0
+      ],
+      "count_digest": "c474c3ef17db22ce5fc042e3efe8eb1583ac3d8f01c5388bbfc822b0b5233d1d",
+      "survivors": []
+    }
+  ],
+  "survivors": [
+    {
+      "ordinal": 4677296508,
+      "winding": 14186947,
+      "sign": -1,
+      "prime_count": 2,
+      "strict_inside": true,
+      "whole_clock_box": true
+    },
+    {
+      "ordinal": 5223964525,
+      "winding": 15755088,
+      "sign": -1,
+      "prime_count": 2,
+      "strict_inside": true,
+      "whole_clock_box": true
+    },
+    {
+      "ordinal": 5172506638,
+      "winding": 15607834,
+      "sign": -1,
+      "prime_count": 3,
+      "strict_inside": true,
+      "whole_clock_box": true
+    }
+  ]
+}
