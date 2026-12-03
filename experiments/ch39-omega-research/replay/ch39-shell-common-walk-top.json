@@ -1,0 +1,149 @@
+{
+  "ordinal": 2852211511,
+  "degree_class_sizes": {
+    "10": 6,
+    "14": 3,
+    "16": 6,
+    "18": 4
+  },
+  "quotient": [
+    [
+      1,
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      2,
+      6,
+      4
+    ],
+    [
+      4,
+      3,
+      5,
+      4
+    ],
+    [
+      6,
+      3,
+      6,
+      3
+    ]
+  ],
+  "determinant": 30,
+  "half_first_counts": [
+    5,
+    7,
+    8,
+    9
+  ],
+  "nonzero_modular_cycles": {
+    "2": {
+      "preperiod": 1,
+      "period": 1,
+      "repeated_vector": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "3": {
+      "preperiod": 0,
+      "period": 2,
+      "repeated_vector": [
+        2,
+        1,
+        2,
+        0
+      ]
+    },
+    "5": {
+      "preperiod": 0,
+      "period": 2,
+      "repeated_vector": [
+        0,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "common_probabilities_at_every_positive_depth": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "common_depth_for_separate_band_approximations": {
+    "top": {
+      "first_all_sites_depth": 10,
+      "first_by_degree": {
+        "10": 10,
+        "14": 10,
+        "16": 10,
+        "18": 10
+      },
+      "witnesses_by_degree": {
+        "10": {
+          "paths": 357533990860,
+          "accept": 308232298287
+        },
+        "14": {
+          "paths": 486708926436,
+          "accept": 419594821268
+        },
+        "16": {
+          "paths": 532043208414,
+          "accept": 458677790392
+        },
+        "18": {
+          "paths": 577377490392,
+          "accept": 497760759515
+        }
+      }
+    },
+    "squared_top": {
+      "first_all_sites_depth": 10,
+      "first_by_degree": {
+        "10": 9,
+        "14": 10,
+        "16": 10,
+        "18": 10
+      },
+      "witnesses_by_degree": {
+        "10": {
+          "paths": 357533990860,
+          "accept": 265728999581
+        },
+        "14": {
+          "paths": 486708926436,
+          "accept": 361735329829
+        },
+        "16": {
+          "paths": 532043208414,
+          "accept": 395429002891
+        },
+        "18": {
+          "paths": 577377490392,
+          "accept": 429122675954
+        }
+      }
+    }
+  },
+  "replica_threshold": {
+    "top": {
+      "first_equal_depth_independent_replicas": 37,
+      "denominator": 137438953472,
+      "smallest_numerator": 118486984695,
+      "largest_numerator": 118486984695
+    },
+    "squared_top": {
+      "first_equal_depth_independent_replicas": 37,
+      "denominator": 137438953472,
+      "smallest_numerator": 102148373423,
+      "largest_numerator": 102148373423
+    }
+  }
+}
