@@ -1,0 +1,48 @@
+{
+  "ordinal": 2852211511,
+  "five_sites": [
+    0,
+    6,
+    9,
+    11,
+    14
+  ],
+  "local_clock_radius_turns": "1/100000",
+  "reference_difference_nanoturns": "[93.415232595477075 +/- 2.26e-17]",
+  "equal_known_scale": true,
+  "scale_cell_width": "1/1000",
+  "groups": [
+    {
+      "known_scale_closed": [
+        0,
+        5
+      ],
+      "lower_moment_change_per_difference_turn": "0.00369323",
+      "sufficient_per_site_error_strictly_below": "1.43434E-14"
+    },
+    {
+      "known_scale_closed": [
+        5,
+        10
+      ],
+      "lower_moment_change_per_difference_turn": "6.31979E-7",
+      "sufficient_per_site_error_strictly_below": "2.45441E-18"
+    },
+    {
+      "known_scale_closed": [
+        10,
+        15
+      ],
+      "lower_moment_change_per_difference_turn": "2.30800E-11",
+      "sufficient_per_site_error_strictly_below": "8.96361E-23"
+    },
+    {
+      "known_scale_closed": [
+        15,
+        20
+      ],
+      "lower_moment_change_per_difference_turn": "4.50544E-16",
+      "sufficient_per_site_error_strictly_below": "1.74977E-27"
+    }
+  ]
+}
