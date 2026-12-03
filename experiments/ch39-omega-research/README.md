@@ -239,6 +239,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 半格七回路的逐线平移平均能否在低能量下判定净指标 +3？ | 在光滑平行五线模型中，35 项平均同相亏损各至多 $1/44000$，且 $E<82$，即可恢复参考调和通量及净指标 $+3$。原加权作用预算为 $E_B<1394$。固定场的有限随机抽验有显式误接受界。 | [证明与精确复算](replay/ch39-translated-wilson-chiral-index.md) |
 | 原秩五 Wilson 作用能否替代正三指标的外加能量上界？ | 周与单位 Haar 归一的参考值为 1290。作用严格低于 1394 即推出无权能量低于 82。在平行五线分裂上，半格 55 项复迹及合并 Maxwell 残量仍须达标。同一作用允许逐边输运与参考相同、积分作用恰为 1290 的零指标离壳场。 | [证明与精确复算](replay/ch39-filtered-action-chiral-budget.md) |
 | 一般酉联络的完整格边与点态曲率帽能否确定连续净指标？ | 逐顶点酉对齐后用曲率控制三角形输运。原五线参考在每轴五等分、逐边误差至多 0.001 及已知曲率帽下确定连续净指标 +3。 | [有限格的丛同构判据](replay/ch39-curvature-cap-link-index.md) |
+| 有限曲率能量频谱和原 Wilson 作用能否锁定一般 $SU(5)$ 的连续手征指标？ | 作用至多 1290，完整边矩阵统一误差至多 0.001。坐标带宽 0、1、2 时，用迹零曲率改进后每轴 6、11、15 等分足以锁定连续净指标 +3。零指标非分裂场可等作用并复制任意指定有限图。 | [证明与见证](replay/ch39-finite-spectrum-chiral-resolution.md) · [有理数复算](replay/ch39-finite-spectrum-chiral-resolution.py) · [证书](replay/ch39-finite-spectrum-chiral-resolution.json) |
 | 有限标记格链识别一般酉丛需要多强的积分曲率限制？ | 固定曲率 L^p 预算在 p>3 时给出统一细格判据。p≤3 时，光滑平凡丛可逐边复制 +3 参考，复制曲率范数任意小。 | [临界曲率指数与复算](replay/ch39-critical-curvature-edge-index.md) |
 | 55 个可缩 Wilson 迹加精确无源 Yang–Mills 方程，能否识别连续净指标？ | 允许秩二块与不同拓扑扇区时，指标 0 与 6 均可在任意正误差内逼近原 55 项读数，两支能量同为 42+6√5<82。 | [解析反例与逐字证书](replay/ch39-source-free-holonomy-indices.md) |
 | 顶值穿出允许带的两个端点会不会同时失稳？ | 在所查 2400 纳周全段，四角与半径均局部稳定，能量为正，纯素数二保有严格优势。 | [五维曲率与真空能](replay/ch39-prime-two-stable-window.md) |

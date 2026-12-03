@@ -1,0 +1,317 @@
+{
+  "reference": {
+    "G": [
+      [
+        "4/5",
+        "-1/5",
+        "-1/5",
+        "-1/5"
+      ],
+      [
+        "-1/5",
+        "4/5",
+        "-1/5",
+        "-1/5"
+      ],
+      [
+        "-1/5",
+        "-1/5",
+        "4/5",
+        "-1/5"
+      ],
+      [
+        "-1/5",
+        "-1/5",
+        "-1/5",
+        "4/5"
+      ]
+    ],
+    "det_G": "1/5",
+    "coordinate_unit_face_area_squared": "3/5",
+    "rms_coefficient_squared": "9/16",
+    "curvature_comass_squared_in_turns": 15,
+    "pfaffians": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "index": 3,
+    "filtered_action": 1290
+  },
+  "weighted_action_upper": 1290,
+  "plain_energy_upper": "1290/17",
+  "matrix_error": "1/1000",
+  "bandwidth_rows": [
+    {
+      "coordinate_bandwidth": 0,
+      "translate_grid": 1,
+      "density_terms_per_offset": 1,
+      "fejer": {
+        "nonzero_coefficients": 1,
+        "average": 1,
+        "peak_at_zero": 1
+      },
+      "general_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "138424330000/3661449177",
+          "21547994613/569925250"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          37805,
+          37809
+        ],
+        "last_failing_N_squared": 36,
+        "least_sufficient_N": 7,
+        "passing_N_squared": 49,
+        "vertices": 2401,
+        "positive_marked_edges": 9604
+      },
+      "su5_trace_zero_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "128308180000/3661449177",
+          "23328758167809/665672692000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          35043,
+          35046
+        ],
+        "last_failing_N_squared": 25,
+        "least_sufficient_N": 6,
+        "passing_N_squared": 36,
+        "vertices": 1296,
+        "positive_marked_edges": 5184
+      }
+    },
+    {
+      "coordinate_bandwidth": 1,
+      "translate_grid": 2,
+      "density_terms_per_offset": 16,
+      "fejer": {
+        "nonzero_coefficients": 81,
+        "average": 1,
+        "peak_at_zero": 16
+      },
+      "general_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "425888881000/3661449177",
+          "19358583160353/166418173000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          116317,
+          116325
+        ],
+        "last_failing_N_squared": 100,
+        "least_sufficient_N": 11,
+        "passing_N_squared": 121,
+        "vertices": 14641,
+        "positive_marked_edges": 58564
+      },
+      "su5_trace_zero_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "385424281000/3661449177",
+          "8759641810089/83209086500"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          105265,
+          105273
+        ],
+        "last_failing_N_squared": 100,
+        "least_sufficient_N": 11,
+        "passing_N_squared": 121,
+        "vertices": 14641,
+        "positive_marked_edges": 58564
+      }
+    },
+    {
+      "coordinate_bandwidth": 2,
+      "translate_grid": 3,
+      "density_terms_per_offset": 81,
+      "fejer": {
+        "nonzero_coefficients": 625,
+        "average": 1,
+        "peak_at_zero": 81
+      },
+      "general_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "904996466000/3661449177",
+          "10284049428987/41604543250"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          247168,
+          247186
+        ],
+        "last_failing_N_squared": 225,
+        "least_sufficient_N": 16,
+        "passing_N_squared": 256,
+        "vertices": 65536,
+        "positive_marked_edges": 262144
+      },
+      "su5_trace_zero_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "813951116000/3661449177",
+          "147991095002217/665672692000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          222302,
+          222319
+        ],
+        "last_failing_N_squared": 196,
+        "least_sufficient_N": 15,
+        "passing_N_squared": 225,
+        "vertices": 50625,
+        "positive_marked_edges": 202500
+      }
+    },
+    {
+      "coordinate_bandwidth": 3,
+      "translate_grid": 4,
+      "density_terms_per_offset": 256,
+      "fejer": {
+        "nonzero_coefficients": 2401,
+        "average": 1,
+        "peak_at_zero": 256
+      },
+      "general_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "1575747085000/3661449177",
+          "71624858093781/166418173000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          430361,
+          430391
+        ],
+        "last_failing_N_squared": 400,
+        "least_sufficient_N": 21,
+        "passing_N_squared": 441,
+        "vertices": 194481,
+        "positive_marked_edges": 777924
+      },
+      "su5_trace_zero_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "1413888685000/3661449177",
+          "64267659933081/166418173000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          386155,
+          386182
+        ],
+        "last_failing_N_squared": 361,
+        "least_sufficient_N": 20,
+        "passing_N_squared": 400,
+        "vertices": 160000,
+        "positive_marked_edges": 640000
+      }
+    },
+    {
+      "coordinate_bandwidth": 4,
+      "translate_grid": 5,
+      "density_terms_per_offset": 625,
+      "fejer": {
+        "nonzero_coefficients": 6561,
+        "average": 1,
+        "peak_at_zero": 625
+      },
+      "general_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "2438140738000/3661449177",
+          "27706141073463/41604543250"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          665895,
+          665941
+        ],
+        "last_failing_N_squared": 625,
+        "least_sufficient_N": 26,
+        "passing_N_squared": 676,
+        "vertices": 456976,
+        "positive_marked_edges": 1827904
+      },
+      "su5_trace_zero_bound": {
+        "threshold_for_N_squared_rational_interval": [
+          "2185236988000/3661449177",
+          "397315768671033/665672692000"
+        ],
+        "outward_threshold_for_N_squared_in_thousandths": [
+          596822,
+          596864
+        ],
+        "last_failing_N_squared": 576,
+        "least_sufficient_N": 25,
+        "passing_N_squared": 625,
+        "vertices": 390625,
+        "positive_marked_edges": 1562500
+      }
+    }
+  ],
+  "reference_link_replays_at_constant_density_threshold": [
+    {
+      "N": 6,
+      "vertices": 1296,
+      "positive_marked_edges": 5184,
+      "positive_seam_edges": 864,
+      "plaquettes_checked_by_pinned_formula": 7776,
+      "trace_zero_phase_lifts_checked": 5184
+    },
+    {
+      "N": 7,
+      "vertices": 2401,
+      "positive_marked_edges": 9604,
+      "positive_seam_edges": 1372,
+      "plaquettes_checked_by_pinned_formula": 14406,
+      "trace_zero_phase_lifts_checked": 9604
+    }
+  ],
+  "periodic_nonsplit_trivial_bundle_witness": {
+    "q": 5,
+    "amplitude": 1,
+    "curvature_norm_factor_dx12_squared": "3",
+    "complex_fourier_coefficients": [
+      {
+        "frequency": [
+          -10,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "297/200"
+      },
+      {
+        "frequency": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "303/100"
+      },
+      {
+        "frequency": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "297/200"
+      }
+    ],
+    "alias_tail_m2": "297/100",
+    "alias_tail_m3": "0",
+    "canonical_real_double_commutator_on_rank_two_block": [
+      [
+        -4,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "index": 0,
+    "t_squared_at_equal_action_bracket": [
+      "43000/11817",
+      "43000/1717"
+    ]
+  }
+}
