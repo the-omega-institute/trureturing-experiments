@@ -20,6 +20,7 @@ def kind(a, b, c):
 
 def pair_flow(s, t):
     """A connected unit circulation for every attainable rational uniform target."""
+    s, t = Fraction(s), Fraction(t)
     if not 0 <= t < s <= 1:
         raise ValueError("Uniform ergodic feasibility requires 0 ≤ t < s ≤ 1")
     if (s, t) == (1, 0):
@@ -124,6 +125,8 @@ def faces_and_supports():
 
 
 def verify():
+    boundary = pair_flow(1, Fraction(1, 3))
+    assert read(periodic_word(boundary)) == boundary
     grid={Fraction(i,d) for d in range(1,13) for i in range(d+1)}
     tested=0
     maximum=0
