@@ -1,0 +1,21 @@
+{
+  "stable_first_clock_length": "0.98",
+  "positive_angle_nanoturns": [
+    "93.41522",
+    "93.41524"
+  ],
+  "prime_two_turns": [
+    "0.749",
+    "0.751"
+  ],
+  "spacing": "1e-22",
+  "fixed_coefficient_pair_count_upper": 80000000200000000000000400000001,
+  "angular_lower": "[2.00631574364770 +/- 3.96e-15]",
+  "radial_lower": "[9.96289824492684e-14 +/- 1.11e-29]",
+  "prime_gap_lower": "[301.806377768235 +/- 2.04e-13]",
+  "exact_a_absolute_upper": "[1.25974222072158e-14 +/- 3.02e-29]",
+  "exact_c_absolute_upper": "[4.88664741706644 +/- 9.89e-16]",
+  "box_measure": "49/1250000000000000000",
+  "one_common_action_lower_density": "49/100000000250000000000000500000001250000000000000000",
+  "approximate_lower": 4.89999998775e-49
+}
