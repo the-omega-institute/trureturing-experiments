@@ -24,6 +24,8 @@ python3 ch39-coherent-intrinsic-weights.py
 
 ## 统一问题研究图谱
 
+**Q1 的重 Dirac 阈值。** 从已通过九质量窗口的 $a=2.45184315645915346$ 分支出发，逐态开启两圈跑动后，三条规范残差仍数值闭合。只改低侧跑动与采用固定高参照时，最重的 $E$ 态分别在延拓权重 0.08142968 和 0.05572036 越过质量上限。两种方案的终点另有最重的 $X$ 态超限。[假设、结果与复算](standalone/ch39-physical-gauge-root-dirac-decoupling/README.md)
+
 **Q1–Q3 的统一三次响应。** 原十九点接地壳的完整六维 Omega 字符、物理重荷与 Dirac 维数，配上额外的均方极小公设，在 49 个代数角点唯一确定同一首一三次式。首枚、参考与留出实际零点上均有三个正谱方向。指定重质量读出后，新系数改变分裂比，但保持各多重态质量的几何平均数，三枚的规范投影均低于原锁定支所需比值。 [证明、区间证书与复算](standalone/ch39-finite-cubic-selector/README.md)
 
 截至 2026 年 11 月 26 日，书中这组四问的现行节号为 §33.9，源码和问题编号沿用 ch39。下图按每个问题的交付物计数。[书中四问](https://github.com/the-omega-institute/trureturing-books/blob/884e2b35cf9b4309568b0c0f0f76d3080f21d004/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability)
