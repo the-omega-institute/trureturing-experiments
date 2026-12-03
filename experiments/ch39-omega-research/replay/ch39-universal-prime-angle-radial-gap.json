@@ -1,0 +1,25 @@
+{
+  "bound_ticks": 679100,
+  "ticks_per_turn": 100000000000000,
+  "minimum_temperature": "29/21",
+  "witness_ordinal": 412,
+  "witness_prime": 2,
+  "witness_positive_angle_lower_ticks": 678900,
+  "witness_slope_upper": "[-6.20008972485516554e-13 +/- 2.84e-31]",
+  "phase_cells_by_depth": {
+    "7": 128,
+    "8": 218,
+    "9": 428,
+    "6": 84,
+    "4": 42,
+    "5": 60,
+    "3": 28,
+    "2": 20,
+    "1": 18,
+    "0": 694
+  },
+  "force_numerator_lower": "[9.04220265149588478e-7 +/- 3.97e-25]",
+  "normalized_radial_gap_lower": "[5.53284159900575487e-15 +/- 2.13e-33]",
+  "minkowski_ads_necessary_depth_GeV4": "[1.84428053300191829e+49 +/- 7.06e+30]",
+  "BF_necessary_depth_GeV4": "[1.55307834358056277e+49 +/- 1.13e+31]"
+}
