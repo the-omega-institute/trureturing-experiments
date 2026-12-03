@@ -1,0 +1,81 @@
+{
+  "dual_rank_on_ray_at_u_minus_one_and_t_squared_one_half": 3,
+  "first_positive_zeta_zero": {
+    "full_strip_counts": [
+      0,
+      1
+    ],
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "height_denominator": 1125899906842624,
+    "height_ticks": [
+      15914285720325187,
+      15914285720325188
+    ],
+    "ordinal": 1,
+    "refined_height": [
+      "14134725141734693790457251983562470270784257115",
+      "14134725141734693790457251983562470270784257116",
+      45
+    ]
+  },
+  "frame_and_phase_covariance": true,
+  "grounded_pole_full_degrees": true,
+  "hermitian_reverse_and_vacuum_unitarity": true,
+  "identity_at_origin": true,
+  "matter_matrix_comparisons": 2160,
+  "oriented_edge_count": 270,
+  "site_count": 19,
+  "source_pin": "ad295515918240fc9a79257c8d428bd4bb870049",
+  "tested_height_signs": [
+    1,
+    -1
+  ],
+  "weights_with_multiplicity": {
+    "S_source_exterior_square": [
+      -4,
+      -4,
+      1,
+      1,
+      -4,
+      1,
+      1,
+      1,
+      1,
+      6
+    ],
+    "T_target_dual": [
+      4,
+      4,
+      -1,
+      -1,
+      4,
+      -1,
+      -1,
+      -1,
+      -1,
+      -6
+    ],
+    "chi_target_fundamental": [
+      -4,
+      -4,
+      1,
+      1,
+      -4,
+      1,
+      1,
+      1,
+      1,
+      6
+    ],
+    "psi_source_dual": [
+      2,
+      2,
+      2,
+      -3,
+      -3
+    ]
+  }
+}
