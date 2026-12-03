@@ -1,0 +1,100 @@
+{
+  "arithmetic": {
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "precision_bits": 160
+  },
+  "prime": 19,
+  "isolated_prime_power": 6859,
+  "relative_smoothing_support": [
+    "-1/3500",
+    "1/3500"
+  ],
+  "positive_packet_rational_enclosure": [
+    "8.833030",
+    "8.833604"
+  ],
+  "sinc_scale": 14000,
+  "frequency": "[8.83331693749932138002708229566356061 +/- 1.72e-36]",
+  "pole": "[82.8311545100164295902012297545441236 +/- 1.27e-35]",
+  "prime_signal_magnitude": "[165.912435252557777231610619716749882 +/- 4.69e-34]",
+  "archimedean_term": {
+    "endpoint_integers": [
+      -12076237620,
+      -12072787758
+    ],
+    "unit": "10^-12"
+  },
+  "full_paired_sum": {
+    "endpoint_integers": [
+      -83093356981,
+      -83093353530
+    ],
+    "unit": "10^-9"
+  },
+  "finite_critical_line_verification_used_through": 1099511627776,
+  "full_strip_tail_upper": "1.2e-16",
+  "cutoffs": {
+    "131072": {
+      "positive_zero_count": 186614,
+      "absolute_tail_upper": {
+        "endpoint_integers": [
+          19880905025226,
+          19880905025227
+        ],
+        "unit": "10^-12"
+      },
+      "paired_raw_sum": {
+        "endpoint_integers": [
+          -102974263,
+          -63212448
+        ],
+        "unit": "10^-6"
+      },
+      "paired_pole_and_arch_corrected_signal": {
+        "endpoint_integers": [
+          146031530,
+          185793341
+        ],
+        "unit": "10^-6"
+      }
+    },
+    "262144": {
+      "positive_zero_count": 402145,
+      "absolute_tail_upper": {
+        "endpoint_integers": [
+          2650422918688,
+          2650422918689
+        ],
+        "unit": "10^-12"
+      },
+      "paired_raw_sum": {
+        "endpoint_integers": [
+          -85743780,
+          -80442930
+        ],
+        "unit": "10^-6"
+      },
+      "paired_pole_and_arch_corrected_signal": {
+        "endpoint_integers": [
+          163262012,
+          168562859
+        ],
+        "unit": "10^-6"
+      }
+    }
+  },
+  "uniform_marked_real_coefficient": {
+    "max_C": "1/2097152",
+    "density_L1_error_upper": "15/4081",
+    "real_coefficient_per_mean_lower": "13/3000"
+  },
+  "direct_low_height_check": {
+    "height": 2048,
+    "number_of_directly_summed_positive_ordinates": 1561,
+    "first_excluded_height": "[2048.45409406616111239330610398586322 +/- 3.19e-33]",
+    "positive_orientation_real": "[-23.9355709382395628960847446308131711 +/- 3.08e-35]",
+    "positive_orientation_imaginary": "[40.5021599706853306604789371266021037 +/- 2.05e-35]",
+    "paired_real_sum": "[-47.8711418764791257921694892616263423 +/- 3.85e-35]"
+  }
+}
