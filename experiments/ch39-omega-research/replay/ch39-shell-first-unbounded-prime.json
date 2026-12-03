@@ -1,0 +1,121 @@
+{
+  "degrees": [
+    10,
+    14,
+    16,
+    18
+  ],
+  "mod3": {
+    "states": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "preperiod": 1
+  },
+  "mod5": {
+    "states": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        4,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4,
+        2
+      ]
+    ],
+    "preperiod": 1
+  },
+  "mod8": {
+    "states": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        6,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        2,
+        0
+      ],
+      [
+        4,
+        4,
+        6,
+        0
+      ]
+    ],
+    "preperiod": 3
+  },
+  "smallest_prime_with_arbitrary_precision_at_bounded_replica_count": 7,
+  "dyadic_depth_37_minimum_arbitrary_positive_length_replicas": 18,
+  "witness_lengths": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    5,
+    5
+  ],
+  "product_mod_2pow39": [
+    0,
+    274877906944,
+    0,
+    0
+  ],
+  "dyadic_37_target_numerators": {
+    "top": 118486984695,
+    "squared_top": 102148373423
+  }
+}
