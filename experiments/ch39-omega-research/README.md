@@ -1412,6 +1412,8 @@ python3 ch39-proton-all-vacua-floor.py
 - [7] Q3 的两槽有限完成式固定参考零点 2,852,211,511、主联络及二次读法。四场插入采用无量纲格点归一。质子寿命仍需动力学时序与连续统匹配。[逐背景证明与整数外代数复算][map-finite-qqql]
 - [8] Q4 的一圈物质块含两复标量与一矢量型 Dirac 场，取最小耦合、匹配的平直外谱、同一十八模质量谱和归一正热时权。洛伦兹自旋二传播与绝对牛顿尺度仍待从作用推出。[带号热系数与第 1、35、36 枚实际零点证书][map-paired-heat]
 
+原双角磁性三次差的正谱投影在首枚实际零点给出正定的二维角向度量。双角四单形与同一高度曲线的四单形分别有六次和十次体积上界，两种处方均有严格正的有限外在体积见证。[Q4 的度量、证明与复算](replay/ch39-magnetic-cubic-projector-metric.md)
+
 [map-shell]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-shell-clock-holonomy.py
 [map-flux]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-flux-origin-integral.md
 [map-flux-receipt]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-flux-origin-integral.json
