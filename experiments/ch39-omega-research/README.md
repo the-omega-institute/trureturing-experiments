@@ -183,6 +183,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 给顶输入一张可任意选项的有限表够吗？ | 对每个固定表长，即使逐容差重选整张表，能近似交汇的实际零点上密度也随误差收紧一致趋零。每个固定正容差可由充分细的有限表覆盖。 | [有限顶输入的密度界](replay/ch39-finite-top-menu.md) |
 | 反射符号能从原贝伦德壳的实际弦计数中读取吗？ | 724、804 两种弦的顺序各有 18 条路径。补上两份极点，38 态可保留各符号内的三循环热迹。 | [壳路径符号](replay/ch39-shell-two-arm-sign-register.md) · [整数枚举](replay/ch39-shell-two-arm-sign-register.json) |
 | 单条球壳闭路能读取哪一阶差钟？ | 37 的范数赋值把单路纯差钟限制为偶次，四步实现平方。两条带标签的三角干涉强度恢复一次相位。 | [闭路与干涉](replay/ch39-shell-clock-holonomy.md) · [整数证书](replay/ch39-shell-clock-holonomy.json) |
+| 原双钟能在固定极点的单个中性三重态上生成三代 CP 吗？ | 三循环保留 270 条有向边的两钟指数和 Berry 输运。三个素能级各含三条互异特征线，共同左空间内任意协变汤川对的 Gram 交换子为零。 | [书面证明](replay/ch39-grounded-triplet-cp.md) · [整数证书](replay/ch39-grounded-triplet-cp.json) |
 | 原跳跃矩阵的局部矩能区分差钟的方向吗？ | 四种弦符号下，两个镜像站的三次矩之和与差读出余弦和正弦。在所有有限非负谱参数上成立。 | [局部三次矩](replay/ch39-shell-local-cubic-clock.md) · [全部站点](replay/ch39-shell-local-cubic-clock.json) |
 | 原连接固定时能否同时恢复两只钟？ | 单位边幅下五个带站点标签的三次矩确定任意两钟，两组反演的行列式在整环面上都远离零。 | [固定连接反演](replay/ch39-shell-untwisted-clock.md) · [全域围证](replay/ch39-shell-untwisted-clock.json) |
 | 改变传播尺度后三步还够吗？ | 在无量纲尺度 13，全部十九个三步读数共同丢失恰一对共轭钟值。站点零的四步读数将它们分开。 | [返回阶数与反例](replay/ch39-shell-clock-transfer-map.md) · [区间与矩阵复算](replay/ch39-shell-clock-transfer-map.json) |
