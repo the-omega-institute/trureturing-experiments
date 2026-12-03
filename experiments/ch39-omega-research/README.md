@@ -246,6 +246,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 一般酉联络的完整格边与点态曲率帽能否确定连续净指标？ | 逐顶点酉对齐后用曲率控制三角形输运。原五线参考在每轴五等分、逐边误差至多 0.001 及已知曲率帽下确定连续净指标 +3。 | [有限格的丛同构判据](replay/ch39-curvature-cap-link-index.md) |
 | 有限曲率能量频谱和原 Wilson 作用能否锁定一般 $SU(5)$ 的连续手征指标？ | 作用至多 1290，完整边矩阵统一误差至多 0.001。坐标带宽 0、1、2 时，用迹零曲率改进后每轴 6、11、15 等分足以锁定连续净指标 +3。零指标非分裂场可等作用并复制任意指定有限图。 | [证明与见证](replay/ch39-finite-spectrum-chiral-resolution.md) · [有理数复算](replay/ch39-finite-spectrum-chiral-resolution.py) · [证书](replay/ch39-finite-spectrum-chiral-resolution.json) |
 | 实际零点的互补小方环配对能否读出一般固定秩五场的连续净指标？ | 每基点六个实混合迹，给出含有序输运、读数和 Haar 求积的显式半整数误差判据。首八枚正零点的四素数基点回放原常曲率 +3 场和非对易 −3 场。 | [证明](replay/ch39-mixed-plaquette-index.md) · [Arb 复算](replay/ch39-mixed-plaquette-index.py) · [证书](replay/ch39-mixed-plaquette-index.json) |
+| 能否用有限实际 ζ 零点正权规则统一测量四素数 Haar 矩？ | 首 512 枚内的 89 个基点精确覆盖三值频率立方及四对二倍轴频率；有理权复矩误差小于 4e-14，非恒定混合方环场的总误差小于 0.258171。 | [证明](replay/ch39-positive-zeta-quadrature.md) · [Arb 复算](replay/ch39-positive-zeta-quadrature.py) · [证书](replay/ch39-positive-zeta-quadrature.json) |
 | 有限标记格链识别一般酉丛需要多强的积分曲率限制？ | 固定曲率 L^p 预算在 p>3 时给出统一细格判据。p≤3 时，光滑平凡丛可逐边复制 +3 参考，复制曲率范数任意小。 | [临界曲率指数与复算](replay/ch39-critical-curvature-edge-index.md) |
 | 55 个可缩 Wilson 迹加精确无源 Yang–Mills 方程，能否识别连续净指标？ | 允许秩二块与不同拓扑扇区时，指标 0 与 6 均可在任意正误差内逼近原 55 项读数，两支能量同为 42+6√5<82。 | [解析反例与逐字证书](replay/ch39-source-free-holonomy-indices.md) |
 | 原 Wilson 动能预算能否排除普通 YM 的荷三冒泡反例？ | 泡外光滑趋于参考曲率帧时每单位净点荷至少增加 34√5；指标 0 与 6 的两支下极限至少 1290+102√5>1394。单单位失荷及由原动力学导出参考极限仍开放。 | [缺陷不等式与有限复算](replay/ch39-filtered-action-bubble-defect.md) |
