@@ -1,0 +1,2580 @@
+{
+  "base_commit": "d94ab855c99fab8971faa754b5e2d63636e21bea",
+  "input_sha256": {
+    "ch39-gauge-invariant-chiral-index.md": "a0d0e846e2f3087671541821532df2321a6467fe1349792b57ac372ac5c503a0",
+    "ch39-gauge-invariant-chiral-index.py": "52fc1f0dbfc9634480d6acf3ab01affaeb9564496130123391dc50330839fb3b",
+    "ch39-five-step-orientation-loop.py": "7dd54272e12009159946affc774989eca4bb9e764a7c04b2a430eadfc6e7a4c1",
+    "ch39-three-chiral-vectorlike-resonance-extension.md": "bba3e362f5f45a8d83ab198795a224f6fadb0bd898b4f45d4b4ad252609b2016",
+    "ch39-yang-mills-flux-lift-gap.md": "ae02f5b4e259fa8d555d29b49ee37fd6a6bcfcc0b254e298f10aaa733b13e605",
+    "ch39-cyclic-serre-integer-phase-bubbling.md": "b740378480da9a87d731b8f20257524b68c6e1cf99b6c32035fe8bb95b7c418b",
+    "ch39-cyclic-serre-integer-phase-bubbling.py": "8a9e6487c57381a70ee6347367d1a036a3562f4c2f0c0ec9b75510edc7232ef9"
+  },
+  "reference_flux_frame": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      3
+    ],
+    [
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      -3
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "reference_pfaffians": [
+    0,
+    0,
+    3,
+    0,
+    0
+  ],
+  "reference_line_energies": [
+    3,
+    15,
+    18,
+    3,
+    3
+  ],
+  "reflection_orientation": -1,
+  "flat_pair_character_exponents_mod_5": [
+    [
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "reflected_first_character_mod_5": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "midpoint_flat_twist_turns": [
+    "0",
+    "0",
+    "1/12",
+    "1/6"
+  ],
+  "noncontractible_e1_trace_gap": "(5 - sqrt(5))/10",
+  "physical_rank_two_charges": [
+    -3,
+    3
+  ],
+  "physical_net_indices": [
+    0,
+    6
+  ],
+  "exact_energy_coefficients_in_1_sqrt5": [
+    42,
+    6
+  ],
+  "energy_strict_upper_bound": 82,
+  "graph": {
+    "vertex_count": 16,
+    "positive_marked_edge_count": 80,
+    "bubble_coordinates": [
+      "1/11",
+      "2/11",
+      "3/11",
+      "4/11"
+    ],
+    "physical_distance_to_graph_lower_bound": "1/(11*sqrt(2))"
+  },
+  "word_count": 55,
+  "word_records": {
+    "P^0Q12": {
+      "letters": [
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        0,
+        6,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^0Q13": {
+      "letters": [
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        2,
+        6,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^0Q14": {
+      "letters": [
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        6,
+        2,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^0Q23": {
+      "letters": [
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        2,
+        6,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^0Q24": {
+      "letters": [
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        6,
+        2,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^0Q34": {
+      "letters": [
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        6,
+        2,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^1": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        3,
+        4,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        -1,
+        2,
+        0,
+        0
+      ]
+    },
+    "P^1Q12": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        3,
+        2,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        3
+      ]
+    },
+    "P^1Q13": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        5,
+        2,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -1
+      ]
+    },
+    "P^1Q14": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        1,
+        6,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        3,
+        -1,
+        -1
+      ]
+    },
+    "P^1Q23": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        5,
+        2,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -1
+      ]
+    },
+    "P^1Q24": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        1,
+        6,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        3,
+        -1,
+        -1
+      ]
+    },
+    "P^1Q34": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        1,
+        6,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        3,
+        -1,
+        -1
+      ]
+    },
+    "P^2": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        6,
+        0,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^2Q12": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        6,
+        6,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^2Q13": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        4,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        0,
+        6,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^2Q14": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        4,
+        2,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^2Q23": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        2,
+        2,
+        4,
+        2,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        0,
+        6,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^2Q24": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        2
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        4,
+        2,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^2Q34": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        2,
+        4,
+        2,
+        2,
+        6
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^3": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        1,
+        4,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        0,
+        2
+      ]
+    },
+    "P^3Q12": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        5,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        1,
+        2,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        1
+      ]
+    },
+    "P^3Q13": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        5,
+        3,
+        3,
+        3,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        3,
+        2,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        3
+      ]
+    },
+    "P^3Q14": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        3,
+        5,
+        3,
+        3,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        7,
+        6,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "P^3Q23": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        3,
+        3,
+        5,
+        3,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        3,
+        2,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        3
+      ]
+    },
+    "P^3Q24": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        3,
+        3,
+        3,
+        5,
+        3
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        7,
+        6,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "P^3Q34": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      "reference_exponents_mod_8": [
+        3,
+        7,
+        6,
+        3,
+        5
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "P^4": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        4,
+        0,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^4Q12": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        6,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        4,
+        6,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^4Q13": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        6,
+        4,
+        4,
+        4,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        6,
+        6,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^4Q14": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        4,
+        6,
+        4,
+        4,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        2,
+        2,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^4Q23": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        4,
+        4,
+        6,
+        4,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        6,
+        6,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^4Q24": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        4
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        2,
+        2,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^4Q34": {
+      "letters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        6
+      ],
+      "reference_exponents_mod_8": [
+        4,
+        2,
+        2,
+        4,
+        4
+      ],
+      "five_times_reference_trace": [
+        -3,
+        0,
+        2,
+        0
+      ]
+    },
+    "P^-3": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        7,
+        4,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        -1,
+        -2,
+        0,
+        0
+      ]
+    },
+    "P^-3Q12": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -3,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        7,
+        2,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -3
+      ]
+    },
+    "P^-3Q13": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -1,
+        -3,
+        -3,
+        -3,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        1,
+        2,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        1
+      ]
+    },
+    "P^-3Q14": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -3,
+        -1,
+        -3,
+        -3,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        5,
+        6,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -3,
+        -1,
+        1
+      ]
+    },
+    "P^-3Q23": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -3,
+        -3,
+        -1,
+        -3,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        1,
+        2,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -1,
+        1,
+        1
+      ]
+    },
+    "P^-3Q24": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -1,
+        -3
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        5,
+        6,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -3,
+        -1,
+        1
+      ]
+    },
+    "P^-3Q34": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -3,
+        -3,
+        -3,
+        -3,
+        -3,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        5,
+        5,
+        6,
+        5,
+        3
+      ],
+      "five_times_reference_trace": [
+        0,
+        -3,
+        -1,
+        1
+      ]
+    },
+    "P^-2": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        2,
+        0,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^-2Q12": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        0,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        0,
+        2,
+        6,
+        0,
+        0
+      ],
+      "five_times_reference_trace": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^-2Q13": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        0,
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        4,
+        6,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^-2Q14": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        -2,
+        0,
+        -2,
+        -2,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        0,
+        2,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^-2Q23": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        -2,
+        -2,
+        0,
+        -2,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        4,
+        6,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        -2,
+        0
+      ]
+    },
+    "P^-2Q24": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        -2,
+        -2,
+        -2,
+        0,
+        -2
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        0,
+        2,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^-2Q34": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        0
+      ],
+      "reference_exponents_mod_8": [
+        6,
+        0,
+        2,
+        6,
+        2
+      ],
+      "five_times_reference_trace": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "P^-1": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        5,
+        4,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        -1,
+        0,
+        0,
+        -2
+      ]
+    },
+    "P^-1Q12": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        2,
+        -1,
+        -2
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        1,
+        5,
+        2,
+        1,
+        7
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -1
+      ]
+    },
+    "P^-1Q13": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        7,
+        2,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -3
+      ]
+    },
+    "P^-1Q14": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        1,
+        4,
+        -1,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        3,
+        6,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        -1,
+        -1
+      ]
+    },
+    "P^-1Q23": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        3,
+        -2,
+        -3
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        7,
+        2,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        1,
+        -3
+      ]
+    },
+    "P^-1Q24": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        2,
+        4,
+        -2,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        3,
+        6,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        -1,
+        -1
+      ]
+    },
+    "P^-1Q34": {
+      "letters": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        3,
+        4,
+        -3,
+        -4
+      ],
+      "cover_displacement_in_half_steps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "twice_area_before_rescaling": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "reference_exponents_mod_8": [
+        7,
+        3,
+        6,
+        7,
+        1
+      ],
+      "five_times_reference_trace": [
+        0,
+        1,
+        -1,
+        -1
+      ]
+    }
+  }
+}
