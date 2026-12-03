@@ -235,6 +235,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 不逐线测量时，能否从规范不变迹识别光滑分裂背景的正三指标？ | 在半格上 55 个归一复迹、能量小于 82 及总 Maxwell 残量至多 0.04337 给出有误差的判据。 | [五边形扇区的有限 Fourier 读出](replay/ch39-gauge-invariant-chiral-index.md) |
 | 第四问的六个非实频率加一个静态 TT 读数能否辨认无质量极点？ | 共用零接触项的两套正谱在七点严格相同。一套有留数 20 的双偏振无质量极点，另一套只有严格有隙的连续谱。树级目标的精确正谱饱和值仍能强制零质量支撑。 | [证明](replay/ch39-seven-frequency-gravity-spectra.md) · [复算](replay/ch39-seven-frequency-gravity-spectra.py) · [有理数据](replay/ch39-seven-frequency-gravity-spectra.json) |
 | 平移平均的 55 项复迹能否在光滑五线分裂上无残量先验地识别正三指标？ | 半格的连续 Haar 均值逐项复数误差至多 $10^{-11}$，且总曲率能量 $E<82$，则净指标必为 $+3$。能量 82 有精确同迹的指标 $-9$ 见证。 | [连续通量与显式整数解码界](replay/ch39-averaged-traces-chiral-index.md) |
+| 能否用实际 ζ 零点的四素数基点从固定光滑场读出手征，并给全体场共同截止号？ | 固定场的 55 项经验均值在原弧钟正测度窗内仍趋 Haar。前八枚实际零点的单 Fourier 模式场，55 项最大合并误差小于 2.281 × 10⁻¹²。任意有限前缀都存在一个指标零、任意小能量的共同场精确复制全部目标闭路。 | [书面证明](replay/ch39-prime-basepoint-chiral.md) · [Arb 复算](replay/ch39-prime-basepoint-chiral.py) · [证书](replay/ch39-prime-basepoint-chiral.json) |
 | 半格七回路的逐线平移平均能否在低能量下判定净指标 +3？ | 在光滑平行五线模型中，35 项平均同相亏损各至多 $1/44000$，且 $E<82$，即可恢复参考调和通量及净指标 $+3$。原加权作用预算为 $E_B<1394$。固定场的有限随机抽验有显式误接受界。 | [证明与精确复算](replay/ch39-translated-wilson-chiral-index.md) |
 | 原秩五 Wilson 作用能否替代正三指标的外加能量上界？ | 周与单位 Haar 归一的参考值为 1290。作用严格低于 1394 即推出无权能量低于 82。在平行五线分裂上，半格 55 项复迹及合并 Maxwell 残量仍须达标。同一作用允许逐边输运与参考相同、积分作用恰为 1290 的零指标离壳场。 | [证明与精确复算](replay/ch39-filtered-action-chiral-budget.md) |
 | 一般酉联络的完整格边与点态曲率帽能否确定连续净指标？ | 逐顶点酉对齐后用曲率控制三角形输运。原五线参考在每轴五等分、逐边误差至多 0.001 及已知曲率帽下确定连续净指标 +3。 | [有限格的丛同构判据](replay/ch39-curvature-cap-link-index.md) |
