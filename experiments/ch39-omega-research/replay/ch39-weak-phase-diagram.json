@@ -1,0 +1,15 @@
+{
+  "source": "4f26411ee64dd6cc647955e9f1d18a0c9eabb567",
+  "b_in_pi_units": 3,
+  "boundary_variable": "w=v^2",
+  "central_inclusive_upper": "b/(2 lambda_H)",
+  "parallel_inclusive_lower": "2 b/g^2",
+  "critical_quartic": "g^2/4",
+  "central_energy": "b^2/g^2 + lambda_H w^2",
+  "parallel_energy": "2 b^2/g^2",
+  "split_trial_energy_change": "2(w-2b/g^2) t^2 integral|f|^2 + (4/g^2)t^4 integral|f|^4",
+  "critical_one_sided_slopes_in_w": [
+    "b",
+    "0"
+  ]
+}
