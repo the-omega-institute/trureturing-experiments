@@ -1,0 +1,28 @@
+{
+  "propagation_range": [
+    0,
+    20
+  ],
+  "additional_quartic_site": 0,
+  "ambiguous_bands": [
+    {
+      "enclosing_interval": [
+        "636683833/100000000",
+        "649935631/100000000"
+      ],
+      "cells": 158,
+      "sign": 1,
+      "absolute_quartic_gap_per_abs_sin_x_lower": "[3.028581842e-5 +/- 3.87e-15]"
+    },
+    {
+      "enclosing_interval": [
+        "1275266971/100000000",
+        "659664319/50000000"
+      ],
+      "cells": 256,
+      "sign": -1,
+      "absolute_quartic_gap_per_abs_sin_x_lower": "[5.545295682e-12 +/- 2.22e-22]"
+    }
+  ],
+  "scale_readout": "second moment at site zero"
+}
