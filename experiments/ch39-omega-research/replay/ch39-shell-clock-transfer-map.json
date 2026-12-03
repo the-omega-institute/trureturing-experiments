@@ -1,0 +1,25 @@
+{
+  "dimensionless_spectral_parameter": 13,
+  "real_determinant": "[-7.78521546650084792e-32 +/- 2.31e-50]",
+  "conjugate_ambiguity_representative": [
+    [
+      "[-0.990983027006268735 +/- 6.47e-20]",
+      "[0.133987462792206237 +/- 4.49e-19]"
+    ],
+    [
+      "[0.0771129026082134537 +/- 1.63e-21]",
+      "[0.997022366976456645 +/- 3.96e-19]"
+    ]
+  ],
+  "site_zero_fourth_moment_difference": "[-2.80931186583807360e-12 +/- 2.96e-30]",
+  "rank_three_even_system_on_sites": [
+    11,
+    14,
+    6
+  ],
+  "additional_odd_sites": [
+    0,
+    9
+  ],
+  "ambiguity_removed_by_site_zero_fourth_moment": true
+}

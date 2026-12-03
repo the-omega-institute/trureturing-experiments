@@ -179,6 +179,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 单条球壳闭路能读取哪一阶差钟？ | 37 的范数赋值把单路纯差钟限制为偶次，四步实现平方。两条带标签的三角干涉强度恢复一次相位。 | [闭路与干涉](replay/ch39-shell-clock-holonomy.md) · [整数证书](replay/ch39-shell-clock-holonomy.json) |
 | 原跳跃矩阵的局部矩能区分差钟的方向吗？ | 四种弦符号下，两个镜像站的三次矩之和与差读出余弦和正弦。在所有有限非负谱参数上成立。 | [局部三次矩](replay/ch39-shell-local-cubic-clock.md) · [全部站点](replay/ch39-shell-local-cubic-clock.json) |
 | 原连接固定时能否同时恢复两只钟？ | 单位边幅下五个带站点标签的三次矩确定任意两钟，两组反演的行列式在整环面上都远离零。 | [固定连接反演](replay/ch39-shell-untwisted-clock.md) · [全域围证](replay/ch39-shell-untwisted-clock.json) |
+| 改变传播尺度后三步还够吗？ | 在无量纲尺度 13，全部十九个三步读数共同丢失恰一对共轭钟值。站点零的四步读数将它们分开。 | [返回阶数与反例](replay/ch39-shell-clock-transfer-map.md) · [区间与矩阵复算](replay/ch39-shell-clock-transfer-map.json) |
 | 从实际外支零点的五个返回量能读回多小的差钟？ | 每站绝对误差至多 10⁻¹⁶ 时，反演给 93.41296 至 93.41751 纳周，落在精确规范交汇带内。 | [实际零点的反演](replay/ch39-shell-actual-clock-roundtrip.md) · [误差区间](replay/ch39-shell-actual-clock-roundtrip.json) |
 | 在已知正外角带内，差钟至少要提供几位才能普遍补偿短线力？ | 角力容差 10⁻¹⁸ 时，至少 26 位；29 位等分和中点标定足够。 | [有限位数](replay/ch39-outer-angle-readout-bits.md) · [区间证书](replay/ch39-outer-angle-readout-bits.json) |
 | 作用强度自身舍入后二进预算怎样分配？ | 在具名外支零点，44 位角与 60 位力读数、72 位强度足以让五个力残差小于 10⁻¹⁸，并保留正定 Hessian。 | [五个有限读数](replay/ch39-finite-four-force-readout.md) · [区间预算](replay/ch39-finite-four-force-readout.json) |
