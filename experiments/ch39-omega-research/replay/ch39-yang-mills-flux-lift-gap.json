@@ -1,0 +1,36 @@
+{
+  "reference_energy": 42,
+  "original_index": 3,
+  "small_lift_minima": {
+    "12": -13,
+    "14": -15,
+    "8": -11
+  },
+  "first_competitor": "42 + 8*N^4 - 22*N^2",
+  "witness_transfer": [
+    -1,
+    0,
+    1,
+    -1,
+    0,
+    -1
+  ],
+  "examples": {
+    "2": {
+      "minimum_competing_energy": 82,
+      "competing_index": -9
+    },
+    "3": {
+      "minimum_competing_energy": 492,
+      "competing_index": -24
+    },
+    "4": {
+      "minimum_competing_energy": 1738,
+      "competing_index": -45
+    },
+    "8": {
+      "minimum_competing_energy": 31402,
+      "competing_index": -189
+    }
+  }
+}
