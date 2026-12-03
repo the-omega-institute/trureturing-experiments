@@ -1,0 +1,13 @@
+{
+  "angle_nanoturns": [
+    "93.405",
+    "93.423"
+  ],
+  "tilted_variance_upper": "[1.2631293102083851 +/- 2.44e-17]",
+  "thermal_negative_curvature_cap": "[0.49983875588142195 +/- 2.33e-18]",
+  "pure_prime_angular_stiffness_lower": "[3.7567808441183507 +/- 2.14e-17]",
+  "eligible_primes": 38,
+  "force_tolerance": "1e-18",
+  "conditional_fraction_upper": "[1.1238936838964264e-6 +/- 9.78e-24]",
+  "actual_zero_density_upper": "[3.9650968940575962e-17 +/- 4.07e-34]"
+}
