@@ -1,0 +1,32 @@
+{
+  "source": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "positive_fluxes_only": true,
+  "prime": 19,
+  "zeros": 1561,
+  "height": 2048,
+  "bessel_degree": 160,
+  "exp_degree": 220,
+  "thresholds": [
+    {
+      "inverse_temperature": "1/4",
+      "strict_threshold_times_10000": [
+        5667647,
+        5667650
+      ]
+    },
+    {
+      "inverse_temperature": "1",
+      "strict_threshold_times_10000": [
+        4580375,
+        4580378
+      ]
+    },
+    {
+      "inverse_temperature": "4",
+      "strict_threshold_times_10000": [
+        4214677,
+        4214680
+      ]
+    }
+  ]
+}
