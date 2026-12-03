@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 反射奇三次磁壳的三个正模能否给出原分裂规范阈值？ | 首枚、参考与留出零点的有效质量比分别约为 42.7232、2.04914、2.03615，原能标要求约 21698.48。计入耦合轻场跑动后，三个投影余差均严格大于 3.3056。 | [分支前提与复算](standalone/ch39-reflection-odd-cubic-gauge/README.md) |
 | 五个原始三次返回所用的带电矩阵能否确定中性素数 19 读出？ | 全壳双交换子经极点接地重建中性矩阵。固定同一钟时，三千亿高度内第六项分开具名参考与唯一混淆。只将第六项改用软化律后，原误差半径下的间隔仍大于 $7.75\times10^{-15}$。 | [书面证明与复算](standalone/ch39-charged-origin-of-prime-readout/README.md) |
 | 固定三次弦权的三代积群锁定谱，在实测牛顿常数下给出正真空曲率吗？ | 最小耦合、零裸项及零树势真空能时，六枚原定真实零点的唯一截断均给 $Q/M_P\simeq1.28027109$、$\Lambda G\simeq-47.67632$。加回同模型既定裸 Regge Einstein 项后，实测牛顿常数无正截断解。 | [物理模计数、证明与区间复算](standalone/ch39-locking-gravity-supertrace/README.md) |
 | 共同正截断混合能改善匹配锁定谱的真空曲率吗？ | 六枚原定真实零点各自的有符号行列式，在实测牛顿常数且裸 Einstein、裸体积、绝对树势真空能均为零时，原单截断是唯一最优概率律，给出 $\Lambda G<-47.67631$。任意分散使真空矩至少增加 $124\,\mathbb E[(X-x_*)^2]$。加回既定裸 Regge 项后仍无法匹配实测牛顿常数。 | [全域支撑线证明](standalone/ch39-locking-gravity-supertrace/cutoff-mixtures.md) · [复算](standalone/ch39-locking-gravity-supertrace/replay.py) |
