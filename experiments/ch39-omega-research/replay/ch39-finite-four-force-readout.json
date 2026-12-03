@@ -1,0 +1,12 @@
+{
+  "ordinal": 2852211511,
+  "angle_fractional_bits": 44,
+  "four_force_fractional_bits": 60,
+  "flux_strength_fractional_bits": 72,
+  "energy_and_scale_derivative_fractional_bits": 60,
+  "nonnegative_target_and_b": "2^-51",
+  "each_flux_strength_lower": "[2.8285336426859278e-9 +/- 1.65e-26]",
+  "each_angular_force_residual_upper": "[8.8267287388768081e-19 +/- 2.06e-36]",
+  "radial_force_and_energy_error_upper": "[4.3368086899420177e-19 +/- 3.61e-36]",
+  "radial_schur_at_actual_point_lower": "[1.0147135705088722e-14 +/- 8.60e-32]"
+}

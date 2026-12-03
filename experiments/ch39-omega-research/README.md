@@ -173,6 +173,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 共同作用的角驻点只要求有限精度时，多少实际零点能进入？ | 角力容差 10⁻¹⁸ 时，整个外角与首钟盒内的条件上密度小于 0.000728；给出随容差的平方根界。 | [有限精度界](replay/ch39-outer-fixed-force-precision.md) · [十三相位段](replay/ch39-outer-fixed-force-precision.json) |
 | 允许强度读取任意有限素数相位，能否正密度命中差钟角？ | 当强度只读取首钟与这些相位时，每一候选支的外带短线曲率大于 3.75678，精确命中密度为零。 | [相位反馈限制](replay/ch39-outer-phase-feedback-density.md) · [有限精度线性界](replay/ch39-outer-phase-feedback-density.json) |
 | 在已知正外角带内，差钟至少要提供几位才能普遍补偿短线力？ | 角力容差 10⁻¹⁸ 时，至少 26 位；29 位等分和中点标定足够。 | [有限位数](replay/ch39-outer-angle-readout-bits.md) · [区间证书](replay/ch39-outer-angle-readout-bits.json) |
+| 作用强度自身舍入后二进预算怎样分配？ | 在具名外支零点，44 位角与 60 位力读数、72 位强度足以让五个力残差小于 10⁻¹⁸，并保留正定 Hessian。 | [五个有限读数](replay/ch39-finite-four-force-readout.md) · [区间预算](replay/ch39-finite-four-force-readout.json) |
 | 放开紧化形状后，原标量场对九个剪切方向各给出什么曲率？ | 同一交点的标量一圈势恰有四负五正；其余扇区须在一个四维子空间逐方向补足 0.18795。 | [形状惯性](replay/ch39-outer-scalar-shape-trace.md) · [有理格和与误差](replay/ch39-outer-scalar-shape-trace.json) |
 | 可以用普通内部通量同时稳定形状和半径吗？ | 所有正二次内部形式的形状曲率受同一径向预算限制。计入原五座平坦费米塔后，九维形状迹仍小于 −0.19068。 | [径向预算与形状曲率](replay/ch39-outer-internal-flux-shape-budget.md) · [各度数证书](replay/ch39-outer-internal-flux-shape-budget.json) |
 | 自对偶曲率缺陷能否补足形状刚度？ | 固定不可约味联络时九维刚度正定；允许联络随形状沿自对偶解族变形后，该局部四次项沿每个形状方向都为零。 | [推导](replay/ch39-selfdual-shape-relaxation.md) · [证书](replay/ch39-selfdual-shape-relaxation.json) |
