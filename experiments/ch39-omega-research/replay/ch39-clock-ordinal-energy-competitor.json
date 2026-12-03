@@ -1,0 +1,29 @@
+{
+  "ordinal": 1312004631,
+  "winding": 4258694,
+  "angular_ticks": [
+    439480,
+    439510
+  ],
+  "ticks_per_turn": 100000000000000,
+  "first_clock_distance_upper": "[0.000741366361656127978 +/- 2.61e-23]",
+  "speed_error_upper": "[1.84343712021550401e-15 +/- 2.40e-33]",
+  "energy": "[-3.37904e-17 +/- 1.81e-23]",
+  "candidate_margins": [
+    {
+      "ordinal": 4677296508,
+      "ground_energy": "[-1.169368e-17 +/- 3.32e-24]",
+      "energy_advantage_lower": "[2.20967001942835586e-17 +/- 1.87e-35]"
+    },
+    {
+      "ordinal": 5172506638,
+      "ground_energy": "[-1.089355e-17 +/- 2.64e-24]",
+      "energy_advantage_lower": "[2.28968295037955479e-17 +/- 6.62e-36]"
+    },
+    {
+      "ordinal": 5223964525,
+      "ground_energy": "[-9.21823e-18 +/- 4.96e-24]",
+      "energy_advantage_lower": "[2.45721518405921641e-17 +/- 2.41e-35]"
+    }
+  ]
+}
