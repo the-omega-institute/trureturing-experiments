@@ -195,6 +195,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 四次内部动能能否同时固定九个形状方向？ | 十个整三角形通量的等系数形状刚度为 100 与 64。标定正系数可在同一交点构造十四维局部极小，新增 Abel 平坦和乐仍有四十维。 | [三角形通量](replay/ch39-ten-triangle-flux-shapes.md) · [精确格证书](replay/ch39-ten-triangle-flux-shapes.json) |
 | 十个中性磁通量的四十个平坦和乐如何随共同平移变化？ | 平移像有四维，三十六个相对角有饱和整基，每个基字符至多使用三条基本 Wilson 环。 | [相对和乐](replay/ch39-relative-triangle-holonomies.md) · [整数格](replay/ch39-relative-triangle-holonomies.json) |
 | 加入十个磁通量留下的四十个平坦角如何固定？ | 用原味丛的五点标记读取四个主元环，五环乘积和两个幂和的虚部平方依次消去连续和离散简并。 | [味标记的五十四维构造](replay/ch39-flavor-marked-flat-holonomies.md) · [整数证书](replay/ch39-flavor-marked-flat-holonomies.json) |
+| 同一组形状与味刚度能否随实际双钟形成平衡族？ | 共用一个二值反射和一个味刚度，局部锁定首钟和差钟。一次形状标定后，正密度零点族可有 55 个稳定方向及可选顶输入下的精确交汇。 | [共同的味与形状作用](replay/ch39-shared-flavor-shape-family.md) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
 | 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
