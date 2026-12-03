@@ -1,0 +1,142 @@
+{
+  "zero_ordinal": 2852211511,
+  "first_clock_turns": "[0.660822441228651523171093 +/- 9.88e-26]",
+  "difference_clock_turns": "[9.341523259547707497762e-8 +/- 2.14e-30]",
+  "height": "[1001884150.170142599467515919227353638 +/- 2.72e-28]",
+  "height_dyadics": [
+    [
+      310068126055256540103252196749042973,
+      -88
+    ],
+    [
+      2480545008442052320826017573992343785,
+      -91
+    ]
+  ],
+  "full_strip_counts_from_source": [
+    2852211510,
+    2852211511
+  ],
+  "hardy_signs_from_source": [
+    -1,
+    1
+  ],
+  "direct_matrix_crosscheck_scales": [
+    0,
+    5,
+    13,
+    20
+  ],
+  "input_sha256": "d50f9b739ce9639d077b33c7df8a29b3417e14b66af232e894e89e9dbe940616",
+  "reference_box_radius_turns": "1e-5",
+  "original_arc_band_turns": [
+    "93.405e-9",
+    "93.423e-9"
+  ],
+  "reference_arc_band_margin_turns": "7.76e-12",
+  "cubic_sites": [
+    0,
+    11
+  ],
+  "scale_site": 0,
+  "derivative_scale_step": "1/1000",
+  "scale_ratio_step": "1/40",
+  "return2_chord_counts": {
+    "32": 1,
+    "152": 1,
+    "216": 1,
+    "244": 1,
+    "296": 1,
+    "504": 1,
+    "544": 1,
+    "632": 1,
+    "724": 1,
+    "804": 1
+  },
+  "ordered_return3_counts": {
+    "0": 90,
+    "11": 166
+  },
+  "groups": [
+    {
+      "scale_interval": [
+        0,
+        5
+      ],
+      "determinant_sign": "negative",
+      "lower_first_turn": "4e-3",
+      "lower_difference_turn": "2e-3",
+      "lower_negative_dM2_d_squared_scale": "3e-2",
+      "upper_cubic_scale_drift": "76",
+      "computed_minima": [
+        "[0.0048083074168829 +/- 2.70e-17]",
+        "[0.0021819813321189 +/- 3.59e-17]",
+        "[0.034715932202102 +/- 4.74e-17]"
+      ],
+      "computed_maxima": [
+        "[49.359082495771 +/- 2.47e-13]",
+        "[75.567842775094 +/- 2.41e-13]"
+      ]
+    },
+    {
+      "scale_interval": [
+        5,
+        10
+      ],
+      "determinant_sign": "negative",
+      "lower_first_turn": "6e-7",
+      "lower_difference_turn": "2.4e-7",
+      "lower_negative_dM2_d_squared_scale": "4.4e-4",
+      "upper_cubic_scale_drift": "8.8",
+      "computed_minima": [
+        "[6.2142496268835e-7 +/- 1.08e-22]",
+        "[2.4682426813016e-7 +/- 2.79e-21]",
+        "[0.00044863976582554 +/- 7.37e-19]"
+      ],
+      "computed_maxima": [
+        "[2.6650319492499 +/- 2.88e-14]",
+        "[8.7482817628404 +/- 4.14e-14]"
+      ]
+    },
+    {
+      "scale_interval": [
+        10,
+        15
+      ],
+      "determinant_sign": "negative",
+      "lower_first_turn": "2.6e-11",
+      "lower_difference_turn": "9e-12",
+      "lower_negative_dM2_d_squared_scale": "8.5e-6",
+      "upper_cubic_scale_drift": "0.79",
+      "computed_minima": [
+        "[2.6946235413302e-11 +/- 2.26e-25]",
+        "[9.0152022738643e-12 +/- 3.70e-26]",
+        "[8.5285524821599e-6 +/- 4.96e-21]"
+      ],
+      "computed_maxima": [
+        "[0.057681946201100 +/- 2.88e-16]",
+        "[0.78399008406307 +/- 3.36e-15]"
+      ]
+    },
+    {
+      "scale_interval": [
+        15,
+        20
+      ],
+      "determinant_sign": "negative",
+      "lower_first_turn": "6.7e-16",
+      "lower_difference_turn": "1.8e-16",
+      "lower_negative_dM2_d_squared_scale": "1.48e-7",
+      "upper_cubic_scale_drift": "0.087",
+      "computed_minima": [
+        "[6.7694293908427e-16 +/- 1.27e-30]",
+        "[1.8619212651814e-16 +/- 6.30e-31]",
+        "[1.4832811362063e-7 +/- 3.70e-21]"
+      ],
+      "computed_maxima": [
+        "[0.00086464868830605 +/- 3.95e-18]",
+        "[0.086625175774570 +/- 6.64e-17]"
+      ]
+    }
+  ]
+}
