@@ -1,0 +1,193 @@
+{
+  "precision_bits": 256,
+  "charge_order": [
+    -4,
+    6,
+    1
+  ],
+  "orbits": [
+    [
+      [
+        1,
+        5,
+        29
+      ],
+      [
+        5,
+        29,
+        1
+      ],
+      [
+        29,
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        1,
+        29,
+        5
+      ],
+      [
+        29,
+        5,
+        1
+      ],
+      [
+        5,
+        1,
+        29
+      ]
+    ],
+    [
+      [
+        13,
+        13,
+        23
+      ],
+      [
+        13,
+        23,
+        13
+      ],
+      [
+        23,
+        13,
+        13
+      ]
+    ],
+    [
+      [
+        7,
+        17,
+        23
+      ],
+      [
+        17,
+        23,
+        7
+      ],
+      [
+        23,
+        7,
+        17
+      ]
+    ],
+    [
+      [
+        7,
+        23,
+        17
+      ],
+      [
+        23,
+        17,
+        7
+      ],
+      [
+        17,
+        7,
+        23
+      ]
+    ],
+    [
+      [
+        11,
+        11,
+        25
+      ],
+      [
+        11,
+        25,
+        11
+      ],
+      [
+        25,
+        11,
+        11
+      ]
+    ]
+  ],
+  "rectangle_radians": [
+    [
+      "-2.676275",
+      "-2.6762747"
+    ],
+    [
+      "0.4999999999",
+      "0.5000000001"
+    ]
+  ],
+  "q1_det_at_first_clock_endpoints_b_0.5_ticks_1e-15": [
+    [
+      224523779,
+      224523780
+    ],
+    [
+      -112589858,
+      -112589857
+    ]
+  ],
+  "q1_derivative_ticks_1e-6": [
+    -1127213,
+    -1120211
+  ],
+  "numerator_signed_determinants_ticks_1e-6": [
+    [
+      -5246788,
+      -5245151
+    ],
+    [
+      -1519042,
+      -1518262
+    ]
+  ],
+  "low_ratio_at_left_ticks_1e-5": [
+    172883434,
+    172883435
+  ],
+  "high_endpoint_a": "-2.6762748003",
+  "high_endpoint_q1_signed_det_ticks_1e-18": [
+    118433133,
+    118433134
+  ],
+  "high_endpoint_ratio_ticks_1e-5": [
+    5074800526,
+    5074800527
+  ],
+  "t_real_frame_pfaffian_equals_minus_signed_det": true,
+  "density_boxes_b_center": "0.5",
+  "density_boxes_radius_radians": "0.0000000000000000001",
+  "density_boxes": [
+    {
+      "center_a": "-2.676274807329656",
+      "ratio_ticks_1e-5": [
+        768699935,
+        768699961
+      ]
+    },
+    {
+      "center_a": "-2.676274800897508",
+      "ratio_ticks_1e-5": [
+        2169847672,
+        2169848407
+      ]
+    }
+  ],
+  "density_per_box_lower": "1e-39",
+  "coupled_light_target_ticks_1e-5": [
+    768673996,
+    768759297
+  ],
+  "coupled_light_delta_w_in_2pi_A_units_ticks_1e-5": [
+    -2780015,
+    -2689411
+  ],
+  "c_over_e_upper_bound_ticks_1e-9": 1758909,
+  "q1_smallest_positive_upper_bound_ticks_1e-16": 487027,
+  "mass_spread_lower_floor": 26692587886870,
+  "mass_window_maximum_ratio_ceiling": 2704764576482,
+  "target_checks_apply_at_ratio_at_least": 7600,
+  "q0_cubic_rank": 0
+}

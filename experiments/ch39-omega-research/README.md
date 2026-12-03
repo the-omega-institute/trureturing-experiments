@@ -8,6 +8,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 反射奇三次磁壳的物理三荷能否达到分裂规范投影？ | 固定双钟环面上三荷同时满秩时有效比无上界，覆盖一圈和耦合轻场两项目标。每个固定容差有正的实际零点计重密度。已认证根窗中第二规范差及共同绝对质量窗均排除联合匹配。 | [书面证明、区间复算及证书](standalone/ch39-cubic-gauge-torus-range/README.md) |
 | 原十九点壳的固定未反射三次导数能否达到重味 CKM 混合？ | 在整个双钟环面上，原正取向基和物理整数荷给出 $\sqrt{\|V_{ub}\|^2+\|V_{cb}\|^2}<0.00404$。两部门共用概率测度平均质量矩阵时严格小于 0.00884。均低于原 1 TeV 参考下界 0.035。 | [证明](replay/ch39-unreflected-cubic-heavy-flavor.md) · [Arb 复算](replay/ch39-unreflected-cubic-heavy-flavor.py) · [证书](replay/ch39-unreflected-cubic-heavy-flavor.json) |
 | 反射奇三次磁壳的三个正模能否给出原分裂规范阈值？ | 首枚、参考与留出零点的有效质量比分别约为 42.7232、2.04914、2.03615，原能标要求约 21698.48。计入耦合轻场跑动后，三个投影余差均严格大于 3.3056。 | [分支前提与复算](standalone/ch39-reflection-odd-cubic-gauge/README.md) |
 | 五个原始三次返回所用的带电矩阵能否确定中性素数 19 读出？ | 全壳双交换子经极点接地重建中性矩阵。固定同一钟时，三千亿高度内第六项分开具名参考与唯一混淆。只将第六项改用软化律后，原误差半径下的间隔仍大于 $7.75\times10^{-15}$。 | [书面证明与复算](standalone/ch39-charged-origin-of-prime-readout/README.md) |
