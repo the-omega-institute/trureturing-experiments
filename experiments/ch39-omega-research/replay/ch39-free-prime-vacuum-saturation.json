@@ -123,6 +123,11 @@
     "higher_energy_leaves": 180,
     "maxdepth": 15
   },
+  "competitor_arc": {
+    "angular_half_width": "0.1",
+    "energy_upper": "[-1.832223209482424e-17 +/- 1.18e-33]",
+    "height_at_cutoff_ten_to_31": "[389964526935.1653 +/- 1.01e-5]"
+  },
   "force_at_competitor_upper": "[-8.342128655937430e-11 +/- 1.01e-27]",
   "energy_gap_after_prime_approximation": "[1.706075777856972e-21 +/- 3.30e-37]",
   "prime_interval_length_over_twice_error": "[28.46522275651767 +/- 1.79e-16]"

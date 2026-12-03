@@ -70,6 +70,26 @@ def exclude_stationary_energies(challenger):
     return dict(nonstationary_leaves=counts[0],higher_energy_leaves=counts[1],maxdepth=maxdepth)
 
 
+def competitor_arc(challenger_energy):
+    # At trial angle d, rotate the phase away from the direction maximizing
+    # the first of the three Gibbs terms, while keeping its modulus one.
+    T=arb(29)/15;lam=arb(1)/20_000_000;d=arb("2.270e-9")
+    amplitude=2*(arb.pi()*d).sin()/(T*lam)
+    omega=acb(-arb(1)/2,arb(3).sqrt()/2)
+    worst=arb(-1)
+    for j in range(-256,256):
+        displacement=(arb(j)/2560).union(arb(j+1)/2560)
+        rotated=amplitude*acb(0,displacement).exp()
+        partition=sum(m*(o*rotated).real.exp() for m,o in zip((7,6,6),(1,omega,omega.conjugate())))
+        energy=arb("18.2125936297")*d*d/2-T*lam**2*(partition/19).log()
+        worst=max(worst,energy.upper())
+    require(worst<challenger_energy,"competitor arc no longer beats all stationary channels")
+    P=arb(10)**31
+    height=2*arb.pi()*arb("0.1")*P.sqrt()/P.log()**2
+    require(height>arb(3)*10**11 and (2*arb.pi()/10).exp()*arb("1.01")<2,"RH scaling constants")
+    return dict(angular_half_width="0.1",energy_upper=worst.str(16),height_at_cutoff_ten_to_31=height.lower().str(16))
+
+
 def certify():
     ctx.prec,ctx.threads=192,1
     pi=arb.pi();T=arb(29)/15;lam=arb(1)/20_000_000
@@ -103,8 +123,9 @@ def certify():
         if first:break
     require(first==83,"unexpected earliest defeating prime")
     arc_certificate=exclude_stationary_energies(hi)
+    wide_arc=competitor_arc(hi)
     # A tail result applies to every contiguous full-prime support, independent of this table.
-    return dict(ordinal=n,first_challenger_in_table=first,energy_bounds=rec,stationary_circle_cover=arc_certificate,
+    return dict(ordinal=n,first_challenger_in_table=first,energy_bounds=rec,stationary_circle_cover=arc_certificate,competitor_arc=wide_arc,
                 force_at_competitor_upper=slope_hi.upper().str(16),
                 energy_gap_after_prime_approximation=gap.lower().str(16),
                 prime_interval_length_over_twice_error=(X*delta/(2*err)).lower().str(16))
