@@ -158,6 +158,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
 | 84 个指定实际零点在所有整数平方预算上能否进入第一规范盒？ | 逐实际编号连接前三个素数谐波的 RH 上界与有限事件，认证 6 个命中编号。 | [全截止普查](replay/ch39-square-budget-ordinal-census.md) · [逐编号数据](replay/ch39-square-budget-ordinal-census.json) |
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |
+| 两个等权素数真空能否共用一个顶夸克输入精确交汇？ | 两个解包围相隔至少 0.00172。各选能标时，共用顶输入的最佳逆耦合极差在 1.02380 至 1.54094 乘以十的负五次方之间。 | [证明与重放](replay/ch39-equal-prime-shared-top.md) · [三十段闭区间](replay/ch39-equal-prime-shared-top.json) |
 | 两种预选等权素数热迹在二十亿高度内还有哪些实际双钟角命中？ | 全部绕数、原两钟容差、全第一规范盒与两种角符号的穷举证书。 | [实际编号普查](replay/ch39-equal-label-zero-census.md) · [计重](replay/ch39-equal-label-zero-census.json) |
 | 通过双钟的八素数真空能否在原顶带精确交汇？ | 八枚素数的十二份整数标签通过规范容差，第一、第三支相等时另一规范差在全顶带有确定的负号。 | [完整角与规范残差](replay/ch39-square-clock-gauge-flow.md) · [分段流](replay/ch39-square-clock-gauge-flow.json) |
 | 连阈值和份额也由标签热迹的能量选择时，能否保持精确交点？ | 在所有按素数大小非增的有限份额中，两枚实际零点分别唯一选中最初两枚、三枚等权素数，保留精确交汇，并有到其他等权前缀的能隙。 | [全前缀变分与稳定性](replay/ch39-monotone-label-energy-selection.md) · [能量区间](replay/ch39-monotone-label-energy-selection.json) |
