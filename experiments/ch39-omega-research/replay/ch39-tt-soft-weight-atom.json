@@ -1,0 +1,56 @@
+{
+  "b": "20/9",
+  "gamma": "3/10",
+  "power_caps_at_a_1": {
+    "1": {
+      "critical_epsilon": [
+        "0.21851828",
+        "0.21851829"
+      ],
+      "C": [
+        "2.00370393",
+        "2.00370394"
+      ]
+    },
+    "2": {
+      "critical_epsilon": [
+        "0.30839208",
+        "0.30839209"
+      ],
+      "C": [
+        "1.91383013",
+        "1.91383014"
+      ]
+    }
+  },
+  "r_cap_critical": {
+    "a": "1",
+    "C": "2000/621",
+    "z": "400/207",
+    "moment": "40/69",
+    "epsilon": "20/69",
+    "R1_active": "400/207",
+    "R2_active": "520/207",
+    "least_9K": "0",
+    "u_min": "10/13",
+    "original_positive_weight_upper": "8000/207"
+  },
+  "r_cap_subcritical": {
+    "a": "1/2",
+    "C": "2000/621",
+    "z": "2000/3519",
+    "moment": "1000/19941",
+    "epsilon": "500/19941",
+    "R1_active": "131440/59823",
+    "R2_active": "134440/59823",
+    "least_9K": "97440/6647",
+    "u_min": "20/23",
+    "original_positive_weight_upper": "40000/3519"
+  },
+  "complex_projection_entries": {
+    "Q11": "9/25",
+    "Q22": "16/25",
+    "Im_Q12": "-12/25"
+  },
+  "hard_gap_g_1_reference": "20/39"
+}
