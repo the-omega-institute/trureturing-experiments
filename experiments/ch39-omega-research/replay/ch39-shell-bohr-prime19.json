@@ -1,0 +1,131 @@
+{
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "arb_precision_bits": 192,
+  "shell_vertices": 19,
+  "shell_edges": 135,
+  "shell_squared_chords": [
+    12,
+    32,
+    52,
+    56,
+    68,
+    72,
+    136,
+    152,
+    172,
+    200,
+    216,
+    224,
+    244,
+    292,
+    296,
+    372,
+    392,
+    504,
+    512,
+    544,
+    632,
+    724,
+    804
+  ],
+  "two_clock_input_squared_chords": [
+    244,
+    724,
+    804
+  ],
+  "two_clock_input_square_free_radicands": [
+    49166,
+    2534,
+    14874
+  ],
+  "local_window": [
+    -100,
+    100
+  ],
+  "near_frequency_witnesses": [
+    {
+      "mode": [
+        6,
+        1
+      ],
+      "absolute_frequency_error_in_units_of_1e_12": [
+        4006425247,
+        4006425248
+      ],
+      "complex_phase_error_bound_on_window_ceiling_in_units_of_1e_12": 400642524767
+    },
+    {
+      "mode": [
+        342,
+        -295
+      ],
+      "absolute_frequency_error_in_units_of_1e_12": [
+        37720006,
+        37720007
+      ],
+      "complex_phase_error_bound_on_window_ceiling_in_units_of_1e_12": 3772000633
+    },
+    {
+      "mode": [
+        -9841,
+        8676
+      ],
+      "absolute_frequency_error_in_units_of_1e_12": [
+        11346669,
+        11346670
+      ],
+      "complex_phase_error_bound_on_window_ceiling_in_units_of_1e_12": 1134666903
+    }
+  ],
+  "actual_zero_interpolation": {
+    "training_indices": [
+      1,
+      2,
+      3
+    ],
+    "held_out_index": 4,
+    "positive_ordinate_intervals_in_units_of_1e_9": [
+      [
+        14134725141,
+        14134725142
+      ],
+      [
+        21022039638,
+        21022039639
+      ],
+      [
+        25010857580,
+        25010857581
+      ],
+      [
+        30424876125,
+        30424876126
+      ]
+    ],
+    "node_squared_distance_intervals_in_units_of_1e_9": [
+      [
+        7902300387,
+        7902300388
+      ],
+      [
+        3723337614,
+        3723337615
+      ],
+      [
+        4727617703,
+        4727617704
+      ]
+    ],
+    "training_absolute_error_strict_upper_bound": "1e-40",
+    "held_out_absolute_errors_in_units_of_1e_9": {
+      "1": [
+        1797250041,
+        1797250042
+      ],
+      "3": [
+        634100694,
+        634100695
+      ]
+    }
+  }
+}
