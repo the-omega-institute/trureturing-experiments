@@ -1,0 +1,134 @@
+{
+  "background": {
+    "determinant": "1/5",
+    "line_energies": [
+      3,
+      15,
+      18,
+      3,
+      3
+    ],
+    "line_indices": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "reference_energy": 42,
+    "reference_index": 3
+  },
+  "cutoff_powers": {
+    "lambda": "rho^2",
+    "normalized_background_L2_residual_order": 1,
+    "normalized_background_energy_error_order": 4,
+    "normalized_bubble_shell_L2_residual_orders": [
+      1,
+      3,
+      5
+    ],
+    "normalized_bubble_shell_energy_orders": [
+      4,
+      6,
+      8
+    ]
+  },
+  "half_grid_geometry": {
+    "center_test_functional_separation_lower": "1/64",
+    "centers": [
+      [
+        "1/8",
+        "3/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "9/64",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "5/32",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "11/64",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "3/16",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "13/64",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "7/32",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "3/8",
+        "15/64",
+        "1/8"
+      ]
+    ],
+    "cutoff_radius_rho_max_for_geometry": "1/4096",
+    "edge_test_functional_gap_lower": "1/8",
+    "half_grid_positive_edges": 80
+  },
+  "multi_bubble": {
+    "eight_bubble_limit_strictly_below": 78,
+    "energy_cap": 82,
+    "guaranteed_bubble_count": 8,
+    "guaranteed_index_interval_inclusive": [
+      -5,
+      11
+    ],
+    "indices_with_exactly_eight_bubbles": [
+      -5,
+      -3,
+      -1,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "nine_bubble_limit_strictly_above": 82,
+    "single_bubble_indices": [
+      2,
+      4
+    ],
+    "single_bubble_limit": "42+2*sqrt(5)",
+    "sqrt5_strict_rational_bounds": [
+      "20/9",
+      "9/4"
+    ]
+  },
+  "public_baseline": "d94ab855c99fab8971faa754b5e2d63636e21bea",
+  "unit_bubble": {
+    "degree_minus_one_index_delta": 1,
+    "degree_plus_one_index_delta": -1,
+    "normalized_haar_energy_one_charge": "2*sqrt(5)",
+    "normalized_riemann_energy_one_charge": 2,
+    "normalized_riemann_energy_radial_coefficient": 24,
+    "normalized_riemann_tail_bound": "6*(lambda/rho)^4",
+    "physical_curvature_norm_squared_radial_coefficient": 48,
+    "physical_riemann_energy_one_charge": "8*pi^2",
+    "trace_theta_cubed_per_sphere_volume": -12
+  }
+}

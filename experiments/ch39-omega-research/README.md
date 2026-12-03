@@ -242,6 +242,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 有限曲率能量频谱和原 Wilson 作用能否锁定一般 $SU(5)$ 的连续手征指标？ | 作用至多 1290，完整边矩阵统一误差至多 0.001。坐标带宽 0、1、2 时，用迹零曲率改进后每轴 6、11、15 等分足以锁定连续净指标 +3。零指标非分裂场可等作用并复制任意指定有限图。 | [证明与见证](replay/ch39-finite-spectrum-chiral-resolution.md) · [有理数复算](replay/ch39-finite-spectrum-chiral-resolution.py) · [证书](replay/ch39-finite-spectrum-chiral-resolution.json) |
 | 有限标记格链识别一般酉丛需要多强的积分曲率限制？ | 固定曲率 L^p 预算在 p>3 时给出统一细格判据。p≤3 时，光滑平凡丛可逐边复制 +3 参考，复制曲率范数任意小。 | [临界曲率指数与复算](replay/ch39-critical-curvature-edge-index.md) |
 | 55 个可缩 Wilson 迹加精确无源 Yang–Mills 方程，能否识别连续净指标？ | 允许秩二块与不同拓扑扇区时，指标 0 与 6 均可在任意正误差内逼近原 55 项读数，两支能量同为 42+6√5<82。 | [解析反例与逐字证书](replay/ch39-source-free-holonomy-indices.md) |
+| 格边输运都精确相同、场方程残量任意小时，能否辨认连续净指标？ | 在格边以外放入局部单位荷，能量低于 82 的光滑 SU(5) 联络可以有从 −5 到 11 的每个整数指标。 | [格外瞬子的构造及能量换算](replay/ch39-off-graph-instanton-derivation.md) |
 | 顶值穿出允许带的两个端点会不会同时失稳？ | 在所查 2400 纳周全段，四角与半径均局部稳定，能量为正，纯素数二保有严格优势。 | [五维曲率与真空能](replay/ch39-prime-two-stable-window.md) |
 | 固定顶输入后，容差缩小如何改变近交汇零点数？ | 对固定的 0.8621，参考邻盒的计重自然密度随小容差一阶缩放，系数由完整残差的素数二相位导数给出。 | [局部密度公式](replay/ch39-fixed-top-small-tolerance.md) |
 | 读取素数二的全域带内解析规则能覆盖精确交汇吗？ | 延拓至外侧相位迫使局部精确匹配密度为零，两端残差小于等于十的负九次方至少需要 175632 次三角带宽。 | [解析限制与有限次数](replay/ch39-prime-phase-top-bandwidth.md) |
