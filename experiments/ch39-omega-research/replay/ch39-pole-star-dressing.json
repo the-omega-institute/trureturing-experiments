@@ -1,0 +1,252 @@
+{
+  "inputs": {
+    "ch39-grounded-free-overlap.json": {
+      "commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+      "sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+    },
+    "ch39-grounded-overlap-unit-flux.json": {
+      "commit": "62e30244895b3e3d5a04ec6eebbad3d065386436",
+      "sha256": "e16e5e0c1948ac21ffc0176441ca296d5832e2ec83e088e571c0cdb6e46463d2"
+    }
+  },
+  "grounded_pole": [
+    17,
+    17,
+    17
+  ],
+  "grounded_sites_in_pinned_order": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      5,
+      1,
+      29
+    ],
+    [
+      5,
+      29,
+      1
+    ],
+    [
+      29,
+      1,
+      5
+    ],
+    [
+      29,
+      5,
+      1
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      11,
+      25,
+      11
+    ],
+    [
+      17,
+      7,
+      23
+    ],
+    [
+      17,
+      23,
+      7
+    ],
+    [
+      23,
+      7,
+      17
+    ],
+    [
+      23,
+      17,
+      7
+    ],
+    [
+      25,
+      11,
+      11
+    ]
+  ],
+  "pole_spoke_squared_chords": [
+    544,
+    544,
+    544,
+    544,
+    544,
+    544,
+    68,
+    68,
+    68,
+    136,
+    136,
+    136,
+    136,
+    136,
+    136,
+    136,
+    136,
+    136
+  ],
+  "projector_rank": 3,
+  "projector_nonzero_entries": 324,
+  "exact_rational_checks": {
+    "periodic_side": 3,
+    "lattice_points": 81,
+    "distinct_noncommuting_site_frames_at_each_lattice_point": 81,
+    "shell_blocks_checked": 26244,
+    "forward_and_reverse_spacetime_blocks_checked": 11664,
+    "mixed_plaquettes_checked": 5832,
+    "horizontal_plaquettes_checked": 8748,
+    "projector_link_blocks_checked": 104976,
+    "horizontal_su2_commutator_in_pole_frame": [
+      "113/625",
+      "384/625",
+      "-384/625",
+      "288/625"
+    ],
+    "horizontal_su2_commutator_site_lifts_checked": 18,
+    "single_changed_link": {
+      "lattice_point": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction_one_based": 1,
+      "shell_site": [
+        1,
+        5,
+        29
+      ],
+      "nonidentity_mixed_plaquettes": 1,
+      "nonzero_intertwiner_defect_blocks": 34,
+      "witness_indices_one_based": [
+        2,
+        1
+      ],
+      "witness_root_reduced_quaternion_with_central_phase_removed": [
+        "14/225",
+        "-28/225",
+        "0",
+        "0"
+      ]
+    },
+    "common_link_change_with_fixed_pole": {
+      "nonidentity_mixed_plaquettes": 18,
+      "nonzero_intertwiner_defect_blocks": 0
+    },
+    "non_spoke_triangle": {
+      "shell_edge": [
+        [
+          1,
+          5,
+          29
+        ],
+        [
+          5,
+          1,
+          29
+        ]
+      ],
+      "pole_holonomy": [
+        "3/5",
+        "4/5",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "transferred_spectrum": {
+    "basis": "exact unitary equivalence to two copies of the pinned scalar certificate",
+    "fiber_dimension": 2,
+    "mass_sector_multiplicities": {
+      "plus": 6,
+      "minus": 30
+    },
+    "backgrounds": {
+      "unit_flux": {
+        "complex_dimension": 11664,
+        "H_inertia": {
+          "positive": 5838,
+          "negative": 5826,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": -6,
+        "full_minimum_absolute_H_eigenvalue_open_interval": [
+          "345509781/1000000000",
+          "863774453/2500000000"
+        ],
+        "overlap_zero_modes": {
+          "positive_chirality": 0,
+          "negative_chirality": 6
+        }
+      },
+      "neutral_vacuum": {
+        "complex_dimension": 11664,
+        "H_inertia": {
+          "positive": 5832,
+          "negative": 5832,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": 0,
+        "full_minimum_absolute_H_eigenvalue": 1,
+        "overlap_zero_modes": {
+          "positive_chirality": 12,
+          "negative_chirality": 12
+        }
+      },
+      "coarse_unit_flux_control": {
+        "complex_dimension": 2304,
+        "H_inertia": {
+          "positive": 1152,
+          "negative": 1152,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": 0,
+        "full_minimum_absolute_H_eigenvalue_open_interval": [
+          "1715728751/10000000000",
+          "857864377/5000000000"
+        ]
+      }
+    }
+  }
+}
