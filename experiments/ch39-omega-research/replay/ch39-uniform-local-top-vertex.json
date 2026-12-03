@@ -1,0 +1,29 @@
+{
+  "pinned_model_commit": "3837bd7401d3c9c4262b35a31ae67034f001dae8",
+  "charge": 1,
+  "sites": 19,
+  "edges": 135,
+  "soft_spokes": 3,
+  "character_dimensions": [
+    7,
+    6,
+    6
+  ],
+  "phase_cells_per_circle": 32,
+  "phase_cells_verified": 1024,
+  "arb_precision_bits": 128,
+  "weakening_closed_upper": "0.00000003",
+  "light_rank": 3,
+  "cutoff": 9,
+  "tick_denominator": 1000000,
+  "cell_operator_change_upper_tick": 277569,
+  "light_band_distance_below_cut_lower_tick": 430919,
+  "heavy_band_distance_above_cut_lower_tick": 884049,
+  "center_coordinate_norm_upper_tick": 601917,
+  "uniform_coordinate_norm_upper_tick": 747488,
+  "overlap_strict_upper": "0.747488",
+  "named_reference_top_interval": [
+    "0.862106278470",
+    "0.862106278474"
+  ]
+}
