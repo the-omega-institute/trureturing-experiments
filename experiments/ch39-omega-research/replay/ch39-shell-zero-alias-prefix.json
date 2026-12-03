@@ -1,38 +1,38 @@
 {
-  "snapshot_utc": "2026-12-03T07:39:57+00:00",
-  "first_unavailable_part": 16,
+  "snapshot_utc": "2026-12-03T10:16:39+00:00",
+  "first_unavailable_part": 40,
   "reference_source_sha256": "d50f9b739ce9639d077b33c7df8a29b3417e14b66af232e894e89e9dbe940616",
   "summary": {
-    "strip_count": 16,
-    "highest_contiguous_height": 5100000000,
-    "counted_height_windows": 27927,
+    "strip_count": 40,
+    "highest_contiguous_height": 11100000000,
+    "counted_height_windows": 69812,
     "hits": []
   },
   "endpoint": {
-    "height": 5100000000,
+    "height": 11100000000,
     "count_dyadic_ticks": [
-      22968358099589529599999999,
-      22968358099589529600000001,
+      49989955863812505599999999,
+      49989955863812505600000001,
       -52
     ],
     "counts_with_multiplicity": [
-      15839833559,
-      15839833559
+      35848840207,
+      35848840207
     ],
     "neighboring_zero_heights": [
       {
-        "ordinal": 15839833559,
+        "ordinal": 35848840207,
         "height_decimal_ticks": [
-          5099999999688060825214,
-          5099999999688060825215,
+          11099999999971285105767,
+          11099999999971285105768,
           -12
         ]
       },
       {
-        "ordinal": 15839833560,
+        "ordinal": 35848840208,
         "height_decimal_ticks": [
-          5100000000023713692535,
-          5100000000023713692536,
+          11100000000520475510666,
+          11100000000520475510667,
           -12
         ]
       }
@@ -198,6 +198,252 @@
       "counted_height_windows": 1747,
       "trace": "0761efb746f67f40265b6f262cc8e4bf4f6fb53939b082d1e35d3453655be5fc",
       "hits": []
+    },
+    {
+      "part": 16,
+      "height": [
+        5100000000,
+        5350000000
+      ],
+      "counted_height_windows": 1741,
+      "trace": "d39d7e1a31687f9ebeabe36f3439e204c20469e12d2736a5d8fbbae1da531532",
+      "hits": []
+    },
+    {
+      "part": 17,
+      "height": [
+        5350000000,
+        5600000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "3bc4860feb4a5f1b2ee0bcac2e6f3298a99f36718cbc45d39841dac2149c772a",
+      "hits": []
+    },
+    {
+      "part": 18,
+      "height": [
+        5600000000,
+        5850000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "551ecbff7d46948cc88f9158043884204b451aa43da092973edfb54e7bd38cfd",
+      "hits": []
+    },
+    {
+      "part": 19,
+      "height": [
+        5850000000,
+        6100000000
+      ],
+      "counted_height_windows": 1741,
+      "trace": "4c6fd5ec8dceda19b405920ccafabd21700c79daaaa6cbc357bc9591577b11fd",
+      "hits": []
+    },
+    {
+      "part": 20,
+      "height": [
+        6100000000,
+        6350000000
+      ],
+      "counted_height_windows": 1747,
+      "trace": "182ee7182a97b6a57fbde3046c6f8fcb6a37b84cc63cceae1933d81be8081e17",
+      "hits": []
+    },
+    {
+      "part": 21,
+      "height": [
+        6350000000,
+        6600000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "bfe0db3647de8dd2d4359dd29d828d01d626dd4ed635aee4ef426b350f2916cb",
+      "hits": []
+    },
+    {
+      "part": 22,
+      "height": [
+        6600000000,
+        6850000000
+      ],
+      "counted_height_windows": 1742,
+      "trace": "cab2fc1161240c28f23d9a93f85df79f4a1ff22fe03950dfd8dfc4a9d5943b0b",
+      "hits": []
+    },
+    {
+      "part": 23,
+      "height": [
+        6850000000,
+        7100000000
+      ],
+      "counted_height_windows": 1745,
+      "trace": "e64d98f7c28d13ea43d6314541122aacad7939043cf397806f698d1c5924be6e",
+      "hits": []
+    },
+    {
+      "part": 24,
+      "height": [
+        7100000000,
+        7350000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "833f27c421995ef038067047ab9ea171a7f9c4e3c4663481678f711a28809137",
+      "hits": []
+    },
+    {
+      "part": 25,
+      "height": [
+        7350000000,
+        7600000000
+      ],
+      "counted_height_windows": 1743,
+      "trace": "44545bd10fdc9951cd869f5055a9e5f47e354c3d5c45068658fa9b06c86e4aeb",
+      "hits": []
+    },
+    {
+      "part": 26,
+      "height": [
+        7600000000,
+        7850000000
+      ],
+      "counted_height_windows": 1745,
+      "trace": "d44d5d9192996ad83e2e321b7eba0cd2315d4c0296a6854a8da1cc298448c3c5",
+      "hits": []
+    },
+    {
+      "part": 27,
+      "height": [
+        7850000000,
+        8100000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "a4232917c8e1524c47ddd4eaae34dbd710a9d909b76feb4e2b3cc8d79bfd6804",
+      "hits": []
+    },
+    {
+      "part": 28,
+      "height": [
+        8100000000,
+        8350000000
+      ],
+      "counted_height_windows": 1745,
+      "trace": "7c7820cc5f1395884e1de8c12f74dc9d4c3a2efc42e484f726d2129dc061aa77",
+      "hits": []
+    },
+    {
+      "part": 29,
+      "height": [
+        8350000000,
+        8600000000
+      ],
+      "counted_height_windows": 1742,
+      "trace": "76de74dc339ae1154ee5e2b07beabc84b42c5a1e2a2d7a6d5c3cb3cc02619bab",
+      "hits": []
+    },
+    {
+      "part": 30,
+      "height": [
+        8600000000,
+        8850000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "cff42e2603a330fe9feb04b253cb6b9bb3a7b4833e43acef9ddc28ab6a1dbad8",
+      "hits": []
+    },
+    {
+      "part": 31,
+      "height": [
+        8850000000,
+        9100000000
+      ],
+      "counted_height_windows": 1746,
+      "trace": "49e059e19cb75e310eb457393ab7d5f78d9d1e529d2e54b35c0303f7238a9bc1",
+      "hits": []
+    },
+    {
+      "part": 32,
+      "height": [
+        9100000000,
+        9350000000
+      ],
+      "counted_height_windows": 1742,
+      "trace": "251c8dec975263ecee744661086cc35b949b90c0369b2822756331dfe897bd73",
+      "hits": []
+    },
+    {
+      "part": 33,
+      "height": [
+        9350000000,
+        9600000000
+      ],
+      "counted_height_windows": 1747,
+      "trace": "f369e7b505068c6c31542d0faa82674567b4d039ecbf318febae3f6a653e1e06",
+      "hits": []
+    },
+    {
+      "part": 34,
+      "height": [
+        9600000000,
+        9850000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "a0aa5ed7ae14c5972931ea90fca1054180ad61298059bce21b9547ee1db007a8",
+      "hits": []
+    },
+    {
+      "part": 35,
+      "height": [
+        9850000000,
+        10100000000
+      ],
+      "counted_height_windows": 1742,
+      "trace": "7532c2e2e410c8ece60dcc73fbef46e126ea3782db7b8b3e3fcf1caf1dd8be1f",
+      "hits": []
+    },
+    {
+      "part": 36,
+      "height": [
+        10100000000,
+        10350000000
+      ],
+      "counted_height_windows": 1746,
+      "trace": "1aa6e8d8a3363ffda99e603bfccdbd1a8e979a548f9deb9b86273db2b0fabcae",
+      "hits": []
+    },
+    {
+      "part": 37,
+      "height": [
+        10350000000,
+        10600000000
+      ],
+      "counted_height_windows": 1748,
+      "trace": "5427fe54c2bba013dead8cd7d92b6bf5ff18dcd49bbc31495c3073b2d7d9be9c",
+      "hits": []
+    },
+    {
+      "part": 38,
+      "height": [
+        10600000000,
+        10850000000
+      ],
+      "counted_height_windows": 1744,
+      "trace": "90897d09cb101f4ccfbb13ddf4f1c8314543f58b51464d26fbd308a3da705ed7",
+      "hits": []
+    },
+    {
+      "part": 39,
+      "height": [
+        10850000000,
+        11100000000
+      ],
+      "counted_height_windows": 1743,
+      "trace": "9c1707cc5d8232b0de03269cbfad1102c685629a9a9199eaeed203637f4ca0fa",
+      "hits": []
     }
-  ]
+  ],
+  "prior_public_prefix": {
+    "commit": "e96b1c4299e8f3daeb816586f973f72a20150140",
+    "path": "experiments/ch39-omega-research/replay/ch39-shell-zero-alias-prefix.json",
+    "sha256": "098817085726f2ee08c24d7215086cfc95710d51de9bf0d2bbacab20c530fbeb",
+    "strip_count": 16
+  }
 }
