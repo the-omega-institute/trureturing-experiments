@@ -178,4 +178,33 @@ theorem isolate_all_rate (s t : Signs) :
       (Eq (inClass ⟨true, true, true⟩ ⟨false, true, true⟩ s t) true) :=
   exactIncidence allRateRay ⟨true, true, true⟩ ⟨false, true, true⟩ rfl s t
 
+
+/-- A negative product of the three signs is encoded by true. -/
+def Signs.odd (s : Signs) : Bool := (((s.x.beq s.y).not).beq s.z).not
+
+def equalInt (a b : Int) : Bool := Nat.beq (a.sub b).natAbs Nat.zero
+
+/-- The normalized imaginary coordinates are tested by cross multiplication. -/
+def wordHasVertex (first second target : Signs) : Bool :=
+  let q := second.gate.mul first.gate
+  (activeSide first second).and
+    ((equalInt q.x (q.w.mul (signedUnit target.x))).and
+     ((equalInt q.y (q.w.mul (signedUnit target.y))).and
+      (equalInt q.z (q.w.mul (signedUnit target.z)))))
+
+def indicator (b : Bool) : Nat := Bool.rec Nat.zero Nat.zero.succ b
+
+def sumBit (f : Bool → Nat) : Nat := (f false).add (f true)
+
+/-- Number of first sign triples realizing the target at a prescribed second triple. -/
+def vertexMultiplicity (second target : Signs) : Nat :=
+  sumBit fun x => sumBit fun y => sumBit fun z =>
+    indicator (wordHasVertex ⟨x, y, z⟩ second target)
+
+/-- The ordered Hamilton gate reaches each vertex of the opposite sign-product parity once. -/
+theorem count_first_signs (second target : Signs) :
+    Eq (vertexMultiplicity second target) (indicator ((second.odd.beq target.odd).not)) :=
+  atWord (f := vertexMultiplicity)
+    (g := fun s t => indicator ((s.odd.beq t.odd).not)) rfl second target
+
 end Omega.ActiveGateFlip
