@@ -233,6 +233,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 允许格边间的光滑曲率时，完整的有限格链和正迹作用还能选定三代吗？ | 平凡丛可用任意小的 Yang–Mills 能量逐边复制正三背景；有限格上的输运完全相同，连续净指标为零。 | [光滑管联络与显式能量界](replay/ch39-smooth-holonomy-small-energy.md) |
 | 如何在光滑联络中用七条闭路保证正三指标？ | 半格逐线相位误差至多 0.001 周、能量低于 82 且各线 Maxwell 残量的 L² 范数至多 0.21263 时，连续净指标必为正三。 | [近 Maxwell 条件与临界可积指数](replay/ch39-near-maxwell-chiral-index.md) |
 | 不逐线测量时，能否从规范不变迹识别光滑分裂背景的正三指标？ | 在半格上 55 个归一复迹、能量小于 82 及总 Maxwell 残量至多 0.04337 给出有误差的判据。 | [五边形扇区的有限 Fourier 读出](replay/ch39-gauge-invariant-chiral-index.md) |
+| 第四问的六个非实频率加一个静态 TT 读数能否辨认无质量极点？ | 共用零接触项的两套正谱在七点严格相同。一套有留数 20 的双偏振无质量极点，另一套只有严格有隙的连续谱。树级目标的精确正谱饱和值仍能强制零质量支撑。 | [证明](replay/ch39-seven-frequency-gravity-spectra.md) · [复算](replay/ch39-seven-frequency-gravity-spectra.py) · [有理数据](replay/ch39-seven-frequency-gravity-spectra.json) |
 | 平移平均的 55 项复迹能否在光滑五线分裂上无残量先验地识别正三指标？ | 半格的连续 Haar 均值逐项复数误差至多 $10^{-11}$，且总曲率能量 $E<82$，则净指标必为 $+3$。能量 82 有精确同迹的指标 $-9$ 见证。 | [连续通量与显式整数解码界](replay/ch39-averaged-traces-chiral-index.md) |
 | 半格七回路的逐线平移平均能否在低能量下判定净指标 +3？ | 在光滑平行五线模型中，35 项平均同相亏损各至多 $1/44000$，且 $E<82$，即可恢复参考调和通量及净指标 $+3$。原加权作用预算为 $E_B<1394$。固定场的有限随机抽验有显式误接受界。 | [证明与精确复算](replay/ch39-translated-wilson-chiral-index.md) |
 | 原秩五 Wilson 作用能否替代正三指标的外加能量上界？ | 周与单位 Haar 归一的参考值为 1290。作用严格低于 1394 即推出无权能量低于 82。在平行五线分裂上，半格 55 项复迹及合并 Maxwell 残量仍须达标。同一作用允许逐边输运与参考相同、积分作用恰为 1290 的零指标离壳场。 | [证明与精确复算](replay/ch39-filtered-action-chiral-budget.md) |
