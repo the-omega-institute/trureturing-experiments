@@ -1,0 +1,89 @@
+{
+  "evidence": "conditional written proof and directed interval certificate",
+  "precision_bits": 256,
+  "archive": {
+    "commit": "9bd5bcfd6bb658fb7e0073b43ed64951e22b86bb",
+    "path": "experiments/ch39-omega-research/standalone/ch39-grounded-return-smooth-hypercharge/heights.u64be",
+    "sha256": "0fd7547e4476c8091581f315f4b3b96a5a68fc2b92048ffeea060e8ecab243b0",
+    "rows": 8049,
+    "dyadic_denominator_power_of_two": 48,
+    "first_cells_reisolated": 7004,
+    "full_strip_counts": {
+      "7267.02": 7002,
+      "7267.5": 7003,
+      "7267.86": 7004
+    }
+  },
+  "gauge": {
+    "prefix_total": 7003,
+    "full_rank_all_three_sectors": 7003,
+    "rejected_by_L": 7003,
+    "passing_both_projections": 0,
+    "undecided": 0,
+    "maximizing_ordinal": 4847,
+    "max_log_R_eff_ticks_1e-12": [
+      8163897080835,
+      8163897080836
+    ],
+    "upper_bound_other_log_R_eff_ticks_1e-12": 6533956535134,
+    "prefix_target_r_ticks_1e-12": [
+      8947318908545,
+      8947318928633
+    ],
+    "uniform_lower_bound_L_residual_ticks_1e-9": 629871149478,
+    "projection_tolerance": "1e-6",
+    "light_Taylor_steps": 2048,
+    "selector_quadratic_linear_ticks_1e-25": [
+      [
+        -402404526977039960771002843,
+        -402404526977039960771002842
+      ],
+      [
+        5152317253278265542391309026,
+        5152317253278265542391309027
+      ]
+    ]
+  },
+  "gravity": {
+    "first_possible_ordinal": 7004,
+    "b_at_first_possible_ordinal_ticks_1e-15": [
+      1000165777188855,
+      1000165777188856
+    ],
+    "strict_b_lower_bound_all_tail": "1.0001657",
+    "strict_abs_induced_bound_if_mean_B_le_zero": "4.4e-7",
+    "strict_K_lower_bound_if_mean_B_le_zero": "1.00016526",
+    "heat_model": {
+      "scalar_count": 299,
+      "scalar_trace_over_v_squared": 1506,
+      "massive_vector_trace_g5_squared_and_g10_squared": [
+        72,
+        99
+      ],
+      "vacuum_weights_positive_and_negative_magnitude": [
+        656,
+        210
+      ],
+      "six_times_einstein_weights_positive_and_negative_magnitude": [
+        404,
+        381
+      ],
+      "quadratic_vacuum_lower_coefficient": 223,
+      "uniform_bare_factor_upper_rational": "1/50000000",
+      "trace_cap_D_enclosure": [
+        8972643126,
+        8972643127
+      ],
+      "mean_x_cap_enclosure": [
+        40236067,
+        40236068
+      ],
+      "absolute_induced_Newton_cap_enclosure": [
+        431187118,
+        431187119
+      ]
+    }
+  },
+  "joint_law_exists": false,
+  "original_unification_questions_solved": 0
+}
