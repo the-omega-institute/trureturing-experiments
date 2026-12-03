@@ -1,0 +1,62 @@
+{
+  "source_commit": "afd6de1a712f8f59cc676dddf3c400b5cf141c5c",
+  "source_digests_checked": 13,
+  "energy_and_shift_fraction_cases": 512,
+  "critical_energy_endpoints_slope_and_trace_variance_cases": 8,
+  "alpha_sample_max_strict_line_degree_strict_higgs_degrees_equality_splits": [
+    [
+      "1/4",
+      1,
+      [
+        0,
+        1
+      ],
+      []
+    ],
+    [
+      "1/2",
+      1,
+      [
+        0
+      ],
+      [
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    [
+      "1",
+      2,
+      [
+        0
+      ],
+      []
+    ],
+    [
+      "3/2",
+      2,
+      [],
+      [
+        [
+          0,
+          3
+        ]
+      ]
+    ],
+    [
+      "2",
+      3,
+      [],
+      []
+    ]
+  ],
+  "critical_coefficient_equal_unit_color_and_weak": "2/5",
+  "critical_walls_equal_unit_color_and_weak_in_pi_units": [
+    "15/4",
+    "9/2",
+    "6"
+  ],
+  "sufficient_curvature_error_bound_for_both_chiral_gaps": "23/27"
+}
