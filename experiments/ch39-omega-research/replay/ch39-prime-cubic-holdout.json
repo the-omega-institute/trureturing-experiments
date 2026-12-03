@@ -1,0 +1,94 @@
+{
+  "public_predecessor_pin": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "prime": 19,
+  "window_lower_open_upper_closed": [
+    2048,
+    4096
+  ],
+  "marked_holonomy_offset": 0,
+  "normalized_trace_factor": "2/(upper-lower)",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "arb_precision_bits": [
+    160,
+    224
+  ],
+  "harmonic_paths": [
+    "complex exponential and cube",
+    "real cosines"
+  ],
+  "reference_marked_threshold_in_units_1e-6": [
+    405466550,
+    405466551
+  ],
+  "interval_endpoint_convention": "strict open bounds",
+  "full_strip_counts_at_edges": [
+    1561,
+    3573
+  ],
+  "edge_guard_dyadic_denominator": 1024,
+  "zeros_in_window_counted_with_multiplicity": 2012,
+  "first_last_included_zero_indices": [
+    1562,
+    3573
+  ],
+  "adjacent_zeros": [
+    {
+      "index": 1561,
+      "height_in_units_1e-9": [
+        2047098336345,
+        2047098336346
+      ]
+    },
+    {
+      "index": 1562,
+      "height_in_units_1e-9": [
+        2048454094066,
+        2048454094067
+      ]
+    },
+    {
+      "index": 3573,
+      "height_in_units_1e-9": [
+        4095137930751,
+        4095137930752
+      ]
+    },
+    {
+      "index": 3574,
+      "height_in_units_1e-9": [
+        4096510847296,
+        4096510847297
+      ]
+    }
+  ],
+  "primary_order_R3_lt_R1_lt_zero": true,
+  "marked_traces_in_units_1e-9": {
+    "1": [
+      -375267,
+      -375266
+    ],
+    "3": [
+      -44351498,
+      -44351497
+    ]
+  },
+  "N_greater_equal_1_with_N_not_dividing_3": "exact zero",
+  "unique_marked_minimum_positive_flux": 3,
+  "score_comparison_thresholds_in_units_1e-6": {
+    "versus_1": [
+      409312027,
+      409312028
+    ],
+    "versus_2": [
+      202924377,
+      202924378
+    ]
+  },
+  "active_rival": 1,
+  "strict_marked_threshold_in_units_1e-6": [
+    409312027,
+    409312028
+  ],
+  "threshold_relative_to_first_window": "higher"
+}

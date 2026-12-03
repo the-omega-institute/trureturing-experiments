@@ -1,0 +1,64 @@
+{
+  "model_pin": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "prime": 19,
+  "height": 2048,
+  "positive_zero_count": 1561,
+  "working_precision_bits": 160,
+  "trace_endpoint_unit": "1e-12",
+  "phase_sum_endpoint_unit": "1e-12",
+  "last_included_ordinate_1e-12": [
+    2047098336345607,
+    2047098336345608
+  ],
+  "first_excluded_ordinate_1e-12": [
+    2048454094066161,
+    2048454094066162
+  ],
+  "phase_sums_exp_minus_i_theta": {
+    "frequency_1": [
+      [
+        -219714682774188,
+        -219714682774187
+      ],
+      [
+        -120145442219,
+        -120145442218
+      ]
+    ],
+    "frequency_3": [
+      [
+        -23983573566303,
+        -23983573566302
+      ],
+      [
+        -40771453352488,
+        -40771453352487
+      ]
+    ]
+  },
+  "N1_marked_pure": [
+    -52600445,
+    -52600444
+  ],
+  "N1_marked_mixed": [
+    -1445625687,
+    -1445625686
+  ],
+  "marked": {
+    "N1": [
+      -1498226131,
+      -1498226130
+    ],
+    "N3": [
+      -11150926556,
+      -11150926555
+    ],
+    "eta_threshold_1e-8": [
+      186476314474,
+      186476314475
+    ]
+  },
+  "all_other_positive_fluxes": "identically zero"
+}
