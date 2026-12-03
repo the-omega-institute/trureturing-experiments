@@ -1,0 +1,116 @@
+{
+  "ordinal": 2852211511,
+  "height_dyadics": [
+    [
+      310068126055256540103252196749042973,
+      -88
+    ],
+    [
+      2480545008442052320826017573992343785,
+      -91
+    ]
+  ],
+  "outer_height_endpoints": [
+    "1001884150.15625",
+    "1001884150.1875"
+  ],
+  "height": "[1001884150.170142599467516 +/- 8.08e-17]",
+  "first_clock_turn_ticks": [
+    660822441228651,
+    660822441228652
+  ],
+  "signed_nanoturn_ticks": [
+    93415232595477074,
+    93415232595477075
+  ],
+  "clock_tick_denominator": 1000000000000000,
+  "reference_top": [
+    "0.862106278470",
+    "0.862106278474"
+  ],
+  "spoke_deficit": "[8.74083459082e-25 +/- 6.31e-38]",
+  "overlap_tick_denominator": 100000000,
+  "overlaps": {
+    "one_step": {
+      "left_rank": 3,
+      "right_rank": 3,
+      "schur_strict_upper": "0.524",
+      "product_strict_upper": "0.494832",
+      "largest_gram_eigenvalue_ticks": [
+        27380800,
+        27380801
+      ],
+      "second_gram_eigenvalue_ticks": [
+        21914545,
+        21914546
+      ],
+      "leading_schmidt_squared_strict_upper": "0.470380",
+      "site_witness": [
+        1,
+        29,
+        5
+      ],
+      "site_witness_overlap_ticks": [
+        33775343,
+        33775344
+      ],
+      "same_quarks_optimized_higgs_overlap_ticks": [
+        48774738,
+        48774739
+      ],
+      "zero_overlap_second_site": [
+        5,
+        1,
+        29
+      ],
+      "zero_overlap_state_norm_squared_ticks": [
+        31829886,
+        31829887
+      ],
+      "original_matching_multiplier_strict_lower_floor_tick": 164524098,
+      "refined_matching_multiplier_strict_lower_floor_tick": 174222014,
+      "matching_multiplier_sufficient_upper_ceil_tick": 176752619
+    },
+    "two_step": {
+      "left_rank": 5,
+      "right_rank": 2,
+      "schur_strict_upper": "0.771",
+      "product_strict_upper": "0.670728",
+      "largest_gram_eigenvalue_ticks": [
+        59408982,
+        59408983
+      ],
+      "second_gram_eigenvalue_ticks": [
+        29973678,
+        29973679
+      ],
+      "leading_schmidt_squared_strict_upper": "0.510061",
+      "site_witness": [
+        11,
+        11,
+        25
+      ],
+      "site_witness_overlap_ticks": [
+        62914839,
+        62914840
+      ],
+      "same_quarks_optimized_higgs_overlap_ticks": [
+        66751504,
+        66751505
+      ],
+      "zero_overlap_second_site": [
+        17,
+        7,
+        23
+      ],
+      "zero_overlap_state_norm_squared_ticks": [
+        47376569,
+        47376570
+      ],
+      "original_matching_multiplier_strict_lower_floor_tick": 111816637,
+      "refined_matching_multiplier_strict_lower_floor_tick": 128532919,
+      "matching_multiplier_sufficient_upper_ceil_tick": 129151587
+    }
+  },
+  "rechecked_zero": true
+}
