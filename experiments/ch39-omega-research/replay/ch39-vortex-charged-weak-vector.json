@@ -1,0 +1,94 @@
+{
+  "root_tensor_exponents_A_R_B": [
+    -1,
+    2,
+    0
+  ],
+  "matched_root_A_power": 3,
+  "chern_periods_12_13_14_23_24_34": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+  ],
+  "seven_reference_indices": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "magnetic_field_in_units_of_pi": 6,
+  "magnetic_oscillator_multiplicity": 3,
+  "checked_oscillator_levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "gyromagnetic_factor": 2,
+  "circular_curvature_shifts_in_units_of_b": [
+    -2,
+    2
+  ],
+  "level_external_vector_fields_internal_scalars_per_residue": [
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      3
+    ],
+    [
+      3,
+      1,
+      3
+    ],
+    [
+      4,
+      1,
+      3
+    ],
+    [
+      5,
+      1,
+      3
+    ],
+    [
+      6,
+      1,
+      3
+    ],
+    [
+      7,
+      1,
+      3
+    ]
+  ],
+  "trivial_null_turns_external_and_internal_ground_in_units_of_b": [
+    1,
+    -1
+  ],
+  "half_null_turns_q_min_over_b_strict_lower_bound": 1
+}
