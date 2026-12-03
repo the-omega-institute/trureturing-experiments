@@ -1,0 +1,58 @@
+{
+  "source_commit": "fbe472eed32833ec748b38b681cdede4dc8debe9",
+  "checked_source_sha256": {
+    "ch39-filtered-diagonal-hessian.py": "fe7188fda3710ed789e26d6098b8b150fd68de321e2353040159eb5812cc9bf6",
+    "ch39-filtered-diagonal-hessian.json": "ef28852e9c52501afda5d6055229819688023b03309f196a1b96d38305579744",
+    "ch39-filtered-diagonal-hessian.md": "b130ef69a4ee6e281b752cad0f4b20ef8e5768e64fa88741541356e469aea92b",
+    "ch39-filtered-action-chiral-budget.md": "60852c5d89953c798106e9a94b30d6328398d3ae8f2a434a90a071947a6577c7",
+    "ch39-equal-action-opposite-indices.md": "366b1d93dcf1202da5c84efca3f805bb2c395c360115062a7ebff006a7ed0615",
+    "ch39-equal-action-opposite-indices.json": "dfc438e38c3aaa6c96674d7a063b6c5a2fb50b13c0ab8e311ef744084a82227f",
+    "ch39-stationary-filtered-split-minima.md": "48bca3778ced22f24fc6b81581509c5b851237acc8072ec805fdfb21990714ea",
+    "ch39-stationary-filtered-split-minima.json": "809833b175cced91f5b2dd376fd0f7d45af028e71c023452d26a70c2a9a5f8fb",
+    "ch39-real-zero-clock-flat-twists-three-chiral-modes.md": "499b80d3b275da55e1aaf3f72841c330f3a749621ace9034221feef36b76ea3c"
+  },
+  "index": 3,
+  "path_resolution": 13,
+  "metric_determinant": "1/5",
+  "plain_harmonic_energy": 42,
+  "filtered_harmonic_energy": 1290,
+  "normalized_filter_free_floor": 714,
+  "line_gap_lower_bounds": [
+    "128435/4332",
+    "199240/13467",
+    "0",
+    "128435/4332",
+    "128435/4332"
+  ],
+  "gap_above_714_lower_bound": "2017336705/19446348",
+  "infimum_lower_bound": "15902029177/19446348",
+  "infimum_normalized_bracket_outward": [
+    "817.738589",
+    "1216.869877"
+  ],
+  "physical_action_factor": "(2*pi)^2/sqrt(5)",
+  "infimum_physical_bracket_outward": [
+    "14437.407913",
+    "21484.184574"
+  ],
+  "trial_curvature_amplitude": "3/4",
+  "trial_connection_amplitude": "3/(8*pi)",
+  "single_short_line_trial": [
+    "173.623292109",
+    "173.623292110"
+  ],
+  "two_line_antiphase_trial": [
+    "1241.246584218",
+    "1241.246584220"
+  ],
+  "three_line_third_period_trial": [
+    "1216.869876328",
+    "1216.869876329"
+  ],
+  "taylor_polynomial_degree_per_lag": 28,
+  "single_line_uniform_energy_error_upper": "116887/1000000000000000",
+  "squared_curvature_distance_from_harmonic_for_minima_strictly_above": "1/4",
+  "positive_marked_multisets": 20,
+  "positive_ordered_curvature_frames": 1200,
+  "evidence": "rational arithmetic for energy bounds and pinned orbit data; analytic proof for compactness"
+}
