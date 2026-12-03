@@ -1,0 +1,32 @@
+{
+  "sites": 19,
+  "finite_orders": [
+    3,
+    15
+  ],
+  "tail_starts": 16,
+  "common_observation": "moments at U=V=1 at the same propagation scale",
+  "criteria": [
+    {
+      "t_at_least": 22,
+      "allowed_absolute_error": "1e-16",
+      "finite_order_upper": "[5.82763486770e-17 +/- 4.89e-29]",
+      "tail_upper": "[5.89484235517e-37 +/- 2.73e-50]",
+      "largest_row_sum": "[0.00915884532408 +/- 7.23e-16]"
+    },
+    {
+      "t_at_least": 26,
+      "allowed_absolute_error": "1e-20",
+      "finite_order_upper": "[6.91491436163e-21 +/- 1.11e-33]",
+      "tail_upper": "[8.42693290403e-47 +/- 4.16e-59]",
+      "largest_row_sum": "[0.00259633342814 +/- 2.59e-15]"
+    },
+    {
+      "t_at_least": 30,
+      "allowed_absolute_error": "1e-24",
+      "finite_order_upper": "[7.77336967215e-25 +/- 2.59e-37]",
+      "tail_upper": "[1.24200271859e-56 +/- 1.19e-68]",
+      "largest_row_sum": "[0.000738544055138 +/- 3.62e-17]"
+    }
+  ]
+}

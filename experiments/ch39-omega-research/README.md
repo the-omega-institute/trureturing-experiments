@@ -205,6 +205,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 把球壳局部读数增至任意阶，能否在同一精度下识别弧带？ | 传播衰减给每个阶数一致的混淆界，至少一个带内具名零点与正密度带外零点可共享观测。 | [全阶证明](replay/ch39-shell-clock-all-orders.md) |
 | 加上素数二相位，能否用同一条连续规则选顶？ | 对任意给定的覆盖损失，一条连续三相位规则可精确匹配局部盒内超过相应比例的实际零点。 | [最小根、连续域与密度证明](replay/ch39-prime-two-continuous-top.md) |
 | 两只几何钟何时能恢复素数二相位？ | 十一亿高度窗内，每钟误差至多 1.8 纳周可用模逆解绕。无界高度上 Borel 精确读出与几乎处处连续规则的密度结论不同。 | [有限解码与极限证明](replay/ch39-finite-height-prime-two-clock.md) |
+| 传播衰减能否让同一组局部观测容许所有零点？ | 在尺度至少 22、绝对误差十的负十六次方时，单位钟的十九站各阶读数与整个相位环面相容。 | [共同观测与有限证书](replay/ch39-shell-universal-noise.md) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
 | 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
