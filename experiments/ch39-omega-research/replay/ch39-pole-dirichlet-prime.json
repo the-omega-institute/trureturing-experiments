@@ -1,0 +1,54 @@
+{
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "pole": 14,
+  "pole_coordinate": [
+    17,
+    17,
+    17
+  ],
+  "interior_complement": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ]
+  ],
+  "bottom": {
+    "eigenvalue": 1,
+    "multiplicity": 1
+  },
+  "top": {
+    "eigenvalue": 19,
+    "multiplicity": 3
+  },
+  "relative_clock_ratio": 19,
+  "uniform_pole_bonds": 18,
+  "interior_bonds": 117,
+  "top_multiplicity_preserving_internal_bonds": 69,
+  "required_saturated_cross_bonds": 48,
+  "top_multiplicity_after_one_interior_bond_weakens": {
+    "3": 69,
+    "2": 48
+  }
+}
