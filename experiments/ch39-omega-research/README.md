@@ -1528,6 +1528,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 在该有限零点筛选的三条目标带内，各取坐标三循环的固定线。把秩三有理投影接入指定的四维自由 Wilson–overlap 算子，在任意周期格上得到平方谱隙 1，只有原点有三份轻模。外加 Weyl 左投影后，每份轻模保留两复维。[模型推导与 (L=4) 复算](replay/ch39-grounded-free-overlap.md)
 
+原带电三辐的软化经接地后，在 \(11,17,19\) 三条固定线上的线性修正秩为一，归一迹为 \(-8(2\delta-\delta^2)/45\)。任意谱函数的压缩差均消去 17 线，平方函数可达秩二。两枚原定零点上的 Higgs 迹质量是条件读数，固定锁定模型的重矢量阈值仍为正。[书面证明与区间复算](standalone/ch39-grounded-soft-spoke-family/README.md)
+
 对 11、17、19 三条能带的九个费米模式施加坐标高斯约束，两粒子扇区在 $C_3$ 下有 12 态，在中性 $S_3$ 下有 4 态。先取单粒子固定空间则分别得 3 态和 0 态。壳能 28 的不变配对给出有限热迹差异。[投影证明、局域链与扭转边界](standalone/ch39-coordinate-gauss-fock/README.md) · [整数复算](standalone/ch39-coordinate-gauss-fock/ch39-coordinate-gauss-fock.py)
 
 在固定算术投影和 Wilson 质量下，给四维周期格施加两平面单位通量。在 $3^4$ 格上，区间验证给出净指数 $-3$、恰三个负手征零模，Wilson 谱隙在 $(0.3455097810,0.3455097812)$；中性真空及同通量的 $2^4$ 格净指数均为零。通量与单位荷表示为输入。[证明](replay/ch39-grounded-overlap-unit-flux.md) · [复算](replay/ch39-grounded-overlap-unit-flux.py) · [证书](replay/ch39-grounded-overlap-unit-flux.json)

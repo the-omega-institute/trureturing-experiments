@@ -1,0 +1,217 @@
+{
+  "schema": "ch39-grounded-soft-spoke-family/v1",
+  "inputs_sha256": {
+    "charged-replay.py": "db76d8481e9e177145ef2debd9877935f96d5f9a063f35158dc336f0c62001c8",
+    "charged-certificate.json": "c0a512586a0d7883ada28ae034aecae64be1f1708cab2bfde26e68cec7542405",
+    "ch39-grounded-free-overlap.json": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024",
+    "ch39-first-clock-power.py": "035e3628ca58af63bb8839d21a50c365c4ce56514bf5db54761d27a26bca8403",
+    "ch39-arc-relative-determinant.py": "cc2bf7bac23a83d664c5e67c74ccc696ee489912a90ba901c946e4cf1e08059b",
+    "ch39-weighted-arc-zero-phase.py": "9005c16302fcc2d34361f9b0dcd34ad4a89cc0f7ec9e0453e77dd461e11ad77b",
+    "ch39-shell-zero-mass-hierarchy.py": "cadfaa0a49e8d6004e059c90a49295494532941b0f7a2d39847783ecda1c2ed4",
+    "ch39-locking-coupling-match.py": "3c8f7b5cc639dff7b014e71538ff011d0fe38dcd3a398b6d6797941adb53bee1",
+    "ch39-locking-scalar-spectrum.py": "d07d965364faed1229fc7a4853ccbc8aa4dfcd32f73e5db7c7b7913ba4056bb1"
+  },
+  "native_pole": 14,
+  "native_spoke_neighbors": [
+    0,
+    3,
+    4
+  ],
+  "native_spoke_coordinates": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      5,
+      29,
+      1
+    ],
+    [
+      29,
+      1,
+      5
+    ]
+  ],
+  "charged_magnetic_laplacian_sectors": [
+    -4,
+    2
+  ],
+  "zero_rows": [
+    {
+      "ordinal": 2852211511,
+      "height_dyadic": [
+        4512085085374660267600152,
+        4512085085374660267600153,
+        -52
+      ],
+      "endpoint_zero_counts": [
+        2852211510,
+        2852211511
+      ],
+      "gamma": [
+        "1001884150.17014259946751",
+        "1001884150.17014259946752"
+      ],
+      "raw_cubics": [
+        [
+          "43.4905743365261",
+          "43.4905743365262"
+        ],
+        [
+          "41.0815086298732",
+          "41.0815086298733"
+        ],
+        [
+          "103.6187126486526",
+          "103.6187126486527"
+        ],
+        [
+          "129.6052806327950",
+          "129.6052806327951"
+        ],
+        [
+          "173.1066756822944",
+          "173.1066756822945"
+        ]
+      ],
+      "delta": [
+        "8.740834590820E-25",
+        "8.740834590821E-25"
+      ],
+      "epsilon": [
+        "1.748166918164E-24",
+        "1.748166918165E-24"
+      ],
+      "cubic_locking_response": [
+        "0.000046086186336879504797107691",
+        "0.000046086186336879504797107692"
+      ],
+      "benchmark_locking_scale_GeV": [
+        "760578745021003.055696038",
+        "760578745021003.055696039"
+      ],
+      "benchmark_g5": [
+        "1.239280459241",
+        "1.239280459242"
+      ],
+      "benchmark_v_sqrt_delta_GeV": [
+        "711.0835558077",
+        "711.0835558078"
+      ],
+      "conditional_negative_trace_shift_magnitude_GeV2": [
+        "179783.0482987",
+        "179783.0482988"
+      ],
+      "benchmark_vector_threshold_over_v_squared": [
+        "0.4360588661709",
+        "0.4360588661710"
+      ],
+      "benchmark_vector_to_conditional_shift_ratio": [
+        "1.403087483652E+24",
+        "1.403087483653E+24"
+      ]
+    },
+    {
+      "ordinal": 766838725799,
+      "height_dyadic": [
+        934484258580389246494100978,
+        934484258580389246494100979,
+        -52
+      ],
+      "endpoint_zero_counts": [
+        766838725798,
+        766838725799
+      ],
+      "gamma": [
+        "207497188005.14332850284415",
+        "207497188005.14332850284416"
+      ],
+      "raw_cubics": [
+        [
+          "43.4905665480093",
+          "43.4905665480094"
+        ],
+        [
+          "41.0815277519024",
+          "41.0815277519025"
+        ],
+        [
+          "103.6187223422777",
+          "103.6187223422778"
+        ],
+        [
+          "129.6052854437724",
+          "129.6052854437725"
+        ],
+        [
+          "173.1066900130883",
+          "173.1066900130884"
+        ]
+      ],
+      "delta": [
+        "2.037809032865E-29",
+        "2.037809032866E-29"
+      ],
+      "epsilon": [
+        "4.075618065730E-29",
+        "4.075618065731E-29"
+      ],
+      "cubic_locking_response": [
+        "0.000046086186336879504797107702",
+        "0.000046086186336879504797107703"
+      ],
+      "benchmark_locking_scale_GeV": [
+        "760578745021003.055696041",
+        "760578745021003.055696042"
+      ],
+      "benchmark_g5": [
+        "1.239280459241",
+        "1.239280459242"
+      ],
+      "benchmark_v_sqrt_delta_GeV": [
+        "3.433412042156",
+        "3.433412042157"
+      ],
+      "conditional_negative_trace_shift_magnitude_GeV2": [
+        "4.191402044879",
+        "4.191402044880"
+      ],
+      "benchmark_vector_threshold_over_v_squared": [
+        "0.4360588661709",
+        "0.4360588661710"
+      ],
+      "benchmark_vector_to_conditional_shift_ratio": [
+        "6.018304666072E+28",
+        "6.018304666073E+28"
+      ]
+    }
+  ],
+  "family": {
+    "levels": [
+      11,
+      17,
+      19
+    ],
+    "integer_frame_squared_norms": [
+      6,
+      6,
+      90
+    ],
+    "integer_frame_on_each_spoke": [
+      1,
+      0,
+      1
+    ],
+    "compression_diagonal": [
+      "1/2",
+      "0",
+      "1/30"
+    ],
+    "nonzero_eigenvalue_of_compressed_orbit_projector": "8/15",
+    "normalized_trace": "8/45",
+    "square_function_active_minor_divided_by_epsilon_squared": "-16/15",
+    "invariant_level": 17
+  }
+}
