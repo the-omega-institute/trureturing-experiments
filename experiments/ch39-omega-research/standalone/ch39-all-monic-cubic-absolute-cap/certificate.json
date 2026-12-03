@@ -1,0 +1,172 @@
+{
+  "arithmetic": {
+    "flint_precision_bits": 256,
+    "validated_light_steps": 512
+  },
+  "charges": [
+    -4,
+    1,
+    6
+  ],
+  "center_radian": [
+    "0.3829148918222601554463827330",
+    "-0.3414544857978294058408432059"
+  ],
+  "box_radius_radian": "1.001e-9",
+  "reference_phase_interval": [
+    0,
+    1
+  ],
+  "pins": {
+    "standalone/ch39-cubic-gauge-torus-range/replay.py": {
+      "commit": "92e141aff5941111555f8fe5cd93dcdc6185bedf",
+      "sha256": "5e3cd927f796938a55abe4db770f59945b3440d9db63bdf8780a66f04e92df94"
+    },
+    "replay/ch39-shell-clock-holonomy.py": {
+      "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+      "sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84"
+    },
+    "replay/ch39-cubic-bridge-coupled-light-flow.py": {
+      "commit": "987b6b67a8148502f80564f6b235b60e1e407d8a",
+      "sha256": "6369704b75761eadfeb01025ed2b4069232e0bfccdf930209287baa4da54a2fe"
+    },
+    "replay/ch39-cubic-bridge-light-two-loop.py": {
+      "commit": "987b6b67a8148502f80564f6b235b60e1e407d8a",
+      "sha256": "dff78b4df132dc546a05939a5ef43f2155a0c78a26c8e3e55dcc985b00c877b6"
+    },
+    "replay/ch39-shell-zero-mass-hierarchy.py": {
+      "commit": "595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed",
+      "sha256": "cadfaa0a49e8d6004e059c90a49295494532941b0f7a2d39847783ecda1c2ed4"
+    },
+    "replay/ch39-locking-scalar-spectrum.py": {
+      "commit": "595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed",
+      "sha256": "d07d965364faed1229fc7a4853ccbc8aa4dfcd32f73e5db7c7b7913ba4056bb1"
+    },
+    "replay/ch39-locking-coupling-match.py": {
+      "commit": "595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed",
+      "sha256": "3c8f7b5cc639dff7b014e71538ff011d0fe38dcd3a398b6d6797941adb53bee1"
+    },
+    "replay/ch39-weighted-arc-zero-phase.py": {
+      "commit": "595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed",
+      "sha256": "9005c16302fcc2d34361f9b0dcd34ad4a89cc0f7ec9e0453e77dd461e11ad77b"
+    },
+    "standalone/ch39-finite-cubic-selector/certificate.json": {
+      "commit": "dd7587830b7c503ea0de44bab3559ddb54503f08",
+      "sha256": "a721543a4413b51b38c8255d6646ac1116f61ec8d57cb09503ce65cbeb5704cd"
+    }
+  },
+  "matching": {
+    "reference_locking_v_GeV": [
+      760573760511984,
+      760578771968016
+    ],
+    "g_low_1e-9": [
+      619640226,
+      619644547
+    ],
+    "target_ratio_1e-6": [
+      7687061203,
+      7687450799
+    ],
+    "target_log_mC_over_mE_1e-9": [
+      -2278948991,
+      -2278853792
+    ],
+    "upward_weak_displacement_in_2pi_inverse_alpha_1e-9": [
+      -1399762203,
+      -1399720601
+    ],
+    "absolute_weak_fermion_budget_in_2pi_inverse_alpha_1e-9": [
+      56764521973,
+      56768559660
+    ]
+  },
+  "root": {
+    "jacobian_box_1e-12": [
+      [
+        [
+          -3977994630,
+          -3970996275
+        ],
+        [
+          -5323589809,
+          -5316665446
+        ]
+      ],
+      [
+        [
+          -287636489893002,
+          -287629977847841
+        ],
+        [
+          -166379451951408,
+          -166374621428239
+        ]
+      ]
+    ],
+    "contraction_row_upper_bounds_1e-9": [
+      1367559,
+      2330154
+    ],
+    "image_displacement_upper_bounds_radian_1e-18": [
+      2855358,
+      4873295
+    ],
+    "certified_root_radius_radian": "5e-12",
+    "signed_products_1e-21_in_charge_order": [
+      [
+        -1768415938716134694488,
+        -1768414668763265916503
+      ],
+      [
+        -40698902332,
+        -40688699086
+      ],
+      [
+        -37912952968319,
+        -37892623528606
+      ]
+    ]
+  },
+  "gram": {
+    "cells_per_angle": 4,
+    "g11_1e-6": [
+      12291536,
+      12291538
+    ],
+    "leading_minor_1e-6": [
+      953908197,
+      953908243
+    ],
+    "schur_complement_1e-6": [
+      1621150462,
+      1621152917
+    ],
+    "positive_mode_lower_bound_1e-6": 16437510
+  },
+  "absolute_M_over_v_1e-9": [
+    226160462,
+    226342446
+  ],
+  "absolute_max_mass_over_v_lower_bound_1e-6": 3717514,
+  "relative_selector": {
+    "example_free_unit_GeV": 10000000000000,
+    "spectral_bounds": [
+      {
+        "charge": -4,
+        "lambda_min_lower_bound_1e-18": 20896108442684629,
+        "lambda_max_upper_bound_1e-6": 42314450
+      },
+      {
+        "charge": 1,
+        "lambda_min_lower_bound_1e-18": 174021230,
+        "lambda_max_upper_bound_1e-6": 23381457
+      },
+      {
+        "charge": 6,
+        "lambda_min_lower_bound_1e-18": 502852613,
+        "lambda_max_upper_bound_1e-6": 37677664
+      }
+    ]
+  }
+}
