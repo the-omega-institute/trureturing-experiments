@@ -1,0 +1,77 @@
+{
+  "model_pin": "7ae6603ce787cdae5de1ce94f308bb7e39c05231",
+  "model_inputs_sha256": {
+    "ch39-prime-cubic-flux-selector.md": "70734fd9fcf81e3dd3f8f9f3eb4f8667a7b7e17c43cb1ef6d6b8fc14952752f5",
+    "ch39-prime-cubic-flux-selector.json": "70c2ee882f43e54413642c8599874b32c9697148205c7bd6df4b8d6ad4af7f70",
+    "ch39-five-step-wilson-current.md": "400da76290abf090e2d1a3a31d59467231a04f10bc7482aa775ec4a30aefaddb",
+    "ch39-five-step-weyl-phase.md": "dba6cde99c05934b8c1d388a460a6770a1b3d4fa3a4ef0132b1b9b4f76900842",
+    "ch39-three-family-flux-proton-remnant-mass-obstruction.md": "9a666d3e1b655105b3edf1cdd48fd3d464634f2b8d84a7db5e70a56a8af74571",
+    "ch39-vortex-flux-selection.md": "cb3ca49a5b7c55635364e8226ddfeccc497ae0398bc4606a08d862254cd3c69c",
+    "ch39-three-condensate-vortex-shape.md": "5e126cd7feb6e7d68014cb7a891841bc1e3dfc5f684a2c15340b782d7797031d"
+  },
+  "periodic_spin": true,
+  "periods": [
+    2,
+    3,
+    4,
+    5,
+    8,
+    13,
+    16
+  ],
+  "fluxes": [
+    -17,
+    -3,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    13,
+    16,
+    19
+  ],
+  "charges": [
+    -4,
+    -3,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    6
+  ],
+  "checks": {
+    "magnetic_and_large_gauge_hop_cases": 1848,
+    "marked_multiplier_cases": 35,
+    "fifth_gradient_sites": 99171,
+    "harmonic_conditions": 6930
+  },
+  "cubic_probe_pairs": [
+    {
+      "N": 1,
+      "signed_h": -3,
+      "unmarked_allowed_periods_among_tested": [
+        3
+      ]
+    },
+    {
+      "N": 3,
+      "signed_h": -1,
+      "unmarked_allowed_periods_among_tested": [
+        3
+      ]
+    }
+  ],
+  "prime_probe_pinned_data": {
+    "prime": 19,
+    "height": 2048,
+    "positive_zeros": 1561,
+    "marked_coupling_bounds_in_units": "1e-6",
+    "marked_coupling_bounds": [
+      405466550,
+      405466551
+    ]
+  }
+}
