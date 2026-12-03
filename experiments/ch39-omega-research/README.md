@@ -294,6 +294,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 如何减少五站实际零点混淆普查的端点计数？ | 用已证有理外多边形裁剪绕线。第 0 片从 1,743 窗降到 380 窗，第 812 片从 1,745 窗降到 382 窗。两种方法的完整命中表一致，两片共 0 个混淆编号。 | [证明与复算](replay/ch39-polygon-zero-alias-scan.md) · [证书](replay/ch39-polygon-zero-alias-scan.json) |
 | 五站返回量的多边形候选窗能否少做全带零点计数？ | 先对闭计数窗做一次 ζ 区间排除，未决时保留原计数与隔离。约 \(10^{11}\) 高度预选 12 窗，排除 8 窗，端点计数由 24 降至 8，实测 17.606 秒降至 5.936 秒。另在 7.5 亿至 10 亿全片排除 323 窗，余 57 窗普通计数为空。 | [闭端点证明与复算](replay/ch39-closed-polygon-zeta-filter.md) · [逐窗证书](replay/ch39-closed-polygon-zeta-filter.json) |
 | 怎样逐片续做五站返回量的混合零点普查？ | 第 0 片的 380 个多边形窗中，闭区间 ζ 排除 313 个，余 67 个以全带计数验证，命中为零。逐窗证书可重放，连续前缀可合并原 box 分片和多边形分片。 | [方法与复算](replay/ch39-hybrid-zero-strip.md) · [第 0 片证书](replay/ch39-hybrid-zero-strip-part-000.json) |
+| 五站每项误差 \(10^{-5}\) 时，三千亿高度内哪些实际零点与具名编号混淆？ | 覆盖全部 1,196 片，端点实际计重序号 1,126,299,962,135。续扫确认 1 个额外混淆编号，为 766,838,725,799。 | [范围与复算](replay/ch39-shell-zero-alias-height-300b.md) · [机器证书](replay/ch39-shell-zero-alias-height-300b.json) · [回执 ZIP](replay/ch39-shell-zero-alias-height-300b-receipts.zip) |
 | 首钟漂移时，五站三步读数在什么精度下仍能辨认规范角带？ | 传播尺度从零到二十，给出各段保证局部参考差钟在带内的绝对误差阈值。 | [五站差钟分辨率](replay/ch39-shell-local-clock-resolution.md) |
 | 五站读数和平衡尺度的误差会传成多大的顶耦合不确定度？ | 在具名零点邻盒上分别给出测量误差与对数尺度误差的系数，并保留完整热塔的绝对余项。 | [观测到顶耦合的误差界](replay/ch39-shell-readout-top-precision.md) |
 | 传播衰减需要从数据校准时，如何传递到顶值误差？ | 加入站点零的一次二步观测，对零至二十的尺度段给出其独立误差系数，涵盖零尺度。 | [衰减校准与顶值](replay/ch39-shell-uncertain-scale-readout.md) |
