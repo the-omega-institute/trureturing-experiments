@@ -1,0 +1,60 @@
+{
+  "pinned_source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "certification": "exact rational contractions and checks of pinned interval data",
+  "blocks": {
+    "Q": {
+      "charge": 1,
+      "m": "1/2",
+      "rank": 6,
+      "t2_over_t3": "-1/2"
+    },
+    "L": {
+      "charge": 1,
+      "m": "-3/2",
+      "rank": 2,
+      "t2_over_t3": "3/2"
+    },
+    "u^c": {
+      "charge": -1,
+      "m": "-2",
+      "rank": 3,
+      "t2_over_t3": "-2"
+    },
+    "d^c": {
+      "charge": -1,
+      "m": "1",
+      "rank": 3,
+      "t2_over_t3": "1"
+    },
+    "e^c": {
+      "charge": -1,
+      "m": "3",
+      "rank": 1,
+      "t2_over_t3": "3"
+    },
+    "flavor scalar (each of 3)": {
+      "charge": 3,
+      "m": "0",
+      "rank": 1,
+      "t2_over_t3": "0"
+    }
+  },
+  "prime": 19,
+  "positive_zeros": 1561,
+  "height": 2048,
+  "amplitude_intervals_in_units_of_1e-9": {
+    "flux_1": [
+      414972,
+      414973
+    ],
+    "flux_3": [
+      44603712,
+      44603713
+    ]
+  },
+  "beta_1_threshold_in_units_of_1e-4": [
+    4580375,
+    4580378
+  ],
+  "bare_classical_energy_gap_flux_3_minus_1": 18
+}
