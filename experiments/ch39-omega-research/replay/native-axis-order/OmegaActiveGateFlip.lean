@@ -207,4 +207,15 @@ theorem count_first_signs (second target : Signs) :
   atWord (f := vertexMultiplicity)
     (g := fun s t => indicator ((s.odd.beq t.odd).not)) rfl second target
 
+
+/-- Integer representatives of half and quarter turns about the third axis. -/
+def zHalf : Quaternion := ⟨Int.zero, Int.zero, Int.zero, Int.one⟩
+def zQuarter : Quaternion := ⟨Int.one, Int.zero, Int.zero, Int.one.neg⟩
+
+private theorem rotateWitness :
+    Eq ((zHalf.mul offsetRay).mul zQuarter) prefixRateRay.neg := rfl
+
+theorem turn_offset_to_prefix_ray :
+    Eq ((zHalf.mul offsetRay).mul zQuarter) prefixRateRay.neg := rotateWitness
+
 end Omega.ActiveGateFlip
