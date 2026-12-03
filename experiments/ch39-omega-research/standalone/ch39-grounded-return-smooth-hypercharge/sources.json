@@ -1,0 +1,1320 @@
+{
+  "units": "1e-12",
+  "verified_line_height_used": 1099511627776,
+  "harmonics": {
+    "q1_s1": {
+      "principal_count": 1,
+      "other_primes_count": 0,
+      "other_proper_powers_count": 0,
+      "positive_other_atoms": 0,
+      "negative_other_atoms": 0,
+      "integer_band": [
+        19,
+        19
+      ],
+      "prime_power_pairs_sha256": "4a900c194c28bc5cfe1bbb8e5f250c2ff0bc4ab108cad2949cd2b4acc1deda6c",
+      "q": 1,
+      "window_dilation": 1,
+      "paired_window_full": [
+        434145887242682,
+        434145887242683
+      ],
+      "window_pole": [
+        935672283,
+        935672284
+      ],
+      "window_archimedean": [
+        434144951570399,
+        434144951570400
+      ],
+      "paired_cosine_full": [
+        -57640681409861,
+        -57640681409860
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          2146579435,
+          2146579436
+        ],
+        "archimedean": [
+          -107627264,
+          -107627263
+        ],
+        "principal": [
+          -57642720362032,
+          -57642720362031
+        ],
+        "other_primes": [
+          0,
+          0
+        ],
+        "other_proper_powers": [
+          0,
+          0
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            518925,
+            518926
+          ],
+          "archimedean": [
+            -26019,
+            -26018
+          ],
+          "principal": [
+            -13934865239,
+            -13934865238
+          ],
+          "other_primes": [
+            0,
+            0
+          ],
+          "other_proper_powers": [
+            0,
+            0
+          ],
+          "other_arithmetic_sum": [
+            0,
+            0
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -13948892586,
+            -13919852075
+          ],
+          "finite_tail_correction": [
+            1438251,
+            1438252
+          ],
+          "finite_tail_bound": [
+            14520254,
+            14520255
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            881112835809,
+            881141876320
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            518854,
+            518855
+          ],
+          "archimedean": [
+            -26015,
+            -26014
+          ],
+          "principal": [
+            -13932947375,
+            -13932947374
+          ],
+          "other_primes": [
+            0,
+            0
+          ],
+          "other_proper_powers": [
+            0,
+            0
+          ],
+          "other_arithmetic_sum": [
+            0,
+            0
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -13932530076,
+            -13932378993
+          ],
+          "finite_tail_correction": [
+            6802,
+            6803
+          ],
+          "finite_tail_bound": [
+            75540,
+            75541
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            881129198319,
+            881129349402
+          ]
+        }
+      }
+    },
+    "q2_s1": {
+      "principal_count": 1,
+      "other_primes_count": 3,
+      "other_proper_powers_count": 0,
+      "positive_other_atoms": 2,
+      "negative_other_atoms": 1,
+      "integer_band": [
+        350,
+        372
+      ],
+      "prime_power_pairs_sha256": "aceb57cd8e614afea82e1190d00ba0f8c63d189706cdec74d867aad45301587b",
+      "q": 2,
+      "window_dilation": 1,
+      "paired_window_full": [
+        434145887242682,
+        434145887242683
+      ],
+      "window_pole": [
+        935672283,
+        935672284
+      ],
+      "window_archimedean": [
+        434144951570399,
+        434144951570400
+      ],
+      "paired_cosine_full": [
+        -28893443816055,
+        -28893443816054
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          8913509645,
+          8913509646
+        ],
+        "archimedean": [
+          -24623144,
+          -24623143
+        ],
+        "principal": [
+          -13224146994152,
+          -13224146994151
+        ],
+        "other_primes": [
+          -15678185708405,
+          -15678185708404
+        ],
+        "other_proper_powers": [
+          0,
+          0
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            2154800,
+            2154801
+          ],
+          "archimedean": [
+            -5953,
+            -5952
+          ],
+          "principal": [
+            -3196877335,
+            -3196877334
+          ],
+          "other_primes": [
+            -3790130023,
+            -3790130022
+          ],
+          "other_proper_powers": [
+            0,
+            0
+          ],
+          "other_arithmetic_sum": [
+            -3790130023,
+            -3790130022
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -3209248742,
+            -3180208232
+          ],
+          "finite_tail_correction": [
+            -4165,
+            -4164
+          ],
+          "finite_tail_bound": [
+            14520254,
+            14520255
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            888062349630,
+            888091390141
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            2154503,
+            2154504
+          ],
+          "archimedean": [
+            -5952,
+            -5951
+          ],
+          "principal": [
+            -3196437347,
+            -3196437346
+          ],
+          "other_primes": [
+            -3789608385,
+            -3789608384
+          ],
+          "other_proper_powers": [
+            0,
+            0
+          ],
+          "other_arithmetic_sum": [
+            -3789608385,
+            -3789608384
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -3194364336,
+            -3194213253
+          ],
+          "finite_tail_correction": [
+            1080,
+            1081
+          ],
+          "finite_tail_bound": [
+            75540,
+            75541
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            888077755674,
+            888077906757
+          ]
+        }
+      }
+    },
+    "q2_s2": {
+      "principal_count": 1,
+      "other_primes_count": 8,
+      "other_proper_powers_count": 1,
+      "positive_other_atoms": 3,
+      "negative_other_atoms": 6,
+      "integer_band": [
+        340,
+        384
+      ],
+      "prime_power_pairs_sha256": "6dd9b5bf9017d58ba48f2c4a4c6ed1b138282ab111e716b58920e80d0eaabada",
+      "q": 2,
+      "window_dilation": 2,
+      "paired_window_full": [
+        187499068231131,
+        187499068231132
+      ],
+      "window_pole": [
+        935733098,
+        935733099
+      ],
+      "window_archimedean": [
+        187498132498032,
+        187498132498033
+      ],
+      "paired_cosine_full": [
+        8300335055894,
+        8300335055895
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          8914088995,
+          8914088996
+        ],
+        "archimedean": [
+          -24624745,
+          -24624744
+        ],
+        "principal": [
+          -6612073497076,
+          -6612073497075
+        ],
+        "other_primes": [
+          14930030945741,
+          14930030945742
+        ],
+        "other_proper_powers": [
+          -26511857022,
+          -26511857021
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            4989013,
+            4989014
+          ],
+          "archimedean": [
+            -13782,
+            -13781
+          ],
+          "principal": [
+            -3700627912,
+            -3700627911
+          ],
+          "other_primes": [
+            8356000468,
+            8356000469
+          ],
+          "other_proper_powers": [
+            -14838087,
+            -14838086
+          ],
+          "other_arithmetic_sum": [
+            8341162381,
+            8341162382
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -3696366643,
+            -3694938716
+          ],
+          "finite_tail_correction": [
+            32499,
+            32500
+          ],
+          "finite_tail_bound": [
+            713962,
+            713963
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            899706524134,
+            899707952061
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            4988980,
+            4988981
+          ],
+          "archimedean": [
+            -13782,
+            -13781
+          ],
+          "principal": [
+            -3700603108,
+            -3700603107
+          ],
+          "other_primes": [
+            8355944460,
+            8355944461
+          ],
+          "other_proper_powers": [
+            -14837987,
+            -14837986
+          ],
+          "other_arithmetic_sum": [
+            8341106473,
+            8341106474
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -3695638496,
+            -3695617321
+          ],
+          "finite_tail_correction": [
+            194,
+            195
+          ],
+          "finite_tail_bound": [
+            10586,
+            10587
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            899707196373,
+            899707217547
+          ]
+        }
+      }
+    },
+    "q3_s1": {
+      "principal_count": 1,
+      "other_primes_count": 52,
+      "other_proper_powers_count": 1,
+      "positive_other_atoms": 25,
+      "negative_other_atoms": 28,
+      "integer_band": [
+        6648,
+        7076
+      ],
+      "prime_power_pairs_sha256": "ddd888c78bf1593b48998cfa375250caf1b46cc99d098f93f92cb9f02475c5e4",
+      "q": 3,
+      "window_dilation": 1,
+      "paired_window_full": [
+        434145887242682,
+        434145887242683
+      ],
+      "window_pole": [
+        935672283,
+        935672284
+      ],
+      "window_archimedean": [
+        434144951570399,
+        434144951570400
+      ],
+      "paired_cosine_full": [
+        -1474410335868,
+        -1474410335867
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          38751407697,
+          38751407698
+        ],
+        "archimedean": [
+          -5648894,
+          -5648893
+        ],
+        "principal": [
+          -3033827387476,
+          -3033827387475
+        ],
+        "other_primes": [
+          536136688350,
+          536136688351
+        ],
+        "other_proper_powers": [
+          984534604452,
+          984534604453
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            9367976,
+            9367977
+          ],
+          "archimedean": [
+            -1366,
+            -1365
+          ],
+          "principal": [
+            -733413960,
+            -733413959
+          ],
+          "other_primes": [
+            129608603,
+            129608604
+          ],
+          "other_proper_powers": [
+            238006758,
+            238006759
+          ],
+          "other_arithmetic_sum": [
+            367615362,
+            367615363
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -738567604,
+            -709527094
+          ],
+          "finite_tail_correction": [
+            -9814,
+            -9813
+          ],
+          "finite_tail_bound": [
+            14520254,
+            14520255
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            894690776153,
+            894719816664
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            9366687,
+            9366688
+          ],
+          "archimedean": [
+            -1366,
+            -1365
+          ],
+          "principal": [
+            -733313020,
+            -733313019
+          ],
+          "other_primes": [
+            129590765,
+            129590766
+          ],
+          "other_proper_powers": [
+            237974001,
+            237974002
+          ],
+          "other_arithmetic_sum": [
+            367564767,
+            367564768
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -724023239,
+            -723872157
+          ],
+          "finite_tail_correction": [
+            1321,
+            1322
+          ],
+          "finite_tail_bound": [
+            75540,
+            75541
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            894705269923,
+            894705421006
+          ]
+        }
+      }
+    },
+    "q3_s3": {
+      "principal_count": 1,
+      "other_primes_count": 143,
+      "other_proper_powers_count": 2,
+      "positive_other_atoms": 72,
+      "negative_other_atoms": 73,
+      "integer_band": [
+        6246,
+        7533
+      ],
+      "prime_power_pairs_sha256": "8f09dcb3ddfac3062b0586600e360e8de55a36bc603491d1591b39f97cb8da94",
+      "q": 3,
+      "window_dilation": 3,
+      "paired_window_full": [
+        113466416439827,
+        113466416439828
+      ],
+      "window_pole": [
+        935834465,
+        935834466
+      ],
+      "window_archimedean": [
+        113465480605362,
+        113465480605363
+      ],
+      "paired_cosine_full": [
+        -3279077397513,
+        -3279077397512
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          38758124551,
+          38758124552
+        ],
+        "archimedean": [
+          -5649873,
+          -5649872
+        ],
+        "principal": [
+          -1011275795826,
+          -1011275795825
+        ],
+        "other_primes": [
+          -2281365280651,
+          -2281365280650
+        ],
+        "other_proper_powers": [
+          -25188795717,
+          -25188795716
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            35845127,
+            35845128
+          ],
+          "archimedean": [
+            -5226,
+            -5225
+          ],
+          "principal": [
+            -935269970,
+            -935269969
+          ],
+          "other_primes": [
+            -2109901616,
+            -2109901615
+          ],
+          "other_proper_powers": [
+            -23295648,
+            -23295647
+          ],
+          "other_arithmetic_sum": [
+            -2133197264,
+            -2133197263
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -899625543,
+            -899234590
+          ],
+          "finite_tail_correction": [
+            3948,
+            3949
+          ],
+          "finite_tail_bound": [
+            195476,
+            195477
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            892028905588,
+            892029296542
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            35845061,
+            35845062
+          ],
+          "archimedean": [
+            -5226,
+            -5225
+          ],
+          "principal": [
+            -935268257,
+            -935268256
+          ],
+          "other_primes": [
+            -2109897753,
+            -2109897752
+          ],
+          "other_proper_powers": [
+            -23295605,
+            -23295604
+          ],
+          "other_arithmetic_sum": [
+            -2133193358,
+            -2133193357
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -899431762,
+            -899425078
+          ],
+          "finite_tail_correction": [
+            1,
+            2
+          ],
+          "finite_tail_bound": [
+            3341,
+            3342
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            892029103275,
+            892029109960
+          ]
+        }
+      }
+    },
+    "q4_s1": {
+      "principal_count": 1,
+      "other_primes_count": 690,
+      "other_proper_powers_count": 2,
+      "positive_other_atoms": 349,
+      "negative_other_atoms": 343,
+      "integer_band": [
+        126312,
+        134457
+      ],
+      "prime_power_pairs_sha256": "0e376a3e8cd42cff43d9deb6ac5a8bd1e50208d188518a2ac00fe65894dedb62",
+      "q": 4,
+      "window_dilation": 1,
+      "paired_window_full": [
+        434145887242682,
+        434145887242683
+      ],
+      "window_pole": [
+        935672283,
+        935672284
+      ],
+      "window_archimedean": [
+        434144951570399,
+        434144951570400
+      ],
+      "paired_cosine_full": [
+        -9136912955306,
+        -9136912955305
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          168890143062,
+          168890143063
+        ],
+        "archimedean": [
+          -1295945,
+          -1295944
+        ],
+        "principal": [
+          -696007736535,
+          -696007736534
+        ],
+        "other_primes": [
+          -8217546684186,
+          -8217546684185
+        ],
+        "other_proper_powers": [
+          -392247381703,
+          -392247381702
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            40828423,
+            40828424
+          ],
+          "archimedean": [
+            -314,
+            -313
+          ],
+          "principal": [
+            -168256702,
+            -168256701
+          ],
+          "other_primes": [
+            -1986554502,
+            -1986554501
+          ],
+          "other_proper_powers": [
+            -94824019,
+            -94824018
+          ],
+          "other_arithmetic_sum": [
+            -2081378521,
+            -2081378520
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -141948847,
+            -112908337
+          ],
+          "finite_tail_correction": [
+            574933,
+            574934
+          ],
+          "finite_tail_bound": [
+            14520254,
+            14520255
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            892838401027,
+            892867441538
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            40822803,
+            40822804
+          ],
+          "archimedean": [
+            -314,
+            -313
+          ],
+          "principal": [
+            -168233545,
+            -168233544
+          ],
+          "other_primes": [
+            -1986281092,
+            -1986281091
+          ],
+          "other_proper_powers": [
+            -94810969,
+            -94810968
+          ],
+          "other_arithmetic_sum": [
+            -2081092060,
+            -2081092059
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -127486595,
+            -127335512
+          ],
+          "finite_tail_correction": [
+            -675,
+            -674
+          ],
+          "finite_tail_bound": [
+            75540,
+            75541
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            892853149740,
+            892853300823
+          ]
+        }
+      }
+    },
+    "q4_s4": {
+      "principal_count": 1,
+      "other_primes_count": 2778,
+      "other_proper_powers_count": 10,
+      "positive_other_atoms": 1358,
+      "negative_other_atoms": 1430,
+      "integer_band": [
+        115008,
+        147673
+      ],
+      "prime_power_pairs_sha256": "3756aab3739ada9d483a6b16b8731640832c8bfaf9b748196998e18cea428693",
+      "q": 4,
+      "window_dilation": 4,
+      "paired_window_full": [
+        78962793702805,
+        78962793702806
+      ],
+      "window_pole": [
+        935976391,
+        935976392
+      ],
+      "window_archimedean": [
+        78961857726413,
+        78961857726414
+      ],
+      "paired_cosine_full": [
+        4785611993026,
+        4785611993027
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          168945034990,
+          168945034991
+        ],
+        "archimedean": [
+          -1296367,
+          -1296366
+        ],
+        "principal": [
+          -174001934134,
+          -174001934133
+        ],
+        "other_primes": [
+          4404223642114,
+          4404223642115
+        ],
+        "other_proper_powers": [
+          386446546421,
+          386446546422
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            224521112,
+            224521113
+          ],
+          "archimedean": [
+            -1723,
+            -1722
+          ],
+          "principal": [
+            -231241527,
+            -231241526
+          ],
+          "other_primes": [
+            5853034928,
+            5853034929
+          ],
+          "other_proper_powers": [
+            513571816,
+            513571817
+          ],
+          "other_arithmetic_sum": [
+            6366606744,
+            6366606745
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -6806783,
+            -6637491
+          ],
+          "finite_tail_correction": [
+            -355,
+            -354
+          ],
+          "finite_tail_bound": [
+            84645,
+            84646
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            901421528356,
+            901421697648
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            224520934,
+            224520935
+          ],
+          "archimedean": [
+            -1723,
+            -1722
+          ],
+          "principal": [
+            -231241344,
+            -231241343
+          ],
+          "other_primes": [
+            5853030291,
+            5853030292
+          ],
+          "other_proper_powers": [
+            513571409,
+            513571410
+          ],
+          "other_arithmetic_sum": [
+            6366601701,
+            6366601702
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            -6723654,
+            -6720609
+          ],
+          "finite_tail_correction": [
+            -20,
+            -19
+          ],
+          "finite_tail_bound": [
+            1521,
+            1522
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            901421606442,
+            901421609487
+          ]
+        }
+      }
+    },
+    "q6_s1": {
+      "principal_count": 1,
+      "other_primes_count": 166282,
+      "other_proper_powers_count": 28,
+      "positive_other_atoms": 81593,
+      "negative_other_atoms": 84717,
+      "integer_band": [
+        45598432,
+        48539277
+      ],
+      "prime_power_pairs_sha256": "0f1b80244a7010d948d42470d35d3dfd11a1556cbefc1f303055f02a4fcba1a7",
+      "q": 6,
+      "window_dilation": 1,
+      "paired_window_full": [
+        434145887242682,
+        434145887242683
+      ],
+      "window_pole": [
+        935672283,
+        935672284
+      ],
+      "window_archimedean": [
+        434144951570399,
+        434144951570400
+      ],
+      "paired_cosine_full": [
+        26717665100374,
+        26717665100375
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          3208888163432,
+          3208888163433
+        ],
+        "archimedean": [
+          -68208,
+          -68207
+        ],
+        "principal": [
+          -36631986134,
+          -36631986133
+        ],
+        "other_primes": [
+          23420902289540,
+          23420902289541
+        ],
+        "other_proper_powers": [
+          124506701742,
+          124506701743
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            775734105,
+            775734106
+          ],
+          "archimedean": [
+            -17,
+            -16
+          ],
+          "principal": [
+            -8855616,
+            -8855615
+          ],
+          "other_primes": [
+            5661896508,
+            5661896509
+          ],
+          "other_proper_powers": [
+            30098928,
+            30098929
+          ],
+          "other_arithmetic_sum": [
+            5691995436,
+            5691995437
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            752358218,
+            781398728
+          ],
+          "finite_tail_correction": [
+            184151,
+            184152
+          ],
+          "finite_tail_bound": [
+            14520254,
+            14520255
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            901506082050,
+            901535122560
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            775627340,
+            775627341
+          ],
+          "archimedean": [
+            -17,
+            -16
+          ],
+          "principal": [
+            -8854398,
+            -8854397
+          ],
+          "other_primes": [
+            5661117258,
+            5661117259
+          ],
+          "other_proper_powers": [
+            30094785,
+            30094786
+          ],
+          "other_arithmetic_sum": [
+            5691212044,
+            5691212045
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            766697386,
+            766848469
+          ],
+          "finite_tail_correction": [
+            -2125,
+            -2124
+          ],
+          "finite_tail_bound": [
+            75540,
+            75541
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            901519637825,
+            901519788908
+          ]
+        }
+      }
+    },
+    "q6_s6": {
+      "principal_count": 1,
+      "other_primes_count": 1003819,
+      "other_proper_powers_count": 155,
+      "positive_other_atoms": 492466,
+      "negative_other_atoms": 511508,
+      "integer_band": [
+        39002406,
+        56748164
+      ],
+      "prime_power_pairs_sha256": "881b966355fabf4a8d0cb01ab7c3ccdd47495a666effbf4c92404bcbc3991834",
+      "q": 6,
+      "window_dilation": 6,
+      "paired_window_full": [
+        46875509709510,
+        46875509709511
+      ],
+      "window_pole": [
+        936381983,
+        936381984
+      ],
+      "window_archimedean": [
+        46874573327527,
+        46874573327528
+      ],
+      "paired_cosine_full": [
+        -5225733113127,
+        -5225733113126
+      ],
+      "paired_cosine_full_terms": {
+        "pole": [
+          3211322079036,
+          3211322079037
+        ],
+        "archimedean": [
+          -68260,
+          -68259
+        ],
+        "principal": [
+          -6105331023,
+          -6105331022
+        ],
+        "other_primes": [
+          -8429270934219,
+          -8429270934218
+        ],
+        "other_proper_powers": [
+          -1678858664,
+          -1678858663
+        ]
+      },
+      "cutoffs": {
+        "2048": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            7189056265,
+            7189056266
+          ],
+          "archimedean": [
+            -153,
+            -152
+          ],
+          "principal": [
+            -13667757,
+            -13667756
+          ],
+          "other_primes": [
+            -18870266369,
+            -18870266368
+          ],
+          "other_proper_powers": [
+            -3758393,
+            -3758392
+          ],
+          "other_arithmetic_sum": [
+            -18874024761,
+            -18874024760
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            7175360875,
+            7175415838
+          ],
+          "finite_tail_correction": [
+            -168,
+            -167
+          ],
+          "finite_tail_bound": [
+            27480,
+            27481
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            883363064509,
+            883363119472
+          ]
+        },
+        "8192": {
+          "constant": [
+            895061728395,
+            895061728396
+          ],
+          "pole": [
+            7189054417,
+            7189054418
+          ],
+          "archimedean": [
+            -153,
+            -152
+          ],
+          "principal": [
+            -13667753,
+            -13667752
+          ],
+          "other_primes": [
+            -18870261518,
+            -18870261517
+          ],
+          "other_proper_powers": [
+            -3758392,
+            -3758391
+          ],
+          "other_arithmetic_sum": [
+            -18874019909,
+            -18874019908
+          ],
+          "bias_without_other_arithmetic_with_tail_bound": [
+            7175386009,
+            7175387015
+          ],
+          "finite_tail_correction": [
+            -7,
+            -6
+          ],
+          "finite_tail_bound": [
+            502,
+            503
+          ],
+          "reconstructed_finite_mean_from_tail_bound": [
+            883363094495,
+            883363095501
+          ]
+        }
+      }
+    }
+  }
+}
