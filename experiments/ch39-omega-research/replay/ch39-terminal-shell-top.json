@@ -1,0 +1,59 @@
+{
+  "reference_ordinal": 2852211511,
+  "top_interval": [
+    "86210627847/100000000000",
+    "431053139237/500000000000"
+  ],
+  "equal_complete_walks": {
+    "top": {
+      "invariant_from_depth": 5,
+      "reference_probability": "10961/12700",
+      "reference_gap": "61251316901/63500000000000",
+      "total_variation_upper": "1144103/1302715200",
+      "all_future_gap": "35150005152311/407098500000000000",
+      "transient_min_gap": "3018058851/173300000000000",
+      "transient_depth": 3,
+      "transient_site": 9,
+      "transient_probability": "1494/1733",
+      "uniform_gap": "3018058851/173300000000000"
+    },
+    "squared_top": {
+      "invariant_from_depth": 5,
+      "reference_probability": "377049/508000",
+      "reference_gap": "1276088929289345636943/1270000000000000000000000",
+      "total_variation_upper": "1144103/1302715200",
+      "all_future_gap": "1030362375673994878441573/8141970000000000000000000000",
+      "transient_min_gap": "127989090223905423797/17330000000000000000000000",
+      "transient_depth": 3,
+      "transient_site": 9,
+      "transient_probability": "1288/1733",
+      "uniform_gap": "127989090223905423797/17330000000000000000000000"
+    }
+  },
+  "equiprobable_next_edge": {
+    "top": {
+      "invariant_from_depth": 5,
+      "reference_probability": "2282786234411/2655313920000",
+      "reference_gap": "498169322639633/207446400000000000",
+      "total_variation_upper": "579491128963/358467379200000",
+      "all_future_gap": "274751426326451/350065800000000000",
+      "transient_min_gap": "5723141581/132300000000000",
+      "transient_depth": 3,
+      "transient_site": 0,
+      "transient_probability": "364963/423360",
+      "uniform_gap": "5723141581/132300000000000"
+    },
+    "squared_top": {
+      "invariant_from_depth": 6,
+      "reference_probability": "37181189444284351/50185433088000000",
+      "reference_gap": "288064565251565285229506927/122523030000000000000000000000",
+      "total_variation_upper": "24771917386813/66913910784000000",
+      "all_future_gap": "242705829802078590893569427/122523030000000000000000000000",
+      "transient_min_gap": "11974863273120672301/1890000000000000000000000",
+      "transient_depth": 2,
+      "transient_site": 6,
+      "transient_probability": "4495/6048",
+      "uniform_gap": "11974863273120672301/1890000000000000000000000"
+    }
+  }
+}
