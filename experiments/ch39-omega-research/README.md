@@ -23,6 +23,7 @@
 | 同一原生轨迹的两种时钟长期仍能吻合的概率怎样衰减？ | 用回返比特的奇偶递推及相邻门对约束求得对数吻合率的二阶项。 | [二阶衰减率](replay/native-axis-order/clock-survival-rate.md) · [精确计算](replay/native-axis-order/clock-survival-rate.py) |
 | 对同一非零输入，两组双门何时给出同一条射线？ | 两组各自缺失的坐标轴相同当且仅当输出射线等价。该判据也给出相邻重复和三拍回返的射线判定。 | [严格证明与重放](replay/native-axis-order/strict-clock-ray-readout.md) |
 | 两拍读一次时，回返比特怎样由实际原生四元数乘法给出？ | 对任意非零整数四元数核验两步的带符号作用、射线等价、相邻重复及三拍回返位。 | [严格证明与重放](replay/native-axis-order/strict-clock-parity.md) |
+| 两种原生时钟以三循环对齐，至少需要几次回返？ | 求最短回返路径及其条数，并界定三循环与对换两类整段吻合的概率比。 | [推导](replay/native-axis-order/three-cycle-depth.md) · [有限核对](replay/native-axis-order/three-cycle-depth.py) |
 | 固定三个原生轴的一步概率时，哪些连续正交读数能沿单条遍历轨迹出现？ | 平稳可达域内每个 $t<s$ 都有遍历实现。$t=s$ 时遍历选轴只能重复一轴或交替固定两轴。若遍历可达且全部坐标 $(p,s,t)$ 均为有理数，则存在单个周期字见证。 | [平稳可达域](replay/native-axis-order/stationary-axis-orthogonality.md) · [遍历分类](replay/native-axis-order/ergodic-axis-orthogonality.md) · [精确复算](replay/native-axis-order/ergodic-axis-orthogonality.py) |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
