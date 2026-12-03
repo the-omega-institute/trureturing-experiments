@@ -1,0 +1,151 @@
+{
+  "model_commit": "7badc8183762647835a77b384e02cd71df8c2822",
+  "graph_source_sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84",
+  "bands": [
+    11,
+    17,
+    19
+  ],
+  "grounded_orbit": [
+    6,
+    7,
+    8
+  ],
+  "undressed_up_down_and_charged_lepton_diagonal": [
+    0,
+    0,
+    -15
+  ],
+  "two_additional_geometric_weights_give_diagonal": [
+    6,
+    6,
+    -15
+  ],
+  "magnetic_witness": {
+    "zero_index_counted_with_multiplicity": 1,
+    "zero_count_at_14_and_15": [
+      0,
+      1
+    ],
+    "box_denominator": 1000000000000,
+    "gamma_box": [
+      14134725141734,
+      14134725141735
+    ],
+    "orbit_coordinates": [
+      [
+        13,
+        13,
+        23
+      ],
+      [
+        13,
+        23,
+        13
+      ],
+      [
+        23,
+        13,
+        13
+      ]
+    ],
+    "H_f_p_at_site_6_Laurent_coefficients": {
+      "11": [
+        {
+          "U_V_powers": [
+            0,
+            0
+          ],
+          "coefficient": "-2*sqrt(17329)*I/17329"
+        },
+        {
+          "U_V_powers": [
+            0,
+            1
+          ],
+          "coefficient": "-67*sqrt(1591)*I/1591"
+        },
+        {
+          "U_V_powers": [
+            1,
+            0
+          ],
+          "coefficient": "29*sqrt(301)*I/301"
+        }
+      ],
+      "17": [
+        {
+          "U_V_powers": [
+            0,
+            0
+          ],
+          "coefficient": "-125*sqrt(309)/1442 - sqrt(129)/602 + 253*sqrt(1281)/5978 - 253*sqrt(427)*I/5978 + sqrt(43)*I/602 + 125*sqrt(103)*I/1442"
+        }
+      ],
+      "19": [
+        {
+          "U_V_powers": [
+            0,
+            0
+          ],
+          "coefficient": "17*sqrt(2451)/817"
+        }
+      ]
+    },
+    "Y_row_p_column_19_with_H_on_row_leg_and_identity_on_column_leg": {
+      "11": {
+        "real": [
+          -19226045976463,
+          -19226045976462
+        ],
+        "imag": [
+          1586709346144,
+          1586709346145
+        ]
+      },
+      "17": {
+        "real": [
+          418636202839,
+          418636202840
+        ],
+        "imag": [
+          -241699724402,
+          -241699724401
+        ]
+      },
+      "19": {
+        "real": [
+          -15452180747095,
+          -15452180747094
+        ],
+        "imag": [
+          -1,
+          1
+        ]
+      }
+    },
+    "other_two_columns_exactly_zero": true,
+    "rank": 1
+  },
+  "gaussian_pole_pencil_det": "((z-3)^2-5)*((z-1)^2-5)",
+  "gaussian_regular_bare_resummed_cross": [
+    [
+      "39",
+      "-3"
+    ],
+    [
+      "143/2",
+      "-11/2"
+    ]
+  ],
+  "gaussian_singular_bare_resummed_cross": [
+    [
+      "-1/2",
+      "-3/2"
+    ],
+    [
+      "-1/4",
+      "-3/4"
+    ]
+  ]
+}
