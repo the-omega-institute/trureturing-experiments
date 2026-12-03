@@ -1,0 +1,42 @@
+{
+  "source_pins": {
+    "ch39-filtered-diagonal-hessian.json": {
+      "commit": "fbe472eed32833ec748b38b681cdede4dc8debe9",
+      "sha256": "ef28852e9c52501afda5d6055229819688023b03309f196a1b96d38305579744"
+    },
+    "ch39-filtered-diagonal-hessian.md": {
+      "commit": "fbe472eed32833ec748b38b681cdede4dc8debe9",
+      "sha256": "b130ef69a4ee6e281b752cad0f4b20ef8e5768e64fa88741541356e469aea92b"
+    },
+    "ch39-off-graph-instanton-derivation.md": {
+      "commit": "5a8f4d150737c218cdb4cd2407dd8b94e19bb669",
+      "sha256": "2d9c2ef72bf188b27bcc035d223ff0c391891eec2df2f2935b70aaa1a2f8881b"
+    }
+  },
+  "fixed_metric_Haar_reference_action": 1290,
+  "fixed_continuous_index": 3,
+  "strict_upper_hessian_operator_bound_all_lines": 732,
+  "strict_upper_hessian_operator_bound_lines_1_and_4": 412,
+  "strict_upper_curvature_error_squared": "1800003/8000000",
+  "strict_upper_graph_preserving_hessian": -11621,
+  "strict_upper_absolute_third_derivative": 702112919961600,
+  "nonzero_amplitude_maximum": "1/100000000000",
+  "strict_minimum_action_decrease_coefficient_times_t_squared": 4000,
+  "strict_minimum_action_decrease_at_maximum_amplitude": "1/2500000000000000000",
+  "sobolev_infimum_lower_bound": 714,
+  "basepoint_examples": {
+    "1": {
+      "upper_segment_count": 45,
+      "strict_upper_total_length": 9,
+      "cutoff_radius_parameter": "1/3000000",
+      "exact_agreement_tube_radius": "1/6000000"
+    },
+    "28561": {
+      "upper_segment_count": 1285245,
+      "strict_upper_total_length": 257049,
+      "cutoff_radius_parameter": "1/85683000000",
+      "exact_agreement_tube_radius": "1/171366000000"
+    }
+  },
+  "evidence": "Written proof with exact rational bounds conditional on the pinned Hessian certificate."
+}
