@@ -1228,7 +1228,7 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
-**原四问均开放（0/4）。** 验收要求是由同一微观作用同时推出四问，且不使用事后拟合。图中 [1]–[4] 记录指定模型内的书面推导与精确算术或 Arb 区间证书。Lean 内核验证的范围以各冻结声明为准。[十九点贝伦德壳与双钟源码][map-shell]
+**原四问均开放（0/4）。** 验收要求是由同一微观作用同时推出四问，且不使用事后拟合。图中 [1]–[8] 记录指定模型内的书面推导与精确算术或 Arb 区间证书。Lean 内核验证的范围以各冻结声明为准。[十九点贝伦德壳与双钟源码][map-shell]
 
 **Q1 与 Q4 的共同标尺。** 在归一化的固有时 Laplace 混合律下，全部实际零点高度的线性取样唯一确定概率律。平方取样即使覆盖全部实际零点，也存在保持样本完全相同的正密度族，其两项裸热谱矩可局部独立变化。若真实律只有有限个原子，两种完整取样都能识别它。实际素数相位如何从同一作用给出 Laplace 读数仍待推导。[书面证明、首十零点 Arb 复算及全尾界](replay/ch39-full-zeta-cutoff-sampling.md)
 
@@ -1253,6 +1253,8 @@ python3 ch39-proton-all-vacua-floor.py
 |                 外支第 2,852,211,511 枚固定自身双钟，可调顶初值使三规范精确交汇。第 1,665,780,304 枚全顶带排除
 |                 固定顶和电弱中心时，两枚外支均可在原边际带内分别调强输入，各有唯一交点，所需强输入相距逾 7.44649 × 10^-6
 |                 原两档物质势的五循环绕行下界为 6.45261。真实等权双素数 609 路由排除低角正支与两枚外支
+|                 [5] 原单位磁壳共用质量单位时，物理荷分裂的三份重费米子有效质量比 < 7.740，原立方桥一圈阈值要求 > 21691.97
+|                 [6] 同一裸正热迹的共同质量平方平移使平直 Jordan 势严格下降、动态度量的 Einstein 势严格上升，唯一有限极小在对称点
 |                 待解　两圈重阈值须使三支在 10^13 至 10^17 GeV 交汇，并给出希格斯极点质量与电弱尺度
 +-- Q2 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
 |                 首枚实际零点的贝伦德弧首钟沿五步循环给出五点，稳定秩二丛的荷为 5 − 2 = 3
@@ -1295,6 +1297,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 两个新短线窗与精确质量/CP 相对钟在高度 10^12 内无实际零点命中
 |                 两枚高编号见证在所验有限高度窗排除正对称单调核及连续均匀高度的最近零点核
 |                 三通量的完整磁平移禁单次 QQQL。七权常曲率分裂只共享 C3，费米约束后每个手征方向容许 19 个算符
+|                 [7] 固定同一实际零点和两槽时间配对时，c₆ = 0、1 的无费米源权重逐背景相同，规范单态 QQQL 关联分别为 0、288i
 |                 [2] 共同单三重态保持 C3 协变时 J = 0。首零点指定混合空间与质量矩阵给 J > 0
 |                 [3] 单位边权全图保留自由极点，共用质量平方标尺时直接读出的质量比 < 26.18
 |                 待解　从作用推出质量层级、混合和 CP、重子数选择定则与质子寿命
@@ -1305,7 +1308,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 原六枚全顶带规范候选在指定壳统计与三项局部幂次下均无 Minkowski 或 dS 联合极小
 |                 固定中性磁线的正谱对数可在指定辅助背景下给角度、素数相位及半径的联合局部极小
 |                 指定路由相对熵时，21 源在 6.8 纳周带内唯一均分给 29 汇，有限随机路由有统一值误差界
-|                 配对物质逐热时消去自身平直真空，保留局部 Einstein 和 U(1) 动能。原正裸体积仍单独贡献
+|                 [8] 配对物质逐热时消去自身平直真空，保留局部 Einstein 和 U(1) 动能。叠加原单位正 Dirac 谱项仍有 ΛG > 4π/25
                   待解　四维无质量自旋二传播子、牛顿常数、不输入哈勃半径的真空能标度
 +-- 十九点迹算术   [4] 固定极点后的 36 个谱比窗中，只有 11、17、19 对应的 3 窗含素数幂
                   原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
@@ -1326,6 +1329,10 @@ python3 ch39-proton-all-vacua-floor.py
 - [2] Q3 的单三重态含三个互异的旋转字符。改取 11、17、19 三个能带的各一条 C3 不变线，在首枚实际零点用指定的两组磁拉普拉斯压缩作质量平方矩阵，得到 J ≈ 4.69026 × 10⁻⁶。[单三重态证明][map-cp] · [首零点推导][map-mix] · [区间证书][map-mix-receipt]
 - [3] Q3 的全图上界适用于荷 −4、2 及带钟边的任意酉因子，保留原零钟边的 Berry 输运。共用正标尺令质量平方正比于本征值时，原问要求的 10⁵ 层级超出此范围。[精确谱界与复算输出摘要][map-mass] · [归档复算包][map-archive]
 - [4] 算术的 36 → 3 使用半宽 2⁻¹⁵ 的固定窗。三个素数都在窗中心。精确素数算子计入正反跃迁后的秩为 18。[显式公式与尾界][map-windows] · [逐窗证书][map-windows-receipt]
+- [5] Q1 的原立方弦权桥采用中心低能输入与指定一圈玻色阈值。保留十九站与单位边权，按物理荷 −4、1、6 作秩三等距压缩，取平方根并共用质量单位。固定零钟边 Berry 输运时，分裂上界对全部双钟相位成立。[尺度消元、精确谱界与 Arb 复算][map-bridge-threshold]
+- [6] Q1 与 Q4 共用的裸局域 Dirac 作用取场无关的归一正 Laplace 测度和共同质量平方平移，仅保留常数 Higgs 与线性曲率阶。有限见证用第 35 枚实际零点的十八站接地块。[变分证明及区间与有理复算][map-higgs-frames]
+- [7] Q3 的两槽有限完成式固定参考零点 2,852,211,511、主联络及二次读法。四场插入采用无量纲格点归一。质子寿命仍需动力学时序与连续统匹配。[逐背景证明与整数外代数复算][map-finite-qqql]
+- [8] Q4 的一圈物质块含两复标量与一矢量型 Dirac 场，取最小耦合、匹配的平直外谱、同一十八模质量谱和归一正热时权。洛伦兹自旋二传播与绝对牛顿尺度仍待从作用推出。[带号热系数与第 1、35、36 枚实际零点证书][map-paired-heat]
 
 [map-shell]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-shell-clock-holonomy.py
 [map-flux]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-flux-origin-integral.md
@@ -1337,6 +1344,11 @@ python3 ch39-proton-all-vacua-floor.py
 [map-archive]: https://github.com/the-omega-institute/trureturing-experiments/blob/8d55834530d485526cdda963bcd9c26ab7b2b307/experiments/ch39-omega-research/ch39-omega-math-replay.zip
 [map-windows]: https://github.com/the-omega-institute/trureturing-experiments/blob/0f66ffb57accee8b1a209ce261d3259de86f0de1/experiments/ch39-omega-research/replay/ch39-grounded-shell-prime-transitions.md
 [map-windows-receipt]: https://github.com/the-omega-institute/trureturing-experiments/blob/0f66ffb57accee8b1a209ce261d3259de86f0de1/experiments/ch39-omega-research/replay/ch39-grounded-shell-prime-transitions.json
+[map-bridge-threshold]: https://github.com/the-omega-institute/trureturing-experiments/blob/595e9ed7cb09718209d1ae8fc0561b05ca8ed9ed/experiments/ch39-omega-research/replay/ch39-bridge-magnetic-mass.md
+[map-higgs-frames]: https://github.com/the-omega-institute/trureturing-experiments/blob/e0a5b986dc7583ca10252f26be89f4bcef865da2/experiments/ch39-omega-research/replay/ch39-common-shift-higgs-frames.md
+[map-finite-qqql]: https://github.com/the-omega-institute/trureturing-experiments/blob/732944d5ec3068d4f0bb752b648ceb1aff7b1d17/experiments/ch39-omega-research/replay/ch39-af-gut-finite-qqql.md
+[map-paired-heat]: https://github.com/the-omega-institute/trureturing-experiments/blob/9538c8744c9a618829e253a92e94681beee0d5fb/experiments/ch39-omega-research/replay/ch39-paired-matter-common-heat.md
+
 
 [双点维数、精确整数阈值和适用范围](replay/ch39-routed-two-reading-state-bound.md) · [Arb 复算](replay/ch39-routed-two-reading-state-bound.py) · [复算包](ch39-omega-math-replay.zip)
 
