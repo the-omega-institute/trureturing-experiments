@@ -1,0 +1,69 @@
+{
+  "markers_in_integer_lifts": [
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    [
+      0,
+      -1,
+      -1,
+      -1
+    ]
+  ],
+  "pivot_indices": [
+    9,
+    8,
+    16,
+    20
+  ],
+  "coordinate_multiplicities": [
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      1,
+      3,
+      1
+    ]
+  ],
+  "continuous_flat_angles": 40,
+  "relative_character_rank": 36,
+  "candidate_translations_after_products": 625,
+  "common_zeroes_after_sine_squares": 1,
+  "nonzero_fifth_root_energy_lower": "1/48",
+  "fixed_flux_orientation": true,
+  "stabilized_geometric_and_flat_dimensions": 54
+}
