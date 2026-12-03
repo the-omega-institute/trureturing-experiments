@@ -1,0 +1,64 @@
+{
+  "evidence": "finite exact arithmetic for the adjacent written continuum derivation",
+  "source": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "adjoint_boundary_signs_cycle_1_and_3": [
+    [
+      1,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "adjoint_bottoms_over_pi_squared": [
+    "A",
+    "A+1/A",
+    "1/A"
+  ],
+  "trace_first_excited_over_pi_squared": "4*A",
+  "chiral_probe_kernels": {
+    "Q": [
+      18,
+      0
+    ],
+    "L": [
+      6,
+      0
+    ],
+    "u^c": [
+      9,
+      0
+    ],
+    "d^c": [
+      9,
+      0
+    ],
+    "e^c": [
+      3,
+      0
+    ]
+  },
+  "delta_upper_for_q2": "1/102400000",
+  "delta_upper_for_joint_no_photon_and_q2": "min(1/102400000, pi*beta/g^2), beta>0",
+  "photon_condensate_bound": "g^2*N >= (sqrt(delta+2*pi)-sqrt(delta))^2",
+  "photon_condensate_test_rhs_over_pi_strict_upper": "3/4",
+  "critical_wall_photon_branches": [
+    {
+      "neutral_degree": 0,
+      "root_degree": 3,
+      "g_squared_N_over_pi": 6
+    },
+    {
+      "neutral_degree": 1,
+      "root_degree": 1,
+      "g_squared_N_over_pi": 2
+    }
+  ],
+  "critical_ray_charged_mass_squared_over_pi_strict_lower": 12,
+  "off_diagonal_second_variation_weight": "2*(n - F_+/g^2)"
+}
