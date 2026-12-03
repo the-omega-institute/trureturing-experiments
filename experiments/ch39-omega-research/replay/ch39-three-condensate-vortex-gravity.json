@@ -1,0 +1,39 @@
+{
+  "normal_coordinate_jet_cases": 121,
+  "trace_reversal": {
+    "rho": {
+      "stress_trace": -4,
+      "external_ricci_coefficient": "-1/3",
+      "internal_ricci_trace_coefficient": "8/3"
+    },
+    "Higgs_kinetic": {
+      "stress_trace": -6,
+      "external_ricci_coefficient": "0",
+      "internal_ricci_trace_coefficient": "2"
+    },
+    "potential": {
+      "stress_trace": -8,
+      "external_ricci_coefficient": "1/3",
+      "internal_ricci_trace_coefficient": "4/3"
+    },
+    "bare_cosmological_constant": {
+      "external_ricci_coefficient": "1/3",
+      "internal_ricci_trace_coefficient": "4/3"
+    }
+  },
+  "flux_and_bps": {
+    "flux_periods_B": [
+      1,
+      3
+    ],
+    "flux_periods_L": [
+      3,
+      9
+    ],
+    "c1_L_squared": 54,
+    "twisted_dirac_index": 3,
+    "F_wedge_F_integral_in_units_4pi_squared": 54,
+    "zero_Higgs_selfdual_rho_at_volume_3_in_units_4pi_squared_over_e_squared": "9",
+    "jet_determinant_in_units_c_to_the_6": "1/12"
+  }
+}
