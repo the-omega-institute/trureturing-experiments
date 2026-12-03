@@ -1,0 +1,102 @@
+{
+  "evidence": "exact finite arithmetic supporting the written continuum proof",
+  "theta": {
+    "cutoff": 20,
+    "allowed_nonzero_modes": 35112,
+    "tail_per_entry_upper": "41537523/100000000000000000",
+    "mass_upper": "16428971372023508673/25000000000000000000",
+    "physical_covariance_row_sum_upper": "65953413120275719232799463/25000000000000000000000000",
+    "gradient_test_squared_upper": "91/100",
+    "log_density_gradient_strict_upper": 12,
+    "unit_charge_connection_shift_strict_upper": 2
+  },
+  "gap": {
+    "delta_interval_closed": [
+      "0",
+      "1/102400000"
+    ],
+    "sobolev_constant_upper": 4,
+    "curvature_form_parameter_upper": "1/400",
+    "reference_gap_squared_strict_lower": "923/102",
+    "actual_gap_strict_lower": 1,
+    "critical_quartic_ray_actual_gap_strict_lower": 1
+  },
+  "representations": {
+    "Q": {
+      "chern_character_degree_four_integral": 18,
+      "second_chern_number": 90,
+      "central_normalized_curvature_squared_norm": "75/2",
+      "split_normalized_reference_curvature_squared_norm": "51",
+      "split_m_by_distinct_weight": [
+        -1,
+        2
+      ],
+      "kernel_dimensions_from_proved_gap_and_index": [
+        18,
+        0
+      ]
+    },
+    "L": {
+      "chern_character_degree_four_integral": 6,
+      "second_chern_number": 6,
+      "central_normalized_curvature_squared_norm": "33/2",
+      "split_normalized_reference_curvature_squared_norm": "21",
+      "split_m_by_distinct_weight": [
+        -3,
+        0
+      ],
+      "kernel_dimensions_from_proved_gap_and_index": [
+        6,
+        0
+      ]
+    },
+    "u^c": {
+      "chern_character_degree_four_integral": 9,
+      "second_chern_number": 18,
+      "central_normalized_curvature_squared_norm": "30",
+      "split_normalized_reference_curvature_squared_norm": "30",
+      "split_m_by_distinct_weight": [
+        -2
+      ],
+      "kernel_dimensions_from_proved_gap_and_index": [
+        9,
+        0
+      ]
+    },
+    "d^c": {
+      "chern_character_degree_four_integral": 9,
+      "second_chern_number": 18,
+      "central_normalized_curvature_squared_norm": "21",
+      "split_normalized_reference_curvature_squared_norm": "21",
+      "split_m_by_distinct_weight": [
+        1
+      ],
+      "kernel_dimensions_from_proved_gap_and_index": [
+        9,
+        0
+      ]
+    },
+    "e^c": {
+      "chern_character_degree_four_integral": 3,
+      "second_chern_number": 0,
+      "central_normalized_curvature_squared_norm": "15",
+      "split_normalized_reference_curvature_squared_norm": "15",
+      "split_m_by_distinct_weight": [
+        3
+      ],
+      "kernel_dimensions_from_proved_gap_and_index": [
+        3,
+        0
+      ]
+    }
+  },
+  "split_energy_witness": {
+    "b": "1",
+    "g_squared": "2",
+    "wall_central_and_split_energy": "1",
+    "wall_split_higgs_squared": "1",
+    "broken_delta": "1/3",
+    "broken_split_higgs_squared": "4/3",
+    "broken_split_energy_minus_central_zero_higgs": "-7/18"
+  }
+}
