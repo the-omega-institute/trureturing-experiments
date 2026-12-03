@@ -1355,6 +1355,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 在同一三分量涡旋上，对七条规范权逐一控制反手征谱隙。若 $0<e^2\tau-24\pi\le1/10240$，每权每色都有三个正手征零模，反手征核为空，最小反手征奇异值严格大于 $217/80$。[七权共同涡旋谱与有理界](replay/ch39-vortex-seven-chiral-kernels.md)
 
+在同一七权涡旋上匹配对偶联络后，平行中性希格斯与每种费米子单一的局域 Yukawa 系数给出三重简并质量。三个正手征零模的归一化重叠具有相同奇异值。[三代质量的对偶配对](replay/ch39-matched-neutral-yukawa.md)
+
 利用涡旋方程给凝聚密度的方差作界，可把七权各有三个同手征零模的共同区间扩展到 $12<\kappa\le40/3$，其中反手征奇异值严格大于 $1/60$。[凝聚密度、热核与手征谱隙](replay/ch39-vortex-density-gap.md)
 
 原高能闭窗中凡有三支规范交点，同一双角上的严格闭合单位荷磁核在整个质量带 $[3.47364,3.47636]$ 可逆，净手征指数恰为零。第 48067、48068 枚都有唯一规范交点。两处若逐边取同站整数次幂，则在整个自由三锥质量窗内，产生 $+3$ 的最小正整数荷都恰为 16。在原质量 $139/40$ 改将单胞十六个角点的输运相乘，两处都给零。选择物质探针及其空间输运会改变手征预测。[全规范根的闭质量带](replay/ch39-unit-gauge-mass-escape-band.md) · [一味质量 1/4 上原五步全角的统一谱隙与零指数](replay/ch39-single-species-full-torus.md) · [同一第 36 枚、三个绕数和两种调节质量的逐核惯性](replay/ch39-single-species-zero36-index.md) · [原角在 0 至 1/4 的低能四态与最小隙](replay/ch39-native-zero36-small-mass-cluster.md) · [原角自 1/4 至 7/2 的连续零指数](replay/ch39-native-zero36-continuous-mass-band.md) · [单味窗内改变磁绕数所得的净三](replay/ch39-single-flavor-window-net-three.md) · [自由谱隙唯一选出的有限格质量及其磁指数](replay/ch39-free-gap-selected-mass.md) · [整窗最小同站荷](replay/ch39-adjacent-mass-charge-threshold-window.md) · [单胞角点的指标](replay/ch39-cell-determinant-probe-boundary.md) · [有限素数重放](replay/ch39-prime-clock-index-witnesses.md)

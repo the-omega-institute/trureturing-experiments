@@ -1,0 +1,29 @@
+{
+  "model_pin": "9714a9fd9f7e02b054158d6628d1c7b4eb93e60e",
+  "dual_charged_pairs": [
+    [
+      "Q_up",
+      "u_c"
+    ],
+    [
+      "Q_down",
+      "d_c"
+    ],
+    [
+      "lepton_charged",
+      "e_c"
+    ]
+  ],
+  "unpaired": "lepton_neutral",
+  "unit_normalized_mass_singular_values": [
+    1,
+    1,
+    1
+  ],
+  "basis_example_mass_denominator": 25,
+  "integer_gram_diagonal": [
+    625,
+    625,
+    625
+  ]
+}
