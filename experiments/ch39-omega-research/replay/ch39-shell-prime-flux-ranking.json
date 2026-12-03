@@ -1,0 +1,69 @@
+{
+  "inputs": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "sinc_scale": 131072,
+  "cutoff": 8388608,
+  "zero_count": 17495678,
+  "two_sided_tail_times_1e6": [
+    815745,
+    815746
+  ],
+  "marked_results": {
+    "prime": {
+      "flux": {
+        "1": {
+          "source_atom": 6859,
+          "raw_sum_times_1e6": [
+            -1471316288,
+            -1469684796
+          ],
+          "normalized_readout_times_1e12": [
+            -1575621,
+            -1573873
+          ]
+        },
+        "3": {
+          "source_atom": 19,
+          "raw_sum_times_1e6": [
+            -29509530313,
+            -29507898814
+          ],
+          "normalized_readout_times_1e12": [
+            -731280883,
+            -731240451
+          ]
+        }
+      },
+      "threshold_times_1000": [
+        24667434,
+        24668861
+      ]
+    },
+    "shell": {
+      "flux": {
+        "1": {
+          "source_atom": null,
+          "raw_sum_times_1e6": [
+            82008020,
+            83639512
+          ],
+          "normalized_readout_times_1e12": [
+            87821,
+            89569
+          ]
+        },
+        "3": {
+          "source_atom": null,
+          "raw_sum_times_1e6": [
+            3542595,
+            5174093
+          ],
+          "normalized_readout_times_1e12": [
+            87789,
+            128221
+          ]
+        }
+      },
+      "strict_dominating_sector_for_N3": 2
+    }
+  }
+}
