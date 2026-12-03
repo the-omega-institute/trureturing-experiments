@@ -1,0 +1,56 @@
+{
+  "acceleration_e_folds_nonpositive_bulk": [
+    "0.551331391400989",
+    "0.551331391400990"
+  ],
+  "cosmic_time_samples": {
+    "0": "0.350088804",
+    "0.000001": "0.350088382",
+    "0.5": "0.221585036",
+    "1": "0.163996148",
+    "1.000001": "0.163996064",
+    "1.5": "0.130697152"
+  },
+  "e_folds_for_minus_one_to_minus_0p9": {
+    "nonpositive_bulk": [
+      "0.163996139052234",
+      "0.163996139052235"
+    ],
+    "positive_bulk": [
+      "0.350088802112694",
+      "0.350088802112695"
+    ]
+  },
+  "exact_power_laws": {
+    "pure_flux": {
+      "V_t_squared_over_M_P_squared": "3/64",
+      "a_power": "3/8",
+      "b_power": "1/4",
+      "w": "7/9"
+    },
+    "pure_positive_bulk": {
+      "V_t_squared_over_M_P_squared": "21/4",
+      "a_power": "3/2",
+      "b_power": "1/2",
+      "w": "-5/9"
+    }
+  },
+  "symmetry_compatible_SU5": {
+    "indices": [
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nonzero_internal_stress_components": 0,
+    "trace_F_mn_F_mn_in_period_units": 120,
+    "twist_weights": [
+      0,
+      1,
+      1,
+      1,
+      -3
+    ]
+  }
+}
