@@ -1,0 +1,79 @@
+{
+  "finite": {
+    "prefixes_checked": 8049,
+    "descending_ordinals_sha256_u32be": "609c95d9ba74b0e8582634e8057ffd079702ccdcd5dfa20d1e7367f84fc3d96c",
+    "maximum_prefix_length": 2,
+    "retained_ordinals_at_maximum": [
+      4342,
+      5901
+    ],
+    "maximum_mean": {
+      "lower": 442934829428655083,
+      "upper": 442934829428655100,
+      "decimal_places": 18
+    },
+    "one_minus_maximum_likelihood": {
+      "lower": 220179232448205314,
+      "upper": 220179241050970371,
+      "decimal_places": 27
+    },
+    "finite_window_mass": {
+      "lower": 217072787359174632,
+      "upper": 217072787359174881,
+      "decimal_places": 15
+    },
+    "finite_baseline_mean": {
+      "lower": 20176967248553002,
+      "upper": 20176967248553049,
+      "decimal_places": 18
+    }
+  },
+  "baseline": {
+    "tail_window_mass_upper": 2228565816166,
+    "tail_b_moment_upper": 2991130405443,
+    "tail_decimal_places": 15,
+    "full_baseline_mean": {
+      "lower": 20176760104940564,
+      "upper": 20190746637693973,
+      "decimal_places": 18
+    }
+  },
+  "bare_at_8192": {
+    "lower": 1270690475256735844,
+    "upper": 1270690475256735845,
+    "decimal_places": 18
+  },
+  "high_witness": {
+    "ordinal": 41439,
+    "bracketing_total_counts": [
+      41438,
+      41439
+    ],
+    "height": {
+      "lower": 34242949281754296915608,
+      "upper": 34242949281754296915609,
+      "decimal_places": 18
+    },
+    "one_minus_likelihood": {
+      "lower": 329506319350487536,
+      "upper": 329506319350487537,
+      "decimal_places": 30
+    },
+    "window_weight": {
+      "lower": 246909870619636389,
+      "upper": 246909870619636390,
+      "decimal_places": 27
+    },
+    "bare_coefficient": {
+      "lower": 22202507586876970266,
+      "upper": 22202507586876970267,
+      "decimal_places": 18
+    },
+    "sufficient_integer_n": 112000000000,
+    "log_bound_on_negative_to_favorable_ratio": {
+      "lower": -175059284662236824,
+      "upper": -175058321137835671,
+      "decimal_places": 18
+    }
+  }
+}
