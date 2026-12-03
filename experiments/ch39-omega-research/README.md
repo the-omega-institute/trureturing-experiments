@@ -1474,6 +1474,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 在该有限零点筛选的三条目标带内，各取坐标三循环的固定线。把秩三有理投影接入指定的四维自由 Wilson–overlap 算子，在任意周期格上得到平方谱隙 1，只有原点有三份轻模。外加 Weyl 左投影后，每份轻模保留两复维。[模型推导与 (L=4) 复算](replay/ch39-grounded-free-overlap.md)
 
+对 11、17、19 三条能带的九个费米模式施加坐标高斯约束，两粒子扇区在 $C_3$ 下有 12 态，在中性 $S_3$ 下有 4 态。先取单粒子固定空间则分别得 3 态和 0 态。壳能 28 的不变配对给出有限热迹差异。[投影证明、局域链与扭转边界](standalone/ch39-coordinate-gauss-fock/README.md) · [整数复算](standalone/ch39-coordinate-gauss-fock/ch39-coordinate-gauss-fock.py)
+
 在固定算术投影和 Wilson 质量下，给四维周期格施加两平面单位通量。在 $3^4$ 格上，区间验证给出净指数 $-3$、恰三个负手征零模，Wilson 谱隙在 $(0.3455097810,0.3455097812)$；中性真空及同通量的 $2^4$ 格净指数均为零。通量与单位荷表示为输入。[证明](replay/ch39-grounded-overlap-unit-flux.md) · [复算](replay/ch39-grounded-overlap-unit-flux.py) · [证书](replay/ch39-grounded-overlap-unit-flux.json)
 
 以被接地极点的 18 条原壳边构造规范协变 Wilson 质量，并用同一个极点联络输运。精确酉分解给出三个正质量块与十五个负质量块。在指定的 $3^4$ 单位通量上，每份单位荷纤维的指数为 $-3$，两份相同纤维的指数为 $-6$。有理四元数复算覆盖所有 18 个壳点，并检验导致质量部门混合的混合回路。极点联络及其通量仍由外部指定。[书面证明](replay/ch39-pole-star-dressing.md) · [精确复算](replay/ch39-pole-star-dressing.py) · [证书](replay/ch39-pole-star-dressing.json)
