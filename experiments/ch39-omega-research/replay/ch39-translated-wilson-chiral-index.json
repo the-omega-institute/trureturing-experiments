@@ -1,0 +1,202 @@
+{
+  "half_grid_subdivision": 2,
+  "twice_area_in_full_step_units": {
+    "12": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "13": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "14": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "23": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "24": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "34": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "12345": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "target_phase_numerators_mod_8_by_shape_and_line": {
+    "12": [
+      2,
+      0,
+      6,
+      2,
+      6
+    ],
+    "13": [
+      0,
+      2,
+      6,
+      0,
+      0
+    ],
+    "14": [
+      0,
+      6,
+      2,
+      0,
+      0
+    ],
+    "23": [
+      0,
+      2,
+      6,
+      0,
+      0
+    ],
+    "24": [
+      0,
+      6,
+      2,
+      0,
+      0
+    ],
+    "34": [
+      0,
+      6,
+      2,
+      0,
+      0
+    ],
+    "12345": [
+      1,
+      3,
+      4,
+      1,
+      7
+    ]
+  },
+  "reference_energy": 42,
+  "reference_index": 3,
+  "strict_energy_cap": 82,
+  "sharp_boundary_witness": {
+    "flux": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -4,
+        1,
+        3,
+        -3,
+        -1,
+        -1
+      ],
+      [
+        3,
+        -1,
+        -3,
+        3,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "energy": 82,
+    "index": -9
+  },
+  "flux_distance_coefficient_upper_at_energy_cap": "463/25",
+  "mean_square_chord_deficit_strict_floor_for_wrong_index": "625/13719616",
+  "certified_in_phase_tolerance_from_constant": "625/27439232",
+  "certified_closed_in_phase_tolerance": "1/44000",
+  "sampling": {
+    "pointwise_in_phase_rejection_threshold": "625/54878464",
+    "hit_probability_lower": "625/109756303",
+    "scalar_readings_per_draw": 35,
+    "bounds": [
+      {
+        "draws": 810000,
+        "scalar_readings": 28350000,
+        "false_acceptance_strict_upper": "1/100"
+      },
+      {
+        "draws": 2430000,
+        "scalar_readings": 85050000,
+        "false_acceptance_strict_upper": "1/1000000"
+      }
+    ]
+  },
+  "weighted_action": {
+    "filter_order": 169,
+    "uniform_weight_lower": 17,
+    "reference_line_weights": [
+      66,
+      26,
+      17,
+      66,
+      66
+    ],
+    "reference": 1290,
+    "strict_cap": 1394,
+    "relative_excess_strict_cap": "52/645"
+  },
+  "oscillatory_example": {
+    "frequency": 500,
+    "energy": 45,
+    "pointwise_deficit_upper": "1/50000",
+    "combined_maxwell_residual_strict_lower": 7000
+  }
+}
