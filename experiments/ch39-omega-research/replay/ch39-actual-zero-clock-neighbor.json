@@ -1,0 +1,104 @@
+{
+  "reference": 2852211511,
+  "maximum_height": 1100000000,
+  "search_radius_turns": "1/50000",
+  "candidate_height_intervals": 3273,
+  "range_count_sha256": "98c1fc2b82e0c72c8b3e6295e3f4e6baa5e01127b44cb06c938ea21f56681395",
+  "enclosing_tick_denominator": 1099511627776,
+  "candidates": [
+    {
+      "ordinal": 2852211511,
+      "height_ticks": [
+        1101583272796547916894,
+        1101583272796547916895
+      ],
+      "clock_distances_turns": [
+        "[+/- 3.40e-14]",
+        "[+/- 4.59e-15]"
+      ],
+      "max_clock_distance_turns": "[+/- 3.40e-14]"
+    },
+    {
+      "ordinal": 2584528770,
+      "height_ticks": [
+        1003433711687411795476,
+        1003433711687411795477
+      ],
+      "clock_distances_turns": [
+        "[1.8222945e-6 +/- 6.95e-14]",
+        "[1.093956345e-5 +/- 8.47e-15]"
+      ],
+      "max_clock_distance_turns": "[1.093956345e-5 +/- 8.47e-15]"
+    },
+    {
+      "ordinal": 1411315051,
+      "height_ticks": [
+        566147525090148280136,
+        566147525090148280137
+      ],
+      "clock_distances_turns": [
+        "[1.08090853e-5 +/- 4.48e-14]",
+        "[1.319813820e-5 +/- 5.32e-15]"
+      ],
+      "max_clock_distance_turns": "[1.319813820e-5 +/- 5.32e-15]"
+    },
+    {
+      "ordinal": 1739863136,
+      "height_ticks": [
+        690016569645276539251,
+        690016569645276539252
+      ],
+      "clock_distances_turns": [
+        "[8.923951e-7 +/- 3.96e-14]",
+        "[1.364961775e-5 +/- 6.47e-15]"
+      ],
+      "max_clock_distance_turns": "[1.364961775e-5 +/- 6.47e-15]"
+    },
+    {
+      "ordinal": 1066109104,
+      "height_ticks": [
+        434352156105815395448,
+        434352156105815395449
+      ],
+      "clock_distances_turns": [
+        "[1.48905987e-5 +/- 7.44e-14]",
+        "[6.24437474e-6 +/- 8.51e-15]"
+      ],
+      "max_clock_distance_turns": "[1.48905987e-5 +/- 7.44e-14]"
+    },
+    {
+      "ordinal": 1190837029,
+      "height_ticks": [
+        482196979072237626141,
+        482196979072237626142
+      ],
+      "clock_distances_turns": [
+        "[7.3788529e-6 +/- 6.88e-14]",
+        "[1.544971587e-5 +/- 4.05e-15]"
+      ],
+      "max_clock_distance_turns": "[1.544971587e-5 +/- 4.05e-15]"
+    },
+    {
+      "ordinal": 3064253230,
+      "height_ticks": [
+        1179001425643670699538,
+        1179001425643670699539
+      ],
+      "clock_distances_turns": [
+        "[1.61969870e-5 +/- 4.29e-14]",
+        "[1.813073970e-5 +/- 6.92e-15]"
+      ],
+      "max_clock_distance_turns": "[1.813073970e-5 +/- 6.92e-15]"
+    }
+  ],
+  "nearest_other_ordinal": 2584528770,
+  "critical_per_clock_error_nanoturns": "[5469.78173 +/- 4.80e-6]",
+  "continuous_height_comparison": {
+    "winding_pair": [
+      54887063,
+      -7415351
+    ],
+    "height_separation": "[836833048.84592704874 +/- 3.10e-12]",
+    "critical_per_clock_error_nanoturns": "[3.50128283379620791 +/- 4.60e-18]"
+  }
+}
