@@ -1,0 +1,137 @@
+{
+  "source_sha256": {
+    "ch39-shell-clock-holonomy.py": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84"
+  },
+  "heat_interval_denominator": 1000000000000,
+  "cutoff": {
+    "times": [
+      1,
+      2
+    ],
+    "weights": [
+      "1/2",
+      "1/2"
+    ],
+    "mass_squared_over_M2": "1/16"
+  },
+  "normalized_coefficients": {
+    "flat_coefficient": 0,
+    "matter_F2_coefficient_over_q2": "1/2",
+    "same_measure_C1_inherited_bare_bound_over_pi": "4/25",
+    "curvature_couplings": {
+      "minimal": {
+        "K": "1/2",
+        "signed_a4_R2_Ric2_Riem2_DeltaR": [
+          "-1/48",
+          "0",
+          "-1/48",
+          "-1/12"
+        ]
+      },
+      "conformal": {
+        "K": "1/6",
+        "signed_a4_R2_Ric2_Riem2_DeltaR": [
+          "1/144",
+          "0",
+          "-1/48",
+          "-1/36"
+        ]
+      },
+      "zero_Einstein": {
+        "K": "0",
+        "signed_a4_R2_Ric2_Riem2_DeltaR": [
+          "0",
+          "0",
+          "-1/48",
+          "0"
+        ]
+      }
+    }
+  },
+  "actual_zeros": {
+    "1": {
+      "height_ticks_over_2^100": [
+        17917892809981029483707922301035,
+        17917892809981029483707922301038
+      ],
+      "h_at_dimensionless_times_1_and_2": [
+        [
+          7857701914298,
+          7857701914299
+        ],
+        [
+          3797214622311,
+          3797214622312
+        ]
+      ],
+      "16pi2_K_over_M2_minimal": [
+        2439077306363,
+        2439077306364
+      ],
+      "16pi2_inverse_g2_at_q1": [
+        11654916536610,
+        11654916536611
+      ],
+      "V_at_both_nodes_exact": [
+        0,
+        0
+      ]
+    },
+    "35": {
+      "height_ticks_over_2^100": [
+        141817978856043309103771087309579,
+        141817978856043309103771087309582
+      ],
+      "h_at_dimensionless_times_1_and_2": [
+        [
+          7849142603024,
+          7849142603025
+        ],
+        [
+          3760042621961,
+          3760042621962
+        ]
+      ],
+      "16pi2_K_over_M2_minimal": [
+        2432290978501,
+        2432290978502
+      ],
+      "16pi2_inverse_g2_at_q1": [
+        11609185224986,
+        11609185224987
+      ],
+      "V_at_both_nodes_exact": [
+        0,
+        0
+      ]
+    },
+    "36": {
+      "height_ticks_over_2^100": [
+        144918096661697416207813970619107,
+        144918096661697416207813970619110
+      ],
+      "h_at_dimensionless_times_1_and_2": [
+        [
+          7846167104186,
+          7846167104187
+        ],
+        [
+          3747345689542,
+          3747345689543
+        ]
+      ],
+      "16pi2_K_over_M2_minimal": [
+        2429959987239,
+        2429959987240
+      ],
+      "16pi2_inverse_g2_at_q1": [
+        11593512793729,
+        11593512793730
+      ],
+      "V_at_both_nodes_exact": [
+        0,
+        0
+      ]
+    }
+  }
+}
