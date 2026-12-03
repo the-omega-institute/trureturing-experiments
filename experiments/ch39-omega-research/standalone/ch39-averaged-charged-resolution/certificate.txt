@@ -1,0 +1,15 @@
+Fixed experimental source: 7ebb6f8fe2e16a76e997f43403ac4cb47ae7f898
+Full and projected Gram matrices checked on 24 x 24 basis pairs.
+Multiplicities: 12 massless; 12 axial H, 12 + 12 mixed, 75 pure target.
+Adjoint indices H=(0,2,3), mixed=(5,3,2), complement=(25,25,25).
+Scalars: 299, squared mass sum/v^2: 1506, positive hypercharge index at 12v^2.
+Broken hypercharged generators: [12, 54], retained polarizations: 198, negative constant: -93.
+V(lower) = [-1.5866471409222628782e-14 +/- 3.15e-35]
+V(upper) = [2.0345440988195742992e-13 +/- 4.64e-33]
+g(x0) = [0.351580282405263 +/- 6.55e-16]
+E1(1/x0) = [0.203440632067121 +/- 8.92e-16]
+slope g = [190.29966715389 +/- 5.48e-12]
+slope E1 = [198.92351415783 +/- 3.66e-12]
+g(1) = [0.36787944117144232160 +/- 4.48e-21]
+E1(1) = [0.21938393439552027368 +/- 2.84e-21]
+Verified strict global slack > 1 for the slope-190, response-0.36 line.
