@@ -165,6 +165,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 第三个低高度双钟命中放开非增素数份额后是否保留？ | 局部曲率超过 1.63165，前两枚等权在全部非增份额上唯一胜出。 | [曲率与全前缀比较](replay/ch39-local-curvature-third-prime-ground.md) · [有限证书](replay/ch39-local-curvature-third-prime-ground.json) |
 | 让实际零点编号也变分时，两钟加归一化壳能量会选中三个第一盒真空吗？ | 同一温比与处方下，第 1312004631 枚给出严格更低且通过双钟的角极小，角约为正 4.395 纳周。 | [竞争构型与能隙](replay/ch39-clock-ordinal-energy-competitor.md) · [区间证书](replay/ch39-clock-ordinal-energy-competitor.json) |
 | 以能量和两钟误差作单调评分能选出三个第一盒真空吗？ | 同一枚更早零点在三个指标上同时严格优于三个目标。 | [单调评分的反例](replay/ch39-clock-pareto-ordinal-test.md) · [三项改善](replay/ch39-clock-pareto-ordinal-test.json) |
+| 同时改善三个目标的编号能否自行选中标签并精确规范交汇？ | 第 3485129958 枚唯一选择素数 2，角约负 4.8823 纳周，每个原顶输入均有强耦合值在 1.05696 与 1.05704 之间给出精确交汇。 | [全域变分与规范交点](replay/ch39-clock-dominating-prime-ground.md) · [闭盒证书](replay/ch39-clock-dominating-prime-ground.json) |
 | 三个角真空的两两分离需要多细的素数相位读数？ | 每个坐标取 17 位二进小数，六个整数符号给出三个严格分离的角盒。 | [有理包围](replay/ch39-three-ground-finite-separation.md) · [实际零点格](replay/ch39-three-ground-dyadic-cells.json) |
 | 两种预选等权素数热迹在二十亿高度内还有哪些实际双钟角命中？ | 全部绕数、原两钟容差、全第一规范盒与两种角符号的穷举证书。 | [实际编号普查](replay/ch39-equal-label-zero-census.md) · [计重](replay/ch39-equal-label-zero-census.json) |
 | 通过双钟的八素数真空能否在原顶带精确交汇？ | 八枚素数的十二份整数标签通过规范容差，第一、第三支相等时另一规范差在全顶带有确定的负号。 | [完整角与规范残差](replay/ch39-square-clock-gauge-flow.md) · [分段流](replay/ch39-square-clock-gauge-flow.json) |
