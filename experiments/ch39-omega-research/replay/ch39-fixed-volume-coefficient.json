@@ -1,0 +1,31 @@
+{
+  "stable_first_clock_length": "0.98",
+  "positive_angle_nanoturns": [
+    "93.405",
+    "93.417"
+  ],
+  "prime_two_turns": [
+    "0.73",
+    "0.77"
+  ],
+  "log_scale_window": [
+    "0",
+    "6e-5"
+  ],
+  "fixed_a": "3e-15",
+  "spacing": "3e-19",
+  "coefficient_offset_in_steps": "-1/32",
+  "c_count_upper": 33333333333333333335,
+  "angular_lower": "[2.00620316225561 +/- 1.99e-15]",
+  "radial_lower": "[7.85356770651071e-14 +/- 1.89e-29]",
+  "pole_gap_lower": "[242.045787104939 +/- 2.87e-13]",
+  "f_at_h_lower": "[9.99640613173827e-19 +/- 6.54e-35]",
+  "energy_at_zero": [
+    "[3.61321264267522e-16 +/- 3.05e-31]",
+    "[7.18508674314198e-16 +/- 3.07e-31]"
+  ],
+  "c_absolute_upper": "[4.88664741706642 +/- 8.26e-17]",
+  "box_measure": "147/312500000000000",
+  "one_common_action_lower_density": "3/212585034013605442187500000000000",
+  "approximate_lower": 1.4112e-32
+}
