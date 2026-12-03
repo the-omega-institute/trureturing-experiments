@@ -1,0 +1,36 @@
+{
+  "trace_defect_coefficient": "1/12",
+  "warped_examples": {
+    "positive_curvature_mixed_x_at_rational_jets_kappa_8_1": [
+      "-4/3",
+      "-29/24",
+      "0",
+      "-664/507",
+      "-152/147"
+    ],
+    "normalized_hodge_defect_in_x_direction": "5*(2-sqrt(3))/12",
+    "scalar_example_K": -1,
+    "scalar_example_bare_Lambda_8": -11,
+    "target_metric_lower_bound": "7/6",
+    "potential_at_cos_x_minus_1": "5/2",
+    "potential_at_cos_x_plus_1": "11-(55/6)*cuberoot(3)<0"
+  },
+  "marked_rank_five": {
+    "ch2_integral": 3,
+    "flux_norms_in_G0": [
+      3,
+      15,
+      18,
+      3,
+      3
+    ],
+    "wilson_weights": [
+      66,
+      26,
+      17,
+      66,
+      66
+    ],
+    "rho_coefficient_pi_squared_over_g8_squared_L_to_fourth": 5160
+  }
+}
