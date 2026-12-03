@@ -1,0 +1,77 @@
+{
+  "pinned_inputs": {
+    "ch39-grounded-overlap-unit-flux.py": {
+      "commit": "62e30244895b3e3d5a04ec6eebbad3d065386436",
+      "sha256": "f26bae747253822c33ccd47302cf8c29ecc9c5d6f27b5c817b728cc0f73d3f9c"
+    },
+    "ch39-grounded-free-overlap.json": {
+      "commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+      "sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+    }
+  },
+  "lattice_side": 3,
+  "maximum_matrix_dimension": 324,
+  "full_dirac_dimension": 5832,
+  "spin_structure": "periodic in space, antiperiodic in time",
+  "flux_k12_k34": [
+    1,
+    1
+  ],
+  "flux_blocks": {
+    "1": {
+      "shell_multiplicity": 3,
+      "wilson_inertia": {
+        "positive": 163,
+        "negative": 161,
+        "zero": 0
+      },
+      "index_nplus_minus_nminus": -1,
+      "overlap_nullity": 1,
+      "wilson_gap_open_interval": [
+        "0.34166160",
+        "0.34166162"
+      ],
+      "nonzero_overlap_gap_open_interval": [
+        "1.36854393",
+        "1.36854394"
+      ]
+    },
+    "-1": {
+      "shell_multiplicity": 15,
+      "wilson_inertia": {
+        "positive": 162,
+        "negative": 162,
+        "zero": 0
+      },
+      "index_nplus_minus_nminus": 0,
+      "overlap_nullity": 0,
+      "wilson_gap_open_interval": [
+        "1.64332056",
+        "1.64332058"
+      ],
+      "nonzero_overlap_gap_open_interval": [
+        "1.90147083",
+        "1.90147085"
+      ]
+    }
+  },
+  "flux_index_nplus_minus_nminus": -3,
+  "flux_overlap_zero_modes": {
+    "positive_chirality": 0,
+    "negative_chirality": 3
+  },
+  "flat_index_nplus_minus_nminus": 0,
+  "flat_overlap_nullity": 0,
+  "flat_wilson_and_overlap_gaps": 1,
+  "regulator": "(1 - mu/2)*D + mu*I",
+  "flux_over_flat_leading_mu_exponent": 3,
+  "flux_over_flat_leading_coefficient_open_interval": [
+    "2.4798",
+    "2.4800"
+  ],
+  "periodic_flat_overlap_zero_modes": {
+    "positive_chirality": 6,
+    "negative_chirality": 6
+  },
+  "periodic_flux_over_flat_leading_mu_exponent": -9
+}
