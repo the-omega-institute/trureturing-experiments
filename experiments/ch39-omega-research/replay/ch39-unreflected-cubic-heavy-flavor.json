@@ -1,0 +1,48 @@
+{
+  "arithmetic": "Arb outward-rounded balls",
+  "working_precision_bits": 128,
+  "source_commit": "7badc8183762647835a77b384e02cd71df8c2822",
+  "graph_sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84",
+  "left_charge": 1,
+  "right_charges": [
+    -4,
+    2
+  ],
+  "torus_pointwise": {
+    "sectors": {
+      "-4": {
+        "heavy_entry_strict_lower": "4825",
+        "normalized_light_columns_frobenius_upper": "0.133",
+        "normalized_rank_one_defect_frobenius_upper": "0.008511",
+        "left_line_error_upper": "0.001132"
+      },
+      "2": {
+        "heavy_entry_strict_lower": "4874",
+        "normalized_light_columns_frobenius_upper": "0.112",
+        "normalized_rank_one_defect_frobenius_upper": "0.007077",
+        "left_line_error_upper": "0.000788"
+      }
+    },
+    "pivot_normalized_column_difference_upper": "0.002113",
+    "heavy_mixing_strict_upper": "0.00404"
+  },
+  "common_probability_average_of_mass_matrices": {
+    "sectors": {
+      "-4": {
+        "heavy_entry_strict_lower": "4825",
+        "normalized_light_columns_frobenius_upper": "0.133",
+        "normalized_rank_one_defect_frobenius_upper": "0.024",
+        "left_line_error_upper": "0.003142"
+      },
+      "2": {
+        "heavy_entry_strict_lower": "4874",
+        "normalized_light_columns_frobenius_upper": "0.112",
+        "normalized_rank_one_defect_frobenius_upper": "0.021",
+        "left_line_error_upper": "0.002196"
+      }
+    },
+    "pivot_normalized_column_difference_upper": "0.003490",
+    "heavy_mixing_strict_upper": "0.00884"
+  },
+  "quark_reference_strict_lower": "0.035"
+}
