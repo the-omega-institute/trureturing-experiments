@@ -1,0 +1,88 @@
+{
+  "tail_source": "dea01a679b0e75338f8f84a88a9c60a84a47ade2",
+  "sinc_scale": 131072,
+  "frequency_half_width": "1/32768",
+  "ordinate_exponent_in_sinc": 4,
+  "short_window_count": 3573,
+  "interval_endpoint_units": "1e-6",
+  "rows": {
+    "prime19": {
+      "direct_4096": [
+        -876182907,
+        -876182906
+      ],
+      "positive_frequency_prime_power": 19,
+      "pole": [
+        4588314,
+        4588315
+      ],
+      "prime_term_magnitude": [
+        29513072825,
+        29513072826
+      ],
+      "cutoffs": {
+        "4194304": {
+          "zeros": 8285132,
+          "sum": [
+            -29514929455,
+            -29502499673
+          ],
+          "tail": [
+            6214887,
+            6214888
+          ]
+        },
+        "8388608": {
+          "zeros": 17495678,
+          "sum": [
+            -29509530313,
+            -29507898814
+          ],
+          "tail": [
+            815745,
+            815746
+          ]
+        }
+      }
+    },
+    "marked_shell_word": {
+      "direct_4096": [
+        -872731607,
+        -872731606
+      ],
+      "positive_frequency_prime_power": null,
+      "pole": [
+        4588392,
+        4588393
+      ],
+      "prime_term_magnitude": [
+        0,
+        0
+      ],
+      "cutoffs": {
+        "4194304": {
+          "zeros": 8285132,
+          "sum": [
+            -1856547,
+            10573235
+          ],
+          "tail": [
+            6214887,
+            6214888
+          ]
+        },
+        "8388608": {
+          "zeros": 17495678,
+          "sum": [
+            3542595,
+            5174093
+          ],
+          "tail": [
+            815745,
+            815746
+          ]
+        }
+      }
+    }
+  }
+}
