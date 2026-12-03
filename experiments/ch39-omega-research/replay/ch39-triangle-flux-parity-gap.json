@@ -1,0 +1,9 @@
+{
+  "shortest_squared_norm": 3,
+  "oriented_shortest_fluxes": 20,
+  "distinct_triangle_residue_classes": 10,
+  "minimum_per_class": 2,
+  "next_squared_norm_same_class": 11,
+  "quartic_gap_per_unit": 112,
+  "free_integer_ground_signs": 1024
+}
