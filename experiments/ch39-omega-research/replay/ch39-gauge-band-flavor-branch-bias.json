@@ -1,0 +1,29 @@
+{
+  "reference_ordinal": 11661,
+  "reference_J": "[3.1169935287554704726e-5 +/- 2.74e-25]",
+  "absolute_angle_nanoturns": [
+    "93.405",
+    "93.423"
+  ],
+  "relative_tolerance": "1/1000",
+  "models": {
+    "six_faces": {
+      "positive_J": [
+        "[9.72173072156235117e-6 +/- 2.60e-24]",
+        "[9.72173072236167847e-6 +/- 4.01e-24]"
+      ],
+      "best_relative_deficit_lower": "[0.68810552114802441 +/- 1.92e-18]"
+    },
+    "six_edges": {
+      "positive_J": [
+        "[3.11530924781628821e-5 +/- 3.65e-23]",
+        "[3.11530924785764306e-5 +/- 3.12e-23]"
+      ],
+      "best_relative_deficit_lower": "[0.00054035431331161485 +/- 1.44e-21]",
+      "necessary_positive_fraction": "[0.999770052903748989 +/- 2.93e-19]",
+      "sufficient_positive_fraction": "[0.999770052910386349 +/- 9.67e-20]",
+      "necessary_log_odds": "[8.3774313182607004 +/- 1.12e-17]",
+      "sufficient_log_odds": "[8.3774313471320652 +/- 2.44e-17]"
+    }
+  }
+}
