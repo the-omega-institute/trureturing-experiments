@@ -1,0 +1,41 @@
+{
+  "source": "fdbd16753e1e9105a4f1e15dc75e100dd030c725",
+  "prime": 19,
+  "height": 2048,
+  "positive_zeros": 1561,
+  "periodic_spin": true,
+  "signed_trace_integer_endpoints_in_units": "1e-9",
+  "coupling_integer_endpoints_in_units": "1e-6",
+  "finite": {
+    "marked": {
+      "flux_1": [
+        -210402,
+        -210401
+      ],
+      "flux_3": [
+        -44603707,
+        -44603706
+      ],
+      "minimum_coupling_open": [
+        405466550,
+        405466551
+      ]
+    },
+    "relaxed": {
+      "flux_1": [
+        -414973,
+        -414972
+      ],
+      "flux_3": [
+        -44603713,
+        -44603712
+      ],
+      "minimum_coupling_open": [
+        407343586,
+        407343587
+      ]
+    }
+  },
+  "all_other_positive_fluxes": "identically zero",
+  "asymptotic_absolute_trace_ratio_flux3_to_flux1": "19 exp(pi)"
+}
