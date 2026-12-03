@@ -1,0 +1,57 @@
+{
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "source_sha256": {
+    "ch39-prime-holonomy-vortex-zero-mode-splitting.py": "31f873404f0f296b7a0fd2b7bbd922fe500435e1e338c7c8801ac874190b10f2",
+    "ch39-prime-cubic-flux-selector.json": "70c2ee882f43e54413642c8599874b32c9697148205c7bd6df4b8d6ad4af7f70"
+  },
+  "evidence": "written proof and rigorous Arb intervals",
+  "bounds_open_integer_endpoints_in_units": "1e-9",
+  "zero_index": 11431,
+  "ordinate_interval": [
+    "11089.73646463452975",
+    "11089.73646463452977"
+  ],
+  "prime": 19,
+  "per_weight_trace": {
+    "trace_dimension": 21,
+    "sharp_infimum_at_unrestricted_relative_cutoff": [
+      2692793703,
+      2692793704
+    ],
+    "heat_trace_at_relative_time_one": [
+      17457726779,
+      17457726780
+    ],
+    "sharp_minimum_when_relative_time_at_least_one": [
+      3239177040,
+      3239177041
+    ],
+    "equal_mixture_at_relative_times_one_and_two": [
+      3871387692,
+      3871387693
+    ]
+  },
+  "trace_with_color_multiplicity": {
+    "trace_dimension": 45,
+    "sharp_infimum_at_unrestricted_relative_cutoff": [
+      1256637061,
+      1256637062
+    ],
+    "heat_trace_at_relative_time_one": [
+      37516729062,
+      37516729063
+    ],
+    "sharp_minimum_when_relative_time_at_least_one": [
+      1507292058,
+      1507292059
+    ],
+    "equal_mixture_at_relative_times_one_and_two": [
+      1799888510,
+      1799888511
+    ]
+  },
+  "flux_three_complex_probe_sharp_minimum_at_relative_time_one": [
+    26773408164,
+    26773408165
+  ]
+}
