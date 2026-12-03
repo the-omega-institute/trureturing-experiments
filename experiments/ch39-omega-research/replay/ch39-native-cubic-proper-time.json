@@ -1,0 +1,148 @@
+{
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "vertices": 19,
+  "undirected_edges": 135,
+  "degrees": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    18,
+    18,
+    18,
+    16,
+    16,
+    14,
+    14,
+    16,
+    18,
+    16,
+    16,
+    16,
+    14
+  ],
+  "triangles_by_clock_character": {
+    "(0, 0)": 433,
+    "(1, 0)": 42,
+    "(0, 1)": 42,
+    "(1, -1)": 12
+  },
+  "minimum_diagonal_at_u_zero": 4,
+  "unclocked_low_triangle_primitive": [
+    -40392,
+    -1225
+  ],
+  "low_block_spectral_lower_bound": "1/15",
+  "high_block_spectral_lower_bound": 900000,
+  "cross_block_squared_frobenius_norm": 66,
+  "height": 2048,
+  "positive_zeta_zeros": 1561,
+  "endpoints_in_units": "1e-9",
+  "normalized_cubic_moment_cosine_coefficients": {
+    "(1, 0)": [
+      9435793444,
+      9435793445
+    ],
+    "(0, 1)": [
+      9442234300,
+      9442234301
+    ],
+    "(1, -1)": [
+      12606771,
+      12606772
+    ]
+  },
+  "empirical_native_clock_means": {
+    "(1, 0)": {
+      "real": [
+        1624339,
+        1624340
+      ],
+      "imag": [
+        577558,
+        577559
+      ],
+      "modulus": [
+        1723963,
+        1723964
+      ]
+    },
+    "(0, 1)": {
+      "real": [
+        508879,
+        508880
+      ],
+      "imag": [
+        1416513,
+        1416514
+      ],
+      "modulus": [
+        1505147,
+        1505148
+      ]
+    },
+    "(1, -1)": {
+      "real": [
+        6148883,
+        6148884
+      ],
+      "imag": [
+        5509106,
+        5509107
+      ],
+      "modulus": [
+        8255847,
+        8255848
+      ]
+    }
+  },
+  "three_hop_arbitrary_clock_span_bound": [
+    212250133,
+    212250134
+  ],
+  "three_hop_common_shift_span_bound_on_actual_zeros": [
+    518891,
+    518892
+  ],
+  "bare_gap_flux_3_minus_1": 18,
+  "full_heat_span_upper_per_action_amplitude": 1,
+  "raw_zero_weight_2M_over_T": "1561/1024",
+  "conditional_projected_cubic_eta_upper_per_action_amplitude": [
+    36742282,
+    36742283
+  ],
+  "conditional_projected_amplitude_threshold_endpoint_balls_in_units_1e_3": {
+    "marked": [
+      [
+        11035420,
+        11035421
+      ],
+      [
+        11035420,
+        11035421
+      ]
+    ],
+    "relaxed": [
+      [
+        11086507,
+        11086508
+      ],
+      [
+        11086507,
+        11086508
+      ]
+    ],
+    "thermal_beta_1": [
+      [
+        12466223,
+        12466224
+      ],
+      [
+        12466231,
+        12466232
+      ]
+    ]
+  }
+}
