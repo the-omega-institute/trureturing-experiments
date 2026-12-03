@@ -1488,6 +1488,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 同一 $3^4$ 单位通量的两对单步协变移位具有九阶中心因子，四个跨平面对易关系使维数必须为 81 的倍数。原外格的 81 维表示取到此界。九态算术活跃空间可承载两对三阶钟，该相位在相同格上对应三单位通量。[维数证明](replay/ch39-unit-flux-translation-rank.md) · [精确复算](replay/ch39-unit-flux-translation-rank.py) · [证书](replay/ch39-unit-flux-translation-rank.json)
 
+固定同一 $3^4$ 周期格、接地十九点壳投影与 Wilson 质量 $M=2P-I$，外加两平面单位与三单位通量相对中性场的壳指标分别为 $-3$ 与 $0$。重扇区固定为 $-1$ 时，三单位通量在轻质量 $1,3/2,7/4$ 的壳指标为 $0,-27,+27$。区间证书穷尽两组固定链接的实质量穿越。光滑连续比较固定通量与物理环面后取细格。[证明与适用范围](replay/ch39-grounded-overlap-higher-flux.md) · [复算](replay/ch39-grounded-overlap-higher-flux.py) · [区间证书](replay/ch39-grounded-overlap-higher-flux.json)
+
 三枚负手征零模的等权态在 18 个接地壳点上约化为 $P/3$。把站点标记的占据率分配给四价及六价铰链的总负载时，全部 262,144 个标记与 64 个三循环不变标记的最近占据率同为 $19/30$，每单位总负载的短边变分为 $(19-11\sqrt{3})/10$（省去 $1/(8\pi)$）。任意秩的有理或 CM 域正交投影也不能精确配平，包括作用于自旋、时空格和壳联合空间的测量。背景通量、等权态和铰链分配是比较的输入。[书面证明](replay/ch39-zero-mode-hinge-occupation.md) · [精确复算](replay/ch39-zero-mode-hinge-occupation.py) · [完整计数](replay/ch39-zero-mode-hinge-occupation.json)
 
 以被接地极点的 18 条原壳边构造规范协变 Wilson 质量，并用同一个极点联络输运。精确酉分解给出三个正质量块与十五个负质量块。在指定的 $3^4$ 单位通量上，每份单位荷纤维的指数为 $-3$，两份相同纤维的指数为 $-6$。有理四元数复算覆盖所有 18 个壳点，并检验导致质量部门混合的混合回路。极点联络及其通量仍由外部指定。[书面证明](replay/ch39-pole-star-dressing.md) · [精确复算](replay/ch39-pole-star-dressing.py) · [证书](replay/ch39-pole-star-dressing.json)

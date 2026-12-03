@@ -1,0 +1,398 @@
+{
+  "grounded_arithmetic_mass_ranks": {
+    "1": 3,
+    "-1": 15
+  },
+  "inertia_order_in_prose": [
+    "positive",
+    "negative",
+    "zero"
+  ],
+  "chirality_and_index": "Gamma = gamma_1 gamma_2 gamma_3 gamma_4, index = (negative - positive)/2",
+  "arb_precision_bits": 96,
+  "strict_certificate_row_norm_bound": "1/274877906944",
+  "backgrounds": [
+    {
+      "flux_k12_k34": [
+        1,
+        1
+      ],
+      "oriented_plaquette_angle_over_2pi": "1/9",
+      "external_c1_square_over_2": 1,
+      "magnetic_block_dimension": 324,
+      "magnetic_block_multiplicity": 1,
+      "at_fixed_arithmetic_mass": {
+        "plus_one_magnetic_block": {
+          "inertia": {
+            "positive": 163,
+            "negative": 161,
+            "zero": 0
+          },
+          "index_nplus_minus_nminus": -1,
+          "minimum_absolute_H_eigenvalue_open_interval": [
+            "345509781/1000000000",
+            "863774453/2500000000"
+          ],
+          "negative_inertia_of_H_minus_t": {
+            "-863774453/2500000000": 161,
+            "-345509781/1000000000": 161,
+            "0": 161,
+            "345509781/1000000000": 161,
+            "863774453/2500000000": 162
+          }
+        },
+        "minus_one_magnetic_block": {
+          "inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "index_nplus_minus_nminus": 0,
+          "minimum_absolute_H_eigenvalue_open_interval": [
+            "16428631757/10000000000",
+            "205357897/125000000"
+          ],
+          "negative_inertia_of_H_minus_t": {
+            "-205357897/125000000": 161,
+            "-16428631757/10000000000": 162,
+            "0": 162,
+            "16428631757/10000000000": 162,
+            "205357897/125000000": 162
+          }
+        },
+        "plus_one_single_charge_copy": {
+          "positive": 163,
+          "negative": 161,
+          "zero": 0
+        },
+        "minus_one_single_charge_copy": {
+          "positive": 162,
+          "negative": 162,
+          "zero": 0
+        },
+        "single_charge_copy_index_at_plus_one": -1,
+        "grounded_shell_inertia": {
+          "positive": 2919,
+          "negative": 2913,
+          "zero": 0
+        },
+        "grounded_shell_index": -3,
+        "grounded_shell_gap_open_interval": [
+          "345509781/1000000000",
+          "863774453/2500000000"
+        ]
+      },
+      "mass_dependence": {
+        "strict_bracket_radius_about_each_center": "1/100000000",
+        "real_roots": [
+          {
+            "center": "0.64948829",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "2.31697500",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "2.33411482",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "3.98728748",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "3.99651251",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": -2
+          },
+          {
+            "center": "4.00422085",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": -2
+          },
+          {
+            "center": "4.00565753",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "5.66220584",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "5.66283244",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": 1
+          },
+          {
+            "center": "5.69483140",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": 1
+          },
+          {
+            "center": "7.34358726",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          }
+        ],
+        "nonreal_roots": {
+          "upper_half_plane": 154,
+          "lower_half_plane": 154
+        },
+        "samples_in_unbounded_and_intermediate_gaps": [
+          "-8762793/25000000",
+          "296646329/200000000",
+          "232554491/100000000",
+          "63214023/20000000",
+          "798379999/200000000",
+          "100009167/25000000",
+          "400493919/100000000",
+          "966786337/200000000",
+          "283125957/50000000",
+          "70985399/12500000",
+          "651920933/100000000",
+          "834358727/100000000"
+        ],
+        "negative_inertia_per_magnetic_block_in_gaps": [
+          162,
+          161,
+          163,
+          165,
+          164,
+          162,
+          160,
+          159,
+          161,
+          162,
+          163,
+          162
+        ],
+        "single_charge_copy_index_in_gaps": [
+          0,
+          -1,
+          1,
+          3,
+          2,
+          0,
+          -2,
+          -3,
+          -1,
+          0,
+          1,
+          0
+        ],
+        "grounded_shell_index_in_gaps_with_heavy_mass_fixed_at_minus_one": [
+          0,
+          -3,
+          3,
+          9,
+          6,
+          0,
+          -6,
+          -9,
+          -3,
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "flux_k12_k34": [
+        3,
+        3
+      ],
+      "oriented_plaquette_angle_over_2pi": "1/3",
+      "external_c1_square_over_2": 9,
+      "magnetic_block_dimension": 36,
+      "magnetic_block_multiplicity": 9,
+      "at_fixed_arithmetic_mass": {
+        "plus_one_magnetic_block": {
+          "inertia": {
+            "positive": 18,
+            "negative": 18,
+            "zero": 0
+          },
+          "index_nplus_minus_nminus": 0,
+          "minimum_absolute_H_eigenvalue_open_interval": [
+            "2679491923/10000000000",
+            "1339745963/5000000000"
+          ],
+          "negative_inertia_of_H_minus_t": {
+            "-1339745963/5000000000": 17,
+            "-2679491923/10000000000": 18,
+            "0": 18,
+            "2679491923/10000000000": 18,
+            "1339745963/5000000000": 18
+          }
+        },
+        "minus_one_magnetic_block": {
+          "inertia": {
+            "positive": 18,
+            "negative": 18,
+            "zero": 0
+          },
+          "index_nplus_minus_nminus": 0,
+          "minimum_absolute_H_eigenvalue_open_interval": [
+            "22679491923/10000000000",
+            "11339745963/5000000000"
+          ],
+          "negative_inertia_of_H_minus_t": {
+            "-11339745963/5000000000": 17,
+            "-22679491923/10000000000": 18,
+            "0": 18,
+            "22679491923/10000000000": 18,
+            "11339745963/5000000000": 18
+          }
+        },
+        "plus_one_single_charge_copy": {
+          "positive": 162,
+          "negative": 162,
+          "zero": 0
+        },
+        "minus_one_single_charge_copy": {
+          "positive": 162,
+          "negative": 162,
+          "zero": 0
+        },
+        "single_charge_copy_index_at_plus_one": 0,
+        "grounded_shell_inertia": {
+          "positive": 2916,
+          "negative": 2916,
+          "zero": 0
+        },
+        "grounded_shell_index": 0,
+        "grounded_shell_gap_open_interval": [
+          "2679491923/10000000000",
+          "1339745963/5000000000"
+        ]
+      },
+      "mass_dependence": {
+        "strict_bracket_radius_about_each_center": "1/100000000",
+        "real_roots": [
+          {
+            "center": "1.26794919",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "1.57600792",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "2.08823629",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "2.81368749",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": 1
+          },
+          {
+            "center": "3.00000000",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "3.30805873",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": -2
+          },
+          {
+            "center": "3.32591587",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": -2
+          },
+          {
+            "center": "4.45426170",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": 1
+          },
+          {
+            "center": "4.73205081",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          },
+          {
+            "center": "5.05796668",
+            "algebraic_multiplicity_in_bracket": 2,
+            "negative_inertia_jump_per_magnetic_block": 2
+          },
+          {
+            "center": "5.17971290",
+            "algebraic_multiplicity_in_bracket": 1,
+            "negative_inertia_jump_per_magnetic_block": -1
+          }
+        ],
+        "nonreal_roots": {
+          "upper_half_plane": 10,
+          "lower_half_plane": 10
+        },
+        "samples_in_unbounded_and_intermediate_gaps": [
+          "13397459/50000000",
+          "284395711/200000000",
+          "366424421/200000000",
+          "245096189/100000000",
+          "581368749/200000000",
+          "630805873/200000000",
+          "33169873/10000000",
+          "778017757/200000000",
+          "918631251/200000000",
+          "979001749/200000000",
+          "511883979/100000000",
+          "617971291/100000000"
+        ],
+        "negative_inertia_per_magnetic_block_in_gaps": [
+          18,
+          17,
+          19,
+          18,
+          19,
+          21,
+          19,
+          17,
+          18,
+          17,
+          19,
+          18
+        ],
+        "single_charge_copy_index_in_gaps": [
+          0,
+          -9,
+          9,
+          0,
+          9,
+          27,
+          9,
+          -9,
+          0,
+          -9,
+          9,
+          0
+        ],
+        "grounded_shell_index_in_gaps_with_heavy_mass_fixed_at_minus_one": [
+          0,
+          -27,
+          27,
+          0,
+          27,
+          81,
+          27,
+          -27,
+          0,
+          -27,
+          27,
+          0
+        ]
+      }
+    }
+  ]
+}
