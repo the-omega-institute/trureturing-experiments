@@ -1,0 +1,44 @@
+{
+  "height_cut": 40000,
+  "positive_ordinates": 49395,
+  "weight_log4_over_log6": [
+    77370561,
+    77370562
+  ],
+  "interval_tick": "1e-8",
+  "finite_minimum_ordinal": 6001,
+  "finite_minimum": [
+    250125566,
+    250125679
+  ],
+  "smallest_other_lower_endpoint": [
+    257187895,
+    257187896
+  ],
+  "physical_tail_bound": [
+    707456107,
+    707456108
+  ],
+  "uniform_strict_margin": "5/2",
+  "projection_l1": [
+    203160748,
+    203160749
+  ],
+  "log_convex_component_floor": [
+    123055266,
+    123055267
+  ],
+  "one_denominator_maximum_location": [
+    11318540,
+    11318541
+  ],
+  "one_denominator_maximum_log_excess": [
+    24743713,
+    24743714
+  ],
+  "ten_denominator_component_floor": [
+    1261497,
+    1261498
+  ],
+  "minimum_denominator_count_not_excluded_by_this_test": 11
+}
