@@ -53,6 +53,39 @@ def verify_rate_witness():
     assert hits == {rate_class}
 
 
+def verify_joint_region(heights, groups, neighbors, offset_limit, rate_limit):
+    height_96, height_328, height_359 = (heights[i-1] for i in (96, 328, 359))
+    distance_328 = height_328 - neighbors[328][0][0]
+    distance_359 = neighbors[359][1][0] - height_359
+    assert distance_359 < distance_328 and height_359 > height_328
+    corner_rate = (distance_328-offset_limit)/(height_328-height_96)
+    corner_offset = offset_limit - height_96*corner_rate
+    assert arb("0.00410599067150464") < corner_offset < arb("0.00410599067150467")
+    assert arb("0.0000235309630345940") < corner_rate < arb("0.0000235309630345942")
+    vertices = ((offset_limit, 0), (corner_offset, corner_rate), (0, rate_limit))
+    safe = {}
+    for label, rows in groups.items():
+        representatives = []
+        for index, _ in rows:
+            height = heights[index-1]
+            left, right = neighbors[index]
+            margin = min(height-left[0], right[0]-height)
+            if all(offset + height*rate < margin for offset, rate in vertices):
+                representatives.append(index)
+        safe[label] = representatives
+    special = {experiment["target_class"], rate_class}
+    assert all(rows for label, rows in safe.items() if label not in special)
+    assert len(safe[None]) == 273
+    assert height_96 - neighbors[96][0][0] > offset_limit
+    assert neighbors[328][1][0] - height_328 > distance_328
+    chosen = [96, 328]
+    chosen.extend(rows[0] for label, rows in safe.items() if label is not None and label not in special)
+    assert len(chosen) == 32
+    print("Joint offset-rate corner", corner_offset, corner_rate)
+    print("Inactive indices strictly safe on the entire polygon", len(safe[None]))
+    print("Active indices for one rule on the entire polygon", sorted(chosen))
+
+
 def main():
     verify_rate_witness()
     ctx.prec = 140
@@ -97,6 +130,7 @@ def main():
     isolated_event(heights, logs, 328, -fractional, linear, False, left_328)
     parameter_359 = right_359[0]/heights[358] - 1
     isolated_event(heights, logs, 359, parameter_359, linear, True, right_359)
+    verify_joint_region(heights, groups, neighbors, additive, fractional)
     print("Maximum common additive offset", additive)
     print("Maximum common fractional rate error", fractional)
     print("Earlier exit of index 359", parameter_359, right_359[3])

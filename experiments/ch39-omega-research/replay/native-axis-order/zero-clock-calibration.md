@@ -14,3 +14,20 @@ To see why a shared error can already force the fractional bound, use the class 
 For attainability choose index 328. Its target cosine receives the positive sign at the tie and is positive immediately to its right since the cut index 203 is odd. The next class change on its other side is strictly farther away in fractional coordinates. Every other active class has a representative with larger two-sided fractional margin. The 276 strictly safe inactive nodes furnish the remaining $3/4$ of total mass. Give one representative of each of the 32 active classes mass $1/128$, then give this remaining mass either to one inactive node or equally to 96 distinct inactive nodes. This construction permits independent errors at every node. The nominal incidence lower bounds require at least 33 and 128 nodes respectively. [Support lower bounds](zero-clock-orthogonal-support.md)
 
 For the additive bound, index 96 alone carries its nominal class. At $t=749\pi/(4\log13)-\gamma_{96}$ just its doubled $\log13$ cosine changes sign. The program encloses every other one of the 4,608 cosines away from zero at this common offset. The tie retains the class and the outer side is inactive. A two-sided comparison within any larger symmetric interval would force this indispensable node's mass to zero. The independent-error designs attain the closed endpoint also for shared offsets. [Arb replay](zero-clock-calibration.py)
+
+## Joint limits for offset and rate
+
+Let an instrument read $(1+s)\gamma_i+t$, where $|t|\le A$ and $|s|\le B$. Write $d_{96}=749\pi/(4\log13)-\gamma_{96}$ and $d_{328}=\gamma_{328}-407\pi/(2\log3)$. The complete set of admissible nonnegative budgets $(A,B)$ is the closed polygon
+$$
+A+\gamma_{96}B\le d_{96},\qquad A+\gamma_{328}B\le d_{328}.
+$$
+It has the same boundary for a shared calibration and for independent choices $(t_i,s_i)$ at each node. A single choice of 33 weighted nodes, or of 128 equal-weight nodes, works on this entire polygon. Its two upper edges meet at
+$$
+B_0=\frac{d_{328}-d_{96}}{\gamma_{328}-\gamma_{96}}
+    =0.0000235309630345941\ldots,\qquad
+A_0=d_{96}-\gamma_{96}B_0=0.00410599067150465\ldots.
+$$
+
+For sufficiency the largest height displacement at node $i$ is $A+\gamma_iB$. This linear expression reaches its maximum at a vertex. The replay checks the two axial endpoints and the intersection of the upper edges. It finds a single strictly safe representative for every active class other than the ones represented by 96 and 328, together with 273 strictly safe inactive nodes. The two inequalities protect the limiting nodes up to and including their positive-sign ties. Choose the weights as above.
+
+For necessity take a shared rectangular box with positive side lengths. When an inequality is strictly violated, the corresponding node's transition line $t+\gamma_i s=c$, with $c$ the signed distance from its nominal ordinate to the limiting cut, crosses the interior of the box. Pick a point of that segment at which no other bit changes. Other nodes have distinct slopes, and only finitely many of their cuts meet this bounded box. Other bits of the same node have distinct cuts at the chosen height by the interval ordering. Comparing the two sides forces that node to have weight zero on its isolating ray. For the first inequality this eliminates 96, the sole representative. For the second, the positive exit distance of node 359 is smaller than $d_{328}$ and $\gamma_{359}>\gamma_{328}$, so its transition line also crosses the interior. The same argument eliminates both 328 and 359. Either loss contradicts the required mass at nominal calibration. The pure-offset and pure-rate results above cover rectangles with a zero side length.
