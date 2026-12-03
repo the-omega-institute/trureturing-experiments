@@ -1,0 +1,221 @@
+{
+  "input_commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "endpoint_units": "1e-12",
+  "actual_positive_zero_index": 11431,
+  "prime": 19,
+  "shell_difference_chords_squared": [
+    724,
+    244
+  ],
+  "dimensionless_total_time": 2,
+  "cyclic_gap_ratios_permuted": [
+    1,
+    2,
+    4
+  ],
+  "scalar_mass": "7/5",
+  "direct_mehler_word_checks": 192,
+  "trace_cases": {
+    "1": {
+      "same_sign_attenuation_min_max": [
+        [
+          8676,
+          8677
+        ],
+        [
+          431099,
+          431100
+        ]
+      ],
+      "mixed_sign_attenuation_min_max": [
+        [
+          6970427400,
+          6970427401
+        ],
+        [
+          127134334012,
+          127134334013
+        ]
+      ],
+      "one_factor_scalar_partition": [
+        311445713446,
+        311445713447
+      ],
+      "one_factor_lower_pauli_partition": [
+        846597223413,
+        846597223414
+      ],
+      "normalized_same_sign_124_real_imag": [
+        [
+          -101314,
+          -101313
+        ],
+        [
+          230335,
+          230336
+        ]
+      ]
+    },
+    "2": {
+      "same_sign_attenuation_min_max": [
+        [
+          93149994,
+          93149995
+        ],
+        [
+          656581387,
+          656581388
+        ]
+      ],
+      "mixed_sign_attenuation_min_max": [
+        [
+          83489085515,
+          83489085516
+        ],
+        [
+          356559018975,
+          356559018976
+        ]
+      ],
+      "one_factor_scalar_partition": [
+        682483547098,
+        682483547099
+      ],
+      "one_factor_lower_pauli_partition": [
+        1855182624298,
+        1855182624299
+      ],
+      "normalized_same_sign_124_real_imag": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "3": {
+      "same_sign_attenuation_min_max": [
+        [
+          2054889897,
+          2054889898
+        ],
+        [
+          7554267832,
+          7554267833
+        ]
+      ],
+      "mixed_sign_attenuation_min_max": [
+        [
+          191023355424,
+          191023355425
+        ],
+        [
+          502829733686,
+          502829733687
+        ]
+      ],
+      "one_factor_scalar_partition": [
+        1066012417148,
+        1066012417149
+      ],
+      "one_factor_lower_pauli_partition": [
+        2897722182445,
+        2897722182446
+      ],
+      "normalized_same_sign_124_real_imag": [
+        [
+          4980761452,
+          4980761453
+        ],
+        [
+          3879388973,
+          3879388974
+        ]
+      ]
+    },
+    "4": {
+      "same_sign_attenuation_min_max": [
+        [
+          9651424502,
+          9651424503
+        ],
+        [
+          25623844129,
+          25623844130
+        ]
+      ],
+      "mixed_sign_attenuation_min_max": [
+        [
+          288944779353,
+          288944779354
+        ],
+        [
+          597125630814,
+          597125630815
+        ]
+      ],
+      "one_factor_scalar_partition": [
+        1456062645724,
+        1456062645725
+      ],
+      "one_factor_lower_pauli_partition": [
+        3957988630971,
+        3957988630972
+      ],
+      "normalized_same_sign_124_real_imag": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "marked_cutoff_character_sums_from_fixed_certificate": {
+    "1": [
+      -23421483230,
+      -23421371912
+    ],
+    "3": [
+      -214565123631,
+      -214565118820
+    ]
+  },
+  "equal_area_triangles_per_flux": 4096,
+  "real_source_coefficient_boxes": {
+    "1": {
+      "same_sign_integral_unit_simplex": [
+        96766,
+        108253
+      ],
+      "mixed_sign_integral_unit_simplex": [
+        27820914120,
+        32246257185
+      ],
+      "third_partition_coefficient_over_T_cubed": [
+        6834557677,
+        7921698632
+      ]
+    },
+    "3": {
+      "same_sign_integral_unit_simplex": [
+        2765187921,
+        2883677656
+      ],
+      "mixed_sign_integral_unit_simplex": [
+        182177160003,
+        190882637828
+      ],
+      "third_partition_coefficient_over_T_cubed": [
+        -73837346,
+        -70803383
+      ]
+    }
+  }
+}
