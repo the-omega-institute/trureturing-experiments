@@ -1,0 +1,14 @@
+{
+  "ordinal": 2852211511,
+  "offset": "1/2",
+  "selected_charge": 1,
+  "strength_interval": [
+    "[2.94940085687755982e-8 +/- 2.20e-26]",
+    "[9.10597960146475316e-7 +/- 7.66e-26]"
+  ],
+  "all_other_charges_gap_lower": "[1.73113657315476256e-14 +/- 2.12e-32]",
+  "angular_curvature_improvement_lower": "[5.82188707586966864e-7 +/- 2.87e-25]",
+  "determinant_lower": "[2.30317905879499993e-13 +/- 2.97e-31]",
+  "selected_prime": 2,
+  "other_equal_prefix_gap_lower": "[2.5124356663988875e-17 +/- 9.87e-35]"
+}
