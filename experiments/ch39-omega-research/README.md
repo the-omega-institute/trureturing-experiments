@@ -1486,6 +1486,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 在固定算术投影和 Wilson 质量下，给四维周期格施加两平面单位通量。在 $3^4$ 格上，区间验证给出净指数 $-3$、恰三个负手征零模，Wilson 谱隙在 $(0.3455097810,0.3455097812)$；中性真空及同通量的 $2^4$ 格净指数均为零。通量与单位荷表示为输入。[证明](replay/ch39-grounded-overlap-unit-flux.md) · [复算](replay/ch39-grounded-overlap-unit-flux.py) · [证书](replay/ch39-grounded-overlap-unit-flux.json)
 
+固定周期自旋、两平面三单位外加通量、Wilson 参数 $r=1$ 与轻质量 $m=1$，荷一重叠指数在 $3^4$ 上为 0，在指定加密的 $6^4$ 上为 $-9$，与同通量的光滑指标一致。十九点接地壳的三个轻质量副本共给出 27 个负手征零模。十二阶 Weyl 约化后最大区间矩阵维数为 576。[证明、证书与独立复算](standalone/ch39-grounded-overlap-fixed-flux-refinement/README.md)
+
 同一 $3^4$ 单位通量的两对单步协变移位具有九阶中心因子，四个跨平面对易关系使维数必须为 81 的倍数。原外格的 81 维表示取到此界。九态算术活跃空间可承载两对三阶钟，该相位在相同格上对应三单位通量。[维数证明](replay/ch39-unit-flux-translation-rank.md) · [精确复算](replay/ch39-unit-flux-translation-rank.py) · [证书](replay/ch39-unit-flux-translation-rank.json)
 
 固定同一 $3^4$ 周期格、接地十九点壳投影与 Wilson 质量 $M=2P-I$，外加两平面单位与三单位通量相对中性场的壳指标分别为 $-3$ 与 $0$。重扇区固定为 $-1$ 时，三单位通量在轻质量 $1,3/2,7/4$ 的壳指标为 $0,-27,+27$。区间证书穷尽两组固定链接的实质量穿越。光滑连续比较固定通量与物理环面后取细格。[证明与适用范围](replay/ch39-grounded-overlap-higher-flux.md) · [复算](replay/ch39-grounded-overlap-higher-flux.py) · [区间证书](replay/ch39-grounded-overlap-higher-flux.json)
