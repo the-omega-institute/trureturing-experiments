@@ -152,6 +152,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 若素数权重也须由原壳势变分选定，内部混合能稳定吗？ | 不同相位间的权重转移严格凹。即使有限计数，一次转移也能降能，十八组调权见证均失去联合极小性。 | [权重变分与曲率下界](replay/ch39-prime-weight-variational-curvature.md) · [区间复算](replay/ch39-prime-weight-variational-curvature.py) |
 | 原作用能否自行选出素数权，RH 对这种选择有何限制？ | 最早单素数编号上截止未到 83 时自动选择 2，从 83 起第一盒均失败。RH 给出高度三千亿以内的统一大截止排除。 | [变分选择与 RH 素数竞争态](replay/ch39-free-prime-vacuum-saturation.md) · [全圆证书](replay/ch39-free-prime-vacuum-saturation.py) |
 | 以乘法标签成本取代人为素数截止，第一交点能否成为联合最低点？ | 在最早编号上，107 决定使 2 稳定的临界系数。对所有整数块长的位长成本也成立。RH 另排除低代价下的有界高度。 | [成本与临界竞争者](replay/ch39-prime-choice-cost.md) · [完整比较](replay/ch39-prime-choice-cost.py) |
+| 将素数标签计入 Gibbs 热迹后，临界线模长能把极小放入三个规范盒吗？ | 任意有限先验有唯一全圆角极小。RH 下，大截止的临界线模长在三千亿高度内将角压至 0.81 纳周以内。 | [有限热迹与显式角界](replay/ch39-prime-label-thermal-trace.md) · [区间程序](replay/ch39-prime-label-thermal-trace.py) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
 | 顶输入和素数权都预选后，有哪些实际编号？ | 已为 5 个顶输入闭段列出固定恢复背景的有限编号见证。 | [证书及适用范围](replay/ch39-preset-ordinal-search.md) · [数据](replay/ch39-preset-ordinal-search.json) |
 | 全部输入预选而共用钟允许有界周移时，精确交汇的编号有多常见？ | 精确角驻点与严格三耦合交汇的共同命中密度为零；逐步收紧容差时上密度趋零。 | [正则性与有界校准证明](replay/ch39-bounded-clock-exact-crossing-density.md) |

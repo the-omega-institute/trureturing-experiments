@@ -1,0 +1,430 @@
+{
+  "bounds": {
+    "curvature_lower": "[1.345742430175819 +/- 3.76e-16]",
+    "denominator_lower": "[1.999999993675410 +/- 1.89e-16]",
+    "phase_mean_upper": "[0.06584866026728207 +/- 2.61e-18]",
+    "angular_displacement_upper": "[8.090610048782797e-10 +/- 1.56e-26]"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "azimuth_ticks": [
+        0,
+        24
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3515,
+      "max_depth": 1
+    },
+    {
+      "part": 2,
+      "azimuth_ticks": [
+        24,
+        48
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 3,
+      "azimuth_ticks": [
+        48,
+        72
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 4,
+      "azimuth_ticks": [
+        72,
+        96
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 5,
+      "azimuth_ticks": [
+        96,
+        120
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 6,
+      "azimuth_ticks": [
+        120,
+        144
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 7,
+      "azimuth_ticks": [
+        144,
+        168
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 8,
+      "azimuth_ticks": [
+        168,
+        192
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 9,
+      "azimuth_ticks": [
+        192,
+        216
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 10,
+      "azimuth_ticks": [
+        216,
+        240
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3457,
+      "max_depth": 1
+    },
+    {
+      "part": 11,
+      "azimuth_ticks": [
+        240,
+        264
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3498,
+      "max_depth": 1
+    },
+    {
+      "part": 12,
+      "azimuth_ticks": [
+        264,
+        288
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 13,
+      "azimuth_ticks": [
+        288,
+        312
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 14,
+      "azimuth_ticks": [
+        312,
+        336
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 15,
+      "azimuth_ticks": [
+        336,
+        360
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 16,
+      "azimuth_ticks": [
+        360,
+        384
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 17,
+      "azimuth_ticks": [
+        384,
+        408
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 18,
+      "azimuth_ticks": [
+        408,
+        432
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 19,
+      "azimuth_ticks": [
+        432,
+        456
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 20,
+      "azimuth_ticks": [
+        456,
+        480
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3498,
+      "max_depth": 1
+    },
+    {
+      "part": 21,
+      "azimuth_ticks": [
+        480,
+        504
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3457,
+      "max_depth": 1
+    },
+    {
+      "part": 22,
+      "azimuth_ticks": [
+        504,
+        528
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 23,
+      "azimuth_ticks": [
+        528,
+        552
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 24,
+      "azimuth_ticks": [
+        552,
+        576
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 25,
+      "azimuth_ticks": [
+        576,
+        600
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 26,
+      "azimuth_ticks": [
+        600,
+        624
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 27,
+      "azimuth_ticks": [
+        624,
+        648
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 28,
+      "azimuth_ticks": [
+        648,
+        672
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 29,
+      "azimuth_ticks": [
+        672,
+        696
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3456,
+      "max_depth": 0
+    },
+    {
+      "part": 30,
+      "azimuth_ticks": [
+        696,
+        720
+      ],
+      "ticks_per_turn": 720,
+      "amplitude": [
+        0,
+        9
+      ],
+      "leaves": 3515,
+      "max_depth": 1
+    }
+  ]
+}
