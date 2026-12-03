@@ -1,0 +1,97 @@
+{
+  "angle_curvature_color_weighted": {
+    "L": [
+      229184,
+      229185
+    ],
+    "Q": [
+      -25432,
+      -25431
+    ],
+    "all_singlets": [
+      0,
+      0
+    ],
+    "total": [
+      203752,
+      203754
+    ]
+  },
+  "angle_curvature_interval_denominator": 100000,
+  "angle_curvature_partial_upper": 4021635577282560,
+  "block_counts": {
+    "L": 65536,
+    "Q": 65536
+  },
+  "cubic_color_weights_singlet_doublet": [
+    48,
+    -24
+  ],
+  "doublet_wilson_gap_lower_at_witness_milliths": {
+    "L": 78,
+    "Q": 78
+  },
+  "flat_rectangle_turns_denominator": 8192,
+  "flat_rectangle_turns_numerators": [
+    [
+      -1,
+      9
+    ],
+    [
+      -1,
+      17
+    ]
+  ],
+  "float_overlap_loop_phase_per_angle_area_rounded": [
+    2.038,
+    2.038
+  ],
+  "inputs": {
+    "ch39-five-step-overlap-weyl.json": [
+      "57ee1c8c2d1b0a2aab9967d98a2519621d890120",
+      "b05678952b96123c228d9cc982810a47facbdfa8f169724322c050705830b1ce"
+    ],
+    "ch39-five-step-overlap-weyl.py": [
+      "57ee1c8c2d1b0a2aab9967d98a2519621d890120",
+      "9777da80baca2658a8fb689de4d3dc2e2f2c62b316aebeaf54fe75d63ca61b58"
+    ],
+    "ch39-five-step-wilson-current.py": [
+      "db57d859295da66e267e0b32afa5c9bf29a801ad",
+      "740a084412e4df75b3cf65cd4484eabb75199b5e9ab51bc825ea2990687139bb"
+    ]
+  },
+  "linear_color_weights_singlet_doublet": [
+    0,
+    0
+  ],
+  "period": 16,
+  "small_square_curvature_bounds": [
+    "2.02",
+    "2.05"
+  ],
+  "small_square_side_in_link_angles": "1/2^60",
+  "strict_wilson_gap_lower_through_rectangle": "1/32",
+  "transport_inputs": {
+    "ch39-two-wilson-local-hypercharge.json": [
+      "cbee7c1dca55196ca0df07180ae6517696f3058a",
+      "eb42fed6df0be466eded26f74aeadbaff3fc03572215c8254ee38ef88e539834"
+    ],
+    "ch39-weyl-full-clock-endpoint.py": [
+      "32bbb864ce6a2450e5c55b40bca3b2435d338b58",
+      "81a691e593868ed9251c323fc79de37e2719a0102360a81c602867feb2c46956"
+    ],
+    "ch39-weyl-two-zero-clocks.py": [
+      "9221afe0db243ede32ead101b23d4305f95da433",
+      "e345fb12f6341f689c4abe94277c760fefb3d2d1e855aaf1d1f4359524b52aaa"
+    ]
+  },
+  "wilson_shift": "139/40",
+  "witness_turns_denominator": 1024,
+  "witness_turns_numerators": [
+    1,
+    2,
+    0,
+    0
+  ],
+  "zero_index": 35
+}
