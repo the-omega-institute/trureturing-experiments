@@ -1,0 +1,229 @@
+{
+  "source_commits": {
+    "anomaly": "18afa155fb8aef53b445b94477bfd0c53e9a4007",
+    "baryon": "98a499eb0be7564f441624e8eb1f9238c3939a89",
+    "locking": "7badc8183762647835a77b384e02cd71df8c2822",
+    "oriented_cubic": "ad295515918240fc9a79257c8d428bd4bb870049",
+    "Higgs": "44565c709255232978daa86b7b553019b312918c"
+  },
+  "first_zero": {
+    "ordinal": 1,
+    "height_ticks": [
+      15914285720325187,
+      15914285720325188
+    ],
+    "height_denominator": 1125899906842624,
+    "hardy_signs": [
+      -1,
+      1
+    ],
+    "full_strip_counts": [
+      0,
+      1
+    ]
+  },
+  "orbits_in_matrix_order": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ]
+  ],
+  "marked_orbit_index": 2,
+  "positive_dimensions_by_character": [
+    3,
+    3,
+    3
+  ],
+  "neutral_E19_witness": {
+    "X_rows_T_columns_S": [
+      [
+        0,
+        0,
+        -15
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        -15,
+        0,
+        0
+      ]
+    ],
+    "Y_rows_T_columns_S": [
+      [
+        -360,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -15
+      ],
+      [
+        0,
+        -15,
+        0
+      ]
+    ],
+    "unnormalized_determinants_X_Y": [
+      -675,
+      81000
+    ],
+    "mode_norm_squares_by_character": [
+      90,
+      3,
+      3
+    ],
+    "cross_mass_rank": 30
+  },
+  "unfiltered_positive_heavy_trial": {
+    "X_character_ranks": [
+      1,
+      1,
+      1
+    ],
+    "Y_character_ranks": [
+      3,
+      3,
+      3
+    ],
+    "Y_minor_witnesses": [
+      {
+        "S_character": 0,
+        "T_character": 0,
+        "rows": [
+          0,
+          1,
+          5
+        ],
+        "columns": [
+          0,
+          1,
+          5
+        ],
+        "determinant_abs_squared_interval": [
+          2582069583069244014241,
+          2582069583069244014242,
+          24
+        ]
+      },
+      {
+        "S_character": 1,
+        "T_character": 2,
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "columns": [
+          2,
+          3,
+          4
+        ],
+        "determinant_abs_squared_interval": [
+          214768450030677,
+          214768450030678,
+          24
+        ]
+      },
+      {
+        "S_character": 2,
+        "T_character": 1,
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "columns": [
+          2,
+          3,
+          4
+        ],
+        "determinant_abs_squared_interval": [
+          214768450030677,
+          214768450030678,
+          24
+        ]
+      }
+    ],
+    "projected_marked_line_witness": {
+      "dimension_by_character": [
+        1,
+        1,
+        1
+      ],
+      "X_entries_unnormalized": "1/(4 sqrt(3))",
+      "Y_entry_disk_center_and_radius": [
+        "-5/4",
+        "1/4"
+      ],
+      "cross_mass_rank": 30
+    },
+    "ranks_CC_CW_WW": [
+      9,
+      54,
+      9
+    ],
+    "massive_Dirac_components": 72,
+    "possible_Dirac_components": 90,
+    "unpaired_left_Weyl_components_per_heavy_representation": 18
+  },
+  "signed_light_counts_from_full_heavy_gap_and_UV_cubic_cancellation": [
+    3,
+    3
+  ],
+  "all_left_light_counts_from_same_conditions": [
+    3,
+    3
+  ],
+  "QQQL_phase_exponent_for_r1": 2,
+  "symmetry_permitted_light_characters_chi_psi": [
+    1,
+    1
+  ],
+  "fixed_positive_light_vertices": {
+    "central_orbit_evaluation_positive_projection_norm_squared": [
+      1,
+      2
+    ],
+    "unnormalized_up_down_shell_factors": [
+      -15,
+      -15
+    ],
+    "up_down_ranks_for_nonzero_vertex_coefficients": [
+      1,
+      1
+    ]
+  },
+  "original_questions_solved": 0
+}
