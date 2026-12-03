@@ -156,6 +156,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 把临界线权换成整数份数后，原势和标签热迹的角能否进入规范盒？ | 在三千亿以内高度与至少十的十八次方的有限预算下，两者的唯一角极小分别小于 0.150 和 1.966 纳周，覆盖每个正整数块长。 | [平方预算与扭曲素数和](replay/ch39-integer-prime-clock-counts.md) · [复算](replay/ch39-integer-prime-clock-counts.py) |
 | 使素数 2 成为角与标签的最低点后，能否用同一相对成本稳定半径？ | 在原第一规范盒与两档物质谱下，任意随半径变化的相对系数都无法改善参考通道的负曲率。给出公共作用项所需的径向二阶导数及浅 AdS 界。 | [联合稳定性与成本零点](replay/ch39-prime-cost-radius.md) · [三十个固定顶带](replay/ch39-prime-cost-radius.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
+| 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
 | 顶输入和素数权都预选后，有哪些实际编号？ | 已为 5 个顶输入闭段列出固定恢复背景的有限编号见证。 | [证书及适用范围](replay/ch39-preset-ordinal-search.md) · [数据](replay/ch39-preset-ordinal-search.json) |
 | 全部输入预选而共用钟允许有界周移时，精确交汇的编号有多常见？ | 精确角驻点与严格三耦合交汇的共同命中密度为零；逐步收紧容差时上密度趋零。 | [正则性与有界校准证明](replay/ch39-bounded-clock-exact-crossing-density.md) |
