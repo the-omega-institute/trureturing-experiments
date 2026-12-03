@@ -1,0 +1,52 @@
+{
+  "source": "9a41f86532639d920249cb02f7defc802e7d4d64",
+  "phase_exponents_with_first_component_fixed": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "quartic": [
+    {
+      "metric": "square",
+      "minimum_quartic_enclosure": [
+        "1.0304426477",
+        "1.0304426479"
+      ]
+    },
+    {
+      "metric": "minimum_shape",
+      "minimum_quartic_enclosure": [
+        "1.0163243701",
+        "1.0163243703"
+      ]
+    }
+  ],
+  "energy_coefficient": "-1/(4*(lambda_H-g^2/4)*minimum_quartic)"
+}
