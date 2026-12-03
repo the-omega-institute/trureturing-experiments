@@ -172,6 +172,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 放开紧化形状后，原标量场对九个剪切方向各给出什么曲率？ | 同一交点的标量一圈势恰有四负五正；其余扇区须在一个四维子空间逐方向补足 0.18795。 | [形状惯性](replay/ch39-outer-scalar-shape-trace.md) · [有理格和与误差](replay/ch39-outer-scalar-shape-trace.json) |
 | 可以用普通内部通量同时稳定形状和半径吗？ | 所有正二次内部形式的形状曲率受同一径向预算限制。计入原五座平坦费米塔后，九维形状迹仍小于 −0.19068。 | [径向预算与形状曲率](replay/ch39-outer-internal-flux-shape-budget.md) · [各度数证书](replay/ch39-outer-internal-flux-shape-budget.json) |
 | 自对偶曲率缺陷能否补足形状刚度？ | 固定不可约味联络时九维刚度正定；允许联络随形状沿自对偶解族变形后，该局部四次项沿每个形状方向都为零。 | [推导](replay/ch39-selfdual-shape-relaxation.md) · [证书](replay/ch39-selfdual-shape-relaxation.json) |
+| 四次内部动能能否同时固定九个形状方向？ | 十个整三角形通量的等系数形状刚度为 100 与 64。标定正系数可在同一交点构造十四维局部极小，新增 Abel 平坦和乐仍有四十维。 | [三角形通量](replay/ch39-ten-triangle-flux-shapes.md) · [精确格证书](replay/ch39-ten-triangle-flux-shapes.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
 | 84 个指定实际零点在所有整数平方预算上能否进入第一规范盒？ | 逐实际编号连接前三个素数谐波的 RH 上界与有限事件，认证 6 个命中编号。 | [全截止普查](replay/ch39-square-budget-ordinal-census.md) · [逐编号数据](replay/ch39-square-budget-ordinal-census.json) |
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |

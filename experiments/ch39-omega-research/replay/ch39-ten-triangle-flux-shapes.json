@@ -1,0 +1,13 @@
+{
+  "integral_fluxes": 10,
+  "shape_coordinates": 9,
+  "incidence_abs_determinant": "48",
+  "individual_reference_energy": 9,
+  "common_reference_energy": 90,
+  "common_quartic_hessian_eigenvalues": {
+    "four_dimensional": "100",
+    "five_dimensional": "64"
+  },
+  "einstein_scale_exponent": 12,
+  "free_abelian_flat_holonomies": 40
+}
