@@ -1,0 +1,1661 @@
+{
+  "input_commit": "bd4072f14f6fd51117275c4dbe25102885d89871",
+  "input_sha256": {
+    "ch39-source-free-holonomy-indices.md": "71545da7c6582dfab610e1db9157165aa8b934bf84a70233b88d4721a43a18d5",
+    "ch39-source-free-holonomy-indices.json": "0b6c8507ef15db22e22038865abb389edbb84621bcf8820e02de679a79d2426b",
+    "ch39-prime-basepoint-chiral.md": "f3f9e28f48d11ae15b8f922860c24c44fc832a95dca3d0aa5ab1adafd39d4919",
+    "ch39-two-clocks-prime-phases.md": "6d2b2957854da5f8575f4194c12abb6fe7364b0540a0c059b9ccbd46bb5b4f31",
+    "ch39-five-step-orientation-loop.py": "7dd54272e12009159946affc774989eca4bb9e764a7c04b2a430eadfc6e7a4c1",
+    "ch39-cyclic-serre-integer-phase-bubbling.md": "b740378480da9a87d731b8f20257524b68c6e1cf99b6c32035fe8bb95b7c418b",
+    "ch39-outer-actual-zero-exact-gauge.md": "fd5249f349f8e2540e5e308b52dce982f6cd2786772d89780e6734c15dc9339b"
+  },
+  "word_count": 55,
+  "total_word_edge_traversals": 752,
+  "distinct_positive_marked_edges_traversed": 19,
+  "graph_edge_counts": {
+    "coordinate": 64,
+    "diagonal": 16
+  },
+  "bubble_p": [
+    "1/11",
+    "2/11",
+    "3/11",
+    "4/11"
+  ],
+  "reference_index": 3,
+  "competitor_indices": [
+    0,
+    6
+  ],
+  "competitor_energy_coefficients_in_1_sqrt5": [
+    42,
+    6
+  ],
+  "r_coordinate_sup_distance": "1/100",
+  "per_coordinate_edge_volume_upper_bound": "13/3125000",
+  "per_diagonal_edge_volume_upper_bound": "13/390625",
+  "graph_tube_Haar_upper_bound": "312/390625",
+  "signed_difference_band_turns": [
+    "18681/200000000000",
+    "93423/1000000000000"
+  ],
+  "band_width_turns": "9/500000000000",
+  "prime_two_window_turns": [
+    "0",
+    "1/4"
+  ],
+  "conditional_fraction_lower_bound": "389377/390625",
+  "density_lower_bound_coefficient_times_first_clock_width": "3504393/781250000000000000",
+  "safe_box_each_coordinate": [
+    "0",
+    "1/100"
+  ],
+  "safe_box_Haar_volume": "1/100000000",
+  "safe_box_density_coefficient_times_first_clock_width": "9/50000000000000000000",
+  "safe_box_uniform_G0_distance_lower_bound": "1/20 (strict)",
+  "safe_box_uniform_coordinate_sup_distance_lower_bound": "289/2200",
+  "edge_certificates": [
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "origin_circle_gap": "3/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "289/1100",
+      "box_sup_distance_lower_bound": "289/1100",
+      "box_G0_distance_squared_lower_bound": "83521/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "origin_circle_gap": "3/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "289/1100",
+      "box_sup_distance_lower_bound": "289/2200",
+      "box_G0_distance_squared_lower_bound": "83521/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        0,
+        1,
+        0,
+        -1
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/2200",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "origin_circle_gap": "3/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "289/1100",
+      "box_sup_distance_lower_bound": "289/1100",
+      "box_G0_distance_squared_lower_bound": "83521/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/2200",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        0,
+        1,
+        0,
+        -1
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/2200",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/1100",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/2200",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "0",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "origin_circle_gap": "4/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "389/1100",
+      "box_sup_distance_lower_bound": "389/1100",
+      "box_G0_distance_squared_lower_bound": "151321/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        -1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "0",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        1,
+        -1,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "step": 5,
+      "covector": [
+        0,
+        0,
+        1,
+        -1
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/2200",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 1,
+      "covector": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "origin_circle_gap": "7/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "339/1100",
+      "box_sup_distance_lower_bound": "339/1100",
+      "box_G0_distance_squared_lower_bound": "114921/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 2,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 3,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 4,
+      "covector": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "origin_circle_gap": "9/22",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "439/1100",
+      "box_sup_distance_lower_bound": "439/1100",
+      "box_G0_distance_squared_lower_bound": "192721/2420000"
+    },
+    {
+      "vertex": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "step": 5,
+      "covector": [
+        1,
+        0,
+        0,
+        -1
+      ],
+      "origin_circle_gap": "3/11",
+      "box_variation_bound": "1/100",
+      "box_circle_gap_lower_bound": "289/1100",
+      "box_sup_distance_lower_bound": "289/2200",
+      "box_G0_distance_squared_lower_bound": "83521/2420000"
+    }
+  ],
+  "first_clock_onset": null,
+  "named_actual_hit": null
+}
