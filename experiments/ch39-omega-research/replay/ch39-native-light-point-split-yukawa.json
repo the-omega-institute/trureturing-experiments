@@ -1,0 +1,512 @@
+{
+  "ordinal": 2852211511,
+  "height_dyadics": [
+    [
+      310068126055256540103252196749042973,
+      -88
+    ],
+    [
+      2480545008442052320826017573992343785,
+      -91
+    ]
+  ],
+  "reference_interval": [
+    "0.862106278470",
+    "0.862106278474"
+  ],
+  "zero_based_sites": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      1,
+      29,
+      5
+    ],
+    [
+      5,
+      1,
+      29
+    ],
+    [
+      5,
+      29,
+      1
+    ],
+    [
+      29,
+      1,
+      5
+    ],
+    [
+      29,
+      5,
+      1
+    ],
+    [
+      13,
+      13,
+      23
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      7,
+      17,
+      23
+    ],
+    [
+      7,
+      23,
+      17
+    ],
+    [
+      11,
+      11,
+      25
+    ],
+    [
+      11,
+      25,
+      11
+    ],
+    [
+      17,
+      7,
+      23
+    ],
+    [
+      17,
+      17,
+      17
+    ],
+    [
+      17,
+      23,
+      7
+    ],
+    [
+      23,
+      7,
+      17
+    ],
+    [
+      23,
+      17,
+      7
+    ],
+    [
+      25,
+      11,
+      11
+    ]
+  ],
+  "pole": 14,
+  "edge_count": 135,
+  "matrix_model_sha256": "4df735861e49197403db04f0f6a52c785a52c5b61bbdafbfffd8541b00e57a07",
+  "overlap_tick_denominator": 100000000,
+  "ranks": {
+    "one_step": [
+      3,
+      3
+    ],
+    "two_step": [
+      5,
+      2
+    ]
+  },
+  "minima": {
+    "one_step": {
+      "all": 4,
+      "connected": 5
+    },
+    "two_step": {
+      "all": 2,
+      "connected": 2
+    }
+  },
+  "enumeration": {
+    "one_step": {
+      "1": {
+        "all": {
+          "supports": 19,
+          "maximum_ticks": [
+            33775343,
+            33775344
+          ]
+        },
+        "connected": {
+          "supports": 19,
+          "maximum_ticks": [
+            33775343,
+            33775344
+          ]
+        },
+        "above_reference": []
+      },
+      "2": {
+        "all": {
+          "supports": 171,
+          "maximum_ticks": [
+            67483845,
+            67483846
+          ]
+        },
+        "connected": {
+          "supports": 135,
+          "maximum_ticks": [
+            67483845,
+            67483846
+          ]
+        },
+        "above_reference": []
+      },
+      "3": {
+        "all": {
+          "supports": 969,
+          "maximum_ticks": [
+            73299673,
+            73299674
+          ]
+        },
+        "connected": {
+          "supports": 817,
+          "maximum_ticks": [
+            73299673,
+            73299674
+          ]
+        },
+        "above_reference": []
+      },
+      "4": {
+        "all": {
+          "supports": 3876,
+          "maximum_ticks": [
+            86435184,
+            86435185
+          ]
+        },
+        "connected": {
+          "supports": 3519,
+          "maximum_ticks": [
+            78214488,
+            78214489
+          ]
+        },
+        "above_reference": [
+          {
+            "sites": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "connected": false,
+            "minimum_star_chord_squared": 544,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 1376,
+            "overlap_ticks": [
+              86435184,
+              86435185
+            ]
+          },
+          {
+            "sites": [
+              0,
+              2,
+              4,
+              5
+            ],
+            "connected": false,
+            "minimum_star_chord_squared": 544,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 1376,
+            "overlap_ticks": [
+              86435184,
+              86435185
+            ]
+          },
+          {
+            "sites": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "connected": false,
+            "minimum_star_chord_squared": 544,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 1376,
+            "overlap_ticks": [
+              86435184,
+              86435185
+            ]
+          }
+        ]
+      }
+    },
+    "two_step": {
+      "1": {
+        "all": {
+          "supports": 19,
+          "maximum_ticks": [
+            62914839,
+            62914840
+          ]
+        },
+        "connected": {
+          "supports": 19,
+          "maximum_ticks": [
+            62914839,
+            62914840
+          ]
+        },
+        "above_reference": []
+      },
+      "2": {
+        "all": {
+          "supports": 171,
+          "maximum_ticks": [
+            94374588,
+            94374589
+          ]
+        },
+        "connected": {
+          "supports": 135,
+          "maximum_ticks": [
+            94374588,
+            94374589
+          ]
+        },
+        "above_reference": [
+          {
+            "sites": [
+              11,
+              12
+            ],
+            "connected": true,
+            "minimum_star_chord_squared": 136,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 392,
+            "overlap_ticks": [
+              94374588,
+              94374589
+            ]
+          },
+          {
+            "sites": [
+              11,
+              18
+            ],
+            "connected": true,
+            "minimum_star_chord_squared": 136,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 392,
+            "overlap_ticks": [
+              94374588,
+              94374589
+            ]
+          },
+          {
+            "sites": [
+              12,
+              18
+            ],
+            "connected": true,
+            "minimum_star_chord_squared": 136,
+            "star_hub": 14,
+            "minimum_internal_hub_chord_squared": 392,
+            "overlap_ticks": [
+              94374588,
+              94374589
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "witnesses": {
+    "one_step_disconnected": {
+      "sites": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "left_riesz_column_gaussian_integers": [
+        [
+          499500728,
+          -13989598
+        ],
+        [
+          -500156402,
+          11811612
+        ],
+        [
+          500303125,
+          0
+        ],
+        [
+          -499041740,
+          25719598
+        ]
+      ],
+      "right_riesz_column_gaussian_integers": [
+        [
+          -498764260,
+          -17767996
+        ],
+        [
+          500995419,
+          0
+        ],
+        [
+          -499336792,
+          39732474
+        ],
+        [
+          495787963,
+          56572921
+        ]
+      ],
+      "witness_overlap_ticks": [
+        86435184,
+        86435185
+      ],
+      "minimum_star_chord_squared": 544,
+      "star_hub": 14,
+      "hubs_inside_support": []
+    },
+    "one_step_connected": {
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "left_riesz_column_gaussian_integers": [
+        [
+          513073453,
+          -14306062
+        ],
+        [
+          -465545020,
+          -14933013
+        ],
+        [
+          513759321,
+          0
+        ],
+        [
+          -465094292,
+          -1895414
+        ],
+        [
+          177246802,
+          -88963171
+        ]
+      ],
+      "right_riesz_column_gaussian_integers": [
+        [
+          506347443,
+          58227114
+        ],
+        [
+          -473637053,
+          -22718693
+        ],
+        [
+          511128531,
+          0
+        ],
+        [
+          -465687376,
+          -76100137
+        ],
+        [
+          163783390,
+          68120016
+        ]
+      ],
+      "witness_overlap_ticks": [
+        89394972,
+        89394973
+      ],
+      "minimum_star_chord_squared": 544,
+      "star_hub": 14,
+      "hubs_inside_support": [
+        6
+      ]
+    },
+    "two_step_connected": {
+      "sites": [
+        11,
+        12
+      ],
+      "left_riesz_column_gaussian_integers": [
+        [
+          707106781,
+          0
+        ],
+        [
+          -707073925,
+          -6816540
+        ]
+      ],
+      "right_riesz_column_gaussian_integers": [
+        [
+          707106781,
+          0
+        ],
+        [
+          -706871876,
+          18225012
+        ]
+      ],
+      "witness_overlap_ticks": [
+        94374588,
+        94374589
+      ],
+      "minimum_star_chord_squared": 136,
+      "star_hub": 14,
+      "hubs_inside_support": [
+        11,
+        12
+      ]
+    }
+  },
+  "fixed_uniform_pole_star": {
+    "one_step": {
+      "pole_and_all_spokes": [
+        96347564,
+        96347565
+      ],
+      "spoke_tips_only": [
+        90025354,
+        90025355
+      ]
+    },
+    "two_step": {
+      "pole_and_all_spokes": [
+        0,
+        1
+      ],
+      "spoke_tips_only": [
+        0,
+        1
+      ]
+    }
+  },
+  "two_step_fixed_uniform_strict_upper": "1e-24"
+}
