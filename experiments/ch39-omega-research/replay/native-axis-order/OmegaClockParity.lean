@@ -43,7 +43,7 @@ theorem signedUpdate (f : Frame) (q : Quaternion) :
   (Quaternion.mul_assoc _ _ _).symm.trans ((congrArg (fun u : Quaternion => u.mul q)
     (signedPair f)).trans (Quaternion.scale_mul_left _ _ _))
 
-private theorem coordinateNonzero (a : Axis) : (coordinate a).Nonzero :=
+theorem coordinateNonzero (a : Axis) : (coordinate a).Nonzero :=
   let h : Eq (coordinate a).normSq (Nat.succ Nat.zero) :=
     Axis.rec (motive := fun x => Eq (coordinate x).normSq (Nat.succ Nat.zero)) rfl rfl rfl a
   Quaternion.nonzero_of_normSq_ne_zero (fun e => Nat.succ_ne_zero Nat.zero (h.symm.trans e))
