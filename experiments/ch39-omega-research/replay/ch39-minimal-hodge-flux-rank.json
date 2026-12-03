@@ -1,0 +1,73 @@
+{
+  "independent_K_generators_zero_based": [
+    0,
+    1,
+    2
+  ],
+  "example_integral_columns": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      3
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      1,
+      1,
+      -3,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      -1,
+      0,
+      3,
+      -1,
+      1
+    ]
+  ],
+  "rational_flux_dimensions": [
+    2,
+    4,
+    6
+  ],
+  "visible_shape_ranks": [
+    5,
+    8,
+    9
+  ],
+  "invisible_shape_dimensions": [
+    4,
+    1,
+    0
+  ],
+  "minimum_for_positive_shape_hessian": 6
+}
