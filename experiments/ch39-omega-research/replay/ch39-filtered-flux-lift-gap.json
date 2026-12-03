@@ -1,0 +1,940 @@
+{
+  "source_commit": "c4dab193e17c1f805f6bed0ed119bd16a869eab7",
+  "source_sha256": {
+    "ch39-five-step-orientation-loop.py": "7dd54272e12009159946affc774989eca4bb9e764a7c04b2a430eadfc6e7a4c1",
+    "ch39-yang-mills-flux-lift-gap.py": "193fbda34016d8414843da69637e81a3735657cd08249dffb41aacf60e93796f",
+    "ch39-filtered-action-chiral-budget.py": "ab94a29fe28416fab8d84def9a8e7c67daba7dc142261ca7bd9f1c70df8bb403",
+    "ch39-smooth-holonomy-small-energy.py": "d8773c15cadbca96328dadbdd148a9b3ea3c1cae12ccfb0d5241496e5a0576db"
+  },
+  "coordinate_order": [
+    "12",
+    "13",
+    "14",
+    "23",
+    "24",
+    "34"
+  ],
+  "reference": {
+    "fluxes": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        3
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        -3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "line_energies": [
+      3,
+      15,
+      18,
+      3,
+      3
+    ],
+    "line_zero_faces_mod_169": [
+      7,
+      3,
+      0,
+      7,
+      7
+    ],
+    "line_weights": [
+      66,
+      26,
+      17,
+      66,
+      66
+    ],
+    "line_indices": [
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    "plain_energy": 42,
+    "filtered_energy": 1290,
+    "signed_index": 3
+  },
+  "ordinary_half_grid_threshold": 82,
+  "previous_uniform_filtered_bound": 1394,
+  "sharp_half_grid_gain_over_uniform_bound": 597,
+  "sharp_half_grid_relative_excess": "701/1290",
+  "half_grid": {
+    "mesh_N": 2,
+    "wilson_root_order": 4,
+    "filter_root_order": 169,
+    "witness": {
+      "fluxes": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -4,
+          1,
+          3,
+          -3,
+          -1,
+          -1
+        ],
+        [
+          3,
+          -1,
+          -3,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_energies": [
+        3,
+        39,
+        34,
+        3,
+        3
+      ],
+      "line_zero_faces_mod_169": [
+        7,
+        2,
+        0,
+        7,
+        7
+      ],
+      "line_weights": [
+        66,
+        21,
+        17,
+        66,
+        66
+      ],
+      "line_indices": [
+        0,
+        -4,
+        -5,
+        0,
+        0
+      ],
+      "plain_energy": 82,
+      "filtered_energy": 1991,
+      "signed_index": -9
+    },
+    "finite_cut": {
+      "upper_filtered_energy": 1991,
+      "plain_energy_upper_floor": 117,
+      "coordinate_radius": 10,
+      "line_counts": [
+        25,
+        46,
+        106,
+        25,
+        25
+      ],
+      "line_minima": [
+        198,
+        390,
+        306,
+        198,
+        198
+      ],
+      "trimmed_counts": [
+        1,
+        7,
+        10,
+        1,
+        1
+      ]
+    },
+    "first_changed_index_energy": 1991,
+    "first_changed_index_increment": 701,
+    "attainable_energy_index_pairs": [
+      {
+        "filtered_energy": 1290,
+        "index": 3,
+        "curvature_multisets": 1
+      },
+      {
+        "filtered_energy": 1991,
+        "index": -9,
+        "curvature_multisets": 3
+      }
+    ],
+    "all_frames_within_cut": [
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            -1,
+            1,
+            -1,
+            3
+          ],
+          [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          15,
+          18,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          3,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          26,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "plain_energy": 42,
+        "filtered_energy": 1290,
+        "signed_index": 3
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -4,
+            1,
+            3,
+            -3,
+            -1,
+            -1
+          ],
+          [
+            3,
+            -1,
+            -3,
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          39,
+          34,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          2,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          21,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -4,
+          -5,
+          0,
+          0
+        ],
+        "plain_energy": 82,
+        "filtered_energy": 1991,
+        "signed_index": -9
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -3,
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            3,
+            1,
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          39,
+          34,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          2,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          21,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -4,
+          -5,
+          0,
+          0
+        ],
+        "plain_energy": 82,
+        "filtered_energy": 1991,
+        "signed_index": -9
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            -1,
+            1,
+            3,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1,
+            -1,
+            -3,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          39,
+          34,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          2,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          21,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -4,
+          -5,
+          0,
+          0
+        ],
+        "plain_energy": 82,
+        "filtered_energy": 1991,
+        "signed_index": -9
+      }
+    ]
+  },
+  "native_grid": {
+    "mesh_N": 13,
+    "wilson_root_order": 169,
+    "filter_root_order": 169,
+    "witness": {
+      "fluxes": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -169,
+          1,
+          168,
+          -168,
+          -1,
+          -166
+        ],
+        [
+          168,
+          -1,
+          -168,
+          168,
+          1,
+          166
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_energies": [
+        3,
+        112569,
+        112234,
+        3,
+        3
+      ],
+      "line_zero_faces_mod_169": [
+        7,
+        3,
+        0,
+        7,
+        7
+      ],
+      "line_weights": [
+        66,
+        26,
+        17,
+        66,
+        66
+      ],
+      "line_indices": [
+        0,
+        -169,
+        -335,
+        0,
+        0
+      ],
+      "plain_energy": 224812,
+      "filtered_energy": 4835366,
+      "signed_index": -504
+    },
+    "finite_cut": {
+      "upper_filtered_energy": 4835366,
+      "plain_energy_upper_floor": 284433,
+      "coordinate_radius": 533,
+      "line_counts": [
+        1,
+        91,
+        202,
+        1,
+        1
+      ],
+      "line_minima": [
+        198,
+        390,
+        306,
+        198,
+        198
+      ],
+      "trimmed_counts": [
+        1,
+        91,
+        202,
+        1,
+        1
+      ]
+    },
+    "first_changed_index_energy": 4835366,
+    "first_changed_index_increment": 4834076,
+    "attainable_energy_index_pairs": [
+      {
+        "filtered_energy": 1290,
+        "index": 3,
+        "curvature_multisets": 1
+      },
+      {
+        "filtered_energy": 4835366,
+        "index": -504,
+        "curvature_multisets": 3
+      }
+    ],
+    "all_frames_within_cut": [
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            -1,
+            1,
+            -1,
+            3
+          ],
+          [
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          15,
+          18,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          3,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          26,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "plain_energy": 42,
+        "filtered_energy": 1290,
+        "signed_index": 3
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -169,
+            1,
+            168,
+            -168,
+            -1,
+            -166
+          ],
+          [
+            168,
+            -1,
+            -168,
+            168,
+            1,
+            166
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          112569,
+          112234,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          3,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          26,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -169,
+          -335,
+          0,
+          0
+        ],
+        "plain_energy": 224812,
+        "filtered_energy": 4835366,
+        "signed_index": -504
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -168,
+            -1,
+            1,
+            -1,
+            -166
+          ],
+          [
+            -1,
+            168,
+            1,
+            -1,
+            1,
+            166
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          112569,
+          112234,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          3,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          26,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -169,
+          -335,
+          0,
+          0
+        ],
+        "plain_energy": 224812,
+        "filtered_energy": 4835366,
+        "signed_index": -504
+      },
+      {
+        "fluxes": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            -1,
+            1,
+            168,
+            -166
+          ],
+          [
+            -1,
+            -1,
+            1,
+            -1,
+            -168,
+            166
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "line_energies": [
+          3,
+          112569,
+          112234,
+          3,
+          3
+        ],
+        "line_zero_faces_mod_169": [
+          7,
+          3,
+          0,
+          7,
+          7
+        ],
+        "line_weights": [
+          66,
+          26,
+          17,
+          66,
+          66
+        ],
+        "line_indices": [
+          0,
+          -169,
+          -335,
+          0,
+          0
+        ],
+        "plain_energy": 224812,
+        "filtered_energy": 4835366,
+        "signed_index": -504
+      }
+    ]
+  }
+}
