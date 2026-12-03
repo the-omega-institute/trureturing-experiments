@@ -157,6 +157,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 把临界线权换成整数份数后，原势和标签热迹的角能否进入规范盒？ | 在三千亿以内高度与至少十的十八次方的有限预算下，两者的唯一角极小分别小于 0.150 和 1.966 纳周，覆盖每个正整数块长。 | [平方预算与扭曲素数和](replay/ch39-integer-prime-clock-counts.md) · [复算](replay/ch39-integer-prime-clock-counts.py) |
 | 使素数 2 成为角与标签的最低点后，能否用同一相对成本稳定半径？ | 在原第一规范盒与两档物质谱下，任意随半径变化的相对系数都无法改善参考通道的负曲率。给出公共作用项所需的径向二阶导数及浅 AdS 界。 | [联合稳定性与成本零点](replay/ch39-prime-cost-radius.md) · [三十个固定顶带](replay/ch39-prime-cost-radius.json) |
 | 任意有限素数先验的角基态能否进入更外规范盒或在原势中稳定半径？ | 对所有 T≥29/21，绝对角小于 6.791 纳周；实际第 412 枚可达 6.789 纳周以上。原 Einstein 势在所有这些角基态的非负能径向驻点有负曲率。 | [全域证明](replay/ch39-universal-prime-angle-radial-gap.md) · [相位覆盖](replay/ch39-universal-prime-angle-radial-gap.json) |
+| 所有有限素数先验的全角上界中，二十亿高度内有多少双钟候选？ | 全部 83 组，83 组整盒通过，较既有角窗增加 0 组。 | [完整计重普查](replay/ch39-universal-angle-zero-census.md) · [分片](replay/ch39-universal-angle-zero-census.json) |
 | 固定内部通量与正绕包张力能在原角基态补足半径曲率吗？ | 四紧维时全部尺度幂落在 4 至 12，均不能补足。更高正幂的二维 Hessian 条件由混合导数决定。 | [尺度律与 Schur 补](replay/ch39-radius-flux-tension-exponents.md) · [有限次数表](replay/ch39-radius-flux-tension-exponents.json) |
 | 高阶磁通项重求和为完整 DBI 行列式后能否稳定原壳半径？ | 对零至四维内部绕包和任意磁通强度，全能量与扣除零场后的增量对径向组合均非正。 | [精确行列式与平方分解](replay/ch39-dbi-flux-radial-concavity.md) · [有理恒等式](replay/ch39-dbi-flux-radial-concavity.json) |
 | 新通量有角力，能否在前两个规范角窗得到非负能稳定半径？ | 对整个 21.4 纳周角带，混合热迹的径向项服从单标签上界；固定电荷四形式仍无法补足径向亏额。 | [混合恒等式及尺度检验](replay/ch39-off-stationary-prime-radial-strip.md) · [连续角带证书](replay/ch39-off-stationary-prime-radial-strip.json) |

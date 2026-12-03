@@ -1,0 +1,1118 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "first_winding": 1,
+      "last_winding": 295373,
+      "retained": [
+        574,
+        0
+      ],
+      "digest": "851de125acf0935e9e837c7d13fb44ed48159eff6a8fffbf9755147ccfb17406",
+      "rows": []
+    },
+    {
+      "part": 2,
+      "first_winding": 295374,
+      "last_winding": 590747,
+      "retained": [
+        581,
+        0
+      ],
+      "digest": "cf2ae1cc9f23bda56e4360bc75e09b5f128e8be15e139bf05383d6a3fb24f06e",
+      "rows": []
+    },
+    {
+      "part": 3,
+      "first_winding": 590748,
+      "last_winding": 886120,
+      "retained": [
+        575,
+        0
+      ],
+      "digest": "602a5dd9d709398ad3ab9a2ac3263d468e7d891a7bba75032d932255ba6befbd",
+      "rows": []
+    },
+    {
+      "part": 4,
+      "first_winding": 886121,
+      "last_winding": 1181494,
+      "retained": [
+        576,
+        0
+      ],
+      "digest": "9246f0f23c84443b8a19113372eddb3ab9f9513ad895d75d1219fc5007882437",
+      "rows": []
+    },
+    {
+      "part": 5,
+      "first_winding": 1181495,
+      "last_winding": 1476867,
+      "retained": [
+        579,
+        0
+      ],
+      "digest": "36c2a244aaa2350578d8bf6f76d8b3c0fc479564a5e56b941124265158b42448",
+      "rows": []
+    },
+    {
+      "part": 6,
+      "first_winding": 1476868,
+      "last_winding": 1772241,
+      "retained": [
+        575,
+        0
+      ],
+      "digest": "8de0ed7afcb32a388c1e9c4dd2d67e9b9e8fbd090edee626d0feb4767326a277",
+      "rows": []
+    },
+    {
+      "part": 7,
+      "first_winding": 1772242,
+      "last_winding": 2067614,
+      "retained": [
+        578,
+        0
+      ],
+      "digest": "aaac37df96ab6fde91b5da4afbbcce8f9f1aa107952f4013b71a9b1ee1238c97",
+      "rows": []
+    },
+    {
+      "part": 8,
+      "first_winding": 2067615,
+      "last_winding": 2362988,
+      "retained": [
+        578,
+        1
+      ],
+      "digest": "e9a9509c24d6781cc904da3dd646856f9b168ed891465bfb17e80c6625d2e844",
+      "rows": [
+        {
+          "ordinal": 620326955,
+          "winding": 2100106,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "first_winding": 2362989,
+      "last_winding": 2658362,
+      "retained": [
+        574,
+        0
+      ],
+      "digest": "85abaeec000c16782bfea3477737da0b5996d27ab148823028e4e2ff4786f6f8",
+      "rows": []
+    },
+    {
+      "part": 10,
+      "first_winding": 2658363,
+      "last_winding": 2953735,
+      "retained": [
+        580,
+        0
+      ],
+      "digest": "44b8a15664c83afc6603b443b44df10e975e0a0ff8457d27b3941e9cfec42cea",
+      "rows": []
+    },
+    {
+      "part": 11,
+      "first_winding": 2953736,
+      "last_winding": 3249109,
+      "retained": [
+        576,
+        0
+      ],
+      "digest": "598377b4185117be3cf83d9909a2d58a3f2ed3def0be0e5cb3fce346e4bda60d",
+      "rows": []
+    },
+    {
+      "part": 12,
+      "first_winding": 3249110,
+      "last_winding": 3544482,
+      "retained": [
+        576,
+        0
+      ],
+      "digest": "d3581ced0f90425d457622428125c0597efeb57fa7bc03cd0b1ef5d862d19d69",
+      "rows": []
+    },
+    {
+      "part": 13,
+      "first_winding": 3544483,
+      "last_winding": 3839856,
+      "retained": [
+        580,
+        0
+      ],
+      "digest": "d6d80c230edd2539c85e7051638cb5fcfdc9a74f82855ef1987a0463e5662a16",
+      "rows": []
+    },
+    {
+      "part": 14,
+      "first_winding": 3839857,
+      "last_winding": 4135229,
+      "retained": [
+        576,
+        1
+      ],
+      "digest": "1c71e0445b053f07908c1bdec78968c1bcb4c3f01669b8d353fd14a628e8d18b",
+      "rows": [
+        {
+          "ordinal": 1214168562,
+          "winding": 3958019,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 15,
+      "first_winding": 4135230,
+      "last_winding": 4430603,
+      "retained": [
+        575,
+        2
+      ],
+      "digest": "f20dde7060ec895562a34b9f34e90fea238c8382f332e061d865730d266f8313",
+      "rows": [
+        {
+          "ordinal": 1307767803,
+          "winding": 4245698,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 1312004631,
+          "winding": 4258694,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 16,
+      "first_winding": 4430604,
+      "last_winding": 4725977,
+      "retained": [
+        580,
+        0
+      ],
+      "digest": "8b803647571022dc9de341ae0b592306a8fde793ab1f5bbe26a2c6a53434a6d9",
+      "rows": []
+    },
+    {
+      "part": 17,
+      "first_winding": 4725978,
+      "last_winding": 5021350,
+      "retained": [
+        574,
+        0
+      ],
+      "digest": "4fc16f2f2fa44dfebd5dbe5fdaf8017352abc397e9c329d59a57746462f6a56e",
+      "rows": []
+    },
+    {
+      "part": 18,
+      "first_winding": 5021351,
+      "last_winding": 5316724,
+      "retained": [
+        578,
+        0
+      ],
+      "digest": "5199ab0f83905304023b7595069f1a0f1541dbe9e52b10d2915aef430275e522",
+      "rows": []
+    },
+    {
+      "part": 19,
+      "first_winding": 5316725,
+      "last_winding": 5612097,
+      "retained": [
+        577,
+        1
+      ],
+      "digest": "af820da309a967185f32a8387f8cd9d8161d904dd6b3c7900387672ce2f243d5",
+      "rows": [
+        {
+          "ordinal": 1699576995,
+          "winding": 5439150,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 20,
+      "first_winding": 5612098,
+      "last_winding": 5907471,
+      "retained": [
+        576,
+        2
+      ],
+      "digest": "a3b00d54139e70da8116eaf1592a6551e8294c39f22ad975b520e6f7f4a45636",
+      "rows": [
+        {
+          "ordinal": 1799295591,
+          "winding": 5740487,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 1799879523,
+          "winding": 5742249,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 21,
+      "first_winding": 5907472,
+      "last_winding": 6202844,
+      "retained": [
+        577,
+        1
+      ],
+      "digest": "1df3573eccf27b1f3cb4ea33d10497e494b10b59b2babec08377be625d8f63da",
+      "rows": [
+        {
+          "ordinal": 1875332677,
+          "winding": 5969684,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 22,
+      "first_winding": 6202845,
+      "last_winding": 6498218,
+      "retained": [
+        578,
+        3
+      ],
+      "digest": "858df3dd47761279f2b035817aa67cffe88b8ba3e119b8d5af060bf15cb50866",
+      "rows": [
+        {
+          "ordinal": 1974441618,
+          "winding": 6267716,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 2006067121,
+          "winding": 6362655,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 2007058215,
+          "winding": 6365629,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 23,
+      "first_winding": 6498219,
+      "last_winding": 6793592,
+      "retained": [
+        575,
+        0
+      ],
+      "digest": "9a34a63fa8ba27c4d13779aa371b86d7472b9a279d95622e394050a61bed764e",
+      "rows": []
+    },
+    {
+      "part": 24,
+      "first_winding": 6793593,
+      "last_winding": 7088965,
+      "retained": [
+        580,
+        0
+      ],
+      "digest": "9bf8f3cc4bb50f11afe9cbe2aad42d101afe5202b867c6ba7891dbf865275a95",
+      "rows": []
+    },
+    {
+      "part": 25,
+      "first_winding": 7088966,
+      "last_winding": 7384339,
+      "retained": [
+        575,
+        2
+      ],
+      "digest": "dc6d9fd46735a4e6871ca14055a8cf19cba0573dc25a83b58d11aca739e952cf",
+      "rows": [
+        {
+          "ordinal": 2261580801,
+          "winding": 7127010,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 2313679241,
+          "winding": 7282305,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 26,
+      "first_winding": 7384340,
+      "last_winding": 7679712,
+      "retained": [
+        576,
+        1
+      ],
+      "digest": "2406d7bcb4e1339b6b7ca19eb5da3008bfcc2de7b2802ba86e30ffec07fb0797",
+      "rows": [
+        {
+          "ordinal": 2384494469,
+          "winding": 7493108,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 27,
+      "first_winding": 7679713,
+      "last_winding": 7975086,
+      "retained": [
+        579,
+        1
+      ],
+      "digest": "84928628f0601d49aed2ccb389bfd5cd55daa77fc98467cfd941233484a108e5",
+      "rows": [
+        {
+          "ordinal": 2490990770,
+          "winding": 7809534,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 28,
+      "first_winding": 7975087,
+      "last_winding": 8270459,
+      "retained": [
+        576,
+        1
+      ],
+      "digest": "7094da720dca27d2e9106435aa504753e29a2d50bdc6e74a3ccd5b02891b1780",
+      "rows": [
+        {
+          "ordinal": 2592213798,
+          "winding": 8109659,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 29,
+      "first_winding": 8270460,
+      "last_winding": 8565833,
+      "retained": [
+        574,
+        1
+      ],
+      "digest": "0d216c3c7dbbb4f418916c25e99c365a3ec70dc5c04be0a3c471f2b85b0bfd78",
+      "rows": [
+        {
+          "ordinal": 2671734878,
+          "winding": 8345023,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 30,
+      "first_winding": 8565834,
+      "last_winding": 8861207,
+      "retained": [
+        581,
+        1
+      ],
+      "digest": "5ff70c0ebc7667e4a760353e0fb071dd575e20af046222175d9f22cf0e1cc30c",
+      "rows": [
+        {
+          "ordinal": 2757305766,
+          "winding": 8597900,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 31,
+      "first_winding": 8861208,
+      "last_winding": 9156580,
+      "retained": [
+        574,
+        0
+      ],
+      "digest": "568085fffdf4ce5e33e64682e01d95b3b45c021f1e63cd2134fbcf5add37e38f",
+      "rows": []
+    },
+    {
+      "part": 32,
+      "first_winding": 9156581,
+      "last_winding": 9451954,
+      "retained": [
+        578,
+        2
+      ],
+      "digest": "bb0e2eff63a7e78a982e90b7a0338a0a304d6394ca5e41352f49b8a046694ecf",
+      "rows": [
+        {
+          "ordinal": 2966080464,
+          "winding": 9213239,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 2999145035,
+          "winding": 9310490,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 33,
+      "first_winding": 9451955,
+      "last_winding": 9747327,
+      "retained": [
+        578,
+        5
+      ],
+      "digest": "9c6aa14ecd91ea577655c77ec2132f0308c8eed94ebf370264177ff255f91ab2",
+      "rows": [
+        {
+          "ordinal": 3061842200,
+          "winding": 9494751,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3066566643,
+          "winding": 9508628,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3103438396,
+          "winding": 9616894,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3120062138,
+          "winding": 9665685,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3137178060,
+          "winding": 9715907,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 34,
+      "first_winding": 9747328,
+      "last_winding": 10042701,
+      "retained": [
+        576,
+        1
+      ],
+      "digest": "3098b6b81560394e70a7b6bfb00b5ce860e7ba9a92e96b30617d83d2226fbee1",
+      "rows": [
+        {
+          "ordinal": 3199300830,
+          "winding": 9898075,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 35,
+      "first_winding": 10042702,
+      "last_winding": 10338074,
+      "retained": [
+        577,
+        3
+      ],
+      "digest": "bb647b5c5a91200c4f4d2e9d7f67ef7959ecaff29d695bcd95e98b8ae1b0de40",
+      "rows": [
+        {
+          "ordinal": 3297339143,
+          "winding": 10185204,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3318756193,
+          "winding": 10247872,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3344737031,
+          "winding": 10323867,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 36,
+      "first_winding": 10338075,
+      "last_winding": 10633448,
+      "retained": [
+        578,
+        2
+      ],
+      "digest": "5805f934238f6ed24b7fcb97d9f7648473fa5444e5550fbee942529bd8794ee3",
+      "rows": [
+        {
+          "ordinal": 3359614857,
+          "winding": 10367372,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3444913005,
+          "winding": 10616613,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 37,
+      "first_winding": 10633449,
+      "last_winding": 10928821,
+      "retained": [
+        575,
+        2
+      ],
+      "digest": "6758f5f3ea59d1deb7f6a17c6a5d59cb6812e7eb726cc0e4cfaf655b7567ca9a",
+      "rows": [
+        {
+          "ordinal": 3459812635,
+          "winding": 10660118,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3485129958,
+          "winding": 10734020,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 38,
+      "first_winding": 10928822,
+      "last_winding": 11224195,
+      "retained": [
+        581,
+        0
+      ],
+      "digest": "99304523af36019f128b68c25d5a68b68bde362eae7993879a49a29ad44770cb",
+      "rows": []
+    },
+    {
+      "part": 39,
+      "first_winding": 11224196,
+      "last_winding": 11519569,
+      "retained": [
+        574,
+        0
+      ],
+      "digest": "63cc45b4367a8c2b5bd8a636692f08ba1d3943ac82061ef35d76206bcfaa5e30",
+      "rows": []
+    },
+    {
+      "part": 40,
+      "first_winding": 11519570,
+      "last_winding": 11814942,
+      "retained": [
+        576,
+        3
+      ],
+      "digest": "7c2175c5a68abf3999f045dcfefe0019222ce545966e869b900ab30fa5088995",
+      "rows": [
+        {
+          "ordinal": 3800928547,
+          "winding": 11653670,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3822800013,
+          "winding": 11717219,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3843881622,
+          "winding": 11778456,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 41,
+      "first_winding": 11814943,
+      "last_winding": 12110316,
+      "retained": [
+        579,
+        2
+      ],
+      "digest": "266d21d89b693e4e2d1988bdb840136760cff9e1e39d68f1001ddb5fbf237340",
+      "rows": [
+        {
+          "ordinal": 3902036795,
+          "winding": 11947297,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 3953209485,
+          "winding": 12095763,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 42,
+      "first_winding": 12110317,
+      "last_winding": 12405689,
+      "retained": [
+        576,
+        2
+      ],
+      "digest": "f37c1738e0fec645228108f79e232a967549a49188be0c5e76cd37ecb3f81762",
+      "rows": [
+        {
+          "ordinal": 4005630715,
+          "winding": 12247753,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4032043878,
+          "winding": 12324298,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 43,
+      "first_winding": 12405690,
+      "last_winding": 12701063,
+      "retained": [
+        576,
+        0
+      ],
+      "digest": "a71fb865a37e30e5465b2e902771a837f5f4ec666d1347feab6d8241108e05ef",
+      "rows": []
+    },
+    {
+      "part": 44,
+      "first_winding": 12701064,
+      "last_winding": 12996436,
+      "retained": [
+        579,
+        0
+      ],
+      "digest": "8197665ae5746db0c0e92e3f2401468970c0294690a7e969d579c2b9de15b6d4",
+      "rows": []
+    },
+    {
+      "part": 45,
+      "first_winding": 12996437,
+      "last_winding": 13291810,
+      "retained": [
+        574,
+        1
+      ],
+      "digest": "4616c14c282686796a25740683c313d60d2e7b0559956a0b2b9a4819b46770ed",
+      "rows": [
+        {
+          "ordinal": 4337943836,
+          "winding": 13209034,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 46,
+      "first_winding": 13291811,
+      "last_winding": 13587184,
+      "retained": [
+        579,
+        1
+      ],
+      "digest": "0bae7dc0bf27eef4ce2f9cb016d4094e79f5a1343e5bc3e764139681c8cfbd85",
+      "rows": [
+        {
+          "ordinal": 4419733391,
+          "winding": 13445060,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 47,
+      "first_winding": 13587185,
+      "last_winding": 13882557,
+      "retained": [
+        577,
+        6
+      ],
+      "digest": "638db2e491d27cc1b2e377e8d4f75e42788635a4b434cba288577b20977a73cf",
+      "rows": [
+        {
+          "ordinal": 4469346732,
+          "winding": 13588128,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4487725056,
+          "winding": 13641105,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4497354711,
+          "winding": 13668859,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4533896491,
+          "winding": 13774151,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4544984189,
+          "winding": 13806091,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4548884292,
+          "winding": 13817325,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 48,
+      "first_winding": 13882558,
+      "last_winding": 14177931,
+      "retained": [
+        576,
+        5
+      ],
+      "digest": "61f9da6b440ba2894590874412905ded134035fb922b33080a76b715c7a97c1c",
+      "rows": [
+        {
+          "ordinal": 4605684120,
+          "winding": 13980880,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4621486747,
+          "winding": 14026366,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4624471708,
+          "winding": 14034957,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4625696156,
+          "winding": 14038481,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4669485805,
+          "winding": 14164479,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 49,
+      "first_winding": 14177932,
+      "last_winding": 14473304,
+      "retained": [
+        578,
+        2
+      ],
+      "digest": "5883aa3da6a33afee4c41ffdaeb98508fc63f09c45296b68cd45d3a732f49b54",
+      "rows": [
+        {
+          "ordinal": 4677296508,
+          "winding": 14186947,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4728618321,
+          "winding": 14334532,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 50,
+      "first_winding": 14473305,
+      "last_winding": 14768678,
+      "retained": [
+        577,
+        2
+      ],
+      "digest": "7a374e6d09ac4ac2a339795361fcc9d747ef1e3b690ae043dec7f317f4caeadd",
+      "rows": [
+        {
+          "ordinal": 4794265518,
+          "winding": 14523198,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4839857127,
+          "winding": 14654151,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 51,
+      "first_winding": 14768679,
+      "last_winding": 15064051,
+      "retained": [
+        574,
+        3
+      ],
+      "digest": "534551df24100613d0447cac5e0166f1483e981765dcae3f6cdd4751194bf1cc",
+      "rows": [
+        {
+          "ordinal": 4914751570,
+          "winding": 14869140,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4922274803,
+          "winding": 14890727,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 4931142254,
+          "winding": 14916169,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 52,
+      "first_winding": 15064052,
+      "last_winding": 15359425,
+      "retained": [
+        581,
+        5
+      ],
+      "digest": "47f46758ba930681b55bd5b8c6edb524b21aff31594e07659f0fd29ab696a7ea",
+      "rows": [
+        {
+          "ordinal": 4982903493,
+          "winding": 15064635,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5001148888,
+          "winding": 15116950,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5022817402,
+          "winding": 15179068,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5042722426,
+          "winding": 15236119,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5052830098,
+          "winding": 15265085,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 53,
+      "first_winding": 15359426,
+      "last_winding": 15654799,
+      "retained": [
+        575,
+        2
+      ],
+      "digest": "56cebc65d5c650682ceb6cb0140395fa4ba45069195d19189ee1b411f91c4b83",
+      "rows": [
+        {
+          "ordinal": 5100307381,
+          "winding": 15401105,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5172506638,
+          "winding": 15607834,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 54,
+      "first_winding": 15654800,
+      "last_winding": 15950172,
+      "retained": [
+        575,
+        4
+      ],
+      "digest": "a91b301f9703bd1ed9e7dccebc74e94f386c4e7ae9cc5f40c623127730e84977",
+      "rows": [
+        {
+          "ordinal": 5215687879,
+          "winding": 15731408,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5223964525,
+          "winding": 15755088,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5263354093,
+          "winding": 15867759,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5271402914,
+          "winding": 15890777,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 55,
+      "first_winding": 15950173,
+      "last_winding": 16245546,
+      "retained": [
+        580,
+        2
+      ],
+      "digest": "a64d25a89a395f95b535a30fc118db7f05f7652f2deeff2bc82bbb18e4283702",
+      "rows": [
+        {
+          "ordinal": 5293550922,
+          "winding": 15954107,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5384075725,
+          "winding": 16212820,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 56,
+      "first_winding": 16245547,
+      "last_winding": 16540919,
+      "retained": [
+        575,
+        3
+      ],
+      "digest": "458c16686c724559467a0a533d0889edca52f9a9a646ffe83bec5c8bd109864f",
+      "rows": [
+        {
+          "ordinal": 5407171877,
+          "winding": 16278793,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5472706879,
+          "winding": 16465916,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5498406968,
+          "winding": 16539268,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 57,
+      "first_winding": 16540920,
+      "last_winding": 16836293,
+      "retained": [
+        577,
+        1
+      ],
+      "digest": "7ca802e7ec9c61965638a95add27eecdc8507456df59ee89d0b63ffc1ccd8e5a",
+      "rows": [
+        {
+          "ordinal": 5523804123,
+          "winding": 16611739,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 58,
+      "first_winding": 16836294,
+      "last_winding": 17131666,
+      "retained": [
+        579,
+        2
+      ],
+      "digest": "42bd0219684ee3a09e6d5330a810af0cccd16c2243a002bde588aec0b3e36bfb",
+      "rows": [
+        {
+          "ordinal": 5604973395,
+          "winding": 16843248,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5658602811,
+          "winding": 16996119,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 59,
+      "first_winding": 17131667,
+      "last_winding": 17427040,
+      "retained": [
+        575,
+        3
+      ],
+      "digest": "b70b27877c110c106f8875476cab156030c220e09d16258914241853df28b4e9",
+      "rows": [
+        {
+          "ordinal": 5708120144,
+          "winding": 17137206,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5732519200,
+          "winding": 17206703,
+          "whole_ground_arc": true
+        },
+        {
+          "ordinal": 5746828085,
+          "winding": 17247453,
+          "whole_ground_arc": true
+        }
+      ]
+    },
+    {
+      "part": 60,
+      "first_winding": 17427041,
+      "last_winding": 17722414,
+      "retained": [
+        578,
+        1
+      ],
+      "digest": "8b3c3047bfce849084bbbfcf694f03af4ce57abd2344c5c3d7149d85d54fb328",
+      "rows": [
+        {
+          "ordinal": 5818825987,
+          "winding": 17452420,
+          "whole_ground_arc": true
+        }
+      ]
+    }
+  ],
+  "additional_candidates": []
+}
