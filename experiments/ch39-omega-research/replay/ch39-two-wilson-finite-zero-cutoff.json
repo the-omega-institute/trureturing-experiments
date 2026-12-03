@@ -1,0 +1,183 @@
+{
+  "source_commit": "757457c599b0a4725955d6bb06cbae95f526b45e",
+  "source_result_sha256": "85f4613218b4fdb7a80ddc0178bc3ef6d0188d0edc615666c225682ef29d9e77",
+  "row_order": [
+    12,
+    15
+  ],
+  "column_order": [
+    16,
+    17,
+    18
+  ],
+  "bandwidth": "1/5000",
+  "first_contact_1e12": [
+    127578090,
+    127578091
+  ],
+  "infinite_corrected_columns_1e12": {
+    "16": [
+      [
+        105432828051,
+        105432828052
+      ],
+      [
+        244131465457,
+        244131465458
+      ]
+    ],
+    "17": [
+      [
+        441010278569,
+        441010278570
+      ],
+      [
+        1025869763026,
+        1025869763027
+      ]
+    ],
+    "18": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "infinite_minor_16_17_1e12": [
+    495864739,
+    495864740
+  ],
+  "zero_cutoff_inclusive": 1048576,
+  "real_line_verified_through_at_least": 1099511627776,
+  "far_strip_entry_error_upper": "1/10000000000000000",
+  "positive_zero_count_at_cutoff_from_flint": 1839931,
+  "cutoff_certificates": {
+    "zero_cutoff": {
+      "entry_error_upper_1e12": {
+        "16": [
+          72765644,
+          203743802
+        ],
+        "17": [
+          75039570,
+          210110795
+        ],
+        "18": [
+          77313496,
+          216477789
+        ]
+      },
+      "minor_error_upper_1e12": 205003857,
+      "minor_enclosure_1e12": [
+        290860882,
+        700868597
+      ]
+    },
+    "zero_and_archimedean_cutoff": {
+      "entry_error_upper_1e12": {
+        "16": [
+          154201274,
+          431763565
+        ],
+        "17": [
+          159020063,
+          445256177
+        ],
+        "18": [
+          163838853,
+          458748788
+        ]
+      },
+      "minor_error_upper_1e12": 434506331,
+      "minor_enclosure_1e12": [
+        61358408,
+        930371071
+      ]
+    }
+  },
+  "joint_cut_extra_entry_evaluation_error": "1/100000",
+  "joint_cut_minor_with_evaluation_error_lower_1e12": 43181862,
+  "onset_rule": "For delta=B-B1>0 and B<=2*B1, take T=2^k with k>=11 and delta^3*T^3>=192000*k. The joint-cut minor exceeds (delta/B)^3/200 by the real-ordinate bound.",
+  "independent_low_prefix": {
+    "height": 100,
+    "positive_zero_count": 29,
+    "first_and_last_ordinate_1e12": [
+      [
+        14134725141734,
+        14134725141735
+      ],
+      [
+        98831194218193,
+        98831194218194
+      ]
+    ],
+    "unscaled_bilateral_zero_sum_1e12": {
+      "16": [
+        [
+          78558176,
+          78558177
+        ],
+        [
+          210991749,
+          210991750
+        ]
+      ],
+      "17": [
+        [
+          -93427286,
+          -93427285
+        ],
+        [
+          -246082677,
+          -246082676
+        ]
+      ],
+      "18": [
+        [
+          93859757,
+          93859758
+        ],
+        [
+          257858398,
+          257858399
+        ]
+      ]
+    },
+    "unscaled_pole_1e12": {
+      "16": [
+        [
+          148097,
+          148098
+        ],
+        [
+          -25943,
+          -25942
+        ]
+      ],
+      "17": [
+        [
+          152127,
+          152128
+        ],
+        [
+          -26649,
+          -26648
+        ]
+      ],
+      "18": [
+        [
+          156054,
+          156055
+        ],
+        [
+          -27336,
+          -27335
+        ]
+      ]
+    }
+  }
+}

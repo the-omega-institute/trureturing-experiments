@@ -2,7 +2,7 @@
 
 For the original Wilson loops $F_{12},F_{15}$ and the carriers $m=16,17,18$, the exact compact-band arithmetic response has rank one for $0<B\le B_1$ and rank two for $B_1<B\le 1/512$. Here $B$ is the **half-bandwidth in angular frequency**, and
 $$
-B_1=\log(19/17)-2(b-a)\in[0.000127578090,0.000127578091].
+B_1=2(b-a)-\log(19/17)\in[0.000127578090,0.000127578091].
 $$
 At $B=B_1$ the edge of the band reaches $\log 19$ in column 17. The chosen cubic spline gives zero weight at the edge. Immediately above $B_1$ the $16,17$ minor is positive. The first change in rank therefore occurs at the same threshold as the first contact, with rank one at the threshold itself. The result is a written derivation with exact rational and Arb certificates for the finite calculation.
 
