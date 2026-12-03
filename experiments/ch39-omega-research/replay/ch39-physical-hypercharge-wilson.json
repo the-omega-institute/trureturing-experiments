@@ -1,0 +1,437 @@
+{
+  "fixed_hypotheses": {
+    "periodic_side": 3,
+    "external_unit_charge_flux_k12_k34": [
+      1,
+      1
+    ],
+    "base_cycle_holonomies_at_origin": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "spin_boundary": "periodic",
+    "nonabelian_transports": "identity",
+    "wilson_r": 1,
+    "lattice_spacing": 1,
+    "grounded_shell_mass_ranks": {
+      "1": 3,
+      "-1": 15
+    },
+    "charge_embedding": "q=6Y in the all-left-handed Standard Model convention"
+  },
+  "pinned_baseline": {
+    "commit": "62e30244895b3e3d5a04ec6eebbad3d065386436",
+    "source_sha256": "f26bae747253822c33ccd47302cf8c29ecc9c5d6f27b5c817b728cc0f73d3f9c",
+    "grounded_shell_input_commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+    "grounded_shell_input_sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+  },
+  "arb_precision_bits": 96,
+  "strict_congruence_row_norm_bound": "1/274877906944",
+  "chirality_and_index": "Gamma=gamma1 gamma2 gamma3 gamma4, index=(negative-positive)/2",
+  "kernel_certificates_by_absolute_principal_residue": {
+    "1": {
+      "block_dimension": 324,
+      "block_copies": 1,
+      "at_mass": {
+        "1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 163,
+              "negative": 161,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": -1,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "34550977/100000000",
+              "34550979/100000000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-34550979/100000000": 161,
+              "-34550977/100000000": 161,
+              "0": 161,
+              "34550977/100000000": 161,
+              "34550979/100000000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 163,
+            "negative": 161,
+            "zero": 0
+          },
+          "full_lattice_index": -1,
+          "overlap_nullity_certificate": {
+            "negative_inertia_of_gamma5D_minus_t": {
+              "-1": 161,
+              "1": 162
+            },
+            "nonzero_overlap_singular_values_strictly_above": 1
+          }
+        },
+        "-1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 162,
+              "negative": 162,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "164286317/100000000",
+              "164286319/100000000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-164286319/100000000": 161,
+              "-164286317/100000000": 162,
+              "0": 162,
+              "164286317/100000000": 162,
+              "164286319/100000000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        }
+      }
+    },
+    "2": {
+      "block_dimension": 324,
+      "block_copies": 1,
+      "at_mass": {
+        "1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 162,
+              "negative": 162,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "3089357/20000000",
+              "15446787/100000000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-15446787/100000000": 161,
+              "-3089357/20000000": 162,
+              "0": 162,
+              "3089357/20000000": 162,
+              "15446787/100000000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        },
+        "-1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 162,
+              "negative": 162,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "212915617/100000000",
+              "212915619/100000000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-212915619/100000000": 161,
+              "-212915617/100000000": 162,
+              "0": 162,
+              "212915617/100000000": 162,
+              "212915619/100000000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        }
+      }
+    },
+    "3": {
+      "block_dimension": 36,
+      "block_copies": 9,
+      "at_mass": {
+        "1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 18,
+              "negative": 18,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "13397459/50000000",
+              "669873/2500000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-669873/2500000": 17,
+              "-13397459/50000000": 18,
+              "0": 18,
+              "13397459/50000000": 18,
+              "669873/2500000": 18
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        },
+        "-1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 18,
+              "negative": 18,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "113397459/50000000",
+              "5669873/2500000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-5669873/2500000": 17,
+              "-113397459/50000000": 18,
+              "0": 18,
+              "113397459/50000000": 18,
+              "5669873/2500000": 18
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        }
+      }
+    },
+    "4": {
+      "block_dimension": 324,
+      "block_copies": 1,
+      "at_mass": {
+        "1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 162,
+              "negative": 162,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "56607179/100000000",
+              "56607181/100000000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-56607181/100000000": 161,
+              "-56607179/100000000": 162,
+              "0": 162,
+              "56607179/100000000": 162,
+              "56607181/100000000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        },
+        "-1": {
+          "block_certificate": {
+            "inertia": {
+              "positive": 162,
+              "negative": 162,
+              "zero": 0
+            },
+            "index_nplus_minus_nminus": 0,
+            "minimum_absolute_H_eigenvalue_open_interval": [
+              "122451291/50000000",
+              "30612823/12500000"
+            ],
+            "negative_inertia_of_H_minus_t": {
+              "-30612823/12500000": 161,
+              "-122451291/50000000": 162,
+              "0": 162,
+              "122451291/50000000": 162,
+              "30612823/12500000": 162
+            }
+          },
+          "full_lattice_inertia": {
+            "positive": 162,
+            "negative": 162,
+            "zero": 0
+          },
+          "full_lattice_index": 0
+        }
+      }
+    }
+  },
+  "all_toron_bounds_by_absolute_principal_residue": {
+    "2": {
+      "plane_Harper_dimension": 9,
+      "top_plane_eigenvalue_strict_upper_bound_all_torons": "29/20",
+      "Wilson_gap_strict_lower_bound_at_mass_plus_one_all_torons": "1/10"
+    },
+    "3": {
+      "plane_Harper_dimension": 3,
+      "top_plane_eigenvalue_strict_upper_bound_all_torons": "7/5",
+      "Wilson_gap_strict_lower_bound_at_mass_plus_one_all_torons": "1/5"
+    },
+    "4": {
+      "plane_Harper_dimension": 9,
+      "top_plane_eigenvalue_strict_upper_bound_all_torons": "27/20",
+      "Wilson_gap_strict_lower_bound_at_mass_plus_one_all_torons": "3/10"
+    }
+  },
+  "representations": [
+    {
+      "field": "Q",
+      "SU3_rep": "3",
+      "SU2_rep": "2",
+      "gauge_dimension": 6,
+      "integer_hypercharge": 1,
+      "charge_mod_9": 1,
+      "principal_residue_and_geometric_flux_per_plane": 1,
+      "continuum_chern_character_integral_per_gauge_component": 1,
+      "continuum_index_in_Gamma_convention_per_gauge_component": -1,
+      "finite_index_per_gauge_component_at_mass": {
+        "1": -1,
+        "-1": 0
+      },
+      "grounded_shell_index_per_gauge_component": -3,
+      "grounded_shell_index_for_whole_representation": -18,
+      "grounded_shell_overlap_zero_modes_per_gauge_component": {
+        "positive_chirality": 0,
+        "negative_chirality": 3
+      },
+      "grounded_shell_H_inertia_for_whole_representation": {
+        "positive": 17514,
+        "negative": 17478,
+        "zero": 0
+      }
+    },
+    {
+      "field": "u^c",
+      "SU3_rep": "anti-3",
+      "SU2_rep": "1",
+      "gauge_dimension": 3,
+      "integer_hypercharge": -4,
+      "charge_mod_9": 5,
+      "principal_residue_and_geometric_flux_per_plane": -4,
+      "continuum_chern_character_integral_per_gauge_component": 16,
+      "continuum_index_in_Gamma_convention_per_gauge_component": -16,
+      "finite_index_per_gauge_component_at_mass": {
+        "1": 0,
+        "-1": 0
+      },
+      "grounded_shell_index_per_gauge_component": 0,
+      "grounded_shell_index_for_whole_representation": 0,
+      "grounded_shell_overlap_zero_modes_per_gauge_component": {
+        "positive_chirality": 0,
+        "negative_chirality": 0
+      },
+      "grounded_shell_H_inertia_for_whole_representation": {
+        "positive": 8748,
+        "negative": 8748,
+        "zero": 0
+      }
+    },
+    {
+      "field": "d^c",
+      "SU3_rep": "anti-3",
+      "SU2_rep": "1",
+      "gauge_dimension": 3,
+      "integer_hypercharge": 2,
+      "charge_mod_9": 2,
+      "principal_residue_and_geometric_flux_per_plane": 2,
+      "continuum_chern_character_integral_per_gauge_component": 4,
+      "continuum_index_in_Gamma_convention_per_gauge_component": -4,
+      "finite_index_per_gauge_component_at_mass": {
+        "1": 0,
+        "-1": 0
+      },
+      "grounded_shell_index_per_gauge_component": 0,
+      "grounded_shell_index_for_whole_representation": 0,
+      "grounded_shell_overlap_zero_modes_per_gauge_component": {
+        "positive_chirality": 0,
+        "negative_chirality": 0
+      },
+      "grounded_shell_H_inertia_for_whole_representation": {
+        "positive": 8748,
+        "negative": 8748,
+        "zero": 0
+      }
+    },
+    {
+      "field": "L",
+      "SU3_rep": "1",
+      "SU2_rep": "2",
+      "gauge_dimension": 2,
+      "integer_hypercharge": -3,
+      "charge_mod_9": 6,
+      "principal_residue_and_geometric_flux_per_plane": -3,
+      "continuum_chern_character_integral_per_gauge_component": 9,
+      "continuum_index_in_Gamma_convention_per_gauge_component": -9,
+      "finite_index_per_gauge_component_at_mass": {
+        "1": 0,
+        "-1": 0
+      },
+      "grounded_shell_index_per_gauge_component": 0,
+      "grounded_shell_index_for_whole_representation": 0,
+      "grounded_shell_overlap_zero_modes_per_gauge_component": {
+        "positive_chirality": 0,
+        "negative_chirality": 0
+      },
+      "grounded_shell_H_inertia_for_whole_representation": {
+        "positive": 5832,
+        "negative": 5832,
+        "zero": 0
+      }
+    },
+    {
+      "field": "e^c",
+      "SU3_rep": "1",
+      "SU2_rep": "1",
+      "gauge_dimension": 1,
+      "integer_hypercharge": 6,
+      "charge_mod_9": 6,
+      "principal_residue_and_geometric_flux_per_plane": -3,
+      "continuum_chern_character_integral_per_gauge_component": 36,
+      "continuum_index_in_Gamma_convention_per_gauge_component": -36,
+      "finite_index_per_gauge_component_at_mass": {
+        "1": 0,
+        "-1": 0
+      },
+      "grounded_shell_index_per_gauge_component": 0,
+      "grounded_shell_index_for_whole_representation": 0,
+      "grounded_shell_overlap_zero_modes_per_gauge_component": {
+        "positive_chirality": 0,
+        "negative_chirality": 0
+      },
+      "grounded_shell_H_inertia_for_whole_representation": {
+        "positive": 2916,
+        "negative": 2916,
+        "zero": 0
+      }
+    }
+  ],
+  "charge_traces": {
+    "physical_sum_dim_times_q": 0,
+    "physical_sum_dim_times_q_cubed": 0,
+    "index_weighted_hypercharge_trace_one_wilson_copy": -6,
+    "index_weighted_hypercharge_trace_grounded_shell": -18
+  }
+}
