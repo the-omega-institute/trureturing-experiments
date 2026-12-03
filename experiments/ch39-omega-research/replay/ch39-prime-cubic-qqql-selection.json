@@ -1,0 +1,128 @@
+{
+  "QQQL_conjugate_full_heisenberg_invariants_under_uniform_charge": 0,
+  "QQQL_full_heisenberg_invariants_under_uniform_charge": 0,
+  "QQQL_grassmann_ranks_by_clock_weight": [
+    19,
+    19,
+    19
+  ],
+  "QQQL_zero_character_same_family_witness": {
+    "coefficient": 4,
+    "grassmann_monomial_count": 36,
+    "monomial": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "conjugate_grassmann_ranks_by_clock_weight": [
+    19,
+    19,
+    19
+  ],
+  "ordered_tensor_invariants_by_charge_sign": {
+    "-1": {
+      "clock_invariants": 27,
+      "clock_shift_invariants": 0
+    },
+    "1": {
+      "clock_invariants": 27,
+      "clock_shift_invariants": 0
+    }
+  },
+  "translation_numerators_denominator_3": {
+    "B": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        2
+      ]
+    ],
+    "common_seven_weights": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  }
+}
