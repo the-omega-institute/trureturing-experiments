@@ -72,6 +72,7 @@ def verify_prefix():
         if label is not None:
             assert all(labels[i^(1<<q)] is None for q in range(12))
     first = {}
+    separate = {}
     counts = (Counter(), Counter())
     cutoff = arb(1)/100
     previous = arb(0)
@@ -92,10 +93,14 @@ def verify_prefix():
                 row[label] += 1
                 for parity in (-1, 1):
                     key = margin, parity
+                    if key not in separate and all(row[c] for c in classes if prod(c)==parity):
+                        separate[key] = i
                     if key not in first and all(row[c] >= (10 if prod(c)==parity else 7)
                                                 for c in classes):
                         first[key] = i
     assert first == {(0, -1):2026, (0, 1):2132, (1, -1):2504, (1, 1):2421}
+    assert separate == {(0, -1):384, (0, 1):294, (1, -1):384, (1, 1):562}
+    print("First separate-observation prefixes", separate)
     print("First equal-weight prefixes by hundredths of height error and ten-node parity", first)
 
 
