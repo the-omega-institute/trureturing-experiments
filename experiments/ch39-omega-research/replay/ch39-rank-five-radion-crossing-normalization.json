@@ -1,0 +1,68 @@
+{
+  "charge_f3_effective_weight": "347/12",
+  "charge_f3_unit_coupling_direction": [
+    "-13/72",
+    "-11/24",
+    "1",
+    "-13/72",
+    "-13/72"
+  ],
+  "fundamental_charge_inverse_kinetic_factors": [
+    "1861/137412",
+    "39/1388",
+    "12/347",
+    "1861/137412",
+    "1861/137412"
+  ],
+  "log_radius_projection_coefficients": {
+    "Einstein_constant": 48,
+    "fermion_log": 16,
+    "flux": -16,
+    "quartic": 0,
+    "volume": 0
+  },
+  "source_commit": "ab9ce1fb5ab1465922bf905e537b5f092c0acb4e",
+  "source_sha256": {
+    "filtered-cartan-gaussian": "7ed5c61de9c6863b18acd0d574a02788e894ef86982992df7fb0f1f7f3e414cb",
+    "one-loop-radial-curvature": "5f77016d4bc945fcba1b50bbc9489a998c4456d3b4e257882f49f0d6091ded50",
+    "radion-rolling-bounds": "17825cde750ab7a077b78689c4d0c91f5ad6e8d87b048ac407cd651833aee91f",
+    "rank-five-baryon-flavor-anomaly": "cd814bfb945415d85c16e04226143e6ec0045c2deee931ed475602885a8223e5",
+    "rank-five-radion-scale-anomaly": "09c9978925d9f9baf136a77b949d124968e98536a5cc1f933cc768a63e9ba49d",
+    "three-chiral-vectorlike-resonance-extension": "bba3e362f5f45a8d83ab198795a224f6fadb0bd898b4f45d4b4ad252609b2016",
+    "weighted-hodge-torus-nec": "3f1817f5e1ec16d94726cb72440c3159185049a800526e881ad9c9a3eacbf0fd"
+  },
+  "strict_rational_enclosures": {
+    "B_f": [
+      "0.00624100866694",
+      "0.00624100866696"
+    ],
+    "crossing_g_squared": [
+      "0.32488031",
+      "0.32513249"
+    ],
+    "fermion_to_flux_if_equal_bulk_coefficients": [
+      "0.0000000398133",
+      "0.0000000398443"
+    ],
+    "g8_H_squared_over_R4_threshold": [
+      "3649300.77",
+      "3649300.78"
+    ],
+    "g8_H_squared_threshold_over_bulk_crossing_reference": [
+      "25097721.48",
+      "25117202.26"
+    ],
+    "g_chi_squared_threshold": [
+      "141096.56",
+      "141096.57"
+    ],
+    "g_chi_squared_threshold_over_16_pi2": [
+      "893.50",
+      "893.51"
+    ],
+    "g_chi_squared_threshold_over_crossing": [
+      "433966.36",
+      "434303.21"
+    ]
+  }
+}
