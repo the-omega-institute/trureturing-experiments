@@ -1,0 +1,170 @@
+{
+  "source_sha256": {
+    "graph": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84",
+    "higgs": "dbb30d657118c4caa0b26cd5a7e8e1c37ca35638b9d9118249a3fafd18e25c13"
+  },
+  "integer_geometry": {
+    "sites": 19,
+    "undirected_edges": 135,
+    "grounded_pole_id": 14,
+    "coordinate_permutations": [
+      {
+        "axes": [
+          0,
+          1,
+          2
+        ],
+        "parity": 0,
+        "berry_pairs_changed": 0
+      },
+      {
+        "axes": [
+          0,
+          2,
+          1
+        ],
+        "parity": 1,
+        "berry_pairs_changed": 228
+      },
+      {
+        "axes": [
+          1,
+          0,
+          2
+        ],
+        "parity": 1,
+        "berry_pairs_changed": 228
+      },
+      {
+        "axes": [
+          1,
+          2,
+          0
+        ],
+        "parity": 0,
+        "berry_pairs_changed": 0
+      },
+      {
+        "axes": [
+          2,
+          0,
+          1
+        ],
+        "parity": 0,
+        "berry_pairs_changed": 0
+      },
+      {
+        "axes": [
+          2,
+          1,
+          0
+        ],
+        "parity": 1,
+        "berry_pairs_changed": 228
+      }
+    ],
+    "grounded_triangles": [
+      {
+        "sites": [
+          0,
+          2,
+          6,
+          0
+        ],
+        "reflected_sites": [
+          2,
+          0,
+          6,
+          2
+        ],
+        "clock": [
+          0,
+          0
+        ],
+        "berry": [
+          20451,
+          -308
+        ]
+      },
+      {
+        "sites": [
+          0,
+          7,
+          9,
+          0
+        ],
+        "reflected_sites": [
+          2,
+          8,
+          13,
+          2
+        ],
+        "clock": [
+          1,
+          0
+        ],
+        "berry": [
+          442,
+          -3
+        ]
+      }
+    ],
+    "pole_chord_determinant_0_2": 3536
+  },
+  "arithmetic_rephasings_omega_power_and_i_squared": [
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "first_actual_zero": {
+    "height_dyadic_numerators_over_2_to_40": [
+      15541294648755,
+      15541294648756
+    ],
+    "full_strip_counts": [
+      0,
+      1
+    ],
+    "hardy_z_signs": [
+      -1,
+      1
+    ]
+  },
+  "sin_of_first_zero_724_clock": [
+    -442291539,
+    -442291538,
+    9
+  ],
+  "real_W_clock_triangle_minus_reflection_at_gamma": [
+    -10398441,
+    -10398440,
+    9
+  ],
+  "first_zero_cp": {
+    "transported_positive_spaces_J_gamma": [
+      -57640,
+      -57639,
+      15
+    ],
+    "transported_positive_spaces_J_minus_gamma": [
+      57639,
+      57640,
+      15
+    ],
+    "arithmetic_frame_directed_J": [
+      0,
+      0
+    ],
+    "paired_spectra_and_all_nine_weak_moduli_agree": true,
+    "basis": "same left frame within each branch, destination rows, no refit"
+  }
+}
