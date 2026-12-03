@@ -1,0 +1,61 @@
+{
+  "Cartan_tree_coupling_squared_at_threshold_approx": "49157.1361426",
+  "D_times_R0_to_four_approx": "0.0031205043334741",
+  "annihilator_coefficients": [
+    0,
+    -16,
+    0,
+    32
+  ],
+  "loop_to_flux_ratio_prefactor_times_pi_to_six": "29/55040",
+  "matching_log_slopes_in_units_of_K": [
+    "1/2",
+    "3/2",
+    "-1"
+  ],
+  "no_log_growing_mode_exponent_infimum_approx": "2.27491721764",
+  "radius_coupling_threshold_g8_squared_over_R_to_four_approx": "1824650.3867",
+  "source_commit": "23f8b99d0056b3db23062ddc73b1b7119879749e",
+  "source_sha256": {
+    "ch39-radion-rolling-bounds.md": "17825cde750ab7a077b78689c4d0c91f5ad6e8d87b048ac407cd651833aee91f",
+    "ch39-rank-five-radion-scale-anomaly.md": "09c9978925d9f9baf136a77b949d124968e98536a5cc1f933cc768a63e9ba49d",
+    "ch39-three-chiral-vectorlike-resonance-extension.md": "bba3e362f5f45a8d83ab198795a224f6fadb0bd898b4f45d4b4ad252609b2016"
+  },
+  "unit_charge_Cartan_weight": 83,
+  "unweighted_flux_square_sum": 42,
+  "weighted_flux_square_sum": 1290,
+  "witnesses_y_equal_one": {
+    "minkowski_minimum": {
+      "A": "0",
+      "B": "1",
+      "C": "-1",
+      "D": "1",
+      "V": "0",
+      "V_yy": "1"
+    },
+    "no_log_hilltop": {
+      "A": "1",
+      "B": "1",
+      "C": "-1",
+      "D": "0",
+      "V": "1",
+      "V_yy": "-4"
+    },
+    "positive_minimum": {
+      "A": "1/4",
+      "B": "1",
+      "C": "-13/12",
+      "D": "1",
+      "V": "1/6",
+      "V_yy": "1/2"
+    },
+    "stationary_inflection": {
+      "A": "1/2",
+      "B": "1",
+      "C": "-7/6",
+      "D": "1",
+      "V": "1/3",
+      "V_yy": "0"
+    }
+  }
+}
