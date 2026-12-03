@@ -1,0 +1,24 @@
+{
+  "source": "90853d2451c5f793e86caa5e1c6a4fb9a60715cf",
+  "same_dimensionless_parameter": "1200001/100000",
+  "square_three_flux_C_upper": "11/175000",
+  "energies_at_their_optimal_shapes": {
+    "2": [
+      "20955621213/250000000",
+      "41914842429/500000000"
+    ],
+    "3": [
+      "1221301299/12500000",
+      "48855651963/500000000"
+    ],
+    "4": [
+      "2700003/25000",
+      "2700003/25000"
+    ]
+  },
+  "second_difference_enclosure": [
+    "-3600003/1000000",
+    "-1789201491/500000000"
+  ],
+  "safe_absolute_error_in_each_sector_energy": "7/8"
+}
