@@ -1,0 +1,11 @@
+{
+  "shortest_oriented_columns": 20,
+  "minimum_frames": 120,
+  "frame_description": "signed exterior-square pullbacks of even five-step permutations",
+  "group_orders": [
+    60,
+    2
+  ],
+  "nonminimum_reference_energy_lower": "2/5",
+  "sufficient_maximum_shape_spread": "exp(2R)<31/30"
+}
