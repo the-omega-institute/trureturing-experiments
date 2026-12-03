@@ -1267,6 +1267,8 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
+同一实际零点控制规范阈值和裸 Regge 项时，匹配实测牛顿常数与非负局域真空要求高度不超过 8192 的概率大于 21.25%。在固定中心输入和一圈作用下，三项规范余差最大绝对值的期望大于 0.345（单位为 $2\pi\alpha^{-1}$）。[有限证书与对全部更高零点的推导](standalone/ch39-gauge-residual-newton-budget/README.md)
+
 **首枚共轭零点的同壳 CKM 符号。** 固定五荷的物理正谱、Berry 取向和实 Higgs 插入，零点共轭交换互补的三维载体，保持规范对数、固定 Regge 与有符号真空项及各带电部门奇异值。反射奇立方的 $J_{\rm CKM}$ 在首对零点分别约为 $-5.76393\times10^{-11}$ 和 $+5.76393\times10^{-11}$。对称系综的有符号均值为零，条件信号需要独立的时向选择。[推导与区间复算](standalone/ch39-zero-conjugation-flavor-sign/README.md)
 
 **Q2 与 Q3 的正频投影。** 给定有向厄米核和能量零点，正谱投影唯一。原接地壳的对数能谱低于首枚实际黎曼零点，自由 Wilson 核的正谱恰为指定的格点 Weyl 投影。前两枚正零点在同一三次味核上给出相反的 CKM 符号，两个反射正的有限传递实例也允许相反符号。[证明与复算](standalone/ch39-positive-frequency-clock/README.md)

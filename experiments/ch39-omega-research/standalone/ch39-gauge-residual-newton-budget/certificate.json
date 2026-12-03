@@ -1,0 +1,18 @@
+{
+  "catalog_sha256": "0fd7547e4476c8091581f315f4b3b96a5a68fc2b92048ffeea060e8ecab243b0",
+  "count_through_height_8192": 8049,
+  "max_log_ratio_ordinal": 4847,
+  "max_log_ratio_interval": [
+    "8.16389",
+    "8.16391"
+  ],
+  "uniform_target_strict_lower": "8.94731",
+  "prefix_gap_strict_lower": "0.7834",
+  "bare_above_height_8192_strict_lower": "127/100",
+  "supporting_line_slope": "53/50",
+  "min_prefix_line_slack_strict_lower": "0.002",
+  "absolute_induced_correction_strict_upper_if_mean_volume_nonpositive": "11/25000000",
+  "mean_positive_normalized_gauge_residual_strict_lower": "357749417/1250000000",
+  "mean_max_abs_component_in_2pi_inverse_alpha_strict_lower": "23969210939/69375000000",
+  "probability_of_height_at_most_8192_strict_lower": "6749989/31750000"
+}
