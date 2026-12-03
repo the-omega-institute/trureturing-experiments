@@ -1,0 +1,27 @@
+{
+  "ordinal": 2852211511,
+  "reference_top": "[0.86210627847 +/- 3.41e-12]",
+  "reference_top_lower": "[0.86210627847002127 +/- 2.32e-18]",
+  "reference_top_upper": "[0.86210627847340091 +/- 8.40e-19]",
+  "g3_closed": [
+    "1.0583",
+    "1.058303"
+  ],
+  "top_closed": [
+    "0.86198",
+    "0.86213"
+  ],
+  "effective_abs_angle_nanoturns": [
+    "93.405",
+    "93.4153"
+  ],
+  "log_scale_abs_max": ".001",
+  "root_time": "[26.903 +/- 3.59e-4]",
+  "full_root_residual_d_top": "[-0.0212 +/- 3.70e-5]",
+  "derivative_lower": "[-0.021236926913060 +/- 2.55e-16]",
+  "derivative_upper": "[-0.021215103586554 +/- 3.46e-16]",
+  "direct_heat_error_upper": "[2.7047439e-83 +/- 2.55e-92]",
+  "sensitivity_error_upper": "[3.0906223e-71 +/- 3.86e-79]",
+  "time_step": "1/16",
+  "taylor_degree": 5
+}
