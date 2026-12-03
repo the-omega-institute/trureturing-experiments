@@ -1,0 +1,267 @@
+{
+  "vertices": 19,
+  "undirected_edges": 135,
+  "squared_chord_and_parity_of_37_in_norm": [
+    {
+      "chord": 12,
+      "parity": 0,
+      "edges": 3
+    },
+    {
+      "chord": 32,
+      "parity": 0,
+      "edges": 3
+    },
+    {
+      "chord": 52,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 56,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 68,
+      "parity": 0,
+      "edges": 3
+    },
+    {
+      "chord": 72,
+      "parity": 0,
+      "edges": 3
+    },
+    {
+      "chord": 136,
+      "parity": 0,
+      "edges": 9
+    },
+    {
+      "chord": 152,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 172,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 200,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 216,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 224,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 244,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 292,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 296,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 372,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 392,
+      "parity": 0,
+      "edges": 9
+    },
+    {
+      "chord": 504,
+      "parity": 0,
+      "edges": 12
+    },
+    {
+      "chord": 512,
+      "parity": 0,
+      "edges": 3
+    },
+    {
+      "chord": 544,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 632,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 724,
+      "parity": 0,
+      "edges": 6
+    },
+    {
+      "chord": 804,
+      "parity": 1,
+      "edges": 6
+    }
+  ],
+  "shortest_pure_doubled_difference": 4,
+  "walks": [
+    [
+      0,
+      7,
+      2,
+      8,
+      0
+    ],
+    [
+      1,
+      6,
+      3,
+      8,
+      1
+    ],
+    [
+      2,
+      8,
+      0,
+      7,
+      2
+    ],
+    [
+      3,
+      8,
+      1,
+      6,
+      3
+    ],
+    [
+      4,
+      6,
+      5,
+      7,
+      4
+    ],
+    [
+      5,
+      7,
+      4,
+      6,
+      5
+    ],
+    [
+      6,
+      3,
+      8,
+      1,
+      6
+    ],
+    [
+      6,
+      5,
+      7,
+      4,
+      6
+    ],
+    [
+      7,
+      2,
+      8,
+      0,
+      7
+    ],
+    [
+      7,
+      4,
+      6,
+      5,
+      7
+    ],
+    [
+      8,
+      0,
+      7,
+      2,
+      8
+    ],
+    [
+      8,
+      1,
+      6,
+      3,
+      8
+    ]
+  ],
+  "square_walk": [
+    0,
+    7,
+    2,
+    8,
+    0
+  ],
+  "square_coordinates": [
+    [
+      1,
+      5,
+      29
+    ],
+    [
+      13,
+      23,
+      13
+    ],
+    [
+      5,
+      1,
+      29
+    ],
+    [
+      23,
+      13,
+      13
+    ],
+    [
+      1,
+      5,
+      29
+    ]
+  ],
+  "triangle_walks": [
+    [
+      0,
+      7,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      8,
+      0
+    ]
+  ],
+  "primitive_triangle_numerators": [
+    [
+      816,
+      23
+    ],
+    [
+      816,
+      -23
+    ]
+  ],
+  "common_triangle_norm": 667443
+}

@@ -174,6 +174,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 允许强度读取任意有限素数相位，能否正密度命中差钟角？ | 当强度只读取首钟与这些相位时，每一候选支的外带短线曲率大于 3.75678，精确命中密度为零。 | [相位反馈限制](replay/ch39-outer-phase-feedback-density.md) · [有限精度线性界](replay/ch39-outer-phase-feedback-density.json) |
 | 明确读取差钟后，角力需要四个拟合强度吗？ | 两个等权反射背景同时抵消四个角力。独立单元保留五维正定；共用符号达到有限临界数会失稳。 | [有限反射与五维真空](replay/ch39-clock-reflected-sign-vacuum.md) · [秩一判据](replay/ch39-clock-reflected-sign-vacuum.json) |
 | 反射符号能从原贝伦德壳的实际弦计数中读取吗？ | 724、804 两种弦的顺序各有 18 条路径。补上两份极点，38 态可保留各符号内的三循环热迹。 | [壳路径符号](replay/ch39-shell-two-arm-sign-register.md) · [整数枚举](replay/ch39-shell-two-arm-sign-register.json) |
+| 单条球壳闭路能读取哪一阶差钟？ | 37 的范数赋值把单路纯差钟限制为偶次，四步实现平方。两条带标签的三角干涉强度恢复一次相位。 | [闭路与干涉](replay/ch39-shell-clock-holonomy.md) · [整数证书](replay/ch39-shell-clock-holonomy.json) |
 | 在已知正外角带内，差钟至少要提供几位才能普遍补偿短线力？ | 角力容差 10⁻¹⁸ 时，至少 26 位；29 位等分和中点标定足够。 | [有限位数](replay/ch39-outer-angle-readout-bits.md) · [区间证书](replay/ch39-outer-angle-readout-bits.json) |
 | 作用强度自身舍入后二进预算怎样分配？ | 在具名外支零点，44 位角与 60 位力读数、72 位强度足以让五个力残差小于 10⁻¹⁸，并保留正定 Hessian。 | [五个有限读数](replay/ch39-finite-four-force-readout.md) · [区间预算](replay/ch39-finite-four-force-readout.json) |
 | 放开紧化形状后，原标量场对九个剪切方向各给出什么曲率？ | 同一交点的标量一圈势恰有四负五正；其余扇区须在一个四维子空间逐方向补足 0.18795。 | [形状惯性](replay/ch39-outer-scalar-shape-trace.md) · [有理格和与误差](replay/ch39-outer-scalar-shape-trace.json) |
