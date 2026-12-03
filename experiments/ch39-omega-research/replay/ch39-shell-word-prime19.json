@@ -1,0 +1,63 @@
+{
+  "source_commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "radius_squared": 867,
+  "stations": 19,
+  "undirected_arcs": 135,
+  "algebraic_phase_inputs": [
+    {
+      "chord_squared": 244,
+      "real_numerator": 745,
+      "imaginary_radicand": 196664,
+      "trace": "1490/867"
+    },
+    {
+      "chord_squared": 724,
+      "real_numerator": 505,
+      "imaginary_radicand": 496664,
+      "trace": "1010/867"
+    },
+    {
+      "chord_squared": 804,
+      "real_numerator": 465,
+      "imaginary_radicand": 535464,
+      "trace": "310/289"
+    }
+  ],
+  "coherent_difference_paths": [
+    [
+      0,
+      7,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      8,
+      0
+    ]
+  ],
+  "pure_doubled_difference_path": [
+    0,
+    7,
+    2,
+    8,
+    0
+  ],
+  "finite_witness": {
+    "positive_zero_index": 1,
+    "units": "open intervals in multiples of 1/1000",
+    "ordinate": [
+      14134,
+      14135
+    ],
+    "chord_distance_s_vs_prime19": [
+      1418,
+      1419
+    ],
+    "chord_distance_s_squared_vs_prime19": [
+      769,
+      770
+    ]
+  }
+}
