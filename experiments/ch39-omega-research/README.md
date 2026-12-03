@@ -208,6 +208,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 传播衰减能否让同一组局部观测容许所有零点？ | 在尺度至少 22、绝对误差十的负十六次方时，单位钟的十九站各阶读数与整个相位环面相容。 | [共同观测与有限证书](replay/ch39-shell-universal-noise.md) |
 | 在十一亿高度窗内，哪枚实际零点最像具名交汇零点？ | 首钟与差钟最大圆周距离的最近编号为 2,584,528,770，辨认参考编号的临界每钟误差约 5469.782 纳周。 | [完整零点计数与临界值](replay/ch39-actual-zero-clock-neighbor.md) |
 | 能否指认一对全阶观测可混淆的带内与带外实际零点？ | 编号 2,852,211,511 与 2,584,528,770 在尺度至少 17 时，所有站、所有阶差异均小于给定绝对精度。 | [具名证书](replay/ch39-named-pair-all-orders.md) |
+| 在尺度零至二十，哪些精确三步读数会丢失有向双钟？ | 恰有两个开区间，各尺度各有唯一共轭歧义对，四个边界均单射。 | [完整区间分类](replay/ch39-shell-cubic-ambiguity-bands.md) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
 | 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
