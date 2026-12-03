@@ -1336,6 +1336,7 @@ Grounded 19-site Behrend shell + two clocks from actual zeta ordinates [1,2]
     With measured G_N and a nonnegative local vacuum coefficient,
     the signed mean gauge residual satisfies max_i |E H_i| > 2.433 in 2*pi*alpha^(-1) units.
     Independent fixed cubic normalizations require |a_X|/(|a_E|^(4/9)|a_C|^(5/9)) > 48.2 for exact joint matching.
+    Two fitted cutoffs on the three-ordinate construction attain the prescribed local vacuum value Lambda*G = 1e-122 along with measured G and all three mean gauge targets.
     A positive mixture of charge powers, even with up to ten positive quadratic denominator factors per term, cannot close both sectors.
     Open   Covariant massless helicity +/-2, G_N and positive
            Lambda_cos*l_P^2 ~ 1e-122 without a horizon input.
