@@ -1,0 +1,53 @@
+{
+  "residue_modulus": 343,
+  "complete_length_period": 16758,
+  "distinct_optimistic_profiles": 34,
+  "pairs_divisible_by_49": {
+    "0,2": 42
+  },
+  "maxima": [
+    {
+      "walks": 1,
+      "exact_max_common_exponent": 0,
+      "witness_lengths": [
+        1
+      ],
+      "product_counts_mod_next_power": [
+        3,
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "walks": 2,
+      "exact_max_common_exponent": 1,
+      "witness_lengths": [
+        8,
+        13
+      ],
+      "product_counts_mod_next_power": [
+        28,
+        35,
+        21,
+        7
+      ]
+    },
+    {
+      "walks": 3,
+      "exact_max_common_exponent": 4,
+      "witness_lengths": [
+        127,
+        640,
+        5698
+      ],
+      "product_counts_mod_next_power": [
+        2401,
+        2401,
+        12005,
+        2401
+      ]
+    }
+  ],
+  "minimum_for_all_precisions": 4
+}
