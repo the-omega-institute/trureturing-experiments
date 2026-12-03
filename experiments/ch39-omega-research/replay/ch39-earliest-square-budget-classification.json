@@ -1,0 +1,124 @@
+{
+  "large_budget": {
+    "ordinal": 11896671922,
+    "cutoff": 30000,
+    "excess_milliprimes": [
+      1325,
+      1993,
+      2356
+    ],
+    "moment_bounds": [
+      "[0.395159573593363 +/- 1.95e-16]",
+      "[0.423976626544583 +/- 3.05e-16]",
+      "[0.439636192744123 +/- 1.56e-16]"
+    ],
+    "endpoints": [
+      {
+        "temp_denominator": 15,
+        "outward_clearance": "[0.0325502446677683708 +/- 2.32e-20]"
+      },
+      {
+        "temp_denominator": 21,
+        "outward_clearance": "[0.000959496172636857443 +/- 3.87e-23]"
+      }
+    ]
+  },
+  "temperatures": [
+    {
+      "temperature_denominator": 15,
+      "cone_margins": [
+        "[0.085416487285376390 +/- 2.05e-19]",
+        "[0.085392994347968178 +/- 2.38e-19]",
+        "[0.18655081674089786 +/- 4.80e-18]"
+      ],
+      "small_cutoff_hits": {
+        "2": [
+          [
+            1,
+            "closer",
+            "inside"
+          ],
+          [
+            2,
+            "closer",
+            "inside"
+          ],
+          [
+            3,
+            "closer",
+            "inside"
+          ],
+          [
+            4,
+            "closer",
+            "inside"
+          ],
+          [
+            5,
+            "closer",
+            "inside"
+          ],
+          [
+            6,
+            "closer",
+            "inside"
+          ],
+          [
+            7,
+            "closer",
+            "inside"
+          ],
+          [
+            8,
+            "closer",
+            "inside"
+          ],
+          [
+            9,
+            "closer",
+            "inside"
+          ],
+          [
+            10,
+            "closer",
+            "inside"
+          ],
+          [
+            11,
+            "closer",
+            "inside"
+          ],
+          [
+            12,
+            "closer",
+            "inside"
+          ],
+          [
+            13,
+            "closer",
+            "inside"
+          ],
+          [
+            14,
+            "closer",
+            "inside"
+          ],
+          [
+            15,
+            "closer",
+            "inside"
+          ]
+        ]
+      }
+    },
+    {
+      "temperature_denominator": 21,
+      "cone_margins": [
+        "[0.0033406216096213202 +/- 1.82e-21]",
+        "[-0.0028328384859491900 +/- 2.59e-20]",
+        "[0.049428053088644979 +/- 3.64e-19]"
+      ],
+      "small_cutoff_hits": {}
+    }
+  ]
+}
