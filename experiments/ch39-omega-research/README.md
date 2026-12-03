@@ -8,7 +8,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
-| 连续调节素数曝光和要求观测轴正交，何时能判路？ | 扩展协议在 13 到 17 之间恰有五个无理盲点；任取两次不同曝光可判路。正交标架的首次噪声阈值为平方根 √(3−√3)。 | [实数曝光](replay/native-axis-order/prime-taiji-real-exposures.md) · [正交标架误差](replay/native-axis-order/prime-taiji-frame-noise.md) |
+| 连续调节素数曝光和要求观测轴正交，何时能判路？ | 扩展协议在 13 到 17 之间恰有五个无理盲点；对同一未知素导子，在该区间选两个不同的精确曝光即可判路。正交标架的首次噪声阈值为 √(3−√3)。 | [实数曝光](replay/native-axis-order/prime-taiji-real-exposures.md) · [正交标架误差](replay/native-axis-order/prime-taiji-frame-noise.md) |
 | 校准后的一个素数窗口和两根有向 Hopf 轴能区分太极外弧与 S 弧吗？ | 二次符号指定门时，两套协议首次分得开的有理截止分别严格大于 7 和 13。边界处的具体碰撞通过零公理重放。 | [窗口、路径与精确误差界](replay/native-axis-order/prime-weighted-taiji-route-classifier.md) |
 | 六个原始素数的二次冲击读数能选择多少个双侧门？ | 一步选择 32 个标签，精确枚举得到 288 个可组合算子；要求每步整数时有 16 个门与 96 个算子。 | [严格门序见证与 Hurwitz 整数枚举](replay/native-axis-order/quadratic-clock-hexagram.md) |
 | 两条二次加权的素数余项在多长的初始区间给出相同的校准读数？ | 辅助素数 1559 与 5711 在小于 17 的六个素数上读数一致，在 17 处分别给出惰性与分裂符号。 | [两个辅助素数的严格模算术](replay/native-axis-order/weighted-prime-clock.md) |
