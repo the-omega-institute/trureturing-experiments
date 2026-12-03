@@ -1,0 +1,38 @@
+{
+  "fixed_arc_ordinal": 2852211511,
+  "phase_subinterval_nanoturns": [
+    -1194,
+    224
+  ],
+  "global_top_range": [
+    "0.86198",
+    "0.86213"
+  ],
+  "bounds": [
+    {
+      "residual_tolerance": "0",
+      "required_lipschitz_lower": "[82.830860479160 +/- 2.36e-13]",
+      "minimum_degree": 175773
+    },
+    {
+      "residual_tolerance": "1e-12",
+      "required_lipschitz_lower": "[82.830793996715 +/- 1.83e-13]",
+      "minimum_degree": 175773
+    },
+    {
+      "residual_tolerance": "1e-9",
+      "required_lipschitz_lower": "[82.764378034212 +/- 3.24e-13]",
+      "minimum_degree": 175632
+    },
+    {
+      "residual_tolerance": "1e-8",
+      "required_lipschitz_lower": "[82.166036029685 +/- 3.46e-13]",
+      "minimum_degree": 174362
+    },
+    {
+      "residual_tolerance": "1e-7",
+      "required_lipschitz_lower": "[76.182615984416 +/- 4.33e-13]",
+      "minimum_degree": 161665
+    }
+  ]
+}
