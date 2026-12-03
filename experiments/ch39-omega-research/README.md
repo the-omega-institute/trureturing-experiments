@@ -187,6 +187,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 原双钟能在固定极点的单个中性三重态上生成三代 CP 吗？ | 三循环保留 270 条有向边的两钟指数和 Berry 输运。三个素能级各含三条互异特征线，共同左空间内任意协变汤川对的 Gram 交换子为零。 | [书面证明](replay/ch39-grounded-triplet-cp.md) · [整数证书](replay/ch39-grounded-triplet-cp.json) |
 | 模 37 的三循环条件能否匹配净指标三的涡旋角色？ | 37 的奇赋值唯一识别六条 804 弦。三个素能级在九维活跃空间留下三条互异特征线，提升后与自由三阶平移下的涡旋指标同角色。同余条件仍是模型假设。 | [证明与复算](replay/ch39-prime37-regular.md) · [整数证书](replay/ch39-prime37-regular.json) |
 | 放开极点后，十九站单位磁动能能否直接产生五个数量级的质量层级？ | 对荷 $-4,2$ 的任意颜色钟和等距压缩，采用共同的质量平方标尺时，任意两质量比严格小于 $26.18$。 | [原壳谱界与精确证明](replay/与钟无关的十九站原壳谱宽上界.md#单位边权下的精确谱界与质量比) · [有理数复算](replay/ch39-unit-shell-rational-bandwidth.py) |
+| 原壳磁谱能否补足三份积群重费米子的一圈阈值？ | 共用质量单位时，试配荷 $-4,2$ 的几何平均质量比小于 $26.17651$，三次弦权分支要求大于 $21691.97$。实际荷为 $-4,1,6$。允许后两者各自分裂时，消去运行尺度后的有效比仍小于 $7.740$。 | [条件证明](replay/ch39-bridge-magnetic-mass.md) · [有理数与区间复算](replay/ch39-bridge-magnetic-mass.py) |
 | 原跳跃矩阵的局部矩能区分差钟的方向吗？ | 四种弦符号下，两个镜像站的三次矩之和与差读出余弦和正弦。在所有有限非负谱参数上成立。 | [局部三次矩](replay/ch39-shell-local-cubic-clock.md) · [全部站点](replay/ch39-shell-local-cubic-clock.json) |
 | 原连接固定时能否同时恢复两只钟？ | 单位边幅下五个带站点标签的三次矩确定任意两钟，两组反演的行列式在整环面上都远离零。 | [固定连接反演](replay/ch39-shell-untwisted-clock.md) · [全域围证](replay/ch39-shell-untwisted-clock.json) |
 | 改变传播尺度后三步还够吗？ | 在无量纲尺度 13，全部十九个三步读数共同丢失恰一对共轭钟值。站点零的四步读数将它们分开。 | [返回阶数与反例](replay/ch39-shell-clock-transfer-map.md) · [区间与矩阵复算](replay/ch39-shell-clock-transfer-map.json) |
