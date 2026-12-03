@@ -1,0 +1,58 @@
+{
+  "lean": {
+    "lean_version": "4.35.0",
+    "lean_revision": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "omegamath_commit": "cfa1d7f04be192a58e65c9730567c252be6cb830",
+    "rebuilt_omega_modules": 36,
+    "kernel_checked": true,
+    "axioms": {
+      "Omega.FiniteDifferences.annihilation_affine_pow": [],
+      "Ch39Prime19FourthDifference.cubicBackground_fourth": [],
+      "Ch39Prime19FourthDifference.stencil": [],
+      "Ch39Prime19FourthDifference.onset_fourth": [],
+      "Ch39Prime19FourthDifference.signal_fourth": [],
+      "Ch39Prime19FourthDifference.centered_fourth": [],
+      "Ch39Prime19FourthDifference.normalized_response": [
+        "propext"
+      ],
+      "Ch39Prime19FourthDifference.centered_nonzero": [
+        "propext"
+      ],
+      "Ch39Prime19FourthDifference.raw_linear_background_survives": []
+    }
+  },
+  "raw_grid": {
+    "source_commit": "8b3f0ebe09d665fafe6e0cea43c0bf418d35c50b",
+    "source_sha256": {
+      "ch39-two-wilson-prime-bandwidth.md": "42c2093ef26bc384a0cffa7c754d0e7140aacc0423ec29d70f207927cf0e4f5d",
+      "ch39-two-wilson-prime-bandwidth.json": "85f4613218b4fdb7a80ddc0178bc3ef6d0188d0edc615666c225682ef29d9e77"
+    },
+    "half_bandwidths": [
+      "1/10000",
+      "11/100000",
+      "3/25000",
+      "13/100000",
+      "7/50000"
+    ],
+    "spacing": "1/100000",
+    "contact_enclosure": [
+      "12757809/100000000000",
+      "127578091/1000000000000"
+    ],
+    "two_active_samples": [
+      3,
+      4
+    ],
+    "positive_shape_enclosure": [
+      "1859923763538971508429/1000000000000000000000000000000000000",
+      "464981074209556475321/250000000000000000000000000000000000"
+    ],
+    "weighted_minor_fourth_difference_arb_enclosure": {
+      "numerators": [
+        19423,
+        19424
+      ],
+      "denominator": 1000000000000000000000
+    }
+  }
+}
