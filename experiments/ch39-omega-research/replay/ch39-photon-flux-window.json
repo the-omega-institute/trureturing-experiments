@@ -1,0 +1,19 @@
+{
+  "source": "d0dc80b1d64ae4c5e37af134d6b5d62f9cc92574",
+  "neutral_line_allowed_degrees": [
+    1,
+    2
+  ],
+  "degree_two_requires": "lambda_H > g^2",
+  "lambda_H_equal_g_squared": {
+    "degree": 1,
+    "open_w_interval_in_pi_over_g_squared": [
+      "2",
+      "9/2"
+    ],
+    "open_full_middle_phase_in_pi_over_g_squared": [
+      "3/2",
+      "6"
+    ]
+  }
+}
