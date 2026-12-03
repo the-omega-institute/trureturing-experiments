@@ -1,0 +1,3828 @@
+{
+ "ordinal": 2852211511,
+ "cutoffs": 23,
+ "walk_laws": 4,
+ "closed_targets": 2,
+ "smallest_exclusion_bound": "11866934230486062401/2590890000000000000000000000",
+ "hits": [],
+ "cases": [
+  {
+   "cutoff": 12,
+   "components": [
+    {
+     "vertices": [
+      0
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      11
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      7,
+      12
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      8,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      9
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      10
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      13
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      14
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      15
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      16
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      17
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 32,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      11
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      7,
+      12
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      8,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      9
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      10
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      13
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      14
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      15
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      16
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      17
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 52,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      9,
+      11,
+      13
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      7,
+      10,
+      12,
+      15
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      8,
+      16,
+      17,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "2296817061321795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      14
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 56,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      9,
+      11,
+      13
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "3474394929/700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "4169499514193618215307/1230000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "3342643101389/218700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "671353551896160096043/270000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 27,
+        "gap": "47547700463/72900000000000"
+       },
+       "squared_top": {
+        "induction_depth": 71,
+        "gap": "212010299963288154067334529179/6297354427250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 34,
+        "gap": "2381883541/300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 39,
+        "gap": "117861983196795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      7,
+      10,
+      12,
+      15
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "3474394929/700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "4169499514193618215307/1230000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "3342643101389/218700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "671353551896160096043/270000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 27,
+        "gap": "47547700463/72900000000000"
+       },
+       "squared_top": {
+        "induction_depth": 71,
+        "gap": "212010299963288154067334529179/6297354427250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 34,
+        "gap": "2381883541/300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 39,
+        "gap": "117861983196795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      8,
+      16,
+      17,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "3474394929/700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "4169499514193618215307/1230000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "3342643101389/218700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "671353551896160096043/270000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 27,
+        "gap": "47547700463/72900000000000"
+       },
+       "squared_top": {
+        "induction_depth": 71,
+        "gap": "212010299963288154067334529179/6297354427250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 34,
+        "gap": "2381883541/300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 39,
+        "gap": "117861983196795566227/30000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      14
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 68,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      9,
+      11,
+      13,
+      14,
+      7,
+      8,
+      10,
+      12,
+      15,
+      16,
+      17,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 48,
+        "gap": "698743707964741597/99951781625100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 65,
+        "gap": "28310668256746702545364947008186577777/17571679810776080041750000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 66,
+        "gap": "17401693627940864387/2430000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 86,
+        "gap": "1776700634049268659353025599922389/482943346760599378110657331200000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 46,
+        "gap": "21350899873002800190788179/3217745310000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 58,
+        "gap": "19245951704293/1526161900000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 40,
+        "gap": "310931649472119170414369/5314410000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 52,
+        "gap": "4087165409/121500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 72,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      9,
+      11,
+      13,
+      14,
+      10,
+      16,
+      7,
+      8,
+      12,
+      18,
+      15,
+      17
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 22,
+        "gap": "25131307461/1736300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 24,
+        "gap": "495703523110730778067/189250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 22,
+        "gap": "901114332300710015347/196830000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 22,
+        "gap": "28243414532083/3587226750000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 16,
+        "gap": "423184787/2100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 18,
+        "gap": "376751325533802118211/1790000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 18,
+        "gap": "7291051896160096043/270000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 18,
+        "gap": "354441821/24300000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 136,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      1,
+      3
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "star": true,
+        "gap": "68946860763/500000000000"
+       },
+       "squared_top": {
+        "star": true,
+        "gap": "64193191153927491057831/250000000000000000000000"
+       }
+      }
+     }
+    },
+    {
+     "vertices": [
+      6,
+      9,
+      11,
+      13,
+      14,
+      10,
+      16,
+      7,
+      8,
+      12,
+      15,
+      17,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "12148483468126775684311/20250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 10,
+        "gap": "48017005127/224100000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "631728773931855409/10000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 13,
+        "gap": "1855038937/9600000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 11,
+        "gap": "79573461782473173493/750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 13,
+        "gap": "1112065749/6700000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "414864419937263513467/3630000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 12,
+        "gap": "1369547014489/14701500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 152,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      11,
+      6,
+      9,
+      13,
+      14,
+      10,
+      16,
+      7,
+      8,
+      12,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 13,
+        "gap": "9909299817/1051100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 16,
+        "gap": "101584053484455189958231/86699590000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 25,
+        "gap": "1255279321627/8957952000000000000"
+       },
+       "squared_top": {
+        "induction_depth": 41,
+        "gap": "101810775881231161449657917417/4279728215162880000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 15,
+        "gap": "6068942049/761500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 23,
+        "gap": "445396740318057368569/1352410000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 18,
+        "gap": "1822303846277/873269100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 28,
+        "gap": "1339338306114863609/98010000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 172,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      11,
+      6,
+      9,
+      13,
+      14,
+      10,
+      16,
+      7,
+      8,
+      12,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 13,
+        "gap": "36107665313/6425500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 14,
+        "gap": "4680956316270761452177/9795530000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 25,
+        "gap": "95721803/40500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 30,
+        "gap": "172592781626390138123/1771470000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 15,
+        "gap": "84701737/187100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 17,
+        "gap": "674169242712896535253/2237170000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 18,
+        "gap": "270152323/60500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 21,
+        "gap": "102693202401636141/2750000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 200,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      11,
+      6,
+      9,
+      13,
+      14,
+      7,
+      8,
+      10,
+      16,
+      12,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 11,
+        "gap": "1933145947/1230100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 13,
+        "gap": "377309722713000733813/5195570000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 27,
+        "gap": "14988256655801101976611325760008241907/119804999763983597568000000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 31,
+        "gap": "702497/1350000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 15,
+        "gap": "14930265781942868594255513/33575855750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 15,
+        "gap": "2507551589/78878700000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 18,
+        "gap": "1169572371631030057100077583/5754712598250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 21,
+        "gap": "5716979074631035473/2895004084426300000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 216,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      9,
+      11,
+      13,
+      6,
+      7,
+      10,
+      14,
+      8,
+      16,
+      12,
+      15,
+      17,
+      1,
+      18,
+      4,
+      3,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 12,
+        "gap": "438611287879/46466500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 14,
+        "gap": "352903756286820268443/10363250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 20,
+        "gap": "420005447173/1244678400000000000"
+       },
+       "squared_top": {
+        "induction_depth": 21,
+        "gap": "120078728985283912061401/7718950890000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 11,
+        "gap": "22235228833/1945500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 15,
+        "gap": "1694098725719977151493/3650770000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "90439520559898259363440061/242146348290000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 12,
+        "gap": "10781072608729/16472540700000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 224,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      9,
+      11,
+      13,
+      6,
+      7,
+      10,
+      12,
+      14,
+      16,
+      8,
+      18,
+      15,
+      17,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "193433110645766226827/334030000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 12,
+        "gap": "10969008274081/7363993500000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 15,
+        "gap": "1161753239139127850396317/11337408000000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 15,
+        "gap": "49280219227/15552000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 10,
+        "gap": "9450532393/391900000000000"
+       },
+       "squared_top": {
+        "induction_depth": 14,
+        "gap": "11866934230486062401/2590890000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "122430980168629612119951/72630250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 10,
+        "gap": "956248227523/145260500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 244,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      11,
+      13,
+      7,
+      8,
+      10,
+      14,
+      16,
+      12,
+      18,
+      1,
+      3,
+      15,
+      17,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 11,
+        "gap": "958463617/1129500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 15,
+        "gap": "350128785058795606203581/2712062750000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 13,
+        "gap": "20243/25000000000"
+       },
+       "squared_top": {
+        "induction_depth": 14,
+        "gap": "375425060976443/20000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 9,
+        "gap": "4087165409/121500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "2397819896272766572649/5303610000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "2141834168464684071776539/1732825710000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 9,
+        "gap": "94620419603/8334900000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 292,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      11,
+      13,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      1,
+      3,
+      15,
+      17,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "7987591069768910939/41710000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 9,
+        "gap": "7874935899/3751700000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 11,
+        "gap": "2725316783/1166400000000000"
+       },
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "19555864019887408799/182250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "1924389695289577663407/4974250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 11,
+        "gap": "421077339/103700000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "697197610177/1232639100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "1186318578648216485162919253/2135547240750000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 296,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      11,
+      13,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      1,
+      3,
+      15,
+      17,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 11,
+        "gap": "8321302878491/3047585300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "4349317473584762517143/34179270000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 13,
+        "gap": "23483468126775684311/20250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 13,
+        "gap": "19553466043/3280500000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 11,
+        "gap": "1940730534576444548131/2825250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 13,
+        "gap": "532257227903/160224900000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "13144285273869695490067/35577630000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 9,
+        "gap": "25315790722139/10673289000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 372,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      11,
+      13,
+      7,
+      8,
+      10,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 9,
+        "gap": "264642451/53300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "144381687841097755924151/297180250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "96369635418081577189/504210000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 18,
+        "gap": "21646914181027/141237624500000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "648028111/398500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "3946338500445938126017/1301750000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "546252974961618543937/501930000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 12,
+        "gap": "14520763319579728129/51730811402341500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 392,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      11,
+      13,
+      7,
+      8,
+      10,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "442966991887517679/310000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 9,
+        "gap": "320698879/2285700000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "7108014303948235369/4410000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 10,
+        "gap": "19554361/6300000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "6303495119/206500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "2593283870484265463167/10714250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "34522363569823/4386310500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "37362323132511258641/204490000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 504,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      10,
+      11,
+      13,
+      16,
+      7,
+      8,
+      12,
+      14,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 6,
+        "gap": "5205715937/47100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "243011985950587703363/193250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "106197391388298508099/257250000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 8,
+        "gap": "120121437469/6482700000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 6,
+        "gap": "206150341/3500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "43803281532997793821511/14138790000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "81815582278047685121/1691690000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 8,
+        "gap": "6671502719/557700000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 512,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      10,
+      11,
+      13,
+      16,
+      7,
+      8,
+      12,
+      14,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 6,
+        "gap": "1821291283/20500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "507240295790968990784273/21345750000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "22624491067/926100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "405891823004028340830419887/23828401397430000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "108207563/2900000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "8902540715802814176731/10475250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "2427481287299/136636500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 12,
+        "gap": "6436704437366279739055178616007/95706250013624250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 544,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      7,
+      8,
+      12,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "19836026449/161500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "8498542580854645921/3690000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "956684207/94500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "76839262751495762276399/437582250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 6,
+        "gap": "38133541/300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 10,
+        "gap": "13428310046973275555569/85782410000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "top": {
+        "induction_depth": 8,
+        "gap": "150669251357/42233100000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "413816860952555325377326807/23606930324250000000000000000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 632,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      7,
+      8,
+      12,
+      15,
+      17,
+      18,
+      1,
+      3,
+      4,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "38961936799/221700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 6,
+        "gap": "4190859617962647758359/2372250000000000000000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 6,
+        "gap": "225730197431936643353/15750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 8,
+        "gap": "19554361/6300000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "19960555861829221263/473051816750500000000000"
+       },
+       "squared_top": {
+        "induction_depth": 9,
+        "gap": "6453997477633990933487/28894250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "11666877816375744841305281/2217237750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 9,
+        "gap": "15513642187689083387/802635631024500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 724,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      8,
+      1,
+      4,
+      12,
+      15,
+      17,
+      18,
+      3,
+      5
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 5,
+        "gap": "286114121111955642483/91870000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 5,
+        "gap": "301116863/192900000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "squared_top": {
+        "induction_depth": 6,
+        "gap": "38688198773372162468057/62511750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 6,
+        "gap": "14940596483/220500000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "top": {
+        "induction_depth": 7,
+        "gap": "856015039/13700000000000"
+       },
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "3598568836693971199371/2335250000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 8,
+        "gap": "2886877153200835099994617/2268951750000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 8,
+        "gap": "161313228797/4309500000000000"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cutoff": 804,
+   "components": [
+    {
+     "vertices": [
+      0,
+      2,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      16,
+      1,
+      3,
+      4,
+      5,
+      12,
+      15,
+      17,
+      18
+     ],
+     "results": {
+      "ordinary_equal_paths": {
+       "squared_top": {
+        "induction_depth": 5,
+        "gap": "127989090223905423797/17330000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 5,
+        "gap": "3018058851/173300000000000"
+       }
+      },
+      "ordinary_equal_steps": {
+       "top": {
+        "induction_depth": 5,
+        "gap": "5723141581/132300000000000"
+       },
+       "squared_top": {
+        "induction_depth": 6,
+        "gap": "11974863273120672301/1890000000000000000000000"
+       }
+      },
+      "nonbacktracking_equal_paths": {
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "1462979734697678038293/102770000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 8,
+        "gap": "844726189487/26012100000000000"
+       }
+      },
+      "nonbacktracking_equal_steps": {
+       "squared_top": {
+        "induction_depth": 7,
+        "gap": "433536484481065752508489/39561210000000000000000000000"
+       },
+       "top": {
+        "induction_depth": 7,
+        "gap": "221103748580323/1978060500000000000"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
