@@ -1,0 +1,4988 @@
+[
+  {
+    "index": 1,
+    "all_large": {
+      "ordinal": 620326955,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1338,
+        1325,
+        2174
+      ],
+      "moment_bounds": [
+        "[0.395720384504090 +/- 1.39e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.431784839993940 +/- 1.81e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326513713618775775 +/- 3.83e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00112505118410778244 +/- 2.28e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 620326955,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 620326955,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "all_large": {
+      "ordinal": 1214168562,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1988,
+        2511,
+        1804
+      ],
+      "moment_bounds": [
+        "[0.390046449526939 +/- 3.17e-16]",
+        "[0.403738749880354 +/- 4.38e-16]",
+        "[0.385229273111971 +/- 8.97e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0330471050611228151 +/- 3.65e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00163156764355394219 +/- 3.96e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1214168562,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1214168562,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "all_large": {
+      "ordinal": 1307767803,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2135,
+        2662,
+        2804
+      ],
+      "moment_bounds": [
+        "[0.393894954597593 +/- 2.80e-16]",
+        "[0.407691976177421 +/- 2.46e-16]",
+        "[0.411409579715059 +/- 2.77e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0327553695529495539 +/- 2.39e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00126306822266866055 +/- 4.77e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1307767803,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1307767803,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "all_large": {
+      "ordinal": 1312004631,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1930,
+        4504,
+        2059
+      ],
+      "moment_bounds": [
+        "[0.388527991743960 +/- 2.02e-16]",
+        "[0.455916100940309 +/- 1.95e-16]",
+        "[0.391905251295759 +/- 4.23e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329109997298775364 +/- 1.97e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00139847667164157247 +/- 1.86e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1312004631,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1312004631,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "all_large": {
+      "ordinal": 1699576995,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1793,
+        3398,
+        1355
+      ],
+      "moment_bounds": [
+        "[0.384941289739337 +/- 1.20e-16]",
+        "[0.426960681837294 +/- 3.41e-16]",
+        "[0.373474315447184 +/- 4.94e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0332642228711333789 +/- 2.42e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00184768303581564222 +/- 4.21e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1699576995,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1699576995,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "all_large": {
+      "ordinal": 1799295591,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1433,
+        1960
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.399818618082482 +/- 1.89e-16]",
+        "[0.422553029617352 +/- 2.28e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326880439744701726 +/- 4.01e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00117844262620245067 +/- 3.31e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1799295591,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1799295591,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "all_large": {
+      "ordinal": 1799879523,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        4434,
+        1687,
+        1852
+      ],
+      "moment_bounds": [
+        "[0.411035700242655 +/- 1.03e-16]",
+        "[0.365787827313793 +/- 2.25e-16]",
+        "[0.368505664602931 +/- 2.70e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0321046565298036468 +/- 3.24e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000767985004043293635 +/- 2.62e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1799879523,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1799879523,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "all_large": {
+      "ordinal": 1875332677,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2871,
+        3628,
+        3259
+      ],
+      "moment_bounds": [
+        "[0.413163660257466 +/- 1.86e-16]",
+        "[0.432982152356004 +/- 5.71e-17]",
+        "[0.423321619219464 +/- 4.02e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0315872760623816498 +/- 3.70e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[3.98642279419720511e-6 +/- 1.29e-24]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1875332677,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [
+            [
+              2,
+              2
+            ]
+          ],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1875332677,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "all_large": {
+      "ordinal": 1974441618,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1788,
+        1684,
+        2133
+      ],
+      "moment_bounds": [
+        "[0.384810388206322 +/- 3.22e-16]",
+        "[0.382087636319601 +/- 4.93e-16]",
+        "[0.393842593984387 +/- 1.04e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0333899958816699641 +/- 1.76e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00199224989764424970 +/- 4.67e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 1974441618,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 1974441618,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "all_large": {
+      "ordinal": 2006067121,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2962,
+        1325,
+        2577
+      ],
+      "moment_bounds": [
+        "[0.415546068158347 +/- 2.11e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.405466650116158 +/- 2.59e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0317374065515867517 +/- 9.33e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000291244028661488333 +/- 4.70e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2006067121,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2006067121,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "all_large": {
+      "ordinal": 2007058215,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        2579,
+        1518
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.449256256828138 +/- 1.33e-16]",
+        "[0.403485458652622 +/- 4.45e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325483611385600277 +/- 4.99e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00100965556008461558 +/- 1.33e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2007058215,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2007058215,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "all_large": {
+      "ordinal": 2261580801,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1751,
+        1865,
+        3150
+      ],
+      "moment_bounds": [
+        "[0.383841716862007 +/- 4.16e-16]",
+        "[0.386826271814759 +/- 4.70e-16]",
+        "[0.420467965799728 +/- 2.11e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0333539098628875784 +/- 8.08e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00188231428327519082 +/- 9.20e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2261580801,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2261580801,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "all_large": {
+      "ordinal": 2313679241,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2245,
+        1984,
+        2668
+      ],
+      "moment_bounds": [
+        "[0.396774788323933 +/- 1.99e-17]",
+        "[0.389941728300527 +/- 3.68e-17]",
+        "[0.407849058017039 +/- 2.84e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326775868462673236 +/- 4.82e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00121896298503346332 +/- 4.54e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2313679241,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2313679241,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "all_large": {
+      "ordinal": 2384494469,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2588,
+        1325,
+        2401
+      ],
+      "moment_bounds": [
+        "[0.405754633488792 +/- 2.29e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.400858916154015 +/- 2.63e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0322778396092811534 +/- 3.66e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000854121926023812009 +/- 4.72e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2384494469,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2384494469,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "all_large": {
+      "ordinal": 2490990770,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1962,
+        2120,
+        3448
+      ],
+      "moment_bounds": [
+        "[0.389365761555259 +/- 2.32e-17]",
+        "[0.393502249998547 +/- 4.33e-17]",
+        "[0.428269697167448 +/- 6.93e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0330097721959086430 +/- 1.05e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00150191322183988094 +/- 2.54e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2490990770,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2490990770,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "all_large": {
+      "ordinal": 2592213798,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1570,
+        1325,
+        3965
+      ],
+      "moment_bounds": [
+        "[0.405728702295532 +/- 2.24e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.509047327771837 +/- 3.79e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319079091347770769 +/- 2.49e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000174718729989168412 +/- 1.45e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2592213798,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2592213798,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "all_large": {
+      "ordinal": 2671734878,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2855,
+        3197,
+        2607
+      ],
+      "moment_bounds": [
+        "[0.412744775351817 +/- 2.26e-16]",
+        "[0.421698440210073 +/- 6.58e-17]",
+        "[0.406252059314251 +/- 9.62e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0316981987644558943 +/- 2.94e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000176333143568489288 +/- 1.58e-24]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2671734878,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2671734878,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "all_large": {
+      "ordinal": 2757305766,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        3389,
+        1601,
+        2093
+      ],
+      "moment_bounds": [
+        "[0.393822730744781 +/- 1.84e-16]",
+        "[0.364371257575212 +/- 1.83e-16]",
+        "[0.372475354219187 +/- 4.45e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0330282316754888699 +/- 4.72e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00170256201876900729 +/- 7.20e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2757305766,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2757305766,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "all_large": {
+      "ordinal": 2966080464,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1442,
+        3360,
+        3227
+      ],
+      "moment_bounds": [
+        "[0.400206871789909 +/- 1.97e-16]",
+        "[0.482948050772603 +/- 3.85e-17]",
+        "[0.477210523762854 +/- 1.69e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319524414576264712 +/- 6.89e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000168514604501647616 +/- 2.13e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2966080464,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2966080464,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "all_large": {
+      "ordinal": 2999145035,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2674,
+        1325,
+        3848
+      ],
+      "moment_bounds": [
+        "[0.408006139856658 +/- 1.88e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.438741819808683 +/- 3.45e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0320565693992746005 +/- 2.39e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000534330589432459384 +/- 4.79e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 2999145035,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 2999145035,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "all_large": {
+      "ordinal": 3061842200,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2947,
+        1325,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.415153363559301 +/- 1.13e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318449499642886023 +/- 2.49e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000482333750734407994 +/- 2.45e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3061842200,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3061842200,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "all_large": {
+      "ordinal": 3066566643,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2779,
+        3028,
+        1511
+      ],
+      "moment_bounds": [
+        "[0.410755072049982 +/- 7.21e-17]",
+        "[0.417273968394151 +/- 3.07e-17]",
+        "[0.377558443277266 +/- 2.51e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318981469455024091 +/- 1.11e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000458158038691479745 +/- 3.51e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3066566643,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3066566643,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "all_large": {
+      "ordinal": 3103438396,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1557,
+        1998,
+        2460
+      ],
+      "moment_bounds": [
+        "[0.405167891384804 +/- 4.44e-16]",
+        "[0.424192323048709 +/- 4.08e-16]",
+        "[0.444122680029942 +/- 4.90e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319976644323251434 +/- 2.17e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000384211723657446401 +/- 4.96e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3103438396,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3103438396,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "all_large": {
+      "ordinal": 3120062138,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1491,
+        2409,
+        3023
+      ],
+      "moment_bounds": [
+        "[0.402320697530343 +/- 4.02e-16]",
+        "[0.441922575687857 +/- 3.58e-16]",
+        "[0.468410106394518 +/- 4.45e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0320191826933730681 +/- 1.94e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000319509885542996796 +/- 3.43e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3120062138,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3120062138,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "all_large": {
+      "ordinal": 3137178060,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2710,
+        1325,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.408948630894369 +/- 1.29e-17]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0321797280050144469 +/- 4.38e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000823927786828941700 +/- 1.42e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3137178060,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3137178060,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "all_large": {
+      "ordinal": 3199300830,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1565,
+        2612
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.405513005791406 +/- 1.21e-16]",
+        "[0.450679853755369 +/- 2.10e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325920802616784072 +/- 2.74e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00100225809502398381 +/- 1.26e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3199300830,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3199300830,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "all_large": {
+      "ordinal": 3297339143,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        2753,
+        1397
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.456762495171719 +/- 9.67e-17]",
+        "[0.398265603252776 +/- 2.73e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325332764922513622 +/- 2.39e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000996045221353074768 +/- 8.30e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3297339143,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3297339143,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "all_large": {
+      "ordinal": 3318756193,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1480,
+        1812,
+        1554
+      ],
+      "moment_bounds": [
+        "[0.401846165221266 +/- 3.76e-16]",
+        "[0.416168413095225 +/- 2.11e-16]",
+        "[0.405038473482329 +/- 9.48e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0323106578209834672 +/- 1.31e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000812514834179554915 +/- 3.27e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3318756193,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3318756193,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "all_large": {
+      "ordinal": 3344737031,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1660,
+        1325,
+        2206
+      ],
+      "moment_bounds": [
+        "[0.409611239369798 +/- 7.04e-17]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.433165297620346 +/- 7.66e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318983307488091018 +/- 3.48e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000353258213235116269 +/- 2.41e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3344737031,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3344737031,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "all_large": {
+      "ordinal": 3359614857,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1458,
+        2307,
+        4571
+      ],
+      "moment_bounds": [
+        "[0.400897100603112 +/- 3.25e-16]",
+        "[0.437522367003689 +/- 5.06e-17]",
+        "[0.535189744071895 +/- 3.84e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319369772317482509 +/- 1.96e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[7.64653836243643621e-5 +/- 4.83e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3359614857,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3359614857,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "all_large": {
+      "ordinal": 3444913005,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2772,
+        2229,
+        1710
+      ],
+      "moment_bounds": [
+        "[0.410571809903760 +/- 4.55e-16]",
+        "[0.396355903418284 +/- 4.31e-16]",
+        "[0.382768324291281 +/- 2.01e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319746737150474916 +/- 4.55e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000554452208147169391 +/- 4.93e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3444913005,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3444913005,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "all_large": {
+      "ordinal": 3459812635,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1842,
+        1526
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.417462592119981 +/- 4.06e-16]",
+        "[0.403830573059224 +/- 1.21e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326695838127738449 +/- 7.02e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00117980566050060336 +/- 2.71e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3459812635,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3459812635,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "all_large": {
+      "ordinal": 3485129958,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        3630,
+        4650,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.397792420361037 +/- 8.14e-18]",
+        "[0.414593596330254 +/- 2.16e-18]",
+        "[0.359825057018836 +/- 1.84e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326544954556163247 +/- 2.54e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00127788449204668888 +/- 2.97e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3485129958,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3485129958,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "all_large": {
+      "ordinal": 3800928547,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2475,
+        4485,
+        2167
+      ],
+      "moment_bounds": [
+        "[0.402796258842643 +/- 2.64e-16]",
+        "[0.455418675114851 +/- 4.81e-16]",
+        "[0.394732724408892 +/- 1.02e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0321357649285279928 +/- 7.92e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000601215838980976242 +/- 3.51e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3800928547,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3800928547,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [
+            [
+              20,
+              22
+            ]
+          ],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "all_large": {
+      "ordinal": 3822800013,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1855,
+        1992,
+        1932
+      ],
+      "moment_bounds": [
+        "[0.386564468748729 +/- 4.13e-16]",
+        "[0.390151170753352 +/- 3.32e-16]",
+        "[0.388580352357166 +/- 3.78e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0332782778978290027 +/- 4.77e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00187932832677798959 +/- 4.72e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3822800013,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3822800013,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "all_large": {
+      "ordinal": 3843881622,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1856,
+        1963,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.386590649055332 +/- 3.25e-16]",
+        "[0.389391941861862 +/- 1.12e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0333216393623471512 +/- 4.36e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00196413007708588577 +/- 4.36e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3843881622,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3843881622,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "all_large": {
+      "ordinal": 3902036795,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2611,
+        1325,
+        2207
+      ],
+      "moment_bounds": [
+        "[0.406356780540663 +/- 2.57e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.395779936673016 +/- 3.71e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0322587329850620772 +/- 1.68e-22]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000847231600004247667 +/- 9.51e-24]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3902036795,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3902036795,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "all_large": {
+      "ordinal": 3953209485,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2412,
+        1924,
+        1847
+      ],
+      "moment_bounds": [
+        "[0.401146899526649 +/- 2.93e-16]",
+        "[0.388370909904342 +/- 3.28e-16]",
+        "[0.386355026295904 +/- 1.19e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325043846779404018 +/- 5.60e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00109792245397935807 +/- 4.28e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 3953209485,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 3953209485,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "all_large": {
+      "ordinal": 4005630715,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1343,
+        1325,
+        2383
+      ],
+      "moment_bounds": [
+        "[0.395936081008216 +/- 3.60e-17]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.440800953866403 +/- 3.10e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326159862132335860 +/- 3.26e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00106657377015215903 +/- 3.08e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4005630715,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4005630715,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "all_large": {
+      "ordinal": 4032043878,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        3393,
+        2974,
+        2082
+      ],
+      "moment_bounds": [
+        "[0.393888617709366 +/- 1.84e-17]",
+        "[0.386986958169070 +/- 2.38e-17]",
+        "[0.372294165066578 +/- 2.42e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329382801928728801 +/- 3.87e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00157757298406096792 +/- 1.73e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4032043878,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4032043878,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 41,
+    "all_large": {
+      "ordinal": 4337943836,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1808,
+        1782,
+        1677
+      ],
+      "moment_bounds": [
+        "[0.415995855891924 +/- 4.93e-16]",
+        "[0.414874234070470 +/- 1.75e-16]",
+        "[0.410344607483826 +/- 1.93e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0315382094116465681 +/- 4.81e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[1.30775675466039803e-5 +/- 3.99e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4337943836,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4337943836,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "all_large": {
+      "ordinal": 4419733391,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1325,
+        2300
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.437220391897913 +/- 2.06e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326673056027409641 +/- 3.35e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00112782077643667903 +/- 3.16e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4419733391,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4419733391,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "all_large": {
+      "ordinal": 4469346732,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2646,
+        2638,
+        2799
+      ],
+      "moment_bounds": [
+        "[0.407273091271771 +/- 3.44e-16]",
+        "[0.407063648818947 +/- 3.63e-16]",
+        "[0.411278678182044 +/- 1.65e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0320364085359294509 +/- 3.56e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000530748654949790285 +/- 3.25e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4469346732,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4469346732,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "all_large": {
+      "ordinal": 4487725056,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        3638,
+        3492,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.397924194290207 +/- 3.22e-16]",
+        "[0.395519320082849 +/- 1.92e-16]",
+        "[0.359825057018836 +/- 1.84e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0327206601662732134 +/- 9.64e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00137378485207603128 +/- 2.90e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4487725056,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4487725056,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "all_large": {
+      "ordinal": 4497354711,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1645,
+        1325,
+        1881
+      ],
+      "moment_bounds": [
+        "[0.408964149857420 +/- 2.38e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.419145024852163 +/- 4.07e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319701793310078725 +/- 2.04e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000461366748845639091 +/- 2.05e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4497354711,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4497354711,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 46,
+    "all_large": {
+      "ordinal": 4533896491,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2823,
+        1615,
+        1541
+      ],
+      "moment_bounds": [
+        "[0.411907005540518 +/- 4.78e-17]",
+        "[0.380281195163987 +/- 4.23e-16]",
+        "[0.378343852475359 +/- 1.04e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0319760456824397540 +/- 4.19e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000590762435139619310 +/- 2.02e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4533896491,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4533896491,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 47,
+    "all_large": {
+      "ordinal": 4544984189,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1566,
+        2116
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.405556145092231 +/- 5.90e-17]",
+        "[0.429282760546080 +/- 2.30e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326482770126212176 +/- 3.96e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00111262852781852410 +/- 8.06e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4544984189,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4544984189,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "all_large": {
+      "ordinal": 4548884292,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1967,
+        1909,
+        2394
+      ],
+      "moment_bounds": [
+        "[0.389496663088274 +/- 4.65e-16]",
+        "[0.387978205305295 +/- 3.50e-16]",
+        "[0.400675654007793 +/- 1.21e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0330966134573072837 +/- 2.71e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00166720839282141849 +/- 3.11e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4548884292,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4548884292,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "all_large": {
+      "ordinal": 4605684120,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1982,
+        4586,
+        1950
+      ],
+      "moment_bounds": [
+        "[0.389889367687321 +/- 2.14e-16]",
+        "[0.458062886081762 +/- 4.27e-16]",
+        "[0.389051597876022 +/- 3.51e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0328368381525848310 +/- 4.25e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00132669713039041559 +/- 3.01e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4605684120,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4605684120,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "all_large": {
+      "ordinal": 4621486747,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1966,
+        1907,
+        2350
+      ],
+      "moment_bounds": [
+        "[0.389470482781671 +/- 3.76e-16]",
+        "[0.387925844692089 +/- 1.73e-16]",
+        "[0.399523720517257 +/- 2.40e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0331012608918767510 +/- 4.44e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00167488633237716738 +/- 1.21e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4621486747,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4621486747,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 51,
+    "all_large": {
+      "ordinal": 4624471708,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        4005,
+        2337,
+        2632
+      ],
+      "moment_bounds": [
+        "[0.403969323290896 +/- 1.86e-16]",
+        "[0.376494459058882 +/- 4.94e-16]",
+        "[0.381353622697038 +/- 3.92e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0324109201397790985 +/- 9.38e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00103265055882480435 +/- 4.64e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4624471708,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4624471708,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 52,
+    "all_large": {
+      "ordinal": 4625696156,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2759,
+        1983,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.410231465917920 +/- 3.09e-16]",
+        "[0.389915547993924 +/- 1.25e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0320443330792135636 +/- 1.32e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000660133159199197674 +/- 3.72e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4625696156,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4625696156,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 53,
+    "all_large": {
+      "ordinal": 4669485805,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2571,
+        2776,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.405309568276540 +/- 2.71e-16]",
+        "[0.410676531130173 +/- 1.93e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0322301235371845157 +/- 2.04e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000818799119820044281 +/- 2.48e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4669485805,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4669485805,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 54,
+    "all_large": {
+      "ordinal": 4677296508,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1675,
+        1524,
+        1706
+      ],
+      "moment_bounds": [
+        "[0.410258328882176 +/- 3.79e-16]",
+        "[0.403744294457574 +/- 4.80e-16]",
+        "[0.411595647207756 +/- 1.86e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318872592840319121 +/- 3.00e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000382713734097058823 +/- 4.75e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4677296508,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4677296508,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [
+            [
+              3,
+              4
+            ]
+          ],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 55,
+    "all_large": {
+      "ordinal": 4728618321,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1937,
+        1793,
+        8361
+      ],
+      "moment_bounds": [
+        "[0.388711253890182 +/- 1.82e-16]",
+        "[0.384941289739337 +/- 1.20e-16]",
+        "[0.556893543508420 +/- 3.33e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0327391657842625331 +/- 1.65e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000919400714650111739 +/- 1.30e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4728618321,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4728618321,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 56,
+    "all_large": {
+      "ordinal": 4794265518,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1973,
+        2924,
+        4350
+      ],
+      "moment_bounds": [
+        "[0.389653744927893 +/- 6.79e-18]",
+        "[0.414551216507430 +/- 1.41e-16]",
+        "[0.451884333723434 +/- 3.86e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0328511838460767938 +/- 1.33e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00125018363149118621 +/- 1.23e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4794265518,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4794265518,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 57,
+    "all_large": {
+      "ordinal": 4839857127,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1895,
+        1847,
+        2098
+      ],
+      "moment_bounds": [
+        "[0.387611681012852 +/- 1.15e-16]",
+        "[0.386355026295904 +/- 1.19e-16]",
+        "[0.392926283253279 +/- 1.67e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0332249303563112555 +/- 1.66e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00181976812558592420 +/- 9.02e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4839857127,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4839857127,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 58,
+    "all_large": {
+      "ordinal": 4914751570,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2383,
+        2908,
+        2196
+      ],
+      "moment_bounds": [
+        "[0.400387670635159 +/- 1.50e-16]",
+        "[0.414132331601780 +/- 4.49e-16]",
+        "[0.395491953300382 +/- 3.42e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0324223104128588219 +/- 3.18e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000953159264109323200 +/- 1.71e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4914751570,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4914751570,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 59,
+    "all_large": {
+      "ordinal": 4922274803,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1325,
+        3907
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.506545248323976 +/- 2.12e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0324846957593641404 +/- 3.09e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000769473637308482600 +/- 2.99e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4922274803,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4922274803,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 60,
+    "all_large": {
+      "ordinal": 4931142254,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1698,
+        1325,
+        2876
+      ],
+      "moment_bounds": [
+        "[0.411250532801155 +/- 2.51e-16]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.462068629173216 +/- 1.73e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0317337371958821042 +/- 3.37e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000113574483415513120 +/- 2.74e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4931142254,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4931142254,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 61,
+    "all_large": {
+      "ordinal": 4982903493,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1951,
+        1846,
+        2079
+      ],
+      "moment_bounds": [
+        "[0.389077778182625 +/- 5.32e-17]",
+        "[0.386328845989301 +/- 2.07e-16]",
+        "[0.392428857427820 +/- 3.42e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0331472646935707874 +/- 4.63e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00174180412826572347 +/- 1.14e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 4982903493,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 4982903493,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 62,
+    "all_large": {
+      "ordinal": 5001148888,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2207,
+        1325,
+        2472
+      ],
+      "moment_bounds": [
+        "[0.395779936673016 +/- 3.71e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.402717717922834 +/- 1.40e-18]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0328110444010888874 +/- 3.66e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00139354319110360863 +/- 2.91e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5001148888,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5001148888,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 63,
+    "all_large": {
+      "ordinal": 5022817402,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2885,
+        1675,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.413530184549909 +/- 4.20e-16]",
+        "[0.381852013560173 +/- 2.87e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318973281021015601 +/- 2.15e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000522138174356200522 +/- 8.17e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5022817402,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5022817402,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 64,
+    "all_large": {
+      "ordinal": 5042722426,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2775,
+        3282,
+        2136
+      ],
+      "moment_bounds": [
+        "[0.410650350823570 +/- 2.81e-16]",
+        "[0.423923766271335 +/- 4.31e-16]",
+        "[0.393921134904196 +/- 3.68e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318351434261677342 +/- 2.61e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000343362303649480375 +/- 4.53e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5042722426,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5042722426,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 65,
+    "all_large": {
+      "ordinal": 5052830098,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1982,
+        1983,
+        3795
+      ],
+      "moment_bounds": [
+        "[0.389889367687321 +/- 2.14e-16]",
+        "[0.389915547993924 +/- 1.25e-16]",
+        "[0.437354263558720 +/- 3.30e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329713780753335054 +/- 5.21e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00144553682907462776 +/- 1.13e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5052830098,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5052830098,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 66,
+    "all_large": {
+      "ordinal": 5100307381,
+      "cutoff": 300000,
+      "excess_milliprimes": [
+        3893,
+        2416,
+        1517
+      ],
+      "moment_bounds": [
+        "[0.402124488282512 +/- 4.28e-16]",
+        "[0.377795726609439 +/- 4.97e-16]",
+        "[0.362987631318924 +/- 2.77e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325538274819950942 +/- 3.76e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00122210289911834680 +/- 3.40e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5100307381,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5100307381,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          300000
+        ],
+        "atoms": 49730,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 67,
+    "all_large": {
+      "ordinal": 5172506638,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2198,
+        1792,
+        1559
+      ],
+      "moment_bounds": [
+        "[0.395544313913588 +/- 1.65e-16]",
+        "[0.384915109432734 +/- 3.14e-17]",
+        "[0.378815097994214 +/- 4.84e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0328397512732255615 +/- 3.74e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00146394934186973222 +/- 3.18e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5172506638,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5172506638,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [
+            [
+              5,
+              6
+            ]
+          ],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 68,
+    "all_large": {
+      "ordinal": 5215687879,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2774,
+        2645,
+        2180
+      ],
+      "moment_bounds": [
+        "[0.410624170516967 +/- 3.69e-16]",
+        "[0.407246910965168 +/- 2.56e-16]",
+        "[0.395073068394732 +/- 2.48e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0318975911261693198 +/- 2.74e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000429048377305728523 +/- 4.48e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5215687879,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5215687879,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 69,
+    "all_large": {
+      "ordinal": 5223964525,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2122,
+        1325,
+        1625
+      ],
+      "moment_bounds": [
+        "[0.393554610611753 +/- 1.34e-16]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.380542998230018 +/- 3.05e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329894923040025446 +/- 3.58e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00163063597725618263 +/- 3.54e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5223964525,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5223964525,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [
+            [
+              3,
+              4
+            ]
+          ],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 70,
+    "all_large": {
+      "ordinal": 5263354093,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2036,
+        2723,
+        1898
+      ],
+      "moment_bounds": [
+        "[0.391303104243888 +/- 4.51e-16]",
+        "[0.409288974880209 +/- 1.34e-16]",
+        "[0.387690221932661 +/- 3.80e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329515202434420399 +/- 2.29e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00151967842631997785 +/- 2.50e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5263354093,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5263354093,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 71,
+    "all_large": {
+      "ordinal": 5271402914,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        3672,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.496407512630059 +/- 3.49e-17]",
+        "[0.395159573593363 +/- 1.95e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0323891663158042098 +/- 4.53e-21]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000797707961431196047 +/- 3.75e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5271402914,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5271402914,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 72,
+    "all_large": {
+      "ordinal": 5293550922,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2164,
+        2921,
+        2698
+      ],
+      "moment_bounds": [
+        "[0.394654183489083 +/- 1.64e-16]",
+        "[0.414472675587621 +/- 4.06e-16]",
+        "[0.408634467215132 +/- 7.11e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0326956775750908824 +/- 3.64e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00119895854527638536 +/- 3.13e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5293550922,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5293550922,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 73,
+    "all_large": {
+      "ordinal": 5384075725,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1824,
+        1362,
+        1621
+      ],
+      "moment_bounds": [
+        "[0.416686084705127 +/- 3.64e-16]",
+        "[0.396755727723894 +/- 4.46e-16]",
+        "[0.407928806637616 +/- 6.99e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0315769402924002758 +/- 3.52e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[8.55656203198643723e-5 +/- 3.07e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5384075725,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5384075725,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 74,
+    "all_large": {
+      "ordinal": 5407171877,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1371,
+        3760,
+        3018
+      ],
+      "moment_bounds": [
+        "[0.397143981431321 +/- 6.13e-17]",
+        "[0.500203771102675 +/- 1.72e-16]",
+        "[0.468194409890392 +/- 3.43e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0320751463560657756 +/- 1.15e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000290416516384098896 +/- 2.57e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5407171877,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5407171877,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 75,
+    "all_large": {
+      "ordinal": 5472706879,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1793,
+        2729,
+        1325
+      ],
+      "moment_bounds": [
+        "[0.384941289739337 +/- 1.20e-16]",
+        "[0.409446056719828 +/- 3.38e-16]",
+        "[0.372688906249092 +/- 1.53e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0333335667657570585 +/- 2.37e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00194644784378150270 +/- 2.66e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5472706879,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5472706879,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 76,
+    "all_large": {
+      "ordinal": 5498406968,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        2352,
+        4939
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.439463635540822 +/- 1.27e-16]",
+        "[0.551065006775561 +/- 4.31e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0321972364538147506 +/- 1.52e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000299758682098787678 +/- 1.22e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5498406968,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5498406968,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 77,
+    "all_large": {
+      "ordinal": 5523804123,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1996,
+        1805,
+        4025
+      ],
+      "moment_bounds": [
+        "[0.390255891979764 +/- 2.16e-17]",
+        "[0.385255453418574 +/- 1.78e-16]",
+        "[0.443375734077430 +/- 4.68e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329536479649453119 +/- 1.49e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00141944157999657549 +/- 3.65e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5523804123,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5523804123,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 78,
+    "all_large": {
+      "ordinal": 5604973395,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2135,
+        1414,
+        1760
+      ],
+      "moment_bounds": [
+        "[0.393894954597593 +/- 2.80e-16]",
+        "[0.375018953536767 +/- 3.04e-16]",
+        "[0.384077339621435 +/- 2.10e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329528736893761949 +/- 3.82e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00158103644984504681 +/- 2.55e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5604973395,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5604973395,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 79,
+    "all_large": {
+      "ordinal": 5658602811,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2398,
+        2372,
+        1684
+      ],
+      "moment_bounds": [
+        "[0.400780375234205 +/- 4.73e-16]",
+        "[0.400099687262525 +/- 1.80e-16]",
+        "[0.382087636319601 +/- 4.93e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0324903421371117106 +/- 3.00e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00107672600284160576 +/- 2.06e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5658602811,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5658602811,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 80,
+    "all_large": {
+      "ordinal": 5708120144,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        1595,
+        2381,
+        3492
+      ],
+      "moment_bounds": [
+        "[0.379757589031926 +/- 3.42e-16]",
+        "[0.400335310021953 +/- 2.65e-17]",
+        "[0.429421630657984 +/- 5.06e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0334987051379627295 +/- 3.66e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00198771460419841930 +/- 8.36e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5708120144,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5708120144,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 81,
+    "all_large": {
+      "ordinal": 5732519200,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1816,
+        1325,
+        1976
+      ],
+      "moment_bounds": [
+        "[0.416340970298526 +/- 7.22e-17]",
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.423243258430555 +/- 3.56e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0315613486263967126 +/- 3.47e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[3.40222151614527955e-5 +/- 4.18e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5732519200,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5732519200,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 82,
+    "all_large": {
+      "ordinal": 5746828085,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2042,
+        1325,
+        3968
+      ],
+      "moment_bounds": [
+        "[0.391460186083506 +/- 7.82e-17]",
+        "[0.372688906249092 +/- 1.53e-16]",
+        "[0.441883456601054 +/- 7.35e-17]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0329408909812713450 +/- 3.02e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00142883290430358740 +/- 9.49e-22]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5746828085,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5746828085,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 83,
+    "all_large": {
+      "ordinal": 5818825987,
+      "cutoff": 100000,
+      "excess_milliprimes": [
+        2306,
+        1345,
+        1450
+      ],
+      "moment_bounds": [
+        "[0.398371787026721 +/- 3.60e-16]",
+        "[0.373212512381154 +/- 3.89e-16]",
+        "[0.375961444574478 +/- 1.29e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0327397000573395753 +/- 3.46e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.00138637173162959178 +/- 2.01e-21]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 5818825987,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 5818825987,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          100000
+        ],
+        "atoms": 18628,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  },
+  {
+    "index": 84,
+    "all_large": {
+      "ordinal": 11896671922,
+      "cutoff": 30000,
+      "excess_milliprimes": [
+        1325,
+        1993,
+        2356
+      ],
+      "moment_bounds": [
+        "[0.395159573593363 +/- 1.95e-16]",
+        "[0.423976626544583 +/- 3.05e-16]",
+        "[0.439636192744123 +/- 1.56e-16]"
+      ],
+      "endpoints": [
+        {
+          "temp_denominator": 15,
+          "outward_clearance": "[0.0325502446677683708 +/- 2.32e-20]"
+        },
+        {
+          "temp_denominator": 21,
+          "outward_clearance": "[0.000959496172636857443 +/- 3.87e-23]"
+        }
+      ]
+    },
+    "finite": [
+      {
+        "ordinal": 11896671922,
+        "temp_denominator": 15,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [
+            [
+              2,
+              2
+            ]
+          ],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      },
+      {
+        "ordinal": 11896671922,
+        "temp_denominator": 21,
+        "cutoff": [
+          2,
+          30000
+        ],
+        "atoms": 6420,
+        "runs": {
+          "positive": [],
+          "negative": [],
+          "uncertain_positive": [],
+          "uncertain_negative": []
+        }
+      }
+    ]
+  }
+]
