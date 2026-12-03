@@ -1224,12 +1224,14 @@ python3 ch39-proton-all-vacua-floor.py
 
 ## 统一问题研究图谱
 
+**原四问均开放（0/4）。** 验收要求是由同一微观作用同时推出四问，且不使用事后拟合。图中 [1]–[4] 记录指定模型内的书面推导与精确算术或 Arb 区间证书。Lean 内核验证的范围以各冻结声明为准。[十九点贝伦德壳与双钟源码][map-shell]
+
 **Q1 与 Q4 的共同标尺。** 在归一化的固有时 Laplace 混合律下，全部实际零点高度的线性取样唯一确定概率律。平方取样即使覆盖全部实际零点，也存在保持样本完全相同的正密度族，其两项裸热谱矩可局部独立变化。若真实律只有有限个原子，两种完整取样都能识别它。实际素数相位如何从同一作用给出 Laplace 读数仍待推导。[书面证明、首十零点 Arb 复算及全尾界](replay/ch39-full-zeta-cutoff-sampling.md)
 
 ~~~text
 实际黎曼零点高度 × 十九点贝伦德壳上的两条弧差
 |
-+-- 规范与希格斯   秩五谱可在高能窗交汇。若体希格斯 ≤ 130 GeV、KK 标尺 ≥ 10^16 GeV，
++-- Q1 规范与希格斯   秩五谱可在高能窗交汇。若体希格斯 ≤ 130 GeV、KK 标尺 ≥ 10^16 GeV，
 |                 一圈尖阈值在 1 TeV 至 10^15 GeV 无交点
 |                 秩五另加完整规范与希格斯塔时，任意 KK 标尺在原高能窗均无一圈交点（h ≤ 130 GeV）
 |                 秩九谱可兼得轻内动量和交汇，所得能量约 1.27 × 10^10 GeV。其正几何质量单独给出 v = 0（正四次项）
@@ -1247,8 +1249,8 @@ python3 ch39-proton-all-vacua-floor.py
 |                 外支第 2,852,211,511 枚固定自身双钟，可调顶初值使三规范精确交汇。第 1,665,780,304 枚全顶带排除
 |                 固定顶和电弱中心时，两枚外支均可在原边际带内分别调强输入，各有唯一交点，所需强输入相距逾 7.44649 × 10^-6
 |                 原两档物质势的五循环绕行下界为 6.45261。真实等权双素数 609 路由排除低角正支与两枚外支
-|                 待解：从原作用同时推出 10^13 至 10^17 GeV 交点和希格斯极点质量
-+-- 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
+|                 待解　两圈重阈值须使三支在 10^13 至 10^17 GeV 交汇，并给出希格斯极点质量与电弱尺度
++-- Q2 手征与三代     给定荷三，自对偶联络在每个平坦扭转下恰有三个同手征零模
 |                 首枚实际零点的贝伦德弧首钟沿五步循环给出五点，稳定秩二丛的荷为 5 − 2 = 3
 |                 第 2–257 枚实际零点和平滑中点全都给三代，8 个编号跨过固定的行列式余量阈值
 |                 首钟趋整周时，三单位荷集中于原点，短线的带荷端点最低平方质量为 7/40 个 KK 标尺平方
@@ -1259,8 +1261,9 @@ python3 ch39-proton-all-vacua-floor.py
 |                 十三格的指定表示另有净指标 +3
 |                 609 壳保留有标号路由且传播对全 S29 等变时，任取内部分次至少留 22,406,631,069,732,323 维核
 |                 内部指标 +1 至少多留 16 维且可达。物理分次与局域算子仍待确定
-|                 待解：从主联络选定拓扑荷，并在相互作用四维格点排除镜像
-+-- 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
+|                 [1] 共同相位热模型在 β = 1、耦合绝对值超过临界值时，三通量在正整数扇区唯一胜出
+|                 待解　从作用选定拓扑荷，在相互作用四维格点得到恰三代且排除镜像
++-- Q3 汤川与质子     在稳定三代块上，轻体希格斯的单平面波顶角与夸克层级要求额外轻谱
 |                 秩五轻谱有弱混合反常，保留的味群限制单重子数破坏算符
 |                 等权双素数的正双投影把下型质量层级、CP 与 609 角盒的路由自由能差联系起来
 |                 第 8,533,062,591 枚两素数钟固定时，整片 1 TeV CKM 四角盒及独立质量差比盒内可逐输入反演六个严格正振幅
@@ -1288,16 +1291,19 @@ python3 ch39-proton-all-vacua-floor.py
 |                 两个新短线窗与精确质量/CP 相对钟在高度 10^12 内无实际零点命中
 |                 两枚高编号见证在所验有限高度窗排除正对称单调核及连续均匀高度的最近零点核
 |                 三通量的完整磁平移禁单次 QQQL。七权常曲率分裂只共享 C3，费米约束后每个手征方向容许 19 个算符
-|                 待解：从同一作用推出质量比、混合角、选择定则与寿命
-+-- 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
+|                 [2] 共同单三重态保持 C3 协变时 J = 0。首零点指定混合空间与质量矩阵给 J > 0
+|                 [3] 单位边权全图保留自由极点，共用质量平方标尺时直接读出的质量比 < 26.18
+|                 待解　从作用推出质量层级、混合和 CP、重子数选择定则与质子寿命
++-- Q4 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
 |                 静态光滑四环面：混合零能量条件排除正外部曲率。荷三固定路径味场也排除平直外部
 |                 纯 SU(2) 荷三在任何平坦四环面均无法满足该方程所需的常能量密度
 |                 两对四球的形状权比受同一正质量谱约束
 |                 原六枚全顶带规范候选在指定壳统计与三项局部幂次下均无 Minkowski 或 dS 联合极小
 |                 固定中性磁线的正谱对数可在指定辅助背景下给角度、素数相位及半径的联合局部极小
 |                 指定路由相对熵时，21 源在 6.8 纳周带内唯一均分给 29 汇，有限随机路由有统一值误差界
-                  待解：无质量自旋二传播子、牛顿常数与真空能的非循环标定
-+-- 十九点迹算术   原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
+                  待解　四维无质量自旋二传播子、牛顿常数、不输入哈勃半径的真空能标度
++-- 十九点迹算术   [4] 固定极点后的 36 个谱比窗中，只有 11、17、19 对应的 3 窗含素数幂
+                  原非零差角的多素数连续相位最优值无法被实际零点精确同时取得
                   同两力下，742 个独立十九态因子为锐阈值。固定 609 位点时，194 个不相交对为锐阈值
                   等距有限阶梯需 1920 个独立占据模，1920 模每模至多 248 层时不足。二层费米占据的锐阈值为 4618 模
                   高度 3×10^9 内，两支原选角窄盒的四个有号闭窗均无实际零点，覆盖前 9,064,192,826 枚计重编号
@@ -1310,6 +1316,22 @@ python3 ch39-proton-all-vacua-floor.py
                   固定正宽相位邻域有正自然密度，单素数精确命中仍待检验
                   等权标签配分发散，固定泊松制备有可认证的有限最大质量搜索截止
 ~~~
+
+- [1] Q2 的常曲率热模型对共同相位取均匀测度。β = 1 时，临界耦合在 (458.0375, 458.0378) 内。耦合与测度由模型指定。[推导][map-flux] · [有理区间证书][map-flux-receipt]
+- [2] Q3 的单三重态含三个互异的旋转字符。改取 11、17、19 三个能带的各一条 C3 不变线，在首枚实际零点用指定的两组磁拉普拉斯压缩作质量平方矩阵，得到 J ≈ 4.69026 × 10⁻⁶。[单三重态证明][map-cp] · [首零点推导][map-mix] · [区间证书][map-mix-receipt]
+- [3] Q3 的全图上界适用于荷 −4、2 及带钟边的任意酉因子，保留原零钟边的 Berry 输运。共用正标尺令质量平方正比于本征值时，原问要求的 10⁵ 层级超出此范围。[精确谱界与复算输出摘要][map-mass] · [归档复算包][map-archive]
+- [4] 算术的 36 → 3 使用半宽 2⁻¹⁵ 的固定窗。三个素数都在窗中心。精确素数算子计入正反跃迁后的秩为 18。[显式公式与尾界][map-windows] · [逐窗证书][map-windows-receipt]
+
+[map-shell]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-shell-clock-holonomy.py
+[map-flux]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-flux-origin-integral.md
+[map-flux-receipt]: https://github.com/the-omega-institute/trureturing-experiments/blob/fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8/experiments/ch39-omega-research/replay/ch39-flux-origin-integral.json
+[map-cp]: https://github.com/the-omega-institute/trureturing-experiments/blob/22dfb2e3a1553b338723d3cb5733745eda4dd248/experiments/ch39-omega-research/replay/ch39-grounded-triplet-cp.md
+[map-mix]: https://github.com/the-omega-institute/trureturing-experiments/blob/9af2f66a4c4e44ba0744eb4dfc1eabde04c693cb/experiments/ch39-omega-research/replay/ch39-mixed-prime-family-direct-mass.md
+[map-mix-receipt]: https://github.com/the-omega-institute/trureturing-experiments/blob/9af2f66a4c4e44ba0744eb4dfc1eabde04c693cb/experiments/ch39-omega-research/replay/ch39-mixed-prime-family-direct-mass.json
+[map-mass]: https://github.com/the-omega-institute/trureturing-experiments/blob/8d55834530d485526cdda963bcd9c26ab7b2b307/experiments/ch39-omega-research/replay/%E4%B8%8E%E9%92%9F%E6%97%A0%E5%85%B3%E7%9A%84%E5%8D%81%E4%B9%9D%E7%AB%99%E5%8E%9F%E5%A3%B3%E8%B0%B1%E5%AE%BD%E4%B8%8A%E7%95%8C.md#单位边权下的精确谱界与质量比
+[map-archive]: https://github.com/the-omega-institute/trureturing-experiments/blob/8d55834530d485526cdda963bcd9c26ab7b2b307/experiments/ch39-omega-research/ch39-omega-math-replay.zip
+[map-windows]: https://github.com/the-omega-institute/trureturing-experiments/blob/0f66ffb57accee8b1a209ce261d3259de86f0de1/experiments/ch39-omega-research/replay/ch39-grounded-shell-prime-transitions.md
+[map-windows-receipt]: https://github.com/the-omega-institute/trureturing-experiments/blob/0f66ffb57accee8b1a209ce261d3259de86f0de1/experiments/ch39-omega-research/replay/ch39-grounded-shell-prime-transitions.json
 
 [双点维数、精确整数阈值和适用范围](replay/ch39-routed-two-reading-state-bound.md) · [Arb 复算](replay/ch39-routed-two-reading-state-bound.py) · [复算包](ch39-omega-math-replay.zip)
 
