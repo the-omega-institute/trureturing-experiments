@@ -1,0 +1,68 @@
+{
+  "star": {
+    "simplices": 120,
+    "free_squared_edges": 30,
+    "interior_hinges": 150,
+    "hessian_rank": 26,
+    "displacement_rank": 4,
+    "weighted_gradient_zero": true,
+    "weighted_mixed_probe_over_sqrt5": "-1/5"
+  },
+  "continuum_before_bare_stiffness": {
+    "symbol_terms": 635,
+    "zero_momentum_gapped_rank": 5,
+    "static_density": 10,
+    "TT_plus": 20,
+    "TT_cross": 20,
+    "TT_cross_pairing": 0,
+    "null_probe_matrix": [
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        20
+      ]
+    ],
+    "null_probe_matrix_rank": 2
+  },
+  "cross_branch_before_bare_stiffness": {
+    "cross_finite_pole_limit": 20,
+    "cross_finite_residue_q_squared_coefficient": "-1/15"
+  },
+  "first_actual_zero": {
+    "ordinal": 1,
+    "height_ticks_2^-44": [
+      248660714380081,
+      248660714380082
+    ],
+    "source_bare_factor_ticks_1e-23": [
+      1893474107205243,
+      1893476726018194
+    ],
+    "bare_stiffness": [
+      "4.3582e-6",
+      "4.3584e-6"
+    ],
+    "W": [
+      "0.00045977",
+      "0.00045979"
+    ],
+    "W_P19": [
+      "0.00037716",
+      "0.00037718"
+    ],
+    "common_TT_residue": [
+      "4588950",
+      "4588980"
+    ]
+  }
+}
