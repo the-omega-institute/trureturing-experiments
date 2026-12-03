@@ -1,0 +1,16 @@
+{
+  "angle_nanoturns": [
+    "93.405",
+    "93.4153"
+  ],
+  "log_scale": [
+    "-.001",
+    ".001"
+  ],
+  "dimensionless_difference_lower": "[41.02328216191381 +/- 2.17e-15]",
+  "normalized_radial_force_difference_lower": "[1.401953882881493e-13 +/- 3.53e-29]",
+  "prime_phase_tests": [
+    "aligned with the positive arm",
+    "opposite to the positive arm"
+  ]
+}
