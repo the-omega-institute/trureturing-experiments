@@ -1,0 +1,13 @@
+{
+  "connection_holonomies": 40,
+  "faithful_common_translations": 4,
+  "independent_relative_characters": 36,
+  "pivot_rows_zero_based": [
+    9,
+    8,
+    16,
+    20
+  ],
+  "largest_number_of_elementary_loops": 3,
+  "finite_translation_kernel_order": 1
+}
