@@ -163,6 +163,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 固定电荷角力能否在同一实际零点给出精确规范交汇和两方向非负能稳定？ | 第 2852211511 枚的正外角上，标定正四形式强度及两个局部系数，二维 Hessian 行列式严格为正。 | [模型与正定证明](replay/ch39-outer-four-form-stable-crossing.md) · [逐项区间](replay/ch39-outer-four-form-stable-crossing.json) |
 | 外支精确交点允许所有非增素数份额同时变分时还稳定吗？ | 第 2852211511 枚在一个角和半径邻域内唯一选中纯 2，RH 十六谐波界控制任意长前缀。 | [全份额稳定](replay/ch39-outer-four-form-prime-selection.md) · [前缀证书](replay/ch39-outer-four-form-prime-selection.json) |
 | 外支规范交点能在所有整数电荷中选出稳定支吗？ | 半整数偏置选中电荷 1，电荷能隙超过 1.7311×10⁻¹⁴，同时保持角与半径正定以及纯素数 2 的选择。 | [全整数电荷](replay/ch39-outer-half-flux-selection.md) · [区间证书](replay/ch39-outer-half-flux-selection.json) |
+| 紧致角的整数绕数能保留外支稳定吗？ | 在四角环面，沿短线且无横向力的原始线性耦合给绕数 2，半偏置选出电荷 1，角与半径联合稳定。 | [整绕数与耦合](replay/ch39-outer-unit-winding-charge.md) · [数值界](replay/ch39-outer-unit-winding-charge.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
 | 84 个指定实际零点在所有整数平方预算上能否进入第一规范盒？ | 逐实际编号连接前三个素数谐波的 RH 上界与有限事件，认证 6 个命中编号。 | [全截止普查](replay/ch39-square-budget-ordinal-census.md) · [逐编号数据](replay/ch39-square-budget-ordinal-census.json) |
 | 两枚等权素数能在实际零点上共同给出角真空与精确规范交点吗？ | 素数 2 和 3 各一份，在第 4,677,296,508 枚零点选中负角并通过原两钟容差，允许顶带内有精确三支交点。三枚等权素数亦有实际见证。 | [等权素数与共同能标](replay/ch39-equal-prime-thermal-crossings.md) · [全闭盒证书](replay/ch39-equal-prime-thermal-crossings.json) |
