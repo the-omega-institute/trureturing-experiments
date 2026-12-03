@@ -162,6 +162,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 三支低能规范输入与顶输入都可动时，两个素数壳真空能否共用精确规范交点条件？ | 整个四维输入闭盒内，两枚各选能标时至少一枚的逆耦合极差超过 0.0000114269。 | [四项输入的变分比较](replay/ch39-equal-prime-common-gauge-inputs.md) · [有向残差证书](replay/ch39-equal-prime-common-gauge-inputs.json) |
 | 高度二十亿内两种等权处方的双钟命中能否共用低能条件？ | 三个编号各自可以精确交汇，任两枚都不能共用四项输入精确交汇，三枚可以同时通过原容差。 | [完整分类](replay/ch39-equal-prefix-common-input-census.md) · [三个比较](replay/ch39-equal-prefix-common-input-census.json) |
 | 第三个低高度双钟命中放开非增素数份额后是否保留？ | 局部曲率超过 1.63165，前两枚等权在全部非增份额上唯一胜出。 | [曲率与全前缀比较](replay/ch39-local-curvature-third-prime-ground.md) · [有限证书](replay/ch39-local-curvature-third-prime-ground.json) |
+| 三个角真空的两两分离需要多细的素数相位读数？ | 每个坐标取 17 位二进小数，六个整数符号给出三个严格分离的角盒。 | [有理包围](replay/ch39-three-ground-finite-separation.md) · [实际零点格](replay/ch39-three-ground-dyadic-cells.json) |
 | 两种预选等权素数热迹在二十亿高度内还有哪些实际双钟角命中？ | 全部绕数、原两钟容差、全第一规范盒与两种角符号的穷举证书。 | [实际编号普查](replay/ch39-equal-label-zero-census.md) · [计重](replay/ch39-equal-label-zero-census.json) |
 | 通过双钟的八素数真空能否在原顶带精确交汇？ | 八枚素数的十二份整数标签通过规范容差，第一、第三支相等时另一规范差在全顶带有确定的负号。 | [完整角与规范残差](replay/ch39-square-clock-gauge-flow.md) · [分段流](replay/ch39-square-clock-gauge-flow.json) |
 | 连阈值和份额也由标签热迹的能量选择时，能否保持精确交点？ | 在所有按素数大小非增的有限份额中，两枚实际零点分别唯一选中最初两枚、三枚等权素数，保留精确交汇，并有到其他等权前缀的能隙。 | [全前缀变分与稳定性](replay/ch39-monotone-label-energy-selection.md) · [能量区间](replay/ch39-monotone-label-energy-selection.json) |
