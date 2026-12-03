@@ -1304,6 +1304,7 @@ python3 ch39-proton-all-vacua-floor.py
 |                 [3] 单位边权全图保留自由极点，共用质量平方标尺时直接读出的质量比 < 26.18
 |                 待解　从作用推出质量层级、混合和 CP、重子数选择定则与质子寿命
 +-- Q4 引力与尺度     普通八维 Einstein–Yang–Mills 的纯内自对偶四环面只容许负外部曲率
+|                 裸正 Dirac 完整热迹沿整体度量缩放严格增加，排除尺度可变的紧致欧氏乘积驻点
 |                 静态光滑四环面：混合零能量条件排除正外部曲率。荷三固定路径味场也排除平直外部
 |                 纯 SU(2) 荷三在任何平坦四环面均无法满足该方程所需的常能量密度
 |                 两对四球的形状权比受同一正质量谱约束
@@ -3877,6 +3878,8 @@ python3 ch39-heldout-schur-threshold.py
 ## 同一四维正热迹的 Higgs 与引力变分
 
 在共同质量平方平移 $Q(s)=Q_0+sI$ 下，任意归一正 Laplace 法给出严格下降的固定平直 Jordan 势和严格增加的 Einstein 势。动态度量的唯一有限 Higgs 极小为对称点。独立场无关 EH 常数至多引入径向最大值。第 35 枚实际零点的十八站内部块在两种质量平方约定下均有有限区间及精确有理 Hankel 证书。结论限于裸局域作用的常数标量与线性曲率阶。[书面推导与复算](replay/ch39-common-shift-higgs-frames.md)
+
+固定联络、内部质量与正固有时混合时，完整 Dirac 热迹沿整体度量缩放严格增加。非零外部模式即给严格正导数，故裸作用没有允许整体缩放的紧致欧氏驻点。第 35 枚实际 ζ 零点的十九点壳在圆四球上有两种质量约定的全尾区间证书。[精确尺度证明](replay/ch39-exact-heat-metric-dilation.md) · [有理及 Arb 复算](replay/ch39-exact-heat-metric-dilation.py)
 
 
 <!-- ch39-nonuniform-einstein-minimum -->
