@@ -1,0 +1,103 @@
+{
+  "physical_slope_ratio_upper_ticks": 997029800899327,
+  "worst_spread_lower_ticks": 11426967260,
+  "maximum_common_crossing_angle_gap_ticks_1e18": 603781,
+  "tick_denominator": 1000000000000000,
+  "physical_window_gev": [
+    10000000000000,
+    1000000000000000
+  ],
+  "initial_gauge_boxes": [
+    [
+      "0.467426",
+      "0.467480"
+    ],
+    [
+      "0.63808",
+      "0.63814"
+    ],
+    [
+      "1.0553",
+      "1.0613"
+    ]
+  ],
+  "initial_top": [
+    "0.8573",
+    "0.8659"
+  ],
+  "angle_domain_nanoturns": [
+    "2.230",
+    "2.241"
+  ],
+  "ordinals": [
+    4677296508,
+    5172506638
+  ],
+  "angle_difference_ticks": [
+    1149409999988,
+    1151340000011
+  ],
+  "heat_tail": {
+    "minimum_heat_parameter": 400,
+    "scalar_heat_tail_upper": "8.4e-172",
+    "dirac_heat_tail_upper": "1.1e-20",
+    "gauge_row_forcing_in_1e-24_ticks": [
+      4667,
+      5093,
+      5274,
+      7893,
+      5530
+    ],
+    "gauge_row_heat_coefficient_norm_upper": [
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    "top_row_direct_forcing": 0
+  },
+  "whole_rectangle": {
+    "full_root_time_ticks": [
+      26609472204276909,
+      26639670555444398
+    ],
+    "full_root_scale_gev": [
+      360036824551424,
+      371075202584576
+    ],
+    "full_D12_faces_ticks": [
+      [
+        22637997280267,
+        48585898380300
+      ],
+      [
+        -48634840134427,
+        -22686939034394
+      ]
+    ],
+    "full_residual_ticks": [
+      -83515529522230,
+      82798401524683
+    ],
+    "truncated_angle_derivative_ticks": [
+      39709800804832,
+      42667106849249
+    ],
+    "truncated_D12_angle_ticks": [
+      -31090757546628,
+      -29038783048323
+    ],
+    "truncated_D23_angle_ticks": [
+      10954164265479,
+      11845185063432
+    ],
+    "full_window_D12_rate_upper_ticks": -852536922343731,
+    "full_residual_error_upper_ticks": 12
+  },
+  "signed_residual_second_minus_first_ticks": [
+    45639988309,
+    49124346834
+  ],
+  "sensitivity_source_sha256": "c1772a8fd00410330cda1f02c787f609f1fe378992de8771220c73968c37ba7f"
+}
