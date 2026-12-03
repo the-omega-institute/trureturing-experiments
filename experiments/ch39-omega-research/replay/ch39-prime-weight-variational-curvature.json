@@ -1,0 +1,100 @@
+{
+  "temperature": "29/15",
+  "nt_box": [
+    "2.230",
+    "2.241"
+  ],
+  "rows": [
+    {
+      "ordinal": 42323868196,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.89806423943071e-17 +/- 1.94e-32]"
+    },
+    {
+      "ordinal": 60960434737,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[5.28412761649915e-17 +/- 5.56e-33]"
+    },
+    {
+      "ordinal": 119074027045,
+      "second_prime": 5,
+      "transfer_curvature_magnitude_lower": "[2.29345037133039e-18 +/- 4.96e-33]"
+    },
+    {
+      "ordinal": 169612017289,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[2.00597392765146e-18 +/- 2.09e-33]"
+    },
+    {
+      "ordinal": 195314033188,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.14462145805285e-16 +/- 1.96e-31]"
+    },
+    {
+      "ordinal": 210620151184,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.38650689982854e-17 +/- 2.69e-32]"
+    },
+    {
+      "ordinal": 258921819101,
+      "second_prime": 5,
+      "transfer_curvature_magnitude_lower": "[1.13859196799414e-16 +/- 6.13e-32]"
+    },
+    {
+      "ordinal": 311835866440,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[2.25508308438052e-17 +/- 1.30e-33]"
+    },
+    {
+      "ordinal": 398475977121,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[7.82422588298019e-17 +/- 3.28e-32]"
+    },
+    {
+      "ordinal": 446319442660,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[6.32740753508182e-17 +/- 4.91e-32]"
+    },
+    {
+      "ordinal": 477112066224,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.48160383574473e-17 +/- 1.32e-32]"
+    },
+    {
+      "ordinal": 492103122887,
+      "second_prime": 5,
+      "transfer_curvature_magnitude_lower": "[1.42608197000911e-16 +/- 3.63e-31]"
+    },
+    {
+      "ordinal": 560115934134,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[9.34560138250598e-18 +/- 3.18e-33]"
+    },
+    {
+      "ordinal": 565829494247,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.25930342514345e-16 +/- 5.29e-32]"
+    },
+    {
+      "ordinal": 591182781018,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[7.31973806550117e-17 +/- 1.27e-32]"
+    },
+    {
+      "ordinal": 633825057247,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[1.35355693662735e-16 +/- 3.38e-31]"
+    },
+    {
+      "ordinal": 656368511593,
+      "second_prime": 3,
+      "transfer_curvature_magnitude_lower": "[2.20638331345389e-17 +/- 4.15e-32]"
+    },
+    {
+      "ordinal": 711188236716,
+      "second_prime": 5,
+      "transfer_curvature_magnitude_lower": "[1.28493475036269e-16 +/- 4.28e-31]"
+    }
+  ],
+  "uniform_lower": "[2.00597392765146e-18 +/- 2.10e-33]"
+}

@@ -148,6 +148,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 只用两个几何钟给校准位移开列候选，能有正密度的精确驻点吗？ | 在固定光滑壁片上，紧图且每个双钟读数对应至多可数个位移时，命中密度为零。读取合成素数相位后，一条确定的首次到达规则可实现既有正密度构造。 | [可测性、适用域与响应差](replay/ch39-clock-phase-feedback.md) · [复算](replay/ch39-clock-phase-feedback.py) |
 | 高于二十亿后，仅用素数 2 能否给出实际编号上的稳定短线角？ | 指定平坦背景上有 18 个不同编号的严格证书，所找到的最小编号为 42,323,868,196；同一校准满足两钟容差。 | [编号与适用条件](replay/ch39-high-single-prime-search.md) · [直接复算](replay/ch39-high-single-prime-search.py) |
 | 能否让短线角极小与精确规范交点重合？ | 第一盒中，两素数的一个可调实份额足够。十八枚有限编号有固定背景夹逼；另有正下密度编号能以共同钟速选出光滑背景。 | [同角同能标的证明](replay/ch39-first-crossing-prime-mixing.md) · [复算](replay/ch39-first-crossing-prime-mixing.py) |
+| 若素数权重也须由原壳势变分选定，内部混合能稳定吗？ | 不同相位间的权重转移严格凹。即使有限计数，一次转移也能降能，十八组调权见证均失去联合极小性。 | [权重变分与曲率下界](replay/ch39-prime-weight-variational-curvature.md) · [区间复算](replay/ch39-prime-weight-variational-curvature.py) |
 | 顶初值与素数权全部预选后，可达到哪些规范精度？ | 对每个正容差，正下密度的实际编号能选到光滑背景、精确短线角极小及容差内规范交汇。对全顶带另有三十段有限证书。 | [固定输入的任意精度](replay/ch39-preset-top-gauge-residual.md) · [区间复算](replay/ch39-preset-top-gauge-residual.py) |
 | 全部输入预选而共用钟允许有界周移时，精确交汇的编号有多常见？ | 精确角驻点与严格三耦合交汇的共同命中密度为零；逐步收紧容差时上密度趋零。 | [正则性与有界校准证明](replay/ch39-bounded-clock-exact-crossing-density.md) |
 | 把全部壳权固定给素数 2 后能否在极小角精确交汇？ | 原顶带两个端面在整个绝对角段异号。存在正下密度的光滑自洽编号，各可选带内顶初值。 | [单素数与顶输入带](replay/ch39-single-prime-exact-crossing.md) · [区间证书](replay/ch39-single-prime-exact-crossing.json) |
