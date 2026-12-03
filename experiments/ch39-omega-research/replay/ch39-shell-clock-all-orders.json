@@ -1,0 +1,49 @@
+{
+  "ordinal": 2852211511,
+  "original_nanoturns": "[93.4152325954770750 +/- 2.27e-17]",
+  "outside_nanoturns": "[93.4232325954770750 +/- 2.27e-17]",
+  "results": [
+    {
+      "t_at_least": 10,
+      "absolute_error": "1e-16",
+      "row_sum_bound": "[0.525638132593 +/- 4.55e-13]",
+      "marked_row_sum_bound": "[0.00181599719424 +/- 2.45e-15]",
+      "finite_orders": [
+        3,
+        31
+      ],
+      "finite_upper": "[1.79294091861e-16 +/- 3.46e-28]",
+      "tail_begins": 32,
+      "tail_upper": "[6.40955358319e-21 +/- 2.15e-33]",
+      "upper_over_all_orders": "[1.79294091861e-16 +/- 3.46e-28]"
+    },
+    {
+      "t_at_least": 15,
+      "absolute_error": "1e-20",
+      "row_sum_bound": "[0.0885730373875 +/- 3.02e-14]",
+      "marked_row_sum_bound": "[1.83541392301e-5 +/- 1.13e-17]",
+      "finite_orders": [
+        3,
+        31
+      ],
+      "finite_upper": "[3.12175305514e-21 +/- 3.42e-33]",
+      "tail_begins": 32,
+      "tail_upper": "[6.86280299718e-47 +/- 3.42e-60]",
+      "upper_over_all_orders": "[3.12175305514e-21 +/- 3.42e-33]"
+    },
+    {
+      "t_at_least": 19,
+      "absolute_error": "1e-24",
+      "row_sum_bound": "[0.0238324631776 +/- 4.62e-14]",
+      "marked_row_sum_bound": "[4.25812529253e-7 +/- 1.68e-19]",
+      "finite_orders": [
+        3,
+        31
+      ],
+      "finite_upper": "[3.83153772091e-25 +/- 8.98e-38]",
+      "tail_begins": 32,
+      "tail_upper": "[3.37190337571e-66 +/- 2.09e-78]",
+      "upper_over_all_orders": "[3.83153772091e-25 +/- 8.98e-38]"
+    }
+  ]
+}
