@@ -1,0 +1,10 @@
+{
+  "ordinal": 2852211511,
+  "single_cell_angular_block_lower": "[2.0056413749808424 +/- 2.36e-17]",
+  "mixed_block_at_reflection_center": 0,
+  "radial_lower": "[4.7248001496113112e-14 +/- 4.28e-31]",
+  "threshold_lower": "[41626079955.065546 +/- 1.67e-7]",
+  "threshold_upper": "[3947167581352019.0 +/- 0.0219]",
+  "independent_signs_stable_for_every_positive_integer_cell_count": true,
+  "remaining_calibrated_local_coefficients": 2
+}

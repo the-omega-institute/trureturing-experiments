@@ -172,6 +172,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 外支的五维真空能由同一套相位无关系数在正密度零点上精确命中吗？ | 两余数热迹下只有小于 164 的素数可胜出；共同角力的精确驻点落在联合相位 Haar 零测集，实际零点命中密度为零。 | [固定作用的密度限制](replay/ch39-outer-common-action-density.md) · [统一角力差](replay/ch39-outer-common-action-density.json) |
 | 共同作用的角驻点只要求有限精度时，多少实际零点能进入？ | 角力容差 10⁻¹⁸ 时，整个外角与首钟盒内的条件上密度小于 0.000728；给出随容差的平方根界。 | [有限精度界](replay/ch39-outer-fixed-force-precision.md) · [十三相位段](replay/ch39-outer-fixed-force-precision.json) |
 | 允许强度读取任意有限素数相位，能否正密度命中差钟角？ | 当强度只读取首钟与这些相位时，每一候选支的外带短线曲率大于 3.75678，精确命中密度为零。 | [相位反馈限制](replay/ch39-outer-phase-feedback-density.md) · [有限精度线性界](replay/ch39-outer-phase-feedback-density.json) |
+| 明确读取差钟后，角力需要四个拟合强度吗？ | 两个等权反射背景同时抵消四个角力。独立单元保留五维正定；共用符号达到有限临界数会失稳。 | [有限反射与五维真空](replay/ch39-clock-reflected-sign-vacuum.md) · [秩一判据](replay/ch39-clock-reflected-sign-vacuum.json) |
 | 在已知正外角带内，差钟至少要提供几位才能普遍补偿短线力？ | 角力容差 10⁻¹⁸ 时，至少 26 位；29 位等分和中点标定足够。 | [有限位数](replay/ch39-outer-angle-readout-bits.md) · [区间证书](replay/ch39-outer-angle-readout-bits.json) |
 | 作用强度自身舍入后二进预算怎样分配？ | 在具名外支零点，44 位角与 60 位力读数、72 位强度足以让五个力残差小于 10⁻¹⁸，并保留正定 Hessian。 | [五个有限读数](replay/ch39-finite-four-force-readout.md) · [区间预算](replay/ch39-finite-four-force-readout.json) |
 | 放开紧化形状后，原标量场对九个剪切方向各给出什么曲率？ | 同一交点的标量一圈势恰有四负五正；其余扇区须在一个四维子空间逐方向补足 0.18795。 | [形状惯性](replay/ch39-outer-scalar-shape-trace.md) · [有理格和与误差](replay/ch39-outer-scalar-shape-trace.json) |
