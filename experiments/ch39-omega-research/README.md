@@ -3863,3 +3863,8 @@ python3 ch39-heldout-schur-threshold.py
 ## 同一四维正热迹的 Higgs 与引力变分
 
 在共同质量平方平移 $Q(s)=Q_0+sI$ 下，任意归一正 Laplace 法给出严格下降的固定平直 Jordan 势和严格增加的 Einstein 势。动态度量的唯一有限 Higgs 极小为对称点。独立场无关 EH 常数至多引入径向最大值。第 35 枚实际零点的十八站内部块在两种质量平方约定下均有有限区间及精确有理 Hankel 证书。结论限于裸局域作用的常数标量与线性曲率阶。[书面推导与复算](replay/ch39-common-shift-higgs-frames.md)
+
+
+<!-- ch39-nonuniform-einstein-minimum -->
+
+同一归一正热迹的线性曲率截断中，手选非均匀正 Yukawa 耦合与两点热时律给出 Einstein 势非零径向严格局部极小。有理数证书在极小点给出 $45<Rt_{\max}<47$ 及 $862\pi<\Lambda G<904\pi$。四问的共同原生作用仍待推导。[书面证明](replay/ch39-nonuniform-einstein-minimum.md) · [有理复算](replay/ch39-nonuniform-einstein-minimum.py)
