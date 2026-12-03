@@ -1,0 +1,17 @@
+{
+  "ordinal": 2852211511,
+  "fixed_volume_shears": 9,
+  "diameter": 12,
+  "near_count": 122460,
+  "scalar_components": 168,
+  "near_inverse_fourth_sum": "[37.483133956275886 +/- 1.47e-17]",
+  "negative_trace_magnitude_lower": "[0.66772694934804734 +/- 9.08e-19]",
+  "four_negative_subspace_upper": "[-0.18795715386409531 +/- 4.41e-18]",
+  "five_positive_subspace_lower": "[0.016751439422388895 +/- 3.51e-19]",
+  "reference_curvatures": [
+    "[63.392601396893458 +/- 4.89e-16]",
+    "[-5.7343203699837036 +/- 8.49e-18]"
+  ],
+  "uniform_error_in_reference_units": "[0.092807731395826499 +/- 2.87e-19]",
+  "minimum_shape_eigenvalue_upper": "[-0.074191883260894149 +/- 2.13e-19]"
+}
