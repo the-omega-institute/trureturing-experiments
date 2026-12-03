@@ -1,0 +1,44 @@
+{
+  "ordinal": 2852211511,
+  "signed_band_nanoturns": [
+    "93.405",
+    "93.423"
+  ],
+  "shift_nanoturns": "1/125",
+  "original_nanoturns": "[93.4152325954770750 +/- 2.27e-17]",
+  "outside_nanoturns": "[93.4232325954770750 +/- 2.27e-17]",
+  "sites": 19,
+  "orders": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "indistinguishability": [
+    {
+      "t_at_least": 10,
+      "independent_absolute_error": "1e-16",
+      "max_moment_changes": {
+        "3": "[1.79294091861e-16 +/- 3.46e-28]",
+        "4": "[1.35824097313e-16 +/- 4.63e-28]"
+      }
+    },
+    {
+      "t_at_least": 15,
+      "independent_absolute_error": "1e-20",
+      "max_moment_changes": {
+        "3": "[3.12175305514e-21 +/- 3.42e-33]",
+        "4": "[5.00413581448e-22 +/- 4.52e-34]"
+      }
+    },
+    {
+      "t_at_least": 19,
+      "independent_absolute_error": "1e-24",
+      "max_moment_changes": {
+        "3": "[3.83153772091e-25 +/- 8.98e-38]",
+        "4": "[1.91228525136e-26 +/- 2.17e-38]"
+      }
+    }
+  ]
+}
