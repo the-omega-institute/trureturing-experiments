@@ -1,0 +1,186 @@
+{
+  "evidence": "conditional written proof and directed interval certificate",
+  "cutoff_height": 40000,
+  "full_strip_positive_zero_count": 49395,
+  "slope": "53/50",
+  "intercept_b": "127/100",
+  "cubic_coefficients_ticks_1e-8": [
+    [
+      -4024045270,
+      -4024045269
+    ],
+    [
+      51523172532,
+      51523172533
+    ]
+  ],
+  "target_interval_ticks_1e-8": [
+    894731890,
+    894731893
+  ],
+  "tail_target_interval_ticks_1e-8": [
+    894731891,
+    894731892
+  ],
+  "bare_factor_interval_ticks_1e-23": [
+    1893474107205243,
+    1893476726018194
+  ],
+  "mass_log_cap_interval_ticks_1e-8": [
+    3844861423,
+    3844861514
+  ],
+  "tail_b_at_cutoff_ticks_1e-8": [
+    3029560861,
+    3029560862
+  ],
+  "tail_slack_at_cutoff_ticks_1e-8": [
+    126584935,
+    126584936
+  ],
+  "finite_pointwise_slack_bound_ordinal": 4847,
+  "finite_pointwise_slack_witness_interval_ticks_1e-8": [
+    218817,
+    218918
+  ],
+  "determinant_only_minimum_ordinal": 4847,
+  "determinant_only_slack_witness_interval_ticks_1e-8": [
+    218817,
+    218918
+  ],
+  "rows_with_stronger_mass_cap": 0,
+  "block_first_last_minimum_ordinal_and_enclosure_ticks_1e-8": [
+    [
+      1,
+      4096,
+      2190,
+      [
+        121494869,
+        121494929
+      ]
+    ],
+    [
+      4097,
+      8192,
+      4847,
+      [
+        218817,
+        218918
+      ]
+    ],
+    [
+      8193,
+      12288,
+      8359,
+      [
+        360350799,
+        360351000
+      ]
+    ],
+    [
+      12289,
+      16384,
+      13145,
+      [
+        572737262,
+        572737701
+      ]
+    ],
+    [
+      16385,
+      20480,
+      17456,
+      [
+        707040449,
+        707041180
+      ]
+    ],
+    [
+      20481,
+      24576,
+      20996,
+      [
+        944127358,
+        944128346
+      ]
+    ],
+    [
+      24577,
+      28672,
+      25810,
+      [
+        1210908790,
+        1210910231
+      ]
+    ],
+    [
+      28673,
+      32768,
+      28946,
+      [
+        1483205296,
+        1483207029
+      ]
+    ],
+    [
+      32769,
+      36864,
+      33121,
+      [
+        1848970068,
+        1848972263
+      ]
+    ],
+    [
+      36865,
+      40960,
+      37534,
+      [
+        2168460276,
+        2168463012
+      ]
+    ],
+    [
+      40961,
+      45056,
+      41378,
+      [
+        2597493573,
+        2597496822
+      ]
+    ],
+    [
+      45057,
+      49152,
+      45070,
+      [
+        3082041426,
+        3082045205
+      ]
+    ],
+    [
+      49153,
+      49395,
+      49319,
+      [
+        3395040984,
+        3395045416
+      ]
+    ]
+  ],
+  "signed_mean_lower_bound_at_newton_cap_ticks_1e-8": [
+    28619953,
+    28619954
+  ],
+  "fixed_marginal_signed_mean_lower_bounds_ticks_1e-8": {
+    "W": [
+      132480033,
+      132480034
+    ],
+    "W_P19": [
+      132479719,
+      132479720
+    ]
+  },
+  "original_unification_questions_solved": 0
+}
