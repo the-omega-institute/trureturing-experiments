@@ -1,0 +1,228 @@
+{
+  "arithmetic": {
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "bits": 192
+  },
+  "source_commits": {
+    "window_and_site": "31a3360bbac4e72767b4f10b344f66482c8b2904",
+    "zero_pairs": "9bd5bcfd6bb658fb7e0073b43ed64951e22b86bb",
+    "bare_regge": "4c266e926d0d54246296dd8eaa7aae0e52ff6aff",
+    "bare_regge_inputs": "8a5804de60e7dc26277c3913c9654073b1be9847"
+  },
+  "input_sha256": {
+    "heights.u64be": "0fd7547e4476c8091581f315f4b3b96a5a68fc2b92048ffeea060e8ecab243b0",
+    "ch39-weighted-arc-zero-phase.py": "9005c16302fcc2d34361f9b0dcd34ad4a89cc0f7ec9e0453e77dd461e11ad77b",
+    "ch39-shell-zero-mass-hierarchy.py": "cadfaa0a49e8d6004e059c90a49295494532941b0f7a2d39847783ecda1c2ed4",
+    "ch39-locking-coupling-match.py": "3c8f7b5cc639dff7b014e71538ff011d0fe38dcd3a398b6d6797941adb53bee1",
+    "ch39-locking-scalar-spectrum.py": "d07d965364faed1229fc7a4853ccbc8aa4dfcd32f73e5db7c7b7913ba4056bb1"
+  },
+  "total_zero_counts": {
+    "2048": 1561,
+    "8192": 8049
+  },
+  "default_endpoint_unit": "1e-12",
+  "endpoint_unit_overrides": {
+    "gamma4_weight_sum_positive_heights": "1e-2",
+    "leading_b_over_gamma_squared": "1e-22",
+    "gamma4_sum_T_log_T_coefficient": "1e-6",
+    "variance_b_T_log_T_coefficient": "1e-18",
+    "variance_b_given_return_T_log_T_coefficient": "1e-18"
+  },
+  "leading_b_over_gamma_squared": [
+    189347550266400,
+    189347550266401
+  ],
+  "gamma4_sum_T_log_T_coefficient": [
+    32042122292645,
+    32042122292646
+  ],
+  "sinc_4": {
+    "2048": {
+      "window_mass_positive_heights": [
+        217042911505246,
+        217042911505247
+      ],
+      "gamma4_weight_sum_positive_heights": [
+        25678463163272785,
+        25678463163272788
+      ],
+      "mean_b": [
+        20160927623,
+        20160927624
+      ],
+      "variance_b": [
+        17732981,
+        17732982
+      ],
+      "mean_site_return": [
+        881128794316,
+        881128794317
+      ],
+      "variance_site_return_probability": [
+        4945404063,
+        4945404064
+      ],
+      "covariance_b_site_return_probability": [
+        1207362,
+        1207363
+      ],
+      "mean_b_given_return": [
+        20162297868,
+        20162297869
+      ],
+      "variance_b_given_return": [
+        17733240,
+        17733241
+      ],
+      "variance_b_T_log_T_coefficient": [
+        52885480,
+        52929166
+      ],
+      "variance_b_given_return_T_log_T_coefficient": [
+        53715756,
+        53766114
+      ]
+    },
+    "8192": {
+      "window_mass_positive_heights": [
+        217072787359174,
+        217072787359175
+      ],
+      "gamma4_weight_sum_positive_heights": [
+        25929756359497467,
+        25929756359497469
+      ],
+      "mean_b": [
+        20176967248,
+        20176967249
+      ],
+      "variance_b": [
+        21178061,
+        21178062
+      ],
+      "mean_site_return": [
+        881129280663,
+        881129280664
+      ],
+      "variance_site_return_probability": [
+        4945468331,
+        4945468332
+      ],
+      "covariance_b_site_return_probability": [
+        1257912,
+        1257913
+      ],
+      "mean_b_given_return": [
+        20178394862,
+        20178394863
+      ],
+      "variance_b_given_return": [
+        21190929,
+        21190930
+      ],
+      "variance_b_T_log_T_coefficient": [
+        52921751,
+        52921882
+      ],
+      "variance_b_given_return_T_log_T_coefficient": [
+        53758534,
+        53758684
+      ]
+    }
+  },
+  "sinc_6": {
+    "2048": {
+      "window_mass_positive_heights": [
+        179167785404227,
+        179167785404228
+      ],
+      "gamma4_weight_sum_positive_heights": [
+        20653739484455464,
+        20653739484455466
+      ],
+      "mean_b": [
+        20051635958,
+        20051635959
+      ],
+      "variance_b": [
+        11248062,
+        11248063
+      ],
+      "mean_site_return": [
+        881135235546,
+        881135235547
+      ],
+      "variance_site_return_probability": [
+        4972545720,
+        4972545721
+      ],
+      "covariance_b_site_return_probability": [
+        774008,
+        774009
+      ],
+      "mean_b_given_return": [
+        20052514380,
+        20052514381
+      ],
+      "variance_b_given_return": [
+        11248204,
+        11248205
+      ],
+      "variance_b_infinite": [
+        11196735,
+        11560607
+      ],
+      "variance_b_given_return_infinite": [
+        11189950,
+        11602910
+      ]
+    },
+    "8192": {
+      "window_mass_positive_heights": [
+        179168010780431,
+        179168010780432
+      ],
+      "gamma4_weight_sum_positive_heights": [
+        20654495514552792,
+        20654495514552794
+      ],
+      "mean_b": [
+        20051738832,
+        20051738833
+      ],
+      "variance_b": [
+        11258545,
+        11258546
+      ],
+      "mean_site_return": [
+        881135241607,
+        881135241608
+      ],
+      "variance_site_return_probability": [
+        4972546365,
+        4972546366
+      ],
+      "covariance_b_site_return_probability": [
+        774432,
+        774433
+      ],
+      "mean_b_given_return": [
+        20052617735,
+        20052617736
+      ],
+      "variance_b_given_return": [
+        11258728,
+        11258729
+      ],
+      "variance_b_infinite": [
+        11258500,
+        11263071
+      ],
+      "variance_b_given_return_infinite": [
+        11258676,
+        11263864
+      ]
+    }
+  }
+}
