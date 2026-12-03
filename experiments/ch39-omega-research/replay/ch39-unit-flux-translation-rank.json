@@ -1,0 +1,114 @@
+{
+  "source_pins": {
+    "ch39-shell-clock-holonomy.py": {
+      "commit": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+      "sha256": "47747b46cdfcc7ea4af120042b2fd9a99de3b5bbd317c71cd944bff5c9daab84"
+    },
+    "ch39-grounded-free-overlap.json": {
+      "commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+      "sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+    },
+    "ch39-grounded-overlap-unit-flux.py": {
+      "commit": "62e30244895b3e3d5a04ec6eebbad3d065386436",
+      "sha256": "f26bae747253822c33ccd47302cf8c29ecc9c5d6f27b5c817b728cc0f73d3f9c"
+    }
+  },
+  "shell_dimensions": {
+    "full_shell": 19,
+    "grounded_shell": 18,
+    "eigenspaces": {
+      "11": 3,
+      "17": 3,
+      "19": 3
+    },
+    "active_union": 9,
+    "projector_rank": 3,
+    "fixed_line_norms_squared": [
+      6,
+      6,
+      90
+    ]
+  },
+  "unit_flux": {
+    "side": 3,
+    "k12_k34": [
+      1,
+      1
+    ],
+    "plaquette_counts_by_exponent": {
+      "12": {
+        "1": 81
+      },
+      "13": {
+        "0": 81
+      },
+      "14": {
+        "0": 81
+      },
+      "23": {
+        "0": 81
+      },
+      "24": {
+        "0": 81
+      },
+      "34": {
+        "1": 81
+      }
+    },
+    "winding_exponents_by_axis": [
+      [
+        0,
+        3,
+        6
+      ],
+      [
+        0,
+        3,
+        6
+      ],
+      [
+        0,
+        3,
+        6
+      ],
+      [
+        0,
+        3,
+        6
+      ]
+    ],
+    "translations_preserving_all_winding_loops": [
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "complex_coordinate_dimension": 81,
+    "joint_eigenvalue_pairs": 81,
+    "shift_orders": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "pair_phases_exponents_12_34": [
+      1,
+      1
+    ],
+    "cross_pairs_checked": 4
+  },
+  "rational_restriction_of_scalars": {
+    "dimension": 486,
+    "pair_columns_checked": 2916
+  },
+  "order_three": {
+    "clock_dimension": 9,
+    "phase_exponent": 3,
+    "unit_charge_flux_if_uniform_on_same_grid": [
+      3,
+      3
+    ]
+  }
+}
