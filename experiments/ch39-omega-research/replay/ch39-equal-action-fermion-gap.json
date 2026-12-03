@@ -1,0 +1,134 @@
+{
+  "congruence_modulus": 338,
+  "finite_reference_overlap": {
+    "complex_dimension": 571220,
+    "coordinate_face_max_abs_flux": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      3
+    ],
+    "each_gamma_rank": 285610,
+    "gap_squared_lower_bound": "83/1183",
+    "index_from_published_reference": 3,
+    "matrices_equal_to_reference_for_both_witnesses": true,
+    "signed_Wilson_mass_shift_closed_interval": [
+      "-1/4",
+      "1/4"
+    ]
+  },
+  "grid": 13,
+  "positive_paired_heat_comparison": {
+    "dimensionless_time_lower_bound": "1/100",
+    "positive_index_witness_over_negative_index_witness_strict_lower_bound": 4
+  },
+  "source_sha256": "dfc438e38c3aaa6c96674d7a063b6c5a2fb50b13c0ab8e311ef744084a82227f",
+  "witnesses": [
+    {
+      "a_b": [
+        6423,
+        -14534
+      ],
+      "continuous_index": -628456917,
+      "continuous_kernel_dimension": 3852433419,
+      "first_positive_pair_multiplicity": 840166938,
+      "lines": [
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            3541,
+            3542
+          ],
+          "pfaffian": -280055646,
+          "two_form_norm_squared": 3292322127
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            7918,
+            7919
+          ],
+          "pfaffian": -1400278230,
+          "two_form_norm_squared": 16461610635
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            9999,
+            10000
+          ],
+          "pfaffian": 1611988251,
+          "two_form_norm_squared": 14152819842
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            3541,
+            3542
+          ],
+          "pfaffian": -280055646,
+          "two_form_norm_squared": 3292322127
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            3541,
+            3542
+          ],
+          "pfaffian": -280055646,
+          "two_form_norm_squared": 3292322127
+        }
+      ],
+      "weighted_Haar_action": 1320479594970
+    },
+    {
+      "a_b": [
+        -5069,
+        14534
+      ],
+      "continuous_index": 151382091,
+      "continuous_kernel_dimension": 3687678699,
+      "first_positive_pair_multiplicity": 663055614,
+      "lines": [
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            2794,
+            2795
+          ],
+          "pfaffian": -221018538,
+          "two_form_norm_squared": 3245641623
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            6249,
+            6250
+          ],
+          "pfaffian": -1105092690,
+          "two_form_norm_squared": 16228208115
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            11668,
+            11669
+          ],
+          "pfaffian": 1919530395,
+          "two_form_norm_squared": 15053478978
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            2794,
+            2795
+          ],
+          "pfaffian": -221018538,
+          "two_form_norm_squared": 3245641623
+        },
+        {
+          "first_positive_mass_squared_over_M_KK_squared_open_interval": [
+            2794,
+            2795
+          ],
+          "pfaffian": -221018538,
+          "two_form_norm_squared": 3245641623
+        }
+      ],
+      "weighted_Haar_action": 1320479594970
+    }
+  ]
+}
