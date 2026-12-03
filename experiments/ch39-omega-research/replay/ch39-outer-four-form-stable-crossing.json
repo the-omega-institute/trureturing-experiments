@@ -1,0 +1,29 @@
+{
+  "ordinal": 2852211511,
+  "angle_nanoturns": "[93.415232595477075 +/- 2.26e-17]",
+  "prime": 2,
+  "temperature": "29/21",
+  "four_form_charge": 1,
+  "strong_gauge_input": "1.0583",
+  "top_input_bracket": [
+    "0.86198",
+    "0.86213"
+  ],
+  "dressed_strength_interval": [
+    "[1.4746997623049651e-8 +/- 3.39e-25]",
+    "[4.5529871051108728e-7 +/- 1.03e-24]"
+  ],
+  "scalar_radial_cost_upper": "[1.1709431373106075e-14 +/- 4.47e-31]",
+  "shell_radial_gain": "[1.5167353034955978e-13 +/- 1.63e-30]",
+  "scalar_mixed_upper": "[8.9405641630465668e-13 +/- 2.74e-30]",
+  "shell_mixed": "[3.0486640229975451e-7 +/- 4.71e-24]",
+  "bare_positive_eight_term_max": "1e-15",
+  "vacuum_energy_range": [
+    "0",
+    "1e-15"
+  ],
+  "radial_diagonal_lower": "[7.5964098976453704e-14 +/- 1.82e-31]",
+  "angular_diagonal_lower": "[4.2554567847763866 +/- 2.08e-17]",
+  "mixed_absolute_upper": "[3.0486729635617082e-7 +/- 6.34e-25]",
+  "determinant_lower": "[2.3031786165406399e-13 +/- 4.30e-31]"
+}
