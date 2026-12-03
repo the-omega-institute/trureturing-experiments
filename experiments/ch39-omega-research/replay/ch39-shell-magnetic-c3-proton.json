@@ -1,0 +1,537 @@
+{
+  "anomalies": {
+    "continuous_charge_tables_checked": 10,
+    "rank_five_native_continuous_W2X": 12,
+    "rank_five_native_continuous_q2X": -216,
+    "rank_five_scalar_mu3_weak_instanton_exponent_mod_3": 0,
+    "scalar_mu3_with_No_N_lens_eta_mod_1": {
+      "-1": "1/3",
+      "0": "0",
+      "1": "2/3"
+    }
+  },
+  "dimension_six": {
+    "C5_maximum_configurations": 1250,
+    "C5_maximum_with_added_commuting_regular_C3_and_Yukawa": [
+      0,
+      6,
+      7,
+      19
+    ],
+    "commuting_pair_census": {
+      "different_directions": [
+        {
+          "assignments": 12,
+          "dimensions": [
+            9,
+            6,
+            6,
+            9
+          ]
+        },
+        {
+          "assignments": 6,
+          "dimensions": [
+            9,
+            6,
+            7,
+            9
+          ]
+        }
+      ],
+      "equal_direction": [
+        {
+          "assignments": 12,
+          "dimensions": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "assignments": 6,
+          "dimensions": [
+            27,
+            18,
+            19,
+            27
+          ]
+        }
+      ]
+    },
+    "diagonal_subgroup_census": [
+      {
+        "assignments": 6,
+        "dimensions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "assignments": 6,
+        "dimensions": [
+          27,
+          18,
+          18,
+          27
+        ]
+      },
+      {
+        "assignments": 18,
+        "dimensions": [
+          27,
+          18,
+          19,
+          27
+        ]
+      },
+      {
+        "assignments": 3,
+        "dimensions": [
+          27,
+          18,
+          21,
+          27
+        ]
+      },
+      {
+        "assignments": 3,
+        "dimensions": [
+          81,
+          54,
+          57,
+          81
+        ]
+      }
+    ],
+    "full_dimensions": [
+      81,
+      54,
+      57,
+      81
+    ],
+    "operator_order": [
+      "duql",
+      "qque",
+      "qqql",
+      "duue"
+    ],
+    "single_C3_invariant_dimensions": [
+      27,
+      18,
+      19,
+      27
+    ],
+    "single_C3_trace_for_each_operator_family": [
+      [
+        81,
+        0,
+        0
+      ],
+      [
+        54,
+        0,
+        0
+      ],
+      [
+        57,
+        0,
+        0
+      ],
+      [
+        81,
+        0,
+        0
+      ]
+    ]
+  },
+  "model_pin": "fcbd199db37a151a0c8f7fc36ef1fcc5e365b7e8",
+  "shell": {
+    "diagonal_on_full_product_multiplicities": [
+      19,
+      19,
+      19
+    ],
+    "multiplicities": [
+      7,
+      6,
+      6
+    ],
+    "orbits": [
+      [
+        [
+          1,
+          5,
+          29
+        ],
+        [
+          5,
+          29,
+          1
+        ],
+        [
+          29,
+          1,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          29,
+          5
+        ],
+        [
+          5,
+          1,
+          29
+        ],
+        [
+          29,
+          5,
+          1
+        ]
+      ],
+      [
+        [
+          7,
+          17,
+          23
+        ],
+        [
+          17,
+          23,
+          7
+        ],
+        [
+          23,
+          7,
+          17
+        ]
+      ],
+      [
+        [
+          7,
+          23,
+          17
+        ],
+        [
+          17,
+          7,
+          23
+        ],
+        [
+          23,
+          17,
+          7
+        ]
+      ],
+      [
+        [
+          11,
+          11,
+          25
+        ],
+        [
+          11,
+          25,
+          11
+        ],
+        [
+          25,
+          11,
+          11
+        ]
+      ],
+      [
+        [
+          13,
+          13,
+          23
+        ],
+        [
+          13,
+          23,
+          13
+        ],
+        [
+          23,
+          13,
+          13
+        ]
+      ],
+      [
+        [
+          17,
+          17,
+          17
+        ]
+      ]
+    ],
+    "shell_times_magnetic_multiplicities_by_shell_charge": [
+      [
+        7,
+        7,
+        7
+      ],
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        6,
+        6,
+        6
+      ]
+    ],
+    "trace_1_P_P2": [
+      19,
+      1,
+      1
+    ]
+  },
+  "source_sha256": {
+    "ch39-berend-c3-all-temperature.md": "cc76a0f96bc12d7a35164c82d084a1849e39a1b3b2b59be61296217113dac682",
+    "ch39-cyclic-three-characters-proton-operators.py": "e8150715d79a6c7fccc5b9b03984a317d9a3b63b970ddfc5cb50a36b5f319704",
+    "ch39-native-three-flavor-flux-orbits-kinetic-gap.py": "e715275c039fce5e409d29b1e8f8881e8e6370921cf1f2bd20a9d2ab47c6507f",
+    "ch39-native-three-mode-magnetic-translation-yukawa.py": "386d734f44452e63995e98f782434654a02e49f2f6a8be6cac3bd0e1c9db8ff4",
+    "ch39-nineteen-lattice-shells.py": "0e86125c3515d7faddb093857bd0dde465ef10fe619dd322b8da97fb3cce3b93",
+    "ch39-prime-cubic-flux-selector.md": "70734fd9fcf81e3dd3f8f9f3eb4f8667a7b7e17c43cb1ef6d6b8fc14952752f5",
+    "ch39-rank-five-baryon-flavor-anomaly.md": "cd814bfb945415d85c16e04226143e6ec0045c2deee931ed475602885a8223e5",
+    "ch39-real-zero-clock-flat-twists-three-chiral-modes.md": "499b80d3b275da55e1aaf3f72841c330f3a749621ace9034221feef36b76ea3c",
+    "ch39-su3-center-triplication-yukawa-proton.py": "bd8cf23d426dc51eb0ed149f4a4233845708fed87de68aa797f33f8544781022"
+  },
+  "torus": {
+    "actual_clock_frequency_radicands": [
+      196664,
+      496664,
+      535464
+    ],
+    "adjoint_only_contraction_numerators_over_3": [
+      [
+        -1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        0,
+        3
+      ],
+      [
+        2,
+        2,
+        0,
+        -3
+      ]
+    ],
+    "common_lattice_basis": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    "common_snf": [
+      1,
+      1,
+      1,
+      3
+    ],
+    "common_torus_linear_order_three_at_positive_height": false,
+    "common_translation_grid_13_order": 1,
+    "curvature_stabilizer_zero_based": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        2,
+        3,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        3,
+        1
+      ]
+    ],
+    "full_rank_line_pair_commutator_exponent_in_mu3": 1,
+    "long_null_fixed_character_denominator": 3,
+    "long_null_fixed_character_numerators": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "long_null_matrix": [
+      [
+        -2,
+        -3
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "magnetic_trace_1_A_A2": [
+      3,
+      0,
+      0
+    ],
+    "quarter_twist_discrepancy": [
+      "1/2",
+      "1/4"
+    ],
+    "signed_forms": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        3
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        -3
+      ]
+    ],
+    "t0_numerator_over_3": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "t0_signed_contraction_numerators_over_3": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -3,
+        3
+      ],
+      [
+        0,
+        0,
+        3,
+        -3
+      ]
+    ],
+    "t1_numerator_over_3": [
+      1,
+      -1,
+      1,
+      0
+    ],
+    "t1_signed_contraction_numerators_over_3": [
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        -3
+      ]
+    ],
+    "third_line_alternating_basis": [
+      [
+        1,
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "third_line_snf": [
+      1,
+      1,
+      3,
+      3
+    ]
+  }
+}
