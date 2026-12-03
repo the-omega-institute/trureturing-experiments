@@ -1454,6 +1454,8 @@ RH 还给出所有同编号高度的保护区间。以 $M(g_n)=n-1/2$ 定平滑�
 
 在该有限零点筛选的三条目标带内，各取坐标三循环的固定线。把秩三有理投影接入指定的四维自由 Wilson–overlap 算子，在任意周期格上得到平方谱隙 1，只有原点有三份轻模。外加 Weyl 左投影后，每份轻模保留两复维。[模型推导与 (L=4) 复算](replay/ch39-grounded-free-overlap.md)
 
+在固定算术投影和 Wilson 质量下，给四维周期格施加两平面单位通量。在 $3^4$ 格上，区间验证给出净指数 $-3$、恰三个负手征零模，Wilson 谱隙在 $(0.3455097810,0.3455097812)$；中性真空及同通量的 $2^4$ 格净指数均为零。通量与单位荷表示为输入。[证明](replay/ch39-grounded-overlap-unit-flux.md) · [复算](replay/ch39-grounded-overlap-unit-flux.py) · [证书](replay/ch39-grounded-overlap-unit-flux.json)
+
 首枚黎曼零点的三条素数谱线在直接质量压缩下同时给出非零 $J$ 和约 1.2731、1.3011 的上型、下型最大质量比。任意单位相位的全图压缩质量比至多为 $\sqrt{35}$，该切片上严格小于 $\sqrt{87/7}$。[联合味读数与质量比上界](replay/ch39-mixed-prime-family-direct-mass.md)
 
 在高度 4096 内连续跟踪素数 19 相位至一弧度，十九点球壳的带标记闭路最短 684 步。[闭路构造与最短性](replay/ch39-shell-near-prime-word.md)

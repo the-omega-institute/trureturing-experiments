@@ -1,0 +1,179 @@
+{
+  "projection_source": {
+    "commit": "c2391d0190a1906d4eb4cbf1a5e62872e6cff580",
+    "file": "ch39-grounded-free-overlap.json",
+    "sha256": "b703a7107dad9febf9e18024ee08ff63307c3d46a13b9642f54a40e73cb9c024"
+  },
+  "wilson_r": 1,
+  "lattice_spacing": 1,
+  "wilson_mass": "2P-I",
+  "spin_chirality": "gamma1 gamma2 gamma3 gamma4",
+  "overlap_normalization": "D=I+gamma5*sign(H); index=-Tr(sign(H))/2",
+  "congruence_row_norm_strict_upper_bound": "1/274877906944",
+  "unit_flux": {
+    "periodic_side": 3,
+    "flux_k12_k34": [
+      1,
+      1
+    ],
+    "plaquette_angle_over_2pi": "1/9",
+    "external_c1_square_over_2": 1,
+    "blocks": {
+      "1": {
+        "shell_multiplicity": 3,
+        "inertia": {
+          "positive": 163,
+          "negative": 161,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": -1,
+        "minimum_absolute_H_eigenvalue_open_interval": [
+          "345509781/1000000000",
+          "863774453/2500000000"
+        ],
+        "negative_inertia_of_H_minus_t": {
+          "-863774453/2500000000": 161,
+          "-345509781/1000000000": 161,
+          "0": 161,
+          "345509781/1000000000": 161,
+          "863774453/2500000000": 162
+        },
+        "overlap": {
+          "negative_inertia_of_gamma5D_minus_t": {
+            "-1": 161,
+            "1": 162
+          },
+          "nonzero_overlap_singular_values_strictly_above": 1,
+          "zero_modes": {
+            "positive_chirality": 0,
+            "negative_chirality": 1
+          }
+        }
+      },
+      "-1": {
+        "shell_multiplicity": 15,
+        "inertia": {
+          "positive": 162,
+          "negative": 162,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": 0,
+        "minimum_absolute_H_eigenvalue_open_interval": [
+          "16428631757/10000000000",
+          "205357897/125000000"
+        ],
+        "negative_inertia_of_H_minus_t": {
+          "-205357897/125000000": 161,
+          "-16428631757/10000000000": 162,
+          "0": 162,
+          "16428631757/10000000000": 162,
+          "205357897/125000000": 162
+        }
+      }
+    },
+    "full_complex_dimension": 5832,
+    "full_H_inertia": {
+      "positive": 2919,
+      "negative": 2913,
+      "zero": 0
+    },
+    "full_minimum_absolute_H_eigenvalue_open_interval": [
+      "345509781/1000000000",
+      "863774453/2500000000"
+    ],
+    "full_index_nplus_minus_nminus": -3,
+    "trace_gamma5hat": -6,
+    "normalized_trace_gamma5hat": "-1/972",
+    "index_per_complex_dimension": "-1/1944",
+    "index_per_site": "-1/27",
+    "overlap_zero_modes": {
+      "positive_chirality": 0,
+      "negative_chirality": 3
+    },
+    "nonzero_overlap_singular_values_strictly_above": 1
+  },
+  "neutral_vacuum": {
+    "periodic_side": 3,
+    "flux_k12_k34": [
+      0,
+      0
+    ],
+    "full_H_inertia": {
+      "positive": 2916,
+      "negative": 2916,
+      "zero": 0
+    },
+    "full_minimum_absolute_H_eigenvalue": 1,
+    "full_index_nplus_minus_nminus": 0,
+    "overlap_zero_modes": {
+      "positive_chirality": 6,
+      "negative_chirality": 6
+    }
+  },
+  "coarse_unit_flux_control": {
+    "periodic_side": 2,
+    "flux_k12_k34": [
+      1,
+      1
+    ],
+    "plaquette_angle_over_2pi": "1/4",
+    "external_c1_square_over_2": 1,
+    "blocks": {
+      "1": {
+        "shell_multiplicity": 3,
+        "inertia": {
+          "positive": 32,
+          "negative": 32,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": 0,
+        "minimum_absolute_H_eigenvalue_open_interval": [
+          "1715728751/10000000000",
+          "857864377/5000000000"
+        ],
+        "negative_inertia_of_H_minus_t": {
+          "-857864377/5000000000": 31,
+          "-1715728751/10000000000": 32,
+          "0": 32,
+          "1715728751/10000000000": 32,
+          "857864377/5000000000": 32
+        }
+      },
+      "-1": {
+        "shell_multiplicity": 15,
+        "inertia": {
+          "positive": 32,
+          "negative": 32,
+          "zero": 0
+        },
+        "index_nplus_minus_nminus": 0,
+        "minimum_absolute_H_eigenvalue_open_interval": [
+          "21715728751/10000000000",
+          "10857864377/5000000000"
+        ],
+        "negative_inertia_of_H_minus_t": {
+          "-10857864377/5000000000": 31,
+          "-21715728751/10000000000": 32,
+          "0": 32,
+          "21715728751/10000000000": 32,
+          "10857864377/5000000000": 32
+        }
+      }
+    },
+    "full_complex_dimension": 1152,
+    "full_H_inertia": {
+      "positive": 576,
+      "negative": 576,
+      "zero": 0
+    },
+    "full_minimum_absolute_H_eigenvalue_open_interval": [
+      "1715728751/10000000000",
+      "857864377/5000000000"
+    ],
+    "full_index_nplus_minus_nminus": 0,
+    "trace_gamma5hat": 0,
+    "normalized_trace_gamma5hat": "0",
+    "index_per_complex_dimension": "0",
+    "index_per_site": "0"
+  }
+}
