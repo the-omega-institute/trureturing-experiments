@@ -1,0 +1,48 @@
+{
+  "source": "614d6afe9dfdbe86257eed725260e72f272b1b36",
+  "flux_periods": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3
+  ],
+  "charge_three_periods": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    9
+  ],
+  "charge_three_self_pairing": 54,
+  "cp3_required_normal_c2": 324,
+  "product_elliptic_embedding": {
+    "line_degrees": [
+      3,
+      9
+    ],
+    "sections": 27,
+    "ambient_projective_dimension": 26,
+    "projection_center_dimension": 21,
+    "tangent_union_dimension_upper": 4,
+    "target_projective_dimension": 4
+  },
+  "flat_holonomy_translation_degree": 729,
+  "five_component_first_excited_check": {
+    "separable_rank_upper": 20,
+    "required_jet_rank": 21
+  },
+  "five_component_holomorphic_check": {
+    "jet_orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "unit_curvature_gram_determinant": "1/34560"
+  }
+}
