@@ -1,0 +1,158 @@
+{
+  "arithmetic": {
+    "python_flint": "0.9.0",
+    "flint": "3.6.0",
+    "precision_bits": 192
+  },
+  "enclosure_unit": "10^-15",
+  "shell_commit": "25d395cd3faf22201aeae71fa98057a7de286c45",
+  "window": {
+    "centers": [
+      -1024,
+      1024
+    ],
+    "sinc_scale": 128,
+    "sinc_power": 4,
+    "angular_half_width": "1/32"
+  },
+  "positive_prime_side": {
+    "window": [],
+    "harmonic": [
+      19
+    ]
+  },
+  "full_formula": {
+    "pole_window": [
+      935672283197,
+      935672283198
+    ],
+    "pole_harmonic": [
+      2146579435120,
+      2146579435121
+    ],
+    "arch_window_including_log_pi": [
+      434144951570399032,
+      434144951570399033
+    ],
+    "arch_harmonic": [
+      -107627263846,
+      -107627263845
+    ],
+    "negative_prime_term": [
+      -57642720362031503,
+      -57642720362031502
+    ],
+    "complex_point_window_sum": [
+      434145887242682229,
+      434145887242682230
+    ],
+    "complex_point_harmonic_sum": [
+      -57640681409860227,
+      -57640681409860226
+    ]
+  },
+  "archimedean_small_interval_error_upper": "3000 * 2^-80",
+  "archimedean_quadrature_component_radius_upper": "2^-85",
+  "finite_line_verification_used_through": 1099511627776,
+  "real_window_tail_at_line_height_bound": "9399577045451834866043015709879869283208725951497/7878997978227924225044324324492944101383583844377462915294934030076231024640",
+  "full_real_ordinate_bias": [
+    -13932444505459,
+    -13932444505458
+  ],
+  "cutoffs": {
+    "2048": {
+      "positive_zero_count": 1561,
+      "last_included_ordinate": [
+        2047098336345607132,
+        2047098336345607133
+      ],
+      "first_excluded_ordinate": [
+        2048454094066161112,
+        2048454094066161113
+      ],
+      "paired_window_sum": [
+        434085823010493003,
+        434085823010493004
+      ],
+      "paired_harmonic_sum": [
+        -57634731962161805,
+        -57634731962161804
+      ],
+      "finite_bias_from_zeros": [
+        -13932934078746,
+        -13932934078745
+      ],
+      "finite_return_mean": [
+        881128794316316,
+        881128794316317
+      ],
+      "finite_bias_from_explicit_formula_and_strip_bound": [
+        -14519307617765,
+        -13347669212644
+      ],
+      "pole_and_arch_corrected_prime_magnitude": [
+        57636770914333079,
+        57636770914333080
+      ],
+      "corrected_magnitude_minus_exact_prime": [
+        -5949447698423,
+        -5949447698422
+      ],
+      "tail_bound_via_count_and_finite_line_verification": [
+        386817174840856,
+        386817174840857
+      ],
+      "tail_bound_via_positive_window_mass": [
+        60064232189226,
+        60064232189227
+      ]
+    },
+    "8192": {
+      "positive_zero_count": 8049,
+      "last_included_ordinate": [
+        8191317359421739389,
+        8191317359421739390
+      ],
+      "first_excluded_ordinate": [
+        8192334649942094885,
+        8192334649942094886
+      ],
+      "paired_window_sum": [
+        434145574718349512,
+        434145574718349513
+      ],
+      "paired_harmonic_sum": [
+        -57640653265068282,
+        -57640653265068281
+      ],
+      "finite_bias_from_zeros": [
+        -13932447731939,
+        -13932447731938
+      ],
+      "finite_return_mean": [
+        881129280663123,
+        881129280663124
+      ],
+      "finite_bias_from_explicit_formula_and_strip_bound": [
+        -13934168455311,
+        -13930720568166
+      ],
+      "pole_and_arch_corrected_prime_magnitude": [
+        57642692217239556,
+        57642692217239557
+      ],
+      "corrected_magnitude_minus_exact_prime": [
+        -28144791946,
+        -28144791945
+      ],
+      "tail_bound_via_count_and_finite_line_verification": [
+        1138294799277,
+        1138294799278
+      ],
+      "tail_bound_via_positive_window_mass": [
+        312524332716,
+        312524332717
+      ]
+    }
+  }
+}
