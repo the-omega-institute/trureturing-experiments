@@ -1,0 +1,14 @@
+{
+  "ordinal": 2852211511,
+  "phase_window_nanoturns": [
+    -1700,
+    700
+  ],
+  "angular_block_relative_lower": "[2.005399931415945 +/- 6.57e-18]",
+  "radial_second_lower": "[8.714453067637308e-14 +/- 3.92e-30]",
+  "energy_lower": "[4.999690058393446e-16 +/- 4.03e-32]",
+  "energy_upper": "[5.000752254581889e-16 +/- 3.29e-32]",
+  "pure_two_partition_margin_lower": "[1.731492930084179 +/- 1.69e-16]",
+  "angular_radial_mixed_block": 0,
+  "stable_dimensions": 5
+}
