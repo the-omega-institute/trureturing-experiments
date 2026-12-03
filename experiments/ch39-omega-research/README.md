@@ -200,6 +200,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 六通量耦合各项的比例从哪里来？ | 五步的四个相邻换位决定取向扭转算子到一个倍数，平方归一化只留两种取向；不变指标度量给九个形状方向同一曲率 4。 | [置换与 Hodge 比例](replay/ch39-permutation-hodge-coupling.md) · [有理消元](replay/ch39-permutation-hodge-coupling.json) |
 | 闭合 Hodge 平方项能否再少用通量？ | 有理星不变通量秩为 2、4、6 时，九个形状中可见秩分别是 5、8、9；六个独立整通量恰为最少。 | [最小秩证明](replay/ch39-minimal-hodge-flux-rank.md) · [有理见证](replay/ch39-minimal-hodge-flux-rank.json) |
 | 六个通量只固定交叉数时，哪些标架被曲率能量选中？ | 在参考形状有且仅有 120 个，且在一个明确的形状邻域共同保持最低。 | [分类与间隙](replay/ch39-topological-flux-frames.md) · [整数证书](replay/ch39-topological-flux-frames.json) |
+| 120 个最低通量标架能否采用同一组 Wilson 观测？ | 五个基本方向在味标记上的统一环势对每个标架都只有一个平坦零点，固定六线丛的 24 个角。 | [构造与证据](replay/ch39-unlabelled-wilson-frames.md) |
 | 十个形状通量能由整格自动选择吗？ | 每个三角模二类的最低代表恰为一对取向，下一平方范数为 11；允许扇区间另行置换会强制共同系数和原形状力为零。 | [整格选择与置换](replay/ch39-triangle-flux-parity-gap.md) · [有限证书](replay/ch39-triangle-flux-parity-gap.json) |
 | 经过一个整剪切周期，哪些三角模二类保持最低？ | 穷尽 63 类，8046/8064 个类与闭段对有整段二次式证书。 | [剪切格壁](replay/ch39-integral-shear-parity.md) · [有理数据](replay/ch39-integral-shear-parity.json) |
 | 首枚单素数交点在所有整数平方预算下能否保留？ | 对该实际编号、两种原温比和每个整数块长，第一盒命中恰在仅含素数 2 且温比为 29/15 时发生。从 3 起所有有限截止均排除。 | [三谐波与全预算分类](replay/ch39-earliest-square-budget-classification.md) · [区间证书](replay/ch39-earliest-square-budget-classification.json) |
