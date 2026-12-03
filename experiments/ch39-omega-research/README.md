@@ -246,6 +246,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 实际零点的互补小方环配对能否读出一般固定秩五场的连续净指标？ | 每基点六个实混合迹，给出含有序输运、读数和 Haar 求积的显式半整数误差判据。首八枚正零点的四素数基点回放原常曲率 +3 场和非对易 −3 场。 | [证明](replay/ch39-mixed-plaquette-index.md) · [Arb 复算](replay/ch39-mixed-plaquette-index.py) · [证书](replay/ch39-mixed-plaquette-index.json) |
 | 有限标记格链识别一般酉丛需要多强的积分曲率限制？ | 固定曲率 L^p 预算在 p>3 时给出统一细格判据。p≤3 时，光滑平凡丛可逐边复制 +3 参考，复制曲率范数任意小。 | [临界曲率指数与复算](replay/ch39-critical-curvature-edge-index.md) |
 | 55 个可缩 Wilson 迹加精确无源 Yang–Mills 方程，能否识别连续净指标？ | 允许秩二块与不同拓扑扇区时，指标 0 与 6 均可在任意正误差内逼近原 55 项读数，两支能量同为 42+6√5<82。 | [解析反例与逐字证书](replay/ch39-source-free-holonomy-indices.md) |
+| 原 Wilson 动能预算能否排除普通 YM 的荷三冒泡反例？ | 泡外光滑趋于参考曲率帧时每单位净点荷至少增加 34√5；指标 0 与 6 的两支下极限至少 1290+102√5>1394。单单位失荷及由原动力学导出参考极限仍开放。 | [缺陷不等式与有限复算](replay/ch39-filtered-action-bubble-defect.md) |
 | 同一实际 ζ 零点同时选取无源联络及四素数观测基点，能否混淆手征？ | 原正有号差钟带 93.405–93.423 纳周、素数二四分之一周窗，任给正复迹容差，充分窄固定首钟窗内下极限成功比例至少 99.680512%，计重自然下密度至少首钟窗宽乘 4.48562304×10⁻¹²。先取编号极限再缩窗，条件比例趋 1。两支精确无源、指标 0 与 6、能量同为 42+6√5<82，首钟阈值及具名命中未知。 | [书面证明](replay/ch39-same-zero-prime-transport-alias.md) · [有理复算](replay/ch39-same-zero-prime-transport-alias.py) · [证书](replay/ch39-same-zero-prime-transport-alias.json) |
 | 格边输运都精确相同、场方程残量任意小时，能否辨认连续净指标？ | 在格边以外放入局部单位荷，能量低于 82 的光滑 SU(5) 联络可以有从 −5 到 11 的每个整数指标。 | [格外瞬子的构造及能量换算](replay/ch39-off-graph-instanton-derivation.md) |
 | 顶值穿出允许带的两个端点会不会同时失稳？ | 在所查 2400 纳周全段，四角与半径均局部稳定，能量为正，纯素数二保有严格优势。 | [五维曲率与真空能](replay/ch39-prime-two-stable-window.md) |
