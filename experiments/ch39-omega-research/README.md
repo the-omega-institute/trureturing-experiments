@@ -166,6 +166,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 外支规范交点能在所有整数电荷中选出稳定支吗？ | 半整数偏置选中电荷 1，电荷能隙超过 1.7311×10⁻¹⁴，同时保持角与半径正定以及纯素数 2 的选择。 | [全整数电荷](replay/ch39-outer-half-flux-selection.md) · [区间证书](replay/ch39-outer-half-flux-selection.json) |
 | 紧致角的整数绕数能保留外支稳定吗？ | 在四角环面，沿短线且无横向力的原始线性耦合给绕数 2，半偏置选出电荷 1，角与半径联合稳定。 | [整绕数与耦合](replay/ch39-outer-unit-winding-charge.md) · [数值界](replay/ch39-outer-unit-winding-charge.json) |
 | 能否同时放开四个平坦 Wilson 角和紧化半径？ | 四个整绕数中性四形式经标定，在同一规范交点给出五维正定 Hessian；电荷与非增素数份额在同一邻域内选定。 | [四角与半径](replay/ch39-outer-four-wilson-vacuum.md) · [五维证书](replay/ch39-outer-four-wilson-vacuum.json) |
+| 去除素数份额单调性要付出多大标签成本？ | 精确临界指数为 0.24624800199465668…，只由素数 5 决定。二进指数 1/4 保留五维局部稳定。 | [推导](replay/ch39-outer-free-prime-cost.md) · [证书](replay/ch39-outer-free-prime-cost.json) |
 | 放开紧化形状后，原标量场对九个剪切方向各给出什么曲率？ | 同一交点的标量一圈势恰有四负五正；其余扇区须在一个四维子空间逐方向补足 0.18795。 | [形状惯性](replay/ch39-outer-scalar-shape-trace.md) · [有理格和与误差](replay/ch39-outer-scalar-shape-trace.json) |
 | 可以用普通内部通量同时稳定形状和半径吗？ | 所有正二次内部形式的形状曲率受同一径向预算限制。计入原五座平坦费米塔后，九维形状迹仍小于 −0.19068。 | [径向预算与形状曲率](replay/ch39-outer-internal-flux-shape-budget.md) · [各度数证书](replay/ch39-outer-internal-flux-shape-budget.json) |
 | 自对偶曲率缺陷能否补足形状刚度？ | 固定不可约味联络时九维刚度正定；允许联络随形状沿自对偶解族变形后，该局部四次项沿每个形状方向都为零。 | [推导](replay/ch39-selfdual-shape-relaxation.md) · [证书](replay/ch39-selfdual-shape-relaxation.json) |

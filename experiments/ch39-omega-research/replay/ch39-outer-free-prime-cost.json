@@ -1,0 +1,8 @@
+{
+  "ordinal": 2852211511,
+  "critical_cost": "[0.24624800199465668 +/- 6.41e-18]",
+  "unique_tied_competitor": 5,
+  "primes_from_eleven_cost_cap": "[0.23602709947143696 +/- 1.18e-18]",
+  "dyadic_cost": "1/4",
+  "pure_competitor_gap_lower": "[1.1869012970343518e-17 +/- 1.58e-34]"
+}
