@@ -1,0 +1,32 @@
+{
+  "ordinal": 5223964525,
+  "selected_prefix": [
+    2,
+    3
+  ],
+  "small_mean_upper": "0.315",
+  "local_angle_radius_upper": "[3.87042425926160468e-9 +/- 2.82e-27]",
+  "local_curvature_lower": "[1.63165282201790516 +/- 4.14e-19]",
+  "small_mean_energy_floor": "[-8.31296398496596718e-18 +/- 1.20e-36]",
+  "winning_energy": "[-9.21823e-18 +/- 4.96e-24]",
+  "competitor_gap_lower": "[9.05261062122114108e-19 +/- 4.72e-38]",
+  "direct_competitor_last_primes": [
+    2,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    59,
+    97
+  ],
+  "endpoint_anchor_lower": "[13906.5650643795335 +/- 3.92e-14]",
+  "finite_prefix_digest": "3c5137adb03054895f4a68a879a3e58a3df47867c9a7aded1b39a07398caf515"
+}
