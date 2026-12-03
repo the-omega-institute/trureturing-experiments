@@ -1,0 +1,81 @@
+{
+  "model_pin": "de7d814774dcc5446174585051bece69f4ea6b4a",
+  "exact_design": {
+    "offsets": [
+      "-1",
+      "-2/3",
+      "0",
+      "2/3",
+      "1"
+    ],
+    "weights": [
+      4,
+      -9,
+      10,
+      -9,
+      4
+    ],
+    "centered_unit_distance": "1/27",
+    "centered_two_tube_radius": "1/54",
+    "equally_spaced_unit_distance": "1/32",
+    "distance_ratio": "32/27"
+  },
+  "rational_half_bandwidths": [
+    "35/524288",
+    "137/1572864",
+    "67/524288",
+    "265/1572864",
+    "99/524288"
+  ],
+  "normalized_reference_contrast_1e30": [
+    87941871249036,
+    87941871249037
+  ],
+  "joint_cutoffs": {
+    "1048576": {
+      "contrast_error_upper_1e30": 3592522733764161,
+      "normalized_finite_contrast_1e30": [
+        -3504580862515125,
+        3680464605013197
+      ],
+      "two_tube_radius_lower_1e30": 0
+    },
+    "2097152": {
+      "contrast_error_upper_1e30": 471677953948144,
+      "normalized_finite_contrast_1e30": [
+        -383736082699108,
+        559619825197180
+      ],
+      "two_tube_radius_lower_1e30": 0
+    },
+    "4194304": {
+      "contrast_error_upper_1e30": 61883826896898,
+      "normalized_finite_contrast_1e30": [
+        26058044352138,
+        149825698145934
+      ],
+      "two_tube_radius_lower_1e30": 13029022176069
+    },
+    "8388608": {
+      "contrast_error_upper_1e30": 8102693793331,
+      "normalized_finite_contrast_1e30": [
+        79839177455705,
+        96044565042367
+      ],
+      "two_tube_radius_lower_1e30": 39919588727852
+    },
+    "16777216": {
+      "contrast_error_upper_1e30": 1058769000470,
+      "normalized_finite_contrast_1e30": [
+        86883102248566,
+        89000640249506
+      ],
+      "two_tube_radius_lower_1e30": 43441551124283
+    }
+  },
+  "finite_comparison_at_height_2_23": {
+    "regular_distance_upper_1e30": 74305139939652,
+    "new_distance_lower_1e30": 79839177455705,
+    "distance_ratio_lower_1e6": 1074477
+  }
+}
