@@ -162,6 +162,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 新通量有角力，能否在前两个规范角窗得到非负能稳定半径？ | 对整个 21.4 纳周角带，混合热迹的径向项服从单标签上界；固定电荷四形式仍无法补足径向亏额。 | [混合恒等式及尺度检验](replay/ch39-off-stationary-prime-radial-strip.md) · [连续角带证书](replay/ch39-off-stationary-prime-radial-strip.json) |
 | 固定电荷角力能否在同一实际零点给出精确规范交汇和两方向非负能稳定？ | 第 2852211511 枚的正外角上，标定正四形式强度及两个局部系数，二维 Hessian 行列式严格为正。 | [模型与正定证明](replay/ch39-outer-four-form-stable-crossing.md) · [逐项区间](replay/ch39-outer-four-form-stable-crossing.json) |
 | 外支精确交点允许所有非增素数份额同时变分时还稳定吗？ | 第 2852211511 枚在一个角和半径邻域内唯一选中纯 2，RH 十六谐波界控制任意长前缀。 | [全份额稳定](replay/ch39-outer-four-form-prime-selection.md) · [前缀证书](replay/ch39-outer-four-form-prime-selection.json) |
+| 温比改变时，外支实际零点选出哪些素数份额？ | 在 120 个闭逆温区间逐段比较全部前缀，列出严格唯一、切换和未决区间。 | [温区分类](replay/ch39-outer-temperature-prime-envelope.md) · [区间数据](replay/ch39-outer-temperature-prime-envelope.json) |
 | 外支规范交点能在所有整数电荷中选出稳定支吗？ | 半整数偏置选中电荷 1，电荷能隙超过 1.7311×10⁻¹⁴，同时保持角与半径正定以及纯素数 2 的选择。 | [全整数电荷](replay/ch39-outer-half-flux-selection.md) · [区间证书](replay/ch39-outer-half-flux-selection.json) |
 | 紧致角的整数绕数能保留外支稳定吗？ | 在四角环面，沿短线且无横向力的原始线性耦合给绕数 2，半偏置选出电荷 1，角与半径联合稳定。 | [整绕数与耦合](replay/ch39-outer-unit-winding-charge.md) · [数值界](replay/ch39-outer-unit-winding-charge.json) |
 | 能否同时放开四个平坦 Wilson 角和紧化半径？ | 四个整绕数中性四形式经标定，在同一规范交点给出五维正定 Hessian；电荷与非增素数份额在同一邻域内选定。 | [四角与半径](replay/ch39-outer-four-wilson-vacuum.md) · [五维证书](replay/ch39-outer-four-wilson-vacuum.json) |

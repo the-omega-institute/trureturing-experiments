@@ -1,0 +1,2284 @@
+{
+  "tiles": [
+    {
+      "tile": 0,
+      "ratio_endpoints_over_100": [
+        40,
+        41
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.32097702256741 +/- 2.39e-15]",
+      "other_short_cap": "[0.30356218432694 +/- 6.17e-16]",
+      "long_cap": "[0.33488608593737 +/- 2.69e-15]",
+      "normalized_difference": "[0.002 +/- 5.03e-4]",
+      "normalized_slope": "[+/- 0.0110]",
+      "left": "[0.0024180476974648 +/- 1.85e-17]",
+      "right": "[0.0024774623620850 +/- 3.35e-17]"
+    },
+    {
+      "tile": 1,
+      "ratio_endpoints_over_100": [
+        41,
+        42
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.32041986449325 +/- 1.65e-15]",
+      "other_short_cap": "[0.30242368581970 +/- 3.99e-15]",
+      "long_cap": "[0.33328786075315 +/- 7.38e-16]",
+      "normalized_difference": "[0.0025 +/- 5.66e-5]",
+      "normalized_slope": "[+/- 0.0101]",
+      "left": "[0.0024774623620850 +/- 3.35e-17]",
+      "right": "[0.0025340068207655 +/- 1.81e-17]"
+    },
+    {
+      "tile": 2,
+      "ratio_endpoints_over_100": [
+        42,
+        43
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31992340018590 +/- 4.78e-15]",
+      "other_short_cap": "[0.30135855813048 +/- 3.58e-15]",
+      "long_cap": "[0.33179097359998 +/- 3.83e-16]",
+      "normalized_difference": "[0.0026 +/- 8.55e-5]",
+      "normalized_slope": "[+/- 9.33e-3]",
+      "left": "[0.0025340068207655 +/- 1.81e-17]",
+      "right": "[0.0025877411062614 +/- 2.05e-17]"
+    },
+    {
+      "tile": 3,
+      "ratio_endpoints_over_100": [
+        43,
+        44
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31948091249141 +/- 2.32e-15]",
+      "other_short_cap": "[0.30035912990034 +/- 5.49e-16]",
+      "long_cap": "[0.33038778213845 +/- 1.64e-15]",
+      "normalized_difference": "[0.0026 +/- 5.68e-5]",
+      "normalized_slope": "[+/- 8.63e-3]",
+      "left": "[0.0025877411062614 +/- 2.05e-17]",
+      "right": "[0.0026387253713559 +/- 5.00e-17]"
+    },
+    {
+      "tile": 4,
+      "ratio_endpoints_over_100": [
+        44,
+        45
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31908644050643 +/- 8.62e-16]",
+      "other_short_cap": "[0.29941857082864 +/- 3.30e-15]",
+      "long_cap": "[0.32907138219121 +/- 2.37e-15]",
+      "normalized_difference": "[0.0027 +/- 7.67e-5]",
+      "normalized_slope": "[+/- 7.99e-3]",
+      "left": "[0.0026387253713559 +/- 5.00e-17]",
+      "right": "[0.0026870193918227 +/- 1.10e-17]"
+    },
+    {
+      "tile": 5,
+      "ratio_endpoints_over_100": [
+        45,
+        46
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31873469291937 +/- 4.70e-16]",
+      "other_short_cap": "[0.29853079645441 +/- 4.90e-15]",
+      "long_cap": "[0.32783552747950 +/- 2.62e-15]",
+      "normalized_difference": "[0.0027 +/- 4.71e-5]",
+      "normalized_slope": "[+/- 7.39e-3]",
+      "left": "[0.0026870193918227 +/- 1.10e-17]",
+      "right": "[0.0027326821598640 +/- 2.99e-17]"
+    },
+    {
+      "tile": 6,
+      "ratio_endpoints_over_100": [
+        46,
+        47
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31842097143479 +/- 4.40e-15]",
+      "other_short_cap": "[0.29769038423867 +/- 2.92e-15]",
+      "long_cap": "[0.32667455868174 +/- 1.25e-15]",
+      "normalized_difference": "[0.0028 +/- 7.96e-5]",
+      "normalized_slope": "[+/- 6.83e-3]",
+      "left": "[0.0027326821598640 +/- 2.99e-17]",
+      "right": "[0.0027757715553505 +/- 5.02e-17]"
+    },
+    {
+      "tile": 7,
+      "ratio_endpoints_over_100": [
+        47,
+        48
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31814110310491 +/- 2.64e-15]",
+      "other_short_cap": "[0.29689249900017 +/- 2.83e-15]",
+      "long_cap": "[0.32558334068568 +/- 3.96e-15]",
+      "normalized_difference": "[0.0028 +/- 3.52e-5]",
+      "normalized_slope": "[+/- 6.32e-3]",
+      "left": "[0.0027757715553505 +/- 5.02e-17]",
+      "right": "[0.0028163440837949 +/- 2.47e-17]"
+    },
+    {
+      "tile": 8,
+      "ratio_endpoints_over_100": [
+        48,
+        49
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31789138054552 +/- 1.13e-15]",
+      "other_short_cap": "[0.29613282777447 +/- 2.44e-16]",
+      "long_cap": "[0.32455720704627 +/- 3.42e-15]",
+      "normalized_difference": "[0.0028 +/- 6.49e-5]",
+      "normalized_slope": "[+/- 5.83e-3]",
+      "left": "[0.0028163440837949 +/- 2.47e-17]",
+      "right": "[0.0028544546713975 +/- 2.02e-17]"
+    },
+    {
+      "tile": 9,
+      "ratio_endpoints_over_100": [
+        49,
+        50
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31766850907948 +/- 3.47e-15]",
+      "other_short_cap": "[0.29540752131532 +/- 3.01e-15]",
+      "long_cap": "[0.32359191078434 +/- 2.12e-15]",
+      "normalized_difference": "[0.0029 +/- 5.43e-5]",
+      "normalized_slope": "[+/- 5.38e-3]",
+      "left": "[0.0028544546713975 +/- 2.02e-17]",
+      "right": "[0.0028901565087459 +/- 2.69e-17]"
+    },
+    {
+      "tile": 10,
+      "ratio_endpoints_over_100": [
+        50,
+        51
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31746955995853 +/- 4.37e-15]",
+      "other_short_cap": "[0.29471314276004 +/- 1.09e-16]",
+      "long_cap": "[0.32268358076801 +/- 4.62e-16]",
+      "normalized_difference": "[0.0029 +/- 3.20e-5]",
+      "normalized_slope": "[+/- 4.96e-3]",
+      "left": "[0.0028901565087459 +/- 2.69e-17]",
+      "right": "[0.0029235009358474 +/- 3.69e-17]"
+    },
+    {
+      "tile": 11,
+      "ratio_endpoints_over_100": [
+        51,
+        52
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31729192903704 +/- 9.25e-16]",
+      "other_short_cap": "[0.29404662245068 +/- 2.25e-15]",
+      "long_cap": "[0.32182868301268 +/- 1.13e-16]",
+      "normalized_difference": "[0.0029 +/- 6.22e-5]",
+      "normalized_slope": "[+/- 4.56e-3]",
+      "left": "[0.0029235009358474 +/- 3.69e-17]",
+      "right": "[0.0029545373621277 +/- 4.48e-17]"
+    },
+    {
+      "tile": 12,
+      "ratio_endpoints_over_100": [
+        52,
+        53
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31713330014940 +/- 1.68e-15]",
+      "other_short_cap": "[0.29340521678552 +/- 4.33e-15]",
+      "long_cap": "[0.32102398631684 +/- 1.29e-15]",
+      "normalized_difference": "[0.0030 +/- 5.18e-5]",
+      "normalized_slope": "[+/- 4.19e-3]",
+      "left": "[0.0029545373621277 +/- 4.48e-17]",
+      "right": "[0.0029833132158792 +/- 2.13e-17]"
+    },
+    {
+      "tile": 13,
+      "ratio_endpoints_over_100": [
+        53,
+        54
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31699161271549 +/- 2.78e-15]",
+      "other_short_cap": "[0.29278647331944 +/- 1.70e-15]",
+      "long_cap": "[0.32026653172245 +/- 2.10e-16]",
+      "normalized_difference": "[0.0030 +/- 2.23e-5]",
+      "normalized_slope": "[+/- 3.84e-3]",
+      "left": "[0.0029833132158792 +/- 2.13e-17]",
+      "right": "[0.0030098739183739 +/- 4.01e-17]"
+    },
+    {
+      "tile": 14,
+      "ratio_endpoints_over_100": [
+        54,
+        55
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31686503307174 +/- 1.51e-15]",
+      "other_short_cap": "[0.29218819829933 +/- 3.10e-15]",
+      "long_cap": "[0.31955360535111 +/- 4.71e-16]",
+      "normalized_difference": "[0.0030 +/- 3.99e-5]",
+      "normalized_slope": "[+/- 3.50e-3]",
+      "left": "[0.0030098739183739 +/- 4.01e-17]",
+      "right": "[0.0030342628785105 +/- 2.43e-17]"
+    },
+    {
+      "tile": 15,
+      "ratio_endpoints_over_100": [
+        55,
+        56
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31675192904052 +/- 2.46e-15]",
+      "other_short_cap": "[0.29160842904079 +/- 3.82e-15]",
+      "long_cap": "[0.31888271422173 +/- 4.94e-15]",
+      "normalized_difference": "[0.0030 +/- 6.16e-5]",
+      "normalized_slope": "[+/- 3.18e-3]",
+      "left": "[0.0030342628785105 +/- 2.43e-17]",
+      "right": "[0.0030565215044251 +/- 7.66e-18]"
+    },
+    {
+      "tile": 16,
+      "ratio_endpoints_over_100": [
+        56,
+        57
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31665084742399 +/- 4.42e-15]",
+      "other_short_cap": "[0.29104540838009 +/- 1.73e-15]",
+      "long_cap": "[0.31825156470323 +/- 3.24e-15]",
+      "normalized_difference": "[0.0031 +/- 4.76e-5]",
+      "normalized_slope": "[0.002 +/- 8.78e-4]",
+      "left": "[0.0030565215044251 +/- 7.66e-18]",
+      "right": "[0.0030766892289931 +/- 2.97e-17]"
+    },
+    {
+      "tile": 17,
+      "ratio_endpoints_over_100": [
+        57,
+        58
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31656049405838 +/- 2.03e-16]",
+      "other_short_cap": "[0.29049756299626 +/- 1.79e-15]",
+      "long_cap": "[0.31765804329770 +/- 3.10e-16]",
+      "normalized_difference": "[0.0031 +/- 2.70e-5]",
+      "normalized_slope": "[0.002 +/- 9.66e-4]",
+      "left": "[0.0030766892289931 +/- 2.97e-17]",
+      "right": "[0.0030948035465804 +/- 1.22e-17]"
+    },
+    {
+      "tile": 18,
+      "ratio_endpoints_over_100": [
+        58,
+        59
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31647971612758 +/- 1.04e-15]",
+      "other_short_cap": "[0.28996348324727 +/- 2.57e-15]",
+      "long_cap": "[0.31710019948588 +/- 1.18e-15]",
+      "normalized_difference": "[0.0031 +/- 1.47e-5]",
+      "normalized_slope": "[+/- 2.32e-3]",
+      "left": "[0.0030948035465804 +/- 1.22e-17]",
+      "right": "[0.0031109000587785 +/- 1.12e-17]"
+    },
+    {
+      "tile": 19,
+      "ratio_endpoints_over_100": [
+        59,
+        60
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31640748645462 +/- 4.49e-15]",
+      "other_short_cap": "[0.28944190573476 +/- 3.27e-16]",
+      "long_cap": "[0.31657623039912 +/- 4.85e-16]",
+      "normalized_difference": "[0.0031 +/- 2.85e-5]",
+      "normalized_slope": "[+/- 2.05e-3]",
+      "left": "[0.0031109000587785 +/- 1.12e-17]",
+      "right": "[0.0031250125271865 +/- 2.01e-17]"
+    },
+    {
+      "tile": 20,
+      "ratio_endpoints_over_100": [
+        60,
+        61
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31634288960868 +/- 3.06e-15]",
+      "other_short_cap": "[0.28893169782641 +/- 4.86e-15]",
+      "long_cap": "[0.31608446711001 +/- 2.54e-15]",
+      "normalized_difference": "[0.0031 +/- 4.04e-5]",
+      "normalized_slope": "[0.001 +/- 7.94e-4]",
+      "left": "[0.0031250125271865 +/- 2.01e-17]",
+      "right": "[0.0031371729315872 +/- 1.99e-17]"
+    },
+    {
+      "tile": 21,
+      "ratio_endpoints_over_100": [
+        61,
+        62
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31628510954813 +/- 3.80e-15]",
+      "other_short_cap": "[0.28843184347370 +/- 2.55e-15]",
+      "long_cap": "[0.31562336235856 +/- 3.61e-15]",
+      "normalized_difference": "[0.0031 +/- 5.03e-5]",
+      "normalized_slope": "[0.001 +/- 5.49e-4]",
+      "left": "[0.0031371729315872 +/- 1.99e-17]",
+      "right": "[0.0031474115321142 +/- 1.65e-17]"
+    },
+    {
+      "tile": 22,
+      "ratio_endpoints_over_100": [
+        62,
+        63
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31623341866623 +/- 3.72e-15]",
+      "other_short_cap": "[0.28794143096324 +/- 3.72e-15]",
+      "long_cap": "[0.31519147955254 +/- 3.57e-15]",
+      "normalized_difference": "[0.00315 +/- 8.39e-6]",
+      "normalized_slope": "[+/- 1.32e-3]",
+      "left": "[0.0031474115321142 +/- 1.65e-17]",
+      "right": "[0.0031557569342196 +/- 1.43e-17]"
+    },
+    {
+      "tile": 23,
+      "ratio_endpoints_over_100": [
+        63,
+        64
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31618716805385 +/- 2.32e-15]",
+      "other_short_cap": "[0.28745964233005 +/- 1.83e-15]",
+      "long_cap": "[0.31478748289941 +/- 2.67e-15]",
+      "normalized_difference": "[0.00316 +/- 6.19e-6]",
+      "normalized_slope": "[+/- 1.09e-3]",
+      "left": "[0.0031557569342196 +/- 1.43e-17]",
+      "right": "[0.0031622361554419 +/- 3.34e-18]"
+    },
+    {
+      "tile": 24,
+      "ratio_endpoints_over_100": [
+        64,
+        65
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31614577886335 +/- 6.03e-16]",
+      "other_short_cap": "[0.28698574233870 +/- 2.58e-15]",
+      "long_cap": "[0.31441012854422 +/- 2.63e-15]",
+      "normalized_difference": "[0.00316 +/- 9.10e-6]",
+      "normalized_slope": "[+/- 8.62e-4]",
+      "left": "[0.0031622361554419 +/- 3.34e-18]",
+      "right": "[0.0031668746931314 +/- 1.02e-17]"
+    },
+    {
+      "tile": 25,
+      "ratio_endpoints_over_100": [
+        65,
+        66
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31610873462817 +/- 4.99e-15]",
+      "other_short_cap": "[0.28651907135017 +/- 3.34e-15]",
+      "long_cap": "[0.31405825660243 +/- 1.90e-15]",
+      "normalized_difference": "[0.00317 +/- 4.73e-6]",
+      "normalized_slope": "[+/- 6.47e-4]",
+      "left": "[0.0031668746931314 +/- 1.02e-17]",
+      "right": "[0.0031696965924337 +/- 1.87e-17]"
+    },
+    {
+      "tile": 26,
+      "ratio_endpoints_over_100": [
+        66,
+        67
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31607557444246 +/- 2.67e-15]",
+      "other_short_cap": "[0.28605903572307 +/- 1.32e-15]",
+      "long_cap": "[0.31373078398932 +/- 1.61e-15]",
+      "normalized_difference": "[0.00317 +/- 2.62e-6]",
+      "normalized_slope": "[+/- 4.37e-4]",
+      "left": "[0.0031696965924337 +/- 1.87e-17]",
+      "right": "[0.0031707245139495 +/- 2.39e-17]"
+    },
+    {
+      "tile": 27,
+      "ratio_endpoints_over_100": [
+        67,
+        68
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31604588689838 +/- 1.04e-15]",
+      "other_short_cap": "[0.28560510231241 +/- 2.91e-16]",
+      "long_cap": "[0.31342669795938 +/- 9.30e-16]",
+      "normalized_difference": "[0.00317 +/- 2.48e-6]",
+      "normalized_slope": "[+/- 3.82e-4]",
+      "left": "[0.0031707245139495 +/- 2.39e-17]",
+      "right": "[0.0031699798005951 +/- 6.89e-18]"
+    },
+    {
+      "tile": 28,
+      "ratio_endpoints_over_100": [
+        68,
+        69
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31601930469259 +/- 4.68e-15]",
+      "other_short_cap": "[0.28515679179076 +/- 2.53e-15]",
+      "long_cap": "[0.31314505027873 +/- 3.00e-15]",
+      "normalized_difference": "[0.00317 +/- 3.72e-6]",
+      "normalized_slope": "[+/- 5.33e-4]",
+      "left": "[0.0031699798005951 +/- 6.89e-18]",
+      "right": "[0.0031674825432758 +/- 1.16e-17]"
+    },
+    {
+      "tile": 29,
+      "ratio_endpoints_over_100": [
+        69,
+        70
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31599549983326 +/- 1.45e-15]",
+      "other_short_cap": "[0.28471367234212 +/- 1.10e-15]",
+      "long_cap": "[0.31288495196257 +/- 2.67e-16]",
+      "normalized_difference": "[0.00317 +/- 7.84e-6]",
+      "normalized_slope": "[+/- 6.85e-4]",
+      "left": "[0.0031674825432758 +/- 1.16e-17]",
+      "right": "[0.0031632516450615 +/- 9.40e-18]"
+    },
+    {
+      "tile": 30,
+      "ratio_endpoints_over_100": [
+        70,
+        71
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31597417937378 +/- 2.25e-15]",
+      "other_short_cap": "[0.28427535572947 +/- 1.94e-15]",
+      "long_cap": "[0.31264556851744 +/- 5.15e-16]",
+      "normalized_difference": "[0.00316 +/- 4.68e-6]",
+      "normalized_slope": "[+/- 8.37e-4]",
+      "left": "[0.0031632516450615 +/- 9.40e-18]",
+      "right": "[0.0031573048836203 +/- 3.78e-17]"
+    },
+    {
+      "tile": 31,
+      "ratio_endpoints_over_100": [
+        71,
+        72
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31595508161938 +/- 3.07e-15]",
+      "other_short_cap": "[0.28384149239674 +/- 1.21e-15]",
+      "long_cap": "[0.31242611563473 +/- 2.15e-15]",
+      "normalized_difference": "[0.00315 +/- 8.64e-6]",
+      "normalized_slope": "[+/- 9.90e-4]",
+      "left": "[0.0031573048836203 +/- 3.78e-17]",
+      "right": "[0.0031496589717208 +/- 9.56e-18]"
+    },
+    {
+      "tile": 32,
+      "ratio_endpoints_over_100": [
+        72,
+        73
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31593797274600 +/- 1.47e-15]",
+      "other_short_cap": "[0.28341176749458 +/- 4.57e-15]",
+      "long_cap": "[0.31222585528815 +/- 1.41e-15]",
+      "normalized_difference": "[0.0031 +/- 5.10e-5]",
+      "normalized_slope": "[+/- 1.15e-3]",
+      "left": "[0.0031496589717208 +/- 9.56e-18]",
+      "right": "[0.0031403296156617 +/- 4.51e-17]"
+    },
+    {
+      "tile": 33,
+      "ratio_endpoints_over_100": [
+        73,
+        74
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31592264379578 +/- 3.95e-15]",
+      "other_short_cap": "[0.28298589702929 +/- 1.59e-15]",
+      "long_cap": "[0.31204409219295 +/- 4.98e-15]",
+      "normalized_difference": "[0.0031 +/- 4.16e-5]",
+      "normalized_slope": "[-0.001 +/- 2.95e-4]",
+      "left": "[0.0031403296156617 +/- 4.51e-17]",
+      "right": "[0.0031293315715289 +/- 3.96e-17]"
+    },
+    {
+      "tile": 34,
+      "ratio_endpoints_over_100": [
+        74,
+        75
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31590890799978 +/- 4.48e-15]",
+      "other_short_cap": "[0.28256362541026 +/- 1.26e-15]",
+      "long_cap": "[0.31188017058953 +/- 3.72e-15]",
+      "normalized_difference": "[0.0031 +/- 3.05e-5]",
+      "normalized_slope": "[-0.001 +/- 4.49e-4]",
+      "left": "[0.0031293315715289 +/- 3.96e-17]",
+      "right": "[0.0031166786992139 +/- 3.78e-17]"
+    },
+    {
+      "tile": 35,
+      "ratio_endpoints_over_100": [
+        75,
+        76
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31589659838693 +/- 1.68e-16]",
+      "other_short_cap": "[0.28214472201466 +/- 1.46e-15]",
+      "long_cap": "[0.31173347131822 +/- 8.24e-16]",
+      "normalized_difference": "[0.00311 +/- 8.27e-6]",
+      "normalized_slope": "[-0.001 +/- 6.02e-4]",
+      "left": "[0.0031166786992139 +/- 3.78e-17]",
+      "right": "[0.0031023840141539 +/- 2.37e-17]"
+    },
+    {
+      "tile": 36,
+      "ratio_endpoints_over_100": [
+        76,
+        77
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31588556566908 +/- 2.04e-15]",
+      "other_short_cap": "[0.28172897848365 +/- 4.59e-15]",
+      "long_cap": "[0.31160340915553 +/- 1.87e-15]",
+      "normalized_difference": "[0.0031 +/- 1.42e-5]",
+      "normalized_slope": "[-0.002 +/- 5.70e-4]",
+      "left": "[0.0031023840141539 +/- 2.37e-17]",
+      "right": "[0.0030864597367835 +/- 2.39e-17]"
+    },
+    {
+      "tile": 37,
+      "ratio_endpoints_over_100": [
+        77,
+        78
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31587567633318 +/- 1.78e-15]",
+      "other_short_cap": "[0.28131620746365 +/- 2.65e-15]",
+      "long_cap": "[0.31148943038561 +/- 4.73e-15]",
+      "normalized_difference": "[0.0031 +/- 3.17e-5]",
+      "normalized_slope": "[-0.002 +/- 3.99e-4]",
+      "left": "[0.0030864597367835 +/- 2.39e-17]",
+      "right": "[0.0030689173397016 +/- 1.27e-17]"
+    },
+    {
+      "tile": 38,
+      "ratio_endpoints_over_100": [
+        78,
+        79
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31586681096753 +/- 9.22e-16]",
+      "other_short_cap": "[0.28090623908714 +/- 3.98e-15]",
+      "long_cap": "[0.31139101058335 +/- 3.00e-15]",
+      "normalized_difference": "[0.0031 +/- 5.08e-5]",
+      "normalized_slope": "[-0.002 +/- 2.30e-4]",
+      "left": "[0.0030689173397016 +/- 1.27e-17]",
+      "right": "[0.0030497675925778 +/- 3.57e-17]"
+    },
+    {
+      "tile": 39,
+      "ratio_endpoints_over_100": [
+        79,
+        80
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31585886274418 +/- 3.14e-15]",
+      "other_short_cap": "[0.28049892030652 +/- 6.48e-16]",
+      "long_cap": "[0.31130765258835 +/- 4.16e-16]",
+      "normalized_difference": "[0.0030 +/- 5.07e-5]",
+      "normalized_slope": "[-0.002 +/- 2.13e-4]",
+      "left": "[0.0030497675925778 +/- 3.57e-17]",
+      "right": "[0.0030290206048348 +/- 4.59e-17]"
+    },
+    {
+      "tile": 40,
+      "ratio_endpoints_over_100": [
+        80,
+        81
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31585173608742 +/- 1.62e-15]",
+      "other_short_cap": "[0.28009411251402 +/- 9.68e-16]",
+      "long_cap": "[0.31123888465078 +/- 4.37e-15]",
+      "normalized_difference": "[0.0030 +/- 2.99e-5]",
+      "normalized_slope": "[-0.002 +/- 3.65e-4]",
+      "left": "[0.0030290206048348 +/- 4.59e-17]",
+      "right": "[0.0030066858661547 +/- 3.19e-17]"
+    },
+    {
+      "tile": 41,
+      "ratio_endpoints_over_100": [
+        81,
+        82
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31584534546718 +/- 1.35e-15]",
+      "other_short_cap": "[0.27969169093920 +/- 4.03e-15]",
+      "long_cap": "[0.31118425873272 +/- 3.79e-15]",
+      "normalized_difference": "[0.0030 +/- 1.77e-5]",
+      "normalized_slope": "[-0.002 +/- 5.17e-4]",
+      "left": "[0.0030066858661547 +/- 3.19e-17]",
+      "right": "[0.0029827722848631 +/- 5.08e-18]"
+    },
+    {
+      "tile": 42,
+      "ratio_endpoints_over_100": [
+        82,
+        83
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31583961433900 +/- 2.13e-15]",
+      "other_short_cap": "[0.27929154200152 +/- 4.99e-16]",
+      "long_cap": "[0.31114334894994 +/- 7.84e-16]",
+      "normalized_difference": "[0.0030 +/- 4.32e-5]",
+      "normalized_slope": "[-0.003 +/- 5.72e-4]",
+      "left": "[0.0029827722848631 +/- 5.08e-18]",
+      "right": "[0.0029572882242573 +/- 2.47e-17]"
+    },
+    {
+      "tile": 43,
+      "ratio_endpoints_over_100": [
+        83,
+        84
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31583447418363 +/- 1.46e-15]",
+      "other_short_cap": "[0.27889356328956 +/- 1.05e-16]",
+      "long_cap": "[0.31111575014065 +/- 2.34e-15]",
+      "normalized_difference": "[0.0029 +/- 5.81e-5]",
+      "normalized_slope": "[-0.003 +/- 4.11e-4]",
+      "left": "[0.0029572882242573 +/- 2.47e-17]",
+      "right": "[0.0029302415369429 +/- 4.59e-17]"
+    },
+    {
+      "tile": 44,
+      "ratio_endpoints_over_100": [
+        84,
+        85
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31582986366281 +/- 4.49e-15]",
+      "other_short_cap": "[0.27849766205570 +/- 3.79e-15]",
+      "long_cap": "[0.31110107654951 +/- 3.90e-15]",
+      "normalized_difference": "[0.0029 +/- 3.10e-5]",
+      "normalized_slope": "[-0.003 +/- 2.51e-4]",
+      "left": "[0.0029302415369429 +/- 4.59e-17]",
+      "right": "[0.0029016395972530 +/- 2.30e-17]"
+    },
+    {
+      "tile": 45,
+      "ratio_endpoints_over_100": [
+        85,
+        86
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31582572785381 +/- 2.28e-15]",
+      "other_short_cap": "[0.27810375439307 +/- 1.16e-16]",
+      "long_cap": "[0.31109896061597 +/- 1.74e-15]",
+      "normalized_difference": "[0.0029 +/- 2.89e-5]",
+      "normalized_slope": "[-0.003 +/- 1.23e-4]",
+      "left": "[0.0029016395972530 +/- 2.30e-17]",
+      "right": "[0.0028714893318230 +/- 1.28e-17]"
+    },
+    {
+      "tile": 46,
+      "ratio_endpoints_over_100": [
+        86,
+        87
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31582201757634 +/- 2.78e-15]",
+      "other_short_cap": "[0.27771176378937 +/- 3.47e-15]",
+      "long_cap": "[0.31110905185742 +/- 2.44e-15]",
+      "normalized_difference": "[0.0029 +/- 6.06e-5]",
+      "normalized_slope": "[-0.003 +/- 2.73e-4]",
+      "left": "[0.0028714893318230 +/- 1.28e-17]",
+      "right": "[0.0028397972483968 +/- 3.20e-17]"
+    },
+    {
+      "tile": 47,
+      "ratio_endpoints_over_100": [
+        87,
+        88
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31581868878260 +/- 3.70e-15]",
+      "other_short_cap": "[0.27732162108350 +/- 4.48e-15]",
+      "long_cap": "[0.31113101583854 +/- 1.82e-15]",
+      "normalized_difference": "[0.0028 +/- 4.05e-5]",
+      "normalized_slope": "[-0.003 +/- 4.24e-4]",
+      "left": "[0.0028397972483968 +/- 3.20e-17]",
+      "right": "[0.0028065694629410 +/- 5.01e-17]"
+    },
+    {
+      "tile": 48,
+      "ratio_endpoints_over_100": [
+        88,
+        89
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31581570202003 +/- 4.78e-15]",
+      "other_short_cap": "[0.27693326361750 +/- 3.87e-15]",
+      "long_cap": "[0.31116453321903 +/- 5.61e-16]",
+      "normalized_difference": "[0.0028 +/- 2.85e-5]",
+      "normalized_slope": "[-0.003 +/- 5.74e-4]",
+      "left": "[0.0028065694629410 +/- 5.01e-17]",
+      "right": "[0.0027718117251436 +/- 1.25e-17]"
+    },
+    {
+      "tile": 49,
+      "ratio_endpoints_over_100": [
+        89,
+        90
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31581302194445 +/- 3.87e-15]",
+      "other_short_cap": "[0.27654663416873 +/- 2.45e-15]",
+      "long_cap": "[0.31120929887280 +/- 4.85e-15]",
+      "normalized_difference": "[0.0028 +/- 6.48e-5]",
+      "normalized_slope": "[-0.004 +/- 4.68e-4]",
+      "left": "[0.0027718117251436 +/- 1.25e-17]",
+      "right": "[0.0027355294423726 +/- 2.88e-17]"
+    },
+    {
+      "tile": 50,
+      "ratio_endpoints_over_100": [
+        90,
+        91
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31581061689085 +/- 4.07e-15]",
+      "other_short_cap": "[0.27616168097475 +/- 4.07e-15]",
+      "long_cap": "[0.31126502107231 +/- 1.8e-18]",
+      "normalized_difference": "[0.0027 +/- 3.62e-5]",
+      "normalized_slope": "[-0.004 +/- 3.14e-4]",
+      "left": "[0.0027355294423726 +/- 2.88e-17]",
+      "right": "[0.0026977277021703 +/- 4.63e-17]"
+    },
+    {
+      "tile": 51,
+      "ratio_endpoints_over_100": [
+        91,
+        92
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580845848600 +/- 4.76e-15]",
+      "other_short_cap": "[0.27577835678087 +/- 4.83e-15]",
+      "long_cap": "[0.31133142073247 +/- 4.75e-15]",
+      "normalized_difference": "[0.0027 +/- 4.19e-5]",
+      "normalized_slope": "[-0.004 +/- 1.60e-4]",
+      "left": "[0.0026977277021703 +/- 4.63e-17]",
+      "right": "[0.0026584112933550 +/- 3.23e-17]"
+    },
+    {
+      "tile": 52,
+      "ratio_endpoints_over_100": [
+        92,
+        93
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580652130282 +/- 3.54e-15]",
+      "other_short_cap": "[0.27539661852950 +/- 4.33e-15]",
+      "long_cap": "[0.31140823070884 +/- 1.78e-15]",
+      "normalized_difference": "[0.0026 +/- 5.91e-5]",
+      "normalized_slope": "[-0.004 +/- 1.72e-4]",
+      "left": "[0.0026584112933550 +/- 3.23e-17]",
+      "right": "[0.0026175847258043 +/- 1.43e-17]"
+    },
+    {
+      "tile": 53,
+      "ratio_endpoints_over_100": [
+        93,
+        94
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580478255335 +/- 1.08e-15]",
+      "other_short_cap": "[0.27501642709880 +/- 4.41e-16]",
+      "long_cap": "[0.31149519514576 +/- 2.01e-16]",
+      "normalized_difference": "[0.0026 +/- 2.50e-5]",
+      "normalized_slope": "[-0.004 +/- 3.21e-4]",
+      "left": "[0.0026175847258043 +/- 1.43e-17]",
+      "right": "[0.0025752522489863 +/- 3.46e-17]"
+    },
+    {
+      "tile": 54,
+      "ratio_endpoints_over_100": [
+        94,
+        95
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580322181114 +/- 3.42e-15]",
+      "other_short_cap": "[0.27463774663299 +/- 9.98e-16]",
+      "long_cap": "[0.31159206887002 +/- 2.88e-15]",
+      "normalized_difference": "[0.0026 +/- 6.89e-5]",
+      "normalized_slope": "[-0.004 +/- 4.70e-4]",
+      "left": "[0.0025752522489863 +/- 3.46e-17]",
+      "right": "[0.0025314178693099 +/- 3.79e-17]"
+    },
+    {
+      "tile": 55,
+      "ratio_endpoints_over_100": [
+        95,
+        96
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580182076606 +/- 7.99e-16]",
+      "other_short_cap": "[0.27426054450575 +/- 1.87e-15]",
+      "long_cap": "[0.31169861682647 +/- 1.93e-15]",
+      "normalized_difference": "[0.0025 +/- 3.21e-5]",
+      "normalized_slope": "[-0.005 +/- 5.52e-4]",
+      "left": "[0.0025314178693099 +/- 3.79e-17]",
+      "right": "[0.0024860853663558 +/- 1.84e-17]"
+    },
+    {
+      "tile": 56,
+      "ratio_endpoints_over_100": [
+        96,
+        97
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31580056300195 +/- 2.31e-15]",
+      "other_short_cap": "[0.27388479072311 +/- 2.12e-15]",
+      "long_cap": "[0.31181461355204 +/- 5.53e-17]",
+      "normalized_difference": "[0.0025 +/- 6.10e-5]",
+      "normalized_slope": "[-0.005 +/- 4.02e-4]",
+      "left": "[0.0024860853663558 +/- 1.84e-17]",
+      "right": "[0.0024392583080542 +/- 2.52e-17]"
+    },
+    {
+      "tile": 57,
+      "ratio_endpoints_over_100": [
+        97,
+        98
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579943380057 +/- 3.01e-15]",
+      "other_short_cap": "[0.27351045809444 +/- 4.68e-15]",
+      "long_cap": "[0.31193984268523 +/- 3.13e-15]",
+      "normalized_difference": "[0.0024 +/- 3.99e-5]",
+      "normalized_slope": "[-0.005 +/- 2.51e-4]",
+      "left": "[0.0024392583080542 +/- 2.52e-17]",
+      "right": "[0.0023909400648667 +/- 2.07e-18]"
+    },
+    {
+      "tile": 58,
+      "ratio_endpoints_over_100": [
+        98,
+        99
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579841996354 +/- 2.21e-15]",
+      "other_short_cap": "[0.27313752140066 +/- 3.43e-15]",
+      "long_cap": "[0.31207409650808 +/- 2.27e-15]",
+      "normalized_difference": "[0.0024 +/- 5.91e-5]",
+      "normalized_slope": "[-0.005 +/- 1.02e-4]",
+      "left": "[0.0023909400648667 +/- 2.07e-18]",
+      "right": "[0.0023411338230321 +/- 3.20e-17]"
+    },
+    {
+      "tile": 59,
+      "ratio_endpoints_over_100": [
+        99,
+        100
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579750965533 +/- 3.43e-15]",
+      "other_short_cap": "[0.27276595746518 +/- 7.66e-16]",
+      "long_cap": "[0.31221717551829 +/- 1.66e-15]",
+      "normalized_difference": "[0.0023 +/- 4.18e-5]",
+      "normalized_slope": "[-0.005 +/- 2.10e-4]",
+      "left": "[0.0023411338230321 +/- 3.20e-17]",
+      "right": "[0.0022898425969303 +/- 1.46e-17]"
+    },
+    {
+      "tile": 60,
+      "ratio_endpoints_over_100": [
+        100,
+        101
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579669226067 +/- 4.96e-16]",
+      "other_short_cap": "[0.27239574540013 +/- 3.76e-15]",
+      "long_cap": "[0.31236888802895 +/- 1.71e-15]",
+      "normalized_difference": "[0.0023 +/- 6.32e-5]",
+      "normalized_slope": "[-0.005 +/- 3.58e-4]",
+      "left": "[0.0022898425969303 +/- 1.46e-17]",
+      "right": "[0.0022370692406170 +/- 6.06e-18]"
+    },
+    {
+      "tile": 61,
+      "ratio_endpoints_over_100": [
+        101,
+        102
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579595825875 +/- 2.19e-15]",
+      "other_short_cap": "[0.27202686554240 +/- 2.44e-15]",
+      "long_cap": "[0.31252904979401 +/- 2.71e-15]",
+      "normalized_difference": "[0.0022 +/- 3.77e-5]",
+      "normalized_slope": "[-0.005 +/- 5.05e-4]",
+      "left": "[0.0022370692406170 +/- 6.06e-18]",
+      "right": "[0.0021828164585804 +/- 5.09e-17]"
+    },
+    {
+      "tile": 62,
+      "ratio_endpoints_over_100": [
+        102,
+        103
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579529910882 +/- 9.07e-16]",
+      "other_short_cap": "[0.27165929988111 +/- 2.38e-16]",
+      "long_cap": "[0.31269748365739 +/- 1.86e-15]",
+      "normalized_difference": "[0.0022 +/- 7.32e-5]",
+      "normalized_slope": "[-0.006 +/- 5.06e-4]",
+      "left": "[0.0021828164585804 +/- 5.09e-17]",
+      "right": "[0.0021270868157658 +/- 2.53e-17]"
+    },
+    {
+      "tile": 63,
+      "ratio_endpoints_over_100": [
+        103,
+        104
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579470714945 +/- 2.56e-15]",
+      "other_short_cap": "[0.27129303176603 +/- 3.01e-15]",
+      "long_cap": "[0.31287401922410 +/- 2.31e-15]",
+      "normalized_difference": "[0.0021 +/- 3.04e-5]",
+      "normalized_slope": "[-0.006 +/- 3.58e-4]",
+      "left": "[0.0021270868157658 +/- 2.53e-17]",
+      "right": "[0.0020698827469158 +/- 4.00e-17]"
+    },
+    {
+      "tile": 64,
+      "ratio_endpoints_over_100": [
+        104,
+        105
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579417550678 +/- 3.45e-15]",
+      "other_short_cap": "[0.27092804592065 +/- 4.80e-15]",
+      "long_cap": "[0.31305849255171 +/- 3.26e-15]",
+      "normalized_difference": "[0.0020 +/- 7.05e-5]",
+      "normalized_slope": "[-0.006 +/- 2.10e-4]",
+      "left": "[0.0020698827469158 +/- 4.00e-17]",
+      "right": "[0.0020112065652665 +/- 2.01e-18]"
+    },
+    {
+      "tile": 65,
+      "ratio_endpoints_over_100": [
+        105,
+        106
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579369801359 +/- 4.74e-16]",
+      "other_short_cap": "[0.27056432817972 +/- 2.32e-15]",
+      "long_cap": "[0.31325074586080 +/- 3.20e-15]",
+      "normalized_difference": "[0.0020 +/- 4.92e-5]",
+      "normalized_slope": "[-0.0060 +/- 9.15e-5]",
+      "left": "[0.0020112065652665 +/- 2.01e-18]",
+      "right": "[0.0019510604706423 +/- 4.98e-17]"
+    },
+    {
+      "tile": 66,
+      "ratio_endpoints_over_100": [
+        106,
+        107
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579326913601 +/- 8.36e-16]",
+      "other_short_cap": "[0.27020186508573 +/- 1.58e-15]",
+      "long_cap": "[0.31345062726291 +/- 3.21e-16]",
+      "normalized_difference": "[0.0019 +/- 5.17e-5]",
+      "normalized_slope": "[-0.006 +/- 2.38e-4]",
+      "left": "[0.0019510604706423 +/- 4.98e-17]",
+      "right": "[0.0018894465569876 +/- 2.22e-17]"
+    },
+    {
+      "tile": 67,
+      "ratio_endpoints_over_100": [
+        107,
+        108
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579288390798 +/- 3.89e-15]",
+      "other_short_cap": "[0.26984064452801 +/- 3.23e-15]",
+      "long_cap": "[0.31365799050501 +/- 4.23e-15]",
+      "normalized_difference": "[0.0019 +/- 7.39e-5]",
+      "normalized_slope": "[-0.0063 +/- 8.40e-5]",
+      "left": "[0.0018894465569876 +/- 2.22e-17]",
+      "right": "[0.0018263668193701 +/- 1.59e-17]"
+    },
+    {
+      "tile": 68,
+      "ratio_endpoints_over_100": [
+        108,
+        109
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579253787305 +/- 4.30e-15]",
+      "other_short_cap": "[0.26948065492175 +/- 4.02e-15]",
+      "long_cap": "[0.31387269472915 +/- 1.22e-15]",
+      "normalized_difference": "[0.0018 +/- 3.84e-5]",
+      "normalized_slope": "[-0.006 +/- 5.30e-4]",
+      "left": "[0.0018263668193701 +/- 1.59e-17]",
+      "right": "[0.0017618231604928 +/- 2.65e-17]"
+    },
+    {
+      "tile": 69,
+      "ratio_endpoints_over_100": [
+        109,
+        110
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579222703140 +/- 3.14e-15]",
+      "other_short_cap": "[0.26912188556817 +/- 3.39e-15]",
+      "long_cap": "[0.31409460424638 +/- 4.39e-15]",
+      "normalized_difference": "[0.0017 +/- 6.24e-5]",
+      "normalized_slope": "[-0.0066 +/- 7.59e-5]",
+      "left": "[0.0017618231604928 +/- 2.65e-17]",
+      "right": "[0.0016958173967443 +/- 5.05e-18]"
+    },
+    {
+      "tile": 70,
+      "ratio_endpoints_over_100": [
+        110,
+        111
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579194779317 +/- 3.77e-15]",
+      "other_short_cap": "[0.26876432629158 +/- 2.17e-15]",
+      "long_cap": "[0.31432358832402 +/- 2.60e-15]",
+      "normalized_difference": "[0.0017 +/- 7.19e-5]",
+      "normalized_slope": "[-0.007 +/- 3.29e-4]",
+      "left": "[0.0016958173967443 +/- 5.05e-18]",
+      "right": "[0.0016283512638196 +/- 1.60e-17]"
+    },
+    {
+      "tile": 71,
+      "ratio_endpoints_over_100": [
+        111,
+        112
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579169693591 +/- 3.43e-15]",
+      "other_short_cap": "[0.26840796781466 +/- 3.74e-15]",
+      "long_cap": "[0.31455952098541 +/- 1.94e-15]",
+      "normalized_difference": "[0.0016 +/- 4.08e-5]",
+      "normalized_slope": "[-0.0069 +/- 8.23e-5]",
+      "left": "[0.0016283512638196 +/- 1.60e-17]",
+      "right": "[0.0015594264219397 +/- 4.71e-17]"
+    },
+    {
+      "tile": 72,
+      "ratio_endpoints_over_100": [
+        112,
+        113
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579147156710 +/- 2.60e-15]",
+      "other_short_cap": "[0.26805280111270 +/- 3.98e-15]",
+      "long_cap": "[0.31480228082131 +/- 3.77e-15]",
+      "normalized_difference": "[0.0015 +/- 6.00e-5]",
+      "normalized_slope": "[-0.007 +/- 1.13e-4]",
+      "left": "[0.0015594264219397 +/- 4.71e-17]",
+      "right": "[0.0014890444606965 +/- 4.82e-17]"
+    },
+    {
+      "tile": 73,
+      "ratio_endpoints_over_100": [
+        113,
+        114
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579126908994 +/- 1.24e-15]",
+      "other_short_cap": "[0.26769881795069 +/- 2.06e-17]",
+      "long_cap": "[0.31505175081227 +/- 2.58e-15]",
+      "normalized_difference": "[0.0015 +/- 8.30e-5]",
+      "normalized_slope": "[-0.0072 +/- 9.05e-5]",
+      "left": "[0.0014890444606965 +/- 4.82e-17]",
+      "right": "[0.0014172069035490 +/- 3.42e-17]"
+    },
+    {
+      "tile": 74,
+      "ratio_endpoints_over_100": [
+        114,
+        115
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579108717323 +/- 3.85e-15]",
+      "other_short_cap": "[0.26734601024536 +/- 3.40e-15]",
+      "long_cap": "[0.31530781816131 +/- 2.41e-15]",
+      "normalized_difference": "[0.0014 +/- 5.63e-5]",
+      "normalized_slope": "[-0.007 +/- 4.04e-4]",
+      "left": "[0.0014172069035490 +/- 3.42e-17]",
+      "right": "[0.0013439152119940 +/- 1.18e-17]"
+    },
+    {
+      "tile": 75,
+      "ratio_endpoints_over_100": [
+        115,
+        116
+      ],
+      "winner": "pure_two",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579092372384 +/- 9.82e-16]",
+      "other_short_cap": "[0.26699437075967 +/- 3.03e-15]",
+      "long_cap": "[0.31557037413627 +/- 8.22e-16]",
+      "normalized_difference": "[0.0013 +/- 4.45e-5]",
+      "normalized_slope": "[-0.007 +/- 5.49e-4]",
+      "left": "[0.0013439152119940 +/- 1.18e-17]",
+      "right": "[0.0012691707894341 +/- 4.70e-17]"
+    },
+    {
+      "tile": 76,
+      "ratio_endpoints_over_100": [
+        116,
+        117
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579077686253 +/- 1.99e-15]",
+      "other_short_cap": "[0.26664389218213 +/- 7.94e-16]",
+      "long_cap": "[0.31583931392134 +/- 2.22e-15]",
+      "normalized_difference": "[0.0012 +/- 6.98e-5]",
+      "normalized_slope": "[-0.0076 +/- 9.32e-5]",
+      "left": "[0.0012691707894341 +/- 4.70e-17]",
+      "right": "[0.0011929749847630 +/- 1.95e-17]"
+    },
+    {
+      "tile": 77,
+      "ratio_endpoints_over_100": [
+        117,
+        118
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579064490180 +/- 1.17e-16]",
+      "other_short_cap": "[0.26629456782444 +/- 3.09e-15]",
+      "long_cap": "[0.31611453647711 +/- 1.83e-16]",
+      "normalized_difference": "[0.0012 +/- 8.49e-5]",
+      "normalized_slope": "[-0.008 +/- 3.09e-4]",
+      "left": "[0.0011929749847630 +/- 1.95e-17]",
+      "right": "[0.0011153290956895 +/- 4.69e-17]"
+    },
+    {
+      "tile": 78,
+      "ratio_endpoints_over_100": [
+        118,
+        119
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579052632641 +/- 1.71e-15]",
+      "other_short_cap": "[0.26594639100494 +/- 1.11e-15]",
+      "long_cap": "[0.31639594440885 +/- 2.43e-15]",
+      "normalized_difference": "[0.0011 +/- 6.40e-5]",
+      "normalized_slope": "[-0.0079 +/- 8.28e-5]",
+      "left": "[0.0011153290956895 +/- 4.69e-17]",
+      "right": "[0.0010362343718162 +/- 4.78e-17]"
+    },
+    {
+      "tile": 79,
+      "ratio_endpoints_over_100": [
+        119,
+        120
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579041977560 +/- 2.15e-16]",
+      "other_short_cap": "[0.26559935590037 +/- 2.64e-16]",
+      "long_cap": "[0.31668344384243 +/- 2.59e-15]",
+      "normalized_difference": "[0.001 +/- 4.45e-5]",
+      "normalized_slope": "[-0.008 +/- 1.28e-4]",
+      "left": "[0.0010362343718162 +/- 4.78e-17]",
+      "right": "[0.00095569201749135 +/- 5.71e-18]"
+    },
+    {
+      "tile": 80,
+      "ratio_endpoints_over_100": [
+        120,
+        121
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579032402739 +/- 3.47e-15]",
+      "other_short_cap": "[0.26525345634453 +/- 1.96e-15]",
+      "long_cap": "[0.31697694430755 +/- 2.21e-15]",
+      "normalized_difference": "[0.0009 +/- 5.63e-5]",
+      "normalized_slope": "[-0.0082 +/- 7.42e-5]",
+      "left": "[0.00095569201749135 +/- 5.71e-18]",
+      "right": "[0.00087370319445072 +/- 4.28e-18]"
+    },
+    {
+      "tile": 81,
+      "ratio_endpoints_over_100": [
+        121,
+        122
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579023798427 +/- 4.63e-15]",
+      "other_short_cap": "[0.26490868653976 +/- 2.42e-15]",
+      "long_cap": "[0.31727635862791 +/- 2.69e-15]",
+      "normalized_difference": "[0.0008 +/- 7.43e-5]",
+      "normalized_slope": "[-0.008 +/- 4.17e-4]",
+      "left": "[0.00087370319445072 +/- 4.28e-18]",
+      "right": "[0.00079026902426207 +/- 3.56e-18]"
+    },
+    {
+      "tile": 82,
+      "ratio_endpoints_over_100": [
+        122,
+        123
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579016066057 +/- 4.50e-15]",
+      "other_short_cap": "[0.26456504133080 +/- 1.33e-15]",
+      "long_cap": "[0.31758160281793 +/- 2.07e-15]",
+      "normalized_difference": "[0.0007 +/- 9.09e-5]",
+      "normalized_slope": "[-0.0085 +/- 8.50e-5]",
+      "left": "[0.00079026902426207 +/- 3.56e-18]",
+      "right": "[0.00070539059058841 +/- 3.32e-18]"
+    },
+    {
+      "tile": 83,
+      "ratio_endpoints_over_100": [
+        123,
+        124
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579009117098 +/- 8.28e-16]",
+      "other_short_cap": "[0.26422251515458 +/- 3.08e-15]",
+      "long_cap": "[0.31789259598581 +/- 3.92e-15]",
+      "normalized_difference": "[0.0007 +/- 8.12e-5]",
+      "normalized_slope": "[-0.009 +/- 4.41e-4]",
+      "left": "[0.00070539059058841 +/- 3.32e-18]",
+      "right": "[0.00061906894128200 +/- 6.25e-18]"
+    },
+    {
+      "tile": 84,
+      "ratio_endpoints_over_100": [
+        124,
+        125
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579002872028 +/- 3.66e-15]",
+      "other_short_cap": "[0.26388110305449 +/- 1.55e-15]",
+      "long_cap": "[0.31820926024249 +/- 2.16e-15]",
+      "normalized_difference": "[0.0006 +/- 6.89e-5]",
+      "normalized_slope": "[-0.009 +/- 2.97e-4]",
+      "left": "[0.00061906894128200 +/- 6.25e-18]",
+      "right": "[0.00053130509032157 +/- 6.34e-18]"
+    },
+    {
+      "tile": 85,
+      "ratio_endpoints_over_100": [
+        125,
+        126
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578997259420 +/- 3.50e-15]",
+      "other_short_cap": "[0.26354080007531 +/- 2.03e-15]",
+      "long_cap": "[0.31853152061637 +/- 4.90e-15]",
+      "normalized_difference": "[0.0005 +/- 5.81e-5]",
+      "normalized_slope": "[-0.009 +/- 1.52e-4]",
+      "left": "[0.00053130509032157 +/- 6.34e-18]",
+      "right": "[0.00044210001960398 +/- 4.90e-18]"
+    },
+    {
+      "tile": 86,
+      "ratio_endpoints_over_100": [
+        126,
+        127
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578992215109 +/- 2.78e-15]",
+      "other_short_cap": "[0.26320160124927 +/- 2.48e-15]",
+      "long_cap": "[0.31885930497353 +/- 2.36e-15]",
+      "normalized_difference": "[0.0004 +/- 4.88e-5]",
+      "normalized_slope": "[-0.009 +/- 1.37e-4]",
+      "left": "[0.00044210001960398 +/- 4.90e-18]",
+      "right": "[0.00035145468060098 +/- 4.06e-18]"
+    },
+    {
+      "tile": 87,
+      "ratio_endpoints_over_100": [
+        127,
+        128
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578987681455 +/- 2.41e-15]",
+      "other_short_cap": "[0.26286350202427 +/- 3.27e-15]",
+      "long_cap": "[0.31919254394314 +/- 3.98e-15]",
+      "normalized_difference": "[0.0003 +/- 5.20e-5]",
+      "normalized_slope": "[-0.0092 +/- 8.08e-5]",
+      "left": "[0.00035145468060098 +/- 4.06e-18]",
+      "right": "[0.00025936999589095 +/- 6.21e-18]"
+    },
+    {
+      "tile": 88,
+      "ratio_endpoints_over_100": [
+        128,
+        129
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578983606678 +/- 4.50e-16]",
+      "other_short_cap": "[0.26252649795915 +/- 2.70e-15]",
+      "long_cap": "[0.31953117084800 +/- 3.28e-15]",
+      "normalized_difference": "[0.0002 +/- 6.00e-5]",
+      "normalized_slope": "[-0.009 +/- 4.25e-4]",
+      "left": "[0.00025936999589095 +/- 6.21e-18]",
+      "right": "[0.00016584686057463 +/- 6.88e-18]"
+    },
+    {
+      "tile": 89,
+      "ratio_endpoints_over_100": [
+        129,
+        130
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578979944259 +/- 1.76e-15]",
+      "other_short_cap": "[0.26219058427073 +/- 2.49e-15]",
+      "long_cap": "[0.31987512163985 +/- 6.86e-16]",
+      "normalized_difference": "[0.0001 +/- 6.64e-5]",
+      "normalized_slope": "[-0.0095 +/- 7.61e-5]",
+      "left": "[0.00016584686057463 +/- 6.88e-18]",
+      "right": "[7.088614358347e-5 +/- 3.63e-18]"
+    },
+    {
+      "tile": 90,
+      "ratio_endpoints_over_100": [
+        130,
+        131
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578976652404 +/- 2.08e-15]",
+      "other_short_cap": "[0.26185575700244 +/- 4.00e-15]",
+      "long_cap": "[0.32022433483949 +/- 4.22e-15]",
+      "normalized_difference": "[+/- 7.15e-5]",
+      "normalized_slope": "[-0.01 +/- 4.33e-4]",
+      "left": "[7.088614358347e-5 +/- 3.63e-18]",
+      "right": "[-2.551131111137e-5 +/- 3.01e-18]"
+    },
+    {
+      "tile": 91,
+      "ratio_endpoints_over_100": [
+        131,
+        132
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578973693565 +/- 2.55e-15]",
+      "other_short_cap": "[0.26152201169028 +/- 3.79e-15]",
+      "long_cap": "[0.32057875148137 +/- 4.86e-15]",
+      "normalized_difference": "[+/- 1.24e-4]",
+      "normalized_slope": "[-0.0098 +/- 8.87e-5]",
+      "left": "[-2.551131111137e-5 +/- 3.01e-18]",
+      "right": "[-0.00012334468338226 +/- 4.62e-18]"
+    },
+    {
+      "tile": 92,
+      "ratio_endpoints_over_100": [
+        132,
+        133
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31578971034003 +/- 1.09e-15]",
+      "other_short_cap": "[0.26118934423906 +/- 9.33e-17]",
+      "long_cap": "[0.32093831506255 +/- 2.46e-15]",
+      "normalized_difference": "[-0.0002 +/- 7.72e-5]",
+      "normalized_slope": "[-0.01 +/- 1.46e-4]",
+      "left": "[-0.00012334468338226 +/- 4.62e-18]",
+      "right": "[-0.00022261317591348 +/- 3.95e-18]"
+    },
+    {
+      "tile": 93,
+      "ratio_endpoints_over_100": [
+        133,
+        134
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31579197145097 +/- 4.94e-15]",
+      "other_short_cap": "[0.26085775047349 +/- 3.77e-15]",
+      "long_cap": "[0.32130297149610 +/- 3.34e-15]",
+      "normalized_difference": "[-0.0003 +/- 7.80e-5]",
+      "normalized_slope": "[-0.010 +/- 1.43e-4]",
+      "left": "[-0.00022261317591348 +/- 3.95e-18]",
+      "right": "[-0.00032331601324846 +/- 2.58e-18]"
+    },
+    {
+      "tile": 94,
+      "ratio_endpoints_over_100": [
+        134,
+        135
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31589336127798 +/- 4.88e-15]",
+      "other_short_cap": "[0.26052722657376 +/- 4.90e-15]",
+      "long_cap": "[0.32167266906850 +/- 3.17e-15]",
+      "normalized_difference": "[-0.0004 +/- 7.73e-5]",
+      "normalized_slope": "[-0.0102 +/- 8.55e-5]",
+      "left": "[-0.00032331601324846 +/- 2.58e-18]",
+      "right": "[-0.00042545244091005 +/- 5.72e-18]"
+    },
+    {
+      "tile": 95,
+      "ratio_endpoints_over_100": [
+        135,
+        136
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31599618443852 +/- 4.46e-15]",
+      "other_short_cap": "[0.26019776847948 +/- 2.66e-15]",
+      "long_cap": "[0.32204735840120 +/- 3.18e-15]",
+      "normalized_difference": "[-0.0005 +/- 7.51e-5]",
+      "normalized_slope": "[-0.010 +/- 4.29e-4]",
+      "left": "[-0.00042545244091005 +/- 5.72e-18]",
+      "right": "[-0.00052902172458817 +/- 3.94e-18]"
+    },
+    {
+      "tile": 96,
+      "ratio_endpoints_over_100": [
+        136,
+        137
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31610043993026 +/- 3.33e-15]",
+      "other_short_cap": "[0.25986937218198 +/- 1.88e-15]",
+      "long_cap": "[0.32242699241620 +/- 2.09e-15]",
+      "normalized_difference": "[-0.0006 +/- 7.16e-5]",
+      "normalized_slope": "[-0.0105 +/- 7.19e-5]",
+      "left": "[-0.00052902172458817 +/- 3.94e-18]",
+      "right": "[-0.00063402314938993 +/- 7.22e-18]"
+    },
+    {
+      "tile": 97,
+      "ratio_endpoints_over_100": [
+        137,
+        138
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31620612717557 +/- 2.16e-15]",
+      "other_short_cap": "[0.25954203401005 +/- 2.72e-15]",
+      "long_cap": "[0.32281152630549 +/- 1.41e-15]",
+      "normalized_difference": "[-0.0007 +/- 6.66e-5]",
+      "normalized_slope": "[-0.011 +/- 4.29e-4]",
+      "left": "[-0.00063402314938993 +/- 7.22e-18]",
+      "right": "[-0.00074045601914734 +/- 6.14e-18]"
+    },
+    {
+      "tile": 98,
+      "ratio_endpoints_over_100": [
+        138,
+        139
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31631324483865 +/- 1.46e-15]",
+      "other_short_cap": "[0.25921575018746 +/- 1.44e-15]",
+      "long_cap": "[0.32320091750439 +/- 6.82e-16]",
+      "normalized_difference": "[-0.0008 +/- 6.01e-5]",
+      "normalized_slope": "[-0.0108 +/- 8.53e-5]",
+      "left": "[-0.00074045601914734 +/- 6.14e-18]",
+      "right": "[-0.00084831965577829 +/- 5.48e-18]"
+    },
+    {
+      "tile": 99,
+      "ratio_endpoints_over_100": [
+        139,
+        140
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31642179258787 +/- 2.43e-15]",
+      "other_short_cap": "[0.25889051697533 +/- 3.36e-15]",
+      "long_cap": "[0.32359512566866 +/- 4.41e-15]",
+      "normalized_difference": "[-0.0009 +/- 5.78e-5]",
+      "normalized_slope": "[-0.011 +/- 1.43e-4]",
+      "left": "[-0.00084831965577829 +/- 5.48e-18]",
+      "right": "[-0.00095761339869684 +/- 5.06e-18]"
+    },
+    {
+      "tile": 100,
+      "ratio_endpoints_over_100": [
+        140,
+        141
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31653176923134 +/- 8.94e-17]",
+      "other_short_cap": "[0.25856633066691 +/- 2.41e-15]",
+      "long_cap": "[0.32399411265540 +/- 3.98e-15]",
+      "normalized_difference": "[-0.0010 +/- 6.86e-5]",
+      "normalized_slope": "[-0.011 +/- 1.44e-4]",
+      "left": "[-0.00095761339869684 +/- 5.06e-18]",
+      "right": "[-0.0010683366042689 +/- 4.59e-18]"
+    },
+    {
+      "tile": 101,
+      "ratio_endpoints_over_100": [
+        141,
+        142
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31664317438564 +/- 4.00e-15]",
+      "other_short_cap": "[0.25824318758685 +/- 4.89e-15]",
+      "long_cap": "[0.32439784250773 +/- 2.47e-15]",
+      "normalized_difference": "[-0.0011 +/- 8.07e-5]",
+      "normalized_slope": "[-0.0112 +/- 8.67e-5]",
+      "left": "[-0.0010683366042689 +/- 4.59e-18]",
+      "right": "[-0.0011804886453099 +/- 4.52e-17]"
+    },
+    {
+      "tile": 102,
+      "ratio_endpoints_over_100": [
+        142,
+        143
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31675600689554 +/- 3.58e-15]",
+      "other_short_cap": "[0.25792108408708 +/- 1.38e-15]",
+      "long_cap": "[0.32480628144307 +/- 3.98e-15]",
+      "normalized_difference": "[-0.0012 +/- 9.43e-5]",
+      "normalized_slope": "[-0.011 +/- 4.30e-4]",
+      "left": "[-0.0011804886453099 +/- 4.52e-17]",
+      "right": "[-0.0012940689106211 +/- 4.07e-17]"
+    },
+    {
+      "tile": 103,
+      "ratio_endpoints_over_100": [
+        143,
+        144
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31687026641001 +/- 2.28e-15]",
+      "other_short_cap": "[0.25760001669148 +/- 4.09e-15]",
+      "long_cap": "[0.32521939784525 +/- 2.85e-15]",
+      "normalized_difference": "[-0.001 +/- 4.10e-4]",
+      "normalized_slope": "[-0.0115 +/- 7.23e-5]",
+      "left": "[-0.0012940689106211 +/- 4.07e-17]",
+      "right": "[-0.0014090768045620 +/- 2.13e-17]"
+    },
+    {
+      "tile": 104,
+      "ratio_endpoints_over_100": [
+        144,
+        145
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31698595229773 +/- 4.39e-15]",
+      "other_short_cap": "[0.25727998194652 +/- 4.34e-15]",
+      "long_cap": "[0.32563716226025 +/- 3.74e-15]",
+      "normalized_difference": "[-0.0015 +/- 9.15e-5]",
+      "normalized_slope": "[-0.012 +/- 4.28e-4]",
+      "left": "[-0.0014090768045620 +/- 2.13e-17]",
+      "right": "[-0.0015255117466554 +/- 1.45e-17]"
+    },
+    {
+      "tile": 105,
+      "ratio_endpoints_over_100": [
+        145,
+        146
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31710306364544 +/- 1.08e-15]",
+      "other_short_cap": "[0.25696097612535 +/- 3.71e-15]",
+      "long_cap": "[0.32605954739566 +/- 6.68e-16]",
+      "normalized_difference": "[-0.0016 +/- 7.51e-5]",
+      "normalized_slope": "[-0.0118 +/- 8.53e-5]",
+      "left": "[-0.0015255117466554 +/- 1.45e-17]",
+      "right": "[-0.0016433731712231 +/- 2.69e-17]"
+    },
+    {
+      "tile": 106,
+      "ratio_endpoints_over_100": [
+        146,
+        147
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31722159984947 +/- 3.65e-15]",
+      "other_short_cap": "[0.25664299596005 +/- 2.89e-15]",
+      "long_cap": "[0.32648652812393 +/- 1.51e-15]",
+      "normalized_difference": "[-0.0017 +/- 6.29e-5]",
+      "normalized_slope": "[-0.012 +/- 1.43e-4]",
+      "left": "[-0.0016433731712231 +/- 2.69e-17]",
+      "right": "[-0.0017626605270496 +/- 7.98e-18]"
+    },
+    {
+      "tile": 107,
+      "ratio_endpoints_over_100": [
+        147,
+        148
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31734156041064 +/- 5.82e-16]",
+      "other_short_cap": "[0.25632603790661 +/- 1.35e-15]",
+      "long_cap": "[0.32691808148930 +/- 2.00e-15]",
+      "normalized_difference": "[-0.0018 +/- 8.36e-5]",
+      "normalized_slope": "[-0.012 +/- 1.43e-4]",
+      "left": "[-0.0017626605270496 +/- 7.98e-18]",
+      "right": "[-0.0018833732770716 +/- 3.97e-17]"
+    },
+    {
+      "tile": 108,
+      "ratio_endpoints_over_100": [
+        148,
+        149
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31746294464884 +/- 2.72e-15]",
+      "other_short_cap": "[0.25601009843468 +/- 5.74e-16]",
+      "long_cap": "[0.32735418671857 +/- 4.39e-16]",
+      "normalized_difference": "[-0.002 +/- 1.18e-4]",
+      "normalized_slope": "[-0.0122 +/- 8.51e-5]",
+      "left": "[-0.0018833732770716 +/- 3.97e-17]",
+      "right": "[-0.0020055108980919 +/- 1.96e-17]"
+    },
+    {
+      "tile": 109,
+      "ratio_endpoints_over_100": [
+        149,
+        150
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31758575208260 +/- 1.94e-15]",
+      "other_short_cap": "[0.25569517432316 +/- 3.45e-15]",
+      "long_cap": "[0.32779482523570 +/- 1.19e-15]",
+      "normalized_difference": "[-0.002 +/- 1.30e-4]",
+      "normalized_slope": "[-0.012 +/- 4.28e-4]",
+      "left": "[-0.0020055108980919 +/- 1.96e-17]",
+      "right": "[-0.0021290728805145 +/- 2.84e-17]"
+    },
+    {
+      "tile": 110,
+      "ratio_endpoints_over_100": [
+        150,
+        151
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31770998214654 +/- 3.82e-15]",
+      "other_short_cap": "[0.25538126221569 +/- 5.40e-16]",
+      "long_cap": "[0.32823998068031 +/- 2.43e-16]",
+      "normalized_difference": "[-0.0022 +/- 7.15e-5]",
+      "normalized_slope": "[-0.0125 +/- 7.27e-5]",
+      "left": "[-0.0021290728805145 +/- 2.84e-17]",
+      "right": "[-0.0022540587281005 +/- 4.03e-17]"
+    },
+    {
+      "tile": 111,
+      "ratio_endpoints_over_100": [
+        151,
+        152
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31783563427976 +/- 4.81e-15]",
+      "other_short_cap": "[0.25506835862038 +/- 4.47e-15]",
+      "long_cap": "[0.32868963893015 +/- 4.23e-15]",
+      "normalized_difference": "[-0.0023 +/- 8.07e-5]",
+      "normalized_slope": "[-0.013 +/- 4.31e-4]",
+      "left": "[-0.0022540587281005 +/- 4.03e-17]",
+      "right": "[-0.0023804679577430 +/- 3.68e-17]"
+    },
+    {
+      "tile": 112,
+      "ratio_endpoints_over_100": [
+        152,
+        153
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31796270792952 +/- 2.59e-15]",
+      "other_short_cap": "[0.25475646020260 +/- 6.12e-16]",
+      "long_cap": "[0.32914378812756 +/- 3.38e-15]",
+      "normalized_difference": "[-0.002 +/- 5.09e-4]",
+      "normalized_slope": "[-0.0128 +/- 8.80e-5]",
+      "left": "[-0.0023804679577430 +/- 3.68e-17]",
+      "right": "[-0.0025083000992583 +/- 2.53e-17]"
+    },
+    {
+      "tile": 113,
+      "ratio_endpoints_over_100": [
+        153,
+        154
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31809120274257 +/- 4.72e-16]",
+      "other_short_cap": "[0.25444556378443 +/- 4.47e-16]",
+      "long_cap": "[0.32960241871015 +/- 4.20e-15]",
+      "normalized_difference": "[-0.0026 +/- 9.23e-5]",
+      "normalized_slope": "[-0.013 +/- 1.46e-4]",
+      "left": "[-0.0025083000992583 +/- 2.53e-17]",
+      "right": "[-0.0026375546951938 +/- 6.00e-18]"
+    },
+    {
+      "tile": 114,
+      "ratio_endpoints_over_100": [
+        154,
+        155
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31822111798184 +/- 1.81e-15]",
+      "other_short_cap": "[0.25413566590140 +/- 6.20e-16]",
+      "long_cap": "[0.33006552344553 +/- 2.40e-15]",
+      "normalized_difference": "[-0.0027 +/- 6.85e-5]",
+      "normalized_slope": "[-0.013 +/- 1.39e-4]",
+      "left": "[-0.0026375546951938 +/- 6.00e-18]",
+      "right": "[-0.0027682313006501 +/- 2.73e-18]"
+    },
+    {
+      "tile": 115,
+      "ratio_endpoints_over_100": [
+        155,
+        156
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31835245350105 +/- 2.91e-15]",
+      "other_short_cap": "[0.25382676339148 +/- 8.24e-16]",
+      "long_cap": "[0.33053309747053 +/- 4.44e-15]",
+      "normalized_difference": "[-0.003 +/- 2.33e-4]",
+      "normalized_slope": "[-0.0132 +/- 8.09e-5]",
+      "left": "[-0.0027682313006501 +/- 2.73e-18]",
+      "right": "[-0.0029003294831168 +/- 5.01e-18]"
+    },
+    {
+      "tile": 116,
+      "ratio_endpoints_over_100": [
+        156,
+        157
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31848520866857 +/- 1.75e-16]",
+      "other_short_cap": "[0.25351885295279 +/- 5.91e-16]",
+      "long_cap": "[0.33100513833475 +/- 1.47e-15]",
+      "normalized_difference": "[-0.003 +/- 1.01e-4]",
+      "normalized_slope": "[-0.013 +/- 4.23e-4]",
+      "left": "[-0.0029003294831168 +/- 5.01e-18]",
+      "right": "[-0.0030338488223205 +/- 3.57e-17]"
+    },
+    {
+      "tile": 117,
+      "ratio_endpoints_over_100": [
+        157,
+        158
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31861938295805 +/- 3.80e-15]",
+      "other_short_cap": "[0.25321193143598 +/- 3.49e-16]",
+      "long_cap": "[0.33148164604864 +/- 4.12e-15]",
+      "normalized_difference": "[-0.0031 +/- 6.90e-5]",
+      "normalized_slope": "[-0.0135 +/- 7.71e-5]",
+      "left": "[-0.0030338488223205 +/- 3.57e-17]",
+      "right": "[-0.0031687889100841 +/- 2.95e-17]"
+    },
+    {
+      "tile": 118,
+      "ratio_endpoints_over_100": [
+        158,
+        159
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31875497613528 +/- 4.76e-15]",
+      "other_short_cap": "[0.25290599540397 +/- 1.50e-15]",
+      "long_cap": "[0.33196262313637 +/- 4.35e-15]",
+      "normalized_difference": "[-0.003 +/- 3.06e-4]",
+      "normalized_slope": "[-0.014 +/- 4.35e-4]",
+      "left": "[-0.0031687889100841 +/- 2.95e-17]",
+      "right": "[-0.0033051493501973 +/- 3.97e-17]"
+    },
+    {
+      "tile": 119,
+      "ratio_endpoints_over_100": [
+        159,
+        160
+      ],
+      "winner": "unresolved",
+      "unweighted_prefix_candidates": [
+        1,
+        3
+      ],
+      "candidates_floor": "[0.31889198777895 +/- 4.84e-15]",
+      "other_short_cap": "[0.25260104201234 +/- 2.77e-15]",
+      "long_cap": "[0.33244807469340 +/- 3.07e-15]",
+      "normalized_difference": "[-0.0034 +/- 9.54e-5]",
+      "normalized_slope": "[-0.014 +/- 2.93e-4]",
+      "left": "[-0.0033051493501973 +/- 3.97e-17]",
+      "right": "[-0.0034429297582955 +/- 5.22e-17]"
+    }
+  ]
+}
