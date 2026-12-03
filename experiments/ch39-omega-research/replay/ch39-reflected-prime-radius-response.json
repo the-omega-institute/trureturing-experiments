@@ -1,0 +1,14 @@
+{
+  "ordinal": 2852211511,
+  "positive_angle_nanoturns": [
+    "93.41522",
+    "93.41524"
+  ],
+  "comparison_log_scale": "0.0000005",
+  "full_gauge_residual_separation_lower": "[1.9914913084868456e-7 +/- 3.24e-24]",
+  "reference_radial_force_derivative_in_prime_turns": "[-4.865948226070188e-13 +/- 5.46e-29]",
+  "reference_equilibrium_log_scale_response": [
+    "[4.3969332948327065 +/- 4.86e-17]",
+    "[5.5771458074450493 +/- 1.42e-17]"
+  ]
+}
