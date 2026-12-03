@@ -74,3 +74,27 @@ $$
 The two sides are independent under Haar phases. The probabilities of the respective optimum tolerances $0,1/2,1$ are $(1-p_k)^2,2p_k(1-p_k),p_k^2$. At depth two the 4,096 addresses divide as 1,024, 2,048 and 1,024. Taking depth large gives limiting proportions $4/9,4/9,1/9$. For each fixed depth the six-prime gate-word law from the critical-line theorem and prime-phase estimates gives the same limiting proportions along the positive zero ordinates as the height tends to infinity. Here the chosen ray may vary with the word. [Exact transition and depth-two certificate](nearest-orthogonal-triple.py) · [Fixed-depth zero-ordinate gate-word law](https://github.com/the-omega-institute/trureturing-books/blob/ec5f685f69629a304ed9d53a95816fe56cfade7c/books/omega-unification/en/ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 The [strict Hurwitz transition proof](OmegaHurwitzTransitions.lean) encodes every accumulated rotor by integer coordinates with denominator two. For each of the 24 states and eight next letters, its decoded successor multiplied by two equals the numerator of their ordered Hamilton product in units of one quarter. The two finite-count roots prove that a coordinate state has zero coordinate successors and eight half-integer successors, and that a half-integer state has four of each. Starting with one coordinate word and no half-integer words, the population recurrence has total $8^k$ and signed count $2A_k-H_k=2(-4)^k$ at every natural depth, where $A_k,H_k$ count the two types. These identities give the stated $p_k=A_k/8^k$. The [transition replay](ReplayHurwitzTransitions.lean) checks all four roots and 253 transitive declarations in a fresh kernel with zero axioms. The real interval minimization and its transfer to zero ordinates follow from the geometric and analytic arguments above.
+
+## The third overlap and four orthogonal iterates
+
+For unit real quaternions $L,R,x$, take $F(x)=Lx\bar R$, $a=\operatorname{Re}L$, $b=\operatorname{Re}R$ and $h_j=\langle x,F^jx\rangle$. Cubing a unit rotor gives $L^3=(4a^2-1)L-2a$, with the corresponding identity for $R$. Expanding $\langle L^3x,xR^3\rangle$ and using $\langle Lx,x\rangle=a$, $\langle x,xR\rangle=b$ yields
+$$
+h_3=(4a^2-1)(4b^2-1)h_1+8ab(1-a^2-b^2).
+$$
+When $h_1=h_2=0$, this reduces to $h_3=4ab$ on the circle $a^2+b^2=1/2$. Every point on that circle admits a unit initial vector with $h_1=0$ by the existence criterion above. Parametrizing $a=\cos(t)/\sqrt2$ and $b=\sin(t)/\sqrt2$ gives $h_3=\sin(2t)$. Three pairwise orthogonal successive rays therefore allow every possible absolute third overlap in $[0,1]$ as the gate varies. A chosen lift of the gate realizes every signed overlap in $[-1,1]$.
+
+For the native words with two half-integer Hurwitz unit rotors, $|a|=|b|=1/2$. Each cubed rotor is a scalar unit. Thus $F^3x=\pm x$ for **every** initial vector, with a common sign fixed by the gate. In contrast, four pairwise orthogonal consecutive vectors occur precisely when $h_1=h_2=h_3=0$, because orthogonality of $F$ makes all inner products with a fixed time lag equal. In scalar coordinates this requires $ab=0$ on the circle, and each such gate admits a suitable starting vector. For $L=i$, $R=(1+j)/\sqrt2$ and $x=1$ the normalized iterates give an orthonormal basis and then $-1$. Before normalizing $R$, the integer representatives in order are
+$$
+1,\quad i-k,\quad 2j,\quad 2(i+k),\quad -4.
+$$
+More generally, any $F\in SO(4)$ with four pairwise orthogonal unit iterates satisfies $F^4x=-x$. In the ordered orthonormal orbit basis, $F$ maps the first three vectors to their successors. Its last image is $\varepsilon x$, with $\varepsilon=\pm1$. The determinant of the resulting four-cycle is $-\varepsilon$, so orientation preservation forces $\varepsilon=-1$.
+
+The strict proof verifies the undivided third-overlap identity for arbitrary integer quaternion triples, the scalar third iterate for all pairs of half-integer Hurwitz numerator states and arbitrary integer inputs, and the five displayed representatives. The replay checks three roots and 252 transitive declarations in a fresh kernel with zero axioms. The continuum of real overlaps and the general determinant argument use the real derivation above. [Integer quaternion proofs](OmegaThirdOrbitOverlap.lean) · [Strict replay](ReplayThirdOrbitOverlap.lean)
+
+With the library paths and result directory set as above, rebuild the third-overlap module and its transition dependency in the same directory.
+
+```sh
+LEAN_PATH="$strict_lib" lean -R "$PROOF_DIR" -o "$result_dir/OmegaHurwitzTransitions.olean" "$PROOF_DIR/OmegaHurwitzTransitions.lean"
+LEAN_PATH="$result_dir:$strict_lib" lean -R "$PROOF_DIR" -o "$result_dir/OmegaThirdOrbitOverlap.olean" "$PROOF_DIR/OmegaThirdOrbitOverlap.lean"
+LEAN_PATH="$hosted_lib" lean --run "$PROOF_DIR/ReplayThirdOrbitOverlap.lean" "$result_dir:$strict_lib"
+```
