@@ -1,0 +1,16 @@
+[
+  {
+    "ordinal": 4677296508,
+    "two_copy_angle_ticks_1e9": "[-2.23462 +/- 5.71e-6]",
+    "three_copy_angle_ticks_1e9": "[-1.22242 +/- 2.90e-6]",
+    "two_copy_excess_lower": "0",
+    "three_copy_excess_lower": "[7.94795172108601442e-18 +/- 3.59e-36]"
+  },
+  {
+    "ordinal": 5172506638,
+    "two_copy_angle_ticks_1e9": "[-1.27330 +/- 3.32e-6]",
+    "three_copy_angle_ticks_1e9": "[-0.566955 +/- 5.78e-7]",
+    "two_copy_excess_lower": "[6.94329158524282070e-18 +/- 3.20e-36]",
+    "three_copy_excess_lower": "[1.01284465084437848e-17 +/- 1.40e-36]"
+  }
+]
