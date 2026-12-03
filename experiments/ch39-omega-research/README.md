@@ -320,6 +320,7 @@ Einstein 半径排除的 SHA-256。源码为 `af9868c54195f3b19a75f93a8f45360ad6
 | 五站每项误差 \(10^{-5}\) 时，三千亿高度内哪些实际零点与具名编号混淆？ | 覆盖全部 1,196 片，端点实际计重序号 1,126,299,962,135。续扫确认 1 个额外混淆编号，为 766,838,725,799。 | [范围与复算](replay/ch39-shell-zero-alias-height-300b.md) · [机器证书](replay/ch39-shell-zero-alias-height-300b.json) · [回执 ZIP](replay/ch39-shell-zero-alias-height-300b-receipts.zip) |
 | 极点接地后，用一个站点返回能否排除五站原始读数的实际零点混淆？ | 原编号 6 的中性返回概率分别约为 0.80245862、0.98177500。第六项绝对误差至多 0.08965818802599 时，三千亿高度内恢复具名参考零点的唯一辨识。 | [书面模型证明、运行条件与复算](standalone/ch39-grounded-site-return/README.md) · [区间证书](standalone/ch39-grounded-site-return/certificate.json) |
 | 原十九点壳的中性站点返回在固定黎曼零点窗中偏向哪一侧？ | 半宽 \(1/32\) 的角频带只含素数 19。高度 2048 的 1,561 枚实际零点给出约 −1.3933 个百分点的返回偏差。至 8192 的 8,049 枚零点在扣除极点与无穷位后距精确素数项小于 \(2.815\times10^{-5}\)。 | [证明与范围](standalone/ch39-grounded-site-prime19-window/README.md) · [区间证书](standalone/ch39-grounded-site-prime19-window/certificate.json) · [复算](standalone/ch39-grounded-site-prime19-window/replay.py) |
+| 素数 19 固定窗中，裸 Regge 平均值与方差是否都有限？ | 四次 sinc 在两种归一化权重下均值有限而方差发散。同尺度六次 sinc 的角频半宽为 3/64，仍只隔离素数 19，且两种权重的方差均有限。 | [书面证明、证书与复算](standalone/ch39-prime19-regge-fluctuations/README.md) |
 | 固定中心和宽度的 sinc 双窗何时给出有限裸 Regge 涨落，同时隔离素数 19？ | 实际零点上裸系数的 \(p\) 阶矩当且仅当 \(p<m-1/2\) 有限。调制带只留一个素数幂当且仅当 \(1\le m\le7\)。方差首次有限于 \(m=3\)，改用该窗使高度 8192 的中性返回均值增加约 \(5.961\times10^{-6}\)。 | [证明与范围](standalone/ch39-sinc-regge-moments/README.md) · [证书](standalone/ch39-sinc-regge-moments/certificate.json) · [复算](standalone/ch39-sinc-regge-moments/replay.py) |
 | 三千亿高度内，能否用接地壳顶底比 19:1 区分五站返回混淆？ | 原两枚零点的五站误差盒在每项 10⁻⁵ 时相交。素数 19 归一余弦异号，严格差大于 1.70。承接已公开的 1,196 片普查，前五项各保留 10⁻⁵，第六项误差至 109/128 时，参考编号 2,852,211,511 在原高度窗内唯一。 | [证明、Arb 复算与证书](standalone/ch39-prime19-zero-alias/README.md) |
 | 同一反射作用在五站几何混淆的真实零点上保留哪些读数？ | 保持原场表及标定。固定紧化尺度和各自钟中心，留出点在全顶带的规范最小极差 >1.0686，五表示各保留 (3,0) 手征模，正向 13 项味读数均在千分之一内。中心纯素数赢家由 2 变为 31，给定半径角盒排除纯 2 及非负能径向驻点（允许有限素数份额变分）。 | [四部门对照、证明及复算](standalone/ch39-four-sector-alias-holdout/README.md) |
@@ -1301,6 +1302,8 @@ Monic cubic comparison | Same-action closure 0/4
 - [6] $m_c$ 是最重带荷质量，$Q$ 来自同一固有时截断混合律。该界使用固定标量 Hessian 与有符号场计数。同时 $\mathbb{E}E_1(m_c^2/Q^2)<0.203441<E_1(1)$。绝对真空项仍需从壳钟之外的作用数据导出。[投影度量](replay/ch39-magnetic-cubic-projector-metric.md) · [共同截断的分辨率](standalone/ch39-averaged-charged-resolution/README.md)
 
 **Q1 的素数 19 窗与规范阈值。** 原立方桥采用物理荷 −4、1、6 的分裂磁壳质量与耦合轻场跑动时，在逐高度无规范单点项的标量背景上，以共同正权对实际零点作退火或淬火平均，投影逆耦合缺口仍大于 4.393276315。[推导与高度 2048 的复算](standalone/ch39-prime19-annealed-gauge/README.md)
+
+**Q4 的裸 Regge 整体标量涨落。** 固定素数 19 双窗的四次 sinc 权重及其返回概率倾斜均有有限均值、无限方差。精确尾阶为 $x^{-3/2}\log x$。同尺度六次窗保留单素数频带并使方差有限。物理横向无迹传播与局域曲率响应仍需独立的度规源推导。[书面证明与实际零点复算](standalone/ch39-prime19-regge-fluctuations/README.md)
 
 **Q1 与 Q4 的共同标尺。** 在归一化的固有时 Laplace 混合律下，全部实际零点高度的线性取样唯一确定概率律。平方取样即使覆盖全部实际零点，也存在保持样本完全相同的正密度族，其两项裸热谱矩可局部独立变化。若真实律只有有限个原子，两种完整取样都能识别它。实际素数相位如何从同一作用给出 Laplace 读数仍待推导。[书面证明、首十零点 Arb 复算及全尾界](replay/ch39-full-zeta-cutoff-sampling.md)
 
