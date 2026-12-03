@@ -1,0 +1,49 @@
+{
+  "calibration_site": 0,
+  "cubic_sites": [
+    0,
+    6,
+    9,
+    11,
+    14
+  ],
+  "subinterval_width": "1/40",
+  "groups": [
+    {
+      "scale_interval": [
+        0,
+        5
+      ],
+      "two_step_to_cubic_upper": "114.497",
+      "two_step_to_top_error_upper": "6.28433E+12",
+      "difference_clock_lower": "0.00369323"
+    },
+    {
+      "scale_interval": [
+        5,
+        10
+      ],
+      "two_step_to_cubic_upper": "12.4011",
+      "two_step_to_top_error_upper": "3.97769E+15",
+      "difference_clock_lower": "6.31979E-7"
+    },
+    {
+      "scale_interval": [
+        10,
+        15
+      ],
+      "two_step_to_cubic_upper": "0.888202",
+      "two_step_to_top_error_upper": "7.80099E+18",
+      "difference_clock_lower": "2.30800E-11"
+    },
+    {
+      "scale_interval": [
+        15,
+        20
+      ],
+      "two_step_to_cubic_upper": "0.0893364",
+      "two_step_to_top_error_upper": "4.01944E+22",
+      "difference_clock_lower": "4.50544E-16"
+    }
+  ]
+}
