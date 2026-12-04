@@ -1,0 +1,7 @@
+{
+  "chunk_id": "05fcb7",
+  "wall_time_seconds": 261.391546833,
+  "exit_code": 0,
+  "original_token_count": 47,
+  "output": "{\"source\": \"r202-fourth-check.py\", \"source_sha256\": \"ce37012d5ffd1edc946863e4fe91e9d3247ffda41fa467eb88b14ccfec595f6b\", \"exit_code\": 0, \"seconds\": 698.2675034999847}\nfourth unresolved: []\n"
+}
