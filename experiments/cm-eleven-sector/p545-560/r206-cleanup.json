@@ -1,0 +1,24 @@
+{
+  "owned_numerical_jobs_active": false,
+  "rounded_matrices_remaining": [],
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r206-coefficients.npz",
+      "sha256": "15e81d22540c8a0b800eb5d861c840aa8c5106782b230aa5dfa3514c156476a2",
+      "logical_bytes": 15860582
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r206-block-square",
+      "sha256": "40fc643cfcb133366273a7555067c7bb50d3334971e5bff24c088f0b479a18f3",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r206-fourth-power",
+      "sha256": "eeab91c9496bf13aba41f442b0bc46cd9928fe1172a2cf689afb90b88c0b3a01",
+      "logical_bytes": 39696
+    }
+  ],
+  "scientific_sources_and_evidence_retained": true,
+  "physical_release_not_inferred": true,
+  "df": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   823Gi    22Gi    98%     14M  225M    6%   /System/Volumes/Data\n"
+}
