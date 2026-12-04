@@ -4,7 +4,8 @@ All cuts are open on the left and closed on the right. A word is selected by
 its initial phase. The remaining entries describe the same sample after known
 rotor steps and do not require those dilated scales to be prime powers.
 """
-from bisect import bisect_right
+from argparse import ArgumentParser
+from bisect import bisect_left, bisect_right
 from math import isqrt
 
 from flint import arb, ctx
@@ -34,13 +35,18 @@ def boundaries(scale, length):
     return [scale*(phase*period).exp() for phase in phases]
 
 
+def prime_table(upper):
+    sieve = bytearray([1]) * (upper + 1)
+    sieve[:2] = bytes(2)
+    for p in range(2, isqrt(upper) + 1):
+        if sieve[p]:
+            sieve[p*p::p] = bytes((upper-p*p)//p + 1)
+    return sieve
+
+
 def prime_power_sample(scale):
     maximum = floor_certified(scale*period.exp())
-    prime = bytearray([1])*(maximum+1)
-    prime[:2] = bytes(2)
-    for p in range(2,isqrt(maximum)+1):
-        if prime[p]:
-            prime[p*p::p] = bytes((maximum-p*p)//p+1)
+    prime = prime_table(maximum)
     samples = []
     for p in range(2,maximum+1):
         if prime[p]:
@@ -153,7 +159,77 @@ def verify():
     assert arb("4.56686463") < period < arb("4.56686464")
 
 
-if __name__=="__main__":
+def integer_cuts(scale, length):
+    """Use right-closed intervals, including a boundary atom in the preceding cell."""
+    return [floor_certified(end) for end in boundaries(scale, length)]
+
+
+def weight_prefix(cuts):
+    """Cumulative von Mangoldt log mass and support count on (cuts[0], cuts[-1]]."""
+    assert all(a < b for a, b in zip(cuts, cuts[1:]))
+    upper = cuts[-1]
+    sieve = prime_table(upper)
+    mass = [arb(0) for _ in cuts]
+    count = [0] * len(cuts)
+    p = sieve.find(b"\x01", 2)
+    while p != -1:
+        weight = arb(p).log()
+        n = p
+        while n <= upper:
+            if n > cuts[0]:
+                cell = bisect_left(cuts, n)
+                mass[cell] += weight/n
+                count[cell] += 1
+            n *= p
+        p = sieve.find(b"\x01", p+1)
+    for i in range(1, len(cuts)):
+        mass[i] += mass[i-1]
+        count[i] += count[i-1]
+    return {cut: (value, total) for cut, value, total in zip(cuts, mass, count)}
+
+
+def folded_distribution(cuts, prefix):
+    initial, final = prefix[cuts[0]], prefix[cuts[-1]]
+    total = final[0] - initial[0]
+    weights = [(prefix[b][0]-prefix[a][0])/total for a, b in zip(cuts, cuts[1:])]
+    return weights, final[1]-initial[1]
+
+
+def verify_two_turns():
+    # Bounds for the reported decimals, expressed as integer billionths.
+    expected = {1: (500381601, 923879532), 8: (502425242, 997484208),
+                32: (507687399, 999819918), 92: (517473565, 999987677),
+                93: (517510537, 999987677)}
+    lengths = tuple(expected)
+    scales = (arb(5000), 5000*period.exp())
+    grids = [integer_cuts(scale, lengths[-1]) for scale in scales]
+    assert grids[0][-1] == grids[1][0]
+    prefix = weight_prefix(grids[0] + grids[1][1:])
+    for length in lengths:
+        first, first_count = folded_distribution(integer_cuts(scales[0], length), prefix)
+        second, second_count = folded_distribution(integer_cuts(scales[1], length), prefix)
+        success = arb(1)/2 + sum((abs(x-y) for x,y in zip(first,second)), arb(0))/4
+        endpoints = boundaries(arb(1), length)
+        gaps = [(b/a).log()/period for a,b in zip(endpoints,endpoints[1:])]
+        # Some geometric gaps tie. A hull of the largest lower and upper endpoints
+        # encloses the maximum even when no comparison can resolve those ties.
+        longest = gaps[0]
+        for gap in gaps[1:]:
+            longest = longest.max(gap)
+        margin = (arb.pi()*longest/2).cos()
+        assert (first_count, second_count) == (39578, 2753443)
+        for value, floor in zip((success, margin), expected[length]):
+            assert floor < value * 10**9 < floor + 1
+        print(length, first_count, second_count, success.str(13), margin.str(13))
+
+
+if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
-    verify()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--two-turns", action="store_true",
+                        help="check sheet classification and signed-reference margins on two turns")
+    if parser.parse_args().two_turns:
+        verify_two_turns()
+    else:
+        verify()
