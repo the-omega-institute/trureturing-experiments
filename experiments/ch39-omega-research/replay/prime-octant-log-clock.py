@@ -2015,6 +2015,48 @@ def verify_spectral_cost():
                   "total traversals", 2*pairs*trials)
 
 
+def verify_heralded_loss():
+    """Price the two-arm readout when a herald terminates a preparation early."""
+    depth = 64
+    corner, central = repeated_frame_tangents(depth)
+    delta = corner.atan() - central.atan()
+    reference = arb("0.99981") * root_reference_phase().sin()
+    first_pass = (arb(1) + arb("0.99"))/2
+    for name, eta_a, eta_b in (("asymmetric", arb(1), arb("0.99")),
+                               ("balanced", first_pass, first_pass)):
+        assert ((eta_a+eta_b)/2 - first_pass).contains(0)
+        pair_survival = eta_a*eta_b
+        loss = -pair_survival.log()/2
+        pairs = floor_certified(1/(4*(delta+loss)))
+        survival = pair_survival**pairs
+        assert 0 < 2*pairs*delta < arb.pi()/2
+        parity_margin = reference*(2*pairs*delta).sin()
+        mean_vote = survival*parity_margin
+        trials = floor_certified(2*arb(20).log()/mean_vote**2) + 1
+        if trials % 2 == 0:
+            trials += 1
+        assert (-trials*mean_vote**2/2).exp() < arb(1)/20
+        mean_attempts = (1+first_pass)*(1-survival)/(1-pair_survival)
+        assert 0 < mean_attempts < 2*pairs
+        print("Heralded", name, "depth", depth, "pairs", pairs, "trials", trials,
+              "attempt cap", 2*pairs*trials, "expected attempts per preparation",
+              mean_attempts.str(14))
+
+        # Price premature losses separately from a wrong surviving vote.
+        # For a zero vote on loss, this is the minimum one-trial exponential moment.
+        factor = 1-survival+survival*(1-parity_margin**2).sqrt()
+        stop_trials = floor_certified(arb(25).log()/(-factor.log()))+1
+        assert factor**stop_trials < arb(1)/25
+        length_range = 2*pairs-1
+        slack = length_range*(arb(stop_trials)*arb(100).log()/2).sqrt()
+        cap = floor_certified(stop_trials*mean_attempts+slack)+1
+        excess = cap-stop_trials*mean_attempts
+        assert (-2*excess**2/(stop_trials*length_range**2)).exp() < arb(1)/100
+        assert cap < 2*pairs*trials
+        print("Capped at actual attempts:", cap, "for up to", stop_trials,
+              "preparations, sign risk < 0.04, overrun risk < 0.01")
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2290,8 +2332,12 @@ if __name__ == "__main__":
                        help="certify orientation trial counts and phase-swap echo budgets")
     modes.add_argument("--spectral-cost", action="store_true",
                        help="price octant traversals for shared and independently sampled phases")
+    modes.add_argument("--heralded-loss", action="store_true",
+                       help="price attempted traversals with immediate loss heralds")
     args = parser.parse_args()
-    if args.spectral_cost:
+    if args.heralded_loss:
+        verify_heralded_loss()
+    elif args.spectral_cost:
         verify_spectral_cost()
     elif args.eraser_shots:
         verify_eraser_shots()
