@@ -1,0 +1,97 @@
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Tactic
+
+open Complex
+
+noncomputable def windingCoefficientProbe (q : ℝ) (twist : ℂ) : ℂ :=
+  ((q : ℂ) * twist) / (1 - (q : ℂ) * twist)
+
+private theorem windingCoefficientProbe_re (q : ℝ) {twist : ℂ}
+    (unit_twist : ‖twist‖ = 1) :
+    (windingCoefficientProbe q twist).re =
+      q * (twist.re - q) / Complex.normSq (1 - (q : ℂ) * twist) := by
+  have norms : twist.re * twist.re + twist.im * twist.im = 1 := by
+    rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, unit_twist]
+    norm_num
+  unfold windingCoefficientProbe
+  rw [Complex.div_re]
+  simp only [mul_re, mul_im, ofReal_re, ofReal_im, sub_re, sub_im, one_re, one_im]
+  rw [← add_div]
+  apply congrArg (fun numerator : ℝ => numerator / Complex.normSq (1 - (q : ℂ) * twist))
+  linear_combination -q^2 * norms
+
+theorem windingCoefficientProbe_nonneg_iff {q : ℝ} {twist : ℂ}
+    (q_pos : 0 < q) (q_lt_one : q < 1) (unit_twist : ‖twist‖ = 1) :
+    0 ≤ (windingCoefficientProbe q twist).re ↔ q ≤ twist.re := by
+  have denom_ne : 1 - (q : ℂ) * twist ≠ 0 := by
+    intro h
+    have eq := sub_eq_zero.mp h
+    have norm_eq := congrArg norm eq
+    simp [unit_twist, abs_of_pos q_pos] at norm_eq
+    linarith
+  have denom_pos := Complex.normSq_pos.mpr denom_ne
+  rw [windingCoefficientProbe_re q unit_twist,
+    le_div_iff₀ denom_pos, zero_mul, mul_nonneg_iff_of_pos_left q_pos, sub_nonneg]
+
+theorem windingImagePairProbe {a length difference : ℝ}
+    (a_pos : 0 < a) (length_pos : 0 < length) (hlo : -length ≤ difference)
+    (hhi : difference ≤ length) (twist : ℂ) (unit_twist : ‖twist‖ = 1) :
+    let q := Real.exp (-a * length)
+    HasSum (fun n : ℕ =>
+       twist ^ (n + 1) *
+         (↑(Real.exp (-a * |difference + ((n : ℝ) + 1) * length|)) : ℂ) +
+       (star twist) ^ (n + 1) *
+         (↑(Real.exp (-a * |difference - ((n : ℝ) + 1) * length|)) : ℂ))
+      ((↑(Real.exp (-a * difference)) : ℂ) * windingCoefficientProbe q twist +
+        (↑(Real.exp (a * difference)) : ℂ) * star (windingCoefficientProbe q twist)) := by
+  dsimp
+  set q := Real.exp (-a * length)
+  have q_pos : 0 < q := Real.exp_pos _
+  have q_lt_one : q < 1 :=
+    (Real.exp_lt_one_iff).mpr (mul_neg_of_neg_of_pos (neg_neg_of_pos a_pos) length_pos)
+  have geom_pos : ‖(q : ℂ) * twist‖ < 1 := by
+    simpa [norm_mul, unit_twist, abs_of_pos q_pos] using q_lt_one
+  have geom_neg : ‖(q : ℂ) * star twist‖ < 1 := by
+    simpa [norm_mul, unit_twist, abs_of_pos q_pos] using q_lt_one
+  have hpos := (hasSum_geometric_of_norm_lt_one geom_pos).mul_left
+    ((↑(Real.exp (-a * difference)) : ℂ) * ((q : ℂ) * twist))
+  have hneg := (hasSum_geometric_of_norm_lt_one geom_neg).mul_left
+    ((↑(Real.exp (a * difference)) : ℂ) * ((q : ℂ) * star twist))
+  have limit_pos :
+      (↑(Real.exp (-a * difference)) : ℂ) * ((q : ℂ) * twist) *
+          (1 - (q : ℂ) * twist)⁻¹ =
+        (↑(Real.exp (-a * difference)) : ℂ) * windingCoefficientProbe q twist := by
+    rw [windingCoefficientProbe, div_eq_mul_inv, mul_assoc]
+  have limit_neg :
+      (↑(Real.exp (a * difference)) : ℂ) * ((q : ℂ) * star twist) *
+          (1 - (q : ℂ) * star twist)⁻¹ =
+        (↑(Real.exp (a * difference)) : ℂ) * star (windingCoefficientProbe q twist) := by
+    simp [windingCoefficientProbe, div_eq_mul_inv, mul_assoc]
+  rw [limit_pos] at hpos
+  rw [limit_neg] at hneg
+  apply (hpos.add hneg).congr
+  intro indexes
+  apply Finset.sum_congr rfl
+  intro n hn
+  have nonnegative_index : 0 ≤ (n : ℝ) := Nat.cast_nonneg _
+  have indexed_length : length ≤ ((n : ℝ) + 1) * length := by nlinarith
+  have forward_sign : 0 ≤ difference + ((n : ℝ) + 1) * length := by linarith
+  have backward_sign : difference - ((n : ℝ) + 1) * length ≤ 0 := by linarith
+  have forward_factor :
+      -a * (difference + ((n : ℝ) + 1) * length) =
+        -a * difference + ((n : ℝ) + 1) * (-a * length) := by ring
+  have backward_factor :
+      -a * -(difference - ((n : ℝ) + 1) * length) =
+        a * difference + ((n : ℝ) + 1) * (-a * length) := by ring
+  dsimp
+  rw [abs_of_nonneg forward_sign, abs_of_nonpos backward_sign, forward_factor, backward_factor]
+  have exponential_power :
+      Real.exp (((n : ℝ) + 1) * (-a * length)) = q ^ (n + 1) := by
+    rw [← Nat.cast_succ, Real.exp_nat_mul]
+  simp only [Real.exp_add, exponential_power, Complex.ofReal_mul, Complex.ofReal_pow, mul_pow,
+    pow_succ]
+  ring
+
+#print axioms windingCoefficientProbe_nonneg_iff
+#print axioms windingImagePairProbe
