@@ -8883,6 +8883,265 @@ def verify_registered_ray_gaps(children):
           "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
 
 
+def verify_inherited_berry_density(children):
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product
+    from math import gcd,isqrt
+    from flint import arb,ctx
+
+    def squarefree(number):
+        outside=1
+        prime=2
+        while prime*prime<=number:
+            while number%(prime*prime)==0:
+                outside*=prime
+                number//=prime*prime
+            prime+=1
+        return outside,number
+
+    def dot(left,right):
+        return sum(x*y for x,y in zip(left,right))
+
+    def profile(matrix,n,m):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        point=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        aa,bb,vv=[dot(v,v) for v in (a,b,point)]
+        scalar=n*int(matrix.det())
+        coeff=Counter()
+        for factor,weight in [(aa*bb*vv,1),(vv,dot(a,b)),(aa,dot(b,point)),(bb,dot(point,a))]:
+            outside,inside=squarefree(factor)
+            coeff[inside]+=weight*outside
+        coeff=+coeff
+        # Both the density and its scalar observer probabilities have exact tests.
+        # The vectors are the coefficients of 2 det S and S^2 + det^2.
+        denominator=Counter({1:scalar**2})
+        for u,cu in coeff.items():
+            for v,cv in coeff.items():
+                g=gcd(u,v)
+                denominator[(u//g)*(v//g)]+=cu*cv*g
+        numerator={key:2*scalar*val for key,val in coeff.items()}
+        rational=all(numerator.get(u,0)*denominator[1]==numerator.get(1,0)*val for u,val in denominator.items()) and set(numerator)<=set(denominator)
+        s=sum(value*arb(key).sqrt() for key,value in coeff.items())
+        half_tangent=scalar/s
+        success=arb(1)/2+half_tangent/(1+half_tangent**2)
+        return coeff,rational,success
+
+    with ctx.workprec(140):
+        deeper=children[2]*children[3]*children[2]*children[2]
+        coeff,rational,probability=profile(deeper,5,3)
+        assert coeff=={1:10502} and rational and int(deeper.det())==2
+        slope=Fraction(5*int(deeper.det()),coeff[1])
+        assert slope==Fraction(5,5251) and (1+slope)**2/(2*(1+slope*slope))==Fraction(6906384,13786513)
+        print('Inherited rational density returns one split into the next frame: word 2322, pivot 5/3, slope 5/5251.')
+        matrices={w:children[w[0]]*children[w[1]]*children[w[2]] for w in product(range(4),repeat=3)}
+        all_pairs=Counter()
+        for matrix in matrices.values():
+            a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+            assert min(dot(a,b),dot(b,c),dot(c,a))>0
+            aa,bb=dot(a,a),dot(b,b)
+            all_pairs[(isqrt(aa)**2==aa)+(isqrt(bb)**2==bb)]+=1
+        assert all_pairs[2]==0
+        print('Three-step Berry inherited frame: rational norm counts for the first two rays',sorted(all_pairs.items()))
+        for n,m in [(1,2),(1,1),(2,1)]:
+            outputs={w:profile(matrix,n,m) for w,matrix in matrices.items()}
+            assert not any(len(c)==1 and 1 in c for c,r,v in outputs.values())
+            rational=[w for w,(c,r,v) in outputs.items() if r]
+            scores=[v for _,_,v in outputs.values()]
+            # Prove the complete range by comparing interval enclosures.
+            low=outputs[(0,1,2)][2]
+            high=outputs[(0,0,0)][2]
+            amin=[w for w,(_,_,x) in outputs.items() if (x-low).contains(0)]
+            amax=[w for w,(_,_,x) in outputs.items() if (x-high).contains(0)]
+            assert all((x-low).contains(0) or x>low for x in scores)
+            assert all((x-high).contains(0) or x<high for x in scores)
+            # Certify ties by exact equality of S/det coefficient vectors separately below.
+            def exact_tie(words):
+                base=None
+                for w in words:
+                    vals=outputs[w][0]
+                    volume=n*int(matrices[w].det())
+                    ratios={i:Fraction(c,volume) for i,c in vals.items()}
+                    if base is None:
+                        base=ratios
+                    assert base==ratios
+            exact_tie(amin)
+            exact_tie(amax)
+            print('Rational pivot',str(Fraction(n,m)),'rational direction probabilities',len(rational),'min and max success',low.str(13),high.str(13),'multiplicities',len(amin),len(amax))
+            assert not rational
+
+
+def verify_octant_rational_probabilities(children):
+    from collections import Counter
+    from itertools import product
+    from math import isqrt
+    from flint import fmpz_poly
+
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+
+    def square(n):
+        return isqrt(n)**2==n
+
+    def positive_rational_roots(p):
+        assert p!=0
+        return [(-int(f[0]),int(f[1])) for f,e in p.factor()[1] if f.degree()==1 and int(f[0])*int(f[1])<0]
+
+    counts=Counter()
+    t=fmpz_poly([0,1])
+    for word in product(range(4),repeat=3):
+        M=children[word[0]]*children[word[1]]*children[word[2]]
+        a,b,c=[tuple(int(M[i,j]) for i in range(3)) for j in range(3)]
+        A,B=dot(a,a),dot(b,b)
+        if not square(A) and not square(B) and not square(A*B):
+            counts['independent']+=1
+            continue
+        v=tuple(x+y+t*z for x,y,z in zip(a,b,c))
+        V=dot(v,v)
+        if not square(A) and not square(B):
+            # A and B have the same nonsquare class. Only V square can give a mixed conjugate.
+            poly=dot(a,b)*V-dot(a,v)*dot(b,v)
+            roots=positive_rational_roots(poly)
+            print('Shared nonsquare pair',''.join(map(str,word)),poly,roots)
+            assert not roots
+            counts['equal']+=1
+            continue
+        if not square(A):
+            a,b=b,a
+            A,B=B,A
+        assert square(A) and not square(B)
+        d,e,f=dot(a,b),dot(b,v),dot(v,a)
+        # If V has the square class B the conjugation negates both sqrt(B) and sqrt(V).
+        same=e*A-d*f
+        # If V is square the conjugation negates sqrt(B) alone.
+        isolated=(A*V)*(d*e-f*B)**2-(A*B*V-V*d*d-A*e*e+f*d*e)**2
+        for case,p in [('matching',same),('isolated',isolated)]:
+            print('One rational anchor',''.join(map(str,word)),case,p,positive_rational_roots(p))
+            assert not positive_rational_roots(p)
+        counts['one rational']+=1
+    print('All positive rational pivots: irrational oriented outcome probabilities, by square class', sorted(counts.items()))
+    assert counts=={'independent':54,'equal':8,'one rational':2}
+
+
+def verify_inherited_prime_direction(children, prime_power_atoms, floor_certified):
+    from fractions import Fraction as Q
+    from math import gcd, isqrt
+    from flint import arb, ctx
+
+    def dot(a,b):
+        return sum(v*w for v,w in zip(a,b))
+
+    def first_bins(matrix,n,m,bits):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        point=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        A,B,V=[dot(v,v) for v in (a,b,point)]
+        D=n*int(matrix.det())
+        terms=[(1,A*B*V),(dot(a,b),V),(dot(b,point),A),(dot(point,a),B)]
+        # Integer inequalities enclose all radicals. Refine until both endpoints
+        # choose one tangent bin, using the fixed-pair irrationality proof.
+        scale=1<<bits
+        precision=bits
+        while True:
+            unit=1<<precision
+            low=high=0
+            for weight,rad in terms:
+                k=isqrt(rad*unit*unit)
+                low+=weight*k
+                high+=weight*(k+(k*k!=rad*unit*unit))
+            lower=scale*D*unit//high
+            upper=scale*D*unit//low
+            if lower==upper:
+                break
+            precision*=2
+        bounds=[Q(lower,scale),Q(lower+1,scale)]
+        def probability(z):
+            aa,bb=z.numerator,z.denominator
+            value=(1+z)**2/(2*(1+z*z))
+            expected=(aa*aa+bb*bb)//2 if aa%2==bb%2 else 2*(aa*aa+bb*bb)
+            assert value.denominator==expected
+            return value
+        left,right=map(probability,bounds)
+        assert 0<right-left<=Q(1,scale) and bounds[-1]<=1
+        mass=sum(arb(norm).sqrt()*w for w,norm in terms)
+        y=D/mass
+        success=(1+y)**2/(2*(1+y**2))
+        return left,right,success
+
+    with ctx.workprec(148):
+        win=(arb(16385)/16384)**4096
+        for X in (4096,65536):
+            atoms=list(prime_power_atoms(X,floor_certified(win*X)))
+            for w in [(0,0,0),(0,1,2)]:
+                matrix=children[w[0]]*children[w[1]]*children[w[2]]
+                for bits in [8,12]:
+                    total=lo=hi=ideal=arb(0)
+                    for n,weight_per_n in atoms:
+                        scale=gcd(n,X)
+                        left,right,prob=first_bins(matrix,n//scale,X//scale,bits)
+                        left=arb(left.numerator)/left.denominator
+                        right=arb(right.numerator)/right.denominator
+                        assert left<prob<right
+                        weight=n*weight_per_n
+                        total+=weight
+                        lo+=weight*left
+                        hi+=weight*right
+                        ideal+=weight*prob
+                    assert (hi-lo)/total<arb(1)/(2**bits)
+                    print('Inherited Berry prime calibration',X,''.join(map(str,w)),bits,'mean lower',(lo/total).str(12),'ideal',(ideal/total).str(12),'upper',(hi/total).str(12),'raw ideal',ideal.str(13))
+
+
+def verify_octant_base64_sampler(children):
+    from fractions import Fraction as Q
+    from math import isqrt
+
+    def prefix_floor(matrix,n,m,depth):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        v=tuple(m*(x+y)+n*z for x,y,z in zip(a,b,c))
+        def dot(x,y):
+            return sum(i*j for i,j in zip(x,y))
+        aa,bb,vv=dot(a,a),dot(b,b),dot(v,v)
+        radical_terms=((1,aa*bb*vv),(dot(a,b),vv),(dot(b,v),aa),(dot(v,a),bb))
+        scalar=n*int(matrix.det())
+        count=64**depth
+        precision=max(4,6*depth)
+        while True:
+            unit=1<<precision
+            sl=su=0
+            for weight,norm in radical_terms:
+                floor=isqrt(norm*unit*unit)
+                sl+=weight*floor
+                su+=weight*(floor+(floor*floor!=norm*unit*unit))
+            def index(den):
+                num=scalar*unit
+                return count*(den+num)**2//(2*(den*den+num*num))
+            low,high=index(su),index(sl)
+            if low==high:
+                return low
+            precision*=2
+
+    for word in [(0,0,0),(0,1,2),(3,3,3)]:
+        matrix=children[word[0]]*children[word[1]]*children[word[2]]
+        previous=0
+        digits=[]
+        for depth in range(1,9):
+            current=prefix_floor(matrix,1,2,depth)
+            digit=current-64*previous
+            assert 0<=digit<64
+            digits.append(digit)
+            # Of all equally likely prefixes, the preceding accepted ones have
+            # 64 continuations; the one undecided prefix contributes digit more.
+            assert Q(current,64**depth)-Q(previous,64**(depth-1))==Q(digit,64**depth)
+            assert current+1+(64**depth-current-1)==64**depth
+            previous=current
+        print('Inherited scalar comparison: eight base-64 digits at pivot [2:2:1] in',''.join(map(str,word)),digits)
+    assert Q(6*64,63)/(1-Q(1,8))==Q(1024,147)
+    assert Q(6*64,63)/(1-Q(5,16))==Q(2048,231)
+    for counts in [(1,)*8,(4,1,1,1,1,0,0,0)]:
+        collision=sum(Q(x*x,64) for x in counts)
+        less=sum(Q(x*y,64) for i,x in enumerate(counts) for y in counts[i+1:])
+        assert less==(1-collision)/2
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -8895,6 +9154,10 @@ def verify_frame_signals():
     children = corners + [center]
     verify_registered_ray_gaps(children)
     verify_inherited_apertures(children)
+    verify_octant_base64_sampler(children)
+    verify_inherited_berry_density(children)
+    verify_octant_rational_probabilities(children)
+    verify_inherited_prime_direction(children, prime_power_atoms, floor_certified)
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):
