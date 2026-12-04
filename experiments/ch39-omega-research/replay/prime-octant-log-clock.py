@@ -770,6 +770,112 @@ def verify_midpoint_boundary():
                   [first[r] for r in range(4)])
 
 
+def verify_untagged_clock():
+    """Decode return-clock offsets from weighted elapsed times at a fixed reset."""
+    from itertools import combinations
+    from flint import arb_mat
+
+    scale = 5000
+    partitions = {}
+    all_edges = {scale}
+    for ticks in range(1, 8):
+        cells = []
+        left = arb(0)
+        for right, _, moves in tangent_cells(ticks):
+            cut = floor_certified(scale*(period*right).exp())
+            all_edges.add(cut)
+            cells.append((left, right, cut, moves % 4))
+            left = right
+        partitions[ticks] = cells
+    cumulative = weight_prefix(sorted(all_edges))
+    total, count = cumulative[max(all_edges)]
+    assert count == 39578
+    probabilities = {}
+    seven_counts = [0] * 4
+    for ticks, cells in partitions.items():
+        mass = [arb(0)] * 4
+        previous = scale
+        for _, _, cut, sheet in cells:
+            mass[sheet] += cumulative[cut][0] - cumulative[previous][0]
+            if ticks == 7:
+                seven_counts[sheet] += cumulative[cut][1] - cumulative[previous][1]
+            previous = cut
+        probabilities[ticks] = [entry/total for entry in mass]
+
+    # Prior to seven ticks the third offset is invisible. Before four ticks
+    # only the first offset is visible. Other triples can be tested by inversion.
+    norms = {}
+    for windows in combinations(range(1, 8), 3):
+        if windows[-1] < 7 or windows[1] < 4:
+            continue
+        matrix = arb_mat([probabilities[m][1:] for m in windows])
+        assert not matrix.det().contains(0)
+        inverse = matrix.inv()
+        norms[windows] = max(sum(abs(inverse[i,j]) for j in range(3)) for i in range(3))
+    best = norms[(3, 6, 7)]
+    assert all(best < value for windows,value in norms.items() if windows != (3, 6, 7))
+    assert arb("65.21766") < best < arb("65.21768")
+    print("Best three mean readings through seven ticks: (3, 6, 7), inverse row-sum norm", best.str(15))
+
+    # A prime observed only on one sheet gives its mass a unique log coefficient.
+    witnesses = (7559, 5821, 5003)
+    assert min(witnesses)**2 > max(all_edges)
+    prime = prime_table(max(witnesses))
+    for sheet, seed in enumerate(witnesses, 1):
+        terminal = next(r for _, _, cut, r in partitions[7] if seed <= cut)
+        assert prime[seed] and terminal == sheet
+    print("Prime witnesses for nonanchored sheets 1, 2, 3:", witnesses)
+
+    # A nonzero difference between subset masses has coefficients -1,0,1.
+    # Fix its first nonzero sign positive and drop the common anchored sheet.
+    p = probabilities[7]
+    gaps = {}
+    for coefficients in product((-1, 0, 1), repeat=3):
+        if next((c for c in coefficients if c), 0) == 1:
+            gaps[(0,)+coefficients] = abs(sum(c*w for c,w in zip(coefficients,p[1:])))
+    count_gaps = {coeff: abs(sum(c*n for c,n in zip(coeff,seven_counts))) for coeff in gaps}
+    assert seven_counts == [11682, 13855, 13945, 96]
+    assert min(count_gaps.values()) == count_gaps[(0, 1, -1, 1)] == 6
+    print(f"One vote per seed: smallest mass gap 6/{count}")
+    closest = (0, 1, -1, -1)
+    gap = gaps[closest]
+    assert len(gaps) == 13 and 0 < gap
+    assert all(gap < value for key,value in gaps.items() if key != closest)
+    axis_gap = min(p[2], p[1], p[3], abs(p[1]-p[3]))
+    assert arb("0.01539162901062") < gap < arb("0.01539162901063")
+    assert arb("0.03309868107805") < axis_gap < arb("0.03309868107806")
+    print("Seven-tick mass gaps, anonymous and axis-tagged:", gap.str(15), axis_gap.str(15))
+
+    # Partial summation with |psi(y)-y| / y <= q. The error on each
+    # constant cell uses q at its left end, since q decreases for log(y)>4.
+    large = arb(10**12)
+    def q(phase):
+        log_y = large.log() + period*phase
+        return constant*log_y**2*(-log_y/2).exp()
+
+    def bound(coefficients):
+        integral = arb(0)
+        error = arb(0)
+        previous = 0
+        for left, right, _, sheet in partitions[7]:
+            value = coefficients[sheet]
+            width = right-left
+            integral += value*width
+            error += q(left)*(abs(value-previous)/period + abs(value)*width)
+            previous = value
+        return integral, error + abs(previous)*q(1)/period
+
+    _, normalizer_error = bound((1, 1, 1, 1))
+    assert normalizer_error < 1
+    certified = []
+    for coefficients in gaps:
+        integral, error = bound(coefficients)
+        certified.append((abs(integral)-error)/(1+normalizer_error))
+    lower = min(certified)
+    assert arb("0.01374680") < lower < arb("0.01374681")
+    print("Frozen-RH lower bound on the seven-tick anonymous mass gap at 10^12:", lower.str(15))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -791,9 +897,13 @@ if __name__ == "__main__":
                        help="check elapsed time for a clock calibrated on sheet returns")
     modes.add_argument("--midpoint-boundary", action="store_true",
                        help="compare finite midpoint displays by their terminal sheets")
+    modes.add_argument("--untagged-clock", action="store_true",
+                       help="recover return-clock offsets from anonymous ensemble readings")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.untagged_clock:
+        verify_untagged_clock()
     elif args.midpoint_boundary:
         verify_midpoint_boundary()
     elif args.return_clock:
