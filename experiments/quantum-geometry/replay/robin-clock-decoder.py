@@ -5,6 +5,7 @@ orientation has J(LCM) > j. The certain time uses all orientations.
 Each reported time may differ from its own crossing time by one frame.
 """
 
+from fractions import Fraction
 from itertools import product
 
 
@@ -53,6 +54,36 @@ def decode(level, possible_time, certain_time):
     return tuple(reversed(slots))
 
 
+def limiting_phases(extra_levels, common_slot, exceptional_digits, tail_digits):
+    """Clock phases for a shared prefix of (7,7) slots ending in common_slot."""
+    row, column = common_slot
+    shared_digits = (8 * row + column, 8 * column + row)
+    phases = []
+    for shared, single, repeated in zip(shared_digits, exceptional_digits, tail_digits):
+        deficit = 64 * (63 - shared) + 64 - single - Fraction(repeated, 63)
+        phase = Fraction(1, 63) - Fraction(1, 6) + Fraction(32 * 64**extra_levels, 63) * deficit
+        phases.append(phase)
+    return phases
+
+
+def verify_clock_spacing():
+    """Check the finite period of the sharp integer separation examples."""
+    for extra in range(21):
+        spacing = Fraction(640 * 64**extra, 189)
+        assert spacing % 1 > Fraction(1, 100)
+        for row in (0, 1, 3, 4):
+            common = (row, row + 1)
+            first = limiting_phases(extra, common, (9, 9), (6, 48))
+            second = limiting_phases(extra, common, (2, 16), (27, 27))
+            assert all(value.denominator > 1 for value in first + second)
+            differences = [abs(a // 1 - b // 1) for a, b in zip(first, second)]
+            if max(differences) == spacing // 1:
+                break
+        else:
+            raise AssertionError(f"No sharp witness at extra level {extra}")
+    print("Sharp integer clock spacing verified in all 21 residue classes")
+
+
 def main():
     examples = (
         (1, 74, 107, ((1, 6),)),
@@ -64,6 +95,8 @@ def main():
         for first_error, second_error in product((-1, 0, 1), repeat=2):
             assert decode(level, possible + first_error, certain + second_error) == expected
         print(f"Level {level}, possible {possible}, certain {certain}: {expected}")
+
+    verify_clock_spacing()
 
     # Both level-three records admit this report with a two-frame tolerance.
     shared_report = (266311, 266332)

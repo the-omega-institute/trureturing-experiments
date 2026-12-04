@@ -1,0 +1,236 @@
+"""Enumerate the least common divisor seed at a specified Robin frame depth.
+
+Run python3 robin-cover-seeds.py 64 for the support bound, or append
+--exhaustive to visit every integer with nonincreasing prime exponents.
+Use --ray-bound 1/12 to certify a margin for all rays starting at depths 3..64.
+Run python3 robin-cover-seeds.py 64 --ray-minimum to certify their unique minimum.
+Use --zero-cutoff for a safe number of common zero frames at the given depth.
+All threshold and divisor-ratio comparisons use rational arithmetic.
+"""
+
+import argparse
+from fractions import Fraction
+from math import floor, isqrt
+from pathlib import Path
+from runpy import run_path
+
+intervals = run_path(str(Path(__file__).with_name("robin-three-frame-certificate.py")))
+
+
+def ruler_enclosure(exponent, bits):
+    """Enclose the Robin reference at 2**exponent to width below 2**-bits."""
+    precision = bits + 8
+    target = Fraction(1, 1 << bits)
+    while True:
+        c_lo, c_hi = intervals["robin_constant"](precision)
+        log_bounds = intervals["log_bounds"]
+        two_lo, two_hi = log_bounds(Fraction(2), precision)
+        lo = c_lo * log_bounds(exponent * two_lo, precision)[0]
+        hi = c_hi * log_bounds(exponent * two_hi, precision)[1]
+        lo, hi = intervals["dyadic_enclosure"](lo, hi, precision)
+        if hi - lo < target:
+            return lo, hi
+        precision *= 2
+
+
+def initial_primes(limit):
+    """Primes whose primorial is at most the inclusive search limit."""
+    primes = []
+    product = 1
+    candidate = 2
+    while product * candidate <= limit:
+        root = isqrt(candidate)
+        if all(candidate % prime for prime in primes if prime <= root):
+            primes.append(candidate)
+            product *= candidate
+        candidate = 3 if candidate == 2 else candidate + 2
+    return primes
+
+
+def support_forms(limit, primes, base, base_sigma):
+    """Start at the primorial and add weakly decreasing extra exponents."""
+    stack = [(base, base_sigma, 0, limit.bit_length() - 1)]
+    while stack:
+        n, sigma, index, max_extra = stack.pop()
+        yield n, sigma
+        if index == len(primes):
+            continue
+        prime = primes[index]
+        other_sigma = sigma // (prime + 1)
+        child = n
+        power_sum = prime + 1
+        for extra in range(1, max_extra + 1):
+            child *= prime
+            if child > limit:
+                break
+            power_sum = prime * power_sum + 1
+            stack.append((child, other_sigma * power_sum, index + 1, extra))
+
+
+def scan(limit, threshold=None, exhaustive=False, odd_only=False):
+    """Return visit count, smallest maximizer, maximum ratio, and least passing seed."""
+    # Multiplying an odd primorial by 2 gives the corresponding full primorial.
+    primes = initial_primes(2 * limit)[1:] if odd_only else initial_primes(limit)
+    base = base_sigma = totient = 1
+    for prime in primes:
+        base *= prime
+        base_sigma *= prime + 1
+        totient *= prime - 1
+    visited = best_n = best_sigma = 1
+    least = 1 if threshold is not None and 1 > threshold else None
+    while primes:
+        # Every finite divisor ratio on this support is strictly below base/totient.
+        if not exhaustive and (
+            base * best_n <= best_sigma * totient
+            and (threshold is None or base * threshold.denominator <= threshold.numerator * totient)
+        ):
+            break
+        for n, sigma in support_forms(limit, primes, base, base_sigma):
+            visited += 1
+            left, right = sigma * best_n, best_sigma * n
+            if left > right or (left == right and n < best_n):
+                best_n, best_sigma = n, sigma
+            if threshold is not None and (least is None or n < least):
+                if sigma * threshold.denominator > n * threshold.numerator:
+                    least = n
+        prime = primes.pop()
+        base //= prime
+        base_sigma //= prime + 1
+        totient //= prime - 1
+    return visited, best_n, Fraction(best_sigma, best_n), least
+
+
+def ray_bound(depth, requested, exhaustive):
+    """Certify a uniform margin using finite raw levels and the odd-part tail."""
+    cap = (1 << (6 * depth + 1)) - 1
+    _, _, odd_max, _ = scan(cap, exhaustive=exhaustive, odd_only=True)
+    tail = depth + 1
+    while True:
+        tail_gap = ruler_enclosure(6 * tail, depth)[0] - 2 * odd_max
+        if tail_gap > requested:
+            break
+        tail += 1
+    worst = tail_gap
+    bottleneck = tail
+    for level in range(3, tail):
+        cap = (1 << (6 * level + 1)) - 1
+        _, _, maximum, _ = scan(cap, exhaustive=exhaustive)
+        gap = ruler_enclosure(6 * level, depth)[0] - maximum
+        if gap < worst:
+            worst, bottleneck = gap, level
+    print(f"starting_depths=3..{depth}  infinite_tail_from={tail}  bottleneck={bottleneck}")
+    print(f"lower_gap={worst}  requested={requested}  certified={worst > requested}")
+    return worst > requested
+
+
+def zero_cutoff(depth, exhaustive=False):
+    """Enclose exp(M_s/C)/ln(64) and return a safe additional frame count."""
+    _, _, odd_max, _ = scan(2 * 64**depth - 1, exhaustive=exhaustive, odd_only=True)
+    maximum = 2 * odd_max
+    bits = 32
+    while True:
+        c_lo, c_hi = intervals["robin_constant"](bits)
+        h_lo, h_hi = intervals["log_bounds"](Fraction(64), bits)
+        x_lo, x_hi = intervals["dyadic_enclosure"](maximum / c_hi, maximum / c_lo, bits)
+        term_lo = term_hi = sum_lo = sum_hi = Fraction(1)
+        order = 0
+        while True:
+            order += 1
+            term_lo *= x_lo / order
+            term_hi *= x_hi / order
+            sum_lo += term_lo
+            sum_hi += term_hi
+            # After the first omitted term all successive ratios are at most 1/2.
+            tail = 2 * term_hi * x_hi / (order + 1)
+            if 2 * x_hi <= order + 2 and tail < Fraction(1, 1 << bits):
+                break
+        lo, hi = intervals["dyadic_enclosure"](sum_lo / h_hi, (sum_hi + tail) / h_lo, bits)
+        if hi - lo < Fraction(1, 4):
+            return lo, hi, max(0, floor(hi) + 1 - depth)
+        bits *= 2
+
+
+def ray_minimum(exhaustive=False):
+    """Certify the minimum over 3 <= t <= 64 and every zero extension k >= 0."""
+    bits = 64
+    # Use the least maximizer on the raw level 63 as the candidate witness.
+    level = 63
+    start = 64**level
+    _, witness, ratio, _ = scan(2 * start - 1, exhaustive=exhaustive)
+    if witness < start:
+        raise ValueError("the candidate is outside the raw level")
+    low, high = intervals["ruler_bounds"](witness, bits)[0]
+    low, high = intervals["dyadic_enclosure"](low - ratio, high - ratio, bits)
+    if low <= Fraction(9, 100):
+        raise ValueError("the witness margin does not certify 9/100")
+
+    # Every odd part stays fixed under a zero extension and is < 2 * 64**64.
+    # At all total depths d >= 66, the ruler increases and D(n) < 2 D(odd(n)).
+    _, _, odd_max, _ = scan(2 * 64**64 - 1, exhaustive=exhaustive, odd_only=True)
+    tail_gap = ruler_enclosure(6 * 66, bits)[0] - 2 * odd_max
+    if tail_gap <= high:
+        raise ValueError("the infinite tail is not separated from the witness")
+
+    for depth in range(3, 66):
+        first = 64**depth
+        cap = 2 * first - 1
+        while cap >= first:
+            _, record, ratio, _ = scan(cap, exhaustive=exhaustive)
+            left = max(first, record)
+            # Throughout [left, cap], D(n) <= D(record). The ruler increases
+            # strictly, so in the witness block only its left endpoint can tie.
+            if record != witness:
+                (ruler_low, _), *_ = intervals["ruler_bounds"](left, bits)
+                if ruler_low - ratio <= high:
+                    raise ValueError(f"the block starting at {left} is not separated")
+            cap = left - 1
+
+    extensions = []
+    for k in range(level - 3 + 1):
+        if witness % 64**k:
+            break
+        extensions.append((level - k, k))
+    print(f"starting_depths=3..64  unique_minimizer={witness}  (t,k)={extensions}")
+    print(f"margin_enclosure=[{low}, {high}]  requested=9/100  certified=True")
+    print(f"infinite_tail_from=66  tail_lower_gap={tail_gap}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("depth", type=int)
+    parser.add_argument("--exhaustive", action="store_true", help="visit every normal form")
+    rays = parser.add_mutually_exclusive_group()
+    rays.add_argument("--ray-bound", type=Fraction, help="verify a rational all-ray margin")
+    rays.add_argument("--zero-cutoff", action="store_true",
+                      help="certify a common zero suffix after which all rays are positive")
+    rays.add_argument("--ray-minimum", action="store_true",
+                      help="certify the unique minimum for starting depths 3..64")
+    args = parser.parse_args()
+    if args.depth < 3:
+        parser.error("depth must be at least 3")
+    if args.zero_cutoff:
+        lo, hi, cutoff = zero_cutoff(args.depth, args.exhaustive)
+        print(f"depth={args.depth}  transition_enclosure=[{lo}, {hi}]  safe_zero_frames={cutoff}")
+        return
+    if args.ray_minimum:
+        if args.depth != 64:
+            parser.error("the minimum certificate covers starting depths 3..64")
+        ray_minimum(args.exhaustive)
+        return
+    if args.ray_bound is not None:
+        if args.ray_bound < 0:
+            parser.error("ray bound must be nonnegative")
+        if not ray_bound(args.depth, args.ray_bound, args.exhaustive):
+            raise SystemExit(1)
+        return
+    lo, upper = ruler_enclosure(6 * args.depth + 1, args.depth)
+    count, best, ratio, least = scan(1 << (6 * args.depth), upper, args.exhaustive)
+    # (n - 1).bit_length() is the exact ceiling of log2(n), also for n=1.
+    level = 0 if least is None else args.depth - ((least - 1).bit_length() + 5) // 6
+    print(f"depth={args.depth}  visited={count}  layer_enclosure=[{lo}, {upper}]")
+    print(f"maximizer={best}  max_ratio={ratio}")
+    print(f"least_seed={least}  J={level}")
+
+
+if __name__ == "__main__":
+    main()

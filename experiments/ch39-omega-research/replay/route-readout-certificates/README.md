@@ -1,0 +1,19 @@
+# 回路的有限数值证书
+
+这组脚本复算八拍回路的素数读数与六段路径的格拉姆观测。测试环境为 Python 3.11、python-flint 0.8.0。四个零点脚本采用 128 位 Arb 区间运算，每个输入纵坐标的半径为 3 × 10⁻⁹。
+
+从 [Odlyzko 的前十万个零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) 取得原始文件 `zeros1`。其 SHA-256 为 `3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632`。各脚本在计算前核对输入指纹。
+
+```sh
+python3 -m pip install python-flint==0.8.0
+python3 coherent_return.py zeros1
+python3 register_bank.py zeros1 63
+python3 quadrature_samples.py zeros1
+python3 detuned_quadrature.py zeros1
+python3 gram_witnesses.py
+python3 shared_axis_rank.py
+```
+
+最后两个脚本从给定种子枚举 152 对六段几何路径，使用精确有理矩阵。每个四拍排程对应一对路线及两份正半定协方差矩阵，共 35 条。矩阵的条目依次为三个对角元与位置 (1,2)、(1,3)、(2,3) 的非对角元。协方差、迹与全部被观测的格拉姆条目由脚本逐项检验。七组六拍排程的满秩计算见 `shared_axis_rank.py`。[四拍见证](four-tick-witnesses.json)
+
+The four zero-table programs print the coherent return, six-bit register margins, per-channel sample counts and detuned quadratures. All use the exact input bytes identified above. The two Gram programs use rational matrix arithmetic. The witness file gives the two integer-coordinate paths (divide each vertex by six) and both rational covariance matrices for each of the 35 four-tick schedules. Running `gram_witnesses.py` verifies positive semidefiniteness and all observed entries before emitting each witness. Running `shared_axis_rank.py` checks all seven six-tick schedules on the 152 pairs and prints the exact squared half-gap for the unknown sharing probability.
