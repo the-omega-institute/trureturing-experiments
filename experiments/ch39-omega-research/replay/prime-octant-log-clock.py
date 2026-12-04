@@ -76,10 +76,65 @@ def occupied_range(scale, last_full, missing, expected_count):
           "; first missing integer interval",missing)
 
 
-def rh_lower_masses(scale,length):
+
+def higher_power_only_cells(scale, length, primes, higher_powers):
+    """Return cells containing prime powers but no prime from the same sample."""
+    cuts = [floor_certified(x) for x in boundaries(scale, length)]
+    cells = []
+    for left, right in zip(cuts, cuts[1:]):
+        if bisect_right(primes, left) != bisect_right(primes, right):
+            continue
+        start = bisect_right(higher_powers, left)
+        end = bisect_right(higher_powers, right)
+        if start < end:
+            cells.append((left + 1, right, higher_powers[start:end]))
+    return cells
+
+
+def distinguish_prime_powers(scale, first_length, expected_cell):
+    sample = prime_power_sample(scale)
+    primes = [n for n, p in sample if n == p]
+    higher_powers = [n for n, p in sample if n != p]
+    # Each step refines every cell. Its child containing a higher power retains
+    # the absence of primes, so checking adjacent lengths establishes firstness.
+    assert not higher_power_only_cells(scale, first_length - 1, primes, higher_powers)
+    assert higher_power_only_cells(scale, first_length, primes, higher_powers) == [expected_cell]
+    print(scale, "first cell with only higher powers at length", first_length, expected_cell)
+
+
+def prime_weight_lower_bound(left, right, mangoldt_lower):
+    # For each j >= 2, at most 1 + (right-left)/(j left^(1-1/j)) integer
+    # jth roots contribute. Each contributes at most log(right)/j.
+    log_right = right.log()
+    higher_weight = log_right * (
+        (right - left) / left.sqrt() + (log_right / arb(2).log()).log()
+    )
+    return mangoldt_lower - higher_weight
+
+
+def rh_lower_masses(scale,length, primes_only=False):
     cuts = boundaries(scale,length)
     errors = [constant*x.sqrt()*x.log()**2 for x in cuts]
-    return [b-a-left-right for a,b,left,right in zip(cuts,cuts[1:],errors,errors[1:])]
+    bounds = []
+    for a, b, error_a, error_b in zip(cuts, cuts[1:], errors, errors[1:]):
+        lower = b - a - error_a - error_b
+        if primes_only:
+            lower = prime_weight_lower_bound(a, b, lower)
+        bounds.append(lower)
+    return bounds
+
+
+def check_last_prime_witness():
+    scale, length = 10**12, 478
+    cuts = boundaries(scale, length)
+    lower = rh_lower_masses(scale, length, primes_only=True)
+    undecided = [i for i, value in enumerate(lower) if not value > 0]
+    assert len(undecided) == 1
+    index = undecided[0]
+    prime = 1960285590217
+    assert cuts[index] < prime <= cuts[index + 1]
+    assert all(prime % divisor for divisor in range(2, isqrt(prime) + 1))
+    print("1911 length-478 cells pass the prime weight bound; the last contains", prime)
 
 
 def verify():
@@ -89,6 +144,12 @@ def verify():
         assert all(x>0 for x in rh_lower_masses(scale,last_full))
         assert any(x<0 for x in rh_lower_masses(scale,last_full+1))
         print(scale,"endpoint bounds certify all",4*last_full,"words at length",last_full)
+    check_last_prime_witness()
+    distinguish_prime_powers(5000, 457, (6230, 6245, [79**2]))
+    distinguish_prime_powers(10000, 335, (12166, 12196, [23**3]))
+    prime_bounds = rh_lower_masses(10**12, 477, primes_only=True)
+    assert all(amount > 267496534 for amount in prime_bounds)
+    print("All 1908 length-477 cells have prime log weight above 267496534.")
     assert arb("4.56686463") < period < arb("4.56686464")
 
 
