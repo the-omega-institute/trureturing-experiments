@@ -5000,6 +5000,188 @@ def verify_octarcon_purity_settings():
     print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
 
 
+def verify_octarcon_quaternion_frame(hamilton):
+    from collections import Counter
+    from flint import fmpz_mat
+    from itertools import combinations, product
+
+    labels = tuple((1,)+s for s in product((-1,1), repeat=3))
+    edges = tuple(combinations(range(4),2))
+    def conjugate(q):
+        return (q[0],-q[1],-q[2],-q[3])
+
+    def symmetric_entries(a,b):
+        return [a[k]*b[k] for k in range(4)] + [a[k]*b[l]+a[l]*b[k] for k,l in edges]
+
+    def observations(ordered_rows, phase=(3,4)):
+        records=[]
+        for a,b in ordered_rows:
+            diagonal = [x+y for x,y in zip(symmetric_entries(a,a),symmetric_entries(b,b))]
+            fringe = [phase[0]*x for x in symmetric_entries(a,b)] + [-phase[1]*(a[k]*b[l]-a[l]*b[k]) for k,l in edges]
+            records.extend((diagonal+[0]*6,fringe))
+        return records
+
+    def rank(rows,real=False):
+        return fmpz_mat([row[:10] for row in rows] if real else rows).rank()
+
+    assert all(sum(a[i]*a[j] for a in labels)==8*(i==j)
+               for i in range(4) for j in range(4))
+    before={}
+    after={}
+    second_phase={}
+    integral=[]
+    coordinates=[tuple(int(i==j) for j in range(4)) for i in range(4)]
+    for l,r in product(range(8),repeat=2):
+        left,right=labels[l],labels[r]
+        original=[tuple(4*x for x in a) for a in labels]
+        rotated=[hamilton(hamilton(conjugate(left),a),right) for a in labels]
+        before[l,r]=observations(zip(original,rotated))
+        integer_gate=all(all(x%4==0 for x in hamilton(hamilton(left,e),conjugate(right))) for e in coordinates)
+        if integer_gate:
+            integral.append((l,r))
+        if l==r:
+            signed_rows=[]
+            for a in labels:
+                moved=hamilton(hamilton(conjugate(left),(0,)+a[1:]),right)
+                signed_rows.append((a,(1,)+tuple(x//4 for x in moved[1:])))
+            after[l]=observations(signed_rows)
+            second_phase[l]=observations(signed_rows,(5,12))
+            assert rank(after[l]+before[l,l])==rank(after[l])
+    native_ranks=Counter((rank(rows,True),rank(rows)) for rows in before.values())
+    assert native_ranks=={(10,12):32,(8,13):32}
+    assert len(integral)==32 and all(rank(before[g],True)==10 for g in integral)
+    strict_pair_ranks=Counter(rank(before[a]+before[b]) for a,b in combinations(integral,2))
+    assert strict_pair_ranks=={14:144,15:256,16:96}
+    assert rank(before[0,0]+before[1,2])==16
+    assert [rank(after[i],True) for i in after]==[10]*8
+    assert max(rank(after[a]+after[b]) for a,b in combinations(after,2))==15
+    assert rank(after[3]+after[5]+after[6])==16
+    assert rank(after[0]+second_phase[1])==16
+    print('At different calibrated phases, label settings 0 and 1 already have rank 16.')
+    print('At the same fixed phase, four quaternion coordinates: 1 resolved native setting for real states; complex states require 2 before encoding or 3 after encoding.')
+    print('Among 496 pairs of universally integral coordinate-first gates the rank histogram is',sorted(strict_pair_ranks.items()))
+
+
+def verify_frame_coherence():
+    from fractions import Fraction as F
+    from itertools import combinations, product
+    signs=list(product((-1,1), repeat=3))
+    # Establish the operator identity on every independent symmetric input.
+    for k,l in [(i,j) for i in range(4) for j in range(i,4)]:
+        sigma=[[F(int((i==k and j==l) or (i==l and j==k))) for j in range(4)] for i in range(4)]
+        states=[(1,)+s for s in signs]
+        perm=[signs.index((s[2],s[0],s[1])) for s in signs]
+        rho=[[sum(x*m*y for x,row in zip(a,sigma) for m,y in zip(row,b))/8
+               for b in states] for a in states]
+        sums=[(rho[i][i]+rho[j][j])/2 for i,j in enumerate(perm)]
+        diag=[sums[i]-sums[perm[i]]+sums[perm[perm[i]]] for i in range(8)]
+        assert diag==[rho[i][i] for i in range(8)]
+        output=[[F(0) for _ in range(4)] for _ in range(4)]
+        for i,j in combinations(range(4),2):
+            output[i][j]=output[j][i]=sum(v*a[i]*a[j] for a,v in zip(states,diag))/2
+        leftovers=[]
+        for i,j in enumerate(perm):
+            a,b=states[i],states[j]
+            leftovers.append(8*rho[i][j]-sum(x*d*y for x,row in zip(a,output) for d,y in zip(row,b)))
+        for k in range(4):
+            output[k][k]=sum(value*states[i][k]*states[j][k] for i,(j,value) in enumerate(zip(perm,leftovers)))/8
+        assert output==sigma
+    print('One cyclic native control reconstructs every real quaternion-state entry on all ten symmetric test operators.')
+
+
+def verify_frame_phase_scores():
+    from fractions import Fraction as F
+    from itertools import product
+
+    for t in (F(1),F(6,5),F(5,4),F(9,7)):
+        c=(1-t*t)/(1+t*t)
+        v=2*t/(1+t*t)
+        j=c*c
+        h=j*(1-j)
+        for rz,iz in ((c*v,F(0)),(c*v/2,c*v/2),(F(0),c*v)):
+            assert rz**2+iz**2<=h
+            def port(sign1,sign2,a,b):
+                diag1=F(1,8)*(1+2*sign1*rz)
+                diag2=F(1,8)*(1+2*sign2*rz)
+                cross=(j+sign1*sign2*(1-j)+(sign1+sign2)*rz)/8
+                imaginary=(sign2-sign1)*iz/8
+                total=(diag1+diag2)/2
+                return total,(total+a*cross-b*imaginary)/2
+            def marginal(a,b,class_):
+                total=bright=F(0)
+                for s in product((-1,1),repeat=3):
+                    if (s[0]!=s[2])==class_:
+                        m,p=port(s[0],s[2],a,b)
+                        assert 0<=p<=m
+                        total+=m
+                        bright+=p
+                assert total==F(1,2)
+                return bright,total-bright
+            for a,b in ((F(1),F(0)),(F(3,5),F(4,5)),(F(0),F(1))):
+                for u,w in ((a,b),(-b,a),(a,-b)):
+                    registers=[]
+                    for class_ in (True,False):
+                        discord=[]
+                        for a1,b1,a2,b2 in ((a,b,u,w),(-b,a,-w,u)):
+                            r1,k1=marginal(a1,b1,class_)
+                            r2,k2=marginal(a2,b2,class_)
+                            discord.append(2*(r1*k2+k1*r2))
+                        registers.append(sum(discord)-F(1,4))
+                    B,R=registers
+                    assert R==(1-a*u-b*w)/4
+                    assert B==h+(1-2*j)**2*R and B-R<=h<=B
+                    assert rz*rz<=h
+                    if R!=F(1,4):
+                        assert (B-R)/(1-4*R)==h
+    print('Octant frame: both paired-phase scores bracket the same mark, with exact recovery at zero relative drift and a singular mixed-phase reference at 1/4.')
+
+
+def verify_one_copy_aperture():
+    from flint import arb, ctx
+
+    with ctx.workprec(160):
+        dilation = (arb(16385)/16384)**4096
+        endpoint = ((1-dilation**2)/(1+dilation**2))**2
+        scale = 2*(1-endpoint)/(2-endpoint)
+        error = endpoint/(2-endpoint)
+        assert 0 < endpoint < 1 and 0 < scale < 1
+        assert ((1-scale)-error).contains(0)
+        assert (scale/(1-endpoint)-1-error).contains(0)
+        print('Positive single-copy readout on the full aperture: optimal scale',scale.str(13),'unavoidable relative error',error.str(13))
+
+
+def verify_quaternion_prime_bracket(prime_power_atoms,floor_certified):
+    with ctx.workprec(148):
+        dilation=(arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass=lower=upper=mark=reference=loss=arb(0)
+            recovered=arb(0)
+            for atom,weight_per_atom in prime_power_atoms(scale,floor_certified(scale*dilation)):
+                weight=atom*weight_per_atom
+                t=arb(atom)/scale
+                j=((1-t*t)/(1+t*t))**2
+                h=j*(1-j)
+                # Copy one has phase zero. The second has cosine 1-2j.
+                # The state has real coherence 3*CV/5 and unchanged populations.
+                r=j/2
+                b=h+(1-4*h)*r
+                assert b-r<=h<=b and h>=arb(9)*h/25
+                mass+=weight
+                mark+=weight*h
+                lower+=weight*arb(9)*h/25
+                reference+=weight*r
+                upper+=weight*b
+                loss+=weight*h*r
+                recovered+=weight*(b-r)/(1-4*r)
+            h,lo,hi,r,hr=[value/mass for value in (mark,lower,upper,reference,loss)]
+            naive=(hi-r)/(1-4*r)
+            assert (recovered/mass-h).contains(0)
+            assert ((h-naive)-4*(hr-h*r)/(1-4*r)).contains(0)
+            assert lo<hi-r<h<hi and naive<h
+            print('Quaternion frame common-mark bounds',scale,'self-reference lower',(hi-r).str(13),'ideal',h.str(13),'upper',hi.str(13))
+            print('Quaternion frame pooled ratio systematic underestimate',scale,(h-naive).str(13),'raw coherence lower',lo.str(13))
+
+
 def verify_octarcon_native_returns(hamilton):
     from collections import Counter
     from itertools import combinations, product
@@ -5939,6 +6121,11 @@ def verify_split_rotors():
     verify_octarcon_preserved_hopf(hamilton)
     verify_octarcon_native_prime(prime_power_atoms, floor_certified)
     verify_octarcon_positive_loss(prime_power_atoms, floor_certified)
+    verify_octarcon_quaternion_frame(hamilton)
+    verify_frame_coherence()
+    verify_frame_phase_scores()
+    verify_one_copy_aperture()
+    verify_quaternion_prime_bracket(prime_power_atoms, floor_certified)
     verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
     verify_matched_prime()
     verify_stationary_clock()
