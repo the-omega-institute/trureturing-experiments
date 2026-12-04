@@ -343,6 +343,135 @@ def verify_block_clock():
     print("Certified error bound at 10^12:", error_bound.str(16))
 
 
+def verify_memory_clock():
+    """Compare a toggled event bit on one trajectory and on independent samples."""
+    length = arb(1)/2 - beta
+    assert arb(1)/4 < beta < arb(1)/2 and 2*beta > arb(1)/2
+    tick_frequency = length / 2
+    assert arb("0.07379180") < tick_frequency < arb("0.07379181")
+
+    scale = 5000
+    samples = prime_power_sample(scale)
+    left = 5*scale
+    right = floor_certified(scale*(period/2).exp())
+    assert (left, right) == (25000, 49051)
+    event = [(n, p) for n, p in samples if left < n <= right]
+    assert len(event) == 2293 and (event[0][0], event[-1][0]) == (25013, 49043)
+    # Compare the interval shortcut with an independently initialized observer.
+    scale_ticks = [scale]
+    while scale_ticks[-1] <= samples[-1][0]:
+        scale_ticks.append(5*scale_ticks[-1])
+    by_initial_bit = [[], []]
+    for n, _ in samples:
+        phase = (arb(n)/scale).log()/period
+        previous = (-floor_certified(-4*(phase-beta))-1) % 4
+        current = (-floor_certified(-4*phase)-1) % 4
+        if (previous, current) == (0, 1):
+            tick = bisect_right(scale_ticks, n) - 1
+            for initial in (0, 1):
+                if (tick + initial) % 2 == 1:
+                    by_initial_bit[initial].append(n)
+    assert by_initial_bit == [[n for n, _ in event], []]
+    mass = sum((arb(p).log()/n for n, p in event), arb(0))
+    total = sum((arb(p).log()/n for n, p in samples), arb(0))
+    share = mass / total
+    assert arb("0.14727325") < share < arb("0.14727326")
+    print("Tick frequency for the quarter pair and a specified bit:", tick_frequency.str(16))
+    print("First-turn weight share at 5000:", share.str(16), "from", len(event), "prime powers")
+
+    large_scale = arb(10**12)
+    rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    interval_error = rate * (2/period + length)
+    total_error = rate * (2/period + 1)
+    assert total_error < 1
+    bound = (interval_error + length*total_error) / (1-total_error)
+    assert arb("0.00053343") < bound < arb("0.00053344")
+    print("Error bound at 10^12 for the chosen initialization:", bound.str(16))
+
+    # Compare both bit preparations over many complete turns from the fixed scale.
+    p, q = 1345, 948
+    assert 1/(2*beta) - arb(p)/q > -arb(1)/q**2
+    assert 1/(2*beta) - arb(p)/q < arb(1)/q**2
+    log_scale = arb(scale).log()
+    ratio = (-period/2).exp()
+    tail = (log_scale**2/(1-ratio)
+            + 2*log_scale*period*ratio/(1-ratio)**2
+            + period**2*ratio*(1+ratio)/(1-ratio)**3)/arb(scale).sqrt()
+    event_budget = constant*(2/period+length)*tail
+    total_budget = constant*(2/period+1)*tail
+    assert total_budget < q
+    long_error = length/q + (event_budget+length*total_budget)/(q-total_budget)
+    assert arb("0.00113458") < long_error < arb("0.00113459")
+    print("Error for either bit after 948 turns at scale 5000:", long_error.str(16))
+
+
+def verify_transport_reset():
+    """Reset the transverse tangent before 17 ticks at each sampled log phase."""
+    # Each positive detour selects an arc (left, right] in initial phase.
+    ticks = 17
+    endpoints = []
+    for step in range(1, ticks + 1):
+        for point, jump in (((1-step)*beta, 1), (arb(1)/2-step*beta, -1)):
+            endpoints.append((point-floor_certified(point), jump))
+    endpoints.sort(key=lambda pair: float(pair[0]))
+    assert endpoints[0][0] == 0 and endpoints[0][1] == 1
+    assert all(left[0] < right[0] and left[1] == -right[1]
+               for left, right in zip(endpoints, endpoints[1:]))
+    assert endpoints[-1][1] == -1
+
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    length = [arb(0) for _ in range(4)]
+    weight = [arb(0) for _ in range(4)]
+    counts = [0] * 4
+    edges = [point for point, _ in endpoints] + [arb(1)]
+    for left, right in zip(edges, edges[1:]):
+        midpoint = (left + right)/2
+        detours = 0
+        for step in range(1, ticks + 1):
+            phase = midpoint + step*beta
+            phase -= floor_certified(phase)
+            detours += int(beta < phase <= arb(1)/2)
+        assert detours in (2, 3)
+        start, stop = [bisect_right(numbers, floor_certified(5000*(u*period).exp()))
+                       for u in (left, right)]
+        length[detours] += right-left
+        weight[detours] += sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+        counts[detours] += stop-start
+    assert counts == [0, 0, 19685, 19893]
+    share = weight[3]/sum(weight)
+    assert arb("0.510261102126") < share < arb("0.510261102127")
+    continuous = ticks*(arb(1)/2-beta)-2
+    assert (length[3]-continuous).contains(0)
+    print("17-step reset counts for the four tangent directions:", counts)
+    print("Three-detour weight and phase shares:", share.str(15), continuous.str(15))
+
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    total_error = rate*(2/period+1)
+    numerator_error = rate*(2*ticks/period+continuous)
+    assert total_error < 1
+    error = (numerator_error+continuous*total_error)/(1-total_error)
+    assert arb("0.00580793") < error < arb("0.00580794")
+    print("Bound on the three-detour share error at 10^12:", error.str(15))
+
+    even_denominator = 262624
+    displacement = abs(beta - arb(92553)/even_denominator)
+    central_share = 1 - even_denominator**2*displacement/2
+    assert arb("0.7600420010") < central_share < arb("0.7600420011")
+    print("Central phase share at the 262624-tick reset:", central_share.str(16))
+
+    # All native scalar overlaps use doubled integer coordinates.
+    raw = native_seed_outputs()
+    references = set(raw) | {tuple(-v for v in item) for item in raw}
+    assert len(references) == 24
+    assert all(len({r[2], r[3], -r[2], -r[3]}) <= 3 for r in references)
+    # The unrestricted analyzer (j+3k)/sqrt(10) has four equally spaced scores.
+    scores = sorted((1, 3, -1, -3))
+    assert all(right-left == 2 for left, right in zip(scores, scores[1:]))
+    assert 1**2 + 3**2 == 10
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -354,9 +483,17 @@ if __name__ == "__main__":
                         help="check sheet classification and signed-reference margins on two turns")
     modes.add_argument("--block-clock", action="store_true",
                        help="check variable output lengths on the octant clock")
+    modes.add_argument("--finite-memory", action="store_true",
+                       help="check a stateful clock on the trajectory and at prime powers")
+    modes.add_argument("--transport-reset", action="store_true",
+                       help="check a transverse tangent reset before each prime-power sample")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.transport_reset:
+        verify_transport_reset()
+    elif args.finite_memory:
+        verify_memory_clock()
     elif args.block_clock:
         verify_block_clock()
     elif args.two_turns:
