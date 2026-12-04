@@ -166,24 +166,29 @@ def integer_cuts(scale, length):
     return [floor_certified(end) for end in boundaries(scale, length)]
 
 
+def prime_power_atoms(lower, upper):
+    """Yield the prime powers and their von Mangoldt log weights on (lower, upper]."""
+    sieve = prime_table(upper)
+    p = sieve.find(b"\x01", 2)
+    while p != -1:
+        log_p = arb(p).log()
+        n = p
+        while n <= upper:
+            if n > lower:
+                yield n, log_p/n
+            n *= p
+        p = sieve.find(b"\x01", p+1)
+
+
 def weight_prefix(cuts):
     """Cumulative von Mangoldt log mass and support count on (cuts[0], cuts[-1]]."""
     assert all(a < b for a, b in zip(cuts, cuts[1:]))
-    upper = cuts[-1]
-    sieve = prime_table(upper)
     mass = [arb(0) for _ in cuts]
     count = [0] * len(cuts)
-    p = sieve.find(b"\x01", 2)
-    while p != -1:
-        weight = arb(p).log()
-        n = p
-        while n <= upper:
-            if n > cuts[0]:
-                cell = bisect_left(cuts, n)
-                mass[cell] += weight/n
-                count[cell] += 1
-            n *= p
-        p = sieve.find(b"\x01", p+1)
+    for n, weight in prime_power_atoms(cuts[0], cuts[-1]):
+        cell = bisect_left(cuts, n)
+        mass[cell] += weight
+        count[cell] += 1
     for i in range(1, len(cuts)):
         mass[i] += mass[i-1]
         count[i] += count[i-1]
@@ -1291,7 +1296,134 @@ def verify_axis_drift(p_two, p_lower):
     print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
 
 
-def verify_path_handedness(p_two, p_lower):
+def verify_heaviest_split(weights, order):
+    """Certify the closest 24/24 partition, with complementary splits identified."""
+    from itertools import combinations
+
+    heavy = order[-48:]
+    chosen = {8, 10, 13, 24, 25, 32, 37, 45, 46, 48, 62, 65,
+              70, 75, 76, 97, 102, 103, 121, 139, 163, 229, 239, 401}
+    assert len(chosen) == 24 and heavy[0] in chosen and chosen <= set(heavy)
+    mass = sum((weights[i] for i in heavy), arb(0))
+    chosen_mass = sum((weights[i] for i in chosen), arb(0))
+    optimum = min(chosen_mass, mass-chosen_mass)
+    # Omitting even the lightest member of the top 48 makes the best
+    # possible half-total smaller than this witness.
+    assert (mass-weights[heavy[0]]+weights[order[-49]])/2 < optimum
+
+    scale = 10**24
+    q = [floor_certified(weights[i]*scale+arb(1)/2) for i in heavy]
+    total = sum(q)
+    witness_gap = abs(2*sum(v for i, v in zip(heavy, q) if i in chosen)-total)
+    # Rounding 48 masses to nearest integers changes a signed difference
+    # by at most 24. Any competing partition must be within this band.
+    radius = witness_gap+48
+    def partial_sums(values):
+        return [[sum(xs) for xs in combinations(values, n)] for n in range(len(values)+1)]
+
+    first, second, third, fourth = map(partial_sums, (q[1:12], q[12:24], q[24:36], q[36:]))
+    def pairs(left, right, n):
+        for i, xs in enumerate(left):
+            if 0 <= n-i < len(right):
+                yield xs, right[n-i]
+
+    near = 0
+    for k in range(24):
+        # Fix the first heavy cell on the chosen side to remove complements.
+        # Materialize only right sums with the required cardinality.
+        right_sums = sorted(u+v for xs, ys in pairs(third, fourth, 23-k)
+                            for u in xs for v in ys)
+        for xs, ys in pairs(first, second, k):
+            for u in xs:
+                for v in ys:
+                    center = total-2*(q[0]+u+v)
+                    first_index = bisect_left(right_sums, (center-radius+1)//2)
+                    last_index = bisect_right(right_sums, (center+radius)//2, lo=first_index)
+                    near += last_index-first_index
+        del right_sums
+    assert near == 1
+    assert arb("0.05876211649097872719") < optimum < arb("0.05876211649097872720")
+    print("Maximum over arbitrary address assignments:", optimum.str(23))
+
+
+def verify_seam_extrema(ambiguous, groups, weights):
+    """Move the seam of the fixed sample, including boundary atoms on the right."""
+    sides = [set(ambiguous[0]), set(ambiguous[4])]
+    def sums_at(c):
+        return [sum((weights[(j+c) % 512] for j in side), arb(0)) for side in sides]
+
+    symmetries = []
+    for direction in (1, -1):
+        for c in range(512):
+            image = [{(direction*j+c) % 512 for j in side} for side in sides]
+            if image == sides or image == sides[::-1]:
+                symmetries.append((direction, c))
+    assert symmetries == [(1, 0), (1, 256), (-1, 4), (-1, 260)]
+    readings = {j: (gram, endpoint) for gram, fiber in groups.items()
+                for endpoint, indices in fiber.items() for j in indices}
+    expected = [(512, 512), (512, 464), (128, 224), (128, 176)]
+    for (direction, c), counts in zip(symmetries, expected):
+        pairs = [(row, readings[(direction*j+c) % 512]) for j,row in readings.items()]
+        same_gram = sum(first[0] == second[0] for first, second in pairs)
+        same_endpoint = sum(first[1] == second[1] for first, second in pairs)
+        assert (same_gram, same_endpoint) == counts
+    assert all(row[0] == readings[(j+64) % 512][0] for j,row in readings.items())
+    assert readings[18][0] == readings[82][0] == readings[146][0]
+    assert [readings[j][1] for j in (18, 82, 146)] == [0, 4, 4]
+    integer_risks = [min(sums_at(c)) for c in range(256)]
+    assert all(integer_risks[236] < z for i,z in enumerate(integer_risks) if i != 236)
+    assert all(integer_risks[110] > z for i,z in enumerate(integer_risks) if i != 110)
+    print("Integer seam extremes:", integer_risks[236].str(17), integer_risks[110].str(17))
+
+    # For fractional shift f, a seed at j+r changes address at f=r.
+    # Integer masses make the running updates exact up to one common,
+    # explicitly enclosed rounding error for the final normalized readings.
+    scale = 10**24
+    events = []
+    bins = [0]*512
+    total = arb(0)
+    end = floor_certified(5000*period.exp())
+    for n, weight in prime_power_atoms(5000, end):
+        position = 512*(arb(n)/5000).log()/period
+        cell = floor_certified(position)
+        phase = position-cell
+        assert phase > 0
+        rounded = floor_certified(weight*scale+arb(1)/2)
+        events.append((phase, cell, rounded))
+        bins[cell] += rounded
+        total += weight
+    events.sort(key=lambda event: float(event[0]))
+    assert all(x[0] < y[0] for x, y in zip(events, events[1:]))
+    # Rotation by 256 exchanges the two classes. Only half of the integer
+    # offsets can give distinct risks, also during a fractional rotation.
+    a, b = [[sum(bins[(j+c) % 512] for j in side) for c in range(256)] for side in sides]
+    low = min(min(a), min(b))
+    high = max(min(x,y) for x,y in zip(a,b))
+    changes = []
+    for cell in range(512):
+        effects = []
+        for c in range(256):
+            j = (cell-c) % 512
+            diff = [int((j-1) % 512 in side)-int(j in side) for side in sides]
+            if any(diff):
+                effects.append((c, *diff))
+        changes.append(effects)
+    for _, cell, rounded in events:
+        for c, da, db in changes[cell]:
+            a[c] += da*rounded
+            b[c] += db*rounded
+            risk = min(a[c], b[c])
+            low = min(low, risk)
+            high = max(high, risk)
+    def enclosure(value):
+        return arb(value, arb(len(events))/2)/(scale*total)
+    lower, upper = enclosure(low), enclosure(high)
+    assert arb("0.04171824001907742230") < lower < arb("0.04171824001907742232")
+    assert arb("0.04933971290795733212") < upper < arb("0.04933971290795733215")
+    print("Continuous seam extrema:", lower.str(19), upper.str(19))
+
+
+def verify_path_handedness(p_two, p_lower, address_order):
     """Compare a native word with its mirror using exact doubled quaternions."""
     from collections import Counter, deque
     from math import gcd
@@ -1344,24 +1476,28 @@ def verify_path_handedness(p_two, p_lower):
 
     # The same graph tracks forward and reverse projective products of a
     # Markov word. Equal indegrees certify stationarity of the uniform law.
-    start = (u, identity, identity)
-    distance = {start: 0}
-    indegrees = Counter()
-    todo = deque([start])
-    period = 0
-    while todo:
-        state = todo.popleft()
-        depth = distance[state]+1
-        for q in next_letters(state[0], 1):
-            target = step(state, q)
-            indegrees[target] += 1
-            if target not in distance:
-                distance[target] = depth
-                todo.append(target)
-            period = gcd(period, depth-distance[target])
+    def reachable_graph(start, allowed):
+        distance = {start: 0}
+        indegrees = Counter()
+        todo = deque([start])
+        graph_period = 0
+        while todo:
+            state = todo.popleft()
+            depth = distance[state]+1
+            for q in allowed(state[0]):
+                target = step(state, q)
+                indegrees[target] += 1
+                if target not in distance:
+                    distance[target] = depth
+                    todo.append(target)
+                graph_period = gcd(graph_period, depth-distance[target])
+        return distance, indegrees, graph_period
+
+    distance, indegrees, graph_period = reachable_graph(
+        (u, identity, identity), lambda last: next_letters(last, 1))
     assert len(distance) == 384 and set(indegrees.values()) == {4}
     assert all((q, q, q) in distance for q in letters)
-    assert period == 1
+    assert graph_period == 1
     differing = [s for s in distance if mismatch(s)]
     assert len(differing) == 48
     assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
@@ -1370,8 +1506,146 @@ def verify_path_handedness(p_two, p_lower):
     print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
     print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
 
+    # A signed cube isometry fixes the stationary fiber size. Each of the
+    # four possible preceding letters has exactly one predecessor per state.
+    assert set(Counter(state[0] for state in distance).values()) == {48}
+    assert set(Counter(state[0] for state in differing).values()) == {6}
+    predecessor_axes = {state: set() for state in distance}
+    for state in distance:
+        for target_axis in next_letters(state[0], 1):
+            predecessor_axes[step(state, target_axis)].add(state[0])
+    assert all(len(axes) == 4 for axes in predecessor_axes.values())
 
-def verify_hidden_reset():
+    # Compare missing steps starting at +++. With no holds all eight
+    # vertices remain reachable, but no reversed endpoint pair disagrees.
+    def flips_only(last):
+        return [q for q in next_letters(last, 1) if q != last]
+
+    # Adjacent letters multiply to a coordinate half-turn. In each pair
+    # (first, second), reversing the order cycles its axis by the parity
+    # of the first sign triple. All paired starts in a flip-only word have
+    # the same parity, so reversal acts by one automorphism of the Klein four.
+    for first in letters:
+        parity = first[1]*first[2]*first[3]
+        for second in flips_only(first):
+            forward = multiply(second, first)
+            reverse = multiply(first, second)
+            assert forward[0] == reverse[0] == 0
+            axis = forward[1:].index(2)
+            assert reverse[1:].index(2) == (axis+parity) % 3
+
+    def face_with_holds(last):
+        return [q for q in next_letters(last, 1) if q[3] == last[3]]
+
+    for allowed, vertices, states, cycle, count in (
+        (flips_only, 8, 32, 2, 0), (face_with_holds, 4, 192, 1, 24),
+    ):
+        rows, inc, graph_cycle = reachable_graph((u, u, u), allowed)
+        assert len({s[0] for s in rows}) == vertices and len(rows) == states
+        assert set(inc) == set(rows) and set(inc.values()) == {3}
+        observed = sum(mismatch(s) for s in rows)
+        assert graph_cycle == cycle and observed == count
+        print(allowed.__name__, "vertices, product states, mismatches:",
+              len({s[0] for s in rows}), len(rows), observed)
+
+    # Appending a whole block of three identical letters preserves both
+    # projective products, including at every boundary of a Fibonacci tail.
+    assert all(multiply(multiply(q, q), q) == identity for q in letters)
+
+    # Decode each of 512 equal log-phase cells into one of the four-letter
+    # words. The seed is hidden from the observer who sees only the Gram data.
+    from collections import defaultdict
+    from itertools import combinations
+    starts = [(1, *signs) for signs in product((1, -1), repeat=3)]
+    groups = defaultdict(lambda: defaultdict(list))
+    for index in range(512):
+        start_index, moves = divmod(index, 64)
+        letters_used = [starts[start_index]]
+        state = (letters_used[0], letters_used[0], letters_used[0])
+        digits = (moves//16, moves//4 % 4, moves % 4)
+        for coordinate in digits:
+            q = list(letters_used[-1])
+            if coordinate:
+                q[coordinate] *= -1
+            letters_used.append(tuple(q))
+            state = step(state, tuple(q))
+        key = tuple(sum(x*y for x, y in zip(v, w))
+                    for v, w in combinations(letters_used, 2))
+        groups[key][state[1][0]**2].append(index)
+        i, j, k = digits
+        assert mismatch(state) == (j == 0 and i != 0 and k != 0 and i != k)
+    assert len(groups) == 15
+    ambiguous, = [fiber for fiber in groups.values() if len(fiber) > 1]
+    assert set(ambiguous) == {0, 4} and all(len(side) == 24 for side in ambiguous.values())
+
+    cuts = [floor_certified(5000*(period*j/512).exp()) for j in range(513)]
+    prefix = weight_prefix(cuts)
+    total, sample_size = prefix[cuts[-1]]
+    assert sample_size == 39578
+    weights, counts = [], []
+    for outcome in (0, 4):
+        indices = ambiguous[outcome]
+        weights.append(sum((prefix[cuts[j+1]][0]-prefix[cuts[j]][0] for j in indices), arb(0))/total)
+        counts.append(sum(prefix[cuts[j+1]][1]-prefix[cuts[j]][1] for j in indices))
+    assert counts == [1858, 1912]
+    assert arb("0.04536428862434") < weights[0] < arb("0.04536428862435")
+    assert arb("0.04633008797141") < weights[1] < arb("0.04633008797142")
+    print("Four-letter prime address, ambiguous counts and masses (zero, one):",
+          counts, *(v.str(16) for v in weights))
+
+    # Partial summation for the von Mangoldt mass. Each eta bounds
+    # |psi(v)-v|/v at the corresponding cut for every scale X >= 10^12.
+    scale = arb(10**12)
+    width = period/512
+    def allowance(j, k):
+        a, b = scale*(j*width).exp(), scale*(k*width).exp()
+        la, lb = a.log(), b.log()
+        # Endpoint discrepancies plus the exact integral of log²(v)/v^(3/2).
+        return constant*((3*la**2+8*la+16)/a.sqrt() - (lb**2+8*lb+16)/b.sqrt())
+
+    side_errors = [sum((allowance(j, j+1) for j in ambiguous[outcome]), arb(0))
+                   for outcome in (0, 4)]
+    runs = []
+    for j in sorted(ambiguous[0]+ambiguous[4]):
+        if runs and runs[-1][1] == j:
+            runs[-1][1] = j+1
+        else:
+            runs.append([j, j+1])
+    assert Counter(k-j for j, k in runs) == {1: 16, 2: 16}
+    joint_error = sum((allowance(j, k) for j, k in runs), arb(0))
+    center = 24*width
+    total_error = allowance(0, 512)
+    lower = (center-max(side_errors))/(period+total_error)
+    # The smaller mass is bounded above by half the joint mass.
+    upper = (center+min(*side_errors, joint_error/2))/(period-total_error)
+    assert arb("0.04380423660") < lower < upper < arb("0.04893515429")
+    print("All-scale frozen-RH enclosure for the hidden prime-address error:",
+          lower.str(16), upper.str(16))
+
+
+    if address_order:
+        cell_mass = [(prefix[b][0]-prefix[a][0])/total for a,b in zip(cuts, cuts[1:])]
+        by_mass = sorted(range(512), key=lambda j: float(cell_mass[j]))
+        assert all(cell_mass[i] < cell_mass[j] for i,j in zip(by_mass, by_mass[1:]))
+        least = sum((cell_mass[i] for i in by_mass[:24]), arb(0))
+        assert arb("0.03321511765372010549") < least < arb("0.03321511765372010550")
+        print("Minimum over arbitrary address assignments:", least.str(23))
+        verify_heaviest_split(cell_mass, by_mass)
+        verify_seam_extrema(ambiguous, groups, cell_mass)
+
+        # Under any relabeling and seam shift a union of k cells has at most
+        # k+1 components on this fixed turn, with total log width k*width.
+        eta = constant*scale.log()**2/scale.sqrt()
+        def shifted_error(k):
+            return (2*(k+1)+k*width)*eta
+        uniform_lower = (center-shifted_error(24))/(period+total_error)
+        uniform_upper = (center+shifted_error(48)/2)/(period-total_error)
+        assert arb("0.03951158269") < uniform_lower < uniform_upper < arb("0.05409882838")
+        print("All seams and assignments, frozen-RH enclosure:",
+              uniform_lower.str(16), uniform_upper.str(16))
+
+
+def verify_hidden_reset(address_order=False):
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
 
@@ -1460,7 +1734,100 @@ def verify_hidden_reset():
     verify_spectral_residue(p_two, both_lower)
     verify_coherent_queries(p_two, both_lower)
     verify_axis_drift(p_two, both_lower)
-    verify_path_handedness(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower, address_order)
+
+
+def verify_midpoint_gate():
+    """Compare passive and controlled readouts on the same held coordinate axis."""
+    from itertools import combinations
+
+    axes = range(3)
+    signs = list(product((1, -1), repeat=3))
+    # Only the three starting signs and the first move affect this experiment.
+    cuts = [floor_certified(5000*(period*j/32).exp()) for j in range(33)]
+    prefix = weight_prefix(cuts)
+    total, sample_count = prefix[cuts[-1]]
+    assert sample_count == 39578
+    mass = [(prefix[v][0]-prefix[u][0])/total for u,v in zip(cuts,cuts[1:])]
+    active = sum(mass[4*i+k+1] for i in range(8) for k in axes)
+    d = [sum(s[k]*mass[4*i+k+1] for i,s in enumerate(signs)) for k in axes]
+    single = sum(v*v for v in d).sqrt()
+    controlled = sum(abs(v) for v in d)
+    assert arb("0.00241942008758") < single < arb("0.00241942008760")
+    assert arb("0.00392160276689") < controlled < arb("0.00392160276690")
+    assert arb("0.75013729078900") < active < arb("0.75013729078901")
+    print("Held axes, normalized signed mass differences:", *(v.str(16) for v in d))
+    print("One call, controlled pair, known signed directions:",
+          single.str(16), controlled.str(16), active.str(16))
+    print("Fixed calibrated gate with a single spin:", (controlled-min(abs(v) for v in d)).str(16))
+
+    # Doubled rational coordinates of q b q for b a native half-unit.
+    for s in signs:
+        midpoint = (1, *s)
+        accept = (-1, *s)
+        rejected = []
+        for k in axes:
+            for h in (1, -1):
+                after = list(midpoint)
+                after[0] = -h*s[k]*midpoint[1+k]
+                after[k+1] = h*s[k]*midpoint[0]
+                overlap = sum(a*b for a,b in zip(after, accept))
+                if h == 1:
+                    assert tuple(after) == accept and overlap == 4
+                else:
+                    assert overlap == 0
+                    rejected.append(after)
+        assert all(sum(x*y for x,y in zip(u,v)) == 0 for u,v in combinations(rejected, 2))
+
+    # A flag given before the move picks one of K calibrated sign frames.
+    # Optimize the source-dependent Hamming cost over all native codebooks.
+    def frontier(weights):
+        from functools import reduce
+        def minimum(items):
+            return reduce(arb.min, items) if isinstance(weights[0], arb) else min(items)
+        costs = [[sum((weights[4*i+k+1] for k in axes if u[k] != v[k]), 0*weights[0])
+                  for v in signs] for i,u in enumerate(signs)]
+        activity = sum(weights[4*i+k+1] for i in range(8) for k in axes)
+        values = []
+        for k in range(1,9):
+            loss = minimum(sum(minimum(row[c] for c in centers) for row in costs)
+                       for centers in combinations(range(8), k))
+            values.append(activity-2*loss)
+        return values
+
+    uniform = frontier([Fraction(1,32)]*32)
+    finite = frontier(mass)
+    assert uniform == [Fraction(x,16) for x in (0,6,7,8,9,10,11,12)]
+    assert arb("0.37940067716216") < finite[1] < arb("0.37940067716218")
+    assert all(x < y for x,y in zip(finite,finite[1:]))
+    print("Uniform early-flag distinguishability by number of messages:", list(map(str,uniform)))
+    print("Prime-weighted early-flag distinguishability:", *(x.str(15) for x in finite))
+
+    # Partial summation for a step function. Shared endpoints contribute
+    # exactly the jump of its coefficient, also at the boundaries of the turn.
+    scale = arb(10**12)
+    endpoints = [scale*(j*period/32).exp() for j in range(33)]
+    eta = [constant*t.log()**2/t.sqrt() for t in endpoints]
+    primitive = [2*constant*(t.log()**2+4*t.log()+8)/t.sqrt() for t in endpoints]
+    interiors = [a-b for a,b in zip(primitive, primitive[1:])]
+    denominator = period-eta[0]-eta[-1]-sum(interiors)
+    assert denominator > 0
+    def signed_error(factors):
+        jumps = [a-b for a,b in zip([0]+factors, factors+[0])]
+        error = sum(abs(v)*e for v,e in zip(jumps,eta))
+        error += sum(abs(v)*e for v,e in zip(factors,interiors))
+        return error/denominator
+
+    bounds = []
+    for frame in signs:
+        factors = [v[k]*frame[k] if k >= 0 else 0 for v in signs for k in (-1,0,1,2)]
+        bounds.append(signed_error(factors))
+    upper = max(bounds, key=float)
+    assert all(bound < arb("0.00226783866") for bound in bounds)
+    print("Frozen-RH upper bound for the unrevealed controlled pair:", upper.str(16))
+    activity_error = signed_error([-3,1,1,1]*8)/4
+    assert activity_error < arb("0.00120224383")
+    print("Frozen-RH upper bound for |active mass - 3/4|:", activity_error.str(16))
 
 
 if __name__ == "__main__":
@@ -1488,11 +1855,17 @@ if __name__ == "__main__":
                        help="recover return-clock offsets from anonymous ensemble readings")
     modes.add_argument("--hidden-reset", action="store_true",
                        help="compare scalar and paired clock readings under uniform initial directions")
+    modes.add_argument("--address-order", action="store_true",
+                       help="certify prime-weighted errors under moving seams and address reassignments")
+    modes.add_argument("--midpoint-gate", action="store_true",
+                       help="compare a held-axis quarter turn with two calls and a midpoint gate")
     args = parser.parse_args()
-    if args.native_references:
+    if args.midpoint_gate:
+        verify_midpoint_gate()
+    elif args.native_references:
         verify_native_references()
-    elif args.hidden_reset:
-        verify_hidden_reset()
+    elif args.hidden_reset or args.address_order:
+        verify_hidden_reset(args.address_order)
     elif args.untagged_clock:
         verify_untagged_clock()
     elif args.midpoint_boundary:
