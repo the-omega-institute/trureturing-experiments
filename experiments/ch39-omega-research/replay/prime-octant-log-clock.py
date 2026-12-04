@@ -2057,6 +2057,35 @@ def verify_heralded_loss():
               "preparations, sign risk < 0.04, overrun risk < 0.01")
 
 
+def verify_loss_timing():
+    """Find the smallest hard caps for timing-only decisions at one percent loss."""
+    target = Fraction(1, 20)
+    perfect = 1
+    while Fraction(99, 100)**perfect/2 > target:
+        perfect += 1
+    assert Fraction(99, 100)**(perfect-1)/2 > target
+    print("Perfect mark: minimum attempted passes", perfect)
+
+    # On the positive orientation the corrected score increment is +1, -1 or 0
+    # with probabilities 3/400, 1/400 and 396/400. The tie receives half credit.
+    # returns stores 400**n times P(score=0); error stores 2*400**n times risk.
+    returns_previous, returns = 0, 1
+    denominator, error = 2, 1
+    n = 0
+    while 20*error > denominator:
+        last_risk = Fraction(error, denominator)
+        error = 400*error - 2*returns
+        denominator *= 400
+        numerator = (2*n+1)*396*returns - n*(396**2-12)*returns_previous
+        next_returns, remainder = divmod(numerator, n+1)
+        assert remainder == 0
+        returns_previous, returns = returns, next_returns
+        n += 1
+    assert last_risk > target >= Fraction(error, denominator)
+    print("Three-quarter accurate mark: minimum attempted passes", n,
+          "previous and current risks", float(last_risk), float(Fraction(error, denominator)))
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2334,8 +2363,12 @@ if __name__ == "__main__":
                        help="price octant traversals for shared and independently sampled phases")
     modes.add_argument("--heralded-loss", action="store_true",
                        help="price attempted traversals with immediate loss heralds")
+    modes.add_argument("--loss-timing", action="store_true",
+                       help="check exact risk thresholds for within-pass loss timing")
     args = parser.parse_args()
-    if args.heralded_loss:
+    if args.loss_timing:
+        verify_loss_timing()
+    elif args.heralded_loss:
         verify_heralded_loss()
     elif args.spectral_cost:
         verify_spectral_cost()
