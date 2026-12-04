@@ -1184,6 +1184,51 @@ def verify_octant_probe_count(depths, gap):
     print("Native retained gates by number of unchanged diagonal octants:", sorted(counts.items()))
 
 
+def verify_coherent_queries(p_two, p_lower):
+    """Check the coherent block probabilities on the massive rotation band."""
+    # Coefficients of T_m(1+10*z/3) from the Chebyshev differential equation.
+    def branch_weights(m):
+        weights = [Fraction(1)]
+        for k in range(m):
+            ratio = Fraction(10*(m*m-k*k), 3*(k+1)*(2*k+1))
+            weights.append(weights[-1]*ratio)
+        total = sum(weights)
+        return [w/total for w in weights]
+
+    w2 = branch_weights(1)
+    w4 = branch_weights(2)
+    assert w2 == [Fraction(i, 13) for i in (3, 10)]
+    assert w4 == [Fraction(i, 329) for i in (9, 120, 200)]
+
+    def overlap(weights, z):
+        return sum(w*z**k for k, w in enumerate(weights))
+
+    for weights in (w2, w4):
+        assert overlap(weights, 1) == 1 and all(w > 0 for w in weights)
+    extremum = Fraction(9, 329)
+    contacts = [Fraction(-3, 5), Fraction(-3, 10), Fraction(0)]
+    assert [overlap(w4, z) for z in contacts] == [extremum, -extremum, extremum]
+    false_accept = extremum**2
+    assert false_accept == Fraction(81, 108241)
+
+    # The third-call filter alternates at the endpoints in squared fidelity y.
+    lo, hi = arb(1)/5, arb(1)/2
+    root = lo+hi-(lo*hi).sqrt()
+    def three_call_overlap(y):
+        return y.sqrt()*(y-root)/(1-root)
+    assert (three_call_overlap(lo)+three_call_overlap(hi)).contains(0)
+    assert 0 < root < hi and root/3 < lo
+    three_call_error = three_call_overlap(hi)**2
+    assert arb("0.01778718652965") < three_call_error < arb("0.01778718652966")
+    assert false_accept < Fraction(1, 100)
+    weighted = p_two*false_accept.numerator/false_accept.denominator
+    assert arb("0.00006744903695") < weighted < arb("0.00006744903696")
+    assert p_lower*false_accept.numerator/false_accept.denominator > arb("0.00006727129")
+    print("Worst massive acceptance with three and four coherent calls:",
+          three_call_error.str(16), false_accept)
+    print("Four-call mean only, prime-weighted supremal residue gap:", weighted.str(16))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1271,6 +1316,7 @@ def verify_hidden_reset():
     pair_lower = both_lower*(3*both_lower+early_lower+3*late_lower)/8
     verify_shared_calibration(weights, both_lower, pair_lower)
     verify_spectral_residue(p_two, both_lower)
+    verify_coherent_queries(p_two, both_lower)
 
 
 if __name__ == "__main__":
