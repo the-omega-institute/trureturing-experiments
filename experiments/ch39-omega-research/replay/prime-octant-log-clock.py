@@ -1927,6 +1927,60 @@ def verify_coherent_addresses():
     assert gain*max(corner, central) < threshold
 
 
+def majority_error(n, margin):
+    """Enclose a binomial left tail by a positive sum and a geometric remainder."""
+    assert n % 2 == 1 and 0 < margin < 1
+    p = (1+margin)/2
+    q = 1-p
+    k = n//2
+    log_term = (arb(n+1).lgamma()-arb(k+1).lgamma()-arb(n-k+1).lgamma()
+                +k*p.log()+(n-k)*q.log())
+    term = log_term.exp()
+    total = term
+    while k:
+        ratio = arb(k)*q/((n-k+1)*p)
+        remainder = term*ratio/(1-ratio)
+        if remainder < arb("1e-16"):
+            return total.union(total+remainder)
+        term *= ratio
+        total += term
+        k -= 1
+    return total
+
+def verify_eraser_shots():
+    """Bound orientation errors for counting detections and for coherent echo pairs."""
+    margin = arb(21941)/5000000
+    threshold = arb(1)/20
+    count = 140501
+    previous = majority_error(count-2, margin)
+    current = majority_error(count, margin)
+    assert previous > threshold and current < threshold
+    rate = arb(3061)/100000
+    proposals = 4700000
+    mean = proposals*rate
+    shortage = (-(mean-count)**2/(2*mean)).exp()
+    assert mean > count and current+shortage < threshold
+    print("Majority errors at", count-2, "and", count, previous.str(17), current.str(17))
+    print("Expected proposals at the admission floor:", (count/rate).str(17),
+          "shortage bound at", proposals, shortage.str(12))
+
+    corner, central = repeated_frame_tangents(2)
+    delta = corner.atan()-central.atan()
+    reference = root_reference_phase().sin()
+    visibility = arb("0.99981")
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    assert visibility*coherence*reference*delta.sin() > margin
+    echoes = floor_certified(arb.pi()/(4*delta)+arb(1)/2)
+    assert echoes == 120
+    for name, gain, trials in (("Same zero within each pair", arb(1), 5),
+                               ("Independent zero on every traversal", coherence**(2*echoes), 19)):
+        contrast = visibility*gain*reference*(2*echoes*delta).sin()
+        risk = majority_error(trials, contrast)
+        assert risk < threshold
+        print(name, echoes, "echoes per trial,",
+              trials, "trials, error envelope", risk.str(14))
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2198,8 +2252,12 @@ if __name__ == "__main__":
                        help="check parent-frame octant phase decay and orientation resolution")
     modes.add_argument("--coherent-addresses", action="store_true",
                        help="compare two coherent octant addresses using prime-weighted intensities")
+    modes.add_argument("--eraser-shots", action="store_true",
+                       help="certify orientation trial counts and phase-swap echo budgets")
     args = parser.parse_args()
-    if args.coherent_addresses:
+    if args.eraser_shots:
+        verify_eraser_shots()
+    elif args.coherent_addresses:
         verify_coherent_addresses()
     elif args.frame_signals:
         verify_frame_signals()
