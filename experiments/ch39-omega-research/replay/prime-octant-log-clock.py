@@ -8883,6 +8883,106 @@ def verify_registered_ray_gaps(children):
           "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
 
 
+def verify_hidden_pivot_readout(children,prime_power_atoms,floor_certified):
+    from fractions import Fraction as Q
+    from math import comb
+    from flint import arb,ctx
+
+    def dot(a,b):
+        return sum(i*j for i,j in zip(a,b))
+
+    def cells(matrix):
+        a,b,c=[tuple(int(matrix[i,j]) for i in range(3)) for j in range(3)]
+        u=tuple(i+j for i,j in zip(a,b))
+        aa,bb=dot(a,a),dot(b,b)
+        ab=dot(a,b)
+        sqA,sqB=arb(aa).sqrt(),arb(bb).sqrt()
+        alpha,beta,gamma=dot(u,u),dot(u,c),dot(c,c)
+        det=int(matrix.det())
+        k=1+ab/(sqA*sqB)
+        normrow=k*(k+2)
+        factor=arb(det**2)/(aa*bb-ab**2)
+        def reading(t):
+            v=tuple(i+t*j for i,j in zip(u,c))
+            norm=arb(dot(v,v)).sqrt()
+            first=k+(dot(a,v)/sqA+dot(b,v)/sqB)/norm
+            second=t*det/(sqA*sqB*norm)
+            h=(first**2+second**2)/(2*normrow)
+            F=(first+second)**2/(2*(first**2+second**2))
+            x=factor*(t/norm)**2
+            assert h>=k/(2*(k+2)) and h<1
+            return x,h,F
+        def curve(x):
+            t=alpha/((beta**2+alpha*(factor/x-gamma)).sqrt()-beta)
+            return reading(t)[2]
+        return reading,curve
+
+    with ctx.workprec(152):
+        for w in ((0,0,0),(0,1,2)):
+            matrix=children[w[0]]*children[w[1]]*children[w[2]]
+            reading,curve=cells(matrix)
+            low=reading(arb(1)/2)
+            high=reading(arb(2))
+            for k in [16,128]:
+                program=[]
+                for j in range(k+1):
+                    z=arb(j)/k
+                    # Each count has one t-independent response; clamp to the enlarged window.
+                    if z<low[0]:
+                        value=low[2]
+                    elif z>high[0]:
+                        value=high[2]
+                    else:
+                        value=curve(z)
+                    program.append(value)
+                x,h,ideal=reading(arb(5)/4)
+                mean=sum(comb(k,j)*x**j*(1-x)**(k-j)*v for j,v in enumerate(program))
+                print('Hidden bare pivot', ''.join(map(str,w)),k,'binary normal probes: mean',mean.str(12),'target',ideal.str(12))
+            G=(arb(16385)/16384)**4096
+            for X in (4096,65536):
+                mass=marked=success=joint=path=ref=detour=arb(0)
+                for atom,raw in prime_power_atoms(X,floor_certified(X*G)):
+                    weight=atom*raw
+                    x,h,F=reading(arb(atom)/X)
+                    mass+=weight
+                    marked+=weight*F
+                    success+=weight*h
+                    joint+=weight*h*F
+                    # Relative drift has cosine 1-2*x at this atom.
+                    y=(2*F-1)/(1+(1-(2*F-1)**2).sqrt())
+                    cosine=1/(1+y*y).sqrt()
+                    flag=(1-cosine)/4
+                    control=x/2
+                    observed=flag+cosine*control
+                    assert observed-control<=flag<=observed
+                    path+=weight*flag
+                    ref+=weight*control
+                    detour+=weight*observed
+                naive=joint/success
+                target=marked/mass
+                correction=naive-target
+                assert not correction.contains(0)
+                assert detour-ref<=path<=detour
+                print('Direct versus detour prime window',X,''.join(map(str,w)),'ideal swap flag',(path/mass).str(12),'raw total',path.str(12))
+                print('Coherent pivot rail',X,''.join(map(str,w)),'target',target.str(12),'herald mean',(success/mass).str(12),'fresh-atom selection bias',correction.str(10))
+    # Root a=e1, b=e2 and oriented rational pivot (2,2,1)/3.
+    # T/2 is a rational contraction (largest row length sqrt(3)/2).
+    first,second=Q(1)+Q(4,3),Q(1,3)
+    h=(first**2+second**2)/8
+    prob=(first+second)**2/(2*(first**2+second**2))
+    assert h==Q(25,36) and prob==Q(16,25)
+    # Same endpoints, direct versus detour (distinct from the two orientations).
+    with ctx.workprec(148):
+        cosine=arb(7)/arb(50).sqrt()
+        distance=((1-cosine)/2).sqrt()
+        success=(1+distance)/2
+        flag=(1-cosine)/4
+        assert Q(2,3)**2-(1-Q(2,3)**2)==Q(-1,9)
+        assert 0<flag<distance and (distance**2-2*flag).contains(0)
+        print('Root direct versus two-leg arc: calibrated success',success.str(13),'common-phase swap flag',flag.str(13))
+    print('Root coherent pivot [2:2:1]: rational herald 25/36, conditional success 16/25.')
+
+
 def verify_inherited_berry_density(children):
     from collections import Counter
     from fractions import Fraction
@@ -9158,6 +9258,7 @@ def verify_frame_signals():
     verify_inherited_berry_density(children)
     verify_octant_rational_probabilities(children)
     verify_inherited_prime_direction(children, prime_power_atoms, floor_certified)
+    verify_hidden_pivot_readout(children, prime_power_atoms, floor_certified)
     counts = Counter()
     mixed_minors = {}
     for word in product(range(4), repeat=3):
