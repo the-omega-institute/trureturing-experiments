@@ -134,7 +134,7 @@ private theorem literalLaplace_reflectedEndpoint {R : ℝ} (hR : 0 ≤ R) (a : �
             rw [ha, Real.exp_add, Complex.ofReal_mul, mul_assoc]
           simp_rw [hp, intervalIntegral.integral_const_mul]
 
-private theorem weightedImageMoment_eq {R : ℝ} (hR : 0 ≤ R) (sign : ℝ)
+theorem weightedImageMoment_eq {R : ℝ} (hR : 0 ≤ R) (sign : ℝ)
     (hsign : sign ^ 2 = 1) (f : ℝ → ℂ)
     (supported : ∀ x ∉ Ioo (-R) R, f x = 0) (n : ℕ) :
     correctionMoment (2 * R) sign (fun u : ℝ => f (R - u)) n =

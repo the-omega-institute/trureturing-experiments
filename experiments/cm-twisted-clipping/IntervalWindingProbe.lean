@@ -1,5 +1,6 @@
 import GammaProbe
 import EndpointHankelProbe
+import WeightedHankelProbe
 
 /-!
 # Integrated Gamma correction on square-integrable interval tests
@@ -88,3 +89,56 @@ theorem intervalImageIntegrals_hankel_bounds {radius : ℝ} (hr : 0 < radius)
   · exact ⟨hms, hm₁, hm₂.trans (mul_le_mul_of_nonneg_right upperScalar Hnonnegative)⟩
 
 #print axioms intervalImageIntegrals_hankel_bounds
+
+theorem matchedIntervalImageSum_eq_weightedHankel {radius : ℝ} (hr : 0 < radius)
+    (sign : ℝ) (hsign : sign = 1 ∨ sign = -1) (f : ℝ → ℂ)
+    (hf : MemLp f 2 volume) (supported : ∀ x ∉ Ioo (-radius) radius, f x = 0)
+    (reflection : ∀ᵐ x ∂volume, f (-x) = (sign : ℂ) * f x) :
+    let u (s : ℝ) := f (radius - s)
+    let w (n : ℕ) := 2 / (1 - sign * Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)))
+    let K (t : ℝ) := ∑' n : ℕ, w n * Real.exp (-((1 / 2 : ℝ) + n) * t)
+    let F (z : ℝ × ℝ) : ℂ := (K (z.1 + z.2) : ℂ) * (star (u z.1) * u z.2)
+    Integrable F (halfline.prod halfline) ∧
+      (∫ z : ℝ × ℝ, F z ∂halfline.prod halfline).re =
+      ∑' n : ℕ,
+        let a : ℝ := 1 / 2 + n
+        let q := Real.exp (-a * (2 * radius))
+        let c := windingCoefficientProbe q (sign : ℂ)
+        (∫ x : ℝ in -radius..radius, star (f x) * (∫ y : ℝ in -radius..radius,
+          (c * (Real.exp (a * (x - y)) : ℂ) +
+            star c * (Real.exp ((-a) * (x - y)) : ℂ)) * f y)).re := by
+  dsimp only
+  let u (s : ℝ) := f (radius - s)
+  let w (n : ℕ) := 2 / (1 - sign * Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)))
+  have hu : MemLp u 2 halfline := by
+    have h := (measurePreserving_add_left (volume : Measure ℝ) radius).comp
+      (Measure.measurePreserving_neg (volume : Measure ℝ))
+    simpa only [u, Function.comp_def, sub_eq_add_neg] using
+      (hf.comp_measurePreserving h).restrict (Ioi (0 : ℝ))
+  have hsignAbs : |sign| = 1 := by rcases hsign with rfl | rfl <;> norm_num
+  have hsignSq : sign ^ 2 = 1 := by rcases hsign with rfl | rfl <;> norm_num
+  have hw (n : ℕ) : |w n| ≤ 2 / (1 - Real.exp (-radius)) := by
+    have hexp : Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)) ≤ Real.exp (-radius) := by
+      apply Real.exp_le_exp.mpr
+      nlinarith [mul_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n) hr.le]
+    have hq : Real.exp (-radius) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+    have he : sign * Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)) ≤ Real.exp (-radius) := by
+      calc
+        _ ≤ |sign| * Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)) :=
+          mul_le_mul_of_nonneg_right (le_abs_self _) (Real.exp_pos _).le
+        _ ≤ _ := by simpa only [hsignAbs, one_mul] using hexp
+    have hd : 0 < 1 - sign * Real.exp (-((1 / 2 : ℝ) + n) * (2 * radius)) := by linarith
+    dsimp [w]
+    rw [abs_of_pos (div_pos (by norm_num) hd)]
+    exact div_le_div_of_nonneg_left (by norm_num) (by linarith) (by linarith)
+  obtain ⟨hi, hsum⟩ := weightedHankel_integral_hasSum w hw u hu
+  refine ⟨hi, ?_⟩
+  have hm := Complex.reCLM.hasSum hsum
+  simp only [Complex.reCLM_apply, Complex.ofReal_re] at hm
+  rw [← hm.tsum_eq]
+  apply tsum_congr
+  intro n
+  rw [imageTerm_re_eq hr sign f hf reflection n]
+  exact weightedImageMoment_eq hr.le sign hsignSq f supported n
+
+#print axioms matchedIntervalImageSum_eq_weightedHankel
