@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic
 
 open Complex
@@ -129,3 +130,38 @@ theorem windingMomentPairNonnegativeProbe {q : ℝ} {twist moment reflectedMomen
     (Complex.normSq_nonneg _)
 
 #print axioms windingMomentPairNonnegativeProbe
+
+noncomputable def exponentialMomentProbe (radius exponent : ℝ) (f : ℝ → ℂ) : ℂ :=
+  ∫ x : ℝ in -radius..radius, (↑(Real.exp (exponent * x)) : ℂ) * f x
+
+theorem exponentialMomentProbe_reflect {radius exponent parity : ℝ} {f : ℝ → ℂ}
+    (pointwiseReflection : ∀ x, f (-x) = (parity : ℂ) * f x) :
+    exponentialMomentProbe radius (-exponent) f =
+      (parity : ℂ) * exponentialMomentProbe radius exponent f := by
+  unfold exponentialMomentProbe
+  have change_variables := intervalIntegral.integral_comp_neg
+    (f := fun x : ℝ => (↑(Real.exp ((-exponent) * x)) : ℂ) * f x)
+    (a := -radius) (b := radius)
+  rw [neg_neg] at change_variables
+  rw [← change_variables]
+  have integrand (x : ℝ) :
+      (↑(Real.exp ((-exponent) * (-x))) : ℂ) * f (-x) =
+      (parity : ℂ) * ((↑(Real.exp (exponent * x)) : ℂ) * f x) := by
+    rw [neg_mul_neg, pointwiseReflection]
+    ring
+  simp_rw [integrand, intervalIntegral.integral_const_mul]
+
+theorem windingMomentReflectionProbe {radius exponent q parity : ℝ}
+    {f : ℝ → ℂ} {twist : ℂ}
+    (q_pos : 0 < q) (q_lt_one : q < 1) (unit_twist : ‖twist‖ = 1)
+    (pointwiseReflection : ∀ x, f (-x) = (parity : ℂ) * f x)
+    (allowed : 0 ≤ parity * (twist.re - q)) :
+    0 ≤ (windingCoefficientProbe q twist * star (exponentialMomentProbe radius exponent f) *
+        exponentialMomentProbe radius (-exponent) f +
+      star (windingCoefficientProbe q twist) *
+        star (exponentialMomentProbe radius (-exponent) f) *
+        exponentialMomentProbe radius exponent f).re :=
+  windingMomentPairNonnegativeProbe q_pos q_lt_one unit_twist
+    (exponentialMomentProbe_reflect pointwiseReflection) allowed
+
+#print axioms windingMomentReflectionProbe
