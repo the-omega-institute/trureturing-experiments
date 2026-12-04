@@ -2085,6 +2085,23 @@ def verify_loss_timing():
     print("Three-quarter accurate mark: minimum attempted passes", n,
           "previous and current risks", float(last_risk), float(Fraction(error, denominator)))
 
+    # Largest single-copy timing bias with orientation supplied only by the phase.
+    corner, central = repeated_frame_tangents(64)
+    trace_distance = (corner.atan()-central.atan()).sin()
+    overlap = (1-trace_distance**2).sqrt()
+    gap = trace_distance**2/(1+overlap)
+    mark_rate = arb(1)/100
+    gap_per_mark = gap/mark_rate
+    assert 0 < gap_per_mark < 1
+    filtered_bias = (gap_per_mark*(2-gap_per_mark)).sqrt()
+    efficiency_at_half_bias = gap/(1-(arb(3)/4).sqrt())
+    assert trace_distance < arb("0.000006782") and filtered_bias < arb("0.000067816")
+    assert arb("1.71636e-10") < efficiency_at_half_bias < arb("1.71638e-10")
+    print("Depth 64 pure-state limits, scalar survival and unrestricted filter:",
+          trace_distance.str(16), filtered_bias.str(16))
+    print("Largest half-bias mark probability:", efficiency_at_half_bias.str(16))
+
+
 
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
