@@ -1,0 +1,19 @@
+[
+  {
+    "command": [
+      "clang++",
+      "-std=c++17",
+      "-O3",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-block-square.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-block-square"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "In file included from /Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-block-square.cpp:4:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/algorithm:2057:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/atomic:607:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__atomic/atomic_flag.h:20:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support.h:112:\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:18:10: error: 'pthread.h' file not found with <angled> include; use \"quotes\" instead\n   18 | #include <pthread.h>\n      |          ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:19:10: fatal error: 'sched.h' file not found\n   19 | #include <sched.h>\n      |          ^~~~~~~~~\n2 errors generated.\n",
+    "seconds": 2.205294458,
+    "source_sha256": "5ac15c419eee16ea9357ef4df6475082b7440c337e35e6ef8b518381326d0266"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=529..544; unchanged fixed manuscript",
+  "base": "6e80ccfec6826920098954a6fcede83f9ce9d9d5",
+  "branch": "docs/rh-ar-rh11-r204-1205-033447",
+  "book_check_exit_code": 0,
+  "book_check_seconds": 1410.3994449999882,
+  "book_check_inputs": 389,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "page_lines": {
+    "zh": 1000,
+    "en": 1000
+  },
+  "new_band_mixed_lower": "253404483161449/43008000000000",
+  "new_band_simple_floor": "23/4",
+  "new_band_bottleneck": 529,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 6116352,
+  "remaining_positive_low_blocks": 149455,
+  "arithmetic_guard_sha256": "e0154c9633e3de5e9b4982b69efa4c80032878f15c7f3ac9b3ef523ab363fc66",
+  "book_check_receipt_sha256": "9326d49915020129aca79f77d35801b299854f8f7a68f5d6b497b9f61d9e407c",
+  "mathematical_note_sha256": "66efd94e0a1f892bbd051147aa540da4a59c36e68002b43966fb7f5f3f2d7e14",
+  "static_review_sha256": "67187dde04c718edf38702e69c24200143d1bc734df9f1d8cded5c6cacdc00f2",
+  "original_sdk_failure_preserved": true,
+  "successful_coefficients_reused": true,
+  "numerical_cleanup_sha256": "2d3883cb1ea8d9e7324a69f7ea0ed0fdd79ecf5054053a1aeed74a065812d0eb",
+  "experiment_725_merge": "6fe5ebbeda4241a73668cbd4f4f55a308076d8c3",
+  "book_7534_merge": "86a869650f4778c5459f6a12da15128d391b9d15",
+  "guard_sha256": "be586f10c92fb33bd49b67c24932bf367ebfb1a97c036453bb458510479af0ac",
+  "lean_verification": false,
+  "independent_full_audit": false,
+  "pages_acceptance": false
+}

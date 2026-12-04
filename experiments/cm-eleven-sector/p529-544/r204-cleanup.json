@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "owned_numerical_jobs_active": [],
+  "rounded_matrices_remaining": [],
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "1fc9a6f82ee2e5e5b40091e044ca02fde4fb7dd754ef2ecc470cdcbc71352119"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-block-square",
+      "bytes": 37856,
+      "sha256": "3b16d366eb1c84e878a309f413bed3a0a7efe399e78288bd7829b8d8437b8ede"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r204-fourth-power",
+      "bytes": 39696,
+      "sha256": "d95dcc412b012f1b4ab7f46b7c857e4c25b12eabd661025e84240d75c0fca023"
+    }
+  ],
+  "scientific_sources_and_compact_receipts_preserved": true,
+  "logical_bytes_not_physical_release": true,
+  "book_check_exit_code": 0,
+  "all_owned_jobs_ended": true,
+  "core_worktree_retained_for_continuing_lane": true,
+  "extra_worktrees_created": 0,
+  "df": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   819Gi    25Gi    98%     14M  265M    5%   /System/Volumes/Data\n"
+}
