@@ -2,11 +2,13 @@
 
 Run python3 robin-blueprint-period-sieve.py. The sentinel is 1, the initial
 vertex offset is 0. The raw-endpoint certificate covers periods up to five.
-For periods one and two it also covers all arithmetic zero extensions. In
+The zero-extension certificate covers periods one and two by default. Pass
+--three-frame-rays to include the complete three-frame search. In
 both cases the strict Robin inequality is asserted for addresses above 5040.
 Hertlein's Theorems 1 and 2 and Axler's Theorem 3 give the necessary divisors.
 """
 
+import argparse
 from itertools import product
 from math import gcd
 
@@ -110,6 +112,11 @@ def certify(length, words, primes, *, zero_extensions=False):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--three-frame-rays", action="store_true",
+                        help="also check every three-frame word and all its arithmetic zero extensions")
+    options = parser.parse_args()
+
     # For shorter periods the cyclic substring forces the all-21 word.
     # Its arithmetic digits are all zero, so every endpoint is a power of 2.
     assert arithmetic_period((21,)) == [0]
@@ -121,3 +128,5 @@ if __name__ == "__main__":
     # every word and phase, even those with small 2-adic valuation.
     for length, primes in ((1, PRIMES[:5]), (2, PRIMES + (29,))):
         certify(length, product(range(64), repeat=length), primes, zero_extensions=True)
+    if options.three_frame_rays:
+        certify(3, product(range(64), repeat=3), PRIMES + (29, 31), zero_extensions=True)

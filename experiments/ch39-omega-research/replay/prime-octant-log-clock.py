@@ -5000,6 +5000,121 @@ def verify_octarcon_purity_settings():
     print('Octarcon real purity: 35 clock means, 7 diagonal and 28 off-diagonal. Within 30 Pauli contexts, five cover at most 31; six cover all 35.')
 
 
+def verify_octant_dephasing():
+    from fractions import Fraction as Q
+    from itertools import product
+    from flint import fmpq_mat
+
+    signs=[(1,)+v for v in product((-1,1),repeat=3)]
+    frame=fmpq_mat(signs)
+    proj=frame*frame.transpose()/8
+    assert proj*proj==proj
+    def diagonal(v):
+        return fmpq_mat([[t if i==j else 0 for j in range(len(v))] for i,t in enumerate(v)])
+    def trace(m):
+        return sum(m[i,i] for i in range(m.nrows()))
+    def test_symmetric(sigma):
+        rho=frame*sigma*frame.transpose()/8
+        diag=diagonal([rho[i,i] for i in range(8)])
+        compressed=frame.transpose()*diag*frame/8
+        expected=fmpq_mat([[trace(sigma)/8 if i==j else sigma[i,j]/4 for j in range(4)] for i in range(4)])
+        assert compressed==expected and trace(compressed)==trace(sigma)/2
+        assert trace(proj*diag)==trace(sigma)/2 and trace(proj*rho)==trace(sigma)
+        d=trace(diag*diag)
+        assert d==trace(sigma)**2/8+sum(sigma[i,j]**2 for i in range(4) for j in range(i))/2
+        return diag,d
+    # An oriented rational Berry pivot [2:2:1] gives quaternion rays [7:±1:0:0].
+    from math import gcd
+    for a in range(2,65):
+        for b in range(1,a):
+            if gcd(a,b)!=1:
+                continue
+            norm=a*a+b*b
+            odd=norm//2 if norm%2==0 else norm
+            excess=Q(2*a*a*b*b*(a*a-b*b)**2,norm**4)
+            probability=Q(1,8)+excess
+            assert excess.denominator==odd**4 and excess.numerator%8==0
+            assert probability.denominator==8*odd**4
+    assert Q(1,8)+Q(64800,41**4)==Q(3344161,22606088)
+    populations=[]
+    for rotation in (-1,1):
+        ray=fmpq_mat([[7],[rotation],[0],[0]])
+        diag,_=test_symmetric(ray*ray.transpose()/50)
+        populations.append([diag[s,s] for s in range(8)])
+    tv=sum(abs(a-b) for a,b in zip(*populations))/2
+    assert str((1+tv)/2)=='16/25'
+    assert str((1+tv*(1-1))/2)=='1/2'
+    for i in range(4):
+        for j in range(i+1):
+            basis=fmpq_mat([[int((k,l) in {(i,j),(j,i)}) for l in range(4)] for k in range(4)])
+            test_symmetric(basis)
+    for i in range(4):
+        for j in range(i):
+            skew=fmpq_mat([[int((k,l)==(i,j))-int((k,l)==(j,i)) for l in range(4)] for k in range(4)])
+            matrix=frame*skew*frame.transpose()
+            assert all(matrix[k,k]==0 for k in range(8))
+    for v,wanted in [((1,0,0,0),Q(1,8)),((1,1,1,1),Q(5,16)),((3,-4,0,0),Q(1,8)+Q(72,625))]:
+        col=fmpq_mat([[a] for a in v])
+        sigma=col*col.transpose()/sum(a*a for a in v)
+        diag,value=test_symmetric(sigma)
+        assert str(value)==str(wanted)
+        if v==(1,1,1,1):
+            assert sorted([8*diag[k,k] for k in range(8)])==[0,0,0,1,1,1,1,4]
+    print('Octarcon dephasing: exact compression on 16 operator directions, leakage eta/2, extreme label purities 1/8 and 5/16.')
+
+
+def verify_octant_label_collisions(prime_power_atoms,floor_certified):
+    from flint import arb,ctx
+
+    with ctx.workprec(156):
+        aperture=(arb(16385)/16384)**4096
+        for scale in (4096,65536):
+            mass=moment=quadratic=collision=lossy=arb(0)
+            for atom,form in prime_power_atoms(scale,floor_certified(scale*aperture)):
+                weight=atom*form
+                t=arb(atom)/scale
+                c=(1-t*t)/(1+t*t)
+                v=2*t/(1+t*t)
+                m=c*v
+                h=m*m
+                high=(1+2*m)/8
+                low=(1-2*m)/8
+                d=4*(high*high+low*low)
+                assert (d-(arb(1)/8+h/2)).contains(0)
+                mass+=weight
+                moment+=weight*m
+                quadratic+=weight*h
+                collision+=weight*d
+                lossy+=weight*(arb(1)/8+arb(9)/25*h/2)
+            same=collision/mass
+            redrawn=arb(1)/8+(moment/mass)**2/2
+            upstream=lossy/mass
+            assert (same-redrawn-(quadratic/mass-(moment/mass)**2)/2).contains(0)
+            assert upstream<redrawn<same
+            print('Octarcon equality probability',scale,'same atom',same.str(13),'resampled',redrawn.str(13),'upstream coherence 3/5',upstream.str(13),'raw positive total',collision.str(13))
+
+
+def verify_octant_orientation():
+    from flint import fmpz_mat
+
+    signs=[1]*4+[-1]*4
+    # Build the realification of the two output densities' difference.
+    # Coordinates below are divided by 8*k*f in physical normalization.
+    for e,k in [(0,1),(1,3),(1,1)]:
+        for a,c,f in [(1,0,1),(3,4,5),(0,1,1)]:
+            real=[[((k-e)*(x+y)+2*e*x*int(i==j))*a for j,y in enumerate(signs)] for i,x in enumerate(signs)]
+            imaginary=[[(k-e)*(x-y)*c for y in signs] for x in signs]
+            block=fmpz_mat([row+[-v for v in other] for row,other in zip(real,imaginary)]+
+                           [row+other for row,other in zip(imaginary,real)])
+            # Normalization for b=1 is 8*k*f. The realification repeats every eigenvalue twice.
+            from flint import fmpz_poly
+            x=fmpz_poly([0,1])
+            main=((8*k-6*e)*a)**2+((8*k-8*e)*c)**2
+            transverse=(2*e*a)**2
+            assert block.charpoly()==(x*x-main)**2*(x*x-transverse)**6
+    print('Octarcon orientation: signed real coherence survives all downstream pinching; imaginary coherence decays by 1-eta. Block spectra checked at three phases and strengths.')
+
+
 def verify_octarcon_quaternion_frame(hamilton):
     from collections import Counter
     from flint import fmpz_mat
@@ -6126,6 +6241,9 @@ def verify_split_rotors():
     verify_frame_phase_scores()
     verify_one_copy_aperture()
     verify_quaternion_prime_bracket(prime_power_atoms, floor_certified)
+    verify_octant_dephasing()
+    verify_octant_orientation()
+    verify_octant_label_collisions(prime_power_atoms, floor_certified)
     verify_rational_clock_prime_window(prime_power_atoms, floor_certified)
     verify_matched_prime()
     verify_stationary_clock()
