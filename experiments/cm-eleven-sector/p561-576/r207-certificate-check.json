@@ -1,0 +1,4493 @@
+{
+  "status": "pass",
+  "scope": "original complete receipts reconciled; manual, no Lean or native rerun",
+  "accepted": [
+    {
+      "carrier": 2,
+      "Gamma_lower": "30697356079/1000000000",
+      "norm_upper": "10781591/1048576",
+      "matching_lower": "10376297703021/2048000000000",
+      "margin": "194058303929/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 3,
+      "Gamma_lower": "6301657259/200000000",
+      "norm_upper": "11252715/1048576",
+      "matching_lower": "2057305236341/409600000000",
+      "margin": "7679543057719/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 4,
+      "Gamma_lower": "802091261/25000000",
+      "norm_upper": "1384461/131072",
+      "matching_lower": "280536373139/51200000000",
+      "margin": "1097037979103/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 5,
+      "Gamma_lower": "32529937543/1000000000",
+      "norm_upper": "10806389/1048576",
+      "matching_lower": "12204427528407/2048000000000",
+      "margin": "9759276435671/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 6,
+      "Gamma_lower": "2055911291/62500000",
+      "norm_upper": "5571093/524288",
+      "matching_lower": "5960984280247/1024000000000",
+      "margin": "4738408733879/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 7,
+      "Gamma_lower": "1037590063/31250000",
+      "norm_upper": "10871619/1048576",
+      "matching_lower": "12766120325009/2048000000000",
+      "margin": "10320969232273/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 8,
+      "Gamma_lower": "33469944801/1000000000",
+      "norm_upper": "11063581/1048576",
+      "matching_lower": "12664666835599/2048000000000",
+      "margin": "10219515742863/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 9,
+      "Gamma_lower": "4213188859/125000000",
+      "norm_upper": "11057363/1048576",
+      "matching_lower": "12918031023553/2048000000000",
+      "margin": "10472879930817/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 10,
+      "Gamma_lower": "1059882247/31250000",
+      "norm_upper": "1374819/131072",
+      "matching_lower": "1656084324337/256000000000",
+      "margin": "270088087549/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 11,
+      "Gamma_lower": "34106852263/1000000000",
+      "norm_upper": "11339819/1048576",
+      "matching_lower": "12777332732937/2048000000000",
+      "margin": "10332181640201/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 12,
+      "Gamma_lower": "34280875017/1000000000",
+      "norm_upper": "695425/65536",
+      "matching_lower": "835724047963/128000000000",
+      "margin": "682902104667/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 13,
+      "Gamma_lower": "34440960433/1000000000",
+      "norm_upper": "11001191/1048576",
+      "matching_lower": "13780842311517/2048000000000",
+      "margin": "11335691218781/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 14,
+      "Gamma_lower": "34589176377/1000000000",
+      "norm_upper": "11352907/1048576",
+      "matching_lower": "13245670125673/2048000000000",
+      "margin": "10800519032937/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 15,
+      "Gamma_lower": "868179053/25000000",
+      "norm_upper": "2745861/262144",
+      "matching_lower": "705428747419/102400000000",
+      "margin": "2915855963911/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 16,
+      "Gamma_lower": "17428119581/500000000",
+      "norm_upper": "11077133/1048576",
+      "matching_lower": "14057763511263/2048000000000",
+      "margin": "11612612418527/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 17,
+      "Gamma_lower": "17488744203/500000000",
+      "norm_upper": "11143039/1048576",
+      "matching_lower": "14053200080869/2048000000000",
+      "margin": "1964252965207/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 18,
+      "Gamma_lower": "35091805233/1000000000",
+      "norm_upper": "11128629/1048576",
+      "matching_lower": "14198405042967/2048000000000",
+      "margin": "127303465391/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 19,
+      "Gamma_lower": "8799984919/250000000",
+      "norm_upper": "2808369/262144",
+      "matching_lower": "3526088853931/512000000000",
+      "margin": "3979661265269/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 20,
+      "Gamma_lower": "7060505253/200000000",
+      "norm_upper": "11052443/1048576",
+      "matching_lower": "2912596832197/409600000000",
+      "margin": "443829001053/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 21,
+      "Gamma_lower": "35400106593/1000000000",
+      "norm_upper": "5512839/524288",
+      "matching_lower": "7357590903741/1024000000000",
+      "margin": "4590487657027/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 22,
+      "Gamma_lower": "69322552/1953125",
+      "norm_upper": "11013725/1048576",
+      "matching_lower": "14833800502351/2048000000000",
+      "margin": "588638293987/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 23,
+      "Gamma_lower": "35582050149/1000000000",
+      "norm_upper": "2852783/262144",
+      "matching_lower": "3537163041269/512000000000",
+      "margin": "4023958014621/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 24,
+      "Gamma_lower": "17833584689/500000000",
+      "norm_upper": "11022651/1048576",
+      "matching_lower": "14994566208697/2048000000000",
+      "margin": "2434936029121/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 25,
+      "Gamma_lower": "35748813367/1000000000",
+      "norm_upper": "11135525/1048576",
+      "matching_lower": "14857712622183/2048000000000",
+      "margin": "295813654483/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 26,
+      "Gamma_lower": "17913627397/500000000",
+      "norm_upper": "348945/32768",
+      "matching_lower": "464938950283/64000000000",
+      "margin": "4753352258601/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 27,
+      "Gamma_lower": "718054709/20000000",
+      "norm_upper": "10941417/1048576",
+      "matching_lower": "615777840907/81920000000",
+      "margin": "263487593611/102400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 28,
+      "Gamma_lower": "17987735369/500000000",
+      "norm_upper": "11010029/1048576",
+      "matching_lower": "15334919145087/2048000000000",
+      "margin": "651278124329/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 29,
+      "Gamma_lower": "18022826689/500000000",
+      "norm_upper": "1393429/131072",
+      "matching_lower": "1892302616759/256000000000",
+      "margin": "5013726783617/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 30,
+      "Gamma_lower": "36113456481/1000000000",
+      "norm_upper": "10915099/1048576",
+      "matching_lower": "15661626702169/2048000000000",
+      "margin": "2768466275857/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 31,
+      "Gamma_lower": "36179036127/1000000000",
+      "norm_upper": "5473411/524288",
+      "matching_lower": "7833410637649/1024000000000",
+      "margin": "5542127124843/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 32,
+      "Gamma_lower": "36242533523/1000000000",
+      "norm_upper": "342293/32768",
+      "matching_lower": "491220057111/64000000000",
+      "margin": "5594347677097/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 33,
+      "Gamma_lower": "36304076841/1000000000",
+      "norm_upper": "5640965/524288",
+      "matching_lower": "7570177576967/1024000000000",
+      "margin": "5015661003479/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 34,
+      "Gamma_lower": "36363782767/1000000000",
+      "norm_upper": "11273969/1048576",
+      "matching_lower": "15217042850283/2048000000000",
+      "margin": "1273087174957/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 35,
+      "Gamma_lower": "36421757841/1000000000",
+      "norm_upper": "5502143/524288",
+      "matching_lower": "7901566967717/1024000000000",
+      "margin": "5678439784979/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 36,
+      "Gamma_lower": "7295619919/200000000",
+      "norm_upper": "11097101/1048576",
+      "matching_lower": "3135909718931/409600000000",
+      "margin": "27774272221/10240000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 37,
+      "Gamma_lower": "36532897543/1000000000",
+      "norm_upper": "11019291/1048576",
+      "matching_lower": "15887634349657/2048000000000",
+      "margin": "2881470099601/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 38,
+      "Gamma_lower": "36586234037/1000000000",
+      "norm_upper": "5505119/524288",
+      "matching_lower": "7979966280069/1024000000000",
+      "margin": "5835238409683/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 39,
+      "Gamma_lower": "3663818501/100000000",
+      "norm_upper": "10806891/1048576",
+      "matching_lower": "3282058493173/409600000000",
+      "margin": "628559831541/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 40,
+      "Gamma_lower": "18344410313/500000000",
+      "norm_upper": "2746673/262144",
+      "matching_lower": "4027742377131/512000000000",
+      "margin": "5986275358069/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 41,
+      "Gamma_lower": "36738205851/1000000000",
+      "norm_upper": "10986729/1048576",
+      "matching_lower": "16161467713299/2048000000000",
+      "margin": "1509193390711/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 42,
+      "Gamma_lower": "18393200477/500000000",
+      "norm_upper": "11054799/1048576",
+      "matching_lower": "16077870280021/2048000000000",
+      "margin": "2976588064783/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 43,
+      "Gamma_lower": "36833461949/1000000000",
+      "norm_upper": "11284587/1048576",
+      "matching_lower": "15677256051401/2048000000000",
+      "margin": "2776280950473/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 44,
+      "Gamma_lower": "7375888197/200000000",
+      "norm_upper": "2760615/262144",
+      "matching_lower": "809862144057/102400000000",
+      "margin": "1214509746137/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 45,
+      "Gamma_lower": "36924386697/1000000000",
+      "norm_upper": "11140677/1048576",
+      "matching_lower": "16051437212103/2048000000000",
+      "margin": "370421441353/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 46,
+      "Gamma_lower": "36968344511/1000000000",
+      "norm_upper": "10934943/1048576",
+      "matching_lower": "16498274232389/2048000000000",
+      "margin": "3186790040967/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 47,
+      "Gamma_lower": "37011356921/1000000000",
+      "norm_upper": "11139703/1048576",
+      "matching_lower": "16142397065229/2048000000000",
+      "margin": "3008851457387/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 48,
+      "Gamma_lower": "37053463739/1000000000",
+      "norm_upper": "2715567/262144",
+      "matching_lower": "4181844920309/512000000000",
+      "margin": "6602685530781/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 49,
+      "Gamma_lower": "18547351157/500000000",
+      "norm_upper": "706333/65536",
+      "matching_lower": "994504307471/128000000000",
+      "margin": "5787374769081/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 50,
+      "Gamma_lower": "2320944233/62500000",
+      "norm_upper": "169979/16384",
+      "matching_lower": "262171489273/32000000000",
+      "margin": "6654281163017/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 51,
+      "Gamma_lower": "37174712983/1000000000",
+      "norm_upper": "702477/65536",
+      "matching_lower": "1007156240287/128000000000",
+      "margin": "5989805694137/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 52,
+      "Gamma_lower": "7442709831/200000000",
+      "norm_upper": "11128775/1048576",
+      "matching_lower": "3274157132569/409600000000",
+      "margin": "624609151239/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 53,
+      "Gamma_lower": "7450329109/200000000",
+      "norm_upper": "11217261/1048576",
+      "matching_lower": "3247394429491/409600000000",
+      "margin": "6112277997/2048000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 54,
+      "Gamma_lower": "37289029811/1000000000",
+      "norm_upper": "174585/16384",
+      "matching_lower": "255638148851/32000000000",
+      "margin": "6236147376009/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 55,
+      "Gamma_lower": "4665716011/125000000",
+      "norm_upper": "1374125/131072",
+      "matching_lower": "2093855304639/256000000000",
+      "margin": "6626148286657/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 56,
+      "Gamma_lower": "37361765099/1000000000",
+      "norm_upper": "1378937/131072",
+      "matching_lower": "2089069604547/256000000000",
+      "margin": "6587862685921/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 57,
+      "Gamma_lower": "37397164253/1000000000",
+      "norm_upper": "5551599/524288",
+      "matching_lower": "8304381300661/1024000000000",
+      "margin": "6484068450867/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 58,
+      "Gamma_lower": "37431947739/1000000000",
+      "norm_upper": "10964419/1048576",
+      "matching_lower": "16915433625361/2048000000000",
+      "margin": "3395369737453/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 59,
+      "Gamma_lower": "7493227321/200000000",
+      "norm_upper": "5653741/524288",
+      "matching_lower": "1628039810227/204800000000",
+      "margin": "1231140790363/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 60,
+      "Gamma_lower": "18749875421/500000000",
+      "norm_upper": "5615663/524288",
+      "matching_lower": "8231780634229/1024000000000",
+      "margin": "6338867118003/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 61,
+      "Gamma_lower": "18766404723/500000000",
+      "norm_upper": "11099093/1048576",
+      "matching_lower": "16755680857079/2048000000000",
+      "margin": "103609167291/32000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 62,
+      "Gamma_lower": "4695666311/125000000",
+      "norm_upper": "2734539/262144",
+      "matching_lower": "4275828120553/512000000000",
+      "margin": "6978618331757/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 63,
+      "Gamma_lower": "3759733117/100000000",
+      "norm_upper": "11370667/1048576",
+      "matching_lower": "3258266626741/409600000000",
+      "margin": "24666555933/8192000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 64,
+      "Gamma_lower": "9407206971/250000000",
+      "norm_upper": "5523011/524288",
+      "matching_lower": "8478829017233/1024000000000",
+      "margin": "6832963884011/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 65,
+      "Gamma_lower": "37659836257/1000000000",
+      "norm_upper": "1383317/131072",
+      "matching_lower": "2118668025271/256000000000",
+      "margin": "6824650051713/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 66,
+      "Gamma_lower": "18845185601/500000000",
+      "norm_upper": "5453539/524288",
+      "matching_lower": "8646026696049/1024000000000",
+      "margin": "7167359241643/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 67,
+      "Gamma_lower": "9430111739/250000000",
+      "norm_upper": "2795329/262144",
+      "matching_lower": "4196807467611/512000000000",
+      "margin": "6662535719989/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 68,
+      "Gamma_lower": "4718759641/125000000",
+      "norm_upper": "10985223/1048576",
+      "matching_lower": "17200565307197/2048000000000",
+      "margin": "3537935578371/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 69,
+      "Gamma_lower": "37779274727/1000000000",
+      "norm_upper": "2785297/262144",
+      "matching_lower": "4231461126987/512000000000",
+      "margin": "6801150357493/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 70,
+      "Gamma_lower": "18904026101/500000000",
+      "norm_upper": "11039241/1048576",
+      "matching_lower": "17154427876723/2048000000000",
+      "margin": "1757433431567/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 71,
+      "Gamma_lower": "1182388171/31250000",
+      "norm_upper": "5533323/524288",
+      "matching_lower": "8564976309289/1024000000000",
+      "margin": "7005258468123/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 72,
+      "Gamma_lower": "9466098489/250000000",
+      "norm_upper": "10975351/1048576",
+      "matching_lower": "17336906989069/2048000000000",
+      "margin": "3606106419307/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 73,
+      "Gamma_lower": "189459903/5000000",
+      "norm_upper": "5420037/524288",
+      "matching_lower": "352587372063/40960000000",
+      "margin": "1500934890539/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 74,
+      "Gamma_lower": "1184974747/31250000",
+      "norm_upper": "1377979/131072",
+      "matching_lower": "2162291329337/256000000000",
+      "margin": "7173636484241/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 75,
+      "Gamma_lower": "7589207589/200000000",
+      "norm_upper": "11260319/1048576",
+      "matching_lower": "3372786461761/409600000000",
+      "margin": "134784763167/40960000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 76,
+      "Gamma_lower": "18986264199/500000000",
+      "norm_upper": "11023771/1048576",
+      "matching_lower": "17353066345177/2048000000000",
+      "margin": "3614186097361/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 77,
+      "Gamma_lower": "37998672561/1000000000",
+      "norm_upper": "5424397/524288",
+      "matching_lower": "8860794960607/1024000000000",
+      "margin": "7596895770759/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 78,
+      "Gamma_lower": "38024479371/1000000000",
+      "norm_upper": "11011335/1048576",
+      "matching_lower": "17430553204029/2048000000000",
+      "margin": "3652929526787/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 79,
+      "Gamma_lower": "38049957423/1000000000",
+      "norm_upper": "11283397/1048576",
+      "matching_lower": "16925271635527/2048000000000",
+      "margin": "425036092817/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 80,
+      "Gamma_lower": "38075114987/1000000000",
+      "norm_upper": "10961077/1048576",
+      "matching_lower": "17580564231063/2048000000000",
+      "margin": "232995940019/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 81,
+      "Gamma_lower": "38099960027/1000000000",
+      "norm_upper": "5579055/524288",
+      "matching_lower": "8610587736949/1024000000000",
+      "margin": "7096481323443/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 82,
+      "Gamma_lower": "9531125053/250000000",
+      "norm_upper": "706453/65536",
+      "matching_lower": "1060176997943/128000000000",
+      "margin": "6838137816633/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 83,
+      "Gamma_lower": "38148742933/1000000000",
+      "norm_upper": "11329433/1048576",
+      "matching_lower": "16936513935267/2048000000000",
+      "margin": "1702954946203/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 84,
+      "Gamma_lower": "7634539063/200000000",
+      "norm_upper": "1388599/131072",
+      "matching_lower": "434799515689/51200000000",
+      "margin": "1453457295421/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 85,
+      "Gamma_lower": "38196364231/1000000000",
+      "norm_upper": "11268579/1048576",
+      "matching_lower": "17104133613169/2048000000000",
+      "margin": "3489719731357/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 86,
+      "Gamma_lower": "3821975631/100000000",
+      "norm_upper": "1399183/131072",
+      "matching_lower": "431869902161/51200000000",
+      "margin": "1430020387197/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 87,
+      "Gamma_lower": "7648575591/200000000",
+      "norm_upper": "11031053/1048576",
+      "matching_lower": "3523136327059/409600000000",
+      "margin": "187274687121/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 88,
+      "Gamma_lower": "38265735347/1000000000",
+      "norm_upper": "11032111/1048576",
+      "matching_lower": "17637021198453/2048000000000",
+      "margin": "3756163523999/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 89,
+      "Gamma_lower": "38288334457/1000000000",
+      "norm_upper": "10941839/1048576",
+      "matching_lower": "17836475187093/2048000000000",
+      "margin": "3855890518319/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 90,
+      "Gamma_lower": "19155340529/500000000",
+      "norm_upper": "10901255/1048576",
+      "matching_lower": "17938623731517/2048000000000",
+      "margin": "3906964790531/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 91,
+      "Gamma_lower": "38332780731/1000000000",
+      "norm_upper": "10950453/1048576",
+      "matching_lower": "17865163952919/2048000000000",
+      "margin": "241889681327/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 92,
+      "Gamma_lower": "4794329859/125000000",
+      "norm_upper": "11133333/1048576",
+      "matching_lower": "17530359189303/2048000000000",
+      "margin": "14464189529/4000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 93,
+      "Gamma_lower": "1199258147/31250000",
+      "norm_upper": "5554671/524288",
+      "matching_lower": "8799678683573/1024000000000",
+      "margin": "7474663216691/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 94,
+      "Gamma_lower": "19198825641/500000000",
+      "norm_upper": "11199061/1048576",
+      "matching_lower": "17446028897143/2048000000000",
+      "margin": "114395855417/32000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 95,
+      "Gamma_lower": "38418815501/1000000000",
+      "norm_upper": "10823953/1048576",
+      "matching_lower": "18200333869899/2048000000000",
+      "margin": "2018909929861/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 96,
+      "Gamma_lower": "38439758101/1000000000",
+      "norm_upper": "11786585/1048576",
+      "matching_lower": "16341638467299/2048000000000",
+      "margin": "1554236079211/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 97,
+      "Gamma_lower": "1538419347/40000000",
+      "norm_upper": "11012173/1048576",
+      "matching_lower": "715015395703/81920000000",
+      "margin": "193767268553/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 98,
+      "Gamma_lower": "1539239867/40000000",
+      "norm_upper": "11009819/1048576",
+      "matching_lower": "716039514433/81920000000",
+      "margin": "777629371037/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 99,
+      "Gamma_lower": "19250650709/500000000",
+      "norm_upper": "11171061/1048576",
+      "matching_lower": "17606854136407/2048000000000",
+      "margin": "233817499561/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 100,
+      "Gamma_lower": "3852140209/100000000",
+      "norm_upper": "11230723/1048576",
+      "matching_lower": "3502181976157/409600000000",
+      "margin": "738621573033/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 101,
+      "Gamma_lower": "38541302751/1000000000",
+      "norm_upper": "11220271/1048576",
+      "matching_lower": "17551702220149/2048000000000",
+      "margin": "3713504034847/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 102,
+      "Gamma_lower": "2410062959/62500000",
+      "norm_upper": "2743575/262144",
+      "matching_lower": "4513072958189/512000000000",
+      "margin": "7927597682301/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 103,
+      "Gamma_lower": "19290259847/500000000",
+      "norm_upper": "5508457/524288",
+      "matching_lower": "8994521005203/1024000000000",
+      "margin": "7864347859951/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 104,
+      "Gamma_lower": "9649960879/250000000",
+      "norm_upper": "11044879/1048576",
+      "matching_lower": "17954210463509/2048000000000",
+      "margin": "3914758156527/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 105,
+      "Gamma_lower": "19309491209/500000000",
+      "norm_upper": "11284443/1048576",
+      "matching_lower": "17505910261657/2048000000000",
+      "margin": "3690608055601/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 106,
+      "Gamma_lower": "19318969953/500000000",
+      "norm_upper": "2762015/262144",
+      "matching_lower": "4496752069061/512000000000",
+      "margin": "7862314125789/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 107,
+      "Gamma_lower": "38656719387/1000000000",
+      "norm_upper": "11178441/1048576",
+      "matching_lower": "17751588074163/2048000000000",
+      "margin": "1906723480927/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 108,
+      "Gamma_lower": "9668831043/250000000",
+      "norm_upper": "10984531/1048576",
+      "matching_lower": "18149369842753/2048000000000",
+      "margin": "4012337846149/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 109,
+      "Gamma_lower": "19346878741/500000000",
+      "norm_upper": "5406157/524288",
+      "matching_lower": "9252303440159/1024000000000",
+      "margin": "8379912729863/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 110,
+      "Gamma_lower": "38712022449/1000000000",
+      "norm_upper": "5500355/524288",
+      "matching_lower": "9077674634513/1024000000000",
+      "margin": "8030655118571/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 111,
+      "Gamma_lower": "968253053/25000000",
+      "norm_upper": "11092381/1048576",
+      "matching_lower": "3598967682051/409600000000",
+      "margin": "39350721299/10240000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 112,
+      "Gamma_lower": "1937402973/50000000",
+      "norm_upper": "11042189/1048576",
+      "matching_lower": "3622247499283/409600000000",
+      "margin": "199663583649/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 113,
+      "Gamma_lower": "7753167471/200000000",
+      "norm_upper": "10930389/1048576",
+      "matching_lower": "3669560287179/409600000000",
+      "margin": "25697210267/6400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 114,
+      "Gamma_lower": "19391729307/500000000",
+      "norm_upper": "5595581/524288",
+      "matching_lower": "8928261669743/1024000000000",
+      "margin": "7731829189031/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 115,
+      "Gamma_lower": "19400462987/500000000",
+      "norm_upper": "10830557/1048576",
+      "matching_lower": "18578716556751/2048000000000",
+      "margin": "1056752800787/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 116,
+      "Gamma_lower": "388182421/10000000",
+      "norm_upper": "11117471/1048576",
+      "matching_lower": "721442774541/81920000000",
+      "margin": "791137521307/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 117,
+      "Gamma_lower": "38835409587/1000000000",
+      "norm_upper": "10945521/1048576",
+      "matching_lower": "18389488713963/2048000000000",
+      "margin": "2066198640877/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 118,
+      "Gamma_lower": "38852430967/1000000000",
+      "norm_upper": "11127215/1048576",
+      "matching_lower": "18052047513333/2048000000000",
+      "margin": "3963676681439/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 119,
+      "Gamma_lower": "1214665897/31250000",
+      "norm_upper": "5517875/524288",
+      "matching_lower": "9123986447073/1024000000000",
+      "margin": "8123278743691/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 120,
+      "Gamma_lower": "38886045203/1000000000",
+      "norm_upper": "5458003/524288",
+      "matching_lower": "9249493034561/1024000000000",
+      "margin": "8374291918667/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 121,
+      "Gamma_lower": "38902642809/1000000000",
+      "norm_upper": "11530033/1048576",
+      "matching_lower": "17316710533291/2048000000000",
+      "margin": "1798004095709/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 122,
+      "Gamma_lower": "38919103807/1000000000",
+      "norm_upper": "1392507/131072",
+      "matching_lower": "2261905052921/256000000000",
+      "margin": "7970546272913/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 123,
+      "Gamma_lower": "9733857607/250000000",
+      "norm_upper": "5529761/524288",
+      "matching_lower": "9134625926011/1024000000000",
+      "margin": "8144557701567/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 124,
+      "Gamma_lower": "38951624849/1000000000",
+      "norm_upper": "10877321/1048576",
+      "matching_lower": "18641696267251/2048000000000",
+      "margin": "2129250529199/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 125,
+      "Gamma_lower": "4870961149/125000000",
+      "norm_upper": "1416447/131072",
+      "matching_lower": "2221366169701/256000000000",
+      "margin": "7646235207153/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 126,
+      "Gamma_lower": "9745906383/250000000",
+      "norm_upper": "1391301/131072",
+      "matching_lower": "2272519302471/256000000000",
+      "margin": "8055460269313/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 127,
+      "Gamma_lower": "38999435891/1000000000",
+      "norm_upper": "5722345/524288",
+      "matching_lower": "8791256098067/1024000000000",
+      "margin": "7457818045679/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 128,
+      "Gamma_lower": "7803024449/200000000",
+      "norm_upper": "11079191/1048576",
+      "matching_lower": "3662488051401/409600000000",
+      "margin": "163754922131/40960000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 129,
+      "Gamma_lower": "19515343263/500000000",
+      "norm_upper": "2888479/262144",
+      "matching_lower": "4350295203781/512000000000",
+      "margin": "7276486664669/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 130,
+      "Gamma_lower": "39046130619/1000000000",
+      "norm_upper": "42843/4096",
+      "matching_lower": "72506788101/8000000000",
+      "margin": "8437043603401/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 131,
+      "Gamma_lower": "9765364091/250000000",
+      "norm_upper": "10954305/1048576",
+      "matching_lower": "18603804363611/2048000000000",
+      "margin": "2119777553289/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 132,
+      "Gamma_lower": "39076665563/1000000000",
+      "norm_upper": "1369155/131072",
+      "matching_lower": "2327682332689/256000000000",
+      "margin": "8496764511057/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 133,
+      "Gamma_lower": "19545879987/500000000",
+      "norm_upper": "11195257/1048576",
+      "matching_lower": "18164225885251/2048000000000",
+      "margin": "2009882933699/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 134,
+      "Gamma_lower": "19553370659/500000000",
+      "norm_upper": "11087403/1048576",
+      "matching_lower": "18390219125257/2048000000000",
+      "margin": "4132762487401/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 135,
+      "Gamma_lower": "1564864451/40000000",
+      "norm_upper": "10994333/1048576",
+      "matching_lower": "743488932199/81920000000",
+      "margin": "211563228863/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 136,
+      "Gamma_lower": "39136371489/1000000000",
+      "norm_upper": "5600687/524288",
+      "matching_lower": "9098980405493/1024000000000",
+      "margin": "8073266660531/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 137,
+      "Gamma_lower": "39151023569/1000000000",
+      "norm_upper": "2734483/262144",
+      "matching_lower": "4681874924289/512000000000",
+      "margin": "8602805546701/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 138,
+      "Gamma_lower": "611962017/15625000",
+      "norm_upper": "1434547/131072",
+      "matching_lower": "2211343233889/256000000000",
+      "margin": "7566051720657/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 139,
+      "Gamma_lower": "2448750599/62500000",
+      "norm_upper": "1412459/131072",
+      "matching_lower": "2256332242377/256000000000",
+      "margin": "7925963788561/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 140,
+      "Gamma_lower": "39194346563/1000000000",
+      "norm_upper": "5431721/524288",
+      "matching_lower": "9458675362131/1024000000000",
+      "margin": "8792656573807/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 141,
+      "Gamma_lower": "19604290749/500000000",
+      "norm_upper": "11137243/1048576",
+      "matching_lower": "18397159719577/2048000000000",
+      "margin": "4136232784561/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 142,
+      "Gamma_lower": "39222715833/1000000000",
+      "norm_upper": "5591301/524288",
+      "matching_lower": "9161520740871/1024000000000",
+      "margin": "8198347331287/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 143,
+      "Gamma_lower": "19618375489/500000000",
+      "norm_upper": "2875971/262144",
+      "matching_lower": "4427477390993/512000000000",
+      "margin": "7585215413517/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 144,
+      "Gamma_lower": "39250688317/1000000000",
+      "norm_upper": "11283481/1048576",
+      "matching_lower": "18154656008483/2048000000000",
+      "margin": "2007490464507/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 145,
+      "Gamma_lower": "19632264601/500000000",
+      "norm_upper": "5510907/524288",
+      "matching_lower": "9339948717049/1024000000000",
+      "margin": "8555203283643/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 146,
+      "Gamma_lower": "39278274961/1000000000",
+      "norm_upper": "10921485/1048576",
+      "matching_lower": "18889928169439/2048000000000",
+      "margin": "1095654252373/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 147,
+      "Gamma_lower": "39291926891/1000000000",
+      "norm_upper": "1379733/131072",
+      "matching_lower": "2334575626423/256000000000",
+      "margin": "8551910860929/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 148,
+      "Gamma_lower": "7861097253/200000000",
+      "norm_upper": "1394285/131072",
+      "matching_lower": "461577870259/51200000000",
+      "margin": "1667684131981/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 149,
+      "Gamma_lower": "3931895433/100000000",
+      "norm_upper": "10722335/1048576",
+      "matching_lower": "3864109737409/409600000000",
+      "margin": "919585453659/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 150,
+      "Gamma_lower": "19666166153/500000000",
+      "norm_upper": "5565125/524288",
+      "matching_lower": "9268769375047/1024000000000",
+      "margin": "8412844599639/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 151,
+      "Gamma_lower": "39345621391/1000000000",
+      "norm_upper": "11031963/1048576",
+      "matching_lower": "18743113570009/2048000000000",
+      "margin": "4309209709777/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 152,
+      "Gamma_lower": "39358822759/1000000000",
+      "norm_upper": "11494533/1048576",
+      "matching_lower": "17853174739591/2048000000000",
+      "margin": "483030036821/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 153,
+      "Gamma_lower": "984298439/25000000",
+      "norm_upper": "2767893/262144",
+      "matching_lower": "934634999947/102400000000",
+      "margin": "1713601169697/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 154,
+      "Gamma_lower": "19692483461/500000000",
+      "norm_upper": "1374253/131072",
+      "matching_lower": "2357187875391/256000000000",
+      "margin": "8732808852673/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 155,
+      "Gamma_lower": "39397911951/1000000000",
+      "norm_upper": "10928949/1048576",
+      "matching_lower": "18997858322199/2048000000000",
+      "margin": "277286380367/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 156,
+      "Gamma_lower": "9852693433/250000000",
+      "norm_upper": "1426653/131072",
+      "matching_lower": "2258147397071/256000000000",
+      "margin": "7940485026113/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 157,
+      "Gamma_lower": "2463972083/62500000",
+      "norm_upper": "5466125/524288",
+      "matching_lower": "9508833913311/1024000000000",
+      "margin": "8892973676167/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 158,
+      "Gamma_lower": "4929531473/125000000",
+      "norm_upper": "5417395/524288",
+      "matching_lower": "9610511304033/1024000000000",
+      "margin": "9096328457611/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 159,
+      "Gamma_lower": "19724435061/500000000",
+      "norm_upper": "11087941/1048576",
+      "matching_lower": "18739508239303/2048000000000",
+      "margin": "538425880553/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 160,
+      "Gamma_lower": "9865352337/250000000",
+      "norm_upper": "5994925/524288",
+      "matching_lower": "8495403695551/1024000000000",
+      "margin": "6866113240647/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 161,
+      "Gamma_lower": "2467116903/62500000",
+      "norm_upper": "11156165/1048576",
+      "matching_lower": "18631858573127/2048000000000",
+      "margin": "531697776417/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 162,
+      "Gamma_lower": "9871563597/250000000",
+      "norm_upper": "1367409/131072",
+      "matching_lower": "2383519858539/256000000000",
+      "margin": "8943464717857/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 163,
+      "Gamma_lower": "39498562119/1000000000",
+      "norm_upper": "11190919/1048576",
+      "matching_lower": "18589263937981/2048000000000",
+      "margin": "4232284893763/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 164,
+      "Gamma_lower": "39510794573/1000000000",
+      "norm_upper": "356821/32768",
+      "matching_lower": "567429410711/64000000000",
+      "margin": "8033046992297/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 165,
+      "Gamma_lower": "7904590533/200000000",
+      "norm_upper": "11099007/1048576",
+      "matching_lower": "3758751096417/409600000000",
+      "margin": "866906133163/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 166,
+      "Gamma_lower": "19767518647/500000000",
+      "norm_upper": "1405631/131072",
+      "matching_lower": "2315111726757/256000000000",
+      "margin": "8396199663601/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 167,
+      "Gamma_lower": "19773524671/500000000",
+      "norm_upper": "5488491/524288",
+      "matching_lower": "9528380278729/1024000000000",
+      "margin": "8932066407003/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 168,
+      "Gamma_lower": "9889747419/250000000",
+      "norm_upper": "5567105/524288",
+      "matching_lower": "9380950760987/1024000000000",
+      "margin": "8637207371519/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 169,
+      "Gamma_lower": "39570859147/1000000000",
+      "norm_upper": "2808067/262144",
+      "matching_lower": "4645634082257/512000000000",
+      "margin": "8457842178573/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 170,
+      "Gamma_lower": "1236958081/31250000",
+      "norm_upper": "5757391/524288",
+      "matching_lower": "9021416902229/1024000000000",
+      "margin": "7918139654003/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 171,
+      "Gamma_lower": "39594388831/1000000000",
+      "norm_upper": "84601/8192",
+      "matching_lower": "151518782523/16000000000",
+      "margin": "9269710012489/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 172,
+      "Gamma_lower": "39606050671/1000000000",
+      "norm_upper": "1377439/131072",
+      "matching_lower": "2379263939013/256000000000",
+      "margin": "8909417361649/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 173,
+      "Gamma_lower": "39617644907/1000000000",
+      "norm_upper": "10975783/1048576",
+      "matching_lower": "19131392212893/2048000000000",
+      "margin": "4503349031219/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 174,
+      "Gamma_lower": "9907293079/250000000",
+      "norm_upper": "5536613/524288",
+      "matching_lower": "9476438960167/1024000000000",
+      "margin": "8828183769879/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 175,
+      "Gamma_lower": "7928126733/200000000",
+      "norm_upper": "5464791/524288",
+      "matching_lower": "1924516902921/204800000000",
+      "margin": "1824094975751/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 176,
+      "Gamma_lower": "9913007427/250000000",
+      "norm_upper": "693137/65536",
+      "matching_lower": "1183946698187/128000000000",
+      "margin": "8818453020537/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 177,
+      "Gamma_lower": "39663361183/1000000000",
+      "norm_upper": "2777021/262144",
+      "matching_lower": "4729951322223/512000000000",
+      "margin": "8795111138437/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 178,
+      "Gamma_lower": "19837314409/500000000",
+      "norm_upper": "5616237/524288",
+      "matching_lower": "9344197064191/1024000000000",
+      "margin": "8563699977927/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 179,
+      "Gamma_lower": "39685833329/1000000000",
+      "norm_upper": "2794507/262144",
+      "matching_lower": "4701551847849/512000000000",
+      "margin": "8681513240941/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 180,
+      "Gamma_lower": "39696975419/1000000000",
+      "norm_upper": "1411527/131072",
+      "matching_lower": "2324324181757/256000000000",
+      "margin": "8469899303601/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 181,
+      "Gamma_lower": "1985402789/50000000",
+      "norm_upper": "11418925/1048576",
+      "matching_lower": "3671692245619/409600000000",
+      "margin": "205844176941/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 182,
+      "Gamma_lower": "9929768773/250000000",
+      "norm_upper": "5541089/524288",
+      "matching_lower": "9513726993979/1024000000000",
+      "margin": "8902759837503/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 183,
+      "Gamma_lower": "39730034023/1000000000",
+      "norm_upper": "86331/8192",
+      "matching_lower": "149225037809/16000000000",
+      "margin": "8976110689097/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 184,
+      "Gamma_lower": "39740933233/1000000000",
+      "norm_upper": "10924019/1048576",
+      "matching_lower": "19358741021217/2048000000000",
+      "margin": "4617023435381/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 185,
+      "Gamma_lower": "4968971671/125000000",
+      "norm_upper": "11352477/1048576",
+      "matching_lower": "18533009288207/2048000000000",
+      "margin": "1051039392219/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 186,
+      "Gamma_lower": "7952511013/200000000",
+      "norm_upper": "11083585/1048576",
+      "matching_lower": "3813845886687/409600000000",
+      "margin": "447226764149/102400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 187,
+      "Gamma_lower": "39773278951/1000000000",
+      "norm_upper": "5596847/524288",
+      "matching_lower": "9432577026037/1024000000000",
+      "margin": "8740459901619/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 188,
+      "Gamma_lower": "39783945643/1000000000",
+      "norm_upper": "11266761/1048576",
+      "matching_lower": "18733367760307/2048000000000",
+      "margin": "2152168402463/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 189,
+      "Gamma_lower": "9948638937/250000000",
+      "norm_upper": "11116775/1048576",
+      "matching_lower": "19037173914077/2048000000000",
+      "margin": "4456239881811/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 190,
+      "Gamma_lower": "19902554931/500000000",
+      "norm_upper": "11090999/1048576",
+      "matching_lower": "19098325076813/2048000000000",
+      "margin": "4486815463179/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 191,
+      "Gamma_lower": "19907804287/500000000",
+      "norm_upper": "10876111/1048576",
+      "matching_lower": "19528778882901/2048000000000",
+      "margin": "4702042366223/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 192,
+      "Gamma_lower": "19913026231/500000000",
+      "norm_upper": "10877383/1048576",
+      "matching_lower": "19536989049213/2048000000000",
+      "margin": "4706147449379/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 193,
+      "Gamma_lower": "7967288419/200000000",
+      "norm_upper": "5535137/524288",
+      "matching_lower": "1917088779903/204800000000",
+      "margin": "361847745943/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 194,
+      "Gamma_lower": "9961694509/250000000",
+      "norm_upper": "5516461/524288",
+      "matching_lower": "9627212463807/1024000000000",
+      "margin": "9129730777159/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 195,
+      "Gamma_lower": "7971412167/200000000",
+      "norm_upper": "2754013/262144",
+      "matching_lower": "964895186627/102400000000",
+      "margin": "1834641916417/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 196,
+      "Gamma_lower": "9966822759/250000000",
+      "norm_upper": "11172457/1048576",
+      "matching_lower": "19002900942739/2048000000000",
+      "margin": "2219551698071/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 197,
+      "Gamma_lower": "1595098767/40000000",
+      "norm_upper": "11011323/1048576",
+      "matching_lower": "773121528033/81920000000",
+      "margin": "920334405037/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 198,
+      "Gamma_lower": "39887595779/1000000000",
+      "norm_upper": "10945211/1048576",
+      "matching_lower": "19467532843321/2048000000000",
+      "margin": "4671419346433/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 199,
+      "Gamma_lower": "39897671367/1000000000",
+      "norm_upper": "11047679/1048576",
+      "matching_lower": "19277717432933/2048000000000",
+      "margin": "4576511641239/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 200,
+      "Gamma_lower": "39907696451/1000000000",
+      "norm_upper": "5497043/524288",
+      "matching_lower": "9696328473537/1024000000000",
+      "margin": "9267962796619/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 201,
+      "Gamma_lower": "19958835767/500000000",
+      "norm_upper": "11113627/1048576",
+      "matching_lower": "19169392916441/2048000000000",
+      "margin": "4522349382993/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 202,
+      "Gamma_lower": "4990949639/125000000",
+      "norm_upper": "2745969/262144",
+      "matching_lower": "4858244157547/512000000000",
+      "margin": "9308282479733/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 203,
+      "Gamma_lower": "9984368419/250000000",
+      "norm_upper": "2818363/262144",
+      "matching_lower": "4719378026681/512000000000",
+      "margin": "8752817956269/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 204,
+      "Gamma_lower": "7989460341/200000000",
+      "norm_upper": "5554555/524288",
+      "matching_lower": "1920855647717/204800000000",
+      "margin": "1816772465343/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 205,
+      "Gamma_lower": "9989270419/250000000",
+      "norm_upper": "10965173/1048576",
+      "matching_lower": "19499698120599/2048000000000",
+      "margin": "292968874067/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 206,
+      "Gamma_lower": "7993362811/200000000",
+      "norm_upper": "5587139/524288",
+      "matching_lower": "1910125587357/204800000000",
+      "margin": "1795312344623/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 207,
+      "Gamma_lower": "4997062413/125000000",
+      "norm_upper": "10871407/1048576",
+      "matching_lower": "19702718490421/2048000000000",
+      "margin": "4789012169983/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 208,
+      "Gamma_lower": "39986137877/1000000000",
+      "norm_upper": "5480941/524288",
+      "matching_lower": "9767939702399/1024000000000",
+      "margin": "9411185254343/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 209,
+      "Gamma_lower": "19997865111/500000000",
+      "norm_upper": "11199993/1048576",
+      "matching_lower": "19080641419203/2048000000000",
+      "margin": "2238986817187/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 210,
+      "Gamma_lower": "40005276779/1000000000",
+      "norm_upper": "5451785/524288",
+      "matching_lower": "9834684132723/1024000000000",
+      "margin": "9544674114991/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 211,
+      "Gamma_lower": "8002955597/200000000",
+      "norm_upper": "11546931/1048576",
+      "matching_lower": "3684506609453/409600000000",
+      "margin": "829783889681/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 212,
+      "Gamma_lower": "40024234267/1000000000",
+      "norm_upper": "5537789/524288",
+      "matching_lower": "9676413804079/1024000000000",
+      "margin": "9228133457703/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 213,
+      "Gamma_lower": "40033646049/1000000000",
+      "norm_upper": "11244795/1048576",
+      "matching_lower": "19031963319801/2048000000000",
+      "margin": "4453634584673/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 214,
+      "Gamma_lower": "10010753437/250000000",
+      "norm_upper": "11169361/1048576",
+      "matching_lower": "19188887874827/2048000000000",
+      "margin": "2266048431093/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 215,
+      "Gamma_lower": "20026168887/500000000",
+      "norm_upper": "11375067/1048576",
+      "matching_lower": "18796666146201/2048000000000",
+      "margin": "4335985997873/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 216,
+      "Gamma_lower": "40061618533/1000000000",
+      "norm_upper": "5687963/524288",
+      "matching_lower": "9402245954521/1024000000000",
+      "margin": "8679797758587/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 217,
+      "Gamma_lower": "1602834257/40000000",
+      "norm_upper": "10940673/1048576",
+      "matching_lower": "786562201043/81920000000",
+      "margin": "476968043781/102400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 218,
+      "Gamma_lower": "40080051843/1000000000",
+      "norm_upper": "5661993/524288",
+      "matching_lower": "9462406465491/1024000000000",
+      "margin": "8800118780527/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 219,
+      "Gamma_lower": "40089205177/1000000000",
+      "norm_upper": "11016065/1048576",
+      "matching_lower": "19535594148123/2048000000000",
+      "margin": "2352724999417/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 220,
+      "Gamma_lower": "4009831681/100000000",
+      "norm_upper": "2809935/262144",
+      "matching_lower": "955402961297/102400000000",
+      "margin": "1796673015097/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 221,
+      "Gamma_lower": "40107387121/1000000000",
+      "norm_upper": "2799199/262144",
+      "matching_lower": "4800305556101/512000000000",
+      "margin": "9076528073949/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 222,
+      "Gamma_lower": "40116416481/1000000000",
+      "norm_upper": "5534377/524288",
+      "matching_lower": "9730275160147/1024000000000",
+      "margin": "9335856169839/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 223,
+      "Gamma_lower": "40125405261/1000000000",
+      "norm_upper": "2734145/262144",
+      "matching_lower": "4931976793691/512000000000",
+      "margin": "9603213024309/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 224,
+      "Gamma_lower": "40134353821/1000000000",
+      "norm_upper": "11015695/1048576",
+      "matching_lower": "19582549015829/2048000000000",
+      "margin": "4728927432687/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 225,
+      "Gamma_lower": "20071631261/500000000",
+      "norm_upper": "10995937/1048576",
+      "matching_lower": "19630261369403/2048000000000",
+      "margin": "2376391804737/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 226,
+      "Gamma_lower": "10038032929/250000000",
+      "norm_upper": "10976661/1048576",
+      "matching_lower": "19676991861559/2048000000000",
+      "margin": "18656831467/4000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 227,
+      "Gamma_lower": "40160961753/1000000000",
+      "norm_upper": "11237701/1048576",
+      "matching_lower": "19176190069447/2048000000000",
+      "margin": "565718494937/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 228,
+      "Gamma_lower": "2510609561/62500000",
+      "norm_upper": "10878493/1048576",
+      "matching_lower": "19886770406799/2048000000000",
+      "margin": "1220259532043/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 229,
+      "Gamma_lower": "1607140229/40000000",
+      "norm_upper": "2740421/262144",
+      "matching_lower": "197332507999/20480000000",
+      "margin": "1921711329889/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 230,
+      "Gamma_lower": "8037444067/200000000",
+      "norm_upper": "11772971/1048576",
+      "matching_lower": "3631525927733/409600000000",
+      "margin": "803293548821/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 231,
+      "Gamma_lower": "40195897139/1000000000",
+      "norm_upper": "11331923/1048576",
+      "matching_lower": "19027936560961/2048000000000",
+      "margin": "4451621205253/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 232,
+      "Gamma_lower": "40204536461/1000000000",
+      "norm_upper": "10986927/1048576",
+      "matching_lower": "19710603539189/2048000000000",
+      "margin": "4792954694367/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 233,
+      "Gamma_lower": "321705109/8000000",
+      "norm_upper": "11151739/1048576",
+      "matching_lower": "155180109741/16384000000",
+      "margin": "927281956717/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 234,
+      "Gamma_lower": "10055425987/250000000",
+      "norm_upper": "11140981/1048576",
+      "matching_lower": "19427296327127/2048000000000",
+      "margin": "290706318021/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 235,
+      "Gamma_lower": "20115116373/500000000",
+      "norm_upper": "11508763/1048576",
+      "matching_lower": "18717705597529/2048000000000",
+      "margin": "4296505723537/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 236,
+      "Gamma_lower": "2514920333/62500000",
+      "norm_upper": "5523023/524288",
+      "matching_lower": "9815073071061/1024000000000",
+      "margin": "9505451991667/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 237,
+      "Gamma_lower": "20123591/500000",
+      "norm_upper": "5495809/524288",
+      "matching_lower": "78980441847/8192000000",
+      "margin": "1924083262259/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 238,
+      "Gamma_lower": "8051120613/200000000",
+      "norm_upper": "11349239/1048576",
+      "matching_lower": "3811051023337/409600000000",
+      "margin": "893056096623/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 239,
+      "Gamma_lower": "40263988821/1000000000",
+      "norm_upper": "1462987/131072",
+      "matching_lower": "2296394084713/256000000000",
+      "margin": "8246458527249/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 240,
+      "Gamma_lower": "10068084891/250000000",
+      "norm_upper": "11002325/1048576",
+      "matching_lower": "19749959697911/2048000000000",
+      "margin": "150394774179/32000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 241,
+      "Gamma_lower": "8056131117/200000000",
+      "norm_upper": "5582397/524288",
+      "matching_lower": "1944115303779/204800000000",
+      "margin": "1863291777467/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 242,
+      "Gamma_lower": "4028893717/100000000",
+      "norm_upper": "11168657/1048576",
+      "matching_lower": "3888417691791/409600000000",
+      "margin": "18634788617/4096000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 243,
+      "Gamma_lower": "10074296151/250000000",
+      "norm_upper": "5582415/524288",
+      "matching_lower": "9729004220373/1024000000000",
+      "margin": "9333314290291/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 244,
+      "Gamma_lower": "5038174771/125000000",
+      "norm_upper": "5486767/524288",
+      "matching_lower": "9920022065141/1024000000000",
+      "margin": "9715349979827/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 245,
+      "Gamma_lower": "40313578139/1000000000",
+      "norm_upper": "11074329/1048576",
+      "matching_lower": "19651555186211/2048000000000",
+      "margin": "2381715258939/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 246,
+      "Gamma_lower": "40321724789/1000000000",
+      "norm_upper": "11190943/1048576",
+      "matching_lower": "19432135637061/2048000000000",
+      "margin": "4653720743303/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 247,
+      "Gamma_lower": "40329838391/1000000000",
+      "norm_upper": "11071903/1048576",
+      "matching_lower": "19672943965509/2048000000000",
+      "margin": "4774124907527/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 248,
+      "Gamma_lower": "4033791921/100000000",
+      "norm_upper": "1364291/131072",
+      "matching_lower": "499724559901/51200000000",
+      "margin": "1972857649117/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 249,
+      "Gamma_lower": "40345967511/1000000000",
+      "norm_upper": "11143331/1048576",
+      "matching_lower": "19549952371889/2048000000000",
+      "margin": "4712629110717/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 250,
+      "Gamma_lower": "40353983553/1000000000",
+      "norm_upper": "11259813/1048576",
+      "matching_lower": "19330656892647/2048000000000",
+      "margin": "575372671387/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 251,
+      "Gamma_lower": "10090491899/250000000",
+      "norm_upper": "11169847/1048576",
+      "matching_lower": "19514547396429/2048000000000",
+      "margin": "4694926622987/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 252,
+      "Gamma_lower": "40369919893/1000000000",
+      "norm_upper": "11163615/1048576",
+      "matching_lower": "19534862423557/2048000000000",
+      "margin": "4705084136551/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 253,
+      "Gamma_lower": "8075568139/200000000",
+      "norm_upper": "11401027/1048576",
+      "matching_lower": "3815855602461/409600000000",
+      "margin": "179091677237/40960000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 254,
+      "Gamma_lower": "10096432563/250000000",
+      "norm_upper": "5426729/524288",
+      "matching_lower": "10078413810899/1024000000000",
+      "margin": "10032133471343/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 255,
+      "Gamma_lower": "5049198601/125000000",
+      "norm_upper": "5602957/524288",
+      "matching_lower": "9738242079071/1024000000000",
+      "margin": "9351790007687/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 256,
+      "Gamma_lower": "40401416607/1000000000",
+      "norm_upper": "5661921/524288",
+      "matching_lower": "9627085849659/1024000000000",
+      "margin": "9129477548863/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 257,
+      "Gamma_lower": "40409213887/1000000000",
+      "norm_upper": "5461519/524288",
+      "matching_lower": "10022488213269/1024000000000",
+      "margin": "9920282276083/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 258,
+      "Gamma_lower": "40416980887/1000000000",
+      "norm_upper": "5598295/524288",
+      "matching_lower": "9759324292269/1024000000000",
+      "margin": "9393954434083/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 259,
+      "Gamma_lower": "40424717841/1000000000",
+      "norm_upper": "343877/32768",
+      "matching_lower": "621956205287/64000000000",
+      "margin": "9777904418729/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 260,
+      "Gamma_lower": "2021621249/50000000",
+      "norm_upper": "11245531/1048576",
+      "matching_lower": "3887775089029/409600000000",
+      "margin": "931418129469/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 261,
+      "Gamma_lower": "10110025633/250000000",
+      "norm_upper": "11011939/1048576",
+      "matching_lower": "19902971633393/2048000000000",
+      "margin": "4889138741469/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 262,
+      "Gamma_lower": "1617910029/40000000",
+      "norm_upper": "5492105/524288",
+      "matching_lower": "399299231723/40960000000",
+      "margin": "1968053487139/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 263,
+      "Gamma_lower": "20227684891/500000000",
+      "norm_upper": "5587315/524288",
+      "matching_lower": "9800424719009/1024000000000",
+      "margin": "9476155287563/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 264,
+      "Gamma_lower": "10115739981/250000000",
+      "norm_upper": "1390341/131072",
+      "matching_lower": "2463749104647/256000000000",
+      "margin": "9585298686721/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 265,
+      "Gamma_lower": "4047052137/100000000",
+      "norm_upper": "11239969/1048576",
+      "matching_lower": "3897749885951/409600000000",
+      "margin": "93640552793/20480000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 266,
+      "Gamma_lower": "8095610867/200000000",
+      "norm_upper": "10979491/1048576",
+      "matching_lower": "4001041855933/409600000000",
+      "margin": "988051512921/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 267,
+      "Gamma_lower": "20242779517/500000000",
+      "norm_upper": "11137645/1048576",
+      "matching_lower": "19703999560191/2048000000000",
+      "margin": "1197413176217/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 268,
+      "Gamma_lower": "40493035679/1000000000",
+      "norm_upper": "11033009/1048576",
+      "matching_lower": "19916022832171/2048000000000",
+      "margin": "2447832170429/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 269,
+      "Gamma_lower": "40500484477/1000000000",
+      "norm_upper": "10879653/1048576",
+      "matching_lower": "20223173838823/2048000000000",
+      "margin": "631154980523/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 270,
+      "Gamma_lower": "10126976409/250000000",
+      "norm_upper": "1376443/131072",
+      "matching_lower": "2496646687033/256000000000",
+      "margin": "9848479345809/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 271,
+      "Gamma_lower": "40515299359/1000000000",
+      "norm_upper": "11008365/1048576",
+      "matching_lower": "19986953652991/2048000000000",
+      "margin": "1232782437817/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 272,
+      "Gamma_lower": "810453317/20000000",
+      "norm_upper": "1387049/131072",
+      "matching_lower": "99112846027/10240000000",
+      "margin": "1939575010989/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 273,
+      "Gamma_lower": "10132501327/250000000",
+      "norm_upper": "5444931/524288",
+      "matching_lower": "10116731858321/1024000000000",
+      "margin": "10108769566187/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 274,
+      "Gamma_lower": "4053731793/100000000",
+      "norm_upper": "2730539/262144",
+      "matching_lower": "1008893881141/102400000000",
+      "margin": "2010636694473/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 275,
+      "Gamma_lower": "40544603913/1000000000",
+      "norm_upper": "11170345/1048576",
+      "matching_lower": "19700594328787/2048000000000",
+      "margin": "2393975044583/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 276,
+      "Gamma_lower": "40551863449/1000000000",
+      "norm_upper": "10902089/1048576",
+      "matching_lower": "20231965593651/2048000000000",
+      "margin": "2526817860799/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 277,
+      "Gamma_lower": "4055909673/100000000",
+      "norm_upper": "2841447/262144",
+      "matching_lower": "966685518201/102400000000",
+      "margin": "1841803242713/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 278,
+      "Gamma_lower": "8113260789/200000000",
+      "norm_upper": "2770113/262144",
+      "matching_lower": "994919371359/102400000000",
+      "margin": "390947731069/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 279,
+      "Gamma_lower": "40573485281/1000000000",
+      "norm_upper": "2762457/262144",
+      "matching_lower": "4991388403811/512000000000",
+      "margin": "9840859464789/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 280,
+      "Gamma_lower": "10145160231/250000000",
+      "norm_upper": "2807409/262144",
+      "matching_lower": "4905423373419/512000000000",
+      "margin": "9496999343221/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 281,
+      "Gamma_lower": "2536735691/62500000",
+      "norm_upper": "10967103/1048576",
+      "matching_lower": "20141754514469/2048000000000",
+      "margin": "5008530182007/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 282,
+      "Gamma_lower": "2029743793/50000000",
+      "norm_upper": "11211637/1048576",
+      "matching_lower": "3934284873003/409600000000",
+      "margin": "59667063841/12800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 283,
+      "Gamma_lower": "40601955513/1000000000",
+      "norm_upper": "11025715/1048576",
+      "matching_lower": "20041802835937/2048000000000",
+      "margin": "4958554342741/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 284,
+      "Gamma_lower": "20304505097/500000000",
+      "norm_upper": "5641975/524288",
+      "matching_lower": "9772330797453/1024000000000",
+      "margin": "9419967444451/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 285,
+      "Gamma_lower": "20308020039/500000000",
+      "norm_upper": "5519147/524288",
+      "matching_lower": "10015828535561/1024000000000",
+      "margin": "9906962920667/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 286,
+      "Gamma_lower": "40623045339/1000000000",
+      "norm_upper": "5556563/524288",
+      "matching_lower": "9946337104193/1024000000000",
+      "margin": "9767980057931/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 287,
+      "Gamma_lower": "40630026149/1000000000",
+      "norm_upper": "11276315/1048576",
+      "matching_lower": "19581094042201/2048000000000",
+      "margin": "4728199945873/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 288,
+      "Gamma_lower": "20318491339/500000000",
+      "norm_upper": "2737765/262144",
+      "matching_lower": "5055870299943/512000000000",
+      "margin": "10098787049317/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 289,
+      "Gamma_lower": "20321957547/500000000",
+      "norm_upper": "5597447/524288",
+      "matching_lower": "9877170856253/1024000000000",
+      "margin": "9629647562051/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 290,
+      "Gamma_lower": "10162705891/250000000",
+      "norm_upper": "11073337/1048576",
+      "matching_lower": "19998832001411/2048000000000",
+      "margin": "2468534462739/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 291,
+      "Gamma_lower": "10164427063/250000000",
+      "norm_upper": "2760357/262144",
+      "matching_lower": "5017051046887/512000000000",
+      "margin": "9943510037093/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 292,
+      "Gamma_lower": "20332284661/500000000",
+      "norm_upper": "11127105/1048576",
+      "matching_lower": "19907892032603/2048000000000",
+      "margin": "2445799470537/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 293,
+      "Gamma_lower": "5083925867/125000000",
+      "norm_upper": "11067627/1048576",
+      "matching_lower": "20031061718089/2048000000000",
+      "margin": "4953183783817/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 294,
+      "Gamma_lower": "10169555313/250000000",
+      "norm_upper": "1382339/131072",
+      "matching_lower": "2506931460881/256000000000",
+      "margin": "9930757536593/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 295,
+      "Gamma_lower": "4068501243/100000000",
+      "norm_upper": "2827671/262144",
+      "matching_lower": "978513652041/102400000000",
+      "margin": "1889115778073/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 296,
+      "Gamma_lower": "20345890313/500000000",
+      "norm_upper": "1354391/131072",
+      "matching_lower": "2563252998253/256000000000",
+      "margin": "10381329835569/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 297,
+      "Gamma_lower": "8139705199/200000000",
+      "norm_upper": "11051313/1048576",
+      "matching_lower": "4018138983151/409600000000",
+      "margin": "99660007653/20480000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 298,
+      "Gamma_lower": "40705248691/1000000000",
+      "norm_upper": "11233935/1048576",
+      "matching_lower": "19740895362709/2048000000000",
+      "margin": "4808100606127/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 299,
+      "Gamma_lower": "636124201/15625000",
+      "norm_upper": "11121947/1048576",
+      "matching_lower": "19966482902361/2048000000000",
+      "margin": "4920894375953/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 300,
+      "Gamma_lower": "40718626667/1000000000",
+      "norm_upper": "10902911/1048576",
+      "matching_lower": "20401125660133/2048000000000",
+      "margin": "5138215754839/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 301,
+      "Gamma_lower": "40725282247/1000000000",
+      "norm_upper": "11105141/1048576",
+      "matching_lower": "20012960505303/2048000000000",
+      "margin": "309008323589/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 302,
+      "Gamma_lower": "5091489469/125000000",
+      "norm_upper": "10957227/1048576",
+      "matching_lower": "20308647745673/2048000000000",
+      "margin": "5091976797609/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 303,
+      "Gamma_lower": "40738527329/1000000000",
+      "norm_upper": "11107547/1048576",
+      "matching_lower": "20021824250521/2048000000000",
+      "margin": "4948565050033/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 304,
+      "Gamma_lower": "127328491/3125000",
+      "norm_upper": "11145485/1048576",
+      "matching_lower": "3990894908051/409600000000",
+      "margin": "49148901949/10240000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 305,
+      "Gamma_lower": "40751685271/1000000000",
+      "norm_upper": "1382543/131072",
+      "matching_lower": "2515936417813/256000000000",
+      "margin": "10002797192049/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 306,
+      "Gamma_lower": "20379115961/500000000",
+      "norm_upper": "11127459/1048576",
+      "matching_lower": "20003111128753/2048000000000",
+      "margin": "4939208489149/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 307,
+      "Gamma_lower": "40764757213/1000000000",
+      "norm_upper": "11050761/1048576",
+      "matching_lower": "20159593807987/2048000000000",
+      "margin": "2508724914383/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 308,
+      "Gamma_lower": "10192815321/250000000",
+      "norm_upper": "11195269/1048576",
+      "matching_lower": "19884011789191/2048000000000",
+      "margin": "609957352421/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 309,
+      "Gamma_lower": "40777744271/1000000000",
+      "norm_upper": "2782925/262144",
+      "matching_lower": "5003702142751/512000000000",
+      "margin": "9890114420549/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 310,
+      "Gamma_lower": "40784206313/1000000000",
+      "norm_upper": "1371381/131072",
+      "matching_lower": "2541899892439/256000000000",
+      "margin": "10210504989057/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 311,
+      "Gamma_lower": "20395323771/500000000",
+      "norm_upper": "5658363/524288",
+      "matching_lower": "9833321307129/1024000000000",
+      "margin": "9541948463803/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 312,
+      "Gamma_lower": "40797068093/1000000000",
+      "norm_upper": "5555605/524288",
+      "matching_lower": "10037307847991/1024000000000",
+      "margin": "9949921545527/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 313,
+      "Gamma_lower": "40803468099/1000000000",
+      "norm_upper": "5601153/524288",
+      "matching_lower": "9951623713563/1024000000000",
+      "margin": "9778553276671/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 314,
+      "Gamma_lower": "40809847689/1000000000",
+      "norm_upper": "11518291/1048576",
+      "matching_lower": "19292621924161/2048000000000",
+      "margin": "4583963886853/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 315,
+      "Gamma_lower": "8163241399/200000000",
+      "norm_upper": "11099961/1048576",
+      "matching_lower": "4023236926951/409600000000",
+      "margin": "99914904843/20480000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 316,
+      "Gamma_lower": "8164509229/200000000",
+      "norm_upper": "11128019/1048576",
+      "matching_lower": "4013575028621/409600000000",
+      "margin": "198863619853/40960000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 317,
+      "Gamma_lower": "8165773053/200000000",
+      "norm_upper": "11144621/1048576",
+      "matching_lower": "4008384028147/409600000000",
+      "margin": "247930649757/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 318,
+      "Gamma_lower": "40835164483/1000000000",
+      "norm_upper": "11032295/1048576",
+      "matching_lower": "20267757258717/2048000000000",
+      "margin": "5071531554131/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 319,
+      "Gamma_lower": "40841443923/1000000000",
+      "norm_upper": "11193597/1048576",
+      "matching_lower": "19959144436527/2048000000000",
+      "margin": "1229306285759/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 320,
+      "Gamma_lower": "40847703709/1000000000",
+      "norm_upper": "11049349/1048576",
+      "matching_lower": "20247288832391/2048000000000",
+      "margin": "632662167621/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 321,
+      "Gamma_lower": "10213485991/250000000",
+      "norm_upper": "10858757/1048576",
+      "matching_lower": "20625928853511/2048000000000",
+      "margin": "656327168941/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 322,
+      "Gamma_lower": "40860164809/1000000000",
+      "norm_upper": "696973/65536",
+      "matching_lower": "1253775157151/128000000000",
+      "margin": "9935708363961/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 323,
+      "Gamma_lower": "10216591591/250000000",
+      "norm_upper": "5559089/524288",
+      "matching_lower": "10065983875243/1024000000000",
+      "margin": "10007273600031/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 324,
+      "Gamma_lower": "40872548749/1000000000",
+      "norm_upper": "5689709/524288",
+      "matching_lower": "9814032068863/1024000000000",
+      "margin": "9503369987271/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 325,
+      "Gamma_lower": "20439356041/500000000",
+      "norm_upper": "11230783/1048576",
+      "matching_lower": "19924678125093/2048000000000",
+      "margin": "4899991987319/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 326,
+      "Gamma_lower": "255530353/6250000",
+      "norm_upper": "1371837/131072",
+      "matching_lower": "510778497763/51200000000",
+      "margin": "2061289152013/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 327,
+      "Gamma_lower": "40890982059/1000000000",
+      "norm_upper": "2763175/262144",
+      "matching_lower": "5071265235229/512000000000",
+      "margin": "10160366790461/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 328,
+      "Gamma_lower": "20448544467/500000000",
+      "norm_upper": "5557497/524288",
+      "matching_lower": "10084823206083/1024000000000",
+      "margin": "10044952261711/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 329,
+      "Gamma_lower": "40903177219/1000000000",
+      "norm_upper": "1369511/131072",
+      "matching_lower": "2560780512157/256000000000",
+      "margin": "10361549946801/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 330,
+      "Gamma_lower": "40909247027/1000000000",
+      "norm_upper": "11000093/1048576",
+      "matching_lower": "20406512315023/2048000000000",
+      "margin": "1285227270571/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 331,
+      "Gamma_lower": "10228824617/250000000",
+      "norm_upper": "5659597/524288",
+      "matching_lower": "9894732424991/1024000000000",
+      "margin": "9664770699527/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 332,
+      "Gamma_lower": "8184266331/200000000",
+      "norm_upper": "10842101/1048576",
+      "matching_lower": "4145493019819/409600000000",
+      "margin": "66267318429/12800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 333,
+      "Gamma_lower": "20463673349/500000000",
+      "norm_upper": "5840475/524288",
+      "matching_lower": "9547623775001/1024000000000",
+      "margin": "8970553399547/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 334,
+      "Gamma_lower": "5116667963/125000000",
+      "norm_upper": "5658405/524288",
+      "matching_lower": "9906299710823/1024000000000",
+      "margin": "9687905271191/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 335,
+      "Gamma_lower": "40939322781/1000000000",
+      "norm_upper": "11304999/1048576",
+      "matching_lower": "19841790355869/2048000000000",
+      "margin": "4858548102707/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 336,
+      "Gamma_lower": "20472642019/500000000",
+      "norm_upper": "11142941/1048576",
+      "matching_lower": "20164414214287/2048000000000",
+      "margin": "1254965007979/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 337,
+      "Gamma_lower": "20475613789/500000000",
+      "norm_upper": "5443685/524288",
+      "matching_lower": "10334831254311/1024000000000",
+      "margin": "10383136326917/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 338,
+      "Gamma_lower": "40957153509/1000000000",
+      "norm_upper": "5673801/524288",
+      "matching_lower": "9888420018483/1024000000000",
+      "margin": "9490313855261/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 339,
+      "Gamma_lower": "10240765483/250000000",
+      "norm_upper": "11003065/1048576",
+      "matching_lower": "20455814090243/2048000000000",
+      "margin": "5084643954269/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 340,
+      "Gamma_lower": "40968952953/1000000000",
+      "norm_upper": "11099961/1048576",
+      "matching_lower": "20272596495747/2048000000000",
+      "margin": "4993035157021/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 341,
+      "Gamma_lower": "2560926667/62500000",
+      "norm_upper": "10950465/1048576",
+      "matching_lower": "20570595559003/2048000000000",
+      "margin": "5142034688649/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 342,
+      "Gamma_lower": "5122585399/125000000",
+      "norm_upper": "5491821/524288",
+      "matching_lower": "10255896903679/1024000000000",
+      "margin": "10225267625653/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 343,
+      "Gamma_lower": "10246630653/250000000",
+      "norm_upper": "10984593/1048576",
+      "matching_lower": "20515915951563/2048000000000",
+      "margin": "5114694884929/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 344,
+      "Gamma_lower": "5124043129/125000000",
+      "norm_upper": "11001253/1048576",
+      "matching_lower": "20489339047143/2048000000000",
+      "margin": "5101406432719/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 345,
+      "Gamma_lower": "5124768819/125000000",
+      "norm_upper": "2714055/262144",
+      "matching_lower": "5194637869437/512000000000",
+      "margin": "10492025296043/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 346,
+      "Gamma_lower": "10250984817/250000000",
+      "norm_upper": "5627991/524288",
+      "matching_lower": "10001846983341/1024000000000",
+      "margin": "9717167784977/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 347,
+      "Gamma_lower": "20504855639/500000000",
+      "norm_upper": "11057437/1048576",
+      "matching_lower": "20397387708047/2048000000000",
+      "margin": "5055430763171/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 348,
+      "Gamma_lower": "41015466677/1000000000",
+      "norm_upper": "11027597/1048576",
+      "matching_lower": "20461562486623/2048000000000",
+      "margin": "5087518152459/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 349,
+      "Gamma_lower": "20510602781/500000000",
+      "norm_upper": "2784201/262144",
+      "matching_lower": "5063536045747/512000000000",
+      "margin": "9967618001283/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 350,
+      "Gamma_lower": "41026928027/1000000000",
+      "norm_upper": "5566709/524288",
+      "matching_lower": "10133308634199/1024000000000",
+      "margin": "9980091086693/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 351,
+      "Gamma_lower": "8206526833/200000000",
+      "norm_upper": "5618627/524288",
+      "matching_lower": "2006965566621/204800000000",
+      "margin": "1956625896901/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 352,
+      "Gamma_lower": "41038324069/1000000000",
+      "norm_upper": "11135379/1048576",
+      "matching_lower": "20274456737281/2048000000000",
+      "margin": "1248491319447/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 353,
+      "Gamma_lower": "41043997831/1000000000",
+      "norm_upper": "5607119/524288",
+      "matching_lower": "10063122592597/1024000000000",
+      "margin": "9839719003489/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 354,
+      "Gamma_lower": "5131206943/125000000",
+      "norm_upper": "5468749/524288",
+      "matching_lower": "10336273247903/1024000000000",
+      "margin": "10386020314101/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 355,
+      "Gamma_lower": "41055297297/1000000000",
+      "norm_upper": "5562419/524288",
+      "matching_lower": "10156212606689/1024000000000",
+      "margin": "10025899031673/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 356,
+      "Gamma_lower": "41060923179/1000000000",
+      "norm_upper": "11141943/1048576",
+      "matching_lower": "20284777913421/2048000000000",
+      "margin": "2499562932929/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 357,
+      "Gamma_lower": "41066533281/1000000000",
+      "norm_upper": "5674715/524288",
+      "matching_lower": "9942637305497/1024000000000",
+      "margin": "9598748429289/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 358,
+      "Gamma_lower": "4107212769/100000000",
+      "norm_upper": "2807753/262144",
+      "matching_lower": "1006114422103/102400000000",
+      "margin": "1967152452071/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 359,
+      "Gamma_lower": "8215541299/200000000",
+      "norm_upper": "2802885/262144",
+      "matching_lower": "1008301619419/102400000000",
+      "margin": "395180248267/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 360,
+      "Gamma_lower": "41083269781/1000000000",
+      "norm_upper": "1365299/131072",
+      "matching_lower": "2592058922593/256000000000",
+      "margin": "10449945199039/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 361,
+      "Gamma_lower": "20544408817/500000000",
+      "norm_upper": "5668845/524288",
+      "matching_lower": "9965511737983/1024000000000",
+      "margin": "9644497294261/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 362,
+      "Gamma_lower": "41094350141/1000000000",
+      "norm_upper": "5542637/524288",
+      "matching_lower": "10214844381567/1024000000000",
+      "margin": "10143162581429/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 363,
+      "Gamma_lower": "20549933693/500000000",
+      "norm_upper": "10949115/1048576",
+      "matching_lower": "20701273968889/2048000000000",
+      "margin": "650921736699/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 364,
+      "Gamma_lower": "41105369453/1000000000",
+      "norm_upper": "5584225/524288",
+      "matching_lower": "10139259706811/1024000000000",
+      "margin": "9991993231917/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 365,
+      "Gamma_lower": "1644434257/40000000",
+      "norm_upper": "10990803/1048576",
+      "matching_lower": "825244194793/81920000000",
+      "margin": "258614467203/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 366,
+      "Gamma_lower": "642442631/15625000",
+      "norm_upper": "11500925/1048576",
+      "matching_lower": "19640376124591/2048000000000",
+      "margin": "4676924971443/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 367,
+      "Gamma_lower": "20560892707/500000000",
+      "norm_upper": "10939111/1048576",
+      "matching_lower": "20743257092061/2048000000000",
+      "margin": "2614182727589/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 368,
+      "Gamma_lower": "20563613797/500000000",
+      "norm_upper": "5823365/524288",
+      "matching_lower": "9683380762503/1024000000000",
+      "margin": "9080235343301/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 369,
+      "Gamma_lower": "20566327503/500000000",
+      "norm_upper": "11265269/1048576",
+      "matching_lower": "20117360210519/2048000000000",
+      "margin": "4915417014407/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 370,
+      "Gamma_lower": "41138067729/1000000000",
+      "norm_upper": "5502007/524288",
+      "matching_lower": "10316583255373/1024000000000",
+      "margin": "10346640329041/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 371,
+      "Gamma_lower": "41143465843/1000000000",
+      "norm_upper": "2790597/262144",
+      "matching_lower": "5082342490183/512000000000",
+      "margin": "10042843779027/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 372,
+      "Gamma_lower": "20574424713/500000000",
+      "norm_upper": "10982505/1048576",
+      "matching_lower": "20686216734099/2048000000000",
+      "margin": "5199845276197/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 373,
+      "Gamma_lower": "41154218557/1000000000",
+      "norm_upper": "11152103/1048576",
+      "matching_lower": "20360468630493/2048000000000",
+      "margin": "2518485612197/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 374,
+      "Gamma_lower": "643118333/15625000",
+      "norm_upper": "11134795/1048576",
+      "matching_lower": "20399756587113/2048000000000",
+      "margin": "316038450169/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 375,
+      "Gamma_lower": "4116491377/100000000",
+      "norm_upper": "11209629/1048576",
+      "matching_lower": "4051813011971/409600000000",
+      "margin": "199450777563/40960000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 376,
+      "Gamma_lower": "10292560001/250000000",
+      "norm_upper": "1391269/131072",
+      "matching_lower": "2552468454887/256000000000",
+      "margin": "10133221457391/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 377,
+      "Gamma_lower": "41175552093/1000000000",
+      "norm_upper": "11124947/1048576",
+      "matching_lower": "20435353233857/2048000000000",
+      "margin": "1268603381519/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 378,
+      "Gamma_lower": "41180850109/1000000000",
+      "norm_upper": "5501249/524288",
+      "matching_lower": "10339968302683/1024000000000",
+      "margin": "10393410423661/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 379,
+      "Gamma_lower": "2574133383/62500000",
+      "norm_upper": "174963/16384",
+      "matching_lower": "317253536673/32000000000",
+      "margin": "10017700165367/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 380,
+      "Gamma_lower": "41191404223/1000000000",
+      "norm_upper": "11306007/1048576",
+      "matching_lower": "20097953002477/2048000000000",
+      "margin": "2452856705193/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 381,
+      "Gamma_lower": "10299165117/250000000",
+      "norm_upper": "5562693/524288",
+      "matching_lower": "10228055393991/1024000000000",
+      "margin": "10169584606277/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 382,
+      "Gamma_lower": "8240380587/200000000",
+      "norm_upper": "5555733/524288",
+      "matching_lower": "2048866657419/204800000000",
+      "margin": "2040428078497/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 383,
+      "Gamma_lower": "2575445731/62500000",
+      "norm_upper": "10889525/1048576",
+      "matching_lower": "20927499341079/2048000000000",
+      "margin": "5320486579687/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 384,
+      "Gamma_lower": "41212346823/1000000000",
+      "norm_upper": "11280367/1048576",
+      "matching_lower": "20169476349877/2048000000000",
+      "margin": "2470737542043/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 385,
+      "Gamma_lower": "20608774193/500000000",
+      "norm_upper": "2771915/262144",
+      "matching_lower": "5137795902441/512000000000",
+      "margin": "10264657428059/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 386,
+      "Gamma_lower": "41222736457/1000000000",
+      "norm_upper": "685321/65536",
+      "matching_lower": "1299737555123/128000000000",
+      "margin": "10509274700263/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 387,
+      "Gamma_lower": "644186111/15625000",
+      "norm_upper": "11011101/1048576",
+      "matching_lower": "20711324329871/2048000000000",
+      "margin": "5212399074083/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 388,
+      "Gamma_lower": "41233072397/1000000000",
+      "norm_upper": "5645111/524288",
+      "matching_lower": "10085725645389/1024000000000",
+      "margin": "9884925109073/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 389,
+      "Gamma_lower": "8247644081/200000000",
+      "norm_upper": "10956695/1048576",
+      "matching_lower": "4165628554569/409600000000",
+      "margin": "527080829557/102400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 390,
+      "Gamma_lower": "10310838799/250000000",
+      "norm_upper": "11130725/1048576",
+      "matching_lower": "20493498455079/2048000000000",
+      "margin": "5103486136687/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 391,
+      "Gamma_lower": "20624238419/500000000",
+      "norm_upper": "10724245/1048576",
+      "matching_lower": "21292649266487/2048000000000",
+      "margin": "5503061542391/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 392,
+      "Gamma_lower": "41253585397/1000000000",
+      "norm_upper": "11380967/1048576",
+      "matching_lower": "20015220274653/2048000000000",
+      "margin": "2432173523237/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 393,
+      "Gamma_lower": "41258680941/1000000000",
+      "norm_upper": "5519393/524288",
+      "matching_lower": "10344380188667/1024000000000",
+      "margin": "10402234195629/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 394,
+      "Gamma_lower": "2578985221/62500000",
+      "norm_upper": "5575115/524288",
+      "matching_lower": "10238150446057/1024000000000",
+      "margin": "10189774710409/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 395,
+      "Gamma_lower": "41268833247/1000000000",
+      "norm_upper": "5414633/524288",
+      "matching_lower": "10554187544339/1024000000000",
+      "margin": "10821848906973/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 396,
+      "Gamma_lower": "2063694507/50000000",
+      "norm_upper": "11126995/1048576",
+      "matching_lower": "4106410278797/409600000000",
+      "margin": "256138130307/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 397,
+      "Gamma_lower": "41278934279/1000000000",
+      "norm_upper": "11175419/1048576",
+      "matching_lower": "20442638467321/2048000000000",
+      "margin": "634757017851/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 398,
+      "Gamma_lower": "1290123929/31250000",
+      "norm_upper": "2726325/262144",
+      "matching_lower": "5243841710743/512000000000",
+      "margin": "10688840661267/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 399,
+      "Gamma_lower": "41288984551/1000000000",
+      "norm_upper": "5576313/524288",
+      "matching_lower": "10248723761987/1024000000000",
+      "margin": "10210921342269/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 400,
+      "Gamma_lower": "10323497703/250000000",
+      "norm_upper": "1383971/131072",
+      "matching_lower": "2582562464561/256000000000",
+      "margin": "10373973534783/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 401,
+      "Gamma_lower": "10324746143/250000000",
+      "norm_upper": "11268495/1048576",
+      "matching_lower": "20281380904853/2048000000000",
+      "margin": "2498713680787/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 402,
+      "Gamma_lower": "8260793179/200000000",
+      "norm_upper": "2801669/262144",
+      "matching_lower": "1020361100699/102400000000",
+      "margin": "404827833291/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 403,
+      "Gamma_lower": "20654467421/500000000",
+      "norm_upper": "5473981/524288",
+      "matching_lower": "10458805498479/1024000000000",
+      "margin": "10631084815253/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 404,
+      "Gamma_lower": "20656945737/500000000",
+      "norm_upper": "11297691/1048576",
+      "matching_lower": "20239622135001/2048000000000",
+      "margin": "622068497081/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 405,
+      "Gamma_lower": "10329708963/250000000",
+      "norm_upper": "5547059/524288",
+      "matching_lower": "10321144346849/1024000000000",
+      "margin": "10355762511993/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 406,
+      "Gamma_lower": "41323768037/1000000000",
+      "norm_upper": "10982295/1048576",
+      "matching_lower": "20865743548013/2048000000000",
+      "margin": "2644804341577/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 407,
+      "Gamma_lower": "41328688089/1000000000",
+      "norm_upper": "11076595/1048576",
+      "matching_lower": "20686601993761/2048000000000",
+      "margin": "1300009476507/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 408,
+      "Gamma_lower": "20666798033/500000000",
+      "norm_upper": "11177421/1048576",
+      "matching_lower": "20494701980959/2048000000000",
+      "margin": "5104087899627/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 409,
+      "Gamma_lower": "4133849203/100000000",
+      "norm_upper": "2776725/262144",
+      "matching_lower": "1031872588811/102400000000",
+      "margin": "2070185118903/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 410,
+      "Gamma_lower": "41343376037/1000000000",
+      "norm_upper": "5472215/524288",
+      "matching_lower": "10479888609069/1024000000000",
+      "margin": "10673251036433/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 411,
+      "Gamma_lower": "41348248147/1000000000",
+      "norm_upper": "11253813/1048576",
+      "matching_lower": "20360502586903/2048000000000",
+      "margin": "5036988202599/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 412,
+      "Gamma_lower": "646142319/15625000",
+      "norm_upper": "11002227/1048576",
+      "matching_lower": "20856858408609/2048000000000",
+      "margin": "1321291528363/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 413,
+      "Gamma_lower": "5169744613/125000000",
+      "norm_upper": "11160565/1048576",
+      "matching_lower": "20552569354071/2048000000000",
+      "margin": "5133021586183/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 414,
+      "Gamma_lower": "8272558733/200000000",
+      "norm_upper": "10867125/1048576",
+      "matching_lower": "4226129439467/409600000000",
+      "margin": "1084412101563/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 415,
+      "Gamma_lower": "20683809379/500000000",
+      "norm_upper": "2752997/262144",
+      "matching_lower": "5213163136423/512000000000",
+      "margin": "10566126363987/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 416,
+      "Gamma_lower": "20686216119/500000000",
+      "norm_upper": "10880613/1048576",
+      "matching_lower": "21114173346087/2048000000000",
+      "margin": "5413823582191/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 417,
+      "Gamma_lower": "41377234161/1000000000",
+      "norm_upper": "5551135/524288",
+      "matching_lower": "10343083343557/1024000000000",
+      "margin": "10399640505409/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 418,
+      "Gamma_lower": "41382024583/1000000000",
+      "norm_upper": "11210355/1048576",
+      "matching_lower": "20479968563617/2048000000000",
+      "margin": "1274180297739/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 419,
+      "Gamma_lower": "41386803557/1000000000",
+      "norm_upper": "10877071/1048576",
+      "matching_lower": "21135807545493/2048000000000",
+      "margin": "2712320340947/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 420,
+      "Gamma_lower": "2069578557/50000000",
+      "norm_upper": "5490919/524288",
+      "matching_lower": "2093606650361/204800000000",
+      "margin": "2129908064381/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 421,
+      "Gamma_lower": "8279265477/200000000",
+      "norm_upper": "172769/16384",
+      "matching_lower": "64980357007/6400000000",
+      "margin": "2101437612107/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 422,
+      "Gamma_lower": "20700536173/500000000",
+      "norm_upper": "11224139/1048576",
+      "matching_lower": "20472551597929/2048000000000",
+      "margin": "318313294257/64000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 423,
+      "Gamma_lower": "10351451519/250000000",
+      "norm_upper": "5474099/524288",
+      "matching_lower": "10508173101537/1024000000000",
+      "margin": "10729820021369/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 424,
+      "Gamma_lower": "10352632157/250000000",
+      "norm_upper": "11245169/1048576",
+      "matching_lower": "20441160611947/2048000000000",
+      "margin": "5077317215121/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 425,
+      "Gamma_lower": "8283048011/200000000",
+      "norm_upper": "2737641/262144",
+      "matching_lower": "1051069275191/102400000000",
+      "margin": "2146971864423/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 426,
+      "Gamma_lower": "4141994041/100000000",
+      "norm_upper": "5554561/524288",
+      "matching_lower": "2071651507359/204800000000",
+      "margin": "2085997778377/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 427,
+      "Gamma_lower": "2589039359/62500000",
+      "norm_upper": "5610589/524288",
+      "matching_lower": "10251228788303/1024000000000",
+      "margin": "10215931394901/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 428,
+      "Gamma_lower": "41429308109/1000000000",
+      "norm_upper": "11089103/1048576",
+      "matching_lower": "20765207206741/2048000000000",
+      "margin": "2619670256259/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 429,
+      "Gamma_lower": "8286795111/200000000",
+      "norm_upper": "10944541/1048576",
+      "matching_lower": "4210466865539/409600000000",
+      "margin": "1076580814599/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 430,
+      "Gamma_lower": "8287726427/200000000",
+      "norm_upper": "695217/65536",
+      "matching_lower": "258845350703/25600000000",
+      "margin": "2084220374907/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 431,
+      "Gamma_lower": "20721638949/500000000",
+      "norm_upper": "5606593/524288",
+      "matching_lower": "10268581330651/1024000000000",
+      "margin": "10250636479597/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 432,
+      "Gamma_lower": "20723956447/500000000",
+      "norm_upper": "2764353/262144",
+      "matching_lower": "5211538747739/512000000000",
+      "margin": "10559628809251/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 433,
+      "Gamma_lower": "20726268587/500000000",
+      "norm_upper": "5648065/524288",
+      "matching_lower": "10192322079963/1024000000000",
+      "margin": "10098117978221/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 434,
+      "Gamma_lower": "20728575393/500000000",
+      "norm_upper": "5504651/524288",
+      "matching_lower": "10474789718057/1024000000000",
+      "margin": "10663053254409/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 435,
+      "Gamma_lower": "2073087689/50000000",
+      "norm_upper": "1432843/131072",
+      "matching_lower": "501716599893/51200000000",
+      "margin": "1956427562803/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 436,
+      "Gamma_lower": "10366586551/250000000",
+      "norm_upper": "2805361/262144",
+      "matching_lower": "5136163925099/512000000000",
+      "margin": "10258129518691/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 437,
+      "Gamma_lower": "10367732027/250000000",
+      "norm_upper": "11204945/1048576",
+      "matching_lower": "20581572179467/2048000000000",
+      "margin": "5147522998881/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 438,
+      "Gamma_lower": "20737749769/500000000",
+      "norm_upper": "5512119/524288",
+      "matching_lower": "10469598341581/1024000000000",
+      "margin": "10652670501457/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 439,
+      "Gamma_lower": "324062973/7812500",
+      "norm_upper": "5532943/524288",
+      "matching_lower": "10431261701653/1024000000000",
+      "margin": "10575997221601/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 440,
+      "Gamma_lower": "41484611171/1000000000",
+      "norm_upper": "5739127/524288",
+      "matching_lower": "10030888497677/1024000000000",
+      "margin": "9775250813649/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 441,
+      "Gamma_lower": "41489151469/1000000000",
+      "norm_upper": "346463/32768",
+      "matching_lower": "650967300133/64000000000",
+      "margin": "10544427422551/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 442,
+      "Gamma_lower": "20746840741/500000000",
+      "norm_upper": "339827/32768",
+      "matching_lower": "664073198049/64000000000",
+      "margin": "10963816155863/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 443,
+      "Gamma_lower": "20749100629/500000000",
+      "norm_upper": "5666799/524288",
+      "matching_lower": "10179112247221/1024000000000",
+      "margin": "10071698312737/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 444,
+      "Gamma_lower": "20751355421/500000000",
+      "norm_upper": "2789093/262144",
+      "matching_lower": "5177246709927/512000000000",
+      "margin": "10422460658003/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 445,
+      "Gamma_lower": "20753605141/500000000",
+      "norm_upper": "11162643/1048576",
+      "matching_lower": "20701346219393/2048000000000",
+      "margin": "1301852504711/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 446,
+      "Gamma_lower": "20755849811/500000000",
+      "norm_upper": "11298243/1048576",
+      "matching_lower": "20441099553553/2048000000000",
+      "margin": "1269321671481/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 447,
+      "Gamma_lower": "41516178907/1000000000",
+      "norm_upper": "5499695/524288",
+      "matching_lower": "10514691803509/1024000000000",
+      "margin": "10742857425313/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 448,
+      "Gamma_lower": "20760324091/500000000",
+      "norm_upper": "10962501/1048576",
+      "matching_lower": "21106008972743/2048000000000",
+      "margin": "5409741395519/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 449,
+      "Gamma_lower": "41525107493/1000000000",
+      "norm_upper": "5486155/524288",
+      "matching_lower": "10545708552041/1024000000000",
+      "margin": "10804890922377/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 450,
+      "Gamma_lower": "41529556883/1000000000",
+      "norm_upper": "11007269/1048576",
+      "matching_lower": "21027693982567/2048000000000",
+      "margin": "5370583900431/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 451,
+      "Gamma_lower": "41533996397/1000000000",
+      "norm_upper": "2768573/262144",
+      "matching_lower": "5225333937007/512000000000",
+      "margin": "10614809566323/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 452,
+      "Gamma_lower": "41538426077/1000000000",
+      "norm_upper": "11443493/1048576",
+      "matching_lower": "20184776037223/2048000000000",
+      "margin": "4949124927759/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 453,
+      "Gamma_lower": "41542845969/1000000000",
+      "norm_upper": "11073459/1048576",
+      "matching_lower": "20912024662881/2048000000000",
+      "margin": "1328187310147/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 454,
+      "Gamma_lower": "20773628057/500000000",
+      "norm_upper": "5480019/524288",
+      "matching_lower": "10569033020993/1024000000000",
+      "margin": "10851539860281/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 455,
+      "Gamma_lower": "10387914139/250000000",
+      "norm_upper": "703181/65536",
+      "matching_lower": "1285905628959/128000000000",
+      "margin": "10287963881639/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 456,
+      "Gamma_lower": "41556047337/1000000000",
+      "norm_upper": "699643/65536",
+      "matching_lower": "1293096795193/128000000000",
+      "margin": "10403022541383/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 457,
+      "Gamma_lower": "41560428499/1000000000",
+      "norm_upper": "10987285/1048576",
+      "matching_lower": "21098337767351/2048000000000",
+      "margin": "5405905792823/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 458,
+      "Gamma_lower": "20782400043/500000000",
+      "norm_upper": "5568201/524288",
+      "matching_lower": "10405785065907/1024000000000",
+      "margin": "10525043950109/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 459,
+      "Gamma_lower": "20784581069/500000000",
+      "norm_upper": "2804137/262144",
+      "matching_lower": "5164875429203/512000000000",
+      "margin": "10372975535107/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 460,
+      "Gamma_lower": "41573514697/1000000000",
+      "norm_upper": "10971395/1048576",
+      "matching_lower": "21142773190353/2048000000000",
+      "margin": "1357030876081/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 461,
+      "Gamma_lower": "10394464451/250000000",
+      "norm_upper": "5640893/524288",
+      "matching_lower": "10270494055023/1024000000000",
+      "margin": "10254461928341/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 462,
+      "Gamma_lower": "83164383/2000000",
+      "norm_upper": "2706361/262144",
+      "matching_lower": "42873437567/4096000000",
+      "margin": "2230038520359/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 463,
+      "Gamma_lower": "20793257913/500000000",
+      "norm_upper": "11390579/1048576",
+      "matching_lower": "20337367596449/2048000000000",
+      "margin": "1256355176843/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 464,
+      "Gamma_lower": "20795415411/500000000",
+      "norm_upper": "5475505/524288",
+      "matching_lower": "10600159677739/1024000000000",
+      "margin": "10913793173773/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 465,
+      "Gamma_lower": "41595136529/1000000000",
+      "norm_upper": "11168499/1048576",
+      "matching_lower": "20779945196321/2048000000000",
+      "margin": "1311677376827/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 466,
+      "Gamma_lower": "20799716493/500000000",
+      "norm_upper": "11023045/1048576",
+      "matching_lower": "21068434612039/2048000000000",
+      "margin": "5390954215167/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 467,
+      "Gamma_lower": "41603720233/1000000000",
+      "norm_upper": "11004495/1048576",
+      "matching_lower": "21109055221717/2048000000000",
+      "margin": "2705632260003/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 468,
+      "Gamma_lower": "41607998309/1000000000",
+      "norm_upper": "11025703/1048576",
+      "matching_lower": "21072014096541/2048000000000",
+      "margin": "2696371978709/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 469,
+      "Gamma_lower": "8322453451/200000000",
+      "norm_upper": "10925261/1048576",
+      "matching_lower": "4254512255699/409600000000",
+      "margin": "1098603509679/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 470,
+      "Gamma_lower": "41616527107/1000000000",
+      "norm_upper": "11068141/1048576",
+      "matching_lower": "20997860866943/2048000000000",
+      "margin": "5355667342619/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 471,
+      "Gamma_lower": "20810388953/500000000",
+      "norm_upper": "5430253/524288",
+      "matching_lower": "10703875397247/1024000000000",
+      "margin": "11121224612789/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 472,
+      "Gamma_lower": "41625019689/1000000000",
+      "norm_upper": "10888055/1048576",
+      "matching_lower": "21358287739661/2048000000000",
+      "margin": "2767940389489/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 473,
+      "Gamma_lower": "8325850499/200000000",
+      "norm_upper": "11091599/1048576",
+      "matching_lower": "4193015051601/409600000000",
+      "margin": "106785490763/20480000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 474,
+      "Gamma_lower": "41633476361/1000000000",
+      "norm_upper": "2784055/262144",
+      "matching_lower": "5220562526541/512000000000",
+      "margin": "10595723924459/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 475,
+      "Gamma_lower": "20818845663/500000000",
+      "norm_upper": "1419173/131072",
+      "matching_lower": "2557802224103/256000000000",
+      "margin": "10175891611119/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 476,
+      "Gamma_lower": "20820948713/500000000",
+      "norm_upper": "10915347/1048576",
+      "matching_lower": "21322265854849/2048000000000",
+      "margin": "1379467459143/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 477,
+      "Gamma_lower": "41646094699/1000000000",
+      "norm_upper": "5548911/524288",
+      "matching_lower": "10485083689013/1024000000000",
+      "margin": "10683641196321/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 478,
+      "Gamma_lower": "41650283183/1000000000",
+      "norm_upper": "5559577/524288",
+      "matching_lower": "10466396161571/1024000000000",
+      "margin": "10646266141437/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 479,
+      "Gamma_lower": "650850983/15625000",
+      "norm_upper": "11108047/1048576",
+      "matching_lower": "20958765725013/2048000000000",
+      "margin": "2668059885827/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 480,
+      "Gamma_lower": "1666345357/40000000",
+      "norm_upper": "11013725/1048576",
+      "matching_lower": "845890379943/81920000000",
+      "margin": "1086073331687/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 481,
+      "Gamma_lower": "20831398129/500000000",
+      "norm_upper": "11328979/1048576",
+      "matching_lower": "20535791258817/2048000000000",
+      "margin": "1281158134639/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 482,
+      "Gamma_lower": "20833474973/500000000",
+      "norm_upper": "717447/65536",
+      "matching_lower": "1265421124669/128000000000",
+      "margin": "9960211812999/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 483,
+      "Gamma_lower": "1666843801/40000000",
+      "norm_upper": "5568591/524288",
+      "matching_lower": "418377854237/40960000000",
+      "margin": "2126473306029/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 484,
+      "Gamma_lower": "41675231531/1000000000",
+      "norm_upper": "11182565/1048576",
+      "matching_lower": "20834489822119/2048000000000",
+      "margin": "5273981820207/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 485,
+      "Gamma_lower": "41679359499/1000000000",
+      "norm_upper": "11032185/1048576",
+      "matching_lower": "21132427798851/2048000000000",
+      "margin": "5422950808573/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 486,
+      "Gamma_lower": "8336695793/200000000",
+      "norm_upper": "11087183/1048576",
+      "matching_lower": "4205845632657/409600000000",
+      "margin": "537135099079/102400000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 487,
+      "Gamma_lower": "10421897491/250000000",
+      "norm_upper": "5490851/524288",
+      "matching_lower": "10619727702193/1024000000000",
+      "margin": "10952929222681/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 488,
+      "Gamma_lower": "41691692529/1000000000",
+      "norm_upper": "1396721/131072",
+      "matching_lower": "2608565940587/256000000000",
+      "margin": "10582001342991/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 489,
+      "Gamma_lower": "41695786697/1000000000",
+      "norm_upper": "11002979/1048576",
+      "matching_lower": "21206292218353/2048000000000",
+      "margin": "1364970754581/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 490,
+      "Gamma_lower": "16679949/400000",
+      "norm_upper": "11115701/1048576",
+      "matching_lower": "33584505479/3276800000",
+      "margin": "1070378974267/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 491,
+      "Gamma_lower": "41703949973/1000000000",
+      "norm_upper": "11181425/1048576",
+      "matching_lower": "20866124069227/2048000000000",
+      "margin": "5289798943761/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 492,
+      "Gamma_lower": "41708019151/1000000000",
+      "norm_upper": "10977501/1048576",
+      "matching_lower": "21268579969999/2048000000000",
+      "margin": "5491026894147/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 493,
+      "Gamma_lower": "20856040033/500000000",
+      "norm_upper": "11094191/1048576",
+      "matching_lower": "21044828190709/2048000000000",
+      "margin": "2689575502251/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 494,
+      "Gamma_lower": "2607258297/62500000",
+      "norm_upper": "10979491/1048576",
+      "matching_lower": "21273001578673/2048000000000",
+      "margin": "1373309424621/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 495,
+      "Gamma_lower": "41720177243/1000000000",
+      "norm_upper": "11238799/1048576",
+      "matching_lower": "20770682199957/2048000000000",
+      "margin": "2621039004563/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 496,
+      "Gamma_lower": "41724213571/1000000000",
+      "norm_upper": "5448325/524288",
+      "matching_lower": "10721537582727/1024000000000",
+      "margin": "11156548983749/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 497,
+      "Gamma_lower": "4172824177/100000000",
+      "norm_upper": "1394855/131072",
+      "matching_lower": "523377754937/51200000000",
+      "margin": "425943360631/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 498,
+      "Gamma_lower": "2608266367/62500000",
+      "norm_upper": "11054259/1048576",
+      "matching_lower": "21143486547553/2048000000000",
+      "margin": "1357120045731/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 499,
+      "Gamma_lower": "41736273909/1000000000",
+      "norm_upper": "11021125/1048576",
+      "matching_lower": "21212309717191/2048000000000",
+      "margin": "5462891767743/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 500,
+      "Gamma_lower": "20870138957/500000000",
+      "norm_upper": "5583047/524288",
+      "matching_lower": "10466633620093/1024000000000",
+      "margin": "10646741058481/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 501,
+      "Gamma_lower": "16306357/390625",
+      "norm_upper": "1396589/131072",
+      "matching_lower": "523110834227/51200000000",
+      "margin": "85103257499/16384000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 502,
+      "Gamma_lower": "41748261957/1000000000",
+      "norm_upper": "10967029/1048576",
+      "matching_lower": "21330241728343/2048000000000",
+      "margin": "5521857773319/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 503,
+      "Gamma_lower": "20876121029/500000000",
+      "norm_upper": "11073863/1048576",
+      "matching_lower": "21125657195517/2048000000000",
+      "margin": "2709782753453/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 504,
+      "Gamma_lower": "20878107127/500000000",
+      "norm_upper": "5480483/524288",
+      "matching_lower": "10675113338673/1024000000000",
+      "margin": "11063700495641/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 505,
+      "Gamma_lower": "2610011161/62500000",
+      "norm_upper": "5460749/524288",
+      "matching_lower": "10715686040287/1024000000000",
+      "margin": "11144845898869/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 506,
+      "Gamma_lower": "2610258441/62500000",
+      "norm_upper": "11122655/1048576",
+      "matching_lower": "21042538750469/2048000000000",
+      "margin": "2689003142191/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 507,
+      "Gamma_lower": "1670723349/40000000",
+      "norm_upper": "10874601/1048576",
+      "matching_lower": "861242506251/81920000000",
+      "margin": "1124453647457/204800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 508,
+      "Gamma_lower": "41772024613/1000000000",
+      "norm_upper": "5456791/524288",
+      "matching_lower": "10729481679981/1024000000000",
+      "margin": "11172437178257/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 509,
+      "Gamma_lower": "41775957751/1000000000",
+      "norm_upper": "5424591/524288",
+      "matching_lower": "10794386071637/1024000000000",
+      "margin": "11302245961569/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 510,
+      "Gamma_lower": "41779883169/1000000000",
+      "norm_upper": "356651/32768",
+      "matching_lower": "640372277033/64000000000",
+      "margin": "10205386683351/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 511,
+      "Gamma_lower": "20891900449/500000000",
+      "norm_upper": "5566837/524288",
+      "matching_lower": "10520577544151/1024000000000",
+      "margin": "10754628906597/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 512,
+      "Gamma_lower": "5223463871/125000000",
+      "norm_upper": "11109855/1048576",
+      "matching_lower": "21091680484357/2048000000000",
+      "margin": "2701288575663/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 513,
+      "Gamma_lower": "1305987919/31250000",
+      "norm_upper": "5519737/524288",
+      "matching_lower": "10616569736771/1024000000000",
+      "margin": "10946613291837/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 514,
+      "Gamma_lower": "41795508249/1000000000",
+      "norm_upper": "2768325/262144",
+      "matching_lower": "5292765346119/512000000000",
+      "margin": "10884535202771/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 515,
+      "Gamma_lower": "41799395519/1000000000",
+      "norm_upper": "11003793/1048576",
+      "matching_lower": "21310797808331/2048000000000",
+      "margin": "5512135813313/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 516,
+      "Gamma_lower": "41803275249/1000000000",
+      "norm_upper": "1402957/131072",
+      "matching_lower": "2610668841247/256000000000",
+      "margin": "10598824548271/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 517,
+      "Gamma_lower": "41807147467/1000000000",
+      "norm_upper": "10886385/1048576",
+      "matching_lower": "21548048303083/2048000000000",
+      "margin": "5630761060689/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 518,
+      "Gamma_lower": "20905506101/500000000",
+      "norm_upper": "11087843/1048576",
+      "matching_lower": "21158533135473/2048000000000",
+      "margin": "1359000869221/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 519,
+      "Gamma_lower": "10453717371/250000000",
+      "norm_upper": "11108951/1048576",
+      "matching_lower": "21121256429741/2048000000000",
+      "margin": "2708682562009/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 520,
+      "Gamma_lower": "41818719341/1000000000",
+      "norm_upper": "10876947/1048576",
+      "matching_lower": "21578331495809/2048000000000",
+      "margin": "1411475664263/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 521,
+      "Gamma_lower": "41822561801/1000000000",
+      "norm_upper": "1392067/131072",
+      "matching_lower": "2634407051153/256000000000",
+      "margin": "10788730227519/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 522,
+      "Gamma_lower": "41826396893/1000000000",
+      "norm_upper": "2993611/262144",
+      "matching_lower": "4860661120233/512000000000",
+      "margin": "9156118299227/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 523,
+      "Gamma_lower": "20915112323/500000000",
+      "norm_upper": "1435021/131072",
+      "matching_lower": "2551493364063/256000000000",
+      "margin": "10125420730799/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 524,
+      "Gamma_lower": "20917022543/500000000",
+      "norm_upper": "11137267/1048576",
+      "matching_lower": "21085587558689/2048000000000",
+      "margin": "1349882672123/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 525,
+      "Gamma_lower": "41837858243/1000000000",
+      "norm_upper": "11264125/1048576",
+      "matching_lower": "20841722700207/2048000000000",
+      "margin": "5277598259251/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 526,
+      "Gamma_lower": "41841664143/1000000000",
+      "norm_upper": "5745379/524288",
+      "matching_lower": "10201488681841/1024000000000",
+      "margin": "10116451181977/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 527,
+      "Gamma_lower": "8369092563/200000000",
+      "norm_upper": "687895/65536",
+      "matching_lower": "266912939657/25600000000",
+      "margin": "2213301798171/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 528,
+      "Gamma_lower": "8369850857/200000000",
+      "norm_upper": "2800295/262144",
+      "matching_lower": "1048816585017/102400000000",
+      "margin": "2137961103727/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 529,
+      "Gamma_lower": "41853038581/1000000000",
+      "norm_upper": "11389495/1048576",
+      "matching_lower": "20612404085069/2048000000000",
+      "margin": "2581469475841/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 530,
+      "Gamma_lower": "41856815731/1000000000",
+      "norm_upper": "5507349/524288",
+      "matching_lower": "10674148638647/1024000000000",
+      "margin": "11061771095589/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 531,
+      "Gamma_lower": "261628661/6250000",
+      "norm_upper": "11066499/1048576",
+      "matching_lower": "4250196791773/409600000000",
+      "margin": "274111444429/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 532,
+      "Gamma_lower": "5233043587/125000000",
+      "norm_upper": "5553633/524288",
+      "matching_lower": "10587607079227/1024000000000",
+      "margin": "10888687976749/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 533,
+      "Gamma_lower": "20934052283/500000000",
+      "norm_upper": "5590737/524288",
+      "matching_lower": "10517061334667/1024000000000",
+      "margin": "10747596487629/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 534,
+      "Gamma_lower": "10467963349/250000000",
+      "norm_upper": "2815387/262144",
+      "matching_lower": "5220391735001/512000000000",
+      "margin": "10595040758299/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 535,
+      "Gamma_lower": "41875595211/1000000000",
+      "norm_upper": "11018207/1048576",
+      "matching_lower": "21360673949189/2048000000000",
+      "margin": "2768536941871/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 536,
+      "Gamma_lower": "1046983251/25000000",
+      "norm_upper": "10883331/1048576",
+      "matching_lower": "4325585620317/409600000000",
+      "margin": "283535047997/51200000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 537,
+      "Gamma_lower": "41883057907/1000000000",
+      "norm_upper": "5513737/524288",
+      "matching_lower": "10675108070259/1024000000000",
+      "margin": "11063689958813/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 538,
+      "Gamma_lower": "20943389419/500000000",
+      "norm_upper": "5523907/524288",
+      "matching_lower": "10657149905681/1024000000000",
+      "margin": "11027773629657/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 539,
+      "Gamma_lower": "41890492859/1000000000",
+      "norm_upper": "5501631/524288",
+      "matching_lower": "10702559296933/1024000000000",
+      "margin": "11118592412161/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 540,
+      "Gamma_lower": "41894199997/1000000000",
+      "norm_upper": "11280247/1048576",
+      "matching_lower": "20867928375053/2048000000000",
+      "margin": "2645350548337/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 541,
+      "Gamma_lower": "1675916011/40000000",
+      "norm_upper": "699187/65536",
+      "matching_lower": "52634640329/5120000000",
+      "margin": "2153465989979/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 542,
+      "Gamma_lower": "41901593721/1000000000",
+      "norm_upper": "5701661/524288",
+      "matching_lower": "10317559344527/1024000000000",
+      "margin": "10348592507349/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 543,
+      "Gamma_lower": "41905280357/1000000000",
+      "norm_upper": "10929917/1048576",
+      "matching_lower": "21563512944943/2048000000000",
+      "margin": "5638493381619/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 544,
+      "Gamma_lower": "41908960211/1000000000",
+      "norm_upper": "11102759/1048576",
+      "matching_lower": "21229699084189/2048000000000",
+      "margin": "2735793225621/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 545,
+      "Gamma_lower": "41912633307/1000000000",
+      "norm_upper": "11020029/1048576",
+      "matching_lower": "21395042365743/2048000000000",
+      "margin": "5554258092019/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 546,
+      "Gamma_lower": "41916299669/1000000000",
+      "norm_upper": "11729999/1048576",
+      "matching_lower": "20012136564181/2048000000000",
+      "margin": "2431402595619/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 547,
+      "Gamma_lower": "20959979661/500000000",
+      "norm_upper": "11289381/1048576",
+      "matching_lower": "20876466080103/2048000000000",
+      "margin": "5294969949199/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 548,
+      "Gamma_lower": "10480903073/250000000",
+      "norm_upper": "2745401/262144",
+      "matching_lower": "5370333418627/512000000000",
+      "margin": "11194807492803/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 549,
+      "Gamma_lower": "41927258601/1000000000",
+      "norm_upper": "11113309/1048576",
+      "matching_lower": "21227831166799/2048000000000",
+      "margin": "5470652492547/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 550,
+      "Gamma_lower": "20965449137/500000000",
+      "norm_upper": "11391495/1048576",
+      "matching_lower": "20688226160701/2048000000000",
+      "margin": "2600424994749/512000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 551,
+      "Gamma_lower": "5241816417/125000000",
+      "norm_upper": "2721213/262144",
+      "matching_lower": "5420370881391/512000000000",
+      "margin": "11394957343859/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 552,
+      "Gamma_lower": "4193815781/100000000",
+      "norm_upper": "1369045/131072",
+      "matching_lower": "538833636811/51200000000",
+      "margin": "2253363858147/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 553,
+      "Gamma_lower": "41941777721/1000000000",
+      "norm_upper": "11090045/1048576",
+      "matching_lower": "21288136245679/2048000000000",
+      "margin": "5500805031987/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 554,
+      "Gamma_lower": "41945391091/1000000000",
+      "norm_upper": "10975561/1048576",
+      "matching_lower": "21515437899059/2048000000000",
+      "margin": "5614455858677/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 555,
+      "Gamma_lower": "8389799589/200000000",
+      "norm_upper": "1403561/131072",
+      "matching_lower": "525628331767/51200000000",
+      "margin": "429544283559/81920000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 556,
+      "Gamma_lower": "20976299153/500000000",
+      "norm_upper": "5557759/524288",
+      "matching_lower": "10624732285797/1024000000000",
+      "margin": "10962938389889/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 557,
+      "Gamma_lower": "41956192197/1000000000",
+      "norm_upper": "2783385/262144",
+      "matching_lower": "5304486374307/512000000000",
+      "margin": "10931419315523/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 558,
+      "Gamma_lower": "20979889821/500000000",
+      "norm_upper": "5547609/524288",
+      "matching_lower": "10648233348579/1024000000000",
+      "margin": "11009940515453/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 559,
+      "Gamma_lower": "5245420083/125000000",
+      "norm_upper": "2774767/262144",
+      "matching_lower": "5323153533109/512000000000",
+      "margin": "11006087950731/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 560,
+      "Gamma_lower": "8393387057/200000000",
+      "norm_upper": "5440849/524288",
+      "matching_lower": "2172082532559/204800000000",
+      "margin": "2286859828777/409600000000",
+      "method": "rounded fourth power"
+    }
+  ],
+  "new_band_bottleneck": 546,
+  "new_band_matching": "20012136564181/2048000000000",
+  "new_band_mixed": "240798865222801/43008000000000",
+  "new_band_margin": "4254865222801/43008000000000",
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "strict_margin": "849438161/8601600000000",
+  "combined_fourth_rows": 3148288,
+  "combined_fourth_entries": 8867153152,
+  "combined_square_samples": 338195,
+  "combined_fourth_samples": 2795,
+  "signed_prefix_dimension": 6296576,
+  "signed_prefix_with_unit_dimension": 6307840,
+  "remaining_positive_low_blocks": 149439,
+  "original_arithmetic_guard_sha256": "8a08a25e7bebb96541b1a8af48808cd0a645f1cadb8541dd61c89e2e240742bb",
+  "guard_sha256": "218cf60f96fe58404cfc47ebd358f5f31aa4872885dce127730fbab96f3bc97b"
+}

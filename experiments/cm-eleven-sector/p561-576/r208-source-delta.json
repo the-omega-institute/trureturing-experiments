@@ -1,0 +1,218 @@
+[
+  {
+    "name": "coefficients.py",
+    "parent_sha256": "e3d44f43b5e9acf26e3ab86953cfe9b63b2d641a6d56e5b8d85ec38429878d38",
+    "source_sha256": "b7169767f5f3fe2a33479610f5ef3c989ad67971589829ba3186b99441b35752",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "block-square.cpp",
+    "parent_sha256": "afc52e9976e7db29dc984a8efdd0704dc0deff0f3a28455aa0baabfa8c8189e0",
+    "source_sha256": "ad7e3d8a1637a820526277d447b74cfa78293cab03c7642b13fe11a76713b540",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "square-check.py",
+    "parent_sha256": "bf27d68700bd6b8a387625e60ccbbfb8ccd250c3fca2334e40c1733d2b43eaf6",
+    "source_sha256": "4ae4ca63754db0da1eb6db379cc60ee27baec24055da8d7ab05b1837a6624d8b",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "fourth-power.cpp",
+    "parent_sha256": "e674c78c40e872faec110a29139e68a44ecc67a458addb0243bcfd89a202cadf",
+    "source_sha256": "3f8080eb28eea1c28245917f34fdda8a7bda66985c238aac6070727321a93860",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "fourth-check.py",
+    "parent_sha256": "b9fe98f78ed9a6c9a4cc28cb9d6944498149db81e81ea72202b278250c628190",
+    "source_sha256": "5c007f834e01aab5bec63e302a436a4ccd36b49eab9b7a1b868ef8f5b747b9f1",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "compute-run.py",
+    "parent_sha256": "fe716c2993d76a1f404458f3430ce5ccee73ad348af9d23e7190d06b069eb2f8",
+    "source_sha256": "616a2c7e65ce22ae5453da1f7c50a7089b117d3e4a121a67cb40ae3aaf278731",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "independent-Gamma.py",
+    "parent_sha256": "cb9d0c82904e79a56f3d744ef36547cec1f89db46bd5499498d6996aa4530c36",
+    "source_sha256": "406afaa67259bbf90aa652ff8457cba629c62fce979927a3c1ef70c1955c2c2f",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  },
+  {
+    "name": "book-check-run.py",
+    "parent_sha256": "a7dea599a52d5dd83d81315c7227f73459505ed8cf9430f32a653cae2fcea8fa",
+    "source_sha256": "3a574d6070727c2d624e2a07edfa75149bb45180fcdd8a236f55c5e1b065991c",
+    "transforms": [
+      [
+        "r206",
+        "r208"
+      ],
+      [
+        "545",
+        "561"
+      ],
+      [
+        "560",
+        "576"
+      ],
+      [
+        "range(561, 561)",
+        "range(561, 577)"
+      ],
+      [
+        "range(561,561)",
+        "range(561,577)"
+      ]
+    ]
+  }
+]
