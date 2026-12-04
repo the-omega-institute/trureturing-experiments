@@ -1877,6 +1877,62 @@ def verify_berry_attention():
           "and cubic Haar parity factor", 1-2*odd)
 
 
+def verify_frame_signals():
+    """Read the parent-frame Berry contrast for a repeated three-digit address."""
+    from collections import Counter
+    from flint import fmpz_mat
+    from math import gcd
+
+    corners = [fmpz_mat([[int(i == j or i == k) for j in range(3)]
+                          for i in range(3)]) for k in range(3)]
+    center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
+    children = corners + [center]
+    counts = Counter()
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        determinant = 2**word.count(3)
+        assert matrix.det() == determinant
+        counts[tuple(int(x) for x in matrix.charpoly().coeffs())] += 1
+        for frames in (1, 2, 9):
+            columns = matrix**frames
+            assert columns.det() == determinant**frames
+            assert all(gcd(*(int(columns[i, j]) for i in range(3))) == 1
+                       for j in range(3))
+    assert counts == {(-1, 3, -3, 1): 3, (-1, 5, -5, 1): 18,
+                      (-1, 5, -7, 1): 6, (-2, -7, -4, 1): 9,
+                      (-2, -7, -5, 1): 18, (-4, 11, -8, 1): 9,
+                      (-8, -15, -6, 1): 1}
+    print("Repeated three-digit addresses: 3 inverse-square and 61 exponential.")
+
+    # Common reference and common finite, conjugate-paired spectral sample.
+    lower = arb("0.73908513321516064165")
+    upper = arb("0.73908513321516064166")
+    assert lower.cos() > lower and upper.cos() < upper
+    gain = lower.union(upper).sin()
+    coherence = 1-arb(1)/(2*(14**2+arb(1)/4))
+    threshold = arb(1)/5000
+    for frames in (1, 2, 3, 9, 10):
+        power = 64**frames
+        central = 3*arb(3*power).sqrt()/((4*power-1)*arb(power+2).sqrt())
+        corner = 1/(arb(9*frames**2+1).sqrt()+3*frames)**2
+        basis = center**(3*frames)
+        gram = basis.transpose()*basis
+        squared = gram[0, 0]
+        pair = gram[0, 1]
+        assert all(gram[i, j] == (squared if i == j else pair)
+                   for i in range(3) for j in range(3))
+        direct = arb(basis.det())/(arb(squared).sqrt()*(squared+3*pair))
+        assert (direct-central).contains(0)
+        for name, phase, last in (("333", central, 2), ("000", corner, 9)):
+            maximum = gain*phase/(1+phase**2).sqrt()
+            minimum = coherence*maximum
+            if frames <= last:
+                assert minimum > threshold
+            else:
+                assert maximum < threshold
+            print(name, frames, "port contrast in", minimum.union(maximum).str(12))
+
+
 def verify_reserved_addresses(groups, normalizer):
     """Route four explicit sets of prime addresses without splitting their weights."""
     # Each entry specifies the prime tail length, the nonreserve prefix count,
@@ -2093,8 +2149,12 @@ if __name__ == "__main__":
                        help="check a reserved prime address witness and all second-direction maps")
     modes.add_argument("--berry-attention", action="store_true",
                        help="enclose the octant orientation contrast at the root phase setting")
+    modes.add_argument("--frame-signals", action="store_true",
+                       help="check parent-frame octant phase decay and orientation resolution")
     args = parser.parse_args()
-    if args.berry_attention:
+    if args.frame_signals:
+        verify_frame_signals()
+    elif args.berry_attention:
         verify_berry_attention()
     elif args.indivisible_paths or args.direction_precision:
         verify_indivisible_paths(args.direction_precision)
