@@ -1,0 +1,343 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=321..336; not Lean",
+  "accepted_positive_carriers": [
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336
+  ],
+  "accepted": [
+    {
+      "carrier": 321,
+      "Gamma_lower": "10213485991/250000000",
+      "norm_upper": "10858757/1048576",
+      "matching_lower": "20625928853511/2048000000000",
+      "margin": "656327168941/128000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 322,
+      "Gamma_lower": "40860164809/1000000000",
+      "norm_upper": "696973/65536",
+      "matching_lower": "1253775157151/128000000000",
+      "margin": "9935708363961/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 323,
+      "Gamma_lower": "10216591591/250000000",
+      "norm_upper": "5559089/524288",
+      "matching_lower": "10065983875243/1024000000000",
+      "margin": "10007273600031/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 324,
+      "Gamma_lower": "40872548749/1000000000",
+      "norm_upper": "5689709/524288",
+      "matching_lower": "9814032068863/1024000000000",
+      "margin": "9503369987271/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 325,
+      "Gamma_lower": "20439356041/500000000",
+      "norm_upper": "11230783/1048576",
+      "matching_lower": "19924678125093/2048000000000",
+      "margin": "4899991987319/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 326,
+      "Gamma_lower": "255530353/6250000",
+      "norm_upper": "1371837/131072",
+      "matching_lower": "510778497763/51200000000",
+      "margin": "2061289152013/409600000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 327,
+      "Gamma_lower": "40890982059/1000000000",
+      "norm_upper": "2763175/262144",
+      "matching_lower": "5071265235229/512000000000",
+      "margin": "10160366790461/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 328,
+      "Gamma_lower": "20448544467/500000000",
+      "norm_upper": "5557497/524288",
+      "matching_lower": "10084823206083/1024000000000",
+      "margin": "10044952261711/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 329,
+      "Gamma_lower": "40903177219/1000000000",
+      "norm_upper": "1369511/131072",
+      "matching_lower": "2560780512157/256000000000",
+      "margin": "10361549946801/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 330,
+      "Gamma_lower": "40909247027/1000000000",
+      "norm_upper": "11000093/1048576",
+      "matching_lower": "20406512315023/2048000000000",
+      "margin": "1285227270571/256000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 331,
+      "Gamma_lower": "10228824617/250000000",
+      "norm_upper": "5659597/524288",
+      "matching_lower": "9894732424991/1024000000000",
+      "margin": "9664770699527/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 332,
+      "Gamma_lower": "8184266331/200000000",
+      "norm_upper": "10842101/1048576",
+      "matching_lower": "4145493019819/409600000000",
+      "margin": "66267318429/12800000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 333,
+      "Gamma_lower": "20463673349/500000000",
+      "norm_upper": "5840475/524288",
+      "matching_lower": "9547623775001/1024000000000",
+      "margin": "8970553399547/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 334,
+      "Gamma_lower": "5116667963/125000000",
+      "norm_upper": "5658405/524288",
+      "matching_lower": "9906299710823/1024000000000",
+      "margin": "9687905271191/2048000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 335,
+      "Gamma_lower": "40939322781/1000000000",
+      "norm_upper": "11304999/1048576",
+      "matching_lower": "19841790355869/2048000000000",
+      "margin": "4858548102707/1024000000000",
+      "method": "rounded fourth power"
+    },
+    {
+      "carrier": 336,
+      "Gamma_lower": "20472642019/500000000",
+      "norm_upper": "11142941/1048576",
+      "matching_lower": "20164414214287/2048000000000",
+      "margin": "1254965007979/256000000000",
+      "method": "rounded fourth power"
+    }
+  ],
+  "weakest_new_matching": {
+    "carrier": 333,
+    "Gamma_lower": "20463673349/500000000",
+    "norm_upper": "5840475/524288",
+    "matching_lower": "9547623775001/1024000000000",
+    "margin": "8970553399547/2048000000000",
+    "method": "rounded fourth power"
+  },
+  "target": "2024938830091/409600000000",
+  "coefficient_error": "58443/524288",
+  "complete_crossing_loss": "1435648021/344064000",
+  "dimension": 5632,
+  "new_signed_band_dimension": 180224,
+  "signed_band_321_through_336_mixed_lower": "110772097962521/21504000000000",
+  "new_band_simple_floor": "5",
+  "new_band_simple_floor_margin": "3252097962521/21504000000000",
+  "signed_band_2_through_336_mixed_lower": "6632514906911/8601600000000",
+  "signed_band_2_through_336_dimension": 3773440,
+  "sharpened_signed_band_2_through_336_mixed_lower": "6956833656911/8601600000000",
+  "sharpened_signed_band_2_through_336_above_four_fifths": true,
+  "p3_rounding_strengthening": {
+    "original_p3_receipt": "r136-fourth-p3.json",
+    "original_p3_receipt_sha256": "08fa837e14fd87efb6a335644d9c8a8cf002c3d12774890ff84eb14818398b2c",
+    "original_p3_native_stdout_sha256": "e78171855cb323f9ae0798d910bb688d35c97a302a72f69fc881164be01bee87",
+    "Gamma_lower": "6301657259/200000000",
+    "rounded_square_norm_root": 457597,
+    "rounded_square_twice_row_upper": 418788713682,
+    "old_rounding_error": "11/4",
+    "new_rounding_error": "1089/560",
+    "Q_squared_norm_upper": "16294679/143360",
+    "dyadic_norm_root": 11179151,
+    "norm_upper": "11296037/1048576",
+    "matching_lower": "2040382580091/409600000000",
+    "complete_mixed_lower": "6956833656911/8601600000000",
+    "strict_margin_above_four_fifths": "75553656911/8601600000000",
+    "all_other_accepted_endpoints_strictly_larger": true,
+    "old_native_receipt_unchanged": true,
+    "Gamma_independently_rechecked": true,
+    "unchanged_runner_up_carrier": 2,
+    "unchanged_runner_up_matching_lower": "1275935406237/256000000000"
+  },
+  "signed_band_1_through_336_mixed_lower": "-6620796675503/43008000000000",
+  "signed_band_1_through_336_dimension": 3784704,
+  "signed_band_union_high_carriers_mixed_lower": "-16013478709693/5376000000000",
+  "remaining_positive_low_blocks": 149663,
+  "remaining_low_interval": [
+    337,
+    149999
+  ],
+  "remaining_phase_sectors": 1013,
+  "all_carrier_eleven_sector_floor": "UNPROVED",
+  "full_continuous_tail": "UNPROVED",
+  "corrected_Schur_gap": "UNPROVED",
+  "complete_square_rows": 90112,
+  "complete_fourth_rows": 90112,
+  "complete_fourth_upper_triangle_entries": 253800448,
+  "independent_square_entries": 9680,
+  "independent_fourth_entries": 80,
+  "computation_steps": [
+    {
+      "source": "r176-coefficients.py",
+      "source_sha256": "1bb7287c676c234c11818c3ceb218760e6defa14daebb8b63bb98f3311c8a583",
+      "exit_code": 0,
+      "seconds": 14.96978087502066
+    },
+    {
+      "source": "r176-square-check.py",
+      "source_sha256": "7e9bd56d52f832fbea1f0461748a101d619e0c9f990ae63e4ffd9f4fa47bfa03",
+      "exit_code": 0,
+      "seconds": 169.62707758299075
+    },
+    {
+      "source": "r176-fourth-check.py",
+      "source_sha256": "6d758d087adc7b17c2523657f2d8d1c94f0260ceb756ed79ddbfb13cd0d1f08a",
+      "exit_code": 0,
+      "seconds": 1351.7761357909767
+    }
+  ],
+  "max_child_rss_bytes": 600588288,
+  "book_check_exit_code": 0,
+  "book_check_base": "b50139472b1e678dfd7b8d54ff3b8ecaf5671c28",
+  "book_check_unchanged_inputs": 378,
+  "book_check_warning_count": 4,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "publication_acceptance": false,
+  "lean_verification": false,
+  "independent_review_claim": false,
+  "predecessor_publication_pr": 7266,
+  "predecessor_state": "MERGED",
+  "predecessor_merge_commit": "fda9ecc15d77ac076b5d7df7431813b5f8934db9",
+  "predecessor_landed_source_verified": true,
+  "pages_acceptance": false,
+  "rounded_square_positivity_not_assumed": true,
+  "rounding_positivity_obstruction": {
+    "Q_denominator": 128,
+    "Q_numerator": [
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0
+      ]
+    ],
+    "E": 4096,
+    "R": [
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        4
+      ]
+    ],
+    "witness": [
+      0,
+      -4,
+      1
+    ],
+    "Q_square_quadratic": 0,
+    "R_quadratic": -4,
+    "production_D_compatible": true,
+    "manual_minimality": "Dimension 3 is minimal for zero-diagonal Hermitian Q: in dimension 2, Q^2=|z|^2 I.",
+    "scope": "generic finite Hermitian norm supplier; not an original CM negative witness"
+  },
+  "sources": {
+    "r176-coefficients.py": "1bb7287c676c234c11818c3ceb218760e6defa14daebb8b63bb98f3311c8a583",
+    "r176-block-square.cpp": "55d5482c5e2bc37b0d133277bec0d266ec47c40410dd0e5c007c4f624677f938",
+    "r176-square-check.py": "7e9bd56d52f832fbea1f0461748a101d619e0c9f990ae63e4ffd9f4fa47bfa03",
+    "r176-fourth-power.cpp": "ffc6e567a3f90469a7eb6b015fc327eb80da85d0a35bcf97a95b5c1765d21bd0",
+    "r176-fourth-check.py": "6d758d087adc7b17c2523657f2d8d1c94f0260ceb756ed79ddbfb13cd0d1f08a",
+    "r176-compute-run.py": "8c443980709a266ae675713c0288e72c20936a1dfc1e3c4b5efff55c71c38d31",
+    "r176-independent-Gamma.py": "a8eec7182883d38e1b32e2232df11d9ef313cff01efea8b3d82bf39d58f9d47c",
+    "r176-book-check-run.py": "87a122b21691f0ff9eedd2b9fdfa603de1ca1bac707f6f6f802a4ebe60175f6f",
+    "r176-research-guard.py": "3f186a4197ff97a676db6f9d4c8a0f41662cd6784ce3cea59705f1e8c2f46c25",
+    "r176-start.py": "294e3697ae8ab8fe3b0ec431135f1f73e8ed15060defd671261efc1612dabee5"
+  },
+  "receipts": {
+    "r176-source-delta.json": "f27b8175c8f7e5587db4cf481a24e272b70754619cd63569891951e9a9b48d9b",
+    "r176-fixed-thresholds.json": "5897104145947c1dc71168983a6a12e7e65d6e9b2f3c609ba636bfde146c5a46",
+    "r176-square-certificates.json": "3ed27e8d2095bc97fb4dfcd315dccc1dc37a87a36fc31f18c1d07c0f68a5b201",
+    "r176-fourth-certificates.json": "531f68e3ba29123d04365db83301e5eba01fc5593b400114b67d32cb435284c1",
+    "r176-independent-Gamma.json": "f05a896771e2ec34bdd130eb5fcf47323f060383c32859bf88a46f0b56ed942c",
+    "r176-native-compile.json": "d8a866d483b20fd8e3669dcd78f54591be560bbf1a308619b9bc894884b09f0a",
+    "r176-computation-result.json": "3fb5ce5b8bca51ddae68c708e46f2ff72b4887920aff1dc49804a748c94174ca",
+    "r176-final-book-check-result.json": "2b19d336bb4f2c0ff807c101684223218161cb292f02e329afaae730288e7e4f",
+    "r176-reuse-search.json": "75b9ea1f144946469b7b587d879e353ee4ea3093b1650b2e32a03f7119c1301f",
+    "r174-research-guard.json": "e05c6556e8846862a15461b38a757c1ed3e0824b15608f6f56c4c1081d558e6c",
+    "r136-fourth-p3.json": "08fa837e14fd87efb6a335644d9c8a8cf002c3d12774890ff84eb14818398b2c",
+    "r136-fourth-p3.stdout": "e78171855cb323f9ae0798d910bb688d35c97a302a72f69fc881164be01bee87",
+    "r176-predecessor.json": "b7810684c4fcc85fceeefb907bbf7a73a048e1241f1d55d7ff6852ccd004821f",
+    "r176-predecessor-landing.json": "588007802ab542743e6940d8fd64bbef3352684295fc36a7eff6b2dbcd28c82c"
+  },
+  "guard_sha256": "3f186a4197ff97a676db6f9d4c8a0f41662cd6784ce3cea59705f1e8c2f46c25"
+}
