@@ -1,0 +1,30 @@
+{
+  "owned_numerical_jobs_active": false,
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r212-coefficients.npz",
+      "sha256": "d6749ead2420396aa5ec68c3fca97910a06abecd800a967eff10e819159a5b15",
+      "logical_bytes": 15860582
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r212-block-square",
+      "sha256": "b6d804fc0d66cd2cf5cc2b50e9d66b803b30e57436cb9192ef865bfdbd881515",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r212-fourth-power",
+      "sha256": "5841cd6b5d211d7eed3758434901f7be33f2a7c12aa2b4841c25acbb658c69cd",
+      "logical_bytes": 39696
+    }
+  ],
+  "removed_python_cache": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/__pycache__/r212-square-check.cpython-312.pyc",
+      "sha256": "d6ce3694bac4f204ae3f832e822c3b78f9113b21bb3859757b2b1f4e27dc0199",
+      "logical_bytes": 11946
+    }
+  ],
+  "rounded_matrices_removed_by_producer": true,
+  "retained": "original scientific sources, native stdout/stderr, compact receipts, note and still-running scoped book check",
+  "df": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   824Gi    23Gi    98%     14M  238M    5%   /System/Volumes/Data\n"
+}
