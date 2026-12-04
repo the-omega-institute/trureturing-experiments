@@ -4,6 +4,8 @@
 
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
 
+《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，按书中的固定实验提交与命令复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。
+
 2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 联合确认了 Levent Alpöge 的黎曼猜想形式化命题与证明。trureturing 移植了该证明，并以 `D5/S3/Zeros/GRH.riemannHypothesis` 冻结经典黎曼猜想。这里直接使用黎曼 ζ 函数的每个非平凡零点都在临界线 $\Re s=1/2$ 上的结论。有限算术证书仍使用各自指定的零点编号与高度包围。全谱推导另用所列显式公式、频率条件与一致估计，物理模型的输入与匹配条件见各节。[Lean 与 Mathlib 联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [trureturing 冻结声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L17)
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
