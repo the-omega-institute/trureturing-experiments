@@ -1,0 +1,82 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=481..496; not Lean",
+  "accepted_positive_carriers": [
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496
+  ],
+  "weakest_new_matching": {
+    "carrier": 482,
+    "Gamma_lower": "20833474973/500000000",
+    "norm_upper": "717447/65536",
+    "matching_lower": "1265421124669/128000000000",
+    "margin": "9960211812999/2048000000000",
+    "method": "rounded fourth power"
+  },
+  "target": "2057305236341/409600000000",
+  "coefficient_error": "58443/524288",
+  "complete_crossing_loss": "1435648021/344064000",
+  "dimension": 5632,
+  "new_band_simple_floor": "11/2",
+  "new_band_simple_floor_margin": "1147686907973/5376000000000",
+  "new_band_mixed_lower": "30715686907973/5376000000000",
+  "new_signed_band_dimension": 180224,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 5575680,
+  "minimizing_prefix_carrier": 3,
+  "strict_margin_above_17_20": "849438161/8601600000000",
+  "remaining_positive_low_blocks": 149503,
+  "remaining_low_interval": [
+    497,
+    149999
+  ],
+  "remaining_phase_sectors": 1013,
+  "signed_band_1_through_496_mixed_lower": "-6620796675503/43008000000000",
+  "signed_band_union_high_carriers_mixed_lower": "-16013478709693/5376000000000",
+  "complete_square_rows": 90112,
+  "complete_fourth_rows": 90112,
+  "complete_fourth_upper_triangle_entries": 253800448,
+  "independent_square_entries": 9680,
+  "independent_fourth_entries": 80,
+  "computation_steps": [
+    {
+      "source": "r198-coefficients.py",
+      "source_sha256": "22189e3b49b3a3dd1d94b028519f8d2be989b87deb04c7af1cb64530486dd98b",
+      "exit_code": 0,
+      "seconds": 22.622740166
+    },
+    {
+      "source": "r198-square-check.py",
+      "source_sha256": "53190320f76a7875bee128281625eb7eff10b00600ab8f1e94371d3dc652c834",
+      "exit_code": 0,
+      "seconds": 205.442356625
+    },
+    {
+      "source": "r198-fourth-check.py",
+      "source_sha256": "dd25031f598d460340a3df460f69edc1b1e1a2aefa84d583ad75c2d75af98c61",
+      "exit_code": 0,
+      "seconds": 768.568037416
+    }
+  ],
+  "max_child_rss_bytes": 596393984,
+  "rounded_square_positivity_not_assumed": true,
+  "all_carrier_positivity": "UNPROVED",
+  "full_continuous_tail": "UNPROVED",
+  "corrected_Schur_gap": "UNPROVED",
+  "lean_verification": false,
+  "independent_full_audit": false
+}

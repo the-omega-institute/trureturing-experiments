@@ -1,0 +1,15 @@
+# Complete eleven-sector CM blocks, p=481,...,496
+
+These are the original Round 198 research programs and compact terminal receipts supporting the bilingual CM appendix of Omega Unification. They are manual integer certificates, not Lean verification or an independent complete human RH proof. The complete matching endpoints use all eleven sectors, all 322 signed terms, primitive corrections, full Gamma tails, ordered products and both finite endpoints.
+
+The new-band minimum occurs at p=482. Subtracting the full signed crossing loss 1435648021/344064000 once gives 30715686907973/5376000000000 > 11/2. The inherited original p=3 endpoint preserves 7312209438161/8601600000000 > 17/20 through |p|=496. The exact domain is the weighted Gamma form domain, not bare L2 closure. There remain 149503 positive low matching blocks, 1013 phase sectors and the continuous/kernel suppliers and corrected 17/2 Schur gap.
+
+Reproduction requires Python 3 with NumPy, and a C++17 compiler. In this directory, r198-start.py compiles the two native helpers with the recorded macOS SDK, then runs the coefficient, complete-square, complete rounded-fourth-power and independent Gamma producers. On another host adapt only its compiler/SDK arguments. Generated coefficient arrays, native binaries and rounded matrices are omitted; the producers regenerate them. At most two rounded matrices coexisted in the original run, each about 242 MiB.
+
+The three original numerical stages exited 0. Complete enumeration covers 90112 first-square scalar rows, 90112 rounded-fourth scalar rows and 253800448 fourth-power upper-triangle entries. Separately, arbitrary-precision direct products check 9680 first-square entries and 80 fourth-power entries. These selected checks supplement the complete producer; they are not an independent full audit. r198-independent-Gamma.json records all sixteen independent full Gamma comparisons. Original source identities, native exits, matrix hashes and integer-width admissions are preserved without relabeling predecessor receipts.
+
+The r178,...,r196 arithmetic acceptance files are fixed inherited data, including the original p=2,3 error rows. Historical guards may require their original parent inputs; this archive does not claim an independent rerun of every inherited supplier. The parent recipes named in r198-source-delta.json are preserved in the preceding p465-480 archive at commit 2ff43cffcda0feafa85c3b6190853ecf37f886b6. r85-complete-integrals.py is the unchanged interval-arithmetic dependency.
+
+Book context and scope: https://github.com/the-omega-institute/trureturing-books/issues/5917 . The source baseline remains lsernau/grh-lean grh-compact (November 25, 2026; 76149 LOC), with the Brox and Rubinstein simplifications. General Dedekind/Hecke/Artin GRH and zero simplicity are separate open problems.
+
+All original files retain their existing licenses and provenance. This compact evidence is retained while it supports the published mathematical bounds; reproducible large intermediates are excluded.
