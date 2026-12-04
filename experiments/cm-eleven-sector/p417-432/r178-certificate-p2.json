@@ -1,0 +1,27 @@
+{
+  "carrier": 2,
+  "status": "pass",
+  "twice_error_row_max": 2345212417286,
+  "max_error_row": 2829,
+  "error_norm_upper": "1172606208643/1099511627776",
+  "Q_squared_norm_upper": "113735914408579/1099511627776",
+  "root_numerator": 10664705,
+  "complete_arithmetic_norm_upper": "10781591/1048576",
+  "Gamma_lower": "30697356079/1000000000",
+  "matching_lower": "10376297703021/2048000000000",
+  "mixed_lower": "38446249138441/43008000000000",
+  "margin_above_17_20": "1889449138441/43008000000000",
+  "independent_square_samples": 605,
+  "coefficient_array_sha256": {
+    "qr": "e845418a751d13157eab25e414e0aadbefe6eee0bf49fdcfdad223c6ea21d1ac",
+    "qi": "5bbec949655168d8424fbbe5b0e775a74c67303d7cde9a0b688bfee89094007f",
+    "carriers": "b5c538e71bf78c2dd056c79dd804e790569d91a005715b38492d47265f29c73e"
+  },
+  "original_square_receipt_sha256": "49ff2c07bcbf768d41bab805794261762ada023b41a0395fe05dd7cbf3ceaa2a",
+  "original_fourth_receipt_sha256": "7d998e0d449d88e4ee6896d6a092e452a1977a4229c0b49bd01f5ea45904cb21",
+  "original_rounded_square_sha256": "56e67bb8df60bd558ef5129de75e0818e398a80c78a9fce9fa4796ddc858279f",
+  "native_result_sha256": "0c1f3466156853f8fdc0375797670ba3f0d5825d44b7da8df1cba55c55f06fe3",
+  "native_stdout_sha256": "05faab6bc1dd6847d0e17cda4f41a8aaa5f73b8cbd68ab9516cc8c959f3af794",
+  "max_coefficient_component": 760969,
+  "max_rounded_square_component": 45404
+}

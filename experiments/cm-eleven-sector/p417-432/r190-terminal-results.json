@@ -1,0 +1,16 @@
+{
+  "computation": {
+    "chunk_id": "7909da",
+    "wall_time_seconds": 113.796054458,
+    "exit_code": 0,
+    "original_token_count": 73,
+    "output": "{\"source\": \"r190-fourth-check.py\", \"source_sha256\": \"f1f390035d718d3ae505ec60864b34e95f2b39ed632a9a6f1a82d7044f0f0cd9\", \"exit_code\": 0, \"seconds\": 1015.4827597500989}\nFourth-power unresolved: []\nIndependent complete Gamma endpoints: 16/16 passed; exact head and full positive tail retained.\n"
+  },
+  "book_check": {
+    "chunk_id": "babf2b",
+    "wall_time_seconds": 126.349919417,
+    "exit_code": 0,
+    "original_token_count": 97,
+    "output": "{\n  \"command\": \"./tbook check --book omega-unification\",\n  \"base\": \"13b6c6945b12792ce0f92096db3a7c910a07be06\",\n  \"exit_code\": 0,\n  \"seconds\": 1206.8917840840295,\n  \"inputs_unchanged\": true,\n  \"changed_inputs\": [],\n  \"log_sha256\": \"aea63c8e5fc542d5a9b2a720fb330ffe9885b086024f47cd2a449d7bb7f8e5b9\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n}\n"
+  }
+}
