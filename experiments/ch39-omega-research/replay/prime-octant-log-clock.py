@@ -1291,6 +1291,86 @@ def verify_axis_drift(p_two, p_lower):
     print("Two-call mean only, prime-weighted residue gap at this limit:", (p_two/9).str(16))
 
 
+def verify_path_handedness(p_two, p_lower):
+    """Compare a native word with its mirror using exact doubled quaternions."""
+    from collections import Counter, deque
+    from math import gcd
+
+    identity = (2, 0, 0, 0)
+
+    def canonical(q):
+        return q if next(x for x in q if x) > 0 else tuple(-x for x in q)
+
+    def multiply(q, r):
+        a, b, c, d = q
+        e, f, g, h = r
+        twice = (a*e-b*f-c*g-d*h, a*f+b*e+c*h-d*g,
+                 a*g-b*h+c*e+d*f, a*h+b*g-c*f+d*e)
+        assert all(x % 2 == 0 for x in twice)
+        return canonical(tuple(x//2 for x in twice))
+
+    letters = sorted({canonical(q) for q in native_seed_outputs() if abs(q[0]) == 1})
+    assert len(letters) == 8
+    def next_letters(last, min_dot):
+        return [q for q in letters if sum(x*y for x, y in zip(last[1:], q[1:])) >= min_dot]
+
+    def step(state, q):
+        _, forward, reverse = state
+        return q, multiply(q, forward), multiply(reverse, q)
+
+    def mismatch(state):
+        _, forward, reverse = state
+        return forward[0]**2 != reverse[0]**2
+
+    def count_words(length, min_dot):
+        paths = Counter((q, q, q) for q in letters)
+        for _ in range(1, length):
+            extended = Counter()
+            for state, weight in paths.items():
+                for q in next_letters(state[0], min_dot):
+                    extended[step(state, q)] += weight
+            paths = extended
+        return sum(paths.values()), sum(n for state, n in paths.items() if mismatch(state))
+
+    assert count_words(3, -3) == (512, 48)
+    assert count_words(3, -1) == (392, 48)
+    assert count_words(3, 1) == (128, 0)
+    assert count_words(4, 1) == (512, 48)
+    u, v, w = (1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, -1)
+    state = (u, identity, identity)
+    for q in (u, v, v, w):
+        state = step(state, q)
+    assert state[1:] == (identity, (0, 2, 0, 0))
+
+    # The same graph tracks forward and reverse projective products of a
+    # Markov word. Equal indegrees certify stationarity of the uniform law.
+    start = (u, identity, identity)
+    distance = {start: 0}
+    indegrees = Counter()
+    todo = deque([start])
+    period = 0
+    while todo:
+        state = todo.popleft()
+        depth = distance[state]+1
+        for q in next_letters(state[0], 1):
+            target = step(state, q)
+            indegrees[target] += 1
+            if target not in distance:
+                distance[target] = depth
+                todo.append(target)
+            period = gcd(period, depth-distance[target])
+    assert len(distance) == 384 and set(indegrees.values()) == {4}
+    assert all((q, q, q) in distance for q in letters)
+    assert period == 1
+    differing = [s for s in distance if mismatch(s)]
+    assert len(differing) == 48
+    assert all({f[0]**2, r[0]**2} == {0, 4} for _, f, r in differing)
+    assert (arb("0.00563329568613") < p_two/16 < arb("0.00563329568615"))
+    assert p_lower/16 > arb("0.00561845070")
+    print("Native walk stationary forward/reverse mismatch:", Fraction(len(differing), len(distance)))
+    print("Prime-weighted stationary mean absolute error from the Gram record:", (p_two/16).str(16))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1380,6 +1460,7 @@ def verify_hidden_reset():
     verify_spectral_residue(p_two, both_lower)
     verify_coherent_queries(p_two, both_lower)
     verify_axis_drift(p_two, both_lower)
+    verify_path_handedness(p_two, both_lower)
 
 
 if __name__ == "__main__":
