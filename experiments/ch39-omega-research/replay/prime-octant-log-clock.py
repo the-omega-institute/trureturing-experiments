@@ -1002,6 +1002,47 @@ def verify_shared_calibration(weights, p_lower, pair_lower):
     print("Frozen-RH lower bound on 162-route coverage:", coverage(162, p_lower).str(15))
 
 
+def verify_spectral_residue(p_two, p_lower):
+    """Test two geometric moments against the isolated atom of a model response."""
+    from collections import Counter
+    from math import prod
+
+    def fidelity(q):
+        return Fraction(q[0]**2, sum(v*v for v in q))
+
+    counts = Counter(fidelity(q) for q in native_seed_outputs())
+    assert counts == {1: 8, Fraction(1, 4): 32, 0: 24}
+    nodes = tuple(map(fidelity, ((1, 2, 0, 0), (7, 9, 3, 1), (1, 1, 0, 0), (1, 0, 0, 0))))
+    assert nodes == (Fraction(1, 5), Fraction(7, 20), Fraction(1, 2), 1)
+    plus, minus = (0, 160, 0, 9), (65, 0, 104, 0)
+    def moment(register, order):
+        return sum(n*y**order for n, y in zip(register, nodes))/169
+    assert sum(plus) == sum(minus) == 169
+    assert moment(plus, 1) == moment(minus, 1) == Fraction(5, 13)
+    assert moment(plus, 2) == moment(minus, 2) == Fraction(11, 65)
+    assert moment(plus, 3)-moment(minus, 3) == Fraction(9, 650)
+    response_difference = sum((i-j)*2*y/(1+y) for i,j,y in zip(plus, minus, nodes))/169
+    assert response_difference == Fraction(2, 351)
+
+    # The quadratic approximating the indicator at 1 has its sole turning
+    # point at 7/20. Its errors at that vertex and the two endpoints of the
+    # massive interval therefore certify its uniform error over the interval.
+    def quadratic(y):
+        return (89-560*y+800*y*y)/338
+    error = Fraction(9, 338)
+    assert -560+1600*nodes[1] == 0
+    assert tuple(quadratic(y)-int(y == 1) for y in nodes) == (error, -error, error, -error)
+    def isolated_atom(y):
+        return prod((y-z)/(1-z) for z in nodes[:3])
+    assert [isolated_atom(y) for y in nodes] == [0, 0, 0, 1]
+
+    gap = 9*p_two/169
+    assert arb("0.00479996792191") < gap < arb("0.00479996792192")
+    assert 9*p_lower/169 > arb("0.00478731")
+    print("Two unresolved geometric moments, prime-weighted residue gap:", gap.str(15))
+    print("Frozen-RH lower bound on that gap:", (9*p_lower/169).str(15))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1088,6 +1129,7 @@ def verify_hidden_reset():
     assert early_lower > 0 and late_lower > 0
     pair_lower = both_lower*(3*both_lower+early_lower+3*late_lower)/8
     verify_shared_calibration(weights, both_lower, pair_lower)
+    verify_spectral_residue(p_two, both_lower)
 
 
 if __name__ == "__main__":
