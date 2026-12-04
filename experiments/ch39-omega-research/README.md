@@ -4,6 +4,10 @@
 
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
 
+《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。
+
+闭盒计数程序 [ch07-closed-box-replay.py](replay/ch07-closed-box-replay.py) 使用 Python 3 和 python-flint 0.8.0。[三荷极小极大区间复算](replay/three-charge-minimax-interval.py) 使用 python-flint 0.9.0，分别以 256 位和 320 位精度核对同一区间。运行 [Regge 反射条带界](replay/regge-reflection-strip-bounds.py) 时，从 `replay/` 目录执行，环境还需 NumPy 和 SymPy。
+
 2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 联合确认了 Levent Alpöge 的黎曼猜想形式化命题与证明。trureturing 移植了该证明，并以 `D5/S3/Zeros/GRH.riemannHypothesis` 冻结经典黎曼猜想。这里直接使用黎曼 ζ 函数的每个非平凡零点都在临界线 $\Re s=1/2$ 上的结论。有限算术证书仍使用各自指定的零点编号与高度包围。全谱推导另用所列显式公式、频率条件与一致估计，物理模型的输入与匹配条件见各节。[Lean 与 Mathlib 联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [trureturing 冻结声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L17)
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
