@@ -1829,6 +1829,57 @@ def verify_axis_coupling(signs, mass, active, signed_error):
     print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
 
 
+def verify_indivisible_paths():
+    """Certify two endpoint probabilities using only whole prime-power addresses."""
+    cuts = [floor_certified(5000*(period*j/32).exp()) for j in range(33)]
+    octants = list(product((1, -1), repeat=3))
+    groups = [[] for _ in range(6)]
+    normalizer = arb(0)
+    count = 0
+    for n, weight in prime_power_atoms(cuts[0], cuts[-1]):
+        count += 1
+        normalizer += weight
+        octant, move = divmod(bisect_left(cuts, n)-1, 4)
+        if move:
+            axis = move-1
+            direction = 2*axis + int(octants[octant][axis] < 0)
+            groups[direction].append((n, weight))
+    assert count == 39578
+    row_mass = [sum(weight for _, weight in group) for group in groups]
+    sent = [arb(0) for _ in groups]
+    variation = arb(0)
+    for cycle in ((0, 2, 5), (1, 4, 3)):
+        smallest = min(cycle, key=lambda i: float(row_mass[i]))
+        target = row_mass[smallest]
+        for i in cycle:
+            if i == smallest:
+                sent[i] = target
+                continue
+            assert target < row_mass[i]
+            for _, weight in sorted(groups[i]):
+                next_mass = sent[i]+weight
+                if next_mass > target:
+                    break
+                assert next_mass < target
+                sent[i] = next_mass
+        variation += sum(abs(sent[i]-sent[cycle[j-1]]) for j, i in enumerate(cycle))/2
+    variation /= normalizer
+    contrast = 2*sum(sent)/(3*normalizer)
+    assert arb("0.00000865734255186") < variation < arb("0.00000865734255187")
+    assert arb("0.49353170945090") < contrast < arb("0.49353170945091")
+    print("Deterministic prefix marginal TV and endpoint probability difference:",
+          variation.str(16), contrast.str(16))
+
+    scale = arb(10**12)
+    log_x = scale.log()
+    mass_error = constant*(3*log_x**2+8*log_x+16)/scale.sqrt()
+    assert period-mass_error > arb("4.56465")
+    atom_bound = log_x/(scale*(period-mass_error))
+    assert 2*atom_bound < arb("1.211e-11") and 15*atom_bound < arb("9.080e-11")
+    print("Uniform upper bounds on two and fifteen atom masses:",
+          (2*atom_bound).str(16), (15*atom_bound).str(16))
+
+
 def verify_midpoint_gate(axis_coupling=False):
     """Compare passive and controlled readouts on the same held coordinate axis."""
     from itertools import combinations
@@ -1957,8 +2008,12 @@ if __name__ == "__main__":
                        help="compare a held-axis quarter turn with two calls and a midpoint gate")
     modes.add_argument("--axis-coupling", action="store_true",
                        help="certify passive two-slot readings for correlated signed axes")
+    modes.add_argument("--indivisible-paths", action="store_true",
+                       help="check whole-atom path selection and endpoint precision")
     args = parser.parse_args()
-    if args.midpoint_gate or args.axis_coupling:
+    if args.indivisible_paths:
+        verify_indivisible_paths()
+    elif args.midpoint_gate or args.axis_coupling:
         verify_midpoint_gate(args.axis_coupling)
     elif args.native_references:
         verify_native_references()
