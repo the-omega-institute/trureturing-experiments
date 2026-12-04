@@ -698,6 +698,78 @@ def verify_return_clock():
     print("Rational clock, TV divided by detour frequency:", variation_per_detour)
 
 
+def verify_midpoint_boundary():
+    """Compare two return-calibrated clocks at the midpoint of every local tick."""
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    for ticks in (17, 4096):
+        stop = 0
+        base = [arb(0)] * 4
+        alternating = [arb(0)] * 4
+        terminal = [arb(0)] * 4
+        for right, arrivals, moves in tangent_cells(ticks):
+            start = stop
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+            end = moves % 4
+            terminal[end] += weight
+            for r in range(4):
+                # Time in tenths of a tick. At the midpoint each edge gives half to each end.
+                steps = 8*arrivals[r] + 4*(int(r == 0)-int(r == end))
+                change = int(r == 0) - (-1)**end*int(r == end)
+                base[r] += weight*steps
+                alternating[r] += weight*(steps+change)
+        assert stop == len(data) == 39578
+        base_total = sum(base)
+        alt_total = sum(alternating)
+        assert (base_total-8*ticks*sum(terminal)).contains(0)
+        base_law = [x/base_total for x in base]
+        alt_law = [x/alt_total for x in alternating]
+        tv = sum(abs(x-y) for x,y in zip(base_law,alt_law))/2
+        even_change = alt_law[0]+alt_law[2]-base_law[0]-base_law[2]
+        expected = {17: ("0.00781256903856", "-0.00069878571738"),
+                    4096: ("0.0000159510559262", "-0.0000000356017549168")}
+        for actual, approx in zip((tv, even_change), expected[ticks]):
+            assert abs(actual-arb(approx)) < arb("1e-14")
+        print(f"{ticks}-tick midpoint difference (four-direction TV, even share):",
+              tv.str(15), even_change.str(15))
+        print("Terminal weights:", [(w/sum(terminal)).str(14) for w in terminal])
+
+    # At 17 ticks the terminal sheets are 2 and 3. The frozen error for sheet 3
+    # bounds the lost sheet-2 probability in the same two-clock comparison.
+    ideal_three = 17*(arb(1)/2-beta)-2
+    scale = arb(10**12)
+    rate = constant*scale.log()**2/scale.sqrt()
+    mass_error = rate*(2/period+1)
+    assert mass_error < 1
+    eta_error = (rate*(34/period+ideal_three)+ideal_three*mass_error)/(1-mass_error)
+    eta_max = ideal_three + eta_error
+    lower = (1-eta_max)/(2*(4*17+eta_max))
+    assert arb("0.00354135") < lower < arb("0.00354137")
+    print("Guaranteed 17-tick midpoint TV at 10^12 exceeds:", lower.str(15))
+
+    for ticks in range(1, 8):
+        start = 0
+        counts = [0] * 4
+        first = {}
+        possible = set()
+        for right, _, moves in tangent_cells(ticks):
+            sheet = moves % 4
+            possible.add(sheet)
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            if stop > start:
+                counts[sheet] += stop-start
+                first.setdefault(sheet, numbers[start])
+            start = stop
+        if ticks < 7:
+            assert 3 not in possible
+        else:
+            assert counts == [11682, 13855, 13945, 96]
+            assert first == {0: 9811, 1: 7559, 2: 5821, 3: 5003}
+            print("Seven-tick terminal counts and first seeds:", counts,
+                  [first[r] for r in range(4)])
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -717,9 +789,13 @@ if __name__ == "__main__":
                        help="check tangent shares over consecutive observation times")
     modes.add_argument("--return-clock", action="store_true",
                        help="check elapsed time for a clock calibrated on sheet returns")
+    modes.add_argument("--midpoint-boundary", action="store_true",
+                       help="compare finite midpoint displays by their terminal sheets")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.midpoint_boundary:
+        verify_midpoint_boundary()
     elif args.return_clock:
         verify_return_clock()
     elif args.observation_window:
