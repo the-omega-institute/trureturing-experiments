@@ -1737,7 +1737,99 @@ def verify_hidden_reset(address_order=False):
     verify_path_handedness(p_two, both_lower, address_order)
 
 
-def verify_midpoint_gate():
+def verify_axis_coupling(signs, mass, active, signed_error):
+    """Certify the two-slot endpoint readout for independent, symmetric and ordered axes."""
+    from itertools import permutations
+    from flint import fmpz_mat
+
+    # Directed source masses in the order +x,-x,+y,-y,+z,-z.
+    p = [sum(mass[4*i+k+1] for i,s in enumerate(signs) if s[k] == direction)
+         for k in range(3) for direction in (1,-1)]
+    h = [p[2*k].max(p[2*k+1]) for k in range(3)]
+    off_axis = [(p[2*k]-p[2*k+1])*(1-(p[2*k]+p[2*k+1])/active) for k in range(3)]
+    independent = sum(v*v for v in off_axis).sqrt()
+    assert all(x < sum(h)-x for x in h)
+    reversible = sum(v*v for v in h).sqrt()
+    assert arb("0.00161765782105970") < independent < arb("0.00161765782105971")
+    assert arb("0.21768578852483") < reversible < arb("0.21768578852484")
+    print("Independent active redraw and best exchangeable endpoints:",
+          independent.str(17), reversible.str(17))
+    print("Spin witness for ordered cycles on actual prime-power addresses:", (2*active/3).str(17))
+    # A circulation of constant mass per edge in each three-cycle retains
+    # both finite marginals. Put each vertex's leftover mass on its own loop.
+    circulation = 2*(p[0].min(p[2]).min(p[5])+p[1].min(p[4]).min(p[3]))
+    print("Two three-cycles with both finite marginals fixed:", circulation.str(17))
+    variation = sum(abs(v-active/6) for v in p)/2
+    directed_upper = 2*active/3+4*variation
+    assert circulation > arb("0.49354016") and directed_upper < arb("0.51413500")
+    print("Marginal perturbation upper bound:", directed_upper.str(17))
+
+    # Each signed class has four of the 32 equal log cells. Use the
+    # centered indicator, so the discrepancy already includes normalization.
+    radii = []
+    for k in range(3):
+        for direction in (1,-1):
+            centered = [7 if move==k and s[k]==direction else -1
+                        for s in signs for move in (-1,0,1,2)]
+            radii.append(signed_error(centered)/8)
+    radius = max(radii, key=float)
+    assert all(r < arb(1)/24 for r in radii)
+    reversible_radius = arb(3).sqrt()*radius
+    assert arb(3).sqrt()*radius < arb("0.00150047423")
+    print("Frozen-RH radius around sqrt(3)/8:", reversible_radius.str(16))
+    activity_radius = signed_error([-3,1,1,1]*8)/4
+    redraw_terms = []
+    for k in range(3):
+        imbalance = signed_error([s[k] if j==k else 0 for s in signs for j in (-1,0,1,2)])
+        axis_radius = signed_error([3 if j==k else -1 for s in signs for j in (-1,0,1,2)])/4
+        redraw_terms.append(imbalance*(1-(arb(1)/4-axis_radius)/(arb(3)/4+activity_radius)))
+    redraw_upper = sum(v*v for v in redraw_terms).sqrt()
+    assert redraw_upper < arb("0.001232712111")
+    print("Frozen-RH upper bound for independent redraw:", redraw_upper.str(16))
+
+
+    # For coordinate e, a signed quarter-turn on the Bloch sphere is
+    # P_e ± C_e, with P_e the axis projection and C_e the cross product.
+    identity = fmpz_mat([[1,0,0],[0,1,0],[0,0,1]])
+    projectors, crosses = [], []
+    for k in range(3):
+        for direction in (1,-1):
+            proj, cross = 0*identity, 0*identity
+            proj[k,k] = 1
+            cross[(k+1)%3,(k+2)%3] = -direction
+            cross[(k+2)%3,(k+1)%3] = direction
+            projectors.append(proj)
+            crosses.append(cross)
+    blocks = [[projectors[j]*crosses[i]+crosses[j]*projectors[i]
+               for j in range(6)] for i in range(6)]
+    def endpoint(mapping):
+        return sum((blocks[i][j] for i,j in enumerate(mapping)), 0*identity)
+    # Uniform directed marginals give a doubly stochastic coupling after
+    # scaling by 6/A. The convex endpoint norm is bounded on permutations.
+    tested = 0
+    for mapping in permutations(range(6)):
+        matrix = endpoint(mapping)
+        gram = matrix.transpose()*matrix
+        # Positive semidefiniteness of 16 I - gram certifies sigma_max <= 4.
+        cap = 16*identity-gram
+        assert all(cap[k,k] >= 0 for k in range(3))
+        assert all(cap[i,i]*cap[j,j] >= cap[i,j]**2 for i,j in ((0,1),(1,2),(2,0)))
+        assert cap.det() >= 0
+        if sum(gram[k,k] for k in range(3)) > 21:
+            # The remaining spectrum is 16,4,4. At trace <= 21, Cauchy
+            # bounds the sum of the three singular values by sqrt(63).
+            assert gram.charpoly().coeffs() == [-256,144,-24,1]
+        tested += 1
+    mapping = (2,4,5,1,3,0)
+    n = fmpz_mat([[1],[1],[-1]])
+    assert all((n.transpose()*blocks[i][j]*n)[0,0] == 2 for i,j in enumerate(mapping))
+    assert tested == 720 and endpoint(mapping)*n == 4*n
+    bell = endpoint((0,2,4,3,1,5))
+    assert bell.transpose()*bell == 4*identity
+    print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
+
+
+def verify_midpoint_gate(axis_coupling=False):
     """Compare passive and controlled readouts on the same held coordinate axis."""
     from itertools import combinations
 
@@ -1830,6 +1922,10 @@ def verify_midpoint_gate():
     print("Frozen-RH upper bound for |active mass - 3/4|:", activity_error.str(16))
 
 
+    if axis_coupling:
+        verify_axis_coupling(signs, mass, active, signed_error)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -1859,9 +1955,11 @@ if __name__ == "__main__":
                        help="certify prime-weighted errors under moving seams and address reassignments")
     modes.add_argument("--midpoint-gate", action="store_true",
                        help="compare a held-axis quarter turn with two calls and a midpoint gate")
+    modes.add_argument("--axis-coupling", action="store_true",
+                       help="certify passive two-slot readings for correlated signed axes")
     args = parser.parse_args()
-    if args.midpoint_gate:
-        verify_midpoint_gate()
+    if args.midpoint_gate or args.axis_coupling:
+        verify_midpoint_gate(args.axis_coupling)
     elif args.native_references:
         verify_native_references()
     elif args.hidden_reset or args.address_order:
