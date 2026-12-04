@@ -343,68 +343,6 @@ def verify_block_clock():
     print("Certified error bound at 10^12:", error_bound.str(16))
 
 
-def verify_memory_clock():
-    """Compare a toggled event bit on one trajectory and on independent samples."""
-    length = arb(1)/2 - beta
-    assert arb(1)/4 < beta < arb(1)/2 and 2*beta > arb(1)/2
-    tick_frequency = length / 2
-    assert arb("0.07379180") < tick_frequency < arb("0.07379181")
-
-    scale = 5000
-    samples = prime_power_sample(scale)
-    left = 5*scale
-    right = floor_certified(scale*(period/2).exp())
-    assert (left, right) == (25000, 49051)
-    event = [(n, p) for n, p in samples if left < n <= right]
-    assert len(event) == 2293 and (event[0][0], event[-1][0]) == (25013, 49043)
-    # Compare the interval shortcut with an independently initialized observer.
-    scale_ticks = [scale]
-    while scale_ticks[-1] <= samples[-1][0]:
-        scale_ticks.append(5*scale_ticks[-1])
-    by_initial_bit = [[], []]
-    for n, _ in samples:
-        phase = (arb(n)/scale).log()/period
-        previous = (-floor_certified(-4*(phase-beta))-1) % 4
-        current = (-floor_certified(-4*phase)-1) % 4
-        if (previous, current) == (0, 1):
-            tick = bisect_right(scale_ticks, n) - 1
-            for initial in (0, 1):
-                if (tick + initial) % 2 == 1:
-                    by_initial_bit[initial].append(n)
-    assert by_initial_bit == [[n for n, _ in event], []]
-    mass = sum((arb(p).log()/n for n, p in event), arb(0))
-    total = sum((arb(p).log()/n for n, p in samples), arb(0))
-    share = mass / total
-    assert arb("0.14727325") < share < arb("0.14727326")
-    print("Tick frequency for the quarter pair and a specified bit:", tick_frequency.str(16))
-    print("First-turn weight share at 5000:", share.str(16), "from", len(event), "prime powers")
-
-    large_scale = arb(10**12)
-    rate = constant * large_scale.log()**2 / large_scale.sqrt()
-    interval_error = rate * (2/period + length)
-    total_error = rate * (2/period + 1)
-    assert total_error < 1
-    bound = (interval_error + length*total_error) / (1-total_error)
-    assert arb("0.00053343") < bound < arb("0.00053344")
-    print("Error bound at 10^12 for the chosen initialization:", bound.str(16))
-
-    # Compare both bit preparations over many complete turns from the fixed scale.
-    p, q = 1345, 948
-    assert 1/(2*beta) - arb(p)/q > -arb(1)/q**2
-    assert 1/(2*beta) - arb(p)/q < arb(1)/q**2
-    log_scale = arb(scale).log()
-    ratio = (-period/2).exp()
-    tail = (log_scale**2/(1-ratio)
-            + 2*log_scale*period*ratio/(1-ratio)**2
-            + period**2*ratio*(1+ratio)/(1-ratio)**3)/arb(scale).sqrt()
-    event_budget = constant*(2/period+length)*tail
-    total_budget = constant*(2/period+1)*tail
-    assert total_budget < q
-    long_error = length/q + (event_budget+length*total_budget)/(q-total_budget)
-    assert arb("0.00113458") < long_error < arb("0.00113459")
-    print("Error for either bit after 948 turns at scale 5000:", long_error.str(16))
-
-
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -416,13 +354,9 @@ if __name__ == "__main__":
                         help="check sheet classification and signed-reference margins on two turns")
     modes.add_argument("--block-clock", action="store_true",
                        help="check variable output lengths on the octant clock")
-    modes.add_argument("--finite-memory", action="store_true",
-                       help="check a stateful clock on the trajectory and at prime powers")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
-    elif args.finite_memory:
-        verify_memory_clock()
     elif args.block_clock:
         verify_block_clock()
     elif args.two_turns:
