@@ -95,3 +95,37 @@ theorem windingImagePairProbe {a length difference : ℝ}
 
 #print axioms windingCoefficientProbe_nonneg_iff
 #print axioms windingImagePairProbe
+
+theorem windingMomentPairProbe {coefficient moment reflectedMoment : ℂ}
+    {parity : ℝ} (reflected : reflectedMoment = (parity : ℂ) * moment) :
+    (coefficient * star moment * reflectedMoment +
+      star coefficient * star reflectedMoment * moment).re =
+      2 * parity * coefficient.re * Complex.normSq moment := by
+  rw [reflected]
+  simp only [Complex.star_def, map_mul, Complex.conj_ofReal, Complex.conj_re, Complex.conj_im,
+    Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.normSq_apply]
+  ring
+
+theorem windingMomentPairNonnegativeProbe {q : ℝ} {twist moment reflectedMoment : ℂ}
+    (q_pos : 0 < q) (q_lt_one : q < 1) (unit_twist : ‖twist‖ = 1)
+    {parity : ℝ} (reflected : reflectedMoment = (parity : ℂ) * moment)
+    (allowed : 0 ≤ parity * (twist.re - q)) :
+    0 ≤ (windingCoefficientProbe q twist * star moment * reflectedMoment +
+      star (windingCoefficientProbe q twist) * star reflectedMoment * moment).re := by
+  have denom_ne : 1 - (q : ℂ) * twist ≠ 0 := by
+    intro zero
+    have eq := sub_eq_zero.mp zero
+    have norm_eq := congrArg norm eq
+    simp [unit_twist, abs_of_pos q_pos] at norm_eq
+    linarith
+  have denom_pos : 0 < Complex.normSq (1 - (q : ℂ) * twist) := Complex.normSq_pos.mpr denom_ne
+  rw [windingMomentPairProbe reflected, windingCoefficientProbe_re q unit_twist]
+  have scaled :
+      2 * parity * (q * (twist.re - q) / Complex.normSq (1 - (q : ℂ) * twist)) =
+        (2 * q) * (parity * (twist.re - q)) / Complex.normSq (1 - (q : ℂ) * twist) := by ring
+  rw [scaled]
+  exact mul_nonneg (div_nonneg (mul_nonneg (by positivity) allowed) denom_pos.le)
+    (Complex.normSq_nonneg _)
+
+#print axioms windingMomentPairNonnegativeProbe
