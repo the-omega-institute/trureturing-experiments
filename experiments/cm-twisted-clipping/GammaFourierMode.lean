@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.PSeries
 import Mathlib.Tactic
 
 open Complex intervalIntegral
@@ -168,3 +169,79 @@ theorem periodized_exponential_fourierMode {a length frequency x : ℝ}
       (((a : ℂ) + I * frequency)⁻¹ - (-(a : ℂ) + I * frequency)⁻¹)) * prod
 
 #print axioms periodized_exponential_fourierMode
+
+/-- The full nonnegative Gamma weights on a compatible circle mode are summable. -/
+theorem gamma_weights_summable (frequency : ℝ) :
+    Summable (fun n : ℕ =>
+      let a : ℝ := n + 1 / 2
+      2 * frequency ^ 2 / (a * (a ^ 2 + frequency ^ 2))) := by
+  have majorant : Summable (fun n : ℕ => (16 * frequency ^ 2) * (1 / ((n : ℝ) + 1) ^ 2)) := by
+    have hs := (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).2
+      (Real.summable_one_div_nat_pow.mpr (by norm_num : 1 < (2 : ℕ)))
+    simpa only [Nat.cast_add, Nat.cast_one] using hs.mul_left (16 * frequency ^ 2)
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) majorant
+  let a : ℝ := (n : ℝ) + 1 / 2
+  have ha : 0 < a := by dsimp [a]; positivity
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have hhalf : (1 / 2 : ℝ) ≤ a := by dsimp [a]; linarith
+  have hb : (n : ℝ) + 1 ≤ 2 * a := by dsimp [a]; linarith
+  have hbpos : 0 < (n : ℝ) + 1 := by positivity
+  have hbq : ((n : ℝ) + 1) ^ 2 ≤ 4 * a ^ 2 := by
+    nlinarith [mul_le_mul_of_nonneg_right hb hbpos.le, mul_le_mul_of_nonneg_left hb (by positivity : 0 ≤ 2 * a)]
+  have hmajor : ((n : ℝ) + 1) ^ 2 ≤ 8 * (a * (a ^ 2 + frequency ^ 2)) := by
+    nlinarith [hbq, mul_nonneg (sub_nonneg.mpr hhalf) (sq_nonneg a),
+      mul_nonneg ha.le (sq_nonneg frequency)]
+  change 2 * frequency ^ 2 / (a * (a ^ 2 + frequency ^ 2)) ≤
+    (16 * frequency ^ 2) * (1 / ((n : ℝ) + 1) ^ 2)
+  rw [mul_one_div]
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+  nlinarith [mul_le_mul_of_nonneg_right hmajor (sq_nonneg frequency)]
+
+#print axioms gamma_weights_summable
+
+/-- The full periodized Gamma response on a compatible mode is its convergent
+half-integer multiplier series times that same mode. -/
+theorem periodized_gamma_fourierMode {length frequency x : ℝ}
+    (hl : 0 < length) (hx : x ∈ Set.Icc 0 length)
+    {sign : ℂ} (hs : sign ^ 2 = 1) (boundary : Complex.exp (I * frequency * length) = sign) :
+    let a (n : ℕ) : ℝ := (n : ℝ) + 1 / 2
+    let q (n : ℕ) := Complex.exp (-(a n : ℂ) * length)
+    let c (n : ℕ) := sign * q n / (1 - sign * q n)
+    HasSum (fun n : ℕ =>
+      ((2 / a n : ℝ) : ℂ) * Complex.exp (I * frequency * x) -
+        ∫ y : ℝ in 0..length,
+          (Complex.exp (-(a n : ℂ) * |x - y|) +
+            c n * (Complex.exp ((a n : ℂ) * (x - y)) + Complex.exp (-(a n : ℂ) * (x - y)))) *
+              Complex.exp (I * frequency * y))
+      ((↑((∑' n : ℕ, 2 * frequency ^ 2 / (a n * (a n ^ 2 + frequency ^ 2))) : ℝ) : ℂ) *
+        Complex.exp (I * frequency * x)) := by
+  dsimp only
+  let a (n : ℕ) : ℝ := (n : ℝ) + 1 / 2
+  let q (n : ℕ) := Complex.exp (-(a n : ℂ) * length)
+  let c (n : ℕ) := sign * q n / (1 - sign * q n)
+  let mode (y : ℝ) := Complex.exp (I * frequency * y)
+  have pointwise (n : ℕ) :
+      ((2 / a n : ℝ) : ℂ) * mode x -
+          (∫ y : ℝ in 0..length,
+          (Complex.exp (-(a n : ℂ) * |x - y|) +
+            c n * (Complex.exp ((a n : ℂ) * (x - y)) + Complex.exp (-(a n : ℂ) * (x - y)))) *
+              mode y) =
+        ((2 * frequency ^ 2 / (a n * (a n ^ 2 + frequency ^ 2)) : ℝ) : ℂ) * mode x := by
+    have ha : 0 < a n := by dsimp [a]; positivity
+    have hsquare : a n ^ 2 + frequency ^ 2 ≠ 0 := by positivity
+    have hint := periodized_exponential_fourierMode (a := a n) ha hl hx hs boundary
+    dsimp only at hint
+    change _ - (∫ y : ℝ in 0..length, _) = _
+    rw [show (∫ y : ℝ in 0..length,
+          (Complex.exp (-(a n : ℂ) * |x - y|) +
+            c n * (Complex.exp ((a n : ℂ) * (x - y)) + Complex.exp (-(a n : ℂ) * (x - y)))) *
+              mode y) = _ from hint,
+      ← sub_mul, ← Complex.ofReal_sub]
+    congr 2
+    field_simp [ha.ne', hsquare]
+    ring
+  have h := (Complex.ofRealCLM.hasSum (gamma_weights_summable frequency).hasSum).mul_right (mode x)
+  simp only [Complex.ofRealCLM_apply] at h
+  simpa only [← pointwise, a, q, c, mode] using h
+
+#print axioms periodized_gamma_fourierMode
