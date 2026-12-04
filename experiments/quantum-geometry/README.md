@@ -19,3 +19,11 @@ python3 experiments/quantum-geometry/replay/blueprint-eight-state-recovery.py
 ```
 
 Use python-flint 0.9.0. The calculation measures the conditional solid angle of the positive octant. It evaluates a specific eight-symbol decoder after one, two and four further frames. It also bounds the probability that a list selected *after* observing the whole tail contains the true first gate. This latter probability gives an upper bound for the physical register. [Research question and proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7414092126)
+
+For the §39.11 positive-margin precision thresholds, run
+
+```sh
+python3 experiments/quantum-geometry/replay/robin-prefix-precision.py
+```
+
+With python-flint 0.9.0 this computes 1,000 certified positive zeta ordinates at 120-bit precision, bounds the omitted spectral mass, and checks the finite frequency separations for consecutive exponent windows. The result gives the least precision for signing a strictly positive ray minimum from a reading with absolute error. The asymptotic proof supplies the sufficiently large depth condition. [Prefix bounds and dyadic depths](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582)
