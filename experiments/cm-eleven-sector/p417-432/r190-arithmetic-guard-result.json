@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r190-arithmetic-guard.py"
+  ],
+  "exit_code": 0,
+  "seconds": 16.980509334011003,
+  "source_sha256": "90b735996424b02694d6e00b422746fed88b268d5223aa0a3aa8f21c8a75f908",
+  "stdout_sha256": "08a6695dc4e965d04c1940606a8f6d4423ebb44f4bb8770b111f7ad9bc660365",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "start.py",
+    "source_sha256": "1e8beb8ccea39a6c3a708cb4a9a5ac25c87e6fc799508f1b6568ed25524c7742",
+    "parent_sha256": "a0315b7b59cda24a28022f440ee2288d1e9521b99b9c7cdedc7a5de758a61f9e"
+  },
+  {
+    "name": "compute-run.py",
+    "source_sha256": "6679a5f7b01b4177633e55ccb7cd8d3094587dee779b33d8d9602a3a5fdc3190",
+    "parent_sha256": "808c1c32c751cb2895942568aaf229547bb3a16f9dd2af32e52d2c98d3894f64"
+  },
+  {
+    "name": "book-check-run.py",
+    "source_sha256": "7beee41e7fe2ed433a321d18e31c44d9f7ad94859c32fdb1901efc86528b7d61",
+    "parent_sha256": "7923e9bcbf1edbf58bff68803e4cf348875b4cab5d89474bf39cd86c830bedd4"
+  },
+  {
+    "name": "coefficients.py",
+    "source_sha256": "7989ea9fd9336d095ca6fc5d8c0a55c266faa43dab95f0b6766d895d31311af8",
+    "parent_sha256": "688523a8e1a85c4b2df86284a970d8087fdc075abb7f0e2c8e0321439482d798"
+  },
+  {
+    "name": "square-check.py",
+    "source_sha256": "1d9b631b15452b823b3b7b6e96adc851c86e251852d13d5f13402a825b3fd79c",
+    "parent_sha256": "05477c78f59eadeacb4c37459bc34f30b8e397479c0cda17885211937ab9ca70"
+  },
+  {
+    "name": "fourth-check.py",
+    "source_sha256": "f1f390035d718d3ae505ec60864b34e95f2b39ed632a9a6f1a82d7044f0f0cd9",
+    "parent_sha256": "3174069a03127c4efd22d2a26fe8fbe2607f9e55489e18502690a8ed9cefd34e"
+  },
+  {
+    "name": "block-square.cpp",
+    "source_sha256": "f4053c2849ae4f7123f3eeed285a5430463e1b0e6a3ab2c5bc0206774e580434",
+    "parent_sha256": "f7ad3f46ab9a7bf276b023b6f9f64e92e73a4eec1ae70f0d0ca339d5d5d37c9b"
+  },
+  {
+    "name": "fourth-power.cpp",
+    "source_sha256": "2e94019f730f311889f578bc98bdbc9f21bc6e3148709d8ab641cfa8389616ec",
+    "parent_sha256": "5055bb6a1feb8a961cab8fcb409effa3c2e9d8d9246a11999e1500cf8d0e51c9"
+  },
+  {
+    "name": "independent-Gamma.py",
+    "source_sha256": "2e1671b5e8b73b0d054aa64b89af2d920ca8abb2c927128ec494b41da97faf60",
+    "parent_sha256": "5254fcd30eea0615bd9d2eb432053d28b196057d74ec6db12f2880f96c870bb2"
+  }
+]
