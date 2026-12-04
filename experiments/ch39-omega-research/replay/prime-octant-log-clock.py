@@ -1981,6 +1981,40 @@ def verify_eraser_shots():
               trials, "trials, error envelope", risk.str(14))
 
 
+def verify_spectral_cost():
+    """Price independent parity votes at fixed depth using upper spectral moments."""
+    gain_floor = arb("0.99981") * root_reference_phase().sin()
+    for depth in (4, 16, 64, 256):
+        corner, central = repeated_frame_tangents(depth)
+        delta = corner.atan() - central.atan()
+        assert 0 < delta < arb(1)/8
+        low = 1/(arb(14)**2 + arb(1)/4)
+        high = 1/(arb(10*depth)**2 + arb(1)/4)
+        low_weight = arb(1)/(depth**2)
+        mixed = low_weight*low + (1-low_weight)*high
+        samples = [("shared", arb(0)), ("height-14 floor", low),
+                   ("two height floors", mixed)]
+        if depth == 64:
+            assert 8**4 == depth**2
+            total, mystics = 1, 0
+            for _ in range(2):
+                total, mystics = 8*total-mystics, total
+            assert total == 63 and total**2-8*mystics*total+mystics**2 == 1
+            double_hit = arb(1)/total**2
+            samples.append(("Spectre level 2", double_hit*low+(1-double_hit)*high))
+        for sample, moment in samples:
+            damping = -2*(1-moment/2).log()
+            pairs = floor_certified(1/(4*(delta+damping)))
+            assert pairs >= 1 and 0 < 2*pairs*delta < arb.pi()/2
+            margin = gain_floor*(-pairs*damping).exp()*(2*pairs*delta).sin()
+            trials = floor_certified(2*arb(20).log()/margin**2) + 1
+            if trials % 2 == 0:
+                trials += 1
+            assert (-trials*margin**2/2).exp() < arb(1)/20
+            print("Depth", depth, sample, "pairs per vote", pairs, "votes", trials,
+                  "total traversals", 2*pairs*trials)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2254,8 +2288,12 @@ if __name__ == "__main__":
                        help="compare two coherent octant addresses using prime-weighted intensities")
     modes.add_argument("--eraser-shots", action="store_true",
                        help="certify orientation trial counts and phase-swap echo budgets")
+    modes.add_argument("--spectral-cost", action="store_true",
+                       help="price octant traversals for shared and independently sampled phases")
     args = parser.parse_args()
-    if args.eraser_shots:
+    if args.spectral_cost:
+        verify_spectral_cost()
+    elif args.eraser_shots:
         verify_eraser_shots()
     elif args.coherent_addresses:
         verify_coherent_addresses()
