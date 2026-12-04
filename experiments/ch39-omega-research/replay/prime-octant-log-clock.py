@@ -1042,6 +1042,86 @@ def verify_spectral_residue(p_two, p_lower):
     print("Two unresolved geometric moments, prime-weighted residue gap:", gap.str(15))
     print("Frozen-RH lower bound on that gap:", (9*p_lower/169).str(15))
 
+    # A further finite response resolves this four-point carrier exactly.
+    def four_site_projector(y):
+        return (-7 - 210*y - 200*(y-y*y) + 243*2*y/(1+y))/26
+
+    assert [four_site_projector(y) for y in nodes] == [0, 0, 0, 1]
+    assert Fraction(243, 26) * response_difference == Fraction(9, 169)
+
+    # On the full band rescale y to x=(20*y-7)/3. The test functions
+    # span cubics divided by 1+y. The two square factorizations in the
+    # accompanying proof give the four alternating contacts exactly.
+    d = 9 - 4*arb(5).sqrt()
+    def equioscillator(x):
+        numerator = 4*x**3 - 3*x + 2*d*(2*x*x-1) + d*d*x
+        return numerator/(1+2*d*x+d*d)
+
+    contacts = (-arb(1), -(1+d)/2, (1-d)/2, arb(1))
+    for x, sign in zip(contacts, (-1, 1, -1, 1)):
+        assert equioscillator(x).contains(sign)
+    error = 1/(1+equioscillator(arb(13)/3))
+    assert arb("0.00467240162416") < error < arb("0.00467240162418")
+
+    # Two finite rational preparations with equal observations, using
+    # realizable projective states [1:t:0:0] near the four contacts.
+    slopes = (Fraction(2), Fraction(41, 25), Fraction(27, 23),
+              Fraction(1), Fraction(0))
+    sites = [1/(1+t*t) for t in slopes]
+    def half_gap_on_five_sites(ordered_sites):
+        assert len(ordered_sites) == 5 and ordered_sites == sorted(set(ordered_sites))
+        assert ordered_sites[-1] == 1
+        assert all(Fraction(1, 5) <= y <= Fraction(1, 2) for y in ordered_sites[:-1])
+        weights = [(1+y)/prod(y-z for z in ordered_sites if z != y) for y in ordered_sites]
+        for kernel in (lambda y: 1, lambda y: y, lambda y: y*y, lambda y: 2*y/(1+y)):
+            assert sum(w*kernel(y) for w, y in zip(weights, ordered_sites)) == 0
+        return weights[-1]/(2*sum(w for w in weights if w > 0))
+
+    witness_radius = half_gap_on_five_sites(sites)
+    assert witness_radius == Fraction(493247300, 105567440211)
+    radius_ball = arb(witness_radius.numerator)/witness_radius.denominator
+    assert arb("0.004672") < radius_ball < error
+
+    # Repeated q=1+2i alone approximates the four massive contacts.
+    depths = (1, 52, 73, 83, 0)
+    by_depth = {}
+    real, imaginary = 1, 0
+    for n in range(max(depths)+1):
+        if n in depths:
+            y = Fraction(real*real, 5**n)
+            by_depth[n] = y
+            cosine = 2*y-1
+            sine = Fraction(2*real*imaginary, 5**n)
+            sign_product = (cosine-sine)*(cosine+sine)
+            assert (sign_product > 0) == (n == 0)
+            assert n == 0 or sign_product <= Fraction(-7, 25)
+        real, imaginary = real-2*imaginary, 2*real+imaginary
+    orbit_radius = half_gap_on_five_sites([by_depth[n] for n in depths])
+    assert Fraction("0.00455415355343") < orbit_radius < Fraction("0.00455415355345")
+    # The norm-seven body-diagonal rotor fixes (1,1,1) at every depth.
+    # All five preparations now carry the same complete octant label.
+    diagonal_depths = (138, 91, 34, 263, 0)
+    diagonal_sites = {}
+    real, component = 1, 0
+    for n in range(max(diagonal_depths)+1):
+        if n in diagonal_depths:
+            assert real*real+3*component*component == 7**n
+            diagonal_sites[n] = Fraction(real*real, 7**n)
+        real, component = 2*real-3*component, real+2*component
+    blind_radius = half_gap_on_five_sites([diagonal_sites[n] for n in diagonal_depths])
+    assert Fraction("0.0044") < blind_radius < Fraction("0.00468")
+    print("Body-diagonal prime rotor, half-gap with octant tag:",
+          (arb(blind_radius.numerator)/blind_radius.denominator).str(16))
+    print("Unit-mass minimax error after the s=2 probe:", error.str(16))
+    print("Five rational sites, half of the exact ambiguity:", witness_radius)
+    print("Single prime rotor through depth 83, half-gap:",
+          (arb(orbit_radius.numerator)/orbit_radius.denominator).str(16))
+    weighted = 2*error*p_two
+    assert arb("0.00084227263722") < weighted < arb("0.00084227263724")
+    assert 2*error*p_lower > arb("0.00084005306")
+    print("Supremum of prime-weighted residue gaps at X=5000:", weighted.str(16))
+    print("Frozen-RH lower bound on that supremum:", (2*error*p_lower).str(16))
+
 
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
