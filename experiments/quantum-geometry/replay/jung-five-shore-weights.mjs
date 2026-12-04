@@ -1,6 +1,7 @@
 "use strict";
 
-// Run with Node.js. All powers in the determinant bound use exact integers.
+// Run with Node.js. Pass --eight-ninths to check the larger profile range and all nine basis tables.
+// All powers in the determinant bound use exact integers.
 import assert from "node:assert/strict";
 const labels = 11;
 const prime = 503; // Every relevant nonzero integer determinant has magnitude at most 500.
@@ -67,6 +68,7 @@ function allowedSquares(D, K, total) {
     return [low, high];
 }
 
+const extended = process.argv.slice(2).includes('--eight-ninths');
 let fullProfiles = 0;
 function enumerate(D, n) {
     const K = (D + 5 * n) / 14;
@@ -79,11 +81,18 @@ function enumerate(D, n) {
         if (pos === labels) {
             if (remaining === 0 && low <= squares && squares <= high) {
                 ++tested;
+                // Two uncovered labels have the same column in the augmented matrix.
+                if (profile[0] + profile[1] + profile[2] + profile[3] + profile[9] > K) return;
                 const rows = shores.filter(s => shoreSum(profile, s) === K);
                 if (rankWithOnes(rows) === labels) {
                     ++fullProfiles;
                     const weightNumerators = profile.map(b => (3 * D + n) / 14 - b);
-                    if (D === 37 * n) {
+                    if (extended) {
+                        const entry = profiles.find(({weights, total}) => weights.every(
+                            (weight, i) => 2 * D * weight === total * weightNumerators[i]));
+                        assert.ok(entry, 'unexpected full-rank profile');
+                        ++entry.seen;
+                    } else if (D === 37 * n) {
                         assert.deepEqual(profile, [0,0,0,0,1,1,1,2,3,3,3].map(b => b*n));
                     } else {
                         assert.equal(D, 23*n);
@@ -121,14 +130,29 @@ function enumerate(D, n) {
     return tested;
 }
 
+// The two entries without basis counts use the cross-group distance estimates in the text.
+const profiles = [
+    {total: 46, weights: [5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3], expected: 13, seen: 0, bases: null},
+    {total: 46, weights: [5, 5, 5, 5, 5, 4, 4, 4, 3, 3, 3], expected: 17, seen: 0, bases: null},
+    {total: 64, weights: [7, 7, 7, 6, 6, 6, 5, 5, 5, 5, 5], expected: 4, seen: 0, bases: [43758, 2025]},
+    {total: 64, weights: [7, 7, 7, 7, 6, 6, 6, 5, 5, 4, 4], expected: 11, seen: 0, bases: [5852925, 1903968]},
+    {total: 64, weights: [7, 7, 7, 7, 6, 6, 6, 6, 4, 4, 4], expected: 13, seen: 0, bases: [346104, 132624]},
+    {total: 74, weights: [8, 8, 8, 8, 7, 7, 7, 6, 5, 5, 5], expected: 9, seen: 0, bases: [31824, 11784]},
+    {total: 82, weights: [9, 9, 9, 8, 8, 7, 7, 7, 6, 6, 6], expected: 5, seen: 0, bases: [43758, 5184]},
+    {total: 82, weights: [9, 9, 9, 9, 8, 8, 7, 7, 6, 5, 5], expected: 9, seen: 0, bases: [735471, 183456]},
+    {total: 92, weights: [10, 10, 10, 9, 9, 8, 8, 7, 7, 7, 7], expected: 3, seen: 0, bases: [3003, 384]},
+    {total: 100, weights: [11, 11, 11, 10, 10, 9, 9, 8, 7, 7, 7], expected: 6, seen: 0, bases: [19448, 1296]},
+    {total: 118, weights: [13, 13, 13, 12, 12, 11, 11, 9, 8, 8, 8], expected: 6, seen: 0, bases: [1001, 144]}
+];
 let tested = 0;
 for (let D = 1; D <= 500; ++D) {
-    for (let n = 1; 16 * n < D; ++n) {
+    for (let n = 1; (extended ? 9 : 16) * n < D; ++n) {
         if ((D + 5 * n) % 14 === 0) tested += enumerate(D, n);
     }
 }
-assert.equal(tested, 47293768);
-assert.equal(fullProfiles, 42);
+assert.equal(tested, extended ? 1369732001 : 47293768);
+assert.equal(fullProfiles, extended ? 96 : 42);
+if (extended) for (const entry of profiles) assert.equal(entry.seen, entry.expected);
 
 // At the endpoint the weights have common denominator 74. The ten listed
 // shores each have weight 37/74. Their indicators and the constant row are independent.
@@ -185,59 +209,134 @@ function inverseColumns(selected, weights, denominator) {
     return {den, cols};
 }
 
-// A positive radius R is feasible only if the inverse columns at maximal
-// labels are close enough to actual contact points of norm R and diameter one.
-function checkContactBases(weights, denominator, referenceNum, referenceDen, gapNum, gapDen,
-                           forcedWeight, forcedCount, optionalCount, expectedSubsets, expectedBases) {
-    const legal = shores.filter(s => 2 * shoreSum(weights, s) === denominator);
-    const forced = legal.filter(s => s.some(i => weights[i] === forcedWeight));
-    const optional = legal.filter(s => !forced.includes(s));
-    assert.equal(forced.length, forcedCount);
-    assert.equal(optional.length, optionalCount);
+// The common denominator for the column coordinates is den. Multiplying their
+// projections by scale also clears every weight and the half-slack below.
+function excludesRadius(selected, weights, total, {den, cols}, gapNum, gapDen) {
     const abs = x => x < 0n ? -x : x;
-    const norm = v => v.reduce((a, x) => a + abs(x), 0n);
-    const total = BigInt(denominator);
-    const minWeight = BigInt(Math.min(...weights));
-    let subsets = 0;
-    let bases = 0;
-    function check(selected) {
-        ++subsets;
-        const inverse = inverseColumns(selected, weights, total);
-        if (!inverse) return;
-        ++bases;
-        const {den, cols} = inverse;
-        const norms = cols.map(norm);
-        const maxNorm = norms.reduce((a, b) => a > b ? a : b);
-        // C = max ||z_i|| / min alpha. If the radius differs from its weight
-        // cap by less than g, the norm and pair bounds are cap + (C-1)g and 1+2Cg.
-        const costNum = total * maxNorm;
-        const costDen = minWeight * den;
-        assert.ok(costNum > costDen);
-        for (let j = 0; j < weights.length && weights[j] === weights[0]; ++j) {
-            const limitNum = referenceNum * costDen * gapDen +
-                             referenceDen * (costNum - costDen) * gapNum;
-            if (norms[j] * referenceDen * costDen * gapDen >= limitNum * den) return;
-            for (let k = 0; k < j; ++k) {
-                const distance = norm(cols[j].map((x, i) => x - cols[k][i]));
-                if (distance * costDen * gapDen >= den * (costDen * gapDen + 2n * costNum * gapNum)) return;
-            }
+    const norm = v => v.reduce((sum, x) => sum + abs(x), 0n);
+    const maximum = (a, b) => a > b ? a : b;
+    const minimum = (a, b) => a < b ? a : b;
+    const numerators = weights.map(BigInt);
+    const heavy = numerators.filter(x => x === numerators[0]).length;
+    const cap = total - numerators[0]; // The weight cap is cap / total.
+    assert.ok(gapNum > 0n);
+    const norms = cols.map(norm);
+    const costNum = total * norms.reduce(maximum);
+    const costDen = numerators.reduce(minimum) * den;
+    assert.ok(costNum > costDen);
+    for (let j = 0; j < heavy; ++j) {
+        const upper = cap * costDen * gapDen + total * (costNum - costDen) * gapNum;
+        if (norms[j] * total * costDen * gapDen >= upper * den) return true;
+        for (let k = 0; k < j; ++k) {
+            const distance = norm(cols[j].map((x, i) => x - cols[k][i]));
+            if (distance * costDen * gapDen >= den * (costDen * gapDen + 2n * costNum * gapNum)) return true;
         }
-        assert.fail('a full-rank basis survived all norm and distance tests');
     }
-    function chooseOptional(start, selected) {
+
+    if (!extended) return false;
+
+    const gcd = (a, b) => b === 0n ? a : gcd(b, a % b);
+    const scale = 2n * numerators.reduce((a, b) => a / gcd(a, b) * b, 1n);
+    const unit = den * scale;
+    const sign = x => x > 0n ? 1n : x < 0n ? -1n : 0n;
+    const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0n);
+    function project(mask, penaltyLabel = -1) {
+        return cols.map((col, i) => (2n * dot(mask, col) - (i === penaltyLabel ? den : 0n))
+            * (total * scale / (2n * numerators[i])));
+    }
+    function without(values, index, reduce) {
+        return values.filter((_, i) => i !== index).reduce(reduce);
+    }
+    // Necessary inequality: excess + slope * delta <= 0. The hypothesis
+    // The proposed radius places delta in [0, gapNum / gapDen), with an open right end.
+    function impossible(excess, slope) {
+        if (slope >= 0n) return excess > 0n;
+        return excess * gapDen + slope * gapNum >= 0n;
+    }
+    for (let j = 0; j < heavy; ++j) {
+        const projection = project(cols[j].map(sign));
+        const excess = total * scale * norms[j] - cap * unit;
+        if (impossible(excess, total * (unit + without(projection, j, minimum)))) return true;
+        for (let k = 0; k < j; ++k) {
+            const difference = cols[j].map((x, i) => x - cols[k][i]);
+            const values = project(difference.map(sign));
+            if (impossible(scale * norm(difference) - unit,
+                           without(values, j, minimum) - without(values, k, maximum))) return true;
+        }
+    }
+    // Compare a lighter contact with the heavy contacts coordinate by coordinate.
+    // Coordinates assigned to different contacts are disjoint. Each used
+    // contact j costs at most half of the directed slack from label to j.
+    for (let label = heavy; label < labels; ++label) {
+        const masks = Array.from({length: heavy}, () => Array(selected.length).fill(0n));
+        selected.forEach((shore, k) => {
+            const positive = shore.includes(label);
+            const side = positive ? 1n : -1n;
+            let best = 0n;
+            let chosen = -1;
+            for (let j = 0; j < heavy; ++j) {
+                const value = side * cols[j][k];
+                if (shore.includes(j) === positive && value > best) {
+                    best = value;
+                    chosen = j;
+                }
+            }
+            if (chosen >= 0) masks[chosen][k] = side;
+        });
+        let intercept = 0n;
+        let slope = unit;
+        for (const [j, mask] of masks.entries()) {
+            if (!mask.some(x => x !== 0n)) continue;
+            intercept += scale * dot(mask, cols[j]);
+            slope += without(project(mask, label), j, minimum);
+        }
+        if (impossible(total * intercept - cap * unit, total * slope)) return true;
+    }
+    return false;
+}
+
+// Test every eligible basis. A uniform upper bound must exclude the radius on each one.
+function verifyContactBases({weights, total, bases}, gapNum, gapDen, expectedShores) {
+    const legal = shores.filter(s => 2 * shoreSum(weights, s) === total);
+    // Coverage forces the unique shore incident to any label of degree one.
+    const degrees = weights.map((_, i) => legal.filter(s => s.includes(i)).length);
+    const forced = legal.filter(s => s.some(i => degrees[i] === 1));
+    const optional = legal.filter(s => !forced.includes(s));
+    if (expectedShores) assert.deepEqual([forced.length, optional.length], expectedShores);
+    const selected = [...forced];
+    let checked = 0;
+    let nonsingular = 0;
+    function choose(start) {
         if (selected.length === 10) {
-            check(selected);
+            ++checked;
+            const inverse = inverseColumns(selected, weights, BigInt(total));
+            if (inverse) {
+                ++nonsingular;
+                assert.ok(excludesRadius(selected, weights, BigInt(total), inverse, gapNum, gapDen),
+                          'a full-rank basis survived the contact constraints');
+            }
             return;
         }
         const needed = 10 - selected.length;
         for (let i = start; i <= optional.length - needed; ++i) {
-            chooseOptional(i + 1, [...selected, optional[i]]);
+            selected.push(optional[i]);
+            choose(i + 1);
+            selected.pop();
         }
     }
-    chooseOptional(0, forced);
-    assert.equal(subsets, expectedSubsets);
-    assert.equal(bases, expectedBases);
+    choose(0);
+    assert.deepEqual([checked, nonsingular], bases);
 }
-checkContactBases(numerators, 74, 33n,37n, 2n,1295n, 5, 3, 18, 31824, 11784);
-checkContactBases([10,10,10,9,9,8,8,7,7,7,7], 92, 41n,46n, 1n,1472n, null, 0, 15, 3003, 384);
-console.log(tested, 'integer profiles in the open range, both inverse-matrix checks verified');
+
+if (extended) {
+    for (const entry of profiles) {
+        if (!entry.bases) continue;
+        // 1 - m - 8/9 = (total - 9 * heaviest numerator) / (9 * total).
+        verifyContactBases(entry, BigInt(entry.total - 9 * entry.weights[0]), BigInt(9 * entry.total));
+    }
+    console.log(tested, 'integer profiles, 96 full-rank profiles and nine contact-basis tables verified');
+} else {
+    verifyContactBases(profiles.find(entry => entry.total === 74), 2n, 1295n, [3, 18]);
+    verifyContactBases(profiles.find(entry => entry.total === 92), 1n, 1472n, [0, 15]);
+    console.log(tested, 'integer profiles in the open range, both inverse-matrix checks verified');
+}

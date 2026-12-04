@@ -101,7 +101,7 @@
       ]
     }
   ],
-  "replay_source": "https://github.com/the-omega-institute/trureturing-books/blob/0242fad9f5b3e4d35f9a02e22af8352fe3caa047/books/quantum-geometry/assets/jung-five-shore-weights.mjs",
+  "replay_source": "https://github.com/the-omega-institute/trureturing-experiments/blob/2e9051c42165e7acad83c0c3774347e123b81a94/experiments/quantum-geometry/replay/jung-five-shore-weights.mjs",
   "replay_sha256": "dabd3cf783f79b433f54e617682af8d76b36e3598a0450a031059e220799c78c",
   "cut_certificate_convention": "Weights are numerators with denominator equal to their sum. Labels start at one. Use consecutive equal-weight classes unless class_sizes is given. The upper triangle of unordered class pairs is ordered lexicographically, omitting singleton diagonals. Check every nonempty subset of each admissible positive shore and its complement.",
   "cut_certificates": [
