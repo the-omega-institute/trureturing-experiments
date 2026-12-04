@@ -1,0 +1,130 @@
+[
+  {
+    "name": "coefficients.py",
+    "parent_sha256": "47825cbc715c1bbba170aa5970f0acc33b01bee6aae8a341ef0ef4b5f9392f25",
+    "source_sha256": "4a6ff81a7bd7afb79a1d96278009ac7304540435311878f073d879cd1a84d941",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ],
+      [
+        "513..528",
+        "529..544"
+      ],
+      [
+        "513,529",
+        "529,545"
+      ]
+    ]
+  },
+  {
+    "name": "square-check.py",
+    "parent_sha256": "1712808bf6fc2cd691316391758a01f0d0e7c402a9c817d77fe9367eae9f9b33",
+    "source_sha256": "dba235dbed7bf7346da124eec5fffba0c5c520cb8945ba8500ab02a92427e524",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ],
+      [
+        "513..528",
+        "529..544"
+      ],
+      [
+        "513, 529",
+        "529, 545"
+      ]
+    ]
+  },
+  {
+    "name": "fourth-check.py",
+    "parent_sha256": "ce37012d5ffd1edc946863e4fe91e9d3247ffda41fa467eb88b14ccfec595f6b",
+    "source_sha256": "0c3235bbf6807e0eace6f3840ca01ec2ed690a06dbd93bed3f8a374f8ff2922d",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ],
+      [
+        "513..528",
+        "529..544"
+      ],
+      [
+        "513, 529",
+        "529, 545"
+      ],
+      [
+        "p-513",
+        "p-529"
+      ],
+      [
+        "Two independent native computations",
+        "Two concurrent carrier computations with one native implementation"
+      ]
+    ]
+  },
+  {
+    "name": "block-square.cpp",
+    "parent_sha256": "9f532e1168715bc9ccf4117faa86002034ef8ae078cbad99cbf7577074a96dfc",
+    "source_sha256": "5ac15c419eee16ea9357ef4df6475082b7440c337e35e6ef8b518381326d0266",
+    "transforms": [
+      [
+        "carrier<513",
+        "carrier<529"
+      ],
+      [
+        "carrier)>528",
+        "carrier)>544"
+      ]
+    ]
+  },
+  {
+    "name": "fourth-power.cpp",
+    "parent_sha256": "5404828dc0ddf259956d6881d9f754d467fa9536596b847755a289166eb944da",
+    "source_sha256": "dfda3c05d99bda8cf119cc9b4b2164ef6a12a2979d11160bb0450ea8c728a86d",
+    "transforms": [
+      [
+        "carrier<513",
+        "carrier<529"
+      ],
+      [
+        "carrier>528",
+        "carrier>544"
+      ]
+    ]
+  },
+  {
+    "name": "compute-run.py",
+    "parent_sha256": "c6a76c5e825d17d35141c1eb8dbc3dc3af88c4193179202d0338a7339e3d464a",
+    "source_sha256": "7b9b39788907dbd7d519431713197308a146728565a861dd2a0bc782bad967e4",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ]
+    ]
+  },
+  {
+    "name": "independent-Gamma.py",
+    "parent_sha256": "992763947db43ff8259a46ffe3f17b74a28ed6e2a14b855dc59eece59a8f7a79",
+    "source_sha256": "1d9dfe74052a2a861d4e371da15a4729bb5ccd8b6b3a6e172f52c6ff537b247b",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ]
+    ]
+  },
+  {
+    "name": "book-check-run.py",
+    "parent_sha256": "8a7ef42b380465f6cbb3f2e9ae9dae8968a4857af52b43f4842cb9ab076f3ec2",
+    "source_sha256": "7742e0f014188df8d801e77cdf02edce3cda503631b9fd50dec1be565d3e5d75",
+    "transforms": [
+      [
+        "r202",
+        "r204"
+      ]
+    ]
+  }
+]
