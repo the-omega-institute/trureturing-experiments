@@ -1,6 +1,6 @@
 # Quantum geometry replay programs
 
-These programs accompany the book [Geometric Intuition for Quantum Computing](https://github.com/the-omega-institute/trureturing-books). Use the experiment commit cited in the chapter and run its commands from this repository root. The replay directory contains the numerical certificates for the octant geometry, quaternion fits, Tribonacci estimates, and finite Robin address tests.
+These programs accompany the book [Geometric Intuition for Quantum Computing](https://github.com/the-omega-institute/trureturing-books). Run the commands from this repository root. The replay directory contains the numerical certificates for the octant geometry, quaternion fits, Tribonacci estimates, and finite Robin address tests.
 
 Most programs use the Python standard library. The certificates that import `flint` use python-flint, and the JavaScript variance certificate runs with Node.js. Keep adjacent programs and data together when reproducing a result.
 

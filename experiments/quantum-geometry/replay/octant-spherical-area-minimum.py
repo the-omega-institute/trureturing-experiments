@@ -1,6 +1,6 @@
 """Check the finite Gram comparisons at the root of the spherical area proof.
 
-Run: python3 books/quantum-geometry/replay/octant-spherical-area-minimum.py
+Run: python3 experiments/quantum-geometry/replay/octant-spherical-area-minimum.py
 """
 
 from fractions import Fraction

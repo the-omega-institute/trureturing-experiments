@@ -1,7 +1,7 @@
 """Read the first Robin-minimum indices on a fiber of LCM endpoints.
 
 Run from the repository root with
-python3 books/quantum-geometry/replay/robin-lcm-endpoint-reader.py
+python3 experiments/quantum-geometry/replay/robin-lcm-endpoint-reader.py
 
 The guard uses the explicit prime estimates in the endpoint-reader argument.
 All calculations below use integers or exact fractions.

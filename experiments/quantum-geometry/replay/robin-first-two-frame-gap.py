@@ -1,6 +1,6 @@
 """Verify the first sentinel length admitting two different minima two frames apart.
 
-Run: python3 books/quantum-geometry/replay/robin-first-two-frame-gap.py
+Run: python3 experiments/quantum-geometry/replay/robin-first-two-frame-gap.py
 All logarithms have directed integer bounds. D denotes sigma(n)/n.
 """
 

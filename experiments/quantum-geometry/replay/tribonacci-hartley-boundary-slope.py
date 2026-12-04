@@ -2,7 +2,7 @@
 """Certify the oscillation and extremal cylinders of a clean half-line profile.
 
 Run from the repository root with
-    python3 -B books/quantum-geometry/replay/tribonacci-hartley-boundary-slope.py
+    python3 -B experiments/quantum-geometry/replay/tribonacci-hartley-boundary-slope.py
 
 For W = sigma^infinity(A), sigma(A,B,C) = (AB, AC, A), let w(A,B,C) =
 (2,1,0), mu = 2/beta + 1/beta**2 and P(s) = sum_{i<s}(w(W[i])-mu).
