@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=577..592; unchanged fixed manuscript",
+  "base": "6cff069d6b7f87bb8596a0b6df8015c29cb6c201",
+  "branch": "docs/rh-ar-rh11-r210-1205-063631",
+  "book_check_exit_code": 0,
+  "book_check_seconds": 1135.2253307499923,
+  "captured_inputs": 391,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "page_lines": {
+    "zh": 998,
+    "en": 998
+  },
+  "new_band_mixed_lower": "127554142234199/21504000000000",
+  "new_band_simple_floor": "23/4",
+  "bottleneck": 585,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 6657024,
+  "remaining_positive_low_blocks": 149407,
+  "arithmetic_guard_sha256": "975753428ee07d14826c325f373029b69583edb2a0ed820ea7c71a9b93a0a59f",
+  "book_receipt_sha256": "ab2b7561bc27de85ad9d7409c33e887aeb24ebdae522a21e33197d3edda0edb8",
+  "note_sha256": "2a4942e0d1fbf7dd12c12d94b127df4617e3497b1de48d89a165779d3ec4338b",
+  "cleanup_sha256": "d34e7acf73d49ea0b45b6c5ec489fbdf102cc0e0054f0a5102c9d877f50619ac",
+  "library_sources_sha256": "c1a92b3f883c1c4e0ce2bde6265b684cb3a8a1e83e56cf622ba0d88ed7ee38b4",
+  "predecessor_book_merge": "768a791d2b4c01bdd770abd67759c8eef8fcd216",
+  "predecessor_archive_merge": "04a635760888e2447c3c590535f7d1a05cd6e7a8",
+  "guard_sha256": "75c1754a31f52107adf6d29b59df6650f761be607cc8be4711d13a11bafedc23",
+  "lean_verification": false,
+  "independent_full_audit": false,
+  "pages_acceptance": false
+}
