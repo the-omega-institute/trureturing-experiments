@@ -941,6 +941,67 @@ def verify_binned_clock(p_two):
     print("One calibration bit, pitch two, uncorrupted TV:", (3*p_two/4).str(15))
 
 
+def verify_shared_calibration(weights, p_lower, pair_lower):
+    """Redraw the prime seed and sheet on each route, holding the bin origin fixed."""
+    from collections import defaultdict
+
+    def one_record(clock, half):
+        law = defaultdict(lambda: arb(0))
+        for (moves, early), probability in weights.items():
+            for start in range(4):
+                first = clock[start] if early else 0
+                total = sum(clock[(start+i) % 4] for i in range(moves))
+                # The units are d. Within either origin half every label is constant.
+                pair = ((first+half)//2, (total-first+half)//2)
+                law[pair] += probability/4
+        return law
+
+    ring = (1, 2, -1, -2)
+    forward = [one_record(ring, half) for half in (0, 1)]
+    reverse = [one_record(ring[::-1], half) for half in (0, 1)]
+    labels = set().union(*(law.keys() for law in forward+reverse))
+    for pair in labels:
+        assert (sum(law[pair] for law in forward)-sum(law[pair] for law in reverse)).contains(0)
+
+    # Draw the unobserved half once, then multiply the two conditional laws.
+    distance = arb(0)
+    for a, b in product(labels, repeat=2):
+        difference = sum(f[a]*f[b]-r[a]*r[b] for f,r in zip(forward,reverse))/2
+        distance += abs(difference)/2
+    early, late, both = weights[1, True], weights[1, False], weights[2, True]
+    formula = both*(2*(early+late)+abs(early-late)+3*both)/8
+    assert (distance-formula).contains(0)
+    assert arb("0.01563595400964") < distance < arb("0.01563595400965")
+    print("Two routes with a common unrecorded origin, reversal TV:", distance.str(15))
+    assert pair_lower > arb("0.0155")
+    print("Frozen-RH lower bound on two-route reversal TV:", pair_lower.str(15))
+
+    # At a fixed half and orientation, each exclusive nonzero marker has
+    # probability P/4. All other occupied cells have a zero coordinate.
+    for direction, laws in enumerate((forward, reverse)):
+        for half, law in enumerate(laws):
+            loop_label = 2*half-1
+            opposite_label = loop_label*(-1)**direction
+            # For the lower-origin forward clock the cross-pair is (+1,-1).
+            markers = {(loop_label, loop_label), (-opposite_label, opposite_label)}
+            for label in labels:
+                if 0 not in label:
+                    if label in markers:
+                        assert (law[label]-both/4).contains(0)
+                    else:
+                        assert law[label] == 0
+                else:
+                    assert law[label] > 0
+
+    def coverage(routes, p):
+        return 1-2*(1-p/4)**routes + (1-p/2)**routes
+    assert coverage(161, both) < arb("0.95") < coverage(162, both)
+    assert coverage(162, p_lower) > arb("0.95025")
+    print("Probability of a zero-error direction report on 162 routes:",
+          coverage(162, both).str(15))
+    print("Frozen-RH lower bound on 162-route coverage:", coverage(162, p_lower).str(15))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -1011,6 +1072,22 @@ def verify_hidden_reset():
     assert arb("0.04494760561") < lower < arb("0.04494760562")
     print("Frozen-RH uniform lower bound on sharp class separation:", lower.str(15))
     verify_binned_clock(p_two)
+    def one_detour_lower(early):
+        width = arb(0)
+        count = 0
+        left = arb(0)
+        for right, visits, moves in cells:
+            if moves == 1 and (visits[0] == 0) == early:
+                width += right-left
+                count += 1
+            left = right
+        return (width-q*(2*count/period+width))/(1+err_total)
+
+    both_lower = 2*lower
+    early_lower, late_lower = one_detour_lower(True), one_detour_lower(False)
+    assert early_lower > 0 and late_lower > 0
+    pair_lower = both_lower*(3*both_lower+early_lower+3*late_lower)/8
+    verify_shared_calibration(weights, both_lower, pair_lower)
 
 
 if __name__ == "__main__":
