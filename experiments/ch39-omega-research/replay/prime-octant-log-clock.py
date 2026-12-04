@@ -6,6 +6,8 @@ rotor steps and do not require those dilated scales to be prime powers.
 """
 from argparse import ArgumentParser
 from bisect import bisect_left, bisect_right
+from fractions import Fraction
+from itertools import product
 from math import isqrt
 
 from flint import arb, ctx
@@ -223,13 +225,141 @@ def verify_two_turns():
         print(length, first_count, second_count, success.str(13), margin.str(13))
 
 
+def native_seed_outputs():
+    """Return twice the signed quaternions obtained at the identity."""
+    trigrams = list(product((-1, 1), repeat=3))
+    outputs = []
+    for x, y, z in trigrams:
+        for a, b, c in trigrams:
+            # (1,x,y,z)(1,-a,-b,-c), before division by four.
+            raw = (1+x*a+y*b+z*c, x-a-y*c+z*b, y-b-z*a+x*c, z-c-x*b+y*a)
+            assert all(component % 2 == 0 for component in raw)
+            outputs.append(tuple(component//2 for component in raw))
+    return outputs
+
+
+def prime_power_base(value):
+    """Trial division suffices for the short intervals adjoining the bisectors."""
+    if value < 2:
+        return None
+    for divisor in range(2, isqrt(value)+1):
+        if value % divisor == 0:
+            while value % divisor == 0:
+                value //= divisor
+            return divisor if value == 1 else None
+    return value
+
+
+def verify_native_references():
+    outputs = native_seed_outputs()
+    axes = {tuple(sign*2 if j == axis else 0 for j in range(4))
+            for axis in range(4) for sign in (-1, 1)}
+    halves = set(product((-1, 1), repeat=4))
+    complete = set(outputs) | {tuple(-x for x in r) for r in outputs}
+    assert len(outputs) == 64 and len(set(outputs)) == 23
+    assert complete == axes | halves
+    assert complete - set(outputs) == {(-2, 0, 0, 0)}
+    assert sum(r in axes for r in outputs) == 32
+    print("64 addresses, 23 outputs, 24 after calibrated sign reversal")
+
+    # Both mounted arcs have cos(delta)=24/25, sin(delta)=7/25.
+    # The tangent is v/(k sqrt(2)); the midpoint is (1,1,0,0)/sqrt(2).
+    for k, v, targets in (
+        (1, (1, -1, 0, 0), (Fraction(289, 1250), Fraction(288, 625))),
+        (3, (1, -1, 4, 0), (Fraction(169, 450), Fraction(169, 450))),
+    ):
+        ends = [tuple(24*k*m + sign*7*t for m, t in zip((1, 1, 0, 0), v))
+                for sign in (-1, 1)]
+        for library, expected in zip((axes, complete), targets):
+            numerator = max(min(sum(x*y for x, y in zip(r, end)) for end in ends)
+                            for r in library)
+            assert numerator > 0 and Fraction(numerator**2, 5000*k*k) == expected
+
+    # A balanced tangent at a least favorable midpoint has rational projective endpoints.
+    endpoints = ((3, 2, 1, 0), (2, 3, -1, 0))
+    assert all(sum(x*x for x in point) == 14 for point in endpoints)
+    readings = [min(sum(x*y for x, y in zip(reference, point)) for point in endpoints)
+                for reference in complete]
+    best = max(readings)
+    assert best > 0 and Fraction(best*best, 4*14) == Fraction(2, 7)
+    assert readings.count(best) == 6
+    print("Global equality witness: six references attain squared margin 2/7")
+
+    scale = arb(5000)
+    neighbors = ((15649, 15661), (153623, 153641), (1507211, 1507229), (14786221, 14786227))
+    for turn in (0, 1):
+        distances = []
+        for quarter in (1, 3):
+            center = scale * (period*(turn + arb(quarter)/4)).exp()
+            below = floor_certified(center)
+            assert below < center < below+1
+            above = below+1
+            while prime_power_base(below) is None:
+                below -= 1
+            while prime_power_base(above) is None:
+                above += 1
+            assert scale*(period*turn).exp() < below < above < scale*(period*(turn+1)).exp()
+            assert (below, above) == neighbors[2*turn + quarter//2]
+            distances.extend([((center/below).log()/period, below),
+                              ((above/center).log()/period, above)])
+            print("Turn", turn, "quarter", quarter, "adjacent prime powers", below, above)
+        gap, witness = min(distances, key=lambda pair: float(pair[0]))
+        assert all(gap < other for other, sample in distances if sample != witness)
+        angle = arb.pi()*gap
+        margin = (angle.cos()+angle.sin())/arb(2).sqrt()
+        assert witness == (15661, 14786221)[turn]
+        rounded = (707116254243, 707106784384)[turn]
+        assert rounded < margin*10**12 < rounded+1
+        print("Worst-sample native margin", margin.str(15), "at", witness)
+
+
+def verify_block_clock():
+    """Compare emitted-symbol counts for a quarter partition with skipped ticks."""
+    first = arb(1)/2 - beta  # record (0,1) emits MM
+    second = beta - arb(1)/4  # record (0,2) emits S
+    mean_length = 2*first + second
+    fraction = 2*first/mean_length
+    assert arb("0.74240291") < fraction < arb("0.74240292")
+
+    scale = 5000
+    cuts = [floor_certified(arb(scale)*(phase*period).exp())
+            for phase in (arb(0), first, arb(1)/4)]
+    assert cuts == [5000, 9810, 15660]
+    samples = prime_power_sample(scale)
+    masses = [sum((arb(p).log()/n for n, p in samples if left < n <= right), arb(0))
+              for left, right in zip(cuts, cuts[1:])]
+    observed = 2*masses[0]/(2*masses[0]+masses[1])
+    assert arb("0.74314597") < observed < arb("0.74314598")
+    print("Mystic-label fraction by emitted counts:", fraction.str(16))
+    print("Measured prime-power-weighted fraction at 5000:", observed.str(16))
+
+    large_scale = arb(10**12)
+    error_rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    first_error, second_error = [error_rate*(2/period+cell) for cell in (first, second)]
+    lower_length = mean_length - 2*first_error - second_error
+    assert lower_length > 0
+    error_bound = (2*(1-fraction)*first_error + fraction*second_error)/lower_length
+    assert arb("0.00118431") < error_bound < arb("0.00118432")
+    print("Certified error bound at 10^12:", error_bound.str(16))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--two-turns", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--native-references", action="store_true",
+                       help="check finite gate outputs and prime-power bisector margins")
+    modes.add_argument("--two-turns", action="store_true",
                         help="check sheet classification and signed-reference margins on two turns")
-    if parser.parse_args().two_turns:
+    modes.add_argument("--block-clock", action="store_true",
+                       help="check variable output lengths on the octant clock")
+    args = parser.parse_args()
+    if args.native_references:
+        verify_native_references()
+    elif args.block_clock:
+        verify_block_clock()
+    elif args.two_turns:
         verify_two_turns()
     else:
         verify()
