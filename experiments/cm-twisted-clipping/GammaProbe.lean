@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic
 
@@ -165,3 +166,89 @@ theorem windingMomentReflectionProbe {radius exponent q parity : ℝ}
     (exponentialMomentProbe_reflect pointwiseReflection) allowed
 
 #print axioms windingMomentReflectionProbe
+
+open MeasureTheory
+
+private theorem exponentialMomentProbe_star {radius exponent : ℝ} (nonnegative_radius : 0 ≤ radius)
+    (f : ℝ → ℂ) :
+    (∫ x : ℝ in -radius..radius, (↑(Real.exp (exponent * x)) : ℂ) * star (f x)) =
+      star (exponentialMomentProbe radius exponent f) := by
+  have ordered : -radius ≤ radius := by linarith
+  unfold exponentialMomentProbe
+  simp_rw [intervalIntegral.integral_of_le ordered]
+  calc
+    _ = ∫ x in Set.Ioc (-radius) radius,
+      star ((↑(Real.exp (exponent * x)) : ℂ) * f x) := by
+      simp only [Complex.star_def, map_mul, Complex.conj_ofReal]
+    _ = _ := by simpa only [Complex.star_def] using
+      (integral_conj (f := fun x : ℝ => (↑(Real.exp (exponent * x)) : ℂ) * f x)
+        (μ := volume.restrict (Set.Ioc (-radius) radius)))
+
+theorem windingIntegralPairProbe {radius exponent : ℝ} (nonnegative_radius : 0 ≤ radius)
+    (coefficient : ℂ) {f : ℝ → ℂ} (continuous_test : Continuous f) :
+    (∫ x : ℝ in -radius..radius, star (f x) *
+      (∫ y : ℝ in -radius..radius,
+        (coefficient * (↑(Real.exp (exponent * (x - y))) : ℂ) +
+          star coefficient * (↑(Real.exp ((-exponent) * (x - y))) : ℂ)) * f y)) =
+      coefficient * star (exponentialMomentProbe radius exponent f) *
+          exponentialMomentProbe radius (-exponent) f +
+        star coefficient * star (exponentialMomentProbe radius (-exponent) f) *
+          exponentialMomentProbe radius exponent f := by
+  let up : ℝ → ℂ := fun x => (↑(Real.exp (exponent * x)) : ℂ)
+  let down : ℝ → ℂ := fun x => (↑(Real.exp ((-exponent) * x)) : ℂ)
+  have upContinuous : Continuous up := by dsimp [up]; fun_prop
+  have downContinuous : Continuous down := by dsimp [down]; fun_prop
+  have inner_integral (x : ℝ) :
+      (∫ y : ℝ in -radius..radius,
+        (coefficient * (↑(Real.exp (exponent * (x - y))) : ℂ) +
+          star coefficient * (↑(Real.exp ((-exponent) * (x - y))) : ℂ)) * f y) =
+        coefficient * up x * exponentialMomentProbe radius (-exponent) f +
+          star coefficient * down x * exponentialMomentProbe radius exponent f := by
+    have pointwise (y : ℝ) :
+        (coefficient * (↑(Real.exp (exponent * (x - y))) : ℂ) +
+          star coefficient * (↑(Real.exp ((-exponent) * (x - y))) : ℂ)) * f y =
+        coefficient * up x * (down y * f y) +
+          star coefficient * down x * (up y * f y) := by
+      have h₁ : exponent * (x - y) = exponent * x + (-exponent) * y := by ring
+      have h₂ : (-exponent) * (x - y) = (-exponent) * x + exponent * y := by ring
+      rw [h₁, h₂]
+      simp only [Real.exp_add, Complex.ofReal_mul, up, down]
+      ring
+    simp_rw [pointwise]
+    rw [intervalIntegral.integral_add, intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const_mul]
+    · rfl
+    · exact ((downContinuous.mul continuous_test).const_mul _).intervalIntegrable _ _
+    · exact ((upContinuous.mul continuous_test).const_mul _).intervalIntegrable _ _
+  simp_rw [inner_integral]
+  have outer (x : ℝ) :
+      star (f x) * (coefficient * up x * exponentialMomentProbe radius (-exponent) f +
+        star coefficient * down x * exponentialMomentProbe radius exponent f) =
+      coefficient * (up x * star (f x)) * exponentialMomentProbe radius (-exponent) f +
+        star coefficient * (down x * star (f x)) * exponentialMomentProbe radius exponent f := by ring
+  simp_rw [outer]
+  have starContinuous : Continuous (fun x => star (f x)) := continuous_star.comp continuous_test
+  rw [intervalIntegral.integral_add, intervalIntegral.integral_mul_const,
+    intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul,
+    exponentialMomentProbe_star nonnegative_radius,
+    exponentialMomentProbe_star nonnegative_radius]
+  · exact (((upContinuous.mul starContinuous).const_mul _).mul_const _).intervalIntegrable _ _
+  · exact (((downContinuous.mul starContinuous).const_mul _).mul_const _).intervalIntegrable _ _
+
+#print axioms windingIntegralPairProbe
+
+theorem windingKernelIntegralNonnegativeProbe {radius exponent q parity : ℝ}
+    (nonnegative_radius : 0 ≤ radius) {f : ℝ → ℂ} (continuous_test : Continuous f)
+    {twist : ℂ} (q_pos : 0 < q) (q_lt_one : q < 1) (unit_twist : ‖twist‖ = 1)
+    (pointwiseReflection : ∀ x, f (-x) = (parity : ℂ) * f x)
+    (allowed : 0 ≤ parity * (twist.re - q)) :
+    0 ≤ (∫ x : ℝ in -radius..radius, star (f x) *
+      (∫ y : ℝ in -radius..radius,
+        (windingCoefficientProbe q twist * (↑(Real.exp (exponent * (x - y))) : ℂ) +
+          star (windingCoefficientProbe q twist) *
+            (↑(Real.exp ((-exponent) * (x - y))) : ℂ)) * f y)).re := by
+  rw [windingIntegralPairProbe nonnegative_radius _ continuous_test]
+  exact windingMomentReflectionProbe q_pos q_lt_one unit_twist pointwiseReflection allowed
+
+#print axioms windingKernelIntegralNonnegativeProbe
