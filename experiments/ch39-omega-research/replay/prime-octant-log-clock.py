@@ -876,6 +876,71 @@ def verify_untagged_clock():
     print("Frozen-RH lower bound on the seven-tick anonymous mass gap at 10^12:", lower.str(15))
 
 
+def verify_binned_clock(p_two):
+    """Compare forward and reversed readings after finite time resolution."""
+    from collections import Counter
+
+    def signed_counts(ring, width, origin, timestamps=False):
+        def counts(clock):
+            def label(value):
+                return (value+origin)//width
+            return Counter((label(a), label(a+b if timestamps else b))
+                           for a, b in zip(clock, clock[1:]+clock[:1]))
+        difference = counts(ring)
+        difference.subtract(counts(ring[::-1]))
+        return difference
+
+    def variation(difference):
+        # Four equally probable two-detour starts and the factor 1/2 in TV.
+        return sum((abs(value) for value in difference.values()), Fraction(0))/8
+
+    ring = (1, 2, -1, -2)  # Offsets in units of one twentieth of a tick.
+    def compare_origins(width):
+        cuts = sorted({Fraction(0), width} | {(-x) % width for x in ring})
+        retained = Fraction(0)
+        pooled = Counter()
+        for left, right in zip(cuts, cuts[1:]):
+            weight = (right-left)/width
+            diff = signed_counts(ring, width, (left+right)/2)
+            retained += weight*variation(diff)
+            for cell, count in diff.items():
+                pooled[cell] += weight*count
+        return retained, variation(pooled)
+
+    expected = {Fraction(1): (1, 1),
+                Fraction(3, 2): (Fraction(2, 3), Fraction(1, 2)),
+                Fraction(2): (Fraction(3, 4), 0),
+                Fraction(5, 2): (Fraction(3, 10), 0),
+                Fraction(3): (0, 0)}
+    for width, result in expected.items():
+        actual = compare_origins(width)
+        assert actual == result
+        print(f"Pitch {width}: reversal TV divided by two-detour weight, "
+              f"with/without origin: {actual[0]}, {actual[1]}")
+
+    # At pitch two, each half of the calibration range has one signed law.
+    # Keep the half bit and independently flip it with the indicated error.
+    halves = [signed_counts(ring, 2, u) for u in (Fraction(1, 2), Fraction(3, 2))]
+    keys = halves[0].keys() | halves[1].keys()
+    assert all(halves[0][k] == -halves[1][k] for k in keys)
+    for error in (0, Fraction(1, 4), Fraction(1, 2), 1):
+        joint = {(bit, k): ((1-error)*halves[bit][k]+error*halves[1-bit][k])*Fraction(1, 2)
+                 for bit in (0, 1) for k in keys}
+        assert variation(joint) == Fraction(3, 4)*abs(1-2*error)
+
+    # Quantizing timestamps and then subtracting is bijective on the two
+    # integer labels. Quantizing the two time increments can change the law.
+    for clock, origin, interval_tv, stamp_tv in (
+            (ring, Fraction(1, 4), 0, Fraction(1, 2)),
+            ((-2, 1, -1, 2), Fraction(3, 2), Fraction(3, 4), 0)):
+        for use_stamps, target in ((False, interval_tv), (True, stamp_tv)):
+            counts = signed_counts(clock, 3, origin, use_stamps)
+            assert variation(counts) == target
+
+    assert arb("0.06759954823367") < 3*p_two/4 < arb("0.06759954823368")
+    print("One calibration bit, pitch two, uncorrupted TV:", (3*p_two/4).str(15))
+
+
 def verify_hidden_reset():
     """Compare endpoint and paired readings with an independent uniform reset."""
     from collections import Counter, defaultdict
@@ -945,6 +1010,7 @@ def verify_hidden_reset():
     lower = (widths[2]-error(2))/(2*(1+err_total))
     assert arb("0.04494760561") < lower < arb("0.04494760562")
     print("Frozen-RH uniform lower bound on sharp class separation:", lower.str(15))
+    verify_binned_clock(p_two)
 
 
 if __name__ == "__main__":
