@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=561..576; unchanged fixed manuscript",
+  "base": "d0bfe2ea7ef49d3979dca0e6a12bdb13a19fc27d",
+  "branch": "docs/rh-ar-rh11-r208-1205-054338",
+  "book_check_exit_code": 0,
+  "book_check_seconds": 1150.885760209,
+  "book_check_inputs": 391,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "page_lines": {
+    "zh": 998,
+    "en": 998
+  },
+  "new_band_mixed_lower": "119477873540573/21504000000000",
+  "new_band_simple_floor": "11/2",
+  "new_band_bottleneck": 563,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 6476800,
+  "remaining_positive_low_blocks": 149423,
+  "arithmetic_guard_sha256": "97e74efbb2975c8e4c07ad04c3d2552f8f2e8187b5557e5aac054b21e14f0d9c",
+  "book_check_receipt_sha256": "c662f713dd8e6eb69b6db307ef1db0f2494a28a12719652688f80650093fb70f",
+  "mathematical_note_sha256": "aa31c3a785536086a9cc53b32e7a240fe7155d13361d8c0d96d35b565559d7ab",
+  "numerical_cleanup_sha256": "59b3b3b4f00c84130fb66b2f17f397b34b49f22104b95b358924e50d533923cf",
+  "experiment_730_merge": "860c275dddbcb449403b8745662fa69e013578a8",
+  "predecessor_book": {
+    "state": "MERGED",
+    "observed_all_checks_passed": true,
+    "merge_performed_by_this_round": false,
+    "merge_commit": "0a18605504099f66402fad679419d24afe7ee2c2",
+    "source_sha256": {
+      "books/omega-unification/zh/appendix-b-cm-five-sector.md": "380d0bf3b28fbe1c04ebc722e31a20a6d78522a37a32cd59f0aff5be1f6c85b6",
+      "books/omega-unification/en/appendix-b-cm-five-sector.md": "0e5194752e830022cfb5988f1ac6046f4e35947735a507a5eb6cae7260b4f350"
+    }
+  },
+  "guard_sha256": "3846585726d8d64700a46034f4e2b2562f07f912cb421bfb187d6dded123aa5f",
+  "lean_verification": false,
+  "independent_full_audit": false,
+  "pages_acceptance": false
+}
