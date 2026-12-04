@@ -1121,6 +1121,67 @@ def verify_spectral_residue(p_two, p_lower):
     assert 2*error*p_lower > arb("0.00084005306")
     print("Supremum of prime-weighted residue gaps at X=5000:", weighted.str(16))
     print("Frozen-RH lower bound on that supremum:", (2*error*p_lower).str(16))
+    verify_octant_probe_count(depths, 2*orbit_radius)
+
+
+def verify_octant_probe_count(depths, gap):
+    """Use three diagonal probes on the same rotation, or record only their marginals."""
+    from collections import Counter
+    from itertools import permutations
+
+    probes = ((1, 1, 1), (-1, 1, 1), (1, -1, 1), (1, 1, -1))
+
+    def images(q):
+        w, x, y, z = q
+        norm = w*w + x*x + y*y + z*z
+        matrix = ((norm-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y)),
+                  (2*(x*y+w*z), norm-2*(x*x+z*z), 2*(y*z-w*x)),
+                  (2*(x*z-w*y), 2*(y*z+w*x), norm-2*(x*x+y*y)))
+        return [tuple(sum(a*b for a, b in zip(row, v)) for row in matrix) for v in probes]
+
+    def matches(q):
+        return tuple(all(a*b > 0 for a, b in zip(v, rv)) for v, rv in zip(probes, images(q)))
+
+    witness = (59, 5, 38, 45)
+    assert sum(v*v for v in witness) == 6975 and 2*59**2 < 6975 < 5*59**2
+    assert images(witness)[:2] == [(41, 11395, 4013), (-33, 15, 12081)]
+    # Proper signed coordinate permutations conjugate the same example.
+    pair_masks = set()
+    for axis in permutations(witness[1:]):
+        inversions = sum(x > y for i, x in enumerate(axis) for y in axis[i+1:])
+        for sx, sy in product((-1, 1), repeat=2):
+            signs = (sx, sy, (-1)**inversions * sx * sy)
+            q = (59, *(a*b for a, b in zip(axis, signs)))
+            pair_masks.add(matches(q))
+    assert pair_masks == {m for m in product((False, True), repeat=4) if sum(m) == 2}
+    assert sum(matches((1, 2, 0, 0))) == 0
+    assert sum(matches((1, 0, 0, 0))) == 4
+
+    # Two unit-mass laws with identical individual rates for k probes.
+    for k in (3, 4):
+        paired = [m[:k] for m in pair_masks if sum(m[:k]) == 2]
+        assert all(Fraction(sum(bits), len(bits)) == Fraction(2, k) for bits in zip(*paired))
+
+    # Keep each site's squared fidelity when changing its axis. The four
+    # diagonal sign rotations distribute a match uniformly over probes.
+    assert 0 < gap < Fraction(1, 4)
+    w, x = 1, 0
+    for n in range(max(depths)+1):
+        if n != 0 and n in depths:
+            assert not any(matches((w, x, 0, 0)))
+            tagged = [matches((3*w, sx*x, 2*sy*x, 2*sx*sy*x))
+                      for sx, sy in product((-1, 1), repeat=2)]
+            count = sum(tagged[0])
+            assert count >= 1 and all(sum(bits) == count for bits in zip(*tagged))
+            mixture = 4*gap/count
+            assert 0 < mixture < 1 and mixture*count/4 == gap
+        w, x = w-2*x, 2*w+x
+
+    counts = Counter(sum(matches(q)) for q in native_seed_outputs()
+                     if q[0]*q[0] != 0)
+    assert counts == {1: 32, 4: 8}
+    print("Two-probe counterexample, positive signed-coordinate margin:", Fraction(15, 6975))
+    print("Native retained gates by number of unchanged diagonal octants:", sorted(counts.items()))
 
 
 def verify_hidden_reset():
