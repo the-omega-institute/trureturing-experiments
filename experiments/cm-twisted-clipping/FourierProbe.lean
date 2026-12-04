@@ -192,3 +192,75 @@ theorem finiteSignedArithmeticEntryDiagonalProbe {ι : Type*} (indices : Finset 
 
 #print axioms finiteSignedArithmeticEntryOffDiagonalProbe
 #print axioms finiteSignedArithmeticEntryDiagonalProbe
+
+open Set
+
+noncomputable def planeWaveProbe (freq x : ℝ) : ℂ :=
+    Complex.exp ((↑(freq * x) : ℂ) * I)
+
+noncomputable def supportedWaveProbe (length freq : ℝ) : ℝ → ℂ :=
+  (Ioc 0 length).indicator (planeWaveProbe freq)
+
+private theorem translate_support_intersections {length shift : ℝ}
+    (nonnegative_shift : 0 ≤ shift) :
+    ((fun x : ℝ => x + shift) ⁻¹' Ioc 0 length) ∩ Ioc 0 length = Ioc 0 (length - shift) ∧
+    ((fun x : ℝ => x - shift) ⁻¹' Ioc 0 length) ∩ Ioc 0 length = Ioc shift length := by
+  constructor <;> apply Set.ext <;> intro x <;> simp only [mem_inter_iff, mem_preimage, mem_Ioc] <;>
+    constructor <;> rintro ⟨left, right⟩ <;> constructor <;> first | linarith | (constructor <;> linarith)
+
+private theorem planeWaveProbe_product (row column step x : ℝ) :
+    star (planeWaveProbe row x) * planeWaveProbe column (x + step) =
+      Complex.exp ((↑(column * step) : ℂ) * I) *
+        Complex.exp (((↑(column - row) : ℂ) * I) * (↑x : ℂ)) := by
+  simp only [planeWaveProbe, Complex.star_def, ← Complex.exp_conj, map_mul,
+    Complex.conj_ofReal, Complex.conj_I, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+theorem zeroExtendedShiftEntrySupportedProbe {length displacement rowFreq columnFreq : ℝ}
+    (nonnegative_displacement : 0 ≤ displacement)
+    (displacement_le_length : displacement ≤ length) :
+    zeroExtendedShiftEntryProbe length displacement rowFreq columnFreq =
+      ((∫ x : ℝ in Ioc 0 length, star (planeWaveProbe rowFreq x) *
+        supportedWaveProbe length columnFreq (x + displacement)) +
+      (∫ x : ℝ in Ioc 0 length, star (planeWaveProbe rowFreq x) *
+        supportedWaveProbe length columnFreq (x - displacement))) /
+        (2 * (↑length : ℂ)) := by
+  have domains := translate_support_intersections (length := length) nonnegative_displacement
+  have forward :
+      (fun x : ℝ => star (planeWaveProbe rowFreq x) *
+          supportedWaveProbe length columnFreq (x + displacement)) =
+        (((fun x : ℝ => x + displacement) ⁻¹' Ioc 0 length).indicator
+          (fun x => star (planeWaveProbe rowFreq x) * planeWaveProbe columnFreq (x + displacement))) := by
+    funext x
+    by_cases h : x + displacement ∈ Ioc 0 length
+    · have hpre : x ∈ (fun y : ℝ => y + displacement) ⁻¹' Ioc 0 length := h
+      rw [supportedWaveProbe, Set.indicator_of_mem h, Set.indicator_of_mem hpre]
+    · have hpre : x ∉ (fun y : ℝ => y + displacement) ⁻¹' Ioc 0 length := h
+      rw [supportedWaveProbe, Set.indicator_of_notMem h, Set.indicator_of_notMem hpre, mul_zero]
+  have backward :
+      (fun x : ℝ => star (planeWaveProbe rowFreq x) *
+          supportedWaveProbe length columnFreq (x - displacement)) =
+        (((fun x : ℝ => x - displacement) ⁻¹' Ioc 0 length).indicator
+          (fun x => star (planeWaveProbe rowFreq x) * planeWaveProbe columnFreq (x - displacement))) := by
+    funext x
+    by_cases h : x - displacement ∈ Ioc 0 length
+    · have hpre : x ∈ (fun y : ℝ => y - displacement) ⁻¹' Ioc 0 length := h
+      rw [supportedWaveProbe, Set.indicator_of_mem h, Set.indicator_of_mem hpre]
+    · have hpre : x ∉ (fun y : ℝ => y - displacement) ⁻¹' Ioc 0 length := h
+      rw [supportedWaveProbe, Set.indicator_of_notMem h, Set.indicator_of_notMem hpre, mul_zero]
+  have forward_set : MeasurableSet ((fun x : ℝ => x + displacement) ⁻¹' Ioc 0 length) :=
+    measurableSet_Ioc.preimage (measurable_id.add_const displacement)
+  have backward_set : MeasurableSet ((fun x : ℝ => x - displacement) ⁻¹' Ioc 0 length) :=
+    measurableSet_Ioc.preimage (measurable_id.sub_const displacement)
+  rw [forward, backward, MeasureTheory.integral_indicator forward_set,
+    MeasureTheory.integral_indicator backward_set,
+    Measure.restrict_restrict forward_set, Measure.restrict_restrict backward_set,
+    domains.1, domains.2,
+    ← intervalIntegral.integral_of_le (sub_nonneg.mpr displacement_le_length),
+    ← intervalIntegral.integral_of_le displacement_le_length]
+  simp_rw [sub_eq_add_neg _ displacement, planeWaveProbe_product, intervalIntegral.integral_const_mul]
+  simp only [zeroExtendedShiftEntryProbe, mul_neg, sub_eq_add_neg]
+
+#print axioms zeroExtendedShiftEntrySupportedProbe
