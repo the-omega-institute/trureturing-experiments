@@ -876,6 +876,77 @@ def verify_untagged_clock():
     print("Frozen-RH lower bound on the seven-tick anonymous mass gap at 10^12:", lower.str(15))
 
 
+def verify_hidden_reset():
+    """Compare endpoint and paired readings with an independent uniform reset."""
+    from collections import Counter, defaultdict
+
+    cells = list(tangent_cells(4))
+    cuts = [5000] + [floor_certified(5000*(period*right).exp()) for right, _, _ in cells]
+    prefix = weight_prefix(cuts)
+    total, count = prefix[cuts[-1]]
+    assert count == 39578
+    # Counts and widths for no detours, one after tick one, one at tick one,
+    # and two detours. The two-detour itinerary is necessarily at ticks 1,4.
+    weights = defaultdict(lambda: arb(0))
+    widths = Counter()
+    pieces = Counter()
+    left = arb(0)
+    for i, (right, visits, moves) in enumerate(cells):
+        # With no wrap in four ticks, a first-tick detour never visits sheet 0.
+        first = visits[0] == 0
+        assert 0 <= moves <= 2 and (moves != 2 or first)
+        key = (moves, first)
+        weights[key] += (prefix[cuts[i+1]][0]-prefix[cuts[i]][0])/total
+        widths[moves] += right-left
+        pieces[moves] += 1
+        left = right
+    assert set(weights) == {(0, False), (1, False), (1, True), (2, True)}
+    p_one = weights[1, False] + weights[1, True]
+    p_two = weights[2, True]
+    assert p_one > 3*p_two > 0
+    assert arb("0.04506636548911") < p_two/2 < arb("0.04506636548912")
+    print("Four-tick one/two detour weights:", p_one.str(15), p_two.str(15))
+
+    def readings(offsets, paired):
+        law = defaultdict(lambda: arb(0))
+        for (moves, first), weight in weights.items():
+            for s in range(4):
+                entire = sum(offsets[(s+j) % 4] for j in range(moves))
+                early = offsets[s] if first else 0
+                point = (early, entire-early) if paired else entire
+                law[point] += weight/4
+        return law
+
+    def tv(left_clock, right_clock, paired):
+        first = readings(left_clock, paired)
+        second = readings(right_clock, paired)
+        return sum(abs(first[t]-second[t]) for t in first.keys() | second.keys())/2
+
+    # Use units of 1/20 tick. The four direct rates are 4/5 and the
+    # offsets sum to zero, so each displayed clock is return-calibrated.
+    grouped, alternating = (1, 1, -1, -1), (1, -1, 1, -1)
+    directed = (1, 2, -1, -2)
+    for paired in (False, True):
+        assert (tv(grouped, alternating, paired)-p_two/2).contains(0)
+    assert tv(directed, directed[::-1], False).contains(0)
+    assert (tv(directed, directed[::-1], True)-p_two).contains(0)
+    print("Sharp class separation for either readout:", (p_two/2).str(15))
+    print("Reflection separation for four distinct rates with paired readings:", p_two.str(15))
+
+    # For y >= X >= 10^12 the frozen upper bound on |psi(y)-y|/y
+    # decreases with y. A phase interval of width w costs
+    # q*(2/T+w) by partial summation, prior to normalizing the masses.
+    x = arb(10**12)
+    q = constant*x.log()**2/x.sqrt()
+    err_total = q*(2/period+1)
+    def error(moves):
+        return q*(2*pieces[moves]/period + widths[moves])
+    assert widths[1]-error(1) > 3*(widths[2]+error(2))
+    lower = (widths[2]-error(2))/(2*(1+err_total))
+    assert arb("0.04494760561") < lower < arb("0.04494760562")
+    print("Frozen-RH uniform lower bound on sharp class separation:", lower.str(15))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -899,9 +970,13 @@ if __name__ == "__main__":
                        help="compare finite midpoint displays by their terminal sheets")
     modes.add_argument("--untagged-clock", action="store_true",
                        help="recover return-clock offsets from anonymous ensemble readings")
+    modes.add_argument("--hidden-reset", action="store_true",
+                       help="compare scalar and paired clock readings under uniform initial directions")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.hidden_reset:
+        verify_hidden_reset()
     elif args.untagged_clock:
         verify_untagged_clock()
     elif args.midpoint_boundary:
