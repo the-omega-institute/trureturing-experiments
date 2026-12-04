@@ -2226,6 +2226,49 @@ def verify_stopped_phase():
         print(name, "trials", trials, "hard traversal cap", cap)
 
 
+def verify_corner_prefix_radius(records):
+    """Compare the worst pair against every competitor for all corner frames."""
+    from itertools import combinations
+    from math import lcm
+    from flint import fmpz_poly
+
+    # n = 3 + u allows every coefficient test below to cover u >= 0.
+    n = fmpz_poly([3, 1])
+    reference_denominator = (6*n+7)*(4*n+5)
+    rays = []
+    for word, marker, gate in records:
+        total = lcm(*(v.denominator for v in marker))
+        y, z = (int(total*v) for v in marker[1:])
+        transverse = y+z
+        # The axial difference equals the negative of the transverse-total difference.
+        rays.append((word, (transverse, y, z), total+n*transverse, gate))
+    witness = ((3,0,0), (3,0,3))
+    for (u, a, du, gu), (v, b, dv, gv) in combinations(rays, 2):
+        target = 2*du*dv
+        coordinates = [(x*dv-y*du)*reference_denominator for x,y in zip(a,b)]
+        if (u,v) == witness:
+            assert gu == gv == (2,0,0,0)
+            assert 6*du == (6*n+7)*a[0] and 4*dv == (4*n+5)*b[0]
+            assert coordinates[0] in (target,-target)
+            assert 2*coordinates[1] == 2*coordinates[2] == coordinates[0]
+            continue
+        for coordinate in coordinates:
+            signed = coordinate if coordinate[0] >= 0 else -coordinate
+            excess = signed-target
+            if excess[0] > 0 and all(c >= 0 for c in excess.coeffs()):
+                break
+        else:
+            raise AssertionError((u, v))
+    print("Corner-prefix radius 1/((18h+7)(12h+5)) for h >= 1; unique pair 300,303")
+    from flint import acb
+    height = acb.zeta_zero(1).imag
+    # Equate the two off-axis ports' combined uniform and marker probabilities.
+    for address, tau in (("300", arb(7)/6), ("303", arb(5)/4)):
+        crossing = 2*height**2-tau/3
+        assert 399 < crossing < 400
+        print("First-zero background crossover", address, crossing.str(12))
+
+
 def verify_registered_ray_gaps(children):
     """Check one-frame marker reconstruction and its sharp readout tolerance."""
     from itertools import combinations
@@ -2252,6 +2295,7 @@ def verify_registered_ray_gaps(children):
         right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
         records.append((word, marker, gates[8*left+right]))
 
+    verify_corner_prefix_radius(records)
     distances = []
     for (u,x,g), (v,y,k) in combinations(records, 2):
         gap = max(abs(a-b) for a,b in zip(x,y))
