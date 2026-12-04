@@ -2103,6 +2103,54 @@ def verify_loss_timing():
 
 
 
+def verify_one_bit_exit_record(weights, biases, calibration):
+    """Enclose the best worst-prior excess error using one prior-independent bit."""
+    ordered = sorted(zip(biases, range(1, len(weights)+1), weights),
+                     key=lambda row: float(row[0]))
+    assert all(a[0] < b[0] for a, b in zip(ordered, ordered[1:]))
+    total_bias = sum(bias*weight for bias, _, weight in ordered)
+    prefix_mass = arb(0)
+    prefix_bias = arb(0)
+
+    def tails(fraction):
+        mass = prefix_mass + fraction*weight
+        moment = prefix_bias + fraction*weight*bias
+        low = moment/mass
+        high = (total_bias-moment)/(1-mass)
+        left = sum(w*(low-b).max(0) for b, _, w in ordered)
+        right = sum(w*(b-high).max(0) for b, _, w in ordered)
+        return left, right
+
+    for rank, (bias, index, weight) in enumerate(ordered):
+        if 0 < rank < len(ordered)-1:
+            left_lo, right_lo = tails(0)
+            left_hi, right_hi = tails(1)
+            if left_lo < right_lo and left_hi > right_hi:
+                break
+        prefix_mass += weight
+        prefix_bias += weight*bias
+    else:
+        raise AssertionError("Expected the crossing inside an interior exit atom")
+
+    lo, hi = arb(0), arb(1)
+    for _ in range(40):
+        middle = (lo+hi)/2
+        left, right = tails(middle)
+        if left < right:
+            lo = middle
+        else:
+            assert left > right
+            hi = middle
+    # The low tail increases throughout the bracket, the high tail decreases.
+    fraction = lo.union(hi)
+    optimum = (tails(lo)[0]/2).union(tails(hi)[0]/2)
+    whole_atom = right_lo.min(left_hi)/2
+    assert optimum < whole_atom
+    print(calibration, "pass", index, "fraction sent low", fraction.str(11),
+          "minimax excess risk", optimum.str(12),
+          "best deterministic threshold", whole_atom.str(12))
+
+
 def verify_stopped_phase():
     """Price the phase in the accessible output of the terminating pass."""
     corner, central = repeated_frame_tangents(64)
@@ -2152,6 +2200,14 @@ def verify_stopped_phase():
           "prior maximizing the one-vote gain:", ((1+mean_bias)/2).str(16))
     print("One vote at that prior, erased and tagged risks:", one_risk.str(16),
           (one_risk-prior_gain).str(16), "gain:", prior_gain.str(16))
+
+    verify_one_bit_exit_record(weights, biases, "Pure coherent calibration")
+    from flint import acb
+    first_height = acb.zeta_zero(1).imag
+    first_moment = 1-1/(2*(first_height**2+arb(1)/4))
+    finite_biases = [b*first_moment**j for j, b in enumerate(biases, 1)]
+    assert all(a < b for a, b in zip(finite_biases, finite_biases[1:]))
+    verify_one_bit_exit_record(weights, finite_biases, "First RH pair, independent draws")
 
     for name in ("shared in a pair", "redrawn on each pass"):
         deficit = arb(0)
