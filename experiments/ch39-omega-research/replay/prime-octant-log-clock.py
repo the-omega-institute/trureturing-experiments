@@ -2226,6 +2226,48 @@ def verify_stopped_phase():
         print(name, "trials", trials, "hard traversal cap", cap)
 
 
+def verify_registered_ray_gaps(children):
+    """Check one-frame marker reconstruction and its sharp readout tolerance."""
+    from itertools import combinations
+    from flint import fmpz_mat
+
+    unit_marker = fmpz_mat([[1], [1], [1]])
+    gates = native_seed_outputs()
+    records = []
+    for word in product(range(4), repeat=3):
+        matrix = children[word[0]] * children[word[1]] * children[word[2]]
+        coords = tuple(int(v) for v in matrix * unit_marker)
+        marker = tuple(Fraction(v, sum(coords)) for v in coords)
+        for digit in word:
+            total = sum(coords)
+            corner = next((j for j,x in enumerate(coords) if 2*x > total), 3)
+            assert corner == digit
+            if corner == 3:
+                coords = tuple(total-2*x for x in coords)
+            else:
+                coords = tuple(2*x-total if j == corner else x for j,x in enumerate(coords))
+            assert min(coords) > 0
+        assert len(set(coords)) == 1
+        left = sum((x//2)*place for x,place in zip(word, (4,2,1)))
+        right = sum((x%2)*place for x,place in zip(word, (4,2,1)))
+        records.append((word, marker, gates[8*left+right]))
+
+    distances = []
+    for (u,x,g), (v,y,k) in combinations(records, 2):
+        gap = max(abs(a-b) for a,b in zip(x,y))
+        distances.append((gap,u,v,g==k))
+    minimum = min(row[0] for row in distances)
+    closest = [(u,v) for gap,u,v,_ in distances if gap == minimum]
+    same_gate = [(u,v) for gap,u,v,equal in distances if equal and gap == minimum]
+    assert minimum == Fraction(2,45) and len(closest) == 9
+    assert same_gate == [((0,3,0),(0,3,3))]
+    assert records[12][1] == (Fraction(5,9), Fraction(2,9), Fraction(2,9))
+    assert records[15][1] == (Fraction(3,5), Fraction(1,5), Fraction(1,5))
+    assert records[12][2] == records[15][2] == (2,0,0,0)
+    print("Registered rays: closest pairs", len(closest),
+          "with equal signed output", len(same_gate), "sharp error radius", minimum/2)
+
+
 def verify_frame_signals():
     """Read the parent-frame Berry contrast for a repeated three-digit address."""
     from collections import Counter
@@ -2236,6 +2278,7 @@ def verify_frame_signals():
                           for i in range(3)]) for k in range(3)]
     center = fmpz_mat([[int(i != j) for j in range(3)] for i in range(3)])
     children = corners + [center]
+    verify_registered_ray_gaps(children)
     counts = Counter()
     for word in product(range(4), repeat=3):
         matrix = children[word[0]] * children[word[1]] * children[word[2]]
