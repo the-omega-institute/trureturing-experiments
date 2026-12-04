@@ -2128,11 +2128,13 @@ def verify_stopped_phase():
           "uncapped geometric limit", (2-loss).str(8))
     # In the fully coherent calibration the positive Y biases increase on this interval.
     assert limit*delta < arb.pi()/2
+    biases = []
     earlier_mass = arb(0)
     earlier_signal = arb(0)
     improvement = arb(0)
     for j, weight in enumerate(weights, 1):
         bias = (j*delta).sin()
+        biases.append(bias)
         improvement += weight*(earlier_mass*bias-earlier_signal)/2
         earlier_mass += weight
         earlier_signal += weight*bias
@@ -2140,6 +2142,16 @@ def verify_stopped_phase():
     assert 0 < improvement < one_risk
     print("Fixed Y readout, erased risk and tagged two-trial risk:",
           one_risk.str(15), (one_risk-improvement).str(15))
+
+    mean_bias = earlier_signal
+    first_above = next(j for j,b in enumerate(biases,1) if b > mean_bias)
+    assert biases[first_above-2] < mean_bias < biases[first_above-1]
+    prior_gain = sum(w*abs(b-mean_bias) for w,b in zip(weights,biases))/4
+    assert 0 < prior_gain <= improvement < 2*prior_gain
+    print("First pass above the mean bias:", first_above,
+          "prior maximizing the one-vote gain:", ((1+mean_bias)/2).str(16))
+    print("One vote at that prior, erased and tagged risks:", one_risk.str(16),
+          (one_risk-prior_gain).str(16), "gain:", prior_gain.str(16))
 
     for name in ("shared in a pair", "redrawn on each pass"):
         deficit = arb(0)
