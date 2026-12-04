@@ -472,7 +472,7 @@ def verify_transport_reset():
     assert 1**2 + 3**2 == 10
 
 
-def tangent_histograms(ticks):
+def tangent_cells(ticks):
     """Visit every initial-phase cell, including its right endpoint."""
     cuts = []
     residues = [0] * 4
@@ -502,8 +502,14 @@ def tangent_histograms(ticks):
         suffix = all_ticks ^ prefix
         residues = [(residues[r] & prefix) | (residues[(r-jump) % 4] & suffix)
                     for r in range(4)]
-        yield right, tuple(group.bit_count() for group in residues)
+        detours += jump
+        yield right, tuple(group.bit_count() for group in residues), detours
     assert residues == original
+
+
+def tangent_histograms(ticks):
+    for right, histogram, _ in tangent_cells(ticks):
+        yield right, histogram
 
 
 def verify_observation_window():
@@ -589,6 +595,109 @@ def verify_observation_window():
           Fraction(largest, 8*ticks))
 
 
+def return_clock_cells(ticks):
+    """Accumulate fifths of a local tick against the incoming tangent."""
+    for right, arrivals, detours in tangent_cells(ticks):
+        end_sheet = detours % 4
+        amounts = []
+        for sheet in range(4):
+            departures = arrivals[sheet] + int(sheet == 0) - int(sheet == end_sheet)
+            moves = detours//4 + int(sheet < end_sheet)
+            assert 0 <= moves <= departures
+            correction = moves if sheet%2 == 0 else -moves
+            amounts.append(4*departures + correction)
+        assert sum(amounts) == 4*ticks + end_sheet%2
+        yield right, amounts
+
+
+def verify_return_clock():
+    data = prime_power_sample(5000)
+    numbers = [n for n, _ in data]
+    assert len(data) == 39578
+    for ticks in (17, 4096):
+        start = 0
+        left = arb(0)
+        continuous_even = arb(0)
+        continuous_total = arb(0)
+        sample_even = arb(0)
+        sample_total = arb(0)
+        per_seed = arb(0)
+        all_weights = arb(0)
+        cells = []
+        for right, amounts in return_clock_cells(ticks):
+            even = amounts[0]+amounts[2]
+            total = sum(amounts)
+            stop = bisect_right(numbers, floor_certified(5000*(right*period).exp()))
+            weight = sum((arb(p).log()/n for n, p in data[start:stop]), arb(0))
+            width = right-left
+            continuous_even += width*even
+            continuous_total += width*total
+            sample_even += weight*even
+            sample_total += weight*total
+            per_seed += weight*even/total
+            all_weights += weight
+            cells.append((width, even, total))
+            left, start = right, stop
+        assert start == len(data)
+        target = continuous_even/continuous_total
+        pooled = sample_even/sample_total
+        separately = per_seed/all_weights
+        expected = {17: ("0.627118743795634", "0.626339985296654", "0.626910486309784"),
+                    4096: ("0.520066177969304", "0.519667931106279", "0.519667974245970")}
+        for value, approximate in zip((target, pooled, separately), expected[ticks]):
+            assert abs(value-arb(approximate)) < arb("1e-15")
+        print(f"{ticks}-tick even residence (continuous, pooled primes, per seed):",
+              target.str(15), pooled.str(15), separately.str(15))
+
+        if ticks == 17:
+            # Integrate the centered step function against the Chebyshev error.
+            # Both interval endpoints and all interior jumps are charged exactly once.
+            centered = [even-target*total for _, even, total in cells]
+            # Keep the scale-dependent square-root bound at each individual cut.
+            log_scale = arb(10**12).log()
+            def at_cut(u):
+                s = log_scale + period*u
+                factor = constant*(-s/2).exp()
+                error = factor*s**2
+                primitive = -2*factor*(s**2+4*s+8)/period
+                return error, primitive
+
+            position = arb(0)
+            left_error, previous_primitive = at_cut(position)
+            boundary = abs(centered[0])*left_error
+            interior = arb(0)
+            for k, ((width, _, _), value) in enumerate(zip(cells, centered)):
+                position += width
+                error, primitive = at_cut(position)
+                interior += abs(value)*(primitive-previous_primitive)
+                jump = abs(centered[k+1]-value) if k+1 < len(cells) else abs(value)
+                boundary += jump*error
+                previous_primitive = primitive
+            base_error, base_primitive = at_cut(0)
+            end_error, end_primitive = at_cut(1)
+            mass_error = (base_error+end_error)/period + end_primitive-base_primitive
+            assert mass_error < 1
+            bound = (boundary/period+interior)/(4*ticks*(1-mass_error))
+            assert arb("0.0007554419564") < bound < arb("0.0007554419565")
+            print("17-tick RH error bound at 10^12:", bound.str(15))
+
+    # The rational apertures on this curve keep the sum of all four detour rates fixed.
+    x = Fraction(225, 4)
+    y = Fraction(4425, 8)
+    assert y*y == x*(x*x-4*x+2500)
+    u = (x-50)/(2*(x+50))
+    w = 8*x/y
+    assert (u, w) == (Fraction(1, 34), Fraction(48, 59))
+    assert 13*u*u*w*w+8*u*u+3*w*w == 2
+    rates = [(1-z*z)/(1+z*z) for z in (Fraction(0),u,u,w)]
+    v = Fraction(4,5)
+    assert sum(rates) == 4*v
+    variation_per_detour = sum(abs(b-v) for b in rates)/(8*v)
+    assert variation_per_detour == Fraction(3451,18512)
+    assert Fraction(1,8) < variation_per_detour < Fraction(3,16)
+    print("Rational clock, TV divided by detour frequency:", variation_per_detour)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -606,9 +715,13 @@ if __name__ == "__main__":
                        help="check a transverse tangent reset before each prime-power sample")
     modes.add_argument("--observation-window", action="store_true",
                        help="check tangent shares over consecutive observation times")
+    modes.add_argument("--return-clock", action="store_true",
+                       help="check elapsed time for a clock calibrated on sheet returns")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.return_clock:
+        verify_return_clock()
     elif args.observation_window:
         verify_observation_window()
     elif args.transport_reset:
