@@ -1836,6 +1836,47 @@ def verify_uniform_axis_bound(free_second=False):
     print("Uniform directed coupling maximum 2A/3; Bell witness A/2 versus spin A/3.")
 
 
+def verify_berry_attention():
+    """Enclose the two-arm orientation contrast with a calibrated cosine fixed point."""
+    lower = arb("0.73908513321516064165")
+    upper = arb("0.73908513321516064166")
+    assert lower.cos() > lower and upper.cos() < upper
+    theta = lower.union(upper)
+    pole_factor = ((1-theta**2)/2).sqrt()
+    for height, floor in ((1, "0.28578938"), (14, "0.47510209")):
+        coherence_floor = 1-arb(1)/(2*(arb(height)**2+arb(1)/4))
+        assert coherence_floor*pole_factor > arb(floor)
+        print("Height cutoff", height, "pole contrast lower envelope:",
+              (coherence_floor*pole_factor).str(17))
+    print("Pole contrast upper envelope:", pole_factor.str(17))
+    for p, q in ((0, 1), (1, 2), (1, 1), (2, 1), (1, 0)):
+        norm = arb(2*q*q + p*p).sqrt()
+        tan_phase = p/(norm+2*q)
+        sin_phase = tan_phase/(1+tan_phase**2).sqrt()
+        assert sin_phase >= 0 and sin_phase <= 1
+        print("Pivot", (q,q,p), "floor share", Fraction(2*q*q, 2*q*q+p*p),
+              "calibrated phase factor", (theta.sin()*sin_phase).str(15))
+
+
+    for depth in (1, 2, 16, 128):
+        m = 3*depth
+        radius = arb(m*m+1).sqrt()
+        phase_tangent = 1/(radius+m)**2
+        assert (phase_tangent-(radius-m)**2).contains(0)
+        assert 1/(4*arb(m*m+1)) < phase_tangent < 1/(4*arb(m*m))
+    print("Three primitive corner steps per frame; 36 h² tan(phi) tends to one.")
+    total, mystic = 1, 0
+    for _ in range(32):
+        assert mystic*mystic-8*mystic*total+total*total == 1
+        next_total = 8*total-mystic
+        assert total*total-mystic*next_total == 1
+        total, mystic = next_total, total
+    odd = Fraction(7, 64)/(1-Fraction(1, 64))
+    assert odd == Fraction(1, 9) and 1-2*odd == Fraction(7, 9)
+    print("Spectre signed routing factor", (2*arb(15).sqrt()-7).str(17),
+          "and cubic Haar parity factor", 1-2*odd)
+
+
 def verify_reserved_addresses(groups, normalizer):
     """Route four explicit sets of prime addresses without splitting their weights."""
     # Each entry specifies the prime tail length, the nonreserve prefix count,
@@ -2050,8 +2091,12 @@ if __name__ == "__main__":
                        help="check whole-atom path selection and endpoint precision")
     modes.add_argument("--direction-precision", action="store_true",
                        help="check a reserved prime address witness and all second-direction maps")
+    modes.add_argument("--berry-attention", action="store_true",
+                       help="enclose the octant orientation contrast at the root phase setting")
     args = parser.parse_args()
-    if args.indivisible_paths or args.direction_precision:
+    if args.berry_attention:
+        verify_berry_attention()
+    elif args.indivisible_paths or args.direction_precision:
         verify_indivisible_paths(args.direction_precision)
     elif args.midpoint_gate or args.axis_coupling:
         verify_midpoint_gate(args.axis_coupling)
