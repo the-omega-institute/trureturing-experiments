@@ -12,8 +12,11 @@ python3 quadrature_samples.py zeros1
 python3 detuned_quadrature.py zeros1
 python3 gram_witnesses.py
 python3 shared_axis_rank.py
+python3 dyadic_planar_phases.py
 ```
 
 最后两个脚本从给定种子枚举 152 对六段几何路径，使用精确有理矩阵。每个四拍排程对应一对路线及两份正半定协方差矩阵，共 35 条。矩阵的条目依次为三个对角元与位置 (1,2)、(1,3)、(2,3) 的非对角元。协方差、迹与全部被观测的格拉姆条目由脚本逐项检验。七组六拍排程的满秩计算见 `shared_axis_rank.py`。[四拍见证](four-tick-witnesses.json)
 
 The four zero-table programs print the coherent return, six-bit register margins, per-channel sample counts and detuned quadratures. All use the exact input bytes identified above. The two Gram programs use rational matrix arithmetic. The witness file gives the two integer-coordinate paths (divide each vertex by six) and both rational covariance matrices for each of the 35 four-tick schedules. Running `gram_witnesses.py` verifies positive semidefiniteness and all observed entries before emitting each witness. Running `shared_axis_rank.py` checks all seven six-tick schedules on the 152 pairs and prints the exact squared half-gap for the unknown sharing probability.
+
+平面相位脚本无需零点文件。它以精确有理运算验证八点配方，并构造消去前 32 阶谐波的 64 个带正权重的有理单位相位。[数学陈述与完整证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435148463)
