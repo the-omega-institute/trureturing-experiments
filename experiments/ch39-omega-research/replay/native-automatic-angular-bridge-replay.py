@@ -193,8 +193,9 @@ def length(chord, correction, x, y):
             ) / metric(chord, chord).sqrt()
 
 
-def residual(seed, rotation, slot):
-    x, end, y = act(H, seed), act(P, seed), act(rotation, seed)
+def residual(seed, rotation, slot, first=H, last=K):
+    product = last * first
+    x, end, y = act(first, seed), act(product, seed), act(rotation, seed)
     a, c, p, q = sub(x, seed), sub(end, x), sub(y, seed), sub(end, y)
     normal = cross(metric_push(a), metric_push(c))
     meridian = scale((Box(1),) * 3, -Box(Q(2, 3)).sqrt())
@@ -203,11 +204,12 @@ def residual(seed, rotation, slot):
     delta = scale(normal, (metric(a, a) - metric(c, c)) * curvature * metric(normal, meridian)
                   / (3 * metric(normal, normal)))
     middle = metric(delta, delta).sqrt()
+    assert middle.lo > 0
 
     def corrections(seed1):
-        x1 = act(H, seed1)
-        end1 = act(K, add(x1, delta))
-        y1 = act(rotation, seed1) if slot == "first" else act(rotation * P.T, end1)
+        x1 = act(first, seed1)
+        end1 = act(last, add(x1, delta))
+        y1 = act(rotation, seed1) if slot == "first" else act(rotation * product.T, end1)
         return sub(x1, seed1), sub(sub(end1, x1), delta), sub(y1, seed1), sub(end1, y1)
 
     def equations(seed1):
