@@ -1,8 +1,9 @@
 """Certify the earliest-frame readouts in §§22.4 and 39.11 with Arb."""
 
+from fractions import Fraction
 from math import isqrt
 
-from flint import acb, arb, ctx
+from flint import acb, arb, ctx, fmpz
 
 
 def odd_primes_up_to(limit):
@@ -92,7 +93,78 @@ def certify_sampling():
     print("error-robust success weight between", lower, "and", upper)
 
 
+def ray_pair(u, v):
+    """Give f(infinity), its dyadic coefficient and f(k)-f(infinity)."""
+    def factors(n):
+        power_of_two = n & -n
+        odd = n // power_of_two
+        saturation = Fraction(2 * int(fmpz(odd).divisor_sigma(1)), odd)
+        return saturation, saturation / (2 * power_of_two)
+
+    h_u, d_u = factors(u)
+    h_v, d_v = factors(v)
+    limit = h_u - h_v
+    d = d_v - d_u
+    base = arb(64).log()
+    y = arb(u).log() / base
+    difference = (arb(v - u) / u).log1p() / base
+    coefficient = arb(d.numerator) / d.denominator
+    euler_factor = arb.const_euler().exp()
+
+    def excess(k):
+        return euler_factor * (difference / (k + y)).log1p() + coefficient * (arb(1) / 64)**k
+
+    return limit, d, excess
+
+
+def certify_distinguishing_frames():
+    # Gate triples (1,25,15), (1,25,16) and (1,25,45) share a sentinel prefix.
+    prefix = (64 + 1) * 64 + 25
+    u, v, w = [64 * prefix + digit for digit in (15, 16, 45)]
+    assert (u, v, w) == (267855, 267856, 267885)
+    limit, _, excess = ray_pair(u, v)
+    limit_ball = arb(limit.numerator) / limit.denominator
+    values = {k: limit_ball + excess(k) for k in (0, 4, 5, 6)}
+    def raw_margin(n):
+        return arb.const_euler().exp() * arb(n).log().log() - arb(fmpz(n).divisor_sigma(1)) / n
+
+    for k, value in values.items():
+        assert value.overlaps(raw_margin(v * 64**k) - raw_margin(u * 64**k))
+    threshold = arb("1.65845719")
+    assert values[4] < threshold < values[5] and values[6] < threshold
+    assert abs(values[0]) < threshold and abs(limit_ball) < threshold
+    # For 0 <= x the scaled first difference has the form const - T(x),
+    # where T strictly increases. Thus no earlier or later frame crosses.
+    print("Only frame 5 separates at 2*delta = 1.65845719:",
+          *(values[k].str(15) for k in (4, 5, 6)))
+
+    limit, d, excess = ray_pair(v, w)
+    limit_ball = arb(limit.numerator) / limit.denominator
+    assert limit < 0 and d > 0
+    for p, expected in ((24, 775), (40, 50977412), (60, 53453693183750)):
+        epsilon = arb(2)**-p
+        assert abs(limit_ball + excess(0)) < -limit_ball - epsilon
+        # f decreases strictly to its negative limit, so the first crossing
+        # of |f(k)| > |limit|-epsilon occurs when excess(k) < epsilon.
+        low, high = 0, 1
+        while excess(high) > epsilon:
+            low, high = high, high * 2
+        assert excess(high) < epsilon
+        while high - low > 1:
+            mid = (low + high) // 2
+            value = excess(mid)
+            if value < epsilon:
+                high = mid
+            else:
+                assert value > epsilon
+                low = mid
+        assert high == expected and excess(low) > epsilon > excess(high)
+        print(f"p={p}, first strictly separating frame {high}")
+
+
 if __name__ == "__main__":
     ctx.prec = 192
     certify_endpoint()
     certify_sampling()
+    with ctx.workprec(220):
+        certify_distinguishing_frames()
