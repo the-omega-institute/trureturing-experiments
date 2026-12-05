@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
@@ -249,7 +249,48 @@ def check_parallel_probes(gates, depths):
     print("Orthogonal integer probes on all 64 gates: three queries with a "
           "four-dimensional reference, or four queries with no reference")
     check_known_pairs(across_depths, identity)
+    check_integral_accuracy(gates, across_depths, identity)
     check_sequential_controls(gates, depths)
+
+
+def check_integral_accuracy(gates, across_depths, identity):
+    # For gates 1 and 63 the overlap is x^T S x / (2 x^T x).
+    relative = gates[1].transpose() * gates[63]
+    s = (relative + relative.transpose()) / 16
+    assert s == fmpz_mat([[1, 1, 0, -1], [1, -1, 1, 0],
+                          [0, 1, 1, 1], [-1, 0, 1, -1]])
+    e = fmpz_mat([[1], [0], [0], [0]])
+    for shift, coords, height in [(2, (1, 0, 1, -1), 41), (4, (1, 1, 1, -2), 433)]:
+        w = fmpz_mat(4, 1, coords)
+        assert (w.transpose() * s * w)[0, 0] == 1
+        assert (e.transpose() * s * w)[0, 0] == shift
+        step = (identity - 2*w*w.transpose()*s) * (identity - 2*e*e.transpose()*s)
+        assert step.transpose()*s*step == s
+        x = step * e
+        assert (x.transpose()*x)[0, 0] == height
+        assert (x.transpose()*s*x)[0, 0] == 1
+
+    # Coordinate sign changes and permutations preserve every amplitude budget.
+    def key(matrix):
+        entries = tuple(matrix.entries())
+        return min(entries, tuple(-a for a in entries))
+
+    orbit = set()
+    for perm in permutations(range(4)):
+        for triple in product((1, -1), repeat=3):
+            signs = (1, *triple)
+            p = fmpz_mat([[signs[i] * int(j == perm[i]) for j in range(4)]
+                          for i in range(4)])
+            orbit.add(key(p.transpose() * (16*s) * p))
+    hits = Counter()
+    for entries, count in across_depths.items():
+        a = fmpz_mat(4, 4, entries)
+        symmetric = key(a + a.transpose())
+        if symmetric in orbit:
+            hits[symmetric] += count
+    assert len(orbit) == 24 and set(hits) == orbit and sum(hits.values()) == 748
+    print("Single integer quaternion: overlap 1/82 at squared norm 41, "
+          "1/866 at 433; 748 ordered pairs have the same budget curve")
 
 
 def check_known_pairs(across_depths, identity):
