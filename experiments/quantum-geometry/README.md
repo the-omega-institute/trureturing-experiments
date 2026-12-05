@@ -205,4 +205,4 @@ c++ -O3 -std=c++20 experiments/quantum-geometry/replay/robin-blueprint-sieve-cov
 /tmp/robin-blueprint-sieve-coverage
 ```
 
-The recurrence takes the union of the current set with its cyclic shift by $64^{t-1}$ at stage $t$. Each step retains the previous set. At depth 77 it reports 7,774,736 missing residues, the least of which is 4732. At depth 78 every residue occurs.
+The recurrence takes the union of the current set with its cyclic shift by $64^{t-1}$ at stage $t$. Each step retains the previous set. At depth 77 it reports 7,774,736 missing residues, the least of which is 4732. At depth 78 every residue occurs. At each depth the replay also looks up the subset sum required by each of the final digits 20, 41 and 62. For each digit the last depth with no matching prefix is 63. Thus from depth 64 onward, each gate has at least one matching prefix at every depth. The prefix may depend on the gate and the depth.
