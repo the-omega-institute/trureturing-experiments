@@ -1,0 +1,9 @@
+# Density rank from the support of transported address probabilities
+
+Run `python3 experiments/klein64-address-supports/verify.py` from the repository root with Python 3.9 or newer. It prints the attainable sets of positive unordered-pair classes at rank one, at rank at most two, and without a rank constraint, for the eleven residual holonomy groups. The input is the simultaneous action on the four corners of each tetrahedron.
+
+A nonzero Gram column specifies an active address. At rank one every active pair has nonzero inner product. In dimension two a line has a unique orthogonal partner. The orthogonality graph on active columns is a disjoint union of complete bipartite components and isolated vertices. Conversely assign a fresh pair of orthogonal rational lines to each component, avoiding the finitely many used directions, to realize every such graph. The program enumerates the components containing the smallest remaining address, then projects the positive pairs to classes.
+
+Without a rank bound one may select any nonempty set of diagonal classes. Each off-diagonal class joining active addresses can independently be made positive by a small symmetric perturbation of the diagonal matrix. The program sums these counts over the selected diagonal classes.
+
+The square group has 136 possible supports. Of these, 37 admit rank one and 122 admit rank at most two. The file `d8-witnesses.txt` supplies rational rank-three Gram matrices for the remaining 14. Each line names the support mask followed by eight integer vectors of length three. The low three bits refer to equal, adjacent and opposite corners of the first tetrahedron, the middle three refer to cross-side pairs, and the high three to the second tetrahedron in the same order. The verifier computes all inner products, compares the observed support to the line's mask, and requires every witness to cover a distinct support outside the rank-two set.
