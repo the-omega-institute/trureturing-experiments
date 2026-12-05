@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import product
-from math import prod
+from math import comb, prod
 
 SIZE = 8
 BLOCK = 4
@@ -143,6 +143,37 @@ def check_controlled_populations():
     print("Post-control P(second bit = 0):", {str(p): readings[p] for p in sorted(readings)})
 
 
+def check_minor_derivatives(seed, velocity, eta):
+    matrix, scale = pinched_matrix(seed, eta)
+    # 8 clears the velocity denominators. The normalization is stationary.
+    base = [[8 * entry for entry in row] for row in matrix]
+    scale *= 8
+    numerator, denominator = eta.as_integer_ratio()
+    tangent = []
+    for i in range(SIZE):
+        row = []
+        for j in range(SIZE):
+            weight = denominator if i == j else denominator - numerator
+            value = 8 * weight * (velocity[i]*seed[j] + seed[i]*velocity[j])
+            assert value.denominator == 1
+            row.append(value.numerator)
+        tangent.append(row)
+
+    # The characteristic polynomial is affine in each matrix row separately.
+    base_coeffs = characteristic_polynomial(base)
+    derivative = [0] * (SIZE + 1)
+    for i in range(SIZE):
+        changed = base.copy()
+        changed[i] = [a + b for a, b in zip(base[i], tangent[i])]
+        for k, coeff in enumerate(characteristic_polynomial(changed)):
+            derivative[k] += coeff - base_coeffs[k]
+    for k in range(1, SIZE + 1):
+        actual = Fraction((-1)**k * derivative[k], scale**k)
+        factor = eta**(k-1) * (eta + k*(1-eta))
+        expected = 0 if k < 3 else factor * Fraction(180 * comb(5, k-3), 26**k)
+        assert actual == expected, (eta, k, actual, expected)
+
+
 def check_modular_response():
     # At full pinching the diagonal is m_i^2 / sum(m_j^2).
     seed = (1, 2, 4, 1, 1, 1, 1, 1)
@@ -160,6 +191,10 @@ def check_modular_response():
     log_argument = prod(prob**(-n) for prob, n in zip(p, v))
     assert d_budget == 0 and log_argument == 64
     print(f"Full pinching: d(budget)={d_budget}, 26 d<K>=log({log_argument})")
+
+    for eta in (Fraction(0), Fraction(1, 3), Fraction(1, 2), Fraction(1)):
+        check_minor_derivatives(seed, velocity, eta)
+    print("All eight determinant coefficients checked at pinching 0, 1/3, 1/2, 1")
 
     # Full eigenspaces for the flat seed: the seed itself and seven differences e_j-e_0.
     matrix, scale = pinched_matrix((1,) * SIZE, Fraction(1, 2))

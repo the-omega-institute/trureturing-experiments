@@ -351,6 +351,14 @@ $$
 
 The log identity is checked by exact rational multiplication. The same modular response is the von Neumann entropy derivative at this reference, since differentiating $-\operatorname{tr}(\rho\log\rho)$ adds only a multiple of the trace derivative. Thus any finite rescaling of the budget derivative fails on this preparation.
 
+The same tangent gives zero budget response and positive modular response at **every** fixed $0<\eta\leq1$. Put $\sigma=\Omega_\eta(0)$ and keep $K=-\log\sigma$ fixed as the seed varies. To see the sign without computing matrix logarithms, write $F(x)=\det(xI+\Omega_\eta)=\sum_{k=0}^8 e_k x^{8-k}$. Each principal minor of size $k$ is the product of its $k$ probabilities times $f_k=\eta^{k-1}(\eta+k(1-\eta))$, the determinant of a diagonal-plus-rank-one matrix with diagonal part $\eta I$. In the polynomial $\prod_i(1+zp_i)$, the varying first three factors have product derivative $180z^3/26^3$. The five remaining factors equal $(1+z/26)^5$. Thus $\dot e_1=\dot e_2=0$ and
+
+$$
+\dot e_k=f_k\frac{180}{26^k}\binom{5}{k-3}>0,\qquad 3\leq k\leq8.
+$$
+
+Trace one gives $L=2e_2$, and $\dot F(x)>0$ for every $x\geq0$. The resolvent integral for $-\log\sigma$ and $\operatorname{tr}\dot\Omega_\eta=0$ give $\operatorname{tr}(K\dot\Omega_\eta)=\int_0^\infty \dot F(x)/F(x)\,dx>0$. Full rank makes the integrand finite at zero and the two vanished leading derivatives give $O(x^{-3})$ decay. The replay checks all eight coefficient derivatives independently at $\eta=0,1/3,1/2,1$ by replacing one row of the matrix at a time and computing characteristic polynomials. At $\eta=0$ the reference has rank one and the full-rank modular argument ends.
+
 For which full-rank references can a constant $c$ satisfy $\delta\langle K\rangle=c\,\delta L$ for **every** traceless Hermitian perturbation? This requires $-\log\sigma+2c\sigma$ to be scalar, since only scalars are orthogonal to all traceless matrices under the trace pairing. Equivalently the values of $-\log p$ lie on one line over the distinct eigenvalues $p$ of $\sigma$. Strict convexity allows at most two distinct eigenvalues. With eigenvalues $h>l>0$ the coefficient is $\log(h/l)/(2(h-l))$. With a single eigenvalue both derivatives vanish. This necessity concerns all perturbations at a reference. Proportionality on a restricted choice of directions can occur at other references.
 
 For a flat signed seed and $0<\eta<1$, $h=(8-7\eta)/8$ on the seed direction and $l=\eta/8$ on its orthogonal complement. At half pinching the replay uses the all-positive seed and checks all eight independent eigenvectors, finding $h=9/16$, $l=1/16$ and $c=\log9$. This proportionality holds at that reference and changes with pinching.
