@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "merge_commit": "638a15795a135f0e3b94a9b45b94bd99b31faef0",
+  "original_head": "90f56f9380ecde030fe5943a789b6eee680c0dcb",
+  "matched_original_blobs": 4,
+  "files": {
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": "9629b825669655b3a66a23d3abe77c27792a4521",
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": "7b48ecb6e7af310d802f86b5d5ce9a9a266cd106",
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": "58c799f254a27f34e00fc95e40e1cee70521f178",
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": "d45f914304d5b05521f18429a73f7e2a8d8a40d3"
+  },
+  "pages_or_release_acceptance": false
+}

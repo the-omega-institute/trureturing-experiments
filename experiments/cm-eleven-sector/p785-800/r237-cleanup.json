@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "owned_scientific_processes_remaining": [],
+  "removed": [
+    {
+      "name": "r237-coefficients.npz",
+      "sha256": "0df94162772689c2fea67a51a2b87f0d7a3a1a3d47f73eb9410a2114f115161f",
+      "logical_bytes": 15860582
+    },
+    {
+      "name": "r237-block-square",
+      "sha256": "f899433de1d7a17c2da6da5fdd68316c22203dae7841b21096193dde29c507e5",
+      "logical_bytes": 37856
+    },
+    {
+      "name": "r237-fourth-power",
+      "sha256": "2feac0109b9290a344636eb22fd1e2efdcb9411c56d4a515e59dc73d0dc00a50",
+      "logical_bytes": 39696
+    },
+    {
+      "name": "__pycache__",
+      "regenerable": true
+    }
+  ],
+  "rounded_matrices_removed_by_successful_producers": true,
+  "original_sources_and_compact_receipts_preserved": true,
+  "physical_disk_release_not_inferred": true
+}

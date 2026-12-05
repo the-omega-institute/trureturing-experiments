@@ -1,0 +1,21 @@
+{
+  "status": "source-inspected; uncompiled",
+  "scope": "local named reuse search; not complete remote-dev survey",
+  "SOTA_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "files": {
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Rayleigh.lean": "991bebfbfc6ef3d6f5589319a9a6e1e275d520f807225358d2abeb6f28c133e1",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Hermitian.lean": "6fe06862990b4a3c64722bf1e7f2e36e5f654e7f00b51d052447ace71ada6130",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Spectrum.lean": "c7e4c9dbf23bfa0254fd0fb5627a736738844c188ee357f00f72e641cfac7636",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Gershgorin.lean": "c670c0aaf81ed1b17fadd696b2600b7331cfbb3a63cc77f2a3df1284d5a1f5e5",
+    "/Users/macstudio/omega/research/rh-autoresearch/ref/grh-lean/grh/GUIDE.md": "80dee66ef3ffa75353276286dd9807e63b222118b26f69783ed50aad8843b320",
+    "/Users/macstudio/omega/research/rh-autoresearch/ref/grh-lean/grh/REFERENCES.md": "764158e7abf485ed84503a0682e623cf0b34bc1d6f09650f61e64f9284b4488f",
+    "/Users/macstudio/omega/research/rh-autoresearch/ref/grh-lean/grh-compact/GUIDE.md": "24fbc4f552ab9077ec681e427282c0ab88379e52ce32707f6ba385f7de69fec7",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Normed.lean": "5e737d140faf1a27e87900485f751f8f9d861408867a4f04e6bcdfcca4116c46",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Complex/Norm.lean": "7f719d7b3ba3ba8b4667a8f79e7efd5d8fb4da2b82dcca011e64129113a63eba",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Hermitian.lean": "e00ddcb694090426b005a55b7b43c5113e0a777f17dd6df389338b145cb06f6e"
+  },
+  "route": "Hermitian truncation has real diagonal and off-diagonal modulus at most 99/(70E); row norm via Rayleigh and Matrix.l2_opNorm_conjTranspose_mul_self yields (70r+99n-29)/(70E).",
+  "local_search_terms": "weightedRow|weighted_row|norm_le_of_row|row_norm_bound|hermitian.*row|Hermitian.*row",
+  "local_matches": []
+}
