@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "steps": [
+    {
+      "source": "r231-coefficients.py",
+      "source_sha256": "69c2ad1c42af9b49da4c20121967793f8623c5ecab42a74d4f8eebd95dd7bbf6",
+      "exit_code": 0,
+      "seconds": 16.373168166028336
+    },
+    {
+      "source": "r231-square-check.py",
+      "source_sha256": "d318e1aa78809820539b351d8db8e62c2e25a4171e5aacc1251ee0abd3700cf8",
+      "exit_code": 1,
+      "seconds": 0.3788341248873621
+    }
+  ],
+  "seconds": 16.75292087509297,
+  "max_child_rss_bytes": 84606976
+}

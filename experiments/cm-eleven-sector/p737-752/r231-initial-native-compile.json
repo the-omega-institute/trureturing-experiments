@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r231-evidence/r231-block-square.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r231-evidence/r231-block-square"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "In file included from /Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r231-evidence/r231-block-square.cpp:4:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/algorithm:2057:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/atomic:607:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__atomic/atomic_flag.h:20:\nIn file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support.h:112:\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:18:10: error: 'pthread.h' file not found with <angled> include; use \"quotes\" instead\n   18 | #include <pthread.h>\n      |          ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:19:10: fatal error: 'sched.h' file not found\n   19 | #include <sched.h>\n      |          ^~~~~~~~~\n2 errors generated.\n",
+    "seconds": 2.3592220829999997,
+    "source_sha256": "018a47679ca2ade157ed6dcc46e9e91e08d1389afb11cf6f7f2574d7a2533b6b"
+  }
+]
