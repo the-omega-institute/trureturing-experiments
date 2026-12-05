@@ -27,3 +27,5 @@ The four zero-table programs print the coherent return, six-bit register margins
 四位角度查表的六视角比较使用标准库。从本目录运行 `python3 angular_six_views.py` 可复核分离观测与同射线联合观测的秩。运行 `python3 angular_contrast_capacity.py` 可核对掩码下的四组碰撞、固定行列边际的相对相位上界和均匀面积算例。[书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436837987)
 
 运行 `python3 signed_zero_quadratures.py zeros1` 可用同一份已核验的零点表重算有符号双钟的单点间隔、双延迟统一灵敏度与十单位时间窗内的首高度偏差。它另以精确分数核对一个三高度实例的双侧边际。[推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436992995)
+
+运行 `python3 tangent_shared_marker.py` 可精确复算同一随机标架内，第三轴标记与边轴半转的联合读数。运行 `python3 tangent_frame_clock.py zeros1` 可用表中带号零点验证两个奇异延迟的区间及相应的双倍延迟响应。[共同标记证明](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437397853)
