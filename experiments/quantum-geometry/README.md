@@ -20,6 +20,14 @@ python3 experiments/quantum-geometry/replay/blueprint-eight-state-recovery.py
 
 Use python-flint 0.9.0. The calculation measures the conditional solid angle of the positive octant. It evaluates a specific eight-symbol decoder after one, two and four further frames. It also bounds the probability that a list selected *after* observing the whole tail contains the true first gate. This latter probability gives an upper bound for the physical register. [Research question and proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7414092126)
 
+To verify a shortest trace that identifies all 64 anonymous gate names from one sequence of measurements, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-single-trace-calibration.py
+~~~
+
+The trace has 63 distinct names and its first scalar reading is at depth three. The script uses exact divisor sums and python-flint 0.9.0 interval bounds to check that each competing digit is excluded for every measurement error of at most 1/1024. The smallest separation among later intervals occurs at frame 42. Bijection determines the unobserved digit 61. [Single-trace measurement protocol](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [Shortest trace and noise certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431098676)
+
 To generate the two Robin ray dictionaries for depth three, run
 
 ~~~sh
