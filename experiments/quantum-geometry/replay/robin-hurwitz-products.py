@@ -1,7 +1,9 @@
 """Enumerate the native signed Hurwitz operators and their Robin-table members."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import product
+from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
 
@@ -39,6 +41,54 @@ def certify_minimum(q, expected_k):
     assert c * arb(n).log().log() - saturation > lowest
     assert lowest > 0 and all(other > lowest for other in margins[:-1])
     print(f"q={q}, unique minimizing k={expected_k}, margin {lowest.str(18)}")
+
+
+def check_phase_readers(gates):
+    # Trace the actual zero-gate orbit on the three quaternion basis axes.
+    axes = [fmpz_mat([[int(i == j)] for i in range(4)]) for j in (1, 2, 3)]
+    for a, b in zip(axes, axes[1:] + axes[:1]):
+        assert gates[0] * a == 4 * b
+    for q, period in [(262144, 1), (478170, 330)]:
+        odd = q // (q & -q)
+        residue = 1 % odd
+        orbit = []
+        while residue not in orbit:
+            orbit.append(residue)
+            residue = (64 * residue) % odd
+        assert residue == orbit[0] and len(orbit) == period
+        cycle = lcm(3, period)
+        conditional_size = period // gcd(3, period)
+        for phase in range(3):
+            targets = {k % period for k in range(phase, cycle, 3)}
+            assert len(targets) == conditional_size
+        for dimension in sorted({1, 8, conditional_size}):
+            width = min(dimension, conditional_size)
+            # Character differences have nonzero frequencies modulo R, so
+            # summing over the R possible times kills each off-diagonal.
+            step = 3 // gcd(3, period)
+            assert all(step * gap % conditional_size for gap in range(1, width))
+            probability = Fraction(width, conditional_size)
+            print(f"q={q}, period {period}, operator plus {dimension} states: {probability}")
+    # For the single-qubit readout, the symmetric Bloch POVM effects point
+    # along each axis after subtracting their common (1,1,1)/3 component.
+    # Their unit vectors sum to zero, and each correct dot product is
+    # sqrt(2/3). All distinct signal-state fidelities equal 1/2.
+    centroid = (Fraction(1, 3),) * 3
+    signals = [tuple(int(i == j) for i in range(3)) for j in range(3)]
+    directions = [tuple(x - y for x, y in zip(axis, centroid)) for axis in signals]
+    assert all(sum(vector[j] for vector in directions) == 0 for j in range(3))
+    for axis, vector in zip(signals, directions):
+        assert sum(x*x for x in vector) == sum(x*y for x, y in zip(axis, vector)) == Fraction(2, 3)
+    for first in signals:
+        for second in signals:
+            dot = sum(x*y for x, y in zip(first, second))
+            assert Fraction(1 + dot, 2) == (1 if first == second else Fraction(1, 2))
+    # The primal POVM and its dual bound use the same distance from the
+    # centroid. The nonzero overlaps force distinct auxiliary supports
+    # for every pair of depths when perfect recovery is required.
+    p = (1 + (arb(2) / 3).sqrt()) / 330
+    print(f"q=478170, one Bloch qubit: {p.str(18)}, "
+          "perfect independent auxiliary dimensions 110 (operator) and 330 (qubit)")
 
 
 def main():
@@ -97,6 +147,7 @@ def main():
         assert list(payload.entries()) == [64, 0, 0, 0]
     certify_minimum(262144, 0)
     certify_minimum(478170, 1)
+    check_phase_readers(gates)
 
 
 if __name__ == "__main__":
