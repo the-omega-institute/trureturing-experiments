@@ -4,6 +4,8 @@ These programs accompany the book [Geometric Intuition for Quantum Computing](ht
 
 Most programs use the Python standard library. The certificates that import `flint` use python-flint, and the JavaScript variance certificate runs with Node.js. Keep adjacent programs and data together when reproducing a result.
 
+To reproduce the positive-octant measurement channel using six algebraic directions, run `python3 experiments/quantum-geometry/replay/octant-six-direction-channel.py` with python-flint 0.9.0. Two four-point rules for rational cross moments share two nodes. Mixing their weights gives the uniform octant moments, including the cross moment $2/(3\pi)$. The replay checks all ten normalization, first- and second-moment entries at the reference configuration. It also verifies that on a specified open parameter interval every node stays in the octant and has nonzero latitude derivative. [Octant channel and finite directions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438801827)
+
 For example, the chapter on the critical line gives the deterministic two-frame test at input 5042:
 
 ```sh
