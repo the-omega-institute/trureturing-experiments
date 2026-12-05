@@ -348,6 +348,55 @@ def check_fixed_guess(real_labels, imag_labels):
           f"two-moment upper bound {upper.str(16)}")
 
 
+def check_constant_word_transition(gates):
+    c = arb.const_euler().exp()
+    h = arb(64).log()
+    # A nonzero repeated digit has the same 2-adic valuation as its last
+    # copy. Its divisor-ratio increment is at least 63/(64 * 32).
+    deep_upper = c / 58 - arb(63) / (64 * 32)
+    assert deep_upper < arb("-0.0000535736")
+    # For the all-zero word the arithmetic increment is 63/64**(t+1);
+    # the logarithmic increment >= c/(t+1) dominates for every t >= 1.
+    assert c > 1 and 64**2 > 63 * 2
+
+    t = 57
+    q = 64**t + 32 * ((64**t - 1) // 63)
+    odd = q // 32
+    assert odd % 2 and odd < 10000**26
+    assert all(odd % divisor for divisor in range(3, 10001, 2))
+    odd_upper = (arb(10000) / 9999)**26
+    gain = c * (1 + h / arb(q).log()).log()
+    lo = gain - arb(63) * odd_upper / (64 * 32)
+    hi = gain - arb(63) / (64 * 32)
+    assert lo > arb("0.00008102988095042") and hi < arb("0.00016111842418174")
+    # The next logarithmic gain retains >= 1/3 of this one, whereas its
+    # arithmetic cost is divided by 64. Thus a strict first increase persists.
+    print("d=32, t=57: 0.00008102988095042 < first increment < 0.00016111842418174; "
+          "every nonzero digit at t >= 58 starts with a strictly decreasing step")
+
+    # A singleton remains visible by varying only the right gate already at
+    # t=5,6,7. After that fix the left gate to zero, so nonzero digits <=7
+    # have their 2-adic factor <=4.
+    for depth, left in ((5, 0), (6, 4), (7, 0)):
+        base = 64**depth
+        digits = range(8 * left, 8 * left + 8)
+        winners = [d % 8 for d in digits if ray_minimum(base + d * ((base-1)//63))[1] == 0]
+        assert winners == [0]
+    assert c/8 < arb(63)/(64*4)
+    # For each one-sided cube, the signed sum annihilates every entry of
+    # zero, one and two oracle calls, with arbitrary known gates in between.
+    signs = [(-1)**i.bit_count() for i in range(8)]
+    assert sum(signs) == 0 and signs[0] == 1
+    for stride in (1, 8):
+        entries = [list(gates[i * stride].entries()) for i in range(8)]
+        for col in range(16):
+            assert sum(sign * row[col] for sign, row in zip(signs, entries)) == 0
+            for other in range(16):
+                assert sum(sign * row[col] * row[other] for sign, row in zip(signs, entries)) == 0
+    print("two-query alternating sum vanishes on both one-sided sign cubes; "
+          "origin membership requires three oracle calls for every t >= 5")
+
+
 def check_real_labels():
     # First sign +1 identifies a real line; even parity leaves 64 lines.
     rows = [(1, *signs) for signs in product((1, -1), repeat=7) if signs.count(-1) % 2 == 0]
@@ -356,6 +405,79 @@ def check_real_labels():
     counts = Counter(abs(int(gram[i, j])) for i, j in combinations(range(64), 2))
     assert counts == {0: 1120, 4: 896}
     print("64 real sign lines: 1120 orthogonal pairs, 896 pairs of overlap 1/2")
+
+
+def check_depth_four(gates):
+    # Vectorizing this matrix gives a two-slot probe. The two identical
+    # query gates act by A M A^T; all scale factors are common to the words.
+    conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0],
+                            [0, 0, -1, 0], [0, 0, 0, -1]])
+    probe = conjugation * left_matrix((1, -1, 1, -1)) * conjugation
+    groups = {}
+    for digit, gate in enumerate(gates):
+        output = tuple((gate * probe * gate.transpose()).entries())
+        groups.setdefault(output, set()).add(digit)
+    fibers = {(0, 4), (1, 3), (2, 5), (6, 7)}
+    assert len(groups) == 4
+    for labels in groups.values():
+        right = tuple(sorted({d % 8 for d in labels}))
+        assert right in fibers and len(labels) == 16
+    for u, v in combinations(groups, 2):
+        assert sum(x*y for x, y in zip(u, v)) == 0
+    origin = next(group for group in groups.values() if 0 in group)
+    x = 64**4
+    assert origin == {d for d in range(64) if ray_minimum(x + d*((x-1)//63))[1] == 0}
+    print("depth 4: two queries without a reference identify membership in the right-label pair {0,4}")
+
+
+def check_origin_tolerance(gates):
+    # The relative operator is (4U0)^T (4Ud) = 16A. One query with a
+    # maximally entangled reference has overlap tr(A)/4 against the zero gate.
+    def trace4(matrix):
+        return sum(int(matrix[j, j]) for j in range(4))
+
+    relatives = [gates[0].transpose() * gate for gate in gates]
+    one = [Fraction(trace4(a), 64) for a in relatives]
+    assert one[0] == 1 and max(abs(v) for v in one[1:]) == Fraction(1, 2)
+    assert 2 * gates[0] == gates[1] + gates[2] + gates[4] - gates[7]
+    axes = [left_matrix(tuple(int(i == j) for i in range(4))) for j in range(4)]
+    conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0],
+                            [0, 0, -1, 0], [0, 0, 0, -1]])
+    two = []
+    for a in relatives:
+        numerator = 0
+        for i, left in enumerate(axes):
+            for j, right in enumerate(axes):
+                bell = left * conjugation * right * conjugation
+                weight = (1 if i == 0 else 2) * (1 if j == 0 else 2)
+                numerator += weight * trace4(bell.transpose() * a * bell * a.transpose())
+        two.append(Fraction(numerator, 49 * 4 * 16**2))
+    assert two[0] == 1 and Counter(map(abs, two[1:])) == {Fraction(1, 7): 14, Fraction(1, 49): 49}
+    for overlap in (max(map(abs, one[1:])), max(map(abs, two[1:]))):
+        success = 1 / (1 + overlap**2)
+        print(f"maximum overlap {overlap}: compulsory origin test {success}, "
+              f"unambiguous nonzero click {1-overlap**2}")
+    # One-sided overlaps only depend on the Hamming distance of the sign
+    # triples. Compare the full two-sided Gram table and its frame spectrum.
+    for values, single, scale, dim in ((one, (2, 1, 0, -1), 4, 16),
+                                       (two, (7, 1, -1, 1), 49, 49)):
+        row = [single[(i//8).bit_count()] * single[(i%8).bit_count()] for i in range(64)]
+        assert values == [Fraction(n, scale) for n in row]
+        frame = fmpz_mat([[row[i ^ j] for j in range(64)] for i in range(64)])
+        assert frame.rank() == dim and dim * (frame * frame) == 64 * scale * frame
+    # Each of the following rank-one effects has the displayed support in
+    # one sign cube. Tensoring the two sides squares the list size.
+    sign_rows = [(1, *s) for s in product((1, -1), repeat=3)]
+    one_basis = [(1, 1, 0, 0), (1, -1, 0, 0), (0, 0, 1, 1), (0, 0, 1, -1)]
+    for effect in one_basis:
+        assert sum(sum(a*b for a, b in zip(effect, row)) != 0 for row in sign_rows) == 4
+    parity = [(-1)**i.bit_count() for i in range(8)]
+    simplex = fmpz_mat([[parity[i] * parity[j] * (7, 1, -1, 1)[(i ^ j).bit_count()]
+                         for j in range(8)] for i in range(8)])
+    for a, b in combinations(range(8), 2):
+        assert {i for i in range(8) if simplex[a, i] != simplex[b, i]} == {a, b}
+    print("0, 1, 2, 3 queries: best name guesses 1/64, 1/4, 49/64, 1; "
+          "minimum guaranteed list sizes 64, 16, 4, 1")
 
 
 def check_phase_readers(gates):
@@ -469,6 +591,9 @@ def main():
     check_two_query_dual(gates, depths)
     check_hoggar_labels()
     check_real_labels()
+    check_constant_word_transition(gates)
+    check_depth_four(gates)
+    check_origin_tolerance(gates)
 
 
 if __name__ == "__main__":
