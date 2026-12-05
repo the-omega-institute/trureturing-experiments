@@ -25,3 +25,7 @@ python3 experiments/klein64-tagged-address-readout/fifteen_core.py
 ```
 
 The program builds the Clebsch–Gordan coefficients from exact SymPy values and encloses the resulting matrices in 192-bit complex Arb balls. It checks that all fifteen Schur pivots of $253I-H$ exceed $149/100$, where $H$ is the Gram matrix of the measurement-row preimages. Run with ordinary Python assertions enabled. The displayed decimal pivot is a rounded diagnostic. The interval comparisons inside the program certify positivity.
+
+## Sixteen reference qubits and a specified omitted vertex
+
+Run `python3 experiments/klein64-tagged-address-readout/omit_vertex.py` with the same SymPy and python-flint dependencies and ordinary Python assertions. For each cube vertex, at least one of the 49 ordered addresses avoiding it has spin-zero correct probability below $(280/369)^2/912$. The reader must still make zero wrong reports on all 64 inputs. The program constructs the reciprocal frame with one vertex omitted per endpoint and uses 384-bit real balls to enclose the scores of a feasible dual matrix. Together with the highest-spin factorization this forces any fixed reference attaining the independent readers’ product rate on every cell to have its spin-eight component on the line of the squared cube octic. [Proof and scope](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436990615)
