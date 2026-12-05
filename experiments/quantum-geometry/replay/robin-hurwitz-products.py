@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
@@ -26,21 +26,77 @@ def scaled_gates():
     return [left * conjugation * right * conjugation for left in factors for right in factors]
 
 
-def certify_minimum(q, expected_k):
+def ray_minimum(q):
     c = arb.const_euler().exp()
     odd = fmpz(q // (q & -q))
     saturation = 2 * arb(odd.divisor_sigma(1)) / odd
     n = fmpz(q)
-    margins = []
-    for k in range(expected_k + 1):
-        margins.append(c * arb(n).log().log() - arb(n.divisor_sigma(1)) / n)
+    k = 0
+    while True:
+        scale = c * arb(n).log().log()
+        # This increasing lower bound covers this endpoint and all successors.
+        if k and scale - saturation > best:
+            return best, best_k
+        margin = scale - arb(n.divisor_sigma(1)) / n
+        if k == 0 or margin < best:
+            best, best_k = margin, k
+        else:
+            assert margin > best, "overlapping Arb intervals"
         n *= 64
-    lowest = margins[-1]
-    # From the next integer onward the logarithmic term increases and
-    # the divisor ratio is always strictly smaller than saturation.
-    assert c * arb(n).log().log() - saturation > lowest
-    assert lowest > 0 and all(other > lowest for other in margins[:-1])
+        k += 1
+
+
+def certify_minimum(q, expected_k):
+    lowest, k = ray_minimum(q)
+    assert lowest > 0 and k == expected_k
     print(f"q={q}, unique minimizing k={expected_k}, margin {lowest.str(18)}")
+
+
+def check_constant_words(indices):
+    stride = 64**2 + 64 + 1
+    addresses = [64**3 + d * stride for d in range(64)]
+    assert all(indices[q - 64**3] == indices[0] for q in addresses)
+    minima = [ray_minimum(q) for q in addresses]
+    assert Counter(k for _, k in minima) == {0: 20, 1: 44}
+    best, k = minima[16]
+    assert best > 0 and k == 0 and addresses[16] == 328720
+    assert all(other > best for d, (other, _) in enumerate(minima) if d != 16)
+    print(f"64 constant identity words: minimum {best.str(18)} at q=328720, k=0")
+
+
+def check_hoggar_labels():
+    # Store the unnormalized Gaussian integers, each row having squared norm 12.
+    real, imag = [], []
+    for shift, phase in product(range(8), repeat=2):
+        signs = [(-1)**((phase & (x ^ shift)).bit_count()) for x in range(8)]
+        real.append([sign * (-1 if x == shift else 1) for x, sign in enumerate(signs)])
+        imag.append([2 * sign if x == shift else 0 for x, sign in enumerate(signs)])
+    x, y = fmpz_mat(real), fmpz_mat(imag)
+    xx, yy, xy = x * x.transpose(), y * y.transpose(), x * y.transpose()
+    gram_re, gram_im = xx + yy, xy - xy.transpose()
+    twin_re, twin_im = xx - yy, xy + xy.transpose()
+    supports = []
+    for i in range(64):
+        support = set()
+        for j in range(64):
+            assert gram_re[i, j]**2 + gram_im[i, j]**2 == (144 if i == j else 16)
+            twin_square = twin_re[i, j]**2 + twin_im[i, j]**2
+            assert twin_square in (0, 32)
+            if twin_square:
+                support.add(j)
+        assert len(support) == 36
+        supports.append(support)
+    # The frame operators on C^8 and its symmetric square reach equality
+    # in tr(S^2) >= tr(S)^2/dim, giving both moments of each rank-one effect.
+    for exponent, dimension in ((1, 8), (2, 36)):
+        assert 64 + 64 * 63 * Fraction(1, 9)**exponent == Fraction(64**2, dimension)
+    exclusive = {len(a - b) for a, b in combinations(supports, 2)}
+    assert exclusive == {16}
+    early = Fraction(16, 36)
+    assert early == Fraction(64 - 36, 63)  # support bound from the two moments
+    assert (1 + early) / 2 == Fraction(13, 18)
+    print(f"2016 pairs: overlap 1/3; delayed unambiguous 2/3, fixed unambiguous {early}; "
+          "delayed forced 1/2 + sqrt(2)/3, fixed conjugate measurement forced 13/18")
 
 
 def check_phase_readers(gates):
@@ -148,6 +204,8 @@ def main():
     certify_minimum(262144, 0)
     certify_minimum(478170, 1)
     check_phase_readers(gates)
+    check_constant_words(indices)
+    check_hoggar_labels()
 
 
 if __name__ == "__main__":
