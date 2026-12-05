@@ -63,24 +63,23 @@ def first_hits():
     return found
 
 
-def check_missing_residue():
-    """Rule out 4732 at depth 77 by testing sums of seven chosen or omitted terms."""
+def check_missing_residue(depth, target, size):
+    """Exclude a sum of size chosen terms or the corresponding omitted terms."""
     modulus = MODULUS // CORNER
-    weights = [pow(BASE, i, modulus) for i in range(77)]
-    target = 4732
-    assert target % 63 == 7
+    weights = [pow(BASE, i, modulus) for i in range(depth)]
     targets = (target, (sum(weights) - target) % modulus)
-    # A valid seven-tuple splits uniquely into its first three and last four.
+    # Every ordered tuple splits uniquely after its first three entries.
     # For each triple sum the least possible last index suffices.
     last_index = {}
-    for i, j, k in combinations(range(77), 3):
+    for i, j, k in combinations(range(depth), 3):
         residue = (weights[i] + weights[j] + weights[k]) % modulus
-        last_index[residue] = min(k, last_index.get(residue, 77))
-    for i, j, k, h in combinations(range(77), 4):
-        suffix = weights[i] + weights[j] + weights[k] + weights[h]
+        last_index[residue] = min(k, last_index.get(residue, depth))
+    for positions in combinations(range(depth), size - 3):
+        suffix = sum(weights[i] for i in positions)
         for total in targets:
-            if last_index.get((total - suffix) % modulus, 77) < i:
-                raise ValueError("4732 is reachable at depth 77")
+            if last_index.get((total - suffix) % modulus, depth) < positions[0]:
+                raise ValueError(f"{target} is reachable at depth {depth}")
+
 
 
 if __name__ == "__main__":
@@ -91,5 +90,11 @@ if __name__ == "__main__":
     assert {d: (depth, len(masks)) for d, (depth, masks) in found.items()} == {
         20: (35, 3), 41: (33, 1), 62: (34, 2),
     }
-    check_missing_residue()
+    assert 4732 % 63 == 7
+    check_missing_residue(77, 4732, 7)
     print("depth 77 excludes the subset-sum residue 4732")
+    target = 1353502212
+    sizes = [k for k in range(139) if k % 63 == target % 63 and k % 2 == 0]
+    assert sizes == [6, 132]
+    check_missing_residue(138, target, 6)
+    print("depth 138 excludes residue 1353502212 with even corner count")
