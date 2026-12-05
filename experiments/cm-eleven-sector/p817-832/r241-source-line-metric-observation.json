@@ -1,0 +1,7 @@
+{
+  "first_assertion": "raw physical line count == 76149",
+  "first_assertion_passed": false,
+  "actual_physical": 112827,
+  "actual_nonblank": 95030,
+  "resolution": "Distinguish reported code LOC from measured physical lines; no mathematical or compilation failure."
+}

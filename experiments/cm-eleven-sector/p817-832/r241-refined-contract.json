@@ -1,0 +1,33 @@
+{
+  "original_target": "2057305236341/409600000000",
+  "n": 5632,
+  "E": 4096,
+  "D": 1048576,
+  "coefficient_error": "58443/524288",
+  "old_squared_rounding": "11/4",
+  "new_squared_rounding": "557539/286720",
+  "integer_consumer": "D^2*(70*r+99*n-29) <= 70*E*k^2",
+  "proof": "Hermitian error: real diagonal <1/E, every off-diagonal modulus <99/(70E), row norm bound and C*-identity.",
+  "fixed_before_reading_new_norm_receipts": true,
+  "unix_time": 1796484598.7646022,
+  "bridge_source_sha256": "473de1165fdf0a16ba4c7c1f6508e8aea5ce05a18d83e2dd665dbd56c8fdc42e",
+  "new_carriers": [
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832
+  ],
+  "inherited_contract_sha256": "95c6742b63d650241317955fac4f04e9fe7305a8aa652d4512590bd8fdf05f3b"
+}

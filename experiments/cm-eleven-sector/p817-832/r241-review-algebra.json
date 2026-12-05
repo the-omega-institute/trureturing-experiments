@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "assertions": 9,
+  "scope": "exact coefficient identities, Hermitian debit, whole-row error and unchanged crossing target",
+  "source_sha256": "b6256d18719e0f210d8c3af00cfd0c373b1d1e3eed018921fc757a33f79fb94d"
+}

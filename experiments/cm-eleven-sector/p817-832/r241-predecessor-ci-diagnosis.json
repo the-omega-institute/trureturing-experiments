@@ -1,0 +1,55 @@
+{
+  "status": "diagnosed; repair already owned upstream",
+  "predecessor_pr": 8138,
+  "head": "9e6d514c6e78563b143fdbadf08f332a764ab35e",
+  "base": "2d4c92a3d32a085f925319b6d20a67ca21190e2f",
+  "failure": "unregistered tracked path in immutable base snapshot; candidate CM pages are not the cause",
+  "paths": [
+    "books/omega-unification/en/appendix-g-arc-body-reflection-quotient.md",
+    "books/omega-unification/zh/appendix-g-arc-body-reflection-quotient.md"
+  ],
+  "introduced_by": {
+    "pr": 5064,
+    "merge": "a2233d670290f0084a0e37f1c929bfd343abc474",
+    "merged_at": "2026-12-05T15:24:11Z",
+    "registration_changed": false
+  },
+  "repair": {
+    "pr": 8141,
+    "head": "51e5c4b1f5a4d94bf1db9e36c064682e6cb7a3c4",
+    "author": "loning",
+    "agent": "codex/root",
+    "session": "17cbb583-d231-4821-b7d9-15fd352191d6",
+    "task": "5dc3620b-5938-4090-abda-23d4276a3cd4",
+    "state": "OPEN",
+    "file": ".chrono-harness/filemap.manuscripts.json",
+    "added_rows": 2,
+    "same_base_failure": true,
+    "owner_has_already_reported_blocker": true
+  },
+  "evidence_urls": [
+    "https://github.com/the-omega-institute/trureturing-books/actions/runs/47536249538/job/145724239416",
+    "https://github.com/the-omega-institute/trureturing-books/actions/runs/47536249476/job/145724239638",
+    "https://github.com/the-omega-institute/trureturing-books/actions/runs/47536528312/job/145725127071",
+    "https://github.com/the-omega-institute/trureturing-books/pull/8141"
+  ],
+  "legacy_wrapper": {
+    "path": "tools/ci/harness_check.py",
+    "sha256": "e16918dc5b61b3b5228fde3f6a11a3ac0c95d35885c8a5f3156f96e4287d91fd",
+    "behavior": "selection first calls registry(old, required=(.chrono-harness/ci/check.json in old.files)); registry rejects any tracked path without a row before candidate evaluation",
+    "lines": [
+      84,
+      98
+    ]
+  },
+  "native_judge": {
+    "failure_boundary": "ci.inventory",
+    "reason": "same unregistered path in fixed base",
+    "exit_code": 1
+  },
+  "minimal_handoff": "Do not add another manuscript registration PR or re-run identical CI. Repair owner #8141 already has both required rows and has disclosed immutable-base deadlock. Owning managed judge/template must provide and validate a recovery path retaining candidate completeness and exact delta; no local managed patch, bypass, main push or failing-check merge is authorized here. Once a fully checked registry repair lands, refresh #8138 merge snapshot against repaired main and run its normal checks.",
+  "no_mutations": true,
+  "no_ci_rerun": true,
+  "no_merge": true,
+  "no_extra_worktree": true
+}
