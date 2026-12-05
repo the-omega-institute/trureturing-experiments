@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import product
+from math import prod
 
 SIZE = 8
 BLOCK = 4
@@ -142,6 +143,35 @@ def check_controlled_populations():
     print("Post-control P(second bit = 0):", {str(p): readings[p] for p in sorted(readings)})
 
 
+def check_modular_response():
+    # At full pinching the diagonal is m_i^2 / sum(m_j^2).
+    seed = (1, 2, 4, 1, 1, 1, 1, 1)
+    v = (4, -5, 1, 0, 0, 0, 0, 0)
+    velocity = [Fraction(n, 2*m) for m, n in zip(seed, v)]
+    matrix, norm = pinched_matrix(seed, Fraction(1))
+    p = [Fraction(row[i], norm) for i, row in enumerate(matrix)]
+    squared_velocity = [2*m*dm for m, dm in zip(seed, velocity)]
+    norm_derivative = sum(squared_velocity)
+    dp = [(dw - prob*norm_derivative) / norm for dw, prob in zip(squared_velocity, p)]
+    assert norm == 26 and norm_derivative == 0
+    assert dp == [Fraction(n, 26) for n in v]
+    d_budget = -2 * sum(prob*dprob for prob, dprob in zip(p, dp))
+    # Compute exp(26 Tr(K dρ)) with K fixed at the reference. All powers are integers.
+    log_argument = prod(prob**(-n) for prob, n in zip(p, v))
+    assert d_budget == 0 and log_argument == 64
+    print(f"Full pinching: d(budget)={d_budget}, 26 d<K>=log({log_argument})")
+
+    # Full eigenspaces for the flat seed: the seed itself and seven differences e_j-e_0.
+    matrix, scale = pinched_matrix((1,) * SIZE, Fraction(1, 2))
+    high, low = Fraction(9, 16), Fraction(1, 16)
+    for i, row in enumerate(matrix):
+        assert sum(row) == scale * high
+        for j in range(1, SIZE):
+            assert row[j] - row[0] == scale * low * (int(i == j) - int(i == 0))
+    assert high / low == 9 and 2 * (high - low) == 1
+    print("Half-pinched flat seed: d<K> = log(9) d(budget)")
+
+
 def main():
     expected_counts = {
         Fraction(0): 224, Fraction(1, 2): 224,
@@ -157,6 +187,7 @@ def main():
         print(f"eta={eta}: {count}/256 NPT")
     check_controls()
     check_controlled_populations()
+    check_modular_response()
 
 
 if __name__ == "__main__":

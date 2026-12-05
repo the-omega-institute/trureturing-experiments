@@ -333,3 +333,26 @@ The two-copy control draws either one common label for two conditionally indepen
 | $P(00)$, independent labels | $1/4$ | $1/4$ |
 
 The replay checks every entry of each averaged density matrix and enumerates the eight shared and 64 independent label choices. Three exact pinching rates $0,1/2,1$ suffice for these identities because each state entry is affine in $\eta$ and the pair probabilities have degree at most two. The two-copy distinction uses source correlations. Giving the branch average an independently readable gravitational effect would require a physical coupling law and a field observation with the label inaccessible. [Experimental question, #929](https://github.com/the-omega-institute/trureturing-experiments/issues/929)
+
+## Can the purity budget supply the modular first variation?
+
+At full pinching there is a perturbation of an eight-amplitude preparation for which the budget $L(\rho)=1-\operatorname{tr}(\rho^2)$ is stationary while modular energy increases. Run the exact check alongside the signed-cut controls with the Python standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-signed-cut.py
+~~~
+
+Take $m=(1,2,4,1,1,1,1,1)$ and $v=(4,-5,1,0,0,0,0,0)$. Vary the amplitudes as $m_i(t)=m_i+t v_i/(2m_i)$, then fully pinch in the computational basis. For rational $t$ near zero, clearing a common denominator gives an integer seed with the same normalized state. The reference $\sigma$ has positive probabilities $p_i=m_i^2/26$. Since the squared norm has derivative $\sum_i v_i=0$, the normalized tangent is $\dot p_i=v_i/26$. The replay finds $\dot L=-2\sum_i p_i\dot p_i=0$. Fixing $K=-\log\sigma$ at the reference gives
+
+$$
+\exp\!\left(26\,\frac{d}{dt}\langle K\rangle\right)
+=\prod_i p_i^{-v_i}=\frac{4^5}{16}=64 .
+$$
+
+The log identity is checked by exact rational multiplication. The same modular response is the von Neumann entropy derivative at this reference, since differentiating $-\operatorname{tr}(\rho\log\rho)$ adds only a multiple of the trace derivative. Thus any finite rescaling of the budget derivative fails on this preparation.
+
+For which full-rank references can a constant $c$ satisfy $\delta\langle K\rangle=c\,\delta L$ for **every** traceless Hermitian perturbation? This requires $-\log\sigma+2c\sigma$ to be scalar, since only scalars are orthogonal to all traceless matrices under the trace pairing. Equivalently the values of $-\log p$ lie on one line over the distinct eigenvalues $p$ of $\sigma$. Strict convexity allows at most two distinct eigenvalues. With eigenvalues $h>l>0$ the coefficient is $\log(h/l)/(2(h-l))$. With a single eigenvalue both derivatives vanish. This necessity concerns all perturbations at a reference. Proportionality on a restricted choice of directions can occur at other references.
+
+For a flat signed seed and $0<\eta<1$, $h=(8-7\eta)/8$ on the seed direction and $l=\eta/8$ on its orthogonal complement. At half pinching the replay uses the all-positive seed and checks all eight independent eigenvectors, finding $h=9/16$, $l=1/16$ and $c=\log9$. This proportionality holds at that reference and changes with pinching.
+
+Jacobson's horizon argument independently specifies stress-energy flux across a local causal horizon, the accelerated observer's Unruh temperature, and an entropy-area relation. His entanglement-equilibrium argument also imposes a local vacuum and geometric fixed-volume condition. Identifying those physical quantities for the §39.13 operator would require additional input beyond this finite-state variation. [Jacobson, *Thermodynamics of Spacetime*](https://arxiv.org/abs/gr-qc/9504004) · [Jacobson, *Entanglement Equilibrium and the Einstein Equation*](https://arxiv.org/abs/1505.04753) · [Experimental question, #935](https://github.com/the-omega-institute/trureturing-experiments/issues/935)
