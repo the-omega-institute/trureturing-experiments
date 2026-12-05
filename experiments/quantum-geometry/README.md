@@ -12,6 +12,14 @@ python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 5042
 
 The specified input chooses frame 4 and the absolute margin increases. See the book for each certificate's hypotheses, input and expected bounds.
 
+To recover up to two adjacent substituted gates from a 512-frame record, run
+
+```sh
+python3 experiments/quantum-geometry/replay/robin-single-gate-correction.py --two-gate --verify-burst --verify-amplitudes
+```
+
+The calibration changes two zeros to the ordered digits 46 and 63. Its remainder 5404580137 identifies those gates, starting at zero-based index 409 from the left. The program checks all 4,128,769 normalized error syndromes, including zero, and tests the ten-prime separation of unequal single-gate changes independent of their positions. Supply a JSON array of 512 received digits to decode another record whose original address is divisible by the specified odd least common multiple. All rays in the calibration layer have positive Robin margins. [Separation of bounded minima](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434542073) · [Burst correction proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434623902)
+
 In §39.11, an eight-state register stores the first blueprint gate. To check its recovery rate when the same measured direction is refined further, run
 
 ```sh
