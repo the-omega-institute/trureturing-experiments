@@ -44,6 +44,8 @@ python3 experiments/quantum-geometry/replay/robin-single-trace-calibration.py
 
 The trace has 63 distinct names and its first scalar reading is at depth three. The script uses exact divisor sums and python-flint 0.9.0 interval bounds to check that each competing digit is excluded for every measurement error of at most 1/1024. The smallest separation among later intervals occurs at frame 42. Bijection determines the unobserved digit 61. [Single-trace measurement protocol](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431078069) · [Shortest trace and noise certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431098676)
 
+The depth-three replay also checks a reversible yes/no test for each of the 54- and 1024-address candidate tables. It computes the lower bounds of 84 and 150 states and checks all 262144 gate words against fixed permutations of those sizes. [Membership proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433214220)
+
 To generate the two Robin ray dictionaries for depth three, run
 
 ~~~sh
