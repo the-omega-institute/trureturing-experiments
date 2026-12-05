@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "all_owned_jobs_ended": true,
+  "rounded_matrices_remaining": 0,
+  "removed": [
+    {
+      "path": "r231-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "a6186c0feb9f90d7f0ff6baf9bf1474c2743bcc68e1a38a4a62848f0af821fd7"
+    },
+    {
+      "path": "r231-block-square",
+      "bytes": 37856,
+      "sha256": "b8be38c2058bad560e86ef295b7b6e18151647efca286be0910d9ae7bddc8bdd"
+    },
+    {
+      "path": "r231-fourth-power",
+      "bytes": 39696,
+      "sha256": "083ef9c98ed3fafd0ac8293dadfa3d8bf35f6fad18c407c7fd8d86b5efb14429"
+    }
+  ],
+  "source_and_compact_receipts_retained_until": "archive and bilingual publication acceptance",
+  "worktree": "pre-existing sole core tree retained for the continuing lane"
+}
