@@ -103,6 +103,51 @@ def scan(limit, threshold=None, exhaustive=False, odd_only=False):
     return visited, best_n, Fraction(best_sigma, best_n), least
 
 
+def weighted_seed(depth, threshold):
+    """Bound t-ceil(log_64 least_seed) using exact integer weights and divisor ratios."""
+    if type(depth) is not int or depth < 1:
+        raise ValueError("the depth must be a positive integer")
+    if not isinstance(threshold, (Fraction, int)):
+        raise ValueError("the threshold must be rational")
+    scale = 12*depth + 1
+    cap = 1 << (6*depth)
+    budget = scale*depth + 6*depth
+    # At each exact weight keep (sigma(n), n), choosing the smaller n on ties.
+    # A least qualifying seed uses an initial prime support: replacing a prime
+    # by a missing smaller prime reduces n and increases the divisor ratio.
+    states = {0: (1, 1)}
+    for p in initial_primes(cap):
+        weight = ((p**scale - 1).bit_length() + 5) // 6
+        following = states.copy()
+        for used, (sigma, n) in states.items():
+            product, divisor_sum = n, 1
+            for total in range(used + weight, budget + 1, weight):
+                product *= p
+                divisor_sum = p*divisor_sum + 1
+                numerator = sigma * divisor_sum
+                previous = following.get(total)
+                if previous is not None:
+                    difference = numerator*previous[1] - previous[0]*product
+                    if difference < 0 or (difference == 0 and product >= previous[1]):
+                        continue
+                following[total] = numerator, product
+        states = following
+
+    for weight in sorted(states):
+        sigma, n = states[weight]
+        if sigma*threshold.denominator <= n*threshold.numerator:
+            continue
+        # Each n<=cap has at most 6t prime factors, counted with multiplicity.
+        # Thus every passing seed has log_64(n) > weight/scale - 1/2.
+        min_frames = (2*weight - scale) // (2*scale) + 1
+        upper = max(0, depth - min_frames)
+        if n > cap:
+            return weight, None, 0, upper
+        actual_frames = ((n - 1).bit_length() + 5) // 6
+        return weight, n, depth - actual_frames, upper
+    return None, None, 0, 0
+
+
 def ray_bound(depth, requested, exhaustive):
     """Certify a uniform margin using finite raw levels and the odd-part tail."""
     cap = (1 << (6 * depth + 1)) - 1
@@ -319,11 +364,27 @@ def main():
                       help="certify the unique minimum for starting depths 3..64")
     rays.add_argument("--prime-cap", type=int, metavar="Z",
                       help="bound the minimum on rays with largest parent prime at most Z")
+    rays.add_argument("--weighted-seed", action="store_true",
+                      help="bound common-seed coverage to at most one frame by integer weights")
+    parser.add_argument("--seed-threshold", metavar="RATIO", type=Fraction,
+                        help="use a rational calibration threshold with --weighted-seed")
     parser.add_argument("--marginal", action="store_true",
                         help="select the parent by marginal divisor gains, optionally with --prime-cap")
     parser.add_argument("--prefix", type=int, metavar="H",
                         help="sentinel-prefixed integer for the --prime-cap cell")
     args = parser.parse_args()
+    if args.seed_threshold is not None and not args.weighted_seed:
+        parser.error("--seed-threshold requires --weighted-seed")
+    if args.weighted_seed:
+        if args.depth < 1 or args.exhaustive or args.marginal or args.prefix is not None:
+            parser.error("--weighted-seed takes a positive depth and an optional --seed-threshold")
+        threshold = args.seed_threshold
+        if threshold is None:
+            threshold = ruler_enclosure(6 * args.depth + 1, args.depth)[1]
+        weight, seed, low, high = weighted_seed(args.depth, threshold)
+        print(f"depth={args.depth}  strict_threshold={threshold}  least_passing_weight={weight}")
+        print(f"qualifying_seed={seed}  J in [{low}, {high}]")
+        return
     if args.marginal and (args.exhaustive or args.zero_cutoff or args.ray_minimum
                           or args.ray_bound is not None):
         parser.error("--marginal selects its own layer reader")
