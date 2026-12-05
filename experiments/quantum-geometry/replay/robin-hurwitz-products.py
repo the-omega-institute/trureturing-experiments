@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
@@ -62,6 +62,134 @@ def check_constant_words(indices):
     assert best > 0 and k == 0 and addresses[16] == 328720
     assert all(other > best for d, (other, _) in enumerate(minima) if d != 16)
     print(f"64 constant identity words: minimum {best.str(18)} at q=328720, k=0")
+    return [k for _, k in minima]
+
+
+def check_parallel_probes(gates, depths):
+    # In a constant word (d,d,d), each slot receives the same gate U_d.
+    # Every integer relative matrix below is 16 times U_a^T U_b.
+    classes = set()
+    across_depths = Counter()
+    for a, first in enumerate(gates):
+        for b, second in enumerate(gates):
+            relative = first.transpose() * second
+            entries = tuple(relative.entries())
+            key = min(entries, tuple(-x for x in entries))
+            classes.add(key)
+            if depths[a] != depths[b]:
+                across_depths[key] += 1
+
+    identity = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
+    identity_key = tuple((-16 * identity).entries())
+    assert len(classes) == 144 and classes - across_depths.keys() == {identity_key}
+    assert sum(across_depths.values()) == 2 * 20 * 44
+
+    # A pair of slots with amplitudes X/2 transforms to U X U^T/2.
+    # For a four-dimensional idle reference in the second slot it becomes U X/2.
+    # D and H are conjugations by i and by (1+i+j+k)/2, respectively.
+    d = fmpz_mat([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]])
+    h = fmpz_mat([[1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0]])
+
+    def paired_overlap(x, relative):
+        matrix = x.transpose() * relative * x * relative.transpose()
+        return sum(matrix[i, i] for i in range(4))
+
+    for key in classes:
+        relative = fmpz_mat(4, 4, key)
+        # Tensor-product overlaps multiply. Normalizations and the common
+        # integer gate scales leave exact zero tests unchanged.
+        d_overlap = paired_overlap(d, relative)
+        three_queries = sum(relative[i, i] for i in range(4)) * d_overlap
+        four_queries = paired_overlap(h, relative) * d_overlap
+        assert (three_queries != 0) == (key == identity_key)
+        assert (four_queries != 0) == (key == identity_key)
+    print("20 parent and 44 next-frame minima: 1760 ordered cross-depth pairs "
+          "cover all 143 nonidentity projective relative operators")
+    print("Orthogonal integer probes on all 64 gates: three queries with a "
+          "four-dimensional reference, or four queries with no reference")
+    check_known_pairs(across_depths, identity)
+    check_sequential_controls(gates, depths)
+
+
+def check_known_pairs(across_depths, identity):
+    terms = list(combinations_with_replacement(range(4), 2))
+
+    def monomials(x):
+        return tuple(x[i] * x[j] for i, j in terms)
+
+    small = [monomials(x) for x in product(range(-2, 3), repeat=4) if any(x)]
+    primitive_mod8 = {tuple(n % 8 for n in monomials(x))
+                      for x in product(range(8), repeat=4) if any(n % 2 for n in x)}
+    classes, pairs = Counter(), Counter()
+    for key, count in across_depths.items():
+        a = fmpz_mat(4, 4, key)
+        # Divide the integer polynomial x^T a x by its content before reducing.
+        coeffs = [int(a[i, i] if i == j else a[i, j] + a[j, i]) for i, j in terms]
+        content = gcd(*coeffs) or 1
+        coeffs = [c // content for c in coeffs]
+
+        def overlap(monomials):
+            return sum(c * m for c, m in zip(coeffs, monomials))
+
+        if a + a.transpose() in (16 * identity, -16 * identity):
+            # Every normalized real input has absolute overlap 1/2.
+            label = "hard"
+        elif any(overlap(v) == 0 for v in small):
+            label = "integer"
+        else:
+            # A rational zero would scale to a primitive integer zero.
+            assert all(overlap(v) % 8 for v in primitive_mod8)
+            diagonal = {a[i, i] for i in range(4)}
+            assert any(x != 0 and -x in diagonal for x in diagonal)
+            # Opposite diagonal signs permit a real zero in their coordinate
+            # plane. Two equal-norm integer leaves on these axes cancel exactly.
+            label = "two leaves"
+        classes[label] += 1
+        pairs[label] += count
+    assert classes == {"integer": 79, "two leaves": 48, "hard": 16}
+    assert pairs == {"integer": 876, "two leaves": 748, "hard": 136}
+    print("Known-pair query: 876 integer single-leaf witnesses, 748 more "
+          "with two integer leaves; 136 have fixed absolute real overlap 1/2")
+
+
+def check_sequential_controls(gates, depths):
+    # A single fixed input goes through U before the pair is disclosed.
+    # The control S is chosen using only that pair. Test U S U x for both
+    # possible gates. With only native controls, test U S U^2 x instead.
+    initial = fmpz_mat([[1], [1], [1], [1]])
+    once = [gate * initial for gate in gates]
+    twice = [gate * state for gate, state in zip(gates, once)]
+    pairs = {(a, b) for a, b in combinations(range(64), 2) if depths[a] != depths[b]}
+
+    def resolved_pairs(states, control):
+        outputs = [gate * control * state for gate, state in zip(gates, states)]
+        return frozenset((a, b) for a, b in pairs
+                         if (outputs[a].transpose() * outputs[b])[0, 0] == 0)
+
+    def first_success_counts(tables):
+        pending = pairs.copy()
+        counts = []
+        for table in tables:
+            counts.append(len(pending & table))
+            pending -= table
+        assert not pending
+        return counts
+
+    eye = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
+    rows = eye.tolist()
+    signed_control = fmpz_mat([rows[0], [-n for n in rows[2]], rows[3], rows[1]])
+    second_control = fmpz_mat([[-n for n in rows[0]], rows[2], rows[3], rows[1]])
+    reversal = fmpz_mat(rows[::-1])
+    external = [resolved_pairs(once, c) for c in (signed_control, second_control, reversal)]
+    assert first_success_counts(external) == [710, 138, 32]
+    native = [resolved_pairs(twice, gate) for gate in gates]
+    assert first_success_counts(native[d] for d in (8, 53, 60)) == [666, 176, 38]
+    distinct = set(native)
+    assert len(distinct) == 48 and max(map(len, distinct)) == 666
+    assert all(len(a | b) < len(pairs) for a, b in combinations(distinct, 2))
+    print("After the first query, three signed permutations cover all 880 "
+          "unordered pairs on a second query. After two uncontrolled queries, "
+          "native controls 8, 53, 60 suffice on a third query")
 
 
 def check_hoggar_labels():
@@ -244,7 +372,8 @@ def main():
     certify_minimum(262144, 0)
     certify_minimum(478170, 1)
     check_phase_readers(gates)
-    check_constant_words(indices)
+    depths = check_constant_words(indices)
+    check_parallel_probes(gates, depths)
     check_hoggar_labels()
     check_real_labels()
 
