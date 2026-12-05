@@ -1,5 +1,7 @@
 # 回路的有限数值证书
 
+三维码完整信号态的唯一性证明使用一个负特征线满支撑的三维矩阵。在本目录执行 `python3 query-notes/stabilizer_signal_uniqueness.py` 可核验全部十二个特征值的符号与两个混合谱块的非零耦合。[完整证明](query-notes/stabilizer-signal-uniqueness.md)
+
 这组脚本复算八拍回路的素数读数与六段路径的格拉姆观测。测试环境为 Python 3.11、python-flint 0.8.0。四个零点脚本采用 128 位 Arb 区间运算，每个输入纵坐标的半径为 3 × 10⁻⁹。
 
 从 [Odlyzko 的前十万个零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1) 取得原始文件 `zeros1`。其 SHA-256 为 `3436c916a7878261ac183fd7b9448c9a4736b8bbccf1356874a6ce1788541632`。各脚本在计算前核对输入指纹。
