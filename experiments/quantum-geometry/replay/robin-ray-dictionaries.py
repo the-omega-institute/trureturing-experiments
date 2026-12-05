@@ -5,6 +5,7 @@ dictionary must contain the parent of every nonpositive zero-gate endpoint.
 Two identified readers can match either dictionary using their unordered slots.
 """
 
+from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 from math import gcd, prod
@@ -115,33 +116,17 @@ def check_reading_gaps(addresses, expected_pair, bits):
           f"quarter-gap {radius.str(18)}, {bits} fractional bits suffice")
 
 
-def check_register(addresses):
-    n = len(addresses)
-    states = set(range(n))
-    gates = [{} for _ in range(64)]
-    words = [tuple((q >> shift) & 63 for shift in (12, 6, 0)) for q in sorted(addresses)]
-    # Fix the first two transitions. Reading the same digit at different
-    # times must always use the same permutation.
-    requests = []
-    for first, second, third in words:
-        a = gates[first].setdefault(0, first % n)
-        b = (5 * a + second) % n
-        assert gates[second].setdefault(a, b) == b
-        requests.append((third, b))
-    assert len(set(requests)) == n
-    forbidden = [set(gate.values()) for gate in gates]
-    assert all(len(image) == len(gate) for image, gate in zip(forbidden, gates))
-    forced = [gates[d][s] for d, s in requests if s in gates[d]]
-    assert len(set(forced)) == len(forced)
+def word(q):
+    return tuple((q >> shift) & 63 for shift in (12, 6, 0))
 
-    # Match the remaining third transitions to distinct final states.
-    # If no free target is allowed, displace one earlier match to a free
-    # target. The finite check below constructs the matching itself.
-    free = states.difference(forced)
+
+def assign_terminals(requests, targets, forbidden):
+    # Each request is a (last digit, state before it). Match it to a unique
+    # target not used earlier by that digit. For these two dense graphs,
+    # moving at most one previous match can free a target for a new request.
+    free = set(targets)
     owner = {}
     for digit, src in requests:
-        if src in gates[digit]:
-            continue
         available = free - forbidden[digit]
         if available:
             target = min(available)
@@ -153,16 +138,121 @@ def check_register(addresses):
             owner[reserve] = owner.pop(target)
             free.remove(reserve)
         owner[target] = (digit, src)
-    for target, (digit, src) in owner.items():
-        gates[digit][src] = target
+    assert not free
+    return owner
+
+
+def complete_permutations(gates, states):
     for gate in gates:
         assert len(set(gate.values())) == len(gate)
         gate.update(zip(sorted(states - gate.keys()), sorted(states.difference(gate.values()))))
         assert set(gate.keys()) == set(gate.values()) == states
-    results = {gates[c][gates[b][gates[a][0]]] for a, b, c in words}
-    assert results == states
-    print(f"{n} distinct final states, {len(gates)} fixed permutations, "
+
+
+def check_register(addresses):
+    n = len(addresses)
+    states = set(range(n))
+    gates = [{} for _ in range(64)]
+    words = [word(q) for q in sorted(addresses)]
+    # The same digit always selects the same permutation, including when
+    # the first two steps already prescribe a requested third transition.
+    requests = []
+    for first, second, third in words:
+        a = gates[first].setdefault(0, first % n)
+        b = (5 * a + second) % n
+        assert gates[second].setdefault(a, b) == b
+        requests.append((third, b))
+    assert len(set(requests)) == n
+    forbidden = [set(gate.values()) for gate in gates]
+    forced = [gates[d][s] for d, s in requests if s in gates[d]]
+    assert len(set(forced)) == len(forced)
+    pending = [(d, s) for d, s in requests if s not in gates[d]]
+    for target, (digit, src) in assign_terminals(pending, states.difference(forced), forbidden).items():
+        gates[digit][src] = target
+    complete_permutations(gates, states)
+    assert {gates[c][gates[b][gates[a][0]]] for a, b, c in words} == states
+    print(f"{n} distinct final states, 64 fixed permutations, "
           f"{len(forced)} third transitions fixed by the first two frames")
+
+
+def trie_register(layers, address_by_word):
+    nodes = set.union(*layers)
+    gates = []
+    for digit in range(64):
+        edges = {v: v + (digit,) for v in nodes if v + (digit,) in nodes}
+        # Close each disjoint directed path into a cycle.
+        for root in nodes.difference(edges.values()):
+            tip = root
+            while tip in edges:
+                tip = edges[tip]
+            edges[tip] = root
+        assert set(edges) == set(edges.values()) == nodes
+        gates.append(edges)
+    return (), gates, address_by_word
+
+
+def totient_register(layers, address_by_word, dimension, minimum_counts):
+    first_end = 1 + len(layers[1])
+    live = {pair: first_end + i for i, pair in enumerate(sorted(layers[2]))}
+    dead_count = len(layers[1]) - minimum_counts[1]
+    dead_start = first_end + len(live)
+    dead = list(range(dead_start, dead_start + dead_count))
+    gates = [{0: d + 1} for d in range(64)]
+    for d, gate in enumerate(gates):
+        offset = d % len(dead)
+        pool = dead[offset:] + dead[:offset]
+        for a in range(64):
+            gate[a + 1] = live[a, d] if (a, d) in live else pool.pop()
+
+    used = [set(gate.values()) for gate in gates]
+    historical = set.union(*used)
+    discard = len(historical) - len(address_by_word)
+    end_counts = Counter(c for a, b, c in address_by_word)
+    reserved = set()
+    for d in range(64):
+        exclusive = {d + 1} | {state for (a, b), state in live.items() if b == d}
+        quota = min(discard - len(reserved), end_counts[d] - minimum_counts[2])
+        reserved.update(sorted(exclusive)[:quota])
+    assert len(reserved) == discard
+    accepts = historical - reserved
+    requests = {(c, live[a, b]): q for (a, b, c), q in address_by_word.items()}
+    labels = {}
+    for target, request in assign_terminals(requests, accepts, used).items():
+        d, src = request
+        gates[d][src] = target
+        labels[target] = requests[request]
+    # Every remaining reachable two-step state must reject this last digit.
+    states = set(range(dimension))
+    after_two = set(live.values()).union(dead)
+    for gate in gates:
+        sources = sorted(after_two - gate.keys())
+        targets = sorted((states - accepts).difference(gate.values()))
+        assert len(targets) >= len(sources)
+        gate.update(zip(sources, targets))
+    complete_permutations(gates, states)
+    return 0, gates, labels
+
+
+def check_all_words(addresses, expected_dimension):
+    address_by_word = {word(q): q for q in sorted(addresses)}
+    layers = [{w[:k] for w in address_by_word} for k in range(4)]
+    minimum_counts = [min(sum(w + (d,) in layers[k+1] for w in layers[k]) for d in range(64))
+                      for k in range(3)]
+    # A reversible gate preserves the dead subspace and adds a separate
+    # dimension for every live prefix that it kills at that step.
+    dimension = sum(len(layer) for layer in layers) - sum(minimum_counts)
+    assert dimension == expected_dimension
+    if dimension == sum(map(len, layers)):
+        start, gates, labels = trie_register(layers, address_by_word)
+    else:
+        start, gates, labels = totient_register(layers, address_by_word, dimension, minimum_counts)
+    assert all(len(gate) == dimension for gate in gates)
+    for q in range(X, 2 * X):
+        a, b, c = word(q)
+        terminal = gates[c][gates[b][gates[a][start]]]
+        assert labels.get(terminal) == (q if q in addresses else None)
+    print(f"{len(addresses)} candidates with rejection: {dimension} states, all {X} words checked")
+
 
 
 def main():
@@ -211,10 +301,11 @@ def main():
         assert (counts, bits) == expected
         print(f"{name}: projections {counts}, maximum message width {bits} bits")
 
-    for table, pair, bits in [(outer, (470925, 471240), 17),
-                              (eligible, (485925, 485940), 21)]:
+    for table, pair, bits, dimension in [(outer, (470925, 471240), 17, 150),
+                                         (eligible, (485925, 485940), 21, 2078)]:
         check_reading_gaps(table, pair, bits)
         check_register(table)
+        check_all_words(table, dimension)
 
 
 if __name__ == "__main__":
