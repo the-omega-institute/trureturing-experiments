@@ -16,6 +16,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 从高斯零点谱尾的带噪实值读数可用多窄的载波范围联合恢复截距和增益？ | 当 $z\ge10^8$ 且 $0<d\le10^{-8}$ 时，有 $0.007704z$ 的不可辨识见证。在 $0.00805z$ 处，截距与增益误差分别小于 $0.027/z$ 和 $0.0453/z$。判定使用补偿后的零点谱尾以及共同系数误差模型。 | [精确有理及 Arb 复算](replay/native-prime-tail-readout/native-prime-tail-carrier-band-refinement.py)。在该目录运行 `python3 -B native-prime-tail-carrier-band-refinement.py`。 |
 | 登记起点、终点及总时长后，两次 Hopf 高度读数能在多大的速度区间区分一转和二转？ | 最低速度归一为一、每次高度误差至多 $1/20000$ 时，速比 $6357/1000$ 已经复算覆盖 128 组匹配。第一次采样的剩余时长按登记总时长从 $0.33$、$0.3342$、$0.3346$ 中选，第二次再由首报告决定。一般最优速比仍未确定。 | [Arb 复算程序](replay/native-seam-two-height/native-seam-turn-height-635.py) · [6.357 时刻表](replay/native-seam-two-height/native-seam-turn-height-variable-first-6.357-plan.json)。在该目录运行 `python3 -B native-seam-turn-height-635.py --ratio 6.357 --margin 0.00011 --plan native-seam-turn-height-variable-first-6.357-plan.json`。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
