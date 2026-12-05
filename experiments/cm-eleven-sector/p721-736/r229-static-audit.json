@@ -1,0 +1,60 @@
+{
+  "review_kind": "independent static mathematical/source audit",
+  "reviewer": "codex/rh11-books-unification-rh/cm_static_audit",
+  "status": "no error found in reviewed finite chain, conditional on listed inherited suppliers",
+  "lean_verification": false,
+  "independent_complete_numerical_audit": false,
+  "builds_or_numerical_jobs_started": false,
+  "source_sha256": {
+    "r229-coefficients.py": "372151e5efbf70db201ed52fa67883eb4a49aee078fce6b6b8f57366e95e5b7a",
+    "r229-block-square.cpp": "018a47679ca2ade157ed6dcc46e9e91e08d1389afb11cf6f7f2574d7a2533b6b",
+    "r229-fourth-power.cpp": "4d1ded6b9573a09971535af5807bab9d8ca22d7cca0eb2c0c4b54f32f5442a84",
+    "r229-square-check.py": "1832ca174df92724c641cbad64722de260e9b4bcd49770d91b60d8e87230fa72",
+    "r229-fourth-check.py": "81407f76ab6856ae54fb9a30b76b4fd5b0f63eaa7b368835e090a32b74467c6c",
+    "r229-independent-Gamma.py": "861a11fa5e9cc0d0edf34957b9be03b0ecc3da88e79d07b6c946dc251d9e9dd3",
+    "r85-complete-integrals.py": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  },
+  "derivations": {
+    "ordered_endpoints": "For S_ij=sum[k=0..N-1]q(k-i)q(j-k), reindex S_(i+1,j+1) using l=k-1. New l=-1 contributes q(-i-1)q(j+1), removed l=N-1 contributes q(N-1-i)q(j-N+1), in exactly that product order. Native lag recurrence matches; no commuting/cyclic extension used.",
+    "hermitian_rows": "q(-d)=q(d)* and q(0)=0 make Q Hermitian. Lag zero loops every sector entry once per row; positive block lags contribute their upper entry and conjugate-transpose lower entry. This covers every scalar absolute row sum.",
+    "chords": "For r=y/x, squared gaps g(r)^2-4(1+r^2) have negative r^2 coefficient. Endpoints are zero on [0,5/12] and [5/12,3/4], and zero then 1/1225 on [3/4,1]. Nonnegative concave gaps prove the bounds; integer formulas are upward ceilings. Each integer chord <=3x.",
+    "first_integer_guard": "Each complex product component <=2Mq^2, block-product component <=2*11*Mq^2, initial finite sum <=2*N*11*Mq^2; 6*N*11*Mq^2 safely covers recurrence intermediates. The largest chord numerator is <=99 times this bound +34. N^2*11*Mq^2<2^62 with N=512 implies signed-64 room for all these expressions. First-square row sums are signed-128 and checked below 2^61 before conversion/rootup.",
+    "rounded_fourth_guard": "Odd truncation toward zero preserves Hermitian symmetry; stored components are checked below 2^30 and round-trip symmetry is checked. With d=5632 and MR=max component, 8*d^2*MR^2<2^61 implies every R^2 component <=2*d*MR^2, chord numerator <=198*d*MR^2+34, and row <=6*d^2*MR^2<2^61. Dot partial sums, row additions, absolute values and rootup squares fit signed 64 bits.",
+    "norm_chain": "Weighted Cauchy-Schwarz yields ||A||^2 <= maxRow(abs A)*maxCol(abs A). For Hermitian R, B>=2*maxRow(abs(R^2)) and B<=2r^2 give ||R||<=r. For E=4096, each complex Q^2-R/E entry has modulus <2/E, whence norm error <=2d/E and ||Q||^2<=(r+2d)/E. Neighboring-square k comparison proves ||Q||<=k/D. R need not be positive semidefinite.",
+    "coefficient_error": "Each true folded coefficient is a normalized geometric partial sum or diagonal fraction of modulus <=1. Combining the two fractional shifts before rounding is convex. Signed half-weight modulus <49. Rounded complex weight and unit phase each differ by <3/W, so product error <150/W+9/W^2<200/W. Exact W^2/D conversion adds <2/D. Actual d mod 1024!=1023 guards ensure only two lags; 2 lags*2 adjoint orientations*11 sectors=44 entries per row per term. Thus 44*322*(200/W+2/D) is valid.",
+    "gamma_tail": "For fixed t>0, f(x)=2t^2/[x(x^2+t^2)] decreases strictly for x>0. Sum over j>=64 of f(j+1/2) strictly exceeds integral from 129/2 to infinity, equal to log(1+4t^2/129^2). The retained 64-term head plus this tail is sound; each summand increases in t. Since pi>25/8, pT>327680p. Positive atanh truncation and downward rounding give a lower bound; 50-term positive geometric remainder gives independent enclosure."
+  },
+  "inherited_suppliers_not_reproved": [
+    "Identification of fold(d,s,t) with the original orthonormal compression and its complete basis/zero-extension conventions.",
+    "Analytic arithmetic-source interpretation, original cubic/CM trace formula, all signed coefficients and primitive corrections.",
+    "Original full Gamma diagonal comparison including any source constants, signed crossing supplier, reflection identification and exact weighted form-domain closure.",
+    "Complete finite enumeration is performed by one native implementation; arbitrary-precision entry checks supplement it and are not a second complete enumeration."
+  ],
+  "additional_note": "Static conclusions are about the reviewed source hashes. They do not assert that pending numerical jobs or book checks have completed.",
+  "weighted_domain_strictness_followup": {
+    "review_kind": "abstract static form-domain argument; no computation or builds",
+    "claim": "Strictness survives countable carrier passage from one fixed nonzero component; no uniform positive gap over all carriers is required.",
+    "precise_assumptions": [
+      "H is the Hilbert direct sum of the finite-dimensional carrier blocks H_p. The real diagonal quadratic forms a_p are consistent under carrier truncation and satisfy a_p(v)>m_p*||v||^2 for every nonzero v, with a finite common lower bound m<=m_p for every p in P.",
+      "The crossing is one bounded selfadjoint operator B on H with ||B||<=LOSS. Its finite-carrier forms are the compressions P_F B P_F of this same operator, rather than unrelated finite approximants.",
+      "The complete diagonal form is the direct-sum form on its finite-energy domain, and finite-carrier truncations converge in its form norm. To identify that domain exactly with D_P defined using w_p=tau_0(|p|T), one needs a separate uniform comparison: for some positive c1,c2 and finite a, c1*w_p*||v||^2 <= a_p(v)+a*||v||^2 <= c2*w_p*||v||^2. An already established equivalent closed-form/core statement can supply this instead.",
+      "The weights satisfy inf_p w_p>0, or the definition of D_P separately includes membership in H. The increasing positive tau_0 weights on |p|>=1 have this property once their inherited positivity/monotonicity supplier is available."
+    ],
+    "fixed_gap_argument": "For nonzero c in D_P choose p0 with c_p0!=0 and put g0=a_p0(c_p0)-m_p0*||c_p0||^2>0. Every finite F containing p0 obeys sum[p in F]a_p(c_p)>=(m*||P_F c||^2)+g0, since the p0 term keeps its actual gap and every other diagonal remainder is nonnegative. The same bounded crossing estimate gives a(P_F c)+<P_F c,B P_F c> >= (m-LOSS)*||P_F c||^2+g0. Let F exhaust P. Form-norm convergence handles the diagonal; Hilbert-norm convergence and boundedness of B handle the crossing; norms converge. Therefore q(c)>=(m-LOSS)*||c||^2+g0>(m-LOSS)*||c||^2. The final crossing inequality may be non-strict without consuming g0.",
+    "alternative_direct_sum_view": "After shifting by the common lower bound, the terms a_p(c_p)-m*||c_p||^2 are nonnegative. Their increasing sum is at least g0. This proves the same strict inequality whenever the complete diagonal energy is finite; if it is positive infinite, the extended-form inequality holds but this does not establish that c belongs to the claimed finite-energy domain.",
+    "boundary": "Per-block strict lower bounds and a bounded crossing alone do not establish equality of D_P with the full form domain, its closedness, or a finite diagonal limit on every D_P vector. Those need the uniform weighted comparison or an equivalent inherited form/core theorem. Bare L2 convergence is insufficient for an unbounded diagonal form.",
+    "crossing_debit": "LOSS is deducted exactly once for the single complete crossing operator after taking the infimum/common matching lower bound; joining bands does not add either their floors or their crossing losses.",
+    "independent_analytic_supplier_audit": false
+  },
+  "weighted_domain_uniform_gamma_supplier_check": {
+    "review_kind": "conditional static check of the stronger inherited supplier",
+    "source_location": "books/omega-unification/en/appendix-b-cm-five-sector.md, Complete Crossing Budgets and the High-Carrier Floor",
+    "status": "sufficient for exact domain and finite-carrier core identification, under the stated consistency and positivity of partial Gamma forms",
+    "hypotheses": "For the same finite Gamma index set J, the positive partial Gamma form g_J and positive diagonal form d_J are consistent across finite carrier compressions, increase monotonically as J exhausts all Gamma indices, and satisfy |g_J(v)-d_J(v)|<=epsilon11*||v||^2 uniformly for every finite-carrier v. The finite-J forms extend continuously to the Hilbert carrier closure (as for finitely many bounded Gamma-resolvent terms). The diagonal limit is d(c)=sum_p tau_0(|p|T)||c_p||^2.",
+    "domain_argument": "First fix J and pass finite-carrier truncations to c using continuity of the finite-J forms. This gives d_J(c)-epsilon11*||c||^2<=g_J(c)<=d_J(c)+epsilon11*||c||^2. Monotone convergence in the common Gamma indices then shows that sup_J g_J(c) is finite if and only if sup_J d_J(c) is finite. Thus the full Gamma form domain in the carrier closure is exactly the weighted tau_0 domain. No subtraction of two infinite energies is needed.",
+    "core_argument": "For c in the weighted domain let c_F be a finite-carrier truncation. The omitted diagonal energy d(c-c_F) tends to zero by summability, and ||c-c_F|| tends to zero. The limiting two-sided bound gives 0<=g(c-c_F)<=d(c-c_F)+epsilon11*||c-c_F||^2, so c_F converges in Gamma form norm. Hence finite carrier sums are a form core. A bounded arithmetic perturbation preserves the domain and the core after a harmless lower-bounded-form shift.",
+    "closedness": "The weighted diagonal form is closed. The full Gamma form can either be taken as the monotone limit of the positive closed bounded partial forms or identified as that diagonal form plus a bounded Hermitian quadratic-form difference; either route gives closedness on the same domain.",
+    "strictness_connection": "This supplies precisely the form-domain/core assumption needed by the fixed nonzero component gap argument. Limiting the uniform finite error need only retain a non-strict norm bound. The fixed diagonal gap g0 remains positive and crossing loss is still deducted once.",
+    "qualification": "The uniform two-sided estimate with identical Gamma indices is stronger than one-sided matching-block floors plus a bounded crossing bound. This conditional check does not independently reprove the reflection factorization, the uniform epsilon11 estimate, or the identification of the actual Gamma kernel with these partial forms."
+  }
+}

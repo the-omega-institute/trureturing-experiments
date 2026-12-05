@@ -1,0 +1,60 @@
+{
+  "headRefOid": "10c43ef8444a54eba5da8d809409c2280113d5e5",
+  "mergeCommit": {
+    "oid": "92a72e75f51f1fd2dd6f138ff8ccfc4150346d55"
+  },
+  "mergedAt": "2026-12-05T09:41:31Z",
+  "state": "MERGED",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:14:53Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47503135486/job/145621421866",
+      "name": "Analyze (c-cpp)",
+      "startedAt": "2026-12-05T09:13:41Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:13:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47503137897/job/145621425715",
+      "name": "External PR member approval",
+      "startedAt": "2026-12-05T09:13:41Z",
+      "status": "COMPLETED",
+      "workflowName": "External PR member approval"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:14:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47503135486/job/145621421724",
+      "name": "Analyze (javascript-typescript)",
+      "startedAt": "2026-12-05T09:13:40Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:21:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47503135486/job/145621421896",
+      "name": "Analyze (python)",
+      "startedAt": "2026-12-05T09:13:41Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:14:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/runs/145621703357",
+      "name": "CodeQL",
+      "startedAt": "2026-12-05T09:14:41Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ]
+}
