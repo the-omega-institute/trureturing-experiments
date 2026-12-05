@@ -11,13 +11,10 @@ frame, effect, root = (reader[key] for key in ("frame", "effect", "root"))
 ray_minimum = run_path(str(directory / "robin-hurwitz-products.py"))["ray_minimum"]
 
 
-def clock(parents):
+def clock_rows(parents):
     # Reflection in the last two coordinates preserves each parent triangle,
-    # so its vector area makes the same contribution to the two denominators.
+    # so the two conditional distributions have the same normalizer.
     normalizer = sum(effect(triangle)[0] for _, triangle in parents)
-    hit_area = arb(0)
-    hit_contrast = arb(0)
-    hits = []
     for prefix, triangle in parents:
         for digit in range(64):
             address = 64 * prefix + digit
@@ -26,14 +23,23 @@ def clock(parents):
                 first *= 64
                 k += 1
             minimum, more = ray_minimum(first)
-            if minimum < 1:
-                hits.append((address, k + more))
-                area, moment = effect(frame(triangle, digit))
-                hit_area += area
-                hit_contrast += (moment[1] - moment[2]) / 2
-            elif not minimum > 1:
-                raise ArithmeticError(f"unresolved threshold for address {address}")
-    return hits, hit_area / normalizer, hit_contrast / normalizer
+            area, moment = effect(frame(triangle, digit))
+            yield (address, k + more, minimum, area / normalizer,
+                   (moment[1] - moment[2]) / (2 * normalizer))
+
+
+def clock(parents):
+    hit_area = arb(0)
+    hit_contrast = arb(0)
+    hits = []
+    for address, k, minimum, area, contrast in clock_rows(parents):
+        if minimum < 1:
+            hits.append((address, k))
+            hit_area += area
+            hit_contrast += contrast
+        elif not minimum > 1:
+            raise ArithmeticError(f"unresolved threshold for address {address}")
+    return hits, hit_area, hit_contrast
 
 
 def main():
