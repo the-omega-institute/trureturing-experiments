@@ -1,0 +1,67 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=641..656; unchanged manuscript through p=624",
+  "base": "9dbfb75faa7a05b2f76d4cd8d0afcb7d5354c9c9",
+  "branch": "docs/rh-ar-rh11-r218-1205-103014",
+  "book_check_exit_code": 0,
+  "book_check_seconds": 1249.49532262492,
+  "captured_inputs": 399,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "page_lines": {
+    "zh": 999,
+    "en": 999
+  },
+  "new_band_mixed_lower": "267149353227103/43008000000000",
+  "new_band_simple_floor": "6",
+  "bottleneck": 647,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 7377920,
+  "remaining_positive_low_blocks": 149343,
+  "arithmetic_guard_sha256": "8141e73e66740fafd781c5eb2486ff24dd144d062148d027fe7a1c47ca19a098",
+  "book_receipt_sha256": "d99e4ce6c22e9e4cdd361ca7ac5a096883ac705a9518798392db2f7a9b8de9a6",
+  "note_sha256": "043c2baaa7c38e1ca7dd67d65ec70ba5733fd91f62c104229ac4eb8294a54a22",
+  "cleanup_sha256": "cacadde83270941a9ed0b8fe6866bd778645548806bc82c242a9cdd254d7e53a",
+  "guard_sha256": "5c68893fea4239b2756bff7a5d8ee7d691be8fdc7bd601a1ba1279620746a09c",
+  "predecessors": {
+    "book": {
+      "state": "MERGED",
+      "mergeCommit": {
+        "oid": "daad669247b777792e4152e7923584df6287fb75"
+      },
+      "url": "https://github.com/the-omega-institute/trureturing-books/pull/7714",
+      "original_blob_ids_preserved": true
+    },
+    "archive": {
+      "state": "MERGED",
+      "mergeCommit": {
+        "oid": "5ec2e136816a7fd6d40fd370efb89b2abe58c177"
+      },
+      "url": "https://github.com/the-omega-institute/trureturing-experiments/pull/763",
+      "original_blob_ids_preserved": true
+    }
+  },
+  "lean_verification": false,
+  "independent_full_audit": false,
+  "pages_acceptance": false
+}
