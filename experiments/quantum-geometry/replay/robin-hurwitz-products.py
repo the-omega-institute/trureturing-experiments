@@ -657,6 +657,55 @@ def check_origin_tolerance(gates):
           "minimum guaranteed list sizes 64, 16, 4, 1")
 
 
+def check_reference_clock(gates, terminals, identity):
+    # gates hold 4U and the three-frame terminal table holds 64g.
+    # Keep every product at the common scale 4, including its sign.
+    unit = 4 * identity
+
+    def multiply(left, right):
+        return (left * right) / 4
+
+    group = {tuple((g / 16).entries()) for g in terminals}
+    orders = Counter()
+    for g in terminals:
+        g = g / 16
+        power = unit
+        order = None
+        for exponent in range(1, 13):
+            power = multiply(g, power)
+            if exponent == 6:
+                assert power in (unit, -unit)
+            if order is None and power == unit:
+                order = exponent
+        assert power == unit
+        orders[order] += 1
+    assert orders == {1: 1, 2: 19, 3: 80, 4: 12, 6: 80, 12: 96}
+
+    word = (21, 41, 28, 52, 55, 47, 50, 58, 27, 42, 54, 7,
+            51, 4, 25, 45, 34, 33, 10, 25, 42, 48, 47, 44)
+    terminal = inverse_zero_power = unit
+    visited = []
+    for t in range(288):
+        # Appending a zero leaves H_t = U_0^(-t) g_t unchanged.
+        adjusted = multiply(inverse_zero_power, terminal)
+        visited.append(tuple(adjusted.entries()))
+        terminal = multiply(gates[word[t % len(word)]], terminal)
+        inverse_zero_power = multiply(gates[0].transpose(), inverse_zero_power)
+    assert terminal == inverse_zero_power == unit
+    assert set(visited) == group and len(group) == 288
+    assert all(second == tuple(-x for x in first)
+               for first, second in zip(visited[:144], visited[144:]))
+    # Ignoring the global sign identifies equal physical channels.
+    channels = {min(key, tuple(-x for x in key)) for key in visited[:144]}
+    assert len(channels) == len(word) * 6 == 144
+    # If the input word has period p and one-block product B, then
+    # H_(t+p) = U_0^(-p) H_t B. Both factors have order dividing 12,
+    # so each input phase sees at most 12 adjusted signed terminals.
+    assert len(word) * 12 == len(group)
+    print("Shortest physical reference word: 24 gates visit all 288 adjusted "
+          "signed terminals before returning, with a worst wait of 287 zero frames")
+
+
 def check_phase_readers(gates):
     # Trace the actual zero-gate orbit on the three quaternion basis axes.
     axes = [fmpz_mat([[int(i == j)] for i in range(4)]) for j in (1, 2, 3)]
@@ -742,6 +791,7 @@ def main():
     x = dictionary["X"]
     assert len(indices) == x == 64**3
     totals = Counter(indices)
+    check_reference_clock(gates, matrices, identity)
     identity_id = matrices.index(64 * identity)
     assert totals[identity_id] == 640 and indices[0] == identity_id
     for table, expected_size, occupied in [(wide, 1024, 269), (tight, 54, 42)]:
