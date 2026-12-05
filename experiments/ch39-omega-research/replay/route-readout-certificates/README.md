@@ -12,6 +12,7 @@ python3 quadrature_samples.py zeros1
 python3 detuned_quadrature.py zeros1
 python3 gram_witnesses.py
 python3 shared_axis_rank.py
+python3 corner_return_variation.py
 python3 dyadic_planar_phases.py
 ```
 
@@ -20,3 +21,5 @@ python3 dyadic_planar_phases.py
 The four zero-table programs print the coherent return, six-bit register margins, per-channel sample counts and detuned quadratures. All use the exact input bytes identified above. The two Gram programs use rational matrix arithmetic. The witness file gives the two integer-coordinate paths (divide each vertex by six) and both rational covariance matrices for each of the 35 four-tick schedules. Running `gram_witnesses.py` verifies positive semidefiniteness and all observed entries before emitting each witness. Running `shared_axis_rank.py` checks all seven six-tick schedules on the 152 pairs and prints the exact squared half-gap for the unknown sharing probability.
 
 平面相位脚本无需零点文件。它以精确有理运算验证八点配方，并构造消去前 32 阶谐波的 64 个带正权重的有理单位相位。[数学陈述与完整证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435148463)
+
+角返回脚本采用标准库有理数计算 64 个后缀三角形在原点重抽和继承方向时的归一化投影面积。它核对三次与七次返回的全变差，以及从两个获益门变为一个获益门的首个整数。可在本目录运行 `python3 corner_return_variation.py`。[数学推导](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436145709)
