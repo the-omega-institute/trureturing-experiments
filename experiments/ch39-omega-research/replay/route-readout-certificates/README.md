@@ -23,3 +23,5 @@ The four zero-table programs print the coherent return, six-bit register margins
 平面相位脚本无需零点文件。它以精确有理运算验证八点配方，并构造消去前 32 阶谐波的 64 个带正权重的有理单位相位。[数学陈述与完整证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435148463)
 
 角返回脚本采用标准库有理数计算 64 个后缀三角形在原点重抽和继承方向时的归一化投影面积。它核对三次与七次返回的全变差，以及从两个获益门变为一个获益门的首个整数。可在本目录运行 `python3 corner_return_variation.py`。[数学推导](https://github.com/the-omega-institute/trureturing-requests/issues/1594#issuecomment-7436145709)
+
+四位角度查表的六视角比较使用标准库。从本目录运行 `python3 angular_six_views.py` 可复核分离观测与同射线联合观测的秩。运行 `python3 angular_contrast_capacity.py` 可核对掩码下的四组碰撞、固定行列边际的相对相位上界和均匀面积算例。[书面证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436837987)
