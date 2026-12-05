@@ -185,3 +185,24 @@ python3 experiments/quantum-geometry/replay/blueprint-frame-contraction.py
 ```
 
 Using python-flint 0.9.0, this replay enumerates the 64 three-step cells, verifies that their relative plane areas sum exactly to one, and groups the 25 strictly positive matrices by cross-ratio and area. The resulting 128-bit Arb interval certifies a coefficient above 0.57346 for the exponential lower bound on the number of qubit copies. The perimeter estimate gives the upper coefficient $2\ln 27$. [Copy bounds and six-row calculation](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428362787)
+
+## First raw blueprint gates passing the odd Robin divisibility sieve
+
+Start the integer address at 1, append $t$ gates from $\{0,21\}$ in base 64, then append a terminal digit $d$. A possible nonpositive Robin margin above 5040 requires $M=3^{13}7^7$ to divide the resulting address, since a zero continuation preserves its odd divisors. The prefix is always $1\bmod21$, so only $d=20,41,62$ can pass. [Hertlein, Theorem 2](https://arxiv.org/pdf/1612.05186)
+
+```bash
+python3 experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py
+```
+
+The standard-library replay checks each depth from 0 through the first hit. It grows one half of the word forward from 1 and the other half backward from the terminal congruence using the inverse of 64 modulo $M$. The first passing depths for the three digits are 35, 33 and 34, with 3, 1 and 2 prefixes, respectively. The printed hexadecimal masks use one bit per gate, most significant first, with 1 for gate 21 and 0 for gate 0. Pad on the left to the reported depth. Each match is checked against the original integer address.
+
+A complete prefix has the form $64^t+21\sum_{i<t}\epsilon_i64^i$. The normalized subset sums cover every residue modulo $M/21=63^6$ for the first time at depth 78. The Python replay independently excludes residue 4732 at depth 77. Since each weight is 1 modulo 63, reaching that residue would require choosing seven terms or omitting seven. The program checks both possibilities by matching ordered triples and quadruples.
+
+The optional C++20 replay checks the full set at depths 77 and 78. It uses about 7.4 GiB for the bit table. Run it separately on a machine with enough memory.
+
+```bash
+c++ -O3 -std=c++20 experiments/quantum-geometry/replay/robin-blueprint-sieve-coverage.cpp -o /tmp/robin-blueprint-sieve-coverage
+/tmp/robin-blueprint-sieve-coverage
+```
+
+The recurrence takes the union of the current set with its cyclic shift by $64^{t-1}$ at stage $t$. Each step retains the previous set. At depth 77 it reports 7,774,736 missing residues, the least of which is 4732. At depth 78 every residue occurs.

@@ -1,0 +1,93 @@
+// Optional full coverage replay for raw blueprint digits 0 and 21.
+#include <algorithm>
+#include <bit>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+
+using Word = std::uint64_t;
+constexpr int classes = 63;
+constexpr Word row_bits = 63ULL * 63 * 63 * 63 * 63;
+constexpr Word modulus = classes * row_bits;
+constexpr Word row_words = (row_bits + 63) / 64;
+constexpr Word stride = row_words + 1;  // A zero word after each row for cross-word reads.
+constexpr Word tail_mask = (Word{1} << (row_bits % 64)) - 1;
+
+// Read 64 consecutive bits in the circular row from the given bit position.
+// Clearing the unused bits of the last word makes the wrap additive via OR.
+Word circular_word(const Word* source, Word position) {
+    Word index = position / 64;
+    unsigned offset = position % 64;
+    Word bits = source[index] >> offset;
+    if (offset != 0) {
+        bits |= source[index + 1] << (64 - offset);
+    }
+    Word before_wrap = row_bits - position;
+    if (before_wrap < 64) {
+        bits |= source[0] << before_wrap;
+    }
+    return bits;
+}
+
+int main() {
+    // Row r, bit k represents the residue 63*k+r. The extra row saves row 62.
+    std::vector<Word> table((classes + 1) * stride);
+    Word* saved_last = table.data() + classes * stride;
+    table[0] = 1;
+    Word weight = 1;
+    bool full[classes]{};
+    for (int depth = 1; depth <= 78; ++depth) {
+        if (depth >= classes) {
+            std::copy_n(table.data() + (classes - 1) * stride, row_words, saved_last);
+        }
+        bool last_was_full = full[classes - 1];
+        Word missing = 0;
+        Word first_missing = modulus;
+        // Adding 64^(depth-1) advances the row by one since 64 = 1 mod 63.
+        // Descending row order keeps each predecessor at the previous depth.
+        for (int r = std::min(depth, classes - 1); r >= 0; --r) {
+            if (full[r]) {
+                continue;
+            }
+            bool source_full = r == 0 ? last_was_full : full[r - 1];
+            if (source_full) {
+                full[r] = true;
+                continue;
+            }
+            Word* dest = table.data() + r * stride;
+            const Word* source = r == 0 ? saved_last : dest - stride;
+            Word shift = weight / classes + (r == 0);
+            Word position = (row_bits - shift % row_bits) % row_bits;
+            Word gaps = 0;
+            for (Word i = 0; i < row_words; ++i) {
+                dest[i] |= circular_word(source, position);
+                Word valid = i + 1 == row_words ? tail_mask : ~Word{0};
+                dest[i] &= valid;
+                Word absent = valid & ~dest[i];
+                if (depth >= classes && absent != 0) {
+                    gaps += std::popcount(absent);
+                    Word k = 64 * i + std::countr_zero(absent);
+                    first_missing = std::min(first_missing, classes * k + r);
+                }
+                position += 64;
+                if (position >= row_bits) {
+                    position -= row_bits;
+                }
+            }
+            full[r] = depth >= classes && gaps == 0;
+            missing += gaps;
+        }
+        if (depth >= 77) {
+            std::cout << "depth " << depth << " missing " << missing;
+            if (missing != 0) {
+                std::cout << " least missing " << first_missing;
+            }
+            std::cout << '\n';
+            if ((depth == 77 && (missing != 7774736 || first_missing != 4732)) ||
+                (depth == 78 && missing != 0)) {
+                return 1;
+            }
+        }
+        weight = 64 * weight % modulus;
+    }
+}
