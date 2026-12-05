@@ -22,3 +22,19 @@ The Bell return is strictly larger after two steps for every admissible correlat
 At each fixed Fejér order, the fixed-base Landau theorem makes every leading marginal perturbation symmetric and kills every leading mixed frequency. Thus the skew blocks divided by $H/N(H)$ tend to zero. Uniformly for bounded $c$, the successive height-then-resolution limits of the squared-scale Bell and real return differences remain the ones computed for fair independent signs. The finite correlation at which the real difference changes sign need not be a universal clock parameter.
 
 Run <code>python3 reflected_sign_memory.py zeros1</code> using python-flint. The program verifies the positive and reflected bin assignments, recovers each block by integer counts, recomputes both rational affine functions, and evaluates the single-ray witness.
+
+## Keeping one bit of the preparation label
+
+Choose the coordinate rays in order $e_0,e_1,e_2,e_3$, then the eight trigram rays in lexicographic order, numbering all twelve from 0. For each ray $q$ form $v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$ in the nine real symmetric axes. Its two-minus-one return difference is $x_q-cy_q$, with
+$$
+x_q=v(q)^\top(S^2-S)v(q)/4,\qquad y_q=-v(q)^\top D^2 v(q)/4 .
+$$
+The exact finite replay gives $|x_q|>y_q>0$ on all twelve rays. Thus the sign of each difference stays fixed for the full range $-1\le c\le1$. The positive class consists of indices $0,2,5,6,9,10$. Every individual ray distinguishes the depths even where their equal-weight aggregate gives the same return probability.
+
+For equal depth priors and an observed preparation label together with the return bit, the optimal success is $1/2+\sum_q |x_q-cy_q|/24$. Keeping just the preparation bit marking membership in the positive class gives exactly the same success,
+$$
+\frac12+\frac{590131-643c}{1200000000}.
+$$
+To implement the test, guess depth two on a positive-class return or a negative-class nonreturn. On the two complementary outcomes guess depth one. Among deterministic partitions into at most two classes this one is unique up to renaming: mixing two strictly opposite signs loses total variation by the strict triangle inequality. At $c=1705/1819$ the averaged return alone gives success $1/2$, while this one bit gives advantage $178725329/363800000000$. Uniformly over $c$ its advantage is at least $12281/25000000$. This optimum concerns the fixed twelve-ray experiment and its binary return measurements. Other input choices and measurements define a different optimization problem.
+
+Run <code>python3 conditional_returns.py zeros1</code> to verify all twelve signed lines and the two-class decision.
