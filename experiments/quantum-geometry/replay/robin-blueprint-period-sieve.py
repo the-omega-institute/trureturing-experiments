@@ -27,6 +27,14 @@ def candidate_words(length):
     return words
 
 
+def arithmetic_substep(branch, offset):
+    """Return the arithmetic digit and the new cyclic offset for a blueprint child."""
+    if branch == 0:
+        return 3, offset
+    corner = (offset + branch - 1) % 3
+    return corner, corner
+
+
 def arithmetic_period(word):
     """Translate from the sentinel until the cyclic vertex offset returns to 0."""
     gates = []
@@ -36,11 +44,7 @@ def arithmetic_period(word):
             converted = 0
             for shift in (4, 2, 0):
                 branch = (gate >> shift) & 3
-                if branch == 0:
-                    digit = 3
-                else:
-                    offset = (offset + branch - 1) % 3
-                    digit = offset
+                digit, offset = arithmetic_substep(branch, offset)
                 converted = 4 * converted + digit
             gates.append(converted)
         if offset == 0:
