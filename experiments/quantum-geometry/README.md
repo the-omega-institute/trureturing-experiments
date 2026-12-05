@@ -36,6 +36,16 @@ python3 experiments/quantum-geometry/replay/robin-earliest-frame-readout.py
 
 The python-flint replay checks the excess margin of the first candidate for the depth-77 address $3^{292}$. It also encloses the sixth Fourier coefficient for equally weighted depths and the single-label success proportion under logarithmic sampling with absolute error $1/128$ in the odd divisor ratio. [Single-endpoint certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [Earliest-frame sampling law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
 
+## Three-label LCM precision from a blueprint prefix
+
+Let $Z$ be the limit superior of the least separation precision among the three labels in the LCM endpoint comparison. Run the standard-library replay with a string of blueprint substeps in reading order. Digit `0` is the center, digits `1` through `3` are corners, and three substeps make one frame.
+
+```sh
+python3 experiments/quantum-geometry/replay/robin-lcm-prefix-limsup.py 001 001111 001211
+```
+
+The prefix `001` is pending. The two complete two-frame examples certify $Z=7$ and $Z=8$, respectively, for every continuation. The output gives the highest and lowest label addresses, the exact extreme ratios over joint future digits, and rational Taylor bounds on the threshold exponential. With no arguments the replay also checks first-corner examples giving $Z=2$ and $Z=3$. [Finite-prefix proof in issue #6995](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [Three-label section in the book](https://books.trureturing.org/quantum-geometry/en/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.html)
+
 ## Worst-case prefix length for the three-label precision reader
 
 Run `python3 experiments/quantum-geometry/replay/robin-lcm-prefix-horizon.py` with python-flint 0.9.0. The replay counts the additional four-way substeps needed after the first corner. It enumerates all prefixes whose two outcomes are still possible for first-corner positions 1 through 7. A single interval calculation covers every later position by checking the two long center runs and the remaining branches. [Definition of the precision readout](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [Proof of the sharp horizons](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429191051)
