@@ -35,3 +35,11 @@ python3 experiments/quantum-geometry/replay/robin-earliest-frame-readout.py
 ~~~
 
 The python-flint replay checks the excess margin of the first candidate for the depth-77 address $3^{292}$. It also encloses the sixth Fourier coefficient for equally weighted depths and the single-label success proportion under logarithmic sampling with absolute error $1/128$ in the odd divisor ratio. [Single-endpoint certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [Earliest-frame sampling law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
+
+## One-frame contraction and same-direction qubit copies
+
+```bash
+python3 experiments/quantum-geometry/replay/blueprint-frame-contraction.py
+```
+
+Using python-flint 0.9.0, this replay enumerates the 64 three-step cells, verifies that their relative plane areas sum exactly to one, and groups the 25 strictly positive matrices by cross-ratio and area. The resulting 128-bit Arb interval certifies a coefficient above 0.57346 for the exponential lower bound on the number of qubit copies. The perimeter estimate gives the upper coefficient $2\ln 27$. [Copy bounds and six-row calculation](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428362787)
