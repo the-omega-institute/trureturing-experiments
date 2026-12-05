@@ -14,6 +14,12 @@ The standard-library program drops one linear factor from the cube octic for eac
 
 The cube has 8 identical, 12 adjacent, 12 face-diagonal and 4 opposite unordered pairs. The program combines the reciprocals of the four branch rates with these multiplicities. Rational intervals for every square root certify the reported 40 decimal places of the overall probability. Its decimal expansion begins with 0.0002886053736436839282762103478326344739.
 
+## The worst-cell rate with a fixed sixteen-qubit reference
+
+With the same SymPy and python-flint dependencies, run `python3 experiments/klein64-tagged-address-readout/fixed_sixteen.py` with standard Python assertions. The optimal probability for an unambiguous correct report on the worst of the 64 ordered cells lies strictly between 0.002088671816 and 0.002088672059. The measurement receives a single fixed reference and seven cube signals at each endpoint under a common unknown rotation. [Physical reduction and proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7437084596)
+
+The verifier rebuilds the normalized spinors and Clebsch–Gordan projections with 384-bit interval arithmetic. The adjacent JSON contains rational primal and dual witnesses. Each matrix lists the lower triangle in row order with the common denominator given by `scale`. The four splits are indexed by three times the squared single-qubit overlap, from zero to three. Strict Schur pivots verify twelve primal inequalities, dual positivity and the budget of each repeated reference block. The check requires no optimization software.
+
 ## Fifteen reference qubits with eight preparation labels
 
 Each preparation label names one cube vertex. Its reader serves the fifteen ordered addresses incident to that vertex, counting its diagonal address once. Choosing the eight labels uniformly makes the success probability at least $19600/34448733$ for every address, with zero wrong reports. This certifies an achievable rate. The optimum at fifteen qubits remains open. [Construction and reference matrices](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
