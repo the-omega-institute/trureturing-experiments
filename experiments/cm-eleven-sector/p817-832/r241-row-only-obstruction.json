@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "matrix": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "unit_input": [
+    1,
+    0
+  ],
+  "row_sums": [
+    1,
+    1
+  ],
+  "output_squared_norm": 2,
+  "input_squared_norm": 1,
+  "column_sums": [
+    2,
+    0
+  ],
+  "interpretation": "A row bound alone does not control L2 norm outside Hermitian symmetry."
+}

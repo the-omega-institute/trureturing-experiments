@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "previous_minimum": 802,
+  "new_minimum": 822,
+  "Gamma_change": "1970543/40000000",
+  "arithmetic_upper_change": "-332967/1048576",
+  "matching_change": "28030882907/81920000000",
+  "floor_above_previous_display_6": "2136399152129/5376000000000",
+  "new_display": "25/4",
+  "new_display_margin": "792399152129/5376000000000",
+  "cumulative_rows": 4680192,
+  "cumulative_fourth_entries": 13181760768,
+  "cumulative_first_square_checks": 502755,
+  "cumulative_fourth_checks": 4155
+}

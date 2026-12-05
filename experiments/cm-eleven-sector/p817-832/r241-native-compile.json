@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-block-square.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-block-square"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.214199166977778,
+    "source_sha256": "3f8bff6e4020be0a791615926f0c5b14aa2b8f934a3c4a8021d359384f2ab5f7",
+    "binary_sha256": "4f13d9a10184f9d1088f25d2164006c73213883078157cc8c30371a36daf7769"
+  },
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-power.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-power"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 2.636488749878481,
+    "source_sha256": "b87a9a0acd2fd94778a13d7304ba62ed286a832d73f333e5160a2fab83907066",
+    "binary_sha256": "b9c2c8bf81bc3648ebf1f4711be1578ef1cd205576fe83d13f03f058a817a7db"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "removed": [
+    {
+      "name": "r241-coefficients.npz",
+      "sha256": "c4aca5d013a1271d06c9a51e05fe25c42ac79b7405dd3a073813bab344066c56",
+      "bytes": 15860582
+    },
+    {
+      "name": "r241-block-square",
+      "sha256": "4f13d9a10184f9d1088f25d2164006c73213883078157cc8c30371a36daf7769",
+      "bytes": 37856
+    },
+    {
+      "name": "r241-fourth-power",
+      "sha256": "b9c2c8bf81bc3648ebf1f4711be1578ef1cd205576fe83d13f03f058a817a7db",
+      "bytes": 39696
+    }
+  ],
+  "all_scientific_children_waited": true,
+  "rounded_matrices_already_removed_after_direct_checks": true,
+  "source_and_receipts_protected_for_next_archive": true
+}
