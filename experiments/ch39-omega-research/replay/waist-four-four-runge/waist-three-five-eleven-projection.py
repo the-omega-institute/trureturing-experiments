@@ -54,6 +54,23 @@ def mark_labels(model, point):
         yield (int(not finite), residue(t if finite else 1/t, MODULUS), residue(radius, PRIME))
 
 
+def check_regular_cover(labels):
+    replay = run_path(str(ROOT/'waist-three-five-eleven-lifts.py'))
+    frames = run_path(str(ROOT/'waist-three-five-inert-matching-lifts.py'))
+    tables = replay['prefix_suffix_tables'](frames)
+    for label in sorted(labels):
+        for sector in replay['SIGN_CASES']:
+            target = replay['target_readings'](frames,label,sector,0,PRIME)
+            for indices,turns,signs in replay['residue_words'](frames,target,tables):
+                edges = replay['reply_edges'](indices,(0,)*5,PRIME)
+                _,normals = replay['word_frame'](frames,edges,turns,PRIME)
+                if all(sine for _,sine in edges) and frames['lift_rank'](edges,normals,signs,PRIME):
+                    print('Unit matching Jacobian',label,sector,indices,turns,signs,flush=True)
+                    break
+            else:
+                raise AssertionError((label,sector))
+
+
 def main():
     model = run_path(str(ROOT/'waist-three-five-two-prime-mordell.py'))
     add = run_path(str(ROOT/'waist-pinned-genus-one.py'))['add_rational']
@@ -84,6 +101,10 @@ def main():
     print('Seed order modulo 121: 22. Finite marked records:',len(finite),
           'reciprocal-chart records:',len(infinite),flush=True)
     print('All projected positive-radius records avoid the excluded second digits.',flush=True)
+    labels = {(PRIME if chart else t % PRIME,radius) for chart,t,radius in items}
+    assert labels == {(0,3),(1,1),(10,1),(11,3)}
+    check_regular_cover(labels)
+    print('All four projected residue labels have regular signed replies in all three sign sectors.',flush=True)
 
 
 if __name__ == '__main__':
