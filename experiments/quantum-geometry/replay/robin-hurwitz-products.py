@@ -619,13 +619,15 @@ def check_reference_clock(gates, terminals, identity):
     for g in terminals:
         g = g / 16
         power = unit
-        for order in range(1, 13):
+        order = None
+        for exponent in range(1, 13):
             power = multiply(g, power)
-            if order == 6:
+            if exponent == 6:
                 assert power in (unit, -unit)
-            if power == unit:
-                orders[order] += 1
-                break
+            if order is None and power == unit:
+                order = exponent
+        assert power == unit
+        orders[order] += 1
     assert orders == {1: 1, 2: 19, 3: 80, 4: 12, 6: 80, 12: 96}
 
     word = (21, 41, 28, 52, 55, 47, 50, 58, 27, 42, 54, 7,
