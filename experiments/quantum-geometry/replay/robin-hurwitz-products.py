@@ -129,6 +129,55 @@ def check_fixed_guess(real_labels, imag_labels):
           f"two-moment upper bound {upper.str(16)}")
 
 
+def check_constant_word_transition(gates):
+    c = arb.const_euler().exp()
+    h = arb(64).log()
+    # A nonzero repeated digit has the same 2-adic valuation as its last
+    # copy. Its divisor-ratio increment is at least 63/(64 * 32).
+    deep_upper = c / 58 - arb(63) / (64 * 32)
+    assert deep_upper < arb("-0.0000535736")
+    # For the all-zero word the arithmetic increment is 63/64**(t+1);
+    # the logarithmic increment >= c/(t+1) dominates for every t >= 1.
+    assert c > 1 and 64**2 > 63 * 2
+
+    t = 57
+    q = 64**t + 32 * ((64**t - 1) // 63)
+    odd = q // 32
+    assert odd % 2 and odd < 10000**26
+    assert all(odd % divisor for divisor in range(3, 10001, 2))
+    odd_upper = (arb(10000) / 9999)**26
+    gain = c * (1 + h / arb(q).log()).log()
+    lo = gain - arb(63) * odd_upper / (64 * 32)
+    hi = gain - arb(63) / (64 * 32)
+    assert lo > arb("0.00008102988095042") and hi < arb("0.00016111842418174")
+    # The next logarithmic gain retains >= 1/3 of this one, whereas its
+    # arithmetic cost is divided by 64. Thus a strict first increase persists.
+    print("d=32, t=57: 0.00008102988095042 < first increment < 0.00016111842418174; "
+          "every nonzero digit at t >= 58 starts with a strictly decreasing step")
+
+    # A singleton remains visible by varying only the right gate already at
+    # t=5,6,7. After that fix the left gate to zero, so nonzero digits <=7
+    # have their 2-adic factor <=4.
+    for depth, left in ((5, 0), (6, 4), (7, 0)):
+        base = 64**depth
+        digits = range(8 * left, 8 * left + 8)
+        winners = [d % 8 for d in digits if ray_minimum(base + d * ((base-1)//63))[1] == 0]
+        assert winners == [0]
+    assert c/8 < arb(63)/(64*4)
+    # For each one-sided cube, the signed sum annihilates every entry of
+    # zero, one and two oracle calls, with arbitrary known gates in between.
+    signs = [(-1)**i.bit_count() for i in range(8)]
+    assert sum(signs) == 0 and signs[0] == 1
+    for stride in (1, 8):
+        entries = [list(gates[i * stride].entries()) for i in range(8)]
+        for col in range(16):
+            assert sum(sign * row[col] for sign, row in zip(signs, entries)) == 0
+            for other in range(16):
+                assert sum(sign * row[col] * row[other] for sign, row in zip(signs, entries)) == 0
+    print("two-query alternating sum vanishes on both one-sided sign cubes; "
+          "origin membership requires three oracle calls for every t >= 5")
+
+
 def check_real_labels():
     # First sign +1 identifies a real line; even parity leaves 64 lines.
     rows = [(1, *signs) for signs in product((1, -1), repeat=7) if signs.count(-1) % 2 == 0]
@@ -247,6 +296,7 @@ def main():
     check_constant_words(indices)
     check_hoggar_labels()
     check_real_labels()
+    check_constant_word_transition(gates)
 
 
 if __name__ == "__main__":
