@@ -11,11 +11,15 @@ from flint import arb, ctx, fmpz, fmpz_mat
 dictionary = run_path(str(Path(__file__).with_name("robin-ray-dictionaries.py")))
 
 
+def left_matrix(q):
+    w, i, j, k = q
+    return fmpz_mat([[w, -i, -j, -k], [i, w, -k, j], [j, k, w, -i], [k, -j, i, w]])
+
+
 def scaled_gates():
     # 2L_s, in the basis (1,i,j,k). Conjugation C turns L_v into right
     # multiplication by conjugate(v), so each matrix below is 4 T_(u,v).
-    factors = [fmpz_mat([[1, -i, -j, -k], [i, 1, -k, j], [j, k, 1, -i], [k, -j, i, 1]])
-               for i, j, k in product((1, -1), repeat=3)]
+    factors = [left_matrix((1, *signs)) for signs in product((1, -1), repeat=3)]
     conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]])
     return [left * conjugation * right * conjugation for left in factors for right in factors]
 
