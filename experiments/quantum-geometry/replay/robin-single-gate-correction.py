@@ -5,7 +5,8 @@ digits (oldest first) to check a received record. Use --verify-minimum to
 enumerate the divisors and check the minimal signed-syndrome modulus.
 Use --verify-amplitudes to certify separation of unequal signed digit changes
 at arbitrary frame positions using ten fixed primes.
-Use --two-gate for a single corrupted window of at most two adjacent gates.
+Use --two-gate to decode up to two adjacent corrupted gates with the least
+allowed modulus. Add --verify-minimum to check all smaller divisors.
 Use --verify-burst to certify the 34-bit modulus for all positions and signed changes.
 """
 
@@ -19,6 +20,7 @@ FRAMES = 512
 RADIX = 64
 MODULUS = 19 * 131 * 149
 BURST_MODULUS = 97 * 101 * 103 * 107 * 109
+MIN_BURST_MODULUS = 3**4 * 11 * 67 * 101 * 149
 _lcm = lcm(*range(1, 217))
 ODD_LCM = _lcm // (_lcm & -_lcm)
 
@@ -39,7 +41,7 @@ def correct(digits, width=1):
 
     if width not in (1, 2):
         raise ValueError("the error span must be one or two gates")
-    modulus = MODULUS if width == 1 else BURST_MODULUS
+    modulus = MODULUS if width == 1 else MIN_BURST_MODULUS
     syndrome = remainder(digits, modulus)
     status = ("no candidate within one substitution" if width == 1
               else "no candidate within two adjacent gates")
@@ -129,23 +131,73 @@ def burst_calibration():
     return [(received >> (6 * j)) & 63 for j in reversed(range(FRAMES))]
 
 
-def verify_burst():
+def verify_burst(modulus=BURST_MODULUS):
     """Cancel the common shift and test every possible remaining position gap."""
     limit = RADIX**2 - 1
     amplitudes = [a for a in range(1, limit + 1) if a % RADIX]
-    if BURST_MODULUS <= 2 * limit or ODD_LCM % BURST_MODULUS:
+    if modulus <= 2 * limit or ODD_LCM % modulus:
         raise ArithmeticError("invalid modulus for the two-gate window")
     for gap in range(1, FRAMES):
-        factor = pow(RADIX, gap, BURST_MODULUS)
+        factor = pow(RADIX, gap, modulus)
         for amplitude in amplitudes:
-            residue = amplitude * factor % BURST_MODULUS
-            magnitude = min(residue, BURST_MODULUS - residue)
+            residue = amplitude * factor % modulus
+            magnitude = min(residue, modulus - residue)
             if magnitude <= limit and magnitude % RADIX:
                 raise ArithmeticError(f"collision at gap {gap}, amplitude {amplitude}")
-    return {"modulus": BURST_MODULUS, "bits": BURST_MODULUS.bit_length(),
+    return {"modulus": modulus, "bits": modulus.bit_length(),
             "distinct_syndromes_with_left_overhang": 1 + 2 * len(amplitudes) * FRAMES,
             "distinct_syndromes_within_record": (1 + 2 * len(amplitudes) * (FRAMES - 1)
                                                 + 2 * (RADIX - 1))}
+
+
+def small_odd_divisors(bound):
+    divisors = [1]
+    remaining = ODD_LCM
+    for prime in range(3, 217, 2):
+        if remaining % prime:
+            continue
+        additions = []
+        power = 1
+        while remaining % prime == 0:
+            remaining //= prime
+            power *= prime
+            limit = bound // power
+            additions.extend(n * power for n in divisors if n <= limit)
+        divisors.extend(additions)
+    return divisors
+
+
+def find_burst_collision(modulus):
+    """Use the Euclidean algorithm to propose concrete in-record collisions."""
+    power = 1
+    for gap in range(1, FRAMES):
+        power = RADIX * power % modulus
+        limit = RADIX - 1 if gap == FRAMES - 1 else RADIX**2 - 1
+        old_r, r = modulus, power
+        old_a, a = 0, 1
+        while r and a <= limit:
+            if r < RADIX**2 and r % RADIX and a % RADIX:
+                # Consecutive remainders have alternating signs modulo modulus.
+                actual = a * power % modulus
+                if actual in (r, modulus - r):
+                    return True
+            quotient, remainder = divmod(old_r, r)
+            old_r, r = r, remainder
+            old_a, a = a, old_a + quotient * a
+    return False
+
+
+def verify_burst_minimum():
+    certificate = verify_burst(MIN_BURST_MODULUS)
+    # Below 64**4, write N = A * 64**2 + B. The two legal two-digit
+    # changes A * 64**2 and -B already collide, allowing A = 0 (no error).
+    rejected = 0
+    for modulus in small_odd_divisors(MIN_BURST_MODULUS - 1):
+        if modulus >= RADIX**4:
+            if not find_burst_collision(modulus):
+                raise ArithmeticError(f"missing in-record collision for {modulus}")
+            rejected += 1
+    return {**certificate, "smaller_divisors_checked_above_four_digit_bound": rejected}
 
 
 def verify_amplitudes():
@@ -181,7 +233,7 @@ def main():
             digits = burst_calibration() if args.two_gate else calibration()
         result = correct(digits, width=2 if args.two_gate else 1)
         if args.verify_minimum:
-            result["verification"] = verify_minimum()
+            result["verification"] = verify_burst_minimum() if args.two_gate else verify_minimum()
         if args.verify_amplitudes:
             result["amplitude_certificate"] = verify_amplitudes()
         if args.verify_burst:
