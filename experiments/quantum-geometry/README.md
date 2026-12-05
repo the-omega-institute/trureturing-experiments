@@ -26,7 +26,7 @@ When the first or last of three arithmetic gates is erased and the missing end i
 python3 experiments/quantum-geometry/replay/robin-erased-end-radius.py
 ~~~
 
-Use python-flint 0.9.0. For the promise that the ray minimum is at most one half or at least two, the program classifies all 262144 addresses and checks every two-gate record. The error-radius supremum is about 0.50932811 with a single probe fixed in advance and 0.75178797 when the two visible gates choose the probe. A common pair of compatible addresses bounds even a reader allowed to query the whole ray. [Finite enumeration and endpoint bounds](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432361096)
+Use python-flint 0.9.0. For the promise that the ray minimum is at most one half or at least two, the program classifies all 262144 addresses and checks every two-gate record. The error-radius supremum is about 0.50932811 with a single probe fixed in advance and 0.75178797 when the two visible gates choose the probe. A common pair of compatible addresses bounds even a reader allowed to query the whole ray. The replay also verifies every pair pooled by the three-state forward decoder and the four-state reverse decoder, along with witnesses requiring those dimensions. [Finite enumeration and endpoint bounds](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432361096) · [Memory masks and witnesses](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432502326)
 
 To reproduce the §30.12 decision between the two cells sharing an edge at addresses 323778 and 323790, run
 
