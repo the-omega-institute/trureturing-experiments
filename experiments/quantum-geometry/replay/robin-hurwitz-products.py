@@ -97,6 +97,36 @@ def check_hoggar_labels():
     assert (1 + early) / 2 == Fraction(13, 18)
     print(f"2016 pairs: overlap 1/3; delayed unambiguous 2/3, fixed unambiguous {early}; "
           "delayed forced 1/2 + sqrt(2)/3, fixed conjugate measurement forced 13/18")
+    check_fixed_guess(x, y)
+
+
+def check_fixed_guess(real_labels, imag_labels):
+    real_seed = (-2, -10, 1, 12, -9, -4, 9, -3)
+    imag_seed = (-3, 7, 1, 12, -12, 3, -8, 1)
+    norm = sum(r*r + i*i for r, i in zip(real_seed, imag_seed))
+    totals = [0] * 64
+    bases = 0
+    for a, b, c in product(range(1, 8), repeat=3):
+        if a == b or c in (a, b, a ^ b):
+            continue
+        bases += 1
+        perm = [0, a, b, a ^ b, c, a ^ c, b ^ c, a ^ b ^ c]
+        u = fmpz_mat(8, 1, [real_seed[j] for j in perm])
+        v = fmpz_mat(8, 1, [imag_seed[j] for j in perm])
+        real = real_labels * u + imag_labels * v
+        imag = real_labels * v - imag_labels * u
+        weights = [int(r*r + i*i) for r, i in zip(real.entries(), imag.entries())]
+        assert sum(weights) == 96 * norm
+        for delta in range(1, 64):
+            totals[delta] += sum(abs(w - weights[j ^ delta]) for j, w in enumerate(weights))
+    assert bases == 168
+    probabilities = Counter(Fraction(1, 2) + Fraction(n, 4 * bases * 96 * norm)
+                            for n in totals[1:])
+    assert probabilities == {Fraction(18065, 23996): 28, Fraction(325175, 431928): 21,
+                             Fraction(108443, 143976): 7, Fraction(54227, 71988): 7}
+    upper = arb(1)/2 + (128 + 8*arb(2303).sqrt()/3)/1008
+    print(f"fixed compulsory guess: guaranteed {min(probabilities)}; "
+          f"two-moment upper bound {upper.str(16)}")
 
 
 def check_real_labels():
