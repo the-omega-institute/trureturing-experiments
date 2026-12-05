@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "previous_carrier": 689,
+  "new_carrier": 715,
+  "Gamma_endpoint_increase": "74082543/1000000000",
+  "arithmetic_endpoint_change": "-16555/524288",
+  "certificate_gain": "70264246391/1024000000000",
+  "new_band_floor": "260529298099837/43008000000000",
+  "previous_band_floor": "51515639950283/8601600000000",
+  "scope": "Compare matching minima only; prior endpoints and individual band floors retained"
+}

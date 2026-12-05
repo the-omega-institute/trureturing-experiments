@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "numeric_jobs_terminated": true,
+  "rounded_matrices_remaining": 0,
+  "removed": [
+    {
+      "path": "r227-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "3694ed992cd00cff8896dd3e64a6e08669cf3aaf0ef186f98dcd9a63fb7544bf"
+    },
+    {
+      "path": "r227-block-square",
+      "bytes": 37856,
+      "sha256": "a553dcca814df65927c031ae01326b67258b308326c57c1c18a983cbc984df6b"
+    },
+    {
+      "path": "r227-fourth-power",
+      "bytes": 39696,
+      "sha256": "3e4fcd3c9a4184f28d52d2a90a883c938b1292cdcde83ea837b584a17b954b5a"
+    }
+  ],
+  "retained": "Original scientific sources and compact receipts required by immediate next-round archive/publication; no physical disk-release claim"
+}
