@@ -13,6 +13,7 @@
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
 | 八个短原生方向的切线守卫需要多少地址位？ | 在指定的有理标定上实现 37 个掩码。六个位可编码全部掩码，单一首启用 FRACTRAN 程序在 296 种输入上执行对应查询。 | [整数回放](replay/native-short-guard-register-replay.py)，运行 `python3 experiments/ch39-omega-research/replay/native-short-guard-register-replay.py`。 |
+| 少量原生端点能否与双直角的诱导路径保持同长、同钟和带符号 Spin？ | 乾门邻域与正则腰部的退化构型可用精确系数排除。对首末段采用 1155、55 的连续中段构造，两段比较中的两个原生候选都留下严格非零的二阶长度差。 | [乾门右角](replay/native-qian-two-joins-replay.py)、[腰部塌缩](replay/native-waist-double-collapse-replay.py)、[两段候选](replay/native-bridge-comparison-leg-replay.py)。从仓库根目录用 Python 3 和 SymPy 运行所链接脚本。 |
 | 一位有噪素数标签中，哪种最能区分一次与两次正交？ | 在标记射线的无限截高秩模型中，2 至 9 个样本、任意独立翻转率小于 1/2 时，仅六符号奇偶及其补码最优。 | [全噪声区间的整数证书](replay/native-axis-order/noisy-binary-tag-all-noise.md) |
 | 三峰扫描共用随机网格时，截高 20,000 会给出多少负残差？ | 用 22,491 个实际正零点，对三个相邻格点切换位置二分，认证负号概率介于 51.0816276% 和 51.0816396% 之间。 | [相位区间与 FLINT 复算](replay/ch39-prime-peak-shared-grid.md) |
 | 一根有向轴何时保留素数门路径的奇偶性？ | 在三元域中，范数为负一的四元数将三坐标乘积变号。任意有限步的同一规律通过严格 Omega 的两个根重放。 | [Lean 证明与重放](replay/native-axis-order/prime-gate-parity-replay.md) |
