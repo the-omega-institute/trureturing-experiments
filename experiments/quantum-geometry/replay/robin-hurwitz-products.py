@@ -62,6 +62,69 @@ def check_constant_words(indices):
     assert best > 0 and k == 0 and addresses[16] == 328720
     assert all(other > best for d, (other, _) in enumerate(minima) if d != 16)
     print(f"64 constant identity words: minimum {best.str(18)} at q=328720, k=0")
+    return [k for _, k in minima]
+
+
+def check_parallel_probes(gates, depths):
+    # In a constant word (d,d,d), each slot receives the same gate U_d.
+    # Every integer relative matrix below is 16 times U_a^T U_b.
+    classes = set()
+    across_depths = Counter()
+    for a, first in enumerate(gates):
+        for b, second in enumerate(gates):
+            relative = first.transpose() * second
+            entries = tuple(relative.entries())
+            key = min(entries, tuple(-x for x in entries))
+            classes.add(key)
+            if depths[a] != depths[b]:
+                across_depths[key] += 1
+
+    identity = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
+    identity_key = tuple((-16 * identity).entries())
+    assert len(classes) == 144 and classes - across_depths.keys() == {identity_key}
+    assert sum(across_depths.values()) == 2 * 20 * 44
+
+    # A pair of slots with amplitudes X/2 transforms to U X U^T/2.
+    # For a four-dimensional idle reference in the second slot it becomes U X/2.
+    # D and H are conjugations by i and by (1+i+j+k)/2, respectively.
+    d = fmpz_mat([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]])
+    h = fmpz_mat([[1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0]])
+
+    def trace(matrix):
+        return sum(matrix[i, i] for i in range(4))
+
+    def paired_overlap(x, relative):
+        return trace(x.transpose() * relative * x * relative.transpose())
+
+    hard_classes = hard_pairs = 0
+    for key in classes:
+        relative = fmpz_mat(4, 4, key)
+        # Tensor-product overlaps multiply. Normalizations and the common
+        # integer gate scales leave exact zero tests unchanged.
+        d_overlap = paired_overlap(d, relative)
+        three_queries = trace(relative) * d_overlap
+        four_queries = paired_overlap(h, relative) * d_overlap
+        assert (three_queries != 0) == (key == identity_key)
+        assert (four_queries != 0) == (key == identity_key)
+        if key in across_depths:
+            symmetric = relative + relative.transpose()
+            if symmetric in (16 * identity, -16 * identity):
+                # The absolute overlap is 1/2 for every real unit input.
+                hard_classes += 1
+                hard_pairs += across_depths[key]
+            else:
+                # Zero or eigenvalues of both signs permit a real input with
+                # zero overlap once the pair is known.
+                assert all(x == 0 for x in symmetric.entries()) or (
+                    trace(symmetric)**2 < trace(symmetric * symmetric)
+                )
+    assert (hard_classes, hard_pairs) == (16, 136)
+    print("20 parent and 44 next-frame minima: 1760 ordered cross-depth pairs "
+          "cover all 143 nonidentity projective relative operators")
+    print("Orthogonal integer probes on all 64 gates: three queries with a "
+          "four-dimensional reference, or four queries with no reference")
+    print("With the gate pair known, one query can distinguish 1624 of the "
+          "1760 cross-depth pairs; the other 136 have absolute overlap 1/2")
 
 
 def check_hoggar_labels():
@@ -244,7 +307,8 @@ def main():
     certify_minimum(262144, 0)
     certify_minimum(478170, 1)
     check_phase_readers(gates)
-    check_constant_words(indices)
+    depths = check_constant_words(indices)
+    check_parallel_probes(gates, depths)
     check_hoggar_labels()
     check_real_labels()
 

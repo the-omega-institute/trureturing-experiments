@@ -56,6 +56,8 @@ The replay composes exact integer matrices for all 262144 gate words. The identi
 
 For the 64 constant three-gate words, the same command certifies a shared identity operator and a strictly positive least ray margin of 1.86552299466252962 at parent 328720. A separately prepared Hoggar state stores the original gate in eight complex dimensions. All 2016 candidate pairs have inner-product modulus 1/3. Measuring after the pair is known gives optimal unambiguous success 2/3. Measuring this encoding first and retaining the classical outcome gives optimal unambiguous success 4/9. If every readout must guess, a finite fixed measurement succeeds with probability at least 18065/23996. The two frame moments bound the optimum above by 0.753941. [Preparation, timing and bounds](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434861884) · [Finite measurement and upper bound](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434991954)
 
+Of the 64 constant words $(d,d,d)$, 20 attain their Robin minimum at the parent and 44 after one zero frame. The 1760 ordered pairs with opposite answers realize all 143 nonidentity projective relative operators. The replay checks two explicit integer-amplitude probes against every class. Three parallel uses of the same unknown gate with a four-dimensional idle reference distinguish all 64 gates. The second probe uses a fourth application of that gate and needs no reference. [Constant-word minimum and parallel probes](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435048430)
+
 To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\ell+1$, run
 
 ~~~sh
