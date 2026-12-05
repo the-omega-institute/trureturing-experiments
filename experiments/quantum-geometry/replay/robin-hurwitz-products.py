@@ -87,21 +87,20 @@ def certify_minimum(q, expected_k):
     print(f"q={q}, unique minimizing k={expected_k}, margin {lowest.str(18)}")
 
 
-def trial_ratio_bounds(q):
-    """Bound sigma(q)/q after removing every prime below 10000."""
+def trial_ratio_bounds(q, bound, primorial):
+    """Bound sigma(q)/q after removing every prime at most bound."""
     residual = q
     known = Fraction(1)
-    for p in range(3, 10000, 2):
-        if residual % p:
-            continue
+    for prime, _ in fmpz(q).gcd(primorial).factor():
+        p = int(prime)
         power = 1
         while residual % p == 0:
             residual //= p
             power *= p
         known *= Fraction(p * power - 1, (p - 1) * power)
     lo = arb(known.numerator) / known.denominator
-    count = residual.bit_length() // 13  # remaining primes all exceed 2**13
-    return lo, lo * (arb(10000) / 9999)**count
+    count = residual.bit_length() // (bound.bit_length() - 1)
+    return lo, lo * (arb(bound) / (bound - 1))**count
 
 
 def check_same_identity_depths(gates):
@@ -123,7 +122,7 @@ def check_same_identity_depths(gates):
                 hi = ((1 + arb(6 * ell).log()) / ell).exp()
                 assert hi < arb("1.001616")
             else:
-                lo, hi = trial_ratio_bounds(q)
+                lo, hi = trial_ratio_bounds(q, 10000, fmpz.primorial_ui(10000))
             assert c * arb(q).log().log() > 2 * hi  # positive on the entire ray
             for k in range(expected + 1):
                 gain = c * (1 + h / (arb(q).log() + k*h)).log()
@@ -148,6 +147,42 @@ def check_constant_words(indices):
     assert all(other > best for d, (other, _) in enumerate(minima) if d != 16)
     print(f"64 constant identity words: minimum {best.str(18)} at q=328720, k=0")
     return [k for _, k in minima]
+
+
+def check_first_identity_gaps():
+    depths = range(3, 7039, 3)
+    pending = {}
+    winners = {}
+    c, h = arb.const_euler().exp(), arb(64).log()
+    for t in depths:
+        for digit, q in ((1, (64**(t+1) - 1)//63), (63, 2**(6*t+1) - 1)):
+            pending[t, digit] = q, arb(q).log()
+    for bound in (1000, 10000, 100000, 1000000, 10000000):
+        primorial = fmpz.primorial_ui(bound)
+        for key, (q, log_q) in list(pending.items()):
+            lo, hi = trial_ratio_bounds(q, bound, primorial)
+            if key[0] in (69, 7038) and not c * log_q.log() > 2 * hi:
+                continue  # certify strict positivity for both first examples
+            for k in range(5):
+                threshold = c * (1 + h/(log_q + k*h)).log() * 64**(k+1)/63
+                if hi < threshold:
+                    # Every earlier increment was strictly negative. This
+                    # positive step and all later steps are strictly positive.
+                    winners[key] = k
+                    del pending[key]
+                    break
+                if not lo > threshold:
+                    break  # refine this ray's divisor interval at the next cutoff
+        if not pending:
+            break
+    assert not pending, f"unresolved minima on {len(pending)} rays"
+    gaps = {t: winners[t, 1] - winners[t, 63] for t in depths}
+    positive = min(t for t in depths if gaps[t] > 0)
+    negative = min(t for t in depths if gaps[t] < 0)
+    assert (positive, negative) == (69, 7038)
+    for t in (positive, negative):
+        print(f"first gap {gaps[t]:+d} at t={t}: "
+              f"{winners[t, 1]} (gate 1), {winners[t, 63]} (gate 63)")
 
 
 def check_two_query_dual(gates, depths):
@@ -637,6 +672,7 @@ def main():
     certify_minimum(478170, 1)
     check_phase_readers(gates)
     check_same_identity_depths(gates)
+    check_first_identity_gaps()
     depths = check_constant_words(indices)
     check_parallel_probes(gates, depths)
     check_two_query_dual(gates, depths)
