@@ -25,6 +25,7 @@
 | 有界有理相位的范数平方类能否用谱时钟稳健恢复？ | 一个原生双侧门和两条固定参考轴给出两个有限的归一化对数重叠。与已有 Gaussian 谱登记相接时，坐标上限为 $B$ 的配对读数所需载频为 $B^2$ 量级，单个未倾斜参考为 $B^3$ 量级。 | [原生门及精确间隔复演](replay/native-seam-two-height/projective-norm-parity-two-clock-replay.py)。 |
 | 有理 Hopf 纤维保留哪些范数素数位？ | 它保留模四余三素数的赋值奇偶位。一个及两个固定坐标轴时钟所需 Gaussian 载频为四次量级，三轴在同时校准的先验下为二次量级。 | [标量、Pell 与向量见证](replay/native-seam-two-height/rational-hopf-inert-norm-replay.py)。 |
 | 一转与二转的局部范数奇偶次序何时不同？ | 两组登记三次相位上，素数 23 区分两种弧段在任意小开区间内的切点奇偶性，覆盖 128 组匹配。 | [精确弧段余弦与模 23 复演](replay/native-seam-two-height/native-seam-prime-23-leg-order.py)。 |
+| 两个登记旋量端点之间，最小分母的共同切点是什么？ | 重心参数 $1/6$ 在两相位上都区分弧段的素数 23 奇偶，任意分母至多五的开区间参数都无法做到。相对于起始端点的归一化对数重叠间隔大于 $0.0037$。 | [模 529 与有理读数间隔复演](replay/native-seam-two-height/native-seam-prime-23-marked-cut.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
 | 内条带中的整个有理矩形，能否由一个中点证书得到可复放的 ζ 像包围？ | 中点误差加独立导数界控制整盒；点值与37步几何预算分开。最终25项测试已实际通过；四次CLI与四次公开API复放确认三个成功整盒和一个cap18无证书诊断，保留原21项及新增4项缺陷回归的RED/GREEN记录。排零仅是像包围的严格坐标判据，不数零，也不提供原生或物理制备。 | [整盒证明、严格合同、预算与有限复放结果](replay/rational-contour-box/README.md) |
