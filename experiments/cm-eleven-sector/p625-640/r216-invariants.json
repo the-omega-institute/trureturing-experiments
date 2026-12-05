@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "original_target": "2057305236341/409600000000",
+  "complete_crossing_loss": "1435648021/344064000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "prior_pairs": 623,
+  "extended_prefix_pairs": 639,
+  "extended_signed_carriers": 1278,
+  "extended_prefix_dimension": 7197696,
+  "new_band_dimension": 180224,
+  "rounded_error_bound": "11/4",
+  "remaining_if_all_pass": 149359,
+  "remaining_interval": [
+    641,
+    149999
+  ],
+  "chord_boundary_controls": [
+    "0",
+    "1/3",
+    "5/12",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "interpretation": "algebraic invariants only; original complete native terminal receipts required before acceptance"
+}

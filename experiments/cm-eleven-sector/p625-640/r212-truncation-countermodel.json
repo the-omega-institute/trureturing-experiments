@@ -1,0 +1,101 @@
+{
+  "status": "pass",
+  "scope": "abstract exact truncation obstruction; not a CM witness",
+  "denominator": 4096,
+  "Q": [
+    [
+      "3/128",
+      "1/128"
+    ],
+    [
+      "1/128",
+      "1/128"
+    ]
+  ],
+  "scaled_square": [
+    [
+      "5/2",
+      "1"
+    ],
+    [
+      "1",
+      "1/2"
+    ]
+  ],
+  "truncated_square": [
+    [
+      "2",
+      "1"
+    ],
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "witness": [
+    "1",
+    "-3"
+  ],
+  "negative_quadratic": "-4",
+  "Q_squared_positive_definite": true,
+  "R_hermitian": true,
+  "R_positive_semidefinite": false,
+  "component_error_strictly_below": "1/4096",
+  "arbitrarily_fine_square_denominators": [
+    {
+      "s": 1,
+      "E": 1,
+      "operator_error": "1/2",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 2,
+      "E": 4,
+      "operator_error": "1/8",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 4,
+      "E": 16,
+      "operator_error": "1/32",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 8,
+      "E": 64,
+      "operator_error": "1/128",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 16,
+      "E": 256,
+      "operator_error": "1/512",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 32,
+      "E": 1024,
+      "operator_error": "1/2048",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 64,
+      "E": 4096,
+      "operator_error": "1/8192",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 128,
+      "E": 16384,
+      "operator_error": "1/32768",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    },
+    {
+      "s": 1024,
+      "E": 1048576,
+      "operator_error": "1/2097152",
+      "negative_eigenvalue_scaled": "1-sqrt(2)"
+    }
+  ],
+  "source_sha256": "d0a2a26b380aa2e65f78c1272a1853c60cb4eb7fd16fad5d0e846ff18b2788a1"
+}
