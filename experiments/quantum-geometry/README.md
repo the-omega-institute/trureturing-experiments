@@ -56,6 +56,14 @@ The python-flint 0.9.0 replay generates candidates using a primorial divisor bou
 
 On the 1024 totient candidates, three arithmetic readings identify the parent with errors at most $2^{-21}$ per reading. The tighter table of 54 needs only $2^{-17}$. The replay certifies both closest adjacent pairs with Arb. For a reader that can see each gate as it arrives, it also constructs 64 fixed permutations for each table and runs all three gates of every candidate word. Each candidate reaches a distinct state in a register of exactly the table size. If every word outside the table must produce a rejection, the minimum dimensions rise to 2078 and 150, respectively. The program derives the lower bounds from live prefixes and verifies the matching constructions on all 262144 gate words. [Three-reading reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7432797200) · [Register construction and minimum dimensions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433035238) · [Recognizing the whole layer](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433106773)
 
+To identify the parent with one arithmetic reading at a depth chosen in advance, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-single-candidate-probe.py
+~~~
+
+A 65-bit fractional reading identifies 332640 in the whole three-frame layer. When the parent is already known to belong to a candidate table, the most noise-tolerant depth is 28 for the 54-entry table and 694 for the 1024-entry table. The replay certifies the nearest readings at both depths, excludes every competing integer depth with interval arithmetic, and bounds each infinite tail with one pair of parents. [Single-reading proof, precision and optimal radii](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433269261)
+
 For the minimum Robin margin over all depth-20 addresses and all their zero-gate extensions, run
 
 ~~~sh
