@@ -22,7 +22,7 @@ The verifier rebuilds the normalized spinors and Clebsch–Gordan projections wi
 
 ## Fifteen reference qubits with eight preparation labels
 
-Each preparation label names one cube vertex. Its reader serves the fifteen ordered addresses incident to that vertex, counting its diagonal address once. Choosing the eight labels uniformly makes the success probability at least $19600/34448733$ for every address, with zero wrong reports. This certifies an achievable rate. The optimum at fifteen qubits remains open. [Construction and reference matrices](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
+Each preparation label names one cube vertex. Its reader serves the fifteen ordered addresses incident to that vertex, counting its diagonal address once. Choosing the eight labels uniformly makes the success probability at least $19600/34448733$ for every address, with zero wrong reports. This construction gives an initial achievable rate. The eight-label and unrestricted-label certificates below give sharper bounds on the two optima. [Construction and reference matrices](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436753196)
 
 With Python 3, python-flint 0.8.0 and SymPy 1.14.0 installed, run
 
