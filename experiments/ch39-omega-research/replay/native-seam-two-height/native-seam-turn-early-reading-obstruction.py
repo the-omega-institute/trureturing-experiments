@@ -1,5 +1,6 @@
-"""Verify an exact two-query collision for first remaining times in [.3343, .46918]."""
+"""Verify exact common-duration collisions for specified first-time intervals."""
 
+from argparse import ArgumentParser
 from fractions import Fraction
 
 from flint import arb, ctx
@@ -15,7 +16,8 @@ def polynomial(x):
     return 2*x**3 + x*x + 2*x - 1
 
 
-def check():
+def check(report_value, boundaries, *, second_on_tail=False, extra_first_position=False,
+          ratio_value=Fraction(159, 25)):
     ctx.prec = 220
     low, high = Fraction(376, 1000), Fraction(377, 1000)
     assert polynomial(low) < 0 < polynomial(high)
@@ -56,13 +58,27 @@ def check():
     def tail_match(angle):
         return (alpha - ((tail_center-shallow_tail(angle))/tail_amplitude).acos()) / 2
 
-    ratio, duration, report = arb(159)/25, arb(21)/25, -arb(789)/2000
+    ratio, duration, report = exact(ratio_value), arb(21)/25, exact(report_value)
     first_shallow = shallow_inverse(report)
-    first_front = short - ((report-front_center)/(1-front_center)).acos()/2
+    if second_on_tail:
+        phase = arb.atan2(shallow_sine, -shallow_center)
+        alternative = arb.pi() - phase - first_shallow
+        assert 0 < first_shallow < alternative < beta
+        assert (shallow_tail(alternative) - report).contains(0)
+    else:
+        alternative = short - ((report-front_center)/(1-front_center)).acos()/2
+        assert 0 < first_shallow < beta < alternative < short
+        assert (front(short-alternative) - report).contains(0)
     first_long = alpha + first_shallow
-    assert 0 < first_shallow < beta < first_front < short
     assert (shallow_tail(first_shallow) - report).contains(0)
-    assert (front(short-first_front) - report).contains(0)
+    long_positions = (first_long,)
+    low_time_long_position = first_long
+    if extra_first_position:
+        assert -depth < report < 0
+        low_time_long_position = alpha - tail_match(first_shallow)
+        assert max(alpha/2, first_shallow) < low_time_long_position < alpha
+        assert (long_tail(low_time_long_position) - report).contains(0)
+        long_positions += (low_time_long_position,)
 
     equal_slope_height = ((tail_square-shallow_square+shallow_center**2-tail_center**2)
                           / (2*(shallow_center-tail_center)))
@@ -72,7 +88,8 @@ def check():
     assert shallow_center < -depth < equal_slope_height < 0 < tail_center
     assert 0 < equal_slope_angle < last_shallow and maximum_lag > 0
     assert tail_sine/shallow_sine < ratio
-    middle_start, middle_end = Fraction(2, 25), Fraction(111, 500)
+    middle_start = Fraction(1, 50) if extra_first_position else Fraction(2, 25)
+    middle_end = Fraction(111, 500)
     small = exact(middle_start)
     tail_at_small = tail_match(small)
     assert small < last_shallow and small < alpha/2
@@ -84,7 +101,7 @@ def check():
     long_legs = ((arb(0), alpha, long_tail),
                  (alpha, short, lambda angle: shallow_tail(angle-alpha)),
                  (short, long, lambda angle: front(long-angle)))
-    short_positions = (first_shallow, first_front)
+    short_positions = (first_shallow, alternative)
     visited = 0
     worst = arb(1)
 
@@ -106,8 +123,10 @@ def check():
     def cover_middle(first_lo, first_hi, left, right, depth=0):
         nonlocal visited, worst
         second_lo, second_hi = exact(left), exact(right)
-        long_range = attainable(first_long, long_legs, first_lo, first_hi, second_lo, second_hi)
-        if long_range is not None:
+        for long_position in long_positions:
+            long_range = attainable(long_position, long_legs, first_lo, first_hi, second_lo, second_hi)
+            if long_range is None:
+                continue
             for position in short_positions:
                 short_range = attainable(position, short_legs, first_lo, first_hi, second_lo, second_hi)
                 if short_range is None:
@@ -123,27 +142,69 @@ def check():
         cover_middle(first_lo, first_hi, left, midpoint, depth+1)
         cover_middle(first_lo, first_hi, midpoint, right, depth+1)
 
-    boundaries = [
-        Fraction(value, 10000)
-        for value in (3343, 3346, 3350, 3355, 3360, 3380, 3400, 3500,
-                      3700, 3900, 4100, 4400, 4600)
-    ] + [Fraction(23459, 50000)]
     for left, right in zip(boundaries, boundaries[1:]):
         first_lo, first_hi = exact(left), exact(right)
         first_interval = first_lo.union(first_hi)
-        for length, angle in ((short, first_shallow), (short, first_front), (long, first_long)):
+        positions = ((short, first_shallow), (short, alternative))
+        positions += tuple((long, position) for position in long_positions)
+        for length, angle in positions:
             assert first_interval < angle < ratio*first_interval
             assert duration-first_interval < length-angle < ratio*(duration-first_interval)
         # The tail map matches equal heights through the low second-time interval.
-        assert first_long-ratio*first_lo+(ratio-1)*small < 0
-        assert maximum_lag < first_shallow-first_hi
-        assert max(small, tail_at_small) < first_long-first_hi
+        assert low_time_long_position-ratio*first_lo+(ratio-1)*small < 0
+        lag_bound = (tail_sine/shallow_sine - 1)*small if extra_first_position else maximum_lag
+        assert lag_bound < first_shallow-first_hi
+        assert max(small, tail_at_small) < low_time_long_position-first_hi
         # Identical prefix angles match heights from the high cutoff through the first reading.
         assert first_shallow > first_hi and first_long < ratio*first_lo
         cover_middle(first_lo, first_hi, middle_start, middle_end)
-    print(f"PASS through all first times [{boundaries[0]}, {boundaries[-1]}] at duration 21/25 and ratio 159/25.")
-    print(f"Report -789/2000. {visited} middle rectangles with strict inner overlap at least {worst}.")
+    print(f"PASS through all first times [{boundaries[0]}, {boundaries[-1]}] at duration 21/25 and ratio {ratio_value}.")
+    print(f"Report {report_value}. {visited} middle rectangles with strict inner overlap at least {worst}.")
+    return visited, worst
+
+
+def close_first_time_gap():
+    ratio = Fraction(6367, 1000)
+    # All endpoints and heights are specified in millionths.
+    groups = (
+        (333750, 333780, -273270),
+        (333780, 333790, -273275),
+        (333790, 333810, -394350),
+        (333810, 333840, -394500),
+        (333840, 333860, -394650),
+        (333860, 333900, -394800),
+        (333900, 333940, -395000),
+        (333940, 334300, -395200),
+    )
+    assert groups[0][0] == 333750 and groups[-1][1] == 334300
+    assert all(a[1] == b[0] for a, b in zip(groups, groups[1:]))
+    rectangles, minimum = 0, arb(1)
+    for left, right, report in groups:
+        assert left < right and (right-left) % 10 == 0
+        boundaries = [Fraction(value, 10**6) for value in range(left, right+1, 10)]
+        count, overlap = check(Fraction(report, 10**6), boundaries, ratio_value=ratio,
+                               extra_first_position=report >= -273275)
+        rectangles += count
+        minimum = min(minimum, overlap)
+    print(f"PASS the full first-time gap [267/800, 3343/10000] in {rectangles} rectangles.")
+    print(f"Minimum certified exact-height overlap {minimum}.")
 
 
 if __name__ == "__main__":
-    check()
+    parser = ArgumentParser()
+    parser.add_argument("--extend", action="store_true")
+    parser.add_argument("--close-gap", action="store_true")
+    args = parser.parse_args()
+    original = [Fraction(value, 10000) for value in
+                (3343, 3346, 3350, 3355, 3360, 3380, 3400, 3500,
+                 3700, 3900, 4100, 4400, 4600)] + [Fraction(23459, 50000)]
+    check(Fraction(-789, 2000), original)
+    if args.close_gap:
+        close_first_time_gap()
+    if args.extend:
+        middle = [Fraction(469, 1000), Fraction(139, 250)]
+        earliest = [Fraction(111, 200), Fraction(121, 200)]
+        assert middle[0] <= original[-1] and earliest[0] <= middle[-1]
+        check(Fraction(-13, 20), middle)
+        check(Fraction(-73601, 100000), earliest, second_on_tail=True)
+        print("PASS union of the first-time intervals [3343/10000, 121/200].")
