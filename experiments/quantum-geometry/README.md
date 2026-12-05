@@ -60,7 +60,7 @@ To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\e
 python3 experiments/quantum-geometry/replay/robin-mirrored-hurwitz.py
 ~~~
 
-The replay verifies the two operator support sizes (32 and 98 for every $\ell\ge3$), their limiting probabilities, and the exact total variation distances from the uniform law on all 288 operators. For $\ell=3$ it checks all 4096 parents in either family and bounds the infinite tail on every ray. Both minima occur one zero frame after the parent. [Finite group and interval certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434078697) · [Unconditional limiting minimum](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434047190)
+The replay verifies the two operator support sizes (32 and 98 for every $\ell\ge3$), their limiting probabilities, and the exact total variation distances from the uniform law on all 288 operators. For $\ell=3$ it checks all 4096 parents in either family and bounds the infinite tail on every ray. Both minima occur one zero frame after the parent. At depths 7 and 8 the program also folds blocks of three frames in both directions. It verifies all 64 and 4096 passing parents, covering 16 and 32 signed operators respectively. [Square-root block filter and minimum margins](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434134179) · [Finite group and interval certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434078697) · [Unconditional limiting minimum](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434047190)
 
 To generate the two Robin ray dictionaries for depth three, run
 
