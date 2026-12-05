@@ -100,6 +100,62 @@ def check_constant_words(indices):
     return [k for _, k in minima]
 
 
+def check_two_query_dual(gates, depths):
+    # A purified two-query strategy has output components indexed by a,
+    # sum_{b,c,d} U[a,b] U[c,d] z[b,c,d]. Track the real symmetric
+    # part of the Gram matrix of z and of the first input density matrix.
+    data = Path(__file__).with_name("robin-two-query-dual.txt").read_text()
+    weights = {}
+    for line in data.splitlines():
+        index, value = map(int, line.split())
+        assert 0 <= index <= 1016 and index not in weights and value
+        weights[index] = value
+    assert len(weights) == 234 and weights[1016] == 10
+    features = []
+    for gate in gates:
+        output_rows = []
+        for a in range(4):
+            row = []
+            for b, c, d in product(range(4), repeat=3):
+                value = int(gate[a, b] * gate[c, d])
+                if value:
+                    row.append((16*b + 4*c + d, value))
+            output_rows.append(row)
+        features.append(output_rows)
+
+    gram, density = Counter(), Counter()
+    row_id = 0
+    for i in range(64):
+        for j in range(i):
+            if depths[i] == depths[j]:
+                continue
+            weight = weights.get(row_id, 0)
+            if weight:
+                for left, right in zip(features[i], features[j]):
+                    for k, first in left:
+                        for l, second in right:
+                            gram[min(k, l), max(k, l)] += weight * first * second
+            row_id += 1
+    assert row_id == 880
+    # Gates are 4U, so the overlaps above represent 256 times each
+    # original equation. Use the same scale for the causality constraints.
+    for h, k in combinations_with_replacement(range(16), 2):
+        weight = 256 * weights.get(row_id, 0)
+        for b in range(4):
+            gram[16*b + h, 16*b + k] += weight
+        if h // 4 == k // 4:
+            density[h % 4, k % 4] -= weight
+        row_id += 1
+    assert row_id == 1016
+    for d in range(4):
+        density[d, d] += 256 * weights[row_id]
+    assert not any(gram.values()) and not any(density.values())
+    pair_weight = sum(abs(v) for k, v in weights.items() if k < 880)
+    assert Fraction(weights[row_id], pair_weight) == Fraction(5, 153)
+    print("Two adaptive queries: 234 integer weights cancel all 2090 coefficients; "
+          "the unscaled right side is 10. Some cross-depth overlap is at least 5/153")
+
+
 def check_parallel_probes(gates, depths):
     # In a constant word (d,d,d), each slot receives the same gate U_d.
     # Every integer relative matrix below is 16 times U_a^T U_b.
@@ -410,6 +466,7 @@ def main():
     check_phase_readers(gates)
     depths = check_constant_words(indices)
     check_parallel_probes(gates, depths)
+    check_two_query_dual(gates, depths)
     check_hoggar_labels()
     check_real_labels()
 
