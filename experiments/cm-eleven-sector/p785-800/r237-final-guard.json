@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "book_check_exit_code": 0,
+  "scientific_stage_exits": [
+    0,
+    0,
+    0
+  ],
+  "unchanged_book_inputs": 411,
+  "baseline_carriers": 783,
+  "new_carriers": 16,
+  "minimum_carrier": 785,
+  "band_floor": "33781153922639/5376000000000",
+  "display_floor": "25/4",
+  "prefix_floor": "7312209438161/8601600000000",
+  "prefix_dimension": 8999936,
+  "Hermitian_rounding_diagnostics": 1024,
+  "owned_temporary_matrices_and_binaries_removed": true,
+  "worktree_clean": true,
+  "worktree_retained_for_continuing_lane": true,
+  "lean_verification": false,
+  "independent_complete_audit": false,
+  "source_sha256": "ab86c494cacded3185f349cc7ecde08f83cd59e2827667255cb0399b76b736c6"
+}

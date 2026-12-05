@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "old_weakest": 785,
+  "new_weakest": 785,
+  "conservative_mixed_floor": "134320668424931/21504000000000",
+  "refined_mixed_floor": "33781153922639/5376000000000",
+  "old_deficit_below_25_over_4": "79331575069/21504000000000",
+  "refined_margin_above_25_over_4": "181153922639/5376000000000",
+  "exact_rounding_gain": "19601/524288",
+  "previous_weakest": 771,
+  "previous_mixed_floor": "54579025884647/8601600000000",
+  "Gamma_increase": "1124709/31250000",
+  "arithmetic_increase": "83379/1048576",
+  "new_floor_minus_previous": "-125995144863/2048000000000"
+}

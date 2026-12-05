@@ -1,0 +1,17 @@
+{
+  "command": [
+    "gh",
+    "pr",
+    "merge",
+    "8072",
+    "--repo",
+    "the-omega-institute/trureturing-books",
+    "--squash",
+    "--delete-branch",
+    "--match-head-commit",
+    "90f56f9380ecde030fe5943a789b6eee680c0dcb"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

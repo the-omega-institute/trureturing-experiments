@@ -1,0 +1,70 @@
+[
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-coefficients.py",
+    "source_sha256": "a15c9e2d6e4c32d84898554ca60462bdec26289f4a9d0d6890921eee0bb2d585",
+    "output": "r237-coefficients.py",
+    "output_sha256": "be51d491b26cfcaf6757a5012a6f5936a9fcd24d06f053d44464f39833646035"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-square-check.py",
+    "source_sha256": "17bbce5e2e913957b9f3b2afc7a35425dad7b99e89fa5f6debdd8b122ba24aae",
+    "output": "r237-square-check.py",
+    "output_sha256": "094f6a38f641981022555370e8672b7e31596588ede8102a11bccaa798a2379f"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-fourth-check.py",
+    "source_sha256": "e7e391715c071c9827860312476e5248e6fcdbd92cfcccf95d778f340f0d6161",
+    "output": "r237-fourth-check.py",
+    "output_sha256": "3a22e5a6b48c2ed217f862bfd0d1e9cae568dd7d34b4e726ee50b195ddbb47c8"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-block-square.cpp",
+    "source_sha256": "576b76ec8206f0bf03feb45f9d36708bd5c7ec365a01880b2a8f30e1e7a5b975",
+    "output": "r237-block-square.cpp",
+    "output_sha256": "911478bf4bd6df071d2893f60d6a4afa1eef8f86062e72b8f99ff3f516b42319"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-fourth-power.cpp",
+    "source_sha256": "0ab985b49945baba441f1e7b31388afa4d3f72c5aee4b6cede9c9f9989cf5a04",
+    "output": "r237-fourth-power.cpp",
+    "output_sha256": "2e3d4a67b9eec6d2983515be79be7d459624ac5049bd32614345e8caaa6a30e7"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-compute-run.py",
+    "source_sha256": "10ca7acc566d77afd3edcfc383faae6d956f2eb9a4651f6065c10f66f59076d2",
+    "output": "r237-compute-run.py",
+    "output_sha256": "809ed73dfadb5e4313a2c09be7003c7e69cbd5dd8a9ce53188c7da062912db12"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-fixed-thresholds.py",
+    "source_sha256": "6ac2b8536a9822e60a4242b38207a54581e55ccfbc0d5c7eead424cddfe46c96",
+    "output": "r237-fixed-thresholds.py",
+    "output_sha256": "860d0e03f10a97014532c85d27a6a80e63e99ff886b4ac42fa9109cefeca01f4"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-independent-Gamma.py",
+    "source_sha256": "2d54c3aa7e8224f65ddc545309f5ecd61778f305d92c36df7d3475572bb23fa5",
+    "output": "r237-independent-Gamma.py",
+    "output_sha256": "f7f68a457917abe7b9625e2d72639cf0117d23840b683822cf1b7c9f27b8682c"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-acceptance.py",
+    "source_sha256": "375f3bece6e528928d35716a7b3728e3dcd93d94fb2cf6af575e5e9ca93b3272",
+    "output": "r237-acceptance.py",
+    "output_sha256": "4e84a182b79c8f515d163316f80dbbbade25dc4312229525a45203207119c55e",
+    "parameter_only_sha256": "523db7415de86424ef6ae7256a12795b6305d067ae1dc43e82c0fb430cc68575",
+    "additional_change": "Retain old consumer and derive the diagonal-aware Hermitian truncation bound (99*n-29)/(70*E), with adjacent-square ceilings and unchanged coefficient error."
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r235-book-check-run.py",
+    "source_sha256": "b9074e08812921dcee54ea9139e00d31cde3e3ed5f19b2d42c076f29ecdf79a5",
+    "output": "r237-book-check-run.py",
+    "output_sha256": "71f74f4a2d4c4253f3a134bb42da37ea796b07eae5b8169022c23739e001e8b3"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r235-evidence/r85-complete-integrals.py",
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "output": "r85-complete-integrals.py",
+    "output_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  }
+]

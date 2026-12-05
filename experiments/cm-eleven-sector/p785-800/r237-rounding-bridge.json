@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "exact_Hermitian_square_cases": 1024,
+  "odd_truncation_cases": 4001,
+  "non_Hermitian_diagonal_counterexample": "(9+9i)/10: component truncation at E=1 leaves squared modulus 81/50 > 1",
+  "chord_square_gap": "1/4900",
+  "old_squared_norm_rounding": "11/4",
+  "new_squared_norm_rounding": "557539/286720",
+  "exact_debit_reduction": "230941/286720",
+  "consumer": "D^2*(70*r+99*n-29) <= 70*E*k^2; C=k/D+delta",
+  "source_sha256": "473de1165fdf0a16ba4c7c1f6508e8aea5ce05a18d83e2dd665dbd56c8fdc42e",
+  "lean_verification": false,
+  "independent_complete_audit": false
+}

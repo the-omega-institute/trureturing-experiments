@@ -1,0 +1,14 @@
+{
+  "original_target": "2057305236341/409600000000",
+  "n": 5632,
+  "E": 4096,
+  "D": 1048576,
+  "coefficient_error": "58443/524288",
+  "old_squared_rounding": "11/4",
+  "new_squared_rounding": "557539/286720",
+  "integer_consumer": "D^2*(70*r+99*n-29) <= 70*E*k^2",
+  "proof": "Hermitian error: real diagonal <1/E, every off-diagonal modulus <99/(70E), row norm bound and C*-identity.",
+  "fixed_before_reading_new_norm_receipts": true,
+  "unix_time": 1796477738.611379,
+  "bridge_source_sha256": "473de1165fdf0a16ba4c7c1f6508e8aea5ce05a18d83e2dd665dbd56c8fdc42e"
+}

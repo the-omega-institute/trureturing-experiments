@@ -1,0 +1,17 @@
+{
+  "command": [
+    "gh",
+    "pr",
+    "merge",
+    "847",
+    "--repo",
+    "the-omega-institute/trureturing-experiments",
+    "--squash",
+    "--delete-branch",
+    "--match-head-commit",
+    "f964039cb304157bec7f1b6c92d77936810bdcd1"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

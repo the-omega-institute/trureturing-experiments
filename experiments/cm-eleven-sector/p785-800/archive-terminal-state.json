@@ -1,0 +1,60 @@
+{
+  "headRefOid": "f964039cb304157bec7f1b6c92d77936810bdcd1",
+  "mergeCommit": {
+    "oid": "8ebf33e4abc5b60a18b4efe75010c93093c3afeb"
+  },
+  "number": 847,
+  "state": "MERGED",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T13:08:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47523223426/job/145683932266",
+      "name": "Analyze (c-cpp)",
+      "startedAt": "2026-12-05T13:06:55Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T13:06:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47523226941/job/145683939605",
+      "name": "External PR member approval",
+      "startedAt": "2026-12-05T13:06:56Z",
+      "status": "COMPLETED",
+      "workflowName": "External PR member approval"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T13:08:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47523223426/job/145683932587",
+      "name": "Analyze (javascript-typescript)",
+      "startedAt": "2026-12-05T13:06:55Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T13:17:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/actions/runs/47523223426/job/145683932570",
+      "name": "Analyze (python)",
+      "startedAt": "2026-12-05T13:06:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T13:07:53Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-experiments/runs/145684196507",
+      "name": "CodeQL",
+      "startedAt": "2026-12-05T13:07:50Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ]
+}
