@@ -91,3 +91,24 @@ for b in (1, 4, 7):
 
 assert g * g / upper > arb(722602177) / 10**12
 assert g * g / lower < arb(722602254) / 10**12
+
+# Bound the supporting price of each off-diagonal class at the exact optimum.
+# One percent more demand for just that class has the following feasible cost.
+bumped = json.loads(
+    Path(__file__).with_name("increased_demand_witness.json").read_text()
+)
+assert lower > arb(7968) / 10
+for class_id, other_vertices, count in [
+    (1, (1, 2, 3), 24),
+    (2, (4, 5, 6), 24),
+    (3, (7,), 8),
+]:
+    witness = dict(w, **bumped[str(class_id)])
+    fraction = arb(witness["eta"]) / witness["star_scale"]
+    assert 0 <= fraction <= 1
+    indices = [i for i, target in enumerate(targets) if max(target) in other_vertices]
+    star, _ = star_budget(witness, top, Z, fraction, indices)
+    bumped_cost = 4 * (star + 2 * fraction * C)
+    charge_bound = (bumped_cost - arb(7968) / 10) * 100 / count
+    assert charge_bound < 16
+    print("distance class", class_id, "supporting charge <", charge_bound.upper())
