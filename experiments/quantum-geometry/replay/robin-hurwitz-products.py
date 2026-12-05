@@ -99,6 +99,16 @@ def check_hoggar_labels():
           "delayed forced 1/2 + sqrt(2)/3, fixed conjugate measurement forced 13/18")
 
 
+def check_real_labels():
+    # First sign +1 identifies a real line; even parity leaves 64 lines.
+    rows = [(1, *signs) for signs in product((1, -1), repeat=7) if signs.count(-1) % 2 == 0]
+    gram = fmpz_mat(rows) * fmpz_mat(rows).transpose()
+    assert len(rows) == 64 and all(gram[i, i] == 8 for i in range(64))
+    counts = Counter(abs(int(gram[i, j])) for i, j in combinations(range(64), 2))
+    assert counts == {0: 1120, 4: 896}
+    print("64 real sign lines: 1120 orthogonal pairs, 896 pairs of overlap 1/2")
+
+
 def check_phase_readers(gates):
     # Trace the actual zero-gate orbit on the three quaternion basis axes.
     axes = [fmpz_mat([[int(i == j)] for i in range(4)]) for j in (1, 2, 3)]
@@ -206,6 +216,7 @@ def main():
     check_phase_readers(gates)
     check_constant_words(indices)
     check_hoggar_labels()
+    check_real_labels()
 
 
 if __name__ == "__main__":
