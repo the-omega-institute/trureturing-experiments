@@ -108,6 +108,40 @@ def check_controls():
     print(f"Bell at eta={eta}: budget=20/49, least PT eigenvalue={Fraction(-3, scale)}")
 
 
+def check_controlled_populations():
+    # Numerator of I ⊗ (3Z + 4X)/5 ⊗ I in computational basis order.
+    second_bit = 2
+    gate = [[0] * SIZE for _ in range(SIZE)]
+    for i, row in enumerate(gate):
+        row[i] = -3 if i & second_bit else 3
+        row[i ^ second_bit] = 4
+
+    readings = Counter()
+    for seed in product((-1, 1), repeat=SIZE):
+        matrix, scale = pinched_matrix(seed, Fraction(1, 2))
+        populations = []
+        for i, row in enumerate(gate):
+            numerator = sum(row[j] * matrix[j][k] * row[k]
+                            for j in range(SIZE) for k in range(SIZE))
+            population = Fraction(numerator, 25 * scale)
+            orientation = -1 if i & second_bit else 1
+            expected = Fraction(1, 8) + orientation * Fraction(3, 50) * seed[i] * seed[i ^ second_bit]
+            assert population == expected, (seed, i)
+            populations.append(population)
+        assert sum(populations) == 1
+        assert sum((p - Fraction(1, 8))**2 for p in populations) == Fraction(18, 625)
+        bit_zero = sum(p for i, p in enumerate(populations) if not i & second_bit)
+        readings[bit_zero] += 1
+        if seed == (1,) * 8:
+            assert bit_zero == Fraction(37, 50)
+        if seed == (1,) * 6 + (-1,) * 2:
+            assert bit_zero == Fraction(1, 2)
+
+    assert readings == {Fraction(13, 50): 16, Fraction(19, 50): 64, Fraction(1, 2): 96,
+                        Fraction(31, 50): 64, Fraction(37, 50): 16}
+    print("Post-control P(second bit = 0):", {str(p): readings[p] for p in sorted(readings)})
+
+
 def main():
     expected_counts = {
         Fraction(0): 224, Fraction(1, 2): 224,
@@ -122,6 +156,7 @@ def main():
     for eta, count in counts.items():
         print(f"eta={eta}: {count}/256 NPT")
     check_controls()
+    check_controlled_populations()
 
 
 if __name__ == "__main__":
