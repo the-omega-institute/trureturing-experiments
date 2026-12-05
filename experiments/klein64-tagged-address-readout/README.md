@@ -1,5 +1,7 @@
 # Zero-error readout of 64 ordered addresses
 
+For the sixteen-qubit spin-sector bound, run `python3 experiments/klein64-tagged-address-readout/singlet_bound.py` with SymPy. Two independent eight-qubit readers reach 25/39204 on each address. The program certifies a strict upper bound of 1120/1770093 when all reports come from total spin zero. It constructs both the reciprocal frame and its Casimir projectors in rational coordinates and verifies the dual witness by exact trace inequalities. [Proof of the spin-one requirement](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436608559)
+
 Each of two cube vertices supplies seven identical signal qubits. All signals and a fourteen-qubit reference undergo one common unknown rotation. The reader sees the preparation label and can abstain. This experiment calculates the sharp probability guaranteed to every ordered address with zero wrong reports. [Model and proof](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436430289)
 
 From the repository root run
