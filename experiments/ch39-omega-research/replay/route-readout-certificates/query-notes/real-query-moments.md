@@ -15,3 +15,21 @@ $$
 Let $K=\sum p(s,t)R_s\otimes R_t$ and $D=K-K^2$. A pure real density differs from $I/4$ by a matrix of Frobenius norm $\sqrt3/2$. On a four-by-four output the trace norm is at most twice the Frobenius norm. The Helstrom advantage is therefore at most $\sqrt3\|D\|_2/4$. The replay encloses $\|D\|_2$ strictly below $6861/10^6$ using exact rational positive definiteness of $u^2I-D^\top D$, giving the stated upper bound. Preparing the ray $e_2$ and measuring the projector onto $e_0$ gives advantage $182469/100000000$ exactly: for a ray $q$ let $x(q)_{ij}=q^\top T_{ij} q/(q^\top q)$. The difference of the two outcome probabilities for the projector onto $r$ is $x(r)^\top D x(q)/4$; its absolute half is the achievable advantage. Arbitrary real mixed input states cannot exceed the stated upper bound by convexity.
 
 Run `python3 real-query-moments.py` to check the masks and the nine-element basis. Running `python3 real-query-finite.py zeros1` with python-flint and the Odlyzko table checks the histogram, the cap, and the exact witness. The table digest, precision, and radius are enforced by the first script.
+
+## Allowing complex signal phases without an external reference
+
+At the ordered Landau scale the full hierarchy of probe preparations has an explicit interpolation. For a nonzero complex quaternion coordinate vector $q$, define
+$$
+C(q)=\frac{|\sum_{\mu=0}^3 q_\mu^2|}{\sum_{\mu=0}^3|q_\mu|^2}.
+$$
+Fix the value $C$ and optimize over the input orientation and the output measurement, allowing an ordinary complex four-level signal and no external reference. Under the randomized Fejér protocol, arbitrary fixed comparison depth $d\ge2$ gives leading advantage on the $N(H)/H$ scale
+$$
+\sqrt{1-C^2}\,\frac{\max_{p,i}|\lambda_{p,i}|}{8}
+\quad\hbox{with}\quad
+0.02259854933511964<\frac{\max_{p,i}|\lambda_{p,i}|}{8}<0.02259854933511966 .
+$$
+Here the $\lambda_{p,i}$ are the marginal eigenvalues in the [unrestricted quantum calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/683458201b86366c326bea58a53b4e537ce9b53d/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-landau-advantage.md). The maximum over all complex signal states occurs at $C=0$. Real rays have $C=1$. The unrestricted coefficient using a signal/reference is about $0.03077705754$.
+
+Map the four-dimensional complex signal to two qubits by vectorizing $Q=(q_0 I-i\sum_{j=1}^3q_j\sigma_j)/\sqrt{2\sum |q_\mu|^2}$, where the $\sigma_j$ are Pauli matrices. This is unitary as a change of basis. The bilateral gate acts separately on the two virtual qubits, up to a fixed conjugation convention on the right. Both reduced Bloch vectors $v,w$ of a pure signal have length $\sqrt{1-4|\det Q|^2}=\sqrt{1-C^2}$. Left and right changes of basis orient them independently at fixed length. Under uniform sampling each marginal channel maps traceless matrices to zero. Landau's six surviving marginal modes perturb the real Bloch matrices by $M_p$, whose diagonal entries vanish and whose off-diagonal entries are $b_p(m_i\mathbin{\rm xor}m_j)/2$ on the pure-axis indices. Reflection eliminates the antisymmetric contributions. Thus $\|M_p\|_2=\max_i|\lambda_{p,i}|/2$. Conjugation conventions preserve these singular values.
+
+The scaled depth-output difference has leading matrix $((M_2v)\cdot\sigma\otimes I+I\otimes (M_3w)\cdot\sigma)/4$. The two terms commute, giving eigenvalues $(\pm|M_2v|\pm|M_3w|)/4$. Their absolute sum equals $\max(|M_2v|,|M_3w|)$. Dividing by four for equal-prior discrimination, then aligning the dominant marginal with a top singular vector, gives the formula. Compactness and finite-dimensional norm convergence justify optimizing before taking the height limit. A product of the two virtual qubits is a four-level signal state and needs no separate reference. Convexity bounds every mixed signal by the maximum over pure signals. The distinction between virtual factorization and an external reference is essential for interpreting the three coefficients.
