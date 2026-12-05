@@ -2,6 +2,7 @@
 
 Run "python3 robin-two-frame-test.py 5042". A positive lower bound on the
 reported gain certifies negative Robin margins at both displayed frames.
+With --endpoint-frame K, enclose R(64**K * n) directly from n and K.
 """
 
 import argparse
@@ -82,10 +83,11 @@ def odd_ratio_lower_bound(n, blocks):
     return ratio
 
 
-def odd_ratio_bounds(n):
-    """Bound D(odd(n)) after trial division up to b*ceil(sqrt(b)), b=bit length."""
-    length = n.bit_length()
-    cutoff = length * (1 + isqrt(length - 1))
+def odd_ratio_bounds(n, cutoff=None):
+    """Bound D(odd(n)) by trial division, retaining a bound for the cofactor."""
+    if cutoff is None:
+        length = n.bit_length()
+        cutoff = length * (1 + isqrt(length - 1))
     remaining = n // (n & -n)
     ratio = Fraction(1)
     base = 3
@@ -106,6 +108,41 @@ def odd_ratio_bounds(n):
     count = (remaining.bit_length() - 1) // (cutoff.bit_length() - 1)
     high = ratio * Fraction(cutoff + 1, cutoff)**count
     return low, high
+
+
+def endpoint_margin(n, k, bits):
+    """Enclose R(64**k * n) within 2**(-bits) using only the input bit lengths and 2**bits."""
+    if type(n) is not int or n < 1 or type(k) is not int or k < 0:
+        raise ValueError("expected a positive parent and a nonnegative frame")
+    if type(bits) is not int or bits < 0:
+        raise ValueError("expected nonnegative accuracy bits")
+    if k < 3 and (n << (6 * k)) <= 5040:
+        raise ValueError("the endpoint must exceed 5040")
+
+    length = n.bit_length()
+    odd_lo, odd_hi = odd_ratio_bounds(n, (length + 2)**2 << (bits + 5))
+    exponent = (n & -n).bit_length() - 1 + 6*k
+    if exponent >= bits + length.bit_length() + 4:
+        # D(odd(n)) < length + 1, so the entire dyadic correction is tiny.
+        ratio_lo = 2 * odd_lo - Fraction(1, 1 << (bits + 4))
+        ratio_hi = 2 * odd_hi
+    else:
+        factor = 2 - Fraction(1, 1 << exponent)
+        ratio_lo, ratio_hi = factor * odd_lo, factor * odd_hi
+
+    tolerance = Fraction(1, 1 << bits)
+    precision = bits + (length + (k + 1).bit_length()).bit_length() + 8
+    while True:
+        c_lo, c_hi = robin_constant(precision)
+        n_lo, n_hi = log_bounds(Fraction(n), precision)
+        h_lo, h_hi = log_bounds(Fraction(64), precision)
+        # Only the logarithm of the represented integer is ever formed.
+        ruler_lo = c_lo * log_bounds(n_lo + k*h_lo, precision)[0]
+        ruler_hi = c_hi * log_bounds(n_hi + k*h_hi, precision)[1]
+        low, high = dyadic_enclosure(ruler_lo - ratio_hi, ruler_hi - ratio_lo, bits + 4)
+        if high - low <= tolerance:
+            return low, high
+        precision *= 2
 
 
 def compare(n, blocks=None):
@@ -134,14 +171,41 @@ def compare(n, blocks=None):
     return k, status, (low, high)
 
 
+def decimal_or_binary(word):
+    base = 2 if word.lstrip("+-").lower().startswith("0b") else 10
+    return int(word, base)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("n", type=int)
+    parser.add_argument("n", type=decimal_or_binary)
     parser.add_argument(
         "--odd-block", nargs=2, type=int, action="append", metavar=("BASE", "EXP"),
         help="use powers dividing the odd part to certify a lower bound without factoring",
     )
+    parser.add_argument("--endpoint-frame", type=decimal_or_binary, metavar="K",
+                        help="enclose the absolute margin at frame K (decimal or 0b binary)")
+    parser.add_argument("--precision-bits", type=int, metavar="P",
+                        help="absolute endpoint interval width at most 2**(-P), default 32")
     args = parser.parse_args()
+    if args.endpoint_frame is not None:
+        if args.odd_block is not None:
+            parser.error("--odd-block supplies a one-sided bound for the two-frame comparison")
+        bits = 32 if args.precision_bits is None else args.precision_bits
+        try:
+            low, high = endpoint_margin(args.n, args.endpoint_frame, bits)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"R(64**K * n) in [{low}, {high}]")
+        if high < 0:
+            print("strictly negative endpoint")
+        elif low > 0:
+            print("strictly positive endpoint")
+        else:
+            print("interval contains zero")
+        parser.exit()
+    if args.precision_bits is not None:
+        parser.error("--precision-bits requires --endpoint-frame")
     try:
         k, status, (low, high) = compare(args.n, args.odd_block)
     except ValueError as exc:

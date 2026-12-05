@@ -12,6 +12,14 @@ python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 5042
 
 The specified input chooses frame 4 and the absolute margin increases. See the book for each certificate's hypotheses, input and expected bounds.
 
+For the absolute Robin margin at one specified frame, supply the parent address, the frame number and the desired width in bits.
+
+```sh
+python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 16841448 --endpoint-frame 0b10101 --precision-bits 22
+```
+
+The parent comes from the four arithmetic gates `0,15,43,40`. At frame 21 the rational interval lies between 4.993 and 4.994 and has width at most $2^{-22}$. The calculation uses bit lengths to scale logarithms and bound the contribution of the final power of two. Trial division of the odd part stops at a bound depending on the parent bit length and the requested precision. Run `python3 experiments/quantum-geometry/replay/test_robin_compressed_endpoint.py` to compare small inputs against expanded integers and to check a 16385-bit frame number. [Endpoint proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437790341)
+
 To recover up to two adjacent substituted gates from a 512-frame record, run
 
 ```sh
