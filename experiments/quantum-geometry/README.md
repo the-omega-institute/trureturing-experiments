@@ -20,6 +20,14 @@ python3 experiments/quantum-geometry/replay/blueprint-eight-state-recovery.py
 
 Use python-flint 0.9.0. The calculation measures the conditional solid angle of the positive octant. It evaluates a specific eight-symbol decoder after one, two and four further frames. It also bounds the probability that a list selected *after* observing the whole tail contains the true first gate. This latter probability gives an upper bound for the physical register. [Research question and proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7414092126)
 
+To reproduce the §30.12 decision between the two cells sharing an edge at addresses 323778 and 323790, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-independent-born-qubits.py
+~~~
+
+The two cells have equal priors. With the maximally mixed source, each preparation draws a fresh direction uniformly by area from the same true cell. Using python-flint 0.9.0, the program encloses the optimal joint success probabilities with 151423 and 151424 preparations on opposite sides of two thirds. It also computes the optimal error exponent per preparation and compares it to measuring each qubit along the edge normal. [Arithmetic cells and source law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431472790) · [Finite certificate and asymptotic exponent](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431651898)
+
 To verify a shortest trace that identifies all 64 anonymous gate names from one sequence of measurements, run
 
 ~~~sh
