@@ -1,0 +1,83 @@
+{
+  "status": "pass",
+  "identities": [
+    {
+      "numerator": [
+        10,
+        2
+      ],
+      "denominator": 5,
+      "factors": [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          -12
+        ]
+      ],
+      "difference_coefficients": [
+        0,
+        40,
+        -96
+      ]
+    },
+    {
+      "numerator": [
+        7,
+        4
+      ],
+      "denominator": 4,
+      "factors": [
+        [
+          -5,
+          12
+        ],
+        [
+          3,
+          -4
+        ]
+      ],
+      "difference_coefficients": [
+        -15,
+        56,
+        -48
+      ]
+    },
+    {
+      "numerator": [
+        53,
+        46
+      ],
+      "denominator": 35,
+      "factors": [
+        [
+          -3,
+          4
+        ],
+        [
+          697,
+          -696
+        ]
+      ],
+      "difference_coefficients": [
+        -2091,
+        4876,
+        -2784
+      ]
+    }
+  ],
+  "supporting_assertions": 527370,
+  "branch_counts": [
+    54998,
+    43819,
+    33024
+  ],
+  "grid": "all integers 0<=y<=x<=512",
+  "input_size": 131841,
+  "universal_proof": "Displayed polynomial identities and branch inequalities; finite grid is supporting only",
+  "implementation_changed": false,
+  "lean_compiled": false,
+  "source_sha256": "5c5d075de1cf888f7152c0863419a5aec9d09def5608427fddea13bb037656a0"
+}

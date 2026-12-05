@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "scientific_producer_terminal_exit": 0,
+  "matrices_removed_after_entry_checks": true,
+  "removed": [
+    {
+      "path": "r243-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "209f2b27196e31559fd09bcb831eee36463869499ee3303709205d943c013f1a"
+    },
+    {
+      "path": "r243-block-square",
+      "bytes": 37856,
+      "sha256": "77eb8a581887c3d646216fb3a0ade82a193b647929ce64aa5e78eb9b9cb57b03"
+    },
+    {
+      "path": "r243-fourth-power",
+      "bytes": 39696,
+      "sha256": "756e5a6c3e1e7c91ffa263b360c8c9bcfa6f936e20b256fbbb29af1c4f5a8f48"
+    }
+  ],
+  "physical_release_not_inferred_from_logical_bytes": true,
+  "worktree_retained_for_continuing_lane": true,
+  "no_extra_worktree": true
+}
