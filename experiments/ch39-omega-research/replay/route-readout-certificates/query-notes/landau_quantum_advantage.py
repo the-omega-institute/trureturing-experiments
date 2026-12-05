@@ -33,6 +33,9 @@ def spectrum(p):
     assert len(roots)==4
     print('spectrum',p,roots)
     return roots
-a,b=spectrum(2),spectrum(3)
-v=sum(abs(x+y) for x,y in product(a,b))/64
-print('N/H coefficient',v,'log-height coefficient',2*pi*v)
+
+
+if __name__ == "__main__":
+    a,b=spectrum(2),spectrum(3)
+    v=sum(abs(x+y) for x,y in product(a,b))/64
+    print('N/H coefficient',v,'log-height coefficient',2*pi*v)
