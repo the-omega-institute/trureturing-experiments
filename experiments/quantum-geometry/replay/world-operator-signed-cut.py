@@ -1,0 +1,130 @@
+"""Exact partial transpose across the first qubit of the §39.13 world operator."""
+
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+
+SIZE = 8
+BLOCK = 4
+
+
+def pinched_matrix(seed, eta):
+    """Return an integer numerator and its positive scalar denominator."""
+    a, b = eta.as_integer_ratio()
+    matrix = [[u * v * (b if i == j else b - a) for j, v in enumerate(seed)]
+              for i, u in enumerate(seed)]
+    return matrix, b * sum(u * u for u in seed)
+
+
+def partial_transpose(matrix):
+    # Swap the two first-qubit indices of each matrix entry.
+    return [[matrix[(j // BLOCK) * BLOCK + i % BLOCK][(i // BLOCK) * BLOCK + j % BLOCK]
+             for j in range(SIZE)] for i in range(SIZE)]
+
+
+def characteristic_polynomial(matrix):
+    """Descending coefficients of det(x I - matrix) by Faddeev–LeVerrier."""
+    work = [[int(i == j) for j in range(SIZE)] for i in range(SIZE)]
+    coefficients = [1]
+    for k in range(1, SIZE + 1):
+        columns = list(zip(*work))
+        work = [[sum(a * b for a, b in zip(row, column)) for column in columns]
+                for row in matrix]
+        coefficient, remainder = divmod(-sum(work[i][i] for i in range(SIZE)), k)
+        assert remainder == 0
+        coefficients.append(coefficient)
+        for i in range(SIZE):
+            work[i][i] += coefficient
+    return coefficients
+
+
+def psd_rank(matrix):
+    """Rank of a PSD matrix, or None for a matrix with a negative eigenvalue."""
+    rank = 0
+    while matrix:
+        pivot, *row = matrix[0]
+        if pivot < 0 or (pivot == 0 and any(row)):
+            return None
+        tail = [r[1:] for r in matrix[1:]]
+        if pivot:
+            # The positive pivot times the Schur complement has the same inertia.
+            rank += 1
+            tail = [[pivot * entry - row[i] * row[j] for j, entry in enumerate(r)]
+                    for i, r in enumerate(tail)]
+        matrix = tail
+    return rank
+
+
+def purity(matrix, scale):
+    # All input matrices are real symmetric.
+    return Fraction(sum(entry**2 for row in matrix for entry in row), scale**2)
+
+
+def check_flat_seed(seed, counts):
+    d = sum(a * b for a, b in zip(seed[:BLOCK], seed[BLOCK:]))
+    q = 16 - d**2
+    pure, _ = pinched_matrix(seed, Fraction(0))
+    coefficients = characteristic_polynomial(partial_transpose(pure))
+    # x^4 ((x - 4)^2 - d^2) (x^2 - q).
+    assert coefficients == [1, -8, 0, 8 * q, -q * q, 0, 0, 0, 0], seed
+
+    for eta in counts:
+        matrix, scale = pinched_matrix(seed, eta)
+        assert all(8 * matrix[i][i] == scale for i in range(SIZE)), (seed, eta)
+        assert purity(matrix, scale) == (1 + 7 * (1 - eta)**2) / 8, (seed, eta)
+        # Tr[(X x I) Omega] samples the coherences connecting the two four-entry rows.
+        m = Fraction(sum(matrix[i][i ^ BLOCK] for i in range(SIZE)), scale)
+        assert m == (1 - eta) * d / 4, (seed, eta)
+        rank = psd_rank(partial_transpose(matrix))
+        npt = rank is None
+        boundary = 16 * ((1 - eta)**2 - m**2)
+        assert npt == (eta**2 < boundary), (seed, eta)
+        if eta**2 == boundary:
+            assert rank == (1 if eta == 0 else 7), (seed, eta)
+        counts[eta] += npt
+    return d
+
+
+def check_controls():
+    half = Fraction(1, 2)
+    product_seed = (1,) * 8
+    balanced_seed = (1, 1, 1, 1, 1, 1, -1, -1)
+    budget = Fraction(21, 32)
+    for seed, expected_npt in [(product_seed, False), (balanced_seed, True)]:
+        matrix, scale = pinched_matrix(seed, half)
+        assert 1 - purity(matrix, scale) == budget
+        assert (psd_rank(partial_transpose(matrix)) is None) == expected_npt
+
+    # The chapter's sparse Bell seed pinches to its own diagonal.
+    eta = Fraction(4, 7)
+    bell = (1, 0, 0, 0, 0, 0, 1, 0)
+    matrix, scale = pinched_matrix(bell, eta)
+    assert scale == 14 and 1 - purity(matrix, scale) == Fraction(20, 49)
+    # Spectrum of the numerator: 7 twice, +3, -3, and four zeros.
+    assert characteristic_polynomial(partial_transpose(matrix)) == [
+        1, -14, 40, 126, -441, 0, 0, 0, 0
+    ]
+    print(f"Flat controls at eta=1/2: budget={budget}, product PPT, balanced NPT")
+    print(f"Bell at eta={eta}: budget=20/49, least PT eigenvalue={Fraction(-3, scale)}")
+
+
+def main():
+    expected_counts = {
+        Fraction(0): 224, Fraction(1, 2): 224,
+        Fraction(31, 40): 224, Fraction(7, 9): 96,
+        Fraction(4, 5): 0, Fraction(1): 0,
+    }
+    counts = dict.fromkeys(expected_counts, 0)
+    classes = Counter(check_flat_seed(seed, counts) for seed in product((-1, 1), repeat=8))
+    assert classes == {-4: 16, -2: 64, 0: 96, 2: 64, 4: 16}
+    assert counts == expected_counts
+    print("Sign vectors by row dot product:", dict(sorted(classes.items())))
+    for eta, count in counts.items():
+        print(f"eta={eta}: {count}/256 NPT")
+    check_controls()
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O to enable the exact checks.")
+    main()

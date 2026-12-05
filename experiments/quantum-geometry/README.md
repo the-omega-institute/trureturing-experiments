@@ -256,6 +256,38 @@ c++ -O3 -std=c++17 experiments/quantum-geometry/replay/robin-sign-block20.cpp -o
 
 For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first ten base-64 digits have total squared distance at most 256 from the pair of digits 31 and 32. The union with their inverse shifts by ten frames contains every frequency of twenty-digit cost below 514. The minimum is 498. All $2^{20}$ subset sums of the twenty positional weights are distinct, giving a squared Fourier norm of $L/2^{20}$ by orthogonality. The second replay combines these two bounds using Hölder's inequality. It compares the resulting error against exact signed binomial sums at every depth 530 through 1999. The remaining tail is bounded using the 36 phases of the leading pair and the decay of every other term.
 
+## Entanglement at a fixed §39.13 world-operator budget
+
+At $\eta=1/2$, take the eight amplitudes to be either $(+,+,+,+,+,+,+,+)$ or $(+,+,+,+,+,+,-,-)$. Both preparations give eight diagonal readings of $1/8$ and curvature budget $1-\operatorname{tr}(\Omega^2)=21/32$. Across the first qubit versus the last two, the first state is separable and the second has a negative partial transpose (NPT). Their smallest partial-transpose eigenvalues are $1/16$ and $-3/16$. [Chapter §39.13.1](https://github.com/the-omega-institute/trureturing-books/blob/3477585f87085f189df20979e956adefde007adf/books/quantum-geometry/en/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
+
+Run the exact replay with the Python standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-signed-cut.py
+~~~
+
+Write a sign vector $s$ as two rows $u,v$ of four entries, in computational basis order, and let $d=u\cdot v$. For $0\leq\eta\leq1$, computational-basis pinching gives $\Omega=(\eta I_8+(1-\eta)ss^\top)/8$. Every sign vector has purity $(1+7(1-\eta)^2)/8$. The program partially transposes the integer matrix $ss^\top$ on the first qubit and computes its characteristic polynomial from the matrix entries for each of the 256 sign vectors. The result is
+
+$$
+\chi_{(ss^\top)^{T_1}}(x)=x^4\big((x-4)^2-d^2\big)\big(x^2-(16-d^2)\big).
+$$
+
+The least eigenvalue of $\Omega^{T_1}$ is $(\eta-(1-\eta)\sqrt{16-d^2})/8$. The table counts signed vectors, including both global signs. For each of the 16 first rows, choosing the positions where the second row disagrees gives the binomial counts.
+
+| Absolute row dot product | Sign vectors | Pinching rates with NPT |
+| ---: | ---: | --- |
+| 4 | 32 | None (the two rows are proportional) |
+| 2 | 128 | $0\leq\eta<2\sqrt{3}/(1+2\sqrt{3})$ |
+| 0 | 96 | $0\leq\eta<4/5$ |
+
+At either positive threshold the least eigenvalue is exactly zero for the corresponding class. For rational $\eta=a/b$, $0\leq a\leq b$, $b>0$, the exact NPT test is $a^2<(b-a)^2(16-d^2)$. The replay checks the matrix directly by symmetric elimination at $\eta=0,1/2,31/40,7/9,4/5,1$ and counts $224,224,224,96,0,0$ NPT vectors. The middle two fractions bracket the irrational threshold. At $4/5$ the 96 balanced vectors have partial-transpose rank seven.
+
+An observer can measure the first qubit in the Pauli $X$ basis on repeated preparations. The mean outcome $m=\langle X\otimes I_4\rangle=(1-\eta)d/4$ gives NPT exactly when $\eta^2<16((1-\eta)^2-m^2)$. Within this family the scalar budget fixes $\eta$ since $1-\operatorname{tr}(\Omega^2)=7\eta(2-\eta)/8$ increases strictly on $[0,1]$. For the example at $1/2$ the two means are $1/2$ and $0$. The replay computes each mean from the eight cross-row matrix entries and compares the prediction with the direct partial-transpose test.
+
+For this white-noise family the same threshold gives separability at and above equality. Vidal and Tarrach's random robustness formula (Eq. 41) gives the least white-noise to pure-state weight ratio as $8a_1a_2$ for Schmidt coefficients $a_1,a_2$. Here their squares are the eigenvalues of the reduced matrix $\frac18\left(\begin{smallmatrix}4&d\\d&4\end{smallmatrix}\right)$, so $8a_1a_2=\sqrt{16-d^2}$. The criterion uses this specific form of the state. [Vidal and Tarrach, *Robustness of entanglement*, §4.B](https://arxiv.org/html/quant-ph/9806094)
+
+The chapter's sparse Bell seed $(1,0,0,0,0,0,1,0)$ pinches to its own two-entry diagonal. At the chapter's $3$-$4$-$5$ Bell measurement crossing $\eta=4/7$, the replay recovers budget $20/49$ and least partial-transpose eigenvalue $-3/14$. All budgets here are calculated from the finite density operator. Inferring a spacetime curvature observable or its evolution would require a separate geometric measurement or dynamical law.
+
 ## World-operator horizon phase recovery
 
 Run from the repository root with Python 3.10 or later. The replay uses the standard library and exact rational arithmetic.
