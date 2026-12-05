@@ -27,3 +27,11 @@ python3 experiments/quantum-geometry/replay/robin-prefix-precision.py
 ```
 
 With python-flint 0.9.0 this computes 1,000 certified positive zeta ordinates at 120-bit precision, bounds the omitted spectral mass, and checks the finite frequency separations for consecutive exponent windows. The result gives the least precision for signing a strictly positive ray minimum from a reading with absolute error. The replay also checks the explicit error bounds from exponent 72, four finite precision examples, and the allowance for exponents below 60000 in each frequency window. [Effective depth and four certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426225850) [Prefix bounds and dyadic depths](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425837582)
+
+To reproduce the earliest-frame measurements in §§22.4 and 39.11, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-earliest-frame-readout.py
+~~~
+
+The python-flint replay checks the excess margin of the first candidate for the depth-77 address $3^{292}$. It also encloses the sixth Fourier coefficient for equally weighted depths and the single-label success proportion under logarithmic sampling with absolute error $1/128$ in the odd divisor ratio. [Single-endpoint certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [Earliest-frame sampling law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
