@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "scope": "manual complete eleven-sector p=593..608; unchanged fixed manuscript",
+  "base": "fa44a157ed7fa2e0c6a66e08e0211351d3914a78",
+  "branch": "docs/rh-ar-rh11-r212-1205-072839",
+  "book_check_exit_code": 0,
+  "book_check_seconds": 1221.4994968329556,
+  "captured_inputs": 391,
+  "warnings": [
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/zh/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-quotient-sections.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    },
+    {
+      "file": "books/omega-unification/en/appendix-a-native-observer-normalizer.md",
+      "line": 3,
+      "message": "heading jumps from level 1 to 3; use consecutive heading levels"
+    }
+  ],
+  "page_lines": {
+    "zh": 998,
+    "en": 998
+  },
+  "new_band_mixed_lower": "31688559288803/5376000000000",
+  "new_band_simple_floor": "23/4",
+  "bottleneck": 594,
+  "signed_prefix_floor": "7312209438161/8601600000000",
+  "signed_prefix_dimension": 6837248,
+  "remaining_positive_low_blocks": 149391,
+  "arithmetic_guard_sha256": "3c8690abdf8b89583e0cce136e5536c00a33cff8304eeda245a34cef6ed01655",
+  "book_receipt_sha256": "5541057de1d7281057fc195520705c5ad7896703801aa934c28409927f8e5073",
+  "note_sha256": "7d078a0f5b910b53e2439c2a0de96e94dea394c48433b0d12e673480759f049a",
+  "cleanup_sha256": "18e42fe4838885f168c4e82d9854cc6401cfd9afd999b010f87ee424ee6fd73e",
+  "library_sources_sha256": "c1a92b3f883c1c4e0ce2bde6265b684cb3a8a1e83e56cf622ba0d88ed7ee38b4",
+  "predecessor_book_state": "MERGED",
+  "predecessor_book_merge": {
+    "oid": "10bfb4ad020ad4a89fec48488e12a83821064e99"
+  },
+  "predecessor_archive_merge": "16610ba918d772b27816ca0fbf298559a69da878",
+  "guard_sha256": "36df3a400c42dfbf82de97ebe18f31c6b6875816950fbcd5cc56169ad0baecc1",
+  "lean_verification": false,
+  "independent_full_audit": false,
+  "pages_acceptance": false
+}
