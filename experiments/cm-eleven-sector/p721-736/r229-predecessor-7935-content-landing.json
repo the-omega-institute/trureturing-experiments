@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "merge": "498658fcedca80425fd6a1e43ea2274870e8cd22",
+  "checked_files": {
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": {
+      "sha256": "d518baac4827c3b86a5854cb8d8cde3b5fd8a7d853eece1d6e91f6b061ca768c",
+      "git_blob": "4eb266d1182b1d76533e1dad91087672acdfc6a0"
+    },
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": {
+      "sha256": "0b75bf49fb23b2c7116740f39263625a6dbf9ab543a945ea7029670955c14dd0",
+      "git_blob": "f831d58625dcd7ec0adf9352c46beb2b873641b4"
+    },
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": {
+      "sha256": "5ee0383f7c4441a238fbbad4f0353b00eeb4198c274986fc45aea7933aa99f98",
+      "git_blob": "2044581bef66adebbcb5522ff691976d787ce15e"
+    },
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": {
+      "sha256": "856a1cba0e2f0988092397f84e1b40e3d167bb732eaed9328694369247e3f638",
+      "git_blob": "153c7db64e05a0895257126e882cba6b14d49894"
+    }
+  },
+  "all_four_checked_files_preserved": true,
+  "scope": "Byte identity of R228 accepted four-file manuscript at exact merged tree; no post-merge CI/Pages claim"
+}

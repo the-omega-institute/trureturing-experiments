@@ -1,0 +1,230 @@
+{
+  "headRefOid": "2752fb35764fdbe54c3b35b82abbbfe741294e94",
+  "mergeCommit": null,
+  "mergeStateStatus": "UNKNOWN",
+  "mergedAt": null,
+  "number": 7935,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:12Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007111/job/145627214975",
+      "name": "auto-merge",
+      "startedAt": "2026-12-05T09:35:18Z",
+      "status": "COMPLETED",
+      "workflowName": "Dependabot auto-merge"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:12Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007052/job/145627188395",
+      "name": "resolve",
+      "startedAt": "2026-12-05T09:35:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:08Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505000424/job/145627168569",
+      "name": "resolve",
+      "startedAt": "2026-12-05T09:35:08Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627187574",
+      "name": "Plan affected work",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505003807/job/145627180248",
+      "name": "Analyze (actions)",
+      "startedAt": "2026-12-05T09:35:12Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:17Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007095/job/145627187304",
+      "name": "External PR member approval",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "External PR member approval"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:18Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007135/job/145627187350",
+      "name": "PR conventions",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "PR conventions"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007099/job/145627187038",
+      "name": "check",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Template file checks"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505003807/job/145627180590",
+      "name": "Analyze (rust)",
+      "startedAt": "2026-12-05T09:35:12Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "0001-01-01T00:00:00Z",
+      "conclusion": "",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627923722",
+      "name": "Validate selected inputs",
+      "startedAt": "2026-12-05T09:37:57Z",
+      "status": "IN_PROGRESS",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:12Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007052/job/145627187518",
+      "name": "Harness setup",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505000424/job/145627167587",
+      "name": "Push setup",
+      "startedAt": "2026-12-05T09:35:10Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:32Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007052/job/145627187216",
+      "name": "macOS setup",
+      "startedAt": "2026-12-05T09:35:14Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:36:34Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505000424/job/145627167364",
+      "name": "macOS setup",
+      "startedAt": "2026-12-05T09:35:11Z",
+      "status": "COMPLETED",
+      "workflowName": "Harness setup"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627925342",
+      "name": "Tool browser regressions (${{ matrix.shard }})",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627925040",
+      "name": "Prepare visualization images (${{ matrix.shard }})",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627924938",
+      "name": "Visualization browser tests (${{ matrix.shard }})",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627925231",
+      "name": "Visualization browser tests, slow frames (${{ matrix.shard }})",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627924886",
+      "name": "Slides",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:37:56Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627925095",
+      "name": "Films (${{ matrix.shard }})",
+      "startedAt": "2026-12-05T09:37:56Z",
+      "status": "COMPLETED",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "0001-01-01T00:00:00Z",
+      "conclusion": "",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/actions/runs/47505007089/job/145627924003",
+      "name": "Build books (html)",
+      "startedAt": "2026-12-05T09:37:58Z",
+      "status": "IN_PROGRESS",
+      "workflowName": "CI"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-05T09:35:53Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/the-omega-institute/trureturing-books/runs/145627361853",
+      "name": "CodeQL",
+      "startedAt": "2026-12-05T09:35:50Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ]
+}

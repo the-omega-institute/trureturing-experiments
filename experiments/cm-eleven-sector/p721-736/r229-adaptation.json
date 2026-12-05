@@ -1,0 +1,71 @@
+{
+  "scope": "Only round, carrier range and derived counts changed; numerical algorithms unchanged",
+  "rows": [
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-coefficients.py",
+      "original_sha256": "2aa34f690771f446d651dfbdaf51ee7f1f649d1bc9f3383da3d66a12c7f32ad3",
+      "adapted": "r229-coefficients.py",
+      "adapted_sha256": "372151e5efbf70db201ed52fa67883eb4a49aee078fce6b6b8f57366e95e5b7a"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-block-square.cpp",
+      "original_sha256": "54d625f5a27056ee14a3c3a3f206a7532c56a517d65462f8f30b119ef2dcb368",
+      "adapted": "r229-block-square.cpp",
+      "adapted_sha256": "018a47679ca2ade157ed6dcc46e9e91e08d1389afb11cf6f7f2574d7a2533b6b"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-square-check.py",
+      "original_sha256": "fdca5740495ce578916f01a0f7fbe5b65e7f8b5641ed14837fac6176ea5e0c17",
+      "adapted": "r229-square-check.py",
+      "adapted_sha256": "1832ca174df92724c641cbad64722de260e9b4bcd49770d91b60d8e87230fa72"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-fourth-power.cpp",
+      "original_sha256": "0c8e4de86fc022eda5bb0bd865437f578eb21282cddb965a78229f7b7c3611bc",
+      "adapted": "r229-fourth-power.cpp",
+      "adapted_sha256": "4d1ded6b9573a09971535af5807bab9d8ca22d7cca0eb2c0c4b54f32f5442a84"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-fourth-check.py",
+      "original_sha256": "a3f7edf1d41dc7aaf2d8133765eb044dc48d60d8bd60bcf364b2dcfbc15a8e09",
+      "adapted": "r229-fourth-check.py",
+      "adapted_sha256": "81407f76ab6856ae54fb9a30b76b4fd5b0f63eaa7b368835e090a32b74467c6c"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-fixed-thresholds.py",
+      "original_sha256": "a8cb0a245e480d89fba80c9c3b05542128d17f054c348c3b137b9bbc78e44e1f",
+      "adapted": "r229-fixed-thresholds.py",
+      "adapted_sha256": "d4f216ce530502ef246e0ab0614d7f3869faee5a6d2927bbfe86cd2c1839adae"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-independent-Gamma.py",
+      "original_sha256": "0d4cb5b7c601520e0c7f8e61fe9873370ef62c9bee6b057855202f7207e89a0d",
+      "adapted": "r229-independent-Gamma.py",
+      "adapted_sha256": "861a11fa5e9cc0d0edf34957b9be03b0ecc3da88e79d07b6c946dc251d9e9dd3"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-native-build.py",
+      "original_sha256": "cb61386a40dc088aac6c9b99a0bb3cb26cc713d9cd1be7d05023571cbe71007f",
+      "adapted": "r229-native-build.py",
+      "adapted_sha256": "f3fa1a0d870f7ddfa61ea9144956edb282a90e342185d39dc6ceaa4974b7df53"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-compute-run.py",
+      "original_sha256": "bf05325c63d275c131405e8f836ad0c48684a695cadd72fa61fa43d13dec4db9",
+      "adapted": "r229-compute-run.py",
+      "adapted_sha256": "4804cc5adc3bd0f73cd3a12d6b7a6d28ca1c645b29ba08d6dbb0de9a831074f0"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-acceptance.py",
+      "original_sha256": "1c37439242a264991234c3f745644e2ca907dc3d2a3eaade357a458790c9550e",
+      "adapted": "r229-acceptance.py",
+      "adapted_sha256": "74c43c0ab4cb5269eeee9960b6c73c0d0d6165a792942d7f3e1b8df2e8781a96"
+    },
+    {
+      "original": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r227-evidence/r227-book-check-run.py",
+      "original_sha256": "202085bab79eed18048449123c7fb5ea8694bf975a2567f97b6eab21884d8a5a",
+      "adapted": "r229-book-check-run.py",
+      "adapted_sha256": "11b55539b544e036e1136980b22de4df976b14aca19f4f6df2ee6a826afda1f7"
+    }
+  ]
+}

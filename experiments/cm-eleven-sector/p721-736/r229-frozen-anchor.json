@@ -1,0 +1,42 @@
+{
+  "status": "pass",
+  "commit": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
+  "lock_sha256": "5d7f19e7a67baa8352389b6820b5c8f2151e54cfedb2051166df394873b9ed49",
+  "declarations": {
+    "D5/S3/Zeros/GRH.riemannHypothesis": {
+      "name": "riemannHypothesis",
+      "declaration_name_key": "ns(n0,17:riemannHypothesis)",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "declaration_name_key": "ns(n0,31:LFunction_ne_zero_of_half_lt_re)",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re": {
+      "name": "LFunction_eq_zero_re",
+      "declaration_name_key": "ns(n0,20:LFunction_eq_zero_re)",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "scope": "Exact locked frozen metadata; no new kernel replay",
+  "parser_correction": "Original failed lookup assumed dotted declaration_name_key; actual serialized ns(n0,length:name) and module-level statement_id used from saved response. No remote retry."
+}

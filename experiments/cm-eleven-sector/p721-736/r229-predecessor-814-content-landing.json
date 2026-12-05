@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "merge": "92a72e75f51f1fd2dd6f138ff8ccfc4150346d55",
+  "files": 81,
+  "all_archive_blobs_preserved": true,
+  "original_head": "10c43ef8444a54eba5da8d809409c2280113d5e5",
+  "original_readback_sha256": "98e9adee5dd1f6f41b6245c6bcd09e9f00a8a4c6cb16d46d78419249839b2636",
+  "comparison": "Every landed Git blob equals the original checked remote archive blob; local README lookup assumption corrected using authoritative original blob manifest."
+}
