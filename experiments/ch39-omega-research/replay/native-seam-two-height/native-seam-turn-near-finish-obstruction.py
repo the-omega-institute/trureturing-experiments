@@ -75,6 +75,19 @@ def check():
     for progress in (short - shallow_at_trough, long - trough):
         assert duration - arb(".28") < progress < ratio*(duration - arb(".33133"))
 
+    # For U >= .45 use a movable common-prefix first angle
+    # x=max(U+reserve, short-ratio*(duration-U)). These inequalities
+    # ensure x is feasible and alpha+x <= ratio*U-alpha.
+    early_time = arb(".45")
+    reserve = arb(".02")
+    assert early_time < duration < short - reserve
+    assert early_time + reserve < ratio * early_time - 2 * alpha
+    assert short + 2 * alpha < ratio * duration
+    assert prefix_start < min(early_time, shallow_at_trough)
+    assert maximum_lag < reserve
+    assert max(prefix_start, tail_match(prefix_start)) < alpha + reserve
+    assert tail_sine / shallow_sine < ratio
+
     report = -arb(27327)/100000
     first_shallow = shallow_inverse(report)
     first_front = short - ((report-front_center)/(1-front_center)).acos()/2
@@ -162,6 +175,7 @@ def check():
 
     assert minimum_overlap > arb("6.67e-8")
     print("Trough reachability and maximum lag bounds pass through U = 0.33133.")
+    print("The movable common-prefix first angle excludes every U from 0.45 through T.")
     print(f"All first remaining times in [{boundaries[0]}, {boundaries[-1]}] fail.")
     print(f"Exact first height -27327/100000, {visited} middle rectangles.")
     print(f"Minimum certified inner overlap {minimum_overlap}.")
