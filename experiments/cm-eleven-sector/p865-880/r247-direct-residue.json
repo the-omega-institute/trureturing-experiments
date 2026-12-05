@@ -1,0 +1,367 @@
+{
+  "status": "pass",
+  "receipts": [
+    {
+      "carrier": 865,
+      "radical_maximizing_row": 2833,
+      "chord_maximizing_row": 2833,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2207282592310,
+          "chord_sum": 2223141282630
+        },
+        {
+          "row": 2833,
+          "radical_sum": 2318791994406,
+          "chord_sum": 2335176173124
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2226406090299,
+          "chord_sum": 2242112788814
+        }
+      ]
+    },
+    {
+      "carrier": 866,
+      "radical_maximizing_row": 2799,
+      "chord_maximizing_row": 2799,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2224799325063,
+          "chord_sum": 2240419728559
+        },
+        {
+          "row": 2799,
+          "radical_sum": 2331689378625,
+          "chord_sum": 2348284230873
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2191204092590,
+          "chord_sum": 2206631056713
+        }
+      ]
+    },
+    {
+      "carrier": 867,
+      "radical_maximizing_row": 2846,
+      "chord_maximizing_row": 2846,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2192092058389,
+          "chord_sum": 2208177507461
+        },
+        {
+          "row": 2846,
+          "radical_sum": 2324331167306,
+          "chord_sum": 2340811486294
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2233316119181,
+          "chord_sum": 2248934525728
+        }
+      ]
+    },
+    {
+      "carrier": 868,
+      "radical_maximizing_row": 2811,
+      "chord_maximizing_row": 2811,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2229361329672,
+          "chord_sum": 2245146289729
+        },
+        {
+          "row": 2811,
+          "radical_sum": 2338917049739,
+          "chord_sum": 2355204317173
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2218670158327,
+          "chord_sum": 2234434661121
+        }
+      ]
+    },
+    {
+      "carrier": 869,
+      "radical_maximizing_row": 2831,
+      "chord_maximizing_row": 2831,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2208523524967,
+          "chord_sum": 2224444229299
+        },
+        {
+          "row": 2831,
+          "radical_sum": 2332592135563,
+          "chord_sum": 2348944689841
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2220998405947,
+          "chord_sum": 2236672638099
+        }
+      ]
+    },
+    {
+      "carrier": 870,
+      "radical_maximizing_row": 2751,
+      "chord_maximizing_row": 2751,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2218324512724,
+          "chord_sum": 2234098611061
+        },
+        {
+          "row": 2751,
+          "radical_sum": 2324254652178,
+          "chord_sum": 2340564857777
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2218378568579,
+          "chord_sum": 2234139034579
+        }
+      ]
+    },
+    {
+      "carrier": 871,
+      "radical_maximizing_row": 2802,
+      "chord_maximizing_row": 2802,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2210351119417,
+          "chord_sum": 2225731844905
+        },
+        {
+          "row": 2802,
+          "radical_sum": 2329602411945,
+          "chord_sum": 2345852368984
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2199788828226,
+          "chord_sum": 2215427148699
+        }
+      ]
+    },
+    {
+      "carrier": 872,
+      "radical_maximizing_row": 2857,
+      "chord_maximizing_row": 2857,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2216008130128,
+          "chord_sum": 2231828198272
+        },
+        {
+          "row": 2857,
+          "radical_sum": 2319911230366,
+          "chord_sum": 2336470143186
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2207120834150,
+          "chord_sum": 2223141741367
+        }
+      ]
+    },
+    {
+      "carrier": 873,
+      "radical_maximizing_row": 2777,
+      "chord_maximizing_row": 2777,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2214810814338,
+          "chord_sum": 2230564789525
+        },
+        {
+          "row": 2777,
+          "radical_sum": 2318641928849,
+          "chord_sum": 2334943962734
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2219137596416,
+          "chord_sum": 2234913131521
+        }
+      ]
+    },
+    {
+      "carrier": 874,
+      "radical_maximizing_row": 2888,
+      "chord_maximizing_row": 2888,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2221027087110,
+          "chord_sum": 2236657304180
+        },
+        {
+          "row": 2888,
+          "radical_sum": 2319057645206,
+          "chord_sum": 2335665885323
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2219991531621,
+          "chord_sum": 2235807350662
+        }
+      ]
+    },
+    {
+      "carrier": 875,
+      "radical_maximizing_row": 2758,
+      "chord_maximizing_row": 2758,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2223951300931,
+          "chord_sum": 2239879754650
+        },
+        {
+          "row": 2758,
+          "radical_sum": 2323946708280,
+          "chord_sum": 2340273430978
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2195723292740,
+          "chord_sum": 2211304691411
+        }
+      ]
+    },
+    {
+      "carrier": 876,
+      "radical_maximizing_row": 3780,
+      "chord_maximizing_row": 3780,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2211459228607,
+          "chord_sum": 2227024381913
+        },
+        {
+          "row": 3780,
+          "radical_sum": 2320874396977,
+          "chord_sum": 2337665418006
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2235201104021,
+          "chord_sum": 2250913757321
+        }
+      ]
+    },
+    {
+      "carrier": 877,
+      "radical_maximizing_row": 2795,
+      "chord_maximizing_row": 2795,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2209759894191,
+          "chord_sum": 2225765485519
+        },
+        {
+          "row": 2795,
+          "radical_sum": 2325310194650,
+          "chord_sum": 2341702173167
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2227916038004,
+          "chord_sum": 2243691471914
+        }
+      ]
+    },
+    {
+      "carrier": 878,
+      "radical_maximizing_row": 2820,
+      "chord_maximizing_row": 2820,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2217938274715,
+          "chord_sum": 2233770550211
+        },
+        {
+          "row": 2820,
+          "radical_sum": 2320963549291,
+          "chord_sum": 2337410180680
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2221923808099,
+          "chord_sum": 2237483492451
+        }
+      ]
+    },
+    {
+      "carrier": 879,
+      "radical_maximizing_row": 2770,
+      "chord_maximizing_row": 2770,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2219697677899,
+          "chord_sum": 2235495341762
+        },
+        {
+          "row": 2770,
+          "radical_sum": 2322336648645,
+          "chord_sum": 2338731410294
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2205723366148,
+          "chord_sum": 2221246709705
+        }
+      ]
+    },
+    {
+      "carrier": 880,
+      "radical_maximizing_row": 1940,
+      "chord_maximizing_row": 1940,
+      "direct_rows": [
+        {
+          "row": 0,
+          "radical_sum": 2231676598372,
+          "chord_sum": 2247477050935
+        },
+        {
+          "row": 1940,
+          "radical_sum": 2317635906434,
+          "chord_sum": 2334221446754
+        },
+        {
+          "row": 5631,
+          "radical_sum": 2221131536684,
+          "chord_sum": 2237140622373
+        }
+      ]
+    }
+  ],
+  "direct_complete_rows": 48,
+  "direct_scalar_entries": 270336,
+  "coefficient_sha256": "184dd1e8089efbff404aa781fb3b3c99c35d69692d1fdd446dc4d97eac263ee0",
+  "source_sha256": {
+    "r247-direct-residue.py": "b990cdbd9e1d6f6d23c967647f017f1bfcfc476d3109ae8b0401dc9c5d1fcbc6",
+    "review-direct-row.py": "c3602b2ad677173520004b7cfe58dc79d1ac37f5d366377839f40b180f34d829"
+  },
+  "seconds": 14.98388629197143,
+  "independent_full_audit": false,
+  "scope": "every entry of selected full rows by direct convolution, independent of native endpoint recurrence; same-source integer radical and chord comparison"
+}
