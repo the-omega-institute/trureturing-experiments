@@ -11,3 +11,5 @@ Use Python 3.12 with NumPy and a C++17 compiler. The producers use one BLAS thre
 The complete continuous tail, other 1013 phase sectors, the remaining 149311 positive blocks p=689,...,149999, the finite-rank-corrected 17/2 Schur gap, general Dedekind/Hecke/Artin GRH, zero simplicity and an independent human proof remain open.
 
 Publication scope: https://github.com/the-omega-institute/trureturing-books/issues/5917
+
+Reproduce with `python3 r222-fixed-thresholds.py`, `python3 r222-independent-Gamma.py`, then compile `r222-block-square.cpp` and `r222-fourth-power.cpp` with `c++ -O3 -std=c++17` to their extensionless names. Use a complete installed SDK on macOS. Run `python3 r222-compute-run.py`, then `python3 r222-acceptance.py`. The run wrapper constrains BLAS threads and waits for all native children. The exact acceptance command requires the regenerated coefficient NPZ; large rounded matrices are hash-checked and removed by the current producer.
