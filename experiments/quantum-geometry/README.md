@@ -20,6 +20,14 @@ python3 experiments/quantum-geometry/replay/blueprint-eight-state-recovery.py
 
 Use python-flint 0.9.0. The calculation measures the conditional solid angle of the positive octant. It evaluates a specific eight-symbol decoder after one, two and four further frames. It also bounds the probability that a list selected *after* observing the whole tail contains the true first gate. This latter probability gives an upper bound for the physical register. [Research question and proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7414092126)
 
+To generate the two Robin ray dictionaries for depth three, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-ray-dictionaries.py
+~~~
+
+The python-flint 0.9.0 replay generates candidates using a primorial divisor bound and checks the resulting set against an exhaustive totient sieve. With the published rational thresholds the inner dictionary is empty. The 54 outer parents produce 52, 54 and 54 distinct records for the three cyclic labelings. Any identified pair recovers a dictionary hit. The program also checks the positive margins on every remaining zero-gate ray. [Candidate generation](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430615493) · [Dictionary definitions and message widths](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806)
+
 For the minimum Robin margin over all depth-20 addresses and all their zero-gate extensions, run
 
 ~~~sh
