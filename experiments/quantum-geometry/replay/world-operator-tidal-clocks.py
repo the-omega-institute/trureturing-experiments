@@ -14,9 +14,9 @@ def multiply(left, right):
     return [[sum(a * b for a, b in zip(row, col)) for col in columns] for row in left]
 
 
-def calibrated_rate(seed):
-    # At half pinching Omega = (I + s s^T)/16. The involution acts on bit 1.
-    state = [[Q(int(i == j) + a * b, 16) for j, b in enumerate(seed)]
+def controlled_matrices(seed, eta):
+    # Flat signed seed. The involution acts on the middle bit.
+    state = [[(eta * int(i == j) + (1 - eta) * a * b) / 8 for j, b in enumerate(seed)]
              for i, a in enumerate(seed)]
     gate = [[Q(0)] * 8 for _ in seed]
     for i, row in enumerate(gate):
@@ -24,7 +24,16 @@ def calibrated_rate(seed):
         row[i ^ 2] = Q(4, 5)
     rotated = multiply(multiply(gate, state), zip(*gate))
     assert sum(rotated[i][i] for i in range(8)) == 1
-    return 2 * sum(rotated[i][i] for i in (0, 1, 4, 5))
+    return state, rotated
+
+
+def bit_zero(rotated):
+    return sum(rotated[i][i] for i in (0, 1, 4, 5))
+
+
+def calibrated_rate(seed):
+    _, rotated = controlled_matrices(seed, Q(1, 2))
+    return 2 * bit_zero(rotated)
 
 
 def profile(coefficients, x, y):
@@ -92,6 +101,36 @@ def check_harmonic_aliases():
     assert held_out_alias(*HELD_OUT) == -5
 
 
+def check_ensemble(twisted, eta):
+    """Compare single-copy averaging, shared labels and independent labels."""
+    bits = tuple(product((0, 1), repeat=3))
+    inputs, outputs, probabilities = [], [], []
+    delta = 24 * (1 - eta) / 25
+    for label in bits:
+        seed = []
+        for a, b, c in bits:
+            parity = label[0]*a + label[1]*b + label[2]*c + twisted*a*b
+            seed.append((-1)**parity)
+        state, rotated = controlled_matrices(seed, eta)
+        inputs.append(state)
+        outputs.append(rotated)
+        p = bit_zero(rotated)
+        expected_shift = 0 if twisted else (-1)**label[1] * delta
+        assert 2 * p == 1 + expected_shift
+        probabilities.append(p)
+
+    for ensemble in (inputs, outputs):
+        for i, j in product(range(8), repeat=2):
+            # Uniform mean is I/8 entry by entry.
+            assert sum(matrix[i][j] for matrix in ensemble) == int(i == j)
+    branch_profile = sum(1 - (2*p)**2 for p in probabilities) / 8
+    shared = sum(p*p for p in probabilities) / 8
+    independent = sum(p*r for p, r in product(probabilities, repeat=2)) / 64
+    assert independent == Q(1, 4)
+    assert 1 - 4 * shared == branch_profile == (0 if twisted else -delta**2)
+    return branch_profile, shared, independent
+
+
 def main():
     plus = calibrated_rate((1,) * 8)
     minus = calibrated_rate(tuple(-1 if i & 2 else 1 for i in range(8)))
@@ -123,6 +162,14 @@ def main():
     assert all(x*x == y*y for x, y in blind_sites)
     check_harmonic_aliases()
     print("Center fifth site is blind to A. Both harmonic aliases verified.")
+    for name, twisted in (("Walsh", False), ("CZ-Walsh", True)):
+        # Entries are affine in eta and pair probabilities have degree at most two.
+        for eta in (Q(0), Q(1, 2), Q(1)):
+            profile_mean, shared, independent = check_ensemble(twisted, eta)
+            if eta == Q(1, 2):
+                assert shared == (Q(1, 4) if twisted else Q(769, 2500))
+                print(f"{name} at half pinching: mean H={profile_mean}, "
+                      f"shared-label P00={shared}, independent-label P00={independent}")
 
 
 if __name__ == "__main__":
