@@ -344,6 +344,28 @@ python3 experiments/quantum-geometry/replay/world-operator-proper-time-fringes.p
 
 The spacings and internal spectrum here are supplied inputs. Predictions for a gravitational experiment require the proper-time differences along its actual arms and calibrated fringe scans. Margalit et al. measured two-path clock interference with an induced difference in clock rates. Their experiment illustrates the readout and uses a simulated proper-time lag. The present three-path contrast is a prediction for the specified parameters. [Two-path clock experiment](https://arxiv.org/abs/1505.05765) · [Laboratory issue #946](https://github.com/the-omega-institute/trureturing-experiments/issues/946)
 
+## A fourth energy can be necessary on three prescribed paths
+
+Let the path proper times be $0,s,3s$, with $s\ne0$. A clock energy $E_a$ then contributes the phase $u_a=e^{-i E_a s/\hbar}$ per step. Write $\mu_k=\sum_a w_a u_a^k$ for the clock moments, $c=1-\eta$ for the retained coherence, and allow independent level-blind path phases. The least number of distinct populated energies realizing the full scalar-pinching matrix on these paths is **four** for $0\le c<1/\sqrt5$, **three** for $1/\sqrt5\le c<1$, and **one** at $c=1$.
+
+The measured differences cover all three lags $1,2,3$. For $0<c<1$ agreement up to path rephasing requires the three magnitudes to equal $c$ and the triangle product $\mu_1\mu_2\overline{\mu_3}$ to equal $c^3$. Those conditions are sufficient on a triangle. A common shift of all clock energies can make $\mu_1=c$, leaving $\mu_2=\mu_3=cz$ for some $|z|=1$. Include the virtual sampling time $2s$ in the moment matrix $T_{ij}=\mu_{i-j}$ for $0\le i,j\le3$, where $\mu_0=1$ and $\mu_{-k}=\overline{\mu_k}$. This uses the common Hamiltonian on the three physical arms. No fourth arm has to be measured. If the clock has at most three populated energies, the four columns are dependent. Expanding gives
+
+$$
+\det T=1-6c^2+4c^3+c^4+4c^3(1-c)\operatorname{Re}z.
+$$
+
+Its minimum and maximum over $z$ are $(1-c^2)(1-5c^2)$ and $(1-c)^3(1+3c)$. Below $1/\sqrt5$ the determinant is strictly positive at every phase. At $c=0$ the virtual matrix is the identity. Four energies always suffice: take fourth-root step phases with weights $(1+3c)/4$ at the unit root and $(1-c)/4$ at each other root. On the prescribed time set these weights give real moments $c$ at all three lags.
+
+For $1/\sqrt5\le c<1$ the determinant vanishes at a permitted phase. Substitution into the leading three-by-three determinant $1-3c^2+2c^3\operatorname{Re}z$ gives $(1-c)^2(1+c)/2>0$. The first two leading determinants are $1$ and $1-c^2$, so the leading three-by-three block is positive definite. The last Schur complement is zero. Consequently $T$ is a positive Gram matrix of rank three. If $v_0,\ldots,v_3$ are its Gram vectors, the Toeplitz entries make the map $v_j\mapsto v_{j+1}$ ($j=0,1,2$) an isometry between two bases. Its unitary extension on this three-dimensional space gives the clock step operator. The squared spectral projections of $v_0$ supply normalized weights; its first three iterates span, so all three eigenphases are distinct and occupied. Taking real frequency representatives realizes them for any fixed $s\ne0$. The measured three-path pinching matrix has rank three at $c<1$, proving minimality. At $c=1$ a single phase suffices.
+
+At the transition one can prepare step phases $1,e^{2\pi i/5},e^{-2\pi i/5}$ with weights $1/5,2/5,2/5$. They give $\mu_1=1/\sqrt5$ and $\mu_2=\mu_3=-1/\sqrt5$, with positive triangle product. The replay enumerates determinant terms by permutations, checks the moment identities in the fifth cyclotomic field and verifies a separate interior completion at $c=1/2$.
+
+```sh
+python3 experiments/quantum-geometry/replay/world-operator-prescribed-clock.py
+```
+
+A physical test needs the calibrated time differences, complex pair fringes at a shared phase reference, and a characterized clock spectrum. The sharp boundary concerns exact samples at $0,s,3s$. For a setup with timing error, each lag-$k$ moment changes in magnitude of complex difference by at most $\sum_a w_a |\omega_a|\,|\delta t_k|$ in a fixed frequency convention, since $|e^{ix}-e^{iy}|\le|x-y|$. Selecting frequency offsets relative to a known clock line and propagating the timing and fringe uncertainty is necessary before excluding a level count near the boundary. [Research question #954](https://github.com/the-omega-institute/trureturing-experiments/issues/954)
+
 ## Does the branch clock assignment depend only on the one-copy state?
 
 The five-clock replay above also tests the order of two operations, averaging over an unrecorded preparation label and assigning $H=1-q^2$ from the controlled second-qubit population $q=2P(0)$. For bits $(a,b,c)$ and a uniform three-bit label $t$, prepare the Walsh signs $s_t(a,b,c)=(-1)^{t_1a+t_2b+t_3c}$, or multiply every seed by the same controlled-Z sign $(-1)^{ab}$. In either ensemble the eight normalized seeds are orthonormal. Uniform mixing gives $I_8/8$ before pinching, after pinching and after the control. Thus every one-copy observable has identical statistics. The existence of different pure-state ensembles with the same density matrix is classical ensemble theory. [Hughston, Jozsa and Wootters (1993)](https://www.sciencedirect.com/science/article/pii/0375960193908809)
