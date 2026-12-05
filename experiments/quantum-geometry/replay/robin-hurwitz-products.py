@@ -188,6 +188,29 @@ def check_real_labels():
     print("64 real sign lines: 1120 orthogonal pairs, 896 pairs of overlap 1/2")
 
 
+def check_depth_four(gates):
+    # Vectorizing this matrix gives a two-slot probe. The two identical
+    # query gates act by A M A^T; all scale factors are common to the words.
+    conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0],
+                            [0, 0, -1, 0], [0, 0, 0, -1]])
+    probe = conjugation * left_matrix((1, -1, 1, -1)) * conjugation
+    groups = {}
+    for digit, gate in enumerate(gates):
+        output = tuple((gate * probe * gate.transpose()).entries())
+        groups.setdefault(output, set()).add(digit)
+    fibers = {(0, 4), (1, 3), (2, 5), (6, 7)}
+    assert len(groups) == 4
+    for labels in groups.values():
+        right = tuple(sorted({d % 8 for d in labels}))
+        assert right in fibers and len(labels) == 16
+    for u, v in combinations(groups, 2):
+        assert sum(x*y for x, y in zip(u, v)) == 0
+    origin = next(group for group in groups.values() if 0 in group)
+    x = 64**4
+    assert origin == {d for d in range(64) if ray_minimum(x + d*((x-1)//63))[1] == 0}
+    print("depth 4: two queries without a reference identify membership in the right-label pair {0,4}")
+
+
 def check_origin_tolerance(gates):
     # The relative operator is (4U0)^T (4Ud) = 16A. One query with a
     # maximally entangled reference has overlap tr(A)/4 against the zero gate.
@@ -347,6 +370,7 @@ def main():
     check_hoggar_labels()
     check_real_labels()
     check_constant_word_transition(gates)
+    check_depth_four(gates)
     check_origin_tolerance(gates)
 
 
