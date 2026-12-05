@@ -60,7 +60,7 @@ python3 experiments/quantum-geometry/replay/robin-earliest-frame-readout.py
 
 The python-flint replay checks the excess margin of the first candidate for the depth-77 address $3^{292}$. It also encloses the sixth Fourier coefficient for equally weighted depths and the single-label success proportion under logarithmic sampling with absolute error $1/128$ in the odd divisor ratio. [Single-endpoint certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [Earliest-frame sampling law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
 
-The same command checks a pair of three-frame addresses distinguishable only after five zero gates at the specified error and a second pair whose first distinguishable indices are 775, 50977412 and 53453693183750. [Finite peak and first-probe certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431671928)
+The same command checks a pair of three-frame addresses distinguishable only after five zero gates at the specified error and a second pair whose first distinguishable indices are 775, 50977412 and 53453693183750. At depths 23 and 24 it checks that the uniform error budget requires two and three zero frames, respectively. [Finite peak and first-probe certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431671928) · [Uniform cutoff](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431792094)
 
 ## Three-label LCM precision from a blueprint prefix
 

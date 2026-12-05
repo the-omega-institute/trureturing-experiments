@@ -1,4 +1,4 @@
-"""Certify the earliest-frame readouts in §§22.4 and 39.11 with Arb."""
+"""Certify the earliest-frame readouts in §§22.4, 30.12 and 39.11 with Arb."""
 
 from fractions import Fraction
 from math import isqrt
@@ -162,9 +162,48 @@ def certify_distinguishing_frames():
         print(f"p={p}, first strictly separating frame {high}")
 
 
+def certify_layer_transition():
+    euler_factor = arb.const_euler().exp()
+    for depth, last in ((23, 2), (24, 3)):
+        u = 64**depth
+        target = euler_factor / (6 * depth)
+        # H(q) is bounded by P/phi(P) for the largest primorial P <= 4u.
+        primorial = 2
+        euler_product = Fraction(2)
+        for prime in odd_primes_up_to(200):
+            if primorial * prime > 4 * u:
+                break
+            primorial *= prime
+            euler_product *= Fraction(prime, prime - 1)
+        else:
+            raise AssertionError("primorial needs the next prime")
+        cap = arb(euler_product.numerator) / euler_product.denominator
+        upper = euler_factor * (arb(1) / (6 * (depth + last))).log1p() + cap / (2 * 64**last)
+        assert upper < target
+
+        if depth == 23:
+            odd_lcm = 3**2 * 5 * 7 * 11
+            multiple = (2 * u - 1) // odd_lcm
+            v = odd_lcm * (multiple if multiple % 2 else multiple - 1)
+            assert upper / target < arb("0.99713")
+        else:
+            v = 44600888556964893401705281030205912338300875
+        assert u < v < 2 * u and v % 2
+        limit, d, excess = ray_pair(u, v)
+        # f(0)<0 and d>0 make |f(k)| strictly increasing to |limit|.
+        assert d > 0 and arb(limit.numerator) / limit.denominator + excess(0) < 0
+        lower = excess(last - 1)
+        assert lower > target
+        if depth == 24:
+            assert lower / target > arb("1.00010906")
+        print(f"depth {depth}, smallest uniform final frame {last}, ratios to target",
+              (lower / target).str(12), (upper / target).str(12))
+
+
 if __name__ == "__main__":
     ctx.prec = 192
     certify_endpoint()
     certify_sampling()
     with ctx.workprec(220):
         certify_distinguishing_frames()
+        certify_layer_transition()
