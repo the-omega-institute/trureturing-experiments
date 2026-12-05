@@ -1,0 +1,43 @@
+{
+  "carrier": 695,
+  "twice_rounded_fourth_row_upper": "365396808877",
+  "rounded_square_norm_root": "427433",
+  "dimension": 5632,
+  "rounded_square_denominator": 4096,
+  "max_rounded_square_component": "44377",
+  "square_entries": [
+    [
+      "2332055059",
+      "0"
+    ],
+    [
+      "-1713815",
+      "1840417"
+    ],
+    [
+      "2927238",
+      "-9514230"
+    ],
+    [
+      "144348",
+      "-723303"
+    ],
+    [
+      "2299298261",
+      "0"
+    ]
+  ],
+  "status": "pass",
+  "native_exit_code": 0,
+  "Gamma_lower": "42398885409/1000000000",
+  "coefficient_error": "58443/524288",
+  "Q_squared_norm_upper": "438697/4096",
+  "complete_arithmetic_norm_upper": "10968699/1048576",
+  "matching_lower": "21993218424441/2048000000000",
+  "target": "2057305236341/409600000000",
+  "strict_margin": "731668265171/128000000000",
+  "independent_rounded_square_entries": 605,
+  "independent_fourth_entries": 5,
+  "rounded_square_sha256": "e6314bf868d9a8a19cc4037f378699f6a41bf640aad5ae082094c79b05a21d5d",
+  "seconds": 80.27855762500002
+}
