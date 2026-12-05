@@ -37,6 +37,9 @@ for phase, coefficients in enumerate(old['PHASES']):
     root, = turns['real_roots'](factor)
     slope = src['cubic_root'](coefficients)
     first, second = old['matched_routes'](turns,root)
+    assert sum(map(len, first.values())) == sum(map(len, second.values())) == 32
+    assert len(first) == 8 and len(second) == 12 and first.keys() <= second.keys()
+    assert sum(len(first[key])*len(second[key]) for key in first) == 64
     @cache
     def token(a,b):
         center, _, start, cross, norm = src['signature']((a,b),t)
@@ -45,7 +48,7 @@ for phase, coefficients in enumerate(old['PHASES']):
         return (canonical(cosine,bool(phase)),canonical(center,bool(phase)),
                 canonical(start-center,bool(phase)),canonical(cross**2/norm,bool(phase)),sign)
     def profile(route): return tuple(token(a,b) for a,b in zip(route,route[1:]))
-    for key in first.keys() & second.keys():
+    for key in first:
         for one in first[key]:
             for two in second[key]:
                 pair = (profile(one),profile(two))
@@ -121,7 +124,7 @@ for d in (arb(0),arb('0.2'),arb('0.34')):
 assert abs(G(alpha)) < arb('1e-34')
 assert abs(Gp(alpha)+Gp(arb(0))) < arb('1e-34')
 
-# N is strictly increasing by the analytical concavity proof in proof.txt.
+# The single-height manuscript proves N increases by strict concavity of d(z).
 lo, hi = arb('0.53'),arb('0.55')
 assert N(lo) < 0 < N(hi)
 for _ in range(100):

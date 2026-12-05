@@ -12,6 +12,7 @@ from flint import arb, ctx
 
 
 ROOT = Path(__file__).resolve().parent
+DEFAULT_PLAN = ROOT / "native-seam-turn-height-635-plan.json"
 PLAN_HASH = "387b0e168e2949d9104e80b5891cea23d02bf0d9f52e24befd650f4480fe8fed"
 
 
@@ -89,7 +90,7 @@ def preimage(pieces, low_height, high_height):
     return intervals
 
 
-def main(ratio_text, margin_text):
+def main(ratio_text, margin_text, plan_path):
     ctx.prec = 180
     with redirect_stdout(StringIO()):
         source = run_path(str(ROOT / "native-seam-turn-single-height.py"))
@@ -103,8 +104,10 @@ def main(ratio_text, margin_text):
                 backward(source["Qlegs"], (alpha, beta, alpha))]
     pieces = [harmonic_pieces(profile) for profile in profiles]
 
-    plan_bytes = (ROOT / "native-seam-turn-height-635-plan.json").read_bytes()
-    assert sha256(plan_bytes).hexdigest() == PLAN_HASH
+    plan_bytes = plan_path.read_bytes()
+    plan_hash = sha256(plan_bytes).hexdigest()
+    if plan_path.resolve() == DEFAULT_PLAN:
+        assert plan_hash == PLAN_HASH
     plan = json.loads(plan_bytes)
     ratio, first, error = arb(ratio_text), arb(1673) / 5000, arb(1) / 20000
     margin = arb(margin_text)
@@ -160,12 +163,13 @@ def main(ratio_text, margin_text):
     assert first_only == 99542
     print(f"PASS at speed ratio {ratio_text}: 64 × 2019 cells, "
           f"{first_only} first-only, 29674 with a second reading")
-    print(f"Second-height separation exceeds {margin_text}. Plan SHA-256 {PLAN_HASH}")
+    print(f"Second-height separation exceeds {margin_text}. Plan SHA-256 {plan_hash}")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--ratio", default="127/20")
     parser.add_argument("--margin", default="0.0002")
+    parser.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
     args = parser.parse_args()
-    main(args.ratio, args.margin)
+    main(args.ratio, args.margin, args.plan)
