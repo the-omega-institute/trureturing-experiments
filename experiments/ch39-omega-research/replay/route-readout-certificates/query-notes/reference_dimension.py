@@ -20,6 +20,17 @@ def enclose(label, value, lower, upper):
     print(f"{label} in ({lower}, {upper})")
 
 
+def qutrit_construction(left, right):
+    """Delete the joint positive eigenstate of the two index-one Paulis."""
+    advantage = arb(0)
+    for i, j in product((0, 2), repeat=2):
+        center = (left[i] + left[i + 1] + right[j] + right[j + 1]) / 32
+        radius = ((left[i] - left[i + 1]) ** 2
+                  + (right[j] - right[j + 1]) ** 2).sqrt() / 32
+        advantage += (abs(center) + abs(center - radius) + abs(center + radius)) / 3
+    return advantage
+
+
 def main():
     left = spectrum(2)
     right = spectrum(3)
@@ -49,6 +60,8 @@ def main():
             "0.02259854933511964", "0.02259854933511966")
     enclose("two-dimensional construction", right_entangled,
             "0.02784147550007779", "0.02784147550007780")
+    enclose("three-dimensional construction", qutrit_construction(left, right),
+            "0.02828552000566847", "0.02828552000566848")
     enclose("four-dimensional optimum", full,
             "0.03077705753728091", "0.03077705753728092")
     enclose("rank loss factor", loss,
