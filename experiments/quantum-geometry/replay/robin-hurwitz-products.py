@@ -124,6 +124,7 @@ def check_same_identity_depths(gates):
                 assert hi < arb("1.001616")
             else:
                 lo, hi = trial_ratio_bounds(q)
+            assert c * arb(q).log().log() > 2 * hi  # positive on the entire ray
             for k in range(expected + 1):
                 gain = c * (1 + h / (arb(q).log() + k*h)).log()
                 cost = arb(63) / 64**(k+1)
