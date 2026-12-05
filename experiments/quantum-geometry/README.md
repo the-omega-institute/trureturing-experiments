@@ -44,7 +44,7 @@ Let $Z$ be the limit superior of the least separation precision among the three 
 python3 experiments/quantum-geometry/replay/robin-lcm-prefix-limsup.py 001 001111 001211
 ```
 
-The prefix `001` is pending. The two complete two-frame examples certify $Z=7$ and $Z=8$, respectively, for every continuation. The output gives the highest and lowest label addresses, rational bounds on their limiting ratio, and rational Taylor bounds on the threshold exponential. With no arguments the replay also checks first-corner examples giving $Z=2$ and $Z=3$. [Finite-prefix proof in issue #6995](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [Three-label section in the book](https://books.trureturing.org/quantum-geometry/en/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.html)
+The prefix `001` is pending. The two complete two-frame examples certify $Z=7$ and $Z=8$, respectively, for every continuation. The output gives the highest and lowest label addresses, the exact extreme ratios over joint future digits, and rational Taylor bounds on the threshold exponential. With no arguments the replay also checks first-corner examples giving $Z=2$ and $Z=3$. [Finite-prefix proof in issue #6995](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [Three-label section in the book](https://books.trureturing.org/quantum-geometry/en/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.html)
 
 ## One-frame contraction and same-direction qubit copies
 

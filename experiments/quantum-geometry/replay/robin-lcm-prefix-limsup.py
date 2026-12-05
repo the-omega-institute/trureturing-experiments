@@ -46,11 +46,12 @@ def certificate(prefix):
     if first_corner is None:
         return None, {"reason": "no corner in prefix"}
 
-    # U_i lies in [q_i, q_i+1]/4**len(prefix). The first corner fixes the order.
+    # The first corner fixes the order. For slopes 1 < v < 2, the
+    # least tail of U_H-v*U_L repeats (1,2), and the largest repeats (2,0).
     high = addresses.index(max(addresses))
     low = addresses.index(min(addresses))
-    lower = Fraction(addresses[high], addresses[low] + 1)
-    upper = Fraction(addresses[high] + 1, addresses[low])
+    lower = Fraction(3 * addresses[high] + 1, 3 * addresses[low] + 2)
+    upper = Fraction(3 * addresses[high] + 2, 3 * addresses[low])
     tau = Fraction(1, 2 if first_corner == 1 else 4**first_corner)
     sign, exp_low, exp_high = compare_exponential(tau, lower, upper)
     base = 2 if first_corner == 1 else 2 * first_corner + 1
