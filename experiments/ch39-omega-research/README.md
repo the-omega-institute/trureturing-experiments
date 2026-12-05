@@ -12,6 +12,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 四对四匹配的复输运边界可提供多少闭支撑？ | 32 个投影纤维各有至少 10 个闭支撑。由此得到对 Cayley 范数至多九个不同素因子的有效搜索。 | [复边界精确回放](replay/waist-four-four-runge/waist-four-four-complex-boundary.py) |
 | 四对四腰面配对的 Runge 边界如何分裂？ | 双向精确计算首角和输运边界，分裂分支给出至少 38 个高斯域闭支撑及总计 88 个闭支撑。 | [边界因子](replay/waist-four-four-runge/waist-four-four-runge-fibres.py) · [正规化首个边界](replay/waist-four-four-runge/waist-four-four-first-boundary-runge.py) · [分裂方向](replay/waist-four-four-runge/waist-four-four-split-runge-boundary.py) |
 | 八个短原生方向的切线守卫需要多少地址位？ | 在指定的有理标定上实现 37 个掩码。六个位可编码全部掩码，单一首启用 FRACTRAN 程序在 296 种输入上执行对应查询。 | [整数回放](replay/native-short-guard-register-replay.py)，运行 `python3 experiments/ch39-omega-research/replay/native-short-guard-register-replay.py`。 |
 | 少量原生端点能否与双直角的诱导路径保持同长、同钟和带符号 Spin？ | 乾门邻域与正则腰部的退化构型可用精确系数排除。对首末段采用 1155、55 的连续中段构造，两段比较中的两个原生候选都留下严格非零的二阶长度差。 | [乾门右角](replay/native-qian-two-joins-replay.py)、[腰部塌缩](replay/native-waist-double-collapse-replay.py)、[两段候选](replay/native-bridge-comparison-leg-replay.py)。从仓库根目录用 Python 3 和 SymPy 运行所链接脚本。 |
