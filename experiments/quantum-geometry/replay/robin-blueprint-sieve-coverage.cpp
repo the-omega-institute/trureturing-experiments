@@ -1,5 +1,6 @@
 // Optional full coverage replay for raw blueprint digits 0 and 21.
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cstdint>
 #include <iostream>
@@ -34,6 +35,12 @@ int main() {
     std::vector<Word> table((classes + 1) * stride);
     Word* saved_last = table.data() + classes * stride;
     table[0] = 1;
+    constexpr Word address_modulus = 21 * modulus;
+    constexpr Word inverse_base = (3 * address_modulus + 1) / 64;
+    static_assert(64 * inverse_base % address_modulus == 1);
+    constexpr std::array<Word, 3> terminals = {20, 41, 62};
+    std::array<int, 3> last_missing{};
+    Word sentinel = 1;
     Word weight = 1;
     bool full[classes]{};
     for (int depth = 1; depth <= 78; ++depth) {
@@ -77,6 +84,21 @@ int main() {
             full[r] = depth >= classes && gaps == 0;
             missing += gaps;
         }
+        // Prefix addresses are sentinel + 21*s, with s in the current table.
+        sentinel = 64 * sentinel % address_modulus;
+        for (unsigned i = 0; i < terminals.size(); ++i) {
+            Word parent = address_modulus - terminals[i] * inverse_base % address_modulus;
+            Word difference = (parent + address_modulus - sentinel) % address_modulus;
+            if (difference % 21 != 0) {
+                return 1;
+            }
+            Word target = difference / 21;
+            Word r = target % classes;
+            Word k = target / classes;
+            if (!full[r] && ((table[r * stride + k / 64] >> (k % 64)) & 1) == 0) {
+                last_missing[i] = depth;
+            }
+        }
         if (depth >= 77) {
             std::cout << "depth " << depth << " missing " << missing;
             if (missing != 0) {
@@ -89,5 +111,12 @@ int main() {
             }
         }
         weight = 64 * weight % modulus;
+    }
+    for (unsigned i = 0; i < terminals.size(); ++i) {
+        std::cout << "terminal " << terminals[i] << " eventually always reached from "
+                  << last_missing[i] + 1 << '\n';
+        if (last_missing[i] != 63) {
+            return 1;
+        }
     }
 }
