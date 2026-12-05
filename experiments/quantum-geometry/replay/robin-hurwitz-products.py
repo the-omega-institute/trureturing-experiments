@@ -705,6 +705,116 @@ def check_reference_clock(gates, terminals, identity):
     print("Shortest physical reference word: 24 gates visit all 288 adjusted "
           "signed terminals before returning, with a worst wait of 287 zero frames")
 
+    check_paired_power_clock(gates, visited, group, unit)
+
+
+def label_addresses(gates, sentinel):
+    addresses = [sentinel] * 3
+    for gate in gates:
+        for digit in (gate // 16, gate // 4 % 4, gate % 4):
+            for label in range(3):
+                rotated = 3 if digit == 3 else (digit + label) % 3
+                addresses[label] = 4 * addresses[label] + rotated
+    return addresses
+
+
+def check_smaller_pair_moduli(indices, identity_id):
+    # Two identity triples followed by zeros share H_0 at both cubic samples.
+    block = 64**3
+    triples = [label_addresses((w // 4096, w // 64 % 64, w % 64), 0)
+               for w, index in enumerate(indices) if index == identity_id]
+    pending = set(range(3, 45, 2))
+    powers = {m: [pow(64, j**3 - 6, 3*m) for j in (576, 579)] for m in pending}
+    for left, right in product(triples, repeat=2):
+        q, x, y = [block**2 + block*a + b for a, b in zip(left, right)]
+        if q % 9:
+            continue
+        for m in tuple(pending):
+            # 3F_e^k(w)+e = (3w+e)64^k. Each slot must have an obstructed label.
+            if all(((3*x + 1)*power - 1) % (3*m) == 0 or
+                   ((3*y + 2)*power - 2) % (3*m) == 0 for power in powers[m]):
+                pending.remove(m)
+        if not pending:
+            break
+    assert not pending, pending
+    print("All 21 smaller odd moduli miss a compatible signed-identity word "
+          "at both cubic samples 576 and 579")
+
+
+def check_paired_power_clock(gates, clock, three_gate_products, unit):
+    """Replay paired exact-power samples and their two companion residue tests."""
+    def advance(terminal, gate, count):
+        for _ in range(count):
+            terminal = gate * terminal / 4
+        return terminal
+
+    # The physical reference uses zeros and a three-gate bridge between powers.
+    # Bridge products in three_gate_products have the same scale 4 as terminal.
+    for exponent in (2, 3, 6, 9):
+        previous_depth = 0
+        previous = unit
+        for j in range(1, 578):
+            slot = j % 576
+            phase = 3 * (slot // 6) + slot % 3
+            adjusted = fmpz_mat(4, 4, clock[phase])
+            depth = j**exponent
+            target = advance(adjusted, gates[0], depth % 3)
+            if j == 1:
+                assert target == gates[21]
+            else:
+                padded = advance(previous, gates[0], (depth - previous_depth - 3) % 3)
+                bridge = target * padded.transpose() / 4
+                assert tuple(bridge.entries()) in three_gate_products
+                assert bridge * padded / 4 == target
+            assert ((j + 3)**exponent - depth) % 6 == 3
+            assert ((j + 576)**exponent - depth) % 6 == 0
+            previous, previous_depth = target, depth
+
+    def companion(w, label, frames):
+        for _ in range(frames):
+            w = (64 * w + 21 * label) % 45
+        return w
+
+    compatible = [(x, y) for x, y in product(range(45), repeat=2)
+                  if (4*x + 7*y) % 9 == 3]
+    assert len(compatible) == 225
+    first_blocked = 0
+    for x, y in compatible:
+        assert (companion(x, 1, 6), companion(y, 2, 6)) == (x, y)
+        if x == 0 or y == 0:
+            first_blocked += 1
+            assert companion(x, 1, 3) and companion(y, 2, 3)
+    assert first_blocked == 10
+
+    # Read the four actual gates from the same sentinel under all three labels.
+    sample_word = (0, 15, 43, 40)
+    words = label_addresses(sample_word, 1)
+    terminal = unit
+    for gate in sample_word:
+        terminal = advance(terminal, gates[gate], 1)
+    assert words == [16841448, 22409409, 27981270]
+    assert tuple(advance(terminal, gates[0], (-4) % 3).entries()) == clock[2]
+    assert [w % 45 for w in words] == [18, 39, 0]
+    gap = 5**2 - 2**2
+    assert advance(terminal, gates[0], gap % 3) == terminal
+    assert [companion(w, label, gap) for label, w in enumerate(words)] == [27, 12, 27]
+    q = fmpz(words[0])
+    margin = arb.const_euler().exp() * arb(q).log().log() - arb(q.divisor_sigma(1)) / q
+    assert arb("1.93454") < margin < arb("1.93456")
+    # At the chosen square 25 the integer already passes the monotonicity test.
+    # Check the next sampled endpoint via its logarithm and the divisor-ratio
+    # saturation bound, without expanding the integer at square 581**2.
+    odd = q // (q & -q)
+    start = q * 64**gap
+    bits = start.bit_length() - 1
+    assert 6 * (start // odd) >= (bits + 2) * (bits + 7)
+    last_depth = (5 + 576)**2
+    log_endpoint = arb(q).log() + (last_depth - 4) * arb(64).log()
+    lower_margin = arb.const_euler().exp() * log_endpoint.log() - 2 * arb(odd.divisor_sigma(1)) / odd
+    assert lower_margin > 0
+    print("576 power samples: 288 signed pairs, all 225 compatible residue pairs "
+          "pass at one slot, 10 require the second, and both tested endpoint margins are positive")
+
 
 def check_phase_readers(gates):
     # Trace the actual zero-gate orbit on the three quaternion basis axes.
@@ -794,6 +904,7 @@ def main():
     check_reference_clock(gates, matrices, identity)
     identity_id = matrices.index(64 * identity)
     assert totals[identity_id] == 640 and indices[0] == identity_id
+    check_smaller_pair_moduli(indices, identity_id)
     for table, expected_size, occupied in [(wide, 1024, 269), (tight, 54, 42)]:
         hits = Counter(indices[q - x] for q in table)
         assert len(table) == expected_size and len(hits) == occupied
