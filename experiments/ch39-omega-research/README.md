@@ -12,6 +12,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 平方输运范数的共享素数受哪些二次特征限制？ | 在一个分裂素数的两个高斯嵌入处排除 32 个代表分量各一个标记。129 个分裂素数另外给出满秩的 256 列二次特征矩阵。 | [共同素数](replay/waist-four-four-runge/waist-four-four-square-norm-frobenius.py) · [Kummer 秩](replay/waist-four-four-runge/waist-four-four-kummer-rank.py) |
 | 四对四腰面配对的共享素数有哪些精确估值？ | 双向高斯对角回放核对首控制的估值关系。在 128 条有效分支上，对侧控制的二次关系给出精确三阶估值。 | [高斯对角](replay/waist-four-four-runge/waist-four-four-complex-diagonals.py) · [双向对角](replay/waist-four-four-runge/waist-four-four-double-diagonal.py) · [对侧控制](replay/waist-four-four-runge/waist-four-four-opposite-affine-valuation.py) |
 | 四对四匹配的复输运边界可提供多少闭支撑？ | 32 个投影纤维各有至少 10 个闭支撑。由此得到对 Cayley 范数至多九个不同素因子的有效搜索。 | [复边界精确回放](replay/waist-four-four-runge/waist-four-four-complex-boundary.py) |
 | 四对四腰面配对的 Runge 边界如何分裂？ | 双向精确计算首角和输运边界，分裂分支给出至少 38 个高斯域闭支撑及总计 88 个闭支撑。 | [边界因子](replay/waist-four-four-runge/waist-four-four-runge-fibres.py) · [正规化首个边界](replay/waist-four-four-runge/waist-four-four-first-boundary-runge.py) · [分裂方向](replay/waist-four-four-runge/waist-four-four-split-runge-boundary.py) |
