@@ -1,0 +1,26 @@
+"""Publish the verified research handoff only after the final guard has accepted actual results."""
+from pathlib import Path
+import json,subprocess,uuid
+B=Path(__file__).parent;L=B.parent
+read=lambda n:json.loads((B/n).read_text())
+g=read('r247-final-guard.json');a=read('r247-acceptance.json');s=read('session.json');assert g['status']=='pass'
+p=a['weakest']['carrier'];floor=a['display_floor'];event=str(uuid.uuid4())
+body=f'''R247 completed the nonoverlapping p=865,...,880 research scope. The least integer ceiling of twice each complex rounding-residue modulus gives all sixteen complete eleven-sector certificates. The weakest carrier is p={p}; after one complete crossing debit the new band floor is {a['band_mixed_floor']} > {floor}, and the original p=3 prefix remains >17/20. This is manual ARGUED mathematics, without Lean verification or compact-proof compression.
+
+- [x] Preserved all 863 predecessor pairs and 58 conclusions, all 322 signed terms, full Gamma tail, ordered noncommuting products, both finite endpoints, integer-width guards, exact weighted domain and one crossing debit. All four same-source norm estimates remain recorded. There remain 149119 unresolved positive blocks.
+- [x] Scientific stages exited [0,0,0]. Complete fourth powers cover 90112 rows and 253800448 upper-triangle entries, plus 9680 first-square and 80 fourth-power direct checks. All 90112 radical and 90112 chord residue rows are retained; independent direct convolution reconstructed {a['direct_complete_residue_rows']} complete maximizing/endpoint rows ({a['direct_residue_entries']} entries). Separate exact diagnostics passed 110269 assertions. A missed copied carrier bound caused initial exit 2; its source/receipts were preserved, the guard was corrected and only affected stages reran with unchanged coefficients. No complete independent numerical audit is claimed.
+- [x] The sole local ./tbook check --book omega-unification exited 0 and all {g['unchanged_checked_book_inputs']} captured inputs stayed unchanged. It checks the exact through-864 manuscript projected onto the current baseline/lock; it does not check a through-880 publication or claim Pages acceptance. The projections were restored exactly. Final Guard exited 0; owned matrices, arrays and binaries are removed, and the continuing core worktree is clean with no unpushed commits.
+
+The requested notes-r247.md and compact original sources/receipts are saved in the persistent lane workspace. Archive #893 normally merged at {g['archive_893_landed_commit']}; all 97 original blob identities match its landed tree. Book #8156 remains open: its current PR Check, selected inputs, HTML, conventions, native check and CodeQL succeeded, while old push Linux/macOS setup failures and a superseded cancelled conventions run remain. Their raw original evidence is saved; no failing-check merge, direct main push, check bypass, replacement PR or CI waiting was attempted. Registered pr-status still reports unknown after its actual tool error; gh supplied the raw terminal observations.
+
+Keep #5917 open for the existing publication. Next publish these sixteen pairs and the shorter integer-ceiling argument bilingually, archiving the original R247 evidence first and preserving the historical intervals, all four norm consumers and the 1000-line limit. Reuse #8156 if still open; the next real increment starts from its registered predecessor, rather than manufacturing an empty trigger. No following-band research before this increment is published.
+
+<!-- chrono-agent:v6 event={event} parent=- task={s['task']} -->
+**Agent** `{s['agent']}` · **session** `{s['session']}` · **model** `{s['model']}` · **action** `check` · **state** `succeeded` · **target** `the-omega-institute/trureturing-books#5917` · **machine** `{s['machine']}`
+<!-- /chrono-agent:v6 event={event} -->
+'''
+pth=B/'completion.txt';pth.write_text(body)
+r=subprocess.run(['gh','issue','comment','5917','--repo','the-omega-institute/trureturing-books','--body-file',str(pth)],capture_output=True,text=True)
+(B/'completion-result.json').write_text(json.dumps(dict(exit_code=r.returncode,stdout=r.stdout,stderr=r.stderr),indent=2)+'\n');assert r.returncode==0,r.stderr
+report=dict(lane='rh11-books-unification-rh',round=247,status='insight',guard='pass',metric=1,delta=1,branch=s['branch'],commit='-',pr_url='-',description=f'Manually certified complete eleven-sector CM blocks p=865..880 above {floor}, minimum p={p}, using least integer Euclidean residue ceilings; preserved prefix >17/20 and passed exact acceptance, scoped checking and final Guard.',lesson='Use the least integer modulus ceiling, compare identical matrices across all retained norm bounds, and preserve original failed inputs when repairing carrier or lock mismatches.',next_hypothesis=f'Finish normal #8156 acceptance/recovery, archive R247 originals and publish all sixteen pairs bilingually. Preserve p={p}, band >{floor}, original p=3 prefix >17/20, 863 earlier pairs, 58 conclusions, four norm estimates, full Gamma, ordered products, both endpoints, integer widths, weighted domain, one crossing debit, 149119 unresolved blocks and the 1000-line limit.')
+(B/'autoresearch-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

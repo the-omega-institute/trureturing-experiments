@@ -1,0 +1,6 @@
+WARNING books/omega-unification/zh/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+check: hidden by site.toml [books].hide, not checked: example-monograph, example-primer
+check: 1 book(s), 0 error(s), 4 warning(s)
