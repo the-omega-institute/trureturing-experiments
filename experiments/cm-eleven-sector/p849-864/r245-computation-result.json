@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r245-coefficients.py",
+      "source_sha256": "bac77ca107ec151643edee03c0b618e560a04f15067255147f97912c520ae1b4",
+      "exit_code": 0,
+      "seconds": 21.445318708000002
+    },
+    {
+      "source": "r245-square-check.py",
+      "source_sha256": "72a152c35ef2869492bba27176ed4461d370ba40acb63617e96289cad3c13465",
+      "exit_code": 0,
+      "seconds": 185.082730584
+    },
+    {
+      "source": "r245-fourth-check.py",
+      "source_sha256": "a5b5bf1f0c339ba6d44bb2b2c933a17311ab7f0283dc03bc5788d9cb5032e27f",
+      "exit_code": 0,
+      "seconds": 901.3913465829999
+    }
+  ],
+  "seconds": 1107.9311331669999,
+  "max_child_rss_bytes": 590381056
+}

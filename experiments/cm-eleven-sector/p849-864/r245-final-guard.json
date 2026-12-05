@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "scientific_stage_exits": [
+    0,
+    0,
+    0
+  ],
+  "book_check_exit_code": 0,
+  "unchanged_book_inputs": 415,
+  "baseline_carriers": 847,
+  "preserved_conclusions": 56,
+  "new_carriers": 16,
+  "minimum_carrier": 849,
+  "band_floor": "13904871660893/2150400000000",
+  "display_floor": "129/20",
+  "prefix_floor": "7312209438161/8601600000000",
+  "residue_method_reused": true,
+  "direct_complete_residue_rows": 48,
+  "archive_892_landed_commit": "48431bea88f4d55b7f743a33ef92dcecc15368cc",
+  "archive_original_blobs_preserved": 105,
+  "owned_temporary_matrices_arrays_binaries_removed": true,
+  "worktree_clean": true,
+  "worktree_retained_for_continuing_lane": true,
+  "lean_verification": false,
+  "independent_complete_numerical_audit": false,
+  "note_sha256": "0ab5e4b843f8857cc8533f5d2b34b057a73a30012ddf7d563e7db63e708dd173",
+  "source_sha256": "73a7a696c164fedbf96582d764037334b718a9f3ce78f63c128362fce2e11712"
+}
