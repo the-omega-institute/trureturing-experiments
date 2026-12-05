@@ -94,6 +94,77 @@ def check_dictionary(addresses, frames):
     return sizes, max(sizes).bit_length()
 
 
+def check_reading_gaps(addresses, expected_pair, bits):
+    # F = alpha*R(0) - R(1) + (1-alpha)*R(9). A per-reading error
+    # delta moves F by at most 2*delta, hence the quarter-gap radius.
+    ordered = sorted(addresses)
+    alpha = (64**8 - 1) / arb(64**9 - 1)
+    h = arb(64).log()
+    c = arb.const_euler().exp()
+    values = []
+    for q in ordered:
+        x = arb(q).log() / h
+        values.append(c * (alpha * (x / (x + 9)).log() - ((x + 1) / (x + 9)).log()))
+    gaps = [left - right for left, right in zip(values, values[1:])]
+    i = ordered.index(expected_pair[0])
+    assert tuple(ordered[i:i + 2]) == expected_pair
+    assert all(gap > gaps[i] for j, gap in enumerate(gaps) if i != j)
+    radius = gaps[i] / 4
+    assert arb(2)**-bits < radius < arb(2)**(1 - bits)
+    print(f"{len(ordered)} candidates: closest pair {expected_pair}, "
+          f"quarter-gap {radius.str(18)}, {bits} fractional bits suffice")
+
+
+def check_register(addresses):
+    n = len(addresses)
+    states = set(range(n))
+    gates = [{} for _ in range(64)]
+    words = [tuple((q >> shift) & 63 for shift in (12, 6, 0)) for q in sorted(addresses)]
+    # Fix the first two transitions. Reading the same digit at different
+    # times must always use the same permutation.
+    requests = []
+    for first, second, third in words:
+        a = gates[first].setdefault(0, first % n)
+        b = (5 * a + second) % n
+        assert gates[second].setdefault(a, b) == b
+        requests.append((third, b))
+    assert len(set(requests)) == n
+    forbidden = [set(gate.values()) for gate in gates]
+    assert all(len(image) == len(gate) for image, gate in zip(forbidden, gates))
+    forced = [gates[d][s] for d, s in requests if s in gates[d]]
+    assert len(set(forced)) == len(forced)
+
+    # Match the remaining third transitions to distinct final states.
+    # If no free target is allowed, displace one earlier match to a free
+    # target. The finite check below constructs the matching itself.
+    free = states.difference(forced)
+    owner = {}
+    for digit, src in requests:
+        if src in gates[digit]:
+            continue
+        available = free - forbidden[digit]
+        if available:
+            target = min(available)
+            free.remove(target)
+        else:
+            reserve = min(free)
+            target = next(target for target, (other, _) in owner.items()
+                          if target not in forbidden[digit] and reserve not in forbidden[other])
+            owner[reserve] = owner.pop(target)
+            free.remove(reserve)
+        owner[target] = (digit, src)
+    for target, (digit, src) in owner.items():
+        gates[digit][src] = target
+    for gate in gates:
+        assert len(set(gate.values())) == len(gate)
+        gate.update(zip(sorted(states - gate.keys()), sorted(states.difference(gate.values()))))
+        assert set(gate.keys()) == set(gate.values()) == states
+    results = {gates[c][gates[b][gates[a][0]]] for a, b, c in words}
+    assert results == states
+    print(f"{n} distinct final states, {len(gates)} fixed permutations, "
+          f"{len(forced)} third transitions fixed by the first two frames")
+
+
 def main():
     ctx.prec = 192
     assert 0 <= reference_term(X) - as_ball(LOWER) < arb(1) / DEPTH**3
@@ -139,6 +210,11 @@ def main():
         counts, bits = check_dictionary(table, frames)
         assert (counts, bits) == expected
         print(f"{name}: projections {counts}, maximum message width {bits} bits")
+
+    for table, pair, bits in [(outer, (470925, 471240), 17),
+                              (eligible, (485925, 485940), 21)]:
+        check_reading_gaps(table, pair, bits)
+        check_register(table)
 
 
 if __name__ == "__main__":
