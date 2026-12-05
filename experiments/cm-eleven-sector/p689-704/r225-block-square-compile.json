@@ -1,0 +1,11 @@
+{
+  "command": [
+    "clang++",
+    "-O3",
+    "-std=c++17",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r225-evidence/r225-block-square.cpp",
+    "-o",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r225-evidence/r225-block-square"
+  ],
+  "exit_code": 1
+}

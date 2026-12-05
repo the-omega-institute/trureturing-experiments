@@ -1,0 +1,12 @@
+{
+  "previous_band_minimum": 675,
+  "previous_Gamma": "42340487099/1000000000",
+  "previous_norm_upper": "11356549/1048576",
+  "previous_band_mixed_floor": "265237876873771/43008000000000",
+  "current_band_minimum": 689,
+  "Gamma_increase": "41057161/1000000000",
+  "norm_upper_increase": "52069/262144",
+  "floor_decrease": "91186632409/512000000000",
+  "shortfall_below_six": "93960049717/8601600000000",
+  "negative_witness": false
+}

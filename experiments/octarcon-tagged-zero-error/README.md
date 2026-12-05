@@ -1,0 +1,5 @@
+# Two shared bits for optimal zero-error cube readout
+
+Seven equal signals encode a cube vertex. An independent biseparable eight-qubit token provides a reference through one unknown common rotation. A classical preparation label available to the receiver allows zero wrong reports and worst-vertex correct probability exactly 5/369. Choosing one of four antipodal pairs uniformly attains this with two shared bits. Every protocol attaining the rate must distinguish the four equiprobable axes. [Proof and information cost](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435339439)
+
+Run `python3 verify.py` with Python 3 and SymPy. The script evaluates the 119 cuts with both blocks of size at least two in rational arithmetic. It checks the explicit dual shared by the eight singleton cuts in algebraic arithmetic. Finally it checks the strict single-target bound and the two-pole construction. [Antipodal pair certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435273905) · [Singleton cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7435319565)

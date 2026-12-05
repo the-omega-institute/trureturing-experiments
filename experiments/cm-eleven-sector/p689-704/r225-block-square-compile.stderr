@@ -1,0 +1,12 @@
+In file included from /Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r225-evidence/r225-block-square.cpp:4:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/algorithm:2057:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/atomic:607:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__atomic/atomic_flag.h:20:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support.h:112:
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:18:10: error: 'pthread.h' file not found with <angled> include; use "quotes" instead
+   18 | #include <pthread.h>
+      |          ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/c++/v1/__thread/support/pthread.h:19:10: fatal error: 'sched.h' file not found
+   19 | #include <sched.h>
+      |          ^~~~~~~~~
+2 errors generated.

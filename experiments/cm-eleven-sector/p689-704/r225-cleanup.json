@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "removed": [
+    {
+      "path": "r225-block-square",
+      "sha256": "5b4cdc7fc955b9f9fc5e0fb94778b274898756e1494a638e7d9be006b8b32e7b",
+      "bytes": 37856,
+      "reason": "exact computation and receipt acceptance complete"
+    },
+    {
+      "path": "r225-fourth-power",
+      "sha256": "900176c9fd68bfabfc5c81813f8f089a82adf6694d373d5e2091d0f71778630a",
+      "bytes": 39696,
+      "reason": "exact computation and receipt acceptance complete"
+    },
+    {
+      "path": "r225-coefficients.npz",
+      "sha256": "b790fb333bd4525b0b32652be5405bee838420bd3b84145df35476c239f219a4",
+      "bytes": 15860582,
+      "reason": "interval producer, complete arithmetic and acceptance terminated"
+    }
+  ],
+  "rounded_matrices_remaining": [],
+  "python_cache_remaining": [],
+  "note": "Logical file sizes do not measure physical APFS release; scientific source and compact receipts remain through next-round archival and publication acceptance."
+}
