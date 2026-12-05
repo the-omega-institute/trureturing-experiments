@@ -318,6 +318,32 @@ The sixth clock at $(0,1)$ has predicted $q=\sqrt{913}/25$, since $H(0,1)=C+E-A=
 
 If the vacuum prior allows any harmonic $H$, the same five rates admit different predictions. Let $z=x+iy$. Adding a small multiple of $\operatorname{Re}((z^4+4)(z-1))$ preserves all five inputs and changes the held-out profile value by $-5$ times that multiple. Even with the sixth rate supplied, $\operatorname{Re}(z^2-z^6)$ vanishes at all six sites and at the center, while its Hessian at the center is $\operatorname{diag}(2,-2)$. Both additions are harmonic as real parts of holomorphic polynomials. The finite fit therefore needs the quadratic prior to infer curvature. A physical connection from quantum population dynamics to this metric would require a separate coupling law. [Experimental question and acceptance criteria, #922](https://github.com/the-omega-institute/trureturing-experiments/issues/922)
 
+## Can a clock measure the same coherence loss on three paths?
+
+Recombine two arms at a time in an equal-population three-arm interferometer. Applying a variable phase at the output gives the fringe visibility $V_{ij}$. A single §39.13 pinching rate predicts $V_{ij}=1-\eta$ on every occupied pair in this ideal readout. The path populations are measured separately so the interference term can be normalized. An experiment would also need independent calibration of each pair's instrumental contrast, for example with the internal clock held in one energy eigenstate.
+
+A clock carried on arm $i$ evolves by $U_i=\exp(-iH\tau_i/\hbar)$ in that arm's proper time. Assume the same internal Hamiltonian throughout, an initially uncorrelated path and clock, and coherent transport with other path information erased. Tracing out the clock multiplies the input path coherence by
+
+$$
+G_{ij}=\operatorname{Tr}(U_i\rho_{\rm clock}U_j^\dagger)
+      =\sum_a w_a e^{-iE_a(\tau_i-\tau_j)/\hbar},
+\qquad V_{ij}=|G_{ij}|,
+$$
+
+where $w_a$ is the population at distinct energy $E_a$. Arm phases can rotate $G_{ij}$ in the complex plane. Its magnitude and the loop product $G_{01}G_{12}G_{20}$ are invariant under that change. The two-path proper-time visibility formula is due to Zych et al. Here we compare several pairs at the same setting. [Proper-time interference](https://arxiv.org/abs/1105.4531)
+
+Take three equally spaced proper times, with spacing $s$ seconds, and equally populate energies $0$ and $\hbar\omega$. Choose $e^{-i\omega s}=(3-4i)/5$. The adjacent pairs have $V^2=4/5$, and the outer pair has $V^2=9/25$. The squared-visibility difference $11/25$ rules out every common pinching rate at this setting. More generally, for a finite clock with a nonzero energy variance, $|G(s)|^2=1-\operatorname{Var}(H)s^2/\hbar^2+O(s^4)$. Thus at small spacings the outer pair loses visibility squared four times as fast in $s^2$ as an adjacent pair.
+
+There is a second test even when all measured magnitudes coincide. On $r$ occupied paths the clock matrix has rank at most the number of populated distinct energies, since it is the Gram matrix of the phase vectors with components $\sqrt{w_a}e^{-iE_a\tau_i/\hbar}$. Scalar pinching gives $(1-\eta)\mathbf 1\mathbf 1^\dagger+\eta I$, with eigenvalues $r-(r-1)\eta$ and $\eta$ (multiplicity $r-1$). Its rank is $r$ at $0<\eta\le1$, also after any path rephasing. Comparing the full matrices therefore requires at least $r$ populated energies to realize scalar pinching by this clock mechanism. At coincident proper times all overlaps are one. For a phase-sensitive control, occupy three of the four fourth-root frequencies, omitting the zero frequency and assigning equal weights to the others. Every distinct overlap is $-1/3$. All six visibilities agree, but the triangle product is $-1/27$, whereas scalar pinching with $1-\eta=1/3$ gives $+1/27$.
+
+The bound is attainable. With $\tau_j=js$, take $E_a=2\pi\hbar a/(rs)$, $0\le a<r$. Prepare energy weights $w_0=1-\eta+\eta/r$ and $w_{a>0}=\eta/r$. The sum of the $r$th roots of unity vanishes on every distinct path pair, leaving $G_{ij}=1-\eta$. Changing $\eta$ in this construction changes the prepared clock populations. The replay checks the half-pinch and both endpoints for four occupied paths. It calculates output probabilities at four port phases for each pair and reconstructs the complex overlap.
+
+```sh
+python3 experiments/quantum-geometry/replay/world-operator-proper-time-fringes.py
+```
+
+The spacings and internal spectrum here are supplied inputs. Predictions for a gravitational experiment require the proper-time differences along its actual arms and calibrated fringe scans. Margalit et al. measured two-path clock interference with an induced difference in clock rates. Their experiment illustrates the readout and uses a simulated proper-time lag. The present three-path contrast is a prediction for the specified parameters. [Two-path clock experiment](https://arxiv.org/abs/1505.05765) · [Laboratory issue #946](https://github.com/the-omega-institute/trureturing-experiments/issues/946)
+
 ## Does the branch clock assignment depend only on the one-copy state?
 
 The five-clock replay above also tests the order of two operations, averaging over an unrecorded preparation label and assigning $H=1-q^2$ from the controlled second-qubit population $q=2P(0)$. For bits $(a,b,c)$ and a uniform three-bit label $t$, prepare the Walsh signs $s_t(a,b,c)=(-1)^{t_1a+t_2b+t_3c}$, or multiply every seed by the same controlled-Z sign $(-1)^{ab}$. In either ensemble the eight normalized seeds are orthonormal. Uniform mixing gives $I_8/8$ before pinching, after pinching and after the control. Thus every one-copy observable has identical statistics. The existence of different pure-state ensembles with the same density matrix is classical ensemble theory. [Hughston, Jozsa and Wootters (1993)](https://www.sciencedirect.com/science/article/pii/0375960193908809)
