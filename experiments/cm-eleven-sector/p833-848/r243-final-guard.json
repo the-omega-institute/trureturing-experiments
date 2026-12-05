@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "scientific_stage_exits": [
+    0,
+    0,
+    0
+  ],
+  "book_check_exit_code": 0,
+  "unchanged_book_inputs": 415,
+  "baseline_carriers": 831,
+  "preserved_conclusions": 54,
+  "new_carriers": 16,
+  "minimum_carrier": 841,
+  "band_floor": "131668582007951/21504000000000",
+  "display_floor": "6",
+  "prefix_floor": "7312209438161/8601600000000",
+  "new_chord_factorizations_independently_reviewed": true,
+  "owned_temporary_matrices_arrays_binaries_removed": true,
+  "worktree_clean": true,
+  "worktree_retained_for_continuing_lane": true,
+  "registry_failure_diagnosed_and_existing_owner_notified": true,
+  "predecessor_publication_not_accepted": true,
+  "lean_verification": false,
+  "independent_complete_numerical_audit": false,
+  "note_sha256": "a57456431989d1a38d2bfb0d2f2226fcbc7a85c739a106aadd4ce8e4ed518cd3",
+  "source_sha256": "e125445c9315d0ddf3a12748a226b07a912b1c2a102ef9d41ac51cf7d3a29e5d"
+}

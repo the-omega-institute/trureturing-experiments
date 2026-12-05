@@ -1,0 +1,19 @@
+{
+  "status": "diagnosed; existing repair owned externally",
+  "predecessor": 8156,
+  "repair_prs": [
+    8141,
+    8154
+  ],
+  "original_failed_runs": [
+    47542185845,
+    47542185850
+  ],
+  "failure": "unregistered arc-body appendix in immutable base, before candidate inventory validation",
+  "local_adapter": "tools/ci/harness_check.py:98",
+  "template_owner": "the-omega-institute/trureturing-books-template",
+  "local_adapter_sha256": "e16918dc5b61b3b5228fde3f6a11a3ac0c95d35885c8a5f3156f96e4287d91fd",
+  "bypass_attempted": false,
+  "rerun_attempted": false,
+  "duplicate_pr_opened": false
+}

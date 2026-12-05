@@ -1,0 +1,68 @@
+[
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-coefficients.py",
+    "source_sha256": "ca14d2b043079b6ed86d1abffdee8bd97efdf7ffb13b6c2018e0324aee203343",
+    "output": "r243-coefficients.py",
+    "output_sha256": "5b854b7f26a61b4e538d69af591a956ae5a77fa262bcb5a5679ac77328b6660d"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-square-check.py",
+    "source_sha256": "68e0c22ff5e0aedb29a78c196a799aa987a04e86f8fe08cdbbb1e89e34cb3c56",
+    "output": "r243-square-check.py",
+    "output_sha256": "d08316fee13a47a27a1f297c23774688a5337b3e4f583a34815744dbb11fd302"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-check.py",
+    "source_sha256": "b7f36982a28278cf244fae8d96c04a93ffda8fb7bc823dbcd1f69926fd1b1ef0",
+    "output": "r243-fourth-check.py",
+    "output_sha256": "fdd286e1cf887d20c8c988599a9351dc14b7989cedcf37c9313cd4ebea8d5358"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-block-square.cpp",
+    "source_sha256": "3f8bff6e4020be0a791615926f0c5b14aa2b8f934a3c4a8021d359384f2ab5f7",
+    "output": "r243-block-square.cpp",
+    "output_sha256": "b54882c0c6f6f65e467bd4f2ae7c15a6d1ad11d98884145e8cf6698e5cdcf7ce"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-power.cpp",
+    "source_sha256": "b87a9a0acd2fd94778a13d7304ba62ed286a832d73f333e5160a2fab83907066",
+    "output": "r243-fourth-power.cpp",
+    "output_sha256": "78857bbf75a4b6a4baedfe956485779793abdd524091bb2147301d7a64a2eff2"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-compute-run.py",
+    "source_sha256": "52f83d2851a92932692b7d53bbb0bf09902736bdcae2cf237829929a3604454c",
+    "output": "r243-compute-run.py",
+    "output_sha256": "2dd35872496f00d2c37ac8239a2dff36e7aedba9c791db4080440eb5842cb3bd"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fixed-thresholds.py",
+    "source_sha256": "2fbcf2ba8103e74c4713872d95593bee5c67b89db5c4c0b9fae09e86ead62b23",
+    "output": "r243-fixed-thresholds.py",
+    "output_sha256": "16160ff27dca883ca7ef4f38ad60354c45daef6484873c4d85ca0a16b1be234d"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-independent-Gamma.py",
+    "source_sha256": "55ff47f2e7094d83050b27683d559481910926a594ee6279d06a45e0d9be8ee9",
+    "output": "r243-independent-Gamma.py",
+    "output_sha256": "c30a6ba908675f6838cd4625b66920f7bc65536222470373116986dd5ecdbf2a"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-acceptance.py",
+    "source_sha256": "6989e00212d182df3036fad41bb7dce95cc717cf93342170fa25d68f48f92c4b",
+    "output": "r243-acceptance.py",
+    "output_sha256": "12c5b18147ca4ff2694df521529d97ed447e84b153175b5ab17f9817ad3460aa"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-book-check-run.py",
+    "source_sha256": "55c7d2f8d2e2011fb57077727ea1367d07c4e0b985c8162f28cda42e64a23376",
+    "output": "r243-book-check-run.py",
+    "output_sha256": "b9b86e35ebcf746a97b44829f2bf76909db4f703d296477f1ddce3714aa0ea22"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r85-complete-integrals.py",
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "output": "r85-complete-integrals.py",
+    "output_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  }
+]
