@@ -128,14 +128,42 @@ for missing in ("star", "diagonal"):
     prices = core_dual_scores(
         data, targets, Z, rotation_list, representatives, one / 100000, shrink
     )
-    total = arb(0)
+    cell_cost = {}
     for a in range(8):
         for b in range(8):
             choices = [prices[i, a, b] for i in {a, b} if missing != "star" or i != 0]
             if a == b and (missing != "diagonal" or a != 0):
                 choices.append(arb(270149) / 10000)
-            total += min(choices)
+            cell_cost[a, b] = min(choices)
+    total = sum(cell_cost.values())
     assert total > (arb(82948) / 100 if missing == "star" else arb(7969667) / 10000)
     print(
         "cost with missing", missing, "role exceeds the attainable cost", total.lower()
     )
+
+    # If a diagonal role is absent, allow a dedicated pair on every edge.
+    # Otherwise two missing stars can afford just one edge between them.
+    if missing == "diagonal":
+        capped_cost = sum(
+            price if a == b else min(price, arb(16))
+            for (a, b), price in cell_cost.items()
+        )
+        assert capped_cost > arb(7969667) / 10000
+    else:
+        for other in range(1, 8):
+            pair_cost = total
+            for cell in [(0, other), (other, 0)]:
+                price = cell_cost[cell]
+                pair_cost += min(price, arb(16)) - price
+            assert pair_cost > arb(81658) / 100
+
+# Seven local upgrades produce a fifteen-label reader. Each upgraded or
+# original block supplies the same share to every incident ordered address.
+eight = json.loads(Path(__file__).with_name("eight_label_witness.json").read_text())
+original_cost, _ = star_budget(eight, top, Z, arb(0))
+upgraded_cost = upper / 4
+fifteen_lower = 2 * g * g / (original_cost + 7 * upgraded_cost)
+fifteen_upper = g * g / (arb(7969667) / 10000)
+assert fifteen_lower > arb(722318428) / 10**12
+assert fifteen_upper < arb(722475552) / 10**12
+print("fifteen-label rate bounds", fifteen_lower.lower(), fifteen_upper.upper())
