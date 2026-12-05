@@ -121,8 +121,10 @@ def main(ratio_text, margin_text, plan_path):
         cells = [(6692, row) for row in plan["plans"]]
     duration_cells = len(cells)
     height_scale = plan.get("height_scale", 20000)
+    first_scale = plan.get("first_scale", 20000)
     second_scale = plan.get("second_scale", 20000)
     assert duration_cells == 64 and bands
+    assert type(first_scale) is int and first_scale > 0
     assert type(height_scale) is int and height_scale > 0
     assert type(second_scale) is int and second_scale > 0
     assert all(type(edge) is int for band in bands for edge in band)
@@ -138,7 +140,7 @@ def main(ratio_text, margin_text, plan_path):
     minimum_margin = arb(2)
     for cell, (first_index, row) in enumerate(cells):
         assert type(first_index) is int
-        first = arb(first_index) / 20000
+        first = arb(first_index) / first_scale
         assert earliest > first > 0
         if first_index not in first_indices:
             for profile in profiles:
