@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 from math import gcd, lcm
 from pathlib import Path
 from runpy import run_path
@@ -90,41 +90,65 @@ def check_parallel_probes(gates, depths):
     d = fmpz_mat([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]])
     h = fmpz_mat([[1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0]])
 
-    def trace(matrix):
+    def paired_overlap(x, relative):
+        matrix = x.transpose() * relative * x * relative.transpose()
         return sum(matrix[i, i] for i in range(4))
 
-    def paired_overlap(x, relative):
-        return trace(x.transpose() * relative * x * relative.transpose())
-
-    hard_classes = hard_pairs = 0
     for key in classes:
         relative = fmpz_mat(4, 4, key)
         # Tensor-product overlaps multiply. Normalizations and the common
         # integer gate scales leave exact zero tests unchanged.
         d_overlap = paired_overlap(d, relative)
-        three_queries = trace(relative) * d_overlap
+        three_queries = sum(relative[i, i] for i in range(4)) * d_overlap
         four_queries = paired_overlap(h, relative) * d_overlap
         assert (three_queries != 0) == (key == identity_key)
         assert (four_queries != 0) == (key == identity_key)
-        if key in across_depths:
-            symmetric = relative + relative.transpose()
-            if symmetric in (16 * identity, -16 * identity):
-                # The absolute overlap is 1/2 for every real unit input.
-                hard_classes += 1
-                hard_pairs += across_depths[key]
-            else:
-                # Zero or eigenvalues of both signs permit a real input with
-                # zero overlap once the pair is known.
-                assert all(x == 0 for x in symmetric.entries()) or (
-                    trace(symmetric)**2 < trace(symmetric * symmetric)
-                )
-    assert (hard_classes, hard_pairs) == (16, 136)
     print("20 parent and 44 next-frame minima: 1760 ordered cross-depth pairs "
           "cover all 143 nonidentity projective relative operators")
     print("Orthogonal integer probes on all 64 gates: three queries with a "
           "four-dimensional reference, or four queries with no reference")
-    print("With the gate pair known, one query can distinguish 1624 of the "
-          "1760 cross-depth pairs; the other 136 have absolute overlap 1/2")
+    check_known_pairs(across_depths, identity)
+
+
+def check_known_pairs(across_depths, identity):
+    terms = list(combinations_with_replacement(range(4), 2))
+
+    def monomials(x):
+        return tuple(x[i] * x[j] for i, j in terms)
+
+    small = [monomials(x) for x in product(range(-2, 3), repeat=4) if any(x)]
+    primitive_mod8 = {tuple(n % 8 for n in monomials(x))
+                      for x in product(range(8), repeat=4) if any(n % 2 for n in x)}
+    classes, pairs = Counter(), Counter()
+    for key, count in across_depths.items():
+        a = fmpz_mat(4, 4, key)
+        # Divide the integer polynomial x^T a x by its content before reducing.
+        coeffs = [int(a[i, i] if i == j else a[i, j] + a[j, i]) for i, j in terms]
+        content = gcd(*coeffs) or 1
+        coeffs = [c // content for c in coeffs]
+
+        def overlap(monomials):
+            return sum(c * m for c, m in zip(coeffs, monomials))
+
+        if a + a.transpose() in (16 * identity, -16 * identity):
+            # Every normalized real input has absolute overlap 1/2.
+            label = "hard"
+        elif any(overlap(v) == 0 for v in small):
+            label = "integer"
+        else:
+            # A rational zero would scale to a primitive integer zero.
+            assert all(overlap(v) % 8 for v in primitive_mod8)
+            diagonal = {a[i, i] for i in range(4)}
+            assert any(x != 0 and -x in diagonal for x in diagonal)
+            # Opposite diagonal signs permit a real zero in their coordinate
+            # plane. Two equal-norm integer leaves on these axes cancel exactly.
+            label = "two leaves"
+        classes[label] += 1
+        pairs[label] += count
+    assert classes == {"integer": 79, "two leaves": 48, "hard": 16}
+    assert pairs == {"integer": 876, "two leaves": 748, "hard": 136}
+    print("Known-pair query: 876 integer single-leaf witnesses, 748 more "
+          "with two integer leaves; 136 have fixed absolute real overlap 1/2")
 
 
 def check_hoggar_labels():
