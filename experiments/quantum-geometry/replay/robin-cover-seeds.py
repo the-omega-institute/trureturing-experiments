@@ -12,6 +12,7 @@ All threshold and divisor-ratio comparisons use rational arithmetic.
 
 import argparse
 from fractions import Fraction
+from heapq import heapify, heappop, heappush
 from math import floor, isqrt, lcm
 from pathlib import Path
 from runpy import run_path
@@ -197,14 +198,13 @@ def ray_minimum(exhaustive=False):
     print(f"infinite_tail_from=66  tail_lower_gap={tail_gap}")
 
 
-def smooth_layer_bracket(depth, cap, prefix):
-    """Bound all cap-smooth rays in the prefix and evaluate one minimizing parent."""
+def smooth_cell(depth, cap, prefix):
     if prefix < 1 or (prefix.bit_length() - 1) % 6:
         raise ValueError("prefix must be a base-64 address with leading digit 1")
     prefix_depth = (prefix.bit_length() - 1) // 6
     if depth < prefix_depth or depth < 3:
         raise ValueError("depth must be at least 3 and contain the prefix")
-    if cap < 2 * prefix + 1:
+    if cap is not None and cap < 2 * prefix + 1:
         raise ValueError("this construction needs prime cap >= 2*prefix+1")
     width = 64**(depth - prefix_depth)
     start = prefix * width
@@ -213,7 +213,20 @@ def smooth_layer_bracket(depth, cap, prefix):
     if width < 2 * reserve:
         raise ValueError("prefix cell is too narrow for the monotonicity reserve")
 
-    primes = [p for p in initial_primes(2 * (stop - 1)) if p <= cap]
+    primes = initial_primes(2 * (stop - 1))
+    if cap is not None:
+        primes = [p for p in primes if p <= cap]
+    return width, start, stop, reserve, primes
+
+
+def place_seed(seed, width, start):
+    base = seed << ((width // seed).bit_length() - 1)
+    return base * ((start + base - 1) // base)
+
+
+def smooth_layer_bracket(depth, cap, prefix):
+    """Bound all cap-smooth rays in the prefix and evaluate one minimizing parent."""
+    width, start, stop, reserve, primes = smooth_cell(depth, cap, prefix)
     euler_product = Fraction(1)
     for prime in primes:
         euler_product *= Fraction(prime, prime - 1)
@@ -228,9 +241,7 @@ def smooth_layer_bracket(depth, cap, prefix):
             break
         selected_lcm = running_lcm
         previous = prime
-    base = reserve * selected_lcm
-    base <<= (width // base).bit_length() - 1
-    parent = base * ((start + base - 1) // base)
+    parent = place_seed(reserve * selected_lcm, width, start)
     assert start <= parent < stop and parent % reserve == 0
 
     # Keep an absolute error below 1/sqrt(depth) for each outward-rounded end.
@@ -245,6 +256,57 @@ def smooth_layer_bracket(depth, cap, prefix):
     return previous, primes[-1], parent, start_lo - euler_product, parent_hi - ratio
 
 
+def marginal_layer_bracket(depth, cap, prefix):
+    """Enclose the whole layer using one parent built from marginal divisor gains."""
+    from flint import arb, ctx
+
+    width, start, stop, reserve, primes = smooth_cell(depth, cap, prefix)
+    bits = stop.bit_length()
+    scale = 2 * bits**3
+    with ctx.workprec(max(160, 2 * scale.bit_length() + 32)):
+        def key(prime, power_sum):
+            # log(1+1/power_sum)/log(prime) < 1/power_sum for odd primes.
+            if power_sum >= scale:
+                return 0
+            value = scale * (1 + arb(1) / power_sum).log() / arb(prime).log()
+            rounded = int(value.lower().floor().unique_fmpz())
+            if not (value - rounded < 2):
+                raise ArithmeticError("insufficient accuracy for the marginal gain")
+            return rounded
+
+        # Each heap entry represents the next exponent of one odd prime.
+        queue = [(-key(p, p), p, p, p) for p in primes if p != 2]
+        heapify(queue)
+        seed = 1
+        ratio = arb(1)
+        while queue:
+            neg_key, prime, power, power_sum = heappop(queue)
+            if reserve * seed * prime > width:
+                break
+            seed *= prime
+            ratio *= 1 + arb(1) / power_sum
+            power *= prime
+            if power <= stop:
+                power_sum += power
+                next_key = min(-neg_key, key(prime, power_sum))
+                heappush(queue, (-next_key, prime, power, power_sum))
+        else:
+            raise ArithmeticError("odd prime powers did not fill the layer budget")
+
+        parent = place_seed(reserve * seed, width, start)
+        log_stop = arb(stop).log()
+        log_seed = arb(seed).log()
+        delta = (-neg_key * (log_stop - log_seed) + 2 * (log_stop + log_seed)) / scale
+        c = arb.const_euler().exp()
+        low = c * arb(start).log().log() - 2 * ratio * delta.exp()
+        # seed divides the odd part. Even if placement adds odd factors, this
+        # smaller ratio gives a valid upper bound at the actual parent.
+        power_of_two = parent & -parent
+        high = c * arb(parent).log().log() - (2 - arb(1) / power_of_two) * ratio
+        return (seed, parent, Fraction(str(low.lower().fmpq())),
+                Fraction(str(high.upper().fmpq())))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("depth", type=int)
@@ -257,20 +319,29 @@ def main():
                       help="certify the unique minimum for starting depths 3..64")
     rays.add_argument("--prime-cap", type=int, metavar="Z",
                       help="bound the minimum on rays with largest parent prime at most Z")
+    parser.add_argument("--marginal", action="store_true",
+                        help="select the parent by marginal divisor gains, optionally with --prime-cap")
     parser.add_argument("--prefix", type=int, metavar="H",
                         help="sentinel-prefixed integer for the --prime-cap cell")
     args = parser.parse_args()
-    if args.prefix is not None and args.prime_cap is None:
-        parser.error("--prefix requires --prime-cap")
-    if args.prime_cap is not None:
+    if args.marginal and (args.exhaustive or args.zero_cutoff or args.ray_minimum
+                          or args.ray_bound is not None):
+        parser.error("--marginal selects its own layer reader")
+    if args.prefix is not None and args.prime_cap is None and not args.marginal:
+        parser.error("--prefix requires --prime-cap or --marginal")
+    if args.prime_cap is not None or args.marginal:
         if args.exhaustive:
             parser.error("--prime-cap constructs one parent per layer")
         try:
-            p_min, p_max, parent, lo, hi = smooth_layer_bracket(
-                args.depth, args.prime_cap, 1 if args.prefix is None else args.prefix)
+            prefix = 1 if args.prefix is None else args.prefix
+            if args.marginal:
+                seed, parent, lo, hi = marginal_layer_bracket(args.depth, args.prime_cap, prefix)
+                print(f"odd_seed={seed}  parent={parent}")
+            else:
+                p_min, p_max, parent, lo, hi = smooth_layer_bracket(args.depth, args.prime_cap, prefix)
+                print(f"lcm_prime={p_min}  primorial_prime={p_max}  parent={parent}")
         except ValueError as error:
             parser.error(str(error))
-        print(f"lcm_prime={p_min}  primorial_prime={p_max}  parent={parent}")
         print(f"layer_ray_minimum in [{lo}, {hi}]")
         if lo > 0:
             print("all selected rays are strictly positive")

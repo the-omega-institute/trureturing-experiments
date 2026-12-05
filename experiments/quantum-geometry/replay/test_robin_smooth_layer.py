@@ -3,11 +3,14 @@
 from pathlib import Path
 from runpy import run_path
 import unittest
+from fractions import Fraction
 
 from flint import arb, ctx, fmpz
 
 
-bracket = run_path(str(Path(__file__).with_name("robin-cover-seeds.py")))["smooth_layer_bracket"]
+readers = run_path(str(Path(__file__).with_name("robin-cover-seeds.py")))
+bracket = readers["smooth_layer_bracket"]
+marginal = readers["marginal_layer_bracket"]
 
 
 def exhaustive_minimum(cap):
@@ -52,6 +55,30 @@ class SmoothLayerTest(unittest.TestCase):
                     self.assertEqual(low > 0, cap == 7)
                     self.assertTrue(arb(low.numerator) / low.denominator < minimum)
                     self.assertTrue(minimum < arb(high.numerator) / high.denominator)
+
+    def test_marginal_encloses_every_small_ray(self):
+        with ctx.workprec(160):
+            for cap in (3, 7, 17):
+                with self.subTest(cap=cap):
+                    _, _, minimum = exhaustive_minimum(cap)
+                    seed, parent, low, high = marginal(3, cap, 1)
+                    self.assertEqual(parent % seed, 0)
+                    actual = (arb.const_euler().exp() * arb(parent).log().log()
+                              - arb(fmpz(parent).divisor_sigma(1)) / parent)
+                    self.assertTrue(arb(low.numerator) / low.denominator < minimum)
+                    self.assertTrue(actual <= arb(str(high)) or actual.overlaps(arb(str(high))))
+                    self.assertTrue(minimum < arb(str(high)))
+
+    def test_marginal_all_primes_and_ordered_prefix(self):
+        for depth, lower, upper in ((60, "0.03040", "0.15242"), (600, "0.02298", "0.03707")):
+            seed, parent, lo, hi = marginal(depth, None, 1)
+            self.assertLess(Fraction(lower), lo)
+            self.assertLess(lo, hi)
+            self.assertLess(hi, Fraction(upper))
+            self.assertEqual((parent // seed).bit_count(), 1)
+        _, parent, lo, hi = marginal(6, 131, 65)
+        self.assertTrue(65 * 64**5 <= parent < 66 * 64**5)
+        self.assertLess(lo, hi)
 
     def test_prefix_and_narrow_cell(self):
         _, _, parent, low, high = bracket(6, 131, 65)
