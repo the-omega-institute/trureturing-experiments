@@ -185,6 +185,57 @@ def check_first_identity_gaps():
               f"{winners[t, 1]} (gate 1), {winners[t, 63]} (gate 63)")
 
 
+def check_first_score_split():
+    # At 64**k times an odd parent, the normalized score rises by another
+    # frame exactly when F(log(parent) + k*log(64)) > 2*64**k.
+    with ctx.workprec(1000):
+        h = arb(64).log()
+        def threshold_gap(depth, frame, parent):
+            inverse_scale = arb(64) ** (-depth)
+            if parent == "smallest":
+                offset = inverse_scale.log1p()  # parent = 64**depth + 1
+            elif parent == "gate 1":
+                offset = (arb(64) / 63).log() + (-inverse_scale / 64).log1p()
+            else:
+                assert parent == "gate 63"
+                offset = arb(2).log() + (-inverse_scale / 2).log1p()
+            y = (depth + frame) * h + offset
+            return 1 + arb(63) / 64 * y.log() / (h / y).log1p() - 2 * 64**frame
+
+        expected_depth = 352193692838012617159905742305392653559253599036186438379914023221186
+        previous_depth = 0
+        for frame in range(40):
+            # Gate 63 gives the largest odd parent. Find the first positive
+            # multiple of three at which its score still rises at this frame.
+            lower, upper = 0, 1
+            while threshold_gap(3 * upper, frame, "gate 63") < 0:
+                lower, upper = upper, 2 * upper
+            while upper - lower > 1:
+                middle = (lower + upper) // 2
+                gap = threshold_gap(3 * middle, frame, "gate 63")
+                if gap > 0:
+                    upper = middle
+                else:
+                    assert gap < 0
+                    lower = middle
+            depth = 3 * upper
+            assert depth > previous_depth
+            previous_depth = depth
+            assert threshold_gap(depth, frame, "gate 63") > 0
+            if lower:
+                assert threshold_gap(3 * lower, frame, "gate 63") < 0
+            if frame < 39:
+                assert threshold_gap(depth, frame, "smallest") > 0
+            else:
+                assert depth == expected_depth
+                assert -21 < threshold_gap(depth, frame, "gate 1") < -20
+                assert 4 < threshold_gap(depth, frame, "gate 63") < 5
+                assert threshold_gap(depth, frame - 1, "gate 1") > 0
+                assert threshold_gap(depth, frame + 1, "gate 63") < 0
+                print(f"first odd-parent score split at t={depth}: "
+                      "peaks after 39 (gate 1) and 40 (gate 63) zeros")
+
+
 def check_two_query_dual(gates, depths):
     # A purified two-query strategy has output components indexed by a,
     # sum_{b,c,d} U[a,b] U[c,d] z[b,c,d]. Track the real symmetric
@@ -714,6 +765,7 @@ def main():
     check_phase_readers(gates)
     check_same_identity_depths(gates)
     check_first_identity_gaps()
+    check_first_score_split()
     depths = check_constant_words(indices)
     check_parallel_probes(gates, depths)
     check_two_query_dual(gates, depths)
