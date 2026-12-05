@@ -134,6 +134,45 @@ def check_square(project, two, total):
     assert len(witnessed) == 14 and len(two) + len(witnessed) == total
 
 
+def rank_five_obstruction(mask, orbits):
+    """Check for two forced orthogonal planes whose complements cannot meet."""
+    bit = {pair: 1 << i for i, orbit in enumerate(orbits) for pair in orbit}
+
+    def present(i, j):
+        return bool(mask & bit[tuple(sorted((i, j)))])
+
+    # Opposite-side partners of B and C are A and D respectively. Each first
+    # corner represents a doublet consisting of that corner and its successor.
+    for b in (0, 4):
+        for c in (2, 6):
+            a, d = b ^ 4, c ^ 4
+            if not (present(b, b + 1) and present(c, c + 1)):
+                continue
+            if any(present(i, j) for i, j in [(b, c), (a, c), (b, d)]):
+                continue
+            if present(a, b) == present(a, b + 1):
+                continue
+            if present(c, d) == present(c, d + 1):
+                continue
+            if present(a, d):
+                return True
+    return False
+
+
+def check_cover_thresholds(name, orbits, pure, two, total):
+    # Scaling either Gram matrix before addition avoids all cancellations.
+    four = {left | right for left in two for right in two}
+    if name != "intransitive V4":
+        assert len(four) == total
+        return
+    five = {support | line for support in four for line in pure}
+    exceptional = {support for support in five if rank_five_obstruction(support, orbits)}
+    assert len(five) == total == 4680
+    assert len(exceptional) == 64 and five - four == exceptional
+    print(f"  intransitive V4: {len(four)} supports admit rank <= 4, "
+          f"{len(exceptional)} have minimum rank 5")
+
+
 def main():
     print('group | class count | pure supports | rank <= 2 supports | all supports')
     for name, generators in GROUPS.items():
@@ -147,6 +186,8 @@ def main():
             two.update(project(graph ^ orthogonal) for orthogonal in zero_edges(active))
         total = all_supports(orbits)
         assert pure <= two and len(two) <= total
+        if name in ('S3', 'regular V4', 'intransitive V4', 'C4', 'C3'):
+            check_cover_thresholds(name, orbits, pure, two, total)
         if name == 'D8':
             check_square(project, two, total)
         print(name, len(orbits), len(pure), len(two), total, sep=' | ')
