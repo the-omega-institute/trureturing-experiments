@@ -18,12 +18,47 @@ def left_matrix(q):
     return fmpz_mat([[w, -i, -j, -k], [i, w, -k, j], [j, k, w, -i], [k, -j, i, w]])
 
 
-def scaled_gates():
-    # 2L_s, in the basis (1,i,j,k). Conjugation C turns L_v into right
-    # multiplication by conjugate(v), so each matrix below is 4 T_(u,v).
-    factors = [left_matrix((1, *signs)) for signs in product((1, -1), repeat=3)]
+def bilateral_products(quaternions):
+    # C L_v C is right multiplication by conjugate(v).
+    factors = [left_matrix(q) for q in quaternions]
     conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, -1]])
     return [left * conjugation * right * conjugation for left in factors for right in factors]
+
+
+def scaled_gates():
+    # Both half-unit factors have been multiplied by 2, so each gate is 4 U_d.
+    return bilateral_products((1, *signs) for signs in product((1, -1), repeat=3))
+
+
+def check_zero_label_probe(gates):
+    # For constant words of depth >=58 the only gate with a parent minimum
+    # is gate zero. Three independent slots receive U_d and a two-state
+    # reference is left idle. Coordinates of a column are ordered as 1,i,j,k.
+    identity = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
+    products = bilateral_products(identity.tolist())
+    # A term (a,b,x,r) places T_ab x in slot one, vec(T_ab) in slots two
+    # and three, and the reference in r. Slot normalization is common.
+    terms = [(1, 1, 0, 0), (1, 1, 1, 1), (2, 3, 2, 0), (3, 2, 3, 0)]
+
+    def output(gate):
+        state = Counter()
+        for a, b, x, r in terms:
+            matrix = products[4*a+b]
+            first = gate * matrix
+            pair = gate * matrix * gate.transpose()
+            for i, j, k in product(range(4), repeat=3):
+                state[i, j, k, r] += int(first[i, x] * pair[j, k])
+        return state
+
+    amplitudes = Counter(x for x in output(identity).values() if x)
+    assert amplitudes == {1: 10, -1: 6}
+    zero = output(gates[0])
+    assert sum(x*x for x in zero.values()) == 65536
+    for gate in gates[1:]:
+        other = output(gate)
+        assert sum(x * other[index] for index, x in zero.items()) == 0
+    print("Deep constant words: the zero-gate output is orthogonal to all 63 "
+          "alternatives after three parallel queries with a two-state reference")
 
 
 def ray_minimum(q):
@@ -326,6 +361,7 @@ def main():
             tight.add(q)
 
     gates = scaled_gates()
+    check_zero_label_probe(gates)
     identity = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
     # Keep an operator index for successive digits in sentinel-address order.
     matrices = [identity]
