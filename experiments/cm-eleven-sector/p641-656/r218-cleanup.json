@@ -1,0 +1,42 @@
+{
+  "one_use_removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-prepare.py",
+      "sha256": "d6a494ba3ed9d93377112c26a73aade3b506c11ac185475a34064f6379e2aa51"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-prepare-guard.py",
+      "sha256": "0539751ed2917c1db902c9001f4eb0564485da0c0552c64b83f0472ae5716a73"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-prepare-final.py",
+      "sha256": "6a5735c7ae59232c1714b56fc573c9a8213653f84537380eff4ee34130e59efa"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-claim.py",
+      "sha256": "0491eb9f12220cb880899b93e8fd3d5fd5db7969e0c63d1f5a6c4fc5f9accded"
+    }
+  ],
+  "owned_numerical_jobs_active": false,
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-block-square",
+      "sha256": "6e6c18178f0df9c805e1402134eac0c9a9943466bd137ecde4a97d2cd9fde387",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-fourth-power",
+      "sha256": "6fb460f87d715ff2a8c332578f4123f294a076da3c89abd0a0dfbc2b919fd583",
+      "logical_bytes": 39696
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r218-coefficients.npz",
+      "sha256": "eeeaafb9e880f150e1bdbe1c66e53267fe3279a6082e426e2a0e7002d991d2db",
+      "logical_bytes": 15860582
+    }
+  ],
+  "python_cache_removed": [],
+  "protected": "original scientific sources and compact receipts retained for next-round archival/publication; core worktree still assigned",
+  "df": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   826Gi    21Gi    98%     13M  225M    6%   /System/Volumes/Data\n",
+  "physical_release_not_inferred": true
+}
