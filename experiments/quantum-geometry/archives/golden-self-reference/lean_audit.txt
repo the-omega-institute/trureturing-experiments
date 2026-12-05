@@ -1,0 +1,1 @@
+'cycle19_golden_self_reference_check' does not depend on any axioms

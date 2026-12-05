@@ -1,0 +1,14 @@
+{
+  "overlapping Arb balls": 3142,
+  "balls in shared": 10,
+  "identical integers": 607,
+  "balls in heights": 1069,
+  "balls in A": 94,
+  "identical booleans": 7,
+  "balls in D1": 63,
+  "balls in C2": 76,
+  "balls in B": 348,
+  "balls in C1": 210,
+  "balls in D2": 1272
+}
+100% Arb ball overlap and 100% integer identity

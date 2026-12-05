@@ -1,0 +1,1 @@
+'cycle22_bell_tetrahedron_pt_rank_check' does not depend on any axioms

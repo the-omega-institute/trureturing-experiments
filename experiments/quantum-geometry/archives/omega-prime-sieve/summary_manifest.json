@@ -1,0 +1,38 @@
+{
+  "agreement": {
+    "ball_overlap": 395,
+    "ball_records": 395,
+    "ball_strictly_contained": 395,
+    "exact_identical": 113,
+    "exact_records": 113
+  },
+  "chapter_base": "3021c54228efdfac1f037495f84ba756eca158e0",
+  "chapter_branch": "docs/ch22-s03-prime-clocks-waiting-times-and-rh-euler-strip",
+  "frozen_dev_resolved": "daa97a2b46bddab654b8b1068dd32b93f6731ee5",
+  "lean_axiom_report": "'cycle15_omega_prime_sieve_check' does not depend on any axioms",
+  "research_issue": "https://github.com/the-omega-institute/trureturing-books/issues/1102",
+  "sha256": {
+    "agreement.json": "96eea564bf9f1175ff03c690a504f4cb88c8cad6f52d820e074e80609d76f6f8",
+    "lean_audit.txt": "bff0d1e3c592dd68f174dd651c7c98b9ad0eb083574f8828bd3ec9d82785035a",
+    "suite1_256_balls.csv": "978ac22ead25ba78bafff7875d030db30e82855bbe1f08661be195e94f2ed7e0",
+    "suite1_256_exact.csv": "2aee820d6ca34b6bdab8351619623976a869b130cf6b7acb29e36aeeb8b2429f",
+    "suite1_320_balls.csv": "bb05e075a17e1a6bc81f36f4180e64fa17a0f3d1cc9b5290a9c767b0f3c164b9",
+    "suite1_320_exact.csv": "2aee820d6ca34b6bdab8351619623976a869b130cf6b7acb29e36aeeb8b2429f",
+    "suite2_256_balls.csv": "bc17046ec83047d4661cceab8888c217bc9de3d9cf3300d72402d33e94a4d7f4",
+    "suite2_256_exact.csv": "89c9a6b042313f9a23bf5b2778ac9a23b6766b7117119bf9ed11db18b2d5207e",
+    "suite2_320_balls.csv": "759edfa923ee3c8b8566d7710f8a1902fc17b442da27df37285f140dc57aa537",
+    "suite2_320_exact.csv": "89c9a6b042313f9a23bf5b2778ac9a23b6766b7117119bf9ed11db18b2d5207e",
+    "suite3_256_balls.csv": "70bf47bf70728e22c32e8e3fb2ef669bf83c512c27ee8e5edcec34f867f30677",
+    "suite3_256_exact.csv": "31d21b6a45d21b7d7005b6b8244784999efac7e9ec25920f1fce71c96a4b1c40",
+    "suite3_320_balls.csv": "e2ee5962ad4c3befa64894e7e9e6803c9d6ff48b2b49521e73e00b566ed1516d",
+    "suite3_320_exact.csv": "31d21b6a45d21b7d7005b6b8244784999efac7e9ec25920f1fce71c96a4b1c40"
+  },
+  "toolchain": {
+    "flint": "3.6.0",
+    "flint_threads": 1,
+    "lean": "4.35.0",
+    "mpmath": "1.3.0",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "agreement": {
+    "precisions": [
+      256,
+      320
+    ],
+    "suites": {
+      "suite1": {
+        "balls": 165,
+        "disjoint_keys": [],
+        "exact_matches": 34,
+        "exact_mismatch_keys": [],
+        "exact_records": 34,
+        "overlap_only_keys": [],
+        "overlapping_balls": 165,
+        "strictly_contained_balls": 165
+      },
+      "suite2": {
+        "balls": 138,
+        "disjoint_keys": [],
+        "exact_matches": 22,
+        "exact_mismatch_keys": [],
+        "exact_records": 22,
+        "overlap_only_keys": [],
+        "overlapping_balls": 138,
+        "strictly_contained_balls": 138
+      },
+      "suite3": {
+        "balls": 619,
+        "disjoint_keys": [],
+        "exact_matches": 220,
+        "exact_mismatch_keys": [],
+        "exact_records": 220,
+        "overlap_only_keys": [],
+        "overlapping_balls": 619,
+        "strictly_contained_balls": 619
+      }
+    },
+    "totals": {
+      "balls": 922,
+      "disjoint_keys": [],
+      "exact_matches": 276,
+      "exact_mismatch_keys": [],
+      "exact_records": 276,
+      "overlap_only_keys": [],
+      "overlapping_balls": 922,
+      "strictly_contained_balls": 922
+    }
+  },
+  "base_commit": "419147532c053eef5a9a302b7bae756acd354e4b",
+  "branch": "docs/ch34-s28-s02-half-density-dh-zeros-and-mertens",
+  "cycle": 14,
+  "environment": {
+    "arb_threads": 1,
+    "assertions_enabled": true,
+    "flint": "3.6.0",
+    "mpmath": "1.3.0",
+    "python": "3.12.13",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "fresh_replay": {
+    "byte_identical": true,
+    "outputs": {
+      "agreement.json": "5568053f2b9f4e95407143f577b3e3c2bb0fed05f8db9cd05ea7838f4d42af65",
+      "suite1-256.csv": "f54795adce07ade3711dcbc0cd08e33a4f9d80070c308b4fb52b4e73649a9303",
+      "suite1-320.csv": "9aeee39bae040effe5f4e6feb27a785e66b0bb0a0b8dd2107911a68cfe2c109b",
+      "suite2-256.csv": "073ccf5ea4bab870f1dc0f2b317d69c5dae9dc8f4dc386340db47d3df10e7646",
+      "suite2-320.csv": "37fd838b2d193112afda721839a252f02cb05b8976d00a4915c003a3ea72bdf5",
+      "suite3-256.csv": "5ddda6f50a8ac280051c984f48ebd8e09e7f9ad290e33443cb39fc4ff74dcaa4",
+      "suite3-320.csv": "16ba2db3aa8fb3ce9325314b8a5f4453c74b2840cce9d0a595179abb04af09a4"
+    }
+  },
+  "issue": "https://github.com/the-omega-institute/trureturing-books/issues/1069",
+  "phase": 1,
+  "results": {
+    "davenport_heilbronn": {
+      "box_half_width": {
+        "256": "2^-102",
+        "320": "2^-136"
+      },
+      "kappa": "0.284079043840412296",
+      "line_count_below_167": 98,
+      "minimal_polynomial": "kappa**4 + 2*kappa**3 - 6*kappa**2 - 2*kappa + 1",
+      "quartet_boxes": 12,
+      "sigma_gt_1": {
+        "existence": "analytic proof and published theorem",
+        "explicit_arb_box": false,
+        "exploratory_scan_positive_height_limit": 50001
+      },
+      "strip_count_below_167": 104,
+      "upper_right_strip_zeros": [
+        {
+          "im": "85.699348485377592171929267708941729",
+          "re": "0.80851718245663738555335196060684413"
+        },
+        {
+          "im": "114.16334273075698090416436263335003",
+          "re": "0.65083008060973708240376064248770173"
+        },
+        {
+          "im": "166.47930591316815587647765105775849",
+          "re": "0.57435605045080599072148210532170246"
+        }
+      ]
+    },
+    "mertens": {
+      "budget": {
+        "10": "0.554890361278813915",
+        "100": "1.16817232116435988",
+        "25": "0.767497477799028840",
+        "50": "0.956554172329339657",
+        "57": "0.996688896878821822",
+        "58": "1.00258390139625122"
+      },
+      "first_budget_above_one": 58,
+      "full_arrays_sha256": {
+        "M": "14cdd464428768cb768e0088a1262728ceaee83df280574f8c731ae6a03299ae",
+        "mu": "e4f6c0ba4659c0fca85a00e5f57e097c75935a7d9c226cfd123a449acec20869"
+      },
+      "mertens": {
+        "1": 1,
+        "100": 1,
+        "1000": 2,
+        "10000": -23,
+        "100000": -48,
+        "1000000": 212
+      },
+      "simple_zeta_zeros_below_237": 100,
+      "unique_normalized_abs_maximum": {
+        "n": 1,
+        "value": "1"
+      }
+    },
+    "sigma_1_remainder": {
+      "at_100": "-3.65060307949555043e-137",
+      "at_gamma1": "-5.18698806331061915e-20",
+      "formula": "-atanh(exp(-pi*t))",
+      "sign": -1
+    },
+    "two_prime_gap_counterexample": {
+      "gap": "-0.0632770423758221951",
+      "pair": [
+        2,
+        1009
+      ],
+      "sigma": "0.75"
+    },
+    "two_prime_outer_thresholds": {
+      "2,3": "1.65556131290326012",
+      "2,5": "1.36003796827690661",
+      "2,7": "1.27473186376496990",
+      "3,5": "1.38165094030803363",
+      "5,7": "1.32459071423526361"
+    }
+  }
+}

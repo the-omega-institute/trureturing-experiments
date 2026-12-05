@@ -1,0 +1,39 @@
+{
+  "disjoint_keys": [],
+  "exact_mismatch_keys": [],
+  "overlap_only_keys": [],
+  "precisions_bits": [
+    256,
+    320
+  ],
+  "suites": {
+    "suite1": {
+      "ball_overlap": 4,
+      "ball_records": 4,
+      "ball_strictly_contained": 4,
+      "exact_identical": 32,
+      "exact_records": 32
+    },
+    "suite2": {
+      "ball_overlap": 3,
+      "ball_records": 3,
+      "ball_strictly_contained": 3,
+      "exact_identical": 36,
+      "exact_records": 36
+    },
+    "suite3": {
+      "ball_overlap": 13,
+      "ball_records": 13,
+      "ball_strictly_contained": 13,
+      "exact_identical": 62,
+      "exact_records": 62
+    }
+  },
+  "totals": {
+    "ball_overlap": 20,
+    "ball_records": 20,
+    "ball_strictly_contained": 20,
+    "exact_identical": 130,
+    "exact_records": 130
+  }
+}
