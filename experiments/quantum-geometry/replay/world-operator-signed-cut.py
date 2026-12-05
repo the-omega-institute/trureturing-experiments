@@ -207,6 +207,51 @@ def check_modular_response():
     print("Half-pinched flat seed: d<K> = log(9) d(budget)")
 
 
+def check_thermal_path(seed):
+    support = [i for i, x in enumerate(seed) if x]
+    rank = len(support)
+    flat = len({abs(seed[i]) for i in support}) == 1
+    states = []
+    for eta in (Fraction(0), Fraction(1, 4), Fraction(3, 4), Fraction(1)):
+        matrix, scale = pinched_matrix(seed, eta)
+        state = [[Fraction(x, scale) for x in row] for row in matrix]
+        states.append(state)
+        pure = states[0]
+        if flat and eta:
+            # H = -P on the occupied support; w = exp(beta).
+            w = 1 if rank == 1 else (rank - (rank-1)*eta) / eta
+            for i, j in product(range(SIZE), repeat=2):
+                identity = int(i == j and i in support)
+                gibbs = Fraction(identity + (w-1)*pure[i][j], rank-1+w)
+                assert gibbs == state[i][j]
+
+    first, second = states[1:3]
+    for i, j in product(range(SIZE), repeat=2):
+        comm = sum(first[i][k]*second[k][j] - second[i][k]*first[k][j]
+                   for k in range(SIZE))
+        assert comm == (second[j][j] - second[i][i]) * pure[i][j] / 2
+        # X_ij and Z_ij on two independent preparations, i != j.
+        if i != j:
+            mean_xz = (first[i][j] + first[j][i]) * (second[j][j] - second[i][i])
+            mean_zx = (first[j][j] - first[i][i]) * (second[i][j] + second[j][i])
+            assert mean_xz - mean_zx == 2*comm
+            if seed == (1, 2, 0, 0, 0, 0, 0, 0) and (i, j) == (0, 1):
+                assert mean_xz - mean_zx == Fraction(6, 25)
+                print(f"Two-copy XZ-ZX mean: {mean_xz - mean_zx}")
+    assert flat == all(first[i][j] * (first[j][j]-first[i][i]) == 0
+                       for i, j in product(support, repeat=2))
+
+    # A uniform Walsh phase kick implements complete computational-basis dephasing.
+    # Mix that kick with identity using eta=2/3 after the first eta=1/4.
+    step_eta = Fraction(2, 3)
+    for i, j in product(range(SIZE), repeat=2):
+        phase_sum = sum((-1)**bin(mask & (i ^ j)).count("1") for mask in range(SIZE))
+        kicked = phase_sum * first[i][j] / SIZE
+        assert (1-step_eta)*first[i][j] + step_eta*kicked == second[i][j]
+    for state in states:
+        assert [state[i][i] for i in range(SIZE)] == [pure[i][i] for i in range(SIZE)]
+
+
 def main():
     expected_counts = {
         Fraction(0): 224, Fraction(1, 2): 224,
@@ -223,6 +268,11 @@ def main():
     check_controls()
     check_controlled_populations()
     check_modular_response()
+    seeds = [(0, 0, -3, 0, 0, 0, 0, 0), (2, 0, -2, 2, 0, 0, 0, 0),
+             (1, -1)*4, (1, 2, 0, 0, 0, 0, 0, 0), (1, 2, -4, 1, 1, 1, 1, 1)]
+    for seed in seeds:
+        check_thermal_path(seed)
+    print("Gibbs, commutator and dephasing controls passed for five seeds.")
 
 
 if __name__ == "__main__":
