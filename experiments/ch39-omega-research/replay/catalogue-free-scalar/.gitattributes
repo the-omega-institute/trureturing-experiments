@@ -1,0 +1,6 @@
+# Fixed producer hashes require stable LF; retain the historical witness bytes.
+*.py text eol=lf
+README.md text eol=lf
+reference.json text eol=lf
+witnesses.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+.gitattributes text eol=lf

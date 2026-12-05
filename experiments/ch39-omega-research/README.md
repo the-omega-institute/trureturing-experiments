@@ -12,6 +12,7 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 是否有平方范数、实匹配成立但有理匹配全被排除的输运？ | 在一个显式平方范数上，64 个结式均无有理线性因子，129 个见证素数认证联合群 $S_{48}^{64}$。 | [平方范数见证](replay/waist-four-four-runge/waist-four-four-square-conic-specialization.py) · [模素数群证书与原有输运见证](replay/waist-four-four-runge/waist-four-four-specialized-product.py) · [同余进程模数](replay/waist-four-four-runge/waist-four-four-square-conic-progression.py) |
 | 平方输运范数的共享素数受哪些二次特征限制？ | 在一个分裂素数的两个高斯嵌入处排除 32 个代表分量各一个标记。129 个分裂素数另外给出满秩的 256 列二次特征矩阵。 | [共同素数](replay/waist-four-four-runge/waist-four-four-square-norm-frobenius.py) · [Kummer 秩](replay/waist-four-four-runge/waist-four-four-kummer-rank.py) |
 | 四对四腰面配对的共享素数有哪些精确估值？ | 双向高斯对角回放核对首控制的估值关系。在 128 条有效分支上，对侧控制的二次关系给出精确三阶估值。 | [高斯对角](replay/waist-four-four-runge/waist-four-four-complex-diagonals.py) · [双向对角](replay/waist-four-four-runge/waist-four-four-double-diagonal.py) · [对侧控制](replay/waist-four-four-runge/waist-four-four-opposite-affine-valuation.py) |
