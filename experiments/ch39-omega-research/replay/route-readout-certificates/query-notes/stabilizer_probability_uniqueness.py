@@ -2,7 +2,9 @@
 
 from itertools import product
 from flint import arb
-from landau_quantum_advantage import a, b
+from landau_quantum_advantage import spectrum
+
+a, b = spectrum(2), spectrum(3)
 
 
 def verify():

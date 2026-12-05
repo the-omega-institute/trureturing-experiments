@@ -1,7 +1,9 @@
 """Compute sharp restricted optima from stabilizer supports using Arb intervals."""
 from itertools import combinations, product
 from flint import arb
-from landau_quantum_advantage import a,b
+from landau_quantum_advantage import spectrum
+
+a, b = spectrum(2), spectrum(3)
 
 weights=[(x+y)/16 for x,y in product(a,b)]
 
