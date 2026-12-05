@@ -20,6 +20,14 @@ python3 experiments/quantum-geometry/replay/blueprint-eight-state-recovery.py
 
 Use python-flint 0.9.0. The calculation measures the conditional solid angle of the positive octant. It evaluates a specific eight-symbol decoder after one, two and four further frames. It also bounds the probability that a list selected *after* observing the whole tail contains the true first gate. This latter probability gives an upper bound for the physical register. [Research question and proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7414092126)
 
+For the minimum Robin margin over all depth-20 addresses and all their zero-gate extensions, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-depth20-minimum.py
+~~~
+
+With python-flint 0.9.0 the replay verifies optimal prime exponents by integer comparisons. It bounds every extension by two or more zero gates at once and enumerates the 13 and 21 eligible integers at the two remaining depths. The smallest margin lies between 0.15452890200859768179003 and 0.15452890200859768179005 and occurs after one zero gate. [Prime-factor bound](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430275990) · [Unique minimum and integer budgets](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430335923)
+
 For the §39.11 positive-margin precision thresholds, run
 
 ```sh
