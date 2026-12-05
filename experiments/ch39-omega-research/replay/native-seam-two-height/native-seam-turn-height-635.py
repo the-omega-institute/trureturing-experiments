@@ -121,8 +121,8 @@ def main(ratio_text, margin_text, plan_path):
         cells = [(6692, row) for row in plan["plans"]]
     duration_cells = len(cells)
     height_scale = plan.get("height_scale", 20000)
-    first_scale = plan.get("first_scale", 20000)
-    second_scale = plan.get("second_scale", 20000)
+    first_scale = plan.get("first_scale", plan.get("time_scale", 20000))
+    second_scale = plan.get("second_scale", plan.get("time_scale", 20000))
     assert duration_cells == 64 and bands
     assert type(first_scale) is int and first_scale > 0
     assert type(height_scale) is int and height_scale > 0
