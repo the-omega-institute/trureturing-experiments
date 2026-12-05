@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "cases": 4601,
+  "strict_improvements": 2433,
+  "maximum_integer_gain": 27,
+  "sign_condition_counterexample": {
+    "D": 2,
+    "E": 1,
+    "W": 4,
+    "Q": "1/2",
+    "R": 0,
+    "U": 1,
+    "H": 2,
+    "B": 0,
+    "k": 0,
+    "d": -2
+  },
+  "zero_case_checked": true,
+  "independent_nested_integer_reconstruction": true,
+  "source_sha256": {
+    "r249-quartic-diagnostics.py": "ea5e69ba92d4519cf27334d74de6ac824ea2910bddc956832c115fd2b475b3f2",
+    "r249-quartic.py": "eeb416b3ff8c7843e583a0286cff6069c91eac6a445e8df2fe8f5240140c0132"
+  },
+  "lean_verification": false
+}
