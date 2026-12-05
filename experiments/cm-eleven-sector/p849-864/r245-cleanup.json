@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "removed": [
+    {
+      "path": "r245-coefficients.npz",
+      "sha256": "8047ee3bca2ea0b133a363a4c2a0665e170dead90211f8f98b6528db162973ed",
+      "logical_bytes": 15860582
+    },
+    {
+      "path": "r245-block-square",
+      "sha256": "a77a8e31366a1bba8b73329d54b95cfeffdfd989ad33783dc9b0a44e1480df15",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "r245-fourth-power",
+      "sha256": "6fd04ee01d2b68617c2e9e445be5e6777adf8926f925424125fff778d0d613b4",
+      "logical_bytes": 39696
+    },
+    {
+      "path": "r245-residue-rows",
+      "sha256": "c99c1cd6add2b2b431f576699909dc6c986126c5316ad2fa1ebf97379a8ea6ba",
+      "logical_bytes": 37856
+    }
+  ],
+  "source_receipts_and_notes_retained": true,
+  "core_tree_retained_for_continuing_lane": true,
+  "extra_worktrees_created": 0,
+  "df_stdout": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   849Gi   5.6Gi   100%     14M   59M   19%   /System/Volumes/Data\n",
+  "reaper_recent_lines": [
+    "{\"time\": \"2026-12-06 01:51:05\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-ar-p1a-shadow-mrp\", \"seconds\": 0.5, \"counts\": {\"active\": 90, \"task_material_in_cache\": 5, \"recent_or_protected\": 3, \"explicit_retention\": 17}}",
+    "{\"time\": \"2026-12-06 01:51:05\", \"event\": \"cache_sweep_finished\", \"counts\": {\"active\": 90, \"task_material_in_cache\": 5, \"recent_or_protected\": 3, \"explicit_retention\": 17}, \"seconds\": 1.9, \"free_gib\": 7.21, \"observed_free_change_gib\": -0.04}",
+    "{\"time\": \"2026-12-06 01:51:31\", \"event\": \"cache_sweep_started\", \"roots\": 8, \"dry_run\": false}",
+    "{\"time\": \"2026-12-06 01:51:31\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-01a124be\", \"seconds\": 0.0, \"counts\": {\"active\": 3}}",
+    "{\"time\": \"2026-12-06 01:51:31\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-01a15528\", \"seconds\": 0.1, \"counts\": {\"active\": 7, \"task_material_in_cache\": 1, \"recent_or_protected\": 1}}",
+    "{\"time\": \"2026-12-06 01:51:31\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-01a124c6-5c94-7812-aa4a-7510fc6e34aa\", \"seconds\": 0.1, \"counts\": {\"active\": 75, \"task_material_in_cache\": 1, \"recent_or_protected\": 1}}",
+    "{\"time\": \"2026-12-06 01:51:32\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-01a22eee\", \"seconds\": 0.5, \"counts\": {\"active\": 75, \"task_material_in_cache\": 3, \"recent_or_protected\": 1}}",
+    "{\"time\": \"2026-12-06 01:51:37\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-ar-p1b-icosa-2i\", \"seconds\": 5.7, \"counts\": {\"active\": 75, \"task_material_in_cache\": 4, \"recent_or_protected\": 2}}",
+    "{\"time\": \"2026-12-06 01:51:38\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-01a22cac\", \"seconds\": 0.4, \"counts\": {\"active\": 90, \"task_material_in_cache\": 4, \"recent_or_protected\": 2}}",
+    "{\"time\": \"2026-12-06 01:51:39\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-outreach-writeback-01a13129\", \"seconds\": 0.7, \"counts\": {\"active\": 90, \"task_material_in_cache\": 4, \"recent_or_protected\": 2, \"explicit_retention\": 17}}",
+    "{\"time\": \"2026-12-06 01:51:47\", \"event\": \"cache_tree_checked\", \"path\": \"/Users/macstudio/omega/trureturing-ar-p1a-shadow-mrp\", \"seconds\": 8.0, \"counts\": {\"active\": 90, \"task_material_in_cache\": 5, \"recent_or_protected\": 3, \"explicit_retention\": 17}}",
+    "{\"time\": \"2026-12-06 01:51:47\", \"event\": \"cache_sweep_finished\", \"counts\": {\"active\": 90, \"task_material_in_cache\": 5, \"recent_or_protected\": 3, \"explicit_retention\": 17}, \"seconds\": 15.6, \"free_gib\": 7.06, \"observed_free_change_gib\": -0.3}"
+  ],
+  "physical_free_change_not_inferred_from_logical_sizes": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "assertions": 14288,
+  "complete_small_rows": 840,
+  "small_matrix_cases": 84,
+  "input_scope": "seeded bounded integer matrices only; no live carrier data or norm receipts read",
+  "formula": "conv(A[k]=q(k-i)[s,u], B[d+N-1]=q(d)[u,t])[j+N-1]",
+  "width_guard": "2*N*L*max_component^2 < 2^62 before int64 arithmetic",
+  "interface": "verify_row(qr,qi,row_index,residue_divisor=2**28) -> Python int",
+  "source_sha256": "c3602b2ad677173520004b7cfe58dc79d1ac37f5d366377839f40b180f34d829",
+  "limits": [
+    "Complete selected rows only, not all 5632 rows of every actual carrier.",
+    "Scientific production checker; no compiler or Lean invocation.",
+    "The modulus chord is the retained proved ceiling; a different row-summation algorithm supplies independent indexing/arithmetic evidence."
+  ]
+}
