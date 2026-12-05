@@ -29,3 +29,5 @@ The four zero-table programs print the coherent return, six-bit register margins
 运行 `python3 signed_zero_quadratures.py zeros1` 可用同一份已核验的零点表重算有符号双钟的单点间隔、双延迟统一灵敏度与十单位时间窗内的首高度偏差。它另以精确分数核对一个三高度实例的双侧边际。[推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7436992995)
 
 运行 `python3 tangent_shared_marker.py` 可精确复算同一随机标架内，第三轴标记与边轴半转的联合读数。运行 `python3 tangent_frame_clock.py zeros1` 可用表中带号零点验证两个奇异延迟的区间及相应的双倍延迟响应。[共同标记证明](https://github.com/the-omega-institute/trureturing-requests/issues/1616#issuecomment-7437397853)
+
+运行 `python3 inverse_frame_returns.py` 可对全部 24 种立方体旋转复算回程相合的五类碰撞概率，并从边轴半转、体对角线三分之一转的两个非返回率恢复两种标架抽样参数。[逆路径证明](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437719687)
