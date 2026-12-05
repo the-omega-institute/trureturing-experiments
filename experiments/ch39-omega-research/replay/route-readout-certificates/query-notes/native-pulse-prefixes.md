@@ -9,3 +9,13 @@ At $n=100000$, addresses $(2,0)$ and $(5,7)$ each favor the direct route by 55 e
 For each positive input row, first enclose the recorded ordinate by radius $3\cdot10^{-9}$. Verify by interval arithmetic that the floor of $4\gamma\log p/\pi$ and the floor at its reflection are both unique and sum to $-1$. Update the table for the resulting positive and negative labels by adding one to the direct count difference and subtracting one at its permuted label. Track every changed sign and contiguous intervals of complete agreement after each positive/negative pair. This checks every prefix and addresses time-ordering without an independence approximation between observations. The calculation concerns hard bins in the specified finite table; the fixed-order Fejér height limit has separate hypotheses.
 
 Run **python3 native_pulse_prefixes.py zeros1** with python-flint. The script checks the input SHA-256, all bin assignments, prefix-run totals, and the final counts and regret.
+
+## Which part of the reversal is carried by the common reflection sign?
+
+In the final 100,000-row window keep the same positive ordinate for both prime clocks. Independently of that ordinate, choose two fair signs for the two clocks with correlation $c$ in $[-1,1]$. The probabilities of equal and opposite signs are $(1+c)/2$ and $(1-c)/2$. This changes the common reflection choice while retaining both individual marginal frequencies. Let $d_{ij}$ be the signed count differences under the original common sign. Under opposite signs the differences are $d_{7-i,j}$ because conjugation commutes with complementation. In units of $1/(2n)$ the new differences equal $(d_{ij}+d_{7-i,j})/2+c(d_{ij}-d_{7-i,j})/2$.
+
+On the four labels $\{2,5\}\times\{0,7\}$ the ordinates give common-sign differences $55,-19,-19,55$ in lexicographic order. The sign-correlation experiment therefore reads $18+37c$ on the diagonal of this two-by-two array and $18-37c$ on its other two entries. All other moving labels keep their sign for the full range of $c$: for each such entry the absolute affine intercept exceeds the slope magnitude. The four fixed labels stay tied. Thus the optimal persistent-route success for the full finite table is exactly
+$$
+\frac12+\frac{119}{2500}+\frac{\max(37|c|-18,0)}{200000}.
+$$
+At $c=0$ all four near-tie cells favor the direct arm; at $c=1$ two favor each arm. This comparison uses the actual table and an explicit change to the sign-selection protocol. Run **python3 native_pulse_reflections.py zeros1** to verify the signs and the full piecewise-affine formula.
