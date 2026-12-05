@@ -188,6 +188,35 @@ def check_real_labels():
     print("64 real sign lines: 1120 orthogonal pairs, 896 pairs of overlap 1/2")
 
 
+def check_origin_tolerance(gates):
+    # The relative operator is (4U0)^T (4Ud) = 16A. One query with a
+    # maximally entangled reference has overlap tr(A)/4 against the zero gate.
+    def trace4(matrix):
+        return sum(int(matrix[j, j]) for j in range(4))
+
+    relatives = [gates[0].transpose() * gate for gate in gates]
+    one = [Fraction(trace4(a), 64) for a in relatives]
+    assert one[0] == 1 and max(abs(v) for v in one[1:]) == Fraction(1, 2)
+    assert 2 * gates[0] == gates[1] + gates[2] + gates[4] - gates[7]
+    axes = [left_matrix(tuple(int(i == j) for i in range(4))) for j in range(4)]
+    conjugation = fmpz_mat([[1, 0, 0, 0], [0, -1, 0, 0],
+                            [0, 0, -1, 0], [0, 0, 0, -1]])
+    two = []
+    for a in relatives:
+        numerator = 0
+        for i, left in enumerate(axes):
+            for j, right in enumerate(axes):
+                bell = left * conjugation * right * conjugation
+                weight = (1 if i == 0 else 2) * (1 if j == 0 else 2)
+                numerator += weight * trace4(bell.transpose() * a * bell * a.transpose())
+        two.append(Fraction(numerator, 49 * 4 * 16**2))
+    assert two[0] == 1 and Counter(map(abs, two[1:])) == {Fraction(1, 7): 14, Fraction(1, 49): 49}
+    for overlap in (max(map(abs, one[1:])), max(map(abs, two[1:]))):
+        success = 1 / (1 + overlap**2)
+        print(f"maximum overlap {overlap}: compulsory origin test {success}, "
+              f"unambiguous nonzero click {1-overlap**2}")
+
+
 def check_phase_readers(gates):
     # Trace the actual zero-gate orbit on the three quaternion basis axes.
     axes = [fmpz_mat([[int(i == j)] for i in range(4)]) for j in (1, 2, 3)]
@@ -297,6 +326,7 @@ def main():
     check_hoggar_labels()
     check_real_labels()
     check_constant_word_transition(gates)
+    check_origin_tolerance(gates)
 
 
 if __name__ == "__main__":
