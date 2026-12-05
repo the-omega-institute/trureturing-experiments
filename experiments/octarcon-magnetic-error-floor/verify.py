@@ -101,8 +101,13 @@ def check_tradeoff():
     assert single < correct
     zero_error = g/8 * (1+gram_gap/row_cost**2)/(Q(9, 2)*t/Q(3, 10)+gram_gap)
     assert zero_error < Q("0.02114")
-    floor = (Q(1, 40)-correct)*small_error
-    assert floor == Q(1, 10**11)
+    # Beyond the small-error branch, sum the two magnetic row budgets.
+    unrestricted = g/8 * ((1+sqrt_up(Q(9, 2))*residual)**2/(Q(7, 2)+t)
+                           + high_weight)
+    assert Q(5, 198) > correct
+    assert (unrestricted-correct)/small_error < 135000
+    floor = (Q(1, 40)-correct)/135000
+    assert floor == Q(1, 135000000)
     print("spin-three energy > 0.174 and < 0.154 under the contrary assumption")
     print(f"all-cut wrong probability at correct 1/40 >= {floor}")
 
