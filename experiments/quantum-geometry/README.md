@@ -52,7 +52,7 @@ To group the three-frame addresses by their native signed Hurwitz gate product, 
 python3 experiments/quantum-geometry/replay/robin-hurwitz-products.py
 ~~~
 
-The replay composes exact integer matrices for all 262144 gate words. The identity represents 640 words, of which only 478170 belongs to either candidate table. That parent attains its minimum after one zero frame, while the three-zero word 262144 already attains its minimum at the parent. Both minima are strictly positive. [Operator counts, margin certificates and labeling convention](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239)
+The replay composes exact integer matrices for all 262144 gate words. The identity represents 640 words, of which only 478170 belongs to either candidate table. That parent attains its minimum after one zero frame, while the three-zero word 262144 already attains its minimum at the parent. Both minima are strictly positive. The replay follows the next zero gates on the three quaternion axes and compares their period three with the 330-digit arithmetic cycle of 478170. It verifies success probabilities 1/110 and 4/55 for the operator alone and with eight auxiliary states, and the distinct one-qubit probability. [Phase readout and auxiliary dimensions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434341714) · [Operator counts, margin certificates and labeling convention](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239)
 
 To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\ell+1$, run
 
