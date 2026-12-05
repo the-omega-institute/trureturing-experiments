@@ -163,6 +163,19 @@ def check(report_value, boundaries, *, second_on_tail=False, extra_first_positio
     return visited, worst
 
 
+def check_exact_reports(ratio, groups):
+    assert all(left < right and (right-left) % 10 == 0 for left, right, _ in groups)
+    assert all(a[1] == b[0] for a, b in zip(groups, groups[1:]))
+    rectangles, minimum = 0, arb(1)
+    for left, right, report in groups:
+        boundaries = [Fraction(value, 10**6) for value in range(left, right+1, 10)]
+        count, overlap = check(Fraction(report, 10**6), boundaries, ratio_value=ratio,
+                               extra_first_position=report > -300000)
+        rectangles += count
+        minimum = min(minimum, overlap)
+    return rectangles, minimum
+
+
 def close_first_time_gap():
     ratio = Fraction(6367, 1000)
     # All endpoints and heights are specified in millionths.
@@ -177,23 +190,37 @@ def close_first_time_gap():
         (333940, 334300, -395200),
     )
     assert groups[0][0] == 333750 and groups[-1][1] == 334300
-    assert all(a[1] == b[0] for a, b in zip(groups, groups[1:]))
-    rectangles, minimum = 0, arb(1)
-    for left, right, report in groups:
-        assert left < right and (right-left) % 10 == 0
-        boundaries = [Fraction(value, 10**6) for value in range(left, right+1, 10)]
-        count, overlap = check(Fraction(report, 10**6), boundaries, ratio_value=ratio,
-                               extra_first_position=report >= -273275)
-        rectangles += count
-        minimum = min(minimum, overlap)
+    rectangles, minimum = check_exact_reports(ratio, groups)
     print(f"PASS the full first-time gap [267/800, 3343/10000] in {rectangles} rectangles.")
     print(f"Minimum certified exact-height overlap {minimum}.")
+
+
+def check_exact_flanks():
+    ratio = Fraction(3183, 500)
+    near_finish = (
+        (333750, 333780, -273270),
+        (333780, 333790, -273280),
+        (333790, 333800, -273285),
+        (333800, 333810, -273295),
+    )
+    early = (
+        (333850, 333880, -394350),
+        (333880, 333910, -394500),
+        (333910, 333930, -394650),
+        (333930, 333970, -394800),
+        (333970, 334010, -395000),
+        (334010, 334300, -395200),
+    )
+    check_exact_reports(ratio, near_finish)
+    check_exact_reports(ratio, early)
+    print("PASS exact first-time flanks [0.33375,0.33381] and [0.33385,0.3343] at ratio 6.366.")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--extend", action="store_true")
     parser.add_argument("--close-gap", action="store_true")
+    parser.add_argument("--exact-flanks", action="store_true")
     args = parser.parse_args()
     original = [Fraction(value, 10000) for value in
                 (3343, 3346, 3350, 3355, 3360, 3380, 3400, 3500,
@@ -201,6 +228,8 @@ if __name__ == "__main__":
     check(Fraction(-789, 2000), original)
     if args.close_gap:
         close_first_time_gap()
+    if args.exact_flanks:
+        check_exact_flanks()
     if args.extend:
         middle = [Fraction(469, 1000), Fraction(139, 250)]
         earliest = [Fraction(111, 200), Fraction(121, 200)]
