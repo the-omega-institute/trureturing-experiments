@@ -67,12 +67,12 @@ def main():
         source = run_path(str(ROOT / "native-seam-height-signatures.py"))
     turns = source["hopf"]["spatial"]["orbit"]["turns"]
     one_turn_bounds = tuple((arb(low), arb(high)) for low, high in (
-        ("-.755", "-.668"), ("-.376", "-.344"), (".654", ".709")
+        ("-.751596", "-.670439"), ("-.373444", "-.346846"), (".656886", ".706137")
     ))
     two_turn_bounds = tuple((arb(low), arb(high)) for low, high in (
-        ("-.625", "-.601"), ("-.254", "-.240")
+        ("-.622865", "-.603072"), ("-.251453", "-.242545")
     ))
-    height_error = arb(".02")
+    height_error = arb(".02378")
     for one_low, one_high in one_turn_bounds:
         for two_low, two_high in two_turn_bounds:
             assert (one_low - two_high).max(two_low - one_high) > 2 * height_error
@@ -89,11 +89,13 @@ def main():
             matched_count += len(shorter_routes) * len(long[key])
             for routes, bounds in ((shorter_routes, one_turn_bounds), (long[key], two_turn_bounds)):
                 for route in routes:
+                    assert turns["hopf_key"](route[-1], factor) == key
+                    assert turns["overlap"](route[-1], route[-1]) == turns["SCALE"]
                     candidate_cells += check_route(route, slope, source, turns, bounds)
     assert matched_count == 128
     print(f"PASS: first projected overlap crossing in all {matched_count} matched pairs "
           f"({candidate_cells} possible trigger cells).")
-    print("PASS: chord error .01 and a single height error .02 allow forward classification.")
+    print("PASS: chord error .01 and a single height error .02378 allow forward classification.")
 
 
 if __name__ == "__main__":
