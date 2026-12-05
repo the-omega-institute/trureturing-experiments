@@ -708,6 +708,39 @@ def check_reference_clock(gates, terminals, identity):
     check_paired_power_clock(gates, visited, group, unit)
 
 
+def label_addresses(gates, sentinel):
+    addresses = [sentinel] * 3
+    for gate in gates:
+        for digit in (gate // 16, gate // 4 % 4, gate % 4):
+            for label in range(3):
+                rotated = 3 if digit == 3 else (digit + label) % 3
+                addresses[label] = 4 * addresses[label] + rotated
+    return addresses
+
+
+def check_smaller_pair_moduli(indices, identity_id):
+    # Two identity triples followed by zeros share H_0 at both cubic samples.
+    block = 64**3
+    triples = [label_addresses((w // 4096, w // 64 % 64, w % 64), 0)
+               for w, index in enumerate(indices) if index == identity_id]
+    pending = set(range(3, 45, 2))
+    powers = {m: [pow(64, j**3 - 6, 3*m) for j in (576, 579)] for m in pending}
+    for left, right in product(triples, repeat=2):
+        q, x, y = [block**2 + block*a + b for a, b in zip(left, right)]
+        if q % 9:
+            continue
+        for m in tuple(pending):
+            # 3F_e^k(w)+e = (3w+e)64^k. Each slot must have an obstructed label.
+            if all(((3*x + 1)*power - 1) % (3*m) == 0 or
+                   ((3*y + 2)*power - 2) % (3*m) == 0 for power in powers[m]):
+                pending.remove(m)
+        if not pending:
+            break
+    assert not pending, pending
+    print("All 21 smaller odd moduli miss a compatible signed-identity word "
+          "at both cubic samples 576 and 579")
+
+
 def check_paired_power_clock(gates, clock, three_gate_products, unit):
     """Replay paired exact-power samples and their two companion residue tests."""
     def advance(terminal, gate, count):
@@ -754,14 +787,11 @@ def check_paired_power_clock(gates, clock, three_gate_products, unit):
     assert first_blocked == 10
 
     # Read the four actual gates from the same sentinel under all three labels.
-    words = [1, 1, 1]
+    sample_word = (0, 15, 43, 40)
+    words = label_addresses(sample_word, 1)
     terminal = unit
-    for gate in (0, 15, 43, 40):
+    for gate in sample_word:
         terminal = advance(terminal, gates[gate], 1)
-        for digit in (gate // 16, gate // 4 % 4, gate % 4):
-            for label in range(3):
-                rotated = 3 if digit == 3 else (digit + label) % 3
-                words[label] = 4 * words[label] + rotated
     assert words == [16841448, 22409409, 27981270]
     assert tuple(advance(terminal, gates[0], (-4) % 3).entries()) == clock[2]
     assert [w % 45 for w in words] == [18, 39, 0]
@@ -874,6 +904,7 @@ def main():
     check_reference_clock(gates, matrices, identity)
     identity_id = matrices.index(64 * identity)
     assert totals[identity_id] == 640 and indices[0] == identity_id
+    check_smaller_pair_moduli(indices, identity_id)
     for table, expected_size, occupied in [(wide, 1024, 269), (tight, 54, 42)]:
         hits = Counter(indices[q - x] for q in table)
         assert len(table) == expected_size and len(hits) == occupied
