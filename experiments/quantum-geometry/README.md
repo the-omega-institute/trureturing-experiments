@@ -225,6 +225,10 @@ To reproduce the bound, write the retained condition as $\sum_{j<t}\epsilon_j64^
 
 For a nonfixed frequency the replay bounds every block of ten absolute factors by $0.958774$. A normalized phase outside $[13/32,19/32]$ already gives a factor at most $\cos(3\pi/32)$. Applying the first six window constraints by integer intervals and the last four by modular multiplication leaves 3,416 frequencies. The replay checks the sine products on these by directed intervals. Nonfixed frequencies stay nonfixed under multiplication by 64. The two dominant cosines have absolute value at least $\sin(\pi/63)$, and the replay compares this leading margin against the sum of error bounds for all ten time residues.
 
+## Two gate-41 addresses with different minimizing continuations
+
+Run `python3 experiments/quantum-geometry/replay/robin-gate41-two-minima.py` with python-flint 0.9.0. Both 2,860-frame words begin with 2,604 centers and have 109 corners. Appending gate 41 gives two odd addresses $N$ with the same valuations $(13,8,7,6)$ at primes $(3,5,7,11)$. The first ray has its unique minimum at $64^2 N$ with margin in $(11.8794,11.9030)$. The second ray has its unique minimum at $64^3 N$ with margin in $(11.5019,11.5272)$. The replay reconstructs the addresses from two hexadecimal suffix masks, bounds the unresolved cofactor's contribution after trial division, and checks every continuation beyond the finite comparisons using the limiting divisor ratio.
+
 ## A Robin threshold reverses the gate-62 signal at depth 79
 
 Run `python3 experiments/quantum-geometry/replay/robin-gate62-margin-switch.py` with python-flint 0.9.0. Retain directions whose first 79 blueprint frames all take gate 0 or 21 and whose next frame takes gate 62. Starting at sentinel 1, let $N$ be the resulting raw address. Exactly 180 prefixes satisfy $3^{13}7^7\mid N$. For each, the replay bounds $D(n)=\sigma(n)/n$ by trial division and an explicit estimate for the remaining cofactor. It certifies that $R(64N)$ is the unique minimum over all $64^jN$ for $j\ge0$.
