@@ -255,3 +255,15 @@ c++ -O3 -std=c++17 experiments/quantum-geometry/replay/robin-sign-block20.cpp -o
 ```
 
 For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first ten base-64 digits have total squared distance at most 256 from the pair of digits 31 and 32. The union with their inverse shifts by ten frames contains every frequency of twenty-digit cost below 514. The minimum is 498. All $2^{20}$ subset sums of the twenty positional weights are distinct, giving a squared Fourier norm of $L/2^{20}$ by orthogonality. The second replay combines these two bounds using Hölder's inequality. It compares the resulting error against exact signed binomial sums at every depth 530 through 1999. The remaining tail is bounded using the 36 phases of the leading pair and the decay of every other term.
+
+## World-operator horizon phase recovery
+
+Run from the repository root with Python 3.10 or later. The replay uses the standard library and exact rational arithmetic.
+
+```bash
+python3 experiments/quantum-geometry/replay/world_operator_horizon.py
+```
+
+The inputs are the eight orthogonal Walsh sign states entering the §39.13 world operator directly in a fixed computational pointer basis. Each output for pinching strength $\eta$ is $(1-\eta)W_a+\eta I_8/8$, where $W_a$ is the input projector. The replay computes the complete output matrix in the Walsh basis and verifies that the outputs commute. For equal priors, the optimum over all single-copy measurements is obtained by choosing the most likely input for each Walsh outcome. It is $1-7\eta/8$, including $1/2$ at $\eta=4/7$ and $1/8$ at $\eta=1$. At the latter endpoint all eight outputs equal $I_8/8$, with purity $1/8$.
+
+The independent matrix check averages the eight diagonal sign-flip branches and reverses each branch using its label. This realizes an exact recovery for the finite channel when the label travels with the output. Whether a physical horizon supplies such joint access is the dynamical question. [Research issue #913](https://github.com/the-omega-institute/trureturing-experiments/issues/913)
