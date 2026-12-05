@@ -109,23 +109,37 @@ def main(ratio_text, margin_text, plan_path):
     if plan_path.resolve() == DEFAULT_PLAN:
         assert plan_hash == PLAN_HASH
     plan = json.loads(plan_bytes)
-    ratio, first, error = arb(ratio_text), arb(1673) / 5000, arb(1) / 20000
+    ratio, error = arb(ratio_text), arb(1) / 20000
     margin = arb(margin_text)
-    assert long / ratio > first > 0 and margin > 2 * error
-    bands, duration_cells = plan["bands"], plan["duration_cells"]
-    assert duration_cells == len(plan["plans"]) == 64 and len(bands) == 2019
+    assert margin > 2 * error
+    bands = plan["bands"]
+    if "cells" in plan:
+        assert ratio == arb(plan["ratio"]) or ratio_text == plan["ratio"]
+        cells = plan["cells"]
+    else:
+        assert plan["duration_cells"] == 64
+        cells = [(6692, row) for row in plan["plans"]]
+    duration_cells = len(cells)
+    assert duration_cells == 64 and len(bands) == 2019
     assert bands[0][0] == -20000 and bands[-1][1] == 20000
     assert all(end == next_start for (_, end), (next_start, _) in zip(bands, bands[1:]))
     assert all(start < end for start, end in bands)
-    for profile in profiles:
-        image = height_range(profile, first, ratio * first)
-        assert image.lower() - error > -1 and image.upper() + error < 1
     preimages = [[preimage(profile, arb(start) / 20000 - error, arb(end) / 20000 + error)
                   for profile in pieces] for start, end in bands]
 
     earliest = long / ratio
+    first_indices = set()
     first_only = 0
-    for cell, row in enumerate(plan["plans"]):
+    minimum_margin = arb(2)
+    for cell, (first_index, row) in enumerate(cells):
+        assert type(first_index) is int
+        first = arb(first_index) / 20000
+        assert earliest > first > 0
+        if first_index not in first_indices:
+            for profile in profiles:
+                image = height_range(profile, first, ratio * first)
+                assert image.lower() - error > -1 and image.upper() + error < 1
+            first_indices.add(first_index)
         assert len(row) == len(bands)
         t0 = (earliest + (short - earliest) * cell / duration_cells).lower()
         t1 = (earliest + (short - earliest) * (cell + 1) / duration_cells).upper()
@@ -143,7 +157,7 @@ def main(ratio_text, margin_text, plan_path):
                 continue
             assert type(index) is int
             second = arb(index) / 20000
-            assert 1550 <= index <= 4429 and 0 < second < first
+            assert 0 < second < first
             elapsed = first - second
             images = []
             for profile, length, intervals in zip(profiles, lengths, candidates):
@@ -158,12 +172,15 @@ def main(ratio_text, margin_text, plan_path):
                 images.append(route)
             for one in images[0] + images[1]:
                 for two in images[2]:
-                    assert (one.upper() + margin < two.lower() or two.upper() + margin < one.lower()), (
-                        cell, band, index)
-    assert first_only == 99542
+                    gap = (two.lower() - one.upper()).max(one.lower() - two.upper()).lower()
+                    assert gap > margin, (cell, band, index, str(gap))
+                    minimum_margin = minimum_margin.min(gap).lower()
+    if "plans" in plan:
+        assert first_only == 99542
     print(f"PASS at speed ratio {ratio_text}: 64 × 2019 cells, "
-          f"{first_only} first-only, 29674 with a second reading")
+          f"{first_only} first-only, {duration_cells * len(bands) - first_only} with a second reading")
     print(f"Second-height separation exceeds {margin_text}. Plan SHA-256 {plan_hash}")
+    print(f"First-time indices {sorted(first_indices)}, verified minimum margin at least {minimum_margin}")
 
 
 if __name__ == "__main__":
