@@ -87,6 +87,55 @@ def certify_minimum(q, expected_k):
     print(f"q={q}, unique minimizing k={expected_k}, margin {lowest.str(18)}")
 
 
+def trial_ratio_bounds(q):
+    """Bound sigma(q)/q after removing every prime below 10000."""
+    residual = q
+    known = Fraction(1)
+    for p in range(3, 10000, 2):
+        if residual % p:
+            continue
+        power = 1
+        while residual % p == 0:
+            residual //= p
+            power *= p
+        known *= Fraction(p * power - 1, (p - 1) * power)
+    lo = arb(known.numerator) / known.denominator
+    count = residual.bit_length() // 13  # remaining primes all exceed 2**13
+    return lo, lo * (arb(10000) / 9999)**count
+
+
+def check_same_identity_depths(gates):
+    identity = fmpz_mat([[int(i == j) for i in range(4)] for j in range(4)])
+    assert all(gates[d]**3 == 64 * identity for d in (1, 63))
+    c, h = arb.const_euler().exp(), arb(64).log()
+    for t, winners in ((69, (2, 1)), (7236, (2, 3))):
+        assert t % 3 == 0
+        for digit, expected in zip((1, 63), winners):
+            q = 64**t + digit * ((64**t - 1) // 63)
+            assert q % 2 == 1
+            if t == 7236 and digit == 1:
+                ell = t + 1
+                assert fmpz(ell).is_prime() and 63 % ell
+                # Every prime divisor of Phi_ell(64) has order ell and is
+                # 1+j*ell. There are at most 6*ell distinct primes, giving
+                # this harmonic bound for log(sigma(q)/q).
+                lo = arb(1)
+                hi = ((1 + arb(6 * ell).log()) / ell).exp()
+                assert hi < arb("1.001616")
+            else:
+                lo, hi = trial_ratio_bounds(q)
+            for k in range(expected + 1):
+                gain = c * (1 + h / (arb(q).log() + k*h)).log()
+                cost = arb(63) / 64**(k+1)
+                if k < expected:
+                    assert gain < cost * lo
+                else:
+                    assert gain > cost * hi
+            # Each subsequent gain retains at least a third of its value,
+            # while the cost decreases by a factor of 64.
+        print(f"identity at t={t}: earliest minima {winners[0]} (gate 1), {winners[1]} (gate 63)")
+
+
 def check_constant_words(indices):
     stride = 64**2 + 64 + 1
     addresses = [64**3 + d * stride for d in range(64)]
@@ -464,6 +513,7 @@ def main():
     certify_minimum(262144, 0)
     certify_minimum(478170, 1)
     check_phase_readers(gates)
+    check_same_identity_depths(gates)
     depths = check_constant_words(indices)
     check_parallel_probes(gates, depths)
     check_two_query_dual(gates, depths)
