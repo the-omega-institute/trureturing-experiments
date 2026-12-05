@@ -54,6 +54,14 @@ python3 experiments/quantum-geometry/replay/robin-hurwitz-products.py
 
 The replay composes exact integer matrices for all 262144 gate words. The identity represents 640 words, of which only 478170 belongs to either candidate table. That parent attains its minimum after one zero frame, while the three-zero word 262144 already attains its minimum at the parent. Both minima are strictly positive. [Operator counts, margin certificates and labeling convention](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239)
 
+To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\ell+1$, run
+
+~~~sh
+python3 experiments/quantum-geometry/replay/robin-mirrored-hurwitz.py
+~~~
+
+The replay verifies the two operator support sizes (32 and 98 for every $\ell\ge3$), their limiting probabilities, and the exact total variation distances from the uniform law on all 288 operators. For $\ell=3$ it checks all 4096 parents in either family and bounds the infinite tail on every ray. Both minima occur one zero frame after the parent. [Finite group and interval certificates](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434078697) · [Unconditional limiting minimum](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434047190)
+
 To generate the two Robin ray dictionaries for depth three, run
 
 ~~~sh
