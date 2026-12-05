@@ -1,0 +1,86 @@
+Independent mathematical/source review, R253. Manual proof; no Lean acceptance.
+
+Statement. Let I be a finite index set, A an I-by-I complex matrix, u a symmetric
+nonnegative real matrix with 2|A_ij| <= u_ij, and w_i > 0. If sum_j u_ij w_j <= B w_i
+for every i and B >= 0, then the Euclidean operator norm of A is at most B/2.
+No positivity of A or Hermitian assumption on A is needed once the symmetric
+entrywise majorant u is supplied. Hermitian A naturally supplies symmetry.
+
+Proof. For unit Euclidean vectors x,y, put a_i=|y_i| and b_j=|x_j|. The identity
+(w_j a_i - w_i b_j)^2 >= 0 gives
+2 a_i b_j <= (w_j/w_i) a_i^2 + (w_i/w_j) b_j^2.
+Therefore
+Re <Ax,y> <= (1/2) sum_ij u_ij a_i b_j
+ <= (1/4) sum_ij u_ij [(w_j/w_i)a_i^2 + (w_i/w_j)b_j^2]
+ = (1/4) sum_i [(sum_j u_ij w_j)/w_i] (a_i^2+b_i^2)
+ <= (B/4)(||y||^2+||x||^2) = B/2.
+The equality reindexes the second finite double sum and uses u_ji=u_ij.
+Dual characterization of the Euclidean operator norm completes the argument.
+
+Application. For a finite Hermitian Gaussian integer R, S=R^2=RR* is Hermitian
+and S_ii=sum_j ((Re R_ij)^2+(Im R_ij)^2), a nonnegative integer. Define
+w_i=max(1,ceil_sqrt(S_ii)). All weights are strictly positive; zero rows require
+no division by zero and are retained. Let u_ij be the existing complete chord
+ceiling for 2|S_ij|, with symmetric entries. Then
+B_w=max_i ceil((sum_j u_ij w_j)/w_i), B_0=max_i sum_j u_ij,
+B=min(B_w,B_0) imply ||R||^2=||R^2|| <= B/2. The two norm suppliers are applied
+separately before taking the smaller scalar upper bound. Weight optimality is
+not asserted.
+
+Counterexample to automatic weight improvement. Take
+R=[[1,1,1],[1,0,0],[1,0,-1]], S=[[3,1,0],[1,1,1],[0,1,2]].
+The exact modulus supplier u=2S and weights (2,1,2) give B_0=8 and B_w=10.
+Thus the unweighted fallback is necessary for a monotonic improvement claim.
+The scalar R=[a], u=[2a^2] attains B_0/2=B_w/2=||R||^2, so the general factor
+one-half cannot be decreased.
+
+Quartic consumer. Require Hermitian Q, D>0, E>0, P=D^2/E>0,
+Q^2=R/E+U/D^2, and H>=2||U||. R and Q use the Euclidean operator norm.
+Then 2D^2||Q||^2 <= 2P||R||+H. For k>=0 and the signed d=2k^2-H, require
+d>=0 and d^2>=2BP^2. Since (2P||R||)^2<=2BP^2<=d^2 and both sides are
+nonnegative, 2P||R||<=d. Hence D^2||Q||^2<=k^2 and ||Q||<=k/D.
+Here H remains the original CHORD residue bound, not a radical-bound upgrade.
+
+Exact integer leastness. For integer B,H>=0 and integer P>0, J=ceil_sqrt(2BP^2)
+makes the gate equivalent to 2k^2>=H+J. Its least nonnegative integer solution
+is ceil_sqrt(ceil((H+J)/2)). The adjacent rejection must retain signed
+2(k-1)^2-H: it is negative OR its square is below 2BP^2. At B=H=0, k=0 is
+admitted and no predecessor exists. Decreasing B with fixed H,P can only
+decrease the least k; strict numerical gain is not automatic. If
+r=ceil_sqrt(ceil(B_0/2)), the old staged gate 2k_old^2>=2Pr+H implies the
+unweighted quartic gate, because 2r^2>=B_0. Thus
+k_weighted_quartic<=k_unweighted_quartic<=k_staged_chord on identical inputs.
+
+Native source audit. r253-fourth-power.cpp computes every diagonal as the exact
+full sum of squared real/imaginary R-row components, then uses integer rootup
+and max(1,...). Its upper-triangle update adds up*w_j to weighted row i and
+up*w_i to row j exactly once, using symmetry of the modulus ceiling. Its final
+ceil division (numerator+w_i-1)/w_i is valid for positive integer weights.
+Existing 8*n^2*M_R^2<2^61 bounds full diagonal sums and the rootup square
+comparisons inside signed64. Weighted numerators use signed128, with a
+precheck against 2^126 and checked output conversion below 2^61. The original
+bound also dominates the per-entry chord ceilings and unweighted row sums.
+r253-fourth-check.py independently recomputes all weights from full saved R,
+uses the smaller original/weighted B, keeps signed d>=0, and checks admission,
+adjacent rejection and comparison with the retained staged-chord root.
+No concrete defect found in the added weight/gate code. This is a source
+review with finite exact controls, not an independent complete replay of all
+actual CM fourth-power rows.
+
+Source-inspected Lean blueprint; uncompiled. Open scoped Matrix.Norms.L2Operator.
+Prove the weighted Young inequality over reals by sq_nonneg, positivity of
+w_i*w_j, field_simp and nlinarith/ring normalization. Expand matrix-vector
+pairing into finite sums, apply the inequality termwise, and reindex with
+Finset.sum_comm. For unit vectors the two norm-square sums are one. The
+actual theorem ContinuousLinearMap.opNorm_le_of_re_inner_le is in Mathlib/
+Analysis/InnerProductSpace/LinearMap.lean:409. Matrix.l2_opNorm_toEuclideanCLM
+is in Mathlib/Analysis/CStarAlgebra/Matrix.lean:240. The Hermitian square norm
+identity is obtained from Matrix.l2_opNorm_conjTranspose_mul_self (:210) and
+Matrix.IsHermitian.eq (LinearAlgebra/Matrix/Hermitian.lean:50).
+Matrix.ofLp_toEuclideanCLM (:130) exposes the finite mulVec formula.
+For the scalar quartic, use real or integer casts BEFORE subtraction;
+sq_le_sq₀ on nonnegative quantities supplies both square comparisons.
+The finite integer-ceiling statements are separate from the analytic norm
+implication. No eigenvector argument, spectral theorem or positivity of R is
+needed. This is the classical weighted Schur test applied to the existing
+complete matrices; no new general norm theorem is claimed.
