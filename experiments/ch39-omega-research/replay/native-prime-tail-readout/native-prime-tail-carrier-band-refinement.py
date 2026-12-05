@@ -218,18 +218,65 @@ def main():
     print("PASS: finite intercept recovery at known gain and B = .008z, gridded separation margin",
           carrier_test_margin - mesh_loss)
 
+
     unknown_gain_band = arb(".00805")
-    signal_weights = [response.real for response in responses]
-    assert all(weight > 0 for weight in signal_weights)
-    weighted_center = sum(weight * point for weight, point in zip(signal_weights, points)) / sum(signal_weights)
-    coarse_radius = phase_diameter / unknown_gain_band + arb(".162")
-    assert arb(".05135") < weighted_center < arb(".05136") and coarse_radius < arb("3.5")
+    weighted_center, coarse_radius, minimum_margin = affine_gain_margin(
+        points, weights, unknown_gain_band, eps, arb(".74"), arb(".067"), arb(".075")
+    )
+    assert arb(".05135") < weighted_center < arb(".05136")
     assert (weighted_center - arb("1.02") - coarse_radius * inverse_cutoff) / arb(".99") > arb("-.99")
     assert (weighted_center + arb(".01") + coarse_radius * inverse_cutoff) / arb(".99") < arb(".99")
-    assert weighted_center + coarse_radius * inverse_cutoff < arb(".071")
+    assert minimum_margin > arb("5.50e-5")
+    mesh_step = arb(".00004")
+    assert eps + arb(".74") * arb(".081") / arb(".99") < 1875 * mesh_step
+    mesh_loss = (arb("1.012") * (1 + unknown_gain_band + inverse_cutoff)
+                 * arb("1.01") / arb(".99") * weight_sum * mesh_step)
+    assert mesh_loss < arb("4.18e-5")
+    assert minimum_margin - mesh_loss > arb("1.32e-5")
+    assert (1 + inverse_cutoff) * (eps + arb(".081")) + arb(".027") < arb.pi()
+    print("PASS: joint finite recovery at B = .00805z, gridded separation margin", minimum_margin - mesh_loss)
+
+
+    physical_band = arb(".008")
+    physical_points = (arb(".0101"), arb(".7836"))
+    physical_weights = (acb(".539285", ".31133"), acb("-.222589", "-.304647"))
+    center, radius, physical_margin = affine_gain_margin(
+        physical_points, physical_weights, physical_band, eps, arb(".761"), arb(".069"), arb(".077")
+    )
+    assert arb(".02425") < center < arb(".02426")
+    # The joint physical prior gives h-g <= .01 and h >= -.01.
+    assert center - arb(".01") - (radius + arb(".081")) * inverse_cutoff > arb(".01") * arb("1.01")
+    assert (center + arb(".01") + radius * inverse_cutoff) / arb(".99") < arb(".99")
+    physical_step = arb(".00001")
+    assert eps + arb(".761") * arb(".081") / arb(".99") < 7600 * physical_step
+    physical_weight_sum = sum(map(abs, physical_weights))
+    physical_mesh_loss = (arb("1.012") * (1 + physical_band + inverse_cutoff)
+                          * arb("1.01") / arb(".99") * physical_weight_sum * physical_step)
+    assert physical_margin - physical_mesh_loss > arb("1.45e-6")
+    assert (arb.pi() + 7 + 7600 * physical_step) * inverse_cutoff < arb(".0001")
+    print("PASS: joint finite recovery in h=b+gc at B = .008z, gridded separation margin",
+          physical_margin - physical_mesh_loss)
+
+
+def affine_gain_margin(points, weights, unknown_gain_band, eps, target_radius,
+                       correlation_radius, half_phase_radius):
+    inverse_cutoff = arb("1e-8")
+    phase_diameter = 2 * eps
+    responses = [weight / acb(1, -point) for weight, point in zip(weights, points)]
+    signal_weights = [response.real for response in responses]
+    assert all(weight > 0 for weight in signal_weights)
+    weight_sum = sum(map(abs, weights))
+    weighted_center = sum(weight * point for weight, point in zip(signal_weights, points)) / sum(signal_weights)
+    coarse_radius = phase_diameter / unknown_gain_band + arb(".162")
+    assert coarse_radius < arb("3.5") and weighted_center + coarse_radius * inverse_cutoff < arb(".071")
+    assert max(abs(point - weighted_center) for point in points) + 7 * inverse_cutoff < target_radius
     assert (1 + unknown_gain_band + inverse_cutoff) * 2 * coarse_radius < 4 * arb.pi() - phase_diameter
     assert unknown_gain_band * 2 * coarse_radius + 2 * phase_diameter < 2 * arb.pi()
     assert (1 + inverse_cutoff) * 2 * coarse_radius + 2 * eps < 4 * arb.pi()
+    envelope_error = (arb("1.2") + 31) * inverse_cutoff
+    squared_measure_error = (arb(7) + 46) * inverse_cutoff
+    correlation = weights[0] * weights[1].conjugate() / acb(1, (points[1] - points[0]) / 2)
+    norm_error = 12 * abs(weights[0]) * abs(weights[1]) * squared_measure_error
 
     slope_bound = arb(".166")
     assert (1 + unknown_gain_band) * arb(".162") / arb(".99") < slope_bound
@@ -237,11 +284,11 @@ def main():
     phase_maximum = phase_diameter + 7 * inverse_cutoff
     phases = phase_minimum.union(phase_maximum)
     timing_radius = arb(".002")
-    assert slope_bound * (points[1] - points[0]) / 2 + 2 * timing_radius < arb(".067")
-    assert abs(correlation.real) * arb(".067").sin() < correlation.imag * arb(".067").cos()
-    assert (phase_maximum + slope_bound * arb(".74")) / 2 < arb(".075")
+    assert slope_bound * (points[1] - points[0]) / 2 + 2 * timing_radius < correlation_radius
+    assert abs(correlation.real) * correlation_radius.sin() < correlation.imag * correlation_radius.cos()
+    assert (phase_maximum + slope_bound * target_radius) / 2 < half_phase_radius
     assert slope_bound * (arb("3.5") + arb.pi()) / 2 < arb(".56")
-    assert arb.pi() + (2 * arb.pi() + 2 * arb(".075") + arb("1.12") * inverse_cutoff) / 2 + timing_radius < arb("6.4")
+    assert arb.pi() + (2 * arb.pi() + 2 * half_phase_radius + arb("1.12") * inverse_cutoff) / 2 + timing_radius < arb("6.4")
     assert 2 * weight_sum * (arb("6.4") * arb("1.012") + arb(".56") * arb("1.01")) < 16
 
     diagonal = sum(abs(weight)**2 for weight in weights)
@@ -269,15 +316,7 @@ def main():
         )
         minimum_margin = minimum_margin.min(deficit.lower()).lower()
 
-    assert minimum_margin > arb("5.50e-5")
-    mesh_step = arb(".00004")
-    assert eps + arb(".74") * arb(".081") / arb(".99") < 1875 * mesh_step
-    mesh_loss = (arb("1.012") * (1 + unknown_gain_band + inverse_cutoff)
-                 * arb("1.01") / arb(".99") * weight_sum * mesh_step)
-    assert mesh_loss < arb("4.18e-5")
-    assert minimum_margin - mesh_loss > arb("1.32e-5")
-    assert (1 + inverse_cutoff) * (eps + arb(".081")) + arb(".027") < arb.pi()
-    print("PASS: joint finite recovery at B = .00805z, gridded separation margin", minimum_margin - mesh_loss)
+    return weighted_center, coarse_radius, minimum_margin
 
 
 if __name__ == '__main__':
