@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import product
+from math import isqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -82,20 +83,22 @@ def verify_family(complement):
           f"TV from 288 uniform states for ell >= 3: {1 - Fraction(size, 288)}")
 
 
-def verify_margin(modulus, winner, lowest_k):
-    # ell=3 has 4096 parents in either family. Beyond any tested endpoint,
-    # the increasing reference value minus the saturation bounds the tail.
-    x = 64**3
-    low = x*x//64
+def layer_multiples(depth, modulus):
+    low = 64**depth
+    first = ((low + modulus - 1) // modulus) * modulus
+    return range(first, 2 * low, modulus)
+
+
+def verify_margin(parents, winner, lowest_k):
+    # Beyond each tested endpoint, the increasing reference value minus
+    # the saturation bounds the entire remaining ray.
     c = arb.const_euler().exp()
     step = arb(64).log()
     integer = fmpz(winner * 64**lowest_k)
     optimum = c*arb(integer).log().log() - arb(integer.divisor_sigma(1))/integer
     assert optimum > 0
-    parents = range((low + modulus - 1)//modulus, (2*low + modulus - 1)//modulus)
-    assert len(parents) == 4096 and winner % modulus == 0 and winner//modulus in parents
-    for multiplier in parents:
-        q = multiplier*modulus
+    assert winner in parents
+    for q in parents:
         two_part = q & -q
         odd = fmpz(q//two_part)
         saturation = 2*arb(odd.divisor_sigma(1))/odd
@@ -110,12 +113,46 @@ def verify_margin(modulus, winner, lowest_k):
             if (q, k) != (winner, lowest_k):
                 assert actual > optimum
             k += 1
-    print(f"M={modulus}: smallest margin {optimum.str(18)}, parent {winner}, k={lowest_k}")
+    print(f"M={parents.step}: smallest margin {optimum.str(18)}, parent {winner}, k={lowest_k}")
+
+
+def verify_square_blocks(depth, expected_parents, expected_operators, winner):
+    ell = 1 + isqrt(depth - 1)
+    block_size = 64**ell
+    modulus = block_size**2 - 1
+    parents = layer_multiples(depth, modulus)
+    assert len(parents) == expected_parents
+    operators = set()
+    for q in parents:
+        # Extract blocks directly from the full sentinel integer. Computing
+        # both sums checks the direction of the alternating fold as well.
+        remaining = q
+        blocks = []
+        while remaining:
+            remaining, block = divmod(remaining, block_size)
+            blocks.append(block)
+        assert sum(blocks) % (block_size - 1) == 0
+        assert (sum(blocks[::2]) - sum(blocks[1::2])) % (block_size + 1) == 0
+        left = right = ONE
+        for position in reversed(range(depth)):
+            digit = (q >> (6 * position)) & 63
+            left = MULTIPLY[GATES[digit // 8], left]
+            right = MULTIPLY[GATES[digit % 8], right]
+        pair = left + right
+        operators.add(max(pair, tuple(-v for v in pair)))
+    assert len(operators) == expected_operators
+    print(f"Depth {depth}, {ell} frames per block: {len(parents)} parents, "
+          f"{len(operators)} signed operators")
+    verify_margin(parents, winner, 1)
 
 
 if __name__ == "__main__":
     ctx.prec = 192
     verify_family(True)
     verify_family(False)
-    verify_margin(64**3 - 1, 1874322450, 1)
-    verify_margin(64**3 + 1, 1816664850, 1)
+    for modulus, winner in [(64**3 - 1, 1874322450), (64**3 + 1, 1816664850)]:
+        parents = layer_multiples(5, modulus)
+        assert len(parents) == 4096
+        verify_margin(parents, winner, 1)
+    verify_square_blocks(7, 64, 16, 7559142440850)
+    verify_square_blocks(8, 4096, 32, 449768975230575)
