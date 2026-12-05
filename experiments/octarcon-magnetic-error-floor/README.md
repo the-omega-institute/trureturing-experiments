@@ -1,0 +1,5 @@
+# Wrong-report floor for a biseparable cube reference
+
+A receiver sees seven copies of a uniform cube vertex together with an independent eight-qubit reference under one unknown rotation. The reference may be a mixture over different bipartite product preparations. A trial can end with a vertex label or an abstention. Requiring correct probability at least 1/40 at each vertex forces mean wrong probability per trial at least 1/135000000, even with the choice of preparation branch available to the reader. At zero error its mean correct probability is below 0.02114. [Proof, conventions and certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7434929602)
+
+Run `python3 verify.py` with Python 3 and SymPy from this directory. The script checks seven rational positive-definiteness certificates, four exact Schmidt spectra, a cubic bound for the singleton cut, and the two incompatible bounds on spin-three energy. The only scalar square-root rounding uses integer arithmetic with directed rational endpoints.
