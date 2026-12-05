@@ -108,6 +108,7 @@ def check_parallel_probes(gates, depths):
     print("Orthogonal integer probes on all 64 gates: three queries with a "
           "four-dimensional reference, or four queries with no reference")
     check_known_pairs(across_depths, identity)
+    check_sequential_controls(gates, depths)
 
 
 def check_known_pairs(across_depths, identity):
@@ -149,6 +150,39 @@ def check_known_pairs(across_depths, identity):
     assert pairs == {"integer": 876, "two leaves": 748, "hard": 136}
     print("Known-pair query: 876 integer single-leaf witnesses, 748 more "
           "with two integer leaves; 136 have fixed absolute real overlap 1/2")
+
+
+def check_sequential_controls(gates, depths):
+    # A single fixed input goes through U before the pair is disclosed.
+    # The control S is chosen using only that pair. Test U S U x for both
+    # possible gates. With only native controls, test U S U^2 x instead.
+    initial = fmpz_mat([[1], [1], [1], [1]])
+    once = [gate * initial for gate in gates]
+    twice = [gate * state for gate, state in zip(gates, once)]
+    pairs = {(a, b) for a, b in combinations(range(64), 2) if depths[a] != depths[b]}
+
+    def coverage(states, controls):
+        pending = pairs.copy()
+        gains = []
+        for control in controls:
+            outputs = [gate * control * state for gate, state in zip(gates, states)]
+            resolved = {(a, b) for a, b in pending
+                        if (outputs[a].transpose() * outputs[b])[0, 0] == 0}
+            gains.append(len(resolved))
+            pending -= resolved
+        assert not pending
+        return gains
+
+    eye = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
+    rows = eye.tolist()
+    signed_control = fmpz_mat([rows[0], [-n for n in rows[2]], rows[3], rows[1]])
+    second_control = fmpz_mat([[-n for n in rows[0]], rows[2], rows[3], rows[1]])
+    reversal = fmpz_mat(rows[::-1])
+    assert coverage(once, [signed_control, second_control, reversal]) == [710, 138, 32]
+    assert coverage(twice, [gates[d] for d in (8, 53, 60)]) == [666, 176, 38]
+    print("After the first query, three signed permutations cover all 880 "
+          "unordered pairs on a second query. After two uncontrolled queries, "
+          "native controls 8, 53, 60 suffice on a third query")
 
 
 def check_hoggar_labels():

@@ -58,6 +58,8 @@ For the 64 constant three-gate words, the same command certifies a shared identi
 
 Of the 64 constant words $(d,d,d)$, 20 attain their Robin minimum at the parent and 44 after one zero frame. The 1760 ordered pairs with opposite answers realize all 143 nonidentity projective relative operators. The replay checks two explicit integer-amplitude probes against every class. Three parallel uses of the same unknown gate with a four-dimensional idle reference distinguish all 64 gates. The second probe uses a fourth application of that gate and needs no reference. [Constant-word minimum and parallel probes](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435048430)
 
+If the two candidates are revealed after the first query, three signed coordinate permutations cover all 880 unordered pairs with opposite minima using a second query on one quaternion. If the control must itself be a native gate, the candidates may be revealed after the second query. Gates 8, 53 and 60 give an orthogonal pair of outputs on a third query for 666, 176 and 38 additional pairs. [Timing and single-quaternion input classes](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435121709)
+
 To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\ell+1$, run
 
 ~~~sh
