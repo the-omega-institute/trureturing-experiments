@@ -1,6 +1,7 @@
 """Certify fifteen-qubit readout with any number of visible labels."""
 
 from fractions import Fraction
+from role_certificate import core_dual_scores, cube_rotations
 import sympy as sp
 from spin_certificate import cg, sub
 import json
@@ -91,3 +92,50 @@ for b in (1, 4, 7):
 
 assert g * g / upper > arb(722602177) / 10**12
 assert g * g / lower < arb(722602254) / 10**12
+
+# Bound the supporting price of each off-diagonal class at the exact optimum.
+# One percent more demand for just that class has the following feasible cost.
+bumped = json.loads(
+    Path(__file__).with_name("increased_demand_witness.json").read_text()
+)
+assert lower > arb(7968) / 10
+for class_id, other_vertices, count in [
+    (1, (1, 2, 3), 24),
+    (2, (4, 5, 6), 24),
+    (3, (7,), 8),
+]:
+    witness = dict(w, **bumped[str(class_id)])
+    fraction = arb(witness["eta"]) / witness["star_scale"]
+    assert 0 <= fraction <= 1
+    indices = [i for i, target in enumerate(targets) if max(target) in other_vertices]
+    star, _ = star_budget(witness, top, Z, fraction, indices)
+    bumped_cost = 4 * (star + 2 * fraction * C)
+    charge_bound = (bumped_cost - arb(7968) / 10) * 100 / count
+    assert charge_bound < 16
+    print("distance class", class_id, "supporting charge <", charge_bound.upper())
+
+# After excluding single-pair branches, omitting either role type increases
+# the exact optimum cost. Rotate the missing role to vertex zero.
+assert C > arb(270149) / 10000
+assert upper < arb(796828) / 1000
+rotation_list = cube_rotations(v)
+for missing in ("star", "diagonal"):
+    data = json.loads(
+        Path(__file__).with_name("missing_" + missing + "_witness.json").read_text()
+    )
+    representatives = (1, 4, 7) if missing == "star" else (0, 1, 4, 7)
+    shrink = one / 100 if missing == "star" else one / 5000
+    prices = core_dual_scores(
+        data, targets, Z, rotation_list, representatives, one / 100000, shrink
+    )
+    total = arb(0)
+    for a in range(8):
+        for b in range(8):
+            choices = [prices[i, a, b] for i in {a, b} if missing != "star" or i != 0]
+            if a == b and (missing != "diagonal" or a != 0):
+                choices.append(arb(270149) / 10000)
+            total += min(choices)
+    assert total > (arb(82948) / 100 if missing == "star" else arb(7969667) / 10000)
+    print(
+        "cost with missing", missing, "role exceeds the attainable cost", total.lower()
+    )

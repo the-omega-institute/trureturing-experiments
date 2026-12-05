@@ -68,7 +68,7 @@ def star_columns():
     return v, pair, targets, top, Z
 
 
-def star_budget(w, top, Z, diagonal_fraction):
+def star_budget(w, top, Z, diagonal_fraction, extra_columns=()):
     one = arb(1)
 
     def indices(J, s):
@@ -78,6 +78,7 @@ def star_budget(w, top, Z, diagonal_fraction):
         return [k for k in range(J + 1) if (J - 2 * k) % 3 == s]
 
     eps = one / 10**8
+    primal_margin = (1000 if extra_columns else 10) * eps
     Q = {}
     A = {}
     for j in range(1, 16, 2):
@@ -87,7 +88,7 @@ def star_budget(w, top, Z, diagonal_fraction):
                 continue
             Q[j, s] = real_symmetric(
                 w["Q_%d_%d" % (j, s)], n, w["star_scale"]
-            ) + 10 * eps * eye(n)
+            ) + primal_margin * eye(n)
             A[j, s] = eye(n)
     scores = [arb(0) for _ in range(15)]
     for par in (0, 1):
@@ -111,6 +112,9 @@ def star_budget(w, top, Z, diagonal_fraction):
                 start += d
             first = sub(rows, range(n), [0])
             F = rows * adj(rows) + (1 - 2 * diagonal_fraction) * first * adj(first)
+            if extra_columns:
+                extra = sub(rows, range(n), extra_columns)
+                F += extra * adj(extra) / 100
             gap = acb_mat(block) - F
             hermitian_positive(gap)
             charges = adj(rows) * acb_mat(Y) * rows
