@@ -36,6 +36,10 @@ python3 experiments/quantum-geometry/replay/robin-earliest-frame-readout.py
 
 The python-flint replay checks the excess margin of the first candidate for the depth-77 address $3^{292}$. It also encloses the sixth Fourier coefficient for equally weighted depths and the single-label success proportion under logarithmic sampling with absolute error $1/128$ in the odd divisor ratio. [Single-endpoint certificate](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427842991) · [Earliest-frame sampling law](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427614268)
 
+## Worst-case prefix length for the three-label precision reader
+
+Run `python3 experiments/quantum-geometry/replay/robin-lcm-prefix-horizon.py` with python-flint 0.9.0. The replay counts the additional four-way substeps needed after the first corner. It enumerates all prefixes whose two outcomes are still possible for first-corner positions 1 through 7. A single interval calculation covers every later position by checking the two long center runs and the remaining branches. [Definition of the precision readout](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429098568) · [Proof of the sharp horizons](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429191051)
+
 ## One-frame contraction and same-direction qubit copies
 
 ```bash
