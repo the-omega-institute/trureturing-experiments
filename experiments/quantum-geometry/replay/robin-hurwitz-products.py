@@ -215,6 +215,27 @@ def check_origin_tolerance(gates):
         success = 1 / (1 + overlap**2)
         print(f"maximum overlap {overlap}: compulsory origin test {success}, "
               f"unambiguous nonzero click {1-overlap**2}")
+    # One-sided overlaps only depend on the Hamming distance of the sign
+    # triples. Compare the full two-sided Gram table and its frame spectrum.
+    for values, single, scale, dim in ((one, (2, 1, 0, -1), 4, 16),
+                                       (two, (7, 1, -1, 1), 49, 49)):
+        row = [single[(i//8).bit_count()] * single[(i%8).bit_count()] for i in range(64)]
+        assert values == [Fraction(n, scale) for n in row]
+        frame = fmpz_mat([[row[i ^ j] for j in range(64)] for i in range(64)])
+        assert frame.rank() == dim and dim * (frame * frame) == 64 * scale * frame
+    # Each of the following rank-one effects has the displayed support in
+    # one sign cube. Tensoring the two sides squares the list size.
+    sign_rows = [(1, *s) for s in product((1, -1), repeat=3)]
+    one_basis = [(1, 1, 0, 0), (1, -1, 0, 0), (0, 0, 1, 1), (0, 0, 1, -1)]
+    for effect in one_basis:
+        assert sum(sum(a*b for a, b in zip(effect, row)) != 0 for row in sign_rows) == 4
+    parity = [(-1)**i.bit_count() for i in range(8)]
+    simplex = fmpz_mat([[parity[i] * parity[j] * (7, 1, -1, 1)[(i ^ j).bit_count()]
+                         for j in range(8)] for i in range(8)])
+    for a, b in combinations(range(8), 2):
+        assert {i for i in range(8) if simplex[a, i] != simplex[b, i]} == {a, b}
+    print("0, 1, 2, 3 queries: best name guesses 1/64, 1/4, 49/64, 1; "
+          "minimum guaranteed list sizes 64, 16, 4, 1")
 
 
 def check_phase_readers(gates):

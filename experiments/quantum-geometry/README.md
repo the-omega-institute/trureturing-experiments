@@ -66,6 +66,8 @@ For the 64 constant three-gate words, the same command certifies a shared identi
 
 For a single gate written repeatedly, this replay also checks the transition at depth 58. At every greater or equal depth the zero gate alone has its ray minimum at the parent address. At depth 57, digit 32 still has a strictly positive first increment, between 0.00008102988095042 and 0.00016111842418174. Exact alternating sums on the eight one-sided sign choices check the obstruction to two adaptive native queries. When every origin test must answer, optimized one- and two-query probes attain worst-case success 4/5 and 49/50. [Repeated-gate threshold and query proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435221627) · [Optimal error tolerance](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435302321)
 
+With no candidate supplied, zero through three native queries guarantee lists of size 64, 16, 4 and 1, respectively. Naming a single gate on every run has optimal worst-case success 1/64, 1/4, 49/64 and 1. The replay checks the ranks of the exact Gram matrices and the support of each one-sided measurement effect. [Full-name and list readout](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7435367632)
+
 To compare the native terminal laws under divisibility by $64^\ell-1$ and $64^\ell+1$, run
 
 ~~~sh
