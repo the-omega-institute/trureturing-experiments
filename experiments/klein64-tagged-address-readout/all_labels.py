@@ -1,6 +1,7 @@
 """Certify fifteen-qubit readout with any number of visible labels."""
 
 from fractions import Fraction
+from role_certificate import core_dual_scores, cube_rotations
 import sympy as sp
 from spin_certificate import cg, sub
 import json
@@ -112,3 +113,29 @@ for class_id, other_vertices, count in [
     charge_bound = (bumped_cost - arb(7968) / 10) * 100 / count
     assert charge_bound < 16
     print("distance class", class_id, "supporting charge <", charge_bound.upper())
+
+# After excluding single-pair branches, omitting either role type increases
+# the exact optimum cost. Rotate the missing role to vertex zero.
+assert C > arb(270149) / 10000
+assert upper < arb(796828) / 1000
+rotation_list = cube_rotations(v)
+for missing in ("star", "diagonal"):
+    data = json.loads(
+        Path(__file__).with_name("missing_" + missing + "_witness.json").read_text()
+    )
+    representatives = (1, 4, 7) if missing == "star" else (0, 1, 4, 7)
+    shrink = one / 100 if missing == "star" else one / 5000
+    prices = core_dual_scores(
+        data, targets, Z, rotation_list, representatives, one / 100000, shrink
+    )
+    total = arb(0)
+    for a in range(8):
+        for b in range(8):
+            choices = [prices[i, a, b] for i in {a, b} if missing != "star" or i != 0]
+            if a == b and (missing != "diagonal" or a != 0):
+                choices.append(arb(270149) / 10000)
+            total += min(choices)
+    assert total > (arb(82948) / 100 if missing == "star" else arb(7969667) / 10000)
+    print(
+        "cost with missing", missing, "role exceeds the attainable cost", total.lower()
+    )
