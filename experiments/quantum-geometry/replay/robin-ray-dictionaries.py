@@ -12,6 +12,9 @@ from math import gcd, prod
 from flint import arb, ctx, fmpz
 
 
+from robin_binary_register import check_membership_registers
+
+
 DEPTH = 3
 X = 64**DEPTH
 LOWER = Fraction(4495175, 1000000)
@@ -129,6 +132,7 @@ def main():
             assert reference_term(n) > arb(int(fmpz(n).divisor_sigma(1))) / n
             n *= 64
     assert inner <= outer and (len(inner), len(outer), refined) == (0, 54, 38)
+    check_membership_registers(outer, eligible)
     print("Inner, outer, requiring individual ray checks:", len(inner), len(outer), refined)
 
     frames = [frame_views(gate) for gate in range(64)]
