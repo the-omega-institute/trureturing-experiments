@@ -1,0 +1,25 @@
+{
+  "owned_numerical_jobs_active": false,
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r220-block-square",
+      "sha256": "30c9065d5cffa30fb92492b02d9163deafba47b71b1eec86cceb3a00a6bde875",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r220-fourth-power",
+      "sha256": "34196bf5b52f6c0326556e6b9b69cbfd5aae5ad3ad59539021722b42ef9e24cf",
+      "logical_bytes": 39696
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r220-coefficients.npz",
+      "sha256": "bc976296e40e0177bb66502819c66d0f84c17b1e760fe2610851a26970e251c8",
+      "logical_bytes": 15860582
+    }
+  ],
+  "one_use_removed": [],
+  "python_cache_removed": [],
+  "protected": "original scientific sources, requested note and compact receipts retained through next-round archival/publication acceptance; sole core worktree still assigned",
+  "df": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   828Gi    20Gi    98%     14M  208M    6%   /System/Volumes/Data\n",
+  "physical_release_not_inferred": true
+}

@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "original_target": "2057305236341/409600000000",
+  "complete_crossing_loss": "1435648021/344064000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "prior_pairs": 655,
+  "extended_prefix_pairs": 671,
+  "extended_signed_carriers": 1342,
+  "extended_prefix_dimension": 7558144,
+  "new_band_dimension": 180224,
+  "rounded_error_bound": "11/4",
+  "remaining_if_all_pass": 149327,
+  "remaining_interval": [
+    673,
+    149999
+  ],
+  "interpretation": "exact algebraic invariants only; complete native terminal receipts still required"
+}
