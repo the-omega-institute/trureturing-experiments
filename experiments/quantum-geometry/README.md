@@ -213,6 +213,12 @@ Run `python3 experiments/quantum-geometry/replay/robin-erased-clock-bit.py` with
 
 Write the two conditional click probabilities at clock $i$ as $p_i\pm\delta_i$. There are nine passing addresses at the early clock and six at the late clock. The signs of $\delta_0$ and $\delta_1$ are opposite. Choose the early clock with probability $w=\delta_1/(\delta_1-\delta_0)$ among accepted samples and erase that choice. A single bit then has the same click probability for both preparations. For a pair, draw the hidden clock once and take two independent accepted samples of the same preparation at that clock. The difference in probabilities of two clicks is $g=4w\delta_0(p_0-p_1)$. Since each one-bit marginal agrees, the four ordered-pair probability differences are $g,-g,-g,g$. The optimal equal-prior success rate is $1/2+|g|$, enclosed between 0.50037252699088114 and 0.50037252699088116.
 
+## A Robin threshold reverses the gate-62 signal at depth 79
+
+Run `python3 experiments/quantum-geometry/replay/robin-gate62-margin-switch.py` with python-flint 0.9.0. Retain directions whose first 79 blueprint frames all take gate 0 or 21 and whose next frame takes gate 62. Starting at sentinel 1, let $N$ be the resulting raw address. Exactly 180 prefixes satisfy $3^{13}7^7\mid N$. For each, the replay bounds $D(n)=\sigma(n)/n$ by trial division and an explicit estimate for the remaining cofactor. It certifies that $R(64N)$ is the unique minimum over all $64^jN$ for $j\ge0$.
+
+With local Bloch vectors $\pm(0,1/2,-1/2)$, the click probability difference is proportional to the integral of $v_2-v_3$ over the accepted direction cells. Reporting a click only when the minimum is below 6 accepts 33 cells, all with negative transverse moment. Raising the threshold to $31/5$ accepts 34 such cells and one cell with positive moment. The directed sums certify that the sign changes from negative to positive.
+
 ## Optimizing the common Robin threshold over three hidden depths
 
 Run `python3 experiments/quantum-geometry/replay/robin-optimal-clock-threshold.py` with python-flint 0.9.0. At depth $t=0,1,2$, retain directions with $t$ raw corner or center frames, followed by one unrestricted frame. For each accepted address $N$, the output bit is $[\min_{k\ge0,\,64^kN>5040}R(64^kN)<\theta]$. The replay checks the $64+128+256$ addresses. At depth 2 only $N=263520$ has minimum below 1, attained at $k=0$.
