@@ -161,25 +161,32 @@ def check_sequential_controls(gates, depths):
     twice = [gate * state for gate, state in zip(gates, once)]
     pairs = {(a, b) for a, b in combinations(range(64), 2) if depths[a] != depths[b]}
 
-    def coverage(states, controls):
+    def resolved_pairs(states, control):
+        outputs = [gate * control * state for gate, state in zip(gates, states)]
+        return frozenset((a, b) for a, b in pairs
+                         if (outputs[a].transpose() * outputs[b])[0, 0] == 0)
+
+    def first_success_counts(tables):
         pending = pairs.copy()
-        gains = []
-        for control in controls:
-            outputs = [gate * control * state for gate, state in zip(gates, states)]
-            resolved = {(a, b) for a, b in pending
-                        if (outputs[a].transpose() * outputs[b])[0, 0] == 0}
-            gains.append(len(resolved))
-            pending -= resolved
+        counts = []
+        for table in tables:
+            counts.append(len(pending & table))
+            pending -= table
         assert not pending
-        return gains
+        return counts
 
     eye = fmpz_mat([[int(i == j) for j in range(4)] for i in range(4)])
     rows = eye.tolist()
     signed_control = fmpz_mat([rows[0], [-n for n in rows[2]], rows[3], rows[1]])
     second_control = fmpz_mat([[-n for n in rows[0]], rows[2], rows[3], rows[1]])
     reversal = fmpz_mat(rows[::-1])
-    assert coverage(once, [signed_control, second_control, reversal]) == [710, 138, 32]
-    assert coverage(twice, [gates[d] for d in (8, 53, 60)]) == [666, 176, 38]
+    external = [resolved_pairs(once, c) for c in (signed_control, second_control, reversal)]
+    assert first_success_counts(external) == [710, 138, 32]
+    native = [resolved_pairs(twice, gate) for gate in gates]
+    assert first_success_counts(native[d] for d in (8, 53, 60)) == [666, 176, 38]
+    distinct = set(native)
+    assert len(distinct) == 48 and max(map(len, distinct)) == 666
+    assert all(len(a | b) < len(pairs) for a, b in combinations(distinct, 2))
     print("After the first query, three signed permutations cover all 880 "
           "unordered pairs on a second query. After two uncontrolled queries, "
           "native controls 8, 53, 60 suffice on a third query")
