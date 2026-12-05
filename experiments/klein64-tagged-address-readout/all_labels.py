@@ -141,26 +141,36 @@ for missing in ("star", "diagonal"):
         "cost with missing", missing, "role exceeds the attainable cost", total.lower()
     )
 
-    # If a diagonal role is absent, allow a dedicated pair on every edge.
-    # Otherwise two missing stars can afford just one edge between them.
     if missing == "diagonal":
+        # Permit dedicated single-pair labels on every off-diagonal edge.
         capped_cost = sum(
             price if a == b else min(price, arb(16))
             for (a, b), price in cell_cost.items()
         )
         assert capped_cost > arb(7969667) / 10000
     else:
-        for other in range(1, 8):
-            pair_cost = total
-            for cell in [(0, other), (other, 0)]:
-                price = cell_cost[cell]
-                pair_cost += min(price, arb(16)) - price
-            assert pair_cost > arb(81658) / 100
+        # Mix the missing-star prices with the all-label prices. Both charge
+        # every available star and dedicated diagonal within its own budget.
+        # The convex combination also prices every dedicated edge below 16.
+        mixed_cost = arb(0)
+        for distance, vertex in enumerate((0, 1, 4, 7)):
+            orbit = {(perm[0], perm[vertex]) for perm in rotation_list}
+            assert len(orbit) == (8, 24, 24, 8)[distance]
+            for cell in orbit:
+                price = (4 * charges[distance] + cell_cost[cell]) / 5
+                if distance:
+                    assert price < 16
+                mixed_cost += price
+        assert mixed_cost > arb(80335) / 100
+        missing_star_bound = g * g / mixed_cost
+        print("missing-star rate upper bound", missing_star_bound.upper())
 
 # Seven local upgrades produce a fifteen-label reader. Each upgraded or
 # original block supplies the same share to every incident ordered address.
 eight = json.loads(Path(__file__).with_name("eight_label_witness.json").read_text())
 original_cost, _ = star_budget(eight, top, Z, arb(0))
+assert 4 * original_cost < arb(79934) / 100
+assert missing_star_bound < g * g / (4 * original_cost)
 upgraded_cost = upper / 4
 fifteen_lower = 2 * g * g / (original_cost + 7 * upgraded_cost)
 fifteen_upper = g * g / (arb(7969667) / 10000)
