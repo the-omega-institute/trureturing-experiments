@@ -230,3 +230,16 @@ Run `python3 experiments/quantum-geometry/replay/robin-optimal-clock-threshold.p
 A shared hidden depth is drawn among accepted samples. For the two preparations let $p_i\pm\delta_i$ be the click probabilities at depth $i$. If each single bit has the same law under both preparations, the weights satisfy $\sum_i w_i\delta_i=0$. The two-bit advantage is $|4\sum_i w_i p_i\delta_i|$. Its maximum occurs at a vertex of the feasible weight polytope, hence either at a single zero-contrast clock with zero advantage or on a pair with opposite signs. The replay tests these pairs on every constant interval of the real threshold axis. It certifies the ordering of the 443 distinct minimizing endpoints with disjoint Arb enclosures.
 
 The optimum is attained for $R(265344)<\theta\le R(262464)$ using clocks 0 and 1, with weight about 0.192507521 on clock 0. The equal-prior two-bit success probability lies between 0.50282633154057962520 and 0.50282633154057962522. The internal boundary at $R(16866432)$ changes only depth 2, so both sides have the same optimum.
+
+## A twenty-frame certificate for the fair-word sign from depth 530
+
+Give each length-$t$ word in raw corner gate 21 and center gate 0 one vote. Append terminal 41 or 62 and retain addresses divisible by $3^{13}7^7$. For each terminal separately, the positive-signed words strictly outnumber the negative-signed words exactly when $8\le t\bmod36\le25$, for every $t\ge530$. Here 530 is a sufficient onset. The weights are counts of words.
+
+Run the integer enumeration with a C++17 compiler, then the analytic check with python-flint 0.9.0.
+
+```bash
+c++ -O3 -std=c++17 experiments/quantum-geometry/replay/robin-sign-block20.cpp -o /tmp/robin-sign-block20
+/tmp/robin-sign-block20 && python3 experiments/quantum-geometry/replay/robin-sign-onset-530.py
+```
+
+For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first ten base-64 digits have total squared distance at most 256 from the pair of digits 31 and 32. The union with their inverse shifts by ten frames contains every frequency of twenty-digit cost below 514. The minimum is 498. All $2^{20}$ subset sums of the twenty positional weights are distinct, giving a squared Fourier norm of $L/2^{20}$ by orthogonality. The second replay combines these two bounds using Hölder's inequality. It compares the resulting error against exact signed binomial sums at every depth 530 through 1999. The remaining tail is bounded using the 36 phases of the leading pair and the decay of every other term.
