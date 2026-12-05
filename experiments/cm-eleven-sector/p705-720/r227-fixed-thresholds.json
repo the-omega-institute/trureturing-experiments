@@ -1,0 +1,87 @@
+{
+  "target": "2057305236341/409600000000",
+  "remaining_if_all_pass": 149279,
+  "rows": [
+    {
+      "p": 705,
+      "Gamma_lower": "42427457323/1000000000",
+      "required_arithmetic_upper_strictly_below": "33159190117047/2048000000000"
+    },
+    {
+      "p": 706,
+      "Gamma_lower": "42430292193/1000000000",
+      "required_arithmetic_upper_strictly_below": "33162093023927/2048000000000"
+    },
+    {
+      "p": 707,
+      "Gamma_lower": "42433123049/1000000000",
+      "required_arithmetic_upper_strictly_below": "33164991820471/2048000000000"
+    },
+    {
+      "p": 708,
+      "Gamma_lower": "8487189981/200000000",
+      "required_arithmetic_upper_strictly_below": "6633577304203/409600000000"
+    },
+    {
+      "p": 709,
+      "Gamma_lower": "42438772771/1000000000",
+      "required_arithmetic_upper_strictly_below": "33170777135799/2048000000000"
+    },
+    {
+      "p": 710,
+      "Gamma_lower": "21220795829/500000000",
+      "required_arithmetic_upper_strictly_below": "33173663676087/2048000000000"
+    },
+    {
+      "p": 711,
+      "Gamma_lower": "42444406577/1000000000",
+      "required_arithmetic_upper_strictly_below": "33176546153143/2048000000000"
+    },
+    {
+      "p": 712,
+      "Gamma_lower": "2122360877/50000000",
+      "required_arithmetic_upper_strictly_below": "6635884915851/409600000000"
+    },
+    {
+      "p": 713,
+      "Gamma_lower": "21225012279/500000000",
+      "required_arithmetic_upper_strictly_below": "33182298965687/2048000000000"
+    },
+    {
+      "p": 714,
+      "Gamma_lower": "21226413821/500000000",
+      "required_arithmetic_upper_strictly_below": "33185169323703/2048000000000"
+    },
+    {
+      "p": 715,
+      "Gamma_lower": "42455626803/1000000000",
+      "required_arithmetic_upper_strictly_below": "33188035664567/2048000000000"
+    },
+    {
+      "p": 716,
+      "Gamma_lower": "10614605513/250000000",
+      "required_arithmetic_upper_strictly_below": "33190897999543/2048000000000"
+    },
+    {
+      "p": 717,
+      "Gamma_lower": "42461213399/1000000000",
+      "required_arithmetic_upper_strictly_below": "33193756338871/2048000000000"
+    },
+    {
+      "p": 718,
+      "Gamma_lower": "5308000107/125000000",
+      "required_arithmetic_upper_strictly_below": "33196610694839/2048000000000"
+    },
+    {
+      "p": 719,
+      "Gamma_lower": "42466784433/1000000000",
+      "required_arithmetic_upper_strictly_below": "33199461077687/2048000000000"
+    },
+    {
+      "p": 720,
+      "Gamma_lower": "21234782071/500000000",
+      "required_arithmetic_upper_strictly_below": "33202307499703/2048000000000"
+    }
+  ],
+  "source_sha256": "a8cb0a245e480d89fba80c9c3b05542128d17f054c348c3b137b9bbc78e44e1f"
+}

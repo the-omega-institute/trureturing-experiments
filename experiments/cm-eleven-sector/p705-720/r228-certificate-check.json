@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "carriers": 16,
+  "minimum_carrier": 715,
+  "band_floor": "260529298099837/43008000000000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "original_source_hashes": 12,
+  "original_receipt_hashes": 61,
+  "independent_Gamma_enclosures": 16,
+  "native_matrices_recomputed": false,
+  "independent_complete_audit": false,
+  "lean_verification": false
+}
