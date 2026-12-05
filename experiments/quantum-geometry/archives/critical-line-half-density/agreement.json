@@ -1,0 +1,48 @@
+{
+  "precisions": [
+    256,
+    320
+  ],
+  "suites": {
+    "suite1": {
+      "balls": 165,
+      "disjoint_keys": [],
+      "exact_matches": 34,
+      "exact_mismatch_keys": [],
+      "exact_records": 34,
+      "overlap_only_keys": [],
+      "overlapping_balls": 165,
+      "strictly_contained_balls": 165
+    },
+    "suite2": {
+      "balls": 138,
+      "disjoint_keys": [],
+      "exact_matches": 22,
+      "exact_mismatch_keys": [],
+      "exact_records": 22,
+      "overlap_only_keys": [],
+      "overlapping_balls": 138,
+      "strictly_contained_balls": 138
+    },
+    "suite3": {
+      "balls": 619,
+      "disjoint_keys": [],
+      "exact_matches": 220,
+      "exact_mismatch_keys": [],
+      "exact_records": 220,
+      "overlap_only_keys": [],
+      "overlapping_balls": 619,
+      "strictly_contained_balls": 619
+    }
+  },
+  "totals": {
+    "balls": 922,
+    "disjoint_keys": [],
+    "exact_matches": 276,
+    "exact_mismatch_keys": [],
+    "exact_records": 276,
+    "overlap_only_keys": [],
+    "overlapping_balls": 922,
+    "strictly_contained_balls": 922
+  }
+}

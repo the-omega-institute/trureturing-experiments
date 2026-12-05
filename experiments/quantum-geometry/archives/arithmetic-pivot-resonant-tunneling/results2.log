@@ -1,0 +1,94 @@
+2885 cross-precision pairs. Disjoint: []
+max midpoint gap <= 1.1176524E-74 (0.5/L7a/condition)
+max 256-bit radius <= 6.5900001E-69 (0.5/L6/condition)
+max 320-bit radius <= 7.9500001E-84 (0.5/L4/condition)
+1.25/L1/correlation [0.22310832770865 +/- 3.92e-15]
+1.25/L1/condition [2.4256908520236 +/- 4.09e-14]
+1.25/L1/maxSAB [0.20762707385018 +/- 2.36e-15]
+1.25/L2/correlation 0
+1.25/L2/condition [2.4256908520236 +/- 4.09e-14]
+1.25/L2/maxSAB [+/- 1.14e-96]
+1.25/L3/correlation 0
+1.25/L3/condition [6.1564595228917 +/- 2.26e-14]
+1.25/L3/maxSAB [+/- 7.92e-97]
+1.25/L4/correlation 0
+1.25/L4/condition [8.9286346523911 +/- 3.48e-14]
+1.25/L4/maxSAB [+/- 1.06e-96]
+1.25/L5/correlation [0.46010361845637 +/- 4.19e-15]
+1.25/L5/condition [8.9286346523911 +/- 3.48e-14]
+1.25/L5/maxSAB [0.33704805631655 +/- 3.97e-15]
+1.25/L6/correlation 0
+1.25/L6/condition [5.2704909369665 +/- 3.73e-14]
+1.25/L6/maxSAB [+/- 1.13e-96]
+1.25/L7a/correlation 0
+1.25/L7a/condition [9.9118842364840 +/- 2.00e-14]
+1.25/L7a/maxSAB [+/- 7.92e-97]
+1.25/L7b/correlation 0
+1.25/L7b/condition [9.9118842364840 +/- 2.00e-14]
+1.25/L7b/maxSAB [+/- 1.41e-97]
+1.25/L8/correlation 0
+1.25/L8/condition [2.9167337035820 +/- 6.26e-15]
+1.25/L8/maxSAB [+/- 2.90e-97]
+1.25/L9/correlation 0
+1.25/L9/condition [5.8203157039110 +/- 1.31e-14]
+1.25/L9/maxSAB [+/- 1.13e-96]
+0.75/L1/correlation [0.33489512097077 +/- 1.93e-15]
+0.75/L1/condition [3.3169093684906 +/- 2.05e-14]
+0.75/L1/maxSAB [0.29689649987797 +/- 3.74e-15]
+0.75/L2/correlation 0
+0.75/L2/condition [3.3169093684906 +/- 2.05e-14]
+0.75/L2/maxSAB [+/- 1.75e-96]
+0.75/L3/correlation 0
+0.75/L3/condition [13.847769706073 +/- 4.07e-13]
+0.75/L3/maxSAB [+/- 1.45e-96]
+0.75/L4/correlation 0
+0.75/L4/condition [30.782055423365 +/- 2.34e-13]
+0.75/L4/maxSAB [+/- 3.44e-96]
+0.75/L5/correlation [0.64072323200154 +/- 3.40e-16]
+0.75/L5/condition [30.782055423365 +/- 2.34e-13]
+0.75/L5/maxSAB [0.37983560907126 +/- 4.10e-15]
+0.75/L6/correlation 0
+0.75/L6/condition [11.374878004528 +/- 1.15e-13]
+0.75/L6/maxSAB [+/- 1.74e-96]
+0.75/L7a/correlation 0
+0.75/L7a/condition [30.562779900766 +/- 1.22e-13]
+0.75/L7a/maxSAB [+/- 1.45e-96]
+0.75/L7b/correlation 0
+0.75/L7b/condition [30.562779900766 +/- 1.22e-13]
+0.75/L7b/maxSAB [+/- 1.79e-96]
+0.75/L8/correlation 0
+0.75/L8/condition [7.0250717249455 +/- 5.60e-15]
+0.75/L8/maxSAB [+/- 1.08e-96]
+0.75/L9/correlation 0
+0.75/L9/condition [14.302661233571 +/- 2.19e-14]
+0.75/L9/maxSAB [+/- 1.74e-96]
+0.5/L1/correlation [0.39009474880275 +/- 3.03e-15]
+0.5/L1/condition [3.8613963282497 +/- 2.00e-14]
+0.5/L1/maxSAB [0.33678765702728 +/- 1.70e-15]
+0.5/L2/correlation 0
+0.5/L2/condition [3.8613963282497 +/- 2.00e-14]
+0.5/L2/maxSAB [+/- 2.27e-96]
+0.5/L3/correlation 0
+0.5/L3/condition [21.855286660565 +/- 1.72e-13]
+0.5/L3/maxSAB [+/- 2.10e-96]
+0.5/L4/correlation 0
+0.5/L4/condition [67.151275578855 +/- 4.95e-13]
+0.5/L4/maxSAB [+/- 6.08e-96]
+0.5/L5/correlation [0.73428230736716 +/- 1.34e-15]
+0.5/L5/condition [67.151275578855 +/- 4.95e-13]
+0.5/L5/maxSAB [0.43301270189222 +/- 6.77e-16]
+0.5/L6/correlation 0
+0.5/L6/condition [18.991179499687 +/- 2.82e-13]
+0.5/L6/maxSAB [+/- 2.26e-96]
+0.5/L7a/correlation 0
+0.5/L7a/condition [59.840909851401 +/- 6.31e-14]
+0.5/L7a/maxSAB [+/- 2.10e-96]
+0.5/L7b/correlation 0
+0.5/L7b/condition [59.840909851401 +/- 6.31e-14]
+0.5/L7b/maxSAB [+/- 5.12e-96]
+0.5/L8/correlation 0
+0.5/L8/condition [13.037891076443 +/- 2.39e-13]
+0.5/L8/maxSAB [+/- 1.42e-96]
+0.5/L9/correlation 0
+0.5/L9/condition [28.985743747681 +/- 3.43e-13]
+0.5/L9/maxSAB [+/- 2.26e-96]

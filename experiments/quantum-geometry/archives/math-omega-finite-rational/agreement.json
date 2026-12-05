@@ -1,0 +1,32 @@
+{
+  "precisions_bits": [
+    256,
+    320
+  ],
+  "suites": {
+    "suite1": {
+      "ball_records": 17,
+      "ball_strictly_contained": 17,
+      "exact_identical": 52,
+      "exact_records": 52
+    },
+    "suite2": {
+      "ball_records": 12,
+      "ball_strictly_contained": 12,
+      "exact_identical": 27,
+      "exact_records": 27
+    },
+    "suite3": {
+      "ball_records": 7,
+      "ball_strictly_contained": 7,
+      "exact_identical": 27,
+      "exact_records": 27
+    }
+  },
+  "totals": {
+    "ball_records": 36,
+    "ball_strictly_contained": 36,
+    "exact_identical": 106,
+    "exact_records": 106
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "arb": {
+    "guard": "outward radius of at least 2^(16-precision)*max(1,abs_upper(value))",
+    "precisions_bits": [
+      256,
+      320
+    ],
+    "quantity_count": 147,
+    "raw_overlap_failures": 0,
+    "representation": "exact dyadic midpoint and outward radius, plus readable decimal balls",
+    "strict_nesting_failures": 0,
+    "threads": 1
+  },
+  "generated": [
+    "MANIFEST.json",
+    "arb_enclosures.csv",
+    "certificates.json",
+    "signed_census.csv"
+  ],
+  "lean": {
+    "census_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "command": "decide +kernel",
+    "explicit_imports": 0,
+    "matrix_count": 442,
+    "theorem": "cycle20_dottie_taylor_octahedral_check"
+  },
+  "replay": [
+    "In a new directory containing only the two sources, run python verify_cycle20.py.",
+    "Run lean +v4.35.0 dottie_taylor_octahedral_check.lean and check its printed axiom report.",
+    "Run LC_ALL=C shasum -a 256 MANIFEST.json arb_enclosures.csv certificates.json dottie_taylor_octahedral_check.lean signed_census.csv verify_cycle20.py > SHA256SUMS."
+  ],
+  "schema": "cycle20.phase1.v1",
+  "sources": [
+    "verify_cycle20.py",
+    "dottie_taylor_octahedral_check.lean"
+  ],
+  "versions": {
+    "FLINT": "3.6.0",
+    "Lean": "4.35.0",
+    "Python": "3.12.13",
+    "SymPy": "1.14.0",
+    "python-flint": "0.9.0"
+  }
+}

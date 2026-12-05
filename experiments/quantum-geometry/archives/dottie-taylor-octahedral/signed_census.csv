@@ -1,0 +1,7 @@
+m,order,both det+1,both det-1,only_plus det+1,only_plus det-1,only_minus det+1,only_minus det-1,neither det+1,neither det-1,neither,neither fraction
+1,2,0,0,1,0,0,1,0,0,0,0
+2,8,0,4,1,0,1,0,2,0,2,1/4
+3,48,9,9,15,0,0,15,0,0,0,0
+4,384,42,192,45,0,45,0,60,0,60,5/32
+5,3840,975,975,945,0,0,945,0,0,0,0
+6,46080,7650,23040,4995,0,4995,0,5400,0,5400,15/128

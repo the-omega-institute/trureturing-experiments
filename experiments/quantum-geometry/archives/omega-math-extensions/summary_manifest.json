@@ -1,0 +1,115 @@
+{
+  "agreement": {
+    "disjoint_keys": [],
+    "exact_mismatch_keys": [],
+    "overlap_only_keys": [],
+    "precisions_bits": [
+      256,
+      320
+    ],
+    "suites": {
+      "suite1": {
+        "ball_overlap": 5,
+        "ball_records": 5,
+        "ball_strictly_contained": 5,
+        "exact_identical": 53,
+        "exact_records": 53
+      },
+      "suite2": {
+        "ball_overlap": 57,
+        "ball_records": 57,
+        "ball_strictly_contained": 57,
+        "exact_identical": 37,
+        "exact_records": 37
+      },
+      "suite3": {
+        "ball_overlap": 59,
+        "ball_records": 59,
+        "ball_strictly_contained": 59,
+        "exact_identical": 50,
+        "exact_records": 50
+      }
+    },
+    "totals": {
+      "ball_overlap": 121,
+      "ball_records": 121,
+      "ball_strictly_contained": 121,
+      "exact_identical": 140,
+      "exact_records": 140
+    }
+  },
+  "book_base_commit": "3f7be7443f106a5ce698bb58149b02cd25ba4894",
+  "book_branch": "docs/ch32-s08-omega-math-spinor-algebraic-lps-dfinite",
+  "cycle": 16,
+  "file_sha256": {
+    "agreement.json": "7c6de2bb2e0b4f9b081cfad64b6e1ff5af4afd6947544ead7f0c61c01b5c9111",
+    "analysis.md": "a40ed4013d1c4aa5e4a6ef97961caee51a2e1693dc5423291ecf8dd4f63b0631",
+    "certification.py": "d0ebb2bc709d277155b755def3cc98856b7c2f648cecf1d1340d56bbffbfaa56",
+    "lean_audit.txt": "c810690537393efeca4f286eae3569a37e27ae4cb0d521bd5efcf292b882bd8d",
+    "omega_math_extensions_check.lean": "605372e8e15c763b0fe1fb07d024089780ce9342426173d147866e9d9e9fe217",
+    "run.sh": "48a6a3f17d0637a633ac059174dc9c0c957ce4114e27804c78d7f0b3718e1a7a",
+    "suite1_256_balls.csv": "05fe49b4e8f36c8abb77444e04f7bc6766a28811cd5c6f2e24f6004404f44eb7",
+    "suite1_256_exact.csv": "7221c894e4801b47eec64b33a7c6c20578403d7e5e413f243c7304c98212ca24",
+    "suite1_320_balls.csv": "0c125612223cae8295c0f344fa276127cfe699560ba5a74ec42c536bc5b14151",
+    "suite1_320_exact.csv": "7221c894e4801b47eec64b33a7c6c20578403d7e5e413f243c7304c98212ca24",
+    "suite1_spinor_rank_and_algebraic_rings.py": "5711bb5fe3cb1d860525357da592de4181272afc781dadb076c1cde1182f40ba",
+    "suite2_256_balls.csv": "6ad2ea54829ac90e89b8535151bc772a98731fb519825ecf5c2f919dcdec55c3",
+    "suite2_256_exact.csv": "34d5895d53b8c606bf77b612073254bd086554607ccbf91c3ea4235c66aeaf54",
+    "suite2_320_balls.csv": "7baf8736384dbb63f3f25e43f5d7d2d38585e4099b75bff251d77b23772a7691",
+    "suite2_320_exact.csv": "34d5895d53b8c606bf77b612073254bd086554607ccbf91c3ea4235c66aeaf54",
+    "suite2_lps_norm5_ramanujan_hecke.py": "253a6445713c1fef7bd03097194e5386998d9bd75c36e9c1df6f61c9294eda25",
+    "suite3_256_balls.csv": "41f94d60c53d5c924eb3b8da5bb74e0f8e647198b28cb517f6818044c8a142a3",
+    "suite3_256_exact.csv": "0268c3fb26e2d37b021fe8aefe50044ad804af75d93b782db9dbe5e229cd7c5f",
+    "suite3_320_balls.csv": "801fbf603a47107522c9b5295c85af265a26b7123e1eaf44fa83049456a62e0c",
+    "suite3_320_exact.csv": "0268c3fb26e2d37b021fe8aefe50044ad804af75d93b782db9dbe5e229cd7c5f",
+    "suite3_dfinite_jets_and_machin.py": "b21c61df664249cdcb1d5a9ebd82442929cc0a60639226d2fbe53f8046cdd6b7",
+    "verification.md": "2e0d790b1b1ae2f0f8a712b9dc618e335a1e24a579cd37d75b17b7c2c4fc0302",
+    "verify_agreement.py": "3ea353235899c8d0412788d3e8831c0341cb146b3d46914e5984aec37bb03a0f"
+  },
+  "generated_files": [
+    "suite1_256_balls.csv",
+    "suite1_256_exact.csv",
+    "suite1_320_balls.csv",
+    "suite1_320_exact.csv",
+    "suite2_256_balls.csv",
+    "suite2_256_exact.csv",
+    "suite2_320_balls.csv",
+    "suite2_320_exact.csv",
+    "suite3_256_balls.csv",
+    "suite3_256_exact.csv",
+    "suite3_320_balls.csv",
+    "suite3_320_exact.csv",
+    "agreement.json",
+    "lean_audit.txt",
+    "summary_manifest.json",
+    "SHA256SUMS"
+  ],
+  "issue": "https://github.com/the-omega-institute/trureturing-books/issues/1126",
+  "lean_audit": "'cycle16_omega_math_extensions_check' does not depend on any axioms",
+  "phase": 1,
+  "section": "32.8",
+  "source_files": [
+    "analysis.md",
+    "certification.py",
+    "omega_math_extensions_check.lean",
+    "run.sh",
+    "suite1_spinor_rank_and_algebraic_rings.py",
+    "suite2_lps_norm5_ramanujan_hecke.py",
+    "suite3_dfinite_jets_and_machin.py",
+    "verification.md",
+    "verify_agreement.py"
+  ],
+  "tools": {
+    "arb_precisions_bits": [
+      256,
+      320
+    ],
+    "flint": "3.6.0",
+    "flint_threads": 1,
+    "lean": "v4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mpmath": "1.3.0",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  }
+}
