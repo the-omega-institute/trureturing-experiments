@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "error": "Incorrect count assumption: readback.files lists 105 payloads and excludes its archive-manifest.json; remote has 106 blobs including that manifest.",
+  "remote_blob_count": 106,
+  "payload_count": 105
+}

@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r239-coefficients.py",
+      "source_sha256": "a2db686a6876304c705d27447db015c92e799340022f39c10fece3637326cf50",
+      "exit_code": 0,
+      "seconds": 22.782451833000003
+    },
+    {
+      "source": "r239-square-check.py",
+      "source_sha256": "c6a6ea9f5cb777cc4138551534c28cf495a9a537a2c588710925c2c55bbe7b18",
+      "exit_code": 0,
+      "seconds": 174.254246625
+    },
+    {
+      "source": "r239-fourth-check.py",
+      "source_sha256": "0e68dcef3900aedd08e345f713e0d1545346f187458d52364081baf2093a24b2",
+      "exit_code": 0,
+      "seconds": 796.9022567920001
+    }
+  ],
+  "seconds": 993.9466749579999,
+  "max_child_rss_bytes": 592920576,
+  "coefficient_array_reused": true,
+  "coefficient_sha256": "25c8d5df3a773adbdaa9ec8532db96c1e9a4b794c4e50b605aeeecba857a7cb6",
+  "first_failure": "first-attempt/r239-computation-result.json"
+}
