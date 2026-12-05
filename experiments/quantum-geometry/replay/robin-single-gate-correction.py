@@ -143,7 +143,9 @@ def verify_burst():
             if magnitude <= limit and magnitude % RADIX:
                 raise ArithmeticError(f"collision at gap {gap}, amplitude {amplitude}")
     return {"modulus": BURST_MODULUS, "bits": BURST_MODULUS.bit_length(),
-            "distinct_syndromes": 1 + 2 * len(amplitudes) * FRAMES}
+            "distinct_syndromes_with_left_overhang": 1 + 2 * len(amplitudes) * FRAMES,
+            "distinct_syndromes_within_record": (1 + 2 * len(amplitudes) * (FRAMES - 1)
+                                                + 2 * (RADIX - 1))}
 
 
 def verify_amplitudes():
