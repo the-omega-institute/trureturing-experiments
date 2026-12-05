@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "Hermitian_exact_cases": 1024,
+  "chord_segments": 3,
+  "nonHermitian_counterexamples": 31,
+  "identity": "a sum_i u_i^2 - sum_ij w_ij u_i u_j = sum_i (a-r_i)u_i^2 + (1/2)sum_ij w_ij(u_i-u_j)^2",
+  "route": "ContinuousLinearMap.norm_eq_iSup_rayleighQuotient for a Hermitian finite matrix",
+  "general_identity_proof": "Expand both squares and swap i,j in one double sum, using w_ij=w_ji; every remaining term is nonnegative.",
+  "source_sha256": "41a0d7b88d44430554771749ea8ffc174dd664079e1954ab9b169dcb6a0eae70",
+  "lean_verification": false
+}
