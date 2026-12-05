@@ -4,6 +4,7 @@
 #include <bit>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
 #include <vector>
 
 using Word = std::uint64_t;
@@ -30,10 +31,17 @@ Word circular_word(const Word* source, Word position) {
     return bits;
 }
 
-int main() {
-    // Row r, bit k represents the residue 63*k+r. The extra row saves row 62.
-    std::vector<Word> table((classes + 1) * stride);
-    Word* saved_last = table.data() + classes * stride;
+int main(int argc, char** argv) {
+    const bool mirror = argc == 2 && std::string_view(argv[1]) == "--mirror";
+    if (argc != 1 && !mirror) {
+        std::cerr << "Usage: robin-blueprint-sieve-coverage [--mirror]\n";
+        return 2;
+    }
+    // Row r and bit k encode residue 63*k + r%63. In mirror mode r also
+    // records the number of corner frames modulo 126, hence its parity.
+    const int rows = mirror ? 2 * classes : classes;
+    std::vector<Word> table((rows + 1) * stride);
+    Word* saved_last = table.data() + rows * stride;
     table[0] = 1;
     constexpr Word address_modulus = 21 * modulus;
     constexpr Word inverse_base = (3 * address_modulus + 1) / 64;
@@ -42,17 +50,18 @@ int main() {
     std::array<int, 3> last_missing{};
     Word sentinel = 1;
     Word weight = 1;
-    bool full[classes]{};
-    for (int depth = 1; depth <= 78; ++depth) {
-        if (depth >= classes) {
-            std::copy_n(table.data() + (classes - 1) * stride, row_words, saved_last);
+    std::vector<bool> full(rows);
+    const int last_depth = mirror ? 139 : 78;
+    for (int depth = 1; depth <= last_depth; ++depth) {
+        if (depth >= rows) {
+            std::copy_n(table.data() + (rows - 1) * stride, row_words, saved_last);
         }
-        bool last_was_full = full[classes - 1];
+        bool last_was_full = full[rows - 1];
         Word missing = 0;
-        Word first_missing = modulus;
+        Word first_missing = mirror ? 2 * modulus : modulus;
         // Adding 64^(depth-1) advances the row by one since 64 = 1 mod 63.
         // Descending row order keeps each predecessor at the previous depth.
-        for (int r = std::min(depth, classes - 1); r >= 0; --r) {
+        for (int r = std::min(depth, rows - 1); r >= 0; --r) {
             if (full[r]) {
                 continue;
             }
@@ -63,7 +72,7 @@ int main() {
             }
             Word* dest = table.data() + r * stride;
             const Word* source = r == 0 ? saved_last : dest - stride;
-            Word shift = weight / classes + (r == 0);
+            Word shift = weight / classes + (r % classes == 0);
             Word position = (row_bits - shift % row_bits) % row_bits;
             Word gaps = 0;
             for (Word i = 0; i < row_words; ++i) {
@@ -74,7 +83,9 @@ int main() {
                 if (depth >= classes && absent != 0) {
                     gaps += std::popcount(absent);
                     Word k = 64 * i + std::countr_zero(absent);
-                    first_missing = std::min(first_missing, classes * k + r);
+                    Word residue = classes * k + r % classes;
+                    Word index = mirror ? 2 * residue + (r % 2) : residue;
+                    first_missing = std::min(first_missing, index);
                 }
                 position += 64;
                 if (position >= row_bits) {
@@ -83,6 +94,24 @@ int main() {
             }
             full[r] = depth >= classes && gaps == 0;
             missing += gaps;
+        }
+        weight = 64 * weight % modulus;
+        if (mirror) {
+            if (depth >= rows) {
+                std::cout << "depth " << depth << " missing joint states " << missing;
+                if (missing != 0) {
+                    std::cout << " least residue " << first_missing / 2
+                              << " corner parity " << first_missing % 2;
+                }
+                std::cout << std::endl;
+                if (depth == 138 && (missing != 46 || first_missing != 2ULL * 1353502212)) {
+                    return 1;
+                }
+                if (missing == 0) {
+                    return depth == 139 ? 0 : 1;
+                }
+            }
+            continue;
         }
         // Prefix addresses are sentinel + 21*s, with s in the current table.
         sentinel = 64 * sentinel % address_modulus;
@@ -110,7 +139,9 @@ int main() {
                 return 1;
             }
         }
-        weight = 64 * weight % modulus;
+    }
+    if (mirror) {
+        return 1;
     }
     for (unsigned i = 0; i < terminals.size(); ++i) {
         std::cout << "terminal " << terminals[i] << " eventually always reached from "
