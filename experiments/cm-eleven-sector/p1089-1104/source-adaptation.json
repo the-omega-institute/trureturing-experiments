@@ -1,0 +1,62 @@
+[
+  {
+    "from": "r278-coefficients.py",
+    "to": "r280-coefficients.py",
+    "old_sha256": "5c338d33860611fcbb89c4961d44f75cc752c703b40f3832874adace101d51d6",
+    "new_sha256": "10d8351df64f46c270dae1dae8a7c6584e287c8a5a3865e316b4a96aaccc9814"
+  },
+  {
+    "from": "r278-block-square.cpp",
+    "to": "r280-block-square.cpp",
+    "old_sha256": "87948236125f0f8706c58f904996d7a6fc6b0eb3571d51124faca5ecf41226e7",
+    "new_sha256": "ced6d0e21689fcff49a219759f1eac9f21d55511022581e15fa3194dd2751531"
+  },
+  {
+    "from": "r278-square-check.py",
+    "to": "r280-square-check.py",
+    "old_sha256": "e981e71d50ba1a0bba8c9b312b06809a156f1b7de88d10c982071881dad17ca1",
+    "new_sha256": "5b9c801c9973b019a693aa542c9204f2eec5dc49a8ed42f1646ed1fecee4b963"
+  },
+  {
+    "from": "r278-fourth-power.cpp",
+    "to": "r280-fourth-power.cpp",
+    "old_sha256": "945fb204c8fbae336039c1c73ce14a86ca08823da2c1b25fc8ba18db38fe9ba6",
+    "new_sha256": "d8840f4e6c48635aa1396036750e963ea8787711e6073e997026ba9faa113801"
+  },
+  {
+    "from": "r278-fourth-check.py",
+    "to": "r280-fourth-check.py",
+    "old_sha256": "063c06c5576c8d883702978766892beb0801b740fe55b935a5b8c3786e6887ea",
+    "new_sha256": "df7d6bb6f141e1e28840019811b429b6675576f6943a25dae199494c25ff3bb5"
+  },
+  {
+    "from": "r278-compute-run.py",
+    "to": "r280-compute-run.py",
+    "old_sha256": "bfa3469df6985883826614e347649387b025565dc99a2f78412a13ed48e2b2a1",
+    "new_sha256": "a6f6fa84500e76efb1a59a2ca6f91dcda7090bffa59f12de34a5e3ab626fcc58"
+  },
+  {
+    "from": "r278-book-check-run.py",
+    "to": "r280-book-check-run.py",
+    "old_sha256": "8742504d71ea15c6065e70dd9d6ca2bf94ba4c6d4e900d2605cfdab0ae2a7581",
+    "new_sha256": "aa3c9f37dec93f9c0e7e03950a863524587897e6b0d2a050600b61d397e2cc13"
+  },
+  {
+    "from": "r85-complete-integrals.py",
+    "to": "r85-complete-integrals.py",
+    "old_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "new_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  },
+  {
+    "from": "paired-row-certificate.py",
+    "to": "paired-row-certificate.py",
+    "old_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+    "new_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790"
+  },
+  {
+    "from": "weighted-paired-certificate.py",
+    "to": "weighted-paired-certificate.py",
+    "old_sha256": "c0dc8af68649d4e96fa2ca1f272a8430be2f7e7b6b90f6c34ef9f77978688663",
+    "new_sha256": "d6b49459e7dcb892cfb59b3f714c7e04efaa52dc2407b3793fe2453eca4dffd8"
+  }
+]
