@@ -30,3 +30,5 @@ The graph state has commuting stabilizers $X_AZ_B$, $Z_AX_B$ and $Y_AY_B$. Its p
 More generally, joint pinching yields $F=(1+3s)/4$ and independent dephasing yields $F=(1+s)^2/4$. For $1/3<s\le\sqrt2-1$ the first state is entangled and the second is separable. At $s=3/8$ the predicted difference in $YY$ is $15/64$. Fitting the two single-clock fringes alone cannot discriminate the channels. A correlated classical random phase can realize joint pinching, so identifying the channel also requires separate evidence before assigning its cause to gravity. The shell example, coherence time, and retention are model inputs. No laboratory counts are used here.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/four_branch_pinching.py` from the repository root. [Experiment registration](https://github.com/the-omega-institute/trureturing-experiments/issues/1078)
+
+A separate mechanical calibration predicts six fringe magnitudes and constrains what an independent, unobserved environment can add. [Shell records and phase-sensitive tests](shell-record.md)
