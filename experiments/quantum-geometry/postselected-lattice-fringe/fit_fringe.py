@@ -48,7 +48,26 @@ def fit(points, weighted, drift):
     df = len(points)-len(coeffs)
     variance = product(residual, residual)/df
     cov = [[variance*inv[i][j] for j in range(2)] for i in range(2)]
-    return coeffs[:2], cov, df
+    response_map = [
+        [w*sum(a*b for a, b in zip(row, v)) for row, w in zip(design, weights)]
+        for v in inv[:2]
+    ]
+    return coeffs[:2], cov, df, response_map
+
+
+def bounded_offset_gain(response_map):
+    """Maximum quadrature shift from a unit absolute asymmetry bias per bin."""
+    vectors = list(zip(*response_map))
+    # Signs of a maximizing projection change only at perpendicular directions.
+    breaks = sorted({(math.atan2(y, x)+math.pi/2) % math.pi
+                     for x, y in vectors if x or y})
+    maximum = 0
+    for lo, hi in zip(breaks, breaks[1:] + [breaks[0]+math.pi]):
+        u, v = math.cos((lo+hi)/2), math.sin((lo+hi)/2)
+        signs = [1 if u*x+v*y > 0 else -1 for x, y in vectors]
+        shift = [sum(a*b for a, b in zip(row, signs)) for row in response_map]
+        maximum = max(maximum, math.hypot(*shift))
+    return maximum
 
 
 def amplitude_lower(center, covariance, df, alpha):
@@ -94,13 +113,15 @@ def main():
                   f"{len(points)} means, span {1000*(max(p[0] for p in points)-min(p[0] for p in points)):.3f} ms")
             for weighted in (False, True):
                 for drift in (False, True):
-                    center, cov, df = fit(points, weighted, drift)
+                    center, cov, df, response_map = fit(points, weighted, drift)
                     amplitude = math.hypot(*center)
                     lower = amplitude_lower(center, cov, df, 0.05)
                     family = amplitude_lower(center, cov, df, 0.05/3)
+                    gain = bounded_offset_gain(response_map)
                     print(f"  weighted={int(weighted)} drift={int(drift)} "
                           f"C={amplitude:.9f} lower95={lower:.9f} "
-                          f"family95={family:.9f} s8(lower95)={lower/(4-3*lower):.9f}")
+                          f"family95={family:.9f} s8(lower95)={lower/(4-3*lower):.9f} "
+                          f"bias_gain={gain:.6f} bias_for_zero={lower/gain:.9f}")
 
 
 if __name__ == "__main__":
