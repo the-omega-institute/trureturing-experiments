@@ -1,0 +1,24 @@
+{
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sources": {
+    "Mathlib/Analysis/Matrix/Spectrum.lean": {
+      "source_sha256": "c7e4c9dbf23bfa0254fd0fb5627a736738844c188ee357f00f72e641cfac7636",
+      "lines": [
+        58,
+        85
+      ],
+      "saved_as": "Spectrum.lean.excerpt.txt",
+      "excerpt_sha256": "9857351167267ac1e250f2c6426dd6a79a7eb0bb061199c409d66a12acab4bbe"
+    },
+    "Mathlib/Analysis/Matrix/PosDef.lean": {
+      "source_sha256": "ec48fae81b5d1671f03af1ce765aa844caceb04b825c786823575d7ef0d6119b",
+      "lines": [
+        23,
+        43
+      ],
+      "saved_as": "PosDef.lean.excerpt.txt",
+      "excerpt_sha256": "cae2c32d1b57bc222b2158f79108369d61277071ef5635630ca9d0815897d8bf"
+    }
+  },
+  "compiled": false
+}

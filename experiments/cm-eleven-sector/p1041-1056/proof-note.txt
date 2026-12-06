@@ -1,0 +1,275 @@
+# R274: paired complete-row CM control without an operator-square-root dependency
+
+The atomic hypothesis was to certify complete original unweighted blocks
+p=1041,...,1056 against the unchanged p=3 target while retaining the paired
+row data that rectangular maxima discard. Scope was claimed on books
+issue #5917 before computation. The proof was strengthened during an
+independent mathematical/source audit: one finite Hermitian eigenvalue
+contradiction replaces the common-parameter Young envelope. This is
+manual mathematics and exact finite scientific computation, not a new Lean theorem,
+not an independent full numerical replay, and not an independent complete RH proof.
+No book source or Lean source was changed.
+
+The SOTA anchor remains Levent Alpöge's proof and lsernau/grh-lean's
+November 25 compact edition: 76,149 lines and 794 modules. The inspected
+compact GUIDE distinguishes the A/B/C theta-lift architecture from this
+independent CM positivity work. Brox and Rubinstein simplifications remain
+part of the existing book's source map. Existing frozen classical RH and
+Dirichlet GRH declarations are retained; general Dedekind/Hecke/Artin GRH,
+zero simplicity and an independent complete human-readable proof retain
+their separate outstanding obligations. No RH-equivalence rewrite is used.
+
+All sixteen ORIGINAL unweighted tests pass. The weakest original carrier
+is p=1041, with matching endpoint 137594311347/12800000000 and
+complete mixed floor 7071522087523/1075200000000 > 657/100 after the
+complete crossing debit ell=1435648021/344064000 once. The unchanged prefix
+is 7312209438161/8601600000000 >17/20. Every one of the pending 1039 endpoint pairs
+and 80 conclusions is preserved; the new original data prepares 1055 pairs
+and 82 conclusions without modifying the manuscript.
+
+Applying the new paired-row gate to the SAME complete rows gives weakest
+carrier p=1041, matching endpoint 2201907028427/204800000000,
+and complete mixed floor 28294447334467/4300800000000 > 3289/500.
+The band improvement is exactly 1019/524288. Across all sixteen
+blocks, the sum of saved integer root units is 35834.
+These are supplementary alternatives: no original endpoint is overwritten,
+no stronger historical floor is weakened, and no new native matrix or row
+is computed by this postprocessor. Integer rounding and the minimizing
+carrier are checked separately from the analytic supplier bound.
+
+Paired complete-row CM norm certificate (manual and uncompiled)
+
+Let I be a finite nonempty index set, Q,R,U Hermitian complex matrices,
+D,P positive reals, and D^2 Q^2=P R+U. Suppose every absolute row sum of
+R^2 is at most B_i/2 and every absolute row sum of U is at most H_i/2,
+where B_i,H_i>=0. For r>=0, suppose for every i
+
+  d_i=2r^2-H_i>=0,     d_i^2>=2B_i P^2.
+
+Then ||Q||<=r/D for the Euclidean operator norm.
+
+Proof. Apply the existing frozen norm_complex_quadratic_le_scaled_rows,
+using a_i=conj(x_i), scaling vector one, eta=1 and row weights B_i/2,
+to R^2. Hermitian symmetry gives
+
+  ||Rx||^2 <= sum_i (B_i/2)|x_i|^2.
+
+Apply it separately to U with row weights H_i/2, then take real parts:
+
+  Re<x,Ux> <= sum_i (H_i/2)|x_i|^2.
+
+Set c_i=d_i/(2P)>=0 and C=diag(c_i). The quartic gate gives
+B_i/2<=c_i^2, so ||Rx||^2<=||Cx||^2 for every x. We claim C-R is
+positive semidefinite. It is Hermitian. If it had a negative eigenvalue
+mu and nonzero eigenvector v, then Rv=Cv-mu v, and
+
+  ||Rv||^2-||Cv||^2
+    =mu^2||v||^2-2mu sum_i c_i|v_i|^2 >0,
+
+contrary to the previous inequality. The finite Hermitian spectral
+theorem therefore gives R<=C. No commutation of R,U,C is used.
+Consequently, for every x,
+
+  D^2||Qx||^2
+   =P Re<x,Rx>+Re<x,Ux>
+   <=sum_i (P c_i+H_i/2)|x_i|^2
+   =r^2||x||^2.
+
+Since D>0 and r>=0, nonnegative square comparison gives the asserted
+norm bound, including x=0. The empty index set is separately trivial.
+
+In particular D^2||Q||^2<=max_i[H_i/2+P sqrt(B_i/2)]. The rowwise
+quartic gates are equivalent to this scalar certificate being <=r^2;
+they are sufficient, not necessary, for the true matrix norm bound.
+The least admissible nonnegative integer is exactly
+
+  k_pair=max_i leastQuartic(B_i,H_i)
+        <=leastQuartic(max_i B_i,max_i H_i).
+
+This does not require the native maximizing B and H rows to coincide.
+The scalar rowwise bound is sharp in the ABSTRACT supplier class: choose
+R=diag(sqrt(B_i/2)), U=diag(H_i/2) and
+Q=diag(sqrt(P sqrt(B_i/2)+H_i/2))/D. Every row bound is exact and the
+identity holds, attaining the stated maximum. This does not assert
+sharpness under the additional actual truncation and Toeplitz constraints.
+Weak equality at either guard is allowed. A rejected scalar certificate
+is not a negative vector or a lower bound for the true operator norm.
+
+Strict improvement, with exact diagonal matrices: D=P=1, Q=I_2,
+R=diag(0,1), U=diag(1,0). The paired twice-row suppliers (B,H) are
+(0,2) and (2,0). The paired gate accepts k=1, equal to ||Q||; the old
+rectangle uses B*=H*=2 and requires k=2. Both weak boundary cases occur.
+
+An elementary common-lambda proof is valid but weaker. For lambda>0,
+positivity of ||sqrt(lambda)Rx-Px/(2sqrt(lambda))||^2 gives
+
+  D^2||Q||^2<=max_i(H_i+lambda B_i)/2+P^2/(4lambda).
+
+In the exact diagonal example above, the infimum of this bound is 5/4,
+attained at lambda=1, whereas the paired square bound is 1. To check the
+lower bound 5/4, take the convex combination of row pairs (B,H)=(1/2,3/2).
+Every maximum of the two affine row functions dominates this combination,
+and AM-GM gives H/2+lambda B/2+1/(4lambda)>=3/4+1/2=5/4.
+If all B_i=0, the lambda infimum may occur only as lambda tends to
+infinity. Do not call the Young bound sharp for the fixed native matrix
+or introduce a spurious mixing of independently addressed carriers.
+
+Actual CM consumer. Let Q_int be the native Hermitian integer coefficient
+matrix and Q=Q_int/D, D=2^20. The theorem uses the Hermitian INTEGER
+matrix R=trunc(Q_int^2/P), P=2^28, and U=Q_int^2-P R=D^2 Q^2-P R.
+The physical rounded-square approximation is R/E with E=4096 and
+D^2=P E; the native B_i rows bound R^2, not (R/E)^2. Truncation is
+componentwise toward zero and preserves Hermitian symmetry. The original native fourth_rows
+and residue_rows use exactly the same scalar index 11*i+s. They must be
+zipped without sorting or independently permuting either array. Their
+complete coefficient production retains all 322 signed terms, primitive
+corrections, finite endpoint products in their original order, complex
+chords and integer-width guards. The rowwise postprocessor computes no
+new native matrix or row and does not replace the original endpoints.
+
+For each actual carrier p, C_pair=k_pair/D+delta11 and M_pair=L_p/2-C_pair,
+where delta11=58443/524288. The true Gamma diagonal is strictly greater
+than L_p/2 by the retained positive head and full logarithmic tail. Thus
+the true matching form is strictly above M_pair on each nonzero vector.
+The original target T0=2057305236341/409600000000 may be tested directly
+with r_p=D(L_p/2-delta11-T0)>0 and the same guarded rowwise quartics.
+The weak direct gate can retain a strict true matching margin because
+Gamma supplies separate strictness. For displayed rational endpoints,
+keep the exact integer bound and its separately checked strict margin.
+
+Take minima over a finite carrier family and reflect by the original
+conjugation symmetry. Apply the complete crossing norm debit
+ell=1435648021/344064000 once to the entire vector. Do not sum floors
+that have already each subtracted ell. Infinite closure still requires
+the original Gamma weighted form domain and finite-carrier form core;
+bare L2 approximation is not enough. These finite bounds do not provide
+the remaining sectors, full continuous tail or corrected 17/2 Schur gap.
+
+Exact upstream Lean blueprint. Reuse the inspected frozen GID
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows
+twice with a_i=conj(x_i) and the individual row weights. Select the
+Matrix.Norms.L2Operator instance explicitly. For diagonal C, show
+(C-R).IsHermitian, then use IsHermitian.eigenvectorBasis and
+IsHermitian.mulVec_eigenvectorBasis (Analysis/Matrix/Spectrum.lean).
+The negative-eigenvalue contradiction proves all eigenvalues nonnegative;
+IsHermitian.posSemidef_iff_eigenvalues_nonneg in
+Analysis/Matrix/PosDef.lean gives PSD. Alternatively expand vectors in
+the finite eigenbasis directly to avoid an extra order wrapper. Use
+ContinuousLinearMap.opNorm_le_bound only after the vector inequality.
+Positive D,P and nonnegative d_i,r must be explicit; norm square
+comparisons and rational denominator clearing finish the scalar gates.
+These are inspected API entry points, not a compiled Lean proof. Actual
+interval coefficients, signed rows, finite product identities and
+Gamma bounds remain separate formal suppliers. No Lean is written in
+the book repository.
+
+Independent audit: the separate paired_row_audit worker checked the
+finite Hermitian argument, proposed the elementary negative-eigenvalue
+proof, inspected the Mathlib APIs and supplied the exact diagonal
+counterexample. This was mathematical/source review only: no new Lean
+compilation or independent full native replay. No additional oracle or
+heterogeneous reviewer seat is claimed.
+
+## Exact original receipts and supplementary paired roots
+
+| p | Gamma lower L | original norm upper C | B0 | H | original k | paired k |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1041 | 8641387171/200000000 | 355661/32768 | 438666387468 | 2334466648023 | 11264266 | 11262228 |
+| 1042 | 21604428081/500000000 | 10973985/1048576 | 378028922262 | 2344306689022 | 10857099 | 10854624 |
+| 1043 | 10802693657/250000000 | 177501/16384 | 435349200665 | 2337661054889 | 11243178 | 11241149 |
+| 1044 | 8642538251/200000000 | 5553799/524288 | 397205013658 | 2335811529697 | 10990712 | 10988446 |
+| 1045 | 21607303023/500000000 | 5654987/524288 | 427549932467 | 2343826694055 | 11193088 | 11190577 |
+| 1046 | 43216519007/1000000000 | 5517539/524288 | 386702482200 | 2342416142731 | 10918192 | 10915789 |
+| 1047 | 43218430139/1000000000 | 10796435/1048576 | 353645143347 | 2349794879554 | 10679549 | 10677217 |
+| 1048 | 43220339447/1000000000 | 5486127/524288 | 377799860659 | 2339823286869 | 10855368 | 10852998 |
+| 1049 | 21611123467/500000000 | 11130781/1048576 | 400603730131 | 2334671684552 | 11013895 | 11011566 |
+| 1050 | 10806038151/250000000 | 10895813/1048576 | 367175300399 | 2336753003665 | 10778927 | 10776926 |
+| 1051 | 43226056459/1000000000 | 5471931/524288 | 373805078474 | 2345550985565 | 10826976 | 10824822 |
+| 1052 | 5403494813/125000000 | 2718579/262144 | 364194882146 | 2346333892443 | 10757430 | 10755323 |
+| 1053 | 21614929371/500000000 | 5419631/524288 | 359421454415 | 2346738522084 | 10722376 | 10720165 |
+| 1054 | 5403969647/125000000 | 2766763/262144 | 391303455741 | 2340612396508 | 10950166 | 10948039 |
+| 1055 | 43233653809/1000000000 | 2772361/262144 | 394575407674 | 2331670824551 | 10972558 | 10970586 |
+| 1056 | 21617774323/500000000 | 2736987/262144 | 374391896269 | 2340446828050 | 10831062 | 10828553 |
+
+The native producer computed all 253800448 upper-triangle
+entries and all 90112 fourth-power rows, preserving all 90112 paired residue
+rows, both finite endpoints, original ordered products, complex chord ceilings,
+322 signed arithmetic terms and primitive corrections. Independent direct
+arbitrary-precision samples cover 9680 first-square entries and 80 fourth-power
+entries. These samples do not replace the complete production rows and do
+not constitute an independent complete numerical replay. The independent
+Gamma enclosure keeps its positive head, full logarithmic tail and explicit
+remainder. All component, product, endpoint and accumulator width guards
+passed. No diagonal Schur weights, shifted updates or floating eigensolver
+were introduced.
+
+The new theorem was first applied to the immutable R272 complete row data:
+its weakest p=1039 improves by 2497/1048576 without changing any
+original pair. The new consumer also passed 2767 exact arithmetic diagnostics
+against a separate nested-root formula, including the pair-permutation
+obstruction, zero, sign and weak-equality cases. These pure Python diagnostics
+call no external executable. The separate reviewer audited the proof,
+normalization, array indices and consumer source, without running Lean or a
+native row replay. No other oracle or heterogeneous review seat is claimed.
+
+## Actual verification and predecessor disposition
+
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -B -u r274-evidence/r274-compute-run.py: exit 0; two native compilations and all three stages have preserved real exit records. Total stage elapsed 1786.476 seconds; maximum child RSS 341753856 bytes.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -B r274-evidence/reconcile-certificates.py: exit 0; exact rows, adjacent roots, Gamma bounds, fixed live baseline, 1039 pending predecessor pairs and 80 historical conclusions reconcile.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -B r274-evidence/paired-row-certificate.py r274-evidence/r274-fourth-certificates.json r274-evidence/paired-row.json: exit 0; all 90112 correctly paired rows meet the stronger gate, with original pairs retained.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -B r274-evidence/paired-row-diagnostics.py: exit 0; 2767 exact diagnostic assertions.
+- ./tbook check --book omega-unification: exit 0, elapsed 1735.447 seconds. All 431 captured inputs remained unchanged. This checks the fixed unedited local baseline c7a295ff6c77052ccecbfd4077df08dc9e8388ee, not an unedited future publication or the whole landing tree of #8432. No heavy local publication build was run.
+
+Actual scoped-check warning/summary lines:
+
+WARNING books/omega-unification/zh/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+WARNING books/omega-unification/en/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+check: 1 book(s), 0 error(s), 6 warning(s)
+
+Experiments #1211 is MERGED at c4f3ee0ad62c40c6d63546f7ddda620bd1e74a09; all 98 candidate
+archive blobs match the landing tree. Books #8432 is MERGED at
+923b12cbfcaf8f3aa3ead56687f8f623eca37327; all four candidate manuscript files
+match that landing tree. Actual checks and readbacks are retained in
+predecessor8432-status.json and predecessor8432-landing.json; Pages is unverified. No new
+manuscript PR is opened this research round. The old #8381 failure feedback
+is superseded by its actual MERGED state.
+
+Frozen RH/Dirichlet GRH and complex-row states were read at current dev
+73f1139e9acef2c6aa183f35fc45cc7cfb1021bf and matched the previously inspected frozen bytes.
+The unchanged book lock is 1043ced7d6f3f152def4a30c711ff1c2e83b1254. The row theorem GID, precise
+signature and inspected Mathlib revision/APIs are retained in provenance
+receipts. The new finite Hermitian consumer is uncompiled; actual interval,
+row and Gamma suppliers still need their own formalization.
+
+## Remaining obligations and cleanup
+
+There remain 148943 positive blocks p=1057,...,149999, the other 1013 phase
+sectors, the full continuous tail and the finite-rank-corrected 17/2 Schur
+gap. The exact Gamma weighted form domain, finite-carrier form core and
+complete crossing loss remain mandatory. These finite results neither
+close that continuous gap nor supply a negative vector. The earlier
+>79/10, >649/100, >659/100, >31/5 and >331/50 historical bands are intact.
+
+All owned scientific and scoped-check children have ended before Guard.
+Native binaries, rounded matrices and bytecode have been removed. One
+clean continuing book worktree is retained for the next round, with no
+extra tree, donor or unpushed source. The new regenerable coefficient array
+and unique source/evidence checkpoint stay in persistent lane storage until
+archive/publication acceptance; they are not temporary-directory data.
+Other owners and jobs are untouched. Cleanup is checked in cleanup.json.
+
+Next round: track #8432 Pages acceptance separately, synchronize fresh main,
+archive the R274 original sources, full receipts and new proof, then publish
+all sixteen ORIGINAL endpoint pairs plus the shorter paired-row criterion
+and clearly distinguished supplementary improvements bilingually in the
+existing unnumbered CM appendices. Preserve 1039 prior pairs, 80 conclusions,
+all supplier alternatives, every historical floor, full tails, integer guards,
+weighted domain and one debit. Keep both proof pages within 1000 lines.
+A sound blueprint now exists, so convert it into the verified publication
+rather than repeating an insight-only round. Rebase only before the FIRST
+push of a fresh publication branch, push immediately and hand off CI without
+waiting. Do not rewrite an already-published branch.

@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "checks": 2767,
+  "method": "independent exact nested-root formula and paired-row permutation boundary cases",
+  "external_executables_called": false,
+  "Lean_verified": false,
+  "native_rows_replayed": false,
+  "consumer_sha256": "ecd6c6f9245dde1e0a2575282ec9e53d09dcad1972b54747b9b8616fcfc85905",
+  "source_sha256": "e3d5b041434525b59de64c42d35ebf1ae1ddbab827dcc0af0b0ef055839ad8dc"
+}

@@ -1,0 +1,32 @@
+{
+  "r272-coefficients.py": {
+    "source_sha256": "be097453568baa80381f8ed4d0459050bd8a5f643d577a1d9b7fcbb38f21272e",
+    "reused_as": "r274-coefficients.py",
+    "candidate_sha256": "0b876255bc112933aebcba726a3ebd3f7700776668bb861d8902e0aeb4d29c63"
+  },
+  "r272-square-check.py": {
+    "source_sha256": "2c2d1ed194e9493e246ba964feb7ec92cd553f309d8d8ce5daee50f999c2e1d7",
+    "reused_as": "r274-square-check.py",
+    "candidate_sha256": "93ca8a3deb8afec3eb0356780f9828f19bca19708c8afa3fb94ee6b8b68aed2d"
+  },
+  "r272-fourth-check.py": {
+    "source_sha256": "d8fd0985a5932a8a7add738df5e0a89d6813f7ef1c2b97110c26e04921ad07e0",
+    "reused_as": "r274-fourth-check.py",
+    "candidate_sha256": "c78217c67560716b0796f6b05b38d1f54b5601773f767bf831f23ba6af6519b4"
+  },
+  "r272-block-square.cpp": {
+    "source_sha256": "791ad49dec09964cb1e244c070f6ab9b2f2e36c193e1027b10fed4ac1275c850",
+    "reused_as": "r274-block-square.cpp",
+    "candidate_sha256": "b754102da0d34f73f0d219ff49c2dd142ba199874d7d37a4f124085def85d038"
+  },
+  "r272-fourth-power.cpp": {
+    "source_sha256": "230da3e5f134b8da946c25018cc259b028f9bc8f03b0de7405da163ffd4282aa",
+    "reused_as": "r274-fourth-power.cpp",
+    "candidate_sha256": "1aa775590dc44ec756b8fce58d5d5a3f3ee438bbb57a2909fce7586ce6cd8193"
+  },
+  "r85-complete-integrals.py": {
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "reused_as": "r85-complete-integrals.py",
+    "candidate_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  }
+}

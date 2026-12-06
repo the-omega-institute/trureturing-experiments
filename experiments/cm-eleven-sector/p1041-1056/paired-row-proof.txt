@@ -1,0 +1,132 @@
+Paired complete-row CM norm certificate (manual and uncompiled)
+
+Let I be a finite nonempty index set, Q,R,U Hermitian complex matrices,
+D,P positive reals, and D^2 Q^2=P R+U. Suppose every absolute row sum of
+R^2 is at most B_i/2 and every absolute row sum of U is at most H_i/2,
+where B_i,H_i>=0. For r>=0, suppose for every i
+
+  d_i=2r^2-H_i>=0,     d_i^2>=2B_i P^2.
+
+Then ||Q||<=r/D for the Euclidean operator norm.
+
+Proof. Apply the existing frozen norm_complex_quadratic_le_scaled_rows,
+using a_i=conj(x_i), scaling vector one, eta=1 and row weights B_i/2,
+to R^2. Hermitian symmetry gives
+
+  ||Rx||^2 <= sum_i (B_i/2)|x_i|^2.
+
+Apply it separately to U with row weights H_i/2, then take real parts:
+
+  Re<x,Ux> <= sum_i (H_i/2)|x_i|^2.
+
+Set c_i=d_i/(2P)>=0 and C=diag(c_i). The quartic gate gives
+B_i/2<=c_i^2, so ||Rx||^2<=||Cx||^2 for every x. We claim C-R is
+positive semidefinite. It is Hermitian. If it had a negative eigenvalue
+mu and nonzero eigenvector v, then Rv=Cv-mu v, and
+
+  ||Rv||^2-||Cv||^2
+    =mu^2||v||^2-2mu sum_i c_i|v_i|^2 >0,
+
+contrary to the previous inequality. The finite Hermitian spectral
+theorem therefore gives R<=C. No commutation of R,U,C is used.
+Consequently, for every x,
+
+  D^2||Qx||^2
+   =P Re<x,Rx>+Re<x,Ux>
+   <=sum_i (P c_i+H_i/2)|x_i|^2
+   =r^2||x||^2.
+
+Since D>0 and r>=0, nonnegative square comparison gives the asserted
+norm bound, including x=0. The empty index set is separately trivial.
+
+In particular D^2||Q||^2<=max_i[H_i/2+P sqrt(B_i/2)]. The rowwise
+quartic gates are equivalent to this scalar certificate being <=r^2;
+they are sufficient, not necessary, for the true matrix norm bound.
+The least admissible nonnegative integer is exactly
+
+  k_pair=max_i leastQuartic(B_i,H_i)
+        <=leastQuartic(max_i B_i,max_i H_i).
+
+This does not require the native maximizing B and H rows to coincide.
+The scalar rowwise bound is sharp in the ABSTRACT supplier class: choose
+R=diag(sqrt(B_i/2)), U=diag(H_i/2) and
+Q=diag(sqrt(P sqrt(B_i/2)+H_i/2))/D. Every row bound is exact and the
+identity holds, attaining the stated maximum. This does not assert
+sharpness under the additional actual truncation and Toeplitz constraints.
+Weak equality at either guard is allowed. A rejected scalar certificate
+is not a negative vector or a lower bound for the true operator norm.
+
+Strict improvement, with exact diagonal matrices: D=P=1, Q=I_2,
+R=diag(0,1), U=diag(1,0). The paired twice-row suppliers (B,H) are
+(0,2) and (2,0). The paired gate accepts k=1, equal to ||Q||; the old
+rectangle uses B*=H*=2 and requires k=2. Both weak boundary cases occur.
+
+An elementary common-lambda proof is valid but weaker. For lambda>0,
+positivity of ||sqrt(lambda)Rx-Px/(2sqrt(lambda))||^2 gives
+
+  D^2||Q||^2<=max_i(H_i+lambda B_i)/2+P^2/(4lambda).
+
+In the exact diagonal example above, the infimum of this bound is 5/4,
+attained at lambda=1, whereas the paired square bound is 1. To check the
+lower bound 5/4, take the convex combination of row pairs (B,H)=(1/2,3/2).
+Every maximum of the two affine row functions dominates this combination,
+and AM-GM gives H/2+lambda B/2+1/(4lambda)>=3/4+1/2=5/4.
+If all B_i=0, the lambda infimum may occur only as lambda tends to
+infinity. Do not call the Young bound sharp for the fixed native matrix
+or introduce a spurious mixing of independently addressed carriers.
+
+Actual CM consumer. Let Q_int be the native Hermitian integer coefficient
+matrix and Q=Q_int/D, D=2^20. The theorem uses the Hermitian INTEGER
+matrix R=trunc(Q_int^2/P), P=2^28, and U=Q_int^2-P R=D^2 Q^2-P R.
+The physical rounded-square approximation is R/E with E=4096 and
+D^2=P E; the native B_i rows bound R^2, not (R/E)^2. Truncation is
+componentwise toward zero and preserves Hermitian symmetry. The original native fourth_rows
+and residue_rows use exactly the same scalar index 11*i+s. They must be
+zipped without sorting or independently permuting either array. Their
+complete coefficient production retains all 322 signed terms, primitive
+corrections, finite endpoint products in their original order, complex
+chords and integer-width guards. The rowwise postprocessor computes no
+new native matrix or row and does not replace the original endpoints.
+
+For each actual carrier p, C_pair=k_pair/D+delta11 and M_pair=L_p/2-C_pair,
+where delta11=58443/524288. The true Gamma diagonal is strictly greater
+than L_p/2 by the retained positive head and full logarithmic tail. Thus
+the true matching form is strictly above M_pair on each nonzero vector.
+The original target T0=2057305236341/409600000000 may be tested directly
+with r_p=D(L_p/2-delta11-T0)>0 and the same guarded rowwise quartics.
+The weak direct gate can retain a strict true matching margin because
+Gamma supplies separate strictness. For displayed rational endpoints,
+keep the exact integer bound and its separately checked strict margin.
+
+Take minima over a finite carrier family and reflect by the original
+conjugation symmetry. Apply the complete crossing norm debit
+ell=1435648021/344064000 once to the entire vector. Do not sum floors
+that have already each subtracted ell. Infinite closure still requires
+the original Gamma weighted form domain and finite-carrier form core;
+bare L2 approximation is not enough. These finite bounds do not provide
+the remaining sectors, full continuous tail or corrected 17/2 Schur gap.
+
+Exact upstream Lean blueprint. Reuse the inspected frozen GID
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows
+twice with a_i=conj(x_i) and the individual row weights. Select the
+Matrix.Norms.L2Operator instance explicitly. For diagonal C, show
+(C-R).IsHermitian, then use IsHermitian.eigenvectorBasis and
+IsHermitian.mulVec_eigenvectorBasis (Analysis/Matrix/Spectrum.lean).
+The negative-eigenvalue contradiction proves all eigenvalues nonnegative;
+IsHermitian.posSemidef_iff_eigenvalues_nonneg in
+Analysis/Matrix/PosDef.lean gives PSD. Alternatively expand vectors in
+the finite eigenbasis directly to avoid an extra order wrapper. Use
+ContinuousLinearMap.opNorm_le_bound only after the vector inequality.
+Positive D,P and nonnegative d_i,r must be explicit; norm square
+comparisons and rational denominator clearing finish the scalar gates.
+These are inspected API entry points, not a compiled Lean proof. Actual
+interval coefficients, signed rows, finite product identities and
+Gamma bounds remain separate formal suppliers. No Lean is written in
+the book repository.
+
+Independent audit: the separate paired_row_audit worker checked the
+finite Hermitian argument, proposed the elementary negative-eigenvalue
+proof, inspected the Mathlib APIs and supplied the exact diagonal
+counterexample. This was mathematical/source review only: no new Lean
+compilation or independent full native replay. No additional oracle or
+heterogeneous reviewer seat is claimed.

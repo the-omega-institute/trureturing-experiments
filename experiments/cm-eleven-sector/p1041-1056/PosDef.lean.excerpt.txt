@@ -1,0 +1,21 @@
+@[expose] public section
+
+open Matrix Unitary
+open scoped ComplexOrder
+
+namespace Matrix
+variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+
+/-! ### Positive semidefinite matrices -/
+
+/-- A Hermitian matrix is positive semi-definite if and only if its eigenvalues are non-negative. -/
+lemma IsHermitian.posSemidef_iff_eigenvalues_nonneg [DecidableEq n] (hA : IsHermitian A) :
+    PosSemidef A ↔ 0 ≤ hA.eigenvalues := by
+  conv_lhs => rw [hA.spectral_theorem]
+  simp [isUnit_coe.posSemidef_star_right_conjugate_iff, posSemidef_diagonal_iff, Pi.le_def]
+
+namespace PosSemidef
+
+/-- The eigenvalues of a positive semi-definite matrix are non-negative -/
+lemma eigenvalues_nonneg [DecidableEq n] (hA : A.PosSemidef) (i : n) : 0 ≤ hA.1.eigenvalues i :=
+  hA.isHermitian.posSemidef_iff_eigenvalues_nonneg.mp hA _

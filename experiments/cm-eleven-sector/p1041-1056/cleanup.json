@@ -1,0 +1,22 @@
+{
+  "native_binaries_removed": true,
+  "rounded_matrices_removed": true,
+  "bytecode_absent": true,
+  "owned_jobs_finished": true,
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r274-evidence/r274-block-square",
+      "sha256": "b1c4b89dd722c41f498984cdae3098aad22b82db3e3b50343f63ae6d66e685b5",
+      "logical_bytes": 37856
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r274-evidence/r274-fourth-power",
+      "sha256": "b8cd6991b84707636738f8eb4740a66eb91d52790c33f800832a790ae41de406",
+      "logical_bytes": 39696
+    }
+  ],
+  "one_clean_continuing_book_worktree": true,
+  "retained_regenerable_input": "r274-coefficients.npz",
+  "input_retention_reason": "Keep until R275 archives the new original sources, hash and complete receipts; regenerate from r274-coefficients.py after archive/publication acceptance.",
+  "unique_source_and_evidence_retained": true
+}
