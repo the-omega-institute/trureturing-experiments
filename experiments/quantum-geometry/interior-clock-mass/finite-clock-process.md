@@ -10,7 +10,7 @@ $$
 \frac{g_j}{\omega_j}=\frac{\sqrt{\Gamma/N}}{|e^{i\theta_j}-1|},
 \qquad 0\le j<N.
 $$
-The frequencies and couplings are finite for every finite $N$. The free mechanical Hamiltonian is positive. In branch $i$ use
+For a single pair, the total force weight of these frequencies attains the [minimum required for the measured loss history](clock-mode-budget.md). The frequencies and couplings are finite for every finite $N$. The free mechanical Hamiltonian is positive. In branch $i$ use
 $$
 H_i/\hbar=\sum_{\ell=1}^3\sum_{j=0}^{N-1}
   \big[\omega_j b_{\ell j}^\dagger b_{\ell j}

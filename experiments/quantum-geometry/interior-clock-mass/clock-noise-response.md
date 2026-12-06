@@ -59,4 +59,6 @@ At the last time the target visibility is only $(3/8)^7\simeq0.001043$. An absol
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/clock_noise_response.py` from the repository root. The replay reconstructs 68 vacuum spectra including both sharp endpoints for $N=2$ through 18, checks the positive-frequency and negative-frequency contributions of three asymmetric thermal modes, and evaluates the seven-hold error margin. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1252)
 
+When the individual force strengths have calibrated total budgets, three holds also constrain the overlap of the two clocks' active spectra. Different marginal losses can then force zero cross response or a finite extra resource cost for a measured phase. [Joint resource test and two-mode boundary](joint-clock-budget.md)
+
 When a separate spectrum and temperature measurement resolve the mechanical band, a [stable two-shell test](bandlimited-clock.md) uses the first three holds to predict the fourth visibility.
