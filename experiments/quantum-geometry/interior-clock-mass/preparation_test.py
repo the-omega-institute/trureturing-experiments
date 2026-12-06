@@ -58,6 +58,17 @@ def main():
     gap = 2*sqrt(p*(1-p))*abs(sin(pi*g2))
     trials = ceil(4*log(20)/gap**2)
     print(f'Full-cycle analytic gap {gap:.8f}, population phase difference {2*pi*g2:.8f} rad.')
+    seed_pairs = (((2, 1), (1, -2)), ((2, -1), (1, 2)))
+    for pair in seed_pairs:
+        assert all(a*a + b*b == 5 for a, b in pair)
+        assert (sum(a*a for a, b in pair), sum(a*b for a, b in pair),
+                sum(b*b for a, b in pair)) == (5, 0, 5)
+    seed_p = 1/5
+    seed_gap = probability_gap(seed_p, classical_signal(2*pi, seed_p, g2),
+                               classical_signal(2*pi, 1-seed_p, g2))
+    predicted = 2*sqrt(seed_p*(1-seed_p))*abs(sin(2*pi*(1-2*seed_p)*g2))
+    assert abs(seed_gap - predicted) < 2e-6
+    print(f'Integer-seed full-cycle analytic gap {predicted:.8f}.')
     print(f'Equal-prior single-shot success {(1+gap)/2:.8f}; {trials} resets per ensemble.')
 
 
