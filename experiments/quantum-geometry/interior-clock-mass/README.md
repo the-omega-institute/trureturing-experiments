@@ -35,3 +35,5 @@ For this engineered material the middle wells are particularly shallow. On branc
 These calculations establish a classical gravitational response and one conditional quantum phase prediction. An energy minimum specifies a stationary configuration. Preparing it from a different minimum, following it while changing the load, suppressing radial excitations and maintaining coherence require additional mechanics. The size of the central mass, distinguishability of the exterior fields and achievable phase sensitivity in a physical apparatus remain experimental inputs.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/replay.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1023)
+
+A rapid clock pulse starts radial motion. The [sudden-loading Ramsey experiment](sudden-ramsey.md) predicts the clock contrast in a selected well and tests its return after a radial period.
