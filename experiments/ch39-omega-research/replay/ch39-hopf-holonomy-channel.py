@@ -327,25 +327,36 @@ def certify_skew_phase_channel():
                         (0, 0, Q(3, 10)))
 
 
-def rational_phase_weights(real, imag):
-    """Give rational weights for a second moment in the six-point polygon."""
-    phase = (Q(3, 5), Q(4, 5), 0, 0)
-    if imag < 0:
-        phase = conjugate(phase)
-    vertical = Q(25, 24) * abs(imag)
-    extent = 1 - Q(3, 4) * abs(imag)
-    assert 0 <= vertical <= 1 and abs(real) <= extent
-    positive = (1 + real / extent) / 2
-    negative = 1 - positive
-    return (
-        (ONE, (1 - vertical) * positive),
-        (I, (1 - vertical) * negative),
-        (multiply(I, conjugate(phase)), vertical * positive),
-        (phase, vertical * negative),
-    )
+def rational_phase_weights(real, imag, phases, moments):
+    """Find the triangle containing the target and give its barycentric weights."""
+    origin_x, origin_y = moments[0]
+    target_x, target_y = real - origin_x, imag - origin_y
+    for index in range(1, len(moments) - 1):
+        point_x, point_y = moments[index]
+        next_x, next_y = moments[index + 1]
+        first_x, first_y = point_x - origin_x, point_y - origin_y
+        second_x, second_y = next_x - origin_x, next_y - origin_y
+        determinant = first_x * second_y - first_y * second_x
+        first_weight = (target_x * second_y - target_y * second_x) / determinant
+        second_weight = (first_x * target_y - first_y * target_x) / determinant
+        origin_weight = 1 - first_weight - second_weight
+        if min(origin_weight, first_weight, second_weight) >= 0:
+            return ((phases[0], origin_weight), (phases[index], first_weight),
+                    (phases[index + 1], second_weight))
+    raise AssertionError("second moment outside the rational phase pentagon")
 
 
 def certify_rational_phase_preparation():
+    phase = (Q(4, 5), Q(3, 5), 0, 0)
+    phase_squared = multiply(phase, phase)
+    phases = (ONE, phase, phase_squared, conjugate(phase_squared), conjugate(phase))
+    moments = tuple(multiply(value, value)[:2] for value in phases)
+    assert all(dot(value, value) == 1 for value in phases)
+    edges = tuple(zip(moments, moments[1:] + moments[:1]))
+    assert all(x * v - y * u > 0 for (x, y), (u, v) in edges)
+    edge_distances_squared = tuple((1 + dot(start, stop)) / 2 for start, stop in edges)
+    assert min(edge_distances_squared) == Q(16, 25) > Q(1, 2)
+
     b = (Q(3, 5), Q(4, 5), 0, 0)
     end = (Q(-5, 13), 0, Q(12, 13), 0)
     rotor = (Q(4, 5), 0, 0, Q(3, 5))
@@ -373,7 +384,7 @@ def certify_rational_phase_preparation():
         real = dot(local_target, transverse) / radius_squared
         imag = dot(local_target, quadrature) / radius_squared
         assert real**2 + imag**2 <= Q(1, 2)
-        weighted_phases = rational_phase_weights(real, imag)
+        weighted_phases = rational_phase_weights(real, imag, phases, moments)
         assert all(weight >= 0 for _, weight in weighted_phases)
         assert sum(weight for _, weight in weighted_phases) == 1
         samples = []
@@ -383,7 +394,7 @@ def certify_rational_phase_preparation():
             samples.append(tuple(weight * component for component in restored))
         mean = tuple(map(sum, zip(*samples)))
         assert mean == tuple(c * component + bias for component, bias in zip(ray, target))
-    print("rational Hopf phases: 20 rays, c =", c, "skew =", skew,
+    print("five rational Hopf phases: 20 rays, c =", c, "skew =", skew,
           "Bell partial-transpose minima =", Q(1, 25), Q(-4, 75))
 
 
