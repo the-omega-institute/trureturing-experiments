@@ -20,7 +20,10 @@ def trajectory(amplitude, u):
 
 
 def geometry(amplitude, u):
-    r, speed, accel = trajectory(amplitude, u)
+    return surface_state(*trajectory(amplitude, u))
+
+
+def surface_state(r, speed, accel):
     f = 1-2/r
     df = 2*speed/r**2
     shell_rate = math.sqrt(f-speed*speed/f)
