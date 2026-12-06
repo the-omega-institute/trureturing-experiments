@@ -222,9 +222,33 @@ def certify_signed_rotor_controls():
     print("signed rotor: three endpoint controls and", tested, "rational forward and reverse matrices")
 
 
+def certify_independent_purity():
+    base = (Q(3, 5), Q(4, 5), 0, 0)
+    curved = (Q(3, 5), 0, Q(4, 5), 0)
+    flat = conjugate(base)
+    for end, expected_cos in ((curved, Q(15, 17)), (flat, Q(1))):
+        triangle = tuple(multiply(base, vertex) for vertex in (ONE, base, end))
+        assert triangle[0] == base
+        holonomy = loop(*triangle)
+        angle_cos = Q(sum(holonomy[i][i] for i in range(4)) - 2, 2)
+        assert angle_cos == expected_cos
+
+        # Embed the starting quaternion as the normalized eight-slot amplitude.
+        amplitude = triangle[0] + (0,) * 4
+        for eta, expected_deficit in ((0, Q(0)), (1, Q(288, 625))):
+            omega = tuple(tuple(a * b if i == j else (1 - eta) * a * b
+                                for j, b in enumerate(amplitude))
+                          for i, a in enumerate(amplitude))
+            squared = matmul(omega, omega)
+            deficit = 1 - sum(squared[i][i] for i in range(8))
+            assert deficit == expected_deficit
+            print("shared start: angle cosine =", angle_cos, "pinching =", eta,
+                  "purity deficit =", deficit)
+
 
 def main():
     certify_signed_rotor_controls()
+    certify_independent_purity()
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
