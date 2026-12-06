@@ -63,3 +63,27 @@ The Python standard-library replay enumerates the 36 measurement records and all
 ~~~sh
 python3 experiments/quantum-geometry/replay/world-operator-causal-mass.py
 ~~~
+
+## Can a continually updated posterior be the local source?
+
+In a fixed inertial laboratory put the two sites at $x=0,L$ and choose $f(x)=\min(1,\max(0,x/L))$. The normalized mass reading $X=\int f\,d\mu$ equals the right-site fraction for matter supported at the endpoints. The definition also includes matter in flight. For a closed positive current with causal trajectories, $|f(x(t+h))-f(x(t))|\le ch/L$ on every trajectory. Integrating gives $|X(t+h)-X(t)|\le ch/L$ on each realization. This argument measures mass on laboratory time slices. Its use for a gravitational probe requires a model of the probe's retarded response. [Causal measures](https://arxiv.org/abs/2104.02552)
+
+Consider one quantum nondemolition binary readout of duration $h$ with $P(+|R)=(1+e)/2$ and $P(+|L)=(1-e)/2$. Use positive diagonal Kraus amplitudes equal to the square roots of the two likelihood rows. The unselected coherence multiplier is $s=\sqrt{1-e^2}$. From a balanced input each readout has probability $1/2$, with posterior $p_\pm=(1\pm e)/2$. Identifying the source reading $X$ with this posterior before and after the measurement predicts a change of magnitude $e/2$ on either outcome. For example, $e=3/5$ retains $4/5$ of the coherence. At $ch/L=1/8$ this exceeds the transport budget by **$7/40$ of the normalized mass reading**. A simultaneous independent uncertainty bound on the difference must be smaller than that margin for the ideal observation to exclude the joint assumptions. If the initial and final values share the error allowance equally, each absolute error must be below $7/80$. The time window must include preparation of the initial source and any earlier motion allowed by the model. Strict endpoint support at both times strengthens this test because no path can change endpoints in less than $L/c$.
+
+For an instrument family with $s(h)=e^{-\gamma h}$ and the calibrated efficient binary readout above, the margin is
+$$
+g(h)=\tfrac12\sqrt{1-e^{-2\gamma h}}-ch/L .
+$$
+For $\gamma>0$ it is strictly concave, positive at sufficiently short positive times and negative at long times. Put $b=\gamma L/c$. The unique maximizer obeys $b(1-e_*^2)=2e_*$, so
+$$
+e_* = \frac{b}{1+\sqrt{1+b^2}},\qquad h_* = -\frac{\log(1-e_*^2)}{2\gamma}.
+$$
+For $b\ll1$, $h_*\sim\gamma L^2/(8c^2)$ and $g(h_*)\sim b/8$. A minimum resolvable bin $h_{\min}>0$ replaces $h_*$ by $\max(h_*,h_{\min})$ when optimizing over available durations. With $L=1$ metre and $\gamma=1$ per second, the ideal optimum is about $1.39\times10^{-18}$ seconds and the maximum margin about $4.17\times10^{-10}$. Both the calibrated instrument and the independent source readout would need to resolve that scale to exploit this optimum. Integrating a continuous noisy signal and recording its sign can give a different likelihood. Fringe decay alone does not determine the information actually read out. The finite-bin inequality can use the directly calibrated $e$.
+
+For an arbitrary right-site prior $p$, Bayes' rule gives zero conditional mean increment and
+$$
+\mathbb E[(\Delta p)^2\mid p]=\frac{4e^2p^2(1-p)^2}{1-e^2(2p-1)^2}.
+$$
+This holds for $0\le e<1$, including pure priors. Repeated independent instruments with $e^2=1-e^{-2\gamma h}$ have local variance rate $8\gamma p^2(1-p)^2$. Their diffusion limit has innovation $dp=\sqrt{8\gamma}\,p(1-p)\,dW$. Its quadratic variation on $[0,T]$ is the integral of that rate. A causal source reading above has zero quadratic variation, since the sum of squared increments over a partition of mesh $h$ is at most $(c/L)^2Th$. Assigning the diffusive posterior to the instantaneous source throughout an interval is therefore incompatible with the stated causal current for an interior prior and positive measurement rate. A stationary hidden path read through precisely the same noisy likelihoods gives the same posterior and a constant physical $X$ in each run. A finite-bandwidth test needs independent source measurements conditioned on the same outcome, a bound on readout error and a calibrated instrument window. [Continuous quantum measurement](https://arxiv.org/abs/quant-ph/0611067) · [Finite-bin experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/992)
+
+A delayed transport model predicts a further observable. Suppose an excess fraction $\delta>0$ actually arrives at the right endpoint, with support at the endpoints at the initial and final times. At least $\delta$ of the trajectories crossed the whole gap. For $0<u<1/2$ each spends at least $(1-2u)L/c$ in the slab $uL\le x\le(1-u)L$, including its full transverse extent. Integrating the slab mass fraction over time gives at least $\delta(1-2u)L/c$ in units of time. Conversely a causal response after the measurement can keep the untransferred mass fixed and send $\delta$ from one site to the other at speed $v<c$ after the departure site receives the record. This gives transit time $L/v$ and slab integral $\delta(1-2u)L/v$. For $\delta=3/10$ and the central half of the gap the lower bound is $3L/(20c)$. The construction supplies conserved mass transport in this laboratory. A field equation for the force that accelerates the mass and gravitational backreaction still require additional dynamics.
