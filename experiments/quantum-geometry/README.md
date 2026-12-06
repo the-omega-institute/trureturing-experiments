@@ -258,6 +258,8 @@ For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first t
 
 [Fixed-direction classical simulation of two clocks](world-operator-directed-distance.md) gives the optimal single-use error with a calibrated final noise stage and an example where the marginal signaling bound is strict.
 
+[Finite source calibrations](world-operator-source-calibration.md) reconstruct the measured tungsten-ring phase and derive the sharp reciprocal truth-table threshold for entanglement on a specified balanced input at controlled phase π.
+
 ## Entanglement at a fixed §39.13 world-operator budget
 
 At $\eta=1/2$, take the eight amplitudes to be either $(+,+,+,+,+,+,+,+)$ or $(+,+,+,+,+,+,-,-)$. Both preparations give eight diagonal readings of $1/8$ and curvature budget $1-\operatorname{tr}(\Omega^2)=21/32$. Across the first qubit versus the last two, the first state is separable and the second has a negative partial transpose (NPT). Their smallest partial-transpose eigenvalues are $1/16$ and $-3/16$. [Chapter §39.13.1](https://github.com/the-omega-institute/trureturing-books/blob/3477585f87085f189df20979e956adefde007adf/books/quantum-geometry/en/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
