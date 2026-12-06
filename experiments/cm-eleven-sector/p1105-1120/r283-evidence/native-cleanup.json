@@ -1,0 +1,19 @@
+{
+  "observed_unix": 1796590653.154251,
+  "native_producer_and_children_finished": true,
+  "native_recovery_exit": 0,
+  "removed": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-fourth-power",
+      "bytes": 39904,
+      "sha256": "72d752bd9a48ce6542288f1c824e0ac90c397f22670182e6c517a74bb89c250b"
+    }
+  ],
+  "retained": [
+    "One active core books worktree for its ongoing scoped check and publication.",
+    "All original sources, raw streams, per-carrier certificates, original failure/unknown-exit records and recovery acceptance.",
+    "R282 coefficient input until endpoint archive and book acceptance; original R280 protected recovery input until predecessor/replacement acceptance."
+  ],
+  "scope": "Only this lane; no donor, toolchain or other owner work changed.",
+  "physical_space_claim": "none; APFS apparent sizes do not measure physical reclamation."
+}

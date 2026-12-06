@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-u",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-fourth-check.py"
+  ],
+  "exit_code": 0,
+  "seconds": 1301.2026373750996,
+  "max_child_rss_bytes": 578174976,
+  "old_receipts_unchanged": true,
+  "resumed_carriers": [
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "old_carriers_reused": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115
+  ],
+  "original_native_binary_sha256": "72d752bd9a48ce6542288f1c824e0ac90c397f22670182e6c517a74bb89c250b",
+  "recovery_source_sha256": "05b51331a66be82e3a1547d8c58abc77dad3183de18a0d68e458719c2e32b77b",
+  "runner_source_sha256": "c7379736d9751e1dcca977c505850a75b2382255a69a0e178371b625fbed3190",
+  "stdout_sha256": "aa72b55417ab8b6964429c7200c31356135dca49421fcaa03ffda110f627febe",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "original_whole_runner_exit": "unavailable; not claimed successful",
+  "original_completed_stages_reused": [
+    "coefficient generation",
+    "all sixteen first-square checks",
+    "eleven complete fourth-power carriers"
+  ],
+  "resumed_native_exit": 0,
+  "resumed_carriers": [
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "complete_native_carriers": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "prior_pairs_preserved": 1103,
+  "prepared_pairs": 1119,
+  "prior_conclusions_preserved": 88,
+  "prepared_conclusions": 90,
+  "original_band_floor": "273776676145543/43008000000000",
+  "weighted_band_floor": "155111641783709/21504000000000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "source_sha256": "b2ea5f93b9dd6caee8c10febe127a78e15b76e4c2bedd35a96d8e389aa8c0c2a",
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "published_new_endpoints": false
+}

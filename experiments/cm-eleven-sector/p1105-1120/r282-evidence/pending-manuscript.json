@@ -1,0 +1,25 @@
+{
+  "head": "8b3298153fd3cacac4e8bcab002c4a3e4a6ae1ad",
+  "files": {
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": {
+      "saved_as": "candidate8526-zh-appendix-b-cm-endpoints.txt",
+      "sha256": "1d08a37285250546445795b13d84309f385f163db20171c37c889ef4d88951d8",
+      "git_blob": "fd01f875e6e1a445beb31f2b017846e82edf2f41"
+    },
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": {
+      "saved_as": "candidate8526-zh-appendix-b-cm-five-sector.txt",
+      "sha256": "5d212366450c7498ee14663244b6ed8318216f73c2bbe563b5dced49f69c8936",
+      "git_blob": "00db09db1836bb3572e1360fe6018f8ef32d12d0"
+    },
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": {
+      "saved_as": "candidate8526-en-appendix-b-cm-endpoints.txt",
+      "sha256": "c0d6e325b0ef9d4f685df854362eecf4f052310a9773572e883049dba7bf175a",
+      "git_blob": "a8b0139f37593e15e8680a71360187d404f40c32"
+    },
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": {
+      "saved_as": "candidate8526-en-appendix-b-cm-five-sector.txt",
+      "sha256": "1c5607aec33c2086dd5acec0d4cd8057609c14e0f7209b742c3760064b74730a",
+      "git_blob": "5b4b4539b69fb4cc67441bca8425a8957fadf0a8"
+    }
+  }
+}

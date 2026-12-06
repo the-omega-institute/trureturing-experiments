@@ -1,0 +1,19 @@
+{
+  "status": "running",
+  "steps": [
+    {
+      "source": "r282-coefficients.py",
+      "source_sha256": "4f7b7d8610c52be2e365d648a82944c49c239743f52f7c5b508069526d43d846",
+      "exit_code": 0,
+      "seconds": 59.76501449989155
+    },
+    {
+      "source": "r282-square-check.py",
+      "source_sha256": "afa4af03e2c1467be53279ca7b395f95fd1bded71799c0c30a0bcd2cf8fc5823",
+      "exit_code": 0,
+      "seconds": 627.2984259999357
+    }
+  ],
+  "seconds": 627.3016201250721,
+  "max_child_rss_bytes": 130367488
+}
