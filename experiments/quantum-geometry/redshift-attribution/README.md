@@ -33,6 +33,8 @@ The separability bound $C_Z+C_X\le9/8$ gives a unique detection threshold $\sigm
 Even below the witness threshold the ideal Gaussian model retains some entanglement. Partial transpose on the shell exchanges shell indices in the joint state. For $i\ne j$, choose unit $x$ along the component of $\chi_j$ orthogonal to $\chi_i$, and $y$ along the component of $\chi_i$ orthogonal to $\chi_j$. On the span of $|i,x\rangle,|j,y\rangle$ the compressed partial transpose has zero diagonal and off-diagonal modulus $|r_{ij}|(1-|\langle\chi_i|\chi_j\rangle|^2)/8=3|r_{ij}|/32$. Its negative eigenvalue certifies entanglement for every nonzero coherence in this model. At very small widths the certified negative expectation can be exponentially small. Loss, shell motion, bandwidth, optical response and competing path-dependent interactions enter any physical implementation. No coherent shell or radar measurement is present in the strontium data.
 
 
+A locally heralded energy filter and three product measurement settings give a [direct mixed-clock entanglement score](direct-witness.md), with a finite sample bound normalized to all attempted trials.
+
 ## A geometry ambiguity even with the central clock and its echo
 
 Allow two concentric spherical shells with flat core, an intermediate vacuum Schwarzschild mass $m$, and exterior mass one. Let $a,B$ be the inner and outer areal radii. Write $f_m(r)=1-2m/r$, $A=\sqrt{f_1(B)/f_m(B)}$, and $k=A\sqrt{f_m(a)}$. In the annulus the time coefficient is $-A^2 f_m(r)$, in the flat core it is $-k^2$. Consequently the echo bracket is now $L_1(B,b)+L_m(a,B)/A+a/k$, where $L_m(x,y)=y-x+2m\log[(y-2m)/(x-2m)]$. The leading detector factor remains $2\sqrt{f_1(b)}$.
