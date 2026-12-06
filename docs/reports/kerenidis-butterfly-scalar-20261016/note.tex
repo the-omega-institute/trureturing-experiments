@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{V^{(k)}_{ij}}
+\newcommand{\F}{\mathbb F_2}
+\title{Readout geometry and particle number\\ in butterfly gradient variances}
+\author{Haobo Ma\thanks{ChronoAI Pte Ltd, Singapore.}\and
+Wenlin Zhang\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}
+\date{16 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the increasing-stride butterfly with independent uniform phase and rotation angles,
+we compute the variance of the first phase derivative for selected two-body readouts of
+the Walsh-spread magic-block input. At particle number $k=2$, three readouts disjoint
+from the parameter mode have exactly the same variances as the corresponding readouts
+containing that mode; in particular, the leading relative deficit $(17/20)(3/4)^t$, with
+$n=4\cdot2^t$, persists. At $k=4$, an exact moment recurrence gives seven-term formulas
+for three readouts, proves a constant-factor Haar comparison at every $n=8\cdot2^s$, and
+gives variance asymptotic to $120/n^5$. For every fixed even $k$ and every fixed readout
+pair, we prove that the ratio to the exact Haar variance converges to one with error
+$O((3/4)^t)$ along $n=q2^t$, for fixed admissible $q$. The explicit formulas have finite
+rational certificates; the general fixed-$k$ result follows analytically from the same
+recurrence. A comparison uniform in growing $k$ remains open.
+\end{abstract}
+
+\section{The scalar and the two questions}
+Kerenidis's Claim~1 in \cite{Kerenidis}, equation~(40), uses the scalar variance of a two-body
+readout, rather than the full relative-design condition of Conjecture~20. Two questions
+concern this scalar: how it depends on the particle number, and whether the slow
+convergence found for readouts containing the parameter mode persists for a readout
+disjoint from it. We answer the second question by exact identities at $k=2$, give exact
+scalar formulas for two magic blocks, $k=4$, and prove Haar asymptotics for every fixed
+even $k$ and fixed pair. The Haar identity and its cubic order in $k$ are already
+established in \cite{Kerenidis}; our general-$k$ calculation supplies the exact coefficients for
+the specified first phase. The exact $k=2$ formulas for the retaining pairs were obtained
+before this note; their extension to disjoint pairs is established here. The
+scalar-versus-design distinction and the deterministic prefix for a first-layer phase are
+already explicit in \cite[discussion after Conjecture~20 and Claim~1]{Kerenidis}.
+
+All mode labels start at zero. Let $n=2^K$, let $k$ be even with $2\leq k\leq n/2$, and
+put $b=k/2$. The input is the state of \cite[Section~II]{Kerenidis},
+\[
+ |\Psi_k\rangle=\bigotimes_{r=0}^{b-1}\frac{|1100\rangle+|0011\rangle}{\sqrt2}
+ \otimes|0\rangle^{\otimes(n-2k)}.
+\]
+It is spread by the normalized Walsh matrix
+$H_n(a,c)=(-1)^{\operatorname{popcount}(a\mathbin{\&}c)}/\sqrt n$. Let $\rho_{n,k}$ be the
+resulting two-particle reduced density matrix on $\Lambda^2\mathbb C^n$, with
+$\operatorname{tr}\rho_{n,k}=\binom k2$. A fixed diagonal data phase can be absorbed into
+the first random phase layer.
+
+The literal butterfly has order
+\begin{equation}
+ W_n=R_{K-1}D_{K-1}\cdots R_1D_1R_0D_0,\qquad
+ D_\ell=\operatorname{diag}(e^{\mathrm i\phi_{\ell,a}}).\label{butterfly}
+\end{equation}
+Layer $R_\ell$ pairs $a$ with $a\oplus2^\ell$ and acts, in increasing mode order, by
+\[
+ \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+\]
+All angles and phases are independent and uniform modulo $2\pi$. This is the
+uniform-angle ensemble, with $\E\cos^4\theta=3/8$. Define
+\begin{equation}
+ L_{ij}=\langle i\wedge j|\Lambda^2(W_n)\rho_{n,k}\Lambda^2(W_n)^*|i\wedge j\rangle,
+ \qquad \V(n)=\operatorname{Var}(\partial_{\phi_{0,0}}L_{ij}).\label{variance}
+\end{equation}
+The mean derivative is zero by periodicity. The exact Haar comparison is
+\begin{equation}
+ H_k(n)=\frac{4\|B\|_{\mathrm F}^2+2\|\Gamma(B)\|_{\mathrm F}^2}{n^2(n^2-1)},\qquad
+ B=[d\Lambda^2(|0\rangle\langle0|),\rho_{n,k}],\label{haar-identity}
+\end{equation}
+where $\Gamma(A)_{ac}=\sum_dA_{ad,cd}$, with antisymmetric extension of pair indices.
+Formula \eqref{haar-identity} is the exact Haar identity from
+\cite[Theorem~9 and Appendix~A.2]{Kerenidis}; it contains no design error.
+
+\section{Exact formulas}
+\begin{theorem}\label{exact}
+For the ensemble and input in \eqref{butterfly}--\eqref{variance}, the following formulas hold.
+
+At $k=2$, put $n=4\cdot2^t$, $t\geq0$, and define
+\begin{align}
+ A_2(t)&=20-17(3/4)^t+\tfrac54(9/16)^t+46(1/2)^t-58(3/8)^t+\tfrac{175}{4}(9/32)^t
+        -28(1/4)^t,\label{A2}\\
+ C_2(t)&=20-17(3/4)^t+\tfrac54(9/16)^t-51(1/2)^t+56(3/8)^t+\tfrac{89}{4}(9/32)^t
+        -\tfrac{63}{2}(1/4)^t.\label{C2}
+\end{align}
+Then
+\begin{equation}
+ n^5V^{(2)}_{01}=n^5V^{(2)}_{12}=n^5V^{(2)}_{23}=A_2(t),\qquad
+ n^5V^{(2)}_{02}=n^5V^{(2)}_{13}=C_2(t).\label{k2-identities}
+\end{equation}
+For every readout in \eqref{k2-identities},
+\begin{equation}
+ \frac{V^{(2)}_{ij}(n)}{H_2(n)}=1-\frac{17}{20}(3/4)^t+\frac1{16}(9/16)^t+O(2^{-t}),
+ \qquad H_2(n)=\frac{4(5n-12)}{n^4(n^2-1)}.\label{k2-ratio}
+\end{equation}
+In particular $V^{(2)}_{02}(4)=V^{(2)}_{13}(4)=0$ while $H_2(4)=1/120$, so a positive
+lower comparison for that family must exclude $n=4$. Both families are asymptotic to
+$20/n^5$.
+
+At $k=4$, put $n=8\cdot2^s$, $s\geq0$, and define
+\begin{align}
+ A_4(s)={}&120-\tfrac{891}{8}(3/4)^s+\tfrac{533}{64}(9/16)^s+\tfrac{179}{2}(1/2)^s
+        \nonumber\\[-2pt]
+       &\hspace{1.2cm}-\tfrac{911}{8}(3/8)^s+\tfrac{8567}{128}(9/32)^s-40(1/4)^s,
+        \label{A4}\\
+ C_4(s)={}&120-\tfrac{891}{8}(3/4)^s+\tfrac{533}{64}(9/16)^s-\tfrac{287}{4}(1/2)^s
+        \nonumber\\[-2pt]
+       &\hspace{1.2cm}+\tfrac{125}{2}(3/8)^s+\tfrac{5281}{128}(9/32)^s-\tfrac{323}{8}(1/4)^s.
+        \label{C4}
+\end{align}
+Then $n^5V^{(4)}_{01}=A_4(s)$ and $n^5V^{(4)}_{02}=n^5V^{(4)}_{13}=C_4(s)$. For these
+three readouts,
+\begin{gather}
+ \frac14<\frac{V^{(4)}_{ij}(n)}{H_4(n)}<1,\qquad H_4(n)=\frac{8(15n-98)}{n^4(n^2-1)},
+ \label{k4-bounds}\\
+ \frac{V^{(4)}_{ij}(n)}{H_4(n)}=1-\frac{297}{320}(3/4)^s+\frac{533}{7680}(9/16)^s
+ +O(2^{-s}).\label{k4-ratio}
+\end{gather}
+Thus $V^{(4)}_{ij}(n)\sim120/n^5$.
+\end{theorem}
+
+The coefficient formulas in this theorem have a computer-assisted proof, given in
+Section~\ref{recurrence-section}. The asymptotic statements follow by dividing by
+\[
+ n^5H_2(n)=20-12\,2^{-t}+O(4^{-t}),\qquad n^5H_4(n)=120-98\,2^{-s}+O(4^{-s}).
+\]
+Since $(3/4)^t=(n/4)^{-\log_2(4/3)}$, the $k=2$ relative deficit has exponent
+$\log_2(4/3)$ for readouts disjoint from mode $0$. Sharing the parameter mode is
+therefore not necessary for this slow decay. Equations \eqref{k2-identities} do not
+assert uniformity over all readout geometries.
+
+For completeness, the uniform inequalities in \eqref{k4-bounds} follow without
+asymptotic estimates. Put $h_s=n^5H_4(n)$, so $120-98\,2^{-s}\leq h_s<120$. Subtraction
+gives
+\[
+ A_4(s)-C_4(s)=\tfrac{645}{4}(1/2)^s-\tfrac{1411}{8}(3/8)^s+\tfrac{1643}{64}(9/32)^s
+ +\tfrac38(1/4)^s>0.
+\]
+At $s=0$ this is $699/64$; for $s\geq1$ the first two terms already have positive sum.
+For $s\geq2$, discarding the positive terms of $C_4$ gives
+\[
+ C_4(s)\geq120-\tfrac{891}{8}(3/4)^s-\tfrac{287}{4}(1/2)^s-\tfrac{323}{8}(1/4)^s
+ \geq\tfrac{2361}{64}>30.
+\]
+Hence $C_4(s)/h_s>1/4$. For $s\geq3$,
+\[
+ h_s-A_4(s)\geq(3/4)^s\left[\tfrac{891}{8}-\tfrac{375}{2}(2/3)^s-\tfrac{533}{64}(3/4)^s
+ -\tfrac{8567}{128}(3/8)^s\right]>0;
+\]
+the bracket increases and is $28769563/589824>0$ at $s=3$. Direct rational substitution
+at $s=0,1,2$ gives $1/4<C_4(s)/h_s<A_4(s)/h_s<1$, completing the proof of the bounds.
+
+\section{A pair-retaining recurrence}\label{recurrence-section}
+Choose a power of two $q\geq2k$, put $n=qm$ with $m=2^t$, and assume that the chosen
+readout labels $i,j<q$ are distinct. This includes all the pairs in
+Theorem~\ref{exact}. In the unspread basis let $P$ project onto the $2k$ active modes, and
+let $P_r$ project onto block $r$. On the ordered wedge basis, the input two-particle
+density matrix is
+\begin{equation}
+ R^{\mathrm{in}}=\frac14\Lambda^2P+\sum_{r=0}^{b-1}
+ \left(|\psi_r\rangle\langle\psi_r|-\frac14\Lambda^2P_r\right),\qquad
+ \psi_r=\frac{e_{4r}\wedge e_{4r+1}+e_{4r+2}\wedge e_{4r+3}}{\sqrt2}.\label{input-rdm}
+\end{equation}
+Within a block the two-particle density is the indicated pure state; between blocks each
+ordered pair of active modes has occupation $1/4$. Let
+$R=\Lambda^2(H_q)R^{\mathrm{in}}\Lambda^2(H_q)^*$. Since every occupied input mode is
+below $q$, a row of $H_n$ restricted to the active columns is $m^{-1/2}$ times the
+corresponding row of $H_q$, periodically in the row label.
+
+Define the component sums and marked amplitudes
+\[
+ X_a=\sum_{h=0}^{m-1}W_{i,qh+a},\quad Y_a=\sum_{h=0}^{m-1}W_{j,qh+a},\quad
+ \alpha=W_{i0},\quad\beta=W_{j0},\qquad0\leq a<q.
+\]
+For $a<c$ put $z_{ac}=X_aY_c-X_cY_a$ and $d_{ac}=\mathbf 1_{a=0}(\alpha Y_c-X_c\beta)$.
+The Walsh identity and differentiation of the first phase give
+\begin{align}
+ L_{ij}&=m^{-2}\sum_{a<c,\,u<v}R_{ac,uv}z_{ac}\overline{z_{uv}},\nonumber\\
+ \partial_{\phi_{0,0}}L_{ij}&=\mathrm im^{-2}T,\quad
+ T=\sum_{a<c,\,u<v}R_{ac,uv}(d_{ac}\overline{z_{uv}}-z_{ac}\overline{d_{uv}}).
+ \label{derivative}
+\end{align}
+Here $R$ is real symmetric, $T$ is purely imaginary, and $\V=m^{-4}\E[-T^2]$. For
+$q=4,k=2$, $R$ is the projector onto $(e_0\wedge e_1+e_2\wedge e_3)/\sqrt2$; the global
+Walsh sign drops out.
+
+Every layer above the first $\log_2q$ layers joins two independent smaller blocks.
+Because $i$ and $j$ already differ in a lower bit, their new gates are distinct. The exact
+distributional update is
+\begin{align}
+ X'&=uX^A+vX^B,& \alpha'&=u\alpha^A,\nonumber\\
+ Y'&=wY^A+zY^B,& \beta'&=w\beta^A,\label{update}\\
+ u&=\cos\theta\,e^{\mathrm i\eta_1},& v&=-\sin\theta\,e^{\mathrm i\eta_2},\nonumber\\
+ w&=\cos\vartheta\,e^{\mathrm i\eta_3},& z&=-\sin\vartheta\,e^{\mathrm i\eta_4}.\nonumber
+\end{align}
+Only block $A$ contains the marked input mode $0$. All six new angles and phases are
+independent, as are the smaller blocks.
+
+Order the variables as
+\[
+ Z=(X_0,\ldots,X_{q-1},Y_0,\ldots,Y_{q-1},\overline X_0,\ldots,\overline X_{q-1},
+ \overline Y_0,\ldots,\overline Y_{q-1},\alpha,\beta,\overline\alpha,\overline\beta),
+\]
+and write $M_t(e)=\E Z^e$. The last four exponents are marked. For a branch selection
+$f$ from $e$, choose $0\leq f_\nu\leq e_\nu$ on the first $4q$ entries, take
+$f_\nu=e_\nu$ on the last four, and set $h=e-f$. Retain selections for which ket and bra
+degrees agree in each row, separately for $f$ and $h$. Count $\alpha,\overline\alpha$ as
+$X$ variables and $\beta,\overline\beta$ as $Y$ variables. Denote these total row degrees
+by $d_X,d_Y$. Define
+\[
+ a(p,r)=\E(\cos^p\theta\sin^r\theta)=
+ \begin{cases}
+ \dfrac{(2u)!(2v)!}{4^{u+v}u!v!(u+v)!},& p=2u,\ r=2v,\\
+ 0,& \text{one exponent is odd}.
+ \end{cases}
+\]
+Integration of \eqref{update} gives the finite rational recurrence
+\begin{equation}
+ M_{t+1}(e)=\sum_f\left[\prod_{\nu<4q}\binom{e_\nu}{f_\nu}\right]
+ a(d_X(f),d_X(h))a(d_Y(f),d_Y(h))M_t(f)M_t(h).\label{recurrence}
+\end{equation}
+The row balances express integration over the four new phases. Retained sine degrees
+are even, so their signs disappear. A further exact zero rule requires equal total ket
+and bra degree in each component column, counting marked variables as column $0$. This
+follows by shifting together all first-layer phases with the same residue modulo $q$;
+that symmetry is preserved by \eqref{update}. This rule may be imposed on each
+independent branch. No arbitrary output-row phase invariance of the base circuit is
+assumed.
+
+At $t=0$, $X,Y$ are rows $i,j$ of $W_q$, and $\alpha=X_0,\beta=Y_0$. Each entry
+$W_q(i,c)$ has a unique path: at stride $2^\ell$, acquire the phase of the incoming mode,
+then set bit $\ell$ to the bit of $i$. A stay contributes cosine; a change contributes
+sine with a minus sign when the incoming bit was $1$. Thus $M_0(e)$ is obtained by
+multiplying these path factors, setting a nonzero phase frequency to zero, and applying
+$a(p,r)$ gate by gate. These instructions specify every base moment as a rational number.
+
+Expand $-T^2=\sum_ep_eZ^e$ and close the surviving monomials under \eqref{recurrence}.
+All degrees are at most eight. The resulting closure is finite and gives
+\begin{equation}
+ \V(q2^t)=16^{-t}\sum_ep_eM_t(e).\label{contraction}
+\end{equation}
+Every nonconstant recurrence is triangular in total degree. Apart from terms
+proportional to $M_t(e)$, its right side uses products of lower-degree moments. This
+permits exact solution in exponential polynomials.
+
+\begin{proof}[Proof of the coefficient formulas in Theorem~\ref{exact}]
+For $(q,k)=(4,2)$ the closure has 198 moments and 595 branch transitions; for
+$(q,k)=(8,4)$ it has 2,988 moments and 10,003 transitions. The solutions used here
+have the form $M_t(e)=\sum_\lambda c_{e,\lambda}\lambda^t$ with rational coefficients and
+positive rational bases. Their finite certificate checks the following identities for
+each $e$:
+\begin{equation}
+ \sum_\lambda c_{e,\lambda}=M_0(e),\qquad
+ \sum_\lambda c_{e,\lambda}\lambda\,\lambda^t={\sum_{f,h}}a_{e,f,h}
+ \sum_{\mu,\nu}c_{f,\mu}c_{h,\nu}(\mu\nu)^t,\label{certificate}
+\end{equation}
+where $a_{e,f,h}$ is the coefficient specified in \eqref{recurrence}. The second equality
+is checked as equality of coefficient maps indexed by the rational exponential base, not
+at finitely many values of $t$. Induction in \eqref{recurrence} therefore identifies these
+solutions with the actual circuit moments at every layer.
+
+For $k=2$, every base moment in the closure agrees for pairs $(0,1),(1,2),(2,3)$, and
+every base moment agrees for pairs $(0,2),(1,3)$. Since the transition coefficients are
+common, the corresponding solutions agree at all layers. Their contractions
+\eqref{contraction}, multiplied by $n^5$, are \eqref{A2} and \eqref{C2}. For $k=4$, the
+certified contractions for $(0,1)$ and $(0,2),(1,3)$ are \eqref{A4} and \eqref{C4},
+respectively. The accompanying archive \texttt{butterfly-scalar-certificate.zip} contains
+the rational certificate and its executable verifier. The certificate contains 9,954
+initial-value and recurrence identity pairs, covering these five $k=2$ cases and three
+$k=4$ cases. It supplies the finite coefficient calculations in \eqref{certificate};
+equations \eqref{input-rdm}--\eqref{contraction} supply their reduction from the circuit.
+\end{proof}
+
+\section{The Haar normalization for every even particle number}
+The contraction norm \eqref{gamma-norm} is already the exact first-phase specialization
+of \cite[equations~(24) and (94)]{Kerenidis}. The additional calculation here is the exact
+Frobenius norm \eqref{b-norm}; combined with the Haar identity of \cite{Kerenidis}, it gives the
+closed benchmark \eqref{haar-closed}.
+
+\begin{proposition}\label{haar-prop}
+For every admissible even $k$ and the first phase on mode 0,
+\begin{align}
+ \|B\|_{\mathrm F}^2&=\frac{k\big((k+2)n-2k^2+3k-6\big)}{2n^2},\label{b-norm}\\
+ \|\Gamma(B)\|_{\mathrm F}^2&=\frac{k(k-1)^2(n-2k)}{n^2},\label{gamma-norm}\\
+ H_k(n)&=\frac{2k\big((k^2-k+3)n-2k^3+2k^2+k-6\big)}{n^4(n^2-1)}.\label{haar-closed}
+\end{align}
+Consequently, for each fixed $k$, $n^5H_k(n)\to2k(k^2-k+3)$.
+\end{proposition}
+
+\begin{proof}
+Conjugate back through the Walsh transform. The one-particle generator becomes
+$|u\rangle\langle u|$, where $u=n^{-1/2}(1,\ldots,1)^T$. Write $R=R^{\mathrm{in}}$ as in
+\eqref{input-rdm}, and let $G=d\Lambda^2(|u\rangle\langle u|)$. This is the orthogonal
+projector onto $u\wedge u^\perp$, so
+\begin{equation}
+ \|[G,R]\|_{\mathrm F}^2=2\big(\operatorname{tr}(GR^2)-\operatorname{tr}(GRGR)\big).
+ \label{commutator}
+\end{equation}
+The spectrum of $R$ is $1$ on each block vector $\psi_r$, $0$ on the other five
+within-block directions, and $1/4$ on pairs from distinct active blocks. Hence
+$\Gamma(R^2)$ is diagonal on active modes with entry
+\[
+ \frac12+\frac{4(b-1)}{16}=\frac{k+2}{8}.
+\]
+It follows that $\operatorname{tr}(GR^2)=u^*\Gamma(R^2)u=k(k+2)/(4n)$.
+
+To compute the second trace, identify $u\wedge u^\perp$ with $u^\perp$ and let $Q$ be the
+compression of $R$ under this identification, extended by zero on $u$. Put $u_r=P_ru$,
+$v=Pu$, and let $w_r$ be the contraction of $\psi_r$ with $u$. Then
+\[
+ \|u_r\|^2=4/n,\qquad\|w_r\|^2=2/n,\qquad\langle u_r,w_r\rangle=0,
+\]
+and direct contraction of \eqref{input-rdm} gives
+\[
+ Q=\frac{k-2}{2n}P-\frac14vv^*+\frac14\sum_ru_ru_r^*+\sum_rw_rw_r^*.
+\]
+In the normalized $u_r$ directions, this matrix is $\tfrac{k}{2n}I_b-\tfrac1n\mathbf 1\mathbf 1^*$;
+its eigenvalues are 0 once and $k/(2n)$ with multiplicity $b-1$. The normalized $w_r$
+directions have eigenvalue $(k+2)/(2n)$ with multiplicity $b$. The remaining two
+directions in each active block have eigenvalue $(k-2)/(2n)$. All inactive directions have
+eigenvalue zero. Therefore
+\begin{align*}
+ \operatorname{tr}(GRGR)=\operatorname{tr}Q^2
+ &=\frac{(b-1)k^2+b(k+2)^2+2b(k-2)^2}{4n^2}\\
+ &=\frac{k(2k^2-3k+6)}{4n^2}.
+\end{align*}
+Substitution in \eqref{commutator} proves \eqref{b-norm}.
+
+Finally, $\Gamma(R)=(k-1)P/2$, and contraction commutes with the lifted commutator. Since
+\[
+ \|[|u\rangle\langle u|,P]\|_{\mathrm F}^2=2\|Pu\|^2(1-\|Pu\|^2)=\frac{4k(n-2k)}{n^2},
+\]
+we obtain \eqref{gamma-norm}. Formula \eqref{haar-closed} follows from
+\eqref{haar-identity}. A diagonal data phase commutes with the original generator
+$|0\rangle\langle0|$, so it does not change these norms.
+\end{proof}
+
+The positive form
+\[
+ H_k(n)=\frac{2k\big((k^2-k+3)(n-2k)+7k-6\big)}{n^4(n^2-1)}
+\]
+also gives explicit Haar bounds. For $0<\gamma<1/2$ and admissible $2\leq k\leq\gamma n$,
+\begin{equation}
+ \frac{11}{6}(1-2\gamma)\frac{k^3}{n^5}\leq H_k(n)\leq\frac83\frac{k^3}{n^5}.
+ \label{haar-bounds}
+\end{equation}
+Indeed, $k^2-k+3\geq11k^2/12$ follows from $(k-6)^2\geq0$, and $k^2-k+3\leq5k^2/4$
+follows from $(k-2)(k+6)\geq0$. The lower bound follows by dropping $7k-6>0$ and using
+$n-2k\geq(1-2\gamma)n$. For the upper bound, drop the negative term $-2k^3+2k^2+k-6$ in
+\eqref{haar-closed} and use $n^2/(n^2-1)\leq16/15$. These bounds concern the Haar
+benchmark.
+
+\section{Haar asymptotics for every fixed particle number}
+\begin{theorem}\label{fixed-k}
+Fix an even $k\geq2$, distinct nonnegative labels $i,j$, and a power of two $q\geq2k$
+with $q>\max(i,j)$. For the input, ensemble, and first phase in
+\eqref{butterfly}--\eqref{variance}, along $n=q2^t$,
+\begin{align}
+ n^5\V(n)&=2k(k^2-k+3)+O_{k,q,i,j}((3/4)^t),\label{fixed-k-variance}\\
+ \V(n)/H_k(n)&=1+O_{k,q,i,j}((3/4)^t).\label{fixed-k-ratio}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We first prove convergence of the finite moments in \eqref{contraction}. Every monomial in
+$-T^2$ has two marked factors and two ket and two bra factors in each row, counting marks
+as row factors. Under the branch recurrence, each descendant is row-balanced, has at most
+two ket factors in either row, and has either zero or two marks. All marks stay in
+branch $A$. Moments failing the column-balance rule are identically zero.
+
+For an unmarked moment set $F_t(e)=M_t(e)$; for a moment with two marks set
+$F_t(e)=2^tM_t(e)$. Write $a,b\in\{0,1,2\}$ for its row ket degrees, including marks.
+Every nonconstant transformed recurrence has self-coefficient
+\[
+ \lambda_{a,b}=2c_ac_b,\qquad c_0=1,\quad c_1=\E\cos^2\theta=1/2,\quad
+ c_2=\E\cos^4\theta=3/8.
+\]
+For an unmarked moment the two self-terms place all factors in $A$ or all in $B$. For a
+marked moment only the first placement survives, and the rescaling supplies the factor
+two. All other terms are products of strictly lower-degree moments; the marked recurrence
+has the form $2\sum_fa_{e,f,h}F_t(f)F_t(h)$, with the marked factor in $f$.
+
+Degree-two moments are exact. First-layer phase symmetry removes off-diagonal column
+moments, and each entry of $W_q$ has expected squared modulus $1/q$ by its unique path.
+Thus for every $t$,
+\[
+ \E X_a\overline X_c=\E Y_a\overline Y_c=\delta_{ac}/q,\qquad
+ 2^t\E|\alpha|^2=2^t\E|\beta|^2=1/q.
+\]
+These are all row-balanced degree-two moments in the closure.
+
+Define a candidate limiting functional by independent circular complex Gaussian vectors
+$X,Y$ with covariance $I_q/q$, and independent circular complex Gaussian scalars $A,B$ of
+variance $1/q$, also independent of the vectors. Use $A,B$ for the two marked factors.
+Only their degree-two moments enter. For unmarked moments this functional is fixed by
+\eqref{update}: conditional on the new gates, the two updated rows are independent
+Gaussians with unchanged covariances because $|u|^2+|v|^2=|w|^2+|z|^2=1$. Their
+conditional joint law does not depend on the gates. For marked moments replace $A,B$ by
+$\sqrt2uA,\sqrt2wB$. The neutral marked products have mean multipliers
+$2\E|u|^2=2\E|w|^2=1$. Every other marked product has expectation zero by circularity and
+independence. Hence this functional is fixed for all required transformed moments,
+including their products with row factors.
+
+Triangular induction now gives convergence with error $O((3/4)^t)$. At degree four the
+possible self-coefficients are $3/4$ and $1/2$, and the lower-degree forcing is already
+constant. At degree six they are $3/8$, and at degree eight they are $9/32$. Inductively
+the forcing error is $O((3/4)^t)$, while these latter coefficients are strictly smaller
+than $3/4$; summing the geometric convolution preserves that rate. There is therefore no
+resonant factor $t$. The collection is finite for fixed $q$, so the statement applies to
+its scalar contraction. This argument concerns moments of marked degree two, and does not
+assert Gaussian convergence in distribution of the rescaled marked amplitudes.
+
+To evaluate the limit, keep $R$ from Section~\ref{recurrence-section} and put
+\[
+ J=\sum_{c>0,\,u<v}R_{0c,uv}Y_c\overline{(X_uY_v-X_vY_u)},\qquad
+ K=\sum_{c>0,\,u<v}R_{0c,uv}X_c\overline{(X_uY_v-X_vY_u)}.
+\]
+The limiting marked expression is $T_\infty=AJ-BK-\overline{AJ-BK}$. Circularity,
+independence, and exchange of $X,Y$ give
+\[
+ \E[-T_\infty^2]=\frac2q(\E|J|^2+\E|K|^2)=\frac4q\E|J|^2.
+\]
+Extend the second pair of $R_{0c,uv}$ antisymmetrically. Then
+$J=\sum_{c>0,u,v}R_{0c,uv}Y_c\overline X_u\overline Y_v$. The two Gaussian pairings of the
+$Y$ variables give explicitly
+\begin{align*}
+ \E|J|^2&=q^{-3}\left(\sum_{c>0,u,v}|R_{0c,uv}|^2
+          +\sum_u\left|\sum_{c>0}R_{0c,uc}\right|^2\right)\\
+        &=q^{-3}\left(2\Gamma(R^2)_{00}+(\Gamma(R)^2)_{00}\right).
+\end{align*}
+The factor two in the first term comes from the antisymmetric extension; the second term
+uses $\Gamma(R)_{0u}=\sum_cR_{0c,uc}$. As $n^5V=q^52^t\E[-T^2]$, the moment convergence
+proves
+\[
+ n^5V=4q\left(2\Gamma(R^2)_{00}+(\Gamma(R)^2)_{00}\right)+O_{k,q,i,j}((3/4)^t).
+\]
+Contraction is equivariant under Walsh conjugation. The input identities in
+Proposition~\ref{haar-prop} therefore give
+\[
+ \Gamma(R^2)_{00}=\frac{k(k+2)}{4q},\qquad(\Gamma(R)^2)_{00}=\frac{k(k-1)^2}{2q}.
+\]
+Their substitution yields $2k(k^2-k+3)$. Finally the positive benchmark satisfies
+$n^5H_k(n)=2k(k^2-k+3)+O_{k,q}(2^{-t})$ by \eqref{haar-closed}, proving
+\eqref{fixed-k-ratio}.
+\end{proof}
+
+The theorem includes every fixed disjoint pair. Its constants and any size threshold can
+depend on $k,q,i,j$; it neither makes those constants uniform nor asserts a nonzero or
+negative leading $(3/4)^t$ coefficient for every pair.
+
+\section{Exact examples and the remaining uniformity question}
+The following values are exact instances of the formulas. They also result from direct
+full-circuit Fourier and angle integration, without iterating \eqref{recurrence}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$k$ & $n$ & readout & $\V(n)$ & $H_k(n)$\\
+\midrule
+2 & 8  & $\{1,3\}$ & $235/4194304$       & $1/2304$\\
+2 & 16 & $\{1,3\}$ & $23549/4294967296$  & $1/61440$\\
+4 & 8  & $\{0,1\}$ & $2497/4194304$      & $11/16128$\\
+4 & 8  & $\{1,3\}$ & $1099/4194304$      & $11/16128$\\
+4 & 16 & $\{0,1\}$ & $213091/4294967296$ & $71/1044480$\\
+4 & 16 & $\{1,3\}$ & $123805/4294967296$ & $71/1044480$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The general norm formulas were also checked directly from the Fock-state reduced density
+matrix for $n=4,8,16$ and every even $k\leq n/2$. These finite checks complement the
+coefficient proof of Theorem~\ref{exact} and the analytic proof of
+Proposition~\ref{haar-prop}. The accompanying archive also checks the limiting functional
+against every transition in the two certified closures and evaluates its Gaussian scalar
+contraction exactly at $q=4,8,16$, for every admissible even $k$ at those sizes. The
+all-$k$ conclusion of Theorem~\ref{fixed-k} rests on its analytic proof.
+
+For any fixed $0<\gamma<1/2$, the scalar hypothesis needed for the proposed rate is a
+comparison
+\[
+ c\,H_k(n)\leq\V(n)\leq C\,H_k(n),\qquad2\leq k\leq\gamma n,
+\]
+with positive $c,C$ independent of $k,n$, and with the allowed readouts specified. The
+fixed-$k$ asymptotics and the explicit $k=2,4$ formulas do not supply these uniform
+constants. The recurrence above applies to every even $k$ after choosing a power of two
+$q\geq2k$, but its dimension and coefficients depend on $q$; controlling that dependence
+remains the substantive missing step. For fixed labels we can choose $q>\max(i,j)$ as in
+Theorem~\ref{fixed-k}. If $q$ is instead held fixed while readout labels grow, coincident
+residues require a shared-gate first-separation analysis before \eqref{update} applies.
+The exact formulas establish persistence of slow scalar convergence off mode $0$, and the
+general theorem supplies the Haar limit for every fixed pair and fixed even particle
+number.
+
+\paragraph{Use of AI tools.} In preparing this manuscript, the authors used AI tools (ChatGPT Pro, Codex and Claude) for literature search, computation and checking. All proofs can be checked by hand, and the computations can be reproduced from the accompanying verification package. The authors take full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Kerenidis} I. Kerenidis, \emph{Scalable Quantum Machine Learning:
+Trainability, Expressivity and Efficiency}, arXiv:2607.24014v2 (2026),
+\href{https://arxiv.org/abs/2607.24014v2}{arXiv:2607.24014v2}.
+\end{thebibliography}
+\end{document}
