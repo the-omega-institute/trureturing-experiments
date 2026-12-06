@@ -1,6 +1,6 @@
 # Outgoing flux from a calibrated null-ray map
 
-On a prescribed ingoing Vaidya exterior, a pair of neighboring, escaping radial light pulses measures the change in their retarded-time separation. A chiral field prepared in a specified conformal vacuum gives an independent prediction for the outgoing stress. The replay below uses a simulated positive ingoing mass pulse. It predicts both the sign of the stress over the escaping fan and a lower bound on a weighted energy using a finite set of stretches. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1303)
+On a prescribed ingoing Vaidya exterior, a pair of neighboring, escaping radial light pulses measures the change in their retarded-time separation. A chiral field prepared in a specified conformal vacuum gives an independent prediction for the outgoing stress. The replay below uses a simulated positive ingoing mass pulse. It predicts both the sign of the stress over the escaping fan and a lower bound on a weighted energy using a finite set of stretches. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1303) A [two-window current measurement](vaidya-current-noise.md) tests the state against the future-vacuum fluctuations.
 
 ## Calibration and field state
 
