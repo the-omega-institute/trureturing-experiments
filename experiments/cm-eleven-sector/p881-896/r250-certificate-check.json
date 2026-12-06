@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "carriers": 16,
+  "minimum_carrier": 889,
+  "band_floor": "136400263747253/21504000000000",
+  "display_floor": "63/10",
+  "prefix_floor": "7312209438161/8601600000000",
+  "original_source_hashes": 28,
+  "strict_quartic_improvements": 15,
+  "quartic_cases": 4601,
+  "independent_Gamma_enclosures": 16,
+  "complete_radical_and_chord_rows": 180224,
+  "direct_complete_residue_rows": 50,
+  "all_five_same_source_norm_estimates": true,
+  "native_matrices_recomputed": false,
+  "removed_coefficient_arrays_rehashed": false,
+  "independent_complete_audit": false,
+  "lean_verification": false
+}

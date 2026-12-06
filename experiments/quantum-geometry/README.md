@@ -2,9 +2,21 @@
 
 These programs accompany the book [Geometric Intuition for Quantum Computing](https://github.com/the-omega-institute/trureturing-books). Run the commands from this repository root. The replay directory contains the numerical certificates for the octant geometry, quaternion fits, Tribonacci estimates, and finite Robin address tests.
 
+A spherical shell with a single equation of state has two radially stable radii, the same exterior ADM mass, and different central clock rates. The exact replay checks the material law and the conditional two-path clock channel in §39.13. [Bistable shell and central clock](bistable-shell-clock.md)
+
+An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
+
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
 
 Most programs use the Python standard library. The certificates that import `flint` use python-flint, and the JavaScript variance certificate runs with Node.js. Keep adjacent programs and data together when reproducing a result.
+
+To reproduce the positive-octant measurement channel using six algebraic directions, run `python3 experiments/quantum-geometry/replay/octant-six-direction-channel.py` with python-flint 0.9.0. Two four-point rules for rational cross moments share two nodes. Mixing their weights gives the uniform octant moments, including the cross moment $2/(3\pi)$. The replay checks all ten normalization, first- and second-moment entries at the reference configuration. It also verifies that on a specified open parameter interval every node stays in the octant and has nonzero latitude derivative. [Octant channel and finite directions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438801827)
+
+To measure how long a single direction keeps choosing only the first-corner frame and the center frame, run `python3 experiments/quantum-geometry/replay/octant-corner-center-tail.py` with python-flint 0.9.0. For the maximally mixed state conditioned on the positive octant, the probability that the first $t$ frames all belong to this pair is asymptotic to $c_0/t^2$ with $0.03819954<c_0<0.03820127$. The replay sums the finite cell areas for the first three depths and bounds the scaled transverse Pauli product from two qubits prepared along the same surviving direction. [Survival law and angular readout](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7440043237)
+
+To read one bit after such a prefix, run `python3 experiments/quantum-geometry/replay/octant-raw-divisibility-readout.py` with python-flint 0.9.0. The §39.11 blueprint uses raw digits 21 for the first-corner frame and 0 for the center. The replay constructs two mirror-image Bloch vectors from eight integer amplitudes, appends the next raw digit, and reports only whether the resulting integer is divisible by 3. It sums the spherical effects before conditioning, so the individual prefix words are erased. After two accepted frames the probabilities are 0.23375724 and 0.23547426. It also evaluates the two rational coefficients of the all-corner asymptotic from the 21 selected child cells.
+
+To compare the two Robin addresses of the same measured cell, run `python3 experiments/quantum-geometry/replay/robin-two-reader-minima.py` with python-flint 0.9.0. It matches the 4096 two-frame cells by their integer vertices in the two chapter diagrams. It certifies the minimum and runner-up of the larger Robin margin for separate numerical depths, a common numerical depth, and a single physical continuation obtained by following either reader’s zero gate. Requiring a positive physical continuation gives a minimum of 2.2420839451 after one frame, at the actual endpoints 484416 and 307125. [Child orders and legal two-frame addresses](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7439699352)
 
 For example, the chapter on the critical line gives the deterministic two-frame test at input 5042:
 
@@ -13,6 +25,14 @@ python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 5042
 ```
 
 The specified input chooses frame 4 and the absolute margin increases. See the book for each certificate's hypotheses, input and expected bounds.
+
+For the absolute Robin margin at one specified frame, supply the parent address, the frame number and the desired width in bits.
+
+```sh
+python3 experiments/quantum-geometry/replay/robin-two-frame-test.py 16841448 --endpoint-frame 0b10101 --precision-bits 22
+```
+
+The parent comes from the four arithmetic gates `0,15,43,40`. At frame 21 the rational interval lies between 4.993 and 4.994 and has width at most $2^{-22}$. The calculation uses bit lengths to scale logarithms and bound the contribution of the final power of two. Trial division of the odd part stops at a bound depending on the parent bit length and the requested precision. Run `python3 experiments/quantum-geometry/replay/test_robin_compressed_endpoint.py` to compare small inputs against expanded integers and to check a 16385-bit frame number. [Endpoint proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437790341)
 
 To recover up to two adjacent substituted gates from a 512-frame record, run
 
@@ -73,6 +93,12 @@ For a constant word of depth at least 58, only gate zero has its Robin minimum a
 A periodic physical reference can visit every terminal relevant to zero padding. The replay multiplies the 24 listed native gates for twelve periods. The adjusted signed terminal $H_t=U_0^{-t}g_t$ takes all 288 values before repeating. With the global sign identified, all 144 channels occur in the first 144 frames. The program also checks every group element’s order, giving a lower bound of 24 gates on a periodic reference that covers every state. [Periodic native reference and strict Robin search](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7436526987)
 
 The same replay pairs the 288 signed terminals across 576 sampling indices. It checks the reference transitions at square, cubic, sixth-power and ninth-power depths. Of the 225 compatible pairs of companion residues modulo 45, ten require the second slot. The four gates 0, 15, 43, 40 give an example at square depths 4 and 25. Its starting Robin margin lies between 1.93454 and 1.93456. For each smaller odd modulus greater than one, the replay finds a signed-identity word on which that divisibility rule leaves one companion unresolved at each of two paired cubic samples. [Endpoint certificate and residue proof](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437457800)
+
+To bound common-seed coverage at a fixed frame depth, run `python3 experiments/quantum-geometry/replay/robin-cover-seeds.py 3 --weighted-seed`. It uses the same strict rational Robin threshold as the full scan and returns the number of covered prefix frames to within one frame. At depth 3 its actual threshold gives zero coverage. Adding `--seed-threshold 3` gives the calibration witness 180 and a coverage interval of [1, 2]. The lower endpoint is certified by the returned seed. Run `python3 experiments/quantum-geometry/replay/test_robin_weighted_seed.py` to compare against exhaustive small layers.
+
+To enclose the least Robin margin over all zero-gate rays whose parent has no prime factor greater than 7, run `python3 experiments/quantum-geometry/replay/robin-cover-seeds.py 3 --prime-cap 7`. The lower bound certifies all 178 eligible rays at depth 3. The upper bound comes from the actual parent 491520, which is its own unique ray minimum. At cap 17 the returned interval includes zero. An independent exhaustive check of both cases is available with `python3 experiments/quantum-geometry/replay/test_robin_smooth_layer.py` (python-flint 0.9.0). [Construction and verified minima](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7437939731)
+
+To cover every prime support at depth 600, run `python3 experiments/quantum-geometry/replay/robin-cover-seeds.py 600 --marginal` with python-flint. Its two rational endpoints place the whole layer's minimum in (0.02298, 0.03707), including every zero-gate descendant. The program chooses one actual parent by sorting prime-power gains per unit of logarithmic size. The parent supplies the upper bound. A bound on the gains available to every other parent certifies the lower endpoint. Add `--prefix H` for a fixed sentinel-prefixed cell or `--prime-cap Z` to restrict the primes.
 
 The replay composes exact integer matrices for all 262144 gate words. The identity represents 640 words, of which only 478170 belongs to either candidate table. That parent attains its minimum after one zero frame, while the three-zero word 262144 already attains its minimum at the parent. Both minima are strictly positive. The replay follows the next zero gates on the three quaternion axes and compares their period three with the 330-digit arithmetic cycle of 478170. It verifies success probabilities 1/110 and 4/55 for the operator alone and with eight auxiliary states, and the distinct one-qubit probability. [Phase readout and auxiliary dimensions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7434341714) · [Operator counts, margin certificates and labeling convention](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7433784239)
 
@@ -165,3 +191,331 @@ python3 experiments/quantum-geometry/replay/blueprint-frame-contraction.py
 ```
 
 Using python-flint 0.9.0, this replay enumerates the 64 three-step cells, verifies that their relative plane areas sum exactly to one, and groups the 25 strictly positive matrices by cross-ratio and area. The resulting 128-bit Arb interval certifies a coefficient above 0.57346 for the exponential lower bound on the number of qubit copies. The perimeter estimate gives the upper coefficient $2\ln 27$. [Copy bounds and six-row calculation](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428362787)
+
+## First raw blueprint gates passing the odd Robin divisibility sieve
+
+Start the integer address at 1, append $t$ gates from $\{0,21\}$ in base 64, then append a terminal digit $d$. A possible nonpositive Robin margin above 5040 requires $M=3^{13}7^7$ to divide the resulting address, since a zero continuation preserves its odd divisors. The prefix is always $1\bmod21$, so only $d=20,41,62$ can pass. [Hertlein, Theorem 2](https://arxiv.org/pdf/1612.05186)
+
+```bash
+python3 experiments/quantum-geometry/replay/robin-blueprint-first-sieve-hits.py
+```
+
+The standard-library replay checks each depth from 0 through the first hit. It grows one half of the word forward from 1 and the other half backward from the terminal congruence using the inverse of 64 modulo $M$. The first passing depths for the three digits are 35, 33 and 34, with 3, 1 and 2 prefixes, respectively. The printed hexadecimal masks use one bit per gate, most significant first, with 1 for gate 21 and 0 for gate 0. Pad on the left to the reported depth. Each match is checked against the original integer address.
+
+A complete prefix has the form $64^t+21\sum_{i<t}\epsilon_i64^i$. The normalized subset sums cover every residue modulo $M/21=63^6$ for the first time at depth 78. The Python replay independently excludes residue 4732 at depth 77. Since each weight is 1 modulo 63, reaching that residue would require choosing seven terms or omitting seven. The program checks both possibilities by matching ordered triples and quadruples.
+
+The optional C++20 replay checks the full set at depths 77 and 78. It uses about 7.4 GiB for the bit table. Run it separately on a machine with enough memory.
+
+```bash
+c++ -O3 -std=c++20 experiments/quantum-geometry/replay/robin-blueprint-sieve-coverage.cpp -o /tmp/robin-blueprint-sieve-coverage
+/tmp/robin-blueprint-sieve-coverage
+```
+
+The recurrence takes the union of the current set with its cyclic shift by $64^{t-1}$ at stage $t$. Each step retains the previous set. At depth 77 it reports 7,774,736 missing residues, the least of which is 4732. At depth 78 every residue occurs. At each depth the replay also looks up the subset sum required by each of the final digits 20, 41 and 62. For each digit the last depth with no matching prefix is 63. Thus from depth 64 onward, each gate has at least one matching prefix at every depth. The prefix may depend on the gate and the depth.
+
+To keep the mirror orientation as well, run the same C++ program with `--mirror`. This mode uses about 14.7 GiB of bit storage. Let $S=\sum_{i<t}\epsilon_i64^i$ modulo $63^6$ and $K=\sum_i\epsilon_i$, the number of corner frames. Row $K\bmod126$ determines both $S\bmod63$ and $K\bmod2$. Column $j$ in row $r$ represents residue $63j+(r\bmod63)$. At fixed depth the center parity, which gives the reflection sign, equals $(t-K)\bmod2$. Each next corner advances one row and each center retains the same pair $(S,K\bmod2)$.
+
+At depth 138, 46 of the $2\cdot63^6$ joint states are missing. The least missing pair in residue-then-corner-parity order is $(1353502212,0)$. At depth 139 all pairs occur. The Python first-hit replay also excludes this particular even-parity state independently: reaching it at depth 138 requires 6 or 132 corners, so two searches over disjoint triples suffice for the chosen or omitted six positions.
+
+## A Robin threshold bit with a shared hidden clock
+
+Run `python3 experiments/quantum-geometry/replay/robin-erased-clock-bit.py` with python-flint 0.9.0. The early clock measures a direction conditional on the positive octant. The late clock also conditions on the first raw frame being gate 0 or 21, erases that gate, and then reads the next frame. The experiment uses the two integer preparations in the raw divisibility replay. In each setting the bit reports whether the least Robin margin on the legal zero continuations of the resulting address is strictly below 1. The replay checks all 64 early and 128 late addresses. Its increasing lower bound on all remaining legal margins stops each minimum calculation.
+
+Write the two conditional click probabilities at clock $i$ as $p_i\pm\delta_i$. There are nine passing addresses at the early clock and six at the late clock. The signs of $\delta_0$ and $\delta_1$ are opposite. Choose the early clock with probability $w=\delta_1/(\delta_1-\delta_0)$ among accepted samples and erase that choice. A single bit then has the same click probability for both preparations. For a pair, draw the hidden clock once and take two independent accepted samples of the same preparation at that clock. The difference in probabilities of two clicks is $g=4w\delta_0(p_0-p_1)$. Since each one-bit marginal agrees, the four ordered-pair probability differences are $g,-g,-g,g$. The optimal equal-prior success rate is $1/2+|g|$, enclosed between 0.50037252699088114 and 0.50037252699088116.
+
+## Eventual sign of equal-weight gate counts
+
+Run `python3 experiments/quantum-geometry/replay/robin-fair-gate-sign-period.py` with python-flint 0.9.0. For each length-$t$ prefix of blueprint digits 0 (center) and 21 (corner), append a fixed digit $d=41$ or $62$ and keep the word if its raw sentinel-1 address is divisible by $21L$, $L=63^6$. Count each retained word with sign $(-1)^{\#\mathrm{centers}}$ for gate 41 and its negative for gate 62. From $t=7000$ onward, the respective signs equal those of $\cos((7t-116)\pi/126)$ and $-\cos((7t+12)\pi/126)$. Each has least period 36. This experiment counts words with equal weight.
+
+To reproduce the bound, write the retained condition as $\sum_{j<t}\epsilon_j64^j=h\pmod L$, with $\epsilon_j=1$ at a corner. Then $h\equiv-3(t+1)-(d+1)/21\pmod{63}$. The normalized Fourier factors are $(\exp(2\pi i k64^j/L)-1)/2$. Among the 63 frequencies fixed by multiplication by 64, the conjugate pair $k/L=\pm31/63$ contributes twice $\cos(\pi/126)^t$ times the indicated cosine before applying the gate orientation. The other 61 fixed terms have absolute value at most $\cos(3\pi/126)^t$. All terms have the common prefactor $2^t/L$.
+
+For a nonfixed frequency the replay bounds every block of ten absolute factors by $0.958774$. A normalized phase outside $[13/32,19/32]$ already gives a factor at most $\cos(3\pi/32)$. Applying the first six window constraints by integer intervals and the last four by modular multiplication leaves 3,416 frequencies. The replay checks the sine products on these by directed intervals. Nonfixed frequencies stay nonfixed under multiplication by 64. The two dominant cosines have absolute value at least $\sin(\pi/63)$, and the replay compares this leading margin against the sum of error bounds for all ten time residues.
+
+## Two gate-41 addresses with different minimizing continuations
+
+Run `python3 experiments/quantum-geometry/replay/robin-gate41-two-minima.py` with python-flint 0.9.0. Both 2,860-frame words begin with 2,604 centers and have 109 corners. Appending gate 41 gives two odd addresses $N$ with the same valuations $(13,8,7,6)$ at primes $(3,5,7,11)$. The first ray has its unique minimum at $64^2 N$ with margin in $(11.8794,11.9030)$. The second ray has its unique minimum at $64^3 N$ with margin in $(11.5019,11.5272)$. The replay reconstructs the addresses from two hexadecimal suffix masks, bounds the unresolved cofactor's contribution after trial division, and checks every continuation beyond the finite comparisons using the limiting divisor ratio.
+
+## A Robin threshold reverses the gate-62 signal at depth 79
+
+Run `python3 experiments/quantum-geometry/replay/robin-gate62-margin-switch.py` with python-flint 0.9.0. Retain directions whose first 79 blueprint frames all take gate 0 or 21 and whose next frame takes gate 62. Starting at sentinel 1, let $N$ be the resulting raw address. Exactly 180 prefixes satisfy $3^{13}7^7\mid N$. For each, the replay bounds $D(n)=\sigma(n)/n$ by trial division and an explicit estimate for the remaining cofactor. It certifies that $R(64N)$ is the unique minimum over all $64^jN$ for $j\ge0$.
+
+With local Bloch vectors $\pm(0,1/2,-1/2)$, the click probability difference is proportional to the integral of $v_2-v_3$ over the accepted direction cells. Reporting a click only when the minimum is below 6 accepts 33 cells, all with negative transverse moment. Raising the threshold to $31/5$ accepts 34 such cells and one cell with positive moment. The directed sums certify that the sign changes from negative to positive.
+
+## Optimizing the common Robin threshold over three hidden depths
+
+Run `python3 experiments/quantum-geometry/replay/robin-optimal-clock-threshold.py` with python-flint 0.9.0. At depth $t=0,1,2$, retain directions with $t$ raw corner or center frames, followed by one unrestricted frame. For each accepted address $N$, the output bit is $[\min_{k\ge0,\,64^kN>5040}R(64^kN)<\theta]$. The replay checks the $64+128+256$ addresses. At depth 2 only $N=263520$ has minimum below 1, attained at $k=0$.
+
+A shared hidden depth is drawn among accepted samples. For the two preparations let $p_i\pm\delta_i$ be the click probabilities at depth $i$. If each single bit has the same law under both preparations, the weights satisfy $\sum_i w_i\delta_i=0$. The two-bit advantage is $|4\sum_i w_i p_i\delta_i|$. Its maximum occurs at a vertex of the feasible weight polytope, hence either at a single zero-contrast clock with zero advantage or on a pair with opposite signs. The replay tests these pairs on every constant interval of the real threshold axis. It certifies the ordering of the 443 distinct minimizing endpoints with disjoint Arb enclosures.
+
+The optimum is attained for $R(265344)<\theta\le R(262464)$ using clocks 0 and 1, with weight about 0.192507521 on clock 0. The equal-prior two-bit success probability lies between 0.50282633154057962520 and 0.50282633154057962522. The internal boundary at $R(16866432)$ changes only depth 2, so both sides have the same optimum.
+
+## A twenty-frame certificate for the fair-word sign from depth 530
+
+Give each length-$t$ word in raw corner gate 21 and center gate 0 one vote. Append terminal 41 or 62 and retain addresses divisible by $3^{13}7^7$. For each terminal separately, the positive-signed words strictly outnumber the negative-signed words exactly when $8\le t\bmod36\le25$, for every $t\ge530$. Here 530 is a sufficient onset. The weights are counts of words.
+
+Run the integer enumeration with a C++17 compiler, then the analytic check with python-flint 0.9.0.
+
+```bash
+c++ -O3 -std=c++17 experiments/quantum-geometry/replay/robin-sign-block20.cpp -o /tmp/robin-sign-block20
+/tmp/robin-sign-block20 && python3 experiments/quantum-geometry/replay/robin-sign-onset-530.py
+```
+
+For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first ten base-64 digits have total squared distance at most 256 from the pair of digits 31 and 32. The union with their inverse shifts by ten frames contains every frequency of twenty-digit cost below 514. The minimum is 498. All $2^{20}$ subset sums of the twenty positional weights are distinct, giving a squared Fourier norm of $L/2^{20}$ by orthogonality. The second replay combines these two bounds using Hölder's inequality. It compares the resulting error against exact signed binomial sums at every depth 530 through 1999. The remaining tail is bounded using the 36 phases of the leading pair and the decay of every other term.
+
+[Fixed-direction classical simulation of two clocks](world-operator-directed-distance.md) gives the optimal single-use error with a calibrated final noise stage and an example where the marginal signaling bound is strict.
+
+[Finite source calibrations](world-operator-source-calibration.md) reconstruct the measured tungsten-ring phase and derive the sharp reciprocal truth-table threshold for entanglement on a specified balanced input at controlled phase π.
+
+[Selective records and causal mass transport](world-operator-causal-mass.md) tests a proposed mass law on the eight diagonal slots and determines how much the same pinching channel can change conditional path weights.
+
+[Eight shell radii and a clock revival](world-operator-shell-clock.md) realizes the eight path coherences using equal-ADM radial equilibria and tests an independent prediction at eight times the calibration interval.
+
+[Clock shifts and a radar geometry check](redshift-attribution/README.md) replays fourteen published strontium runs and computes how a same-run radius readout affects the shell–clock entanglement test.
+
+[Reconstructing a spherical clock rate](clock-rate-tomography/README.md) uses the energy dependence of massive flight times at fixed detector endpoints.
+
+## Entanglement at a fixed §39.13 world-operator budget
+
+At $\eta=1/2$, take the eight amplitudes to be either $(+,+,+,+,+,+,+,+)$ or $(+,+,+,+,+,+,-,-)$. Both preparations give eight diagonal readings of $1/8$ and curvature budget $1-\operatorname{tr}(\Omega^2)=21/32$. Across the first qubit versus the last two, the first state is separable and the second has a negative partial transpose (NPT). Their smallest partial-transpose eigenvalues are $1/16$ and $-3/16$. [Chapter §39.13.1](https://github.com/the-omega-institute/trureturing-books/blob/3477585f87085f189df20979e956adefde007adf/books/quantum-geometry/en/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
+
+Run the exact replay with the Python standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-signed-cut.py
+~~~
+
+Write a sign vector $s$ as two rows $u,v$ of four entries, in computational basis order, and let $d=u\cdot v$. For $0\leq\eta\leq1$, computational-basis pinching gives $\Omega=(\eta I_8+(1-\eta)ss^\top)/8$. Every sign vector has purity $(1+7(1-\eta)^2)/8$. The program partially transposes the integer matrix $ss^\top$ on the first qubit and computes its characteristic polynomial from the matrix entries for each of the 256 sign vectors. The result is
+
+$$
+\chi_{(ss^\top)^{T_1}}(x)=x^4\big((x-4)^2-d^2\big)\big(x^2-(16-d^2)\big).
+$$
+
+The least eigenvalue of $\Omega^{T_1}$ is $(\eta-(1-\eta)\sqrt{16-d^2})/8$. The table counts signed vectors, including both global signs. For each of the 16 first rows, choosing the positions where the second row disagrees gives the binomial counts.
+
+| Absolute row dot product | Sign vectors | Pinching rates with NPT |
+| ---: | ---: | --- |
+| 4 | 32 | None (the two rows are proportional) |
+| 2 | 128 | $0\leq\eta<2\sqrt{3}/(1+2\sqrt{3})$ |
+| 0 | 96 | $0\leq\eta<4/5$ |
+
+At either positive threshold the least eigenvalue is exactly zero for the corresponding class. For rational $\eta=a/b$, $0\leq a\leq b$, $b>0$, the exact NPT test is $a^2<(b-a)^2(16-d^2)$. The replay checks the matrix directly by symmetric elimination at $\eta=0,1/2,31/40,7/9,4/5,1$ and counts $224,224,224,96,0,0$ NPT vectors. The middle two fractions bracket the irrational threshold. At $4/5$ the 96 balanced vectors have partial-transpose rank seven.
+
+An observer can measure the first qubit in the Pauli $X$ basis on repeated preparations. The mean outcome $m=\langle X\otimes I_4\rangle=(1-\eta)d/4$ gives NPT exactly when $\eta^2<16((1-\eta)^2-m^2)$. Within this family the scalar budget fixes $\eta$ since $1-\operatorname{tr}(\Omega^2)=7\eta(2-\eta)/8$ increases strictly on $[0,1]$. For the example at $1/2$ the two means are $1/2$ and $0$. The replay computes each mean from the eight cross-row matrix entries and compares the prediction with the direct partial-transpose test.
+
+For this white-noise family the same threshold gives separability at and above equality. Vidal and Tarrach's random robustness formula (Eq. 41) gives the least white-noise to pure-state weight ratio as $8a_1a_2$ for Schmidt coefficients $a_1,a_2$. Here their squares are the eigenvalues of the reduced matrix $\frac18\left(\begin{smallmatrix}4&d\\d&4\end{smallmatrix}\right)$, so $8a_1a_2=\sqrt{16-d^2}$. The criterion uses this specific form of the state. [Vidal and Tarrach, *Robustness of entanglement*, §4.B](https://arxiv.org/html/quant-ph/9806094)
+
+The chapter's sparse Bell seed $(1,0,0,0,0,0,1,0)$ pinches to its own two-entry diagonal. At the chapter's $3$-$4$-$5$ Bell measurement crossing $\eta=4/7$, the replay recovers budget $20/49$ and least partial-transpose eigenvalue $-3/14$. All budgets here are calculated from the finite density operator. Inferring a spacetime curvature observable or its evolution would require a separate geometric measurement or dynamical law.
+
+The replay also tests the next computational-basis populations under a specified intervention. Apply §39.12's $B_0=(3Z_2+4X_2)/5$ coherently on the second qubit before measuring it. At half pinching, the probability of reading zero is $37/50$ for the all-positive preparation and $1/2$ for the balanced example above. Both preparations start with identical populations and curvature budget. Exact matrix multiplication over all 256 preparations gives five probabilities from $13/50$ to $37/50$ in steps of $3/25$, with counts $16,64,96,64,16$.
+
+For a real orthogonal control $U$, let $u$ be one row. Its output population on sign vector $s$ is $p'_u=\eta/8+(1-\eta)(u\cdot s)^2/8$. At fixed $\eta<1$, varying two signs independently isolates the coefficient of their product. Thus equal output populations across all preparations require $u_i u_j=0$ for each $i\ne j$. Orthogonality makes such a control a signed permutation, and every signed permutation preserves the uniform populations. At full pinching every orthogonal control preserves them. With uniform sign sampling, the mean output is the uniform vector. Orthogonality of the sign products gives the minimum mean squared Euclidean error of a prediction based on the initial populations and budget as $2(1-\eta)^2(8-\sum_{ki}U_{ki}^4)/64$. The replay checks the resulting $18/625$ for the half-pinched rational control. Connecting these population changes to clock or spacetime measurements requires a physical readout law. [Derivation and model scope](https://github.com/the-omega-institute/trureturing-experiments/issues/914#issuecomment-7446176016)
+
+## Five clock rates and two transverse tidal components
+
+Can five synthetic population readings predict a sixth clock rate in a specified vacuum geometry? Run the exact standard-library replay from the repository root.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-tidal-clocks.py
+~~~
+
+The input contract fixes a marked screen frame and a stationary Brinkmann metric $ds^2=-2\,du\,dv+H(x,y)\,du^2+dx^2+dy^2$. An ideal timelike clock held at fixed $x,y$ with $dv/du=1/2$ has $(d\tau/du)^2=1-H$. The experiment **assigns** $q=2P(\text{second bit}=0)=d\tau/du$ at each input site. Each Born probability comes from a separately prepared eight-state system. The screen coordinates, clock trajectories, calibration and quadratic vacuum profile are supplied inputs. The trace-free transverse Hessian and its two components are the standard Brinkmann plane-wave description. Prior gravitational clock-compass work derives curvature from comparisons among suitably prepared clocks. [Puetzfeld, Obukhov and Lämmerzahl, *Gravitational clock compass in General Relativity*](https://arxiv.org/abs/1805.10673) [Harte, *Optics in a nonlinear gravitational plane wave*, §2](https://arxiv.org/abs/1502.03658)
+
+At half pinching, use $\Omega=(I+ss^\top)/16$ with the second-qubit gate $B_0=(3Z+4X)/5$. The replay computes the entire $8\times8$ output density matrix and sums its second-bit-zero populations. An all-positive seed, a seed carrying the sign $(-1)^{\text{second bit}}$, and the balanced seed $(+,+,+,+,+,+,-,-)$ give $q=37/25,13/25,1$, respectively. Put the first seed at corners with $xy=+1$, the second at corners with $xy=-1$ and the balanced seed at $(1,0)$. Thus $q=1+\delta\,xy$ at the four corners with $\delta=12/25$. [Coherent population control, #917](https://github.com/the-omega-institute/trureturing-experiments/pull/917)
+
+Fit $H=C+Dx+Ey+A(x^2-y^2)+2Bxy$ from the rates alone. Write $h=1-q^2$ and denote the mean over the four labeled corners $(\pm1,\pm1)$ by an overbar. Then $C=\bar h$, $D=\overline{xh}$, $E=\overline{yh}$ and $B=\overline{xyh}/2$. The four corners cannot see $A$, since $x^2-y^2=0$ there. A fifth clock at the center has the same blindness. Any fifth clock with $x^2\ne y^2$ determines $A$ by subtracting the four reconstructed terms. In particular $A=h(1,0)-C-D$. This works with arbitrary affine terms and gives $C=-\delta^2$, $D=E=0$, $A=\delta^2$, $B=-\delta$ for the prepared inputs.
+
+| Input assignment | $A$ | $B$ | Signed transverse loop parameter $(s_x,s_y)$ | Held-out $q(0,1)^2$ |
+| --- | ---: | ---: | --- | ---: |
+| Given signs | $144/625$ | $-12/25$ | $(48/625,-4/25)$ | $913/625$ |
+| Swap the two corner seeds | $144/625$ | $12/25$ | $(48/625,4/25)$ | $913/625$ |
+| All five seeds balanced | $0$ | $0$ | $(0,0)$ | $1$ |
+
+The rectangle follows $+x,+u,-x,-u$ over width $b=5/6$ and duration $T=2/5$. On a constant-screen time leg, transverse transport of a vector with $V^u=1$ accumulates $\frac12\nabla H\,\Delta u$. The two time legs give $\mathbf{s}=T(\nabla H(b,0)-\nabla H(0,0))/2=bT(A,B)$. The replay multiplies all four transport matrices and checks the full null rotation in $(u,v,x,y)$, also for nonzero $C,D,E$. Reversing the preparation signs changes the cross component only. [Positive rectangle convention and connection benchmark, #920](https://github.com/the-omega-institute/trureturing-experiments/pull/920)
+
+The sixth clock at $(0,1)$ has predicted $q=\sqrt{913}/25$, since $H(0,1)=C+E-A=-2\delta^2$. The integers $30^2<913<31^2$ exclude exact representation as twice a rational Born probability. For one flat signed input at this fixed pinching and gate, the five possible population numerators over 50 are $13,19,25,31,37$. The closest probability is $31/50$, separated from the prediction by $(31-\sqrt{913})/50$. Arbitrary rational mixing weights allow arbitrarily close approximation. For arbitrary input rates the held-out squared rate is $q_{NE}^2+(q_{NW}^2+q_{SE}^2)/2-q_E^2$, where $E=(1,0)$. Errors of at most $\epsilon$ in each input square therefore contribute at most $3\epsilon$ in the predicted square. A separately calibrated sixth clock or a transported vector around the marked rectangle would test the predictions. This replay supplies synthetic input probabilities and computes both predictions.
+
+If the vacuum prior allows any harmonic $H$, the same five rates admit different predictions. Let $z=x+iy$. Adding a small multiple of $\operatorname{Re}((z^4+4)(z-1))$ preserves all five inputs and changes the held-out profile value by $-5$ times that multiple. Even with the sixth rate supplied, $\operatorname{Re}(z^2-z^6)$ vanishes at all six sites and at the center, while its Hessian at the center is $\operatorname{diag}(2,-2)$. Both additions are harmonic as real parts of holomorphic polynomials. The finite fit therefore needs the quadratic prior to infer curvature. A physical connection from quantum population dynamics to this metric would require a separate coupling law. [Experimental question and acceptance criteria, #922](https://github.com/the-omega-institute/trureturing-experiments/issues/922)
+
+## Can a clock measure the same coherence loss on three paths?
+
+Recombine two arms at a time in an equal-population three-arm interferometer. Applying a variable phase at the output gives the fringe visibility $V_{ij}$. A single §39.13 pinching rate predicts $V_{ij}=1-\eta$ on every occupied pair in this ideal readout. The path populations are measured separately so the interference term can be normalized. An experiment would also need independent calibration of each pair's instrumental contrast, for example with the internal clock held in one energy eigenstate.
+
+A clock carried on arm $i$ evolves by $U_i=\exp(-iH\tau_i/\hbar)$ in that arm's proper time. Assume the same internal Hamiltonian throughout, an initially uncorrelated path and clock, and coherent transport with other path information erased. Tracing out the clock multiplies the input path coherence by
+
+$$
+G_{ij}=\operatorname{Tr}(U_i\rho_{\rm clock}U_j^\dagger)
+      =\sum_a w_a e^{-iE_a(\tau_i-\tau_j)/\hbar},
+\qquad V_{ij}=|G_{ij}|,
+$$
+
+where $w_a$ is the population at distinct energy $E_a$. Arm phases can rotate $G_{ij}$ in the complex plane. Its magnitude and the loop product $G_{01}G_{12}G_{20}$ are invariant under that change. The two-path proper-time visibility formula is due to Zych et al. Here we compare several pairs at the same setting. [Proper-time interference](https://arxiv.org/abs/1105.4531)
+
+Take three equally spaced proper times, with spacing $s$ seconds, and equally populate energies $0$ and $\hbar\omega$. Choose $e^{-i\omega s}=(3-4i)/5$. The adjacent pairs have $V^2=4/5$, and the outer pair has $V^2=9/25$. The squared-visibility difference $11/25$ rules out every common pinching rate at this setting. More generally, for a finite clock with a nonzero energy variance, $|G(s)|^2=1-\operatorname{Var}(H)s^2/\hbar^2+O(s^4)$. Thus at small spacings the outer pair loses visibility squared four times as fast in $s^2$ as an adjacent pair.
+
+There is a second test even when all measured magnitudes coincide. On $r$ occupied paths the clock matrix has rank at most the number of populated distinct energies, since it is the Gram matrix of the phase vectors with components $\sqrt{w_a}e^{-iE_a\tau_i/\hbar}$. Scalar pinching gives $(1-\eta)\mathbf 1\mathbf 1^\dagger+\eta I$, with eigenvalues $r-(r-1)\eta$ and $\eta$ (multiplicity $r-1$). Its rank is $r$ at $0<\eta\le1$, also after any path rephasing. Comparing the full matrices therefore requires at least $r$ populated energies to realize scalar pinching by this clock mechanism. At coincident proper times all overlaps are one. For a phase-sensitive control, occupy three of the four fourth-root frequencies, omitting the zero frequency and assigning equal weights to the others. Every distinct overlap is $-1/3$. All six visibilities agree, but the triangle product is $-1/27$, whereas scalar pinching with $1-\eta=1/3$ gives $+1/27$.
+
+The bound is attainable. With $\tau_j=js$, take $E_a=2\pi\hbar a/(rs)$, $0\le a<r$. Prepare energy weights $w_0=1-\eta+\eta/r$ and $w_{a>0}=\eta/r$. The sum of the $r$th roots of unity vanishes on every distinct path pair, leaving $G_{ij}=1-\eta$. Changing $\eta$ in this construction changes the prepared clock populations. The replay checks the half-pinch and both endpoints for four occupied paths. It calculates output probabilities at four port phases for each pair and reconstructs the complex overlap.
+
+```sh
+python3 experiments/quantum-geometry/replay/world-operator-proper-time-fringes.py
+```
+
+The spacings and internal spectrum here are supplied inputs. Predictions for a gravitational experiment require the proper-time differences along its actual arms and calibrated fringe scans. Margalit et al. measured two-path clock interference with an induced difference in clock rates. Their experiment illustrates the readout and uses a simulated proper-time lag. The present three-path contrast is a prediction for the specified parameters. [Two-path clock experiment](https://arxiv.org/abs/1505.05765) · [Laboratory issue #946](https://github.com/the-omega-institute/trureturing-experiments/issues/946)
+
+## A fourth energy can be necessary on three prescribed paths
+
+Let the path proper times be $0,s,3s$, with $s\ne0$. A clock energy $E_a$ then contributes the phase $u_a=e^{-i E_a s/\hbar}$ per step. Write $\mu_k=\sum_a w_a u_a^k$ for the clock moments, $c=1-\eta$ for the retained coherence, and allow independent level-blind path phases. The least number of distinct populated energies realizing the full scalar-pinching matrix on these paths is **four** for $0\le c<1/\sqrt5$, **three** for $1/\sqrt5\le c<1$, and **one** at $c=1$.
+
+The measured differences cover all three lags $1,2,3$. For $0<c<1$ agreement up to path rephasing requires the three magnitudes to equal $c$ and the triangle product $\mu_1\mu_2\overline{\mu_3}$ to equal $c^3$. Those conditions are sufficient on a triangle. A common shift of all clock energies can make $\mu_1=c$, leaving $\mu_2=\mu_3=cz$ for some $|z|=1$. Include the virtual sampling time $2s$ in the moment matrix $T_{ij}=\mu_{i-j}$ for $0\le i,j\le3$, where $\mu_0=1$ and $\mu_{-k}=\overline{\mu_k}$. This uses the common Hamiltonian on the three physical arms. No fourth arm has to be measured. If the clock has at most three populated energies, the four columns are dependent. Expanding gives
+
+$$
+\det T=1-6c^2+4c^3+c^4+4c^3(1-c)\operatorname{Re}z.
+$$
+
+Its minimum and maximum over $z$ are $(1-c^2)(1-5c^2)$ and $(1-c)^3(1+3c)$. Below $1/\sqrt5$ the determinant is strictly positive at every phase. At $c=0$ the virtual matrix is the identity. Four energies always suffice: take fourth-root step phases with weights $(1+3c)/4$ at the unit root and $(1-c)/4$ at each other root. On the prescribed time set these weights give real moments $c$ at all three lags.
+
+For $1/\sqrt5\le c<1$ the determinant vanishes at a permitted phase. Substitution into the leading three-by-three determinant $1-3c^2+2c^3\operatorname{Re}z$ gives $(1-c)^2(1+c)/2>0$. The first two leading determinants are $1$ and $1-c^2$, so the leading three-by-three block is positive definite. The last Schur complement is zero. Consequently $T$ is a positive Gram matrix of rank three. If $v_0,\ldots,v_3$ are its Gram vectors, the Toeplitz entries make the map $v_j\mapsto v_{j+1}$ ($j=0,1,2$) an isometry between two bases. Its unitary extension on this three-dimensional space gives the clock step operator. The squared spectral projections of $v_0$ supply normalized weights; its first three iterates span, so all three eigenphases are distinct and occupied. Taking real frequency representatives realizes them for any fixed $s\ne0$. The measured three-path pinching matrix has rank three at $c<1$, proving minimality. At $c=1$ a single phase suffices.
+
+At the transition one can prepare step phases $1,e^{2\pi i/5},e^{-2\pi i/5}$ with weights $1/5,2/5,2/5$. They give $\mu_1=1/\sqrt5$ and $\mu_2=\mu_3=-1/\sqrt5$, with positive triangle product. The replay enumerates determinant terms by permutations, checks the moment identities in the fifth cyclotomic field and verifies a separate interior completion at $c=1/2$.
+
+```sh
+python3 experiments/quantum-geometry/replay/world-operator-prescribed-clock.py
+```
+
+A physical test needs the calibrated time differences, complex pair fringes at a shared phase reference, and a characterized clock spectrum. The sharp boundary concerns exact samples at $0,s,3s$. For a setup with timing error, each lag-$k$ moment changes in magnitude of complex difference by at most $\sum_a w_a |\omega_a|\,|\delta t_k|$ in a fixed frequency convention, since $|e^{ix}-e^{iy}|\le|x-y|$. Selecting frequency offsets relative to a known clock line and propagating the timing and fringe uncertainty is necessary before excluding a level count near the boundary. [Research question #954](https://github.com/the-omega-institute/trureturing-experiments/issues/954)
+
+## Does the branch clock assignment depend only on the one-copy state?
+
+The five-clock replay above also tests the order of two operations, averaging over an unrecorded preparation label and assigning $H=1-q^2$ from the controlled second-qubit population $q=2P(0)$. For bits $(a,b,c)$ and a uniform three-bit label $t$, prepare the Walsh signs $s_t(a,b,c)=(-1)^{t_1a+t_2b+t_3c}$, or multiply every seed by the same controlled-Z sign $(-1)^{ab}$. In either ensemble the eight normalized seeds are orthonormal. Uniform mixing gives $I_8/8$ before pinching, after pinching and after the control. Thus every one-copy observable has identical statistics. The existence of different pure-state ensembles with the same density matrix is classical ensemble theory. [Hughston, Jozsa and Wootters (1993)](https://www.sciencedirect.com/science/article/pii/0375960193908809)
+
+Write $d=24(1-\eta)/25$. The second-bit control couples $(a,0,c)$ to $(a,1,c)$. Each Walsh sign product across such a pair is $(-1)^{t_2}$, giving $q_t=1+(-1)^{t_2}d$. The controlled-Z twist multiplies the pair product by $(-1)^a$, cancelling its sum over $a$ and giving $q_t=1$. Applying the clock assignment to the one-copy mixture gives zero in both cases. Applying it per branch and then averaging gives $-d^2$ for Walsh and zero for the twist. Their difference persists for every $0\leq\eta<1$ and equals the difference in the negative variances of $q_t$.
+
+The two-copy control draws either one common label for two conditionally independent preparations, or an independent label for each copy. Let $\Pi$ be the second-bit-zero projector conjugated back through the control. The observable $I-4\Pi\otimes\Pi$ has mean $1-4P(00)$. With a shared label this equals the mean branch profile. With independent labels the two-copy state is $(I_8/8)^{\otimes2}$ for either ensemble.
+
+| At $\eta=1/2$ | Walsh | Controlled-Z Walsh |
+| --- | ---: | ---: |
+| Mean branch $H$ | $-144/625$ | $0$ |
+| $P(00)$, shared label | $769/2500$ | $1/4$ |
+| $P(00)$, independent labels | $1/4$ | $1/4$ |
+
+The replay checks every entry of each averaged density matrix and enumerates the eight shared and 64 independent label choices. Three exact pinching rates $0,1/2,1$ suffice for these identities because each state entry is affine in $\eta$ and the pair probabilities have degree at most two. The two-copy distinction uses source correlations. Giving the branch average an independently readable gravitational effect would require a physical coupling law and a field observation with the label inaccessible. [Experimental question, #929](https://github.com/the-omega-institute/trureturing-experiments/issues/929)
+
+## Can a remote choice of basis change a local clock port?
+
+Prepare a maximally entangled pair of eight-state registers, $|\Phi_8\rangle=\sum_i |i\rangle_A|i\rangle_B/\sqrt8$. Alice measures her register in either real basis from the preceding experiment and withholds her label. For outcome $t$, contracting the joint state with her basis vector gives Bob's unnormalized matrix $s_t(i)s_t(j)/64$, with trace $1/8$. Bob applies the same computational-basis pinching and the same middle-bit control in both cases. His unconditioned state is $I_8/8$. This realizes both branch decompositions from one physical input. [Hughston, Jozsa and Wootters](https://doi.org/10.1016/0375-9601(93)90880-9)
+
+Test the additional hypothesis that an independent local Ramsey clock accumulates a **deterministic** proper time $q_t T$ on each trial, with $q_t=2P_t(0)$ and a common reference interval $T$. Set the analyzer phase to subtract $\omega T$. At half pinching the Walsh rates are $1\pm12/25$ with equal probabilities. Every twisted-basis rate is one. Both mean rates are one. Choosing $\omega T=25\pi/12$ gives the ideal compensated port probability $(1+\cos[\omega T(q_t-1)])/2$. The Walsh port is always zero and the twisted-basis port is always one. If all relative phases, including the reference phase, differ from their assigned values by at most $\delta<\pi/2$ radians, unit-contrast ports retain a difference of at least $\cos\delta$.
+
+Any fixed local quantum instrument on Bob and an independently prepared clock gives identical blind port statistics for these two bases by linearity. For a spacelike test, the entire local interrogation and output registration must finish outside the future light cone of Alice's independently chosen setting. Use all trials under a common predeclared inclusion rule and withhold Alice's label and setting from Bob until the comparison. Ramsey contrast, readout bias and the spacetime separation need independent calibration. With those conditions a null contrast tests the instantaneous, branch-conditioned clock law. An observed contrast would also require accounting for classical communication, selection and instrumental coupling. Retarded sources and clocks coupling to local measurement records have different dynamics. [Simon, Bužek and Gisin](https://doi.org/10.1103/PhysRevLett.87.170405) · [Physical data sought in #933](https://github.com/the-omega-institute/trureturing-experiments/issues/933)
+
+**How noisy must an unbiased local readout be?** Let $a=24/25$, $h=1-\eta$, and require one common single-copy measurement to report a real rate $Y$ whose mean equals $q_t$ on each of the sixteen labeled preparations. Grouping the Walsh inputs by the sign $s=\pm1$ of their middle bit gives $\sigma_s=(I+shX_2)/8$ before the control. Define $\tau_x=(I+xX_2)/8$ for $x=\pm1$. The fixed measurement induces outcome distributions $P_x$ on $\tau_x$. Since $\sigma_s=\sum_x(1+shx)\tau_x/2$, the two required means $1+sah$ force $\mathbb E_{P_x}Y=1+ax$ whenever $h>0$. The unconditioned distribution on $I_8/8$ is the equal mixture of $P_+$ and $P_-$. Total variance gives
+$$
+\operatorname{Var}_{I_8/8}Y
+=a^2+\tfrac12\big(\operatorname{Var}_{P_+}Y+\operatorname{Var}_{P_-}Y\big)
+\ \ge\ 576/625 .
+$$
+Measuring $X_2$ before the control and assigning rates $1\pm24/25$ attains equality on all sixteen inputs. Each has zero $Z_2$ expectation, and the control gives $q=1+(24\langle X_2\rangle-7\langle Z_2\rangle)/25$. Coupling an independent clock locally to these two $X_2$ projectors produces a concrete Ramsey implementation. The two conditional phase shifts at the selected delay are $\pm2\pi$ after compensation, giving port one in both unconditioned ensembles. At complete pinching all the input states coincide and $Y=1$ has zero variance. If the two Walsh means can each differ from their calibration by $\epsilon$, the sharp lower bound softens to $\max(0,a-\epsilon/h)^2$ for $h>0$, attained by reducing the coefficient of $X_2$. The bound concerns a single copy and this calibration set.
+
+The existing standard-library replay checks the remote projections, controls, port outcomes and unbiased local coding. The physical clock and spacelike separation are proposed experimental inputs. [Laboratory question #968](https://github.com/the-omega-institute/trureturing-experiments/issues/968)
+
+## Can the purity budget supply the modular first variation?
+
+At full pinching there is a perturbation of an eight-amplitude preparation for which the budget $L(\rho)=1-\operatorname{tr}(\rho^2)$ is stationary while modular energy increases. Run the exact check alongside the signed-cut controls with the Python standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-signed-cut.py
+~~~
+
+Take $m=(1,2,4,1,1,1,1,1)$ and $v=(4,-5,1,0,0,0,0,0)$. Vary the amplitudes as $m_i(t)=m_i+t v_i/(2m_i)$, then fully pinch in the computational basis. For rational $t$ near zero, clearing a common denominator gives an integer seed with the same normalized state. The reference $\sigma$ has positive probabilities $p_i=m_i^2/26$. Since the squared norm has derivative $\sum_i v_i=0$, the normalized tangent is $\dot p_i=v_i/26$. The replay finds $\dot L=-2\sum_i p_i\dot p_i=0$. Fixing $K=-\log\sigma$ at the reference gives
+
+$$
+\exp\!\left(26\,\frac{d}{dt}\langle K\rangle\right)
+=\prod_i p_i^{-v_i}=\frac{4^5}{16}=64 .
+$$
+
+The log identity is checked by exact rational multiplication. The same modular response is the von Neumann entropy derivative at this reference, since differentiating $-\operatorname{tr}(\rho\log\rho)$ adds only a multiple of the trace derivative. Thus any finite rescaling of the budget derivative fails on this preparation.
+
+The same tangent gives zero budget response and positive modular response at **every** fixed $0<\eta\leq1$. Put $\sigma=\Omega_\eta(0)$ and keep $K=-\log\sigma$ fixed as the seed varies. To see the sign without computing matrix logarithms, write $F(x)=\det(xI+\Omega_\eta)=\sum_{k=0}^8 e_k x^{8-k}$. Each principal minor of size $k$ is the product of its $k$ probabilities times $f_k=\eta^{k-1}(\eta+k(1-\eta))$, the determinant of a diagonal-plus-rank-one matrix with diagonal part $\eta I$. In the polynomial $\prod_i(1+zp_i)$, the varying first three factors have product derivative $180z^3/26^3$. The five remaining factors equal $(1+z/26)^5$. Thus $\dot e_1=\dot e_2=0$ and
+
+$$
+\dot e_k=f_k\frac{180}{26^k}\binom{5}{k-3}>0,\qquad 3\leq k\leq8.
+$$
+
+Trace one gives $L=2e_2$, and $\dot F(x)>0$ for every $x\geq0$. The resolvent integral for $-\log\sigma$ and $\operatorname{tr}\dot\Omega_\eta=0$ give $\operatorname{tr}(K\dot\Omega_\eta)=\int_0^\infty \dot F(x)/F(x)\,dx>0$. Full rank makes the integrand finite at zero and the two vanished leading derivatives give $O(x^{-3})$ decay. The replay checks all eight coefficient derivatives independently at $\eta=0,1/3,1/2,1$ by replacing one row of the matrix at a time and computing characteristic polynomials. At $\eta=0$ the reference has rank one and the full-rank modular argument ends.
+
+For which full-rank references can a constant $c$ satisfy $\delta\langle K\rangle=c\,\delta L$ for **every** traceless Hermitian perturbation? This requires $-\log\sigma+2c\sigma$ to be scalar, since only scalars are orthogonal to all traceless matrices under the trace pairing. Equivalently the values of $-\log p$ lie on one line over the distinct eigenvalues $p$ of $\sigma$. Strict convexity allows at most two distinct eigenvalues. With eigenvalues $h>l>0$ the coefficient is $\log(h/l)/(2(h-l))$. With a single eigenvalue both derivatives vanish. This necessity concerns all perturbations at a reference. Proportionality on a restricted choice of directions can occur at other references.
+
+For a flat signed seed and $0<\eta<1$, $h=(8-7\eta)/8$ on the seed direction and $l=\eta/8$ on its orthogonal complement. At half pinching the replay uses the all-positive seed and checks all eight independent eigenvectors, finding $h=9/16$, $l=1/16$ and $c=\log9$. This proportionality holds at that reference and changes with pinching.
+
+Jacobson's horizon argument independently specifies stress-energy flux across a local causal horizon, the accelerated observer's Unruh temperature, and an entropy-area relation. His entanglement-equilibrium argument also imposes a local vacuum and geometric fixed-volume condition. Identifying those physical quantities for the §39.13 operator would require additional input beyond this finite-state variation. [Jacobson, *Thermodynamics of Spacetime*](https://arxiv.org/abs/gr-qc/9504004) · [Jacobson, *Entanglement Equilibrium and the Einstein Equation*](https://arxiv.org/abs/1505.04753) · [Experimental question, #935](https://github.com/the-omega-institute/trureturing-experiments/issues/935)
+
+## A signed radial tidal estimate from three static clock arms
+
+With two clock energies and energy-resolved path fringes, a second difference of the **signed** fringe phases tests the lapse across three static radial arms. The inputs are their proper-distance spacing $h$, the clock transition angular frequency $\omega=(E_1-E_0)/\hbar$, and their common coordinate hold duration $T$ (equivalently an independently timed central hold $\Delta\tau_0=N_0T$). The replay supplies a metric and synthesizes ideal port probabilities. [Path-fringe normalization, #949](https://github.com/the-omega-institute/trureturing-experiments/pull/949)
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-radial-clock-fringes.py
+~~~
+
+In $ds^2=-N(\ell)^2 c^2dt^2+d\ell^2+\cdots$, put the three arms at $\ell_0-h,\ell_0,\ell_0+h$ with positive lapse. A static arm accumulates proper time $N_iT$. On each **outward** pair $(i,j)=(+,0),(0,-)$ read the normalized complex path coherence separately for each occupied energy $e$ from four calibrated analyzer settings. A level-independent external phase contributes the same factor to $G^{(1)}_{ij}$ and $G^{(0)}_{ij}$. Their ratio is $Q_{ij}=\exp[-i\omega T(N_i-N_j)]$ for the ideal hold. Its adjacent-bond ratio $Q_{+,0}/Q_{0,-}$ has unwrapped phase $\phi=-\omega T(N_+-2N_0+N_-)$. Measuring only the contrast after tracing out the clock loses this signed phase. The replay explicitly builds conditional port probabilities and reads their complex coherences before taking the ratios.
+
+The finite estimate is $-\phi/(\omega\Delta\tau_0 h^2)$. It approaches $N''/N_0$ in inverse length squared, with error bounded by $h^2\max|N^{(4)}|/(12N_0)$ for a smooth lapse on the marked interval. With $R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}+\cdots$, this is the orthonormal radial component $R_{\hat0\hat\ell\hat0\hat\ell}$. The relative radial acceleration per unit separation is $-c^2 R_{\hat0\hat\ell\hat0\hat\ell}$. Independent proper-distance calibration matters. For unequal spacings $h_+,h_-$, divide the two unwrapped bond phase changes by their respective spacings before differencing, then multiply by $2/(h_++h_-)$. An apparent second difference of a linear lapse can otherwise arise from the spacing mismatch.
+
+**Schwarzschild and Rindler controls.** Take $N=\sqrt{1-r_s/r}$, $dr/d\ell=N$. Then $dN/d\ell=r_s/(2r^2)$ and $N''/N=-r_s/r^3$. At $r=4r_s$ the target is $-1/64$ in units of $r_s^{-2}$. The code inverts proper radial distance numerically and compares its phase-derived estimates to the centered differences of the supplied lapse at $\omega T=50$. For $h/r_s=1/2,1/4,1/8,1/16$ they are $-0.015781384924,-0.015663860773,-0.015634700559,-0.015627424227$. An affine Rindler lapse with the same central value and gradient gives zero to floating-point accuracy.
+
+**Hold-time and phase controls.** An energy-dependent phase from fixed splitting, trapping or recombination segments can have its own second difference. Comparing two otherwise identical runs with different hold durations cancels that fixed offset. A shift that accumulates during the hold survives. In the replay a level-dependent shift at the upper site adds $0.001$ to the dimensionless phase slope. Physical interpretation requires independent calibration of level shifts, energy-dependent trajectories and hold durations, along with a stable phase reference and calibrated detection in each energy class. A measured principal phase has a $2\pi$ ambiguity. The long-hold example gives $1.10071$ radians as a principal value and $13.66708$ radians after continuity-based unwrapping. The latter uses a bound below $\pi$ on each sampled phase increment.
+
+Roura proposed energy-resolved comparisons across initialization times in clock interferometry. Covey, Pikovski and Borregaard proposed a distributed clock at three locations to probe proper-time beat notes. Zheng and collaborators obtained differential clock frequencies with five static ensembles. The specific inputs for this test would be energy-tagged, phase-referenced fringe data from both bonds and an independent record of the site geometry and central clock. [Roura](https://doi.org/10.1103/PhysRevX.10.021014) · [Covey, Pikovski and Borregaard](https://doi.org/10.1103/q188-b1cr) · [Zheng et al.](https://doi.org/10.1038/s41467-023-40629-8) · [Experimental question, #951](https://github.com/the-omega-institute/trureturing-experiments/issues/951)
+
+## Which pinching paths have a fixed Gibbs Hamiltonian?
+
+Fix one nonzero integer seed $m$, with normalized pure state $P=mm^\top/\sum_i m_i^2$, basis probabilities $p_i=P_{ii}$ and $D=\operatorname{diag}(p)$. Restrict to the $r$ occupied basis states. Every point $\Omega_\eta=(1-\eta)P+\eta D$ with $0<\eta\leq1$ is a Gibbs state of one temperature-independent Hamiltonian **exactly when all occupied probabilities are equal**. Run the matrix and observable checks from the repository root.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-signed-cut.py
+~~~
+
+Two functions of the same Hermitian Hamiltonian commute. Direct multiplication gives $[\Omega_\eta,\Omega_\mu]=(\mu-\eta)[P,D]$ and $[P,D]_{ij}=P_{ij}(p_j-p_i)$. Every occupied pair has $P_{ij}\ne0$. Two distinct rates therefore exclude a common Gibbs Hamiltonian whenever any occupied probabilities differ.
+
+Conversely, on flat support $D=I_r/r$. Choose the unit-gap Hamiltonian $H=-P$, with zero energy on the orthogonal complement. For $r>1$ the seed-direction eigenvalue of $\Omega_\eta$ is $1-\eta+\eta/r$ and all $r-1$ orthogonal eigenvalues are $\eta/r$. Their ratio fixes the dimensionless inverse temperature
+$\beta(\eta)=\log[(r-(r-1)\eta)/\eta]$. The replay reconstructs the full matrix from $e^{-\beta H}=I_r+(e^\beta-1)P$. At $\eta=1$ it gives $\beta=0$ (infinite temperature). The pure endpoint $\eta=0$ is obtained as $\beta\to+\infty$ for $r>1$. For $r=1$ the only state is constant at every temperature. The support restriction matters because a finite-temperature Gibbs state of a finite Hamiltonian has full rank on its state space.
+
+**Two-copy test.** Take independent preparations at rates $\eta$ and $\mu$ for the same real seed. Choose an occupied pair $i,j$, set $X=|i\rangle\langle j|+|j\rangle\langle i|$ and $Z=|j\rangle\langle j|-|i\rangle\langle i|$, and assign zero to outcomes outside this pair. Measure $X,Z$ on one set of pairs and $Z,X$ on another. Their product-mean difference is the expectation of the Hermitian observable $X\otimes Z-Z\otimes X$. It equals $2(\mu-\eta)P_{ij}(p_j-p_i)$ for this common-seed path. All other summands of the matrix commutator entry cancel because all off-diagonals share the same damping factor. For the seed $(1,2,0,\ldots,0)$ and $(\eta,\mu)=(1/4,3/4)$ the predicted expectation is $6/25$. The replay compares the product expectations to direct commutator multiplication on every pair for five seeds, including sparse, sign-changing and flat controls.
+
+**A time evolution with the same states.** Given a dephasing rate $\gamma>0$ and computational-basis pinching map $\Delta$, the generator $\mathcal L=\gamma(\Delta-\mathrm{id})$ gives the channel $\Phi_t=e^{-\gamma t}\mathrm{id}+(1-e^{-\gamma t})\Delta$. Since $\Delta^2=\Delta$, coherence retention factors multiply under composition. Acting on $P$ yields the stated path with $\eta(t)=1-e^{-\gamma t}$, reaching complete pinching as $t\to\infty$. The replay composes two rational pinching fractions $1/4$ and $2/3$ using a uniform average over eight diagonal Walsh phase operations. The resulting state equals $\Omega_{3/4}$. Every diagonal observable, including any specified fixed diagonal energy, has constant expectation. The Gibbs construction uses $H=-P$, which is generally a different energy observable. The chosen generator and rate supply a time law. Identifying a reservoir, an energy observable or a physical temperature requires independent physical input. [Lindblad, *On the generators of quantum dynamical semigroups*](https://doi.org/10.1007/BF01608499) · [Experiment #945](https://github.com/the-omega-institute/trureturing-experiments/issues/945)
+
+## Reciprocal two-clock coupling with the same single-clock fringe
+
+Two nearby clocks with fixed separation $r$, definite internal gaps $\Delta E_A,\Delta E_B$, and negligible motion have a reciprocal interaction in the weak-field model of Castro-Ruiz, Giacomini and Brukner. Their effective term is $-G H_A H_B/(c^4r)$. Taking $H_i=\Delta E_i(I-Z_i)/2$ and removing the global and local phases leaves $U=\exp(-iJt\,ZZ/4)$ with $J=-G\Delta E_A\Delta E_B/(\hbar c^4r)$. For illustrative gaps $h\times430$ THz on both clocks and $r=1$ cm, $|J|\simeq6.36\times10^{-46}$ rad/s. The gaps and distance fix this predicted angular rate. An actual coherent interaction could include other couplings with the same $ZZ$ term. [Castro-Ruiz, Giacomini and Brukner, *Entanglement of quantum clocks through gravity*](https://arxiv.org/abs/1507.01955)
+
+Prepare $|++\rangle$ and choose local rotating frames for readout. Write $\chi=Jt/2$, $a=e^{-\gamma t}$. Each channel damps coherences across one bit by $a$. For §39.13 pinching in the four resolved product basis states, every off-diagonal element is damped by $a$, including at equal total energy. For independent equal-rate local dephasing a coherence across two bits is damped by $a^2$. Denote that two-bit retention by $b$. At $J=0$ both clocks individually give $\langle X\rangle=a$ under either model. The joint control gives $\langle XX\rangle=b$, distinguishing the noise laws before any coupling is inferred.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/world-operator-two-clock-entanglement.py
+~~~
+
+With $XI=X\otimes I$ and similarly for the other products, the density matrix is $[II+bXX+a\cos\chi(XI+IX)+a\sin\chi(YZ+ZY)]/4$. Transposing the second qubit flips the sign of $ZY$. In the $XX=+1$ sector the eigenvalues are $(1+b\pm2a\cos\chi)/4$. In the $XX=-1$ sector they are $(1-b\pm2a\sin\chi)/4$. For both channels $b\geq a^2$, making the first pair nonnegative. The two-qubit positive-partial-transpose criterion therefore gives entanglement exactly when $2a|\sin\chi|>1-b$. Independent local dephasing gives $|\sin\chi|>\sinh(\gamma t)$, as in the decohering two-path mass calculation of Rijavec and colleagues. [Rijavec et al.](https://arxiv.org/abs/2012.06230) · [Horodecki, Horodecki and Horodecki](https://arxiv.org/abs/quant-ph/9605038)
+
+**Rate threshold.** Both channels belong to the model of independent Poisson $ZI,IZ,ZZ$ flips with respective rates $x,x,y\geq0$. One-bit coherences have rate $\gamma=2(x+y)$ and two-bit coherences have rate $\kappa=4x$, so $b=e^{-\kappa t}$ and $0\leq\kappa\leq2\gamma$. The exact test becomes $2|\sin(Jt/2)|>2e^{(\gamma-\kappa/2)t}\sinh(\kappa t/2)$. The left side is bounded above by $|J|t$ and the right side below by $\kappa t$. Their right derivatives at zero are $|J|$ and $\kappa$. Hence entanglement appears for some positive time exactly when $|J|>\kappa$, including arbitrarily early positive times in that case. Equality gives no entanglement. The thresholds are $\gamma$ for four-basis-state pinching and $2\gamma$ for the independent model. At an individual observation time the strict sine inequality still applies.
+
+**Three local settings.** From the four sign outcomes at each of $XX$, $YZ$ and $ZY$ estimate their product means. For either fixed $s=\pm1$, $W_s=1-\langle XX\rangle-s(\langle YZ\rangle+\langle ZY\rangle)$ is nonnegative on separable states. The correlation sum on a product state is a dot product of two Bloch vectors after an orthogonal signed permutation, hence is at most one. Convexity extends the bound to mixtures. Here $\langle YZ\rangle=\langle ZY\rangle=a\sin\chi$. Choosing $s$ from the calibrated sign of $\sin\chi$ gives the exact entanglement test for this family. At $a=4/5$ and $e^{i\chi}=(143+24i)/145$, the two models give $W_{+}=-47/725$ and $+69/725$, respectively. The replay computes the Born probabilities with exact rational arithmetic and checks all four eigenvalues via the first four power traces of the independently transposed matrix.
+
+A negative witness establishes two-clock entanglement given trusted preparation and measurement settings. Attributing it to gravity additionally requires an independent bound on other interactions and on correlated noise. A null result at one duration also admits excessive dephasing, a phase node or limited precision. Kafri, Taylor and Milburn derive a coupling-versus-noise benchmark for mechanical resonators under classical feedback. The two-clock thresholds above use the specified Markov channels and calibrated spin observables. [Classical-channel benchmark](https://arxiv.org/abs/1401.0946) · [Experimental question, #957](https://github.com/the-omega-institute/trureturing-experiments/issues/957)
+
+### What can a single classical message simulate?
+
+Allow the two clock laboratories to share randomness and compare channels at one specified time. Put $f=a e^{-i\chi}$ and $p=\sqrt b$. In the symmetric Poisson model above, $a\le p$. An input matrix unit $|i\rangle\langle j|$ keeps its coefficient on the diagonal, gains the factor $b$ across two flipped bits, and gains $\operatorname{Re} f+i z_Az_B\operatorname{Im} f$ across one flipped bit, where $z_A,z_B$ are the signs of the row $i$. Thus agreement on all 16 units includes inputs entangled with arbitrary reference systems.
+
+**Random direction.** A local-operations-and-classical-communication (LOCC) protocol realizes this entire channel exactly when $2|\operatorname{Im} f|\le 1-b$. Above this boundary the $|++\rangle$ witness already detects entanglement. For sufficiency, choose the sender by a fair coin. The sender measures $M_m=(\cos u\,I+m\sin u\,Z)/\sqrt2$ and sends $m=\pm1$. The receiver applies $V_m=\cos u\,I-im\sin u\,Z$, with $\cos(2u)=p$. The two effects sum to $I$. On a single flip the coefficient is $p$ when the sender's bit flips and $p-i z_Az_B(1-b)$ when the receiver's bit flips. Each direction gives $b$ on a double flip. Averaging directions, reversing the feedback sign, and optionally applying local $Z$ on both clocks gives four choices $(\operatorname{Re} f,\operatorname{Im} f)=(\pm p,\pm(1-b)/2)$. Shared randomness fills that rectangle, including its edges and the collapsed cases $b=0,1$. This reproduces the random-direction result for a special case of the symmetric Schur channels of Theorems 2 and 5 of the unrefereed Evidence Press manuscript. The replay sums the diagonal Kraus operators on every matrix unit and checks completeness in every branch. [Manuscript and archived checks](https://doi.org/10.5281/zenodo.24763416) · [Feng and Vedral, Appendix G](https://arxiv.org/abs/2611.12229)
+
+**Fixed direction.** If only Alice can send to Bob, the best error in half the diamond norm for the symmetric model is $|\operatorname{Im} f|/2$. For a lower bound, prepare Alice in $|+\rangle$ and let Bob choose $|0\rangle$ or $|1\rangle$. The two target marginals on Alice have trace distance $|\operatorname{Im} f|$. A fixed-direction simulator gives the same Alice marginal on both inputs, so its maximum error is at least half that distance. For an upper bound, use shared local Pauli operations $I,ZI,IZ,ZZ$ with probabilities $(1+2\operatorname{Re} f+b,\,1-b,\,1-b,\,1-2\operatorname{Re} f+b)/4$. They are nonnegative since $2|\operatorname{Re} f|\le2\sqrt b\le1+b$. The channel reproduces the real part of every matrix-unit multiplier. Its entire residual is $i(\operatorname{Im} f)[ZZ,\,\cdot\,]/2$. Left and right multiplication by $ZZ\otimes I_{\rm ref}$ each preserve the trace norm, giving the matching upper bound even with an arbitrary reference. In this model shared randomness alone attains the optimum.
+
+**Unequal independent dephasing.** Let $D_{r_A,r_B}$ denote independent local dephasing with one-clock coherence retentions $r_A,r_B$. The target is $D_{r_A,r_B}\circ\operatorname{Ad}_{U}$ with $U=e^{-i\chi ZZ/2}$. Suppose the candidate must be followed by a specified local dephasing $D_{s_A,s_B}$, where $0\le r_i\le s_i\le1$. Proposition 6 of the cited manuscript leaves the sharpness of its fixed-direction lower bound open. For $r_B\le s_A$, the exact optimal half-diamond error is
+\[
+                        d_{A\to B}=r_A|\sin\chi|/2 .
+\]
+This includes every pair of total retentions when $s_A=s_B=1$. The lower bound uses the same two input preparations, now with target marginal distance $r_A|\sin\chi|$.
+
+To attain the bound, first split Alice's pre-stage dephasing into $t_A\,{\rm id}+(1-t_A)\Delta_A$ with $t_i=r_i/s_i$ (choose $t_i=0$ at a zero denominator). In the $\Delta_A$ branch Alice measures $Z$, sends the eigenvalue $z$, and Bob applies $e^{-i\chi z Z/2}$. In the identity branch use a shared random choice between $I$ and $ZZ$ with weights $\cos^2(\chi/2)$ and $\sin^2(\chi/2)$. Apply Bob's local dephasing with retention $t_B$ in both branches, then the prescribed final stage. The residual on all inputs is $-i\,t_A\sin\chi\,D_{s_A,r_B}([ZZ,\,\cdot\,])/2$. The commutator has support only on single flips. For $0<s_A$ and $r_B\le s_A$, $D_{s_A,r_B}$ acts there as $s_A D_{1,r_B/s_A}$. Contraction by this channel and the commutator bound give the stated distance. If $s_A=0$, Alice is completely dephased and the measurement branch is exact for any allowed Bob retention. For $r_B>s_A>0$ this construction still bounds the error by $t_A r_B|\sin\chi|/2$. The fixed-direction optimum in that remaining unequal-arm regime is unresolved here.
+
+These are single-use channel comparisons with local controls and separately calibrated noise. A one-bit branch needs time for a signal to travel between laboratories before feedback. Attribution to a gravitational interaction requires independent physical evidence. [Fixed-direction question and replay, #971](https://github.com/the-omega-institute/trureturing-experiments/issues/971)

@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "carriers": 16,
+  "minimum_carrier": 872,
+  "band_floor": "28222207461601/4300800000000",
+  "display_floor": "131/20",
+  "prefix_floor": "7312209438161/8601600000000",
+  "original_source_hashes": 22,
+  "independent_Gamma_enclosures": 16,
+  "complete_radical_and_chord_rows": 180224,
+  "direct_complete_residue_rows": 48,
+  "all_four_same_source_norm_estimates": true,
+  "native_matrices_recomputed": false,
+  "removed_coefficient_arrays_rehashed": false,
+  "independent_complete_audit": false,
+  "lean_verification": false
+}

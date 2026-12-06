@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r247-coefficients.py",
+      "source_sha256": "50b034de818e8547bc8c87fb5f8e63c02eea968e0ef9a02ffe52285a6e17982c",
+      "exit_code": 0,
+      "seconds": 12.893702500034124
+    },
+    {
+      "source": "r247-square-check.py",
+      "source_sha256": "7f917f0071e97b7a9051a25138effd0cbe6c0ad8f0a143808d6b6c463dbffba7",
+      "exit_code": 0,
+      "seconds": 156.56805691705085
+    },
+    {
+      "source": "r247-fourth-check.py",
+      "source_sha256": "8a8e2c534b62ad74305c58ea9d8cc76ae8dd1afac77d97726371be097e986c27",
+      "exit_code": 0,
+      "seconds": 1306.4386230420787
+    }
+  ],
+  "seconds": 1466.4345874169376,
+  "max_child_rss_bytes": 602439680,
+  "initial_failure_preserved": true,
+  "coefficients_reused": true
+}

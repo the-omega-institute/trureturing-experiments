@@ -2,9 +2,13 @@
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。
 
+对胜出的三维稳定子码，用四个子空间的正负谱可排除任何最优输入的非对角相干项，从而确定全部最优约化信号态。[三维码完整信号态的唯一性证明](replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
+
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
 
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。
+
+在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
 
 闭盒计数程序 [ch07-closed-box-replay.py](replay/ch07-closed-box-replay.py) 使用 Python 3 和 python-flint 0.8.0。[三荷极小极大区间复算](replay/three-charge-minimax-interval.py) 使用 python-flint 0.9.0，分别以 256 位和 320 位精度核对同一区间。运行 [Regge 反射条带界](replay/regge-reflection-strip-bounds.py) 时，从 `replay/` 目录执行，环境还需 NumPy 和 SymPy。
 
@@ -12,6 +16,51 @@
 
 | 可判定的问题 | 模型内结论 | 证明与复算 |
 | --- | --- | --- |
+| 从高斯零点谱尾的带噪实值读数可用多窄的载波范围联合恢复截距和增益？ | 当 $z\ge10^8$ 且 $0<d\le10^{-8}$ 时，在 $h=b+gc$ 的先验下，$0.007900z$ 有不可辨识见证。在 $0.007968z$ 处，截距与增益误差分别小于 $0.027/z$ 和 $0.0453/z$。取 $0.008z$ 时另需至多 14 次实读数。 | [联合计时与系数误差复算](replay/native-prime-tail-readout/native-prime-tail-joint-timing.py) · [十四次读数复算](replay/native-prime-tail-readout/native-prime-tail-14-readings.py) · [四阶混叠复算](replay/native-prime-tail-readout/native-prime-tail-degree-four-alias.py)。在该目录运行 `python3 -B native-prime-tail-joint-timing.py`。 |
+| 登记起点、终点及总时长后，两次 Hopf 高度读数能在多大的速度区间区分一转和二转？ | 最低速度归一为一、每次高度误差至多 $1/20000$ 时，速比 $6.3601$ 已复算覆盖 128 组匹配。在速比 $6.36$、注册时长 $21/25$ 时，成功策略的首读剩余时长必须落在 $(0.33375,0.3343)$，已验证的首读取 $0.33412$。 | [6.3601 时刻表](replay/native-seam-two-height/native-seam-turn-height-variable-first-6.3601-plan.json) · [临近终点的首读障碍](replay/native-seam-two-height/native-seam-turn-near-finish-obstruction.py) · [另一首读障碍](replay/native-seam-two-height/native-seam-turn-early-reading-obstruction.py)。 |
+| 共用同一个 Hopf 终点时，能否按重叠触发一次高度读数来区分一转与二转？ | 沿共同终点测量连续射影重叠，在归一化弦量首次到达 $0.16$ 时读取高度。弦量误差至多 $0.01$、高度误差至多 $0.02378$ 时，正向规则覆盖全部 128 组匹配。若在末段启动，同一射影阈值可容许高度误差 $0.0475$。 | [首次越过复算](replay/native-seam-two-height/native-seam-first-hopf-overlap.py) · [全部交叉点和二分判别复算](replay/native-seam-two-height/native-seam-hopf-all-crossings.py) · [末段触发与物理时间复算](replay/native-seam-two-height/native-seam-terminal-overlap-trigger.py)。 |
+| 两类原生 Hopf 路径在空间中相距多远？ | 128 组配对中，保序固定端点时的最小欧氏 Hausdorff 距离为 $0.8117678744056049\ldots$，恰有 32 个恒等对齐取到。任意仿射变换下，从二转像到变换后的一转像的有向距离仍大于 $0.05573$。弦量窗口 $[0.145,0.175]$ 内的任意交叉点允许高度误差 $0.012$。 | [精确最小值复演](replay/native-seam-two-height/native-seam-hopf-exact-minimum.py) · [任意仿射变换下界复演](replay/native-seam-two-height/native-seam-hopf-two-plane-bound.py) · [弦量窗口复演](replay/native-seam-two-height/native-seam-hopf-all-crossings.py)。 |
+| 原生一转和二转在二维投影或保序重计时下能否重合？ | 即便两条路径分别选择以球心为原点的正投影视角，投影有向距离仍大于 $0.0000102247$。一维高度的值域在 128 对中的 64 对完全相同。保留时间次序后，两类配对的最小一致误差约为 $0.13665059$ 和 $0.23691492$。 | [原界与重计时复演](replay/native-seam-two-height/native-seam-hopf-orthographic-bound.py) · [改进的纬度区间复演](replay/native-seam-two-height/native-seam-hopf-orthographic-sharp-latitude.py)。 |
+| 连续高度商能否保留末端对数重叠？ | 每对二转的末端及最后接点高度相同，逐点重建末端对数重叠的最大绝对误差大于 $0.04673800$。仅比较保序重计时后的对数重叠，128 对仍各相距至少 $0.0175$。 | [三次相位域与 Arb 复演](replay/native-seam-two-height/native-seam-height-quotient-overlap.py)。 |
+| 有界有理相位的范数平方类能否用谱时钟稳健恢复？ | 一个原生双侧门和两条固定参考轴给出两个有限的归一化对数重叠。与已有 Gaussian 谱登记相接时，坐标上限为 $B$ 的配对读数所需载频为 $B^2$ 量级，单个未倾斜参考为 $B^3$ 量级。 | [原生门及精确间隔复演](replay/native-seam-two-height/projective-norm-parity-two-clock-replay.py)。 |
+| 有理 Hopf 纤维保留哪些范数素数位？ | 它保留模四余三素数的赋值奇偶位。一个及两个固定坐标轴时钟所需 Gaussian 载频为四次量级，三轴在同时校准的先验下为二次量级。 | [标量、Pell 与向量见证](replay/native-seam-two-height/rational-hopf-inert-norm-replay.py)。 |
+| 一转与二转的局部范数奇偶次序何时不同？ | 两组登记三次相位上，素数 23 区分两种弧段在任意小开区间内的切点奇偶性，覆盖 128 组匹配。 | [精确弧段余弦与模 23 复演](replay/native-seam-two-height/native-seam-prime-23-leg-order.py)。 |
+| 两个登记旋量端点之间，最小分母的共同切点是什么？ | 重心参数 $1/6$ 在两相位上都区分弧段的素数 23 奇偶，任意分母至多五的开区间参数都无法做到。相对于起始端点的归一化对数重叠间隔大于 $0.0037$。 | [模 529 与有理读数间隔复演](replay/native-seam-two-height/native-seam-prime-23-marked-cut.py)。 |
+| 能从终点回读而无需接点信号时，如何区分一转与二转？ | 两相位分别监测固定旋量投影并从终点反向首次触发。理想切点在素数 23 上的赋值奇偶不同。触发误差至多 $0.03$、末端 Hopf 对数重叠误差至多 $0.045$ 时，一次对数读数覆盖全部 128 对。 | [模 529 与区间复演](replay/native-seam-two-height/native-seam-prime-23-terminal-trigger.py)。 |
+| 只能正向遍历时，能否读取同一个素数 23 切点？ | 起点一次读数即可选定相位。绝对旋量重叠在一转穿越一次，在二转穿越两次。以至多 $0.004/k$ 的时间间隔采样，单次误差 $0.01$ 仍可准确计数。若读末端对数重叠，最后一次穿越的报告恢复理想切点的奇偶性。 | [相位和穿越次序复演](replay/native-seam-two-height/native-seam-prime-23-forward-trigger.py)。 |
+| 仅用单条 Hopf 轴，能否定位同一个素数 23 切点？ | 登记起终方向后反向回读。在弦量首次达到 $0.001$ 时取一次高度，六个互不相交的报告带选出原旋量超平面的精确切点。弦量误差 $10^{-5}$、高度误差 $0.0005$，覆盖全部 128 对及未知相位。 | [三次域、局部赋值与读数区间复演](replay/native-seam-two-height/native-seam-prime-23-hopf-pilot.py)。 |
+| 同一条 Hopf 轴能否正向选择素数 23 切点？ | 弦量首次降到 $0.16$ 时读一次高度，再按六个报告带选择末段切点。弦量误差 $0.001$、高度误差 $0.01$ 时覆盖全部 128 对与两组未知相位。正反两表的奇赋值支持只涉及 $11$ 与 $23$ 上方的各一个位置，仅 $23$ 上方的指定位置区分每一对。 | [正向选点与赋值支持复演](replay/native-seam-two-height/native-seam-prime-23-hopf-forward.py)。 |
+| 需要多少档正的精确弦量阈值？ | 两相位的全部 128 对恰需三档，覆盖第 $(1,2)$、$(3,5)$ 和 $(4,6)$ 行。二进估值排除单一偶档，素数 23 的奇偶要求另设奇档。三档仍只在 11 与 23 上方的指定位置有奇惰性赋值。 | [三档构造与二进下界复演](replay/native-seam-two-height/native-seam-prime-23-hopf-three-levels.py)。 |
+| 单次先导高度可以容许多大误差？ | 先导弦量 $0.318$、弦量误差至多 $0.001$ 时，三档切点覆盖全部 128 对。统一高度界为 $0.0895$，利用已登记的终点方向时为 $0.1075$。 | [首次穿越、高度余量与终点分类复演](replay/native-seam-two-height/native-seam-prime-23-hopf-three-level-pilot.py)。 |
+| 单轴 Hopf 读数预测合法下一门时，还需保留多少相位信息？ | 严格锐角可达轨道上，登记相位已知时最坏恰需 2 比特，两相位均可能时需 3 比特。同一公共合法门区分最大纤维内所有射线。另有八输入共用一个手性整数词的实例。 | [轨道复演](replay/native-seam-two-height/native-seam-hopf-phase-tag.py) · [整数词复演](replay/native-seam-two-height/native-seam-hopf-phase-tag-integer.py)。 |
+| 怎样用最少的合法续接门恢复定向旋量？ | 已知相位需要 2 个备选公共锐角地址，未知相位需要 4 个。给定初始方向，下一方向的欧氏误差半径分别为 $\sqrt{1-4u^2}$ 与 $\sqrt{4u-3/2}$。 | [地址表和锐界复演](replay/native-seam-two-height/native-seam-hopf-phase-probe.py)。 |
+| 有限校准窗口内如何登记初始 Hopf 方向？ | 对数重叠在 $[0,1]$ 内有效且窗外任意误报时，30 个方向恰需 2 次自适应读取或 3 次固定读取。复演验证参考方向与误差余量。 | [方向登记复演](replay/native-seam-two-height/native-seam-hopf-spectral-bootstrap.py)。 |
+| 有可靠超窗标记时，恢复两相位的射线要读几次？ | 使用两个固定参考，门前和门后各读一次，覆盖全部 144 条射线。严格锐角公共门表恰需四个地址。 | [28 种首读情形及下界复演](replay/native-seam-two-height/native-seam-hopf-flagged-recovery.py)。 |
+| 种子斜率未知时，固定参考还能识别射线吗？ | 在 $[0.3742,0.3779]$ 上，两次读数仍区分所有登记标签。若还要恢复实际斜率，理想读数最坏恰需三次。精确射影状态的锐角漂移半径是 $\pi/8-\arctan u$。 | [轨道、区间与漂移半径复演](replay/native-seam-two-height/native-seam-hopf-flagged-stability.py)。 |
+| 在射线合流前的完整角区间内，最少读几次？ | 理想数值与可靠超窗标记下，只用一次公共锐角门，联合恢复射线标签与种子斜率最坏恰需 3 次。平面内 $\pi/8$ 投影区分坐标方向与短对角弧。 | [几何前提与 192 种轴向分支复演](replay/native-seam-two-height/native-seam-hopf-intrinsic-recovery.py)。 |
+| 三读协议能抵抗多少带符号重叠误差？ | 离射线合流角保留 $\epsilon$，若校准读数误差 $\eta\le\epsilon/200$ 且超窗标记可靠，三次读取仍恢复轨道标签。角度误差至多 $3\eta$。 | [全分支误差余量复演](replay/native-seam-two-height/native-seam-hopf-three-read-noise.py)。 |
+| 平面输入的四个候选输出能增大三读误差余量吗？ | 全部 384 个平面输入与公共门组合给出两对正交的反足方向。从登记方向选固定末读参考，带符号重叠误差预算增至 $0.55\epsilon$。 | [输出几何及全区间误差界复演](replay/native-seam-two-height/native-seam-hopf-refined-three-read-noise.py)。 |
+| 可靠超窗标记能增加多少余量？ | 三读和一次公共锐角门容许 $1.02\epsilon$ 的带符号误差。已知轴向输入且只剩一次末读时，误差上确界有闭式，锐渐近系数为 $1.116936$。 | [全协议及轴向末读界复演](replay/native-seam-two-height/native-seam-hopf-flag-minimax.py)。 |
+| 接近合流时数值误差必须趋零吗？ | 若已知角度距离合流点在 $(0,0.0005]$，三次读取和一次公共锐角门可容忍恒定数值误差 $0.0005$。可靠窗边标记区分对角线两侧；留有余量时允许窗边不确定带半宽 $1.36\epsilon$。 | [窄角窗复演](replay/native-seam-two-height/native-seam-hopf-near-collision-flags.py)。 |
+| 不依赖超窗标记时，合流前的最优三读误差是多少？ | 近合流角窗内，首读可任意误报，仍可用两次前读、一次公共锐角门和一次末读恢复 144 个标签。误差上确界有闭式，锐渐近系数为 $1.412799$。 | [数值读数及三读锐界复演](replay/native-seam-two-height/native-seam-hopf-numeric-only.py)。 |
+| 无超窗标记的完整角度缓冲区能否统一恢复？ | 两次前读和一次公共锐角门后的末读，在全缓冲角区间内容许 $0.4\epsilon$ 的带符号误差。三读上界的锐渐近系数约为 $1.022811$，与构造界之间仍有间隙。 | [完整缓冲角区间复演](replay/native-seam-two-height/native-seam-hopf-numeric-full-range.py)。 |
+| 全角窗的数值误差界还能提高多少？ | 缓冲余量自适应第二参考，把统一构造界提高至 $0.675\epsilon$。全部余量下轴向末读精确上界为 $E(\epsilon)$，归一化上界严格递增、下确界约为 $1.022811$。 | [自适应构造](replay/native-seam-two-height/native-seam-hopf-numeric-adaptive-full.py)、[轴向最优公式](replay/native-seam-two-height/native-seam-hopf-numeric-axial-full.py)。 |
+| 完整角窗无标记数值采集的精确极限是多少？ | 三读逐余量的锐误差上确界恰为轴向平衡值 $E(\epsilon)$，最大统一系数 $1.0228114867\ldots$ 可达。四读达到任意次数读取和公共门的锐误差上确界 $\sin(2\epsilon)$。两份逐格 Arb 证书分别覆盖 7260 个矩形。 | [三读精确复演](replay/native-seam-two-height/native-seam-hopf-numeric-pointwise-final.py)、[四读精确复演](replay/native-seam-two-height/native-seam-hopf-numeric-four-read.py)。 |
+| 直接以 Gaussian 对数截距误差计量能否提高三读锐界？ | 完整角窗内，轴向单读的两对对数间距平衡给出三读逐余量精确上确界，合流归一化系数 $0.3066222921\ldots$。新 7260 矩形门前证书在 $0.33\epsilon$ 截距误差下成立。 | [轴向最优公式](replay/native-seam-two-height/native-seam-hopf-log-axial-optimum.py)、[全区间证书](replay/native-seam-two-height/native-seam-hopf-log-pointwise.py)。 |
+| 四读对数误差界和不限次数的上确界是什么？ | 四读可达 $1.3\epsilon$，7261 矩形证书严格通过。不限有限读取次数的精确上确界为 $G(\epsilon)$，合流归一化系数 $2.5276582243\ldots$。 | [四读证书](replay/native-seam-two-height/native-seam-hopf-log-four-read.py)、[普遍上界及两条带常数](replay/native-seam-two-height/native-seam-hopf-log-unrestricted.py)。 |
+| 四读在合流极限可达到不限次数的误差系数吗？ | 四读归一化锐极限为 $T=2.5276582243\ldots$，同不限次数上界；任一固定非最大正余量均有严格间隙。复用首余量单元的 220 个报告格与 231 对同中心候选。 | [锐极限及有限间隙复演](replay/native-seam-two-height/native-seam-hopf-log-four-collision-limit.py)。 |
+| 有限余量下两次轴向末读的精确误差上界如何计算？ | 闭式二次方程上包络 $U(m)$ 在 $\epsilon\ge\epsilon_c\approx0.01058652$ 时与两条带单读精确值 $K(m,M)$ 相等。小余量给出规则中心分离参考族的优化及认证上下界。 | [两次轴向末读复演](replay/native-seam-two-height/native-seam-hopf-log-axial-two-read.py)。 |
+| 轴向两末读的对称中心上包络在合流二阶仍锐吗？ | 利用首读超窗候选与反射候选，排除 $a\ge0.974,\gamma\ge0.752$ 的合流锐策略，二阶亏损下界提高至 $45.79536428\ldots$。 | [二阶严格改进复演](replay/native-seam-two-height/native-seam-hopf-log-axial-asymptotic-upper.py)。 |
+| 最大角余量附近可否提前应用公共门提高四读对数保证？ | 416 报告分支及严格门重叠证书在 $[r_*-0.0003,r_*]$ 内允许绝对误差 $1.95r_*$，门可早于输入方向唯一登记。 | [决策树及复演](replay/native-seam-two-height/native-seam-hopf-log-endpoint-four-tree.py)。 |
+| 直接对数三读和四读 Gaussian 频谱成本如何比较？ | 认证方案中三截距使用较少实数读取，四截距在截止下限以外使用较小总截止高度，合流极限下总截止高度及累计零点计数的三/四比为 $6.18266746\ldots$。 | [直接对数频谱成本复演](replay/native-seam-two-height/native-seam-hopf-direct-log-spectral-cost.py)。 |
+| 非负素数幂平滑窗口的最优谱误差首项常数是多少？ | 361 系数傅里叶对偶与 4096 零点分段积分严格给出 $0.9104359<\inf_g A_g<0.92445$。连续傅里叶可积类达到最小值，傅里叶非负光滑子类下确界恰为 1。 | [双侧范数证书](replay/prime-smoothing-sharp-norm-bracket.py)。 |
+| 素数平滑范数的变分极值与实际零点尺度优化能否统一？ | 傅里叶符号给出可达对偶；允许窗口随宽度变化时，实际零点谱范数优化具有精确两项渐近式 $\inf_g wK_g(w)=A_*\log(1/w)+B_*+o(1)$。四次核混入 $1/30$ 后严格改善抛物线，认证上界 $0.924344$。 | [变分核数值证书](replay/prime-smoothing-parabola-variational.py)。 |
+| 素数平滑的独立零点误差与相干重数均方如何优化？ | 对计重独立圆对称误差，最优能量为 $wJ=\tfrac12\log(1/w)+(1-\gamma_E-\log(4\pi))/2+o(1)$，松弛首项极小窗为箱形。保留重数平方时，RH 与 Montgomery 带限定理给出相干最优首项系数的上下界 $1/2,2/3$。 | [均方系数复算](replay/prime-smoothing-rms-optimization.py)。 |
+| 多中心共享素数谱误差的相对时钟读数如何最优？ | 精确差分窗来自有限 Dirichlet 链。$k$ 阶差分极小值为 $[(\tau-\rho)S_{q,k}+\rho S_{q+1,k}]^{-1}$，联合相合极限的归一化最优系数为 $(2k)!(2k+1)!/[2^{2k+1}(k!)^2]$。相干重数最优带限上界 $1.327499296320588\ldots$。 | [精确差分链与 Arb 系数复算](replay/prime-smoothing-differential-clock.py)。 |
+| 全程钟与两只独立半程钟的有限素数谱相位误差怎样控制分布与方差？ | 计重谱 CDF 能量一致控制 Wasserstein 距离。全谱方差缺陷的锐常数为 $2/\pi$，有 Bessel 密度等号见证；有限相位选择的对数阶 probes 与插值给出二阶采样间距余项。 | [相位探针与锐常数复算](replay/prime-spectral-clock-subdivision-stability.py)。 |
+| 冻结零点的完整投影律如何恢复 Hopf 端点分布？ | 球谐带宽 $L$ 的精确最少轴数为 $2L+1$。累计分布的全轴平方奇异值为 $[(2\ell-1)(2\ell+1)(2\ell+3)]^{-1}$。随机 $O(L\log L)$ 轴及每轴 $O(L)$ 个选定纵标给出 $O(L\delta)$ 直接相位稳定界。 | [精确 Legendre 与最小轴方案复算](replay/hopf-spectral-projection-tomography.py)。 |
+| 原生双侧 Hurwitz 轨道的旋子投影律可恢复多少角向信息？ | 四元数球完整带宽 $L$ 的最少任意轴数为 $(L+1)^2$；原生十二射影轴的全阶 Gram 谱可解析。完整双侧轨道所需最少标定种子为 $(\lfloor L/12\rfloor+1)^2$，四枚种子的十二阶累积秩为 144、167、168、169。 | [旋子径向能量、原生谱与双侧秩复算](replay/spinor-spectral-projection-tomography.py)。 |
+| 每次 Gaussian 截距采集需要多少真实读数？ | 在 $z\ge10^8$ 的有效截距窗内，两点载频搭配基三点，11 个实数读取（截止下限处）即可达 $0.0204/z$；纯两点 10 次读取达 $0.027822/z$。 | [载频相位提升及读数成本](replay/native-prime-tail-readout/native-seam-gaussian-carrier-schedule.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
 | 内条带中的整个有理矩形，能否由一个中点证书得到可复放的 ζ 像包围？ | 中点误差加独立导数界控制整盒；点值与37步几何预算分开。最终25项测试已实际通过；四次CLI与四次公开API复放确认三个成功整盒和一个cap18无证书诊断，保留原21项及新增4项缺陷回归的RED/GREEN记录。排零仅是像包围的严格坐标判据，不数零，也不提供原生或物理制备。 | [整盒证明、严格合同、预算与有限复放结果](replay/rational-contour-box/README.md) |

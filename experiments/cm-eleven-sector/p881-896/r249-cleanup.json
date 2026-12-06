@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "removed": [
+    {
+      "name": "r249-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "7898c325ac59da04547f191bb1ff14ae1d6417853348e2d6ee527e7fad36d4b6"
+    },
+    {
+      "name": "r249-block-square",
+      "bytes": 37856,
+      "sha256": "e977fe1eaf3746467f6d1b20c1771b0a76e481a8197664c5662879feb5fd6696"
+    },
+    {
+      "name": "r249-fourth-power",
+      "bytes": 39904,
+      "sha256": "275b2a7a7b091bd63adc5f867b0c2a7d6427b86b1754cf35d46683f4d88d2e37"
+    }
+  ],
+  "rounded_matrices_already_removed": true,
+  "source_receipts_preserved": true,
+  "physical_release_not_inferred_from_apparent_size": true
+}

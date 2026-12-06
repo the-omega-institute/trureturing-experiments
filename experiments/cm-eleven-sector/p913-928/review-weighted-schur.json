@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "assertions": 225498,
+  "exact_two_by_two_matrices": 2197,
+  "weighted_bound_worse": 0,
+  "weighted_bound_better": 1344,
+  "first_worse": null,
+  "first_better": {
+    "R": [
+      [
+        -6,
+        -6
+      ],
+      [
+        -6,
+        -5
+      ]
+    ],
+    "S": [
+      [
+        72,
+        66
+      ],
+      [
+        66,
+        61
+      ]
+    ],
+    "weights": [
+      9,
+      8
+    ],
+    "B0": 276,
+    "Bw": 271
+  },
+  "rational_bilinear_trials": 500,
+  "complex_native_accumulation_trials": 300,
+  "prescribed_weight_counterexample": {
+    "R": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ]
+    ],
+    "S": [
+      [
+        3,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "weights": [
+      2,
+      1,
+      2
+    ],
+    "B0": 8,
+    "Bw": 10
+  },
+  "scalar_gate_cases": 32400,
+  "audited_implementation_sha256": {
+    "r253-fourth-power.cpp": "5c67db6e990e75aaa9f3db9c3cc0ca8a8c9330f8da2f6fc1e1c8173d46611654",
+    "r253-fourth-check.py": "35b08965539fdab5c3bcbf5e660835aa06063061dcbf23b80d84b7823d65f3fa"
+  },
+  "source_sha256": {
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/LinearMap.lean": "8b88e65383029c397906c6029ea3d593502074a222207b13226b6af5b9bf0aba",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Hermitian.lean": "e00ddcb694090426b005a55b7b43c5113e0a777f17dd6df389338b145cb06f6e"
+  },
+  "proof_status": "mathematical review with finite exact diagnostics; not Lean acceptance"
+}

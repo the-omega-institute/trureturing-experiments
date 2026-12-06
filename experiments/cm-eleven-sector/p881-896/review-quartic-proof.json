@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "scope": "Independent proof review of the sign-guarded quartic gate; no carrier receipts, compilation or native numerical replay",
+  "proof": [
+    "Use the Euclidean operator norm. Q Hermitian implies ||Q||^2=||Q^2||. Triangle and scalar homogeneity in Q^2=R/E+U/D^2 give 2D^2||Q||^2 <= 2W||R||+H, with W=D^2/E>0.",
+    "Put d=2k^2-H. Since ||R||>=0, W>0 and d>=0, the inequalities ||R||^2<=B/2 and d^2>=2BW^2 imply (2W||R||)^2<=d^2 and therefore 2W||R||<=d.",
+    "Thus 2D^2||Q||^2<=d+H=2k^2. D>0 and k>=0 permit a second nonnegative square comparison, giving ||Q||<=k/D. This proof uses no square-root function or upward-rounded intermediate r."
+  ],
+  "necessary_boundaries": [
+    "Q Hermitian is essential to replace ||Q^2|| by ||Q||^2. R and U Hermitian are needed by the retained suppliers; the scalar gate itself uses only their already proved norm bounds.",
+    "The sign condition d>=0 must accompany the squared inequality. A true scalar Hermitian counterexample is D=2,E=1,W=4,Q=1/2,R=0,U=1,H=2,B=0,k=0. Q^2=R/E+U/D^2, |U|=H/2, |R|^2=B/2, and 0<=U<W. The squared quartic condition holds, but d=-2 and |Q|>k/D.",
+    "For B=H=0 the least admissible k is zero and Q=0 follows. Do not require a predecessor certificate at k=0. B=0 alone is harmless: admission becomes 2k^2>=H."
+  ],
+  "leastness": "For k>0, require acceptance at k and failure at k-1: 2(k-1)^2<H OR (2(k-1)^2-H)^2<2BW^2. For every j<k, either its d_j is negative, or 0<=d_j<=d_(k-1) and its square is too small. Thus the predicate is monotone on nonnegative integers and this adjacent failure establishes the least k.",
+  "comparison": "Let r>=0 with 2r^2>=B and staged integer k_old with 2k_old^2>=2Wr+H. Then d_old>=2Wr>=0 and d_old^2>=4W^2r^2>=2BW^2. Hence the least quartic k is <= the staged k for the identical B,H,W. This does not compare different matrices, Gamma endpoints or separately minimized bands.",
+  "independent_integer_characterization": "For integer B,H,W>=0, let J=ceil_sqrt(2BW^2). Because d is an integer, d>=0 and d^2>=2BW^2 iff d>=J. Hence k=ceil_sqrt(ceil((H+J)/2)). This provides an independent exact oracle for binary search and handles B=H=0.",
+  "uncompiled_lean_blueprint": {
+    "norm_scope": "open scoped Matrix.Norms.L2Operator; do not use the default entrywise matrix norm",
+    "scalar_target": "a,b,D,W,B,H,k : Real; 0<=a;0<=b;0<D;0<=W;0<=k; 2*D^2*a^2<=2*W*b+H; 2*b^2<=B; 0<=2*k^2-H; 2*B*W^2<=(2*k^2-H)^2; conclude a<=k/D",
+    "scalar_steps": [
+      "Multiply 2*b^2<=B by nonnegative 2*W^2 using mul_le_mul_of_nonneg_left, then normalize with ring/nlinarith only to obtain (2*W*b)^2<=(2*k^2-H)^2.",
+      "Apply (sq_le_sq_0 nonneg_left sign_condition).mp, with the source's exact unicode name sq_le_sq₀, to deduce 2*W*b<=2*k^2-H.",
+      "Combine the norm inequality and this bound. Normalize to (D*a)^2<=k^2, apply sq_le_sq₀ again, and finish using le_div_iff₀ hD and multiplication commutativity. No Real.sqrt lemma is needed."
+    ],
+    "matrix_steps": [
+      "With hQ : Matrix.IsHermitian Q, rewrite Matrix.l2_opNorm_conjTranspose_mul_self Q using hQ.eq to get ||Q*Q||=||Q||*||Q||. Matrix.IsHermitian is defined by Qᴴ=Q and the inspected Matrix.IsHermitian.eq at line 50 supplies hQ.eq.",
+      "Apply norm_add_le and norm_smul to the exact decomposition, positive reciprocal simplification and W=D^2/E. Feed a=||Q|| and b=||R|| to the scalar gate.",
+      "Retained row/column pairing supplies ||U||<=H/2 through ContinuousLinearMap.opNorm_le_of_re_inner_le and Matrix.l2_opNorm_toEuclideanCLM. The R-squared row supplier yields ||R||^2<=B/2 with the same Hermitian identity."
+    ],
+    "source_inspected_apis": [
+      "Mathlib/Analysis/CStarAlgebra/Matrix.lean:210 Matrix.l2_opNorm_conjTranspose_mul_self (A) : ||Aᴴ*A||=||A||*||A||",
+      "Mathlib/Analysis/CStarAlgebra/Matrix.lean:240 Matrix.l2_opNorm_toEuclideanCLM (A)",
+      "Mathlib/Analysis/InnerProductSpace/LinearMap.lean:409 ContinuousLinearMap.opNorm_le_of_re_inner_le",
+      "Mathlib/Algebra/Order/GroupWithZero/Basic.lean:758 sq_le_sq₀ (ha:0<=a) (hb:0<=b) : a^2<=b^2 iff a<=b",
+      "Mathlib/LinearAlgebra/Matrix/Hermitian.lean:45 Matrix.IsHermitian (A) : Prop := Aᴴ=A"
+    ],
+    "compiled": false
+  },
+  "finite_evidence": "review-quartic-diagnostics.json: 32768 small integer cases and 12000 large integer cases; 232613 assertions passed, independently of every live carrier receipt",
+  "publication_boundary": "This validates the general reduction and exact arithmetic admission. It does not certify any original CM carrier, omitted sector, weighted domain, continuous tail, kernel identification or independent RH proof. Main owns those checks."
+}

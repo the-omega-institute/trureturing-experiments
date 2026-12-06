@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "removed": [
+    {
+      "name": "r247-coefficients.npz",
+      "bytes": 15860582,
+      "sha256": "184dd1e8089efbff404aa781fb3b3c99c35d69692d1fdd446dc4d97eac263ee0"
+    },
+    {
+      "name": "r247-block-square",
+      "bytes": 37856,
+      "sha256": "4a9afa84200182a058bcc4e8434c88dedff59226e076a1339ad13cd008bf3813"
+    },
+    {
+      "name": "r247-fourth-power",
+      "bytes": 39904,
+      "sha256": "59b65ee72bd3d4518c3d645ad4acb72db802d4b43e1d23ad8a5b5e5d4eac969d"
+    }
+  ],
+  "rounded_matrices_already_removed": true,
+  "source_receipts_preserved": true,
+  "physical_release_not_inferred_from_apparent_size": true
+}

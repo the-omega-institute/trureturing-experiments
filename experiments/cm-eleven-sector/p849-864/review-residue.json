@@ -1,0 +1,34 @@
+{
+  "status": "accepted_with_stated_scope",
+  "assertions": 34974,
+  "small_matrix_cases": 80,
+  "reviewed_sources": {
+    "hypothesis-contract.json": "963b3a00063d3ff02670223ab6668b3b9afd15d56e9240859e2c698631c5781b",
+    "r245-fourth-power.cpp": "01e4e34889f4be229b4ebb5ed554f14f1eeabd6da73c0c92efd756e7d03f1906",
+    "r245-fourth-check.py": "a5b5bf1f0c339ba6d44bb2b2c933a17311ab7f0283dc03bc5788d9cb5032e27f"
+  },
+  "mathematics": [
+    "S=D^2 Q^2 and W=D^2/E imply Q^2=R/E+U/D^2 exactly.",
+    "Odd componentwise toward-zero truncation preserves Hermitian symmetry; U has real diagonal.",
+    "Each chord2(U_ij)>=2|U_ij|. Hermitian row/column Schur bound gives ||U/D^2||<=max row chord sum/(2D^2).",
+    "Hermitian R and row_sum_abs(R^2)<=r^2 imply ||R||<=r, with no PSD assumption on R.",
+    "Thus ||Q||^2=||Q^2||<=r/E+alpha. Comparison to uniform alpha is a separate exact assertion in the consumer.",
+    "For envelope i=j, all sector orientations occur and only their own row is incremented; for i<j the mirror row is incremented exactly once."
+  ],
+  "integer_range": [
+    "New residues satisfy |component|<W, hence chord ceiling<3W and each full row<3nW<2^63.",
+    "Before remainder multiplication |vr|,|vi|<2^30, giving W*|vr|<2^58; original S intermediates and chord numerators use retained pre-product guard.",
+    "The 8n^2 maxr^2<2^61 guard covers complete R^2 row sums and chord numerators."
+  ],
+  "limits": [
+    "No live norm receipt read; no independent full 5632-dimensional numerical replay.",
+    "No Lean compilation or proof acceptance; no continuous CM supplier rederivation.",
+    "Binary parsers rely on generated bounded scientific inputs and are not hardened for adversarial INT64_MIN payloads."
+  ],
+  "uncompiled_blueprint": [
+    "Prove odd_trunc and integer remainder identity, then Matrix.IsHermitian for R,U.",
+    "Prove exact complex modulus chord bounds by the three supplied homogeneous squared-gap factorizations.",
+    "Prove Hermitian finite-matrix row-norm bound using re-inner quadratic bound and 2ab<=a^2+b^2.",
+    "Apply Matrix.l2_opNorm_conjTranspose_mul_self twice, then triangle inequality to Q^2=R/E+U/D^2."
+  ]
+}

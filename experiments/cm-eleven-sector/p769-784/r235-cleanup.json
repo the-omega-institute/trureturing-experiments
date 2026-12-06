@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "scientific_stages_terminated": true,
+  "removed": [
+    {
+      "name": "r235-coefficients.npz",
+      "logical_bytes": 15860582,
+      "sha256": "5af29b15940e9bca06b37646e71fd8d0c87164e69565f8f20eda37be53d0d0af"
+    },
+    {
+      "name": "r235-block-square",
+      "logical_bytes": 37856,
+      "sha256": "a07c27bdd7ff6bf41ce677d4e58995856417c4ada4af6b1be3d58c22d725dd77"
+    },
+    {
+      "name": "r235-fourth-power",
+      "logical_bytes": 39696,
+      "sha256": "4abfbd9d657c6193cd82ea0266839f5b429cbedfcfcec93e81d1ce5669240c51"
+    }
+  ],
+  "all_rounded_matrices_already_removed": true,
+  "sources_and_compact_receipts_retained_for_archive": true,
+  "owned_bytecode_removed": [],
+  "active_owned_processes": [],
+  "book_check_terminated": true
+}

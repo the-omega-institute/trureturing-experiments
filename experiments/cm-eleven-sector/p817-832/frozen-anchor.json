@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "commit": "63d08100f31ab7d8563971cba7bc4d27c5a48c5f",
+  "lock_sha256": "d5a1b5acb57a6370e62073f2be0821fefdb8689240103914d3b2251e5c80c1ae",
+  "frozen_sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+  "declarations": {
+    "D5/S3/Zeros/GRH.riemannHypothesis": {
+      "declaration_name_key": "ns(n0,17:riemannHypothesis)",
+      "kind": "theorem",
+      "libraries": [
+        "Aesop",
+        "Batteries",
+        "Init",
+        "Lean",
+        "Mathlib",
+        "Std"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
+      "declaration_name_key": "ns(n0,31:LFunction_ne_zero_of_half_lt_re)",
+      "kind": "theorem",
+      "libraries": [
+        "Aesop",
+        "Batteries",
+        "Init",
+        "Lean",
+        "Mathlib",
+        "Std"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re": {
+      "declaration_name_key": "ns(n0,20:LFunction_eq_zero_re)",
+      "kind": "theorem",
+      "libraries": [
+        "Aesop",
+        "Batteries",
+        "Init",
+        "Lean",
+        "Mathlib",
+        "Std"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "kernel_replay": false
+}

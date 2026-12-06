@@ -1,0 +1,9 @@
+{
+  "status": "resolved",
+  "operation": "launch first fixed-threshold computation",
+  "requested_executable": "/opt/homebrew/bin/python3",
+  "actual_error": "FileNotFoundError: [Errno 2] No such file or directory; direct shell exit 127",
+  "native_scientific_stages_started": false,
+  "resolution": "Use existing /opt/homebrew/opt/python@3.12/libexec/bin/python3; thresholds fixed successfully before all new norm computation.",
+  "source_or_contract_changed": false
+}

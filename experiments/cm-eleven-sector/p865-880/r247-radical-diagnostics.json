@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "assertions": 110269,
+  "ceiling_points": 17066,
+  "strict_ceiling_improvements": 13428,
+  "small_matrix_cases": 56,
+  "complete_small_rows": 560,
+  "direct_entries": 8400,
+  "source_sha256": "f12483b32a1a46fcbceb38216801a93b4abe37566fc2fea195ea9de266acb200",
+  "direct_source_sha256": "c3602b2ad677173520004b7cfe58dc79d1ac37f5d366377839f40b180f34d829",
+  "scope": "separate exact finite mathematical diagnostics; no live carrier norms read; not Lean verification"
+}

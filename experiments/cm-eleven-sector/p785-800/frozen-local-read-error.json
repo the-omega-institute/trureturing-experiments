@@ -1,0 +1,9 @@
+{
+  "command": [
+    "git",
+    "show",
+    "056ec8011afd4b7508b40d7639b3b79bea476184:Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json"
+  ],
+  "exit_code": 128,
+  "stderr": "fatal: path 'Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json' exists on disk, but not in '056ec8011afd4b7508b40d7639b3b79bea476184'\n"
+}

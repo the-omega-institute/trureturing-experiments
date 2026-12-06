@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "assertions": 232613,
+  "small_cases": 32768,
+  "large_cases": 12000,
+  "strict_small_improvements": 8965,
+  "first_strict_improvement": {
+    "B": 1,
+    "H": 0,
+    "W": 5,
+    "quartic_root": 2,
+    "staged_root": 3,
+    "intermediate_r": 1
+  },
+  "sign_counterexample": {
+    "D": "2",
+    "E": "1",
+    "W": "4",
+    "Q": "1/2",
+    "R": "0",
+    "U": "1",
+    "H": "2",
+    "B": "0",
+    "k": "0"
+  },
+  "zero_case": "B=H=0 gives least k=0; handle predecessor only when k>0",
+  "source_sha256": "73744ac2435406a6a311cff0d9d0b718822b9dc4bc65073cf626bdad68786199",
+  "source_inspection": {
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/LinearMap.lean": "8b88e65383029c397906c6029ea3d593502074a222207b13226b6af5b9bf0aba",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Algebra/Order/GroupWithZero/Basic.lean": "28c0432242f3766a643689abd852cbf92fee391d314f76815e6977e64854103c",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Hermitian.lean": "e00ddcb694090426b005a55b7b43c5113e0a777f17dd6df389338b145cb06f6e"
+  },
+  "independent_of_carrier_receipts": true,
+  "lean_compiled": false,
+  "seconds": 1.039124
+}

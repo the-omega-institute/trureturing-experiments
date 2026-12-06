@@ -1,0 +1,40 @@
+[
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r264-evidence/r264-block-square.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r264-evidence/r264-block-square"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 7.250048249959946,
+    "source_sha256": "fd5ec0f7441ba453afbd90f3d08e28307162bfe878a6818c505c233050512ddf",
+    "binary_sha256": "20f2b87ede8898f54a30cea8513bd4e7c94ae6f5f2c5e487e384cb512c773d6e"
+  },
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r264-evidence/r264-fourth-power.cpp",
+      "-o",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r264-evidence/r264-fourth-power"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 2.280563083011657,
+    "source_sha256": "08943726cdb4758e82c6a3f73ff2b77e6cb236c2a07ba2d64eaf89a3621c3444",
+    "binary_sha256": "7cbd805cd479d4ae5ae3c55cb0899dd8285d8190f32ed2e124b821d8307c880e"
+  }
+]

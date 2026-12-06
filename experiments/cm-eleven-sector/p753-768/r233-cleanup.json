@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "active_owned_jobs": [],
+  "rounded_matrices_remaining": [],
+  "removed": [
+    {
+      "path": "r233-coefficients.npz",
+      "logical_bytes": 15860582,
+      "sha256": "576df25eca60ad9e67d78504f9b5d7efc48008acd4c3c184bd8719b4f8243ada"
+    },
+    {
+      "path": "r233-block-square",
+      "logical_bytes": 37856,
+      "sha256": "2c03aaf4f185fd59ed60c0f591638a13630966b7d1695b1c043a71f8a95879f2"
+    },
+    {
+      "path": "r233-fourth-power",
+      "logical_bytes": 39696,
+      "sha256": "f6651fd9f2df2d78f71d5bc801b6a5bb97766ad7fdd15a85d8756d59b327eeba"
+    }
+  ],
+  "scientific_evidence_retained": true,
+  "retain_until": "original scientific archive and bilingual publication accepted; then retire rebuildable local duplicates",
+  "core_worktree": "provided clean core retained for continuing lane; no extra worktree created"
+}

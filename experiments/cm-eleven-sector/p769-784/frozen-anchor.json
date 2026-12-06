@@ -1,0 +1,48 @@
+{
+  "repo": "the-omega-institute/trureturing",
+  "branch": "dev",
+  "commit": "aef70aee3cae61b5be270f07b5c4fcf7405f671e",
+  "declarations": {
+    "D5/S3/Zeros/GRH.riemannHypothesis": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 18,
+      "signature": "theorem riemannHypothesis : RiemannHypothesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 22,
+      "signature": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 24,
+      "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "lock_sha256": "d2396946dd2ff9ca0e074dc25c7fa4fe73374d43ea7b80c82e2bff08f999da3e",
+  "kernel_replay": false
+}

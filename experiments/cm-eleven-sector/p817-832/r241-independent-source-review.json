@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "review_kind": "independent mathematical and source inspection; not a complete numerical audit",
+  "reviewer": "codex/cm_source_review",
+  "source_sha256": {
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-coefficients.py": "ca14d2b043079b6ed86d1abffdee8bd97efdf7ffb13b6c2018e0324aee203343",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-block-square.cpp": "3f8bff6e4020be0a791615926f0c5b14aa2b8f934a3c4a8021d359384f2ab5f7",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-square-check.py": "68e0c22ff5e0aedb29a78c196a799aa987a04e86f8fe08cdbbb1e89e34cb3c56",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-power.cpp": "b87a9a0acd2fd94778a13d7304ba62ed286a832d73f333e5160a2fab83907066",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-fourth-check.py": "b7f36982a28278cf244fae8d96c04a93ffda8fb7bc823dbcd1f69926fd1b1ef0",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r241-acceptance.py": "6989e00212d182df3036fad41bb7dce95cc717cf93342170fa25d68f48f92c4b",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r241-evidence/r85-complete-integrals.py": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/notes-r239.md": "a00c06d488adb442bfc139b0b569060ede1dfb6e585513ff86ecf8a25ecac6c3"
+  },
+  "library_sha256": {
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/LinearMap.lean": "8b88e65383029c397906c6029ea3d593502074a222207b13226b6af5b9bf0aba",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean": "0b05add8a4934bc60de8452aa56193d699c28dc80a10e67faaefbf1be069b683",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Hermitian.lean": "6fe06862990b4a3c64722bf1e7f2e36e5f654e7f00b51d052447ace71ada6130"
+  },
+  "findings": [
+    "Both native admission guards, coefficient array carriers and consumer indexes use exactly 817..832; no stale 801..816 boundary remains.",
+    "Finite block-square recurrence is left endpoint q(-i-1)q(j+1) minus right endpoint q(N-1-i)q(j-N+1), in the displayed noncommuting order. q(-d)=q(d)*, and both finite endpoints remain present.",
+    "All three rational chord formulas bound twice the full complex modulus on the exact stated intervals; direct polynomial factorizations and fixed debit/crossing identities pass 9 independent rational assertions.",
+    "Toward-zero component truncation is odd. Hermitian symmetry gives a real scalar diagonal, so (99n-29)/(70E) is valid. R need not be positive semidefinite for the C*-identity.",
+    "The admitted maxq guard implies the later 99*6*512*11*maxq^2<2^63 chord-numerator bound, since the ratio is 594/512<2. Native 128-bit first row sums and 8*n^2*maxr^2<2^61 fourth-row guard cover their stated uses for the generated input contract.",
+    "The fixed p=3 target, full 64-term Gamma head plus positive decreasing-tail integral, all 322 signed terms, primitive corrections and whole-row error factor 44 are retained. Weighted closure requires the same finite Gamma set on each side of the comparison before taking suprema; the prior note states this condition and a valid fixed-component strictness witness.",
+    "Acceptance requires conservative fourth-power success before applying the sharper Hermitian allowance. This is sound but may reject a hypothetical refined-only success; it does not weaken the accepted claim."
+  ],
+  "blueprint": {
+    "status": "uncompiled; no new frozen GID",
+    "improvement": "Use a two-vector unit-sphere Schur estimate instead of a Rayleigh-quotient or eigenvector argument.",
+    "exact_statement": "For alpha>=0, a finite complex matrix F with every absolute row and column sum <=alpha has L2 operator norm <=alpha.",
+    "proof": "For unit x,y, Re< F x,y > <= sum_ij |Fij||xj||yi| <= (1/2)sum_ij |Fij|(|xj|^2+|yi|^2) <= (alpha/2)(||x||^2+||y||^2)=alpha. Column sums follow from |Fij|=|Fji| in the Hermitian application. Apply ContinuousLinearMap.opNorm_le_of_re_inner_le and Matrix.l2_opNorm_toEuclideanCLM. This avoids spectral transfer and proves a more general reusable row-plus-column lemma; Hermitian structure is still used for real diagonals and R^2=R*R.",
+    "source_inspected_interfaces": [
+      "ContinuousLinearMap.opNorm_le_of_re_inner_le (Analysis/InnerProductSpace/LinearMap.lean:409)",
+      "Matrix.l2_opNorm_toEuclideanCLM (Analysis/CStarAlgebra/Matrix.lean:240)",
+      "Matrix.l2_opNorm_conjTranspose_mul_self (Analysis/CStarAlgebra/Matrix.lean:210)",
+      "Matrix.IsHermitian.coe_re_apply_self (Analysis/Matrix/Hermitian.lean:36)"
+    ]
+  },
+  "limitations": [
+    "No Lean compilation or kernel replay.",
+    "No reading live norm outputs or complete independent matrix enumeration.",
+    "No proof of source/basis identification, full transcendental producer soundness, continuous CM tail, kernel identification or corrected 17/2 Schur gap.",
+    "The reviewed parent-source hashes identify the inspected version; future edits require separate reconciliation."
+  ],
+  "independent_rational_checks": "r241-review-algebra.json"
+}

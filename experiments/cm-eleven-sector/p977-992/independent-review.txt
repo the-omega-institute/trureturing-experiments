@@ -1,0 +1,7 @@
+Read-only mathematical review by /root/cm_target_review (no jobs, builds, files or GitHub mutations by reviewer).
+
+Review passed for generated bounded inputs: ordered Toeplitz recurrence retains both endpoints and noncommuting products; odd truncation preserves Hermitian symmetry and exact residue identity; all three rational chord pieces bound twice the complex modulus; row accounting handles diagonal sector blocks; native guards cover ordered products, recurrences, chord numerators, rows and root searches; coefficient-error budget retains slack using sum|a_n|<97; quartic formula computes least admissible integer.
+
+Reviewed refinement: k<raw iff k<=K iff dK>=0 and dK^2>=2B0P^2. Weak equality can yield a strict matching endpoint since K<raw. Scalar equality example D=E=P=1,Q=R=1,H=0,B0=2,L=4,delta=T0=0 is valid. Actual strictly passing receipts remain to be collected by owner; reviewer did not monitor them.
+
+Remaining Lean obligations: coefficient/native-matrix correspondence and complete row suppliers, plus finite algebraic lemmas. Independent product samples are not a second complete numerical replay.
