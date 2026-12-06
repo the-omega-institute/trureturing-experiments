@@ -74,6 +74,33 @@ def replay_instrument(candidate):
     assert np.max(np.abs(replay-candidate)) < 2e-5
 
 
+def replay_measurement(target, damping, candidate, optimum):
+    z = (5+12j)/13
+    psi = np.array([1, z.conjugate(), z.conjugate(), 1])/2
+    effect = np.outer(psi, psi.conj())
+    eye = np.eye(2)
+    x = np.array([[0, 1], [1, 0]])
+    y = np.array([[0, -1j], [1j, 0]])
+    z_pauli = np.diag([1, -1])
+    local_settings = (np.eye(4) + np.kron(x, x)
+                      + 5/13*(np.kron(x, eye) + np.kron(eye, x))
+                      - 12/13*(np.kron(y, z_pauli) + np.kron(z_pauli, y)))
+    assert np.allclose(effect @ effect, effect)
+    assert np.allclose(4*effect, local_settings)
+    for flip in (np.kron(x, eye), np.kron(eye, x)):
+        assert np.allclose(flip @ effect.conj() @ flip, effect)
+    target_prob = np.trace(effect @ (target/4)).real
+    directed_prob = np.trace(effect @ (damping*candidate/4)).real
+    cap = 17/32
+    assert 60**2 + 25**2 == 65**2
+    assert 20**2 + 167**2 == 28289 < 169**2
+    assert np.isclose(target_prob, (114+15*np.sqrt(3))/208)
+    assert directed_prob <= cap + 2e-6
+    assert 1/8 < target_prob-cap <= optimum + 2e-6
+    print(f"three-setting target={target_prob:.7f}, directed cap={cap:.7f}, "
+          f"distance witnessed={target_prob-cap:.7f}")
+
+
 def main():
     # Total factors, trusted final factors, and twice the Ising angle.
     cases = [(.5, 1., .5, 1., pi/6), (.4, .4, .6, .6, pi/4),
@@ -96,6 +123,7 @@ def main():
         if (ra, rb, sa, sb) == (.5, 1., .5, 1.):
             assert value > floor + 0.001
             replay_instrument(candidate)
+            replay_measurement(target, damping, candidate, value)
         print(f"r=({ra:g},{rb:g}) s=({sa:g},{sb:g}) angle={angle:.5f} "
               f"signal bound={floor:.7f}, directed optimum={value:.7f}")
 

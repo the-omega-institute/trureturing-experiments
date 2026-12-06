@@ -41,6 +41,22 @@ Take $r_A=s_A=a$ with $0<a<1$, $r_B=s_B=1$ and $0<S=\sin(2\theta)<1$. Write $C_0
 
 At $a=1/2$ and $\theta=\pi/12$ the lower bound is $1/8$ and the optimum is approximately $0.1431190$. With equal arms $r_A=r_B=0.4$, $s_A=s_B=0.6$, and $\theta=\pi/8$, the same program returns $0.1414214$, agreeing with the lower bound there. These distances describe simulated clock interactions at prescribed couplings. A physical inference about gravity would also need a characterized interaction, noise ordering and exclusion of other carriers.
 
+## A three-setting measurement of the strict gap
+
+At the strict example above prepare $|+\rangle_A|+\rangle_B$ and use the local copy and discard circuits described above. The circuits fix the target and make the test applicable to arbitrary devices in the specified directed class. On the two retained paths use the effect $E=|\psi\rangle\langle\psi|$, where $z=(5+12i)/13$ and $|\psi\rangle=(1,\bar z,\bar z,1)^T/2$. Each local bit flip followed by complex conjugation fixes this effect and the balanced input. Its probability is therefore the same before and after averaging the simulator over the four symmetries.
+
+For the target, $p_T=(114+15\sqrt3)/208$. For a directed simulator the probability reads
+$$
+p=\frac14\left(1+\frac m2+\frac5{13}(y+x/2)+\frac{12}{13}d\right).
+$$
+The last two terms in parentheses equal $[(60,25)\cdot(y+x,d)+(20,167)\cdot(y-x,d)]/208$. The vector lengths are $65$ and $\sqrt{28289}<169$. The two cone constraints and Cauchy–Schwarz bound these terms by $[65(1+m)+169(1-m)]/208=9/8-m/2$. Hence $p\le17/32$. This explicit test witnesses a half-diamond distance of at least $(7+30\sqrt3)/416\simeq0.1417344$, already above $1/8$.
+
+The probability is accessible through three local Pauli setting pairs. With $Y|0\rangle=i|1\rangle$,
+$$
+4E=II+XX+\frac5{13}(XI+IX)-\frac{12}{13}(YZ+ZY).
+$$
+Estimate $XX$ and the two single-site means from the same setting. Use separate trials for $YZ$ and $ZY$. If all five means are simultaneously within $\epsilon$ of their values, the reconstructed probability is within $47\epsilon/52$. At the predicted target value, $\epsilon<(30\sqrt3-45)/376$ preserves the gap above $1/8$. For measured data a lower confidence bound on $p$ above $21/32$ suffices to certify that gap, conditional on the stated device model, calibrated noise and trusted test circuits. No measurement counts enter this replay.
+
 The replay solves the unrestricted directed-symbol trace-norm program using SCS, solves the real cone formula with Clarabel, checks the objective by diagonalization, and reconstructs the four-message instrument for the strict example. Run it from the repository root with Python and CVXPY 1.9.4, NumPy 2.5.5, and SciPy 1.18.1. The strict inequality is analytic. Numerical agreement uses an absolute tolerance of $2\times10^{-6}$.
 
 ~~~sh
