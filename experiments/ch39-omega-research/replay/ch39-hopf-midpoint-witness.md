@@ -1,0 +1,46 @@
+# 用三个中间门检验 Hopf 输运的单比特接口
+
+[第 39 章的数值检验 #8450](https://github.com/the-omega-institute/trureturing-books/issues/8450) 要求比较同一操作下的几何模型和标准量子过程。先输运再沿原路返回的两拍实验可以用带记忆的泡利误差复现。本实验保持正反输运装置固定，在中途加入已知旋转。正向装置只向中间门暴露一个量子比特。门在正向装置之后选定，只作用于这个比特。反向装置没有额外的门选择输入，前后装置可以共用任意量子记忆。[两拍实验](ch39-hopf-holonomy-channel.md) · [标准量子超信道的实现定理](https://arxiv.org/abs/0804.0180)
+
+## 几何模型的结果
+
+对单位四元数输运 $T(q)=LqR^{-1}$，让中间门在代表元上以左乘 $g$ 实现，保留相位直到逆输运。直接代入得到 $T^{-1}(gT(q))=(L^{-1}gL)q$。所以在扣除正向旋转 $L$ 的坐标中，中间门的左乘旋转会完整出现在最终 Hopf 读数。制备时的均匀相位使单拍暴露射线的平均 Bloch 向量收缩 $c$ 倍。选三个门 $I,P,U=(I+iP)/\sqrt2$，其中 $P$ 是任一泡利矩阵。三门在各自目标通道下的层析 Choi 保真度都为 $1$。这里的保真度可由纯态的完备层析数据求得。几何计算本身只涉及单原胞输入和输出。
+
+## 标准量子过程的结果
+
+在同一坐标中，设正向装置的等距表示 $V$ 把输入送入可见的中间比特和记忆，反向装置的等距表示为 $W$。最终环境随后取迹。设
+
+$$A=WV,\qquad B=W(P\otimes I)V,\qquad
+C=W(U\otimes I)V=(A+iB)/\sqrt2.$$
+
+令 $\mathcal E_{\rm mid}$ 为把记忆取迹后测到的中间通道。测量 $P$ 的两个本征态，得到其收缩系数 $c_P=\tfrac12\operatorname{Tr}[P\mathcal E_{\rm mid}(P)]$，它等于归一化 Hilbert–Schmidt 内积 $\langle AP,B\rangle=\tfrac12\operatorname{Tr}[(AP)^\dagger B]$。这个等式使用 $W^\dagger W=I$，对任意记忆维数成立。
+
+若前两种选择的末端通道恰为 $I$ 与 $P$，它们的 Choi 矩阵秩都是一。于是 $A=I\otimes a$、$B=P\otimes b$，其中 $a,b$ 是单位环境向量。前一内积等式给出 $\langle a,b\rangle=c_P\in\mathbb R$。因此
+
+$$C=U\otimes(a+b)/2+U^\dagger\otimes(a-b)/2.$$
+
+两个环境向量正交，平方范数为 $(1+c_P)/2$ 与 $(1-c_P)/2$。取迹后得到两种共轭旋转的概率混合。因为 $\operatorname{Tr}(U^\dagger U^\dagger)=0$，目标 $U$ 的平方 Choi 保真度恰为 $(1+c_P)/2$。保留相同泡利误差标签的标准量子过程达到这个值，也使另外两个门恰好通过校准。
+
+| 三角形 | 单拍 $c_P$ | 几何通道的目标保真度 | 标准量子过程在两门精确校准时的目标保真度 |
+| --- | --- | --- | --- |
+| $1,(3+4i)/5,(3+4j)/5$ | $15/17$ | $1$ | $16/17$ |
+| $1,i,j$ | $0$ | $1$ | $1/2$ |
+
+## 校准误差
+
+设 $I,P$ 两个末端 Choi 保真度分别至少为 $1-\epsilon_0,1-\epsilon_1$，记 $\delta=\sqrt{\epsilon_0}+\sqrt{\epsilon_1}$。使用归一化 Hilbert–Schmidt 范数。把 $A,B$ 正交投影到形如 $I\otimes a,P\otimes b$ 的子空间，得到 $\|a\|,\|b\|\le1$，两项残差分别至多为 $\sqrt{\epsilon_0},\sqrt{\epsilon_1}$。比较 $\langle AP,B\rangle$ 与 $\langle a,b\rangle$ 可得两者之差的绝对值至多为 $\delta$。
+
+将 $C_0=(I\otimes a+iP\otimes b)/\sqrt2$ 投影到形如 $U\otimes d$ 的子空间，投影平方范数为 $\|(a+b)/2\|^2\le (1+c_P+\delta)/2$。同时 $\|C_0\|\le1$ 且 $\|C-C_0\|\le\delta/\sqrt2$。比较两个投影的平方范数，得到
+
+$$F_U\le \frac{1+c_P}{2}+\left(\frac12+\sqrt2\right)\delta+\frac{\delta^2}{2}
+     \le \frac{1+c_P}{2}+2\delta+\frac{\delta^2}{2}.$$
+
+用直角三角形时，若实测 $c_P\le1/100$，并且两个校准保真度各至少为 $399/400$，第三门保真度至多为 $71/100$。门的单比特接口、随机选择和校准范围是物理协议的一部分。台架结果需核对这些条件，并对三个保真度和 $c_P$ 给出实验置信界。
+
+## 复算
+
+~~~sh
+python3 -B experiments/ch39-omega-research/replay/ch39-hopf-midpoint-witness.py
+~~~
+
+程序用有理算术核对两个三角形的几何输运、三个截面门的 Hopf 输出、标准泡利对照的 Choi 保真度与 $71/100$ 的误差界数值。一般量子记忆上界由上面的等距表示推导给出。
