@@ -4,6 +4,8 @@ These programs accompany the book [Geometric Intuition for Quantum Computing](ht
 
 A spherical shell with a single equation of state has two radially stable radii, the same exterior ADM mass, and different central clock rates. The exact replay checks the material law and the conditional two-path clock channel in §39.13. [Bistable shell and central clock](bistable-shell-clock.md)
 
+An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
+
 Most programs use the Python standard library. The certificates that import `flint` use python-flint, and the JavaScript variance certificate runs with Node.js. Keep adjacent programs and data together when reproducing a result.
 
 To reproduce the positive-octant measurement channel using six algebraic directions, run `python3 experiments/quantum-geometry/replay/octant-six-direction-channel.py` with python-flint 0.9.0. Two four-point rules for rational cross moments share two nodes. Mixing their weights gives the uniform octant moments, including the cross moment $2/(3\pi)$. The replay checks all ten normalization, first- and second-moment entries at the reference configuration. It also verifies that on a specified open parameter interval every node stays in the octant and has nonzero latitude derivative. [Octant channel and finite directions](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7438801827)
