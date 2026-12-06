@@ -53,6 +53,7 @@
 | 轴向两末读的对称中心上包络在合流二阶仍锐吗？ | 利用首读超窗候选与反射候选，排除 $a\ge0.974,\gamma\ge0.752$ 的合流锐策略，二阶亏损下界提高至 $45.79536428\ldots$。 | [二阶严格改进复演](replay/native-seam-two-height/native-seam-hopf-log-axial-asymptotic-upper.py)。 |
 | 最大角余量附近可否提前应用公共门提高四读对数保证？ | 416 报告分支及严格门重叠证书在 $[r_*-0.0003,r_*]$ 内允许绝对误差 $1.95r_*$，门可早于输入方向唯一登记。 | [决策树及复演](replay/native-seam-two-height/native-seam-hopf-log-endpoint-four-tree.py)。 |
 | 直接对数三读和四读 Gaussian 频谱成本如何比较？ | 认证方案中三截距使用较少实数读取，四截距在截止下限以外使用较小总截止高度，合流极限下总截止高度及累计零点计数的三/四比为 $6.18266746\ldots$。 | [直接对数频谱成本复演](replay/native-seam-two-height/native-seam-hopf-direct-log-spectral-cost.py)。 |
+| 非负素数幂平滑窗口的最优谱误差首项常数是多少？ | 361 系数傅里叶对偶与 4096 零点分段积分严格给出 $0.9104359<\inf_g A_g<0.92445$。连续傅里叶可积类达到最小值，傅里叶非负光滑子类下确界恰为 1。 | [双侧范数证书](replay/prime-smoothing-sharp-norm-bracket.py)。 |
 | 每次 Gaussian 截距采集需要多少真实读数？ | 在 $z\ge10^8$ 的有效截距窗内，两点载频搭配基三点，11 个实数读取（截止下限处）即可达 $0.0204/z$；纯两点 10 次读取达 $0.027822/z$。 | [载频相位提升及读数成本](replay/native-prime-tail-readout/native-seam-gaussian-carrier-schedule.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
