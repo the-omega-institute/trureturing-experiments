@@ -33,6 +33,12 @@ The endpoint proper masses differ by $4/21$, with different gravitational bindin
 
 To check the whole density interval, set $S=4\pi\sigma=m(1-k^2)^2/4$ and $P=4\pi p=-m_k(1-k^2)^3/(16k)$. The replay proves simultaneous positivity of $S-P,P,-P_k,P_k-S_k$. Thus $S_k<P_k<0$, so $p$ is a single-valued function of $\sigma$, satisfies the strict dominant energy condition and has $0<dp/d\sigma<1$. This derivative gives the local adiabatic squared sound speed in units of $c^2$. At fixed particle number the surface particle density is proportional to $R^{-2}$, giving the same single isentrope. Strict inequalities extend slightly beyond each endpoint by continuity.
 
+Removing the deformation gives an equilibrium continuum of energy one. Direct differentiation of the preceding expressions then gives the reference slope
+$$
+ \frac{dp_0}{d\sigma_0}=\frac{(1-k)(1+2k+3k^2)}{4k^2(1+3k)} .
+$$
+Its numerator is positive on the selected interval. The denominator exceeds it by $15k^3+3k^2-k-1$, an increasing polynomial whose value at $k=1/2$ is $9/8$. The deformation splits this continuum into the two minima while preserving strict material inequalities.
+
 For an exact sign certificate put $k=(a+bx)/(1+x)$. Multiplication by $(1+x)^{16}(1+k)^3k^2$ turns each quantity into a polynomial of degree at most 16 in $x$. Indeed the first factor clears the change of variable, and $(1+k)^3k^2$ clears the denominators of the four expressions in $k$, leaving degree at most 16. Forward differences recover every monomial coefficient from rational values. All coefficients of all four polynomials are positive. This proves the inequalities for $x\ge0$, and the replay evaluates the outer endpoint separately.
 
 ## The measured clock channel
