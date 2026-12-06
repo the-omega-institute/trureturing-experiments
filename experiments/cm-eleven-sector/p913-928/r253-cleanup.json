@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "all_owned_jobs_terminal": true,
+  "removed_regenerable": [
+    {
+      "name": "r253-coefficients.npz",
+      "sha256": "77237cf61a712e78abdd40f1fb0e7e043afb42bd84f77c120498060b42a9801a",
+      "logical_bytes": 15860582
+    },
+    {
+      "name": "r253-block-square",
+      "sha256": "8ad2ffb8dea087eacab73d70186311504ccd6330c258857fab74e5796543ac50",
+      "logical_bytes": 37856
+    },
+    {
+      "name": "r253-fourth-power",
+      "sha256": "5237182da8578dce3df74ad96f791d24d8e61b5f6472d3e67c80950fdf43f8fa",
+      "logical_bytes": 39952
+    },
+    {
+      "name": "claim.txt",
+      "sha256": "d7dd0716eab233f9f915589baaa8a9c61c7eead16312118227d938aa9c4b4e24",
+      "logical_bytes": 1634
+    }
+  ],
+  "rejected_consumed_input_header_hex": "100000000000000000020000000000009103000000000000",
+  "retained": [
+    "exact sources",
+    "original terminal receipts",
+    "first-failure source and traceback",
+    "predecessor snapshots",
+    "research note"
+  ],
+  "retention_end": "next bilingual publication acceptance or explicit supersession",
+  "extra_worktrees_created": 0,
+  "provided_core_worktree_retained_for_next_round": true
+}
