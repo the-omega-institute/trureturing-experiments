@@ -46,3 +46,5 @@ Both metrics give the same central redshift and radial center-echo time for **ev
 Run `python3 experiments/quantum-geometry/redshift-attribution/replay.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1009)
 
 [Two timing measurements with identical radius information](eraser.md) compares coherent frequency feedback and classical time blur using the same shell delays.
+
+An eight-level clock measures seven harmonics of one fluctuating proper time. Their [minimum timing spread and tail fraction](lapse-spread.md) can be compared with an independent lapse calibration.
