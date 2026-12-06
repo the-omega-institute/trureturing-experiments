@@ -1,0 +1,96 @@
+Independent mathematical review of the R282 two-action comparison argument
+
+Scope: read-only review of notes-r282.md through its uncompiled Lean blueprint;
+actual numerical computation and pending book/native results were not reviewed.
+No Lean build, native computation, external API, GitHub action, oracle, or further
+agent was invoked. Only the specified review receipt was written.
+
+Reviewed note SHA-256: 013c677fa02785b2bfb5ab84cff6437e2bf574cc4ee141f5968b8a3fc985ae0d
+Read-back local Mathlib PosDef.lean SHA-256: 5be17f3863e896311a280129ce6fd8e73f48026ab697ce7cc89491afbe90e6a9
+
+Result: the core compression, negative witnesses, comparison-radius bracket,
+finite-band cap, and abstract identical-actions counterexample are mathematically
+correct. Two statement qualifications and one reuse improvement were sent to the
+parent. This is manual review, not Lean/kernel verification or a complete native
+replay. The parent must apply the qualifications and verify numerical receipts.
+
+Required statement qualifications:
+1. State a finite nonempty index set. The maximum H_i and nonempty finite-band
+   minimum otherwise need separate conventions.
+2. With the initially REAL M,H,P,v, G is symmetric REAL and the witness vector
+   need not be rational. Assert integer G/integer coefficients/rational x only
+   after restricting to native integral H,P,v,Mu,Mv (or rational data with
+   explicit denominator clearing). M itself need not be reconstructed or shown
+   integral if the moments are exact native integers.
+
+Checked derivations:
+- z_i=e^2 d_i(n/e), hence G=2P^2 e^4 V^T L(n/e)V, with exactly the stated
+  diagonal and cross factors. The symmetry cross-check sum(Mv)=v^T(Mu) is
+  necessary but does not establish correct native actions by itself.
+- A positive comparison weight implies L PSD by the ground-state identity.
+  Compression is PSD for every V, even if its columns are dependent. A
+  negative compressed energy implies V(a,beta) is nonzero and excludes EVERY
+  positive weight. The vector need not be entrywise positive.
+- The branch witnesses are correct: (1,0) and (0,1) handle negative diagonals;
+  (-B,A) has energy A(AC-B^2); for A=0,B!=0, (-(C+1),2B) has energy -4B^2.
+  A=B=0,C>=0 is correctly accepted. Equality must remain accepted.
+- On nonnegative r above the sign boundary, each d_i grows from a nonnegative
+  value, so every theta_i strictly grows when r grows. Thus the full diagonal
+  increment is positive definite. Closedness of the all-weight feasible set
+  follows from the PREVIOUS weak-feasibility iff PSD theorem, not from projecting
+  an open positive-weight cone. Large r has the unit witness; least radius exists.
+- The compressed lower test is stronger than either one-probe test and requires
+  no additional native action. It is not a complete full-dimensional PSD test.
+- If every carrier has r_minus<r_cmp<=r_plus, the admitted band floor and the
+  separately minimized strict cap have the claimed order. For strictness, choose
+  the carrier minimizing the upper cap; its true comparison floor is strictly
+  smaller. Finiteness/nonemptiness ensures this minimizing carrier exists.
+- The bounds concern only the fixed comparison certificate. They give no lower
+  bound on the true Q norm, no continuous CM target, and no native realization
+  of an abstract counterexample.
+
+Counterexample review:
+The note's original M0=2J, M1=2J+qq^T, q=(1,-2,1), v=(1,2,3),
+Theta=diag(10,4,10) is correct. Both actions match. The compressed matrix is
+[[6,12],[12,44]], determinant120>0; L0 PD follows from
+2*sum(1/theta)=9/10<1, whereas L1_22=-2.
+
+A stronger exact-CM-scalar, integral version was supplied to the parent:
+P=1, r=2, H=(2,4,2), theta=(18,8,18), M0=4J,
+M1=4J+2qq^T=[[6,0,6],[0,12,0],[6,0,6]]. Both give
+Mu=(12,12,12), Mv=(24,24,24). Both compressed matrices are
+[[8,16],[16,68]], determinant288>0. L0 PD follows from
+4*sum(1/theta)=17/18<1, but L1_22=-4. All CM sign guards hold.
+This remains an abstract supplier example, not the fixed native Hermitian R.
+
+Lean reuse finding:
+The inspected local Mathlib file already has
+Matrix.PosSemidef.conjTranspose_mul_mul_same (line315), giving PSD B^H A B
+from PSD A for arbitrary rectangular B. Reuse it for compression.
+Matrix.PosSemidef.dotProduct_mulVec_nonneg (line307) supplies the quadratic
+contradiction, and .of_dotProduct_mulVec_nonneg (line310) supplies converse
+quadratic-form construction where needed. Over Real, star simplifies away.
+No new duplicate general compression theorem is necessary. The actual new
+formal obligations are retained-action entry formulas, the explicit 2x2
+witness branches, positive denominator clearing, and the CM sign hypotheses.
+
+No numerical native matrix, source-line baseline measurement, frozen-GID status,
+book verification result, landing SHA, or independent full RH proof was accepted
+by this review. The pending numerical section must be completed from actual exits.
+
+Follow-up re-read after the parent applied qualifications:
+The finite nonempty index and native integral M,H,v,P assumptions are now explicit.
+The general-real qualification and denominator-clearing limitation are present.
+The integral counterexample now uses P=1,r=2,H=(2,4,2),M0=4J,M1=4J+2qq^T.
+These changes resolve the identified mathematical statement gaps. The blueprint
+reuse change was communicated; the parent was still updating that paragraph at
+the time of this follow-up. The complete final note and numerical section may
+change after this review; this is not a final-candidate source-byte approval.
+
+Actual inspected API source path:
+/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean
+Method: read-only rg at exact lemma names and sed of lines60-69 and294-327.
+This is local source/API inspection. No Lean execution and no heterogeneous or
+oracle review was performed. The independent review here is one same-runtime
+read-only mathematical perspective, not a three-seat consensus.
+Follow-up note SHA-256: 013c677fa02785b2bfb5ab84cff6437e2bf574cc4ee141f5968b8a3fc985ae0d

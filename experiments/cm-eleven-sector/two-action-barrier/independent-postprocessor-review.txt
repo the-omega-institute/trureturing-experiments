@@ -1,0 +1,66 @@
+Independent read-only review of R282 two-action postprocessing
+
+Files:
+- two-action-dual.py SHA-256: 9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa
+- two-action-diagnostics.py SHA-256: 955e984b906e1a8d477c178a4f484406bdd3b94881aed1a5355a6e34f9280502
+
+Scope: mathematical source audit, plus one independent pure-Python small exact
+root calculation. No native scientific job, book job, compiler, GitHub API,
+Lean, oracle, additional agent, or external executable was invoked by the
+calculation. This review does not accept pending full native results.
+
+Result: no mathematical/formula defect found in these postprocessors.
+
+Verified by reading:
+1. moments stores sum(v^j H^k), j,k=0,1,2, and the three M bilinears. The cross
+   term uses sum(Mv)=v^T(Mu), explicitly treated as necessary consistency only.
+2. compression expands (2n^2-He^2)^2 correctly: coefficients 4n^4,-4n^2e^2,e^4.
+   Its M term has exactly the positive scale 2P^2e^4. Tuple order is G00,G01,G11.
+3. admitted requires the sign boundary BEFORE accepting the squared comparison.
+   Above this boundary the full diagonal grows, so all three scalar/compressed
+   gate predicates are monotone. least performs ordinary exact integer bisection
+   and verifies acceptance and previous-grid rejection. The main uses the fixed
+   denominator1024 and an already admitted primal upper root.
+4. negative_coefficients handles all non-PSD two-by-two branches, including zero
+   first pivot, and divides by the common positive gcd only. The energy remains
+   negative after primitive integer reduction.
+5. The rowwise native-vector check uses x=a+beta*v and Mx=a*(M1)+beta*(Mv). It
+   recomputes the full scaled quadratic energy from rows rather than the cached
+   polynomial moments. Equality to the negative two-by-two energy is exact.
+6. The sign-failure branch correctly remains a sign exclusion instead of claiming
+   a negative direction. An accepted compressed form is not labeled full PSD.
+7. Per-carrier lower and upper floors use the SAME stored Gamma_lower, delta,
+   D and single complete crossing debit. The two band minima are computed
+   independently, so different minimizing carriers are allowed. The improvement
+   cap concerns only changing comparison weights with these other suppliers
+   fixed; it is not an upper bound on the true analytic Gamma or true Q energy.
+8. The main matches native/primal carrier ordering and source hash; it checks
+   all16 receipts and all5632 rows per receipt. Those checks bind postprocessing
+   input shape/provenance, not native arithmetic correctness, which remains a
+   separate acceptance obligation. primal.status/pass and the preserved source
+   hash do not replace verification of the original weighted admission rows.
+
+Diagnostic source assessment:
+The prescribed failure branches and singular/sign boundaries are explicit.
+The identical-actions counterexample is tested in the integral CM scalar form.
+The full matrix PSD check independently enumerates ALL principal minors via
+Leibniz determinants. Random direct matrix compression and negative-vector
+energy checks are independent of cached moment expansion. For two dimensions,
+independent columns correctly make compressed/full PSD equivalent. Above-guard
+monotonicity and the two-probe domination of one-probe roots are tested. The
+parent's reported1800 matrices/67696 assertions were not rerun or accepted as
+full native validation by this review.
+
+Independent additional calculation:
+Seed1282,160 symmetric entrywise-nonnegative matrices in dimensions1..4,
+integer positive weights1..6, H in0..7, scale1..3. I reconstructed the FULL
+small scaled matrix z_i^2 delta_ij-2P^2e^4 M_ij, multiplied its two retained
+vectors directly, and exhaustively searched the denominator4 grid0..5.
+All480 independently enumerated unit/diagonal/two-probe least roots matched
+the bisection output. There were640 top-level exact assertions. This calculation
+used only Python integers, local source import, and the standard library; no
+external executable was called by it.
+
+Limitations: this is supporting finite exact arithmetic and same-runtime manual
+review. No Lean/kernel acceptance, full native replay, oracle/heterogeneous
+review, native dimension5632 PSD optimization, or final book/landing approval.

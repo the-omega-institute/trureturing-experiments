@@ -1,0 +1,15 @@
+{
+  "original_inputs": "https://github.com/the-omega-institute/trureturing-experiments/tree/da86851b65dac7b6662f55efa7b9661b5333ea95/experiments/cm-eleven-sector/p1089-1104",
+  "receipts": "r280-fourth-certificates.json",
+  "receipts_sha256": "623ba1d0f32bdc627023005b95875ba7acdba0e0d5656ff80af1e11834ac0bfb",
+  "admitted_roots": "weighted-paired.json",
+  "admitted_roots_sha256": "614388145a5b8c9a5d4f52f9dc71b6a496461b9b205a9a4b6b196955ce632583",
+  "reuse": "Read both complete original files from the immutable input archive; do not regenerate native matrices.",
+  "command": "python3 two-action-dual.py /path/to/p1089-1104/r280-fourth-certificates.json /path/to/p1089-1104/weighted-paired.json result.json",
+  "diagnostics": [
+    "python3 two-action-diagnostics.py",
+    "python3 independent-two-action-check.py"
+  ],
+  "consumer": "Bilingual omega-unification CM endpoint appendix, exact all-weight comparison barrier",
+  "evidence": "Manual ARGUED comparison obstruction; no Lean verification, full native replay or native full PSD solve."
+}

@@ -1,0 +1,163 @@
+# R282: an all-weight obstruction from two retained CM actions
+
+Scope is claimed on books issue #5917, comment 7463085029. The atomic
+hypothesis is that the retained unit and diagonal weighted actions give
+an exact exclusion certificate for EVERY positive comparison weight,
+without reconstructing the whole comparison matrix or rerunning a product.
+The continuation is p=1105,...,1120. This note is explicitly requested,
+outside the book repository. All new mathematics is manual and uncompiled.
+
+The baseline remains Alpoge's proof, lsernau/grh-lean's November 25 compact
+edition (76,149 lines, 794 modules), Brox and Rubinstein. Classical RH and
+Dirichlet GRH have frozen Lean proofs. General Dedekind/Hecke/Artin GRH,
+zero simplicity and an independent complete human proof retain their own
+open obligations. This finite comparison diagnostic settles none of them.
+
+## Exact two-action certificate
+
+On a finite nonempty index set, let M be real, symmetric and entrywise
+nonnegative, H_i>=0, P>0, and
+
+    d_i(r)=2r^2-H_i,   theta_i(r)=d_i(r)^2/(2P^2),
+    L(r)=diag(theta_i(r))-M.
+
+The sign guards r>=0 and d_i(r)>=0 are part of the CM comparison
+certificate. From the preceding ground-state identity, a positive w with
+Mw<=diag(theta)w forces L positive semidefinite. The converse was proved
+constructively in R280; exclusion below only needs necessity.
+
+Let u_i=1, choose a second retained vector v_i>0, and suppose that all
+entries of b=Mu and c=Mv were produced. Symmetry requires the useful
+receipt identity
+
+    sum_i c_i = sum_i v_i b_i.
+
+It is necessary, not sufficient, for correctness of those native actions.
+For the native certificate now assume M,H,v,P are integral, P>0, and
+v_i>0. For rational r=n/e with integers n>=0,e>0, define
+z_i=2n^2-H_i e^2. The two-by-two symmetric integer matrix G=2P^2 e^4 V^T L(n/e)V, V=[u,v], is
+
+    G00=sum_i z_i^2 -2P^2 e^4 sum_i b_i,
+    G01=sum_i z_i^2 v_i -2P^2 e^4 sum_i c_i,
+    G11=sum_i z_i^2 v_i^2 -2P^2 e^4 sum_i v_i c_i.
+
+Therefore every positive comparison weight requires G positive
+semidefinite. If G is not PSD, choose coefficients (a,beta) with negative
+G energy. The explicit rational vector x=a u+beta v has x^T Lx<0,
+which rules out ALL positive weights at that radius. x need not be
+positive. The test is invariant under rescaling v and uses the original
+Euclidean norm. It does not change the global weighted Gamma form domain.
+
+A symmetric two-by-two matrix [[A,B],[B,C]] is PSD exactly when
+A>=0,C>=0,AC-B^2>=0. Negative witnesses are entirely integral:
+
+* A<0: (1,0); C<0: (0,1).
+* A>0 and AC-B^2<0: (-B,A), with energy A(AC-B^2)<0.
+* A=0,B!=0: (-(C+1),2B), with energy -4B^2<0.
+
+For general real matrix data these same formulas give real coefficients;
+rational data need denominator clearing before asserting integral witnesses.
+These branches cover every failure. A=B=0,C>=0 is PSD and must not be
+rejected. A negative energy ensures x!=0 even if u,v are dependent.
+An accepted compression proves only this necessary condition, never
+full feasibility. At a singular compressed boundary retain equality.
+The earlier nonnegative left subeigenvector obstruction excludes STRICT
+row feasibility, but can coexist with weak feasibility at equality.
+Here the strict negativity of quadratic energy excludes even WEAK
+feasibility. Zero energy alone is not such an exclusion.
+
+## Root brackets and remaining headroom
+
+Above the sign boundary r^2>=max_i H_i/2, every theta_i(r) is increasing,
+and for r2>r1 it is strictly increasing in every coordinate. Thus L(r2)
+minus L(r1) is positive definite. The weak all-weight feasible set is
+closed, nonempty at large r, and upward closed by the R280 equivalence.
+It has a least radius r_cmp. A rejected compressed radius r_minus and
+an original admitted positive-weight radius r_plus give
+
+    r_minus < r_cmp <= r_plus.
+
+The lower radius is a bound on the COMPARISON certificate, not a lower
+bound on the true Hermitian Q norm. Absolute-value/chord supplier loss
+can make comparison fail even when the true norm bound holds.
+No failure of one retained weight is described as all-weight failure.
+
+All G entries can be evaluated from nine H-weighted moments and three
+bilinear M moments. Bisection with a fixed denominator (1024 in the
+planned diagnostic) takes no further native matrix action. The two-probe
+lower threshold dominates each one-probe threshold. It is not generally
+exact when the full dimension exceeds two.
+
+After dividing by D=2^20, the possible improvement of the admitted norm
+supplier by arbitrary positive comparison weights is strictly less than
+(r_plus-r_minus)/D. To bound a band, minimize each complete carrier floor
+separately. The accepted lower band floor is min_p(Gamma_p/2-delta-
+r_plus,p/D-loss), whereas the strict comparison-only upper cap is
+min_p(Gamma_p/2-delta-r_minus,p/D-loss). Their minimizing carriers may
+be different. The cap keeps the stored Gamma lower endpoints, delta and
+crossing debit FIXED. It does not cap the true Gamma contribution or the
+true CM energy, nor rule out a better analytic supplier. These are already
+fully debited floors; never add them.
+
+## Exact limitations and counterexamples
+
+With v=(1,2,3), let M0=4J and M1=4J+2q q^T for q=(1,-2,1).
+Both matrices are entrywise nonnegative and symmetric, and both give
+Mu=(12,12,12), Mv=(24,24,24). Take integral P=1,r=2,H=(2,4,2), so all
+sign guards hold and Theta=diag(18,8,18) has exactly the CM scalar form.
+Both unscaled compressed matrices V^T L V are [[8,16],[16,68]], which
+is positive definite (determinant 288). Nevertheless Theta-M0 is
+positive definite (4 sum_i 1/theta_i=17/18<1), while Theta-M1 has
+negative diagonal -4 in coordinate two. The PD claim follows directly
+from weighted Cauchy-Schwarz: x^T L0 x is at least
+(1/18) sum_i theta_i x_i^2>0 for x!=0. The two retained
+actions cannot decide full feasibility. This is an abstract supplier
+counterexample, not a claim of realizing either M as the fixed native
+CM Hermitian matrix's majorant.
+
+For P=1,H=(0,0),M=diag(2,8),v=(1,2), the two vectors span the full space,
+so compressed PSD is exact; the threshold is r=sqrt(2). At M=2I,r=1,
+the compression is zero and equality is accepted. Conversely, for M=0,
+H=(2,2),r=0, the squared comparison is PSD but the sign guard fails.
+Sign failure cannot be repaired by positive squaring.
+
+## Uncompiled Lean blueprint
+
+Reuse Matrix.PosSemidef.conjTranspose_mul_mul_same for compression:
+PSD L implies PSD (V^H L V), for arbitrary rectangular V. Over Real,
+star simplifies away. Matrix.PosSemidef.dotProduct_mulVec_nonneg gives
+the contradiction from a negative quadratic direction. The actual local
+Mathlib PosDef.lean was read back; do not add a duplicate compression
+lemma. Build V from u,v, prove the four retained-action entry formulas,
+and prove the explicit two-by-two negative witnesses by ring normalization
+and sign arithmetic.
+Then invoke the existing ground-state identity for the positive-weight
+necessity. The CM corollary substitutes theta and clears the POSITIVE
+factor 2P^2 e^4, retaining z_i>=0 and the unchanged Hermitian supplier
+argument. A later independent finite-dimensional development can prove
+attainment and monotonicity; no root optimizer or native matrix PSD
+algorithm is claimed by this blueprint.
+
+## Immediate application to the accepted predecessor receipts
+
+The same exact postprocessor was applied to the complete archived R280
+p=1089,...,1104 actions. All sixteen two-probe thresholds strictly improve
+the stronger individual one-probe threshold. The retained weighted band
+floor remains 154035303691019/21504000000000; with all other suppliers fixed,
+EVERY possible positive comparison weighting gives a band floor strictly
+below
+
+    89437807019098603/11010048000000000 < 17/2.
+
+The gap to 17/2 is 4147600980901397/11010048000000000>0. Both minimizing carriers in this
+predecessor application are p=1102, established by separate minimizations,
+not assumed. Remaining weight-only band improvement is strictly less than
+257748883/268435456. This is an obstruction to
+closing the 17/2 target by reweighting THESE fixed comparison suppliers
+alone. It does not obstruct the continuous mathematical target, improve
+or cap the true Gamma diagonal, or produce a negative native CM vector.
+The archived original suppliers have SHA-256
+623ba1d0f32bdc627023005b95875ba7acdba0e0d5656ff80af1e11834ac0bfb; all 87 archive blobs
+match the actual merged #1400 tree at
+da86851b65dac7b6662f55efa7b9661b5333ea95.
+

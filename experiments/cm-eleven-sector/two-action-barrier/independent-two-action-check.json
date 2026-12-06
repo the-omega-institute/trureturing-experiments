@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "seed": 1282,
+  "cases": 160,
+  "exact_assertions": 640,
+  "roots": 480,
+  "source_sha256": "46b4bec664212960f167a0c0405bcd137beb38df8ac250aac626c8beec3cd2c1",
+  "algorithm_sha256": "9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa",
+  "scope": "160 small full matrices; denominator-4 brute-force roots versus retained-action bisection",
+  "dimensions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "denominator": 4,
+  "grid_numerators": [
+    0,
+    20
+  ],
+  "external_executables_called": false,
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "exit_code": 0,
+  "seconds": 1.40588025
+}

@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "matrices": 1800,
+  "full_psd": 1434,
+  "compression_psd": 1443,
+  "negative_witnesses": 357,
+  "compression_only_false_positives": 9,
+  "two_dimensional_equivalences": 353,
+  "exact_assertions": 67696,
+  "seed": 282,
+  "external_executables_called": false,
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "algorithm_sha256": "9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa",
+  "source_sha256": "955e984b906e1a8d477c178a4f484406bdd3b94881aed1a5355a6e34f9280502"
+}
