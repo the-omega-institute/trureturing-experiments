@@ -41,3 +41,5 @@ A rapid clock pulse starts radial motion. The [sudden-loading Ramsey experiment]
 Two clocks coupled to this mode can acquire a conditional phase after their radial trajectories close. The [two-clock pulse experiment](two-clock-phase.md) compares two sign patterns against a reproducible direct interaction.
 
 For several supported shells, two redshift-matched energy transfers have a direct quadratic ADM cross energy set by their shared radial intervals. [Four-level transfer replay](shell-transfer-overlap.md)
+
+Two finite-radius clocks can also infer the energy exchanged by crossing spherical null shells. Holding both shell energies fixed, three arrival times predict the frequency ratio on a fourth run. [Crossing light shells](null-shell-delay.md)
