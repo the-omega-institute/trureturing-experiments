@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "fixtures": 240,
+  "exact_assertions": 57600,
+  "wrong_unconjugated_substitution_detected": 4488,
+  "source_sha256": "fe0bc31aee4811760ec0f628c09977fb9ca60e81d129fa9a86c720a82e887a0d",
+  "Lean_verified": false,
+  "independent_full_replay": false
+}

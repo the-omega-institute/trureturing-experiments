@@ -1,0 +1,128 @@
+# R266: complete CM blocks 993–1008 and reuse of the frozen quadratic row estimate
+
+This is a manual finite-certificate research result for the existing bilingual unnumbered CM appendices. It is not a new Lean theorem, a full independent numerical replay or a complete independent RH proof. Scope was claimed on books issue #5917 before computation; no Lean was written in the book repository.
+
+## Fixed objects and exact finite certificate
+
+Retain all 322 signed arithmetic terms, primitive corrections at 25, 625 and 15625, sectors -5,...,5, 512 envelope cells, both zero-extended finite endpoints and the original order of sector products. Every matching matrix has dimension 5632. No CM or RH zero-location hypothesis enters this computation.
+
+Set D=2^20, E=4096, P=D^2/E=2^28 and delta=58443/524288. For Hermitian Q, let A=DQ, R=trunc(E Q^2) componentwise toward zero and U=A^2-P R. Then D^2 Q^2=P R+U exactly. Odd truncation preserves conjugation, making R and U Hermitian; R need not be positive semidefinite.
+
+For A[i,j]=q[j-i], q[-d]=q[d]^H, the first-square recurrence is
+
+    (A^2)[i+1,j+1]-(A^2)[i,j]
+      = q[-i-1] q[j+1] - q[N-1-i] q[-(N-1-j)].
+
+Reindex the defining finite sum by k -> k+1. The added k=-1 term and removed k=N-1 term give these two endpoint corrections. No sector matrices commute. Retain every scalar entry of every sector block.
+
+For x=max(|Re z|,|Im z|), y=min(|Re z|,|Im z|), upward ceilings of these rational chords bound 2|z|:
+
+    2x+2y/5                 when 12y<=5x;
+    (7x+4y)/4              when 5x<=12y and 4y<=3x;
+    (53x+46y)/35           when 3x<=4y.
+
+Convexity of sqrt(1+t^2), with upper endpoint values 1,13/12,5/4,99/70, proves the bounds; the zero entry is covered directly. Let B0 be the maximum complete row total bounding twice the complex modulus of R^2, and H the maximum complete residue-row total bounding twice the modulus of U.
+
+The unchanged matching target is T0=2057305236341/409600000000, supplied by the accepted p=3 endpoint. For each complete Gamma lower endpoint L, put raw=D*(L/2-delta-T0), K=ceil(raw)-1 and d_target=2K^2-H. Check K>=0, K<raw<=K+1 and d_target>=0 before squaring. The weak row gate is
+
+    d_target^2 >= 2P^2 * sum_j upper_ij
+
+for every scalar row. Equivalently, because row sums are integers, every row is at most J=floor(d_target^2/(2P^2)). The exact integer-capacity test keeps equality cases. For the least nonnegative k satisfying d=2k^2-H>=0 and d^2>=2B0P^2,
+
+    k<raw  iff  k<=K  iff  d_target>=0 and B0<=J.
+
+Monotonicity of the admissibility predicate on its nonnegative branch and eventual admissibility prove this equivalence. A sign guard is essential. Weak quartic equality can retain a strict matching margin, because K lies strictly below raw. This characterizes the endpoint of this particular supplier, rather than the true operator norm or the existence of a negative vector.
+
+## Reuse of an existing frozen analytic theorem
+
+The existing frozen complex quadratic row theorem supplies the analytic matrix estimate; a new bilinear Schur theorem is unnecessary for these Hermitian objects.
+
+Let Q and R be finite Hermitian complex matrices, D,P>0, H,B>=0, and U=D^2 Q^2-P R. Suppose every row of R^2 has absolute sum <=B/2 and every row of U has absolute sum <=H/2. For k>=0 put d=2k^2-H. If d>=0 and d^2>=2BP^2, then ||Q||<=k/D.
+
+Use D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows with weight=p=1, a_i=conj(x_i), K=R^2 and eta=B/2. Hermitian R makes R^2 Hermitian, giving the required norm symmetry. Commuting only scalar complex entries rewrites the controlled sum as x^*R^2 x=||Rx||^2, so 2||Rx||^2<=B||x||^2. There is no commutation of sector matrices.
+
+Consequently (2P||Rx||)^2<=2BP^2||x||^2<=d^2||x||^2. Every factor on the compared unsquared sides is nonnegative; hence 2P||Rx||<=d||x||. Cauchy-Schwarz gives 2P Re(x^*Rx)<=d||x||^2.
+
+Apply the same frozen theorem to K=U and eta=H/2. Q^2, R and U are Hermitian, so norm symmetry holds and 2|x^*Ux|<=H||x||^2. Taking real quadratic forms in D^2Q^2=PR+U gives
+
+  2D^2||Qx||^2
+     = 2P Re(x^*Rx)+2 Re(x^*Ux)
+     <= (d+H)||x||^2
+     = 2k^2||x||^2.
+
+Nonnegative square comparison yields ||Qx||<=(k/D)||x||, including x=0. Apply ContinuousLinearMap.opNorm_le_bound with nonnegative bound k/D, then Matrix.l2_opNorm_toEuclideanCLM under the explicitly selected Matrix.Norms.L2Operator scope. R itself need not be positive semidefinite. No separate opNorm bound for U and no new two-unit-vector bilinear Schur lemma are needed.
+
+The existing theorem bounds sum (a_i conj(a_j))K_ij. The conjugated substitution a_i=conj(x_i), not a_i=x_i, gives the conventional x^*Kx orientation. Preserve this substitution in any Lean implementation. Mathlib's inner product is conjugate-linear in the first argument.
+
+For the actual supplier use D=2^20, P=2^28, U=A^2-PR with A=DQ, B=B0 and H the complete row ceiling of twice the complex residue modulus. The native fourth-row and residue-row suppliers, the rational complex chords, coefficient enclosure, Hermitian truncation and ordered finite endpoint recurrence remain substantive obligations; citing this frozen analytic theorem does not certify them.
+
+The exact integer capacity is J=floor((2K^2-H)^2/(2P^2)), where K=ceil(raw)-1. For K>=0 and 2K^2-H>=0, B0<=J is equivalent to the weak quartic gate. Integer division preserves equality and avoids replacing the supplier's actual weak test by a stricter row-slack test. A failure is a failure of this supplier, not a negative vector for the actual CM form.
+
+## Exact new endpoints and preserved conclusions
+
+All sixteen original unweighted fourth-power bounds pass the unchanged target with weight one (m=1); all sixteen first-square bounds miss it. No diagonal or shifted weights were computed.
+
+| p | L | C | B0 | H | least k | target K |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 993 | 21556261523/500000000 | 10800635/1048576 | 354211345453 | 2348601455604 | 10683749 | 17219791 |
+| 994 | 43114536131/1000000000 | 11086307/1048576 | 394091693542 | 2340186432080 | 10969421 | 17220846 |
+| 995 | 5389568399/125000000 | 11310245/1048576 | 427612779442 | 2337734471518 | 11193359 | 17221900 |
+| 996 | 43118556233/1000000000 | 10858253/1048576 | 362025879113 | 2338886552666 | 10741367 | 17222954 |
+| 997 | 21560281629/500000000 | 11083145/1048576 | 393633875869 | 2339948345826 | 10966259 | 17224006 |
+| 998 | 4312256827/100000000 | 10979681/1048576 | 378844194220 | 2340177035589 | 10862795 | 17225057 |
+| 999 | 1724982851/40000000 | 2742867/262144 | 377705496837 | 2334876616639 | 10854582 | 17226107 |
+| 1000 | 10781643069/250000000 | 10929675/1048576 | 371838045089 | 2343025493885 | 10812789 | 17227156 |
+| 1001 | 10782142819/250000000 | 10879913/1048576 | 364974062866 | 2342261559179 | 10763027 | 17228204 |
+| 1002 | 43130568281/1000000000 | 11116511/1048576 | 398524555026 | 2330714552505 | 10999625 | 17229251 |
+| 1003 | 21566281647/500000000 | 5464265/524288 | 371685323498 | 2341053521476 | 10811644 | 17230297 |
+| 1004 | 21567278159/500000000 | 5466925/524288 | 372382773918 | 2354138483624 | 10816964 | 17231342 |
+| 1005 | 43136547359/1000000000 | 1374491/131072 | 381130467227 | 2342649144704 | 10879042 | 17232386 |
+| 1006 | 43138536419/1000000000 | 10878713/1048576 | 364829381061 | 2336078968403 | 10761827 | 17233429 |
+| 1007 | 43140523503/1000000000 | 171455/16384 | 377935077236 | 2335677900663 | 10856234 | 17234471 |
+| 1008 | 8628501723/200000000 | 5416777/524288 | 358659735961 | 2343278333266 | 10716668 | 17235512 |
+
+The new-band minimum is p=995, matching endpoint 22061022058983/2048000000000. After one complete crossing debit ell=1435648021/344064000, its signed-band floor is 283825460613643/43008000000000 > 659/100, with exact margin 402740613643/43008000000000. Its 32 signed carriers span dimension 180224.
+
+All 991 predecessor endpoint pairs and all 74 predecessor interval conclusions are preserved. Appending sixteen pairs gives 1007 pairs p=2,...,1008. The minimum remains exactly (T0,p=3), so the 11342848-dimensional signed prefix 2<=|p|<=1008 retains floor 7312209438161/8601600000000 >17/20. Adding the two unit carriers gives dimension 11354112 and retains their original common >-4/25 bound. This does not prove positivity of that enlarged band.
+
+The earlier weighted p=945,...,960 floor 42512122945331/5376000000000 >79/10 and p=977,...,992 floor 69788267720557/10752000000000 >649/100 remain intact. New certificate floors do not replace stronger historical subbands or imply monotonicity in p. There remain 148991 unresolved positive blocks p=1009,...,149999.
+
+The complete Gamma lower bound retains the first 64 positive terms and the full logarithmic integral tail at t=327680p<pT. Twelve positive rational logarithm terms yield the endpoint rounded downward at denominator 10^9. A separate fifty-term rational enclosure with explicit positive remainder verifies every Gamma endpoint. Gamma growth alone does not identify the minimizing arithmetic carrier.
+
+Conjugation preserves the balanced sectors and the complete forms, so each positive-carrier bound also applies to its negative carrier. The complete crossing loss is charged once on the whole signed subspace. The low/high carrier union keeps its previous >-3 result on the exact Gamma-weighted form domain. Finite carrier sums remain a form core; bare L2 convergence does not establish weighted summability. The other 1013 phase sectors, full continuous tail and finite-rank-corrected 17/2 Schur gap remain unresolved.
+
+## Scientific evidence, scope and upstream Lean blueprint
+
+Native production covers all 90112 fourth-power scalar rows and 253800448 upper-triangle entries. Arbitrary-precision calculations separately check 9680 first-square entries and 80 fourth-power entries, including both finite endpoints and interior positions. These samples are not a full independent numerical replay. Reconciliation checks every original target row, adjacent integer root, Gamma endpoint, cumulative endpoint and historical conclusion.
+
+All actual maxima are checked before native products and recurrence updates. First-square row accumulators use signed 128-bit integers. The fourth-power bound 8*n^2*maxr^2<2^61 covers complete row totals; 99*6*n*maxr^2<2^63 covers chord numerators. Residue coordinates remain below P and complete chord rows below 3*n*P. Quartic and capacity comparisons use arbitrary-precision integers. There is no FFT, eigenvalue acceptance, rounded rescaling or measured speedup claim.
+
+The integer-capacity diagnostic ran 127680 exact cases, including 180 weak equalities and 5730 sign-guard rejections. The reused Hermitian route ran 57600 exact assertions over 240 Gaussian-integer fixtures, detecting 4488 wrong unconjugated substitutions. These are finite algebra diagnostics, not a proof of universal correctness.
+
+An upstream formalization can reuse the already frozen norm_complex_quadratic_le_scaled_rows with a_i=conj(x_i), rather than add a bilinear Schur theorem. Remaining Lean obligations are the exact chord inequalities; conjugation-compatible truncation and the ordered finite endpoint recurrence; the algebraic quadratic-form identities and sign-guarded root/capacity comparisons; and formal suppliers for the actual interval coefficients and every complete row. Matrix.Norms.L2Operator must be selected explicitly. Matrix.l2_opNorm_toEuclideanCLM and ContinuousLinearMap.opNorm_le_bound are inspected existing interfaces. Native receipts and the frozen RH theorem cannot substitute for missing finite-matrix suppliers.
+
+## Fixed provenance and actual verification
+
+The SOTA anchor remains lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207: grh-compact has 76149 code lines and 794 modules (November 25, 2026), alongside the existing Brox/Rubinstein simplification references. Actual book lock: trureturing@92c40adf76a5db876f5ffca63c83e43217313c2e. Immutable readback confirms the unchanged complete frozen RH/Dirichlet-GRH state and the terminal theorem records riemannHypothesis, LFunction_eq_zero_re and LFunction_ne_zero_of_half_lt_re. Their recorded axioms are Classical.choice, Quot.sound and propext. General Dedekind/Hecke/Artin GRH, zero simplicity and an independent complete human-readable proof remain distinct outstanding obligations.
+
+The reused scaled-row theorem's source and frozen state were also read at that exact lock and match the inspected local bytes. Its frozen record has kind theorem; this does not grant kernel acceptance to the new finite data.
+
+The fixed local book baseline is f17d93f9c6eafbe23949fc5e70321972d5db1efc on docs/rh-ar-rh11-r266-1206-144156, containing 975 pairs through p=976 and 72 interval conclusions. The distinct preserved #8338 candidate is 9cf594d150190e0c3985c3f0fa1b1817298c6b08, containing 991 pairs through p=992 and 74 conclusions. All four immutable candidate appendix files match the R265 publication Guard. Both manuscript versions are reconciled separately; the local book check covers only the fixed local bytes.
+
+Actual verification:
+
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -u r266-evidence/r266-compute-run.py: both native compilations and all three scientific stages exited 0. Scientific elapsed time 1594.468 seconds; maximum child RSS 364986368 bytes.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r266-evidence/reconcile-certificates.py: exit 0; every new endpoint, target row and historical conclusion reconciles.
+- ./tbook check --book omega-unification: exit 0 in 1492.634 seconds; all 427 captured inputs are unchanged. The original summary is check: 1 book(s), 0 error(s), 6 warning(s), all in unchanged heading and cross-book-link locations; stderr is empty. Original stdout/stderr and the actual exit receipt are preserved. No heavy local publication build ran.
+
+trureturing-books #8338: OPEN; merge None; nonpassing or unfinished checks [('Native file checks / Book checks', 'COMPLETED', 'FAILURE'), ('Native file checks / check', 'COMPLETED', 'FAILURE'), ('check', 'COMPLETED', 'FAILURE')]. 
+
+trureturing-experiments #1074: MERGED; merge {'oid': '80b29190ed1f11b709f33ccdf9f420552d0508ae'}; nonpassing or unfinished checks []. Immutable landed bytes match the preserved candidate. 
+
+The original #8338 native judge failed with E_BRANCH_STALE (behind=5; age_ns=8000000000). One expected-head-guarded GitHub update-branch operation produced 0ac229d2a4a219a63e485b8d7d7d08f987029a40; all four mathematical appendix files match the original checked publication candidate byte for byte. This branch update changes CI inputs and requires its own acceptance; the fixed local book check is not evidence for the updated merge tree. The second native job also failed E_BRANCH_STALE, now behind=11 and age_ns=1172000000000. Both original failures, the expected-head request, admission receipt and preservation checks are retained. The managed template-policy issue is https://github.com/the-omega-institute/trureturing-books-template/issues/365; #8338 remains open and unmerged. No gate was bypassed.
+
+Independent mathematical review status: received. The Pro reviewer confirmed the analytic implication, conjugated substitution and all sign guards without substantive corrections. The original streamed response and observed gpt_6_pro/pro metadata are preserved; it is not a Lean or numerical replay.
+
+All owned scientific and scoped-check jobs have ended. Per-carrier matrices and native binaries are removed after result collection. The single continuing worktree remains clean and is reused. Exact sources, coefficient input, original streams, requested note and receipts remain in persistent lane storage until archive/publication acceptance supersedes this recovery checkpoint; no extra worktree or donor was created. Other owners' files and running jobs were untouched.
+
+Next round: resolve the managed freshness policy tracked in https://github.com/the-omega-institute/trureturing-books-template/issues/365 and complete #8338 acceptance before another publication PR, then synchronize main containing its accepted candidate, archive R266 originals, and publish all sixteen pairs and the shorter frozen-row proof route bilingually in the existing CM appendices. Preserve all 991 prior pairs, 74 prior conclusions, all historical floors, current SOTA/open boundaries, norm suppliers, full Gamma tails, signed arithmetic terms, ordered products, both endpoints, integer guards, exact weighted form domain and one crossing debit. Keep pages within 1000 lines; use the existing endpoint appendix for data and fuse the shorter proof into the existing argument.

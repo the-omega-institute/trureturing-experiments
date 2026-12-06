@@ -1,0 +1,80 @@
+Verdict: the argument is mathematically correctThe finite-dimensional implication is valid under the stated hypotheses. Both applications of the frozen complex quadratic row theorem are legitimate. The conjugation convention is correct, all sign conditions are accounted for, and no separate bilinear Schur estimate or operator-norm estimate for  $U$  is necessary.There are no substantive mathematical corrections required. I would retain the proof with the following explicit audit details.1. Coefficient conjugation: correctThe imported theorem controls
+$$\left|\sum_{i,j}a_i\overline{a_j}K_{ij}\right|.$$
+Mathlib's inner product is conjugate-linear in the first argument. Therefore, for the conventional quadratic form
+$$\langle x,Kx\rangle
+=\sum_{i,j}\overline{x_i}K_{ij}x_j,$$
+the correct substitution is
+$$\boxed{a_i=\overline{x_i}.}$$
+Indeed,
+$$a_i\overline{a_j}K_{ij}
+=\overline{x_i}x_jK_{ij}.$$
+Thus the theorem gives precisely the desired quadratic-form estimate, without transposing  $K$  or assuming a different inner-product convention.This substitution must be preserved in Lean.2. First application: the  $R^2$  estimateSince  $R=R^*$ ,
+$$(R^2)^*=R^2.$$
+Consequently,
+$$\| (R^2)_{ij}\|=\|(R^2)_{ji}\|.$$
+The row hypothesis supplies the theorem's condition with
+$$p_i=w_i=1,\qquad \eta=B/2.$$
+Hence
+$$|\langle x,R^2x\rangle|
+\leq \frac B2\|x\|^2.$$
+Crucially, Hermiticity gives
+$$\langle x,R^2x\rangle
+=\langle Rx,Rx\rangle
+=\|Rx\|^2.$$
+Therefore,
+$$\boxed{2\|Rx\|^2\leq B\|x\|^2.}$$
+No positive-semidefinite assumption on  $R$  is being made. Positivity comes from  $R^2=R^*R$ .3. Unsquaring and the signed linear contributionMultiplying the preceding inequality by  $2P^2$ ,
+$$(2P\|Rx\|)^2
+\leq 2BP^2\|x\|^2
+\leq d^2\|x\|^2.$$
+Both sides before squaring are nonnegative: $P>0$ ;norms are nonnegative; $d\geq0$ .Thus
+$$2P\|Rx\|\leq d\|x\|.$$
+Cauchy–Schwarz then gives
+$$\begin{aligned}
+2P\operatorname{Re}\langle x,Rx\rangle
+&\leq 2P|\langle x,Rx\rangle|\\
+&\leq 2P\|x\|\|Rx\|\\
+&\leq d\|x\|^2.
+\end{aligned}$$
+The sign is correct. In particular, this argument does not require  $R$  to be positive semidefinite.4. Second application: the  $U$  estimateBecause  $Q,R$  are Hermitian and  $D,P$  are real,
+$$U=D^2Q^2-PR$$
+is Hermitian.Thus its entrywise norm symmetry follows from
+$$U_{ji}=\overline{U_{ij}}.$$
+The second application of the same theorem, with  $\eta=H/2$ , yields
+$$\boxed{2|\langle x,Ux\rangle|
+\leq H\|x\|^2.}$$
+In particular,
+$$2\operatorname{Re}\langle x,Ux\rangle
+\leq H\|x\|^2.$$
+Also, Hermiticity of  $Q$  gives
+$$\langle x,Q^2x\rangle=\|Qx\|^2.$$
+Taking real quadratic forms in
+$$D^2Q^2=PR+U$$
+therefore gives
+$$\begin{aligned}
+2D^2\|Qx\|^2
+&=2P\operatorname{Re}\langle x,Rx\rangle
+  +2\operatorname{Re}\langle x,Ux\rangle\\
+&\leq(d+H)\|x\|^2\\
+&=2k^2\|x\|^2.
+\end{aligned}$$
+Since  $D>0$ ,  $k\geq0$ , and norms are nonnegative,
+$$\boxed{\|Qx\|\leq\frac{k}{D}\|x\|.}$$
+This also covers  $x=0$ .5. Does the quadratic theorem eliminate the bilinear estimate?YesThis is an important distinction.The quadratic theorem directly controls the diagonal Hermitian quadratic forms needed in both applications:
+$$|\langle x,R^2x\rangle|,
+\qquad
+|\langle x,Ux\rangle|.$$
+The proof never requires an estimate of the form
+$$|\langle x,Ky\rangle|
+\leq C\|x\|\|y\|$$
+for independent vectors  $x,y$ .Nor does it require bounding  $\|U\|_{\mathrm{op}}$  separately.The operator conclusion follows from the already established uniform vector inequality. Polarization or a two-unit-vector bilinear Schur theorem would add unnecessary machinery.6. Operator norm and integer capacityThe final Lean route is mathematically appropriate:Establish the pointwise bound for arbitrary  $x$ .Apply ContinuousLinearMap.opNorm_le_bound, supplying the nonnegative bound  $k/D$ .Convert the matrix  $L^2$  operator norm using Matrix.l2_opNorm_toEuclideanCLM under the explicitly selected Matrix.Norms.L2Operator scope.The scope qualification matters: the intended operator norm must be the Euclidean  $L^2$  operator norm, not an unrelated matrix norm.For the integer capacity, put
+$$J=\left\lfloor
+\frac{(2K^2-H)^2}{2P^2}
+\right\rfloor.$$
+Provided  $K\geq0$ ,  $2K^2-H\geq0$ , and  $B_0$  is a nonnegative integer,
+$$\boxed{
+B_0\leq J
+\iff
+2B_0P^2\leq(2K^2-H)^2.
+}$$
+This preserves the weak inequality, including equality. Integer division is therefore preferable to introducing an artificial strict row-slack condition.Final assessmentAudit itemVerdictConjugated substitution  $a_i=\overline{x_i}$ CorrectHermiticity of  $R^2$ CorrectIdentification with  $\|Rx\|^2$ CorrectUnsquaring under  $d\geq0$ CorrectCauchy–Schwarz signed contributionCorrectHermiticity of  $U$ CorrectSecond quadratic-form applicationCorrectFinal coefficient  $d+H=2k^2$ CorrectOperator-norm conclusionCorrect, with specified norm scopeInteger capacity and weak gateCorrectSeparate bilinear Schur theoremUnnecessaryOne important boundary on the conclusion: this establishes the analytic matrix implication, not the actual arithmetic supplier.The following remain independent substantive obligations:Native fourth-row supplier and residue-row supplier.Rational complex chord estimates and coefficient enclosure.Hermitian truncation.Ordered finite endpoint recurrence.Verification that the actual complete row ceilings satisfy the hypotheses, including the weak quartic gate.In particular, a failure of the proposed capacity gate would show that this supplier cannot certify the desired bound; it would not establish a negative direction for the actual CM form.Recommendation: retain the frozen quadratic theorem as the sole analytic row-bound interface. Preserve the conjugated substitution explicitly, and avoid introducing a separate bilinear Schur theorem or an operator-norm bound for  $U$ . This is a valid and strictly leaner proof architecture.No Lean compilation or numerical matrix replay is claimed here.
