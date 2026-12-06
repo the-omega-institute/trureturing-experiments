@@ -266,6 +266,8 @@ For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first t
 
 [Eight shell radii and a clock revival](world-operator-shell-clock.md) realizes the eight path coherences using equal-ADM radial equilibria and tests an independent prediction at eight times the calibration interval.
 
+[Clock shifts and a radar geometry check](redshift-attribution/README.md) replays fourteen published strontium runs and computes how a same-run radius readout affects the shell–clock entanglement test.
+
 [Reconstructing a spherical clock rate](clock-rate-tomography/README.md) uses the energy dependence of massive flight times at fixed detector endpoints.
 
 ## Entanglement at a fixed §39.13 world-operator budget
