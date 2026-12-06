@@ -41,3 +41,17 @@ The linear positive-distribution bound applies to the inferred four quadratures.
 An optical realization needs a coherent reference arm, transparent shell, calibrated central reflection, negligible frequency-dependent propagation bias, and pulse duration compatible with both path overlap and angular timing. At $h=10^{-19}$ the larger carrier has energy at infinity $h\varpi\sqrt{f(b)}\simeq1.32\times10^{-14}$ in empty-shell mass units. The interferometer's own gravity, momentum exchange, material scattering and the reflector's mass require bounds. The derivation treats the ray as a probe and promotes its measured first-order phase to a linear coupling to the radial operator. An unknown setting-dependent force or optical response can invalidate the inference. The score tests a nonclassical radial state of the gravitating source through a relational light-travel time. Independent field degrees of freedom and a quantum law for the spacetime metric remain additional physical questions.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/radial_echo_phase.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1333)
+
+## Gravity dependence and absolute scale
+
+For a transparent shell, fixed center and fixed detector, the flat-spacetime echo is $2b/c$ at every radius. Restoring $m=GM_0/c^2$ in the weak-field, slow-motion static response gives $\partial_R\tau=-4m/(Rc)+O((m/R)^2/c)$ at fixed $R,b$. This gives a gravity-dependent calibration for a transparent shell. A moving material reflector or a radius-dependent refractive delay would require separate optical modeling.
+
+The illustrative dimensionless parameters describe an extremely compact source. With $h=\hbar c/(GM_0^2)=10^{-19}$ its mass is about 68.8 kg and its equilibrium areal radius is $1.62\times10^{-25}$ m. The detector-frame carrier energies in the two settings are approximately 67 and 94 kJ **per quantum**. The echo calculation uses geometrical optics and an ideal reflector at those wavelengths. The model supplies neither such an apparatus nor its material properties.
+
+Simply scaling up all masses and radii at fixed compactness, dimensionless inertia $I$ and radial frequency $\Omega$ does not lower these carrier energies. In seconds the delay per zero-point width is
+$$
+ \left|D\right|\frac{GM_0}{c^3}\sqrt{\frac{h}{2I\Omega}}
+ =\frac{|D|}{\sqrt{2I\Omega}}\sqrt{\frac{\hbar G}{c^5}}
+ \simeq 2.75\times 10^{-39}\ {\rm s}.
+$$
+The required local angular frequency is the specified $|\xi|$ divided by this delay. Changing the mechanical susceptibility or the interaction protocol would require a new calibration. [CODATA constants](https://physics.nist.gov/cuu/Constants/)
