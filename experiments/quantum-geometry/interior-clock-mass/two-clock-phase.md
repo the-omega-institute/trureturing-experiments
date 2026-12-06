@@ -42,3 +42,5 @@ If the direct waveform changes with the chosen sequence, the residual is bounded
 Run `python3 experiments/quantum-geometry/interior-clock-mass/two_clock_phase.py` from the repository root. It reconstructs the two conditional phasors from the modeled binary probabilities, compares the four driven trajectories against the independent double-sum formula, and tests a common direct waveform and a sequence-dependent counterexample. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1046)
 
 [The finite-time limit for a closed harmonic mediator](closed-force.md) bounds the conditional phase over all passive normal frequencies and bounded modulations, with a one-period protocol attaining the limit.
+
+A [four-branch redshift and joint-pinching experiment](four-branch-pinching.md) gives an exact integer-seed example in which two channels with the same single-clock calibration predict different two-clock entanglement.
