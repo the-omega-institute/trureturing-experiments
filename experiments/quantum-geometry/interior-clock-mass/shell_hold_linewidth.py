@@ -79,6 +79,8 @@ def main():
         count += 1
     assert worst < 1e-14
     q_nec = critical_ratio(lambda q: pinch*best_damped_sine(q)**2-b/(1-b))
+    q_cold = critical_ratio(lambda q: pinch*q*best_damped_sine(q)-1)
+
     def pi_score(q):
         delta = exp(-pi/q)
         return (1+pinch*delta**2)*(1+(1-2*b)*delta)-2
@@ -91,6 +93,8 @@ def main():
         assert abs(best_damped_sine(q)-exp(-2*peak/q)*sin(peak)) < 1e-14
     print(f"{count} bare-hold circuits, max Choi discrepancy {worst:.2g}")
     print(f"g/Gamma: required > {q_nec:.6f}; pi-pair threshold {q_pi:.6f}")
+
+    print(f"even at b=0: g/Gamma required > {q_cold:.6f}")
 
     gravitational_constant = 6.67430e-11
     c = 299792458
@@ -110,6 +114,7 @@ def main():
     needed_energy = sqrt((q_nec/lifetime)*hbar*c**4/(gravitational_constant*overlap))
     print(f"two optical quanta: g={g:.6g} /s; g*37s={g*lifetime:.6g}")
     print(f"37 s surrogate: each equal transfer needs > {needed_energy:.6g} J")
+    print(f"cold lower energy scale {needed_energy*sqrt(q_cold/q_nec):.6g} J")
     print(f"equivalent mass contrast {needed_energy/c**2:.6g} kg")
 
 
