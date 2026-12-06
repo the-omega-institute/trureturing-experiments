@@ -23,9 +23,14 @@ def geometry(amplitude, u):
     return surface_state(*trajectory(amplitude, u))
 
 
-def surface_state(r, speed, accel):
-    f = 1-2/r
-    df = 2*speed/r**2
+def exterior(r, charge):
+    """RN metric function and half its radial derivative, in exterior ADM units."""
+    return 1-2/r+(charge/r)**2, (r-charge**2)/r**3
+
+
+def surface_state(r, speed, accel, charge=0.):
+    f, half_gradient = exterior(r, charge)
+    df = 2*speed*half_gradient
     shell_rate = math.sqrt(f-speed*speed/f)
     core_rate = math.sqrt(f-(1/f-1)*speed*speed)
     v = speed/shell_rate
@@ -33,7 +38,7 @@ def surface_state(r, speed, accel):
     a = accel/shell_rate**2-speed*d_shell/shell_rate**3
     inner, outer = math.sqrt(1+v*v), math.sqrt(f+v*v)
     density = (inner-outer)/(4*math.pi*r)
-    pressure = ((a+1/r**2)/outer-a/inner-(inner-outer)/r)/(8*math.pi)
+    pressure = ((a+half_gradient)/outer-a/inner-(inner-outer)/r)/(8*math.pi)
     assert abs(core_rate/shell_rate-inner) < 5e-15
     assert abs(f/shell_rate-outer) < 5e-15
     return core_rate, density, pressure

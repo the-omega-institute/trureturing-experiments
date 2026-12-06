@@ -43,4 +43,6 @@ The canonical field's principal part is the intrinsic wave operator on the shell
 
 Run *python3 experiments/quantum-geometry/interior-clock-mass/scalar_shell.py*. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1171)
 
+Adding a comoving charged carrier allows a strictly tensile eight-history family at the same resting central lapse. [Charged shell threshold and replay](charged-tension-clock.md)
+
 The [stored-clock discrimination test](scalar-program-size.md) quantifies the number of prepared histories and bounds the sensitivity required of a finite-range initial scalar coordinate.
