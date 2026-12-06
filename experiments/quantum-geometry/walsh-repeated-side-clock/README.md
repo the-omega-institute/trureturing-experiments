@@ -37,9 +37,19 @@ Logarithms are natural. [Hiai and Petz, direct bound](https://doi.org/10.1007/BF
 
 A perfectly distinguishable mark supplies the true spin. Keep the measured label when it is on the opposite spin. When it is on the true spin, keep it with probability $1/(2P)$. With the remaining probability, flip spin and choose a uniform spectator. This balances the mass at $1/2$ per spin and produces the whitened conditional spectator distributions with unit success. [Deterministic perfect-mark benchmark](../walsh-noisy-clock-mark/README.md)
 
-## Measuring the side register first at $\eta>2/3$
+## Measuring the side register first
 
-In this range $c<1/2$. Choose the fixed test power $p>2c$ in the construction above. For sufficiently large $n$, the rescaled complement $E$ then satisfies $E\le I/2$. The three effects $E$, $VEV^\dagger$, and $I-E-VEV^\dagger$ form a single POVM on the side register. After measuring the specimen, reject on the first side outcome for spin zero and on the second for spin one. The two accepting effects are $I-E$ and $I-VEV^\dagger$, so the success deficit is at most $\eta\beta_n(p)$. The joint optimum supplies the converse bound and yields the same exponent here.
+Let $S_n^{\mathrm{first}}$ be the optimum when a single fixed POVM measures the side register before the specimen is read. It has the same deficit exponent for all $0<\eta<1$. The following construction gives one such POVM using only side-register operations.
+
+Use $m=\lfloor\sqrt n\rfloor$ side copies to form a preliminary spin guess and use the remaining $d=n-m$ copies for a directed Stein test. On a single preliminary copy, guess zero on the positive spectral subspace of $\sigma_0-\sigma_1$ and guess one on the negative subspace. Split the kernel with a fair coin. Conjugation by $U$ exchanges the two effects, and the probability of a correct guess under either state is strictly above $1/2$ because the two states differ. Take the majority of the $m$ guesses and split ties fairly. Write $M_0,M_1$ for its two effects. They are exchanged by the preliminary copies' involution and have correct probability tending to one by the law of large numbers.
+
+On the other $d$ copies choose a Stein test $T$ with fixed power $p>c$ for state zero, transporting it by $V_d=U^{\otimes d}$ for state one. Set $R_0=M_0\otimes T$ and $R_1=M_1\otimes V_dTV_d^\dagger$. They are exchanged by $V$, and $R_0+R_1\le I$ because $M_0+M_1=I$ and each data test is an effect. The probability $\operatorname{Tr}(AR_0)$ is at least $p(1-o(1))$. The probability $\operatorname{Tr}(BR_0)$ is at most $\beta_d(p)$, by independence of the two blocks. Therefore $\operatorname{Tr}(AR_0)-\operatorname{Tr}(BR_0)/L\ge c$ eventually. Scale both $R_j$ by the same factor in $(0,1]$ to enforce this equation at equality for $E_0$, with the scaled effects denoted by $E_0,E_1$.
+
+The fixed first POVM is $\{E_0,E_1,I-E_0-E_1\}$. After reading the specimen, reject outcome $E_j$ if the measured spin is $j$. Its accepting effects are $I-E_0$ and $I-E_1$, so it achieves exact whitening with deficit at most $\eta\beta_d(p)$. Since $d/n\to1$, this bound and the joint optimum give
+$$
+\lim_{n\to\infty}-\frac1n\log(\eta-S_n^{\mathrm{first}})=D(\sigma_0\Vert\sigma_1).
+$$
+Finite-copy efficiencies can still differ, as they do for the full-rank qubits in the earlier example. [Joint and fixed-first efficiencies at one copy](../walsh-quantum-side-clock/README.md)
 
 ## Exact replay
 
@@ -49,4 +59,4 @@ Run from the repository root with Python 3.10 or later.
 python3 experiments/quantum-geometry/walsh-repeated-side-clock/walsh_repeated_side_clock.py
 ~~~
 
-Use $\eta=1/2$ and diagonal side states with probabilities $(2/3,1/3)$ and $(1/3,2/3)$. Their generalized ratio is $\kappa=4$, so the first feasible $n$ is two. The replay evaluates the binomial laws of the count of the first outcome. The complement constraint is a fractional allocation problem. A count with masses $a_k,b_k$ contributes $(a_k-b_k/L)e_k$ toward $c$ and costs $b_ke_k$, where $e_k\in[0,1]$. Fill the largest gain per unit cost first and randomize at the boundary. The replay checks optimality using the boundary gain-per-cost ratio: any other feasible allocation increases the weighted cost by moving mass away from a filled count or toward an empty count. It reconstructs the exact eight successful specimen rows and checks both finite-copy testing inequalities. At $n=2$ the optimum is $1/4$. The asymptotic exponent for this fixture is $(\log 2)/3$ by the Stein argument.
+Use $\eta=1/2$ and diagonal side states with probabilities $(2/3,1/3)$ and $(1/3,2/3)$. Their generalized ratio is $\kappa=4$, so the first feasible $n$ is two. The replay evaluates the binomial laws of the count of the first outcome. The complement constraint is a fractional allocation problem. A count with masses $a_k,b_k$ contributes $(a_k-b_k/L)e_k$ toward $c$ and costs $b_ke_k$, where $e_k\in[0,1]$. Fill the largest gain per unit cost first and randomize at the boundary. The replay checks optimality using the boundary gain-per-cost ratio: any other feasible allocation increases the weighted cost by moving mass away from a filled count or toward an empty count. It reconstructs the exact eight successful specimen rows and checks both finite-copy testing inequalities. At $n=2$ the optimum is $1/4$. With 9 preliminary copies and 55 test copies, the same fixture verifies positivity of the fixed first POVM, exact spin balance, and the eight normalized outputs. The asymptotic exponent for this fixture is $(\log 2)/3$ by the Stein argument.

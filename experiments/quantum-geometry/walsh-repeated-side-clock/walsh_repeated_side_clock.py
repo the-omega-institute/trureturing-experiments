@@ -10,6 +10,21 @@ def dot(left, right):
     return sum(x * y for x, y in zip(left, right))
 
 
+def binomial_pair(copies):
+    first = [Q(comb(copies, k) * 2**k, 3**copies) for k in range(copies + 1)]
+    return first, list(reversed(first))
+
+
+def verify_outputs(matching, opposite, success, labels, rows, targets):
+    for (true_spin, _), row, target in zip(labels, rows, targets):
+        output = tuple(
+            mass * (matching if measured_spin == true_spin else opposite)
+            for (measured_spin, _), mass in zip(labels, row)
+        )
+        assert sum(output) == success
+        assert tuple(mass / success for mass in output) == target
+
+
 def minimum_cost_test(gains, costs, target):
     """Minimize cost over effects with exact target gain."""
     order = sorted(range(len(gains)), key=lambda i: gains[i] / costs[i], reverse=True)
@@ -38,8 +53,7 @@ def minimum_cost_test(gains, costs, target):
 def verify(copies, eta, labels, rows, targets):
     odds = (2 - eta) / eta
     threshold = 1 - 1 / odds
-    first = [Q(comb(copies, k) * 2**k, 3**copies) for k in range(copies + 1)]
-    second = list(reversed(first))
+    first, second = binomial_pair(copies)
     assert sum(first) == sum(second) == 1
 
     gains = [a - b / odds for a, b in zip(first, second)]
@@ -70,14 +84,43 @@ def verify(copies, eta, labels, rows, targets):
         assert 0 < scale <= 1 and deficit <= scale * beta_upper <= beta_upper
 
     if success > 0:
-        for (true_spin, _), row, target in zip(labels, rows, targets):
-            output = tuple(
-                mass * (matching if measured_spin == true_spin else opposite)
-                for (measured_spin, _), mass in zip(labels, row)
-            )
-            assert sum(output) == success
-            assert tuple(mass / success for mass in output) == target
+        verify_outputs(matching, opposite, success, labels, rows, targets)
     return success, deficit
+
+
+def verify_fixed_first(preliminary, data, eta, labels, rows, targets):
+    odds = (2 - eta) / eta
+    target = 1 - 1 / odds
+    power = (1 + target) / 2
+    pilot_first, pilot_second = binomial_pair(preliminary)
+    data_first, data_second = binomial_pair(data)
+
+    majority = [
+        Q(1) if 2 * k > preliminary else Q(0) if 2 * k < preliminary else Q(1, 2)
+        for k in range(preliminary + 1)
+    ]
+    assert all(for_zero + for_one == 1 for for_zero, for_one in zip(majority, reversed(majority)))
+    directed_test = minimum_cost_test(data_first, data_second, power)
+    right = dot(pilot_first, majority) * dot(data_first, directed_test)
+    wrong = dot(pilot_second, majority) * dot(data_second, directed_test)
+    scale = target / (right - wrong / odds)
+    assert 0 < scale <= 1 and right > power / 2
+
+    # The first measurement is diagonal on the two count registers.
+    for k, guess_zero in enumerate(majority):
+        for j, test_zero in enumerate(directed_test):
+            reject_zero = scale * guess_zero * test_zero
+            reject_one = scale * majority[preliminary - k] * directed_test[data - j]
+            assert reject_zero >= 0 and reject_one >= 0 and reject_zero + reject_one <= 1
+
+    matching = 1 - scale * right
+    opposite = 1 - scale * wrong
+    assert matching == opposite / odds
+    deficit = scale * wrong
+    assert 0 < deficit <= dot(data_second, directed_test)
+    success = eta * opposite
+    verify_outputs(matching, opposite, success, labels, rows, targets)
+    print(f"fixed first, {preliminary} preliminary and {data} test copies: success {success}")
 
 
 def main():
@@ -97,6 +140,7 @@ def main():
         assert success >= previous_success
         previous_success = success
         print(copies, success, deficit, sep="\t")
+    verify_fixed_first(9, 55, eta, labels, rows, targets)
 
 
 if __name__ == "__main__":
