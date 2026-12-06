@@ -327,10 +327,71 @@ def certify_skew_phase_channel():
                         (0, 0, Q(3, 10)))
 
 
+def rational_phase_weights(real, imag):
+    """Give rational weights for a second moment in the six-point polygon."""
+    phase = (Q(3, 5), Q(4, 5), 0, 0)
+    if imag < 0:
+        phase = conjugate(phase)
+    vertical = Q(25, 24) * abs(imag)
+    extent = 1 - Q(3, 4) * abs(imag)
+    assert 0 <= vertical <= 1 and abs(real) <= extent
+    positive = (1 + real / extent) / 2
+    negative = 1 - positive
+    return (
+        (ONE, (1 - vertical) * positive),
+        (I, (1 - vertical) * negative),
+        (multiply(I, conjugate(phase)), vertical * positive),
+        (phase, vertical * negative),
+    )
+
+
+def certify_rational_phase_preparation():
+    b = (Q(3, 5), Q(4, 5), 0, 0)
+    end = (Q(-5, 13), 0, Q(12, 13), 0)
+    rotor = (Q(4, 5), 0, 0, Q(3, 5))
+    reverse_rotor = conjugate(rotor)
+    transport_matrix = loop(ONE, b, end)
+    for basis in (ONE, I, J, K):
+        assert act(transport_matrix, basis) == multiply(multiply(rotor, basis), reverse_rotor)
+    axial_vector = multiply(multiply(reverse_rotor, I), rotor)
+    c = axial_vector[1]
+    transverse = (0, 0, *axial_vector[2:])
+    quadrature = multiply(I, transverse)
+    radius_squared = dot(transverse, transverse)
+    assert c == Q(7, 25) and radius_squared == 1-c*c
+    skew, scaled_length = Q(28, 75), Q(7, 15)
+    assert c*c + skew*skew == scaled_length**2 <= ((1+c)/2)**2
+    assert (1-c-2*c)/4 == Q(1, 25)
+    assert (1-c-2*scaled_length)/4 == Q(-4, 75)
+
+    rng = Random(8449)
+    for q in (ONE, I, J, K, *(rational_unit_quaternion(rng) for _ in range(16))):
+        ray = hopf(q)
+        cross = multiply(I, ray)
+        target = (0, *(skew * value for value in cross[1:]))
+        local_target = multiply(multiply(conjugate(q), target), q)
+        real = dot(local_target, transverse) / radius_squared
+        imag = dot(local_target, quadrature) / radius_squared
+        assert real**2 + imag**2 <= Q(1, 2)
+        weighted_phases = rational_phase_weights(real, imag)
+        assert all(weight >= 0 for _, weight in weighted_phases)
+        assert sum(weight for _, weight in weighted_phases) == 1
+        samples = []
+        for phase, weight in weighted_phases:
+            transported = act(transport_matrix, multiply(q, phase))
+            restored = multiply(multiply(reverse_rotor, hopf(transported)), rotor)
+            samples.append(tuple(weight * component for component in restored))
+        mean = tuple(map(sum, zip(*samples)))
+        assert mean == tuple(c * component + bias for component, bias in zip(ray, target))
+    print("rational Hopf phases: 20 rays, c =", c, "skew =", skew,
+          "Bell partial-transpose minima =", Q(1, 25), Q(-4, 75))
+
+
 def main():
     certify_signed_rotor_controls()
     certify_independent_purity()
     certify_skew_phase_channel()
+    certify_rational_phase_preparation()
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
