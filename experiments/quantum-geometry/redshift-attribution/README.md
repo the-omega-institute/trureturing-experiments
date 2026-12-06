@@ -49,4 +49,6 @@ Run `python3 experiments/quantum-geometry/redshift-attribution/replay.py` from t
 
 An eight-level clock measures seven harmonics of one fluctuating proper time. Their [minimum timing spread and tail fraction](lapse-spread.md) can be compared with an independent lapse calibration.
 
+For a supported clock outside an emitter, the same seven harmonics give a [sharp budget in radiated Bondi mass](vaidya-budget.md) for consecutive interrogations.
+
 Comparing clocks at three meetings in [flat spacetime with an accelerated reference](accelerated-clock.md) reproduces a moving-shell fringe and identifies where to measure tidal curvature independently.
