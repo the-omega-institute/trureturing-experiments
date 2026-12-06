@@ -1,6 +1,6 @@
 # Can a calibrated shell record explain four equal clock fringes?
 
-Preparing four clock branches individually allows the displacement and temperature of a mechanical mode to be measured before clock interference is tested. A linear radial mode then predicts six fringe magnitudes, one per pair of branches. The same data can test whether unobserved modes could bring all six to the value $s=1-\eta$ used in §39.13. The shell parameters below are illustrative. Laboratory measurements remain open. [Four-branch clock preparation and chapter reference](four-branch-pinching.md) An [escaping energy record](null-shell-scattering.md) gives a visibility test using measured energy bins.
+Preparing four clock branches individually allows the displacement and temperature of a mechanical mode to be measured before clock interference is tested. A linear radial mode then predicts six fringe magnitudes, one per pair of branches. The same data can test whether unobserved modes could bring all six to the value $s=1-\eta$ used in §39.13. The shell parameters below are illustrative. Laboratory measurements remain open. [Four-branch clock preparation and chapter reference](four-branch-pinching.md) An [escaping energy record](null-shell-scattering.md) gives a visibility test using measured energy bins. For eight individually preserved modes, a [single return probability](eight-mode-return.md) bounds errors on subsequent ports.
 
 ## From a gravitational energy to a calibrated force
 
