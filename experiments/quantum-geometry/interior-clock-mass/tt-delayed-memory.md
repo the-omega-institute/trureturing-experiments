@@ -1,0 +1,42 @@
+# Testing the dynamical memory of an eight-level world operator
+
+How much state must persist between a source pulse and a remote tidal measurement? The $8\times8$ world density in §39.13 has 63 real traceless Hermitian directions. Even allowing an arbitrary fixed quantum channel on all eight levels, these directions cannot reproduce the following pair of time-translated planar quadrupole responses. A photon or a classical wave propagating between the stations would also carry memory. The test concerns the hypothesis that the entire memory is the eight-level state.
+
+## An observable linear in the prepared state
+
+Run independent trials with a fixed write instrument at A and a fixed Ramsey read instrument at B. At A choose one of two transverse quadrupole orientations $P=(xx-yy)/\sqrt2$ and $Q=(xy+yx)/\sqrt2$, then randomly apply the positive or negative of the same conserved weak-field source pulse. At B choose $P$ or $Q$ and compare its two paths (zero and a specified quadrupole). Between the end of the write and the beginning of the read, wait for a fixed gap and $n$ identical steps of duration $\Delta$. Calibrate the receiver to read the sine quadrature in a fixed phase frame. The measured entry is the **difference of two probabilities of the same outcome**. The four choices form a real $2\times2$ matrix $h_n$.
+
+If all intervening memory is a normalized $d$-level density, each signed write difference $x_j$ lies in the real vector space of traceless Hermitian matrices. A fixed trace-preserving quantum channel $A$ acts linearly on this space. The fixed gap and finite read window can be absorbed in a fixed map or read effect. Thus $h_n^{ij}=\ell_i A^n x_j$. For the block matrix $H_{ij}=h_{i+j}$ with block indices $0\le i,j<L$, stacking the rows $\ell A^i$ and columns $A^j x$ factors $H$ through dimension $d^2-1$. In particular, $\operatorname{rank}H\le63$ for $d=8$. This bound includes homogeneous dissipative dynamics and fresh memoryless noise. It also allows the channel to couple all diagonal and off-diagonal entries. [Dynamical dimension witnesses, Wolf and Pérez-García](https://doi.org/10.1103/PhysRevLett.102.190504)
+
+## A field response arriving in one time slot
+
+Take linearized gravity in vacuum about Minkowski space, localized point quadrupoles, and ideal source and read controls. Set $L=32$, $D/c=L\Delta$ and full pulse width $w=\Delta/2$. On each site use the real shape $f(s)=[4s(1-s)]^4$ for $0\le s\le1$, zero outside, with $s$ in units of $w$. Pulse centers are separated by $(n+1)\Delta$ and the local interactions never overlap. Compare signed classical writes and read B after tracing the field. If one write sign displaces the vacuum by $\alpha$ and the two read paths differ by $\beta$, the conditional Weyl expectation is $\exp(-\|\beta\|^2/2)\exp[\pm 2i\,\mathrm{Im}\langle\alpha,\beta\rangle]$ up to a fixed read phase. Consequently the signed probability difference is $e^{-N_B/2}\sin\theta_n$, with $N_A=\|\alpha\|^2$, $N_B=\|\beta\|^2$ and a common choice of phase orientation. A single site suffices for the read, and individual outcomes are bounded.
+
+Rotational and reflection symmetry about the separation axis decouple $P,Q$ with equal diagonal response. For matching orientations use $x=\omega w$, $\tau=D/(cw)=64$, $b=(n+1)\Delta/w$, $F(x)=\int_0^1 f(s)e^{-ixs}ds$, and $I_5=\int_0^\infty x^5|F(x)|^2dx$. The [transverse tidal response](tt-retarded-tidal.md) gives
+$$
+\frac{\theta_n}{\sqrt{N_A N_B}}=
+\frac{2}{I_5}\int_0^\infty x^5|F(x)|^2\sin(bx)
+\left[j_0(\tau x)-\frac{10}{7}j_2(\tau x)+\frac1{14}j_4(\tau x)\right]dx .
+$$
+Here $j_m$ is a spherical Bessel function. The flat-space retarded point-source kernel is a linear combination of light-cone delta derivatives. Convolution with the two compact windows vanishes for $|b-\tau|\ge1$. This follows as well by integrating the quartic TT angular weight at its two endpoints: the remaining Fourier transforms are time derivatives of the autocorrelation of $f$, supported on $[-1,1]$. The advanced endpoint is outside both time windows. At $b=\tau$ the odd derivative overlaps vanish and the even ones give
+$$
+\frac{\theta_{L-1}}{\sqrt{N_A N_B}} =
+\frac{5\pi}{2\tau I_5}\left(\|f''\|_2^2-\frac{3}{\tau^2}\|f'\|_2^2+
+\frac{3}{\tau^4}\|f\|_2^2\right).
+$$
+The associated Fourier polynomial is $(x^2-3/(2\tau^2))^2+3/(4\tau^4)>0$. Any nonzero matching real pulse with the required derivative regularity therefore has a nonzero center phase. Plancherel and Cauchy–Schwarz give $I_5\le\pi\|f''\|_2\|f'''\|_2$. For this pulse the rational squared derivative norms give a normalized phase above $0.0041959$. Direct numerical integration gives $0.00441339$. At illustrative $N_A=N_B=1$ the matching probability difference is $\alpha=0.00267685$. Achieving this absolute source strength is a separate physical requirement.
+
+## What the 63 delay settings distinguish
+
+For $0\le n\le62$ one has $h_n=\alpha I_2$ at $n=31$, and zero elsewhere. Hence $H$ equals $\alpha$ times the reversal of 32 block positions with two independent orientations per position. All **64** singular values are $|\alpha|$. The outputs require $d\ge9$ under the finite autonomous hypothesis. A fixed arrival time with progressively shorter gates would give increasing lower bounds if the complete physical response could still be resolved. There is no new scale or coupling determined by the matrix identity of §39.13.
+
+Late response after the peak preserves full rank if the pre-arrival zeros and invertible arrival block hold exactly: reversing the block columns gives a block triangular matrix. For measured noisy data use the smallest singular value of the measured $H$. If every observed probability-difference entry has simultaneous error at most $\epsilon$, then $\|\delta H\|_2\le64\epsilon$. An observed smallest singular value greater than this bound rejects the model. The ideal matrix has distance $0.00267685$ in operator norm from the rank-deficient matrices, corresponding to entrywise errors below $4.18\times10^{-5}$ relative to the ideal prediction. A statistical test needs simultaneous confidence limits for the observed entries and a separate budget for systematic error.
+
+Two explicit alternative memories check the reach of the test.
+
+* A reference level $r$ and 32 ladder sites form a 33-level quantum channel. One Kraus operator leaves $r$ fixed and advances sites 0 through 30 by one. The other sends site 31 to $r$ and discards its coherence. The two writes use the real and imaginary quadratures of $(|r\rangle\pm e^{i\phi}|0\rangle)/\sqrt2$, with $\phi=0,\pi/2$. Read the corresponding Pauli quadratures between $r$ and site 31 with contrast $\alpha$. This channel reproduces the entire isolated peak including all later zeros.
+* A reversible 12-level system permutes two disjoint cycles of lengths five and seven. Encode the same two quadratures between their starting sites and read between the sites reached at step 31. This pair of sites recurs every 35 steps. All 63 delay settings agree with the field. At **$n=66$** the reversible model predicts a second peak of height $\alpha$, while the ideal direct field pulse gives zero. The lower dimension bound and this construction bracket the minimum for the finite table between 9 and 12.
+
+The trigger for reading may choose the delay. Preparation, waiting steps, read pulse shape, read axis and detection electronics must otherwise implement the same maps for every delay. A read axis that changes with $n$ can produce an isolated peak from a single qubit. Finite source and receiver radii with sum $R_\Sigma$ and total timing error $j$ leave adjacent sampling slots empty when $w+R_\Sigma/c+j<\Delta$ for this direct propagation kernel. Finite size may change the aligned amplitude and orientation matrix, which must be calibrated. Background curvature, dispersive propagation, reflections, filtering and finite detector bandwidth can change the measured singular values. A signal carried by a classical field, a cable or an internal timer can explain extra memory. The inference concerns the total autonomous state allowed to transmit the signed preparation to the read.
+
+Run [the replay](tt_delayed_memory.py) with NumPy and SciPy. It computes rational time-domain derivative norms, integrates the independent angular-spectrum expression, checks both explicit quantum realizations and computes the singular values of the assembled probability matrix.
