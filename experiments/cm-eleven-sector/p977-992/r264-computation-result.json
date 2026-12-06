@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r264-coefficients.py",
+      "source_sha256": "9be0d28dfe243c86a4e1b62b0ea9349052a35655d02a81786dcb8710076167ce",
+      "exit_code": 0,
+      "seconds": 19.20205937512219
+    },
+    {
+      "source": "r264-square-check.py",
+      "source_sha256": "5c3b714de9449cd8589206b21603e4068b9e95dcadb3c55c4a43072372b0c96c",
+      "exit_code": 0,
+      "seconds": 205.13980108313262
+    },
+    {
+      "source": "r264-fourth-check.py",
+      "source_sha256": "64d24cfcb528ed95b42cd47af0c0e4410aa00df91f602371610bab2412c73988",
+      "exit_code": 0,
+      "seconds": 1340.5838436670601
+    }
+  ],
+  "seconds": 1564.934157291893,
+  "max_child_rss_bytes": 363462656
+}
