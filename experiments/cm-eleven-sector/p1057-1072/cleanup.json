@@ -1,0 +1,16 @@
+{
+  "native_binaries_removed": true,
+  "rounded_matrices_removed": true,
+  "owned_jobs_finished": true,
+  "removed": [
+    "r276-block-square",
+    "r276-fourth-power",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r274-evidence/r274-coefficients.npz"
+  ],
+  "prior_coefficient_disposition": "removed after archive and book acceptance",
+  "current_regenerable_input_retained": "r276-coefficients.npz",
+  "retention_reason": "persistent recovery input until R276 archive/publication acceptance",
+  "unique_sources_and_receipts_preserved": true,
+  "other_owners_touched": false,
+  "worktree": "one clean continuing core; no extra tree or donor"
+}

@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "lock": "c90bdeb373cf1c9de391e9229e187491328ec998",
+  "current_dev": "8b31ad7939d8197af6c18b3810b649b49a06b86c",
+  "records": {
+    "D5/S3/Zeros/GRH.riemannHypothesis": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "riemannHypothesis",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 18,
+      "signature": "theorem riemannHypothesis : RiemannHypothesis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_name_key": "ns(n0,17:riemannHypothesis)"
+    },
+    "D5/S3/Zeros/GRH.LFunction_eq_zero_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_eq_zero_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 24,
+      "signature": "theorem LFunction_eq_zero_re : DirichletLZerosOnLine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_name_key": "ns(n0,20:LFunction_eq_zero_re)"
+    },
+    "D5/S3/Zeros/GRH.LFunction_ne_zero_of_half_lt_re": {
+      "module": "D5/S3/Zeros/GRH",
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "kind": "theorem",
+      "statement_id": "sha256:60694d5bbe85cd01f919041e52f62fab328cf47e9944541cef125df02fef5182",
+      "line": 22,
+      "signature": "theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_name_key": "ns(n0,31:LFunction_ne_zero_of_half_lt_re)"
+    },
+    "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows": {
+      "module": "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound",
+      "name": "D5.S3.Weil.ProjectiveRayleigh.ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows",
+      "kind": "theorem",
+      "statement_id": "sha256:5b13476b73e5e7daa3f3de5cd10c4d3145852235e437c613e690a819954e4b91",
+      "line": 39,
+      "signature": "theorem norm_complex_quadratic_le_scaled_rows (a : \u03b9 \u2192 \u2102) (K : \u03b9 \u2192 \u03b9 \u2192 \u2102) (weight p : \u03b9 \u2192 \u211d) (eta : \u211d) (hp : \u2200 i, 0 < p i) (hsym : \u2200 i j, \u2016K i j\u2016 = \u2016K j i\u2016) (hrow : \u2200 i, (\u2211 j, \u2016K i j\u2016 * p j) \u2264 eta * weight i * p i) : \u2016\u2211 i, \u2211 j, (a i * conj (a j)) * K i j\u2016 \u2264 eta * \u2211 i, weight i * \u2016a i\u2016 ^ 2",
+      "declaration_name_key": "ns(ns(ns(ns(ns(ns(n0,2:D5),2:S3),4:Weil),18:ProjectiveRayleigh),30:ScaledComplexQuadraticRowBound),37:norm_complex_quadratic_le_scaled_rows)"
+    }
+  },
+  "readbacks": [
+    {
+      "saved_as": "current-GRH.lean.json",
+      "sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+      "previous_frozen_state_unchanged": true,
+      "ref": "8b31ad7939d8197af6c18b3810b649b49a06b86c"
+    },
+    {
+      "saved_as": "current-ScaledComplexQuadraticRowBound.lean.json",
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "previous_frozen_state_unchanged": true,
+      "ref": "8b31ad7939d8197af6c18b3810b649b49a06b86c"
+    },
+    {
+      "saved_as": "lock-GRH.lean.json",
+      "sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+      "previous_frozen_state_unchanged": true,
+      "ref": "c90bdeb373cf1c9de391e9229e187491328ec998"
+    },
+    {
+      "saved_as": "lock-ScaledComplexQuadraticRowBound.lean.json",
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "previous_frozen_state_unchanged": true,
+      "ref": "c90bdeb373cf1c9de391e9229e187491328ec998"
+    }
+  ],
+  "source_sha256": "3ba3e92580e1ceb155c3a258d8b0bd63a94b190b85bc82cfc7c258219e6f060f"
+}

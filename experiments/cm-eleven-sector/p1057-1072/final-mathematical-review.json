@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "round": 276,
+  "reviewer": "r276_source_review",
+  "scope": "Read-only source/formula review, four scalar dyadic boundary checks at p1060, and sixteen-per-method endpoint-minimum recalculations; no independent replay of all boundary rows.",
+  "direct_boundary_checks": [
+    {
+      "scope": "paired",
+      "boundary": "admitted_factor",
+      "carrier": 1060,
+      "row": 5625,
+      "factor": "23264092561/4294967296",
+      "B": 439318666699,
+      "H": 2244674585926,
+      "sign": "4797309924265267765641319956835898789/8192000000000000000000",
+      "quartic_slack": "243029304622121879059458576469366046084472255862593353451666521/67108864000000000000000000000000000000000000",
+      "admitted": true
+    },
+    {
+      "scope": "paired",
+      "boundary": "rejected_factor",
+      "carrier": 1060,
+      "row": 5625,
+      "factor": "11632046281/2147483648",
+      "B": 439318666699,
+      "H": 2244674585926,
+      "sign": "2398654962130493194319372518090800957/4096000000000000000000",
+      "quartic_slack": "-196826642991766764799020975850221128893967699443955734207884151/16777216000000000000000000000000000000000000",
+      "admitted": false
+    },
+    {
+      "scope": "rectangle",
+      "boundary": "admitted_factor",
+      "carrier": 1060,
+      "row": -1,
+      "factor": "2902734219/536870912",
+      "B": 439326110178,
+      "H": 2346162345547,
+      "sign": "1198248890456918184674596003308095791/2048000000000000000000",
+      "quartic_slack": "61835736080204039388875669144309990322783475394369762431915681/4194304000000000000000000000000000000000000",
+      "admitted": true
+    },
+    {
+      "scope": "rectangle",
+      "boundary": "rejected_factor",
+      "carrier": 1060,
+      "row": -1,
+      "factor": "23221873753/4294967296",
+      "B": 439326110178,
+      "H": 2346162345547,
+      "sign": "9585991123646395578312497549169844453/16384000000000000000000",
+      "quartic_slack": "-171198009409257718999611684566313793028782980423661467785130791/268435456000000000000000000000000000000000000",
+      "admitted": false
+    }
+  ],
+  "bracket_width": "1/4294967296",
+  "rectangle_admissible_set_inclusion": "For every s>=1, each paired B_i,H_i is bounded by its same-carrier separate maxima, so rectangular admission implies paired admission. Both baseline gates passed in the owner run; no new global row replay was done here.",
+  "strict_factor_improvement_lower": "5277351/536870912",
+  "original_minimum_carrier": 1060,
+  "original_band_floor": "283456131715243/43008000000000",
+  "paired_minimum_carrier": 1060,
+  "paired_band_floor": "141775213318559/21504000000000",
+  "band_improvement": "2299/1048576",
+  "prefix_floor": "7312209438161/8601600000000",
+  "abstract_only": "Sharpness holds in the abstract supplier class independently at each scale; it is not sharpness or a perturbation path for the fixed native truncation/Toeplitz matrices. No physical relative-error supplier is asserted.",
+  "equality": "A threshold equality gives a weak norm gate. Strict actual matching still requires the separate strict Gamma supplier.",
+  "full_native_replay": false,
+  "all_boundary_rows_independently_replayed": false,
+  "Lean_verified": false,
+  "external_executables_called": false,
+  "input_sha256": {
+    "r276-fourth-certificates.json": "273d13f9785fadd2cea301134d0f90cc860d117de910b71c08f515e9f7e70eca",
+    "acceptance.json": "f717d41692d8bdcf285b42b3b0d8bffbfbef135408fdbd85a0be6cc23043fbf4",
+    "paired-row.json": "5c0b4dfa3e445e5655f6686fca7a883464f5a08953bb032f20df433b4e66a443",
+    "relative-supplier-headroom.py": "425c54b3d0190c3ff9a625ba571419ebcefc646e4edf208f21809f7bb753d450",
+    "relative-supplier-headroom.json": "174fd736e67accfe8c58d0d56666e09551512bf8689d48b5096023b5441fab28"
+  },
+  "source_sha256": "30c5329a01f8a78c1f01144f6a7ba0b105ef2fa0a9faa5e3028c2aa815c217c6"
+}

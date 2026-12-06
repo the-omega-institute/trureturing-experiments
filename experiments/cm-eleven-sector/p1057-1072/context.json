@@ -1,0 +1,20 @@
+{
+  "base": "12c527a055c186d542ffc5c3687787f6e1721079",
+  "branch": "docs/rh-ar-rh11-r276-1206-222516",
+  "book_files": {
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": "5f0b15df7423c2233b9f20c98ef406e530d900054963b8d9e718d822e74aaa56",
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": "eab1eb094ca16369070d35c0f90742a23a2b4db6d83f47b52ede0b6897ae1bf3",
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": "febcd60b3d990d65c9c3a752c2c79581a1c78bef8c8165d2d409780c2485fde1",
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": "fb1ccc6f29cbca4ecd9c5f1bff16c67fbe0a2bfbba050383e9a1f27f0506afa4"
+  },
+  "lock": "c90bdeb373cf1c9de391e9229e187491328ec998",
+  "lock_sha256": "8819c9a82b059fc73d5682fe39a6be15a80b84cf3b13fabefa062c0005563c68",
+  "prior_pairs": 1039,
+  "prior_conclusions": 80,
+  "pending_pairs": 1055,
+  "pending_conclusions": 82,
+  "current_carriers": [
+    1057,
+    1072
+  ]
+}

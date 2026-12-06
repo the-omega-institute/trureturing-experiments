@@ -1,0 +1,55 @@
+Optional algebraic refinement of the SAME paired-row gate (manual, uncompiled)
+
+Fix finite nonempty I, r>=0, P>0 and B_i,H_i>=0. Suppose the current
+paired gate holds: d_i=2r^2-H_i>=0 and c_i=d_i^2-2P^2 B_i>=0.
+Fix alpha,beta>=0. Inflate the supplied upper bounds to B_i+alpha*t,
+H_i+beta*t for a common t>=0. The inflated gate holds exactly when
+
+  d_i-beta*t >= 0,
+  (d_i-beta*t)^2 >= 2P^2(B_i+alpha*t)       for every i.
+
+The exact maximal nonnegative t is tau=min_i tau_i. If beta>0, set
+
+  A_i=beta*d_i+P^2*alpha,
+  Delta_i=P^4*alpha^2+2*beta*d_i*P^2*alpha+2*beta^2*P^2*B_i,
+  tau_i=(A_i-sqrt(Delta_i))/beta^2.
+
+If beta=0 and alpha>0, tau_i=c_i/(2P^2*alpha). If alpha=beta=0,
+tau_i=+infinity. These cases include zero row bounds and zero slack.
+
+Proof. On the sign interval 0<=t<=d_i/beta (when beta>0),
+f_i(t)=(d_i-beta*t)^2-2P^2(B_i+alpha*t) is nonincreasing, strictly
+decreasing except possible degenerate boundary behavior. Its constant
+term is c_i>=0. The displayed tau_i is its lower quadratic root.
+Delta_i=A_i^2-beta^2*c_i, and sqrt(Delta_i)>=P^2*alpha, so
+0<=tau_i<=d_i/beta. Thus the valid branch is exactly [0,tau_i].
+When beta=0 the inequality is linear, giving the remaining formulas.
+
+For an EXACT RATIONAL proposed t and beta>0, avoid numerical radicals:
+
+  A_i-beta^2*t >= 0,
+  (A_i-beta^2*t)^2 >= Delta_i
+
+are equivalent to t<=tau_i. These are lower-root comparisons, and the
+first sign condition is essential. Equivalently check the original two
+inflated gate guards directly. Clearing only positive denominators
+turns either formulation into integer tests. The full finite minimum
+must be taken over the correctly paired rows, not separate B/H maxima.
+
+Equality t=tau supplies a WEAK norm certificate. It can still preserve
+a STRICT true matching-form margin only when a separately justified
+strict Gamma lower bound provides that strictness, exactly as in the
+existing fixed-target CM argument. Equality alone does not supply a
+strict norm inequality or a strict displayed rational endpoint margin.
+
+For native consumers use r=D*(L_p/2-delta11-T0), D=2^20,P=2^28,
+delta11=58443/524288,T0=2057305236341/409600000000. This formula does
+not assert that any new numerical/physical error has these uniform
+alpha,beta coefficients: those coefficients require their own actual
+supplier proof. B and H have different scaling meanings. The formula
+only quantifies permissible inflation in the stated supplier units.
+
+This result is a scalar restatement/refinement of the existing analytic
+gate, not a stronger norm theorem, new native matrix, Lean acceptance,
+or independent complete numerical replay. source-review.py runs pure
+rational branch/monotonicity diagnostics; it invokes no external tool.

@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "round": 276,
+  "source_checks": {
+    "r274-coefficients.py": "only carrier range, docstring and round artifact/module names changed",
+    "r274-square-check.py": "only carrier range, docstring and round artifact/module names changed",
+    "r274-fourth-check.py": "only carrier range, docstring and round artifact/module names changed",
+    "r274-block-square.cpp": "only carrier admission changed",
+    "r274-fourth-power.cpp": "only carrier admission changed",
+    "r85-complete-integrals.py": "byte-identical",
+    "paired-row-certificate.py": "byte-identical",
+    "paired-row-diagnostics.py": "byte-identical"
+  },
+  "source_manifest_matches": true,
+  "carrier_range": [
+    1057,
+    1072
+  ],
+  "native_mathematical_kernels_unchanged": true,
+  "rational_interval_library_unchanged": true,
+  "paired_consumer_byte_identical": true,
+  "native_analytic_review": {
+    "signed_terms": "all 322 terms and primitive corrections 25,625,15625 retained",
+    "gamma": "positive 64-term head plus lower logarithmic full-tail enclosure retained; independent 50-term log interval cross-check supplied by owner reconciler",
+    "endpoints": "original left/right finite Toeplitz recurrence products retained in their noncommutative order",
+    "widths": "signed-64 coefficient/product and signed-128 first-row accumulation guards retained; complete fourth-power products/chords checked against actual maximum component",
+    "paired_index": "fourth_rows and residue_rows both use scalar index11*i+s; arrays zipped without independent permutation",
+    "normalization": "D=2^20,P=2^28,E=4096,D^2=P*E; B rows bound integer R^2, not (R/E)^2",
+    "proof": "finite Hermitian negative-eigenvalue contradiction is valid without commutation, including weak sign/quartic equality"
+  },
+  "additive_radius_diagnostics": 35940,
+  "diagnostic_external_executables_called": false,
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "reviewer": "r276_source_review",
+  "source_sha256": "24bf4fd3478e8bca95c975bf407e3c55dcff330c47a7288135234f4320b4f2a9"
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "source API inspection only; no Lean compilation",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "path": "Mathlib/Analysis/Real/Sqrt.lean",
+  "sha256": "1f19e1d6722b2f51c2cd676d0b28ede856c7915ac815b597cef4b3919040c204",
+  "apis": {
+    "Real.sqrt_le_iff": "\u221ax \u2264 y \u2194 0 \u2264 y \u2227 x \u2264 y ^ 2",
+    "Real.sqrt_le_sqrt": "x \u2264 y -> \u221ax \u2264 \u221ay",
+    "Real.sq_sqrt": "0 \u2264 x -> \u221ax ^ 2 = x"
+  }
+}
