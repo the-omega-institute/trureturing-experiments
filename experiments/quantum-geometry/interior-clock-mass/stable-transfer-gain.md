@@ -53,3 +53,5 @@ Use two independent logical energy changes along the same $1\to2$ transfer direc
 The result bounds the local second derivative evaluated on static, stable backgrounds. Finite energy transfers change the material equilibria. Treating those branch energies as a coherent interaction additionally requires preparation, recombination, and an energy budget for all supports and drives. These conditions are particularly relevant near a limit where the radial restoring force tends to zero.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/stable_transfer_gain.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1233)
+
+The [released-shell clock experiment](released-shell-clock.md) follows the radial degrees of freedom after a sudden transfer and tests whether their finite-time phase and residual records allow entanglement to reach a fresh clock.
