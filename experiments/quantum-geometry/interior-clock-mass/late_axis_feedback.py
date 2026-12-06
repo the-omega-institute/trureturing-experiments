@@ -34,12 +34,12 @@ def record(state, sign, angle):
     return out
 
 
-def reconstructed_bloch(psi, n, b, s, return_pulse):
+def reconstructed_bloch(psi, n, b, s, return_pulse, first_angle=pi):
     rho = [[0j]*2 for _ in range(2)]
     for bit, population in enumerate((1-b,b)):
         state = [0j]*8
         state[bit], state[2+bit] = psi
-        state = pulse(state, 1, pi)
+        state = pulse(state, 1, first_angle)
         for before, weight in ((state, (1+s)/2), (axis_gate(state,n), (1-s)/2)):
             after = pulse(before, 2, pi) if return_pulse else before
             reduced = trace_source(after, after)
@@ -75,6 +75,9 @@ def main():
         assert max(abs(v-w) for v,w in zip(after,predicted)) < 1e-14
         assert max(abs(v-w) for v,w in zip(before,(0,0,z*rz))) < 1e-14
         count += 1
+    for n, expected in (((0,0,1),0), ((h,0,h),5/64)):
+        pairs = [reconstructed_bloch(psi,n,1/4,3/8,True,pi/2) for psi in ((1,0),(0,1))]
+        assert abs((pairs[0][1]+pairs[1][1])/2-expected) < 1e-14
     s,b=Fraction(3,8),Fraction(1,3)
     threshold = (b/(1-b)-s)/(1-s)
     print(f"{count} setting/input/thermal cases; X-plus receiver probabilities {(1+s)/2} and 1")
