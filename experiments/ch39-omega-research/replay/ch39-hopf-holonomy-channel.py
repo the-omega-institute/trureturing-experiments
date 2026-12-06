@@ -3,7 +3,8 @@ from fractions import Fraction as Q
 from pathlib import Path
 from runpy import run_path
 
-loop = run_path(str(Path(__file__).with_name("ch39-finite-shortest-arc-holonomy.py")))["loop"]
+transport = run_path(str(Path(__file__).with_name("ch39-finite-shortest-arc-holonomy.py")))
+loop, matmul = transport["loop"], transport["mul"]
 
 ONE = (1, 0, 0, 0)
 I = (0, 1, 0, 0)
@@ -72,12 +73,40 @@ def certify(triangle, expected_cos, expected_alignment):
     return holonomy, eigenvalues
 
 
+def certify_echo(holonomy, expected_alignment, expected_return):
+    inverse = tuple(zip(*holonomy))
+    alignment = dot(I, act(holonomy, I))
+    assert alignment == expected_alignment
+    assert alignment == dot(I, act(inverse, I))
+    assert alignment >= Q(-1, 3)
+
+    # No middle reset: every representative is returned by the inverse map.
+    echo = matmul(inverse, holonomy)
+    assert phase_mean(echo, ONE) == I
+    retained = (1 + dot(I, phase_mean(echo, ONE))) / 2
+    assert retained == 1
+
+    # The second phase-average acts affinely on the first map's mixed output.
+    first_mean = phase_mean(holonomy, ONE)
+    reset_mean = tuple(alignment*x for x in act(inverse, first_mean))
+    reset = (1 + dot(I, reset_mean)) / 2
+    assert reset == expected_return
+    assert retained - reset == (1-alignment**2)/2
+    print("echo pole alignment =", alignment, "retained phase return =", retained,
+          "middle phase reset return =", reset, "gap =", retained-reset)
+
+
 def main():
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
     assert hopf(act(h, I)) == (0,Q(161,289),Q(240,289),0)
     assert spectrum == (Q(31,34), Q(1,34))
+    certify_echo(h, Q(15,17), Q(257,289))
+
+    # The right triangle with vertices 1, i, j attains the maximum echo gap.
+    right_triangle = (ONE, I, J)
+    certify_echo(loop(*right_triangle), Q(0), Q(1,2))
 
     # Rotate the entire triangle, keeping the Hopf pole fixed.
     # The angle is identical, but now the holonomy axis equals the pole.
