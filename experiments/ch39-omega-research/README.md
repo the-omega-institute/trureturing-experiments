@@ -35,6 +35,7 @@
 | 单轴 Hopf 读数预测合法下一门时，还需保留多少相位信息？ | 严格锐角可达轨道上，登记相位已知时最坏恰需 2 比特，两相位均可能时需 3 比特。同一公共合法门区分最大纤维内所有射线。另有八输入共用一个手性整数词的实例。 | [轨道复演](replay/native-seam-two-height/native-seam-hopf-phase-tag.py) · [整数词复演](replay/native-seam-two-height/native-seam-hopf-phase-tag-integer.py)。 |
 | 怎样用最少的合法续接门恢复定向旋量？ | 已知相位需要 2 个备选公共锐角地址，未知相位需要 4 个。给定初始方向，下一方向的欧氏误差半径分别为 $\sqrt{1-4u^2}$ 与 $\sqrt{4u-3/2}$。 | [地址表和锐界复演](replay/native-seam-two-height/native-seam-hopf-phase-probe.py)。 |
 | 有限校准窗口内如何登记初始 Hopf 方向？ | 对数重叠在 $[0,1]$ 内有效且窗外任意误报时，30 个方向恰需 2 次自适应读取或 3 次固定读取。复演验证参考方向与误差余量。 | [方向登记复演](replay/native-seam-two-height/native-seam-hopf-spectral-bootstrap.py)。 |
+| 有可靠超窗标记时，恢复两相位的射线要读几次？ | 使用两个固定参考，门前和门后各读一次，覆盖全部 144 条射线。严格锐角公共门表恰需四个地址。 | [28 种首读情形及下界复演](replay/native-seam-two-height/native-seam-hopf-flagged-recovery.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
 | 内条带中的整个有理矩形，能否由一个中点证书得到可复放的 ζ 像包围？ | 中点误差加独立导数界控制整盒；点值与37步几何预算分开。最终25项测试已实际通过；四次CLI与四次公开API复放确认三个成功整盒和一个cap18无证书诊断，保留原21项及新增4项缺陷回归的RED/GREEN记录。排零仅是像包围的严格坐标判据，不数零，也不提供原生或物理制备。 | [整盒证明、严格合同、预算与有限复放结果](replay/rational-contour-box/README.md) |
