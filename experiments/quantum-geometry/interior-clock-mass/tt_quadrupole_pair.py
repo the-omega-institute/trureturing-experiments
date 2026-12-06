@@ -1,6 +1,6 @@
 """Partial transpose of two simultaneous pulsed quadrupoles in linearized gravity."""
 from itertools import product
-from math import cos, exp, pi, sin, sinh, sqrt
+from math import asinh, cos, hypot, exp, pi, sin, sinh, sqrt
 
 import numpy as np
 from scipy.integrate import quad
@@ -21,7 +21,7 @@ def band_response(center, half_width=0.01):
     return average(phase_response), average(angular_integral)
 
 
-def partial_transpose_spectrum(n, k, a):
+def partial_transpose_spectrum(n, k, a, material=0):
     # Direct coherent-state inner products in a real two-mode representation
     # of the two radiated tags. Different bit assignments can share a mode.
     bits = list(product((0, 1), repeat=2))
@@ -31,7 +31,8 @@ def partial_transpose_spectrum(n, k, a):
     for p, ((i, j), alpha) in enumerate(zip(bits, tags)):
         for q, ((r, s), beta) in enumerate(zip(bits, tags)):
             delta = alpha - beta
-            rho[p, q] = np.exp(-delta @ delta / 2 + 1j * n * k * (i * j - r * s)) / 4
+            loss = delta @ delta + material * ((i - r) ** 2 + (j - s) ** 2)
+            rho[p, q] = np.exp(-loss / 2 + 1j * n * k * (i * j - r * s)) / 4
     assert abs(np.trace(rho) - 1) < 1e-15 and np.linalg.eigvalsh(rho)[0] >= -1e-14
     return np.linalg.eigvalsh(rho.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4))
 
@@ -64,6 +65,14 @@ def main():
             assert (spec[0] < -1e-13) == decision
         value = partial_transpose_spectrum(0.2, k, a)[0]
         print(f"{y:7.3f} {y*C/OMEGA/1000:7.3f} {k:9.6f} {a:9.6f} {abs(complex(k,a)):9.6f} {value: .9f}")
+
+    k, a = band_response(1)
+    n = 0.2
+    limit = 2 * asinh(hypot(sin(n * k / 2), sinh(n * a / 2))) - n
+    for offset in (-0.001, 0, 0.001):
+        eig = partial_transpose_spectrum(n, k, a, limit + offset)[0]
+        assert abs(eig) < 1e-14 if offset == 0 else eig * offset > 0
+    print(f"independent unobserved material record M < {limit:.9f} per driven site")
 
 
 if __name__ == "__main__":
