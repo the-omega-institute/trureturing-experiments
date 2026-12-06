@@ -64,8 +64,19 @@ def main():
     original = ((5, 0, 0, 0), (3, 4, 0, 0), (3, 0, 4, 0))
     print("book triangle: geometry = 1, calibrated quantum process =",
           certify_midpoint(loop(*original), Q(15, 17)))
+    right_holonomy = loop(ONE, I, J)
     print("right triangle: geometry = 1, calibrated quantum process =",
-          certify_midpoint(loop(ONE, I, J), Q(0)))
+          certify_midpoint(right_holonomy, Q(0)))
+
+    # A different lift of the identity gate has identical midpoint readout.
+    inverse = tuple(zip(*right_holonomy))
+    for representative in (ONE, I, J, K, (Q(3, 5), 0, Q(4, 5), 0)):
+        midpoint = act(right_holonomy, representative)
+        shifted = multiply(midpoint, I)
+        assert hopf(shifted) == hopf(midpoint)
+        reversed_ray = hopf(act(inverse, shifted))
+        assert reversed_ray == tuple(-component for component in hopf(representative))
+    print("right triangle: phase-shifted identity lift return = 0")
 
     # Both calibration Choi infidelities are at most (1/20)^2.
     root_error_sum = 2*Q(1, 20)
