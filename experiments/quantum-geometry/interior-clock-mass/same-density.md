@@ -31,3 +31,5 @@ With a pre-calibrated analyzer and sign, the difference estimator from n indepen
 The replay integrates three classical oscillator trajectories to obtain the mean phase and both noise quadratures. It compares these with the finite oscillator-number evolution and the closed forms at four times. This supplies a test of the stated source rules in an ideal shell well. Establishing that gravity drives such a force in an actual device requires a physical source, coherent energy reference, accessible shell dynamics and control of nongravitational interactions.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/preparation_test.py`. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1030)
+
+[Preparing the shell clock with a finite energy reference](battery.md) computes the attainable logical coherence at resonance and tests the ensemble equality with the battery retained.
