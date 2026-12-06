@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "native_mathematical_kernels_unchanged": true,
+  "only_native_delta": "carrier admission 1025..1040 -> 1041..1056",
+  "rational_interval_library_byte_identical": true
+}

@@ -1,0 +1,28 @@
+/-- The eigenvalues of a Hermitian matrix, indexed by `Fin (Fintype.card n)` where `n` is the index
+type of the matrix. -/
+noncomputable def eigenvalues₀ : Fin (Fintype.card n) → ℝ :=
+  (isSymmetric_toEuclideanLin_iff.mpr hA).eigenvalues finrank_euclideanSpace
+
+lemma eigenvalues₀_antitone : Antitone hA.eigenvalues₀ :=
+  LinearMap.IsSymmetric.eigenvalues_antitone ..
+
+/-- The eigenvalues of a Hermitian matrix, reusing the index `n` of the matrix entries. -/
+noncomputable def eigenvalues : n → ℝ := fun i =>
+  hA.eigenvalues₀ <| (Fintype.equivOfCardEq (Fintype.card_fin _)).symm i
+
+/-- A choice of an orthonormal basis of eigenvectors of a Hermitian matrix. -/
+noncomputable def eigenvectorBasis : OrthonormalBasis n 𝕜 (EuclideanSpace 𝕜 n) :=
+  ((isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace).reindex
+    (Fintype.equivOfCardEq (Fintype.card_fin _))
+
+lemma mulVec_eigenvectorBasis (j : n) :
+    A *ᵥ ⇑(hA.eigenvectorBasis j) = (hA.eigenvalues j) • ⇑(hA.eigenvectorBasis j) := by
+  simpa only [eigenvectorBasis, OrthonormalBasis.reindex_apply, toLpLin_apply,
+    RCLike.real_smul_eq_coe_smul (K := 𝕜)] using!
+      congr(⇑$((isSymmetric_toEuclideanLin_iff.mpr hA).apply_eigenvectorBasis
+        finrank_euclideanSpace ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm j)))
+
+/-- Eigenvalues of a Hermitian matrix A are in the ℝ spectrum of A. -/
+theorem eigenvalues_mem_spectrum_real (i : n) : hA.eigenvalues i ∈ spectrum ℝ A := by
+  apply spectrum.of_algebraMap_mem 𝕜
+  rw [← Matrix.spectrum_toLpLin 2]
