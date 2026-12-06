@@ -1,0 +1,42 @@
+{
+  "r266-coefficients.py": {
+    "source_sha256": "9e5efdaebb0bae60694ee1b545b36e452d64c54a4a9d9e7b4666c98de41d606c",
+    "reused_as": "r270-coefficients.py",
+    "candidate_sha256": "b808633d39ae3d81313591d4ec82399e8f21dd65d74096566b7bd44677cb77d6"
+  },
+  "r266-block-square.cpp": {
+    "source_sha256": "8e6f3234c4b850005a93d285cad5c86786ab8802993ad564f04117ec648b0bde",
+    "reused_as": "r270-block-square.cpp",
+    "candidate_sha256": "2e2d915d21139760d0fe4f0c2d9e7a3a4db6bab332341df07d7e2f931d2597fb"
+  },
+  "r266-square-check.py": {
+    "source_sha256": "2d3220a3dcdb25972d201001e12858629abe4d4164cde54fea46db790180b2fb",
+    "reused_as": "r270-square-check.py",
+    "candidate_sha256": "178ab6295251a004e2e85772082c1c1e0f9473fa769d6f558af323afa8ba16c3"
+  },
+  "r266-fourth-power.cpp": {
+    "source_sha256": "a76c544714a49d1b5c595884aa693aaede286cde6cc6f423daf4680cc9aaedff",
+    "reused_as": "r270-fourth-power.cpp",
+    "candidate_sha256": "a0edfce6ecfb75cd4160e200d8e796e22f62f185870da7dcfbdca738bd355740"
+  },
+  "r266-fourth-check.py": {
+    "source_sha256": "b2017218d2c316eea59fb180ded94b3c305fa2c3febd2b5ec4b074dfdca2c986",
+    "reused_as": "r270-fourth-check.py",
+    "candidate_sha256": "268d594d8d4eaf7f0e8c33f18fc58133423c639aaa8988acda80b4bffb20497e"
+  },
+  "r266-compute-run.py": {
+    "source_sha256": "579d306aee7fbdfe6f6cd87cd60cb05345bf7d54809716e615987cc4c386d974",
+    "reused_as": "r270-compute-run.py",
+    "candidate_sha256": "8fa4c594c2e728b0a0a9b2431e8ad25509910d081022cc9bc1d4ca3eefd49f73"
+  },
+  "r266-book-check-run.py": {
+    "source_sha256": "ddf8bdcde65efdbfdb2e66bdce1eeebe98fc51a7a57ea2caa417534d0808bead",
+    "reused_as": "r270-book-check-run.py",
+    "candidate_sha256": "87cc17f9ca0d9b26309b3fad49671209aaed9dfd8809aecbbe6d7d1aae57d044"
+  },
+  "r85-complete-integrals.py": {
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "reused_as": "r85-complete-integrals.py",
+    "candidate_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  }
+}

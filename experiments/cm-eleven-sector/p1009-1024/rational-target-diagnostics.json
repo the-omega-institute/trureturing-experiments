@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "cases": 846720,
+  "equality_rejections": 298,
+  "strict_improvements": 38551,
+  "negative_sign_rejections": 25944,
+  "weak_comparison_cases": 846720,
+  "witness": {
+    "Q": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "R": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "B": 8,
+    "H": 0,
+    "P": 1,
+    "D": 1,
+    "rational_threshold": "3/2",
+    "integer_K": 1
+  },
+  "Lean_verified": false,
+  "independent_full_matrix_replay": false,
+  "source_sha256": "c18250d456d62787052e960179963ea4a7d255e654c499684bb50366d7cab7eb"
+}

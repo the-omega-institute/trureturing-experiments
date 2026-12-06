@@ -1,0 +1,12 @@
+{
+  "native_binaries_removed": true,
+  "removed": [
+    "r270-block-square",
+    "r270-fourth-power"
+  ],
+  "rounded_matrices_removed": true,
+  "python_bytecode_removed": true,
+  "no_owned_child_jobs_running": true,
+  "coefficient_array_retained_for_archive": true,
+  "clean_core_worktree_retained_for_next_round": true
+}

@@ -1,0 +1,8 @@
+WARNING books/omega-unification/zh/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+WARNING books/omega-unification/en/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+check: hidden by site.toml [books].hide, not checked: example-monograph, example-primer
+check: 1 book(s), 0 error(s), 6 warning(s)

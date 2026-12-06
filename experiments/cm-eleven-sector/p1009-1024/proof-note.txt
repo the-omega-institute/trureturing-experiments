@@ -1,0 +1,129 @@
+# R270: direct rational target admission for the complete eleven-sector CM supplier
+
+This round tests the original complete unweighted fourth-power majorants for p=1009,...,1024 against the unchanged p=3 target. It also isolates the exact quantization loss of the previously published integer target test. Everything new here is a manual argument or finite scientific computation, not a new Lean theorem, an independent full numerical replay, or an independent complete RH proof. Scope was claimed on books issue #5917 before the computation. No book source or Lean file was changed.
+
+## Exact root-free rational target and proof
+
+Let Q,R be finite Hermitian complex matrices, D,P>0, B,H>=0, and U=D^2 Q^2-P R. Assume every absolute row sum of R^2 is at most B/2 and every absolute row sum of U is at most H/2. The already frozen complex quadratic-row estimate applies with a_i=conj(x_i) and both weights one. Its orientation is x* K x; using a_i=x_i instead would generally give the wrong quadratic form. Hermitian symmetry supplies the matching norm symmetry. The argument already published through p=1008 gives
+
+    ||R||^2 <= B/2,
+    D^2 ||Q||^2 <= P sqrt(B/2)+H/2.
+
+Equivalently, define the exact nonnegative supplier root
+
+    alpha = sqrt((H + sqrt(2 B P^2))/2).
+
+Then ||Q|| <= alpha/D. This bound does not assume R is positive semidefinite or that sector matrices commute. The frozen analytic theorem does not certify the actual coefficient enclosures, residue rows or fourth-power rows.
+
+For an arbitrary real target r, the following equivalence is exact:
+
+    alpha < r
+      iff r>0 and 2r^2-H>0 and (2r^2-H)^2 > 2 B P^2.
+
+Proof: alpha>=0, so strict comparison requires r>0. Since alpha^2=(H+sqrt(2BP^2))/2>=0, comparing nonnegative squares gives alpha<r iff sqrt(2BP^2)<2r^2-H. The right side must be positive; another comparison of nonnegative squares gives the last strict inequality. Both implications retain these sign conditions. Equality in the last comparison yields alpha=r on the admissible branch and must be rejected for this strict supplier target. If B=H=0 the criterion reduces correctly to r>0. A negative sign branch cannot be admitted merely because its square is large.
+
+For rational r=a/c in lowest terms, c>0, write Z=2a^2-Hc^2. The complete admission is entirely integral:
+
+    a>0, Z>0, Z^2 > 2 B P^2 c^4.
+
+For a maximum complete integer row bound B=max_i row_i, the last inequality is equivalent to Z^2>2P^2 c^4 row_i for every row. These potentially large integers use arbitrary precision; no native-width claim is transferred to them.
+
+The non-strict companion is exact too:
+
+    alpha <= r
+      iff r>=0 and 2r^2-H>=0 and (2r^2-H)^2 >= 2 B P^2,
+
+or a>=0, Z>=0, Z^2>=2BP^2 c^4 for r=a/c. The proof compares nonnegative squares in the same two steps. It includes a=0 exactly when B=H=0. This criterion preserves equality instead of substituting the strict test.
+
+For the actual desired matching floor T, take
+
+    r = D (L/2-delta-T).
+
+The admitted inequality implies ||Q||<L/2-delta-T. Since ||V-Q||<=delta, L/2-||V||>T. This strict criterion characterizes the chosen unrounded supplier, not the true matrix norm: rejection supplies no negative vector and does not refute a stronger true CM bound. The weak companion instead characterizes the numerical endpoint L/2-delta-alpha/D>=T. On the actual CM blocks the separate complete Gamma inequality is tau_0(pT)>L, so this weak numerical endpoint still gives a strict true matching-block margin. Equality is not evidence for the literal numerical assertion L/2-delta-alpha/D>T. For example D=P=1,Q=R=[1],U=0,B=2,H=0,r=1 has exact supplier equality: the strict gate rejects and the weak one accepts. An actual Gamma diagonal strictly above its lower envelope supplies the remaining strictness. This uses the existing complete Gamma fact and leaves its tail and crossing obligations intact.
+
+## Why the integer target can reject a valid supplier
+
+The published test takes K=ceil(r)-1, the largest integer strictly below r, and accepts K>=0, d=2K^2-H>=0, d^2>=2BP^2. That is equivalent to ceil(alpha)<r. It implies the new direct test, but the converse fails because alpha need not be integral. This does not invalidate any accepted historical certificate.
+
+A native-compatible Gaussian-integer Hermitian example is
+
+    D=P=E=1, Q=[[1,1],[1,-1]], R=Q^2=2I, U=0,
+    H=0, R^2=4I, B=8, alpha=sqrt(2), r=3/2.
+
+Here Q^2=2I also proves ||Q||=sqrt(2) directly. The integer test has K=1 and 4<16, so it rejects. The rational test has a=3,c=2,Z=18 and 324>256, so it accepts. This example retains exact complete row bounds and the original decomposition; it does not exploit a non-Hermitian or nonintegral surrogate.
+
+No new matrices are needed to refine a rational norm endpoint. For s>=0 take the least nonnegative integer k_s for which
+
+    d_s=2k_s^2-H 2^(2s) >=0,
+    d_s^2 >= 2 B P^2 2^(4s).
+
+It equals ceil(2^s alpha). The upper endpoint k_s/(D 2^s) is no larger than the original k_0/D and loses less than 1/(D 2^s) against alpha/D. Leastness is checked by rejection at k_s-1 when k_s>0. Complete row suppliers, coefficient errors, both finite endpoints and the one crossing debit stay fixed. No timing improvement is asserted.
+
+## Actual scientific scope and preserved manuscript
+
+The native interval producer retains all 322 signed arithmetic terms, including primitive corrections at 25,625,15625; sectors -5,...,5; 512 envelope cells; phase/weight denominator 2^25; coefficient denominator D=2^20; E=4096; P=2^28; delta=58443/524288. The noncommutative finite Toeplitz recurrence retains both ordered endpoint products. Componentwise truncation toward zero preserves Hermitian symmetry. Each of sixteen complete matrices has dimension 5632. All actual product, recurrence, chord and row-accumulator bounds are checked before native multiplication.
+
+The unchanged target is T0=2057305236341/409600000000, attained by the accepted p=3 matching endpoint. The complete crossing debit is ell=1435648021/344064000. Historical prefix floor T0-ell=7312209438161/8601600000000>17/20 remains the target; stronger historical subbands, including >79/10, >649/100 and >659/100, remain intact.
+
+The fixed book baseline is 7abf1787f7f138bb6931b0918e81293c128cb5fd on docs/rh-ar-rh11-r270-1206-182510, with 1007 endpoint pairs p=2,...,1008 and 76 interval conclusions. Both languages are separately reconciled. The two proof pages already have 1000 lines; the endpoint pages retain room. A later publication must integrate this shorter target explanation into the existing section rather than append beyond that limit.
+
+Complete production covers 90112 fourth-power scalar rows and 253800448 upper-triangle entries. Independent arbitrary-precision samples cover 9680 first-square entries and 80 fourth-power entries, retaining interior positions and both finite endpoints. These samples are not a full independent numerical replay. Every original target row, adjacent root, Gamma endpoint and inherited conclusion is reconciled separately.
+
+The complete Gamma lower endpoint retains 64 positive series terms and the full positive integral tail at t=327680p<pT. Its twelve-term rational logarithm expansion is rounded downward at denominator 10^9; an independent fifty-term rational logarithm enclosure with an explicit positive remainder rechecks each endpoint. Gamma growth alone does not identify the weakest matching block.
+
+## Inspected upstream Lean blueprint
+
+The existing frozen declaration is D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows. Instantiate both weights with one and a_i=conj(x_i); apply it to K=R^2 with eta=B/2 and to K=U with eta=H/2. Preserve conjugation in the finite double sum and use the Hermitian identities to obtain the real quadratic bounds before the operator norm estimate. Matrix.Norms.L2Operator must be selected explicitly. The existing interfaces Matrix.l2_opNorm_toEuclideanCLM and ContinuousLinearMap.opNorm_le_bound were inspected in R266; they do not supply the numerical premises.
+
+For the scalar rational comparison, local Mathlib/Analysis/Real/Sqrt.lean provides Real.sqrt_nonneg, Real.sq_sqrt, Real.sqrt_lt (nonnegative argument and nonnegative comparison side), and Real.sqrt_lt' (strictly positive comparison side). Use the two guarded square-root comparisons to prove alpha<r iff the polynomial gate, then clear only the known positive denominator c and use ring normalization. The upstream scalar theorem should have an actual finite-supplier consumer; no unused bind-only wrapper is proposed. This note contains no Lean implementation and claims no new kernel acceptance.
+
+Actual coefficient interval enclosures, rational modulus chords, conjugation-compatible truncation, finite endpoint recurrence, all complete row suppliers, weighted form-domain closure and continuous-tail control remain separate obligations. A frozen analytic theorem or the already certified RH does not discharge them.
+
+## Provenance and verification status
+
+The SOTA reference remains lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207: the November 25, 2026 compact release has 76149 code lines and 794 modules, alongside the existing Brox and Rubinstein simplification references. Actual book lock is trureturing@0e9021eca8bed137670a5f84742ef3ba323a5d97. Immutable API readback confirms unchanged frozen states for the three terminal RH/Dirichlet-GRH theorems and the reused complex-row theorem. General Dedekind/Hecke/Artin GRH, simplicity of zeta zeros and an independent complete human-readable proof remain separate open frontiers.
+
+The rational-gate diagnostic passes 846720 exact finite cases against independently isolated nested radicals, including 298 equality rejections, 38551 genuine quantization improvements and 25944 negative-sign cases. This is finite algebra evidence, not a universal proof or independent review seat. Both strict and weak comparisons are checked against the isolated radical intervals; the universal arguments are written above. No external reviewer or Pro seat was used in this round.
+
+All original unweighted fourth-power blocks p=1009,...,1024 pass the unchanged target; all first-square suppliers miss it. No diagonal or shifted weights were computed. The exact accepted pairs and original row maxima are:
+
+| p | Gamma lower L | norm upper C | B0 | H | least k | target K |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1009 | 21572245879/500000000 | 10914797/1048576 | 369759655779 | 2347835064325 | 10797911 | 17236551 |
+| 1010 | 43146472937/1000000000 | 10809523/1048576 | 355459567876 | 2330845654459 | 10692637 | 17237590 |
+| 1011 | 10787113039/250000000 | 1372347/131072 | 378715873800 | 2340404675851 | 10861890 | 17238628 |
+| 1012 | 43150429417/1000000000 | 5702507/524288 | 442363706144 | 2353369070471 | 11288128 | 17239664 |
+| 1013 | 21576202363/500000000 | 5566851/524288 | 401028204453 | 2336105921277 | 11016816 | 17240700 |
+| 1014 | 21577189043/500000000 | 10972245/1048576 | 377796453649 | 2340488018805 | 10855359 | 17241735 |
+| 1015 | 43156349501/1000000000 | 11095399/1048576 | 395425665146 | 2336293296408 | 10978513 | 17242768 |
+| 1016 | 21579159487/500000000 | 11745849/1048576 | 498871557048 | 2333183013223 | 11628963 | 17243801 |
+| 1017 | 4316028651/100000000 | 11136449/1048576 | 401426426105 | 2337822539500 | 11019563 | 17244832 |
+| 1018 | 2697640757/62500000 | 1420959/131072 | 436508672445 | 2346616625190 | 11250786 | 17245863 |
+| 1019 | 5395526973/125000000 | 11143063/1048576 | 402406294235 | 2336053121842 | 11026177 | 17246892 |
+| 1020 | 4316617753/100000000 | 5583361/524288 | 405840801591 | 2355161454313 | 11049836 | 17247921 |
+| 1021 | 21584068677/500000000 | 10886649/1048576 | 365923456601 | 2334258751293 | 10769763 | 17248948 |
+| 1022 | 43170095259/1000000000 | 2704339/262144 | 356477878579 | 2342038535874 | 10700470 | 17249975 |
+| 1023 | 34537641/800000 | 338897/32768 | 360171350409 | 2342915962936 | 10727818 | 17251001 |
+| 1024 | 43174005329/1000000000 | 10961549/1048576 | 376303020356 | 2337927312075 | 10844663 | 17252025 |
+
+The weakest matching endpoint is the interior carrier p=1016, 21253007301251/2048000000000. Subtracting ell once gives the complete signed-band floor 266857150701271/43008000000000 >31/5, with exact strict margin 207550701271/43008000000000. The signed subband has dimension 180224. Appending these sixteen pairs to the unchanged 1007 predecessors gives 1023 pairs through p=1024; the p=3 minimum is unchanged. The signed prefix 2<=|p|<=1024 has dimension 11523072 and retains 7312209438161/8601600000000 >17/20. Adding p=+/-1 gives dimension 11534336 and retains only the existing common >-4/25 bound, without establishing positivity of that enlarged band. All 76 historical conclusions remain reconciled separately. The prospective publication would add the new subband and cumulative-prefix conclusions, while retaining the older cumulative rows.
+
+Actual direct rational-target comparison reuses all 90112 native rows and passes every one. No actual new block is rescued by removing integer quantization, because the original integer gate already passes these sixteen. The 38551 strict improvements belong only to the separate finite diagnostic family. At grid scale 2^20, the refined minimum remains p=1016, with matching endpoint 22285393696500552951/2147483648000000000 and band floor 279820010217999611971/45097156608000000000. These use exactly the same B0,H and coefficient error. Each refined norm upper endpoint improves by less than 1/D; this is a rational rounding refinement, not a better native matrix supplier or a measured speedup. The original sixteen endpoints above remain authoritative for the proposed initial publication.
+
+Actual verification and terminal receipts:
+
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -u r270-evidence/r270-compute-run.py: exit 0; both native compilations and all three science stages exit 0. Scientific elapsed time 1804.771 seconds; maximum child RSS 362627072 bytes. Native production covers all 90112 target rows and 253800448 upper-triangle entries, with 9680 separately recomputed first-square samples and 80 fourth-power samples.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r270-evidence/reconcile-certificates.py: exit 0; all new endpoint pairs, complete rows, adjacent roots, independent Gamma enclosures, 1007 prior pairs and 76 historical conclusions reconcile exactly.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r270-evidence/rational-target-diagnostics.py: exit 0; 846720 strict and 846720 weak comparisons checked against exact radical isolation, including 298 equality cases. These are two comparisons on the same 846720 finite instances, not twice as many independent instances.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r270-evidence/integer-capacity-diagnostics.py: exit 0; all 127680 predecessor cases pass, preserving 180 weak equalities and 5730 sign-guard rejections.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r270-evidence/rational-actual-targets.py: exit 0; every actual row passes the rational target; all sixteen dyadic refinements have adjacent-integer rejection certificates. No additional native matrix computation is used.
+- ./tbook check --book omega-unification: exit 0; check: 1 book(s), 0 error(s), 6 warning(s), in unchanged heading and cross-book-link locations. Elapsed 1729.623 seconds. All 431 captured inputs remain unchanged; stderr is empty. No heavy local publication build was run. The one fixed worktree remains clean; neither this local check nor the manual arithmetic claims CI or Lean acceptance for new content.
+
+Predecessor acceptance: books #8381 is MERGED at 5c02b7c50b0825d0f5daa73b81f5a799f51acd44. Archive #1088 had all five checks pass and CLEAN/MERGEABLE readiness; it was merged at df06f7c3107aa703fdcf443540c83d8deaeed950, and all 87 landed blobs match the immutable original content. No corresponding push run existed when queried. Books #8390 is MERGED at 3fa14058be19bd0a0655caf13f03157d972bfb6a with all checks passing; both changed appendix-i language files match the checked candidate at landing. Pages deployment is a separate unverified boundary. The local book check remains bound to the earlier fixed 7abf1787f7f138bb6931b0918e81293c128cb5fd baseline, not these later merge trees.
+
+All owned scientific and book-check jobs have ended and their original streams and exits are preserved. Native binaries, per-carrier rounded matrices and Python bytecode are removed after collection; the clean single continuing worktree is retained for the lane. Original sources, the current coefficient input, exact row receipts and this note stay in persistent lane storage through the next archive/publication acceptance. The accepted R266 regenerable coefficient array was removed after verifying its manifest hash and lack of open users; its sources and hash are archived. No physical-space release is inferred from the logical byte count. No extra worktree or donor was created, and other owners' work was untouched.
+
+There remain 148975 unresolved positive blocks p=1025,...,149999, the other 1013 phase sectors, the complete continuous tail and the finite-rank-corrected 17/2 Schur gap. Conjugation covers negative carriers in the balanced sectors; the complete crossing debit is paid once, and the exact Gamma-weighted form domain and finite-carrier form core remain mandatory. Bare L2 convergence is not a replacement.
+
+Next round: synchronize fresh main, archive R270 originals, and publish all sixteen original endpoint pairs and the shorter rational-target comparison bilingually in the existing unnumbered CM appendices. Preserve all 1007 predecessor pairs, 76 historical conclusions, prefix >17/20 and every historical subband, all suppliers, complete Gamma tails, signs, ordered endpoints, integer guards, weighted domain and one crossing debit. Integrate the shorter proof at its existing location and retain the 1000-line limit, using the existing endpoint appendix for data and detailed integer comparisons. The fresh publication branch must be rebased onto origin/main immediately before its first push; publish after scoped verification and Guard, then hand off CI without waiting.
+

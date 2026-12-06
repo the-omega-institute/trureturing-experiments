@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "minimum_carrier": 1016,
+  "band_matching": "21253007301251/2048000000000",
+  "band_floor": "266857150701271/43008000000000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "prior_pairs_preserved": 1007,
+  "all_pairs": 1023,
+  "prior_conclusions_preserved": 76,
+  "remaining_positive_blocks": 148975,
+  "native_target_rows": 90112,
+  "native_upper_triangle_entries": 253800448,
+  "independent_first_square_entries": 9680,
+  "independent_fourth_entries": 80,
+  "no_refined_weights_computed": true,
+  "Lean_verified": false,
+  "independent_full_replay": false,
+  "squared_row_passes": [],
+  "page_lines": {
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": 1000,
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": 541,
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": 1000,
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": 541
+  },
+  "source_sha256": "8af86e5f8228c838ae35d1006a7834aedcef77de72ff1f4cc3b15415b134758c"
+}
