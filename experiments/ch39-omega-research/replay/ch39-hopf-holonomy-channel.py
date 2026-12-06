@@ -106,6 +106,40 @@ def certify_echo(holonomy, expected_alignment, expected_return):
           "middle phase reset return =", reset, "gap =", retained-reset)
 
 
+def certify_pauli_control(holonomy, alignment, expected_return):
+    # Pauli conjugations are half-turns about the three Bloch axes.
+    pauli_axes = (ONE, I, J, K)
+    weights = ((1+3*alignment)/4,) + ((1-alignment)/4,)*3
+    assert min(weights) >= 0 and sum(weights) == 1
+    inverse = tuple(zip(*holonomy))
+
+    for ray in (I, J, K):
+        forward = [
+            act(holonomy, multiply(multiply(pauli, ray), conjugate(pauli)))
+            for pauli in pauli_axes
+        ]
+        single_mean = tuple(
+            sum(weight*value for weight, value in zip(weights, component))
+            for component in zip(*forward)
+        )
+        assert single_mean == tuple(alignment*value for value in act(holonomy, ray))
+
+        independent_mean = [Q(0)]*4
+        for first_index, (first_weight, state) in enumerate(zip(weights, forward)):
+            unrotated = act(inverse, state)
+            for second_index, (second_weight, pauli) in enumerate(zip(weights, pauli_axes)):
+                returned = multiply(multiply(pauli, unrotated), conjugate(pauli))
+                if first_index == second_index:
+                    assert returned == ray
+                for index, component in enumerate(returned):
+                    independent_mean[index] += first_weight*second_weight*component
+        assert tuple(independent_mean) == tuple(alignment**2*value for value in ray)
+        assert (1+dot(ray, independent_mean))/2 == expected_return
+
+    print("Pauli control weights =", weights, "shared-label return =", 1,
+          "independent-label return =", expected_return)
+
+
 def main():
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
@@ -113,10 +147,13 @@ def main():
     assert hopf(act(h, I)) == (0,Q(161,289),Q(240,289),0)
     assert spectrum == (Q(31,34), Q(1,34))
     certify_echo(h, Q(15,17), Q(257,289))
+    certify_pauli_control(h, Q(15,17), Q(257,289))
 
     # The right triangle with vertices 1, i, j attains the maximum echo gap.
     right_triangle = (ONE, I, J)
-    certify_echo(loop(*right_triangle), Q(0), Q(1,2))
+    right_holonomy = loop(*right_triangle)
+    certify_echo(right_holonomy, Q(0), Q(1,2))
+    certify_pauli_control(right_holonomy, Q(0), Q(1,2))
 
     # Rotate the entire triangle, keeping the Hopf pole fixed.
     # The angle is identical, but now the holonomy axis equals the pole.
