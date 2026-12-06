@@ -35,6 +35,20 @@ $$
 
 For sufficiency choose ground-state modes of positive frequencies $u_j/\Delta=(2j+1)\pi/(N\Delta)$ with $A_j=\lambda_j/[N(1-\cos u_j)]$. A zero-weight mode may be omitted. Spectral decomposition gives all target moments. Since $L_0=0$ and $C_0=2L_1$, integrating the second differences restores $L_k=k\ell$. The free $\beta$ matches the first phase and fixes the rest. This is attainability over unrestricted passive harmonic modes. A particular shell's measured spectrum, force strengths, temperature and available direct phase can narrow the interval. Prescribing nonzero $d$ forever at exactly fixed per-bin retention is inconsistent with this family.
 
+## Two separately calibrated force strengths
+
+If the two clocks couple differently to the same modes, separately measure $L^A_k$ and $L^B_k$. In a mode let $f_A,f_B$ be real signed amplitudes in the normalization in which $A=f_i^2$ for a single clock. In the mixed phase use $f_A f_B$. Write $T_i$ for the real Toeplitz matrix of $\delta^2L^i_k$, and $H$ for the real antisymmetric matrix with entries $\delta^2\Theta_{a-b}/2$. The observable block matrix
+$$
+ \begin{pmatrix}T_A&iH\\ (iH)^\dagger&T_B\end{pmatrix}
+$$
+is positive semidefinite. Indeed the full clock-indexed spectral matrix $Q$ is a sum of rank-one positive matrices built from $f_i e^{\pm iku_j}$ and the nonnegative thermal weights. Complex conjugation followed by multiplication on both sides by $S=\operatorname{diag}(I_N,-I_N)$ preserves positivity. The displayed observable is $(Q+S\bar Q S)/2$. The unknown real cross and imaginary single-clock entries cancel.
+
+For $L^A_k=k\ell_A$, $L^B_k=k\ell_B$ and constant second phase difference $d$, Fourier diagonalization now gives two-by-two blocks with diagonal $(2\ell_A,2\ell_B)$ and cross entry $(d/2)\cot[(2j+1)\pi/(2N)]$. Their determinants yield the sharp bound
+$$
+ |d|\le4\sqrt{\ell_A\ell_B}\tan\frac{\pi}{2N}.
+$$
+For positive losses start with the single-clock construction at $\ell=\sqrt{\ell_A\ell_B}$, use the same force directions, and multiply its amplitudes by $(\ell_A/\ell_B)^{1/4}$ for A and the reciprocal factor for B. All target time differences follow. If either loss is zero, $d=0$ and the other clock can couple to its own modes. The bound covers mode-dependent relative signs without requiring access to the common source.
+
 ## Where seven holds change the answer
 
 Take $s=3/8$ and $d=1$ radian for the second difference of the sampled phase. Six holds permit up to $1.051249625$ rad, and seven permit only $0.895471506$ rad. These numbers refer to the same $\Delta$ and use the sample at time zero as well. At $N=7$ the last Fourier vector gives a normalized quadratic form $-0.228984628$.

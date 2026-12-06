@@ -49,6 +49,33 @@ def main():
             for w,_,_ in modes:
                 eig = 2*ell+d/(2*tan(w/2))
                 assert abs(eigenmode_score(seq,w)-eig) < 3e-12
+    # Recompute both fringe histories and the signed cross response from their forces.
+    ell_a,ell_b = 0.16,0.81
+    n = 5
+    d = -4*sqrt(ell_a*ell_b)*tan(pi/(2*n))
+    aligned = extremal_modes(n,sqrt(ell_a*ell_b),d)
+    ratio = (ell_a/ell_b)**0.25
+    for factor,expected in ((ratio,ell_a),(1/ratio,ell_b)):
+        single = [(w,a*factor**2,occ) for w,a,occ in aligned]
+        loss,_ = holds(single,n,0)
+        assert max(abs(v-j*expected) for j,v in enumerate(loss)) < 1e-13
+    _, angle = holds(aligned,n,0)
+    assert all(abs(angle[j+1]-2*angle[j]+angle[j-1]-d)<1e-13 for j in range(1,n))
+    # For unequal, non-collinear signed forces verify the observable block entries
+    # directly against each outer product and its conjugate/sign-flipped partner.
+    physical = [(0.7,0.8,-0.2,0.3),(2.1,0.4,0.6,0)]
+    losses = [holds([(w,fs[i]**2,occ) for w,*fs,occ in physical],5,0)[0]
+              for i in (0,1)]
+    _,angle = holds([(w,fa*fb,occ) for w,fa,fb,occ in physical],5,0.9)
+    for k in range(5):
+        for i in (0,1):
+            for j in (0,1):
+                z = sum(fs[i]*fs[j]*(1-cos(w))*((occ+1)*phase(1j*k*w)+occ*phase(-1j*k*w))
+                        for w,*fs,occ in physical)
+                inferred = moments(losses[i],angle)[k]
+                observed = inferred.real if i==j else 1j*inferred.imag
+                assert abs(observed-(z+(-1)**(i+j)*z.conjugate())/2) < 1e-13
+
     modes = [(0.29,2.1,0.3),(1.04,0.7,2.5),(4.6,0.6,0)]
     seq = moments(*holds(modes,9,0.43))
     for k,entry in enumerate(seq):
