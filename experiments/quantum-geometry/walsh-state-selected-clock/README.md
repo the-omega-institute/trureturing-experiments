@@ -29,6 +29,8 @@ At $\eta=1$, both metrics are $I_2$ and every effective state is $I_8/8$. The ma
 
 The marked result assumes a classical value supplied by preparation or a side channel. A single fixed positive linear map on the pinched quantum input cannot realize this whitening on the eight-label ensemble for $0<\eta<1$. Both the original and effective uniform ensembles average to $I_8/8$, so any such map would be unital. Positivity would then send $\rho_a\succeq\eta I_8/8$ to an output with the same lower bound, yet $\widetilde\rho_a$ has eigenvalue $B_\eta<\eta/8$.
 
+The same lower-eigenvalue gap excludes a fixed positive linear map $\Lambda$ with a postselected success branch $\Lambda(\rho_a)=p_a\widetilde\rho_a$ of nonzero total weight. For each $a=(s,t)$ use the Walsh outcome $f(a)=(s,t\mathbin{\mathrm{xor}}1)$, which has weight $B_\eta$ in $\widetilde\rho_a$. Positivity gives $p_a B_\eta\geq(\eta/8)\langle f(a)|\Lambda(I_8)|f(a)\rangle$. Since $f$ is a permutation and $\sum_a\rho_a=I_8$, summing gives $B_\eta\sum_a p_a\geq(\eta/8)\sum_a p_a$, a contradiction.
+
 The whitening rule itself gives different results when mixing and calibrating in opposite orders. Take two opposite spin labels with the same spectator label $t$. Their equal mixture has spin marginal $I_2/2$, so its calibrated probability of spectator $t$ is $1-3\eta/4$. Whitening the original labels individually and then averaging gives $A_\eta+1/8$. Their difference is $3(1-\eta)^2/[4(2-\eta)]$.
 
 ## Exact replay
