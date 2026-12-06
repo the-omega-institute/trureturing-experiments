@@ -36,6 +36,8 @@ The intermediate factor $s_0$ refers to the separate pinching event. If a calibr
 
 ## Scale for transferring one optical excitation
 
+For a compact stack at the same local energy contrasts, the [static dominant-energy bounds](compact-shell-envelope.md) limit the phase gain and its ratio to proper-clock linewidths.
+
 For a weakly compact family of compensated spherical shells the normalized ADM cross energy of two outward transfers is proportional to minus the overlap of their radial intervals. For overlap from $r$ to $R$, the leading inverse length is $K=1/r-1/R$. Each transfer moves a redshift-matched logical energy contrast $\epsilon_i$. The geometric mass length for this contrast is $G\epsilon_i/c^4$ and conversion back to energy multiplies by $c^4/G$. The conditional phase rate, if the four complete branch energies evolve coherently, is therefore
 
 $$

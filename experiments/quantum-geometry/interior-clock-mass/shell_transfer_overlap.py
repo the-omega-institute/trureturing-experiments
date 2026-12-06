@@ -7,11 +7,11 @@ RADII = tuple(map(D, ("5", "8", "12", "18")))
 MASSES = tuple(map(D, (".35", ".6", ".75", "1")))
 
 
-def junction(masses):
+def junction(masses, radii=RADII):
     """Solve the unsquared ordinary jump at each radius, starting at a flat center."""
     enclosed = D(0)
     layers = []
-    for radius, proper in zip(RADII, masses):
+    for radius, proper in zip(radii, masses):
         inside = (1 - 2*enclosed/radius).sqrt()
         outside = inside - proper/radius
         assert proper > 0 and outside > 0
@@ -22,15 +22,15 @@ def junction(masses):
     return layers
 
 
-def response():
-    layers = junction(MASSES)
+def response(masses=MASSES, radii=RADII):
+    layers = junction(masses, radii)
     downstream = D(1)
     rates, weights = [], []
     for j in reversed(range(len(layers))):
         mass, inside, outside = layers[j]
-        gap = 1/(RADII[j] - 2*mass)
+        gap = 1/(radii[j] - 2*mass)
         if j+1 < len(layers):
-            gap -= 1/(RADII[j+1] - 2*mass)
+            gap -= 1/(radii[j+1] - 2*mass)
         rates.append(downstream*outside)
         weights.append(gap/downstream)
         downstream *= outside/inside
