@@ -54,3 +54,38 @@ The replay uses rational squared amplitudes in common embedded TT coordinates. F
 ~~~sh
 python3 experiments/quantum-geometry/staggered-relative-soft-tt/ch39-staggered-relative-soft-tt.py
 ~~~
+
+## Continuum angular contraction
+
+For the physical kick \(\exp(-i\kappa\tau V)\), multiply the profile by \(\tau\) and the squared-norm coefficient by \(\tau^2\). Refine at strict CFL with fixed nonzero physical momenta \(P,Q\). Then \(b_P\to P\), \(\nu_P^2\to(2|P|)^{-1}\), and \(v_P\to\widehat P\). The limit of the physical profile is
+\[
+ A_P^{\rm cont}(n)=
+ \frac{\operatorname{TT}_n(P\otimes P)}{2\sqrt{2}|P|(1-\widehat P\cdot n)} .
+\]
+To pass to angular integrals, use \(v_p\parallel b_p\), with the same orientation at a moving mode. Writing \(x=\widehat b_p\cdot n\), the ratio \((1-x^2)/(1-|v_p|x)\) is at most \(2\) for \(x\ge0\) and at most \(1\) for \(x\le0\). The remaining factor \(\nu_p^2|b_p|^2\) stays bounded on refinement. Pointwise convergence except at the forward directions therefore gives convergence of the squared and cross angular integrals by dominated convergence. In any bounded physical momentum set, sufficiently fine spatial steps give \(|a_i p_i|<\pi/2\). The sines are then injective and the only stationary momentum in that set is zero, so distinct nonzero momenta in the set cannot have matching lattice profiles.
+
+Let \(a=\widehat P\), \(b=\widehat Q\), \(s=a\cdot b\), and \(d=1-s\). The normalized spherical average of the two unit-direction TT tensors contracted and divided by \((1-a\cdot n)(1-b\cdot n)\) is
+\[
+ f(s)=\tfrac12+\tfrac{s}{6}+d\log(d/2),\qquad f(1)=\tfrac23 .
+\]
+To derive it, set \(A=1-a\cdot n\) and \(B=1-b\cdot n\). The undivided contraction is \((s-(a\cdot n)(b\cdot n))^2-\tfrac12(1-(a\cdot n)^2)(1-(b\cdot n)^2)\). Dividing by \(AB\) splits it into
+\[
+ \frac{A-d}{B}+\frac{B-d}{A}-A-B+\frac{AB}{2}+2d
+ +\frac{d^2}{AB}-d\left(\frac1A+\frac1B\right).
+\]
+The first two terms each have spherical average \(s\), by azimuthal averaging about the axis in their denominator. Also \(\langle A\rangle=\langle B\rangle=1\) and \(\langle AB\rangle=1+s/3\), giving \(1/2+s/6\) for the regular part.
+
+For \(d>0\), replace \(A,B\) in the last three denominators by \(A+\epsilon,B+\epsilon\). The spherical average of \(1/(A+\epsilon)\) is \(\tfrac12\log((2+\epsilon)/\epsilon)\). Combining the product of denominators with a parameter \(t\in[0,1]\), its average is
+\[
+ \int_0^1\frac{dt}{\epsilon(2+\epsilon)+2dt(1-t)}
+ =\frac{1}{d z}\log\frac{z+1}{z-1},
+ \qquad z=\sqrt{1+2\epsilon(2+\epsilon)/d}.
+\]
+The regulator combination tends to \(d\log(d/2)\). Near either forward pole at angular distance \(\alpha\), its combined integrand is bounded by a constant times \((\alpha+\epsilon)/(\alpha^2+\epsilon)\le 1/\alpha+1\), which is integrable on the sphere. This justifies removing the regulator in the integral. The result is continuous at \(s=1\) since \(d\log d\to0\). At \(s=1\) the contraction reduces directly to \((1+a\cdot n)^2/2\), whose average is \(2/3\).
+
+The cross coefficient with measure \((2\pi)^{-3}d\Omega\) is \(|P||Q|f(s)/(16\pi^2)\). The individual coefficient is \(|P|^2/(24\pi^2)\), giving the relative coefficient
+\[
+ \frac{(|P|-|Q|)^2}{24\pi^2}
+ +\frac{|P||Q|}{8\pi^2}d\left(\tfrac16-\log(d/2)\right).
+\]
+It vanishes exactly when \(P=Q\). The replay compares direct spherical quadrature of the contraction at \(s=-1,0,1\) with the formula, retaining the exact lattice checks above.

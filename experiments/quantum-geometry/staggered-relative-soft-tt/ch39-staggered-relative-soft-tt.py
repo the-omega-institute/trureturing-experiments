@@ -1,7 +1,7 @@
-"""Exact angular checks for relative soft profiles at strict isotropic CFL."""
+"""Exact lattice checks and a continuum angular integral replay."""
 
 from fractions import Fraction as Q
-from math import isqrt
+from math import cos, isqrt, log, pi, sqrt
 
 
 AXES = range(3)
@@ -111,7 +111,42 @@ def check_profiles():
     print("Both stationary profiles vanish.")
 
 
+def continuum_contraction(cosine, polar_bins=192, azimuth_bins=384):
+    """Average the TT contraction for unit hard momenta with this cosine."""
+    sine = sqrt(1 - cosine**2)
+    azimuths = tuple(cos(2 * pi * (i + 0.5) / azimuth_bins) for i in range(azimuth_bins))
+    integral = 0.0
+    for i in range(polar_bins):
+        along_first = -1 + 2 * (i + 0.5) / polar_bins
+        transverse = sqrt(1 - along_first**2)
+        for azimuth in azimuths:
+            along_second = cosine * along_first + sine * transverse * azimuth
+            cross = cosine - along_first * along_second
+            trace = (1 - along_first**2) * (1 - along_second**2) / 2
+            integral += (cross**2 - trace) / ((1 - along_first) * (1 - along_second))
+    return integral / (polar_bins * azimuth_bins)
+
+
+def check_continuum():
+    # ln(2) = 2 atanh(1/3), with a positive geometric bound on its tail.
+    terms = 14
+    log_two_lower = 2 * sum(Q(1, (2*j + 1) * 3**(2*j + 1)) for j in range(terms))
+    log_two_upper = log_two_lower + Q(9, 4 * (2*terms + 1) * 3**(2*terms + 1))
+    assert log_two_upper - log_two_lower < Q(1, 10**14)
+    log_two = float((log_two_lower + log_two_upper) / 2)
+
+    for cosine, expected in ((-1, 1/3), (0, 1/2 - log_two), (1, 2/3)):
+        numerical = continuum_contraction(cosine)
+        assert abs(numerical - expected) < 3e-4
+        print(f"Continuum cosine {cosine:+d}. Angular contraction {numerical:.8f}.")
+    # Equal unit momenta have coefficient π² L = 1/12 − f(s)/8.
+    assert Q(1, 12) - Q(1, 3) / 8 == Q(1, 24)
+    assert Q(1, 12) - Q(2, 3) / 8 == 0
+    assert abs(log(2) - log_two) < 1e-14
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run this replay with Python assertions enabled.")
     check_profiles()
+    check_continuum()
