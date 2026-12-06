@@ -37,6 +37,21 @@ An explicit record attains this value. Use one diagonal Kraus operator for each 
 
 Summing all 36 entrywise Kraus products gives unit diagonal and every off-diagonal $1/2$. Thus these are normalized measurement branches of precisely the stated channel. Each $S$ collects all positive posterior excess for its record. Their weighted total is $841/1280$, reaching the upper bound. For comparison the output linear entropy is $21/32$, smaller by $1/1280$. The marker geometry also occurs in symmetric quantum-state discrimination. Its usual guessing-probability and Shannon-information objectives differ from this posterior total-variation objective. [Symmetric marker ensemble](https://arxiv.org/abs/0905.0510)
 
+### Increasing the available travel time
+
+Allowing transport changes the record that maximizes the average unsupported fraction. At half pinching the sharp values for the same cubic arrangement are
+
+| Reachable from each vertex | Largest $\mathbb{E}_h D_R(p,q_h)$ | An attaining record |
+|---|---:|---|
+| Only itself | $841/1280$ | Singleton and pair records above |
+| Also its three edge neighbors | $7/24$ | Singleton amplitude ratio $7:1$ with total weight $7/9$, otherwise idle |
+| Also its three face diagonals | $49/768$ | Singleton amplitude ratio $49:1$ with total weight $301/576$, otherwise idle |
+| All eight | $0$ | Every record |
+
+For a cut $S$, write $b=|R^-S|/8$. The reward operator now uses $P_S-bI$. The contrast block of the dual slack has diagonal entries $x+b-a$ and $y+b+a-1$, and squared off-diagonal $a(1-a)$. The within-set and outside-set contrast conditions are $y\ge1-b$ and $y\ge-b$ whenever the respective subspaces exist. For the edge-neighbor case choose $(x,y)=(0,2/3)$, and for the face-diagonal case choose $(0,7/48)$. The replay checks positivity on every one of the 256 subsets in each geometry. Tracing the dual gives $7y/16$ in both cases.
+
+For the lower bounds the idle record is proportional to the identity. For each singleton record use the stated amplitude ratio and uniform probability within its orbit, normalized as above. The attained posterior exceeds the causal supply of its singleton by $7/8-1/2$ or $2401/2408-7/8$, respectively. Averaging with the idle branch gives the displayed dual value. This supplies four distinct timing regimes for a fixed quantum channel under the proposed source law.
+
 ## What observations could exclude the source law?
 
 Mass must be measured in the same outcome-conditioned ensemble at both times, or the common objective initial profile must be independently established for every run. The ordinary difference between an undisclosed prior and a disclosed posterior can be arbitrarily large for stationary matter. In a physical test use a lower bound on final mass in $B$ and an upper bound on initial mass in the entire possible causal past, enlarged for cell extent, time and localization error. Include any allowed inflow, conversion or apparatus contribution. A positive gap with simultaneous uncertainty control rules out that budget. If the strongest cut is selected from data, its uncertainty must cover that selection. A retarded gravitational response and a calibrated inverse model are required if fields or clocks are used to infer local mass. A single static acceleration or atomic fringe does not resolve both profiles.

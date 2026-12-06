@@ -76,6 +76,31 @@ def check_instrument():
     print(f"discarded record gives uniform weights; record TV ranges from 0 to {total_variation}")
 
 
+def check_travel_time():
+    uniform = [F(1, 8)]*8
+    cases = [(1, F(2, 3), 7, F(7, 9), F(7, 24)),
+             (2, F(7, 48), 49, F(301, 576), F(49, 768))]
+    for shell, y, high, weight, target in cases:
+        def reaches(i, j):
+            return bin(i ^ j).count("1") <= shell
+
+        for k in range(1, 8):  # Empty and full sets have zero reward.
+            a = F(k, 8)
+            for subset in combinations(range(8), k):
+                b = F(sum(any(reaches(i, j) for j in subset) for i in range(8)), 8)
+                assert b >= a and y+b+a-1 >= 0
+                assert (b-a)*(y+b+a-1) >= a*(1-a)
+                assert k == 1 or y >= 1-b
+                assert k == 7 or y >= -b
+        # Orbit average plus idle: the diagonal is one and this is every cross entry.
+        cross = F(2*high+6, high**2+7)
+        assert 1-weight+weight*cross == F(1, 2)
+        posterior = [F(high**2, high**2+7)] + [F(1, high**2+7)]*7
+        assert weight*deficit(uniform, posterior, reaches) == 7*y/16 == target
+        print(f"maximum mean causal deficit through shell {shell}: {target}")
+
+
 if __name__ == "__main__":
     verify_transport()
     check_instrument()
+    check_travel_time()
