@@ -43,4 +43,6 @@ python3 experiments/quantum-geometry/interior-clock-mass/sudden_ramsey.py
 
 The program solves the time-dependent Schrödinger equation in the unloaded number basis independently of the displacement formula. It compares 16 levels and 512 time steps with 24 levels and 1024 steps, checks probability conservation and compares each quarter-period complex amplitude. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1028)
 
+[Reciprocal classical feedback](feedback.md) gives an upper bound on a full-period revival at the same calibrated radial coupling.
+
 [Two preparations of the same clock density matrix](same-density.md) compare the conditional oscillator with a force sourced by the excitation probability of each prepared clock.
