@@ -1,0 +1,10 @@
+{
+  "r262-coefficients.py": "c9f1c786d523cc475392ebeaca6b039e6c646854fa7a84c103d06a5987df616a",
+  "r262-square-check.py": "3018ccf2d2ee83ef39cfb87e813eeee193ee6cb521e6291e7ef60f67afdf5509",
+  "r262-fourth-check.py": "fc31fcae1275c4042eab0d15b2cdc05f158a19b44328eccd1605e007a2ff2e71",
+  "r262-compute-run.py": "41fe94fcd0120e753ea65a0dc3dfded3ffba0b7a83d91a5d393531eae88479ee",
+  "r262-block-square.cpp": "b0f58d0632cad29b3d0d0612571c55664254c544270f59bb1df01391d7e549df",
+  "r262-fourth-power.cpp": "4829b11efc5d3a85592fd0f0a31963586a82c3150770f1495c2895f1120fce3c",
+  "r262-book-check-run.py": "9b7b4be48daa6da57bfca7cfe58f89647c5aa70850edad3864eda53cfd89e87c",
+  "r85-complete-integrals.py": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+}

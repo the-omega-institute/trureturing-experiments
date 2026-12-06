@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r264-evidence/final-guard.py"
+  ],
+  "exit_code": 0,
+  "seconds": 40.657467958999995,
+  "source_sha256": "09c3eee360f9af2ae85a6c9f382b83c03403b577f6955a912c3c973d138ee73f",
+  "stdout_sha256": "720ae47d8364cb15102c67d14935fde88e62379f23b4beebbc3b62c6647b0fdd",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
