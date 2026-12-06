@@ -1,0 +1,38 @@
+{
+  "r276-block-square.cpp": {
+    "source_sha256": "732c3688f87f1f9f80c673c9ae7f09b32e21a6b46c6ff3b9c00b30872bbdafed",
+    "reused_as": "r278-block-square.cpp"
+  },
+  "r276-fourth-power.cpp": {
+    "source_sha256": "633424c4368d5941c5dd33bb60fba3268c596b5983d8d49d7bdd640c163fb1a0",
+    "reused_as": "r278-fourth-power.cpp"
+  },
+  "r276-coefficients.py": {
+    "source_sha256": "e83e27194b7c8125e40695819cf336476e79daa55a9fc78010160f87fb252771",
+    "reused_as": "r278-coefficients.py"
+  },
+  "r276-square-check.py": {
+    "source_sha256": "21758985fc29ed610fa688c72c0ced596061e2efd6d54390299f882e33934c3a",
+    "reused_as": "r278-square-check.py"
+  },
+  "r276-fourth-check.py": {
+    "source_sha256": "1380862a3bb792277356100611f47e813457d573e59200dcf85991de6d2af50e",
+    "reused_as": "r278-fourth-check.py"
+  },
+  "r276-compute-run.py": {
+    "source_sha256": "a3c899327db149852bdf3828b5441b7d774a8c71401b4e6a781e4331010b8903",
+    "reused_as": "r278-compute-run.py"
+  },
+  "r276-book-check-run.py": {
+    "source_sha256": "d7f08cd6c7d0831b4c1c2d9461bfade6ba314d4c6277026205ac349cd9e684be",
+    "reused_as": "r278-book-check-run.py"
+  },
+  "r85-complete-integrals.py": {
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "reused_as": "r85-complete-integrals.py"
+  },
+  "paired-row-certificate.py": {
+    "source_sha256": "ecd6c6f9245dde1e0a2575282ec9e53d09dcad1972b54747b9b8616fcfc85905",
+    "reused_as": "paired-row-certificate.py"
+  }
+}

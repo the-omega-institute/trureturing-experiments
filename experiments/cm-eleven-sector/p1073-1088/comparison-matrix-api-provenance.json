@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean": "5be17f3863e896311a280129ce6fd8e73f48026ab697ce7cc89491afbe90e6a9",
+    "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ZMatrix.lean": "71b9235c891d14ca121952f556c33ec1a91f34349e050a8f728862f4dca20263"
+  },
+  "inspected_APIs": [
+    "Matrix.PosDef.isUnit",
+    "Matrix.PosDef.mulVec_injective",
+    "Matrix.PosDef.dotProduct_mulVec_pos"
+  ],
+  "new_Lean_compilation": false,
+  "proof": "solve Lw=1; negative part has disjoint support from positive part; off-diagonal entries are nonpositive"
+}

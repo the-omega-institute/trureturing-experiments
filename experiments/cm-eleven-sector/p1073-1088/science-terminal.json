@@ -1,0 +1,7 @@
+{
+  "chunk_id": "5d6c3a",
+  "wall_time_seconds": 82.527104958,
+  "exit_code": 0,
+  "original_token_count": 42,
+  "output": "{\"source\": \"r278-fourth-check.py\", \"source_sha256\": \"063c06c5576c8d883702978766892beb0801b740fe55b935a5b8c3786e6887ea\", \"exit_code\": 0, \"seconds\": 1523.201158208074}\n"
+}

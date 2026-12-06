@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/paired-row-certificate.py",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/r278-fourth-certificates.json",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/paired-row.json"
+    ],
+    "exit_code": 0,
+    "seconds": 3.953260834,
+    "stdout_file": "paired-row-certificate.stdout",
+    "stderr_file": "paired-row-certificate.stderr"
+  },
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/weighted-paired-certificate.py",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/r278-fourth-certificates.json",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/weighted-paired.json"
+    ],
+    "exit_code": 0,
+    "seconds": 3.2983784589999994,
+    "stdout_file": "weighted-paired-certificate.stdout",
+    "stderr_file": "weighted-paired-certificate.stderr"
+  },
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r278-evidence/reconcile-certificates.py"
+    ],
+    "exit_code": 0,
+    "seconds": 33.447770458,
+    "stdout_file": "reconcile-certificates.stdout",
+    "stderr_file": "reconcile-certificates.stderr"
+  }
+]
