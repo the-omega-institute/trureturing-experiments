@@ -1,0 +1,8 @@
+{
+  "source": "/Users/macstudio/omega/trureturing/D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.lean",
+  "source_sha256": "8ea364434633722882e80bf079ac3ea1d43a452a06aa47aa6ef23233294fdc3f",
+  "reuse": "norm_complex_quadratic_le_scaled_rows, with a_i=conj(x_i), eta=1, Schur weights w_i and retained row energy weights",
+  "git_head": "fd0d423d50873104a36181a2dbcf03cda10c21dc",
+  "new_Lean_compilation": false,
+  "finite_Hermitian_step": "same eigenvalue contradiction as R274/R276; no commutation assumed"
+}

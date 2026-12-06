@@ -1,0 +1,327 @@
+# R278: a single weighted, paired CM norm gate
+
+This round claims the p=1073,...,1088 continuation on books issue #5917.
+Its atomic mathematical hypothesis combines the existing positive-weight
+Schur estimate with the paired residue-row gate. The new weights reuse the
+same complete fourth-power products. All original unweighted endpoints
+remain separate. This is manual analysis and scientific computation, not a
+new Lean theorem, an independent complete numerical replay, or a complete
+independent RH proof. No book or Lean source is changed this round.
+
+The reference baseline remains Alpöge's proof, the November 25 compact
+edition of lsernau/grh-lean (76,149 lines and 794 modules), and the
+Brox/Rubinstein simplifications. Classical RH and Dirichlet GRH already
+have frozen Lean proofs. The general Dedekind/Hecke/Artin GRH, zero
+simplicity, and an independent complete human-readable proof retain their
+own outstanding obligations. The CM finite subspace below does not settle
+those frontiers.
+
+## Exact statement and proof
+
+Work on a finite nonempty complex coordinate space. Let Q and R be
+Hermitian, let D,P>0, and write
+
+  D^2 Q^2 = P R + U.
+
+In the native computation Q has denominator D=2^20, P=2^28 and E=4096,
+with D^2=P E. R is the INTEGER truncated square, not R/E. U is Hermitian.
+Let M be a symmetric, entrywise nonnegative real matrix satisfying
+
+  M_ij >= 2 |(R^2)_ij|,
+
+and let H_i>=2 sum_j |U_ij|. Fix r>=0 and ANY positive weights w_i. Put
+
+  d_i = 2 r^2-H_i,
+  a_i = sum_j M_ij w_j.
+
+The root-free weighted paired certificate is
+
+  d_i >= 0,       d_i^2 w_i >= 2 P^2 a_i       for every i.       (1)
+
+Then ||Q|| <= r/D in the original Euclidean norm. These Schur weights
+do not change the vector norm or the global Gamma form domain.
+The weights are chosen before verifying the entire
+gate; coordinatewise mixtures of already computed ratios are not allowed.
+
+To prove this, for every complex vector x use the weighted symmetric-row
+inequality to obtain
+
+  <x,R^2 x> <= (1/2) sum_i (a_i/w_i) |x_i|^2
+             <= sum_i C_i^2 |x_i|^2,
+  C_i=d_i/(2P)>=0.
+
+The first inequality follows from
+2|x_i||x_j| <= (w_j/w_i)|x_i|^2+(w_i/w_j)|x_j|^2,
+after exchanging the symmetric finite double sum. Equivalently, apply the
+existing frozen complex scaled-row theorem, as specified below. Thus
+||Rx||<=||Cx||, where C is the nonnegative diagonal matrix with entries C_i.
+
+For completeness the finite Hermitian order step requires no commutation.
+If C-R had a negative eigenvalue mu and eigenvector v!=0, then
+Rv=Cv-mu v and
+
+  ||Rv||^2-||Cv||^2
+    = mu^2 ||v||^2-2 mu sum_i C_i |v_i|^2 > 0,
+
+contradicting the preceding norm inequality. Hence R<=C. The unit-weight
+row inequality for U gives U<=diag(H_i/2). Therefore
+
+  D^2 <x,Q^2 x>
+    <= sum_i (P C_i+H_i/2)|x_i|^2
+     = r^2 ||x||^2.
+
+Hermitian Q gives <x,Q^2 x>=||Qx||^2, proving the claim. A zero d_i is
+allowed; then (1), M>=0 and w>0 force that entire M row to vanish. There is
+no need to divide by d_i or to discard this weak equality case.
+
+If r=n/e with positive integer e, the entirely integral form is
+
+  z_i=2 n^2-H_i e^2 >=0,
+  z_i^2 w_i >= 2 P^2 e^4 sum_j M_ij w_j.                       (2)
+
+Here n>=0 and the native M,H,w are integral. Both guards are required;
+squaring a negative z_i would produce false certificates. Strictness in
+the true matching form can come from the separately strict complete Gamma
+bound, even if the norm gate is weak. Equality does not manufacture a
+strict rational margin between stored endpoints.
+
+## It improves both older ways of combining the same information
+
+Take P=D=1, R=[[1,2],[2,4]], U=diag(1/2,0), and Q the positive square root
+of R+U. Then M=2|R^2|=[[10,20],[20,40]], H=(1,0). The native diagonal
+weight rule ceil(sqrt((R^2)_ii)) gives w=(3,5). Its exact numerators are
+M w=(130,260), so the ratios are (130/3,52).
+
+At r=7/3, d=(89/9,98/9). Gate (1) passes. Unit weights fail at the second
+row since (98/9)^2<120. Replacing the weighted ratios by their common
+maximum 52 and H by its common maximum 1 also fails since (89/9)^2<104.
+Even rounding the individual weighted ratios upward to (44,52) preserves
+the successful paired gate. Thus pairing and weighting together can be
+strictly stronger than either preceding combination. This is an explicit
+Hermitian example with a positive Q^2, not a claim about a native CM row.
+
+Keep the unit fallback. For
+R=[[1,1,1],[1,0,0],[1,0,-1]], native diagonal weights are (2,1,2), while
+the unweighted maximum for M=2|R^2| is 8 and the weighted maximum is 10.
+At H=0,r=29/20 the unit certificate passes and the weighted one fails.
+Accordingly each carrier retains three separately evaluated roots: the
+original rectangular root, the unit paired root and the diagonal-weight
+paired root. The selected new endpoint uses the minimum of the two
+complete paired witnesses. It is least for these fixed supplied witnesses,
+not asserted to be the optimum over all positive weights.
+
+## One existing polynomial criterion handles all row-dependent targets
+
+For d_i>0 define theta_i=d_i^2/(2P^2), Theta=diag(theta_i), and
+A=Theta^{-1}M. Strict weighted feasibility has the exact reduction
+
+  exists w>0: M w < Theta w
+       iff exists m>=1: A^m 1 < 1.                            (3)
+
+All inequalities are coordinatewise. For the reverse direction use
+w=sum_{j=0}^{m-1} A^j 1>=1. Telescoping gives
+(I-A)w=1-A^m1>0. Conversely, if A w<w, set
+b=max_i(Aw)_i/w_i<1 and C=max_i w_i/min_i w_i>=1. Then
+A^m1<=C b^m1. With eta=1-b>0, the elementary induction
+b^m(1+m eta)<=1 shows that 1+m eta>C suffices. This is the existing
+uniform nonnegative-matrix argument applied after ROW scaling, not a new
+spectral-radius assumption or a new eigenvalue computation.
+
+Rational entries admit an integer form: choose q>0 with G=qA integral,
+and v_m=sum_{j=0}^{m-1} q^{m-1-j}G^j1. Then
+
+  (qI-G)v_m=q^m1-G^m1.
+
+A common denominator can be very large; no running-time improvement is
+claimed. Explicit integer weights are verified directly by (1), without
+forming this denominator. At d_i=0 handle the zero row directly; (3) is
+only a strict-feasibility statement on positive thresholds. Equality
+A=I has weak feasible weights but zero residual at every finite degree.
+One failed degree does not prove infeasibility.
+
+An unequal-threshold example is M=[[0,4],[4,0]], theta=(1,25).
+A1=(4,4/25) fails the first-degree test, while A^2 1=(16/25,16/25)<1.
+The witness w=(5,29/25) works; q=25,G=[[0,100],[4,0]],v_2=(125,29)
+gives (qI-G)v_2=(225,225)>0.
+
+Because M is symmetric, the same strict certificate also has a simpler
+linear-algebra description:
+
+  exists w>0: Mw<Theta w   iff   L:=Theta-M is positive definite. (4)
+
+Forward, weighted symmetric rows give
+x^T Lx >= sum_i (theta_i-(Mw)_i/w_i)x_i^2>0 for x!=0.
+Conversely solve Lw=1, possible since L is positive definite. Put
+u_i=max(-w_i,0), v_i=max(w_i,0), so w=v-u and the supports of u,v are
+disjoint. Since L has nonpositive off-diagonal entries, u^T Lv<=0.
+If u!=0, positive definiteness would give
+
+  0<=u^T1=u^T Lw=u^T Lv-u^T Lu<0.
+
+Hence w>=0. If w_i=0, the i-th equation Lw=1 would have left side
+-sum_{j!=i}M_ij w_j<=0, another contradiction. Thus w>0, and
+Mw=Theta w-1<Theta w. With rational M,Theta, the inverse solution is
+rational, so a common positive integer scaling gives integer weights.
+This construction needs no minimization theorem, Perron eigenvector or
+commutation assumption. It is an exact reduction to one rational linear
+system, not a running-time claim. Positive SEMIdefiniteness is not a
+replacement for positive definiteness in this STRICT equivalence; at a
+Laplacian boundary L1=0, the weak witness 1 may remain valid.
+
+For Lean, the inspected Matrix.PosDef.isUnit and
+Matrix.PosDef.mulVec_injective provide the finite invertibility input;
+Matrix.PosDef.dotProduct_mulVec_pos provides u^T Lu>0. The missing local
+lemma is the negative-part/disjoint-support argument above, with the
+ordinary real matrix diagonal order spelled out. There is no appeal to
+an unverified matrix entrywise-order/Loewner-order identification. This
+lemma and its use for the CM suppliers remain uncompiled. In this round
+only the two explicit fixed witnesses are evaluated on native matrices;
+no full optimization of (4), native LDL test, or native inverse solve is
+claimed.
+
+A dual obstruction is y>=0,y!=0 with M^T y>=Theta y: multiplying any
+strict row inequality by y gives a contradiction. Equivalently the
+left-eigenvector version for A uses A^T, not an unexamined dot-product
+substitution. This excludes the COMPARISON certificate only. For example
+R=3I-J in dimension three is PSD with eigenvalues 0,3,3, but M=2|R^2|
+has row sums 24. At H=0,r=9/5, theta=2r^4<24; y=1 excludes all strict
+weights, whereas Q^2=R satisfies ||Q||^2=3<r^2. In fact a minimum
+coordinate of w excludes weak feasibility here too. Loss of signs in M
+can prevent every weight from proving a true matrix norm bound. This
+provides no negative vector for the fixed native CM matrices.
+
+The retained row totals and one weighted action do not provide all later
+polynomial actions. For example, put v=(1,-2,1), w=(1,2,3),
+M_+=4J+vv^T and M_-=4J-vv^T. Both are nonnegative symmetric matrices,
+with the same M1=12*1 and Mw=24*1. For Theta=diag(1,2,3), however,
+v^T(Theta^{-1}12*1)=4, so their A^2 1 differ by
+8 Theta^{-1}v. Extra polynomial degrees require actual new complete matrix
+actions; they cannot be inferred from the saved row sums alone.
+
+## Production and formalization boundary
+
+The native producer first retains the original R, the original complete
+unweighted fourth-power rows and all residue rows. It derives positive
+integer weights max(1,ceil(sqrt(sum_j |R_ij|^2))) before the SAME upper
+triangle fourth-power pass. Constructing these weights adds one O(n^2)
+diagonal-product pass through R, and Python independently repeats that
+diagonal construction. No additional FULL matrix product is computed.
+For each chord majorant M_ij it accumulates
+M_ij w_j and its symmetric counterpart. Signed 128-bit sums use an
+explicit complete-row bound below 2^126; exact weight construction and
+signed 64-bit products retain their preceding guards. Every individual
+residue row stays paired in its original scalar coordinate order.
+
+A separate Python pass reconstructs every diagonal weight from the saved
+rounded matrix using bounded integer sums. Sampled arbitrary-precision
+products still check 9680 first-square entries and 80 fourth-power entries
+including both finite endpoints. These are samples, not an independent
+replay of all full matrices or weighted rows. The native program covers
+all 253800448 upper-triangle entries and 90112 rows in each original and
+weighted family. Original coefficient arrays, ordered endpoint updates,
+322 signed terms, complex chords and primitive corrections remain.
+
+The Lean blueprint reuses the frozen theorem
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows.
+For R^2 use a_i=conj(x_i), p_i=w_i, eta=1 and energy weights C_i^2;
+M/2 and (1) discharge its row hypothesis. For U use unit p_i, eta=1 and
+energy weights H_i/2. Reuse the preceding finite Hermitian negative-
+eigenvalue contradiction for R<=C. Scalar denominator clearing in (2)
+uses positive e,w_i,P. The finite polynomial step (3) is a substitution
+A_ij=M_ij/theta_i into the existing positive-matrix lemma, with the zero-
+threshold branch explicit. This blueprint was not compiled in Lean.
+
+The source API and pinned frozen records are preserved separately. No
+new green Lean claim or independent reviewer seat is asserted this round.
+The finite diagnostics establish their stated computational scope and do
+not replace the complex Hermitian argument or supplier production proof.
+
+## Actual endpoints and acceptance
+
+All sixteen original unweighted target tests pass. The original band
+minimum is p=1080, with complete mixed floor
+282796523440057/43008000000000. The unit paired alternative has mixed floor
+8839830505451/1344000000000. The combined positive-weight paired
+certificate is minimized at p=1080, with floor
+77599876465483/10752000000000. Its independently minimized band improves over
+the original by 672987/1048576 and over unit pairing
+by 167771/262144. The diagonal-weight witness strictly
+improves the fixed unit-paired integer root in
+16 of sixteen carriers. The
+original prefix floor remains 7312209438161/8601600000000>17/20.
+
+| p | Gamma lower L | original norm upper C | original k | unit paired k | diagonal weighted k | selected k |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1073 | 43267489203/1000000000 | 5403953/524288 | 10691020 | 10688315 | 10086930 | 10086930 |
+| 1074 | 10817338067/250000000 | 2773687/262144 | 10977862 | 10975853 | 10183078 | 10183078 |
+| 1075 | 43271213599/1000000000 | 2751703/262144 | 10889926 | 10887862 | 10156723 | 10156723 |
+| 1076 | 43273073199/1000000000 | 10715151/1048576 | 10598265 | 10596164 | 9991739 | 9991739 |
+| 1077 | 338085399/7812500 | 10877831/1048576 | 10760945 | 10758635 | 10284832 | 10284832 |
+| 1078 | 43276787221/1000000000 | 10939215/1048576 | 10822329 | 10820052 | 10287061 | 10287061 |
+| 1079 | 2704915103/62500000 | 2698007/262144 | 10675142 | 10672842 | 10195238 | 10195238 |
+| 1080 | 21640247179/500000000 | 11421287/1048576 | 11304401 | 11302498 | 10631414 | 10631414 |
+| 1081 | 43282345353/1000000000 | 2676239/262144 | 10588070 | 10585861 | 10007505 | 10007505 |
+| 1082 | 10821048659/250000000 | 5528425/524288 | 10939964 | 10937950 | 10462075 | 10462075 |
+| 1083 | 10821510553/250000000 | 5498531/524288 | 10880176 | 10878035 | 10147544 | 10147544 |
+| 1084 | 21643944041/500000000 | 10888899/1048576 | 10772013 | 10769604 | 10298760 | 10298760 |
+| 1085 | 173158929/4000000 | 10976921/1048576 | 10860035 | 10857921 | 10216036 | 10216036 |
+| 1086 | 43291574719/1000000000 | 2760873/262144 | 10926606 | 10924438 | 10346484 | 10346484 |
+| 1087 | 10823353873/250000000 | 11283295/1048576 | 11166409 | 11164385 | 10593862 | 10593862 |
+| 1088 | 10823813643/250000000 | 10872607/1048576 | 10755721 | 10753739 | 10232702 | 10232702 |
+
+All 1071 predecessor pairs and 84 original interval conclusions are
+preserved; this prepares 1087 pairs and 86 original conclusions. These
+are NOT newly published book counts: the untouched live checkout and
+fixed predecessor candidate 0a764f49220291d9cc34ac4e30f3298ecfd5a50d are distinguished in the
+receipts. Every historical original table row is reconciled in both
+languages. Both existing proof/endpoint pages remain within 1000 lines.
+There remain 148911 positive blocks
+p=1089,...,149999, the other 1013 phase sectors, the complete continuous
+tail and corrected finite-rank 17/2 Schur gap.
+
+The scientific runner's three stages exited 0 in 1688.964
+seconds; recorded maximum child RSS is 591200256 bytes.
+Exact certificate reconciliation and both scalar postprocessors exited 0.
+The two finite diagnostic programs passed
+8953+2919=11872
+exact assertions, including complex Hermitian principal-minor checks,
+fixed-witness integer boundary rejection and rational linear-system
+examples. These checks are not a new Lean proof or independent full
+native replay. No oracle, heterogeneous reviewer or additional independent
+review seat is claimed.
+
+./tbook check --book omega-unification exited 0 in 1503.735
+seconds, with 0 errors and 6 existing warnings; all
+433 captured inputs remain unchanged. The fixed
+local base is 4763a72c0bcd0974b1498a6525f23ff3f29832cc, and the pinned frozen source is
+f613fcbca5c7b550b2905629a14cca5af9f18681. Raw stage streams, native receipts, source fingerprints
+and actual terminal records remain in r278-evidence. No local PDF,
+browser or film build was run.
+
+books #8476 is MERGED at dc8c25a1bd932f981a1f4e8181f4ec588c340b1a; candidate/landing contents were compared at their fixed identities. Pages is unverified.
+
+experiments #1302 is MERGED at eb65f168bd85178e3a6ac49ea00076996350f221; candidate/landing contents were compared at their fixed identities. Pages is unverified.
+
+All owned scientific/checking children have ended. Native binaries,
+rounded matrices and local bytecode are removed. The new regenerable
+coefficient input and unique source/evidence checkpoint stay in persistent
+lane storage until archive/publication acceptance. One clean continuing
+book worktree is reused; no extra tree, donor or book change was created.
+No other owner's work was touched.
+
+Next: archive the R278 original sources and receipts and publish all
+sixteen original endpoint pairs plus the unified weighted paired proof
+bilingually in the existing unnumbered CM appendices. Use the general
+argument to replace duplicate special-case proofs, preserving all 1071
+previous pairs, 84 conclusions, historical numeric rows, both endpoints,
+full tails, integer/sign/equality guards, weighted domain and one debit.
+Keep the proof pages within 1000 lines and label all new analysis manual.
+A sound blueprint now exists; the next round must publish it rather than
+produce another consecutive insight-only round.
+
+
+Apply ell=1435648021/344064000 ONCE to the whole vector, including every
+cross-carrier and cross-sector coupling. Do not add already-debited band
+floors. Retain the exact Gamma weighted form domain and finite-carrier
+form core. Every historical subband floor and original endpoint survives;
+Gamma growth alone does not make a certificate floor monotone.

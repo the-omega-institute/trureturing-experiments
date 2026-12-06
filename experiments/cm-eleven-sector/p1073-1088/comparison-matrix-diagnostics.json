@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "exact_assertions": 2919,
+  "strict_feasibility_reduction_checked_on_finite_examples": true,
+  "external_executables_called": false,
+  "native_matrix_replay": false,
+  "Lean_verified": false,
+  "source_sha256": "5150c4379b954371f596831450ca5936d52539694bba99e5bc414cef18c78572"
+}
