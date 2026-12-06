@@ -1,5 +1,7 @@
 # Read a single conditional shell phase with a source herald
 
+If the supports carry a coherent radial record during the hold, [a quadrature measurement and classical phase correction](radial-quadrature-eraser.md) can restore this heralded witness.
+
 A reference R can end up entangled with a fresh clock B after one interaction between source A and B. Measure $X_A$ after the hold and announce the result before choosing the R and B analyzer settings. At a conditional phase of $\pi$, source retention $3/8$ and receiver contrast $1/2$, the normalized heralded state has graph-state fidelity **$33/64$**, above the separable ceiling $1/2$. The second shell pulse in the transfer protocol is unnecessary for this observable. [Source measurement and classical feedback](https://github.com/the-omega-institute/trureturing-experiments/pull/1222)
 
 ## What enters the two clock records
