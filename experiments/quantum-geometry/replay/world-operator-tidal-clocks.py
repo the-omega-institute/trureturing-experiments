@@ -101,10 +101,49 @@ def check_harmonic_aliases():
     assert held_out_alias(*HELD_OUT) == -5
 
 
+def compensated_ramsey_port(rate, half_turns):
+    """Exact return port at an integer number of half turns relative to rate one."""
+    phase = (rate - 1) * half_turns
+    assert phase.denominator == 1
+    return int(phase.numerator % 2 == 0)
+
+
+def check_steered_clock(seeds, states, rates, twisted, eta):
+    """Derive the remote assemblage and compare two blind Ramsey responses."""
+    a = Q(24, 25)
+    # Contract |Phi8> with Alice's real basis vector. The unnormalized
+    # projector on Bob has entries s_i*s_j/64 and trace 1/8.
+    assert all(sum(x*y for x, y in zip(row, col)) == 8 * (i == j)
+               for i, row in enumerate(seeds) for j, col in enumerate(seeds))
+    plus_probabilities = []
+    branch_ports = []
+    for seed, state, q in zip(seeds, states, rates):
+        for i, j in product(range(8), repeat=2):
+            entry = Q(seed[i]*seed[j], 64)
+            pinched = entry if i == j else (1 - eta) * entry
+            assert state[i][j] == 8 * pinched
+        # X_2 connects pairs of basis states differing in the middle bit.
+        plus = (1 + sum(state[i][i ^ 2] for i in range(8))) / 2
+        assert plus * (1+a) + (1-plus) * (1-a) == q
+        plus_probabilities.append(plus)
+        if eta == Q(1, 2):
+            branch_ports.append(compensated_ramsey_port(q, Q(25, 12)))
+
+    plus_mean = sum(plus_probabilities) / 8
+    assert plus_mean == Q(1, 2)
+    if eta == Q(1, 2):
+        assert sum(branch_ports) / Q(8) == int(twisted)
+        local_port = (plus_mean * compensated_ramsey_port(1+a, Q(25, 12))
+                      + (1-plus_mean) * compensated_ramsey_port(1-a, Q(25, 12)))
+        assert local_port == 1
+        print(f"Remote twist={twisted}: deterministic branch Ramsey P+={int(twisted)}, "
+              f"local quantum P+={local_port}, local rate variance={a*a}")
+
+
 def check_ensemble(twisted, eta):
     """Compare single-copy averaging, shared labels and independent labels."""
     bits = tuple(product((0, 1), repeat=3))
-    inputs, outputs, probabilities = [], [], []
+    seeds, inputs, outputs, probabilities = [], [], [], []
     delta = 24 * (1 - eta) / 25
     for label in bits:
         seed = []
@@ -112,6 +151,7 @@ def check_ensemble(twisted, eta):
             parity = label[0]*a + label[1]*b + label[2]*c + twisted*a*b
             seed.append((-1)**parity)
         state, rotated = controlled_matrices(seed, eta)
+        seeds.append(seed)
         inputs.append(state)
         outputs.append(rotated)
         p = bit_zero(rotated)
@@ -123,6 +163,7 @@ def check_ensemble(twisted, eta):
         for i, j in product(range(8), repeat=2):
             # Uniform mean is I/8 entry by entry.
             assert sum(matrix[i][j] for matrix in ensemble) == int(i == j)
+    check_steered_clock(seeds, inputs, [2*p for p in probabilities], twisted, eta)
     branch_profile = sum(1 - (2*p)**2 for p in probabilities) / 8
     shared = sum(p*p for p in probabilities) / 8
     independent = sum(p*r for p, r in product(probabilities, repeat=2)) / 64
