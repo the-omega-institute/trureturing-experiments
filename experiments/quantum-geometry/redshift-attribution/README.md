@@ -48,3 +48,5 @@ Run `python3 experiments/quantum-geometry/redshift-attribution/replay.py` from t
 [Two timing measurements with identical radius information](eraser.md) compares coherent frequency feedback and classical time blur using the same shell delays.
 
 An eight-level clock measures seven harmonics of one fluctuating proper time. Their [minimum timing spread and tail fraction](lapse-spread.md) can be compared with an independent lapse calibration.
+
+Comparing clocks at three meetings in [flat spacetime with an accelerated reference](accelerated-clock.md) reproduces a moving-shell fringe and identifies where to measure tidal curvature independently.
