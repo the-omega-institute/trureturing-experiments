@@ -18,7 +18,7 @@ The usual static redshift factor between the inner Schwarzschild time and time a
 
 At fixed kⱼ the second derivative with respect to μ at zero load is −m/R². This compares momentarily stationary data at the same radius. Holding that radius during interrogation would require accounting for the support and its energy.
 
-For a free shell let Kⱼ(μ) label the nearby radial minimum, and let eⱼ(μ)=E(Kⱼ(μ),μ). At zero load the static energy is 1+ku²−u⁴/(2R), so its curvature in k at root j is Cⱼ=2kⱼu′(kⱼ)²>0. The implicit function theorem gives a local smooth stable branch under sufficiently small loading. The mixed derivative Eₖμ=1 at the root, since 1−m/R=k−u²/R. Differentiating Eₖ(Kⱼ,μ)=0 and then the stationary energy gives
+For a free shell let Kⱼ(μ) label the nearby radial minimum, and let eⱼ(μ)=E(Kⱼ(μ),μ). At zero load the static energy is 1+ku²−u⁴/(2R), so its curvature in k at root j is Cⱼ=2kⱼu′(kⱼ)²>0. The implicit function theorem gives a nearby smooth stable branch under sufficiently small loading. At the first and last roots the material formula is used on an open neighborhood of the endpoint. Its strict material inequalities extend there by continuity. The mixed derivative Eₖμ=1 at the root, since 1−m/R=k−u²/R. Differentiating Eₖ(Kⱼ,μ)=0 and then the stationary energy gives
 
 $$
 K_j'(0)=-1/C_j,\qquad e_j'(0)=k_j,\qquad
