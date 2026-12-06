@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "manual_exact_fixtures": 3,
+  "zero_fourth_row_boundary": {
+    "admitted_factor": "2",
+    "rejected_factor": "8589934593/4294967296",
+    "admitted_relative_inflation": "1",
+    "rejected_relative_inflation": "4294967297/4294967296",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1,
+      "row": 0,
+      "B": 0,
+      "H": 1,
+      "sign": "-1",
+      "quartic_slack": "1"
+    }
+  },
+  "zero_residue_row_boundary": {
+    "admitted_factor": "1",
+    "rejected_factor": "4294967297/4294967296",
+    "admitted_relative_inflation": "0",
+    "rejected_relative_inflation": "1/4294967296",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1,
+      "row": 0,
+      "B": 2,
+      "H": 0,
+      "sign": "2305843009213693952",
+      "quartic_slack": "-1237940039285380274899124224"
+    }
+  },
+  "Lean_verified": false,
+  "external_executables_called": false
+}

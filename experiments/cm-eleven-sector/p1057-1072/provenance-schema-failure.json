@@ -1,0 +1,9 @@
+{
+  "attempt": "initial frozen provenance reader",
+  "exit_code": 1,
+  "error": "AssertionError: expected four records after querying a nonexistent name field",
+  "actual_boundary": "Frozen declarations encode names as declaration_name_key; all four fetched frozen files were byte-identical to their prior versions.",
+  "repair": "read-frozen-provenance.py decodes the final declaration_name_key component and checks kind, statement_id and recorded axioms against the existing records.",
+  "retry_exit_code": 0,
+  "no_mathematical_input_changed": true
+}

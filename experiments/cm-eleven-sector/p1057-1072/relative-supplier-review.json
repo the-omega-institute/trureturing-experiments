@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "round": 276,
+  "kind": "optional dimensionless relative supplier inflation",
+  "formula": "r=n/d>0,s=u/v>=1,z_i=2*n^2*v-H_i*u*d^2; z_i>=0 and z_i^2>=2*P^2*B_i*u*v*d^4",
+  "quantifiers": "finite nonempty paired row family; B_i,H_i>=0; D,P>0; n,d,u,v positive integers for target/scale; B_i,H_i,P integers for literal integer tests (otherwise clear their positive rational denominators)",
+  "interval": "At a baseline accepted at s=1, admissible scales are [1,smax]. If some B_i or H_i is positive, smax is finite; if all zero, it is unbounded. Monotonicity follows from s*H_i/2+P*sqrt(s*B_i/2)<=r^2.",
+  "bisection": "Exact rational bisection is sound after an accepted lower and rejected upper bracket; doubling finds an upper bracket in the finite case. Every midpoint checks both guards.",
+  "comparison": "For every s>=1 rectangular admission implies paired admission. If rectangular baseline at s=1 is admitted, both robust factors exist and paired smax>=rectangular smax. Otherwise retain set inclusion instead of assigning an undefined rectangular factor.",
+  "sharpness": "For each fixed s separately, diagonal R_ii=sqrt(s*B_i/2), U_ii=s*H_i/2, Q_ii=sqrt(P*R_ii+U_ii)/D attains the paired scalar certificate. This proves abstract supplier-class sharpness, not a perturbation path or sharpness for fixed native Toeplitz/truncation matrices.",
+  "equality": "s=smax gives a weak norm gate. A strict actual matching margin requires the separate strict Gamma supplier; no strict displayed rational margin follows merely from equality.",
+  "uncertainty": "No physical or numerical relative-error supplier is asserted.",
+  "exact_rational_diagnostics": 50609,
+  "external_executables_called_by_diagnostics": false,
+  "producer_outputs_read": false,
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "reviewer": "r276_source_review"
+}

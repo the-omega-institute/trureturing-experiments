@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "scope": "first predecessor carrier only; new scalar consumer check, no native replay",
+  "carrier": 1041,
+  "paired": {
+    "admitted_factor": "23198102169/4294967296",
+    "rejected_factor": "11599051085/2147483648",
+    "admitted_relative_inflation": "18903134873/4294967296",
+    "rejected_relative_inflation": "9451567437/2147483648",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1041,
+      "row": 5627,
+      "B": 438666387468,
+      "H": 2242658377205,
+      "sign": "382955475901002398080166933860800798",
+      "quartic_slack": "-6368131478304118969374674570857328318730782459796918162563196"
+    }
+  },
+  "rectangle": {
+    "admitted_factor": "23160373643/4294967296",
+    "rejected_factor": "5790093411/1073741824",
+    "admitted_relative_inflation": "18865406347/4294967296",
+    "rejected_relative_inflation": "4716351587/1073741824",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1041,
+      "row": -1,
+      "B": 438666387468,
+      "H": 2334466648023,
+      "sign": "382643936951286070432620241966269548",
+      "quartic_slack": "-3014489965023698942050321862834608485853668612881024607875696"
+    }
+  },
+  "direct_rational_boundary_checks": 11266,
+  "source_receipts_sha256": "d7139d19f0a86b8875ccef64ab040e42816b57e1bda1f121699a27fde98f1433",
+  "consumer_sha256": "425c54b3d0190c3ff9a625ba571419ebcefc646e4edf208f21809f7bb753d450",
+  "seconds": 0.45463749999180436
+}

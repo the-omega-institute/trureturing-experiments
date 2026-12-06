@@ -1,0 +1,56 @@
+{
+  "status": "pass",
+  "round": 276,
+  "manual_only": true,
+  "new_complete_pairs": 16,
+  "prior_pairs_preserved": 1055,
+  "all_pairs": 1071,
+  "prior_conclusions_preserved": 82,
+  "prepared_conclusions": 84,
+  "native_rows": 90112,
+  "paired_rows": 90112,
+  "Lean_verified": false,
+  "independent_full_replay": false,
+  "independent_mathematical_review": true,
+  "original_band_minimum": 1060,
+  "original_band_floor": "283456131715243/43008000000000",
+  "paired_band_minimum": 1060,
+  "paired_band_floor": "141775213318559/21504000000000",
+  "band_improvement": "2299/1048576",
+  "prefix_floor": "7312209438161/8601600000000",
+  "paired_relative_factor": {
+    "admitted_factor": "23264092561/4294967296",
+    "rejected_factor": "11632046281/2147483648",
+    "admitted_relative_inflation": "18969125265/4294967296",
+    "rejected_relative_inflation": "9484562633/2147483648",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1060,
+      "row": 5625,
+      "B": 439318666699,
+      "H": 2244674585926,
+      "sign": "9594619848521972777277490072363203828",
+      "quartic_slack": "-3149226287868268236784335613603538062303483191103291747326146416"
+    }
+  },
+  "rectangle_relative_factor": {
+    "admitted_factor": "2902734219/536870912",
+    "rejected_factor": "23221873753/4294967296",
+    "admitted_relative_inflation": "2365863307/536870912",
+    "rejected_relative_inflation": "18926906457/4294967296",
+    "bracket_width": "1/4294967296",
+    "first_rejected_row": {
+      "carrier": 1060,
+      "row": -1,
+      "B": 439326110178,
+      "H": 2346162345547,
+      "sign": "9585991123646395578312497549169844453",
+      "quartic_slack": "-171198009409257718999611684566313793028782980423661467785130791"
+    }
+  },
+  "remaining_positive_blocks": 148927,
+  "check_exit": 0,
+  "check_warnings": 6,
+  "note_sha256": "8704a0252c9945718e6040f90fe370c7a0aba7e20c924febca220acd80cf8a21",
+  "source_sha256": "eda023ca41e7b02102acfba2b294b47efac5eaee4260ec99ea278c17a2cc2773"
+}

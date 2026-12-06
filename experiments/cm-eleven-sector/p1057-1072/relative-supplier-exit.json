@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "execution": "original tool execution of Python heredoc; diagnostics were not rerun",
+  "original_tool": "functions.exec/tools.exec_command",
+  "original_chunk_id": "0dc1ae",
+  "actual_command": "/opt/homebrew/opt/python@3.12/bin/python3.12 -B -",
+  "actual_workdir": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r276-evidence",
+  "actual_exit_code": 0,
+  "actual_wall_time_seconds": 0.407346833,
+  "actual_stdout_file": "relative-supplier-review.json",
+  "actual_stdout_sha256": "aa3b27bead54b481df903df89fc7f9b5540058e76356ff87a28b19db031d02d0",
+  "durable_stdin_source": "relative-supplier-diagnostics.py",
+  "durable_stdin_sha256": "bab1a67e63241c96e98022e13d2e8034b3950b4246c72325b852b3a5a3794dfe",
+  "source_provenance": "Verbatim Python stdin from the original successful tool-call heredoc, now preserved as a source file; source save is not a second execution.",
+  "actual_reported_exact_rational_diagnostics": 50609,
+  "native_science_sources_modified": false
+}
