@@ -24,9 +24,10 @@ def jointly_feasible(clock_a, clock_b, response):
     wa, wb = 2 * ua - va, 2 * ub - vb
     if d2 > va * wb or d2 > vb * wa:
         return False
-    left2 = d2 * (ua / va - ub / vb) ** 2
-    ra2 = (ba - ua * ua / va) * (wb - d2 / va)
-    rb2 = (bb - ub * ub / vb) * (wa - d2 / vb)
+    # Scale the squared interval comparison by (va*vb)^2 to keep integer inputs exact.
+    left2 = d2 * (ua * vb - ub * va) ** 2
+    ra2 = (ba * va - ua * ua) * (va * wb - d2) * vb ** 2
+    rb2 = (bb * vb - ub * ub) * (vb * wa - d2) * va ** 2
     gap = left2 - ra2 - rb2
     return gap <= 0 or gap * gap <= 4 * ra2 * rb2
 
