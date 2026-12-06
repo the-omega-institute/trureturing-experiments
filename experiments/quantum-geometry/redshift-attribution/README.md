@@ -56,3 +56,5 @@ For a supported clock outside an emitter, the same seven harmonics give a [sharp
 A calibrated Vaidya arrival-time map predicts a [chiral test-field flux and a finite-sample energy bound](vaidya-chiral-stress.md) across an ingoing mass pulse.
 
 Comparing clocks at three meetings in [flat spacetime with an accelerated reference](accelerated-clock.md) reproduces a moving-shell fringe and identifies where to measure tidal curvature independently.
+
+A [center-reflected echo from a moving shell](../interior-clock-mass/radial-echo-phase.md) samples its radial quadratures. Four independently chosen optical settings test whether those quadratures admit one positive distribution.
