@@ -42,3 +42,5 @@ For independent trusted measurements every separable state satisfies $C_Z+C_X\le
 Run `python3 experiments/quantum-geometry/replay/world-operator-shell-clock.py` to check the material margins and all clock entries in exact rational and eighth-root arithmetic. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/995)
 
 A [moving shell with conserved surface stress](interior-clock-mass/timed-shell.md) reproduces all seven clock-gap coherences on a fixed time grid and makes a different prediction at a common-radius midpoint.
+
+A [binary readout of the central clock](interior-clock-mass/shell-clock-bit.md) resolves shell-index parity with probability 0.9330 at four intervals. At the same hold the first four radii and last four give identical clock ensembles.
