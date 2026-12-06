@@ -35,6 +35,8 @@ $$
 * For the minus sign in the even sector, $i=2$ can be negative. Here $-b_2\le4$ and for even $n\ge4$, $b_n/n^4\ge(1-9/64)(1-25/64)>1/2$. Thus the left side is at most $8(\pi^2/24-1/4)<4$.
 * For the minus sign in the odd sector, $i=1$ can be negative only for $0\le r<1$. Each term $(1-r)(3+r)n^2/[(n^2-r)(n^2-r-4)]$ for odd $n\ge3$ is decreasing in r. Its logarithmic derivative is at most $-2/3+1/8+1/4<0$. At $r=0$ the sum is $3\sum_{n=3,5,\ldots}1/(n^2-4)=1$ by telescoping. Zero coefficients need no compensation.
 
+For experiments calibrated by root-mean-square force, the [sharp first frequency threshold](rms-window.md) extends this estimate up to approximately 0.80523 natural periods and gives a smooth closed pulse that violates it above the threshold.
+
 ## Between three quarters and one period
 
 Write $x=\theta/(2\pi)\in[3/4,1]$. Extend each drive by zero to the end of one natural period, and renormalize this longer period to unit length. The common support has length x. Position and velocity close at the edge of the support, so the extended trajectory solves the same forced equation throughout the period. Each drive w has zero first harmonic. Define its mean m and Fourier coefficients $w_n$ in the unit-period coordinate. The normalized full-period quadratic form, after multiplying by $4\pi^2$, is
