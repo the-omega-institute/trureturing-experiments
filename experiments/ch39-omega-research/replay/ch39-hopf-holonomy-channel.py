@@ -140,12 +140,43 @@ def certify_pauli_control(holonomy, alignment, expected_return):
           "independent-label return =", expected_return)
 
 
+def certify_phase_moment(holonomy, alignment, biased_gap_squared):
+    # This rational phase exercises both components of the second moment.
+    phase = (Q(3, 5), Q(4, 5), 0, 0)
+    phases = (phase, multiply(phase, I))
+    references = (ONE, (Q(1, 2),) * 4)
+    cases = ((Q(1, 2), 0, 0), (Q(3, 4), Q(1, 4), biased_gap_squared))
+
+    for first_weight, expected_moment_squared, expected_gap_squared in cases:
+        weights = (first_weight, 1 - first_weight)
+        real_moment = sum(p * (a*a - b*b) for p, (a, b, _, _) in zip(weights, phases))
+        imaginary_moment = sum(p * 2*a*b for p, (a, b, _, _) in zip(weights, phases))
+        moment_squared = real_moment**2 + imaginary_moment**2
+        assert moment_squared == expected_moment_squared
+        assert 4 * moment_squared * (1 - alignment**2) == expected_gap_squared
+
+        for q in references:
+            means = []
+            for origin in (q, multiply(q, I)):
+                outputs = [hopf(act(holonomy, multiply(origin, u))) for u in phases]
+                means.append(tuple(sum(p * value for p, value in zip(weights, component))
+                                   for component in zip(*outputs)))
+
+            ideal = phase_mean(holonomy, q)
+            assert 4 * sum((a - b)**2 for a, b in zip(means[0], ideal)) == expected_gap_squared
+            assert sum((a - b)**2 for a, b in zip(*means)) == expected_gap_squared
+
+        print("phase pole alignment =", alignment, "first phase weight =", first_weight,
+              "second moment squared =", moment_squared, "phase-origin gap squared =", expected_gap_squared)
+
+
 def main():
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
     assert hopf(act(h, I)) == (0,Q(161,289),Q(240,289),0)
     assert spectrum == (Q(31,34), Q(1,34))
+    certify_phase_moment(h, Q(15,17), Q(64,289))
     certify_echo(h, Q(15,17), Q(257,289))
     certify_pauli_control(h, Q(15,17), Q(257,289))
 
@@ -157,7 +188,8 @@ def main():
 
     # Rotate the entire triangle, keeping the Hopf pole fixed.
     # The angle is identical, but now the holonomy axis equals the pole.
-    _, spectrum = certify(((5,0,0,0), (3,0,4,0), (3,0,0,4)), Q(15,17), Q(1))
+    aligned, spectrum = certify(((5,0,0,0), (3,0,4,0), (3,0,0,4)), Q(15,17), Q(1))
+    certify_phase_moment(aligned, Q(1), Q(0))
     assert spectrum == (1, 0)
 
     # A non-antipodal spherical triangle with D=0 and det G=16/225.
@@ -167,7 +199,8 @@ def main():
     assert min(x,y,z) > -1
     assert 1+x+y+z == 0
     assert 1+2*x*y*z-x*x-y*y-z*z == Q(16,225)
-    _, spectrum = certify(half_turn, Q(-1), Q(-1))
+    reversed_axis, spectrum = certify(half_turn, Q(-1), Q(-1))
+    certify_phase_moment(reversed_axis, Q(-1), Q(0))
     assert spectrum == (Q(-1,2), Q(1,2))
 
 
