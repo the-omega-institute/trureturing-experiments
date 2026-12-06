@@ -18,7 +18,7 @@ L\ge 7\lambda/8-10.5D+168D^2/\lambda .
 $$
 The right side decreases throughout the allowed interval, giving **$L\ge65\lambda/84$** at $D=\lambda/84$. Positivity of finite Toeplitz moments is the basis of the classical trigonometric moment construction. [Vandermonde decomposition of Toeplitz matrices](https://doi.org/10.1016/j.sigpro.2017.07.024)
 
-For a direct attaining law, set $\lambda=1$ temporarily. At equality the null vector $x$ forces $\sum_i x_i e^{ii\theta}=0$ on the support. Factoring out the root at $e^{i\theta}=1$ gives the reciprocal polynomial with coefficients $(7,12,15,16,15,12,7)$. Writing $u=2\cos\theta$ reduces it to $7u^3+12u^2-6u-8=0$. Use the six phases $\pm\arccos(u_j/2)$ from its three roots. Choose combined weights $w_j$ on each symmetric pair to give moments of $1,u,u^2$ equal to $65/84,-36/84,100/84$ respectively. The unique weights are
+For a direct attaining law, set $\lambda=1$ temporarily. At equality the null vector $x$ forces $\sum_{j=0}^7 x_j e^{\mathrm{i}j\theta}=0$ on the support. Factoring out the root at $e^{i\theta}=1$ gives the reciprocal polynomial with coefficients $(7,12,15,16,15,12,7)$. Writing $u=2\cos\theta$ reduces it to $7u^3+12u^2-6u-8=0$. Use the six phases $\pm\arccos(u_j/2)$ from its three roots. Choose combined weights $w_j$ on each symmetric pair to give moments of $1,u,u^2$ equal to $65/84,-36/84,100/84$ respectively. The unique weights are
 $$
 w_j=\frac{455u_j^2+528u_j-122}{84(21u_j^2+24u_j-6)} .
 $$
