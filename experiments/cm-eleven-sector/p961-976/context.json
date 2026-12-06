@@ -1,0 +1,12 @@
+{
+  "base": "b12592c2b5777510d36292fe9bf00b93ce6ba038",
+  "branch": "docs/rh-ar-rh11-r262-1206-121519",
+  "lock": "49a53161bb58a6c6296e88a9740addd3b1a6fac5",
+  "lock_sha256": "8f9b625a55eb4b39ad9bfa5c9facd0c0b5c8b7b0f5c8040a59f99d872ac7012f",
+  "book_files": {
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": "b8f9708ebc62eeedbfcd656f8101f180ab7531ff31ad73319b06347f44615acd",
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": "a22b43aeb5738f2c5f98db464f782721d25f8cab9d7089642a0c4148006260c7",
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": "8225d83d561b6e10945e08f3bc51f40ab33f0a4b0064482976b5b8053e5adf3c",
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": "dcf722ecd54a52b821718ff1c748297544278fa381f7a87d35a334811ce4fb00"
+  }
+}

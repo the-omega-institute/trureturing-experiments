@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r262-evidence/reconcile-certificates.py"
+  ],
+  "exit_code": 0,
+  "seconds": 2.0341612501069903,
+  "source_sha256": "3e7c2b0746e0697ff92db51789ef321d8130899db4a5ee10c755c80c95cf0fda",
+  "stdout_sha256": "390a9955d5255310c752fe9d76545f04d67b29563e36d43c0ef1d33f825c295f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
