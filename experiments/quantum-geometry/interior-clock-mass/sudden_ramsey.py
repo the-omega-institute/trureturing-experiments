@@ -12,9 +12,13 @@ def driven_amplitude(theta, coupling):
     return cexp(coupling**2 * (cos(theta) - 1 + 1j * (theta - sin(theta))))
 
 
-def number_evolution(coupling, levels, steps):
-    """Integrate the driven Hamiltonian in the unloaded oscillator basis for one orbit."""
-    state = [1+0j] + [0j]*(levels-1)
+def number_evolution(coupling, levels, steps, initial=None):
+    """Compare the driven and freely evolving arms over one radial orbit."""
+    if initial is None:
+        initial = [1+0j] + [0j]*(levels-1)
+    if len(initial) != levels or abs(sum(abs(z)**2 for z in initial) - 1) > 1e-10:
+        raise ValueError("the initial radial vector must have unit norm on the specified levels")
+    state = list(initial)
     link = [coupling*sqrt(n) for n in range(levels + 1)]
     step = 2*pi/steps
     samples = {}
@@ -32,7 +36,10 @@ def number_evolution(coupling, levels, steps):
         state = [v + step*(a0 + 2*b0 + 2*c0 + d0)/6
                  for v, a0, b0, c0, d0 in zip(state, a, b, c, d)]
         if i % (steps//4) == 0:
-            samples[i//(steps//4)] = state[0]
+            theta = i*step
+            samples[i//(steps//4)] = sum(
+                z.conjugate()*cexp(1j*n*theta)*state[n] for n, z in enumerate(initial)
+            )
     assert abs(sum(abs(z)**2 for z in state)-1) < 1e-8
     return samples
 

@@ -46,3 +46,5 @@ The program solves the time-dependent Schrödinger equation in the unloaded numb
 [Reciprocal classical feedback](feedback.md) gives an upper bound on a full-period revival at the same calibrated radial coupling.
 
 [Two preparations of the same clock density matrix](same-density.md) compare the conditional oscillator with a force sourced by the excitation probability of each prepared clock.
+
+[Opposite radial preparations](moving-shell-frequency.md) give the same half-pinched clock state at calibration and distinct later receiver probabilities, with an explicit test of the persistent-frequency hypothesis.
