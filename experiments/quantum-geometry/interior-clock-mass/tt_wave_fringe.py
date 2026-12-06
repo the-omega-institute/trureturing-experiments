@@ -22,16 +22,54 @@ def bochner(fringe):
     return 1 + fringe(a) + fringe(1j*a) + (fringe((1+1j)*a) + fringe((1-1j)*a))/2
 
 
-def first_calibration():
-    lo, hi = 0.0, 1.0
+def first_calibration(survival=1.0):
+    lo, hi = 0.0, 2.0
     for _ in range(64):
         mid = (lo+hi)/2
-        if characteristic_one(mid) > 0.5:
+        if characteristic_one(mid, survival) > 0.5:
             lo = mid
         else:
             hi = mid
     xi = (lo+hi)/2
-    return xi, asin(acos(1-xi**2)/(2*xi))
+    selected = sqrt(survival) * xi
+    return xi, asin(acos(1-selected**2)/(2*selected))
+
+
+def arm_transfer(x, mu):
+    """Normalized single-arm round trip, Rakhmanov et al. Eq. (14)."""
+    def sinc(y):
+        return sin(y)/y if y else 1.0
+    a, b = x*(1+mu)/2, x*(1-mu)/2
+    return complex_exp(-1j*x) * (complex_exp(1j*a)*sinc(b) + complex_exp(-1j*b)*sinc(a))/2
+
+
+def antenna(theta, phi, x):
+    # Two transverse polarization vectors are (cosθ cosφ,cosθ sinφ,−sinθ)
+    # and (−sinφ,cosφ,0). Only x/y components couple to the arms.
+    ct, st, cp, sp = cos(theta), sin(theta), cos(phi), sin(phi)
+    dx, dy = arm_transfer(x, st*cp), arm_transfer(x, st*sp)
+    plus = dx*((ct*cp)**2-sp**2) - dy*((ct*sp)**2-cp**2)
+    cross = dx*(-2*ct*cp*sp) - dy*(2*ct*sp*cp)
+    return plus, cross
+
+
+def mirror_control():
+    err = 0.0
+    for x in (0.0, 0.2, pi/2, pi, 4.1):
+        for theta in (0.0, 0.01, 0.65, 1.1):
+            for phi in (0.0, 0.37, 1.2):
+                a, b = antenna(theta, phi, x)
+                c, d = antenna(pi-theta, phi, x)
+                err = max(err, abs(a-c), abs(b+d))
+    assert err < 1e-13
+    ceiling = bochner(lambda xi: characteristic_one(xi, 0.5))
+    floor_xi, phase = first_calibration(0.5)
+    control = exp(-floor_xi**2/4)*coherent_pair(floor_xi/sqrt(2), phase)
+    assert abs(control-0.5) < 1e-13
+    assert abs(characteristic_one(floor_xi, 0.5)-0.5) < 1e-13
+    assert ceiling > 0
+    print(f"mirror amplitude residual={err:.2e}, W at half overlap={ceiling:.9f},"
+          f" half-overlap matched fringe at |xi|={floor_xi:.9f}")
 
 
 def packet_scale():
@@ -75,6 +113,7 @@ def main():
     print(f"vacuum-loss survival threshold={threshold:.9f},"
           f" uncorrected optical contrast threshold={1/(1-quantum):.9f},"
           f" uniform per-fringe error ceiling={-quantum/3:.9f}")
+    mirror_control()
     packet_scale()
 
 
