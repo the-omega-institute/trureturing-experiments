@@ -37,3 +37,5 @@ These calculations establish a classical gravitational response and one conditio
 Run `python3 experiments/quantum-geometry/interior-clock-mass/replay.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1023)
 
 A rapid clock pulse starts radial motion. The [sudden-loading Ramsey experiment](sudden-ramsey.md) predicts the clock contrast in a selected well and tests its return after a radial period.
+
+Two clocks coupled to this mode can acquire a conditional phase after their radial trajectories close. The [two-clock pulse experiment](two-clock-phase.md) compares two sign patterns against a reproducible direct interaction.
