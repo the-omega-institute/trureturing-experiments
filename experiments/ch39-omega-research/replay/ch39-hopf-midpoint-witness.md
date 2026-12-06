@@ -41,10 +41,26 @@ $$F_U\le \frac{1+c_P}{2}+\left(\frac12+\sqrt2\right)\delta+\frac{\delta^2}{2}
 
 若实际中间门与相应理想通道的半钻石距离至多为 $\xi_G$，任意固定前后装置下，最终的单项目标保真度与理想门情形相差至多 $\xi_G$。应用上式时，把两个校准保真度的实测下界各减 $\xi_I,\xi_P$，再将算出的第三门上界加 $\xi_U$。这个修正来自含参考系和量子记忆的迹距离收缩。
 
+## 只校准恒等门时的原生门词
+
+记 $U=\alpha I+i\beta P$，其中 $\alpha,\beta$ 为实数且 $\alpha^2+\beta^2=1$。只要求恒等回返精确，即 $A=I\otimes a$、$\|a\|=1$。写 $M=A^\dagger B=\mathcal E_{\rm mid}^*(P)=tI+cP+xQ+yS$，其中 $P,Q,S$ 取正交的泡利轴。把 $B$ 分解为 $M\otimes a+B_\perp$。沿环境方向 $a$ 的目标 Choi 振幅为 $\alpha^2+\beta^2c+i\alpha\beta t$。正交部分投影前的平方范数为 $\beta^2(1-t^2-c^2-x^2-y^2)$。两项相加给出
+
+$$F_U\le 1-\alpha^2\beta^2(1-c)^2-\beta^4t^2-\beta^2(x^2+y^2).$$
+
+只测 $c$ 已足以给出上界。若 $M=cP$ 且 $|c|<1$，则 $((P\otimes I)V-cVP)/\sqrt{1-c^2}$ 是与 $V$ 值域正交的等距映射。取固定的 $W$，将这两个子空间分别映到 $I\otimes a$ 和 $U\otimes b$，其中 $b\perp a$，便取到上界。必要时扩大输出环境即可将 $W$ 等距延拓。若 $|c|=1$，正交部分消失。
+
+在直角三角形上，取 $u=(1+i+j+k)/2$，即 $\alpha=1/2,\ \beta=\sqrt3/2$，$P$ 沿体对角轴。正向标架中的门为 $(1-i+j+k)/2$。按书中 §39.11 的编号，二步词 $0,63$ 实现带符号恒等，$0,55$ 实现此纯左乘。把两个词各作为一次独立的单比特操作，前后装置与记忆在两脉冲之间不插入操作。几何左乘模型预测目标 Choi 保真度为 $1$。标准装置在 $c=0$ 时的上界为 $13/16$。
+
+误差版令 $\epsilon$ 为恒等回返的 Choi 不保真度，$\gamma=\|M\|_{\rm HS}$ 为整个压缩泡利算符的归一化范数。把 $A$ 近似为 $I\otimes a'$，其中 $a'$ 为单位向量，残差 $\eta\le\sqrt{2\epsilon}$。于是 $\|(I\otimes a')^\dagger B\|_{\rm HS}\le\eta+\gamma$。沿 $a'$ 的振幅至多 $\alpha^2+|\beta|(\eta+\gamma)$，正交部分的投影范数至多 $|\beta|$，另加原残差 $|\alpha|\eta$。因此
+
+$$F_U\le\left(\sqrt{(\alpha^2+|\beta|(\eta+\gamma))^2+\beta^2}+|\alpha|\eta\right)^2.$$
+
+若 $\epsilon\le 1/10000$ 且 $\gamma\le 1/100$，则上述体对角门的上界小于 $17/20$。
+
 ## 复算
 
 ~~~sh
 python3 -B experiments/ch39-omega-research/replay/ch39-hopf-midpoint-witness.py
 ~~~
 
-程序用有理算术核对两个三角形的几何输运、三个截面门的 Hopf 输出、标准泡利对照的 Choi 保真度与 $71/100$ 的误差界数值。一般量子记忆上界由上面的等距表示推导给出。
+程序用有理算术核对两个三角形的几何输运、中途门的 Hopf 输出、标准量子对照的 Choi 保真度、两段原生门词和误差界数值。一般量子记忆上界由上面的等距表示推导给出。
