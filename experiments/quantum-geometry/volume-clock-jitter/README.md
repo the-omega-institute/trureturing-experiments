@@ -47,6 +47,22 @@ For symmetric offsets \(X=\pm\pi/6\) of equal probability, the moments are \(a=-
 
 An example with complex \(c\) uses \(Y=e^{2iX}\) taking values \((3+4i)/5,(-3+4i)/5,-i,1\) with weights \(25/117,25/117,40/117,27/117\), respectively. Then \(b=\mathbb E Y=3/13\), \(a=\mathbb E Y^2=-3/13\), and \(c=\mathbb E Y^3=3/13+32i/65\). The partial-transpose block identity applies with its nonzero imaginary entry.
 
+## Distance from shared classical time
+
+Put \(z=a+b\). The closest shared-time state has moments \(((a-b)/2,(b-a)/2,c)\) in the display for \(4\rho\). To see that this state is physical, average \(\rho\) with its entrywise conjugate after applying \(X\otimes X\), where \(X\) exchanges the two local energy eigenvectors. This sends \((a,b,c)\) to \((-b,-a,c)\) and preserves positivity. The average therefore has the zero-sum moment condition, so the shared-time construction above realizes it.
+
+Write \(\Delta=\rho-\rho_{\mathrm{shared}}\) for this candidate and \(s=(|01\rangle+|10\rangle)/\sqrt2\). The matrix \(4\Delta\) has the form
+\[
+4\Delta=|u\rangle\langle s|+|s\rangle\langle u|,\qquad
+|u\rangle=(z|00\rangle-\overline z|11\rangle)/\sqrt2 .
+\]
+It has nonzero eigenvalues \(+|z|\) and \(-|z|\) when \(z\ne0\). Every shared-time state has \(\rho_{00,01}=\rho_{01,11}\), so it has zero expectation of the observable \(4\Delta/|z|\). This observable has operator norm one and expectation \(|z|/2\) on \(\rho\). The trace-distance bound from this observable is attained by the constructed average:
+\[
+\inf_{\sigma\ \mathrm{shared\ time}}\tfrac12\|\rho-\sigma\|_1
+=\frac{|a+b|}{4}.
+\]
+The zero-sum case gives distance zero. For centered Gaussian jitter with variance \(\sigma^2\), the distance is \((e^{-8\sigma^2}+e^{-2\sigma^2})/4\).
+
 ## Centered Gaussian jitter
 
 For \(X\) centered Gaussian with variance \(\sigma^2\), let \(t=e^{-2\sigma^2}\). Then \(a=t^4\), \(b=t\), and \(c=t^9\). At every finite variance \(a+b>0\). In the real basis \((v_0,v_s,v_+,v_a)\), \(v_a\) has scaled eigenvalue \(1+c\), and \(M\) has the three-dimensional block

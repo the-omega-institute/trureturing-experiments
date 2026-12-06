@@ -119,6 +119,28 @@ def check_discrete_offsets():
     assert image[1] == (-1, 1)
 
 
+def check_shared_time_distance():
+    # A nonreal offset moment tests both conjugated matrix entries.
+    a, b, c = phase_moments(((Fraction(1), (Fraction(3, 5), Fraction(4, 5))),))
+    state = density(a, b, c)
+    closest = density(scale(add(a, scale(b, -1)), Fraction(1, 2)),
+                      scale(add(b, scale(a, -1)), Fraction(1, 2)), c)
+    assert closest == tuple(tuple(scale(add(state[row][col],
+        conjugate(state[3 - row][3 - col])), Fraction(1, 2))
+        for col in BASIS) for row in BASIS)
+    delta = tuple(tuple(add(state[row][col], scale(closest[row][col], -1))
+                        for col in BASIS) for row in BASIS)
+    z = add(a, b)
+    assert multiply(z, conjugate(z)) == (Fraction(16, 5), 0)
+    expected = density(scale(z, Fraction(1, 2)), scale(z, Fraction(1, 2)), ZERO)
+    assert all(delta[row][col] == (ZERO if row == col or {row, col} == {1, 2}
+                                  else expected[row][col])
+               for row in BASIS for col in BASIS)
+    assert average((1, multiply(delta[row][col], delta[col][row]))
+                   for row in BASIS for col in BASIS) == (Fraction(32, 5), 0)
+    print("The calibrated shared-time distance is exactly 1/sqrt(5) for Y=(3+4i)/5.")
+
+
 def gaussian_root_bracket(t):
     a, b, c = t ** 4, t, t ** 9
     coupling, difference = a + b, a - b
@@ -156,4 +178,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run this replay with Python assertions enabled.")
     check_discrete_offsets()
+    check_shared_time_distance()
     check_gaussian()
