@@ -1,0 +1,1 @@
+'cycle18_math_omega_finite_rational_check' does not depend on any axioms

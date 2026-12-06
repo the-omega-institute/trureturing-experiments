@@ -1,0 +1,1 @@
+'cycle17_quaternion_diophantine_check' does not depend on any axioms

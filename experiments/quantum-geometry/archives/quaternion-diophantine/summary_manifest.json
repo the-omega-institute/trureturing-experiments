@@ -1,0 +1,115 @@
+{
+  "agreement": {
+    "disjoint_keys": [],
+    "exact_mismatch_keys": [],
+    "overlap_only_keys": [],
+    "precisions_bits": [
+      256,
+      320
+    ],
+    "suites": {
+      "suite1": {
+        "ball_overlap": 4,
+        "ball_records": 4,
+        "ball_strictly_contained": 4,
+        "exact_identical": 32,
+        "exact_records": 32
+      },
+      "suite2": {
+        "ball_overlap": 3,
+        "ball_records": 3,
+        "ball_strictly_contained": 3,
+        "exact_identical": 36,
+        "exact_records": 36
+      },
+      "suite3": {
+        "ball_overlap": 13,
+        "ball_records": 13,
+        "ball_strictly_contained": 13,
+        "exact_identical": 62,
+        "exact_records": 62
+      }
+    },
+    "totals": {
+      "ball_overlap": 20,
+      "ball_records": 20,
+      "ball_strictly_contained": 20,
+      "exact_identical": 130,
+      "exact_records": 130
+    }
+  },
+  "book_base_commit": "13bca3cd018e9696f4603cc1d957c2df9a1e2cb2",
+  "book_branch": "docs/ch23-s05-hurwitz-hilbert-quaternion-trace-locks",
+  "cycle": 17,
+  "file_sha256": {
+    "agreement.json": "39a37f819d555965e3e064a621ac1f6d01fbf22333bc0403bd2cad4a8496dd02",
+    "analysis.md": "ddfede77a4d4d2580509473965ffc26ad14d85938c7fd7a97e221295c9bf58f3",
+    "certification.py": "e02264195058a1afef595bf5c9862477af38394939b66fb43e55dff1d26e1395",
+    "lean_audit.txt": "64a15c6cf861421389d6af036a155641780b4e5a5cbdc41256137b6f625d2a6f",
+    "quaternion_diophantine_check.lean": "900cd7f522309dae8a499f9d7cb1b922dda3ce82d53c379e2c771698c5d72db8",
+    "run.sh": "16991281348a18a419a91cb7fddc15a2f15fd2bc0b562710524e158e862beba9",
+    "suite1_256_balls.csv": "7301a5ea7b313f91130ffc7917a641f98b456f84b70a5859d9d318335c14a891",
+    "suite1_256_exact.csv": "db3ca3408a5047073de1e835d6e79bb3d6d3970e39a98e625a2ad77366800c17",
+    "suite1_320_balls.csv": "7d03c55106c1e73dd80d2b158741ac9d94aa7cacdb5d7856e4f401f083306ebe",
+    "suite1_320_exact.csv": "db3ca3408a5047073de1e835d6e79bb3d6d3970e39a98e625a2ad77366800c17",
+    "suite1_lipschitz_hurwitz_jacobi_spheres.py": "1c8bedd403ce3f9596123993740b98a5f2c7ded9fde560ed7594c166155bbc9f",
+    "suite2_256_balls.csv": "ce469e5c2cd14aab15670e69d27bb4b1f2b0058687aec940b4f4e0d66c2e50df",
+    "suite2_256_exact.csv": "54d9750c4a8ce0757e329dc865fe789e4493f40e13fcecd75f714a649eca2549",
+    "suite2_320_balls.csv": "db4d47ea17d3ab4546a964eb87123fbe7316001067ae08d63f53adfb58a62d2f",
+    "suite2_320_exact.csv": "54d9750c4a8ce0757e329dc865fe789e4493f40e13fcecd75f714a649eca2549",
+    "suite2_hilbert_symbols_ramification_reciprocity.py": "a4a85920a394fee940db0bc1014167647bd7584f5c8ed7ec40b0d46b541cc381",
+    "suite3_256_balls.csv": "e5587bac3d053fd1175d0d5dc2ceaec34f7fa075a17b51e0fc449da6111524a8",
+    "suite3_256_exact.csv": "18a930713b043f4418d3b600aede9659dfc3efbc68472cd0856ca22e166ef84a",
+    "suite3_320_balls.csv": "c5da9f0ad04cc52b1d02d9b131f947e4c7a0bbfd1b5c9e916f260e39a0dd7caf",
+    "suite3_320_exact.csv": "18a930713b043f4418d3b600aede9659dfc3efbc68472cd0856ca22e166ef84a",
+    "suite3_poonen_koenigsmann_trace_locks.py": "1b4ee4df5172a25d0c52a322b0a67009440607474a4fcd8229bdb50f1ff8e7cf",
+    "verification.md": "89af27bb9576ef646ea6a40cb0b584cbde9122a89a089346f85d830cfcd98d4b",
+    "verify_agreement.py": "8ed6d212ead8c1ce43a129920bb8b2d0c8bc97b7e2e2a51fb69353bf024a8d8d"
+  },
+  "generated_files": [
+    "suite1_256_balls.csv",
+    "suite1_256_exact.csv",
+    "suite1_320_balls.csv",
+    "suite1_320_exact.csv",
+    "suite2_256_balls.csv",
+    "suite2_256_exact.csv",
+    "suite2_320_balls.csv",
+    "suite2_320_exact.csv",
+    "suite3_256_balls.csv",
+    "suite3_256_exact.csv",
+    "suite3_320_balls.csv",
+    "suite3_320_exact.csv",
+    "agreement.json",
+    "lean_audit.txt",
+    "summary_manifest.json",
+    "SHA256SUMS"
+  ],
+  "issue": "https://github.com/the-omega-institute/trureturing-books/issues/1158",
+  "lean_audit": "'cycle17_quaternion_diophantine_check' does not depend on any axioms",
+  "phase": 1,
+  "section": "23.5",
+  "source_files": [
+    "analysis.md",
+    "certification.py",
+    "quaternion_diophantine_check.lean",
+    "run.sh",
+    "suite1_lipschitz_hurwitz_jacobi_spheres.py",
+    "suite2_hilbert_symbols_ramification_reciprocity.py",
+    "suite3_poonen_koenigsmann_trace_locks.py",
+    "verification.md",
+    "verify_agreement.py"
+  ],
+  "tools": {
+    "arb_precisions_bits": [
+      256,
+      320
+    ],
+    "flint": "3.6.0",
+    "flint_threads": 1,
+    "lean": "v4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mpmath": "1.3.0",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  }
+}

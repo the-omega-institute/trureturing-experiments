@@ -1,0 +1,65 @@
+{
+  "chapter_files": [
+    "books/quantum-geometry/zh/ch24-s03-golden-self-reference.md",
+    "books/quantum-geometry/en/ch24-s03-golden-self-reference.md"
+  ],
+  "claim_issue": "https://github.com/the-omega-institute/trureturing-books/issues/1190",
+  "cycle": 19,
+  "exact_discrepancies": 0,
+  "flint_threads": 1,
+  "generated_before_manifest": [
+    "agreement.json",
+    "lean_audit.txt",
+    "suite1_256.json",
+    "suite1_320.json",
+    "suite2_256.json",
+    "suite2_320.json",
+    "suite3_256.json",
+    "suite3_320.json"
+  ],
+  "lean_axiom_audit": "'cycle19_golden_self_reference_check' does not depend on any axioms",
+  "sha256": {
+    "agreement.json": "c9bdfb34c14e624a78fd123792f93d84b45da53b24d3c3274ac9ff9cc81ce479",
+    "analysis.md": "886d41c2a1ec6b86a9363cbc83d48e603ecafc8de7cb332d82670b849050c3de",
+    "arb_common.py": "c355e18b935c6d7d398f0bf4a784f1df190823a3bbc159e911325979315046fb",
+    "golden_self_reference_check.lean": "9a32a9d30f0fa575cc9df2fb38e8ba42d32e7f17f6c7c7ff3cdff5d6cab7e58f",
+    "lean_audit.txt": "9879a96d85bdc5749630ca74cf8393a8e86a64299f5c1440eec9d6cdc2a5d091",
+    "run.sh": "0ef86b38890bc1679fe19682b541034bc5766d9e5c99106b1c8a15d03ba99ef0",
+    "suite1_256.json": "7d41688952605c5d46fc2c20523339a37414d775f2270724fb27919a6fc53e0d",
+    "suite1_320.json": "9bb6b117fd3042a821ea5d58b554055f55b7f71a146e1f4abf5caa7f146b8ab8",
+    "suite1_mobius_iteration_and_ternary_fates.py": "db7b47498428b909f1a68dc8bab22f901a4190f5810b985b7c2589d68bab5f0b",
+    "suite2_256.json": "d8b765fb8853a30791229ac2f75a2bc922b934209a3320694f4f6421bc0dceb5",
+    "suite2_320.json": "23853f5d01443c445b471e6f79aa40bdec5c116028bac1beb95f928e7577b8fd",
+    "suite2_hurwitz_golden_silver_barrier.py": "1abe422ed9b25f89a1a2210a961a1a10c51c43f90d0104ae7de12e112b94d87c",
+    "suite3_256.json": "fd4be052ad11c9ac630f5917052e5564e65c5de68ef20f2be7f2ef93dff980c4",
+    "suite3_320.json": "e0c13b54089ac2aaaeba4158920808ecc3e7d43caf7744588b138c24528f7397",
+    "suite3_pentagon_chebyshev_spread.py": "f1554acba30a03c55b58f6c75d6e6b7abf32474cb79c120a85c6b2f803ba9dd7",
+    "verification.md": "a0e8c1b53c09ca02670b0124c8a48c7221723230331387da669ba8559f571acd",
+    "verify_agreement.py": "5a45bb89718fd80d91cac32623b4535465b22f8787a270adc35eb2d968075bbf"
+  },
+  "sources": [
+    "analysis.md",
+    "arb_common.py",
+    "golden_self_reference_check.lean",
+    "run.sh",
+    "suite1_mobius_iteration_and_ternary_fates.py",
+    "suite2_hurwitz_golden_silver_barrier.py",
+    "suite3_pentagon_chebyshev_spread.py",
+    "verification.md",
+    "verify_agreement.py"
+  ],
+  "strictly_nested_balls": 87,
+  "toolchain": {
+    "flint": "3.6.0",
+    "lean": "4.35.0",
+    "mpmath": "1.3.0",
+    "python": "3.12.13",
+    "python_flint": "0.9.0",
+    "sympy": "1.14.0"
+  },
+  "verified_320_bit_endpoint_roundings": 87,
+  "working_precision_bits": [
+    256,
+    320
+  ]
+}
