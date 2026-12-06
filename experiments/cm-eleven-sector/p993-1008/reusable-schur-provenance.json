@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "lock": "92c40adf76a5db876f5ffca63c83e43217313c2e",
+  "theorem": "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows",
+  "record": {
+    "declaration_name_key": "ns(ns(ns(ns(ns(ns(n0,2:D5),2:S3),4:Weil),18:ProjectiveRayleigh),30:ScaledComplexQuadraticRowBound),37:norm_complex_quadratic_le_scaled_rows)",
+    "kind": "theorem"
+  },
+  "statement_id": "sha256:5b13476b73e5e7daa3f3de5cd10c4d3145852235e437c613e690a819954e4b91",
+  "readbacks": [
+    {
+      "path": "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.lean",
+      "local_bytes_match_fixed_lock": true,
+      "sha256": "8ea364434633722882e80bf079ac3ea1d43a452a06aa47aa6ef23233294fdc3f",
+      "exit_code": 0
+    },
+    {
+      "path": "Golden/Frozen/state/D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.lean.json",
+      "local_bytes_match_fixed_lock": true,
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "exit_code": 0
+    }
+  ],
+  "new_Lean_acceptance": false
+}

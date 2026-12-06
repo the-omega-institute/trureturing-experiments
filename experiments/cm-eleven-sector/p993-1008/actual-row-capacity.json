@@ -1,0 +1,136 @@
+{
+  "status": "pass",
+  "rows_checked": 90112,
+  "all_weak_capacity_gates_pass": true,
+  "rows": [
+    {
+      "carrier": 993,
+      "target_capacity": "2421113091691",
+      "euclidean_remainder": "111935065594691012",
+      "B0": "354211345453",
+      "integer_capacity_headroom": "2066901746238",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 994,
+      "target_capacity": "2421777831581",
+      "euclidean_remainder": "6795063380446272",
+      "B0": "394091693542",
+      "integer_capacity_headroom": "2027686138039",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 995,
+      "target_capacity": "2422393238841",
+      "euclidean_remainder": "31863563052979972",
+      "B0": "427612779442",
+      "integer_capacity_headroom": "1994780459399",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 996,
+      "target_capacity": "2422979205034",
+      "euclidean_remainder": "144005251378768708",
+      "B0": "362025879113",
+      "integer_capacity_headroom": "2060953325921",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 997,
+      "target_capacity": "2423564888924",
+      "euclidean_remainder": "22820776965658788",
+      "B0": "393633875869",
+      "integer_capacity_headroom": "2029931013055",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 998,
+      "target_capacity": "2424156948408",
+      "euclidean_remainder": "37896353043834505",
+      "B0": "378844194220",
+      "integer_capacity_headroom": "2045312754188",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 999,
+      "target_capacity": "2424793910404",
+      "euclidean_remainder": "121873127704186793",
+      "B0": "377705496837",
+      "integer_capacity_headroom": "2047088413567",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1000,
+      "target_capacity": "2425320078953",
+      "euclidean_remainder": "112415811901905353",
+      "B0": "371838045089",
+      "integer_capacity_headroom": "2053482033864",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1001,
+      "target_capacity": "2425918910145",
+      "euclidean_remainder": "60445407890013369",
+      "B0": "364974062866",
+      "integer_capacity_headroom": "2060944847279",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1002,
+      "target_capacity": "2426605779618",
+      "euclidean_remainder": "140573696654096113",
+      "B0": "398524555026",
+      "integer_capacity_headroom": "2028081224592",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1003,
+      "target_capacity": "2427112580335",
+      "euclidean_remainder": "124386122499706244",
+      "B0": "371685323498",
+      "integer_capacity_headroom": "2055427256837",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1004,
+      "target_capacity": "2427596363604",
+      "euclidean_remainder": "59370344054473728",
+      "B0": "372382773918",
+      "integer_capacity_headroom": "2055213589686",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1005,
+      "target_capacity": "2428281407291",
+      "euclidean_remainder": "42139561563056192",
+      "B0": "381130467227",
+      "integer_capacity_headroom": "2047150940064",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1006,
+      "target_capacity": "2428925627289",
+      "euclidean_remainder": "127375837101636033",
+      "B0": "364829381061",
+      "integer_capacity_headroom": "2064096246228",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1007,
+      "target_capacity": "2429518742973",
+      "euclidean_remainder": "42663536169374905",
+      "B0": "377935077236",
+      "integer_capacity_headroom": "2051583665737",
+      "all_rows_pass": true
+    },
+    {
+      "carrier": 1008,
+      "target_capacity": "2430045686710",
+      "euclidean_remainder": "87099403271863364",
+      "B0": "358659735961",
+      "integer_capacity_headroom": "2071385950749",
+      "all_rows_pass": true
+    }
+  ],
+  "source_sha256": "38307dedaa404d677181e6eaccd1ce19fa10be293aab8983f98e0b44cca03a1f"
+}
