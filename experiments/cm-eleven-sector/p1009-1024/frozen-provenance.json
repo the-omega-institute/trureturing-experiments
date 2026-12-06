@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "lock": "0e9021eca8bed137670a5f84742ef3ba323a5d97",
+  "readbacks": [
+    {
+      "path": "Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json",
+      "sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+      "git_blob_sha": "25836fb87bf92353230a93b91e749e054fb154aa",
+      "previous_frozen_state_unchanged": true,
+      "exit_code": 0
+    },
+    {
+      "path": "Golden/Frozen/state/D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.lean.json",
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "git_blob_sha": "1d2700a16a3f7cab6feaf6214204d774f336193a",
+      "previous_frozen_state_unchanged": true,
+      "exit_code": 0
+    }
+  ],
+  "three_terminal_theorems": [
+    "riemannHypothesis",
+    "LFunction_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re"
+  ],
+  "manual_suppliers_Lean_verified": false
+}

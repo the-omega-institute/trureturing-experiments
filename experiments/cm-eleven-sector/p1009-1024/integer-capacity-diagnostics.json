@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "diagnostic_cases": 127680,
+  "weak_equality_cases": 180,
+  "sign_guard_rejections": 5730,
+  "exact_capacity_formula": "floor((2*K^2-H)^2/(2*P^2)) with K>=0 and 2*K^2-H>=0",
+  "source_sha256": "09cf2381474df6555e6208076d3021d7be000ee5d3d705f24b89c960e4e6420c",
+  "Lean_verified": false
+}
