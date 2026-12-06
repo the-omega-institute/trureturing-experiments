@@ -41,3 +41,5 @@ If the common length unit is $L$, geometrized $I$ scales as $L$, $K$ as $1/L$ an
 An actual pulse must be short compared with the radial periods and preserve the canonical state through the internal transition. A ramp, recoil, heating or a change of support can prepare a different packet. The assumed common radius calibration, independent work supply, coherent material states and readout contrast would all need experimental checks. The numbers here are model predictions. [Original pressure-law calculation](https://github.com/the-omega-institute/trureturing-experiments/issues/1103#issuecomment-7455136411)
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/pressure_quench.py` to reproduce both material settings. [Experiment registration](https://github.com/the-omega-institute/trureturing-experiments/issues/1124)
+
+A half-period clock echo tests whether the calibrated radial drive preserves number parity. The signed fringe and a saturating energy detector separate this centered quench from a displaced mode or repeated pinching. [Thermal shell echo](parity-echo.md)
