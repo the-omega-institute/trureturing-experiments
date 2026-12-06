@@ -1,0 +1,82 @@
+{
+  "round": 282,
+  "observed_at_unix": 1796586955.239187,
+  "status": "active original jobs; not terminal acceptance",
+  "science_tool_session": 52464,
+  "book_check_tool_session": 41944,
+  "handles": {
+    "science": {
+      "pid": 92690,
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-u",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-compute-run.py"
+      ],
+      "start_unix": 1796584355.061988,
+      "source_sha256": "6b66a0f5a060be0efa772f6b0387daa180296bc0f6f21cccb710e3f69936b4c2"
+    },
+    "book_check": {
+      "pid": 84431,
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-u",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-book-check-run.py"
+      ],
+      "start_unix": 1796584171.3444889,
+      "source_sha256": "13f51112b7fe270a9d9a0fc41e7e9001d332517574d2cd2af9e72f6bf02be795"
+    }
+  },
+  "source_sha256": {
+    "r282-compute-run.py": "6b66a0f5a060be0efa772f6b0387daa180296bc0f6f21cccb710e3f69936b4c2",
+    "r282-coefficients.npz": "f1040504faa3d5744479ab4d096d0d710b3274b8643fb21012a6acc069e8f869",
+    "r282-fourth-check.py": "56e6f1cbefe3c1e8935f2b86f7ab5efbadc487fa4a9b006f0620460f42aba1c1",
+    "r282-fourth-power.cpp": "53939d1479c8b6e35ed763c270bcae96445eb4bba1e0c5759c5c353329fcfc6b",
+    "two-action-dual.py": "9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa"
+  },
+  "completed_carriers_at_last_observation": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114
+  ],
+  "completed_carrier_source": "per-carrier native_exit_code 0 JSON files; remaining blocks are not claimed accepted",
+  "original_full_carriers": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "original_job_recovery": "Join original tool session 52464 or read its original science-terminal.json only after its producer exits. Do not duplicate the coefficients/native kernels. Both runners wait for their owned child processes. Science cwd and all scientific inputs/outputs are in this persistent evidence directory and survive a future book branch switch.",
+  "book_checkpoint": "Book check must finish on original fixed core checkout before manuscript edits; source snapshot and 435 captured input hashes are retained. No prospective publication is verified by this original check.",
+  "postprocessing_after_science": [
+    "paired-row-certificate.py r282-fourth-certificates.json paired-row.json",
+    "weighted-paired-certificate.py r282-fourth-certificates.json weighted-paired.json",
+    "reconcile-certificates.py (read immutable book-snapshot, not a later mutable core checkout)",
+    "two-action-dual.py r282-fourth-certificates.json weighted-paired.json two-action-dual.json"
+  ],
+  "prior_manuscript_head": "8b3298153fd3cacac4e8bcab002c4a3e4a6ae1ad",
+  "refreshed_PR8526_head": "bda31fdd12d8d37804e680f842de7c1a0c0b398f",
+  "no_new_scientific_or_Lean_acceptance_claim": true,
+  "actual_fetched_main": "c61f06e105c580d548120af0acbe691db2f7747a",
+  "next_atomic_publication": "Publish the completed two-action barrier on already archived p1089..1104 data after #8526 lands; the unfinished p1105..1120 native continuation is not a prerequisite for this ready blueprint. Join that original job independently and archive/publish its sixteen endpoints only once complete. Do not duplicate kernels or return another insight on this sound completed blueprint.",
+  "book_check_status": "terminal receipt is authoritative; pending unless original book_check-terminal.json exists",
+  "stale_failed_terminal_removed": true
+}

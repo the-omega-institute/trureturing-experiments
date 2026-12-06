@@ -1,0 +1,137 @@
+{
+  "round": 282,
+  "observed_at_unix": 1796590786.348085,
+  "status": "Original R282 whole-run exits unavailable. R283 recovered only the five missing native carriers; complete sixteen-block reconciliation passed. No new endpoints published.",
+  "science_tool_session": 52464,
+  "book_check_tool_session": 41944,
+  "handles": {
+    "science": {
+      "pid": 92690,
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-u",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-compute-run.py"
+      ],
+      "start_unix": 1796584355.061988,
+      "source_sha256": "6b66a0f5a060be0efa772f6b0387daa180296bc0f6f21cccb710e3f69936b4c2"
+    },
+    "book_check": {
+      "pid": 84431,
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-u",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-book-check-run.py"
+      ],
+      "start_unix": 1796584171.3444889,
+      "source_sha256": "13f51112b7fe270a9d9a0fc41e7e9001d332517574d2cd2af9e72f6bf02be795"
+    }
+  },
+  "source_sha256": {
+    "r282-compute-run.py": "6b66a0f5a060be0efa772f6b0387daa180296bc0f6f21cccb710e3f69936b4c2",
+    "r282-coefficients.npz": "f1040504faa3d5744479ab4d096d0d710b3274b8643fb21012a6acc069e8f869",
+    "r282-fourth-check.py": "56e6f1cbefe3c1e8935f2b86f7ab5efbadc487fa4a9b006f0620460f42aba1c1",
+    "r282-fourth-power.cpp": "53939d1479c8b6e35ed763c270bcae96445eb4bba1e0c5759c5c353329fcfc6b",
+    "two-action-dual.py": "9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa"
+  },
+  "completed_carriers_at_last_observation": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "completed_carrier_source": "Eleven original per-carrier native_exit_code0 JSON receipts plus five resumed receipts; all sixteen complete receipts passed R283 reconciliation.",
+  "original_full_carriers": [
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120
+  ],
+  "original_job_recovery": "Original sessions 41944 and 52464 are unavailable, original PIDs/children ended, and original terminal receipts are absent. R283 has already joined recovered science session20743 with exit0 and run complete reconciliation. Do not rerun coefficients, squares or any of the sixteen completed fourth powers. Preserve the original unknown-exit evidence.",
+  "book_checkpoint": "No original R282 book process remains to protect. Its immutable snapshot and original unknown-exit evidence remain unchanged. R283 manuscript source is protected by its active book check.",
+  "postprocessing_after_science": [
+    "paired-row-certificate.py r282-fourth-certificates.json paired-row.json",
+    "weighted-paired-certificate.py r282-fourth-certificates.json weighted-paired.json",
+    "reconcile-certificates.py (read immutable book-snapshot, not a later mutable core checkout)",
+    "two-action-dual.py r282-fourth-certificates.json weighted-paired.json two-action-dual.json"
+  ],
+  "prior_manuscript_head": "8b3298153fd3cacac4e8bcab002c4a3e4a6ae1ad",
+  "refreshed_PR8526_head": "bda31fdd12d8d37804e680f842de7c1a0c0b398f",
+  "no_new_scientific_or_Lean_acceptance_claim": true,
+  "actual_fetched_main": "c61f06e105c580d548120af0acbe691db2f7747a",
+  "next_atomic_publication": "Collect books#8567 and experiments#1472 terminal CI/landing once; no high-frequency polling. Archive complete recovered R282/R283 p1105..1120 sources, original/new receipts and actual recovery exits, then publish all sixteen endpoints preserving1103 current pairs/88 conclusions, all historical rows/floors, full Gamma tails and every sign/width/domain/debit guard. Do not duplicate any completed native kernel. Native binaries/matrices are already removed; protected coefficient input remains until archive/publication acceptance.",
+  "book_check_status": "R283 scoped book check exited0 with fixed inputs unchanged; final publication Guard exited0. Both original tool jobs joined.",
+  "stale_failed_terminal_removed": true,
+  "science_recovery": {
+    "round": 283,
+    "runner_terminal": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/native-resume-terminal.json",
+    "runner_terminal_sha256": "04245c7f1b0dff2ebc5b03a345035189b19e718c5bdf60762dca33ed6cf78b38",
+    "aggregate_receipts": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-fourth-certificates.json",
+    "acceptance": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-acceptance.json",
+    "guard": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovery-guard.json",
+    "postprocessing_terminal": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovery-postprocessing-terminal.json",
+    "resumed_carriers": [
+      1116,
+      1117,
+      1118,
+      1119,
+      1120
+    ],
+    "old_carriers_reused": [
+      1105,
+      1106,
+      1107,
+      1108,
+      1109,
+      1110,
+      1111,
+      1112,
+      1113,
+      1114,
+      1115
+    ],
+    "exit_code": 0,
+    "original_whole_exit_claim": "unavailable; not claimed successful",
+    "prepared_pairs": 1119,
+    "prepared_conclusions": 90,
+    "published_new_endpoints": false
+  },
+  "r283_publication": {
+    "branch": "docs/rh-ar-rh11-r283-1207-041938",
+    "commit": "640eb69334399fa9494e39c149b239d9bf07ceca",
+    "base": "9ab3eb1311b7a22d0cdc2725352559bac839dbf2",
+    "url": "https://github.com/the-omega-institute/trureturing-books/pull/8567",
+    "check_exit": 0,
+    "guard": "pass",
+    "CI": "not awaited",
+    "merge": "not claimed",
+    "push_readback_verified": true
+  },
+  "superseded8526": {
+    "mergedAt": null,
+    "state": "CLOSED"
+  }
+}

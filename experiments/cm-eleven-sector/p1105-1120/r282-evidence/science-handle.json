@@ -1,0 +1,10 @@
+{
+  "pid": 92690,
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-u",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/r282-compute-run.py"
+  ],
+  "start_unix": 1796584355.061988,
+  "source_sha256": "6b66a0f5a060be0efa772f6b0387daa180296bc0f6f21cccb710e3f69936b4c2"
+}

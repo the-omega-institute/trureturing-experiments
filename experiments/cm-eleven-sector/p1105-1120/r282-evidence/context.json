@@ -1,0 +1,18 @@
+{
+  "lane": "rh11-books-unification-rh",
+  "round": 282,
+  "session": "1ab31559-56b1-4f8b-9e8a-811c33349233",
+  "task": "3e06b51a-94c2-4c43-a153-0cf7a56c5964",
+  "model": "unknown",
+  "started": "2026-12-06T19:07:32.446174+00:00",
+  "base": "0c1382c6eb4515bc1ebb7f44a55a609106096879",
+  "branch": "docs/rh-ar-rh11-r282-1207-030503",
+  "lock": "9a12ecfdbdc4a5dd38c5f121a576c0e1b88624e6",
+  "lock_sha256": "95ad9b991e64f215510055f7ca4d3b7bb785b4c924d4bb3330fb8411edc2c4c6",
+  "manuscripts": {
+    "books/omega-unification/zh/appendix-b-cm-endpoints.md": "50814e944928f6a2bb699e76b94c95b973423986cf88bba758ec51c67bb0c8db",
+    "books/omega-unification/zh/appendix-b-cm-five-sector.md": "e3295f85224414a0a807a8e7c5eb508ce9f82c80281eac6bba3c3143cf71fd23",
+    "books/omega-unification/en/appendix-b-cm-endpoints.md": "a22886081ee65ffe24899ea683865b17dc40186c1bacc485cc70e2ac5bdee4f3",
+    "books/omega-unification/en/appendix-b-cm-five-sector.md": "2d5924b072435f8d588652f59a91613e718b4f7b206d03f05a3f314197900805"
+  }
+}

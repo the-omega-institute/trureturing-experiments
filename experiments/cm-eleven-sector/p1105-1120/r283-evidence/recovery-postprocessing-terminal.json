@@ -1,0 +1,39 @@
+[
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/paired-row-certificate.py",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-fourth-certificates.json",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-paired-row.json"
+    ],
+    "exit_code": 0,
+    "source_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+    "seconds": 4.3914248330984265,
+    "stdout": "{\n  \"status\": \"pass\",\n  \"method\": \"paired complete rows and a finite Hermitian eigenvalue contradiction\",\n  \"original_minimum_carrier\": 1112,\n  \"original_band_matching\": \"21582508512883/2048000000000\",\n  \"original_band_floor\": \"273776676145543/43008000000000\",\n  \"paired_minimum_carrier\": 1112,\n  \"paired_band_matching\": \"21586117887883/2048000000000\",\n  \"paired_band_floor\": \"273852473020543/43008000000000\",\n  \"band_improvement\": \"231/131072\",\n  \"total_root_units_saved\": 37273,\n  \"complete_paired_rows\": 90112,\n  \"all_original_pairs_preserved\": true,\n  \"source_receipts_sha256\": \"7b5b23924dadf47c235c5b60cb544cb0606ef30ffa8cc36264e9a31db497d29d\",\n  \"source_sha256\": \"d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790\",\n  \"Lean_verified\": false,\n  \"independent_full_replay\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r282-evidence/weighted-paired-certificate.py",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-fourth-certificates.json",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/recovered-weighted-paired.json"
+    ],
+    "exit_code": 0,
+    "source_sha256": "686b26c94dae676e692dcf3fd4ac2d374bbf933e29ce446a1da55bc6370ed7a7",
+    "seconds": 6.1759565838146955,
+    "stdout": "{\n  \"status\": \"pass\",\n  \"minimum_carrier\": 1112,\n  \"band_matching\": \"11659030623629/1024000000000\",\n  \"band_floor\": \"155111641783709/21504000000000\",\n  \"unit_paired_minimum_carrier\": 1112,\n  \"unit_paired_band_floor\": \"273852473020543/43008000000000\",\n  \"original_minimum_carrier\": 1112,\n  \"original_band_floor\": \"273776676145543/43008000000000\",\n  \"improvement_over_unit_band\": \"886755/1048576\",\n  \"improvement_over_original_band\": \"888603/1048576\",\n  \"weighted_witness_strict_improvements\": 16,\n  \"complete_rows\": 90112,\n  \"source_receipts_sha256\": \"7b5b23924dadf47c235c5b60cb544cb0606ef30ffa8cc36264e9a31db497d29d\",\n  \"source_sha256\": \"686b26c94dae676e692dcf3fd4ac2d374bbf933e29ce446a1da55bc6370ed7a7\",\n  \"Lean_verified\": false,\n  \"independent_full_native_replay\": false,\n  \"no_additional_full_matrix_product\": true,\n  \"extra_diagonal_product_pass\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r283-evidence/reconcile-recovery.py"
+    ],
+    "exit_code": 0,
+    "source_sha256": "463236b7410b10c78d818422731b08a9962c8da229833e4191c4ea7304b140e5",
+    "seconds": 51.41582262492739,
+    "stdout": "{\n  \"status\": \"pass\",\n  \"prior_pairs_preserved\": 1103,\n  \"prepared_pairs\": 1119,\n  \"prior_conclusions_preserved\": 88,\n  \"prepared_conclusions\": 90,\n  \"pending_head\": \"8b3298153fd3cacac4e8bcab002c4a3e4a6ae1ad\",\n  \"original_band_minimum\": 1112,\n  \"original_band_floor\": \"273776676145543/43008000000000\",\n  \"unit_paired_band_minimum\": 1112,\n  \"unit_paired_band_floor\": \"273852473020543/43008000000000\",\n  \"weighted_band_minimum\": 1112,\n  \"weighted_band_floor\": \"155111641783709/21504000000000\",\n  \"weighted_gain_over_unit\": \"886755/1048576\",\n  \"weighted_gain_over_original\": \"888603/1048576\",\n  \"prefix_floor\": \"7312209438161/8601600000000\",\n  \"remaining_positive_blocks\": 148879,\n  \"native_rows\": 90112,\n  \"native_upper_triangle_entries\": 253800448,\n  \"independent_first_square_entries\": 9680,\n  \"independent_fourth_entries\": 80,\n  \"all_prior_historical_table_rows_preserved\": true,\n  \"book_inputs_unchanged\": true,\n  \"no_Lean_verification\": true,\n  \"no_full_independent_native_replay\": true,\n  \"source_sha256\": \"463236b7410b10c78d818422731b08a9962c8da229833e4191c4ea7304b140e5\"\n}\n",
+    "stderr": ""
+  }
+]
