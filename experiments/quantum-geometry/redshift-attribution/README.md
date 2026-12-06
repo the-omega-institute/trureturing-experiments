@@ -44,3 +44,5 @@ Take $m=1/2,a=3,B=6$. This gives $k^2=8/15$ and $\tau(8)=19.56766308$. Now fix $
 Both metrics give the same central redshift and radial center-echo time for **every static exterior detector outside both configurations**. Moving a detector farther out adds the same exterior light-travel time before converting to its proper time. The curvature at areal radius 4 is different: both candidates are vacuum there, and their Kretschmann scalars $48m^2/4^6$ differ by a factor of four. An independently calibrated tidal measurement in the annulus breaks this ambiguity. Thus a single-shell radius can be identified by a radial echo under the single-shell source assumption. A more general radial source distribution requires additional geometrical information.
 
 Run `python3 experiments/quantum-geometry/redshift-attribution/replay.py` from the repository root. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1009)
+
+[Two timing measurements with identical radius information](eraser.md) compares coherent frequency feedback and classical time blur using the same shell delays.
