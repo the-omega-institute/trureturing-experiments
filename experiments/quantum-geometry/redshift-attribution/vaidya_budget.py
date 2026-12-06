@@ -2,6 +2,7 @@
 
 import cmath
 import math
+from fractions import Fraction
 from itertools import combinations
 
 from lapse_spread import TAIL, minimal_spread_law
@@ -67,6 +68,27 @@ def check_grid(duration, slew, omega):
     print(f"{len(phases)} slot patterns: phase extrema {min(phases):.9f}, {max(phases):.9f}")
 
 
+def check_eight_bin_witness():
+    """Exact witness from the seven measured real harmonics in each bin."""
+    angle = Fraction(495, 196)
+    cosine_lower = sum((-1)**j * angle**(2*j) / math.factorial(2*j) for j in range(6))
+    assert cosine_lower > Fraction(-5, 6)
+    coefficients = [Fraction(n, 1728) for n in (-99, 219, -227, 204, -169, 126, -81, 27)]
+    # Both polynomials have degree seven. Eight distinct rational points prove equality.
+    for i in range(8):
+        x = Fraction(2*i, 7) - 1
+        chebyshev = [1, x]
+        while len(chebyshev) < 8:
+            chebyshev.append(2*x*chebyshev[-1] - chebyshev[-2])
+        expected = (x + Fraction(5, 6)) * ((x-1)*(x-Fraction(1, 2))*(x+Fraction(1, 3)))**2
+        assert sum(c*t for c, t in zip(coefficients, chebyshev)) == expected
+    target = coefficients[0] + Fraction(3, 8) * sum(coefficients[1:])
+    slope = sum(map(abs, coefficients[1:]))
+    assert target == Fraction(-55, 1536) and slope == Fraction(39, 64)
+    print(f"eight bins excluded for seven simultaneous real errors < {-target/slope}"
+          f" = {float(-target/slope):.8f}")
+
+
 def main():
     radius, duration, slew, omega = 10, 8, 1/32, 16
     initial, target = 17/28, 3/8
@@ -80,6 +102,7 @@ def main():
     for step in (lo, hi):
         assert abs(phase_radius(step, duration, slew, omega) - alpha) < 1e-13
     check_grid(duration, slew, omega)
+    check_eight_bin_witness()
     count = math.floor((1 - initial) / lo)
     print(f"alpha={alpha:.9f} rad, capacity={capacity:g} rad, delta in [{lo:.9f}, {hi:.9f}]")
     print(f"initial k={initial:.9f}, maximum bins={count}")
