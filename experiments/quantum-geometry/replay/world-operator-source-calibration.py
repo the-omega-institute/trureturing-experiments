@@ -80,6 +80,30 @@ def check_sharp_threshold():
                        [.5, 1.])
     print(f"fixed-input separable limit {threshold:.10f}, unrestricted Choi SDP {problem.value:.10f}")
 
+    # Homogeneous normalization includes all nonzero CP success maps up to rescaling.
+    lossy = cp.Problem(cp.Maximize(cp.real(cp.trace(tests @ choi))),
+                       [choi >> 0, cp.trace(choi) == 4,
+                        cp.partial_transpose(balanced_out, [2, 2], 1) >> 0])
+    lossy.solve(solver="SCS", eps=2e-8, max_iters=30000)
+    x = (1+sqrt(33))/4
+    t = 1+x-1/(1+x)
+    f = 2/(x+t)
+    boundary = [np.diag([f, 1, 1, 2/x])]
+    for j in (1, 2):
+        k = np.zeros((4, 4))
+        k[j, 0], k[0, j] = f/sqrt(2), f/(sqrt(2)*(1+x))
+        boundary.append(k)
+    norm = max(np.linalg.eigvalsh(sum(k.T @ k for k in boundary)))
+    boundary = [CZ @ XX @ k @ XX.T / sqrt(norm) for k in boundary]
+    mean_success = sum(np.trace(k.T @ k) for k in boundary)/4
+    weighted = (score(boundary, X_BASIS, Z_BASIS)+score(boundary, Z_BASIS, X_BASIS))/mean_success
+    raw_output = sum(projector(k @ BALANCED) for k in boundary)
+    assert np.trace(raw_output) > 0
+    assert abs(min(np.linalg.eigvalsh(partial_transpose(raw_output)))) < 1e-10
+    assert lossy.status == cp.OPTIMAL
+    assert abs(lossy.value-(2+x)/2) < 2e-6 and abs(weighted-(2+x)/2) < 1e-10
+    print(f"common-herald separable limit {weighted:.10f}, unrestricted Choi SDP {lossy.value:.10f}")
+
 
 def check_fixed_source():
     for phase, q in product((0., .4, pi/2, pi), (0., .4j, .8, 1.)):
