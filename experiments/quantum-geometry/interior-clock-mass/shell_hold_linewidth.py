@@ -97,6 +97,13 @@ def main():
     h = 6.62607015e-34
     hbar = h/(2*pi)
     overlap = 1/0.001 - 1/0.002  # inverse metres
+    # Newtonian shell potential is constant inside the source radius. Sum all
+    # four signed interactions independently of the interval-overlap formula.
+    moved_a = ((0.0005, -1), (0.002, 1))
+    moved_b = ((0.001, -1), (0.003, 1))
+    direct_overlap = sum(da*db/max(ra, rb)
+                         for ra, da in moved_a for rb, db in moved_b)
+    assert abs(direct_overlap-overlap) < 1e-12
     optical_energy = h*429.228e12
     g = gravitational_constant*overlap*optical_energy**2/(hbar*c**4)
     lifetime = 37
