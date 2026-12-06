@@ -1,7 +1,7 @@
 """Compare independent clock receivers on the eight gravitational lapse branches."""
 
 from cmath import exp
-from math import gcd, isclose, pi, sqrt
+from math import gcd, isclose, pi, sin, sqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -48,6 +48,34 @@ def check(value, expected):
     assert isclose(value, expected, rel_tol=0, abs_tol=2e-12), (value, expected)
 
 
+def loaded_clock():
+    source = Path(__file__).resolve().parents[1] / "interior-clock-mass" / "replay.py"
+    junction = run_path(str(source))
+    for setting, gaps, index in (("fixed", ("1e-4", "1e-5"), 1),
+                                 ("relaxed", ("1e-22", "1e-23"), 2)):
+        curvatures = [junction["coefficients"](k)[index] for k in LAPSES]
+        high_minus_low = (sum(curvatures[4:]) - sum(curvatures[:4])) / 4
+        slope = (189*pi/2) * float(high_minus_low)
+        errors = []
+        for gap in gaps:
+            mu = junction["D"](gap)
+            clicks = []
+            for k in junction["NODES"]:
+                if setting == "fixed":
+                    energy = junction["adm"](k, 6 * mu)
+                else:
+                    _, energy = junction["equilibrium"](k, 6 * mu)
+                # Remove the known integer number of cycles before converting to float.
+                excess = 28*pi * float((energy - 1)/mu - 6*k)
+                clicks.append(0.5 - 3*sin(excess)/16)
+            difference = (sum(clicks[:4]) - sum(clicks[4:])) / 4
+            relative_error = abs(difference / (slope * float(mu)) - 1)
+            errors.append(relative_error)
+            print(f"{setting} gap={gap}  first-four minus last-four "
+                  f"click probability={difference:.12g}")
+        assert errors[1] < errors[0] < 0.002
+
+
 def main():
     parity_tv = {1: 3/4, 2: (1+sqrt(5))/4, 4: sqrt(3)/2, 8: 0}
     for hold in (1, 2, 4, 8):
@@ -73,6 +101,8 @@ def main():
             print(f"{hold}T {name:6s}  p={pu:.6f} q={pv:.6f}  "
                   f"TV bound={bound:.9f}  optimal P={(1+attainable)/2:.9f}  "
                   f"fixed P={(1+fixed)/2:.9f}")
+
+    loaded_clock()
 
 
 if __name__ == "__main__":
