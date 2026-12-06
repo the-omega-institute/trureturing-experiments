@@ -89,6 +89,16 @@ def certify_echo(holonomy, expected_alignment, expected_return):
     # The second phase-average acts affinely on the first map's mixed output.
     first_mean = phase_mean(holonomy, ONE)
     reset_mean = tuple(alignment*x for x in act(inverse, first_mean))
+    # At the midpoint the transported pure ray is retained, while its phase
+    # is independently redrawn. Two antipodal transverse samples suffice
+    # for each phase average.
+    samples = [
+        hopf(act(inverse, multiply(act(holonomy, first_phase), reset_phase)))
+        for first_phase in (ONE, I)
+        for reset_phase in (ONE, I)
+    ]
+    sampled_mean = tuple(sum(component)/4 for component in zip(*samples))
+    assert sampled_mean == reset_mean
     reset = (1 + dot(I, reset_mean)) / 2
     assert reset == expected_return
     assert retained - reset == (1-alignment**2)/2
