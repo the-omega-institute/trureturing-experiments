@@ -52,7 +52,19 @@ Now allow any joint preparation with equal \(Z_j\) means and pairwise covariance
  \frac{a^2[1+(N-1)\lambda]}{4N}
  \right\}.
 \]
-They give order \(a^2(N^{-1}+\lambda)\) uniformly in \(0<a\le\pi\). For \(\lambda=1\), they give the exact single-register optimum for any register count. The model uses the covariance of the commuting source measurements and allows coherence in the underlying quantum state. In the exact two-register replay at \(a=\pi/2\) and \(x=0\), the empirical-phase channel has errors \(1/4,1/3,1/2\) for \(\lambda=0,1/3,1\).
+They give order \(a^2(N^{-1}+\lambda)\) uniformly in \(0<a\le\pi\). For \(\lambda=1\), they give the exact single-register optimum for any register count. The model uses the covariance of the commuting source measurements and allows coherence in the underlying quantum state.
+
+## Exact optimum for two registers
+
+For \(N=2\) and \(0<a\le\pi/2\), the minimax error is \((1+\lambda)(1-\cos a)/4\). At the fair input with covariance \(\lambda\), the two equal-bit strings have total probability \((1+\lambda)/2\), shared equally. Their calibrated output coherence has real part \(\cos a\). The remaining real coherence is bounded by one, giving the lower bound.
+
+To see attainment, let \(k=a/2\), \(c_k=\cos k\) and \(s_k=\sin k\). On independent inputs the empirical-phase coherence is \((c_k+i x s_k)^2\). The squared Euclidean error is
+\[
+ s_k^4(1-x^2)^2+4[xs_k\cos(kx)-c_k\sin(kx)]^2.
+\]
+For \(x\in[0,1]\), convexity of tangent makes the bracket nonnegative, while concavity of sine bounds it by \(xs_k(1-c_k)\). Since \(2(1-c_k)\le s_k\) for \(k\le\pi/4\), the error is at most \(s_k^4[(1-x^2)^2+x^2]\le s_k^4\). The expression is even, so this holds for negative \(x\) as well.
+
+At an arbitrary joint input with equal means, the empirical-phase coherence has imaginary part \(x\sin a\). Its real part is \(\cos a+(1-\cos a)P_{\rm diff}\), where \(P_{\rm diff}\le1-|x|\) is the probability of unequal bits. Concavity of cosine on \([0,a]\) makes this real part at most \(\cos(ax)\). Raising the covariance lowers \(P_{\rm diff}\) and can only increase the error. The largest feasible covariance is \(\min\{\lambda,1-x^2\}\). Relative to the independent case this shifts the real part by at most \(\lambda s_k^2\), so the Euclidean error is at most \((1+\lambda)s_k^2\). This bound is attained at the fair input above. At \(a=\pi/2\), the exact replay gives \(1/4,1/3,1/2\) for \(\lambda=0,1/3,1\).
 
 ~~~sh
 python3 experiments/quantum-geometry/mean-source-phase/ch39-mean-source-phase.py
