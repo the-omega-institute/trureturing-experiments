@@ -1,6 +1,6 @@
 # A four-packet test of a local quantum model for distant shell crossings
 
-Two orthogonal inputs of the same total ADM mass scatter into two monitored outgoing modes and a measured complement. A model motivated by the large-radius crossing of two spherical null shells predicts an interference phase of 2.21583 rad for the packets below. It also predicts absolute accepted probabilities of 0.32217 and 0.72581 for the two inputs. An order-one change to the model phase shifts all three predictions while preserving its leading classical action. These numbers are synthetic predictions for a specified quantum operator. [Inclusive shell-scattering protocol](null-shell-scattering.md)
+Two orthogonal inputs of the same total ADM mass scatter into two monitored outgoing modes and a measured complement. A model motivated by the large-radius crossing of two spherical null shells predicts an interference phase of 2.21583 rad for the packets below. It also predicts absolute accepted probabilities of 0.32217 and 0.72581 for the two inputs. An order-one change to the model phase shifts all three predictions while preserving its leading classical action. These numbers are synthetic predictions for a specified quantum operator. [Inclusive shell-scattering protocol](null-shell-scattering.md) A [shell-subdivision test](shell-layer-composition.md) compares the phases of one encounter and two.
 
 ## Which part follows from general relativity?
 
