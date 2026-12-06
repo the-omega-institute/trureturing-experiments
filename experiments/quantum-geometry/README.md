@@ -266,6 +266,8 @@ For $L=63^6$, the first replay enumerates the nonfixed frequencies whose first t
 
 [Eight shell radii and a clock revival](world-operator-shell-clock.md) realizes the eight path coherences using equal-ADM radial equilibria and tests an independent prediction at eight times the calibration interval.
 
+[Reconstructing a spherical clock rate](clock-rate-tomography/README.md) uses the energy dependence of massive flight times at fixed detector endpoints.
+
 ## Entanglement at a fixed §39.13 world-operator budget
 
 At $\eta=1/2$, take the eight amplitudes to be either $(+,+,+,+,+,+,+,+)$ or $(+,+,+,+,+,+,-,-)$. Both preparations give eight diagonal readings of $1/8$ and curvature budget $1-\operatorname{tr}(\Omega^2)=21/32$. Across the first qubit versus the last two, the first state is separable and the second has a negative partial transpose (NPT). Their smallest partial-transpose eigenvalues are $1/16$ and $-3/16$. [Chapter §39.13.1](https://github.com/the-omega-institute/trureturing-books/blob/3477585f87085f189df20979e956adefde007adf/books/quantum-geometry/en/ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
