@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "carriers": [
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976
+  ],
+  "receipts": [],
+  "square_receipt_sha256": "5906788b733017f8c6bbfebd586211bc15f8f63fd230e5ac0227904463dd0ef6",
+  "sources": {
+    "r262-fourth-power.cpp": "4829b11efc5d3a85592fd0f0a31963586a82c3150770f1495c2895f1120fce3c",
+    "r262-fourth-check.py": "fc31fcae1275c4042eab0d15b2cdc05f158a19b44328eccd1605e007a2ff2e71"
+  },
+  "unresolved": [],
+  "minimum_carrier": 961,
+  "minimum_matching": "5538235869091/512000000000",
+  "band_floor": "71438952594661/10752000000000",
+  "coefficient_error": "58443/524288",
+  "crossing_debit": "1435648021/344064000",
+  "target": "2057305236341/409600000000",
+  "target_rows_checked": 90112,
+  "refined_weights_computed": false,
+  "seconds": 1175.9653293748852
+}
