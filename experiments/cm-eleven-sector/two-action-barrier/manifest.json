@@ -1,0 +1,17 @@
+{
+  "owner": "rh11-books-unification-rh",
+  "consumer": "omega-unification two-action comparison obstruction and exact fixed-supplier cap",
+  "retention": "Retain while cited by the book and for reproducibility; original native inputs remain at the immutable predecessor archive. No native binaries or rounded matrix caches are included.",
+  "original_files": {
+    "two-action-dual.py": "9d2fcbce1b4a49fa902732ebb06912ed9703839ba8b68647ca4e4b026cc6e5fa",
+    "two-action-diagnostics.py": "955e984b906e1a8d477c178a4f484406bdd3b94881aed1a5355a6e34f9280502",
+    "two-action-diagnostics.json": "2047ed7387390ae7708be3e214dd890f5fd7e51b75c4a729997895dcc9f2ed9e",
+    "independent-two-action-check.py": "46b4bec664212960f167a0c0405bcd137beb38df8ac250aac626c8beec3cd2c1",
+    "independent-two-action-check.json": "b3c779bc239a1788eb14b71147dbe00ded4996688d25884f3fedd93b8245ea66",
+    "predecessor-dual-diagnostic.json": "e265495edcb3dd222524235dd1ee07a620776af343572c76b1a617a7d14535aa",
+    "independent-math-review.txt": "41e0f0cc43601deb3a4fb23337606030b474b7dfab684ae5a0caeb29707de6fa",
+    "independent-postprocessor-review.txt": "24c6168d392d8bba25d5b0366db6c25f4859821fa5807f406a9332d45f9e62a7",
+    "proof-source.txt": "df5be9f8479647fe35c827feed76a0504b36f974a5f53149725de28c87b81b57",
+    "source-reuse.json": "b0e757a8c2b4ff65cfb286de09fbe86e2a26d10efba268a58c0535ef98b7052f"
+  }
+}
