@@ -93,12 +93,16 @@ def main():
         assert abs(score-expected) < 1e-6 and ring > 0
         print(f"{2*degree} harmonics, step {step}: ring={ring:.9f} herald={score:.9f} "
               f"error_gain={gain:.5f} visibility_threshold={ring/(ring-score):.6f}")
-    for visibility in (-1, 0, 1):
-        coherence03 = visibility*sqrt(probabilities[0]*probabilities[3])/2
-        assert abs(coherence03**2-visibility**2*exp(-2)/24) < 2e-16
+    for n, m in ((0, 0), (1, 1), (2, 2), (3, 3), (0, 3), (1, 4), (3, 6), (0, 6)):
+        flag = n % 3
+        projected = sum(flag_weight(flag, phi, 1)*cexp(1j*(n-m)*phi) for phi in angles(48))
+        element = 2*sqrt(probabilities[n]*probabilities[m])*projected/48
+        expected = probabilities[n] if n == m else 0
+        if m == n+3 and flag == 0:
+            expected = sqrt(probabilities[n]*probabilities[m])/2
+        assert abs(element-expected) < 2e-15
     print(f"bounded counting/coherence contrast at v=1: {sqrt(probabilities[0]*probabilities[3])/2:.9f}")
 
 
 if __name__ == "__main__":
     main()
-
