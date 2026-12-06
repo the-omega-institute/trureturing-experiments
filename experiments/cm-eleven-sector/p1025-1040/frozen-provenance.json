@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "lock": "699b82cfd3026eca3bc8ec703236dc6c25384563",
+  "readbacks": [
+    {
+      "path": "Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json",
+      "saved_as": "frozen-raw.json",
+      "sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+      "previous_frozen_state_unchanged": true,
+      "declarations": [
+        {
+          "name": "riemannHypothesis",
+          "declaration_name_key": "ns(n0,17:riemannHypothesis)",
+          "kind": "theorem",
+          "libraries": [
+            "Aesop",
+            "Batteries",
+            "Init",
+            "Lean",
+            "Mathlib",
+            "Std"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "LFunction_ne_zero_of_half_lt_re",
+          "declaration_name_key": "ns(n0,31:LFunction_ne_zero_of_half_lt_re)",
+          "kind": "theorem",
+          "libraries": [
+            "Aesop",
+            "Batteries",
+            "Init",
+            "Lean",
+            "Mathlib",
+            "Std"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "LFunction_eq_zero_re",
+          "declaration_name_key": "ns(n0,20:LFunction_eq_zero_re)",
+          "kind": "theorem",
+          "libraries": [
+            "Aesop",
+            "Batteries",
+            "Init",
+            "Lean",
+            "Mathlib",
+            "Std"
+          ],
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Golden/Frozen/state/D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.lean.json",
+      "saved_as": "scaled-row-frozen.json",
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "previous_frozen_state_unchanged": true,
+      "declarations": [
+        {
+          "name": "norm_complex_quadratic_le_scaled_rows",
+          "declaration_name_key": "ns(ns(ns(ns(ns(ns(n0,2:D5),2:S3),4:Weil),18:ProjectiveRayleigh),30:ScaledComplexQuadraticRowBound),37:norm_complex_quadratic_le_scaled_rows)",
+          "kind": "theorem"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+One complete family, one rectangular row envelope (manual proof)
+
+Let I be a nonempty finite family of carriers. For each p in I let Q_p and
+R_p be finite Hermitian complex matrices, and let
+
+    U_p = D^2 Q_p^2 - P R_p,       D,P>0.
+
+Suppose all absolute rows of R_p^2 are at most B_p/2, all absolute rows of
+U_p are at most H_p/2, and B_p,H_p>=0. Put B*=max_p B_p and H*=max_p H_p.
+No matrices from distinct carriers are multiplied or assumed to commute.
+
+The existing frozen norm_complex_quadratic_le_scaled_rows, with both
+weights equal to one and a_i=conj(x_i), gives
+
+    ||R_p x||^2 <= (B*/2)||x||^2,
+    |<x,U_p x>| <= (H*/2)||x||^2.
+
+Hermitian symmetry identifies x*R_p^2 x with ||R_p x||^2 and supplies the
+required symmetry of the scalar norms. Taking real parts in the defining
+identity and applying Cauchy-Schwarz therefore yields
+
+    D^2||Q_p x||^2
+      <= P||x||||R_p x|| + (H*/2)||x||^2
+      <= (P sqrt(B*/2)+H*/2)||x||^2.
+
+Thus every carrier has ||Q_p||<=alpha*/D, where
+
+    alpha* = sqrt((H*+sqrt(2 B* P^2))/2).
+
+If ||V^{pp}-Q_p||<=delta and the full Gamma diagonal is strictly greater
+than L*/2 on each matching block, its complete matching form is strictly
+greater than (L*/2-delta-alpha*/D)||x||^2 for each nonzero x. A finite sum
+of these inequalities is still strict for a nonzero tuple: at least one
+carrier component is nonzero. Apply the complete crossing-operator bound
+once to the whole tuple, including negative carriers and cross-sector
+couplings. If its norm is at most ell, the mixed quotient is strictly
+greater than L*/2-delta-alpha*/D-ell. This argument does not sum separate
+bands' already-debited floors.
+
+For the actual p>=a>0, use t_a=327680a<aT and the established positive
+Gamma series with its full integral tail. Its 64-term-plus-log expression
+at t_a is
+
+    G(t_a) = sum_{j=0}^{63} 16t_a^2/((2j+1)((2j+1)^2+4t_a^2))
+             + log(1+4t_a^2/129^2).
+
+The omitted positive Gamma series is strictly greater than the integral
+tail used here. Therefore tau_0(aT)>G(t_a)>L_a. Monotonicity of the complete
+positive Gamma symbol gives tau_0(pT)>L_a for every p>=a; set L*=L_a. No
+monotonicity of the arithmetic norm, matching endpoints, or rounded
+individual certificate floors is assumed. Negative carriers are covered
+by the existing conjugation symmetry of the balanced eleven-sector set.
+
+For a desired matching target T0 put r=D(L*/2-delta-T0). The exact strict
+unrounded family-supplier comparison is
+
+    alpha*<r
+      iff r>0, 2r^2-H*>0, (2r^2-H*)^2>2B*P^2.
+
+Both sign guards precede squaring. For the published integer endpoints,
+let k* be the least nonnegative integer with
+
+    2k*^2-H*>=0, (2k*^2-H*)^2>=2B*P^2.
+
+Then k*=ceil(alpha*). Put K=ceil(r)-1, the greatest integer strictly below
+r. The exact admission of the common rounded numerical endpoint is
+
+    L*/2-delta-k*/D>T0
+      iff K>=0, 2K^2-H*>=0, (2K^2-H*)^2>=2B*P^2.
+
+For an actual accepted integer k, the norm proof can avoid square roots
+entirely. Set d=2k^2-H*>=0. The first row estimate gives
+
+    (2P||R_p x||)^2 <= 2B*P^2||x||^2 <= d^2||x||^2.
+
+Nonnegative square comparison yields 2P||R_p x||<=d||x||. Substitution in
+the real quadratic identity then gives
+
+    2D^2||Q_p x||^2 <= (d+H*)||x||^2 = 2k^2||x||^2.
+
+Another nonnegative square comparison gives ||Q_p x||<=(k/D)||x||,
+including x=0. The common-family consumer can reuse this existing
+root-free argument once; radicals are only a convenient exact description
+of leastness and the rectangle's sharp boundary.
+
+Leastness and monotonicity on nonnegative integers prove the equivalence.
+Equality in the quartic gate is permitted: k*<=K<r still supplies the
+strict numerical target. The weak version alpha*<=r may also retain the
+strict true matching margin because the actual Gamma diagonal is strictly
+above its chosen lower endpoint. These two kinds of strictness must not
+be interchanged.
+
+This rectangle can lose real information. With D=P=1, take two scalar
+carriers (Q1,R1,U1)=(1,1,0), (Q2,R2,U2)=(1,0,1). Their exact row suppliers
+are (B1,H1)=(2,0) and (B2,H2)=(0,2); both individual alpha values are one.
+Their rectangle B*=H*=2 instead gives alpha*=sqrt(2)>5/4. Thus both
+individual strict targets can pass while the family rectangle fails.
+This is an abstract Hermitian supplier example, not a native CM rounding
+example. Conversely, in the abstract scalar class the rectangular bound
+itself is sharp: set R=sqrt(B*/2), U=H*/2 and Q=alpha*/D. The defining
+identity and both exact rows are saturated. Extra improvement requires
+the actual carrier dependence or stronger matrix information.
+
+The reused frozen GID is
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows.
+An upstream Lean consumer can use this inspected complex-row theorem twice with conjugated coefficients, choose Matrix.Norms.L2Operator
+explicitly, and use ContinuousLinearMap.opNorm_le_bound. Finite-family
+maxima only weaken the existing row inequalities; no new weighted Schur
+theorem or unused wrapper is needed. Real.sqrt_nonneg, Real.sq_sqrt and
+the guarded square-root comparisons handle the scalar gates, followed
+by positive-denominator clearing. Actual interval coefficients, signed
+rows, rational modulus chords, conjugation-compatible truncation and
+ordered finite endpoint identities remain separate formal suppliers.
+
+On an infinite carrier union, the existing Gamma weighted form domain
+and finite-carrier form core remain mandatory. A uniform positive floor
+can pass to that form closure with the bounded complete crossing error;
+bare L2 convergence is insufficient. The present computation covers
+only a finite sixteen-carrier positive set and its reflected negatives.
+It provides no new full continuous lower bound, other-sector certificate,
+finite-rank-corrected 17/2 Schur gap, or independent complete RH proof.

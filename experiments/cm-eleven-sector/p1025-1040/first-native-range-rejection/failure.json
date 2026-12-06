@@ -1,0 +1,7 @@
+{
+  "reason": "The copied native carrier admission was still 1009..1024; original input was correctly 1025..1040. Native rejected before any matrix row computation.",
+  "native_exit_code": 2,
+  "wrapper_exit_code": 1,
+  "retained_coefficient_sha256": "5a480257a6b98eb10ceca8f1d61daa9a7a843bf4097a1a493259b563af068b8f",
+  "repair": "Update only both native admission guards to 1025..1040, recompile, reuse unchanged completed coefficients, and resume original two matrix stages."
+}

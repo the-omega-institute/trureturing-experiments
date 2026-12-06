@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r272-coefficients.py",
+      "source_sha256": "be097453568baa80381f8ed4d0459050bd8a5f643d577a1d9b7fcbb38f21272e",
+      "exit_code": 0,
+      "seconds": 17.888310874812305,
+      "reused_from": "first-native-range-rejection/r272-computation-result.json"
+    },
+    {
+      "source": "r272-square-check.py",
+      "source_sha256": "2c2d1ed194e9493e246ba964feb7ec92cd553f309d8d8ce5daee50f999c2e1d7",
+      "exit_code": 0,
+      "seconds": 146.8215695831459
+    },
+    {
+      "source": "r272-fourth-check.py",
+      "source_sha256": "d8fd0985a5932a8a7add738df5e0a89d6813f7ef1c2b97110c26e04921ad07e0",
+      "exit_code": 0,
+      "seconds": 2068.2951968340203
+    }
+  ],
+  "seconds": 2215.1228448750917,
+  "max_child_rss_bytes": 344440832
+}

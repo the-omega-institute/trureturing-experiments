@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "round": 272,
+  "manual_only": true,
+  "new_complete_pairs": 16,
+  "all_pairs": 1039,
+  "prior_pairs_preserved": 1023,
+  "prior_conclusions_preserved": 78,
+  "native_rows": 90112,
+  "independent_full_replay": false,
+  "Lean_verified": false,
+  "family_integer_target_pass": true,
+  "band_minimum": 1039,
+  "band_floor": "11390836796977/1720320000000",
+  "prefix_floor": "7312209438161/8601600000000",
+  "remaining_positive_blocks": 148959,
+  "check_exit": 0,
+  "check_warnings": 6,
+  "note_sha256": "dda3201b105ebd01c2d8b6a687a33adc9eafc6f44db7fd9409f0c2d38779eee2",
+  "source_sha256": "a982fa3026e5ebcf05cb4f962abdbd46cb58649d052ac712b774e53cfdaad490"
+}

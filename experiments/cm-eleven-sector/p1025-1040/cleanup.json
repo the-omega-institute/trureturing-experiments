@@ -1,0 +1,26 @@
+{
+  "no_owned_child_jobs_running": true,
+  "active_owned_jobs": [],
+  "native_binaries_removed": true,
+  "removed_binaries": [
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r272-evidence/r272-block-square",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r272-evidence/r272-fourth-power"
+  ],
+  "rounded_matrices_removed": true,
+  "bytecode_removed": true,
+  "scientific_sources_and_receipts_retained": true,
+  "current_coefficient_input_retained_through_archive_acceptance": true,
+  "core_worktree_retained_for_active_lane": true,
+  "no_extra_worktree_created": true,
+  "old_coefficient_cleanup": {
+    "owner": "rh11-books-unification-rh",
+    "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r270-evidence/r270-coefficients.npz",
+    "book_and_archive_accepted": true,
+    "unique_sources_and_receipts_retained": true,
+    "removed": true,
+    "sha256": "cd450044416670058c226bb42000fa327d94d4367ea7707a274d6a50075a10e9",
+    "lsof_exit": 1,
+    "lsof_stdout": "",
+    "lsof_stderr": ""
+  }
+}
