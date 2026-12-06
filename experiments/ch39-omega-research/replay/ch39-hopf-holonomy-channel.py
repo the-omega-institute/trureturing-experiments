@@ -246,9 +246,66 @@ def certify_independent_purity():
                   "purity deficit =", deficit)
 
 
+def certify_skew_phase_channel():
+    cases = (
+        (Q(0), Q(1, 2), True),
+        (Q(0), Q(3, 5), False),
+        (Q(-1, 3), Q(0), True),
+        (Q(-1, 3), Q(1, 20), False),
+        (Q(1), Q(0), True),
+        (Q(3, 10), Q(2, 5), True),
+    )
+    for c, skew, expected_cp in cases:
+        # Row-major real and imaginary parts of twice the output on each E_ij.
+        # Dividing by four gives each block of the normalized Choi matrix.
+        zeros = (0,) * 4
+        real_blocks = ((1+c, 0, 0, 1-c), (0, 2*c, 0, 0),
+                       (0, 0, 2*c, 0), (1-c, 0, 0, 1+c))
+        imag_blocks = (zeros, (0, -2*skew, 0, 0), (0, 0, 2*skew, 0), zeros)
+        assert tuple(block[0] + block[3] for block in real_blocks) == (2, 0, 0, 2)
+        assert all(block[0] + block[3] == 0 for block in imag_blocks)
+        choi = []
+        for row in range(4):
+            entries = []
+            for col in range(4):
+                block = 2 * (row // 2) + col // 2
+                entry = 2 * (row % 2) + col % 2
+                entries.append((Q(real_blocks[block][entry], 4),
+                                Q(imag_blocks[block][entry], 4)))
+            choi.append(entries)
+        assert all(choi[i][j] == (choi[j][i][0], -choi[j][i][1])
+                   for i in range(4) for j in range(4))
+        assert all(choi[i][j] == (0, 0)
+                   for i, j in ((0, 1), (0, 2), (1, 2), (1, 3), (2, 3)))
+        assert choi[1][1] == choi[2][2] == (Q(1-c, 4), 0)
+        off_real, off_imag = choi[0][3]
+        corner_det = choi[0][0][0] * choi[3][3][0] - off_real**2 - off_imag**2
+        assert 16 * corner_det == (1-c)*(1+3*c) - 4*skew**2
+        cp = all(choi[i][i][0] >= 0 for i in range(4)) and corner_det >= 0
+        assert cp == expected_cp
+        print("ray-dependent phase: c =", c, "skew =", skew,
+              "Choi corner determinant =", corner_det, "CP =", cp)
+
+    # A positive Bloch contraction can fail complete positivity on a Bell input.
+    assert Q(3, 5)**2 < 1
+    assert Q(1, 4) - Q(3, 5)/2 == Q(-1, 20)
+
+    # Compare the Pauli mixture followed by a rotation on the three Bloch axes.
+    weights = (Q(23, 40), Q(7, 40), Q(7, 40), Q(3, 40))
+    assert all(weight >= 0 for weight in weights) and sum(weights) == 1
+    flips = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+    diagonal = tuple(sum(weight * sign for weight, sign in zip(weights, signs))
+                     for signs in zip(*flips))
+    frame = ((Q(3, 5), Q(-4, 5), 0), (Q(4, 5), Q(3, 5), 0), (0, 0, 1))
+    transfer = tuple(tuple(frame[i][j] * diagonal[j] for j in range(3)) for i in range(3))
+    assert transfer == ((Q(3, 10), Q(-2, 5), 0), (Q(2, 5), Q(3, 10), 0),
+                        (0, 0, Q(3, 10)))
+
+
 def main():
     certify_signed_rotor_controls()
     certify_independent_purity()
+    certify_skew_phase_channel()
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
