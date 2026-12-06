@@ -40,3 +40,5 @@ At $q=1/2$ and $K=6$, fresh independent pinching with single-step retention $s=3
 The protocol assumes a product thermal preparation, one relevant mode, identical conditional dynamics in both holds, and a clock-only exchange with negligible duration or a calibrated action. Timing errors, another mode, or a branch-dependent impulse from a support change the two ordered histories. Mode-resolved spectroscopy, thermometry and conditional energy readout determine whether those assumptions apply. Neither the conditional-unitary bound nor a Ramsey signal by itself identifies gravity as the source of the drive.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/parity_echo.py` from the repository root to replay the complex histories, all six-level permutations and the clipped-energy endpoint example. [Registered experiment](https://github.com/the-omega-institute/trureturing-experiments/issues/1143)
+
+With two projective number measurements, [three thermal jump frequencies](three-thermal-frequencies.md) can distinguish a fixed oscillator unitary from a randomly chosen pulse even at finite readout precision.
