@@ -46,3 +46,5 @@ If the branches are stationary energy eigenstates of a coherent Hamiltonian with
 Run `python3 experiments/quantum-geometry/interior-clock-mass/shell_transfer_overlap.py` for the four raw levels and their differences. [Experiment registration](https://github.com/the-omega-institute/trureturing-experiments/issues/1076)
 
 Varying three shell radii at fixed proper masses predicts a signed product of four Ramsey visibilities for independent radial modes. [Three-shell visibility test](three-shell-visibility.md)
+
+A [two-pulse source-to-clock experiment](late-clock-transfer.md) uses two such conditional phases to test what a fresh receiver can learn coherently from a late-prepared input. It gives the exact thermal threshold for the proposed channel.
