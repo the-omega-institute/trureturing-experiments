@@ -32,4 +32,6 @@ The replay integrates three classical oscillator trajectories to obtain the mean
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/preparation_test.py`. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1030)
 
+[Preparing the shell clock with a finite energy reference](battery.md) computes the attainable logical coherence at resonance and tests the ensemble equality with the battery retained.
+
 A [finite rectangular preparation pulse](rectangular-pulse.md) lets the clock force act during preparation. Its ordinary quantum Ramsey imbalance can be bounded using the pulse duration and the chosen hold time.
