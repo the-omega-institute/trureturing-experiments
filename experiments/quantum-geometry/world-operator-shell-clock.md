@@ -19,6 +19,8 @@ P_0'/S_0'=\frac{(1-k)(1+2k+3k^2)}{4k^2(1+3k)}.
 $$
 On the stated interval $P_0\ge1/256$, $S_0-P_0\ge9/256$, $-S_0'\ge5/16$ and $11/117\le P_0'/S_0'\le67/80$. Write $d=u^2$. The product rule gives bounds $4^{-8},8\cdot4^{-7},56\cdot4^{-6}$ for $|u|,|u'|,|u''|$. Substitution in $S,P$ bounds the four perturbations in $S,P,S',P'$ by $|d|/4,|d'|/8,|d'|/4+|d|,(|d''|+8|d'|)/8$, respectively. Each is below $10^{-5}$. Hence $0<P<S$ and $S'<P'<0$. Density is invertible along the sequence, the dominant energy condition holds and $0<dp/d\sigma<1$. This supplies radial equilibria of an engineered matter model. Their barriers can be very small. Long-lived quantum branches, coherent preparation, nonspherical stability and clock backreaction need separate physics.
 
+[Loading the shell with an interior mass](interior-clock-mass/README.md) gives the first two derivatives of the energy at each equilibrium and their effect on the predicted revival.
+
 ## Clock control and the next-time prediction
 
 Let $H|n\rangle=n\Delta E|n\rangle$, $n=0,\ldots,7$, and give the clock initial pure amplitudes $\sqrt{w_n}$ with $w_n=s\delta_{n0}+(1-s)/8$, $0\le s\le1$. Choose $T\Delta E/(28\hbar)=2\pi/8$. Compare branches over the same exterior stationary-time interval. The assumed controlled evolution is $\sum_j|j\rangle\langle j|\otimes\exp(-ik_j Ht/\hbar)$. Any independent shell phases must be calibrated at recombination. Interior clocks can measure the lapse by comparison with an outside reference. Local curvature throughout the common flat interior vanishes.
