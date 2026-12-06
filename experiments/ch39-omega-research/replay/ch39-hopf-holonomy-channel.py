@@ -1,6 +1,7 @@
 """Exact rational witnesses for descent and phase averaging of spherical holonomy."""
 from fractions import Fraction as Q
 from pathlib import Path
+from random import Random
 from runpy import run_path
 
 transport = run_path(str(Path(__file__).with_name("ch39-finite-shortest-arc-holonomy.py")))
@@ -170,7 +171,60 @@ def certify_phase_moment(holonomy, alignment, biased_gap_squared):
               "second moment squared =", moment_squared, "phase-origin gap squared =", expected_gap_squared)
 
 
+def certify_signed_rotor(a, b, c):
+    x, y, z = dot(a, b), dot(b, c), dot(a, c)
+    assert min(x, y, z) > -1
+    b_based = multiply(conjugate(a), b)
+    c_based = multiply(conjugate(a), c)
+    u, v = (0, *b_based[1:]), (0, *c_based[1:])
+    normal = (0, *multiply(u, v)[1:])
+    denominator = 1 + x + y + z
+    gram_det = 1 + 2*x*y*z - x*x - y*y - z*z
+    norm_squared = denominator**2 + gram_det
+    assert dot(normal, normal) == gram_det
+    assert norm_squared == 2*(1+x)*(1+y)*(1+z) > 0
+
+    rotor = (denominator, *normal[1:])
+    forward = loop(a, b, c)
+    backward = loop(a, c, b)
+    for q in (ONE, I, J, K):
+        based = multiply(conjugate(a), q)
+        numerator = multiply(multiply(rotor, based), conjugate(rotor))
+        rotated = multiply(a, tuple(value * Q(1, norm_squared) for value in numerator))
+        assert act(forward, q) == rotated
+        assert act(backward, rotated) == q
+    return denominator, normal, gram_det
+
+
+def rational_unit_quaternion(rng):
+    vector = tuple(rng.randrange(-5, 6) for _ in range(3))
+    squared = sum(x*x for x in vector)
+    return (Q(1-squared, 1+squared), *(Q(2*x, 1+squared) for x in vector))
+
+
+def certify_signed_rotor_controls():
+    b = (Q(3, 5), Q(4, 5), 0, 0)
+    c = (Q(3, 5), 0, Q(4, 5), 0)
+    assert certify_signed_rotor(ONE, b, c) == (Q(64, 25), (0, 0, 0, Q(16, 25)), Q(256, 625))
+    assert certify_signed_rotor(ONE, b, (Q(-2, 3), Q(-2, 3), Q(1, 3), 0)) == (
+        0, (0, 0, 0, Q(4, 15)), Q(16, 225))
+    assert certify_signed_rotor(ONE, (Q(-3, 5), Q(4, 5), 0, 0), (Q(-3, 5), Q(-4, 5), 0, 0)) == (
+        Q(-12, 25), (0, 0, 0, 0), 0)
+
+    rng = Random(8453)
+    tested = 0
+    for _ in range(80):
+        a, b, c = (rational_unit_quaternion(rng) for _ in range(3))
+        if min(dot(a, b), dot(b, c), dot(a, c)) > -1:
+            certify_signed_rotor(a, b, c)
+            tested += 1
+    assert tested == 80
+    print("signed rotor: three endpoint controls and", tested, "rational forward and reverse matrices")
+
+
+
 def main():
+    certify_signed_rotor_controls()
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I

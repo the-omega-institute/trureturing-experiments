@@ -2,6 +2,12 @@
 
 [书库第39章统一路线 #8453](https://github.com/the-omega-institute/trureturing-books/issues/8453) 的曲率问题 [#8448](https://github.com/the-omega-institute/trureturing-books/issues/8448) 与合成问题 [#8449](https://github.com/the-omega-institute/trureturing-books/issues/8449) 有一个共享的验收条件。母模型的三元迁移应先在单原胞上产生输运，再确定它能否作用于 Hopf 商并与任意其他原胞合成。上游已经定义相位盲射线核 [QuaternionRayKernel](https://github.com/the-omega-institute/trureturing/blob/799b63b092787ff253bb053fbae2446e90554bdd/D5/S3/Quantum/AURICOmega/QuaternionRayKernel.lean)。
 
+## 有向三角形的完整旋子
+
+令 $a,b,c$ 为单位四元数并按这个顺序绕行，三条边都取非反足端点间的最短弧。写 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$，$D=1+x+y+z$，$\Delta=\det G$。把起点左移到 $1$，令 $u$ 和 $v$ 为 $\bar a b$ 和 $\bar a c$ 的虚部，$n=u\times v$。逐边左旋子分子相乘得到 $2(D+n)$。因此在起点坐标中，闭路是 $(D+n)/\sqrt{D^2+\Delta}$ 的共轭作用。倒转遍历顺序使 $n$ 反号。 [推导](https://github.com/the-omega-institute/trureturing-books/issues/8448#issuecomment-7461931343)
+
+程序用有理共轭式在四个实基向量上计算整张矩阵，并逐个核对逐边反射的结果及反向闭路的逆关系。原三角形的 $D=64/25$，$n=(16/25)k$。另核对 $D=0,\Delta=16/225$ 的半转，以及 $D=-12/25,\Delta=0$ 的恒等情形。固定种子生成的 80 组单位有理四元数覆盖起点不为 $1$ 的坐标变换。
+
 ## 固定相位轴下的精确判据
 
 单位四元数 $q$ 的 Hopf 读数为 $h(q)=qiq^{-1}$。记两个单位旋子给出的等距变换为 $T(q)=LqR^{-1}$，写 $R^{-1}iR=ci+w$，其中 $w\perp i$、$c^2+|w|^2=1$。沿同一输入纤维 $q e^{it}$，输出是
