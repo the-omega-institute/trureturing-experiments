@@ -62,6 +62,38 @@ def check_radar():
         print(f"Width {width}: match sum {match_probability(times, width)+25/32:.8f}")
 
 
+def double_shell_echo(annulus_mass, outer_radius, detector=8):
+    lapse = sqrt(8/15)
+    scale = sqrt((1-2/outer_radius)/(1-2*annulus_mass/outer_radius))
+    inner = 2*annulus_mass/(1-(lapse/scale)**2)
+    assert 2*annulus_mass < inner < outer_radius < detector
+    # Products of the two local Schwarzschild square-root factors at each shell.
+    assert sqrt(1-2*annulus_mass/inner) > 1/5
+    assert sqrt((1-2/outer_radius)*(1-2*annulus_mass/outer_radius)) > 1/5
+    def leg(mass, lower, upper):
+        return upper-lower + 2*mass*log((upper-2*mass)/(lower-2*mass))
+    time = 2*sqrt(1-2/detector)*(leg(1, outer_radius, detector)
+                                + leg(annulus_mass, inner, outer_radius)/scale + inner/lapse)
+    return inner, time
+
+
+def check_two_interiors():
+    _, target = double_shell_echo(0.5, 6)
+    lower, upper = 5, 5.5
+    assert double_shell_echo(0.25, lower)[1] > target > double_shell_echo(0.25, upper)[1]
+    for _ in range(50):
+        mid = (lower+upper)/2
+        if double_shell_echo(0.25, mid)[1] > target:
+            lower = mid
+        else:
+            upper = mid
+    inner, echo = double_shell_echo(0.25, mid)
+    assert isclose(echo, target, abs_tol=1e-12)
+    assert isclose(double_shell_echo(0.25, mid, 12)[1], double_shell_echo(0.5, 6, 12)[1])
+    print(f"Same central lapse and echo: (3,6) and ({inner:.8f},{mid:.8f}); echo {echo:.8f}")
+
+
 if __name__ == "__main__":
     fit_clock_data()
     check_radar()
+    check_two_interiors()
