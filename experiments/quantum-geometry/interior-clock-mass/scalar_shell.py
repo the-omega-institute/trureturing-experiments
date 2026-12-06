@@ -138,7 +138,8 @@ def main():
         print(f"{n} material intervals per history: max phase error {phase_err:.3g} rad, "
               f"max harmonic error {err:.3g}, junction residual {constraint:.3g}, "
               f"max return-radius error {returned:.3g} M, half-bin gap 2 {half.real:.9f}")
-    assert max(err, abs(half-3/8)) < 5e-6 and constraint < 1e-8 and returned < 1e-7
+    assert max(phase_err, err, abs(half-3/8)) < 5e-6
+    assert constraint < 1e-8 and returned < 1e-7
 
 
 if __name__ == "__main__":
