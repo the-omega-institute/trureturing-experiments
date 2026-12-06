@@ -1,5 +1,7 @@
 # How many occupied battery levels can transfer a clock state?
 
+A [source herald after a single conditional hold](one-hold-herald.md) tests entanglement in the external reference and receiver using one interaction window.
+
 An unknown source qubit A can transfer entanglement with a reference R to a fresh receiver B using two reciprocal conditional $\pi$ phases and local rotations. Each local rotation exchanges excitation with its **own** resonant work reservoir. At source coherence retention $s=3/8$ and receiver excited population $b=1/4$, each of two equal-size batteries needs at least **nine occupied levels** for this protocol with separable batteries. Two additional initially empty guard levels per battery complete the unitaries. The optimal nine-level preparation gives Bell fidelity $0.502196507$. [Two-pulse clock transfer](https://github.com/the-omega-institute/trureturing-experiments/pull/1205) · [Earlier single-source energy encoding](battery.md)
 
 ## Two local conservation laws
