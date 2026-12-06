@@ -46,3 +46,5 @@ Run `python3 experiments/quantum-geometry/interior-clock-mass/two_clock_phase.py
 A [four-branch redshift and joint-pinching experiment](four-branch-pinching.md) gives an exact integer-seed example in which two channels with the same single-clock calibration predict different two-clock entanglement.
 
 A [late source-axis measurement](late-axis-feedback.md) changes the later clock signal for a fixed source preparation. Tracing the source makes the entire return pulse reproducible with one classical message.
+
+A [finite-time consistency test](clock-noise-response.md) constrains the conditional phase and one-clock visibility jointly when they come from the same passive modes.
