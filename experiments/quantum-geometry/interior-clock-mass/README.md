@@ -43,3 +43,5 @@ Two clocks coupled to this mode can acquire a conditional phase after their radi
 For several supported shells, two redshift-matched energy transfers have a direct quadratic ADM cross energy set by their shared radial intervals. [Four-level transfer replay](shell-transfer-overlap.md)
 
 Two finite-radius clocks can also infer the energy exchanged by crossing spherical null shells. Holding both shell energies fixed, three arrival times predict the frequency ratio on a fourth run. [Crossing light shells](null-shell-delay.md)
+
+At future null infinity, a coherently controlled mass detector could test whether mass loss obeys the full outgoing stress algebra. Two frequencies isolate its state-independent contribution. [Two-frequency mass commutator](mass-flux-commutator.md)
