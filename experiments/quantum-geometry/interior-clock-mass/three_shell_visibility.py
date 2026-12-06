@@ -86,6 +86,17 @@ def main():
     print(f"Edge determinant {det:.12E}, opposite-edge cosine {cosine:.12f}")
     print("Diagonal weights multiply", *(f"{x:.9E}" for x in products))
 
+    ratios = [v/u for u,v in zip(b,opposite)]
+    low,high = min(ratios),max(ratios)
+    floor = 2*(low*high).sqrt()/(low+high)
+    # Extremizing probability weights on the two endpoint ratios.
+    probability_low = high/(low+high)
+    first = probability_low*low + (1-probability_low)*high
+    second = probability_low*low**2 + (1-probability_low)*high**2
+    assert abs(first/second.sqrt()-floor) < D("1e-65")
+    assert D(".96855") < floor < D(".96856")
+    print(f"Sharp normalized diagonal-response floor {floor:.10f}")
+
     def log_loss(i,j):
         edge = difference(forces[i],forces[j])
         return dot(edge,edge)/2
