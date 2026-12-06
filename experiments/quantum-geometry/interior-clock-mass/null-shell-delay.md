@@ -40,3 +40,20 @@ For increasing $x_1<x_2<x_3$, let $t_j=\Delta\tau_1/(2\Delta x)$ and $k_j=\Delta
 Run `python3 null_shell_delay.py` here. The forward calculation integrates radial null propagation by Simpson quadrature and matches the four lapse factors at the collision. The inverse receives the three training frequency ratios, the four timing readings, the baseline and the station radii. The script checks the fourth ratio and the reconstructed masses in three geometries. For $M=1$, $e=1/8$, $i=1/4$, $(R_1,R_2)=(16,20)$, the generating crossing radii are 4, 5, 8 and 12. The first three inferred transfers are $1/32,1/48,1/96$. The fourth prediction is $E_4=1/160$ and $z_4=0.9839264942$. A linear-in-$x$ travel time calibrated at the first and third runs predicts $E_4=0.006763172$. Its predicted frequency ratio differs by $8.29\times10^{-6}$. These readouts would discriminate the timing laws only if the combined calibration and readout errors resolve that difference.
 
 This comparison can test classical source propagation at fixed ADM mass. Inferring quantum coherence across source branches additionally requires an interferometric preparation, a common readout, and a dynamical prediction for the branch phases and distinguishability of the emitted radiation. The mass junction specifies only the classical exchange. [Two-shell canonical observables](https://arxiv.org/abs/gr-qc/0112062)
+
+## Recovering the baseline from the sweep
+
+If the initial energy jump cannot be calibrated, record one additional training run. Write the proper half-time in terms of the post-crossing mass $m$ as
+
+$$
+ T(m)=K+\frac{A}{m-B}-D\ln\frac{m-B}{m_{\rm ref}},
+ \qquad m>B,\quad A,D>0.
+$$
+
+Here $K$ absorbs the clock zero and the choice of reference mass. **Four distinct masses identify all four parameters on exact model-compatible data.** To see why, compare two fits with $B'>B$. Put $h=B'-B$ and $x=m-B'>0$. Multiply their derivative difference (unprimed minus primed) by $(x+h)^2$. The result is
+$$
+ (D'-D)x+C+\frac{2hA'+h^2D'}{x}+\frac{h^2A'}{x^2},
+$$
+where $C$ is constant. Its second derivative is positive, so it has at most two zeros. By Rolle's theorem the curves can meet at most three times. With the same baseline, multiplying their derivative difference by $(m-B)^2$ gives an affine function, so distinct fits again cannot share four points. Three observations do leave freedom in $B$: vary $B$ a little and refit $A,D,K$ by the secant equations above. Their positivity persists near any strictly positive fit. When $D$ is independently calibrated, the displayed expression is strictly decreasing and three points suffice. With only two points one may again vary $B$ and refit $A,K$.
+
+Run `python3 null_shell_baseline.py`. The replay adds a crossing at radius 10 to the first example. Using four training ratios and half-times, it searches a sign-changing baseline bracket $[1.11,1.13]$, recovers $B=1.125$ and predicts the fifth ratio $0.983926494215$. With an independent $D$ and three training ratios it predicts the fourth ratio $0.983901252163$. These exact identifiability statements do not bound the effect of noise. Perturbing each of the four training ratios by either sign of $10^{-7}$ shifted the inferred baseline by up to $2.23\times10^{-4}$ and the predicted fifth ratio by up to $3.54\times10^{-7}$ in the 16 trials. The clock times were held fixed. These are the tested corners of the error box. [Unknown-baseline experiment](https://github.com/the-omega-institute/trureturing-experiments/issues/1279)
