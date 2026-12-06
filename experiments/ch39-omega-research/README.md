@@ -55,6 +55,7 @@
 | 直接对数三读和四读 Gaussian 频谱成本如何比较？ | 认证方案中三截距使用较少实数读取，四截距在截止下限以外使用较小总截止高度，合流极限下总截止高度及累计零点计数的三/四比为 $6.18266746\ldots$。 | [直接对数频谱成本复演](replay/native-seam-two-height/native-seam-hopf-direct-log-spectral-cost.py)。 |
 | 非负素数幂平滑窗口的最优谱误差首项常数是多少？ | 361 系数傅里叶对偶与 4096 零点分段积分严格给出 $0.9104359<\inf_g A_g<0.92445$。连续傅里叶可积类达到最小值，傅里叶非负光滑子类下确界恰为 1。 | [双侧范数证书](replay/prime-smoothing-sharp-norm-bracket.py)。 |
 | 素数平滑范数的变分极值与实际零点尺度优化能否统一？ | 傅里叶符号给出可达对偶；允许窗口随宽度变化时，实际零点谱范数优化具有精确两项渐近式 $\inf_g wK_g(w)=A_*\log(1/w)+B_*+o(1)$。四次核混入 $1/30$ 后严格改善抛物线，认证上界 $0.924344$。 | [变分核数值证书](replay/prime-smoothing-parabola-variational.py)。 |
+| 素数平滑的独立零点误差与相干重数均方如何优化？ | 对计重独立圆对称误差，最优能量为 $wJ=\tfrac12\log(1/w)+(1-\gamma_E-\log(4\pi))/2+o(1)$，松弛首项极小窗为箱形。保留重数平方时，RH 与 Montgomery 带限定理给出相干最优首项系数的上下界 $1/2,2/3$。 | [均方系数复算](replay/prime-smoothing-rms-optimization.py)。 |
 | 每次 Gaussian 截距采集需要多少真实读数？ | 在 $z\ge10^8$ 的有效截距窗内，两点载频搭配基三点，11 个实数读取（截止下限处）即可达 $0.0204/z$；纯两点 10 次读取达 $0.027822/z$。 | [载频相位提升及读数成本](replay/native-prime-tail-readout/native-seam-gaussian-carrier-schedule.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
