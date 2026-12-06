@@ -2,6 +2,8 @@
 
 The eight-radius shell model predicts center-to-infinity clock rates and shell–clock entanglement. Attribution requires that the rate measured by a material clock agree with geometry measured independently. A radar echo provides one such comparison and also changes the interference experiment if it distinguishes shell radii. [Shell and clock calculation](https://github.com/the-omega-institute/trureturing-experiments/pull/998)
 
+[Eight radial records in two windows](radial-concentration.md) tests a calibrated area and Fourier readout in one fixed-mass shell sector.
+
 ## A terrestrial calibration with available data
 
 Five ensembles of strontium-87 distributed over a 1 cm array provided ten pair comparisons. Zheng and colleagues released corrected gradients for fourteen blinded measurement runs. In units of $10^{-19}$/cm, inverse-variance weighting gives a mean of $-12.362409$ with standard error $0.680959$. The scatter has $\chi^2=15.1004$ for 13 degrees of freedom. Following the paper's scaling by $\sqrt{\chi^2/13}$ gives $0.733911$. Combining this in quadrature with the reported systematic error $2.5$, the mean lies about 0.56 total standard deviations below the expected $-10.9$ in the authors' sign convention. A through-origin fit to the four separation bins gives $-11.931498$. These bins regroup the same fourteen runs. Treating their plotted errors as diagonal would give a conditional error of $0.561679$. The paper reports $2.6$ for the full uncertainty of its second analysis. [Published study](https://doi.org/10.1038/s41467-023-40629-8)
