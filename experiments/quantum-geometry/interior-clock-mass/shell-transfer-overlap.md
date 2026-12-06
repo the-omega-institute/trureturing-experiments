@@ -48,3 +48,5 @@ Run `python3 experiments/quantum-geometry/interior-clock-mass/shell_transfer_ove
 Varying three shell radii at fixed proper masses predicts a signed product of four Ramsey visibilities for independent radial modes. [Three-shell visibility test](three-shell-visibility.md)
 
 A [two-pulse source-to-clock experiment](late-clock-transfer.md) uses two such conditional phases to test what a fresh receiver can learn coherently from a late-prepared input. It gives the exact thermal threshold for the proposed channel.
+
+A [relational shell-clock calibration](relational-adm.md) keeps all four complete ADM masses identical and reconstructs the inner mixed energy from the conditional clock spectrum.
