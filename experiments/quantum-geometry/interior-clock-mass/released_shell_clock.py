@@ -14,16 +14,16 @@ def osculating_mass(r, radius, mu, stress, slope):
     return mu*scale**2*density
 
 
-def modes(inner_ratio):
+def modes(inner_ratio, outer_root=D("0.8"), outer_frequency=D("0.15")):
     radii = (D(1), D(2))
     inner_mass = (1-D('0.7')**2)/2
     a = (D(1), (1-inner_mass).sqrt())
-    b = (D('0.7'), D('0.8'))
+    b = (D('0.7'), outer_root)
     downstream = (b[1]/a[1], D(1))
     rates = tuple(p*x for p,x in zip(downstream,b))
     mu = tuple(r*(left-right) for r,left,right in zip(radii,a,b))
     stress = tuple((1/(left*right)-1)/4 for left,right in zip(a,b))
-    frequencies = (D('0.15')*D(inner_ratio), D('0.15'))
+    frequencies = (outer_frequency*D(inner_ratio), outer_frequency)
     inertia = tuple(p*m/(left*z*z) for p,m,left,z in zip(downstream,mu,a,rates))
     stiffness = tuple(m*w*w for m,w in zip(inertia,frequencies))
     slope = tuple(critical_slope(a[i], b[i]) +

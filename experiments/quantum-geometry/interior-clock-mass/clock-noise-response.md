@@ -58,3 +58,5 @@ Suppose the simultaneous errors of the measured $L_k$ and unwrapped $\Theta_k$ r
 At the last time the target visibility is only $(3/8)^7\simeq0.001043$. An absolute error of 0.005 in the log requires a visibility error of roughly $5.2\times10^{-6}$ there. The numeric example specifies a falsifiable measurement precision. No laboratory data are fitted. A failed test can exclude this common equilibrium harmonic source while leaving the one-clock pinching law and other source dynamics open.
 
 Run `python3 experiments/quantum-geometry/interior-clock-mass/clock_noise_response.py` from the repository root. The replay reconstructs 68 vacuum spectra including both sharp endpoints for $N=2$ through 18, checks the positive-frequency and negative-frequency contributions of three asymmetric thermal modes, and evaluates the seven-hold error margin. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1252)
+
+When a separate spectrum and temperature measurement resolve the mechanical band, a [stable two-shell test](bandlimited-clock.md) uses the first three holds to predict the fourth visibility.
