@@ -1,0 +1,47 @@
+{
+  "r270-coefficients.py": {
+    "source_sha256": "b808633d39ae3d81313591d4ec82399e8f21dd65d74096566b7bd44677cb77d6",
+    "reused_as": "r272-coefficients.py",
+    "candidate_sha256": "be097453568baa80381f8ed4d0459050bd8a5f643d577a1d9b7fcbb38f21272e"
+  },
+  "r270-block-square.cpp": {
+    "source_sha256": "2e2d915d21139760d0fe4f0c2d9e7a3a4db6bab332341df07d7e2f931d2597fb",
+    "reused_as": "r272-block-square.cpp",
+    "candidate_sha256": "791ad49dec09964cb1e244c070f6ab9b2f2e36c193e1027b10fed4ac1275c850"
+  },
+  "r270-square-check.py": {
+    "source_sha256": "178ab6295251a004e2e85772082c1c1e0f9473fa769d6f558af323afa8ba16c3",
+    "reused_as": "r272-square-check.py",
+    "candidate_sha256": "2c2d1ed194e9493e246ba964feb7ec92cd553f309d8d8ce5daee50f999c2e1d7"
+  },
+  "r270-fourth-power.cpp": {
+    "source_sha256": "a0edfce6ecfb75cd4160e200d8e796e22f62f185870da7dcfbdca738bd355740",
+    "reused_as": "r272-fourth-power.cpp",
+    "candidate_sha256": "230da3e5f134b8da946c25018cc259b028f9bc8f03b0de7405da163ffd4282aa"
+  },
+  "r270-fourth-check.py": {
+    "source_sha256": "268d594d8d4eaf7f0e8c33f18fc58133423c639aaa8988acda80b4bffb20497e",
+    "reused_as": "r272-fourth-check.py",
+    "candidate_sha256": "d8fd0985a5932a8a7add738df5e0a89d6813f7ef1c2b97110c26e04921ad07e0"
+  },
+  "r270-compute-run.py": {
+    "source_sha256": "8fa4c594c2e728b0a0a9b2431e8ad25509910d081022cc9bc1d4ca3eefd49f73",
+    "reused_as": "r272-compute-run.py",
+    "candidate_sha256": "48ddaf0e234301171cc0376d0fa4c4944072ba99c950b03696c9457bfe9f41dd"
+  },
+  "r85-complete-integrals.py": {
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "reused_as": "r85-complete-integrals.py",
+    "candidate_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe"
+  },
+  "reconcile-certificates.py": {
+    "source_sha256": "8af86e5f8228c838ae35d1006a7834aedcef77de72ff1f4cc3b15415b134758c",
+    "reused_as": "reconcile-certificates.py",
+    "candidate_sha256": "6f4ad215fc276e0a3bb983171ad6ddc01487c89372a69c19ae0e4283fa6a9e6f"
+  },
+  "r270-book-check-run.py": {
+    "source_sha256": "87cc17f9ca0d9b26309b3fad49671209aaed9dfd8809aecbbe6d7d1aae57d044",
+    "reused_as": "r272-book-check-run.py",
+    "candidate_sha256": "f8b3362dcba6c7f602f57f252240e922ccefd4f0391c719abb593c8c08f0ac87"
+  }
+}

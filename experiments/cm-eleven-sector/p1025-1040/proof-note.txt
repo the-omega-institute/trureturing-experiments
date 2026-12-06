@@ -1,0 +1,296 @@
+# R272: one common complete-row envelope and sixteen new CM blocks
+
+The atomic hypothesis is that the original unweighted complete row suppliers
+for p=1025,...,1040 can meet the unchanged p=3 target, with a single family
+envelope providing a shorter sufficient proof. Scope was claimed on books
+issue #5917 before the scientific computation. The result is manual
+mathematics and exact finite scientific computation, not a new Lean theorem,
+an independent complete numerical replay, or an independent complete RH proof.
+No book source or Lean source was changed.
+
+The original sixteen per-carrier tests pass. Their minimum is p=1039,
+with matching endpoint 884241757237/81920000000 and complete mixed floor
+11390836796977/1720320000000 > 331/50, after subtracting the complete crossing debit
+ell=1435648021/344064000 once. The unchanged prefix remains
+7312209438161/8601600000000 > 17/20. These statements use the complete suppliers;
+independently sampled entries do not replace the other rows.
+
+The common rectangular envelope uses B*=430990965801 from p=1039
+and H*=2359489123302 from p=1039, with L*=L_1025=43175957501/1000000000.
+Its least integer root is 11215681, giving common norm upper
+11332567/1048576, matching endpoint 22078260559149/2048000000000,
+and mixed floor 284187469117129/43008000000000 > 33/5. The common integer target test
+returns True; the direct rational target test returns
+True. The exact loss against the separately
+minimized original matching endpoint is 27132199/2000000000.
+Here both row maxima occur at the same weakest carrier, so this loss is
+exactly half the Gamma endpoint increase from p=1025 to p=1039; no new
+row supplier is used. This common proof is supplementary: all sixteen original pairs and their
+stronger actual minimum remain authoritative. It needs no additional native
+matrix or native row calculation and claims no measured speedup.
+
+One complete family, one rectangular row envelope (manual proof)
+
+Let I be a nonempty finite family of carriers. For each p in I let Q_p and
+R_p be finite Hermitian complex matrices, and let
+
+    U_p = D^2 Q_p^2 - P R_p,       D,P>0.
+
+Suppose all absolute rows of R_p^2 are at most B_p/2, all absolute rows of
+U_p are at most H_p/2, and B_p,H_p>=0. Put B*=max_p B_p and H*=max_p H_p.
+No matrices from distinct carriers are multiplied or assumed to commute.
+
+The existing frozen norm_complex_quadratic_le_scaled_rows, with both
+weights equal to one and a_i=conj(x_i), gives
+
+    ||R_p x||^2 <= (B*/2)||x||^2,
+    |<x,U_p x>| <= (H*/2)||x||^2.
+
+Hermitian symmetry identifies x*R_p^2 x with ||R_p x||^2 and supplies the
+required symmetry of the scalar norms. Taking real parts in the defining
+identity and applying Cauchy-Schwarz therefore yields
+
+    D^2||Q_p x||^2
+      <= P||x||||R_p x|| + (H*/2)||x||^2
+      <= (P sqrt(B*/2)+H*/2)||x||^2.
+
+Thus every carrier has ||Q_p||<=alpha*/D, where
+
+    alpha* = sqrt((H*+sqrt(2 B* P^2))/2).
+
+If ||V^{pp}-Q_p||<=delta and the full Gamma diagonal is strictly greater
+than L*/2 on each matching block, its complete matching form is strictly
+greater than (L*/2-delta-alpha*/D)||x||^2 for each nonzero x. A finite sum
+of these inequalities is still strict for a nonzero tuple: at least one
+carrier component is nonzero. Apply the complete crossing-operator bound
+once to the whole tuple, including negative carriers and cross-sector
+couplings. If its norm is at most ell, the mixed quotient is strictly
+greater than L*/2-delta-alpha*/D-ell. This argument does not sum separate
+bands' already-debited floors.
+
+For the actual p>=a>0, use t_a=327680a<aT and the established positive
+Gamma series with its full integral tail. Its 64-term-plus-log expression
+at t_a is
+
+    G(t_a) = sum_{j=0}^{63} 16t_a^2/((2j+1)((2j+1)^2+4t_a^2))
+             + log(1+4t_a^2/129^2).
+
+The omitted positive Gamma series is strictly greater than the integral
+tail used here. Therefore tau_0(aT)>G(t_a)>L_a. Monotonicity of the complete
+positive Gamma symbol gives tau_0(pT)>L_a for every p>=a; set L*=L_a. No
+monotonicity of the arithmetic norm, matching endpoints, or rounded
+individual certificate floors is assumed. Negative carriers are covered
+by the existing conjugation symmetry of the balanced eleven-sector set.
+
+For a desired matching target T0 put r=D(L*/2-delta-T0). The exact strict
+unrounded family-supplier comparison is
+
+    alpha*<r
+      iff r>0, 2r^2-H*>0, (2r^2-H*)^2>2B*P^2.
+
+Both sign guards precede squaring. For the published integer endpoints,
+let k* be the least nonnegative integer with
+
+    2k*^2-H*>=0, (2k*^2-H*)^2>=2B*P^2.
+
+Then k*=ceil(alpha*). Put K=ceil(r)-1, the greatest integer strictly below
+r. The exact admission of the common rounded numerical endpoint is
+
+    L*/2-delta-k*/D>T0
+      iff K>=0, 2K^2-H*>=0, (2K^2-H*)^2>=2B*P^2.
+
+For an actual accepted integer k, the norm proof can avoid square roots
+entirely. Set d=2k^2-H*>=0. The first row estimate gives
+
+    (2P||R_p x||)^2 <= 2B*P^2||x||^2 <= d^2||x||^2.
+
+Nonnegative square comparison yields 2P||R_p x||<=d||x||. Substitution in
+the real quadratic identity then gives
+
+    2D^2||Q_p x||^2 <= (d+H*)||x||^2 = 2k^2||x||^2.
+
+Another nonnegative square comparison gives ||Q_p x||<=(k/D)||x||,
+including x=0. The common-family consumer can reuse this existing
+root-free argument once; radicals are only a convenient exact description
+of leastness and the rectangle's sharp boundary.
+
+Leastness and monotonicity on nonnegative integers prove the equivalence.
+Equality in the quartic gate is permitted: k*<=K<r still supplies the
+strict numerical target. The weak version alpha*<=r may also retain the
+strict true matching margin because the actual Gamma diagonal is strictly
+above its chosen lower endpoint. These two kinds of strictness must not
+be interchanged.
+
+This rectangle can lose real information. With D=P=1, take two scalar
+carriers (Q1,R1,U1)=(1,1,0), (Q2,R2,U2)=(1,0,1). Their exact row suppliers
+are (B1,H1)=(2,0) and (B2,H2)=(0,2); both individual alpha values are one.
+Their rectangle B*=H*=2 instead gives alpha*=sqrt(2)>5/4. Thus both
+individual strict targets can pass while the family rectangle fails.
+This is an abstract Hermitian supplier example, not a native CM rounding
+example. Conversely, in the abstract scalar class the rectangular bound
+itself is sharp: set R=sqrt(B*/2), U=H*/2 and Q=alpha*/D. The defining
+identity and both exact rows are saturated. Extra improvement requires
+the actual carrier dependence or stronger matrix information.
+
+The reused frozen GID is
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows.
+An upstream Lean consumer can use this inspected complex-row theorem twice with conjugated coefficients, choose Matrix.Norms.L2Operator
+explicitly, and use ContinuousLinearMap.opNorm_le_bound. Finite-family
+maxima only weaken the existing row inequalities; no new weighted Schur
+theorem or unused wrapper is needed. Real.sqrt_nonneg, Real.sq_sqrt and
+the guarded square-root comparisons handle the scalar gates, followed
+by positive-denominator clearing. Actual interval coefficients, signed
+rows, rational modulus chords, conjugation-compatible truncation and
+ordered finite endpoint identities remain separate formal suppliers.
+
+On an infinite carrier union, the existing Gamma weighted form domain
+and finite-carrier form core remain mandatory. A uniform positive floor
+can pass to that form closure with the bounded complete crossing error;
+bare L2 convergence is insufficient. The present computation covers
+only a finite sixteen-carrier positive set and its reflected negatives.
+It provides no new full continuous lower bound, other-sector certificate,
+finite-rank-corrected 17/2 Schur gap, or independent complete RH proof.
+
+## Exact original complete-block receipts
+
+| p | Gamma lower L | norm upper C | B0 | H | least k | target K |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1025 | 43175957501/1000000000 | 2745955/262144 | 379445824357 | 2334582337606 | 10866934 | 17253049 |
+| 1026 | 43177907769/1000000000 | 10983373/1048576 | 379376953305 | 2336370634978 | 10866487 | 17254071 |
+| 1027 | 43179856137/1000000000 | 5613599/524288 | 414918498597 | 2345715631781 | 11110312 | 17255093 |
+| 1028 | 4318180261/100000000 | 10971643/1048576 | 377736955824 | 2332722408705 | 10854757 | 17256113 |
+| 1029 | 43183747189/1000000000 | 11259513/1048576 | 419837532455 | 2338660902156 | 11142627 | 17257133 |
+| 1030 | 1079642247/25000000 | 2694395/262144 | 351160695254 | 2339462012674 | 10660694 | 17258151 |
+| 1031 | 21593815343/500000000 | 10979047/1048576 | 378735425814 | 2346143297769 | 10862161 | 17259169 |
+| 1032 | 4318956961/100000000 | 11114743/1048576 | 398228928897 | 2341848437208 | 10997857 | 17260185 |
+| 1033 | 1349734583/31250000 | 5394263/524288 | 352616713991 | 2340582415721 | 10671640 | 17261201 |
+| 1034 | 10798360457/250000000 | 11015123/1048576 | 383864406595 | 2339623419270 | 10898237 | 17262215 |
+| 1035 | 43195375129/1000000000 | 5509353/524288 | 384380812000 | 2337660320033 | 10901820 | 17263229 |
+| 1036 | 43197306563/1000000000 | 5461359/524288 | 370886413071 | 2338658448314 | 10805832 | 17264242 |
+| 1037 | 21599618067/500000000 | 11064857/1048576 | 391005957025 | 2334803049229 | 10947971 | 17265253 |
+| 1038 | 8640232769/200000000 | 11034573/1048576 | 386656413544 | 2334442856130 | 10917687 | 17266264 |
+| 1039 | 432030897/10000000 | 11332567/1048576 | 430990965801 | 2359489123302 | 11215681 | 17267274 |
+| 1040 | 21602506851/500000000 | 10795029/1048576 | 353461511275 | 2348368884741 | 10678143 | 17268282 |
+
+Predecessor books #8413 is MERGED at fd6e8ebf99bcf9e4809b8a8aa56b962d46f91687; all four landed source files match the checked predecessor candidate. Pages remains unverified.
+Archive #1166 is MERGED at 4c3713a0edad9272b7a2ecaf2354df4dfe657541; all 92 landed blobs match the immutable originals.
+
+The producer retains all 322 signed arithmetic terms and primitive corrections
+at 25,625,15625, sectors -5,...,5, 512 envelope cells, phase/weight denominator
+2^25, coefficient denominator D=2^20, E=4096 and P=2^28. The coefficient error
+is delta=58443/524288. The full noncommutative finite Toeplitz recurrence
+retains both ordered endpoint products. Truncation toward zero preserves
+Hermitian conjugation; actual integer bounds precede native multiplication
+and the fourth-power row accumulation. Quartic gates use arbitrary-precision
+integers. There is no floating FFT or eigenvalue acceptance.
+
+All 90112 fourth-power scalar rows and 253800448 upper-triangle entries are
+produced. Separately recomputed arbitrary-precision samples cover 9680
+first-square entries and 80 fourth-power entries, including interior entries
+and both endpoints. These are sampled independent computations, not a full
+independent replay. Every original target row and adjacent root is separately
+reconciled. All first-square suppliers miss the unchanged target; no diagonal
+or shifted weights were computed. The family proof reuses these same complete
+rows, preserving both the per-carrier maxima and the rectangular loss.
+
+Every Gamma lower endpoint retains 64 positive terms and the full positive
+integral tail at t=327680p<pT. Its twelve-term rational log expansion is rounded
+down at denominator 10^9. A distinct fifty-term rational logarithm enclosure
+with an explicit positive remainder rechecks each endpoint. The common proof
+uses the established complete Gamma monotonicity at its left carrier; it
+does not infer monotonicity of the arithmetic norms or actual matching floors.
+
+## Fixed manuscript, provenance and acceptance boundaries
+
+The current clean book baseline is ff7ffb3bce836939de61419e0dedbb6f720c0710 on docs/rh-ar-rh11-r272-1206-194224,
+with lock trureturing@699b82cfd3026eca3bc8ec703236dc6c25384563. It has 1007 pairs through p=1008 and
+76 interval conclusions. The separately captured books #8413 candidate has immutable head
+9f0734c9d501ca53ea42868f5a00a2db9af317ed, with 1023 pairs through p=1024 and 78 conclusions.
+All four bilingual candidate files are acquired at that exact head, hashed,
+and checked separately from the fixed local baseline. Both languages agree
+exactly. Every old endpoint and every historical numeric conclusion is
+recomputed and preserved, including the >79/10 weighted band, >649/100,
+>659/100 and >31/5 bands. The separate landing receipt above confirms this predecessor has landed;
+the local scoped check remains bound to the earlier fixed baseline.
+
+Appending these sixteen pairs to the captured predecessor candidate gives 1039 pairs
+through p=1040 and preserves the original p=3 minimum
+2057305236341/409600000000. The signed subband has dimension 180224;
+the signed prefix 2<=|p|<=1040 has dimension 11703296 and retains the exact
+>17/20 floor above. Including p=+/-1 gives dimension 11714560 and retains
+only the existing common >-4/25 floor, without establishing positivity of
+that enlarged band. Prospective publication adds only its new subband and
+cumulative conclusions, giving 80 while preserving the old 78 individually.
+
+The fixed SOTA source remains lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207,
+the 25 November 2026 compact release with 76149 code lines and 794 modules,
+alongside the existing Brox and Rubinstein simplification references. API
+readback at the exact current lock verifies the three frozen RH/Dirichlet-GRH
+theorems and the reused complex-row theorem, with unchanged frozen state.
+Green claims remain confined to those declarations. The new scientific
+premises and family argument are manual; no independent reviewer or Pro
+seat was used. General Dedekind/Hecke/Artin GRH and zeta-zero simplicity
+remain open, as does an independent complete human-readable proof.
+
+## Actual verification and recovery
+
+The first copied native admission still allowed only 1009..1024, while its
+actual coefficient input correctly contained 1025..1040. The native program
+exited 2 before matrix work, and its Python caller exited 1. Original sources,
+streams and exits are retained in first-native-range-rejection. Both native
+guards were updated to 1025..1040 and recompiled. The successfully completed,
+unchanged coefficient array was reused by hash; no coefficient computation
+was repeated and no mathematical threshold changed.
+
+The corrected scientific driver exits 0, with both native compilations and
+all three scientific stages successful (the first stage is an explicitly
+recorded reuse of its real successful earlier execution). Corrected-driver
+elapsed time is 2215.123 seconds; maximum child RSS is
+344440832 bytes. Stage durations and original commands
+are in r272-computation-result.json and r272-native-compile.json.
+
+- /opt/homebrew/opt/python@3.12/bin/python3.12 -u r272-evidence/r272-compute-run.py: exit 0 after the recorded native-range repair.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r272-evidence/reconcile-certificates.py: exit 0; all new rows, roots, Gamma endpoints, 1023 predecessor pairs and 78 conclusions reconcile exactly, also preserving the fixed main baseline.
+- /opt/homebrew/opt/python@3.12/bin/python3.12 r272-evidence/family-target.py: exit 0; checks the common full-row envelope, exact common gate, individual comparison and its distinct-maxima obstruction.
+- ./tbook check --book omega-unification: exit 0; actual elapsed 1924.502 seconds. All 431 captured inputs remain unchanged. Stderr is empty. This check concerns the fixed local baseline, not the entire #8413 landing tree or an unedited future publication. No heavy local publication build was run.
+
+Actual check warning lines:
+
+WARNING books/omega-unification/zh/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/zh/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+WARNING books/omega-unification/en/appendix-a-native-quotient-sections.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-a-native-observer-normalizer.md:3: heading jumps from level 1 to 3; use consecutive heading levels
+WARNING books/omega-unification/en/appendix-g-finite-trigram-channel-moments.md:961: link leaves the book directory: ../../quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md
+check: 1 book(s), 0 error(s), 6 warning(s)
+
+All owned scientific and book-check child jobs have ended before final Guard
+and cleanup. Native binaries, per-carrier rounded matrices and Python bytecode
+are removed. The sole clean continuing book worktree is retained for this
+active lane, with no extra tree, donor or unpushed source. Original scientific
+input, proof and exact receipts remain in persistent lane storage through
+archive/publication acceptance; no disk release is inferred from logical size.
+The accepted R270 regenerable coefficient array was removed only after
+its manifest hash and lack of open users were checked; sources and receipts
+remain protected. Other owners and their jobs are untouched. The original rejected range input
+and its exits remain available for recovery through acceptance.
+
+There remain 148959 unresolved positive blocks p=1041,...,149999, the other
+1013 phase sectors, the complete continuous tail and the finite-rank-corrected
+17/2 Schur gap. The exact Gamma weighted form domain, finite-carrier form
+core and complete crossing loss remain mandatory. These finite results
+neither close that continuous gap nor supply a negative vector.
+
+Next round: synchronize fresh main containing the already verified #8413
+landing and archive these original R272
+sources and receipts, including family-proof.txt, family-target.py/json,
+source-audit.json and the original native-range rejection. Publish all sixteen original endpoint pairs and the
+short common-family comparison bilingually in the existing unnumbered CM
+appendices. Preserve 1023 prior pairs, all 78 historical conclusions, >17/20
+and every stronger subband, all supplier alternatives, full tails, signed
+terms, ordered endpoints, sign/width guards, weighted domain and one debit.
+Both existing proof pages already have 1000 lines; integrate the shorter
+argument in place and use the existing endpoint appendix for reproduction
+details. Rebase the fresh publication branch on origin/main immediately
+before its first push, publish after scoped verification and Guard, then
+hand off CI without waiting.

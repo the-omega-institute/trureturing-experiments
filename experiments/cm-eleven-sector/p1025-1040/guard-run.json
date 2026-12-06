@@ -1,0 +1,9 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r272-evidence/final-guard.py"
+  ],
+  "exit_code": 0,
+  "seconds": 2.264683292,
+  "source_sha256": "a982fa3026e5ebcf05cb4f962abdbd46cb58649d052ac712b774e53cfdaad490"
+}
