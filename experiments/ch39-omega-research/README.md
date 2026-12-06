@@ -41,6 +41,7 @@
 | 三读协议能抵抗多少带符号重叠误差？ | 离射线合流角保留 $\epsilon$，若校准读数误差 $\eta\le\epsilon/200$ 且超窗标记可靠，三次读取仍恢复轨道标签。角度误差至多 $3\eta$。 | [全分支误差余量复演](replay/native-seam-two-height/native-seam-hopf-three-read-noise.py)。 |
 | 平面输入的四个候选输出能增大三读误差余量吗？ | 全部 384 个平面输入与公共门组合给出两对正交的反足方向。从登记方向选固定末读参考，带符号重叠误差预算增至 $0.55\epsilon$。 | [输出几何及全区间误差界复演](replay/native-seam-two-height/native-seam-hopf-refined-three-read-noise.py)。 |
 | 可靠超窗标记能增加多少余量？ | 三读和一次公共锐角门容许 $1.02\epsilon$ 的带符号误差。已知轴向输入且只剩一次末读时，误差上确界有闭式，锐渐近系数为 $1.116936$。 | [全协议及轴向末读界复演](replay/native-seam-two-height/native-seam-hopf-flag-minimax.py)。 |
+| 接近合流时数值误差必须趋零吗？ | 若已知角度距离合流点在 $(0,0.0005]$，三次读取和一次公共锐角门可容忍恒定数值误差 $0.0005$。可靠窗边标记区分对角线两侧；留有余量时允许窗边不确定带半宽 $1.36\epsilon$。 | [窄角窗复演](replay/native-seam-two-height/native-seam-hopf-near-collision-flags.py)。 |
 | 有理 $X>1$ 处的完整积分余项与临界线标量迹，能否不使用零点目录作有理区间求值？ | 书面算法对每个精确有理正精度有限停机；有上限的标准库实现保留最后区间与停止状态。直接算术 $U$ 不用 RH，临界线迹识别使用 RH，不产生相位态或制备操作。 | [完整有理界、停止证明与复放说明](replay/catalogue-free-scalar/README.md) · [历史四例](replay/catalogue-free-scalar/witnesses.json) |
 | 在闭条带 $1/8\le\Re s\le7/8$ 内，能否不用零点目录以纯有理 Euler–Maclaurin 公式包围任意有理点的 ζ 值？ | 书面余项调度与正对数、Taylor 界对每个有理正精度有限停机；有显式阶数、项数和位数上限的参考实现返回完整证书或资源状态。点值不使用 RH 或单根性，不提供整边计数、原生证书或物理制备；实际执行证据须单独观察。 | [公式、完整证明、严格证书合同与复放说明](replay/rational-em-zeta/README.md) |
 | 内条带中的整个有理矩形，能否由一个中点证书得到可复放的 ζ 像包围？ | 中点误差加独立导数界控制整盒；点值与37步几何预算分开。最终25项测试已实际通过；四次CLI与四次公开API复放确认三个成功整盒和一个cap18无证书诊断，保留原21项及新增4项缺陷回归的RED/GREEN记录。排零仅是像包围的严格坐标判据，不数零，也不提供原生或物理制备。 | [整盒证明、严格合同、预算与有限复放结果](replay/rational-contour-box/README.md) |
