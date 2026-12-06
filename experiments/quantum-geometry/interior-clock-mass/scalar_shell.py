@@ -1,43 +1,57 @@
 """Forward evolution of a homogeneous scalar on a self-gravitating timelike shell."""
 from bisect import bisect_right
+from dataclasses import dataclass
 import cmath
 import math
-from timed_shell import K0, R0, surface_state
+from timed_shell import K0, R0, exterior, surface_state
 
 H, OMEGA = 8., 4000.
 AMP_BOUND = 0.003
 
 
-def orbit(amplitude, t):
+@dataclass(frozen=True)
+class Shell:
+    radius: float = R0
+    charge: float = 0.
+    carrier_mass: float = 0.
+
+    def carrier_density(self, r):
+        return self.carrier_mass/(4*math.pi*r*r)
+
+
+NEUTRAL = Shell()
+
+
+def orbit(amplitude, t, radius=R0):
     u = (2*t/H) % 1
     x = 1-2*u
     tbase = 1-x*x
-    r = R0+amplitude*tbase**4
+    r = radius+amplitude*tbase**4
     speed = amplitude*(2/H)*16*x*tbase**3
     accel = amplitude*(2/H)**2*(-32)*tbase**2*(1-7*x*x)
     return r, speed, accel
 
 
-def full_phase(amplitude):
+def full_phase(amplitude, shell=NEUTRAL):
     n = 256
     total = 0.
     for i in range(n+1):
-        r, speed, _ = orbit(amplitude, H*i/(2*n))
-        f = 1-2/r
+        r, speed, _ = orbit(amplitude, H*i/(2*n), shell.radius)
+        f, _ = exterior(r, shell.charge)
         rate = math.sqrt(f-(1/f-1)*speed**2)
         total += (1 if i in (0,n) else 2 if i%2 == 0 else 4)*(rate-K0)
     return OMEGA*H*total/(3*n)
 
 
-def solve_amplitudes():
-    assert full_phase(-AMP_BOUND) < -math.pi and full_phase(AMP_BOUND) > math.pi
+def solve_amplitudes(shell=NEUTRAL):
+    assert full_phase(-AMP_BOUND, shell) < -math.pi and full_phase(AMP_BOUND, shell) > math.pi
     result = []
     for j in range(-3,5):
         target = j*math.pi/4
         lo, hi = -AMP_BOUND, AMP_BOUND
         for _ in range(45):
             mid = (lo+hi)/2
-            if full_phase(mid) < target:
+            if full_phase(mid, shell) < target:
                 lo = mid
             else:
                 hi = mid
@@ -45,25 +59,26 @@ def solve_amplitudes():
     return result
 
 
-def material(amplitude, t):
-    r, speed, accel = orbit(amplitude, t)
-    f = 1-2/r
+def material(amplitude, t, shell=NEUTRAL):
+    r, speed, accel = orbit(amplitude, t, shell.radius)
+    f, _ = exterior(r, shell.charge)
     g = math.sqrt(f-speed**2/f)
-    _, density, pressure = surface_state(r, speed, accel)
+    _, density, pressure = surface_state(r, speed, accel, shell.charge)
+    density -= shell.carrier_density(r)
     return g*math.sqrt(density+pressure), (density-pressure)/2
 
 
 class Potential:
     """One C¹ table on the real field axis, with constant gaps between histories."""
-    def __init__(self, amplitudes, n):
+    def __init__(self, amplitudes, n, shell=NEUTRAL):
         self.fields, self.values, self.slopes = [], [], []
         for j, a in enumerate(amplitudes):
             fields = [float(j)]
-            rate, value = material(a, 0)
+            rate, value = material(a, 0, shell)
             values = [value]
             for i in range(n):
-                mid, _ = material(a, H*(i+0.5)/n)
-                end, v = material(a, H*(i+1)/n)
+                mid, _ = material(a, H*(i+0.5)/n, shell)
+                end, v = material(a, H*(i+1)/n, shell)
                 fields.append(fields[-1]+H*(rate+4*mid+end)/(6*n))
                 values.append(v)
                 rate = end
@@ -88,18 +103,19 @@ class Potential:
         return v+z*(delta*m+z*(a+b*z)), m+z*(2*a+3*b*z)/delta
 
 
-def evolve(potential, initial_phi, n):
+def evolve(potential, initial_phi, n, shell=NEUTRAL):
     # Only the scalar potential and initial values enter the forward equations.
-    _, rho0, p0 = surface_state(R0,0,0)
-    state = (R0, 0., float(initial_phi), math.sqrt(rho0+p0), 0.)
+    _, rho0, p0 = surface_state(shell.radius, 0, 0, shell.charge)
+    rho0 -= shell.carrier_density(shell.radius)
+    state = (shell.radius, 0., float(initial_phi), math.sqrt(rho0+p0), 0.)
     def rhs(state):
         r, v, phi, pi, _ = state
         pot, slope = potential.sample(phi)
-        f = 1-2/r
+        f, half_gradient = exterior(r, shell.charge)
         inner, outer = math.sqrt(1+v*v), math.sqrt(f+v*v)
         ds_dt = f/outer
         pressure = pi*pi/2-pot
-        accel = (8*math.pi*pressure+(inner-outer)/r-1/(r*r*outer))/(1/outer-1/inner)
+        accel = (8*math.pi*pressure+(inner-outer)/r-half_gradient/outer)/(1/outer-1/inner)
         return (ds_dt*v, ds_dt*accel, ds_dt*pi, ds_dt*(-2*v*pi/r-slope),
                 OMEGA*(inner*ds_dt-K0))
 
@@ -113,8 +129,8 @@ def evolve(potential, initial_phi, n):
         d = rhs(tuple(z+step*v for z,v in zip(state,c)))
         state = tuple(z+step*(u+2*v+2*w+x)/6 for z,u,v,w,x in zip(state,a,b,c,d))
         r, v, phi, pi, phase = state
-        discrepancy = (math.sqrt(1+v*v)-math.sqrt(1-2/r+v*v)
-                       -4*math.pi*r*(pi*pi/2+potential.sample(phi)[0]))
+        discrepancy = (math.sqrt(1+v*v)-math.sqrt(exterior(r, shell.charge)[0]+v*v)
+                       -4*math.pi*r*(pi*pi/2+potential.sample(phi)[0]+shell.carrier_density(r)))
         residual = max(residual, abs(discrepancy))
         if i+1 == n//2:
             half = phase
