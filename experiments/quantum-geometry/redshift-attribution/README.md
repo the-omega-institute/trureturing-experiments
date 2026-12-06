@@ -53,4 +53,6 @@ An eight-level clock measures seven harmonics of one fluctuating proper time. Th
 
 For a supported clock outside an emitter, the same seven harmonics give a [sharp budget in radiated Bondi mass](vaidya-budget.md) for consecutive interrogations.
 
+A calibrated Vaidya arrival-time map predicts a [chiral test-field flux and a finite-sample energy bound](vaidya-chiral-stress.md) across an ingoing mass pulse.
+
 Comparing clocks at three meetings in [flat spacetime with an accelerated reference](accelerated-clock.md) reproduces a moving-shell fringe and identifies where to measure tidal curvature independently.
