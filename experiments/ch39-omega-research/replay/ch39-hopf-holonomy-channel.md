@@ -44,6 +44,8 @@ $$D_c(X)=cX+(1-c)\operatorname{Tr}(X)I_2/2.$$
 
 $c=0,\omega=1/2$ 时角块恰好奇异且信道完全正。把 $\omega$ 增到 $3/5$ 仍给出 Bloch 球上的压缩，Bell 输入的 Choi 矩阵却有特征值 $-1/20$。程序也核对 $c=-1/3$ 与 $c=1$ 的端点。对区域内部的 $c=3/10,\omega=2/5$，它用 Pauli 权重 $23/40,7/40,7/40,3/40$ 和一个旋转重建完整 Bloch 矩阵。 [制备假设与信道构造](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7463794362)
 
+固定 $c=3/10$，均匀制备与射线依赖制备都给出完全正信道。程序对 Bell 输出的第二个张量指标做偏转置。均匀制备取 $\omega=0$，偏转置的最小特征值为 $1/40$。射线依赖制备取 $\omega=2/5$，最小特征值为 $-3/40$，所以这时输出仍有纠缠。 [纠缠破坏边界的推导](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7465965256)
+
 ## 三个可复算的输入
 
 使用仓库已有的 [最短弧输运](ch39-finite-shortest-arc-holonomy.py) 构造 $S^3$ 的球面 Levi–Civita 闭路。三角形的三个点分别为下表的整数四元数组，同一行按共同模长归一化。闭路起点为 $1$。

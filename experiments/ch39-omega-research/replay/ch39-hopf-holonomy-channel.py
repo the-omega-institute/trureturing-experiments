@@ -253,6 +253,7 @@ def certify_skew_phase_channel():
         (Q(-1, 3), Q(0), True),
         (Q(-1, 3), Q(1, 20), False),
         (Q(1), Q(0), True),
+        (Q(3, 10), Q(0), True),
         (Q(3, 10), Q(2, 5), True),
     )
     for c, skew, expected_cp in cases:
@@ -285,6 +286,30 @@ def certify_skew_phase_channel():
         assert cp == expected_cp
         print("ray-dependent phase: c =", c, "skew =", skew,
               "Choi corner determinant =", corner_det, "CP =", cp)
+
+        # Transpose the second tensor index of the Bell output.
+        partial_transpose = [
+            [choi[2 * i + l][2 * k + j] for k in range(2) for l in range(2)]
+            for i in range(2) for j in range(2)
+        ]
+        assert all(partial_transpose[i][j] == (0, 0)
+                   for i in range(4) for j in range(4)
+                   if i != j and (i, j) not in ((1, 2), (2, 1)))
+        assert partial_transpose[1][1] == partial_transpose[2][2] == (Q(1-c, 4), 0)
+        off_real, off_imag = partial_transpose[1][2]
+        off_norm_squared = off_real**2 + off_imag**2
+        assert 4 * off_norm_squared == c**2 + skew**2
+        if c == Q(3, 10):
+            off_norm, expected_minimum = {
+                Q(0): (Q(3, 20), Q(1, 40)),
+                Q(2, 5): (Q(1, 4), Q(-3, 40)),
+            }[skew]
+            assert off_norm**2 == off_norm_squared
+            minimum = min(partial_transpose[0][0][0], partial_transpose[3][3][0],
+                          partial_transpose[1][1][0] - off_norm)
+            assert minimum == expected_minimum
+            print("Bell output: c =", c, "skew =", skew,
+                  "minimum partial-transpose eigenvalue =", minimum)
 
     # A positive Bloch contraction can fail complete positivity on a Bell input.
     assert Q(3, 5)**2 < 1
