@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "exact_assertions": 8953,
+  "consumer_sha256": "c0dc8af68649d4e96fa2ca1f272a8430be2f7e7b6b90f6c34ef9f77978688663",
+  "source_sha256": "2fcb4eeaaeb8f938c733d0e5f63e7877a566a67a6d2aaf5af5f7de62d0dddea1",
+  "external_executables_called": false,
+  "real_symmetric_finite_diagnostics": true,
+  "complex_Hermitian_finite_diagnostics": true,
+  "full_complex_analytic_proof_checked_by_Lean": false,
+  "native_matrices_independently_replayed": false
+}

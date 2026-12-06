@@ -1,0 +1,18 @@
+{
+  "lock": "f613fcbca5c7b550b2905629a14cca5af9f18681",
+  "records": [
+    {
+      "module": "D5/S3/Zeros/GRH",
+      "saved_as": "lock-GRH.lean.json",
+      "sha256": "f53299edbeda2bf39dc318145a3fb2bcdd10207c17cf1fd4baa7c8ab118fe402",
+      "unchanged_from_r276": true
+    },
+    {
+      "module": "D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound",
+      "saved_as": "lock-ScaledComplexQuadraticRowBound.lean.json",
+      "sha256": "bd9af2695ca2637ca4535ef64d4d010de76fc2481be820aedc3d685f4c6ec6cf",
+      "unchanged_from_r276": true
+    }
+  ],
+  "status": "pass"
+}
