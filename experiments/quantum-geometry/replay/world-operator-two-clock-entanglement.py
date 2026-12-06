@@ -82,6 +82,102 @@ def check(a, b, cosine, sine):
     return witness
 
 
+
+def check_random_direction(c, s, real_bias, imag_bias):
+    # cos(u)=c/sqrt(n), sin(u)=s/sqrt(n). Strip the common Kraus denominator.
+    n = c*c + s*s
+    p = Q(c*c - s*s, n)
+    b = p*p
+    real = real_bias*p
+    imag = imag_bias*(1-b)/2
+    assert abs(real_bias) <= 1 and abs(imag_bias) <= 1
+    bits = list(product((1, -1), repeat=2))
+    symbol = [[(0, 0) for _ in bits] for _ in bits]
+    for re_sign, im_sign in bits:
+        weight = (1+re_sign*real_bias)*(1+im_sign*imag_bias)*Q(1, 4)
+        feedback = -re_sign*im_sign
+        for sender in (0, 1):
+            completeness = [0]*DIM
+            for message in (-1, 1):
+                kraus = []
+                for i, z in enumerate(bits):
+                    twist = 1 if re_sign == 1 else z[0]*z[1]
+                    m = twist*(c + message*s*z[sender])
+                    alpha, beta = m*c, -m*feedback*message*s*z[1-sender]
+                    completeness[i] += alpha**2 + beta**2
+                    kraus.append((alpha, beta))
+                for i, (a, d) in enumerate(kraus):
+                    for j, (g, e) in enumerate(kraus):
+                        # K_i conj(K_j), divided by 2n² and averaged over direction.
+                        x, y = symbol[i][j]
+                        symbol[i][j] = (x + weight*Q(a*g+d*e, 4*n*n),
+                                        y + weight*Q(d*g-a*e, 4*n*n))
+            assert completeness == [2*n*n]*DIM
+    # The zero-message real channel is a mixture of four local Pauli products.
+    local_weights = ((1+2*real+b)/4, (1-b)/4, (1-b)/4, (1-2*real+b)/4)
+    assert min(local_weights) >= 0 and sum(local_weights) == 1
+    for i, j in product(range(DIM), repeat=2):
+        distance = bin(i ^ j).count("1")
+        expected = ((1, 0), (real, bits[i][0]*bits[i][1]*imag), (b, 0))[distance]
+        assert symbol[i][j] == expected
+        za, zb = bits[i][0]*bits[j][0], bits[i][1]*bits[j][1]
+        local = sum(w*sign for w, sign in zip(local_weights, (1, za, zb, za*zb)))
+        commutator = bits[i][0]*bits[i][1] - bits[j][0]*bits[j][1]
+        assert symbol[i][j] == (local, imag*commutator/2)
+
+
+def check_fixed_direction(r_a, r_b, s_a, s_b, cosine, sine):
+    # Independent retentions r_i include a trusted final dephasing of strength s_i.
+    assert 0 <= r_a <= s_a <= 1 and 0 <= r_b <= s_b <= 1
+    assert cosine*cosine + sine*sine == 1
+    prior_a = r_a/s_a if s_a else Q(0)
+    prior_b = r_b/s_b if s_b else Q(0)
+    parity = (1, -1, -1, 1)
+    error_on_alice = []
+    for i, j in product(range(DIM), repeat=2):
+        flip_a, flip_b = bool((i^j) & 2), bool((i^j) & 1)
+        difference = (parity[j]-parity[i])//2
+        real_phase = cosine if difference else 1
+        imag_phase = difference*sine
+        total = r_a**flip_a * r_b**flip_b
+        target = total*real_phase, total*imag_phase
+        # First branch draws I/ZZ. Second measures A and feeds its eigenvalue to B.
+        zz_weight = (1-cosine)/2
+        real_mixture = (1-zz_weight) + zz_weight*parity[i]*parity[j]
+        alice_z = 1 if i < 2 else -1
+        bob_z = 1 if i % 2 == 0 else -1
+        bob_real = cosine if flip_b else 1
+        bob_imag = -alice_z*bob_z*sine if flip_b else 0
+        measured_weight = (1-prior_a)*int(not flip_a)
+        scale = prior_b**flip_b * s_a**flip_a * s_b**flip_b
+        actual = (scale*(prior_a*real_mixture + measured_weight*bob_real),
+                  scale*measured_weight*bob_imag)
+        residual = (target[0]-actual[0], target[1]-actual[1])
+        assert residual == (0, prior_a*s_a**flip_a * r_b**flip_b * imag_phase)
+        if i in (0, 1) and j == i+2:
+            # Alice's marginal coherence before the input's factor of 1/2.
+            error_on_alice.append(target[1])
+            assert actual[1] == 0
+    assert abs(error_on_alice[0] - error_on_alice[1]) == 2*r_a*abs(sine)
+
+
+def check_classical_protocols():
+    biases = (-1, Q(-1, 3), 0, Q(2, 3), 1)
+    for c, s in ((1, 0), (3, 1), (2, 1), (4, 3), (1, 1)):
+        for x, y in product(biases, repeat=2):
+            check_random_direction(c, s, x, y)
+    # The independent-noise example used in the original witness replay.
+    check_random_direction(3, 1, Q(143, 145), -Q(4, 5)*Q(24, 145)/Q(9, 50))
+    retentions = (Q(0), Q(2, 5), Q(3, 5), Q(1))
+    cases = 0
+    for r_a, r_b, s_a, s_b in product(retentions, repeat=4):
+        if r_a <= s_a and r_b <= s_b:
+            for cosine, sine in ((0, 1), (0, -1), (Q(3,5), Q(4,5)), (1, 0)):
+                check_fixed_direction(r_a, r_b, s_a, s_b, Q(cosine), Q(sine))
+                cases += 1
+    print(f"all 16 matrix units: 126 random-direction protocols and {cases} fixed-direction cases")
+
+
 def main():
     a = Q(4, 5)
     cosine, sine = Q(143, 145), Q(24, 145)
@@ -96,6 +192,7 @@ def main():
     assert check(Q(5, 13), Q(5, 13), Q(3, 5), Q(4, 5)) == 0
     for a, b in ((Q(1), Q(1)), (Q(0), Q(0)), (Q(4, 5), Q(1))):
         check(a, b, Q(0), Q(1))
+    check_classical_protocols()
     planck, light_speed, newton = 6.62607015e-34, 299792458, 6.67430e-11
     gap = planck * 430e12
     rate = newton * gap**2 / ((planck/(2*pi)) * light_speed**4 * 0.01)
