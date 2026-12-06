@@ -75,7 +75,7 @@ for band in (1, 2, 4, 8, 16):
     axes = 2 * band + 1
     for degree in range(1, band + 1):
         assert len({m % axes for m in range(-degree, degree + 1)}) == 2 * degree + 1
-    print(f"L={band}: latitude={chosen}, minimal axes={axes}, "
+    print(f"L={band}: verified analyzer ring with {axes} axes, "
           f"CDF inverse norm squared={(2*band-1)*(2*band+1)*(2*band+3)}")
 
 # Native coordinate-axis mounting misses the harmonic x1*x2.
