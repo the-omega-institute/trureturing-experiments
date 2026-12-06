@@ -1,7 +1,7 @@
 """Exact eight-path pinching records, causal cuts and dual optimality certificate."""
 from fractions import Fraction as F
 from itertools import combinations
-from math import comb
+from math import comb, expm1, hypot, isclose, log1p, sqrt
 
 
 def deficit(initial, final, reaches):
@@ -100,7 +100,48 @@ def check_travel_time():
         print(f"maximum mean causal deficit through shell {shell}: {target}")
 
 
+
+def check_qnd_current():
+    contrast = F(3, 5)
+    causal_allowance = F(1, 8)
+    retention = F(4, 5)
+    assert contrast**2 + retention**2 == 1
+    for prior in (F(0), F(1, 9), F(1, 2), F(7, 8), F(1)):
+        mean_change = variance = F(0)
+        for sign in (-1, 1):
+            # Joint probabilities of a stationary hidden path and the new record.
+            right_joint = prior * (1 + sign * contrast) / 2
+            left_joint = (1 - prior) * (1 - sign * contrast) / 2
+            probability = right_joint + left_joint
+            change = right_joint / probability - prior
+            mean_change += probability * change
+            variance += probability * change**2
+            if prior == F(1, 2):
+                assert abs(change) - causal_allowance == F(7, 40)
+        assert mean_change == 0
+        assert variance == (4 * contrast**2 * prior**2 * (1 - prior)**2 /
+                            (1 - contrast**2 * (2 * prior - 1)**2))
+
+    # Time in units L/c. Verify the predicted peak against sampled instrument durations.
+    for rate in (1 / 299792458, 0.1, 1, 10):
+        best_contrast = rate / (1 + hypot(1, rate))
+        best_time = -log1p(-best_contrast**2) / (2 * rate)
+        def margin(time):
+            return sqrt(-expm1(-2 * rate * time)) / 2 - time
+
+        peak = margin(best_time)
+        assert isclose(rate * (1 - best_contrast**2), 2 * best_contrast)
+        for scale in (0, 0.9, 1.1, 2):
+            assert margin(scale * best_time) < peak
+        if rate == 1 / 299792458:
+            assert isclose(best_time / 299792458, 1.3908e-18, rel_tol=1e-4)
+            assert isclose(peak, 4.16955e-10, rel_tol=1e-4)
+
+    print("QND posterior-current margin: 7/40 at retention 4/5 and c*h/L = 1/8")
+
+
 if __name__ == "__main__":
     verify_transport()
     check_instrument()
     check_travel_time()
+    check_qnd_current()
