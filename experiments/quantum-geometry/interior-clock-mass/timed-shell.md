@@ -45,3 +45,5 @@ A passive single-variable material cannot start these pulses from their specifie
 In this construction the pressures and sampling probabilities are controlled inputs. A single passive equation of state, a device that drives these histories, a quantum measurement law selecting the histories, and the backreaction of an energetic clock would require additional physics. The mechanism exhibits a classical ensemble of source geometries consistent with the full-bin clock data. The material source is the shell even though curvature vanishes throughout the common interior.
 
 Run *python3 experiments/quantum-geometry/interior-clock-mass/timed_shell.py*. The replay computes the uniform bounds, directly integrates each clock phase, and independently checks the work integral on a segment where the shell changes area. [Experiment record](https://github.com/the-omega-institute/trureturing-experiments/issues/1162)
+
+A [canonical scalar field on the shell](scalar-shell.md) supplies the needed internal degree of freedom for a prescribed finite family of clock histories.
