@@ -39,3 +39,5 @@ Run `python3 experiments/quantum-geometry/interior-clock-mass/replay.py` from th
 A rapid clock pulse starts radial motion. The [sudden-loading Ramsey experiment](sudden-ramsey.md) predicts the clock contrast in a selected well and tests its return after a radial period.
 
 Two clocks coupled to this mode can acquire a conditional phase after their radial trajectories close. The [two-clock pulse experiment](two-clock-phase.md) compares two sign patterns against a reproducible direct interaction.
+
+For several supported shells, two redshift-matched energy transfers have a direct quadratic ADM cross energy set by their shared radial intervals. [Four-level transfer replay](shell-transfer-overlap.md)
