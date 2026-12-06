@@ -99,6 +99,23 @@ def replay_measurement(target, damping, candidate, optimum):
     assert 1/8 < target_prob-cap <= optimum + 2e-6
     print(f"three-setting target={target_prob:.7f}, directed cap={cap:.7f}, "
           f"distance witnessed={target_prob-cap:.7f}")
+    # Partial transpose is necessary and sufficient for two-qubit separability.
+    # This independent maximization also checks sensitivity to final-stage calibration.
+    rho = cp.Variable((4, 4), hermitian=True)
+    separable = [rho >> 0, cp.trace(rho) == 1, cp.partial_transpose(rho, [2, 2], 0) >> 0]
+    for retention in (0., .5, 8/13, .75, 1.):
+        damped_effect = effect * symbol(retention, 1, retention)
+        support = cp.Problem(cp.Maximize(cp.real(cp.trace(damped_effect @ rho))), separable)
+        support.solve(solver="SCS", eps=2e-8, max_iters=50000)
+        if retention <= 8/13:
+            predicted = (1 + (5*retention/13)**2 / ((12/13)**2-retention**2))/2
+        else:
+            predicted = (1+5/13)*(1+retention)/4
+        assert support.status == cp.OPTIMAL
+        assert abs(support.value-predicted) < 2e-6
+        if retention == .5:
+            assert np.isclose(predicted, 216/407)
+            print(f"two-way cap={predicted:.7f}, distance witnessed={target_prob-predicted:.7f}")
 
 
 def main():

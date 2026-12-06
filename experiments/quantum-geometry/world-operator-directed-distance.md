@@ -57,6 +57,18 @@ $$
 $$
 Estimate $XX$ and the two single-site means from the same setting. Use separate trials for $YZ$ and $ZY$. If all five means are simultaneously within $\epsilon$ of their values, the reconstructed probability is within $47\epsilon/52$. At the predicted target value, $\epsilon<(30\sqrt3-45)/376$ preserves the gap above $1/8$. For measured data a lower confidence bound on $p$ above $21/32$ suffices to certify that gap, conditional on the stated device model, calibrated noise and trusted test circuits. No measurement counts enter this replay.
 
+### Allowing messages in both directions
+
+There is a sharper bound for the same measurement. A product input and initially unentangled laboratories give a separable state before the trusted final noise under any number of rounds of local operations and classical communication. This also holds when the laboratories use the local copy circuits. The support of $E$ on all such separable outputs can be calculated directly.
+
+Write $c=5/13$, $d_0=12/13$ and allow a calibrated final retention $k$ on Alice and unit retention on Bob. For pure product inputs to that noise let $u$ be Alice's $X$ component. At fixed $u$ and Bob $X$ component $v$, the largest transverse contribution to $4p$ is $d_0\sqrt{1-u^2}\sqrt{1-v^2}$: Alice can point along $Z$ and Bob along the opposite $Y$ direction. Maximizing over $v$ gives
+$$
+4p_{\max}(u)=1+bu+\sqrt{1+2bu-hu^2},\qquad b=ck,\quad h=d_0^2-k^2 .
+$$
+The maximum over separable states equals the pure-product maximum by linearity. For $k\le1-c$, completing the square gives the maximum at $u=2b/h$ and $p_{\rm sep}(k)=(1+b^2/h)/2$. For $k>1-c$, the maximum is at $u=1$ and $p_{\rm sep}(k)=(1+c)(1+k)/4$. To see the boundary, the second derivative of the square-root term has sign $-(h+b^2)=-d_0^2(1-k^2)$. At $u=1$ the first derivative of $4p_{\max}$ has the sign of $k+c-1$. Each value can be attained by preparing a product state just before the calibrated noise.
+
+Thus $p_{\rm sep}(1/2)=216/407\simeq0.5307125$. At the specified target the same three settings witness a distance of at least $p_T-216/407\simeq0.1422719$ against even two-way classical communication. With no guaranteed final damping the admissible cap reaches $p_{\rm sep}(1)=9/13$, larger than the target probability. The conclusion depends on independently bounding the final retention and on excluding initially shared entanglement. The three measurements estimate a channel property. For example, attributing the chosen angle to the [two-clock gravitational Hamiltonian](https://doi.org/10.1073/pnas.1616427114) at the [previously studied clock gaps and separation](README.md#reciprocal-two-clock-coupling-with-the-same-single-clock-fringe) would require about $1.65\times10^{45}$ seconds of coherent interaction.
+
 The replay solves the unrestricted directed-symbol trace-norm program using SCS, solves the real cone formula with Clarabel, checks the objective by diagonalization, and reconstructs the four-message instrument for the strict example. Run it from the repository root with Python and CVXPY 1.9.4, NumPy 2.5.5, and SciPy 1.18.1. The strict inequality is analytic. Numerical agreement uses an absolute tolerance of $2\times10^{-6}$.
 
 ~~~sh
