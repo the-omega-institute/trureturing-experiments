@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "r280-coefficients.py",
+      "source_sha256": "10d8351df64f46c270dae1dae8a7c6584e287c8a5a3865e316b4a96aaccc9814",
+      "exit_code": 0,
+      "seconds": 22.091335375094786
+    },
+    {
+      "source": "r280-square-check.py",
+      "source_sha256": "5b9c801c9973b019a693aa542c9204f2eec5dc49a8ed42f1646ed1fecee4b963",
+      "exit_code": 0,
+      "seconds": 190.7316390410997
+    },
+    {
+      "source": "r280-fourth-check.py",
+      "source_sha256": "df7d6bb6f141e1e28840019811b429b6675576f6943a25dae199494c25ff3bb5",
+      "exit_code": 0,
+      "seconds": 2092.8233092909213
+    }
+  ],
+  "seconds": 2305.659845000133,
+  "max_child_rss_bytes": 598327296
+}

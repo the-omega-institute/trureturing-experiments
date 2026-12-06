@@ -1,0 +1,304 @@
+# R280: the weak CM comparison gate, including singular boundaries
+
+Scope is claimed on books issue #5917, comment 7461430851. This is the
+nonoverlapping p=1089,...,1104 continuation and one mathematical improvement:
+an exact weak positive-weight criterion. It extends the preceding strict
+positive-definite criterion without discarding equality. The general fact
+is a standard symmetric M-matrix property; the contribution here is a short
+constructive proof and its precise use for the retained CM suppliers.
+
+This note is explicitly requested, outside the book repository. All new
+analysis is manual and uncompiled. There is no new Lean theorem, independent
+complete native replay, or complete independent human proof of RH.
+
+The baseline is Alpoge's proof, the November 25 compact edition of
+lsernau/grh-lean (76,149 lines, 794 modules), and Brox/Rubinstein. Classical
+RH and Dirichlet GRH have frozen Lean proofs. General Dedekind/Hecke/Artin
+GRH, zero simplicity and an independent complete human-readable proof retain
+their separate outstanding obligations. A finite CM certificate settles
+none of those remaining frontiers.
+
+## Exact weak feasibility theorem
+
+Let I be finite and nonempty, M a real symmetric entrywise nonnegative
+matrix, Theta=diag(theta_i) with theta_i>=0, and L=Theta-M. Then
+
+    exists w_i>0 for all i with Mw <= Theta w
+        iff L is positive semidefinite.                         (W)
+
+The more general formulation only requires real symmetric L with
+nonpositive OFF-diagonal entries. Its diagonal need not be assumed
+nonnegative: this follows from either side of the equivalence.
+
+For a positive vector w, write s=Lw. The exact identity, for EVERY real x,
+is
+
+    x^T L x = sum_i (s_i/w_i) x_i^2
+              + (1/2) sum_ij M_ij w_i w_j
+                    (x_i/w_i-x_j/w_j)^2.                       (G)
+
+The diagonal terms in the second sum vanish. To verify (G), expand the
+square and exchange i,j in one half of the symmetric finite double sum.
+The two square terms total sum_i ((Mw)_i/w_i)x_i^2 and cancel the same
+part in the first sum. What remains is sum_i theta_i x_i^2-x^T Mx.
+If s>=0, every summand is nonnegative, proving necessity in (W).
+
+Here is an elementary Schur construction proving sufficiency, with no
+Perron eigenvector, irreducibility assumption, limit or optimization.
+Induct on the dimension, allowing the empty matrix in the recursive call.
+Write a symmetric Z matrix as
+
+    L = [[a,b^T],[b,C]].
+
+Positive semidefiniteness gives a>=0 and b<=0. If a=0, positivity on
+e_1+t e_j, for every real t, forces every b_j=0. Equivalently, each
+corresponding two-by-two principal determinant is -b_j^2>=0. Recurse on
+C, obtain v>0 with Cv>=0, and set w=(1,v).
+
+If a>0, put S=C-bb^T/a. For any y evaluate the original quadratic form
+at (-b^T y/a,y); it equals y^T Sy, so S is positive semidefinite.
+Off its diagonal, S_ij=C_ij-b_i b_j/a<=0. Recurse to obtain v>0,Sv>=0.
+If b is nonzero, at least one b_j<0, so
+
+    w_1=-b^T v/a>0,       L(w_1,v)=(0,Sv)>=0.
+
+If b=0, take w_1=1 instead; in THIS branch the residual is
+(a,Sv)>=0, not (0,Sv). This completes the induction, covering disconnected
+matrices, isolated zero coordinates and singular blocks. An independent
+read-only mathematical reviewer checked the argument and identified the
+last branch's residual correction. No heterogeneous/oracle review is
+claimed.
+
+For rational L, all recursive operations are rational and every positive
+pivot is divided only after its sign is established. Clear the finitely
+many denominators of w to obtain a positive integer witness. This gives
+no weight bit-length or runtime bound. A rational Schur/LDL computation
+could certify this comparison criterion, but this round does NOT perform
+one on any native 5632-dimensional matrix. New weights must not inherit
+the old C++ 2^126 accumulation bound without new width checks.
+
+## Exact kernel and the strict distinction
+
+Join i and j when i!=j and M_ij>0. For any positive weak witness w,
+identity (G) shows that zero energy forces x_i/w_i to be constant on
+each connected component. If that component contains even one s_i>0,
+its constant must be zero. Otherwise it contributes the one-dimensional
+kernel direction obtained by restricting w to that component. Conversely
+these directions have Lx=0, because components have no cross edges and
+s vanishes on the component. Thus nullity equals the number of components
+with entirely zero residual. Positive semidefiniteness identifies zero
+quadratic energy with the actual kernel; this does not assume entrywise
+matrix order equals Loewner order.
+
+Strict feasibility, Mw<Theta w in EVERY coordinate, remains equivalent
+to positive definiteness. Strict residual makes (G) positive for nonzero
+x. Conversely, if L is positive definite, solve Lw=1. With u=max(-w,0),
+v=max(w,0), the supports are disjoint and u^T Lv<=0. If u!=0 then
+0<=u^T1=u^T Lv-u^T Lu<0, a contradiction. Hence w>=0; a zero coordinate
+would make its row in Lw nonpositive, contradicting 1. Therefore w>0
+and the residual is strictly 1.
+
+Examples fix the boundary precisely:
+
+* L=[[4,-2],[-2,1]] is singular positive semidefinite. The unit vector
+  of weights gives residual (2,-1), while w=(1,2) gives residual zero.
+  There is no strictly feasible weight.
+* For L=[[2,-1],[-1,2]], Schur construction gives w=(1/2,1) and residual
+  (0,3/2). The matrix is positive definite, although THIS witness has a
+  zero residual coordinate. The alternative w=(1,1) is strictly feasible.
+  Do not infer singularity from one zero row residual.
+* Direct sums with a positive singleton and an isolated zero row test
+  both disconnected cases. A zero theta_i under (W) forces M_ii=0 and
+  then the whole M row/column to vanish, by the zero diagonal PSD argument.
+* Symmetry and the Z sign are essential. The symmetric non-Z matrix
+  [[1,2],[2,1]] has positive residual at w=(1,1), yet energy -2 at
+  x=(1,-1). The nonsymmetric Z matrix [[1,-4],[0,1]] has nonnegative
+  residual at w=(4,1), yet negative quadratic energy at x=(1,1).
+
+The strict finite polynomial criterion remains unchanged. At A=I all
+positive weights are weakly feasible but every finite Neumann residual
+is zero. (W) supplies the missing singular boundary; it does not make a
+failed finite polynomial degree a proof of infeasibility.
+
+## Application to the unchanged CM suppliers
+
+Keep the ORIGINAL Hermitian Q,R and U with D^2 Q^2=P R+U,
+D=2^20, P=2^28, D^2=4096 P, M_ij>=2|(R^2)_ij| and
+H_i>=2 sum_j |U_ij|. Here R is the integer truncated square, not R/4096.
+For any r>=0 retain the sign guard d_i=2r^2-H_i>=0 and set
+
+    theta_i=d_i^2/(2P^2),      L(r)=diag(theta_i)-M.
+
+Then a positive weighted paired witness exists EXACTLY when L(r) is
+positive semidefinite. To see the norm consequence without assuming R is
+positive, the symmetric weighted-row inequality gives
+R^2 <= diag(d_i^2/(4P^2)). Put C=diag(d_i/(2P))>=0. Thus
+||Rx||<=||Cx|| for every complex x. If C-R had a negative eigenvalue
+mu with eigenvector v!=0, then Rv=Cv-mu v and
+
+    ||Rv||^2-||Cv||^2
+      = mu^2 ||v||^2-2mu sum_i C_i |v_i|^2 > 0,
+
+a contradiction. Hence R<=C. The separate unit-row estimate gives
+U<=diag(H_i/2), and consequently D^2 Q^2<=P C+diag(H_i/2)=r^2 I.
+Hermitian Q now gives ||Q||<=r/D. The real comparison identity also
+extends to complex x by splitting its real and imaginary parts.
+For r=n/e, n>=0 and e>0, this is the same entirely integral gate
+
+    z_i=2n^2-H_i e^2>=0,
+    z_i^2 w_i >= 2P^2 e^4 sum_j M_ij w_j.
+
+Weak norm acceptance is deliberate. Strictness may come from the separate
+complete Gamma bound; a weak norm inequality does not create a strict
+margin between stored rational endpoints. Squaring a negative d_i remains
+invalid. Positive weights are Schur witnesses in the original Euclidean
+norm; they do not change the global weighted Gamma form domain.
+
+This equivalence optimizes the COMPARISON certificate only. Loss of signs
+in M can still prevent every weight from certifying a true norm bound;
+the preceding R=3I-J obstruction survives. Row totals and one saved
+weighted action still do not reconstruct all of M or later polynomial
+actions. No new native optimal weights or improved native optimum are
+claimed.
+
+The complete native continuation evaluates only the original unit and
+diagonal weights. It preserves all signed terms, primitive corrections,
+ordered finite products, both endpoints, full Gamma tails and integer
+width guards. The independent direct-entry checks remain samples, not a
+complete independent replay. Exactly one complete crossing allowance
+ell=1435648021/344064000 is charged to the WHOLE vector, including all
+cross-carrier and cross-sector couplings. Already-debited band floors are
+never added. Finite carriers remain a core in the exact weighted form
+domain, not merely in L^2.
+
+## Uncompiled Lean blueprint and supporting evidence
+
+The intended general statement is: for real symmetric
+L : Matrix (Fin n) (Fin n) Real with L_ij<=0 when i!=j,
+
+    (exists w : Fin n -> Real,
+      (forall i,0<w_i) and (forall i,0<=(L mulVec w)_i))
+        iff Matrix.PosSemidef L.
+
+Prove (G) using finite double-sum exchange and field simplification with
+w_i!=0. Use Matrix.PosSemidef.of_dotProduct_mulVec_nonneg for necessity.
+For sufficiency, induct on n and reindex Fin(n+1) by the distinguished
+coordinate plus Fin n. Matrix.PosSemidef.diag_nonneg supplies a>=0;
+Matrix.PosSemidef.dotProduct_mulVec_zero_iff applied to the coordinate
+basis supplies the zero row if a=0. For a>0 the inspected local API
+Matrix.PosDef.fromBlocks₁₁
+in Mathlib/LinearAlgebra/Matrix/PosDef.lean gives the Schur complement
+with a positive one-by-one block. The displayed quadratic substitution
+also proves the needed scalar case directly. The remaining obligations
+are finite reindexing, sign preservation and the explicit positive lift.
+The strict construction reuses Matrix.PosDef.isUnit and the inspected
+dotProduct positivity lemmas. The rational construction is a separate
+exact-arithmetic corollary, not an assertion that arbitrary real witnesses
+can be naively rounded.
+
+The existing frozen dependency for applying the supplier rows remains
+D5/S3/Weil/ProjectiveRayleigh/ScaledComplexQuadraticRowBound.norm_complex_quadratic_le_scaled_rows.
+Its actual signature and the frozen RH/Dirichlet-GRH records were read
+back at the book's pinned dev commit. No matching weak Z-matrix theorem
+was found in the inspected local projective-Rayleigh/Mathlib matrix scope;
+this is a bounded reuse search, not a claim about unavailable source.
+The actual Mathlib LinearAlgebra/Matrix/ZMatrix.lean was also read: its
+diagonal and spectral bounds assume positive definiteness and do not
+provide the weak positive-weight equivalence above.
+
+The pure-Python diagnostics compare Schur acceptance with ALL principal
+minors computed by independent Leibniz determinants. They cover 8663
+matrices, including 1349 PSD, 293 singular PSD, and 7314 indefinite cases;
+25751 exact assertions pass. Rational weights, integer clearing, the
+ground-state identity, kernel dimensions and hypothesis counterexamples
+are checked. This is finite supporting evidence, not a Lean proof.
+
+## Complete native endpoints and actual acceptance
+
+All sixteen original unweighted p=1089,...,1104 target tests pass at the
+unchanged p=3 target 2057305236341/409600000000. The original band minimum
+is p=1093, with floor 145436155419263/21504000000000>169/25.
+The unit-paired floor is 290963324510401/43008000000000. The selected
+weighted band minimum moves to p=1102, with floor
+154035303691019/21504000000000>179/25. Its exact strict margin above 179/25 is
+66663691019/21504000000000. The independently minimized band gains are
+814632517697/2048000000000 over unit pairing and
+102370812759/256000000000 over the original certificate.
+The Gamma terms differ at the minimizing carriers: these gains are NOT
+obtained by subtracting two integer roots at one chosen carrier.
+All sixteen diagonal-weight roots strictly improve their unit counterparts.
+The previous >36/5 band and all stronger historical subband floors survive;
+increasing Gamma does not make finite certificate floors monotone.
+
+| p | Gamma lower L | original norm upper C | original k | unit paired k | diagonal weighted k | selected k |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1089 | 43297091963/1000000000 | 11010481/1048576 | 10893595 | 10891401 | 10291958 | 10291958 |
+| 1090 | 10824731917/250000000 | 5565003/524288 | 11013120 | 11010676 | 10391307 | 10391307 |
+| 1091 | 43300761689/1000000000 | 10800203/1048576 | 10683317 | 10680641 | 10106805 | 10106805 |
+| 1092 | 4330259403/100000000 | 10946271/1048576 | 10829385 | 10827177 | 10257048 | 10257048 |
+| 1093 | 21652212347/500000000 | 5618469/524288 | 11120052 | 11117833 | 10532593 | 10532593 |
+| 1094 | 10826563421/250000000 | 5516723/524288 | 10916560 | 10914413 | 10383679 | 10383679 |
+| 1095 | 21654040501/500000000 | 5505973/524288 | 10895060 | 10892695 | 10468555 | 10468555 |
+| 1096 | 43309906653/1000000000 | 1373493/131072 | 10871058 | 10868526 | 10242706 | 10242706 |
+| 1097 | 21655865319/500000000 | 11230657/1048576 | 11113771 | 11111866 | 10375471 | 10375471 |
+| 1098 | 21656776481/500000000 | 11061381/1048576 | 10944495 | 10941927 | 10408539 | 10408539 |
+| 1099 | 21657686813/500000000 | 2788089/262144 | 11035470 | 11033031 | 10134387 | 10134387 |
+| 1100 | 8663438527/200000000 | 2707239/262144 | 10712070 | 10709716 | 10135218 | 10135218 |
+| 1101 | 43319009991/1000000000 | 10754441/1048576 | 10637555 | 10635324 | 10119837 | 10119837 |
+| 1102 | 43320825697/1000000000 | 5621771/524288 | 11126656 | 11124367 | 10709340 | 10709340 |
+| 1103 | 10830659939/250000000 | 10862469/1048576 | 10745583 | 10743045 | 10288397 | 10288397 |
+| 1104 | 43324452171/1000000000 | 5463279/524288 | 10809672 | 10807291 | 10360883 | 10360883 |
+
+All 1087 predecessor pairs, 86 original interval conclusions and every
+historical numeric table row are reconciled in both languages against the
+fixed #8498 candidate. This prepares 1103 pairs and 88 original conclusions;
+these are prepared research counts, not a newly published book extension.
+The 2<=|p|<=1104 prefix remains
+7312209438161/8601600000000>17/20.
+There remain 148895 positive blocks p=1105,...,149999, the other 1013
+phase sectors, the complete continuous tail and corrected finite-rank
+17/2 Schur gap.
+
+Complete native production retains 253800448 upper-triangle entries and
+90112 rows in EACH original and weighted family. Independent direct-entry
+samples cover 9680 first-square entries and 80 fourth-power entries,
+including both endpoints; every diagonal weight is independently
+reconstructed. These samples are not an independent full native replay.
+The three scientific stages exited 0 in 2305.660 seconds;
+recorded maximum child RSS is 598327296 bytes.
+Both paired postprocessors and exact certificate reconciliation exited 0.
+
+./tbook check --book omega-unification exited 0 in 2053.544
+seconds: 0 errors, 6 existing warnings, all 435 captured inputs unchanged.
+This verifies the UNCHANGED live book checkout, not a future manuscript
+containing this research. Its fixed base is f0203e4639505f0d4f61b1ddd73e0ff3c592617e,
+and its pinned dev source is eab48622b0ac2b78660568646f5a9b0ff0c8fdb2.
+No local PDF, browser or film build was run.
+
+Predecessor books #8498 is MERGED at
+55527dfc9db32e467a451521b0f5f7874d9655b4; all four candidate manuscripts
+match the landing. Experiments #1345 is MERGED at
+323b50e29dd99acba65e8e4726f2fa6eb6093219; all 86 candidate archive blobs
+match. Pages is unverified. The live checkout remains fixed for its book
+verification; synchronize origin/main before next-round manuscript edits.
+
+All owned scientific, checking and postprocessing jobs have ended. Native
+binaries and rounded matrices are removed. The accepted R278 regenerable
+coefficient input is removed after both archive/publication acceptance and
+an exact no-open-file check. Unique sources, raw streams, terminal receipts
+and the new R280 recovery coefficient input remain in persistent lane
+storage for R281 archive and publication acceptance; reclaim that input
+after both land and active consumers end. One clean continuing book
+worktree is reused, with no extra tree, donor or repo edit. No other owner
+was touched. Disk observations use df, with no claim of physical space
+released from apparent file sizes.
+
+Next publication must integrate the stronger weak/strict proof at the
+existing comparison-matrix paragraph in appendix-b-cm-endpoints.md,
+replacing its special-case argument
+instead of appending another proof chain. Publish all sixteen ORIGINAL
+endpoint pairs, retaining both supplementary witnesses, historical table
+rows and the 1000-line limit in both languages. The preceding PRs are accepted at their actual heads; synchronize main
+containing merged #8498 before making changes. A sound blueprint
+now exists; the next round must publish it rather than return another
+consecutive insight-only round without a mathematical invalidation.

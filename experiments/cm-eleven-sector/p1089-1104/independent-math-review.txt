@@ -1,0 +1,5 @@
+Independent reviewer: /root/weak_cm_boundary_review. Read-only hand derivation; no Lean, numeric execution, filesystem mutation, native weight optimization, oracle or heterogeneous review.
+
+Confirmed weak positive-weight feasibility iff PSD for real symmetric Z matrices by Schur induction. Corrected the b=0,a>0 lift residual to (a,Sv), while b!=0 gives (0,Sv). Confirmed ground-state identity, kernel count by zero-residual connected components, rational/integer witness construction and strict iff PD distinction. Zero thresholds force zero majorant rows.
+
+Weight existence supplies no bit-length or native solve-cost bound. New Schur weights must not inherit old 2^126 accumulation bounds. This round evaluates only the old unit/diagonal native witnesses, with no native 5632-dimensional Schur/LDL computation.

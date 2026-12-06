@@ -1,0 +1,13 @@
+{
+  "kind": "science",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-u",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r280-evidence/r280-compute-run.py"
+  ],
+  "exit_code": 0,
+  "seconds": 2318.001103084,
+  "source_sha256": "a6f6fa84500e76efb1a59a2ca6f91dcda7090bffa59f12de34a5e3ab626fcc58",
+  "stdout_sha256": "2d20367ac7c441206ffce948701cb6ae525bbbb1829e4edb63a500e186e152a7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "cases": 8663,
+  "psd_cases": 1349,
+  "singular_psd_cases": 293,
+  "indefinite_cases": 7314,
+  "exact_assertions": 25751,
+  "seconds": 5.558332833000001,
+  "source_sha256": "c92c87bdc6cae141c0fac8a204a99e1bfb55f4fd5f680f5118cf05916a728aa2",
+  "independent_criterion": "all principal minors via Leibniz determinants",
+  "native_5632_Schur_or_LDL_run": false,
+  "Lean_verified": false,
+  "external_executables_called": false
+}

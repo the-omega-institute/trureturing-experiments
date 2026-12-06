@@ -1,0 +1,12 @@
+{
+  "source": "/Users/macstudio/omega/trureturing/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+  "sha256": "5be17f3863e896311a280129ce6fd8e73f48026ab697ce7cc89491afbe90e6a9",
+  "inspected": [
+    "Matrix.PosSemidef.diag_nonneg",
+    "Matrix.PosSemidef.dotProduct_mulVec_zero_iff",
+    "Matrix.PosSemidef.of_dotProduct_mulVec_nonneg",
+    "Matrix.PosDef.fromBlocks\u2081\u2081",
+    "Matrix.PosDef.isUnit"
+  ],
+  "compiled_this_round": false
+}
