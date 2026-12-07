@@ -54,7 +54,7 @@ def bump_derivatives(x):
     )
 
 
-def scaled_retarded_cross(radius, u, count):
+def scaled_retarded_cross(radius, u, count, *, quarter_turn=False):
     """Evaluate R times the exact retarded stress integral by midpoint quadrature."""
     step = 2 / count
     grid = [-1 + step * (i + 0.5) for i in range(count)]
@@ -63,8 +63,13 @@ def scaled_retarded_cross(radius, u, count):
     def integrand_samples():
         for y1, (g, dg, ddg, dddg, _) in points:
             axial_distance = radius - y1
-            for y2, (h, _, ddh, _, _) in points:
-                for y3, (k, *_) in points:
+            for y2, screen2 in points:
+                for y3, screen3 in points:
+                    # Inverse rotation sends (y2,y3) to (y3,-y2).
+                    # Only even derivatives of the even transverse bump occur.
+                    source2, source3 = (screen3, screen2) if quarter_turn else (screen2, screen3)
+                    h, _, ddh, _, _ = source2
+                    k = source3[0]
                     transverse_squared = y2*y2 + y3*y3
                     distance = sqrt(axial_distance**2 + transverse_squared)
                     delay = transverse_squared / (distance + axial_distance)
@@ -74,7 +79,9 @@ def scaled_retarded_cross(radius, u, count):
                     d122 = (f*dg - df*g) * ddh
                     yield k * (d111*h + d122) * (radius / distance)
 
-    return fsum(integrand_samples()) * step**3
+    # Active rotation sends S23 to -S32 in the fixed detector frame.
+    oriented_sign = -1 if quarter_turn else 1
+    return oriented_sign * fsum(integrand_samples()) * step**3
 
 
 def main():
