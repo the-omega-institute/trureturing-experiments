@@ -4,7 +4,7 @@ The moving pressure-supported reference on the curved LRS torus has a covariant 
 
 ## The action and its lift of the developed fluid
 
-Let \(Z\) map spacetime to the marked material torus, with a fixed positive volume form \(\omega\) there. Put \(N=Z^*\omega\) and define \(J\) by \(\iota_J{\rm vol}_g=N\). In the rank-three chart choose the orientation so \(J\) is future timelike. Then \(n=\sqrt{-g(J,J)}>0\), \(U=J/n\), \(U(Z)=0\), and \(\nabla_\mu J^\mu=0\) because \(dN=0\). Take
+Let \(Z\) map spacetime to the marked material torus, with a fixed positive volume form \(\omega\) there. Put \(N=Z^*\omega\) and define \(J\) by \(\iota_J{\rm vol}_g=N\). On the timelike rank-three branch choose the orientation so \(J\) is future-directed. Then \(n=\sqrt{-g(J,J)}>0\), \(U=J/n\), \(U(Z)=0\), and \(\nabla_\mu J^\mu=0\) because \(dN=0\). Take
 \[
  S_{\rm f}[Z,g]=-\int \rho(n)\,d{\rm vol}_g,\qquad
  \rho(n)=C n^{1+w},\quad C>0,\quad 0<w<1.
