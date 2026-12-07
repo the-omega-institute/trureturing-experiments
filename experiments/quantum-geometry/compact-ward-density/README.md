@@ -293,3 +293,29 @@ For a pair with common pressure trace \(p\) and a prescribed traceless differenc
 On \(\mathbb R^3\), a spatially compact stationary collisionless stress obeys \(\partial_iP^{ij}=0\) and \(P\succeq0\). Summing \(\partial_i(x^jP^{ij})=\operatorname{tr}P\) over the contracted indices and integrating gives zero by compact support. The nonnegative trace then vanishes, forcing \(P=0\). The same argument applies on any time slice of a smooth spatially compact kinetic source with flux identically zero throughout its evolution. The periodic stream example uses the torus to allow a common nonzero pressure.
 
 Run **`python3 ch39-vlasov-torus-shear.py`** from this directory.
+
+## Compact free-streaming branches with the same density and flux
+
+Write \(\phi_m(z)=(1-z^2)_+^m\) and set \(F(x,v)=\prod_i\phi_8(x_i)\phi_8(4v_i)\). Its velocity support satisfies \(|v|\le\sqrt{3}/4<1\). Use lab energy density in velocity space as the distribution, so the flat free transport equation is \((\partial_t+v\cdot\nabla_x)f=0\) and its stress tensor consists of the velocity moments of \((1,v)^\mu(1,v)^\nu\). The lab energy factor of each momentum is constant along these trajectories. [Andréasson, The Einstein–Vlasov System](https://arxiv.org/abs/1106.1367)
+
+For the spatial operators \(A=(D_2,-D_1,0)\) and \(B=(D_1D_3,D_2D_3,-D_1^2-D_2^2)\), take
+\[
+g=(A\cdot\nabla_v)(B\cdot\nabla_v)F,\qquad
+E=60948480\prod_i\phi_5(x_i)\phi_6(4v_i),\qquad
+f_\pm(0,x,v)=E(x,v)\pm g(x,v)/2.
+\]
+The cubic stress symbol gives \(g=\tfrac12\sum_{i,j}(A_iB_j+B_iA_j)\partial_{v_i}\partial_{v_j}F\). Every term has at most three derivatives per spatial bump and at most two per velocity bump, keeping factors of powers five and six respectively. Bounding the remaining factored monomials by coefficient sums gives \(|g|/2\le E\), including the factor \(4^2\) from the velocity derivatives. Each branch is therefore nonnegative at every time by free transport. Its spatial support at time \(t\) is contained in the cube with radius \(1+|t|/4\).
+
+At \((t,x,v)\), put \(F_t(x,v)=F(x-tv,v)\). Transport replaces each original velocity derivative \(\partial_{v_i}\) by \(\partial_{v_i}+tD_i\) acting on \(F_t\). The added terms cancel after contraction because \(A\cdot\nabla_x=B\cdot\nabla_x=0\). Consequently the transported difference still has two velocity derivatives acting on \(F_t\). Twice integrating by parts transfers them to the velocity moment. Constants and linear moments give zero, and \(\partial_{v_i}\partial_{v_j}(v_k v_l)=\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}\) gives
+\[
+\Delta T^{00}=\Delta T^{0i}=0,\qquad
+\Delta T^{ij}=(A_iB_j+B_iA_j)W,\qquad
+W(t,x)=\int F(x-tv,v)\,d^3v.
+\]
+Thus the stress difference is spatially divergence-free and trace-free. At \(t=0\) and \(x=(1/2,0,0)\) its \(23\) component is exactly \(-17179869184/1795828623875\).
+
+The replay integrates the velocity moments as rational polynomials on the overlap of the two bump supports in each coordinate. It checks the moving support edge at \(t=\pm1\), \(x=(1,0,0)\), where both branches have the same nonzero longitudinal flux with sign \(\operatorname{sgn}(t)\). A branch can thus have compact spatial support and positive kinetic pressure while evolving with the common flux. This construction uses collisionless transport on a fixed flat background.
+
+For finitely many distinct velocities \(v_j\) with integrable initial spatial profiles on \(\mathbb R^3\), equality of the whole density over an open time interval fixes all the profiles. At spatial wave vector \(k\), the density difference is \(\sum_j \widehat{g_j}(k)e^{-it k\cdot v_j}\). Outside the finite union of hyperplanes \(k\cdot(v_j-v_\ell)=0\), the temporal frequencies are distinct. Differentiating at an interior time gives a Vandermonde system, so every \(\widehat{g_j}(k)\) vanishes there. Continuity extends this to all \(k\), and Fourier uniqueness gives \(g_j=0\) almost everywhere. The torus example above uses a single allowed spatial mode whose projections on the four modulated velocities coincide. The continuous-velocity construction uses cancellations within the planes of velocity having the same projection.
+
+Run **`python3 ch39-compact-vlasov-shear.py`** from this directory.
