@@ -1,7 +1,7 @@
 """Compare two retarded responses at fixed density, current and trace."""
 
 from fractions import Fraction
-from math import fsum, prod, sqrt
+from math import factorial, fsum, prod, sqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -54,8 +54,37 @@ def bump_derivatives(x):
     )
 
 
-def scaled_retarded_cross(radius, u, count, *, quarter_turn=False):
-    """Evaluate R times the exact retarded stress integral by midpoint quadrature."""
+def bump_derivative_terms(order):
+    """Return coefficient, power of x, and power of (1-x*x) for each term."""
+    terms = []
+    for quadratic in range(order//2 + 1):
+        linear = order - 2*quadratic
+        selected = linear + quadratic
+        coefficient = factorial(order)//(factorial(linear)*factorial(quadratic))
+        coefficient *= prod(range(9-selected, 9)) * (-2)**linear * (-1)**quadratic
+        terms.append((coefficient, linear, 8-selected))
+    return tuple(terms)
+
+
+def scaled_retarded_cross(radius, u, count, *, quarter_turn=False, time_order=0, source_delay=None):
+    """Midpoint rule for R times the retarded stress integral or its time derivatives.
+
+    source_delay adds a timing offset at each integration node.
+    """
+    assert 0 <= time_order <= 4
+    if time_order:
+        terms = tuple(bump_derivative_terms(time_order+j) for j in range(4))
+
+        def time_jet(x):
+            if abs(x) >= 1:
+                return (0.0,) * 4
+            b = 1 - x*x
+            return tuple(fsum(coefficient*x**linear*b**remaining
+                              for coefficient, linear, remaining in derivative)
+                         for derivative in terms)
+    else:
+        time_jet = bump_derivatives
+
     step = 2 / count
     grid = [-1 + step * (i + 0.5) for i in range(count)]
     points = [(y, bump_derivatives(y)) for y in grid]
@@ -73,7 +102,9 @@ def scaled_retarded_cross(radius, u, count, *, quarter_turn=False):
                     transverse_squared = y2*y2 + y3*y3
                     distance = sqrt(axial_distance**2 + transverse_squared)
                     delay = transverse_squared / (distance + axial_distance)
-                    f, df, ddf, dddf, _ = bump_derivatives(u - delay)
+                    if source_delay is not None:
+                        delay += source_delay(y1, y2, y3)
+                    f, df, ddf, dddf = time_jet(u - delay)[:4]
                     # Differentiate at fixed source time before using retardation.
                     d111 = f*dddg - 3*df*ddg + 3*ddf*dg - dddf*g
                     d122 = (f*dg - df*g) * ddh
