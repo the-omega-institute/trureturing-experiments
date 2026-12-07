@@ -104,3 +104,20 @@ The bounds say that both recovered vectors have nonnegative coordinates. Normali
 In the replay, noiseless bins that resolve the two tide signs attain the total variation bound. A rare-bin pair with probabilities \(1/100\) and \(2/100\) has total variation \(1/100\) for its two-bin laws and violates the upper likelihood-ratio bound. Another control issues actuator commands drawn independently of the bit and preparation. Under common reset and response, both preparations must then produce the same detector law at fixed command. These tests address mediation by the retained bit under the stated common-channel conditions. The stress actuation and detector response are inputs to the effective model, and other inputs to the actuator require separate controls.
 
 Run **`python3 ch39-single-bit-retarded-feedback.py`** from this directory.
+
+## Uncertain click calibration and finite counts
+
+Let the high and low click rates be ordered. Suppose their calibrated intervals allow the extreme pair \(p_L=c,\ p_H=b\), with \(0\le c<b\le1\). The detector laws explainable by some allowed rates are exactly those explainable at \((c,b)\). To see this, for any allowed rates put \(q(r)=p_L+(p_H-p_L)(r-c)/(b-c)\). The endpoint values \(q(0),q(1)\) lie in \([0,1]\). They define a common random conversion of the incoming bit that sends the extreme click rates to the chosen rates. Composing the conversion with the detector channel reproduces the same laws. Conversely the extreme pair is itself allowed. Thus one common endpoint pair tests all detector bins, including cases with \(c=0\) or \(b=1\). [Blackwell](https://doi.org/10.1214/aoms/1177729032)
+
+For one detector event \(A\) specified before collecting data, write \(L_H\) for a lower confidence bound on \(P_H(A)\), \(U_L\) for an upper bound on \(P_L(A)\), \(b\) for an upper bound on \(p_H\), and \(c\) for a lower bound on \(p_L\). The condition \(cL_H>bU_L\) excludes the entire ordered single-bit model on the event that all four bounds hold. Use fixed sample sizes and a binomial model within each acquisition group. Four one-sided binomial bounds with error \(1/80\) give at least 95% simultaneous coverage by the union bound, without assuming independence between the four bounds. Testing additional bins or both inequality directions requires a simultaneous bound valid for the larger family. [Clopper and Pearson](https://doi.org/10.1093/biomet/26.4.404)
+
+| Synthetic acquisition | Count | Certified bound |
+| --- | --- | --- |
+| High preparation, click | \(6446/10000\) | Upper \(33/50\) |
+| Low preparation, click | \(4316/10000\) | Lower \(83/200\) |
+| High preparation, detector event | \(800/40000\) | Lower \(91/5000\) |
+| Low preparation, detector event | \(400/40000\) | Upper \(227/20000\) |
+
+The script certifies the four binomial tails at these rational bounds by exact integer arithmetic. The exclusion margin \(L_H-(b/c)U_L=31/207500\) is positive. A separate two-bin fixture is compatible at the calibrated extremes and incompatible at the nominal click rates, so calibration uncertainty can change the decision. For apparatus use, the counts must respect the fixed event, reset and common conditional response assumptions of the single-bit comparison. The table provides a synthetic rejection fixture for that protocol.
+
+Run **`python3 ch39-binary-calibration-confidence.py`** from this directory.
