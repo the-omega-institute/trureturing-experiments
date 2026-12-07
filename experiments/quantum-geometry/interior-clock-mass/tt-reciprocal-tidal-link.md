@@ -48,6 +48,29 @@ $$
 
 The maximum lies at \(u_*=1.593624260040\ldots\), the unique positive solution of \(2(1-e^{-u})=u\). Thus \(N\ge K C_* /[m(1-a)^2]\) precludes this entanglement transfer at every positive hold. For imperfect visibility, let \(E=4K/[e^2(1-a)^2]\), which bounds \(\eta\). When \(E<1\), multiply the upper bound on \(N\) by \(\min(1,|\lambda|^2/(1-E))\). This uses the two necessary inequalities \(n<\eta\) and \(n(1-\eta)<|\lambda|^2\eta\). A lower bound on the optimal tolerable \(N\) follows by inserting \(x=u_*\) in the exact positive root of \(n(1+n-\eta)=|\lambda|^2\eta\). For weak exchange and weak collective damping the two brackets agree at the displayed precision.
 
+## Maximizing the envelope at fixed damping
+
+Write \(b=1-a>0\). The logarithmic derivative of the envelope \(x^2e^{-bx}/(1-e^{-x})\) is \(H(x)-b\), where
+
+$$H(x)=\frac{2}{x}-\frac{1}{e^x-1}.$$
+
+Since \(2\sinh(x/2)>x\) for positive \(x\), we have
+
+$$H'(x)=-\frac{2}{x^2}+\frac{1}{4\sinh^2(x/2)}<-\frac{1}{x^2}.$$
+
+Also \(1/x<H(x)<2/x\), from \(e^x-1>x\) and positivity of the exponential denominator. Thus there is a unique root \(x_b\in(1/b,2/b)\) of \(H(x_b)=b\). The sign of the logarithmic derivative on either side makes \(x_b\) the unique global maximum of this envelope.
+
+Set \(u=bx\). The rescaled coefficient is \(C(a)=u_b^2e^{-u_b}/(1-e^{-u_b/b})\) at \(u_b=bx_b\). For \(a>0\), comparison with the denominator \(1-e^{-u_b}\) gives \(C(a)<C_*\). At \(a=0\) the equality case is \(x_b=u_*\). Evaluating at \(u=2\) gives \(C(a)>4/e^2\). The receiver's transfer-to-loading ratio therefore obeys \(\eta/f_a\le KC(a)/b^2\). The maximizing time for the full channel also depends on the sine and hyperbolic sine factors and the exact material loading.
+
+| \(a\) | Envelope maximum at \(x_b\) | \(C(a)\) |
+| ---: | ---: | ---: |
+| 0 | 1.5936242600 | 0.647610237892 |
+| 0.25 | 2.3323576185 | 0.589331389326 |
+| 0.50 | 3.8300160963 | 0.552326446878 |
+| 0.90 | 19.9999995878 | 0.541341134062 |
+
+The replay solves for \(u\) in \((1,2)\) and uses \(\exp(-x)\) in the stationary equation to keep the calculation finite for large \(x\). The rod benchmark below uses its own independently calculated damping fraction. [Formalization issue](https://github.com/the-omega-institute/trureturing/issues/41057)
+
 ## Reproducible benchmark
 
 Use the free-free rods of the first-pass experiment. The density is \(8570\ {\rm kg\,m^{-3}}\), sound speed is \(5000\ {\rm m\,s^{-1}}\), frequency is 18.74 kHz, length is 0.1334 m, radius is \(L/5\), and each rod has mass 2.5568 kg. Neglect transverse elastic displacement and take material quality factor \(10^7\) and \(|\lambda|=0.8\).
