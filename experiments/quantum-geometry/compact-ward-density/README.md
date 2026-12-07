@@ -142,3 +142,18 @@ The preceding finite-count certificate also bounds the distance for the true det
 A separate apparatus calibration could bound the change in each conditional detector law when running the same forced command in both preparation groups. If the calibration transfers to the record-driven trials, the high law moves by at most the two branch bounds averaged with the high click probability. For an interval of possible high click rates, the larger endpoint average is a valid comparison budget. A distance lower bound above that budget excludes the retained-bit model with the calibrated drift.
 
 Run **`python3 ch39-binary-law-projection.py`** from this directory.
+
+## Forced-command calibration for a threshold event
+
+Fix \(A=\{X>\theta\}\). At each forced command \(s\in\{0,1\}\), pair the detector readouts \(X_L,X_H\) from the two preparations. The pairing must have the correct two forced-command marginals. Applying it to the record-driven experiment also requires those marginals to equal the natural detector laws conditioned on bit \(s\), with the same response protocol and reset.
+
+For a prespecified displacement allowance \(a\ge0\), count a pair when \(X_L\le\theta\) and either \(\theta-a<X_L\) or \(|X_H-X_L|>a\). An upward crossing \(X_L\le\theta<X_H\) is counted. The resulting probability bounds the high-minus-low difference in event probabilities at the fixed command. For a fixed set of flagged trials, the bound is attained over the class of allowed shifted readings. Increase the reference by \(a\) on unflagged trials and keep flagged readings above the threshold. A point mass at \(\theta\) can cross with probability one for arbitrarily small positive \(a\). A flagged trial can contribute to the bound while its actual pair stays below the threshold.
+
+Let \(\epsilon_0,\epsilon_1\) bound the two bad-pair probabilities. Write \(0<c\le p_L\le p_H\le b\) for the click calibration. Use the low-preparation conditional laws as the reference. The high-preparation threshold probability exceeds the reference mixture by at most \((1-p_H)\epsilon_0+p_H\epsilon_1\). The reference mixture is bounded above by \((b/c)P_L(A)\). In this replay \(\epsilon_1\ge\epsilon_0\), so the largest allowed crossing budget is \((1-b)\epsilon_0+b\epsilon_1\). The robust exclusion condition is
+\[
+L_H-(b/c)U_L>(1-b)\epsilon_0+b\epsilon_1 .
+\]
+
+The preceding four synthetic count bounds still pass with one-sided error \(1/120\). Two additional synthetic groups each have zero bad pairs in 50,000 trials. The exact binomial upper bounds are \(\epsilon_0=1/10000\) and \(\epsilon_1=3/25000\). Six bounds at error \(1/120\) give at least 95% simultaneous coverage by the union bound under the fixed-size binomial model within each group. Independence between the six bounds is unnecessary. At \(b=33/50\), the crossing allowance is \(283/2500000\). The previous margin \(31/207500\) exceeds it. These counts test a directional exclusion for the specified threshold and matched-pair calibration protocol.
+
+Run **`python3 ch39-forced-command-crossing.py`** from this directory.

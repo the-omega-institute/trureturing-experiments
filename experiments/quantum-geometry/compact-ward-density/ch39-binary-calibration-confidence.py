@@ -25,7 +25,7 @@ def binomial_lower_tail(trials, cutoff, probability):
     return Q(numerator, b**trials)
 
 
-def rare_event_certificate():
+def rare_event_certificate(side_error=Q(1, 80)):
     """Certify rational click bounds and a distance margin for the fixed event."""
     high_upper, low_lower = Q(33, 50), Q(83, 200)
     event_high_lower, event_low_upper = Q(91, 5000), Q(227, 20000)
@@ -35,7 +35,6 @@ def rare_event_certificate():
         "lower high event": 1 - binomial_lower_tail(40000, 799, event_high_lower),
         "upper low event": binomial_lower_tail(40000, 400, event_low_upper),
     }
-    side_error = Q(1, 80)
     assert all(tail < side_error for tail in tails.values())
     # Cross-multiplication keeps the rejection exact over the whole box.
     margin = event_high_lower - (high_upper/low_lower)*event_low_upper
