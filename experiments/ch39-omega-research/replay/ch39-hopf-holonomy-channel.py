@@ -11,6 +11,7 @@ ONE = (1, 0, 0, 0)
 I = (0, 1, 0, 0)
 J = (0, 0, 1, 0)
 K = (0, 0, 0, 1)
+PAULI_SIGNS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 
 
 def multiply(p, q):
@@ -318,9 +319,8 @@ def certify_skew_phase_channel():
     # Compare the Pauli mixture followed by a rotation on the three Bloch axes.
     weights = (Q(23, 40), Q(7, 40), Q(7, 40), Q(3, 40))
     assert all(weight >= 0 for weight in weights) and sum(weights) == 1
-    flips = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
     diagonal = tuple(sum(weight * sign for weight, sign in zip(weights, signs))
-                     for signs in zip(*flips))
+                     for signs in zip(*PAULI_SIGNS))
     frame = ((Q(3, 5), Q(-4, 5), 0), (Q(4, 5), Q(3, 5), 0), (0, 0, 1))
     transfer = tuple(tuple(frame[i][j] * diagonal[j] for j in range(3)) for i in range(3))
     assert transfer == ((Q(3, 10), Q(-2, 5), 0), (Q(2, 5), Q(3, 10), 0),
@@ -396,13 +396,72 @@ def certify_rational_phase_preparation():
         assert mean == tuple(c * component + bias for component, bias in zip(ray, target))
     print("five rational Hopf phases: 20 rays, c =", c, "skew =", skew,
           "Bell partial-transpose minima =", Q(1, 25), Q(-4, 75))
+    return c, skew, scaled_length
+
+
+def werner_pauli_coupling(weights, difference_probability):
+    """Joint Pauli weights with equal probabilities for the three nonzero differences."""
+    identity, transverse, _, axial = weights
+    r = difference_probability
+    iz = max(0, r - transverse)
+    ix = max(0, (r + iz - axial) / 2)
+    xy, xz = r / 2 - iz, r / 2 - ix
+    return (
+        (identity - 2*ix - iz, ix, ix, iz),
+        (ix, transverse - r + iz, xy, xz),
+        (ix, xy, transverse - r + iz, xz),
+        (iz, xz, xz, axial - r - iz + 2*ix),
+    )
+
+
+def certify_werner_pair(c, skew, length):
+    weights = ((1+c+2*length)/4, (1-c)/4, (1-c)/4, (1+c-2*length)/4)
+    assert min(weights) >= 0 and sum(weights) == 1
+    frame = ((c/length, -skew/length, 0), (skew/length, c/length, 0), (0, 0, 1))
+    rotations = tuple(
+        tuple(tuple(entry * sign for entry, sign in zip(row, signs)) for row in frame)
+        for signs in PAULI_SIGNS
+    )
+    local_transfer = tuple(tuple(
+        sum(weight * rotation[i][j] for weight, rotation in zip(weights, rotations))
+        for j in range(3)) for i in range(3))
+    assert local_transfer == ((c, -skew, 0), (skew, c, 0), (0, 0, c))
+    max_difference = min(Q(1, 3), weights[2] + weights[3])
+    pair_products = tuple(
+        tuple(matmul(left, tuple(zip(*right))) for right in rotations)
+        for left in rotations
+    )
+    for t, expected_chsh in ((Q(-1, 15), Q(14, 75)), (Q(0), Q(0)),
+                             (Q(3, 4), Q(21, 10)), (Q(1), Q(14, 5))):
+        r = (1-t)/4
+        coupling = werner_pauli_coupling(weights, r)
+        assert 0 <= r <= max_difference
+        assert min(min(row) for row in coupling) >= 0
+        assert tuple(map(sum, coupling)) == tuple(map(sum, zip(*coupling))) == weights
+
+        # The input singlet has correlation matrix -I. Each branch gives -R_i R_j^T.
+        correlation = tuple(tuple(
+            -sum(coupling[i][j] * pair_products[i][j][axis][other]
+                 for i in range(4) for j in range(4))
+            for other in range(3)) for axis in range(3))
+        assert correlation == ((-t, 0, 0), (0, -t, 0), (0, 0, -t))
+        chsh = abs(-Q(6, 5)*correlation[0][0] - Q(8, 5)*correlation[1][1])
+        assert chsh == expected_chsh
+        print("two-cell singlet: Werner parameter =", t, "CHSH (rational settings) =", chsh)
+
+    assert 1 - 4*max_difference == Q(-1, 15)
+    assert sum(weights[2:]) == Q(4, 15)
+    assert werner_pauli_coupling(weights, Q(4, 15)) == tuple(
+        tuple(Q(value, 150) for value in row)
+        for row in ((30, 20, 20, 13), (20, 0, 7, 0), (20, 7, 0, 0), (13, 0, 0, 0))
+    )
 
 
 def main():
     certify_signed_rotor_controls()
     certify_independent_purity()
     certify_skew_phase_channel()
-    certify_rational_phase_preparation()
+    certify_werner_pair(*certify_rational_phase_preparation())
     triangle = ((5,0,0,0), (3,4,0,0), (3,0,4,0))
     h, spectrum = certify(triangle, Q(15,17), Q(15,17))
     assert hopf(act(h, ONE)) == I
