@@ -56,9 +56,51 @@ Besides the diagonal phase \(-ik\Delta\), the large terms form the real skew pai
 
 On the middle interval \(\delta=k^{-1/3}\), the previous scaling bounds the additional pressure entry by \(C k^{1/3}\) as well. Its time-integrated norm is uniformly bounded. Thus the full transfer is bounded by \(C(1+k)^P\) uniformly throughout any bounded allowed set of scaled pressures, including the critical discriminant. When the coefficients are held fixed at the crossing, the rescaled dispersion is \(z^3+\sigma^2 z+i\beta FD=0\). The transfer estimate uses the time-varying detuning and applies on both sides of that frozen threshold. The extension still concerns the time-dependent three-amplitude system. [Pressure cutoff](https://github.com/the-omega-institute/trureturing-experiments/tree/a124c10149dc351a78dab8fe208b60d9dc7ca750/experiments/quantum-geometry/cold-pressure)
 
+## Uniform transfer without tying pressure to wave number
+
+Use the same compact time slab, real simple detuning \(|\Delta(t)|\ge c|t|\), and bounded \(\Delta',F',D'\) with \(D\) bounded away from zero. Let \(q(t)\) be real, bounded and continuously differentiable. Assume either \(|q'|\le C|q|\) or finitely many monotonic pieces of \(q^2\). For \(0\le\epsilon\le\epsilon_0\) and a positive integer \(k\), consider
+\[
+ \dot s=-ik\Delta s+\beta d,\qquad
+ \dot\nu=ikF s +\epsilon^2 q^2 k^2 d/D,\qquad
+ \dot d=-D\nu .
+\]
+The other coefficients are fixed. Negative wave numbers are obtained by conjugacy.
+
+For \(|t|\ge\delta=k^{-1/3}\) use \(M=(1+\epsilon^2 q^2 k^2)^{1/2}\), \(W=\Delta\nu+F s\), \(Z_1=DW/M\), and \(Z_2=\Delta d\). These are the same outer variables as on the cold pressure scale, with the full pressure weight. Their large terms are the scalar skew phase and the acoustic pair \(+M Z_2,-M Z_1\). The remainder is bounded by \(C(1+|t|^{-1})+|\dot M/M|\). Under the relative derivative hypothesis the last term is uniformly bounded. Under the monotonicity hypothesis its integral is \(O(1+\log k)\), since \(1\le M\le C(1+k)\). The inverse variables use \(d=Z_2/\Delta\) and \(\nu=(M Z_1/D-Fs)/\Delta\), whose worst original-norm cost is \(O(k^{4/3})\) on these intervals. Both outside transfers therefore have a uniform polynomial bound.
+
+On the central interval use \(\kappa=k^{1/3}\), \(\Lambda=(\kappa^2+\epsilon^2 q^2 k^2)^{1/2}\) and the variables \(Y_1=D\nu/\kappa^2\), \(Y_2=\Lambda d/\kappa^2\). Directly,
+\[
+ \begin{split}
+ \dot s&=-ik\Delta s+\beta\frac{\kappa^2}{\Lambda}Y_2,\\
+ \dot Y_1&=\frac{\dot D}{D}Y_1+i\kappa DF s+
+                    \left(\Lambda-\frac{\kappa^2}{\Lambda}\right)Y_2,\\
+ \dot Y_2&=\frac{\dot\Lambda}{\Lambda}Y_2-\Lambda Y_1 .
+ \end{split}
+\]
+The acoustic pair with frequency \(\Lambda\) contributes zero to the energy derivative. The remaining terms have size \(O(\kappa)+|\dot\Lambda/\Lambda|\), using \(\Lambda\ge\kappa\). The length of the central interval is \(2/\kappa\). The logarithmic derivative is either uniformly bounded or has integral \(O(1+\log k)\) by the same monotonicity argument. The transformation and inverse have polynomial bounds, since \(\kappa\le\Lambda\le C(1+k)\). Thus for all pairs of times \(t,u\), the exact unscaled transfer \(S_\epsilon(t,u;k)\) satisfies
+\[
+ \|S_\epsilon(t,u;k)\|\le C(1+k)^P
+\]
+with constants independent of \(\epsilon\). Bounded and zero wave numbers follow from the ordinary finite-time ODE estimate.
+
+## A rate for the normal-form cold limit
+
+The pressure-supported and cold mode generators differ only by the velocity–density entry of size at most \(C\epsilon^2 k^2\). The Duhamel identity for the difference of transfers, with the uniform estimates on both sides of the perturbation, gives
+\[
+ \|S_\epsilon(t,u;k)-S_0(t,u;k)\|
+     \le C\epsilon^2(1+k)^{2P+2}.
+\]
+The same difference has bound \(2C(1+k)^P\). Interpolating these two positive bounds yields, for \(0\le\theta\le1\),
+\[
+ \|[S_\epsilon(t,u)-S_0(t,u)]\,v\|_{H^r}
+     \le C_\theta\,\epsilon^{2\theta}
+          \|v\|_{H^{\,r+P+\theta(P+2)}} .
+\]
+Thus the time-only model has a quantitative cold limit with finite derivative loss for each positive rate exponent in this range. At the baseline loss \(P\), each fixed \(H^{r+P}\) datum also converges strongly, uniformly in the two times. Indeed each fixed mode converges uniformly by the mode estimate and the uniform baseline bound controls the Fourier tail. The estimate compares exact dynamics of the three amplitudes. Controlling spatial coefficients and all subsidiary rows in the constrained fluid–gravity system remains open.
+
 ## Replay
 
-The rational checks verify the exact cancellation and norm-scale exponents in a constant-coupling fixture. The transfer calculation integrates all three basis columns for \(\Delta(t)=t\), \(\beta=-1\), \(F=D=1\). A doubled resolution checks the numerical Frobenius norm of the transfer on a fixed interval. The pressure replay also checks the exact outer transformation and compares transfer norms at critical and higher scaled pressure. The analytic estimates give the uniform bound.
+The rational checks verify the exact cancellation and norm-scale exponents in a constant-coupling fixture. The transfer calculation integrates all three basis columns for \(\Delta(t)=t\), \(\beta=-1\), \(F=D=1\). A doubled resolution checks the numerical Frobenius norm of the transfer on a fixed interval. The pressure replay also checks the exact outer transformation and compares transfer norms at critical and higher scaled pressure. The full-pressure replay checks a central skew fixture and the quadratic transfer convergence at three fixed modes. The analytic estimates supply uniform control over wave number.
 
 ~~~sh
 python3 -B ch39-drift-crossing.py

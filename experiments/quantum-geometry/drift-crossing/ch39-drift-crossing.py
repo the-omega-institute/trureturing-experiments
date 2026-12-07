@@ -92,6 +92,27 @@ def check_pressure_transformation():
         assert z2_direct == z2_transformed
 
 
+def check_full_pressure_middle():
+    # k=1, epsilon*q=3/4 gives an exact central acoustic weight Lambda=5/4.
+    pressure = F(3, 4)
+    weight = F(5, 4)
+    assert weight**2 == 1 + pressure**2
+    assert pressure**2 / weight == weight - 1 / weight
+    assert 1 / weight <= 1
+
+
+def transfer_difference(wave_number, epsilon):
+    steps = 64 * wave_number
+    # Existing scaled pressure variable converts exactly to the epsilon^2*k^2 row.
+    scaled = epsilon * wave_number ** (2 / 3)
+    return sqrt(sum(
+        abs(warm - cold)**2
+        for column in range(3)
+        for warm, cold in zip(integrate_column(wave_number, steps, column, scaled),
+                              integrate_column(wave_number, steps, column, 0))
+    ))
+
+
 if __name__ == "__main__":
     check_cancellation()
     print("Exact transformation cancels both order-k terms in the W row.")
@@ -111,3 +132,10 @@ if __name__ == "__main__":
         fine = transfer_norm(wave_number, 64 * wave_number, scaled_pressure)
         assert abs(coarse - fine) <= 2e-6 * max(1, fine)
         print(f"scaled pressure={scaled_pressure:.6f}  transfer Frobenius norm={fine:.6f}")
+
+    check_full_pressure_middle()
+    for wave_number in (8, 27, 64):
+        first = transfer_difference(wave_number, 1 / 64)
+        second = transfer_difference(wave_number, 1 / 128)
+        assert 3.6 <= first / second <= 4.4
+        print(f"k={wave_number:3d}  vanishing-pressure norm ratio={first / second:.6f}")
