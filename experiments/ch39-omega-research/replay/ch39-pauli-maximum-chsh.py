@@ -225,6 +225,29 @@ def check_setting_dependence():
     print(f"one setting changes the joint law: CHSH {common_score} to {common_score + deficit}, "
           f"strict crossing above joint-table TV {crossing * table_tv}")
 
+    cut_bound = sine**2 * intervals[x][0]
+    for denominator in range(1, 9):
+        for numerator in range(denominator + 1):
+            mixture = Fraction(numerator, denominator)
+            changed_table = tuple(tuple((1 - mixture) * high + mixture * low
+                                        for high, low in zip(high_row, low_row))
+                                  for high_row, low_row in zip(high_table, low_table))
+            changed_p, changed_r, changed_q = coupling["marginals"](changed_table)
+            assert (changed_p, changed_r) == (p, r)
+            changed_z = expectations(changed_q)
+            changed_correlation = cosine**2 * changed_z[y] + sine**2 * changed_z[x]
+            observed_contrast = changed_correlation - cosine**2 * e00
+            inferred_tv = max(0, cut_bound - observed_contrast) / (2 * cosine**2)
+            assert inferred_tv == mixture * table_tv
+    contrast = cut_bound - deficit / 2
+    marginal_tv_error = Fraction(1, 50)
+    correlation_error = Fraction(1, 100)
+    allowance = 2 * sine**2 * marginal_tv_error + (1 + cosine**2) * correlation_error
+    calibrated_bound = max(0, cut_bound - contrast - allowance) / (2 * cosine**2)
+    assert calibrated_bound == Fraction(8753, 35200) < table_tv / 2
+    print(f"two-correlation drift bound is sharp along the mixture, "
+          f"midpoint lower bound with calibration error {calibrated_bound}")
+
 
 def check_xor_drift():
     """The unique lifts of a Bell-output line have larger TV distances."""
