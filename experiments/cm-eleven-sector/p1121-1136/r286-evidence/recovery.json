@@ -1,0 +1,27 @@
+{
+  "session": "eb6bdf81-79aa-4d62-9ec8-785954e23683",
+  "task": "136de6f0-7baa-4ea4-8d05-c56347d0c8cc",
+  "event": "98d8db54-db11-463a-a052-ab7a50eeb6fe",
+  "model": "unknown",
+  "original_tool_handles": {
+    "science": 99580,
+    "book_check": 20209,
+    "science_join_cell": "19"
+  },
+  "expected_same_question_recovery": "Join original jobs; consume per-carrier receipts; never repeat completed kernels.",
+  "status": "complete-original-jobs-joined",
+  "notes": "../notes-r286.md",
+  "sole_core_worktree": "/Users/macstudio/omega/rh-ar-wt-rh11-books-unification-rh",
+  "owned_material_policy": {
+    "unique_math_sources_receipts_and_notes": "retain until immutable experiments archive readback and bilingual book acceptance; then keep the canonical archive and remove redundant local temporary copies",
+    "coefficient_npz": "active original fourth-power input; after completion retain only until archived receipts/source are reconciled or explicit recovery no longer needs it",
+    "rounded_matrix": "exactly one live native carrier; original producer deletes after verification",
+    "native_binaries": "first-square binary already removed after original stage exit and no-open-file check; fourth-power binary removed after final native exit",
+    "book_checkout": "protect original check inputs until its real terminal receipt; reuse sole core for next atomic publication"
+  },
+  "active_owned_jobs": [],
+  "handoff": "handoff.json",
+  "science_original_exit": 0,
+  "book_original_exit": 0,
+  "research_guard": "pass"
+}

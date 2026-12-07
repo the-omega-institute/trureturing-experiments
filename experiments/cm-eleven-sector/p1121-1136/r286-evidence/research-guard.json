@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "unchanged_manuscripts": 434,
+  "original_book_check_exit": 0,
+  "original_science_exit": 0,
+  "complete_carriers": 16,
+  "complete_rows": 90112,
+  "diagnostics_assertions": 31340,
+  "old_complete_row_audit_assertions": 180337,
+  "new_complete_row_audit_assertions": 180337,
+  "note_sha256": "ef99531972759e7d5d47a1e710f30f740821252b74a644f27f7d6cf5166590db",
+  "source_sha256": "ce9d4ac1c48e7353505413e48b120cffcdc2d4d631ff56962bc20cf474bc7592",
+  "new_Lean_claims": 0,
+  "comparison_only": true,
+  "original_pairs_unchanged": 1119,
+  "original_interval_conclusions_unchanged": 90
+}

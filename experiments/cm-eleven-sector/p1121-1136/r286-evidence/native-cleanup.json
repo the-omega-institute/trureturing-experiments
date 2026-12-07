@@ -1,0 +1,39 @@
+{
+  "status": "completed_native_temporaries_removed",
+  "deleted": [
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r286-evidence/r286-fourth-power",
+      "sha256": "2cb521aaf743366ac8c42ad804d2a5f6a910a3f77372425989d97f3a697632a8",
+      "bytes": 39904,
+      "original_producer_exit": 0,
+      "no_open_file": true,
+      "removed": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r286-evidence/original-book-stack.txt",
+      "sha256": "a44053caee9e2a3923bf4480cccb7689d28bdf08ae21fae6f065528244368c03",
+      "bytes": 72295,
+      "purpose": "completed one-time nonmutating original-check observation",
+      "recorded_boundary": "Python poll while waiting for local exact-SHA git show; no root cause inferred",
+      "removed": true
+    }
+  ],
+  "remaining_rounded_matrices": 0,
+  "coefficient_input_preserved": {
+    "path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r286-evidence/r286-coefficients.npz",
+    "bytes": 15860582,
+    "sha256": "649bbcf8854d61efd028be756d6a1c4bc65cd8d460d21babb3f8f5375455b5f4",
+    "reason": "original source-bound input protected until experiments archive/readback and next bilingual publication acceptance"
+  },
+  "no_other_owner_material_touched": true,
+  "observed_unix": 1796602502.340277,
+  "own_completed_python_cache_removed": [
+    {
+      "name": "affine-weight-certificate.cpython-312.pyc",
+      "sha256": "43486a5d54005443861aff0e0303bcebb95ed38a0b6025ae7958696a04b10edd",
+      "bytes": 13298
+    }
+  ],
+  "extra_worktrees_created": 0,
+  "sole_core_worktree_retained_for": "R287 immutable archive and bilingual publication"
+}

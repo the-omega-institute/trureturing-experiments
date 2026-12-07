@@ -1,0 +1,17 @@
+{
+  "status": "draft-only",
+  "files": {
+    "affine-proof-zh.txt": {
+      "lines": 70,
+      "sha256": "ae74308e307462bb9441566cf99c43d13b23d9e96f5555293e1cfadb9c5c2c7a"
+    },
+    "affine-proof-en.txt": {
+      "lines": 70,
+      "sha256": "93ee9f7c8d7e10568bf8bd8ebf0655b414f697c0d9a2837fb35036d98fd8dce1"
+    }
+  },
+  "all_math_aligned": true,
+  "book_files_edited": false,
+  "not_publication_acceptance": true,
+  "general_rational_inputs_require_full_positive_denominator_clearing": true
+}

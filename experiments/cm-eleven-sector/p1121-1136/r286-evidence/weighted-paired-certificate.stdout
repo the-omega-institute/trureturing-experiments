@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "minimum_carrier": 1123,
+  "band_matching": "23767304678673/2048000000000",
+  "band_floor": "319657395627133/43008000000000",
+  "unit_paired_minimum_carrier": 1131,
+  "unit_paired_band_floor": "29569493298043/4300800000000",
+  "original_minimum_carrier": 1131,
+  "original_band_floor": "59121358080461/8601600000000",
+  "improvement_over_unit_band": "1141069649843/2048000000000",
+  "improvement_over_original_band": "286316728867/512000000000",
+  "weighted_witness_strict_improvements": 16,
+  "complete_rows": 90112,
+  "source_receipts_sha256": "de63d66b88b944be68ee52489e34ea8668fc7548c3248afdd92a98f2e7c024ce",
+  "source_sha256": "69d951ed3f30ebc4bb30c453549273afb5d9228502e159db3e13e3a092aa11e3",
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "no_additional_full_matrix_product": true,
+  "extra_diagonal_product_pass": true
+}

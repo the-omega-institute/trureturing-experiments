@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "rational_radius_cases": 11768,
+  "integer_leastness_cases": 560,
+  "exact_assertions": 31340,
+  "independent_coordinate": "w=1+t(v-min(v)); strict t>-1/(max(v)-min(v))",
+  "singleton_boundaries_retained": true,
+  "signed_affine_coefficients_required": true,
+  "full_all_weight_equivalence_refuted": true,
+  "Lean_verified": false,
+  "source_sha256": "cf1f6e28a5f4e6108122cfb21d530228a99a08f783dbeba58ee284f90a7001de",
+  "producer_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367"
+}
