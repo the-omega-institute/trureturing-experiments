@@ -6,6 +6,8 @@
 
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
 
+第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)

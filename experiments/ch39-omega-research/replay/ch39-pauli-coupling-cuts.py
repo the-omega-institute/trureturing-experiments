@@ -66,11 +66,17 @@ def certify_cut_predicate(bases):
     for total in range(1, 10):
         counts = tuple(probability_counts(total))
         for p in counts:
+            grid_minimum = total
             for q in counts:
                 primal = primal_feasible(p, q, bases)
                 assert primal == cut_feasible(p, q, total), (total, p, q)
                 checked += 1
                 feasible += primal
+                if primal and total % 4 == 0:
+                    grid_minimum = min(grid_minimum, max(0, max(q) - total // 2))
+            if total % 4 == 0:
+                # These grids can realize the optimal star with integer edge weights.
+                assert grid_minimum == max(0, 2*max(p) - 3*total // 2), (total, p)
     assert (checked, feasible) == (101958, 24860)
     print(f"Pauli cuts: {checked} grid pairs, {feasible} feasible, denominator 1 through 9")
 
@@ -97,10 +103,47 @@ def certify_separable_control(bases):
           f"white noise = {residual}; minimum Werner parameter = {min_werner}")
 
 
+def certify_minimum_negativity(bases):
+    checked = separable = 0
+    for counts in probability_counts(24):
+        p = tuple(Fraction(value, 24) for value in counts)
+        center = max(range(4), key=p.__getitem__)
+        largest = p[center]
+        off_diagonal_mass = min(Fraction(1, 4), 1 - largest)
+        table = [[Fraction(0) for _ in p] for _ in p]
+        if largest < 1:
+            for label in range(4):
+                if label != center:
+                    edge = off_diagonal_mass * p[label] / (1 - largest)
+                    table[center][label] = table[label][center] = edge
+        for label in range(4):
+            table[label][label] = p[label] - sum(table[label])
+        assert all(entry >= 0 for row in table for entry in row)
+        assert tuple(map(sum, table)) == tuple(map(sum, zip(*table))) == p
+        q = tuple(sum(table[i][i ^ k] for i in range(4)) for k in range(4))
+        assert primal_feasible(p, q, bases) and sum(q) == 1
+        # For the singlet-labelled order, the two partial-transpose blocks
+        # have diagonal (q_X+q_Y)/2 or (q_I+q_Z)/2 and the opposite difference.
+        block_xy = (q[1] + q[2]) / 2
+        block_iz = (q[0] + q[3]) / 2
+        split_iz = (q[3] - q[0]) / 2
+        split_xy = (q[2] - q[1]) / 2
+        spectrum = (block_xy + split_iz, block_xy - split_iz,
+                    block_iz + split_xy, block_iz - split_xy)
+        assert sorted(spectrum) == sorted(Fraction(1, 2) - weight for weight in q)
+        negativity = sum(-value for value in spectrum if value < 0)
+        assert negativity == max(0, 2*largest - Fraction(3, 2)), p
+        checked += 1
+        separable += negativity == 0
+    assert (checked, separable) == (2925, 2701)
+    print(f"minimum Bell negativity: {checked} exact marginals, {separable} reach zero")
+
+
 def main():
     bases = tuple(active_bases())
     certify_separable_control(bases)
     certify_cut_predicate(bases)
+    certify_minimum_negativity(bases)
 
 
 if __name__ == "__main__":
