@@ -69,3 +69,17 @@ Both offsets vanish under \(D\). Conversely, when \(B>0\) assign \(e_{pr}=pr\,\e
 The replay checks reversal at \(R=40\), the exact early-time zero at \(u=-9/8\), and a nonzero finite-radius response at \(u=0\), where the leading far-field coefficient vanishes. It then uses a template normalized to unit signed response and unequal rational bounds to obtain the gain interval \([551/1200,889/1200]\), with witnesses at both endpoints. An unreceived ensemble label has equal scalar means across the rows, so it gives \(D(X)=0\) under the same local device and response kernel. A joint preparation–orientation disturbance proportional to \(pr\) has the same sign pattern as the signal. Independent controls must bound that disturbance to infer a gravitational gain. The replay prescribes the stress response and uses simulated detector values.
 
 Run **`python3 ch39-signed-rotation-contrast.py`** from this directory.
+
+## Gain with time-dependent drift
+
+Use the signed four-cell contrast divided by four at each of several pulse phases. Let \(y_i\) be this reduced measurement, \(x_i\) its independently specified template for unit gain, \(t_i\) the registered drift time, and \(b_i\) the sum of the four absolute error bounds divided by four. Suppose \(y_i=gx_i+d(t_i)+e_i\), with \(|e_i|\le b_i\) and one common drift satisfying \(|d(s)-d(t)|\le L|s-t|\) for a calibrated \(L\ge0\). Then the exact feasible gain set is given by
+\[
+\big|(y_i-y_j)-g(x_i-x_j)\big|\le b_i+b_j+L|t_i-t_j|\quad\text{for every }i,j .
+\]
+The forward implication adds the two residual budgets and the drift bound. For the converse put \(r_i=y_i-gx_i\) and choose \(d(t)=\max_j(r_j-b_j-L|t-t_j|)\). The cone based at \(t_i\) gives \(d(t_i)\ge r_i-b_i\), and the pairwise inequalities give \(d(t_i)\le r_i+b_i\). Every cone and their maximum have Lipschitz constant at most \(L\). Coincident observations give a constraint with zero drift allowance. This is a real-interval Lipschitz selection applied to the reduced measurements. [Shvartsman, Proposition 2.9](https://arxiv.org/abs/2306.14042)
+
+At \(R=40\) the retarded times \(-9/8,\ 1/8,\ 11/8\) have equal spacing and sample three phases of the compact profile. Its extra transverse delay lies in \([0,1/(R-1)]\), so the early and late tide are exactly zero throughout the finite difference stencil. The middle tide is nonzero and reverses with the source orientation. Normalize that model template to \(x=(0,1,0)\) for the synthetic inference fixture, and use \(t=(0,1,2)\) with one drift unit per phase interval in this fixture. The readings \(y=(1,4,2)\), bounds \((1/10,1/5,3/10)\), and \(L=1/2\) yield \([11/5,3]\). The replay reconstructs compatible four-cell readings at both endpoints. Zero gain becomes compatible exactly when the assumed drift bound reaches \(27/10\). A single window leaves every gain feasible, and conflicting readings of the same template at the same time can exclude every gain.
+
+In a device, the time used for drift must come from the actual acquisition sequence. A repeated pulse phase does not guarantee identical apparatus conditions. The raw four settings must be registered to that phase and their acquisition skew accounted for in the error bounds. Before using the test, a matched control or other independent calibration must bound the nuisance in the alternating contrast over the signal window. The simulated zeros arise from the specified compact retarded source.
+
+Run **`python3 ch39-tidal-gain-with-drift.py`** from this directory.
