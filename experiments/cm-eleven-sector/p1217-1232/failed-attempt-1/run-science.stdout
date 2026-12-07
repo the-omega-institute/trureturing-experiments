@@ -1,0 +1,12 @@
+Starting coefficients
+{"source": "r307-coefficients.py", "source_sha256": "8da2bba5963df0040240caba767475904c3685665976d0bf04e3fd5a118b2383", "exit_code": 0, "seconds": 23.602352499961853, "stdout_sha256": "ae5e7b083ba00396d720a7178092e1bf6e48e4d341c9b32702bf32c0194debe8", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+Starting square-check
+{"source": "r307-square-check.py", "source_sha256": "de333929f5a101e816f5c2c478aae69b9af62b64a50296eb675c551c0031de7e", "exit_code": 1, "seconds": 1.2125019589439034, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "fd5e6123117e6ae1b2213e0f6eff5e2ca515157fea5022996f511aba126b4f59"}
+Traceback (most recent call last):
+  File "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-square-check.py", line 130, in <module>
+    main()
+  File "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-square-check.py", line 60, in main
+    assert result.returncode == 0 and not result.stderr, result.returncode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2
+

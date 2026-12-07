@@ -1,0 +1,4 @@
+Starting square-check
+{"source": "r307-square-check.py", "source_sha256": "de333929f5a101e816f5c2c478aae69b9af62b64a50296eb675c551c0031de7e", "exit_code": 0, "seconds": 127.53445966588333, "stdout_sha256": "841947cbeb0642e73719b478e0011fff8ec9753313219e297a5e2d6c86fd0191", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+Starting fourth-check
+{"source": "r307-fourth-check.py", "source_sha256": "58f1efc19641e4fa706616fd8028235e481a1d266bfb37f7d16bede8b9ffaaa4", "exit_code": 0, "seconds": 1336.817465041997, "stdout_sha256": "d649b84a6c624d7754b139847da03e40a434c4dc5698f5b9269b63049259c852", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}

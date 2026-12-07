@@ -1,0 +1,62 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "command": [
+        "xcrun",
+        "clang++",
+        "-O3",
+        "-std=c++17",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-block-square.cpp",
+        "-o",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-block-square"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 46.65393954096362,
+      "source_sha256": "ba7d8526c54c716317b517808bf7ecba45d654fb270730f6c7e9121dd119e328",
+      "binary_sha256": "282fadc91c6d4e4dff2d31abbd2a87fbf514fc95deefe474c8c248390894711a"
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang++",
+        "-O3",
+        "-std=c++17",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-fourth-power.cpp",
+        "-o",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-fourth-power"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 21.15901191602461,
+      "source_sha256": "e0a587badb980096dafc74d45d5ffa4886f15658d120fd393e638dd196d94699",
+      "binary_sha256": "996a349daa8bfdf90173a53267540b746b70486d77102298e4c09807f0d78c55"
+    },
+    {
+      "source": "r307-square-check.py",
+      "source_sha256": "de333929f5a101e816f5c2c478aae69b9af62b64a50296eb675c551c0031de7e",
+      "exit_code": 0,
+      "seconds": 127.53445966588333,
+      "stdout_sha256": "841947cbeb0642e73719b478e0011fff8ec9753313219e297a5e2d6c86fd0191",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "r307-fourth-check.py",
+      "source_sha256": "58f1efc19641e4fa706616fd8028235e481a1d266bfb37f7d16bede8b9ffaaa4",
+      "exit_code": 0,
+      "seconds": 1336.817465041997,
+      "stdout_sha256": "d649b84a6c624d7754b139847da03e40a434c4dc5698f5b9269b63049259c852",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "seconds": 1532.5858661669772,
+  "max_child_rss_bytes": 601047040,
+  "exit_code": 0
+}

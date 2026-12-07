@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-square-check.py", line 130, in <module>
+    main()
+  File "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/r307-square-check.py", line 60, in main
+    assert result.returncode == 0 and not result.stderr, result.returncode
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2

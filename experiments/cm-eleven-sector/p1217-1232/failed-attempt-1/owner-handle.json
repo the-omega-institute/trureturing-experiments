@@ -1,0 +1,8 @@
+{
+  "pid": 78534,
+  "started_unix": 1796657001.1403258,
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r307-evidence/own-science.py"
+  ]
+}

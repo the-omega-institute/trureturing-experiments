@@ -1,0 +1,16 @@
+{
+  "status": "retained-successful-input",
+  "coefficient_sha256": "b9678623399e716a9cd62a8471794a7fefc1f484f97d7dba263a82a6c8aa31bf",
+  "producer_sha256": "8da2bba5963df0040240caba767475904c3685665976d0bf04e3fd5a118b2383",
+  "producer_exit_code": 0,
+  "original_terminal_sha256": "3e69550aeab8f62dad08e9a2feb7adccebedc11d2937672a416a39dc3d714b57",
+  "original_failed_exit_code": 1,
+  "helper_failure_exit_code": 2,
+  "first_diagnostic": "square-check.py:60 AssertionError: 2; native helper retained the previous carrier bounds",
+  "repair": "Only change both native carrier admission bounds to1217..1232; reuse successfully generated identical coefficient input.",
+  "array_sha256": {
+    "qr": "fd3422b8a43e17d6f0cf8dd2d9fcb207b5222f9924fb683c99d49fc366420074",
+    "qi": "dfd9be2fb73e1a9f8f2eb3d8b20e24a9e07b6484c8a15101aa532722926fe569",
+    "carriers": "4d0884baeb444dcd62acb52af1805f5e4f69c55dde6c2c9ad34cac4ddf8728a5"
+  }
+}
