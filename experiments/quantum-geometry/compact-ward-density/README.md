@@ -173,3 +173,22 @@ For a continuum nonzero check at a finite radius, write \(C_m\) for the pointwis
 For a strict event \(Z>\theta\), the jitter allowance gives the preceding crossing strip \(\theta-a<Z_{\rm nominal}\le\theta\). The replay checks an upward crossing inside the strip and probes both sides of its open endpoint. A probability bound on crossings requires separate evidence about the distribution of nominal scores in the strip and the rate of timing faults.
 
 Run **`python3 ch39-retarded-tidal-jitter.py`** from this directory.
+
+## Continuum certificate for a shared time shift at \(R=40\)
+
+For the same source and taps, put \(Z(h)=\sum_iw_i J_{40}(u_i+h)\) for one shift \(h\) shared by every source point and every tap. The continuum values satisfy
+\[
+97.932333828348<Z(0)<97.932333828350,\qquad
+276.02<Z'(h)<276.04\quad (|h|\le10^{-6}).
+\]
+Thus the signed score changes by at most \(0.00027604\). A constant delay \(+\Delta\) corresponds to \(h=-\Delta\). Since the phase slope is strictly positive throughout the certified interval, a positive common delay lowers the score by at least \(276.02\Delta\). Starting at or below a strict upper threshold, that delay alone cannot produce an upward crossing. The bound uses the cancellation between signed tap derivatives and applies to this common shift. Spatially varying delays and separately shifted taps have the derivative-envelope bound above.
+
+Write \(a=R-x_1\), \(r=x_2^2+x_3^2\), and \(s=r/a^2\). The extra retardation is \(\delta=a(\sqrt{1+s}-1)\), and the distance factor is \(R/d=(R/a)(1+s)^{-1/2}\). Every source time argument for these shifted taps stays inside the polynomial bump. Taylor expansion of its temporal factors in \(-\delta\) is therefore finite and exact. For each retardation power \(k\), use the identity
+\[
+\frac{R\delta^k}{d}=R a^{k-1}\sum_{j=0}^k(-1)^{k-j}\binom{k}{j}(1+s)^{(j-1)/2}.
+\]
+Truncate the binomial series after \(s^{16}\). The series of every term has successive absolute-term ratio at most \(s_{\max}=2/39^2\) from the first omitted term onward. Hence the absolute remainder is bounded by the first omitted term at \(s_{\max}\) divided by \(1-s_{\max}\), with the prefactors bounded over the cube. The combined series begins at \(s^k\). For each retained \(s^n\), expand \(a^{-p}=R^{-p}(1-x_1/R)^{-p}\), where \(p=2n+1-k\). Truncate after degree \(14\) in \(x_1/R\). At that cutoff the first omitted coefficient is \(\binom{p+14}{15}\), and the subsequent absolute-term ratios at \(|x_1|\le 1\) are bounded by \((p+15)/(16R)\). The resulting remainder uses a second geometric bound.
+
+The retained terms are polynomials in the three source coordinates. Integrate their products with the spatial bumps exactly, moving spatial derivatives to monomials by integration by parts. Bump moments follow the beta-integral recurrence. For the kernel remainders, bound each other factor by the absolute sum of its polynomial coefficients on the relevant argument interval. This gives a uniform error bound for the signed score and its first derivative. The integrated polynomial gives the derivative variation on \(|h|\le10^{-6}\) by an exact Taylor sum at \(h=0\). All interval comparisons use rational arithmetic. The printed decimal approximations of the centers and error radii summarize those comparisons.
+
+Run **`python3 ch39-retarded-continuum-certificate.py`** from this directory.
