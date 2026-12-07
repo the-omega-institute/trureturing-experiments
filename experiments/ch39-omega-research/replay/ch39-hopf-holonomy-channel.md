@@ -111,6 +111,19 @@ python3 -B experiments/ch39-omega-research/replay/ch39-pauli-coupling-reconstruc
 若三个输入的公共分母为 $D$，切割约束在确定性顶点上的松弛为 $0$ 或 $2$，单纯形约束为 $0$ 或 $1$。计算保持切割松弛在 $1/D$ 的整数倍上，输出可用分母 $2D$。若每个 $D(s_k+t_k+u_k)$ 都为偶数，计算保持切割松弛在 $2/D$ 的整数倍上，输出可用分母 $D$。当 $p=r=q=(1/2,1/2,0,0)$ 时，联合表的四个正格均为 $1/4$，所以加倍分母是必要的。
 
 
+### 固定两侧边缘的最小 CHSH 值
+
+在预制共享单态模型中，记两侧三个非平凡特征的期望为 $x_k,y_k$。可达异或特征期望 $z_k$ 位于区间 $[|x_k+y_k|-1,1-|x_k-y_k|]$。令 $A_k=\max(0,|x_k|+|y_k|-1)$。每个区间距零最近点的绝对值是 $A_k$，而三个最近点同时落在 Bell 单纯形中，故同一张联合表可以使三轴的绝对相关同时最小。[切割与符号证明](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7476654535)
+
+根据 Horodecki 判据，对无迹二值自旋测量，先优化四个测量方向，再在具有指定边缘的联合律中求最小，得到 $2\sqrt{A_{(1)}^2+A_{(2)}^2}$，其中 $A_{(1)},A_{(2)}$ 是最大的两个值。若允许确定性测量 $\pm I$，结果再与 $2$ 取最大。两种约定的严格违背条件相同。[Horodecki 等，1995](https://www.sciencedirect.com/science/article/pii/037596019500214N)
+
+从仓库根目录运行下面的命令。程序用整数核对共同分母 1 至 12 的 523,275 对边缘的同时可达性，并另外枚举 58,276 张小网格联合表检查下界。它还用[联合表重建](ch39-pauli-coupling-reconstruct.py)输出三对边缘的取等联合律。这三对边缘都有相同的最小纠缠负度 $1/5$，而最小 CHSH 值的平方分别为 $4,116/25,72/25$，对应等于、高于和低于严格违背的界线。
+
+~~~sh
+python3 -B experiments/ch39-omega-research/replay/ch39-pauli-minimum-chsh.py
+~~~
+
+
 ## 三个可复算的输入
 
 使用仓库已有的 [最短弧输运](ch39-finite-shortest-arc-holonomy.py) 构造 $S^3$ 的球面 Levi–Civita 闭路。三角形的三个点分别为下表的整数四元数组，同一行按共同模长归一化。闭路起点为 $1$。
