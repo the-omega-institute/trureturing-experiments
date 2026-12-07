@@ -68,3 +68,22 @@ For the converse, average the iid inputs of flat pure states whose coordinate ph
 The replay checks the complete twirled matrix, the signed and binary expectations on pure and mixed inputs, and the eight-slot coordinate and Walsh controls above at \(\eta=1/2\). Two independent draws give the same \(I/d^2\) joint matrix for either ensemble. They give binary probability \(7/32\) and signed mean zero. If both copies share one pure branch, the coordinate ensemble gives zero for both outputs and the Walsh ensemble gives binary probability \(7/16\) and signed mean \(21/32\). The shared-label protocol uses joint inputs \(\sum_s w_s P_s\otimes P_s\); the minimax statement concerns \(\rho\otimes\rho\).
 
 Run **`python3 ch39-two-copy-purity.py`** from this directory.
+
+## Detecting a shared phase label with local readouts
+
+Prepare two flat pure states with coordinate phases drawn from third roots of unity. Sharing one phase vector gives \(T=(I+F-Q)/d^2\), where \(F\) is the swap and \(Q=\sum_i|ii\rangle\langle ii|\). Drawing the two phase vectors independently gives \(U=I/d^2\). Both joint inputs have single-copy marginals \(I/d\), and both have joint coordinate probabilities \(1/d^2\). This comparison uses flat phase draws in both preparations.
+
+The difference \(T-U=(F-Q)/d^2\) is \(+1/d^2\) on the symmetric off-diagonal pairs, \(-1/d^2\) on the antisymmetric off-diagonal pairs, and zero on the same-coordinate subspace. The largest absolute binary click gap is therefore \((d-1)/(2d)\), achieved by the symmetric off-diagonal projector. For effects whose two outcomes have positive partial transpose, one may instead test \((T-U)^\Gamma=(|\Omega\rangle\langle\Omega|-Q)/d^2\), where \(\Omega=\sum_i|ii\rangle\). Its positive spectral contribution is \((d-1)/d^2\) on the ray of \(\Omega\), and its negative part has the same trace. The transformed effect lies between zero and identity, so the absolute click gap is at most \((d-1)/d^2\). This also bounds measurements by local operations and classical communication. [Matthews, Wehner and Winter](https://arxiv.org/abs/0810.2327)
+
+In eight slots, measure both copies in the same real Walsh basis and compare the output labels. The equal-label effect \(M=\sum_s |w_sw_s\rangle\langle w_sw_s|\) is invariant under partial transpose. Its expectation on \(\Omega\) is \(8\), and \(\operatorname{tr}(MQ)=1\) because the Walsh vectors have flat coordinate magnitudes. This local measurement with comparison attains the positive-partial-transpose bound. The replay calculates the probabilities as exact rational matrix contractions.
+
+| Click rule | Shared phase vector | Independent vectors | Gap |
+| --- | ---: | ---: | ---: |
+| Joint symmetric off-diagonal projection | \(7/8\) | \(7/16\) | \(7/16\) |
+| Equal outputs in the local Walsh bases | \(15/64\) | \(1/8\) | \(7/64\) |
+| Equal outputs in the coordinate bases | \(1/8\) | \(1/8\) | \(0\) |
+| One fixed Walsh outcome on a single copy | \(1/8\) | \(1/8\) | \(0\) |
+
+In a retarded source fixture, gather the measurement record at the actuator before launching the compact conserved stress. Use its click bit to select either zero stress or the unit compact potential delayed by four time units, with the same normalization and unit gain in all four readouts. The delayed source lies in the future cone of the actuator record. The continuum reference enclosure at \(R=40\) and source-relative phase \(-5/16\) gives a positive unit response between \(265\) and \(273\) in the normalized tide \(R\delta R_{0203}/(4G)\). Multiplying by the click gaps gives a joint mean contrast between \(117\) and \(119\), a local Walsh mean contrast between \(29\) and \(30\), and zero for both controls. The assigned stress response is part of the model. [Finite-distance reference calibration](../compact-ward-density/README.md#three-tidal-samples-with-unknown-common-detector-gain)
+
+Run **`python3 ch39-shared-phase-local-readout.py`** from this directory.
