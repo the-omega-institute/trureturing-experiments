@@ -50,3 +50,21 @@ For the upper bound, let \(k=\min p_i\). The remaining \(d-1\) entries have sum 
 Use the eight rows \((3,0),(0,1),(0,2),(0,2),(1,1),(1,-1),(1,i),(1,-i)\), scaled by \(1/\sqrt{13}\). Then \(Q=\operatorname{diag}(4,4,57)/338\). The effect restricted to the support is \(g(485I-96Z)/676\). A coordinate measurement followed by a binary output with probabilities \((233/468,425/468,425/468,425/468,3/4,3/4,3/4,3/4)\) times \(g\) realizes the same mean even after pinching. The replay checks all three antipodal ensembles by comparing their full matrices before and after pinching. At half pinching the worst bias is \(159/2704\), and the mean changes by \(36/169\) between local \(-Z\) and \(+Z\) preparations. The hidden choice among antipodal ensembles gives the same mean \(1455/2704\).
 
 A retarded curvature model with linear response to this source mean would predict a local polarization contrast \(36/169\) times the independently calibrated response to a unit change in source mean, and zero contrast when only an unreceived remote ensemble label changes. These two preparation controls require the same local apparatus state and the same response kernel. The result fixes the scalar source calibration and its irreducible fit error. The gravitational response kernel and its coupling must come from a dynamical model or a separate measurement. [Simon, Bužek and Gisin](https://doi.org/10.1103/PhysRevLett.87.170405)
+
+## Optimal binary calibration on two independent copies
+
+For an arbitrary density matrix \(\rho\) in \(d\ge2\) slots, compare its purity before and after partial pinching. The loss is
+\[
+C(\rho)=\operatorname{tr}(\rho^2)-\operatorname{tr}(D_\eta(\rho)^2)
+=g\sum_{i\ne j}|\rho_{ij}|^2,
+\qquad g=\eta(2-\eta).
+\]
+For an input \(\rho\otimes\rho\), the signed observable \(g(F-P_{\mathrm{same}})\) has exact mean \(C(\rho)\). Here \(F\) swaps the two copies and \(P_{\mathrm{same}}\) projects onto the same-coordinate vectors \(|ii\rangle\). Its eigenvalues are \(0\) on those vectors, \(+g\) on the symmetric off-diagonal pairs, and \(-g\) on the antisymmetric pairs.
+
+For a binary output, use \(E=(2g/3)P_+\), where \(P_+\) projects onto the symmetric off-diagonal pairs. Write \(a=\sum_{i\ne j}\rho_{ii}\rho_{jj}\) and \(b=\sum_{i\ne j}|\rho_{ij}|^2\). Its click probability is \(g(a+b)/3\). Positivity of each principal two-dimensional block gives \(0\le b\le a\), and \(\sum_i\rho_{ii}^2\ge1/d\) gives \(a\le1-1/d\). The absolute bias is \((g/3)|a-2b|\le g(1-1/d)/3\). A flat pure state and the maximally mixed state attain the two bias signs.
+
+For the converse, average the iid inputs of flat pure states whose coordinate phases independently take uniform third roots of unity. In the two-copy density matrix each coordinate phase exponent belongs to \(\{-2,-1,0,1,2\}\), so averaging keeps exactly the entries with matching unordered coordinate pairs. The averaged input is \(T=(P_{\mathrm{same}}+2P_+)/d^2\), and \(2I/d^2-T=(P_{\mathrm{same}}+2P_-)/d^2\) is positive, where \(P_-\) projects onto the antisymmetric off-diagonal pairs. The maximally mixed state has target zero, so any binary effect of uniform error \(e\) clicks on \(I/d^2\) with probability at most \(e\). Each twirled pure state has target \(g(1-1/d)\), so its average click probability is at least \(g(1-1/d)-e\). Positivity of the effect and the operator bound on \(T\) place that average at most \(2e\), proving the matching lower bound.
+
+The replay checks the complete twirled matrix, the signed and binary expectations on pure and mixed inputs, and the eight-slot coordinate and Walsh controls above at \(\eta=1/2\). Two independent draws give the same \(I/d^2\) joint matrix for either ensemble. They give binary probability \(7/32\) and signed mean zero. If both copies share one pure branch, the coordinate ensemble gives zero for both outputs and the Walsh ensemble gives binary probability \(7/16\) and signed mean \(21/32\). The shared-label protocol uses joint inputs \(\sum_s w_s P_s\otimes P_s\); the minimax statement concerns \(\rho\otimes\rho\).
+
+Run **`python3 ch39-two-copy-purity.py`** from this directory.
