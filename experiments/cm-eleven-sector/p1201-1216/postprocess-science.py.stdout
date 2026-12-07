@@ -1,0 +1,32 @@
+{"command": ["/opt/homebrew/opt/python@3.12/bin/python3.12", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/paired-row-certificate.py", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-certificates.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/paired-row.json"], "exit_code": 0, "source_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790", "seconds": 3.655790416058153}
+{"command": ["/opt/homebrew/opt/python@3.12/bin/python3.12", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/weighted-paired-certificate.py", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-certificates.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/weighted-paired.json"], "exit_code": 0, "source_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959", "seconds": 2.967381834052503}
+{"command": ["/opt/homebrew/opt/python@3.12/bin/python3.12", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/affine-weight-certificate.py", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-certificates.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/weighted-paired.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/affine-weight.json"], "exit_code": 0, "source_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367", "seconds": 6.617091374937445}
+{"command": ["/opt/homebrew/opt/python@3.12/bin/python3.12", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/audit-native-affine.py", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-certificates.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/affine-weight.json", "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/affine-weight-audit.json"], "exit_code": 0, "source_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19", "seconds": 1.4027641250286251}
+{
+  "status": "pass",
+  "complete_rows": 90112,
+  "first_square_independent_samples": 9680,
+  "fourth_independent_samples": 80,
+  "original_band_floor": "294311576386573/43008000000000",
+  "original_minimum": 1201,
+  "unit_paired_band_floor": "294392623261573/43008000000000",
+  "unit_paired_minimum": 1201,
+  "weighted_paired_band_floor": "320298173676751/43008000000000",
+  "weighted_paired_minimum": 1204,
+  "affine_band_floor": "320824650239251/43008000000000",
+  "affine_minimum": 1204,
+  "upper_triangle_entries_generated": 253800448,
+  "affine_gain_over_weighted": "3209/262144",
+  "maximum_affine_weight_bits": 125,
+  "maximum_affine_action_bits": 164,
+  "prospective_original_pairs": 1215,
+  "prospective_interval_conclusions": 102,
+  "historical_pairs_preserved": 1199,
+  "historical_conclusions_preserved": 100,
+  "target": "2057305236341/409600000000",
+  "crossing_debit": "1435648021/344064000",
+  "coefficient_error": "58443/524288",
+  "no_new_native_action_for_affine": true,
+  "Lean_verified": false,
+  "independent_full_native_replay": false
+}
