@@ -549,3 +549,56 @@ python3 experiments/quantum-geometry/replay/klein64-small-retention-constants.py
 This replay needs SymPy (checked with Python 3.13.18 and SymPy 1.14.0, about 2 seconds). With the same beats, a pure state whose second share carries less than $\tfrac15$ of the weight makes the first share win for every sequence of frames when $0<c\le\tfrac1{10}$. While neither share has won, the excess of the weight ratio over 4 grows by at least a factor 1.9135 per beat. The proof is a potential argument with explicit constants. The replay checks the algebra and the arithmetic that the argument relies on.
 
 The first part verifies, as exact polynomial identities in general symbolic matrices, the one-beat formulas, the decompositions along the principal direction of the second share, the expansion of the quantity $Q(\mathsf S^2)$ that drives the next beat (Lemma 3), the derivative bound of the reference map and the exact difference that the one-beat lemma starts from. In these the frame is rotated to put the principal directions on coordinate cells, which loses no generality because every quantity is invariant under block-orthogonal changes of frame. The second part works with exact fractions and the displayed values hard-coded. It recomputes every constant of the book's table from its formula, with square roots bounded on the safe side, and checks that each displayed value lies on that side. It checks that every condition at $c_0=\tfrac1{10}$ is at least its displayed lower bound, together with the numbers in the theorem. It evaluates all conditions at the 20 points $c=k/200$ as side evidence for checking only at $c_0$, and replays the range remark at $c_0=\tfrac{51}{500}$ and $\tfrac{103}{1000}$. The inequality steps of the lemmas, the monotonicity argument in $c$, the induction and the corollary are paper arguments; the docstring lists them. The exit status is 0 when all 83 checks pass. The statement and the paper arguments are in Appendix J.5.22 of the book.
+
+## One cell in the second share: the interval certificate for the pure-state threshold up to retention 7/20
+
+```bash
+cc -O2 -frounding-math -ffp-contract=off -o /tmp/klein64-one-cell-threshold-certificate experiments/quantum-geometry/replay/klein64-one-cell-threshold-certificate.c -lm
+/tmp/klein64-one-cell-threshold-certificate
+```
+
+This replay is a single C file that needs only a C99 compiler and the C math library. It was checked with GCC 13.3.0 on x86-64 and took about 30 seconds on one core. The build flags are part of the proof. `-frounding-math` makes the compiler respect the rounding mode set at run time, and `-ffp-contract=off` stops it from fusing multiplications and additions. Do not add `-ffast-math`. The program needs IEEE 754 double precision with directed rounding and double expressions evaluated in double precision, as on x86-64 (SSE2) or AArch64. It checks the rounding mode at start and stops with exit status 1 if that mode is not in effect.
+
+Background. Split $\mathbb R^8$ into two shares of four cells. A beat in an orthonormal frame adapted to the split replaces a state $\rho$ by $S^2$. Here $S=c\rho+(1-c)\operatorname{diag}\rho$, the diagonal is taken in that frame, and $0<c<1$. In the restricted model of the page, the initial pure state has its second-share part along one fixed vector $f_5$, and every frame of the second share contains $f_5$. The adversary then chooses only the frame of the first share. The theorem states the following for $0<c\le\tfrac7{20}$ in this model. A pure state with less than $\tfrac15$ of its weight in the second share makes the first share win, that is, the weight of the second share tends to zero. This holds for every sequence of frames.
+
+The proof is a potential argument. Suppose the first share does not win. Then the weight ratio stays below an explicit bound $4+L_Q(c)$. A potential $\mathcal V=L+bQ-kc^2\breve x\tilde y^2$ is positive at the start and is multiplied by at least $g>1$ in each beat, but it is bounded inside the window. This is a contradiction. The one-beat step reduces to a family of scalar inequalities in six real variables, split into three regions.
+
+What the program checks. It checks the scalar inequalities listed in Section 7 of Appendix J.5.23 for the five segments of $c$, the three regions and the three sets of constants $b,k,g,\ell$ in the page's table. These constants are written in the program. For each segment, the program computes the initial boxes from the formulas of the page with outward rounding. It then bisects until every box either satisfies all requirements or is discarded. A box is discarded only when interval arithmetic shows that one of the window constraints (W1) to (W4), or the definition of the region, fails on the whole box. For each segment and region, it prints the number of boxes, the passed and discarded leaves, the maximum depth and the number of failures.
+
+The arithmetic runs entirely in the rounding mode toward $+\infty$. Lower ends are computed as $-((-a)\circ b)$. Square roots are moved one floating-point number outward from the hardware result and then checked by squaring with directed rounding, so they do not depend on the accuracy of the library. Products that give NaN, and quotients by intervals containing zero, give $(-\infty,\infty)$. A NaN lower end fails the box. With `--point SEG REGION`, the program reads points from standard input and prints the intervals of the required quantities. The Python replay below uses this mode to compare the C formulas with an independent 40-digit evaluation of the page's formulas.
+
+What is not checked by the program. The program proves only that these scalar inequalities hold on the listed regions. The theorem also depends on paper arguments of the page. These are Facts 1 to 4, Lemmas 1 to 6 and the proof in Section 8. They show that the scalar bound $E_-$ bounds the true one-beat change of the potential, that (W1) to (W4) hold inside the window, that the three regions cover all points, and that the induction closes. The side conditions (A1) to (A3) are checked by the Python replay below. The C program also checks, at start, the parts of (A1) on which the initial boxes rely.
+
+Exit status. The status is 0 when all 15 runs pass, 1 when a box fails or a check at start fails, and 2 on a usage error. The program stops after the first failing run. The statement and the paper arguments are in Appendix J.5.23 of the book.
+
+## One cell in the second share: identities, exact side conditions and a numerical side check
+
+```bash
+python3 experiments/quantum-geometry/replay/klein64-one-cell-threshold-identities.py
+```
+
+This replay needs SymPy and mpmath. It was checked with Python 3.13.18, SymPy 1.14.0 and mpmath 1.3.0 and took about 25 seconds. It covers the algebra and the exact numbers around the interval certificate of the previous section.
+
+Part 1 checks, as exact polynomial identities, the following parts of the page:
+
+- Lemmas 1, 2 and 3 of Appendix J.5.23, which decompose the next half-step along the direction $\mathbf e$ of the cross block and expand $Q(\mathsf S^2)$;
+- the coordinate identities of the page's Section 3 and the one-beat formula (F1);
+- the identities behind the four bullets of Fact 4, the inequalities for traceless symmetric $3\times3$ matrices;
+- the algebra of Fact 3.
+
+The frame is rotated so that $\mathbf e$ is a coordinate vector. This loses no generality, because every quantity is invariant under orthogonal changes of the first share. The other vectors and matrices are kept general.
+
+Part 2 works with exact fractions and bounds square roots on the safe side by rationals. It checks the following:
+
+- the side conditions (A1), (A2) and (A3) on each of the five segments, and every number the page prints for them (the margins of (A3) are truncated on the page);
+- the numbers of Fact 3;
+- the remark that $k$ must stay below about $34.9$ in the last segment, or about $35.5$ when $L_Q$ itself is used;
+- the example table of initial-box upper ends.
+
+Part 3 is a numerical side check and is not part of the proof. It takes states that satisfy (W1) to (W4) and the hypotheses of Lemma 4, with $c=0.1,0.2,0.3,0.33,0.35$. On these states it compares the scalar lower bound of Lemma 4 with one true beat of the $5\times5$ matrices in a random frame of the first share. It uses random sampling and constrained hill climbing, and recomputes the worst point of each $c$ from the matrices with 40 digits.
+
+With `--compare-with PROGRAM`, Part 4 runs the compiled C program in point mode at 400 random points for each region and each group of constants. It checks that every interval contains the 40-digit value of the page's formula and is narrow.
+
+What is not checked. The inequality steps of Lemmas 3 to 6, Fact 2, the parts of Fact 1 that concern the diagonal map, the monotonicity arguments in $c$, the region split and the proof of Section 8 are paper arguments. The docstring lists them. The scalar inequalities themselves are certified by the C program.
+
+Exit status. The status is 0 when all 78 checks pass, or all 87 with `--compare-with`, and 1 otherwise. The statement and the paper arguments are in Appendix J.5.23 of the book.
