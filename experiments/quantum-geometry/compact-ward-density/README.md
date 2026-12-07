@@ -83,3 +83,24 @@ At \(R=40\) the retarded times \(-9/8,\ 1/8,\ 11/8\) have equal spacing and samp
 In a device, the time used for drift must come from the actual acquisition sequence. A repeated pulse phase does not guarantee identical apparatus conditions. The raw four settings must be registered to that phase and their acquisition skew accounted for in the error bounds. Before using the test, a matched control or other independent calibration must bound the nuisance in the alternating contrast over the signal window. The simulated zeros arise from the specified compact retarded source.
 
 Run **`python3 ch39-tidal-gain-with-drift.py`** from this directory.
+
+## Detector laws for a single-bit feedback model
+
+Take the eight-slot coordinate measurement at half pinching and retain only its calibrated binary outcome \(B\in\{0,1\}\) as the actuator input. Projecting onto slot \(i\) and tossing the corresponding biased coin is a local quantum instrument with Kraus operators \(\sqrt{\Pr(B=b\mid i)}P_i\), where \(P_i\) is the slot projector. Summing over both coin values and all slots gives a trace-preserving operation. The retained bit has click probabilities \(p_H=1743/2704\) and \(p_L=1167/2704\) for the two local preparations. [Eight-slot calibration](../world-operator-curvature-ensemble/README.md#a-nonconstant-single-copy-response)
+
+Start the actuator after the record at \((t,\mathbf x)=(0,\mathbf0)\). In the \(c=1\) fixture use the conserved stress above with potential \((B-p_0)W(t-4,\mathbf x)\), where \(p_0=(p_H+p_L)/2\). The support satisfies \(t\ge2\) and \(|\mathbf x|\le\sqrt{3}\), so it lies in the future cone of the record. Each branch has zero stress divergence and trace, and keeps the energy and momentum densities fixed in the common apparatus frame. With no incoming wave, both retarded tides vanish before arrival. At the sampled pulse they give about \(238.59380\) for \(B=0\) and \(-204.81351\) for \(B=1\) in the normalization \(R\delta R_{0203}/(4G)\). Their mixture reproduces the mean response to \(p-p_0\) for a preparation of click probability \(p\).
+
+Suppose each detector bin has a common conditional law \(Q_b\) at a given \(B=b\) across the two preparations. This permits nonlinear response and branch-dependent noise. The observed laws are \(P_j=(1-p_j)Q_0+p_jQ_1\) for \(j=H,L\). Their total variation distance is \((p_H-p_L)\operatorname{TV}(Q_1,Q_0)\), hence at most \(36/169\), with equality for disjoint branch laws. An exact test for any detector event \(A\) is
+\[
+\frac{961}{1537} P_L(A)\ \le\ P_H(A)\ \le\ \frac{581}{389} P_L(A).
+\]
+For binned laws, it suffices to check each bin. Solving the two mixture equations gives
+\[
+Q_0=\frac{p_H P_L-p_L P_H}{p_H-p_L},\qquad
+Q_1=\frac{(1-p_L)P_H-(1-p_H)P_L}{p_H-p_L}.
+\]
+The bounds say that both recovered vectors have nonnegative coordinates. Normalization of \(P_H\) and \(P_L\) makes them probability laws. This is the finite detector outcome test for a stochastic postprocessing of the bit. [Blackwell](https://doi.org/10.1214/aoms/1177729032)
+
+In the replay, noiseless bins that resolve the two tide signs attain the total variation bound. A rare-bin pair with probabilities \(1/100\) and \(2/100\) has total variation \(1/100\) for its two-bin laws and violates the upper likelihood-ratio bound. Another control issues actuator commands drawn independently of the bit and preparation. Under common reset and response, both preparations must then produce the same detector law at fixed command. These tests address mediation by the retained bit under the stated common-channel conditions. The stress actuation and detector response are inputs to the effective model, and other inputs to the actuator require separate controls.
+
+Run **`python3 ch39-single-bit-retarded-feedback.py`** from this directory.
