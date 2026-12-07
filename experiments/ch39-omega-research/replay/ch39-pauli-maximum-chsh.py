@@ -125,6 +125,12 @@ def upper_witness(p, r):
     return spin_chsh_squared(least_correlations(left, right, 1)), spin_chsh_squared(z), q, table
 
 
+def coordinate_shortcut_squared(p, r):
+    """Return the relaxed score obtained by taking each coordinate's endpoint independently."""
+    intervals = coordinate_intervals(expectations(p), expectations(r), 1)
+    return spin_chsh_squared(tuple(max(abs(low), abs(high)) for low, high in intervals))
+
+
 def check_examples():
     examples = (
         ("strict violation impossible", (0, 0, 1, 3), (0, 2, 1, 1), (0, 4)),
@@ -139,11 +145,37 @@ def check_examples():
         assert (floor, ceiling) == (expected_minimum, expected_maximum)
         print(f"{name}: CHSH squared [{floor}, {ceiling}], attaining q", " ".join(map(str, q)))
         if ceiling == 4:
-            endpoint_maxima = sorted((max(abs(lo), abs(hi)) for lo, hi in
-                                      coordinate_intervals(expectations(p), expectations(r), 1)), reverse=True)
-            shortcut = 4 * sum(value**2 for value in endpoint_maxima[:2])
+            shortcut = coordinate_shortcut_squared(p, r)
             assert shortcut == 8
             print(f"independent coordinate endpoints give {shortcut}, exact upper score {ceiling}")
+
+
+def check_calibration_gaps():
+    examples = (
+        (7, (0, 0, 1, 6), (0, 3, 2, 2),
+         ((0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 1, 0), (0, 3, 1, 2)),
+         Fraction(104, 49), Fraction(200, 49), Fraction(9, 100)),
+        (11, (1, 1, 2, 7), (1, 4, 3, 3),
+         ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 0), (0, 3, 1, 3)),
+         Fraction(424, 121), Fraction(648, 121), Fraction(1, 50)),
+    )
+    for total, left, right, counts, expected, relaxed, tolerance in examples:
+        p = law(Fraction(weight, total) for weight in left)
+        r = law(Fraction(weight, total) for weight in right)
+        _, ceiling, _, _ = upper_witness(p, r)
+        assert ceiling == expected < 4 < relaxed == coordinate_shortcut_squared(p, r)
+
+        table = tuple(tuple(Fraction(count, total) for count in row) for row in counts)
+        assert all(weight >= 0 for row in table for weight in row)
+        left_law, right_law, q = coupling["marginals"](table)
+        assert (left_law, right_law) == (p, r)
+        assert spin_chsh_squared(expectations(q)) == ceiling
+
+        # The Lipschitz constant 4√2 is less than 6. Square a positive rational bound.
+        limit = 2 - 6 * tolerance
+        assert limit > 0 and ceiling < limit**2
+        print(f"calibration denominator {total}: upper CHSH squared {ceiling}, "
+              f"independent endpoints {relaxed}, certified combined TV tolerance {tolerance}")
 
 
 def main():
@@ -153,6 +185,7 @@ def main():
     args = parser.parse_args()
     if not args.weights:
         check_examples()
+        check_calibration_gaps()
         check_grids()
         return
     if len(args.weights) != 8:
