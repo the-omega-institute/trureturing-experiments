@@ -1,0 +1,11 @@
+{
+  "status": "draft-only",
+  "book_files_edited": false,
+  "lines_per_edition": 15,
+  "ordered_math_aligned": true,
+  "files": {
+    "shared-proof-zh.txt": "8276952f86ba4672558c06ca016d62e9e1f30732b71c231ba834e35dfa0c2c65",
+    "shared-proof-en.txt": "081138c0b57c6e7d35dec90d0caf263fcfa31d1a86cd99451348cbb4b332f1b2"
+  },
+  "publication_requires": "immutable experiment archive/readback and integration after synchronizing #8629"
+}

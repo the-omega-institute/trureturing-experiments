@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "band_floor": "63099782385911/8601600000000",
+  "minimum_carrier": 1143,
+  "previous_band_floor": "7859677534567/1075200000000",
+  "band_improvement": "27107/1048576",
+  "strictly_improved_carriers": 16,
+  "complete_rows": 90112,
+  "source_receipts_sha256": "dd85d17001b9c0ca14ad3a0df9bb1e1404da8486e68635f09bac57c191aaa98b",
+  "source_primal_sha256": "9329864f74622319f7a776641954620c90aa4ae106205f7c97497d9454ed18de",
+  "source_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+  "full_positive_affine_cone": true,
+  "global_all_weight_optimization": false,
+  "arbitrary_precision_postprocessing": true,
+  "no_new_matrix_action": true,
+  "Lean_verified": false
+}

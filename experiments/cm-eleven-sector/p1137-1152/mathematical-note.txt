@@ -1,0 +1,384 @@
+# R289: one common positive-affine parameter for a complete CM carrier band
+
+This is a manual mathematical argument and exact scientific postprocessing,
+not a Lean proof, a new frozen theorem, or an independent full native replay.
+The baseline is lsernau/grh-lean `grh-compact`, 76,149 lines, at local revision
+72fead102f663d5c7a407964a13dc0cf9d977207, with Brox and Rubinstein retained at
+their actual interfaces. Existing frozen declarations certify classical RH
+and Dirichlet GRH. General Dedekind/Hecke/Artin GRH, simplicity of zeros, and
+an independent human proof remain separate obligations.
+
+## One hypothesis and its consumer
+
+The two complete actions already retained for each CM carrier can test one
+common affine parameter across an entire band. A small common rational
+parameter can replace many large rational witness parameters when proving a
+slightly weaker common floor, while every stronger individual endpoint stays
+available. No further native matrix action is needed. Apply this same
+criterion to the new complete p=1137..1152 band after its original computation
+terminates. Preserve the accepted 1135 original pairs and 92 interval rows.
+
+This is a proof-shortening option for the existing unnumbered eleven-sector
+appendix, not a new main chapter or a reason to replace stronger certificates.
+The common parameter is the ratio of the two endpoint generator coefficients;
+it is not a common original coefficient of v across different blocks.
+
+## Exact simultaneous criterion
+
+Let J be finite and nonempty. For each p in J let I_p be finite and nonempty,
+M_p be entrywise nonnegative, v_p>0, b_p=M_p 1 and c_p=M_p v_p. Retain the
+complete actions, not samples. Let P>0, r_p>=0, H_pi>=0 and impose the
+nonnegative branch d_pi=2 r_p^2-H_pi>=0. Symmetry is unnecessary for the
+following parameter calculation; it remains required by the Hermitian norm
+supplier interpretation. Write m_p=min v_p and q_p=max v_p.
+
+For nonconstant v_p put e_p=v_p-m_p 1 and f_p=q_p 1-v_p. Then e_p,f_p>=0
+and e_p+f_p=(q_p-m_p)1>0. For a common scalar s>0 define
+
+    w_p(s)=s e_p+f_p,
+    M_p w_p(s)=s(c_p-m_p b_p)+(q_p b_p-c_p).
+
+Each weight is strictly positive. Every strictly positive vector in
+span{1,v_p} is, up to positive scale, uniquely of this form for some s>0;
+the endpoint coordinate ratio is s. Using one common s is an additional
+restriction across p. For a constant v_p use w_p=1 independently of s.
+
+For a nonconstant block set
+
+    A_pi=d_pi^2(v_pi-m_p)-2P^2(c_pi-m_p b_pi),
+    B_pi=d_pi^2(q_p-v_pi)-2P^2(q_p b_pi-c_pi).
+
+The complete weighted paired gate is exactly
+
+    A_pi s+B_pi>=0 for every (p,i), s>0.
+
+Constant blocks contribute A_pi=0 and B_pi=d_pi^2-2P^2 b_pi instead.
+This is the existing finite affine row system on the disjoint union of the
+block index sets; there is no new matrix estimate. When r_p=n_p/t_p is
+rational, t_p>0, replace d_pi by 2n_p^2-H_pi t_p^2 in its square and multiply
+each action term by t_p^4. Clear any remaining rational data denominators
+by positive factors as well. All new postprocessing uses unbounded integers.
+
+Take lo=max(0,max_{A_pi>0}(-B_pi/A_pi)) and hi=min_{A_pi<0}B_pi/(-A_pi),
+with hi=+infinity when there are no upper bounds. The system is feasible iff
+every A_pi=0 has B_pi>=0, hi>0, and lo<=hi. If lo>0 choose s=lo; if lo=0
+and hi is finite choose hi/2; otherwise choose 1. A positive singleton is
+accepted. The endpoints s=0 and s=infinity are excluded, since they give
+zero coordinates in nonconstant blocks.
+
+All comparisons concern supplied complete rows. Keep the sign condition
+before squaring; changing it to a squared comparison alone is invalid.
+Neither a zero-weight endpoint nor strict-row feasibility may replace this
+weak positive-weight criterion.
+
+## Exact obstruction spanning two different carriers
+
+Apart from a failed sign, a constant negative row, or a nonpositive upper
+bound, infeasibility is witnessed by at most two rows. If A_pi>0, A_qj<0
+and -B_pi/A_pi>B_qj/(-A_qj), then
+
+    (-A_qj)(A_pi s+B_pi)+A_pi(A_qj s+B_qj)
+       =(-A_qj)B_pi+A_pi B_qj<0.
+
+The rows can belong to different carriers. This excludes one shared s, not
+separate choices s_p, and certainly not all unrestricted positive weights.
+
+For an exact boundary example take P=1, r=2, H=0, v=(1,3) and
+
+    M1=[[23,6],[6,28]], L1=32I-M1=[[9,-6],[-6,4]],
+    M2=[[28,6],[6,23]], L2=32I-M2=[[4,-6],[-6,9]].
+
+Both L matrices are PSD outer squares, with positive kernel vectors (2,3)
+and (3,2). Their weak feasible affine intervals are the singletons s=3/2
+and s=2/3. Individually both are feasible; jointly they are not. Row 1 of
+the first block gives (A,B)=(16,-24), and row 0 of the second gives
+(A,B)=(-24,16). Their eliminated constant is exactly -320. This is an
+abstract comparison example, not negative native CM energy.
+
+The zero-weight boundary can also prevent attainment. In the simpler gate
+M w<=theta w take v=(1,2,3) and
+
+    M=[[4,2,0],[2,1,0],[0,0,0]], w(s)=(2,1+s,2s).
+
+At theta=5 the first residual is -2s, so no s>0 is feasible, although
+the boundary s=0 is feasible and the unrestricted positive weight (2,1,1)
+works. At theta=5+epsilon, every 0<s<=epsilon works. Thus a limiting
+parameter must not be presented as an attained positive witness.
+
+## A common mixed-floor target
+
+Let F be a proposed fully debited mixed floor and retain the original
+strict Gamma lower endpoints L_p, coefficient error delta=58443/524288,
+norm denominator D=2^20 and one crossing loss ell=1435648021/344064000.
+Set
+
+    r_p(F)=D(L_p/2-delta-ell-F).
+
+Reject negative radii or negative d_pi. If the simultaneous row system
+passes, the existing weighted paired Hermitian argument gives
+||Q_p||<=r_p(F)/D. The original coefficient estimate and strict Gamma
+endpoint therefore give a fully debited floor strictly above F on the
+entire band. The equality cases in the row system are legitimate; Gamma
+strictness is kept separate. The weights only prove Euclidean norm bounds;
+they introduce no new weighted domain or change to the crossing estimate.
+Couplings and the original full Gamma form-domain/core argument stay intact.
+
+Admissibility is monotone downward in F. If F is decreased, every r_p
+increases. On the nonnegative branch, every d_pi^2 increases and its
+coefficient in the residual is w_pi>0, so an admitted witness stays admitted.
+Exact rational bisection can give a feasible lower and infeasible upper
+target with any prescribed rational gap. In general the supremum is at
+least the feasible lower and at most the infeasible upper; an unattained
+supremum may equal the upper target. This brackets the supremum for this
+common-parameter family only. It does not assert attainment, a closed
+formula for the optimum, or an unrestricted all-weight bound. Failed higher
+targets retain their exact sign or one/two-row obstruction.
+
+## Completed application to accepted p=1121..1136 evidence
+
+Using all 90112 saved complete rows, the short common ratio is exactly 9/5.
+In direct original coordinates it gives, for every nonconstant block,
+
+    W_pi=4v_pi+5q_p-9m_p>0,
+    C_pi=4c_pi+(5q_p-9m_p)b_pi.
+
+Equivalently, after dividing each block's weights by 5(q_p-m_p), the
+weight is 1+(4/5)(v_pi-m_p)/(q_p-m_p), lying between 1 and 9/5. Thus the
+same simple parameter also gives a uniform weight ratio 9/5 on this band.
+This scaling leaves every row inequality unchanged and supplies no new
+continuous form-domain result.
+
+These weights prove the fully debited common floor F=188/25, exceeding
+15/2 by 1/50. Maximum weight-or-action length is 57 bits, compared with
+up to 163 bits for the previous individually optimized affine actions.
+All newly evaluated comparisons still use arbitrary-precision integers;
+this is not an inherited native product-width assertion.
+
+The common-parameter supremum lies in the interval from the feasible lower
+target (included) to the infeasible upper target (excluded) in
+`predecessor-shared-affine.json`, with width
+374028039107753/45097156608000000000 <1/65536. The endpoints are approximately
+7.526656779 and 7.526665073; decimal values only describe the exact rational
+bracket. Its upper rejection uses p=1136 row 3 and p=1123 row 2855, so the
+incompatibility genuinely crosses carriers. The exact integer coefficients
+and negative eliminated constant are preserved in the receipt.
+Here the upper bound is strict: the two active coefficient signs and their
+strictly negative eliminated polynomial remain so in a neighborhood of the
+upper target by continuity. Thus even a slightly smaller target is infeasible;
+monotonicity puts the supremum strictly below this particular upper target.
+Every individual saved affine floor is above this rejected common target.
+Consequently separate weights still certify it on every carrier; the loss is
+caused by requiring one common endpoint ratio across the band.
+
+The stronger individual affine floor 81043170684127/10752000000000 remains
+available. The common short witness simplifies a proof; it does not improve
+that stronger individual floor. No published endpoint or interval row is
+replaced. Full tails, 322 signed arithmetic terms, three primitive
+corrections, both ordered finite endpoints, sign/equality/integer guards,
+weighted form domain and one crossing debit remain unchanged.
+
+## Uncompiled Lean blueprint and publication scope
+
+### An attained algebraic bottleneck for the shared family
+
+The concrete predecessor bracket admits a stronger exact description. Let
+l denote p=1136 row 3 and u denote p=1123 row 2855, and regard their rational
+coefficients A_l(F), B_l(F), A_u(F), B_u(F) as functions of the common floor.
+Since r_p(F)=D(C_p-F), with C_p=L_p/2-delta-ell, each coefficient is a
+polynomial of degree at most four. The exact source data, C_p, m_p, q_p,
+v_pi, b_pi, c_pi and H_pi are recorded in `predecessor-active-pair.json`.
+Define
+
+    E(F)=A_l(F)B_u(F)-A_u(F)B_l(F).
+
+The receipt supplies its primitive integer polynomial, with coefficients in
+ascending order. Its degree is exactly eight, and it is positive at the
+feasible lower bracket endpoint and negative at the infeasible upper endpoint.
+This is not a claim that the polynomial is irreducible or that its other
+roots have any CM interpretation.
+
+Throughout the bracket A_l>0, B_l<0, A_u<0 and B_u>0. It suffices to check
+A_l at the upper endpoint, B_l at the lower, A_u at the lower and B_u at
+the upper: the coefficient functions decrease in F on the retained sign
+branch. Their two boundary ratios
+
+    s_l(F)=-B_l(F)/A_l(F), s_u(F)=B_u(F)/(-A_u(F))
+
+are continuous and positive. For any fixed s>0 the original row residual
+strictly decreases as F increases, because r_p decreases while d_pi>=0
+and w_pi(s)>0. At a boundary root this proves that s_l strictly increases
+and s_u strictly decreases. Thus IVT gives a unique F* in the bracket where
+s_l(F*)=s_u(F*)=:s*>0. Since E=A_l(-A_u)(s_u-s_l), this is the unique root
+of E in that bracket, with no numerical root finder or derivative estimate.
+
+The four endpoint ratios put s* in the rational interval
+
+    [max(s_l(F_lo),s_u(F_hi)), min(s_l(F_hi),s_u(F_lo))].
+
+For each of the other 90110 complete rows, both endpoint parameters pass the
+original row inequality at F_hi. All signs pass on all 90112 rows. Since a
+row residual is affine in s, it passes on the whole parameter interval at
+F_hi. Since A_pi(F) and B_pi(F) decrease with F, it also passes for every
+F in the floor bracket and every positive s in that interval. The two active
+rows are equalities at (F*,s*). Hence the full shared system is feasible
+there. Above F* the two active rows are incompatible; above F_hi the prior
+monotonicity argument already excludes feasibility. Therefore F* is the
+attained maximum of the common-parameter comparison family, rather than
+merely an upper bound. The exact inactive-box audit passed 450552 assertions.
+
+This attainment is specific to the certified interior active pair; the
+earlier zero-weight counterexample still prevents a general attainment claim.
+The result neither optimizes separate affine parameters nor unrestricted
+positive weights, and it gives no optimum for the true native norm or CM
+energy. All stronger individual endpoints remain intact.
+
+### Lean and book integration
+
+Use a finite dependent sum of the carrier row types, and instantiate the
+existing half-line-intersection argument once for the functions A and B
+on that type. The action identity follows by finite-sum linearity and ring
+normalization; two-row elimination uses the displayed positive multipliers.
+The shared parameter is an extra quantifier outside the carrier quantifier:
+exists s>0, forall p i, 0<=A_pi*s+B_pi. Do not exchange it with forall p,
+exists s_p>0. Apply the established weighted paired norm supplier separately
+to each block and the unchanged common crossing bound. Reuse the existing
+scaled complex quadratic-row theorem; do not add duplicate matrix lemmas.
+For the active-pair sharpening use polynomial continuity, the intermediate
+value theorem, the strict residual-order argument and finite endpoint bounds
+for affine functions. Exact rows and the rational box are the finite input;
+an approximate polynomial root does not replace them. This blueprint is
+uncompiled and unfrozen.
+
+For bilingual publication, generalize the existing affine discussion in
+`appendix-b-cm-eleven-sector.md` to include common band targets, rather than
+append a duplicate proof. Keep the simple witness and its readable floor as
+a concise comparison, preserving all stronger individual roots. The endpoint
+appendix keeps all original endpoint pairs and complete suppliers. The
+accepted #8629 organization must be synchronized before editing; keep its exact
+moved proof, formula, source and anchor preservation. No new micro-page or main
+chapter depth is needed. The continuous 17/2 goal, untested carriers/sectors,
+full continuous tail and finite-rank Schur correction remain unresolved.
+
+## Original jobs and retained scientific evidence
+
+The fixed-checkout lightweight book check and the original sequential
+sixteen-carrier computation are owned by `r289-evidence/run-book-check.py`
+and `run-science.py`. Producer-owned handle/progress/terminal files preserve
+their identity and real exits. Source adaptations from R286 are recorded
+with hashes; each native C++ kernel changes only its admitted carrier range.
+Do not rerun any completed native kernel. Rounded matrices are deleted only
+after per-carrier source/sample/hash reconciliation; unique coefficient
+input and complete receipts stay protected pending immutable archive/readback
+and bilingual acceptance. No Lean is written in the book repository.
+
+The new-band result and original book-check exits are collected in the final
+checkpoint below. All owned scientific and checking jobs have real terminal
+results; no partial receipt or running task is presented as complete.
+
+The prior organization PR #8629 is verified MERGED at
+51987c99aa5465ffef8937eee6422a0d585e0555, from exact head
+72dfcad3f4d50b3b8b5fae8dc24a829a680cdbc4. All 31 PR checks completed with
+accepted conclusions; issue #8619 is verified CLOSED. This does not claim
+Pages or post-landing acceptance. The registered status helper returned
+unknown with OS error 2; the original direct GitHub readback, exact-head clean
+merge eligibility, successful merge exit and terminal objects are retained.
+The book check remains on its own unchanged pre-organization input; its result
+must not be represented as a new check of the reorganized landing tree.
+
+The 15-line bilingual drafts `shared-proof-zh.txt` and `shared-proof-en.txt`
+have identical ordered mathematics and no Chinese text in the English draft.
+They are unpublished drafts outside the repository. The new-band endpoints
+and these proofs must be archived and read back before their R290 integration;
+all exact evidence and existing stronger floors remain required.
+
+## R289 terminal result: the complete p1137..1152 family
+
+The ORIGINAL sequential coefficient, complete first-square and complete
+fourth-power stages all exited 0, as did all sixteen per-carrier native runs.
+All sixteen original unweighted tests reach the unchanged p=3 matching
+target. All sixteen first-square bounds alone miss that target; those weaker
+bounds are not used to claim mathematical failure. Every 90112-row family
+and 253800448 upper-triangle entries participates. Independent direct
+samples cover 9680 first-square and 80 fourth-power entries, not a second
+complete native replay. Every original supplier and endpoint is retained.
+
+Separately minimized, fully debited band floors are:
+
+| Supplier | Exact floor | Minimizing carrier |
+| --- | --- | ---: |
+| Original unweighted | 27748755841393/4300800000000 | 1143 |
+| Unit paired | 27756450372643/4300800000000 | 1143 |
+| Fixed diagonal paired | 7859677534567/1075200000000 | 1143 |
+| Individual positive affine | 63099782385911/8601600000000 | 1143 |
+
+The original floor is strictly above 129/20. The individual affine floor is
+strictly above 22/3, improving the fixed diagonal band by exactly
+27107/1048576; all sixteen integer witnesses improve.
+The common short ratio is 19/8, proving a fully debited floor
+strictly above 733/100 with complete weights/actions requiring
+at most 58 bits. Its normalized weights lie between 1 and 19/8.
+The original-basis constant coefficient is negative on 8 actual carriers
+(1138, 1140, 1143, 1144, 1145, 1147, 1148, 1152), so positive endpoint weights must not be restricted
+to nonnegative coefficients of 1 and v. Individual affine postprocessing
+still needs up to 163 bits and uses arbitrary-precision integers.
+
+These prepare 1151 original pairs and 94 interval conclusions for publication;
+the current unchanged manuscript preserves 1135 pairs and 92 conclusions.
+The full prefix remains strictly above 17/20 at p=3. There remain 148847
+untested positive carriers in 1153..149999, the other 1013 phase sectors, the
+full continuous tail and finite-rank Schur correction. No continuous 17/2
+claim follows, and the fully debited floors cannot be added.
+
+The exact original endpoint pairs and supplementary roots are:
+
+| p | Original Gamma L | Original norm C | Original k | Unit-paired k | Diagonal-paired k | Affine k |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 1137 | 8676671741/200000000 | 11311529/1048576 | 11194643 | 11192420 | 10400444 | 10334257 |
+| 1138 | 43385116947/1000000000 | 2709349/262144 | 10720510 | 10718454 | 10301200 | 10178816 |
+| 1139 | 8677374729/200000000 | 11049055/1048576 | 10932169 | 10929960 | 10287305 | 10203444 |
+| 1140 | 27117893/625000 | 5447975/524288 | 10779064 | 10776809 | 10238806 | 10137711 |
+| 1141 | 43390382417/1000000000 | 169861/16384 | 10754218 | 10752204 | 10209709 | 10114219 |
+| 1142 | 21696067249/500000000 | 1370613/131072 | 10848018 | 10846097 | 10172558 | 10102124 |
+| 1143 | 8678777009/200000000 | 5805087/524288 | 11493288 | 11491412 | 10593642 | 10566535 |
+| 1144 | 21697817031/500000000 | 1356473/131072 | 10734898 | 10732320 | 10163164 | 10069114 |
+| 1145 | 867947631/20000000 | 2752983/262144 | 10895046 | 10892744 | 10194779 | 10128722 |
+| 1146 | 5424890939/125000000 | 2735009/262144 | 10823150 | 10820819 | 10272893 | 10166920 |
+| 1147 | 2712554497/62500000 | 10741021/1048576 | 10624135 | 10621644 | 10074702 | 9978665 |
+| 1148 | 43402614871/1000000000 | 5463517/524288 | 10810148 | 10808246 | 10133874 | 10053107 |
+| 1149 | 43404356273/1000000000 | 11256225/1048576 | 11139339 | 11137619 | 10498779 | 10404792 |
+| 1150 | 271288101/6250000 | 11023365/1048576 | 10906479 | 10903923 | 10165038 | 10109349 |
+| 1151 | 8681566907/200000000 | 11237739/1048576 | 11120853 | 11117534 | 10542940 | 10461210 |
+| 1152 | 217047857/5000000 | 172151/16384 | 10900778 | 10898428 | 10269691 | 10197301 |
+
+The original book check exited 0, with zero errors and six existing warnings,
+on fixed checkout 4c707550b5e17fc564380dd5cd8a27f6c85eb000; every input hash is unchanged.
+Measured original check duration: 1795.159 seconds. Original
+scientific duration: 1976.875 seconds; measured maximum child RSS:
+588955648 bytes. No completed kernel was repeated.
+The source-bound final Guard binds these original exits and complete row
+audits to this note; its program-produced result is `research-guard.json`.
+
+The active-pair sharpening also passes on the new band. Both active rows
+belong to p=1143, at indices 2470 and 5176. Its exact primitive polynomial
+again has degree eight; all 90110 inactive rows pass the complete parameter
+box, with 450552 exact assertions. Thus the same theorem gives an attained
+common-family maximum in the rational bracket stored in `shared-affine.json`.
+The old band's two different active carriers and the new band's single
+bottleneck carrier are distinct cases of the same row-system argument.
+
+R290 must synchronize the merged organization, archive/read back this entire
+source-bound result and proof, and publish one bilingual increment with all
+sixteen original pairs and the short shared-parameter argument. Preserve all
+1135 historical pairs, 92 conclusions, stronger bands and every analytic guard;
+prospective totals are 1151/94. The algebraic active-pair proof is preserved in
+the scientific archive and may stay there if full book exposition would
+overfill the existing topic. Do not start another carrier band or return
+another insight-only round on this sound completed publication blueprint.
+
+Both original jobs and all scientific postprocessors are joined. The two
+native binaries and the completed Python bytecode cache are removed; no
+rounded matrices remain. One clean continuing core worktree is retained for
+R290 publication. Unique sources, coefficient input, full receipts and proof
+remain protected in persistent lane storage until immutable archive/readback
+and bilingual acceptance. Final df observed 42 GiB available; no amount of
+physical space release is attributed to these small deletions.

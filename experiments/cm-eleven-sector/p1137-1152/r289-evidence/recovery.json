@@ -1,0 +1,22 @@
+{
+  "state": "complete-insight-awaiting-archive-and-bilingual-publication",
+  "science_handle": "science-handle.json",
+  "science_completion_receipt": "science-terminal.json",
+  "science_blocking_join_session": 60449,
+  "book_handle": "book-check-handle.json",
+  "book_completion_receipt": "book-check-terminal.json",
+  "book_session": 68826,
+  "resume": "First read any original terminal receipt and preserve its real exit. If missing, verify the recorded PID command and source identity before one blocking native wait. Never duplicate completed native kernels or mutate the fixed checkout during its original book check.",
+  "postprocess_after_science": "postprocess-science.py; shared-affine-certificate.py; shared-affine-diagnostics.py",
+  "guard_after_both_original_exits": "research-guard.py",
+  "completed_math": "predecessor-shared-affine.json and predecessor-shared-affine-audit.json",
+  "prior_PR": "#8629 MERGED at 51987c99aa5465ffef8937eee6422a0d585e0555; #8619 CLOSED; post-landing/Pages not claimed",
+  "protected_until": "immutable experiments source/receipt archive, readback, and bilingual book acceptance",
+  "original_science_exit": 0,
+  "original_book_check_exit": 0,
+  "final_guard_status": "pass",
+  "guard_note_sha256": "4eecfca965e1f4fa776dfc22d11e55fed21efd0591cb6abce232dee1613987d8",
+  "owned_jobs_remaining": 0,
+  "do_not_rerun_completed_kernels": true,
+  "next_action": "Synchronize merged #8629, archive/read back R289 and publish all sixteen original pairs plus the bilingual common-parameter proof, preserving1151/94 prospective totals and1000-line pages."
+}
