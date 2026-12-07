@@ -445,6 +445,7 @@ def check_joint_character_readout():
 
     check_readout_calibration(signs, extra)
     check_triangle_readout(signs)
+    check_exact_readout_subsets(signs, extra)
 
 
 def check_readout_calibration(signs, extra):
@@ -550,6 +551,84 @@ def check_triangle_readout(signs):
         assert abs(correlation(difference)) <= delta
     print(f"single Pauli readout: {len(boundaries)} boundary directions and "
           f"{len(deltas) * len(limits)} exact witnesses, sharp factors 3/4 and 6")
+
+
+def check_exact_readout_subsets(signs, extra):
+    """Find sharp leakage factors for every nonempty set of exact readouts."""
+    exterior = (3, 7, 11, 12, 13, 14, 15)
+
+    def kernel_direction(rows, size):
+        matrix = [[Fraction(entry) for entry in row] for row in rows]
+        pivots = []
+        for column in range(size):
+            row = len(pivots)
+            pivot = next((i for i in range(row, len(matrix)) if matrix[i][column]), None)
+            if pivot is None:
+                continue
+            matrix[row], matrix[pivot] = matrix[pivot], matrix[row]
+            divisor = matrix[row][column]
+            matrix[row] = [entry / divisor for entry in matrix[row]]
+            for i, target in enumerate(matrix):
+                if i != row:
+                    matrix[i] = [x - target[column] * y for x, y in zip(target, matrix[row])]
+            pivots.append(column)
+        if len(pivots) != size - 1:
+            return None
+        free = next(i for i in range(size) if i not in pivots)
+        direction = [Fraction(0)] * size
+        direction[free] = Fraction(1)
+        for row, column in enumerate(pivots):
+            direction[column] = -matrix[row][free]
+        return tuple(direction)
+
+    def repeats_an_axis(pairs):
+        return any(len({pair[side] for pair in pairs}) < len(pairs) for side in (0, 1))
+
+    checked = 0
+    for count in range(1, len(extra)):
+        for observed in combinations(extra, count):
+            hidden = tuple(key for key in extra if key not in observed)
+            cell_signs = tuple(zip(*(signs[key] for key in hidden)))
+            directions = {
+                kernel_direction(tuple(cell_signs[i] for i in zeros), len(hidden))
+                for zeros in combinations(exterior, len(hidden) - 1)
+            } - {None}
+            best_factor = Fraction(0)
+            best_difference = ()
+            for direction in directions:
+                difference = tuple(sum(x * sign for x, sign in zip(direction, cell))
+                                   for cell in cell_signs)
+                exterior_weight = sum(abs(difference[i]) for i in exterior) + abs(difference[15])
+                assert exterior_weight > 0
+                factor = sum(map(abs, difference)) / exterior_weight
+                if factor > best_factor:
+                    best_factor, best_difference = factor, difference
+            if count == 1 or (count == 2 and repeats_an_axis(observed)):
+                assert best_factor == 6
+            elif count == 2 or repeats_an_axis(hidden):
+                assert best_factor == 4
+            else:
+                assert best_factor == 2
+
+            positive_mass = sum(max(entry, 0) for entry in best_difference)
+            for limit in map(Fraction, (0, "1/48", "1/6", "1/4", "1/2", 1)):
+                distance = min(1, best_factor * limit)
+                difference = tuple(distance * entry / positive_mass for entry in best_difference)
+                first = [max(entry, 0) for entry in difference]
+                second = [max(-entry, 0) for entry in difference]
+                first[0] += 1 - distance
+                second[0] += 1 - distance
+                assert sum(first) == sum(second) == 1
+                p, r, q = coupling["marginals"](tuple(tuple(first[i:i + 4]) for i in range(0, 16, 4)))
+                assert (p, r, q) == coupling["marginals"](
+                    tuple(tuple(second[i:i + 4]) for i in range(0, 16, 4)))
+                assert sum(map(abs, difference)) / 2 == distance
+                assert p[3] + r[3] == distance / best_factor <= limit
+                assert all(sum(entry * sign for entry, sign in zip(difference, signs[key])) == 0
+                           for key in observed)
+            checked += 1
+    print(f"exact Pauli readout subsets: {checked} proper nonempty subsets, "
+          "best factors 6, 4, 2, 2, 2, 0 for one through six readings")
 
 
 def main():
