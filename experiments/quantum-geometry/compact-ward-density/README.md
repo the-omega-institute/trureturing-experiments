@@ -192,3 +192,24 @@ Truncate the binomial series after \(s^{16}\). The series of every term has succ
 The retained terms are polynomials in the three source coordinates. Integrate their products with the spatial bumps exactly, moving spatial derivatives to monomials by integration by parts. Bump moments follow the beta-integral recurrence. For the kernel remainders, bound each other factor by the absolute sum of its polynomial coefficients on the relevant argument interval. This gives a uniform error bound for the signed score and its first derivative. The integrated polynomial gives the derivative variation on \(|h|\le10^{-6}\) by an exact Taylor sum at \(h=0\). All interval comparisons use rational arithmetic. The printed decimal approximations of the centers and error radii summarize those comparisons.
 
 Run **`python3 ch39-retarded-continuum-certificate.py`** from this directory.
+
+## Continuum bounds for a shared spatial timing field at \(R=40\)
+
+At a source point \(\mathbf x\), add a measurable argument shift \(h(\mathbf x)\) to the retarded time of every tap. The shifts may differ between source points, with \(|h|\le\eta=10^{-6}\). Write \(K(\mathbf x)\) for the first derivative of the signed tidal integrand with respect to this shared argument. With \(d=|R e_1-\mathbf x|\) and \(\delta=d-(R-x_1)\), it is
+\[
+K(\mathbf x)=-\frac{R}{2d}\sum_i w_i\,\partial_t^3 S_{23}(u_i+x_1-\delta,\mathbf x).
+\]
+The linearized change is \(\int Kh\) and its maximum absolute value is \(\eta N\), where \(N=\int|K|\). The field \(\eta\,\operatorname{sgn}K\) attains the linearized maximum. These fields describe sampling or path uncertainty in the retarded integral. Applying a spatially varying shift as a change to the source would require a new check of stress conservation.
+
+For the same source and taps, the replay certifies \(1159.31<N<1259.40\). It keeps the signed sum of temporal derivatives at each source point before taking absolute bounds. Expand the temporal factors through delay order six. Keep transverse degree six and axial degree eight in the kernel expansion above. Taylor's theorem and the two kernel tail estimates give a polynomial \(P\) with \(\int |K-P|<0.08113\). The delayed time arguments remain inside \(0<s<1/6\) for the entire shift range. The spatial factors of \(P\) contain a common nonnegative weight \(W=(1-x_1^2)^5(1-x_2^2)^6(1-x_3^2)^8\), so \(P=WQ\) for a polynomial \(Q\).
+
+For each of sixteen equally spaced axial slabs \(D\), exact integration gives
+\[
+\left|\int_D P\right|\le\int_D|P|
+\le\sqrt{\left(\int_D W\right)\left(\int_D W Q^2\right)}.
+\]
+The script adds these lower and upper bounds, rounds the square roots upward with integer arithmetic, and includes the \(L^1\) approximation error. The field \(h=\eta\,\operatorname{sgn}(\int_D P)\) on each slab also witnesses the stated lower bound for the linear change, after allowing for \(\int |K-P|\).
+
+For finite shifts, Taylor's theorem bounds the absolute nonlinear remainder by \(M\eta^2/2\). Here a uniform bound on \(|\partial_t^4S_{23}|\) over the shifted segments gives \(M\) after multiplication by \(4R\sum_i|w_i|/(R-1)\). The factor \(4\) includes cube volume and the tidal factor \(1/2\). The remainder is below \(0.00007572\). Adding it to the upper bound and subtracting it for the slab witness gives a worst-case absolute score change strictly between \(0.00108359\) and \(0.00133512\).
+
+Run **`python3 ch39-retarded-spatial-jitter.py`** from this directory.
