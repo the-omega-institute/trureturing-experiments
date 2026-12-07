@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "sources": 14,
+  "allowed_changes": "carrier range, output identifiers and publication counts only",
+  "source_sha256": "611bb5398f895161239f480939d4cee3b9578c8cfa162e85ae915745ef9192d0"
+}

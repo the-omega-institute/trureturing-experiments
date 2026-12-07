@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "assertions": 22825,
+  "random_symmetric_matrices": 560,
+  "strict_example": {
+    "M_entry": "27/128",
+    "v": [
+      1,
+      2,
+      3
+    ],
+    "w": [
+      1,
+      2,
+      1
+    ],
+    "r": "5/6",
+    "old_slacks": [
+      "-1561/2592",
+      "3439/2592",
+      "-1561/2592"
+    ],
+    "new_slacks": [
+      "317/10368",
+      "3439/2592",
+      "317/10368"
+    ],
+    "constant_weight_already_passes": true
+  },
+  "nonsymmetric_consistency_counterexample": true,
+  "implementation_sha256": "146b4633432a2092f1cfbd14e735e751d442dfa3a17e2d5ee1caf775c14198ce",
+  "Lean_verified": false,
+  "independent_native_replay": false
+}

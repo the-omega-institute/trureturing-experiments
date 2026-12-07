@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "carrier": 1161,
+  "rows": 5632,
+  "tightened_rows": 0,
+  "mass": "22199645445395130806",
+  "moment": "843919107694223140366198",
+  "source_sha256": "92c2b4320f8149650d0a8e832732787e7ef5a0f4733703c3f84d35281d113789",
+  "implementation_sha256": "146b4633432a2092f1cfbd14e735e751d442dfa3a17e2d5ee1caf775c14198ce",
+  "new_native_actions": 0,
+  "Lean_verified": false
+}

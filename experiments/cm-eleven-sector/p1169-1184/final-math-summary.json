@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "science_exit": 0,
+  "postprocess_exit": 0,
+  "owner_assertions": 128144,
+  "independent_assertions": 118395,
+  "new_band_floor": "31775412825253/4300800000000",
+  "native_symmetry_gain": 0,
+  "native_box_gain": 0,
+  "checked_box_rows": 180224,
+  "prospective_pairs": 1183,
+  "prospective_conclusions": 98,
+  "new_Lean_verification": false,
+  "book_check_exit": 0,
+  "final_guard_exit": 0,
+  "original_failed_book_exit": 1,
+  "book_warnings": 6
+}
