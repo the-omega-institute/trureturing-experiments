@@ -8,6 +8,8 @@
 
 第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出) 允许两侧边缘不同时，可分输出存在的边界是 $\max p+\max r\le3/2$。[异边缘复算](replay/ch39-hopf-holonomy-channel.md#两侧泡利边缘不同时) · [指定 Bell 分布并重建联合表](replay/ch39-hopf-holonomy-channel.md#指定-bell-分布的可达性与联合表重建) · [固定边缘的最小 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最小-chsh-值) · [固定边缘的最大 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最大-chsh-值)
 
+在同一预制单态模型中，两组不等泡利边缘的实际最大 CHSH 值严格小于 $2$，逐轴独立取端点却会误判。两组误差容限都用总变差界精确复算。 [校准反例与误差界](replay/ch39-hopf-holonomy-channel.md#两侧边缘校准误差下的-chsh-判别)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
