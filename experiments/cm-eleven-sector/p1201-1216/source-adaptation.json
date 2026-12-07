@@ -1,0 +1,98 @@
+{
+  "previous_round": 296,
+  "carrier_band": [
+    1201,
+    1216
+  ],
+  "allowed_changes": [
+    "carrier-range admission",
+    "artifact identity",
+    "endpoint counts"
+  ],
+  "sources": [
+    {
+      "previous": "r296-block-square.cpp",
+      "current": "r306-block-square.cpp",
+      "previous_sha256": "835e1f9b0994ff3b68a0771f3addd58a578253d6983e521f9134fa5e8016e8f6",
+      "current_sha256": "9c944f2052b8ca27164ae2bb6d4a974508ed0faae89592c1185c14974f1dabe8",
+      "identical": false
+    },
+    {
+      "previous": "r296-fourth-power.cpp",
+      "current": "r306-fourth-power.cpp",
+      "previous_sha256": "6cc3540ca69ea7c2b33319cb4ec9e6c0a30f312204bc8f7faa22b4e97c264eff",
+      "current_sha256": "96819b36afbf366e92a3c52895de47ccc3e6578a9b3448de2a5558f57f0479f6",
+      "identical": false
+    },
+    {
+      "previous": "r296-coefficients.py",
+      "current": "r306-coefficients.py",
+      "previous_sha256": "9548bd0d30bb74e2e7ac83a8ff1358b193807201f2f14a0608dd19cd257d6d10",
+      "current_sha256": "97be9f9869607b55b951abffab813d1627210e47b646232bbc8842269dbff74c",
+      "identical": false
+    },
+    {
+      "previous": "r296-square-check.py",
+      "current": "r306-square-check.py",
+      "previous_sha256": "42dd166331988b8aee0e518b3c0c4ba1d0e2010c802d16fc1f4c426948169f82",
+      "current_sha256": "bed72fb1af54ca459b0c0707e48cbb7fe4ad5c4148950b5945aa9072556bf396",
+      "identical": false
+    },
+    {
+      "previous": "r296-fourth-check.py",
+      "current": "r306-fourth-check.py",
+      "previous_sha256": "1cd3cc806024f869baa843c5e8cbbb035ac05f61020e676f398e62fec6d9ff21",
+      "current_sha256": "68e40bee72a6a77f346230c9d5401a6fe5094aaf443b6dc3cfa95c108790af59",
+      "identical": false
+    },
+    {
+      "previous": "r85-complete-integrals.py",
+      "current": "r85-complete-integrals.py",
+      "previous_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+      "current_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+      "identical": true
+    },
+    {
+      "previous": "paired-row-certificate.py",
+      "current": "paired-row-certificate.py",
+      "previous_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+      "current_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+      "identical": true
+    },
+    {
+      "previous": "weighted-paired-certificate.py",
+      "current": "weighted-paired-certificate.py",
+      "previous_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+      "current_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+      "identical": true
+    },
+    {
+      "previous": "affine-weight-certificate.py",
+      "current": "affine-weight-certificate.py",
+      "previous_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+      "current_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+      "identical": true
+    },
+    {
+      "previous": "audit-native-affine.py",
+      "current": "audit-native-affine.py",
+      "previous_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+      "current_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+      "identical": true
+    },
+    {
+      "previous": "run-science.py",
+      "current": "run-science.py",
+      "previous_sha256": "e9c0fa61d8f50b7743059d0e6ab9c937f9e5a02640853d5d7ea8846004a84980",
+      "current_sha256": "b14e5b364098f77aa425ead47be89fd11ec5a1f38af8c7f8267e3478e4b929b8",
+      "identical": false
+    },
+    {
+      "previous": "postprocess-science.py",
+      "current": "postprocess-science.py",
+      "previous_sha256": "b492da743209e3d2b69e56860eab392eeec617c417b011525ab13740f9fbd2dd",
+      "current_sha256": "e8b43fc53ff7f0b032638248e4c4a66a947700e7f4a906474885fec6b1e050fd",
+      "identical": false
+    }
+  ]
+}
