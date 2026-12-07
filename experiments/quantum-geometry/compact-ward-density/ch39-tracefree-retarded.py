@@ -6,28 +6,34 @@ from pathlib import Path
 from runpy import run_path
 
 
-def check_stress_symbol(potential_weight=Fraction(1)):
-    ward = run_path(str(Path(__file__).with_name("ch39-compact-ward-density.py")))
-    add, scale, delta = (ward[name] for name in ("add", "scale", "delta"))
+def tracefree_stress(ward, potential, derivative):
+    add, scale = (ward[name] for name in ("add", "scale"))
     axes = ward["AXES"]
 
-    def apply_a(i, potential):
+    def apply_a(i, value):
         if i == 1:
-            return delta(potential, 2)
+            return derivative(value, 2)
         if i == 2:
-            return scale(delta(potential, 1), -1)
+            return scale(derivative(value, 1), -1)
         return {}
 
-    def apply_b(i, potential):
+    def apply_b(i, value):
         if i < 3:
-            return delta(delta(potential, 3), i)
-        return scale(add(delta(delta(potential, 1), 1),
-                         delta(delta(potential, 2), 2)), -1)
+            return derivative(derivative(value, 3), i)
+        return scale(add(derivative(derivative(value, 1), 1),
+                         derivative(derivative(value, 2), 2)), -1)
 
+    return {(i, j): add(apply_a(i, apply_b(j, potential)),
+                        apply_a(j, apply_b(i, potential)))
+            for i in axes for j in axes}
+
+
+def check_stress_symbol(potential_weight=Fraction(1)):
+    ward = run_path(str(Path(__file__).with_name("ch39-compact-ward-density.py")))
+    add, delta = (ward[name] for name in ("add", "delta"))
+    axes = ward["AXES"]
     impulse = {(0, 0, 0, 0): potential_weight}
-    stress = {(i, j): add(apply_a(i, apply_b(j, impulse)),
-                         apply_a(j, apply_b(i, impulse)))
-              for i in axes for j in axes}
+    stress = tracefree_stress(ward, impulse, delta)
     ward["check_ward"]({}, {axis: {} for axis in axes}, stress)
     assert not add(*(stress[i, i] for i in axes))
     cross_word = delta(delta(delta(impulse, 1), 1), 1)
@@ -66,10 +72,12 @@ def bump_derivative_terms(order):
     return tuple(terms)
 
 
-def scaled_retarded_cross(radius, u, count, *, quarter_turn=False, time_order=0, source_delay=None):
+def scaled_retarded_cross(radius, u, count, *, quarter_turn=False, time_order=0,
+                           source_delay=None, potential_shear=0):
     """Midpoint rule for R times the retarded stress integral or its time derivatives.
 
-    source_delay adds a timing offset at each integration node.
+    source_delay offsets the samples. potential_shear delays the potential by
+    potential_shear*x1 and also includes the spatial chain rule in the stress.
     """
     assert 0 <= time_order <= 4
     if time_order:
@@ -88,6 +96,8 @@ def scaled_retarded_cross(radius, u, count, *, quarter_turn=False, time_order=0,
     step = 2 / count
     grid = [-1 + step * (i + 0.5) for i in range(count)]
     points = [(y, bump_derivatives(y)) for y in grid]
+    chain = 1 + potential_shear
+    chain_squared, chain_cubed = chain**2, chain**3
 
     def integrand_samples():
         for y1, (g, dg, ddg, dddg, _) in points:
@@ -104,10 +114,12 @@ def scaled_retarded_cross(radius, u, count, *, quarter_turn=False, time_order=0,
                     delay = transverse_squared / (distance + axial_distance)
                     if source_delay is not None:
                         delay += source_delay(y1, y2, y3)
+                    if potential_shear:
+                        delay += potential_shear*y1
                     f, df, ddf, dddf = time_jet(u - delay)[:4]
                     # Differentiate at fixed source time before using retardation.
-                    d111 = f*dddg - 3*df*ddg + 3*ddf*dg - dddf*g
-                    d122 = (f*dg - df*g) * ddh
+                    d111 = f*dddg - 3*(chain*df)*ddg + 3*(chain_squared*ddf)*dg - chain_cubed*dddf*g
+                    d122 = (f*dg - chain*df*g) * ddh
                     yield k * (d111*h + d122) * (radius / distance)
 
     # Active rotation sends S23 to -S32 in the fixed detector frame.
