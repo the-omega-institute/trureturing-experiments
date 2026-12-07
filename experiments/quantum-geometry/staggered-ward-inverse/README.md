@@ -34,6 +34,13 @@ Swapping the two copies is an isometry and sends the distance difference to its 
 
 The minimax statement uses arbitrary residual vectors in the linear readout model at fixed calibrations. The lower-bound vectors need only satisfy the edge error budgets. In the staggered model a specified full field fixes its own \(E=(\Box-m^2)\phi\), so additional compatible field data can restrict the admissible residuals. The odd-walk identity and its error upper bound apply to the actual staggered flux.
 
+
+## Parallel readings
+
+With finitely many indexed observations, group a pair of endpoints and its reverse into one unordered edge. Choose one observation of minimum budget in each group. Restricting any compatible original transcript to these representatives gives a compatible compressed transcript. Conversely, copy each compatible compressed reading to every original index in its group. Each original budget is at least the selected minimum, so the expanded transcript is compatible with the same residual. Composing any estimator with the appropriate map gives an estimator on the other transcript space with the same uniform guarantee. Thus the two sets of attainable radii agree. This permits an alternating shortest odd walk to use the original indices of the minimum-budget representatives.
+
+For the indexed replay, the pair with endpoints 0 and 1 has budgets 3 and 0 in opposite orientations. The pair with endpoints 0 and 2 has budgets 1/3 and 9. The edge from 1 to 2 has budget 1/2. The resulting least radius at root 0 is 5/6, attained by the original-index alternating walk. The replay checks both indistinguishable residuals, expansion of a noisy transcript with unequal parallel readings, and a bipartite example at several amplitudes. The unbounded bipartite conclusion follows because every alternating residual and its negative yield the same all-zero transcript, with no restriction on magnitude. [Indexed formulation](https://github.com/the-omega-institute/trureturing/issues/41018#issuecomment-7467372761)
+
 ## Exact rational checks
 
 On a unit-spaced time orbit of length three, the massless scalar values \((0,1,3)\) have Euler values \((-4,-1,5)\), oriented differences \((1,2,-3)\), and corrected fluxes \((-5/2,4,-3/2)\) from the staggered stencil. The normalized means \((-5/2,2,1/2)\) recover every Euler value. Unit raw error budgets give an exact reconstruction error of \(11/6\) at the first vertex, attained by perturbing the three fluxes by \((1,-1,-1)\). A second fixture applies the actual mixed tensor stencil on two axes and checks both the temporal and spatial edge normalizations.

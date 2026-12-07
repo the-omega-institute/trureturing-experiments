@@ -176,7 +176,57 @@ def check_graph_minimax():
     print("Weighted graph minimax error is 67/30, attained by opposite residuals")
 
 
+def check_indexed_minimax():
+    readings = ((0, 1, F(3)), (1, 0, F(0)), (1, 2, F(1, 2)),
+                (2, 0, F(1, 3)), (0, 2, F(9)))
+    representatives = {}
+    for index, (left, right, budget) in enumerate(readings):
+        key = (min(left, right), max(left, right))
+        selected = representatives.get(key)
+        if selected is None or budget < readings[selected][2]:
+            representatives[key] = index
+
+    assert representatives == {(0, 1): 1, (1, 2): 2, (0, 2): 3}
+    weights = {key: readings[index][2] for key, index in representatives.items()}
+    plus = cover_distances(range(3), weights, (0, 1))
+    minus = cover_distances(range(3), weights, (0, -1))
+    distance = plus[0, -1]
+    assert distance == F(5, 6) == minus[0, 1]
+    potential = tuple(minus[vertex, 1] - plus[vertex, 1] for vertex in range(3))
+    assert potential[0] == distance
+
+    walk = (1, 2, 3)
+    assert sum(readings[index][2] for index in walk) == distance
+    for sign in (-1, 1):
+        endpoint_means = tuple(sign * (potential[left] + potential[right]) / 2
+                               for left, right, _ in readings)
+        assert all(abs(mean) <= budget for mean, (_, _, budget)
+                   in zip(endpoint_means, readings))
+        assert odd_start(tuple(endpoint_means[index] for index in walk)) == sign * distance
+
+    # One compatible noisy transcript has mutually different parallel readings.
+    residual = (F(1, 4), F(-1, 2), F(3, 4))
+    true_means = tuple((residual[left] + residual[right]) / 2 for left, right, _ in readings)
+    observed = tuple(mean + budget for mean, (_, _, budget) in zip(true_means, readings))
+    compressed = {key: observed[index] for key, index in representatives.items()}
+    assert observed[0] != observed[1] and observed[3] != observed[4]
+    for mean, (left, right, budget) in zip(true_means, readings):
+        expanded = compressed[min(left, right), max(left, right)]
+        assert abs(expanded - mean) <= budget
+
+    bipartite = ((0, 1, F(0)), (1, 0, F(2)), (1, 2, F(1, 2)))
+    for radius in (F(0), F(17, 9), F(10**6)):
+        magnitude = abs(radius) + 1
+        for sign in (-1, 1):
+            alternating = (sign * magnitude, -sign * magnitude, sign * magnitude)
+            assert abs(alternating[0]) > radius
+            assert all(alternating[left] + alternating[right] == 0
+                       for left, right, _ in bipartite)
+    print("Indexed Ward minimax radius 5/6, with reversed readings and a zero budget")
+
+
 if __name__ == "__main__":
     check_staggered_orbits()
     check_graph_minimax()
+    check_indexed_minimax()
     print("Inverse staggered Ward replay passed")
