@@ -443,6 +443,49 @@ def check_joint_character_readout():
     print(f"joint Pauli readout: {len(samples)} exact inversions and "
           f"{len(extra)} indistinguishability controls with joint TV 1")
 
+    check_readout_calibration(signs, extra)
+
+
+def check_readout_calibration(signs, extra):
+    """Certify the sharp joint TV bound for six equally calibrated correlations."""
+    cell_signs = tuple(zip(*(signs[key] for key in extra)))
+    corner_counts = {}
+    for corner in product((-1, 1), repeat=len(extra)):
+        absolute_sum = sum(abs(sum(e * sign for e, sign in zip(corner, cell)))
+                           for cell in cell_signs)
+        corner_counts[absolute_sum] = corner_counts.get(absolute_sum, 0) + 1
+    assert corner_counts == {24: 32, 36: 32}
+    constant = Fraction(max(corner_counts), 32)
+    assert constant == Fraction(9, 8)
+
+    epsilon = Fraction(1, 6)
+    direction = tuple(map(sum, cell_signs))
+    center = (Fraction(1, 16),) * 16
+    plus = tuple(base + epsilon * change / 16 for base, change in zip(center, direction))
+    minus = tuple(base - epsilon * change / 16 for base, change in zip(center, direction))
+    uniform = (Fraction(1, 4),) * 4
+    for table, target in ((plus, epsilon), (minus, -epsilon)):
+        matrix = tuple(table[start:start + 4] for start in range(0, 16, 4))
+        assert min(table) >= 0 and coupling["marginals"](matrix) == (uniform,) * 3
+        for key in extra:
+            assert sum(entry * sign for entry, sign in zip(table, signs[key])) == target
+        assert sum(abs(a - b) for a, b in zip(table, center)) / 2 == constant * epsilon
+    diameter = sum(abs(a - b) for a, b in zip(plus, minus)) / 2
+    assert diameter == 2 * constant * epsilon
+
+    positive = tuple(Fraction(max(change, 0), 18) for change in direction)
+    negative = tuple(Fraction(max(-change, 0), 18) for change in direction)
+    positive_matrix = tuple(positive[start:start + 4] for start in range(0, 16, 4))
+    negative_matrix = tuple(negative[start:start + 4] for start in range(0, 16, 4))
+    assert sum(positive) == sum(negative) == 1
+    assert coupling["marginals"](positive_matrix) == coupling["marginals"](negative_matrix)
+    assert sum(abs(a - b) for a, b in zip(positive, negative)) / 2 == 1
+    for key in extra:
+        assert sum((a - b) * sign for a, b, sign in zip(positive, negative, signs[key])) == 1 / constant
+    print(f"Pauli readout calibration: {sum(corner_counts.values())} corners, "
+          f"sharp TV factor {constant}, attained diameter {diameter} at error {epsilon}, "
+          f"joint TV 1 at pairwise gap {1 / constant}")
+
 
 def main():
     parser = ArgumentParser(description=__doc__)
