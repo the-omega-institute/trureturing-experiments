@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "removed": [
+    {
+      "path": "r292-block-square",
+      "sha256": "0c6b4ab47f3fccc9fbc4972d6c4c05924505c4d2c4a7bcb679b4fd48fc52dcdb",
+      "bytes_logical": 37856,
+      "reason": "original native process and every consumer have exited0"
+    },
+    {
+      "path": "r292-fourth-power",
+      "sha256": "0d9b4966ae85d1c39b784cdcd4fe07068b379b61249fe15d77a0f3f8861037d3",
+      "bytes_logical": 39904,
+      "reason": "original native process and every consumer have exited0"
+    },
+    {
+      "path": "predecessor-minimum-native.json",
+      "sha256": "195898bb91e54ecb42dde124d7e3099f7ebbfb5aac6b515201bc3b9c46bb2e30",
+      "bytes_logical": 499860,
+      "reason": "completed extraction or external-post staging; original data/result preserved"
+    },
+    {
+      "path": "predecessor-minimum-affine.json",
+      "sha256": "d4b662376e25009ceadcdf68916e002ec57a188ff16aadf81234fdc67f7b8a7d",
+      "bytes_logical": 2593,
+      "reason": "completed extraction or external-post staging; original data/result preserved"
+    },
+    {
+      "path": "claim.txt",
+      "sha256": "8a588d67d350329a48b81adc45f50754926832b5072c5f26aad7946ea3d2a174",
+      "bytes_logical": 1970,
+      "reason": "completed extraction or external-post staging; original data/result preserved"
+    },
+    {
+      "path": "__pycache__",
+      "reason": "reproducible bytecode; all consumers finished"
+    }
+  ],
+  "native_matrices_remaining": 0,
+  "extra_worktrees": 0,
+  "core_worktree": "clean assigned tree retained for continuousR293",
+  "retained_generated_input": {
+    "path": "r292-coefficients.npz",
+    "reason": "needed by the next immutable source/receipt archive manifest and recovery until readback; reclaim immediately after that consumer finishes"
+  },
+  "unique_sources_receipts_and_note": "protected until archive/readback and bilingual acceptance",
+  "physical_bytes_reclaimed": "not-measured"
+}

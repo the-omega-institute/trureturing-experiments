@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "steps": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r292-evidence/postprocess-science.py"
+      ],
+      "exit_code": 0,
+      "seconds": 15.21447033318691,
+      "source_sha256": "1d28878036771544e9a0f183d4d205cc4ae7809fca04e350828a71aa0f252291",
+      "source_unchanged": true,
+      "stdout_sha256": "8a327c568bd19f02fabe9d524ce693285e28398d8a37eab0574a80bf061152db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r292-evidence/concave-tent.py",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r292-evidence/r292-fourth-certificates.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r292-evidence/affine-weight.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r292-evidence/concave-tent-native.json"
+      ],
+      "exit_code": 0,
+      "seconds": 87.58951037493534,
+      "source_sha256": "92eb9b4139491ff6463c3ae51c5db0347afe79c976857fb9c9886a031f2f3843",
+      "source_unchanged": true,
+      "stdout_sha256": "91cfa1c8ce9dac82cb9c82e8e268fc6397edb40e9afec2e0e107f4987289b924",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "seconds": 102.89019470801577
+}

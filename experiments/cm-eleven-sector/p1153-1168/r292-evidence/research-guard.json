@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "book_check_exit": 0,
+  "science_exit": 0,
+  "postprocess_exit": 0,
+  "complete_rows": 90112,
+  "original_pairs_preserved": 1151,
+  "interval_conclusions_preserved": 94,
+  "prospective_pairs": 1167,
+  "prospective_conclusions": 96,
+  "owner_assertions": 992,
+  "independent_assertions": 27216,
+  "new_Lean_verification": false,
+  "new_native_action_for_tent": false,
+  "full_native_replay": false,
+  "note_sha256": "cf418a0b4b46bcf686bdab4437defedc38b7d7c9d4512009221dc2649a26d1d7",
+  "no_repo_changes": true,
+  "implementation_sha256": "92eb9b4139491ff6463c3ae51c5db0347afe79c976857fb9c9886a031f2f3843"
+}

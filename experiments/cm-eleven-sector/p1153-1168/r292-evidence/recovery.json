@@ -1,0 +1,56 @@
+{
+  "state": "complete-insight-awaiting-immutable-archive-and-bilingual-publication",
+  "recorded_unix": 1796617627.170076,
+  "science_tool_session": 30132,
+  "science_handle": "science-handle.json",
+  "science_original_pid": 80128,
+  "science_completion": "science-terminal.json",
+  "book_tool_session": 65485,
+  "book_original_pid": 80716,
+  "book_completion": "book-check-terminal.json",
+  "book_checked_head": "621df4c1ca44721029b36768681522cb61d68950",
+  "postprocess_after_real_science_exit": [
+    "finish-science.py"
+  ],
+  "guard_after_both_real_exits": "research-guard.py",
+  "note": "../notes-r292.md",
+  "completed_mathematics": [
+    "concave-diagnostics.json",
+    "reviewer/exact_review.json",
+    "reviewer/clipping_and_radius_review.json",
+    "reviewer/dense_hermitian_review.json"
+  ],
+  "resume": "Read any original terminal receipt and preserve actual exit first. Do not duplicate a native kernel or a book check. Do not change book inputs until its original result is joined. Preserve generated coefficients until complete native reconciliation; cleanup binaries and matrices after their consumers finish.",
+  "prior_book_PR": {
+    "number": 8654,
+    "state": "MERGED",
+    "commit": "a9871efd89d6e403a409597a143ee8fc935479d2",
+    "all_9_source_blobs_match": true,
+    "issue8646": "CLOSED",
+    "Pages": "not-claimed"
+  },
+  "prior_archive_PR": {
+    "number": 1551,
+    "state": "OPEN",
+    "head": "11acdaa88c4ca5fe7b55427af3ba6c1f786e7e7a",
+    "checks": "five-success",
+    "mergeability": "UNKNOWN; no conflict or specific blocker established",
+    "auto_merge_enabled": false,
+    "normal_squash_allowed": true,
+    "review_state": "not inferred from empty latestReviews",
+    "source": "delegated read-only GitHub readiness observation; no mutation"
+  },
+  "protected_until": "Immutable source/receipt archive and readback, then bilingual publication acceptance. Unique mathematical proof and original acceptance evidence are retained while cited; reproducible temporary arrays and binaries are removed after consumers finish.",
+  "original_science_exit": 0,
+  "original_book_exit": 0,
+  "original_postprocess_exit": 0,
+  "final_guard_exit": 0,
+  "note_sha256": "cf418a0b4b46bcf686bdab4437defedc38b7d7c9d4512009221dc2649a26d1d7",
+  "active_owned_jobs": 0,
+  "all_original_handles_joined": true,
+  "do_not_repeat_completed_kernels": true,
+  "guard": "pass",
+  "cleanup": "cleanup.json",
+  "math_summary": "final-math-summary.json",
+  "next": "Synchronize main containing merged #8654. Finish original archive #1551 only once normal CLEAN readiness is verified; auto-merge is disabled. Archive/read back R292 original sources and receipts, then publish the reviewed concave proof and sixteen original endpoint pairs, reaching1167/96. No new band before that publication."
+}
