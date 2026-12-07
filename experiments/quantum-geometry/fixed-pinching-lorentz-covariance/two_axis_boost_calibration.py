@@ -87,6 +87,42 @@ def fixture(name, kraus, expected_defect):
           f"  min accept={min(acceptance)}")
 
 
+def spin_marginal(joint):
+    return tuple(tuple(sum(joint[2 * i + k][2 * j + k] for k in range(2))
+                       for j in range(2)) for i in range(2))
+
+
+def spectator_correlation_control():
+    bell = scale(Q(1, 2), ((1, 0, 0, 1), (0, 0, 0, 0),
+                          (0, 0, 0, 0), (1, 0, 0, 1)))
+    swap = ((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1))
+
+    def with_spectator(spin):
+        return tuple(tuple(spin[i // 2][j // 2] * I[i % 2][j % 2]
+                           for j in range(4)) for i in range(4))
+
+    swapped = congruence(swap, bell)
+    assert spin_marginal(bell) == spin_marginal(swapped) == CENTER
+    for axis in AXES.values():
+        for sign in (-1, 1):
+            operator = scale(Q(1, 3), add(scale(2, I), scale(sign, axis)))
+            filter_first = congruence(swap, congruence(with_spectator(operator), bell))
+            filter_last = congruence(with_spectator(operator), swapped)
+            for joint in (filter_first, filter_last):
+                accepted = sum(joint[i][i] for i in range(4))
+                assert accepted == Q(5, 9)
+                expectation = trace(mul(axis, spin_marginal(joint))) / accepted
+                assert expectation == sign * BETA
+
+            eigenstate = scale(Q(1, 2), add(I, scale(sign, axis)))
+            product = scale(Q(1, 2), with_spectator(eigenstate))
+            outcome = spin_marginal(congruence(swap, product))
+            assert outcome == CENTER
+            error = (1 - sign * trace(mul(axis, outcome))) / 2
+            assert error == Q(1, 2)
+    print("Bell + SWAP      defect=           0  product-reference wrong=1/2  accept=5/9")
+
+
 def main():
     fixture("identity", (I,), Q(0))
     fixture("phase flip", (Z,), Q(2))
@@ -103,3 +139,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    spectator_correlation_control()
