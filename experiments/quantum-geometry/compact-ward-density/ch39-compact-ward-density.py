@@ -36,8 +36,12 @@ def moments(poly):
 def spatial_potentials(density):
     if moments(density):
         raise ValueError("nonzero spatial mass or dipole at some time")
+    if not density:
+        return {(i, j): {} for i in AXES for j in AXES}
+    origin = tuple(min(key[axis] for key in density) for axis in AXES)
     centered = Counter()
-    for (time, *position), value in density.items():
+    for (time, *site), value in density.items():
+        position = tuple(x - offset for x, offset in zip(site, origin))
         for powers in product(*(range(n + 1) for n in position)):
             term = value
             for n, power in zip(position, powers):
@@ -56,7 +60,8 @@ def spatial_potentials(density):
             term = value
             for n, k in zip(powers, position):
                 term *= comb(n, k) * (-1)**(n - k)
-            ordered[i, j][(time, *position)] += term
+            site = tuple(x + offset for x, offset in zip(position, origin))
+            ordered[i, j][(time, *site)] += term
     return {(i, j): scale(add(ordered[i, j], ordered[j, i]), Q(1, 2))
             for i in AXES for j in AXES}
 
@@ -100,6 +105,13 @@ def main():
     for poly in (*current.values(), *stress.values()):
         assert all(0 <= t <= 4 and 0 <= x <= 2 and 0 <= y <= 1 and 0 <= z <= 1
                    for t, x, y, z in poly)
+    shifted_density = delta(delta({(5, 2, 3, 4): Q(1)}, 2), 2)
+    shifted_current, shifted_stress = completed_source(shifted_density)
+    check_ward(shifted_density, shifted_current, shifted_stress)
+    for poly in (*shifted_current.values(), *shifted_stress.values()):
+        assert all(5 <= t <= 7 and x == 2 and 3 <= y <= 5 and z == 4
+                   for t, x, y, z in poly)
+
     for bad in (drive, delta(drive, 1)):
         assert moments(bad)
         try:
@@ -125,6 +137,7 @@ def main():
     assert plus_projection(stress) == 0
     assert plus_projection(alternate) == Q(144, 169)
     print("exact compact Ward identities pass on a time-dependent signed density")
+    print("translated source retains its spatial bounding box")
     print("uncompensated monopole and pure dipole fail the moment test")
     print("same density and current, plus stress symbol 0 versus 144/169")
 
