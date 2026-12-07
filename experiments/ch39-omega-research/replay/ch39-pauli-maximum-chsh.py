@@ -446,6 +446,7 @@ def check_joint_character_readout():
     check_readout_calibration(signs, extra)
     check_triangle_readout(signs)
     check_exact_readout_subsets(signs, extra)
+    check_cyclic_readout_calibration(signs, extra)
 
 
 def check_readout_calibration(signs, extra):
@@ -553,33 +554,34 @@ def check_triangle_readout(signs):
           f"{len(deltas) * len(limits)} exact witnesses, sharp factors 3/4 and 6")
 
 
+def kernel_direction(rows, size):
+    matrix = [[Fraction(entry) for entry in row] for row in rows]
+    pivots = []
+    for column in range(size):
+        row = len(pivots)
+        pivot = next((i for i in range(row, len(matrix)) if matrix[i][column]), None)
+        if pivot is None:
+            continue
+        matrix[row], matrix[pivot] = matrix[pivot], matrix[row]
+        divisor = matrix[row][column]
+        matrix[row] = [entry / divisor for entry in matrix[row]]
+        for i, target in enumerate(matrix):
+            if i != row:
+                matrix[i] = [x - target[column] * y for x, y in zip(target, matrix[row])]
+        pivots.append(column)
+    if len(pivots) != size - 1:
+        return None
+    free = next(i for i in range(size) if i not in pivots)
+    direction = [Fraction(0)] * size
+    direction[free] = Fraction(1)
+    for row, column in enumerate(pivots):
+        direction[column] = -matrix[row][free]
+    return tuple(direction)
+
+
 def check_exact_readout_subsets(signs, extra):
     """Find sharp leakage factors for every nonempty set of exact readouts."""
     exterior = (3, 7, 11, 12, 13, 14, 15)
-
-    def kernel_direction(rows, size):
-        matrix = [[Fraction(entry) for entry in row] for row in rows]
-        pivots = []
-        for column in range(size):
-            row = len(pivots)
-            pivot = next((i for i in range(row, len(matrix)) if matrix[i][column]), None)
-            if pivot is None:
-                continue
-            matrix[row], matrix[pivot] = matrix[pivot], matrix[row]
-            divisor = matrix[row][column]
-            matrix[row] = [entry / divisor for entry in matrix[row]]
-            for i, target in enumerate(matrix):
-                if i != row:
-                    matrix[i] = [x - target[column] * y for x, y in zip(target, matrix[row])]
-            pivots.append(column)
-        if len(pivots) != size - 1:
-            return None
-        free = next(i for i in range(size) if i not in pivots)
-        direction = [Fraction(0)] * size
-        direction[free] = Fraction(1)
-        for row, column in enumerate(pivots):
-            direction[column] = -matrix[row][free]
-        return tuple(direction)
 
     def repeats_an_axis(pairs):
         return any(len({pair[side] for pair in pairs}) < len(pairs) for side in (0, 1))
@@ -629,6 +631,68 @@ def check_exact_readout_subsets(signs, extra):
             checked += 1
     print(f"exact Pauli readout subsets: {checked} proper nonempty subsets, "
           "best factors 6, 4, 2, 2, 2, 0 for one through six readings")
+
+
+def check_cyclic_readout_calibration(signs, extra):
+    """Certify noisy calibration for either directed cycle of three readings."""
+    exterior = (3, 7, 11, 12, 13, 14, 15)
+    cell_signs = tuple(zip(*(signs[key] for key in extra)))
+    triangle = tuple(map(Fraction, (0, -1, 1, 0, 1, 0, -1, 0, -1, 1, 0, 0, 0, 0, 0, 0)))
+    leakage = tuple(Fraction(x - y, 2) for x, y in zip(signs[1, 3], signs[2, 1]))
+    assert all(a * b >= 0 for a, b in zip(triangle, leakage))
+    probes = (Fraction(0), Fraction(1, 48), Fraction(1, 4), Fraction(1, 2), Fraction(1))
+
+    def readout_gap(table, measured):
+        return max(abs(sum(value * sign for value, sign in zip(table, signs[extra[k]])))
+                   for k in measured)
+
+    def exterior_weight(table):
+        return sum(abs(table[i]) for i in exterior) + abs(table[15])
+
+    rays_checked = 0
+    witnesses_checked = 0
+    for measured in ((0, 3, 4), (1, 2, 5)):
+        for largest in measured:
+            planes = [cell_signs[i] for i in exterior]
+            planes += [tuple(int(k == largest) + sign * int(k == other) for k in range(6))
+                       for other in measured if other != largest for sign in (-1, 1)]
+            directions = {kernel_direction(rows, 6) for rows in combinations(planes, 5)} - {None}
+            for direction in sorted(directions):
+                if abs(direction[largest]) != max(abs(direction[k]) for k in measured):
+                    continue
+                table = tuple(sum(c * sign for c, sign in zip(direction, cell)) for cell in cell_signs)
+                distance = sum(map(abs, table)) / 2
+                delta = readout_gap(table, measured)
+                assert distance <= Fraction(3, 4) * delta + exterior_weight(table)
+                rays_checked += 1
+
+        direction = leakage if measured == (0, 3, 4) else tuple(leakage[4*j + i]
+                                                                 for i, j in product(range(4), repeat=2))
+        assert readout_gap(triangle, measured) == 4
+        assert readout_gap(direction, measured) == 0
+        assert sum(map(abs, direction)) == 8
+        assert exterior_weight(direction) == 4
+        for delta, limit in product((*probes, Fraction(4, 3), Fraction(2)), probes):
+            triangle_mass = min(1, Fraction(3, 4) * delta)
+            leakage_mass = min(1 - triangle_mass, 2 * limit)
+            signed_direction = direction if measured == (0, 3, 4) else tuple(-x for x in direction)
+            difference = tuple(triangle_mass * a / 3 + leakage_mass * b / 4
+                               for a, b in zip(triangle, signed_direction))
+            distance = min(1, Fraction(3, 4) * delta + 2 * limit)
+            first = [max(x, 0) for x in difference]
+            second = [max(-x, 0) for x in difference]
+            first[0] += 1 - distance
+            second[0] += 1 - distance
+            assert sum(first) == sum(second) == 1
+            p, r, q = coupling["marginals"](tuple(tuple(first[i:i + 4]) for i in range(0, 16, 4)))
+            assert (p, r, q) == coupling["marginals"](
+                tuple(tuple(second[i:i + 4]) for i in range(0, 16, 4)))
+            assert p[3] + r[3] == leakage_mass / 2 <= limit
+            assert readout_gap(difference, measured) == Fraction(4, 3) * triangle_mass <= delta
+            assert sum(map(abs, difference)) / 2 == distance
+            witnesses_checked += 1
+    print(f"cyclic Pauli readout calibration: {rays_checked} rays and {witnesses_checked} witnesses, "
+          "sharp factors 3/4 and 2")
 
 
 def main():
