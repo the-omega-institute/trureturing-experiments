@@ -99,6 +99,54 @@ def rank_two(rows, eta, eigenvalues, expected):
     print(f"rank two: {actual[1]} <= budget <= {actual[0]}, gap {actual[0] - actual[1]}")
 
 
+def minimax_calibration(eta):
+    rows = ((3, 0), (0, 1), (0, 2), (0, 2),
+            (1, 1), (1, -1), (1, 1j), (1, -1j))
+    offsets, coeffs, quad = compressed_population(rows)
+    assert quad == ((Q(4, 338), 0, 0), (0, Q(4, 338), 0), (0, 0, Q(57, 338)))
+    g = eta * (2 - eta)
+    midpoint = (quad[0][0] + quad[2][2]) / 2
+    error = g * (quad[2][2] - quad[0][0]) / 2
+    assert error == g * Q(53, 676)
+    weights = [g * x for x in (Q(233, 468), *([Q(425, 468)] * 3), *([Q(3, 4)] * 4))]
+    assert all(0 <= probability <= 1 for probability in weights)
+    intercept = sum(w * b for w, b in zip(weights, offsets))
+    slope = tuple(sum(w * row[i] for w, row in zip(weights, coeffs)) for i in range(3))
+    assert intercept == g * (1 - sum(b*b for b in offsets) - midpoint)
+    assert slope == tuple(-2 * g * sum(b * row[i] for b, row in zip(offsets, coeffs))
+                          for i in range(3))
+    assert intercept == g * Q(485, 676) and slope == (0, 0, -g * Q(96, 676))
+    ensembles = []
+    for axis, pair in enumerate((((1, 1), (1, -1)), ((1, 1j), (1, -1j)), ((1, 0), (0, 1)))):
+        ensemble = []
+        for sign, (u, v) in zip((1, -1), pair):
+            matrix = projector(tuple(a * u + b * v for a, b in rows))
+            pinched = pinch(matrix, eta)
+            budget = 1 - purity(pinched)
+            probability = sum(w * pinched[i][i][0] for i, w in enumerate(weights))
+            assert probability == intercept + sign * slope[axis]
+            assert probability - budget == (error if axis == 2 else -error)
+            ensemble.append((Q(1, 2), matrix))
+        ensembles.append(ensemble)
+    assert all(average(x) == average(ensembles[0]) for x in ensembles)
+    blind = [average([(w, pinch(matrix, eta)) for w, matrix in x]) for x in ensembles]
+    assert all(x == blind[0] for x in blind)
+    assert sum(w * blind[0][i][i][0] for i, w in enumerate(weights)) == intercept
+    print(f"affine calibration: worst error {error}, Z contrast {-2 * slope[2]}, blind {intercept}")
+
+
+def dimension_boundary():
+    for slots, expected in ((8, Q(1)), (9, Q(65, 64))):
+        p = [Q(0)] + [Q(1, slots - 1)] * (slots - 1)
+        m = [Q(1)] + [Q(0)] * (slots - 1)
+        assert sum(p) == sum(m) == 1
+        assert all(a + b <= 1 for a, b in zip(p, m))
+        # The two columns occupy disjoint supports, so only the Z coefficient is nonzero.
+        lam = sum((a - b)**2 for a, b in zip(p, m)) / 4
+        assert 1 - sum(x*x for x in p) + lam / 2 == expected
+        print(f"{slots} slots: maximal eigenvalue at full pinching {expected}")
+
+
 def main():
     eta = Q(1, 2)
     diagonal_steering((1,) * 8, eta, Q(21, 32))
@@ -112,3 +160,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    minimax_calibration(Q(1, 2))
+    dimension_boundary()
