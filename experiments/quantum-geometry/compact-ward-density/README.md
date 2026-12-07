@@ -345,3 +345,45 @@ The earlier compact branch envelope rescales by the three spatial derivatives an
 At null times \(t=R+u\), the scaled argument is \(r/R=e_1-v-(uv+z)/R\). For each fixed \(u\), strict subluminality keeps this scaled argument a uniform distance from zero for large \(R\). The differentiated kernel is homogeneous of degree \(-6\) in \(r\), so the normalized tide is \(O(R^{-6})\). For \(u=0\) and every \(R\ge40\), the same rational box certificate applies to \(r/((1-w)R)\). It gives lower and upper bounds \(M/((1-w)R)^6\) and \(3M/((1-w)R)^6\) for this profile. This comparison uses fixed flat transport and the linearized retarded response. Multiplying both branch distributions by a common positive factor scales the stress and tide by that factor and allows an arbitrarily small source amplitude.
 
 Run **`python3 ch39-ballistic-retarded-tide.py`** from this directory.
+
+## A causal elastic source with equal energy and momentum densities
+
+A record at \((0,\mathbf 0)\) selects one of two angular laws for elastic pair scattering. Set \(c=1\) and use the same apparatus frame in both commands. In the conditioned mean sources, energy density and momentum density agree at every spacetime point. Nevertheless, the difference of the retarded cross tides has a nonzero outgoing \(1/R\) term.
+
+Use the spatial operators \(A=(D_2,-D_1,0)\), \(B=(D_1D_3,D_2D_3,-D_1^2-D_2^2)\) defined above, with \(D_i=\partial_i\). For a spacetime potential \(W(\tau,\mathbf z)\) write \(S_{ij}=(A_iB_j+B_iA_j)W\). The tensor \(S\) is symmetric, spatially divergence-free and trace-free. Let \(d\sigma\) be the normalized angular measure on \(|v|=s=1/2\), and let \(g=v^{\mathsf T}Sv\). Define the two lab energy emission rates per spacetime volume and normalized solid angle by
+\[
+Q_\pm(\tau,\mathbf z,v)=H(\tau,\mathbf z)\pm \tfrac12 g(\tau,\mathbf z,v).
+\]
+The common envelope \(H\) dominates \(|g|/2\). Both rates are even under \(v\mapsto-v\). The integral of \(g\) over the sphere is \((s^2/3)\operatorname{tr}S=0\), so both branches have the same total emitted energy rate \(H\) at each vertex.
+
+In each trial use two identical masses with lab energy \(E\) per particle and opposite incoming velocities of magnitude \(s\). At a common scheduled event \((\tau,\mathbf z)\), sample an outgoing direction from \(Q_\pm/H\) and send the pair out at velocities \(v,-v\). Evenness makes \(Q_\pm/H\) the marginal angular law for both labels. For an ensemble of pairs with intensity \(H/(2E)\) per spacetime volume, the outgoing one-particle lab energy measure is \(Q_\pm\,d\sigma\,d\tau\,d^3z\). One can instead sample one event per trial from the normalized schedule proportional to \(H\). That choice divides the mean source by the integral of the pair intensity. Each collision has total four-momentum \((2E,0,0,0)\) on both sides, so the incoming and outgoing endpoint terms in the distributional stress divergence cancel. Every leg contributes the positive stress tensor of a massive particle. The incoming legs, schedule and intensity are common to both commands.
+
+### Why the density and current still agree after transport
+
+With \(\widehat S\) the spatial Fourier transform at wave vector \(k\ne0\), align the first coordinate of an orthonormal frame with \(k\). Write \(v=(w,y,z)\) in this frame. Symmetry, \(\widehat S k=0\) and zero trace give
+\[
+\widehat g(v)=a(y^2-z^2)+2b yz .
+\]
+A quarter-turn around \(k\) reverses the sign of this expression. The four points of such an orbit have the same \(k\cdot v\). The sum of their signed weights is zero, and the weighted transverse velocity cancels in each pair of opposite transverse points. The identities are linear in \(a,b\) and extend to complex Fourier coefficients by applying them to the real and imaginary parts. The complex transport factor \(\exp[-i(t-\tau)k\cdot v]\) is common to the orbit, so it preserves the cancellations. Integrate over the invariant sphere and over all earlier collision times. Both the zeroth and first velocity moments vanish for the transported difference. At \(k=0\) the whole cubic spatial symbol vanishes. Fourier uniqueness then gives \(\Delta T^{00}=\Delta T^{0i}=0\). The spatial trace difference also vanishes because every outgoing leg has the same \(s^2\). These cancellations concern the conditioned means. The density and current of an individual realization follow its two sampled trajectories.
+
+### Retarded cross tide
+
+For an outgoing leg starting at \((\tau,\mathbf z)\), the retarded field uses the straight-trajectory kernel above with \(r=x-\mathbf z-v(t-\tau)\), multiplied by the step at \(t-\tau=|x-\mathbf z|\). At elapsed emission time \(\sigma\ge0\) along the leg, a signal reaches \(x\) at \(t=\tau+\sigma+|x-\mathbf z-v\sigma|\). The function \(\sigma+|x-\mathbf z-v\sigma|\) is strictly increasing because \(s<1\), so an outgoing leg contributes precisely on or after the stated step. Take \(x=R e_1\) and \(u=t-R\). At fixed \(u\) the denominator divided by \(R\) tends to \(1-v_1\), and the step becomes \(\tau\le u+z_1\). Integrating first in \(\tau\) gives a moving endpoint independent of \(v\). On compact intervals of \(u\), the denominator limit and this endpoint give convergence through two \(u\) derivatives for the pulse below.
+
+In the \(1/R\) coefficient, every transverse derivative in \(S\) integrates to zero by spatial compact support. The surviving entry is \(S_{23}=S_{32}=\partial_1^3W\) after that integration. In the cross metric component the surviving angular integral is \(2C_s\), where
+\[
+C_s=\int \frac{(v_2v_3)^2}{1-v_1}\,d\sigma(v)
+=\frac{s^4}{16}\int_{-1}^{1}\frac{(1-\mu^2)^2}{1-s\mu}\,d\mu>0 .
+\]
+Put \(F(u)=\int W(u+z_1,\mathbf z)\,d^3z\). Three spatial integrations by parts against the retarded step give \(\lim_{R\to\infty}R\Delta h_{23}/(4G)=-2C_s F''(u)\). The density, current and trace differences vanish, so the retarded harmonic gauge solution has \(\Delta h_{00}=\Delta h_{0i}=0\) and the gauge-invariant cross tide is \(-\tfrac12\partial_t^2\Delta h_{23}\). Thus
+\[
+\lim_{R\to\infty}\frac{R\,\Delta R_{0203}}{4G}=C_s F^{(4)}(u).
+\]
+
+Use \(\phi(x)=(1-x^2)_+^6\), \(W=\phi(16(\tau-4))\prod_i\phi(z_i)\) and \(H=1297\phi(16(\tau-4))\prod_i(1-z_i^2)_+^3\). Bounding the coefficients of the first three bump derivatives gives \(|g|/2\le(1296/1297)H\). The vertices satisfy \(\tau\ge63/16>\sqrt3\ge|\mathbf z|\), so the record can reach every scheduled event. For an observer at \(R e_1\) with \(R>1\), the distance to the cube is at least \(R-1\). The branch difference is exactly zero for \(u<47/16\).
+
+At \(u=4\) the longitudinal integral gives \(F^{(4)}(4)=20700996900005/2915729723907\). Expand \(C_s\) in even powers by pairing \(\mu,-\mu\). Its series is \(s^4\sum_{j\ge0}s^{2j}/[(2j+1)(2j+3)(2j+5)]\). The first twelve terms and the geometric upper bound on the tail give the outgoing normalized cross tide in \([0.0307385042828,\,0.0307385042847]\).
+
+The calculation fixes the schedule, angular laws and no-incoming-wave condition on a flat background. A material realization needs a local control implementing those angular laws after the record, and the stress of the controller and the record carrier must be included or independently bounded. The outgoing coefficient describes the linearized retarded response to the stated pair ensemble. At that order it also describes the mean of the individual trial fields. If the same local apparatus is reset for both preparations of the [single-bit calibration](#detector-laws-for-a-single-bit-feedback-model), assigning \(B=1\) to \(+\) multiplies the branch mean tide contrast by \(p_H-p_L=36/169\) in the preparation comparison.
+
+Run **`python3 ch39-causal-elastic-shear.py`** from this directory. The replay checks the compact stress symbol, the finite polynomial orbit identities, vertex kinematics, source support, the positive envelope, and the rational enclosure of the outgoing coefficient.
