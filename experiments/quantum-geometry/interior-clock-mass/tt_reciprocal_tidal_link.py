@@ -74,16 +74,20 @@ def thermal_threshold(power, noise_weight, visibility):
     ))
 
 
-def window_optimum():
+def window_optimum(cross=0.):
+    decay = 1 - abs(cross)
     lo, hi = 1., 2.
     for _ in range(55):
-        mid = (lo + hi) / 2
-        if -2 * math.expm1(-mid) > mid:
-            lo = mid
+        scaled = (lo + hi) / 2
+        survival = math.exp(-scaled / decay)
+        if 2/scaled - 1 > survival / (decay * (1 - survival)):
+            lo = scaled
         else:
-            hi = mid
-    x = (lo + hi) / 2
-    return x, x*x / math.expm1(x)
+            hi = scaled
+    scaled = (lo + hi) / 2
+    x = scaled / decay
+    factor = scaled**2 * math.exp(-scaled) / -math.expm1(-x)
+    return x, factor
 
 
 def all_duration_bound(cross, exchange, material, factor, visibility):
@@ -114,7 +118,20 @@ def static_line_integral(distance, length, mass):
 
 def main():
     xs, factor = window_optimum()
+    print('Cross damping fraction, maximizing hold x, rescaled envelope coefficient')
+    for cross in [0., .25, .5, .9, .99]:
+        hold, fixed_factor = window_optimum(cross)
+        decay = 1 - cross
+        assert 1 <= decay * hold <= 2
+        assert 4/math.e**2 <= fixed_factor <= factor
+        # Check the optimum directly in the unscaled objective near the peak.
+        for offset in [.995, 1.005]:
+            trial = hold * offset
+            objective = (decay * trial)**2 * math.exp(-decay * trial) / -math.expm1(-trial)
+            assert objective < fixed_factor
+        print(f'  {cross:.2f}, {hold:.10f}, {fixed_factor:.12f}')
     for cross, exchange, material in [(0., .7, .95), (.35, .2, .5), (-.6, .4, .3)]:
+        _, fixed_factor = window_optimum(cross)
         for x in [.1, xs, 5.]:
             exact = response(x, cross, exchange, material)
             independent = integrate_response(x, cross, exchange, material)
@@ -122,8 +139,8 @@ def main():
         for i in range(1, 101):
             power, weight = response(i / 10, cross, exchange, material)
             for visibility in [.4, .8, 1.]:
-                upper = all_duration_bound(cross, exchange, material, factor, visibility)
-                assert thermal_threshold(power, weight, visibility) <= upper
+                ceiling = all_duration_bound(cross, exchange, material, fixed_factor, visibility)
+                assert thermal_threshold(power, weight, visibility) <= ceiling
     for y in [.5, 1., 2., 4., 10.]:
         assert math.isclose(2 * outgoing(y).imag, angular_overlap(y), abs_tol=2e-8)
 
