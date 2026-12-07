@@ -226,6 +226,35 @@ def check_setting_dependence():
           f"strict crossing above joint-table TV {crossing * table_tv}")
 
 
+def check_xor_drift():
+    """The unique lifts of a Bell-output line have larger TV distances."""
+    third = Fraction(1, 3)
+    p = (third, third, third, Fraction(0))
+    samples = sorted({Fraction(n, d) for d in range(1, 9) for n in range(d + 1)})
+    witnesses = []
+    for parameter in samples:
+        left_weight = third * parameter
+        right_weight = third * (1 - parameter)
+        q = (third, 2 * left_weight, Fraction(0), 2 * right_weight)
+        expected = (
+            (right_weight, left_weight, 0, 0),
+            (left_weight, 0, right_weight, 0),
+            (0, right_weight, left_weight, 0),
+            (0, 0, 0, 0),
+        )
+        table = coupling["reconstruct"](p, p, q)
+        assert table == expected
+        assert coupling["marginals"](table) == (p, p, q)
+        witnesses.append((parameter, q, table))
+    for (s, q_s, table_s), (t, q_t, table_t) in combinations(witnesses, 2):
+        joint_tv = sum(abs(a - b) for row_s, row_t in zip(table_s, table_t)
+                       for a, b in zip(row_s, row_t)) / 2
+        xor_tv = sum(abs(a - b) for a, b in zip(q_s, q_t)) / 2
+        assert joint_tv == t - s == Fraction(3, 2) * xor_tv
+    print(f"unique three-label lifts: {len(witnesses)} rational outputs, "
+          "joint-table TV is 3/2 times XOR TV")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("weights", nargs="*", metavar="WEIGHT",
@@ -235,6 +264,7 @@ def main():
         check_examples()
         check_calibration_gaps()
         check_setting_dependence()
+        check_xor_drift()
         check_grids()
         return
     if len(args.weights) != 8:
