@@ -1,0 +1,16 @@
+Final proof-only review: PASS (manual).
+
+The attained full-box formula is faithful to the independent proof. Nonempty
+full-box feasibility is explicit. All eligible ratio denominators are positive;
+empty minima impose no restriction. The lower-bound argument establishes
+attainment. The convex derivative numerators are nondecreasing, the ordered
+ratio sequences decrease then increase with plateaus, and the text explicitly
+avoids claiming numerical differences are monotone. The O(n log n) claim is
+an exact arithmetic operation count, with no fixed-width or measured native
+speedup claim. The symmetric extremizer family and its original-decomposition
+limitation remain correct. No correction is required.
+
+The exact reviewed bytes are preserved in final-reviewed-proof-prefix.txt;
+final-proof-review.json records their byte/line counts and SHA-256. The
+Original runs and continuation heading and everything after it are excluded.
+No existing diagnostic or native calculation was rerun.

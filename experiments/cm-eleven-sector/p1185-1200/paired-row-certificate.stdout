@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "method": "paired complete rows and a finite Hermitian eigenvalue contradiction",
+  "original_minimum_carrier": 1197,
+  "original_band_matching": "11019288683423/1024000000000",
+  "original_band_floor": "141677061039383/21504000000000",
+  "paired_minimum_carrier": 1197,
+  "paired_band_matching": "2755392971637/256000000000",
+  "paired_band_floor": "8857813019063/1344000000000",
+  "band_improvement": "1169/524288",
+  "total_root_units_saved": 35377,
+  "complete_paired_rows": 90112,
+  "all_original_pairs_preserved": true,
+  "source_receipts_sha256": "07aa9bdecabc08b044baf83bd8b381b85cdd372aa04f6f6eeff2722e7dd715c4",
+  "source_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+  "Lean_verified": false,
+  "independent_full_replay": false
+}

@@ -1,0 +1,238 @@
+{
+  "status": "pass",
+  "steps": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/paired-row-certificate.py",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/r296-fourth-certificates.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/paired-row.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+      "seconds": 2.695704375160858
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/weighted-paired-certificate.py",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/r296-fourth-certificates.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/weighted-paired.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+      "seconds": 3.8025068331044167
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/affine-weight-certificate.py",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/r296-fourth-certificates.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/weighted-paired.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/affine-weight.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+      "seconds": 9.650615000165999
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/audit-native-affine.py",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/r296-fourth-certificates.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/affine-weight.json",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r296-evidence/affine-weight-audit.json"
+      ],
+      "exit_code": 0,
+      "source_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+      "seconds": 2.25375312496908
+    }
+  ],
+  "carriers": [
+    {
+      "carrier": 1185,
+      "Gamma_lower": "1738642313/40000000",
+      "original_norm_upper": "10906039/1048576",
+      "original_k": 10789153,
+      "unit_paired_k": 10786884,
+      "weighted_paired_k": 10146873,
+      "affine_k": 10059268,
+      "affine_floor": "6757135768751/860160000000"
+    },
+    {
+      "carrier": 1186,
+      "Gamma_lower": "43467744877/1000000000",
+      "original_norm_upper": "11040297/1048576",
+      "original_k": 10923411,
+      "unit_paired_k": 10921016,
+      "weighted_paired_k": 10336241,
+      "affine_k": 10259140,
+      "affine_floor": "164847595901879/21504000000000"
+    },
+    {
+      "carrier": 1187,
+      "Gamma_lower": "43469430507/1000000000",
+      "original_norm_upper": "10778451/1048576",
+      "original_k": 10661565,
+      "unit_paired_k": 10659464,
+      "weighted_paired_k": 10008965,
+      "affine_k": 9953005,
+      "affine_floor": "342287757950653/43008000000000"
+    },
+    {
+      "carrier": 1188,
+      "Gamma_lower": "43471114717/1000000000",
+      "original_norm_upper": "5420819/524288",
+      "original_k": 10724752,
+      "unit_paired_k": 10722215,
+      "weighted_paired_k": 10267663,
+      "affine_k": 10198730,
+      "affine_floor": "41530676343671/5376000000000"
+    },
+    {
+      "carrier": 1189,
+      "Gamma_lower": "43472797511/1000000000",
+      "original_norm_upper": "5442537/524288",
+      "original_k": 10768188,
+      "unit_paired_k": 10766068,
+      "weighted_paired_k": 10258115,
+      "affine_k": 10161767,
+      "affine_floor": "333797658098419/43008000000000"
+    },
+    {
+      "carrier": 1190,
+      "Gamma_lower": "4347447889/100000000",
+      "original_norm_upper": "11066065/1048576",
+      "original_k": 10949179,
+      "unit_paired_k": 10947078,
+      "weighted_paired_k": 10347423,
+      "affine_k": 10254123,
+      "affine_floor": "66009155081987/8601600000000"
+    },
+    {
+      "carrier": 1191,
+      "Gamma_lower": "5434519857/125000000",
+      "original_norm_upper": "11110707/1048576",
+      "original_k": 10993821,
+      "unit_paired_k": 10992090,
+      "weighted_paired_k": 10363315,
+      "affine_k": 10268823,
+      "affine_floor": "329478971711299/43008000000000"
+    },
+    {
+      "carrier": 1192,
+      "Gamma_lower": "43477837413/1000000000",
+      "original_norm_upper": "10822741/1048576",
+      "original_k": 10705855,
+      "unit_paired_k": 10703929,
+      "weighted_paired_k": 10061660,
+      "affine_k": 10001972,
+      "affine_floor": "170230063973951/21504000000000"
+    },
+    {
+      "carrier": 1193,
+      "Gamma_lower": "21739757281/500000000",
+      "original_norm_upper": "11055531/1048576",
+      "original_k": 10938645,
+      "unit_paired_k": 10936121,
+      "weighted_paired_k": 10346170,
+      "affine_k": 10257437,
+      "affine_floor": "330018136719373/43008000000000"
+    },
+    {
+      "carrier": 1194,
+      "Gamma_lower": "21740595153/500000000",
+      "original_norm_upper": "2708203/262144",
+      "original_k": 10715926,
+      "unit_paired_k": 10713416,
+      "weighted_paired_k": 10214215,
+      "affine_k": 10127493,
+      "affine_floor": "335383906293349/43008000000000"
+    },
+    {
+      "carrier": 1195,
+      "Gamma_lower": "21741432323/500000000",
+      "original_norm_upper": "11089405/1048576",
+      "original_k": 10972519,
+      "unit_paired_k": 10970425,
+      "weighted_paired_k": 10313194,
+      "affine_k": 10244961,
+      "affine_floor": "330601887863209/43008000000000"
+    },
+    {
+      "carrier": 1196,
+      "Gamma_lower": "43484537587/1000000000",
+      "original_norm_upper": "5480349/524288",
+      "original_k": 10843812,
+      "unit_paired_k": 10841667,
+      "weighted_paired_k": 10201186,
+      "affine_k": 10120255,
+      "affine_floor": "335752757317723/43008000000000"
+    },
+    {
+      "carrier": 1197,
+      "Gamma_lower": "43486209129/1000000000",
+      "original_norm_upper": "5757773/524288",
+      "original_k": 11398660,
+      "unit_paired_k": 11396322,
+      "weighted_paired_k": 10882292,
+      "affine_k": 10797550,
+      "affine_floor": "77002256105629/10752000000000"
+    },
+    {
+      "carrier": 1198,
+      "Gamma_lower": "1739515171/40000000",
+      "original_norm_upper": "1396411/131072",
+      "original_k": 11054402,
+      "unit_paired_k": 11052544,
+      "weighted_paired_k": 10468795,
+      "affine_k": 10364046,
+      "affine_floor": "3258253767421/430080000000"
+    },
+    {
+      "carrier": 1199,
+      "Gamma_lower": "10872387007/250000000",
+      "original_norm_upper": "5559173/524288",
+      "original_k": 11001460,
+      "unit_paired_k": 10998996,
+      "weighted_paired_k": 10322432,
+      "affine_k": 10245634,
+      "affine_floor": "5167468809283/672000000000"
+    },
+    {
+      "carrier": 1200,
+      "Gamma_lower": "43491215389/1000000000",
+      "original_norm_upper": "10748387/1048576",
+      "original_k": 10631501,
+      "unit_paired_k": 10629237,
+      "weighted_paired_k": 10154241,
+      "affine_k": 10062937,
+      "affine_floor": "338247290365681/43008000000000"
+    }
+  ],
+  "complete_rows": 90112,
+  "first_square_independent_samples": 9680,
+  "fourth_independent_samples": 80,
+  "original_band_floor": "141677061039383/21504000000000",
+  "original_minimum": 1197,
+  "unit_paired_band_floor": "8857813019063/1344000000000",
+  "unit_paired_minimum": 1197,
+  "weighted_paired_band_floor": "152266639164383/21504000000000",
+  "weighted_paired_minimum": 1197,
+  "affine_band_floor": "77002256105629/10752000000000",
+  "affine_minimum": 1197,
+  "upper_triangle_entries_generated": 253800448,
+  "affine_gain_over_weighted": "42371/524288",
+  "maximum_affine_weight_bits": 125,
+  "maximum_affine_action_bits": 163,
+  "prospective_original_pairs": 1199,
+  "prospective_interval_conclusions": 100,
+  "historical_pairs_preserved": 1183,
+  "historical_conclusions_preserved": 98,
+  "target": "2057305236341/409600000000",
+  "crossing_debit": "1435648021/344064000",
+  "coefficient_error": "58443/524288",
+  "no_new_native_action_for_affine": true,
+  "Lean_verified": false,
+  "independent_full_native_replay": false
+}

@@ -1,0 +1,230 @@
+# Symmetry returns two moments of a third CM action
+
+This is a manual mathematical checkpoint, with an uncompiled Lean blueprint.
+The reference baseline remains lsernau/grh-lean, grh-compact of 25 November
+2026 (76,149 lines, 794 modules), together with the Brox/Rubinstein
+simplifications. Its classical RH and Dirichlet GRH statements have separate
+frozen evidence. The arguments below neither extend these statements to
+general Dedekind, Hecke or Artin GRH nor prove zero simplicity, an independent
+complete human proof, or the unresolved continuous CM Schur gap 17/2.
+
+## A third action has two exactly known aggregate moments
+
+Let I be a nonempty finite set, M a real symmetric entrywise nonnegative
+matrix, and v>0. Retain the COMPLETE actions b=M1 and c=Mv. Let t>=0 be any
+known profile, and suppose a nonnegative vector h is already known to satisfy
+Mt<=h. Put m=min v, q=max v, and
+
+    B=sum_i b_i t_i,       C=sum_i c_i t_i.
+
+For the unknown vector y=Mt, finite interchange and symmetry give
+
+    y>=0,   sum_i y_i=B,   sum_i v_i y_i=C.
+
+Consequently mB<=C<=qB. For each i define
+
+    u_i=min(h_i, B,
+            (C-mB)/(v_i-m) when v_i>m,
+            (qB-C)/(q-v_i) when v_i<q).
+
+Omit a quotient unless its denominator is strictly positive. Then
+
+    0 <= (Mt)_i <= u_i <= h_i.
+
+Indeed yi<=B follows from nonnegative mass, while
+
+    (v_i-m)y_i <= sum_j(v_j-m)y_j=C-mB,
+    (q-v_i)y_i <= sum_j(q-v_j)y_j=qB-C.
+
+This includes zero rows, repeated support values and weak equality. If B=0,
+every y_i and u_i is zero. If m=q, retain just min(h_i,B). There is no
+division by b_i or B. For a fixed profile this requires two dot products and
+one pass over the sites, and no additional matrix action. This is an operation
+count, not a measured native runtime improvement.
+
+The scalar consistency sum c=sum v_i b_i alone does NOT establish symmetry or
+the two identities for t. For v=(1,2,3), the nonsymmetric cyclic permutation
+matrix with rows (0,1,0),(0,0,1),(1,0,0) has b=(1,1,1),c=(2,3,1), and passes
+that scalar consistency. At t=(0,1,0), B=1,C=3 would give u_1=0 although
+(Mt)_1=1. The original Hermitian/chord construction, rather than this scalar
+check, supplies native symmetry.
+
+## Exact scope of sharpness
+
+Fix i. In the relaxed problem
+
+    z>=0, sum z=B, sum v_j z_j=C, z_i<=h_i,
+
+assume the feasible set is nonempty. The maximum z_i is exactly u_i. If B=0
+this is immediate. Otherwise put mu=C/B. Without the h_i cap, if mu<v_i,
+mix site i with an attained minimum site; if mu>v_i, mix it with an attained
+maximum site; if mu=v_i, put all mass at i. This attains the smallest of the
+three mass/moment bounds. If h_i cuts that maximizer, interpolate it with any
+known feasible vector to attain h_i. All interpolation coefficients are
+nonnegative and sum to one; the two equalities remain fixed.
+
+This relaxed sharpness enforces only the selected h_i, not the caps h_j at all
+other sites or realization by one symmetric M. For example v=(1,2,3), B=1,
+C=2, h=(1/10,1,1) gives the simple cap u_3=1/2, whereas enforcing all h caps
+forces z_3=z_1<=1/10.
+
+A precise stronger relaxation retains the whole box 0<=z<=h. For proposed
+x=z_i, the other sites must have mass B-x. Fill their capacities in increasing
+v-order to obtain the smallest possible remaining moment ell_i(B-x), and in
+decreasing order for the largest, U_i(B-x). Feasibility is exactly
+
+    0<=x<=h_i,  0<=B-x<=sum_{j!=i}h_j,
+    ell_i(B-x)<=C-v_i x<=U_i(B-x).
+
+The greedy extrema follow by moving mass from a larger support value to an
+available smaller one, and conversely. At a fixed mass, convex interpolation
+of the two extremizers attains every intermediate moment. This describes an
+exact one-coordinate projection of the BOX relaxation; it still does not
+establish symmetric-matrix realizability.
+
+There is also a complete finite formula. At each distinct support value lambda,
+use the prefix/suffix sums
+
+    Aminus(lambda)=C-lambda B+sum_{v_j<lambda}(lambda-v_j)h_j,
+    Aplus(lambda)=lambda B-C+sum_{v_j>lambda}(v_j-lambda)h_j.
+
+The exact maximum of z_i in the feasible full-box problem is
+
+    U_i=min(h_i,B,
+      min_{lambda<v_i} Aminus(lambda)/(v_i-lambda),
+      min_{lambda>v_i} Aplus(lambda)/(lambda-v_i)).
+
+Empty minima impose no bound. To prove the upper bounds, expand C-lambda B
+and use the h caps only on negative-coefficient terms, or reverse signs for
+the second family. For completeness, the greedy remaining-moment envelopes
+are respectively the maximum and minimum of their supporting affine lines
+with slopes lambda. Substituting remaining mass B-x gives exactly these upper
+bounds, plus lower bounds on x and conditions independent of x. An original
+feasible x_0 satisfies every lower bound and every upper bound. Their minimum
+U_i is at least x_0, so it also satisfies every lower bound; hence U_i itself
+is feasible. The remaining mass capacity supplies only another lower bound.
+This proof retains equality and degenerate feasible singletons.
+
+The two A functions are convex piecewise linear. On lambda<v_i, the derivative
+sign of Aminus(lambda)/(v_i-lambda) is the sign of
+(v_i-lambda)Aminus'(lambda)+Aminus(lambda), a nondecreasing expression.
+On lambda>v_i, the corresponding expression is
+(lambda-v_i)Aplus'(lambda)-Aplus(lambda), also nondecreasing. At corners use
+one-sided derivatives. Thus each ordered ratio sequence decreases then
+increases, and an exact adjacent-ratio comparison binary search finds a
+minimum, including plateaus. The numerical differences themselves need not
+be monotone. Prefix sums followed by these searches use O(n log n) exact
+arithmetic comparisons/operations for all sites, with no matrix action.
+This operation count makes no fixed-width or measured speedup claim.
+
+The source symmetry-box.py implements this full-box relaxation. Its existence
+and diagnostic acceptance do not themselves establish native gain or
+symmetric-matrix realizability.
+
+## Consume the original Hermitian paired gate
+
+For m<q and a supported tent t_k(v), retain its previously proved bound
+
+    h_i=min((c_i-mb_i)/(k-m), (qb_i-c_i)/(q-k)),   m<k<q.
+
+The moment transfer above applies equally to supported or unsupported knots;
+the old unsupported-knot bound can itself be conservative. For a,beta>0,
+gamma>=0, choose
+
+    w_i=a(v_i-m)+beta(q-v_i)+gamma t_i >0,
+    S_i=a(c_i-mb_i)+beta(qb_i-c_i)+gamma u_i.
+
+Nonnegative multiplication gives Mw<=S. Retain r>=0,P>0,H_i>=0 and, BEFORE
+squaring, d_i=2r^2-H_i>=0. The linear sufficient row conditions
+
+    d_i^2 w_i >= 2P^2 S_i
+
+imply the original paired gate d_i^2 w_i>=2P^2(Mw)_i. The norm conclusion
+||Q||<=r/D additionally requires the original complete hypotheses: D>0,
+Hermitian Q,R,U, D^2 Q^2=PR+U, M_ij>=2|(R^2)_ij|, and
+H_i>=2 sum_j|U_ij|. Symmetry and nonnegativity alone do not imply that norm
+conclusion. The proof uses the original complex Euclidean norm; these auxiliary
+weights do not change the Gamma weighted form domain. Preserve every signed
+arithmetic term, primitive correction, full tail, and the one global crossing
+debit when consuming a CM endpoint.
+
+With several nonnegative profiles, apply the moment bound separately and sum
+with nonnegative coefficients. This preserves the affine fallback gamma=0.
+The coefficient feasibility remains a finite linear problem for these FIXED
+sufficient suppliers, not unrestricted positive-weight optimization. Rational
+u_i require clearing positive denominators and arbitrary-precision integers;
+new parameters inherit no native signed-128 accumulator guarantee.
+
+## A strict example with an original Hermitian realization
+
+Let J be the 3 by 3 all-ones matrix and set
+
+    Q=J/4, R=Q^2, U=0, D=P=1, H=0, r=5/6,
+    M=2Q^4=(27/128)J,
+    v=(1,2,3), t=(0,1,0), w=1+t=(1,2,1).
+
+Here b=(81/128)1,c=2b and the original rowwise supported-tent supplier is
+h=b. The aggregate moments are B=81/128,C=81/64, giving
+
+    u=(81/256,81/128,81/256).
+
+The former full-weight supplier b+h fails the gate, with residuals
+
+    (-1561/2592, 3439/2592, -1561/2592).
+
+The new supplier b+u passes strictly, with residuals
+
+    (317/10368, 3439/2592, 317/10368).
+
+The original norm is ||Q||=3/4<5/6. This proves strict tightening at the SAME
+fixed nonlinear weight. Constant weights already pass for this Q, so the
+example claims no improvement over optimized affine or concave choices and no
+native CM gain. The earlier p1089..1104 fixed-supplier all-weight obstruction
+remains unchanged: a sharper sufficient supplier for these same matrices cannot
+override its cap below 17/2 or turn that cap into a bound on true CM energy.
+The u bounds are also individually attained by symmetric
+matrices with the same b,c: let a=81/128 and use
+
+    [[(a-z)/2,z,(a-z)/2],
+     [z,a-2z,z],
+     [(a-z)/2,z,(a-z)/2]],   0<=z<=a/2.
+
+Then Mt=(z,a-2z,z); z=a/2 attains either endpoint bound and z=0 the middle.
+These extremizers need not have the same original Q decomposition.
+
+## Why the global quadratic energy alone cannot help concave profiles
+
+Symmetry also returns
+
+    E=sum_i(v_i^2 b_i-v_i c_i)
+     =sum_{j<k}M_jk(v_j-v_k)^2 >=0.
+
+Thus M_ij<=min(b_i,b_j), and when v_i!=v_j also
+M_ij<=E/(v_i-v_j)^2. However, adding ONLY the aggregate row budget
+sum_j x_j(v_j-v_i)^2<=E to a row's mass and first-moment constraints cannot
+improve the concave-profile upper envelope. At the fixed row mean, mixing the
+adjacent retained support values simultaneously maximizes every concave
+profile and minimizes the convex quadratic cost. Its cost is therefore no
+larger than the actual row's, which is at most E. It also obeys each individual
+pair cap derived from E. This remains true for zero mass, endpoint means and
+repeated values after combining equal support sites. Column capacities b_j,
+other rows' moments and full symmetry constraints are additional information;
+they are not covered by this no-gain conclusion.
+
+## Uncompiled Lean blueprint
+
+First prove a finite-sum interchange lemma for a real symmetric matrix and
+`matVec`: `(sum i, (M*t) i) = sum i, b i*t i` and
+`(sum i, v i*(M*t) i) = sum i, c i*t i`. Establish nonnegativity termwise.
+Then isolate one summand of each nonnegative finite sum, divide only under
+strict denominator hypotheses, and combine the existing bound with `le_min`.
+Prove the zero-mass case without division. Use the same finite-sum linearity
+and positivity lemma as the existing tent proof to derive the paired gate.
+The norm estimate remains a separate consumer theorem with all original
+Hermitian hypotheses. Formalize relaxed sharpness by explicit two-site vectors
+and convex interpolation. The energy identity follows by pairing off-diagonal
+terms; the concave-envelope no-gain statement additionally needs a finite
+convex interpolation lemma. None of these blueprint names denotes an already
+compiled declaration. Native interval/chord/Gamma suppliers still need their
+own formalization.
+
