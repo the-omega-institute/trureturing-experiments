@@ -444,6 +444,7 @@ def check_joint_character_readout():
           f"{len(extra)} indistinguishability controls with joint TV 1")
 
     check_readout_calibration(signs, extra)
+    check_triangle_readout(signs)
 
 
 def check_readout_calibration(signs, extra):
@@ -485,6 +486,70 @@ def check_readout_calibration(signs, extra):
     print(f"Pauli readout calibration: {sum(corner_counts.values())} corners, "
           f"sharp TV factor {constant}, attained diameter {diameter} at error {epsilon}, "
           f"joint TV 1 at pairwise gap {1 / constant}")
+
+
+def check_triangle_readout(signs):
+    """Replay the one-correlation bound when the omitted label has small weight."""
+    triangle = (0, -1, 1, 0, 1, 0, -1, 0, -1, 1, 0, 0, 0, 0, 0, 0)
+    zero_marginals = ((0,) * 4,) * 3
+
+    def matrix(table):
+        return tuple(table[start:start + 4] for start in range(0, 16, 4))
+
+    def correlation(table):
+        return sum(entry * sign for entry, sign in zip(table, signs[1, 2]))
+
+    def zero_gap_difference(outside_row, outside_column, corner):
+        a, b, c = (Fraction(entry) for entry in outside_row)
+        d, e, f = (Fraction(entry) for entry in outside_column)
+        z = Fraction(corner)
+        return (-z - a - d, z + b - d, a - b + d, d,
+                a + d - f, -z - b - e, z + b - d - a + f, e,
+                f + z - a, -z - b - f, -z - c - f, f,
+                a, b, c, z)
+
+    zero = (0, 0, 0)
+    negative_units = [tuple(-int(i == j) for i in range(3)) for j in range(3)]
+    transfers = [tuple(int(k == i) - int(k == j) for k in range(3))
+                 for i, j in product(range(3), repeat=2) if i != j]
+    boundaries = [(row, zero, 0) for row in transfers]
+    boundaries += [(zero, column, 0) for column in transfers]
+    boundaries += [(row, column, 1) for row, column in product(negative_units, repeat=2)]
+    for outside_row, outside_column, corner in boundaries:
+        difference = zero_gap_difference(outside_row, outside_column, corner)
+        assert correlation(difference) == 0
+        assert coupling["marginals"](matrix(difference)) == zero_marginals
+        exterior_weight = (sum(map(abs, outside_row)) + sum(map(abs, outside_column))
+                           + 2 * abs(corner))
+        assert sum(map(abs, difference)) <= 6 * exterior_weight
+    assert coupling["marginals"](matrix(triangle)) == zero_marginals
+    assert correlation(triangle) == 4
+    assert all(abs(sum(entry * sign for entry, sign in zip(triangle, signs[a, b]))) == 4
+               for a, b in product(range(1, 4), repeat=2) if a != b)
+
+    leakage = zero_gap_difference((1, -1, 0), zero, 0)
+    assert sum(map(abs, leakage)) == 12
+    assert all(a * b >= 0 for a, b in zip(triangle, leakage))
+    deltas = tuple(map(Fraction, (0, "1/3", "2/3", "4/3", 2)))
+    limits = tuple(map(Fraction, (0, "1/48", "1/12", "1/6", "1/3")))
+    for delta, limit in product(deltas, limits):
+        triangle_weight = min(1, 3 * delta / 4)
+        leakage_weight = min(1 - triangle_weight, 6 * limit)
+        difference = tuple(triangle_weight * Fraction(a, 3) + leakage_weight * b / 6
+                           for a, b in zip(triangle, leakage))
+        distance = sum(map(abs, difference)) / 2
+        assert distance == min(1, 3 * delta / 4 + 6 * limit)
+        first = [max(entry, 0) for entry in difference]
+        second = [max(-entry, 0) for entry in difference]
+        first[0] += 1 - distance
+        second[0] += 1 - distance
+        assert sum(first) == sum(second) == 1
+        p, r, q = coupling["marginals"](matrix(first))
+        assert (p, r, q) == coupling["marginals"](matrix(second))
+        assert p[3] + r[3] <= limit
+        assert abs(correlation(difference)) <= delta
+    print(f"single Pauli readout: {len(boundaries)} boundary directions and "
+          f"{len(deltas) * len(limits)} exact witnesses, sharp factors 3/4 and 6")
 
 
 def main():
