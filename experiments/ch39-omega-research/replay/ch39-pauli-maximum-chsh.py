@@ -178,6 +178,54 @@ def check_calibration_gaps():
               f"independent endpoints {relaxed}, certified combined TV tolerance {tolerance}")
 
 
+def check_setting_dependence():
+    """Keep each marginal fixed while changing the coupling at one setting."""
+    p = law(Fraction(weight, 11) for weight in (1, 1, 2, 7))
+    r = law(Fraction(weight, 11) for weight in (1, 4, 3, 3))
+    _, common_ceiling, _, _ = upper_witness(p, r)
+    assert common_ceiling == Fraction(424, 121) < 4
+
+    high_counts = ((0, 0, 1, 0), (0, 0, 0, 1), (0, 0, 2, 0), (1, 4, 0, 2))
+    low_counts = ((0, 0, 0, 1), (0, 0, 0, 1), (0, 1, 0, 1), (1, 3, 3, 0))
+    high_table, low_table = (
+        tuple(tuple(Fraction(count, 11) for count in row) for row in counts)
+        for counts in (high_counts, low_counts)
+    )
+    for table in (high_table, low_table):
+        assert all(weight >= 0 for row in table for weight in row)
+    hp, hr, high_q = coupling["marginals"](high_table)
+    lp, lr, low_q = coupling["marginals"](low_table)
+    assert (hp, hr) == (lp, lr) == (p, r)
+    high_z, low_z = expectations(high_q), expectations(low_q)
+    intervals = coordinate_intervals(expectations(p), expectations(r), 1)
+    # The replay uses Pauli-axis order X, Y, Z. Use Y first and X second.
+    x, y = 0, 1
+    assert high_z[y] == intervals[y][1] == Fraction(9, 11)
+    assert low_z[y] == intervals[y][0] == Fraction(-3, 11)
+    assert high_z[x] == low_z[x] == intervals[x][0] == Fraction(-3, 11)
+    table_tv = sum(abs(high - low) for high_row, low_row in zip(high_table, low_table)
+                   for high, low in zip(high_row, low_row)) / 2
+    assert table_tv == (high_z[y] - low_z[y]) / 2 == Fraction(6, 11)
+
+    # Bob reverses Alice's corresponding spin directions on the singlet.
+    cosine, sine = Fraction(4, 5), Fraction(3, 5)
+    assert cosine**2 + sine**2 == 1
+    e00 = high_z[y]
+    e01 = e10 = cosine * e00
+    e11_common = cosine**2 * high_z[y] + sine**2 * high_z[x]
+    e11_changed = cosine**2 * low_z[y] + sine**2 * low_z[x]
+    assert e11_common - cosine**2 * e00 == sine**2 * intervals[x][0] == Fraction(-27, 275)
+    deficit = e11_common - e11_changed
+    assert deficit == Fraction(192, 275)
+    common_score = e00 + e01 + e10 - e11_common
+    crossing = (2 - common_score) / deficit
+    assert common_score == Fraction(468, 275)
+    assert common_score + deficit == Fraction(12, 5)
+    assert crossing == Fraction(41, 96) and crossing * table_tv == Fraction(41, 176)
+    print(f"one setting changes the joint law: CHSH {common_score} to {common_score + deficit}, "
+          f"strict crossing above joint-table TV {crossing * table_tv}")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("weights", nargs="*", metavar="WEIGHT",
@@ -186,6 +234,7 @@ def main():
     if not args.weights:
         check_examples()
         check_calibration_gaps()
+        check_setting_dependence()
         check_grids()
         return
     if len(args.weights) != 8:
