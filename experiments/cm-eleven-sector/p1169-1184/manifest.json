@@ -98,7 +98,20 @@
     "symmetry-native.json": "72d8f94ae6899418f51ffb7ff9085ba328fdeb0c9f74b4a7bd5aa4e4564a9ac2",
     "weighted-paired-certificate.py": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
     "weighted-paired.json": "d136a31a844018ca7cde6e4774732852f5af17537a880ce65265560881f098fb",
-    "proof-note.txt": "ece6041906a8dd59fd157b886219bbcd6fa81dc8b4c7d031035904d25dcdf6de"
+    "proof-note.txt": "ece6041906a8dd59fd157b886219bbcd6fa81dc8b4c7d031035904d25dcdf6de",
+    "reviewer/symmetry_review.py": "dfbe07ca52ee77f734db9d5fd7d1a08533ed940f089fdd729319ebdc71394d1b",
+    "reviewer/implementation_review.py": "db5d03e4c546350d00e7aab2242067125358418bb2d64643931f1ecbd1c9b46e",
+    "reviewer/final-proof-review.json": "4a7d658c4dfa3f732138ee5ab8a9d8111713cbe42b45f9cf33cb53e92f0f1cbe",
+    "reviewer/final-proof-review.txt": "952fccf995d208d4be85c3848d443bb890b2d631c3d49e6250413099625cb6d9",
+    "reviewer/box_proof_review.txt": "0c16a3246a1fc375e41e108855d57e6aab66fc3c01d453c7ce8ff2246a5a884c",
+    "reviewer/box_review.py": "c118eb472ace78070d2ead2378504b11126c15b386a6c095435a44a4563fcfb3",
+    "reviewer/final-reviewed-proof-prefix.txt": "5cd58d9abab3b2249c712071777b12e0e2c0a72db865683f0c8082eab1ec484d",
+    "reviewer/proof_review.txt": "6524fc3d7528a7c7bd2596ce4d8570c5cceb94eb369b2f2e0c78100a02af1190",
+    "reviewer/final_readonly_review.json": "86ddeac33f3f28ab112267bfb3bec840d0de837626259ac1d19900dd6abe384d",
+    "reviewer/final_readonly_review.txt": "3fb8ad3e0cc298313653fd95764e93b09896bb011ccbc5904e3a628ee835e786",
+    "reviewer/box_review.json": "0281f5eab3211f02c440c620b486d4ca774e365771bb0834224eec43c841f58c",
+    "reviewer/symmetry_review.json": "d1001892749c8387802bb2c323ed0a2f9504fa140ca3d5c0fed4c1736076ce80",
+    "reviewer/implementation_review.json": "49a505af2238180156f05f6c57e3ebc466056af35df180f550a320a9417888d7"
   },
   "regenerable_input": {
     "path": "r294-coefficients.npz",

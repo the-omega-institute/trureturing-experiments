@@ -1,0 +1,23 @@
+{
+  "review_kind": "manual read-only review of proof-only prefix",
+  "conclusion": "pass",
+  "note_path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/notes-r294.md",
+  "full_note_sha256": "9040069380001ea1e345d6dc1831a8d4c5aca541433c2534c784983e91debce9",
+  "proof_prefix_path": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r294-evidence/reviewer/final-reviewed-proof-prefix.txt",
+  "proof_prefix_sha256": "5cd58d9abab3b2249c712071777b12e0e2c0a72db865683f0c8082eab1ec484d",
+  "proof_prefix_bytes": 10821,
+  "proof_prefix_lines": 230,
+  "excluded_from_review": "Original runs and continuation heading and every byte after it",
+  "full_box_attained_projection_formula": true,
+  "feasibility_quantifier_explicit": true,
+  "prefix_sum_arithmetic_operation_complexity_correct": true,
+  "exact_unimodality_and_adjacent_comparison_wording_correct": true,
+  "numerical_differences_not_claimed_monotone": true,
+  "repeated_support_zero_cap_and_empty_minimum_cases_retained": true,
+  "symmetric_extremizer_family_and_scope_correct": true,
+  "no_native_radius_or_symmetric_realizability_claim": true,
+  "source_diagnostics_rerun": false,
+  "native_runs": 0,
+  "Lean_verified": false,
+  "required_changes": []
+}

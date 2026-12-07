@@ -1,0 +1,33 @@
+{
+  "review_kind": "manual read-only mathematical and native source review",
+  "conclusion": "pass",
+  "reviewed_note_sha256": "3a8ffdddc576c761bf08d663db37f93ff7b23463ac0d16d875b4fe9278854f4a",
+  "reviewed_note_lines": 195,
+  "native_source_sha256": "76cbf6679c8981df09322a03a36cb4fdb58850a5179316f6c813aa89e21660c9",
+  "note_quantifiers_and_relaxed_sharpness_correct": true,
+  "explicit_symmetric_extremizer_family_correct": true,
+  "old_and_new_exact_gate_residuals_correct": true,
+  "same_weight_not_optimized_gain_limitation_explicit": true,
+  "global_energy_concave_no_gain_quantifiers_correct": true,
+  "native_b_and_c_same_symmetric_majorant": true,
+  "native_b_field": "fourth_rows",
+  "native_c_field": "weighted_row_numerators",
+  "native_v_field": "weights",
+  "native_majorant_definition": "M_ij is the same nonnegative integer up computed once from the rational chord of twice the modulus of (R^2)_ij; M_ji=M_ij",
+  "native_factor_audit": "No extra factor two: up already bounds twice the complex modulus. finalrows sums up; weighted sums up times the opposite-site weight.",
+  "native_loop_source_lines": [
+    81,
+    118,
+    119,
+    127,
+    129
+  ],
+  "new_native_runs": 0,
+  "unchanged_diagnostics_rerun": false,
+  "Lean_verified": false,
+  "independent_complete_native_replay": false,
+  "full_symmetric_polytope_sharpness_claim": false,
+  "native_gain_claim": false,
+  "required_changes": [],
+  "future_note_appends_not_reviewed": true
+}

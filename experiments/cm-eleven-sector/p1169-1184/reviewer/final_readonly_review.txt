@@ -1,0 +1,25 @@
+R294 final read-only review: PASS (manual, no unchanged diagnostics rerun).
+
+The current 195-line note states the symmetry, nonnegative-profile and complete
+same-action assumptions before using the two returned aggregate moments. Its
+single-target-cap sharpness proof includes feasibility and distinguishes all
+other caps and symmetric realizability. The explicit extremizer family has
+row sums a, first moments 2a, is symmetric/nonnegative for 0<=z<=a/2, and
+satisfies Mt=(z,a-2z,z). Both quoted gate residuals are correct. The energy
+no-gain conclusion excludes column capacities and full symmetry explicitly.
+No mathematical claim needs correction in this draft.
+
+The native producer validates the rounded matrix R as Hermitian before the
+fourth-power pass. It computes (R R*)_ij=(R^2)_ij by complex row products.
+For each unordered scalar pair i<=j it computes ONE integer chord value up
+from abs(real),abs(imag). Define M_ij=M_ji=up. That scalar already bounds
+TWICE the complex modulus. Line 118 adds this same up to finalrows[i] and,
+when i!=j, finalrows[j]. Line 119 adds up*weights[j] to weighted[i] and
+up*weights[i] to weighted[j]. Thus fourth_rows=M1 and
+weighted_row_numerators=Mv for the SAME symmetric nonnegative majorant,
+without ceiling either full action. The integer rounding used to choose v
+is separate and does not change this exact-action identity.
+
+No native producer, compiler, book check or previous diagnostic was rerun.
+The source-bound review JSON records the exact note and C++ digests. Later
+result appendices to the note will need their own evidence reconciliation.

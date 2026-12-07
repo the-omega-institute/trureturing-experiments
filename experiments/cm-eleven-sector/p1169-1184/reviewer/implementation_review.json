@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "assertions": 53832,
+  "row_instances": 600,
+  "gate_radius_instances": 2868,
+  "exact_vertex_method": "all boundary-line pairs",
+  "single_cap_sharpness_witnesses": 2043,
+  "production_implementation_sha256": "146b4633432a2092f1cfbd14e735e751d442dfa3a17e2d5ee1caf775c14198ce",
+  "clipping_implementation_sha256": "92eb9b4139491ff6463c3ae51c5db0347afe79c976857fb9c9886a031f2f3843",
+  "nonsymmetric_scalar_consistency_counterexample": true,
+  "repeated_values_constant_values_and_zero_rows_checked": true,
+  "singleton_and_weak_equality_checked": true,
+  "full_box_sharpness_claim": false,
+  "symmetric_realizability_claim": false,
+  "optimized_affine_gain_claim": false,
+  "native_gain_claim": false,
+  "Lean_verified": false,
+  "native_CM_blocks_replayed": 0,
+  "implementation_sha256": "db5d03e4c546350d00e7aab2242067125358418bb2d64643931f1ecbd1c9b46e"
+}

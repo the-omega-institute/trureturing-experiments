@@ -1,0 +1,92 @@
+R294 independent mathematical review (manual, uncompiled)
+
+1. Symmetric-edge weak duality
+
+Let M be finite, symmetric and entrywise nonnegative; b=M1 and c=Mv. For a
+fixed index i and target w, suppose real alpha,beta satisfy
+  alpha_j+beta_j v_j >= [j=i]w_j,
+  alpha_j+alpha_k+beta_j v_k+beta_k v_j
+       >= [j=i]w_k+[k=i]w_j                 (j<k).
+Then (Mw)_i <= alpha dot b+beta dot c. Expand the latter scalar, use symmetry
+to combine the two appearances of M_jk, and compare each nonnegative edge.
+There is no factor two on a diagonal and no extra factor two off diagonal.
+Coefficients may have either sign; only M's entries must be nonnegative.
+This is a sufficient rational certificate, with no LP strong-duality claim
+needed. Finite symmetric-moment realizability remains a distinct problem.
+
+2. Returned action moments and the simple cap
+
+Let t>=0 and 0<=Mt<=h. Write y=Mt, B=b dot t and C=c dot t. Symmetry gives
+sum y=B and v dot y=C. If m=min v and q=max v then
+  C-mB=sum_j(v_j-m)y_j>=0,
+  qB-C=sum_j(q-v_j)y_j>=0.
+Consequently y_i is at most every defined term in
+  u_i=min(h_i,B,(C-mB)/(v_i-m),(qB-C)/(q-v_i)).
+Only include fractions with strictly positive denominators. This covers B=0,
+zero rows, repeated values and m=q. No division by b_i is used. The scalar
+identity sum c=sum v_i b_i does NOT establish symmetry, as the cyclic
+permutation counterexample in implementation_review.py demonstrates.
+
+For fixed mass/moment and only the target cap y_i<=h_i, this u_i is sharp
+provided the constraints are feasible. For B>0 let mu=C/B. If mu<v_i, put the
+largest possible target mass at i and the remainder at an attained minimum;
+if mu>v_i, use an attained maximum; if mu=v_i, all mass can lie at i. The
+resulting maximum is the minimum of B and the displayed moment ratios. If
+h_i is smaller, interpolate this maximizing distribution with any feasible
+one whose i-th entry is at most h_i. Thus the cap is attained. This statement
+ignores the other h_j caps; it proves neither full-box sharpness nor a
+symmetric matrix realizing the maximizing distribution.
+
+For the full box 0<=y<=h, fixing y_i=x reduces feasibility to the remaining
+mass B-x. Fill remaining coordinates in increasing v order to obtain its
+minimum possible first moment, and in decreasing v order for the maximum.
+Feasibility is exactly that C-v_i x lies between these two moments, subject
+to the remaining mass capacity. This projected-box polytope is still only a
+relaxation of y=Mt with the complete symmetric moment data.
+
+3. Original Hermitian fixed-weight strict improvement
+
+Let J be the 3 by 3 all-ones matrix, Q=J/4 and M=2|Q^4|=27J/128. Take
+v=(1,2,3), supported tent t=(0,1,0), w=1+t=(1,2,1), H=0 and P=D=1.
+Then b=(81/128)1, c=2b, and the row moment tent upper bound is h=b. The
+returned-moment cap is u=(81/256,81/128,81/256). For full w the old supplier
+is (81/64)1 while the new supplier is (243/256,81/64,243/256).
+
+At r=5/6, d=2r^2 and d^2 w-2(new supplier) equals
+  (317/10368,3439/2592,317/10368)>0.
+The old supplier's endpoint slack is -1561/2592. This is an original
+Hermitian example and ||Q||=3/4<5/6. However all-ones weights ALREADY pass at
+r=5/6. It demonstrates fixed-weight supplier tightening, not improvement over
+optimized affine or concave weights and not native CM improvement.
+
+4. Global energy is valid but cannot improve concave row envelopes alone
+
+Symmetry yields the exact nonnegative energy
+  E=sum_i(v_i^2 b_i-v_i c_i)
+   =sum_{j<k}M_jk(v_j-v_k)^2>=0.
+Therefore M_ij<=min(b_i,b_j,E/(v_i-v_j)^2), with the energy fraction only for
+distinct v values. Local endpoint moments additionally give
+  M_ij(v_i-m)<=c_j-m b_j,
+  M_ij(q-v_i)<=q b_j-c_j.
+Repeated-value edges need the mass/local bounds; E supplies no division bound.
+
+For a fixed row i with positive mass and mean mu, the adjacent-support
+mixture bracketing mu simultaneously maximizes EVERY concave profile on the
+retained v support and minimizes the convex cost (v-v_i)^2. Its cost is at
+most the actual row's cost, which is at most E. It therefore obeys both the
+aggregate energy cap and each individual energy-derived pair cap. Adding
+only these E caps to a row's mass/first moment cannot improve its concave
+profile envelope. This is a universal obstruction to that shortcut; capacities
+from other rows or full symmetry may still help.
+
+The cheap energy dual a b_i+beta c_i+lambda E, lambda>=0, with
+  a+beta v_j+lambda(v_j-v_i)^2>=w_j
+is a special case of section 1 by setting alpha_j=lambda v_j^2+a[j=i] and
+beta_j=-lambda v_j+beta[j=i]. The preceding obstruction applies to every
+positive concave profile, not just one chosen tent.
+
+All these statements alter sufficient row suppliers only. The original
+Hermitian paired gate, decomposition and weighted form-domain hypotheses
+must still be supplied before any CM norm conclusion is drawn. No general
+Dedekind/Hecke/Artin GRH, zero simplicity, continuous 17/2 target, native gain,
+Lean verification or complete independent native replay follows here.
