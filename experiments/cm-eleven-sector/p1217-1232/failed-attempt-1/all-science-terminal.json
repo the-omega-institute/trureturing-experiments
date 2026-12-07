@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "steps": [
+    {
+      "source": "run-science.py",
+      "sha256": "cb10cf69d104ed22355d1884d45b6a56fa6fe3b3e7ae5e52359c66aa5eef368d",
+      "source_unchanged": true,
+      "exit_code": 1,
+      "seconds": 34.260302500100806,
+      "stdout_sha256": "642aa1dbc192e7ea536db8db46ff4e1787ffa5889de92cf7e72cb69988f0cc3c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "exit_code": 1,
+  "seconds": 34.2619429170154,
+  "max_child_rss_bytes": 130613248
+}

@@ -1,0 +1,15 @@
+{
+  "review": "Independent static publication-script review by codex/review_r307",
+  "status": "pass-static-review",
+  "runtime_results_verified": false,
+  "findings": [],
+  "conditions": [
+    "Capture baseline only after8796 lands.",
+    "Actually run guard and canonical tbook check; reconcile immutable archive before publication."
+  ],
+  "checks": [
+    "All1215 old pairs and102 conclusions preserved; prospective1231/104 verified.",
+    "TeX-adjacent bounds, domains, dimensions,remaining positive count and four-file delta covered.",
+    "Each supplier minimum and affine gain against separately minimized diagonal bound use distinct input keys."
+  ]
+}
