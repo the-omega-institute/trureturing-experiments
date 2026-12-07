@@ -278,6 +278,53 @@ def check_xor_drift():
           "joint-table TV is 3/2 times XOR TV")
 
 
+def check_three_label_face():
+    """Compare the unique path-supported table with the general cut reconstruction."""
+    admissible, rejected, distance_pairs = 0, 0, 0
+    for denominator in range(1, 6):
+        laws = [law(Fraction(weight, denominator) for weight in weights)
+                for weights in simplex_counts(denominator) if weights[3] == 0]
+        outputs = [(q[0], q[1], Fraction(0), q[2]) for q in laws]
+        for p, r in product(laws, repeat=2):
+            left_delta, right_delta = p[0] - r[0], p[2] - r[2]
+            lifted = []
+            for q in outputs:
+                x, z = q[1], q[3]
+                feasible = (abs(left_delta) <= x <= p[0] + r[0]
+                            and abs(right_delta) <= z <= p[2] + r[2]
+                            and x + z <= p[1] + r[1])
+                try:
+                    table = coupling["reconstruct"](p, r, q)
+                except ValueError:
+                    assert not feasible
+                    rejected += 1
+                    continue
+                assert feasible
+                expected = (
+                    ((p[0] + r[0] - x) / 2, (x + left_delta) / 2, 0, 0),
+                    ((x - left_delta) / 2, (p[1] + r[1] - x - z) / 2,
+                     (z - right_delta) / 2, 0),
+                    (0, (z + right_delta) / 2, (p[2] + r[2] - z) / 2, 0),
+                    (0, 0, 0, 0),
+                )
+                assert table == expected and coupling["marginals"](table) == (p, r, q)
+                lifted.append((q, table))
+                admissible += 1
+            for (q, table), (other_q, other_table) in combinations(lifted, 2):
+                dx, dz = q[1] - other_q[1], q[3] - other_q[3]
+                sum_mag, total_mag = abs(dx) + abs(dz), abs(dx + dz)
+                joint_tv = sum(abs(a - b) for row_a, row_b in zip(table, other_table)
+                               for a, b in zip(row_a, row_b)) / 2
+                xor_tv = sum(abs(a - b) for a, b in zip(q, other_q)) / 2
+                assert joint_tv == (3 * sum_mag + total_mag) / 4
+                assert xor_tv == (sum_mag + total_mag) / 2
+                assert xor_tv <= joint_tv <= Fraction(3, 2) * xor_tv
+                distance_pairs += 1
+    assert (admissible, rejected, distance_pairs) == (1067, 12812, 1256)
+    print(f"three-label face: {admissible:,} admissible grid inputs, {rejected:,} "
+          f"rejected inputs, {distance_pairs:,} joint and XOR distance pairs")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("weights", nargs="*", metavar="WEIGHT",
@@ -288,6 +335,7 @@ def main():
         check_calibration_gaps()
         check_setting_dependence()
         check_xor_drift()
+        check_three_label_face()
         check_grids()
         return
     if len(args.weights) != 8:
