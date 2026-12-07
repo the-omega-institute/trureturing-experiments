@@ -1,6 +1,6 @@
 # Time-slice transfer for curved local curl polynomials
 
-This scratch proves the compact-cutoff transfer for the normalized local curl
+The compact-cutoff transfer gives the time-slice isomorphism for the normalized local curl
 sector of the curved LRS state. It uses the exact two-field operator of #1788
 and the nonaxial projector \(\Pi=1-\operatorname{avg}_{x,y}\). The transfer
 acts on compact test sections and on the axial-free physical solution quotient.
@@ -9,26 +9,34 @@ time-slice maps remain outside the claim.
 
 ## Operator and curl sector
 
-Write \(q=(A,Y)^{\mathsf T}\) for the normalized covariant æther curl and
-mediator curl. The local fields are
+Write \(q=(A,Y)^{\mathsf T}\) for the auxiliary normalized covector pair of
+the local curl sector. The normalized local readouts are
 \[
- j=s\,\operatorname{diag}(M_P\sqrt\alpha,1)\operatorname{curl}_{xy}(w,X_y),
+ j=s\,\operatorname{diag}(M_P\sqrt\alpha,1)
+ \begin{pmatrix}\partial_{x_1}w_2-\partial_{x_2}w_1\\
+                 \partial_{x_1}X_2-\partial_{x_2}X_1\end{pmatrix},
  \qquad W_j=(-\Delta_\perp)W_q .
 \]
-After the fixed gauge and the Legendre reduction of #1788, each nonaxial
-Fourier mode obeys the same formally self-adjoint two-field equation
+For \(s=1+\varepsilon t>0\), \(\varepsilon>0\), set \(h=\varepsilon/s\),
+\(\mathcal C=\operatorname{diag}(c_A,c_X)\), and take distinct
+\(0<c_A,c_X<1\) as in the local curl construction. In the canonical
+coordinate pairing \(dt\,d^3x\) the action density is
 \[
- Pq=-\partial_t^2q+\mathsf A(t,D)q+\mathsf B(t,D)\partial_tq
-       +\partial_t\!\bigl(\mathsf B(t,D)^{\mathsf T}q\bigr).
+ \tfrac12\bigl(|\dot q|^2-s|\mathcal C\nabla_\perp q|^2
+        -s^{-4}|\mathcal C\partial_zq|^2-U_A A^2-U_Y Y^2\bigr)
+        +\beta Y(\dot A-hA),
+ \qquad U_A=\frac{c_2\varepsilon^2}{\alpha s^2},\quad U_Y=M^2 .
 \]
-The coefficient matrices are the real form of
+With \(L_{12}=\beta\) and its other entries zero, the momentum is
+\(p=\dot q+Lq\). Write \(V\) for the symmetric potential with diagonal
+\(U_A,U_Y\) and off-diagonal \(\beta h\). The Hessian is
 \[
- \tfrac12(|\dot q|^2-q^{\mathsf T}Vq)-\beta Y(\dot A-hA)
+ P=-\partial_t^2+s\mathcal C^2\Delta_\perp
+      +s^{-4}\mathcal C^2\partial_z^2+(L^{\mathsf T}-L)\partial_t-V.
 \]
-with spatial terms \(s|\mathcal C\nabla_\perp q|^2+s^{-4}|\mathcal C\partial_zq|^2\).
-The canonical momentum is \(p=\dot q+Lq\), where \(L_{12}=\beta\). The
-operator is formally self-adjoint for the \(v=s\) density after the displayed
-normalization and time boundary term. Its retarded and advanced inverses obey
+The derivative term is formally self-adjoint because \(L^{\mathsf T}-L\)
+is constant and skew. The operator commutes with the local differential
+factor \(-\Delta_\perp\), so \(W_j\) is a bisolution. Its retarded and advanced inverses obey
 \[
  G_{\rm ret}^{*}=G_{\rm adv},\qquad E^*=-E,\qquad
  E=G_{\rm ret}-G_{\rm adv}.
@@ -68,50 +76,90 @@ Consequently
 Thus \(T^*\) sends every smooth field to an axial-free physical solution and
 is the identity on the physical solution quotient.
 
-For a compact source \(f\), write \(u=G_{\rm ret}f\) and \(v=G_{\rm adv}f\).
-Directly using \(Pu=Pv=f\) gives the exact identity
+For any compact source \(f\) the exact identity is
 \[
- f-Tf
- =P\bigl[(1-\chi)G_{\rm ret}f+\chi G_{\rm adv}f\bigr].
+ f-Tf=(I-\Pi)f+
+ P\bigl[(1-\chi)G_{\rm ret}\Pi f+\chi G_{\rm adv}\Pi f\bigr].
 \]
-For the physical source \(\Pi f\), insert \(\Pi\) in every term. This formula
-shows that the transferred representative differs from the original source
-by a compactly supported equation term. It is the usual free time-slice map,
-with the additional exact axial projection.
+Indeed, applying \(P\) to the two bracketed terms gives
+\(\Pi f-[P,\chi](G_{\rm ret}-G_{\rm adv})\Pi f\).
+The bracketed section is compactly supported in time by the Green
+supports and the two constant values of \(\chi\). The spatial torus is
+compact. The degree-one null terms displayed in this identity annihilate
+every axial-free solution and are annihilated by \(W_j\) in either
+source slot. In particular \(W_j(Tf,Tg)=W_j(f,g)\).
 
-The same algebra works when \(f\) is a compact invariant linear source for
-the covariant Peierls form. The known source construction identifies the
-reduced canonical \(E\) with the covariant retarded-minus-advanced response
-on that quotient. The Fourier gauge used to define the state is only a
-calculation of the representative. It is not part of the locality map.
+## Tensor-slot time-slice map
 
-## Tensor-slot wavefront condition
+Let \(C_+=\{(\tau,\xi):\tau\le-c_{\min}|\xi|_\gamma\}\), where
+\(c_{\min}=\min(c_A,c_X)\), and \(C_-=-C_+\). The compact polynomial kernels
+of degree \(n\) avoid \(C_+^n\cup C_-^n\), including the zero covectors in
+individual slots. The signed kernel \(E\) has its wavefront set on the
+signed acoustic relations by the exact two-point construction and its
+antisymmetrization. Use the primed relation, so that the input covector
+has its dual sign reversed. To treat the projector, write
+\(E\Pi=E-E\operatorname{avg}_{x,y}\). The second kernel is the axial
+\(1+1\) propagator lifted to be constant in both horizontal endpoints.
+Its signed propagation follows from the axial Fourier ODE of the same
+operator, with frequencies \(c_j s^{-2}|k_z|\). Its wavefront legs have
+zero horizontal covectors. The horizontal base points of that relation
+are unrestricted.
 
-Let \(C_+\) be the common slow acoustic future cone from #1793 and
-\(C_-=-C_+\). For compact polynomial kernels \(F_n\), require
-\[
- \operatorname{WF}(F_n)\cap(C_+^n\cup C_-^n)=\varnothing .
-\]
-The transfer \(T\) is a differential-operator/causal solution composition on
-compact supports after restricting to the local curl image of \(\Pi\). Its output has the same signed
-propagation relation as \(E\), while \(P\) and \([P,\chi]\) only add
-polynomial covector factors. Hence each tensor slot is carried to the same
-closed cone, with no new zero-free cancellation. Products and contractions
-may therefore be checked slot by slot. Applying \(T^*\) to every slot of a
-polynomial kernel gives the same contraction value on physical solutions,
-because \(T^*u=u\). The finite Wick expansion is unchanged by this transfer.
+In each of these two relations a singular pair has identical nonzero
+spatial covector \(k\) and the same temporal sign at both endpoints.
+The temporal magnitudes are \(c_j|\xi|_\gamma\) at their respective
+endpoints. On compact input and output times both full covector norms
+are uniformly comparable to \(|k|\). Applying \([P,\chi]\) preserves
+these inclusions. Thus each leg vanishes in a limit exactly when its
+partner vanishes. Add the simultaneous zero pairs for smooth factors
+and take the product of the resulting relations over the slots. For
+an input kernel choose a fixed compact-base closed cone containing its
+wavefront set and disjoint from the forbidden product cones. In the
+output of the relation, normalize the total covector norm to one.
+The input joint norm then lies between two positive constants. This
+gives a closed output cone by compactness. If an output tuple belonged
+entirely to one signed forbidden cone, each nonzero input slot would
+belong to that same cone and every other input slot would vanish.
+That contradicts the input condition.
 
-The normal-wavefront statement is weaker than a claim that arbitrary
-metric-microcausal kernels are valid. For the compact kernels used here,
-choose a slightly enlarged closed cone still disjoint from \(C_+^n\cup
-C_-^n\). Smooth compact regularization in finitely many charts converges in
-the corresponding Hörmander topology. The transfer factors have uniform
-symbol bounds on that enlarged cone, so their contractions and pushforwards
-converge. This gives the polynomial time-slice map on the fixed free
-readout algebra. General nonpolynomial functionals require equicausal
-control beyond this argument.
+For \(F(u)=\sum_n\langle F_n,u^{\otimes n}\rangle\), define
+\(S F=F\circ T^*\). The transferred distributional coefficient is
+\(T^{\otimes n}F_n\), by duality. It can be computed by the product
+of the tensor kernel of \(T\) with the pulled-back \(F_n\) and by
+proper pushforward to the slab. The kernel has no one-sided-zero
+singular pairs, so the product is defined, and the closed-cone
+calculation above gives the bound for the pushforward. Fixed supports
+and these fixed cones give sequential continuity in the normal
+Hörmander topology. [Distributional continuity](https://arxiv.org/abs/1409.7662)
 
-## Exact variable-coefficient fixture
+For smooth polynomial kernels \(S\) is a unital star homomorphism:
+the identity \(W_j(Tf,Tg)=W_j(f,g)\) preserves every Wick contraction.
+One can first check it for finite sums of tensor products and pass
+to smooth kernels by their smooth tensor-product approximation.
+Fixed-support smooth regularization in the admissible closed cones
+then extends the identity to the distributional polynomials. The
+normal-topology product bounds for the finite contraction graphs
+apply throughout this passage. [Smooth density](https://arxiv.org/abs/1308.1061) · [Multicone Wick contractions](https://github.com/the-omega-institute/trureturing-experiments/pull/1795)
+
+The range of \(T^*\) on smooth configurations equals the space of
+smooth axial-free solutions, and it fixes those solutions. Hence
+\(\ker S\) is exactly the set of polynomial functionals vanishing there.
+As the kernel of a star homomorphism it is a two-sided star ideal.
+The slab quotient maps into the full quotient by extending its compact
+kernels and using the restricted \(W_j\). This map is injective because
+every smooth axial-free solution on a global Cauchy slab extends
+uniquely, by its Cauchy data, to the larger interval. It is surjective
+by \(S\), whose coefficients have support in the slab and agree on
+the physical solutions. The resulting time-slice isomorphism is for
+the free finite-degree polynomial algebra.
+
+The Fourier projector spreads horizontal support. Metric locality is
+inherited for the original local curl readouts from their already
+constructed differential Peierls kernel. The representative transfer
+on a global time slab is an algebraic map and has that global spatial
+support. [Local curl state and its causal kernel](https://github.com/the-omega-institute/trureturing-experiments/pull/1788)
+
+## Numerical variable-coefficient fixture
 
 The replay uses the self-adjoint two-component equation
 \[
