@@ -213,3 +213,20 @@ The script adds these lower and upper bounds, rounds the square roots upward wit
 For finite shifts, Taylor's theorem bounds the absolute nonlinear remainder by \(M\eta^2/2\). Here a uniform bound on \(|\partial_t^4S_{23}|\) over the shifted segments gives \(M\) after multiplication by \(4R\sum_i|w_i|/(R-1)\). The factor \(4\) includes cube volume and the tidal factor \(1/2\). The remainder is below \(0.00007572\). Adding it to the upper bound and subtracting it for the slab witness gives a worst-case absolute score change strictly between \(0.00108359\) and \(0.00133512\).
 
 Run **`python3 ch39-retarded-spatial-jitter.py`** from this directory.
+
+## A sheared stress potential and a timing-only comparison
+
+Replace the compact potential by \(W_\epsilon(t,\mathbf x)=\phi(t-(1+\epsilon)x_1)\prod_i\phi(x_i)\) and apply the same stress operator. In pulled-back coordinates \(t'=t-\epsilon x_1\), the physical longitudinal derivative becomes \(\widetilde D_1=D_1-\epsilon D_t\). The other spatial derivatives keep their form. Building the stress with these commuting derivatives preserves symmetry, trace zero, and all three Ward divergences. In the cross component, the coefficients multiplying \(f',f'',f'''\) from the longitudinal chain rule acquire factors \(1+\epsilon,(1+\epsilon)^2,(1+\epsilon)^3\), respectively. Here \(f=\phi(t-(1+\epsilon)x_1)\), and its primes differentiate the bump argument.
+
+A timing-only comparison applies the time shift to the already formed baseline stress. If interpreted as a source, it has the Ward residual \(-\epsilon D_t S_{13}\) in the third spatial column. In the pulled-back coordinates this equals \(+\epsilon D_tD_2(D_1^2+D_2^2)W\), since \(S_{13}=-D_2(D_1^2+D_2^2)W\) for the baseline. At \((t,x_1,x_2,x_3)=(1/4,0,1/2,0)\) and \(\epsilon=1/1000\), it is exactly \(-11279835225/137438953472\). The timing-only score uses this prescription as a sampling model.
+
+At \(R=40\), the signed taps above probe the same retarded argument \(u-\delta-\epsilon x_1\) in both models. Exact interval evaluation gives the following normalized scores when \(\epsilon=1/1000\).
+
+| Model | Lower bound | Upper bound |
+| --- | ---: | ---: |
+| Conserved sheared potential | \(97.931772526706\) | \(97.931772526710\) |
+| Timing-only samples | \(97.638124171773\) | \(97.638124171777\) |
+
+The threshold \(97.8\) lies between the two intervals. To certify the integrals, expand each temporal bump polynomial in \(-(\delta+\epsilon x_1)\). Each power expands into products \(\delta^j x_1^{k-j}\), so the existing finite-radius kernel expansion and remainder bounds apply after multiplying by the axial monomial. The chain-rule factors distinguish the two exact sums. Separate midpoint evaluations agree with the interval centers to within \(10^{-5}\). Exact support checks give zero in both the early and late control windows. At zero shear both calculations return the baseline interval. An added constant delay translates the retarded time for both the unsheared and the sheared source. For a record at \((0,\mathbf 0)\), delaying the sheared source by four time units puts its support entirely in the future cone. On the source cube, the earliest possible time is \(2-|\epsilon|>\sqrt3\) at the stated shear and the largest spatial radius is \(\sqrt3\).
+
+Run **`python3 ch39-retarded-potential-shear.py`** from this directory.
