@@ -1,0 +1,15 @@
+**One affine parameter gives a band-wide floor.** Retain the preceding complete actions and positive-weight parameterization for each block of a finite carrier family, and require the same $s>0$ in every block; constant-vector blocks still use weight $1$. For a target floor $F$ that already includes one crossing debit, put
+
+$$
+r_p(F)=D(L_p/2-\delta_{11}-\ell_{11}-F),\qquad d_{pi}=2r_p(F)^2-H_{pi}\ge0.
+$$
+
+First retain the sign condition $r_p(F)\ge0$, then collect all preceding row conditions on the disjoint-union index $(p,i)$, taking the largest lower and smallest upper bound. The same half-line intersection proof gives the exact criterion, including a positive singleton; two conflicting rows may belong to different carriers. Construct each block's weights from the common positive parameter and apply the existing weighted paired estimate separately to obtain $\|Q_p\|\le r_p(F)/D$. The coefficient error, strict Gamma endpoints, and one common crossing loss then give the strict band floor $>F$. Rejection of a common parameter excludes only this additional restriction, while separate block weights may remain feasible. Decreasing $F$ increases $d_{pi}^2$ on the nonnegative branch, so feasibility persists downward; feasible and infeasible rational targets bracket this restricted family's supremum without guaranteeing attainment.
+
+For $1121\le|p|\le1136$, the common parameter $s=9/5$ admits the simple integer weights and complete actions
+
+$$
+W_{pi}=4v_{pi}+5q_p-9m_p,\qquad C_{pi}=4c_{pi}+(5q_p-9m_p)b_{pi}.
+$$
+
+After division by the positive number $5(q_p-m_p)$, the weight is $1+(4/5)(v_{pi}-m_p)/(q_p-m_p)\in[1,9/5]$. All $90112$ rows give the fully debited floor $>188/25$, with weights or actions requiring at most $57$ bits. The stronger individual affine floor $81043170684127/10752000000000$ remains available; this simplifies a common certificate without improving that floor or changing the full Gamma form domain or unresolved continuous $17/2$ target. This is a manual derivation (`ARGUED`), with no new Lean verification or independent complete numerical replay.

@@ -1,0 +1,28 @@
+{
+  "status": "reviewed",
+  "scope": [
+    "positive affine parameterization",
+    "signed rational row coefficients",
+    "weak singleton and excluded zero-weight boundaries",
+    "cross-carrier negative elimination -320",
+    "mixed-floor monotonicity",
+    "original supplier assumptions retained"
+  ],
+  "finding": "Clarified that a general infeasible upper target bounds the supremum weakly; the concrete strict polynomial obstruction gives strictness by continuity.",
+  "reviewer": "read-only collaboration agent /root/review_shared_affine",
+  "Lean_verified": false,
+  "independent_full_native_replay": false,
+  "active_pair_review": {
+    "result": "No gap found under the complete-action assumptions.",
+    "checked": [
+      "polynomial construction",
+      "persistent endpoint signs",
+      "unique positive ratio crossing",
+      "inactive box implication",
+      "attained common-family maximum"
+    ],
+    "implementation_followup": "Explicitly asserted nonconstant native weights and retained every skipped active-row index; exact original box computation rerun successfully.",
+    "reviewer": "read-only collaboration agent /root/review_shared_affine",
+    "new_Lean_claims": 0
+  }
+}

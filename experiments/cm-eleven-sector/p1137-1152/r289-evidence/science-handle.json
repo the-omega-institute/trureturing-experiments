@@ -1,0 +1,9 @@
+{
+  "pid": 3097,
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r289-evidence/run-science.py"
+  ],
+  "started_unix": 1796607054.8074281,
+  "source_sha256": "1a21ad90d01f678a464c8a053a85bf1dfa38e3e5c20039f5817945bcbc0f1419"
+}

@@ -1,0 +1,19 @@
+{
+  "original_floor": "27748755841393/4300800000000",
+  "affine_floor": "63099782385911/8601600000000",
+  "shared_ratio": "19/8",
+  "shared_readable_floor": "733/100",
+  "negative_original_constant_carriers": [
+    1138,
+    1140,
+    1143,
+    1144,
+    1145,
+    1147,
+    1148,
+    1152
+  ],
+  "source_status": "complete",
+  "publication_status": "not-yet-published",
+  "new_Lean_claims": 0
+}

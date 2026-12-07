@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "command": [
+        "xcrun",
+        "clang++",
+        "-O3",
+        "-std=c++17",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r289-evidence/r289-block-square.cpp",
+        "-o",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r289-evidence/r289-block-square"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.3938555831555277,
+      "source_sha256": "25d57c508fce9b9bda3e0e47d6fb368037b6f4644291ffff3f0331ad1dc5bd5e",
+      "binary_sha256": "a645663395b22699857991cbc988d282bde3fe710f81a4442c820776ecd3d525"
+    },
+    {
+      "command": [
+        "xcrun",
+        "clang++",
+        "-O3",
+        "-std=c++17",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r289-evidence/r289-fourth-power.cpp",
+        "-o",
+        "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r289-evidence/r289-fourth-power"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.6748187500052154,
+      "source_sha256": "4845724da664d7c62328ad9941ff3952df883bddc507b621eb8948e6eb31435c",
+      "binary_sha256": "ec1b23e442d3c5966025e7ec526493c441b2a81ff676e55005346bf1c9231341"
+    },
+    {
+      "source": "r289-coefficients.py",
+      "source_sha256": "76d433f7cd14732108865acdb255fa4f1196e1b9b17871b14d7552fa5fecd0df",
+      "exit_code": 0,
+      "seconds": 15.427685334114358,
+      "stdout_sha256": "6f98655655286c2635ce72ccf04f4c1219dfb5465a33e31e724c20a52b6ded26",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "r289-square-check.py",
+      "source_sha256": "53174ae19baecf9da3425390473386469cb8ce0611ca39e36fd902c03a5c1608",
+      "exit_code": 0,
+      "seconds": 175.40664829220623,
+      "stdout_sha256": "78ff6eab47170dd734d5c47a7ba0cd4548a400b4a5c5d9cb4111704da6936eb2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "r289-fourth-check.py",
+      "source_sha256": "5fca01f2591612350f3731c21fb9de954bb63ddcbce5839af90194266539fc82",
+      "exit_code": 0,
+      "seconds": 1780.9603659168351,
+      "stdout_sha256": "ac82c356006939788caf3a9750577db7b96a5a2df74d9e04db48a0d66031e8df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "seconds": 1976.8752669170499,
+  "max_child_rss_bytes": 588955648,
+  "exit_code": 0
+}

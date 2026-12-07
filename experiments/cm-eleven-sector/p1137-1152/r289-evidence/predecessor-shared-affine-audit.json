@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "boundary_assertions": 19,
+  "cross_carrier_counterexample": {
+    "admitted": false,
+    "reason": "separated bounds",
+    "lower": "3/2",
+    "upper": "2/3",
+    "lower_row": {
+      "kind": "row",
+      "carrier": 1,
+      "row": 1,
+      "A": "16",
+      "B": "-24"
+    },
+    "upper_row": {
+      "kind": "row",
+      "carrier": 2,
+      "row": 0,
+      "A": "-24",
+      "B": "16"
+    },
+    "negative_elimination": "-320",
+    "rows_visited": 3
+  },
+  "Lean_verified": false,
+  "source_sha256": "de85c34d1d4238cf76c432025eb67203f73bfa33c4d396cf03770b09b999173b",
+  "exact_assertions": 360475,
+  "complete_rows_per_witness": 90112,
+  "audited_witnesses": 2,
+  "independent_coordinate": "t=s/(1+s) in (0,1)",
+  "receipts_sha256": "de63d66b88b944be68ee52489e34ea8668fc7548c3248afdd92a98f2e7c024ce",
+  "result_sha256": "76de2b56d092700c74fbc0686c994b7eef7b97f7649d2438352abfaaf5aac325",
+  "independent_full_native_replay": false
+}
