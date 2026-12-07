@@ -319,3 +319,29 @@ The replay integrates the velocity moments as rational polynomials on the overla
 For finitely many distinct velocities \(v_j\) with integrable initial spatial profiles on \(\mathbb R^3\), equality of the whole density over an open time interval fixes all the profiles. At spatial wave vector \(k\), the density difference is \(\sum_j \widehat{g_j}(k)e^{-it k\cdot v_j}\). Outside the finite union of hyperplanes \(k\cdot(v_j-v_\ell)=0\), the temporal frequencies are distinct. Differentiating at an interior time gives a Vandermonde system, so every \(\widehat{g_j}(k)\) vanishes there. Continuity extends this to all \(k\), and Fourier uniqueness gives \(g_j=0\) almost everywhere. The torus example above uses a single allowed spatial mode whose projections on the four modulated velocities coincide. The continuous-velocity construction uses cancellations within the planes of velocity having the same projection.
 
 Run **`python3 ch39-compact-vlasov-shear.py`** from this directory.
+
+## A nonzero finite-distance tide from compact ballistic branches
+
+Apply the compact transport construction to a nonnegative phase-space profile \(F(z,v)\), where \(z\) is the initial position and \(v\) the fixed velocity. For \(r=x-tv-z\), the retarded scalar potential is the integral of \(F\) against
+\[
+\widetilde K(r,v)=\big((v\cdot r)^2+(1-|v|^2)|r|^2\big)^{-1/2}.
+\]
+Indeed, the time delay \(\tau>0\) on the straight trajectory solves \(\tau=|r+v\tau|\). The factor \(\tau-v\cdot(r+v\tau)\) from the retarded Green function is the positive square root in the kernel. This is the moving-source expression for straight trajectories with subluminal speeds. [Kopeikin and Schäfer](https://doi.org/10.1103/PhysRevD.60.124002)
+
+The two branch moments have zero density and flux difference and trace-free spatial stress difference. For their pure retarded linearized metric difference, the cross tide with \(c=1\) is
+\[
+\frac{\Delta R_{0203}}{4G}
+=-\frac12\int F(z,v)(v\cdot\nabla_r)^2
+ \partial_{r_1}(\partial_{r_1}^2+\partial_{r_2}^2)\widetilde K(r,v)\,d^3z\,d^3v .
+\]
+The spatial operator comes from the compact stress symbol. The two time derivatives act through \(r=x-tv-z\). At \(r=R e_1\), \(v=w e_1\), the fifth derivative inside the integral equals \(-60w^2(1+w^2)/R^6\).
+
+Take \(w=1/4\) and a half-width \(\ell=1/4000\) in each component of \(z\) and \(v-we_1\). The replay evaluates the coefficients of \(a^3c^2\) and \(ab^2c^2\) in the kernel at \(r+ae_1+be_2+cv\). It factors the constant square root, uses the degree-five binomial expansion of the remaining quadratic, and encloses each coefficient by rational intervals. On the entire box at observer \(x=R e_1\), \(R=40\), \(t=0\), the negative half of the fifth derivative lies between \(R^{-6}\) and \(3R^{-6}\). Thus any nonzero nonnegative smooth \(F\) supported inside the box gives a strictly positive tide. For an explicit polynomial bump, use
+\[
+F=\prod_i\phi_8(z_i/\ell)\phi_8((v_i-we_{1i})/\ell).
+\]
+The earlier compact branch envelope rescales by the three spatial derivatives and the two velocity derivatives. For \(f_\pm=E\pm g/2\), the sufficient envelope has amplitude \(3809280/\ell^5\) times the product of the corresponding \(\phi_5\) spatial and \(\phi_6\) velocity factors. A smooth bump supported strictly inside the box can use a larger finite multiple of the same envelope. The script computes the polynomial bump mass \(M=(65536\ell/109395)^6\), so the normalized tide is greater than \(M/40^6\) at \(t=0\).
+
+At null times \(t=R+u\), the scaled argument is \(r/R=e_1-v-(uv+z)/R\). For each fixed \(u\), strict subluminality keeps this scaled argument a uniform distance from zero for large \(R\). The differentiated kernel is homogeneous of degree \(-6\) in \(r\), so the normalized tide is \(O(R^{-6})\). For \(u=0\) and every \(R\ge40\), the same rational box certificate applies to \(r/((1-w)R)\). It gives lower and upper bounds \(M/((1-w)R)^6\) and \(3M/((1-w)R)^6\) for this profile. This comparison uses fixed flat transport and the linearized retarded response. Multiplying both branch distributions by a common positive factor scales the stress and tide by that factor and allows an arbitrarily small source amplitude.
+
+Run **`python3 ch39-ballistic-retarded-tide.py`** from this directory.
