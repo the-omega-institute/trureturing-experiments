@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "assertions": 992,
+  "random_halfplane_systems": 600,
+  "exact_boundary_systems": 6,
+  "independently_enumerated_vertices": true,
+  "hermitian_realizable_separations": 3,
+  "dense_positive_separation_residuals": [
+    "16862955447/3125000000",
+    "8641264283/781250000",
+    "8641264283/781250000",
+    "16862955447/3125000000"
+  ],
+  "unsupported_knot_sharpness_claim_rejected": true,
+  "Lean_verified": false,
+  "implementation_sha256": "92eb9b4139491ff6463c3ae51c5db0347afe79c976857fb9c9886a031f2f3843"
+}

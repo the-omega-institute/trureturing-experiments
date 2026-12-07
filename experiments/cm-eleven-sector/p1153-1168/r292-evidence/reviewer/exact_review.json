@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "assertions": 20052,
+  "symmetric_matrix_cases": 600,
+  "rows": 3300,
+  "rowwise_moment_extremizers": 1702,
+  "weak_hermitian_example": {
+    "q_scale": "2/5",
+    "Q_norm": "2",
+    "R_scale": "4/5",
+    "M_scale": "32/5",
+    "M_Perron": "32",
+    "maximum_row_sum": "192/5",
+    "affine_lower": "4",
+    "affine_upper": "1/4",
+    "gate_residual": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "moment_bound_exact_for_these_rows": true
+  },
+  "strict_hermitian_example": {
+    "q_scale": "39/100",
+    "Q_norm": "39/20",
+    "R_scale": "1521/2000",
+    "M_scale": "2313441/400000",
+    "M_Perron": "2313441/80000",
+    "maximum_row_sum": "6940323/200000",
+    "affine_lower": "3394087/1773118",
+    "affine_upper": "1773118/3394087",
+    "gate_residual": [
+      "246559/40000",
+      "246559/20000",
+      "246559/20000",
+      "246559/40000"
+    ],
+    "moment_bound_exact_for_these_rows": true
+  },
+  "unsupported_knot_counterexample": true,
+  "source_sha256": "0809f089f33ae9874694919081806d61297a6e58421b32236ee4629087149405",
+  "Lean_verified": false,
+  "native_CM_kernels": 0,
+  "independent_full_native_replay": false
+}

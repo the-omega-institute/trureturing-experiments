@@ -1,0 +1,17 @@
+{"carrier": 1153, "tent_supplier_k": 10594899, "affine_k": 10594899, "integer_gain": 0, "floor": "314710181258407/43008000000000"}
+{"carrier": 1154, "tent_supplier_k": 10128342, "affine_k": 10128342, "integer_gain": 0, "floor": "83470898251987/10752000000000"}
+{"carrier": 1155, "tent_supplier_k": 10028586, "affine_k": 10028586, "integer_gain": 0, "floor": "42251550024107/5376000000000"}
+{"carrier": 1156, "tent_supplier_k": 10111629, "affine_k": 10111629, "integer_gain": 0, "floor": "334643559887389/43008000000000"}
+{"carrier": 1157, "tent_supplier_k": 10002528, "affine_k": 10002528, "integer_gain": 0, "floor": "169577796830969/21504000000000"}
+{"carrier": 1158, "tent_supplier_k": 10132802, "affine_k": 10132802, "integer_gain": 0, "floor": "2608199063087/336000000000"}
+{"carrier": 1159, "tent_supplier_k": 9962072, "affine_k": 9962072, "integer_gain": 0, "floor": "170444600795933/21504000000000"}
+{"carrier": 1160, "tent_supplier_k": 10125287, "affine_k": 10125287, "integer_gain": 0, "floor": "334231928220019/43008000000000"}
+{"carrier": 1161, "tent_supplier_k": 10768765, "affine_k": 10768765, "integer_gain": 0, "floor": "307876335762349/43008000000000"}
+{"carrier": 1162, "tent_supplier_k": 10393622, "affine_k": 10393622, "integer_gain": 0, "floor": "80825022086467/10752000000000"}
+{"carrier": 1163, "tent_supplier_k": 10206930, "affine_k": 10206930, "integer_gain": 0, "floor": "20687148347287/2688000000000"}
+{"carrier": 1164, "tent_supplier_k": 10067798, "affine_k": 10067798, "integer_gain": 0, "floor": "84184480954099/10752000000000"}
+{"carrier": 1165, "tent_supplier_k": 10214737, "affine_k": 10214737, "integer_gain": 0, "floor": "13229922459937/1720320000000"}
+{"carrier": 1166, "tent_supplier_k": 9945901, "affine_k": 9945901, "integer_gain": 0, "floor": "341811438946429/43008000000000"}
+{"carrier": 1167, "tent_supplier_k": 10303817, "affine_k": 10303817, "integer_gain": 0, "floor": "327168159783553/43008000000000"}
+{"carrier": 1168, "tent_supplier_k": 10130504, "affine_k": 10130504, "integer_gain": 0, "floor": "167156769242213/21504000000000"}
+{"status": "pass", "band_floor": "307876335762349/43008000000000", "minimum_carrier": 1161, "rows": 90112, "source_sha256": "92c2b4320f8149650d0a8e832732787e7ef5a0f4733703c3f84d35281d113789", "affine_sha256": "5b510dcc19a5dcd66a19d76c76983a5954ed36581238d8e2a77c9c83b1bbab0c", "implementation_sha256": "92eb9b4139491ff6463c3ae51c5db0347afe79c976857fb9c9886a031f2f3843", "seconds": 87.37424475001171, "new_matrix_actions": 0, "conservative_moment_supplier_only": true, "unrestricted_weight_optimization": false, "Lean_verified": false}

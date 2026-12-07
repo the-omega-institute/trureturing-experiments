@@ -1,0 +1,190 @@
+Independent review of the two-action concave supplier
+====================================================
+
+Result: the stated sufficient criterion is correct. It strictly enlarges the
+positive affine certificate family, even for an explicitly realized rational
+Hermitian Q and exact supplier M=2|R^2|. The moment upper bound is not generally
+the exact action of the given M. It is row-wise sharp if knots are retained
+v-values, but different maximizing rows need not assemble into one symmetric M.
+
+1. Precise statement and proof
+
+Let I be a nonempty finite index set, M_ij>=0, v_i>0, b=M1, c=Mv,
+m=min_i v_i<q=max_i v_i, and m<k<q. Define
+
+ e_i=v_i-m, f_i=q-v_i,
+ t_i=min(e_i/(k-m),f_i/(q-k)),
+ h_i=min((c_i-m b_i)/(k-m),(q b_i-c_i)/(q-k)).
+
+Entrywise nonnegativity implies m b_i<=c_i<=q b_i, so h_i>=0.
+Since t_j is bounded by each of its two defining affine functions, multiply
+each bound by M_ij>=0 and sum over j. This proves (Mt)_i<=h_i without division
+by b_i and therefore includes b_i=0. Symmetry is unnecessary for this step.
+
+For s>0 and gamma>=0, let w=s e+f+gamma t. Both e,f are nonnegative and
+e+f=(q-m)1>0. Therefore s e+f>0 and w>0. Linearity gives
+
+ Mw <= s(c-mb)+(qb-c)+gamma h.
+
+Retain P>0,r>=0 and d_i=2r^2-H_i>=0, as required by the original paired
+comparison theorem. Set
+
+ A_i=d_i^2 e_i-2P^2(c_i-mb_i),
+ B_i=d_i^2 f_i-2P^2(qb_i-c_i),
+ C_i=d_i^2 t_i-2P^2 h_i.
+
+The rational half-plane constraints s A_i+B_i+gamma C_i>=0, together with
+s>0,gamma>=0, imply d_i^2 w_i>=2P^2(Mw)_i. They are necessary and sufficient
+for the displayed conservative action supplier to pass, not for the actual
+M,w gate to pass. They preserve weak equality and do not remove radius or d
+sign guards. Negative gamma would reverse the action-bound argument and is
+not covered. gamma=0 covers every positive affine weight up to positive scale:
+a+beta v=alpha e+delta f with alpha=(a+beta q)/(q-m)>0 and
+delta=(a+beta m)/(q-m)>0; divide by delta and set s=alpha/delta.
+
+2. Sharpness and the supported-knot qualification
+
+Fix one row's b>=0 and c with mb<=c<=qb. If b=0, then c=0 and the zero row
+attains h=0. If b>0, set mu=c/b. When k is one of the retained v-values, mix
+mass at m,k if mu<=k, and at k,q otherwise. The two mixing weights are
+b*(hi-mu)/(hi-lo), b*(mu-lo)/(hi-lo). They are nonnegative, have total b,
+first moment c, and tent moment h. Thus h is sharp over all nonnegative rows
+with those two moments. This row construction imposes no symmetry agreement
+with other rows or previously fixed complete actions elsewhere.
+
+An unsupported knot can overestimate even the row-wise optimum. With support
+v=(1,3), k=2, the tent values are both zero. A row with b=1,c=2 necessarily
+has tent moment zero, whereas h=1. More generally, the exact finite-support
+upper envelope joins the neighboring retained points on either side of a
+missing knot; it can lie strictly below the continuous tent.
+
+For several supported knots and nonnegative coefficients, the summed tent
+bound is still row-wise sharp for the combined concave profile: mix at the
+adjacent distinct retained v-values bracketing mu. Every tent is affine on
+that interval, so the same row attains every tent upper bound simultaneously.
+For unsupported knots the sum remains sufficient but can overestimate.
+
+Every positive concave profile on sorted distinct support x_0=m<...<x_n=q
+is its endpoint chord plus nonnegative supported tents. If sigma_j is its
+slope on [x_j,x_{j+1}], the coefficient of the normalized tent at x_j is
+(sigma_{j-1}-sigma_j)*(x_j-m)*(q-x_j)/(q-m)>=0. This is a finite-dimensional
+concave-profile certificate cone, not all positive weights.
+
+3. Explicit Hermitian separation (provided by parent; independently checked)
+
+Let
+
+ J = diag-block([[1,2],[2,4]], [[4,2],[2,1]]), v=(1,2,3,4).
+
+Then J=J^T>=0 entrywise, J^2=5J. For P=D=1,H=U=0,r=2, choose Q=aJ,
+R=Q^2=5a^2J and M=2|R^2|=250a^4J. Write kappa=250a^4.
+At the single knot k=5/2 the tent is t=(0,2/3,2/3,0), and
+w=1+(3/2)t=(1,2,2,1). Each matrix row has support on one side of the knot,
+so h=Mt exactly. Also Jw=5w and Mw=5 kappa w. The gate is Mw<=32w.
+
+For a=2/5, R=(4/5)J, M=(32/5)J, Mw=32w and the weak gate is attained.
+For a=39/100, R=(1521/2000)J, M=(2313441/400000)J,
+5 kappa=2313441/80000<32, and every gate residual is strictly positive:
+
+ 64w-2Mw = (246559/40000,246559/20000,
+            246559/20000,246559/40000).
+
+The actual Q norm is 39/20<2. This is a rational Hermitian realization,
+not merely an arbitrary entrywise-nonnegative matrix example.
+
+No positive affine weight passes at either a. The matrix commutes with
+coordinate reversal, which preserves both the affine family and gate.
+Averaging any putative feasible positive affine weight and its reversal gives
+a positive constant feasible weight. But max_i (M1)_i=6 kappa>32: it is
+192/5 in the weak case and 6940323/200000 in the strict case. Contradiction.
+
+An exact two-row certificate avoids the averaging argument too. Parametrize
+an affine weight, up to scale, as (3,s+2,2s+1,3s), s>0. Rows 2 and 3 imply
+
+ (32-4 kappa)s >=14 kappa-64,
+ (14 kappa-64)s <=32-4 kappa.
+
+Both coefficients are positive and 14 kappa-64>32-4 kappa. Thus the lower
+bound exceeds the upper bound. They are 4 and 1/4 in the weak case, and
+3394087/1773118 and 1773118/3394087 in the strict case.
+
+The same profile uses only supported knots if desired:
+t_2=(0,1,1/2,0), t_3=(0,1/2,1,0),
+w=1+(2/3)(t_2+t_3). Both supported-tent bounds are exact for these rows.
+
+4. Lean blueprint (uncompiled)
+
+Use a finite type I with Fintype/DecidableEq and matrices over Real.
+Define b=M.mulVec 1, c=M.mulVec v, e,f,t,h pointwise as above.
+
+Lemma tent_action_le: from hM : forall i j, 0<=M i j and positive knot
+denominators, establish M.mulVec t i<=h i. Prove each branch by
+Finset.sum_le_sum after mul_le_mul_of_nonneg_left applied to min_le_left or
+min_le_right, then simplify finite sums and distributivity. Finish with
+le_min. This proof uses no Perron eigenvalue or matrix inverse.
+
+Lemma tent_weight_pos: use e_i>=0,f_i>=0,e_i+f_i=q-m>0, s>0 and gamma>=0.
+The lower bound min(s,1)*(q-m)>0 is convenient.
+
+Lemma tent_paired_gate: combine the action inequality, nonnegative gamma,
+linear action identities and field/ring normalization to turn each supplied
+half-plane inequality into d_i^2*w_i>=2*P^2*(M.mulVec w)_i. Consume the
+existing paired Hermitian comparison theorem with its original radius and
+sign hypotheses. Do not change the original Euclidean norm or Gamma domain.
+
+Prove the 4x4 example separately using Fin 4 and explicit rational matrices;
+verify J^2=5J by finite sums, and give the affine contradiction from the two
+row inequalities or reversal averaging. The mathematical norm/eigenvalue
+calculation can be kept separate from the gate separation: gate separation
+needs only exact matrix actions. No Lean compilation is claimed here.
+
+5. Actual verification
+
+check_concave_supplier.py exited 0. exact_review.json records 20052 exact
+Fraction assertions, 600 symmetric nonnegative finite matrices / 3300 rows,
+1702 constructed row-moment maximizers, both Hermitian examples and the
+unsupported-knot overestimate. Random examples support the independently
+written proof; they do not establish universal correctness. No native CM
+kernel, external executable, book edit, extra worktree or Lean build ran.
+
+6. Read-only implementation review
+
+The owner's concave-tent.py exact triangle clipping, degenerate-point/segment
+retention, average-of-vertices positive-endpoint test, integer sign rejection,
+unnormalized midpoint tent T=2 min(E,F), direct integer witness check and
+positive-radius monotonicity are sound. Averaging the full vertex list has
+a,b>0 exactly when the compact nonnegative polygon contains a point with both
+coordinates positive: if each coordinate is positive somewhere, convexity
+and averaging retain both. This covers weak singleton and equality cases.
+
+check_clipping_and_radius.py exited 0 with 7143 additional assertions:
+406 exhaustive systems of at most two half-planes from {-1,0,1}^3, checked by
+independent all-line-intersection enumeration; 100 actual symmetric matrix
+families at nine integer radii each; 3534 accepted actual matrix-witness rows.
+It confirms sign rejection, upward radius feasibility and the actual M*w
+inequality independently of the conservative moment-action expression.
+
+Two low-cost input/invariant checks were suggested to the owner: assert equal
+complete row/receipt lengths before zip, and explicitly reject or handle
+radius zero before using it as the bisection's lower infeasible endpoint.
+The existing preceding-integer rejection prevents a false leastness claim
+even without the latter, but only detects that unexpected input late.
+The review applies to the source SHA recorded in clipping_and_radius_review.json.
+
+7. Dense positive Hermitian strengthening
+
+The parent's dense Q=(39/100)J+(1/1000)11^T was independently checked with
+exact rational products R=Q^2 and M=2|Q^4|. All 21 assertions passed; the
+program-generated receipt is dense_hermitian_review.json. Its minimum matrix
+entry is 1786312133/62500000000>0. Reversal invariance still excludes every
+positive affine weight because max(M1)=546172520993/15625000000>32.
+
+For the same midpoint tent and w=(1,2,2,1), the moment supplier is now
+strictly conservative, yet its gate residual remains strictly positive:
+(16862955447/3125000000,8641264283/781250000,
+ 8641264283/781250000,16862955447/3125000000).
+The actual Mt falls below h by
+(4185778561,6972407341,6972407341,4185778561)/46875000000.
+The simple norm bound ||Q||<=39/20+4/1000=977/500<2 also applies.
+Thus the gain is neither a disconnected-matrix artifact nor dependent on an
+exact tent-action identity. Total independent reviewer assertions: 27216.

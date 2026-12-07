@@ -1,0 +1,201 @@
+# Two complete actions certify concave comparison weights
+
+This is a manual mathematical research checkpoint, not a Lean theorem or a
+new book publication. The reference baseline is lsernau/grh-lean's grh-compact
+(25 November 2026, 76,149 lines in 794 modules), with the Brox/Rubinstein
+simplifications. The unchanged compact/Brox/Rubinstein baseline certifies
+classical RH and Dirichlet GRH through its separately frozen declarations.
+The present comparison arguments do not prove general Dedekind, Hecke or Artin
+GRH, zero simplicity, an independent complete human proof, or the unresolved
+continuous CM Schur target 17/2.
+
+## Exact two-action bridge
+
+Let I be a nonempty finite index set, M an entrywise nonnegative real matrix,
+v_i>0, b=M1, c=Mv, m=min v<q=max v. Symmetry is unnecessary until consuming
+the original Hermitian comparison theorem. Fix m<k<q. Define
+
+    E_i=v_i-m, F_i=q-v_i,
+    t_i=min(E_i/(k-m),F_i/(q-k)),
+    h_i=min((c_i-m b_i)/(k-m),(q b_i-c_i)/(q-k)).
+
+Since m b_i<=c_i<=q b_i, h_i>=0. Multiply each of the two upper bounds for
+t_j by M_ij>=0 and sum: (Mt)_i<=h_i. This proof includes zero rows b_i=c_i=0
+without dividing by b_i. For a,beta>0 and gamma>=0,
+
+    w=a E+beta F+gamma t>0,
+    Mw <= a(c-mb)+beta(qb-c)+gamma h.
+
+Keep the original paired gate's radius r>=0, P>0, H_i>=0, and sign conditions
+d_i=2r^2-H_i>=0. Its sufficient row conditions are linear in a,beta,gamma:
+
+    a A_i+beta B_i+gamma C_i>=0,
+    A_i=d_i^2 E_i-2P^2(c_i-mb_i),
+    B_i=d_i^2 F_i-2P^2(qb_i-c_i),
+    C_i=d_i^2 t_i-2P^2 h_i.
+
+They imply d_i^2 w_i>=2P^2(Mw)_i. If M,H also satisfy the original complete
+Hermitian Q/R decomposition and supplier hypotheses, consume that paired-gate
+theorem to obtain ||Q||<=r/D, with the original Euclidean norm and Gamma form
+domain. Entrywise nonnegativity of an arbitrary M alone does not imply that
+norm conclusion. Weak equality remains
+valid; separately strict Gamma lower endpoints supply strict matching bounds.
+Negative gamma is not covered. Setting gamma=0 recovers every positive affine
+weight up to scale, including negative coefficients in the original {1,v}
+basis. These conditions are exact for the stated conservative moment supplier,
+not for the actual action Mt or arbitrary positive weights.
+
+## Sharpness and the whole finite concave cone
+
+For b_i>0 set mu=c_i/b_i. If k is an attained v-value, a nonnegative row with
+mass b_i and first moment c_i can attain h_i by mixing the support values
+m,k when mu<=k and k,q otherwise. If b_i=0 the zero row attains zero. These
+maximizing rows are independent; they need not assemble into one symmetric M.
+
+For several attained knots k_j and gamma_j>=0 the summed bound is also sharp
+row by row. Mix at adjacent distinct retained values bracketing mu: every
+supported tent is affine on that same interval, so the same row attains all
+tent bounds simultaneously. A positive concave profile on sorted distinct
+support x_0=m<...<x_d=q decomposes as its positive endpoint chord plus these
+tents. If sigma_j is the slope on [x_j,x_(j+1)], its interior tent coefficient
+at x_j (1<=j<d) is
+
+    gamma_j=(sigma_(j-1)-sigma_j)(x_j-m)(q-x_j)/(q-m)>=0.
+
+Thus the two complete actions support a finite linear feasibility problem for
+the entire positive concave-profile family, without new native matrix actions.
+This family still identifies sites with the same v-value and does not cover
+all positive weights or exploit joint symmetry constraints of unknown rows.
+
+An unsupported knot is only conservative. For support (1,3), k=2 and row
+moments b=1,c=2, the actual tent action is zero while h=1. More generally the
+exact finite-support moment bound is the concave polygon through the retained
+profile values, evaluated at mu and multiplied by b_i. It can lie below the
+continuous tent when a knot lies in a gap.
+
+## Strict separation from every affine weight
+
+Put
+
+    J=diag-block([[1,2],[2,4]],[[4,2],[2,1]]), v=(1,2,3,4).
+
+Then J^2=5J. Take D=P=1, U=H=0, r=2, Q=aJ, R=Q^2, M=2|R^2|.
+Thus R=5a^2J and M=250a^4J. At k=5/2,
+
+    t=(0,2/3,2/3,0), w=1+(3/2)t=(1,2,2,1), h=Mt.
+
+Every row is supported entirely on one side of the knot. For a=2/5,
+M=(32/5)J and Mw=32w: the weak gate is attained. For a=39/100,
+
+    R=(1521/2000)J, M=(2313441/400000)J,
+    ||Q||=39/20<2,
+    64w-2Mw=(246559/40000,246559/20000,
+             246559/20000,246559/40000)>0.
+
+No positive affine weight passes. Reversal preserves M and feasibility; the
+average of an affine weight and its reversal is a positive constant. But the
+maximum row sum is 192/5 in the weak example and 6940323/200000 in the strict
+one, both greater than 32. Equivalently, for affine weights proportional to
+(3,s+2,2s+1,3s), two rows force respectively s>=4,s<=1/4 in the weak case,
+and s>=3394087/1773118,s<=1773118/3394087 in the strict case.
+
+The same separating profile uses supported knots 2 and 3:
+t_2=(0,1,1/2,0), t_3=(0,1/2,1,0), w=1+(2/3)(t_2+t_3).
+Both supported-tent upper bounds are exact in this example.
+
+The separation also survives dense positive coupling. Replace Q by
+(39/100)J+(1/1000)11^T, retaining the same v,w and r. Exact moment-supplier
+gate residuals are
+
+    (16862955447/3125000000,8641264283/781250000,
+     8641264283/781250000,16862955447/3125000000)>0.
+
+M=2|Q^4| is now strictly positive entrywise, and its maximum row sum is
+546172520993/15625000000>32. Reversal averaging still excludes every affine
+weight. These are explicit Hermitian examples, not claimed native CM blocks.
+
+## Exact midpoint implementation and Lean blueprint
+
+For the native midpoint k=(m+q)/2, use the integer basis T_i=2min(E_i,F_i) and
+its supplier Ht_i=2min(c_i-mb_i,qb_i-c_i). A common positive scaling of a tent
+does not change its cone. Normalize a+beta+gamma=1. The closed parameter
+triangle a,beta,gamma>=0 is intersected with each rational row half-plane.
+Keep degenerate segments and points. A feasible polygon contains a point with
+a,beta>0 iff both coordinates are positive somewhere; averaging all its
+vertices therefore constructs an exact positive witness. The gamma=0 edge
+and positive singleton intersections must be retained. A polygon confined to
+a zero-endpoint face must be rejected. Increasing an integer radius on the
+nonnegative d branch preserves feasibility; accepted integer K and rejection at K-1
+give leastness only within this sufficient midpoint-supplier family.
+
+Uncompiled Lean plan: first prove `tent_action_le` by two applications of
+`Finset.sum_le_sum`, nonnegative multiplication and `le_min`; then prove
+`tent_weight_pos` using min(a,beta)*(q-m)>0; combine linear finite-sum
+identities with the supplied half-plane inequalities to prove the original
+paired gate. Formalize the supported-knot moment maximizer and concave-profile
+decomposition separately. The Fin 4 Hermitian examples reduce to finite
+rational matrix products and the two-row affine contradiction. The native
+interval suppliers and the general Hermitian comparison still need their own
+formalization; no blueprint name denotes an existing checked declaration.
+
+## Evidence and continuation
+
+The persistent sources and receipts live in `r292-evidence/`. Independent
+review passed 27,216 exact assertions. Owner clipping/moment diagnostics passed
+992 assertions, including 600 independent half-plane vertex comparisons,
+positive singleton/equality cases and the dense positive example. These finite
+checks support the written proof; they are not universal or Lean verification.
+The earlier weakest native carrier p=1143 retains k=10566535 under the midpoint
+supplier, exactly its affine radius: the bridge does not imply a native gain.
+
+The original p=1153..1168 run has finished with real exit 0 in 1589.733s;
+all 16 native exits are 0 and all 90112 complete rows pass the unchanged p=3 target
+2057305236341/409600000000. Original production covers 253800448 upper-triangle
+entries. Independent samples check 9680 first-square and 80 fourth-power entries;
+there is no independent complete native replay. All 322 signed terms, primitive
+corrections, ordered finite endpoints, full Gamma tails, integer/sign/equality
+guards, weighted form domain and one crossing debit remain unchanged.
+
+The separately minimized fully debited floors are:
+
+- Original: 281750777168599/43008000000000 >131/20.
+- All-ones paired: 70461862749181/10752000000000.
+- Fixed diagonal paired: 153113200107737/21504000000000.
+- Positive affine: 307876335762349/43008000000000 >143/20.
+
+All four minima occur at p=1161. The affine gain over diagonal pairing is
+40227/1048576. The exact affine witness uses at most
+125-bit weights and 163-bit actions; these postprocessors
+use arbitrary-precision integers and inherit no fixed-width native guarantee.
+The complete midpoint-tent postprocessor exited 0, with exact preceding-integer
+rejection at each carrier, but improves none of these 16 affine integer radii.
+Its band floor equals the affine floor. This records zero gain for this tested
+conservative midpoint supplier. Other
+concave shapes, actual tent actions, unrestricted weights and stronger true CM
+energies remain unresolved.
+
+The unchanged-book check exited 0 after 1481.427s at fixed head
+621df4c1ca44721029b36768681522cb61d68950, with 0 errors and 6 preexisting warnings; all
+559 captured inputs stayed unchanged. This is a check of that fixed
+pre-organization tree, not a fresh check of the subsequently landed main tree.
+Prior PR #8654 is MERGED at a9871efd89d6e403a409597a143ee8fc935479d2 with 14
+successful executed checks and 17 skipped checks; all 9 relevant source blobs
+match its accepted head, and issue #8646 is CLOSED. Pages is not claimed.
+Archive PR #1551 still has 5 passing checks but mergeability UNKNOWN; auto-merge
+is disabled, so retain it until a normal CLEAN guarded merge is possible.
+
+For the next bilingual publication, preserve all 1151 original pairs and 94
+interval conclusions; add the 16 original pairs and 2 interval conclusions,
+reaching 1167/96. The signed nonunit prefix has dimension 13145088 and retains
+its >17/20 floor at p=3; including unit carriers gives dimension 13156352 and
+the existing -4/25 floor. Keep historical subband floors verbatim; they need
+not be monotone. The 148831 positive carriers p=1169..149999, other 1013 phase
+sectors, full continuous tail and corrected 17/2 Schur target remain unresolved.
+
+R293 must synchronize main containing #8654, archive and read back these original
+R292 sources/receipts and the reviewed concave proof, then publish the bilingual
+proof and all 16 original pairs in the existing topical appendices. Do not
+repeat completed kernels or start another band before this publication. Exact
+sources and receipts remain in r292-evidence/ with recovery.json; native
+binaries, rounded matrices and disposable staging are reclaimed after their
+consumers finish. The clean assigned core tree continues into R293.
