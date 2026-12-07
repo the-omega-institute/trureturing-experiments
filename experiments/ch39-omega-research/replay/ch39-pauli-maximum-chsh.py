@@ -325,6 +325,79 @@ def check_three_label_face():
           f"rejected inputs, {distance_pairs:,} joint and XOR distance pairs")
 
 
+def three_label_fiber(p, r, q):
+    """Return the triangle masses, diagonals and circulation interval, or None."""
+    x, z, y = q[1], q[3], q[2]
+    balance_0, balance_y = p[0] - r[0], p[2] - r[2]
+    diagonal = ((p[0] + r[0] - x - y) / 2,
+                (p[1] + r[1] - x - z) / 2,
+                (p[2] + r[2] - z - y) / 2)
+    lower = max(-x - balance_0, -z + balance_y, -y)
+    upper = min(x - balance_0, z + balance_y, y)
+    if min(diagonal) < 0 or lower > upper:
+        return None
+    return (x, z, y), diagonal, (lower, upper)
+
+
+def three_label_table(p, r, masses, diagonal, circulation):
+    x, z, y = masses
+    d0, dx, dy = diagonal
+    flow_0x = circulation + (p[0] - r[0])
+    flow_xy = circulation - (p[2] - r[2])
+    return (
+        (d0, (x + flow_0x) / 2, (y - circulation) / 2, 0),
+        ((x - flow_0x) / 2, dx, (z + flow_xy) / 2, 0),
+        ((y + circulation) / 2, (z - flow_xy) / 2, dy, 0),
+        (0, 0, 0, 0),
+    )
+
+
+def check_three_label_circulation():
+    """Replay the exact triangle interval against the general cut reconstruction."""
+    admissible, rejected, nontrivial, distance_pairs = 0, 0, 0, 0
+    for denominator in range(1, 5):
+        all_laws = [law(Fraction(weight, denominator) for weight in weights)
+                    for weights in simplex_counts(denominator)]
+        marginals = [weights for weights in all_laws if weights[3] == 0]
+        for p, r in product(marginals, repeat=2):
+            endpoints = []
+            for q in all_laws:
+                fiber = three_label_fiber(p, r, q)
+                try:
+                    witness = coupling["reconstruct"](p, r, q)
+                except ValueError:
+                    assert fiber is None
+                    rejected += 1
+                    continue
+                assert fiber is not None
+                masses, diagonal, (lower, upper) = fiber
+                circulation = witness[2][0] - witness[0][2]
+                assert lower <= circulation <= upper
+                assert witness == three_label_table(p, r, masses, diagonal, circulation)
+                for endpoint in {lower, upper}:
+                    table = three_label_table(p, r, masses, diagonal, endpoint)
+                    assert all(entry >= 0 for row in table for entry in row)
+                    assert coupling["marginals"](table) == (p, r, q)
+                    endpoints.append((masses, diagonal, endpoint, table))
+                assert Fraction(3, 2) * (upper - lower) <= 3 * min(masses)
+                if p == r:
+                    assert (lower, upper) == (-min(masses), min(masses))
+                admissible += 1
+                nontrivial += lower < upper
+            for (m, d, t, table), (other_m, other_d, other_t, other_table) in combinations(
+                    endpoints, 2):
+                cell_distance = sum(abs(a - b) for row_a, row_b in zip(table, other_table)
+                                    for a, b in zip(row_a, row_b)) / 2
+                edge_distance = sum(max(abs(a - b), abs(t - other_t))
+                                    for a, b in zip(m, other_m)) / 2
+                diagonal_distance = sum(abs(a - b) for a, b in zip(d, other_d)) / 2
+                assert cell_distance == edge_distance + diagonal_distance
+                distance_pairs += 1
+    print(f"three-label circulation: {admissible:,} admissible inputs, {rejected:,} "
+          f"rejected inputs, {nontrivial:,} positive-width intervals, "
+          f"{distance_pairs:,} endpoint distance pairs")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("weights", nargs="*", metavar="WEIGHT",
@@ -336,6 +409,7 @@ def main():
         check_setting_dependence()
         check_xor_drift()
         check_three_label_face()
+        check_three_label_circulation()
         check_grids()
         return
     if len(args.weights) != 8:
