@@ -26,3 +26,26 @@ The replay scales a three-slot quadrupolar density by the calibrated \(36/169\) 
 The spatial divergence vanishes by commutation. For a symbol varying along the first axis, \(D_2=D_3=0\), this changes the plus projection \((S_{22}-S_{33})/2\). The replay evaluates the polynomial symbol at \((z_0,z_1,z_2,z_3)=(-1,-1,1,1)\), yielding \(0\) and \(144/169\) with the same density and current. The evaluation is a check of source polarization freedom. A wave prediction requires a matched propagation law and a stress calibration, with the polarization evaluated on that law's characteristic frequencies. Centered or staggered stencils have different symbols and their compatibility conditions require separate analysis.
 
 Run **`python3 ch39-compact-ward-density.py`** from this directory to check the two Ward identities coefficient by coefficient on the finite support.
+
+## Retarded wave at fixed density, current and trace
+
+Use the same apparatus frame for both sources and prescribe a stress-only difference on flat spacetime. For three commuting operators \(D=(D_1,D_2,D_3)\), set \(a=(D_2,-D_1,0)\), \(b=(D_1D_3,D_2D_3,-D_1^2-D_2^2)\), and
+\[
+\delta S_{ij}=(a_i b_j+b_i a_j)W,\qquad \delta T^{0\mu}=0 .
+\]
+The identities \(D\cdot a=D\cdot b=a\cdot b=0\) give zero divergence and zero trace. All components are compact when the potential \(W\) is compact and the operators are ordinary derivatives or finite forward shifts. In the continuum the tensor is a specialization of the symmetrized-curl construction. [Tafel, eq. (50)](https://doi.org/10.1007/s10714-018-2355-7)
+
+Now take \(D_i=\partial_i\) and the retarded linearized Einstein solution in harmonic gauge on Minkowski spacetime, with no incoming wave. For an observer at \(R e_1\), put \(u=t-R/c\) and \(F(u)=\int W(u+y_1/c,\mathbf y)\,d^3y\). The far-field cross component comes from \(\delta S_{23}=\partial_1(\partial_1^2+\partial_2^2)W\). After inserting the source at the retarded time, the transverse derivative integrates to zero in the coefficient of \(1/R\). Each fixed-source-time \(\partial_1\) becomes \(-c^{-1}\partial_u\) by integration by parts. With \(h_\times=h^{\mathrm{TT}}_{23}\),
+\[
+\delta h_\times=-\frac{4G}{c^7 R}F'''(u)+O(R^{-2}),\qquad
+\delta h_+=O(R^{-2}).
+\]
+Compact \(F\) has \(F'''\equiv 0\) exactly when \(F\equiv 0\). This leaves the choice and calibration of \(W\) to the source dynamics. [Thorne, §V.A](https://doi.org/10.1103/RevModPhys.52.299)
+
+The replay uses \(c=1\) and \(W(t,\mathbf y)=\phi(t-y_1)\prod_i\phi(y_i)\), with \(\phi(s)=(1-s^2)^8\) for \(|s|<1\) and zero otherwise. Here \(F(u)=M^3\phi(u)\) and \(M=\int\phi(s)\,ds\). Write \(I_R\) for \(R\) times the retarded \(\delta S_{23}\) integral before the \(4G\) normalization. Expanding the distance and the retarded time through first order gives
+\[
+I_R=-M^3\phi'''(u)+\frac{M^3}{R}\left[-2\phi''(u)+\frac{\phi^{(4)}(u)}{19}\right]+O(R^{-2}).
+\]
+The correction uses \(\int s^2\phi(s)\,ds=M/19\). At \(u=1/8\), the analytic leading coefficient is \(-15.38868731\) and direct quadrature gives \(-15.33126746\) at \(R=160\). At \(u=0\), the leading term vanishes and a finite-radius term remains. At \(u=-9/8\), the retarded integral vanishes before the source reaches the observer. These are checks of the classical response to prescribed histories. Holding the three readouts fixed is a condition in the chosen apparatus frame, and a physical comparison needs an apparatus law that realizes the stress difference and fixes its scale.
+
+Run **`python3 ch39-tracefree-retarded.py`** from this directory. It checks all stress conservation coefficients with the same shift representation as the Ward replay, then compares the full retarded kernel on two spatial grids with the analytic expansion and both zero controls.

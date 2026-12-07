@@ -1,0 +1,110 @@
+"""Compare two retarded responses at fixed density, current and trace."""
+
+from fractions import Fraction
+from math import fsum, prod, sqrt
+from pathlib import Path
+from runpy import run_path
+
+
+def check_stress_symbol():
+    ward = run_path(str(Path(__file__).with_name("ch39-compact-ward-density.py")))
+    add, scale, delta = (ward[name] for name in ("add", "scale", "delta"))
+    axes = ward["AXES"]
+
+    def apply_a(i, potential):
+        if i == 1:
+            return delta(potential, 2)
+        if i == 2:
+            return scale(delta(potential, 1), -1)
+        return {}
+
+    def apply_b(i, potential):
+        if i < 3:
+            return delta(delta(potential, 3), i)
+        return scale(add(delta(delta(potential, 1), 1),
+                         delta(delta(potential, 2), 2)), -1)
+
+    impulse = {(0, 0, 0, 0): Fraction(1)}
+    stress = {(i, j): add(apply_a(i, apply_b(j, impulse)),
+                         apply_a(j, apply_b(i, impulse)))
+              for i in axes for j in axes}
+    ward["check_ward"]({}, {axis: {} for axis in axes}, stress)
+    assert not add(*(stress[i, i] for i in axes))
+    cross_word = delta(delta(delta(impulse, 1), 1), 1)
+    mixed_word = delta(delta(delta(impulse, 1), 2), 2)
+    assert stress[2, 3] == add(cross_word, mixed_word)
+    for (i, j), polynomial in stress.items():
+        axial = add(*({(t, x, 0, 0): value} for (t, x, _, _), value in polynomial.items()))
+        assert axial == (cross_word if (i, j) in ((2, 3), (3, 2)) else {})
+
+
+def bump_derivatives(x):
+    """Return the first five derivative values, starting with order zero."""
+    if abs(x) >= 1:
+        return (0.0,) * 5
+    m = 8
+    b = 1 - x*x
+    return (
+        b**m,
+        -2*m*x*b**(m-1),
+        -2*m*b**(m-1) + 4*m*(m-1)*x*x*b**(m-2),
+        12*m*(m-1)*x*b**(m-2) - 8*m*(m-1)*(m-2)*x**3*b**(m-3),
+        12*m*(m-1)*b**(m-2) - 48*m*(m-1)*(m-2)*x*x*b**(m-3)
+        + 16*m*(m-1)*(m-2)*(m-3)*x**4*b**(m-4),
+    )
+
+
+def scaled_retarded_cross(radius, u, count):
+    """Evaluate R times the exact retarded stress integral by midpoint quadrature."""
+    step = 2 / count
+    grid = [-1 + step * (i + 0.5) for i in range(count)]
+    points = [(y, bump_derivatives(y)) for y in grid]
+
+    def integrand_samples():
+        for y1, (g, dg, ddg, dddg, _) in points:
+            axial_distance = radius - y1
+            for y2, (h, _, ddh, _, _) in points:
+                for y3, (k, *_) in points:
+                    transverse_squared = y2*y2 + y3*y3
+                    distance = sqrt(axial_distance**2 + transverse_squared)
+                    delay = transverse_squared / (distance + axial_distance)
+                    f, df, ddf, dddf, _ = bump_derivatives(u - delay)
+                    # Differentiate at fixed source time before using retardation.
+                    d111 = f*dddg - 3*df*ddg + 3*ddf*dg - dddf*g
+                    d122 = (f*dg - df*g) * ddh
+                    yield k * (d111*h + d122) * (radius / distance)
+
+    return fsum(integrand_samples()) * step**3
+
+
+def main():
+    check_stress_symbol()
+    print("exact operator symbols verify symmetry, zero divergence and zero trace")
+    mass = 2 * prod(Fraction(2*k, 2*k+1) for k in range(1, 9))
+    u = 1 / 8
+    _, _, dd, ddd, dddd = bump_derivatives(u)
+    limit = float(mass**3) * (-ddd)
+    subleading = float(mass**3) * (-2*dd + dddd/19)
+    assert abs(limit) > 1
+    print(f"R-scaled cross component tends to {limit:.10f}")
+    errors = []
+    for radius in (20, 40, 80, 160):
+        coarse = scaled_retarded_cross(radius, u, 20)
+        fine = scaled_retarded_cross(radius, u, 40)
+        assert abs(fine - coarse) < 2e-5
+        assert abs(radius*(fine-limit) - subleading) < 7 / radius
+        errors.append(abs(fine-limit))
+        print(f"R={radius:3}: cross {fine:.10f}, error {errors[-1]:.3e}")
+    assert all(b < 0.52*a for a, b in zip(errors, errors[1:]))
+
+    # A zero leading coefficient need not give zero finite-radius field.
+    _, _, dd, ddd, dddd = bump_derivatives(0)
+    tail = float(mass**3) * (-2*dd + dddd/19)
+    assert ddd == 0
+    assert abs(160 * scaled_retarded_cross(160, 0, 40) - tail) < 1e-3
+    assert scaled_retarded_cross(20, -9/8, 20) == 0
+    print("zero leading coefficient and early-time absence pass separate controls")
+
+
+if __name__ == "__main__":
+    main()
