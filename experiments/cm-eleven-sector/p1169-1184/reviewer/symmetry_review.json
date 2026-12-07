@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "assertions": 49072,
+  "random_symmetric_instances": 480,
+  "concave_profile_instances": 385,
+  "adjacent_mixture_energy_audits": 1564,
+  "fixed_weight_example": {
+    "Q": "J3/4",
+    "M": "27 J3/128",
+    "v": [
+      "1",
+      "2",
+      "3"
+    ],
+    "weight": [
+      "1",
+      "2",
+      "1"
+    ],
+    "radius": "5/6",
+    "symmetry_gate_slacks": [
+      "317/10368",
+      "3439/2592",
+      "317/10368"
+    ],
+    "old_endpoint_gate_slack": "-1561/2592",
+    "all_ones_already_passes": true,
+    "optimized_gain_claim": false
+  },
+  "global_energy_alone_concave_gain": false,
+  "simple_cap_sharpness": "exact for one target cap plus mass/moment; not full box/symmetric realization",
+  "Lean_verified": false,
+  "native_CM_blocks_replayed": 0,
+  "implementation_sha256": "dfbe07ca52ee77f734db9d5fd7d1a08533ed940f089fdd729319ebdc71394d1b"
+}

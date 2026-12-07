@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "carrier": 1161,
+  "rows": 5632,
+  "tightened_rows": 0,
+  "tightened_against_simple": 0,
+  "source_sha256": "92c2b4320f8149650d0a8e832732787e7ef5a0f4733703c3f84d35281d113789",
+  "implementation_sha256": "558b6f9fbfeb58408f6326c654a539d1024b27cc9400d8183537c7e0a70aeb81",
+  "new_native_actions": 0,
+  "distinct_support": 2994,
+  "ratio_comparisons": 115182,
+  "minimum_moment": "727796114055135469525040",
+  "maximum_moment": "958608109099647641335360"
+}

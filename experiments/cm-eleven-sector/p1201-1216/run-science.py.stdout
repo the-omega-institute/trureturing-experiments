@@ -1,0 +1,6 @@
+Starting coefficients
+{"source": "r306-coefficients.py", "source_sha256": "97be9f9869607b55b951abffab813d1627210e47b646232bbc8842269dbff74c", "exit_code": 0, "seconds": 14.7290822500363, "stdout_sha256": "0ae22873933a05eb87a4aa3bfdd1885b39ff86c6adca0c5e9d80f1759467f58f", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+Starting square-check
+{"source": "r306-square-check.py", "source_sha256": "bed72fb1af54ca459b0c0707e48cbb7fe4ad5c4148950b5945aa9072556bf396", "exit_code": 0, "seconds": 165.9162468749564, "stdout_sha256": "a3564fb49cff59460654946b9104ac4fa366efdd211955a2336c986fa52d4abd", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+Starting fourth-check
+{"source": "r306-fourth-check.py", "source_sha256": "68e40bee72a6a77f346230c9d5401a6fe5094aaf443b6dc3cfa95c108790af59", "exit_code": 0, "seconds": 1280.654370791046, "stdout_sha256": "555cb0257b5d1acd40d53257b645adaafc01ad65da46c0e8bc13cba33f216f4e", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}

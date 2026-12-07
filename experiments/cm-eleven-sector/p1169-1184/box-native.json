@@ -1,0 +1,193 @@
+{
+  "status": "pass",
+  "receipts": [
+    {
+      "carrier": 1169,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "050a41f0255586157ac612a1b3ab7ba9a006d11698c7cd99f1057aa1f1129c45",
+      "distinct_support": 2938,
+      "ratio_comparisons": 114368,
+      "minimum_moment": "724995299202505194816106",
+      "maximum_moment": "942601035287432051474976"
+    },
+    {
+      "carrier": 1170,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "e77f5d3068d9c62f3b0f2c42e8745bf45f68c8d0584050ca4d16414c20b3c3b8",
+      "distinct_support": 2949,
+      "ratio_comparisons": 114806,
+      "minimum_moment": "653098705936698178292364",
+      "maximum_moment": "866266923448083527186076"
+    },
+    {
+      "carrier": 1171,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "4a521729b542731daeb79e6d0ab0162a04bec943bb61fa82bed3cbbdec3f38da",
+      "distinct_support": 2943,
+      "ratio_comparisons": 114731,
+      "minimum_moment": "808093674498175032737144",
+      "maximum_moment": "1049221387779326715969132"
+    },
+    {
+      "carrier": 1172,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "61c514a61ccfdbe325f74447b0f6d210599c96cbc1fe9f1c20ab8fd56a48c5c6",
+      "distinct_support": 2972,
+      "ratio_comparisons": 114691,
+      "minimum_moment": "739341880760282690468140",
+      "maximum_moment": "958005386493036423078496"
+    },
+    {
+      "carrier": 1173,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "38baadb5fec4581f65ebe9ac9025c8f60e9a8eeb7586ee09d92daae600d578fa",
+      "distinct_support": 2911,
+      "ratio_comparisons": 114356,
+      "minimum_moment": "663223860334668827925512",
+      "maximum_moment": "868412499255829976486184"
+    },
+    {
+      "carrier": 1174,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "08102e5c06d79d8456fce98f9ecbce4ff0ec60ff1d3fceb2ce8b43d201fec203",
+      "distinct_support": 2940,
+      "ratio_comparisons": 114712,
+      "minimum_moment": "701544886417418046022270",
+      "maximum_moment": "911603004892644035930266"
+    },
+    {
+      "carrier": 1175,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "a9964fba46a0779931d04834cb08528f1736122c4d57e997dec795f45d89f2c1",
+      "distinct_support": 2954,
+      "ratio_comparisons": 114947,
+      "minimum_moment": "779069850137097445734326",
+      "maximum_moment": "985598410325900994830906"
+    },
+    {
+      "carrier": 1176,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "1b0bbe0db5e2de0bdbff91a41d80d18b6d539787c47c756671f0611a2b1026f8",
+      "distinct_support": 2966,
+      "ratio_comparisons": 114769,
+      "minimum_moment": "738909881336263831568780",
+      "maximum_moment": "946146222487399231175724"
+    },
+    {
+      "carrier": 1177,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "66b093392bb4fa7bc69f7a2a64268544ce103d52d1b592924f48e158bb77042b",
+      "distinct_support": 2929,
+      "ratio_comparisons": 114625,
+      "minimum_moment": "795242166490945598169856",
+      "maximum_moment": "1000917443669815832205146"
+    },
+    {
+      "carrier": 1178,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "37a904df6836d3a9b7239a850066d87a871391f951b612da5d05f50f17d41a85",
+      "distinct_support": 2930,
+      "ratio_comparisons": 114625,
+      "minimum_moment": "699253458063447573037022",
+      "maximum_moment": "902258068875694285793380"
+    },
+    {
+      "carrier": 1179,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "2946e42f3085f2ca98ef3907e10ef75c3561893d1cee33492432a37f62627bfc",
+      "distinct_support": 2905,
+      "ratio_comparisons": 114338,
+      "minimum_moment": "649118796384795915672816",
+      "maximum_moment": "841917443851827077908130"
+    },
+    {
+      "carrier": 1180,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "7fef8d430697f85ada351e4fff3c241ac2945a5049a3dbb9ee60058733d54fbe",
+      "distinct_support": 2943,
+      "ratio_comparisons": 114510,
+      "minimum_moment": "781350462628072154267714",
+      "maximum_moment": "1018709253640579257516216"
+    },
+    {
+      "carrier": 1181,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "cc0875e4d5e0953a15b6569cf83394c5c787b969351a855a504d5985ea8b4d40",
+      "distinct_support": 2914,
+      "ratio_comparisons": 114582,
+      "minimum_moment": "666536364376451494530786",
+      "maximum_moment": "874902956184727978878328"
+    },
+    {
+      "carrier": 1182,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "945d46e374fc7d032825379e9a46f9ebfbada83f1d5e725720c0516590da01e9",
+      "distinct_support": 2961,
+      "ratio_comparisons": 114887,
+      "minimum_moment": "774365269537970359598200",
+      "maximum_moment": "971772885165212558460076"
+    },
+    {
+      "carrier": 1183,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "5356595be879b58f947cbeec2d214acd23682da142b9001342f1c5dee15f90b3",
+      "distinct_support": 2934,
+      "ratio_comparisons": 114734,
+      "minimum_moment": "654076546967267073571776",
+      "maximum_moment": "851635929993784612197052"
+    },
+    {
+      "carrier": 1184,
+      "rows": 5632,
+      "tightened_against_rowwise": 0,
+      "tightened_against_simple": 0,
+      "bound_sha256": "0340a21292f4f0128ee3b7b03bda2ffed6dfe72e25f525b77220d5d11786e78a",
+      "distinct_support": 2916,
+      "ratio_comparisons": 114575,
+      "minimum_moment": "709353159832238700579074",
+      "maximum_moment": "939210994513553158117712"
+    }
+  ],
+  "rows": 90112,
+  "tightened_against_rowwise": 0,
+  "tightened_against_simple": 0,
+  "source_sha256": "b88c7b52c8438675bcaa91af62b7e036966b34423548d8042763e5ef8c349314",
+  "implementation_sha256": "558b6f9fbfeb58408f6326c654a539d1024b27cc9400d8183537c7e0a70aeb81",
+  "simple_implementation_sha256": "146b4633432a2092f1cfbd14e735e751d442dfa3a17e2d5ee1caf775c14198ce",
+  "seconds": 3.9098254169803113,
+  "new_native_actions": 0,
+  "exact_for_box_moment_relaxation": true,
+  "symmetric_realizability": false,
+  "native_radius_optimization": false,
+  "Lean_verified": false
+}

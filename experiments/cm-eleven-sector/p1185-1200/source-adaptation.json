@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "allowed_changes": "carrier range, output identifiers and publication counts only",
+  "sources": [
+    {
+      "old": "r85-complete-integrals.py",
+      "new": "r85-complete-integrals.py",
+      "sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+      "unchanged": true
+    },
+    {
+      "old": "paired-row-certificate.py",
+      "new": "paired-row-certificate.py",
+      "sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+      "unchanged": true
+    },
+    {
+      "old": "weighted-paired-certificate.py",
+      "new": "weighted-paired-certificate.py",
+      "sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+      "unchanged": true
+    },
+    {
+      "old": "affine-weight-certificate.py",
+      "new": "affine-weight-certificate.py",
+      "sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+      "unchanged": true
+    },
+    {
+      "old": "audit-native-affine.py",
+      "new": "audit-native-affine.py",
+      "sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+      "unchanged": true
+    },
+    {
+      "old": "r294-coefficients.py",
+      "new": "r296-coefficients.py",
+      "sha256": "9548bd0d30bb74e2e7ac83a8ff1358b193807201f2f14a0608dd19cd257d6d10",
+      "unchanged": false
+    },
+    {
+      "old": "r294-block-square.cpp",
+      "new": "r296-block-square.cpp",
+      "sha256": "835e1f9b0994ff3b68a0771f3addd58a578253d6983e521f9134fa5e8016e8f6",
+      "unchanged": false
+    },
+    {
+      "old": "r294-square-check.py",
+      "new": "r296-square-check.py",
+      "sha256": "42dd166331988b8aee0e518b3c0c4ba1d0e2010c802d16fc1f4c426948169f82",
+      "unchanged": false
+    },
+    {
+      "old": "r294-fourth-power.cpp",
+      "new": "r296-fourth-power.cpp",
+      "sha256": "6cc3540ca69ea7c2b33319cb4ec9e6c0a30f312204bc8f7faa22b4e97c264eff",
+      "unchanged": false
+    },
+    {
+      "old": "r294-fourth-check.py",
+      "new": "r296-fourth-check.py",
+      "sha256": "1cd3cc806024f869baa843c5e8cbbb035ac05f61020e676f398e62fec6d9ff21",
+      "unchanged": false
+    },
+    {
+      "old": "run-science.py",
+      "new": "run-science.py",
+      "sha256": "e9c0fa61d8f50b7743059d0e6ab9c937f9e5a02640853d5d7ea8846004a84980",
+      "unchanged": false
+    },
+    {
+      "old": "postprocess-science.py",
+      "new": "postprocess-science.py",
+      "sha256": "b492da743209e3d2b69e56860eab392eeec617c417b011525ab13740f9fbd2dd",
+      "unchanged": false
+    }
+  ]
+}

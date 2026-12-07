@@ -1,0 +1,64 @@
+Exact full-box projection review (manual, uncompiled)
+
+Assume v is a finite real vector, h>=0, and the full box-moment set
+  K={z: 0<=z<=h, sum z=B, sum v_j z_j=C}
+is nonempty. Write Lambda for the distinct attained v values. Define
+  Aminus(lambda)=C-lambda B+sum_{v_j<lambda}(lambda-v_j)h_j,
+  Aplus(lambda)=lambda B-C+sum_{v_j>lambda}(v_j-lambda)h_j.
+Then for each i the exact maximum of z_i on K is
+  min(h_i,B,
+      min_{lambda in Lambda, lambda<v_i} Aminus(lambda)/(v_i-lambda),
+      min_{lambda in Lambda, lambda>v_i} Aplus(lambda)/(lambda-v_i)).
+Omit an empty-side minimum. All denominators in these minima are positive.
+
+Necessity follows by isolating z_i in the signed first-moment equality and
+bounding all oppositely signed terms by their capacities. For sufficiency,
+fix z_i=x and put s=B-x, r=C-v_i x. The remaining-coordinate box admits mass
+s and moment r exactly when 0<=s<=sum_{j!=i}h_j and
+  r>=lambda s-sum_{j!=i,v_j<lambda}(lambda-v_j)h_j,
+  r<=lambda s+sum_{j!=i,v_j>lambda}(v_j-lambda)h_j
+for all attained support values lambda. These are the greedy minimum/maximum
+moment formulas. They hold at all remaining support values, and including
+v_i as an extra breakpoint is harmless. Each inequality is either an upper
+bound on x of the displayed form, a lower bound on x, or independent of x
+when lambda=v_i. Nonemptiness supplies an x0 satisfying them all. Let U be
+the minimum of all displayed upper bounds. Then U>=x0, so every lower bound
+still holds at U; every upper bound holds by definition. Thus U is feasible
+and attained. This proves exact projection of K, not realization by a single
+symmetric matrix with the original complete b,c actions.
+
+Greedy moments: at fixed mass, fill smallest support values first to minimize
+the moment and largest first to maximize. The moment-minimum function is the
+maximum of the lower affine formulas above; the maximum is the minimum of
+the upper affine formulas. A threshold support value realizes equality in
+each formula. Interpolating the two greedy vectors realizes every intervening
+moment. Zero capacities and duplicate support values do not change this.
+
+Both Aminus and Aplus are nonnegative convex piecewise-linear functions when
+K is nonempty. Their derivative jumps at support values equal the grouped
+nonnegative capacities. For a fixed target a=v_i and lambda<a, the derivative
+of Aminus(lambda)/(a-lambda) has sign
+  g_left=(a-lambda)Aminus'(lambda)+Aminus(lambda).
+This numerator is constant between support values and has nonnegative jump
+(a-lambda) times the derivative jump. For lambda>a the derivative of
+Aplus(lambda)/(lambda-a) has sign
+  g_right=(lambda-a)Aplus'(lambda)-Aplus(lambda),
+with the same nonnegative-jump property. Each ordered ratio sequence therefore
+falls then rises, with possible plateaus. Its adjacent-difference signs have
+at most one negative-to-nonnegative transition. Exact binary comparison of
+adjacent ratios is valid. Numerical adjacent differences need not themselves
+be monotone.
+
+Grouping capacities by equal v and prefix sums of h and vh constructs every
+A value in linear time after sorting. Two binary searches per target give
+O(n log d) exact comparison/arithmetic operations after O(n log n) sorting,
+where d is the distinct support count. These operation counts are not a
+measured native speedup or a bound on big-integer bit cost. At constant v
+both eligible sides are empty and the answer is min(h_i,B). At B=0 all
+answers are zero. Target zero capacities return zero. Endpoint targets keep
+only the defined side. The given implementation performs a complete greedy
+feasibility check before returning any cap.
+
+The optional native diagnostic computes only exact caps. It does not perform
+new native actions, prove symmetric realizability, optimize a native radius,
+or establish a CM gap or new Lean theorem.

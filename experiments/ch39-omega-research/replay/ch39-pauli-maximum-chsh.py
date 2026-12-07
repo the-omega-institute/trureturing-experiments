@@ -225,6 +225,105 @@ def check_setting_dependence():
     print(f"one setting changes the joint law: CHSH {common_score} to {common_score + deficit}, "
           f"strict crossing above joint-table TV {crossing * table_tv}")
 
+    cut_bound = sine**2 * intervals[x][0]
+    for denominator in range(1, 9):
+        for numerator in range(denominator + 1):
+            mixture = Fraction(numerator, denominator)
+            changed_table = tuple(tuple((1 - mixture) * high + mixture * low
+                                        for high, low in zip(high_row, low_row))
+                                  for high_row, low_row in zip(high_table, low_table))
+            changed_p, changed_r, changed_q = coupling["marginals"](changed_table)
+            assert (changed_p, changed_r) == (p, r)
+            changed_z = expectations(changed_q)
+            changed_correlation = cosine**2 * changed_z[y] + sine**2 * changed_z[x]
+            observed_contrast = changed_correlation - cosine**2 * e00
+            inferred_tv = max(0, cut_bound - observed_contrast) / (2 * cosine**2)
+            assert inferred_tv == mixture * table_tv
+    contrast = cut_bound - deficit / 2
+    marginal_tv_error = Fraction(1, 50)
+    correlation_error = Fraction(1, 100)
+    allowance = 2 * sine**2 * marginal_tv_error + (1 + cosine**2) * correlation_error
+    calibrated_bound = max(0, cut_bound - contrast - allowance) / (2 * cosine**2)
+    assert calibrated_bound == Fraction(8753, 35200) < table_tv / 2
+    print(f"two-correlation drift bound is sharp along the mixture, "
+          f"midpoint lower bound with calibration error {calibrated_bound}")
+
+
+def check_xor_drift():
+    """The unique lifts of a Bell-output line have larger TV distances."""
+    third = Fraction(1, 3)
+    p = (third, third, third, Fraction(0))
+    samples = sorted({Fraction(n, d) for d in range(1, 9) for n in range(d + 1)})
+    witnesses = []
+    for parameter in samples:
+        left_weight = third * parameter
+        right_weight = third * (1 - parameter)
+        q = (third, 2 * left_weight, Fraction(0), 2 * right_weight)
+        expected = (
+            (right_weight, left_weight, 0, 0),
+            (left_weight, 0, right_weight, 0),
+            (0, right_weight, left_weight, 0),
+            (0, 0, 0, 0),
+        )
+        table = coupling["reconstruct"](p, p, q)
+        assert table == expected
+        assert coupling["marginals"](table) == (p, p, q)
+        witnesses.append((parameter, q, table))
+    for (s, q_s, table_s), (t, q_t, table_t) in combinations(witnesses, 2):
+        joint_tv = sum(abs(a - b) for row_s, row_t in zip(table_s, table_t)
+                       for a, b in zip(row_s, row_t)) / 2
+        xor_tv = sum(abs(a - b) for a, b in zip(q_s, q_t)) / 2
+        assert joint_tv == t - s == Fraction(3, 2) * xor_tv
+    print(f"unique three-label lifts: {len(witnesses)} rational outputs, "
+          "joint-table TV is 3/2 times XOR TV")
+
+
+def check_three_label_face():
+    """Compare the unique path-supported table with the general cut reconstruction."""
+    admissible, rejected, distance_pairs = 0, 0, 0
+    for denominator in range(1, 6):
+        laws = [law(Fraction(weight, denominator) for weight in weights)
+                for weights in simplex_counts(denominator) if weights[3] == 0]
+        outputs = [(q[0], q[1], Fraction(0), q[2]) for q in laws]
+        for p, r in product(laws, repeat=2):
+            left_delta, right_delta = p[0] - r[0], p[2] - r[2]
+            lifted = []
+            for q in outputs:
+                x, z = q[1], q[3]
+                feasible = (abs(left_delta) <= x <= p[0] + r[0]
+                            and abs(right_delta) <= z <= p[2] + r[2]
+                            and x + z <= p[1] + r[1])
+                try:
+                    table = coupling["reconstruct"](p, r, q)
+                except ValueError:
+                    assert not feasible
+                    rejected += 1
+                    continue
+                assert feasible
+                expected = (
+                    ((p[0] + r[0] - x) / 2, (x + left_delta) / 2, 0, 0),
+                    ((x - left_delta) / 2, (p[1] + r[1] - x - z) / 2,
+                     (z - right_delta) / 2, 0),
+                    (0, (z + right_delta) / 2, (p[2] + r[2] - z) / 2, 0),
+                    (0, 0, 0, 0),
+                )
+                assert table == expected and coupling["marginals"](table) == (p, r, q)
+                lifted.append((q, table))
+                admissible += 1
+            for (q, table), (other_q, other_table) in combinations(lifted, 2):
+                dx, dz = q[1] - other_q[1], q[3] - other_q[3]
+                sum_mag, total_mag = abs(dx) + abs(dz), abs(dx + dz)
+                joint_tv = sum(abs(a - b) for row_a, row_b in zip(table, other_table)
+                               for a, b in zip(row_a, row_b)) / 2
+                xor_tv = sum(abs(a - b) for a, b in zip(q, other_q)) / 2
+                assert joint_tv == (3 * sum_mag + total_mag) / 4
+                assert xor_tv == (sum_mag + total_mag) / 2
+                assert xor_tv <= joint_tv <= Fraction(3, 2) * xor_tv
+                distance_pairs += 1
+    assert (admissible, rejected, distance_pairs) == (1067, 12812, 1256)
+    print(f"three-label face: {admissible:,} admissible grid inputs, {rejected:,} "
+          f"rejected inputs, {distance_pairs:,} joint and XOR distance pairs")
+
 
 def main():
     parser = ArgumentParser(description=__doc__)
@@ -235,6 +334,8 @@ def main():
         check_examples()
         check_calibration_gaps()
         check_setting_dependence()
+        check_xor_drift()
+        check_three_label_face()
         check_grids()
         return
     if len(args.weights) != 8:

@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "assertions": 15491,
+  "small_exact_vertex_instances": 270,
+  "explicit_boundary_instances": 6,
+  "box_vertices_examined": 1122,
+  "coordinate_maxima_verified": 945,
+  "larger_exhaustive_ratio_instances": 120,
+  "general_consistency_instances": 100,
+  "inconsistent_cases_rejected": 95,
+  "exact_method": "enumerate box vertices with at most two non-bound coordinates; exhaustive distinct-support ratios",
+  "production_implementation_sha256": "558b6f9fbfeb58408f6326c654a539d1024b27cc9400d8183537c7e0a70aeb81",
+  "implementation_sha256": "c118eb472ace78070d2ead2378504b11126c15b386a6c095435a44a4563fcfb3",
+  "seconds": 14.810093667,
+  "duplicates_zero_caps_constant_values_and_equality_checked": true,
+  "exact_for_box_projection": true,
+  "symmetric_realizability": false,
+  "native_CM_blocks_replayed": 0,
+  "native_radius_optimization": false,
+  "Lean_verified": false
+}

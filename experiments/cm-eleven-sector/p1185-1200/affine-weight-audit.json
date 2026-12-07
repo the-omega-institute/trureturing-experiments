@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "complete_rows": 90112,
+  "exact_assertions": 180337,
+  "carriers": 16,
+  "independent_parameter": "w=1+t(v-min(v)); strict left boundary",
+  "direct_integer_representation": "a+b*v",
+  "full_native_matrix_replay": false,
+  "Lean_verified": false,
+  "source_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+  "native_receipts_sha256": "07aa9bdecabc08b044baf83bd8b381b85cdd372aa04f6f6eeff2722e7dd715c4",
+  "audited_result_sha256": "5db0ffcdd8ef8e49f6900080d9449049f6f7439dc4a03364687e92c75c3691d0"
+}

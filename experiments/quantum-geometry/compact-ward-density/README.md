@@ -157,3 +157,59 @@ L_H-(b/c)U_L>(1-b)\epsilon_0+b\epsilon_1 .
 The preceding four synthetic count bounds still pass with one-sided error \(1/120\). Two additional synthetic groups each have zero bad pairs in 50,000 trials. The exact binomial upper bounds are \(\epsilon_0=1/10000\) and \(\epsilon_1=3/25000\). Six bounds at error \(1/120\) give at least 95% simultaneous coverage by the union bound under the fixed-size binomial model within each group. Independence between the six bounds is unnecessary. At \(b=33/50\), the crossing allowance is \(283/2500000\). The previous margin \(31/207500\) exceeds it. These counts test a directional exclusion for the specified threshold and matched-pair calibration protocol.
 
 Run **`python3 ch39-forced-command-crossing.py`** from this directory.
+
+## Tidal samples with acquisition jitter
+
+Let \(J_R=R\,\delta R_{0203}/(4G)=-I_R''/2\) in units \(c=1\), with the same compact source and retarded kernel. Use the score \(Z=\sum_iw_iJ_R(u_i)\) at nominal retarded times \(u_i\) with signed weights \(w_i\). A shared delay field \(\Delta(\mathbf x)\) changes the source argument at each tap from \(u_i-\mathrm{delay}(\mathbf x)\) to \(u_i-\mathrm{delay}(\mathbf x)-\Delta(\mathbf x)\). For \(|\Delta(\mathbf x)|\le\eta\), apply the first derivative bound on the segment between the two arguments at each source point. Integrating the bound and summing with \(|w_i|\) gives \(a=K\eta\sum_i|w_i|\), where \(K\) is the integrated derivative envelope below. This estimate also permits a separate bounded shift at each tap.
+
+A constant delay also represents a time translation of the conserved source. A spatially varying delay here models a timing or path error when evaluating the integral. Applied to the stress as a new source, such a delay generally introduces extra spatial terms in its divergence and can violate the Ward identity.
+
+The bump \(\phi\) is \(C^7\). At \(R>1\) the retarded kernel is bounded on the source cube, so time differentiation under the integral gives \(I_R''\) and \(I_R'''\). In the source expression for \(\partial_t^m S_{23}\), the derivatives of \(\phi(u-\mathrm{delay})\) run from order \(m\) to \(m+3\). Bound each factored polynomial term \(c\,s^\ell(1-s^2)^r\) by \(|c|q^\ell\) when \(|s|\le q\le1\). Use \(q=1\) for the spatial factors. With \(R=40\), \(u=(3/32,1/8,5/32)\), and \(\eta=10^{-6}\), the delay is in \([0,1/39]\) and the jittered bump argument has magnitude below \(1/6\). The product rule gives \(|\partial_t^3 S_{23}|\le198544640/81\) on this range. The cube has volume \(8\) and \(R/|R e_1-\mathbf x|\le R/(R-1)\). Including the tidal factor \(1/2\) gives \(K=31767142400/3159\). The same bound applies to the midpoint sum in exact arithmetic because its weights sum to the cube volume. For \(w=(1/2,-1,1/3)\), \(a=109199552/5923125\).
+
+The two jittered support-control intervals centered at \(u=-9/8\) and \(u=11/8\) give exact zero for the tide and its time derivative. At \(R=40\), midpoint grids with \(20^3\) and \(28^3\) nodes give nominal scores \(97.93227343\) and \(97.93232998\). A common constant delay translates every tap time by its negative. The replay checks this identity and applies one field with delays \(+\eta\) for \(x_1\ge0\) and \(-\eta\) for \(x_1<0\) to all three taps. The largest change at the eight separate tap-shift corners on the coarser grid is \(0.00420715\). These are floating-point quadrature checks. The analytic allowance covers the continuum and the exact midpoint model. A numerical implementation must account for its own roundoff and for quadrature error when comparing with the continuum.
+
+For a continuum nonzero check at a finite radius, write \(C_m\) for the pointwise bound on \(|\partial_t^m S_{23}|\) from the factored terms. Since \(\left||R e_1-\mathbf x|-R\right|\le\sqrt3<2\) and the delay is at most \(1/(R-1)\), the difference of a finite-radius tide from its far-field value is at most \(4(2C_2+C_3)/(R-1)\) at these phases. The factor \(2C_2\) bounds the change in the kernel amplitude and \(C_3\) bounds the time shift. The far-field tide is \(M^3\phi^{(5)}(u)/2\), where \(M=\int\phi\). Exact rational evaluation gives a far-field score above \(98\). At \(R=10^6\), the sum of the three radius errors weighted by \(|w_i|\) is below \(23\), so the continuum score exceeds \(75\) at that radius.
+
+For a strict event \(Z>\theta\), the jitter allowance gives the preceding crossing strip \(\theta-a<Z_{\rm nominal}\le\theta\). The replay checks an upward crossing inside the strip and probes both sides of its open endpoint. A probability bound on crossings requires separate evidence about the distribution of nominal scores in the strip and the rate of timing faults.
+
+Run **`python3 ch39-retarded-tidal-jitter.py`** from this directory.
+
+## Continuum certificate for a shared time shift at \(R=40\)
+
+For the same source and taps, put \(Z(h)=\sum_iw_i J_{40}(u_i+h)\) for one shift \(h\) shared by every source point and every tap. The continuum values satisfy
+\[
+97.932333828348<Z(0)<97.932333828350,\qquad
+276.02<Z'(h)<276.04\quad (|h|\le10^{-6}).
+\]
+Thus the signed score changes by at most \(0.00027604\). A constant delay \(+\Delta\) corresponds to \(h=-\Delta\). Since the phase slope is strictly positive throughout the certified interval, a positive common delay lowers the score by at least \(276.02\Delta\). Starting at or below a strict upper threshold, that delay alone cannot produce an upward crossing. The bound uses the cancellation between signed tap derivatives and applies to this common shift. Spatially varying delays and separately shifted taps have the derivative-envelope bound above.
+
+Write \(a=R-x_1\), \(r=x_2^2+x_3^2\), and \(s=r/a^2\). The extra retardation is \(\delta=a(\sqrt{1+s}-1)\), and the distance factor is \(R/d=(R/a)(1+s)^{-1/2}\). Every source time argument for these shifted taps stays inside the polynomial bump. Taylor expansion of its temporal factors in \(-\delta\) is therefore finite and exact. For each retardation power \(k\), use the identity
+\[
+\frac{R\delta^k}{d}=R a^{k-1}\sum_{j=0}^k(-1)^{k-j}\binom{k}{j}(1+s)^{(j-1)/2}.
+\]
+Truncate the binomial series after \(s^{16}\). The series of every term has successive absolute-term ratio at most \(s_{\max}=2/39^2\) from the first omitted term onward. Hence the absolute remainder is bounded by the first omitted term at \(s_{\max}\) divided by \(1-s_{\max}\), with the prefactors bounded over the cube. The combined series begins at \(s^k\). For each retained \(s^n\), expand \(a^{-p}=R^{-p}(1-x_1/R)^{-p}\), where \(p=2n+1-k\). Truncate after degree \(14\) in \(x_1/R\). At that cutoff the first omitted coefficient is \(\binom{p+14}{15}\), and the subsequent absolute-term ratios at \(|x_1|\le 1\) are bounded by \((p+15)/(16R)\). The resulting remainder uses a second geometric bound.
+
+The retained terms are polynomials in the three source coordinates. Integrate their products with the spatial bumps exactly, moving spatial derivatives to monomials by integration by parts. Bump moments follow the beta-integral recurrence. For the kernel remainders, bound each other factor by the absolute sum of its polynomial coefficients on the relevant argument interval. This gives a uniform error bound for the signed score and its first derivative. The integrated polynomial gives the derivative variation on \(|h|\le10^{-6}\) by an exact Taylor sum at \(h=0\). All interval comparisons use rational arithmetic. The printed decimal approximations of the centers and error radii summarize those comparisons.
+
+Run **`python3 ch39-retarded-continuum-certificate.py`** from this directory.
+
+## Continuum bounds for a shared spatial timing field at \(R=40\)
+
+At a source point \(\mathbf x\), add a measurable argument shift \(h(\mathbf x)\) to the retarded time of every tap. The shifts may differ between source points, with \(|h|\le\eta=10^{-6}\). Write \(K(\mathbf x)\) for the first derivative of the signed tidal integrand with respect to this shared argument. With \(d=|R e_1-\mathbf x|\) and \(\delta=d-(R-x_1)\), it is
+\[
+K(\mathbf x)=-\frac{R}{2d}\sum_i w_i\,\partial_t^3 S_{23}(u_i+x_1-\delta,\mathbf x).
+\]
+The linearized change is \(\int Kh\) and its maximum absolute value is \(\eta N\), where \(N=\int|K|\). The field \(\eta\,\operatorname{sgn}K\) attains the linearized maximum. These fields describe sampling or path uncertainty in the retarded integral. Applying a spatially varying shift as a change to the source would require a new check of stress conservation.
+
+For the same source and taps, the replay certifies \(1159.31<N<1259.40\). It keeps the signed sum of temporal derivatives at each source point before taking absolute bounds. Expand the temporal factors through delay order six. Keep transverse degree six and axial degree eight in the kernel expansion above. Taylor's theorem and the two kernel tail estimates give a polynomial \(P\) with \(\int |K-P|<0.08113\). The delayed time arguments remain inside \(0<s<1/6\) for the entire shift range. The spatial factors of \(P\) contain a common nonnegative weight \(W=(1-x_1^2)^5(1-x_2^2)^6(1-x_3^2)^8\), so \(P=WQ\) for a polynomial \(Q\).
+
+For each of sixteen equally spaced axial slabs \(D\), exact integration gives
+\[
+\left|\int_D P\right|\le\int_D|P|
+\le\sqrt{\left(\int_D W\right)\left(\int_D W Q^2\right)}.
+\]
+The script adds these lower and upper bounds, rounds the square roots upward with integer arithmetic, and includes the \(L^1\) approximation error. The field \(h=\eta\,\operatorname{sgn}(\int_D P)\) on each slab also witnesses the stated lower bound for the linear change, after allowing for \(\int |K-P|\).
+
+For finite shifts, Taylor's theorem bounds the absolute nonlinear remainder by \(M\eta^2/2\). Here a uniform bound on \(|\partial_t^4S_{23}|\) over the shifted segments gives \(M\) after multiplication by \(4R\sum_i|w_i|/(R-1)\). The factor \(4\) includes cube volume and the tidal factor \(1/2\). The remainder is below \(0.00007572\). Adding it to the upper bound and subtracting it for the slab witness gives a worst-case absolute score change strictly between \(0.00108359\) and \(0.00133512\).
+
+Run **`python3 ch39-retarded-spatial-jitter.py`** from this directory.

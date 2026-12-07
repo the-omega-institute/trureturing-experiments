@@ -12,6 +12,8 @@
 
 固定同一组全支撑边缘，只在一组测量设置更换联合律，可得到 CHSH 值 $12/5$。两组设置的相关已经能检验是否共用一张联合表。 [相关不等式与精确复算](replay/ch39-hopf-holonomy-channel.md#固定边缘时检验联合律的设置依赖)
 
+两侧在三个标签上均匀时，有一族 Bell 输出各自唯一确定联合表。沿这族，联合表总变差恰为异或输出总变差的 $3/2$ 倍。 [唯一表与距离复算](replay/ch39-hopf-holonomy-channel.md#异或输出低估联合表的总变差)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)

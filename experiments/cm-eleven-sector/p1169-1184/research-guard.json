@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "book_check_exit": 0,
+  "science_exit": 0,
+  "postprocess_exit": 0,
+  "complete_rows": 90112,
+  "prospective_pairs": 1183,
+  "prospective_conclusions": 98,
+  "owner_assertions": 128144,
+  "independent_assertions": 118395,
+  "source_unchanged": true,
+  "no_repo_changes": true,
+  "unique_evidence_preserved": true,
+  "new_Lean_verification": false,
+  "independent_complete_native_replay": false,
+  "symmetry_tightened_rows": 0,
+  "box_tightened_rows": 0,
+  "note_sha256": "ece6041906a8dd59fd157b886219bbcd6fa81dc8b4c7d031035904d25dcdf6de",
+  "simple_implementation_sha256": "146b4633432a2092f1cfbd14e735e751d442dfa3a17e2d5ee1caf775c14198ce",
+  "box_implementation_sha256": "558b6f9fbfeb58408f6326c654a539d1024b27cc9400d8183537c7e0a70aeb81"
+}

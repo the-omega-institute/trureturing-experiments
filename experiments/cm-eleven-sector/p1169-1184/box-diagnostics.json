@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "assertions": 105319,
+  "feasible_boxes": 595,
+  "constructed_coordinate_maximizers": 5355,
+  "implementation_sha256": "558b6f9fbfeb58408f6326c654a539d1024b27cc9400d8183537c7e0a70aeb81",
+  "method": "Independent greedy primal extremizers and exact convex interpolation, not the dual ratio algorithm",
+  "Lean_verified": false
+}
