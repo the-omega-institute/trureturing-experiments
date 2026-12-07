@@ -472,8 +472,19 @@ def check_readout_calibration(signs, extra):
         assert sum(abs(a - b) for a, b in zip(table, center)) / 2 == constant * epsilon
     diameter = sum(abs(a - b) for a, b in zip(plus, minus)) / 2
     assert diameter == 2 * constant * epsilon
+
+    positive = tuple(Fraction(max(change, 0), 18) for change in direction)
+    negative = tuple(Fraction(max(-change, 0), 18) for change in direction)
+    positive_matrix = tuple(positive[start:start + 4] for start in range(0, 16, 4))
+    negative_matrix = tuple(negative[start:start + 4] for start in range(0, 16, 4))
+    assert sum(positive) == sum(negative) == 1
+    assert coupling["marginals"](positive_matrix) == coupling["marginals"](negative_matrix)
+    assert sum(abs(a - b) for a, b in zip(positive, negative)) / 2 == 1
+    for key in extra:
+        assert sum((a - b) * sign for a, b, sign in zip(positive, negative, signs[key])) == 1 / constant
     print(f"Pauli readout calibration: {sum(corner_counts.values())} corners, "
-          f"sharp TV factor {constant}, attained diameter {diameter} at error {epsilon}")
+          f"sharp TV factor {constant}, attained diameter {diameter} at error {epsilon}, "
+          f"joint TV 1 at pairwise gap {1 / constant}")
 
 
 def main():
