@@ -16,6 +16,8 @@
 
 固定两边边际与 XOR 输出后，单项跨轴读数的差至多为 $\delta$，且第四标签的两边权重之和至多为 $\eta$ 时，联合表总变差的尖锐上界为 $\min(1,3\delta/4+6\eta)$。第四标签完全缺失时，一项读数就能恢复环流。 [单项读数、误差界与取等复算](replay/ch39-hopf-holonomy-channel.md#单项跨轴读数与第四标签权重)
 
+三项精确的跨轴读数即可把共同第四标签权重的总变差系数从 6 压到 2，两个有向循环恰是达到此保证的三项选法。 [读数组合的尖锐界与复算](replay/ch39-hopf-holonomy-channel.md#多项精确读数的选择)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
