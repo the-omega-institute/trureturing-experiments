@@ -1,0 +1,201 @@
+--- r282-coefficients.py
+
++++ r286-coefficients.py
+
+@@ -1,4 +1,4 @@
+
+-"""Exact p=1105..1120 interval coefficient producer for eleven phase sectors; no positivity claim.
++"""Exact p=1121..1136 interval coefficient producer for eleven phase sectors; no positivity claim.
+ 
+ All acceptance uses integers and rational intervals; no floating FFT/eigenvalue.
+ A finite noncommutative block-Toeplitz square retains endpoint corrections.
+@@ -16,7 +16,7 @@
+
+ N,M,m,K=512,1024,524288,149999
+ D,W=2**20,2**25
+ sample=True
+-carriers=list(range(1105,1121))
++carriers=list(range(1121,1137))
+ P=len(carriers)
+ sectors=list(range(-5,6))
+ L=len(sectors)
+@@ -93,5 +93,5 @@
+
+         qi[:,s,t,lag]+=(wr*ai+wi*ar)//divisor
+     if (number+1)%80==0:print('enclosed signed terms',number+1,'/322',flush=True)
+ assert not qr[:,:,:,0].any() and not qi[:,:,:,0].any()
+-np.savez(B/'r282-coefficients.npz',qr=qr,qi=qi,carriers=carriers)
+-print('p=1105..1120 complete eleven-sector interval coefficients written; not a positivity certificate',flush=True)
++np.savez(B/'r286-coefficients.npz',qr=qr,qi=qi,carriers=carriers)
++print('p=1121..1136 complete eleven-sector interval coefficients written; not a positivity certificate',flush=True)
+--- r282-square-check.py
+
++++ r286-square-check.py
+
+@@ -1,4 +1,4 @@
+
+-"""Complete eleven-sector p=1105..1120 squared-row certificates; manual, not Lean.
++"""Complete eleven-sector p=1121..1136 squared-row certificates; manual, not Lean.
+ 
+ The native producer covers every scalar row. Arbitrary-precision products below
+ independently check five full sector blocks, including both finite endpoints.
+@@ -40,11 +40,11 @@
+
+ 
+ def main():
+     start = time.monotonic()
+-    path = B/'r282-coefficients.npz'
++    path = B/'r286-coefficients.npz'
+     initial_digest = digest(path)
+     a = np.load(path)
+     carriers = a['carriers'].tolist()
+-    assert carriers == list(range(1105, 1121))
++    assert carriers == list(range(1121, 1137))
+     qr, qi = a['qr'], a['qi']
+     assert qr.shape == qi.shape == (16, 11, 11, 512)
+     assert not qr[:, :, :, 0].any() and not qi[:, :, :, 0].any()
+@@ -53,10 +53,10 @@
+
+         payload.extend(struct.pack('<q', p))
+         payload.extend(qr[ix].astype('<i8').tobytes())
+         payload.extend(qi[ix].astype('<i8').tobytes())
+-    result = subprocess.run([str(B/'r282-block-square')], input=payload,
++    result = subprocess.run([str(B/'r286-block-square')], input=payload,
+                             capture_output=True)
+-    (B/'r282-block-square.stdout').write_bytes(result.stdout)
+-    (B/'r282-block-square.stderr').write_bytes(result.stderr)
++    (B/'r286-block-square.stdout').write_bytes(result.stdout)
++    (B/'r286-block-square.stderr').write_bytes(result.stderr)
+     assert result.returncode == 0 and not result.stderr, result.returncode
+     receipts = [json.loads(line) for line in result.stdout.splitlines()]
+     assert [v['carrier'] for v in receipts] == carriers
+@@ -112,17 +112,17 @@
+
+                  independent_square_entries=605)
+         print(json.dumps({k: val for k, val in v.items() if k != 'square_entries'}), flush=True)
+     assert digest(path) == initial_digest
+-    report = dict(status='complete', scope='all eleven-sector p=1105..1120 squared rows',
++    report = dict(status='complete', scope='all eleven-sector p=1121..1136 squared rows',
+                   native_exit_code=result.returncode, receipts=receipts,
+                   unresolved=[v['carrier'] for v in receipts if not v['squared_row_pass']],
+                   dimension=5632, coefficient_error=str(DELTA),
+                   coefficient_file_sha256=initial_digest,
+                   coefficient_array_sha256={k: hashlib.sha256(a[k].astype('<i8').tobytes()).hexdigest()
+                                             for k in ['qr', 'qi', 'carriers']},
+-                  sources={n: digest(B/n) for n in ['r282-coefficients.py',
+-                           'r282-block-square.cpp', 'r282-square-check.py', 'r85-complete-integrals.py']},
++                  sources={n: digest(B/n) for n in ['r286-coefficients.py',
++                           'r286-block-square.cpp', 'r286-square-check.py', 'r85-complete-integrals.py']},
+                   seconds=time.monotonic()-start)
+-    (B/'r282-square-certificates.json').write_text(json.dumps(report, indent=2)+'\n')
++    (B/'r286-square-certificates.json').write_text(json.dumps(report, indent=2)+'\n')
+     print('Squared-row pass:', 16-len(report['unresolved']), '/16; unresolved:', report['unresolved'], flush=True)
+ 
+ 
+--- r282-block-square.cpp
+
++++ r286-block-square.cpp
+
+@@ -22,7 +22,7 @@
+
+ void read(void* p,std::size_t n){std::cin.read(static_cast<char*>(p),n);if(!std::cin){std::cerr<<"truncated input\n";std::exit(2);}}
+ int main(){std::ios::sync_with_stdio(false);std::int64_t count,nn;read(&count,8);read(&nn,8);if(count<1||count>64||nn!=512)return 2;int n=nn;
+ for(int block=0;block<count;block++){
+- std::int64_t carrier;read(&carrier,8);if(carrier<1105||carrier>1120)return 2;
++ std::int64_t carrier;read(&carrier,8);if(carrier<1121||carrier>1136)return 2;
+  std::vector<std::int64_t> r(121*n),im(121*n);read(r.data(),r.size()*8);read(im.data(),im.size()*8);
+  std::vector<Mat> q(n);Z maxq=0;
+  for(int s=0;s<11;s++)for(int t=0;t<11;t++)for(int d=0;d<n;d++){
+--- r282-fourth-check.py
+
++++ r286-fourth-check.py
+
+@@ -9,7 +9,7 @@
+
+ import hashlib,importlib.util,json,math,struct,subprocess,time
+ import numpy as np
+ B=Path(__file__).parent
+-spec=importlib.util.spec_from_file_location('sq282',B/'r282-square-check.py')
++spec=importlib.util.spec_from_file_location('sq286',B/'r286-square-check.py')
+ sqmod=importlib.util.module_from_spec(spec);spec.loader.exec_module(sqmod)
+ D,TARGET,DELTA,gamma_lower=sqmod.D,sqmod.TARGET,sqmod.DELTA,sqmod.gamma_lower
+ E,P,n=4096,2**28,5632
+@@ -29,19 +29,19 @@
+
+  return k
+ 
+ def main():
+- start=time.monotonic();sp=B/'r282-square-certificates.json';cp=B/'r282-coefficients.npz'
++ start=time.monotonic();sp=B/'r286-square-certificates.json';cp=B/'r286-coefficients.npz'
+  ssha,csha=sha(sp),sha(cp);sq=json.loads(sp.read_text())
+  assert sq['status']=='complete' and sq['coefficient_file_sha256']==csha
+- a=np.load(cp);carriers=a['carriers'].tolist();assert carriers==list(range(1105,1121))
++ a=np.load(cp);carriers=a['carriers'].tolist();assert carriers==list(range(1121,1137))
+  receipts=[]
+  for ix,p in enumerate(carriers):
+   then=time.monotonic();s=sq['receipts'][ix];assert s['carrier']==p
+   qr,qi=a['qr'][ix],a['qi'][ix]
+   payload=bytearray(struct.pack('<qqq',1,512,p));payload.extend(qr.astype('<i8').tobytes());payload.extend(qi.astype('<i8').tobytes())
+-  mp=B/f'r282-rounded-square-p{p}.bin';assert not mp.exists()
+-  cmd=[str(B/'r282-fourth-power'),str(mp)]
++  mp=B/f'r286-rounded-square-p{p}.bin';assert not mp.exists()
++  cmd=[str(B/'r286-fourth-power'),str(mp)]
+   r=subprocess.run(cmd,input=payload,capture_output=True)
+-  (B/f'r282-fourth-p{p}.stdout').write_bytes(r.stdout);(B/f'r282-fourth-p{p}.stderr').write_bytes(r.stderr)
++  (B/f'r286-fourth-p{p}.stdout').write_bytes(r.stdout);(B/f'r286-fourth-p{p}.stderr').write_bytes(r.stderr)
+   assert r.returncode==0 and not r.stderr,(p,r.returncode)
+   v=json.loads(r.stdout);assert v['carrier']==p and v['dimension']==n and v['rounded_square_denominator']==E
+   assert mp.stat().st_size==2*n*n*4
+@@ -91,7 +91,7 @@
+
+    unweighted_quartic_k=k,staged_chord_k=staged,
+    independent_rounded_square_entries=605,independent_fourth_entries=5,
+    rounded_square_sha256=msha,seconds=time.monotonic()-then)
+-  (B/f'r282-fourth-p{p}.json').write_text(json.dumps(v,indent=2)+'\n')
++  (B/f'r286-fourth-p{p}.json').write_text(json.dumps(v,indent=2)+'\n')
+   print(json.dumps({k:x for k,x in v.items() if k not in ['square_entries','fourth_rows','residue_rows']}),flush=True)
+   receipts.append(v)
+   assert sha(mp)==msha
+@@ -101,11 +101,11 @@
+
+  assert sha(sp)==ssha and sha(cp)==csha
+  minimum,carrier=min((F(v['matching_lower']),v['carrier']) for v in receipts)
+  report=dict(status='complete',carriers=carriers,receipts=receipts,square_receipt_sha256=ssha,
+-  sources={name:sha(B/name) for name in ['r282-fourth-power.cpp','r282-fourth-check.py']},
++  sources={name:sha(B/name) for name in ['r286-fourth-power.cpp','r286-fourth-check.py']},
+   unresolved=[v['carrier'] for v in receipts if v['status']!='pass'],
+   minimum_carrier=carrier,minimum_matching=str(minimum),band_floor=str(minimum-LOSS),
+   coefficient_error=str(DELTA),crossing_debit=str(LOSS),target=str(TARGET),
+   target_rows_checked=n*len(receipts),refined_weights_computed=True,seconds=time.monotonic()-start)
+- (B/'r282-fourth-certificates.json').write_text(json.dumps(report,indent=2)+'\n')
++ (B/'r286-fourth-certificates.json').write_text(json.dumps(report,indent=2)+'\n')
+  print('Unweighted target test complete; unresolved:',report['unresolved'],flush=True)
+ if __name__=='__main__':main()
+--- r282-fourth-power.cpp
+
++++ r286-fourth-power.cpp
+
+@@ -24,7 +24,7 @@
+
+ void read(void* p,std::size_t n){std::cin.read(static_cast<char*>(p),n);if(!std::cin){std::cerr<<"truncated input\n";std::exit(2);}}
+ int main(int argc,char** argv){if(argc!=2)return 2; std::ios::sync_with_stdio(false);std::int64_t count,nn;read(&count,8);read(&nn,8);if(count<1||count>1||nn!=512)return 2;int n=nn;
+ for(int block=0;block<count;block++){
+- std::int64_t carrier;read(&carrier,8);if(carrier<1105||carrier>1120)return 2;
++ std::int64_t carrier;read(&carrier,8);if(carrier<1121||carrier>1136)return 2;
+  std::vector<std::int64_t> r(L*L*n),im(L*L*n);read(r.data(),r.size()*8);read(im.data(),im.size()*8);
+  std::vector<Mat> q(n);Z maxq=0;
+  for(int s=0;s<L;s++)for(int t=0;t<L;t++)for(int d=0;d<n;d++){
+--- weighted-paired-certificate.py
+
++++ weighted-paired-certificate.py
+
+@@ -1,7 +1,7 @@
+
+ """Root-free positive-weight paired certificate. Scientific postprocessing only.
+ 
+ The Hermitian argument and its frozen weighted-row dependency are stated in
+-notes-r282.md. No scalar test proves production of the native suppliers.
++notes-r286.md. No scalar test proves production of the native suppliers.
+ """
+ from pathlib import Path
+ from fractions import Fraction as F

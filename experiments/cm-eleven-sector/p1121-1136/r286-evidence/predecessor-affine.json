@@ -1,0 +1,675 @@
+{
+  "status": "pass",
+  "receipts": [
+    {
+      "carrier": 1105,
+      "affine_k": 10180959,
+      "previous_selected_k": 10269292,
+      "ratio": "94525334703020765264413651923973/52169547226635136531900665450745",
+      "minimum_v": 24699,
+      "maximum_v": 57219,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "94525334703020765264413651923973/52169547226635136531900665450745",
+        "upper": "3668502803244849403333795800589/2024684008090788696729238756549",
+        "lower_row": 6,
+        "upper_row": 2781
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "472626676571651940267680268690473/260847467607907770617949940214573",
+        "upper": "58695944790488820881757121810357/32394979803962763623883776522797",
+        "lower_row": 6,
+        "upper_row": 2781,
+        "lower_coefficients": [
+          "521694935215815541235899880429146",
+          "-945253353143303880535360537380946"
+        ],
+        "upper_coefficients": [
+          "-129579919215851054495535106091188",
+          "234783779161955283527028487241428"
+        ],
+        "negative_elimination": "-344679201040787793202400617972979561568080753931758619843360"
+      },
+      "norm_upper": "10297845/1048576",
+      "floor": "329859406937659/43008000000000",
+      "improvement": "88333/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "204974439539768",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 122,
+      "maximum_action_bits": 160
+    },
+    {
+      "carrier": 1106,
+      "affine_k": 10140585,
+      "previous_selected_k": 10247943,
+      "ratio": "1072975417366947201879752235286528/609124836302016151511771154479977",
+      "minimum_v": 24270,
+      "maximum_v": 59127,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "1072975417366947201879752235286528/609124836302016151511771154479977",
+        "upper": "227435740747740124346083674900293/129114490843269500236055540841860",
+        "lower_row": 6,
+        "upper_row": 2855
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "1072975417366947201879752235286528/609124261026007902330455041574953",
+        "upper": "227435321389512614619787244172853/129114646504503707457539082808900",
+        "lower_row": 6,
+        "upper_row": 2855,
+        "lower_coefficients": [
+          "609124261026007902330455041574953",
+          "-1072975417366947201879752235286528"
+        ],
+        "upper_coefficients": [
+          "-129114646504503707457539082808900",
+          "227435321389512614619787244172853"
+        ],
+        "negative_elimination": "-469648756235988170177808715815064337615497959926609681148291"
+      },
+      "norm_upper": "10257471/1048576",
+      "floor": "331554275441953/43008000000000",
+      "improvement": "53679/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "203321444807347",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 125,
+      "maximum_action_bits": 163
+    },
+    {
+      "carrier": 1107,
+      "affine_k": 10190505,
+      "previous_selected_k": 10240195,
+      "ratio": "953095351553658595938431204746151/529674861220828534120939694502776",
+      "minimum_v": 24132,
+      "maximum_v": 56957,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "953095351553658595938431204746151/529674861220828534120939694502776",
+        "upper": "106902025944230866467051576006784/59409752163551367593224257892159",
+        "lower_row": 5628,
+        "upper_row": 2614
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "953095351570407735104302823550031/529674311447084553550924075945656",
+        "upper": "106901663703302680465279178358912/59409939597108559989574038165487",
+        "lower_row": 5628,
+        "upper_row": 2614,
+        "lower_coefficients": [
+          "529674311447084553550924075945656",
+          "-953095351570407735104302823550031"
+        ],
+        "upper_coefficients": [
+          "-59409939597108559989574038165487",
+          "106901663703302680465279178358912"
+        ],
+        "negative_elimination": "-272152488232366095742913282691848832290311186774759426693825"
+      },
+      "norm_upper": "10307391/1048576",
+      "floor": "329545643943457/43008000000000",
+      "improvement": "24845/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "205344055740718",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 125,
+      "maximum_action_bits": 163
+    },
+    {
+      "carrier": 1108,
+      "affine_k": 10157114,
+      "previous_selected_k": 10250066,
+      "ratio": "18389443290434721292330258895279/10791796412324760237186052285998",
+      "minimum_v": 24583,
+      "maximum_v": 57732,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "18389443290434721292330258895279/10791796412324760237186052285998",
+        "upper": "48033620821307545906542920912425/28188354045456363076962313909708",
+        "lower_row": 5615,
+        "upper_row": 2777
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "73557775620368499004233406471631/43167142295048908289271991698542",
+        "upper": "272917752866972865206323658603/160161335833938719431959867044",
+        "lower_row": 5615,
+        "upper_row": 2777,
+        "lower_coefficients": [
+          "518005707540586899471263900382504",
+          "-882693307444421988050800877659572"
+        ],
+        "upper_coefficients": [
+          "-112753580427092858480099746398976",
+          "192134098018348897105251855656512"
+        ],
+        "negative_elimination": "-271446723942273013336192844452090981542348709761320978932224"
+      },
+      "norm_upper": "642125/65536",
+      "floor": "41369253760601/5376000000000",
+      "improvement": "11619/131072",
+      "complete_rows": 5632,
+      "minimum_sign": "203987219236194",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 119,
+      "maximum_action_bits": 157
+    },
+    {
+      "carrier": 1109,
+      "affine_k": 10201318,
+      "previous_selected_k": 10309485,
+      "ratio": "549130049326430177754372873971/317986943540655359188067635078",
+      "minimum_v": 25259,
+      "maximum_v": 60577,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "549130049326430177754372873971/317986943540655359188067635078",
+        "upper": "172180816443830023643488375676049/99704965795378310808877689247387",
+        "lower_row": 854,
+        "upper_row": 2610
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "35144357223352483135305094245619/20351124193140175686127533271942",
+        "upper": "172180392558210785517718549992609/99705135211875358979859684730187",
+        "lower_row": 854,
+        "upper_row": 2610,
+        "lower_coefficients": [
+          "162808993545121405489020266175536",
+          "-281154857786819865082440753964952"
+        ],
+        "upper_coefficients": [
+          "-99705135211875358979859684730187",
+          "172180392558210785517718549992609"
+        ],
+        "negative_elimination": "-66690504252830378548542471299890709273233784586005077792600"
+      },
+      "norm_upper": "2579551/262144",
+      "floor": "82294943443567/10752000000000",
+      "improvement": "108167/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "205774261149619",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 114,
+      "maximum_action_bits": 152
+    },
+    {
+      "carrier": 1110,
+      "affine_k": 10075026,
+      "previous_selected_k": 10126581,
+      "ratio": "234305642823127882574842233356288/125741136693290551476084784177543",
+      "minimum_v": 24544,
+      "maximum_v": 57479,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "234305642823127882574842233356288/125741136693290551476084784177543",
+        "upper": "38293933055843409849626624231376/20550553319398252829853631774721",
+        "lower_row": 5624,
+        "upper_row": 3019
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "14644102676445492660927639584768/7858812716971090935917833540863",
+        "upper": "9573460403571587765672823345744/5137648772137246174694931759049",
+        "lower_row": 5624,
+        "upper_row": 3019,
+        "lower_coefficients": [
+          "502964013886149819898741346615232",
+          "-937222571292511530299368933425152"
+        ],
+        "upper_coefficients": [
+          "-82202380354195938795118908144784",
+          "153175366457145404250765173531904"
+        ],
+        "negative_elimination": "-229140156784021581403898836488257637779006201655485878845440"
+      },
+      "norm_upper": "1273989/131072",
+      "floor": "20899905156139/2688000000000",
+      "improvement": "51555/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "200664959919935",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 123,
+      "maximum_action_bits": 161
+    },
+    {
+      "carrier": 1111,
+      "affine_k": 10036878,
+      "previous_selected_k": 10109121,
+      "ratio": "264109717889797417765993677148399/139331210416453886514260084451691",
+      "minimum_v": 24316,
+      "maximum_v": 59320,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "264109717889797417765993677148399/139331210416453886514260084451691",
+        "upper": "100242441207071154003340596192061/52882918390936516720447712897935",
+        "lower_row": 5626,
+        "upper_row": 2831
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "16506857368362293275516317817919/8708191901865223951761251247611",
+        "upper": "100242240528632415859211573917501/52882997597272246262871097018255",
+        "lower_row": 5626,
+        "upper_row": 2831,
+        "lower_coefficients": [
+          "557324281719374332912720079847104",
+          "-1056438871575186769633044340346816"
+        ],
+        "upper_coefficients": [
+          "-105765995194544492525742194036510",
+          "200484481057264831718423147835002"
+        ],
+        "negative_elimination": "-439213229578172158230702550561433827838665933386991586717952"
+      },
+      "norm_upper": "2538441/262144",
+      "floor": "84000468767797/10752000000000",
+      "improvement": "72243/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "199143038404360",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 123,
+      "maximum_action_bits": 161
+    },
+    {
+      "carrier": 1112,
+      "affine_k": 10611930,
+      "previous_selected_k": 10666328,
+      "ratio": "707053082885705404725338426048512/338396572041198932034338823371695",
+      "minimum_v": 24844,
+      "maximum_v": 61082,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "707053082885705404725338426048512/338396572041198932034338823371695",
+        "upper": "18593969946001123132684305054479/8899090053120448246832700025649",
+        "lower_row": 5627,
+        "upper_row": 2778
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "707053082885705404725338426048512/338396229054337848075887572810127",
+        "upper": "74375755150777956083690834886359/35596407027414662369843193636201",
+        "lower_row": 5627,
+        "upper_row": 2778,
+        "lower_coefficients": [
+          "676792458108675696151775145620254",
+          "-1414106165771410809450676852097024"
+        ],
+        "upper_coefficients": [
+          "-142385628109658649479372774544804",
+          "297503020603111824334763339545436"
+        ],
+        "negative_elimination": "-594018367362996882130016854180891630205345297580359808202552"
+      },
+      "norm_upper": "670551/65536",
+      "floor": "39056806442021/5376000000000",
+      "improvement": "27199/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "222893555301737",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 125,
+      "maximum_action_bits": 163
+    },
+    {
+      "carrier": 1113,
+      "affine_k": 10161825,
+      "previous_selected_k": 10230973,
+      "ratio": "3536672647886896014044872667212/2054540260443007461452092979951",
+      "minimum_v": 24272,
+      "maximum_v": 59235,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "3536672647886896014044872667212/2054540260443007461452092979951",
+        "upper": "141139498797748086374411968997144/81991343707090853981260035206453",
+        "lower_row": 3,
+        "upper_row": 2610
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "226347062169141388964686261750348/131490444214811122685980631864175",
+        "upper": "141139105245968799137483701083352/81991530637544912157119610317885",
+        "lower_row": 3,
+        "upper_row": 2610,
+        "lower_coefficients": [
+          "525961776859244490743922527456700",
+          "-905388248676565555858745047001392"
+        ],
+        "upper_coefficients": [
+          "-81991530637544912157119610317885",
+          "141139105245968799137483701083352"
+        ],
+        "negative_elimination": "-393750744091494684782013004217780032122488142886007886637520"
+      },
+      "norm_upper": "10278711/1048576",
+      "floor": "66190889661461/8601600000000",
+      "improvement": "17287/262144",
+      "complete_rows": 5632,
+      "minimum_sign": "204172826956299",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 117,
+      "maximum_action_bits": 155
+    },
+    {
+      "carrier": 1114,
+      "affine_k": 9955305,
+      "previous_selected_k": 10003865,
+      "ratio": "60219493823850318328052195384085/31770483879396071839642162825336",
+      "minimum_v": 25070,
+      "maximum_v": 56136,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "60219493823850318328052195384085/31770483879396071839642162825336",
+        "upper": "17797930669002850742863182981219/9389793264684016928226912629834",
+        "lower_row": 5624,
+        "upper_row": 3016
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "8602785047633770239093938047155/4538635821890786033577622591048",
+        "upper": "88989481599279170237993416507527/46949036944043050736695172556994",
+        "lower_row": 5624,
+        "upper_row": 3016,
+        "lower_coefficients": [
+          "444786310545297031290607013922704",
+          "-843072934668109483431205928621190"
+        ],
+        "upper_coefficients": [
+          "-93898073888086101473390345113988",
+          "177978963198558340475986833015054"
+        ],
+        "negative_elimination": "-318316747769009955443800661412940297923928513228058197819704"
+      },
+      "norm_upper": "10072191/1048576",
+      "floor": "339463619355361/43008000000000",
+      "improvement": "3035/65536",
+      "complete_rows": 5632,
+      "minimum_sign": "195881527784613",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 121,
+      "maximum_action_bits": 159
+    },
+    {
+      "carrier": 1115,
+      "affine_k": 10308107,
+      "previous_selected_k": 10385109,
+      "ratio": "10454070688653120423042169152374/5382910355631008919722694669413",
+      "minimum_v": 24742,
+      "maximum_v": 58670,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "10454070688653120423042169152374/5382910355631008919722694669413",
+        "upper": "70499406727119663769046893096243/36300806900073746916499139127275",
+        "lower_row": 457,
+        "upper_row": 2778
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "73178514632877841845622776011066/37680318725549907847401062829635",
+        "upper": "3524964918891432801731308360583/1815042278806475499305949194335",
+        "lower_row": 457,
+        "upper_row": 2778,
+        "lower_coefficients": [
+          "301442549804399262779208502637080",
+          "-585428117063022734764982208088528"
+        ],
+        "upper_coefficients": [
+          "-145203382304518039944475935546800",
+          "281997193511314624138504668846640"
+        ],
+        "negative_elimination": "-189643980955759586223309668521175181701111026340394389699200"
+      },
+      "norm_upper": "10424993/1048576",
+      "floor": "65006362862243/8601600000000",
+      "improvement": "38501/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "210173473031519",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 119,
+      "maximum_action_bits": 157
+    },
+    {
+      "carrier": 1116,
+      "affine_k": 10188245,
+      "previous_selected_k": 10245481,
+      "ratio": "299634520755939673953712828073831/158252485111482127969463575480097",
+      "minimum_v": 23298,
+      "maximum_v": 57216,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "299634520755939673953712828073831/158252485111482127969463575480097",
+        "upper": "164894427844974421734216081304993/87088931295454336234891555378051",
+        "lower_row": 5627,
+        "upper_row": 3020
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "299634531217106451800980867763831/158252306334326361270791684393873",
+        "upper": "164894053252334940792984061910113/87089124289732251521700975957955",
+        "lower_row": 5627,
+        "upper_row": 3020,
+        "lower_coefficients": [
+          "474756919002979083812375053181619",
+          "-898903593651319355402942603291493"
+        ],
+        "upper_coefficients": [
+          "-87089124289732251521700975957955",
+          "164894053252334940792984061910113"
+        ],
+        "negative_elimination": "-134107995026944106415342534323185870109051335686890735363868"
+      },
+      "norm_upper": "10305131/1048576",
+      "floor": "329986584085141/43008000000000",
+      "improvement": "14309/262144",
+      "complete_rows": 5632,
+      "minimum_sign": "205259416497013",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 123,
+      "maximum_action_bits": 161
+    },
+    {
+      "carrier": 1117,
+      "affine_k": 9956633,
+      "previous_selected_k": 10043424,
+      "ratio": "802247746651833529975188740493845/455391437577357179755096276820843",
+      "minimum_v": 24808,
+      "maximum_v": 58126,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "802247746651833529975188740493845/455391437577357179755096276820843",
+        "upper": "4649345346209324814947407590047/2639168227241403262698690982025",
+        "lower_row": 5625,
+        "upper_row": 2611
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "802247795912301212618699945412845/455390966628549981157242560823443",
+        "upper": "1162333768625844631821156081463/659793100914711527209272585265",
+        "lower_row": 5625,
+        "upper_row": 2611,
+        "lower_coefficients": [
+          "455390966628549981157242560823443",
+          "-802247795912301212618699945412845"
+        ],
+        "upper_coefficients": [
+          "-95010206531718459918135252278160",
+          "167376062682121626982246475730672"
+        ],
+        "negative_elimination": "-181803951518974201877843699833104722785802638544412565221504"
+      },
+      "norm_upper": "10073519/1048576",
+      "floor": "339524815395889/43008000000000",
+      "improvement": "86791/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "195927169786890",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 125,
+      "maximum_action_bits": 163
+    },
+    {
+      "carrier": 1118,
+      "affine_k": 9866241,
+      "previous_selected_k": 9941575,
+      "ratio": "365206728334534238683438103472110/195621922778296524106660270046403",
+      "minimum_v": 23743,
+      "maximum_v": 56585,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "365206728334534238683438103472110/195621922778296524106660270046403",
+        "upper": "72456650162737413352934322232646/38811108724677163459541857898881",
+        "lower_row": 5626,
+        "upper_row": 3017
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "365206748535171993327014881520030/195621693569406031380181204241019",
+        "upper": "72456484842260233837617924457414/38811192782075766125100948628801",
+        "lower_row": 5626,
+        "upper_row": 3017,
+        "lower_coefficients": [
+          "391243387138812062760362408482038",
+          "-730413497070343986654029763040060"
+        ],
+        "upper_coefficients": [
+          "-77622385564151532250201897257602",
+          "144912969684520467675235848914828"
+        ],
+        "negative_elimination": "-196991138729076235434853504781137203401127680730887435676656"
+      },
+      "norm_upper": "9983127/1048576",
+      "floor": "13730831426929/1720320000000",
+      "improvement": "37667/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "192346459181458",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 124,
+      "maximum_action_bits": 162
+    },
+    {
+      "carrier": 1119,
+      "affine_k": 10269747,
+      "previous_selected_k": 10368566,
+      "ratio": "55050429551255514780511230523/34998282565249835640614749310",
+      "minimum_v": 24881,
+      "maximum_v": 56314,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "55050429551255514780511230523/34998282565249835640614749310",
+        "upper": "169297800637088129480927652462457/107630751493330283772888867357568",
+        "lower_row": 5274,
+        "upper_row": 2755
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "50499601838982425159495397477107/32105054073948550560266734033710",
+        "upper": "169297422026363479112678166097513/107630911651717315012008936196992",
+        "lower_row": 5274,
+        "upper_row": 2755,
+        "lower_coefficients": [
+          "385260648887382606723200808404520",
+          "-605995222067789101913944769725284"
+        ],
+        "upper_coefficients": [
+          "-107630911651717315012008936196992",
+          "169297422026363479112678166097513"
+        ],
+        "negative_elimination": "-183542903169115238226057647394015918863708639301075277186968"
+      },
+      "norm_upper": "10386633/1048576",
+      "floor": "326759186387911/43008000000000",
+      "improvement": "98819/1048576",
+      "complete_rows": 5632,
+      "minimum_sign": "208603937634332",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 111,
+      "maximum_action_bits": 149
+    },
+    {
+      "carrier": 1120,
+      "affine_k": 10320952,
+      "previous_selected_k": 10411722,
+      "ratio": "1156612769368288339507472760832/643959221653962983995757922507",
+      "minimum_v": 24513,
+      "maximum_v": 60353,
+      "accepted_interval": {
+        "admitted": true,
+        "reason": "positive affine witness",
+        "lower": "1156612769368288339507472760832/643959221653962983995757922507",
+        "upper": "31297621108443740725449137099149/17425329861916103645298448817549",
+        "lower_row": 5627,
+        "upper_row": 2855
+      },
+      "rejected_previous_integer": {
+        "admitted": false,
+        "reason": "separated bounds",
+        "lower": "1156612769368288339507472760832/643958612449659224828052918427",
+        "upper": "219082901753547519169706568090763/121977486583119227783350252755083",
+        "lower_row": 5627,
+        "upper_row": 2855,
+        "lower_coefficients": [
+          "659413619148451046223926188469248",
+          "-1184371475833127259655652107091968"
+        ],
+        "upper_coefficients": [
+          "-121977486583119227783350252755083",
+          "219082901753547519169706568090763"
+        ],
+        "negative_elimination": "-406664013097368049867493801519412648366551557415690362117120"
+      },
+      "norm_upper": "5218919/524288",
+      "floor": "162348699231917/21504000000000",
+      "improvement": "45385/524288",
+      "complete_rows": 5632,
+      "minimum_sign": "210697299055283",
+      "minimum_integer_residual": "0",
+      "maximum_weight_bits": 115,
+      "maximum_action_bits": 154
+    }
+  ],
+  "band_floor": "39056806442021/5376000000000",
+  "minimum_carrier": 1112,
+  "previous_band_floor": "155111641783709/21504000000000",
+  "band_improvement": "27199/524288",
+  "strictly_improved_carriers": 16,
+  "complete_rows": 90112,
+  "source_receipts_sha256": "7b5b23924dadf47c235c5b60cb544cb0606ef30ffa8cc36264e9a31db497d29d",
+  "source_primal_sha256": "dbf13286cb15d238925d8045f467e68ac2361a7bdcbc5e629f1326b446ccb240",
+  "source_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+  "full_positive_affine_cone": true,
+  "global_all_weight_optimization": false,
+  "arbitrary_precision_postprocessing": true,
+  "no_new_matrix_action": true,
+  "Lean_verified": false
+}
