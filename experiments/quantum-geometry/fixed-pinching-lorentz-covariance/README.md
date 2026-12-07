@@ -26,3 +26,31 @@ Take the rational ray \(z>0\) with \(\cosh r=(z+z^{-1})/2\) and \(\sinh r=(z-z^{
 ## Consequence for a continuous spin action
 
 Suppose a continuous group action of \(SL(2,\mathbb C)\) is implemented by invertible normalized congruences and satisfies the fixed-basis covariance condition throughout the group. Its induced permutation of the basis projectors is continuous. Connectedness forces the trivial permutation, leaving diagonal congruences whose actions commute. The group is perfect. For example, conjugating upper and lower elementary shears by \(\operatorname{diag}(2,1/2)\) multiplies their shear parameters by \(4\) and \(1/4\), respectively. Every elementary shear is therefore a commutator, and the elementary shears generate \(SL(2,\mathbb C)\). The action factors through an abelian group and is consequently trivial on the density matrices. This argument also applies when only the density-matrix action is specified and its implementing matrices may differ by nonzero scalars.
+
+## Two calibrated axes bound errors of a fixed channel
+
+Fix one spectator preparation and the same qubit channel \(E\) throughout. The channel may be non-unital and may describe the reduced action of a spin-spectator channel on that preparation. On either orthogonal Pauli axis \(P_i\in\{X,Z\}\), define
+\[
+\operatorname{tr}\!\left[P_i E\!\left(\frac{I+mP_i}{2}\right)\right]=b_i+a_i m.
+\]
+Linearity gives this affine dependence. The two ordering trials start from \(I/2\). For \(s\in\{-1,+1\}\) use the accepted operation with Kraus matrix \(K_{i,s}=(2I+sP_i)/3\). Its normalized congruence acts on the same-axis expectation as \(m\mapsto (m+s\beta)/(1+s\beta m)\), with \(\beta=4/5\). When the filter is first, the conditional expectation after \(E\) is \(b_i+s\beta a_i\). When the filter is last, it is \((b_i+s\beta)/(1+s\beta b_i)\). Thus the signed difference and the largest normalized defect are
+\[
+d_{i,s}=s\beta\!\left(a_i-\frac{1-b_i^2}{1+s\beta b_i}\right),
+\qquad
+e=\max_{i,s}\frac{|d_{i,s}|}{\beta}.
+\]
+The acceptance probability is \(5/9\) before the channel and \((5+4s b_i)/9\) after it. Both are positive, including for a pure reset. Each normalized output is defined by its own accepted trials.
+
+Positivity of the two eigenstate outputs gives \(|a_i|+|b_i|\le1\). Their two-coordinate projections onto the \(XZ\) disk have average \((b_x,b_z)\). Average the squared lengths of these two projections. The squared length of the half-difference is at least \(a_i^2\), which gives \(a_i^2+b_x^2+b_z^2\le1\) on each axis.
+
+Suppose \(e\le1/4\). At least one axis has \(|b_i|\le1/\sqrt2\). For an axis with \(|b_i|\le\beta\), taking the sign that makes the denominator \(1-\beta|b_i|\) gives \((1-b_i^2)/(1-\beta|b_i|)\ge1\), hence \(a_i\ge1-e\). This applies to the first axis and yields \(b_x^2+b_z^2\le1-(1-e)^2\le7/16\). Consequently it applies to both axes. The resulting \(a_i\ge1-e\) and \(|b_i|\le1-a_i\) bound the probability of obtaining the wrong Pauli outcome after preparing **any** of the four eigenstates by \(e\). The proof also works with common calibrated \(3/4\le\beta<1\).
+
+A \(Z\)-reset has zero defect in both \(Z\) orderings even though it flips the negative \(Z\) eigenstate with certainty. The \(X\) orderings give normalized defect \(1\) for this same channel. An exact zero on both axes forces each of the four pure eigenstates to be fixed. For a qubit channel every Kraus operator must then preserve both \(Z\) rays and the \(+X\) ray, so every Kraus operator is proportional to \(I\). The reduced channel is the identity at that spectator preparation.
+
+### Replay and measurement
+
+Run **`python3 two_axis_boost_calibration.py`** in this directory. The standard-library replay multiplies the Kraus matrices for both orders, checks their acceptance, and compares with separately calculated Pauli errors. A rational rotation gives defect \(800/10201\) and worst error \(400/10201\). A non-unital amplitude-damping control has the same worst error and defect \(7056720/100796081\). Identity, phase flip, complete \(Z\) pinching and \(Z\)-reset supply zero, large-error and single-axis-blind controls.
+
+The rational preparation is compatible with the two supported slots of the world matrix and a pure fixed spectator. The center has seed \((1,1)\) and \(\eta=1\). Filtering first on \(X\) produces the seeds \((1,\pm1)\) at \(\eta=1/5\). Filtering first on \(Z\) produces diagonal probabilities \(9/10,1/10\) or the reverse, represented by \((3,1)\) or \((1,3)\) at \(\eta=1\).
+
+For measured differences \(\widehat d_{i,s}\) with simultaneous error radii \(r_{i,s}\), use \(e_{\rm upper}=\max_{i,s}(|\widehat d_{i,s}|+r_{i,s})/\beta_{\rm lower}\), with a calibrated lower bound \(\beta_{\rm lower}\ge3/4\). The wrong-outcome conclusion applies when \(e_{\rm upper}\le1/4\). Conversely, a difference interval excluding zero tests the specified fixed-channel covariance. The protocol models frame changes by the conditional spin filters and holds the channel and spectator preparation fixed across orderings. A detector or environment transported with the frame changes those hypotheses.
