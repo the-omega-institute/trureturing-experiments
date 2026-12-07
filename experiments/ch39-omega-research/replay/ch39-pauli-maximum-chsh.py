@@ -398,6 +398,52 @@ def check_three_label_circulation():
           f"{distance_pairs:,} endpoint distance pairs")
 
 
+def check_joint_character_readout():
+    """Resolve the six correlations absent from fixed-marginal Bell readout."""
+    characters = ((1, 1, 1, 1), *tuple(zip(*CHARACTERS)))
+    labels = range(4)
+    axes = tuple(product(labels, repeat=2))
+    signs = {key: tuple(characters[key[0]][i] * characters[key[1]][j] for i, j in axes)
+             for key in axes}
+    extra = tuple((a, b) for a, b in axes if a and b and a != b)
+    assert len(extra) == 6
+    assert all(sum(a * b for a, b in zip(signs[key], signs[other])) == 16 * (key == other)
+               for key, other in product(axes, repeat=2))
+
+    def coefficients(table):
+        return {key: sum(sign * entry for sign, entry in zip(signs[key], table)) for key in axes}
+
+    def marginals(table):
+        matrix = tuple(tuple(table[4 * i + j] for j in labels) for i in labels)
+        return coupling["marginals"](matrix)
+
+    samples = [tuple(Fraction(j == i) for j in range(16)) for i in range(16)]
+    samples.append(tuple(Fraction(i + 1, 136) for i in range(16)))
+    for table in samples:
+        p, r, q = marginals(table)
+        known = {(0, 0): sum(p)}
+        for a in labels[1:]:
+            for key, weights in (((a, 0), p), ((0, a), r), ((a, a), q)):
+                known[key] = sum(sign * weight for sign, weight in zip(characters[a], weights))
+        observed = coefficients(table)
+        assert all(observed[key] == value for key, value in known.items())
+        readout = known | {key: observed[key] for key in extra}
+        reconstructed = tuple(sum(readout[key] * signs[key][index] for key in axes) / 16
+                              for index in range(16))
+        assert reconstructed == table
+
+    for key in extra:
+        plus = tuple(Fraction(1 + sign, 16) for sign in signs[key])
+        minus = tuple(Fraction(1 - sign, 16) for sign in signs[key])
+        assert marginals(plus) == marginals(minus) == ((Fraction(1, 4),) * 4,) * 3
+        assert sum(abs(a - b) for a, b in zip(plus, minus)) / 2 == 1
+        positive, negative = coefficients(plus), coefficients(minus)
+        assert {index: positive[index] - negative[index] for index in axes
+                if positive[index] != negative[index]} == {key: 2}
+    print(f"joint Pauli readout: {len(samples)} exact inversions and "
+          f"{len(extra)} indistinguishability controls with joint TV 1")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("weights", nargs="*", metavar="WEIGHT",
@@ -410,6 +456,7 @@ def main():
         check_xor_drift()
         check_three_label_face()
         check_three_label_circulation()
+        check_joint_character_readout()
         check_grids()
         return
     if len(args.weights) != 8:
