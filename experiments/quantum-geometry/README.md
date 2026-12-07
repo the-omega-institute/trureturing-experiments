@@ -602,3 +602,144 @@ With `--compare-with PROGRAM`, Part 4 runs the compiled C program in point mode 
 What is not checked. The inequality steps of Lemmas 3 to 6, Fact 2, the parts of Fact 1 that concern the diagonal map, the monotonicity arguments in $c$, the region split and the proof of Section 8 are paper arguments. The docstring lists them. The scalar inequalities themselves are certified by the C program.
 
 Exit status. The status is 0 when all 78 checks pass, or all 87 with `--compare-with`, and 1 otherwise. The statement and the paper arguments are in Appendix J.5.23 of the book.
+
+## Full model up to retention 1/5: the interval certificate
+
+```bash
+cc -O2 -frounding-math -ffp-contract=off -o /tmp/klein64-retention-fifth-threshold-certificate experiments/quantum-geometry/replay/klein64-retention-fifth-threshold-certificate.c -lm
+/tmp/klein64-retention-fifth-threshold-certificate
+```
+
+This replay is a single C file. It needs only a C99 compiler and the C math library. It was checked with GCC 13.3.0 on x86-64 and took about 1.5 seconds on one core.
+
+The build flags are part of the proof:
+
+- `-frounding-math` makes the compiler respect the rounding mode set at run time.
+- `-ffp-contract=off` stops it from fusing multiplications and additions.
+- Do not add `-ffast-math`.
+
+The program needs IEEE 754 double precision with directed rounding, with double expressions evaluated in double precision, as on x86-64 (SSE2) or AArch64. It checks the rounding mode at start. If that mode is not in effect, it stops with exit status 1.
+
+Background. Split $\mathbb R^8$ into two shares of four cells. A beat replaces a state $\rho$ by $S^2$, where $S=c\rho+(1-c)\operatorname{diag}\rho$ and $0<c<1$. The diagonal is taken in eight cells split by share, and the adversary chooses these cells again at every beat.
+
+Appendix J.5.24 proves the following theorem for $0<c\le\tfrac15$. Take a pure state with $0<\gamma_2<\tfrac15$, where $\gamma_2$ is the weight of the second share. Then the first share wins: the weight of the second share tends to zero, for every sequence of cells.
+
+The proof is a potential argument. Suppose the first share does not win. Then the weight ratio stays in a window below $4+L_Q(c)$. The potential is
+
+$$\mathcal U=L+bQ+\tfrac12\breve s-kc^2\breve x\tilde y^2.$$
+
+It is positive at the start and is multiplied by at least $g>1$ in each beat, but it is bounded inside the window. This is a contradiction. Lemma 8 of the page reduces the one-beat step to two families of inequalities:
+
+- a box inequality in seven real variables, split into three regions;
+- two scalar coefficients being positive.
+
+The seventh variable is the offset $\nu_o\in[-\breve s_{\max},0]$ of the first-share component $\nu$ from $1+4\breve x^2$. This program certifies the box inequality. The replay in the next section certifies the scalar coefficients.
+
+What the program checks. Section 7 of Appendix J.5.24 lists the requirements of each region. The program checks these requirements on three segments of $c$, namely $[0,\tfrac1{10}]$, $[\tfrac1{10},\tfrac3{20}]$ and $[\tfrac3{20},\tfrac15]$, and in all three regions. The constants $b,k,g,\ell,h_{12}$ are written in the program and are those of the page's table.
+
+For each segment, the program computes the initial box from the formulas of the page, with outward rounding. It then bisects until every box either satisfies all requirements or is discarded. A box is discarded only when interval arithmetic shows that, on the whole box, the definition of the region or one of the window constraints (W1) to (W4) fails. (W4) uses $\nu_{\boldsymbol\beta}$, so $\nu_o$ is never used to discard a box. For each segment and region, the program prints:
+
+- the number of boxes;
+- the passed and discarded leaves;
+- the maximum depth;
+- the number of failures.
+
+On the last segment, it takes $483017+6527+473=490017$ boxes with maximum depth $45$. These are the numbers the page reports for its second implementation.
+
+Interval arithmetic. The arithmetic runs entirely in the rounding mode toward $+\infty$.
+
+- Lower ends are computed as $-((-a)\circ b)$.
+- Square roots are moved one floating-point number outward from the hardware result. They are then checked by squaring with directed rounding, so they do not depend on the accuracy of the library.
+- Products that give NaN, and quotients by intervals containing zero, give $(-\infty,\infty)$. A NaN lower end fails the box.
+
+Point mode. With `--point SEG REGION`, the program reads points from standard input and prints the intervals of the required quantities. The Python replay below uses this mode. It compares the C formulas with an independent 40-digit evaluation of the page's formulas.
+
+What is not checked by the program. The program proves only that the box inequalities hold on the listed regions. The theorem also depends on:
+
+- the paper arguments of the page: Facts 1 to 3, Lemmas 1 to 9 and the proof in Section 8;
+- the scalar certificate;
+- the side conditions (S1) to (S5).
+
+The paper arguments show four things:
+
+- the bound of Lemma 8 bounds the true one-beat change of the potential;
+- (W1) to (W8) hold inside the window;
+- the regions and the degenerate points cover all states;
+- the induction closes.
+
+The Python replay below checks the scalar certificate and the side conditions. The C program also checks, at start, the parts of (S1) on which the initial boxes rely.
+
+Exit status. The status is:
+
+- 0 when all 9 runs pass;
+- 1 when a box fails or a check at start fails;
+- 2 on a usage error.
+
+The program stops after the first failing run. The statement and the paper arguments are in Appendix J.5.24 of the book.
+
+## Full model up to retention 1/5: identities, the scalar certificate, side conditions and a numerical side check
+
+```bash
+python3 experiments/quantum-geometry/replay/klein64-retention-fifth-threshold-identities.py
+python3 experiments/quantum-geometry/replay/klein64-retention-fifth-threshold-identities.py --compare-with /tmp/klein64-retention-fifth-threshold-certificate
+```
+
+This replay needs SymPy and mpmath. It was checked with Python 3.13.18, SymPy 1.14.0 and mpmath 1.3.0, and took about 35 seconds.
+
+Part 1 checks the following as exact identities:
+
+- the identities that Appendix J.5.24 marks as checked by symbolic computation:
+  - the one-beat difference (D);
+  - the expansions of $B'\mathbf u$ and $\boldsymbol\delta$ in Lemma 5;
+  - $\lVert T_{\mathbf e'}-T_{\mathbf e_+}\rVert=4\sqrt2\sin\vartheta_{\mathbf p}$;
+  - the decomposition of $n_j$ in Lemma 6;
+- the other equalities used in Sections 4 to 7:
+  - the two writings of the $Q$ part and the coefficient $\mathrm{BL}_-$;
+  - the step of (S2) and the substitution in (W4);
+  - the completed squares of Lemma 8;
+  - the rescaling to the box variables.
+
+The frames are rotated so that the principal directions are coordinate vectors. This loses no generality, because every quantity is invariant under orthogonal changes of each share.
+
+Part 2 is the scalar certificate of Section 7. On each segment, it bounds the coefficients $\mathrm{BS}^{(i)}_\pm$ and $\mathrm{BN}^{(i)}$ from below with exact rational interval arithmetic over the whole segment, and checks that they are positive. Square roots are bounded outward by rationals. Part 2 also checks:
+
+- the side checks of the same paragraph;
+- every number of the page's table, in the rounding direction the page states;
+- the numbers of Fact 2, Section 7 and Section 9 that come from the same formulas, including the remarks on $k=14$ and $k=16$ on $[\tfrac15,\tfrac{21}{100}]$;
+- the page's claims that $k=30$, or the coefficient $\tfrac18$ of $\breve s$, makes a scalar bound negative.
+
+Part 3 checks the side conditions (S1) to (S5) on each segment, and every number the page prints for them, in exact rational arithmetic.
+
+Part 4 checks every entry of the page's example table of initial-box upper ends.
+
+Part 5 is a numerical side check and is not part of the proof. It takes $8\times8$ states that satisfy (W1) to (W8) and the hypotheses of Lemma 8, with $c=0.05,0.1,0.15,0.2$. On these states it compares the page's one-beat lower bound with one true beat in a random frame, and checks $E_{\boldsymbol\beta}\ge0$. It uses random sampling and hill climbing, and recomputes the worst states with 40 digits.
+
+With `--compare-with PROGRAM`, Part 6 runs the compiled C program in point mode at 300 random points for each segment and region. It checks that every interval contains the 40-digit value of the page's formula and is narrow. It then runs the program once in full and checks three things:
+
+- the exit status;
+- the initial box of the last segment, against the page's table;
+- the box counts, against the numbers the page reports.
+
+What is not checked. The following are paper arguments:
+
+- Facts 1 to 3, which are quoted from earlier pages;
+- the inequality steps of Lemmas 1 to 9;
+- the monotonicity arguments in $c$;
+- the region split and the degenerate points;
+- the proof of Section 8.
+
+The docstring lists them. The box inequalities themselves are certified by the C program.
+
+The two programs are needed together. Each one leaves some constants or formulas unconstrained, and only together do they pin down the page's constants.
+
+- The box certificate still passes with $k=30$, or with the coefficient $\tfrac18$ of $\breve s$. Only the scalar certificate of Part 2 fails then.
+- With $k=6$, the scalar certificate and the side conditions still hold, and the box certificate fails. Python then reports only the page's printed numbers and the numerical side check of Part 5.
+- Changing $h_{12}$ to $4$ or $32$ in the box formulas, or widening the lower end of $\nu_o$ to $-0.0871$ in the initial box, affects only the box certificate, and the box certificate fails.
+- A wrong coefficient inside the C formulas can leave the box certificate passing. It is caught only by the point comparison of Part 6.
+
+Exit status. The status is:
+
+- 0 when all 97 checks pass, or all 109 with `--compare-with`;
+- 1 otherwise.
+
+The statement and the paper arguments are in Appendix J.5.24 of the book.
