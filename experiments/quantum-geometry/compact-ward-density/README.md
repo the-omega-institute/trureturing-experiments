@@ -230,3 +230,22 @@ At \(R=40\), the signed taps above probe the same retarded argument \(u-\delta-\
 The threshold \(97.8\) lies between the two intervals. To certify the integrals, expand each temporal bump polynomial in \(-(\delta+\epsilon x_1)\). Each power expands into products \(\delta^j x_1^{k-j}\), so the existing finite-radius kernel expansion and remainder bounds apply after multiplying by the axial monomial. The chain-rule factors distinguish the two exact sums. Separate midpoint evaluations agree with the interval centers to within \(10^{-5}\). Exact support checks give zero in both the early and late control windows. At zero shear both calculations return the baseline interval. An added constant delay translates the retarded time for both the unsheared and the sheared source. For a record at \((0,\mathbf 0)\), delaying the sheared source by four time units puts its support entirely in the future cone. On the source cube, the earliest possible time is \(2-|\epsilon|>\sqrt3\) at the stated shear and the largest spatial radius is \(\sqrt3\).
 
 Run **`python3 ch39-retarded-potential-shear.py`** from this directory.
+
+## Two tidal samples separate shear and a common phase shift
+
+Use the conserved potential shear from the preceding experiment. At \(R=40\), sample the normalized continuum tide at nominal phases \((u_1,u_2)=(1/32,25/64)\). Write \(Y_j(\epsilon,h)=J_{40,\epsilon}(u_j+h)\) for a common phase offset \(h\). Use the same time normalization as in the retarded replay and the readout normalization \(R\delta R_{0203}/(4G)\). The Jacobian with columns \((\epsilon,h)\) at the origin is approximately
+\[
+\begin{pmatrix}
+5.554919913 & -4205.072162907\\
+-4.999782937 & 3789.785751464
+\end{pmatrix}.
+\]
+Rational interval arithmetic gives \(27.50828<\det DY(0,0)<27.50830\).
+
+To enclose the exact parameter coefficients, expand the temporal bump factors in \(h-\delta-\epsilon x_1\) and multiply by the finite chain-rule polynomials in \(1+\epsilon\). Inside the parameter box \(|\epsilon|,|h|\le10^{-3}\), every time argument stays inside the polynomial bump. Each monomial uses an integral of \(\delta^k x_1^p R/d\) against spatial derivatives of the bump. The existing finite-radius kernel expansion evaluates these moments with a rigorous remainder using \(|x_1|^p\le1\). This provides a rational center and error for each coefficient of the two exact reading polynomials. Differentiating the finite polynomials propagates the coefficient bounds to the Jacobian.
+
+The rational contrast \(C=Y_2-qY_1\) with \(q=-901241549/10^9\) gives \(|\partial_h C(0,0)|<3\times10^{-6}\). For the narrower timing range \(|h|\le10^{-4}\), the certified contrast intervals for \(\epsilon=0\) and \(\epsilon=10^{-3}\) are separated by more than \(4.49\times10^{-6}\). A threshold at \(C=-99.8737335\) still distinguishes them when each normalized reading has absolute error at most \(10^{-6}\). Each interval allows its own value of the common offset.
+
+For the full box \(|\epsilon|,|h|\le10^{-3}\), use both readings. The derivative bounds for \((Y_1,C)\) give a determinant between \(6.17\) and \(48.93\) for any matrix with entries in those bounds. Differences between two parameter points are given by the Jacobian averaged along the segment joining them, and this average stays within the same entry bounds. The two raw readings therefore identify \((\epsilon,h)\) throughout the box. Cramer's rule bounds the raw maximum-norm distance between the \(\epsilon=0\) and \(\epsilon=10^{-3}\) reading sets below by \(7.7\times10^{-7}\), even when the common offsets differ. Both sets remain distinguishable with componentwise absolute error at most \(3\times10^{-7}\) in the normalized readings. These tolerances assume the stated source and a fixed calibrated detector gain.
+
+Run **`python3 ch39-retarded-shear-phase.py`** from this directory.
