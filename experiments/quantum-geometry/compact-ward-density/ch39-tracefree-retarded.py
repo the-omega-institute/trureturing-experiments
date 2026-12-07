@@ -6,7 +6,7 @@ from pathlib import Path
 from runpy import run_path
 
 
-def check_stress_symbol():
+def check_stress_symbol(potential_weight=Fraction(1)):
     ward = run_path(str(Path(__file__).with_name("ch39-compact-ward-density.py")))
     add, scale, delta = (ward[name] for name in ("add", "scale", "delta"))
     axes = ward["AXES"]
@@ -24,7 +24,7 @@ def check_stress_symbol():
         return scale(add(delta(delta(potential, 1), 1),
                          delta(delta(potential, 2), 2)), -1)
 
-    impulse = {(0, 0, 0, 0): Fraction(1)}
+    impulse = {(0, 0, 0, 0): potential_weight}
     stress = {(i, j): add(apply_a(i, apply_b(j, impulse)),
                          apply_a(j, apply_b(i, impulse)))
               for i in axes for j in axes}
