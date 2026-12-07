@@ -121,3 +121,24 @@ For one detector event \(A\) specified before collecting data, write \(L_H\) for
 The script certifies the four binomial tails at these rational bounds by exact integer arithmetic. The exclusion margin \(L_H-(b/c)U_L=31/207500\) is positive. A separate two-bin fixture is compatible at the calibrated extremes and incompatible at the nominal click rates, so calibration uncertainty can change the decision. For apparatus use, the counts must respect the fixed event, reset and common conditional response assumptions of the single-bit comparison. The table provides a synthetic rejection fixture for that protocol.
 
 Run **`python3 ch39-binary-calibration-confidence.py`** from this directory.
+
+## Distance to the calibrated binary channel
+
+Fix the low-preparation detector law \(L\) and let \(H\) be the high-preparation law to compare. At the calibrated endpoints \(0\le c<b\le1\), a candidate high law \(V\) is compatible exactly when it has unit mass and lies between the coordinate bounds
+\[
+\ell_i=\frac{1-b}{1-c}L_i,\qquad
+u_i=\begin{cases}(b/c)L_i&c>0,\\1&c=0.\end{cases}
+\]
+These bounds come from the shared binary channel above. The low law \(L\) itself is feasible. The distance to this set in total variation is
+\[
+\min_V \operatorname{TV}(H,V)=\max\!\left\{\sum_i(H_i-u_i)_+,\ \sum_i(\ell_i-H_i)_+\right\}.
+\]
+The two sums are respectively lower bounds on the mass any compatible law must remove from \(H\) and add to \(H\). Clip each coordinate into its interval and restore unit mass. If mass needs to be added, the coordinates clipped to their upper bounds have no room, so the removed mass stays equal to the first sum. If mass needs to be removed, the coordinates clipped to their lower bounds cannot be lowered, so the added mass stays equal to the second sum. Feasibility of \(L\) guarantees capacity in either direction. The restored law attains the bound and yields valid branch laws on inversion.
+
+The replay checks both click-rate endpoints and compares the constructive projection against exact three-bin enumeration. The grid contains a minimizer because splitting each coordinate interval at \(H_i\) makes the objective linear on each part. At a vertex of a part intersected with the unit-mass plane, all but at most one coordinate are interval endpoints. The remaining coordinate is one minus their sum. The four-bin fixture has an exact distance of \(3/20\) from excess in two bins.
+
+The preceding finite-count certificate also bounds the distance for the true detector laws with at least 95% simultaneous coverage under its stated sampling assumptions. Any compatible high law with the true low law fixed has \(V(A)\le(b/c)P_L(A)\) for the prespecified event \(A\). Thus \(P_H(A)-V(A)\ge L_H-(b/c)U_L=31/207500\) when the four confidence bounds hold. The population replay uses synthetic detector laws to check the model distance. The finite-count bound measures departure from the common binary-channel assumption and leaves its physical cause undetermined.
+
+A separate apparatus calibration could bound the change in each conditional detector law when running the same forced command in both preparation groups. If the calibration transfers to the record-driven trials, the high law moves by at most the two branch bounds averaged with the high click probability. For an interval of possible high click rates, the larger endpoint average is a valid comparison budget. A distance lower bound above that budget excludes the retained-bit model with the calibrated drift.
+
+Run **`python3 ch39-binary-law-projection.py`** from this directory.
