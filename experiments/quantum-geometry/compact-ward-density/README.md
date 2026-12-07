@@ -54,6 +54,12 @@ Run **`python3 ch39-tracefree-retarded.py`** from this directory. It checks all 
 
 At half pinching, the affine source means for two opposite local preparations differ by \(36/169\). Write their centered values as \(p\,18/169\), with \(p=\pm1\) and \(p=+1\) for the higher mean. For a candidate linear coupling, multiply the compact stress potential by this centered value and a common gain \(g\). Keep the detector location, polar axes, and phase reference fixed. In the second orientation, actively rotate the entire source by \(\pi/2\) about the sight line. The distance in the retarded kernel is unchanged after rotating the integration coordinates. In the fixed detector frame \(S_{23}\) becomes \(-S_{32}\). Thus the two retarded cross components have opposite signs, including the finite-radius harmonic-gauge component in this replay. The model requires a common calibrated transfer and a signed detector readout. [Scalar calibration](../world-operator-curvature-ensemble/README.md#best-single-copy-calibration-on-a-rank-two-support) · [Thorne, §V.A](https://doi.org/10.1103/RevModPhys.52.299)
 
+For this trace-free stress difference, the retarded solution has \(\delta h_{0\mu}=0\). With \(x^0=ct\) and \(R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}+\cdots\), the observable linearized curvature in the fixed orthonormal frame is
+\[
+\delta R_{0203}=-\frac{1}{2c^2}\,\partial_t^2\delta h_{23}.
+\]
+It controls the corresponding component of relative acceleration in geodesic deviation, even at finite radius. The replay applies centered time differences at three step sizes to the same retarded integral. At \(u=1/8\), the two orientations give approximately \(-443.40731\) and \(443.40731\) for \(R\delta R_{0203}/(4G)\) when \(c=1\) and the centered source coefficient is set to one. The physical template may include the independently measured transfer from this tide to the detector.
+
 Let \(Y_{pr}\) be the signed detector readout and \(X_{pr}\) the predicted template for unit gain, with \(r=\pm1\) encoding the two orientations. Allow a preparation-only offset \(b_p\), an orientation-only offset \(c_r\), and errors \(|e_{pr}|\le \epsilon_{pr}\), with \(\epsilon_{pr}\ge0\). Define \(D(Z)=Z_{++}-Z_{+-}-Z_{-+}+Z_{--}\) and \(B=\sum_{pr}\epsilon_{pr}\). The exact consistency test for \(Y_{pr}=b_p+c_r+gX_{pr}+e_{pr}\) is
 \[
 |D(Y)-gD(X)|\le B .

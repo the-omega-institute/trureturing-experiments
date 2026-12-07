@@ -13,6 +13,15 @@ def contrast(table):
     return sum(p*r * table[p, r] for p, r in CELLS)
 
 
+def scaled_tide(pulse, radius, u, count, orientation, step):
+    """Estimate R times R0203 in units c=1 before the common 4G normalization."""
+    before, center, after = (
+        pulse(radius, u + offset * step, count, quarter_turn=(orientation == -1))
+        for offset in (-1, 0, 1)
+    )
+    return -(after - 2*center + before) / (2*step**2)
+
+
 def witness(measured, template, bounds, gain):
     budget = sum(bounds.values())
     defect = contrast(measured) - gain * contrast(template)
@@ -48,6 +57,21 @@ def main():
             assert all(value == 0 for value in prepared.values())
         else:
             assert abs(contrast(prepared)) > 0
+
+    for u in (-9/8, 0, 1/8):
+        steps = (0.001, 0.0005, 0.00025)
+        tide = [scaled_tide(pulse, radius, u, count, 1, step) for step in steps]
+        reverse = scaled_tide(pulse, radius, u, count, -1, steps[-1])
+        assert isclose(reverse, -tide[-1], rel_tol=1e-10, abs_tol=1e-10)
+        signal = {(p, r): float(preparation[p] - mean) * (tide[-1] if r == 1 else reverse)
+                  for p, r in CELLS}
+        if u == -9/8:
+            assert tide == [0, 0, 0]
+            assert all(value == 0 for value in signal.values())
+        else:
+            assert abs(contrast(signal)) > 0
+            assert abs(tide[2] - tide[1]) < 0.26 * abs(tide[1] - tide[0])
+        print(f"u={u:g}: scaled orientation pair of tides {tide[-1]:.8f}, {reverse:.8f}")
 
     # Check exact inference for a readout rescaled to unit signed response.
     template = {(p, r): r*(preparation[p] - mean) for p, r in CELLS}
