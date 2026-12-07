@@ -139,11 +139,60 @@ def certify_minimum_negativity(bases):
     print(f"minimum Bell negativity: {checked} exact marginals, {separable} reach zero")
 
 
+def joint_counts(total, cells):
+    """Enumerate exact nonnegative count tables before testing their marginals."""
+    if cells == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for tail in joint_counts(total - first, cells - 1):
+            yield (first, *tail)
+
+
+def certify_unequal_marginals():
+    table_count = margin_count = 0
+    for total in (2, 4, 6, 8):
+        enumerated = {}
+        for table in joint_counts(total, 16):
+            left = tuple(sum(table[4*i:4*i+4]) for i in range(4))
+            right = tuple(sum(table[j::4]) for j in range(4))
+            q = tuple(sum(table[4*i+(i ^ k)] for i in range(4)) for k in range(4))
+            initial, witnesses = enumerated.setdefault((left, right), (q, [q] * 4))
+            for k, witness in enumerate(witnesses):
+                if q[k] < witness[k]:
+                    witnesses[k] = q
+            table_count += 1
+
+        half = Fraction(total, 2)
+        assert len(enumerated) == len(tuple(probability_counts(total))) ** 2
+        for (left, right), (initial, witnesses) in enumerated.items():
+            for k, witness in enumerate(witnesses):
+                expected = max(0, max(left[i] + right[i ^ k] for i in range(4)) - total)
+                assert witness[k] == expected, (total, left, right, k)
+            dominant = max(range(4), key=initial.__getitem__)
+            q = initial
+            if initial[dominant] > half:
+                witness = witnesses[dominant]
+                if witness[dominant] > half:
+                    q = witness
+                else:
+                    weight = (initial[dominant] - half) / (initial[dominant] - witness[dominant])
+                    q = tuple((1-weight)*a + weight*b for a, b in zip(initial, witness))
+                    assert q[dominant] == half
+            expected = max(0, max(left) + max(right) - 3*half)
+            assert max(0, max(q)-half) == expected, (total, left, right)
+        margin_count += len(enumerated)
+
+    assert (table_count, margin_count) == (548590, 35606)
+    print(f"unequal Pauli marginals: {table_count} exact tables, {margin_count} marginal pairs")
+
+
 def main():
     bases = tuple(active_bases())
     certify_separable_control(bases)
     certify_cut_predicate(bases)
     certify_minimum_negativity(bases)
+    certify_unequal_marginals()
 
 
 if __name__ == "__main__":
