@@ -644,3 +644,100 @@ A real time smearing with weights \(1/2,1/4,1/4\) at offsets \(0,\pi/(3\Omega),-
 Zero recoil gain leaves phase-independent variance \(3/2\) with the same smearing. The second moment here is the variance of a single time-smeared observable, including both transition directions. A detector would have to implement that observable with calibrated axes and phase. The diagonal response can include other noise, and the preparation and apparatus for its readout remain outside the source model. The model prescribes the fixed centers, instantaneous nonrelativistic constraint, and linearized response to free rotor evolution. Spatial compactness holds at every time, and the calculation describes a prepared oscillatory source. Preparation, gravitational backreaction, and a derivation of the coupling from the world operator remain open.
 
 Run **`python3 ch39-bound-rotor-radiation.py`** from this directory. The replay checks the distributional mass and momentum equalities against all planar monomials through degree six with rational Laurent coefficients. It independently verifies the axial matrix elements and computes the normalized variances by applying the full real readout to each branch.
+
+## A relativistic rotating line source with massive endpoints
+
+Use \(c_{\rm light}=1\). The rigid rotor models above assign rest energy to the endpoints and put tension along the rod. The following classical source makes the line carry its own energy. Take two equal endpoint masses \(m>0\), a half-length \(a>0\), and angular speed \(\Omega>0\), with \(v=\Omega a<1\). Write
+\[
+X(t,s)=s n(t),\qquad -a\le s\le a,\qquad
+n(t)=(\cos\Omega t,\sin\Omega t,0),\qquad
+e_\theta=\dot n/\Omega,\quad w(s)=\sqrt{1-\Omega^2s^2}.
+\]
+The induced metric of the worldsheet has diagonal entries \(-w(s)^2,1\). A Nambu–Goto string with tension \(\tau>0\) has worldsheet action \(-\tau\int w(s)\,dt\,ds\). Add the relativistic point mass action at both boundaries. This is the rotating straight-string solution with massive endpoints of the classical action. [Sonnenschein and Weissman, preparation for the semiclassical expansion](https://arxiv.org/abs/1801.00798)
+
+### Conservation and the energy condition
+
+At each fixed time the spatial source is a measure on the rotating segment plus atoms at its ends. Each string density below is per unit \(ds\), paired with a spatial test function evaluated at \(X(t,s)\). The point masses contribute the ordinary positive-energy particle tensors at \(X(t,\pm a)\). A general line with comoving energy per unit length \(\varepsilon(s)\) and tension \(T(s)\) has
+\[
+T_{\rm line}^{00}=\frac{\varepsilon}{w},\qquad
+T_{\rm line}^{0i}=\frac{\varepsilon}{w}\Omega s e_{\theta i},
+\qquad
+T_{\rm line}^{ij}=\frac{\varepsilon}{w}\Omega^2s^2 e_{\theta i} e_{\theta j}
+ - T w n_i n_j.
+\]
+For the Nambu–Goto action one has \(\varepsilon=T=\tau\). The endpoint laboratory energy is \(m/w(a)\) each, with velocity \(\pm v e_\theta\).
+
+The continuity equations follow by differentiating the pairings. The energy density is transported with the local velocity \(\dot X\). Differentiating momentum adds the inward force density \(-(\varepsilon/w)\Omega^2 s n_i\). The tension term contributes \(-T w n_i\,\partial_s f(X)\) in the weak momentum equation. Integration by parts matches the force density when
+\[
+(Tw)'=-\frac{\varepsilon\Omega^2s}{w}.
+\]
+It also matches the accelerations at both boundaries when
+\[
+T(a)w(a)=\frac{m\Omega^2a}{w(a)},\qquad T(-s)=T(s).
+\]
+These conditions yield exact distributional conservation \(\partial_\mu T^{\mu\nu}=0\) on the Minkowski background. Thus the massive ends select \(T(a)=\tau=m\Omega^2a/(1-v^2)\). For the Nambu–Goto string this fixes the constant tension and the bulk condition holds identically.
+
+In a local orthonormal frame of the line its proper tensor is \(\operatorname{diag}(\varepsilon,-T,0,0)\). If \(\varepsilon\ge T>0\), contraction with any future causal test observer gives a future causal energy flux, since the energy component bounds the magnitude of the spatial component in that frame. This verifies the dominant energy condition, which is invariant under the transverse boost. The positive massive endpoint tensors satisfy the same condition. The boosted line times its positive spatial integration density, and the positive point contributions, preserve the future causal cone in this distributional formulation.
+
+### Minimum energy and axial response at fixed endpoint motion
+
+For a symmetric continuous \(\varepsilon\) and symmetric continuously differentiable \(T\) satisfying the conditions above, use the normalized longitudinal coordinate \(x=s/a\) on \([0,1]\). The conservation law becomes
+\[
+(1-v^2x^2)\frac{dT}{dx}=-v^2x(\varepsilon-T).
+\]
+Consequently \(T'\le0\) on this interval and \(\varepsilon(x)\ge T(x)\ge T(1)=\tau\). Define the conserved energy and the energy-weighted second moment by
+\[
+\begin{split}
+E&=\frac{2m}{w(a)}+\int_{-a}^{a}\frac{\varepsilon(s)}{w(s)}\,ds,\\
+I_E&=\frac{2ma^2}{w(a)}+\int_{-a}^{a}\frac{s^2\varepsilon(s)}{w(s)}\,ds,
+\qquad J=\Omega I_E .
+\end{split}
+\]
+The last identity follows from the angular momentum density of the rotating plane. Both integrals have nonnegative weights, with the energy weight strictly positive and the second-moment weight strictly positive off the center. They are minimized by the constant Nambu–Goto profile, \(\varepsilon=T=\tau\). Equality of either integral with its minimum forces \(\varepsilon\equiv\tau\), since a strict excess anywhere gives a positive excess on an interval by continuity. A strict excess at the center extends to neighboring nonzero radii and contributes to \(I_E\). The bound on \(T\) and \(\varepsilon\ge T\) then force \(T\equiv\tau\).
+
+Integrating \((sTw)'=Tw-\varepsilon\Omega^2s^2/w\) and using the endpoint force shows
+\[
+\int_{-a}^{a}T(s)w(s)\,ds=\Omega J.
+\]
+The coefficient of the integrated tangential kinetic stress also equals \(\Omega J\), including the endpoints. The integrated spatial tensor is therefore \(\Omega J(e_\theta e_\theta^{\mathsf T}-nn^{\mathsf T})\). Directly, \(Q_{ij}=\int T^{00}x_i x_j\,d^3x=I_E n_i n_j\), so this tensor equals \(\ddot Q_{ij}/2\). For the Nambu–Goto solution the integrals give
+\[
+E_{\rm NG}=\frac{2m}{\sqrt{1-v^2}}+\frac{2\tau}{\Omega}\arcsin v,\qquad
+J_{\rm NG}=\frac{\tau}{\Omega^2}\left[\arcsin v+v\sqrt{1-v^2}\right].
+\]
+Here the tension magnitude equals the entire tangential kinetic stress, including both the string and endpoints.
+
+On the normal to the plane, the leading \(1/R\) retarded transverse-traceless field samples the common time \(u=t-R\). Using the sign convention of the ideal rotor calculation, its cross strain is \(-4G\Omega J\sin(2\Omega u)/R\), and its cross tide is \(-8G\Omega^3 J\sin(2\Omega u)/R\). The amplitude of each is minimized by \(J_{\rm NG}\) at fixed \(m,a,\Omega\). The ratio of their minimal amplitudes to the amplitudes of the classical ideal rotor with inertia \(2ma^2\) is
+\[
+\frac{J_{\rm NG}}{2ma^2\Omega}
+ =\frac{\arcsin v+v\sqrt{1-v^2}}{2v(1-v^2)}
+ =\frac{\int_0^1\sqrt{1-v^2 x^2}\,dx}{1-v^2}
+ =1+\frac56v^2+O(v^4).
+\]
+The ratio increases strictly with \(v\), as the derivative of the integrand \(\sqrt{1-v^2x^2}/(1-v^2)\) with respect to \(z=v^2\) equals
+\((2-(1+z)x^2)/(2(1-z)^2\sqrt{1-zx^2})>0\) for \(0<z<1\). This amplitude comparison uses the same endpoint motion for both sources.
+
+There is also an exact relation between the two excess charges. On the normalized half segment set \(k=v^2\), \(w=\sqrt{1-kx^2}\), and define
+\[
+\mathsf E=\int_0^1\frac{\varepsilon-\tau}{w}\,dx,\qquad
+\mathsf I=\int_0^1\frac{x^2(\varepsilon-\tau)}{w}\,dx.
+\]
+The physical excess energy is \(2a\mathsf E\), and the excess energy-weighted second moment is \(2a^3\mathsf I\). Subtracting the constant Nambu–Goto tension from the conservation equation gives
+\([(T-\tau)w]'=-kx(\varepsilon-\tau)/w\).
+Integration after multiplying by \(x\) yields \(\int_0^1 w(T-\tau)\,dx=k\mathsf I\), with vanishing end terms. Since \(\int_0^1 w(\varepsilon-\tau)\,dx=\mathsf E-k\mathsf I\),
+\[
+\mathsf E-2k\mathsf I=\int_0^1 w(\varepsilon-T)\,dx\ge0.
+\]
+Equality implies \(\varepsilon=T\) everywhere by continuity, then the conservation equation and the boundary value give the Nambu–Goto profile. Equivalently, the physical excess energy bounds twice \(\Omega\) times the excess angular momentum.
+
+A nonconstant positive line stress with the same boundary force can be constructed for each \(d>0\) by setting
+\[
+\varepsilon-T=d(1-v^2x^2),\qquad
+T(x)=\tau+\frac{v^2d}{2}(1-x^2).
+\]
+The normalized conservation equation is then a polynomial identity. Since the energy density exceeds the minimum everywhere, \(E\), \(I_E\), \(J\) and the magnitude of the integrated tension all strictly increase. This construction prescribes an equilibrium stress profile subject to the energy condition. The Nambu–Goto solution is a specific variational matter model within the comparison class.
+
+The replay evaluates the line tensors and massive endpoints against all planar monomials up to degree six, with quadrature in \(s=\sin\alpha/\Omega\). It independently checks the closed-form charges, the integrated tension and excess-energy relations, and the nonconstant family using exact rational samples of the normalized conservation and boundary equations and numerical quadrature of the tensor pairings. It also exercises finite timelike and null observer fluxes for the dominant energy condition, and the failure of the local momentum tests when the line tension is omitted. For \(m=2\), \(a=1\), and \(v=3/5\), the minimum axial amplitude ratio is approximately \(1.462892069\). With \(d=3/7\) the additional energy is about \(0.909579253\) and the additional angular momentum about \(0.164991144\).
+
+This classical periodic matter source is spatially compact and solves the flat-background Nambu–Goto equations with massive ends. The retarded waveform is a leading weak-field prediction at fixed motion. Emission of positive radiative energy entails backreaction on an isolated gravitating system at higher order, so indefinite fixed rotation would require an appropriate energy balance. The comparison for arbitrary \(\varepsilon,T\) assumes only the equilibrium equation and energy bound in this straight rotating geometry. A causal constitutive dynamics for general line profiles is an additional physical requirement. The covariant gravitational dynamics of the material, the quantum spectrum and stress-transition matrix elements of a rotating string, and their derivation from the world operator remain open.
+
+Run **`python3 ch39-rotating-relativistic-string.py`** from this directory.
