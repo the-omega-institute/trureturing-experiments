@@ -1,0 +1,273 @@
+One-call observation of a hidden bilateral address bit
+
+Use Chapter 15's literal quaternion gate H_{α,β}(x)=u_α x conjugate(u_β),
+where u_s=(1+s_1 i+s_2 j+s_3 k)/2 for sign triples. Give its real
+orthogonal matrix the complex-linear ququart interpretation used by
+the ordinary gate query model. An input state and its output measurement
+are independent of the hidden address. One call can estimate any
+individual left or right address bit without an address label or a
+controlled query. The exact least absolute bound for a one-call estimate
+unbiased at every address is 2, even with an arbitrary auxiliary system.
+
+For an imaginary quaternion v let L_v,R_v be left and right multiplication
+by v, acting on the quaternion vector before complexification. Their real
+matrices are skew. For a unit v, A_v=i R_v is a Hermitian involution, where
+the leading i is the complex scalar. The density (I+A_v)/4 is positive
+with trace one. Conjugation of R_v by H_{α,β} gives R_{Ad_(u_β)v}.
+Also Tr(A_v A_w)/4 = v·w. Thus applying H to that density and measuring
+A_w gives a bit B with conditional mean w·Ad_(u_β)v. This calculation
+is invariant under an overall scalar phase on H. It eliminates the
+entire left factor.
+
+Choose coordinate vectors e,f with e×f equal to the positive axis of
+the desired right bit. With probability one half use v=e,w=f and return
+2B. Otherwise use v=f,w=e and return −2B. For T_s=Ad_(u_s) one has
+
+    T_s = (ss^T−I+[s]_×)/2.
+
+The mean estimate is f·T_β e−e·T_β f=β_k. For the left side use i L_v
+and i L_w to give the same statistic for α. All settings are fixed
+coordinate preparations and measurements. The only randomized choice
+is their order.
+
+For the lower bound consider two distributions of the hidden address,
+with the opposite trigram always uniform and the target trigram uniform
+over its four sign vectors with bit k fixed to +1 or −1. On the complex
+matrix space the scalar, the three left multiplication matrices, the
+three right multiplication matrices, and their nine products form a
+basis. Averaging conjugation over a uniform left trigram kills the left
+directions and all nine products, because the average of T_s over the
+eight s is zero. It preserves the scalar and the right directions.
+Call the resulting completely positive trace-preserving map D_L.
+The average of T_s when s_k is fixed to ±1 is ±[e_k]_×/2.
+
+Let C_+,C_- be the two fixed unitary channels whose right rotations
+on the imaginary directions are the ordinary axis rotations by
++π/2 and −π/2 about e_k. The two averaged hidden-gate channels M_+,M_-
+have difference
+
+    M_+−M_- = (C_+−C_-) D_L / 2.
+
+On the scalar both sides vanish. On the surviving right directions
+the difference is [e_k]_×. The formula then follows on the complete
+matrix basis. For any joint input and spectator, the output trace norm
+of this difference is at most 1, by the triangle inequality for the
+two unitary channels following D_L. A one-call experiment with output
+bounded by M can change its mean by at most M between the two mixtures.
+Unbiasedness requires a change of 2. This proves M≥2 for every
+single-call scheme, including arbitrary private randomness or pre/post
+processing. Exchange left and right for the other bound.
+
+The preparation and effect can also be real with a two-dimensional
+spectator. Replace A_v by R_v tensor J, where J=[[0,−1],[1,0]] is a
+real skew complex structure with J²=−I. The tensor product is real symmetric,
+squares to I, and has zero trace. Prepare (I+R_v tensor J)/8 and
+measure R_w tensor J after the fixed gate acts on the four-dimensional
+factor. The trace calculation gives the same conditional mean. On
+real ququart preparations with no spectator and real effects, the
+target bit cannot be recovered uniformly over the opposite trigram
+in one call. The only symmetric matrices are spanned by the identity
+and the nine L_{e_i} R_{e_j}. Averaging the nuisance trigram kills all
+nine products, leaving the same maximally mixed output for both bit
+values. This obstruction concerns the stated one-call real port.
+
+On each marked address call substitute this bounded bit estimate for
+the actual bit in orthogonal-native-trace-landau-proof.txt. Keep the
+source offset and sample the ordinary coordinate settings independently.
+The operator identity gives the needed conditional expectation at
+every address and at every offset. An odd prime power on an available
+position therefore uses one hidden ordinary gate call. An even prime
+power uses two conditionally independent fresh offsets and gate
+queries at the same retained zero. The norm bounds of the complex
+phase records become 2 and 4 before division by their Fourier factors.
+For products across primes, use independent such records at that mark
+if a single hidden-gate query cannot supply several bits together.
+The construction retains the sampled offsets and the same-mark
+functionality of the statistical model. It supplies a replacement for
+readable address labels in the given complex or spectator-assisted
+gate port.
+
+Recovering all six-prime products in the existing three shared slots
+
+One ordinary gate call can report an unbiased product of at most
+two selected signs on each side. On one side a two-sign product for
+coordinates i≠j is T_s[i,j]+T_s[j,i]=s_i s_j. Choose either ordered
+setting with probability one half and multiply the outcome by 2,
+using the same sign for both orders. A singleton uses the antisymmetric
+procedure above. For a choice on both sides, use the Hermitian
+involutions (iL_v)(iR_w) for preparation and (iL_x)(iR_y) for
+measurement. The two factors commute. Their normalized trace with the
+transported preparation involution is the product
+
+    (x·T_α v)(y·T_β w).
+
+This follows from Tr(L_q R_r)=4 Re(q) Re(r), valid for arbitrary
+quaternions, since both pure left and pure right factors and the
+nine imaginary products are traceless. Randomize the two selected
+ordered settings independently. Multiply the binary output by the
+two sign multipliers and by 4. Conditional expectation gives the
+desired sign product at every literal address. If one side is empty,
+use its identity factor and omit its multiplier. The two-sided
+involutions are real even though their separate factors use the
+complex scalar i.
+
+A one-call statistic cannot uniformly read a three-sign product on
+either side. With the other trigram fixed and s uniform on either
+parity class s_1 s_2 s_3=±1, both distributions give zero means to
+every degree-one and degree-two monomial in s. Their average T_s
+is zero in both classes. The two averaged conjugation channels
+on the entire matrix basis above coincide. Ancillas preserve this
+equality so a one-call output has equal expectation in both classes.
+
+For an integer n supported on the six programmed primes, use the
+Book's existing three slots sharing one ordinate and 18 independent
+first-harmonic offsets. On each side number the slots 1,2,3 and assign
+each prime the two slots distinct from its coordinate. If its exponent
+is even and positive, use odd exponents 1 and r−1 in those two slots.
+If its exponent is odd, put r in one assigned slot. Ignore primes of
+exponent zero. Each slot uses at most two primes on each side, so one
+ordinary gate observation supplies an unbiased estimate of the product
+of their address bits. Multiply by the known complex offset weights for
+those positions. Independence of the slot measurements and offsets
+conditional on the common ordinate then gives exactly the product of
+the corresponding Fourier factors times exp(iΓ log n). The factor
+is known and nonzero. All three slots together have a raw magnitude
+bound 4³, with smaller bounds if fewer positions participate. This
+uses the individual hidden ordinary gates through the complex ququart
+or real spectator port, together with the sampled offset values.
+The geometric trace and reciprocal calibration remain as in the
+Landau readout proof.
+
+Three slots are necessary for the class that allows three positive
+even exponents on the same trigram. Fix the claimed output bound and
+allow arbitrary spectator, classical adaptivity and quantum operations
+between calls. The two source offset triples are fresh and their
+distribution is independent of the phases. Controls may use the
+recorded offsets and prior outcomes. With those offsets fixed, the
+mean of a two-call ordinary gate experiment is a bilinear functional
+of the two channel matrices. This follows by multiplying each branch's
+unnormalized completely positive maps before summing the readouts.
+On the scalar, left, right and paired matrix subspaces, the channel
+entries are polynomials of degree at most two in each trigram at a
+slot. Every sign monomial in the two-slot expansion therefore includes
+at most two coordinates of the chosen trigram per slot.
+
+For a fixed monomial, a prime absent from both slots has no phase
+dependence. A prime present in just one slot has odd conditional
+dependence under θ_p↦θ_p+π. These properties survive integration over
+the offsets because the coefficient functions of the offsets do
+not depend on the phases. A Fourier coefficient with a nonzero
+even exponent at p requires this prime to occur in both slots.
+Three such exponents on one trigram would require all three prime
+positions in each slot, which is impossible at degree two. Thus the
+relevant coefficient is zero for every two-call bounded estimator.
+Its desired phase has coefficient one.
+
+The impossibility also applies to exact conditional means on all
+positive RH zero ordinates in this fixed-prime model. For bounded
+output the conditional mean is continuous on the six-torus. Coupling
+two nearby phases with the same offsets bounds the difference of means
+by twice the output bound times the probability any sign changes.
+That probability tends to zero as the phases approach each other.
+The observed phase vectors are dense by the fixed-frequency Landau
+formula and Weyl's criterion, using unique factorization of the six
+assigned primes to avoid the trivial rational frequency. Equality
+on the dense marks would force the forbidden Fourier coefficient.
+This lower bound concerns exact conditional phase recovery in
+the ordinary hidden-gate model. It leaves open estimators designed
+only for an aggregate over a prescribed height window.
+
+For each individual n>1 the exact slot count in this model is the
+maximum of three numbers. Take one half of the needed bit occurrences
+on each side and round it up. The needed occurrences are one for
+each odd exponent and two for each positive even exponent. The
+third number is two if any even exponent occurs, and one otherwise.
+The same Fourier argument gives all three lower bounds. For a
+nonzero Fourier mode an absent position contributes zero and the
+parity of the number of occurrences matches the exponent. Each slot
+can include at most two signs on either side.
+
+At a one-slot optimum, each side has at most two odd positions.
+For two slots, put every even position in both. If a side has two
+such positions it is already filled. If it has one, distribute
+its at most two odd positions across the two slots. A side with
+only odd positions can split its at most three positions between
+the two slots. For three slots use the assignment above. These
+schedules prove the matching upper bounds at every exponent pattern,
+with the signed estimates and offset factors already established.
+
+Phase readout from a single composite output
+
+Consider the Chapter 15 ternary composite of three ordinary slots
+with a shared ordinate, including the adjoint of the middle slot.
+One measurement of the complete composite output recovers the
+conditional phase of every fixed integer n supported on the six
+assigned primes, up to a known nonzero factor, using the ordinary
+offset records. The intermediate gate actions can remain hidden.
+
+For the density (1+cos U)/(2π) set
+
+    w_0(U)=2(1−cos U),
+    w_k(U)=exp(−ikU)−1_(|k|=1) w_0(U)/2  for nonzero odd k.
+
+Then E w_0=1 and E[w_0 S]=0 for S=sgn cos(θ+U), because weighting
+the density by w_0 makes it invariant under U↦U+π. Also E w_k=0
+and E[w_k S]=κ_k exp(ikθ), by the earlier odd-offset identity.
+For each slot multiply a w_k weight at each selected position and
+w_0 at each other position on that side. In the expected weighted
+rotation matrix, only the exact selected Walsh monomial survives.
+For a pair of selected coordinates i,j its matrix coefficient is
+A_ij=(E_ij+E_ji)/2. For a singleton i the matrix coefficient is
+B_i=[e_i]_×/2. The middle adjoint transposes the coefficients. It
+leaves A_ij unchanged and negates B_i. Both coefficient types
+have support exactly on the two directions of one edge of the
+three-vertex coordinate triangle, with absolute entries 1/2.
+
+On each observed trigram build a schedule with one or two selected
+coordinates in every slot. When the number d of required occurrences
+is at least three, start with the earlier assignment allowing each
+prime in its two available slots. If a slot is empty, move a selection
+from a two-selection slot to it. Each odd exponent has its single
+weight and each positive even exponent uses the weights 1 and r−1.
+
+If d=1 put the sole prime in all three slots and use weights
+r,1,−1. If d=2 arises from two odd exponents, put one prime in all
+three slots with weights r,1,−1 and put the other prime in one slot.
+If d=2 arises from one even exponent, use that prime in slots 1,2
+and an unused prime in slots 2,3 with weights 1,−1. Extra weights
+sum to zero at their prime, so they preserve the desired phase.
+Ignore a side with no requested prime by using an observable
+depending only on the other side.
+
+Each side now gives three edges of a triangle, with possible
+repetitions. Three distinct edges form a three-step walk in any
+order. Three identical edges also support a walk. For two identical
+edges and a different edge, put the two identical ones adjacent.
+They give an out-and-back walk from the vertex shared with the
+third edge. Slot assignments can be reordered independently on
+each side because every slot has both trigrams and its own offsets.
+Thus the middle adjoint creates at most a known sign and every
+observed side has an ordered matrix product with a nonzero entry
+of absolute value 1/8. Each supported input vertex follows a
+unique walk, so the entry has no cancellations. For example full
+even exponents on a side use A_13 A_23 A_12=E_11/8.
+
+Prepare the input and measure the output coordinate of that entry
+using the same left or right multiplier method. For two observed
+sides use the joint real observable and the two selected entries.
+Conditionally independent offsets factor the weighted expectation
+in chronological matrix order on each side. Multiplying the one
+binary result by the known offset weights therefore gives conditional
+mean exp(iΓ log n) times the product of the κ_k factors and the
+known signed entries. The extra absolute factor from the entries
+is 1/8 for one side and 1/64 for both. The offsets used for the
+zero-sum pairs introduce no arithmetic phase.
+
+The weight moments are finite. In fact E|w_0|²=2,
+E|w_1|²=E|w_(−1)|²=3/2 and E|w_k|²=1 for odd |k|>1. Independence of the source
+offsets holds conditionally on the retained zero. Consequently a
+fixed supported prime product gives a finite conditional variance
+after division by the known coefficient. The required endpoint
+instrument still measures a registered left or right direction of
+the ternary gate. The record must supply the individual offsets
+assigned to the three slots.

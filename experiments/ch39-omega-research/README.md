@@ -2459,3 +2459,10 @@ python3 ch39-heldout-schur-threshold.py
 - [等时正向逆输运](replay/orthogonal-forward-only-echo-proof.txt)
 - [原生迹、素数幂读出和偏移误差界](replay/orthogonal-native-trace-landau-proof.txt)
 - [切向迹和偏移系数复算](replay/orthogonal-native-trace-landau-replay.py)，使用 Python 3 和 SymPy。
+
+## 隐藏地址与三元复合门的素数相位
+
+普通四维门调用能无偏读出一个隐藏地址位，最小绝对输出界为 2。共享同一零点的三槽中，只要保留偏移，给定三元复合门的一次末端测量即可无偏恢复六个已分配素数所支持的固定整数相位乘以已知系数。
+
+- [隐藏位下界、槽数和末端读数](replay/native-hidden-address-bit-proof.txt)
+- [矩阵和偏移滤波复算](replay/native-hidden-address-bit-replay.py)，使用 Python 3 和 SymPy。
