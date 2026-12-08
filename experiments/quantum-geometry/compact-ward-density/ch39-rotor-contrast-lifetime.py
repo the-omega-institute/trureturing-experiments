@@ -1,0 +1,158 @@
+"""Replay repeated conserving scattering on a single rotor–store energy shell."""
+
+from collections import Counter
+from fractions import Fraction as Q
+from itertools import product
+from pathlib import Path
+from runpy import run_path
+
+
+def mode_outputs(level, limit, command):
+    if abs(level) == limit:
+        return ((0, level, 1),)
+    return ((-1, level + 1, command), (1, level - 1, 1))
+
+
+def density_step(state, limit, command):
+    """Trace the fresh outgoing mode after applying the scattering isometry."""
+    reference = Counter()
+    pair = Counter()
+    active = 0
+    for (left, right), weight in state.items():
+        if left == right and abs(left) < limit:
+            active += weight
+        for left_output, right_output in product(mode_outputs(left, limit, command),
+                                                 mode_outputs(right, limit, command)):
+            m, left_recoil, left_phase = left_output
+            n, right_recoil, right_phase = right_output
+            if m == n:
+                denominator = 1 if m == 0 else 2
+                reference[left_recoil, right_recoil] += weight / denominator
+            if left_recoil == right_recoil and m and n:
+                pair[m, n] += weight * left_phase * right_phase / 2
+    assert pair[1, 1] == pair[-1, -1] == active / 2
+    assert pair[1, -1] == pair[-1, 1]
+    assert sum(weight for (n, m), weight in reference.items() if n == m) == 1
+    return reference, active, pair[1, -1]
+
+
+def coherence_weights(state, limit):
+    return {n: state.get((n + 2, n), Q(0)) for n in range(1 - limit, limit - 2)}
+
+
+def coherence_step(weights):
+    return {n: (weights.get(n - 1, Q(0)) + weights.get(n + 1, Q(0))) / 2 for n in weights}
+
+
+def coherence_budget(weights, limit):
+    return sum(abs(weight) * (n + limit) * (limit - 2 - n)
+               for n, weight in weights.items())
+
+
+def active_budget(state, limit):
+    return sum(weight * (limit**2 - n**2) for (n, m), weight in state.items() if n == m)
+
+
+def check_budgets(pure_density, store_after):
+    for limit in range(2, 9):
+        def potential(n):
+            return (n + limit) * (limit - 2 - n)
+
+        assert potential(-limit) == potential(limit - 2) == 0
+        for n in range(1 - limit, limit - 2):
+            assert potential(n) - Q(potential(n - 1) + potential(n + 1), 2) == 1
+        for n in range(-limit, limit + 1):
+            for mode, recoil, _ in mode_outputs(n, limit, -1):
+                original = (n, limit**2 - n**2)
+                assert store_after(original, mode) == (recoil, limit**2 - recoil**2)
+                assert original[0] == recoil + mode and abs(recoil) <= limit
+
+    limit = 4
+    state = pure_density((-3, -1, 1, 3))
+    weights = coherence_weights(state, limit)
+    visibility_total = coherence_budget(weights, limit)
+    active_total = active_budget(state, limit)
+    assert (visibility_total, active_total) == (Q(19, 4), 11)
+    visibility_prefix = active_prefix = Q(0)
+    first_visibilities = []
+    for _ in range(16):
+        next_state, active, off_diagonal = density_step(state, limit, 1)
+        assert density_step(state, limit, -1) == (next_state, active, -off_diagonal)
+        visibility = 2 * abs(off_diagonal)
+        assert visibility == sum(weights.values())
+        first_visibilities.append(visibility)
+        visibility_prefix += visibility
+        active_prefix += active
+        weights = coherence_step(weights)
+        state = next_state
+        assert weights == coherence_weights(state, limit)
+        assert visibility_prefix + coherence_budget(weights, limit) == visibility_total
+        assert active_prefix + active_budget(state, limit) == active_total
+
+    assert first_visibilities[:4] == [Q(3, 4), Q(1, 2), Q(1, 2), Q(3, 8)]
+    print("First four unconditional visibilities:", ", ".join(map(str, first_visibilities[:4])))
+    print(f"Cumulative unconditional visibility {visibility_total}, expected active rounds {active_total}")
+    return visibility_total
+
+
+def histories(level, limit, command):
+    paths = [((), level, 0, 1)]
+    for _ in range(3):
+        paths = [(history + (mode,), recoil, count + (mode != 0), phase * step_phase)
+                 for history, level, count, phase in paths
+                 for mode, recoil, step_phase in mode_outputs(level, limit, command)]
+    return paths
+
+
+def check_joint_record(pure_density):
+    state = pure_density((-3, 3))
+    all_plus, all_minus = (1, 1, 1), (-1, -1, -1)
+    clicks = {}
+    for command in (-1, 1):
+        paths = {level: histories(level, 4, command) for level in (-3, 3)}
+        joint = Counter()
+        for (left, right), weight in state.items():
+            for (a, n, count_a, phase_a), (b, m, count_b, phase_b) in product(paths[left], paths[right]):
+                if n == m:
+                    # At equal recoil the active counts have the same parity.
+                    assert (count_a + count_b) % 2 == 0
+                    joint[a, b] += weight * Q(phase_a * phase_b, 2**((count_a + count_b)//2))
+        assert sum(weight for (a, b), weight in joint.items() if a == b) == 1
+        assert joint[all_plus, all_plus] == joint[all_minus, all_minus] == Q(1, 16)
+        assert joint[all_plus, all_minus] == joint[all_minus, all_plus] == Q(command, 16)
+        for t in range(3):
+            coherence = sum(weight for (a, b), weight in joint.items()
+                            if a[t] == 1 and b[t] == -1 and a[:t] == b[:t] and a[t+1:] == b[t+1:])
+            assert coherence == 0
+        clicks[command] = (joint[all_plus, all_plus] + joint[all_minus, all_minus]
+                           + 2 * joint[all_plus, all_minus]) / 2
+    assert clicks[1] == Q(1, 8) and clicks[-1] == 0
+    for _ in range(12):
+        state, _, off_diagonal = density_step(state, 4, 1)
+        assert off_diagonal == 0
+    print("Three-output joint off-diagonal b/16 with zero single-output spin-two contrast")
+    print(f"Joint projector click gap {clicks[1] - clicks[-1]}")
+
+
+def check_tidal_budget(folder, visibility_total):
+    pulse = run_path(str(folder / "ch39-causal-elastic-shear.py"))
+    fourth = pulse["fourth_pulse_derivative"]()
+    factor = visibility_total / 2
+    lower, upper = (factor * fourth * endpoint for endpoint in pulse["angular_enclosure"]())
+    assert Q("0.0730039476716") < lower < upper < Q("0.0730039476762")
+    print(f"Sum of per-slot tide factors {factor}")
+    print("Summed normalized coefficients at the per-slot sample u=4 lie in "
+          "[0.0730039476716, 0.0730039476762]")
+
+
+def main():
+    folder = Path(__file__).resolve().parent
+    baseline = run_path(str(folder / "ch39-angular-recoil-store.py"))
+    pure_density = baseline["pure_density"]
+    visibility_total = check_budgets(pure_density, baseline["store_after"])
+    check_joint_record(pure_density)
+    check_tidal_budget(folder, visibility_total)
+
+
+if __name__ == "__main__":
+    main()
