@@ -851,3 +851,5 @@ The coalescent limit compares dimensionless positions relative to the wavelength
 The replay contracts both TT polarizations explicitly, integrates the two-emitter direction and count laws, tests thirty binomial configurations, and rebuilds ninety recoil-record vectors. Four sets of distinct centers use rational polynomial moments and a 90-digit cosine-moment series to evaluate and invert the full Gram at three small separations. The Rayleigh quotient in the \(\beta\) direction and the trace bound the largest scaled inverse eigenvalue from below and above. This brackets the rescaled smallest eigenvalue, with a separate closed-form eigenvalue check in the three-site reflection-symmetric case.
 
 Run **`python3 ch39-collective-graviton-emission.py`** from this directory.
+
+The [retarded exchange and detuning replay](collective-graviton-exchange.md) extends this initial-rate calculation to collective exponential decay in a common-carrier Markov model. It quantifies the untuned quadratic modal rate and the calibrated middle-frequency shift that recovers the quartic rate.
