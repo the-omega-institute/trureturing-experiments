@@ -2652,3 +2652,12 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-history-record-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-history-record-replay.py)
+
+## 等拍 FRACTRAN 地址记录复位
+
+为 12 个不同记录位给出等拍 FRACTRAN 复位，以及同一指令序列作用于两臂的 24 脉冲原生门实现。
+
+- [FRACTRAN 复位证明](replay/orthogonal-fractran-record-reset-proof.txt)
+- [FRACTRAN 复算（Python 3）](replay/orthogonal-fractran-record-reset-replay.py)
+- [固定原生门相干复位证明](replay/orthogonal-native-coherent-record-reset-proof.txt)
+- [原生门复算（Python 3）](replay/orthogonal-native-coherent-record-reset-replay.py)
