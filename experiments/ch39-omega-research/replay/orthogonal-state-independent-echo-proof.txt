@@ -1,0 +1,184 @@
+State-independent signed echo readout on a retained quaternion carrier
+
+The phase-first estimator of Experiments #2169 stores the prime phase at its
+initial occurrence. Its subsequent geometric sign shots need a calibrated
+conditional mean after every reached history. A signed quaternion echo
+gives this property on the reused spin even after a projective readout.
+
+Let ρ denote the spin representation of the unit quaternions on a complex
+two-dimensional spin space. The same argument works for left multiplication
+on the real quaternion space and its complexification. Prepare the path
+qubit in |+>. On the two arms apply ρ(a) and ρ(b), with a,b unit quaternions,
+and read the path in the X basis. The two instrument operators on the spin
+are K_s=[ρ(a)+sρ(b)]/2 for s∈{−1,1}. Quaternion conjugation represents the
+adjoint and ρ(c)+ρ(c)*=2 Re(c) I. It follows that
+
+    K_s* K_s = [(1+sH)/2] I,   H=Re(conj(a)b).
+
+The sign law holds for every spin density and every joint state with
+spectators. At nonzero outcome probability K_s is a scalar multiple of a
+unitary, so the used spin can stay on its carrier. Renew the measured
+path qubit in |+>, by a sign-conditioned Pauli Z when the X eigenstate
+is returned, or by local preparation for a destructive path readout.
+After each reached history the same scalar effect applies to the current
+spin state. Thus successive signs at static settings are independent
+conditional on the retained mark. At varying settings the conditional
+means have exactly the pointwise geometric gain bound.
+
+For the real chord shot of #2161, take a=q for the common directed chord
+and b equal to the product of the realized relative rotors. Then
+H=q·Im(b) for each realized sequence. The matched-loop construction in
+orthogonal-short-arc-coherent-landau-echo-proof.txt supplies the two
+rotors in the cited coherent transport model. At fixed phase-first
+sampling, the normalization in #2169 can now replay the real sign with
+only the path bit renewed. For ordinate variation within Δ_γ of the
+initial γ, the analytic chord bound gives
+|H−H_γ|=O(kΔ_γ/γ³). That estimate is uniform over the retained spin
+states. In particular the bias estimate O(Δ log²T/T) for a fixed window
+is compatible with repeated use of one spin. Each arm still needs its
+signed transport on that entire spin space and the common clock.
+
+Bilateral quaternion operations
+
+Use the signed real bilateral action T(a,b)x=a x conj(b) and its
+complexification. Let the two controlled arm operators now be general
+bilateral orthogonal operators A and B. Write
+A*B=T(ℓ,r), ℓ=a+u and r=b+v with a,b real and u,v purely imaginary.
+On the quaternion register put L_u x=u x and R_v x=x v. Then
+
+    (A*B+B*A)/2 = ab I − L_u R_v.
+
+For u,v nonzero, L_u R_v/(|u||v|) is a self-adjoint involution.
+Conjugation by a unit left factor perpendicular to u reverses its
+sign, so its two eigenvalues have equal multiplicity. The range
+of possible untwirled signed means on the reused spin is therefore
+the full interval ab±|u||v|. The untwirled effect is scalar
+exactly when u=0 or v=0. In the shared-right matched echo the relative
+right factor is real and the single-spin renewal applies directly.
+
+For general bilateral arms apply one random common preparation
+C_j=T(c_j,d) before the two arms, with fixed unit right factor d and
+a fresh uniform index j among four orthogonal unit quaternions c_j.
+Use the same preparation on each arm and average the signed outcome
+over this fresh index. Discarding the current choice in the statistic
+and independently redrawing it after each prior history gives
+
+    (1/4) sum_j C_j* [(A*B+B*A)/2] C_j = ab I.
+
+Indeed C_j* L_u R_v C_j =
+L_(conj(c_j) u c_j) R_(conj(d) v d), and the four conjugates of
+an imaginary quaternion sum to zero for an orthonormal quaternion
+basis. One basis is 1,i,j,k. For any orthonormal basis the average is
+the same quadratic contraction, since the sum of outer products of
+the four basis vectors is the identity. The averaged effects are
+[(1±ab)/2] I on every incoming register. Conditional on earlier
+results, a fixed A*B suffices for that shot. If the realized A*B
+varies with the current random choice by at most ε in operator norm
+from a single reference, the conditional gain differs from ab by
+at most ε.
+
+At Lean fa6447c93ada4656c71b9a634b2544397a9e339f the gate numbering of
+D5/S3/Quantum/AURICOmega/HurwitzGateRelation defines
+left(g)=floor(g/8), right(g)=g mod 8, and orders the three sign bits
+positive first. Choose the four native left rotors with sign triples
+(+++, +--, -+-, --+) and keep right rotor index zero. Their dot
+products form the identity matrix, since any two distinct triples
+differ in two coordinates. Thus each random choice is one native
+bilateral letter, respectively address 0, 24, 40 or 48. It precedes
+the route split and needs no later inverse for readout independence.
+The physical clock charges a common preparation slot with the
+applicable gate duration and padding. The statement assumes access
+to these four letters on the same register and supplies no extra
+admissibility claim for a restricted guarded schedule.
+
+Four choices are minimal even allowing both preparation factors
+to vary. The nine matrices L_e R_f for e,f∈{i,j,k} span the symmetric
+trace-zero matrices in dimension four. They are self-adjoint and
+orthogonal for the Frobenius inner product, by
+tr(L_c R_d)=4 Re(c) Re(d). Universal scalarization therefore sends
+each rank-one projector xxᵀ for a real unit x to I/4. An average
+of m weighted rank-one projectors onto C_j* x has rank at most m,
+so m≥4. With m=4 the four vectors sqrt(4w_j) C_j* x form the columns
+of an orthogonal matrix. Hence the weights are uniform and C_i C_j*
+is skew for every i≠j, since its quadratic form vanishes for all x.
+Multiply all four choices on the right by C_0*. Each of the other
+three choices is then a pure imaginary left multiplication or a
+pure imaginary right multiplication, by the characterization of
+the symmetric part above. Mixing the two types would give a relative
+action with both imaginary factors, which has nonzero symmetric
+part. The three remaining choices consequently act on one side
+with mutually orthogonal imaginary quaternion axes. This classifies
+every four-choice universal menu up to a common bilateral action.
+
+In the one-letter alphabet the minimal menus are exactly the two
+parity classes of the three sign bits on one side, with any fixed
+rotor on the other side. Relative scalar factors force identical
+indices on the fixed side, since the literal rotors have positive
+real part. Orthogonality on the varying side forces any two distinct
+triples to differ in two signs. The letters therefore give 32 minimal
+menus, with either side varying. The replay enumerates the menus from
+the pairwise skew condition.
+
+The bilateral gain ab is invariant under simultaneous sign changes
+of ℓ,r. In the lift continuous from relative right identity its
+difference from the intended left coefficient a is
+|a| ||r−1||²/2. The averaged statistic therefore has a quadratic
+right-factor error when that factor is certified near identity.
+All statements above precede the RH input for the fixed-frequency
+Landau average. They require the marked phase to be logged first and
+the common clock and controlled spin readout on the actual carrier.
+
+Two-letter realization with the scalar-start overlap guard
+
+At the fixed registered initial quaternion 1, impose the overlap
+1/2 before and after each literal letter along the registered path.
+Chronological address pairs (1,62), (1,14), (2,37) and (1,22) give the
+four left factors 1,i,j,k and right factor 1. The intermediate states
+for first addresses 1 and 2 are respectively
+
+    (1+i−j+k)/2     and     (1−i+j+k)/2.
+
+Each overlaps 1 by 1/2. The second registered endpoint is the listed
+left basis vector, which overlaps its intermediate state by 1/2.
+The product uses literal signs on both factors. All four choices
+have two registered steps of angle π/3 in the round metric.
+The paired arm clocks charge this common preparation and use its
+measured physical timing. The endpoint guard calculation applies
+to the specified registered start. Reusing an arbitrary spin for
+readout does not by itself put its physical guard register at 1.
+
+Universal averaging is impossible with any distribution supported
+on single guarded first letters at 1. For each such letter the left
+and right sign triples differ in exactly one place. If their unit
+quaternions are c,d, then Re(cd)=1/4−1/4=0. Let A_c,A_d be their
+three-dimensional conjugation matrices. The trace of A_c A_d is
+−1 because cd is a unit imaginary quaternion. The two-sided action
+on the mixed imaginary term uses A_(conj(c)) ⊗ A_(conj(d)).
+A zero weighted average of these tensor matrices would give a zero
+average of traces tr(A_(conj(c)) A_(conj(d))) by contracting the
+crossed matrix indices. Each trace equals −1. The contradiction
+proves that two is the minimum worst-case number of guarded literal
+letters for this universal averaging at the registered start.
+
+Directed chord on the real tangent carrier
+
+A based register whose normal is represented by 1 can carry the
+ordinary tangent rotation x ↦ R x conj(R). In that case the
+relative geometric rotor on the selected arm is T(R,R), with the
+reference arm supplying T(q,1) for the oriented chord quaternion q.
+The two-sided relative factors are (conj(q) R,R), so averaging gives
+
+    Re(R) q·Im(R).
+
+This coefficient is unchanged when R is replaced by −R. It is half
+the oriented skew coefficient of the corresponding real tangent
+rotation. On the short branch choose the repetition constant small
+enough that |R−1| is uniformly small. Then Re(R) is positive and
+bounded away from zero, and the gain still has order k/γ².
+For drift in the registered frame, the difference in this coefficient
+is at most twice the difference in the two unit-quaternion products.
+Consequently the fixed-window bias bound applies to this real tangent
+representation as well, with the calibrated gain now including
+Re(R). Use the same reading axis for the traced projection and for
+the reference arm. A coordinate choice q=i, j or k can use the
+corresponding two-letter left action above at its registered start.
