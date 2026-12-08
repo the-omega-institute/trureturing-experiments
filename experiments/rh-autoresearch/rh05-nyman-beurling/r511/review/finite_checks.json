@@ -1,0 +1,6 @@
+{
+  "additional_exact_scalar_degeneracy_assertions": 432,
+  "domain": "S1..8,all A,N1/2/7/19,a=-1/0/1,q=3/5",
+  "actual_phase_exact_assertions": 12,
+  "not_Lean_verification": true
+}

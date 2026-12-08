@@ -1,0 +1,21 @@
+{
+  "assertions": 8,
+  "scaled_root_displacement": "[-9.425895626861729351767820886795960472e-102 +/- 5.13e-139]",
+  "scaled_root_displacement_bounds": [
+    "[-9.425895626861729351767820886795960471783937894541058778398710136505086560690260409578423101205501274e-102 +/- 3.09e-202]",
+    "[-9.425895626861729351767820886795960471487871891991219220302960706930973444222963632192354348133567260e-102 +/- 3.50e-202]"
+  ],
+  "source_transport_upper": "[2.64727460910595397065148686946865272940857026069264890000024e-2628 +/- 1.31e-2688]",
+  "smooth_linearization_upper": "[5.24045905391701428095044506479919226824438190727581870000005e-2631 +/- 1.36e-2691]",
+  "Green_majorant_upper": "[1.90711188165144502711909762221383745089401849103044860000013e-5263 +/- 1.22e-5323]",
+  "total_transport_upper": "[2.65251506815987098493243731453345192167681464259992471870024e-2628 +/- 1.26e-2688]",
+  "original_window_coordinate": "[-0.071293052820930043181757757919075697663627845136630510638346457140376478478130577 +/- 4.18e-82]",
+  "independent_unpaired_parent_checked_same_window": true,
+  "positive_determinant_one_chart": true,
+  "all_actual_returns_left_of_new_mediant": true,
+  "condition": "same original all-return Wphys localization, complete Green and literal-source transport suppliers",
+  "new_corridor_or_Farey_computation": false,
+  "same_side_pairs_excluded": false,
+  "uniqueness_claimed": false,
+  "Lean_verification_claimed": false
+}

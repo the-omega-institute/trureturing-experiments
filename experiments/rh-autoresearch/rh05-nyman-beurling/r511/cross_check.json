@@ -1,0 +1,25 @@
+{
+  "scope": "finite directed arithmetic; no Lean/kernel verification",
+  "assertions": 58,
+  "all_13_exact_inputs_agree": true,
+  "4037_place_smooth_floor_sha256": "7d404fc5438b771c3956406e4598be9b7f1b22b30767ed2aea0c20d3deeb00bf",
+  "complete_source_intervals_overlap": true,
+  "complete_residual_intervals_overlap": true,
+  "common_outward_F": [
+    "[9.425895626861729351767820886795960471360000000000000000000000000000000000000000000000000000000000000e-102 +/- 3e-205]",
+    "[9.425895626861729351767820886795960471910000000000000000000000000000000000000000000000000000000000000e-102 +/- 3e-205]"
+  ],
+  "common_F_integer_numerators": [
+    "942589562686172935176782088679596047136",
+    "942589562686172935176782088679596047191"
+  ],
+  "common_F_decimal_denominator_power": 140,
+  "root_segment_strip_excludes_straddling": true,
+  "full_original_transport_debit": "[2.65251506815987098493243731453345192167681464259992471870024e-2628 +/- 1.26e-2688]",
+  "all_return_scaled_physical_displacement": [
+    "[-9.425895626861729351767820886795960472e-102 +/- 6.31e-139]",
+    "[-9.425895626861729351767820886795960472e-102 +/- 5.13e-139]"
+  ],
+  "all_remaining_returns_left_of_new_mediant_given_original_suppliers": true,
+  "uniqueness_claimed": false
+}
