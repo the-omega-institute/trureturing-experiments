@@ -18,6 +18,8 @@
 
 用库中已核验的深度一空间 QRAM 查询，把占据纯化位异或进同一驱动位，精确实现三个四元数掩码。指定的 S 路中间更新在占据空间上已需 $2|h|$ 标记作用量。只有局域固定校准时，单地址实现半转恰需两次相干调用。 [空间查询编译](replay/s-arc-spatial-routing-purifier-mask-proof.txt) · [精确复算](replay/s-arc-spatial-routing-purifier-mask-replay.py) · [占据子空间下界](replay/s-arc-centered-active-action-lower-bound.txt)。
 
+Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。一个控制位的两块交换后，净回返相位共有 32 种。若要求整秩三支撑和固定乘积控制态回返，放宽模型的尖锐相位误差为 $2\sin(\pi/8)$。 [相位分类](replay/hurwitz-shell-exact-phase-menu-proof.txt) · [1152 个矩阵的整系数分解](replay/hurwitz-shell-exact-phase-menu-replay.py)。
+
 在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。
