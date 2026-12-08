@@ -2775,3 +2775,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-rotation-drift-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-rotation-drift-replay.py)
+
+## 等钟返回中的独立零均值漂移
+
+复算返回振幅二阶矩、扩散与漂移系数以及长时不变值。
+
+- [证明](replay/orthogonal-native-centered-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-centered-drift-replay.py)
