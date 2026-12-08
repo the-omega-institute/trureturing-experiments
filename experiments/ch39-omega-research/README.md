@@ -2854,3 +2854,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-registry-drift-calibration-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-registry-drift-calibration-replay.py)
+
+## 静态读出器的矩恢复与样本界限
+
+复算有序支撑上的矩反演、奇矩恢复及地址区间接触时的消失方向。
+
+- [证明](replay/orthogonal-native-static-detector-moments-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-static-detector-moments-replay.py)
