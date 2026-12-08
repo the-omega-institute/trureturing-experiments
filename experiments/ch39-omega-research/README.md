@@ -2428,3 +2428,10 @@ python3 ch39-heldout-schur-threshold.py
 - [相干程序的精确最坏误差与副本门槛](replay/native-coherent-phase-program-proof.txt)
 
 运行时长复算需 Python 3 与 mpmath。
+
+## 原生相位程序槽与 Cayley 查询门槛
+
+将地址 30030 的固定循环放在独立辅助寄存器的载体静止槽，可用给定的一个素数相位副本得到精确的校准 Landau 重叠。载体的两个原生守卫和交叉伴随保持。若可相干查询 Cayley 相位以先制备程序，再用固定相对酉比较，完整回返误差一致趋零的查询门槛为 n/T²→∞。
+
+- [分段原生程序循环](replay/native-staged-prime-phase-copy-proof.txt)
+- [Cayley 相干查询制备门槛](replay/native-coherent-cayley-query-preparation-proof.txt)
