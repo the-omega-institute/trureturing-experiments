@@ -32,6 +32,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
 
+§39.12 的有理平面 CHSH 测量族若规定斜边上限 $C$，最佳平方读数在 Pell 递推斜边处逐级上升。上限 13 时，取等斜边仍为 5，距平方值 8 的差为 $4/25$。 [上限公式与整数枚举](replay/ch39-rational-chsh-cutoff.md)
+
 第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出) 允许两侧边缘不同时，可分输出存在的边界是 $\max p+\max r\le3/2$。[异边缘复算](replay/ch39-hopf-holonomy-channel.md#两侧泡利边缘不同时) · [指定 Bell 分布并重建联合表](replay/ch39-hopf-holonomy-channel.md#指定-bell-分布的可达性与联合表重建) · [固定边缘的最小 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最小-chsh-值) · [固定边缘的最大 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最大-chsh-值)
 
 在同一预制单态模型中，两组不等泡利边缘的实际最大 CHSH 值严格小于 $2$，逐轴独立取端点却会误判。两组误差容限都用总变差界精确复算。 [校准反例与误差界](replay/ch39-hopf-holonomy-channel.md#两侧边缘校准误差下的-chsh-判别)
