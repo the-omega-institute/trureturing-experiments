@@ -2819,3 +2819,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-common-clock-axis-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-common-clock-axis-replay.py)
+
+## 同一静态弧体上的完整准备与回返时钟
+
+复算 64 个登记地址在同一固定参考下的准备与回返时钟，以及无向切线读数的分离。
+
+- [证明](replay/orthogonal-native-static-waist-clock-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-static-waist-clock-replay.py)
