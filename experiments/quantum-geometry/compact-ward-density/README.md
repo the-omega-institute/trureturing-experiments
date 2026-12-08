@@ -530,3 +530,63 @@ Every \(j\) in the allowed interval is realized by choosing \(q=|j|\), the sign 
 This source uses classical labels and a stipulated local anisotropic elastic scattering law. The two branches share the incoming stress, and their outgoing trajectories give different pointwise densities in general. The earlier angular mixture establishes a separate same-density comparison. Extending this effective collision vertex to a coherent quantum reference that implements the local interaction, and solving the nonlinear Einstein and matter equations for such an interaction, remain open. [Matched lower moments](#a-causal-elastic-source-with-equal-energy-and-momentum-densities) · [Conserved rotor and store](#rotor-coherence-with-both-energy-and-angular-momentum-conserved)
 
 Run **`python3 ch39-resolved-angular-recoil.py`** from this directory. It replays the modeled legs and three local conservation equations with rational arithmetic, and checks the arrival, strain, pulse derivative and angular tradeoff.
+
+## Fixed-charge phase in additive means and connected covariance
+
+Let the target and recoil each have two distinct local charge levels. Use units in which the total charge is \(Q=Z\otimes I+I\otimes Z\), and restrict the preparation exactly to its zero sector \(u=|01\rangle\), \(v=|10\rangle\). The supported density matrix is
+\[
+\rho\big|_{u,v}=\begin{pmatrix}p&\bar c\\c&1-p\end{pmatrix},\qquad
+0\le p\le1,\quad |c|^2\le p(1-p).
+\]
+Here \(c=\rho[v,u]\); for a pure preparation \(\sqrt p\,u+e^{i\phi}\sqrt{1-p}\,v\), it is \(e^{i\phi}\sqrt{p(1-p)}\). Dephasing means setting \(c=0\) at the same populations. Every Hermitian additive observable
+\(K_f=A_f\otimes I+I\otimes B_f\) has the same mean in these two states: either local term has zero matrix element between \(u\) and \(v\). Explicitly the common mean is \(p[(A_f)_{00}+(B_f)_{11}]+(1-p)[(A_f)_{11}+(B_f)_{00}]\).
+
+Use the connected symmetrized covariance
+\[
+C_\rho(f,g)=\tfrac12\operatorname{tr}\rho(K_fK_g+K_gK_f)
+-\operatorname{tr}(\rho K_f)\operatorname{tr}(\rho K_g).
+\]
+The trace is real for the Hermitian expressions above. Products of the two local terms can exchange both indices even though neither term alone can do so. In particular,
+\((K_fK_g)_{u,v}=(A_f)_{01}(B_g)_{10}+(A_g)_{01}(B_f)_{10}\). Pairing the reverse element with its conjugate, and cancelling the identical first-moment products, gives
+\[
+C_\rho(f,g)-C_{\rm deph}(f,g)
+=2\operatorname{Re}\!\left(c[(A_f)_{01}(B_g)_{10}+(A_g)_{01}(B_f)_{10}]\right).
+\]
+Thus \(\operatorname{Var}_\rho K_f-\operatorname{Var}_{\rm deph}K_f
+=4\operatorname{Re}(c(A_f)_{01}(B_f)_{10})\). This includes a zero contrast when either side has zero transfer, when \(c=0\), or when the measured real quadrature vanishes. A zero variance contrast in one quadrature does not imply zero coherence. Conversely every nonzero c admits a positive variance contrast: choose zero local diagonals, target upper entry conjugate to c and actuator upper entry one. The contrast is then four times the squared modulus of c. Thus zero coherence is exactly the boundary at which all these phase-aligned tests vanish; implementing the choice requires the stated phase reference and calibration.
+
+For \(p=1/2\), \(A=X\), and unit actuator gain, the exact scans are:
+
+| Actuator observable | \(\phi=0\) | \(\phi=\pi\) | \(\phi=+\pi/2\) | \(\phi=-\pi/2\) | Dephased variance |
+|---|---:|---:|---:|---:|---:|
+| \(B=X\) | 4 | 0 | 2 | 2 | 2 |
+| \(B=Y\) | 2 | 2 | 0 | 4 | 2 |
+| \(B=-X\) | 0 | 4 | 2 | 2 | 2 |
+| \(B=-Y\) | 2 | 2 | 4 | 0 | 2 |
+
+The local off-diagonal convention is \(Y_{01}=-i\). The replay also uses the mixed state \(p=2/5\), \(c=1/5+i/10\), with squared coherence \(1/20<6/25=p(1-p)\), and distinct smearings
+\[
+A_f=\begin{pmatrix}1&2+i\\2-i&-1\end{pmatrix},\quad
+B_f=\begin{pmatrix}2&-1+2i\\-1-2i&3\end{pmatrix},\quad
+A_g=\begin{pmatrix}-2&1-3i\\1+3i&4\end{pmatrix},\quad
+B_g=\begin{pmatrix}1&2-i\\2+i&-3\end{pmatrix}.
+\]
+Both states give means \(11/5\) and \(1\); the connected covariance contrast is \(-13/5\), and the variance contrast for \(f\) is \(2\). Setting both actuator smearings to zero leaves the target means \(-1/5,8/5\) and gives zero covariance and variance contrast. The script computes full matrices and traces independently of the reduced contrast formula, then compares them with exact rational complex arithmetic.
+
+The dephased comparator is the unique separable state with the same populations and exact support. Indeed, partial transpose puts \(c\) in the \(|00\rangle,|11\rangle\) block with zero diagonal, giving principal determinant \(-|c|^2\). A separable state's partial transpose is positive because transposition preserves positivity of each local product factor; hence \(c=0\). Conversely the resulting diagonal mixture is separable. Exact support and distinct local charge levels are essential to this statement. Neither equality of additive means nor total charge conservation by itself forces dephasing: the joint exchange \(J=|u\rangle\langle v|+|v\rangle\langle u|\) commutes with \(Q\), stays in the sector, and has mean \(2\operatorname{Re}c\). Its mean contrast in the complex fixture is \(2/5\).
+
+### Full second moments and a joint measurement assumption
+
+Let \(P=|u\rangle\langle u|+|v\rangle\langle v|\). Full products must be taken before compression: \(P M^2P\) generally differs from \((PMP)^2\). For \(M=X\otimes I+I\otimes X\), \(PMP=0\), while \(PM^2P\) is twice the matrix with every entry one on the sector. The full eigenvalues are \(2,0,-2\), with effects \(E_+=P_{X+}\otimes P_{X+}\), \(E_-=P_{X-}\otimes P_{X-}\), and \(E_0=I-E_+-E_-\). The compressed effects \(PE_mP\) are positive and sum to \(P\). Their second outcome moment is \(\sum_m m^2 PE_mP=PM^2P\), even though their first moment is zero. For the balanced phase-zero state the outcome probabilities are \(1/2,0,1/2\), with variance 4; for its dephased comparator they are \(1/4,1/2,1/4\), with variance 2.
+
+This joint POVM on the sector has its own calibration requirement. A device restricted to spectral measurements of the compressed first-moment operator has a different second moment. For distinct smearings the connected symmetrized covariance can be reconstructed from variances of the full \(K_f+K_g\), \(K_f\), and \(K_g\), since \(2C(f,g)=\operatorname{Var}(K_f+K_g)-\operatorname{Var}(K_f)-\operatorname{Var}(K_g)\). That reconstruction also needs the corresponding calibrated joint measurements and a common preparation; no simultaneous sharp measurement of noncommuting smearings is assumed.
+
+### Conditional retarded profile and physical scope
+
+A stress interpretation assumes that every matrix-valued target and recoil profile is separately conserved, entry by entry, in the chosen background. A linear conserved operator-valued source can then be formed by tensoring target profiles with the recoil identity and recoil profiles with the target identity. Apply the same retarded linear map and the specified detector smearings to obtain \(A_f,B_f,A_g,B_g\). Separate conservation is an input here; fixed charge alone does not supply it. Local off-diagonal entries may change local charge while the joint products exchange opposite charges.
+
+The [compact conserved transverse trace-free pulse](#retarded-wave-at-fixed-density-current-and-trace) above supplies a conditional profile with known nonzero outgoing retarded transfer. In its units \(c_{\rm light}=1\), \(F(u)=M^3\phi(u)\) and the normalized leading strain coefficient is \(-M^3\phi'''(u)\); it is nonzero at \(u=1/8\). A calibrated linear transfer may multiply any local matrix coefficient by this profile and its detector response. Before arrival that transfer coefficient is exactly zero, so the pulse contribution to both means and the covariance contrast is zero. The moment replay independently evaluates the bump polynomial and its third derivative with rational arithmetic at u = 1/8 and u = 1/4, obtaining two nonzero transfer coefficients. Scaling the two smearings by these coefficients scales the covariance contrast by their product and the variance contrast by the first coefficient squared. It also checks the exact zero coefficient at u = -9/8; the separate retarded-profile replay establishes the causal profile. Other apparatus backgrounds and noise need their own accounting.
+
+These are model-level predictions conditional on separately conserved profiles, a shared phase reference, calibrated linear transfer, and the full second-moment measurement. They derive no matter interaction implementing the assigned profiles. This phase experiment differs from the [classical resolved recoil source](#resolving-opposite-orbital-recoil-at-two-elastic-vertices), associated with experiments PR #2022, and from the angle-conditioned actuator ensembles above: the equal additive means here coexist with a joint moment contrast in one fixed-charge coherent preparation. A classical stochastic model can reproduce these symmetrized moments, so the scan distinguishes the stated coherent and dephased response models under their premises, without by itself distinguishing every classical theory. Nonlinear Einstein and matter dynamics remain open.
+
+Run **`python3 ch39-fixed-charge-phase-moments.py`** from this directory. It has no external dependencies and checks the phase scans, gain reversal, the complex unequal-population fixture, zero transfer, pre-arrival coefficients, compressed spectral effects, and the same-charge joint exchange counterexample. The Lean issue records the independently checked matrix calculation and its repository review. The physical transfer remains an input. [Lean verification record](https://github.com/the-omega-institute/trureturing/issues/41628)
