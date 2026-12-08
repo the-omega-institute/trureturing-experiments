@@ -1,0 +1,6 @@
+{
+  "complete_Hurwitz_comparisons": 15,
+  "p": 16,
+  "bits": 768,
+  "maximum_error_to_certificate_ratio": "[0.761531506443 +/- 3.10e-14]"
+}

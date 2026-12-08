@@ -1,0 +1,7 @@
+{
+  "exact_comparisons": 5760,
+  "discrepancy_assertions": 208168,
+  "seconds": 7.17131712497212,
+  "literal_input_assertions": 3,
+  "shared_input_sha256": "5b40640a7a39a509ba3d5d691061fd19cb556cefda6f3f06f1b30b0d3e37e223"
+}

@@ -1,0 +1,21 @@
+{
+  "bits": 36000,
+  "unpaired_parent_terms": 2997,
+  "cf_hash": "af8346306e4b532aa46ecb6a5a20007722911d6dd4580590457544f15744a55f",
+  "shared_input_sha256": "5b40640a7a39a509ba3d5d691061fd19cb556cefda6f3f06f1b30b0d3e37e223",
+  "smooth_floor_sha256": "39dc17cfe20ce6dcb99b69bbc848ced33baa8db1f872cd043b98f33543445043",
+  "Csm": "[-0.0653441827920746048738591477358912835228486286506124357759186484230936705924484888309228483751295702009013834666934542082 +/- 4.67e-122]",
+  "smooth_actual_arithmetic_radius": "[2.5016676865794079504e-6281 +/- 2.06e-6301]",
+  "smooth_complete_remainder": "[5.6883842604099797060e-4551 +/- 1.95e-4571]",
+  "J_finite": "[-0.06534418279207460487385914773589128352284862865061243577591864833068468409966467838049562910382934207 +/- 2.90e-102]",
+  "source_complete_analytic_radius": "[9.2527432065413312687e-82 +/- 1.69e-102]",
+  "source_actual_arithmetic_radius": "[3.0893084197203959504e-571 +/- 8.33e-592]",
+  "conditional_F_enclosure": "[-9.240898649278381e-65 +/- 1.38e-81]",
+  "pair_window_w": "[3.5710954870441769013e-3508 +/- 2.91e-3528]",
+  "log10_pair_window": "[-3507.4471985371099482 +/- 6.29e-18]",
+  "F_negative": true,
+  "necessary_pair_window_excluded": true,
+  "window_identity": "w = pi^2/(24*S^3), S = ds*q + ns*qprev",
+  "condition": "|F(y)-(Csm-J)| <= Esm from the written complete Green reconstruction",
+  "seconds": 12.159463375108317
+}

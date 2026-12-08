@@ -1,0 +1,22 @@
+{
+  "different_cwd": "/",
+  "clean_environment": true,
+  "space_paths": true,
+  "temporary_copies_removed": true,
+  "results": [
+    {
+      "entry": "flattened_laplace.py",
+      "exit": 0,
+      "p": 8,
+      "bits": 1024,
+      "nodes": 48
+    },
+    {
+      "entry": "review/scalar_flatten.py",
+      "exit": 0,
+      "p": 8,
+      "bits": 1024,
+      "nodes": 48
+    }
+  ]
+}

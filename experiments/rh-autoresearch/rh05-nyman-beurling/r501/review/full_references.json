@@ -1,0 +1,6 @@
+{
+  "independent_full_Hurwitz_comparisons": 15,
+  "p": 16,
+  "bits": 768,
+  "normalization": "P=sum B3(fract(n*x))/(3*n^3)"
+}

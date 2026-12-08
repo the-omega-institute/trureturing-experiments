@@ -1,0 +1,14 @@
+{
+  "source_intervals_overlap": true,
+  "source_intervals_exclude_original_smooth_threshold": true,
+  "finite_approximation_difference": "[1.13991568727e-88 +/- 2.78e-100]",
+  "smooth_minus_independent_finite": "[-9.24089864927838105e-65 +/- 4.96e-83]",
+  "conditional_actual_residual_enclosure": "[-9.240898649278381e-65 +/- 1.38e-81]",
+  "strict_residual_lower": "-9.24089864927838114e-65",
+  "strict_residual_upper": "-9.24089864927838095e-65",
+  "source_radius_improvement": "[3.09176309786439911e+39 +/- 1.59e+21]",
+  "original_pair_window_excluded_under_inherited_supplier": true,
+  "pair_window": "[3.5710954870441769013e-3508 +/- 2.91e-3528]",
+  "negative_residual_over_window": "[2.5876929594305370e+3443 +/- 3.10e+3426]",
+  "conditional_original_height_difference": "[2.1696343064369068e-6898 +/- 6.44e-6915]"
+}
