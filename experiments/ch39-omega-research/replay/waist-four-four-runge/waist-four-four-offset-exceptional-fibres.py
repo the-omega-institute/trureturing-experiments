@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Read the aggregate exceptional offset contacts from exact Gaussian rulings."""
 
+from argparse import ArgumentParser
+from collections import Counter
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
+import re
 from runpy import run_path
-import sys
 
 from flint import fmpq_poly
 
@@ -34,14 +36,47 @@ def gaussian_order(real, imaginary, sign):
     raise AssertionError("identically zero ruling")
 
 
+def ruling_support_degrees(real, imaginary):
+    # A degree greater than two over Q rules out the Gaussian control
+    # coordinates of every shared point, base point and ruling crossing.
+    norm = real*real + imaginary*imaginary
+    factors = [(factor.degree(), multiplicity) for factor, multiplicity in norm.factor()[1]]
+    return sorted(factors), sum(degree > 2 for degree, _ in factors)
+
+
+def verify_census(root, degree_rows, census):
+    output = (root / "waist-four-four-offset-exceptional-fibres-full.log").read_text().splitlines()
+    contacts = Counter()
+    for ruling_row, degree_row, (width, multiplicity) in zip(output, degree_rows, census, strict=True):
+        match = re.fullmatch(r"(.*) base contacts \(0, 0\) crossing contact (\d+) infinite contacts \(0, 0\)",
+                             ruling_row)
+        assert match, ruling_row
+        assert degree_row.startswith(match[1] + " ")
+        crossing = int(match[2])
+        assert crossing == 48-2*multiplicity
+        assert width-multiplicity-crossing > 4
+        offset_degree = 2*(width-multiplicity)
+        contacts[offset_degree, crossing] += 1
+    assert contacts == {(68,16): 4, (72,16): 12, (84,32): 4, (88,32): 12}
+    print("32 exact ruling rows", sorted(contacts.items()))
+
+
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("rows", type=int, nargs="*")
+    parser.add_argument("--supports", action="store_true", help="factor the norms of the ruling sections")
+    parser.add_argument("--verify-log", action="store_true", help="verify the recorded full ruling census")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    geometry = run_path(str(root / "waist-four-four-equal-first-elimination.py"))
-    finiteness = run_path(str(root / "waist-four-four-global-finiteness.py"))
     rows = (root / "waist-four-four-offset-degree-exact.log").read_text().splitlines()
     census = [tuple(map(int, line.rsplit(" ", 5)[1:3])) for line in rows]
     assert len(census) == 32
-    selected = set(map(int, sys.argv[1:])) or set(range(1, 33))
+    if args.verify_log:
+        verify_census(root, rows, census)
+        return
+    geometry = run_path(str(root / "waist-four-four-equal-first-elimination.py"))
+    finiteness = run_path(str(root / "waist-four-four-global-finiteness.py"))
+    selected = set(args.rows) or set(range(1, 33))
     assert selected <= set(range(1, 33))
     row = 0
     for order, mounting in product((Fraction(3, 14), Fraction(1, 3)), (-1, 1)):
@@ -66,6 +101,11 @@ def main():
                   "crossing contact", first_cross+second_cross,
                   "infinite contacts", (width-max(p.degree() for p in on_s_equals_i),
                                         width-max(p.degree() for p in on_t_equals_minus_i)), flush=True)
+            if args.supports:
+                first, first_count = ruling_support_degrees(*on_s_equals_i)
+                second, second_count = ruling_support_degrees(*on_t_equals_minus_i)
+                print(" ruling norm factors", first, second,
+                      "non-Gaussian supports at least", first_count+second_count, flush=True)
             if row == max(selected):
                 return
 
