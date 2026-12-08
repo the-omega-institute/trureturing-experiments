@@ -1,0 +1,53 @@
+{
+  "owner": {
+    "precision_bits": 1024,
+    "right_target": "2*(p+16)*log(2)",
+    "rows": [
+      {
+        "p": 8,
+        "nodes": 46,
+        "calls": 414,
+        "max_depth": 8,
+        "seconds": 0.1451348748523742,
+        "analytic_radius_upper": "3.554e-6"
+      },
+      {
+        "p": 32,
+        "nodes": 194,
+        "calls": 4074,
+        "max_depth": 20,
+        "seconds": 1.2153937919065356,
+        "analytic_radius_upper": "2.197e-13"
+      },
+      {
+        "p": 64,
+        "nodes": 549,
+        "calls": 22509,
+        "max_depth": 40,
+        "seconds": 7.34248329186812,
+        "analytic_radius_upper": "5.137e-23"
+      },
+      {
+        "p": 128,
+        "nodes": 1794,
+        "calls": 147108,
+        "max_depth": 81,
+        "seconds": 55.819607415935025,
+        "analytic_radius_upper": "2.860567e-42",
+        "arithmetic_radius_upper": "1.266e-264"
+      }
+    ]
+  },
+  "complete_source_lower": "-0.065344182792074604873859147735891283522851490",
+  "complete_source_upper": "-0.065344182792074604873859147735891283522845767",
+  "smooth": {
+    "Csm60floor": "-65344182792074604873859147735891283522848628650612435775919",
+    "source_index_hash": "39dc17cfe20ce6dcb99b69bbc848ced33baa8db1f872cd043b98f33543445043"
+  },
+  "full_precision_unexecuted": {
+    "p": 11667,
+    "left": 11818075,
+    "right": 13146,
+    "nodes": 11831222
+  }
+}
