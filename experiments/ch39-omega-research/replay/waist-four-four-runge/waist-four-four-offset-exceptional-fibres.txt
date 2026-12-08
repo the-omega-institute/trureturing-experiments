@@ -1,0 +1,250 @@
+The offset fibres at the Gaussian values
+
+Let C be the marked normalization and Z its birational image in
+the two control lines. Write the controls as t=[a:b], s=[x:y]. Over
+Q(i) the offset is the pencil N=xb−ay, D=by+ax. The two exceptional
+sections factor in homogeneous coordinates as
+
+    N−iD = −i(a+i b)(x−i y),
+    N+iD =  i(a−i b)(x+i y).
+
+Let B be the fixed divisor on C of the pencil. Its coefficient
+at any point is the minimum of the orders of N and D, read in a
+local trivialization of the same line bundle. The base ideal is
+the maximal ideal of the ambient control surface at (i,i) and
+(−i,−i), so B is supported on the branches above those two image
+points. For a branch over (εi,εi), write u=t−εi and v=s−εi. The
+coefficient of B there is min(ord u,ord v). The complete normalized
+fibres, with multiplicities, are therefore
+
+    [c=i]  = [t=−i]+[s=i]−B,
+    [c=−i] = [t=i]+[s=−i]−B.
+
+At (i,i) the contribution to [c=i] is max(ord v−ord u,0).
+At (−i,−i) it is max(ord u−ord v,0). The roles of u and v reverse
+for [c=−i]. Away from the two base points the contributions of the
+two rulings are added, including at their crossing. There is no
+extra subtraction at the crossing (−i,i) for c=i, since D=2 there.
+The conjugate crossing works in the same way. A branch with equal
+positive orders at a base point contributes to neither exceptional
+fibre, although it can lie in a different fibre of the offset.
+
+To reconstruct [c=i], specialize the (D,D) control equation F on
+both rulings s=i and t=−i as homogeneous degree-D equations. For
+any root, retain all points of the normalization above the control
+pair and read the order of each ruling coordinate on those branches.
+At a base point subtract the minimum order as above. The transport
+is recovered by pulling back the rational Sylvester ratio on C.
+At a rank drop this is the value or pole of the ratio along the
+individual normalized branch, computed by cancellation in its
+local parameter. This procedure also reads the branches over
+infinite control values. For [c=−i] the ruling equations are the
+conjugate ones. Local branch orders can be computed over the
+algebraic closure by characteristic-zero Puiseux expansion, with
+the branches grouped into closed points by their conjugates.
+
+For a check that does not require separating the branches, the
+total ruling contact at an image point is the specialisation's
+root multiplicity there. Thus the total at (i,i) in [c=i] is
+ord_{t=i} F(t,i)−m, and that at (−i,−i) is
+ord_{s=−i} F(−i,s)−m. The multiplicity m of the reduced plane
+image equals the sum of the branchwise minima. Indeed a generic
+line has that order on each branch, after excluding its tangent
+direction. Both exceptional fibres have total degree 2D−2m.
+
+In the affine t chart the divided graph at c=i is explicitly
+
+    (-i)^D (t+i)^(D−m) F(t,i)/(t−i)^m.
+
+It follows by substituting x=t+i,y=1−it=−i(t+i) before cancelling
+the generic base polynomial (1+t²)^m. The corresponding divided
+graph in the s chart is i^D(s−i)^(D−m)F(−i,s)/(s+i)^m.
+Each graph polynomial collapses one ruling to a single retained
+control value. The two ruling sections and branchwise base divisor
+give the reconstruction and the total degree assertion.
+
+The fixed divisor also measures integer cancellation in the offset
+
+For primitive rational control coordinates let n=xb−ay, d=by+ax,
+G=gcd(n,d)>0, M_t=a²+b² and M_s=x²+y². The reduced offset norm is
+
+    M_c = M_t M_s/G².
+
+The identity d+i n=(b−ia)(y+ix) certifies divisibility prime by
+prime. At an odd split prime p with e_t=v_p(M_t), e_s=v_p(M_s),
+G has positive valuation exactly when both control norms vanish
+and the two projective controls agree modulo p. In this case
+the common value is a root of −1, the two Gaussian factors have
+opposite p-supports, and v_p(G)=min(e_t,e_s). Thus the reduced
+offset exponent is |e_t−e_s| at such primes and e_t+e_s otherwise.
+At an inert odd prime all three primitive norms are units. At two,
+each norm exponent of an input is zero or one, and v_2(G) is one
+exactly when both input pairs have odd coordinates. These are
+equalities for all powers of p on every rational control pair.
+
+On the marked normalization, the same gcd represents the Weil
+height of the fixed divisor B up to a bounded term. In a local
+trivialization take the minimum of the local heights of N and D.
+Their common part is B, and after removing it their sections have
+no common zero. At good finite primes the minimum is exactly
+v_p(G) log p on primitive rational coordinates. At the finitely
+many remaining primes its difference from a local height of B
+is bounded, as in the full transport determinant-gcd formula.
+At the real place the two normalized sections have squared sum
+between 1 and 4 because n²+d²=M_t M_s. The minimum there is
+bounded. Summing gives h_B=log G+O(1).
+
+The divisor B has degree 2m. The degree-zero height comparison
+on the Jacobian of C, using either the transport or the offset
+pole divisor, now gives
+
+    log G = (2m/48) log H(τ) + O(sqrt(1+log H(τ))),
+    log G = (2m/E) log H(c) + O(sqrt(1+log H(c))).
+
+This is valid for rational markings lifting to C. The finitely
+many rational singular image pairs without a rational lift must
+be checked in their original equations and can be included by
+increasing the constants. A bound for the prime-weighted common
+part of the two signed control norms gives a height cutoff for
+both the offset and transport. In particular a rational matching
+sequence of unbounded transport height requires unbounded
+cancellation with the same Gaussian orientation on the two first
+controls.
+
+The cancellation divisor is disjoint from the Gaussian transport
+divisor. Indeed the latter's shared-branch analysis excludes a
+Gaussian opposite control whenever the other control is Gaussian.
+The joint minimum of the local heights of B and the zero divisor
+of 1+τ² is therefore bounded at every place and is zero up to the
+chosen integral metrics outside a fixed finite set. In integer
+coordinates this says gcd(G,N_τ) divides a fixed integer, where
+N_τ is the reduced transport norm. Large same-orientation control
+cancellation must occur away from the shared transport factors.
+
+For r=t or s define the positive residual integer
+
+    M_r / lcm(G,gcd(M_r,N_τ)).
+
+Here G divides M_r as follows from the primewise formula. This
+removes the height contributions of the offset fixed divisor B
+and the existing shared control–transport divisor. They are
+disjoint and have degrees 2m and four, respectively. Its logarithm
+is consequently (2D−2m−4) log H(τ)/48 with the same square-root
+logarithmic error. The argument uses the all-place gcd comparison,
+so exceptional prime powers can also appear in the residuals.
+
+The product of these two control residuals equals R_c up to a
+bounded rational factor, as follows either from the local divisor
+identity below or primewise from M_c=M_t M_s/G². At each good prime
+the shared transport factor comes from only one arm, and no prime
+of G divides N_τ. A bound on R_c thus controls the product after
+removing both types of common factor from the original controls.
+
+The reduced offset and transport norms recover the four shared factors
+
+Write Z_c and Z_τ for the zero divisors of 1+c² and 1+τ². On Z_τ
+the offset pencil has no base point. Its exceptional rulings show
+that a point of Z_τ lies in Z_c exactly when one first control is
+Gaussian. The shared-branch analysis gives precisely the four
+degree-two closed points Z_l, one for each arm and signed label.
+At each point the shared control has order one, the opposite
+control is non-Gaussian, and τ has order two at its Gaussian value.
+Only a single ruling of Z_c vanishes there and it has order one.
+Consequently min(Z_c,Z_τ)=∑_l Z_l.
+
+At each finite good prime this gives the exact common norm
+valuation, and at the exceptional primes it gives the corresponding
+identity with uniformly bounded valuation errors. In particular
+
+    gcd(M_c,N_τ) ≍ ∏_l g_l,
+
+with the ratio in a fixed finite set of positive rationals. The
+g_l are the full signed determinant gcds of the shared-branch
+height comparison. Thus the four separate labelled determinants
+can be combined, up to bounded factors, using only the reduced
+norms of the offset and the transport. The same divisor identity
+gives the residual offset norm R_c=M_c/gcd(M_c,N_τ) of degree 2E−8
+and the residual transport norm N_τ/gcd(M_c²,N_τ) of degree 80.
+At good primes the latter equals the existing transport residual
+N_τ/gcd(N_τ,M_t²M_s²), since cancellation G has no common prime there
+with N_τ. At bad primes their ratio is bounded by a fixed factor
+as a consequence of gcd(G,N_τ) being uniformly bounded.
+
+The degree comparison gives
+
+    log R_c = ((2E−8)/48) log H(τ) + O(sqrt(1+log H(τ))).
+
+An effective power bound also follows directly from the residual
+divisor. Choose a rational Riemann–Roch function with pole divisor
+exactly h(Z_c−∑_l Z_l), for sufficiently large h. The two bases
+(1+τ²)/(1+c²) and (1+τ⁻²)/(1+c²) have poles at least as large
+as the residual divisor at each of its points. Thus the degree in
+either base of the j-th coefficient of the function's monic
+equation is at most hj. After fixed integer scaling, at a prime
+choose the base with unit transport denominator. The valuation
+bound for that base makes the function's denominator divide R_c^h.
+The function is bounded on the real locus. Its pole divisor has
+degree h(2E−8), so the effective pole-degree height comparison gives
+
+    H(τ) ≪_ε R_c^(48/(2E−8)+ε).
+
+The exponent before ε is 3/8, 6/17, 3/10 or 2/7 for E=68,72,84
+or 88. This applies to all 32 representatives. It bounds transport
+by a reduced norm from which all good shared offset–transport
+prime contributions have already been removed.
+
+An offset-only Runge condition in the first four checked degree cases
+
+Rows 1, 4, 5 and 6 of the degree census represent E=88,84,72,68 in
+the short-first negative mounting. Their exact ruling replay finds
+zero remaining base contact and zero infinity contact in each
+ruling. At the crossing (−i,i), the sum of the two ruling contacts
+is 32,32,16,16 respectively. Each crossing therefore contributes
+a nonempty normalization fibre. Its total contact is smaller than
+D−m in every row, so each ruling separately has nonzero degree
+remaining away from the crossing and the base points. Conjugation
+gives the same statements at the other Gaussian offset.
+
+This proves the existence of three disjoint nonempty reduced
+divisors over Q inside the Gaussian offset divisor in those rows.
+Take the crossing and its conjugate, the noncrossing part on the
+t ruling and its conjugate, and the noncrossing part on the s ruling
+and its conjugate. Choose a nonconstant rational function with all
+poles inside each divisor by Riemann–Roch. Each is integral over
+Q[1/(1+c²)] because its poles are confined to that map's pole
+divisor. Fixed scaling gives integral monic relations. At the real
+place the functions are bounded because those divisors have no
+real points. At two the base valuation is at least −1, giving a
+uniform lower valuation bound from the monic equations. At an odd
+prime outside the reduced offset norm all three values are integral.
+At each prime in the norm at most one value escapes its uniform
+local bound, since the supports are disjoint. At the finitely many
+bad primes this follows from disjoint local neighborhoods and
+boundedness elsewhere on the projective curve, with the bounds
+chosen in advance. When M_c has at most two distinct odd prime
+divisors, one function has bounded rational height. Its fibres are
+finite, proving effective enumeration of the whole marked point.
+The condition places no separate bound on the control or transport
+norms. The extension to all representatives uses the same exact
+ruling test and is recorded separately from the four checked rows.
+
+The same argument works with the smaller residual offset norm R_c.
+Remove the shared points Z_l from the three supports before choosing
+the functions. The crossing is disjoint from Z_τ. In each geometric
+offset fibre there are at most four removed points, all of offset
+order one. Each ruling has more than four units of degree away from
+the crossing and the base points in the checked cases. Thus each
+noncrossing support remains nonempty. Both rational bases
+
+    (1+τ²)/(1+c²),       (1+τ⁻²)/(1+c²)
+
+have poles at every remaining support. A chosen function is integral
+over each of these two bases after fixed scaling of its coefficients.
+At each prime choose the base using a unit transport denominator.
+Its valuation is then at least v_p(N_τ)−v_p(M_c), so the only odd
+primes where the monic relations permit nonintegrality divide R_c.
+The base valuation is at least −1 at two because M_c is primitive.
+The real bound and pairwise disjoint support argument are unchanged.
+At most two distinct odd prime divisors of R_c therefore suffice
+in the four checked rows. Shared offset and transport primes can
+occur in arbitrarily many places in the unreduced pair of norms.
