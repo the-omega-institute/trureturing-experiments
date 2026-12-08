@@ -1,0 +1,182 @@
+Sharp phase cone for correlated polarization and visibility
+
+Use the joint one-slot program and X readout. At one
+latched mark let the phase z be fixed, but let the
+polarization p and carrier overlap v be random from
+shot to shot. Assume their joint law is the same
+at every chosen native phase setting and independent
+across shots at that mark. Conditional on (p,v)
+assume the earlier product-register readout law.
+Draw the setting only after the shared state has
+been supplied. Write mu=E v and nu=E(pv).
+
+After averaging the hidden carrier state, the mean
+demodulated vectors have the form
+
+    a=(Re(mu z), Im(nu z))/2,
+    b=(Re mu, Im nu)/2.
+
+Consequently
+
+    det(b,a) = Re(conj(mu) nu) Im(z)/4.
+
+In particular the exact amplitude observed on the
+imaginary axis of the marked phase depends on
+the dot product of the ordinary and polarized
+carrier means. The program marginal and its
+rare-event probability q=Im(z)²/16 are unchanged.
+
+Assume p∈[p_0,p_1] with 0<p_0≤p_1≤1, and assume
+|v|≥v_0>0 and that the argument of v lies within
+theta of a common carrier phase, with theta<π/2.
+Put k=p_1/p_0, tau=tan(theta) and
+
+    D=1−tau² ((sqrt(k)−1)/(sqrt(k)+1))².
+
+After a common rotation of the carrier overlaps
+to center the cone, let X=Re(v)>0. The dot
+product of the two means is invariant under
+this coordinate rotation, and it obeys
+
+    Re(conj(mu) nu) ≥ (E X)² E_X(p) D,
+
+where E_X uses probabilities reweighted by X.
+Thus D>0 ensures the correct determinant sign
+for every allowed correlation between p and v.
+
+Here is the lower bound and its sharpness.
+For theta>0, write T=Im(v)/(tau X) in [−1,1]
+and U=(1+T)/2. Work under the law reweighted
+by X. If E_X(T)<0, replace T by −T; the
+product of the two slopes is unchanged. Set
+u=E_X(U)≥1/2. Under the additional p weight,
+the mean of U is bounded below by
+
+    E_X(p U)/E_X(p) ≥ p_0 u / [p_0 u+p_1(1−u)].
+
+In fact the numerator is at least p_0 u
+and the complementary weighted mass is
+at most p_1(1−u). For odds t=u/(1−u)
+the product of the two slopes, divided by
+tau², is therefore at least
+
+    (t−1)(t−k)/[(t+1)(t+k)].
+
+The right side is increasing as a function
+of t+k/t, and its minimum is
+−((sqrt(k)−1)/(sqrt(k)+1))² at t=sqrt(k).
+For u=1 use the limiting value. Factoring
+out (E X)² E_X(p) from the dot product
+gives the bound. At theta=0 the slopes are
+both zero and the formula follows directly.
+
+For equality when k>1, take two overlaps
+of the same modulus on the cone edges,
+assign p_0 to the positive-slope edge and
+p_1 to the negative-slope edge, and use
+edge probabilities in ratio sqrt(k):1.
+Their real parts agree. Their slope product
+attains the displayed minimum with these
+unweighted probabilities also in the
+X-weighted law. Hence the strict guarantee
+is sharp: at D=0 these allowed carriers
+have zero determinant, and for D<0 the
+same construction reverses its sign even
+with p strictly positive in every shot.
+For k=1 every theta<π/2 suffices.
+
+The one-slot estimators retain their cost
+bound under this drift model, with the
+effective certified quantity
+
+    lambda = p_0 v_0 cos²(theta) D
+
+when D>0. Indeed the two mean vectors have
+norm at most E|v|/2 and the dot product of
+the carrier means is at least
+lambda E|v|, because E X≥v_0 cos(theta)
+and E X≥cos(theta) E|v|. If the sample
+mean errors of a and b are at most d,
+the determinant error is at most
+E|v| d+d². This gives the same sign
+concentration as in the fixed-carrier
+case with p_0 v_0 replaced by lambda.
+The rare program trigger therefore
+gives exact conditional unbiasedness,
+bounded second moment and O(lambda^(-2))
+expected shots at the latched mark.
+The fixed-accuracy and capped-bias
+bounds make the same substitution.
+
+The cone restricts the actual carrier
+overlap. Equal metric and proper-time
+prefixes alone yield no such restriction.
+The signed orientation, cone and common
+conditional carrier law are therefore
+separate parts of the physical port check.
+
+Predictable drift at one retained mark
+
+The same cone criterion covers carrier laws
+chosen from the past shot history. In each
+shot require the conditional law of (p,v)
+given the past to obey the same cone and
+bounds and to precede the fresh randomized
+phase setting. Let mu_l,nu_l be the two
+conditional carrier means for shot l.
+The empirical average of these means is
+the pair of carrier means for an average
+of conditional carrier laws, pathwise.
+It therefore obeys the same determinant
+sign and size bound.
+
+The four coordinate discrepancies between
+observed scores and their conditional
+means are bounded martingale differences.
+The same exponential concentration follows
+from the martingale Hoeffding bound.
+Compare the estimated determinant with
+the determinant of the averaged conditional
+means. The latter has signed magnitude at
+least lambda · |Im(z)| times one quarter of
+the averaged conditional mean magnitude
+of |v|. The same averaged magnitude bounds
+the two vector norms and is at least v_0.
+The determinant perturbation bound thus
+works with the same lambda. This proves
+the fixed-accuracy sign result uniformly
+over such predictable drift.
+
+For the unbiased stopped estimator, the
+program marginal is fixed by z even
+conditionally on the whole shot history.
+The two-shot trigger therefore remains
+Bernoulli q. This applies as well to the
+later trials used for the reciprocal and
+the two-success count. Each conditional
+law for that count is unchanged by any
+earlier reciprocal observations.
+
+After collecting the reciprocal and count,
+draw the randomized sign level privately
+and run the same settings at every sample
+size, stopping after the chosen level.
+The distribution of any acquired prefix
+is then independent of the future stopping
+level conditional on the preceding history.
+Consequently the sign-level expectations
+telescope conditional on that history,
+even if the carrier adapts to the earlier
+outcomes. The sign estimate has conditional
+mean sign(Im(z)). Its second-moment bound
+after averaging over the two-success
+count is uniform conditional on the
+reciprocal history, by the same martingale
+exponential estimate and Laplace bound.
+Multiplying by the reciprocal estimate
+therefore gives the same unbiased mean
+and bounded second moment, together with
+the same expected shot budget. If the
+carrier can anticipate the chosen setting
+or sample limit, these conditional
+calculations require a separate check.

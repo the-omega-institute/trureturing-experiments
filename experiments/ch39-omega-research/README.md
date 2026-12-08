@@ -2610,3 +2610,12 @@ python3 ch39-heldout-schur-threshold.py
 
 - [部分极化、单槽无偏估计和成本界](replay/orthogonal-partial-polarization-readout-proof.txt)
 - [联合读出、几何计数和停止估计器的精确复算](replay/orthogonal-partial-polarization-readout-replay.py)，使用 Python 3 标准库。
+
+## 载体相位漂移与带符号行列式
+
+极化度与载体相位相关漂移时，行列式保号有精确的相位锥门槛。已知中心时，完整联合读出有更精确的可辨识判据与最优线性符号读出。门槛外可以构造共轭相位的完全同分布载体。
+
+- [相关漂移与精确门槛](replay/orthogonal-polarization-drift-phase-cone-proof.txt) · [复算](replay/orthogonal-polarization-drift-phase-cone-replay.py)
+- [已知相位中心时的完整读出](replay/orthogonal-known-cone-full-readout-proof.txt) · [复算](replay/orthogonal-known-cone-full-readout-replay.py)
+
+两个复算脚本使用 Python 3 标准库。

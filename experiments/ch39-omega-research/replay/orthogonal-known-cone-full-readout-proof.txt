@@ -1,0 +1,166 @@
+Sharp full-readout criterion when the carrier phase center is known
+
+Use the joint 30030 and 2310 program and X detector at
+one retained mark. Write z=x+i y for its phase and
+mu=E v, nu=E(pv) for the unweighted and polarized
+carrier overlaps. The four native phases use the same
+latent law for v and p. The program outcomes with
+nonzero weights have real path cross coefficients
+(x+1)/4 and (x−1)/4. Both zero-weight outcomes have
+cross coefficient i y/4. The program marginals are
+(1+w_e x)/4, with weights w_e in {0,1,0,−1}.
+
+For the real setting the signed X moments are the
+real parts of mu times these coefficients. For
+the +i setting they are minus the imaginary parts
+of nu times these coefficients. Thus the complete
+law of the four settings is specified by
+
+    x, Re(mu), Im(nu),  y Im(mu),  y Re(nu).
+
+All five can be read from that law. For example the
+program marginal gives x and the difference of the
+two nonzero-weight cross coefficients is 1/2, even
+at the real poles. Those outcomes give Re(mu) and
+Im(nu). The sum of the two zero-weight coefficients
+is i y/2 and supplies the remaining two products.
+At a nonreal phase, replacing z by conj(z) can
+preserve the full law only by replacing the carrier
+pair by (conj(mu),−conj(nu)).
+
+Let p be in [p_0,p_1], with p_0>0, put k=p_1/p_0,
+and assume v_0≤|v|≤1. Suppose the phase of v belongs
+to a fixed known cone of half-angle theta<π/2. By
+sign changes and conjugation of coordinates, reduce
+its center angle to phi in [0,π/2]. The statement
+below uses this reduced angle, and the coordinate
+signs are restored in the readout. Multiplying
+the real and imaginary coordinates of v by fixed
+signs multiplies Re(nu) and Im(mu) by those same
+signs. Thus the two signed products are available
+in the reduced coordinates from the original
+detector. Put
+
+    alpha_- = phi−theta,     alpha_+ = phi+theta.
+
+If the cone extends strictly below the real axis
+and strictly above the imaginary axis, write
+a=−alpha_->0 and b=alpha_+−π/2>0. The full readout
+identifies the marked phase for every allowed
+carrier law exactly when
+
+    k tan(a) tan(b) < 1.
+
+If the cone does not extend strictly beyond both
+axes, it identifies the phase for every carrier
+law. The condition concerns the full joint program
+and X statistics within the stated phase protocol.
+
+For a constructive proof in the identifiable case
+choose positive coefficients l_1,l_2 with
+l_1+l_2=1. The ratio r=l_1/l_2 must satisfy
+
+    r < p_0 cot(a)    when the cone extends below the real axis,
+    r > p_1 tan(b)    when the cone extends above the imaginary axis.
+
+An omitted constraint allows any positive r on
+that side. If both apply they have a common
+solution exactly under the displayed strict
+condition. For any allowed carrier angle alpha,
+
+    l_1 sin(alpha)+l_2 p cos(alpha)>0.
+
+In the first quadrant this follows directly.
+Below it the minimum sign is guaranteed by the
+upper bound on r and p≥p_0. Above it the lower
+bound on r and p≤p_1 give the sign. Compactness
+therefore gives a positive certified scalar
+
+    d_* = v_0 min_(alpha,p) [l_1 sin(alpha)+l_2 p cos(alpha)].
+
+In particular l_1 Im(mu)+l_2 Re(nu)≥d_*. This
+provides the desired orientation even when the
+determinant using both mean vectors would be
+negative. It depends on a known center angle.
+
+When both axes are crossed, the largest margin
+with l_1+l_2=1 is attained at
+
+    l_1 = (p_0 cos(a)+p_1 sin(b))/S,
+    l_2 = (sin(a)+cos(b))/S,
+    S = p_0 cos(a)+p_1 sin(b)+sin(a)+cos(b).
+
+For a feasible pair the score function is positive
+on the allowed angular interval and its second
+derivative with respect to angle is its negative.
+Its minimum is therefore at a cone edge. The lower
+edge margin l_2 p_0 cos(a)−l_1 sin(a) decreases
+with l_1, and the upper edge margin
+l_1 cos(b)−l_2 p_1 sin(b) increases with it.
+Equating them gives the optimum margin
+
+    d_* = v_0 [p_0 cos(a)cos(b)−p_1 sin(a)sin(b)]/S.
+
+For implementation take only zero-weight program
+outcomes. Choose the real or imaginary family
+with probabilities l_1,l_2 and choose the
+central sign t fairly. In either family score
+−2t X on a zero-weight program outcome, and
+zero otherwise. Its mean is
+y[l_1 Im(mu)+l_2 Re(nu)].
+The coefficients are known before sampling.
+The program marginals still supply x and the
+absolute value of y. The signed score is
+bounded by two, with mean magnitude at least
+d_* |y|. Hoeffding concentration now replaces
+the earlier determinant concentration in the
+one-slot scheme. The same rare program trigger
+and private random-level sign estimator give
+an unbiased marked phase with bounded second
+moment and O(d_*^(-2)) expected shots. This
+also applies under predictable drift within
+the known cone, since the sign score has the
+same conditional mean lower bound on each
+shot and the program marginal remains fixed.
+
+To prove sharp failure, suppose both axes
+are crossed and k tan(a) tan(b)≥1. Use just
+the two edge carrier overlaps of equal
+modulus. Choose their probabilities to make
+Im(mu)=0, so the ratio of the upper-edge
+probability to the lower-edge probability is
+sin(a)/sin(alpha_+). Take p_-=p_0 and
+
+    p_+/p_- = cot(a)/tan(b).
+
+This ratio is at most k and greater than one,
+since a+b<π/2. The weighted real mean Re(nu)
+is then zero. The same carrier law gives
+exactly the same complete outcome probabilities
+for z and conj(z), and for any adaptive
+transcript of the stated readout settings.
+This includes equality at the threshold.
+
+The condition can also be seen from convexity.
+If a pair and its transformed pair
+(conj(mu),−conj(nu)) are both allowed with
+the same fixed cone, their average is an
+allowed pair satisfying Im(mu)=Re(nu)=0.
+The separating statistic excludes this
+possibility in the identifiable region.
+The explicit edge law constructs it in the
+remaining region. If the center is unknown,
+the worst center is a bisector of the real
+and imaginary axes. For a fixed theta the
+sum a+b is fixed, and tan(a)tan(b) is
+maximal when a=b. At the bisector the
+threshold agrees with the previous sharp
+determinant cone criterion. Thus that
+worst-case cone threshold also governs
+identifiability from the complete law.
+
+The result is about the signed phase in the
+stated conditional carrier and program model.
+The physical port still has to supply the
+coherent native settings, a matched program
+readout and a certified center or cone.
