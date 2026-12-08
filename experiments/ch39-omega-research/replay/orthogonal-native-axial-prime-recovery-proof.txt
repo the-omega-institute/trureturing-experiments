@@ -1,0 +1,182 @@
+Recovering six prime weights from guarded axial observations
+
+Write a quaternion in coordinates (1,i,j,k). The readout P
+retains its first two signed coordinates. A gate s consists of
+two octant rotors whose six imaginary signs are in order
+(2,3,5;7,11,13). Use the exact guard <x,g_s x>=1/2 and one
+first-harmonic offset sample of the native address. For this
+document allow the leading coefficient vector b to be unknown.
+The input law has the expansion
+
+    Pr_T(s)=2^(-6)(1+a_T b dot s)+O(e_T).
+
+For the book's RH model b_p=-2 log(p)/(pi sqrt(p)),
+a_T=T/(2 pi N(T)), and e_T=log^2(3T)/N(T). One and two repeated
+uses of s have the same guard, and g_s^2=g_{-s}. For any fixed
+normal let M be the number of jointly available guarded gates.
+The guard set is complement invariant, so its first-order
+normalization vanishes. Let S_y be the vector sum of signs
+in the cell with projected endpoint y. The difference of the
+conditional one-use and two-use probabilities is
+
+    mu_1(y)-mu_2(y) = (2 a_T/M) S_y dot b + O(e_T).
+
+The rows S_y are therefore the exact linear observations of b
+at first order. Replicated accepted draws estimate these
+probability differences without observing the sampled address.
+
+1. A structural kernel on the Hurwitz grid.
+
+The transverse coordinates of a signed Hurwitz unit x are zero,
+a coordinate-axis vector, or a diagonal vector. Thus there is a
+signed coordinate reflection F in the j,k plane fixing its
+transverse vector. Extend it by fixing 1 and i. This F fixes x
+and P, and it reverses orientation on the imaginary space,
+so it is a quaternion anti-automorphism. It sends the entire
+continuous pulse of (L,R) to the pulse of
+
+    (F(R^(-1)),F(L^(-1))).
+
+The two rotors are again literal octant rotors. The same change
+of addresses preserves the guard because F is orthogonal.
+It sends the position-i signs (s_2,s_7) to (-s_7,-s_2).
+Consequently the signed sum s_2+s_7 cancels in every cell of
+every projected history from x. The vector e_2+e_7 is in the
+first-order kernel even if the whole signed axial curve is read.
+The same symmetry applies to a whole random word starting at x
+by applying the same transformation to each address. The
+argument concerns observation with this axis and an
+address-independent policy, or one invariant under this
+transformation. It also works for repetitions of the same
+retained address.
+
+For endpoint readings on all 24 Hurwitz starts the rank is
+exactly five. Each start contributes rank at most two. The
+three starts 1, (1+i+j+k)/2 and (1+i+j-k)/2 attain rank five.
+The replay checks the single-start ranks and this joint rank.
+In particular three endpoint starts are necessary to recover
+the five accessible directions. Their kernel is exactly the
+span of e_2+e_7.
+
+2. Single-start recovery in the regular arc-body belt.
+
+Set x=(a,-a,-a,b_0) with a>0, 3a^2+b_0^2=1, and rational
+t=b_0/a in the interval 0<t<=1/4. The subscript distinguishes the
+last normal coordinate from the six-vector b. For every such
+t the exact half-overlap gate set consists of
+
+    2, 13, 21, 25, 28, 31, 32, 35, 38, 42, 50, 61
+
+in the zero-based native catalogue. To verify the claim
+evaluate the unnormalized guard polynomial
+2<x,g_s x>-|x|^2 for x=(1,-1,-1,t). The twelve listed gates
+give the zero polynomial. The remaining polynomials, with
+positive multiplicities recorded by the replay, are
+
+    1-4t-t^2, 2-2t^2, 1+4t-t^2, -4-4t, -3-t^2,
+    -5+t^2, -4+4t, -6-2t^2, 3+t^2.
+
+The only root in the specified real interval is sqrt(5)-2,
+which is irrational. Each of the twelve accepted endpoint
+projections is a distinct ordered pair of affine forms in t,
+multiplied by a. Pairwise equality of those affine forms is
+possible only at t=0 or t=±1, as checked by exact coefficient
+comparison. Thus each accepted address has its own cell.
+The six sign rows for indexes (2,13,21,25,28,31) have determinant
+-128. All six leading coefficients are identifiable from the
+one-use and two-use endpoint laws of this single start.
+
+The specific rational unit x=(4,-4,-4,1)/7 has t=1/4. The
+distinct projected cells have minimum chord sqrt(2)/7. Errors
+of Euclidean norm strictly less than sqrt(2)/14 preserve each
+address decoding after the guard. An exact enumeration of
+primitive rational unit normals of denominator at most six
+gives rank at most five for every single-start endpoint table.
+Thus denominator seven is the first at which full rank can
+occur under the fixed projection and exact guard.
+
+Mount the body latitude axis along k and retain the registered
+readout plane (1,i). For every accepted gate in this family
+the natural trajectory has k coefficient
+
+    h(theta)=b_0 cos^2(theta)+b_0 sin^2(theta)/3
+             ± 2a cos(theta) sin(theta)/sqrt(3).
+
+It is a constant 2 b_0/3 plus a sinusoid in 2 theta of amplitude
+sqrt(b_0^2+3 a^2)/3=1/3. Hence |h(theta)| <= (1+2b_0)/3
+<= 3/7 throughout the full circle. Both one inverse pulse and
+two forward pulses therefore stay in the common regular normal
+belt |h|<1/sqrt(2). The body's inverse Gauss map supplies actual
+regular boundary trajectories for this entire gate experiment.
+The two-side endpoint guard can be tested on the normal, with
+local overlap 1/2 on each executed pulse. This mounting uses
+the known latitude axis of the body and the distinct signed
+normal projections used by the readout.
+
+With n accepted independent trials per use count, the finite
+inverse matrix gives coefficient error O(1/(a_T sqrt(n))) at
+fixed confidence, plus the deterministic O(e_T/a_T) error.
+Thus n of order log^2 T suffices for fixed accuracy. The
+finite common support and the quadratic relative entropy
+bound show the same lower order for separating fixed
+distinct local coefficient hypotheses in this model. Guard
+acceptance approaches 12/64. The geometry establishes the
+registered trajectories and the endpoint separation. The
+physical coupling of the RH-derived sample to the selected
+shared gate address is the input from the registered clock
+model.
+
+3. A finite tolerance for the denominator-seven mounting.
+
+At t=1/4 the minimum gap from 1/2 of a rejected gate's
+overlap is 1/98, obtained from the first guard polynomial.
+The replay certifies the gap across all 64 gates.
+Use a measured-overlap acceptance window of radius 1/196.
+Let the displaced unit start be x' at angular distance d
+from x, and let the overlap measurement error be at most
+epsilon_g. For each gate, with rotating-plane projector E,
+the endpoint overlap is 1-(3/2)||Ex||^2. On the unit sphere,
+
+    | ||E x'||^2 - ||E x||^2 | <= sin(d)   for 0<=d<=pi/2.
+
+Indeed the difference of the two rank-one projectors onto
+x' and x has nonzero eigenvalues plus and minus sin(d).
+Taking its trace against E bounds the absolute difference
+by sin(d). Thus if (3/2)sin(d)+epsilon_g<1/196, the window
+accepts exactly the twelve nominal addresses. Repeating the
+same gate leaves its true overlap unchanged at the next step.
+
+The endpoint displacement under either one or two uses is
+at most 2 sin(d/2) in the projected coordinates by orthogonality.
+An additional projected measurement error epsilon_P satisfying
+2 sin(d/2)+epsilon_P<sqrt(2)/14 preserves nearest-cell decoding.
+The same bound on geometric displacement along the circle
+keeps the trajectories in the regular belt when
+3/7+2 sin(d/2)<1/sqrt(2). These conditions preserve the
+accepted address table and the linear observations under
+finite calibrated errors.
+
+For the nominal family start, the minimum projected chord is
+sqrt(2) t/sqrt(3+t^2). The certificate subtracts 2t^2 from the
+unnormalized squared chord for every pair of the twelve endpoint
+cells. The resulting quadratic is nonnegative at both endpoints
+of [0,1/4] and at any interior minimum. Six pairs attain equality
+identically. The minimum rejected guard gap there is
+|1-4t-t^2|/[2(3+t^2)], because the other nonzero guard
+polynomials have absolute value at least one.
+
+When a single additive tolerance is required for both readings
+at the exact start, the two certified measurement radii are
+
+    r_P(t)= t/sqrt(2(3+t^2)),
+    r_g(t)= |1-4t-t^2|/[4(3+t^2)].
+
+The first is increasing. The second decreases to zero up to
+t=sqrt(5)-2 and then increases to 1/196 at t=1/4. Their minimum
+is largest at their unique intersection in (0,sqrt(5)-2).
+It is the root of 1-8t-10t^2+8t^3-7t^4=0 between 0.1108 and
+0.1109, where the common radius exceeds 0.045. This radius
+is the optimum of the two simultaneous label-recovery
+conditions over the real interval. Rational points on the ellipse
+3a^2+b_0^2=1 are dense by projection from the rational point
+(1/2,1/2), so rational normal mountings approach the optimum.

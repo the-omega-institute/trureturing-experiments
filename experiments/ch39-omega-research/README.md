@@ -2693,3 +2693,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-rh-inverse-bias-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-rh-inverse-bias-replay.py)
+
+## 从正则带的轴向读数恢复六个素数系数
+
+对 Hurwitz 格点上的带符号轴向观测给出反射核，并构造秩为六的正则带起点。
+
+- [证明](replay/orthogonal-native-axial-prime-recovery-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-axial-prime-recovery-replay.py)
