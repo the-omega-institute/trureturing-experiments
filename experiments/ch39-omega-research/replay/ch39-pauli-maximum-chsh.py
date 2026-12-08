@@ -447,6 +447,7 @@ def check_joint_character_readout():
     check_triangle_readout(signs)
     check_exact_readout_subsets(signs, extra)
     check_cyclic_readout_calibration(signs, extra)
+    check_cyclic_fixed_law_diameter(signs, extra)
 
 
 def check_readout_calibration(signs, extra):
@@ -693,6 +694,81 @@ def check_cyclic_readout_calibration(signs, extra):
             witnesses_checked += 1
     print(f"cyclic Pauli readout calibration: {rays_checked} rays and {witnesses_checked} witnesses, "
           "sharp factors 3/4 and 2")
+
+
+def check_cyclic_fixed_law_diameter(signs, extra):
+    """Replay the exact cyclic diameter with all three common laws prescribed."""
+    cells = coupling["CELLS"]
+    cuts = coupling["CUTS"]
+    uniform = (Fraction(1, 4),) * 4
+    label_blocks = [tuple(index for index, (i, j) in enumerate(cells)
+                          if (i, j, i ^ j)[axis] == label)
+                    for axis, label in product(range(3), range(4))]
+    cut_blocks = [tuple(index for index, (i, j) in enumerate(cells)
+                        if (i in cut, j in cut) == bin_labels)
+                  for cut in cuts for bin_labels in product((False, True), repeat=2)]
+    blocks = label_blocks + cut_blocks
+
+    def laws_of(entries):
+        return coupling["marginals"](tuple(entries[i:i + 4] for i in range(0, 16, 4)))
+
+    # Independent exact controls: neither the cut cells nor the individual atoms suffice alone.
+    outside = cut_blocks[0]
+    atom_limited = tuple(Fraction(i != 0, 12) for i, _ in cells)
+    cut_limited = tuple(Fraction(index not in outside, 12) for index in range(16))
+    mixed = tuple(Fraction(3, 5) * entry + Fraction(1, 40) for entry in cut_limited)
+    assert min(sum(atom_limited[index] for index in block) for block in cut_blocks) == Fraction(1, 6)
+    assert min(sum(laws_of(cut_limited), ())) == Fraction(1, 6)
+    assert min(sum(laws_of(mixed), ())) == Fraction(1, 5)
+    assert min(sum(mixed[index] for index in block) for block in cut_blocks) == Fraction(1, 10)
+
+    law_samples = {laws_of(entries) for entries in (atom_limited, cut_limited, mixed)}
+    law_samples.add((uniform,) * 3)
+    for count in range(1, 4):
+        for support in combinations_with_replacement(range(16), count):
+            law_samples.add(laws_of(tuple(Fraction(support.count(index), count) for index in range(16))))
+
+    directions_checked = 0
+    witnesses_checked = 0
+    for selected in ((0, 3, 4), (1, 2, 5)):
+        hidden = [signs[key] for index, key in enumerate(extra) if index not in selected]
+        for coefficients in product(range(-2, 3), repeat=3):
+            direction = tuple(sum(c * sign for c, sign in zip(coefficients, column))
+                              for column in zip(*hidden))
+            positive_sum = sum(max(entry, 0) for entry in direction)
+            for block in blocks:
+                assert 4 * sum(max(direction[index], 0) for index in block) == positive_sum
+                assert 4 * sum(max(-direction[index], 0) for index in block) == positive_sum
+            directions_checked += 1
+
+        split = hidden[0]
+        for laws in sorted(law_samples):
+            slacks = coupling["facet_slacks"](sum(laws, ()), 1)
+            cell_masses = tuple(slack / 2 for slack in slacks[12:])
+            diameter = 4 * min(*slacks[:12], *cell_masses)
+            original = sum(coupling["reconstruct"](*laws), ())
+            assert diameter == 4 * min(sum(original[index] for index in block) for block in blocks)
+
+            residual_mass = 1 - diameter
+            if residual_mass:
+                residual_laws = tuple(tuple((value - diameter / 4) / residual_mass for value in law)
+                                      for law in laws)
+                padding = tuple(residual_mass * entry
+                                for row in coupling["reconstruct"](*residual_laws) for entry in row)
+            else:
+                assert laws == (uniform,) * 3
+                padding = (Fraction(0),) * 16
+            left = tuple(pad + diameter * (sign == 1) / 8 for pad, sign in zip(padding, split))
+            right = tuple(pad + diameter * (sign == -1) / 8 for pad, sign in zip(padding, split))
+            assert all(entry >= 0 for entry in left + right)
+            assert laws_of(left) == laws_of(right) == laws
+            difference = tuple(a - b for a, b in zip(left, right))
+            assert all(sum(sign * value for sign, value in zip(signs[extra[k]], difference)) == 0
+                       for k in selected)
+            assert sum(map(abs, difference)) / 2 == diameter
+            witnesses_checked += 1
+    print(f"fixed-law cyclic Pauli diameter: {directions_checked} signed directions and "
+          f"{witnesses_checked} exact attaining pairs")
 
 
 def main():
