@@ -1,0 +1,36 @@
+Coherent returns from supplied prime-phase and Cayley-phase copies
+
+The phase-copy model in appendix-g-finite-li-phase-access.md supplies normalized qubits with a zero occurrence represented as a phase. Here the occurrence remains coherent and its label is inaccessible to the controller. The copies are its only mark-dependent input. All operator choices are independent of the actual mark, although a whole schedule may depend on a specified cutoff T and the desired prime-power coefficient h=log(p^r). The objective for exact coherent return is the norm of the difference between the two full joint outputs after multiplying the reference output by the target scalar. Fixed pure ancillary systems and mark-independent control are allowed. The full reference includes the program copies and flags.
+
+Let c(z)=(|0>+z|1>)/sqrt(2), |z|=1. With n>=1 copies, write p_z=sum_{k=0}^n b_k z^k |k>, with b_k=sqrt(binomial(n,k)/2^n) in the Dicke basis. A pair of fixed branch unitaries has a relative operator W, whose compression to this program subspace is a contraction. For the target scalar z, its squared full returned-state error is
+
+    2−2 Re[z^(-1) <p_z,W p_z>].
+
+The mean of Re[z^(-1)<p_z,W p_z>] on the circle is Re sum_{k=0}^{n−1} b_k b_{k+1} W_{k,k+1} and is at most b=sum_{k=0}^{n−1} b_k b_{k+1}. Hence the worst error is at least sqrt(2−2b). Equality is attained by a cyclic shift on the Dicke levels and one extra flag. The shift sends |k> to |k−1> for 1<=k<=n, |0> to the unused flag, and the flag to |n>. Its overlap on every input is exactly b z. This proves the exact minimax value for the full circle. It holds on all positive RH ordinates when z=e^(ih gamma), because the fixed-frequency Landau estimate at all nonzero integer harmonics of h gives a dense phase set by Weyl's criterion, and the error is continuous in z. In particular finite program copies alone never produce exact full-state return at those phases.
+
+The number b is positive and depends only on n. In the actual two-leg guarded controller one may substitute the known cyclic shift for the supplied spectral unitary, using its fixed finite spectral decomposition. Each branch is then independent of the input mark, because its block controls use only the fixed shift's eigenvalues. Both guarded overlaps and both crossed actual adjoints still follow from that controller. Taking the original phase-copy state as program gives the attenuated complex overlap b exp(ih gamma) exactly. Dividing the aggregate readout by b restores the signed height-normalized Landau coefficient. Even n=1 suffices for this calibrated complex overlap, with b=1/2 and a three-level cyclic permutation. This conclusion assumes supplied prime-phase qubits and coherent application of the fixed controlled permutation. The program states on the two branches need not return to a common ray, and the exact minimax bound quantifies this distinction.
+
+The n=1 permutation has a fixed native action on an auxiliary quaternion program. The marked gate 30030 conjugates by (1+i+j+k)/2 and cycles i to j to k to i, as in appendix-a-hopf-fiber-clocks.md. Assign the program levels |1>,|0>,|F> to i,j,k respectively. Restriction to their complex span gives the precise flag shift, and the scalar line 1 is fixed. Its conditional use in the purifier circuit still needs coherent routing of this auxiliary action. On the registered initial lift 1 the same address has overlap one, so the guarded carrier continues to use address 7.
+
+For an error estimate put p_k=b_k². The squared return error of the flag shift is sum_{k=0}^{n−1}(b_{k+1}−b_k)²+2p_0. Use
+
+    (b_{k+1}−b_k)² <= (p_{k+1}−p_k)²/(p_{k+1}+p_k)
+                       =(p_{k+1}+p_k)(n−2k−1)²/(n+1)².
+
+Summing and using the mean and variance of a fair binomial variable bounds the first sum by 2/(n+1). The error is O(n^(-1/2)). The exact b formula is stronger than this estimate.
+
+Cayley-phase qubits give a different resource law. For positive ordinate gamma, take the signed Cayley phase theta(gamma)=2 arctan(1/(2 gamma)) under RH. The target remains exp(ih gamma). If either convention in the source uses the opposite phase, conjugate the fixed Fourier convention. With n copies of c(exp(i theta(gamma))), uniform vanishing full returned-state error on the actual ordinates through T is possible by arbitrary fixed unitary control precisely when n/T^4 tends to infinity, in the usual sense of any sequence of increasing cutoffs and copy counts.
+
+For necessity compare two normalized program vectors v_x,v_y, including the same fixed ancilla. If a fixed relative unitary W has ||W v_t−e^(ih t)v_t||<=epsilon at both marks, then
+
+    |e^(ih x)−e^(ih y)| |<v_x,v_y>| <= 2 epsilon.
+
+This follows by evaluating <v_x,W v_y> using the approximation to W v_y and then to W* v_x. Choose x,y actual ordinates of size between T/2 and T with y−x tending to pi/|h|. Under RH the Littlewood counting remainder O(log T/log log T) and the Riemann–von Mangoldt main density give an ordinate within O(1/log log T) of any point in a fixed interior portion of [T/2,T]. Thus desired phases become antipodal. Since |theta'(gamma)|=4/(1+4 gamma²), the difference of their Cayley angles is O_h(T^(-2)). For n/T^4 bounded, their program overlap |cos((theta(x)−theta(y))/2)|^n stays bounded away from zero. Uniform return error therefore cannot vanish along such a subsequence. This lower bound includes all mark-independent native and auxiliary controls, even with coherent memory.
+
+For sufficiency put the n+1 Dicke levels into a program space of dimension L=n+2 and use the discrete Fourier basis labeled by phi_l=2 pi l/L. Take the Fourier convention that gives the probability weights
+
+    q_l(theta)=L^(-1) |sum_{k=0}^n b_k exp(i k(theta−phi_l))|².
+
+The distribution satisfies sum_l q_l(theta) exp(i phi_l)=b exp(i theta) exactly. Indeed the only terms surviving the finite Fourier sum are the adjacent pairs k−j=1, since L>n+1. Consequently its mean squared chord from exp(i theta) is 2−2b.
+
+On the known arc theta(T)<=theta<=theta(gamma_1), define g_T(theta)=exp(i h/(2 tan(theta/2))). Its derivative has magnitude O_h(T²) because gamma<=T. Extend its real phase affinely along the complementary arc to the original endpoint phase, then exponentiate. The complement length is at least pi, and this gives a periodic circle-valued Lipschitz function of constant O_h(T²). Use the fixed unitary W_T diagonal in the Fourier basis, with diagonal entries g_T(phi_l). Its output error on the actual program at theta has square sum_l q_l(theta)|g_T(phi_l)−g_T(theta)|². Circular distance is at most pi/2 times chord, so the norm error is O_h(T² sqrt(2−2b))=O_h(T²/sqrt(n)). Hence n/T^4→infinity suffices. As with the flag shift, this W_T can be used as the fixed spectral replacement in the two-legged comparison if its finite controlled implementation is supplied. The threshold is a copy count for pure programs and arbitrary mark-independent coherent processing. It makes no constant-time claim for the controlled Fourier-diagonal gate as the cutoff and program space increase.
