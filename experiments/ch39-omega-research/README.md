@@ -8,6 +8,8 @@
 
 实际 S 弧与外半圆在共同平面速率下逐点匹配双钟，会产生至少 $\pi/15$ 的带符号终点角差。允许独立调速后，两只钟、带符号终点和端点纤维静止可以同时匹配。共同回返到初始标架后可拼接实际原生纯化相位控制。 [共同速率障碍](replay/s-arc-outer-dual-clock-obstruction-proof.txt) · [独立计时构造](replay/s-arc-independent-speed-dual-clock-proof.txt) · [原生拼接与站点回放](replay/s-arc-literal-purifier-splice-replay.py)。
 
+标准 S 弧速率下的双钟轮廓有严格有理包围，且有限纤维峰值迫使两路速率比离开一。高度通过有界线性相互作用进入时，精确回返把相位限制为仿射延迟。仅给正 Cayley 副本时，固定容差的相干个体相位需四次方副本阶。 [有界双钟回放](replay/s-arc-bounded-independent-clock-replay.py) · [速率比下界](replay/s-arc-clock-speed-ratio-lower-bound.txt) · [谱作用量证明](replay/s-arc-spectral-exposure-rigidity-proof.txt) · [Cayley 副本证明](replay/s-arc-cayley-coherent-copy-budget-proof.txt)。
+
 在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。
