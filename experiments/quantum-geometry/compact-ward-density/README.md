@@ -590,3 +590,57 @@ The [compact conserved transverse trace-free pulse](#retarded-wave-at-fixed-dens
 These are model-level predictions conditional on separately conserved profiles, a shared phase reference, calibrated linear transfer, and the full second-moment measurement. They derive no matter interaction implementing the assigned profiles. This phase experiment differs from the [classical resolved recoil source](#resolving-opposite-orbital-recoil-at-two-elastic-vertices), associated with experiments PR #2022, and from the angle-conditioned actuator ensembles above: the equal additive means here coexist with a joint moment contrast in one fixed-charge coherent preparation. A classical stochastic model can reproduce these symmetrized moments, so the scan distinguishes the stated coherent and dephased response models under their premises, without by itself distinguishing every classical theory. Nonlinear Einstein and matter dynamics remain open.
 
 Run **`python3 ch39-fixed-charge-phase-moments.py`** from this directory. It has no external dependencies and checks the phase scans, gain reversal, the complex unequal-population fixture, zero transfer, pre-arrival coefficients, compressed spectral effects, and the same-charge joint exchange counterexample. The Lean issue records the independently checked matrix calculation and its repository review. The physical transfer remains an input. [Lean verification record](https://github.com/the-omega-institute/trureturing/issues/41628)
+
+## A conserved bound rotor source for fixed-charge phase variance
+
+Place two equal endpoint masses \(m\) at \(q_\pm(\theta)=\pm a(\cos\theta,\sin\theta,0)\) about a fixed center. On the rotor Hilbert space let \(L=-i\hbar\partial_\theta\), \(I=2ma^2\), and \(H=L^2/(2I)\). The endpoint and rod operators are invariant under a half-turn, which preserves the even angular-momentum sector used below. The Hamiltonian generates the rotation of every smooth angular multiplier \(F\) through \(\dot F=\{L,F'\}/(2I)\), where braces denote the anticommutator and the prime is an angular derivative. Use smooth periodic states as a common domain for these distributional source identities.
+
+### Local conservation with the rod
+
+For a spatial test function \(f\), write the mass and momentum pairings as
+\[
+\rho[f]=m\sum_{\sigma=\pm}f(q_\sigma),\qquad
+g_i[f]=\frac{m}{2I}\left\{L,\sum_{\sigma=\pm}q'_{\sigma i}f(q_\sigma)\right\}.
+\]
+The stress pairs with the same test function through
+\[
+\begin{split}
+\tau_{ij}[f]=\frac{m}{4I^2}\bigg\{L,\bigg\{L,\
+&\sum_{\sigma=\pm}q'_{\sigma i}q'_{\sigma j} f(q_\sigma)\\
+&-2 q_{+i}q_{+j}\int_0^1 f(q_-+2s q_+)\,ds\bigg\}\bigg\}.
+\end{split}
+\]
+The first term is the endpoint momentum flux, with the indicated ordering. The second is the constraint stress along the rod. Both tensors are symmetric in \(i,j\), and all spatial pairings sample the closed rotor disk. The chain rule gives \(\dot\rho[f]=\sum_j g_j[\partial_j f]\). Differentiating the multiplier in \(g_i[f]\) produces the endpoint flux and the radial acceleration term because \(q''_\sigma=-q_\sigma\). Use
+\[
+ f(q_+)-f(q_-)=2\sum_j q_{+j}\int_0^1(\partial_jf)(q_-+2s q_+)\,ds
+\]
+to turn the radial term into the bond flux. This proves \(\dot g_i[f]=\sum_j \tau_{ij}[\partial_j f]\). Testing the momentum equation with \(f=x\) in a neighborhood of the disk detects the missing bond term. Integrated over the disk the mass is \(2m\), the total momentum vanishes, and the axial angular momentum \(\int(xg_y-yg_x)\,d^3x\) equals \(L\).
+
+With \(x^0=c_{\rm light}t\), the effective source sets \(T^{00}=c_{\rm light}^2\rho\), \(T^{0i}=T^{i0}=c_{\rm light}g_i\), and \(T^{ij}=\tau_{ij}\). The two identities give \(\partial_\mu T^{\mu\nu}=0\) exactly for this prescribed tensor. Its energy density uses the leading rest-mass term. The ideal rod carries tension along the segment, where the assigned rest density vanishes. A material model would have to supply the rod energy and satisfy its corresponding local energy bounds. The rotor Hamiltonian conserves the mechanical energy of the stated effective system.
+
+### Axial transfer and the harmonics of a real readout
+
+Let \(Q_{ij}=\rho[x_i x_j]\) and take an observer on the normal to the rotor plane at distance \(R\). The two continuity identities give \(\tau_{ij}[1]=\ddot Q_{ij}/2\). At leading order in \(1/R\) the retarded kernel samples a common retarded time \(u=t-R/c_{\rm light}\) across the disk, including the rod. In particular the leading axial coefficient requires no expansion of an internal spatial phase in \(a\Omega/c_{\rm light}\). With no incident radiation and the convention \(R_{0x0y}=-\ddot h_{xy}^{\rm TT}/(2c_{\rm light}^2)\) for the outgoing wave, the leading cross strain and tide are
+\[
+ h_{xy}^{\rm TT}=\frac{2G}{Rc_{\rm light}^4}\ddot Q_{xy},\qquad
+ R_{0x0y}=-\frac{G}{Rc_{\rm light}^6}Q_{xy}^{(4)} .
+\]
+These are the on-axis coefficients of the retarded linearized source. The weak-field, low-speed model applies to the occupied and probed levels with \(|m_L|\hbar a/I\ll c_{\rm light}\), where \(m_L\) is the integer angular-momentum label. [Linearized retarded quadrupole and quantum transitions](https://arxiv.org/abs/1806.07471)
+
+The eigenstates \(|m_L\rangle\) have \(L=m_L\hbar\) and \(E_{m_L}=m_L^2\hbar^2/(2I)\). Since \(Q_{xy}=(I/2)\sin2\theta\), its matrix element \(\langle m_L|Q_{xy}|m_L+2\rangle=iI/4\) has angular frequency \(\Omega(m_L+1)\), where \(\Omega=2\hbar/I\). The \(0\) to \(2\) level gap is \(\hbar\Omega\). Direct integration at this transition gives \(-i\hbar^2/(4I)\) from each of the two stress terms, for total \(-i\hbar^2/(2I)\). The real tide at \(u=0\) includes the reverse transition as well. Normalize it by \(G I\Omega^4/(4Rc_{\rm light}^6)\). One can rephase the even angular basis by \(i^{m_L/2}\), so the normalized real readout has off-diagonal entries \((m_L+1)^4\) between \(m_L\) and \(m_L+2\), with the same entries in reverse. Using the same rephasing on both rotors preserves their relative branch phase.
+
+The two fixed centers can be displaced in the same plane, and their leading axial readings can be added with the same phase calibration. Use the prepared branches \(u_0=|0,2\rangle\) and \(v_0=|2,0\rangle\). They share exact total axial angular momentum \(2\hbar\) and rotor energy \(2\hbar^2/I\). The constraints \(m_L+n_L=2\) and \(m_L^2+n_L^2=4\) imply \(m_L n_L=0\), so these two branches span the joint sector. A product vector supported in that sector must be one of the branches. Otherwise both local factors have nonzero \(0\) and \(2\) components, and their product has unwanted amplitudes on \(|0,0\rangle\) and \(|2,2\rangle\). Thus within this exact sector a separable state with equal branch populations is the dephased mixture. The product of the coherent state's marginals instead puts half of its probability outside the sector.
+
+For \((u_0+e^{i\phi}v_0)/\sqrt2\) and its dephased mixture, the additive tide has zero mean. Compute its second moment on the full output of the two local real readouts. From \(|0\rangle\) a local tide accesses both \(|2\rangle\) and \(|-2\rangle\) at unit amplitude. From \(|2\rangle\) it accesses \(|0\rangle\) at unit amplitude and \(|4\rangle\) at amplitude \(3^4=81\). The shared output states from the two branches are \(|0,0\rangle\) and \(|2,2\rangle\). Their interference gives \(2\cos\phi\) in the normalized variance. The first-harmonic links of the full rotor include both \(0\leftrightarrow2\) and \(0\leftrightarrow-2\), so projecting the local tide onto \(\{|0\rangle,|2\rangle\}\) before computing the second moment removes a physical source contribution of this model.
+
+A real time smearing with weights \(1/2,1/4,1/4\) at offsets \(0,\pi/(3\Omega),-\pi/(3\Omega)\) has gain \((1+\cos(\nu\pi/(3\Omega)))/2\) at angular frequency \(\nu\). Divide by the gain \(3/4\) at \(\Omega\). The normalized smearing suppresses the third harmonic and retains both first-harmonic links. The resulting phase scan is
+
+| Source readout | Dephased variance | \(\phi=0\) | \(\phi=\pi\) | \(\phi=\pi/2\) | \(\phi=-\pi/2\) |
+|---|---:|---:|---:|---:|---:|
+| Unfiltered | \(6564\) | \(6566\) | \(6562\) | \(6564\) | \(6564\) |
+| Filtered | \(3\) | \(5\) | \(1\) | \(3\) | \(3\) |
+| Filtered, reversed recoil gain | \(3\) | \(1\) | \(5\) | \(3\) | \(3\) |
+
+Zero recoil gain leaves phase-independent variance \(3/2\) with the same smearing. The second moment here is the variance of a single time-smeared observable, including both transition directions. A detector would have to implement that observable with calibrated axes and phase. The diagonal response can include other noise, and the preparation and apparatus for its readout remain outside the source model. The model prescribes the fixed centers, instantaneous nonrelativistic constraint, and linearized response to free rotor evolution. Spatial compactness holds at every time, and the calculation describes a prepared oscillatory source. Preparation, gravitational backreaction, and a derivation of the coupling from the world operator remain open.
+
+Run **`python3 ch39-bound-rotor-radiation.py`** from this directory. The replay checks the distributional mass and momentum equalities against all planar monomials through degree six with rational Laurent coefficients. It independently verifies the axial matrix elements and computes the normalized variances by applying the full real readout to each branch.
