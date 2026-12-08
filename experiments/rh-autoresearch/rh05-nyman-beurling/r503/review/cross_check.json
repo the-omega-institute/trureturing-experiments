@@ -1,0 +1,69 @@
+{
+  "independent_parent_cotangent_terms": 2999,
+  "precision_bits": 40000,
+  "owner_json_sha256": "497cb536f0a0c38c145a674da1484076872187efeee9765694f3f8d75c843104",
+  "owner_narrower_corridor_valid": true,
+  "complete_source_serialization_and_analytic_radius_retained": true,
+  "checks": [
+    {
+      "source": "r502/actual256.json",
+      "all_return_offset_bounds_enclosed": true,
+      "strict_endpoint_F_signs": [
+        -1,
+        1
+      ],
+      "independent_pointwise_F_margin_lower_bounds": [
+        "[2.5107056542042842267443137579682318919590275736573e-86 +/- 4.31e-136]",
+        "[2.5104778485389480618555026827495157247304320575626e-86 +/- 4.58e-136]"
+      ],
+      "reported_sign_margins_are_conservative": true,
+      "source_window_coordinates": [
+        "[-0.07129305282093004318175775791907569766363 +/- 2.16e-42]",
+        "[-0.07129305282093004318175775791907569766363 +/- 2.16e-42]"
+      ],
+      "pointwise_directed_minimal_offset_width": "[7.0967632957596331987014134966733813937655255137403e-74 +/- 2.34e-124]"
+    },
+    {
+      "source": "r502/review/source256.json",
+      "all_return_offset_bounds_enclosed": true,
+      "strict_endpoint_F_signs": [
+        -1,
+        1
+      ],
+      "independent_pointwise_F_margin_lower_bounds": [
+        "[1.3916280573641954698264283884324000045034233143758e-86 +/- 3.38e-136]",
+        "[1.3915902182512361572071086264496826550077433539228e-86 +/- 4.95e-136]"
+      ],
+      "reported_sign_margins_are_conservative": true,
+      "source_window_coordinates": [
+        "[-0.07129305282093004318175775791907569766363 +/- 2.16e-42]",
+        "[-0.07129305282093004318175775791907569766363 +/- 2.16e-42]"
+      ],
+      "pointwise_directed_minimal_offset_width": "[3.9339690645536820742787118425937764709621563085920e-74 +/- 5.49e-125]"
+    }
+  ],
+  "interval_construction_trace": {
+    "same_raw_source_radius": "[9.1097259526028731360686468297281541809450376743363e-82 +/- 4.71e-132]",
+    "same_raw_C0_radius": "[2.7820236595054928282788476522036587558500934845392e-6771 +/- 1.17e-6821]",
+    "simple_rhs_radius": "[9.1097259722392469972595530421112420008901402462371e-82 +/- 1.51e-132]",
+    "after_derivative_ratio_division_radius": "[9.1098650272207450206618960329476389421340031621917e-82 +/- 2.21e-132]",
+    "independent_original_offset_width": "[3.9341492752497053621628742261630358079810633027414e-74 +/- 1.70e-124]",
+    "offset_width_without_derivative_division": "[3.9340892242546712352949575305980962611352906348739e-74 +/- 4.13e-124]",
+    "producer_algebra_same_raw_input_offset_width": "[3.9340291600818896793888868045974391502019942073689e-74 +/- 1.73e-124]",
+    "producer_algebra_same_raw_input_encloses_independent_point_bounds": true
+  },
+  "measured_width_difference": {
+    "independent_minus_owner_width": "[1.2011506486453098462684320281761430963531611651053e-78 +/- 3.00e-128]",
+    "relative_excess_over_owner": "[3.0532327030053677568775827704440077595719884320437e-5 +/- 3.44e-55]",
+    "ball_derivative_division_width_inflation": "[6.0050995034126867916695564939546845772667867524317e-79 +/- 3.90e-129]",
+    "equivalent_offset_algebra_width_inflation": "[6.0064172781555906070726000657110933296427504976045e-79 +/- 4.29e-129]",
+    "producer_final_dyadic_outward_padding": "[1.0295115178936057836277904346943377937216759162469e-84 +/- 2.46e-134]",
+    "explanation": "same source, parent and smooth center; broad-ball derivative-ratio division and equivalent offset algebra add outward rounding, while separate point endpoint bounds certify the smaller producer corridor"
+  },
+  "note_audit": {
+    "mathematical_conditions_preserved": true,
+    "endpoint_existence_requires_continuity_explicitly_stated": true,
+    "no_uniqueness_or_new_Farey_strip_claim": true,
+    "oracle_is_reasoning_reference_not_executable_verification": true
+  }
+}
