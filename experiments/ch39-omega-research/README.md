@@ -2419,3 +2419,12 @@ python3 ch39-heldout-schur-threshold.py
 - [行列式为一的平衡谱耦合](replay/native-balanced-spectral-lift-proof.txt)
 
 三个复算均使用 Python 3 和 mpmath。单回程复算还使用 SymPy。
+
+## 双钟谱耦合与相干相位副本
+
+带空模的平衡谱耦合可由保留纵坐标模型中的两个交换 Pauli 半脉冲实现。载体双钟行程为静止控制留下严格多于 2a 的时间。单个素数相位副本配合固定三循环，可精确读取带已知衰减的 Landau 重叠。若接口仅提供同一零点的纯 Cayley 相位副本，在完整回返目标下，一致误差趋零的门槛为 n/T⁴→∞。
+
+- [平衡谱耦合与时长证明](replay/s-arc-balanced-spectral-timing-proof.txt)及[区间复算](replay/s-arc-balanced-spectral-timing-replay.py)
+- [相干程序的精确最坏误差与副本门槛](replay/native-coherent-phase-program-proof.txt)
+
+运行时长复算需 Python 3 与 mpmath。
