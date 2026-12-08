@@ -543,3 +543,11 @@ For a real state $\rho$, keep its computational-basis diagonal and multiply the 
 For two rebits, use $(I_4+(X\otimes X\pm Y\otimes Y)/2)/4$ and read $Z\otimes Z$ after the beat. For three rebits, use $(I_8+Y\otimes Y\otimes (I_2\pm Z)/2)/8$ and read $I_2\otimes I_2\otimes Z$. Although $Y$ has imaginary entries, $Y\otimes Y$ is real. Each pair has identical input expectations for every product of real symmetric one-site observables. The listed output expectation has magnitude $c^2/(2+c^2)$ and opposite signs for the two states. At $c=0$ the full outputs coincide. At $c=1/2$ the expectation gap is $2/9$ in both examples.
 
 The replay verifies exact positive projector decompositions, all 9 and 27 real Pauli product expectations, and the trace-normalized outputs at 47 rational retentions in each dimension. The formalization request also tracks the sharp three-rebit bound on the full set of states with the same real local-product statistics as $I_8/8$. [State-space question](https://github.com/the-omega-institute/trureturing-books/issues/8449) · [Klein64 beat model](https://github.com/the-omega-institute/trureturing-books/issues/7381) · [Formalization request](https://github.com/the-omega-institute/trureturing-requests/issues/1822)
+
+### Single-site output disk with more rebits
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --output-disk
+~~~
+
+Extend the same matrix update to $k+1$ rebits and require every initial real local product expectation to agree with the maximally mixed state. For $m=2^k$ with $k\ge1$, the sharp radius of the real single-site Bloch disk is $c^2(m-2)/(4+c^2(m-2))$. The replay constructs a Wootters rank-two density matrix in one conditional block and the maximally mixed matrix in the other. It checks both signs, one rational rotation, and mixtures of each witness with the uniform state. The replay covers two through five rebits, includes a negative retention as an algebraic check, and recovers the three-rebit diameter $2/9$ at $c=1/2$. [Wootters, Eqs. (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [Formalization request #1825](https://github.com/the-omega-institute/trureturing-requests/issues/1825)
