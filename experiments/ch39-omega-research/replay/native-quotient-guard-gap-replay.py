@@ -334,13 +334,13 @@ def possible_sign_masks(threshold, local_factor=Fraction(23, 20)):
     general = 1 - 3*threshold
     mixed_discount = 2 * (local_factor - 1) * threshold
     denominator = lcm(general.denominator, mixed_discount.denominator)
-    ceiling = int(denominator * general)*context_count - int(denominator * mixed_discount)*mixed_count
-    score_real = denominator * real - ceiling[:, None, None] * np.eye(4, dtype=np.int64)
-    score_imag = denominator * imag
-    entry_bound = int(np.max(abs(score_real) + abs(score_imag)))
-    if 24 * entry_bound**4 >= 2**63:
-        score_real = score_real.astype(object)
-        score_imag = score_imag.astype(object)
+    entry_bound = denominator * (int(np.max(abs(real) + abs(imag)))
+                                 + 3 * int(context_count.max()))
+    dtype = object if 24 * entry_bound**4 >= 2**63 else np.int64
+    ceiling = (int(denominator * general) * context_count.astype(dtype)
+               - int(denominator * mixed_discount) * mixed_count.astype(dtype))
+    score_real = denominator * real.astype(dtype) - ceiling[:, None, None] * np.eye(4, dtype=dtype)
+    score_imag = denominator * imag.astype(dtype)
     excluded = np.ones(len(sign_patterns), dtype=bool)
     for size in range(1, 5):
         excluded &= determinants(score_real[:, :size, :size], score_imag[:, :size, :size]) > 0
@@ -386,7 +386,6 @@ def full_score_matrix(sign_mask, guards, shifts, weights, branch_weights, path, 
     shifts, weights, branch_weights = (np.asarray(row, dtype=np.int64)
                                        for row in (shifts, weights, branch_weights))
     assert (weights >= 0).all() and (branch_weights >= 0).all()
-    assert weights.sum() + branch_weights.sum() > 0
     signs = 2 * ((sign_mask >> np.arange(15)) & 1) - 1
     phase_branches, phase_scale = phase_rule
     local_threshold = threshold * local_factor
@@ -399,7 +398,11 @@ def full_score_matrix(sign_mask, guards, shifts, weights, branch_weights, path, 
     )
     assert max(abs(guards).flat) <= 1
     assert 0 < threshold <= 1 and 0 <= tolerance <= Fraction(1, 4)
-    assert 32 * denominator * (weight_mass + guard_mass + phase_mass) < 2**63
+    assert weight_mass + phase_mass > 0
+    use_bigints = 32 * denominator * (weight_mass + guard_mass + phase_mass) >= 2**63
+    dtype = object if use_bigints else np.int64
+    if use_bigints:
+        weights, shifts, branch_weights = (row.astype(object) for row in (weights, shifts, branch_weights))
     coefficients = denominator * (weights * signs + shifts @ guards)
     diagonal = (int(denominator * threshold) * (weights.sum() + branch_weights.sum())
                 + int(denominator * (local_threshold - threshold)) * (weights @ local)
@@ -407,15 +410,20 @@ def full_score_matrix(sign_mask, guards, shifts, weights, branch_weights, path, 
                 - int(denominator * 4 * tolerance) * abs(shifts).sum())
     for (edge, phase), weight in zip(path, branch_weights):
         constant, terms = phase_branches[edge][phase]
-        coefficients += (denominator // phase_scale) * weight * terms
+        coefficients += (denominator // phase_scale) * weight * terms.astype(dtype, copy=False)
         diagonal -= (denominator // phase_scale) * weight * constant
-    matrix_real = -np.einsum('i,ijk->jk', coefficients, pauli.real.astype(np.int64))
-    matrix_imag = -np.einsum('i,ijk->jk', coefficients, pauli.imag.astype(np.int64))
-    matrix_real += diagonal * np.eye(4, dtype=np.int64)
+    matrix_real = -(coefficients @ pauli.real.astype(np.int64).reshape(15, 16)).reshape(4, 4)
+    matrix_imag = -(coefficients @ pauli.imag.astype(np.int64).reshape(15, 16)).reshape(4, 4)
+    matrix_real += diagonal * np.eye(4, dtype=dtype)
     return matrix_real, matrix_imag
 
 
-def full_score_tree_matrices(sign_mask, guards, tree, path, threshold, tolerance, local_factor, phase_rule):
+def full_score_tree_matrices(sign_mask, guards, tree, path, threshold, tolerance, local_factor, phase_rule,
+                             verify_algebraic):
+    if tree == ['algebraic']:
+        assert verify_algebraic is not None
+        verify_algebraic(sign_mask, guards, path)
+        return
     if len(tree) == 3:
         yield full_score_matrix(sign_mask, guards, *tree, path, threshold, tolerance, local_factor, phase_rule)
         return
@@ -424,17 +432,17 @@ def full_score_tree_matrices(sign_mask, guards, tree, path, threshold, tolerance
     assert 0 <= edge < len(phase_rule[0]) and len(branches) == 6
     for phase, branch in enumerate(branches):
         yield from full_score_tree_matrices(sign_mask, guards, branch, [*path, (edge, phase)],
-                                            threshold, tolerance, local_factor, phase_rule)
+                                            threshold, tolerance, local_factor, phase_rule, verify_algebraic)
 
 
 def verify_full_score(filename, threshold, tolerance, sign_count, *, local_factor=Fraction(23, 20),
-                      root_upper=Fraction(7, 4)):
+                      root_upper=Fraction(7, 4), weight_precision=precision, verify_algebraic=None):
     assert 1 <= local_factor and 3 * local_factor**2 < 4
     phase_rule = rational_phase_branches(root_upper)
     possible_masks = possible_sign_masks(threshold, local_factor)
     assert len(possible_masks) == sign_count
     certificate = json.loads(Path(__file__).with_name(filename).read_text())
-    assert certificate['precision'] == precision
+    assert certificate['precision'] == weight_precision
     assert [tuple(triple) for triple, _, _ in certificate['triples']] == representatives
     for triple, root_witnesses, branched_witnesses in certificate['triples']:
         guards = np.vstack([trigram_coefficients(*letters[index]) for index in triple])
@@ -450,14 +458,17 @@ def verify_full_score(filename, threshold, tolerance, sign_count, *, local_facto
             assert selected in possible_masks
             covered |= possible_masks == selected
             matrices.extend(full_score_tree_matrices(selected, guards, tree, [], threshold, tolerance,
-                                                     local_factor, phase_rule))
+                                                     local_factor, phase_rule, verify_algebraic))
         assert covered.all()
         matrix_real, matrix_imag = np.array(matrices).transpose(1, 0, 2, 3)
         for size in range(1, 5):
             assert (determinants(matrix_real[:, :size, :size].astype(object),
                                  matrix_imag[:, :size, :size].astype(object)) > 0).all()
-    print(f'PASS. Full phase branches exclude six-phase score {threshold}, '
-          f'with {tolerance} guard tolerance per quadrature.')
+    if verify_algebraic is None:
+        print(f'PASS. Full phase branches exclude six-phase score {threshold}, '
+              f'with {tolerance} guard tolerance per quadrature.')
+    else:
+        print(f'PASS. Integer leaves and algebraic leaves cover all {sign_count} surviving sign masks.')
 
 
 verify_full_score('native-quotient-full-score-duals.json', Fraction(13, 50), Fraction(1, 300), 6976)
@@ -468,3 +479,7 @@ verify_full_score('native-quotient-full-score-26-125-duals.json', Fraction(26, 1
 verify_full_score('native-quotient-full-score-207-1000-duals.json', Fraction(207, 1000), Fraction(1, 10_000), 20608)
 verify_full_score('native-quotient-full-score-103-500-duals.json', Fraction(103, 500), Fraction(1, 200_000), 24640,
                   local_factor=Fraction(11547, 10_000), root_upper=Fraction(1351, 780))
+verify_full_score('native-quotient-full-score-205943-1000000-duals.json',
+                  Fraction(205943, 10**6), Fraction(1, 250_000_000), 24640,
+                  local_factor=Fraction(1154700538, 10**9), root_upper=Fraction(18817, 10864),
+                  weight_precision=10**9)
