@@ -1,0 +1,104 @@
+Shortest guarded preparation in the regular normal graph
+
+Use the canonical normal transport in Experiments #2182. Start at
+the registered normal 1, and let i point along the tangent projection
+of the body axis. Assume the starting axial height satisfies |h₀|≤1/5.
+The regular Hurwitz vertex set is the 24 binary tetrahedral units with
+i and −i removed. The other vertices have axial height at most 3/5,
+since K=h₀·1+sqrt(1−h₀²)i. Positive spherical interpolation along a
+guarded π/3 edge multiplies this bound by at most sec(π/6). Thus every
+edge in the reduced graph lies in the regular belt. The removed
+vertices have absolute axial height sqrt(1−h₀²)>1/sqrt(2).
+
+The overlap guard is 1/2. At a vertex x, each permitted next vertex
+is x u_j, with u_j=(1±i±j±k)/2. Number the eight triples of signs
+with + first and the k sign changing fastest. The canonical parallel
+transport of the minor edge has left and inverse-right factors
+x b_j conj(x) and b_j, where b_j is the principal square root of u_j.
+In particular b_j=(3±i±j±k)/(2 sqrt(3)). A closed edge word based at
+1 has tangent holonomy conjugation by the inverse of the chronological
+product of the b_j. One can track that product by multiplying the
+integer numerators 3±i±j±k and retaining primitive coordinates up
+to sign. For the enumeration, a state consists of the exact current
+Hurwitz vertex and this normalized integer tuple. Proportional
+tuples give the same transport and all future transitions depend
+only on that state. Breadth-first search therefore gives shortest
+lengths even with repeated intermediate vertices.
+
+A common preparation for both arms acts by conjugation on
+real symmetric tangent effects. Universal scalarization is the
+map M↦tr(M)I/3. It implies two zero moments for any law of
+preparations, even when it uses no symmetry in its random choices.
+These moments are the normalized traces of the preparation map
+on the trace-zero diagonal and off-diagonal symmetric spaces.
+For a rotation R, put c=(tr R−1)/2 and d=sum_i R_ii². The two
+moments are ((d−1)/2,(2c+4c²−d)/3), as in #2182.
+
+To certify the lower bound, enumerate the larger full 24-vertex
+graph through depth four. There are five two-moment values for
+returned holonomies. For each one the off-diagonal moment y and
+diagonal moment x satisfy
+
+    y−(113/144)x ≥ 8789/314928.
+
+The replay lists the five rational moment pairs and checks this
+inequality. Since the origin lies outside this half-plane, a law
+supported on at most four arcs cannot achieve universal scalarization,
+even in the larger graph.
+
+For attainment in the regular graph, let D be the eight oriented
+signed permutations of i,j,k preserving the line of i. Conjugate
+each returned word by a uniformly drawn element of D by relabeling
+its normal vertices. The reduced graph is invariant under these
+relabelings, including when the body starting height is nonzero.
+The real symmetric trace-zero space splits into the diagonal
+directions diag(2,−1,−1) and diag(0,1,−1), the jk symmetric direction,
+and the two-dimensional span of ij and ik symmetric directions.
+An averaged conjugation acts as a scalar on each of these four
+components. The diagonal sign subgroup separates the off-diagonal
+directions, and interchange of j,k equates the ij and ik coefficients
+and diagonalizes the trace-zero diagonal plane. In the identity
+direction the eigenvalue is always one.
+
+Choose among these chronological words before drawing the relabeling.
+
+    word              probability
+    empty             23377/252096
+    (0,1,3,2)         2025/6464
+    (0,0,1,3,3)       37/606
+    (0,0,3,2,6)       5319/42016
+    (0,0,3,7,3)       17073/42016
+
+The replay checks each word stays in the regular graph, closes at
+1, and has overlap 1/2 along every edge. It computes the actual
+tangent rotation and the exact conjugation average on every
+basis direction of real symmetric matrices. All six directions
+give tr(M)I/3. The maximum preparation length is five arcs,
+attaining the global maximum-length bound in this guarded graph.
+
+These probabilities have mean preparation count 266155/63024.
+Within laws of maximum length five in the regular graph this mean
+is optimal. Denote the four normalized traces on the D components
+by a,b,c,d. A rational dual certificate checked by enumerating
+each returned state of length at most five is
+
+    length ≥ 266155/63024
+             +(439351/126048)a+(12691/5252)b
+             −(108935/42016)c−(9890/1313)d.
+
+The right side agrees with the length on the five support words.
+For a universal averaging law all four moment means are zero, so
+the inequality gives the claimed lower bound in this length class.
+The certificate also applies before relabeling, by symmetry of the
+moment traces.
+
+Combining the five-arc preparation with the three-arc matched
+reference gives eight auxiliary arcs per arm. On the compact
+regular belt, the inverse Gauss metric bounds the body length
+of each arc by π/(3 sqrt(2)). The auxiliary bound becomes
+8π/(3 sqrt(2)), with the corresponding elapsed charge at common
+actual speed. Preparation is identical across the arms. The
+reference triangles are reflection-paired at every clock prefix.
+The main short-path comparison still uses its own matched clocks
+and signed readout hypotheses. The result concerns canonical
+normal transport on the stated guarded graph.
