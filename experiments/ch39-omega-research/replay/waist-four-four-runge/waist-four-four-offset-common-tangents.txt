@@ -1,0 +1,92 @@
+Tangent directions in the common Gaussian control divisors
+
+For the 4+4 control image over Q(i), take the points P=(i,i)
+and Q=(−i,i). The fixed divisors over those points have local
+coefficients equal to the smaller of the two control orders on
+each normalized branch. Each distinct closed point of the tangent
+cone gives a disjoint nonempty support of the corresponding fixed
+divisor on the normalization. To see this, pull the ideal of the
+plane point back to the normalization, where it is invertible.
+The lifted map to the blow-up is proper and maps onto the strict
+transform. Each point of the tangent cone in the exceptional
+line therefore has a nonempty inverse image. Distinct points
+have disjoint inverse images.
+
+The exact replay computes each initial homogeneous form over Q(i).
+Let F be its affine slope polynomial and let N=F conjugate(F).
+Every distinct irreducible factor of N over Q contains a root
+of F. If a root is first found in conjugate(F), apply conjugation
+and use the rationality of the factor. Select one irreducible
+factor over Q(i) of F for each such rational factor. Their supports
+on the normalized blow-up are disjoint. An infinite tangent
+direction, if present, gives a further support. This lower bound
+works even when some tangent directions occur with multiplicity.
+
+For each support choose a nonconstant function over Q(i) with poles
+confined to that support. The two Gaussian bases in the signed
+gcd proof show that, after fixed scaling, these values are integral
+outside the Gaussian gcd ideal of the corresponding orientation.
+At a Gaussian prime, at most one function can escape its uniform
+local bound. For each pair use an integer polynomial relation
+over Q(i) whose coefficient at the top bidegree is nonzero, as in
+the rational one-arm proof. A rational odd prime of this gcd norm
+contributes only one Gaussian prime: primitive input coordinates
+prevent both conjugate primes from dividing an input factor. At
+the ramified prime over two the denominator valuation is uniformly
+bounded by primitivity. Both embeddings are bounded on the real
+rational locus because all poles and their conjugates are nonreal.
+
+Let k_same and k_opp be the available support counts at P and Q.
+The opposite point Q is the conjugate of the point used in the
+opposite Gaussian gcd proof, so it gives the same norm G_+.
+If G has at most k_same−1 distinct odd prime factors, one function
+for the equal orientation has bounded absolute height. The same
+criterion uses K=g/G with k_opp−1 in the opposite orientation.
+The functions have finite fibres, so either criterion gives
+effective finite enumeration. The two norms have disjoint odd
+prime sets. In particular, at most k_same+k_opp−1 distinct odd
+prime factors of g suffice without specifying their orientations.
+
+The complete characteristic-zero census gives support lower
+bounds (3,5) on 16 components and (5,3) on the other 16. All 32
+therefore admit effective finite enumeration with up to seven
+distinct odd primes in g. The prime powers and both residual
+arm norms can be arbitrary.
+
+On row one the repeated quadratic slope orbit at each orientation
+has another repeated linear slope after the first blow-up. In the
+first chart its strict equation has homogeneous parts Q_j(w,v).
+Write Q_2=c(w−beta v)². Substituting w=v(beta+z) and dividing by
+v² gives constant part c z². The replay checks Q_3(beta,1)=0.
+The next tangent equation in z and v has affine coefficients c,
+the slope derivative of Q_3 at (beta,1), and Q_4(beta,1).
+It is irreducible quadratic over the quartic slope field in the
+equal orientation and has two distinct linear factors in the
+opposite orientation. Thus the latter has at least six disjoint
+supports on this row. The cutoff on g rises to eight distinct odd
+primes for this representative. The replay takes 1 --repeat-check.
+
+Local exclusions from the initial homogeneous form
+
+For an odd split prime p, fix a residue rho of i in F_p and its
+Hensel lift to Q_p. Suppose a rational control pair specializes
+to (rho,rho) or (−rho,rho). The Gaussian norm divisibility makes
+both denominators units. Expand the integral control equation at
+the corresponding lifted point. Every term below its first
+nonzero homogeneous form F is identically zero over Q_p. Both
+translated coordinates are divisible by p. Their minimum
+valuation e is finite, since a rational number cannot equal the
+Hensel lift of i. Divide the equation by p^(e deg F) and reduce
+modulo p. The resulting nonzero projective pair of translated
+leading residues must be a root of F modulo p. The affine slope
+test includes the infinite slope by checking the leading
+coefficient. Thus a residue of i with no projective root excludes
+that common-control tube for all positive powers of p.
+
+For row one the exact scan through 257 excludes 19 labelled roots
+in the equal orientation and 16 in the opposite orientation.
+Both orientations at both Gaussian roots are excluded for 89 and
+137, so these primes cannot divide g on this representative.
+If 37 divides g, the remaining tubes both have t=6 modulo 37.
+If 241 divides g, they both have t=64 modulo 241. The replay is
+waist-four-four-offset-common-tangents.py 1 --prime-limit 257.
