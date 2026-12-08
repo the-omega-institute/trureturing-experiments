@@ -1,0 +1,27 @@
+{
+  "scope": "supporting exact/directed checks; not Lean acceptance",
+  "hypothesis": "complete physical paired Green error has bounded normalized slope",
+  "conditions": "original complete kernel and smooth reconstruction; b>=1000, d=2b+-1, y>=4",
+  "physical_derivative_cap": "3/(2*y^2)",
+  "physical_covariant_derivative_cap": "abs(eprime-ell*e)<4/(5*y^2)",
+  "chart_error": "(q+r*u)^3*e(y(u))",
+  "original_B": "(1/(y+1/b)+1/(y+2/d))/(q+r*u)^2+3*r/(q+r*u)",
+  "normalized_weighted_cap": "Qmax/Y^2 on y in[Y-1,Y+1], Y>=64",
+  "all_infinity_tails_preserved": true,
+  "same_height_and_chart": true,
+  "other_real_box_endpoint_covariance_budgets_deleted": false,
+  "uniqueness_claimed": false,
+  "kernel_verification_claimed": false,
+  "supporting_assertions": 1793,
+  "actual_original_chart": {
+    "r504_sha256": "ce7e6c694947228616f6cb55472d37b3af054ed23079359070d70bf6731079b2",
+    "same_chart_determinant": 1,
+    "same_corridor_width": "[3.9340291601848408311782473829602181936714279867410503145901727636273175804042983468e-74 +/- 3.52e-158]",
+    "log10_Y": "[2631.6608419097181794656255330643283539227754913142 +/- 2.57e-47]",
+    "log10_normalized_physical_pair_cap": "[-3943.8241150479465161042353516539654643830598481534 +/- 4.19e-47]",
+    "log10_pair_cap_over_Astar": "[-7894.8191033582561707484075731737119258256583042235 +/- 5.14e-47]",
+    "log10_uniform_ratio_cap_3_over_Ycubed": "[-7894.5054044744348759595815712897299464591263450784 +/- 6.76e-47]",
+    "previous_complete_pointwise_error": "[4.8382773531823372674813063985955555619050e-5265 +/- 4.00e-5306]",
+    "previous_independent_chart_allowance": "[-1304.2269175136388680597764449151339914045411994406 +/- 2.85e-47]"
+  }
+}
