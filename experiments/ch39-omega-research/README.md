@@ -2449,3 +2449,11 @@ python3 ch39-heldout-schur-threshold.py
 - [四元数与条件校准复算](replay/orthogonal-short-arc-landau-replay.py)
 
 在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`，需要 SymPy。
+
+## 原生切向迹与带标记素数相位
+
+等时短弧取对称纬度后，交换二腿顺序的正向路径实现反向签名输运，并保留实际直角。普通右卦迹给出带符号的弦向读数。保留原始一阶谐波偏移时，奇次素数幂需要一次地址读取，偶次需要同一零点下两次独立重采样。配合条件几何标定，固定整数的相位均值给出尖锐高度截断的 Landau 读数。
+
+- [等时正向逆输运](replay/orthogonal-forward-only-echo-proof.txt)
+- [原生迹、素数幂读出和偏移误差界](replay/orthogonal-native-trace-landau-proof.txt)
+- [切向迹和偏移系数复算](replay/orthogonal-native-trace-landau-replay.py)，使用 Python 3 和 SymPy。

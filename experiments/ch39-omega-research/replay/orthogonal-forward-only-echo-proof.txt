@@ -1,0 +1,189 @@
+Forward-only coherent short-arc readout in a calibrated spin port
+
+Consider the clock-matched closed once- and twice-orthogonal short paths of
+orthogonal-short-arc-coherent-landau-echo-proof.txt. Use one oriented SU(2)
+spin port, and suppose the forward calls realize their intrinsic signed
+normal transports V=g2 and W=g3 in that port. Fix the regular shape, use short
+scale t, and write R=W V*, d=|R−1| and h=Im(R)·q for the directed closing chord
+q. The chord result gives d of order t² and h≥νd>0, after orienting q, for
+some fixed ν≤1. It also gives the exact identity Im(V)·q=0 for the once
+path. Conjugation by q fixes the scalar part and reverses the two
+imaginary directions perpendicular to q. Thus q V q*=V* exactly, and
+
+    W q V q* = R.
+
+Apply the fixed q* rotation, the once path, the fixed q rotation, and
+the twice path in that chronological order. Both path calls are ordinary
+forward calls. The identity persists in every based frame preserving q.
+
+There is a fallback if the orthogonality identity is unavailable but V
+is intrinsically close to one. The small-cap connection bound for a
+closed path of length and cap radius O(t) gives η=|V−1|=O(t²). Let i,j,k
+be three orthogonal unit imaginary quaternions in the port and write
+Ad_u(a)=u a u*. The three-call forward approximation of V* is
+
+    J(V) = Ad_k(V) Ad_j(V) Ad_i(V).
+
+Each conjugation uses an ordinary forward call and fixed spin rotations.
+Writing V=s+v, the sum of the three conjugates of V−1 is 3(s−1)−v. Its
+difference from V*−1 is 2(s−1)=−η². For three unit factors whose distances
+from one are η, the difference between their product and the sum of their
+increments plus one is at most 3η². Indeed each new increment multiplies a
+prefix whose distance from one is at most the previous count times η.
+Consequently |J(V)−V*|≤4η² and |W J(V)−R|≤4η².
+
+Carry out k0=floor(ν/(2d)) blocks on the same port. The ideal product P
+equals the realized product Q with the exact two-call blocks. With the
+three-call inverse approximation, the same error bound holds under
+conjugation preserving q between blocks, because the conjugate of V
+still has distance η from one. The product error is at most 4k0η²=O(t²).
+The drift estimate in the earlier echo proof gives Im(P)·q≥7ν²/32.
+The triangle inequality gives |P−1|≤ν/2, so Re(P)≥1−ν²/8. Either
+construction therefore gives, for sufficiently small t,
+
+    H = Im(Q)·q ≥ 7ν²/64,
+    a = Re(Q) ≥ 3/4.
+
+These bounds allow the forward rotations in each call to be specified up to
+scalar phases. Such phases multiply the total Q by a scalar common to the
+two branches of the circuit below. The bounds use its intrinsic SU(2)
+representative. The exact construction requires the perpendicular axis
+identity on that intrinsic V. The approximation requires small V and
+its reproducibility over the three calls in a block. An arbitrary right
+factor on the spin port can break both conditions.
+
+Route the whole block Q by a controlled swap of the measured data spin and
+an isomorphic dummy spin before it, followed by the inverse controlled swap.
+In the reference branch the action is I on data and Q on dummy. In the
+observed branch it is Q on data and I on dummy. Every forward route and
+Pauli rotation is applied in both branches, to whichever spin occupies the
+port. Initialize both spins in the maximally mixed state. Measure the data
+observable B=−i ρ(q), where ρ is the spin representation and the scalar i
+in this expression is the complex imaginary unit. B is a Hermitian
+involution. Jointly measure a path quadrature and multiply its outcome
+by the data outcome. The complex factor recovered by the two calibrated
+quadratures is
+
+    [Tr(B ρ(Q))/2] [Tr(ρ(Q)*)/2] = i H a.
+
+This follows by tracing the off-diagonal path block. The normalized trace
+on the data equals i times the signed chord component, and the dummy
+contributes the real part a. Choosing the path-quadrature signs to extract
+the real and imaginary parts after multiplying by −i makes the reference
+mean aH. If the independent auxiliary address-30030 slot is run on the
+observed branch with the supplied prime-phase copy c(z), the same calculation
+gives a measured complex factor i aH z/2. Thus the calibration of
+orthogonal-echo-conditional-landau-calibration-proof.txt applies with
+effective amplitude aH≥21ν²/256, provided the reference and phase shots
+reproduce that amplitude conditionally and use independent fresh outcomes.
+The orientation enters through the measured axis B. It requires no coherent
+reference-arm rotation about q.
+
+The exact circuit uses O(t^−2) ordinary forward path calls, one of each
+route per block. The fallback uses three once-path calls and one twice-path
+call per block. Both keep equal branch durations by using
+the same physical sequence on both branches and padding the phase-program
+slot. Its moving-path time at common bounded speed is O(t^−1). Fixed spin
+rotations between calls consume their own time, so this estimate applies
+to the path contribution. The port must carry either spin on each actual
+closed path with the same intrinsic transport. Locating that interchangeable
+port, its fixed spin rotations and controlled swaps in the literal address
+implementation, and fitting their durations, are separate source questions.
+
+The spatial half-turn about the chord gives a specific geometric candidate
+for replacing the q rotations. In the normal sphere, fix the plane of the
+start and end normals and negate its orthogonal complement. This preserves
+the normal geodesic lengths and, by covariance of the oriented normal
+connection, conjugates the two-leg loop by q. It gives a forward loop whose
+spin is exactly V*. In the strict matching regime its image on the actual
+body loses the once-orthogonal property and changes its physical arclength.
+
+To see this, use the short mounting notation with a<b for the limiting
+two-leg proportions, L²=a²+b², and F for the positive total meridional
+height change divided by t. The original first and second tangents have
+limiting meridional components 0 and F/b. Their chord components are a/L
+and b/L, and the chord has meridional component F/L. The spatial half-turn
+acts at leading order by keeping the chord component and negating its
+perpendicular component. Thus the new meridional components are
+
+    u = 2aF/L²,    v = 2bF/L²−F/b = F(b²−a²)/(bL²).
+
+Both are strictly between 0 and F/b and satisfy a u+b v=F. At the actual
+join the normal tangents are still orthogonal. With forward tangents the
+inverse-Gauss physical inner product tends to (λ²−μ²)u v>0, using the
+waist meridional and angular scales λ>μ from the mounting. With
+f(s)=sqrt(μ²+(λ²−μ²)s²), strict convexity on [0,F/b] gives
+
+    a f(u)+b f(v) < a f(0)+b f(F/b).
+
+These are the limiting reflected and original physical arclengths
+divided by t. Thus in the strict regime this half-turn realizes the inverse
+spin as additional normal motion, with an order-t reduction in path length.
+A construction constrained to the original actual right joins still needs
+a port rotation or another realization of the inverse. This obstruction
+concerns the stated spatial half-turn, with the original order of the two
+leg lengths.
+
+A latitude-symmetric family admits an exact forward inverse with an
+actual right join. Use the triple proportions (A,B,C)=(1,1,C), with C>4,
+and arrange the mounting so that the first and last normal heights are
+opposites. In the notation of the mounting proof this means taking
+
+    tan θ_t(C) = sin(t)/sin(Ct).
+
+On a fixed compact C-interval in (4,∞), this converges uniformly to
+tan θ=1/C. At that limiting angle F=2C/sqrt(1+C²)<2, whereas
+b=(C+2+sqrt(C(C−4)))/2≥3. The strict gap F<b gives the actual right
+pair with continuous choice of middle normal throughout the interval.
+Its physical arclength difference from the triple, taken as triple
+minus pair and divided by t, has the uniform limit
+
+    G(C)=g(C/sqrt(1+C²))+C g(1/sqrt(1+C²))
+         −b g(F/b),       g(s)=sqrt(μ²+(λ²−μ²)s²)−μ.
+
+This is the same inverse-Gauss limit as in the mounting proof, with
+the angle prescribed by the exact latitude symmetry. For C→∞ the limit
+of G(C) is g(1)>0. At C=4 put x=(λ²−μ²)/(17μ²)>0. Then
+
+    G(4)/μ = sqrt(1+16x)+4sqrt(1+x)−sqrt(9+64x)−2.
+
+This function is zero at x=0 and has negative derivative for x>0.
+For the latter, divide its derivative by 2 and multiply by sqrt(x+9/64).
+The resulting expression is
+
+    (1−(5/64)y)^(-1/2)+(1+(55/64)y)^(-1/2)−2,
+    y=1/(x+9/64).
+
+The sum of the first two terms is convex on [0,64/9]. Its endpoint
+values are 2 and 15/8, hence it is strictly below 2 at every y>0.
+Consequently choose fixed 4<C_low<C_high with G(C_low)<0<G(C_high).
+For each sufficiently small t, continuity and the uniform limiting
+length signs give C(t) in this interval with the exact matched arclength.
+The endpoints N0,N3 of this pair and triple satisfy K·(N0+N3)=0, where K
+is the latitude axis.
+
+Let M=(N0+N3)/|N0+N3| and let S be the ambient linear map v↦2(M·v)M−v.
+It interchanges N0 with N3 and sends K to −K. The body metric of the
+inverse Gauss map is invariant under this map, by the even latitude
+dependence and angular symmetry of its two scales. Reflect the pair
+and traverse the resulting route from N0 to N3, whose middle normal
+is S N'. Its two angles are b_t and a_t in that order. It has the same
+physical length and actual right join as the original. The two
+closed triangles lie in the same normal great two-sphere, spanned by
+N0,N',N3. The restriction of S to that three-dimensional ambient
+subspace has determinant +1. Thus the new closed triangle is the
+orientation-preserving image of the original with its traversal
+reversed, and its signed spherical area is the negative of the
+original. Both loops fix the same constant normal to that two-sphere
+in the tangent space. Their signed spin transports are inverses, with
+the lift near one fixed by the short scale.
+
+On this tuned family a block consisting of the swapped pair and the
+original three-leg route has exactly R without fixed spin rotations
+between the two ordinary forward calls. All legs and the common
+closing arcs are actual paths in the regular region, and the pair and
+triple inner routes have equal normal clocks and equal arclengths.
+The shape interval is compact and stays strictly in C>4, so the
+order-t² chord estimate and the count and motion bounds remain uniform.
+The circuit still needs an interchangeable spin port for the two
+forward calls and the separately calibrated joint readout.
