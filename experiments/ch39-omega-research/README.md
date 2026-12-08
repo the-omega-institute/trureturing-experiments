@@ -36,6 +36,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 允许两端局部泡利校准律含轴外权重时，一个双 Kraus 信道把每次单态输入的 Bell XOR 固定为所选轴。两条局部律给出的联合表上界为 $7/10$，实际差额为 $3/10$。使用固定边缘的尖锐单项上界，差额为 $2/5$。 [三条轴的精确复算](replay/ch39-hopf-holonomy-channel.md#局部律含轴外权重时的-bell-校准差额)
 
+固定单态输入，双比特 CPTP 信道的 Bell XOR 概率相对固定边缘尖锐上界的最大差额为 $3(1+\sqrt{129})/64$。四项 Kraus 构造取等，三条轴上的同一有理参数给出差额 $95/164$。 [取等构造和精确复算](replay/ch39-hopf-holonomy-channel.md#单态输入的最大-bell-校准差额)
+
 第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出) 允许两侧边缘不同时，可分输出存在的边界是 $\max p+\max r\le3/2$。[异边缘复算](replay/ch39-hopf-holonomy-channel.md#两侧泡利边缘不同时) · [指定 Bell 分布并重建联合表](replay/ch39-hopf-holonomy-channel.md#指定-bell-分布的可达性与联合表重建) · [固定边缘的最小 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最小-chsh-值) · [固定边缘的最大 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最大-chsh-值)
 
 在同一预制单态模型中，两组不等泡利边缘的实际最大 CHSH 值严格小于 $2$，逐轴独立取端点却会误判。两组误差容限都用总变差界精确复算。 [校准反例与误差界](replay/ch39-hopf-holonomy-channel.md#两侧边缘校准误差下的-chsh-判别)
