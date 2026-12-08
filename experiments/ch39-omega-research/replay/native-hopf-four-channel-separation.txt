@@ -1,0 +1,114 @@
+Separation of four directed Hopf readouts for the 64 native gates
+
+Use the gate and two-pass readout of the fixed-SHA fractran-faithful
+report in 20261208-144305. Write Q=Ad(q) for the input rotation,
+A=Ad(u_a), B=Ad(u_b), and let i,j,k be the laboratory coordinate
+axes. The signature of gate (a,b) is
+
+    (A Q B^(-1)i,  (Ai) dot Q(Bi)).
+
+The second reading uses A^(-2)=A and B^(-2)=B. It is the signed
+i component of the Hopf vector after applying the same gate again.
+This is a comparison of four exact mean coordinates. The timing
+requires the same reproducible input and same fixed gate in both
+applications.
+
+For a fixed left cyclic permutation P, the four choice of left
+rotor signs give all even diagonal sign changes of P. For a fixed
+right input axis j or k, B^(-1)i attains each orientation. Together
+these realize all eight sign vectors of the first three coordinates
+of the corresponding permuted column of Q. The two right rotors
+with the same B^(-1)i have opposite signs for Bi on the complementary
+axis. They supply both signs of the fourth coordinate independently.
+Thus the 64 signatures are the four signed orbits of the following
+nonnegative vectors, taking each listed permutation of the axes:
+
+    v_(+,l) = (|Q_kl|,|Q_il|,|Q_jl|,|Q_jm|),
+    v_(-,l) = (|Q_jl|,|Q_kl|,|Q_il|,|Q_km|),
+
+where l is j or k and m is the other axis. Within an orbit the
+minimum infinity distance is twice its smallest coordinate. Between
+two orbits the minimum infinity distance equals the infinity
+distance of their nonnegative representatives, by coordinatewise
+triangle inequality and identical sign selection. This remains true
+with a zero coordinate or coincident vectors, giving zero separation
+in those cases. It reduces a 2016-pair distance calculation to the
+smallest coordinate and six distances.
+
+Two rational input improvements follow from exact arithmetic. The
+input (8+11i−28j−20k)/37 gives infinity separation 561/1369.
+Addresses 2 and 7 attain it. An input with a larger margin is
+(7505+10413i−25155j−18135k)/33562. Its separation is
+125835840/281601961, attained by addresses 1 and 910. The replay
+checks all 64 signatures by actual bilateral multiplication and
+also verifies the four-orbit formula. At either input a uniform
+coordinate error strictly below half the separation is sufficient.
+A midpoint of a nearest pair makes the threshold sharp at that
+specific input.
+
+There is an exact optimum within a one-parameter rotation family.
+For 0≤a≤b, a²+b²=1/2, set
+
+    Q(a,b) = [ −1/√2   −a       −b    ]
+             [ −1/√2    a        b    ]
+             [   0       √2 b    −√2 a ].
+
+These columns are orthonormal with determinant one. For the pair
+v_(+,j),v_(-,k) the orbit separation is
+max((√2−1)b,b−a). The smallest coordinate among the orbits is a.
+If b≥3a, the full separation is therefore at most 2a≤1/√5.
+If b≤3a, b−a≤1/√5 by monotonicity under a²+b²=1/2, and
+(√2−1)b≤1−1/√2<1/√5. At b=3a, a=1/(2√5), the six orbit distances
+in units of 1/√5 are √2, (3√2−1)/2, 1, 1, (3√2−1)/2, √2,
+in lexicographic pair order for (+,j),(+,k),(−,j),(−,k).
+The within-orbit distance is also 1/√5. The family optimum is
+exactly 1/√5. Rational unit quaternions are dense on the unit sphere
+by rational stereographic parametrization, and the readout gap is
+continuous. Rational probes can therefore approach this gap.
+
+An integer interval replay proves the same upper bound globally.
+Multiplying an input quaternion on the left by a coordinate unit
+changes only the signs of output rows of Q. The orbit-gap formula is
+invariant under these sign changes. Choose the coordinate unit that
+moves a largest-magnitude input coordinate to its scalar coordinate.
+Scaling gives homogeneous coordinates (1,x,y,z) with x,y,z in
+[−1,1]. The rotation numerators are quadratic polynomials divided by
+1+x²+y²+z², so all inputs are covered by this single cube.
+
+The replay computes rigorous integer interval bounds for the six
+signed entries in the j and k columns of Q on each dyadic subcube.
+A candidate gap greater than 1/√5 requires every entry's absolute
+value to exceed 1/(2√5). Every pair of orbit representatives must
+have a coordinate whose absolute difference exceeds 1/√5. All
+comparisons to 1/√5 use squared integers and a positive lower bound
+on the common denominator. A box with no possible coordinate for
+one such pair is excluded. If a pair has a single possible high
+entry, that entry must exceed 3/(2√5), since the low entry already
+exceeds 1/(2√5).
+
+One further exclusion uses the orthogonality of the two columns.
+Suppose two forced high entries occur in one column. Their squared
+sum exceeds 9/10, so its third coordinate has magnitude less than
+1/√10. The other column's third coordinate has magnitude less than
+3/√10, since its first two entries each exceed 1/(2√5). The product
+on that third row has magnitude less than 3/10. Each of the products
+on the forced rows has magnitude greater than 3/20. If those two
+products have the same sign, their sum cannot be cancelled by the
+third. The replay uses this test on boxes where the two products
+have certified equal signs and the third has certified opposite
+sign. Every nonexcluded box is subdivided into eight. In total the
+replay visits 21769 boxes through depth seven and excludes every
+box. Therefore the largest real-input gap is 1/√5, attained at the
+displayed rotation. The supremum for rational unit inputs is 1/√5.
+
+Two scalar means on the same rational axis also distinguish all
+addresses. Keep the input (8+11i−28j−20k)/37, and take the common
+readout direction n=(−6,−1,18)/19. Use n dot h(Gq) and n dot h(G²q)
+where h(p)=pi conjugate(p). The exact replay gives 32 distinct values
+of the first read and 64 distinct pairs. The nearest pair is formed
+by addresses 6 and 2730 and its infinity distance is 3068/26011.
+The sharp common error radius for this exhibited pair of scalar
+means is 1534/26011. A single first-pass mean in any direction still
+identifies at most 32 addresses because the first full-vector
+functions have global twins. Two scalar means therefore suffice
+and are necessary in a protocol starting with one first-pass mean.
