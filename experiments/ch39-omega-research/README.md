@@ -2812,3 +2812,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-waist-preparation-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-waist-preparation-replay.py)
+
+## 原生地址共用完整时钟所需的四根轴
+
+复算四轴覆盖全部 64 个地址、单轴 24 个地址上限及均匀地址的最小标量时钟信息量。
+
+- [证明](replay/orthogonal-native-common-clock-axis-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-common-clock-axis-replay.py)

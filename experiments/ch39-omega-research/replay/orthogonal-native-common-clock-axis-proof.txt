@@ -1,0 +1,283 @@
+Four fixed axes are necessary and sufficient for common full clocks
+
+Use the 64 signed bilateral trigram gates in fixed registered
+normal coordinates. For each selected address permit an
+address-dependent start on its exact-half circle and a choice
+from a fixed menu of body axes. Require both six-pulse arms
+on all 64 addresses to share the same complete coordinate,
+proper, fixed-reference and reset clock histories. Use the
+canonical continuous literal circles in the regular
+inverse-Gauss belt, including a full turn, with monotone
+absolutely continuous progress within each pulse.
+
+One axis can serve at most 24 addresses in any such collection,
+and the bound is attained. Four axes are necessary and
+sufficient for all 64 addresses. This menu allows the start
+to be chosen after the address. A single mounting prepared
+before the draw has additional restrictions.
+
+The proper clock determines the latitude profile up to sign
+
+At exact half overlap the circle has normal radius
+r=1/sqrt(3) and center length a_*=sqrt(2/3). Two matched
+clock histories have the same unsigned progress as a
+function of coordinate time. Indeed the accumulated reset
+clock is a continuous strictly increasing function of
+unsigned progress on the consecutive 120-degree arcs. Thus
+on the first full turn of the retraced arms, with their
+own canonical forward angle conventions, equality of
+proper rates implies equality of the two squared body
+speed densities w²(φ) on the full angle circle. This
+uses subluminality and the proper-rate formula
+sqrt(1−w²(φ)·(dφ/dt)²). If the densities differ on an
+open arc, equality forces progress derivative zero almost
+everywhere during its crossing, contradicting absolute
+continuity. Stationary waits are allowed.
+
+For a signed latitude h(φ)=a+b cosφ+c sinφ, put
+Q=1−h² and P=Q/3−(h')². The inverse-Gauss speed satisfies
+
+    w² = 1/6 + P/(4Q²) − P/(sqrt(2) Q^(3/2)).
+
+This follows from the meridional inverse scale 1/sqrt(2),
+the transverse scale μ(h)=1/sqrt(2)−1/(2 sqrt(Q)), and
+the meridional normal derivative h'/sqrt(Q). The regular
+belt gives Q>1/2 on the real angle circle.
+
+For nonconstant h set z=exp(iφ) and
+h=a+u z+conj(u) z⁻¹ with u=(b−ic)/2. The two equations
+h=1 and h=−1 each have two finite nonzero distinct roots.
+Indeed u is nonzero, and the real inequalities
+|1−a|, |−1−a| > 2|u| give nonzero discriminants
+in these quadratic equations. The sets of roots are
+disjoint. At each simple root of Q the derivative of h
+with respect to φ is nonzero, so P there is nonzero.
+Consequently every branch of the continued w² has its
+leading singular term of order Q⁻² at that root. The
+term of order Q⁻³/² cannot cancel it.
+
+Consider two identical real speed profiles. Starting at
+a point of the unit circle, continue both analytic germs
+along a path in the complex punctured plane avoiding both
+finite root sets. If one has a root of Q absent in the
+other, continue into a sector approaching this root. One
+germ has the nonzero leading pole and the other is analytic
+there, contradicting uniqueness of continuation. Thus the
+root sets agree. This also excludes equality between a
+nonconstant h and a constant profile. When both latitudes
+are nonconstant, the quartics z²Q have the same four roots,
+so Q_1=d Q_2. The factor d is positive by evaluation on
+the unit circle. The z² coefficient gives u_1=±sqrt(d)u_2.
+The z coefficient gives a_1=±sqrt(d)a_2 with that same
+sign, also when both constants vanish. Hence
+h_1=±sqrt(d)h_2. Substituting into Q_1=d Q_2 gives d=1.
+For two constant latitudes the equality of speeds gives
+|h_1|=|h_2| since μ is positive and strictly decreasing
+in |h| on the belt. In all cases identical speeds are
+equivalent to latitude functions equal up to overall sign.
+
+Reduction to one scalar level of a rotated cube
+
+At an address G_s write F_s for its fixed two-plane and
+P_s for its rotating two-plane. With the common normal
+circle radius 1/sqrt(3), the latitude amplitude is
+||proj_(P_s) K||/sqrt(3) for unit body axis K, regardless
+of the chosen center or starting phase in that circle.
+Since the gate turns by 120 degrees in P_s,
+
+    ||proj_(P_s) K||²=(2/3)(1−K·G_s K).
+
+The six address bits are two sign triples σ,τ in {±1}³.
+Quaternion multiplication gives
+
+    K·G_s K = (1+σᵀ U τ)/4
+
+for a rotation U in SO(3), with the transpose convention
+fixed by the choice of coordinates for quaternion
+conjugation. For a given K the 64 terms σᵀ U τ have mean
+zero and variance 3, by the independent signs and
+||U||_F²=3. In particular they cannot all give the same
+amplitude. If several axes share a common full clock
+history, all addresses they cover must lie at one and
+the same numerical level t=σᵀ U τ for their respective U.
+
+Counting addresses at a level
+
+Group the eight τ into four antipodal pairs. At fixed τ
+let v=Uτ, of length sqrt(3). Reversing τ reverses v,
+giving the same count of σ at any fixed level. If all
+three coordinates of v are nonzero, absorb their signs
+into σ. The equal-weight subsets of three positive
+coordinates form an antichain. Such an antichain has at
+most three members. A size-three antichain consists of
+all the singletons or all the pairs, which forces all
+three magnitudes to be one and the level to be ±1.
+An incomparable singleton and pair have disjoint
+support, so equality of their weights occurs at level
+zero. At t=0, central symmetry implies an even count,
+therefore at most two with three nonzero coordinates.
+
+With two nonzero coordinates the level has at most
+two matches per τ except at zero with equal magnitudes,
+where there are four. Such a row has magnitudes
+(sqrt(3/2),sqrt(3/2),0), up to permutation. Among the
+four τ antipodal pairs at most one v pair can have these
+magnitudes, since dot products between two nonparallel
+vectors of this type have magnitudes 0 or 3/2, whereas
+different projective cube diagonals have absolute dot
+product 1 at length sqrt(3). With a single nonzero
+coordinate the level has four matches per τ at
+t=±sqrt(3), and zero at other levels. Only one v pair
+can have a single nonzero coordinate because distinct
+coordinate axes have dot product zero. Hence at t=0 or
+t=±sqrt(3) the total is at most 20. At levels outside
+{0,±sqrt(3),±1} it is at most 16.
+
+At t=1 the general bound is 24. We use the same bound
+for t=−1, which flips the parity of σ by changing σ
+to −σ. For a proper signed coordinate permutation U,
+the 24 choices at t=1 all have one address parity.
+Indeed σ differs from Uτ in exactly one sign, and
+the sign flips in U contribute a fixed parity factor.
+If U maps two different τ diagonals into cube diagonals,
+it is already a proper signed coordinate permutation.
+To prove this, choose oriented representatives with
+dot product +1. Proper signed coordinate permutations
+act freely on such ordered pairs. There are 24 pairs,
+one for each choice of a first direction and a second
+direction differing in one sign. Hence the action
+is transitive, and a proper rotation aligning both
+vectors is unique.
+
+Therefore for other U at most one antipodal row pair
+maps to a cube diagonal, contributing six addresses
+of the same parity. In a row with three nonzero
+coordinates and a repeated level at t=1 the equal
+subset weights must be in the same rank. The repeated
+value is the positive or negative magnitude of the
+remaining coordinate, since the two equal coordinates
+cancel. That magnitude must be one, forcing the equal
+ones also to be one by the length constraint. Thus all
+other rows that have two matches at level one must
+have exactly two nonzero coordinates. The larger
+positive magnitude minus the smaller is then one,
+and the sum of their squares is three. They are the
+golden ratio g=(1+sqrt(5))/2 and its reciprocal.
+The zero coordinate gives two sign choices of opposite
+parities for each τ. Two different projective row pairs
+with these magnitudes cannot have the same support.
+Their absolute dot product on that support would be
+0, 2, sqrt(5), or 3 depending on the allocation of
+signs and magnitudes, and must be 1. So there are at
+most three such row pairs.
+
+For a non-permutation U with no cube diagonal row,
+the count is at most 3·4+2=14. With a cube diagonal
+row it is at most 6+3·4=18, and the parity opposite
+to the cube diagonal row gets at most six addresses.
+In fact each of the other three row pairs supplies
+at most two addresses of either parity, whether it
+has two opposite-parity matches per τ, a single match,
+or none.
+
+The bounds in this count refer to all 64 ordered sign
+pairs. In particular, at t=1 a projective cube row
+contributes six addresses of one parity, a projective
+golden row contributes two of each parity, and an
+ordinary projective row contributes at most two to
+one parity. This uses that (σ,τ)↦(−σ,−τ) preserves
+the six-bit parity. The corresponding counts at t=−1
+are the same with the two parity columns swapped.
+
+Sharp axis count
+
+At levels other than ±1, three axes can cover at most
+three times 20, so they cannot reach 64. At t=±1, if
+at most one of the three rotations is a signed
+coordinate permutation, even 24+18+18 is short of 64.
+If all three are signed coordinate permutations, one
+of the two address parities is covered by at most
+one axis and is short of its 32 addresses. With
+exactly two signed coordinate permutations, their
+parities must be opposite to have any chance. They
+each cover 24 out of 32 in their parity. The third
+axis would have to supply at least eight of each
+parity, exceeding the 14 total with no cube diagonal
+row or the six minority addresses with one. This
+proves the lower bound of four axes.
+
+For the upper bound use the axes
+
+    1,   i,   (1+i)/sqrt(2),   i(1+i)/sqrt(2).
+
+At level one the first two reach the odd addresses
+and the last two the even addresses. In either pair
+the second conjugation flips both j and k relative
+to the first. For a fixed τ the only sign choice
+of the given parity excluded by the first is the
+complete opposite of its transformed τ. The sign
+flip makes that choice differ in one coordinate,
+so the second includes it. Each axis reaches 24
+addresses, proving the single-axis bound is sharp.
+
+On any chosen address-axis pair, the projections of
+K into F_s and P_s have squared lengths 2/3 and 1/3.
+Choose the circle center of length sqrt(2/3) in F_s
+perpendicular to the fixed projection, and the initial
+radial vector of length 1/sqrt(3) in P_s perpendicular
+to the rotating projection. This gives h(φ)=±sinφ/3.
+Every assignment is inside the regular belt. Their
+proper speed density is one even function, and the
+other normal clocks depend only on unsigned progress
+as in the full-clock construction. A common smooth
+angular timing gives the four matched histories for
+all addresses and both arms. The difference in carried
+tangent rotation remains the two-turn holonomy.
+
+The minimum information in the clocks at one fixed axis
+
+One axis can realize all the addresses when each paired
+trial is required to share its clocks only between its
+own two arms. For any fixed K and any address choose the
+center and initial radial vector perpendicular to the
+corresponding K projections as above, using any direction
+in the plane if the projection is zero. The resulting
+latitude has pure sine amplitude at most 1/sqrt(3), so
+the full circle remains in the belt and the two arms
+agree pointwise. Under one uniform schedule, these
+histories coincide between addresses precisely on the
+common scalar levels t for that K.
+
+Even with other admissible schedules, the two normal
+clock and proper-time records determine that level.
+Indeed the reset clock identifies the unsigned
+progress, and the ratio of proper to coordinate rates
+recovers w² at positive speed. Absolute continuity of
+the full turn and continuity of w provide its entire
+profile. The latitude amplitude then gives t.
+
+For a uniform address, the minimum of the mutual
+information between the address and the complete
+scalar clocks on one fixed axis is
+
+    3 − (3/4) log₂ 3 bits.
+
+For a signed coordinate permutation U the four levels
+3,1,−1,−3 have probabilities 1/8,3/8,3/8,1/8. The
+common schedule just described attains their entropy.
+For any other U the parity-resolved count gives at
+most 18 addresses at levels ±1 and at most 20 at any
+other level. Its level law is majorized by
+(5/16,5/16,5/16,1/16,0,...), yielding entropy at
+least 4−(15/16) log₂ 5 bits. This exceeds the stated
+minimum by the integer inequality 2^16·3^12>5^15.
+Any additional information in the clock record can
+only increase the mutual information.
+
+With the retained-zero address law from the project
+RH-normalized phase input, the 64 address probabilities
+tend to 1/64. Entropy continuity on the 64 outcomes
+makes the same value the asymptotic minimum, uniformly
+over fixed-axis choices, including a choice that
+depends on the height cutoff. This uses only the
+address-law convergence for the asymptotic statement.
