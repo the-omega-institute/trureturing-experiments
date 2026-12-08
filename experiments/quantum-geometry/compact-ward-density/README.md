@@ -869,3 +869,5 @@ The [rate-independent survival replay](rate-free-survival.md) constructs fixed-t
 The [post-transient survival replay](late-window-survival.md) compares adjacent loss increments at three holds in a validated decay window. It gives the sharp affine distance, identifies exact overlap geometries, and verifies the weak-rate measurement powers and the calibrated local survival bound.
 
 The [four-hold survival replay](four-hold-survival.md) gives a linear weak-rate contrast on any fixed short phase window, including late windows with exact three-hold overlap. It verifies a fourth-hold separation and inverse-square measurement scaling under affine readout with an interior noise floor.
+
+The [sharp late four-hold replay](sharp-four-hold.md) optimizes the normalized contrast, gives an exact relaxed fit under its positivity conditions, and realizes the optimal weak-rate coefficient with three physical spectral frequencies.
