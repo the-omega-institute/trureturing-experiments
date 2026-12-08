@@ -1,0 +1,106 @@
+Balanced reference error in the retained tangent readout
+
+Use the three-arc matched reference and real tangent preparations
+of the guarded short echo. The averaged response has a small
+physical signal when the main relative rotation G is close to I.
+Interchanging the two reference traversals keeps imperfections
+of their calibration from appearing as a constant readout offset.
+
+Fix one face-diagonal reference choice, and let U,V be the two
+actual reference operations on the tangent register. They need
+not be exact inverses. Draw an independent fair sign r. At r=+1,
+the two arm actions are U and G V. At r=−1 they are V and G U.
+Assume the same G in the two settings, and use the same law of
+common preparations and the same incoming state. With ReSym
+denoting the Hermitian symmetric part, the conditional mean
+operator for r times the measured X sign is
+
+    B(G;U,V) = (1/2) ReSym(U* G V − V* G U).
+
+This operator vanishes at G=I since U*V and V*U are adjoints.
+In particular
+
+    ||B(G;U,V)|| ≤ ||G−I||.
+
+The identity holds for each incoming spin state, before any
+averaging of the preparations. It needs a genuine interchange
+of U,V between the settings. The actual values of the reference
+rotation errors can be stable and unknown.
+
+Let U₀,V₀ be the ideal reference actions. If both operator errors
+are at most ε, subtract the zero-at-identity expressions for
+the nominal and actual B. The norm difference is at most
+2ε||G−I|| by the product inequality for unitaries. If each
+common preparation differs by at most ε from its ideal value,
+its conjugated B differs by at most another 2ε||G−I||. If
+the probabilities differ in total variation by at most δ,
+averaging contributes at most 2δ||G−I||. These bounds use
+real tangent matrices so the ideal preparation sends the
+symmetric effect to a scalar, and remain valid on their
+complexification. Multiplication by the independent face-axis
+sign, whose mean has magnitude at most one, preserves the bounds.
+Consequently the conditional signed mean stays within
+O((ε+δ)||G−I||) of the ideal scalar gain on each retained
+history. The same claim holds when the perturbation bounds
+are uniform conditional on the stored phase score.
+
+For the short branch oriented along its directed chord, the
+nominal signed gain is positive and comparable to ||G−I||.
+Write q_γ for a certified lower bound on this gain, of the
+same order. At fixed reference and preparation accuracy the
+new shift is bounded relative to q_γ, uniformly in the height.
+The clock drift estimate adds O(Δ_γ/γ) to that relative bound
+when all chosen ordinate magnitudes stay in a common window
+of width Δ_γ about the stored phase mark. Applying the stopped
+phase-first estimate in #2169, with common error bounds up
+to height T and a fixed width Δ, gives additional normalized
+bias bounded by
+
+    O((ε+δ) log T + Δ log²T/T).
+
+Thus the reference and preparation may be calibrated to
+o(1/log T) in this model. No exact invariance of those
+auxiliary rotations across heights is required. Each reference
+pair must still be swapped as full operators, and the
+preparation probabilities must be fresh at each reached history.
+
+If the two actual reference settings differ from an exact swap
+by at most σ in each operator, the resulting mean offset is
+O(σ) by the same product inequality. That term enters the
+phase-first bias divided by q_γ. This identifies which
+calibration error must be controlled on the smaller short-echo
+scale. The physical reflection of the matched reference gives
+equal metric clock prefixes. Operational access to the full
+swapped signed actions is a further premise of this error bound.
+
+Different short-echo actions in the two reference settings
+
+Keep the exact swap of U,V and the same incoming state and
+preparation law. Let the short-echo actions now be G₊ and G₋.
+Write Sym(X)=(X+X*)/2, Skew(X)=(X−X*)/2 and
+Ḡ=(G₊+G₋)/2, Δ=(G₊−G₋)/2. The signed effect is exactly
+
+    (1/2) Sym(U* G₊ V − V* G₋ U)
+      = Sym(U* Skew(Ḡ) V) + Sym(U* Sym(Δ) V).
+
+This follows by taking the adjoint inside the second term on
+the left. The common symmetric part and differential skew
+part cancel for every state, before the preparation average.
+The intended gain must still be present in Skew(Ḡ).
+
+If G₊ and G₋ are unitary, put D₊=G₊−I and D₋=G₋−I. Then
+Sym(G₊)−I=−D₊*D₊/2, with the same identity for G₋. Subtracting
+and factoring the difference of the products gives
+
+    ||Sym(Δ)|| ≤ (||D₊||+||D₋||) ||G₊−G₋|| / 4.
+
+Thus if both short actions remain O(q_γ) from identity, the
+differential term contributes O(||G₊−G₋||) after division by
+q_γ. Even an O(q_γ) difference gives only O(q_γ) normalized
+error from this term. Averaging preparations and multiplying
+by the bounded face-axis sign preserve the bound. In the
+special case G₋=G₊*, the whole signed effect vanishes since
+the average is Hermitian and the difference skew-Hermitian.
+The estimate controls setting dependence of the short echo.
+An imperfect swap of the reference actions still contributes
+the separate offset bounded above by O(σ).

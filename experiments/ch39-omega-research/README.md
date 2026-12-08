@@ -2554,3 +2554,11 @@ python3 ch39-heldout-schur-threshold.py
 - [最少准备弧数与正规图证书](replay/orthogonal-shortest-guarded-tangent-preparation-proof.txt) · [有理数复算](replay/orthogonal-shortest-guarded-tangent-preparation-replay.py)
 - [三弧参考的前缀钟匹配](replay/orthogonal-three-arc-matched-tangent-reference-proof.txt)
 - [赤道体弧长与区间对偶](replay/orthogonal-equatorial-guarded-arc-clock-proof.txt) · [区间复算](replay/orthogonal-equatorial-guarded-arc-clock-replay.py)，使用 Python 3 和 mpmath。
+
+## 单边校准与镜像匹配参考
+
+增加一个有理法向边校准及其逆后，原生双侧门可以编译切向准备和镜像参考。两种参考的恒定生成元轨迹逐点反射配对，度量钟前缀相同。连同制备每臂最多 40 脉冲。复算同时核验正规弧体的高度界和三个方向的有符号增益。
+
+- [单边校准、参考钟与切向增益](replay/orthogonal-single-calibrated-edge-proof.txt)
+- [守卫、运动轨迹与增益的精确复算](replay/orthogonal-single-calibrated-edge-replay.py)，使用 Python 3 标准库。
+- [参考互换与短回声扰动界](replay/orthogonal-balanced-reference-error-proof.txt)
