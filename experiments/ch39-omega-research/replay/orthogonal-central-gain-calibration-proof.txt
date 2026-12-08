@@ -1,0 +1,232 @@
+Unbiased calibration of the common complex gain in the signed phase readout
+
+Let a retained positive zero occurrence have ordinate gamma and
+let z=exp(i gamma log M) for a fixed integer M>1. Use the two
+same-clock central spin returns as the sign setting t=±1.
+They act by opposite scalars on the signed spin sector. When
+the two settings have common ancillary return, changing t
+multiplies the path overlap by t without changing the stated
+clock prefixes. The calibrated path X,Y measurements read the
+real and imaginary overlap, respectively.
+
+For each conditioned mark assume the signal slot has overlap
+a=g z and a calibration slot of the same comparison has
+overlap g, where |g|≥c>0 and c is known. The complex g may
+vary arbitrarily between marks. For example, the fixed
+address-30030 program copy has overlap z/2, and the same
+program with a reference copy at z=1 has overlap 1/2.
+If the geometric and other retained degrees of freedom give
+the same overlap in both comparisons, g is that overlap
+divided by two. The mark stays latched while fresh copies
+and path bits are prepared. The same physical binding and
+time charge of that program are required in both settings.
+
+The calibration can use the same marked input c(z).
+Keep |0>=j and |1>=i as in the staged program. Let C be
+the signal cycle of address 30030 and let P be C conjugated
+by left multiplication by j. Then P has native factors
+((1−i+j−k)/2,(1+i+j+k)/2), the prime register address
+3003. It fixes j and sends i to −k. Consequently
+
+    ⟨c(z),C c(z)⟩=z/2,     ⟨c(z),P c(z)⟩=1/2.
+
+The exact replay checks that 16 of the 64 one-letter
+addresses have a phase-independent overlap on this input
+circle, all with overlap +1/2. Either setting can therefore
+use a fresh copy at the same latched mark. Use a single
+addressed program-only action at the same stationary
+carrier slot and pad the idle arm. When this action is
+confined to the program, the base route overlap factors
+out exactly, even if it depends on gamma. The two settings
+preserve the earlier carrier guards under the staged
+program assumptions. Clock records include the prescribed
+slot duration, and the program output contributes to
+the measured overlap.
+
+This factorization also allows unknown imperfections in
+the two central settings. Let v_+,v_- be the complete
+carrier overlaps for the two settings before the program
+factor, including any environment record. In each central
+setting use the same carrier operation in the 30030 and
+3003 comparisons. Then their two respective overlaps are
+v_t z/2 and v_t/2. Signed averaging yields a=gz with
+g=(v_+−v_-)/4. Thus a shared nonzero demodulated overlap
+suffices even when the central settings do not achieve
+exact opposite signs. For example, if their overlap
+errors from v and −v have magnitudes at most epsilon,
+then |g|≥(|v|−epsilon)/2. Such overlap errors can reduce
+the certified reading strength while preserving exact
+phase recovery under the shared program factor.
+
+Allow an additive conditional bias in either quadrature,
+with the same bias for the two central settings. The signal
+and calibration comparisons may have different such biases.
+Choose the quadrature fairly, choose t fairly, and multiply
+the observed binary sign by 2t for X or by 2it for Y.
+The resulting bounded complex samples A and G have
+conditional means a and g. This follows by averaging t
+first, which cancels the bias, and then averaging the
+quadrature. A pair Y=(A,G) has four real coordinates.
+Use independent pairs with common conditional means during
+one estimate. No numerical estimate of g is assumed.
+
+Write r=(|a'|²+|g'|²)/2 for arbitrary sample means a',g'.
+Set h(s)=s+(max(1−s,0))³ for s≥0, and define
+
+    F(a',g') = conj(g') a' / [c² h(r/c²)].
+
+The denominator is positive and at least r. Consequently
+|F|≤1 everywhere. At the true means r=|g|²≥c² and F(a,g)=z.
+The function is twice continuously differentiable with
+uniform Hessian bound C/c² for an absolute constant C.
+Indeed scale the four real coordinates by c. On the
+dimensionless ball r≤1 the denominator h is bounded below
+by a positive constant and all derivatives through order
+two are bounded. On r≥1 the function is the quotient of
+two homogeneous quadratic polynomials with denominator
+r, so its second derivatives are homogeneous of degree
+−2 and bounded on that region. Rescaling gives the bound.
+
+Put n_0=ceil(c^(−2)), and n_j=2^j n_0. At level zero use
+Delta_0=F of the mean of n_0 pairs. At level j≥1 take
+two half-sample means U,V of n_(j−1) pairs each and use
+
+    Delta_j = F((U+V)/2) − (F(U)+F(V))/2.
+
+The expectation is the difference between the expectations
+of F at the two consecutive sample sizes. Taylor expansion
+about (U+V)/2 cancels both linear terms, giving
+|Delta_j|≤C||U−V||²/(8c²) with the same Hessian constant.
+For a bounded independent stream in fixed dimension,
+E||U−V||⁴≤C_1/n_(j−1)². One can expand the fourth moment
+of each centered component, since terms with a factor
+occurring once have zero expectation. Summing over the
+four components bounds the fourth power of the norm.
+Hence E|Delta_j|²≤C_2 4^(−j) with C_2 independent of
+the mark and of c.
+
+Choose a level J with probability
+pi_j=(1−rho)rho^j, where rho=3/8, and report
+Z=Delta_J/pi_J. The sum of E|Delta_j| is finite by the
+second-moment bound. The telescoping expectation gives
+E Z=F(a,g)=z, since the sample means converge and F is
+bounded. The second moment is
+sum_j E|Delta_j|²/pi_j, bounded by an absolute constant
+as 1/(4rho)<1. The expected number of pairs is exactly
+
+    sum_j pi_j n_j = (1−rho)n_0/(1−2rho) = (5/2)n_0.
+
+Each pair uses one signal and one calibration path shot.
+The construction thus costs O(c^(−2)) expected shots and
+has a uniformly bounded second moment. It uses a fresh
+random level after the mark has been stored. A hard
+cutoff at level K can instead return zero for J>K.
+That retains the preceding expected cost upper bound,
+uses at most 2 n_K shots, and has absolute bias O(2^(−K))
+by summing the omitted level expectations.
+
+This inverse-square expected cost is sharp in the
+independent binary-readout model for bounded second-moment
+unbiased estimators. Take g=c real and let z=±1. Give the
+estimator an identical exact calibration in the two cases.
+Only the signal X sign differs, with binary means ±c.
+For c≤1/2 its relative entropy per shot is
+c log((1+c)/(1−c))=O(c²). Other choices (including a
+known central sign flip or the Y quadrature) have at most
+that divergence. The relative entropy of an adaptive
+stopped transcript is bounded by this per-shot bound
+times its expected number of informative shots. Apply
+the conditional chain rule through a finite cap and
+then take the cap to infinity. A constant number of
+independent copies of an unbiased estimator with
+uniformly bounded second moment distinguishes the two
+signs by averaging, with error at most 1/4 by Chebyshev.
+Pinsker's inequality requires order-one transcript
+divergence. Thus the original expected cost is
+Omega(c^(−2)) in the worst case.
+
+For the height-normalized Landau sum, sample each mark
+uniformly among the positive zero occurrences through T,
+with analytic multiplicity. Averaging independently
+calibrated Z and multiplying by N(T)/T is unbiased for
+T inverse times the sum of z. For L independent marks
+its variance is O(log²(T)/L), since N(T)/T=O(log T).
+The cutoff variant adds normalized bias O(log(T) 2^(−K)).
+This applies under the existing short-echo and marked
+slot assumptions, with the classical RH input for the
+Landau transfer. If the known lower bound differs by
+mark, the per-mark expected cost uses its own bound.
+
+The common-gain hypothesis fixes identifiability. In a
+model with unknown separate signal and calibration
+gains, replacing z by −z and the signal gain by its
+negative preserves the full binary readout laws at
+every setting. Equal clocks alone leave that ambiguity.
+In the physical carrier the signed half-pulse action,
+coherent central choice and common ancillary overlap
+require verification. The calibration uses the exact
+conditional law once that interface is supplied.
+
+With relative mismatch |a−gz|≤η|g| and η≤1/2, the same
+algorithm estimates F(a,g) and the systematic bias from
+z is at most 6η. To see this, write w=a/g, q=(1+|w|²)/2
+and lambda_0=c²/|g|²≤1. In these variables
+F(a,g)=w/[lambda_0 h(q/lambda_0)]. Here q≥5/8 and
+|q−1|≤η+η²/2. The denominator equals one at q=1,
+is at least q, and has derivative in q bounded in
+magnitude by two. Apply the triangle inequality to the
+numerator w−z lambda_0 h(q/lambda_0). In a normalized
+Landau readout uniform relative mismatch therefore adds
+O(η log T) to the bias. The exact shared overlap or its
+quantified approximation is part of the carrier check.
+
+Calibration with an unknown positive gain magnitude
+
+The same conditional model admits an unbiased variant
+whenever g is nonzero, without a supplied lower bound.
+Use n_j=2^j and at that level replace c² in F by
+c_j²=1/n_j. At j≥1 use F with threshold c_j on the
+combined mean and F with threshold c_(j−1) on the
+two separate means. Their expectations still telescope.
+At a fixed mark with nonzero gain the evolving
+sample-mean ratio converges to z by the law of large
+numbers and the positive limiting radius |g|².
+
+Write s=|g|, with 0<s≤1. For n=n_(j−1)≥2/s²,
+consider the event that U and V lie within distance
+s/4 of the common four-dimensional mean. Every point
+on their connecting segment has norm at least
+(sqrt(2)−1/4)s. Its radius r is greater than s²/2,
+so both thresholds are inactive there. Both maps on
+this segment are the same homogeneous ratio and its
+Hessian is bounded by C/s². Off this event the
+absolute antithetic difference is at most two. A
+union bound over the four bounded coordinates and
+Hoeffding's inequality bound the exceptional
+probability by C exp(−c_1 n s²). The fourth-moment
+calculation gives, for every j≥1,
+
+    E|Delta_j|² ≤ C_3 min(1, 4^(−j) s^(−4)).
+
+Include the bounded level zero separately. Draw J
+with probability 2^(−j−1), then accept that level
+with probability 1/[(j+1)(j+2)] using only external
+randomness. On rejection output zero with no shots.
+The unconditional probability of running level j is
+q_j=2^(−j−1)/[(j+1)(j+2)]. On acceptance report
+Delta_j/q_j. The second-moment bound ensures absolute
+summability of the expectations, so the returned
+value is exactly unbiased. The expected number of
+signal and calibration pairs per requested estimate
+is sum_j q_j 2^j=1/2.
+
+Split the second-moment sum at
+j_*=ceil(log_2(s^(−2)))+O(1). Below j_* use the bounded
+level moment and sum (j+1)(j+2)2^j. Above j_* use the
+decaying level moment and sum
+s^(−4)(j+1)(j+2)2^(−j). Both contributions are
+O(s^(−2)(1+log(1/s))²). Repetition gives mean-square
+precision within this logarithmic factor of the
+calibrated inverse-square cost. The expectation
+includes the returned zeros, preserving the original
+mark sampling law.
