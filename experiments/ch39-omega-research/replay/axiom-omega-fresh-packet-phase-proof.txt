@@ -1,0 +1,129 @@
+Prime phases from independently drawn AXIOM-Ω packets at one zero
+
+Use the six fixed prime positions (2,3,5) and (7,11,13) in the
+literal bilateral gates. A fixed retained ordinate Γ determines
+θ_p=Γ log p for these six primes. Each slot samples independent
+offsets U_p with density (1+cos U_p)/(2π) and selects
+S_p=sgn cos(θ_p+U_p). The observer receives the offsets and one
+signed AXIOM-Ω bit for the complete word. The intermediate addresses
+are hidden. A ternary word has three slots, with the middle adjoint.
+
+For n supported on the assigned primes, write r_p for its exponent
+at p. Define d_L and d_R by counting one occurrence for each odd
+positive r_p and two for each even positive r_p on the corresponding
+trigram. Then for n>1 the sharp number of ternary words needed for
+exact conditional recovery is
+
+    ceil(max(d_L,d_R)/3).
+
+The sufficient scheme draws the words independently conditional on
+Γ. In particular it needs at most two ternary words and one signed
+comparison per word. When two are used, the words may be different.
+Sharing the zero and exposing the sampled offsets suffices. This
+is exact conditional phase estimation, with a finite target-dependent
+output bound.
+
+Let e_0=1 and e_1,e_2,e_3=i,j,k. Set S_0=1 and use the gate expansion
+
+    H_(S,T) = (1/4) sum_(a,b=0)^3 S_a T_b L_(e_a) R_(conj(e_b)).
+
+Every coefficient matrix inside the sum is a signed permutation.
+Its adjoint is again a signed permutation. The elementary offset
+filters from native-hidden-address-bit-proof.txt satisfy
+
+    E w_0=1,     E(w_0 S_p)=0,
+    E w_k=0,     E(w_k S_p)=κ_k exp(ik θ_p)  (k nonzero odd),
+
+with κ_k=2 sin(πk/2)/(πk). Select at most one position on each side
+of every slot. Use w_k there and w_0 at all other positions.
+Independence over the six offsets isolates the chosen coefficient of
+H, with a_0 or b_0 represented by selecting no position on its
+side. For an adjoint slot the same weights isolate the transpose of
+that coefficient. Independence across the slots gives, for a word
+of length L, the weighted matrix mean
+
+    4^(−L) M exp(i sum_(selected p,k) k θ_p) product κ_k,
+
+where M is the known ordered product of the selected signed
+permutation matrices. For any fixed coordinate seed x, choose the
+comparison reference y=Mx. The signed AXIOM-Ω bit has conditional
+mean 〈y,H_word x〉. Multiplying its outcome by the recorded offset
+weights therefore gives precisely the displayed scalar factor.
+The factor is nonzero even when one or both trigrams in a slot use
+only the scalar coefficient.
+
+For an odd r_p schedule one weight r_p. For an even r_p schedule the
+weights 1 and r_p−1 in distinct slots. Place these occurrences in
+distinct slots on their side, allowing the left and right schedules
+to overlap. This is possible using L=max(d_L,d_R) slots. If the
+interface has fixed three-slot words, partition the occurrences into
+blocks of three on each side and use scalar selections to fill
+unused positions. Within a word the observer uses the appropriate
+known reference for its selected matrix product. With multiple
+words multiply their normalized scores. Conditional independence
+at the same Γ gives the exact exp(iΓ log n) mean. A single
+concatenated word of the corresponding length also works when that
+gate interface is supplied, using one endpoint comparison with the
+whole signed permutation as reference.
+
+For necessity, the observer's information consists of the offsets
+and the binary responses. Every comparison begins with a known
+unit seed. Preparation and reference may depend on this information
+and private randomness. Fix the offsets, the private randomness,
+and earlier outcomes. For one signed comparison to a word, the
+likelihood of an outcome is affine in that word's real matrix.
+At each side of each slot, this matrix uses degree at most one in
+the sign coordinates. The joint outcome likelihood for any finite
+adaptive sequence of comparisons is obtained by multiplying these
+branch likelihoods. Its expected score expands into sign monomials
+with at most one occurrence on either side of each slot and each
+word use. This statement includes adaptively chosen preparations and
+references for independent packets. Padding shorter histories by
+unused comparisons covers stopping rules under a fixed call cap.
+
+For a nonzero odd target frequency at p, every surviving monomial
+needs at least one occurrence of S_p. For a positive even target
+frequency it needs at least two. A missing coordinate yields
+constant phase dependence, and a single occurrence is anti-periodic
+under θ_p↦θ_p+π. Offset integration preserves these properties.
+Thus one of the target Fourier coefficients vanishes whenever
+the available slot count on that side is below d_L or d_R.
+Three slots per query yield the claimed lower bound. Under RH,
+the actual all-height phase vectors for the six primes are dense
+by the fixed-frequency Landau formula and unique factorization.
+Bounded expected scores are continuous by shared-offset coupling.
+The same lower bound therefore holds for exact conditional means
+on the actual marks when one fixed rule serves all heights.
+
+The conditional second moment is explicit. Ignoring the known
+Fourier normalization, the raw signed bit has modulus one and
+each independent offset contributes E|w_0|²=2, E|w_(±1)|²=3/2,
+or E|w_k|²=1 for other odd k. For the actual number L of source
+slots, including scalar padding, the
+normalized phase estimator has second moment
+
+    16^L product_(unused) 2 product_(selected) (E|w_k|²/|κ_k|²).
+
+All moments are conditional at the same retained mark. Independent
+geometry trials and the conditional reciprocal calibration of the
+short-arc trace can use this phase estimator in the same Landau
+readout. For two independent words the estimator targets the
+conditional prime phase. The separate held-word method estimates
+the quadratic observable of an individual ternary output and uses
+three rather than six source slots for targets needing two signed
+comparisons. Reproducing that output may still require a second
+physical execution of the held gate.
+
+For the case with all six exponents positive and even, the two
+explicit constructions have an exact second-moment comparison.
+Use the same harmonics 1,r_p−1 on each prime in both constructions.
+The fresh method has six slots, 24 unselected offsets, and
+squared reciprocal matrix gain 16^6. The held method isolates two
+selected positions per side of each of three slots. It uses six
+unselected offsets and an absolute matrix gain 1/64 for the
+two-sided quadratic observable. Its two-signed-comparison score
+has second moment 16. Consequently the ratio of the normalized
+second moments (fresh over held) is 2^26. This compares the two
+specific product-weight estimators at the same target. The fresh
+method needs independent draws at one shared zero. The held method
+uses one draw and two comparisons of a stable signed output.
