@@ -875,3 +875,5 @@ The [sharp late four-hold replay](sharp-four-hold.md) optimizes the normalized c
 The [physical four-hold remainder replay](four-hold-physical-remainder.md) proves that the finite-spectrum four-hold error exceeds the relaxed fit by order \(\alpha^{5/3}\) at weak decay. It verifies a three-frequency construction and the positivity cutoff of the relaxed fit.
 
 The [four-hold timing replay](four-hold-timing.md) tunes the sharp contrast for a common uncertain start and gives an exact small-error bound for setting-specific timing uncertainty. It verifies a single-setting advance that raises the closed contrast and a larger delay where the band-edge envelope fails.
+
+The [finite-hold overlap replay](unbounded-spectrum.md) constructs a closed spectrum with at most twice the number of prescribed holds when the class has no common spectral width bound. An exact eight-slot example matches four exponential probabilities and returns at the next hold.
