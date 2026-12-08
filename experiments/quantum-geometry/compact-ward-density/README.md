@@ -873,3 +873,5 @@ The [four-hold survival replay](four-hold-survival.md) gives a linear weak-rate 
 The [sharp late four-hold replay](sharp-four-hold.md) optimizes the normalized contrast, gives an exact relaxed fit under its positivity conditions, and realizes the optimal weak-rate coefficient with three physical spectral frequencies.
 
 The [physical four-hold remainder replay](four-hold-physical-remainder.md) proves that the finite-spectrum four-hold error exceeds the relaxed fit by order \(\alpha^{5/3}\) at weak decay. It verifies a three-frequency construction and the positivity cutoff of the relaxed fit.
+
+The [four-hold timing replay](four-hold-timing.md) tunes the sharp contrast for a common uncertain start and gives an exact small-error bound for setting-specific timing uncertainty. It verifies a single-setting advance that raises the closed contrast and a larger delay where the band-edge envelope fails.
