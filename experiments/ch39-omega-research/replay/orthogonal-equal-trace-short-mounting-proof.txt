@@ -1,0 +1,127 @@
+Equal-time and equal-return-angle short mountings
+
+Use the regular waist of the minimal circular-arc body and its
+spherical Gauss normals. For every sufficiently small scale t>0,
+there are once- and twice-orthogonal paths at common endpoints,
+with equal cosine-product clock, physical arclength, and principal
+return angle after the common short closure. The endpoints have
+opposite normal heights, so the forward swapped two-leg path has
+exactly the inverse closed transport. The common directed chord
+still distinguishes the two turns at order t².
+
+Write the three normal angles as t,t,Ct, with C in [11/5,5/2].
+Use the adapted triple and latitude axis of
+short-clock-matched-actual-orthogonal-mounting.txt. Choose the
+latitude angle by tan θ_t=sin(t)/sin(Ct). The start and end heights
+then have opposite signs and equal absolute value. The middle leg
+lies on the waist, so its two normal right joins are actual right
+joins under the inverse Gauss metric.
+
+Let c_i be the three leg cosines and P their product. The pair
+must have cosine product P to share the normal clock and endpoint
+overlap. The return-angle formula in Books appendix-a-arc-body-
+transport.md gives equality of principal angles when the sum
+of the pair leg cosines is prod_i(1+c_i)/2−1−P. Equivalently,
+with d_i=1−c_i and σ_k their elementary symmetric polynomials,
+the two pair cosine deficits are the roots of
+
+    X² − (σ_1−σ_3/2) X + (σ_2−3σ_3/2) = 0.
+
+For small t the roots are positive, below one and distinct,
+uniformly on the C interval. The two pair angles divided by t
+tend to positive a<b satisfying
+
+    a²+b²=C²+2,      ab=sqrt(1+2C²).
+
+Indeed the sum of the deficits divided by t² tends to
+(C²+2)/2, their product divided by t⁴ tends to (1+2C²)/4,
+and the limiting discriminant is C²(C²−4)/4>0. In particular
+
+    b²=(C²+2+C sqrt(C²−4))/2,
+    a=sqrt(1+2C²)/b.
+
+Here b>2 throughout the interval. The criterion for arranging the
+first pair leg angular at the join is F<b, where in the limit
+u=C/sqrt(1+C²), v=1/sqrt(1+C²), and F=u+Cv=2u<2. This gives a
+uniform strict feasible margin. In detail, for chord D and
+projected latitude axis K_0 at the initial normal, the pair
+initial unit direction W satisfies
+
+    W·D = cos(b_t) sin(a_t)/sqrt(1−P²),
+    W·K_0 = h_0 tan(a_t).
+
+In the limit the minimum-norm solution has squared norm
+(a²/(a²+b²))/(1−F²/(a²+b²))<1 precisely when F<b.
+The exact system remains feasible with a continuous choice of W.
+The normal right join follows from the cosine product. The
+angular first tangent makes that join right in the actual metric.
+
+At the waist the meridional scale is λ=1/sqrt(2) and the angular
+scale μ=(sqrt(2)−1)/2. Write f(x)=sqrt(μ²+(λ²−μ²)x²).
+The divided actual length difference, triple minus pair, extends
+to t=0 with value
+
+    G(C)=f(u)+μ+C f(v)−a μ−b f(F/b).
+
+The three limiting height slopes are u,0,v. The incoming angular
+condition on the pair makes its first limiting slope zero.
+The second pair slope is the total height change F divided by b.
+The divided lengths follow by integrating the smooth inverse
+Gauss line element on the regular belt. The outward-rounded
+interval replay gives G(11/5) in (−0.00520,−0.00519) and
+G(5/2) in (0.01708,0.01710), with G'(C)>0.05 throughout.
+Thus the limiting root C_* is unique in the interval.
+
+The divided length difference has a real-analytic extension near
+(0,C_*). The scaled pair deficit equation has simple analytic
+roots at t=0 and the angles divided by t are analytic there.
+The normalized chord and the two angular constraints have
+nonzero limiting denominators after division by t in the
+small-angle ratios. The strict feasible margin makes the
+square-root choice of W analytic. Express each arc on a fixed
+parameter interval and divide its speed by t on the positive
+branch. The resulting speed has positive analytic square root
+near the limiting geometry. Integration and the implicit
+function theorem then give a local analytic branch C(t) with
+C(0)=C_* and exact equal physical arclength. The common-speed
+ultrastatic comparison has equal elapsed and proper times.
+The normal-angle sums differ at order t, since
+C+2>sqrt(C²+2+2sqrt(1+2C²)).
+
+The equal positive principal angles imply conjugacy if the
+endpoint direction is absent from the record. For a recorded
+unit chord q, the once-orthogonal loop has axis perpendicular
+to q. The twice-orthogonal loop has signed skew component
+
+    χ_q = ±sin(t)^2 sin(Ct)/(2 sqrt(1−P²))
+
+by the directed determinant formula of the same Books section.
+Its magnitude divided by t² tends to
+C_*/(2 sqrt(C_*²+2)). The common angle A has
+sin A/t² → sqrt(1+2C_*²)/2. The limiting axis latitude is therefore
+
+    arcsin[C_*/(sqrt(C_*²+2) sqrt(1+2C_*²))].
+
+This latitude is positive. If the two readheads can tilt away from
+q independently with free azimuth and equal angular cap η, the
+first cap allowing coincident transports is half the angle between
+the two axis latitudes. The latitude intervals then touch, and the
+common azimuth is attainable. Below that cap every allowed pair
+has a nonzero chord discrepancy. The outward interval replay places
+C_* between 2.2612795012843954 and 2.2612795012843957. It places the
+limiting cap between 7.3287298037309 and 7.3287298037311 degrees.
+This is an observation-dependent equivalence in a family defined at
+arbitrarily small scale.
+
+The opposite endpoint heights permit exactly the midpoint
+reflection and swapped leg order from
+orthogonal-forward-only-echo-proof.txt. The reflected body metric
+is unchanged, and the oriented triangle normal area is reversed.
+The swapped forward loop therefore gives the inverse signed
+rotation with the same pair arclength and clock. Repeating it
+with the triple yields the same signed relative transport
+architecture. The leading directed component stays nonzero:
+the relative skew differs from the sum of the triple and swapped
+pair skews by O(t^4), since both loop rotations differ from
+identity by O(t²). The equal-angle branch therefore supports the
+amplified chord and Landau readout with perfect angle matching.

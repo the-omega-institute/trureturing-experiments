@@ -36,7 +36,7 @@ def actual_length(start, end, latitude_axis):
     return mp.quad(speed, [0, angle])
 
 
-def mounting(t, shape):
+def mounting(t, shape, pair_angles=None):
     c, s = mp.cos(t), mp.sin(t)
     cc, ss = mp.cos(shape * t), mp.sin(shape * t)
     n0 = c * edge_start - s * e1
@@ -44,9 +44,11 @@ def mounting(t, shape):
     n3 = cc * n2 + ss * e3
     latitude_axis = unit(ss * e1 + s * e3)
     cosine = dot(n0, n3)
-    angle_sum = (2 + shape) * t
-    angle_gap = mp.acos(2 * cosine - mp.cos(angle_sum))
-    a, b = (angle_sum - angle_gap) / 2, (angle_sum + angle_gap) / 2
+    if pair_angles is None:
+        angle_sum = (2 + shape) * t
+        angle_gap = mp.acos(2 * cosine - mp.cos(angle_sum))
+        pair_angles = (angle_sum - angle_gap) / 2, (angle_sum + angle_gap) / 2
+    a, b = pair_angles
     chord = unit(n3 - cosine * n0)
     height = dot(latitude_axis, n0)
     meridian_direction = latitude_axis - height * n0
@@ -159,26 +161,27 @@ def oriented_chord_signal(action, n0, n3):
     return (dot(f, action*e) - dot(e, action*f))/2
 
 
-for t in (mp.mpf("0.01"), mp.mpf("0.002")):
-    shape = mp.findroot(lambda z: mounting(t, z)[0], (mp.mpf("4.5"), mp.mpf("5.5")))
-    residual, triple, pair, latitude_axis = mounting(t, shape)
-    assert abs(residual) < mp.mpf("1e-45")
-    frame = registered_frame(latitude_axis)
-    denominator = int(mp.ceil(t**(-2)))
-    n0, register = rational_normal(frame.T * triple[0], denominator)
-    n3, _ = rational_normal(frame.T * triple[-1], denominator, (1-register)/(1+register))
-    assert n0[0] == -n3[0]
-    n1, n2 = [rational_normal(frame.T * vertex, denominator)[0] for vertex in triple[1:-1]]
-    apex, _ = rational_normal(frame.T * pair[1], denominator)
-    midpoint = n0 + n3
-    mirror = 2 * midpoint * midpoint.T / midpoint.dot(midpoint) - sp.eye(4)
-    pair_forward = exact_transport([n0, apex, n3, n0])
-    pair_swapped = exact_transport([n0, mirror*apex, n3, n0])
-    assert pair_swapped == pair_forward.T
-    relative = exact_transport([n0, n1, n2, n3, n0]) * pair_swapped
-    assert relative*n0 == n0 and relative.T*relative == sp.eye(4)
-    k = int(mp.floor(mp.mpf("0.1") / t**2))
-    signal = oriented_chord_signal(convert(relative)**k, unit(convert(n0)), unit(convert(n3)))
-    assert abs(signal) > mp.mpf("0.02")
-    print(f"t={t} shape={mp.nstr(shape, 16)} real residual={mp.nstr(residual, 4)} "
-          f"rational echoes={k} signed response={mp.nstr(signal, 12)}")
+if __name__ == "__main__":
+    for t in (mp.mpf("0.01"), mp.mpf("0.002")):
+        shape = mp.findroot(lambda z: mounting(t, z)[0], (mp.mpf("4.5"), mp.mpf("5.5")))
+        residual, triple, pair, latitude_axis = mounting(t, shape)
+        assert abs(residual) < mp.mpf("1e-45")
+        frame = registered_frame(latitude_axis)
+        denominator = int(mp.ceil(t**(-2)))
+        n0, register = rational_normal(frame.T * triple[0], denominator)
+        n3, _ = rational_normal(frame.T * triple[-1], denominator, (1-register)/(1+register))
+        assert n0[0] == -n3[0]
+        n1, n2 = [rational_normal(frame.T * vertex, denominator)[0] for vertex in triple[1:-1]]
+        apex, _ = rational_normal(frame.T * pair[1], denominator)
+        midpoint = n0 + n3
+        mirror = 2 * midpoint * midpoint.T / midpoint.dot(midpoint) - sp.eye(4)
+        pair_forward = exact_transport([n0, apex, n3, n0])
+        pair_swapped = exact_transport([n0, mirror*apex, n3, n0])
+        assert pair_swapped == pair_forward.T
+        relative = exact_transport([n0, n1, n2, n3, n0]) * pair_swapped
+        assert relative*n0 == n0 and relative.T*relative == sp.eye(4)
+        k = int(mp.floor(mp.mpf("0.1") / t**2))
+        signal = oriented_chord_signal(convert(relative)**k, unit(convert(n0)), unit(convert(n3)))
+        assert abs(signal) > mp.mpf("0.02")
+        print(f"t={t} shape={mp.nstr(shape, 16)} real residual={mp.nstr(residual, 4)} "
+              f"rational echoes={k} signed response={mp.nstr(signal, 12)}")
