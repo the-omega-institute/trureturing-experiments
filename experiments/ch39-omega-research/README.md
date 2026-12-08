@@ -2622,3 +2622,10 @@ python3 ch39-heldout-schur-threshold.py
 - [已知相位中心时的完整读出](replay/orthogonal-known-cone-full-readout-proof.txt) · [复算](replay/orthogonal-known-cone-full-readout-replay.py)
 
 两个复算脚本使用 Python 3 标准库。
+
+## 多自旋模块的相位可辨识性
+
+在共同载体状态与等时钟条件下，证明多自旋模块的完整联合律何时可以识别标记相位。精确复算检验两模块的不可辨识见证、三模块极值的有理夹逼与二项观测设置。
+
+- [证明](replay/orthogonal-polarization-moment-hierarchy-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-polarization-moment-hierarchy-replay.py)
