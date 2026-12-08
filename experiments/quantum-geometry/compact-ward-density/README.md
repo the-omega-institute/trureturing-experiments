@@ -741,3 +741,113 @@ The replay evaluates the line tensors and massive endpoints against all planar m
 This classical periodic matter source is spatially compact and solves the flat-background Nambu–Goto equations with massive ends. The retarded waveform is a leading weak-field prediction at fixed motion. Emission of positive radiative energy entails backreaction on an isolated gravitating system at higher order, so indefinite fixed rotation would require an appropriate energy balance. The comparison for arbitrary \(\varepsilon,T\) assumes only the equilibrium equation and energy bound in this straight rotating geometry. A causal constitutive dynamics for general line profiles is an additional physical requirement. The covariant gravitational dynamics of the material, the quantum spectrum and stress-transition matrix elements of a rotating string, and their derivation from the world operator remain open.
 
 Run **`python3 ch39-rotating-relativistic-string.py`** from this directory.
+
+## A single shared rotor excitation and collective graviton emission
+
+The bound-rotor source above supplies an effective quadrupole transition. Couple it to the quantized transverse-traceless (TT) field in linearized gravity. Take identical planar rotors with a common normal \(\hat z\), fixed nominal centers \(z_j\hat z\), a moment of inertia \(I\), and angular momentum labels \(m=0,2\). In the even rotor sector \(H=L_z^2/(2I)\), the excitation energy is \(\hbar\omega=2\hbar^2/I\). Prepare one excitation with amplitudes \(c_j\), so that
+
+\[
+|\psi\rangle=\sum_{j=0}^{N-1}c_j|0,\ldots,2_j,\ldots,0\rangle,\qquad
+\sum_j |c_j|^2=1 .
+\]
+
+All branches have the same free internal energy and axial angular momentum \(2\hbar\). The radiative transition \(2\to0\) reaches the common internal ground state \(|0,\ldots,0\rangle\), so amplitudes from different sites can interfere. Translational, gravitational and support contributions must be accounted for in the full conserved system. The classical massive-endpoint string derived above has additional degrees of freedom. Here the matrix elements belong to the effective quantum rotor.
+
+### Angular weight and the emitted count
+
+The conserved rotor quadrupole has transition matrix \(Q_{ge}=(I/4)(\hat x+i\hat y)\otimes(\hat x+i\hat y)\). For an observation direction with inclination cosine \(\mu=\hat{\mathbf k}\cdot\hat z\) and azimuth \(\varphi\), use the polarization tensors \(\mathbf e_\theta\otimes\mathbf e_\theta-\mathbf e_\varphi\otimes\mathbf e_\varphi\) and \(\mathbf e_\theta\otimes\mathbf e_\varphi+\mathbf e_\varphi\otimes\mathbf e_\theta\), each of squared norm two. Their contractions with \(Q_{ge}\) are \((I/4)(1+\mu^2)e^{2i\varphi}\) and \((iI/2)\mu e^{2i\varphi}\). The angular probability density for one emitter, with respect to solid angle, is therefore
+
+\[
+\frac{p(\mu)}{2\pi},\qquad p(\mu)=\frac{5}{32}(1+6\mu^2+\mu^4),\quad
+\int_{-1}^1 p(\mu)\,d\mu=1 .
+\]
+
+The long-wavelength quadrupole interaction gives the spontaneous emission rate \(\Gamma_0=2G\omega^5\|Q_{ge}\|^2/(5\hbar c^5)=GI^2\omega^5/(10\hbar c^5)\). The factor \(2/5\) is for the reduced mass quadrupole matrix of a transition. The emitted quantum carries energy \(\hbar\omega\) to leading order without recoil energy. This coupling assumes a resolved narrow line and \(\omega a/c\ll1\) for the size \(a\) of each rotor. [Quadrupole transition rate and field-theoretic derivation](https://arxiv.org/abs/gr-qc/0605052)
+
+Put \(k=\omega/c\). The final translational and apparatus record at a given wave vector can be a unit vector \(|r_j(\mathbf k)\rangle\) that depends on the emitting site. To first order in the emission amplitude, the differential rate into the common internal ground state is
+
+\[
+\frac{d\Gamma}{d\Omega}
+=\Gamma_0\,\frac{p(\mu)}{2\pi}
+\left\|\sum_j c_j e^{-ikz_j\mu}|r_j(\mathbf k)\rangle\right\|^2 .
+\]
+
+For a common record the square is the absolute square of a scalar sum. With two emitters at \(0,D\) in the balanced excitation \((|2,0\rangle+e^{i\phi}|0,2\rangle)/\sqrt2\), put \(y=kD\). Assume the two records have a real direction-independent overlap \(\eta\in[0,1]\). The azimuth-integrated differential rate is \(\Gamma_0p(\mu)[1+\eta\cos(\phi-y\mu)]\). Its total rate and its signed difference between hemispheres are
+
+\[
+\frac{\Gamma}{\Gamma_0}=1+\eta A(y)\cos\phi,\qquad
+\frac{\Gamma_{\mu>0}-\Gamma_{\mu<0}}{\Gamma_0}=\eta B(y)\sin\phi,
+\]
+\[
+A(y)=\int_{-1}^1p(\mu)\cos(y\mu)\,d\mu,\qquad
+B(y)=2\int_0^1p(\mu)\sin(y\mu)\,d\mu .
+\]
+
+The normalized angular overlap \(A\) is the same integral as for the free quadrupole packets, with \(A=j_0-10j_2/7+j_4/14\). For nonzero \(y\), positivity of \(p\) throughout the interval and the varying cosine imply \(|A(y)|<1\). For \(0<y\le\pi\), \(B(y)>0\) since the sine is positive in the open half interval. In particular,
+\[
+\left|B(y)-\frac{65}{96}y\right|\le\frac{55}{768}|y|^3 .
+\]
+Thus the count and direction imbalance read the two phase quadratures with separately calibrated factors. A direction distribution conditioned on exactly one graviton is normalized by \(\Gamma\). The dephased one-excitation mixture gives \(\Gamma_0\) and zero imbalance. [Existing quadrupole overlap and transfer](../interior-clock-mass/tt-retarded-tidal.md)
+
+### Recoil records and an exact finite-separation obstruction
+
+For independent center-of-mass packets, the translation \(e^{-i\mathbf k\cdot\delta\mathbf X_j}\) kicks packet \(j\) on emission. Write \(\chi_j(\mathbf k)\) for its expectation in the initial packet. The remaining recoil overlap between distinct emission sites factors into \(\overline{\chi_i(\mathbf k)}\chi_j(\mathbf k)\). The angular intensity then has the exact decomposition
+
+\[
+\sum_j|c_j|^2(1-|\chi_j|^2)+\left|\sum_j c_j\chi_j e^{-ikz_j\mu}\right|^2 .
+\]
+
+For identical isotropic Gaussian packets with coordinate variance \(\sigma^2\), \(\chi_j=e^{-\sigma^2k^2/2}\), and the angular Gram becomes \((1-\eta)\mathbf1+\eta G\) with \(\eta=e^{-\sigma^2k^2}\). Thus even a common-ground transition acquires a rate floor \((1-\eta)\Gamma_0\) from unobserved motional records in this model.
+
+For the common-record Gram \(G_{ij}=A(k(z_i-z_j))\), a zero rate would force the continuous function \(\sum_j c_j e^{-ik z_j\mu}\) to vanish on the whole interval. Its derivatives at zero through order \(N-1\) give a Vandermonde linear system. Distinct \(z_j\) and \(k>0\) make this system invertible, so all \(c_j=0\). Consequently the common-record Gram is positive definite at any finite nonzero separation of distinct collinear centers and all nonzero normalized excitations have strictly positive total rates. The same derivative argument applies to fixed unit vectors \(r_j\) independent of direction by taking scalar projections. Direction-dependent records in general require their own overlap model.
+
+### Small separation and the best collective suppression
+
+For equally spaced centers \(z_j=jD\), take \(N=n+1\) and \(n\ge1\). The alternating binomial amplitudes \(c_j=(-1)^j\binom nj/\sqrt{\binom{2n}n}\) are normalized by Vandermonde's binomial identity. Their amplitude is proportional to \((1-e^{-iy\mu})^n\). Their normalized total rate \(R_n=\Gamma/\Gamma_0\) has the exact expression and uniform bracket
+
+\[
+R_n(y)=\frac{4^n}{\binom{2n}n}\int_{-1}^1p(\mu)\sin^{2n}(y\mu/2)\,d\mu,
+\qquad
+0\le\frac{M_{2n}y^{2n}}{\binom{2n}n}-R_n(y)
+ \le\frac{n M_{2n+2} y^{2n+2}}{12\binom{2n}n},
+\]
+\[
+M_{2n}=\frac5{16}\left(\frac1{2n+1}+\frac6{2n+3}+\frac1{2n+5}\right).
+\]
+
+Indeed \(0\le x^2-\sin^2 x\le x^4/3\). The difference of the \(n\)-th powers is at most \(n(x^2)^{n-1}x^4/3\), by factoring the difference and bounding each term by \((x^2)^{n-1}\). This gives the bracket after angular integration. For these prescribed amplitudes the surviving rate has exact leading order \(y^{2n}\). Independent Gaussian recoil changes the rate to \(1-\eta+\eta R_n\) in units of \(\Gamma_0\).
+
+The best small-separation rate permits amplitudes that depend on separation. For arbitrary distinct dimensionless centers \(x_j\) and \(N=n+1\), write the dimensionless positions \(kz_j=\epsilon x_j\), and set
+\[
+V_{rj}=x_j^r,\quad
+\beta=V^{-1}e_n,\quad
+h_n=\min_{\deg q<n}\int_{-1}^1p(\mu)|\mu^n-q(\mu)|^2\,d\mu .
+\]
+Here \(r,j=0,\ldots,n\) and \(e_n\) is the last standard coordinate vector. The monic orthogonal polynomial norm \(h_n>0\) is determined by the positive angular weight. For the common-record matrix \(G_\epsilon=[A(\epsilon(x_i-x_j))]_{ij}\), the sharp smallest-eigenvalue limit is
+\[
+\lim_{\epsilon\to0,\ \epsilon\ne0}
+\frac{\lambda_{\min}(G_\epsilon)}{\epsilon^{2n}}
+=\frac{h_n}{(n!)^2\|\beta\|^2}.
+\]
+
+To see the limit, put \(f_j(\mu)=e^{i\epsilon x_j\mu}\) and
+\(g_r=\epsilon^{-r}\sum_j (V^{-1})_{jr} f_j\).
+Taylor expansion through order \(n\) and the equations \(V V^{-1}=\mathbf1\) give uniform convergence to \((i\mu)^r/r!\) on the angular interval. The matrix \(C_\epsilon=V^{-1}\operatorname{diag}(\epsilon^{-r})\) transforms the Gram to \(K_\epsilon=C_\epsilon^*G_\epsilon C_\epsilon\). This converges to the positive definite weighted polynomial Gram \(K_0\). The last diagonal entry of \(K_0^{-1}\) is \((n!)^2/h_n\), since the orthogonal residual of its last basis function has squared norm \(h_n/(n!)^2\). It follows that
+\[
+\epsilon^{2n}G_\epsilon^{-1}
+=(\epsilon^n C_\epsilon)K_\epsilon^{-1}(\epsilon^n C_\epsilon)^*
+\ \longrightarrow\ \frac{(n!)^2}{h_n}\,\beta\beta^* .
+\]
+The largest eigenvalue of this limit equals \((n!)^2\|\beta\|^2/h_n\), and reciprocation yields the claimed smallest eigenvalue asymptotic. For independent identical Gaussian packets the minimum of the recoil-modified Gram is exactly \(1-\eta+\eta\lambda_{\min}(G_\epsilon)\).
+
+For example, \(N=3\) and \(x_j=j\) give \(\beta=(1/2,-1,1/2)\). The even weight yields \(h_2=M_4-M_2^2=40/441\), since \(M_2=11/21\) and \(M_4=23/63\). The sharp coefficient is \(20/1323\) of \(\epsilon^4\). The fixed binomial state's coefficient is \(M_4/6=23/378\), larger because it leaves a component along the constant polynomial.
+
+### Model conditions and replay
+
+This is a one-graviton emission probability in a specified bound-source model, which uses the quantized linear TT interaction and a common final internal state. The first-order count law needs a weak transition probability over the effective observation interval, and the frequency must be resolved on the scale of the transition. Matched line shapes and sufficiently small recoil-energy and Doppler corrections are required for the monochromatic angular factors. A finite common bandwidth averages these factors over the emitted spectrum, and any unresolved, site-dependent apparatus motion enters the record overlap. Finite-time preparation and readout require their own conserved dynamics. An exponential collective lifetime or a Markovian master equation requires additional assumptions beyond the initial emission rate. A complete relativistic quantization of the rotating string and the gravitational backreaction remain open. [Collective gravitational radiance and weak-field open dynamics](https://arxiv.org/abs/1701.04122)
+
+The coalescent limit compares dimensionless positions relative to the wavelength. In a physical family the rotors must remain distinct localized emitters with sizes small relative to their separation and wavelength. To preserve the leading common-record suppression, the recoil floor must also be below the intended order in \(\epsilon\). For example, at fixed \(n\) the Gaussian floor is of order \((\sigma k)^2\) for small \(\sigma k\), and preserving the leading coefficient requires \(\sigma k=o(|\epsilon|^n)\).
+
+The replay contracts both TT polarizations explicitly, integrates the two-emitter direction and count laws, tests thirty binomial configurations, and rebuilds ninety recoil-record vectors. Four sets of distinct centers use rational polynomial moments and a 90-digit cosine-moment series to evaluate and invert the full Gram at three small separations. The Rayleigh quotient in the \(\beta\) direction and the trace bound the largest scaled inverse eigenvalue from below and above. This brackets the rescaled smallest eigenvalue, with a separate closed-form eigenvalue check in the three-site reflection-symmetric case.
+
+Run **`python3 ch39-collective-graviton-emission.py`** from this directory.
