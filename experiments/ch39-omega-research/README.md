@@ -2478,3 +2478,9 @@ python3 ch39-heldout-schur-threshold.py
 - [坐标探针、算子距离与闭路精度](replay/native-composite-coordinate-port-proof.txt)
 - [最小二阶矩及有限偏移记录](replay/native-offset-filter-minimum-moment-proof.txt)
 - [端点矩阵与滤波常数复算](replay/native-composite-coordinate-port-replay.py)，使用 Python 3 和 SymPy。
+
+## 等时短弧的有理法向输运复算
+
+先以高精度计算实际等时形状，再取保留相反端点纬度的有理法向。复算逐边精确核验双侧四元数公式，并检查交换腿序后的闭路是原闭路的逆。两个尺度都保留了放大后的有向弦信号。
+
+[短弧与有理双侧输运复算](replay/orthogonal-mounted-echo-replay.py)，使用 Python 3、mpmath 和 SymPy。
