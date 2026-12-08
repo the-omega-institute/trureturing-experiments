@@ -1,0 +1,13 @@
+{
+  "owner": "rh11-books-unification-rh",
+  "consumer": "Bilingual omega-unification appendix-b-cm-gram-consistency: native first-square phase reserve",
+  "capacity": "One verifier, one exact finite certificate and this manifest; no native matrices or generated binaries",
+  "retention": "Retain this cited version while the book or formalization/recovery consumes it; retire uncited superseded evidence after acceptance and after all consumers finish",
+  "source": "../r307-square-certificates.json",
+  "source_sha256": "515cc72cc73a2282a6c1ecd63d2c04d840eae5b5e124b4377fb0c7161993c673",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 experiments/cm-eleven-sector/p1217-1232/first-square-phases/verify.py --output /path/to/regenerated-certificate.json",
+  "exit_code": 0,
+  "checks": 289351,
+  "evidence": "Exact finite receipt arithmetic and complete manual proof in the book; no Lean verification, independent mathematical review or replay of the original matrix computation",
+  "native_kernel_reruns": 0
+}
