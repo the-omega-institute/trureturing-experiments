@@ -108,6 +108,7 @@ def check_joint_record(pure_density):
     state = pure_density((-3, 3))
     all_plus, all_minus = (1, 1, 1), (-1, -1, -1)
     clicks = {}
+    angle_products = {}
     for command in (-1, 1):
         paths = {level: histories(level, 4, command) for level in (-3, 3)}
         joint = Counter()
@@ -126,23 +127,36 @@ def check_joint_record(pure_density):
             assert coherence == 0
         clicks[command] = (joint[all_plus, all_plus] + joint[all_minus, all_minus]
                            + 2 * joint[all_plus, all_minus]) / 2
+        # The flagged cosine moment is X/2 on the two active modes.
+        angle_products[command] = Q(1, 8) * sum(
+            joint[history, tuple(-mode for mode in history)]
+            for history in product((-1, 1), repeat=3)
+        )
     assert clicks[1] == Q(1, 8) and clicks[-1] == 0
+    assert angle_products == {-1: Q(-1, 64), 1: Q(1, 64)}
     for _ in range(12):
         state, _, off_diagonal = density_step(state, 4, 1)
         assert off_diagonal == 0
     print("Three-output joint off-diagonal b/16 with zero single-output spin-two contrast")
     print(f"Joint projector click gap {clicks[1] - clicks[-1]}")
+    angle_gap = angle_products[1] - angle_products[-1]
+    print(f"Local three-angle cosine product gap {angle_gap}")
+    return angle_gap
 
 
-def check_tidal_budget(folder, visibility_total):
+def check_tidal_budget(folder, visibility_total, angle_gap):
     pulse = run_path(str(folder / "ch39-causal-elastic-shear.py"))
     fourth = pulse["fourth_pulse_derivative"]()
     factor = visibility_total / 2
-    lower, upper = (factor * fourth * endpoint for endpoint in pulse["angular_enclosure"]())
+    pulse_bounds = tuple(fourth * endpoint for endpoint in pulse["angular_enclosure"]())
+    lower, upper = (factor * endpoint for endpoint in pulse_bounds)
     assert Q("0.0730039476716") < lower < upper < Q("0.0730039476762")
     print(f"Sum of per-slot tide factors {factor}")
     print("Summed normalized coefficients at the per-slot sample u=4 lie in "
           "[0.0730039476716, 0.0730039476762]")
+    lower, upper = (angle_gap * (endpoint / 2)**3 for endpoint in pulse_bounds)
+    assert Q("1.1345097385e-7") < lower < upper < Q("1.1345097388e-7")
+    print("Three-slot normalized tide product gap in [1.1345097385e-7, 1.1345097388e-7]")
 
 
 def main():
@@ -150,8 +164,8 @@ def main():
     baseline = run_path(str(folder / "ch39-angular-recoil-store.py"))
     pure_density = baseline["pure_density"]
     visibility_total = check_budgets(pure_density, baseline["store_after"])
-    check_joint_record(pure_density)
-    check_tidal_budget(folder, visibility_total)
+    angle_gap = check_joint_record(pure_density)
+    check_tidal_budget(folder, visibility_total, angle_gap)
 
 
 if __name__ == "__main__":
