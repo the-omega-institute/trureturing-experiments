@@ -2798,3 +2798,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-retained-address-cycle-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-retained-address-cycle-replay.py)
+
+## 携带零点地址的精确腰部圆
+
+精确核验 64 条互不相交的等钟法向圆、无公共腰轴的平均算子障碍和地址读数。
+
+- [证明](replay/orthogonal-native-waist-address-circles-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-address-circles-replay.py)

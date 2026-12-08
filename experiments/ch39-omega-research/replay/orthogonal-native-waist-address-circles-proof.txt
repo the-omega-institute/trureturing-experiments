@@ -1,0 +1,139 @@
+Disjoint exact-waist circles carry the retained address
+
+Let G_s be the 64 literal bilateral trigram matrices in the
+registered S³ normal space. The accepted pulse condition is
+<x,G_s x>=1/2 for unit x. Allow a mount selected once by the
+address before the branch choice. For each s one can choose
+a rational normal direction and rational latitude-axis direction
+such that its full continuous exact-waist circle is disjoint
+from the other 63. Every circle has the same four scalar clock
+histories on the two six-pulse routes. A readout that reports
+the circle gives the same address throughout both paths and
+after any number of complete blocks.
+
+Fixed plane and rational changes of the center
+
+Each G_s fixes a two-plane F_s pointwise and rotates its
+orthogonal plane P_s by angle 2π/3 in one orientation.
+Both planes are rational, since G_s is rational. Choose the
+exact-half seed x from the known single-pair waist panel,
+using the complement's seed for an address above 31.
+At the primitive scale put
+
+    C=(x+G_s x+G_s^-1 x)/3,   V=x−C,   N=x·x.
+
+Then ||C||²=2N/3, ||V||²=N/3. Choose rational K in F_s
+perpendicular to C, using the cross product of the three
+arc coefficient vectors in the waist replay. The exact pulse
+circle has fixed center C and rotating displacement V. Its
+latitude with respect to K is zero throughout.
+
+Define the rational skew matrix J=K Cᵀ−C Kᵀ. The Cayley
+transform T(t)=(I+tJ)(I−tJ)^(-1) for rational t is an
+orthogonal map preserving P_s pointwise. It commutes with G_s.
+Use x(t)=T(t)x and K(t)=T(t)K. At unit scale the new circle
+has center T(t)C/sqrt(N) and rotating radius 1/sqrt(3).
+All these circles are exact waist relative to their own K(t).
+Writing D=||C||²||K||², the center has the formula
+
+    T(t)C = [(1−D t²) C+2t||C||² K]/(1+D t²).
+
+Distinct finite real t give distinct centers. For instance
+the ratio of the K coefficient to one plus the C coefficient
+is t||C||². Therefore positive rational t produce infinitely
+many rational direction choices within this fixed family.
+
+Finitely many forbidden centers for each previous circle
+
+Suppose one previously chosen unit circle is
+C_i+A_i cos φ+B_i sin φ with ||A_i||=||B_i||=1/sqrt(3)
+and A_i⊥B_i. If it intersects the new circle, its projection
+onto F_s equals the new center at some φ. The norm of this
+projection must be sqrt(2/3). Write the projected curve as
+a+A cosφ+B sinφ. Its squared norm minus 2/3 is a real
+trigonometric polynomial of degree at most two. If it is
+nonzero, there are at most four zero phases, hence at most
+four forbidden centers.
+
+If it vanishes identically, its first and second coefficients
+give a·A=a·B=A·B=0 and ||A||²=||B||². If A and B are both
+nonzero they span F_s, so a=0 and the common projected norm is
+||A||≤1/sqrt(3), a contradiction. The projected curve is
+therefore a single point in this case, forbidding at most
+one center. With s previous circles, the 4s+1 distinct
+centers from integer t=0,...,4s include an admissible center.
+Induction gives all 64 disjoint circles.
+
+The coordinate reading and common clocks
+
+The circles are disjoint compact subsets of the unit normal
+space. Their minimum pairwise distance is strictly positive,
+so the nearest-circle classifier identifies the address on
+an open neighborhood of each circle. Smooth functions taking
+the address labels on smaller disjoint neighborhoods also
+exist by using smooth cutoffs. This is a classical geometric
+coordinate read on a promised set. The measured function can
+be chosen constant even between pulse boundaries and along
+both branch trajectories. Reading that function releases the
+address with no dependence on branch or angular progress.
+Reading additional finer coordinates can reveal those values.
+
+Every mount is exact waist and each pulse has the same
+unsigned progress law. The proper speed density is the common
+waist value, the fixed-reference clock depends on the cosine
+of the phase, and the reset clock depends on local unsigned
+progress within each pulse. Thus all four scalar histories
+agree across addresses and arms. The tangent holonomy is that
+of the same exact-half circle sequence, with two turns on the
+circulating arm and a retraced turn on the other. At a pulse
+boundary the label may be recovered from the normal itself,
+given its registration in the common normal space. The arm
+and stage controls still determine forward or inverse action.
+In particular a prescribed retraced arm visits the same normal
+at stages zero and three and asks for opposite next pulses.
+
+At exact waist the unit body axis K(t) equals, up to sign, the
+fixed tangent-rotation axis W. A tangent probe prepared along
+the unit circle tangent E at the start therefore has signed
+return mean cos Θ on the circulating arm and one on the
+retraced arm, with Θ=4π(1−sqrt(2/3)). Using the signed AXIOM-Ω
+binary readout with the same E at the terminal point, the two
+bit laws have total variation (1−cos Θ)/2>3/4. The value is
+independent of the address. In the conjugation model for a
+latitude rotation about K(t), the rotation commutes with the
+holonomy, so that particular mounting drift leaves the return
+operator unchanged. These statements use the circle tangent
+and the registered local analyzer.
+
+A fixed body axis cannot give this exact-waist family
+
+The mount above allows K(t) to depend on the address. If a
+single unit K were used for all addresses at exact waist, K
+would be perpendicular to each rotating plane P_s because
+the latitude vanishes throughout every nonconstant circle.
+Thus G_s K=K for all s. The average of all 64 actions is
+I/4, since the left and right trigrams are independent over
+the catalogue and each average quaternion is 1/2. This is
+inconsistent with the common unit fixed vector K. Adaptive
+registration is therefore required for an exact-waist family
+covering the full literal catalogue.
+
+The chosen starts also require a preparation beyond literal
+words from a single reference ray. A rational orthogonal
+matrix preserves the squared norm of a rational vector. If
+two nonzero rational vectors have the same signed ray, their
+positive ratio is rational, so their squared norms lie in the
+same class modulo rational squares. The waist seeds used here
+have squared norms 9 or 36 at odd addresses and 18 at even
+addresses. The rational Cayley registration preserves these
+two norm classes. If a single reference ray reaches any one
+of these starts via a literal word, the inverse rational word
+also shows that the reference ray is rational. Its rational
+norm class then precludes reaching all starts by literal
+words. This obstruction concerns these selected starts in
+fixed normal coordinates.
+
+The construction supplies a place in the normal geometry to
+carry the address after initialization. A physical device
+still has to prepare the selected normal and axis from the
+phase readout and enact the continuous registered motion.
