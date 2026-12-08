@@ -2536,3 +2536,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [标量效应、最少选择数和重叠约束](replay/orthogonal-state-independent-echo-proof.txt)
 - [门词、四种选择的全部单门组合及定向读数复算](replay/orthogonal-state-independent-echo-replay.py)，使用 Python 3 标准库。
+
+## 守卫法向环路的切向自旋平均
+
+每步法向重叠为 1/2 的正规反高斯环路给出 49 个有理权重的准备选择。它们把实对称切向效应平均为标量。符号参考用相同三角环路的正向、逆向组合匹配两臂的弧长。包含参考时，每臂至多十八段辅助弧，体弧长上界为 3√2π。
+
+- [规范输运、混合权重和共同钟条件](replay/orthogonal-canonical-guarded-tangent-echo-proof.txt)
+- [实际三角环路及六个对称方向的精确复算](replay/orthogonal-canonical-guarded-tangent-echo-replay.py)，使用 Python 3 标准库，复用 #2176 的四元数运算。
