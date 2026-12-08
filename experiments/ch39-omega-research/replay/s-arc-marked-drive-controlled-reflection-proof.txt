@@ -1,0 +1,57 @@
+An exact rank-one spectral insertion from the marked drive and a controlled reflection
+
+At Books commit 14618001fca1566115060a355df9eb2ec6fe7a93, the section
+ou-actual-balanced-coherent-overlap-reflections of the English fixed-loop
+phase appendix supplies a model drive D(t)=exp(−it Γ Z/2) on a qubit. It
+also assumes coherent control of the endpoint reflections R_u and R_v on
+the endpoint-normal register. The controlled purifier step in
+s-arc-two-step-dual-clock-phase-proof.txt requires an insertion equal to
+
+    C_P(t) = (I−P) + exp(i t Γ) P
+
+for the purifier projector P, on the same retained mark, and its actual
+adjoint. The drive qubit can start and finish clean. At fixed P the exact
+extra control needed for the following synthesis is a controlled reflection
+about P with the drive qubit as the control.
+
+Let W_P = (I−P)⊗I + P⊗X, where X flips the drive qubit. If L_P is the
+controlled reflection on the purifier with the drive qubit as its control,
+then L_P = (I−P)⊗I + P⊗Z and W_P = (I⊗H) L_P (I⊗H) with H the qubit
+Hadamard. Every operator commutes with the retained spectral projectors. In
+each mark block, W_P D(t) W_P acts by D(t) on I−P and by D(−t) on P.
+Thus
+
+    D(−t) W_P D(t) W_P = (I−P)⊗I + P⊗exp(i t Γ Z).
+
+On qubit input |0> this is C_P(t) tensored with the same clean qubit.
+Reversing the actual circuit gives the adjoint with the same invariant
+subspace. A coherent superposition of marks and purifier inputs inherits
+the identity by linearity. The compensating drive cancels the common scalar
+on the I−P block, which is needed to preserve the signed guard as an
+operator on the retained mark.
+
+This implementation uses exactly two drive calls of absolute exposure |t|
+and two uses of W_P. It is action optimal among mark-linear implementations
+of this single insertion with clean qubit return. For a real scalar mark x
+pick a normalized input on the range of P with qubit zero. Its exact output
+has the factor exp(i t x). The norm of its derivative in x is |t|. Duhamel's
+bound is sum_j |t_j|/2 for signed pulses t_j of the stated drive with
+arbitrary intervening mark-independent gates. Thus sum_j |t_j| ≥ 2|t|.
+The same lower bound holds for one fixed finite-exposure circuit with exact
+return at all actual heights under RH. The difference of its output from the
+prescribed analytic scalar output is an entire vector function of finite
+exponential type. Pair with any fixed vector and use the superlinear
+distinct-ordinate count and Jensen argument in the spectral rigidity proof.
+The difference then vanishes for every real x and the derivative bound
+applies.
+
+Applied to each guarded projector, this circuit preserves the old purifier
+and mark comparison operator on the initialized subspace. Its slots are
+compatible with the existing clock budget only when the measured drives
+and controlled reflections fit the shared stationary reserve. The pinned
+source gives the model drive and endpoint-normal reflections on their
+specified register. To reuse those reflections here one needs an exact
+fixed identification of each required purifier line with an accessible
+controlled normal reflection, with the required action on the rest of the
+purifier. The circuit identifies that operation without assuming a
+spectator extension of the drive to two purifier qubits.
