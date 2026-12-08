@@ -2721,3 +2721,10 @@ python3 ch39-heldout-schur-threshold.py
 - [证明](replay/orthogonal-native-guarded-time-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-guarded-time-replay.py)
 - [有理区间复算（Python 3）](replay/orthogonal-native-guarded-time-quadrature.py)
+
+## 保留零点标记的 Hopf 门采样与调度
+
+复算同标记的六位地址采样、互补守卫、四脉冲调度标签和二次域装配。
+
+- [证明](replay/orthogonal-native-hopf-mark-dispatch-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-hopf-mark-dispatch-replay.py)
