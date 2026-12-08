@@ -1,0 +1,169 @@
+One retained zero-derived address for repeated equal-clock returns
+
+Take a primitive integral mounting normal x from the eight full-clock
+rows. Write G_s for the rational SO(4) matrix of literal address s in
+{0,...,63}, and s* for s xor 63. The six sign bits from the retained
+zero-phase port specify s before the arm is selected. The signed
+normal half-overlap guard admits twelve addresses in each row, with
+distinct signed axial endpoints and closure under s↦s*. A rejected
+address can give the common rejected outcome before the schedule starts.
+
+On an accepted address, the two six-pulse schedules are
+
+    b=0   G_s^-1, G_s^-1, G_s^-1, G_s^-1, G_s^-1, G_s^-1
+    b=1   G_s,    G_s,    G_s,    G_s^-1, G_s^-1, G_s^-1
+
+Here b=0 is the circulating arm. Its first pulse is the inverse
+prefix. The first two pulses at b=1 give the double forward prefix.
+The previous full-clock construction supplies one common smooth
+angular schedule, so the coordinate, proper, fixed-reference and
+reset clocks agree pointwise in each block. At a boundary the
+ambient signed Spin(4) actions are (G_s^-1)^6 and
+(G_s^-1)^3 G_s^3, both the identity even in the signed lift.
+The continuous paths have winding −2 and 0 on the oriented
+normal circle. The earlier body-connection calculation assigns
+per-turn tangent angle 2π(1−sqrt(2/3)), up to orientation.
+Parallel transport gives the circulating arm angle
+4π(1−sqrt(2/3)) in magnitude. Transport along the retraced
+path is identity. The tangent angles come from transport along
+the continuous paths.
+
+An integer orbit at a fixed scale
+
+The left and right trigram units have coordinates ±1/2 and real
+part 1/2, hence cube −1. The bilateral matrix G_s has cube I since
+the two signs cancel. Complementing both trigrams inverts the
+units, so G_s²=G_s^-1=G_(s*). Multiplying by the doubled trigram
+coordinates makes 4G_s integral. In each matrix entry the four
+integer summands are odd, hence their sum is even and 2G_s is
+integral. The same applies to G_s^-1. Thus every data vector
+z=2G_s^a x is integral, for all signed integer exponents a.
+An odd prime cannot divide all its coordinates. Indeed the
+matrix G_s and its inverse act invertibly modulo every odd
+prime, and x is primitive. The single factor 2 at input suffices
+for every repeated block. Scale 1 fails even at the first forward
+beat for row 0, s=2, with x=(4,−4,−4,−1) and
+G_s x=(11,−5,5,−5)/2. This gives the minimum common positive
+integer scale for the prescribed primitive seeds.
+
+An ordered two-prime controller
+
+Use p=17 and q=19. At phase d from 0 to 5 put
+
+    i(b,s,d)=1+s+64b+128 floor(d/2),
+    c(b,s,d)=p^i if d is even, q^i if d is odd.
+
+The 384 indices within each bank are distinct. For each triple
+make one rule with input tag c and output tag c' at the next
+phase d+1 mod 6, leaving b,s fixed. If the next literal gate
+is G, the rule on the tagged data vector Y is
+
+    Y ↦ c' (2G)Y / (2c).
+
+Order the rules within each bank by decreasing i. Either complete
+bank may come first. For any admitted input Y=c(b,s,d)z, a rule
+from another bank fails its tag denominator. For a rule from the
+same bank, an exponent above the current one also fails. To see
+this, 2G is invertible modulo the candidate input prime and its
+candidate output tag uses the other prime. The minimum valuation
+among the four transformed coordinates therefore equals the
+input tag exponent for the matching bank and is zero for the
+other bank. At the intended rule the ordinary factor 2 divides
+the untagged numerator because the next orbit vector is integral.
+All earlier rules fail and the intended rule is the first
+integral one. Smaller exponents can give integral quotients, so
+the first-integral ordering is part of the implementation.
+A state 2x with neither tag halts under the same list.
+
+The six steps return Y exactly, since the exponent sum is −6
+or 0. They also return the same code for b,s. The 768 rules
+therefore realize any number of complete blocks with the same
+address. The tag exponent is at most 384 independently of
+the number of blocks. The observer can stop at the chosen block
+boundary. The proof of periodicity applies to the control and
+normalized base state. A carried tangent probe accumulates the
+body holonomy under successive blocks.
+
+Scalar FRACTRAN on the same finite orbit
+
+For a fixed mounting, each tagged state (b,s,d) determines
+its current untagged vector. Let the signed exponent be
+a(0,d)=−d and a(1,d)=min(d,6−d) for 0≤d≤6. The scalar
+code is c(b,s,d), and the decoded mounted vector is
+
+    c(b,s,d) · 2G_s^a(b,d) x.
+
+Use the same list order with ordinary scalar fractions c'/c.
+The opposite prime in the numerator leaves the denominator
+equal to c. At scalar state c(b,s,d), descending exponents
+select exactly the fraction for that phase. The decoded image
+of its output is the vector-rule output. Thus the two-prime
+scalar program is conjugate to the specified finite tagged orbit
+through the displayed decoder. The enabled fraction's label
+gives the literal gate to the actuator. It suffices to recover
+that label from the first-integral instruction or from its source
+tag. A fixed mounting index can also be encoded by multiplying
+the scalar input by 23^r. The same fractions leave that index
+intact. This optional prime allows all eight mountings with one
+decoder, with no increase in the list of fractions.
+
+Loading the address and the physical information requirement
+
+Write s=∑_{k=0}^5 2^k e_k using the six outcomes in the
+address ordering of the phase readout. Starting with p·2x,
+multiply by p^(2^k) on a negative sign e_k=1 and by 1 on a
+positive sign. At the end of prep the integer is p^(1+s)·2x.
+The common prefix can occur before an arm choice. The private
+arm selector loads p^(64b), then the schedule needs no further
+mark read or arm request. Its divisibility retains exactly the
+address used on the first block. An untagged state can instead
+represent a common early rejection, given the existing geometric
+guard or its exact mounted integer test.
+
+The two-prime construction gives an explicit map from an
+available sequence of registered zero-phase readouts into
+repeatable, bounded arithmetic control. It uses the same
+calibrated physical pulse motion and clock schedule as the
+full-clock construction. It requires the registered actuator
+to carry or access the integer tag, retain the composed path
+through all blocks and implement the same normalized pulse for
+each allowed representative. The arithmetic multiplication
+therefore supplies a control encoding conditional on that access.
+The zero phase to physical tag transducer and continuous pulse
+actuator still require a carrier realization.
+
+The tag distinguishes representatives of the same signed ray.
+A deterministic controller whose only state is that ray cannot
+execute both specified words for all accepted addresses. In
+fact, at any fixed one of the eight rows, if both s and b are
+selected initially and no later input supplies either value,
+at least 24 distinct auxiliary initial states are required on
+acceptance. Among the twelve choices at fixed b, distinct s
+give distinct first normalized endpoints by the calibrated
+signed axial separation. A first-pulse coincidence between
+different b values occurs exactly for complementary s values.
+Then their first three letters agree. Both return to x and
+the fourth letters are opposite, so their fourth endpoints
+are distinct. Thus all 24 paths are distinct from the same
+starting ray. Equality of their complete scalar clocks leaves
+this lower bound on the information carried by the controller.
+If b is provided as a separate fixed control, the lower bound
+for accepted s alone is twelve.
+
+Restoring a common control state at a coherent readout
+
+If the two arms are coherent, the branch label belongs to the
+accessible logical path. On the promised controller states the
+map |b,s,d> ↦ |b,s,d+1 mod 6> is a permutation. It admits an
+abstract reversible implementation retaining b and s. At the
+boundary its phase is again zero. With b retained, a controlled
+inverse of the branch tag loading maps p^(1+s+64b)·2x back to
+p^(1+s)·2x on both paths. An identical controlled inverse can
+erase a prepared passing tag coherently from an accessible
+controller. The arithmetic labels specify the permutation.
+An actual coherent implementation also requires no inaccessible
+record of the branch-dependent tags or of its prior updates.
+For a fixed mark and address, if pure environment states E_0,E_1
+remain after the control reset, the off-diagonal is multiplied
+by <E_1,E_0>. A readable discarded copy of the branch-dependent
+tag yields orthogonal records and removes this cross term.
