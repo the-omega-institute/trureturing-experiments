@@ -1,0 +1,213 @@
+{
+  "status": "written_diagnostics_only",
+  "checks": {
+    "rational_mean": 614,
+    "periodic_lipschitz": 9210,
+    "primitive_identity": 4605,
+    "joint_coefficient": 4605,
+    "strip_moments": 58,
+    "left_moments": 58,
+    "left_geometric": 29,
+    "rational_endpoint_tail": 40,
+    "minimum_tail": 20,
+    "complete_source_tail": 20,
+    "shared_quadrature": 20,
+    "complete_joint": 20,
+    "weighted_covariance": 20,
+    "mean_omission_negative_control": 29,
+    "cusp_lower": 7,
+    "cusp_upper": 7,
+    "finite_tail_obstruction": 7
+  },
+  "total": 19369,
+  "cases": [
+    {
+      "K": 4,
+      "x1": "-1/16",
+      "x2": "0",
+      "source_tail": "0.0625000000000",
+      "complete_debit": "[0.0625338961747 +/- 2.48e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "-1/16",
+      "x2": "0",
+      "source_tail": "[0.0633517795139 +/- 1.12e-14]",
+      "complete_debit": "[0.0633876057995 +/- 4.55e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "-1/64",
+      "x2": "0",
+      "source_tail": "[0.0372858493925 +/- 1.72e-15]",
+      "complete_debit": "[0.0372943234362 +/- 2.06e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "-1/64",
+      "x2": "0",
+      "source_tail": "[0.0375048977866 +/- 4.49e-15]",
+      "complete_debit": "[0.0375138666019 +/- 1.80e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "2/7",
+      "x2": "3/10",
+      "source_tail": "[0.0353700931401 +/- 3.69e-14]",
+      "complete_debit": "[0.0353778408372 +/- 1.68e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "2/7",
+      "x2": "3/10",
+      "source_tail": "[0.0355705253964 +/- 2.74e-14]",
+      "complete_debit": "[0.0355787257759 +/- 3.76e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "1/3",
+      "x2": "7/20",
+      "source_tail": "[0.0386959306664 +/- 2.81e-14]",
+      "complete_debit": "[0.0387049696463 +/- 1.43e-15]"
+    },
+    {
+      "K": 4,
+      "x1": "1/3",
+      "x2": "7/20",
+      "source_tail": "[0.0389294376108 +/- 1.65e-14]",
+      "complete_debit": "[0.0389390040569 +/- 3.39e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "5/13",
+      "x2": "1013/2600",
+      "source_tail": "[0.0176286432215 +/- 4.13e-14]",
+      "complete_debit": "[0.0176313549155 +/- 1.93e-14]"
+    },
+    {
+      "K": 4,
+      "x1": "5/13",
+      "x2": "1013/2600",
+      "source_tail": "[0.0176991814160 +/- 1.43e-14]",
+      "complete_debit": "[0.0177020523250 +/- 1.80e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "-1/16",
+      "x2": "0",
+      "source_tail": "[0.0208333333333 +/- 3.34e-14]",
+      "complete_debit": "[0.0209028960043 +/- 4.13e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "-1/16",
+      "x2": "0",
+      "source_tail": "[0.0211136429398 +/- 1.49e-14]",
+      "complete_debit": "[0.0211852070939 +/- 4.06e-15]"
+    },
+    {
+      "K": 12,
+      "x1": "-1/64",
+      "x2": "0",
+      "source_tail": "[0.0201200323821 +/- 4.10e-14]",
+      "complete_debit": "[0.0201374230498 +/- 1.11e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "-1/64",
+      "x2": "0",
+      "source_tail": "[0.0201921442889 +/- 1.23e-14]",
+      "complete_debit": "[0.0202100481997 +/- 2.02e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "2/7",
+      "x2": "3/10",
+      "source_tail": "[0.0196756318734 +/- 4.96e-14]",
+      "complete_debit": "[0.0196915319125 +/- 3.71e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "2/7",
+      "x2": "3/10",
+      "source_tail": "[0.0197416159060 +/- 4.86e-14]",
+      "complete_debit": "[0.0197579855321 +/- 1.16e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "1/3",
+      "x2": "7/20",
+      "source_tail": "[0.0203857258552 +/- 3.69e-14]",
+      "complete_debit": "[0.0204042759008 +/- 3.90e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "1/3",
+      "x2": "7/20",
+      "source_tail": "[0.0204625969972 +/- 1.22e-14]",
+      "complete_debit": "[0.0204816941970 +/- 2.15e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "5/13",
+      "x2": "1013/2600",
+      "source_tail": "[0.0121355817782 +/- 7.30e-16]",
+      "complete_debit": "[0.0121411467919 +/- 1.87e-14]"
+    },
+    {
+      "K": 12,
+      "x1": "5/13",
+      "x2": "1013/2600",
+      "source_tail": "[0.0121588051578 +/- 3.04e-14]",
+      "complete_debit": "[0.0121645353430 +/- 3.18e-14]"
+    }
+  ],
+  "cusp": [
+    {
+      "denominator": 16,
+      "actual_secant": "[2.54210722346985704 +/- 2.78e-18]",
+      "finite_approximant_secant": "[1.83331686359818072 +/- 8.12e-19]",
+      "residual_secant": "[0.708790359871676322 +/- 4.15e-20]"
+    },
+    {
+      "denominator": 32,
+      "actual_secant": "[3.22043182270945297 +/- 3.20e-18]",
+      "finite_approximant_secant": "[1.95831530391475722 +/- 1.19e-18]",
+      "residual_secant": "[1.26211651879469575 +/- 4.38e-18]"
+    },
+    {
+      "denominator": 64,
+      "actual_secant": "[3.90596725253831921 +/- 6.04e-19]",
+      "finite_approximant_secant": "[2.02081452407304547 +/- 1.38e-18]",
+      "residual_secant": "[1.88515272846527374 +/- 7.69e-19]"
+    },
+    {
+      "denominator": 128,
+      "actual_secant": "[4.59525837947876194 +/- 1.60e-18]",
+      "finite_approximant_secant": "[2.05206413415218960 +/- 3.54e-18]",
+      "residual_secant": "[2.54319424532657234 +/- 1.95e-18]"
+    },
+    {
+      "denominator": 256,
+      "actual_secant": "[5.28646498470069165 +/- 1.59e-19]",
+      "finite_approximant_secant": "[2.06768893919176166 +/- 9.89e-19]",
+      "residual_secant": "[3.21877604550892999 +/- 1.15e-18]"
+    },
+    {
+      "denominator": 512,
+      "actual_secant": "[5.97863874021156816 +/- 3.47e-18]",
+      "finite_approximant_secant": "[2.07550134171154769 +/- 2.86e-19]",
+      "residual_secant": "[3.90313739850002047 +/- 3.19e-18]"
+    },
+    {
+      "denominator": 1024,
+      "actual_secant": "[6.67129842388646107 +/- 2.93e-18]",
+      "finite_approximant_secant": "[2.07940754297144071 +/- 4.08e-18]",
+      "residual_secant": "[4.59189088091502036 +/- 1.16e-18]"
+    }
+  ],
+  "finite_approximant_Lipschitz_bound": "[2.08331374423133372 +/- 1.56e-18]",
+  "root_condition": "unacquired; arbitrary rational cusps are not certified actual roots",
+  "rational_mean": "sum_period B2=1/(6S), so mean=1/(6S^2); never subtracted",
+  "chart_covariance": "G2*D_pair+abs(G2-G1)*E1; actual Green budget remains separate"
+}
