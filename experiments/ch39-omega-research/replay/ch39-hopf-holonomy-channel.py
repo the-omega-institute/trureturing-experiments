@@ -1,5 +1,6 @@
 """Exact rational witnesses for descent and phase averaging of spherical holonomy."""
 from fractions import Fraction as Q
+from functools import cache
 from itertools import combinations_with_replacement, product
 from pathlib import Path
 from random import Random
@@ -709,6 +710,20 @@ def certify_correlated_phase_bell_calibration():
     print("singlet-only tolerance max(0, 1-2ε), uniformly labeled Bell XOR tolerance 0")
 
 
+def weighted_trace(kraus, preparation, observable, scale=1):
+    # Apply rational weights after forming the small Gaussian-integer matrix traces.
+    return sum(weight * real_fraction(trace(matmul(matrix_conjugate(operator, preparation), observable)), scale)
+               for weight, operator in kraus)
+
+
+def assert_trace_preserving(kraus):
+    gram = tuple((weight, matmul(matrix_adjoint(operator), operator)) for weight, operator in kraus)
+    assert all(weight >= 0 for weight, _ in gram)
+    for i, j in product(range(4), repeat=2):
+        assert sum(weight * real_fraction(matrix[i][j].real, 1) for weight, matrix in gram) == (i == j)
+        assert sum(weight * real_fraction(matrix[i][j].imag, 1) for weight, matrix in gram) == 0
+
+
 def certify_uniform_bell_input():
     """Check one common Pauli table for uniform input and exact nonuniform obstructions."""
     labels = range(4)
@@ -723,17 +738,8 @@ def certify_uniform_bell_input():
     marginals = coupling["marginals"]
     uniform = (Q(1, 4),) * 4
 
-    def weighted_trace(kraus, preparation, observable, scale=1):
-        return sum(weight * real_fraction(trace(matmul(matrix_conjugate(operator, preparation), observable)), scale)
-                   for weight, operator in kraus)
-
     def certificate(kraus):
-        # The matrices contain small Gaussian integers. Rational Kraus weights are applied to scalar traces.
-        gram = tuple((weight, matmul(matrix_adjoint(operator), operator)) for weight, operator in kraus)
-        assert all(weight >= 0 for weight, _ in gram)
-        for i, j in cells:
-            assert sum(weight * real_fraction(matrix[i][j].real, 1) for weight, matrix in gram) == (i == j)
-            assert sum(weight * real_fraction(matrix[i][j].imag, 1) for weight, matrix in gram) == 0
+        assert_trace_preserving(kraus)
 
         table = tuple(tuple(sum(weight * real_fraction(
             abs_square(trace(matmul(pauli_pair[i, j], operator))), 16)
@@ -828,7 +834,111 @@ def certify_uniform_bell_input():
           f"both cycles for each, selected axes {tuple(axis_counts.values())}")
 
 
+def certify_biased_bell_calibration_obstruction():
+    """Use only the calibrated local and Bell XOR laws to rule out the shared table."""
+    labels = range(4)
+    identity = PAULI[0]
+    pair_identity = tensor(identity, identity)
+    bell = singlet_labelled_bell()
+
+    @cache
+    def calibration(axis, same_sign, squared_sine):
+        # Average the two angle-reversed product unitaries. Their even term has
+        # rational coefficients; the odd term only retains its squared scale.
+        direction = 1 if same_sign else -1
+        generator = PAULI[axis]
+        denominator = squared_sine.denominator
+        numerator = squared_sine.numerator
+        even = matrix_sum((denominator - numerator, pair_identity),
+                          (-direction * numerator, tensor(generator, generator)))
+        odd = matrix_sum((1, tensor(generator, identity)),
+                         (direction, tensor(identity, generator)))
+        kraus = ((Q(1, denominator**2), even), (squared_sine * (1 - squared_sine), odd))
+        assert_trace_preserving(kraus)
+
+        local_laws = []
+        for side in (0, 1):
+            local_axes = tuple(tensor(p, identity) if side == 0 else tensor(identity, p) for p in PAULI[1:])
+            transfer = tuple(tuple(weighted_trace(kraus, prep, observable, 4) for observable in local_axes)
+                             for prep in local_axes)
+            expected = tuple(1 if measured == axis else 1 - 2 * squared_sine for measured in range(1, 4))
+            assert transfer == tuple(tuple(value if i == j else 0 for j in range(3))
+                                     for i, value in enumerate(expected))
+            diagonal = tuple(transfer[i][i] for i in range(3))
+            local_laws.append(tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
+                                    for character in PAULI_SIGNS))
+        expected_law = tuple(1 - squared_sine if i == 0 else squared_sine if i == axis else 0 for i in labels)
+        assert local_laws == [expected_law, expected_law]
+
+        change = 4 * squared_sine * (1 - squared_sine)
+        transition = tuple(tuple(weighted_trace(kraus, preparation, effect, 16) for effect in bell)
+                           for preparation in bell)
+        for label, row in enumerate(transition):
+            active = (label not in (0, axis)) if same_sign else (label in (0, axis))
+            assert row == tuple(
+                (1 - change if target == label else change if target == (label ^ axis) else 0)
+                if active else int(target == label) for target in labels)
+        return local_laws, transition
+
+    def verify_axis(sampling_law, axis):
+        first_mass = sampling_law[0] + sampling_law[axis]
+        heavier = max(first_mass, 1 - first_mass)
+        same_sign = first_mass < Q(1, 2)
+        slope = 4 * heavier - 2
+        optimum = (2 * heavier - 1) / (4 * heavier)
+        optimum_gap = (2 * heavier - 1)**2 / (4 * heavier)
+        assert 0 < optimum < 1
+        # Match the linear and constant coefficients after completing the square.
+        assert 8 * heavier * optimum == slope
+        assert optimum_gap == 4 * heavier * optimum**2
+        tangent = (2 * heavier - 1) / 2
+        trial = tangent**2 / (1 + tangent**2)
+
+        def gap(squared_sine):
+            (left, right), transition = calibration(axis, same_sign, squared_sine)
+            measured = bell_xor_law(transition, sampling_law)
+            expected = 4 * heavier * squared_sine * (1 - squared_sine)
+            assert measured == tuple(1 - expected if i == 0 else expected if i == axis else 0 for i in labels)
+            difference = measured[axis] - left[axis] - right[axis]
+            assert difference > 0
+            assert difference == optimum_gap - 4 * heavier * (squared_sine - optimum)**2
+            return difference
+
+        trial_gap = gap(trial)
+        assert gap(optimum) == optimum_gap
+        return trial_gap, optimum_gap, same_sign
+
+    denominator = 12
+    nonuniform = axis_cases = 0
+    trial_gaps, optimum_gaps, angle_choices = [], [], set()
+    for samples in combinations_with_replacement(labels, denominator):
+        law = tuple(Q(samples.count(label), denominator) for label in labels)
+        axes = [axis for axis in range(1, 4) if law[0] + law[axis] != Q(1, 2)]
+        assert bool(axes) == (law != (Q(1, 4),) * 4)
+        nonuniform += bool(axes)
+        for axis in axes:
+            trial_gap, optimum_gap, same_sign = verify_axis(law, axis)
+            trial_gaps.append(trial_gap)
+            optimum_gaps.append(optimum_gap)
+            angle_choices.add((axis, same_sign))
+            axis_cases += 1
+    assert angle_choices == set(product(range(1, 4), (False, True)))
+    assert min(trial_gaps) == Q(46, 21025)
+    assert min(optimum_gaps) == Q(1, 84)
+
+    near_counts = ((301, 299, 300, 300), (299, 301, 300, 300))
+    for counts in near_counts:
+        law = tuple(Q(count, 1200) for count in counts)
+        _, optimum_gap, _ = verify_axis(law, 3)
+        assert optimum_gap == Q(1, 721200)
+    print(f"Bell calibration obstruction: {nonuniform} nonuniform denominator-{denominator} laws, "
+          f"{axis_cases} axis cases, both angle choices on all three axes")
+    print(f"Calibration-only gap: smallest trial {min(trial_gaps)}, smallest optimum {min(optimum_gaps)}, "
+          f"{len(near_counts)} denominator-1200 controls with optimum {optimum_gap}")
+
+
 def main():
+    certify_biased_bell_calibration_obstruction()
     certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
