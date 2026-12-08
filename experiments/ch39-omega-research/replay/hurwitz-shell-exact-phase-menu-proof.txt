@@ -1,0 +1,62 @@
+Exact returned phases of the Hurwitz shell with one control bit
+
+Use the all-length shell-preserving model and its proof in the
+companion hurwitz-shell-one-bit-obstruction-proof.txt. Let G be
+the orthogonal group of the 24 signed Hurwitz units in four real
+coordinates. Its order is 1152=2^7 3^2. Its matrices are rational
+because their four columns are Hurwitz units. The control-bit group
+consists of arbitrary branchwise G matrices and the interchange of
+the two branches on the fixed eight-dimensional representation.
+
+Write μ_m for the complex mth roots of unity. The union of eigenvalues
+of the elements of G is exactly μ_8 ∪ μ_12. For the upper bound a root
+of order n must divide the group order. Its cyclotomic polynomial
+divides the characteristic polynomial of the rational four by four
+matrix, so φ(n)≤4. Among divisors of 1152 this gives
+n∈{1,2,3,4,6,8,12}.
+
+A signed cyclic permutation of the four coordinates with one minus
+sign has characteristic polynomial x^4+1, exhibiting a primitive
+eighth root. For a primitive twelfth root use q↦a q conj(i), with
+a=(1+i+j+k)/2. This shell automorphism has sixth power −I, since
+a^6=1 and i^6=−1. Its fourth power is left multiplication by a^4,
+which differs from identity. Since its twelfth power is identity, it
+has an eigenvalue of order twelve. Powers of these two automorphisms
+exhibit every root in the stated union.
+
+A branch-preserving operator has eigenvalues only in μ_8∪μ_12.
+For a branch-swapping operator W=[[0,A],[B,0]], W² has diagonal
+blocks AB and BA. Thus every eigenvalue is in μ_16∪μ_24. Conversely,
+every square root of an eigenvalue of G occurs with B=I and suitable
+A. The exact menu of clean relative phases is therefore
+
+    μ_16 ∪ μ_24,
+
+with 32 distinct values. This describes individual exact ray return
+with arbitrary input in the eight-dimensional representation. On the
+48th-root grid the menu selects the multiples of two or three. Its
+largest angular gap is 2π/24. The largest possible distance from a
+desired unit phase to this menu, measured as a complex chord, is
+2 sin(π/48). For a fixed nonzero prime-power tone on the positive RH
+ordinates the target angles equidistribute by fixed-frequency Landau
+averaging at all nonzero integer harmonics. Hence the worst error
+through T tends to at least that radius under exact ray return in
+this shell model. It is sharp in the relaxation that allows any
+returned eigenvector and any shell operator to be selected by mark.
+
+The phase menu is smaller when a prescribed product control reference
+and a whole complex rank-three purifier support must be returned.
+Fix a nonzero control vector c=(α,β) and a three-plane S in C^4, and
+require W(c⊗ψ)=z c⊗ψ for every ψ in S. Any real orthogonal matrix acting
+as scalar ξ on S must have ξ real. Indeed S∩conj(S) contains a nonzero
+real vector, on which the matrix action is real. For a block-preserving
+W, a nonzero control component then forces z=±1. For a swap, a nonzero
+component cannot return alone. The squared operator is block
+preserving and gives z²=±1 on the same S. Thus z∈μ_4. All four are
+attained in the full shell group with the single fixed control
+c=(1,i)/sqrt(2): block signs give ±1 and the swaps with A=I, B=−I
+and their negatives give ±i on every purifier vector. For this product
+rank-three model the sharp relaxed asymptotic worst phase error on
+the RH catalogue is therefore 2 sin(π/8). These finite menus apply to
+the stated shell endpoint operations with one control bit. A coherent
+mixing or a phase-bearing extended operation calls for its own model.

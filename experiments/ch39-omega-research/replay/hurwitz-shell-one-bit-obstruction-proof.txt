@@ -1,0 +1,222 @@
+An unbounded-word shell obstruction to the full marked prime-power phase
+
+Scope and verdict
+-----------------
+Propose the precise conditional obstruction below. Revise any inference from
+clean depth-one XOR plus fixed native quaternion masks to an arbitrary marked
+spectral unitary. This is a paper proof with an exact finite-shell replay. It
+is not a new RH proof or a Lean/kernel replay. It does not establish that every
+operation of the original physical port satisfies the shell hypothesis.
+
+1. What is transferred from the pinned Alpoge proof
+--------------------------------------------------
+At book pin 1d35266813ba7bab75f790864bcba7b1fade01e9,
+books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md:88 describes
+A (short forms), B (enough forms), C (integral forms are long), comparing the
+SAME theta-lift covolume. At library pin
+60276949713f7d3308a8cece95a2c8483e382dfa,
+D5/S3/Zeros/GRH/New/Main.lean:45-89 specifies the all-conjugate covolume and
+index budget, :135-159 cancels the common main height in star_inequality,
+:163-181 obtains the one-sided prime-error estimate, and :188-200 uses the
+Landau-type criterion. Heights/Heights.lean:33-44,76-91 retains all places
+and proves HeightLe.nonneg using the product formula. LongForms.lean:74-85
+retains independent rows, near-full rank, index and all-conjugate bounds.
+
+The transferable mechanism used here is discrete arithmetic data inside a
+bounded positive-definite norm shell. It is a finite-dimensional special
+analogy, not an identification with Alpoge's theta lift or an attribution of
+the following theorem to him. The earlier seat already proved a general
+content/covolume contract; that result is not resubmitted here.
+
+2. Precise shell and allowed endpoint operations
+----------------------------------------------
+Use the fixed ordered real basis (1,i,j,k) of Hamilton quaternions, with
+ij=k and i^2=j^2=k^2=-1. Let
+  R = {+/-1,+/-i,+/-j,+/-k}
+      union {(+/-1 +/-i +/-j +/-k)/2},
+where all sixteen sign choices in the second set occur. Let
+  L = Z^4 union (Z+1/2)^4 = span_Z R.
+The 24 points R are exactly the squared-norm-one vectors of L.
+
+Let G={T in O(4,R): T(R)=R}. Use the complexification of this SAME real
+four-coordinate representation for amplitudes. No projective quotient is
+taken: I and -I are distinct.
+
+Allowed operations on one such carrier and one retained two-state control
+are independent G-operations in each control branch and a swap of the two
+branches. Equivalently they lie in
+  M = (G x G) semidirect S_2,
+acting on C^4 direct-sum C^4. This menu contains every native bilateral
+letter q -> u_a q bar(u_b), u_a=(1+a1*i+a2*j+a3*k)/2, all signed coordinate
+permutations, all controlled versions of these operations, the occupied
+bus XOR in any coordinate-pair encoding, and control-bit NOT. We even allow
+this whole supermenu, whether or not all of it is available in the port.
+
+Assumptions: exact deterministic endpoint words, one fixed retained control
+bit, no operation mixing its two amplitude branches except their swap,
+and one fixed common calibration (conjugating the whole representation is
+harmless). Intermediate free evolution that adds an extra endpoint operator
+must also belong to this menu. No parameter-dependent external calibration,
+postselection, growing workspace, arbitrary purifier mixing, or continuous
+spectral oracle is included. These are mathematical hypotheses, not claims
+about the complete original physical operation set.
+
+3. Full proof of the unbounded-word finite-shell theorem
+------------------------------------------------------
+First R is closed under quaternion multiplication and conjugation. Products
+with an axial unit just permute and change signs of coordinates. For two
+half units, each product coordinate is a sum of four signed ones divided by
+4, hence a half integer. Norm multiplicativity makes the product norm one.
+A vector in (1/2)Z^4 of squared norm one has its doubled coordinates summing
+in squares to 4; thus either one is +/-2 and the others zero, or all four
+are +/-1. These are exactly R. Conjugation visibly preserves R. Hence
+left or right multiplication by an element of R preserves R bijectively.
+Signed coordinate permutations preserve R as well. Every native letter
+therefore belongs to G; this concerns full signed operators.
+
+Exactly |G|=1152. If T belongs to G, put a=T(1) in R. Then L_bar(a) T fixes
+1 and preserves R. It must send the imaginary basis i,j,k to mutually
+orthogonal imaginary members of R. Those members are precisely the six
+signed axes +/-i,+/-j,+/-k, so these images form a signed permutation of
+three coordinates. Conversely every map L_a diag(1,P), with a in R and P
+a signed permutation of three axes, preserves R and is orthogonal. The
+representation is unique: a is the image of 1, then P is determined.
+Consequently |G|=24*(2^3*3!)=1152. This also proves finiteness without a
+word-length cutoff. Equivalently G is the orthogonal automorphism group of
+L: preserving R preserves its integer span, and preserving L preserves
+its minimal shell R.
+
+M has order 2*1152^2=2654208, since branch-preserving and branch-swapping
+operators are disjoint and each has 1152^2 choices. Its closure under
+multiplication and inverse follows directly from block matrices and the
+branch swap. Every arbitrarily long allowed word, and every actual relative
+comparison W=U_outer^* U_S of two such words, belongs to M. By Lagrange,
+  W^N=I,                        N=2654208.                 (1)
+For any nonzero complex vector v, if Wv=zv then iterating (1) gives
+  z^N=1.                                                 (2)
+This includes a clean returned carrier/purifier vector and retains a
+relative minus sign. A fixed common calibration K merely replaces W by
+KWK^{-1}, leaving (1)-(2) unchanged.
+
+The conclusion even allows different finite words W_gamma and nonzero
+reference vectors v_gamma for different spectral labels gamma: each
+satisfies the SAME exponent N, so any clean diagonal spectral phase
+constructed this way obeys Z^N=I. Coherent selection among these blocks
+does not remove their common exponent. This extension does not grant or
+prove the physical availability of such spectral selection.
+
+4. The actual prime-power marked unitary cannot have finite order
+----------------------------------------------------------------
+Let p be prime, r>=1, m=p^r. On the Hilbert space with an orthonormal basis
+of positive nontrivial zeta-zero occurrences (multiplicity retained), define
+  Z_m e_gamma = exp(+i gamma log m) e_gamma.
+This definition uses the actual ordinate labels, not an assumed native
+realization. Then Z_m has infinite order.
+
+Proof. Suppose Z_m^n=I for some integer n>=1. On every basis vector,
+  exp(+i gamma log(m^n))=1,
+since log(m^n)=n log m. Put x=m^n=p^(rn)>1. For every height H>0,
+  S_x(H)=sum_{0<gamma<=H} multiplicity(gamma)*exp(+i gamma log x)
+is therefore a nonnegative real number. Thus Re(S_x(H)/H)>=0.
+The pinned theorem LandauFixed.Cutoff.actual_fixed_phase_tendsto,
+Cutoff.lean:89-94, states, with the inclusive positive cutoff and
+multiplicities, that
+  S_x(H)/H -> -realMangoldt(x)/(2*pi*sqrt(x)).
+At the integer prime power x=p^(rn), realMangoldt(x)=Lambda(p^(rn))=log p>0.
+The asserted limit is strictly NEGATIVE. The closed set [0,infinity)
+cannot contain a sequence/net with a strictly negative limit. Equivalently,
+eventual error less than half the absolute limit forces negative real
+part, contradicting its nonnegativity. This proves the claim for every n.
+No zero-count asymptotic or individually irrational gamma log m/pi is
+assumed. In particular we do NOT assert that every individual eigenphase
+has infinite order; the uniform operator statement is what was proved.
+
+Combining with section 3: this full marked Z_m cannot be cleanly realized
+by the stipulated shell-preserving menu, even with unbounded word lengths
+and eigenlabel-dependent choices. A finite height truncation is a different
+problem; the proof supplies no explicit first violating zero height.
+
+Both signs +/-gamma may be retained by adding the conjugate negative
+spectrum. Restriction to the invariant positive sector already yields the
+contradiction, so dropping a signed trajectory is unnecessary.
+
+5. Why the shell hypothesis is substantive
+-----------------------------------------
+A finite rational alphabet alone is insufficient. The single rational
+unit quaternion q=(3+4i)/5 gives an infinite-order left multiplication.
+If q^n=1, the complex root z=(3+4i)/5 would be a root of unity, so z and
+z^{-1} would be algebraic integers. Their sum 6/5 would be a rational
+algebraic integer, hence an integer, a contradiction. L_q is orthogonal
+but sends 1 in R to q outside R. Its powers preserve the localized module
+Z[1/5]^4, which is not a discrete lattice. Thus positive norm, rationality
+and finite alphabet do NOT replace preservation of a common arithmetic
+lattice/shell. This is the local-denominator boundary of the transfer.
+
+Likewise a general purifier Hadamard or arbitrary continuously programmed
+unitary is outside the stated block menu. Failure of our invariant is not
+proof of universality; it only removes this obstruction.
+
+6. QRAM, signs, clocks, and the exact remaining premise
+-----------------------------------------------------
+HannSpatialQram.correctness:303-317 at the library pin proves clean XOR
+on arbitrary superpositions. At depth one with data (0,1), it maps the
+occupied bus b to b xor a, restores routers, and preserves address a.
+Its matrix is a permutation matrix. Under a specified coordinate-pair
+encoding into the marked real four-coordinate carrier, the target X is a
+signed coordinate permutation. The theorem supplies the clean control;
+it does not supply a non-torsion marked Z, a continuously variable phase,
+or the identification of every physical register with this representation.
+The finite shell theorem is conditional on that common representation.
+
+The book's appendix-g-s-arc-guarded-phase-return.md:116-122 obtains the
+two-step comparison using a GIVEN controlled spectral unitary. Its guards
+are 1/2 and its signed endpoints coincide, but these facts do not derive
+that supplied Z. The present theorem tests that exact interface. It does
+not alter either signed route, forward clock history, elapsed-time
+normalization, the spectral gain, or any guard. Adding filters/guards to
+our finite menu only removes words, so cannot evade the obstruction.
+
+The sign of phase is independently fixed by
+DirichletPolynomialMeanSquare.phase:22 as exp(+i v t). The Landau limit is
+HEIGHT-normalized, inclusive, multiplicity weighted, with coefficient
+-log p/(2*pi*p^(rn/2)), NOT -log(p^(rn)) and NOT a probability or a
+zero-count-normalized mean. Clock retiming alone does not change an
+endpoint word in the stipulated model; a dynamical phase from retiming
+must be counted as an additional operator and tested for shell preservation.
+The book's timing arithmetic also checks conditionally on its stated forward
+speed bound: sqrt(5/3)<13/10 because 169/100-5/3=7/300>0. Hence the
+forward allowance, common return, and two gate steps sum to less than
+  (29/20 + 1/2 + (2/3)*(13/10))*pi*a
+  = (169/60)*pi*a < 3*pi*a.
+This checks that scalar budget, not the archived interval proof establishing
+the forward two-clock trajectories. It does not manufacture a new lawful
+clock variation. No relation between angular edge length and logarithmic reset clocks is
+used. The previous eight-edge periodicity and finite-matching results
+are not reproved or conflated here.
+
+Exact missing premise for applying the obstruction to the ORIGINAL port:
+prove that every residual endpoint operator available on the SAME retained
+mark and purifier, including geometrical/free evolution after compensation
+and every calibration, preserves a single fixed conjugate of the shell
+(or otherwise has the same finite exponent). Alternatively exhibit the
+specific lawful native operation that violates this invariant and produces
+the required non-finite-order spectral dependence. The pinned sources
+prove native bilateral closure and clean XOR, and explicitly SUPPLY the
+spectral Z in the two-step construction; they do not establish that broader
+operator-menu premise. Thus this result does not reject all repairs of the
+physical phase port or settle rational eight-edge matching.
+
+7. Independent exact test and evidence boundary
+------------------------------------------------
+Run: python3 hurwitz_unbounded_replay.py
+The standard-library Fraction replay checks all 576 R-products, all
+64*24 native-letter images, all 384 signed coordinate permutations,
+all 1152 ordered orthonormal R-frames and their full shell action, and
+controlled X/Z plus branch swap on the 48-vector direct-sum shell.
+The saved certificate records 3661 assertions, PASS. This is finite exact
+arithmetic, not a bounded-depth word enumeration. The infinite-order
+spectral corollary is the short positivity-versus-negative-Landau-limit
+proof above; no numerical zeta samples are passed off as its proof.
+All source excerpts were read by explicit SHA with GIT_NO_LAZY_FETCH=1
+and GIT_OPTIONAL_LOCKS=0. See pinned_source_excerpts.txt and
+source_manifest.json for numbered extracts and blob SHA256 digests.
