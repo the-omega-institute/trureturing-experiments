@@ -863,3 +863,5 @@ The [finite-band survival amplitude replay](survival-bandwidth.md) determines th
 The [short-window minimax replay](short-window-minimax.md) gives the exact optimum over an entire time window of normalized length at most π. It identifies a symmetric three-slot minimizing spectrum, its one- or two-hold variational certificate and the half-period weak-rate coefficient, with a full-period counterexample to edge optimality.
 
 The [survival-probability minimax replay](survival-probability-minimax.md) determines the exact phase-independent population discrepancy on the doubled-time short window. It realizes the optimum by two frequencies and bounds independent Bernoulli trial complexity with ideal or imperfect calibrated readout.
+
+The [rate-independent survival replay](rate-free-survival.md) constructs fixed-time statistical certificates with a lower rate bound and an affine readout contrast that cancels unknown constant preparation and measurement offsets. It verifies conditional-label optimality, adaptive sample bounds and exact overlap for some hold geometries.
