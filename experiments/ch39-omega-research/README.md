@@ -42,6 +42,8 @@
 
 若还给定了三项循环读数的实际数值，所有可行联合表构成一个平移后的三维单纯形，或在直径为零时只剩一张表。把未测的三个特征标系数置零后做逆变换，四个块最小值的和决定记录是否相容，也给出相容记录的直径和重建公式。 [固定循环读数的单纯形与复算](replay/ch39-hopf-holonomy-channel.md#固定三项循环读数的可行表)
 
+给定可行的行、列与 XOR 分布后，一个循环符号三元组的最大概率是四个格容量之和。每格容量同时受单标签与二元切割约束。有一组分布的单标签上界为 $1/3$，实际最大概率为零。 [符号概率上界与取等复算](replay/ch39-hopf-holonomy-channel.md#固定非均匀分布下的循环符号概率)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)
