@@ -387,3 +387,52 @@ At \(u=4\) the longitudinal integral gives \(F^{(4)}(4)=20700996900005/291572972
 The calculation fixes the schedule, angular laws and no-incoming-wave condition on a flat background. A material realization needs a local control implementing those angular laws after the record, and the stress of the controller and the record carrier must be included or independently bounded. The outgoing coefficient describes the linearized retarded response to the stated pair ensemble. At that order it also describes the mean of the individual trial fields. If the same local apparatus is reset for both preparations of the [single-bit calibration](#detector-laws-for-a-single-bit-feedback-model), assigning \(B=1\) to \(+\) multiplies the branch mean tide contrast by \(p_H-p_L=36/169\) in the preparation comparison.
 
 Run **`python3 ch39-causal-elastic-shear.py`** from this directory. The replay checks the compact stress symbol, the finite polynomial orbit identities, vertex kinematics, source support, the positive envelope, and the rational enclosure of the outgoing coefficient.
+
+## Rotor coherence with both energy and angular momentum conserved
+
+Use a pair with an incoming mode \(m=0\) and two outgoing modes \(m=\pm1\) of the same pair energy as the incoming mode. The mode label is the pair's axial angular momentum in units of \(\hbar\). In the chosen energy units the rotor state \(n\in\mathbb Z\) has energy \(n^2\), and the energy-store level \(e\ge0\) has energy \(e\) and axial angular momentum zero. Take a local record \(b=\pm1\) with degenerate record energies and zero axial angular momentum. For each admissible input, use the equal-amplitude scattering isometry
+\[
+|0,n,e\rangle\longmapsto
+\frac{1}{\sqrt2}\sum_{m=\pm1}\chi_b(m)
+   |m,n-m,e+n^2-(n-m)^2\rangle ,
+\qquad \chi_b(1)=1,\quad \chi_b(-1)=b .
+\]
+Admissibility requires both output store energies to be nonnegative. The sum of the outgoing mode and rotor angular momenta is \(n\). The new rotor energy plus the new store energy is \(n^2+e\). For fixed \(m\) the map of the two reference labels has an inverse, and the two \(m\) outputs are orthogonal. Thus the input columns are orthonormal within joint charge sectors. The isometry specifies transitions on those columns. A realization also needs a local interaction implementing them and the assumed mode degeneracy.
+
+Let \(\rho\) be the input rotor–store density matrix. After tracing out the rotor and store, each outgoing population equals \(1/2\). The outgoing off-diagonal element satisfies
+\[
+2(\rho_{\mathrm{out}})_{1,-1}
+=b\sum_{n,e}\rho_{(n+2,e-4(n+1)),(n,e)} .
+\]
+Indeed, the two amplitudes contribute to this element when their final rotor and store labels coincide. Define visibility \(V\) as twice the magnitude of this off-diagonal element. The following real preparations give nonnegative sums, so the record selects their sign.
+
+| Rotor–store preparation | Total reference energy | Visibility \(V\) |
+| --- | --- | --- |
+| Equal superposition of \((n,e)=(-3,7),(-1,15),(1,15),(3,7)\) | \(16\) | \(3/4\) |
+| Product of its actual rotor and store marginals | \(8,16,24\) | \(1/4\) |
+| Same superposition dephased between the \(n^2=1\) and \(n^2=9\) sectors | \(16\) | \(1/4\) |
+
+The last preparation is an equal mixture of two product states. They pair the symmetric rotor states on \(n=\pm3\) and \(n=\pm1\) with store levels 7 and 15 respectively. All three preparations have the same two reduced states. The dephased comparison also fixes the sharp total energy.
+
+In the balanced map, an independent stationary store with a density matrix diagonal in the energy basis requires \(4(n+1)=0\) in the off-diagonal sum. Only the rotor coherence between \(n=-1\) and \(n=1\) contributes. Positivity bounds its modulus by \(\sqrt{p_{-1}p_1}\le1/2\). A separable state supported on a single exact total energy is a mixture of product states with sharp rotor energy and sharp store energy. Each product component must lie in the support of the mixture, and a product of two independent energy distributions has a sharp sum only if both are sharp. Thus the same \(V\le1/2\) bound holds for such separable inputs. The symmetric \(n=\pm1\) rotor at store level 7 reaches the bound. The balance restriction is essential. On this last input, sending each occupied \(n=\pm1\) entirely into mode \(m=n\) leaves the same final labels \(n-m=0\) and \(e+1=8\) in both amplitudes and gives \(V=1\).
+
+### Conditional transfer to the elastic cross tide
+
+Use the covariant angle readout on the two outgoing modes relative to a calibrated apparatus orientation. The angular amplitudes proportional to \(e^{\pm i\theta}\) give the probability density \(p_b(\theta)=(1+bV\cos 2\theta)/(2\pi)\) on \([0,2\pi)\). Supply a causal controller that receives this angle and actively rotates the entire signed perturbation \(g/2\) of the preceding elastic source about \(e_1\). It rotates both the spatial profile and the outgoing velocities. Fix all incoming pair preparations and scheduled collision events independently of the readout. A common envelope that dominates every rotated cube is
+\[
+H_* =1297\,\phi(16(\tau-4))(1-z_1^2)_+^3
+       \bigl(1-(z_2^2+z_3^2)/2\bigr)_+^6 .
+\]
+Within the rotated cube, \((1-z_2^2)(1-z_3^2)\le[1-(z_2^2+z_3^2)/2]^2\), with equality when the squared transverse coordinates agree. This gives the pointwise supremum of the original envelope over rotations. The common pair intensity \(H_* /(2E)\) is therefore fixed before the readout while the outgoing angular law stays positive for every angle. The envelope is supported in \(|\mathbf z|\le\sqrt3\) and \(\tau\ge63/16\). The controller must deliver the angle to each event by its scheduled time.
+
+For every angle the rotated perturbation has zero energy-density, momentum-density and trace moments after transport by the earlier cancellation. The common envelope produces the same background in both commands. Their conditional mean lower moments agree everywhere. On the axis, write \(C_{ab}=R_{0a0b}\) for the cross-tidal tensor before rotation. Rotation through \(\theta\) sends \(C_{23}\) to \(C_{23}\cos2\theta+\tfrac12(C_{22}-C_{33})\sin2\theta\). The mean cosine in command \(b\) is \(bV/2\) and the mean sine is zero. Consequently the difference of the two command means at any on-axis point is \(V/2\) times the original elastic branch difference. It is zero for \(R>1\) and \(u<47/16\). At fixed source intensity the large-\(R\) coefficient at \(u=4\), normalized by \(R/(4G)\), is enclosed as follows.
+
+| Rotor–store preparation | Tide factor | Outgoing coefficient |
+| --- | --- | --- |
+| Fixed-energy correlated | \(3/8\) | \([0.0115269391060,\,0.0115269391068]\) |
+| Product of marginals | \(1/8\) | \([0.0038423130353,\,0.0038423130357]\) |
+| Fixed-energy separable | \(1/8\) | \([0.0038423130353,\,0.0038423130357]\) |
+
+For a comparison normalized to one collision per trial in each apparatus, the change from the cube envelope to \(H_*\) also changes the total pair intensity by \(1225\pi/3584\). Divide the factors relative to the original one-collision experiment by this ratio. The scattering calculation establishes the outgoing angle law for the stated conserving isometry and referenced readout. The orientation transmission and conditional matter actuation are supplied physical operations. A gravitational interpretation of measured data also requires including or independently bounding the stress of the rotor, store, record carrier and controls.
+
+Run **`python3 ch39-angular-recoil-store.py`** from this directory. The replay traces the two reference degrees of freedom using rational density matrices, checks the charge-preserving transitions, and reuses the causal elastic pulse enclosure for the scaled tide.
