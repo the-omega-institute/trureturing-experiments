@@ -1,0 +1,210 @@
+A finite rotation alphabet for the static-waist clock model
+
+Fix the same static body axis 1 and the common reference
+normal d=(2i+2j+k)/3. Let x=(i+j)/sqrt(2). Use the known
+continuous canonical gate G_0, the rotation about the unit
+imaginary center n_*=(i+j+k)/sqrt(3) through A=2π/3, and
+its inverse. Its exact-half normal circle through x has
+center length a=sqrt(2/3) and radius r=1/sqrt(3). Write
+X(φ) for its normal at phase φ, with X(0)=x. Then
+
+    d·X(φ)=(10+2 cosφ)/(9 sqrt(2)).
+
+The two added rotation generators are fixed. The first
+uses the minor normal arc from d to x, with angle
+ℓ=arccos(4/(3 sqrt(2))). The corresponding axis is
+perpendicular to d and x in the imaginary normal space.
+The second is the rotation R about d through
+δ=2 arctan(1/256). Every generator fixes the real
+body axis, so its normal trajectory stays on the regular
+waist of the one static body. The R matrix is rational.
+The first map has real coefficients in Q(sqrt(2)),
+since cosℓ=4/(3 sqrt(2)) and sinℓ=1/3.
+
+Six signed address slots
+
+For address s with binary digits e_j, j=0,...,5, set
+m_s=2s−63. A register path W_s consists of rotations
+about d with angle (2e_j−1)2^jδ in increasing slot order.
+The product is H_s=R^m_s. The inverse path uses the
+opposite signed rotations in reverse slot order. Thus
+the two paths are actual retracings whenever consecutive.
+The six dyadic angles depend on the slot and the only
+address-dependent choice in each slot is the sign.
+
+Six slots are necessary to reach 64 distinct frames in
+this two-choice-per-slot model, since m slots have at
+most 2^m words. If the actuator offers only ±δ at each
+slot, replace the jth signed rotation by 2^j equal
+rotations with that sign. This gives 63 slots. It is
+also sharp in that model because the endpoint exponent
+after m equal slots has only m+1 possible values.
+
+The registered literal operation at address s has
+endpoint H_s G_0^ε H_s⁻¹. Here ε is the orientation from
+the SO(4) change of basis for that literal gate and its
+specified inverse. All literal positive-real trigram
+lifts fix an SO(4) plane and rotate its perpendicular
+plane through the prescribed 120 degrees. Their ordered
+orthogonal circle frames allow this calibration at every
+address, including their continuous interpolations in
+gate coordinates. The following physical word realizes
+the registered endpoint and its tangent action through
+actual motion, using the one canonical gate pair.
+
+Starting at d, use the initial arc to x and then W_s
+to H_s x. For each of the six canonical pulses run
+
+    W_s inverse, canonical signed G_0 pulse, W_s.
+
+At checkpoints between these three-part words the
+physical normal is H_s X(φ), exactly the registered
+literal-circle endpoint. With six address slots the
+preparation has seven arcs and each complete return
+block has 78. The equal-angle version has a 64-arc
+preparation and 762 arcs per block. The address is read
+once and retained through the same repeating block.
+
+All physical arcs contribute to the matching clocks
+
+At a fixed canonical phase φ, every register rotation
+keeps h_d=d·X(φ) constant. If ψ is progress along a
+slot with unsigned angular length γ, the fixed-reference
+dot remains h_d and the slot-relative normal overlap is
+
+    h_d²+(1−h_d²) cosψ.
+
+The normal speed per unit ψ is sqrt(1−h_d²). The
+physical inverse-Gauss angular multiplier on the waist
+is the constant μ_0=1/sqrt(2)−1/2. Thus register-slot
+length and the instantaneous physical speed are fixed
+by h_d and by the known unsigned angular schedule.
+The formula holds with either sign of the register
+rotation and at every partial register exponent.
+
+On the two return words the canonical phases as
+functions of total canonical unsigned progress u are
+−u and u for the first turn followed by 4π−u for the
+second. Multiplying both by an orientation sign has
+no effect on their cosines. At corresponding canonical
+phases the two arms consequently have the same h_d.
+The slots on either side of each canonical pulse have
+address-independent unsigned lengths and common stage
+latitudes h_d. Their complete fixed-reference, reset
+and proper histories therefore agree. In a canonical
+pulse the global fixed-reference dot is the displayed
+function of cosφ, the reset profile is (2+cosα)/3
+and the waist length density is μ_0 r. The initial arc
+is the same physical path for every address, and the
+following preparation slots lie at the shared starting
+latitude d·x. The coordinate clock advances according
+to the chosen common schedule.
+
+For smooth actuation use the standard monotone quintic
+angular progress in each slot. Choose a duration for
+each slot larger than 15/8 times its physical length.
+The resulting speed is less than one and both velocity
+and acceleration vanish at the joints. Every initial,
+canonical and register slot has endpoint overlap inside
+(0,1). For register slots this follows from |h_d|<1
+and 0<γ≤32δ<1. There is one uninterrupted global
+fixed-reference clock from d and one accumulated reset
+clock including all the actual submoves.
+
+Transport on a closed sequence
+
+The full concatenated path is on the static waist. At
+every intermediate registered checkpoint, an outgoing
+W_s is followed by the inverse of precisely that path.
+Parallel transport on those two subpaths cancels.
+The preparation W_s cancels the first incoming inverse
+in the complete chronology as well. For the closed
+return starting at H_s x the remaining transport is the
+canonical six-pulse transport conjugated by parallel
+transport along W_s at x. It therefore acts as identity
+on the retraced arm and as an oriented rotation of
+unsigned angle Θ=4π(1−sqrt(2/3)) on the circulating
+arm. The common waist axis is parallel along the
+register arcs and remains its tangent rotation axis.
+Arbitrary repetition gives the corresponding powers.
+
+Reading the address at registered checkpoints
+
+The three distinct canonical checkpoint normals are
+(i+j)/sqrt(2), (j+k)/sqrt(2), and (k+i)/sqrt(2).
+The last two have the same d latitude 1/sqrt(2) and
+their transverse directions about d have azimuth
+separation π/2. The first has a different d latitude,
+4/(3 sqrt(2)). The spread of all register angles
+m_sδ is only 126δ<1<π/3, so applying them to the last
+two normals leaves their azimuth sets disjoint. Within
+any of the three families the rotations have distinct
+angles and no full turn. This gives 192 distinct
+normal checkpoints.
+
+Their minimum separation exceeds 1/256. Within a
+family the transverse radius about d is at least 1/3
+and adjacent register angles differ by 2δ. The least
+chord is at least (2/3) sinδ>1/256. The first family
+is separated from the others by its d component.
+Between the last two families the azimuth difference
+is at least π/2−126δ>π/6, which also gives separation
+greater than 1/256. Therefore normal measurement with
+Euclidean error at most 1/512 permits nearest-table
+address recovery at every registered checkpoint. A
+controller may release only the address rather than
+the canonical phase. During the register submoves the
+compiled word uses its retained address.
+
+Sharp angular cost of robust normal readout
+
+Let the normal observation err by at most η in Euclidean
+norm, with 0<η≤1/512. Consider register paths around d
+that distinguish all 64 addresses by the normal at
+the first registered checkpoint. If B is their worst
+unsigned angular travel, the 64 net angles have real
+representatives in [−B,B]. The checkpoint orbit has
+radius 1/3. Any two representatives for distinct
+addresses have separation greater than
+2 arcsin(3η) on the real angle line. Their normals
+must have chord greater than 2η for bounded-error
+recovery, and that orbit has chord
+(2/3)|sin(Δ/2)|. Sorting the 64 representatives gives
+
+    B > 63 arcsin(3η).
+
+If the observation is constrained to be a unit vector,
+the corresponding bound is
+B > 63 arcsin(3η sqrt(1−η²/4)). Two unit normals can
+share such an observation exactly when their angular
+distance is at most 4 arcsin(η/2). The corresponding
+chord threshold is 2η sqrt(1−η²/4).
+
+Use signed dyadic slots with δ tending down to
+arcsin(3η) from above. The addresses then have equal
+angular spacing 2δ and B=63δ, attaining the infimum.
+For unit observations use the corresponding smaller
+threshold. The same spacings work at the other two
+checkpoint families, which have larger transverse
+radii. In the stated η range, δ can satisfy 126δ<π/3,
+so the two same-latitude families retain an azimuth
+gap greater than π/6. Rational Cayley rotations can
+approach either infimum with strict margins.
+
+For B=63δ the exact physical waist lengths are
+
+    L_preparation = μ_0 (ℓ + B/3),
+    L_return = μ_0 [4π/sqrt(3) + B(4/3+4sqrt(2))].
+
+Each of the three canonical checkpoint phases occurs
+four times among the incoming and outgoing register
+groups of a six-pulse return. Their transverse radii
+relative to d are 1/3, 1/sqrt(2), 1/sqrt(2). These
+lengths include the subpaths that cancel in parallel
+transport.
+
+This construction assumes the physical carrier can
+make the two fixed calibrated rotations and the
+canonical native rotation in either orientation, with
+the stated duration control. The address-conditioned
+conjugate is obtained from these explicit paths.
