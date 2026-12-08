@@ -455,6 +455,7 @@ def check_joint_character_readout():
     check_cyclic_readout_calibration(signs, extra)
     check_cyclic_fixed_law_diameter(signs, extra)
     check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients)
+    check_cyclic_pattern_mass(signs, extra)
 
 
 def check_readout_calibration(signs, extra):
@@ -922,6 +923,79 @@ def check_uniform_cycle_tolerance():
     assert nearest(extreme) == (Fraction(2, 3), tuple(value / 3 for value in extreme))
     print(f"uniform cyclic Pauli tolerance: {len(grid) ** 3} exact records, "
           f"{exterior_count} exterior, sharp extreme radius 2/3")
+
+
+def check_cyclic_pattern_mass(signs, extra):
+    """Certify the sharp mass of each observed sign pattern at fixed laws."""
+    vertices = coupling["VERTICES"]
+    vertex_slacks = coupling["VERTEX_SLACKS"]
+    groups = []
+    for selected in ((0, 3, 4), (1, 5, 2)):
+        patterns = tuple(zip(*(signs[extra[k]] for k in selected)))
+        for pattern in CHARACTERS:
+            group = frozenset(i for i, signs_at_cell in enumerate(patterns)
+                              if signs_at_cell == pattern)
+            assert len(group) == 4
+            # Every atomic or binary cut cell meets this pattern at one joint cell.
+            assert all(sum(vertex_slacks[i][facet] > 0 for i in group) == 1
+                       for facet in range(len(vertex_slacks[0])))
+            groups.append(group)
+
+    def attaining_mass(point, group):
+        slacks = coupling["facet_slacks"](point, 1)
+        caps = {i: min(slack / incidence
+                      for slack, incidence in zip(slacks, vertex_slacks[i]) if incidence)
+                for i in group}
+        mass = sum(caps.values())
+        remaining_mass = 1 - mass
+        assert remaining_mass >= 0
+        residual = tuple(value - sum(caps[i] * vertices[i][coordinate] for i in group)
+                         for coordinate, value in enumerate(point))
+        assert min(coupling["facet_slacks"](residual, remaining_mass)) >= 0
+        if remaining_mass:
+            normalized = tuple(value / remaining_mass for value in residual)
+            padding = sum(coupling["reconstruct"](normalized[:4], normalized[4:8], normalized[8:]), ())
+        else:
+            assert not any(residual)
+            padding = (0,) * len(vertices)
+        entries = tuple(caps.get(i, 0) + remaining_mass * value for i, value in enumerate(padding))
+        table = tuple(entries[i:i + 4] for i in range(0, 16, 4))
+        assert all(value >= 0 for value in entries)
+        assert sum(coupling["marginals"](table), ()) == point
+        assert sum(entries[i] for i in group) == mass
+        return mass
+
+    # Enumerate tables on the doubled grid independently of the cut formulas.
+    comparisons = 0
+    for denominator in (1, 2, 3):
+        grid = 2 * denominator
+        maxima = {}
+        for support in combinations_with_replacement(range(16), grid):
+            counts = coupling["count_laws"](support)
+            if any(count % 2 for count in counts):
+                continue
+            best = maxima.setdefault(counts, [0] * len(groups))
+            for index, group in enumerate(groups):
+                best[index] = max(best[index], sum(cell in group for cell in support))
+        for counts, best in maxima.items():
+            point = tuple(Fraction(count, grid) for count in counts)
+            assert [attaining_mass(point, group) for group in groups] == [
+                Fraction(count, grid) for count in best
+            ]
+            comparisons += len(groups)
+
+    # The all-positive sign pattern has mass zero although atoms allow 1/3.
+    counts = coupling["count_laws"]((1, 2, 12))
+    boundary = tuple(Fraction(count, 3) for count in counts)
+    atom_only = sum(min(value for value, incidence in zip(boundary, vertices[i]) if incidence)
+                    for i in groups[0])
+    assert atom_only == Fraction(1, 3)
+    assert attaining_mass(boundary, groups[0]) == 0
+    # A half mixture with the uniform laws gives full support and optimum 1/2.
+    interior = tuple(value / 2 + Fraction(1, 8) for value in boundary)
+    assert all(attaining_mass(interior, groups[index]) == Fraction(1, 2) for index in (0, 4))
+    print(f"cyclic Pauli pattern mass: {comparisons:,} exact comparisons, "
+          "atom-only bound 1/3 versus optimum 0, full-support optimum 1/2")
 
 
 def main():
