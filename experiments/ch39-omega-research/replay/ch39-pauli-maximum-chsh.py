@@ -785,7 +785,7 @@ def check_fixed_cycle_fibers(signs, extra):
         return coupling["marginals"](matrix)
 
     fibers_checked = 0
-    vertex_pairs = 0
+    corner_pair_checks = 0
     for selected in ((0, 3, 4), (1, 2, 5)):
         observed = [signs[extra[k]] for k in selected]
         hidden = [signs[key] for index, key in enumerate(extra) if index not in selected]
@@ -840,9 +840,9 @@ def check_fixed_cycle_fibers(signs, extra):
                              for column in zip(*corners)) == base
             for left, right in combinations(corners, 2):
                 assert sum(abs(a - b) for a, b in zip(left, right)) / 2 == 4 * minima_sum
-                vertex_pairs += 1
+                corner_pair_checks += 1
             fibers_checked += 1
-    print(f"fixed cyclic Pauli fibers: {fibers_checked} exact fibers and {vertex_pairs} vertex pairs")
+    print(f"fixed cyclic Pauli fibers: {fibers_checked} exact fibers and {corner_pair_checks} corner-pair checks")
 
 
 def main():
