@@ -1,0 +1,123 @@
+Coherent reset from literal Taiji cycles on marked register pairs
+
+The FRACTRAN address eraser uses different first-enabled instructions
+on its two arms. A fixed native comparison can implement the same
+record permutation with one pulse list acting on both amplitudes.
+This construction takes as its interface the coherent two-bit
+embedding of the existing algorithm gate model into real quaternion
+coordinates. An ordered bit pair (a,b) is represented on the basis
+(1,i,j,k) in the order (00,01,10,11). An action on that pair is
+tensored with the identity on the other retained wires. The
+mounting must allow the indicated pairs to share this encoding.
+
+Set u=(1+i+j+k)/2. The literal gate with divisor address 30030
+acts by q -> u q u^(-1), and divisor address 1 acts by its inverse.
+The forward word cyclically permutes (i,j,k) with positive signs
+and fixes 1. In bit coordinates its action is
+
+    R(a,b) = (a+b,a),      R^(-1)(a,b) = (b,a+b),
+
+where addition is modulo two. The maps are unsigned basis
+permutations and extend linearly with coefficient one.
+
+For the path bit c and two address bits a,b, use the following
+fixed chronological order.
+
+    R_(c,a), R_(c,b), R_(c,a)^(-1), R_(a,b)^(-1).
+
+The four successive basis triples are
+
+    (c+a,c,b),
+    (c+a+b,c,c+a),
+    (c,a+b,c+a),
+    (c,a+c,b+c).
+
+Thus this literal pulse list gives the clean controlled flip of the
+two address wires. It preserves the logical path bit and introduces
+no phase on any of the eight basis states. It uses no extra bit.
+To reset the twelve differing wires of Experiments #2247, partition
+them into six ordered pairs and apply this word to each pair with
+the same path bit. The common pulse list has length 24 and aligns
+the records coherently on the entire allowed basis. The remaining
+48 wires are spectators. Each addressed pair uses the same
+instructions on both arms, so a record of the pulse order alone is
+common. This supplies a fixed-word alternative to the arithmetic
+selector, conditional on coherent action on the designated pairs.
+
+The four-pulse block is minimal among these literal cycles on
+the three specified bits. There are six generators from the
+three pairs and two signs. The exact search over their actions
+on the eight basis states finds the target first at depth four.
+This is a bound for the three-bit block. A joint compilation across
+all records can use additional pair wirings.
+
+Pulse-clock matching for the two retained histories
+
+At capture use fixed complementary bit labels on each chosen pair
+so that its reference record A is (1,0). The other record B
+is (0,1) because both recorded bits differ. Such complementary
+labels are assigned once for that pair. With the path bit, the
+two input triples are (0,1,0) and (1,0,1). In the four-pulse
+sequence above, the selected two-bit coordinate is nonzero on
+both arms at all four pulse starts. The replay checks this
+directly. Both output records are (1,0).
+
+For the identity setting both records are A. Use four pulses
+on the path bit and the first record bit, with directions
+forward, inverse, forward, inverse. The selected local coordinates
+start at (0,1) and (1,1) and remain nonzero. The pulse count
+and the forward/inverse counts are the same as in the reset.
+
+In the physical register clock model take the fixed normal axis
+n=(i+j+k)/sqrt(3) of the local coordinate mount. The continuous
+literal action on a local basis q is the conjugation by
+cos(theta) ± n sin(theta), with theta=pi t/3. On any of the
+nonzero pair labels, q is one of i,j,k. Its signed projection onto
+span(1,n) is constant, and the axis component equals 1/sqrt(3).
+For either direction the instantaneous speed matches on those
+three input basis states. Their relative normal-overlap histories
+are all
+
+    1/3 + (2/3) cos(2 theta).
+
+Consequently a round clock, or the axisymmetric body clock
+mounted on n with common timing, gives the same pulse histories
+throughout every step of the reset and the matched identity
+setting. The polynomial gate algebra requires no choice of
+physical clock. Applying the clock conclusion on the zero-pi
+S-arc requires this mounting and a common duration for the
+inter-register routing. These coordinate cycles act on the
+address register. Their local normal-overlap endpoint is zero
+on imaginary basis inputs, so this is separate from the
+half-overlap guard on the geometric carrier words.
+
+The half-overlap guard gives a precise restriction on this
+coordinate embedding. Let a,b be the accumulated left and right
+factors of a fixed guarded word, starting at any allowed basis
+normal in Q8. Each pulse has opposite left and right classes in
+the binary tetrahedral quotient by Q8. Consequently [a]=[b]^(-1).
+If the resulting local normal is again in Q8, the equality
+q_out=a q_in b^(-1) also gives [a]=[b]. The quotient has order
+three, so both classes are trivial. The action on the four basis
+rays is then multiplication by the fixed class [a b^(-1)] in
+the abelian group Q8/{±1}. Under the chosen bit labels this is a
+translation of the two-bit coordinate. Thus a pulse block on
+one fixed pair, half-overlap guarded on even one native basis
+input that returns to the basis, can only translate those rays.
+Composing such blocks on designated wire pairs gives fixed bit
+translations. This excludes the controlled XOR in the model
+where each pair block obeys that guard and returns to this
+basis before another pair is accessed. The separate local
+address clock in the construction permits the literal
+conjugations used above.
+
+At the end of the clean unitary, the two address states are both
+the reference record. They therefore contribute one to the
+path cross term, leaving the retained spin and marked-program
+factors unchanged. If the environment records only the pulse
+clock, the common signed axial projection and the identical
+instruction list within a setting, those records are compatible
+with this erasure. If an inaccessible copy of a distinguishing
+full address state survives, it still suppresses the interference.
+The result gives an explicit 24-pulse unitary and matched
+address-clock construction under the stated native pair interface.
