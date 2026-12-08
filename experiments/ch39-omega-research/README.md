@@ -2805,3 +2805,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-waist-address-circles-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-waist-address-circles-replay.py)
+
+## 用共同参考装配生成全部腰部地址
+
+复算一个固定有理转动和一个固定二次域左乘对全部 64 个不交腰部圆的生成，以及偶地址的有理准备障碍。
+
+- [证明](replay/orthogonal-native-waist-preparation-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-preparation-replay.py)

@@ -1,0 +1,113 @@
+Preparing disjoint address circles from one reference mounting
+
+Use the signed native bilateral actions x↦LxR⁻¹. The six
+registered zero-phase outcomes supply the selected address s
+before either return arm begins. The following endpoint
+preparation uses one common reference normal and waist axis,
+the native 64 gates, and two fixed additional isometries.
+It prepares 64 pairwise disjoint exact-waist circles, one
+per address, with the matched clocks and distinct tangent
+returns established for these circles.
+
+The common normal is i and the waist-axis direction is
+K=j−k. Put u=(1+i+j+k)/2 and take the odd literal seed
+G=G_7 acting as u x u. Its fixed plane F has rotation
+complement P=span(1,i+j+k). The fixed-plane projection of i
+is C=(2i−j−k)/3, so ||C||²=2/3. K is in F and perpendicular
+to C. The resulting pulse circle has radius 1/sqrt(3) and
+zero latitude with respect to K.
+
+Put J=KCᵀ−CKᵀ. The fixed additional rational isometry
+T=(I+J)(I−J)⁻¹ rotates F and fixes P pointwise. On F,
+J²=−4I/3, so the angle of T has cosine −1/7. T has
+infinite order. A root of unity plus its inverse is an
+algebraic integer, whereas twice this rational cosine is
+−2/7. Thus the centers T^k C are all distinct, and every
+prepared pair (T^k i,T^k K) is at exact waist for G and
+G⁻¹ with the same radius and the same scalar clocks.
+The replay applies T repeatedly by transporting C and K.
+The resulting skew generator equals J, since the oriented
+area tensor of C and K is invariant under a rotation of F.
+
+The fixed parity change B is left multiplication by
+(1+i)/sqrt(2). It maps the reference normal to
+(−1+i)/sqrt(2). Conjugating a bilateral gate by B rotates
+its left imaginary sign triple by a quarter turn around i,
+leaving the right triple unchanged. In coordinates the
+left map is (a,b,c)↦(a,−c,b). It permutes the catalogue and
+reverses the parity of the six negative-sign bits. Hence
+B G B⁻¹ supplies one even representative. Its inverse
+flips both triples, just as the inverse of G does.
+
+Conjugating by Q8 on either side effects all even sign flips
+of its trigram. Every odd literal gate is a Q8×Q8 conjugate
+of G or G⁻¹, and every even gate is a Q8×Q8 conjugate of
+B G B⁻¹ or its inverse. The conjugations can use the
+positive representatives 1,i,j,k on each side. Each one-sided
+i,j,k action occurs as two native letters. For left actions
+the chronological address pairs (1,14), (2,37), (1,22)
+give i,j,k respectively, with right factor 1. Exchanging
+the left and right trigrams in each letter gives the
+right actions. Thus at most four native letters implement
+the conjugating transform D_s for each s.
+
+For odd s use the template M_s=D_s and for even s use
+M_s=D_s B. The endpoint word M_s T^k prepares the normal
+M_s T^k i and axis M_s T^k K. The assigned literal action
+G_s is the M_s conjugate of G or G⁻¹, so the prepared circle
+is exact waist. It has center M_s T^k C and the same
+rotating radius. At stage s of the disjoint-circle selection,
+each earlier circle forbids at most four possible centers
+in the new fixed plane, by the projection argument for the
+64 waist circles. The 4s+1 powers k=0,...,4s suffice.
+This gives a finite table of words in the two fixed
+additional maps and the original alphabet. The exact replay
+selects and verifies the words and checks that the normalized
+circles are pairwise disjoint. It uses at most seven copies
+of T.
+
+Strictly acute preparation words
+
+The displayed four-letter expressions for D_s certify group
+membership. Some intermediate steps have endpoint overlap
+outside the strict interval (0,1). For the actual selection,
+use the graph of the 576 signed Hurwitz pairs. From a pair
+(a,b) the edge labelled (L,R) goes to (La,Rb). For a given
+template start x, admit that edge when its two normalized
+normals have overlap in (0,1). Breadth-first search over
+this exact graph produces a path to every selected (a,b)
+from its assigned template. The replay checks the complete
+signed factors, so this replacement preserves both the
+normal and the axis. The longest full preparation word in
+the certified selection has ten maps.
+
+The extra controls also pass the strict endpoint guard.
+Along the powers of T the normal has squared components
+2/3 and 1/3 in F and P, so successive overlap is
+1/3+(2/3)(−1/7)=5/21. Left multiplication by B has overlap
+1/sqrt(2) on every unit normal because left multiplication
+by i is skew-symmetric. Thus the stated execution satisfies
+the strict endpoint guard at every beat.
+
+The normal and axis coordinates belong to Q(sqrt(2)) after
+normalizing. For the odd reference the normal is rational and
+the unit axis is (j−k)/sqrt(2). The bridge B puts both outputs
+in the same quadratic field, and T and the native gates are
+rational. Starting at this rational normal, any all-rational
+orthogonal endpoint circuit leaves the normal rational.
+The exact-half parity theorem excludes all even addresses
+on rational unit normals. Thus the minimum number of
+nonrational map calls for this common reference is zero for
+odd targets and one for even targets, when the stated
+rational registration is available. The extension degree
+of an exact real coefficient field over Q is at least two,
+and Q(sqrt(2)) attains it in this model.
+
+The preparation is a controlled isometry on the normal and
+axis coordinates. Continuous actuation of these endpoint maps
+and the clocks during address-dependent preparation require
+a registered control model. The compared six-pulse arms begin
+after preparation.
+The same branch-neutral prefix then precedes both arms on
+each address. The four clocks of the subsequent returns
+match across every address.
