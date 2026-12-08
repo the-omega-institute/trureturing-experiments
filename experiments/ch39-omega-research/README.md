@@ -2503,3 +2503,10 @@ python3 ch39-heldout-schur-threshold.py
 - [门词数上下界和二阶矩](replay/axiom-omega-fresh-packet-phase-proof.txt)
 - [不记录偏移的实素数幂](replay/axiom-omega-unrecorded-offset-prime-proof.txt)
 - [双侧门与指数模式复算](replay/axiom-omega-fresh-packet-phase-replay.py) · [参考迹与六个余弦复算](replay/axiom-omega-unrecorded-offset-prime-replay.py)，使用 Python 3 和 SymPy。
+
+## 等时等回转角的短路径
+
+对任意充分小的尺度，一次与两次正交路径可同时匹配端点、余弦乘积钟、实际弧长和闭路主旋角。定向弦保留二阶轴向差异。两读头独立倾斜时，首次可重合的极限倾角约为 7.32873 度。
+
+- [解析形状、精确匹配和定向读数](replay/orthogonal-equal-trace-short-mounting-proof.txt)
+- [区间核验与实际路径复算](replay/orthogonal-equal-trace-short-mounting-replay.py)，使用 Python 3、mpmath 和 SymPy。
