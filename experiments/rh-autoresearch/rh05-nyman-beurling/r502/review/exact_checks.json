@@ -1,0 +1,14 @@
+{
+  "exact_original_hull_and_next_wall_order_checks": 4,
+  "all_return_right_corollary": "conditional on inherited continuity, right-endpoint sign, root qualification and ORIGINAL-wall straddling exclusion",
+  "exact_chart_field_equalities": 5,
+  "closed_box_endpoint_equalities": 2,
+  "closed_box_endpoint_source_window_checks": 2,
+  "closed_box_radius_power": 169,
+  "cross_input_equalities": 6,
+  "exact_smooth_floor_prefix_equality": true,
+  "actual_phase_exact_finite_comparisons": 24,
+  "input_assertions": 4,
+  "negative_controls": 3,
+  "primitive_normalization": "P=sum B3(fract(n*x))/(3*n^3)"
+}

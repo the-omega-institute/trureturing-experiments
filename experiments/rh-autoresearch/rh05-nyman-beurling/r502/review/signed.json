@@ -1,0 +1,9 @@
+{
+  "conditional_F": "[-1.20715304558272006444353e-57 +/- 3.48e-81]",
+  "source_analytic_radius": "[9.1097259360226326147e-82 +/- 4.31e-102]",
+  "source_arithmetic_radius": "[3.8833444745025816702e-571 +/- 2.01e-591]",
+  "pair_window": "[2.29760665165120670792092761805e-4033 +/- 4.69e-4063]",
+  "strict_sign": -1,
+  "necessary_straddling_window_excluded": true,
+  "condition": "|F(y)-(Csm-J)| <= Esm from the written complete Green reconstruction"
+}

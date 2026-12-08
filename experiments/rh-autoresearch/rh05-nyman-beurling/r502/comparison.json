@@ -1,0 +1,24 @@
+{
+  "source_intervals_overlap": true,
+  "conditional_residuals": [
+    "[-1.20715304558272006444353e-57 +/- 4.21e-81]",
+    "[-1.20715304558272006444353e-57 +/- 3.48e-81]"
+  ],
+  "pair_window": "[2.297606651651206707920928e-4033 +/- 3.82e-4058]",
+  "residual_signs": [
+    -1,
+    -1
+  ],
+  "straddling_pair_excluded_under_supplier": true,
+  "local_certificate_margin_verified_by_both_sources": true,
+  "conditional_F_upper_on_closed_box": "-5e-58",
+  "conditional_physical_height_differences": [
+    "[2.21991311337134213120258e-7962 +/- 3.53e-7986]",
+    "[2.21991311337134213120258e-7962 +/- 2.18e-7986]"
+  ],
+  "residual_over_window": [
+    "[-5.2539586996546292188e+3975 +/- 1.17e+3955]",
+    "[-5.2539586996546292188e+3975 +/- 1.17e+3955]"
+  ],
+  "condition": "|F(y)-(Csm-J)|<=Esm from the written complete Green reconstruction"
+}
