@@ -2671,3 +2671,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-promised-address-reset-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-promised-address-reset-replay.py)
+
+## 固定观察者与带符号轴向历程
+
+证明同投影脉冲的局部正交匹配，并刻画整段历程使用同一观察者对带符号自旋读出的限制。
+
+- [证明](replay/orthogonal-native-fixed-observer-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-fixed-observer-replay.py)
