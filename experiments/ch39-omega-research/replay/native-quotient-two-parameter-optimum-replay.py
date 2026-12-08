@@ -7,7 +7,7 @@ coupling coefficient zero. Evaluation on the strictly positive test
 point with smaller score parameter makes the kernel expectation of the
 score coefficient strictly negative. Thus positive semidefiniteness
 excludes every larger score parameter in this affine family. The XX
-and YY labels have calibrated score |m|, so for m >= 0 this also bounds
+and YZ labels have calibrated score |m|, so for m >= 0 this also bounds
 the actual minimum six-phase score. The replay checks attainment on
 all 48 projective classes and the exact jointly admitted letters.
 """
