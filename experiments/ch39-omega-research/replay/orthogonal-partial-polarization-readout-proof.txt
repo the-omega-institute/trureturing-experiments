@@ -1,0 +1,427 @@
+Spin polarization in the joint native program readout
+
+Use the native three-pulse return words for factors
+1, −1, i, −i at the registered normal 1, and the joint
+30030 and 2310 program readout. Write J for the spinor
+operator representing the quaternion i. It is unitary,
+with eigenvalues +i and −i. Let rho be the prepared
+spin state, and write
+
+    Tr(rho J) = i p,       −1 ≤ p ≤ 1.
+
+In the product-register interface the non-spin carrier
+overlap is v. It includes the coherent environment and
+can be complex. The marked program cross coefficients
+b_e obey sum_e b_e=z/2 and sum_e w_e b_e=1/2, with
+z=exp(i gamma log M) and weights (0,1,0,−1). In each
+run use a fixed path X detector. At program outcome e
+its signed moment in a +i spin setting is
+Re(i p v b_e)=−p Im(v b_e). In an identity spin setting
+the signed moment is Re(v b_e). A reference word on
+the other arm keeps the schedule clocks matched.
+
+Known polarization
+
+If p is known and nonzero, choose the native phase
+from 1,−1,i,−i fairly. In the two real settings
+demodulate the X sign into the real score, and in the
+two imaginary settings demodulate into the imaginary
+score with an extra factor 1/p. For example with the
++i word the coefficient multiplying the X sign is
+−2i/p. The program weight w_e gives the calibration
+score from the same shot. Their exact complex means
+are vz/2 and v/2. A detector offset common to the two
+signs in each channel cancels. The per-shot scores
+have modulus at most 2/|p|. With |v|≥v_0>0 and
+|p|≥p_0>0, the antithetic gain estimator therefore
+uses O((p_0 v_0)^(-2)) expected joint shots with
+uniformly bounded second moment. This follows by
+rescaling its fourth-moment bound by p_0^(-4) and
+choosing its base level of order (p_0 v_0)^(-2).
+
+This order is necessary in the independent joint
+binary-readout interface when the polarization and
+visibility are fixed at the two small bounds. Take
+z=±i and v=v_0 real. The program marginals agree.
+Both real-setting moments are identical, and the
+imaginary-setting moments differ by order p_0 v_0.
+All eight joint probabilities for a fixed setting
+are bounded away from zero for small p_0 v_0. Thus
+the relative entropy per shot is O((p_0 v_0)^2).
+The stopped-transcript argument for the original
+gain estimator gives the matching lower bound.
+
+A terminal eigenline observation is an alternative
+way to supply the orientation on the stated spinor
+interface. Measure the two projectors of J
+alongside the commuting path and program outcomes.
+For eigenvalue i s, s=±1, multiply the imaginary
+score by s. The imaginary cross expectation sums
+the two sectors with the same sign as the real
+channel, since s²=1 and the population weights
+sum to one. This recovers the ideal moments for
+any rho when all other carrier factors are common.
+These terminal projectors still require a
+physical complex orientation.
+
+Unknown polarization magnitude with known orientation
+
+Suppose the signed orientation is known, so p>0,
+and three independent spin copies with the same rho
+are supplied at every stored mark. Add three
+consecutive copies of the equal-clock native
+module. In setting k∈{0,1,2,3}, apply the +i word
+in the first k slots on their distinct spin
+registers and the identity word in all other
+slots. The other arm uses the identity module
+throughout. The program and terminal program
+analyzer stay fixed. Every slot returns the signed
+normal to 1, and all settings give the same
+proper-time and normal-overlap prefixes under
+common timing. There are nine ordinary literal
+pulses per arm in this auxiliary part.
+
+Assume the per-slot spin action factors from other
+retained degrees and the remaining overlap is
+the same v in every setting. The two scalar
+readout means at setting k are then
+
+    A_k = Re((i p)^k v z)/2,
+    B_k = Re((i p)^k v)/2.
+
+Choose k fairly and multiply the path X outcome
+and its weighted program outcome by 4 in the
+selected coordinate. This produces bounded
+joint samples of the two lists of means.
+Offsets independent of k can be canceled by
+an additional balanced ± choice on one of the
+three slots. The ±i and ±1 return words give
+this control in the same clock budget, with
+the corresponding sign in the score.
+
+Arrange the mean pairs as real 2-vectors
+
+    a=(A_0,−A_1),       b=(B_0,−B_1),
+    h=(−B_2,B_3).
+
+Then h=p² b, b=(Re v,p Im v)/2 and
+a=(Re(vz),p Im(vz))/2. At any v nonzero one
+gets p²=(b·h)/||b||². Choosing the positive root
+and dividing the second coordinates of a and b
+by it recovers the complex ratio z. This remains
+identifiable on the entire unit circle, including
+its real poles and purely imaginary carrier gains.
+
+An unbiased implementation can use the same
+antithetic random levels. On sample means
+(a',b',h') calculate m'=(b'·h')/||b'||² where
+defined and positive. Divide their second
+coordinates by sqrt(m') to obtain complex
+u',w' from a',b'. Use the bounded function
+
+    F(a',b',h') = 2 conj(w') u'/(|u'|²+|w'|²).
+
+Return zero for a zero b' or a nonpositive or
+undefined m'. This function is bounded by one
+and equals z at the true means. Put b_* = ||b||.
+On a neighbourhood of radius kappa p² b_*
+about the true six-dimensional mean, for a
+sufficiently small absolute kappa, this map
+has Hessian bounded by C/(p² b_*)².
+To check it, use coordinates scaled by p² b_*.
+The scaled b'/b_* and h'/(p² b_*) are affine
+with bounded coefficients and ||b'/b_*|| bounded
+away from zero. Hence m'/p² is close to one
+and has bounded first two derivatives in the
+scaled coordinates. After dividing the second
+components by sqrt(m') and dividing both
+complex outputs by |v|, their derivatives
+through order two stay bounded, since
+p² b_* /(p |v|) ≤1/2. The two outputs are
+close to their true values of moduli 1/2.
+This verifies the derivative bound by the
+quotient rule and rescaling.
+
+For each bound d_0≤p² b_* choose the base
+sample size of order d_0^(-2). On the event
+where both half-sample means lie in the
+neighbourhood, the antithetic difference
+has squared expectation bounded by
+C/(n² d_0^4) by the fourth moment argument.
+On its complement use boundedness and a
+Hoeffding bound C exp(−c n d_0²), which has
+the same polynomial upper bound. The
+random-level estimator is unbiased by
+telescoping, with uniformly bounded second
+moment and O(d_0^(-2)) expected joint
+shots. In particular p_0,v_0 supply the
+sufficient cost O(p_0^(-6) v_0^(-2)), since
+b_* ≥ p |v|/2. This is a sufficient general
+bound for unknown magnitude. If the real
+visibility itself has a certified lower
+bound, b_* can give a tighter cost.
+
+The orientation assumption distinguishes
+z from its conjugate. With signed p
+unconstrained, the replacements
+
+    (p,v,z) → (−p,conj(v),conj(z))
+
+preserve the entire joint path and program
+law for every k and central sign setting.
+The program marginals depend on Re(z), and
+each complex cross coefficient is conjugated
+together with (ip)^k v, preserving its real
+part. This also preserves the law of any
+adaptive transcript of these settings.
+The polarity of the signed frame is
+therefore necessary in this model.
+
+Reweight the recovered phases by N(T)/T
+as in the common gain estimator to estimate
+the height-normalized Landau sum with analytic
+multiplicity. The mathematical interface
+uses three independent preparations and
+phase-setting independent carrier overlap.
+Physical access to those preparations on
+the actual S-arc carrier remains to be
+verified.
+
+Optimal finite-accuracy readout with one phase slot
+
+There is a separate finite-accuracy protocol with known
+positive orientation p and unknown magnitude p≥p_0>0.
+Use only one three-pulse phase module per arm, the same
+30030 program and joint 2310 analyzer. Assume |v|≥v_0>0.
+The two real signs and the two imaginary signs give
+bounded demodulated vector samples whose means are
+
+    a=(Re(vz), p Im(vz))/2,       b=(Re v, p Im v)/2.
+
+Here the imaginary scores do not divide by p. In one
+shot use the same selected phase for both coordinates,
+with the program weight w_e for the sample of b.
+The real and imaginary scores each have absolute value
+at most two. Their means satisfy
+
+    det(b,a) = p |v|² Im(z)/4.
+
+Thus this determinant identifies the sign of the
+imaginary part whenever that part is nonzero. Its
+odd sign changes with the frame orientation p.
+
+The program marginal supplies the magnitude. Write
+x=Re(z), y=Im(z), and let P_+,P_- be the program
+probabilities of weights +1 and −1. They are
+(1+x)/4 and (1−x)/4. Then
+
+    x=2(P_+−P_-),        |y|=4 sqrt(P_+ P_-).
+
+For n independent shots at the retained mark, estimate
+P_+,P_- by their frequencies and a,b by their sample
+means. Form the phase estimate with real part
+2(P_hat_+−P_hat_-) and imaginary part
+4 sqrt(P_hat_+ P_hat_-) times the sign of
+det(b_hat,a_hat). At determinant zero either
+sign convention gives the same bounds. Projection
+onto the closed unit disk preserves the error bound
+against z and bounds the output modulus by one.
+
+This recovers z to absolute error epsilon with
+failure probability at most delta using
+
+    O((p_0 v_0 epsilon)^(-2) log(1/delta))
+
+joint shots, for 0<epsilon,delta≤1/4. To prove the
+bound on magnitude, the binary Chernoff bound
+implies that the square roots of the two frequencies
+simultaneously differ from sqrt(P_+),sqrt(P_-)
+by O(sqrt(log(1/delta)/n)). Indeed the binary
+relative entropy from q to P is at least
+(sqrt(q)−sqrt(P))² by the affinity bound. Apply
+this to either tail of the empirical frequency.
+The product of the two square roots and the
+linear real-part estimate therefore have uniform
+O(sqrt(log(1/delta)/n)) errors, including at the poles.
+This step uses the program observations from the
+same shots, with no independence requirement
+between the different scores in one shot.
+
+For the sign, Hoeffding bounds both vector errors
+by O(sqrt(log(1/delta)/n)). The norms of a and b
+are at most |v|/2. If both errors are at most d,
+the determinant error is at most |v| d+d².
+At d sufficiently small compared with p_0 v_0
+epsilon, the determinant sign is correct whenever
+|y| is larger than a fixed small multiple of
+epsilon. For smaller |y| the choice of sign
+changes the answer by at most twice |y|. Combining
+the bounds with suitable absolute constants
+proves the stated absolute-error rate.
+
+This is the optimal order for the stated joint
+readout settings. Take p=p_0, v=v_0 real and
+z_±=sqrt(1−4epsilon²)±2i epsilon. The program
+marginals coincide. So do all real-setting
+probabilities and both imaginary-setting
+probabilities in the two nonzero-weight program
+outcomes. The only differing probabilities occur
+in the zero-weight outcomes, whose marginals
+are both 1/4. Their differences are of order
+p_0 v_0 epsilon and their individual masses
+are bounded below by an absolute constant.
+Per-shot relative entropy is therefore at
+most C(p_0 v_0 epsilon)² for any allowed
+setting. Two epsilon-balls about z_± are disjoint.
+An algorithm that succeeds at both with
+probability at least 1−delta gives a test with
+binary relative entropy bounded below by a
+constant times log(1/delta). The chain rule
+for the stopped transcript gives the matching
+lower bound on expected shots.
+
+For this approximate variant the bounded output
+has conditional phase bias at most epsilon+2delta.
+The RH height normalization multiplies that bias
+by N(T)/T. The three-slot unbiased construction
+above instead supplies exact conditional phase
+means. Both use the same marked program and
+signed orientation; the one-slot protocol
+uses no numerical calibration of p or v.
+
+Unbiased one-slot readout by a rare program event
+
+The one-slot interface also suffices for exact
+unbiasedness, with optimal expected cost. Keep
+known positive bounds p≥p_0 and |v|≥v_0, and let
+y=Im(z). A Bernoulli trial consists of two fresh
+program outcomes at the same retained mark. It
+succeeds when the first weight is +1 and the
+second is −1, so its probability is
+
+    q=P_+ P_-=y²/16.
+
+Use one such trial to decide whether to compute
+the imaginary estimate. A failure returns zero
+for that component. At y=0 the trial always fails.
+On success run the two independent procedures
+below, using fresh shots at the same mark.
+
+First, sample a geometric failure count K before
+the next Bernoulli success. Put
+
+    R= sum_(k=0)^K binom(2k,k)/4^k.
+
+Its expectation is q^(-1/2), by the binomial
+series and P(K≥k)=(1−q)^k. The coefficients are
+bounded by 1/sqrt(k+1), by induction on their
+consecutive ratio. Thus R≤2sqrt(K+1) and
+E R²≤4/q. This procedure uses 1/q expected
+Bernoulli trials.
+
+Second, obtain an unbiased sign score at that
+mark. Let N be the number of fresh Bernoulli
+trials to get two successes. Set
+n_0=ceil(N/(p_0 v_0)²), and n_j=2^j n_0. Let
+S_n be the sign of the one-slot determinant
+estimate after n shots, with either convention
+at zero. With a,b for the true means as above,
+the determinant and Hoeffding estimates give
+
+    P(S_n ≠ sign(y)) ≤ C exp(−c n p² |v|² y²)
+
+for absolute C,c>0 and all nonzero y. Use
+Δ_0=S_(n_0) and Δ_j=S_(n_j)−S_(n_(j−1)) for
+j≥1, with nested sample blocks. Conditional on
+N, their expectations telescope to sign(y).
+An antithetic average of independent halves is
+unnecessary here because an incorrect sign
+has exponentially small probability.
+
+For t≥0 the two-success count has
+
+    E exp(−t q N) = [q/(exp(t q)−1+q)]² ≤ (1+t)^(-2).
+
+Since n_0 p² |v|² y²≥16 q N, averaging over N
+gives E|Δ_j|²≤C' 4^(−j) for j≥1. The level zero
+is bounded. Draw a level with probability
+pi_j=(1−rho) rho^j, rho=3/8, and return
+S=Δ_j/pi_j at that level. Its mean is sign(y),
+and its second moment is bounded absolutely.
+The expected score cost after the initial
+herald is O((p_0 v_0)^(-2)/q), because
+E N=2/q and sum pi_j 2^j is finite.
+
+On the initial success report 4 R S as the
+imaginary estimate. The two procedures are
+independent conditional on the stored mark
+and the initial success. The unconditional
+expectation is
+
+    q · 4 q^(-1/2) sign(y) = y.
+
+The unconditional second moment is at most
+q ·16 ·(4/q) E S², uniformly bounded even near
+the real poles. The expected cost is the
+initial two shots plus the success-weighted
+cost of the two procedures. It is
+O((p_0 v_0)^(-2)). Bernoulli trials each cost
+two ordinary joint readouts. For the real
+part return 2w_e from the first shot, whose
+mean is x. The complex estimate is therefore
+unbiased for z with bounded second moment,
+using the single three-pulse phase module on
+each shot and no magnitude calibration.
+
+For z=±i the earlier per-shot relative entropy
+bound applies with p=p_0 and v=v_0 real. Hence
+the inverse-square expected cost matches the
+worst-case lower bound under a uniform second
+moment constraint. The external trigger changes
+how many shots are acquired at a stored mark;
+the estimate retains every initial zero output.
+This keeps the Landau averaging law unchanged.
+The construction needs fresh independent shots
+throughout the randomly long calibration at
+one mark. Its cost guarantee is in expectation.
+
+A deterministic shot cap cannot give the same exact
+unbiasedness in this one-slot model when the polarization
+varies over a nontrivial interval. Fix a positive real
+carrier overlap v, and fix a real part x with |x|<1.
+Write y_0=sqrt(1−x²). For z=x±i y_0 the full one-slot
+law depends on the imaginary part and polarization
+only through the product w=p Im(z). Hence every
+outcome probability is affine in w. The expectation
+of an integrable output after at most n shots is a
+polynomial in w of degree at most n. This follows by
+expanding the finitely many conditional outcome
+products. It also holds with adaptive phase settings
+and independent classical randomization, by first
+conditioning on the randomness. Integrability at the
+allowed parameters suffices because each feasible
+finite transcript has positive probability at an
+interior allowed parameter.
+
+Unbiasedness would make the polynomial equal to y_0
+on the interval of positive w covered as p varies.
+A polynomial constant on a nontrivial interval is
+constant throughout. It cannot then take the value
+−y_0 on the corresponding negative interval. The
+fixed-accuracy estimator and the unbounded stopping
+construction address the two resulting cost choices.
+
+A capped version of the stopped estimator has a
+uniform quantitative bias. With total shot cap B≥2,
+keep the real output and return zero for the imaginary
+part when the calibration exceeds the cap. Couple the
+algorithm to its uncapped continuation. The imaginary
+bias is bounded by its uncapped square-root second
+moment times sqrt(P(cost>B)), by Cauchy–Schwarz.
+Markov's inequality bounds this probability by
+C/[B(p_0v_0)^2]. The capped bias is therefore
+O(1/(p_0v_0 sqrt(B))), with second moment and expected
+cost still bounded by the uncapped guarantees. After
+height normalization the additional bias is
+O(log(T)/(p_0v_0 sqrt(B))). This specifies a shot cap
+for the retained-mark scheduling model.

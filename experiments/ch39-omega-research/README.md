@@ -2603,3 +2603,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [联合校准与等钟三门回路](replay/orthogonal-central-joint-program-readout-proof.txt)
 - [分析基、原生门词和联合概率的精确复算](replay/orthogonal-central-joint-program-readout-replay.py)，使用 Python 3 标准库。
+
+## 部分极化自旋参考下的相位读出
+
+自旋取向已知且极化度与载体重叠有正下界时，一段三脉冲相位模块就能对标记相位作无偏估计。程序坐标给出虚部大小，带符号路径行列式给出方向。稀有程序事件触发随机次数的校准，期望读出成本达到最优平方倒数阶。
+
+- [部分极化、单槽无偏估计和成本界](replay/orthogonal-partial-polarization-readout-proof.txt)
+- [联合读出、几何计数和停止估计器的精确复算](replay/orthogonal-partial-polarization-readout-replay.py)，使用 Python 3 标准库。
