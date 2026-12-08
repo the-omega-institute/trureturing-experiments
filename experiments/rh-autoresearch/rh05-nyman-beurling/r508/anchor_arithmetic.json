@@ -1,0 +1,46 @@
+{
+  "scope": "written mathematics with supporting exact/directed checks; no Lean verification",
+  "repo_input": "41db7139f41f9811516f0416d82343b6b637222e",
+  "single_anchor_kappa_coefficient_nonzero": true,
+  "single_anchor_pure_algebraic_log_reduction": false,
+  "two_anchor_elimination_bounds_joint_errors_only": true,
+  "critical_constant_gap": "0<sigma*(kappa_star-kappa)<exp(-Lambda-1)/(q_anchor*Ckappa)",
+  "actual_cost": {
+    "input_r502_sha256": "3e559d9e42b06e2da9fe1bb1ce8c4a128201a059f2708772d14529d7ec165920",
+    "input_r504_sha256": "ce7e6c694947228616f6cb55472d37b3af054ed23079359070d70bf6731079b2",
+    "source_anchor": [
+      "1804291403399633590034050282026922489",
+      "5940351590484009179166703843844291013"
+    ],
+    "physical_p_digits": 3991,
+    "physical_q_digits": 3992,
+    "physical_p_bits": 13258,
+    "physical_q_bits": 13259,
+    "physical_fraction_sha256": "0fa7bfa7cef1d1107c6f652dae6768d3960cd2a577d13630d37261ef7fb9b6cb",
+    "ambient_root_unity_order_digits": 7987,
+    "log10_y": "[2631.6608419097181794656255330643283539227754913141932324424170770938111922880471642988698494810 +/- 2.70e-92]",
+    "log10_abs_E_kappa_coefficient": "[9224.5137942157212248577533920457839340722761999469356035081714492760057956593296771916639353707 +/- 3.75e-92]",
+    "log10_Lambda": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+    "log10_negative_log_critical_constant_gap_cap": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+    "log10_ambient_degree_lower_bound": "[3993.4324399244288325397691285067138437769008906866979467109978464923387548129500888513677042939 +/- 1.33e-92]",
+    "ambient_degree_over_Lambda_lower_bound": "[460934.7637221859916482305147980403236912661602 +/- 3.15e-41]",
+    "cotangent_sum_Weil_height_upper_bound": "[55139.763792551465680275428169047930559285672776994455993284231229682938172475907324049689026658 +/- 8.73e-92]",
+    "critical_constant_log_coefficient_height_upper_bounds": [
+      "[36777.671634262067803485690599244755565655975430383126801198513453215663256703961009234635775911 +/- 2.38e-91]",
+      "[18412.565057937426172615011995776094037787844209093998755874247389300399002944783763643458915105 +/- 4.28e-91]",
+      "[82781.058320617341061253505127912817925216442494726767778260566537410202875663291629555380942977 +/- 4.35e-91]"
+    ],
+    "inherited_sigma_times_kappa_star_minus_kappa_lower": "[-2.61345135712803176911471801341780416015828539260459992946363e-5348 +/- 3.88e-5408]",
+    "inherited_sigma_times_kappa_star_minus_kappa_upper": "[1.47424593910943566001297698336562889057235747936733483473610e-5347 +/- 2.52e-5407]",
+    "inherited_gap_interval_log10_width": "[-5346.760552591871598524071641734121317914651795507354002645882953 +/- 4.72e-61]",
+    "inherited_gap_interval_contains_complete_necessary_strip": true,
+    "ambient_field": "Q(zeta_M,sqrt(p*q),sqrt(b*d)); M=lcm(4,p,q,b,d)",
+    "ambient_degree_bounds": "phi(M)<=degree<=4*phi(M); phi(M)>=sqrt(M) since 4 divides M",
+    "minimal_coefficient_field_degree_computed": false,
+    "ambient_totient_factored_or_computed": false,
+    "actual_anchor_residual_evaluated": false,
+    "applicable_effective_single_anchor_lower_bound_supplied": false
+  },
+  "supporting_assertions": 435,
+  "uniqueness_claimed": false
+}

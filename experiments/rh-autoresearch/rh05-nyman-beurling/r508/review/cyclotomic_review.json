@@ -1,0 +1,10 @@
+{
+  "scope": "supporting exact cyclotomic arithmetic and directed samples, not Lean/kernel verification",
+  "assertions": 1245,
+  "denominator_identity": "q/(1-z)=-(q/order(z))*sum(k*z^k,k=1,...,order(z)-1)",
+  "algebraic_integer_multiplier_for_W": "(p*q)^2",
+  "all_conjugates_general_proof_bound": "abs(W)<p^2+q^2",
+  "height_upper_bound_general_proof": "2*log(p)+2*log(q)+log(p^2+q^2)",
+  "ambient_field_degree_general_proof": "phi(M)<=degree(K)<=4*phi(M), M=lcm(4,p,q,b,d)",
+  "minimal_coefficient_field_degree_established": false
+}

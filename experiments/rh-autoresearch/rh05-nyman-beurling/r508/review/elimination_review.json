@@ -1,0 +1,11 @@
+{
+  "scope": "supporting algebraic and directed checks, not Lean/kernel verification",
+  "assertions": 602,
+  "single_anchor_kappa_coefficient_nonzero": true,
+  "single_anchor_pure_algebraic_log_form_supplied": false,
+  "second_anchor_eliminates_kappa_in_combination_only": true,
+  "inverse_parent_adds_independent_row": false,
+  "single_actual_anchor_nonzero_established": false,
+  "asymptotic_physical_kappa_coefficient": "sigma*(d-b)*y^2/2",
+  "rational_source_to_physical_parameter_map_is_unimodular": true
+}
