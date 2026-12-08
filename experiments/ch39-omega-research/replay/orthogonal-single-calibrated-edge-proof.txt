@@ -1,0 +1,256 @@
+Matched guarded tangent reference from one calibrated normal edge
+
+Extend the literal addressed Ω-FRACTRAN alphabet by the exact
+canonical transport from 1 to d=(1+i+j+k)/2 and its inverse.
+The corresponding four-dimensional rotation is
+
+    T(v)=(1+d)v(1+d)/3.
+
+This is rational even though the two unit quaternion factors
+use a square root. On the regular 22-vertex normal graph,
+the 64 literal gates together with T and its inverse suffice
+for the exact five-arc tangent preparation law of Experiments
+#2188 and a same-path signed reference. The schedules below
+use at most 29 pulses for preparation and 11 for reference
+on each arm.
+
+For an edge x→y with x·y=1/2, put
+s=(1+x̄y)/sqrt(3). The ambient rotation
+v↦(x s x̄)v s sends x to y. It rotates the plane of x,y
+by π/3 and fixes its orthogonal complement, so its restriction
+is sphere parallel transport on the minor arc. Every oriented
+isometry P conjugates this transport to the canonical transport
+on P(x)→P(y). In particular T is the transport for 1→d,
+and T inverse is the transport for 1→d̄ when applied at 1.
+
+For each seed (1,d) and (1,d̄), use the graph of ordered pairs
+with overlap 1/2. Traverse an edge in this graph when the same
+literal gate moves each component with signed overlap 1/2.
+Omit ±i, where i is the tangent projection of the body axis.
+The exact rational replay computes two disjoint orbits of
+80 pairs each, covering all 160 directed regular edges.
+Each pair has a conjugating word P of at most three letters.
+The chronological schedule P inverse, T or T inverse, P
+therefore realizes the complete canonical edge rotation at
+the target edge, using the calibrated pulse only at 1. Its
+first section reverses the first component of the pair walk.
+Its last section follows the second component forward.
+Every step, including the inverses, has overlap 1/2. Inverses
+of literal gates are literal since quaternion conjugation
+negates the three sign bits in each address.
+
+Compile each geometric triangle 1→x→y→1 for positive-real
+half units x,y with x·y=1/2. For its compiled normal path
+the replay also finds a literal-only word implementing
+identity on all four coordinates along exactly that path.
+To enumerate candidate identity words, retain the accumulated
+left and right Hurwitz factors at each vertex and extend with
+every literal address that sends that vertex to its prescribed
+successor. The final factors are either (1,1) or (−1,−1).
+The replay checks both full actions on the four basis columns.
+It checks all 24 ordered triangles.
+
+In the basis i,j,k select the four face axes i±j and i±k,
+each divided by sqrt(2). The witnesses for the minus axes
+use seven pulses, and those for the plus axes use eleven.
+For example take x=d and y=(1+i+j−k)/2. Using zero-based
+addresses ordered by sign triples +++ through −−−, the action
+word is (T,26,T,37,37,T,26) and the identity word is
+(37,52,37,8,59,11,26). Both have the normal path
+1→x→1→x→y→1→x→1. Its action is the triangle holonomy
+around the oriented axis (−i+j)/sqrt(2), of angle E with
+cos E=23/27. Other orientations are in the replay. A sign
+relabeling in the readout accounts for reversing an axis.
+Every reference witness uses three calibrated pulses. This
+count is minimum for exact realization of such a triangle in
+a deterministic word over this alphabet. Literal matrices
+have entries in Z[1/2]. A calibrated pulse or its inverse
+adds at most one power of 3 in the denominator, whereas the
+triangle matrix has a reduced entry of denominator 27.
+
+Compile all edges of each relabeling of the five-word
+preparation law by the same pair-graph rule. The replay checks
+the exact returned tangent maps of all 40 draws. This preserves
+the averaging of real symmetric effects to tr(M) I/3, also on
+their complexification. The weighted mean preparation cost is
+3175061/168064 pulses. The worst supported cost is 29. The
+uniform four-axis reference adds a mean of nine pulses and at
+most eleven. The joint cap is forty assisted half-overlap arcs
+per arm. In the regular inverse-Gauss belt of the canonical
+guarded tangent proof, each arc has induced body length at
+most π/(3sqrt(2)). The auxiliary arclength cap is therefore
+40π/(3sqrt(2)) per arm, with time bounded by that length divided
+by common body speed v when the pulses use that speed.
+
+Run the common preparation and choose an axis f. For a fair
+sign r, use the full reference action U_f on the first arm
+and the full identity action on the second for r=+1. Swap
+these settings for r=−1. Keep the selected short echo G
+after the reference slot on the second arm. Write
+(G−Gᵀ)/2=[w]×. After averaging the preparation, the signed path
+X mean is
+
+    E[r X | f]=(tr(U_fᵀ G)−tr(U_f G))/6
+                =(2 sin E/3) f·w.
+
+This uses the single-angle gain. The four-axis average with
+M=diag(1/2,1/4,1/4) and a sign of conditional mean f·M⁻¹q/4
+gives (sin E/6) q·w for a directed unit chord q. The short
+echo retains its own timing and mark requirements. Under
+those requirements this gain is available for the RH-based
+phase-first Landau estimate. The exact interchange of complete
+reference actions also gives the balanced-reference error
+identities.
+
+The physical implementation needs the same minor normal arc
+with its same parametrization for both chosen operations
+on each segment, plus controlled action on the carried frame.
+This can be supplied by an edge actuator that separately
+controls transport along the arc and twist at its moving
+normal. For a literal endpoint gate N and canonical edge
+rotation C, the difference C inverse N fixes the source
+normal. Choose a skew logarithm A of it on the tangent space,
+extended by zero on the source normal. Then
+C(u) exp(u A), for u in [0,1] and canonical partial arc
+rotation C(u), has endpoint N and drives the source normal
+along the prescribed C(u) arc. Both arms can use this same
+parameter u(t). The proper-time, normal-reset and other
+metric clock prefixes then agree throughout the auxiliary
+slot, since the complete physical normal paths coincide.
+
+The constant-generator left and right interpolation has
+a different normal curve. If N(v)=a v b̄ is literal and
+the signed guard holds at x, the normalized imaginary axes
+u,v of x̄ a x and b have u·v=1/3. Its moving normal pulled
+back by x⁻¹ is
+
+    (c+s u)(c−s v)
+      = c²+s²/3+cs(u−v)−s²(u×v),
+
+where c=cos(πt/3), s=sin(πt/3). The two independent imaginary
+directions have a varying ratio on the interior. Consequently
+the trajectory leaves the two-plane of its endpoints, while
+the calibrated pulse stays on the minor arc. An unchanged
+constant-generator implementation therefore lacks the required
+common-arc control. The exact word certificate fixes the new
+edge operation and the physical interpolation premise separately.
+
+That interpolation also identifies which literal gate an
+observer saw. Put d_1=u−v and k_1=u×v. The imaginary parts
+at normalized times 1 and 1/2 are respectively
+
+    (sqrt(3)/4)d_1−(3/4)k_1
+    (sqrt(3)/4)d_1−(1/4)k_1.
+
+Their difference determines k_1, after which either sample
+determines d_1. The sum u+v is perpendicular to d_1 and
+satisfies d_1×(u+v)=2k_1, determining both axes and hence
+the address. In particular the oriented endpoint and one
+midpoint identify the full tangent action.
+
+The pairs of admissible axes for a fixed edge differ in
+exactly one trigram sign, so d_1 has exactly one nonzero
+coordinate of magnitude 2/sqrt(3). At the endpoint its sign
+is fixed by that coordinate, because k_1 is perpendicular
+to d_1. Two different lifts must therefore use different
+coordinates. Equality of the endpoint gives
+delta k_1=(sqrt(3)/3) delta d_1. The midpoint difference
+has norm sqrt(2)/3. The replay checks all 480 pairs of
+literal lifts with the same directed endpoint in the
+regular graph. Thus the midpoint separates the raw native
+interpolations even though the signed endpoint is shared.
+
+Reflection-matched reference under the raw literal interpolation
+
+The two native words can instead be timed on reflected
+normal paths. This permits the original constant-generator
+literal interpolation, with the same calibrated edge pulse.
+Use the reflection F interchanging j,k and fixing 1,i. The
+registered body axis K lies in span(1,i), so F preserves the
+inverse-Gauss metric and the signed axial height. It also
+fixes d and the whole calibrated arc. As an antiautomorphism
+of the quaternion product, it transforms the full natural
+literal motion a^t v (b^t) inverse to the natural motion
+with factors F(conj(b)) and F(conj(a)). Both transformed
+factors are among the positive half units and their
+interpolations use the same normalized time.
+
+Start with the seven-pulse seed and apply F to each pulse.
+The reference words are
+
+    (T,26,T,37,37,T,26)
+    (T,52,T,11,11,T,52).
+
+Their full natural trajectories are related by F at each
+instant, pulse boundaries included. Each controlled
+reference finishes at 1. Their tangent rotations U,V have
+unit spin lifts (5,−1,1,0)/sqrt(27) and (5,1,0,−1)/sqrt(27).
+The relative rotation W=V U inverse has lift
+(8,3,−2,−2)/9, so its skew vector is 16 p/81 for
+p=(3,−2,−2). This pair already gives a signed readout of a
+nonzero chord component.
+
+For an arbitrary directed unit chord q, choose one of
+the four diagonal sign actions D uniformly. They have
+literal two-pulse words (1,62), (1,11), (1,32), (2,22).
+Execute D on both arms before the seven-pulse block and
+execute the actual inverse common word after it. This
+produces U'=D inverse U D and V'=D inverse V D. The
+additional paths are common and the reference costs eleven
+pulses on each arm. For r fair, compare U' with G V' at
+r=+1 and V' with G U' at r=−1. If (G−Gᵀ)/2=[w]×,
+the common scalarizing preparation gives
+
+    E[r X | D] = tr(G(W'−W'ᵀ))/6
+                = −(32/243)(D inverse p)·w,
+
+where W'=V' U' inverse. Put p_D=D inverse p. Its second
+moment over D is M=diag(9,4,4). Choose another sign z with
+conditional mean −p_D·M inverse q. Its magnitude is at
+most sqrt(11/18). Averaging over D gives exactly
+
+    E[z r X] = (32/243) q·w.
+
+The common preparation remains the compiled exact 29-pulse
+menu on both arms. The reference swap is of the full U' and
+V' and keeps the same G. The balanced-reference estimates
+and the RH-input phase-first calibration therefore apply
+with this gain under the short echo's original hypotheses.
+
+Every raw literal half-overlap segment used here stays in
+the body chart for starting axial height |h₀|≤1/30. To see
+the uniform bound, write a=(1+A)/2 and b=(1+B)/2, where A,B
+are imaginary sign triples. From x the natural trajectory
+uses c=cos(πt/3), s=sin(πt/3) and is
+
+    c²x + (cs/sqrt(3))(Ax−xB) − (s²/3)AxB.
+
+Write α,β,γ for the i coordinates of x, Ax−xB, −AxB.
+Set ρ=tan(πt/3)/sqrt(3) in [0,1]. The i coordinate
+equals (α+βρ+γρ²)/(1+3ρ²). The exact replay verifies that
+both quadratics (2/3)(1+3ρ²) ± (α+βρ+γρ²) are nonnegative
+on this interval for all 480 regular literal transitions.
+It checks the ends and the vertex when the vertex is an
+interior minimum. The calibrated pulses at base 1 have
+i coordinate of magnitude at most 1/2. The actual height
+is h₀ times the real coordinate plus sqrt(1−h₀²) times the
+i coordinate. It has magnitude at most 7/10 throughout
+the assembled auxiliary schedule.
+
+Raw native motion has constant normal speed 2π/(3sqrt(3))
+in normalized pulse time by the fixed skew generator and
+the guard. The calibrated arc has length π/3, and the
+inverse-Gauss operator norm is at most 1/sqrt(2) on this
+belt. Thus the common preparation and reflected reference
+use at most 80π/(3sqrt(6)) body arclength per arm. Both
+arms can follow the same monotone pulse timing, including
+a common body speed if required. The proper-time and
+normal-overlap clock prefixes agree because F is an
+isometry and relates the two normal paths and their reset
+normals. The signed gain now needs only the single extra
+edge pulse, access to each literal natural motion, the
+controlled path readout, and the original short-echo
+conditions. The earlier same-trajectory construction uses
+the separate twist actuator to identify the full normal
+paths. The reflected construction identifies their metric
+clock records, with distinct normal paths.
