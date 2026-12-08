@@ -2396,3 +2396,13 @@ python3 ch39-heldout-schur-threshold.py
 - [地址 2 的八步构造](replay/native-purifier-four-loop-cover-proof.txt)及[六椭圆复算](replay/native-purifier-four-loop-cover-replay.py)
 
 在复算目录运行 `python3 native-purifier-continuous-phase-replay.py`，需 SymPy 和 mpmath。
+
+## 单载体四步等时与有限字母表限制
+
+使用一只 Berger 时钟时，共用同一原生载体的两路经同步重参数化和水平回程，可在原实验室总时长内完成地址 7 的两次有守卫回程。结论沿用受控纯化和相干谱输入。有限字母表若要求精确复现每个 RH 标记相位，则所需词长至少随零点截断高度的二重对数增长。
+
+- [单载体等时证明](replay/s-arc-four-step-same-register-timing-proof.txt)
+- [严格时长余量复算](replay/s-arc-four-step-same-register-timing-replay.py)
+- [有限字母表深度下界](replay/native-marked-unitary-finite-alphabet-bound.txt)
+
+用 Python 3 运行时长复算。复算只依赖标准库。
