@@ -2759,3 +2759,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-coherent-tangent-return-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-coherent-tangent-return-replay.py)
+
+## 完整等钟返回的固定探针 Pell 界
+
+复算 Pell 递推、最小 94 块以及原生重复路径的四次方误点击界。
+
+- [证明](replay/orthogonal-native-pell-return-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-pell-return-replay.py)
