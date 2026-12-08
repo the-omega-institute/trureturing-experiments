@@ -2437,3 +2437,5 @@ python3 ch39-heldout-schur-threshold.py
 
 - [分段原生程序循环](replay/native-staged-prime-phase-copy-proof.txt)
 - [Cayley 相干查询制备门槛](replay/native-coherent-cayley-query-preparation-proof.txt)
+
+带标记驱动的两次脉冲和原生坐标半转精确实现平衡纯化相位。标量线反射交换左右乘子，使左乘相干选通可以复用。四维实端口的秩三相位误差和可读高度有限排程的阈下误差有尖锐公式。 [半转编译](replay/s-arc-native-balanced-mask-proof.txt) · [整数与有理数复算](replay/s-arc-native-balanced-mask-replay.py) · [实端口误差](replay/s-arc-native-real-port-sharp-error-proof.txt) · [有限排程](replay/s-arc-spectral-menu-exact-return-proof.txt)。
