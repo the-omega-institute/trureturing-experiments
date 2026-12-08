@@ -1,0 +1,45 @@
+No nonzero directed first-angle offset of reduced height at most 32
+
+Consider the 32 representative systems at the four pinned mountings.
+In a representative first-control chart set c=(s−t)/(1+st).
+In the physical charts strict acuteness gives |c|<1. Changing one
+control to its reciprocal representative switches c to −1/c.
+The sign and mounting census and this chart rule are the same as in
+waist-four-four-fixed-first-offset.txt. The earlier exact resultants
+exclude nonzero offsets through reduced height 4.
+
+For new offsets the replay enumerates every reduced a/b with
+5≤b≤32 and |a|<b, together with each negative reciprocal. There
+are 1272 distinct chart offsets, and no denominator in either
+chart is divisible by any of the twelve sieve primes.
+
+At a prime p the replay factors the resultant in the two controls
+and retains the unique factor with both known marked degrees D.
+It skips a prime if the input degrees drop, the resultant vanishes,
+or the full-degree factor is absent. The marked projection in
+characteristic zero has bidegree (D,D), and the other factors have
+smaller degrees by the control-image calculation. A full-degree
+irreducible modular factor must therefore equal the reduction of
+the primitive marked projection up to a nonzero scalar.
+
+Homogenously substitute s=[t+c:1−ct]. In the t-chart, divide the
+result by (1+t²)^m, where m is the certified characteristic-zero
+Gaussian base multiplicity for this row. The division is exact.
+The discarded roots are nonrational over the residue field, since
+each selected prime is 3 modulo 4. Every rational marking therefore
+gives a projective root of the remaining fibre modulo p. A degree
+drop from 2(D−m) conservatively retains the possibility of a root
+at infinity, including the case of an identically zero fibre.
+
+The replay then substitutes each surviving rational c into the
+original reset equation and retained phase factor and takes their
+characteristic-zero resultant in transport. The 32 rows leave 1334
+exact slices after the modular tests, with zero rational roots in
+the first-control variable. In particular the new height range
+5–32 has no rational match, with no restriction on the height of
+transport or either control. Together with the earlier result this
+excludes every nonzero physical offset of reduced height at most 32.
+
+The replay is waist-four-four-offset-height-sieve.py 32, with the
+32-row degree census and the existing control-image dependencies.
+Its full output is waist-four-four-offset-height-sieve32.log.
