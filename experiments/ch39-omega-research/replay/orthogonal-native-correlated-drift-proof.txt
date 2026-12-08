@@ -1,0 +1,251 @@
+Correlated latitude drift in the full-clock return
+
+Keep one accepted native address throughout a coherent trial.
+Use the same fixed probe density ρ=I/6+KKᵀ/2 as in the Pell
+return, where K is the latitude axis. Each rotating arm
+block is R_j=exp(t_j[K]_×) R exp(−t_j[K]_×). The reference
+arm still returns exactly and the two arms have identical
+scalar clock histories. Here R is the rotation about W by
+Θ=4π(1−sqrt(2/3)), with (K·W)²=2/3. The false-click
+probability is f(R_n⋯R_1)², where f(Q)=tr(ρQ). The ideal
+amplitude is a_n=cos²(nΘ/2). The Pell bounds give
+a_n≥c/n² and liminf n²a_n=A=π²/(16(32/3)). A sequence
+attaining A has bounded ratios of successive positive counts.
+
+Consider t_j=ε∑_{h≥0} b_h ξ_{j−h}, with real fixed b_h,
+∑(h+1)|b_h|<∞ and iid real innovations of mean zero and
+absolute value at most one. The parameter ε bounds the
+innovations before filtering, so |t_j|≤ε∑|b_h|. Put
+B(z)=∑ b_h z^h, λ=e^(−iΘ) and V=4sin²(Θ/2)/27.
+If B(λ)≠0, the best deterministic count against the worst
+law in this class gives error Θ(ε^(8/5)) and count of order
+ε^(−2/5). The lower-limit constant of the optimized error
+divided by ε^(8/5) is 5(A²(V|B(λ)|²)^4/4^4)^(1/5).
+For a nonzero filter with B(λ)=0 the best error is
+Θ(ε²), also for every fixed innovation law of positive
+variance. The notch claim includes arbitrarily large
+candidate counts.
+
+Expansion with dependent increments
+
+Set D_j=R^(−j)R_j R^(j−1), P_j=D_j⋯D_1, and P_0=I.
+Then D_j=I+t_jG_j+O(ε²), with
+G_j=[g_j]_× and g_j=R^(−j)(I−R)K. The bound is uniform
+and all factors are orthogonal. In the telescoping sum
+for P_j−I, for each term ε b_h ξ_{i−h} G_i P_{i−1}
+replace P_{i−1} by P_{max(0,i−h−1)}. The cost in norm is
+at most C j ε² ∑ h|b_h| because ||D_i−I||≤Cε.
+For a fixed h, the new terms are martingale differences
+for the filtration through ξ_{i−h}. If i−h≤0 the factor
+P_0 is deterministic. The L² Frobenius norm of the sum
+is at most C sqrt(j) ε after adding the norms over h.
+Thus ||P_j−I||_2≤C(sqrt(j) ε+jε²).
+
+To replace each P_{i−1} by I, use the same lag replacement
+on P_{i−1}−I. The cost remains O(nε²). For fixed h,
+orthogonality of martingale differences and the preceding
+bound give O(nε²+n^(3/2)ε³) in L². The sum over h converges
+by absolute summability. The original Taylor remainders
+contribute O(nε²). For nε²≤1 this proves
+
+    P_n=I+∑_{j=1}^n t_jG_j+H_n,   ||H_n||_2≤C nε².
+
+The estimate also applies with every smaller amplitude δ
+in place of ε, by choosing the law of the innovations
+to be scaled symmetric signs.
+
+The spectral coefficient and positive-spectrum optimum
+
+Let v_n be the right gradient of f at R^n, so the first
+order scalar is ∑ t_j (v_n·g_j). In the plane W^⊥ the
+vectors g_j rotate by −Θ and have squared length
+4sin²(Θ/2)/3. The right gradient projected to that plane
+has squared length 2(1−a_n)/9. The latter follows by
+differentiating the quaternion formula
+f(q)=q_0²+(K·q_vec)²/3−2||q_vec−(K·q_vec)K||²/3.
+Consequently ℓ_j=v_n·g_j=L_n cos(ψ_n−jΘ), with
+L_n²/2=V(1−a_n). If σ²=E ξ_0², the normalized covariance
+at lag k is σ²∑_h b_h b_{h+|k|}. Multiplying the two
+cosines at lag k gives (n−|k|)_+ times
+L_n² cos(kΘ)/2 plus a uniformly bounded oscillating sum.
+The first absolute moment of the covariance is finite by
+the weighted summability hypothesis. The Fourier series of
+the covariance is σ²|B(λ)|². It follows that
+
+    Var(∑ t_jℓ_j)=ε²σ²[n V(1−a_n)|B(λ)|²+O(1)].
+
+The leading scalar has second moment a_n²+Var(∑t_jℓ_j).
+The greatest leading variance is attained by symmetric unit
+signs. The L² triangle inequality makes the square root
+of the worst expected click differ from this leading
+norm by at most C nε² when nε²≤1.
+
+For nonzero B(λ) a Pell count comparable to ε^(−2/5)
+gives the upper bound. A count competitive with this bound
+must have a_n=O(ε^(4/5)) because zero innovations are
+admissible. In particular n→∞ and the variance coefficient
+is bounded below by c n. At any such count, choose symmetric
+signs with effective amplitude δ=min(ε,b/sqrt(n)) for a
+sufficiently small fixed b>0. The variance lower bound and
+the L² remainder give worst error at least
+c' min(nε²,b²). Thus all competitive counts have
+n=O(ε^(−2/5)), and a_n≥c/n² forces the opposite bound.
+On this scale the squared remainder and its cross term
+are o(ε^(8/5)). With x=nε^(2/5) the lower-limit constant
+is bounded below by min_{x>0}(A²/x⁴+V|B(λ)|²x).
+The Pell sequence attains it along
+ε=2A/(sqrt(V)|B(λ)| n^(5/2)).
+
+Exact spectral zero and a lower bound at every count
+
+Trim leading zeros by shifting the iid sequence so b_0≠0.
+If B(λ)=0, write B(z)=(1−λ^(−1)z)C(z). Its quotient
+coefficients c_h=−λ^(−h)∑_{k>h} b_k λ^k are absolutely
+summable since ∑ k|b_k|<∞. These coefficients also equal
+λ^(−h)∑_{k=0}^h b_k λ^k, which verifies the factorization
+coefficient by coefficient. Identify W^⊥ with ℂ in an
+oriented frame. With L the innovation shift,
+set u_j=ε λ^j g_0 C(L)ξ_j and U_j=[u_j]_×. Then
+t_jG_j=U_j−U_{j−1} holds pathwise and ||U_j||≤Cε.
+Set E_j=exp(−U_j) D_j exp(U_{j−1}). The linear terms
+cancel, so ||E_j−I||≤Cε². The gauge telescopes to
+P_n=exp(U_n) E_n⋯E_1 exp(−U_0). Orthogonality bounds
+||P_n−I−(U_n−U_0)|| by C(n+1)ε². Taking a Pell count
+comparable to ε^(−1/2) gives f(R^nP_n)=O(ε) pathwise.
+
+For the lower bound fix an innovation law with σ²>0.
+For n≥2 condition on all innovations except
+ξ_0, ξ_{−1}, ξ_{n−1}, ξ_n. Set these four innovations
+to zero to obtain Q_0. Varying them gives a uniform
+scalar expansion
+
+    f(Q)=f(Q_0)+ε∑_{r=1}^4 ξ_r d_r+O(ε²),
+
+where the index r in the sum labels the four selected
+innovations. The Taylor bound is uniform in n. Each
+selected innovation ξ_i changes the angle of block j
+at rate ε b_{j−i}, with negative indices interpreted
+as zero. The sum of absolute influences on the product
+is at most ε∑_h|b_h|. Second derivatives of the product
+are bounded by a constant times products of these
+influence sums, because all intervening rotation factors
+have norm one and the block derivatives are bounded.
+
+The coefficients for ξ_0 and ξ_{−1} are pairings with
+the right gradient at Q_0. A derivative from block j
+is conjugated by the preceding j−1 blocks, whose product
+differs from R^(j−1) by O(jε) in norm. Thus, for i=0,−1,
+the resulting direction differs from ∑_{j=1}^n b_{j−i}g_j
+by at most Cε∑_{j≥1}(1+j)|b_{j−i}|. The infinite sum
+in each case is a boundary term, by the spectral zero:
+
+    ∑_{j≥1} b_j g_j     = −b_0 g_0,
+    ∑_{j≥1} b_(j+1)g_j = −b_0 Rg_0−b_1 g_0.
+
+The truncation error tends to zero as n grows. For the
+coefficients of ξ_{n−1}, ξ_n only the last two blocks
+vary. Their directions pair with the left gradient and
+are within O(ε) of b_0 Rg_0+b_1g_0 and b_0g_0.
+Both pairs of limiting vectors span W^⊥ since sin Θ≠0.
+For all sufficiently large n and sufficiently small ε,
+the four actual directions are uniformly close to
+these spanning pairs.
+
+The sum f(Q)^2+||grad_R^⊥ f(Q)||²+||grad_L^⊥ f(Q)||²
+has a positive minimum on SO(3). Indeed the full left
+gradient is Q times the full right gradient. If both
+horizontal parts vanish and the full right gradient is
+nonzero, QW=±W. If the full gradient vanishes, the
+quaternion expression gives critical values 1, 1/3, −2/3,
+from the eigenvalues of its quadratic form on S³.
+For QW=W the amplitude is cos²(angle/2), with its only
+zero at the half turn about W. Its horizontal gradient there
+is (K·W)(K×W), which is nonzero. For QW=−W the rotation
+is a half turn about u⊥W. Then f(Q)=(K·u)²−2/3≤−1/3.
+This exhausts the possible common zeros.
+
+Conditional centering gives squared leading norm
+f(Q_0)²+ε²σ²∑d_r². By the spanning pairs and the
+positive minimum, its square root is at least cε
+uniformly in the conditioned rotations. The O(ε²)
+Taylor error leaves a lower bound c'ε on the actual
+conditional L² norm. The finitely many counts below the
+truncation threshold have positive unperturbed amplitude
+by irrationality of Θ/(2π) and continuity.
+Thus the Ω(ε²) probability bound holds over all counts,
+and matches the notch upper bound. Taking unit symmetric
+signs gives the same lower bound for the worst-law problem.
+
+An exact minimax constant for the quadratic notch
+
+Take b=(1,−2cosΘ,1). Let F_n(ε) be the worst expected
+click over the specified innovation laws at ε. Then
+
+    lim_{ε→0} ε^(−2) inf_{n≥1} F_n(ε) = 8sin²Θ/27.
+
+Here the linear gauge is u_j=δ(ξ_jg_j−ξ_{j−1}g_{j+1}),
+where a smaller amplitude δ≤ε and unit symmetric signs
+are allowed. Write A_j=R^(−j)K. Expanding
+D_j=exp(t_j[A_j]_×) exp(−t_j[A_{j−1}]_×) through
+degree two and conjugating by the endpoint gauges gives
+
+    E_j=I+C_j+O(δ³),
+    C_j=−t_j²[A_j×A_{j−1}]_×/2+[U_j,U_{j−1}]/2.
+
+Here brackets of matrices denote the commutator. Let
+bar C_j=E C_j and M_n=exp(bar C_n)⋯exp(bar C_1).
+The expectation is a rotated copy of a fixed matrix
+of order δ². Its axial component is δ² d[W]_× where
+d=−(1−(K·W)²)sinΘ(1+2cosΘ)≠0. Indeed
+E t_j²=δ²(2+4cos²Θ), (A_j×A_{j−1})·W
+=(1−(K·W)²)sinΘ, and E(u_j×u_{j−1})·W
+=−δ²||g_0||² sin(2Θ). Irrationality excludes both zeros
+of sinΘ and cosΘ=−1/2.
+
+The gauge product differs from M_n by
+O_{L²}(sqrt(n)δ²+nδ³). To see this, telescope against
+the deterministic factors exp(bar C_j), giving centered
+C_j−bar C_j with deterministic left factors and random
+right products. The latter can be moved back two steps
+at cost O(nδ⁴), since each E_j differs from I by O(δ²).
+The moved right products use innovations through j−3.
+For each residue modulo three the centered terms
+are martingale differences: C_j uses only ξ_j, ξ_{j−1},
+ξ_{j−2}. Orthogonality gives O(sqrt(n)δ²), and the
+one-step cubic error gives O(nδ³). The deterministic
+product in turn differs from exp(nδ²d[W]_×) by
+O(δ²+nδ⁴). The transverse pieces of bar C_j are at
+frequency Θ and have partial sums bounded by Cδ².
+Gauging by the exponentials of those partial sums changes
+each factor to exp(δ²d[W]_×)+O(δ⁴). Telescoping
+and restoring the two gauge boundaries prove the bound.
+
+If counts are competitive with F_n(ε)=O(ε²), the zero law
+gives a_n=O(ε) and n→∞. They must also have nε²→0.
+Otherwise choose a subsequence nε²≥s for some fixed
+small s>0 with sin(sd/2)≠0 and take δ=sqrt(s/n)≤ε.
+The gauge and deterministic estimates make the distorted
+amplitude converge in L² to sin²(sd/2), because
+R^n is tending to the half turn about W. This contradicts
+the competitiveness bound. On counts with nε²→0 take
+δ=ε and full signs. Then the random product differs from
+the deterministic M_n by o_{L²}(ε) and M_n→I. Expanding
+the boundary exponentials gives a deterministic amplitude
+f(R^n M_n) plus v_n·(u_n−u_0)+o_{L²}(ε). Replacing
+the gradients at R^n M_n with their limits at the half
+turn costs o_{L²}(ε) since M_n→I.
+
+At the half turn the vector v_*=(K·W)(K×W) has the same
+dot product with g_0 and g_1, namely
+(K·W)(1−(K·W)²)sinΘ. The vectors g_n,g_{n+1} approach
+−g_0,−g_1 and the two endpoint pairs of signs are disjoint
+when n≥2. Therefore Var(v_*·(u_n−u_0))/ε²→8sin²Θ/27.
+Centering makes the deterministic amplitude orthogonal
+to this random term in L², proving the lower limit.
+For the matching upper limit choose Pell counts of order
+ε^(−2/3). Then a_n=o(ε) and nε²=o(ε), so the pathwise
+gauge suffices and the same endpoint variance, maximized
+by unit signs, gives the upper limit. This optimization
+of the exact constant permits the noise law to vary with
+the count. The order-ε² lower bound at every count applies
+even when the law is prescribed.
