@@ -1,0 +1,41 @@
+Two Berger clocks on the actual S and outer pair
+
+Use the unit S arc and outer semicircle at common fixed planar speed, with zero endpoint fibre rates. In the normalization of s-arc-clock-label-inverse-en.txt, write C=sin²(s)/(1+cos²(s)), B=1−C², H=(1+C)²/4 and let sigma be the side sign. For the S arm the two squared-speed readings are
+
+    U_S=H+3 w_S²,
+    V_S=H+w_S²+2(C w_S+sigma B/2)².
+
+On the outer arm the Hopf axis N runs along the equator perpendicular to i with |N'|=1. In spatial quaternion notation the angular velocity is N cross N'/2+w_O N. The throat vertical rate is its i-component up to sign, hence has absolute value 1/2 regardless of w_O. The original vertical rate is w_O. Therefore the outer readings are
+
+    U_O=1/4+3 w_O²,
+    V_O=3/4+w_O².
+
+Equal proper-time rates for both clocks are equivalent to these two squared-speed equalities in the common subluminal calibration. Eliminating w_O² from U_S=U_O and V_S=V_O gives
+
+    (C w_S+sigma B/2)²=(1−H)/3.
+
+At the seam C=1 this forces w_S=0 and |w_O|=1/2. Near each endpoint C tends to zero and sigma is constant. A bounded w_S forces the square root to have sign sigma, since C w_S+sigma B/2 tends to sigma/2. Thus
+
+    w_S=sigma (sqrt((1−H)/3)−B/2)/C -> −sigma/6.
+
+The limit follows by differentiating the numerator at C=0. This violates endpoint rest on each side. In particular there is no continuous bounded pair of fibre profiles with the stated endpoint rest whose two proper-time histories agree pointwise at the fixed planar speed. The familiar matched forward pair with its nonzero seam vertical rate agrees on one clock and cannot agree on both there.
+
+The two forward clock equalities also obstruct signed endpoint matching without requiring zero endpoint rates. The square root remains positive until the seam, so continuity fixes its sign to sigma on each half. The resulting w_S is antisymmetric about the seam and has integral zero. Put A=sqrt((1−H)/3). For 0<C<1,
+
+    (1−C) A < B/2 < (1+C) A.
+
+The first inequality is equivalent to A<(1+C)/2, and the second to (1−C)/2<A. Both follow by squaring. Hence |w_S|<A and |w_O|²=w_S²+(H−1/4)/3<1/4. A quantitative bound follows on the two end intervals of length pi/6 each. There C<=1/7, and (1/2−C/4)^2 <= A² <= (B/2)^2. Thus |w_S|<=1/4 and |w_O|²<=1/16+5/196<9/100 on those intervals. Across the whole forward pair,
+
+    |integral w_O| <= (pi/3)(3/10)+(2 pi/3)(1/2) = 13 pi/30.
+
+The horizontal outer endpoint differs by the signed right angle pi/2 from the horizontal S endpoint. The permitted fibre integral difference has absolute value at most 13 pi/30, since the S integral is zero. The two signed endpoints therefore have an angular discrepancy of at least pi/15 modulo 2 pi. This rules out the required signed endpoint matching even among bounded continuous forward profiles without endpoint rest.
+
+The calibrated ratio sqrt(3) is the only nonisotropic ratio that even permits bounded continuous forward two-clock matching without endpoint rest. For k=b/a>0 and k not equal to one, elimination gives
+
+    (C w_S+sigma B/2)² = 1/4−(H−1/4)/k².
+
+If k²<3 the right side is negative at the seam. If k²>3 it stays positive throughout. The bounded endpoint rates select opposite square-root signs on the two sides of the seam, forcing different one-sided limits of w_S there. At k²=3 the root vanishes at the seam, allowing the continuous profiles above, and their signed terminal gap still applies. In the isotropic case the two Berger readings agree on each path, so the earlier matching of one clock applies directly to both.
+
+Both terminal proper times can nevertheless be matched by the conditional tilted-axis controls. Take the known exact forward S and outer pair with common signed endpoints and the prescribed zero endpoint rates. Append the same actual reverse of a fixed S arm to both, restoring the canonical signed lift and exact auxiliary state. The retrace adds identical elapsed time and proper time on each clock. It keeps the original finite difference vector Delta between the two terminal proper times.
+
+At this common frame use the closed four-leg detour of native-right-dual-clock-trim-proof.txt, with fixed round speed and fixed coordinate duration. Its two-clock loss map H_det has an invertible Jacobian at the comparator's baseline detour, hence its image contains a neighbourhood of the baseline loss. Choose a finite positive integer M such that Delta/M lies in that neighbourhood after subtracting the baseline. On one arm append M copies of the baseline detour. On the other append M copies of the detour with loss H_det(base)+Delta/M, using the sign convention in which Delta is that arm's original proper time minus the other. The closed endpoints preserve both guards and return the same native reference before every repetition. The total coordinate durations agree and the two accumulated proper times now agree exactly. The construction matches terminal times on the augmented schedule. Its added controls require continuously adjustable right axes and a common physical retrace, and the marked phase can be programmed afterward through the existing native purifier readout.
