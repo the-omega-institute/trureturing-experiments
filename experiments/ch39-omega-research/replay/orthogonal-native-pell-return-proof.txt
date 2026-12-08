@@ -1,0 +1,141 @@
+Pell bounds for a fixed coherent probe on the equal-clock returns
+
+Use the eight mounted tangent carriers for the six-pulse
+closed comparison. On one arm the tangent action is I. On
+the other it is R about W through angle Θ=4π(1-sqrt(2/3)),
+with (K·W)^2=2/3 for the unit latitude axis K. Retain the
+same accepted address throughout the comparison. Repeat the
+closed block n times on either arm, with all four scalar
+clock histories still matched. Use a stationary three-level
+reference and a fixed projector onto the starting joint
+state, as in the coherent tangent return construction.
+
+Take the one fixed unit preparation proportional to
+
+    2 K⊗|0> + e_1⊗|1> + e_2⊗|2>,
+
+where K,e_1,e_2 is the calibrated tangent frame. Its norm
+is sqrt(6). In this frame its projector has rational
+entries and its reduced density is I/6+K K^T/2. Thus
+W^Tρ W=1/2 on every accepted circle. The two click
+probabilities after n blocks are one and
+
+    P_n = [(1+cos(nΘ))/2]^2 = cos^4(nΘ/2).
+
+The weights are fixed for all n and every address. The
+probe preparation, coherent tangent transport and joint
+projector are part of the specified readout. The repeated
+route itself uses only the literal gate and its complement.
+
+Integer lower bound and Pell upper bound
+
+Write β=4sqrt(2/3)=sqrt(32/3), and let r be a closest odd
+integer to βn. Then d_n=|r-βn| belongs to (0,1] and
+
+    P_n=sin^4(π d_n/2).
+
+The rotation formula follows from nΘ/2=2πn-πβn/2.
+For n>=1 the closest odd integer is positive. The integer
+3r^2-32n^2 is congruent to three modulo eight and so
+has absolute value at least three. Rationalizing gives
+
+    d_n = |3r^2-32n^2|/[3(r+βn)] >= 1/(2βn+1).
+
+Concavity of sine on [0,π/2] therefore gives
+P_n >= (2βn+1)^(-4) for every positive n.
+
+Starting at (r_0,n_0)=(1,0), apply
+
+    (r,n) -> (49r+160n,15r+49n).
+
+It preserves the quadratic form 3r^2-32n^2=3 and the
+odd parity of r. It is multiplication of r+βn by the
+quadratic unit 49+15β=49+20sqrt(6). The positive block
+counts begin 15,1470 and obey n_(k+2)=98 n_(k+1)-n_k.
+Consequently n_(k+1)<=98n_k for k>=1. On these pairs
+r>βn and the error d_n=1/(r+βn)<1/(2βn) is less than
+one, confirming that r is the nearest odd integer. Hence
+
+    P_n < [π/(4βn)]^4
+
+on this sequence. For an arbitrary budget N>=15, choose
+the largest Pell count not exceeding N. It is greater
+than N/98. Combined with the lower bound on all counts,
+this proves min_(1<=n<=N) P_n is of exact order N^-4
+for the fixed preparation and projector. Counting native
+pulses scales the budget by six.
+
+There is also an exact asymptotic constant. A sequence
+on which n^4P_n stays bounded must have d_n→0 and r/n→β.
+The integer lower bound implies liminf n d_n >=1/(2β)
+on such a sequence. Since sin(πd_n/2)/d_n→π/2, it gives
+liminf n^4P_n >= [π/(4β)]^4. On the Pell sequence the
+integer form is exactly three and the limit is attained.
+
+The first block count below 10^-8 is 94. At n=94 use
+r=307, for which the integer form is -5. Then βn>r and
+d_n <5/(6r). With π<22/7 this gives P_n<4·10^-10.
+For every smaller positive n, the rational replay chooses
+the closest odd r and certifies d_n>1/100 by integer
+squaring, so P_n>10^-8. Thus the certified count is 564
+literal pulses on each arm in this fixed preparation.
+
+All block counts that set a new record
+
+Let Λ=49+15β and call the recurrence M. Apply M^k to
+each of (1,0), (3,1), (13,4) for k>=0, discarding the
+zero count. Their positive counts, in increasing order,
+are exactly those that strictly lower the best false-click
+probability. In particular the first six are
+1,4,15,94,391,1470.
+
+For the proof, use the real coordinates u=r+βn and
+x=r-βn. The map M acts by u→Λu and x→x/Λ. The Pell
+count n_k from the seed (1,0) has distance Λ^-k to the
+nearest odd r. In the interval n_k<=n<n_(k+1), a record
+at or after n_k must have d_n<=Λ^-k. Apply M^(-k) to
+its pair (r,n), obtaining (r',n') with r' odd and
+|r'-βn'|<=1. The block count transforms as
+
+    n' = Λ^(-k)n - (Λ^k-Λ^(-k))x/(2β).
+
+The bound on x gives n'>=0 by substituting n=n_k and
+x=Λ^-k. Substituting n<n_(k+1) and x>=-Λ^-k gives
+n'<(Λ+1)/(2β)<16. If n'=15, its only odd integer
+within distance one is 49, whose forward image is the
+excluded endpoint n_(k+1). If n'=0, the only candidate
+giving a positive count in this interval is the Pell
+seed (1,0). Thus all other record candidates reduce to
+the fourteen counts 1 through 14.
+
+On this normalized set the forward map preserves the
+order of distinct counts. Indeed its new count is
+Λ^k n'+(Λ^k-Λ^-k)x'/(2β), and |x'|<=1. An original
+count difference of at least one cannot be reversed
+because β>1. It also scales every error by Λ^-k. The
+exact finite replay shows that the only strict records
+among the fourteen reduced candidates are 1 and 4,
+with odd integers 3 and 13. Their errors both exceed
+Λ^-1, the next Pell record. This proves the classification
+for all budgets and gives an exact minimizing count by
+using the last of the displayed records within budget.
+
+Sensitivity to a systematic angular error
+
+Keep the rotation axis and add the same unknown angular
+error e to each rotating block, with |e|<=ε. Keep the
+identity arm exact. The worst-case false click for a fixed
+n is
+
+    sin^4(min(π,π d_n+nε)/2).
+
+Indeed the angular distance from the nearest target half
+turn has maximum min(π,π d_n+nε) over the drift interval.
+The lower bound on d_n and the arithmetic-geometric mean
+inequality give π d_n+nε >= C/n+nε >=2sqrt(Cε), with
+C=π/(2β+1). This implies a worst-case lower bound of
+order ε^2 for any deterministic block count. Conversely
+choosing the largest Pell count at most ε^(-1/2) bounds
+both πd_n and nε by constants times sqrt(ε). The resulting
+worst-case false click is of order ε^2. This is the sharp
+scaling under the stated fixed-axis systematic drift.
