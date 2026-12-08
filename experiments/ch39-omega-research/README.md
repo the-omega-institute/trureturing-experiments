@@ -2564,3 +2564,14 @@ python3 ch39-heldout-schur-threshold.py
 - [单边校准、参考钟与切向增益](replay/orthogonal-single-calibrated-edge-proof.txt)
 - [守卫、运动轨迹与增益的精确复算](replay/orthogonal-single-calibrated-edge-replay.py)，使用 Python 3 标准库。
 - [参考互换与短回声扰动界](replay/orthogonal-balanced-reference-error-proof.txt)
+
+## 原生门的半程与精确三进分母
+
+在实际停点检查守卫时，规范半重叠边等于原生双侧门的半程作用。五弧准备与三弧参考每臂至多八个半脉冲。左右速率的差可表现为切向扭转。若两侧恒定速率可交换，中点互换可精确消去该扭转。
+
+- [半程门、停点守卫和速率交换](replay/orthogonal-half-literal-arc-proof.txt)
+- [有向边、镜像参考和速率交换复算](replay/orthogonal-half-literal-arc-replay.py)
+- [精确三进分母与原生输入标架等价](replay/orthogonal-half-literal-denominator-proof.txt)
+- [门词约简、标架分类与整数首条可整除执行](replay/orthogonal-half-literal-denominator-replay.py)
+
+两个复算脚本使用 Python 3 标准库。
