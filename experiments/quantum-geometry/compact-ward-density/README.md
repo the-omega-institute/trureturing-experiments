@@ -853,3 +853,5 @@ The replay contracts both TT polarizations explicitly, integrates the two-emitte
 Run **`python3 ch39-collective-graviton-emission.py`** from this directory.
 
 The [retarded exchange and detuning replay](collective-graviton-exchange.md) extends this initial-rate calculation to collective exponential decay in a common-carrier Markov model. It quantifies the untuned quadratic modal rate and the calibrated middle-frequency shift that recovers the quartic rate.
+
+The [finite radiation dilation replay](finite-radiation-dilation.md) gives the minimum closed unitary dimension for matching the complex survival amplitudes at successive times. A strict three-emitter contraction needs ten states including the vacuum over two intervals, and an eight-state model necessarily exhibits a quantitative return or amplitude discrepancy.
