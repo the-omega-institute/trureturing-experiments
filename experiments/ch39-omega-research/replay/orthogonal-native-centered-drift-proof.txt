@@ -1,0 +1,228 @@
+Independent centered mounting drift in the full-clock return
+
+Use the fixed coherent density ρ=I/6+KK^T/2 and the same
+accepted address through n six-pulse blocks. As in the
+clock-preserving rotation-drift construction, rotate the
+mount of block j about its registered latitude K by t_j.
+The starting normal, starting reference and all four scalar
+clock histories are preserved. The rotating block acts as
+R_j=exp(t_j[K]_×) R exp(-t_j[K]_×), where R has angle
+Θ=4π(1-sqrt(2/3)) and axis W with (K·W)^2=2/3. The
+retraced arm returns the reference with probability one.
+
+For a given bound ε require independent t_j with real
+mean zero and |t_j|<=ε. Optimize the deterministic block
+count n against the largest expected false-click probability
+over this class, allowing a different law at each block.
+Then the sharp optimized probability is Θ(ε^(8/5)), using
+block counts of order ε^(-2/5). The result also holds if
+all t_j are required to have one common centered law under
+the same bound. Both the upper bound and the constants below
+are uniform in the accepted address and mounted row.
+
+An L² expansion of the ordered product
+
+Put D_j=R^(-j)R_j R^(j-1) and P_j=D_j···D_1 with P_0=I.
+The exact rotating-frame factorization gives
+
+    D_j=I+t_j G_j+E_j,
+    G_j=[R^(-j)(I-R)K]_×,
+    ||E_j||_F <= C t_j^2.
+
+The bound follows by expanding the two one-parameter rotations
+in D_j, whose generators have bounded norm. Every P_j is
+orthogonal. Telescoping gives P_j-I as the sum of t_i G_i
+P_(i-1) and E_i P_(i-1), for i through j. The first sum
+is a martingale in the finite-dimensional Frobenius Hilbert
+space: each term has conditional mean zero. Orthogonality of
+the martingale increments bounds its L² norm by C sqrt(j) ε.
+The second sum has norm at most C j ε². Thus
+
+    ||P_j-I||_(L²,F) <= C(sqrt(j) ε+j ε²).
+
+To replace P_(i-1) by I in the first sum, apply martingale
+orthogonality again to t_i G_i(P_(i-1)-I). Its L² norm
+is bounded by C(n ε²+n^(3/2) ε³). In particular for
+n ε²<=1 one obtains the uniform product expansion
+
+    P_n=I+sum_j t_j G_j+H_n,
+    ||H_n||_(L²,F)<=C n ε².
+
+No deterministic nε bound is needed in this expansion.
+The same proof uses any smaller common bound δ in place
+of ε, which will be useful for large n.
+
+Second moment of the return amplitude
+
+The true tangent product is R^n P_n. Let a_n=cos²(nΘ/2)
+be the ideal return amplitude. Let v_n be the right angle
+gradient of Q↦tr(ρQ) at R^n, and let g_j denote the vector
+in G_j. The scalar amplitude is
+
+    a_n + sum_j t_j (v_n·g_j) + h_n,
+    ||h_n||_L²<=C n ε².
+
+For q=(q_0,v) the return quadratic is q_0²+(K·v)^2/3
+minus (2/3) times the squared part of v perpendicular to K.
+At q representing R^n, v is parallel to W and q_0²=a_n.
+Differentiating q under right composition by a small rotation
+gives the W-perpendicular part of v_n as
+
+    (K·v)[q_0(K-(K·W)W)+ K×v].
+
+Its squared norm is exactly 2(1-a_n)/9, since the two
+terms are orthogonal and q_0²+||v||²=1. Each g_j lies in
+W^perp, has length 2 sin(Θ/2)/sqrt(3), and has azimuth
+separated by Θ from the next g_j. A sum of cos² via the
+geometric series at frequency 2Θ gives
+
+    sum_j (v_n·g_j)^2 = n V (1-a_n)+O(1),
+    V = 4 sin²(Θ/2)/27.
+
+The O(1) bound is uniform since sin Θ is nonzero. By
+independence and centering, the square of the L² norm of
+the leading scalar is a_n²+sum_j Var(t_j)(v_n·g_j)^2.
+The maximum over the specified noise class is attained at
+this order by independent symmetric signs times ε, since
+all variances are bounded by ε². By the triangle inequality
+in L² the square root of the worst expected false-click
+probability differs from
+
+    sqrt(a_n² + ε² sum_j (v_n·g_j)^2)
+
+by at most C n ε² whenever n ε²<=1. This gives the exact
+leading variance coefficient on the competitive scale.
+
+Optimizing over all block counts
+
+Write β=sqrt(32/3) and A=π²/(16β²). The Pell result gives
+a_n>=c/n² for all n, liminf n² a_n=A, and a Pell sequence
+attaining the limit with successive positive counts of
+bounded ratio. Taking such a count of order ε^(-2/5)
+bounds both a_n² and n ε² by O(ε^(8/5)). The second moment
+bound therefore gives the claimed upper bound.
+
+For the lower bound, let a competitive count have worst
+expected probability O(ε^(8/5)). The zero-noise law is
+admissible, so a_n=O(ε^(4/5)) and n grows to infinity.
+The variance sum then exceeds c n uniformly. Choose the
+independent symmetric sign law with amplitude
+δ=min(ε,b_0/sqrt(n)), where b_0 is a fixed sufficiently
+small positive constant. The expansion gives L² amplitude
+at least c sqrt(n) δ-C n δ², hence the worst expected
+probability is at least c' min(n ε²,b_0²). This admits
+arbitrarily large candidate counts without a mixing estimate
+for products at the maximum noise amplitude. It forces
+n=O(ε^(-2/5)) for competitive counts. The nominal bound
+forces n=Ω(ε^(-2/5)). This proves the sharp exponent over
+all deterministic counts, with lower witnesses that have
+one common law across all blocks.
+
+There is an exact lower-limit constant. On competitive
+counts the L² remainder contributes o(ε^(8/5)) to the
+probability, uniformly. With x=n ε^(2/5), the leading
+scaled worst probability has lower limit at least
+
+    min_(x>0) (A²/x^4 + Vx) = 5(A² V^4/4^4)^(1/5).
+
+Along the Pell counts n_k choose ε_k=2A/(sqrt(V) n_k^(5/2)).
+The Pell limit and the leading variance coefficient attain
+the minimum there. Thus the lower limit of the optimized
+expected probability divided by ε^(8/5) is precisely the
+displayed constant. The zero-mean optimization uses one fixed
+reference state and projector for all counts, as in the
+Pell construction. The stochastic mounting model specifies
+the independent fluctuations within one coherent trial.
+
+Fixed full-amplitude symmetric noise at all time scales
+
+Require now t_j to be independent with the same law,
+taking +ε and -ε with equal probability. The same sharp
+optimized exponent and lower-limit constant hold over all
+block counts for this single specified law. The long-time
+estimate uses its finite-dimensional second moment.
+
+Let π₂(Q)=Q⊗Q, U=π₂(R), and use J_a for the derivative
+of π₂ along the rotation generator [a]_×. Put J=J_K,
+J'=U^(-1) J U. The one-block mean tensor is
+
+    T_ε=[exp(εJ) U exp(-εJ)+exp(-εJ) U exp(εJ)]/2.
+
+Thus T_ε=U(I+ε² H+O(ε⁴)), where
+H=(J'-J)^2/2+[J,J']/2. Independence gives T_ε^n for
+the total moment, and the expected false-click probability
+is tr[(ρ⊗ρ)T_ε^n]. Let L be the Cesaro average of H under
+conjugations by U. Choose an orthonormal frame X,Y,W with
+X in the transverse direction of K and Y=W×X. The vector
+of J'-J lies in W^perp. It has squared norm
+4 sin²(Θ/2)/3. Averaging its square over axial rotations
+gives (1-cos Θ)(J_X²+J_Y²)/6 after the factor 1/2 in H.
+The axial component of K×R^(-1)K is -sin Θ/3 along W,
+so the averaged commutator gives -sin Θ J_W/6. Here the
+irrationality of Θ/(2π) makes Cesaro averaging over U
+powers identical to continuous axial averaging. Hence
+
+    L=(1-cos Θ)(J_X²+J_Y²)/6 - sin Θ J_W/6.
+
+The eigenspace blocks of U on which the eigenvalue is
+the same give L, since distinct eigenvalue phases average
+to zero. A similarity I+ε²S removes the other blocks of
+H to this order. In the rows and columns for distinct
+eigenvalues u_a,u_b choose
+S_ab=-H_ab/(1-u_b/u_a); set the diagonal blocks to zero.
+The transformed tensor is U(I+ε²L+O(ε⁴)), preserving the
+trivial invariant vector and its orthogonal complement.
+
+On that complement the symmetric part of L is strictly
+negative. Its form is a negative multiple of the sum
+of squared norms of J_X and J_Y. A common kernel vector
+would be killed also by their commutator J_W, hence fixed
+by all rotations. The only rotation-invariant tensor is
+the scalar identity matrix under the identification of
+tensors with real 3×3 matrices. Therefore the transformed
+tensor contracts at rate at most 1-c ε² off this scalar,
+with c>0. If n ε² tends to infinity, T_ε^n tends to the
+scalar projection and the expected false-click probability
+tends to tr(ρ²)/3=1/6.
+
+For n ε² in a fixed compact interval of positive times,
+expanding one step and telescoping shows
+
+    T_ε^n = U^n exp(n ε² L) + O(ε²+n ε⁴).
+
+Indeed the transformed tensor differs from U exp(ε²L)
+by O(ε⁴), both have norm at most one for small ε, and
+the two factors of the latter commute. This limit moment
+is the moment of R^n G_s with s=n ε², where G_s is the
+rotation diffusion with two independent Brownian drivers
+along X,Y and drift along W. Its tensor generator is L.
+Explicitly the Stratonovich drivers in the right factors
+of the rotation product have coefficient
+sqrt((1-cos Θ)/3), and the drift is -sin Θ/6. Itô's formula
+gives E π₂(G_s)=exp(sL).
+
+This diffusion has full support at each positive time.
+By the Stroock–Varadhan support theorem, the support
+contains the closure of the endpoints obtained by replacing
+the Brownian drivers with piecewise smooth controls. A
+deterministic axial change of frame removes the W drift
+and rotates the two horizontal control axes within their
+span. Piecewise rotations about X and Y can reach every
+rotation by Euler angles in any positive duration. Thus
+the expectation of |tr(ρ Q G_s)|² is strictly positive for
+each Q and s>0, since it is continuous and equals one at
+G_s=Q^(-1). The moment formula makes this expectation
+continuous in s and Q, so it has a positive uniform lower
+bound on compact positive-time intervals. Combining the
+diffusive and long-time statements proves a positive floor
+along any sequence for which n ε² stays bounded away
+from zero.
+
+Competitively small errors for the saturated law therefore
+force n ε²→0. The L² expansion then forces a_n→0. Its
+leading norm is at least sqrt(a_n²+c n ε²) for growing n,
+and the remainder O(n ε²) is negligible compared with
+that norm. Hence competitive counts again lie at order
+ε^(-2/5), and the same constant and Pell attainment follow
+from the full-amplitude variance. The long-time proof uses
+the specified symmetric two-point distribution.
