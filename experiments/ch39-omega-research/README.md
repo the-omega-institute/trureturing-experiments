@@ -4,6 +4,8 @@
 
 严格最优参考态分为 120 对，首地址集合配合一次带符号局部读数可辨识全态。二值准入检验的最坏深度为十，共同第四门支持已配准记录的坐标消除。电荷一定向可用单态和三重态傅里叶读出相干回返。相对相位、标记保留和独立定向操作仍是实际 S 弧端口的条件。 [参考态辨识](replay/native-quotient-optimal-address-tomography.py) · [电荷一定向回返](replay/native-hopf-charge-one-orientation-return.py) · [稳定性证明](replay/native-quotient-optimal-stability-proof.txt) · [有向 Landau 读数](replay/native-quotient-oriented-landau-proof.txt)。
 
+若右旋转轴可以在门平面内连续调节，四段在近恒等处实现标记右旋。追加闭合四段并调节绕行双角，可以在固定圆速下同时配平两只 Berger 钟。实际 S 弧仍需提供倾斜转轴和标记相干控制。 [四段右旋与全圆上界](replay/native-continuous-right-guard-chart-replay.py) · [双钟雅可比](replay/native-right-dual-clock-trim-replay.py) · [有向 Landau 读数的时钟容差](replay/s-arc-oriented-landau-clock-tolerance.txt)。
+
 在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。

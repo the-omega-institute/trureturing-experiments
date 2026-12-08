@@ -1,0 +1,34 @@
+Six equal-clock steps for the continuous right drive
+
+Assume the port can apply fixed-angle right rotations about a continuously adjustable set of axes, using the native quaternion carrier and the same evolving auxiliary. The assumption concerns availability of the elementary right drives. The following construction enforces both strict endpoint guards and yields the marked right circle near identity.
+
+Let v be the signed real three-vector giving the imaginary part of the auxiliary expectation for a pure right quaternion. In the standard Pauli expansion it is the right local Bloch vector with the complex-conjugate convention. A relative right half-unit h=(1/2)+(sqrt(3)/2)n has registered overlap 1/2 on every unit registered lift. It has full auxiliary overlap 1/2 exactly when n dot v=0. The inverse has the same two guards. For each prefix P the literal gate P h P^-1 is again a pure right rotation of angle pi/3 in the quaternion convention. Pullback by the prefix gives the stated guards on both evolving registers.
+
+Choose orthonormal e_1,e_2 in v-perpendicular, and set k=e_1 cross e_2. If v=0 choose any oriented plane. Put n(theta)=cos(theta)e_1+sin(theta)e_2 and h(theta)=1/2+(sqrt(3)/2)n(theta). Set theta_j=2 pi j/3, j=0,1,2, and consider the six-step map
+
+    F(s_0,s_1,s_2) =
+      h(theta_0+s_0) h(theta_0)^-1
+      h(theta_1+s_1) h(theta_1)^-1
+      h(theta_2+s_2) h(theta_2)^-1.
+
+All factors pass both guards in the relative frame, and F(0)=1. In the basis e_1,e_2,k, the derivative in column j is
+
+    (sqrt(3)/4) n'(theta_j) + (3/4) k.
+
+This follows from n'(theta)n(theta)=-k in the quaternion product. The determinant of the columns is 27 sqrt(3)/128. The inverse function theorem gives a real analytic local inverse near 1 in the unit quaternion group. In particular every sufficiently small prescribed signed right angle t on the marked axis i is realized exactly by an analytic choice s(t), with s(0)=0. Each of the six legs has arc length pi/3 at fixed speed. The three inverse pairs at s=0 give the stationary identity with the same elapsed time. The proof uses endpoint guard overlaps. Continuously maintaining an overlap of 1/2 from the start of a single leg would contradict continuity at zero.
+
+The inverse has a uniform radius. Write f(s)=Im F(s) and J=Df(0). The three rows of J are orthogonal with squared lengths 9/32, 9/32 and 27/16. Hence ||J^-1||<2. Each pair has first and second derivatives of norm sqrt(3)/2. A mixed second derivative of the three-pair product has norm at most 3/4. By summing the nine terms against two tangent vectors and bounding each vector's one-norm by sqrt(3) times its Euclidean norm, we get ||D²f||<=3 sqrt(3)/2<3.
+
+On the ball ||s||<=1/16, the Newton map s↦s+J^-1(y−f(s)) has Lipschitz constant at most 3/8. If ||y||<=1/64, its value at zero has norm at most 1/32. It is therefore a contraction into the ball. The product F(s) has positive real part there because ||F(s)−1||<=(3/2)||s||. This gives a unique inverse in the ball for every target with the stated imaginary norm on that branch. In particular every |t|<=1/64 on the right circle is implemented. Any angle in [−pi,pi] can be split into 256 equal subangles, so the entire marked circle admits a uniform equal-clock construction of 1536 guarded legs with the same-length identity comparator. Each subblock is used in the relative frame of the full prefix.
+
+If the only available pure right axis is the marked i axis, the registered guard requires every step angle to be congruent to ±pi/3 modulo 2 pi. When v is perpendicular to i this reaches a six-point subgroup of the right circle. When v has a nonzero component along i, the imaginary guard excludes both axial choices. In particular all exact optimal references of the strict catalogue have nonzero marked-axis Bloch component. The adjustable-axis condition supplies the additional control. For the physical S arc, the remaining implementation question is availability of the conjugated right half-unit drives with coherent mark control, matched duration and the independently addressed charge-one return.
+
+Four legs are locally sharp on the optimal references
+
+With the same adjustable-axis hypothesis, four legs suffice near identity for any prescribed right axis u. Choose a unit tangent direction d in the guard plane along the projection of u, or any direction if the projection vanishes. Take two pair bases theta_0 and theta_1 with n' equal to d and −d. Their pair derivatives are v_0=(sqrt(3)/4)d+(3/4)k and v_1=−(sqrt(3)/4)d+(3/4)k. Choose x_0,x_1 with x_0 v_0+x_1 v_1=u. At least one coefficient is nonzero.
+
+Let g(theta,s)=h(theta+s) h(theta)^−1. Consider Im(g(theta_0,t x) g(theta_1,t y))/t, extending analytically at t=0, and allow the base angle of a pair with nonzero coefficient to vary by an extra parameter beta. At zero the columns for x,y are v_0,v_1. The beta column is the nonzero chosen coefficient times (sqrt(3)/4)n'' of its base angle, perpendicular to the plane they span. The implicit function theorem applied to this rescaled equation gives analytic x(t),y(t),beta(t) whose output equals (sin t/t)u. The scalar part is the positive branch, so the four-leg product is exactly exp(t u). At t=0 the two inverse pairs give the equal-duration identity.
+
+To exclude two legs for a small marked rotation, let c be the dot product of their two relative axes and r=1/4−3c/4 the scalar part of their product. Its imaginary component parallel to k has square (9/16)(1−c²), while the full imaginary norm squared is 1−r². For a sequence approaching signed identity, c→−1. The squared ratio tends to 3/4. At an exact optimal reference the right local magnitudes are proportional to (1,1,1) or a permutation of (1,3,1), so the squared axial projection onto k is one of 1/3, 1/11 and 9/11. None is 3/4. Thus two legs exclude an entire punctured neighbourhood of the marked identity.
+
+Three allowed factors cannot multiply to signed identity. If they did, the first two would have scalar part 1/2 and their axes would have c=−1/3. The corresponding cross product is nonzero, so their imaginary part cannot equal the negative of the third leg's imaginary part in the guard plane. Compactness of the relative axis torus then excludes an entire neighbourhood of signed identity from three-leg products. One leg has scalar part 1/2. Zero legs give identity. Therefore the small nonzero marked angles require exactly four legs for every exact optimal reference. The six-leg chart above gives an explicit uniform radius for the full-circle schedule.
