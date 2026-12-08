@@ -2713,3 +2713,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-guarded-law-recovery-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-guarded-law-recovery-replay.py)
+
+## 互补原生弧的实际时钟与切向输运
+
+精确复算圆弧体的时钟校准、四脉冲等时、带符号相对输运及有序 Ω-FRACTRAN 执行。
+
+- [证明](replay/orthogonal-native-guarded-time-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-guarded-time-replay.py)
+- [有理区间复算（Python 3）](replay/orthogonal-native-guarded-time-quadrature.py)

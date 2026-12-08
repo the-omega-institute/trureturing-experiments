@@ -1,0 +1,453 @@
+Actual clock separation and calibrated common times for guarded native gates
+
+Use the eight mountings in orthogonal-native-guarded-law-recovery-proof.txt.
+The accepted starts have |h|<=3/7 throughout every complete
+normal circle, where h is the signed latitude along the chosen
+body axis. For an accepted address s, its complement s* acts
+as its inverse. One inverse use and two forward uses have the
+same endpoint. They traverse the complementary 120-degree and
+240-degree arcs on the same affine normal circle, whose radius
+is 1/sqrt(3). Write phi for the signed angle on that circle.
+All the curves have normal speed 1/sqrt(3) per unit phi.
+
+1. Actual arc-body length separates the raw schedules.
+
+The regular arc-body Gauss map in Appendix A has meridional
+inverse scale lambda=1/sqrt(2) and angular inverse scale
+mu(h)=1/sqrt(2)-1/(2 sqrt(1-h^2)). Indeed the normal formula
+has M=sqrt(2(1-h^2)) and body angular radius r=(M-1)/2.
+The angular inverse scale is sqrt(2)r/M. Its orthogonal
+meridional component has magnitude |h'|/sqrt(1-h^2) on the
+unit normal sphere, where h'=dh/dphi. Thus the exact
+physical line element per unit phi is
+
+    w^2 = mu(h)^2/3 + (lambda^2-mu(h)^2) (h')^2/(1-h^2).
+
+In the first four mountings, h is -2/21 plus one sinusoid of
+amplitude 1/3. In the other four it is just a sinusoid of
+amplitude 1/3. Hence h' is a shifted cosine of amplitude 1/3
+and the following estimates apply independently of phase,
+gate and mounting. Put H=3/7 and mu_0=1/sqrt(2)-1/2. The
+formula gives
+
+    w >= |h'|/sqrt(2),
+    w^2 <= mu_0^2/3 + 49 (h')^2/80.
+
+For any interval of width A=2 pi/3, the integral of cos^2
+is at most A/2 + sin(A)/2, by integrating the double-angle
+identity. Cauchy-Schwarz therefore bounds the length of a
+short arc by
+
+    U = A sqrt(mu_0^2/3 + (49/720)(1/2+3 sqrt(3)/(8 pi))).
+
+An interval of that width has integral of |cos| at most
+2 sin(A/2)=sqrt(3). For completeness, the integral is a
+periodic function of its midpoint and is maximized when the
+interval is centered at a maximum of |cos|. One can see
+this by translating the positive portion of each superlevel
+set of |cos| into a symmetric interval about the center of
+the sampling interval on a circle of length pi. At that
+center every superlevel intersection attains the upper
+bound given by the smaller of the two interval lengths.
+Integrating the superlevel lengths proves the assertion.
+The integral of |cos| over a full 2 pi period is four.
+Every long arc of width 4 pi/3 therefore has length at least
+
+    V = (4-sqrt(3))/(3 sqrt(2)).
+
+The rational replay proves U<131/250 and V>267/500.
+Consequently the actual body lengths of inverse single
+uses and repeated forward uses are disjoint even for an
+observer who discards the address and changes the mounting
+from trial to trial. Their separation exceeds 1/100.
+The estimates concern paths on the inverse-Gauss body,
+and use the actual split between meridional and angular
+speed. In the ultrastatic metric at one fixed nonzero
+physical speed, both elapsed time and proper time inherit
+this distinction. For a common prescribed coordinate
+duration with constant speed on each path, the proper
+time sqrt(duration^2-length^2) also separates them.
+
+2. The signed fixed-reference and reset normal clocks.
+
+The overlap with the original normal is
+2/3+cos(phi)/3, bounded below by 1/3. Thus the fixed-start
+normal clock -log(2/3+cos(phi)/3) is defined for the full
+two-pulse history. Its value at either complementary
+endpoint is log(2), while the midpoint phi=pi on the long
+arc has value log(3). The short-arc clock increases from
+zero to log(2). The long-arc clock rises to log(3) then
+falls to log(2). These distinct ranges obstruct equality
+of the complete clock histories under a monotone time
+change. The clock that resets its reference after each
+pulse reads log(2) after one use and 2 log(2) after two.
+Each pulse separately passes the same half-overlap guard.
+
+3. The sharp common-time condition with a speed ceiling.
+
+Allow an external coordinate clock, a stationary wait,
+and motion speed at most v_* with 0<v_*<1 in the
+ultrastatic metric. For a fixed spatial path of length
+L and prescribed total coordinate duration D, feasible
+proper times fill
+
+    [D-kappa L, sqrt(D^2-L^2)],
+    kappa=(1-sqrt(1-v_*^2))/v_*,
+    D>=L/v_*.
+
+The upper endpoint follows by Jensen's inequality for
+sqrt(1-v^2) and is achieved by constant speed. The
+lower endpoint follows by its secant line on [0,v_*]
+and is achieved by moving at v_* followed by rest.
+All intermediate values are reached by constant motion
+speed over a moving duration in [L/v_*,D], followed by
+rest. The proper-time loss is continuous, strictly
+decreasing in that moving duration, and ranges between
+the two endpoint losses.
+
+Let L_min,L_max be the shortest and longest accepted
+body paths across all eight mountings and both protocols.
+The intersection of their proper-time intervals is
+nonempty exactly when the total coordinate duration is at
+least
+
+    D_min=(L_max^2+kappa^2 L_min^2)/(2 kappa L_min).
+
+Indeed at any feasible duration the largest lower endpoint
+comes from L_min, and the smallest upper endpoint from
+L_max. The crossing yields the displayed expression.
+Writing rho=L_min/L_max<=1 and
+1/v_*=(1+kappa^2)/(2 kappa) shows D_min>=L_max/v_*.
+Explicitly the difference divided by L_max is
+(1-rho)(1/rho-kappa^2)/(2 kappa). Thus the crossing respects
+the subluminal feasibility condition.
+
+Take any D>=D_min and set the common proper time to
+tau=sqrt(D^2-L_max^2). For any accepted path with length L,
+put d=D-tau and use moving duration
+
+    t=(L^2+d^2)/(2d).
+
+Then t-sqrt(t^2-L^2)=d, and the interval condition places
+t in [L/v_*,D]. Traverse at constant speed during t and
+wait for the remaining duration D-t. The common elapsed
+and proper times are achieved at all accepted endpoints.
+For a rejected trial both protocols can instead use the
+same stationary interval D with the same reject record.
+The stationary waits leave the normal and its lifted
+spatial endpoint fixed.
+
+The one-use/two-use equality criterion for the joint
+record of axial endpoint, acceptance and these two
+calibrated terminal times remains complement symmetry
+of the shared address law. The construction uses the
+known length of the selected itinerary and a clock capable
+of the specified speed and wait controls. The moving
+duration and the full normal-clock history can distinguish
+the schedules if those quantities are retained. At zero
+timing tolerance the reset normal clock has the separate
+terminal readings in section 2.
+
+4. Relative Levi-Civita transport on the actual body.
+
+The Gauss normal N identifies the body tangent plane with N^perp
+in ambient R^4. Orthogonally projecting the derivative of a
+tangent vector onto N^perp computes parallel transport both for
+the induced body metric along its boundary curve and for the
+spherical tangent connection along the normal curve. This is
+the transport of the registered body Gauss map in Appendix A.
+
+Write the round normal circle as N(phi)=a n+r U(phi), where
+a=sqrt(2/3), r=1/sqrt(3), n is the unit circle-center direction,
+and U(phi)=cos(phi)u+sin(phi)v for orthonormal u,v perpendicular
+to n. Use the tangent vectors
+
+    E(phi)=-sin(phi)u+cos(phi)v,
+    F(phi)=-r n+a U(phi),
+    W orthogonal to n,u,v and of unit length.
+
+Their derivatives satisfy E'=-r N-a F, F'=a E, W'=0.
+The body tangent connection therefore acts on the (E,F)
+components of a parallel vector by rotation through a phi.
+Both endpoints reached at phi=-2 pi/3 and phi=4 pi/3
+have the same moving frame. The relative parallel transport
+is a rotation about W through angle 2 pi a modulo 2 pi.
+Its principal unsigned angle is 2 pi(1-a). A probe in the
+plane spanned by E(0),F(0) has terminal signed overlap
+cos(2 pi a) between the two transported outputs. This is
+strictly below one. The calculation applies under the
+terminal timing calibration because connection transport
+is unchanged by monotone retiming and stationary intervals.
+
+The spin sign can also be determined. Complete (N,E,F,W)
+to the chosen oriented frame. The map M(phi) sending this
+frame at zero to its value at phi is the ambient rotation
+in span(u,v) by phi. The normal-preserving transport of
+the full frame is M(phi) followed in its moving coordinates
+by the rotation of (E,F) components through a phi.
+Lifting each factor continuously from the identity, M
+contributes the central sign -1 to the relative complete
+turn. The component rotation contributes exp(pi a J),
+where J is the oriented unit bivector for rotation of the
+(E,F) components in the initial tangent fiber. The relative
+spin lift is thus -exp(pi a J)=exp(-pi(1-a) J).
+This is a noncentral actual body tangent lift. The driven
+native gate's ambient Spin(4) action has the separate
+central sign computed from its literal factors.
+
+The resulting endpoint observable is independent of the
+choice of belt mounting, and its rotation magnitude is the
+same for all accepted addresses. For a paired comparison
+with complementary known schedules, common signed axial
+endpoints and both calibrated terminal times coexist with
+this relative tangent rotation.
+
+5. Matching the reset clock at one common body speed.
+
+Fix a paired once/twice comparison and write G for the long
+body length minus the short body length. A rational interval
+certificate proves G>2/5 for every pair. Let A=2 pi/3 and
+write the height profile on a positive-angle circle as
+
+    h(phi)=a0+b cos(phi)+c sin(phi).
+
+The exact pulse coefficients give (a0,b,c)=(-2/21,-1/21,
++/- 4/(7 sqrt(3))) for the first four mountings and
+(0,0,+/- 1/3) for the last four. A short arc uses phi in
+[-A,0] and its matching long arc uses [0,2A]. Reflection
+changes the sign of c in the short integral on [0,A].
+Thus the two odd-parity comparisons use opposite signs of c
+in the short and long integrals. The even-parity integrals
+are sign independent because w depends on h and h' via
+their squares.
+
+For the midpoint bound, put s=sqrt(1-h^2), u=h'/s and
+t=|h''|. Then s>9/10, |h'|<=1/3 and (h')^2+t^2=1/9.
+Consequently |u|<=3/8 and
+
+    |u'| <= t/s + (3/7)(1/9-t^2)/s^3 <= 1/(3s) < 2/5.
+
+The middle expression increases in t on [0,1/3], since
+s^2>2(3/7)/3. Also |mu'|=|h h'|/(2s^3)<1/10, where
+prime denotes the derivative along phi. Here 3/20<mu<1/4,
+so w>=mu/sqrt(3)>1/12. Differentiating the line element
+gives w w'=mu mu'(1/3-u^2)+(1/2-mu^2)u u'. With
+0<=u^2<=1/3 these bounds imply |w'|<2. For a cell of
+width d the midpoint integral error is at most d^2/2 by
+integrating 2 times the distance from the midpoint. The
+certificate uses 1024 cells per short arc, evaluates each
+midpoint with outward-rounded fixed-point intervals and
+encloses pi by the alternating series in Machin's identity.
+The certified lower bound of each paired difference is
+strictly above 2/5 after summing the cell errors.
+
+At the common endpoint, keep h fixed and move along the
+unit angular sphere on a great circle towards the angular
+component of the original normal. At angular distance
+delta, reverse and return along the same path. The body
+radius is r(h)=(sqrt(2)s-1)/2>0. If h_0 is the starting
+height, the initial angular separation alpha between the
+two normals has
+
+    cos(alpha)=(1/2-h_0 h)/(sqrt(1-h_0^2)s) <= 67/80.
+
+Since cos(9/20)>=1-(9/20)^2/2>67/80, all extents up to
+9/10 are shorter than 2 alpha. Along each retrace the
+original normal has overlap at least its terminal value
+1/2, so the fixed-reference clock stays at or below log(2).
+The round normals at the ends of each leg have overlap
+
+    B_h(delta)=h^2+(1-h^2) cos(delta).
+
+Use a reset at the beginning of each leg. The retrace adds
+length 2r(h) delta and reset cost f(delta)=-2 log B_h(delta).
+For 0<=delta<=9/10 both legs stay above the half-overlap
+guard throughout, since cos(delta)>=1-delta^2/2>1/2.
+Transport on the return is the inverse of transport on the
+outbound leg, including for the continuous spin lift.
+The interval certificate also gives uniformly in h
+
+    2r(h)(9/10)<2/5,     B_h(9/10)<1/sqrt(2).
+
+The latter bounds B_h from above using h^2<=9/49 and
+cos(delta)<=1-delta^2/2+delta^4/24 at delta=9/10.
+Therefore f(9/10)>log(2).
+
+Set S=G/(2r(h)). The interval certificate gives
+9/10<S<18/10 in each class. For n>=2, an allocation
+costing more than log(2) assigns the first extent 9/10
+and shares S-9/10 equally among the remaining entries.
+The uniform allocation delta_i=S/n minimizes the cost
+at fixed total extent. Indeed, writing p=h^2 and q=1-p,
+
+    f''(delta)=2q(p cos(delta)+q)/B_h(delta)^2>0
+
+on [0,9/10]. The uniform cost n f(S/n) decreases in n
+by convexity and f(0)=0. Comparing B_h(S/n)^(2n) with
+1/2 determines whether that cost is below log(2), using
+alternating cosine bounds and the certified interval for S.
+The first feasible n is 2 at h=3/14, 4 at h=-5/14 and 3
+at |h|=sqrt(3)/6. These terminal heights follow by evaluating
+the long profile at phi=4 pi/3. For n=1 the extent is
+already above the limit. In each other case the preceding
+n has a uniform cost strictly above log(2).
+
+Linear interpolation between the uniform and concentrated
+allocations stays in the same fixed-sum set. The total
+cost is continuous, so some allocation spends exactly
+log(2). Appending those retraces to the short
+route adds exactly G to its length and exactly log(2) to its
+reset clock. The endpoint and its fixed-reference terminal
+clock are unchanged because each retrace returns to its
+start. At any common constant physical speed 0<v<1, the
+elapsed and proper times of both resulting paths are
+L_long/v and sqrt(1-v^2)L_long/v. The relative tangent and
+spin transports in section 4 still distinguish the paths.
+
+The construction allows externally controlled continuous
+latitude motion, instantaneous joins and reversals, and
+resets at the added leg boundaries. The native half-overlap
+acceptance test applies to the original one or two pulses.
+The added legs lie in the half-overlap safe region for the
+reset clock. The velocity magnitude is constant on each
+smooth leg. The calibrated terminal
+times may depend on the accepted cell and mounting. For
+each signed axial cell both protocols receive the same
+calibration since the cell determines the paired long
+route. The equality criterion for the joint law with these
+terminal readings remains complement symmetry. The raw
+native pulse counts differ, and the interior maximum of
+the long fixed-reference clock is still log(3).
+
+6. Four exact-half literal pulses suffice in both arms.
+
+Fix an accepted address s and let G be its forward gate,
+so the complement implements G^(-1). Preserve the native
+prefixes G^(-1) in the short arm and G,G in the long arm.
+Append three inverse pulses to the short arm and G,G^(-1)
+to the long arm. With A=2 pi/3 the phases are
+
+    short arm: 0, -A, -2A, -3A, -4A;
+    long arm:  0,  A,  2A,  3A,  2A.
+
+The added suffixes fix their common starting endpoint.
+Both arms traverse all three circle arcs once, and the
+arc between phases 2A and 3A once more. The length is
+therefore identical for the actual inverse-Gauss metric.
+At a common physical speed on each leg, both terminal
+times agree. Every leg has normal overlap 1/2 between
+its start and end, so both reset clocks read 4 log(2).
+A one-pulse suffix cannot fix its start under the exact
+half-overlap acceptance rule. Any equal reset cost needs
+the same total pulse count in the two arms. At total two
+the short arm would need one added pulse, and at total
+three the long arm would need one. Four is therefore
+minimal even if other exact-half native gates are allowed
+in closed suffixes.
+
+The two open paths have signed net phases -4A and 2A.
+The relative turn is 6A=4 pi with coincident final normal
+and moving frame. By section 4, the connected transport
+has principal angle 4 pi(1-sqrt(2/3)) in (0,pi) and relative
+spin lift exp[-2 pi(1-sqrt(2/3))J]. The literal ambient
+actions agree as signed Spin(4) pairs: the factors of G
+have sixth powers equal to one and the schedules use
+exponents -4 and 2. The difference is observable by a
+probe carried by the body tangent connection.
+
+The fixed-reference clock in both arms visits the levels
+0, log(3), 0, log(2) in order, monotonically between
+successive listed levels. On the even-parity mountings the
+full fixed-reference and reset clock histories also agree
+as functions of physical time. For the first full circle,
+the two arms use opposite phases and w(phi)=w(-phi) by
+the even-parity profile h(phi)=+/- sin(phi)/3. After the
+full circle, the phases of the last legs differ by 4 pi
+throughout, so the paths agree on the last leg. Each reset
+point and each leg's relative angular displacement occur
+at identical times.
+
+For the odd-parity mountings the initial clock histories
+at common physical speed differ. At zero, h=-1/7,
+h'=+/-4/(7 sqrt(3)), and h''=1/21. In the formula for
+w w', u and mu' have the sign of h', while
+
+    u'=(h''(1-h^2)+h(h')^2)/(1-h^2)^(3/2)>0.
+
+Since 0<u^2<1/3, w'(0) has the sign of h' and is nonzero.
+The times to travel equal small absolute angles on
+opposite arcs therefore differ, and those absolute angles
+give the same strictly increasing fixed-reference clock.
+
+The four-pulse result uses the two distinct literal
+addresses s and its complement. It requires retaining s
+and selecting its complement at the specified steps.
+Implementation by a fixed-priority FRACTRAN list would
+require a program state that effects the scheduled switch.
+
+There is also a C^2 execution with bounded acceleration.
+Give every sector traversal the same duration D and put
+its traversed arclength at time t equal to L F(t/D), where
+L is its body length and F(x)=10x^3-15x^4+6x^5.
+Here F(0)=0, F(1)=1 and F'=30x^2(1-x)^2 is positive in
+the interior. Both F' and F'' vanish at the boundaries,
+so even the reversing join has continuous velocity and
+acceleration, both zero at the join. All spatial speeds
+are subluminal for D>15 L_max/8, since F'<=15/8 and
+L_max is the largest sector length. Along a regular sector
+its arclength parametrization has bounded curvature, so
+spatial acceleration is bounded and scales as D^(-2).
+The proper time of a sector passage depends solely on
+its length L since the speed is L F'(t/D)/D. The two
+sector multisets thus give the same total proper time and
+the same coordinate time 4D. The endpoint clocks and the
+relative transport computed above persist. On the even
+mountings the step-by-step sector lengths also agree, so
+the full fixed-reference and reset clock histories still
+match under the same smooth timing.
+
+7. Ordered Omega-FRACTRAN for the literal switch.
+
+Use the scalar-prime tagging construction for ordered
+integer execution in Appendix A. Put j=64 b+s for the
+retained address s and arm b in {0,1}, with b=0 for the
+short prefix. For i=0,1,2,3 set k=2j+floor(i/2). Use the
+tag c_(j,i)=5^k 7^(255-k) at even i and 11^k 13^(255-k)
+at odd i. For the output tag put c_(j,4)=17^j 19^(127-j).
+The tag records the arm and address both during execution
+and at output. Consecutive tags have disjoint prime support.
+
+Write the normalized literal gate at (j,i) as B_(j,i)/4,
+where the integer matrix B_(j,i) is obtained by doubling
+each of its two unit quaternion factors. The first arm
+uses the complement at all stages. The second arm uses s
+in the first three stages and its complement at the last.
+Put all 512 rules in one fixed order and read the first
+that gives an integer vector. Its transition is
+
+    Q |-> c_(j,i+1) B_(j,i) Q / (4 c_(j,i)).
+
+Start from c_(j,0) 4^4 x, where x is a primitive integral
+representative of the mounted signed normal. The untagged
+integer data have no common prime factor from the tag
+families. This remains true through each intended pulse,
+since B_(j,i) has determinant 4^4 and 4 is a unit modulo
+each tag prime. The powers of four in the data suffice
+for all four denominators. On a tagged input, divisibility
+by a candidate input tag can only come from the current
+tag, since the candidate output tag is coprime to its own
+input tag and B is invertible at those primes. Input tags
+in the same family have fixed total exponent and distinct
+indices. Tags in different families have disjoint support.
+Exactly the intended rule is therefore enabled. The output
+tag has disjoint support from all input tags and every
+rule then fails. The normalized signed orbit is unchanged
+by the positive radial scale. The same four arithmetic
+beats result on each arm. The replay verifies both arms
+at all 96 accepted address-mounting pairs.
+
+This arithmetic actuation takes the registered address as
+an input. A physical coupling from the retained zero mark
+must supply that input and the continuous signed gate
+motion on the same carrier. The two spin lifts in section 6
+describe that registered motion and its tangent probe.
