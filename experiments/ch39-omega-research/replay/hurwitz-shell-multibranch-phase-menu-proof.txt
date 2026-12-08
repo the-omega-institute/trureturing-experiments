@@ -1,0 +1,83 @@
+Exact phase menus for a finite register of Hurwitz shell branches
+
+Use the shell group G on the fixed four real quaternion coordinates.
+Its eigenvalues over all elements are exactly μ_8 ∪ μ_12, where μ_n
+denotes the nth roots of unity. This follows from the companion exact
+one-bit classification. Give the controller M≥1 orthogonal branches.
+On each branch it can apply any element of G and permute the branches.
+The allowed operations thus have one orthogonal block per row and
+column of their M by M block decompositions. This paragraph specifies
+the full relaxed endpoint model.
+
+For a permutation cycle of length ℓ, the ℓth power is block diagonal,
+with products of ℓ shell elements on its blocks. The possible clean
+eigenphases on that cycle are exactly the ℓth roots of the G spectrum.
+To see attainment for any z with z^ℓ an eigenvalue of g in G, put g
+on one edge of the cycle and I on the other edges. Starting with an
+eigenvector of g, successively solve z v_{j+1}=g_j v_j on each edge.
+The cyclic consistency is exactly the eigenvalue equation for g.
+Thus over all allowable operations and returned vectors the exact
+phase set is
+
+    union_(1≤ℓ≤M) (μ_(8ℓ) ∪ μ_(12ℓ)).
+
+It contains the uniform 12M grid. The smallest positive argument of
+any phase in the union is 2π/(12M), since all the grid sizes are at
+most 12M. Thus the largest gap is exactly 2π/(12M), and the worst
+distance to the menu is 2 sin(π/(24M)). With a target of fixed nonzero
+frequency on the positive RH ordinates, the desired phases become
+dense, giving this sharp limiting worst error when each marked
+operation and its returned eigenvector may be selected.
+Allowing an approximately returned vector yields the same optimum in
+this relaxation. For a unitary W and unit vector v the squared error
+||Wv−zv||² is a convex combination of squared distances from z to
+its eigenvalues. An eigenvector of the closest eigenvalue attains
+the smallest error for that W.
+
+Now insist on one fixed product control reference c⊗ψ over a complex
+rank-three support S⊂C^4. The reference must return with a common
+phase for every ψ in S. If c has a nonzero amplitude on a cycle of
+length ℓ, iterating W by ℓ confines that amplitude to its own branch.
+Its block product acts on S by the scalar z^ℓ. A real orthogonal
+matrix acting by a scalar on a three-plane in C^4 has that scalar
+real, because S∩conj(S) contains a real unit vector. Consequently
+z lies in μ_(2ℓ). Every such phase is attainable if the fixed control
+can be designed for the cycle and its target.
+
+For a single fixed reference usable across all marks, choose a signed
+cyclic shift P of all M branches, with I or −I as its blocks and one
+negative edge. Choose c to be an eigenvector of the corresponding
+signed M by M permutation for a primitive 2Mth root. Powers of P
+then give every phase in μ_(2M) on c⊗S using the same c, with S
+arbitrary. Conversely for any fixed c the set of phases is contained
+in the union of μ_(2ℓ) for ℓ≤M. The least positive available argument
+cannot be less than 2π/(2M), so the largest gap is at least that big.
+The 2M grid gives the matching upper bound. The optimal limiting
+worst exact-return complex error on the RH catalogue is therefore
+
+    2 sin(π/(4M)).
+
+The same bound holds when the product control and full rank-three
+support are only approximately returned. For a fixed c and z pick a
+real unit u in S∩conj(S). For each branch j write A_j for its block and
+π(j) for its destination. On input c⊗u the real overlap score is
+
+    sum_j Re(conj(z) conj(c_(π(j))) c_j) <u,A_j u>.
+
+Each second factor is real in [−1,1]. Maximizing the score for this
+permutation selects independent signs. Those signs are available as
+blocks ±I and attain their score simultaneously on every unit ψ in S.
+The relaxed optimal largest vector error over S is therefore exactly
+the distance from zc to the orbit of c under signed permutations of
+the M control coordinates. At angle π/(2M), midway between zero and
+the smallest positive argument in the phase union, every such signed
+permutation has spectral distance at least 2 sin(π/(4M)). Normality
+gives the same lower bound on its action at c. Density of the desired
+RH phases transfers the bound to the limiting worst error. The fixed
+reference of the signed cyclic shift gives the matching upper bound.
+
+This allows mark-dependent selection of the endpoint permutation and
+blocks. For one fixed M it rules out exact all-height prime-power
+phase in the shell-preserving model, even when the controller can
+select arbitrarily long words. The construction has no timing
+assertion for the signed cyclic shift or its powers.

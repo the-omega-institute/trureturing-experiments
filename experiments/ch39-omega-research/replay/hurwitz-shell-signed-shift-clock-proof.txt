@@ -1,0 +1,89 @@
+Reversible signed shifts within the two-clock stationary reserve
+
+Let M=2^m with m≥1, and let ω=exp(πi/M). Use m branch bits with
+branch labels b in {0,…,M−1}. The fixed branch reference is
+
+    c=M^(−1/2) ∑_b ω^(−b)|b⟩.
+
+Its bit factors are (|0⟩+ω^(−2^j)|1⟩)/√2. In a marked block carry
+a coherent binary index k=δ+Mw, with 0≤δ<M and w∈{0,1}. This index
+is supplied in the computational basis of the retained mark interface.
+For a selected quaternion basis line use its predicate p∈{0,1} as
+an additional control. The required signed shift is
+
+    |p,k,b⟩ ↦ (−1)^(p w+floor((b+pδ)/M)) |p,k,(b+pδ) mod M⟩.
+
+On c the coefficient at the new branch b′ is ω^(pk−b′), since
+b+pδ=b′+M floor((b+pδ)/M). The operator thus implements the rank-one
+pulse of phase ω^k with exact return of c, and the identity on lines
+with p=0. Linearity gives the same operation on a superposition of
+marked and quaternion basis states.
+
+Use the majority and unmajority steps of the Cuccaro–Draper–Kutin–Moulton
+ripple-carry adder (arXiv:quant-ph/0410184). The circuit first copies
+each index bit δ_j into a zero scratch bit a_j
+using a Toffoli controlled by p and δ_j. Use one additional zero
+carry bit c₀. For three bit slots (a,b,c), apply the gates
+
+    b ← b xor a,  c ← c xor a,  a ← a xor (b and c).
+
+The new a is maj(a_old,b_old,c_old). Sweep this transformation from
+low to high bit on (a_j,b_j,a_(j−1)), using c₀ in place of a_(−1).
+Apply Z to a_(m−1) for the carry sign and controlled Z to (p,w) for
+the high digit sign. Sweep from high to low using the gates
+
+    a ← a xor (b and c),  c ← c xor a,  b ← b xor c.
+
+Each reverse step restores a_old and c_old and leaves b_old xor
+a_old xor c_old. The branch now holds b+pδ modulo M. Undo the m
+initial copy gates to restore all scratch bits. The original k and p
+were read-only controls. There are 4m Toffolis, 4m CNOTs, one Z and
+one controlled Z per pulse. Reverse the full circuit to apply its
+actual adjoint. The computational basis identities and phase exponents
+can be replayed with exact integers.
+
+At trureturing 74a0c45bb9bd9dc73ec99192229b6ad4beba87bb,
+ReversibleQram.split uses Toffoli/CNOT as reversible routing primitives
+and HannSpatialQram.correctness gives the clean depth-one XOR used by
+the existing spatial-query model.
+The physical conditions for this circuit are access to the branch
+and index wires on the registered purifier, the stated conditional
+gates, the fixed phase reference, and a reversible source for k from
+the retained mark. Include the selection of the quaternion line in
+the fixed purifier calibrations.
+
+In the dual-clock address-7 comparison substitute this pulse for each
+rank-one phase insertion. The trace of each marked projector against
+its guard is zero and the relations hold for every unit phase. Thus
+the signed endpoints, both guard levels, and the crossed actual
+adjoints hold also for the discrete phase. The two chronological
+laboratory updates need at most four pulse slots in the common padded
+schedule. Write τ_T, τ_XOR, τ_Z and τ_CZ for upper bounds on the gate
+durations on the same stationary register, also for actual adjoints.
+The existing 2a reserve admits the schedule when
+
+    τ_fix + τ_index + 4[4m(τ_T+τ_XOR)+τ_Z+τ_CZ] ≤ 2a.
+
+Here τ_fix includes common padding, reference preparation if needed,
+and purifier calibrations, while τ_index includes the coherent index
+preparation and its inverse. Common stationary slots add equal time
+to both labeled Berger clocks. The requirement uses the registered
+carrier and the original total laboratory duration 3πa.
+
+Choose k for the nearest point of the 2M phase grid to the intended
+unit spectral phase, with a fixed rule for ties. The uniform complex
+error is at most 2 sin(π/(4M)), the sharp limiting error of the fixed
+product reference in the shell model. For the signed height-normalized
+sum with factor 2π/T, this gives an absolute error at most
+
+    (2π N(T)/T) 2 sin(π/(4M)) = O(log T/M),
+
+where N(T) counts positive ordinates with multiplicity. Consequently
+M/log T→∞ suffices for convergence to the original RH-input Landau
+coefficient when the coherent index source and the timing budget are
+available at that height. For a crossed readout of the form
+z² exp(−iΓD), quantize the programmed phase z=exp(iΓh) with
+h=(log(p^r)+D)/2. Since |z₁²−z₂²|≤2|z₁−z₂| on the unit circle,
+the same height error bound holds with a factor of two. The source
+and physical timing of the marked index are measurable entries in
+the stated reserve.
