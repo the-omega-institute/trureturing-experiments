@@ -855,3 +855,5 @@ Run **`python3 ch39-collective-graviton-emission.py`** from this directory.
 The [retarded exchange and detuning replay](collective-graviton-exchange.md) extends this initial-rate calculation to collective exponential decay in a common-carrier Markov model. It quantifies the untuned quadratic modal rate and the calibrated middle-frequency shift that recovers the quartic rate.
 
 The [finite radiation dilation replay](finite-radiation-dilation.md) gives the minimum closed unitary dimension for matching the complex survival amplitudes at successive times. A strict three-emitter contraction needs ten states including the vacuum over two intervals, and an eight-state model necessarily exhibits a quantitative return or amplitude discrepancy.
+
+The [sharp finite return replay](sharp-finite-return.md) gives a two-time realizability criterion, sharp return bounds for every record-space dimension and individual singular-value floors. The tuned three-emitter return scales quadratically, cubically or quartically with spacing for total dimensions seven, eight or nine, respectively.
