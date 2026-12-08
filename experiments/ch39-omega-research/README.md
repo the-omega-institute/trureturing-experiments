@@ -2596,3 +2596,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [原生校准、无偏估计与 Landau 读出](replay/orthogonal-central-gain-calibration-proof.txt)
 - [原生门和反变量恒等式的精确复算](replay/orthogonal-central-gain-calibration-replay.py)，使用 Python 3 标准库。
+
+## 程序坐标与路径的联合原生读出
+
+一个相位程序 30030 与共用分析门 2310，使同一次路径读出给出信号和校准。三次全程原生门还可在共同钟下给出 1、−1、i、−i 四种自旋相位，使固定的 X 检测器读出复信号。
+
+- [联合校准与等钟三门回路](replay/orthogonal-central-joint-program-readout-proof.txt)
+- [分析基、原生门词和联合概率的精确复算](replay/orthogonal-central-joint-program-readout-replay.py)，使用 Python 3 标准库。

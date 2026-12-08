@@ -1,0 +1,217 @@
+Joint path and native-program readout of the shared complex gain
+
+Use the phase copy c(z)=(j+z i)/sqrt(2) on the retained
+mark. In the stationary program slot, the first arm
+keeps c(z) and the second applies the same native
+address 30030 as in the staged readout. Write C for
+its action, with Cc(z)=(k+z j)/sqrt(2). In a fixed
+central setting t let v_t be the complete coherent
+overlap of the carrier and its environment. The
+program registers are supplied as separate factors
+as in the staged construction. Then the path cross
+operator on the program factor is
+
+    v_t |Cc(z)⟩⟨c(z)|.
+
+The signal and calibration are two statistics of this
+single cross operator. The coherent evolution uses
+the same 30030 slot for both. Choose a literal common
+basis change on the program after that slot and read
+its coordinate together with the path X or Y outcome.
+Use address 2310 for the basis change. Its measured
+orthonormal vectors, in coordinates (1,i,j,k), are the
+inverse images of the four standard coordinate vectors:
+
+    ( 1, 1,−1,−1)/2
+    ( 1, 1, 1, 1)/2
+    (−1, 1, 1,−1)/2
+    ( 1,−1, 1,−1)/2.
+
+Assign weights (0,1,0,−1) in this order. The analysis
+gate acts identically on both paths. The timing can
+charge it as one common program-only slot. The
+earlier marked carrier gates and comparisons use the
+same operations for both statistics.
+
+In any orthonormal basis of such half-unit vectors,
+write e=(e_0,p,q,r)/2 with p,q,r=±1 and take
+w_e=q(p+r)/2. Then
+
+    b_e = ⟨c(z)|e⟩⟨e|Cc(z)⟩
+        = [z+q(p+r)+p r conj(z)]/8.
+
+The orthogonality of the coordinate columns implies
+sum_e w_e=0, sum_e w_e p r=0 and
+sum_e w_e q(p+r)=4. Hence
+
+    sum_e b_e = z/2,       sum_e w_e b_e = 1/2.
+
+The replay checks all 32 native one-letter basis
+changes of this form. It also verifies the exact
+coefficients of 2310. The other 32 addresses give
+coordinate permutations. With a coordinate basis and
+arbitrary real weights the only nonzero cross term is
+proportional to z, so it cannot yield the constant
+calibration on this marked-input circle.
+
+Let Q be the calibrated X or Y path outcome, with
+each choice used half the time, and let e be the
+program outcome from the same shot. For a fair and
+independent central sign choice t, return A=2tQ
+for X and A=2itQ for Y, and return G=w_e A.
+The two expectations under the shared mark are
+
+    E A = g z,       E G = g,       g=(v_+−v_-)/4.
+
+Indeed the X and Y signed moments in outcome e are
+the real and imaginary parts of v_t b_e. Linearity
+then gives the two expectations. This formula uses
+the same realized carrier setting for both statistics.
+It applies to imperfect central signs when the
+demodulated overlap g stays nonzero. A detector offset
+that is common across central settings cancels in
+each statistic. For instance an additive detector bias
+conditional on e but independent of t cancels if the
+program marginal is the same in the two central
+settings, as in the stated product model.
+
+For equal initial path weights that marginal is
+Pr(e)=(1+w_e Re(z))/4. Two weights vanish and the other
+two have opposite signs. Thus E|A|²=4 and E|G|²=2.
+The pair (A,G) is generally correlated, as allowed by
+the antithetic calibration. Independence is required
+between fresh pairs during one estimate at a latched
+mark. The fixed-threshold estimator therefore gives
+exact phase recovery with bounded second moment and
+an expected (5/2) ceil(c^(-2)) path shots when |g|≥c.
+One path shot supplies both coordinates of the paired
+estimator. The shrinking-threshold version applies
+with only g nonzero and has the same earlier
+logarithmic variance bound. Reweighting by N(T)/T
+gives the height-normalized phase sum with analytic
+multiplicity and the stated RH input for Landau.
+
+The inverse-square order is sharp also with the
+joint program outcomes in this readout model. Take
+z=+i and z=−i with v_t=2tc. Their program marginals
+are uniform on the four outcomes. The real cross
+terms agree and the imaginary cross terms differ
+by at most a constant times c after multiplication
+by v_t. For small c, each joint probability is
+bounded away from zero, since its value at c=0 is
+1/8. Expanding the binary probabilities conditional
+on e, or bounding relative entropy by the squared
+probability difference divided by the least mass,
+gives O(c²) divergence per shot. The same bound
+holds for either quadrature and either central
+setting. Apply the stopped-transcript lower bound
+from the previous calibration proof to obtain
+Omega(c^(-2)) expected shots at uniform bounded
+second moment.
+
+The product-register model supplies the required
+cross operator. A geometric carrier must still
+support coherent central control and a terminal
+program coordinate readout compatible with the
+path measurement. Its whole clock charge includes
+the common analysis operation. The replay verifies
+the native matrices, the complete joint outcome
+law in this model, and the marked expectation
+identities.
+
+Four equal-clock native phase words with a single X detector
+
+Use three full literal pulses on a signed spin register
+at the registered normal 1. With the zero-based address
+order of the native catalogue, the following words give
+the indicated equal left and right terminal factors:
+
+    (1,52,26)  gives  1
+    (1,1,1)    gives −1
+    (1,1,47)   gives  i
+    (1,52,52)  gives −i
+
+Every word returns the signed normal to 1 and passes
+the signed overlap 1/2 at each of its three moves.
+The replay verifies their complete accumulated
+factors. Three pulses are necessary for a palette
+including the negative central lift. The real part
+of a positive half-unit factor is 1/2, and the real
+part of a product of two such factors is at least
+−1/2. Neither one nor two literal pulses can
+therefore produce the factor −1.
+
+The natural constant-generator interpolation of a
+literal gate with imaginary sign triples U,V at x is
+
+    q(t)=c²x + (cs/sqrt(3))(Ux−xV) − (s²/3)UxV,
+
+where c=cos(πt/3), s=sin(πt/3). On each chronological
+arc, the projections of the three coefficient vectors
+onto span(1,i) agree across the four words up to an
+overall sign on that arc. This is a finite rational
+identity checked by the replay. The normal speed is
+constant and identical on each half-overlap pulse.
+At the source it is (π/3)||u−v|| for the two
+unit axes in the source frame, with u·v=1/3.
+Thus corresponding height profiles agree up to sign
+and the inverse-Gauss body speeds coincide throughout.
+The regular-belt bound holds for these native curves.
+Common timelike timing gives the same proper-time
+and signed normal-overlap histories. The latter uses
+the shared function 1−(2/3)sin²(πt/3) on each pulse.
+The three pulses use their ordinary full duration.
+
+Use a fundamental spinor prepared on the +i eigenline
+of the represented quaternion i. This converts the
+four spin factors into scalar phases
+zeta∈{1,−1,i,−i}, while the signed normal returns
+to the common base. Put the identity word on the
+reference arm and choose the other arm's word
+uniformly from the four. If all retained carrier
+overlaps have the phase form zeta v, one fixed
+path X detector suffices. Keep the preceding
+program cycle C and the common terminal analysis
+basis. For joint outcome e and X sign Q report
+
+    A=2 conj(zeta) Q,        G=w_e A.
+
+At fixed e the signed X moment is
+Re(zeta v b_e). Averaging over the four phases
+annihilates the conjugate term because
+E conj(zeta)²=0. Therefore E A=(v/2) z
+and E G=v/2 from the same data. The second moments
+and the associated Landau calibration remain as
+above. Additive conditional offsets independent
+of zeta cancel by E conj(zeta)=0.
+
+For arbitrary actual phase-setting overlaps v_zeta,
+the demodulated map on a program cross coefficient b
+has the exact form alpha b+beta conj(b), where
+
+    alpha=E[conj(zeta) v_zeta],
+    beta=E[conj(zeta) conj(v_zeta)].
+
+It yields a=(alpha z+beta conj(z))/2 and
+g=(alpha+beta)/2. Hence |a−gz|≤|beta|.
+If every |v_zeta−zeta v|≤epsilon, then |beta|≤epsilon
+and |g|≥(|v|−2epsilon)/2. A calibrated gain lower
+bound now turns the residual into the relative
+mismatch bound of the complex-gain estimator. The
+signed spinor and absence of other phase-setting
+records remain the conditions that realize the exact
+scalar phase on the stated carrier.
+
+There is an exact restriction for a real-only controller.
+Suppose every other input is real in the registered basis
+and every branch operation and terminal probability rule
+is real in that basis. Complex conjugation then takes the
+entire experiment on c(z) to the one on c(conj(z)).
+Branch probabilities are identical, and each normalized
+conditional state is the conjugate of its counterpart.
+Induction gives the same full classical law even with
+adaptive real operations and any number of fresh
+marked copies. The imaginary component requires an
+operation or reference that selects a complex orientation.
+The +i eigenline and the ordinary native phase words
+provide that reference in the signed spinor model.
