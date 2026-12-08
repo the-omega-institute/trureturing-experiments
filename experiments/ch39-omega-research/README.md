@@ -14,6 +14,8 @@
 
 带标记驱动的两次脉冲和原生坐标半转精确实现平衡纯化相位。标量线反射交换左右乘子，使左乘相干选通可以复用。四维实端口的秩三相位误差和可读高度有限排程的阈下误差有尖锐公式。 [半转编译](replay/s-arc-native-balanced-mask-proof.txt) · [整数与有理数复算](replay/s-arc-native-balanced-mask-replay.py) · [实端口误差](replay/s-arc-native-real-port-sharp-error-proof.txt) · [有限排程](replay/s-arc-spectral-menu-exact-return-proof.txt)。
 
+一个相干地址可生成全部四元数相位掩码。按实际守卫顺序重排空模相位，两路各用四次标记驱动，S 路的满四模作用量达到下界。共同增益漂移在 $1/T$ 尺度同时产生尖锐个体误差和 Landau 系数过渡。 [单地址编译](replay/s-arc-single-address-coherent-masks-proof.txt) · [实际守卫更新](replay/s-arc-centered-mask-clock-optimum-proof.txt) · [增益过渡](replay/s-arc-marked-gain-critical-window-proof.txt)。
+
 在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。

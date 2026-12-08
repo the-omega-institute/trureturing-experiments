@@ -1,0 +1,119 @@
+Sharp marked action for the balanced two-clock return
+
+Keep the exact two-address guarded S-arc construction with one vacant
+purifier line P0. Use the full determinant-one lift of every purifier
+factor. The signed mark enters only in drive-qubit pulses
+D(t)=exp(−it Γ Z/2). The controlled native masks of the half-turn proof
+provide a flip W_Q for a rank-two subspace Q in the three occupied
+modes. A fixed calibrated purifier frame may be conjugated in or out.
+On the clean drive-qubit input, a single centered pulse
+
+    W_Q D(t) W_Q
+
+is exactly exp(it Γ(Q−I/2)) on all four modes, with the qubit returned.
+The two flips and drive use the same independent auxiliary port as the
+balanced-mask construction. The action charged to the marked drive is
+|t|/2.
+
+1. Exact chronological updates on the S arm.
+
+The final relative purifier on this arm is a fixed unitary times the two
+phase insertions in orthogonal transported coordinate lines. This
+follows directly from X'_j=(I+(z−1)P_j)X_j and
+X_1 P_2 X_1*=Q_2, with P_1=Q_1 and Q_1 Q_2=0. On taking the physical
+transpose and moving a fixed factor to the right, the two orthogonal
+projectors remain orthogonal. Thus the final four-mode physical purifier
+and the required first completed physical update have the forms
+
+    V_S(x) = exp(ihx(A−2P0)) K_S,
+    G_1(x) = exp(ihx(B−P0)) K_1,
+
+where A is a rank-two occupied projector, B a rank-one occupied
+projector, and the fixed calibrated K_S,K_1 preserve P0. The coefficient
+−2 on P0 is the balanced extension of the two active insertions.
+
+The actual second laboratory update must be V_S(x) G_1(x)*. With
+K=K_S K_1* this is
+
+    exp(ihx(A−2P0)) K exp(−ihx(B−P0)).
+
+Commute the two vacant-line phases through K. They can be assigned as
+zero on the left and −ihx on the right. The product equals
+
+    exp(ihx A) K exp(−ihx(B+P0)).
+
+Both exponents now use rank-two projectors. Center each at I/2. The two
+scalar phases cancel across K, and using the complementary projector
+on the right changes the two centered signs to the same orientation:
+
+    G_2(x) = exp(ihx(A−I/2)) K
+             exp(ihx((I−B−P0)−I/2)).
+
+The projectors A and I−B−P0 both lie in the occupied space and have rank
+two. The two centered pulses therefore implement the exact G_2 with one
+drive call for each, in their calibrated frames. The rank-one balanced
+G_1 takes two drive calls by the earlier mask identity.
+
+2. Exact chronological updates on the outer arm.
+
+Its first completed update and its final purifier each carry one signed
+negative insertion. Write them as exp(−ihx(B−P0)) K_1 and
+exp(−ihx(A−P0)) K_O with A,B rank one. The second update is
+
+    exp(−ihx(A−P0)) K exp(ihx(B−P0)),   K=K_O K_1*.
+
+The opposite vacancy phases cancel. Since K preserves P0, the same
+product is exp(−ihx(A+P0)) K exp(ihx(B+P0)). Center both projectors at
+I/2, cancel the common scalars, and use their occupied rank-two
+complements with the opposite pulse signs. This again uses two drive
+calls for the second update and two for the first.
+
+3. Action and timing.
+
+The exact first update uses three conditional mask flips and the two
+centered pieces use four. Each arm uses four drive calls of absolute
+exposure |h| and seven conditional masks, with the fixed registered
+frame changes charged separately. Pausing both carriers in corresponding
+slots preserves their two labeled Berger clock equalities. The carrier
+certificate gives more than 2a of stationary reserve. If κ bounds the
+absolute exposure rate, λ bounds a phase-referenced controlled native
+literal's duration, and τ_fix includes all fixed frames, qubit gates and
+padded overhead, a sufficient condition is
+
+    4|h|/κ + 14 λ + τ_fix ≤ 2a.
+
+For the single coherent address construction, use 14 controlled calls
+to address 30030 or its actual adjoint and 28 unconditional literal
+calls in place of the 14 directly controlled literals. Reverse the
+assembled actual updates in the crossed arms. The matrices at each
+signed guard and at the terminal are unchanged from the stipulated
+four-mode lift, with the drive and selector bits returned.
+
+The S-arm marked action is exactly 2|h|. Any implementation of the full
+balanced S-arm unitary in the height-linear drive model needs at least
+2|h|. On the vacant unit vector the required output has phase
+exp(−2ihx) times one fixed scalar, so its derivative norm is 2|h|. The
+Duhamel bound on the full operator derivative is the total marked
+action, unaffected by fixed interposed gates. If exactness is required
+only on all actual positive RH ordinates, apply the same distinct-zero
+entire-function argument as in the controlled-reflection proof to the
+vacant-input output. The identity then holds on the real line and the
+derivative lower bound applies. This optimality uses the specified full
+balanced extension, including its empty mode.
+
+For the outer arm, the first marked action is also at least |h| by its
+vacant-mode phase. The exact second update is mark-independent if K B K*=A.
+Otherwise its active block has nonzero Fourier coefficient
+(I−A) K B at frequency +h. Indeed, vanishing of that block would put
+the rank-one image of K B inside the rank-one range of A and force
+K B K*=A. The second update is a Laurent polynomial in exp(ihx)
+with coefficients on frequencies −h,0,h. Pair it with two vectors
+having a nonzero +h coefficient and let the imaginary part of x tend
+in the growing direction of this coefficient. The growth exponent
+is then |h|. Any fixed height-linear implementation with total action
+less than |h| has a smaller growth bound by its entire norm estimate.
+This gives the matching outer second-update action lower bound. The
+same reasoning at actual RH ordinates first identifies the entire
+matrix entries with the stipulated ones by Jensen's formula. Thus for
+the specified outer intermediate guard the minimum marked action is
+|h| in the aligned case and 2|h| in the misaligned case.

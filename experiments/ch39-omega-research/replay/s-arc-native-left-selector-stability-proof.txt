@@ -1,0 +1,52 @@
+A nonvanishing error for a left-only coherent selector
+
+Use the complexified quaternion purifier of the native half-turn proof.
+Let the occupied Schmidt support be the imaginary three-plane and let
+P be a real line in that support. The ideal operation on the occupied
+support is D_x=(I−P)+exp(i t x)P at retained real height x. A fixed real
+vacant line with the two comparison directions in its perpendicular
+three-plane gives the same argument. Let the auxiliary state a be fixed
+and include all registers whose return the operation requires.
+
+The available operations are coherently selected left quaternion
+multipliers, arbitrary auxiliary controls and a mark drive on an
+auxiliary qubit. Native bilateral gates may occur at fixed addresses
+independently of the height and of every auxiliary state. At each mark x
+the full unitary U_x factors into a fixed right multiplier and an
+operator V_x commuting with every right multiplier. This holds because
+all unconditionally applied right factors commute with the remaining
+operations. Consequently U_y U_x* commutes with every right multiplier,
+even if the auxiliary outputs of either individual program have leakage.
+
+Suppose the uniform vector error on all unit occupied inputs and both
+marks x,y is at most ε in approximating D_x and D_y with auxiliary return
+to a. Set δ=2 arcsin(ε/2). For unit vectors the angle in the real Hilbert
+space underlying the complex signal and auxiliary equals arccos of the
+real part of their inner product. This angular distance is invariant
+under every unitary and obeys the triangle inequality. A norm error ε
+therefore gives angle at most δ.
+
+Let F=U_y U_x*. For any unit w in the occupied space, the angle from
+F(w⊗a) to D_y D_x*(w)⊗a is at most 2δ. To see this, use the error for
+U_x at input D_x* w and then apply U_y U_x* to that comparison. Use the
+U_y error at the same input and add the angles. This argument leaves all
+auxiliary leakage in the vectors being compared.
+
+Take real unit quaternions u in P and v in the orthogonal complement of P
+in the occupied space. The real unit q=conj(v)u gives vq=u. Right
+multiplication by q is unitary on the complexification and commutes with
+F. Hence the angle from F(u⊗a) to u⊗a is at most 2δ by applying this
+multiplication to the comparison at v. The comparison at u gives angle
+at most 2δ to exp(i t (y−x))u⊗a. If θ in [0,π] is the shorter angular
+distance of t(y−x) from 2π Z, then θ ≤ 4δ. Thus
+
+    ε ≥ 2 sin(θ/8).
+
+This obstruction holds with any auxiliary dimension and approximate
+return. For fixed nonzero t the RH count-normalized fixed-frequency
+estimate gives dense phases on the actual positive ordinate catalogue.
+Indeed the mean at every nonzero integer harmonic tends to zero.
+Pairs with phase separation tending to π give limiting worst error at
+least 2 sin(π/8). The scalar-line reflector in the half-turn compilation
+passes between the two spin factors and supplies an operation outside
+this left-only model.

@@ -1,0 +1,75 @@
+One coherently selected native address suffices for the balanced masks
+
+Use the registered four-mode quaternion purifier and the retained-mark
+Pauli drive of s-arc-native-balanced-mask-proof.txt. The staged program
+uses the literal address 30030, whose quaternion endpoint is the
+conjugation C=Ad_u with u=(1+i+j+k)/2. It fixes the scalar coordinate
+and cycles i,j,k. Suppose this specific address can be coherently
+selected by the drive qubit on the auxiliary purifier and its actual
+inverse can be applied. The same purifier admits unconditional native
+quaternion words. These resources generate all three controlled masks.
+
+1. A controlled commutator needs a controlled version of only C.
+
+For a unitary B write C_d(C)=|0><0|⊗I+|1><1|⊗C, with the drive qubit
+first. Apply, in right-to-left order,
+
+    C_d(C) (I⊗B) C_d(C)* (I⊗B*).
+
+Its idle branch is BB*=I, and its active branch is C B C* B*. A
+stable scalar phase on either branch of the physical C_d(C) cancels
+with its actual adjoint. This cancellation applies to a scalar on each
+retained-mark block when the reference is returned and the scalar is
+the same for the forward call and its adjoint.
+
+For r=i,j,k let s=Cr, and choose B=Ad_r. On the quaternion space,
+C B C*=Ad_s. Then C B C* B*=Ad_(s conjugate(r))=Ad_v, where v is the
+third positive imaginary axis in the cyclic triple (r,s,v). Here
+s conjugate(r)=s(−r)=v. The signed Ad_r is a two-letter literal
+word by the half-turn proof. Its actual inverse uses the reversed
+inverse word. Each coordinate mask therefore uses two coherently
+controlled calls to the same address 30030 and four unconditional
+literal calls. Neither a controlled arbitrary reflection nor a
+controlled scalar-line reflection is required for these masks.
+
+2. Fixed calibration can use selectors built from the same address.
+
+The same identity with B=L_r gives a controlled L_v. With
+B=R_conjugate(r) it gives a controlled R_conjugate(v). For a pure
+coordinate r each unconditional B is a two-letter native word. In
+the half-turn witness a conjugate(a')=r, hold the other rotor fixed
+instead of changing it on both sides. Both −1 multipliers follow by
+squaring a controlled coordinate unit. A finite selector over signed
+coordinate multipliers now follows by computing one selector-label
+predicate at a time into the drive qubit, applying that conditional
+operator, and erasing the predicate. This uses ordinary fixed
+reversible control and returns all scratch bits. The calibrated
+linear-combination preparation and its actual inverse from the
+half-turn proof then realize fixed quaternion conjugations on the
+purifier. The ordinary qubit phase and real-diagonal-real decomposition
+give the required fixed complex calibrated factors as before.
+
+3. Timing and scope.
+
+Use the three masks in the balanced insertion with the two driven
+rotations D(t)=exp(−it Γ Z/2). The drive qubit and selector bits return
+cleanly, and the effective gate on the purifier is exp(it Γ(P_i−P0)).
+Four balanced insertions suffice on the critical guarded arm. If τ_C
+bounds the duration of one coherent address-30030 call or its actual
+adjoint, λ bounds one unconditional literal, and κ bounds the drive
+exposure rate, the stationary budget suffices under
+
+    8|h|/κ + 24 τ_C + 48 λ + τ_fix ≤ 2a.
+
+The fixed calibrations, qubit Hadamards and additional padding enter
+τ_fix. All operations take place during matched stationary intervals.
+The same support, actual inverses and signed guards are retained.
+
+This is a conditional compilation using the same one selectively routed
+address as the staged program, given phase-coherent enable/disable on
+the drive bit and unconditional native operations on the purifier.
+An idle/active relative scalar for the selected address cancels inside
+every commutator. The actual ability to route this controlled address
+and the marked drive into the same auxiliary register remains the
+source and timing question. A channel implementing C on an independent
+program register supplies no control of the purifier on its own.

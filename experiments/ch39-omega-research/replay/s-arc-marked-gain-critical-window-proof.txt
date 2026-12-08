@@ -1,0 +1,82 @@
+Sharp uniform phase error for an uncalibrated marked-drive gain
+
+Use the supplied marked-drive interface of s-arc-native-balanced-mask-proof.txt
+on the positive RH ordinate catalogue through T. The desired phase is
+exp(i h γ), with fixed nonzero h. The only access to γ is through a
+drive with actual real parameter x=(1+d)γ for an unknown gain error
+|d|≤η_T<1. The same d applies to all pulses in each comparison. The
+program may use any fixed controls and may depend on T and η_T. It is
+required to agree up to phase with its reference at every admissible
+(γ,d), so the measured phase has modulus one. The available fixed
+balanced control can implement the nominal phase exp(i h x).
+
+If η_T T tends to c in [0,∞], the optimal worst complex phase error tends
+to
+
+    2 sin(min(|h| c, π)/2).
+
+The value at c=∞ is 2. Finite-cutoff error for the nominal pulse is at
+most the same expression with c replaced by η_T T, because its phase
+angle differs from the target by h d γ. It uses the same drive and
+returns all drive and selector registers.
+
+For the lower bound fix the effective drive parameter x_T=(1−η_T)T.
+Each actual ordinate in
+
+    I_T = [(1−η_T)T/(1+η_T), T]
+
+can give that same x_T for an admissible gain. Every fixed circuit sees
+exactly the same drive and produces the same phase for those worlds.
+For 0<c<∞ the interval has length tending to 2c. In any last interval
+of fixed positive length ℓ<2c the actual ordinates become dense with
+covering radius o(1), by the RH counting remainder. The same assertion
+holds for any fixed ℓ when c=∞. The target phases on that subinterval
+therefore become dense on an arc of angular length |h|ℓ, or on the whole
+circle when the length reaches 2π. Rotating away its starting angle
+reduces this to one compact subset of the circle with a vanishing mesh.
+
+The smallest maximum chord distance from a unit phase to that set is
+2 sin(min(|h|ℓ,2π)/4). For a proper arc its midpoint attains the bound,
+since every connected angular sublevel of a chord radius below two is
+an arc of length four times the arcsine of half that radius. The whole
+circle forces radius two. Vanishing mesh transfers this lower bound to
+the finite collections. Let ℓ approach 2c, or take ℓ>2π/|h| for c=∞.
+At c=0 the nominal upper bound tends to zero.
+
+In this interface exact ray return with uniform vanishing phase error
+requires and suffices that η_T T tend to zero. Necessity for a sequence
+without a limit follows by applying the lower bound on a subsequence
+whose η_T T accumulates in (0,∞]. The model grants no independent
+reference mark providing calibration of d. The conclusion concerns
+individual phase return across the admitted errors and actual ordinates.
+
+Height-normalized coefficient under a common gain drift
+
+Now take a gain error d_T common to the whole catalogue run through T,
+and use the nominal pulse. For h=log(p^r) the fixed-base RH-input Landau
+estimate used in s-arc-cumulative-clock-order-en.txt gives
+
+    S_h(u) = sum_(0<γ≤u) exp(i h γ)
+           = A_h u + O_h(log²(2+u)),
+    A_h = −log(p)/(2π p^(r/2)).
+
+This estimate also holds for the conjugate sign. Put λ_T=h d_T T. The
+observed coefficient is the Stieltjes integral
+
+    T^(−1) integral_0^T exp(i λ_T u/T) dS_h(u).
+
+Writing S_h(u)=A_h u+R_h(u) separates a main term
+A_h integral_0^1 exp(i λ_T v) dv. Integration by parts bounds the remainder
+by O_h((1+|λ_T|)log²(2+T)/T), using the endpoint term and the integral of
+|λ_T| |R_h(u)|/T. This requires a fixed-base Landau estimate only at h.
+
+In the critical window λ_T→λ the limit of the complex coefficient is
+
+    A_h exp(i λ/2) sin(λ/2)/(λ/2),
+
+with its continuous value A_h at λ=0. Its real signed quadrature has
+limit A_h sin(λ)/λ. A common residual clock frequency of order 1/T enters
+the same formula by adding its signed frequency to h d_T before scaling.
+If |λ_T|→∞ and d_T log² T→0, both the main term and the remainder tend
+to zero. Thus the nominal circuit's arithmetic readout has a nontrivial
+transition at the same 1/T gain scale as its individual phase error.
