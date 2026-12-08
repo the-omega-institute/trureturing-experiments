@@ -1,0 +1,149 @@
+Canonical guarded arcs at half-time of a literal generator
+
+Let x,y be signed Hurwitz normal vertices with x·y=1/2.
+Set d=conj(x)y, a=x d conj(x), and b=conj(d). Each of
+a,b is one of the eight positive-real half units, so the
+pair is a literal Ω-FRACTRAN address. Let its constant-
+generator path of ambient rotations be
+
+    N_t(v) = a^t v (b^t)^*,  0≤t≤1.
+
+All quaternion powers use the arc from the identity. Write
+d=exp((π/3)u) for its imaginary unit axis u. Then the
+registered normal follows N_t(x)=x d^(2t), so it traces
+the required minor normal arc from x to y during 0≤t≤1/2.
+The two factors of N_(1/2) are x s conj(x) and conj(s),
+where s=(1+d)/sqrt(3). This is the complete ambient
+canonical rotation for the edge. In the left-translated
+coordinates x⁻¹v, it acts by v↦s v s, rotating the
+(1,u) plane by π/3 and fixing its orthogonal complement.
+Therefore its restriction to the tangent space is the
+desired spherical parallel transport.
+
+These factors realize each edge directly. The exact
+guard is checked at the actual end of the truncated
+pulse, with signed overlap cos(π/3)=1/2. The unused
+full-duration endpoint has overlap cos(2π/3)=−1/2.
+Consequently the existing policy that admits a pulse
+only if its full-duration endpoint passes the signed
+guard would exclude the required address. The physical
+premise is that the port can trigger the same native
+generator for half its ordinary duration and evaluate
+the guard at the registered stop. For the added seed
+of Experiments #2196 the two factor address indices
+are 0 and 7, giving zero-based bilateral address 7.
+Its inverse half pulse uses bilateral address 56.
+
+The required address and duration are unique among
+literal constant-generator actuations with a common
+fractional duration t∈[0,1]. The Spin(4) pair lifting
+the desired ambient rotation is unique up to simultaneous
+sign. The actual two scalar parts cos(πt/3) are positive,
+as are the prescribed ones sqrt(3)/2. Their equality
+forces t=1/2. The equality of the factors then forces a
+and b, since a positive-real half-unit generator is
+determined by its imaginary axis. This uniqueness
+concerns one actuation of the complete ambient rotation.
+
+Applying the rule edge by edge implements every draw of
+the regular maximum-five preparation. For the three
+reference arcs choose the two traversals with a flipped
+angular coordinate as before. A reflection fixing x and
+interchanging the other normal vertices maps their minor
+arcs and normalized half-time parametrizations onto
+each other. On a revolved body it preserves the body
+metric and fixes the axis, so the respective normal
+overlap and physical proper-time prefixes agree at
+common pulse timing. Thus the preparation and matched
+reference use at most eight half pulses per arm. The
+returned tangent actions are the same as in the
+canonical construction, giving the doubled-angle signed
+gain in the phase-first RH/Landau readout under its
+short-echo clock and mark hypotheses. No additional
+geometric transport law enters the resulting pulse word.
+
+The replay checks the four basis columns against an
+independent plane-rotation formula for every edge of
+the signed graph. It verifies both endpoint guards,
+all 40 preparation draws, and the angular reflection
+of the literal factor pairs on the 16 ordered reference
+triangles with a flipped angular sign.
+
+Separate left and right rates
+
+Use the same literal generator with accumulated fractions
+f(t),g(t) on the left and right, both starting at zero.
+In the x-trivialization its action on any quaternion v is
+
+    v ↦ d^f v d^g
+      = d^(h/2) (d^(δ/2) v d^(−δ/2)) d^(h/2),
+
+where h=f+g and δ=f−g. The registered normal is x d^h.
+The two factors in this decomposition give the canonical
+transport along that arc and an input tangent rotation
+about u of signed angle πδ/3. This is exact at every
+time. For example, every terminal δ in [−1,1] is
+compatible with any given monotone phase h rising from
+zero to one. Choose rates in the constant ratio
+f:g=(1+δ):(1−δ) throughout. Thus the complete normal
+trajectory, its induced proper-time history, and the
+signed overlap guard at the selected stop identify h.
+The carried tangent twist depends independently on δ.
+
+One calibrated signed tangent observation identifies δ
+on that terminal interval. Choose a unit tangent e
+perpendicular to x u, and the analyzer direction
+x (u×(x inverse e)). Both vectors belong to the
+orthogonal complement of the arc plane, where canonical
+transport is identity. On input e, the scalar signed
+reading at the analyzer equals sin(πδ/3). Because its
+derivative in δ is at least π/6 on [−1,1], two admissible
+readings differing by at most η give δ values differing
+by at most 6η/π. The operator distance of the real
+tangent action from the canonical one is
+2 sin(π |δ| /6). The maximum distance is one.
+
+A port that can exchange the two rates can remove a
+reproducible imbalance by a switch at the geometric
+midpoint. During the first half of the arc accrue left
+and right fractions p,q with p+q=1/2. During the second
+half accrue q,p. Both local generators commute with
+their earlier factors, so the final accumulated fractions
+are 1/2 and 1/2. The switch keeps the sum of rates and
+the normal path fixed when the rates are constant. With
+repeated profiles their sum follows the two prescribed
+half-arc profiles, and copies on the other arm can use
+their reflected schedule. The combined arc has one
+registered stop and one half-overlap guard. The switch
+at the midpoint is an internal control. If the two
+unswapped half-arc profiles have final imbalances
+δ_1,δ_2, swapping the latter leaves δ_1−δ_2. This
+gives an exact calibration condition and the preceding
+tangent error formula for imperfect reciprocity.
+
+For a uniform residual bound |δ|≤η on each stopped edge,
+the error of the three-arc reference action is at most
+πη, and the error of each five-arc preparation is at most
+5πη/3, by telescoping products of isometries. Under
+exact interchange of the complete reference actions,
+the balanced-reference estimate bounds the change in
+the signed short-echo expectation by
+(16πη/3) ||G−I||. Unequal stable rates therefore produce
+a relative calibration error under the same short-echo
+and sign-setting hypotheses.
+
+Of the 64 literal addresses, exactly 32 occur as direct
+half pulses of guarded edges. The left factor must be
+Hurwitz-conjugate to the inverse of the right factor.
+The eight positive half units split into two conjugacy
+classes of four, distinguished by the sign product of
+their imaginary trigram. For any chosen right factor
+its inverse therefore allows four left factors. For
+each such choice the six sources form a coset of the
+centralizer of a positive half unit, the six Hurwitz
+units on its axis circle. The 192 edges of the full graph
+use all 32 addresses. Removing the two axial tips removes
+at most two sources and two targets from any address's
+six edges. The regular graph therefore still uses all 32.
+A scheme realizing every regular edge in one truncated
+actuation needs all 32 addresses.

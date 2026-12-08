@@ -1,0 +1,189 @@
+Exact ternary denominator of guarded canonical words
+
+Let O be the Hurwitz order Z^4 ∪ (Z+1/2)^4 with its
+Euclidean dot product. The 24 signed normals are its units.
+For a directed edge x→y of signed overlap 1/2, write C_xy
+for the complete canonical rotation of the minor arc. This
+is the half-duration Ω-FRACTRAN generator of the preceding
+half-pulse proof. A full literal gate preserves O and its
+inverse preserves O by unit multiplication.
+
+For an arbitrary vector v, put a=x·v and b=y·v. The plane
+rotation sends x to y and y to y−x, and fixes the
+orthogonal complement. Its formula is
+
+    3 C_xy(v) = 3v +(4a−2b)(y−x) −(4b−2a)x.
+
+Dot products of elements of O are half integers, so
+3 C_xy maps O into O. The inclusion Z^4 ⊂ O induces an
+isomorphism on reduction modulo 3 because its index is 2.
+In these mod-3 coordinates one obtains
+
+    3 C_xy(v) ≡ (x+y) ((x+y)·v) mod 3.
+
+The vector x+y has squared norm 3, so its residue is
+nonzero and isotropic. The dot form is nondegenerate
+modulo 3, hence this operator has rank one. For a
+single half-step the enabled integral inputs in O are
+exactly the index-three lattice (x+y)·v ≡ 0 mod 3.
+
+For a path x_0→...→x_n, the numerator of its complete
+rotation with denominator 3^n is a product of such
+rank-one factors modulo 3. At each join x→y→z the
+scalar between adjacent factors is
+
+    (y+z)·(x+y) = 2+x·z.
+
+Among the possible Hurwitz dot products this vanishes
+modulo 3 precisely when z=x or x·z=−1/2. In the latter
+case z=y−x: it is in the plane of x,y and continues
+the same oriented great circle through a second 60°
+arc. In either case the following exact reductions
+apply to the complete frame action.
+
+* If z=x, drop both half steps.
+* If z=y−x, their composite F is the full literal
+  gate with factors y conj(x) and conj(y) x. Move F
+  through the remaining path by replacing each suffix
+  normal w by F inverse applied to w. This preserves
+  signed overlaps and represents the same total map
+  with F at the output instead.
+
+Keep an accumulated output full-gate word and repeat
+until neither local turn occurs. Each reduction removes
+two half steps. The reduced path is on the full signed
+graph, on which every full gate acts as an isometry.
+Its residual suffix changes can affect intermediate
+normal positions and elapsed clock records.
+
+Let m be the resulting number of half steps. Their
+numerator modulo 3 is nonzero for m>0. Multiplication
+by the output full-gate word, which is invertible
+modulo 3, keeps it nonzero. For m=0 the result is an
+automorphism of O. Thus 3^m is exactly the smallest
+power of 3 which clears the complete map on O. It
+follows that m is independent of reduction choices.
+Any exact expression for the map in half and full
+literal gates uses at least m half gates, because each
+half gate can introduce at most one power of 3. The
+reduction attains m in the algebraic model that permits
+the residual full literal word.
+
+The same lower bound already applies to the integral
+incoming tangent register. For m>0 the first functional
+in the rank-one product pairs with x_0+x_1, whose
+residue belongs to x_0 perpendicular and is nonzero.
+This perpendicular space is nondegenerate modulo 3
+since x_0 has unit norm. Residues in it lift to
+integral tangent vectors, up to the invertible factor
+two, by sending v to 2v−2(x_0·v)x_0. The resulting
+numerator is therefore nonzero on an integral tangent
+input. By contrast the normal itself always maps to
+a signed Hurwitz unit. The required ternary scale
+measures transport of the frame at the registered
+normal.
+
+For an integer Ω-FRACTRAN execution of any prescribed
+path, let M be the maximum of the exponents m for all
+prefixes. Multiplying the initial integer quaternion
+by 2·3^M clears every prefix in standard integer
+coordinates, since O lies in (1/2)Z^4. The factor
+3^M is necessary for a single scale covering every
+input quaternion. One half gate is the bilateral
+integer numerator (3+signs) v conj(3+signs') divided
+by 12. Therefore the existing first-divisible
+compilation with four coprime radial tag primes
+applies directly, using the sharper clearing scale
+in place of the product of the step denominators.
+The geometric end guard is checked on the scheduled
+vertices. The verified first-divisible evaluator
+commits a whole rational update. Its integer
+semantics do not provide a laboratory half-duration
+stop on the actual S-arc carrier.
+
+The existing Books sandbox at 49d8e7d61f39113058e90728226dfb338d9437bf
+exposes the scalar denominator selector in main.js
+function fractranStep and the whole doubled-coordinate
+gate multiplication in gateWalk. Fractional display
+positions pass through split and compute. The Lean
+interface at dev 6a8f937d37846efcc7c664305f7b5038f5239c57,
+in OmegaMatrixAndFractran.fractran_step_iff, likewise
+identifies the first-enabled evaluator with the exact
+whole transition. The scaled integer compiler above
+uses that transition semantics. A physical execution
+must supply the stop-time guard of the half-pulse proof.
+
+Classification of rational tangent maps up to native input frames
+
+Trivialize the tangent register at each normal x by writing
+its vectors as x v for imaginary v. A half pulse along
+x→x d then acts on v by conjugation with s inverse,
+where s=(1+d)/sqrt(3). The signed imaginary coordinates
+of d are u/2 with u∈{±1}³. In these moving coordinates
+the elementary tangent maps are the rotations S_u by
+60° about u/sqrt(3), with either axis orientation. Their
+integer numerators are
+
+    3 S_u = (3I+u uᵀ+3[u]×)/2.
+
+Here [u]× v=u×v. Each S_u reduces modulo 2 to a
+three-cycle of the coordinate axes. A full native
+gate a(·)conj(b) in the moving coordinates acts as
+conjugation by b, giving a tetrahedral signed permutation.
+Let K denote these twelve permutations. They are exactly
+the integer determinant-one orthogonal matrices with an
+even underlying coordinate permutation. Every literal
+quaternion unit and every elementary S_u occurs in the
+moving-coordinate algebra. For the elementary motions
+on the full normal graph, any signed trigrams can be
+chosen as successive local increments. The regular belt
+restriction can limit which framed routes are available.
+
+The rotations generated by the S_u and K are exactly
+the matrices R in SO(3,Z[1/3]) whose reduction modulo 2
+is an even permutation. There is a unique normal form
+relative to a fixed orientation choice for each of the
+four unsigned axes. If 3^m is the least denominator, the
+form has m elementary half factors followed by one
+element of K. The factor axes are consecutive distinct
+ones. The four axes represent the four nonzero isotropic
+lines of the dot product on F_3³.
+
+For the proof, let m>0, let B=3^mR, and reduce modulo 3.
+The columns of B span a nonzero totally isotropic space
+since Bᵀ B=3^(2m) I. Two nonzero isotropic vectors in
+F_3³ are orthogonal precisely when they span the same
+line, as follows by comparing their three signs.
+Thus the image is a line and picks the fixed representative
+u for the first factor S_u. Put A=3 S_u. In fact Aᵀ B
+is divisible by 9. For a column b=λu+3z with λ nonzero
+modulo 3, use b·b≡0 mod 9 to get
+u·z≡λ mod 3, hence u·b≡−3λ mod 9. For a column with
+λ=0, its exact dot product with a column of nonzero
+residue gives u·z≡0 mod 3. Also u×b is divisible by
+3 for every column. Substitution into
+
+    2 Aᵀ b = 3b + u(u·b) − 3(u×b)
+
+now gives the claim. The least denominator exponent of
+S_u inverse R is m−1. Divisibility by 9 proves the upper
+bound, and the fact that left multiplication by S_u
+introduces at most one factor of 3 proves the lower bound.
+The parity condition modulo 2 is preserved. At m=0 the
+matrix is an element of K.
+
+This algorithm reads the first axis from the image of B
+modulo 3 and then repeats, so its result is unique for
+the fixed sign representatives. Conversely the numerator
+of any word on consecutive distinct axes, followed by a
+member of K, remains nonzero modulo 3. This follows from
+the rank-one residues of the numerators and the nonzero
+inner products of distinct isotropic lines. Adjacent
+repeated axes lower the denominator. The reduced words
+therefore give exactly 4·3^(m−1) equivalence classes at
+exponent m>0 under a native change of the input frame
+R↦R D with D in K. At m=0 there is one class. These are
+classes of tangent maps in the full moving-coordinate
+algebra. Restricting normal motion, time prefixes, or
+guarded stationary gates imposes further conditions on
+realizing a representative on the actual carrier.
