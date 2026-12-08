@@ -193,17 +193,18 @@ or 88. This applies to all 32 representatives. It bounds transport
 by a reduced norm from which all good shared offset–transport
 prime contributions have already been removed.
 
-An offset-only Runge condition in the first four checked degree cases
+An offset-only Runge condition on all 32 marked components
 
-Rows 1, 4, 5 and 6 of the degree census represent E=88,84,72,68 in
-the short-first negative mounting. Their exact ruling replay finds
-zero remaining base contact and zero infinity contact in each
-ruling. At the crossing (−i,i), the sum of the two ruling contacts
-is 32,32,16,16 respectively. Each crossing therefore contributes
-a nonempty normalization fibre. Its total contact is smaller than
-D−m in every row, so each ruling separately has nonzero degree
-remaining away from the crossing and the base points. Conjugation
-gives the same statements at the other Gaussian offset.
+The full exact ruling replay finds zero remaining base contact and
+zero infinity contact in each ruling of all 32 representatives.
+At the crossing (−i,i), the sum of the two ruling contacts is
+48−2m in every row. It is 32 for m=8 and 16 for m=16. Each crossing
+therefore contributes a nonempty normalization fibre. Its total
+contact is smaller than D−m in every row, so each ruling separately
+has nonzero degree remaining away from the crossing and the base
+points. Conjugation gives the same statements at the other Gaussian
+offset. The complete 32-line output is in
+waist-four-four-offset-exceptional-fibres-full.log.
 
 This proves the existence of three disjoint nonempty reduced
 divisors over Q inside the Gaussian offset divisor in those rows.
@@ -225,15 +226,14 @@ chosen in advance. When M_c has at most two distinct odd prime
 divisors, one function has bounded rational height. Its fibres are
 finite, proving effective enumeration of the whole marked point.
 The condition places no separate bound on the control or transport
-norms. The extension to all representatives uses the same exact
-ruling test and is recorded separately from the four checked rows.
+norms.
 
 The same argument works with the smaller residual offset norm R_c.
 Remove the shared points Z_l from the three supports before choosing
 the functions. The crossing is disjoint from Z_τ. In each geometric
 offset fibre there are at most four removed points, all of offset
 order one. Each ruling has more than four units of degree away from
-the crossing and the base points in the checked cases. Thus each
+the crossing and the base points in every row. Thus each
 noncrossing support remains nonempty. Both rational bases
 
     (1+τ²)/(1+c²),       (1+τ⁻²)/(1+c²)
@@ -246,5 +246,13 @@ primes where the monic relations permit nonintegrality divide R_c.
 The base valuation is at least −1 at two because M_c is primitive.
 The real bound and pairwise disjoint support argument are unchanged.
 At most two distinct odd prime divisors of R_c therefore suffice
-in the four checked rows. Shared offset and transport primes can
+on all 32 representatives. Shared offset and transport primes can
 occur in arbitrarily many places in the unreduced pair of norms.
+
+The zero base contacts also show that B and Z_c are disjoint on the
+normalization. Taking the minimum of their local heights now bounds
+gcd(G,M_c) by a fixed integer by the same argument used for N_τ.
+At every good odd prime of G the two original norm valuations are
+therefore equal. On unbounded-height families the cancellation is
+large in both control norms at these places, with neither the
+reduced offset nor the transport norm carrying those good primes.
