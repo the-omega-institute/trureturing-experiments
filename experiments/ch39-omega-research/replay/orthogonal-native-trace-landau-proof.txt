@@ -1,0 +1,253 @@
+Native tangent traces and the short-arc Landau readout
+
+Use the latitude-symmetric short paths and their two-forward-call block
+from orthogonal-forward-only-echo-proof.txt. Carry the same spin through
+the swapped pair and then through the three-leg loop, using the common
+normal closing arc in each call. Their signed product is the relative
+rotor R. After k of these blocks write the accumulated quaternion as
+Q=a+p, where a is real and p imaginary. Let q be the calibrated directed
+closing chord. The geometric estimates give a≥3/4 and p·q≥7ν²/64 for
+sufficiently small scales with k=floor(ν/(2|R−1|)). They allow changes of
+based frame fixing q from block to block. One spin, one path sequence,
+and an ordinary terminal directional instrument suffice for the
+statistical observation below.
+
+Let U=Ad_Q on imaginary quaternions. For real vectors e,f with e×f=q
+and (e,f,q) an orthonormal frame, define
+
+    χ_q(U) = (f·Ue − e·Uf)/2 = 2a(p·q).
+
+Indeed the quaternion formula for U has skew part 2a[p]_×. In the
+small-arc choice of amplification, χ_q has an oriented positive lower
+bound uniform in the route scale. This scalar depends only on U, so
+replacing the spin lift by its negative leaves the calibrated reading
+unchanged. The directed chord, orientation and ordered route block
+enter the sign of χ_q.
+
+The trace port in the Books section
+appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration
+supplies the eight right-trigram settings
+
+    R_s = (ss^T−I+[s]_×)/2,   r_s(U)=Tr(R_s U)/3,
+    s ∈ {−1,1}³.
+
+The trace identity uses these ordinary known rotations on the same
+registered tangent frame as U. A unit bit B_s with expectation r_s
+can be obtained by uniformly choosing a coordinate direction, sending
+it through the loop and R_s, and reading the same direction at the
+output. It suffices to have the stated trace port with that bit law.
+Cyclicity permits the known terminal gate. No choice of rotation
+conditioned on a path qubit enters this step.
+
+The literal addresses use the three right bits on primes (7,11,13)
+and any fixed left trigram, pursuant to Chapter 15's address convention.
+Use the known left factor calibration of the trace port. Opposite signs
+complement those three right bits.
+
+Set m=max_i |q_i| in the registered coordinate basis. Draw a cube sign
+vector S with mean q/m, using independent coordinate signs of means
+q_i/m. At least one sign is deterministic. Draw ε∈{−1,1} uniformly and
+use the literal setting s=εS. Return the signed bit X=−ε B_s. Since
+R_s−R_(−s)=[s]_× and Tr([s]_×[p]_×)=−2s·p, one has
+
+    r_s(U)−r_(−s)(U) = −4a(s·p)/3,
+    E[X|U] = χ_q(U)/(3m).
+
+An additive mean offset common to the settings cancels by the independent
+choice of ε. The same conditioning must fix U before the sign setting
+is drawn. A mark or history may change U. It cannot identify the sign
+choice with a different law of the geometric block.
+
+The scaling 3m is exact for one ordinary terminal trace call with a
+bounded real estimate unbiased for χ_q on every rotation. For fixed
+setting probabilities p_s, the conditional expectation of any output
+Y determined from the setting and its binary return has form
+sum_s c_s r_s + d, with |c_s|≤p_s M if |Y|≤M. Any extra private randomness
+can be integrated into the two conditional output means. Subtract the
+unbiasedness identities for rotations by θ and −θ about an arbitrary
+unit n, for sin θ≠0. This gives sum_s c_s s = −3q. Consequently
+
+    M ≥ sum_s |c_s| ≥ ||sum_s c_s s||_∞ = 3m.
+
+The randomized estimator 3mX attains that bound. This result concerns
+one traced binary directional measurement. It allows each of the eight
+right trigrams and an arbitrary registered q.
+
+For the phase part use an independent fresh copy c(z)=(|0>+z|1>)/sqrt(2)
+at the same retained zero occurrence, with z=exp(iγ log m0) and integer
+m0>1. The ordinary native address 30030 acts as the fixed cycle C
+in native-staged-prime-phase-copy-proof.txt. On the designated three
+auxiliary modes it maps c(z) to (|F>+z|0>)/sqrt(2). Measure the Pauli X
+or Y of the ordered output pair (|F>,|0>) to get a binary shot with mean
+b=Re z or Im z. The phase operation and its final measurement act
+unconditionally on the auxiliary program. With the conditional
+independence of the geometric and phase shots the product of their
+two bits has expectation H b, where H=χ_q(U)/(3m).
+
+The geometry-only bit is also a reference of mean H. For the oriented
+amplification above H has a uniform known positive lower bound c, and H≤1.
+Use a fresh reference experiment for every factor of the randomized
+reciprocal in orthogonal-echo-conditional-landau-calibration-proof.txt.
+The reference experiments and phase experiment must reproduce the same
+conditional H and give independent shot outcomes. If A estimates 1/H
+as in that proof, A times the product bit is conditionally unbiased for b,
+with second moment at most 4/c². The finite-cap bias on the quadrature is
+at most (1−c²)^(K+1). The required number of geometric trials per estimate
+in expectation is bounded uniformly as the short routes shrink, because
+the reference factor takes at most 2/c² trials in expectation.
+
+Draw uniformly among the positive zeros through height T with analytic
+multiplicity, using RH as the project input. The two calibrated quadratures
+give the complex expectation exp(iγ log m0) at each retained zero. Multiplying
+the mean by 2π N(T)/T gives the same finite-height Landau phase coefficient.
+For a fixed integer m0, its limit is −Λ(m0)/sqrt(m0). With independent samples
+the normalized sampling variance is O((N(T)/T)²/M) for M trials of each
+quadrature. In particular M/log² T→∞ gives vanishing variance, and the
+cap can increase so that log T times (1−c²)^(K+1) tends to zero.
+
+This identifies the signed statistical observation through the ordinary
+native trace and phase readout interfaces. Its operating premises are an
+oriented tangent port on the actual forward loops, a supplied phase copy
+and calibrated measurement of its two output modes at the same mark, and
+reproducible conditional geometry. The exact operator of the earlier
+coherent two-arm experiment is a stronger contract than this statistical
+identity. Timing includes any terminal trace settings and phase
+measurement. The tuned path sequence contributes O(t^−1) moving time
+per geometric trial.
+
+Reading prime powers from the ordinary first-harmonic offsets
+
+Chapter 15, section ou-zero-ternary-cubic-bias, uses a native address
+bit S=sgn cos(γ log p+U) at a retained zero, with ordinary offset U
+of density (1+cos U)/(2π). Keep the sampled offset and its address
+bit in the experiment record. Write θ=γ log p. For odd r≥1 set
+
+    Z_r = S exp(−irU),
+    E[Z_r|θ] = κ_r exp(irθ),
+    κ_r = 2 sin(πr/2)/(πr).
+
+To prove the identity, let c_j be the j-th complex Fourier coefficient
+of the real even square wave sgn cos x. Substituting x=θ+U gives
+
+    E[Z_r|θ] = c_r exp(irθ)
+               + [c_(r−1) exp(i(r−1)θ)+c_(r+1) exp(i(r+1)θ)]/2.
+
+The square wave changes sign under x↦x+π, so its coefficients vanish
+at every even index, including zero. Direct integration of its positive
+semicircle gives the displayed κ_r. The ordinary offset distribution
+therefore preserves the target odd coefficient exactly.
+
+For even r≥2 use two fresh calls at the same mark and prime position,
+with conditionally independent offsets. Use exponent 1 in the first
+record and r−1 in the second. Their product has mean
+
+    κ_1 κ_(r−1) exp(irθ).
+
+Both record weights have modulus one. Put β_r=κ_r for odd r and
+β_r=κ_1 κ_(r−1) for even r. For either parity a single- or two-call
+record W_r has modulus one and its mean is β_r exp(irθ), with
+|β_r|=2/(πr) or 4/(π²(r−1)), respectively.
+
+A single ordinary address bit at a recorded offset can only produce
+a conditional mean of the form E[a(U)+b(U) sgn cos(θ+U)], whose
+nonconstant part changes sign under θ↦θ+π. An exact even
+quadrature over all phases consequently requires more than one call
+in this observation model. The two-call construction uses the original
+first-harmonic offsets and only needs to keep them and repeat the same
+prime position at the same retained mark.
+
+More generally take an integer m0 supported on the six primes of a
+programmed address. For each prime with positive exponent use its odd
+or even recipe and multiply the resulting complex records. The six
+ordinary offsets are conditionally independent in the source model.
+If a second address is required, sample its offsets fresh at the same
+mark and with the same prime assignment. The entire product still
+uses at most two gate calls and has mean
+
+    (product over p^r exactly dividing m0 of β_r) exp(iγ log m0).
+
+The absolute value of the product record is one. Pair it with the
+geometry bit X using independent randomness conditional on the
+retained mark and reproducible geometry, and multiply by the independent
+reciprocal estimate A. Dividing by the known real product of β_r
+gives the exact complex phase conditional on the mark. Its conditional
+second moment is bounded by 4/c² times the inverse squared product of
+β_r. This supplies the earlier Landau limit, including zero coefficients
+for integers with multiple prime factors. Chapter 15 also models
+three gate slots sharing one ordinate with independent fresh offsets,
+in its subsection on a shared ordinate. This supplies the statistical
+law of the restriction to two slots. Its use here requires access to
+the individual address bits and their sampled offsets at those slots.
+
+Reading prime powers with translated marked address bits
+
+The even harmonic can have the larger amplitude 4/(πr) through a
+shared uniform offset and translated settings. The port in this
+construction retains the chosen offset and permits a programmed
+translation of it, with the same ordinate in every call. Shifting
+the chapter's first-harmonic offset by either 0 or π with equal
+probability gives a uniform U when that translation is available.
+
+Write θ=γ log p. For odd integer r≥1 use one sign, G_r(x)=sgn cos(x),
+at x=θ+U. For even r≥2 set δ=π/(2r) and take the product of the two
+address bits with offsets U−δ and U+δ:
+
+    G_r(x)=sgn cos(x−δ) sgn cos(x+δ),   x=θ+U.
+
+In both cases G_r is even. Its real Fourier coefficient at r is
+
+    κ_r=(1/(2π)) integral_0^(2π) G_r(x) cos(rx) dx
+        =2 sin(πr/2)/(πr)          for odd r,
+        =−4 cos(πr/2)/(πr)         for even r.
+
+For the odd formula, integrate twice over the positive half of the
+square wave and use that the integral of cos(rx) on the whole circle
+is zero. For the even formula, G_r equals −1 on the two intervals of
+half-width δ centered at π/2 and 3π/2 and equals 1 elsewhere. The
+two interval integrals coincide and sin(rδ)=1. A single square-wave
+bit has no even Fourier coefficient, since shifting its input by π
+negates it. In particular given one chosen offset and one bit, the
+mean of an arbitrary reported value is the sum of an offset-dependent
+constant and a multiple of that bit. The nonconstant dependence on
+θ stays odd under θ↦θ+π, so even phase quadratures over all θ require
+a different observation. The two calls above suffice.
+
+Given U make a fresh binary rounding bit with conditional mean
+cos(rU) for the real quadrature or −sin(rU) for the imaginary one.
+Multiply it by G_r(θ+U). The constant term integrates to zero and
+translation under the uniform offset gives respective means
+κ_r cos(rθ) and κ_r sin(rθ). This is a statistical observation of each
+phase p^r using at most two ordinary marked gate calls, with no direct
+evaluation of the retained height. Within a shot the two even-r
+settings share the same uniform offset, as well as the mark.
+
+Use this bit in the geometric product in place of the phase copy
+measurement and divide the calibrated result by κ_r. Conditional
+unbiasedness then gives the sharp-height Landau coefficient for p^r.
+The second moment is at most 4/(c²κ_r²), so for a fixed prime power
+the same height and path scaling applies. The gate's retained-address
+interface only covers primes assigned to its programmed positions,
+and the stated translated-offset operation is an explicit input.
+
+Sensitivity to logged offset error
+
+Suppose the address bits are exact but the logged offset in each of
+the ordinary first-harmonic calls differs from the true offset by at
+most δ on the circle. The total phase error of the weighted record W_r
+is at most rδ for either parity, because its exponents sum to r.
+After normalizing by β_r, the conditional absolute bias is at most
+rδ/|β_r|. This permits quadratic growth in r for record-dependent errors.
+For one common constant offset error e, the normalized conditional
+mean is instead multiplied by exp(−ir e), and its bias is at most r|e|.
+
+The quadratic growth under arbitrary record-dependent error is sharp
+in its order. Write W_r=S exp(−iΦ), with S the one sign or the product of
+both signs and Φ the weighted sum of actual offsets. Perturb all logged
+offsets in the record by δ times the sign of S cos Φ. The imaginary
+part of the unnormalized conditional mean changes by
+−rδ E|cos Φ| with remainder at most (rδ)²/2. For the ordinary density,
+Φ is uniform modulo π. In fact U has constant density modulo π, and
+the integer multiple of U in at least one independently sampled term
+still has that law. Thus E|cos Φ|=2/π. The normalized imaginary bias
+has magnitude at least [(2/π)rδ−(rδ)²/2]/|β_r|. This bound concerns
+the accuracy of the retained offset values in the phase readout.
