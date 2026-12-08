@@ -1,0 +1,131 @@
+Fixed observers and the native signed axial histories
+
+The signed axial schedule in Experiments #2247 matches both coordinates
+in span(1,i) as functions of time and preserves the complete terminal
+Spin(4) frame. Here the full normal paths are compared before they are
+projected. The phase module consists of separate spin factors, one for
+each guarded closed slot, and uses a joint signed path readout.
+
+For one native pulse write the full coefficient vectors
+
+    x, B=U x-x V, T=-U x V,
+
+where U,V are the imaginary sign triples and q(theta) equals
+c^2 x+cs B/sqrt(3)+s^2 T/3. Start with a unit Hurwitz normal x.
+In its frame, x^(-1)B=u-v=2d and x^(-1)T=-uv=1+2e in the
+notation of the interior observer theorem from #2247. Here d is
+a coordinate unit and e lies in its perpendicular plane with
+two coordinates of absolute value one. The Gram matrix of
+(x,B,T) is consequently
+
+    [ 1  0  1 ]
+    [ 0  4  0 ]
+    [ 1  0  9 ].
+
+For two pulses whose signed axial coefficients match, the Gram
+matrix of their three transverse coefficients also matches,
+by subtracting the axial Gram matrix. The linear map sending
+the reference transverse list to the signal transverse list
+is well defined on the span, since its kernel is detected by
+the common Gram matrix. It is an isometry and extends to an
+orthogonal map of span(j,k). Its extension by the identity on
+span(1,i) sends the entire reference pulse to the signal pulse.
+If the transverse coefficient list spans its plane, the
+extension is unique. This matches the full normal curves on
+each pulse with a possibly different observation angle.
+
+A single fixed observer across the closed slots gives a
+strictly stronger constraint. Suppose F is a linear isometry
+of the full real quaternion space that fixes span(1,i)
+pointwise and sends the reference path to the signal path
+at common time throughout every pulse. Both first pulses
+start at 1. With a guarded pulse from 1 its interior normal
+has the imaginary form f d+g e, with f>g>0. The equality
+for all times gives F(d_ref)=d_signal and F(e_ref)=e_signal.
+If d is transverse, the restriction of F to span(j,k) sends
+a coordinate axis to one of its coordinate axes, so it is a
+signed permutation. Otherwise d is parallel to i and F sends
+one transverse diagonal to another. Every orthogonal map of
+that plane sending one of the four signed unit diagonals to
+another is a rotation by a multiple of pi/2 or a reflection
+with that rotation. This too is a signed permutation.
+
+On the imaginary three-space an orientation-preserving F
+preserves cross products and extends as a quaternion
+automorphism. An orientation-reversing F reverses cross
+products and extends as an anti-automorphism. In the first
+case it transports each literal gate (L,R) to (F(L),F(R)).
+In the second case the transported gate is (F(R^(-1)),
+F(L^(-1))). The formulas apply to the independently
+interpolated rotors at all pulse times. They are among the
+64 literal gates because F is a signed permutation and both
+new rotors retain real part 1/2. Uniqueness of a guarded
+gate from the start and a strict interior normal identifies
+each transported gate with the signal gate.
+
+For a closed slot at 1 the reference pair is (u,u) with u in
+Q8. The signal factor is F(u) in the automorphism case and
+F(u^(-1)) in the anti-automorphism case. The latter expression
+also applies to the full word since the composition of the
+inverse and F preserves the order of multiplication.
+In Q8/{±1} the axes j,k are either preserved or interchanged
+and i is preserved. Therefore each relative spin factor is
+in the group {±1,±i}: interchanging j,k yields the class of i,
+and preserving the axis yields the central class. If the
+two complete vector frames agree, the relative classes in
+that abelian quotient multiply to the identity, so the number
+of i classes is even. Each i-class factor has purely imaginary
+spin expectation and each central factor is real. The
+conditioned tensor product of independent probe gains is real.
+This conclusion also holds for the expectation of the joint
+product on an arbitrary state of the mounted registers,
+since the tensor product of an even number of skew-Hermitian
+quaternion spin actions and central factors is Hermitian.
+
+The obstruction also holds if the fixed observer may rotate
+the axial plane. Since both paths start at 1, any such F fixes
+1 and acts orthogonally on its three imaginary coordinates.
+The first pulse determines a signed coordinate d and a
+transverse signed diagonal e from two independent time
+coefficients. Mapping these two data forces F to be a signed
+permutation of all three imaginary axes. Indeed the two
+perpendicular planes are identified by the two d axes, and an
+orthogonal map of such planes taking one diagonal to a diagonal
+is a signed permutation in their coordinate bases.
+
+If F^(-1)i=-i, equality of the signed axial histories would
+force the i coordinate of the reference first pulse to vanish
+identically. During its strict interior all three imaginary
+coordinates are nonzero. This excludes that case. If F^(-1)i
+is another signed axis, put n=i-F^(-1)i. Equality of the
+signed axial histories forces every reference pulse to lie
+in the same hyperplane H=n^perp. Its coefficients (x,B,T)
+are independent by the displayed Gram matrix. The independent
+scalar functions c^2,cs,s^2 show that the pulse vectors span
+H. The infinitesimal generator K(q)=(Uq-qV)/sqrt(3) sends
+every pulse vector into H because it is its derivative with
+respect to theta. Thus K preserves H. Skew symmetry and
+dimension one of H^perp imply K(n)=0. Every reference gate
+therefore fixes n, and the entire reference word fixes n.
+
+For a closed slot the diagonal factor u belongs to Q8 and
+commutes with n. The vector n has exactly two nonzero
+imaginary coordinates, so only the two central Q8 factors
+commute with it. Every reference slot is central, and the
+transported signal slot is central as well. Its gain is
+real. Together with the case F^(-1)i=i, this proves the
+obstruction for any one fixed orthogonal observer of the
+full normal paths with equality of the signed axial histories.
+
+The explicit ten-pulse words from #2247 return the same full
+frame and give a nonzero imaginary gain with aligned spins.
+They admit a separate full-curve matching on every pulse.
+A two-dimensional signed projection can agree globally while
+successive full records require different transformations.
+For this exact ten-pulse pair, the replay finds that five
+observer changes are both necessary and sufficient. For each
+rank-two transverse coefficient list it checks the unique
+observer and for each rank-one list it verifies both extensions,
+since all the rank-one lines are coordinate lines or diagonals.
+The minimum counts observer changes at native joins and uses
+linear orthogonal observers fixing the common axial plane.
