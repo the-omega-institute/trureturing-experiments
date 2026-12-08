@@ -2833,3 +2833,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-compiled-waist-actuator-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-compiled-waist-actuator-replay.py)
+
+## 静态腰部转动的标量 FRACTRAN 控制
+
+逐步复算 167 条标量分数在全部 128 个地址和分支输入下的准备与周期执行。
+
+- [证明](replay/orthogonal-native-waist-register-fractran-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-register-fractran-replay.py)
