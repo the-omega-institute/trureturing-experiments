@@ -1,0 +1,126 @@
+Effective finite intersections with fixed rational first-control relations
+
+Use the 32 representative marked four-versus-four components in
+waist-four-four-global-finiteness-en.txt. The main factor of each
+elimination occurs once. Its generic common factor in the eliminated
+control is linear, as follows from the Sylvester rank at that factor.
+Thus the marked function field agrees with either retained projection
+field. The checked forward and reverse bidegrees in
+waist-four-four-global-finiteness.log are (48,52) in 24 components
+and (48,50) in eight, with the same second degree in both directions
+in each row. On the smooth projective marked normalization C this gives
+
+    deg(t:C→P¹) = deg(s:C→P¹) = D,  D∈{50,52}.
+
+At a sign-labelled Gaussian point in the class where t is the shared
+control, use the local parameter ξ=t−σi on C. The verified weighted
+reset and phase expansion in waist-four-four-two-control-contact-en.txt
+gives s=α₀+ξ²Y(ξ) with Y(0)≠0. In particular the local ramification
+orders are one for t and two for s at the same point.
+
+Let f∈Q(x) be fixed. If s=f(t) were an identity in the marked function
+field, then the degrees would give D=(deg f)D. The control is
+nonconstant, so deg f=1. A projective Möbius map has local order one
+at every point. The Gaussian point's two different orders exclude
+this identity. The same argument applies with the roles reversed,
+using either the same local orders for the inverse of a Möbius map or
+the reverse shared-control chart.
+
+For degree d=deg f, the graph equation is a bihomogeneous section
+of O(d,1) on P¹×P¹. Pull it back along (t,s) to C. Its degree is
+dD+D and it is nonzero by the preceding argument. Its zero divisor
+therefore contains at most D(d+1) geometric points, even counting
+possible poles in the graph projectively. A constant f has the same
+bound with d=0. For a fixed family of 32 representative relations
+of degree at most d, this gives at most 1648(d+1) points on the
+marked normalizations before the rationality and signed clock tests.
+
+For effective enumeration, adjoin the homogenized graph equation to
+the pinned reset and phase equations and eliminate on affine charts
+of the marked normalization. The generic reconstruction of the
+eliminated control is a known rational function from the Sylvester
+matrix. Its poles or any vanishing leading coefficients occur at
+finitely many effective transport values. At each such value the
+two main projected equations give finite control fibres, recovered
+by exact factorization. The established auxiliary-factor exceptions
+are handled by their fixed-transport tests. Pulling back a fixed
+relation through reciprocal coordinate changes preserves its degree.
+
+The argument gives an effective bound for every fixed rational
+control graph, including graphs of arbitrary degree. For the open
+unequal-first 4+4 problem, an unrestricted pair of controls ranges
+over graphs with unbounded coefficients and degree.
+
+There is a related bound for implicit control relations. Let Z be
+the irreducible image of (t,s) in P¹×P¹ and e the degree of C→Z
+on function fields. Both coordinate maps of the normalization of Z
+have degree D/e, so Z has equal bidegrees n=D/e, with n dividing D.
+The contact calculation in waist-four-four-two-control-contact-en.txt
+gives finite order for every nonzero rational form of bidegree at
+most (2,2) on the marked component. Thus n≥4 if D=52 and n≥5 if D=50.
+This uses the rational defining equation of the image Z. The image
+is geometrically irreducible since C is geometrically irreducible.
+
+Any fixed rational bihomogeneous equation of bidegree (a,b) with
+min(a,b)≤3 therefore restricts to a nonzero section on every marked
+component. Its zero divisor has degree D(a+b), giving an effective
+enumeration of that slice by the same elimination procedure. In the
+eight degree-50 components this also holds for min(a,b)≤4.
+
+The degree-six transport dependence of the phase factor sharpens
+this further. On the affine control image write P(t,s)=0 for its
+irreducible equation. The function field of C is generated over
+Q(Z) by τ. The marked phase factor H(t,s,τ) is irreducible over Q
+and has positive τ degree six. It cannot specialize to the zero
+polynomial in Q(Z)[τ]. Otherwise every coefficient would belong to
+the ideal (P), forcing P to divide H despite H's positive τ degree.
+Consequently e=[Q(C):Q(Z)]≤6, and e divides D. The resulting degrees
+are
+
+    D=52: e∈{1,2,4}, n∈{52,26,13};
+    D=50: e∈{1,2,5}, n∈{50,25,10}.
+
+Thus the effective implicit slice result covers min(a,b)≤12 on
+the degree-52 components and min(a,b)≤9 on the degree-50 components.
+This improvement uses the transport degree of the actual irreducible
+phase factor. It applies to arbitrary other bidegree and to reducible
+rational equations by testing each nonzero restriction.
+
+The control image is in fact birational to the marked component.
+Use waist-four-four-control-fibre-rank.py. It certifies rank 13 for
+the 14-column transport Sylvester matrix in all 32 components. At
+one of the verified Gaussian branches for each component, put
+
+    r=σi+ξ,  opposite=α₀+ξ²Y,  τ=i+ξ²K.
+
+Choose the embedding of Q(i) into Q_101 used in the replay. The exact
+weighted identities imply divisibility of the reset by ξ⁴ and of the
+phase by ξ² after substitution. Their scaled equations have an
+integral branch seed and unit Jacobian in (Y,K) over F_101. Setting
+ξ=101 and Hensel lifting gives a point on the certified marked branch
+with (Y,K) determined modulo 101^28. Specialize the original reset
+and phase coefficients as polynomials in τ using its two controls.
+
+Complete pivoting over Z/101^28Z finds 13 pivots whose product has
+valuation six in 31 rows and eight in one row. Row additions and
+permutations preserve the ideal of 13-row minors. The pivot product
+is nonzero modulo 101^28, so a 13-row minor on the marked branch is
+nonzero. A generic common transport factor of degree e gives at
+least e nullity. Since the known transport already gives one common
+root, the generic common factor is linear and e=1.
+
+Thus the exact control-image bidegree is (D,D), with 24 cases of
+D=52 and eight of D=50. Any rational equation with either degree
+less than D cuts a finite effective slice unless its restriction
+is the zero polynomial on the ambient plane. On an open affine
+chart, recover τ as v₁/v₀ from a kernel vector v of the Sylvester
+matrix, using cofactors of 13 independent rows. The generic vector
+is proportional to (1,τ,…,τ¹³). The cofactors have degree at most
+76 in each first control, since there are at most six reset rows
+of degree eight and at most eight phase rows of degree four, with
+one row removed. The chosen denominator cofactor has at most 152D
+zeros on the marked normalization. Its exceptional control values
+are therefore finite with this explicit per-component bound. At
+such values the original projective transport gcd gives the
+remaining candidates, or one can use the fixed-transport tests for
+the already isolated special fibres.
