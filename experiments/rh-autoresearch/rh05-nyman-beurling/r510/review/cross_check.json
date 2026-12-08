@@ -1,0 +1,31 @@
+{
+  "owner_sha256": "a9e20295e32416aa7cef66eb3dfd7b9f7abb9a796d179f5f6b287d39edf840ac",
+  "owner_corridor_contains_independent_corridor": true,
+  "all_13_exact_source_input_fields_match": true,
+  "owner_endpoint_checks": [
+    {
+      "F_lower": "[-1.0830970893677567176161346664547289538299452858436142120716703286114342593713509e-100 +/- 2.76e-180]",
+      "F_upper": "[-8.2715337502015710067405778003459203470438347420530699346493832438594528895674164e-106 +/- 4.85e-186]",
+      "sign": -1,
+      "margin_lower": "[8.271533750201571006740577800345920347043834742053069935e-106 +/- 3.51e-161]"
+    },
+    {
+      "F_lower": "[8.2703655811554600322188089478376332965109012818911163332784261614871014411663763e-106 +/- 2.85e-186]",
+      "F_upper": "[1.0830970881995876715051601446858764455428947529101540501180689576543518870199025e-100 +/- 2.65e-180]",
+      "sign": 1,
+      "margin_lower": "[8.270365581155460032218808947837633296510901281891116333e-106 +/- 2.79e-161]"
+    }
+  ],
+  "farey_cell_exact_match": true,
+  "nu_K_dstar_C_exact_match": true,
+  "full_loss_and_both_logarithmic_exponents_match": true,
+  "complete_analytic_radius_extra_over_published_upper": "[4.0294832507564454470453070825357892343105035668998e-121 +/- 7.37e-172]",
+  "new_mediant_F_lower": "[-4.170487628209736473865350271744381357739310718980601363636160556868935308988840552800e-101 +/- 2.68e-186]",
+  "new_mediant_F_upper": "[6.660400550130328686585928987024904721356671701108120226381196235412968690195773048259e-101 +/- 3.89e-186]",
+  "new_mediant_F_interval_contains_straddling_window": true,
+  "source_grid_or_parent_sums_repeated": false,
+  "method": "factored exact smooth increment with common lambda eliminated by the independent acquired Csm0; no derivative of Phi or J",
+  "supporting_assertions": 50,
+  "additional_exact_farey_algorithm_assertions": 188,
+  "no_Lean_verification": true
+}
