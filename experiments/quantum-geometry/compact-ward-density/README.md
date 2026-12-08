@@ -859,3 +859,5 @@ The [finite radiation dilation replay](finite-radiation-dilation.md) gives the m
 The [sharp finite return replay](sharp-finite-return.md) gives a two-time realizability criterion, sharp return bounds for every record-space dimension and individual singular-value floors. The tuned three-emitter return scales quadratically, cubically or quartically with spacing for total dimensions seven, eight or nine, respectively.
 
 The [finite-band survival amplitude replay](survival-bandwidth.md) determines the sharp two-hold Markov discrepancy under a calibrated spectral bandwidth, finds the optimal small-rate phase, and constructs finite spectra with matching order of uniform approximation over finite horizons. It applies the bound to the odd and frequency-tuned dark radiation modes.
+
+The [short-window minimax replay](short-window-minimax.md) gives the exact optimum over an entire time window of normalized length at most π. It identifies a symmetric three-slot minimizing spectrum, its one- or two-hold variational certificate and the half-period weak-rate coefficient, with a full-period counterexample to edge optimality.
