@@ -1,5 +1,6 @@
-"""Replay two- and three-rebit obstructions to local tomography of a Klein64 beat."""
+"""Replay fixed-size and arbitrary-size rebit witnesses for a normalized-square beat."""
 
+import argparse
 from fractions import Fraction
 from functools import reduce
 from itertools import product
@@ -104,6 +105,85 @@ def verify_witnesses(states, observable, sites):
     print(f"  c = 0 gives identical states. c = 1/2 gives {half[0]}, {half[1]} and gap {half[1] - half[0]}.")
 
 
+def flat_rank_two_state(sites):
+    # Real and imaginary parts of the unnormalized tensor power of (1, i).
+    real, imaginary = (1,), (0,)
+    for _ in range(sites):
+        real, imaginary = real + tuple(-value for value in imaginary), imaginary + real
+    dimension = len(real)
+    density = tuple(
+        tuple(Fraction(a * b + u * v, dimension) for b, v in zip(real, imaginary, strict=True))
+        for a, u in zip(real, imaginary, strict=True)
+    )
+    verify_projector(scale(2, density))
+    assert trace(density) == 1
+    assert trace(multiply(density, density)) == Fraction(1, 2)
+    return density
+
+
+def symmetric_expectation(state, observable):
+    return sum(
+        sum(a * b for a, b in zip(row, test_row, strict=True))
+        for row, test_row in zip(state, observable, strict=True)
+    )
+
+
+def verify_output_disks():
+    rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
+    rotation_transpose = tuple(zip(*rotation, strict=True))
+    assert multiply(rotation, rotation_transpose) == IDENTITY
+    positive_sector = projection(IDENTITY, Z)
+    negative_sector = projection(IDENTITY, Z, -1)
+    retentions = (Fraction(0), Fraction(1, 2), Fraction(1), Fraction(-2, 3))
+    mixtures = (Fraction(1, 2), Fraction(1))
+
+    for sites in range(2, 6):
+        identity_block = reduce(tensor, (IDENTITY,) * (sites - 1))
+        block_size = len(identity_block)
+        mixed_block = scale(Fraction(1, block_size), identity_block)
+        mixed = tensor(mixed_block, scale(Fraction(1, 2), IDENTITY))
+        purest_block = flat_rank_two_state(sites - 1)
+        endpoint = scale(
+            Fraction(1, 2),
+            add(tensor(purest_block, positive_sector), tensor(mixed_block, negative_sector)),
+        )
+        local_rotation = tensor(identity_block, rotation)
+        local_transpose = tensor(identity_block, rotation_transpose)
+        local_flip = tensor(identity_block, X)
+        negative = multiply(multiply(local_flip, endpoint), local_flip)
+        tilted = multiply(multiply(local_rotation, endpoint), local_transpose)
+        witnesses = (endpoint, negative, tilted)
+        axes = ((0, 1), (0, -1), (Fraction(24, 25), Fraction(-7, 25)))
+        readouts = (tensor(identity_block, X), tensor(identity_block, Z))
+
+        for factors in product((IDENTITY, X, Z), repeat=sites):
+            word = reduce(tensor, factors)
+            expected = symmetric_expectation(mixed, word)
+            assert all(symmetric_expectation(state, word) == expected for state in witnesses)
+
+        checked_vectors = 0
+        for state, axis in zip(witnesses, axes, strict=True):
+            for weight in mixtures:
+                interior = add(scale(weight, state), scale(1 - weight, mixed))
+                assert trace(interior) == 1
+                for retention in retentions:
+                    radius_term = (retention * weight)**2 * (block_size - 2)
+                    radius = radius_term / (4 + radius_term)
+                    output = next_frame(interior, retention)
+                    actual = tuple(symmetric_expectation(output, readout) for readout in readouts)
+                    assert actual == tuple(radius * component for component in axis)
+                    if retention == 0:
+                        assert output == mixed
+                    if sites == 3 and retention == Fraction(1, 2) and weight == 1:
+                        assert radius == Fraction(1, 9)
+                    checked_vectors += 1
+
+        half_term = Fraction(block_size - 2, 4)
+        half_radius = half_term / (4 + half_term)
+        print(f"{sites} rebits | {3**sites} input moments per witness | {checked_vectors} exact output vectors")
+        print(f"  c = 1/2 gives diameter {2 * half_radius}.")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -137,4 +217,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
+    if parser.parse_args().output_disk:
+        verify_output_disks()
+    else:
+        main()
