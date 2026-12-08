@@ -2637,3 +2637,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-spin-copy-threshold-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-spin-copy-threshold-replay.py)
+
+## 保持共同标架返回的带符号相位
+
+给出每臂十个脉冲的等时钟构造。两臂均以恒等 Spin(4) 因子返回共同标架，三个独立自旋因子仍给出带符号虚部。
+
+- [证明](replay/orthogonal-three-axis-common-frame-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-three-axis-common-frame-replay.py)
