@@ -937,8 +937,68 @@ def certify_biased_bell_calibration_obstruction():
           f"{len(near_counts)} denominator-1200 controls with optimum {optimum_gap}")
 
 
+def certify_bell_gap_with_off_axis_weight():
+    """Replay a CPTP counterexample to retaining the rotation-family gap after support expands."""
+    bell = singlet_labelled_bell()
+    identity = PAULI[0]
+    controls = ((5, 3, 0, 0), (0, 0, 0, 0), (5, 5, 5, 5), (3, 3, 0, 0), (0, 5, 4, 3))
+    complement = {0: 5, 3: 4, 4: 3, 5: 0}
+    for axis in range(1, 4):
+        other_axes = tuple(i for i in range(1, 4) if i != axis)
+        order = (0, axis, *other_axes)
+        left_axis = tensor(PAULI[axis], identity)
+        for amplitudes in controls:
+            flip = dict(zip(order, amplitudes))
+            stay = {i: complement[f] for i, f in flip.items()}
+            # Each Bell matrix has trace 4. Each Kraus numerator therefore uses denominator 20.
+            stay_matrix = matrix_sum(*((stay[i], bell[i]) for i in range(4)))
+            flip_matrix = matmul(left_axis, matrix_sum(*((flip[i], bell[i]) for i in range(4))))
+            kraus = ((Q(1, 400), stay_matrix), (Q(1, 400), flip_matrix))
+            assert_trace_preserving(kraus)
+
+            transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                               for probe in bell)
+            for i, row in enumerate(transition):
+                assert row == tuple(Q(stay[i] ** 2, 25) if j == i
+                                    else Q(flip[i] ** 2, 25) if j == (i ^ axis)
+                                    else 0 for j in range(4))
+
+            laws = []
+            for side in (0, 1):
+                diagonal = []
+                for pauli in PAULI[1:]:
+                    observable = tensor(pauli, identity) if side == 0 else tensor(identity, pauli)
+                    outcomes = []
+                    for sign in (1, -1):
+                        probe = matrix_sum((1, identity), (sign, pauli))
+                        prepared = tensor(probe, identity) if side == 0 else tensor(identity, probe)
+                        outcomes.append(sign * weighted_trace(kraus, prepared, observable, 4))
+                    diagonal.append(sum(outcomes) / 2)
+                laws.append(tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
+                                  for character in PAULI_SIGNS))
+
+            left, right = laws
+            union_bound = 2 - left[0] - right[0]
+            flip_cost = Q(sum(f ** 2 for f in flip.values()), 100)
+            flip_cost += Q(sum((flip[i] - flip[j]) ** 2 for i, j in ((0, axis), other_axes)), 200)
+            stay_cost = Q(sum(z ** 2 for z in stay.values()), 50) - Q(sum(stay.values()) ** 2, 200)
+            assert union_bound == flip_cost + stay_cost
+
+            if amplitudes == (5, 3, 0, 0):
+                assert tuple(left[i] for i in order) == (Q(13, 20), Q(1, 4), Q(1, 20), Q(1, 20))
+                assert left == right
+                assert bell_xor_law(transition, (1, 0, 0, 0))[axis] == 1
+                sharp_bound = sum(min(left[i], right[i ^ axis]) for i in range(4))
+                assert 1 - union_bound == Q(3, 10) > Q(1, 4)
+                assert 1 - sharp_bound == Q(2, 5)
+
+    print(f"Off-axis calibration gap: {3 * len(controls)} exact channels, all three axes, "
+          "singlet-input excess 3/10 over the union bound and 2/5 over the sharp XOR bound")
+
+
 def main():
     certify_biased_bell_calibration_obstruction()
+    certify_bell_gap_with_off_axis_weight()
     certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
