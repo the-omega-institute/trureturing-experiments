@@ -1,0 +1,33 @@
+{
+  "scope": "written conditional mathematics; supporting directed arithmetic only",
+  "input_sha256": "3f704b250f2121284a638d04835a6250ca0198bae499943caf9afaa6a3bd7008",
+  "source_sha256": "181892620d4b50570a84794f9a79f8bb4aa67a8751b83cec0aac2fe9e5fef13d",
+  "F": "[-6.36624074150067219e-82 +/- 2.89e-100]",
+  "E": "[-1.979654365982307371e+3877 +/- 4.27e+3858]",
+  "F_sign": -1,
+  "original_cubic_window": "[6.3087851645215287740980332754492158634035552273147e-4070 +/- 1.03e-4120]",
+  "F_over_original_window": "[-1.009107233085420965e+3988 +/- 3.25e+3969]",
+  "log10_negative_graph_depth_lower": "[3877.2965893720546124564809670104920919308554046259 +/- 1.81e-47]",
+  "log10_Lambda": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+  "log10_log_depth_cap_margin": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+  "strict_original_straddling_exclusion": true,
+  "strict_original_depth_exclusion": true,
+  "root_segment_strip_excludes_straddling_without_cusp": true,
+  "root_segment_range_width": "[0.41123351671205660911810379166150630 +/- 2.70e-36]",
+  "original_height_unchanged": true,
+  "same_side_pairs_excluded": false,
+  "irrational_roots_all_excluded": false,
+  "uniqueness_claimed": false,
+  "Lean_verification_claimed": false,
+  "all_original_error_terms_retained": true,
+  "supporting_assertions": 32,
+  "condition": "|F(y)-(Csm(y)-J(y,a(y)))|<=Esm(y), original fixed height and chart",
+  "independent_input_fields_agree": true,
+  "independent_smooth_and_complete_source_overlap": true,
+  "both_acquisitions_exclude_straddling": true,
+  "independent_F_using_owner_smooth": "[-6.366240741500672188e-82 +/- 5.48e-101]",
+  "common_outward_F_bracket": [
+    "-6.36624074150067220e-82",
+    "-6.36624074150067217e-82"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "conditional_F": "[-6.366240741500672188e-82 +/- 5.48e-101]",
+  "conditional_E": "[-1.979654365982307371e+3877 +/- 3.02e+3858]",
+  "complete_source": "[-0.0712928976663466697853883515602351137014905824497443229953625224925119771625811813003263659893603782 +/- 8.42e-101]",
+  "source_analytic_radius": "[5.1124440882728682931e-101 +/- 6.12e-122]",
+  "source_original_arithmetic_radius": "[2.0331283500523336349e-561 +/- 1.63e-581]",
+  "source_serialized_arithmetic_radius": "[3.030000008971642870792247968511178248716e-102 +/- 1.37e-142]",
+  "finite_serialization_contains_original_radius": true,
+  "source_four_analytic_errors": {
+    "discretization": "[4.8101383236392648568e-120 +/- 5.39e-141]",
+    "left": "[3.7475413291934164232e-101 +/- 1.81e-121]",
+    "right": "[2.7117633794416372645e-103 +/- 2.31e-123]",
+    "source": "[1.3377851252850354968e-101 +/- 2.07e-122]"
+  },
+  "pair_window": "[6.308785164521528774098033275449215863404e-4070 +/- 4.45e-4110]",
+  "strict_sign": -1,
+  "necessary_straddling_window_excluded": true,
+  "root_segment_strip_excluded": true,
+  "root_segment_strip_bound": "[0.4112335167120566091181037916615062973047 +/- 3.75e-41]",
+  "root_segment_strip_hypotheses": "same actual g, Phi in [mPhi,MPhi], g'=A+B*(g-Phi), A>Astar>B0*(MPhi-mPhi), 0<B<B0, two actual endpoint zeros",
+  "barrier_derivatives": [
+    "(m*(g-mPhi))'=m*(A-B*(Phi-mPhi))",
+    "(m*(g-MPhi))'=m*(A+B*(MPhi-Phi))"
+  ],
+  "barrier_algebra_checks": 180,
+  "depth_cap_excluded_given_original_Lambda_gt_one": true,
+  "log10_abs_E": "[3877.2965893720546124565 +/- 7.82e-20]",
+  "F_over_cubic_window": "[-1.009107233085420965e+3988 +/- 2.61e+3969]",
+  "condition": "|F(y)-(Csm-J)|<=Esm, unchanged complete physical Green supplier",
+  "uniqueness_claimed": false,
+  "Lean_verification_claimed": false,
+  "assertions": 185
+}
