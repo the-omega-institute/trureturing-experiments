@@ -2,8 +2,11 @@
 
 from argparse import ArgumentParser
 from fractions import Fraction
+from functools import cache
 from itertools import combinations, combinations_with_replacement, product
+from math import lcm
 from pathlib import Path
+from random import Random
 from runpy import run_path
 
 
@@ -455,6 +458,7 @@ def check_joint_character_readout():
     check_cyclic_readout_calibration(signs, extra)
     check_cyclic_fixed_law_diameter(signs, extra)
     check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients)
+    check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, invert_coefficients)
     check_cyclic_pattern_mass(signs, extra)
 
 
@@ -923,6 +927,155 @@ def check_uniform_cycle_tolerance():
     assert nearest(extreme) == (Fraction(2, 3), tuple(value / 3 for value in extreme))
     print(f"uniform cyclic Pauli tolerance: {len(grid) ** 3} exact records, "
           f"{exterior_count} exterior, sharp extreme radius 2/3")
+
+
+def cycle_dot(left, right):
+    return sum(a * b for a, b in zip(left, right))
+
+
+@cache
+def cycle_plane_intersections(normals):
+    def cross(left, right):
+        a, b, c = left
+        d, e, f = right
+        return b * f - c * e, c * d - a * f, a * e - b * d
+
+    intersections = []
+    for indices in combinations(range(len(normals)), 3):
+        a, b, c = (normals[i] for i in indices)
+        cofactors = cross(b, c), cross(c, a), cross(a, b)
+        determinant = cycle_dot(a, cofactors[0])
+        if determinant:
+            sign = 1 if determinant > 0 else -1
+            intersections.append((indices, tuple(zip(*cofactors)), sign, abs(determinant)))
+    return intersections
+
+
+def cycle_box_vertex(halfspaces, measured, radius):
+    """Find a feasible point by exact intersection of independent boundary planes."""
+    planes = {}
+    for sign, axis in product((1, -1), range(3)):
+        normal = tuple(sign * (k == axis) for k in range(3))
+        bound = sign * measured[axis] - radius
+        planes[normal] = max(bound, halfspaces.get(normal, bound))
+    for normal, bound in halfspaces.items():
+        planes.setdefault(normal, bound)
+    if all(cycle_dot(normal, measured) >= bound for normal, bound in planes.items()):
+        return measured
+
+    denominator = lcm(*(bound.denominator for bound in planes.values()))
+    integer_bounds = tuple(int(denominator * bound) for bound in planes.values())
+    normals = tuple(planes)
+    for indices, cofactors, sign, determinant in cycle_plane_intersections(normals):
+        bounds = tuple(integer_bounds[i] for i in indices)
+        numerator = tuple(sign * cycle_dot(bounds, row) for row in cofactors)
+        if all(cycle_dot(normal, numerator) >= determinant * bound
+               for normal, bound in zip(normals, integer_bounds)):
+            return tuple(Fraction(value, determinant * denominator) for value in numerator)
+    return None
+
+
+def check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, invert_coefficients):
+    """Check single and paired certificates against an independent primal box search."""
+    def probability_table(*rows):
+        weights = sum(rows, ())
+        total = sum(weights)
+        return tuple(Fraction(value, total) for value in weights)
+
+    strict_examples = (
+        (probability_table((1, 0, 2, 1), (2, 0, 1, 4), (2, 1, 0, 0), (1, 0, 0, 0)),
+         (Fraction(2, 5), Fraction(2, 3)), tuple(Fraction(value, 15) for value in (-1, -5, -1))),
+        (probability_table((16, 0, 36, 16), (36, 0, 12, 68), (28, 20, 4, 0), (20, 0, 0, 0)),
+         (Fraction(3, 8), Fraction(9, 16)), tuple(Fraction(value, 16) for value in (-1, -7, -1))),
+    )
+    uniform = (Fraction(1, 16),) * 16
+    concentrated = (Fraction(1),) + (Fraction(0),) * 15
+    boundary = probability_table((0, 1, 1, 0), (0, 0, 0, 0), (0, 0, 0, 0), (1, 0, 0, 0))
+    rng = Random(8453)
+    samples = [uniform, concentrated, boundary, *(table for table, _, _ in strict_examples)]
+    samples.extend(probability_table(tuple(rng.randrange(10) for _ in range(16))) for _ in range(8))
+    forward_controls = {}
+    checked = smaller_boxes = improved = 0
+    for direction, selected in enumerate(((0, 3, 4), (1, 5, 2))):
+        observed_keys = tuple(extra[k] for k in selected)
+        observed = tuple(signs[key] for key in observed_keys)
+        cell_patterns = tuple(zip(*observed))
+        reverse = (1, 5, 2) if direction == 0 else (0, 3, 4)
+        hidden_patterns = tuple(zip(*(signs[extra[k]] for k in reverse)))
+        blocks = tuple(tuple(i for i, pattern in enumerate(hidden_patterns) if pattern == hidden)
+                       for hidden in CHARACTERS)
+        assert all({cell_patterns[i] for i in block} == set(CHARACTERS) for block in blocks)
+        strict_in_direction = 0
+        for base in samples:
+            calibration = marginals(base)
+            coefficients = law_coefficients(calibration)
+            offsets = invert_coefficients(coefficients)
+            halfspaces = {}
+            for selection in product(*blocks):
+                normal = tuple(map(sum, zip(*(cell_patterns[i] for i in selection))))
+                bound = -16 * sum(offsets[i] for i in selection)
+                halfspaces[normal] = max(bound, halfspaces.get(normal, bound))
+            assert len(halfspaces) == 35 and halfspaces.pop((0, 0, 0)) <= 0
+
+            combined = {}
+            for (a, b), (c, d) in combinations(halfspaces.items(), 2):
+                for ai, ci in zip(a, c):
+                    if ai * ci >= 0:
+                        continue
+                    normal = tuple(abs(ci) * aj + abs(ai) * cj for aj, cj in zip(a, c))
+                    bound = abs(ci) * b + abs(ai) * d
+                    if any(normal):
+                        combined[normal] = max(bound, combined.get(normal, bound))
+                    else:
+                        assert bound <= 0
+
+            measurements = (
+                tuple(cycle_dot(base, signs_for_axis) for signs_for_axis in observed),
+                (0, -1, 0), (1, 1, -1), (-1, 1, 1),
+                tuple(Fraction(rng.randrange(-8, 9), 8) for _ in range(3)),
+            )
+            for readings in measurements:
+                measured = tuple(map(Fraction, readings))
+
+                def violation(normal, bound):
+                    return (bound - cycle_dot(normal, measured)) / sum(map(abs, normal))
+
+                single = max(Fraction(0), *(violation(a, b) for a, b in halfspaces.items()))
+                radius = max(single, *(violation(a, b) for a, b in combined.items()))
+                vertex = cycle_box_vertex(halfspaces, measured, radius)
+                assert vertex is not None
+                assert max(abs(a - b) for a, b in zip(vertex, measured)) == radius
+                if radius:
+                    assert cycle_box_vertex(halfspaces, measured, radius * Fraction(99, 100)) is None
+                    smaller_boxes += 1
+
+                signed = invert_coefficients(coefficients | dict(zip(observed_keys, vertex)))
+                minima = [min(signed[i] for i in block) for block in blocks]
+                assert sum(minima) >= 0
+                table = list(signed)
+                for block, minimum in zip(blocks, minima):
+                    for i in block:
+                        table[i] -= minimum
+                for i in blocks[0]:
+                    table[i] += sum(minima)
+                assert min(table) >= 0 and marginals(table) == calibration
+                assert tuple(cycle_dot(table, signs_for_axis) for signs_for_axis in observed) == vertex
+                if direction == 0 and measured == (0, -1, 0):
+                    forward_controls[base] = single, radius
+                checked += 1
+                strict_in_direction += radius > single
+        assert strict_in_direction > 0
+        improved += strict_in_direction
+
+    for base, expected, witness in strict_examples:
+        assert forward_controls[base] == expected
+        assert tuple(cycle_dot(base, signs[extra[k]]) for k in (0, 3, 4)) == witness
+        assert max(abs(a - b) for a, b in zip(witness, (0, -1, 0))) == expected[1]
+    print(f"nonuniform cyclic Pauli tolerance: {checked} exact attaining tables, "
+          f"{smaller_boxes} smaller boxes infeasible, {improved} strict paired improvements")
+    controls = ", ".join(f"{single} to {radius}" for single, radius in
+                         (forward_controls[base] for base, _, _ in strict_examples))
+    print(f"nonuniform cyclic Pauli necessity controls: {controls}")
 
 
 def check_cyclic_pattern_mass(signs, extra):
