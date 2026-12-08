@@ -2587,3 +2587,10 @@ python3 ch39-heldout-schur-threshold.py
 - [八弧与六弧自旋提升及整除守卫复算](replay/orthogonal-half-literal-spin-return-replay.py)
 
 两个复算脚本使用 Python 3 标准库。
+
+## 共同复增益的校准
+
+在同一个标记态上，原生地址 30030 和 3003 给出重叠 z/2 与 1/2。共用载体重叠时，等钟中心符号抵消共同偏置，反变量估计无偏恢复该零点的相位。已知增益下界时，期望读出次数具有最优的平方倒数阶。
+
+- [原生校准、无偏估计与 Landau 读出](replay/orthogonal-central-gain-calibration-proof.txt)
+- [原生门和反变量恒等式的精确复算](replay/orthogonal-central-gain-calibration-replay.py)，使用 Python 3 标准库。
