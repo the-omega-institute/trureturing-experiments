@@ -1,0 +1,38 @@
+{
+  "owner_sha256": "fa6b6be06a3dc2609b2b92df3f39ba63b7bc1acc70520ceaa7b2bdc9661167f7",
+  "owner_corridor_contains_independent_corridor": true,
+  "all_13_exact_source_input_fields_match": true,
+  "owner_endpoint_checks": [
+    {
+      "F_lower": "[-4.7759965397032262432152806309116731246155509998726296674874747967210779127930327e-197 +/- 3.99e-277]",
+      "F_upper": "[-3.6476240101369848508668526634472854262483747349251516510276709320159798252316962e-202 +/- 2.05e-282]",
+      "sign": -1,
+      "margin_lower": "[3.647624010136984850866852663447285426248374734925151651e-202 +/- 2.77e-258]"
+    },
+    {
+      "F_lower": "[3.6475387302273524269591983954333891612166338537072049787118279446956223880243032e-202 +/- 1.13e-283]",
+      "F_upper": "[4.7759965388504271468910415543689929856529006824638174880207516382912047092186607e-197 +/- 3.41e-277]",
+      "sign": 1,
+      "margin_lower": "[3.647538730227352426959198395433389161216633853707204979e-202 +/- 2.89e-257]"
+    }
+  ],
+  "farey_cell_exact_match": true,
+  "nu_K_dstar_C_exact_match": true,
+  "full_loss_and_both_logarithmic_exponents_match": true,
+  "owner_and_independent_outward_intervals_are_distinct": true,
+  "owner_C": "35966245087091350295871511369281155091018828336250282961140074829135717851492096952725789850813",
+  "independent_C": "35966287372472635267808516084852607203033534778474750814678958634915495181981433083567352828812",
+  "different_C_explained_by_different_outward_left_endpoints": true,
+  "same_Farey_walls_and_mediant_despite_distinct_enclosures": true,
+  "complete_analytic_radius_extra_over_published_upper": "0",
+  "new_mediant_F_lower": "[-4.511093501021265383445686749707937189032253205796168454360335300025660923191137331409e-197 +/- 1.84e-282]",
+  "new_mediant_F_upper": "[2.648665624418594899210852126771014627290353103291119616106292199860968298036430914977e-198 +/- 2.22e-283]",
+  "new_mediant_F_interval_contains_straddling_window": true,
+  "source_grid_or_parent_sums_repeated": false,
+  "method": "factored exact smooth increment with common lambda eliminated by the independent acquired Csm0; no derivative of Phi or J",
+  "supporting_assertions": 73,
+  "additional_exact_farey_algorithm_assertions": 402,
+  "no_Lean_verification": true,
+  "physical_argument_positive_strictly_decreasing": true,
+  "conditional_IVT_existence_written_proof_reviewed": true
+}
