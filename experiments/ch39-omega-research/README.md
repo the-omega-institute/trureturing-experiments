@@ -2466,3 +2466,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [隐藏位下界、槽数和末端读数](replay/native-hidden-address-bit-proof.txt)
 - [矩阵和偏移滤波复算](replay/native-hidden-address-bit-replay.py)，使用 Python 3 和 SymPy。
+
+## 原生坐标端点与法向闭路读出
+
+用两步纯左门词和普通四元数坐标基实现三元相位的双侧实探针。余因子恒等式还给出法向闭路的有向迹读出。固定门字母表与趋近恒等的几何输运之间有明确的算子距离界。闭路抵消了一阶顶点扰动，精度要求为相对短尺度趋零。偏移滤波的最小二阶矩和有限记录方案一并给出。
+
+- [坐标探针、算子距离与闭路精度](replay/native-composite-coordinate-port-proof.txt)
+- [最小二阶矩及有限偏移记录](replay/native-offset-filter-minimum-moment-proof.txt)
+- [端点矩阵与滤波常数复算](replay/native-composite-coordinate-port-replay.py)，使用 Python 3 和 SymPy。
