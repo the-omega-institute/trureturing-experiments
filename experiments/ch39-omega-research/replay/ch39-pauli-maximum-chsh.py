@@ -796,6 +796,7 @@ def check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients
     for selected in ((0, 3, 4), (1, 2, 5)):
         observed_keys = tuple(extra[k] for k in selected)
         observed = [signs[key] for key in observed_keys]
+        assert set(zip(*observed)) == {(a, b, a * b) for a, b in product((-1, 1), repeat=2)}
         hidden = [signs[key] for index, key in enumerate(extra) if index not in selected]
         cell_blocks = tuple(zip(*hidden))
         blocks = sorted(set(cell_blocks))
@@ -883,6 +884,44 @@ def check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients
     print(f"fixed cyclic Pauli fibers: {fibers_checked} exact fibers and {corner_pair_checks} corner-pair checks")
     print(f"cyclic Pauli compatibility: {fibers_checked} records recovered and "
           f"{incompatible_checked} incompatible controls rejected")
+    check_uniform_cycle_tolerance()
+
+
+def check_uniform_cycle_tolerance():
+    """Verify the smallest worst-coordinate error needed for compatibility."""
+    parity_signs = tuple((a, b, a * b) for a, b in product((-1, 1), repeat=2))
+    grid = tuple(Fraction(i, 4) for i in range(-4, 5))
+
+    def slack(signs, readings):
+        return 1 + sum(sign * value for sign, value in zip(signs, readings))
+
+    def nearest(readings):
+        least_slack, least_signs = min((slack(signs, readings), signs)
+                                      for signs in parity_signs)
+        tolerance = max(Fraction(0), -least_slack / 3)
+        projected = tuple(value + tolerance * sign
+                          for value, sign in zip(readings, least_signs))
+        return tolerance, projected
+
+    exterior_count = 0
+    for readings in product(grid, repeat=3):
+        tolerance, projected = nearest(readings)
+        assert all(slack(signs, projected) >= 0 for signs in parity_signs)
+        assert max(abs(x - y) for x, y in zip(readings, projected)) == tolerance
+        violated = [signs for signs in parity_signs if slack(signs, readings) < 0]
+        if violated:
+            violated_signs, = violated
+            # Any compatible triple must raise this slack by the amount certified below.
+            assert slack(violated_signs, readings) == -3 * tolerance
+            assert slack(violated_signs, projected) == 0
+            exterior_count += 1
+        else:
+            assert tolerance == 0
+
+    extreme = (Fraction(1), Fraction(1), Fraction(-1))
+    assert nearest(extreme) == (Fraction(2, 3), tuple(value / 3 for value in extreme))
+    print(f"uniform cyclic Pauli tolerance: {len(grid) ** 3} exact records, "
+          f"{exterior_count} exterior, sharp extreme radius 2/3")
 
 
 def main():
