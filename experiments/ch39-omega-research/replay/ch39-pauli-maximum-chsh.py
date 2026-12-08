@@ -448,6 +448,7 @@ def check_joint_character_readout():
     check_exact_readout_subsets(signs, extra)
     check_cyclic_readout_calibration(signs, extra)
     check_cyclic_fixed_law_diameter(signs, extra)
+    check_fixed_cycle_fibers(signs, extra)
 
 
 def check_readout_calibration(signs, extra):
@@ -769,6 +770,79 @@ def check_cyclic_fixed_law_diameter(signs, extra):
             witnesses_checked += 1
     print(f"fixed-law cyclic Pauli diameter: {directions_checked} signed directions and "
           f"{witnesses_checked} exact attaining pairs")
+
+
+def check_fixed_cycle_fibers(signs, extra):
+    """Verify the simplex and sharp diameter at fixed values of all three readouts."""
+    cells = coupling["CELLS"]
+    uniform = (Fraction(1, 16),) * 16
+    sample_tables = {uniform, tuple(Fraction(i + 1, 136) for i in range(16))}
+    for support in combinations_with_replacement(range(16), 3):
+        sample_tables.add(tuple(Fraction(support.count(index), 3) for index in range(16)))
+
+    def laws(entries):
+        matrix = tuple(entries[offset:offset + 4] for offset in range(0, 16, 4))
+        return coupling["marginals"](matrix)
+
+    fibers_checked = 0
+    corner_pair_checks = 0
+    for selected in ((0, 3, 4), (1, 2, 5)):
+        observed = [signs[extra[k]] for k in selected]
+        hidden = [signs[key] for index, key in enumerate(extra) if index not in selected]
+        cell_blocks = tuple(zip(*hidden))
+        blocks = sorted(set(cell_blocks))
+        assert len(blocks) == 4
+        memberships = {key: tuple(i for i, pattern in enumerate(cell_blocks) if pattern == key)
+                       for key in blocks}
+        assert all(len(group) == 4 for group in memberships.values())
+        for group in memberships.values():
+            assert {cells[index][0] for index in group} == set(range(4))
+            assert {cells[index][1] for index in group} == set(range(4))
+            assert {cells[index][0] ^ cells[index][1] for index in group} == set(range(4))
+            assert all(sum(character[index] for index in group) == 0 for character in observed)
+
+        def readouts(entries):
+            return tuple(sum(value * sign for value, sign in zip(entries, character))
+                         for character in observed)
+
+        observed_half = tuple(Fraction(sign == 1, 8) for sign in observed[0])
+        assert laws(observed_half) == laws(uniform) and readouts(observed_half) != readouts(uniform)
+        assert all(any(observed_half[index] == 0 for index in group)
+                   for group in memberships.values())
+        for base in sorted(sample_tables | {observed_half}):
+            minima = {key: min(base[index] for index in group) for key, group in memberships.items()}
+            minima_sum = sum(minima.values())
+            residual = tuple(value - minima[key] for value, key in zip(base, cell_blocks))
+            assert sum(residual) == 1 - 4 * minima_sum
+            assert (minima_sum == 0) == (base == residual)
+            if base == uniform:
+                assert 4 * minima_sum == 1
+            if base == observed_half:
+                assert 4 * minima_sum == 0
+            slacks = coupling["facet_slacks"](sum(laws(base), ()), 1)
+            assert minima_sum <= min(*slacks[:12], *(slack / 2 for slack in slacks[12:]))
+
+            corners = []
+            for key in blocks:
+                corner = tuple(value + minima_sum * (block == key)
+                               for value, block in zip(residual, cell_blocks))
+                assert all(value >= 0 for value in corner)
+                assert laws(corner) == laws(base) and readouts(corner) == readouts(base)
+                corner_minima = {group_key: min(corner[index] for index in group)
+                                 for group_key, group in memberships.items()}
+                assert tuple(value - corner_minima[block]
+                             for value, block in zip(corner, cell_blocks)) == residual
+                corners.append(corner)
+            if minima_sum:
+                barycentric = tuple(minima[key] / minima_sum for key in blocks)
+                assert sum(barycentric) == 1
+                assert tuple(sum(weight * value for weight, value in zip(barycentric, column))
+                             for column in zip(*corners)) == base
+            for left, right in combinations(corners, 2):
+                assert sum(abs(a - b) for a, b in zip(left, right)) / 2 == 4 * minima_sum
+                corner_pair_checks += 1
+            fibers_checked += 1
+    print(f"fixed cyclic Pauli fibers: {fibers_checked} exact fibers and {corner_pair_checks} corner-pair checks")
 
 
 def main():
