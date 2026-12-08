@@ -1,0 +1,127 @@
+Scalar tangent readout from canonical guarded normal loops
+
+Use the phase-first echo of Experiments #2169 and real tangent
+transport on the regular inverse-Gauss body. The following
+construction makes the signed tangent readout independent of
+its entering state, using only normal arcs with successive
+overlap 1/2. It assumes calibrated canonical parallel transport
+on these actual arcs. The tangent action of a literal bilateral
+gate with the same endpoint can differ from that transport.
+
+Let n₀=1 and use the imaginary quaternion basis i,j,k for its
+oriented tangent plane. A triangle with vertices n₀ and two
+positive half-unit Hurwitz normals differing in one imaginary
+sign has all three overlaps 1/2. Its area is E=3 arccos(1/3)−π,
+so cos E=23/27. The spherical normal transport is a tangent
+rotation about a face-diagonal axis, with angle E. Conjugating
+the normal graph by proper signed permutations of i,j,k and
+allowing reversed traversal gives the two spin lifts
+
+    a_+=(5+i+j)/(3 sqrt(3)),   a_-=(5+i−j)/(3 sqrt(3)).
+
+Both are realized by three guarded arcs. The signed loops
+return to n₀. Choose two longer loops with tangent spin lifts
+A=a_+³ and B=(a_+ a_-)² in the intended chronological order.
+They use nine and twelve arcs. In particular
+a_+ a_-=(25+10i−2k)/27. Write c for the cosine of the associated
+tangent rotation angle, and m for the sum of fourth powers of
+its three unit-axis components. For the two loops these are
+
+    c_A=−1633/19683,   m_A=1/2,
+    c_B=11441/531441,  m_B=313/338.
+
+For a tangent rotation R with these parameters, choose a uniform
+proper signed permutation P of the tangent axes and take
+the preparation R_P=P R Pᵀ. This entails relabeling the normal
+vertices of the actual loop and uses no rotation to enact P.
+On real symmetric tangent matrices the average of
+M↦R_Pᵀ M R_P is equivariant for the proper signed permutations.
+The average acts by scalar 1 on multiples of identity and by
+scalars λ_D and λ_O on trace-zero diagonal and off-diagonal
+symmetric matrices respectively. In fact diagonal signs separate
+the three off-diagonal lines and the diagonal space, and permutations
+give equal coefficients on the three lines and a scalar on
+the trace-zero diagonal plane.
+
+Each diagonal coefficient of R is c+(1−c)n_i² for its unit axis n.
+Put d=sum_i R_ii²=c²+2c+(1−c)² m. The trace of the map restricted
+from diagonal matrices back to diagonals is d. Its full symmetric
+trace is ((tr R)²+tr(R²))/2=2c+4c². It follows that
+
+    λ_D=(d−1)/2,
+    λ_O=(2c+4c²−d)/3,
+    λ_D−λ_O=(5m−3)(1−c)²/6.
+
+For both A and B the two λ values are strictly negative, by
+the displayed rationals. Their differences have opposite signs.
+Take a positive mixture of A and B that makes the differences
+cancel. Its two eigenvalues coincide at a negative number λ.
+Use that mixture with weight 1/(1−λ) and the empty loop with
+the complementary weight. This gives an exact average
+M↦tr(M) I/3 for all real symmetric tangent matrices. Every
+probability in this finite menu is rational. The argument also
+holds after complexifying the tangent register. Neither the
+actual spin density nor its spectator correlations enter the
+averaged echo effect. A fresh draw before each path shot
+makes the conditional law valid after each reached history.
+
+Use this preparation on the common path to a real tangent
+interferometer. Let G be the selected relative geometric rotor
+on the tangent space, and put (G−Gᵀ)/2=[w]_×. The reference
+Q_(f,r) is a rotation about a chosen face-diagonal unit axis f
+by angle rθ, where r is a fresh fair sign and θ=2E. Realize the
+reference slot by two triangle loops of sign r on the reference
+arm and one triangle followed by its actual reverse on the
+selected arm. Both paths return to their common normal.
+The loops have identical arclength and positive elapsed time
+at common body speed, with the second block reversing direction.
+The normal overlap clock is log 2 per edge. The same criterion
+holds for additive end clocks invariant under reversal.
+
+The X measurement on the path bit yields a sign s whose
+mean after the preparation average is tr(Q_(f,r)ᵀ G)/3.
+Therefore E[r s|f]=(2 sinθ/3) f·w. For any registered coordinate
+chord direction q choose with equal probability the two axes
+f=(q+e)/sqrt(2),(q−e)/sqrt(2), where e is a perpendicular
+coordinate direction. Their mean is q/sqrt(2). The binary
+score r s has mean (sqrt(2) sinθ/3) q·w. For a general q,
+uniformly take six unoriented face-diagonal axes with fixed
+unit orientations, and use an independent sign z of mean q·f
+on the selected axis. Then E[z r s]=(2 sinθ/9) q·w, by the
+face-diagonal second moment I/3. When G=Ad_R from the actual
+short echo, w=2 Re(R) Im(R), giving the signed short-branch
+gain used for phase-first Landau calibration. The reused
+tangent spin needs only path-qubit renewal in this model.
+
+The common preparation is identical across the two arms
+within each realization. The reference slot uses actual
+arcs on both arms and charges both blocks. In the regular
+inverse-Gauss chart let h₀ be the height of the initial
+normal and use the tangent projection of the body axis as
+one frame axis. The short mounting gives h₀=O(1/γ), so take
+|h₀|≤1/5 after a fixed lower cutoff in ordinate. The absolute
+height of every half-unit vertex is at most
+(|h₀|+sqrt(1−h₀²))/2≤3/5. For a π/3 arc the positive
+spherical interpolation coefficients sum to at most
+sec(π/6). The height stays below 6/(5 sqrt(3))<1/sqrt(2)
+on all arcs, including after the signed permutations.
+
+The Gauss inverse on this belt has meridional scale
+1/sqrt(2) and angular scale sqrt(2)r/M=(1−1/M)/sqrt(2),
+where r=(M−1)/2. Thus the actual length of any auxiliary
+arc is at most π/(3 sqrt(2)). The common preparation uses
+at most twelve arcs and the reference uses six, so the
+total auxiliary length is at most 3 sqrt(2) π per arm.
+At a common actual speed v their charge is at most
+3 sqrt(2) π/v in elapsed time. These bounds apply to
+the inverse-Gauss map and normal-arc transport described
+at Books af2df9e261cf69feae52384f6a0cd91f13759927,
+appendix-a-arc-body-transport. The assumption is access to
+the longer normal arcs and controlled signed comparison
+on the same carrier. A shrinking-cap restriction changes
+that timing bound.
+
+This construction leaves the literal returned-group
+obstruction intact. It uses the actual canonical geodesic
+transport between guarded vertices, whose tangent
+holonomies need not lie in the literal gate group.
