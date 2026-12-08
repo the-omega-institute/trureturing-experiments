@@ -1,0 +1,221 @@
+Full scalar clock histories for the paired four-pulse routes
+
+Use one accepted native address and its complement. Put
+A=2π/3. On the oriented affine normal circle the two paired
+four-pulse routes have phases (0,-A,-2A,-3A,-4A) and
+(0,A,2A,3A,2A). The body lies in its regular Gauss belt
+throughout the circle. Let w(φ)>0 be the actual spatial
+arclength density per unit angle. Both routes use the same
+static product spacetime with local speed of light one.
+
+Full fixed-reference and reset histories on every circle
+
+Write s for accumulated unsigned angular extent, from zero
+to 4A. The short-prefix route has phase -s throughout. The
+long-prefix route has phase s up to 3A=2π, then phase 6A-s
+to the endpoint. The two phase cosines agree at every s.
+On both routes the fixed-reference clock reads
+
+    -log[(2+cos(s))/3].
+
+For s=jA+α with α in [0,A], the accumulated reset clock
+reads j log 2-log[(2+cos(α))/3] on each route. Both clock
+histories therefore coincide when s(t) is common. This
+includes the four reset instants.
+
+Give each pulse a common duration D and in its local time
+u in [0,D] use angular progress A F(u/D), where
+F(r)=10r^3-15r^4+6r^5. This has first and second derivatives
+zero at both endpoints and satisfies F(1-r)=1-F(r). Choose
+D>(15/8) A max(w) to keep the speed subluminal. The paths
+are C^2 through their joins and have bounded acceleration.
+On the first three pulses s(3D-t)=2π-s(t) and
+s'(3D-t)=s'(t). The proper-time rates on the opposed
+traversals are time reverses, because w is 2π-periodic.
+Writing τ_± for the proper times in the two orientations,
+
+    τ_-(t)=τ_+(3D)-τ_+(3D-t),   0<=t<=3D.
+
+The proper times at the complete turn therefore agree.
+On the last pulse the phases agree modulo 2π at each
+instant, so the proper clocks agree there as well. This
+matches both complete normal-clock histories and the
+terminal elapsed and proper times at every accepted circle,
+including those with asymmetric body speed density. The
+relative body spin lift remains exp[-2π(1-sqrt(2/3))J].
+
+When the full proper clocks also agree
+
+For arbitrary monotone absolutely continuous traversals of
+the four prescribed sectors, equal accumulated reset clock
+histories force the same s(t). Its value is strictly
+increasing as a function of s on [0,4A], including across
+resets. If the full proper clocks also agree, the equality
+of their rates gives s'(t)^2[w(s(t))^2-w(-s(t))^2]=0
+almost everywhere in the first complete turn. Any open
+interval on which the bracket is nonzero would force
+s'=0 almost everywhere while s crosses that interval.
+The clipped angular coordinate on that interval would then
+be constant by absolute continuity, a contradiction.
+Thus w(φ)=w(-φ) on the entire circle. Conversely this
+reflection condition and a common angular schedule give
+equal proper rates pointwise and both normal clocks agree.
+The condition also covers pulses with stationary waits.
+
+Exact test for the reflection of the body speed density
+
+Write the signed normal latitude relative to the mounted
+body axis K as h(φ)=a+b cos φ+c sin φ, with
+|a|+sqrt(b^2+c^2)<1/sqrt(2). The density is even in φ if
+and only if c=0 or a=b=0. These cases are sufficient
+because w^2 depends on h and h' only through their squares.
+
+For necessity put r=sqrt(b^2+c^2)>0 and write
+h(φ)=a+r cos(φ-δ). The case r=0 already has c=0. Let
+Q=1-h^2 and P=Q/3-r^2+(h-a)^2. The inverse-Gauss scales
+in the time proof give
+
+    w^2 = 1/6 + (1/(4Q) - 1/sqrt(2Q)) P/Q.
+
+To see this, use h'^2=r^2-(h-a)^2 and
+μ^2=1/2+1/(4Q)-1/sqrt(2Q) in the normal-speed formula.
+This expression extends holomorphically in the complex
+angle to the open horizontal strip between the real axis
+and the closest zeros of Q, with its square root positive
+on the real axis. The strip has no zeros of Q and is
+simply connected. At any nearest zero the factor P tends
+to (±1-a)^2-r^2>0. Each zero of Q is simple because the
+two levels h=±1 lie strictly outside the real cosine
+range. The leading Q^-2 term in w^2 has a nonzero
+coefficient and cannot be canceled by the Q^-3/2 term.
+
+The complex angles with h=1 have real part δ modulo 2π
+and imaginary magnitude arcosh((1-a)/r). Those with h=-1
+have real part δ+π modulo 2π and imaginary magnitude
+arcosh((1+a)/r). If a is nonzero, only one of those two
+classes occurs on the nearest strip boundary. If w^2 is
+even, the nearest boundary singularities are invariant
+under φ→-φ, by the identity theorem and continuation at
+all boundary points without zeros of Q. With a nonzero,
+this implies δ=0 modulo π and c=0. With a=0 both
+classes occur, so 2δ is zero modulo π, which gives c=0
+or b=0. This proves necessity for every regular mounted
+circle whose affine normal speed is 1/sqrt(3).
+
+The test is exact in terms of the circle basis. If x is
+its initial normal and B,T are the mixed and squared-sine
+pulse coefficients in the time proof, c vanishes exactly
+when K·B=0. The simultaneous conditions a=b=0 hold
+exactly when K·x=K·T=0. In particular an axis perpendicular
+to the three-dimensional span of x,B,T gives h identically
+zero, so the full proper and normal-clock histories agree.
+The two-turn relative holonomy retains the same angle.
+
+Eight fixed mountings give full agreement for all 64 addresses
+
+The following x are cleared starting vectors and K are
+latitude-axis numerators. Normalize both independently.
+The signed axial instrument reads coordinates (1,i) in
+the gate register. The axis registers the gate coordinates
+to the body latitude. It is fixed before the address draw.
+
+    x               K
+    (4,-4,-4,-1)    (-1,1,1,-12)
+    (4,-4,-1,-4)    (-1,1,-12,1)
+    (4,4,-4,-1)     (-1,-1,1,-12)
+    (4,4,-1,4)      (-1,-1,-12,-1)
+    (0,3,-8,-5)     (0,13,-2,11)
+    (0,3,-8,5)      (0,13,-2,-11)
+    (3,0,-8,-5)     (13,0,-2,11)
+    (3,0,-5,8)      (13,0,11,2)
+
+These are the original four odd starts and the four
+rational cleared-normal even starts. Let N=x·x, equal
+to 49 or 98. Direct quaternion arithmetic gives K·K=3N
+in each row. For every exact-half accepted address,
+
+    (K·x,K·B,K·T)=(0,±2N,0).
+
+Since the mixed coefficient is B sin(φ)/(2 sqrt(3)), the
+normalized latitude is exactly ±sin(φ)/3. The full body
+speed density is one function for all 96 row/address
+instances, because this profile changes only by a sign.
+It is even and the regular belt contains the full circles.
+Choose one common quintic angular schedule before all
+trials. All accepted runs then have the same complete
+coordinate, proper, fixed-reference and reset clock
+histories, on either arm and at every address and mounting.
+Each row has twelve distinct signed axial cells. The rows
+jointly cover all 64 addresses and each rejected trial
+can use the common matched reject record. Thus equality
+of the endpoint and full scalar-clock laws for repeated
+trials with their retained address law still amounts to
+complement symmetry. A paired tangent probe resolves
+the relative noncentral two-turn transport at each cell.
+
+The cleared endpoint coordinates lie in Q(sqrt(2)). The
+normalized latitude axes of this eight-row panel also
+use sqrt(3). Its common density has angular speed 1/sqrt(3)
+on the normal sphere and uses the nonconstant metric factor
+of the actual inverse-Gauss body.
+
+If a retained spectral mark supplies the six prime exposures,
+prepare and latch the address before the choice of four-pulse
+arm. Both routes then have a shared clock prefix, including
+the spectral drive and the readout operations. The conclusions
+above apply to the scalar observations of the combined runs.
+They use the same mount for the two arms and the same retained
+address for their paired comparison.
+
+Exact waist panel with only the half-overlap guard
+
+The replay also gives 32 fixed mountings with each accepted
+circle entirely at h=0. Each accepts exactly one complementary
+pair, and its two signed axial cells have squared separation
+at least 1/2. For every seed x take the axis K along the
+four-dimensional cross product of x,B,T. If N=x·x, the
+orthogonal center, radius and mixed coefficient have squared
+norms 2N/3,N/3,4N. The change to x,B,T has determinant of
+magnitude six, so the cross product has squared norm 32N^3.
+The normalized axis uses Q(sqrt(2N)). The odd seeds have
+N equal to 9 or 36, and the even seeds have N=18. Hence
+both cleared normals and normalized latitude axes of this
+panel lie in Q(sqrt(2)). The density is constant at the waist.
+
+In the exact-waist requirement with only the overlap guard
+and injective signed axial readout of accepted addresses,
+32 mountings are minimal. To see this, write a gate as
+q↦L q R^(-1). At exact waist the unit axis K is perpendicular
+to the entire normal circle, so it lies in the fixed plane
+and L K=K R. In X=x conjugate(K) coordinates, normalized
+to unit x, the motion is conjugation by L on a pure unit
+imaginary X. The half-overlap condition becomes
+|X·u|=sqrt(2/3), with u a unit cube diagonal. If two distinct
+projective cube axes pass, sign them to make both dot
+products positive. Their own dot product has magnitude
+1/3. The bound on X·(u+v) is saturated, since
+2sqrt(2/3)=sqrt(8/3). Thus their dot product is +1/3 and
+X is their normalized bisector, with two equal-magnitude
+nonzero coordinates and one zero imaginary coordinate.
+
+Conjugation by K carries the two right unit diagonals to
+the corresponding left diagonals, preserving their dot
+product. Proper signed coordinate permutations act freely
+and transitively on ordered pairs of oriented cube vertices
+with dot product +1/3. For each of the eight first vertices
+there are three second vertices, totaling 24. The group has
+24 elements and a rotation fixing two independent vectors
+is identity. Hence the rotation of K is one of them.
+Conjugation by the pure bisector X is a half-turn and is
+also a proper signed coordinate permutation. The product
+x=XK consequently conjugates the eight trigrams among
+themselves. For any exact-half pulse put A=x^(-1)Lx. The
+relative endpoint x^(-1)Gx=A R^(-1) is then a unit Hurwitz
+quaternion of scalar part 1/2, so it is a trigram V.
+For any fixed V, the condition A=V R is a trigram holds
+exactly when the imaginary sign triples of V,R have dot
+product -1. There are three such R. Every accepted full
+endpoint already has three literal addresses, so its axial
+projection cannot give an injective address cell. Therefore
+an eligible mount can carry at most one exact waist pair.
+The 32 verified rows attain that count.

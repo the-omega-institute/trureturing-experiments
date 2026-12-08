@@ -2736,3 +2736,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-address-exposure-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-address-exposure-replay.py)
+
+## 八组原生装配的完整标量时钟
+
+复算 96 条接受圆的共同速度曲线、完整时钟匹配及 32 组恒纬腰部装配。
+
+- [证明](replay/orthogonal-native-full-clock-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-full-clock-replay.py)
