@@ -2729,3 +2729,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-hopf-mark-dispatch-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-hopf-mark-dispatch-replay.py)
+
+## 完整地址律与一次、两次差分的最小曝光
+
+复算 729 个频率、偶数阶项抵消以及奇数子集带符号读出。
+
+- [证明](replay/orthogonal-native-address-exposure-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-address-exposure-replay.py)
