@@ -871,3 +871,5 @@ The [post-transient survival replay](late-window-survival.md) compares adjacent 
 The [four-hold survival replay](four-hold-survival.md) gives a linear weak-rate contrast on any fixed short phase window, including late windows with exact three-hold overlap. It verifies a fourth-hold separation and inverse-square measurement scaling under affine readout with an interior noise floor.
 
 The [sharp late four-hold replay](sharp-four-hold.md) optimizes the normalized contrast, gives an exact relaxed fit under its positivity conditions, and realizes the optimal weak-rate coefficient with three physical spectral frequencies.
+
+The [physical four-hold remainder replay](four-hold-physical-remainder.md) proves that the finite-spectrum four-hold error exceeds the relaxed fit by order \(\alpha^{5/3}\) at weak decay. It verifies a three-frequency construction and the positivity cutoff of the relaxed fit.
