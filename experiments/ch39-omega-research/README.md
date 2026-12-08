@@ -2484,3 +2484,10 @@ python3 ch39-heldout-schur-threshold.py
 先以高精度计算实际等时形状，再取保留相反端点纬度的有理法向。复算逐边精确核验双侧四元数公式，并检查交换腿序后的闭路是原闭路的逆。两个尺度都保留了放大后的有向弦信号。
 
 [短弧与有理双侧输运复算](replay/orthogonal-mounted-echo-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 有符号 AXIOM-Ω 几何和三元比较
+
+一次有符号 Ω 比较给出几何迹的原生比例。保持同一三元复合输出，做两次独立有符号比较，可无偏恢复平方读数，最小绝对输出界为 4。三槽中的单次有符号二值比较无法提取同一卦上两个非零偶次谐波。
+
+- [同输出比较、最优上界和谐波下界](replay/axiom-omega-ternary-readout-proof.txt)
+- [有符号二值矩和原生矩阵复算](replay/axiom-omega-ternary-readout-replay.py)，使用 Python 3 和 SymPy。
