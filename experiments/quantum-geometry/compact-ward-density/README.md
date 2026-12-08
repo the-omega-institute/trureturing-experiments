@@ -865,3 +865,5 @@ The [short-window minimax replay](short-window-minimax.md) gives the exact optim
 The [survival-probability minimax replay](survival-probability-minimax.md) determines the exact phase-independent population discrepancy on the doubled-time short window. It realizes the optimum by two frequencies and bounds independent Bernoulli trial complexity with ideal or imperfect calibrated readout.
 
 The [rate-independent survival replay](rate-free-survival.md) constructs fixed-time statistical certificates with a lower rate bound and an affine readout contrast that cancels unknown constant preparation and measurement offsets. It verifies conditional-label optimality, adaptive sample bounds and exact overlap for some hold geometries.
+
+The [post-transient survival replay](late-window-survival.md) compares adjacent loss increments at three holds in a validated decay window. It gives the sharp affine distance, identifies exact overlap geometries, and verifies the weak-rate measurement powers and the calibrated local survival bound.
