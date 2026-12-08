@@ -1,0 +1,159 @@
+One coherent tangent probe for the equal-clock closed returns
+
+Use the eight full-clock mountings, accepting only the exact
+half-overlap guard. The six-pulse comparison preserves the
+original one-inverse and two-forward prefixes. Its retraced
+arm acts as identity on the tangent fiber. Its other arm
+gives the two-turn Levi-Civita rotation R about an axis W
+by unsigned angle Θ=4π(1-sqrt(2/3)). The two literal ambient
+Spin(4) actions, endpoints and all four scalar histories
+agree. Use coherent linear transport on the complexified
+three-dimensional tangent fiber, and an accessible spectator
+at the registered start. The initial probe and terminal
+test may depend on the fixed mounting and must work for
+every accepted address on it.
+
+An address-independent exact readout
+
+Let K denote the unit latitude direction. The circle
+latitude ±sin(φ)/3 implies (K·W)^2=2/3 at all accepted
+circles. Put c=cos Θ and w=-c/(1-c). The bounds
+3/4<sqrt(2/3)<5/6 give 2π/3<Θ<π, so -1<c<-1/2 and
+1/3<w<1/2. Define t=3w-1, and on the tangent fiber put
+
+    ρ=(1-t)I/3+t K K^T.
+
+It is a trace-one positive density with two transverse
+weights (1-t)/3 and latitude weight (1+2t)/3. Choose any
+calibrated real orthonormal basis e_1,e_2 perpendicular to
+K in the initial tangent fiber and choose an orthonormal
+three-level spectator basis |0>,|1>,|2>. Prepare
+
+    Ψ=sqrt((1+2t)/3) K⊗|0>
+       +sqrt((1-t)/3)(e_1⊗|1>+e_2⊗|2>).
+
+Carry the first factor along the native route and keep
+the second factor in the registered reference. Since the
+mount has a common clock schedule, the reference is shared
+by the two routes. The terminal projector onto Ψ is fixed.
+On the retraced arm the click probability is one. On the
+two-turn arm the return amplitude is Tr(ρ R). The symmetric
+part of R is cI+(1-c)W W^T. Its skew part has zero trace
+against ρ, and W^Tρ W=(1+t)/3=w. Thus the amplitude is
+c+(1-c)w=0 and the click probability is zero. The output
+states are orthogonal in a single accepted execution.
+The program uses the retained address on the same route
+through all six pulses. It requires coherent tangent
+transport, the calibrated reference and a rank-one
+terminal comparison in the joint register.
+
+The statement is pointwise in the retained mark and the
+selected address; mixing them preserves perfect separation
+conditional on acceptance. With rejection retained in the
+output, total variation is exactly the guard probability.
+For the first-harmonic RH law at each mounting this is
+3/16+O(e_T), using complement cancellation of the first
+order prime bias. The same exposure can be made common by
+preparing the retained address before the branch is selected.
+
+Minimal spectator dimension for an address-independent probe
+
+The six complementary pairs at a given mounting give six
+distinct unoriented axes W. This is checked exactly using
+the four-dimensional cross products of the three circle
+basis coefficients. Complementing the literal address
+negates the mixed coefficient B, fixes the two other
+coefficients and reverses the signed transport around W.
+One fixed input therefore has to make Tr(ρ R)=0 for each
+of the two orientations at each axis.
+
+The imaginary part of a Hermitian density is a real
+skew matrix multiplied by i. Subtracting the zero-amplitude
+equations for the two orientations shows that this skew
+matrix has zero inner product with the cross-product
+operator of every W, since sin Θ is nonzero. The W axes
+span the tangent fiber. Indeed choose their signs so
+K·W=sqrt(2/3); they lie on a genuine circle in a plane
+away from the origin, so any three distinct points are
+linearly independent. The imaginary skew matrix is zero.
+
+For any two real symmetric densities giving exact return
+orthogonality, their trace-zero difference A satisfies
+W^T A W=0 at the six distinct points of that circle.
+In an orthonormal frame based on K its restriction is a
+trigonometric polynomial of degree at most two. Five
+distinct zeros force it to vanish identically. Vanishing
+of the first harmonics kills the cross terms with K and
+vanishing of the second harmonics makes the two transverse
+diagonal coefficients equal and their cross term zero.
+The constant equation makes A a multiple of
+K K^T-(2/3)I. Because this matrix has trace -1, trace
+zero forces A=0. The displayed density is therefore
+unique and has rank three. Any pure joint probe attaining
+exact discrimination on every address has Schmidt rank
+three. A mixed probe that gives disjoint output supports
+has the same lower bound: every pure state in any positive
+ensemble must give zero overlap with its own rotated state.
+
+Exact coefficient and precision of a native approximation
+
+For approximate preparation, replace t by a calibrated
+t' in [0,1], and use the projector onto the corresponding
+purification as the reference. The retraced return still
+clicks with probability one. The rotating return has
+amplitude (1-c)(t'-t)/3, so a preparation error δ in t
+contributes false-click probability at most 4δ^2/9. The
+bound is independent of the mount and the address. The
+coefficients of the reduced density and the spectator basis
+may be represented in the mounted tangent frame.
+
+For a rational preparation on the three reference basis
+vectors in Ψ, use amplitudes
+
+    (A(u),B(u),B(u))=(1-2u^2,2u,2u)/(1+2u^2).
+
+The vector is unit and arises from the first coordinate by
+the Householder reflection with normal (-2u,1,1). Both
+preparation and the projector onto this vector are rational
+matrices in that basis for rational u. The axial parameter
+is t(u)=(3A(u)^2-1)/2. The target parameter has positive
+amplitudes and is attained at u_*=B/(1+A), with 0<u_*<1/2.
+On u∈[0,1/2], the derivative of t(u) is bounded by 12.
+Choosing the lower approximation with denominator H thus
+gives false-click probability at most 64/H^2. In particular
+the single rational setting u=11/36 works on all eight
+mountings with false-click probability below 10^-8. The
+exact replay certifies this using the rotation interval.
+
+The exact setting cannot be obtained by finite algebraic
+preparation alone. The positive algebraic irrational
+sqrt(2/3) gives transcendental ζ=exp(4πi sqrt(2/3)) by
+Gelfond-Schneider applied to a value of (-1)^(4sqrt(2/3)).
+If cos Θ were algebraic, ζ would be algebraic by the
+quadratic satisfied by ζ and its reciprocal. Thus c,
+w and t are transcendental. An algebraic input and finite
+algebraic controls, including literal quaternion entries,
+give algebraic reduced density entries; in the calibrated
+algebraic tangent frame their latitude weight is algebraic.
+The unique exact density then requires a continuous setting.
+
+The same obstruction applies if a finite algebraic circuit
+tries to create perfect discrimination by extra coherent
+queries to the rotation. Fix a single accepted address.
+Its axis and its register coordinates are algebraic. In
+the tangent-vector representation the query R, its inverse
+and controlled versions have entries that are Laurent
+polynomials in ζ with algebraic coefficients. At ζ=1 each
+is the identity query. Algebraic controls and finitely
+many measurement branches give every terminal event a
+Laurent-polynomial probability. Unnormalized branch
+weights keep this property under adaptive choices. Any event
+declaring the retraced route with zero probability at ζ
+must have a probability polynomial identically zero by
+transcendence. It then also has probability zero at ζ=1.
+Consequently the algebraic circuit cannot certify the
+retraced route with positive probability and zero error
+using these queries. This scope charges only access to
+the tangent rotation queries and algebraic controls. The
+calibrated continuous projector above gives the exact
+comparison in the corresponding coherent model.

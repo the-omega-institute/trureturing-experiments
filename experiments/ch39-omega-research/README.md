@@ -2751,3 +2751,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-meridian-probe-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-meridian-probe-replay.py)
+
+## 六脉冲等钟返回的相干切向判别
+
+复算八组装配上的转轴锥面、唯一输入密度与误点击界。
+
+- [证明](replay/orthogonal-native-coherent-tangent-return-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-coherent-tangent-return-replay.py)
