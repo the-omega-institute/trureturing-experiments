@@ -2743,3 +2743,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-full-clock-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-full-clock-replay.py)
+
+## 完整等钟后的共同子午探针
+
+复算 96 条接受圆上的同一子午方向、带符号 AXIOM-Ω 读数差和共同偏角阈值。
+
+- [证明](replay/orthogonal-native-meridian-probe-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-meridian-probe-replay.py)
