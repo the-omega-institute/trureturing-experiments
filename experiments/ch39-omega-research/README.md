@@ -2406,3 +2406,14 @@ python3 ch39-heldout-schur-threshold.py
 - [有限字母表深度下界](replay/native-marked-unitary-finite-alphabet-bound.txt)
 
 用 Python 3 运行时长复算。复算只依赖标准库。
+
+## 共用载体的双钟单回程
+
+把纯化因子分到两路后，每路仅执行一次地址 7 往返。在给定相干谱控制的条件下，两路实现连续相对谱相位。按两个带标签 Berger 时钟的最大速度共同重新计时，完整载体路径在原实验室总时长内严格类时，两只钟各自保持两路逐时相等。
+
+- [双钟单回程证明](replay/s-arc-two-step-dual-clock-phase-proof.txt)及[七个方程的复算](replay/native-purifier-single-return-replay.py)
+- [异步前向双钟证明](replay/s-arc-asynchronous-dual-clock-proof.txt)及[积分约束复算](replay/s-arc-asynchronous-dual-clock-replay.py)
+- [串行四步的双钟下界](replay/native-dual-clock-leg-lower-bound-proof.txt)及[长度下界复算](replay/native-dual-clock-leg-lower-bound-replay.py)
+- [行列式为一的平衡谱耦合](replay/native-balanced-spectral-lift-proof.txt)
+
+三个复算均使用 Python 3 和 mpmath。单回程复算还使用 SymPy。
