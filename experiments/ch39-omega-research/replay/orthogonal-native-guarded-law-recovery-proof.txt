@@ -1,0 +1,182 @@
+Exact recovery of the native address law on the regular arc body
+
+Let s denote a zero-based address of an ordered pair of octant
+rotors, with six negative-sign bits. Write s* for its bitwise
+complement, and g_s for its bilateral action. The relation
+g_s^2=g_(s*) preserves the exact half-overlap guard under the
+change s -> s*. Use the fixed signed projection P(x)=(x_0,x_i).
+One trial draws a hidden native address, tests the guard at the
+chosen start and reports a reject or the accepted projection.
+The two-use trial repeats the same hidden address and tests the
+same guard on each step. Assume that the address has one common
+law across the chosen fixed mountings and both trial types.
+
+The parity constraint for rational starts
+
+For any pair of literal octant rotors, conjugate its factors
+independently by Q8 to take their imaginary sign triples to
+(1,1,1) or (-1,-1,-1). Each such conjugation flips an even
+number of signs. It preserves the parity class of the factor
+and can reach the appropriate canonical sign triple. The
+associated change of start is a bilateral signed permutation
+of quaternion coordinates, so it preserves the integer norm
+of any cleared start.
+
+For an even address the two canonical rotors coincide. The
+canonical action fixes the real coordinate and cyclically
+permutes the imaginary three coordinates. Its dot product
+with the cleared start (a,b,c,d) is a^2+bc+cd+db. With
+N=a^2+b^2+c^2+d^2, the guard says
+
+    3a^2+(b+c+d)^2=2N.
+
+If the unit start is rational, take a common denominator D,
+so N=D^2. Modulo three the equation forces b+c+d and D
+divisible by three. Modulo nine it then forces a divisible
+by three. Dividing the equation by nine gives the same
+condition on a/3,(b+c+d)/3,D/3. Infinite descent forces
+D=0, which is impossible for a unit start. Thus every exact
+guarded address on a rational unit start has odd parity.
+This applies to the unobserved address law as well as to
+its first-order coefficients.
+
+For an odd address, the two canonical rotors are inverse
+to each other. The rotating plane of the bilateral action
+is spanned by 1 and (i+j+k)/sqrt(3). Its magnitude-squared
+projection on the cleared start is a^2+(b+c+d)^2/3.
+The guard requires one third of N on this plane, so
+3a^2+(b+c+d)^2=N. In particular, when N is 2 modulo 3 only
+even addresses can pass. This gives a second class of
+mountings by normalizing cleared starts of norm squared 14.
+
+In fact every rational ray has at most one accepted parity.
+For a nonzero rational number z let its 3-adic unit residue
+be the residue modulo three after removing its power of
+three. The nonzero terms in 3a^2+S^2 have distinct
+valuation parity, and each has unit residue one. The sum
+therefore also has unit residue one, including when one
+term vanishes. Since multiplication by two flips the unit
+residue, at most one of N and 2N can have this form. This
+proves the parity obstruction even when N is divisible by
+three. In the ordinary rational cleared-normal chart,
+sqrt(2) times the unit normal is rational, so a rational
+ray representative has N=2 times a rational square. Its
+unit residue is two and only even guards can pass. Thus a
+panel confined to that chart cannot observe the individual
+odd probabilities in a common address law. The all-eight
+preparations below are registrations on the real body.
+
+At the level of cleared normal coordinates, all eight
+specified preparations can be represented over the real
+field Q(sqrt(2),sqrt(7)). The first four have cleared
+normal sqrt(2) x/7, and the last four x/sqrt(7). Any
+field containing all these specified coordinates must
+contain both radicals, so the degree-four field is minimal
+for representing this panel. Literal bilateral matrices
+are rational and preserve the field through each pulse
+endpoint. This addresses the exact cleared coordinate
+representation. Physical preparation on the registered
+body and coupling the retained zero mark to the pulse
+controller remain premises.
+
+Eight registered mountings
+
+Each line gives the cleared start x, the cleared body
+latitude axis K, and the accepted pairs. A number in the
+last column is the smaller member of an address pair
+(s,s*). Normalize x and K by their Euclidean norms. The
+readout plane in the register remains (1,i).
+
+    x                 K                 accepted pair representatives
+    (4,-4,-4,-1)      (0,0,0,1)          2,13,21,25,28,31
+    (4,-4,-1,-4)      (0,0,1,0)          4,8,13,14,19,28
+    (4,4,-4,-1)       (0,0,0,1)          7,11,13,14,16,31
+    (4,4,-1,4)        (0,0,1,0)          1,14,22,26,28,31
+    (0,1,-3,-2)       (0,-5,1,-4)        6,10,12,15,17,30
+    (0,1,-3,2)        (0,-5,1,4)         3,5,6,15,23,24
+    (1,0,-3,-2)       (-5,0,1,-4)        0,15,23,27,29,30
+    (1,0,-2,3)        (-5,0,-4,-1)       6,9,18,20,23,30
+
+The first four rows have rational unit starts and cover all
+sixteen odd pairs. The last four have starts normalized by
+sqrt(14) and cover all sixteen even pairs. Every row has
+twelve distinct accepted endpoints under P. The squared
+minimum separation among those projected cells is 2/49
+for each of the first four rows and 1/14 for each of the
+last four. The replay enumerates the exact 64 gate outputs
+and checks the guard and projection table at each start.
+
+All these mountings lie in the regular Gauss belt during
+the complete one-pulse or two-pulse trajectory. On a
+guarded pulse the normal has the form
+
+    q(theta)=cos(theta)^2 x
+             +cos(theta)sin(theta) B/sqrt(3)
+             +sin(theta)^2 T/3
+
+with the usual bilaterally registered tangent B and quadratic
+coefficient T. The formula extends throughout its normal
+circle, including the two-pulse comparison. For the first
+four rows the cleared latitude coefficients
+(K dot x,K dot B,K dot T) are (-1,±8,-1), with ||x||=7
+and ||K||=1. The constant latitude and sinusoid amplitude
+are -2/21 and 1/3, so |latitude|<=3/7. For the last four
+rows the coefficients are (0,±28,0), with ||x||^2=14 and
+||K||^2=42. The latitude is ±(1/3) sin(2 theta), giving
+|latitude|<=1/3. Both bounds stay strictly inside the
+inverse-Gauss belt |latitude|<1/sqrt(2) of the minimal arc
+body. Each row uses its indicated latitude mounting.
+The same fixed (1,i) projection is used in all rows.
+
+Readout of all sixty-four probabilities
+
+For each address s use a row whose guarded gate set contains
+it. Within that row the accepted endpoint P(g_s x) occurs
+with unconditional probability p_s under the one-use trial.
+Every other accepted gate has a different projection, and a
+rejected trial returns the distinguished reject value.
+Under the two-use trial the same output occurs with
+unconditional probability p_(s*). Thus one can recover the
+entire address law p and its difference from its complement,
+without reading the actual address. Repeating only the
+two-use trial would also recover p by relabeling. If the
+observer discards reject counts, each row gives conditional
+probabilities and an additional normalization argument is
+required. The direct recovery here retains the reject event.
+
+Equality of all one-use and two-use endpoint laws on the
+eight mountings is equivalent to exact complement symmetry
+p_s=p_(s*) for every s. On rational unit starts, the same
+equivalence holds just for odd-parity addresses when the
+four indicated rational mountings are available. The even
+addresses are always rejected at such starts. For example a
+law concentrated on either member of an even pair gives the
+same rational-start record, with all trials rejected.
+
+This is an exact finite identification statement for a
+shared hidden address. In the RH offset model it applies to
+the full finite-height law, including its higher Walsh
+coefficients. The first-harmonic prime term then gives the
+asymptotic difference derived for a single start. The body
+construction gives regular trajectories and observable
+cells once the retained sample selects a literal gate. The
+mechanism coupling the zero-derived address to the gate,
+and the actual elapsed-time comparison between one and two
+executions, remain separate physical requirements.
+
+Finite tolerance at the registered mountings
+
+Every matrix 2g_s has integer entries. For an integer start
+of squared norm N the gap between 1/2 and any other overlap
+is at least 1/(2N). Therefore a common measured guard window
+of radius 1/196 suffices at the exact starts if the absolute
+overlap error is strictly below that radius. The projected
+endpoint errors can be strictly below sqrt(2)/14 using a
+single radius at all eight mountings. At a start perturbed
+through angle delta<=pi/2, the effect on the guard is at
+most (3/2) sin(delta), from the rotating-plane projector
+estimate for the earlier rational mounting. Its effect on
+the entire normal history and the endpoint is at most
+2 sin(delta/2) by orthogonality. Including these bounds in
+the respective measurement budgets preserves the same
+label tables under the calibrated guard window.

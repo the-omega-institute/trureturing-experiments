@@ -2706,3 +2706,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-axial-prime-recovery-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-axial-prime-recovery-replay.py)
+
+## 守卫原生地址律的完整恢复
+
+用八组装配恢复全部 64 个地址概率，刻画一次与两次应用同律所需的互补对称性。
+
+- [证明](replay/orthogonal-native-guarded-law-recovery-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-guarded-law-recovery-replay.py)
