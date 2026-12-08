@@ -1018,7 +1018,11 @@ def check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, 
             assert len(halfspaces) == 35 and halfspaces.pop((0, 0, 0)) <= 0
 
             combined = {}
+            axis_pairs = []
             for (a, b), (c, d) in combinations(halfspaces.items(), 2):
+                sum_normal = tuple(x + y for x, y in zip(a, c))
+                if sum(coordinate != 0 for coordinate in sum_normal) == 1:
+                    axis_pairs.append((sum_normal, b + d))
                 for ai, ci in zip(a, c):
                     if ai * ci >= 0:
                         continue
@@ -1028,6 +1032,7 @@ def check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, 
                         combined[normal] = max(bound, combined.get(normal, bound))
                     else:
                         assert bound <= 0
+            assert len(axis_pairs) == 48
 
             measurements = (
                 tuple(cycle_dot(base, signs_for_axis) for signs_for_axis in observed),
@@ -1042,7 +1047,9 @@ def check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, 
 
                 single = max(Fraction(0), *(violation(a, b) for a, b in halfspaces.items()))
                 radius = max(single, *(violation(a, b) for a, b in combined.items()))
-                vertex = cycle_box_vertex(halfspaces, measured, radius)
+                axis_radius = max(single, *(violation(a, b) for a, b in axis_pairs))
+                assert axis_radius == radius
+                vertex = cycle_box_vertex(halfspaces, measured, axis_radius)
                 assert vertex is not None
                 assert max(abs(a - b) for a, b in zip(vertex, measured)) == radius
                 if radius:
@@ -1076,6 +1083,7 @@ def check_nonuniform_cycle_tolerance(signs, extra, marginals, law_coefficients, 
     controls = ", ".join(f"{single} to {radius}" for single, radius in
                          (forward_controls[base] for base, _, _ in strict_examples))
     print(f"nonuniform cyclic Pauli necessity controls: {controls}")
+    print(f"equal-weight cyclic Pauli axis pairs: {checked} radii agree, {len(axis_pairs)} pairs per calibration")
 
 
 def check_cyclic_pattern_mass(signs, extra):
