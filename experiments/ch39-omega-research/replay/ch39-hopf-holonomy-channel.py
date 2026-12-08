@@ -998,25 +998,32 @@ def certify_bell_gap_with_off_axis_weight():
           "singlet-input excess 3/10 over the union bound and 2/5 over the sharp XOR bound")
 
 
+def singleton_matching_kraus(axis, bell, zero, shifted, other):
+    """Build the singleton-cut channel from three integer amplitude ratios."""
+    normalization = shifted ** 2 + 2 * other ** 2
+    target_probability = 1 - Q(3 * zero ** 2, normalization)
+    target = matmul(tensor(PAULI[axis], PAULI[0]), bell[0])
+    kraus = [(target_probability / 16, target)]
+    for branch in (1, 2, 3):
+        # The Bell projectors in this replay are scaled by four.
+        diagonal = matrix_sum((zero, bell[0]), (shifted, bell[branch]),
+                              *((other, bell[a]) for a in (1, 2, 3) if a != branch))
+        free_word = tensor(PAULI[branch], PAULI[axis])
+        kraus.append((Q(1, 16 * normalization), matmul(free_word, diagonal)))
+    return kraus
+
+
 def certify_sharp_singlet_bell_calibration_gap():
     """Check the four-Kraus singleton-cut construction against actual signed calibrations."""
     bell = singlet_labelled_bell()
     labels = range(4)
     ratios = (Q(1), Q(13, 10), Q(3, 2))
     for axis in (1, 2, 3):
-        target = matmul(tensor(PAULI[axis], PAULI[0]), bell[0])
         for ratio in ratios:
             m, n = ratio.numerator, ratio.denominator
             c2 = 1 / (ratio ** 2 + 2)
             target_probability = 1 - 3 * c2 / 16
-            kraus = [(target_probability / 16, target)]
-            for branch in (1, 2, 3):
-                # The coefficients at labels 0, branch and the other two are
-                # proportional to 1/4, ratio and 1. The projectors are scaled by 4.
-                diagonal = matrix_sum((n, bell[0]), (4 * m, bell[branch]),
-                                      *((4 * n, bell[a]) for a in (1, 2, 3) if a != branch))
-                free_word = tensor(PAULI[branch], PAULI[axis])
-                kraus.append((c2 / (16 * n) ** 2, matmul(free_word, diagonal)))
+            kraus = singleton_matching_kraus(axis, bell, n, 4 * m, 4 * n)
             assert_trace_preserving(kraus)
             left = signed_local_pauli_law(kraus, True)
             right = signed_local_pauli_law(kraus, False)
@@ -1044,10 +1051,75 @@ def certify_sharp_singlet_bell_calibration_gap():
           "rational gap 95/164, radical optimum 3(1+sqrt(129))/64")
 
 
+def certify_mixed_bell_calibration_gap():
+    """Replay one maximizing channel from each side of the cut crossover."""
+    bell = singlet_labelled_bell()
+    labels = range(4)
+
+    def check_channel(axis, kraus, mixture, cut, expected_lr, expected_transition, expected):
+        assert_trace_preserving(kraus)
+        left = signed_local_pauli_law(kraus, True)
+        right = signed_local_pauli_law(kraus, False)
+        assert (left, right) == expected_lr
+        transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                           for probe in bell)
+        assert transition == expected_transition
+        sampling_law = tuple((1 - mixture) / 4 + (mixture if a == 0 else 0) for a in labels)
+        observed = bell_xor_law(transition, sampling_law)[axis]
+        matching_bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+        assert matching_bound == sum(left[i] if i in cut else right[i ^ axis] for i in labels)
+        assert (observed, matching_bound, observed - matching_bound) == expected
+
+    for axis in (1, 2, 3):
+        cut = {0, 3}
+        target_pair = matrix_sum((1, bell[0]), (1, bell[3]))
+        other_pair = matrix_sum((1, bell[1]), (1, bell[2]))
+        target = matmul(tensor(PAULI[axis], PAULI[0]), target_pair)
+        other = matmul(tensor(PAULI[1], PAULI[axis]), other_pair)
+        pair_transition = tuple(tuple(int(b == (a ^ axis ^ (0 if a in cut else 1)))
+                                      for b in labels) for a in labels)
+        uniform = (Q(1, 4),) * 4
+        pair_laws = ((uniform, (Q(1, 2), 0, 0, Q(1, 2))) if axis == 3 else
+                     ((0, Q(1, 2), Q(1, 2), 0), uniform))
+        check_channel(axis, ((Q(1, 16), target), (Q(1, 16), other)), Q(1, 2), cut,
+                      pair_laws, pair_transition, (Q(3, 4), Q(1, 2), Q(1, 4)))
+
+        mixture = Q(18, 23)
+        s = 1 + 3 * mixture
+        gamma = Q(11, 14)
+        # The positive eigenvalue selects the singleton profile B/C=1/gamma, A/C=1/s.
+        assert gamma ** 2 - gamma / (2 * s) == Q(1, 2)
+        zero, shifted, other = 23, 98, 77
+        assert (Q(zero, other), Q(shifted, other)) == (1 / s, 1 / gamma)
+        norm = shifted ** 2 + 2 * other ** 2
+        singleton_transition = []
+        for a in labels:
+            row = [Q(0)] * 4
+            if a == 0:
+                row[axis] = Q(6625, 7154)
+            for branch in (1, 2, 3):
+                amplitude = zero if a == 0 else shifted if a == branch else other
+                row[a ^ axis ^ branch] = Q(amplitude ** 2, norm)
+            singleton_transition.append(tuple(row))
+        singleton_laws = ((Q(551, 8176),) + (Q(7625, 24528),) * 3,
+                          tuple(Q(5875 if i == axis else 767, 8176) for i in labels))
+        gap = Q(3, 4) * (gamma - (1 - mixture))
+        assert gap > (s - 1) ** 2 / (4 * s)
+        check_channel(axis, singleton_matching_kraus(axis, bell, zero, shifted, other),
+                      mixture, {0}, singleton_laws, tuple(singleton_transition),
+                      (Q(72875, 94024), Q(713, 2044), Q(549, 1288)))
+        assert gap == Q(549, 1288)
+
+    print("Mixed Bell calibration: six exact CPTP channels on all three axes, "
+          "two-label cut at 1/2 gives 3/4 - 1/2 = 1/4, "
+          "singleton cut at 18/23 gives 72875/94024 - 713/2044 = 549/1288")
+
+
 def main():
     certify_biased_bell_calibration_obstruction()
     certify_bell_gap_with_off_axis_weight()
     certify_sharp_singlet_bell_calibration_gap()
+    certify_mixed_bell_calibration_gap()
     certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
