@@ -1,4 +1,4 @@
-"""Replay fixed-size and arbitrary-size rebit witnesses for a normalized-square beat."""
+"""Replay exact real-product witnesses for a normalized-square beat."""
 
 import argparse
 from fractions import Fraction
@@ -184,6 +184,87 @@ def verify_output_disks():
         print(f"  c = 1/2 gives diameter {2 * half_radius}.")
 
 
+def verify_three_level_composition():
+    # Columns of the multiplication (u dot v, u cross v) in the product basis.
+    identity_three = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    gram_factor = (
+        (1, 0, 0, 0, 1, 0, 0, 0, 1),
+        (0, 0, 0, 0, 0, 1, 0, -1, 0),
+        (0, 0, -1, 0, 0, 0, 1, 0, 0),
+        (0, 1, 0, -1, 0, 0, 0, 0, 0),
+    )
+    transpose_factor = tuple(zip(*gram_factor, strict=True))
+    row_gram = multiply(gram_factor, transpose_factor)
+    assert diagonal(row_gram) == (3, 2, 2, 2)
+    assert row_gram == tuple(
+        tuple(row[i] if i == j else 0 for j in range(4))
+        for i, row in enumerate(row_gram)
+    )
+    block = scale(Fraction(1, 9), multiply(transpose_factor, gram_factor))
+    assert trace(block) == 1
+    assert trace(multiply(block, block)) == Fraction(7, 27)
+    mixed_block = scale(Fraction(1, 9), tensor(identity_three, identity_three))
+
+    # These six matrices span all real symmetric one-site tests.
+    symmetric_tests = tuple(
+        tuple(
+            tuple(int((i, j) in ((a, b), (b, a))) for j in range(3))
+            for i in range(3)
+        )
+        for a in range(3)
+        for b in range(a, 3)
+    )
+    for first, second in product(symmetric_tests, repeat=2):
+        test = tensor(first, second)
+        assert symmetric_expectation(block, test) == symmetric_expectation(mixed_block, test)
+
+    identity_block = tensor(identity_three, identity_three)
+    mixed = tensor(mixed_block, scale(Fraction(1, 2), IDENTITY))
+    endpoint = scale(
+        Fraction(1, 2),
+        add(tensor(block, projection(IDENTITY, Z)), tensor(mixed_block, projection(IDENTITY, Z, -1))),
+    )
+    rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
+    rotation_transpose = tuple(zip(*rotation, strict=True))
+    assert multiply(rotation, rotation_transpose) == IDENTITY
+    lift = tensor(identity_block, rotation)
+    lift_transpose = tensor(identity_block, rotation_transpose)
+    flip = tensor(identity_block, X)
+    witnesses = (endpoint, multiply(multiply(flip, endpoint), flip),
+                 multiply(multiply(lift, endpoint), lift_transpose))
+    axes = ((0, 1), (0, -1), (Fraction(24, 25), Fraction(-7, 25)))
+    readouts = (tensor(identity_block, X), tensor(identity_block, Z))
+
+    input_checks = 0
+    for first, second, control in product(symmetric_tests, symmetric_tests, (IDENTITY, X, Z)):
+        test = tensor(tensor(first, second), control)
+        expected = symmetric_expectation(mixed, test)
+        assert all(symmetric_expectation(state, test) == expected for state in witnesses)
+        input_checks += 1
+
+    output_checks = 0
+    retentions = (Fraction(0), Fraction(1, 2), Fraction(1), Fraction(-2, 3))
+    for witness, axis in zip(witnesses, axes, strict=True):
+        for weight in (Fraction(1, 2), Fraction(1)):
+            state = add(scale(weight, witness), scale(1 - weight, mixed))
+            for retention in retentions:
+                effective = (weight * retention)**2
+                radius = 2 * effective / (3 + 2 * effective)
+                result = next_frame(state, retention)
+                actual = tuple(symmetric_expectation(result, readout) for readout in readouts)
+                assert actual == tuple(radius * component for component in axis)
+                if effective:
+                    general_bound = effective / (1 + effective)
+                    assert radius < general_bound
+                else:
+                    assert result == mixed
+                output_checks += 1
+
+    print("Two real three-level systems | rank 4 | purity 7/27")
+    print(f"Two-level control | {input_checks} input moments per witness | {output_checks} exact output vectors")
+    print("  c = 1/2 gives radius 1/7. c = 1 gives radius 2/5, below the purity-based bound 1/2.")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -218,8 +299,13 @@ def main():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
-    if parser.parse_args().output_disk:
+    replays = parser.add_mutually_exclusive_group()
+    replays.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
+    replays.add_argument("--three-level", action="store_true", help="replay the real three-level witnesses")
+    arguments = parser.parse_args()
+    if arguments.output_disk:
         verify_output_disks()
+    elif arguments.three_level:
+        verify_three_level_composition()
     else:
         main()

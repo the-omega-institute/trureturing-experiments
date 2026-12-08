@@ -551,3 +551,11 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 ~~~
 
 Extend the same matrix update to $k+1$ rebits and require every initial real local product expectation to agree with the maximally mixed state. For $m=2^k$ with $k\ge1$, the sharp radius of the real single-site Bloch disk is $c^2(m-2)/(4+c^2(m-2))$. The replay constructs a Wootters rank-two density matrix in one conditional block and the maximally mixed matrix in the other. It checks both signs, one rational rotation, and mixtures of each witness with the uniform state. The replay covers two through five rebits, includes a negative retention as an algebraic check, and recovers the three-rebit diameter $2/9$ at $c=1/2$. [Wootters, Eqs. (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [Formalization request #1825](https://github.com/the-omega-institute/trureturing-requests/issues/1825)
+
+### A two-level control over two real three-level systems
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --three-level
+~~~
+
+Use the same beat on a real tensor product with local dimensions $3,3,2$. The dot and cross products give a Gram factor for a rank-four state on the first two sites. The replay checks purity $7/27$, flat input statistics on a basis of 108 symmetric product tests per witness, and 24 exact output vectors. The endpoint places this state in one control block and the maximally mixed state in the other. It gives readout radius $1/7$ at $c=1/2$ and $2/5$ at $c=1$. The general bound from purity at most $1/3$ gives $1/2$ at $c=1$. The sharp upper bound is argued in the formalization request. [Formalization request #1827](https://github.com/the-omega-institute/trureturing-requests/issues/1827)
