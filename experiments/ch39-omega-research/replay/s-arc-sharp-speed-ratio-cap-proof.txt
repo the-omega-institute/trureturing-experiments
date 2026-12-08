@@ -1,0 +1,38 @@
+Sharp large-cap constant for the independent planar speed ratio
+
+Use the original S arc and outer semicircle, k²=3, two labeled Berger proper-time histories, common signed start and finish, and resting fibre endpoints. Allow independent planar arclength schedules and an overall time scale slow enough to be timelike. Bound the S fibre rate by |w|<=M. Set r=(v_O/v_S)^2 and let e(M) be the infimum of ||r−1||_infinity among these schedules. Use C,H,B,Q,K and the two matching equations from s-arc-independent-speed-dual-clock-proof.txt. Define
+
+    A=sqrt((1−H)/3),    w_eq=sigma(A−B/2)/C,
+    J_eq=integral_0^pi sqrt(K(s,w_eq(s))) ds,    Delta=pi/2−J_eq.
+
+The bounded equal-speed profile extends continuously to both endpoints, is odd under s->pi−s, and has integral zero. Prior estimates give 0<J_eq<=13 pi/30, so Delta>0. Then
+
+    lim_(M->infty) M e(M) = 3 Delta²/128.
+
+For a lower bound consider any sequence of matching schedules with M->infty and M||r−1||_infinity->lambda<infty. Write epsilon=||r−1||_infinity. On each half the root Q has sign sigma wherever A²>epsilon/3 on the connected component containing the endpoint. Indeed Q²=A²+(r−1)/3 and the endpoint rest fixes the sign. For each endpoint, let y=M s or y=M(pi−s). In every bounded y interval there is uniform convergence C=y²/(2M²)+O(y^4/M^4), A->1/2 and Q->sigma/2. Therefore
+
+    r−1 = 3 C(w−w_eq)(Q+sigma A)
+
+gives, uniformly away from y=0,
+
+    limsup |w(y/M)|/M <= min(1,2 lambda/(3 y²)).
+
+The analogous assertion holds at the other endpoint. In this scaling K/M²−(w/M)² tends to zero uniformly on bounded y intervals. The scaled integrand (w±sqrt K)/M therefore has absolute value bounded above in the limit by twice the same envelope. The contribution of the bounded equal-speed profile on these intervals vanishes.
+
+To estimate the remainder, on end intervals outside [0,L/M] take a fixed sufficiently small unscaled length s_0. There |Q+sigma A| has a uniform positive lower bound. The integral of |w−w_eq| between L/M and s_0 is O(epsilon M/L) because C is bounded below by a positive multiple of s². For fixed station sqrt(K) is 1-Lipschitz in w by its positive completed-square form. On the remaining interior interval C>=c(s_0)>0, and the global O(sqrt(epsilon)/C) difference bound from s-arc-clock-speed-ratio-lower-bound.txt makes the rate and phase differences vanish. Let M tend to infinity with fixed L, then let L tend to infinity. Each endpoint contributes at most
+
+    2 integral_0^infty min(1,2 lambda/(3 y²)) dy = 4 sqrt(2 lambda/3)
+
+to the increase in the absolute relative fibre integral. The outer rate cannot change sign in the open interval because K>0 for C>0. With either sign, the equal-speed limit integral has absolute value J_eq. Signed terminal matching requires an absolute value of at least pi/2. Hence Delta<=8 sqrt(2 lambda/3), which proves lambda>=3Delta²/128.
+
+For the upper bound fix lambda>3Delta²/128. Choose a nonnegative smooth b of compact support in (0,infty), with b(y)<1 and 3 y² b(y)/2<lambda on its support, and with 4 integral b>Delta. Such a bump is obtained by approximating the envelope min(1,2 lambda/(3 y²)) from below, with a fixed small margin in both inequalities. On both ends of the equal-speed profile add aM b(y), with a in [0,1] and y measured from the corresponding endpoint as above. Cut off the bounded original profile to impose endpoint rest within the same O(1/M) end intervals. Uniformly in a, the modified profile obeys |w|<=M for large M. On each end interval r−1=3 sigma a y² b(y)/(2M)+o(1/M), uniformly, by the exact difference formula. Thus the speed-ratio cost meets lambda/M with a fixed asymptotic margin. The arclength discrepancy of the modified profile is O(M^-2) because r−1 has size O(1/M) on a length O(1/M). Add the same small interior correction as in the independent planar schedule proof, using a fixed bump where C Q_eq>0. The scalar implicit equation restores integral sqrt(r)=pi by a coefficient O(M^-2), continuously in a. This change preserves the speed-ratio budget and the cap.
+
+Choose the negative continuous outer rate. By the scaled K calculation the terminal fibre integral J is J_eq+4 a integral b+o(1), uniformly in a. At a=0 it is below pi/2 and at a=1 it is above. A continuous choice attains pi/2 exactly, giving signed matching. Both endpoint rates vanish. This proves the upper bound for every lambda strictly above the displayed constant and completes the limit. The large-cap limit involves a growing peak rate. A specified finite laboratory time further imposes timelikeness and may bound M.
+
+The limit is the same if the cap M applies to both fibre rates. The lower bound already uses only the S cap. For the construction, choose b uniformly below one. In the scaled endpoint intervals, |w_O|/M=sqrt(K/(r M²)) converges uniformly to a b because r tends uniformly to one. Away from those intervals the two rates remain uniformly bounded. Hence the upper construction obeys the outer cap as well for large M.
+
+The replay encloses 3 Delta²/128 between 0.009415896636209 and 0.009428617561341 using rational outward rounding. Its baseline formula is regular after the half-angle change x=tan(s/2). Write P=(1−x²)/sqrt(1+x⁴), a_0=sqrt((C+3)/12). Then A=P a_0 and
+
+    w_eq=sigma P (3C²+3C−2)/(12(a_0+P(1+C)/2)).
+
+The squared outer rate on this baseline is w_eq²+C(2+C)/12. The exact expression in terms of the baseline integral is used for the sharp constant.
