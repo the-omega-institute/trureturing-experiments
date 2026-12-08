@@ -1,0 +1,26 @@
+A bounded two-parameter forward dual-clock schedule at the standard scale
+
+Use the actual S and outer tracks, independent outer arclength timing, and k²=3 as in s-arc-independent-speed-dual-clock-proof.txt. Keep the S planar speed fixed at av_S=1/3. The two integral equations for forward clock matching and signed endpoint return have a solution of the form
+
+    w(s)=A sin(s)+B sin(s) cos(s)
+
+in the coefficient box ||(A,B)−(0.2785,−0.2431)||_infinity<=0.005. The solution in this box is unique for this two-parameter form. It has endpoint fibre rest and uniformly bounded speeds. The proof is by rigorous integral enclosure and a contraction, so the displayed approximate centre is only used to describe an exact root.
+
+On either half, put x=tan(s/2) for the first half and x=tan((pi−s)/2) for the second. Both integrals become integrals on [0,1] with d=2/(1+x²), cosine magnitude c=(1−x²)/(1+x²), C=2x²/(1+x⁴), H=(1+C)²/4 and B_0=1−C². On the half with side sign sigma write
+
+    W=d(A+sigma B c),    w=x W,
+    Q=C x W+sigma B_0/2,    r=H+3Q²,
+    k=(1−C²/4)W²−sigma (2x/(1+x⁴)) W B_0/4
+      +(2/(1+x⁴))(1+C)²(2−C)/16.
+
+The quantity K from the schedule equals x² k. Removing this factor keeps the second integrated formula regular at the endpoints.
+
+Let F be the two-component function with first component the sum over both halves of the integral of d sqrt(r), minus pi. Its second component is the sum of the integral of d x(W+sqrt(k)), minus pi/2. These are exactly the arclength and signed phase constraints. The replay encloses F at the centre and the full Jacobian DF over the coefficient box. It uses 8192 equal subintervals in x on each half, with outward fixed-point integer rounding at scale 10^15. Enclose pi using Machin's arctangent formula and alternating rational bounds. The square-root and derivative enclosures stay in their regular branches on every subinterval.
+
+With the rational matrix
+
+    M = [[0.2987, 0.2836], [2.8810, -0.6089]],
+
+the map T(p)=p−M F(p) has infinity-norm Lipschitz constant less than 0.111 and centre displacement less than 0.002030. Their sum after multiplying the first by the radius is less than 0.005. The box is therefore invariant and the contraction yields one exact solution. Since M is invertible its fixed points are exactly the roots of F in the box.
+
+The same interval cells give |w_S|<0.36, |w_O|<0.68, and 0.80<sqrt(r)<1.14. Both normalized spatial squared speeds are below 1.30 before multiplying by (av_S)^2. At av_S=1/3 this is strictly timelike and verifies the actual standard S planar scale. The outer instantaneous planar speed is v_S sqrt(r). These bounds use no change in the S speed, and both physical clocks and the signed endpoint are matched exactly in the independent-timing model.
