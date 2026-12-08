@@ -1,0 +1,124 @@
+Joint reachability of the signed normal and moving tangent frame
+
+Use the canonical half-overlap pulses implemented at the
+selected half-duration stops. Let H be the group of the
+24 signed Hurwitz units, Q8 its coordinate quaternion
+subgroup, and [x] the class of x in H/Q8 = C3. Omit the
+two axial normals ±i to obtain the regular graph B.
+
+For a starting normal x in B and a proposed terminal
+normal y in B, trivialize each tangent frame by left
+translation by its normal. A target moving-coordinate
+rotation R is realizable by regular half pulses exactly
+when the following conditions hold.
+
+* R belongs to SO(3,Z[1/3]), and its reduction modulo 2
+  is an even permutation.
+* The cyclic permutation represented by R modulo 2
+  is the class [conj(x)y]. Here the quotient class of
+  d is identified with the coordinate permutation of
+  conjugation by d modulo 2.
+
+If 3^m is the least denominator of R, a realizing path
+uses at most m+10 half pulses. Every realization uses
+at least m. The construction keeps all the intermediate
+normals in B.
+
+For a local increment d with real part 1/2, the half
+pulse advances the normal from x to x d. With s the
+positive square root of d, its tangent action in the
+moving frames is S_d = Ad_(conj(s)). Its entries have
+denominators dividing 3. Modulo 2 it is a three-cycle,
+and its square is Ad_(conj(d)). In the cyclic group of
+these permutations, taking the square root of the
+inverse of Ad_d recovers Ad_d. Therefore S_d modulo 2
+represents [d]. This verifies the compatibility
+condition by composing the pulses and using the
+abelian quotient H/Q8. Each pulse contributes at most
+one ternary denominator, giving the lower bound.
+
+The integer tangent actions can all be reached with
+short guarded paths. To prove this by a finite exact
+certificate, use blocks of two equal local increments.
+From a state (v,[b]_±) such a block passes through v d
+and ends at v d², with new frame represented by
+[conj(d)b]_±. Here [b]_± identifies only opposite
+quaternion signs and represents the tangent action
+Ad_b. Require both visited normals to lie in B. The
+replay exhausts this graph from (x,[1]_±) for every
+x in B. In each case it reaches exactly the 88
+compatible states, with maximum distance five blocks.
+The compatibility class leaves four projective frame
+choices for each of the 22 candidate normals. Testing
+every transition uses exact rational quaternions.
+Consequently every compatible integer frame action
+at the required regular normal uses at most ten half
+pulses. The same enumeration on the full graph
+reaches all 96 compatible states from each of its
+24 sources, with maximum distance four blocks.
+
+For m>0, let L be the image line of 3^m R modulo 3.
+The ternary normal form theorem gives two orientations
+of the elementary tangent axis L. For either orientation
+the inverse elementary rotation on the left reduces
+the denominator to 3^(m−1). These two orientations
+correspond to inverse local increments d and conj(d).
+Given the required terminal normal y, the two possible
+predecessors are y conj(d) and y d. They are distinct,
+and each has positive overlap 1/2 with y. Since the
+omitted tips are antipodal, at least one predecessor
+lies in B. Choose that one, remove its last half
+pulse, and repeat. At each removal the compatibility
+class changes by the same [d] in the endpoint and
+the frame. The process reaches a compatible integer
+target, which the finite certificate realizes with
+at most ten half pulses. Append the selected m last
+pulses in chronological order.
+
+For example, with sign triples listed +++ through ---,
+the four double blocks with increment indices 0,2,0,2
+move 1 to −1 in B and return the moving tangent
+rotation to identity. Its complete ambient action
+is −I. Thus the signed endpoint resolves a distinction
+hidden by the projective endpoint and the entire
+moving tangent matrix. The theorem concerns terminal
+normal and frame reachability. The selected paths
+have their own durations and prefix clock records.
+
+Matched clocks for the two ambient signs
+
+The same example can be paired with the four double blocks
+0,2,3,1. The two paths start at 1 and have the same first
+four pulses. The second path finishes at 1 with ambient
+action I. At every pulse the ordered endpoint projections
+onto span(1,i) coincide, up to simultaneous negation of
+both endpoint projections. The replay checks this
+identity, as well as the signed terminal normals and the
+two identity moving tangent actions. These paths use eight
+half pulses, with each pulse still passing its own guard.
+
+Use one common parametrization for corresponding half
+arcs. The spherical interpolation on an edge is a linear
+combination of its endpoint vectors with coefficients
+determined by normal arclength. Since the marked body
+axis lies in span(1,i), its axial height profile on one
+arc is the profile on the other multiplied by a constant
+sign. The projected input speed in the normal metric
+is one. In the regular inverse-Gauss metric the angular
+scale depends only on the square of the axial height,
+and the squared meridional component is the squared
+height derivative divided by one minus squared height.
+The induced body speeds are therefore equal at every
+common instant. Choose a timelike timing on the common
+motion intervals to obtain equal physical proper-time
+prefixes. The same normal arc angles give equal reset
+overlap clocks as well. This works throughout the
+regular belt for the small starting axial heights
+used by the original short-echo preparation.
+
+Consequently the projective terminal normal, the moving
+tangent readout, and both stated clock prefixes can be
+equal even when the two complete ambient actions are
+I and −I. The signed terminal normal distinguishes
+them. This is an explicit equivalence result for the
+selected observations in the guarded normal model.

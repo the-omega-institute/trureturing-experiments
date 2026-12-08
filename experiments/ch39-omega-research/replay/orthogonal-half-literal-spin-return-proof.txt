@@ -1,0 +1,114 @@
+Matched-clock central spin return at a common signed normal
+
+For a half pulse with local increment d at x, put
+s=(1+d)/sqrt(3). Its positive Spin(4) factors are
+(x s conj(x), conj(s)), and the new normal is x d.
+For a sequence of such increments write x_0 and x_n
+for the signed initial and terminal normals. The
+accumulated right factor is r=conj(s_1...s_n), and
+the left factor is x_n r conj(x_0). This follows
+by substituting x_i=x_(i−1)s_i² in each left
+factor and telescoping. In particular a closed
+signed normal path with r=±1 has factors (±1,±1).
+Both signs give ambient action I. On a spinor
+representation carrying either fundamental Spin(4)
+factor, the negative pair acts by −I.
+
+Number the eight positive half units by sign triples
++++ through ---, in the order of the half-pulse
+catalogue. The following two paths start at 1:
+
+    (0,1,1,1,1,1,1,7)
+    (0,1,1,7,2,2,4,7)
+
+Both paths remain in the regular signed Hurwitz graph
+and end at 1. The first makes a six-edge great-circle
+turn between its common entry and exit arcs. Its spin
+factors are (−1,−1). The second gives (1,1).
+The replay multiplies twice-scaled normal coordinates
+and integer spin numerators exactly. At each of the
+eight arcs it also checks that the ordered endpoint
+projections onto span(1,i) coincide up to one
+simultaneous negation. Thus corresponding axial height
+profiles agree up to sign for the registered body axis
+in this plane. Both arcs have the same normal angular
+speed under the same normalized time. In the regular
+inverse-Gauss metric their body speeds consequently
+agree pointwise, since the angular scale and squared
+meridional component use the squared height and its
+squared derivative. Any common timelike schedule then
+gives identical proper-time and reset-overlap prefixes.
+
+The negative right spin factor requires at least six
+half pulses. Each s_i has round unit-quaternion distance
+π/6 from 1, while the distance to −1 is π. Equality
+requires the successive spin segments to form a single
+minimizing great semicircle. Hence at length six all
+local increments are the same d. A pair with opposite
+spin signs at registered base 1 and with the stronger
+per-edge span(1,i) projection match used above requires
+at least eight pulses. For a length-six negative word
+the normal vertices are d^k, and none has zero
+projection onto span(1,i). Any companion matching the
+ordered projections up to simultaneous sign on each
+edge must retain the positive matching sign throughout,
+since both start at 1. Its midpoint and endpoint are
+then −1 and 1. Three π/3 arcs between antipodes form
+a single great semicircle. Write u,v for the local
+imaginary axes of the two semicircles. The positive
+right spin sign requires u v=1, or v=−u. The axial i
+component at the first vertex after −1 forces v_i=u_i,
+and u_i is nonzero. This excludes length six.
+There is no odd-length word with scalar right factor
+±1, since its half-spin numerator has rational
+coordinates and its common denominator (2sqrt(3))^n
+is irrational when n is odd. The displayed pair
+attains eight for this specified profile match.
+
+At a regular equatorial normal x with zero projection
+onto span(1,i), for example j, six pulses suffice even
+for every nearby registered body axis in this plane.
+Use a fixed positive half unit d. Both paths follow
+three increments d to −x. The first continues with
+d,d,d, and the second uses conj(d) three times.
+The two terminal normals are x, and the signed spin
+factors are respectively negative and positive.
+On the second half the heights at the same normal
+arclength are negatives of one another since x and
+−x have zero height. The replay checks all 16 choices
+of d and x in {j,k} remain in the regular graph. The
+two six-edge routes share the exact integral tangent
+domain on the Hurwitz order. Along their common
+great circle the complete ambient operations are
+powers of a single rotation C. Its square is a
+full literal gate that preserves the Hurwitz order.
+Even powers preserve the order, and every odd power
+has the same integrality domain as C. The two
+routes therefore impose the same half-edge divisor
+guard on the incoming tangent register. This adapts
+the earlier actual waist central-spin loop to the
+exact half-overlap alphabet.
+
+To read the sign coherently, choose the two routes
+conditionally on an ancillary path bit and carry a
+signed spinor through the common timing. On a sector
+where the two complete return isometries are W and
+−W, the path X outcomes are −1 with probability one
+on any incoming spinor, including an entangled state.
+Any common isometric suffix preserves the overlap.
+If the realized isometries W_+,W_- satisfy
+||W_++W_-||≤epsilon, the wrong X outcome has
+probability at most epsilon²/4. This follows by
+projecting the controlled output onto the path plus
+state, whose amplitude is (W_++W_-)ψ/2.
+
+The return isometry includes every retained degree
+of freedom. For instance, with route records E_+
+and E_- independent of the spinor, the X expectation
+is −Re⟨E_+|E_-⟩. Identical records preserve the full
+signal and orthogonal records erase it. At the signed
+normal and full vector frame level both routes have
+the same return values. The controlled spinor
+operation and the common return of other retained
+degrees of freedom are the remaining carrier
+requirements for the deterministic sign reading.
