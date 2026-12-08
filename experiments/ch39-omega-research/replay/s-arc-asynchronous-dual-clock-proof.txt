@@ -1,0 +1,24 @@
+Two forward Berger clocks can agree with different planar arclength rates
+
+Use the unit calibrated S and outer base tracks and the two labeled Berger readings in s-arc-outer-dual-clock-obstruction-proof.txt. Use k²=(b/a)²=3. Unlike the equal-arclength-station model, permit the two planar arclength parameters to progress at different rates in the same laboratory time. Let s denote the S arclength and set the laboratory time t=3a s, so the forward duration is still 3 pi a. Let the outer arclength be f(s). Keep the original signed start, zero endpoint fiber speeds and equal signed terminal spinors.
+
+Write C=sin²(s)/(1+cos²(s)), B=1-C², H=(1+C)²/4 and sigma=+1 on the first half and -1 on the second. For an S fiber rate w(s) set A=Cw+sigma B/2. Its two squared Berger speeds per squared planar arclength in units of a² are U=H+3w² and V=H+w²+2A². The outer squared readings are U_O=1/4+3w_O² and V_O=3/4+w_O², independent of its arclength station. The equalities for common laboratory time require
+
+    U=f'² U_O,    V=f'² V_O.
+
+Since 3V_O-U_O=2, these relations determine the strictly positive reparameterization and the magnitude of w_O:
+
+    R=f'=sqrt(H+3A²),    W=f'|w_O|=sqrt(H/4+w²-A²/4).
+
+Make the outer rate nonpositive by choosing w_O(f(s))=-W(s)/R(s). These expressions solve both equalities exactly. Since R>0, f(s)=integral_0^s R(u)du is a strictly increasing station map. To finish at the end of the outer semicircle one needs integral_0^pi R ds=pi. The horizontal terminal sign relation from the calibrated unit arcs requires integral_0^pi (W+w)ds=pi/2. These enforce, respectively, correct outer arclength and the relative fiber phase -pi/2.
+
+Set w(s)=sin(s)(eta+xi cos(s)) with constants eta and xi. On the first half let p=sin(s), q=cos(s) and use the paired formulas on the two half-arcs, with k_sigma=eta+sigma xi q. Then A_sigma=C p k_sigma+sigma B/2. For W a convenient expression with regular radicand even at the start and end is
+
+    W_sigma=p sqrt((1+C)^3(2-C)/32+(1-C²/4)k_sigma²
+                   -sigma p B k_sigma/(4(1+q²))).
+
+It follows by expanding W², then using C=p²/(1+q²) and 1+q²=2/(1+C). The radicand is positive. Indeed its first term is at least 1/16 for C in [0,1], its quadratic coefficient is at least 3/4, and the absolute linear coefficient is at most 1/4. Completing the square gives a lower bound 1/24. Thus both w and w_O vanish at the endpoints, and all the constructed rates are continuous through the seam because B tends to zero there and both formulas use the same w at that point.
+
+The interval replay bounds the two normalized constraint integrals and their analytic derivatives by evaluating each integrand on 8192 panels of the half interval. It certifies a solution in the sup-norm box of radius .004 centered at (0.2785054594795,-0.2430655541703). A fixed preconditioned map has derivative norm below .087 and center displacement below .0008, hence maps the box into itself as a contraction. The preconditioner is invertible by its inverse residual bound. The solution therefore satisfies both original integral equations exactly. The two distinct sinuous fiber histories need no instantaneous sign resets.
+
+The S speed in the laboratory units is 1/(3a), and both squared laboratory spatial speeds are the S normalized readings divided by 9. In the certified box |w|<.53 and |A|<1.03, which gives U,V<9. Both lifts are strictly timelike and their two labeled proper-time histories agree pointwise in laboratory time. The outer end occurs at f(pi)=pi, and the signed endpoint condition makes the full auxiliary left transports agree. A common horizontal return is then legitimate in a longer augmented comparison. The present assertion concerns the original forward duration. A single-carrier composition with the four literal guarded steps and both clocks within the same total duration has a further joint-speed budget to satisfy.

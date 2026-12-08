@@ -1,0 +1,21 @@
+Four serial address-7 steps exceed the original duration with both Berger clocks
+
+Use b²/a²=3 and measure at a registered quaternion q both the Berger speed of q and of its throat image q†i. A schedule strictly timelike for both must have duration greater than the integral of the maximum of their two spatial speeds. This integral is independent of any common increasing time parametrization of the quaternion path.
+
+For any path from 1 to the signed registered address-7 output, write q=z_1+z_2 j with complex coordinates z_1=cos(eta) exp(i phi), z_2=sin(eta) exp(i psi) and 0<=eta<=pi/2. At arrival eta=pi/4, and the phase change in phi is ±pi/4 modulo 2pi, since all four signed coordinates have magnitude 1/2 and the scalar part is positive. Right multiplication by exp(i alpha) rotates z_1,z_2 with opposite signs, and left multiplication rotates both with the same sign. Consequently the two Berger anisotropies use the squares of cos²(eta) phi' ± sin²(eta) psi'. The sign induced by the throat map does not change the square. The pointwise maximum of these squared vertical terms is at least cos^4(eta) phi'^2, by the average of the two squares. The common round speed contributes eta'^2 + cos²(eta) phi'^2 + sin²(eta) psi'^2. Thus the maximum speed divided by a is at least
+
+    sqrt(eta'^2 + k(eta)^2 phi'^2), where k(eta)^2=cos²(eta)(1+2cos²(eta)).
+
+Suppose the maximum-speed length divided by a were below 5pi/12. The total variation of eta is at least 2M-pi/4, with M=max eta. Hence pi/4<=M<pi/3. In particular z_1 never vanishes, so phi has a continuous real lift and its variation is at least pi/4. The displayed speed inequality extends across z_2=0 by dropping the nonnegative z_2 phase term or taking the coordinate limit.
+
+For any momentum 0<m<k(M), Cauchy–Schwarz gives a pointwise lower bound on this speed by
+
+    m |phi'| + sqrt(1-m²/k(eta)²) |eta'|.
+
+Let g(eta)=sqrt(1-m²/k(eta)²). A path from eta=0 to eta=pi/4 that reaches M accumulates at least integral_0^(pi/4) g + 2 integral_(pi/4)^M g in the second term. This follows by considering the path before and after it first reaches M. Divide the possible M interval into 48 bins with endpoints (1/4+j/576) pi. In a bin select m strictly below k of its upper endpoint, and use the lower endpoint for the latter integral. The integrand g decreases, so sums of its right-endpoint values are lower bounds. The outward interval replay proves that the resulting combined lower bound exceeds 5pi/12 in every bin. The minimum among its 48 certified lower bounds is greater than 1.3219. This contradicts the putative short path and proves the required lower bound 5pi a/12 per registered step. The same bound holds on reversing the signed endpoints.
+
+For the calibrated forward S versus outer pair, the outer throat reading per squared planar arclength in units of a² is V_O=3/4+w_O². Any completion of the outer semicircle therefore consumes at least sqrt(3) pi a/2 of the maximum-speed length, regardless of asynchronous station scheduling. The common return from the antipodal base point to the signed initial quaternion has length at least pi a/2 by round distance. The literal address-7 sequence then runs twice from 1 to the body-diagonal output and back. The total duration required for both clocks is greater than
+
+    a pi (3 sqrt(3)+13)/6 > 3 pi a.
+
+The excess is at least a pi (3 sqrt(3)−5)/6. This rules out the four-step serial splice at the original total laboratory duration for both clocks, even though the forward histories themselves can match asynchronously and the splice fits a single Berger clock. The bound concerns the serial forward, return and address-7 program, with registered transitions between the specified signed endpoints. A shorter native word, parallel transport on an independent carrier, or another physical clock definition has a different timing constraint.

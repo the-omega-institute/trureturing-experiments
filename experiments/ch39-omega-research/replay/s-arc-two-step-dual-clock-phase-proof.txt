@@ -1,0 +1,26 @@
+One guarded return per arm fits both labeled clocks at the original total duration
+
+Use address 7 and its compressed overlap M=A D B*, with real positive diagonal D, as in native-purifier-continuous-phase-proof.txt. The new interval certificate chooses real rotations X1,X2,X3 satisfying the same trace conditions tr(D X_j)=1/2 and tr(D P_j X_j)=0, now with global coordinate projections Q_j onto e3,e2,e1 in that order, and the additional closure condition tr(D X1 X2 X3)=1/2. The registered rotation prefixes are R_j=X1 ... X_j and P_j=R_(j-1)* Q_j R_(j-1). The outward replay inherits the same exact singular value enclosures for D. Seven free Cayley variables solve the seven real equations. The derivative bound is below .049 and the center displacement below 3.31e-6 in a box of radius 3e-5. The preconditioner is invertible, so the contraction yields an exact zero of the equations.
+
+Put X4=(X1 X2 X3)*. The closure condition gives tr(D X4)=1/2, since the guard is real. For any unit phase z, let X'_j(z)=(I+(z−1)P_j)X_j for j=1,2,3. They obey the forward and reverse trace constraints in their respective SVD coordinates. The same orthogonal rank-one telescoping now gives
+
+    X'_1(z) X'_2(z) X'_3(z) X4 = z I.
+
+Split the four factors across the two arms. Their transposed total purifiers are
+
+    V_S(z)=A X'_1(z) X'_2(z) A*,
+    V_O(z)=A X4* X'_3(z)* A*.
+
+Thus V_S(z)=z V_O(z). To implement any product A X Y A* with X,Y in the real-trace guard level, reverse the two transposed factors A X B* and B Y A* when applying the physical purifier. Their signed carrier steps follow g and g†, respectively. In the S arm take (X,Y)=(X'_1,X'_2); in the outer arm take (X,Y)=(X4*,X'_3*). The trace level is invariant under adjoint, so both arms satisfy both literal guards with exactly two native letters. Their carrier paths and endpoints agree. The relative phase comparison in the order outer, S reads z. For a coherent spectral unitary Z the same substitution into the rank-one phase insertions gives the relative operator Z. The controlled factors and their inverses commute with Z tensored with the purifier identity, so both actual crossed adjoints satisfy the guards for any spectral input with the specified auxiliary preparation.
+
+Use the calibrated asymmetric station map from s-arc-asynchronous-dual-clock-proof.txt to match both labeled Berger readings on the forward S and outer legs. It gives |w|<.53 in the S arclength parameter and |A|=|Cw+sigma(1−C²)/2| <= (1+w²)/2, by completing the square in C. The two normalized squared readings U=H+3w² and V=H+w²+2A² are therefore each below (29/20)². The forward integral of the maximum of the two spatial speeds costs at most (29/20) pi a.
+
+The signed endpoints are common and their bases are antipodal to the initial base. The registered initial lift is 1. The same horizontal path returns both to 1 and restores the original auxiliary frame. Its generator is perpendicular to i, with zero body and spatial vertical components, so its dual-clock length is pi a/2. Each address-7 leg can use the signed round arc exp(u (pi/3)n) about its body-diagonal axis n, or its actual reverse. The two vertical components are constant on this one-parameter subgroup and both have magnitude 1/sqrt(3) times the round speed. The joint length of each leg is (pi/3) sqrt(5/3) a. The prescribed carrier curve can be completed to the full literal SO(4) gate by a continuous stabilizer path as in s-arc-four-step-same-register-timing-proof.txt. Its exact reverse supplies the actual inverse step.
+
+The total maximum-speed length on either arm is strictly less than
+
+    pi a [29/20 + 1/2 + (2/3)(13/10)] = (169/60) pi a < 3 pi a.
+
+Reparameterize the complete schedules by constant speed for the pointwise maximum of the two labeled spatial speeds. The forward station pair has the same maximum-speed density, and the horizontal return and native curves are identical. Each of the two Berger proper-time histories therefore agrees across the arms at every laboratory time. The strict length bound keeps both histories timelike at the original total duration 3 pi a. The forward timing changes when the return and the native program are included. Uniform slots and both signed physical adjoints can be retained. The original common spectral unitary and the height-normalized RH Landau readout enter exactly as in the four-letter program.
+
+The model requires the retimed forward drives, the horizontal return, literal address and reverse operator paths, and coherent control of the prescribed spectral unitary on the purifier. It gives a single-carrier forward, return and native composition with both labeled clocks and the original total duration. The lower bound for four serial native legs concerns two returns on each arm. Here each arm performs one return.
