@@ -1,0 +1,112 @@
+Local contact on the common Gaussian control fibres
+
+At the common control image point take u=t−t_0 and v=s−s_0.
+The two pure ruling contacts equal the ordinary plane multiplicity
+d, so the initial homogeneous form has no horizontal or vertical
+tangent. In the chart u=vX its slope polynomial is F_d(X).
+Write the strict equation as sum over j≥0 of v^j F_(d+j)(X).
+
+A simple root alpha of F_d gives a single regular normalized
+branch with v as parameter and u=alpha v+O(v²). A repeated site
+identified by the replay has a single quadratic slope factor of
+multiplicity two over Q(i). At each of its two geometric roots
+the next cone has a double line with slope beta. In the repeated
+chart X=alpha+v(beta+z), divide by v². Then the next cone has
+two distinct finite slopes gamma_1 and gamma_2 over the algebraic
+closure. The implicit function theorem applied after substituting
+z=v(gamma_j+w) and dividing by v² gives a regular branch with
+
+    u = alpha v + beta v² + gamma_j v³ + O(v⁴).
+
+The branch contact for the two curves of a repeated site is exactly
+three, since gamma_1 and gamma_2 differ. Pairs of distinct first
+slopes have contact one. Each branch is smooth and has order one
+in both original control coordinates, since alpha is finite and
+nonzero. Thus the common Gaussian divisor is reduced at this point.
+
+If every repeated site is covered by this replay pattern, the
+point has d distinct geometric branches, two pairs of contact
+three, and contact one for all other pairs. The exact local
+delta invariant is binomial(d,2)+4. Over the quartic slope field,
+an irreducible final quadratic gives one closed direction there,
+while two distinct linear factors give two. In the latter case
+the number of closed supports rises by one. The simple first
+directions already give one closed support per retained norm factor.
+
+The full third-cone replay verifies this pattern on all 32 rows.
+The order-eight site has an irreducible final quadratic and keeps
+at least three closed supports. The order-sixteen site splits and
+has at least six. The same and opposite orientations exchange
+these two counts across the 32 rows. There are at least nine
+supports combined, so at most eight distinct odd primes in the
+common control gcd suffice for effective enumeration on every row.
+
+The local deltas are 32 and 124 for d=8 and d=16. Including their
+conjugates gives total contribution 312 on each (D,D) control
+image. The geometric genus is at most (D−1)²−312. This uses only
+these four singularities.
+
+The transport at the common control points
+
+Let the transport be a projective pair [a:b]. In the chart u=vX,
+write the leading reset jet as v² A(X;[a:b]), with A quadratic in
+X and homogeneous of degree eight in the transport pair. At the
+order-eight plane point the leading phase jet is B([a:b]), of
+degree six. At the order-sixteen point it is v B(X;[a:b]), with
+B=b_1 X+b_0 and each b_i homogeneous of degree six. Branchwise
+division by the indicated power of v is valid because v is the
+local parameter proved above. At any normalized point above the
+common control pair, A and B vanish at the reduced slope and
+transport value.
+
+Where phase has order zero, its value alone gives the candidate
+transport polynomial. Otherwise put A=a_2 X²+a_1 X+a_0 and use
+
+    P = a_2 b_0²−a_1 b_0 b_1+a_0 b_1².
+
+Indeed b_1² A−P is B times a_2(b_1 X−b_0)+a_1 b_1. This identity
+also proves the necessary condition when b_1 vanishes. The exact
+census checks that the two leading jets at [a:b]=[1:0] have no
+common finite slope. Therefore transport is finite on these
+normalization fibres. In the order-eight case the degree-six
+polynomial has two double linear factors and one simple quadratic.
+In the order-sixteen case the degree-twenty polynomial has one
+double linear factor, four order-four linear factors, and one
+simple quadratic. These lists describe necessary transport values.
+
+The identity has an integer valuation consequence. At a good odd
+split prime use the embedding of i prescribed by the signed
+common control point. Put e=min(v_p(u),v_p(v))>0. The tangent
+cone has no infinite slope at good primes, so v_p(v)=e. The
+homogeneous transport coordinates are primitive at p. The reset
+and phase equations, divided by their leading powers of v, imply
+A≡B≡0 modulo p^e at X=u/v. Thus the signed common exponent divides
+the corresponding homogeneous transport value in its Gaussian
+valuation. In the order-eight case use B directly. Clearing
+fixed coefficient denominators and taking conjugates gives the
+test on rational marked inputs. The exceptional primes are those
+where the chosen leading coefficients or denominators fail to be
+units. This is an all-power necessary test at every other prime.
+
+Overlap of the two signed transport conditions
+
+Remove repeated factors and the Gaussian values tau=±i from each
+transport condition. For every row the gcd of the two squarefree
+polynomials over Q(i) is linear. The gcd with the conjugate of the
+opposite polynomial is also linear, with the same root
+(4114945367+3827719456 i)/5484393975 on every row. The aligned
+linear root has eight possibilities, recorded by component in the
+exact orientation-overlap output.
+
+Outside a finite set of primes, the gcd computation commutes with
+reduction. Indeed Bézout identities for the coprime quotients have
+fixed coefficient denominators and the candidate transport
+polynomials have no infinite root. A good split prime that remains
+compatible with both orientations must therefore reduce its
+transport to one of the two shared linear roots in the appropriate
+embedding, or to a conjugate when considering both embeddings.
+The transport test permits both orientations at at most four
+residues for each prime. Primes where one labelled condition holds
+give a unique orientation if a rational marking contributes at
+that prime. This does not bound the product of primes in either
+orientation across an unbounded set of transports.
