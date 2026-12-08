@@ -458,26 +458,45 @@ def certify_werner_pair(c, skew, length):
     )
 
 
+PAULI = (
+    ((1, 0), (0, 1)),
+    ((0, 1), (1, 0)),
+    ((0, -1j), (1j, 0)),
+    ((1, 0), (0, -1)),
+)
+
+
+def tensor(left, right):
+    return [[left[i][k] * right[j][l] for k, l in product(range(2), repeat=2)]
+            for i, j in product(range(2), repeat=2)]
+
+
+def matrix_sum(*terms):
+    size = len(terms[0][1])
+    return [[sum(scale * matrix[i][j] for scale, matrix in terms) for j in range(size)]
+            for i in range(size)]
+
+
+def trace(matrix):
+    return sum(row[i] for i, row in enumerate(matrix))
+
+
+def real_fraction(value, denominator):
+    # Complex components stay small Gaussian integers until this division.
+    assert value.imag == 0 and value.real == int(value.real)
+    return Q(int(value.real), denominator)
+
+
+def signed_product_preparation(left, right, left_sign, right_sign):
+    identity = PAULI[0]
+    return tensor(matrix_sum((1, identity), (left_sign, left)),
+                  matrix_sum((1, identity), (right_sign, right)))
+
+
 def certify_fixed_replacement_channel():
     """Replay raw Bell and Pauli readouts of one fixed replacement per visibility."""
-    identity = ((1, 0), (0, 1))
-    x = ((0, 1), (1, 0))
-    y = ((0, -1j), (1j, 0))
-    z = ((1, 0), (0, -1))
+    identity, x, y, z = PAULI
     axes = (x, y, z)
-
-    def tensor(left, right):
-        return [[left[i][k] * right[j][l] for k, l in product(range(2), repeat=2)]
-                for i, j in product(range(2), repeat=2)]
-
-    def matrix_sum(*terms):
-        size = len(terms[0][1])
-        return [[sum(scale * matrix[i][j] for scale, matrix in terms) for j in range(size)]
-                for i in range(size)]
-
-    def trace(matrix):
-        return sum(row[i] for i, row in enumerate(matrix))
-
     identity_pair = tensor(identity, identity)
     diagonal = tuple(tensor(axis, axis) for axis in axes)
     cycle = ((x, y), (y, z), (z, x))
@@ -491,10 +510,6 @@ def certify_fixed_replacement_channel():
     # Unit trace preparations and projector effects are represented by 4 times their matrices.
     signed = tuple(product((1, -1), repeat=2))
 
-    def product_preparation(left, right, left_sign, right_sign):
-        return tensor(matrix_sum((1, identity), (left_sign, left)),
-                      matrix_sum((1, identity), (right_sign, right)))
-
     bell = {
         (s, t): matrix_sum((1, identity_pair), (s, diagonal[0]), (t, diagonal[1]),
                           (-s * t, diagonal[2]))
@@ -504,7 +519,7 @@ def certify_fixed_replacement_channel():
                for effect in bell.values())
     assert matrix_sum(*((1, effect) for effect in bell.values())) == matrix_sum((4, identity_pair))
     singlet = bell[(-1, -1)]
-    preparations = tuple(product_preparation(left, right, s, t)
+    preparations = tuple(signed_product_preparation(left, right, s, t)
                          for left, right in product(axes, repeat=2) for s, t in signed)
     assert all(trace(preparation) == 4 for preparation in (singlet, *preparations))
     local = tuple(tensor(axis, identity) for axis in axes) + tuple(tensor(identity, axis) for axis in axes)
@@ -518,9 +533,7 @@ def certify_fixed_replacement_channel():
         def expectation(preparation, observable):
             output = matrix_sum((trace(preparation), replacement))
             value = trace(matmul(output, observable))
-            # Complex components stay Gaussian integers of small magnitude until this division.
-            assert value.imag == 0 and value.real == int(value.real)
-            return Q(int(value.real), 16 * denominator)
+            return real_fraction(value, 16 * denominator)
 
         assert all(expectation(preparation, axis) == 0
                    for preparation in (singlet, *preparations) for axis in local)
@@ -529,7 +542,7 @@ def certify_fixed_replacement_channel():
 
         readings, balanced_readings = [], []
         for (left, right), observable in zip(cycle, observed):
-            raw = tuple(expectation(product_preparation(left, right, s, t), observable)
+            raw = tuple(expectation(signed_product_preparation(left, right, s, t), observable)
                         for s, t in signed)
             assert raw == (raw[0],) * 4
             balanced_readings.append(sum(s * t * mean for (s, t), mean in zip(signed, raw)) / 4)
@@ -549,7 +562,137 @@ def certify_fixed_replacement_channel():
           "sharp coordinatewise tolerance max(0, v - 1/3)")
 
 
+def certify_correlated_phase_bell_calibration():
+    """Compare the singlet-only Bell law with the uniformly labeled transition law."""
+    identity = PAULI[0]
+    pair_identity = tensor(identity, identity)
+    phase = ((1, 0), (0, 1j))
+    phase_pair = tensor(phase, phase)
+    inverse_pair = tuple(tuple(value.conjugate() for value in column) for column in zip(*phase_pair))
+
+    def conjugate(unitary, matrix):
+        adjoint = tuple(tuple(value.conjugate() for value in column) for column in zip(*unitary))
+        return matmul(matmul(unitary, matrix), adjoint)
+
+    diagonal = tuple(tensor(axis, axis) for axis in PAULI[1:])
+    singlet = matrix_sum((1, pair_identity), *((-1, axis) for axis in diagonal))
+    bell = tuple(conjugate(tensor(identity, axis), singlet) for axis in PAULI)
+    assert all(trace(effect) == 4 and matmul(effect, effect) == matrix_sum((4, effect))
+               for effect in bell)
+    assert matrix_sum(*((1, effect) for effect in bell)) == matrix_sum((4, pair_identity))
+
+    def expectation(noise, preparation, observable, scale=1):
+        # Preparation and Bell effects have numerator four times the normalized matrix.
+        value = sum(trace(matmul(conjugate(unitary, preparation), observable))
+                    for unitary in (phase_pair, inverse_pair))
+        mixed_value = trace(preparation) * trace(observable)
+        return ((1 - noise) * real_fraction(value, 8 * scale)
+                + noise * real_fraction(mixed_value, 16 * scale))
+
+    def local_calibration(noise, on_left):
+        transfer = []
+        for prepared, measured in product(range(1, 4), repeat=2):
+            means = []
+            for sign in (1, -1):
+                eigenstate = matrix_sum((1, identity), (sign, PAULI[prepared]))
+                preparation = tensor(eigenstate, identity) if on_left else tensor(identity, eigenstate)
+                observable = tensor(PAULI[measured], identity) if on_left else tensor(identity, PAULI[measured])
+                means.append(expectation(noise, preparation, observable))
+            assert sum(means) == 0
+            value = (means[0] - means[1]) / 2
+            assert value == ((1 - noise) if prepared == measured == 3 else 0)
+            if prepared == measured:
+                transfer.append(value)
+        return tuple((1 + sum(sign * value for sign, value in zip(signs, transfer))) / 4
+                     for signs in PAULI_SIGNS)
+
+    coupling = run_path(str(Path(__file__).with_name("ch39-pauli-coupling-reconstruct.py")))
+    cells = coupling["CELLS"]
+    marginals = coupling["marginals"]
+    cycles = (((1, 2), (2, 3), (3, 1)), ((1, 3), (3, 2), (2, 1)))
+
+    def readouts(table, axes):
+        return tuple(sum(mass * PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1]
+                         for i, row in enumerate(table) for j, mass in enumerate(row))
+                     for a, b in axes)
+
+    def low_noise_witness(noise):
+        weights = {(0, 0): (1 - noise) / 2, (3, 3): (1 - noise) / 2}
+        for cell in ((0, 1), (1, 3), (2, 2), (3, 0)):
+            weights[cell] = noise / 4
+        return tuple((weights.get((i, j), 0) + weights.get((i ^ 3, j ^ 3), 0)) / 2
+                     for i, j in cells)
+
+    def raw_witness(noise):
+        if noise <= Q(1, 2):
+            weights = low_noise_witness(noise)
+        else:
+            weights = tuple(2 * (1 - noise) * value + (2 * noise - 1) / 16
+                            for value in low_noise_witness(Q(1, 2)))
+        return tuple(weights[offset:offset + 4] for offset in range(0, 16, 4))
+
+    # The obstructing XY sign can disagree on a typical-typical cell only at XOR Z.
+    for i, j in cells:
+        if i in (0, 3) and j in (0, 3) and PAULI_SIGNS[i][0] * PAULI_SIGNS[j][1] == -1:
+            assert i ^ j == 3
+
+    noise_values = tuple(Q(i, 32) for i in range(33))
+    for noise in noise_values:
+        left, right = (local_calibration(noise, on_left) for on_left in (True, False))
+        typical_weight = (1 - noise) / 2 + noise / 4
+        assert left == right == (typical_weight, noise / 4, noise / 4, typical_weight)
+        bell_transition = tuple(
+            tuple(expectation(noise, preparation, effect, scale=4) for effect in bell)
+            for preparation in bell
+        )
+        assert all(row == tuple((1 - noise) * (label == image) + noise / 4 for label in range(4))
+                   for row, image in zip(bell_transition, (0, 2, 1, 3)))
+        singlet_only = bell_transition[0]
+        averaged_xor = tuple(sum(bell_transition[i][i ^ k] for i in range(4)) / 4 for k in range(4))
+        assert singlet_only == (1 - 3 * noise / 4, noise / 4, noise / 4, noise / 4)
+        assert averaged_xor == left
+
+        for a, b in cycles[0] + cycles[1]:
+            axis_a, axis_b = PAULI[a], PAULI[b]
+            observable = tensor(axis_a, axis_b)
+            signed_means = []
+            for s, t in product((1, -1), repeat=2):
+                preparation = signed_product_preparation(axis_a, axis_b, s, t)
+                raw_mean = expectation(noise, preparation, observable)
+                assert raw_mean == 0
+                signed_means.append(s * t * raw_mean)
+            assert sum(signed_means) / 4 == 0
+
+        # Cross-class cells are exactly XOR X or Y. Each rare-rare cell counts twice
+        # in the sum of rare marginals. A typical mismatch uses the XOR Z budget.
+        cross_mass = singlet_only[1] + singlet_only[2]
+        rare_rare_mass = (sum(left[1:3]) + sum(right[1:3]) - cross_mass) / 2
+        mismatch_bound = cross_mass + rare_rare_mass + singlet_only[3]
+        radius = max(0, 1 - 2 * mismatch_bound)
+        assert radius == max(0, 1 - 2 * noise)
+
+        witness = raw_witness(noise)
+        assert min(min(row) for row in witness) >= 0
+        assert marginals(witness) == (left, right, singlet_only)
+        assert readouts(witness, cycles[0]) == (radius, 0, 0)
+        transpose = tuple(zip(*witness))
+        assert marginals(transpose) == (left, right, singlet_only)
+        assert readouts(transpose, cycles[1]) == (0, 0, radius)
+
+        averaged_witness = tuple(tuple(
+            (1 - noise) * Q(i in (0, 3) and j in (0, 3), 4) + noise / 16
+            for j in range(4)) for i in range(4))
+        assert min(min(row) for row in averaged_witness) >= 0
+        assert marginals(averaged_witness) == (left, right, averaged_xor)
+        assert all(readouts(averaged_witness, axes) == (0, 0, 0) for axes in cycles)
+
+    print(f"correlated phase Bell calibration: {len(noise_values)} exact noise values, "
+          "both directions and all signed preparations")
+    print("singlet-only tolerance max(0, 1-2ε), uniformly labeled Bell XOR tolerance 0")
+
+
 def main():
+    certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
     certify_signed_rotor_controls()
     certify_independent_purity()

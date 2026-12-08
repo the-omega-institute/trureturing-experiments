@@ -58,6 +58,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 单一固定双比特替换信道可给出均匀的局部泡利标定与原始 Bell 概率，同时使正本征态循环读数达到 $(1,1,-1)$。混入均匀态后，读数排除共同经典联合表的可见度阈值为 $1/3$。 [固定信道与输入符号对照](replay/ch39-hopf-holonomy-channel.md#固定替换信道的循环读数对照)
 
+在同一个相关相位信道中，单态原始 Bell 标定与正负本征态均衡的零循环读数，要求共同经典泡利表容差至少为 $\max(0,1-2\varepsilon)$，且可取等。等概率输入四个 Bell 标签并记录输入与输出的 XOR 时，零记录在所有噪声权重下相容。 [两种 Bell 标定的推导与复算](replay/ch39-hopf-holonomy-channel.md#同一相位信道的两种-bell-标定)
+
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
 在素数钟双侧门的深度判别中，对胜出三维稳定子码作群平均，最优输入概率严格为正且唯一。[稳定子基概率唯一性的证明](replay/route-readout-certificates/query-notes/stabilizer-probability-uniqueness.md)

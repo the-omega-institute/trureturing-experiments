@@ -421,6 +421,18 @@ y_s\ge0,\qquad \sum_s y_s=\rho.
 
 若两侧均匀而独立地选择正负本征态，并将输出乘积乘上两侧输入符号的乘积后才平均，则替换信道的三项读数均为零。每种输入符号下的原始输出相同，带符号的四项恰好抵消。复算覆盖全部 36 个泡利轴及符号的乘积态、共享单态和五个可见度样本，包含阈值 $v=1/3$。程序用小高斯整数计算矩阵乘积，最后才转换为精确有理数。 [信道与制备对照复算](ch39-hopf-holonomy-channel.py)
 
+### 同一相位信道的两种 Bell 标定
+
+令 $S=\operatorname{diag}(1,i)$。同一个双比特信道先以等概率选择 $S\otimes S$ 或 $S^\dagger\otimes S^\dagger$ 的共轭，再以权重 $\varepsilon\in[0,1]$ 混入完全去极化信道。两端分别做局部泡利层析时，$X,Y$ 的传递系数为零，$Z$ 的传递系数为 $1-\varepsilon$。按标签 $(I,X,Y,Z)$，两端操作标定的泡利律都是 $p=r=(1-\varepsilon)(1/2,0,0,1/2)+\varepsilon u$，其中 $u$ 是四标签均匀律。三组跨轴读数使用正负本征态独立均衡输入，并以两侧输入符号的乘积校正输出。两种循环的三项均值都为零。对于这一个信道，逐个符号组合的原始均值也为零。
+
+在共享泡利坐标中，以单态为 Bell 标签 $I$，其余态由一侧施加相应泡利算符得到。两个相位共轭都保持 Bell 标签 $I,Z$，并将标签 $X,Y$ 互换。只输入共享单态时，原始 Bell 输出律为 $q_{\mathrm{singlet}}=(1-\varepsilon)\delta_I+\varepsilon u$。若四个 Bell 标签等概率输入，每次记录输入标签与输出标签的 XOR，则有一半输入在相位共轭下产生差标签 $I$，另一半产生 $Z$。这种标定给出 $q_{\mathrm{avg}}=p$。
+
+对单态标定，设常用标签集为 $\{I,Z\}$，稀有标签集为 $\{X,Y\}$。任何共同经典联合表中，两个标签分属这两集的总质量恰为 $q_X+q_Y=\varepsilon/2$，两个标签都稀有的质量为 $\varepsilon/4$。两个标签都常用时，$(X,Y)$ 读数的符号为负只会发生在 XOR 标签为 $Z$ 的格子，因此这部分负号质量至多为 $q_Z=\varepsilon/4$。把这三类相加，负号质量至多为 $\varepsilon$，读数至少为 $1-2\varepsilon$。测得的零读数需要的最小逐项共同容差因此至少为 $\max(0,1-2\varepsilon)$。
+
+当 $\varepsilon\le 1/2$ 时，取 $(I,I),(Z,Z)$ 各为 $(1-\varepsilon)/2$，$(I,X),(X,Z),(Y,Y),(Z,I)$ 各为 $\varepsilon/4$，其余格为零。将该表与两侧标签同时 XOR $Z$ 后的表平均，保持三组标定和 $(X,Y)$ 读数，其余两项循环均值变成零。反向循环可用转置表取等。对 $\varepsilon\ge1/2$，用 $\varepsilon=1/2$ 的取等表与全均匀表按权重 $2(1-\varepsilon),2\varepsilon-1$ 混合，精确实现零记录。使用 $q_{\mathrm{avg}}$ 时，直接混合 $\{I,Z\}$ 上的独立均匀表和全均匀表，权重为 $1-\varepsilon,\varepsilon$，两种循环均精确实现零记录。由此可见，这个相同的信道和制备协议下，共用经典泡利表的相容性依赖 Bell 标定记录的量。 [形式化任务](https://github.com/the-omega-institute/trureturing-requests/issues/1801)
+
+程序用精确有理数复算 33 个噪声权重的两侧层析、完整 Bell 转移概率、两种循环的所有正负输入以及上述取等联合表。 [复算程序](ch39-hopf-holonomy-channel.py)
+
 ## 三个可复算的输入
 
 使用仓库已有的 [最短弧输运](ch39-finite-shortest-arc-holonomy.py) 构造 $S^3$ 的球面 Levi–Civita 闭路。三角形的三个点分别为下表的整数四元数组，同一行按共同模长归一化。闭路起点为 $1$。
@@ -460,4 +472,4 @@ y_s\ge0,\qquad \sum_s y_s=\rho.
 python3 -B experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.py
 ~~~
 
-程序仅使用 Python 标准库和现有最短弧输运模块。复算固定替换信道的局部层析、Bell 概率和正负本征态对照，并用精确有理数检验三角形和乐、相位代表元的读数分离、相位平均、三个 Choi 谱、两种泡利对照的回返概率，以及双侧泡利抽样的 Werner 输出和 CHSH 读数。
+程序仅使用 Python 标准库、现有最短弧输运与联合表工具。复算固定替换信道和相关相位信道的局部层析、Bell 概率和正负本征态对照，并用精确有理数检验三角形和乐、相位代表元的读数分离、相位平均、三个 Choi 谱、两种泡利对照的回返概率，以及双侧泡利抽样的 Werner 输出和 CHSH 读数。
