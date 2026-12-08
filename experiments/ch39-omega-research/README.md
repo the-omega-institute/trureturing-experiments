@@ -2383,3 +2383,14 @@ cd replay
 python3 ch39-native-hypercharge-filter.py
 python3 ch39-heldout-schur-threshold.py
 ```
+
+## 四步连续守卫相位
+
+在相同的四个原生地址步上，地址 7 的两次回程可连续实现任意相对相位。两路均使用编程纯化，载体时序一致。现有 S 弧比较可在共同实际回程后接入该控制，也可使用独立载体的乘积时钟。原实验室时长下的乘积时钟构造保留两路固有时相等。谱相干版本需要标记谱酉及其到三个纯化子空间的受控操作。
+
+- [四步构造与谱守卫证明](replay/native-purifier-continuous-phase-proof.txt)
+- [奇异值和六个方程的区间复算](replay/native-purifier-continuous-phase-replay.py)
+- [单载体障碍的复算](replay/s-arc-native-first-guard-replay.py)及[乘积时钟证明](replay/s-arc-native-product-clock-proof.txt)
+- [地址 2 的八步构造](replay/native-purifier-four-loop-cover-proof.txt)及[六椭圆复算](replay/native-purifier-four-loop-cover-replay.py)
+
+在复算目录运行 `python3 native-purifier-continuous-phase-replay.py`，需 SymPy 和 mpmath。
