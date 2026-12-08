@@ -1,0 +1,75 @@
+Controlled purifier half-turns from the spatial routing circuit
+
+Use Books commit 456be146fcc5f6e78394744f6a7388196dada1a6, the quantum
+geometry routing page ch38-s01-s01-routing-and-query.md, and its Lean
+source D5.S3.Quantum.Routing.HannSpatialQram. The modeled spatial query
+has a one-depth forward and inverse transport. A qubit payload takes
+values 0 and 1, and the empty leaf is a third basis state W. The
+initialized transport at address b sends the payload to leaf b while
+the other leaf remains empty. Its complex linear action also transports
+a payload entangled with other systems. Use the transport and its exact
+inverse with the leaf operation specified below.
+
+A four-mode purifier is a pair of binary payloads with basis ordered
+(1,i,j,k)=(00,01,10,11). Route one payload bit at a time and use the
+drive qubit itself as the depth-one address. Its basis occupies the
+source's two encoded address states. On d=0 the right leaf is vacuum.
+On d=1 it contains the selected purifier bit. The inverse transport
+returns that bit and the drive address. Linearity gives the same action
+on control and purifier states entangled with the spectral mark.
+
+In this encoding the three signed native coordinate half-turns are
+
+    Ad_i = Z⊗I,  Ad_j = I⊗Z,  Ad_k = Z⊗Z.
+
+The source's full initialized query implements the required operation.
+At depth one choose its fixed Boolean data D(0)=0, D(1)=1. Its checked
+`correctness` statement sends |d,b> to |d,b xor d> and restores the
+auxiliary wires. Apply a fixed Hadamard on the binary payload before
+and after that full query. The induced operation for address d is Z^d.
+The query uses the source's existing X at the right leaf, with its
+W vacuum fixed. For a mask use the query on the first payload, second
+payload, or both according to the displayed encoding. Reuse the same
+drive address after each clean query.
+Conjugation by the drive Hadamard yields the required conditional flip.
+For the marked pulses themselves there is a form with no Hadamards.
+Use the selected purifier bit as the query address and the drive as its
+bus. This adds the relevant purifier bit to the drive by XOR. The
+product mask adds both purifier bits in two clean queries. Hence the
+drive is flipped exactly on the occupied pair of the requested mask.
+
+For the two masks on the first bit or the second bit alone, transport
+only that bit and leave the other as an entangled spectator. For the
+product mask, use that same route successively on the two bits.
+
+The spatially controlled coordinate masks and unconditional native
+letters also support all fixed frame calibrations from the half-turn
+proof. Put u=(1+i+j+k)/2, so u r conj(u) is the next coordinate s in
+the cycle, and let v be the following coordinate. The unconditional
+one-sided multipliers L_u and R_conj(u) are two-letter native words.
+For example, a'=(1+i−j−k)/2 gives a=u a'=(1+i+j−k)/2. Use the pair
+(a,b)(a',b)^−1 for L_u, and (b,a)(b,a')^−1 for R_conj(u).
+
+Let M be the spatially controlled Ad_r. For B=L_u, the product
+(I⊗B) M (I⊗B*) M* has idle branch identity and active branch L_v,
+because its left factor is u r conj(u) conj(r)=s conj(r)=v and its
+right factor cancels. For B=R_conj(u) the same computation gives
+R_conj(v). All signed coordinate multipliers follow by inversion,
+squaring and choosing r. Reversible selector predicates therefore
+give the fixed calibrated quaternion rotations of the half-turn
+proof. Ordinary qubit phase rotations and the same spatial masks
+finish its complex calibration. The fixed calibration needs no joint
+operation at the two leaves beyond the separately calibrated phases.
+
+The physical interface binds the drive and the two purifier bits to
+the spatial address and bus roles used by these queries. It supplies
+the signed transport and qubit controls on a stationary auxiliary route.
+The original carrier pauses during these operations. If τ_mask bounds
+one full mask, including both queries for the product mask, and τ_fix
+bounds the padded calibrations, the certified reserve suffices under
+
+    4|h|/κ + 7 τ_mask + τ_fix ≤ 2a.
+
+This uses the same spatial model on both arms and charges its actual
+transport and inverse. The hardware binding and its measured timing
+remain to be verified on the registered purifier.

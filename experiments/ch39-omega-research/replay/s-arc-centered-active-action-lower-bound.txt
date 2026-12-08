@@ -1,0 +1,41 @@
+The two specified S-arm guards require action on the occupied modes
+
+Use the exact first and second S-arm laboratory updates in
+s-arc-centered-mask-clock-optimum-proof.txt. Let the occupied purifier
+space S have dimension three. Its first required update has the form
+
+    G_1(x) = exp(ihx B) K_1 on S,
+
+with B rank one and K_1 fixed. Its second required update on S is
+
+    G_2(x) = exp(ihx A) K exp(−ihx B),
+
+with A rank two and K fixed unitary on S. Any additional auxiliary
+registers may be used if they start in a fixed state and return at each
+completed update. The value of a gate on the unused purifier modes can
+be chosen freely. The only mark access is height-linear interaction,
+with action charged as the integrated norm of its coefficient.
+
+The first update needs action at least |h|. On an input sent by K_1
+into the range of B, its exact derivative in the mark has norm |h|.
+For the second update the +h Fourier coefficient is A K (I−B).
+The image of K(I−B) has dimension two. The kernel of A in S has
+dimension one, so the coefficient is nonzero. A scalar matrix element
+with this coefficient grows at exponential type |h| in the
+corresponding imaginary direction. The entire norm bound for the
+height-linear interaction is exp(E |Im x|), with E its integrated
+action. The second update therefore also needs E≥|h|.
+
+If exactness is imposed only at every actual positive RH ordinate,
+pair with a fixed output vector and subtract the specified entire
+scalar matrix element. A nonzero exponential-type entire function
+has only O(T) zeros through radius T by Jensen's formula. The number
+of distinct RH ordinates grows faster than linearly, so the difference
+vanishes identically. The derivative and exponential-type bounds then
+give the same individual lower bounds for the two completed updates.
+
+The centered-mask compilation attains 2|h| in total. The lower bound
+uses only the three occupied modes of the specified chronological
+updates, even when the actual controller uses a larger purifier or
+chooses a different extension on its vacant modes. It leaves open the
+minimum action among other guarded schedules or intermediate operators.
