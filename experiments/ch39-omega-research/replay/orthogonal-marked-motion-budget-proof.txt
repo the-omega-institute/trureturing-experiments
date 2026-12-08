@@ -1,0 +1,292 @@
+Height-dependent moving-time cost of the signed Landau readout
+
+Take RH as the project input and use the positive zero occurrences
+through height T with analytic multiplicity. Fix one supported
+integer n>1 and one shape of the short equal-time family. At a
+retained zero ordinate γ use the registered normal clock
+
+    τ(γ)=λ arctan(1/(2γ))²
+
+with λ>0 small enough for the whole support to lie on the short
+branch. Its arc scale is t=Theta(1/γ) at large γ. Equivalently
+one can fix any lower height cutoff and use the same bounds.
+
+An amplified geometry trial uses floor(e/τ) relative blocks
+for a small fixed e. Each block has moving length Theta(t).
+The moving length per amplified geometry trial is therefore
+Theta(γ). The signed amplitude has a uniform positive lower
+bound. Conditional reciprocal calibration uses a bounded expected
+number of independent geometry trials at that mark. Combine it
+with the signed ternary phase estimator for n. The result Z_γ
+has conditional mean z_γ=exp(iγ log n) and conditional second
+moment b_γ between one and a constant. Its expected moving
+length c_γ is Theta(γ). These bounds use matched physical
+path speed, the stated time for a relative block and the
+supplied phase and clock interfaces.
+
+Let p_γ=1/N(T) on the multiset of retained marks. Choose one
+mark from a distribution π_γ>0 and return
+
+    Y = (p_γ/π_γ) Z_γ.
+
+Its mean is the finite-height phase mean. Its expected length
+and second moment are
+
+    C_π=sum_γ π_γ c_γ,
+    B_π=sum_γ p_γ² b_γ/π_γ.
+
+Cauchy–Schwarz gives the exact minimum of C_π B_π:
+
+    min_π C_π B_π = (sum_γ p_γ sqrt(b_γ c_γ))²,
+
+at π_γ proportional to p_γ sqrt(b_γ/c_γ). This allocation is an
+option when the experiment can select marks by their height
+or the corresponding known scale. Uniform marks also give the
+same asymptotic order in the amplified experiment.
+
+For independent trials, the mean-square sampling error of the
+height-normalized estimate is
+
+    (2πN(T)/T)² (B_π−|sum_γ p_γ z_γ|²)/M
+
+for M trials. The fixed-frequency Landau formula implies that
+the phase mean is O(1/log T). Since B_π≥1, this variance uses
+B_π up to a relative o(1) factor. Partial summation of the zero
+count gives
+
+    (1/N(T)) sum_(0<γ≤T) γ^a ∼ T^a/(a+1)   for a>0.
+
+In the amplified case the optimized cost–moment product is
+Theta(T). Thus for fixed target mean-square sampling error the
+expected moving length is Theta(T log² T) within this class of
+one-mark independent reweighted observations. If c_γ∼c γ and
+b_γ∼b, the leading product for the optimal allocation is
+4bc T/9, versus bc T/2 for uniform sampling. For sampling MSE at
+most ε², rounding the sufficient trial count up to an integer
+adds less than C_π in expected length. At fixed ε this is a
+relative O(ε²/log² T), since B_π≥1 and the mean is O(1/log T).
+These estimates concern random sampling of the finite-height
+mean. The deterministic remainder in Landau's formula enters
+separately when estimating the limiting prime-power coefficient.
+
+For the otherwise corresponding single-block signed chord
+protocol, even with exact geometric gain supplied, the moving
+length is Theta(1/γ), and the raw geometry bit has mean of
+magnitude Theta(γ^(−2)). Dividing the bit by that gain gives
+conditional second moment Theta(γ^4) before the independent
+bounded-moment arithmetic factor. The optimized cost–moment
+product becomes Theta(T³), using the moment of γ^(3/2).
+At fixed normalized mean-square error this gives expected
+geometric moving length Theta(T³ log² T). The same exponent
+applies to total moving length if the auxiliary movement per
+observation is O(1/γ). If an additional per-observation cost
+h≥0 is uniform in height, the single-block cost is instead
+Theta(γ^(−1)+h). Accordingly,
+
+    sum_γ p_γ sqrt(b_γ c_γ)
+      = Theta(E_T[γ^(3/2)] + sqrt(h) E_T[γ²]),
+
+using sqrt(x+y) between (sqrt(x)+sqrt(y))/sqrt(2) and their
+sum. The optimized expected budget is Theta((T³+hT⁴)log² T).
+A fixed h>0 gives a T⁴ rather than T³ power in this cost model.
+For the amplified protocol the same calculation with
+c_γ=Theta(γ+h) and b_γ=Theta(1) gives expected length
+Theta((T+h)log² T). The lower bounds concern the one-mark
+independent protocols with the stated geometry and phase factors.
+
+The exact finite-height optimum for the variance objective
+also has a one-dimensional characterization. Write
+m=|sum_γ p_γ z_γ|² and a_γ=p_γ² b_γ. If
+m<(sum_γ sqrt(a_γ))², the minimum of C_π(B_π−m) is attained
+at the unique interior allocation
+
+    π_γ = sqrt(a_γ)/sqrt(m+k c_γ),
+    sum_γ sqrt(a_γ)/sqrt(m+k c_γ) = 1.
+
+Indeed C_π is bounded below by the smallest positive c_γ and
+B_π diverges at the boundary, so a minimum is interior.
+Stationarity gives c_γ(B_π−m)−C_π a_γ/π_γ²+ν=0.
+Multiplying by π_γ and summing gives ν=C_π m. Hence
+k=(B_π−m)/C_π>0. The normalization sum decreases continuously
+from a value above one at k=0 (infinite when m=0) to zero.
+This proves uniqueness. At m=0 it reduces to the earlier
+cost–second-moment allocation. Its exact use requires m and
+the conditional moments. The earlier allocation attains the
+same asymptotic cost without m.
+
+Uniform cap on the duration of a retained-mark echo
+
+Impose a bound D on moving length per geometry trial, or a
+laboratory time bound D/v at the specified common speed v.
+Write ℓ_γ for the moving length of one closed echo, including
+both its actual inverse and its matched forward route. In the
+short mounting at scale t(γ) one has ℓ_γ ≍ γ⁻¹, the relative
+rotor distance d_γ ≍ γ⁻², and its directed chord component
+h_γ ≥ ν d_γ after orientation for a fixed ν>0. These estimates
+hold on the short-arc echo branch. A fixed lower height cutoff
+may be used to ensure the uniform constants. Removing finitely
+many occurrences changes the height-normalized Landau sum
+by O(1/T). Take D ≥ 2 sup_γ ℓ_γ on this support.
+
+Suppose each echo is read with its calibrated signed gain,
+and that the phase score on the same retained mark is drawn
+independently with conditional second moment in [1,A_n].
+The source can select the retained mark and set the echo
+length using its clock scale. Both quadratures use the same
+duration calculation. Charge h≥0 for auxiliary preparation
+that occurs once per trial. The cap D concerns geometry.
+
+Let x=k ℓ_γ for a trial of k echoes. When the consecutive
+frame changes preserve the directed chord, the projection
+bound from the short-arc echo gives
+
+    |H_k| ≤ min(1,k d_γ),
+    H_k ≥ ν k d_γ−(k d_γ)²/2.
+
+For the second inequality, expand the ordered product around
+the identity. Each first-order term has projection h_γ, and
+the total norm of the omitted terms is at most k(k−1)d_γ²/2.
+The first inequality follows by telescoping the product of
+unit rotors. Consequently |H_k| ≤ C min(1,x/γ). The signed
+bit has squared magnitude one, so a calibrated score has
+conditional second moment ≍ |H_k|⁻². For zero gain it cannot
+be used. The product of this moment and charged length is
+bounded below, up to a fixed factor, by
+
+    (x+h) max(1,γ²/x²).
+
+On x≤γ this is γ²(x⁻¹+h x⁻²), which is decreasing. On x≥γ
+it is increasing. The minimum over x≤D is therefore reached
+at s=min(γ,D). This lower bound is attained up to constants.
+Let d_+, ℓ_+ be fixed certified constants with
+d_γ≤d_+/γ² and ℓ_γ≤ℓ_+/γ. Choose
+k=floor(min(ν γ²/(2 d_+),D γ/ℓ_+)). Take the fixed short
+cutoff and minimum D so that both entries are at least two.
+Since the floor changes the minimum by
+at most a factor of two, the chosen x is comparable to s.
+The lower projection bound gives H_k ≥ (3ν/4) k d_γ and hence
+the matching moment bound. The arm clock durations are equal
+echo by echo, with common stationary duration for the phase
+packet imposed separately by the carrier interface.
+
+Optimizing the mark weights by Cauchy–Schwarz now takes the
+square of the mean of the square roots of the pointwise
+products. Since γ/s=max(1,γ/D), those products are comparable
+uniformly in D and h to
+
+    γ + γ²/D + h + h γ²/D².
+
+For four nonnegative terms the square root of their sum is
+between one half of the sum of the four square roots and
+that sum. Use the zero-count moments at powers 1/2 and 1 and
+square their resulting sum. The least expected charged length
+at fixed normalized sampling MSE is therefore
+
+    Θ((T + T²/D + h + h T²/D²) log² T).
+
+In particular a fixed geometry window and bounded preparation
+cost give Θ(T² log² T), and windows of order T recover the
+Θ(T log² T) moving-length budget when h is bounded. In this
+independent one-mark, one-calibrated-bit echo model, attaining
+the unconstrained order requires a duration window at least
+of order T. The estimates assume the same short clock and
+registered chord across every selected echo and its retained
+phase packet. A supplied gain or separate reference budget
+is required when using capped echoes with small gain.
+
+Calibration with a repeatable mark and bounded geometry shots
+
+Suppose D caps each individual geometry shot, and the mark
+and the geometry history can be retained over multiple such
+shots. The reciprocal gain is then available as an unbiased
+score with the same moving-length order. A known lower bound q_γ
+comparable to H_k suffices. For the chosen k, take a fixed
+positive multiple of k/γ² as q_γ using the certified lower
+bound for γ² d_γ. This gives 0<q_γ≤H_k≤C q_γ.
+The controller only needs a calibrated fixed-factor enclosure
+γ_−≤γ≤γ_+ for setting k and q_γ. Use γ_− in the two floors
+for k, and use γ_+ in the denominator of q_γ. The duration
+and gain bounds then hold with modified uniform constants.
+Draw independent geometry bits of mean H_k. The geometric-
+series reciprocal estimator in orthogonal-echo-conditional-
+landau-calibration-proof.txt, with c=q_γ, returns A with
+
+    E A=1/H_k,    E A²≤4/q_γ²,
+
+using O(q_γ⁻²) shots in expectation. Independently average
+ceil(q_γ⁻²) further geometry bits to obtain G. Then
+E G=H_k and E G²≤H_k²+q_γ². Prepare the AXIOM-Ω phase
+score P once, independently conditional on the same mark and
+history. The product A G P has exact conditional mean z_γ
+and conditional second moment bounded by 4(C²+1)A_n.
+
+If h is the phase preparation cost incurred once per retained
+mark, the expected charged length per selected mark is at most
+O(x q_γ⁻² + h) = O(γ + γ²/D + h).
+Optimizing the mark weights gives the achievable expected
+budget O((T + T²/D + h)log² T) at fixed precision. The term
+h T²/D² drops out because the geometry references use no extra
+phase preparations. Auxiliary movement charged on each geometry
+shot must instead be included in that shot's length. The mark
+carrier must survive the complete sequence, whose expected
+geometry exposure is of order x q_γ⁻². Thus this construction
+uses a shot-duration cap, together with a longer retention
+window when the per-shot signed gain is small.
+
+Operator criterion for repeating the readout at one mark
+
+At finite height write P_γ for the spectral projections of
+the mark operator on the full carrier, including any internal
+registers that remain between shots. Work on their common
+support. A complete readout instrument, including reset and
+all measured outcomes, has Kraus operators K_(x,j) with
+∑_(x,j) K_(x,j)* K_(x,j)=I. No transition between different
+ordinates on any outcome is equivalent to
+
+    ∑_(x,j) K_(x,j)* P_γ K_(x,j) = P_γ for every γ.
+
+To see the nontrivial implication, test the displayed identity
+on all vectors in a different sector. Each squared norm
+||P_γ K_(x,j) ψ||² is nonnegative and their sum is zero.
+Every off-diagonal block therefore vanishes. Conversely,
+block diagonality and trace preservation give the identity.
+This condition can be checked on the combined shot and reset.
+
+For a geometry bit x∈{−1,1}, also require the positive-outcome
+effect E_+=∑_j K_(+,j)* K_(+,j) to satisfy
+
+    P_γ E_+ P_γ = ((1+H_γ)/2) P_γ.
+
+The same sector then gives the same Bernoulli law for every
+internal state left by past outcomes. Conditional on a fixed
+γ, multiplying these history-independent transition
+probabilities gives independent bits. The criterion allows
+disturbance within a mark sector. It is necessary for an
+outcome law independent of every initial state in that sector,
+by polarization. Restricting the phase packet to fresh local
+registers with its conditional mean fixed on the retained
+sector suffices for the product expectation and second-moment
+bound above. In particular, a mark-controlled unitary acting
+as I on the retained internal sector and as a γ-dependent
+operator on freshly prepared readout registers satisfies both
+operator identities. The registered physical echo still needs
+the same instrument on its actual carrier, with the fixed
+gain on its accessible sector and the shot time bound.
+
+At Books f83a99c69d3837559bf14c71385f8801dc17ffdd,
+appendix-c-finite-actual-zero-occurrence-source, equations
+(A18) and (A19), give a trace-and-reprepare cell reset and a
+fresh-output instrument tensored with identity on all retained
+registers under the stated discard and fresh-bit assumptions.
+Use the (A18) reset on the shot registers when those registers
+are separate from the retained carrier as above. Equation
+(A19) supplies the fresh source resource in its declared domain.
+The geometry effect still has to be checked after composing
+these resources with the actual mounted echo and its signed
+comparison. In particular the geometric reference, Ω offset
+register and mark degrees must have the specified shared timing.
+
+The companion orthogonal-retained-gain-drift-proof.txt bounds the
+effect of imperfect sector retention and derives a phase-first
+readout with a bounded ordinate window. Both extensions preserve
+the individual echo clock comparison under their stated inputs.

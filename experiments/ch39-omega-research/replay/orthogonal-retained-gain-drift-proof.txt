@@ -1,0 +1,255 @@
+Calibration with a sector-dependent gain and history-dependent residuals
+
+Use the orthogonal-marked-motion-budget-proof.txt capped echo, with
+nominal oriented gain H on a retained ordinate γ, and known
+0<q≤H≤Cq. The combined instruments still retain the spectral
+sector on every outcome. Replace the exact scalar readout effect by
+
+    ||P_γ E_+ P_γ − ((1+H)/2) P_γ|| ≤ η/2,    0≤η≤q/2.
+
+Allow a different such effect at every shot, including effects
+selected from past outcomes. Each signed geometry bit X then has
+conditional mean in [H−η,H+η] given the entire prior record. This
+condition allows memory in the apparatus within the retained sector.
+
+Set a=q/2 and r=1−a²/2. Draw an independent nonnegative integer
+K with probabilities (1−r)r^K and form the reference score
+
+    A = a product_(j=1)^K (1−aX_j) / ((1−r)r^K).
+
+Each factor is nonnegative. Multiplying the uniform conditional
+first-moment bounds successively and summing over K gives
+
+    1/(H+η) ≤ E A ≤ 1/(H−η).
+
+The same procedure on the squared factors uses
+E[(1−aX_j)² | past]≤1−2a(H−η)+a²≤1−a².
+Thus E A²≤4/a². There are O(q⁻²) reference shots in expectation.
+
+After the references, let G be the average of m=ceil(q⁻²) new
+geometry bits. Conditional on the completed reference record, its
+mean is in [H−η,H+η]. Subtract the successive conditional means
+from the individual bits. Their differences form a martingale
+difference sequence, with conditional second moments at most one.
+The average of the predictable means is bounded in magnitude by
+H+η. Therefore
+
+    E[G² | reference record] ≤ 2(H+η)² + 2/m = O_C(q²).
+
+Since A≥0, the first-moment bounds place E[AG] in the interval
+[(H−η)/(H+η),(H+η)/(H−η)]. The conditional second-moment estimate
+gives E[A²G²]=O_C(1). These bounds can hold even when A and G are
+correlated through the internal carrier state.
+
+Prepare one phase score P after the geometry shots. Assume that
+given every prior readout record within the retained sector its
+conditional mean is within complex distance ε of z_γ=exp(iγ log n)
+and its conditional second moment is bounded by the phase model
+constant. The score AGP then has second moment O(1) and conditional
+bias O(η/q+ε), because E|AG|≤sqrt(E[A²G²]) and |z_γ|=1.
+The moving lengths and the number of phase preparations have the
+same orders as for exact reciprocal calibration.
+
+With reweighting to the uniform law p_γ on occurrences through T,
+the added bias in the height-normalized Landau estimate is bounded by
+
+    O((2πN(T)/T) sum_γ p_γ (η_γ/q_γ+ε_γ)).
+
+For a fixed geometry cap D, the order q_γ≍min(1,D/γ) shows that
+uniform signed-effect tolerance o(D/(T log T)) and uniform
+phase-mean tolerance o(1/log T) suffice for vanishing added bias.
+Heralded transitions out of the retained sector
+
+Suppose the retained mark admits a nondestructive membership
+measurement with pass projection P_γ after each geometry shot. Put
+λ for a uniform upper bound on that shot's failure probability given
+any surviving history. For Kraus operators K_j of the shot, the bound
+is certified by
+
+    P_γ [sum_j K_j* (I−P_γ) K_j] P_γ ≤ λ P_γ.
+
+The pass branch stays in the retained sector, including after an
+adaptive sequence. Before this pass test, let the signed outcome
+satisfy the same η-bound as above. Take λ≤q²/8 and η≤q/2. Prepare
+the single phase score first. Assume its conditional mean is within ε
+of z_γ and its second moment bounded, its readout leaves the state
+in P_γ, and the geometry bounds are uniform given this readout.
+
+In the reciprocal score use the nonnegative reference factor
+1_pass(1−aX). Stop and set the reference score to zero upon the first
+failed test. On a surviving history the factor's expected value lies
+between 1−a(H+η)−(1+a)λ and 1−a(H−η). The lower bound is positive
+under the stated parameter bounds because H≤1 and a=q/2. The
+conditional squared moment is still bounded by 1−a². Iterating
+these inequalities and summing the geometric series gives
+
+    1/[H+η+(1+a)λ/a] ≤ E A ≤ 1/(H−η),
+    E A² ≤ 4/a².
+
+In the averaging stage keep each signed bit only when the mark
+has passed all tests through that shot. On failure, leave earlier
+bits in the average and fill the remaining entries with zero.
+Let L_j indicate survival through shot j, with L_0=1, so
+G=m⁻¹ sum_(j=1)^m L_j X_j. Conditional on survival to j−1, the
+mean of 1_pass X_j differs from H by at most η+λ. In addition,
+the conditional chance of having failed before shot j, given
+the successful reference record, is at most (j−1)λ by the
+union bound. Hence
+
+    |E[G | reference record]−H| ≤ η+λ+H(m−1)λ/2.
+
+For the second moment subtract the successive conditional means
+from L_j X_j. As before the martingale differences have conditional
+variance at most one. The predictable terms have magnitude at most
+H+η+λ. Thus E[G² | reference record]=O_C(q²). These uniform bounds
+give E[AG]=1+O_C(η/q+λ/q²) and E[A²G²]=O_C(1), also conditional
+on the phase outcome. Multiplying by the initial phase score gives
+conditional bias O(η/q+λ/q²+ε) and bounded second moment.
+
+The estimator preserves the same expected number of geometry shots.
+Any extra movement or duration of the membership test is charged per
+shot. This model therefore gives an additional bias bound for the
+height-normalized sum of order
+
+    (2πN(T)/T) E_T[η_γ/q_γ+λ_γ/q_γ²+ε_γ].
+
+For fixed cap D a uniform leakage probability o(D²/(T² log T))
+suffices to make the leakage term vanish. The factor q⁻² is sharp
+for this estimator. For independent failures of probability λ and
+otherwise exact geometry bits, E A equals
+1/[H+λ(1/a−H)], and the mean of G is at most H. Taking H=q and
+λ/q² small yields a relative downward bias of order at least λ/q².
+The membership check and its duration remain physical inputs.
+
+Cost of checking the retained mark through its Cayley pointer
+
+Consider testing whether the current mark equals a fixed, known
+target ordinate γ. Give the controller the target label and arbitrary
+fixed operations and ancillas. Suppose access to the current mark is
+through the Cayley qubit V_θ=diag(1,exp(iθ)), its inverse or coherent
+controls, where θ(u)=2 arctan(1/(2u)). The original label is the same
+under both hypotheses and need not be learned by the test.
+
+Fix γ in the interior portion [5T/8,7T/8] of the height window.
+The RH-input Littlewood counting estimate used in
+hurwitz-shell-cayley-grid-query-lower-bound.txt gives a distinct
+ordinate γ′ in (γ+L,γ+2L], where L=K/log log T for a sufficiently
+large absolute K. In fact the increase of the main term on that
+length-L interval exceeds both counting remainders. The angle
+separation δ=|θ(γ′)−θ(γ)| is O(1/(T² log log T)) by the Cayley
+derivative bound on [T/2,T].
+
+A direct, inverse or controlled query has operator-norm difference
+at most δ between the two marks, including on an entangled input.
+The difference in the corresponding output states has trace distance
+at most δ when their inputs are the same. A hybrid that changes
+one query at a time, and trace-distance contraction for the other
+operations, give a pass-probability difference at most nδ after at
+most n queries. This covers adaptive choices and measurements by
+storing the sequence of choices in the controller and padding shorter
+histories. If the false-reject and false-pass probabilities have sum
+at most 1−c for fixed c>0, the probability difference is at least c.
+The test therefore needs Ω(T² log log T) queries.
+
+The same lower order applies to expected queries on the unchanged
+mark. Truncate an adaptive test at n=ceil(2 E_γ N/c) and return
+reject whenever it exceeds n. Markov's inequality lowers the pass
+probability at γ by at most c/2. The pass probability at γ′ cannot
+increase. The fixed-cap hybrid now gives nδ≥c/2, hence the claimed
+expected bound. If the mark remains available through a direct
+spectral drive exp(−is u Z/2), the same hybrid for a fixed pulse
+schedule gives a lower bound Ω(log log T) on its absolute pulse
+exposure sum |s| for bounded error in that drive-only model.
+
+Thus a fixed stationary reserve and a positive minimum duration per
+Cayley query cannot supply the uniform membership check above on
+arbitrarily high windows. A directly accessible carrier label or a
+comparator that safely tolerates small changes of ordinate would
+change the information supplied to the experiment.
+
+Geometry calibration within a bounded window of ordinates
+
+Read and store the single phase score at the initial ordinate γ
+before running the geometry. Use the analytic short-path family of
+orthogonal-short-mounting-clock-curve-proof.txt at fixed shape with
+the positively oriented registered chord frame. In that frame the
+relative spin lift R(t) is analytic near t=0, has R(0)=1 and obeys
+R(t)−1=O(t²). This follows by lifting the analytic matrix rotation
+near the identity. The registered clock has
+sqrt(τ(u))=sqrt(λ) arctan(1/(2u)) and t is analytic in sqrt(τ).
+Consequently t(u)=O(u⁻¹), t′(u)=O(u⁻²), and
+
+    ||d R(t(u))/du|| = O(u⁻³).
+
+Suppose the two arms of each echo share their current ordinate
+u_j, clock and chord frame. All accessible registers must give
+the prescribed rotor comparison at that current setting. Permit the
+ordinate used for geometry to vary, even within a shot, so long as
+|u_j−γ|≤Δ_γ≤γ/2 throughout the retained history. Choose k once from
+the initial scale and use the lower end of the window to certify
+the cap on total moving length. Clock equality holds within every
+matched echo, and addition preserves equality across the shot.
+
+Telescoping the unit-rotor products in the common frame gives
+
+    ||R(t(u_k)) ... R(t(u_1)) − R(t(γ))^k||
+        ≤ sum_j ||R(t(u_j))−R(t(γ))|| = O(k Δ_γ/γ³).
+
+The same bound applies to the signed chord expectation. It holds
+for every sequence of current settings, so mixtures and adapted
+settings preserve the conditional mean bound. The nominal gain
+H_γ is comparable to k/γ², and the clock cutoff gives q_γ of
+that order. Thus η_γ/q_γ=O(Δ_γ/γ) for this source of drift. Apply
+the history-dependent proof above conditional on the already
+stored phase result. Its uniform first- and second-moment bounds
+allow the phase result to be multiplied in at the end.
+
+For fixed Δ with Δ_γ≤Δ, omit a fixed initial finite set to ensure
+η_γ≤q_γ/2. Riemann–von Mangoldt and partial summation give
+
+    sum_(0<γ≤T) γ⁻¹ = O(log² T).
+
+The normalized added bias due to geometry is O(Δ log² T/T),
+with the same geometry-shot orders. This includes drifts bounded
+by a constant in ordinate units, even across different zeros.
+The phase score still uses the original freely selected mark.
+This result uses a uniform window for the whole geometry history
+and matched arms on every realized setting. A physical source
+certificate for those requirements would replace repeated exact
+membership measurements for this asymptotic readout.
+
+Numerical check using the mounted relative rotations of Experiments
+#2161 at shape C=2.5 and clock constant λ=0.1. In the common chord
+frame, take k=36 and repeat the settings (γ+1,γ+1,γ−1/2) twelve
+times. The absolute skew changes from the constant-γ product,
+scaled by γ³/k, are 0.002546185366, 0.002591522703 and
+0.002614445443 at γ=64,128,256 respectively.
+
+Deterministic limit on the complete retention history
+
+To use a certified drift bound over a finite number of shots, draw
+the same geometric K as above and return zero immediately when K>L.
+When K≤L, keep the original reference formula with its unchanged
+geometric probability in the denominator. The first-moment lower
+bound now sums the finite geometric series through L. Without
+membership tests its lost tail relative to 1/H is bounded by
+
+    H/(H+η) [1−a(H+η)]^(L+1) ≤ exp(−q²(L+1)/4).
+
+The upper bound on the mean and the squared-moment bound follow
+from the same nonnegative series as before. The argument also
+applies to the killed reference series with membership tests, with
+the lower ratio 1−a(H+η)−(1+a)λ. The rate remains valid since
+the smaller, nonnegative ratio only decreases the omitted tail.
+
+For T>e^e take L=ceil(8 q⁻² log log T). The normalized truncation
+bias is O(1/log T). The expected reference count is bounded by
+the original geometric mean O(q⁻²), and the whole experiment now
+uses at most L+ceil(q⁻²) geometry shots on one carrier. This
+truncation gives a length or duration certificate for the entire
+history at fixed height, in addition to the cap on each shot.
+For example, if the current ordinate changes by at most b_γ per
+shot, the geometry stays within Δ_γ=(L+ceil(q⁻²))b_γ of the first
+phase mark. This estimate requires the same bound on within-shot
+excursions measured from that shot's start, or a separate bound
+for them. It can be used directly in the window estimate above.
