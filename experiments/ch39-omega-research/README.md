@@ -2529,3 +2529,10 @@ python3 ch39-heldout-schur-threshold.py
 - [回声时限、最优取样与载体复位条件](replay/orthogonal-marked-motion-budget-proof.txt)
 - [增益漂移、零点串扰与 Cayley 查询下界](replay/orthogonal-retained-gain-drift-proof.txt)
 - [相关读数的精确有理数复算](replay/orthogonal-retained-gain-drift-replay.py)，使用 Python 3 的标准库。
+
+## 四元数寄存器的态无关回声
+
+左四元数回声的有符号读出具有标量效应。重复读出只需复位路径比特。实双侧动作可用四种普适平均选择消除自旋态依赖，四是最少选择数。从登记标量态出发，每步要求重叠 1/2 时，两门词达到最少门数。实切向旋转的平均增益保留短支定向弦符号。
+
+- [标量效应、最少选择数和重叠约束](replay/orthogonal-state-independent-echo-proof.txt)
+- [门词、四种选择的全部单门组合及定向读数复算](replay/orthogonal-state-independent-echo-replay.py)，使用 Python 3 标准库。
