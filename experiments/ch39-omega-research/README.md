@@ -2678,3 +2678,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-fixed-observer-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-fixed-observer-replay.py)
+
+## 带符号轴向读数在守卫接续下的稳定性
+
+复算三十对同投影输入，并检验守卫门菜单的大小和内点读数的误差下界。
+
+- [证明](replay/orthogonal-axial-guarded-continuation-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-axial-guarded-continuation-replay.py)

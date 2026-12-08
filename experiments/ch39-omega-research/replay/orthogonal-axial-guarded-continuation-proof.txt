@@ -1,0 +1,152 @@
+Persistence of signed axial readings under native continuations
+
+Let H be the 24 signed Hurwitz units, also called the binary
+tetrahedral group. Write P(x)=(x_0,x_i) for the registered signed
+axial projection. The native gate (L,R) sends x to L x R^(-1),
+and its guard at x is <x,L x R^(-1)>=1/2. These are the literal
+gate and guard of the signed axial histories in Experiments #2247.
+The common guard makes each compared pulse admissible at both
+inputs and fixes the same normal-overlap function of the pulse
+parameter. The projected curves may still have different
+clock readings in a physical mount that retains more data.
+
+The nontrivial fibers of P on H consist of {j,-j,k,-k} and
+the four half-unit fibers with given signs of the scalar and i
+coordinates. Each has four elements and there are 30 unordered
+pairs of distinct inputs with P(x)=P(y).
+
+One native continuation suffices to distinguish every such pair
+by its projected endpoint. The continuation can be chosen
+after the pair is fixed and passes the guard at both inputs.
+With the zero-based gate indexes of #2247, the single fixed menu
+
+    1, 2, 59, 56, 8, 11
+
+covers all 30 pairs. Here coverage means that at least one menu
+entry is legal on both members and produces distinct projected
+endpoints. Comparing guard acceptance never supplies a
+distinction in this test.
+
+For a fixed menu with a common interior sample time four
+entries suffice. Use
+
+    62, 61, 59, 56.
+
+Let theta be the literal rotor angle in (0,pi/3) at the sample,
+and set r=tan(theta)/sqrt(3), so 0<r<1. If (x,B,T) denotes the
+pulse coefficients of #2247, the instantaneous normal is
+
+    (x+rB+r^2T)/(1+3r^2).
+
+For P(x)=P(y) its projected chord is therefore the vector
+
+    r (D+rE)/(1+3r^2),
+
+where D=P(B_x-B_y), E=P(T_x-T_y). The squared norm of D+rE is
+a polynomial s_0+s_1 r+s_2 r^2 with exact coefficients. For the
+four-entry menu, the unordered sets of polynomials for the
+jointly legal gates are as follows. Equal polynomials are
+listed once in each row.
+
+    pair count   set of squared norm polynomials
+       8         {4+4r^2, 8}
+       4         {8r^2, 8}
+       4         {0, 8(1-r)^2}
+       4         {0, 8(1+r)^2}
+       4         {8r^2, 4+4r^2}
+       4         {0, 16+16r^2}
+       2         {32r^2, 16+16r^2}
+
+The table follows by applying the 64 literal quaternion maps to
+the five fibers and uses exact rational arithmetic in the
+replay. Each row has a positive available chord for 0<r<1.
+Taking the best jointly legal gate for each pair and then the
+worst pair gives the squared margin
+
+    [r/(1+3r^2)]^2 min(4+4r^2, 8(1-r)^2).
+
+Every row other than the third offers a polynomial at least
+4+4r^2 on 0<r<1. The third and fifth rows attain the two
+limiting expressions. Their crossing is r=2-sqrt(3). The branch with 4+4r^2
+increases up to the crossing. The square root of the other
+branch is proportional to r(1-r)/(1+3r^2), whose derivative
+has numerator 1-2r-3r^2. It attains its maximum at r=1/3, which
+is to the right of the crossing. The optimum for this menu is
+therefore theta=pi/6 and chord sqrt(2)/3. With an independent
+additive Euclidean error on each projected two-coordinate
+reading, the sharp radius at that time is 1/(3 sqrt(2)).
+Below this radius at least one common gate distinguishes each
+pair by disjoint error balls. At the radius, for a worst pair
+each common gate can give the midpoint of its two projections.
+This is the common-gate comparison model with no additional
+information from guard acceptance or other outputs.
+
+The same radius is optimal among all four-gate menus and all
+common sample times. The certificate tests each four-address
+subset of the useful gates, retaining exactly those that cover
+all 30 pairs by different continuous projected curves. All
+4,096 covering menus have a pair for which the only nonzero
+jointly legal squared norm polynomial is 8(1-r)^2. The exact
+evaluation is independent of r. Thus every four-gate menu has
+worst squared margin bounded above by [r/(1+3r^2)]^2 8(1-r)^2,
+whose maximum is 2/9 at r=1/3. The stated menu attains it.
+
+Minimum size of the two menus
+
+The lower bounds have short disjointness certificates. For a
+pair (x,y), associate the set of gate addresses jointly legal
+on the pair and capable of separating its projected endpoints.
+Use simultaneous scaling by two to write the six input pairs
+with integer entries in the order (1,i,j,k).
+
+    (0,0,-2,0)       (0,0,0,2)
+    (0,0,-2,0)       (0,0,0,-2)
+    (-1,1,-1,-1)     (-1,1,1,1)
+    (-1,-1,-1,-1)    (-1,-1,1,1)
+    (-1,-1,-1,1)     (-1,-1,1,-1)
+    (-1,1,-1,1)      (-1,1,1,-1)
+
+The six nonempty address sets are pairwise disjoint by exact gate
+evaluation. Thus a common-legality endpoint menu must have at
+least six entries. For the interiors, associate the set of gates
+jointly legal on the pair whose signed axial coefficient lists
+differ. The first four listed pairs give four pairwise disjoint
+nonempty address sets in this stronger test. Even observing the
+whole continuous signed axial curve with every offered gate
+therefore needs at least four entries. The stated menu attains
+this bound at any common strict interior time. The replay
+evaluates these witness sets and the two menu upper bounds.
+
+The same evaluation gives the optimal endpoint chord for each
+pair when the choice ranges over all 64 common guarded
+continuations. The maximum squared projected chord divided by
+the original squared full chord is 1/2 on 18 pairs and 1 on 12
+pairs. In full quaternion coordinates every bilateral action
+preserves the chord. These ratios give the exact amount visible
+in this particular projected endpoint comparison.
+
+Consequences for ternary comparison
+
+The fixed projected reading P on H has no nontrivial ternary
+congruence contained in it or containing it. The ternary
+operation here is [x,y,z]=xy^(-1)z, as in the Omega Math
+comparison. For any equivalence compatible with that operation,
+the class N of 1 is a normal subgroup and the equivalence classes
+are its cosets. To see this use [x,1,z] for multiplication and
+[1,x,1] for inversion, then use their compositions for
+conjugation and for translating a general class to 1.
+
+If the congruence refines equality of P, then N={1}, since
+P^(-1)(1,0)={1}. For the other direction, suppose it identifies
+all equal P readings. The equality P(j)=P(k) forces N to
+contain j^(-1) k=-i. The conjugates under (1+i+j+k)/2 give the
+other axes, so N contains Q8. The two half-units
+(1+i+j+k)/2 and (1+i+j-k)/2 also have equal axial projections.
+Their octant signs have opposite products and hence represent
+different cosets of Q8 in H. Their relative element generates
+the quotient of order three. Thus N=H. This proves the stated
+two congruence conclusions. The guarded experiment adds the
+operational result that one can detect the failure to persist
+with a jointly admissible literal continuation. A bilateral
+native gate is itself a composition of left and right ternary
+translations, and both guards can hold at the time of comparison.
