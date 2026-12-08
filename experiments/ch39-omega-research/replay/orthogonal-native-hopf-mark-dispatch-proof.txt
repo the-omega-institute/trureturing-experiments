@@ -1,0 +1,215 @@
+From a retained zero phase to one guarded literal program
+
+Use the registered half-phase port of the zero π S-arc
+model. Conditional on a sampled ordinate γ, the same mark
+supplies fresh registered probes q_p=exp(i γ log(p)/2) at
+the six ordered primes 2,3,5,7,11,13. Each preparation and
+local Born read uses a fresh probe, with γ retained. Assume
+the strict guard can report whether a pulse overlap lies
+in (0,1) before that pulse is selected. The phase probes
+and the guarded paths use the shared calibrated axes.
+
+Let θ=γ log(p), C=cos θ and S=sin θ. Let u=(1+i+j+k)/2
+and v=(1+i+j-k)/2. Two fixed addresses suffice for phase
+readout. The ordered pairs (u,u) and (u,v) are respectively
+divisor addresses 30030 and 2310. With H(q)=qi conjugate(q),
+their overlaps and output Hopf vectors are
+
+    address        signed overlap      output Hopf vector
+    30030          (1+C)/2             C i - S k
+    2310           (1+S)/2             S i + C k.
+
+Indeed conjugation by u cycles i,j,k. The pulled-back axes
+conjugate(u) i u and conjugate(v) i v are k and j. Active
+conjugation by q rotates the j,k plane through θ, after
+which u maps the result into the i,k plane. Direct expansion
+of the inner product gives the two overlaps. For every θ
+at least one overlap is in (0,1). In fact at least one lies
+in [(1-1/sqrt(2))/2,(1+1/sqrt(2))/2]. If the numeric
+overlaps are each known within η<(1-1/sqrt(2))/4, picking
+the one whose reported value is nearest 1/2 still gives a
+strictly legal pulse. The true distance from 1/2 of that
+choice is at most 1/(2 sqrt(2))+2η. With a binary exact
+guard, choose the first legal pulse.
+
+Set λ=2/π. Read the 30030 output along the unit analyzer
+λ i+sqrt(1-λ²) j, or read the 2310 output along the unit
+analyzer λ k+sqrt(1-λ²) j. The tilted analyzer supplies
+the attenuation, and the signed Born mean is λC. Each output
+is exactly the binary law of the first-harmonic offset
+model, because integrating sign(cos(θ+v)) against
+(1+cos v) dv/(2π) gives (2/π) cos θ. Conditional independent
+reads at the common mark give the full product of the six
+bit laws, including every higher Walsh coefficient. The
+construction reproduces the address law after integrating
+out the offsets. A protocol that also reports the numeric
+offsets would require their joint law.
+
+Write a positive outcome as a present prime in the divisor
+address, or equivalently a zero in the negative-sign bit of
+the zero-based index s. Complementing the signs replaces
+the divisor by 30030 divided by that divisor. To compare a
+pair with a common endpoint, latch the six bits once and
+dispatch program j=64 b+s for arm b, with the positive
+integer input tag and scaled mounting vector of the
+four-pulse construction. Retain s as the base address for
+all four scheduled gates. These schedules have an inverse
+single prefix and a forward double prefix. To reproduce
+the original experiment where both prefixes use the sampled
+literal gate, feed the complement of the sample into the
+short program and the sample into the long program. The
+clock calibration in each signed endpoint cell comes from
+its paired comparison. This gives a logical
+connection from a programmable same-mark phase port to
+the literal gate program. The body mount and the actuator
+for its continuous signed path are explicit inputs.
+
+Quadratic stability under a shared additive phase offset
+
+Suppose the sign of the requested exposure can be reversed,
+and a detector offset δ_p is the same for the two exposure
+signs at prime p conditional on the mark and preceding
+record. Independently choose either sign with probability
+one half, retain the outcome bit and discard the chosen
+sign. The output mean conditional on that record is then
+
+    λ[cos(θ+δ_p)+cos(-θ+δ_p)]/2 = λ cos θ cos δ_p.
+
+Apply this at each prime with its fresh sign, and suppose
+|δ_p|<=ε_p. The conditional total variation error of that
+bit relative to the ideal output is at most λ ε_p²/4,
+since a binary mean error changes each mass by half its
+magnitude and 1-cos δ<=δ²/2. The argument permits δ_p to
+depend on earlier bits, provided it is fixed across the
+current random sign conditional on that history. Sequential
+maximal coupling gives address-law total variation at most
+sum_p ε_p²/(2π). Mixing over γ and executing the guard and
+literal endpoint program are stochastic maps, so the same
+bound holds on either output law including rejection. Their
+total variation difference changes by at most twice this
+bound. An error bounded by o((log T)^(-1/2)) thus preserves
+the leading RH separation of order 1/log T. A drift that
+reverses with the command changes θ itself and does not
+obey the shared additive offset hypothesis.
+
+The quadratic exponent is sharp under mark-dependent offsets.
+Put a common small offset ε on the marks with cos θ>0 for a
+single prime, and put zero elsewhere. The first-sign mean
+decreases by λ(1-cos ε) E[(cos θ)_+]. For the uniform positive
+marks through T, the fixed-frequency Landau formula gives
+equidistribution of θ modulo 2π. The positive-part expectation
+tends to 1/π. The first-bit marginal hence forces address-law
+total variation of order ε², also in a joint law where the
+other five probes and stages are exact.
+
+What a readable tag retains
+
+The construction is an instrument on an already retained
+mark. If a coherent superposition of marks is supplied,
+publishing a readable address creates an environment with
+conditional address laws P_γ. For two mark labels the
+magnitude of the retained off-diagonal element, divided by
+its initial magnitude, is at most
+
+    sum_s sqrt(P_γ(s) P_γ'(s)).
+
+This follows by resolving the discarded register into
+orthogonal address sectors and applying Cauchy-Schwarz in
+each sector. For these product laws the coefficient equals
+the product of the six Bernoulli coefficients. Equality
+with one holds exactly when all six conditional cosines
+agree. For three distinct primes, equality of their cosines
+already implies γ'=γ or γ'=-γ. Each prime gives
+γ'=σ_p γ+2π k_p/log p with σ_p in {+1,-1}. Two of the
+three signs agree, and rational independence of the two
+prime logarithms forces both integer shifts to vanish.
+Consequently the address record loses the sign of a mark
+but imposes strict coherence loss between different positive
+ordinates whenever that record is put in a discarded or
+inaccessible subsystem. Canonical coherent preparation with
+amplitudes sqrt(P_γ(s)) attains the overlap bound. The
+conditional sampling theorem requires a classical retained
+mark or access to that coherent environment for later erasure.
+
+One fixed prime phase cannot supply the other prime bits
+
+Suppose a different input port supplies only m fresh copies
+of the phase at a single prime q, with m fixed. It has no
+retained ordinate label and no other phase exposures. Give
+the controller arbitrary mark-independent processing of the
+copies, including adaptive native gates and aux registers.
+Fix a prime p different from q. The target bit for p has
+mean λ cos(γ log p). The actual bit mean has the form
+f(γ log q), where the normalized single-probe density has
+entries in span{1,cos(γ log q),sin(γ log q)}. The m-copy
+density has degree at most m in that single angle. Any
+binary instrument on it is a fixed effect, so f is a real
+trigonometric polynomial of that degree with |f|<=1.
+
+For uniform positive marks through T, the fixed-frequency
+Landau formula and unique factorization give joint
+equidistribution of the two prime angles. Their nonzero
+Fourier exponents are log(q^a p^b) with (a,b) not both
+zero, so every such empirical coefficient tends to zero.
+The conditional error averaged over the same mark tends to
+
+    (1/2) integral |f(x)-λ cos y| dx dy/(2π)^2.
+
+For each x the integral over y is minimized by f(x)=0,
+since λ cos y has median zero. The lower bound is λ/π,
+which a fair bit attains. This comparison holds also for
+controllers tuned to T with the same fixed bound on m.
+Indeed the bounded trigonometric polynomials of degree at
+most m form a compact set in the uniform norm, so a finite
+net makes equidistribution uniform for the displayed
+absolute-value tests. The benchmark compares the joint
+law with the retained mark, or equivalently the mean of
+the conditional errors. A marginal bit with the mark
+discarded can have much smaller error. Thus repeated
+probes of a single prime phase leave an order-one gap in
+the same-mark address law for the six-prime program.
+
+Four rational cleared-normal mountings for the even addresses
+
+The sampler can use the same eight-row procedure with a
+smaller field of cleared normals. Keep the four odd rows of
+the guarded-law experiment. Replace its four even rows by
+the following x and latitude-axis numerator K, in row order.
+
+    x              K             complementary pair representatives
+    (0,3,-8,-5)    (1,48,-8,40)   6,10,12,15,17,30
+    (0,3,-8,5)     (1,48,-8,-40)  3,5,6,15,23,24
+    (3,0,-8,-5)    (48,1,-8,40)   0,15,23,27,29,30
+    (3,0,-5,8)     (48,1,40,8)    6,9,18,20,23,30
+
+Each x has squared norm 98, each K has length 63, and
+each cleared normal is x/7. The projection of the twelve
+accepted endpoints to the original signed (1,i) coordinates
+remains injective, with squared minimum gap 9/98. Every
+rejected overlap differs from half by at least 1/98. The
+panel therefore preserves exact recovery of all 64 masses
+with the four odd rows. Its cleared normals, latitude
+registrations and rational native pulse endpoint matrices
+all lie in Q(sqrt(2)). The 3-adic parity test in the
+guarded-law proof precludes a purely rational cleared-normal
+panel for the odd addresses, so this degree is optimal.
+
+For the regular belt, compare K/63 in the four rows with
+the ideal axes proportional to (0,13,-2,11), (0,13,-2,-11),
+(13,0,-2,11), (13,0,11,2), all of norm sqrt(294). Their dot
+products with the respective K numerators are 1080. After
+normalization this is greater than 439/441, so the unit
+axes differ in Euclidean norm by less than 2/21. On an
+accepted circle, the ideal unnormalized axis has dot
+products (0,+/-196,0) with the exact pulse coefficients
+of the squared-cosine, mixed and squared-sine terms.
+Thus its signed latitude is exactly +/-sin(2 theta)/3.
+The rational axis keeps the entire circle in |latitude|<3/7.
+Projection and guards were checked with every literal
+gate, and the bound holds before projection. The paired
+four-pulse equal-length geometry depends only on visiting
+the same three circle sectors with the same multiplicities,
+so these registrations also support the terminal calibration.
+The field degree here concerns the cleared normals and
+registered axes. Evaluating the actual inverse Gauss map
+and realizing the continuous motion are separate operations.
