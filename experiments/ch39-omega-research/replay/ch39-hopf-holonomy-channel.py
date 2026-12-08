@@ -937,6 +937,21 @@ def certify_biased_bell_calibration_obstruction():
           f"{len(near_counts)} denominator-1200 controls with optimum {optimum_gap}")
 
 
+def signed_local_pauli_law(kraus, left):
+    identity = PAULI[0]
+    diagonal = []
+    for pauli in PAULI[1:]:
+        observable = tensor(pauli, identity) if left else tensor(identity, pauli)
+        outcomes = []
+        for sign in (1, -1):
+            probe = matrix_sum((1, identity), (sign, pauli))
+            prepared = tensor(probe, identity) if left else tensor(identity, probe)
+            outcomes.append(sign * weighted_trace(kraus, prepared, observable, 4))
+        diagonal.append(sum(outcomes) / 2)
+    return tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
+                 for character in PAULI_SIGNS)
+
+
 def certify_bell_gap_with_off_axis_weight():
     """Replay a CPTP counterexample to retaining the rotation-family gap after support expands."""
     bell = singlet_labelled_bell()
@@ -963,21 +978,8 @@ def certify_bell_gap_with_off_axis_weight():
                                     else Q(flip[i] ** 2, 25) if j == (i ^ axis)
                                     else 0 for j in range(4))
 
-            laws = []
-            for side in (0, 1):
-                diagonal = []
-                for pauli in PAULI[1:]:
-                    observable = tensor(pauli, identity) if side == 0 else tensor(identity, pauli)
-                    outcomes = []
-                    for sign in (1, -1):
-                        probe = matrix_sum((1, identity), (sign, pauli))
-                        prepared = tensor(probe, identity) if side == 0 else tensor(identity, probe)
-                        outcomes.append(sign * weighted_trace(kraus, prepared, observable, 4))
-                    diagonal.append(sum(outcomes) / 2)
-                laws.append(tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
-                                  for character in PAULI_SIGNS))
-
-            left, right = laws
+            left = signed_local_pauli_law(kraus, True)
+            right = signed_local_pauli_law(kraus, False)
             union_bound = 2 - left[0] - right[0]
             flip_cost = Q(sum(f ** 2 for f in flip.values()), 100)
             flip_cost += Q(sum((flip[i] - flip[j]) ** 2 for i, j in ((0, axis), other_axes)), 200)
@@ -996,9 +998,56 @@ def certify_bell_gap_with_off_axis_weight():
           "singlet-input excess 3/10 over the union bound and 2/5 over the sharp XOR bound")
 
 
+def certify_sharp_singlet_bell_calibration_gap():
+    """Check the four-Kraus singleton-cut construction against actual signed calibrations."""
+    bell = singlet_labelled_bell()
+    labels = range(4)
+    ratios = (Q(1), Q(13, 10), Q(3, 2))
+    for axis in (1, 2, 3):
+        target = matmul(tensor(PAULI[axis], PAULI[0]), bell[0])
+        for ratio in ratios:
+            m, n = ratio.numerator, ratio.denominator
+            c2 = 1 / (ratio ** 2 + 2)
+            target_probability = 1 - 3 * c2 / 16
+            kraus = [(target_probability / 16, target)]
+            for branch in (1, 2, 3):
+                # The coefficients at labels 0, branch and the other two are
+                # proportional to 1/4, ratio and 1. The projectors are scaled by 4.
+                diagonal = matrix_sum((n, bell[0]), (4 * m, bell[branch]),
+                                      *((4 * n, bell[a]) for a in (1, 2, 3) if a != branch))
+                free_word = tensor(PAULI[branch], PAULI[axis])
+                kraus.append((c2 / (16 * n) ** 2, matmul(free_word, diagonal)))
+            assert_trace_preserving(kraus)
+            left = signed_local_pauli_law(kraus, True)
+            right = signed_local_pauli_law(kraus, False)
+            observed = weighted_trace(kraus, bell[0], bell[axis], 16)
+            matching_bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+            assert observed == target_probability
+            assert matching_bound == 1 + left[0] - right[axis]
+            gap = observed - matching_bound
+            assert gap == Q(3, 4) * (Q(1, 4) + 2 * ratio) / (ratio ** 2 + 2)
+            if ratio == Q(13, 10):
+                assert (observed, matching_bound, gap) == (Q(467, 492), Q(91, 246), Q(95, 164))
+                assert gap > Q(9, 16)
+
+    # For beta=(sqrt(129)-1)/8, beta²=2-beta/4. Multiplying
+    # beta*(1/4+2*beta) reduces to the same coefficients as 2+beta².
+    beta_squared = (Q(2), Q(-1, 4))
+    numerator_at_root = (2 * beta_squared[0], Q(1, 4) + 2 * beta_squared[1])
+    denominator_at_root = (2 + beta_squared[0], beta_squared[1])
+    assert numerator_at_root == denominator_at_root
+    # (8*beta+1)²=129 and beta>0 uniquely determines the square-root branch.
+    assert (64 * beta_squared[0] + 1, 64 * beta_squared[1] + 16) == (129, 0)
+    # beta*(1+sqrt(129)) = beta*(2+8*beta) = 16, so the gain is 3(1+sqrt(129))/64.
+    assert (8 * beta_squared[0], 2 + 8 * beta_squared[1]) == (16, 0)
+    print("Sharp singlet Bell calibration: 9 exact channels on all three axes, "
+          "rational gap 95/164, radical optimum 3(1+sqrt(129))/64")
+
+
 def main():
     certify_biased_bell_calibration_obstruction()
     certify_bell_gap_with_off_axis_weight()
+    certify_sharp_singlet_bell_calibration_gap()
     certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
