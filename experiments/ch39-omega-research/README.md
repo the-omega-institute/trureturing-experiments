@@ -2847,3 +2847,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-registry-prime-harmonics-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-registry-prime-harmonics-replay.py)
+
+## 腰部登记角的校准阈值与漂移
+
+精确核验逐位谐波消失、地址碰撞、联合响应失秩的校准阈值和配对漂移系数。
+
+- [证明](replay/orthogonal-native-registry-drift-calibration-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-registry-drift-calibration-replay.py)
