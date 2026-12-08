@@ -2826,3 +2826,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-static-waist-clock-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-static-waist-clock-replay.py)
+
+## 静态弧体登记转动的等钟编译
+
+核验实际登记段的完整时钟、切向输运抵消和 192 个带地址的法向检查点。
+
+- [证明](replay/orthogonal-native-compiled-waist-actuator-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-compiled-waist-actuator-replay.py)
