@@ -1,0 +1,217 @@
+Sharp spectral exposure for the retained native address
+
+Let the same hidden real mark x enter only through spectral
+queries exp(-i x t Z/2), with signed exposure t. One may reuse
+one drive with clean resets or use several probes. Charge the
+sum of absolute exposures along every allowed history,
+including each sequence of choices in a coherent control.
+The bound B is fixed by the allowed times and controls.
+All preparations, measurements, advice and intermediate
+controls are independent of the actual mark. A controlled
+query uses the displayed matrix, including its phase. A
+coherent choice of ±t, or of exposure and idling, is allowed
+when the same bound holds on the contributing histories.
+
+By the registered first-harmonic address model, the target
+sign law at the six ordered primes P=(2,3,5,7,11,13) is
+
+    P_x(s) = 2^-6 prod_(p in P) [1+λ s_p cos(x log p)],
+    λ = 2/π.
+
+The sharp total exposure for the exact full conditional law
+at all positive RH ordinates is log(30030). A single drive
+with six clean preparations reaches it. The exact bound holds
+even when a stopped or heralded protocol can reject, provided
+its law upon success is the target and success has positive
+probability on the relevant marks. At minimum exposure any
+such success probability is constant in x. The fixed protocol
+is required to meet the target at all heights.
+
+Growth bound for the output probabilities
+
+For a finite circuit expand every controlled phase block in
+the spectral projectors of Z and the control. Every ket history
+then contributes an exponential of frequency at most half its
+absolute exposure. A probability, or a signed score obtained
+by summing probabilities with coefficients of magnitude at
+most one, has frequencies in [-B,B]. Classical conditioning on
+previous outcomes follows by summing over terminal histories,
+each with its own times. For the complex extension an equivalent
+bound is |F(x+iy)| <= exp(B |y|), since F is bounded by one on
+the real axis and has exponential type at most B. This is the
+Bernstein bound for an entire function of exponential type.
+
+For classical continuously indexed instruments the same bound
+follows directly. Replace each phase factor at z=x+iy by its
+scaled version exp(-|yt|/2) exp(-i z t Z/2), a contraction.
+The total squared norm on the terminal Kraus histories is at
+most one, by completeness of mark-independent instruments.
+Undoing the scaling increases that sum by at most exp(B |y|).
+The score pairing uses the ket at z and the adjoint of the ket
+at conjugate(z). Cauchy-Schwarz across the terminal histories
+gives the bound. Finite-depth complex extensions are entire,
+by the same uniform bounds on compact sets and integration of
+the holomorphic score. Bounded continuous coherent exposure
+choices can first be binned toward zero, preserving the path
+budget and uniformly approximating the phase factors on
+compact complex sets. Any almost-surely terminating protocol
+under the same path budget follows by depth truncation with a
+fixed default outcome. The finite-depth scores form a normal
+family and converge pointwise on the real axis, giving the
+same entire limit and growth bound. This last extension uses
+termination at every real mark, or at all the RH ordinates
+where the score is specified, which alone gives uniqueness of
+subsequential limits by an accumulation-free zero count below.
+
+The RH uniqueness step and the lower bound
+
+Use the distinct-ordinate count from the S-arc spectral-action
+proof. Under RH, Littlewood bounds the zero-count remainder by
+O(log T/log log T) at large T. This bounds each multiplicity
+by the same order. Riemann-von Mangoldt then supplies at least
+c T log log T distinct positive ordinates through T. A nonzero
+entire function of finite exponential type bounded on the real
+axis has O(T+1) zeros in the disk of radius T by Jensen's
+formula centered at a point where it is nonzero. Thus equality
+of two such functions at every positive ordinate is identity
+on the whole complex plane. In the truncation argument this
+applies to the difference of any two subsequential limits.
+
+The full six-sign parity has conditional mean
+
+    g(x)=λ^6 prod_(p in P) cos(x log p).
+
+It has unique highest and lowest frequencies ±ν, for
+ν=log(30030), with coefficients (λ/2)^6. Its magnitude
+at x+iy is uniformly at least c_0 exp(ν |y|) for all real
+x and sufficiently large |y|, because the other finitely
+many frequencies have a positive gap from the extreme.
+
+Let a be the success probability and f the success-weighted
+parity mean of a protocol. Exactness on the RH marks means
+f=a g there. Each side is entire of finite exponential type
+and bounded on the real axis, so the equality holds identically.
+Consequently |a(x+iy)| <= c_0^-1 exp((B-ν)|y|) outside a
+fixed strip. The original growth bound controls the strip.
+If B<=ν, Liouville gives constant a. For B<ν that constant
+must be zero by exponential decay, which rules out any
+positive success. At equality the same argument forces the
+success probability to be independent of the mark.
+
+Attainment and rigidity of the six fixed exposures
+
+Take a clean |+> probe into the drive for t_p=log p, and read
+it in X with attenuation λ. This means the two effects are
+(I±λX)/2, which have the target expectation. The conditional
+means multiply by using clean independent probes and keeping
+x fixed. A real spinor implementation prepares exp(i x log p/2)
+from the signed quarter-plane reset and uses the two guarded
+Hopf readouts in the preceding construction. The six exposure
+times can be fixed before the trial. The realized total is ν.
+Guard, analyzer and carrier services must implement the
+prescribed operations on the same retained mark. Their own
+elapsed and proper time contribute to the laboratory clock.
+
+For an unconditional exact law, consider m fixed scalar
+queries, each fully applied, with arbitrary mark-independent
+coherent controls between them. The output frequencies lie
+among sum_j ε_j t_j for
+ε_j in {-1,0,1}. The full law has every one of the 3^6 signed
+prime-product frequencies in each cell probability. Their
+distinctness follows from unique factorization, and the cell
+coefficients are nonzero since λ>0. Thus m>=6. If m=6 the
+two sets coincide and have no repeated presentations. Taking
+absolute exposure magnitudes and shifting the frequencies by
+ν converts them to sums of t_j with coefficients 0,1,2. The
+same generating measure comes from absolute times log p.
+The smallest nonzero element is the smallest exposure.
+After identifying it, cancel its convolution factor supported
+at 0,t,2t. Cancellation is exact for finite signed measures
+on real frequencies, since the least point in the support of
+a product is the sum of the least points, with a nonzero
+coefficient. Iterating shows that the six fixed magnitudes
+are precisely the six prime logarithms, up to permutation.
+This rigidity is for fixed scalar query times. It permits
+arbitrary outcome processing and ancillas within that model.
+
+All six address preparations can precede the arm selection.
+The paired four-pulse comparison can therefore start with
+the same prepared address and the same accumulated elapsed
+and proper time on both arms. Spectral exposure here is the
+commanded drive integral, in units where the two eigenvalues
+of its generator are +/-1/2. Conversion to elapsed time
+uses the calibrated strength, and readout and mounting also
+contribute their physical durations.
+
+The once/twice contrast has a different sharp exposure
+
+At a guarded signed cell with one-use address s, the two-use
+law contributes the complement -s. The terminal contrast is
+
+    D_s(x)=P_x(s)-P_x(-s)
+          = (1/32) sum_(S subset P, |S| odd)
+              prod_(p in S) [λ s_p cos(x log p)].
+
+Every even Walsh degree cancels. The highest remaining tone
+is unique, from the five largest primes, all with positive
+frequency signs. Its frequency is ν_odd=log(15015). Its
+amplitude is nonzero for each signed cell. The same entire
+growth and uniqueness argument gives B>=ν_odd to report this
+exact conditional contrast as a bounded signed mean. The
+argument also covers heralded scores by substituting D_s
+for g in f=a g. At equality the success probability is constant.
+
+The sharp upper construction uses a uniformly random odd
+subset S of P. Expose only the selected primes and obtain their
+independent attenuated sign samples Y_p. Return the signed
+score prod_(p in S)(s_p Y_p) at cell s, or the entire vector
+of those scores using the same sampled subset and signs. Each
+entry has absolute value one and the conditional means are
+exactly D_s. The largest exposure on any execution is ν_odd.
+Reject records cancel between the two guarded laws, since
+the accepted gate set is complement invariant. The score
+construction measures their contrast, while actual generation
+of either full observable law uses the higher frequency ν.
+
+The score amplitude can be made sharp at the same exposure.
+Use unattenuated cosine signs, choose an odd subset with
+probability proportional to λ^|S|, and multiply its signed
+product by A=((1+λ)^6-(1-λ)^6)/64. Each subset then contributes
+exactly λ^|S|/32 to the corresponding product of cosines.
+The score has absolute value A and conditional variance
+A^2-D_s(x)^2. This A is the least uniform absolute score
+bound on the actual ordinates. The joint six-prime phase
+vectors are dense on their torus by the fixed-frequency
+Landau formula and unique factorization. Their target means
+approach the phase where cos(x log p)=s_p for all p, which
+makes every odd product positive and gives D_s=A. Any
+conditionally unbiased report must have magnitude bound
+at least this supremum. The unattenuated coordinate analyzer
+on either guarded Hopf output supplies each sign.
+
+Height-dependent protocols with a fixed exposure shortfall
+
+The exact comparison above uses one protocol at all marks.
+For the unconditional experiment, a uniform gap B<D also
+gives a finite-height asymptotic lower bound for protocols
+retuned at each cutoff. Here D is the relevant frequency ν
+or ν_odd and F is the protocol's parity or contrast score.
+The spectral-action contour argument bounds
+
+    |integral_a^b F(x) exp(-iDx) dx| <= 2/(D-B).
+
+Shift the integral down by iY and let Y tend to infinity.
+The horizontal term decays and each vertical term is bounded
+by the integral of exp(-(D-B)y). Partial summation against
+the Riemann-von Mangoldt main density contributes at most
+O(log(T)/(D-B)). The Littlewood remainder, handled by
+integration by parts using |F'|<=e B from Cauchy's formula,
+adds O((1+(B+D)T) log(T)/log log(T)). After normalization by
+N(T), the correlation at D tends to zero uniformly for a
+fixed positive shortfall. Landau gives convergence of the
+corresponding target correlation to its nonzero coefficient
+at D. Hence the mean absolute score error has limiting
+inferior at least (λ/2)^6 for full parity and (λ/2)^5/32
+for one contrast cell. For full output laws the mean
+conditional total variation is at least half the parity
+bound, since parity takes values in {-1,+1}.
