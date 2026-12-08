@@ -1,0 +1,53 @@
+{
+  "scope": "supporting written mathematics, not Lean/kernel verification",
+  "repo_input": "dd00a190971a4162f6412ee7601c5951db55ab4e",
+  "claim": "actual straddling roots require exponentially small signed anchor depth",
+  "hypotheses": "literal complete global cusp, actual original root-segment ODE and zero endpoints",
+  "graph_slope_lower_bound": "S=Astar-B0*(source_max-source_min)",
+  "Lambda": "q*(S-Dq)-q*rho_left/2-C*q^4*rho_left^2",
+  "right_slope": "T=S-Dq-C*q^3*rho_right^2>0; rho_right<=1",
+  "signed_depth": "0<-E(r)<exp(-Lambda-1)/q",
+  "left_root_distance": "h_left<exp(-Lambda)",
+  "right_root_distance": "h_right<(-E(r))/T",
+  "physical_depth": "0<-F(y(r))<exp(-Lambda-1)/(q*Qc(r)^3)",
+  "uniqueness_claimed": false,
+  "same_side_pairs_covered": false,
+  "original_physical_graph_replaced": false,
+  "actual_original_chart": {
+    "inherited_r504_sha256": "ce7e6c694947228616f6cb55472d37b3af054ed23079359070d70bf6731079b2",
+    "left_radius_times_q_squared": "[0.20904716291353217669530140433249886098071617994216839904587753732674064255688999271562579117010 +/- 3.38e-97]",
+    "right_radius_times_q_squared": "[1.1791842749778550648919800776670493778044475557889085213701697442317184867583862827011873096907 +/- 2.01e-95]",
+    "global_cusp_used_on_right": true,
+    "Dq": "[171.34966333945138748891696376802255201385460770798733550848780282310653429926789759699773377142 +/- 3.44e-93]",
+    "asymmetric_exponent_gain_over_symmetric": "[0.40782758847293412500909905169695186593045306887876107123609438460821699180000946070607862793555 +/- 6.55e-96]",
+    "log10_negative_log_graph_depth_cap": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+    "log10_negative_log_physical_depth_cap": "[3987.7688004605582346830181896036896410108489765327 +/- 1.78e-47]",
+    "log10_Qc_at_anchor": "[1319.4975687714898428270157144746912434624911344749445867972487858673716532362480834496553699641 +/- 3.70e-93]",
+    "inherited_physical_straddling_width": "[6.30878516452152877409803327544921586340355522731468975179071e-4070 +/- 4.29e-4131]",
+    "actual_signed_anchor_acquired": false,
+    "new_source_grid_evaluated": false
+  },
+  "separate_incomplete_assumption_countermodel": [
+    {
+      "slope": 10,
+      "three_IVT_sign_intervals_certified": true
+    },
+    {
+      "slope": 12,
+      "three_IVT_sign_intervals_certified": true
+    },
+    {
+      "slope": 20,
+      "three_IVT_sign_intervals_certified": true
+    },
+    {
+      "slope": 50,
+      "three_IVT_sign_intervals_certified": true
+    },
+    {
+      "slope": 100,
+      "three_IVT_sign_intervals_certified": true
+    }
+  ],
+  "supporting_assertions": 8328
+}
