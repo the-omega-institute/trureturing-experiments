@@ -2437,3 +2437,13 @@ python3 ch39-heldout-schur-threshold.py
 
 - [分段原生程序循环](replay/native-staged-prime-phase-copy-proof.txt)
 - [Cayley 相干查询制备门槛](replay/native-coherent-cayley-query-preparation-proof.txt)
+
+## 一次与两次正交短弧的相干读出
+
+在两条等时的逆 Gauss 短路径上，实际伴随可抵消每次回波共有的右因子。保持有向弦的框架漂移允许把二阶带符号信号放大到常数量级。Bell 对的迹读出与地址 30030 的素数相位副本相乘，给出复 Landau 重叠。两路须能受相干控制，并共享定时的有向弦参考。若参考试验可复现相位试验的条件振幅，随机截断允许在振幅逐标记漂移时作无偏校准。
+
+- [相干回波与两个下界](replay/orthogonal-short-arc-coherent-landau-echo-proof.txt)
+- [条件校准与截断误差](replay/orthogonal-echo-conditional-landau-calibration-proof.txt)
+- [四元数与条件校准的标准库复算](replay/orthogonal-short-arc-landau-replay.py)
+
+在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`。
