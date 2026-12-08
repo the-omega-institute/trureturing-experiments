@@ -451,6 +451,22 @@ w_{ij}=\tfrac1{16}\sum_\ell\bigl|\operatorname{Tr}(P_{ij}K_\ell)\bigr|^2 .
 
 精确复算逐项核对七个完全正保迹信道的 Kraus 权重、16 项操作传递系数、局部律和完整 Bell 转移概率。样本包括受控非门、有相干相位的双比特幺正、非幺正振幅阻尼、两者的混合和三个轴向的相关相位信道。分母 12 的 454 个非均匀 Bell 输入律均在两个循环方向上复现强制的非零读数。 [复算程序](ch39-hopf-holonomy-channel.py)
 
+### 非均匀 Bell 输入的标定不相容
+
+设四种单态相对 Bell 标签的输入律为 $\mu$。取一个非恒等泡利轴 $t$，使 $M=\max(\mu(I)+\mu(t),1-\mu(I)-\mu(t))>1/2$。对任意非均匀 $\mu$ 都有这样的轴。
+
+令 $U_s=\sqrt{1-\lambda}\,I+si\sqrt{\lambda}\,P_t$，其中 $s=\pm1$。固定 $\sigma=\pm1$ 构造一个双比特信道，以等概率用 $U_s\otimes U_{\sigma s}$ 共轭输入态。两端由符号校正的局部过程层析得到 $p=r=(1-\lambda)\delta_I+\lambda\delta_t$。两端同时反转角度的平均消去了局部非对角传递系数。
+
+在 Bell 标签 $a$ 上，$P_t\otimes I$ 的作用等于 $-\chi_t(a)$ 倍的 $I\otimes P_t$。因此当 $\sigma=+1$ 时，只有 $\{I,t\}$ 以外的两个标签发生跃迁。当 $\sigma=-1$ 时，只有 $\{I,t\}$ 的两个标签发生跃迁。活跃标签以概率 $4\lambda(1-\lambda)$ 变为 $a\oplus t$。选择 $\sigma$ 使较重的一对活跃，则观测的 Bell XOR 律满足 $q(t)=4M\lambda(1-\lambda)$。
+
+任何具有这两组局部律的非负共同表只在 $\{I,t\}^2$ 上有质量。其中 XOR 为 $t$ 的格必有一端标签为 $t$，故 $q(t)\le p(t)+r(t)=2\lambda$。选择
+\[
+\lambda_* = \frac{2M-1}{4M}
+\]
+使 $q(t)-p(t)-r(t)$ 达到该旋转族内的最大值 $(2M-1)^2/(4M)>0$。将这个差值写成 $(2M-1)^2/(4M)-4M(\lambda-\lambda_*)^2$ 即得最大性。上一节的非均匀输入反例依靠循环读数识别不相容。这里的三组标定本身便已违反共同表的必要条件。 [形式化任务](https://github.com/the-omega-institute/trureturing-requests/issues/1807)
+
+复算对 $s=\pm1$ 的共轭取平均，使用偶项 $H=(1-\lambda)I-\sigma\lambda P_t\otimes P_t$ 与奇项 $B=P_t\otimes I+\sigma I\otimes P_t$ 计算 $H\rho H^\dagger+\lambda(1-\lambda)B\rho B^\dagger$。因而取等参数可用精确有理数复算。程序检查了分母 12 的全部 454 个非均匀律、1,218 个合格轴和三轴各自的两种角度选择。试探参数的最小正差为 $46/21025$，取等参数的最小差为 $1/84$。两个分母 1,200 的近均匀输入对照均给出差值 $1/721200$。 [复算程序](ch39-hopf-holonomy-channel.py)
+
 ## 三个可复算的输入
 
 使用仓库已有的 [最短弧输运](ch39-finite-shortest-arc-holonomy.py) 构造 $S^3$ 的球面 Levi–Civita 闭路。三角形的三个点分别为下表的整数四元数组，同一行按共同模长归一化。闭路起点为 $1$。
