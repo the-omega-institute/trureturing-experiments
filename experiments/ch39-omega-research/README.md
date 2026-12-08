@@ -2510,3 +2510,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [解析形状、精确匹配和定向读数](replay/orthogonal-equal-trace-short-mounting-proof.txt)
 - [区间核验与实际路径复算](replay/orthogonal-equal-trace-short-mounting-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 同一短路径族的角差与形状反演
+
+在同一等实际时长及等余弦乘积钟的解析路径族中，回转角匹配与总法向角匹配各有一个零点。定向弦的放大读数在共同钟标定下可稳定反演形状。
+
+- [连续族、形状反演与钟误差](replay/orthogonal-short-mounting-clock-curve-proof.txt)
+- [外向区间核验及实际路径复算](replay/orthogonal-short-mounting-clock-curve-replay.py)，使用 Python 3、mpmath 和 SymPy。
