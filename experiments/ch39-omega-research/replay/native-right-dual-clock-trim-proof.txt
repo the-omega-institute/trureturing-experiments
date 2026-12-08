@@ -1,0 +1,40 @@
+Local exact two-clock matching for the guarded right chart
+
+Use the pure-right fixed-angle adjustable axes from native-continuous-right-guard-chart-proof.txt. In this extension allow a calibrated motion duration and a rest interval in each selected timing slot. Both trajectories use the same total coordinate duration. The two clocks are the Berger proper times of the quaternion q and its throat image p=conj(q)i, with the same anisotropy parameter lambda=(b/a)^2−1>0.
+
+For one physical right leg q(s)=q_0 exp(s n), with unit n and s between zero and pi/3, the vertical rate on q is n dot i. The throat path is p(s)=exp(−s n)p_0. Its right-body vertical rate has magnitude |n dot (p_0 i p_0^-1)|. Both factors are constant on the leg. Consequently its two spatial lengths are
+
+    L_1=(a pi/3) sqrt(1+lambda(n dot i)^2),
+    L_2=(a pi/3) sqrt(1+lambda(n dot (p_0 i p_0^-1))^2).
+
+An inverse pair starting at q_0=1 has equal lengths on the two clocks, since p_0=i and reversing the same arc preserves either length. Changing the speeds of such pairs cannot by itself give two independent timing derivatives at the identity comparator.
+
+Add the same four relative legs h_d,h_b,h_b^-1,h_d^-1 to each arm, in temporal order. They form a closed detour that leaves the right endpoint from the chart unchanged. Here k=v/||v|| is the right Bloch normal, and write i=alpha k+beta d with d in the guard plane and beta>0. On every exact optimum both alpha and beta are nonzero. Let b=k cross d. Every relative leg passes the same two endpoint guards. For the detour starting at quaternion one, the first leg has equal two-clock lengths. For the second leg, set P=h_d. Its literal right axis, up to a common sign, is Ad_P b, and p_0=P i. Its throat projection is b dot i=0. Its physical projection is b dot Ad_(P^-1) i, of magnitude sqrt(3)|alpha|/2. This is Rodrigues rotation by the angle 2 pi/3 around d. The second leg therefore has unequal spatial lengths on the two clocks.
+
+Fix a common slot length S and use t_j in (max(L_j1,L_j2),S) for the moving duration of leg j, with constant arc speed on that interval and rest for the remainder. Its proper-time loss on clock k is
+
+    D_jk= t_j−sqrt(t_j^2−L_jk^2).
+
+The derivative in t_j is 1−t_j/sqrt(t_j^2−L_jk^2), strictly negative and strictly dependent on L_jk. At the identity of the right chart, vary the moving durations of the first and second detour legs. The first derivative column has equal nonzero components. The second has unequal components. The two-column Jacobian of the proper-time losses is invertible.
+
+Use the four-leg local right chart at target angle t and append the same relative detour. At t=0 the complete schedule is the stationary comparator. Every leg length is analytic in t because the endpoints, relative axes and signed chart branch are analytic. The positive baseline rests and subluminal speed conditions are open. The implicit function theorem now adjusts the two detour moving durations analytically so that the two total proper-time losses equal the comparator's exactly for all sufficiently small signed t. The coordinate duration remains fixed by the slots. Guards are endpoint overlaps and depend only on the signed transports. The adjustment preserves the adjacent signed overlaps and the marked right endpoint, and is independent of the ancillary charge readout.
+
+This gives a guarded, exactly two-clock-matched conditional drive with eight fixed-angle slots. The clock correction uses adjustable motion durations within rest-padded slots. The physical applicability to the actual S-arc depends on access to the tilted axes, the timing controls and the required coherent ancillary recovery.
+
+The timing adjustment also works with smooth rest-to-rest movement. Choose a fixed smooth nonnegative profile nu on [0,1] with integral one and with all derivatives vanishing at the ends. In moving duration t_j the speed on clock k is (L_jk/t_j) nu(s). Choose t_j > max(L_j1,L_j2) ||nu||_infinity to stay subluminal. The loss is
+
+    D_jk = t_j integral_0^1 (1−sqrt(1−(L_jk nu(s)/t_j)^2)) ds.
+
+Its derivative in t_j is the integral of 1−1/sqrt(1−(L_jk nu(s)/t_j)^2). It is negative and strictly decreasing with spatial length. Thus the same balanced and unbalanced columns remain independent. The smooth profile is identical in normalized leg time on the two arms. The duration corrections preserve exact signed transport, total coordinate time and both proper times.
+
+Exact matching at fixed round speed by varying only the detour axes
+
+There is also an eight-leg construction at a single fixed round speed. Put a v_round below the common subluminal bound (a v_round)^2(1+lambda)<1. All legs have the common duration S=(pi/3)/v_round. The loss as a function of the squared vertical projection z is
+
+    D(z)=S (1−sqrt(1−(a v_round)^2 (1+lambda z))).
+
+Its derivative is strictly positive. In the same four-leg detour, let the first relative axis be a(theta)=d cos(theta)+b sin(theta), and let the second relative axis be b(phi)=b cos(phi)+d sin(phi). Both have unit length in the guard plane. The inverse legs exactly reverse the corresponding arcs. At the unperturbed chart endpoint q=1, the outer legs have vertical projection beta cos(theta) in both clocks. The middle throat projection is b(phi) dot i=beta sin(phi), independently of theta. Thus at phi=0, the derivative of the second-clock loss sum with respect to phi vanishes. Its derivative with respect to theta is 2 D'(beta² cos² theta) times −beta² sin(2 theta).
+
+At theta=0 and phi=0 the middle physical projection has magnitude sqrt(3)|alpha|/2. Its derivative with respect to phi is beta, because the rotation axis is then d and h_d fixes d by conjugation. The first-clock loss derivative with respect to phi is therefore nonzero. It stays nonzero for theta near zero by continuity. Choose a fixed sufficiently small theta_0>0 with phi_0=0. The second-clock derivative with respect to theta is then nonzero, and the derivative with respect to phi is zero. The two total losses of the detour have invertible Jacobian in theta,phi.
+
+Append this detour to the four-leg right chart. Keeping the comparator at t=0, theta=theta_0, phi=0, vary the two detour axes on the target arm using the implicit function theorem. The detour is closed at every parameter, so the signed endpoint remains exp(t i). The axes stay in the guard plane. Both schedules have eight legs of fixed angle and round speed, and their separate Berger proper times match exactly for all sufficiently small signed t. This construction replaces the duration controls by continuous access to the two detour axes. It concerns the appended right control slots in the stated Berger model.

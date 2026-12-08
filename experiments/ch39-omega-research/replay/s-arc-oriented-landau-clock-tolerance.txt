@@ -1,0 +1,15 @@
+S-arc clock error in the oriented Landau statistic
+
+Use the two-clock inversion from s-arc-clock-label-inverse-en.txt. At each retained absolute ordinate, use the same recovered unwrapped seam phase in the two spectral-sign settings. Suppose the scalar correction is charge n and the error in it enters the positive and negative spectral signs as the same residual scalar. If the uniform clock discrepancy is epsilon_T and the synchronized mesh is h_T, the residual angle is bounded by
+
+    eta_T <= C |n| (epsilon_T^alpha + h_T),
+
+with alpha=2/3 for labelled clocks and alpha=1/2 for sorted clocks. The constant is independent of the mark under the common magnitude and slew hypotheses of the inversion. This estimate follows by multiplying the seam-phase uniform error by the integer charge.
+
+The first imaginary moment after the common registered-coordinate eraser is i r. The two-sign average is exactly r cos(delta_gamma) cos(gamma D). By the finite worst-deviation formula in native-quotient-oriented-landau-proof.txt, the 1/T-normalized arithmetic coefficient therefore converges uniformly to r c_x if
+
+    (epsilon_T^alpha + h_T)^2 log T -> 0.
+
+For fixed nonzero n, sufficient rates are epsilon_T=o((log T)^(-3/4)) with labels, epsilon_T=o((log T)^(-1)) for sorted reports, and h_T=o((log T)^(-1/2)) in either case. This is the quadratic drift transfer through the clock inverse. The exact minimax formula applies to the independent shared scalar errors. Attainment by pairs of compatible clock records is a separate lower-bound question.
+
+For orientation alone, the real signed difference with the phase bit has a positive-weight statistic. It therefore suffices to certify C |n| (epsilon_T^alpha+h_T)<pi/2 uniformly. At finite T, phase enclosures of radius zeta give the sign bit away from a certified zero interval. If an enclosure straddles a zero of the sine, abstain. Its absolute sine is then at most 2 zeta, so the total lost counting-normalized weight is at most 2 zeta. This avoids deciding whether any exact ordinate phase lands on a sine zero. The inference requires the common scalar error across the two marked runs and the same exact reference preparation during the comparison.
