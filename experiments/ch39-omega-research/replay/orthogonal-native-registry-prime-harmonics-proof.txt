@@ -1,0 +1,90 @@
+Six prime coefficients from the signed waist angle
+
+Use the retained-zero first-harmonic address law under the
+project's RH input. Use zero-based literal address s, with
+bits e_j indexed from the least significant, weights w_j=2^j
+and signs σ_j=1−2e_j. In this indexing
+p_j=(13,11,7,5,3,2), and c_j=log(p_j)/sqrt(p_j).
+If the marked phase readout stores the positive divisor D_+,
+the FRACTRAN input stores the complementary product
+30030/D_+=prod_j p_j^(e_j). This gives the literal address
+with the measured sign order preserved.
+
+The compiled static-waist preparation encodes this address
+as the signed angle φ_s=δ(2s−63) about the fixed reference
+normal d. Use the first registered checkpoint. Its
+transverse direction around d starts from one common
+reference meridian. The calibrated arc range is strictly
+inside (−π/2,π/2), so its signed phase has a unique real
+representative. None of the four matched scalar clocks
+has to vary with that angle.
+
+A separate harmonic for each prime
+
+Put θ_j=π/(2w_j), α_j=−1 for j<5 and α_5=1. Measure
+
+    F_j(φ)=−α_j sin(θ_j φ/δ).
+
+Since 2s−63=−sum_l w_l σ_l, the higher bits l>j only
+contribute integer multiples of π to the sine. The parity
+of those shifts gives α_j. The j term contributes a signed
+π/2. Thus on the 64 exact addresses,
+
+    F_j(φ_s)=σ_j cos(sum_(l<j) w_l σ_l θ_j).
+
+The cosine is positive and at least sin θ_j, since the
+sum inside has magnitude at most π/2−θ_j. Its mean under
+independent fair signs is
+
+    A_j=prod_(l<j) cos(w_l θ_j)
+       =1/[2^j sin(π/2^(j+1))] ≥ 2/π.
+
+Uniform sign averaging gives E F_j=0 and
+E[σ_l F_j]=A_j when l=j and zero otherwise. For l<j the
+free σ_j makes the mixed average zero, and for l>j the
+free σ_l does so. Thus these six angle harmonics separate
+the six linear prime terms exactly.
+
+Let a_T=T/(2π N(T)) and e_T=log²(3T)/N(T). The prior
+RH-normalized retained-positive-zero law is uniformly
+
+    P_T(s)=(1/64)[1−(2a_T/π)sum_l c_l σ_l]+O(e_T).
+
+It follows that
+
+    E_T F_j(φ_s)=−(2a_T/π) A_j c_j+O(e_T).
+
+The complement s↦63−s negates the register angle. Comparing
+the same harmonic in the original and the complemented
+experiment therefore doubles its signed expectation.
+This gives six distinct prime signals of order 1/log T
+in equal-clock geometric readouts. The earlier Landau
+calculation supplies the RH-dependent asymptotic. The
+harmonic identities themselves hold on the finite address
+set.
+
+Calibration of the phase
+
+The readout sign recovers σ_j exactly for every address
+if the absolute angular error is strictly less than δ.
+Indeed multiplying the angle error by θ_j/δ changes the
+sine argument by less than θ_j, its smallest distance
+to a zero on the exact register. A signed linear average
+of the sine value instead has error at most the angular
+error times θ_j/δ. Thus its accuracy depends on the bit
+frequency.
+
+A common unknown additive angular shift χ in the two
+complement experiments is removed from the contrast
+magnitude by measuring both quadratures. The difference
+of their complex harmonic means factors as
+
+    exp(i θ_j χ/δ) · 2i E_T sin(θ_j φ_s/δ).
+
+Its magnitude is therefore unchanged by χ. If only
+the sine quadrature is recorded in this comparison,
+the contrast is multiplied by cos(θ_j χ/δ), a quadratic
+loss for a small common shift. This statement assumes
+the same shift at the two compared settings. Any phase
+fault correlated with the sign bits can affect the
+reported harmonic differently.

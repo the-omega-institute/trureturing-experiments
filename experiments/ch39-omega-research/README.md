@@ -2840,3 +2840,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-waist-register-fractran-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-waist-register-fractran-replay.py)
+
+## 从登记角谐波分别读出六个素数系数
+
+在分圆域精确核验六个斜率的对角响应、素数的位序和全部 64 个地址的带符号读数。
+
+- [证明](replay/orthogonal-native-registry-prime-harmonics-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-registry-prime-harmonics-replay.py)
