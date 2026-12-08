@@ -2546,3 +2546,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [规范输运、混合权重和共同钟条件](replay/orthogonal-canonical-guarded-tangent-echo-proof.txt)
 - [实际三角环路及六个对称方向的精确复算](replay/orthogonal-canonical-guarded-tangent-echo-replay.py)，使用 Python 3 标准库，复用 #2176 的四元数运算。
+
+## 五弧切向准备与三弧匹配参考
+
+四弧无法对所有对称切向效应作标量化。正规图的五弧准备达到下界。两臂反向遍历同一三弧参考时，弧体反射匹配参考钟的前缀。赤道上，每臂辅助体弧长小于 2.884，最长五弧准备类的最小平均值约为 2.506。
+
+- [最少准备弧数与正规图证书](replay/orthogonal-shortest-guarded-tangent-preparation-proof.txt) · [有理数复算](replay/orthogonal-shortest-guarded-tangent-preparation-replay.py)
+- [三弧参考的前缀钟匹配](replay/orthogonal-three-arc-matched-tangent-reference-proof.txt)
+- [赤道体弧长与区间对偶](replay/orthogonal-equatorial-guarded-arc-clock-proof.txt) · [区间复算](replay/orthogonal-equatorial-guarded-arc-clock-replay.py)，使用 Python 3 和 mpmath。

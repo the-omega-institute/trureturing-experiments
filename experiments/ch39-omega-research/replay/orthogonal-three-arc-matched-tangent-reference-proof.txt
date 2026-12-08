@@ -1,0 +1,77 @@
+A three-arc reference with matched clock prefixes
+
+Use the canonical guarded tangent preparations of Experiments #2182.
+Their state-independent readout uses the normalized trace on the
+three-dimensional tangent register. This makes it possible to use
+opposite traversals of one triangle as the entire reference slot.
+
+Let n₀=1 be the common registered normal. Let e₁ be the normalized
+tangent projection of the body axis K and complete it to an oriented
+tangent frame e₁,e₂,e₃. Thus K lies in span(n₀,e₁). In the finite
+Hurwitz normal graph take two positive half-unit vertices which
+differ in exactly the e₂ or e₃ sign. The triangle from n₀ through
+these vertices and back has three guarded edges. Let its tangent
+holonomy be U_f, a rotation of angle E about the oriented unit
+face diagonal f, where cos E=23/27.
+
+Reflection in the flipped coordinate fixes K and n₀ and interchanges
+the other two triangle vertices. It is an isometry of the revolved
+body and its normal sphere, and it intertwines the inverse Gauss
+map. Thus the forward and reverse triangles are parametrized
+images of one another under this same reflection. At common
+actual speed, corresponding points and vertices occur at the
+same elapsed times. The continuous normal speeds, physical
+proper-time prefixes, and discrete normal-overlap clock ticks
+agree at those times. More generally any registered clock
+invariant under this reflection agrees at every prefix. The
+conclusion concerns the reference slot and the common preparation
+slot. The main short echo retains its own clock hypotheses.
+
+Choose r fairly in {1,−1}. In the reference slot use U_f^r on
+one arm and U_f^(−r) on the other. Both normal paths close at n₀.
+Then run the actual short echo, whose two relative arm actions
+are identity and G in the same oriented tangent frame. The
+two full arm actions after the common preparation are
+
+    A=U_f^r,    B=G U_f^(−r).
+
+Averaging the X readout over the fresh preparation gives the
+sign s mean tr(AᵀB)/3. Cyclicity and U_fᵀ=U_f⁻¹ give
+
+    tr(AᵀB)=tr(U_f^(−2r) G).
+
+Write (G−Gᵀ)/2=[w]_×. For θ=2E, the standard axis-angle
+formula and tr([f]_×[w]_×)=−2 f·w give
+
+    E[r s | f, past]=(2 sin θ/3) f·w.
+
+The four available unoriented axes can be taken as
+(e₁±e₂)/sqrt(2) and (e₁±e₃)/sqrt(2), with the specified
+orientation. Their uniform second moment is
+M=diag(1/2,1/4,1/4) in this basis. For a unit directed chord
+q, choose a sign z independently with conditional mean
+f·M⁻¹q/4 given f. This is an admissible mean since
+||M⁻¹||=4. Uniform choice of f gives
+
+    E[z r s | past]=(sin θ/6) q·w.
+
+For a coordinate chord one can also take only two of the
+axes, reversing their orientations as needed so that their
+mean is q/sqrt(2). The sign r s then gives
+(sqrt(2) sin θ/3) q·w without a biased coin. This includes
+both the meridional and the two angular coordinate chords.
+
+The reference uses three arcs per arm. The preparation uses
+at most twelve. Under the uniform inverse-Gauss metric bound
+in #2182, the total auxiliary body arclength is at most
+5π/sqrt(2) per arm, and the elapsed charge at actual speed v
+is at most 5π/(sqrt(2) v). The preparation is still selected
+in common before the controlled comparison. This construction
+uses canonical transport and the same bounded regular belt
+as #2182. It requires the controlled path readout and a common
+oriented tangent frame on the shared carrier.
+
+In scope are clocks defined by the normal and body metrics,
+and other clocks certified invariant under the indicated
+reflection. A clock that reads the direction of transport
+can distinguish these two reference traversals.

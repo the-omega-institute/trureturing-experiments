@@ -1,0 +1,88 @@
+Actual arclength of the five-arc tangent preparation
+
+Use the regular guarded graph and the eight relabelings preserving
+the meridional axis from
+orthogonal-shortest-guarded-tangent-preparation-proof.txt. At an
+equatorial start, every traversed edge has angle π/3 and endpoint
+axial heights of type A=(0,1/2), B=(1/2,1/2) or C=(1/2,−1/2),
+up to reversal and simultaneous negation. An edge between two
+zero-height vertices cannot pass the overlap guard. The same
+letters A,B,C below denote their actual arclengths.
+
+Write α=π/3. For an edge from height h to height g, the axial
+height of its spherical normal at normal arclength t is
+
+    H(t)=h cos t+[(g−h cosα)/sinα] sin t.
+
+The meridional and angular singular values of the inverse Gauss
+map are 1/sqrt(2) and p/sqrt(2), with
+p=1−1/sqrt(2(1−H²)). The meridional component of unit normal
+velocity is b=H'/sqrt(1−H²). Consequently the actual speed with
+respect to t is sqrt(p²+(1−p²)b²)/sqrt(2). On type C, the formula
+for H reduces to a meridian with b²=1, so C=π/(3 sqrt(2)).
+Bounding the integrand on 16384 normal subintervals with
+outward interval arithmetic gives
+
+    0.4037100 < A < 0.4037276,
+    0.1760859 < B < 0.1761196.
+
+There are 34 pairs of moment vectors and edge-count triples
+among the regular returned words of length at most five.
+For a word let a,b,c,d be the four normalized traces from the
+eight-relabeling decomposition of symmetric tangent effects.
+Its length is n_A A+n_B B+n_C C. Among laws of maximum five
+arcs, the following words, each with independently uniform
+relabeling, minimize expected actual arclength at the equator.
+
+    word            probability  (n_A,n_B,n_C)
+    empty           43/364      (0,0,0)
+    (0,0,1,3,3)     1/14        (2,2,1)
+    (0,0,2,6,6)     1/7         (2,3,0)
+    (0,0,3,2,6)     81/364      (4,1,0)
+    (0,0,3,7,3)     81/182      (4,1,0)
+
+The four moment means vanish exactly. The rational coefficient
+rows of an arclength dual, in the order intercept and coefficients
+of a,b,c,d, are
+
+    (282/91,    451/364,     1/14),
+    (2055/364, −40531/9100, −601/1400),
+    (2055/364, −33069/9100, −1749/1400),
+    (−873/182,  3063/1820,  159/140),
+    (−873/91,   4701/910,   33/70).
+
+Interpret each row as the coefficients of A,B,C. The replay
+enumerates all 34 cases and subtracts this resulting affine
+form from the actual cost. The five support rows vanish
+algebraically. The remaining reduced costs have interval
+lower bound greater than 0.005. Since the moments have
+zero mean for universal averaging, the mean arclength equals
+the intercept in the displayed menu and cannot be lower in
+this length class. Averaging over relabelings keeps both the
+cost and the graph at the equator, so the lower bound also
+applies to preparation laws that do not enforce this symmetry.
+
+The three-arc reflection-paired reference has cost 2A+B on
+each arm. The minimum mean auxiliary arclength in the stated
+preparation class with this reference is
+
+    (464/91)A+(815/364)B+C/14,
+
+approximately 2.506. The largest supported preparation costs
+are 2A+2B+C and 4A+B, of which the first is larger by the
+intervals above. Including the reference, the worst auxiliary
+arclength is 4A+3B+C < 2.884 on each arm at the equator.
+
+For a short mounted echo with starting axial height h₀=O(1/γ),
+the same menu stays in the regular belt and still averages
+the tangent effects. Every speed formula varies smoothly
+with h₀ on a fixed compact belt. The expected and worst
+arclengths thus vary by O(|h₀|), uniformly over these finite
+words and their relabelings. The optimum over the same
+maximum-five length class also varies by O(|h₀|), since the
+cost of every feasible law changes by at most the uniform
+cost variation. The reference clock prefixes retain their
+exact reflection match for those heights. The time charge
+at common body speed is the corresponding length divided
+by that speed. The bound concerns auxiliary arcs and
+assumes the compatible canonical transport on them.
