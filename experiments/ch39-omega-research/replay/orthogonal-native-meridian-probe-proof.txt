@@ -1,0 +1,137 @@
+One meridian probe distinguishes the full-clock native routes
+
+Use the eight full-clock mountings and their paired four-pulse
+routes. Let K denote the normalized latitude axis and N the
+Gauss normal. All accepted runs begin at K·N(0)=0. Prepare
+the same unit meridian tangent K at that starting latitude.
+At the common endpoint Y=N(4π/3), read the signed component
+of the parallel-transported probe along the unit meridian
+
+    M = [K-(K·Y)Y]/sqrt[1-(K·Y)^2].
+
+This readout uses the body axis and the terminal normal. The
+preparation and analyzer apply to either route and every
+accepted address. In the signed quaternion AXIOM-Ω kernel
+model the click probability is κ(V,M)=(1+V·M)/2. A signed
+click or no-click bit therefore has mean V·M.
+
+Let a=sqrt(2/3), r=1/sqrt(3), and use the moving frame of the
+actual body transport calculation:
+
+    N(φ)=a n+r(cos(φ)u+sin(φ)v),
+    E(φ)=-sin(φ)u+cos(φ)v,
+    F(φ)=-r n+a(cos(φ)u+sin(φ)v),
+
+with W a fixed unit perpendicular to n,u,v. Since K·N(φ)
+is ±sin(φ)/3, K has the expansion b E(0)+d W, with
+b=±1/sqrt(3) and d^2=2/3. The body connection in this
+frame is the projected spherical connection. In particular
+E'=-rN-aF and F'=aE, so transport to phase φ sends K to
+
+    V(φ)=b cos(aφ)E(φ)+b sin(aφ)F(φ)+d W.
+
+The net phases are φ_short=-8π/3 and φ_long=4π/3.
+They have the same frame at the endpoint, including W.
+At either phase cosφ=-1/2 and sinφ=-sqrt(3)/2. Hence
+K·E(φ)=-b/2, K·F(φ)=-b/sqrt(2), and (K·Y)^2=1/12.
+Because V(φ) is tangent at Y, its dot with M is
+
+    m(φ)=[2/3-(cos(aφ)+sqrt(2) sin(aφ))/6]/sqrt(11/12).
+
+This is independent of the mounting and the sign of the
+latitude profile. Rational interval evaluation gives
+
+    0.6787 < m(φ_short) < 0.6788,
+    0.9313 < m(φ_long)  < 0.9314.
+
+Thus Δ=m(φ_long)-m(φ_short)>1/4. The exact replay checks
+the latitude coefficients and the analyzer norm on all 96
+accepted circles, then encloses both means using rational
+π and square-root intervals and Taylor bounds. It checks
+the angle conventions using the unreduced signed phases.
+
+The two binary readout laws at any accepted cell have total
+variation Δ/2>1/8, despite their matched scalar clocks.
+Even dropping the cell and retaining only rejection or that
+signed bit leaves total variation αΔ/2, where α is the
+common probability of the half-overlap guard. For the finite
+RH first-harmonic address law, α=3/16+O(e_T) because each
+row contains 12 addresses in complementary pairs and their
+linear prime biases cancel. In particular the unconditional
+gap tends to (3/16)Δ/2>3/128. The geometry produces a
+positive readout gap even as the leading prime bias in the
+address law tends to zero. With equal prior odds and one
+accepted binary trial, optimal success is 1/2+Δ/4>9/16.
+
+Exact tolerance to a common analyzer tilt
+
+Let V_L,V_S denote the two transported probes at Y. Their
+dot product is 2/3+(1/3)cos(4πa), and therefore their
+difference D=V_L-V_S has norm (2/sqrt(3))|sin(2πa)|.
+Any single unit analyzer M' used on both paths erases the
+mean gap precisely when M'·D=0. On the tangent unit sphere,
+the angular distance from the calibrated M to that great
+circle is
+
+    η = arcsin(Δ/||D||).
+
+To see the minimum, project M to the hyperplane D^perp and
+normalize. Cauchy-Schwarz makes this the nearest admissible
+unit analyzer. This gives exact separation for all common
+analyzer tilts through angles strictly smaller than η and
+attains equality at η. Since Δ>1/4 and ||D||<=2/sqrt(3),
+η>sqrt(3)/8>1/5 radian. At a smaller tilt cap ε the least
+remaining signed gap is
+
+    Δ cos ε - sqrt(||D||^2-Δ^2) sin ε.
+
+This is attained by rotating M toward the projection of M
+onto D^perp. A common registered rotation of the probes and
+the analyzer preserves all these inner products. The
+distinguishability claim uses the signed meridian readout
+in its common endpoint frame.
+
+Six pulses allow the same fixed probe and analyzer at the start
+
+Append two inverse pulses to both four-pulse routes. The
+first becomes six inverse pulses. The second consists of
+three forward pulses followed by three inverse pulses.
+Both now return to the same signed start and have literal
+ambient Spin(4) action equal to identity. The cumulative
+angular progress s runs from zero to 4π. The phases are -s
+on the first route and s for the first turn followed by
+4π-s on the second. Their fixed-reference clocks coincide
+as functions of s and each reset leg reads the same clock
+profile. The body density is even on the first turn, and
+the two paths agree pointwise during the second turn.
+Thus the same smooth angular timing matches all four full
+scalar clocks across the eight fixed mountings.
+
+Both the preparation and analyzer can now be the same
+fixed K at the start. The retraced route returns the probe
+itself. The two inverse turns give signed probe mean
+2/3+cos(Θ)/3, with Θ=4π(1-sqrt(2/3)). The two click laws
+therefore have total variation (1-cos Θ)/6>1/4. Indeed
+3/4<sqrt(2/3)<5/6 gives 2π/3<Θ<π. Both routes begin with
+the original prefixes, and the extra pulses use the same
+gate and its complement only.
+
+Six is minimal for this closed meridian comparison when
+the word is restricted to those two literal addresses.
+Equal terminal reset readings require equal pulse counts.
+Return to the start requires the signed sum of the ±1
+steps to be divisible by three. Its parity is the parity
+of the common count. For smaller counts the two possible
+signed sums, whenever return is feasible, have a common
+absolute value (zero for even count and three for odd
+count). The same meridian probe then has identical mean
+on every such return because its mean is even in the
+net phase. At six pulses the displayed routes give the
+signed sums -6 and zero.
+
+Repeating the balanced closed blocks preserves all scalar
+clock equalities. After n blocks the gap is (1-cos(nΘ))/6.
+Since Θ/(2π)=2-2sqrt(2/3) is irrational, these gaps have
+supremum 1/3, approached along integers with nΘ approaching
+π modulo 2π. This uses a single fixed preparation and a
+single fixed signed analyzer, both at the registered start.
