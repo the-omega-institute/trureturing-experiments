@@ -2444,6 +2444,6 @@ python3 ch39-heldout-schur-threshold.py
 
 - [相干回波与两个下界](replay/orthogonal-short-arc-coherent-landau-echo-proof.txt)
 - [条件校准与截断误差](replay/orthogonal-echo-conditional-landau-calibration-proof.txt)
-- [四元数与条件校准的标准库复算](replay/orthogonal-short-arc-landau-replay.py)
+- [四元数与条件校准复算](replay/orthogonal-short-arc-landau-replay.py)
 
-在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`。
+在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`，需要 SymPy。
