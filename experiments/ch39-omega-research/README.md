@@ -40,6 +40,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 把均匀 Bell 输入与单态混合后，达到最大校准差额的割随单态权重改变。在三条轴上，权重 $1/2$ 的两标签割给出 $1/4$，权重 $18/23$ 的单标签割给出 $549/1288$。 [信道构造与复算命令](replay/ch39-hopf-holonomy-channel.md#混合-bell-输入的最大校准差额)
 
+当四个 Bell 标签的输入概率为 $(11,24,27,34)/96$ 时，单标签割及其补割的最大差额为 $1/16$，两标签割的最大差额为 $13/96$。两项都在三条目标轴上由实际信道取到。 [矩阵与对偶复算](replay/ch39-hopf-holonomy-channel.md#非对称-bell-输入的校准差额)
+
 第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出) 允许两侧边缘不同时，可分输出存在的边界是 $\max p+\max r\le3/2$。[异边缘复算](replay/ch39-hopf-holonomy-channel.md#两侧泡利边缘不同时) · [指定 Bell 分布并重建联合表](replay/ch39-hopf-holonomy-channel.md#指定-bell-分布的可达性与联合表重建) · [固定边缘的最小 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最小-chsh-值) · [固定边缘的最大 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最大-chsh-值)
 
 在同一预制单态模型中，两组不等泡利边缘的实际最大 CHSH 值严格小于 $2$，逐轴独立取端点却会误判。两组误差容限都用总变差界精确复算。 [校准反例与误差界](replay/ch39-hopf-holonomy-channel.md#两侧边缘校准误差下的-chsh-判别)

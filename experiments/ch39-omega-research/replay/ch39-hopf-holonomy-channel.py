@@ -1115,11 +1115,95 @@ def certify_mixed_bell_calibration_gap():
           "singleton cut at 18/23 gives 72875/94024 - 713/2044 = 549/1288")
 
 
+def certify_nonsymmetric_bell_calibration_gap():
+    """Check the cut optima at a Bell input law with four distinct masses."""
+    labels = range(4)
+    bell = singlet_labelled_bell()
+    sampling_law = tuple(Q(weight, 96) for weight in (11, 24, 27, 34))
+
+    def pair_gain(a, b):
+        m, n = sorted((sampling_law[a], sampling_law[b]))
+        y = min(Q(1), 1 / (4 * n))
+        return max(Q(0), y / 2 - m - n * y ** 2)
+
+    pair_optima = tuple(sum(pair_gain(a, a ^ e) for a in labels if a < (a ^ e))
+                        for e in (1, 2, 3))
+    assert pair_optima == (Q(13, 96), Q(31, 288), Q(101, 1632))
+    assert max(pair_optima) == pair_optima[0]
+
+    # The dual constraints are the Schur complement tests for the three Bell partitions.
+    dual = tuple(Q(weight, 96) for weight in (17, 24, 27, 34))
+    assert all(d >= mu > 0 for d, mu in zip(dual, sampling_law))
+    singleton_optimum = sum(dual) - 1
+    assert singleton_optimum == Q(1, 16)
+    for half in ({0, 1}, {0, 2}, {0, 3}):
+        reciprocal_product = sum(1 / dual[a] for a in half)
+        reciprocal_product *= sum(1 / dual[b] for b in labels if b not in half)
+        assert reciprocal_product <= 64
+        if half == {0, 3}:
+            assert reciprocal_product == 64
+
+    amplitudes = (12, 9, 8, 6)
+    profile = tuple(Q(amplitude, 12) for amplitude in amplitudes)
+    assert all(0 <= x <= 1 for x in profile)
+    for a in labels:
+        opposite = (profile[b] for b in labels if (a in {0, 3}) != (b in {0, 3}))
+        assert dual[a] * profile[a] == sum(opposite) / 8
+        assert (dual[a] - sampling_law[a]) * (1 - profile[a] ** 2) == 0
+
+    def measure(axis, kraus, other_shift, target_probabilities):
+        assert_trace_preserving(kraus)
+        transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                           for probe in bell)
+        for a, row in enumerate(transition):
+            expected = [Q(0)] * 4
+            expected[a ^ axis] = target_probabilities[a]
+            expected[a ^ other_shift] = 1 - target_probabilities[a]
+            assert row == tuple(expected)
+        left = signed_local_pauli_law(kraus, True)
+        right = signed_local_pauli_law(kraus, False)
+        assert all(sum(law) == 1 and min(law) >= 0 for law in (left, right))
+        return bell_xor_law(transition, sampling_law)[axis], left, right
+
+    pair_cut = {0, 1}
+    in_pair = matrix_sum((1, bell[0]), (1, bell[1]))
+    outside_pair = matrix_sum((1, bell[2]), (1, bell[3]))
+    diagonal = matrix_sum(*zip(amplitudes, bell))
+    target_probabilities = tuple(1 - x ** 2 for x in profile)
+    for axis in (1, 2, 3):
+        target_word = tensor(PAULI[axis], PAULI[0])
+        other = matmul(tensor(PAULI[2], PAULI[axis]), in_pair)
+        pair_kraus = ((Q(1, 16), matmul(target_word, outside_pair)), (Q(1, 16), other))
+        observed, left, right = measure(axis, pair_kraus, axis ^ 2, (0, 0, 1, 1))
+        bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+        assert bound == sum(left[i] if i in pair_cut else right[i ^ axis] for i in labels)
+        assert (observed, bound, observed - bound) == (Q(61, 96), Q(1, 2), pair_optima[0])
+
+        # Resolve the target sector into separate Bell projectors to keep all matrix entries integral.
+        target = [(chance / 16, matmul(target_word, bell[a]))
+                  for a, chance in enumerate(target_probabilities) if chance > 0]
+        other_shift = axis ^ 3
+        for label in labels:
+            for cut in ({label}, set(labels) - {label}):
+                free, = (i for i in labels if i not in cut and (i ^ 3) in cut)
+                word = tensor(PAULI[free], PAULI[free ^ other_shift])
+                kraus = (*target, (Q(1, 16 * 12 ** 2), matmul(word, diagonal)))
+                observed, left, right = measure(axis, kraus, other_shift, target_probabilities)
+                penalty = sum(left[i] if i in cut else right[i ^ axis] for i in labels)
+                assert (observed, penalty, observed - penalty) == (
+                    Q(17, 32), Q(15, 32), singleton_optimum)
+
+    print("Nonsymmetric Bell calibration on all three axes. "
+          "All 24 singleton and complementary cuts attain 17/32 - 15/32 = 1/16, "
+          "certified by the dual. Two-label maximum 61/96 - 1/2 = 13/96.")
+
+
 def main():
     certify_biased_bell_calibration_obstruction()
     certify_bell_gap_with_off_axis_weight()
     certify_sharp_singlet_bell_calibration_gap()
     certify_mixed_bell_calibration_gap()
+    certify_nonsymmetric_bell_calibration_gap()
     certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
