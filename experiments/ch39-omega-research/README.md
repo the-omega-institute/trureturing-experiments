@@ -2576,3 +2576,14 @@ python3 ch39-heldout-schur-threshold.py
 - [门词约简、标架分类与整数首条可整除执行](replay/orthogonal-half-literal-denominator-replay.py)
 
 两个复算脚本使用 Python 3 标准库。
+
+## 有符号终点与等钟自旋提升
+
+在正规图中，有符号终点与随动标架的联合目标由一个循环商相容条件刻画。最小切向分母为三的 m 次幂时，至多需 m+10 个半脉冲。两条八弧路径可以同时匹配钟前缀、有符号终点及全部向量作用，保留相反的连续 Spin(4) 提升。
+
+- [有符号终点、随动标架及等钟路径](replay/orthogonal-half-literal-terminal-frame-proof.txt)
+- [正规图及联合目标复算](replay/orthogonal-half-literal-terminal-frame-replay.py)
+- [同有符号终点的相反自旋提升](replay/orthogonal-half-literal-spin-return-proof.txt)
+- [八弧与六弧自旋提升及整除守卫复算](replay/orthogonal-half-literal-spin-return-replay.py)
+
+两个复算脚本使用 Python 3 标准库。
