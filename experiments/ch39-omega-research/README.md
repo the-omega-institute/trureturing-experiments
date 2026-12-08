@@ -2686,3 +2686,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-axial-guarded-continuation-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-axial-guarded-continuation-replay.py)
+
+## 素数相位地址的一次与两次守卫应用
+
+在同一地址保留两步时比较正向与互补端点律，复算有限高度素数相位差及其最大化起点。
+
+- [证明](replay/orthogonal-native-rh-inverse-bias-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-rh-inverse-bias-replay.py)

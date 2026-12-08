@@ -1,0 +1,143 @@
+One and two applications of the same guarded native gate
+
+The literal gate at six-sign address s acts as g_s(x)=L x R^(-1).
+Both rotors have scalar part 1/2, so L^3=R^3=-1. Thus g_s^3 is
+the identity and g_s^2=g_s^(-1)=g_{-s}. The guard
+<x,g_s x>=1/2 is invariant under s -> -s, because the real dot
+product is symmetric and g_s is orthogonal. When it holds for
+the first application it also holds for the second application
+of that same gate. These assertions use only the literal native
+rotations and apply even to a unit start outside the Hurwitz group.
+
+It follows that all deterministic comparisons of projected
+endpoints under one guarded application or two repetitions of
+one address are the same comparisons with complementary labels.
+In particular on the native starts, a minimal six-address
+endpoint menu for the single application becomes its six
+complements for two repeated applications. Each pair retains
+the same optimal separation if the address can be chosen freely.
+This identifies a contextual equivalence for those comparisons.
+The repetition charges two pulses. The statement concerns their
+endpoint operators and legal domain.
+
+The natural trajectories retain a winding distinction. Fix a
+guarded gate with imaginary unit axes u,v and use the continuous
+bilateral action q(theta)=exp(theta u)x exp(-theta v).
+Define A(q)=u q-q v, the real skew generator. The two complex
+structures q -> u q and q -> q v commute. Their difference has
+a fixed plane and a rotating plane with angular rate 2. To see
+this, the product q -> u q v is a symmetric involution with
+two eigenvalues of each sign. It is conjugate to q -> i q i,
+which has that spectrum. On its -1 plane the difference is zero.
+On its +1 plane the difference has square -4 times the identity.
+Thus q(theta) lies on an affine round circle. If its radius is a,
+then <q(0),q(theta)>=1-a^2+a^2 cos(2 theta). The guard at
+theta=pi/3 gives a^2=1/3. One inverse pulse takes the negative
+120-degree arc and two forward pulses take the positive
+240-degree complementary arc. They have the same endpoint and
+round normal lengths in ratio 1:2. Their ambient endpoint
+operators agree while the two accumulated pairs of lifts differ
+by (-1,-1). Their difference is the nontrivial winding in the
+Spin(4) cover of SO(4).
+
+Even the full images of their signed axial histories differ.
+If P were constant on the circle, its rotating plane would
+equal span(j,k), so the generator would fix span(1,i).
+Fixing 1 requires u=v; fixing i would then require u parallel
+to i. Every literal rotor has three nonzero imaginary
+coordinates, so that case is impossible. If P has rank two on
+the rotating plane, it embeds the circle as an ellipse.
+Its complementary arcs have distinct images. If P has rank
+one there, its variation is a nonconstant scalar sinusoid.
+The maximum and minimum of that sinusoid are attained at
+unique antipodal points. They cannot both be the common arc
+endpoints, since those endpoints subtend 120 degrees.
+An extremum in the interior of one arc is missing from the
+other's image. Thus no monotone retiming can identify the
+signed projected paths for this literal comparison. The
+claim concerns the single inverse pulse and the same
+forward pulse repeated, with their natural interpolation.
+
+Now sample one hidden six-sign address and retain it for the
+two repetitions. For a fixed start x in the 24 signed Hurwitz
+units, postselect the half-overlap guard. The distribution of
+projected endpoints for two repetitions is the single-pulse
+distribution with the input law pushed forward by the six-bit
+complement. Thus an inversion-symmetric address law, as for
+uniform sampling, gives identical distributions. The finite
+zero-driven address law gives a nonzero controlled difference.
+
+Prime phase input and first-order difference
+
+Use the registered first-harmonic offset model in the Books
+section "An observable cubic prime bias under ternary transport"
+and its sharp-cutoff Landau formula. Work with RH for the sampled
+zeros and use one uniformly drawn positive ordinate through T
+with analytic multiplicity. Independently perturb each of the
+six prime phases with a circle offset of density 1+cos(2 pi v).
+The ordered primes are p=(2,3,5;7,11,13). With c_p=log(p)/sqrt(p),
+a_T=T/(2 pi N(T)), and e_T=log^2(3T)/N(T), the unconditioned
+address law obeys uniformly
+
+    Pr_T(s)= (1/64) [1-(2 a_T/pi) sum_p c_p s_p] + O(e_T).
+
+The offset makes each conditional sign mean equal to
+(2/pi) cos(gamma log p). Expanding their conditional product
+leaves exponents 0,±1, and only the single-prime terms have
+a nonzero Landau main term. Zero counting gives a_T asymptotic
+to 1/log T and e_T=o(a_T).
+
+For fixed x and projected cell y let n_y be the number of guarded
+addresses with P(g_s x)=y, and put S_y=sum s over those addresses.
+There are 24 guarded addresses. Inversion pairs cancel their
+total signed address vector, so the guard acceptance probability
+is 24/64 + O(e_T). In particular the first-order normalization
+has no bias. For the once and twice projected laws this gives
+
+    mu_1(y)=n_y/24-(a_T/(12 pi)) c dot S_y + O(e_T),
+    mu_2(y)=n_y/24+(a_T/(12 pi)) c dot S_y + O(e_T).
+
+Both employ the same guard at the same start. Exact cancellation
+of even complement-parity contributions holds before any
+asymptotic expansion. The total variation is consequently
+
+    TV(mu_1,mu_2)= (a_T/(12 pi)) sum_y |c dot S_y| + O(e_T).
+
+In particular x=1 gives two cells y=(1/2,±1/2), with n_y=12.
+The two signed sums are opposite and one is 4(e_2-e_7), where
+e_p are coordinate units in prime-labelled order. Hence
+
+    TV_1 = [2(c_7-c_2)/(3 pi)] a_T + O(e_T).
+
+The replay checks all the guards and cell sums for every start.
+It also verifies that the maximum leading coefficient over the
+24 starts occurs at the antipodal pairs represented by
+
+    (1-i+j-k)/2,    (1+i+j-k)/2.
+
+At those four starts the sum of absolute cell weights is
+
+    4(-c_2+c_3+c_5+c_7+c_11+c_13).
+
+The proof certificate computes the numbers n_y and integer
+vectors S_y exactly. It encloses each c_p by one millionth
+using the positive logarithm series with bounded tail and a
+squared rational bracket for sqrt(p). These intervals certify
+all nonzero signs at the two maximizers and separate their
+common exact expression from the 20 other starts. Their endpoint
+TV coefficient is therefore (-c_2+c_3+c_5+c_7+c_11+c_13)/(3 pi).
+The selection concerns fixed signed starts and projection P.
+
+For each of the 24 fixed starts the leading coefficient is
+positive. Fresh independent accepted trials therefore need
+Theta(log^2 T) repetitions to distinguish the two hypotheses
+with constant error below one half. For an upper bound one can
+take a cell whose probability difference is of order a_T and
+estimate its frequency to fixed relative precision. For the
+lower bound the finite common support has a uniform positive
+baseline, so the one-trial relative entropy is O(a_T^2) by
+the quadratic relative entropy bound. Independent copies and
+the total variation bound by relative entropy give the claim.
+The guard accepts a fraction approaching 3/8, so the same
+order applies to independent attempts with rejection. The two
+gate uses in a trial share one exact retained address as stated.
