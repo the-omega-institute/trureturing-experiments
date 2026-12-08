@@ -104,21 +104,31 @@ def histories(level, limit, command):
     return paths
 
 
+def joint_record_density(state, limit, command):
+    """Trace three outgoing records for a reference with no opposite-parity coherence."""
+    levels = {level for pair in state for level in pair}
+    paths = {level: histories(level, limit, command) for level in levels}
+    joint = Counter()
+    for (left, right), weight in state.items():
+        if weight == 0:
+            continue
+        assert (left - right) % 2 == 0
+        for (a, n, count_a, phase_a), (b, m, count_b, phase_b) in product(paths[left], paths[right]):
+            if n == m:
+                # Same-parity inputs ending at equal recoil have same-parity active counts.
+                assert (count_a + count_b) % 2 == 0
+                joint[a, b] += weight * Q(phase_a * phase_b, 2**((count_a + count_b)//2))
+    assert sum(weight for (a, b), weight in joint.items() if a == b) == 1
+    return joint
+
+
 def check_joint_record(pure_density):
     state = pure_density((-3, 3))
     all_plus, all_minus = (1, 1, 1), (-1, -1, -1)
     clicks = {}
     angle_products = {}
     for command in (-1, 1):
-        paths = {level: histories(level, 4, command) for level in (-3, 3)}
-        joint = Counter()
-        for (left, right), weight in state.items():
-            for (a, n, count_a, phase_a), (b, m, count_b, phase_b) in product(paths[left], paths[right]):
-                if n == m:
-                    # At equal recoil the active counts have the same parity.
-                    assert (count_a + count_b) % 2 == 0
-                    joint[a, b] += weight * Q(phase_a * phase_b, 2**((count_a + count_b)//2))
-        assert sum(weight for (a, b), weight in joint.items() if a == b) == 1
+        joint = joint_record_density(state, 4, command)
         assert joint[all_plus, all_plus] == joint[all_minus, all_minus] == Q(1, 16)
         assert joint[all_plus, all_minus] == joint[all_minus, all_plus] == Q(command, 16)
         for t in range(3):

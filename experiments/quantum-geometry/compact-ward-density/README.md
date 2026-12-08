@@ -469,6 +469,32 @@ On each active round let \(C_j=\cos(2\theta_j)\), with \(C_j=0\) on the flag. Th
 
 Let \(A>0\) be the normalized on-axis outgoing cross-tidal coefficient of the original elastic branch difference at \(u=4\). Only the cross polarization of the unrotated perturbation survives on the axis at this order. An active pulse with angle \(\theta_j\) thus contributes the centered coefficient \(Z_j=(A/2)C_j\). Translate the three pulse profiles by three time units between rounds. Each leading signed waveform is supported in its own translated interval \([47/16,81/16]\), and the three intervals are disjoint. The difference of the command means of \(Z_1Z_2Z_3\) is \(A^3/256\). Its rational enclosure is \([1.1345097385,1.1345097388]\times10^{-7}\). The individual mean coefficients are all zero.
 
-This calculation uses the ideal conditional mean fields of the controlled sources. A finite-radius measurement needs calibrated pulse isolation because earlier pulses can have tails there. Random source actuation or detector noise can contribute to the product of readings. Its conditional mixed moments must be calibrated or controlled to test the ideal contrast.
+This calculation uses the ideal conditional mean fields of the controlled sources. At finite radius, earlier pulses can have tails. The next section treats their contribution to the same contrast. Random source actuation or detector noise can contribute to the product of readings. Its conditional mixed moments must be calibrated or controlled to test the ideal contrast.
 
 Run **`python3 ch39-rotor-contrast-lifetime.py`** from this directory. It traces the full reference transitions with rational entries, checks the finite-prefix sums and remaining visit potentials, and evaluates the three-record projection, the local angle product and the associated tidal coefficients.
+
+## Three-slot contrast with finite-radius tails
+
+Use the same three-round reference preparation \((|-3\rangle+|3\rangle)/\sqrt2\) and command \(b\) in each round. The angle measurement distinguishes a flag from an active output. On the active block it uses the angular amplitudes \(e^{\pm i\theta}\), with uniform angle measure \(d\theta/(2\pi)\). Put \(X_j=\cos(2\theta_j)\) on an active output and zero on a flag.
+
+Within any one flag pattern and fixed initial recoil, two histories with the same final recoil have the same number of minus modes. Their relative phase is independent of the command. Interference between different initial recoils requires a difference of six units in the total outgoing modes. The only contributing histories are \(+++\) and \(---\), with off-diagonal elements \(b/16\). Thus the plus-minus probability difference vanishes on any pattern containing a flag. On the all-active pattern its density relative to the product of uniform angle measures is
+\[
+\frac14\cos\bigl(2(\theta_1+\theta_2+\theta_3)\bigr).
+\]
+Integrating any one angle makes that density zero. The two commands therefore agree on every proper marginal of the full flagged law. The expectation difference for \(X_1X_2X_3\) is \(1/32\).
+
+Suppose each reading has a constant own-slot gain and a common function of the earlier readings' underlying angle scores or flags,
+\[
+Y_j=a_jX_j+f_j(X_{<j},\text{flags}_{<j}),\qquad j=1,2,3.
+\]
+The functions \(f_j\) may include offsets and nonlinear dependence on earlier slots. Assume the product moments exist. In any term of the expanded product that uses a tail \(f_j\), take the largest such \(j\). Earlier factors cannot depend on slot \(j\), and later factors use only their own slots. That term therefore depends on a proper subset and has the same expectation in both commands. The remaining term gives
+\[
+\mathbb E_+[Y_1Y_2Y_3]-\mathbb E_-[Y_1Y_2Y_3]
+=\frac{a_1 a_2 a_3}{32}.
+\]
+
+For three translated elastic pulses observed at \(x=R e_1\), \(R>1\), reflection of either transverse position and velocity coordinate reverses the signed source perturbation. The detector and retarded kernel are invariant under this reflection. The unrotated perturbation therefore gives zero transverse diagonal tide on the axis, and rotation produces a pure cosine response there at finite radius. Sample each slot at its translated \(u=4\), with three time units between slots. Every later pulse has relative \(u\le1<47/16\) at an earlier sample, so its contribution is exactly zero. Earlier finite-radius tails enter through the common functions \(f_j\). If the calibrated finite-radius branch difference at \(u=4\) is \(A_R\) in the normalization \(R/(4G)\), the own-slot gain is \(A_R/2\) and the cubic contrast is \(A_R^3/256\). For the specified elastic source, the [finite-distance calibration](finite-radius-diagonal.md) proves \(|A_R-A_\infty|\le354/R^2\) at \(u=4\) for \(R\ge8\). The contrast is therefore strictly positive for \(R\ge108\).
+
+For additive noise, a sufficient condition is that the conditional expectation of every product of distinct-slot noise components be a constant common to the two commands, given the full angle and flag data. Expansion then reduces each term containing noise to an expectation over a proper subset. This includes a fixed joint noise law independent of the angle data, with correlated components and nonzero means allowed. Zero conditional means alone are insufficient. With unit gains, let \(U=\pm1\) be an independent symmetric draw and add \(U\) to slot 2 and \(UX_2X_3\) to slot 3. Both noises have zero means given the angles, but their conditional cross moment doubles the gap from \(1/32\) to \(1/16\). A detector with angle-dependent noise requires control of the mixed contribution to the product contrast.
+
+Run **`python3 ch39-finite-radius-cubic-tails.py`** from this directory. The replay reconstructs the flagged law from the scattering histories, integrates the cosine moments exactly, and checks linear and nonlinear earlier-slot tails and both noise cases.
