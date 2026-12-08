@@ -2768,3 +2768,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-pell-return-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-pell-return-replay.py)
+
+## 等钟返回中的转动漂移
+
+复算逐块偏转的可达乘积、共同安装转动与半转附近的返回梯度。
+
+- [证明](replay/orthogonal-native-rotation-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-rotation-drift-replay.py)

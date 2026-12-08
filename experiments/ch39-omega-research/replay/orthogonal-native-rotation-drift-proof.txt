@@ -1,0 +1,185 @@
+Sharp drift bounds for the fixed six-pulse return probe
+
+Keep the same accepted address, coherent tangent carrier and
+stationary spectator throughout a trial. The intended rotating
+block is R about W by Θ=4π(1-sqrt(2/3)). The retraced block
+is identity. In the eight full-clock mountings the latitude
+axis K satisfies (K·W)^2=2/3. The fixed reduced preparation
+is ρ=I/6+KK^T/2, and the joint projector tests return to its
+starting purification. The false-click probability at a
+terminal tangent rotation Q is |tr(ρQ)|^2. The error models
+below allow changes in that rotation with the acceptance and
+clock record prescribed as in the full-clock construction.
+
+A separate rotation error on each block
+
+Equip SO(3) with the bi-invariant metric d of principal
+rotation angle, ranging from zero to π. Assume each rotating
+block R_j has d(R_j,R)<=ε. The reachable products of n such
+blocks are exactly the closed ball of radius min(nε,π)
+about R^n. The triangle inequality and bi-invariance give
+inclusion. In the other direction write a target in that
+ball as R^n E^n, with E an n-th rotation root of the relative
+displacement of principal angle at most ε. Choose
+
+    R_j = R^j E R^(-(j-1)),   j from 1 to n.
+
+Each block lies at distance d(E,I) from R, and their ordered
+product telescopes to the target. In particular every small
+terminal off-axis error of size nε is available to the
+adversary even though every individual error is small.
+
+Write q=(q_0,v) for an orientation quaternion of Q. In an
+orthonormal basis of v ordered along K and its two transverse
+directions, the return amplitude is the real quadratic form
+
+    f(q)=tr(ρQ)=q_0^2+(K·v)^2/3-2||v-(K·v)K||^2/3.
+
+This follows from the symmetric part (2q_0^2-1)I+2vv^T of
+the quaternion rotation matrix. Let H denote the diagonal
+matrix of this form, with diagonal (1,1/3,-2/3,-2/3).
+A rotation ball of small radius b lifts to caps of radius
+b/2 on the quaternion unit sphere. The form is even in q.
+Its spherical gradient is 2(Hq-f(q)q).
+
+At the ideal R^n the center quaternion has vector part
+parallel to W. Put a_n=cos^2(nΘ/2). Its amplitude is a_n.
+On this cone the squared gradient norm, after conversion
+from quaternion angle to rotation angle, is exactly
+
+    L(a_n)^2=||Hq||^2-a_n^2=(2+7a_n)/9-a_n^2.
+
+Thus L(a_n)=L+O(a_n) near a half-turn, where L=sqrt(2)/3.
+The quadratic form and its second derivative along unit
+great circles are uniformly bounded. Along a cap of
+radius b/2, expand about its center and choose the positive
+gradient direction to attain the linear term. Since a_n
+is nonnegative, the absolute maximum satisfies, uniformly
+as a_n and b tend to zero,
+
+    max |f(Q)| = a_n + L b + O(a_n b+b^2).
+
+Here the equality describes the maximum over the reachable
+terminal ball. The positive sign of the gradient extremum
+also gives a lower bound c min(nε,b_0) whenever a_n is
+small enough, for a fixed b_0>0. If a_n is bounded below,
+the center of the ball already gives a positive error.
+
+Sharp optimized exponent and lower-limit constant
+
+Write β=sqrt(32/3), as in the Pell return proof, and put
+A=π^2/(16β^2). The nearest-odd integer bound gives
+a_n>=c/n^2 for all n and liminf n^2a_n=A. The Pell
+sequence attains that limit and has consecutive positive
+count ratio at most 98. For arbitrary small ε choose a
+Pell n of order ε^(-1/3). Then a_n and nε are both of
+order at most ε^(2/3), and the worst probability is
+O(ε^(4/3)). Conversely any count with a competitive error
+must have a_n=O(ε^(2/3)) because the center is reachable.
+The cap lower bound then gives nε=O(ε^(2/3)). Together
+with a_n>=c/n^2 this puts n at order ε^(-1/3). The
+optimal worst-case probability is therefore Θ(ε^(4/3)).
+
+On competitive sequences the uniform expansion error is
+O(ε^(4/3)) in amplitude. With x=nε^(1/3), the normalized
+worst amplitude has lower limit at least the minimum of
+A/x^2+Lx over positive x. That minimum is
+3(A L^2/4)^(1/3). Along the Pell counts n_k, take
+ε_k=2A/(L n_k^3). The ideal amplitude and cap radius
+then achieve the displayed lower limit. Consequently the
+lower limit of ε^(-4/3) times the optimized worst-case
+false-click probability is exactly
+
+    9(A L^2/4)^(2/3).
+
+One unknown rotation repeated at every block
+
+Now choose only one S with d(S,R)<=ε and repeat S
+throughout. Its principal angle differs from Θ by at
+most ε, by the triangle inequality at identity. Because
+Θ is bounded away from zero and π, its oriented axis
+differs from W by O(ε). This also follows by lifting the
+short displacement to unit quaternions and normalizing
+the vector parts, whose lengths are bounded below.
+For its nth power use its same axis W' and set C equal
+to the cosine of n times its angle. The exact return
+amplitude is
+
+    (1+C)/2 + (1-C)[(K·W')^2-2/3]/2.
+
+The distance of the accumulated angle to a half-turn is
+at most the ideal distance plus nε. The axis term is
+O(ε), so along a Pell choice n of order ε^(-1/2) the
+absolute amplitude is O(ε). The previous fixed-axis
+systematic angular error is among these allowed rotations
+and already gives the matching Ω(ε^2) probability bound.
+Thus a single unknown rotation on all blocks has optimal
+worst-case probability Θ(ε^2).
+
+Clock-preserving changes of the mounted frame
+
+There is an explicit geometric error model with the same
+ε^(4/3) exponent and identical scalar clocks. At the base
+point extend each tangent rotation C_j=exp(t_j[K]_×),
+|t_j|<=ε, to an ambient rotation fixing the base Gauss normal
+and K. Move the entire mounted circle of block j by that
+ambient rotation. It is an isometry of the axisymmetric
+arc body through inverse Gauss registration. It preserves
+latitude, signed normal overlaps, physical arc lengths and
+all four scalar clock histories pointwise. The two block
+endpoints and the calibrated K are also fixed. The same
+logical literal address in its independently rotated mounted
+frame gives R_j=C_j R C_j^(-1) on the rotating arm and
+identity on the retraced arm. Each block uses a registered
+geometric mounting for its own two literal words.
+
+If C_j=C is common throughout, the product is C R^n C^(-1).
+Since C fixes K it commutes with ρ, so the return amplitude
+is exactly the ideal a_n for every common twist. With
+independent twists the first-order calculation is different.
+In the frame rotating with R^j, the jth relative factor is
+
+    R^(-j) R_j R^(j-1)
+      = exp(t_j[R^(-j)K]_×) exp(-t_j[R^(-(j-1))K]_×).
+
+Its linear term is t_j[g_j]_× with g_j=R^(-j)(I-R)K.
+The full product in that frame has linear term equal to
+their sum, with norm remainder O((sum |t_j|)^2). This
+bound follows by twice differentiating the product after
+multiplying all t_j by one real parameter. The first and
+second derivatives of each factor are bounded by constants
+times |t_j| and t_j^2, respectively, since the real rotation
+factors have operator norm one.
+
+At an ideal half-turn the right derivative of the amplitude
+has vector proportional to (K·W)(K×W) and norm L. It is in
+W^perp. The same projected derivative tends to norm L as
+a_n→0. The vectors g_j lie in W^perp with length
+2 sin(Θ/2)/sqrt(3) and successive azimuths differing by Θ.
+For any azimuth φ, the sum of |cos φ| and |cos(φ+Θ)| is
+at least |sin Θ|, by the sine difference identity. Choose
+the signs of the t_j to add all derivative projections
+positively. For n>=2 this yields a linear gain of at least
+c nε when a_n is small, and when nε is large reduce the
+individual angle cap to b_0/n to obtain a positive floor.
+With the same argument as for the full rotation ball, the
+optimized worst-case probability is therefore Θ(ε^(4/3)).
+The upper bound follows directly from d(C_j R C_j^(-1),R)
+<=2|t_j|. This instance separates a common change of frame
+from a coherent accumulation under separately rotated
+mountings, using the same pointwise clock records.
+
+The exact lower-limit constant also follows in this model.
+For Θ/(2π) irrational, the mean of |cos(φ+jΘ)| tends
+to 2/π uniformly in the starting azimuth. Approximate it
+uniformly by a finite trigonometric polynomial and use a
+geometric sum for each nonzero harmonic. Therefore on
+competitive counts, n→∞ and a_n→0, the maximal linear gain
+is (L_clock+o(1))nε, with
+
+    L_clock=(2/π)(sqrt(2)/3)(2 sin(Θ/2)/sqrt(3)).
+
+The norm remainder is O((nε)^2). The same Pell attainment
+and minimization now give the lower-limit probability
+constant 9(A L_clock^2/4)^(2/3) for the per-block mounted
+angle cap |t_j|<=ε.
