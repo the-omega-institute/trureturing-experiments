@@ -417,20 +417,26 @@ def check_joint_character_readout():
         matrix = tuple(tuple(table[4 * i + j] for j in labels) for i in labels)
         return coupling["marginals"](matrix)
 
-    samples = [tuple(Fraction(j == i) for j in range(16)) for i in range(16)]
-    samples.append(tuple(Fraction(i + 1, 136) for i in range(16)))
-    for table in samples:
-        p, r, q = marginals(table)
+    def law_coefficients(laws):
+        p, r, q = laws
         known = {(0, 0): sum(p)}
         for a in labels[1:]:
             for key, weights in (((a, 0), p), ((0, a), r), ((a, a), q)):
                 known[key] = sum(sign * weight for sign, weight in zip(characters[a], weights))
+        return known
+
+    def invert_coefficients(known):
+        return tuple(sum(value * signs[key][index] for key, value in known.items()) / 16
+                     for index in range(16))
+
+    samples = [tuple(Fraction(j == i) for j in range(16)) for i in range(16)]
+    samples.append(tuple(Fraction(i + 1, 136) for i in range(16)))
+    for table in samples:
+        known = law_coefficients(marginals(table))
         observed = coefficients(table)
         assert all(observed[key] == value for key, value in known.items())
         readout = known | {key: observed[key] for key in extra}
-        reconstructed = tuple(sum(readout[key] * signs[key][index] for key in axes) / 16
-                              for index in range(16))
-        assert reconstructed == table
+        assert invert_coefficients(readout) == table
 
     for key in extra:
         plus = tuple(Fraction(1 + sign, 16) for sign in signs[key])
@@ -448,7 +454,7 @@ def check_joint_character_readout():
     check_exact_readout_subsets(signs, extra)
     check_cyclic_readout_calibration(signs, extra)
     check_cyclic_fixed_law_diameter(signs, extra)
-    check_fixed_cycle_fibers(signs, extra)
+    check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients)
 
 
 def check_readout_calibration(signs, extra):
@@ -772,8 +778,8 @@ def check_cyclic_fixed_law_diameter(signs, extra):
           f"{witnesses_checked} exact attaining pairs")
 
 
-def check_fixed_cycle_fibers(signs, extra):
-    """Verify the simplex and sharp diameter at fixed values of all three readouts."""
+def check_fixed_cycle_fibers(signs, extra, law_coefficients, invert_coefficients):
+    """Check compatibility, the simplex and the sharp diameter from the exact record."""
     cells = coupling["CELLS"]
     uniform = (Fraction(1, 16),) * 16
     sample_tables = {uniform, tuple(Fraction(i + 1, 136) for i in range(16))}
@@ -786,8 +792,10 @@ def check_fixed_cycle_fibers(signs, extra):
 
     fibers_checked = 0
     corner_pair_checks = 0
+    incompatible_checked = 0
     for selected in ((0, 3, 4), (1, 2, 5)):
-        observed = [signs[extra[k]] for k in selected]
+        observed_keys = tuple(extra[k] for k in selected)
+        observed = [signs[key] for key in observed_keys]
         hidden = [signs[key] for index, key in enumerate(extra) if index not in selected]
         cell_blocks = tuple(zip(*hidden))
         blocks = sorted(set(cell_blocks))
@@ -805,14 +813,44 @@ def check_fixed_cycle_fibers(signs, extra):
             return tuple(sum(value * sign for value, sign in zip(entries, character))
                          for character in observed)
 
+        def signed_preimage(full_laws, readings):
+            known = law_coefficients(full_laws) | dict(zip(observed_keys, readings))
+            signed = invert_coefficients(known)
+            assert laws(signed) == full_laws and readouts(signed) == readings
+            return signed
+
+        def block_minima(entries):
+            return {key: min(entries[index] for index in group)
+                    for key, group in memberships.items()}
+
+        uniform_laws = laws(uniform)
+        point = (Fraction(1), Fraction(0), Fraction(0), Fraction(0))
+        shifted = (Fraction(0), Fraction(1), Fraction(0), Fraction(0))
+        for full_laws, readings in (
+            (uniform_laws, (1, 1, -1)),
+            ((point, point, shifted), (1, 1, 1)),
+            ((point, point, point), (-1, 1, 1)),
+        ):
+            signed = signed_preimage(full_laws, readings)
+            assert sum(block_minima(signed).values()) < 0
+            incompatible_checked += 1
+        for index, value in enumerate((1, 1, -1)):
+            separate_table = tuple(Fraction(sign == value, 8) for sign in observed[index])
+            assert laws(separate_table) == uniform_laws
+            assert readouts(separate_table)[index] == value
+
         observed_half = tuple(Fraction(sign == 1, 8) for sign in observed[0])
         assert laws(observed_half) == laws(uniform) and readouts(observed_half) != readouts(uniform)
         assert all(any(observed_half[index] == 0 for index in group)
                    for group in memberships.values())
         for base in sorted(sample_tables | {observed_half}):
-            minima = {key: min(base[index] for index in group) for key, group in memberships.items()}
+            minima = block_minima(base)
             minima_sum = sum(minima.values())
             residual = tuple(value - minima[key] for value, key in zip(base, cell_blocks))
+            signed = signed_preimage(laws(base), readouts(base))
+            signed_minima = block_minima(signed)
+            assert sum(signed_minima.values()) == minima_sum
+            assert tuple(value - signed_minima[key] for value, key in zip(signed, cell_blocks)) == residual
             assert sum(residual) == 1 - 4 * minima_sum
             assert (minima_sum == 0) == (base == residual)
             if base == uniform:
@@ -843,6 +881,8 @@ def check_fixed_cycle_fibers(signs, extra):
                 corner_pair_checks += 1
             fibers_checked += 1
     print(f"fixed cyclic Pauli fibers: {fibers_checked} exact fibers and {corner_pair_checks} corner-pair checks")
+    print(f"cyclic Pauli compatibility: {fibers_checked} records recovered and "
+          f"{incompatible_checked} incompatible controls rejected")
 
 
 def main():
