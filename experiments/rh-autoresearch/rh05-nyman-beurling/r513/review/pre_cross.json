@@ -1,0 +1,10 @@
+{
+  "assertions": 21,
+  "all13_exact_inputs_agree": true,
+  "smooth_floor_exact_equality": true,
+  "floor_places": 4037,
+  "smooth_serialized_intervals_overlap": true,
+  "Green_parts_overlap": 3,
+  "Green_total_overlap": true,
+  "source_grid_repeated": false
+}

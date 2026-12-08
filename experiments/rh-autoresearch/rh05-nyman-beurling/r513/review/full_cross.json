@@ -1,0 +1,18 @@
+{
+  "assertions": 15,
+  "full_source_intervals_overlap": true,
+  "fresh_residual_intervals_overlap": true,
+  "source_input_digests_match": true,
+  "reported_residuals_contain_fresh_floor_source_reconstruction": true,
+  "common_strict_bracket_integer_numerators": [
+    "-13229043349963296194126396233137901387",
+    "-13229043349963296194126396233137901386"
+  ],
+  "common_strict_bracket_denominator_power10": 176,
+  "owner_cutoff_bits": 303,
+  "scalar_cutoff_bits": 336,
+  "owner_source_sha256": "5b6e3b1ff3bca87f8869b51d83350bfc2398dd93a68fa18cf78cc0b44bff9a8f",
+  "scalar_source_sha256": "c095ae454bddf96f811e3926d7050967d3462962199c1278a114cccbc7ab809a",
+  "no_grid_rerun": true,
+  "Lean_verification_claimed": false
+}
