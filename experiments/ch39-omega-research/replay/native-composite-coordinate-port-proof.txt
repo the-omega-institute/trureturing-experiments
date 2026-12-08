@@ -1,0 +1,210 @@
+Literal preparation of the real composite endpoint probes
+
+The composite argument in native-hidden-address-bit-proof.txt uses the
+two-sided real involution B_(v,w)=(iL_v)(iR_w)=−L_v R_w for coordinate
+axes v,w in {i,j,k}. Prepare (I+B_(v,w))/4 on the ququart and measure
+B_(x,y) after the ternary gate. The following construction realizes
+both operations with the 64 literal addresses and preparation and
+measurement in the ordinary quaternion coordinate basis.
+
+Let u=(1+i+j+k)/2. With the Book's prime assignment the address d=30030
+uses u on both sides, and d=1001=7·11·13 uses conjugate(u) on the left
+and u on the right. Every bilateral letter H has H³=I. Its two factors
+have cube −1, and their simultaneous signs cancel in the action.
+It follows that the chronological word consisting of 30030 twice
+and 1001 once gives
+
+    W = H_1001 H_30030² = H_1001 H_30030* = L_(−u).
+
+In fact the right sides cancel and the remaining left multiplier is
+(conjugate(u))²=−u. Its adjoint action on the left axes cycles i→j→k→i,
+and it fixes all right multiplication operators under conjugation.
+Thus one of I,W,W² conjugates B_(v,w) into B_(w,w).
+
+The pure-left calibration in Books appendix-g-finite-li-phase-access.md
+gives two-address words. Chronological addresses 1,1001 realize W.
+Addresses 30030,30 realize L_(u²)=W². The right factors cancel in
+each pair.
+
+For a coordinate axis w, B_(w,w) is diagonal. It has eigenvalue +1
+on the scalar and w coordinate lines and eigenvalue −1 on the other
+two. Prepare (I+B_(w,w))/4 by choosing the scalar or w basis vector
+uniformly. Conjugate back by the chosen word to prepare exactly
+(I+B_(v,w))/4. For measurement, apply the chosen word and report
+the sign of the coordinate reached under a basis measurement.
+This realizes the spectral measurement of B_(v,w) with its two
+outcomes. The two-address words cover both directions of each
+nontrivial change of axes. The gate selection, preparation, and
+measurement depend on the known axes and are independent of the
+unknown ternary address and retained zero.
+
+For a phase supported on only one trigram, the other side can
+participate with zero total exponent per prime. Choose two
+different coordinates on that side, say positions 1 and 2. Assign
+weights 1,−1 to position 1 in slots 1,2 and weights 1,−1 to position
+2 in slots 2,3. Use the zero filter at every other position. The
+three Walsh coefficient matrices in chronological order act on
+the three distinct edges (2,3), (1,2), and (1,3). They form a walk
+with absolute entry 1/8, allowing the middle transpose. The phase
+factors cancel at each auxiliary prime, while the product of their
+Fourier coefficients is κ_1^4. This gives a known nonzero gain on
+the auxiliary side that is independent of the mark. Combining it
+with the target side allows the two-sided real preparation and
+measurement above. For phases involving both trigrams, use each
+side's requested schedule directly.
+
+This gives a single real-ququart endpoint observation for every
+fixed supported integer in the three-slot ternary model. It uses
+the supplied composite with the middle adjoint and the independent
+offset records at one zero. The known basis probes and the literal
+address words implement the endpoint measurement algebraically.
+An application to a mounted physical instrument needs its
+quaternion coordinate-basis operations and a timing budget for
+the known address words. Their cost is bounded independently of
+the short-arc scale.
+
+Real quaternion measurement of the geometric directional trace
+
+There is an ordinary native implementation of the signed directional
+trace bit, up to a known factor two, when the geometric endpoint port
+is scalar plus tangent transport in the quaternion basis. Write its
+orthogonal action as G=diag(1,U), with U∈SO(3); equivalently G(x)=Q x Q*
+for either signed lift Q of U. This port includes an unchanged scalar
+reference line. Both multipliers transform under conjugation by G:
+L_v becomes L_(Uv), and R_w becomes R_(Uw).
+
+For a right-trigram setting s use the literal address with the same
+signs on both sides. Its quaternion action is Ad_(u_s) and so the
+completed endpoint action is diag(1,V), where V=T_s U and T_s is
+the ordinary native tangent rotation from the trace model. For a
+cyclic coordinate triple (i,j,k), the cofactor identity for V gives
+
+    V_ii = V_jj V_kk − V_jk V_kj.
+
+The two-sided real preparation and measurement above estimate each
+product in one ordinary endpoint experiment. For the first term
+prepare B_(e_j,e_k) and measure B_(e_j,e_k). For the crossed term
+use the same preparation and measure B_(e_k,e_j). Choose the
+two measurements equally and reverse the outcome sign in the
+crossed term. For fixed i the mean outcome is V_ii/2. Choose i
+uniformly to obtain a binary mean Tr(V)/6=r_s(U)/2.
+
+Apply the same outer antipodal-sign and cube-setting randomization
+as in the native trace theorem. The resulting geometry bit has
+mean χ_q(U)/(6||q||_∞), still bounded below by a positive constant
+for the amplified directed short arcs. A fixed terminal native
+gate and at most two known native addresses before and after the
+geometric port suffice for one observation, with ordinary basis
+preparation and measurement. The remaining geometric premise is
+that the actual short routes act on the registered scalar plus
+tangent space in this way, with the timing of each known address
+included in the experiment. This compilation does not assume a
+signed probability amplitude measurement.
+
+The geometric scalar line and the native gate alphabet
+
+Books appendix-a-arc-body-transport.md gives the proper normal
+edge rotation C(P,N)=I+B+B²/(1+c), where B=PN^T−NP^T and
+c=N·P. On a regular minor normal arc this is exactly parallel
+transport on the spherical tangent spaces, extended to send N to P.
+To see this, write the normal arc as cos(t)N+sin(t)e. The ambient
+rotation carries e to the tangent of that arc, whose derivative is
+normal. It fixes the perpendicular directions. Hence all three
+tangent vectors are transported parallel on the sphere. Around a
+closed polygon the product fixes the base normal and restricts to
+the signed-normal loop's vector rotation U on the tangent space.
+Registering the base normal as the scalar line therefore gives
+exactly diag(1,U). It is the native representation of this known
+ambient transport that the cofactor calculation uses.
+
+There is a sharp separation from compiling that continuous geometric
+product out of the fixed 64 letters. The normalized left and right
+factors of such words lie in the 24-element Hurwitz group, as proved
+in the same pure-left calibration section. Their real parts are
+among ±1, ±1/2, and 0. For any such real four-dimensional action
+H=L_a R_(b*) one has Tr H=4 Re(a) Re(b). If H differs from identity,
+Tr H≤2, since product one entails equal central signs. Consequently
+||H−I||_F²=8−2 Tr H≥4 and ||H−I||_op≥1. The norm bound is attained
+by a pure left product whose real part is 1/2. For example,
+H_15015 H_30030* has matching right factors and changes one left
+sign, giving that real part.
+
+On the closed scalar line the constraint is a=b, so a nonidentity
+word acts by Ad_a and has operator distance at least sqrt(3) from
+identity. Its axis angle in SO(3) has cosine −1/2 or −1, using
+the noncentral Hurwitz real parts. The short relative rotations
+converge to identity with size of order t², with nonzero directed
+signal. For sufficiently small t, identity is their unique nearest
+fixed native word in operator norm. Books supplies the state-dependent
+bilateral numerator and denominator for C(P,N). The remaining
+implementation question is to mount this state-dependent normal
+transport in the same registered port as the literal endpoint words
+and share the retained mark and offsets with the ternary experiment.
+
+Precision for rational state-dependent steps
+
+The rational normal charts of the Book allow a uniform finite
+approximation of the amplified loop. At scale t choose cleared
+rational normals within δ of the real normals, retaining one common
+perturbed base and end point. They can keep exact opposite endpoint
+heights by choosing one rational meridional parameter and its
+past–future reflection, together with rational approximations to the
+two angular directions. The reflected swapped path then still gives
+the exact inverse of the perturbed pair's normal holonomy.
+
+Indeed, if n_0 and n_3 are the cleared rational endpoints, the
+normal midpoint reflection matrix is
+
+    S = 2(n_0+n_3)(n_0+n_3)^T / ||n_0+n_3||² − I.
+
+Its entries are rational. It sends the latitude axis to its
+negative because the endpoint heights sum to zero. It therefore
+gives the exact equality of the perturbed pair with its swapped
+physical arclength and reverses the signed spherical triangle area
+as in the real proof. The state-dependent C(P,N) steps for this
+polygon have rational matrices. This approximation preserves these
+symmetry identities without requiring rational approximants to
+solve the pair–triple arclength or right-join equations exactly.
+
+For adjacent dots in [1/2,1], the C(P,N) formula is uniformly
+Lipschitz in the two normals. Closure gives a stronger error
+estimate for an entire short loop. Fix an ambient anchor N_* and
+write each original normal N_i=N_*+x_i, with x_i=O(t). Use the same
+anchor for the perturbed normals. In
+B_i=N_(i+1)N_i^T−N_i N_(i+1)^T the terms linear in x sum to zero
+on a closed loop. The remaining sum is
+
+    sum_i (x_(i+1) x_i^T−x_i x_(i+1)^T).
+
+When each x_i changes by O(δ) and δ≤t, the change in this sum is
+O(tδ). Each B_i is O(t) and its change is O(δ), so
+B_i²/(1+c_i) changes by O(tδ). When multiplying the C_i, every
+term beyond the sum of their increments contains at least two
+increments. In a fixed-length polygon these change by O(tδ),
+by telescoping those terms. Thus the whole closed loop changes
+by O(tδ) in operator norm, including a perturbed common base.
+
+Each echo has two such closed polygons, and k=O(t^−2) echoes
+give an accumulated perturbation O(δ/t). For the chord axis,
+normalization of the tangent difference has the same O(δ/t)
+error since the endpoint gap has order t. Hence δ=o(t) preserves
+the directed order-one signal and the conditional calibration's
+positive denominator for sufficiently small t.
+
+The actual arclength also differs by O(δ) per edge. Parameterize
+each minor normal arc on s∈[0,1] by the ambient interpolation
+
+    N(s) = [sin((1−s)α) N + sin(sα) P] / sin α.
+
+The scalar coefficients and their s derivatives are smooth,
+bounded functions of cos α near one, including at α=0 by their
+limits. The two nearby arcs differ by O(δ) in C¹. The inverse
+Gauss map has bounded first and second derivatives on the compact
+regular belt, giving the arclength bound by the norm inequality.
+The normal clock error is O(tδ) per edge because −log cos α
+has derivative tan α=O(t). After amplification the absolute
+errors are O(δ/t²) for accumulated arclength and O(δ/t) for
+normal clock. The relative arclength error tends to zero when
+δ=o(t), and δ=o(t²) gives vanishing absolute arclength error.
+The real latitude-symmetric mounting supplies the exact pair–triple
+timing statement.
