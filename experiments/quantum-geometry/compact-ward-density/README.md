@@ -857,3 +857,5 @@ The [retarded exchange and detuning replay](collective-graviton-exchange.md) ext
 The [finite radiation dilation replay](finite-radiation-dilation.md) gives the minimum closed unitary dimension for matching the complex survival amplitudes at successive times. A strict three-emitter contraction needs ten states including the vacuum over two intervals, and an eight-state model necessarily exhibits a quantitative return or amplitude discrepancy.
 
 The [sharp finite return replay](sharp-finite-return.md) gives a two-time realizability criterion, sharp return bounds for every record-space dimension and individual singular-value floors. The tuned three-emitter return scales quadratically, cubically or quartically with spacing for total dimensions seven, eight or nine, respectively.
+
+The [finite-band survival amplitude replay](survival-bandwidth.md) determines the sharp two-hold Markov discrepancy under a calibrated spectral bandwidth, finds the optimal small-rate phase, and constructs finite spectra with matching order of uniform approximation over finite horizons. It applies the bound to the odd and frequency-tuned dark radiation modes.
