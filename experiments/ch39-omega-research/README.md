@@ -2630,3 +2630,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-polarization-moment-hierarchy-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-polarization-moment-hierarchy-replay.py)
+
+## 原生闭合词与相关自旋副本
+
+说明原生闭合词、横向标架和联合 Pauli 矩的关系，给出部分相关自旋副本的精确相位阈值及共轭相位见证。
+
+- [证明](replay/orthogonal-native-spin-copy-threshold-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-spin-copy-threshold-replay.py)
