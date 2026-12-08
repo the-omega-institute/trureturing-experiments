@@ -2791,3 +2791,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-correlated-drift-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-correlated-drift-replay.py)
+
+## 等钟回返中的零点地址循环
+
+用两枚控制素数复算两臂在全部 96 个接受实例中的六拍整数闭合与地址保持。
+
+- [证明](replay/orthogonal-native-retained-address-cycle-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-retained-address-cycle-replay.py)
