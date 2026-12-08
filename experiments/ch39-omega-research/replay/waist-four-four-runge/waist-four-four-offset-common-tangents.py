@@ -191,16 +191,56 @@ def verify_census(root):
     print("Uniform common-gcd distinct odd prime threshold:", threshold)
 
 
+def verify_third_cones(root):
+    degrees = (root / "waist-four-four-offset-degree-exact.log").read_text().splitlines()
+    seen = set()
+    counts = Counter()
+    third_label = "second tangent factors over slope fields "
+    combined = (root / "waist-four-four-offset-common-third-cone.log").read_text()
+    combined += (root / "waist-four-four-offset-common-third-cone-remaining.log").read_text()
+    lines = combined.splitlines()
+    assert len(lines) == 7*32
+    for i in range(0, len(lines), 7):
+        signature, *records = lines[i:i+7]
+        row = int(signature.split(maxsplit=1)[0])
+        assert 1 <= row <= 32 and row not in seen, signature
+        seen.add(row)
+        exact = degrees[row - 1].rsplit(" ", 5)
+        assert signature == exact[0]
+        base = int(exact[2])
+        count = []
+        for orientation, multiplicity, start in (("equal", base, 0), ("opposite", 24-base, 3)):
+            direction, repeated, third = records[start:start+3]
+            assert direction.startswith(f"{orientation} multiplicity {multiplicity} ")
+            assert "infinite norm multiplicity 0" in direction
+            assert repeated == "repeated slopes after blow-up: regular [] singular [(2, 2)]"
+            assert third.startswith(third_label)
+            [(field_degree, (double, terminal))] = literal_eval(third[len(third_label):])
+            assert field_degree == 2 and double == [(1, 2)]
+            assert terminal == ([(2, 1)] if multiplicity == 8 else [(1, 1), (1, 1)])
+            support = int(direction.rsplit(" ", 1)[1])
+            count.append(support + len(terminal) - 1)
+        counts[tuple(count)] += 1
+    assert counts == {(3, 6): 16, (6, 3): 16}
+    print("32 third-cone support lower bounds (equal, opposite):", sorted(counts.items()))
+    print("Uniform common-gcd distinct odd prime threshold: 8")
+    print("Common Gaussian delta sum:", 2*(comb(8, 2)+comb(16, 2)+8))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("rows", type=int, nargs="*")
     parser.add_argument("--prime-limit", type=int, default=0, help="sieve split primes up to this bound")
     parser.add_argument("--repeat-check", action="store_true", help="check repeated slopes after one blow-up")
     parser.add_argument("--verify-census", action="store_true", help="check the two exact output logs")
+    parser.add_argument("--verify-third", action="store_true", help="check the full third-cone census")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     if args.verify_census:
         verify_census(root)
+        return
+    if args.verify_third:
+        verify_third_cones(root)
         return
     selected = set(args.rows)
     if not selected or not selected <= set(range(1, 33)):
