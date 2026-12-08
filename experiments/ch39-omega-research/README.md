@@ -2662,3 +2662,10 @@ python3 ch39-heldout-schur-threshold.py
 - [FRACTRAN 复算（Python 3）](replay/orthogonal-fractran-record-reset-replay.py)
 - [固定原生门相干复位证明](replay/orthogonal-native-coherent-record-reset-proof.txt)
 - [原生门复算（Python 3）](replay/orthogonal-native-coherent-record-reset-replay.py)
+
+## 两条已知地址记录的最短原生复位
+
+对两条已知的十脉冲历史，用 12 个原生太极脉冲对齐地址并恢复末端路径位，达到汉明距离下界。
+
+- [证明](replay/orthogonal-native-promised-address-reset-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-promised-address-reset-replay.py)

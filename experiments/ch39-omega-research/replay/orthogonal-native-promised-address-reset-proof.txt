@@ -1,0 +1,81 @@
+An optimal native reset for two known address records
+
+Use the coherent two-bit quaternion mounting of the fixed 24-pulse
+record reset. The ordered basis of each pair is (1,i,j,k), indexed
+by (00,01,10,11). The literal addresses 30030 and 1 act as the
+unsigned coordinate maps R(x,y)=(x+y,x) and R^(-1)(x,y)=(y,x+y).
+This result uses only the promised two known record words. The
+logical path coordinate may change while the address is aligned.
+
+Let m be the number of differing address wires, with m positive
+and even. As in the common frame schedule there are m=12. Order
+the differing wires as a_1,...,a_m. Choose a fixed Boolean
+labelling of each wire so the reference word A has values
+
+    A = 1,0,1,0,...,1,0,
+
+and the signal word B is the complementary string. All other
+wires remain untouched. The input path values are 0 at A and 1
+at B. At pulse j use R^(-1) on the ordered pair (c,a_j), where
+c is the path coordinate. The first two input pairs on the
+reference branch are (0,1) and (1,0), and they alternate for
+all m pulses. The input pairs on the other branch are their
+complements. Each move exchanges the current value of c for
+the old bit a_j and sets the selected address bit to one.
+Thus each pulse toggles the reference value of c and also the
+signal value of c. The path values at the end are the original
+ones since m is even. Both address words are all ones in the
+selected wires. These are the stated Boolean labels, so the
+inert wires and complementary labellings need no update.
+
+The word gives a reversible unsigned permutation on the full
+register Hilbert space. On the promised two-dimensional input
+span it gives a factorized address state and preserves each
+logical path amplitude. The marked program and spin registers
+are spectators. The ordinary X path detector therefore has
+the same cross term it would have with a common address record,
+provided there is no other distinguishing retained record.
+The path coordinate is coherently accessible throughout and
+the logical path labels at intermediate pulses are related
+to their input labels by the known parity of the pulse count.
+
+To match the calibration setting, start with address A
+on both paths. Apply R^(-1) twice on each disjoint address pair
+(a_(2j-1),a_(2j)). The local pair follows (1,0) -> (0,1) -> (1,1)
+and c is unchanged. This gives the same m-pulse duration, the
+same direction in every pulse, and the same final address and
+path labels as the signal reset.
+
+The two active local states in every reset pulse are i and j.
+Every calibration pulse also starts at a nonzero two-bit label.
+Mount all selected pairs with the fixed physical clock axis
+n=(i+j+k)/sqrt(3). Each of i,j,k has the same signed projection
+onto span(1,n); rotations around n preserve that projection.
+In either direction, all have instantaneous speed
+(2 pi/3) sqrt(2/3) for unit pulse duration, and local normal
+overlap 1/3+(2/3) cos(2 pi t/3). This gives the common
+address clock of the earlier mount. Fixed pair routing must
+share the supplied coherent port on both paths. The original
+geometric half-overlap guard applies to the carrier words.
+These address rotations use the separate coordinate clock.
+
+The m-pulse bound is sharp for the promised records with this
+literal-cycle alphabet. Initially the Hamming distance of the
+two complete basis strings, including c, is m+1. At the end
+it is one. On an addressed pair the difference vector evolves
+by the same R or R^(-1) because the maps are linear over F_2.
+An all-zero difference stays zero. A nonzero difference is
+permuted among (1,0),(0,1),(1,1), so its weight drops by at
+most one. Spectator wires, extra common initialized wires,
+fixed wire relabellings and changes of complementary basis
+convention do not affect this bound. The displayed word
+decreases the distance by one at every pulse. The bound uses
+only the literal R cycles as operations that change Hamming
+distance. Arbitrary gates from a separate gate model are
+outside this comparison.
+
+The native registers and signed path readout still require a
+common complete-path environmental overlap. The word aligns
+the accessible address register and returns the path bit to
+the phase-sensitive detector. Any inaccessible full normal
+record or exported classical copy enters the remaining overlap.
