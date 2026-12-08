@@ -43,16 +43,16 @@ def extrema(alpha, h, p):
     return max(values, key=lambda item: item[1]), min(values, key=lambda item: item[1])
 
 
-def minimize(alpha, h):
-    positive, negative = extrema(alpha, h, 1.0)
+def minimize(alpha, h, cap=1.0):
+    positive, negative = extrema(alpha, h, cap)
     if positive[1] >= -negative[1]:
-        return 1.0, positive, negative
+        return cap, positive, negative
 
     def imbalance(p):
         upper, lower = extrema(alpha, h, p)
         return upper[1]+lower[1]
 
-    p = bisect_root(imbalance, 0.0, 1.0)
+    p = bisect_root(imbalance, 0.0, cap)
     positive, negative = extrema(alpha, h, p)
     return p, positive, negative
 
