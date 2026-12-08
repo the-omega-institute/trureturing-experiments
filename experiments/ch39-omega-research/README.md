@@ -2519,3 +2519,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [连续族、形状反演与钟误差](replay/orthogonal-short-mounting-clock-curve-proof.txt)
 - [外向区间核验及实际路径复算](replay/orthogonal-short-mounting-clock-curve-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 有时限的短路径校准与零点漂移
+
+若每次几何回声的弧长有固定上限，在独立单比特模型中达到固定采样精度需要期望移动弧长 Θ(T² log² T)。同一零点可跨多轮保留时，重复读出几何增益只需一份 Ω 相位包。若先读出原零点相位，再在匹配的两臂中校准几何，则持续受限的高度漂移给出可量化的偏差界。
+
+- [回声时限、最优取样与载体复位条件](replay/orthogonal-marked-motion-budget-proof.txt)
+- [增益漂移、零点串扰与 Cayley 查询下界](replay/orthogonal-retained-gain-drift-proof.txt)
+- [相关读数的精确有理数复算](replay/orthogonal-retained-gain-drift-replay.py)，使用 Python 3 的标准库。
