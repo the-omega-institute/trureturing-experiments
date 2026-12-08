@@ -2645,3 +2645,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-three-axis-common-frame-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-three-axis-common-frame-replay.py)
+
+## 带符号轴向历程与完整法向记录
+
+给出带符号轴向历程完全一致的十脉冲排程，以及完整法向单次读数的辨识界。在可相干访问原生地址记录时，12 位奇偶性恢复带符号干涉项。
+
+- [证明](replay/orthogonal-native-history-record-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-history-record-replay.py)

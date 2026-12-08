@@ -1,0 +1,157 @@
+Exact signed axial matching and complete intermediate records
+
+The short signed phase module in Experiments #2243 used equality of
+axial coefficients up to sign per pulse. The following guarded words
+make the signed projections themselves agree for the complete paths.
+Index the 64 literal native gates from zero as in that replay.
+
+    slot   signal           reference        left and right factors
+    1      (1,32)           (11,41)          j, -k
+    2      (1,19,32,50)     (1,19,50,32)     j, -1
+    3      (1,13,7,11)      (1,13,14,1)       -1, -k
+
+Each word returns the signed normal to 1. The two common vector-frame
+products are (-1) j j and (-k)(-1)(-k), both equal to 1. In each pulse
+slot the ordered signed projections of the three coefficient vectors
+onto span(1,i) coincide. The previous literal-clock argument applies
+and the replay also checks regularity between the endpoints. On the
+three independently mounted spin factors the relative lifts are
+-i,-j,-k. With aligned signed polarizations p_i,p_j,p_k they give
+i p_i p_j p_k, or i p_i when the auxiliary j and k probes have unit
+polarization. This realizes the same first-order spin setting with
+ten pulses per arm even when the carrier retains the full signed axial
+trace. It preserves a common non-spin overlap if the complete retained
+non-spin record factors through that trace, the common clock and
+the terminal frame. A physical port must still justify that factorization
+or provide access to the extra record.
+
+A single strict interior observation of the full normal determines
+the gate within the signed half-overlap guard.
+
+Take the known unit start normal x in the binary tetrahedral group
+and write U=2 Im L and V=2 Im R for the two imaginary triples.
+The relative triples u=x^(-1) U x and v=V are octant sign triples.
+The signed half-overlap guard is u dot v=1, so u and v differ in
+exactly one sign. Set d=(u-v)/2. It is a signed coordinate unit.
+Their relative normal trajectory at angle theta in [0,pi/3] is
+
+    x^(-1) q(theta) = (1-g) + f d + g e,
+    f = 2 cos(theta) sin(theta) / sqrt(3),
+    g = 2 sin(theta)^2 / 3,
+    e = -d cross v.
+
+Indeed the original path is c^2 x+cs (U x-x V)/sqrt(3)-s^2 U x V/3.
+The identity uv=-1+2 d cross v gives the displayed coefficients.
+The vector e has two independently signed unit coordinates transverse
+to d. Conversely every such signed pair determines
+v = d cross e - d and u = d cross e + d. Conjugate u back by x to
+recover the left triple U. Therefore the guarded catalogue consists
+of exactly 24 pulses at each tetrahedral start normal.
+
+Throughout the strict interior, f>g>0, so the signed largest
+imaginary coordinate determines d and the other two signs determine
+e. This rule does not need the sample time. The scalar component
+1-g determines the sample time as well if the full normal is exact.
+At the terminal time f=g=1/2. An endpoint has three candidate gates,
+one for each possible largest-coordinate direction before the tie.
+
+At a common strict interior sample time the 24 possible points have
+sharp minimum Euclidean chord distance
+
+    D(theta) = min(2g, sqrt(2) (f-g)).
+
+Within the same largest coordinate, a transverse sign flip attains
+distance 2g. When the axes differ, matching the signs gives the
+minimum sqrt(2)(f-g) and the remaining coordinate can be identical.
+These are all cases. For an unconstrained additive Euclidean
+measurement error and a fixed sample time, unique recovery is
+guaranteed exactly for error radius below D(theta)/2. At D(theta)/2
+a midpoint of two closest points is a common corrupted report.
+
+The best common sample time solves tan(theta)=sqrt(3)/(1+sqrt(2)).
+The equality of the two possible distances follows from
+f/g=sqrt(3) cot(theta). Before their crossing, 2g rises monotonically.
+The crossing occurs after theta=pi/6, where f-g has its maximum
+since f-g=(2/3) cos(2theta-pi/3)-1/3. After the crossing the second
+distance decreases. The sharp optimum radius is 1/(3+sqrt(2)).
+
+In particular, at the first pulse where two scheduled words differ,
+their preceding full normal is common and a full signed normal
+record made strictly inside that pulse can distinguish them. A
+persistent perfectly distinguishing record means orthogonal record
+states. Tracing such a record out erases the signed interference
+even if both paths' axial histories, clocks and full terminal
+Spin(4) frame coincide. This is a statement about a record-bearing
+model. The fact that a full normal can be observed does not require
+the carrier to have made or retained such a record.
+
+Coherent readout of a native address record
+
+If each pulse instead leaves an accessible coherent record of its
+six prime exponent bits, the two complete records are bitstrings
+a,b on the same address wires. The sign masks at a slot are the
+bitwise complements of the six-bit catalogue index, so both records
+have the same XOR difference with either convention. Define the
+known difference mask d=a XOR b, and let X_d flip exactly those
+record bits. The common joint observable consisting of path X
+times X_d has record matrix element <b|X_d|a>=1. If the record
+states are the canonical computational basis states and factor
+from the remaining non-spin overlap, the previous detector's
+off-diagonal interference is recovered exactly, including after
+conditioning on the program analyzer. The operator may be measured
+as the parity of separate X measurements on the differing record
+wires. The selected setting and the two gate words determine d
+before those measurements. Record bits identical in both arms
+may be discarded. A differing bit that survives in an inaccessible
+tensor register still kills the cross term. Indeed any observable
+that is identity on that register has zero matrix element between
+the two differing basis states. This establishes the exact support
+requirement for the coherent-record model.
+
+For the words displayed above, six chronological pulses differ
+and the difference mask contains 12 marked bits of the 60 address
+wires. Thus this explicit 12-wire parity restores the cross term
+in the record-only model, attaining the support lower bound below.
+The identity setting has a=b and uses
+the ordinary path X detector. The address register in Quantum
+Geometry §38.18.4 supplies the six distinct prime toggles as
+reversible maps of bitstrings. The phase-sensitive parity requires
+coherent register access or an implementation of the indicated
+X measurements. A classical readout of FRACTRAN divisibility has
+no off-diagonal matrix element. A port admitting either the signed
+axial record alone or the coherent address readout can pass this
+specific record-compatibility check, subject to its other carrier
+and spin-preparation conditions.
+
+Twelve differing address bits are necessary for a frame-matched
+imaginary product of independent closed-slot spin gains.
+
+Every guarded address has odd parity among its six index bits. The
+products of the signs of u and v are opposite, and conjugating an
+octant triple by a tetrahedral normal preserves its sign product.
+Hence distinct addresses differ in at least two bits. If two
+equal-length closed words differ in two or more addresses, the
+total Hamming distance is at least four. If they differ in just
+one address, the common prefix gives the same start x and the
+common invertible suffix forces that pulse's two endpoints to
+be equal. The endpoint's three imaginary signs in the x frame
+are the signs of d+e. In the inverse formula v=d cross e-d,
+the sign product of v is the product of the three endpoint
+signs, independently of the coordinate axis of d. The sign
+product of u is its negative. Therefore the two possible left
+rotors have the same parity and so do the two right rotors.
+They must differ on both sides, since equality on one side
+and equality of the endpoint would determine the other rotor.
+Each side differs in two bits, giving total distance four.
+
+At every closed guarded slot the factors belong to Q8, as shown
+in Experiments #2243. A relative noncentral factor has a purely
+imaginary expectation and a central factor has real expectation.
+A nonzero imaginary product uses an odd number of noncentral
+relative factors. Equal total frame actions imply that their
+classes sum to zero in Q8/{±1}, so the counts of each of the
+three axis classes have the same parity. All three counts must
+then be odd. Each of the at least three differing closed slots
+requires four address bits. This establishes the 12-wire bound
+for the stated separate-slot model with complete literal address
+records. The exhibited schedule attains it with ten pulses.
