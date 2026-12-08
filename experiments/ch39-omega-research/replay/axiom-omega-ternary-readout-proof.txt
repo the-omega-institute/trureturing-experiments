@@ -1,0 +1,104 @@
+Signed AXIOM-Ω observations for the geometric and ternary ports
+
+Use the Book's signed quaternion AXIOM-Ω kernel
+κ(x,y)=(1+〈x,y〉)/2 on unit signed real quaternions, with ternary
+operation [x,y,z]=x conjugate(y) z. Interpret a fresh kernel trial
+as a ±1 bit of conditional mean 〈x,y〉. If the port returns the
+exact numerical kernel value, 2κ−1 gives the same real inner
+product directly.
+
+For the registered closed normal transport diag(1,U) and the
+native terminal gate diag(1,T_s), prepare the unit tangent basis
+axis e_i and compare the output with that same signed reference.
+Choosing i uniformly gives a single signed kernel bit of mean
+Tr(T_s U)/3. The native direction estimator therefore attains
+the original amplitude χ_q/(3||q||_∞) directly in the signed
+AXIOM-Ω port. The two-sided real cofactor construction supplies
+half that amplitude when the instrument instead measures basis
+probabilities. Both calculations use the same ambient normal
+transport of the actual short paths.
+
+For the ternary endpoint phase measurement in the real coordinate
+model, use the fixed pure-left words and coordinate probes of
+native-composite-coordinate-port-proof.txt. Conditional on one
+complete hidden ternary gate H and the chosen initial basis seed,
+let x be the resulting signed unit coordinate output after the
+known postword. Let λ_j∈{−1,1} be the fixed signs assigned to
+the four output coordinates by the diagonal endpoint observable.
+The basis-measurement bit in that proof has conditional mean
+
+    m(x) = sum_j λ_j 〈x,e_j〉².
+
+This mean has an exact signed-kernel implementation. Choose j
+uniformly and take two fresh independent signed kernel trials
+B_1,B_2 against e_j for the same output x. Respond with
+4 λ_j B_1 B_2. Conditional on j and x, the mean of their product
+is 〈x,e_j〉², so averaging over j gives m(x). The implementation
+has absolute output bound 4. Its second moment is exactly 16.
+This adds a fixed factor to the variance of the weighted ternary
+phase estimator. It preserves its conditional mean at each
+retained zero, all offset filters, and the Landau normalization.
+
+The bound 4 is optimal for two signed comparisons that reproduce
+m(x) on every unit x. Allow independent private randomness and an
+adaptive reference for the second comparison. For fixed private
+randomness use unit reference v first and w_b second after the
+first bit b. If the final output is bounded by M, its expectation
+at that branch has form a_b+c_b〈w_b,x〉 with |c_b|≤M.
+The quadratic part of the full mean is x^T A x with A the
+symmetric part of v(c_+ w_+−c_- w_-)^T/2. Each symmetric part of
+a unit rank-one product has nuclear norm at most one, so
+||A||_*≤M. Averaging private randomness preserves this bound.
+Eliminating the odd linear contribution by pairing x with −x
+shows that exactness on the unit sphere requires A=diag(λ)−aI
+for some scalar a. There are two positive and two negative
+diagonal signs, hence ||A||_*=2|1−a|+2|1+a|≥4.
+The uniform-coordinate construction attains the lower bound.
+The second reference may adapt, and the unit output x must be
+the same in both comparisons.
+
+The signed-kernel trials need the same calibrated output, either
+from a reproducible held composite word and preparation or from
+two independent probe shots accessing that same output. A fresh
+different hidden word at the same zero generally gives a product
+of different conditional means. When the instrument instead
+returns an exact numerical κ, compute (2κ−1)² from one coordinate
+setting, so a single numerical access gives the desired squared
+term. The conditions are therefore stated at the access level.
+Chapter 15 already specifies an ideal two-call access model that
+constructs and retains one ternary word before probing it. Its
+shared-ordinate variant supplies independent offsets conditional on
+one mark. Using both premises together keeps the three sampled
+addresses fixed within the two comparisons and redraws the whole
+packet only between trials.
+
+There is an algebraic obstruction for one binary signed comparison
+on a single composite output. Under fixed known preparation and
+postword, its mean is affine in the real matrix of the composite
+gate. This persists for a fixed bounded score depending on the
+recorded offsets, the setting, and the final binary result.
+Each literal bilateral gate H_{α,β} expands linearly in each
+trigram's sign coordinates, because each of its two quaternion
+factors does. An adjoint keeps that degree. Thus across the three
+constituents of the composite, every sign monomial in the mean
+uses at most one bit on each trigram per slot.
+
+After conditioning on the sampled offsets, any one prime that
+appears in a term only once has odd phase dependence under
+θ_p↦θ_p+π. If it never appears, the term is constant in θ_p.
+For a nonzero target Fourier coefficient of even exponent on
+that prime it must therefore appear at least twice. Two positive
+even exponents on one side already require four occurrences in
+three slots. Their target Fourier coefficient vanishes for
+every such one-binary-comparison estimator, even when it has
+all three recorded offsets. The offset weights are independent
+of the phases except through the binary comparison. Bounded
+output gives a continuous phase response by the shared-offset
+coupling, so density of the fixed-prime RH zero phase vectors
+extends the obstruction to exact means on all those marks.
+
+Thus a signed geometry probe can use one AXIOM-Ω trial, and
+the one-basis-measurement real ternary construction can be
+reproduced using two signed trials on a stable composite output.
+This states exactly where the squared observation and the held
+word enter the arithmetic–geometric comparison.
