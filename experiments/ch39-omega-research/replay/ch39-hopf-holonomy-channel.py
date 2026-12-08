@@ -1,5 +1,6 @@
 """Exact rational witnesses for descent and phase averaging of spherical holonomy."""
 from fractions import Fraction as Q
+from itertools import product
 from pathlib import Path
 from random import Random
 from runpy import run_path
@@ -457,7 +458,99 @@ def certify_werner_pair(c, skew, length):
     )
 
 
+def certify_fixed_replacement_channel():
+    """Replay raw Bell and Pauli readouts of one fixed replacement per visibility."""
+    identity = ((1, 0), (0, 1))
+    x = ((0, 1), (1, 0))
+    y = ((0, -1j), (1j, 0))
+    z = ((1, 0), (0, -1))
+    axes = (x, y, z)
+
+    def tensor(left, right):
+        return [[left[i][k] * right[j][l] for k, l in product(range(2), repeat=2)]
+                for i, j in product(range(2), repeat=2)]
+
+    def matrix_sum(*terms):
+        size = len(terms[0][1])
+        return [[sum(scale * matrix[i][j] for scale, matrix in terms) for j in range(size)]
+                for i in range(size)]
+
+    def trace(matrix):
+        return sum(row[i] for i, row in enumerate(matrix))
+
+    identity_pair = tensor(identity, identity)
+    diagonal = tuple(tensor(axis, axis) for axis in axes)
+    cycle = ((x, y), (y, z), (z, x))
+    observed = tuple(tensor(left, right) for left, right in cycle)
+    a, b, c = observed
+    assert matmul(a, b) == matmul(b, a) == matrix_sum((-1, c))
+    pure = matrix_sum((1, identity_pair), (1, a), (1, b), (-1, c))
+    assert pure == [[pure[j][i].conjugate() for j in range(4)] for i in range(4)]
+    assert trace(pure) == 4 and matmul(pure, pure) == matrix_sum((4, pure))
+
+    # Unit trace preparations and projector effects are represented by 4 times their matrices.
+    signed = tuple(product((1, -1), repeat=2))
+
+    def product_preparation(left, right, left_sign, right_sign):
+        return tensor(matrix_sum((1, identity), (left_sign, left)),
+                      matrix_sum((1, identity), (right_sign, right)))
+
+    bell = {
+        (s, t): matrix_sum((1, identity_pair), (s, diagonal[0]), (t, diagonal[1]),
+                          (-s * t, diagonal[2]))
+        for s, t in signed
+    }
+    assert all(trace(effect) == 4 and matmul(effect, effect) == matrix_sum((4, effect))
+               for effect in bell.values())
+    assert matrix_sum(*((1, effect) for effect in bell.values())) == matrix_sum((4, identity_pair))
+    singlet = bell[(-1, -1)]
+    preparations = tuple(product_preparation(left, right, s, t)
+                         for left, right in product(axes, repeat=2) for s, t in signed)
+    assert all(trace(preparation) == 4 for preparation in (singlet, *preparations))
+    local = tuple(tensor(axis, identity) for axis in axes) + tuple(tensor(identity, axis) for axis in axes)
+    visibilities = (Q(0), Q(1, 4), Q(1, 3), Q(1, 2), Q(1))
+
+    for visibility in visibilities:
+        denominator = visibility.denominator
+        numerator = visibility.numerator
+        replacement = matrix_sum((numerator, pure), (denominator - numerator, identity_pair))
+
+        def expectation(preparation, observable):
+            output = matrix_sum((trace(preparation), replacement))
+            value = trace(matmul(output, observable))
+            # Complex components stay Gaussian integers of small magnitude until this division.
+            assert value.imag == 0 and value.real == int(value.real)
+            return Q(int(value.real), 16 * denominator)
+
+        assert all(expectation(preparation, axis) == 0
+                   for preparation in (singlet, *preparations) for axis in local)
+        probabilities = tuple(expectation(singlet, effect) / 4 for effect in bell.values())
+        assert probabilities == (Q(1, 4),) * 4
+
+        readings, balanced_readings = [], []
+        for (left, right), observable in zip(cycle, observed):
+            raw = tuple(expectation(product_preparation(left, right, s, t), observable)
+                        for s, t in signed)
+            assert raw == (raw[0],) * 4
+            balanced_readings.append(sum(s * t * mean for (s, t), mean in zip(signed, raw)) / 4)
+            readings.append(raw[0])
+        assert readings == [visibility, visibility, -visibility]
+        assert balanced_readings == [0, 0, 0]
+        slack = min(1 + sum(sign * mean for sign, mean in zip(pattern, readings))
+                    for pattern in PAULI_SIGNS)
+        assert (slack >= 0) == (visibility <= Q(1, 3))
+        assert max(0, -slack / 3) == max(0, visibility - Q(1, 3))
+
+    print("fixed replacement channel: uniform operational marginals, "
+          f"raw Bell probabilities {', '.join(map(str, probabilities))}, "
+          f"positive-input readings {', '.join(map(str, readings))}, "
+          f"balanced signed readings {', '.join(map(str, balanced_readings))}")
+    print(f"fixed replacement visibility: {len(visibilities)} exact controls, compatible through 1/3, "
+          "sharp coordinatewise tolerance max(0, v - 1/3)")
+
+
 def main():
+    certify_fixed_replacement_channel()
     certify_signed_rotor_controls()
     certify_independent_purity()
     certify_skew_phase_channel()
