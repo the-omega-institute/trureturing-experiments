@@ -1,0 +1,25 @@
+Exact conditional Landau calibration for a drifting short-arc chord signal
+
+Use the coherent echo and auxiliary prime-phase cycle of orthogonal-short-arc-coherent-landau-echo-proof.txt. After orienting the chord, let H be its conditional normalized trace on a retained mark and its repeatable frame history. The chord-preserving drift bound supplies a known number c>0 with c<=H<=1. It does not require H to be common across marks or repeated histories. Assume a reference trial with the encoded phase copy omitted supplies a fresh binary outcome X of conditional mean H. A trial with the phase-copy cycle supplies a fresh binary outcome Y of conditional mean H b/2, with b either Re z or Im z by the chosen path quadrature and z=e^(i gamma log m). All trials for a particular estimator reproduce that same mark and frame history. Their output randomness is independent conditional on the mark and history. If the source label is inaccessible, this conditioning is the stipulated ability to repeat the same preparation, not access to gamma.
+
+Set V=1-c X. Since c<=1, this is nonnegative, and the conditional moments satisfy
+
+    E V=1-c H,     E V²=1-2cH+c²<=1-c².
+
+Put r=1-c²/2 and draw an independent nonnegative integer K with probability (1-r)r^K. Use K fresh reference shots and form the random calibration
+
+    A = c product_(j=1)^K V_j / ((1-r) r^K).
+
+The empty product is one. Averaging over K gives E A=c sum_{k>=0}(1-cH)^k=1/H. Its second moment is at most
+
+    [c²/(1-r)] sum_{k>=0}[(1-c²)/r]^k <= 4/c².
+
+The expected number of reference shots r/(1-r) is at most 2/c². Multiply an independent phase trial by 2A. The resulting estimator 2AY has exact conditional mean b and conditional second moment at most 16/c². This supplies the correct height-normalized Landau mean even when H varies with the zero and frame history. It uses one supplied prime-phase copy per quadrature sample. Its geometric query cost per reference or phase trial is the echo cost. With c fixed by the short route shape, the extra expected reference budget is independent of the scale t.
+
+There is a deterministically capped variant for a fixed-height run. With K reference shots use
+
+    A_K=c sum_{k=0}^K product_(j=1)^k V_j.
+
+Its conditional mean is [1-(1-cH)^(K+1)]/H, so the absolute conditional bias of 2A_K Y is at most (1-c²)^(K+1). Its second moment satisfies the same bound 4/c²: take an independent geometric K' in the exact construction and keep only its event K'<=K. The expectation over K' conditional on the full reference outcomes up to K gives A_K, and conditional Jensen bounds its second moment by the geometric estimator's second moment. The database of positive ordinates counted with multiplicity gives height normalization B_T=2 pi N(T)/T=O(log T). The normalized extra bias is at most B_T(1-c²)^(K+1), so K growing as a sufficiently large constant times c^(-2) log log T makes it tend to zero. A positive fixed lower bound c for the amplified trace is the reason this calibration has no short-scale singularity.
+
+This argument calibrates the conditional signed amplitude. It uses repeated references with the same conditional geometry, normalized phase copies and the matched signed path comparison. If two repeats have untracked changes in the amplitude H, the conditional product identity is unavailable and the result does not assign them a common denominator.

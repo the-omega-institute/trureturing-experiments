@@ -12,6 +12,8 @@
 
 大纤维速率上限下，匹配双钟与带符号终点的最小平面速率比偏差具有尖锐常数。精确回返的谱作用量亏差为 $c/T$ 时，最坏相位误差趋于 $2\sin(\min(c,2\pi)/4)$。相干回返的 Cayley 程序给出与联合精度匹配的副本界。 [速率比常数](replay/s-arc-sharp-speed-ratio-cap-replay.py) · [谱作用量过渡](replay/s-arc-spectral-action-critical-window-proof.txt) · [相干程序精度](replay/s-arc-cayley-copy-precision-proof.txt)。
 
+带标记驱动的两次脉冲和原生坐标半转精确实现平衡纯化相位。标量线反射交换左右乘子，使左乘相干选通可以复用。四维实端口的秩三相位误差和可读高度有限排程的阈下误差有尖锐公式。 [半转编译](replay/s-arc-native-balanced-mask-proof.txt) · [整数与有理数复算](replay/s-arc-native-balanced-mask-replay.py) · [实端口误差](replay/s-arc-native-real-port-sharp-error-proof.txt) · [有限排程](replay/s-arc-spectral-menu-exact-return-proof.txt)。
+
 在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
 
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。
@@ -2438,4 +2440,12 @@ python3 ch39-heldout-schur-threshold.py
 - [分段原生程序循环](replay/native-staged-prime-phase-copy-proof.txt)
 - [Cayley 相干查询制备门槛](replay/native-coherent-cayley-query-preparation-proof.txt)
 
-带标记驱动的两次脉冲和原生坐标半转精确实现平衡纯化相位。标量线反射交换左右乘子，使左乘相干选通可以复用。四维实端口的秩三相位误差和可读高度有限排程的阈下误差有尖锐公式。 [半转编译](replay/s-arc-native-balanced-mask-proof.txt) · [整数与有理数复算](replay/s-arc-native-balanced-mask-replay.py) · [实端口误差](replay/s-arc-native-real-port-sharp-error-proof.txt) · [有限排程](replay/s-arc-spectral-menu-exact-return-proof.txt)。
+## 一次与两次正交短弧的相干读出
+
+在两条等时的逆 Gauss 短路径上，实际伴随可抵消每次回波共有的右因子。保持有向弦的框架漂移允许把二阶带符号信号放大到常数量级。Bell 对的迹读出与地址 30030 的素数相位副本相乘，给出复 Landau 重叠。两路须能受相干控制，并共享定时的有向弦参考。若参考试验可复现相位试验的条件振幅，随机截断允许在振幅逐标记漂移时作无偏校准。
+
+- [相干回波与两个下界](replay/orthogonal-short-arc-coherent-landau-echo-proof.txt)
+- [条件校准与截断误差](replay/orthogonal-echo-conditional-landau-calibration-proof.txt)
+- [四元数与条件校准复算](replay/orthogonal-short-arc-landau-replay.py)
+
+在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`，需要 SymPy。
