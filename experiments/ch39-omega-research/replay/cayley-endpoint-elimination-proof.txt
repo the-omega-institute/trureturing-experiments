@@ -1,0 +1,220 @@
+Coherent endpoint elimination for exact finite Cayley-catalogue return
+
+Verdict: PROPOSE. Research theorem, not a Lean formalization or a physical
+port certificate. Books pin 6cdff88945abbe09782cfb9d85e75600bdda93d1;
+library pin 74a0c45bb9bd9dc73ec99192229b6ad4beba87bb.
+
+THEOREM (finite catalogue, full returned program).
+Let theta_1<...<theta_M be specified distinct real angles with
+theta_M-theta_1<=pi. Let z_1,...,z_M be any specified unit complex numbers.
+The unknown mark j is accessible only through ordinary calls to
+V_theta=diag(1,exp(i theta)); all other gates are fixed independently of j.
+Allow arbitrary finite mark-independent coherent gates, fresh pure ancillas,
+and retention of every workspace and record. Define
+
+  m(i,j)=ceil(pi/(theta_j-theta_i)) for i<j,
+  F(i,i)=0,
+  F(i,j)=m(i,j)+max(F(i+1,j),F(i,j-1)).                    (1)
+
+There is a preparation with at most N=F(1,M) ordinary queries, producing
+normalized pure states v_j, and a fixed unitary W, using no more queries,
+such that W v_j=z_j v_j exactly on the ENTIRE prepared system. In fact the
+preparation identifies every distinct input angle coherently, even if some
+target scalars coincide. Thus it works on arbitrary coherent superpositions
+of catalogue occurrences, with the same occurrence preserved.
+
+Put d_r=min_i(theta_(i+r-1)-theta_i), for 2<=r<=M, and let
+delta=min_i(theta_(i+1)-theta_i)>0. Then
+
+  N <= sum_(r=2)^M ceil(pi/d_r)
+    <= sum_(k=1)^(M-1) ceil(pi/(k delta))
+    <= (pi/delta) H_(M-1)+(M-1).                          (2)
+
+For M=1 set N=0 and the empty sum to zero. This is an upper bound, not a
+claim that endpoint elimination is globally optimal. It may be combined
+with the supplied pair-product bound by taking the smaller construction.
+
+1. A two-mark block, including an explicit normalized envelope.
+
+For separation 0<Delta<pi, let m=ceil(pi/Delta), alpha=(m-1)Delta,
+beta=m Delta. Then 0<alpha<pi and pi<=beta<pi+Delta<2pi. Set
+
+  D=sin(Delta)-sin(beta)+sin(alpha)>0,
+  p_0=sin(Delta)/D,
+  p_(m-1)=-sin(beta)/D,
+  p_m=sin(alpha)/D.
+
+All three coefficients are nonnegative and sum to one. The identity
+
+  sin(Delta)-sin(beta) exp(i alpha)+sin(alpha) exp(i beta)=0
+
+follows by taking real and imaginary parts and using beta-alpha=Delta.
+Consequently Q(X)=p_0+p_(m-1)X^(m-1)+p_m X^m vanishes at exp(i Delta)
+and its conjugate. For Delta=pi take m=1 and Q=(1+X)/2 instead.
+If beta=pi the formula already reduces to (1+X^m)/2.
+
+Prepare the known envelope sum_k sqrt(p_k)|k>. For slots s=1,...,m,
+reversibly compute [k>=s] into a fresh query bit initialized to zero,
+call ordinary V_theta on that bit, then erase the predicate. The bit
+returns to zero and the envelope becomes
+
+  u(theta)=sum_k sqrt(p_k) exp(i k theta)|k>.
+
+No controlled version of the unknown gate and no coherent choice between
+V and V^{-1} is needed. For the two endpoints a<b,
+<u(theta_a),u(theta_b)>=Q(exp(i(theta_b-theta_a)))=0.
+This is the supplied exact two-mark construction with a sparse explicit
+choice of its convex coefficients; its query count m is reused.
+
+2. Coherent elimination, with no discarded branch.
+
+Suppose the coherent history says the candidate interval is [a,b], and
+the actual catalogue mark lies in it. Prepare a FRESH two-mark block for
+theta_a,theta_b. Let P=|u(theta_a)><u(theta_a)| on that block. Apply the
+fixed unitary on block and a zero record bit
+
+  U=P tensor I+(I-P) tensor X.
+
+It is unitary because P and I-P are orthogonal projections. Its action is
+  u tensor |0> -> P u tensor |0>+(I-P)u tensor |1>.
+Retain the block and bit. If the actual mark is a, only record 0 occurs;
+if it is b, only record 1 occurs. For any interior mark both may occur.
+Compute the next interval reversibly into fresh workspace: record 0
+changes [a,b] to [a,b-1], and record 1 changes it to [a+1,b]. Do not erase
+the old interval or history. Every nonzero component still contains the
+actual mark. The update depends on the known candidate interval and the
+coherent record, never on an external occurrence label.
+
+Repeat until one candidate remains. Induction on interval length proves
+that the final label is exactly the actual j in EVERY nonzero component.
+Thus the complete pure output has the form |j>_L tensor |chi_j>, where
+chi_j contains every old block, history, work bit and padding system. All
+those systems are retained; no measurement, postselection, reset of an
+unknown state, or partial trace is used.
+
+3. A single fixed query schedule and its cost.
+
+There are M-1 elimination stages, but the cost of a two-mark block may
+depend on the coherent history. Equation (1) is the maximum sum of block
+costs along any history. Such a finite decision tree can be compiled into
+N fixed query slots: keep a reversible branch-local counter. Between
+slots, fixed controlled gates initialize the next fresh block, compute
+predicates, perform a completed block's record unitary, and advance its
+interval. In a query slot each history uses its next forward call on a
+common query bit; finished histories put that bit in |0>. Every scheduled
+call is the same ordinary V_theta, so these controlled fixed operations
+do not assume a controlled unknown oracle. All history/counter updates
+retain their inputs. N slots suffice by the maximum-path definition.
+
+Alternatively, pad each interval-size-r stage to ceil(pi/d_r) calls,
+with idle calls on |0>. This gives the first bound of (2) without any
+asynchronous scheduling. Every r-interval has span at least d_r, and
+d_r>=(r-1)delta. Monotonicity of ceiling gives the second bound. Finally
+ceil(x)<=x+1 and summation give the harmonic bound. These are worst-case
+budgets for a coherent preparation, not expected stopping costs.
+
+4. Exact returned-state comparison and collisions.
+
+Let W=(sum_j z_j |j><j|_L) tensor I on all retained systems. It is a fixed
+unitary and Wv_j=z_j v_j. If the reference arm returns v_j and the other
+arm applies W, their full joint outputs differ by exactly z_j. For a
+coherent occurrence state sum_j c_j |j>_O, preparation gives
+sum_j c_j |j>_O v_j and W gives sum_j c_j z_j |j>_O v_j. This is an exact
+statement on the full system, and not just an attenuated overlap or a
+classical identification success probability. The program is returned
+relative to the prepared reference; it is not asserted to be the original
+blank input. This is precisely the supplied returned-program model.
+
+Multiplicities of an identical zero height need not and cannot be
+identified by the Cayley oracle: merge them for preparation, retain their
+occurrence register, and assign their common target exp(i h gamma).
+Distinct heights with equal target phases may still be identified; this
+upper bound does not assume target-phase noncollision.
+
+For comparison, any exact-return preparation in the supplied fixed-sign
+query-slot model has the known pair lower bound
+  n>=max_(z_i!=z_j) ceil(pi/dist_circle(theta_i,theta_j)).
+It also has n>=R-1 for R distinct target scalars. Here is a proof of the
+latter statement, not an optimality assertion: put X=exp(i theta).
+After globally rephasing each inverse-query slot by X, every allowed
+slot has matrix entries of degree at most one in X (including a fixed
+control of a single sign). Fixed interleaved gates preserve degree, so
+the final vector, up to an overall phase, is sum_(k=0)^n X^k a_k with
+fixed vectors a_k. Its span has dimension at most n+1. Exact return
+requires vectors carrying different z's to be orthogonal, by preservation
+of their inner product under W. Choose one vector per scalar to get
+R<=n+1. Free coherent direct sums of V and V^{-1} in a single slot would
+change this degree argument and are not granted by the cited interface.
+For the narrow Cayley windows the existing spacing lower bound is often
+stronger; no new matching general multi-mark lower bound is claimed.
+
+5. Actual zero windows, signs, clocks and remaining physical premise.
+
+For distinct positive heights Gamma<=gamma_1<...<gamma_M<=T set
+theta(gamma)=2 arctan(1/(2 gamma)). These angles occur in reverse height
+order, all in (0,pi), so the theorem applies after reversing the list.
+For a<b,
+  theta(a)-theta(b)=2 arctan(2(b-a)/(1+4ab)),
+  theta'(gamma)=-4/(1+4 gamma^2).
+Both signs are explicit. If eta is the smallest adjacent distinct-height
+gap, then delta>=4 eta/(1+4T^2), so
+
+  N <= [pi(1+4T^2)/(4 eta)] H_(M-1)+(M-1).               (3)
+
+This bound requires the ACTUAL finite catalogue or certified separation
+bounds. RH and zero counting alone are not substituted for eta. No
+simplicity hypothesis, uniform lower zero-gap theorem, target phase
+noncollision, or spectral inverse/coercivity assumption is used. Negative
+heights use conjugated Cayley phases and the signed target exp(i h gamma),
+not an even cosine replacement. A joint signed catalogue in an arc of
+length <=pi is covered by the same theorem; otherwise the present short-
+arc statement must not be applied without a new construction.
+
+The finite quantum theorem is unconditional for any specified catalogue.
+Classical RH is only the cited source's input for identifying its Cayley
+phases with actual unit-modulus zero phases. The cutoff-dependent gates
+use the known catalogue, not its unknown current label. Exact fixed gates
+containing these real constants are allowed mathematically; certified
+approximate native synthesis is a separate resource question.
+
+The balanced timing proof counts supplied balanced exposure pulses and
+fixed calibrations. It does NOT give the duration of this many-query
+preparation, candidate-controlled envelope gates, or W's coherent
+purifier coupling. The original 3 pi a duration and equal-clock S-arc
+guarantees therefore do not follow from (1)-(3). To insert this W in the
+pinned one-return controller requires its controlled action on each
+specified purifier line, with measured fixed-gate/query durations and
+the same returned-state restrictions. Its signed target parameter is h;
+if a particular physical crossed readout doubles its programmed frequency,
+that program parameter must be halved as specified by that readout's
+separate calibration. No frequency or time normalization is changed here.
+
+REUSE, VERIFICATION AND SCOPE.
+The two-mark query count and threshold-predicate preparation are reused
+from native-finite-cayley-query-exact-proof.txt and
+native-coherent-cayley-query-preparation-proof.txt. The full returned-state
+criterion comes from native-coherent-phase-program-proof.txt. The new step
+is ordered coherent endpoint elimination, its recurrence, and harmonic
+multi-mark budget. General coherent pair elimination is a standard finite
+unitary-discrimination idea; no literature-wide novelty is claimed.
+
+Pinned book appendix-g-finite-li-phase-access.md, lines 167-176, separates
+ordinary phase queries, copies and unsupported controlled-sign access.
+Pinned appendix-g-s-arc-guarded-phase-return.md, lines 116-122, requires
+supplied controlled spectral operations for its signed/equal-clock
+controller. These premises are preserved rather than inferred from RH.
+The pinned library CoherentCopyCorrelationTax.copyIsometry_star_mul and
+coherentCopyState_correlated_entry support the reusable coherent-record
+principle. They do not formalize the query bound here. The checked
+GramIsometryExtension theorem is real-linear and is NOT cited as a complex
+unitary implementation. Targeted library searches also found two-query
+and three-query phase-channel discrimination results; this theorem makes
+no claim that those dephasing-channel models give this noiseless oracle.
+
+cayley-endpoint-elimination-replay.py uses rational arithmetic in Q[X]/(X^8-X^4+1),
+with X a primitive 24th root, to check the full coherent decision tree for
+four equally spaced test angles, normalized programs, exact orthogonal
+supports, all retained histories, and exact full-program phase return.
+The endpoint budget is 22 versus 52 for the supplied all-pairs product;
+the pair lower bound is 12. This is an exact synthetic replay, NOT an
+actual-RH-zero numerical certificate and NOT a proof of optimality.
