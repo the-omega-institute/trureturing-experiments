@@ -1,0 +1,39 @@
+Pointwise dual-clock matching with an independently scheduled outer speed
+
+Keep the actual unit S arc and outer semicircle, the two Berger clocks, and the ratio k²=3. Allow the planes' instantaneous speeds to differ while the paths start and finish at the same coordinate times. There exist continuous fibre rates with endpoint rest, pointwise equal proper-time histories on both clocks, and exactly equal signed final lifts. The ratio of the outer and S planar speeds can be made uniformly as close to one as prescribed. The common absolute time scale can be chosen slow enough for both lifts to remain timelike.
+
+Write C=sin²(s)/(1+cos²(s)), B=1−C², H=(1+C)²/4 and sigma for the S side sign, with 0≤s≤pi the S-arm arclength. For a proposed S fibre rate w define
+
+    Q=Cw+sigma B/2,
+    r=H+3Q²,
+    K=w²+H/4−Q²/4.
+
+Keeping the computed S arclength s as the input, define the outer arclength by o'(s)=sqrt(r). Choose its fibre rate w_O(o(s))=−sqrt(K/r). The exact equations for the two clock readings then are
+
+    H+3w² = r(1/4+3w_O²),
+    H+w²+2Q² = r(3/4+w_O²).
+
+Thus both clock histories agree whenever the outer arclength completes the right interval. The squared rates are well-defined. In fact r≥1/4, and the minimum of K over w is
+
+    H/4−B²/[4(4−C²)].
+
+Its sign for C>0 follows from H(4−C²)−B²=(1+C)² C(2−5C/4)>0. At either endpoint where C=0, K=w² and r=1. Therefore endpoint rest for w gives endpoint rest for w_O as well. The two remaining integral constraints are
+
+    L(w)=integral_0^pi sqrt(r) ds = pi,
+    J(w)=integral_0^pi (w+sqrt(K)) ds = pi/2.
+
+The second exactly cancels the signed horizontal endpoint difference.
+
+Begin with the bounded equal-planar-speed solution
+
+    w_eq=sigma [sqrt((1−H)/3)−B/2]/C
+
+from s-arc-outer-dual-clock-obstruction-proof.txt. It extends continuously through the seam and endpoints, has r=1 everywhere, and J(w_eq)≤13pi/30. Multiply it by a continuous cutoff which is zero at the endpoints and one away from arbitrarily small end intervals. This gives a reference w_0 with endpoint rest, with L(w_0) arbitrarily close to pi and J(w_0) still strictly below pi/2. The change is bounded and supported on intervals of vanishing length. Moreover the corresponding r remains uniformly close to one, because C is small there.
+
+Choose a fixed nonnegative continuous bump b supported in a closed interval strictly inside the first half where Q_eq is strictly positive. The derivative of L(w_0+v b) at v=0 is the integral of 3 C Q_eq b / sqrt(r_eq), and is strictly positive. It stays bounded below on a fixed small interval of v values, and on that support the cutoff has left w_eq intact. Independently choose a nonnegative endpoint bump p_l of integral one, supported in the first end interval of length l and vanishing at its ends. It can be taken with supremum O(1/l). Choose it disjoint from b.
+
+For 0≤A≤pi consider w=w_0+A p_l+v b. Since the derivative of sqrt(H+3Q²) with respect to Q has modulus at most sqrt(3), the first bump changes L by at most sqrt(3) A sup_support C=O(l²) uniformly in A. It also changes Q pointwise by O(l), so the resulting r stays uniformly close to one. Taking the end intervals and l sufficiently small, the strict derivative in v gives a unique small continuous selection v(A) with L(w)=pi. The size of v(A) tends uniformly to zero. This uses only the fixed interior supported correction, disjoint from p_l.
+
+The function J is continuous in A. At A=0 it remains strictly below pi/2. At A=pi the positive endpoint bump increases integral w by pi and can decrease integral sqrt(K) on its support by at most the vanishing integral of the original sqrt(K) there. The interior correction changes J by a uniformly vanishing amount as the cutoffs shrink. Since J(w_eq)≥0, the value at A=pi is strictly above pi/2. The intermediate value theorem gives a profile satisfying both constraints exactly.
+
+For that profile set s(t)=v_0 t and o(t)=o(s(t)). Then both reach arclength pi at the same elapsed time and the two spatial speed pairs are pointwise equal. The profile is bounded for a fixed choice of the endpoint bump, so sufficiently small v_0 ensures that all speeds are subluminal. The exact terminal fibre phase and endpoint rest follow from the integral and endpoint equations. The bound on r gives the stated uniform closeness of the planar speed ratio. The construction uses adjustable relative rates. It does not assert a fixed common planar speed or a bound on the required fibre slew as the ratio tolerance tends to zero.
