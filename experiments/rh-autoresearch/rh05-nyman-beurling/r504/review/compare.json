@@ -1,0 +1,13 @@
+{
+  "independent_parent_source": "r502/review/parent.json",
+  "new_parent_acquisition": false,
+  "envelope_crosschecks": {
+    "log10_Astar": "[3950.99498831030965464417222152 +/- 8.92e-27]",
+    "log10_negative_log_separation_bound": "[3987.71862132240683308689932575 +/- 5.02e-27]",
+    "log10_negative_log_rotation_bound": "[3987.76880046055823468301818960 +/- 4.97e-27]",
+    "rotation_over_cusp_exponent": "[1.1224813608766100698543483 +/- 4.80e-26]"
+  },
+  "rotation_strictly_stronger": true,
+  "new_uniqueness_claim": false,
+  "not_lean_verified": true
+}
