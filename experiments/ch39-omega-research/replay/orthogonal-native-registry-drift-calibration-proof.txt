@@ -1,0 +1,421 @@
+Sharp calibration and drift bounds for the waist prime readouts
+
+Use the registered static-waist angle for the six sign bits
+σ_j=1−2e_j indexed from the least significant bit. Put
+w_j=2^j and p_j=(13,11,7,5,3,2). The nominal register
+angles are −δ sum_j w_j σ_j. The RH-normalized retained
+zero law has
+
+    P_T(s)=64⁻¹[1−(2a_T/π)sum_j c_j σ_j]+O(e_T),
+
+where c_j=log(p_j)/sqrt(p_j), a_T is asymptotic to 1/log T,
+and e_T=o(a_T). The finite address estimates below do not
+require this expansion unless an RH signal scale is stated.
+
+Retuning to the calibrated slot magnitudes
+
+Suppose each actual unsigned slot angle g_j>0 is fixed
+across addresses and available to the detector. The inverse
+register uses the actual angles with reversed signs and
+order. The registered angle becomes φ_s=−sum_j g_j σ_j.
+The four physical clocks remain matched, since every
+register slot continues to have the same unsigned angle
+in both arms and at each address.
+
+Use harmonic frequency λ_j=π/(2g_j). Under fair independent
+bits, the sine at frequency λ_j has zero mean and pairs
+with σ_k with coefficient
+
+    −sin(λ_j g_k) prod_(l≠k) cos(λ_j g_l).
+
+The factor cos(λ_j g_j)=0 kills the coefficient at k≠j.
+At k=j the coefficient has magnitude
+
+    D_j=abs(prod_(l≠j) cos(π g_l/(2g_j))).
+
+The signed expectations under the RH law therefore recover
+the same six prime terms after division by the known
+diagonal responses, provided each D_j is nonzero.
+
+Consider uniform slot-relative uncertainty
+
+    abs(g_j/(δ w_j)−1) ≤ ε,    0≤ε<1.
+
+For l>j the argument in D_j has nominal value π·2^(l−j−1).
+Its upward relative change is at most 2ε/(1−ε), and its
+downward change is at most 2ε/(1+ε). The largest nominal
+multiple is 16π. The first zero above that multiple occurs
+at the ratio 33/32. For l<j the largest nominal argument
+is π/4, and the zero above it requires a factor at least
+two. Thus all six fundamental retuned harmonics are
+nonvanishing uniformly for ε<1/65. At ε=1/65 the choices
+g_0=δ(1−ε) and g_5=32δ(1+ε) give g_5/g_0=33, and
+the bit-zero diagonal factor vanishes. This establishes
+the exact universal boundary for fundamental retuning.
+
+The same example kills every odd multiple of the
+retuned frequency for bit zero. It can defeat any
+single sine frequency that isolates bit zero. Choose
+another allowed magnitude, say g_1, with irrational
+ratio to g_5. Nonzero bit-zero response requires all
+other cosine factors nonzero. All cross coefficients
+can then vanish only if cos(λ g_0)=0 or all other
+sines vanish. The odd ratio blocks the first option
+and the two incommensurate magnitudes block the second.
+
+There is a quantitative response margin. Set
+q=32π ε/(1−ε) for ε<1/65. At most one factor for any
+j can have deviation as large as q from a positive
+integer multiple of π. The other l>j factors have
+deviation at most π/4, and the l<j angles stay below
+π/3. Thus min_j D_j ≥ 2⁻⁵ cos q. Choosing the extreme
+g_0 and g_5 gives D_0≤cos q, so the worst conditioning
+has linear order in 1−65ε near the boundary.
+For ε≤1/256 a stronger uniform bound is D_j>1/2.
+For the lower-index product the sum of angular errors
+is at most π/255, so its change is at most π/255 as
+all cosine magnitudes are at most one. Its nominal
+value is at least 2/π. For the higher-index product,
+cosine losses are at most half the squared changes.
+Their sum is at most (π/255)²(4+16+64+256+1024)/2.
+Multiplying the two bounds gives the stated margin.
+
+The different threshold for the full angle code
+
+For two different addresses let j be their highest
+differing bit. The angle separation on the real
+register is at least
+
+    2(g_j−sum_(l<j) g_l) ≥ 2δ[1−(2^(j+1)−1)ε].
+
+Hence all angles remain distinct for ε<1/63. They
+remain within the common unwrapped range of the
+compiled register. At ε=1/63 take g_5 at its lower
+limit and all five smaller magnitudes at their upper
+limits. Then g_5 equals their sum and addresses 31
+and 32 coincide. This is the sharp collision threshold
+even when the detector knows all calibrated gains.
+
+If an additional unwrapped angular error has magnitude
+at most η, exact decoding at all addresses and
+calibrations is guaranteed when
+η<δ(1−63ε). Nearest nominal address already suffices:
+the total angle error from both sources is at most
+63δε+η and the nominal gap is 2δ. For the sharp
+lower bound, use the two neighboring addresses at
+the extreme calibration just described. Their
+minimal gap is 2δ(1−63ε), and their midpoint is
+compatible with either address at or above that
+error. The calibrated angle code can therefore
+remain injective after the fundamental harmonic
+scheme loses a prime response.
+
+Joint identification with six sine frequencies
+
+The six first-order coefficients are identifiable by
+some six calibrated sine frequencies exactly when the
+six positive angles g_j are distinct. This refers to
+identification of the coefficients as independent
+parameters in the first-order address expansion.
+Equal magnitudes make two response columns identical
+at every frequency. Equivalently, interchange of their
+two sign bits leaves every physical register angle
+unchanged.
+
+For distinct angles, put z_j=g_j/δ and t=λδ. In a
+neighborhood of t=0 the jth response column is
+
+    [prod_l cos(t z_l)] tan(t z_j),
+
+up to one common sign. This identity follows from the
+direct sine sum. Its scalar product factor is positive
+for sufficiently small t. Evaluate the tangents at
+t_k=k h for k=1,...,6. The series
+tan u=sum_(r≥0) b_r u^(2r+1) has b_r>0, as follows
+from the differential equation (tan u)'=1+tan²u and
+the initial value zero. By multilinearity of the
+determinant, the first possible nonzero degree in h
+uses the six distinct powers 1,3,5,7,9,11. Its total
+degree is 36. The coefficient at that degree is
+
+    (prod_(r=0)^5 b_r)
+    det_[k,r](k^(2r+1)) det_[r,j](z_j^(2r+1)).
+
+Both are ordinary Vandermonde determinants in squared
+nodes, multiplied by the products of the nodes.
+They are nonzero because the nodes are positive and
+pairwise distinct. Hence the determinant is nonzero for
+all sufficiently small positive h. For gains in any
+fixed compact separated set, the Taylor remainder is
+uniform and the leading coefficient is bounded away
+from zero, so a single choice of h and a bounded inverse
+work throughout that set.
+
+For the dyadic relative error box above, all gains are
+distinct uniformly when ε<1/3, since
+2(1−ε)>1+ε separates successive intervals. Conversely
+at ε=1/3 one may take g_0=g_1=4δ/3, with the other
+magnitudes nominal. Then the coefficients of the two
+equal slots are indistinguishable from any angle data
+at first order. Thus the sharp universal relative
+calibration radius for joint identification is 1/3.
+In particular the first-order parameters remain
+identifiable at the 1/63 address-collision example.
+For any closed smaller error box, division by the
+joint response matrix carries the O(e_T) residual
+of the retained-zero law to O(e_T) with a bounded
+calibration-dependent constant.
+
+One fixed bank of six frequencies and sharp conditioning
+
+The six normalized frequencies t_i=i/256, i=1,...,6,
+work uniformly for ε<1/3. In this box t_i z_j≤1, so
+every cosine is at least 1/2. The determinant of the
+tangent matrix has a Cauchy–Binet expansion from its
+power series. For indices r_1<...<r_6 the term is
+
+    prod_k b_(r_k)
+    det_[i,k](t_i^(2r_k+1)) det_[k,j](z_j^(2r_k+1)).
+
+Every term is positive. For ordered positive nodes
+and increasing exponents a generalized Vandermonde
+determinant cannot vanish. Otherwise a nonzero sum
+of six distinct monomials would have six positive
+zeros, which Descartes' rule excludes. Its sign is
+constant on the connected set of ordered positive
+nodes. At nodes (v^5,v^4,...,1) for small v>0 the
+diagonal permutation has uniquely lowest exponent
+by strict rearrangement, giving positive sign.
+For the second determinant take the transpose.
+Applying Cauchy–Binet first to finite truncations
+and then passing to the limit shows that the full
+determinant is at least its term with r_k=k−1. The
+same bound for the response includes its positive
+cosine row factors.
+
+The worst inverse norm for these six frequencies
+is of order (1−3ε)⁻¹ as ε approaches 1/3. To see the
+upper bound, note that z_(j+2)−z_j≥4/3 in the whole
+box. Therefore adjacent gaps less than 1/2 occur in
+disjoint pairs. For each such pair replace its
+second column by the difference of the two columns
+divided by their gap. The resulting entries remain
+uniformly bounded because the tangent arguments are
+in [0,1]. The determinant bound above divides by
+the same small gaps. In the leading Vandermonde
+term each such gap occurs once as part of
+z_j²−z_i²=(z_j−z_i)(z_j+z_i). After cancellation all
+factors are uniformly bounded away from zero.
+Thus the transformed matrix has a uniformly
+bounded inverse. Reversing the column operations
+costs at most a constant times the reciprocal of
+the smallest gap, which is at least 1−3ε. For
+the lower bound take the two lowest-index gains
+at their facing extremes z_0=1+ε and z_1=2(1−ε).
+Their two columns approach each other at order
+1−3ε by bounded tangent derivative. Their difference
+tests the claimed inverse-norm lower bound.
+
+Sample cost for bounded-frequency harmonic bits
+
+Consider an experiment that reports one ±1 bit per trial,
+with its mean equal to the signed sine at the chosen
+normalized frequency. Take the six gains as calibrated.
+The six independent coefficients are to be estimated to
+fixed absolute accuracy with success probability bounded
+strictly above one half. Choose the accuracy small enough
+that the parameter ball contains two points along the
+direction e_0−e_1 more than twice that accuracy apart.
+In the first-order model put the address probability equal
+to 64⁻¹(1+a sum_j q_j σ_j), with q in a fixed bounded
+parameter ball and a>0 sufficiently small. The mean of
+each measured bit is then a times one row of the response
+matrix applied to q, up to a common sign.
+
+Averaging at the six displayed frequencies and applying
+their inverse gives worst sample count
+O(a⁻²(1−3ε)⁻²) at fixed confidence. For actual retained-zero
+data with residual O(e_T), the additional deterministic
+coefficient error is O(e_T/[a_T(1−3ε)]). In particular
+the fixed-calibration asymptotic has vanishing residual,
+and approaching the boundary requires control of this
+amplified term.
+
+The order of the sample bound is sharp for bounded
+normalized frequencies and this bit-only readout. Take
+the two lowest-index gains at their facing endpoints
+and let the two parameter alternatives differ only in
+the direction e_0−e_1 by a fixed nonzero amount. The
+single-frequency column difference has exact form
+
+    sin(t(z_0−z_1)) prod_(l≠0,1) cos(t z_l).
+
+Its magnitude is at most |t|(1−3ε), so a single
+reported bit differs in probability by at most
+C a(1−3ε). The two Bernoulli probabilities stay
+bounded away from zero and one. Their relative
+entropy is at most C' a²(1−3ε)². The same bound per
+trial holds for an adaptive choice in a fixed bounded
+frequency interval by the sequential chain rule.
+Distinguishing the two parameter alternatives with
+fixed error probability below 1/2 requires total
+relative entropy bounded away from zero. This gives
+the matching sample lower bound. For a=a_T, the
+nominal signal scale therefore contributes log² T
+to the sample count in this observation model.
+
+Address-dependent offsets in a paired contrast
+
+Return to the nominal dyadic magnitudes. Fix j and
+write x_s=λ_j φ_s and α_j for the fixed sine sign in
+the registry theorem. The desired contrast divided by
+two is E F, with F(s)=−α_j sin x_s. Suppose the
+original and complemented settings have phase errors
+u_s and v_s after multiplication by λ_j. Compare
+these two expectations under the same distribution
+of the original s. Put d_s=(u_s−v_s)/2 and h_s=(u_s+v_s)/2.
+The actual divided contrast is the expectation of
+
+    −α_j sin(x_s+d_s) cos h_s.
+
+Allow the offsets to depend arbitrarily on s, with
+|u_s|,|v_s|≤b. Random offsets conditional on s do not
+change the extrema since these expectations are linear
+in their conditional laws.
+
+For shared offsets u_s=v_s, the exact worst absolute
+bias for 0≤b≤π is
+
+    (1−cos b) max(E F_+, E (−F)_+).
+
+This follows by varying the loss factor at each s
+between zero and 1−cos b. It is attained by applying
+the full shift to the scores of one sign only.
+At the highest sine frequency j=0 the cosine of x_s
+vanishes at every address. The same exact bound holds
+there even with distinct offsets, since the divided
+contrast becomes F times (cos u_s+cos v_s)/2.
+
+For any other bit j≥1 and b≤θ_j=π/2^(j+1), no sample
+passes a sine extremum in its allowed angular interval.
+The largest and smallest divided responses at each s
+occur with opposite offsets at the interval endpoints,
+chosen by the sign of the derivative. The exact worst
+absolute bias is then
+
+    sin b · E|cos x_s| + (1−cos b) |E F|.
+
+The shifts can attain either extreme by choosing their
+sign address by address. Under uniform bits,
+E|F|=A_j from the registry theorem. For j≥1 the address
+translation by 2^(j−1) shifts the argument by π/2
+modulo 2π, so E|cos x_s|=A_j as well. Under the
+retained-zero law these constants have O(a_T) corrections.
+The sharp bias orders are quadratic for shared errors
+and for j=0, and linear for arbitrary differential
+errors at j≥1. To preserve an order-a_T signal with
+vanishing relative bias, the associated worst-case
+scales are b=o(sqrt(a_T)) and b=o(a_T), respectively.
+These are bounds for the reported harmonic means.
+
+Readout formats with different invariance
+
+When the two raw angular measurements are retained
+as a joined pair for the same s, their unwrapped
+half-difference removes any shared offset exactly,
+including an address-dependent one. For an unpaired
+raw angle, the finite-code bounds above permit exact
+digit recovery within the stated error margin.
+
+If each arm instead has an additive shift independent
+of s, an arbitrary deterministic shift multiplies
+that arm's complex harmonic mean by a unit phase.
+Each separate magnitude is therefore invariant even
+when the two shifts differ. For an independent random
+shift supported in [-b,b] in harmonic units, that
+multiplier has modulus at least cos b for b≤π/2.
+Thus the magnitude incurs at most quadratic relative
+attenuation. The nominal real part at these harmonics
+is O(e_T) because the fair complex mean is zero and
+the first-order address term is odd. The magnitude
+therefore still gives the positive RH prime coefficient
+in this independent-error model.
+
+All six complex marginal means can lose the signal together
+
+Consider the address-dependent setting-error class. Write
+β=2a_T/π and the address law as
+U(s)[1−β c·σ+β r_s], where U is fair and r→0 uniformly.
+This includes the exact first-order model with r=0.
+Construct a common angular jitter χ at fixed s by choosing
+±sqrt(β V_s) with equal probability, where
+V_s=B+sum_l v_l σ_l. Add a differential shift β R_s with
+R_s=sum_l t_l σ_l, of opposite sign at the reflected setting.
+The parameters v,t will be calibrated adversarially. The
+two marginal means at harmonic λ_j are conjugate, so it
+suffices to study the original setting:
+
+    M_j=E_U[(1−β c·σ+β r_s)
+            cos(λ_j sqrt(β V_s)) exp(iλ_j(φ_s+β R_s))].
+
+The fair complex mean is zero. As a function of real
+parameters near β=0, M_j/β extends analytically by the
+cosine and exponential power series. When β=r=0 its
+value is, using the diagonal Walsh identity,
+
+    λ_j α_j A_j t_j + i α_j A_j(c_j+λ_j² v_j/2).
+
+Here E_U[σ_l exp(iλ_jφ_s)]=−iα_j A_j if l=j and zero
+otherwise. At v_j=−2c_j/λ_j² and t=0 all twelve real
+components vanish. Choose the fixed B larger than the
+sum of the absolute values of these v_j, so V_s stays
+positive in a neighborhood. The Jacobian in (t,v) is
+diagonal in its real and imaginary components, with
+nonzero diagonal factors λ_j α_j A_j and
+λ_j² α_j A_j/2. The real implicit function theorem
+therefore gives exact M_j=0 for all six frequencies
+when β and r are sufficiently small. At r=0 the common
+jitter is O(sqrt(β)) and the differential shift is
+O(β²). For the full retained-zero law the latter is
+O(β²+e_T), since ||r||=O(e_T/β).
+
+Thus all twelve complex means can coincide exactly
+with those of the error-free uniform law. The size
+O(sqrt(β)) is sharp for erasing the entire vector
+within this error class: at the highest sine the
+nonzero first-order coefficient can only change
+by a quadratic amount under bounded angular errors.
+This obstruction uses the freedom to vary the
+jitter kernel with the paired address. One fixed
+kernel of physical angle shared by the two settings
+cancels its contribution to the uniform contrast by
+reindexing the complement.
+
+The exact threshold for full paired angles
+
+Keep the real lifts of both observed angles and their
+pairing for each sampled address. Their half-difference
+is φ_s plus the half-differential error. An absolute
+bound below δ guarantees exact nearest-address
+recovery. The endpoint δ is sharp for this full
+record under arbitrary conditional error laws, in a
+strong sense extending one neighboring ambiguity.
+
+For two sufficiently close positive address laws P,Q
+near the fair law, set F_s=sum_(t≤s)(P_t−Q_t) for
+s=0,...,62, with F_(-1)=F_63=0. At the midpoint
+between codes s and s+1 allocate equal mass |F_s|
+from the two laws. If F_s>0, use mass at s from P
+and at s+1 from Q. If F_s<0, reverse the assignment.
+Leave all other mass at its original code. These
+allocations are feasible in a neighborhood of
+the fair law, since the total taken from a center
+is at most the sum of the magnitudes at its two
+adjacent edges. The two residual center masses
+agree, since their difference is P_s−Q_s−F_s+F_(s−1).
+The resulting observed half-difference laws
+coincide. Reporting (x,−x) for each such observation
+gives identical full paired records, with shifts
+of magnitude at most δ and zero shared offset.
+In particular the fair and first-order prime laws
+can coincide in this record at the threshold.
