@@ -1,0 +1,4 @@
+10647 integer prime-valuation cases passed
+34225 signed primitive control pairs passed
+32 exact rows (minimum pole degree, t supports, s supports): [((48, 8, 8), 8), ((52, 8, 8), 16), ((52, 9, 9), 8)]
+32 exact mixed Gaussian jets attain the stated pole degrees
