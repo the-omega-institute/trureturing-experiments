@@ -1,6 +1,6 @@
 """Exact rational witnesses for descent and phase averaging of spherical holonomy."""
 from fractions import Fraction as Q
-from itertools import product
+from itertools import combinations_with_replacement, product
 from pathlib import Path
 from random import Random
 from runpy import run_path
@@ -562,28 +562,46 @@ def certify_fixed_replacement_channel():
           "sharp coordinatewise tolerance max(0, v - 1/3)")
 
 
-def certify_correlated_phase_bell_calibration():
-    """Compare the singlet-only Bell law with the uniformly labeled transition law."""
+def matrix_adjoint(matrix):
+    return tuple(tuple(value.conjugate() for value in column) for column in zip(*matrix))
+
+
+def matrix_conjugate(operator, matrix):
+    return matmul(matmul(operator, matrix), matrix_adjoint(operator))
+
+
+def abs_square(value):
+    return value.real**2 + value.imag**2
+
+
+def singlet_labelled_bell():
     identity = PAULI[0]
     pair_identity = tensor(identity, identity)
-    phase = ((1, 0), (0, 1j))
-    phase_pair = tensor(phase, phase)
-    inverse_pair = tuple(tuple(value.conjugate() for value in column) for column in zip(*phase_pair))
-
-    def conjugate(unitary, matrix):
-        adjoint = tuple(tuple(value.conjugate() for value in column) for column in zip(*unitary))
-        return matmul(matmul(unitary, matrix), adjoint)
-
     diagonal = tuple(tensor(axis, axis) for axis in PAULI[1:])
     singlet = matrix_sum((1, pair_identity), *((-1, axis) for axis in diagonal))
-    bell = tuple(conjugate(tensor(identity, axis), singlet) for axis in PAULI)
+    bell = tuple(matrix_conjugate(tensor(identity, axis), singlet) for axis in PAULI)
     assert all(trace(effect) == 4 and matmul(effect, effect) == matrix_sum((4, effect))
                for effect in bell)
     assert matrix_sum(*((1, effect) for effect in bell)) == matrix_sum((4, pair_identity))
+    return bell
+
+
+def bell_xor_law(transition, sampling_law):
+    return tuple(sum(sampling_law[i] * transition[i][i ^ k] for i in range(4))
+                 for k in range(4))
+
+
+def certify_correlated_phase_bell_calibration():
+    """Compare the singlet-only Bell law with the uniformly labeled transition law."""
+    identity = PAULI[0]
+    phase = ((1, 0), (0, 1j))
+    phase_pair = tensor(phase, phase)
+    inverse_pair = matrix_adjoint(phase_pair)
+    bell = singlet_labelled_bell()
 
     def expectation(noise, preparation, observable, scale=1):
         # Preparation and Bell effects have numerator four times the normalized matrix.
-        value = sum(trace(matmul(conjugate(unitary, preparation), observable))
+        value = sum(trace(matmul(matrix_conjugate(unitary, preparation), observable))
                     for unitary in (phase_pair, inverse_pair))
         mixed_value = trace(preparation) * trace(observable)
         return ((1 - noise) * real_fraction(value, 8 * scale)
@@ -648,7 +666,7 @@ def certify_correlated_phase_bell_calibration():
         assert all(row == tuple((1 - noise) * (label == image) + noise / 4 for label in range(4))
                    for row, image in zip(bell_transition, (0, 2, 1, 3)))
         singlet_only = bell_transition[0]
-        averaged_xor = tuple(sum(bell_transition[i][i ^ k] for i in range(4)) / 4 for k in range(4))
+        averaged_xor = bell_xor_law(bell_transition, (Q(1, 4),) * 4)
         assert singlet_only == (1 - 3 * noise / 4, noise / 4, noise / 4, noise / 4)
         assert averaged_xor == left
 
@@ -691,7 +709,127 @@ def certify_correlated_phase_bell_calibration():
     print("singlet-only tolerance max(0, 1-2ε), uniformly labeled Bell XOR tolerance 0")
 
 
+def certify_uniform_bell_input():
+    """Check one common Pauli table for uniform input and exact nonuniform obstructions."""
+    labels = range(4)
+    cells = tuple(product(labels, repeat=2))
+    axes = (1, 2, 3)
+    identity = PAULI[0]
+    pauli_pair = {(i, j): tensor(PAULI[i], PAULI[j]) for i, j in cells}
+    pair_identity = pauli_pair[0, 0]
+    bell = singlet_labelled_bell()
+    cycles = (((1, 2), (2, 3), (3, 1)), ((1, 3), (3, 2), (2, 1)))
+    coupling = run_path(str(Path(__file__).with_name("ch39-pauli-coupling-reconstruct.py")))
+    marginals = coupling["marginals"]
+    uniform = (Q(1, 4),) * 4
+
+    def weighted_trace(kraus, preparation, observable, scale=1):
+        return sum(weight * real_fraction(trace(matmul(matrix_conjugate(operator, preparation), observable)), scale)
+                   for weight, operator in kraus)
+
+    def certificate(kraus):
+        # The matrices contain small Gaussian integers. Rational Kraus weights are applied to scalar traces.
+        gram = tuple((weight, matmul(matrix_adjoint(operator), operator)) for weight, operator in kraus)
+        assert all(weight >= 0 for weight, _ in gram)
+        for i, j in cells:
+            assert sum(weight * real_fraction(matrix[i][j].real, 1) for weight, matrix in gram) == (i == j)
+            assert sum(weight * real_fraction(matrix[i][j].imag, 1) for weight, matrix in gram) == 0
+
+        table = tuple(tuple(sum(weight * real_fraction(
+            abs_square(trace(matmul(pauli_pair[i, j], operator))), 16)
+            for weight, operator in kraus) for j in labels) for i in labels)
+        assert min(map(min, table)) >= 0 and sum(map(sum, table)) == 1
+
+        transfer = {(a, b): weighted_trace(kraus, pauli, pauli, 4)
+                    for (a, b), pauli in pauli_pair.items()}
+
+        def character(axis, label):
+            return 1 if axis == 0 else PAULI_SIGNS[label][axis - 1]
+
+        for a, b in cells:
+            predicted = sum(table[i][j] * character(a, i) * character(b, j) for i, j in cells)
+            assert transfer[a, b] == predicted
+            # For the identity axis use a mixed spectator. The other axes use both eigenstates.
+            left_signs = (1, -1) if a else (1,)
+            right_signs = (1, -1) if b else (1,)
+            measured = 0
+            for left_sign, right_sign in product(left_signs, right_signs):
+                left = matrix_sum((1, identity), (left_sign, PAULI[a])) if a else identity
+                right = matrix_sum((1, identity), (right_sign, PAULI[b])) if b else identity
+                measured += left_sign * right_sign * weighted_trace(
+                    kraus, tensor(left, right), pauli_pair[a, b], 4)
+            assert measured / (len(left_signs) * len(right_signs)) == transfer[a, b]
+
+        left = tuple((1 + sum(character(a, i) * transfer[a, 0] for a in axes)) / 4 for i in labels)
+        right = tuple((1 + sum(character(b, j) * transfer[0, b] for b in axes)) / 4 for j in labels)
+        transition = tuple(tuple(weighted_trace(kraus, preparation, effect, 16) for effect in bell)
+                           for preparation in bell)
+        assert all(min(row) >= 0 and sum(row) == 1 for row in transition)
+        xor = bell_xor_law(transition, uniform)
+        assert marginals(table) == (left, right, xor)
+        for t in labels:
+            assert sum(xor[label] * character(t, label) for label in labels) == transfer[t, t]
+        return left, right, transition, transfer
+
+    cnot = [[int(row == (col ^ (col // 2))) for col in labels] for row in labels]
+    entangler = matrix_sum((3, pair_identity), (4j, pauli_pair[3, 3]))
+    damping = (
+        (Q(1, 4), tensor(((2, 0), (0, 1)), identity)),
+        (Q(3, 4), tensor(((0, 1), (0, 0)), identity)),
+    )
+    assert weighted_trace(damping, pair_identity, pauli_pair[3, 0], 4) == Q(3, 4)
+    channels = (
+        ((Q(1), cnot),),
+        ((Q(1, 25), entangler),),
+        damping,
+        ((Q(2, 125), entangler), *((Q(3, 5) * weight, operator) for weight, operator in damping)),
+    )
+    for kraus in channels:
+        certificate(kraus)
+
+    rotated = {}
+    for axis in axes:
+        kraus = tuple((Q(1, 8), tensor(gate, gate))
+                      for gate in (matrix_sum((1, identity), (sgn * 1j, PAULI[axis])) for sgn in (1, -1)))
+        left, right, transition, transfer = certificate(kraus)
+        law = tuple(Q(label in (0, axis), 2) for label in labels)
+        assert left == right == law
+        assert all(transfer[pair] == 0 for cycle in cycles for pair in cycle)
+        rotated[axis] = (law, transition)
+
+    nonuniform_checked = 0
+    axis_counts = dict.fromkeys(axes, 0)
+    denominator = 12
+    for samples in combinations_with_replacement(labels, denominator):
+        sampling_law = tuple(Q(samples.count(label), denominator) for label in labels)
+        if sampling_law == uniform:
+            continue
+        axis = next(axis for axis in axes if sampling_law[0] + sampling_law[axis] != Q(1, 2))
+        law, transition = rotated[axis]
+        xor = bell_xor_law(transition, sampling_law)
+        mass_identity = sampling_law[0] + sampling_law[axis]
+        assert xor == tuple(mass_identity if k == 0 else 1 - mass_identity if k == axis else 0
+                            for k in labels)
+        table = tuple(tuple(
+            (xor[0] if i == j else xor[axis]) / 2 if i in (0, axis) and j in (0, axis) else 0
+            for j in labels) for i in labels)
+        assert min(map(min, table)) >= 0 and marginals(table) == (law, law, xor)
+        for cycle in cycles:
+            a, b = next(pair for pair in cycle if axis not in pair)
+            assert all(PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1] == (1 if i == j else -1)
+                       for i, j in product((0, axis), repeat=2))
+            readout = sum(table[i][j] * PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1] for i, j in cells)
+            assert readout == 2 * mass_identity - 1 != 0
+        nonuniform_checked += 1
+        axis_counts[axis] += 1
+    print(f"uniform Bell input: {len(channels) + len(rotated)} exact CPTP channels, "
+          "all 16 Pauli transfers and both operational local laws")
+    print(f"nonuniform Bell input: {nonuniform_checked} denominator-{denominator} laws, "
+          f"both cycles for each, selected axes {tuple(axis_counts.values())}")
+
+
 def main():
+    certify_uniform_bell_input()
     certify_correlated_phase_bell_calibration()
     certify_fixed_replacement_channel()
     certify_signed_rotor_controls()
