@@ -529,3 +529,17 @@ python3 experiments/quantum-geometry/replay/klein64-two-beat-certificate.py
 This replay needs SymPy (checked with Python 3.13.18 and SymPy 1.14.0, about half a minute). Split $\mathbb R^8$ into two shares of four cells. A beat in an orthonormal frame adapted to the split replaces a state $\rho$ by $S^2$, where $S=c\rho+(1-c)\operatorname{diag}\rho$, the diagonal is taken in that frame, and $0<c<1$. Start from a pure state whose first share carries at least four times the weight of the second, and take the first beat in any such frame. The replay certifies that no frame in the second beat lowers the ratio of the two weights, that the ratio rises strictly when the initial ratio exceeds 4, and that at initial ratio 4 equality requires five equal amplitudes, four in the first share and one in the second.
 
 The program builds the degree-six polynomial from the $8\times 8$ matrices, rewrites it in power sums of the squared amplitudes, verifies the reductions used in the proof, and then checks the exact rational Bernstein coefficients of eight polynomials in four variables on sixteen boxes. It also lists the faces on which a polynomial vanishes. One reduction is a paper argument: for fixed first and second power sums, the minimum over the first share is attained with at most two distinct nonzero cell weights. The docstring states it and the program uses only its conclusion. The exit status is 0 when all 38 checks pass. The statement and the paper argument are in Appendix J.5.16 of the book.
+
+## A Klein64 beat can reveal correlations hidden from real local tomography
+
+Run the replay from the repository root with Python 3.10 or newer. It uses the standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py
+~~~
+
+For a real state $\rho$, keep its computational-basis diagonal and multiply the off-diagonal entries by the retention $c\in[0,1]$. Write $S$ for this matrix. The beat in Appendix J.3 returns $S^2/\operatorname{Tr}(S^2)$.
+
+For two rebits, use $(I_4+(X\otimes X\pm Y\otimes Y)/2)/4$ and read $Z\otimes Z$ after the beat. For three rebits, use $(I_8+Y\otimes Y\otimes (I_2\pm Z)/2)/8$ and read $I_2\otimes I_2\otimes Z$. Although $Y$ has imaginary entries, $Y\otimes Y$ is real. Each pair has identical input expectations for every product of real symmetric one-site observables. The listed output expectation has magnitude $c^2/(2+c^2)$ and opposite signs for the two states. At $c=0$ the full outputs coincide. At $c=1/2$ the expectation gap is $2/9$ in both examples.
+
+The replay verifies exact positive projector decompositions, all 9 and 27 real Pauli product expectations, and the trace-normalized outputs at 47 rational retentions in each dimension. The formalization request also tracks the sharp three-rebit bound on the full set of states with the same real local-product statistics as $I_8/8$. [State-space question](https://github.com/the-omega-institute/trureturing-books/issues/8449) · [Klein64 beat model](https://github.com/the-omega-institute/trureturing-books/issues/7381) · [Formalization request](https://github.com/the-omega-institute/trureturing-requests/issues/1822)
