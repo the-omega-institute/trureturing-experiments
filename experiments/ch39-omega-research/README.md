@@ -2493,3 +2493,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [同输出比较、最优上界和谐波下界](replay/axiom-omega-ternary-readout-proof.txt)
 - [有符号二值矩和原生矩阵复算](replay/axiom-omega-ternary-readout-replay.py)，使用 Python 3 和 SymPy。
+
+## 同一零点上的三槽新抽样与实素数幂
+
+在每个三槽门词只用一次有符号比较时，按每侧素数指数的奇偶计数即可确定精确读出的最少门词数。需要两词时，两词可在同一零点独立重采样偏移。偏移不记录时，均匀正的迹参考和切比雪夫递推仍给出素数幂相位的实部。
+
+- [门词数上下界和二阶矩](replay/axiom-omega-fresh-packet-phase-proof.txt)
+- [不记录偏移的实素数幂](replay/axiom-omega-unrecorded-offset-prime-proof.txt)
+- [双侧门与指数模式复算](replay/axiom-omega-fresh-packet-phase-replay.py) · [参考迹与六个余弦复算](replay/axiom-omega-unrecorded-offset-prime-replay.py)，使用 Python 3 和 SymPy。
