@@ -2784,3 +2784,10 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-centered-drift-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-centered-drift-replay.py)
+
+## 等钟返回中的相关纬度漂移
+
+复算切向转角频率的谱权、零谱时的首尾项和二次滤波的轴向漂移。
+
+- [证明](replay/orthogonal-native-correlated-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-correlated-drift-replay.py)
