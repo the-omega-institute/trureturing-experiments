@@ -192,6 +192,85 @@ def verify_output_disks():
         print(f"  c = 1/2 gives diameter {2 * half_radius}.")
 
 
+def verify_seven_state_instrument():
+    def input_state(p, coherence=Fraction(0)):
+        assert 0 <= p <= 1 and coherence**2 <= p*(1-p)
+        return ((p, coherence), (coherence, 1-p))
+
+    populations = tuple(map(Fraction, (0, 1))) + (
+        Fraction(1, 3), Fraction(1, 2), Fraction(2, 3),
+    )
+    diagonal_inputs = tuple(input_state(p) for p in populations)
+    coherent_inputs = tuple(input_state(Fraction(1, 2), sign*Fraction(1, 4))
+                            for sign in (1, -1))
+
+    # The two pure tests force Φ(P₀₀)=aP₀ and Φ(P₁₁)=bP₁. Write x,y for
+    # the diagonal of Φ(P₀₁)+Φ(P₁₀). Match the conditional output odds by
+    # cross multiplication before dividing by the strictly positive p*q.
+    equations = []
+    for state in diagonal_inputs[2:]:
+        p, q = diagonal(state)
+        weights = diagonal(tensor(state, state))
+        mixed_weight = p*q
+        assert weights == (p**2, mixed_weight, mixed_weight, q**2)
+        first_odds, second_odds = p**2, q**2
+        assert diagonal(next_frame(state, Fraction(1))) == (
+            first_odds/(first_odds + second_odds), second_odds/(first_odds + second_odds),
+        )
+        # Coordinates are (a−b, x, y). The coefficients of a and b are opposite.
+        assert second_odds*weights[0] == first_odds*weights[3]
+        equations.append((second_odds*weights[0]/mixed_weight,
+                          second_odds, -first_odds))
+    rank = exact_matrix_rank(equations)
+    assert rank == 3
+
+    # Full rank forces x=y=0. Each mixed output is positive, so each has
+    # trace zero. That trace is a sum of squared Kraus column norms. Thus
+    # every accepted Kraus operator annihilates |01⟩ and |10⟩.
+    surviving_inputs = tuple(
+        tuple(tuple(copies[i][j] for j in (0, 3)) for i in (0, 3))
+        for copies in (tensor(state, state) for state in coherent_inputs)
+    )
+    assert surviving_inputs[0] == surviving_inputs[1] == (
+        (Fraction(1, 4), Fraction(1, 16)), (Fraction(1, 16), Fraction(1, 4)),
+    )
+
+    # Coefficients of the exact square as a polynomial in c. Both targets
+    # share the denominator 1/2+c²/8 and have opposite nonzero linear terms.
+    for sign, state in zip((1, -1), coherent_inputs, strict=True):
+        diagonal_part = scale(Fraction(1, 2), IDENTITY)
+        off_diagonal = add(state, scale(-1, diagonal_part))
+        constant = multiply(diagonal_part, diagonal_part)
+        linear = add(multiply(diagonal_part, off_diagonal),
+                     multiply(off_diagonal, diagonal_part))
+        quadratic = multiply(off_diagonal, off_diagonal)
+        coefficients = (constant, linear, quadratic)
+        assert tuple(map(trace, coefficients)) == (Fraction(1, 2), 0, Fraction(1, 8))
+        assert tuple(matrix[0][1] for matrix in coefficients) == (0, sign*Fraction(1, 4), 0)
+        for c in (Fraction(-1), Fraction(1, 2), Fraction(1)):
+            assert next_frame(state, c)[0][1] == sign*2*c/(4+c**2)
+
+    # The c=0 operation uses the fixed accepted Kraus maps |0⟩⟨00| and |1⟩⟨11|.
+    kraus = (((1, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 0), (0, 0, 0, 1)))
+    adjoints = tuple(tuple(zip(*operator, strict=True)) for operator in kraus)
+    effect = add(*(multiply(adj, operator) for operator, adj in zip(kraus, adjoints, strict=True)))
+    verify_projector(effect)
+    assert diagonal(effect) == (1, 0, 0, 1)
+    probabilities = []
+    for state in diagonal_inputs + coherent_inputs:
+        p, q = diagonal(state)
+        copies = tensor(state, state)
+        accepted = add(*(multiply(multiply(operator, copies), adj)
+                         for operator, adj in zip(kraus, adjoints, strict=True)))
+        probability = trace(accepted)
+        assert probability == p**2 + q**2 and 0 < probability <= 1
+        assert scale(1/probability, accepted) == next_frame(state, Fraction(0))
+        probabilities.append(probability)
+    print(f"2 pure and 3 diagonal tests | rank {rank} | a=b and both mixed output diagonals vanish")
+    print("2 coherent tests | identical accepted support | target coherences ±2c/(4+c²)")
+    print(f"c=0 collision probabilities for all 7 inputs: {', '.join(map(str, probabilities))}")
+
+
 def verify_three_level_composition():
     gram_factor = DOT_CROSS_FACTOR
     transpose_factor = tuple(zip(*gram_factor, strict=True))
@@ -712,6 +791,8 @@ def main():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     replays = parser.add_mutually_exclusive_group()
+    replays.add_argument("--seven-state-instrument", action="store_true",
+                         help="replay the seven-state conditional preparation certificate")
     replays.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
     replays.add_argument("--three-level", action="store_true", help="replay the real three-level witnesses")
     replays.add_argument("--rectangular-purity", action="store_true",
@@ -731,6 +812,8 @@ if __name__ == "__main__":
         verify_rectangular_purity()
     elif arguments.qutrit_by_n:
         verify_qutrit_by_n()
+    elif arguments.seven_state_instrument:
+        verify_seven_state_instrument()
     elif arguments.four_by_n:
         verify_four_by_n()
     elif arguments.five_by_five:
