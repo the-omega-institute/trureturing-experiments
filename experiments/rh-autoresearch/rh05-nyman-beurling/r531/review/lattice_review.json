@@ -1,0 +1,65 @@
+{
+  "moment_assertions": 5000,
+  "weighted_assertions": 2464,
+  "sign_fixtures": [
+    {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "I": 0,
+      "lead": "1/450",
+      "radius": "99/160000",
+      "certified_sign": 1
+    },
+    {
+      "a": 2,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "I": 0,
+      "lead": "-1/450",
+      "radius": "99/160000",
+      "certified_sign": -1
+    }
+  ],
+  "residue_sign_fixtures": [
+    {
+      "N": 99,
+      "N_mod_3": 0,
+      "lead": "-1/891",
+      "radius": "1/1584",
+      "certified_sign": -1
+    },
+    {
+      "N": 100,
+      "N_mod_3": 1,
+      "lead": "1/450",
+      "radius": "99/160000",
+      "certified_sign": 1
+    },
+    {
+      "N": 101,
+      "N_mod_3": 2,
+      "lead": "-1/909",
+      "radius": "99/163216",
+      "certified_sign": -1
+    }
+  ],
+  "huge_q_digits": 251,
+  "huge_answer_numerator_digits": 504,
+  "huge_answer_denominator_digits": 506,
+  "memoized_states": 131815,
+  "full_tail_arb": {
+    "N": 100,
+    "K": 100000,
+    "period": 1200,
+    "partial": "[0.002204056552717607896322418892022776114167079 +/- 3.48e-46]",
+    "omitted_radius": "1/2000",
+    "complete_enclosure": "[0.002 +/- 7.05e-4]",
+    "certified_sign": 1
+  },
+  "scope": "Exact finite arithmetic checks only; shifted Euler infinite theorem has written proof, no Lean acceptance; no physical root fixture."
+}

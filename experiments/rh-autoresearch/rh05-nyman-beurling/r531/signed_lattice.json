@@ -1,0 +1,77 @@
+{
+  "scope": "supporting finite mathematics, not Lean acceptance or physical roots",
+  "counts": {
+    "euclidean_floor_moment_vs_enumeration": 59290,
+    "weighted_shifted_bernoulli_vs_enumeration": 5160,
+    "literal_grid_mean": 5160,
+    "corrector_affine_between_literal_grid_crossings": 12960,
+    "complete_hurwitz_source_inside_signed_quadrature_bound": 24,
+    "complete_finite_source_plus_omitted_tail_bound": 16,
+    "hurwitz_vs_finite_with_full_tail": 16,
+    "symmetric_mean_zero": 2,
+    "signed_analytic_tail_certificate": 2,
+    "signed_complete_source_enclosure": 2,
+    "saved_box_original_ceiling": 1,
+    "saved_box_uniform_error_still_exceeds_profile_cap": 1
+  },
+  "assertions": 82634,
+  "signed_complete_source_rows": [
+    {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "I": "[+/- 2.70e-77]",
+      "signed_corrector": "1/450",
+      "full_error": "99/160000",
+      "complete_hurwitz_source": "[0.002204056586080523357696345 +/- 4.30e-29]"
+    },
+    {
+      "a": 2,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "I": "[+/- 2.70e-77]",
+      "signed_corrector": "-1/450",
+      "full_error": "99/160000",
+      "complete_hurwitz_source": "[-0.002204056586080523357696345 +/- 4.30e-29]"
+    }
+  ],
+  "saved_physical_phase_diagnostic": {
+    "scope": "saved physical-phase rational at box resolution; no actual root pair",
+    "source_sha256": "5037eddcb49ddf5a1afe49a82cc1e74cdc62dca9818f621496a676a22151b112",
+    "q_digits": 1424,
+    "N_mod_q": "54600381210011771359345858949501201957194447991324160035226203626516261565874817304909523601209891920701877344445293609241830050590520578364268024465259899970217336225195346354352616489057267279661209069481662292616658200707950380782382957917025648567849926276817152081997511578417952647288584096554617711709132941301737313029741066864523040535507469817240704844013671451377853709435852282482364531728134552881771536823177427489947866123871074018659432485198392207387828743673989031417935752863862737018727924976341047439236799177370869611739586012109864653317073760299262186709836099865207293927421278298537020154150381077262462809610514132643388996227873249803790845311837265164767196450842978572703120847048178968683368282288255696794281437277362142669110049710855114417937229972288853291592642553889331734793217071668095930918627389109227279950599825609892501942804652108004961019427326999062180322531447132108361117344966687397815778977411705888057436617770384715108113097496439247178474374037684588747796265790909631437374129799533574959213284063843668716259525140630657261596402729731524220421235587991976036355599636527099406547616242764828655689166291492845459643149830213100641643487087392262601296953213475792945774183596734763225767696337711218089116266783127108687498296573931464752301290984482930556115554746870247998066998455708427951684585518196272581215871544201353549433381666453939592768331776681027240645",
+    "euclidean_cache_misses": 266074,
+    "elapsed_seconds": 28.416,
+    "uniform_remainder_decade": -2845,
+    "uniform_over_global_profile_cap_decade": 3,
+    "rows": [
+      {
+        "theta": "-1/2",
+        "corrector_sign": 1,
+        "corrector_abs_decade": -2847,
+        "full_remainder_decade": -2846,
+        "remainder_over_profile_cap_decade": 2
+      },
+      {
+        "theta": "0",
+        "corrector_sign": 1,
+        "corrector_abs_decade": -2849,
+        "full_remainder_decade": -2846,
+        "remainder_over_profile_cap_decade": 2
+      },
+      {
+        "theta": "1/3",
+        "corrector_sign": -1,
+        "corrector_abs_decade": -2848,
+        "full_remainder_decade": -2845,
+        "remainder_over_profile_cap_decade": 3
+      }
+    ]
+  },
+  "metric_delta": 0,
+  "program_sha256": "053b7b3b63c1c555eee3f44d95da291be2aa010c47f88dc307bd29f84b0cb561"
+}
