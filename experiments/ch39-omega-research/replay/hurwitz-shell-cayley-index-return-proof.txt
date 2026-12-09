@@ -1,0 +1,128 @@
+Coherent Cayley index preparation and complete scratch return
+
+Fix a finite, known ordered list of distinct Cayley angles in an arc
+of length at most π. At each occurrence retain its mark and provide the
+ordinary query V_θ=diag(1,exp(iθ)) on a query bit. Merge duplicate
+angles when they require the same programmed phase. Use the fixed-SHA
+endpoint-elimination proof in cayley-endpoint-elimination-proof.txt.
+It constructs a circuit A_θ with N ordinary forward queries, fixed
+gates and a common padded schedule, taking a blank register to
+|j⟩_L|χ_j⟩ for the actual catalogue index j. Every query slot exists
+on every history, including idle queries with input |0⟩. Its bound is
+
+    N ≤ ∑_(r=2)^J ceil(π/d_r),
+
+where J is the number of distinct angles and d_r is the smallest span
+of any r consecutive entries. The result follows by eliminating one
+of two endpoint candidates at each exact orthogonal test. On every
+nonzero recorded branch the surviving interval still contains j,
+so the final label factors from the accumulated history.
+
+For M=2^m, compute the nearest-grid exponent k_j into a blank binary
+register by a fixed reversible lookup controlled by j. The lookup
+contents depend on the given catalogue and the chosen clock-corrected
+phase. Carry that index through the guarded comparison, using the
+controlled signed shift of hurwitz-shell-signed-shift-clock-proof.txt.
+Each completed pulse preserves the label and the index in the
+computational basis, and returns all work and the branch reference.
+In the occupied quaternion line it supplies the scalar exp(πi k_j/M)
+to that entire marked block. On the other lines it acts as identity.
+This gives the same rank-one insertion in every spectral block of the
+two-clock proof. A single preparation works for all pulse slots.
+
+Undo the lookup and then apply A_θ* after the guarded updates.
+All query history and work return to blank, the fixed branch reference
+returns, and the relative overlap in the outer, S order is the gridded
+phase. The equal clocks and the two literal guards follow from the
+fiberwise guard equalities. On a coherent sum of marks all these
+identities hold by linearity. The mark coefficients retain their phases
+except for the programmed comparison itself.
+
+If the forward query is the supplied interaction, its inverse can be
+compiled on the finite catalogue given one fixed diagonal calibration
+on the identified label. Indeed
+
+    X V_θ X = exp(iθ) V_θ*.
+
+Apply the fixed phase exp(−iNθ_j) on label j before erasing it. Then use
+the exact reverse of the fixed gates of A and substitute X V_θ X in
+each of the N reversed query slots. Their common spectral factor
+exp(iNθ) cancels the calibration. The result on the prepared input is
+the exact inverse on the prepared subspace, including on coherent
+superpositions. Applying the same preparation and cleanup around the
+inverse signed shifts realizes the adjoint comparison on the specified
+blank and reference subspace. The phase calibration is an additional
+fixed gate on the catalogue register. Reversing the actual laboratory
+paths uses the physical adjoints stipulated in the guarded comparison.
+
+For the relative comparison of the two arms, the uncompensated forward
+substitution also gives the desired overlap. In that case the two arm
+operators receive the same central spectral factor exp(iNθ). It cancels
+in their relative operator. A requirement to preserve the full absolute
+marked state of each arm uses the compensated circuit or actual inverse
+queries.
+
+On the same stationary route, with actual forward and inverse query
+slots bounded by τ_V, the existing 2a reserve suffices when
+
+    2N τ_V + τ_index,fixed + τ_fix
+      + 4[4m(τ_T+τ_XOR)+τ_Z+τ_CZ] ≤ 2a.
+
+Here τ_index,fixed includes the fixed coherent discrimination gates,
+the catalogue lookup and its inverse, and any required phase
+compensation or X conjugations. The latter terms use the same meaning
+as in the signed-shift proof. Both catalogue stages run in common
+stationary slots. The displayed inequality separates the explicit
+query count, gate count, and the assumed durations on the registered
+purifier. For an RH finite height window the actual Cayley angle gaps
+enter d_r. The earlier O(log T/M) signed height error still applies
+because this circuit realizes precisely the chosen gridded phase.
+
+Transported guard and independent review. Put R_z(P)=I+(z−1)P for the
+guard's rank-one projection. In the adjoint of R_z(P)X the phase factor
+is on the right, X*R_(z⁻¹)(P). As a left factor its projector would be
+X*PX. In the second chronological update the native guard tests the
+transported frame. For the density D in the relative coordinates,
+
+    tr([U₁DU₁*][U₁U₂U₁*]) = tr(DU₂).
+
+For the crossed actual adjoints the two guarded endpoints in each block
+differ by the scalar z, while the signed updates preserve the block.
+The scalar cancels between the two sides of each relevant inner product.
+These are the pinned comparison's guard identities in the current
+physical coordinates.
+
+The focused NyxID Pro review (task 81a34360-3839-435d-9ea6-ca6eed48130c)
+independently checked the signed carry, gate count, phase orientation,
+the four common slots and this transported-frame qualification. Its
+remaining premise is the on-device map from the native purifier's
+selected line to the circuit predicate, with the coherent index and
+actual inverse access timed on the same stationary route. The two
+library routing statements establish the named logical primitives.
+
+Depth-one and depth-two spatial query compilation. The fixed-SHA
+fractran-faithful audit applies HannSpatialQram.correctness to the
+depth-one table D_1(x)=x and the depth-two table D_2(x,y)=x and y.
+They realize CNOT and Toffoli with exact restoration of query work.
+Assume calibrated access to the two binary coordinates of the native
+purifier basis. Given a target basis line, a depth-two one-hot table
+computes its predicate p into a blank bus and its inverse erases p.
+Include each fixed basis change and its inverse in the calibration.
+
+Use one shared sign bus in |−⟩=(|0⟩−|1⟩)/sqrt(2). Query the final
+carry into this bus by D_1 and query (p,w) into the same bus by D_2.
+Since X|−⟩=−|−⟩, the bus returns and leaves the sign (−1)^(q+pw),
+where q is the final carry. This implements both phase gates of the
+signed shift through the same two query depths. The m-bit addition
+uses 4m+1 depth-one calls and 4m+3 depth-two calls per pulse, including
+the two predicate calls. The preparation of the sign bus can be
+charged once. Denote by τ₁ and τ₂ upper bounds for these calls and
+their actual inverses on the same stationary route. The shared
+four-slot phase cost can then be bounded by
+
+    4[(4m+1)τ₁+(4m+3)τ₂],
+
+in addition to index access, fixed calibrations and common padding.
+This compilation specifies the branch and purifier wire bindings that
+the on-device timing experiment must provide. It uses only table data
+and the stated clean XOR query in the marked arithmetic.

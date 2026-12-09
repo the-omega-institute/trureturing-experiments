@@ -1,0 +1,26 @@
+{
+  "review": "Independent read-only review by codex/review_r307",
+  "native_results_verified": false,
+  "source_files_verified": 12,
+  "blocking_findings": [],
+  "claims": [
+    "Only carrier/output identity and prospective totals changed.",
+    "C++ kernels, interval/Gamma helper and paired/affine postprocessors are byte-identical to R306.",
+    "Full Gamma head and tail,322 signed terms,primitive corrections25/625/15625,finite endpoints,ordered products,conjugation-compatible truncation,positive weights and adjacent-root/sign/equality/width guards remain."
+  ],
+  "counts": {
+    "prior_pairs": 1215,
+    "new_pairs": 1231,
+    "prior_interval_conclusions": 102,
+    "new_interval_conclusions": 104,
+    "signed_prefix_dimension": 13865984,
+    "including_lowest_dimension": 13877248,
+    "remaining_positive_blocks": 148767,
+    "complete_rows": 90112,
+    "upper_triangle_entries": 253800448
+  },
+  "conditions": [
+    "Publish only against synchronized accepted8796 source.",
+    "Manual evidence only; no independent full native replay,Lean proof,continuous17/2 solution or beyondDirichlet solution."
+  ]
+}

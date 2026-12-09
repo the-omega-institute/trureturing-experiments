@@ -1,0 +1,26 @@
+Sharp square-root stability for the exact double-guard optimum
+
+Keep the strict model K_g=S_g, the two overlap guards at 1/2 and the six scalar phases. Let m_* be the isolated optimal score and let t_0=10297147/50000000 be the cutoff in native-quotient-exact-optimum-replay.py. Take a reference with catalogue score at least m_*−epsilon >= t_0. Then its trace distance to an exact optimizer is at most C sqrt(epsilon) for a constant C from the canonical supporting certificate. The exponent is sharp.
+
+Use the sign and phase coverage of the global certificate. Each leaf with a strict integer separation excludes t_0. Every remaining leaf admits a positivity-preserving change of Pauli coordinates to the seven canonical score inequalities and six guard equalities. The change is an isometry for trace distance. Let G=4 rho in those coordinates, G_* the canonical optimal matrix, K=adj(G_*), and kappa=Tr K>0. Write K=kappa ww* with ||w||=1. Let y be the change of the 15 Pauli expectation coordinates from G_* to G, so H=G−G_* is the Pauli sum with coefficients y. Let A_j y be the seven changes in the canonical score forms, and B_j y the six changes in the canonical guard forms. Here the rows include the actual sqrt(3) factors from the calibrated phase.
+
+The interval positivity certificate gives positive multipliers lambda_j on all seven scores. Let W=sum_j lambda_j. The algebraic multiplier identity and B_j y=0 give
+
+    Tr(KG) = Tr(KH) = −sum_j lambda_j A_j y.
+
+Because A_j y >= −epsilon and Tr(KG)>=0, it follows that Tr(KG)<=W epsilon and |A_j y| <= (W/lambda_j) epsilon. The matrix G is positive with trace four, so G² <= 4G. Hence
+
+    ||H w||² = ||G w||² <= 4 W epsilon/kappa.
+
+The real linear map from y to (A y,B y,H w) is injective. On the common kernel of A and B, the nonzero complex minor in native-quotient-optimal-rank-replay.py proves that H K=0 implies H=0. Let sigma>0 be the smallest singular value of this real linear map, using the real Euclidean norm on the complex component. Pauli orthogonality gives ||H||_F=2||y||. Thus
+
+    trace_distance(rho,rho_*) <= 1/(2 sigma)
+        sqrt(epsilon² sum_j (W/lambda_j)² + 4 W epsilon/kappa).
+
+For a transformed leaf, the inverse image of G_* satisfies its generating guard triple. That image belongs to the finite list of native-quotient-optimal-address-tomography.py. The exact replay verifies that every generating image attains m_* on the entire catalogue. This gives the distance bound to the set of actual optima, uniformly in the leaf. The sufficient constant for 0<=epsilon<=m_*−t_0 follows by bounding the term epsilon² by (m_*−t_0)epsilon.
+
+To prove sharpness, take the three-parameter affine family A(m,u,v) from native-quotient-rank-three-replay.py. Write A_* for its optimal matrix and A_0=A(1/5,−27/100,11/50)>0. The two-parameter global witness belongs to this affine family with u=2b−1 and v=1−2m−b. The three-parameter proof excludes larger m throughout the affine family, and its own maximizing density is feasible for the full catalogue. Therefore A_*/4 also attains the global score m_*. Choose a unit kernel vector w_* of A_* and the nonzero Hermitian tangent D=partial_u A. Then w_*^*D w_*=0 by determinant stationarity. The perturbation at fixed m stays in the exact guard and score family. For small real t and fixed c>0 consider
+
+    G_t=(1−c t²)(A_*+tD)+c t² A_0.
+
+In the block decomposition orthogonal to w_* and along w_*, the large block stays positive with its least eigenvalue bounded away from zero. Its off-diagonal vector is tD w_*+O(t²), and the final diagonal entry is c t² w_*^*A_0w_*. For a sufficiently large fixed c the Schur complement is nonnegative for all sufficiently small t. This gives a density in the same affine family with m_t=m_*−c(m_*−1/5)t². The contraction maps strictly into the certified box, so the root is interior. All 48 score inequalities hold in that box, and XX gives equality. The exact score loss is therefore c(m_*−1/5)t². The trace distance to A_*/4 is |t| ||D||_1/8+O(t²). The set of exact optimizers is finite by the address enumeration, so A_*/4 is the nearest for sufficiently small t. Thus the square-root exponent is optimal in this strict model.

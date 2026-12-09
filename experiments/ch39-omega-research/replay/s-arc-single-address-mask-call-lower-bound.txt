@@ -1,0 +1,27 @@
+Two selected calls are necessary with only local fixed calibrations
+
+Use the controlled coordinate mask and the specific address 30030 from
+s-arc-single-address-coherent-masks-proof.txt.
+
+
+For this bound retain just the drive qubit and the four purifier modes.
+Between selected calls permit arbitrary operations of the form U_d⊗U_p.
+The required controlled coordinate half-turn has squared operator Schmidt
+coefficients 4 and 4. Indeed, use the two orthonormal qubit projectors
+|0><0| and |1><1| in the Hilbert–Schmidt inner product. The associated
+purifier matrices I and Ad_r have squared norms 4 and 4 and mutual
+inner product tr(Ad_r)=0. The Gram matrix is therefore 4I.
+
+For the single address 30030, C=Ad_u fixes the scalar direction and
+cycles the imaginary coordinates. Thus tr(C)=1 and the Gram matrix of
+I,C has diagonal 4,4 and off-diagonal 1. Its squared Schmidt coefficients
+are 5 and 3. The same holds for its inverse and for a stable scalar phase
+on either selected control branch, since the Gram eigenvalues depend on
+the magnitude of the off-diagonal entry. Left and right multiplication
+of the joint operator by any product of local unitaries preserves these
+coefficients by unitary invariance of the Hilbert–Schmidt norm. One call
+cannot give the controlled half-turn. Zero calls also fail because the
+target has two nonzero coefficients and a product has one. The controlled
+commutator attains the two-call bound in this model, including if fixed
+controls mix the two drive basis states between calls. The result does
+not cover extra initialized workspace or other fixed joint operations.

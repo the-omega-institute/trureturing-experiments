@@ -1,0 +1,33 @@
+Copy complexity of small-error coherent return
+
+The fixed-tolerance result in s-arc-cayley-coherent-copy-budget-proof.txt uses contractivity of the path output alone. A joint vector-error requirement gives a sharper dependence on the precision. Keep its positive Cayley program p_gamma=psi(gamma)^tensor n and a shared unitary processor V with a fixed blank workspace. Assume for each sampled gamma there is one normalized returned environmental vector q_gamma such that, for j=0,1,
+
+    ||V(|j> p_gamma) − exp(i j D gamma)|j> q_gamma|| <= epsilon.
+
+The output q_gamma can differ from the original copies. Only equality of this reference between the two ideal output arms is required. The constructive upper bound with q_gamma equal to p_gamma in the cited proof is n=O_D(T^4/epsilon²).
+
+For any two sampled occurrences define c=<p_gamma,p_gamma'>, a=<q_gamma,q_gamma'>, and delta=D(gamma'−gamma). Unitarity and the two vector approximations give
+
+    |c−a|<=2 epsilon,    |c−exp(i delta)a|<=2 epsilon.
+
+Each bound follows by subtracting the two inner products and applying Cauchy–Schwarz to the two normalized vectors. Multiply the first comparison by exp(i delta) and combine with the second. Then elementary algebra gives the approximate program orthogonality
+
+    |c| |1−exp(i delta)| <= 4 epsilon.
+
+Let h_T be a covering radius O(1/log log T) for the actual positive ordinates in a fixed-length subinterval around 3T/4. It exists by Littlewood's bound and the positive main count. Suppose 0<epsilon<=1/64 and h_T<=epsilon/|D|. Take one ordinate within h_T of 3T/4 and one within h_T of 3T/4+16 epsilon/|D|. Their phase gap has magnitude between 14 epsilon and 18 epsilon, and their height gap is O_D(epsilon). Since |1−exp(i delta)| >= (2/pi)|delta| on |delta|<=pi, the program overlap magnitude is at most pi/7<1/2.
+
+On this band the angular derivative of one copy has magnitude O(T^-2). Thus its overlap s has −log(s)=O_D(epsilon²/T^4), by −log cos theta=O(theta²) near zero. Taking logs in s^n<=1/2 yields n=Omega_D(T^4/epsilon²). This matches the coherent construction in the regime epsilon at least |D| h_T and includes every sufficiently small fixed error as the cutoff grows.
+
+For smaller epsilon choose the spacing based on e=max(epsilon,|D| h_T) in the same construction, with 16e/|D| in place of 16 epsilon/|D|. For all sufficiently large T, e<=1/64. Now |c| <= (pi/7) epsilon/e and −log(s)=O_D(e²/T^4). Thus
+
+    n >= c_D T^4 e^(-2) log(7e/(pi epsilon))
+
+with a positive constant c_D. This phase-resolution floor uses only the guaranteed mesh of actual ordinates. A sharper lower bound in the very small error regime would depend on stronger local spacing information. The proof applies to the approximation of the controlled phase on the same coherent reference, including coherent purifications of an allowed processor.
+
+Insertion into the two-address guarded comparison
+
+Use the fixed sign-sum unitary Z_n on all n Cayley copies from the constructive upper bound. In the joint X basis its eigenphase for each string is exp(iD hat_gamma), a function of the sign sum. It is an exact unitary on the entire copy register, defined by a finite table independent of the actual mark. The initial program on the copy register is p_gamma.
+
+In s-arc-two-step-dual-clock-phase-proof.txt, substitute this operator Z_n for the supplied spectral unitary. This substitution is exact, even though Z_n p_gamma only approximates the target scalar times p_gamma. To verify this, diagonalize Z_n in the fixed copy basis. On each copy-basis block the guarded factor identities are the original scalar identities. Thus the two comparison arms have identical literal carrier words, exact guard value 1/2 as an operator on the copy register, and exact crossed-adjoint admission for every superposition of copy strings. Their relative operator is Z_n on the copies tensored with the identity on the purifier. The branch-specific purifier operations commute with its spectral projectors, so conjugating the error by either accumulated arm leaves its norm unchanged. The joint discrepancy from a common arm output with target phase exp(iD gamma) is at most 2 |D| T²/sqrt(n) on each actual p_gamma.
+
+If a separate orthogonal occurrence register is coherently retained, the same bound is uniform on the coherently labelled input subspace, because the comparison preserves the orthogonal labels. This construction keeps the exact double guards and clock schedules of the two-address phase model while furnishing an approximate prime-power phase from copies. The remaining supplied operation is coherent control of the fixed copy-count phases on the purifier. A classical copy-count measurement would instead record which copy string occurred.

@@ -1,0 +1,189 @@
+Balanced spectral control from signed native half-turns
+
+Use the two-address guarded S-arc return and its vacant fourth purifier
+mode. Register the purifier as the complexified quaternion space, with
+vacant line P0 on the scalar coordinate and the three occupied lines on
+the imaginary subspace. The Books fixed-loop phase appendix at
+14618001fca1566115060a355df9eb2ec6fe7a93 supplies two model interfaces.
+The coherent endpoint-reflection section assumes D(t)=exp(−it Γ Z/2)
+on a drive qubit with a retained signed mark. The section on coherent
+preparation from calibrated normal coordinates uses phase-referenced
+controlled selection of native words, fixed ancillary rotations, and
+reflections on a blank selector. Use these interfaces on the same retained
+mark and the registered auxiliary purifier. The guarded carrier stays
+stationary during these auxiliary operations.
+
+1. Exact native masks on the purifier.
+
+For cyclic imaginary units r,s,u with rs=u, set
+
+    a'=(1+r+s−u)/2,    a=(1−r+s+u)/2=u a'.
+
+The bilateral word (a,a)(a',a')^{-1} is (u,u). Its action q↦u q conj(u)
+fixes the scalar and u coordinates and negates r and s. The two factors
+have positive scalar half-unit coordinates on both sides, including the
+inverse of (a',a'), so they are two literal gates. A single literal cannot
+equal this half-turn. The kernel of the bilateral representation consists
+of the simultaneous signs, and neither lift of (u,u) has scalar part 1/2.
+These are the three nonidentity native involutions fixing the signed scalar
+coordinate. A signed native pair fixing 1 has equal factors and hence
+acts by Hurwitz-unit conjugation. Its nontrivial involutions arise exactly
+from the pure coordinate units, because the half-units induce order three.
+
+For any pair projector Q=P_r+P_s of this kind, the drive-qubit-controlled
+half-turn is (I−Q)⊗I+Q⊗Z. Conjugating it by qubit Hadamards yields the
+conditional flip W_Q=(I−Q)⊗I+Q⊗X. This uses the phase-referenced controlled
+word on the auxiliary purifier. Treating the word merely as a conjugation
+channel would lose the sign on the active control branch.
+
+2. An exact balanced insertion using two marked pulses.
+
+Write P_i for the desired coordinate and let P_j,P_k be the two other
+imaginary coordinates. Take Q=P_i+P_j and Q'=P_i+P_k. Run the following
+product with the rightmost factor first.
+
+    W_Q' D(t) W_(P_j+P_k) D(t) W_Q.
+
+The three flips return the drive qubit to zero on every purifier line.
+On coordinate i they make the qubit one during both drives, on the vacant
+coordinate they leave it zero during both, and on each remaining coordinate
+the two drives have opposite signs. The induced operation is exactly
+
+    exp(i t Γ (P_i−P0))
+
+with a clean drive qubit. Linearity gives the full coherent mark and
+purifier identity. Each flip uses two controlled literals, so the circuit
+uses six such calls and two drive pulses. Reversing the entire sequence
+implements the actual adjoint on the same initialized subspace. The total
+mark-linear action is |t| because the generator per unit exposure is Z/2.
+On a unit vector in P_i, the target has derivative of norm |t| with respect
+to the real mark. Duhamel's bound gives the matching lower bound on action
+in this drive model. For a fixed circuit required to work only at all actual
+RH ordinates, the entire-function argument in the controlled-reflection
+proof gives the same lower bound.
+
+3. Fixed real frames and the complex calibration factors.
+
+Any real rotation of the three imaginary coordinates is quaternion
+conjugation by a unit quaternion b. The source's selector construction for
+left multiplication L_b applies also to right multiplication R_conj(b).
+For each side, signed coordinate multiplication is a native endpoint and
+the four real coefficients have sum of absolute values at most two. Put
+their signed half-weights in the selector and complete the probability
+with equal weights on the two opposite scalar operators. The selector's
+zero block is the desired unitary divided by two. One iteration of the
+source's amplification gives block 3M−4M M* M equal to the unitary.
+Unitarity of that block ensures exact selector return on every input.
+Their product is Ad_b with exact signed registration and restores the
+selector. This brings a fixed real purifier projector to a coordinate
+line, so the balanced insertion applies to every real P_j of the guarded
+telescoping in its real rotation coordinates.
+
+The fixed calibration matrices A and B can be complex. For any U in U(3)
+its balanced extension is U direct-sum (det U)^{-1} on the vacant line.
+To realize it, write U=O_1 D O_2 with O_1,O_2 real special orthogonal and D
+diagonal unitary. Indeed, the real and imaginary parts of the symmetric
+unitary U^T U are commuting real symmetric matrices. A real orthogonal
+matrix S diagonalizes both and gives S^T U^T U S=D². Then US D^{-1} is
+both unitary and complex orthogonal, so it is real. Sign changes of
+columns and rows can be absorbed into D and yield special orthogonal
+factors. The real factors lift by Ad_b. The diagonal balanced extension
+is a product of the three balanced coordinate phases. Apply the same
+mask circuit with a fixed phase rotation exp(−i θ Z/2) on the drive
+qubit in place of D(t), requiring the ordinary phase calibration of that
+qubit. Thus the full fixed matrices and their actual inverses are available
+within the specified auxiliary control model.
+
+4. Assembly and physical source boundary.
+
+The lifted fixed factors and inserted phases preserve the occupied
+support, and their restrictions are the original address-7 factors.
+The drive and selector qubits return exactly at each completed factor.
+The existing strict trace guards, both crossed actual adjoints and the
+outer-to-S marked comparison therefore apply to the assembled operators.
+The original path and its both labeled Berger clocks can be retained by
+padding each detached auxiliary slot with a common stationary interval.
+The earlier chronological schedule uses at most four balanced insertions
+on its critical arm, including the second frame conjugation. If κ bounds
+the exposure rate of D(t), λ bounds one coherently controlled native
+literal's duration, and τ_fixed includes fixed frames, qubit rotations,
+and padding overheads, a sufficient condition from the certified carrier
+reserve is 8|t|/κ+24λ+τ_fixed ≤ 2a. The factor of two in drive time counts
+the two pulses for each insertion with generator Z/2.
+
+This yields an exact conditional compilation with the native two-letter
+half-turns as the only marked-mask targets. The Books interfaces concern
+the normal and drive registers described there. The remaining physical
+input is the ability to bind their signed coherent selector, fixed
+calibrations and retained-mark drive to this specific auxiliary purifier
+while meeting the stationary timing contract. A classical six-bit native
+address supplies the endpoint rotation. The relative branch calibration
+and independently addressed purifier coupling require that coherent port.
+
+5. A restriction when the available selector controls only left factors.
+
+Suppose the coherent selector implements just left quaternion multipliers.
+Allow arbitrary qubit and selector operations, the marked drive on the
+qubit, and any fixed list of unconditional native bilateral gates. Every
+right factor of those unconditional gates commutes with the left factors,
+ancillas and drive. Thus the full joint program at height x factors as a
+fixed right multiplier followed by a matrix whose entries in the ancilla
+indices are complexified left multipliers.
+
+If the ancillas return cleanly on the occupied rank-three space, they
+return cleanly throughout the four-dimensional purifier. Indeed each
+blank-to-nonblank block is L_c R_b for a complex quaternion c and a fixed
+unit b. In H_C ≅ M_2(C) the left action L_c multiplies both matrix columns
+by the same 2 by 2 matrix. Its rank is therefore even. A block vanishing
+on a rank-three space has rank at most one and must be zero. The resulting
+purifier unitary has the form U(x)=L_c(x) R_b. Comparing two marks cancels
+R_b, so U(x')U(x)* is a complexified left multiplier.
+
+For the balanced insertion that relative unitary must preserve the vacant
+scalar line. A left multiplier preserving that line is scalar, since its
+value at 1 is its defining quaternion. On the two occupied unselected
+lines the required relative insertion acts as identity, so the scalar
+would have to be one. It acts on the selected line by exp(i t (x'−x)).
+Any two marks with distinct target phases give a contradiction. The same
+argument covers an unbalanced insertion specified on the three active
+lines alone. Unitarity first forces the completed program to preserve the
+vacant line. One can replace the scalar vacancy by any real quaternion
+unit v, since L_c v=ηv likewise gives c=η.
+
+Thus reusing the selector solely through the left-multiplier special case
+does not supply the local guarded insertion. At a nonzero fixed t the
+distinct target phases exist on the RH catalogue by the fixed-frequency
+count-normalized estimate. The constructive circuit uses controlled
+bilateral half-turns, which act on both spin factors. This obstruction
+concerns the local clean insertion with a fixed vacancy and does not
+constrain every way to read a global relative phase.
+
+6. The source's fixed scalar-line reflection supplies the right factor.
+
+The same Books appendix at the pinned commit explicitly considers the
+additional scalar-line reflection J(q)=−conj(q) in its last-join
+reflector model. It is a fixed signed isometry with J²=I and
+
+    J L_b J = R_conj(b).
+
+It follows that the coherent left selector and two unconditional uses of
+J implement a controlled Ad_b by the product
+
+    C(L_b) (I⊗J) C(L_b) (I⊗J).
+
+The idle control branch is exactly identity, and the active branch is
+L_b R_conj(b). In particular take b=i,j,k to obtain all three native mask
+targets. The same conjugation supplies the right half of a fixed real
+calibration from the left selector preparation in section 3. No
+controlled version of J is needed in this construction. On the critical
+arm the fallback construction uses at most twenty-four controlled left
+coordinate multipliers and twenty-four additional J calls for the
+marked masks. Their measured times replace the 24λ term above. Costs of
+J in the fixed calibrations belong to τ_fixed.
+
+This connects three specific source interfaces. The drive supplies Γ,
+the left selector supplies signed coherent control, and the scalar-line
+reflection exchanges left and right on the four-mode purifier. The
+source treats J as an added carrier operation. Availability of that same
+reflection on the auxiliary purifier, with the supported timing and
+reference conventions, remains a physical premise.

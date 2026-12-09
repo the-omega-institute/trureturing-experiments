@@ -1,10 +1,46 @@
 # 《量子计算的几何直觉》第 39 章统一问题研究记录
 
+双重守卫与六相位校准下，48 个射影类的最优分数为 $m_*=0.205942949254405\ldots$。秩三构造达到该值，整数证书和同一代数对偶覆盖全部分支。 [全局最优值复算](replay/native-quotient-exact-optimum-replay.py)。
+
+严格最优参考态分为 120 对，首地址集合配合一次带符号局部读数可辨识全态。二值准入检验的最坏深度为十，共同第四门支持已配准记录的坐标消除。电荷一定向可用单态和三重态傅里叶读出相干回返。相对相位、标记保留和独立定向操作仍是实际 S 弧端口的条件。 [参考态辨识](replay/native-quotient-optimal-address-tomography.py) · [电荷一定向回返](replay/native-hopf-charge-one-orientation-return.py) · [稳定性证明](replay/native-quotient-optimal-stability-proof.txt) · [有向 Landau 读数](replay/native-quotient-oriented-landau-proof.txt)。
+
+若右旋转轴可以在门平面内连续调节，四段在近恒等处实现标记右旋。追加闭合四段并调节绕行双角，可以在固定圆速下同时配平两只 Berger 钟。实际 S 弧仍需提供倾斜转轴和标记相干控制。 [四段右旋与全圆上界](replay/native-continuous-right-guard-chart-replay.py) · [双钟雅可比](replay/native-right-dual-clock-trim-replay.py) · [有向 Landau 读数的时钟容差](replay/s-arc-oriented-landau-clock-tolerance.txt)。
+
+实际 S 弧与外半圆在共同平面速率下逐点匹配双钟，会产生至少 $\pi/15$ 的带符号终点角差。允许独立调速后，两只钟、带符号终点和端点纤维静止可以同时匹配。共同回返到初始标架后可拼接实际原生纯化相位控制。 [共同速率障碍](replay/s-arc-outer-dual-clock-obstruction-proof.txt) · [独立计时构造](replay/s-arc-independent-speed-dual-clock-proof.txt) · [原生拼接与站点回放](replay/s-arc-literal-purifier-splice-replay.py)。
+
+标准 S 弧速率下的双钟轮廓有严格有理包围，且有限纤维峰值迫使两路速率比离开一。高度通过有界线性相互作用进入时，精确回返把相位限制为仿射延迟。仅给正 Cayley 副本时，固定容差的相干个体相位需四次方副本阶。 [有界双钟回放](replay/s-arc-bounded-independent-clock-replay.py) · [速率比下界](replay/s-arc-clock-speed-ratio-lower-bound.txt) · [谱作用量证明](replay/s-arc-spectral-exposure-rigidity-proof.txt) · [Cayley 副本证明](replay/s-arc-cayley-coherent-copy-budget-proof.txt)。
+
+大纤维速率上限下，匹配双钟与带符号终点的最小平面速率比偏差具有尖锐常数。精确回返的谱作用量亏差为 $c/T$ 时，最坏相位误差趋于 $2\sin(\min(c,2\pi)/4)$。相干回返的 Cayley 程序给出与联合精度匹配的副本界。 [速率比常数](replay/s-arc-sharp-speed-ratio-cap-replay.py) · [谱作用量过渡](replay/s-arc-spectral-action-critical-window-proof.txt) · [相干程序精度](replay/s-arc-cayley-copy-precision-proof.txt)。
+
+带标记驱动的两次脉冲和原生坐标半转精确实现平衡纯化相位。标量线反射交换左右乘子，使左乘相干选通可以复用。四维实端口的秩三相位误差和可读高度有限排程的阈下误差有尖锐公式。 [半转编译](replay/s-arc-native-balanced-mask-proof.txt) · [整数与有理数复算](replay/s-arc-native-balanced-mask-replay.py) · [实端口误差](replay/s-arc-native-real-port-sharp-error-proof.txt) · [有限排程](replay/s-arc-spectral-menu-exact-return-proof.txt)。
+
+一个相干地址可生成全部四元数相位掩码。按实际守卫顺序重排空模相位，两路各用四次标记驱动，S 路的满四模作用量达到下界。共同增益漂移在 $1/T$ 尺度同时产生尖锐个体误差和 Landau 系数过渡。 [单地址编译](replay/s-arc-single-address-coherent-masks-proof.txt) · [实际守卫更新](replay/s-arc-centered-mask-clock-optimum-proof.txt) · [增益过渡](replay/s-arc-marked-gain-critical-window-proof.txt)。
+
+用库中已核验的深度一空间 QRAM 查询，把占据纯化位异或进同一驱动位，精确实现三个四元数掩码。指定的 S 路中间更新在占据空间上已需 $2|h|$ 标记作用量。只有局域固定校准时，单地址实现半转恰需两次相干调用。 [空间查询编译](replay/s-arc-spatial-routing-purifier-mask-proof.txt) · [精确复算](replay/s-arc-spatial-routing-purifier-mask-replay.py) · [占据子空间下界](replay/s-arc-centered-active-action-lower-bound.txt)。
+
+Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。一个控制位的两块交换后，净回返相位共有 32 种。若要求整秩三支撑和固定乘积控制态回返，放宽模型的尖锐相位误差为 $2\sin(\pi/8)$。 [相位分类](replay/hurwitz-shell-exact-phase-menu-proof.txt) · [1152 个矩阵的整系数分解](replay/hurwitz-shell-exact-phase-menu-replay.py)。
+
+对有限分支的 Hurwitz 壳，长为 ℓ 的置换环把相位扩展到八倍与十二倍 ℓ 次单位根。固定乘积参考与完整秩三支撑都回返时，尖锐最坏误差为 `2 sin(π/(4M))`。二次幂分支可用可逆有符号加法实现同一参考态的精确相位回返。门时长、相干索引和固定校准计入双钟静止余量。 [多分支证明](replay/hurwitz-shell-multibranch-phase-menu-proof.txt) · [网格复算](replay/hurwitz-shell-multibranch-phase-menu-replay.py) · [移位与时钟证明](replay/hurwitz-shell-signed-shift-clock-proof.txt) · [整数电路复算](replay/hurwitz-shell-signed-shift-clock-replay.py)。
+
+相干 Cayley 端点消去可为有限相位目录制备保持标记的二进制指标。当相位网格比平均零点间隔细时，Montgomery 的受限频带估计给出 Cayley 查询数或谱直径积分的 Ω(T² log T) 下界。这个下界允许 o(1/log T) 的完整回返误差。 [指标制备与逆算](replay/hurwitz-shell-cayley-index-return-proof.txt) · [相干制备复算](replay/cayley-endpoint-elimination-replay.py) · [查询与暴露下界](replay/hurwitz-shell-cayley-grid-query-lower-bound.txt) · [网格与重数复算](replay/hurwitz-shell-cayley-grid-replay.py)。
+
+在原生双侧 Hurwitz 门的双重守卫模型中，两路每步的完整重叠都等于 $1/2$。六相位最优分数位于 $[118901\sqrt3/10^6,103/500)$。有理密度覆盖全部 48 个射影类，给出左端可达值。整数证书排除右端，辅助重叠两分量各容许 $1/200000$ 守卫误差。 [有理密度与地址复算](replay/native-quotient-tensor-coherence-replay.py) · [整数证书复算](replay/native-quotient-guard-gap-replay.py) · [三参数子族区间复算](replay/native-quotient-three-parameter-replay.py)
+
 本仓库保存贝伦德球壳、黎曼零点谱、算术舒尔枢轴、规范耦合阈值与质子选择定则的阶段性推导、反例和复算输入。各节列出模型假设、证明和对应的验证命令。研究中的物理模型与开放问题沿用原记录的证据分级。
 
 对胜出的三维稳定子码，用四个子空间的正负谱可排除任何最优输入的非对角相干项，从而确定全部最优约化信号态。[三维码完整信号态的唯一性证明](replay/route-readout-certificates/query-notes/stabilizer-signal-uniqueness.md)
 
 第 39 章统一问题的后续推导、反例和复算均在本公开实验目录维护。当前四问位于书的 §33.9。以下实验可单独阅读和重放。
+
+§39.12 的有理平面 CHSH 测量族若规定斜边上限 $C$，最佳平方读数在 Pell 递推斜边处逐级上升。上限 13 时，取等斜边仍为 5，距平方值 8 的差为 $4/25$。 [上限公式与整数枚举](replay/ch39-rational-chsh-cutoff.md)
+
+允许两端局部泡利校准律含轴外权重时，一个双 Kraus 信道把每次单态输入的 Bell XOR 固定为所选轴。两条局部律给出的联合表上界为 $7/10$，实际差额为 $3/10$。使用固定边缘的尖锐单项上界，差额为 $2/5$。 [三条轴的精确复算](replay/ch39-hopf-holonomy-channel.md#局部律含轴外权重时的-bell-校准差额)
+
+固定单态输入，双比特 CPTP 信道的 Bell XOR 概率相对固定边缘尖锐上界的最大差额为 $3(1+\sqrt{129})/64$。四项 Kraus 构造取等，三条轴上的同一有理参数给出差额 $95/164$。 [取等构造和精确复算](replay/ch39-hopf-holonomy-channel.md#单态输入的最大-bell-校准差额)
+
+把均匀 Bell 输入与单态混合后，达到最大校准差额的割随单态权重改变。在三条轴上，权重 $1/2$ 的两标签割给出 $1/4$，权重 $18/23$ 的单标签割给出 $549/1288$。 [信道构造与复算命令](replay/ch39-hopf-holonomy-channel.md#混合-bell-输入的最大校准差额)
+
+当四个 Bell 标签的输入概率为 $(11,24,27,34)/96$ 时，单标签割及其补割的最大差额为 $1/16$，两标签割的最大差额为 $13/96$。两项都在三条目标轴上由实际信道取到。 [矩阵与对偶复算](replay/ch39-hopf-holonomy-channel.md#非对称-bell-输入的校准差额)
 
 第 39 章的两胞模型固定两侧相同的泡利噪声边缘 $p$，并预备一个共享单态。联合误差律可达到的最小输出纠缠负度为 $\max(0,2\max_i p_i-3/2)$。[两胞联合表与精确复算](replay/ch39-hopf-holonomy-channel.md#最小纠缠负度与可分输出) 允许两侧边缘不同时，可分输出存在的边界是 $\max p+\max r\le3/2$。[异边缘复算](replay/ch39-hopf-holonomy-channel.md#两侧泡利边缘不同时) · [指定 Bell 分布并重建联合表](replay/ch39-hopf-holonomy-channel.md#指定-bell-分布的可达性与联合表重建) · [固定边缘的最小 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最小-chsh-值) · [固定边缘的最大 CHSH 值](replay/ch39-hopf-holonomy-channel.md#固定两侧边缘的最大-chsh-值)
 
@@ -13,6 +49,28 @@
 固定同一组全支撑边缘，只在一组测量设置更换联合律，可得到 CHSH 值 $12/5$。两组设置的相关已经能检验是否共用一张联合表。 [相关不等式与精确复算](replay/ch39-hopf-holonomy-channel.md#固定边缘时检验联合律的设置依赖)
 
 两侧在三个标签上均匀时，有一族 Bell 输出各自唯一确定联合表。沿这族，联合表总变差恰为异或输出总变差的 $3/2$ 倍。 [唯一表与距离复算](replay/ch39-hopf-holonomy-channel.md#异或输出低估联合表的总变差)
+
+固定两边边际与 XOR 输出后，单项跨轴读数的差至多为 $\delta$，且第四标签的两边权重之和至多为 $\eta$ 时，联合表总变差的尖锐上界为 $\min(1,3\delta/4+6\eta)$。第四标签完全缺失时，一项读数就能恢复环流。 [单项读数、误差界与取等复算](replay/ch39-hopf-holonomy-channel.md#单项跨轴读数与第四标签权重)
+
+三项精确的跨轴读数即可把共同第四标签权重的总变差系数从 6 压到 2，两个有向循环恰是达到此保证的三项选法。 [读数组合的尖锐界与复算](replay/ch39-hopf-holonomy-channel.md#多项精确读数的选择)
+
+若三项循环读数容许逐项误差，最坏总变差为 $\min(1,3\delta/4+2\eta)$。 [误差界与取等复算](replay/ch39-hopf-holonomy-channel.md#有向循环读数的误差界)
+
+若给定两侧完整边际与 XOR 分布，且三项循环读数精确一致，则总变差的最大值是四倍的最小概率。这个最小值同时比较三个分布的单标签概率和三条 Klein 切割的二元联合概率。任一概率为零即可唯一恢复联合表。 [固定三组分布的直径与有理复算](replay/ch39-hopf-holonomy-channel.md#固定三组分布下的精确循环直径)
+
+若还给定了三项循环读数的实际数值，所有可行联合表构成一个平移后的三维单纯形，或在直径为零时只剩一张表。把未测的三个特征标系数置零后做逆变换，四个块最小值的和决定记录是否相容，也给出相容记录的直径和重建公式。 [固定循环读数的单纯形与复算](replay/ch39-hopf-holonomy-channel.md#固定三项循环读数的可行表)
+
+固定可行的行、列和 XOR 标定后，最小逐项共同容差可由单条约束与等权相加后法向量恰有一个非零坐标的约束对算出。满支撑对照的最强单条下界是 $3/8$，实际容差为 $9/16$。 [组合约束与取等复算](replay/ch39-hopf-holonomy-channel.md#固定非均匀标定的最小循环读数容差)
+
+给定可行的行、列与 XOR 分布后，一个循环符号三元组的最大概率是四个格容量之和。每格容量同时受单标签与二元切割约束。有一组分布的单标签上界为 $1/3$，实际最大概率为零。 [符号概率上界与取等复算](replay/ch39-hopf-holonomy-channel.md#固定非均匀分布下的循环符号概率)
+
+单一固定双比特替换信道可给出均匀的局部泡利标定与原始 Bell 概率，同时使正本征态循环读数达到 $(1,1,-1)$。混入均匀态后，读数排除共同经典联合表的可见度阈值为 $1/3$。 [固定信道与输入符号对照](replay/ch39-hopf-holonomy-channel.md#固定替换信道的循环读数对照)
+
+在同一个相关相位信道中，单态原始 Bell 标定与正负本征态均衡的零循环读数，要求共同经典泡利表容差至少为 $\max(0,1-2\varepsilon)$，且可取等。等概率输入四个 Bell 标签并记录输入与输出的 XOR 时，零记录在所有噪声权重下相容。 [两种 Bell 标定的推导与复算](replay/ch39-hopf-holonomy-channel.md#同一相位信道的两种-bell-标定)
+
+对符号校正的泡利读数，均匀输入四种 Bell 态并记录标签 XOR，可为任意固定双比特完全正保迹信道生成一张共同泡利表。每个非均匀输入律都有一个相关相位信道，在两个循环方向上检验出不相容。 [采样条件、推导与复算](replay/ch39-hopf-holonomy-channel.md#均匀-bell-输入与共同泡利表)
+
+非均匀 Bell 输入下，某个双比特相位旋转可让两组局部泡利律和 Bell XOR 律本身排除共同表。设活跃 Bell 标签对的输入质量为 $M>1/2$，该旋转族的最大校准差为 $(2M-1)^2/(4M)$。 [标定不等式与精确复算](replay/ch39-hopf-holonomy-channel.md#非均匀-bell-输入的标定不相容)
 
 《Omega 统一论》所引独立复算程序、数据与输入说明亦在 [replay/](replay/) 维护，可在实验仓中独立复算。[六段路径的有限数值证书](replay/route-readout-certificates/README.md)列出原始零点表、摘要和运行依赖。[三次原生调用的有理证书](replay/native-three-query/README.md)给出自适应正确率严格超过并行策略的整数见证和四项离线复算。
 
@@ -93,6 +151,18 @@
 | 短弧先行正安置的三对五有理目标还能在哪些局部处缩小？ | 模 121 排除 528 个带符号目标球中的 18 个。431 处的三个空纤维与既有筛耦合，排除正半径 $(+,+,-)$ 分支中的 1240 个共享周期类。 | [11 进提升回放](replay/waist-four-four-runge/waist-three-five-eleven-lifts.py) · [431 耦合回放](replay/waist-four-four-runge/waist-three-five-mordell-431.py) · [11 进有理像](replay/waist-four-four-runge/waist-three-five-eleven-projection.py) |
 | 平方输运范数的共享素数受哪些二次特征限制？ | 在一个分裂素数的两个高斯嵌入处排除 32 个代表分量各一个标记。129 个分裂素数另外给出满秩的 256 列二次特征矩阵。 | [共同素数](replay/waist-four-four-runge/waist-four-four-square-norm-frobenius.py) · [Kummer 秩](replay/waist-four-four-runge/waist-four-four-kummer-rank.py) |
 | 四对四腰面配对的共享素数有哪些精确估值？ | 双向高斯对角回放核对首控制的估值关系。在 128 条有效分支上，对侧控制的二次关系给出精确三阶估值。 | [高斯对角](replay/waist-four-four-runge/waist-four-four-complex-diagonals.py) · [双向对角](replay/waist-four-four-runge/waist-four-four-double-diagonal.py) · [对侧控制](replay/waist-four-four-runge/waist-four-four-opposite-affine-valuation.py) |
+| 四对四的两项首控制能否恢复有符号输运？ | 32 个标记成分在控制平面上双有理，输运可由 Sylvester 余子式恢复。控制像的双次数为 (52,52) 或 (50,50)。固定低次数关系给出有效有限切片，对侧平方因子给出联合高度盒计数。 | [输运恢复证明](replay/waist-four-four-runge/waist-four-four-fixed-rational-control-relation.txt) · [101 进秩复算](replay/waist-four-four-runge/waist-four-four-control-fibre-rank.py) · [对侧控制计数](replay/waist-four-four-runge/waist-four-four-opposite-square-part-count.txt) |
+| 有理四对四能否采用低高度首角偏移？ | 704 个精确结式排除约分高度至多四的非零有理偏移。长弧先行负安置还排除模 31 的两类偏移。模 59 对 32 个标记分量排除 529 对分量与剩余类。 | [首角偏移证明](replay/waist-four-four-runge/waist-four-four-fixed-first-offset.txt) · [有理消元](replay/waist-four-four-runge/waist-four-four-fixed-first-offset.py) · [射影同余](replay/waist-four-four-runge/waist-four-four-offset-residues.py) |
+| 四种四对四安置能否共同排除一个首角偏移剩余类？ | 七个惰性素数各排除若干代表分量，合计覆盖 32 个分量。所有安置均排除偏移 345133139233 模 5876101180163 的剩余类。 | [同余证明](replay/waist-four-four-runge/waist-four-four-offset-crt.txt) · [射影回放](replay/waist-four-four-runge/waist-four-four-offset-crt.py) · [32 项证书](replay/waist-four-four-runge/waist-four-four-offset-crt-witness.log) |
+| 四对四首角偏移投影的次数与群是什么？ | 32 个分量的特征零次数为 68、72、84、88，每个投影的算术与几何群均为相应满对称群。 | [次数证明](replay/waist-four-four-runge/waist-four-four-offset-degree-bound.txt) · [特征零复算](replay/waist-four-four-runge/waist-four-four-offset-degree-bound.py) · [群证明](replay/waist-four-four-runge/waist-four-four-offset-monodromy.txt) · [群回放](replay/waist-four-four-runge/waist-four-four-offset-monodromy.py) |
+| 四对四能否有约分高度至多 32 的非零首角偏移？ | 32 个代表分量上的 1272 个新坐标偏移经模筛后留下 1334 个特征零切片。首控制的结式无有理根。 | [高度 32 证明](replay/waist-four-four-runge/waist-four-four-offset-height-sieve32.txt) · [精确回放](replay/waist-four-four-runge/waist-four-four-offset-height-sieve.py) · [复算结果](replay/waist-four-four-runge/waist-four-four-offset-height-sieve32.log) |
+| 四对四相反控制的两项二次读数能共享哪些平方自由核？ | 三组分别恰有 4、4、8 类有理核。中间组另有四个处处局部可解的覆盖，对应同一个非零 Tate–Shafarevich 类。 | [证明](replay/waist-four-four-equal-square-kernel.txt) · [回放](replay/waist-four-four-equal-square-kernel.py) · [局部与有理读数](replay/waist-four-four-equal-square-kernel.log) |
+| 四对四的偏移范数剔除共享输运素数后能限制什么？ | Gaussian 特殊纤维给出剩余偏移范数对输运高度的有效幂界，覆盖 32 个标记成分。四个次数代表还给出剩余范数至多两个奇素因子时的有效枚举。 | [除子与高度证明](replay/waist-four-four-runge/waist-four-four-offset-exceptional-fibres.txt) · [算术回放](replay/waist-four-four-runge/waist-four-four-offset-residual.py) · [特殊纤维四例](replay/waist-four-four-runge/waist-four-four-offset-exceptional-fibres-samples.log) |
+| 偏移剩余范数的两奇素数枚举覆盖多少分量？ | 32 个特征零高斯纤维全部通过。扣除固定除子后的基点和无穷远接触均为零，交叉接触为 $48-2m$，两素数条件覆盖全部代表。 | [完整复算](replay/waist-four-four-runge/waist-four-four-offset-exceptional-fibres-full.log) · [证书](replay/waist-four-four-runge/waist-four-four-offset-exceptional-fibres.txt) |
+| 任一首控制的剩余范数能限制四对四输运吗？ | 32 个分量均可用任一臂中至多七个不同奇素因子有效枚举，其中八个分量可放宽至八个。两首控制范数的公因子至多含一个奇素数时也可有效枚举。 | [证明](replay/waist-four-four-runge/waist-four-four-offset-arm-residual.txt) · [精确回放](replay/waist-four-four-runge/waist-four-four-offset-arm-residual.py) · [核验结果](replay/waist-four-four-runge/waist-four-four-offset-arm-residual.log) |
+| 首控制范数的公共公因子可含多少不同奇素数？ | 公共 Gaussian 控制点的切锥使全部 32 个分量容许七个奇素因子。首个代表的异号切锥再分裂一次，可放宽至八个。 | [证明](replay/waist-four-four-runge/waist-four-four-offset-common-tangents.txt) · [精确复算](replay/waist-four-four-runge/waist-four-four-offset-common-tangents.py) · [支撑计数](replay/waist-four-four-runge/waist-four-four-offset-common-tangents.log) |
+| 第三切锥能否提高四对四公共公因子的枚举门槛？ | 32 个分量均可容许八个不同奇素因子。四个公共 Gaussian 点的 delta 贡献总和为 312。复位与相位首项给出公共素数幂的输运条件。 | [证明](replay/waist-four-four-runge/waist-four-four-offset-common-contact.txt) · [第三切锥复算](replay/waist-four-four-runge/waist-four-four-offset-common-tangents.py) · [输运首项复算](replay/waist-four-four-runge/waist-four-four-offset-common-transport-jets.py) |
+| 64 个原生门的四项定向 Hopf 读数最多能分开多少？ | 四个符号轨道给出全局最优间距 $1/\sqrt 5$。同一有理轴的两次标量均值也可识别全部地址，给出精确间距 $3068/26011$。 | [分离证明](replay/native-hopf-four-channel-separation.txt) · [整数区间回放](replay/native-hopf-four-channel-separation.py) |
 | 四对四匹配的复输运边界可提供多少闭支撑？ | 32 个投影纤维各有至少 10 个闭支撑。由此得到对 Cayley 范数至多九个不同素因子的有效搜索。 | [复边界精确回放](replay/waist-four-four-runge/waist-four-four-complex-boundary.py) |
 | 四对四腰面配对的 Runge 边界如何分裂？ | 双向精确计算首角和输运边界，分裂分支给出至少 38 个高斯域闭支撑及总计 88 个闭支撑。 | [边界因子](replay/waist-four-four-runge/waist-four-four-runge-fibres.py) · [正规化首个边界](replay/waist-four-four-runge/waist-four-four-first-boundary-runge.py) · [分裂方向](replay/waist-four-four-runge/waist-four-four-split-runge-boundary.py) |
 | 八个短原生方向的切线守卫需要多少地址位？ | 在指定的有理标定上实现 37 个掩码。六个位可编码全部掩码，单一首启用 FRACTRAN 程序在 296 种输入上执行对应查询。 | [整数回放](replay/native-short-guard-register-replay.py)，运行 `python3 experiments/ch39-omega-research/replay/native-short-guard-register-replay.py`。 |
@@ -2365,3 +2435,429 @@ cd replay
 python3 ch39-native-hypercharge-filter.py
 python3 ch39-heldout-schur-threshold.py
 ```
+
+## 四步连续守卫相位
+
+在相同的四个原生地址步上，地址 7 的两次回程可连续实现任意相对相位。两路均使用编程纯化，载体时序一致。现有 S 弧比较可在共同实际回程后接入该控制，也可使用独立载体的乘积时钟。原实验室时长下的乘积时钟构造保留两路固有时相等。谱相干版本需要标记谱酉及其到三个纯化子空间的受控操作。
+
+- [四步构造与谱守卫证明](replay/native-purifier-continuous-phase-proof.txt)
+- [奇异值和六个方程的区间复算](replay/native-purifier-continuous-phase-replay.py)
+- [单载体障碍的复算](replay/s-arc-native-first-guard-replay.py)及[乘积时钟证明](replay/s-arc-native-product-clock-proof.txt)
+- [地址 2 的八步构造](replay/native-purifier-four-loop-cover-proof.txt)及[六椭圆复算](replay/native-purifier-four-loop-cover-replay.py)
+
+在复算目录运行 `python3 native-purifier-continuous-phase-replay.py`，需 SymPy 和 mpmath。
+
+## 单载体四步等时与有限字母表限制
+
+使用一只 Berger 时钟时，共用同一原生载体的两路经同步重参数化和水平回程，可在原实验室总时长内完成地址 7 的两次有守卫回程。结论沿用受控纯化和相干谱输入。有限字母表若要求精确复现每个 RH 标记相位，则所需词长至少随零点截断高度的二重对数增长。
+
+- [单载体等时证明](replay/s-arc-four-step-same-register-timing-proof.txt)
+- [严格时长余量复算](replay/s-arc-four-step-same-register-timing-replay.py)
+- [有限字母表深度下界](replay/native-marked-unitary-finite-alphabet-bound.txt)
+
+用 Python 3 运行时长复算。复算只依赖标准库。
+
+## 共用载体的双钟单回程
+
+把纯化因子分到两路后，每路仅执行一次地址 7 往返。在给定相干谱控制的条件下，两路实现连续相对谱相位。按两个带标签 Berger 时钟的最大速度共同重新计时，完整载体路径在原实验室总时长内严格类时，两只钟各自保持两路逐时相等。
+
+- [双钟单回程证明](replay/s-arc-two-step-dual-clock-phase-proof.txt)及[七个方程的复算](replay/native-purifier-single-return-replay.py)
+- [异步前向双钟证明](replay/s-arc-asynchronous-dual-clock-proof.txt)及[积分约束复算](replay/s-arc-asynchronous-dual-clock-replay.py)
+- [串行四步的双钟下界](replay/native-dual-clock-leg-lower-bound-proof.txt)及[长度下界复算](replay/native-dual-clock-leg-lower-bound-replay.py)
+- [行列式为一的平衡谱耦合](replay/native-balanced-spectral-lift-proof.txt)
+
+三个复算均使用 Python 3 和 mpmath。单回程复算还使用 SymPy。
+
+## 双钟谱耦合与相干相位副本
+
+带空模的平衡谱耦合可由保留纵坐标模型中的两个交换 Pauli 半脉冲实现。载体双钟行程为静止控制留下严格多于 2a 的时间。单个素数相位副本配合固定三循环，可精确读取带已知衰减的 Landau 重叠。若接口仅提供同一零点的纯 Cayley 相位副本，在完整回返目标下，一致误差趋零的门槛为 n/T⁴→∞。
+
+- [平衡谱耦合与时长证明](replay/s-arc-balanced-spectral-timing-proof.txt)及[区间复算](replay/s-arc-balanced-spectral-timing-replay.py)
+- [相干程序的精确最坏误差与副本门槛](replay/native-coherent-phase-program-proof.txt)
+
+运行时长复算需 Python 3 与 mpmath。
+
+## 原生相位程序槽与 Cayley 查询门槛
+
+将地址 30030 的固定循环放在独立辅助寄存器的载体静止槽，可用给定的一个素数相位副本得到精确的校准 Landau 重叠。载体的两个原生守卫和交叉伴随保持。若可相干查询 Cayley 相位以先制备程序，再用固定相对酉比较，完整回返误差一致趋零的查询门槛为 n/T²→∞。
+
+- [分段原生程序循环](replay/native-staged-prime-phase-copy-proof.txt)
+- [Cayley 相干查询制备门槛](replay/native-coherent-cayley-query-preparation-proof.txt)
+
+## 一次与两次正交短弧的相干读出
+
+在两条等时的逆 Gauss 短路径上，实际伴随可抵消每次回波共有的右因子。保持有向弦的框架漂移允许把二阶带符号信号放大到常数量级。Bell 对的迹读出与地址 30030 的素数相位副本相乘，给出复 Landau 重叠。两路须能受相干控制，并共享定时的有向弦参考。若参考试验可复现相位试验的条件振幅，随机截断允许在振幅逐标记漂移时作无偏校准。
+
+- [相干回波与两个下界](replay/orthogonal-short-arc-coherent-landau-echo-proof.txt)
+- [条件校准与截断误差](replay/orthogonal-echo-conditional-landau-calibration-proof.txt)
+- [四元数与条件校准复算](replay/orthogonal-short-arc-landau-replay.py)
+
+在复算目录运行 `python3 orthogonal-short-arc-landau-replay.py`，需要 SymPy。
+
+## 原生切向迹与带标记素数相位
+
+等时短弧取对称纬度后，交换二腿顺序的正向路径实现反向签名输运，并保留实际直角。普通右卦迹给出带符号的弦向读数。保留原始一阶谐波偏移时，奇次素数幂需要一次地址读取，偶次需要同一零点下两次独立重采样。配合条件几何标定，固定整数的相位均值给出尖锐高度截断的 Landau 读数。
+
+- [等时正向逆输运](replay/orthogonal-forward-only-echo-proof.txt)
+- [原生迹、素数幂读出和偏移误差界](replay/orthogonal-native-trace-landau-proof.txt)
+- [切向迹和偏移系数复算](replay/orthogonal-native-trace-landau-replay.py)，使用 Python 3 和 SymPy。
+
+## 隐藏地址与三元复合门的素数相位
+
+普通四维门调用能无偏读出一个隐藏地址位，最小绝对输出界为 2。共享同一零点的三槽中，只要保留偏移，给定三元复合门的一次末端测量即可无偏恢复六个已分配素数所支持的固定整数相位乘以已知系数。
+
+- [隐藏位下界、槽数和末端读数](replay/native-hidden-address-bit-proof.txt)
+- [矩阵和偏移滤波复算](replay/native-hidden-address-bit-replay.py)，使用 Python 3 和 SymPy。
+
+## 原生坐标端点与法向闭路读出
+
+用两步纯左门词和普通四元数坐标基实现三元相位的双侧实探针。余因子恒等式还给出法向闭路的有向迹读出。固定门字母表与趋近恒等的几何输运之间有明确的算子距离界。闭路抵消了一阶顶点扰动，精度要求为相对短尺度趋零。偏移滤波的最小二阶矩和有限记录方案一并给出。
+
+- [坐标探针、算子距离与闭路精度](replay/native-composite-coordinate-port-proof.txt)
+- [最小二阶矩及有限偏移记录](replay/native-offset-filter-minimum-moment-proof.txt)
+- [端点矩阵与滤波常数复算](replay/native-composite-coordinate-port-replay.py)，使用 Python 3 和 SymPy。
+
+## 等时短弧的有理法向输运复算
+
+先以高精度计算实际等时形状，再取保留相反端点纬度的有理法向。复算逐边精确核验双侧四元数公式，并检查交换腿序后的闭路是原闭路的逆。两个尺度都保留了放大后的有向弦信号。
+
+[短弧与有理双侧输运复算](replay/orthogonal-mounted-echo-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 有符号 AXIOM-Ω 几何和三元比较
+
+一次有符号 Ω 比较给出几何迹的原生比例。保持同一三元复合输出，做两次独立有符号比较，可无偏恢复平方读数，最小绝对输出界为 4。三槽中的单次有符号二值比较无法提取同一卦上两个非零偶次谐波。
+
+- [同输出比较、最优上界和谐波下界](replay/axiom-omega-ternary-readout-proof.txt)
+- [有符号二值矩和原生矩阵复算](replay/axiom-omega-ternary-readout-replay.py)，使用 Python 3 和 SymPy。
+
+## 同一零点上的三槽新抽样与实素数幂
+
+在每个三槽门词只用一次有符号比较时，按每侧素数指数的奇偶计数即可确定精确读出的最少门词数。需要两词时，两词可在同一零点独立重采样偏移。偏移不记录时，均匀正的迹参考和切比雪夫递推仍给出素数幂相位的实部。
+
+- [门词数上下界和二阶矩](replay/axiom-omega-fresh-packet-phase-proof.txt)
+- [不记录偏移的实素数幂](replay/axiom-omega-unrecorded-offset-prime-proof.txt)
+- [双侧门与指数模式复算](replay/axiom-omega-fresh-packet-phase-replay.py) · [参考迹与六个余弦复算](replay/axiom-omega-unrecorded-offset-prime-replay.py)，使用 Python 3 和 SymPy。
+
+## 等时等回转角的短路径
+
+对任意充分小的尺度，一次与两次正交路径可同时匹配端点、余弦乘积钟、实际弧长和闭路主旋角。定向弦保留二阶轴向差异。两读头独立倾斜时，首次可重合的极限倾角约为 7.32873 度。
+
+- [解析形状、精确匹配和定向读数](replay/orthogonal-equal-trace-short-mounting-proof.txt)
+- [区间核验与实际路径复算](replay/orthogonal-equal-trace-short-mounting-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 同一短路径族的角差与形状反演
+
+在同一等实际时长及等余弦乘积钟的解析路径族中，回转角匹配与总法向角匹配各有一个零点。定向弦的放大读数在共同钟标定下可稳定反演形状。
+
+- [连续族、形状反演与钟误差](replay/orthogonal-short-mounting-clock-curve-proof.txt)
+- [外向区间核验及实际路径复算](replay/orthogonal-short-mounting-clock-curve-replay.py)，使用 Python 3、mpmath 和 SymPy。
+
+## 有时限的短路径校准与零点漂移
+
+若每次几何回声的弧长有固定上限，在独立单比特模型中达到固定采样精度需要期望移动弧长 Θ(T² log² T)。同一零点可跨多轮保留时，重复读出几何增益只需一份 Ω 相位包。若先读出原零点相位，再在匹配的两臂中校准几何，则持续受限的高度漂移给出可量化的偏差界。
+
+- [回声时限、最优取样与载体复位条件](replay/orthogonal-marked-motion-budget-proof.txt)
+- [增益漂移、零点串扰与 Cayley 查询下界](replay/orthogonal-retained-gain-drift-proof.txt)
+- [相关读数的精确有理数复算](replay/orthogonal-retained-gain-drift-replay.py)，使用 Python 3 的标准库。
+
+## 四元数寄存器的态无关回声
+
+左四元数回声的有符号读出具有标量效应。重复读出只需复位路径比特。实双侧动作可用四种普适平均选择消除自旋态依赖，四是最少选择数。从登记标量态出发，每步要求重叠 1/2 时，两门词达到最少门数。实切向旋转的平均增益保留短支定向弦符号。
+
+- [标量效应、最少选择数和重叠约束](replay/orthogonal-state-independent-echo-proof.txt)
+- [门词、四种选择的全部单门组合及定向读数复算](replay/orthogonal-state-independent-echo-replay.py)，使用 Python 3 标准库。
+
+## 守卫法向环路的切向自旋平均
+
+每步法向重叠为 1/2 的正规反高斯环路给出 49 个有理权重的准备选择。它们把实对称切向效应平均为标量。符号参考用相同三角环路的正向、逆向组合匹配两臂的弧长。包含参考时，每臂至多十八段辅助弧，体弧长上界为 3√2π。
+
+- [规范输运、混合权重和共同钟条件](replay/orthogonal-canonical-guarded-tangent-echo-proof.txt)
+- [实际三角环路及六个对称方向的精确复算](replay/orthogonal-canonical-guarded-tangent-echo-replay.py)，使用 Python 3 标准库，复用 #2176 的四元数运算。
+
+## 五弧切向准备与三弧匹配参考
+
+四弧无法对所有对称切向效应作标量化。正规图的五弧准备达到下界。两臂反向遍历同一三弧参考时，弧体反射匹配参考钟的前缀。赤道上，每臂辅助体弧长小于 2.884，最长五弧准备类的最小平均值约为 2.506。
+
+- [最少准备弧数与正规图证书](replay/orthogonal-shortest-guarded-tangent-preparation-proof.txt) · [有理数复算](replay/orthogonal-shortest-guarded-tangent-preparation-replay.py)
+- [三弧参考的前缀钟匹配](replay/orthogonal-three-arc-matched-tangent-reference-proof.txt)
+- [赤道体弧长与区间对偶](replay/orthogonal-equatorial-guarded-arc-clock-proof.txt) · [区间复算](replay/orthogonal-equatorial-guarded-arc-clock-replay.py)，使用 Python 3 和 mpmath。
+
+## 单边校准与镜像匹配参考
+
+增加一个有理法向边校准及其逆后，原生双侧门可以编译切向准备和镜像参考。两种参考的恒定生成元轨迹逐点反射配对，度量钟前缀相同。连同制备每臂最多 40 脉冲。复算同时核验正规弧体的高度界和三个方向的有符号增益。
+
+- [单边校准、参考钟与切向增益](replay/orthogonal-single-calibrated-edge-proof.txt)
+- [守卫、运动轨迹与增益的精确复算](replay/orthogonal-single-calibrated-edge-replay.py)，使用 Python 3 标准库。
+- [参考互换与短回声扰动界](replay/orthogonal-balanced-reference-error-proof.txt)
+
+## 原生门的半程与精确三进分母
+
+在实际停点检查守卫时，规范半重叠边等于原生双侧门的半程作用。五弧准备与三弧参考每臂至多八个半脉冲。左右速率的差可表现为切向扭转。若两侧恒定速率可交换，中点互换可精确消去该扭转。
+
+- [半程门、停点守卫和速率交换](replay/orthogonal-half-literal-arc-proof.txt)
+- [有向边、镜像参考和速率交换复算](replay/orthogonal-half-literal-arc-replay.py)
+- [精确三进分母与原生输入标架等价](replay/orthogonal-half-literal-denominator-proof.txt)
+- [门词约简、标架分类与整数首条可整除执行](replay/orthogonal-half-literal-denominator-replay.py)
+
+两个复算脚本使用 Python 3 标准库。
+
+## 有符号终点与等钟自旋提升
+
+在正规图中，有符号终点与随动标架的联合目标由一个循环商相容条件刻画。最小切向分母为三的 m 次幂时，至多需 m+10 个半脉冲。两条八弧路径可以同时匹配钟前缀、有符号终点及全部向量作用，保留相反的连续 Spin(4) 提升。
+
+- [有符号终点、随动标架及等钟路径](replay/orthogonal-half-literal-terminal-frame-proof.txt)
+- [正规图及联合目标复算](replay/orthogonal-half-literal-terminal-frame-replay.py)
+- [同有符号终点的相反自旋提升](replay/orthogonal-half-literal-spin-return-proof.txt)
+- [八弧与六弧自旋提升及整除守卫复算](replay/orthogonal-half-literal-spin-return-replay.py)
+
+两个复算脚本使用 Python 3 标准库。
+
+## 共同复增益的校准
+
+在同一个标记态上，原生地址 30030 和 3003 给出重叠 z/2 与 1/2。共用载体重叠时，等钟中心符号抵消共同偏置，反变量估计无偏恢复该零点的相位。已知增益下界时，期望读出次数具有最优的平方倒数阶。
+
+- [原生校准、无偏估计与 Landau 读出](replay/orthogonal-central-gain-calibration-proof.txt)
+- [原生门和反变量恒等式的精确复算](replay/orthogonal-central-gain-calibration-replay.py)，使用 Python 3 标准库。
+
+## 程序坐标与路径的联合原生读出
+
+一个相位程序 30030 与共用分析门 2310，使同一次路径读出给出信号和校准。三次全程原生门还可在共同钟下给出 1、−1、i、−i 四种自旋相位，使固定的 X 检测器读出复信号。
+
+- [联合校准与等钟三门回路](replay/orthogonal-central-joint-program-readout-proof.txt)
+- [分析基、原生门词和联合概率的精确复算](replay/orthogonal-central-joint-program-readout-replay.py)，使用 Python 3 标准库。
+
+## 部分极化自旋参考下的相位读出
+
+自旋取向已知且极化度与载体重叠有正下界时，一段三脉冲相位模块就能对标记相位作无偏估计。程序坐标给出虚部大小，带符号路径行列式给出方向。稀有程序事件触发随机次数的校准，期望读出成本达到最优平方倒数阶。
+
+- [部分极化、单槽无偏估计和成本界](replay/orthogonal-partial-polarization-readout-proof.txt)
+- [联合读出、几何计数和停止估计器的精确复算](replay/orthogonal-partial-polarization-readout-replay.py)，使用 Python 3 标准库。
+
+## 载体相位漂移与带符号行列式
+
+极化度与载体相位相关漂移时，行列式保号有精确的相位锥门槛。已知中心时，完整联合读出有更精确的可辨识判据与最优线性符号读出。门槛外可以构造共轭相位的完全同分布载体。
+
+- [相关漂移与精确门槛](replay/orthogonal-polarization-drift-phase-cone-proof.txt) · [复算](replay/orthogonal-polarization-drift-phase-cone-replay.py)
+- [已知相位中心时的完整读出](replay/orthogonal-known-cone-full-readout-proof.txt) · [复算](replay/orthogonal-known-cone-full-readout-replay.py)
+
+两个复算脚本使用 Python 3 标准库。
+
+## 多自旋模块的相位可辨识性
+
+在共同载体状态与等时钟条件下，证明多自旋模块的完整联合律何时可以识别标记相位。精确复算检验两模块的不可辨识见证、三模块极值的有理夹逼与二项观测设置。
+
+- [证明](replay/orthogonal-polarization-moment-hierarchy-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-polarization-moment-hierarchy-replay.py)
+
+## 原生闭合词与相关自旋副本
+
+说明原生闭合词、横向标架和联合 Pauli 矩的关系，给出部分相关自旋副本的精确相位阈值及共轭相位见证。
+
+- [证明](replay/orthogonal-native-spin-copy-threshold-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-spin-copy-threshold-replay.py)
+
+## 保持共同标架返回的带符号相位
+
+给出每臂十个脉冲的等时钟构造。两臂均以恒等 Spin(4) 因子返回共同标架，三个独立自旋因子仍给出带符号虚部。
+
+- [证明](replay/orthogonal-three-axis-common-frame-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-three-axis-common-frame-replay.py)
+
+## 带符号轴向历程与完整法向记录
+
+给出带符号轴向历程完全一致的十脉冲排程，以及完整法向单次读数的辨识界。在可相干访问原生地址记录时，12 位奇偶性恢复带符号干涉项。
+
+- [证明](replay/orthogonal-native-history-record-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-history-record-replay.py)
+
+## 等拍 FRACTRAN 地址记录复位
+
+为 12 个不同记录位给出等拍 FRACTRAN 复位，以及同一指令序列作用于两臂的 24 脉冲原生门实现。
+
+- [FRACTRAN 复位证明](replay/orthogonal-fractran-record-reset-proof.txt)
+- [FRACTRAN 复算（Python 3）](replay/orthogonal-fractran-record-reset-replay.py)
+- [固定原生门相干复位证明](replay/orthogonal-native-coherent-record-reset-proof.txt)
+- [原生门复算（Python 3）](replay/orthogonal-native-coherent-record-reset-replay.py)
+
+## 两条已知地址记录的最短原生复位
+
+对两条已知的十脉冲历史，用 12 个原生太极脉冲对齐地址并恢复末端路径位，达到汉明距离下界。
+
+- [证明](replay/orthogonal-native-promised-address-reset-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-promised-address-reset-replay.py)
+
+## 固定观察者与带符号轴向历程
+
+证明同投影脉冲的局部正交匹配，并刻画整段历程使用同一观察者对带符号自旋读出的限制。
+
+- [证明](replay/orthogonal-native-fixed-observer-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-fixed-observer-replay.py)
+
+## 带符号轴向读数在守卫接续下的稳定性
+
+复算三十对同投影输入，并检验守卫门菜单的大小和内点读数的误差下界。
+
+- [证明](replay/orthogonal-axial-guarded-continuation-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-axial-guarded-continuation-replay.py)
+
+## 素数相位地址的一次与两次守卫应用
+
+在同一地址保留两步时比较正向与互补端点律，复算有限高度素数相位差及其最大化起点。
+
+- [证明](replay/orthogonal-native-rh-inverse-bias-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-rh-inverse-bias-replay.py)
+
+## 从正则带的轴向读数恢复六个素数系数
+
+对 Hurwitz 格点上的带符号轴向观测给出反射核，并构造秩为六的正则带起点。
+
+- [证明](replay/orthogonal-native-axial-prime-recovery-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-axial-prime-recovery-replay.py)
+
+## 守卫原生地址律的完整恢复
+
+用八组装配恢复全部 64 个地址概率，刻画一次与两次应用同律所需的互补对称性。
+
+- [证明](replay/orthogonal-native-guarded-law-recovery-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-guarded-law-recovery-replay.py)
+
+## 互补原生弧的实际时钟与切向输运
+
+精确复算圆弧体的时钟校准、四脉冲等时、带符号相对输运及有序 Ω-FRACTRAN 执行。
+
+- [证明](replay/orthogonal-native-guarded-time-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-guarded-time-replay.py)
+- [有理区间复算（Python 3）](replay/orthogonal-native-guarded-time-quadrature.py)
+
+## 保留零点标记的 Hopf 门采样与调度
+
+复算同标记的六位地址采样、互补守卫、四脉冲调度标签和二次域装配。
+
+- [证明](replay/orthogonal-native-hopf-mark-dispatch-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-hopf-mark-dispatch-replay.py)
+
+## 完整地址律与一次、两次差分的最小曝光
+
+复算 729 个频率、偶数阶项抵消以及奇数子集带符号读出。
+
+- [证明](replay/orthogonal-native-address-exposure-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-address-exposure-replay.py)
+
+## 八组原生装配的完整标量时钟
+
+复算 96 条接受圆的共同速度曲线、完整时钟匹配及 32 组恒纬腰部装配。
+
+- [证明](replay/orthogonal-native-full-clock-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-full-clock-replay.py)
+
+## 完整等钟后的共同子午探针
+
+复算 96 条接受圆上的同一子午方向、带符号 AXIOM-Ω 读数差和共同偏角阈值。
+
+- [证明](replay/orthogonal-native-meridian-probe-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-meridian-probe-replay.py)
+
+## 六脉冲等钟返回的相干切向判别
+
+复算八组装配上的转轴锥面、唯一输入密度与误点击界。
+
+- [证明](replay/orthogonal-native-coherent-tangent-return-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-coherent-tangent-return-replay.py)
+
+## 完整等钟返回的固定探针 Pell 界
+
+复算 Pell 递推、最小 94 块以及原生重复路径的四次方误点击界。
+
+- [证明](replay/orthogonal-native-pell-return-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-pell-return-replay.py)
+
+## 等钟返回中的转动漂移
+
+复算逐块偏转的可达乘积、共同安装转动与半转附近的返回梯度。
+
+- [证明](replay/orthogonal-native-rotation-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-rotation-drift-replay.py)
+
+## 等钟返回中的独立零均值漂移
+
+复算返回振幅二阶矩、扩散与漂移系数以及长时不变值。
+
+- [证明](replay/orthogonal-native-centered-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-centered-drift-replay.py)
+
+## 等钟返回中的相关纬度漂移
+
+复算切向转角频率的谱权、零谱时的首尾项和二次滤波的轴向漂移。
+
+- [证明](replay/orthogonal-native-correlated-drift-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-correlated-drift-replay.py)
+
+## 等钟回返中的零点地址循环
+
+用两枚控制素数复算两臂在全部 96 个接受实例中的六拍整数闭合与地址保持。
+
+- [证明](replay/orthogonal-native-retained-address-cycle-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-retained-address-cycle-replay.py)
+
+## 携带零点地址的精确腰部圆
+
+精确核验 64 条互不相交的等钟法向圆、无公共腰轴的平均算子障碍和地址读数。
+
+- [证明](replay/orthogonal-native-waist-address-circles-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-address-circles-replay.py)
+
+## 用共同参考装配生成全部腰部地址
+
+复算一个固定有理转动和一个固定二次域左乘对全部 64 个不交腰部圆的生成，以及偶地址的有理准备障碍。
+
+- [证明](replay/orthogonal-native-waist-preparation-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-preparation-replay.py)
+
+## 原生地址共用完整时钟所需的四根轴
+
+复算四轴覆盖全部 64 个地址、单轴 24 个地址上限及均匀地址的最小标量时钟信息量。
+
+- [证明](replay/orthogonal-native-common-clock-axis-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-common-clock-axis-replay.py)
+
+## 同一静态弧体上的完整准备与回返时钟
+
+复算 64 个登记地址在同一固定参考下的准备与回返时钟，以及无向切线读数的分离。
+
+- [证明](replay/orthogonal-native-static-waist-clock-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-static-waist-clock-replay.py)
+
+## 静态弧体登记转动的等钟编译
+
+核验实际登记段的完整时钟、切向输运抵消和 192 个带地址的法向检查点。
+
+- [证明](replay/orthogonal-native-compiled-waist-actuator-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-compiled-waist-actuator-replay.py)
+
+## 静态腰部转动的标量 FRACTRAN 控制
+
+逐步复算 167 条标量分数在全部 128 个地址和分支输入下的准备与周期执行。
+
+- [证明](replay/orthogonal-native-waist-register-fractran-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-waist-register-fractran-replay.py)
+
+## 从登记角谐波分别读出六个素数系数
+
+在分圆域精确核验六个斜率的对角响应、素数的位序和全部 64 个地址的带符号读数。
+
+- [证明](replay/orthogonal-native-registry-prime-harmonics-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-registry-prime-harmonics-replay.py)
+
+## 腰部登记角的校准阈值与漂移
+
+精确核验逐位谐波消失、地址碰撞、联合响应失秩的校准阈值和配对漂移系数。
+
+- [证明](replay/orthogonal-native-registry-drift-calibration-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-registry-drift-calibration-replay.py)
+
+## 静态读出器的矩恢复与样本界限
+
+复算有序支撑上的矩反演、奇矩恢复及地址区间接触时的消失方向。
+
+- [证明](replay/orthogonal-native-static-detector-moments-proof.txt)
+- [精确复算（Python 3）](replay/orthogonal-native-static-detector-moments-replay.py)

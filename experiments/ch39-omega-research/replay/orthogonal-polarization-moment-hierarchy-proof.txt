@@ -1,0 +1,409 @@
+Additional native phase slots under unknown carrier drift
+
+Use one retained phase z=x+i y and the same 30030 and
+2310 program readout. At each shot assume a latent
+carrier overlap v and polarization p∈[p_0,p_1] with
+0<p_0≤p_1≤1. Given that latent state, supply as many
+independent spin copies of the same polarization as
+there are phase slots. In setting r apply the +i
+three-pulse return in r slots on separate copies,
+and the identity return in all others. All slots
+have the same guarded normal and metric clock
+prefixes under common timing. The other arm uses
+the identity words. The slots are selected after
+the shared latent state is supplied, and the
+non-spin carrier factor v is common to them.
+The resulting conditional overlap is (ip)^r v.
+A central sign t can be applied in any one slot
+using its equal-clock negative word.
+
+Write mu_r=E[p^r v]. After correcting the known
+sign (−1)^floor(r/2), an even setting gives
+Re(mu_r) and y Im(mu_r). An odd setting gives
+Im(mu_r) and y Re(mu_r). The latter quantity
+in each pair comes from the zero-weight program
+outcomes, whose combined path cross coefficient
+is i y/2. In both cases the ordinary program
+marginal gives x. These five types of data
+describe the complete joint law as r varies.
+The following two consequences use the same
+detector and change only the spin words.
+
+Sharp improvement with two slots and a known center
+
+Reduce the known carrier phase center to the first
+quadrant. If its cone crosses the real and imaginary
+axes strictly, let a>0 be its extent below the real
+axis and b>0 its extent above the imaginary axis.
+The total width is below pi, so a+b<pi/2. Define
+
+    K_2=(p_0+p_1)/(2 sqrt(p_0 p_1)).
+
+With settings r=0,1,2, guaranteed identification
+of the full phase is equivalent to
+K_2 tan(a) tan(b)<1. If at most one axis is
+crossed, the one-slot known-center score already
+identifies it.
+
+For the construction take the positive even
+polynomial A(p)=p²+p_0 p_1 and the odd polynomial
+B(p)=L p with a known L>0. A linear combination
+of the zero-weight data for r=0,2 gives
+y Im(E[A(p)v]), and the r=1 datum gives
+y Re(E[B(p)v]). Their sum has the desired sign
+whenever, for all p,
+
+    tan(b) < A(p)/B(p) < cot(a).
+
+The ratio before division by L is p+p_0 p_1/p.
+Its minimum is 2 sqrt(p_0 p_1), and its maximum
+is p_0+p_1 at either edge. Thus a suitable L
+exists exactly under the displayed condition.
+The positivity proof is the same pointwise
+edge sign computation as for a single slot.
+Compactness of the cone and polarization
+interval and a positive |v| bound give a
+strict uniform signed-score margin. Randomly
+sample the three different settings with
+probabilities proportional to the absolute
+linear coefficients, and correct the known
+return-word signs. This gives a bounded
+one-shot score. The rare program trigger
+and randomized sign levels then give an
+unbiased phase as before.
+
+Within this linear construction the ratio
+K_2 is best possible. For any positive ratio
+R(p)=A(p)/B(p) with A of degree at most two
+and even and B a positive multiple of p,
+put s=sqrt(p_0 p_1). Direct substitution gives
+
+    R(s) = s [R(p_0)+R(p_1)]/(p_0+p_1).
+
+Hence max R/min R≥K_2. The displayed
+ratio attains equality. This is also a
+sharp bound for the full joint law, as
+the next construction shows.
+
+For a counterexample use v_- at angle −a and
+v_+ at angle pi/2+b with the same magnitude.
+Choose their masses so Im(mu_0)=0. Giving
+both edges the same second moment of p then
+also makes Im(mu_2)=0. Choose that moment
+to be p_0 p_1. On the lower edge, use the
+two extremes p_0,p_1 with that second
+moment. Its mean is 2 p_0 p_1/(p_0+p_1),
+as follows from the line joining the
+endpoint values of p². On the upper
+edge, mix this same law with the point
+mass at sqrt(p_0 p_1), preserving its
+second moment. Its mean may be anywhere
+from the lower-edge mean to K_2 times
+that mean. The upper-to-lower mean ratio
+required for Re(mu_1)=0 is
+cot(a)/tan(b), greater than one. This is
+available precisely at and beyond the
+failure threshold. The same latent law
+then gives identical complete outcomes
+for z and conj(z) in all three settings.
+
+A finite construction for any strictly smaller
+than half-plane cone
+
+For a possibly unknown center assume all v
+lie within angle theta<pi/2 of that center
+and |v|≥v_0>0. Use the odd polynomial
+
+    P_m(p)=p sum_(j=0)^m [binom(2j,j)/4^j] (1−p²)^j.
+
+On [p_0,p_1] it satisfies
+
+    0≤1−P_m(p)≤(1−p_0²)^(m+1).
+
+Indeed the omitted binomial tail has
+decreasing positive coefficients, so
+shifting them down to start at zero
+bounds the tail by (1−p²)^(m+1) times
+the full series. Multiply by p to get
+the claimed bound. At p=1 the error is
+zero. Choose m so that this bound is
+at most epsilon<cos(theta).
+
+Use the real data from r=0 and the odd
+data up to r=2m+1 to form the distorted
+pair of means with mu=E v and
+nu=E[P_m(p)v]. The determinant is
+Re(conj(mu) nu) Im(z)/4.
+For arbitrary correlations inside
+the cone,
+
+    ||nu−mu|| ≤ epsilon E|v|,
+    |mu| ≥ cos(theta) E|v|.
+
+The determinant therefore has the
+correct sign and
+
+    Re(conj(mu) nu)
+      ≥ |mu| (cos(theta)−epsilon) E|v|.
+
+The number of equal-clock modules in
+each comparison is at most 2m+1, of
+order p_0^(-2) log(1/epsilon) as
+epsilon decreases. Select the odd
+settings according to the absolute
+monomial coefficients of P_m and
+apply their signs in the score.
+Their total absolute coefficient is
+at most sum_(j=0)^m binom(2j,j) 2^j/4^j
+and hence below 2^(m+1).
+Thus this gives a finite bounded
+score with an explicit margin and
+a finite shot cost. The score range
+enters the concentration constant.
+The predictable-drift extension uses
+fresh private settings and the same
+phase cone at each conditional history,
+so averaging conditional means
+preserves the two inequalities above.
+
+This establishes a resource hierarchy
+within the same marked program: the
+two-slot sharp bound, and finite
+identifiability for every such
+strict cone. The additional resource
+is conditional independent spin copies
+sharing the latent polarized state.
+The actual S-arc carrier must supply
+this copy and clock interface to use
+the bound.
+
+Exact threshold at any fixed module count
+
+Suppose the known cone crosses both axes as above.
+Take all settings r=0,...,n for n≥1. Let A be an
+even polynomial of degree at most n and B an odd
+polynomial of degree at most n, both positive
+on [p_0,p_1]. Define
+
+    K_n = inf_(A,B) max_p(A/B) / min_p(A/B).
+
+Then the full joint law identifies the marked phase
+for every allowed carrier exactly when
+
+    K_n tan(a) tan(b) < 1.
+
+To prove necessity as well as sufficiency, consider
+the compact convex hull of the vector whose even
+coordinates are p^r sin(alpha) and odd coordinates
+are p^r cos(alpha), over the allowed polarization
+and carrier angle. The actual sign-dependent
+moments average this vector with positive factor
+|v|. Zero is feasible in those moments exactly
+when zero belongs to the convex hull. One direction
+uses reweighting by |v|. The other uses a fixed
+allowed magnitude and any convex representation
+of zero.
+
+If zero is feasible, use the same carrier law for
+the two conjugate phases. Every y-dependent moment
+vanishes, and all joint program statistics agree.
+Conversely if a law at z and another at conj(z)
+produce the same complete observations for a
+nonreal z, their sign-dependent moment vectors
+are opposite. Their equal mixture makes zero
+feasible. This proves that checking exclusion
+of zero suffices even for arbitrary nonlinear
+processing and adaptive choices of the listed
+phase settings.
+
+If zero is outside the hull, strict hyperplane
+separation supplies a linear combination
+
+    A(p) sin(alpha)+B(p) cos(alpha)>0.
+
+At the two axes this forces A,B to be positive.
+The two edge signs are equivalent to
+tan(b)<A(p)/B(p)<cot(a) for all p. Conversely
+these two inequalities make the combination
+positive throughout the cone, using the signs
+in the first quadrant and monotonic ratios
+on either edge interval. Rescaling A/B by a
+positive constant gives both inequalities
+exactly when its ratio of maximum to minimum
+is strictly less than 1/[tan(a)tan(b)].
+This establishes the claimed condition,
+including failure at equality. Convex
+representations supply finite-support
+carrier witnesses whenever the condition
+fails.
+
+Writing A(p)=a(p²), B(p)=p b(p²) makes this
+an ordinary positive rational approximation
+problem on [p_0²,p_1²]. The reciprocal ratio
+is sqrt(t) b(t)/a(t), where t=p². Relative
+uniform approximation of 1/sqrt(t) by b/a
+has best error (K_n−1)/(K_n+1), since scaling
+any positive ratio to center its minimum
+and maximum gives that error, and inversion
+preserves the maximum-to-minimum ratio.
+The degree bounds for b/a are (m−1,m) when
+n=2m and (m,m) when n=2m+1.
+
+Sharp three-slot threshold by four alternating extrema
+
+For p_1>p_0 set l=sqrt(p_1/p_0) and rescale
+p to x=p/sqrt(p_0 p_1) in [1/l,l]. For t in
+[0,1/3] consider
+
+    R_t(x) = (t+x²)/(x(1+t x²)).
+
+It satisfies R_t(1/x)=1/R_t(x). There is
+a unique t_* in (0,1/3) solving
+
+    R_t(l) max_(1≤x≤l) R_t(x) = 1.
+
+Indeed for x>1 the derivative in t is
+strictly negative, so the displayed
+continuous function is strictly decreasing.
+At zero it is l²>1, and at 1/3 it is
+R_(1/3)(l)<1. For the latter assertion
+the derivative in x has numerator
+−(x²−1)²/3 up to a positive factor.
+
+At t_* there is a unique interior maximum
+x_* in (1,l). The derivative numerator
+for general t is
+
+    −t x^4+(1−3t²)x²−t.
+
+For 0<t<1/3 this is positive at x=1
+and has reciprocal positive roots
+in x². So the ratio increases just
+above one. The defining equation gives
+R_(t_*)(l)<1 while the maximum exceeds
+one, forcing the positive critical
+point above one to be interior. Its
+value M=R_(t_*)(x_*) is the maximum
+on the whole reciprocal interval.
+At the four ordered points
+1/l,1/x_*,x_*,l the ratio takes
+M,1/M,M,1/M, respectively.
+
+Any other allowed ratio with smaller
+maximum-to-minimum ratio could be
+rescaled to lie strictly between 1/M
+and M. Its difference from R_(t_*)
+would then have alternating signs
+at these four points. The numerator
+of the difference of two ratios of
+the form (a+c x²)/(x(b+d x²)) is,
+after cancellation of the common x
+in the denominator, a polynomial
+of degree at most two in x². It
+cannot have the three distinct
+positive zeros forced by alternation.
+Therefore K_3=M² exactly. At p_1=p_0
+all settings have K_n=1. This evaluates
+the full three-slot identifiability
+threshold using a single monotone
+scalar equation and two elementary
+derivatives.
+
+There is also a rational bisection for the
+three-slot bound. Put z_*=1/x_* and c=1/M.
+The cubic t_*+x²−cx(1+t_* x²) has double
+root z_* and simple root l. Comparing
+coefficients with −ct_*(x−z_*)²(x−l) gives
+c z_*² l=1,
+ct_*(2 z_*+l)=1 and t_*(z_*²+2 z_* l)=1.
+Eliminating c,t_* gives
+
+    l x_*^4+2 x_*^3−2 l² x_*−l=0,
+    K_3=(l/x_*²)².
+
+The polynomial is strictly convex for
+positive x. Its value is negative at
+one and positive at l, so its unique
+root in (1,l) can be bracketed by
+rational sign tests when l is rational.
+The replay verifies these brackets
+and separates K_3 from K_2 at four
+polarization ratios.
+
+Nonnegative setting probabilities with a smaller
+module-count bound
+
+Let k=p_1/p_0, s=sqrt(p_1 p_0) and
+q=(sqrt(k)−1)/(sqrt(k)+1). For n≥1 use the
+even and odd parts of (s+p)^n:
+
+    A(p)=[(s+p)^n+(s−p)^n]/2,
+    B(p)=[(s+p)^n−(s−p)^n]/2.
+
+Both are positive on the allowed interval
+and have nonnegative monomial coefficients.
+For every allowed p,
+
+    |A(p)−B(p)| ≤ q^n [A(p)+B(p)].
+
+If H=E[(A+B)v] and J=E[(A−B)v], define
+the carrier means mu_A=E[A v] and nu_B=E[B v].
+Then
+
+    Re(conj(mu_A) nu_B) = (|H|²−|J|²)/4.
+
+For any correlations in the unknown-center
+cone, |H|≥cos(theta) E[(A+B)|v|] and
+|J|≤q^n E[(A+B)|v|]. Thus q^n<cos(theta)
+gives the correct determinant sign and a
+strict uniform margin. For large k this
+uses O(sqrt(k) log(1/cos(theta))) modules,
+with an integer rounding allowance. This
+follows from −log q≥2/sqrt(k). When k=1
+choose n=1 and the difference is zero.
+
+The polynomial also gives direct bounds on
+the exact threshold constants. For even n,
+K_n≤(1+q^n)/(1−q^n). For odd n the bound
+is the square of that ratio. The ratio
+A/B equals (1+t^n)/(1−t^n), where
+t=(s−p)/(s+p) ranges between −q and q.
+At n=1 and n=2 these bounds recover the
+sharp constants derived above.
+
+Use the normalized coefficients as setting
+probabilities, drawing r from a binomial
+law with n trials and success parameter
+1/(1+s). In setting r use r copies with
+the +i return and n−r identity copies.
+The readout sign includes (−1)^floor(r/2)
+and the chosen central sign. Put the
+result into the real coordinate for an
+even r, or the imaginary coordinate
+for an odd r, with the sign convention
+of the X detector. The signal and
+calibration vector means then equal
+
+    (Re(mu_A z), Im(nu_B z))/(2(s+1)^n),
+    (Re(mu_A), Im(nu_B))/(2(s+1)^n).
+
+The score amplitude is one. This choice
+uses the original binary path detector
+and avoids large sample weights from
+alternating polynomial coefficients.
+For the certified shot cost, the
+normalization matters. Let
+W=E[(s+p)^n |v|]/(s+1)^n.
+The two vector norms are at most W/2,
+and the determinant coefficient per y
+is at least W² (cos²(theta)−q^(2n))/16.
+Since W≥v_0[(s+p_0)/(s+1)]^n, the
+sign concentration and rare-event
+estimator have an explicit bound in
+terms of these parameters. A bound on
+module count and a bound on required
+trials are therefore separate costs.
+The same margin argument applies to
+averages of conditional carrier laws
+under predictable drift with private
+setting and stopping randomness.

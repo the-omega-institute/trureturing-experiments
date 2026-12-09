@@ -1,0 +1,190 @@
+The continuous equal-time short-path branch
+
+The equal-return-angle and equal-total-normal-angle mountings
+belong to one analytic family. On the regular waist of the
+circular-arc body, let the triple have normal angles t,t,Ct
+with C in [11/5,5]. For all sufficiently small positive t there
+is a continuous family of latitude-symmetric actual right-join
+pairs with the same endpoints, cosine-product clock and physical
+arclength as the triple. Along the family the two signed gaps in
+principal return angle and total normal angle are strictly
+increasing functions of C. Each gap vanishes once and the two
+zeros are distinct.
+
+The latitude symmetry and angular incoming pair join are
+constructed using the same two linear constraints on the initial
+tangent as in orthogonal-equal-trace-short-mounting-proof.txt.
+Write λ=1/sqrt(2), μ=(sqrt(2)−1)/2, D=λ²−μ², and
+f(s)=sqrt(μ²+D s²). At t=0 put
+
+    Q=C²+2,
+    u=C/sqrt(1+C²), v=1/sqrt(1+C²), F=2u,
+    L=f(u)+μ+C f(v), B_0=μ² Q+D F².
+
+The fixed cosine product imposes a²+b²=Q on the limiting
+pair angles a,b. The limiting triple arclength divided by t is
+L. The divided pair length is
+
+    μ a+sqrt(B_0−μ²a²).
+
+On the short-first feasible region a<b and b>F, the pair
+length is strictly increasing in a. Its derivative is
+μ−μ²a/sqrt(B_0−μ²a²)>0. Solving the length equation gives
+
+    a=(L−sqrt(2 B_0−L²))/(2μ),
+    b=sqrt(Q−a²).
+
+The outward-rounded interval replay certifies on the entire
+C interval that the radicals are positive, 0<a<b, b>F and
+L−μa>0. Thus these formulas satisfy the unsquared arclength
+equation and have a strict uniform margin for the geometric
+mounting. The registered endpoints have opposite heights.
+
+For t>0 set the first angle to ta and solve the exact cosine
+product for the second angle b_t via cos b_t=P/cos(ta),
+where P=cos²(t) cos(Ct). Then b_t/t tends to sqrt(Q−a²)
+and has an analytic extension near the feasible region.
+The pair mounting is analytic in these scaled parameters on
+the positive branch. Divide its actual length by t and apply
+the implicit function theorem to the length match in a.
+The compact C interval and the uniform positive derivative
+give a single analytic branch a(t,C) near the displayed
+limiting solution, for all sufficiently small t.
+
+Let A_1,A_2 be the principal return angles after their common
+minor closure. With delta_S equal to pair minus triple total
+normal angle, write the two scaled gaps as
+
+    eta_A = 2(A_1−A_2)/t²,
+    eta_S = delta_S/t .
+
+Both functions extend analytically to t=0. For example the
+small angle of the spherical pair has leading term a b t²/2,
+and the triple has leading term sqrt(1+2 C²) t²/2. Their signed
+angles have positive scalar lifts and the leading terms are
+uniformly positive. At t=0 the two gaps are therefore
+
+    eta_A(0,C)=a b−sqrt(1+2 C²),
+    eta_S(0,C)=a+b−(C+2).
+
+The interval replay certifies positive C derivatives of both
+limiting gaps on [11/5,5]. It also certifies eta_A<0 at 11/5
+and eta_A>0 at 5/2, whereas eta_S<0 at 4 and eta_S>0 at 5.
+The signs and strict derivatives persist at small positive t
+by analytic continuity. Thus the angle-matched observer
+corresponds to a shape in (11/5,5/2), and the total-angle-matched
+observer corresponds to a shape in (4,5). The two branches
+previously constructed are the intersections of these
+different scalar observations with this same family.
+
+The directed axial difference persists throughout. The pair
+skew along the chord is zero, while the triple skew is
+±sin²(t)sin(Ct)/(2 sqrt(1−P²)). Its leading magnitude is
+t² C/(2 sqrt(C²+2)), uniformly positive after division by t².
+The opposite endpoint heights give the forward swapped inverse
+of the pair for every C, by the same midpoint isometry. Equal
+actual arclength gives equal elapsed and proper times in the
+common-speed ultrastatic comparison.
+
+Recovering the shape from a common clock and the chord
+
+At a fixed small positive normal clock τ=−log P, the scale
+t=t(τ,C) is analytic in sqrt(τ) and C on the positive branch.
+Indeed τ/t² extends to (C²+2)/2>0. Orient the common chord so
+that the triple's leading axial component is positive. The
+normalized directed skew of the triple at fixed τ has limit
+
+    g(C)=C/(C²+2)^(3/2).
+
+This follows from the axial determinant and τ/t². Its derivative
+is 2(1−C²)/(C²+2)^(5/2), which is strictly negative on the
+whole interval. The exact normalized skew has the same sign of
+derivative at sufficiently small τ by analytic continuation.
+Thus the normal clock and directed skew jointly determine C
+and t in this family. A raw skew error ε gives shape error of
+order at most ε/τ at fixed τ.
+
+The amplified relative loop changes this sensitivity. Let
+R(τ,C) be the triple followed in matrix order after the swapped
+pair, with the common base normal treated as the scalar axis.
+Register a positive tangent frame with the chord third and
+the perpendicular projection of the latitude axis first.
+These projections stay nonzero because F²<C²+2 on the interval.
+Use the principal matrix logarithm and write
+
+    K(τ,C)=log R(τ,C)/τ.
+
+This is a skew matrix with an analytic extension in (sqrt(τ),C)
+at τ=0 in these coordinates. Closure makes R−I=O(t²). The signed chord entry of
+K tends to g(C), since the swapped pair has zero axial component
+and the relative product changes the sum of the skews by O(t^4).
+All bounds and first C derivatives are uniform on the compact
+shape interval.
+
+Fix a sufficiently small constant e>0 and take
+k=floor(e/τ) at the given clock. For τ<e/2 the product
+u=kτ lies in [e/2,e]. The amplified matrix is exp(u K). Its
+directed skew divided by u equals
+
+    sinc(u ||K||_op) times the directed entry of K,
+
+by the exponential of a three-dimensional skew matrix.
+The sinc factor differs from one by O(e²), including its
+C derivative. Choosing e small preserves the strict negative
+derivative of g(C), uniformly at all sufficiently small τ.
+Since u is bounded below independently of τ, the raw
+amplified chord determines C with a Lipschitz inverse constant
+independent of the small scale. This conclusion uses a fixed
+registered τ and its repetition count for the compared shapes.
+Uncertainty in that clock is an additional input error, since
+the repeated product depends on kτ.
+
+Calibration by signed AXIOM-Ω clocks
+
+The common endpoint normals have inner product P=exp(−τ). An
+independent binary AXIOM-Ω comparison of their signed unit
+representatives has failure probability
+
+    p=(1−exp(−τ))/2.
+
+For 0<τ≤1 this probability is between τ/4 and τ/2. Therefore a
+binomial estimate of p from O(log(1/δ)/(τ η²)) comparisons gives
+relative clock error O(η) with probability at least 1−δ.
+This follows from the multiplicative binomial bound and the
+bounded derivative of −log(1−2p) near zero. If the clock scale
+is unknown, stop at r=Theta(η^−2 log(2/δ)) failure bits and
+use their count divided by the total number of trials. The
+expected count is r/p, and the two inverse-binomial tail events
+reduce to binomial tails at the corresponding trial counts.
+This gives the same relative accuracy and expected sample order.
+Given only such
+clock comparisons, the τ and η order is necessary for fixed
+confidence. Two clocks separated by a fixed multiple of ητ
+give Bernoulli probabilities separated by O(ητ) and at least
+of order τ. Their one-comparison relative entropy is
+O(τ η²), by the Bernoulli relative-entropy bound in terms of
+the squared probability difference.
+
+After obtaining a clock estimate τ_hat near τ, choose
+k=floor(e/τ_hat) and keep this count in both the experiment
+and the calibrated inverse. The actual kτ and the predicted
+kτ_hat lie in a fixed positive interval of size comparable to e.
+For fixed k the derivative of exp(k log R) with respect to
+τ is O(k). Indeed log R=τ K(sqrt(τ),C), so its τ derivative
+is uniformly bounded, and the derivative of the exponential
+is an integral of its conjugates by orthogonal rotations.
+Changing τ within comparable clocks therefore changes the
+predicted chord by O(k|τ_hat−τ|). The inverse from the previous
+section gives a shape error bound
+
+    O(amplified chord error + |τ_hat−τ|/τ).
+
+The amplified skew is itself the mean of a signed AXIOM-Ω bit.
+Choose fairly between two perpendicular tangent seeds, compare
+against the other tangent, and reverse the reported sign for the
+second setting. Hence O(η^−2)
+such traces give chord error O(η) at fixed confidence, uniformly
+in τ. When each endpoint clock trial costs O(t) motion and each
+amplified trial follows k loops of length O(t), both stages
+use total moving length of order at most τ^−1/2 η^−2 at fixed
+confidence. Control and measurement time remain separate inputs.

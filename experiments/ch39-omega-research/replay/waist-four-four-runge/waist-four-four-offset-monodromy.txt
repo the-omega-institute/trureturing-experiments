@@ -1,0 +1,76 @@
+Full symmetric monodromy of the directed offset projections
+
+Use the marked control image Z of bidegree (D,D) and the exact
+base order m at each of the two Gaussian base points. The offset
+cover has degree E=2(D−m). On the generic graph the source field
+is Q(c,t), since s=(t+c)/(1−ct). For a primitive equation P(t,s)
+of the control image write its offset polynomial as
+
+    F(c,t)=(1−ct)^D P(t,(t+c)/(1−ct))/(1+t²)^m.
+
+The exact Gaussian base orders make the denominator an exact
+polynomial factor. The generic equation is irreducible in t over
+Q(c), since its degree E is the degree of this same function
+field over Q(c). The residue computation recognizes P by the
+preserved control bidegrees. A factor of bidegree (D,D) cannot
+come from the complementary factors of the transport resultant,
+since their combined degree in either control is at most 80−D.
+Dividing by the monic (1+t²)^m commutes with reduction.
+
+For each of the 32 systems the replay finds a finite offset modulo
+59 with degree E, squarefree polynomial, and one irreducible
+factor of prime degree greater than E/2. The Frobenius cycle types
+belong to the arithmetic monodromy group. The other factors have
+smaller degrees, so a power isolates this prime cycle. The group
+is transitive by irreducibility. In a nontrivial block system both
+the number and size of the blocks are at most E/2. The prime
+cycle could act neither on the set of blocks nor within any
+fixed block. Thus the arithmetic group is primitive.
+
+The replay also finds a simple branch witness for each system.
+The witness has the full polynomial degree, exactly one double
+linear root, and all other roots simple. At the double root F_c
+is nonzero, and F_tt is nonzero because its multiplicity is two
+in odd characteristic. The Jacobian of the equations F=F_t=0
+in (c,t) is therefore invertible. Hensel lifts that critical point
+to characteristic zero. The leading coefficient and separation
+from every other root lift as well. The resulting offset fibre
+has an ordinary ramification point of index two on its smooth
+normalization and every other sheet is unramified. The geometric
+group contains a transposition. Normality makes it contain all
+arithmetic conjugates of that transposition. The graph of their
+edges is connected by arithmetic primitivity, so they generate
+S_E. Both arithmetic and geometric monodromy are S_E.
+
+The branch witnesses occur at 59 for 15 systems, 67 for 11,
+71 for five, and 83 for one. The script and the complete list
+are waist-four-four-offset-monodromy.py and
+waist-four-four-offset-monodromy-full.log. The degrees E=68,
+72, 84 and 88 come from the exact characteristic-zero base orders.
+
+Finite local tests can remove an arbitrarily large proportion
+
+Let d_E be the derangement proportion in S_E. Since arithmetic
+and geometric groups coincide, the offset Galois cover is regular.
+At every sufficiently large good prime the function-field
+Chebotarev count, with the finite branch set restored, gives at
+most (1−d_E)p+O(sqrt(p)) residues reached by an F_p point of the
+marked normalization. This follows because a fibre over an
+unramified base residue has a rational point exactly when its
+Frobenius has a fixed sheet. Fixed exceptional projected offsets
+can be adjoined to the image without changing the main coefficient.
+
+For these four degrees, 1−d_E<2/3, because the alternating formula
+d_E=∑_(j=0)^E (−1)^j/j! has d_E≥1/3 and is strictly greater for
+even E≥4. For all sufficiently large good inert primes, the
+allowed projective fraction for each component can therefore be
+bounded by 2/3. For a rational marking, a single representative
+component and a single offset orientation must work at every
+prime. The two possible orientations are c and −1/c. Over k
+distinct good inert primes the Chinese remainder theorem bounds
+the surviving fraction of projective tuples by 64(2/3)^k, after
+taking the union over both orientations and all 32 components.
+Equidistribution for primitive rational height boxes gives the
+same upper bound for the limiting fraction surviving these finite
+local tests. This bounds density. It does not decide the existence
+of a rational point satisfying all local and global conditions.

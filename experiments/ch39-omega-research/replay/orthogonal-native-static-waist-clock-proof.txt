@@ -1,0 +1,151 @@
+One static waist body with an address-neutral clock record
+
+Fix the physical body latitude axis to the real quaternion 1,
+and use the imaginary normal space as an oriented R³. The
+gate actuator in this construction can register a literal
+gate by a calibrated address-dependent SO(4) conjugation.
+This permits one fixed physical body across all addresses.
+The prior four-axis theorem concerns literal actions in
+fixed gate coordinates.
+
+Set a=sqrt(2/3), r=1/sqrt(3), and A=2π/3. For the canonical
+address 0 use its actual quaternion conjugation G_0 by
+(1+i+j+k)/2. Take the standard start x=(i+j)/sqrt(2);
+the corresponding exact-waist circle has vectors
+
+    C=2(i+j+k)/(3 sqrt(2)),   V=x−C,
+    S=(G_0−G_0⁻¹)x.
+
+The directions C,V,S are orthogonal, with squared norms
+2/3, 1/3 and 1. The normal at forward phase φ is
+C+V cosφ+(S/sqrt(3)) sinφ. Its center direction is
+n_*=(i+j+k)/sqrt(3).
+
+Choose the common physical starting normal
+
+    d=(2i+2j+k)/3.
+
+It is perpendicular to S, has d·x=4/(3 sqrt(2)), and
+is neither parallel to C nor to x. Let R_s fix the real
+axis and rotate the imaginary space about d through
+angle 2 arctan(s/256) for s=0,...,63. These rotations
+have rational matrices. The target circle is the R_s
+image of the standard circle. Its center direction is
+n_s=R_s n_*, and its start is x_s=R_s x.
+
+From any verified literal exact-waist seed at s, use its
+registered vectors C_s,V_s,S_s and normalized waist axis.
+Their lengths are the same as C,V,S,1. The map sending
+this orthogonal frame to (R_s C,R_s V,±R_s S,1) is an
+isometry, and one choice of sign makes it proper. Thus
+it conjugates the literal G_s to R_s G_0 R_s⁻¹ or its
+inverse with the chosen continuous orientation. On the
+rotating plane this follows from the identities
+G V=(−V+S)/2 and G S=(−3V−S)/2. The registered continuous
+pulse uses the same angle and plane. In particular the
+construction retains the literal gate label and its
+inverse under one calibrated conjugacy at that address.
+
+A common preparation and return clock record
+
+Let ℓ=arccos(4/(3 sqrt(2))). Prepare the selected start
+by the minor round normal arc from d to x_s. All such
+arcs are R_s images of the same arc, with R_s d=d and
+0<ℓ<π/2. At progress θ∈[0,ℓ] the normal is
+
+    cosθ d + sinθ (x_s−cosℓ d)/sinℓ.
+
+These arcs lie on the same fixed waist as the return
+circles. The inverse-Gauss angular length multiplier
+is the constant μ_0=1/sqrt(2)−1/2 throughout. Give the
+preparation one common duration and angular schedule,
+and the six return pulses another common duration and
+schedule. For each pulse use a monotone quintic with
+first and second derivatives zero at its endpoints.
+Durations larger than 15/8 times the corresponding
+physical arc length give speed below one in the static
+product spacetime. All joins are C² and the proper
+rates match, since the waist lengths per unit angular
+progress are μ_0 during preparation and μ_0 r during
+the return.
+
+The fixed-reference normal remains d for the entire
+experiment. During preparation its dot with the normal
+is cosθ. During the returns it equals
+
+    d·N_s(φ) = (10+2 cosφ)/(9 sqrt(2)).
+
+This is positive and even, independently of R_s and of
+the chosen orientation sign. The two six-pulse arms have
+phases −u on the circulating arm and u for the first
+turn followed by 4π−u on the retraced arm, where u is
+unsigned progress. Their cosines coincide. Thus the
+global fixed-reference clock matches across addresses
+and arms without redefining its reference at the join.
+The accumulated reset clock records the same initial
+overlap cosℓ and the same subsequent local pulse
+profile (2+cos α)/3. This gives the four equal clock
+histories from the common preparation start. The
+branch is selected after this common-time preparation.
+
+Each return circle has the same carried tangent holonomy.
+The retraced path acts as identity, and the circulating
+path rotates the tangent plane perpendicular to the
+body axis by Θ=4π(1−sqrt(2/3)) in magnitude. The
+common preparation transports its probe independently
+of branch. Probe preparation along the local circle
+tangent at the join, with the same tangent reference
+at the endpoint, gives the signed return contrast
+1−cos Θ greater than 3/2.
+
+The address from the normal and its unoriented tangent
+
+Different target circles may meet in the normal space.
+At a point N moving on one of them, let E be either
+unit representative of the unoriented normal tangent.
+The two possible centers in unit direction are
+
+    n_± = a N ± r (N×E).
+
+Both are unchanged as an unordered pair under a change
+of sign of E. They give all possible unit directions
+n with n·N=a and n·E=0. The dot product of these two
+candidate centers is 1/3. But d·n_s=5/(3 sqrt(3)) for
+all s and hence n_s·n_t≥23/27 for all known centers.
+Thus exactly one candidate belongs to the calibrated
+table. The address decoder is constant along each
+entire return circle and is independent of the
+direction of traversal.
+
+There is a uniform separation margin. Put t_s=s/256.
+For s≠t the squared separation of n_s and n_t is
+
+    (8/27)(t_s−t_t)²/[(1+t_s²)(1+t_t²)] > (1/512)².
+
+The largest distance between two known centers is at
+most 2 sqrt(2/27). The spurious candidate in the
+unordered pair is distance 2/sqrt(3) from the true
+center. Therefore if the unit normal and a unit
+representative of its line each have Euclidean error
+at most 1/4096, the nearest calibrated center to
+either candidate recovers the correct address.
+The candidate error is at most (a+2r)/4096, less than
+half the claimed separation.
+
+The tangent line can be measured during nonzero
+motion, or extended through resets as a geometric
+limit of the calibrated trajectory. The instantaneous
+velocity at a stationary wait need not give it. An
+alternative geometric read uses normal curvature:
+for unit normal arclength the vector derivative is
+N''=−(N−a n_s)/r², so the position and curvature
+recover the center with no orientation choice.
+The registered controller supplies normal and line
+or curvature access. Publishing only the recovered
+address gives a branch-neutral record.
+
+This is a continuous model on one static body with an
+explicit beginning-to-return chronology. The physical
+actuator has to make the chosen preparation rotation,
+bind the corresponding registered literal gate to the
+same carrier, and supply the orientation-blind readout.

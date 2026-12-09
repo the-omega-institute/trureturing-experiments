@@ -743,3 +743,166 @@ Exit status. The status is:
 - 1 otherwise.
 
 The statement and the paper arguments are in Appendix J.5.24 of the book.
+
+## A Klein64 beat can reveal correlations hidden from real local tomography
+
+Run the replay from the repository root with Python 3.10 or newer. It uses the standard library.
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py
+~~~
+
+For a real state $\rho$, keep its computational-basis diagonal and multiply the off-diagonal entries by the retention $c\in[0,1]$. Write $S$ for this matrix. The beat in Appendix J.3 returns $S^2/\operatorname{Tr}(S^2)$.
+
+For two rebits, use $(I_4+(X\otimes X\pm Y\otimes Y)/2)/4$ and read $Z\otimes Z$ after the beat. For three rebits, use $(I_8+Y\otimes Y\otimes (I_2\pm Z)/2)/8$ and read $I_2\otimes I_2\otimes Z$. Although $Y$ has imaginary entries, $Y\otimes Y$ is real. Each pair has identical input expectations for every product of real symmetric one-site observables. The listed output expectation has magnitude $c^2/(2+c^2)$ and opposite signs for the two states. At $c=0$ the full outputs coincide. At $c=1/2$ the expectation gap is $2/9$ in both examples.
+
+The replay verifies exact positive projector decompositions, all 9 and 27 real Pauli product expectations, and the trace-normalized outputs at 47 rational retentions in each dimension. The formalization request also tracks the sharp three-rebit bound on the full set of states with the same real local-product statistics as $I_8/8$. [State-space question](https://github.com/the-omega-institute/trureturing-books/issues/8449) · [Klein64 beat model](https://github.com/the-omega-institute/trureturing-books/issues/7381) · [Formalization request](https://github.com/the-omega-institute/trureturing-requests/issues/1822)
+
+### Single-site output disk with more rebits
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --output-disk
+~~~
+
+Extend the same matrix update to $k+1$ rebits and require every initial real local product expectation to agree with the maximally mixed state. For $m=2^k$ with $k\ge1$, the sharp radius of the real single-site Bloch disk is $c^2(m-2)/(4+c^2(m-2))$. The replay constructs a Wootters rank-two density matrix in one conditional block and the maximally mixed matrix in the other. It checks both signs, one rational rotation, and mixtures of each witness with the uniform state. The replay covers two through five rebits, includes a negative retention as an algebraic check, and recovers the three-rebit diameter $2/9$ at $c=1/2$. [Wootters, Eqs. (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [Formalization request #1825](https://github.com/the-omega-institute/trureturing-requests/issues/1825)
+
+### A two-level control over two real three-level systems
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --three-level
+~~~
+
+Use the same beat on a real tensor product with local dimensions $3,3,2$. The dot and cross products give a Gram factor for a rank-four state on the first two sites. The replay checks purity $7/27$, flat input statistics on a basis of 108 symmetric product tests per witness, and 24 exact output vectors. The endpoint places this state in one control block and the maximally mixed state in the other. It gives readout radius $1/7$ at $c=1/2$ and $2/5$ at $c=1$. The general bound from purity at most $1/3$ gives $1/2$ at $c=1$. The sharp upper bound is argued in the formalization request. [Formalization request #1827](https://github.com/the-omega-institute/trureturing-requests/issues/1827)
+
+### Real two-by-n purity and parity
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --rectangular-purity
+~~~
+
+At dimensions $2\times n$, match all real symmetric product statistics of the uniform state. The replay constructs a Gram factor from disjoint two-dimensional skew rotations, with one extra row for an odd-dimensional null direction. It checks exact trace-one purity $1/n-(n\bmod2)/(2n^2)$, the attained rank $n+(n\bmod2)$ by rational row elimination, and all basis product moments for $1\le n\le10$. For a further two-level control, it computes the full normalized-square matrix at four rational retentions and three mixtures and checks a rational rotation of each endpoint. [Formalization request #1828](https://github.com/the-omega-institute/trureturing-requests/issues/1828)
+
+### Seven-state certificate for conditional preparation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --seven-state-instrument
+~~~
+
+For two independently prepared copies of a real rebit, consider a single fixed accepted completely positive trace-nonincreasing operation $\Phi$. Require positive acceptance probability on each input and the normalized-square state as the conditional output. The two pure computational inputs force accepted outputs $a|0\rangle\langle0|$ and $b|1\rangle\langle1|$. For the three diagonal mixtures with populations $p=1/3,1/2,2/3$ and $q=1-p$, the replay checks the exact homogeneous linear system on $(a-b,x,y)$, where $x,y$ are the diagonal entries of $\Phi(|01\rangle\langle01|)+\Phi(|10\rangle\langle10|)$. Matching the conditional odds gives rows $(pq,q^2,-p^2)$ of rank three. The mixed outputs are positive, so their zero traces force all accepted Kraus columns at $01$ and $10$ to vanish.
+
+The two inputs with equal populations and coherences $\pm1/4$ then give identical accepted outputs because their two-copy matrices agree on the $00,11$ support. The replay verifies the target square polynomial, giving opposite normalized coherences $\pm2c/(4+c^2)$ for every real $c\ne0$. The obstruction applies to every operation under these hypotheses. At $c=0$ the replay runs the fixed collision instrument on all seven inputs. It accepts with probability $p^2+q^2$ and returns the corresponding normalized squared populations. The claim concerns preparation of a conditional state, while two-copy expectation estimates give measurement statistics. [Formalization request #1859](https://github.com/the-omega-institute/trureturing-requests/issues/1859)
+
+### Local response of a finite-copy preparation operation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --finite-copy-local-response
+~~~
+
+At the pure computational anchor, the accepted operation returns the anchor and succeeds with probability $q>0$. The replay constructs real Kraus families for 120 parameter choices with one or four input copies and three acceptance probabilities. It computes each effect matrix and checks that it is bounded by the identity. It propagates the first-order coefficients of the diagonal path $\operatorname{diag}(1,t)/(1+t)$ and the coherent path proportional to $(|0\rangle+t|1\rangle)(\langle0|+t\langle1|)$ through the accepted operation. Both observed numerators vanish at the anchor, so the conditional slopes divide the corresponding output coefficients by $q$.
+
+The sampled pairs of slopes obey $0\le\ell\le k/q$ and $|z|^2\le\min(k\ell,k/q)$, where $\ell$ is the wrong-label probability slope and $z$ is the off-diagonal slope. The checks include zero leakage, the cases of equality, and the one-copy case with zero remaining capacity. The analytic region for arbitrary $k$ and complex $z$ requires the Cauchy–Schwarz argument and the general Kraus construction. [Registered local response](https://github.com/the-omega-institute/trureturing-requests/issues/1859#issuecomment-7546227182)
+
+### Real three-by-n purity modulo four
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --qutrit-by-n
+~~~
+
+Fix flat real symmetric product statistics at dimensions $3\times n$. In each group of four second-factor coordinates, multiplication by an imaginary quaternion gives a Gram factor. The residual block has dimension zero, one, two or three. The replay constructs integer factors for $1\le n\le12$ and checks exact purity $(9n-\delta)/(9n^2)$ with $\delta=0,6,8,6$ in residue order. It also checks the diagonal and skew-block identities, a rational product input across all summands, and the transported blocks and total Frobenius deficit after a rational orthonormal change of frame. The request gives the argument for the upper bound. [Formalization request #1831](https://github.com/the-omega-institute/trureturing-requests/issues/1831)
+
+It also checks by exact row elimination that the attaining Gram matrices have rank $n+(0,2,2,1)_{n\bmod4}$. For $n=6$ and $10$, replacing a four-coordinate block and the two-coordinate residual with two three-coordinate blocks preserves flatness and rank and reduces the raw trace of the square by four. At $n=6$ both states have rank eight, and their raw traces of the square are 46 and 42. [Rank proof and Stiefel attribution](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7539473337)
+
+### Real four-by-n purity and rank
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --four-by-n
+~~~
+
+Fix all real rank-one product statistics of $I_{4n}/(4n)$. For $1\le n\le12$, the replay forms integer Gram matrices from full and restricted quaternion blocks, verifies each polarized product moment through its diagonal and skew blocks, and checks the sum of the four three-coordinate squared traces. For $n=4q+r$, the attaining raw squared trace is $64q+4r^2$ and exact elimination returns rank $4\lceil n/4\rceil$. At $n=6$ the two rank-eight witnesses give raw traces 80 and 72. Their trace-one two-copy swap expectations differ by $1/72$ in a measurement model with a calibrated global swap. [Formalization request #1843](https://github.com/the-omega-institute/trureturing-requests/issues/1843)
+
+### Restricted octonion witness for real five-by-five purity
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five
+~~~
+
+Restrict each input to the first five Cayley–Dickson basis vectors. The output of each basis product occupies the coordinate indexed by the bitwise XOR of its inputs, with a sign. For the raw Gram matrix $C$, exact elimination gives rank 8 and the row Gram diagonal is $(5,4,4,4,2,2,2,2)$. The trace of the square is 89, giving purity $89/625$ for the trace-one state $C/25$. The replay checks 225 product moments spanning the real symmetric tests on the two factors, all ten pairs of first-factor slices, and the same moments after a rational change of both local bases. The exact maximum remains open in the request. [Formalization request #1853](https://github.com/the-omega-institute/trureturing-requests/issues/1853)
+
+With all eight basis vectors on the second input, the companion $5\times8$ witness has rank 8 and purity $1/8$. Each cross block has squared Frobenius norm 8. This saturates the per-pair bound from the two isometric slices, giving raw $\operatorname{tr}(C^2)=40+2\cdot10\cdot8=200$.
+
+### Five-by-five purity for signed-coordinate products
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-signed
+~~~
+
+Suppose every product of input basis vectors is a signed vector from one orthonormal output basis. Each used output label contributes its multiplicity as an eigenvalue of the row Gram matrix. There are at least eight used labels by the independent four-by-five rank bound, applied to a restriction of the first input. Two distinct rows share an even number of labels because the cross Gram is skew and pairs shared labels at transposed positions. The replay exhausts all ten multiplicity profiles with at least eight labels, multiplicities at most four, and raw squared trace above 81. None has row supports of size five with all pair intersections even. [Four-by-five rank bound](https://github.com/the-omega-institute/trureturing-requests/issues/1843)
+
+If a label occurs five times, put it on the diagonal by permuting the columns. Skew symmetry then requires the other labels to occur at paired positions across the diagonal. For each label those pairs form a matching, so its multiplicity is two or four. With at least eight used labels, raw squared trace is at most 89, and equality forces spectrum $(5,4,4,4,2,2,2,2)$. The replay checks all 784 polarized mixed coefficients of the signed octonion table and all 3,136 five-by-five coordinate boxes. Of those boxes, 448 give 89 with a label occurring five times and 2,688 give 81 with maximum multiplicity four. It also constructs an exact Gram witness for each value. These bounds concern the signed-coordinate subclass of the five-by-five problem. [Registered subclass probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7544331441)
+
+### Ranks of five-by-five octonion sign mixtures
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-sign-mixtures
+~~~
+
+Mix a restricted octonion Gram with its conjugate by independent local diagonal sign matrices, with equal weights. Every XOR label occurs because two five-element subsets of the eight labels intersect after any translation. In the mixture each label contributes one to the rank for each nonempty sign class among its cells. The replay enumerates 3,136 coordinate boxes with 256 sign choices per box, fixing the first sign in both lists. The 802,816 mixtures have ranks 8, 11, 13, 14, 15 and 16. The rank-11 witness uses the first five basis vectors on both factors and flips the second vector on each. Its raw Gram has trace 25 and squared trace 65, giving purity $13/125$. The replay checks its rank by exact elimination, verifies the signed mixture equality, and checks all 225 spanning real product moments.
+
+A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
+
+### A four-dimensional restriction of five-by-five norm composition
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-four-plane
+~~~
+
+These witnesses use quaternion multiplication on the first four coordinates of each input. The projection of the product of the two unit normals onto the four-dimensional output span has length $\theta$. For $\theta=0,3/5,1$, the replay checks all 225 spanning real product moments and obtains ranks $13,13,8$ and raw squared traces $73,1969/25,89$, respectively. These are the values of $73+16\theta^2$ for the three witnesses. The raw trace is 25, so the normalized purity is the squared trace divided by 625.
+
+At $\theta=0$, the four-form component of the alternating Gram residual has operator norm zero when the two input bases are identified by their original coordinates. The SVD identification from the top output direction given by the real unit conjugates the second quaternion input. Under that identification the same four-form computation gives operator norm two. [Registered four-plane comparison](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7548532010)
+
+### Exact five-by-five spectral relaxation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-spectral-cap
+~~~
+
+For the raw Gram matrix let $\lambda_i$ denote its decreasing eigenvalues, $p_k=\sum_{i\le k}\lambda_i$, $\delta=5-\lambda_1$, and $t=\lambda_7$. This replay takes as premises the trace $p_{25}=25$, nonnegativity, the contraction cap $\lambda_2\le4$, and the projection-tail bounds $p_6\le22,\ p_7\le23$. It uses the near cap $\lambda_5\le 2+(75/16)\delta$ on $0\le\delta\le32/75$, and the cap $\lambda_5\le4$ on $32/75\le\delta\le1$.
+
+With $b$ the applicable fifth-eigenvalue cap, the majorizing sixth prefix is $S=\min(22,23-t,\lambda_1+12+2b)$. The earlier prefixes must leave room for entries at least $t$ through the sixth entry, so the program caps them by $S-(6-k)t$. Later prefixes fill the remaining mass with entries no larger than $t$. The bounds switch on affine lines in $(\delta,t)$. Within each resulting polygonal cell the majorizing spectrum is affine, and its squared norm is convex, so a maximum is attained at a vertex. Strict convexity in the spectrum ensures that any maximizing point has the spectrum of a maximizing vertex. The replay evaluates all feasible line intersections with exact fractions.
+
+Each interval attains the same relaxed raw maximum $505973/5625$, or $505973/3515625$ after normalization. Both maximizing spectra start with $(343/75,4,4,4,4)$. Their positive tails are $(91/75,91/75,91/75,59/75)$ and $(107/75,1,1,1)$. At their common deficit $32/75$, the sharper analytic estimate with $\sqrt{1-\delta}\ge53/70$ gives $\lambda_5\le11475454/2868975<4$. The replay verifies the scalar arithmetic for this exclusion. [Spectral premises and strictness argument](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7549479418)
+
+
+### Five-by-five spectral bound with an explicit improvement
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-explicit-gap
+```
+
+This mode reuses the exact vertex enumeration. It checks cap 3, the cutoff `533377/1250000` from the original weighted estimate, and the cutoff `433/1000` from the tighter weighted estimate. It verifies the two maximizing spectra for each rational relaxation and brackets the original nonlinear cap crossing. The tighter bound on normalized squared trace is `44955489/312500000`. The spectra attaining each relaxation maximum satisfy the tested eigenvalue constraints. The later rank-two skew estimate excludes these maximizing relaxed spectra from the flat Gram model. [Model and tighter estimate](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552091073) · [Majorization proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7551971606)
+
+### Sharp unrestricted purity after the rank-two skew reduction
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-sharp-purity
+```
+
+This mode checks the two rational spectrum relaxations used after the real Grassmannian intersection. At leading eigenvalue `17/4` or higher, it applies the affine fifth-eigenvalue cap from the square-root chord and returns the unique relaxed maximizing spectrum `(5,4,4,4,2,2,2,2)` with raw squared trace 89. Between leading eigenvalues 4 and `17/4`, it checks the constant fifth cap 4. The argument for leading eigenvalues below 4 and the rank-two skew reduction are in the written proof. The octonion Gram realizes the maximizing spectrum. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848) · [Exact octonion witness](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
+
+### Five-by-five spectra at leading eigenvalue five
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-leading-five
+~~~
+
+In top-output aligned coordinates, the scalar component is the dot product. On antisymmetric coordinates the remaining Gram block is $2I-Q$, with $Q$ the operator of a four-form. A four-form amplitude $q\in[0,2]$ gives eigenvalues 5, three copies of $2+q$, four copies of 2, three copies of $2-q$, and fourteen zeros. The raw squared trace is $65+6q^2$. The rank is 11 for $q<2$ and 8 at $q=2$.
+
+The replay builds rational Grams for $q=0,1/2,1,3/2,2$. It checks all 225 spanning product moments, a complete eigenbasis with nonnegative eigenvalues, and the rank and squared trace by exact arithmetic. [Leading-eigenvalue classification and registered replay](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7550764129)
+
+### Cross-block energy in three real two-level factors
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --three-factor-cross-energy
+~~~
+
+The two states have the same control sectors and match the uniform state's 27 basis moments for real product statistics. One has a zero cross block and the other a skew cross block made from two orthogonal support vectors. The raw states have trace eight. Their Schur complements are respectively the first sector and half of it, giving exact positivity certificates. The two-copy expectation of the half-weighted opposite-control exchange times the swap of the two joint spectators is respectively 0 and $1/32$. The normalized-square vertical readouts are $1/3$ and $1/4$ at retention one, and $1/9$ and $1/10$ at retention one half. [Registered comparison](https://github.com/the-omega-institute/trureturing-requests/issues/1828#issuecomment-7543600104)

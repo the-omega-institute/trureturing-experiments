@@ -1,0 +1,26 @@
+Coherent phase control from positive Cayley copies
+
+Fix a nonzero tone D such as log(p^r). On the positive band [T/2,T] let the only occurrence-dependent resource be n copies of the normalized Cayley encoding
+
+    psi(gamma)=(|0>+t(gamma)|1>)/sqrt(1+t(gamma)^2),
+    t(gamma)=1/(2 gamma).
+
+This is the fixed basis convention of the Cayley sign-readout section of appendix-g-zero-pis-signed-pointer.md, restricted to positive ordinates. Mark-independent coherent operations on all copies and a path control are allowed. The target applies the relative phase exp(iD gamma) on the path and returns the n copies jointly. On the actual ordinates in this band, order T^4 copies is necessary and sufficient for any fixed nonzero error tolerance below one half in the operational trace-distance test. The sufficient circuit also returns the copies in joint vector norm to arbitrarily prescribed fixed precision, with fixed control for every occurrence and every path input.
+
+Lower bound. RH and the pinned Littlewood counting bound guarantee a zero occurrence within O(1/log log T) of every point of the interior of [T/2,T]. Take gamma close to 3T/4 and gamma' close to 3T/4+pi/|D|. Both lie in the band for large T. Their desired phases differ by pi+o(1). Run the same channel on the path input |+> at both occurrences. The two ideal reduced output states on that path have trace distance 1-o(1). If the output path trace-distance errors are at most epsilon<1/2, the two actual reduced outputs still have distance at least 1-2 epsilon-o(1).
+
+For n copies the input trace distance is sqrt(1-s^(2n)) where
+
+    s = cos(alpha(gamma)−alpha(gamma')),    alpha(gamma)=arctan(1/(2 gamma)).
+
+The exact derivative is alpha'(gamma)=−2/(4 gamma²+1). Hence the angle gap is of order |D|^-1 T^-2, and 1-s² is of order |D|^-2 T^-4. Contractivity of trace distance gives n=Omega_(D,epsilon)(T^4). This lower bound holds even if the copies may be consumed and the original auxiliary outputs need not return, so it applies to the returned-register task as well. A finite cutoff does not require an all-height limiting schedule.
+
+Upper bound. On each copy use the same X basis. In that basis the sign has mean
+
+    m(gamma)=2t/(1+t²)=4 gamma/(4 gamma²+1).
+
+For T>=2, m is decreasing on [T/2,T]. Its derivative magnitude 4(4 gamma²−1)/(4 gamma²+1)^2 decreases for gamma>=1. At gamma=T it is at least 1/(2T²), since (1−1/(4T²))/(1+1/(4T²))²>=240/289. Take a sample mean M from the n X signs, clip it to the known interval of possible m, and let hat_gamma be the inverse of m at that clipped value. Pointwise |hat_gamma−gamma|<=2 T² |M−m(gamma)|, and the root mean square height error is at most 2 T²/sqrt(n).
+
+Implement this scalar estimator coherently. In the tensor X basis, reversibly compute the sign sum and the phase estimate, apply exp(iD hat_gamma) on the path-one component, and uncompute. The count-dependent phases can also be specified directly as a finite diagonal unitary indexed by the possible sums. The computational workspace returns to its initial state. This operation is a single predetermined unitary for all ordinates in the band. On each path component, the squared vector error from the desired exact phase and untouched copies is at most the mean of |exp(iD hat_gamma)−exp(iD gamma)|² under the product X-basis law. Hence the full vector error is at most 2 |D| T²/sqrt(n), uniformly in the path input, including an entangled spectator. Finite phase implementation error can be added directly in norm. Choosing n>=4 D² T^4/epsilon² gives the asserted sufficient number. The norm comparison also holds blockwise and hence coherently for any superposition with a separately retained orthogonal occurrence label, provided the corresponding Cayley copies have been supplied controlled by that label.
+
+Exact joint copy return with an exact tone is already forbidden at a fixed finite n when two input occurrences have different target phases. Apply inner-product preservation on the two inputs with the path fixed to zero, and then to one. If the final environmental reference agrees across the two paths at each occurrence, the input overlap equals the environmental overlap in the first case and equals the latter times exp(iD(gamma'−gamma)) in the second. Distinct phases force the overlap to vanish. Finite Cayley tensor powers have nonzero overlap. This agrees with the stronger exact finite-stop prohibition in appendix-g-native-clock-angles.md, which also permits classical records of common support. The new quantitative result concerns fixed coherent control with a trace-distance tolerance and gives a matching order for that native readout resource.

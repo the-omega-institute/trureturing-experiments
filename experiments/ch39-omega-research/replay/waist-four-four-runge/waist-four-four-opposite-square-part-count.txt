@@ -1,0 +1,77 @@
+Counting opposite controls with large Gaussian square divisors
+
+Use a fixed signed 4+4 component and the transport-independent forms
+from waist-four-four-opposite-quadratic-support.txt. First consider a
+single form Q(x,y)=(e x−c y)²+d²y², where ed≠0 and x,y are coprime.
+Enlarge the exceptional integer E by 2ed. Set
+
+    B_E(Q)=∏_(p∤E) p^floor(v_p(Q)/2).
+
+For H,D≥1 the number of primitive pairs of height at most H with
+B_E(Q)≥D is O_Q(H²/D), uniformly in D. The reciprocal form follows
+by applying the same statement to the switched coordinates.
+
+Write w=e x−(c+di)y in the Gaussian integers. At a good p dividing
+Q, the coordinate y is a unit modulo p, because e is a unit and
+(x,y) is primitive. Thus −1 is a square modulo p. Of the two primes
+above p, at most one divides w, because otherwise p divides both
+coordinates of w and hence divides both x and y. Factor the good
+Gaussian square divisor of w by taking half of each Gaussian
+valuation, rounded down. This defines a Gaussian ideal J with
+norm b=B_E(Q) and w∈J². It differs from the usual square part of
+the transport norm by using the opposite control in the integer
+quadratic selected by the shared prime label.
+
+For each J choose one Gaussian generator alpha with |alpha|²=b.
+Then w=alpha² beta, and |beta|≤C_Q H/b. The map from (x,y) to w
+is injective. If b>C_Q H there are no nonzero beta. Otherwise the
+number of nonzero beta in this disk is O_Q(H²/b²), since
+H/b≥1/C_Q. There are O(Y) Gaussian ideals of norm at most Y, by the
+Gaussian lattice count in waist-four-four-square-part-sieve-en.txt.
+In particular
+
+    ∑_(J: Nm(J)≥D) Nm(J)^(−2) = O(1/D).
+
+Summing the per-ideal bound proves the claim. This includes
+arbitrarily high exponents of the good primes. Omitting congruence
+and image-lattice constraints in the count only enlarges the set.
+
+Apply the claim to a transport band H(tau)≥X with bounded
+A_E(N)≤A₀. For each bounded-height control choose one of its two
+signed opposite forms, using the labelled inverse-transport
+congruences. The Runge bound from the cited support proof gives
+
+    B_E(Q) ≥ A₀^(−1) (X/C)^(1/kappa),
+
+where C is effective, kappa=19440, and kappa=18960 for the eight
+smaller components. This applies to each of the four assigned forms.
+With D=max(1,A₀^(−1)(X/C)^(1/kappa)), the number of feasible
+opposite controls of height ≤H for any one projection is O(H²/D).
+The joint feasible pair (t,s) with heights ≤H₁,H₂ therefore lies in
+a set of size O(H₁²H₂²/D²) in the control box, with a fixed sum
+over the finite signed charts. This sparsity estimate can enumerate
+the control candidates by Gaussian ideals and their bounded residual
+factors. The unrestricted existence of a rational match remains open.
+
+The joint count can also sum over the exceptional part. In a band
+X≤H(tau)≤2X, fix one possible value A=A_E(N). The Gaussian integer
+a+ib is divisible by a Gaussian ideal of norm A. At each exceptional
+odd prime, primitivity allows only one of the two conjugate prime
+factors, and the ramified prime over 2 has a unique choice. There
+are therefore O_E(1) candidate ideals for each A. Their lattices give
+O_E(X²/A) possible transport pairs, since A≤N≤8X².
+
+For each such transport the two height-bounded controls give at most
+O(H₁²H₂² min(1,(A/D₀)²)) pairs, with D₀=(X/C)^(1/kappa). Let k be
+the number of primes in E. The number of E-supported positive
+integers up to Y is O_E((1+log Y)^k) by counting their exponent tuples.
+For A≤D₀, summing A/D₀² costs at most
+O_E((1+log(2D₀))^k/D₀). For A>D₀, summing 1/A over dyadic intervals
+gives the same bound. Consequently the number of full triples in
+these three height ranges is at most
+
+    O_E(H₁² H₂² X^(2−1/kappa) (1+log(2X))^k).
+
+This counts arbitrary exceptional exponents, using sparsity in the
+control coordinates and the exact Gaussian norm restriction on the
+exceptional transport part.

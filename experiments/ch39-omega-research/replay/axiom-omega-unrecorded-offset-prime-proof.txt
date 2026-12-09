@@ -1,0 +1,81 @@
+Real prime-power phase from ternary words with unrecorded offsets
+
+Use the three-slot bilateral source of Books Chapter 15. A retained
+zero ordinate Γ fixes θ_p=Γ log p for each of its six assigned
+primes. Draw the three slots with all offsets mutually independent
+conditional on Γ. Each offset U_p has density (1+cos U_p)/(2π),
+and the address sign is S_p=sgn cos(θ_p+U_p). The observer
+receives ordinary signed AXIOM-Ω comparisons of the full ternary
+word and has no access to the offsets or sampled signs.
+
+Write α=2/π and b_p=α cos θ_p. On either side J of the gate, let
+
+    v_J=(1+sum_(p in J) b_p e_p)/2.
+
+This is the conditional mean of one slot's unit factor u_J.
+Taking the ordinary ternary product u_(J,1) conj(u_(J,2)) u_(J,3)
+and using independence gives the conditional mean
+
+    a_J=v_J conj(v_J) v_J=|v_J|² v_J.
+
+The same formula holds for either factor of the actual bilateral
+matrix H; left and right offsets are independent at the fixed mark.
+In particular a_(J,0)=|v_J|²/2≥1/8 and
+a_(J,p)/a_(J,0)=b_p. The two scalar coordinates therefore yield a
+positive reference with mean h=a_(L,0) a_(R,0)≥1/64.
+
+For M=I, L_(e_p), or R_(conj(e_p)), choose a coordinate seed e_j
+uniformly and make the signed comparison of H e_j with M e_j.
+Its binary conditional mean for the held H is Tr(M^T H)/4.
+The scalar choice I gives mean h on fresh words at Γ. For a prime
+on the left, M=L_(e_p) gives mean h b_p. On the right,
+M=R_(conj(e_p)) gives h b_p. This uses the orthonormality of
+the sixteen real matrices L_(e_a)R_(conj(e_b)) in the trace
+inner product divided by four. All references are signed
+coordinate vectors.
+
+Use independent reference and numerator trials at the same
+Γ. Apply the existing randomized reciprocal to the scalar
+reference of mean h≥c=1/64. For its output A and a fresh numerator
+bit X, A X / α is conditionally unbiased for cos θ_p.
+Its second moment is at most 4/(α² c²). The reference algorithm
+uses at most 2/c² trials in expectation. Each reference or numerator
+trial may draw a new ternary word while retaining Γ.
+
+For any fixed r≥1, take independent such observations Y_1,...,Y_r
+at Γ. Set Z_0=1, Z_1=Y_1, and recursively
+
+    Z_j=2Y_j Z_(j−1)−Z_(j−2).
+
+Independence of Y_j from the previous observations and the
+Chebyshev recurrence give E[Z_r|Γ]=cos(r Γ log p) exactly.
+For K=(4/(α² c²))^(1/2), the conditional L² norms satisfy
+||Z_j||_2≤2K||Z_(j−1)||_2+||Z_(j−2)||_2. In particular they are
+bounded by (K+sqrt(K²+1))^j. The cost in r is explicit. This gives
+the real part of the height-normalized Landau coefficient at
+p^r under RH. Independent short-arc geometry and reference shots
+at the same mark can be included with the conditional geometric
+reciprocal, as in the signed trace proof.
+
+Access to the imaginary quadrature requires a phase-sensitive
+side record or control. In this unrecorded-offset model the
+conditional address distribution depends on θ only through
+the six cosines. Every adaptive finite-word comparison policy
+that receives only those words' binary observations has the
+same outcome laws after independently replacing any θ_p by
+−θ_p. Its conditional mean therefore cannot equal the sine
+of a nonzero prime power on the full phase torus. Uniform
+bounded finite budgets give continuity by shared-offset
+coupling. The density of the all-height actual phase records
+under RH extends this obstruction to fixed bounded policies
+required to agree at each actual mark. The real Chebyshev
+construction targets one prime power, which is invariant under
+the corresponding phase reflection.
+
+The same obstruction applies to stopped protocols with a uniform
+second-moment bound B on the returned score and a uniform expected
+word-count bound C on the phase torus. Truncate after K words and
+replace scores of absolute value above M by zero. The mean changes at
+most sqrt(BC/K)+B/M, by Cauchy–Schwarz and Markov's inequality.
+The truncated expectations are continuous and reflection-invariant.
+Uniform convergence gives those properties for the original protocol.

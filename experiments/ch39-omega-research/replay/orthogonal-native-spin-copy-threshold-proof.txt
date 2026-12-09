@@ -1,0 +1,297 @@
+Closed native words and the spin-copy requirement
+
+The signed physical normal is mounted at the quaternion 1. A retained
+closed native word has accumulated Spin(4) factors (L,R) and takes a
+normal q to L q R^(-1). Closing at the signed normal 1 therefore gives
+L=R=u. The equality refers to signed factors. The normal by itself
+cannot distinguish (u,u) from (-u,-u). The finite Hurwitz alphabet
+and its two-sided action are the ones in HurwitzGateRelation and
+NativeCyclicSpinObstruction.twoSided.
+
+The original phase-word replay in Experiments #2216 and the independent
+native-port audit give the registered clock profile and terminal factors.
+On span(j,k), the identity acts as I and conjugation by i acts as -I.
+The two words therefore share the clock and flip the transverse frame
+relative to each other. No
+additional closed words on the same registered spin can preserve the
+quarter phase while making the complete signed tangent-frame actions
+equal. If the final diagonal factors are u,w and Ad_u=Ad_w on all three
+imaginary coordinates, then w^(-1)u commutes with i,j,k and equals ±1.
+Their relative fundamental action is then ±I. The axial plane span(1,i)
+does have the same action for the existing four words. When a common
+transverse record is required, an independent frame action or an
+invariant retained frame state is needed to obtain a coherent common
+overlap.
+
+Consider the product interface of the marked 30030 program and common
+2310 analyzer, with a terminal path X readout. Each signed spin factor
+uses the fundamental quaternion representation, with i represented by
+iZ and Z a Hermitian Pauli matrix. Its conditional state is
+rho(p)=(I+p Z)/2 with 0<p_0<=p<=p_1<=1. The non-spin overlap v is
+common to the private settings, including any clock and environment
+record that survives the words. The relative action of arbitrary
+closed native words is a unit quaternion u=u_0+u_1 i+u_2 j+u_3 k.
+The normalized spin overlap is exactly
+
+    Tr(rho(p) U(u)) = u_0 + i u_1 p.
+
+The formula also holds when either arm applies an arbitrarily long
+sequence of words coherently to the same spin. Their factors compose
+before taking the trace. Any metric-clock or local guard filter simply
+restricts the eligible words in this argument. The equality is a
+model statement about the common setting-independent carrier factor
+and the fixed analyzer, with no intermediate spin output.
+
+For n conditionally independent spins each arm may apply a separate
+arbitrary relative closed word to every spin. The resulting overlap is
+
+    v product_(j=1)^n (a_j+i b_j p)
+      = v sum_(r=0)^n c_r i^r p^r,
+
+with coefficients c_r real and known from the words. Fix any chosen
+setting and analyzer outcome e. Its joint signed moment is
+Re(b_e(z) E[v product_j(a_j+i b_j p)]), and its marginal is
+(1+w_e Re(z))/4. Consequently all words in this class give only real
+linear combinations of the calibrated r=0,...,n signed moments.
+The existing three-pulse palette attains every one by taking r +i
+relative words and n-r identity words on separate factors. Each
+paired identity and signed return has the same exact registered clock
+profile in the palette model. With fresh shots and the same latent law
+under private settings, equality of the calibrated laws therefore
+persists through arbitrary private adaptive word selection. In
+particular, additional pulses on the same spin cannot improve the
+single-module identifiability threshold of the fixed analyzer.
+
+The diagonal copy correlations that the palette reads
+
+Allow an arbitrary conditional n-spin state rho_n. Define Z_S as the
+product of the commuting Pauli copies at positions in S, with identity
+on its complement. A palette setting applying +i on S reads
+
+    i^|S| v Tr(rho_n Z_S).
+
+In general the arbitrary closed word expansion for correlated states
+may use other Pauli coordinates. For the palette, the order-r moments
+are p^r at fixed carrier state for every |S|=r exactly when the joint
+Z-basis outcome law is a product of equal signed coins with mean p.
+Indeed Tr(rho_n Z_S) is the Walsh moment of that classical joint law,
+and inversion gives
+
+    Pr(Z_1=z_1,...,Z_n=z_n)
+      = 2^(-n) sum_S Tr(rho_n Z_S) product_(j in S) z_j.
+
+Setting all moments equal to p^|S| factors the right hand side as
+product_j (1+p z_j)/2. This operational condition permits nontrivial
+off-diagonal spin coherences. If only one subset per order is queried,
+only the corresponding moments need agree. If there is a private
+uniform permutation of wire labels, replace the joint law above by
+its symmetrization. The selected order statistics then determine that
+symmetrized law.
+
+At the other endpoint, the diagonal state
+
+    [(1+p)/2]|+...+><+...+| + [(1-p)/2]|-...-><-...-|
+
+has every marginal rho(p) and gives moment 1 for even |S| and p for
+odd |S|. It defeats the hoped-for higher moments. Even allowing all
+separate closed words, the joint spin state is affine in p for this
+example. For a one-spin pure Z eigenstate, each word overlap has the
+form a+i b or a-i b. On this correlated state the n-factor overlap is
+therefore the mean of two conjugate products with probabilities
+(1+p)/2 and (1-p)/2. It is again A+i B p with real A,B. On any cone
+where the one-module edge mixture erases the sign, the perfectly
+correlated preparations allow that very mixture to erase it for every
+number of such physical registers and every separate closed word.
+
+Sharp two-module robustness with positive copy correlations
+
+Suppose p_0<p_1 and the known reduced cone crosses each axis strictly,
+with angles below the real and beyond the imaginary axis a,b>0, where
+a+b<pi/2. Model the correlated spin pair by a conditional diagonal
+mixture of a product preparation and the perfectly correlated Z pair
+above, with mixing weight lambda in [0,epsilon]. The same result
+holds for arbitrary spin pairs when using only the palette and the
+diagonal law obeys this condition. The two single-spin means are p,
+and the joint Z moment t is allowed to vary exactly over
+
+    p^2 <= t <= U(p) = (1-epsilon)p^2 + epsilon.
+
+Lambda may depend on p, v, or their history. Every allowed p,t is
+realized by that mixture. The four diagonal probabilities are
+(1+2p+t)/4, (1-t)/4, (1-t)/4 and (1-2p+t)/4.
+
+Use identity, one +i, and two +i in the equal-path-clock palette. At
+fixed carrier V=|v| exp(i alpha), the three sign-dependent coordinates
+are proportional, with known nonzero constants, to
+
+    |v| (sin(alpha), p cos(alpha), t sin(alpha)).
+
+The complete law includes the mark's real part and the corresponding
+sign-independent moments. Two conjugate marks can have the same law
+only if their opposite sign-dependent coordinates average to zero.
+Conversely any zero in the convex hull of these coordinates gives a
+single allowed nuisance law that erases the sign of a nonreal mark.
+The argument uses a fixed |v|>0 to realize hull witnesses and reweights
+by |v| in the other direction. Strict separation gives
+
+    (A+C t) sin(alpha)+B p cos(alpha)>0.
+
+At the two axes, A+C t>0 and B>0. Checking the two extreme rays then
+requires tan(b)<(A+C t)/(B p)<cot(a). Conversely those inequalities
+hold throughout the cone and characterize the required score. With a
+free scaling B, phase identification holds exactly when
+
+    K(epsilon) tan(a) tan(b) < 1,
+
+where K(epsilon) is the best max-to-min ratio of (A+C t)/p over the
+allowed p,t. At equality a finite convex witness already exists. The
+argument covers all separate closed words when the full spin pair is
+one of the stated diagonal mixtures, because its relative spin factor
+is a real linear combination of 1, i p, and -t. In particular no extra
+native phase-word setting improves the threshold for that preparation
+family. A separated score gives the signed mark and the same finite
+expected-shot readout via the earlier private randomized sign estimator.
+
+Closed form. Write l=p_0, h=p_1, d=(1-epsilon) l h-epsilon, and
+u=U(l)=(1-epsilon)l^2+epsilon. Then
+
+    K(epsilon) = h/l                              if u>=h^2,
+    K(epsilon) = (d+u)/(2 l sqrt(d))               if u<h^2 and d>=u,
+    K(epsilon) = sqrt(u)/l                        if u<h^2 and d<=u.
+
+The overlapping formulas at d=u coincide. When h=l, K(epsilon)=1
+from a constant numerator. At epsilon=0 the formula reduces to
+(h+l)/(2 sqrt(l h)), and loss of any strict improvement occurs at
+epsilon=(h^2-l^2)/(1-l^2). The ratio varies continuously to h/l.
+
+For the minimization, C=0 gives h/l. If C<0, rescale so the numerator
+is A-t with A>U(h). Comparing (l,l^2) with (h,U(h)) bounds its ratio
+below by (h/l)(A-l^2)/(A-U(h)), which is larger than h/l. If C>0,
+rescale to A+t with A>-l^2. The minimum is the minimum of
+
+    (A+p^2)/p,
+
+with minimizer p_* = sqrt(A) clipped to [l,h] when A>=0 and p_*=l
+when A<0. The maximum of the upper envelope
+
+    (A+epsilon)/p+(1-epsilon)p
+
+occurs at an endpoint. If A+epsilon>=0 the function is convex. If
+A+epsilon<0 the function increases. The larger endpoint is h for
+A<=d and l for A>=d, by their difference. The ratio of the upper
+endpoint at e in {l,h} to the lower value at p_* is
+
+    (p_*/e)(A+U(e))/(A+p_*^2).
+
+On each smooth piece its derivative has the sign of p_*^2-U(e).
+On the interior branch this follows by differentiating the value at
+the minimizing p_*, whose derivative with respect to p is zero. On
+a clipped branch p_* is constant. The continuous ratio is thus
+nonincreasing until A=d on the upper-h branch. On the upper-l branch
+it first decreases and then increases with its turn at A=u when
+u<h^2. If u>=h^2 it stays nonincreasing there and tends to h/l as
+A tends to infinity. In the latter case the constant numerator
+attains that value already. If u<h^2 the minimum is attained at
+A=max(d,u) in [l^2,h^2), giving the remaining two formulas. This also
+establishes that the bound holds when d lies outside the admissible
+parameter interval, because then the larger endpoint remains l.
+
+Explicit edge laws attain the threshold in every branch. On the
+lower angular edge choose a law of (p,t) of mean polarization m and
+mean pair moment T. On the upper edge choose the law with mean
+polarization M and the same mean pair moment. The following choices
+have M/m=K(epsilon).
+
+* If u<h^2 and d>=u, take T=d. Mix (l,U(l)) and (h,U(h)) on the
+  lower edge to give mean t=d. The endpoint chord in p,t gives
+  m=2d/((1-epsilon)(l+h)). Use the point (sqrt(d),d) on the upper
+  edge, so M=sqrt(d).
+* If u<h^2 and d<=u, choose (l,u) and (sqrt(u),u) on the two edges.
+* If u>=h^2, choose (l,h^2) and (h,h^2) on the two edges.
+
+Whenever D=cot(a)/tan(b) is at most K(epsilon), mix the lower-edge
+law into the upper-edge law to reduce M/m to D while preserving T.
+Take equal overlap moduli and set the angular probability ratio
+(upper over lower) to sin(a)/cos(b). Then both even signed moments
+vanish because Im(v) has mean zero and both angular edges have the
+same mean t. The odd signed moment vanishes by the chosen ratio of
+polarization means. Thus the complete conjugate-phase laws agree
+at and beyond the threshold without appealing to an abstract hull
+witness.
+
+These deductions reuse the pure closed-word clock matching at each
+spin slot. A physical realization must supply separate factors with
+the specified joint diagonal correlations on one retained carrier,
+and enough common clock to run the selected words. The proof locates
+the exact consequence of retaining only a single coherent factor or
+perfectly correlated signed preparations. It makes no assumption
+about the phase height of the retained mark and therefore applies
+before the RH-normalized prime-phase summation.
+
+Pure height spinors as a sufficient preparation interface
+
+Quantum Geometry §38.18.4 at Books commit
+5f6ad95fd53f6d9996965c95705c1040e787d570 specifies the pure q_h
+spinor up to its right i phase. For s=1/2 its Hopf vector is
+
+    [h/(h^2+1/4)] j + [(h^2-1/4)/(h^2+1/4)] k.
+
+The preparation word 1 then 1001 is pure-left multiplication by
+the negative of (1+i+j+k)/2. Its adjoint rotation sends k to i,
+giving Z expectation p(h)=(h^2-1/4)/(h^2+1/4) in the convention
+where the signed +i word acts as +iZ. For h>=1 this gives p>=3/5.
+The unknown right phase cancels in the Hopf vector. The word acts
+before the spinor is mounted as an internal factor, and its time is
+common to the return settings. The normal during the later
+guarded three-pulse palette is still mounted at 1.
+
+If the source supplies a marginal projector onto this pure spinor
+on each separately mounted factor, conditional on the same
+retained occurrence and carrier, tensor independence follows.
+For each factor let P be its one-dimensional marginal projector.
+Positivity of the original joint spin and environment state and
+zero trace against I-P imply that its support lies in P on that
+factor. Intersecting these supports factors out all the pure
+spins, including from their joint environment. The palette then
+reads the product of their Z expectations, even though the pure
+spinors can have nonzero transverse Bloch components. This
+sufficiency argument uses the phase palette. The arbitrary-word
+span proved above applies to the stated collinear spin model.
+
+This reduces one physical binding to certified conditional pure
+marginals on separate factors at the same latched occurrence,
+the compatibility of those factors with the closed-word spin
+action, and a carrier overlap common across the return settings.
+The single prepared quaternion in the book supplies the vector
+and the calibration word. A mounted source meeting these
+conditions remains to be constructed.
+
+Approximate pure marginals give an explicit stability certificate.
+Fix a setting on a subset S, let Z_S be its Pauli product, and let P
+be the projector onto the product of the target pure spinors on S.
+Put a=Tr(P Z_S)=p^|S|, Q=I-P and delta=Tr(rho Q) for the joint input.
+If each per-factor target-projector failure probability is <=eta_j,
+the commuting union bound gives delta<=sum_(j in S) eta_j. Suppose
+the relative non-spin operator W is common across settings and has
+operator norm at most one. If v=Tr(rho (I tensor W)), the actual
+spin moment gain obeys
+
+    |Tr(rho (Z_S tensor W))-a v|
+        <= 2 sqrt(delta(1-delta)) sqrt(1-a^2) + delta(1+|a|).
+
+The P-to-P block of Z_S-aI vanishes. Its P-to-Q block has norm
+sqrt(1-a^2) because Z_S^2=I. Its Q-to-Q block has norm at most
+1+|a|. Cauchy-Schwarz for the factors of P rho Q gives
+||P rho Q||_1<=sqrt(delta(1-delta)) and the Q block of rho has
+trace delta. Combining these three block contributions proves
+the bound. The calibrated sign score survives whenever its strict
+population margin exceeds the weighted sum of the setting moment
+errors. The square-root term can occur even with W=I, by a pure
+perturbation into the direction of Q Z_S P. Exact factorization is
+the delta=0 case.
+
+The registered clock calculation alone does not enforce common W.
+The independent native-port audit includes a positive-polarization
+state entangled with the environment whose polarized overlap
+vanishes even though its ordinary overlap is nonzero. Certification
+therefore needs both the frame overlap and the spin-state condition.

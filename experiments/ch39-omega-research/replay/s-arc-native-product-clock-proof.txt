@@ -1,0 +1,35 @@
+An exact product-clock coupling with a separate native carrier
+
+Take the prescribed matched S and outer lifts Q_R(s), where 0 <= s <= pi, from s-arc-path-charge-port-proof.txt. Write h(s) for their common Berger spatial speed with respect to arclength. The original coordinate time is t_0=s/v and the common proper-time density is tau'(s)=sqrt(v^(-2)-h(s)^2). RH enters through the unit Cayley radius of these lifts. The signed terminal quaternions agree.
+
+Supply a separately transported registered native carrier N_R in a round unit three-sphere, with scale c>0. Use the single product clock with Lorentzian metric -dt^2+g_{a,b}(Q)+c^2 g_round(N). The auxiliary purification operations and phase controls do not contribute to this metric. The two strict half guards still read the registered native carrier and its full purified auxiliary. The geometric and native drives are assumed to admit independent coherent control. These are additional instrument assumptions.
+
+Choose a uniform number of loops from the exact phase controller in native-purifier-phase-control-proof.txt. Both arms use exactly the same registered carrier sequence (g,g^dagger) repeated, with g the admitted address 2. A fixed common number m of literal steps works for all prescribed phases by the uniform local factorization there, and identity padding. The relative purification updates can vary by phase and by arm. They leave the registered steps and their spatial cost fixed. Assign each step an interval of s-length pi/m. In each slot interpolate the registered state by its short round geodesic. Both endpoints of any such step have dot product 1/2, so every leg has length pi/3. The full signed gate is realizable by an SO(4) interpolation with this same registered-state curve: factor the gate as A S, where A is the short plane rotation sending the initial state to the final state and S fixes the initial state. Take A(u) S(u), with S(u) any path to S in that state's connected SO(3) stabilizer. Purification steps may be interpolated independently and checked at their endpoints. For the piecewise constant-speed realization, c times the registered round speed with respect to s is the same c m/3 on both arms.
+
+Set
+
+    t'(s) = sqrt(v^(-2) + c^2 ||N'(s)||_round^2).
+
+On either arm, the product-clock density is exactly
+
+    sqrt(t'(s)^2 - h(s)^2 - c^2 ||N'(s)||_round^2)
+      = sqrt(v^(-2)-h(s)^2).
+
+The two arms retain their common proper-time history as a function of s, including every register mark. They use a common new coordinate clock. For any allowed speed schedule, write T_0=pi/v and ell=c integral_0^pi ||N'(s)||_round ds. The new duration satisfies
+
+    T_new = integral_0^pi sqrt(v^(-2)+c^2 ||N'(s)||_round^2) ds
+          >= sqrt(T_0^2+ell^2) >= sqrt(T_0^2+(c m pi/3)^2).
+
+The first bound is the integral triangle inequality in R^2 and the second follows from the m guarded round distances. Piecewise constant-speed short geodesics attain equality in both. If the instrument requires smooth stops in the native register at the marks, use the same smooth endpoint-flat speed transition on each arm. Durations approach the sharp bound as these transitions shrink. With the original total coordinate duration T_0, any nonzero native movement is impossible in this product model if the original proper-time profile is prescribed. Extra time or a clock that measures only the geometric factor is required. The new laboratory time calibration differs from the original one even though the proper-time profile as a function of s is exactly preserved.
+
+Alternatively, keep the original coordinate clock and require the two modified proper-time profiles to agree. Put A=tau(pi) and w(s)=c ||N'(s)||_round. Strict timelikeness requires w(s)<tau'(s), so ell<A. Conversely, for m literal steps let ell=c m pi/3. If ell<A, choose w(s)=(ell/A)tau'(s) on both arms and put the marks at tau(s_j)=j A/m. The integral of w on each slot is c pi/3, exactly the length of its short round geodesic. The common new proper-time history is tau(s) sqrt(1-(ell/A)^2). It is optimal at fixed t_0 and ell, since concavity of sqrt(1-z^2) gives
+
+    integral_0^pi tau'(s) sqrt(1-(w(s)/tau'(s))^2) ds <= sqrt(A^2-ell^2)
+
+under the probability measure tau'(s) ds/A. Thus the original laboratory clock supports m strict guarded legs exactly when c m pi/3<A, with the largest common proper-time duration sqrt(A^2-(c m pi/3)^2). This bound is attained by the piecewise smooth geodesics. If the laboratory requires smooth stops, the strict margin when ell<A allows the profile to be smoothed with the same slot integrals and the same profile on both arms. In that class the stated optimum is a supremum for a return with a change of direction.
+
+At native round scale c=a and original calibration av=1/3, the time-budget threshold is exactly eight steps, or four two-step loops. Indeed v^2 h(s)^2 <= (1+lambda^2)/9 < 47/288 < 17/81. The first strict bound uses lambda^2<3 pi^2/64<15/32 and the second is rational. Consequently (8/9)T_0<A<T_0. Since ell/T_0=m/9 at this scale, m=8 fits and m=9 does not. The prior finite-generation theorem does not specify whether arbitrary phases fit into four loops.
+
+The geometric terminal states agree and the native terminal state returns. The continuous charge is a path integral and is preserved by the monotone reparameterization. Program the native purifier to supply any required phase after subtracting that known geometric charge phase. Thus the two complete output states coincide up to the specified scalar. Crossed actual adjoints reverse the corresponding complete programmed paths. On the geometric register a reversed path starts at its own signed endpoint, which is also the other arm's endpoint. On the native and purified registers each crossed guard is the conjugate of its original guard because the alternate preparation differs only by a common scalar. Keep the same m and speed schedule at all positive zero ordinates, using the uniform phase factorization. For a fixed p^r select the residual phase so that the overlap equals exp(i gamma log(p^r)) for each ordinate gamma counted with multiplicity. The product duration is then independent of gamma and of the arm. The RH-input fixed-frequency Landau coefficient under normalization by cutoff height Y is the same -log(p)/(2 pi p^(r/2)). If the exposures are serial and normalized by total run time T_new N(Y), the result is multiplied by Y/(T_new N(Y)) and tends to zero by Riemann–von Mangoldt.
+
+What remains is the relation of this independently driven carrier and product clock to the original registered port. This construction supplies the timing and guard compatibility once that product implementation is available.

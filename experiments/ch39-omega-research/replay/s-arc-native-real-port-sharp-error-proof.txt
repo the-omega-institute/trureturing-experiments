@@ -1,0 +1,84 @@
+Sharp phase error for a real native purifier port
+
+Use the complexification of the real carrier gate representation from the
+independent fractran-lift review in 20261208-063711/research. Let K denote its
+conjugation and let S be the purifier's complex Schmidt support. For two arms
+with real relative operator R, the target relative phase is z with |z|=1.
+The result applies to the relaxed port of all real orthogonal relative gates,
+even when their selection depends on the mark. Literal guards and the timed
+carrier constraints can further restrict the port.
+
+1. The operator error has an immediate sharp dimension bound.
+
+If dim_C S > n/2 in an n-dimensional real representation, S ∩ K S has
+positive complex dimension. The intersection is invariant under K. For a
+nonzero member v, at least one of v+Kv and i(v−Kv) is a nonzero real vector.
+Choose a real unit vector u in the intersection. Then <Ru,u> is real and
+lies in [−1,1], so
+
+    ||(R−zI)u||² = 2−2 Re(z)<Ru,u> ≥ 2−2|Re(z)|.
+
+For even n both I and −I belong to SO(n), and the closer sign attains the
+bound on every vector. In the native quaternion representation both signs
+are generated. Take a=(1+i+j+k)/2 and a'=(1+i+j−k)/2. The product of the
+gate (a,b) with the inverse of (a',b) is (a conj(a'),1), where
+a conj(a')=(1+i−j+k)/2. This unit has angle π/3 and cubes to −1. The
+resulting pair (−1,1) acts as −I.
+
+Thus for rank three in four real modes the exact minimum of the uniform
+error over all relaxed rotations is the chord to the nearer of ±1. The
+sign-word attainment here is only in the unrestricted word alphabet.
+
+2. The full-state norm at a maximally entangled rank-three input.
+
+Write the reduced purifier state as ρ=(I−vv*)/3 with ||v||=1. In a real
+orthonormal basis write v=a+ib with a,b real and a·b=0. This orthogonality
+is obtained by an overall phase of v. Put A=||a||, B=||b||, c=Re(z), s=Im(z).
+Then A²+B²=1. If Ψ is any purification of ρ, the squared vector error is
+
+    ||(I⊗R)Ψ−zΨ||² = 2−2 tr(R M),
+    M = Re(conj(z) ρ).
+
+Here the real part is entrywise and tr(R M) is real. In the real plane of
+a,b, using their directions as basis vectors, M has block
+
+    (1/3) [[c B², s A B], [−s A B, c A²]],
+
+and is c/3 times identity on the two-dimensional complement. When one
+of A,B vanishes, use any perpendicular real direction for its basis slot.
+The maximum of tr(R M) over R in O(4) is the sum of singular values of M
+by a real singular-value decomposition. The determinant of M is
+c² A² B²/81 ≥ 0, so the maximizing factor can be taken in SO(4). When
+the determinant is zero one may reverse that factor on a null direction.
+For the two-dimensional block, the sum of singular values squared equals
+its Frobenius norm squared plus twice the modulus of its determinant.
+The exact minimum squared full-state error is therefore
+
+    2 − (2/3)(2|c| + sqrt(c² + 4 s² A² B²)).
+
+The best choice of support has A=B=1/sqrt(2), giving the squared error
+(4/3)(1−|c|). A conjugation-invariant support instead has A B=0 and
+recovers the squared chord to the nearer sign. These minima are attained
+in the relaxed real rotation port and lower-bound the errors in any native
+subport acting by the same real representation. The rank-three spectral
+return of the two-address comparison at a nonreal z thus has a positive
+error even if one optimizes the complex Schmidt support and removes all
+word-length and clock limits, with a maximally mixed active purifier.
+
+3. Consequence on the actual ordinate catalogue under RH.
+
+For fixed nonzero D the angles D γ modulo 2π become uniformly distributed
+on the positive ordinate catalogue, counted with analytic multiplicity.
+For each nonzero integer m this follows by setting f=1 and using the
+fixed-frequency counting estimate in s-arc-spectral-exposure-rigidity-proof.txt
+at frequency mD. Trigonometric polynomial approximation then gives the
+claim for every continuous periodic function and every open arc.
+
+The sharp relaxed worst full-state vector error through T therefore tends
+to 2/sqrt(3). The sharp relaxed mean squared full-state error tends to
+(4/3)(1−2/π), since the circle mean of |cos θ| is 2/π. For both claims the
+lower bound holds for every support at every mark, and the same fixed support
+with A=B attains the pointwise formula when the rotation can be chosen by
+mark. The corresponding relaxed worst uniform operator error tends to
+sqrt(2) in four real modes. These are individual phase-return errors in the
+real purifier representation.

@@ -1,0 +1,265 @@
+Calibrated moments for a static waist detector
+
+At a registered checkpoint let the 64 true unwrapped angles be
+φ_s=δ(2s−63), indexed by s=0,...,63. Assume the detector uses
+one conditional probability law K_s at physical angle φ_s. The
+original experiment has true address law P, while the complement
+experiment uses the reflected law P*(s)=P(63−s). Both experiments
+use the same K_s at the same physical angle. The detector may be
+random and may depend arbitrarily on its physical input angle.
+Let its angular error be bounded by η. Put κ=η/δ and normalize
+the reported angle by x=y/(64δ). For κ≤1 the support at address s
+lies in the interval
+
+    I_s=[(2s−63−κ)/64, (2s−63+κ)/64] ⊂ [−1,1].
+
+The first result uses kernels calibrated at the level of their
+reported moments. If raw angle records are available, below the
+half-spacing threshold the intervals themselves decode every
+address without such calibration.
+
+Ordered interval moment inversion
+
+For k=0,...,63 let M_(k,s)=∫ x^k dK_s(x), in the normalized
+coordinate. The constant moment equals one for every column.
+For κ<1, M is invertible. Draw x_s independently from the
+64 kernels for the purpose of evaluating its determinant.
+For the ordinary Vandermonde matrix V_(k,s)=x_s^k, multilinearity
+gives det M=E det V. The support intervals are strictly ordered,
+so det V=prod_(s<t)(x_t−x_s)>0 for every draw. Independence in
+this algebraic argument concerns only the auxiliary product
+integral defining the determinant and is not an independence
+requirement on shots in the two experimental arms.
+
+The worst inverse norm over such calibrated kernels has sharp
+order (1−κ)^−1. To prove the upper bound use the infinity norm.
+Row s of V⁻¹ contains the coefficients of the Lagrange
+polynomial at x_s. Their absolute sum is at most
+
+    2^63 / prod_(t≠s)|x_t−x_s|.
+
+Every adjacent gap is at least (1−κ)/32. Every nonadjacent
+gap is at least 1/32. Among the distances from one x_s to
+its two immediate neighbors, at most one is below 1/64,
+since the distance between those two neighbors is at least
+1/32. Thus the product of the 63 distances is at least
+[(1−κ)/32](1/64)^62, including the one-neighbor cases at
+the endpoints. We obtain a pointwise bound
+
+    ||adj V||_∞ ≤ C det V/(1−κ).
+
+Each cofactor of M is the expectation of the corresponding
+cofactor of V, since the minor is also multilinear in the
+independent sampled columns it uses. The triangle inequality
+and det M=E det V give the same inverse bound for M.
+
+For sharpness, for every adjacent even–odd pair take its
+two detector outputs to be point masses at the nearest
+points of the two allowed intervals. Their distance is
+(1−κ)/32. Every monomial through degree 63 changes across
+a pair by at most 63 times this distance. Taking alternating
+coefficients σ_0(s)=(−1)^s therefore makes M σ_0 have norm
+O(1−κ), although σ_0 has norm one. This construction is
+reflection-equivariant because reflection of the grid swaps
+every pair with another pair and exchanges their endpoints.
+At κ=1 each pair merges to one midpoint. It erases σ_0
+exactly, so the threshold is sharp even if the kernel is
+known and the only desired signals are the six first-order
+prime coefficients.
+
+All 64 address probabilities are recovered by calibrated
+moment inversion with 63 nonconstant moment summaries.
+For an arbitrary unknown probability vector this count is
+minimal among fixed linear expectations of detector scores,
+since the probability simplex has dimension 63. The count
+here is a full address-law guarantee.
+
+The odd contrast with a mirror-symmetric detector
+
+If K_(63−s) is the reflection of K_s, the original-minus-
+complement signed measure is odd. It suffices to report the
+32 odd moments of degrees 1,3,...,63. Write the unknown
+signed masses on the positive half as a vector of length 32.
+After dividing the observed odd moments by two, their matrix
+has columns ∫(x,x³,...,x^63) dK_s(x) for s≥32. For
+κ<1 these positive intervals are disjoint. Pointwise the
+matrix factors as a Vandermonde on nodes x_s² with columns
+scaled by x_s, so its determinant is positive. The same
+multilinearity proves invertibility for the calibrated
+mixed kernels.
+
+The inverse has the same sharp order (1−κ)^−1. For an
+elementary derivative-free estimate, a row of the pointwise
+inverse has coefficient bound
+
+    2^31 / [x_s prod_(t≠s)|x_t²−x_s²|].
+
+Only the first positive interval can approach zero. If
+its realized x_s is below 1/64, all other positive
+nodes are at least 2/64, so its squared-value distances
+are bounded below and only x_s can be small, with
+x_s≥(1−κ)/64. Otherwise x_s is bounded below. For all
+positive samples the sums x_t+x_s for distinct indices
+are bounded below uniformly, since the second positive
+interval starts at least at 2/64. The ordinary distance
+product then has at most one small gap as before.
+Thus each pointwise inverse has the claimed bound,
+which passes to the averaged matrix by the cofactor
+argument. To attain the order, map the first positive
+interval to its left endpoint. Its column begins at
+x=(1−κ)/64 and has norm O(1−κ). The adjacent-pair
+construction also gives the sharp lower bound along
+the alternating bit direction within the six-prime
+space. Thirty-two linear summaries are necessary to
+recover an arbitrary odd contrast, whose masses on
+the positive half are independent.
+
+The RH signal and its statistical scale
+
+Under the retained-zero address law, the original-minus-
+complement address difference equals
+
+    P_T(s)−P_T(63−s)
+      = −(4a_T/π) 64⁻¹ sum_j c_j σ_j(s)+O(e_T).
+
+The same static detector maps this difference linearly
+to the measured moment difference. The uniform baseline
+cancels exactly for every detector kernel, including an
+asymmetric one. Inverting calibrated M first recovers
+the full address difference, and Walsh averages then
+recover the six leading prime terms. Equivalently,
+those columns can be used directly. A noisy observed
+moment error of size τ contributes coefficient error
+O(τ/[a_T(1−κ)]); exact inversion of the full address
+difference keeps its own O(e_T) arithmetic residual.
+
+For a bounded-score bit experiment, suppose a trial
+reports a ±1 bit of mean one half times the chosen
+monomial moment, with the arm and moment index selected
+before the shot. On the six-coefficient first-order
+model, for calibrated kernels and a fixed target
+accuracy with success probability at least a fixed
+constant greater than one half, the worst sample count has order
+a_T^−2(1−κ)^−2. The upper bound follows by concentration
+at finitely many moment settings, followed by the
+calibrated inverse. The lower bound uses the closest-
+adjacent-pair detector and two parameter choices
+separated by a fixed amount in the σ_0 direction.
+Their one-shot means differ by O(a_T(1−κ)); the
+attenuation keeps the Bernoulli probabilities away
+from zero and one. The sequential relative entropy
+bound then gives the matching lower sample order even
+for adaptive selection from the moment bank. This
+claim assumes a parameter set with two such choices
+more than twice the target accuracy apart.
+
+If raw per-shot angles are kept, nearest-center
+decoding instead makes every bit exact for κ<1,
+including an uncalibrated detector. The corresponding
+ordinary six bit averages need order a_T^−2 shots at
+fixed coefficient accuracy. At κ=1, the common
+detector that merges adjacent pairs erases the
+lowest-bit direction even in the full raw angle law.
+
+Sharp cost for a Lipschitz bit detector
+
+Allow each experiment to choose a function f of the
+reported unwrapped angle with values in [0,1] and
+Lipschitz constant at most L>0, then retain only a
+Bernoulli bit of that success probability. Write
+g=δ−η>0 and q=min(1,2Lg). In the six-coefficient
+model 64⁻¹(1+a sum_j θ_j σ_j), estimating all six
+coefficients to fixed accuracy has worst sample
+order a⁻² q⁻¹. This applies to one shared detector
+with arbitrary support-preserving calibrated or
+uncalibrated kernel.
+
+For the upper bound, for bit j set f=q throughout
+the intervals with positive sign, and f=0
+throughout those with negative sign. Interpolate
+linearly across gaps and extend constantly at the
+ends. Adjacent support intervals have angular
+gap 2g, so the Lipschitz bound holds. Every allowed
+kernel now gives success probability
+q(1+a θ_j)/2 and variance at most q. When each bit
+is tested enough times, division by aq gives the
+fixed-accuracy result at constant success
+probability using order a⁻² q⁻¹ shots. The six
+coordinate tests and their confidence allocation
+have fixed size.
+
+For the lower bound choose the symmetric detector
+using the two closest output positions in each
+even–odd pair. For any permitted score let
+p=E_U f and d=E_U[fσ_0], with U the uniform input.
+Pairing the 32 neighboring positions gives
+|d|≤q/2. Also |d|≤min(p,1−p) by f≥0 and 1−f≥0.
+Take two parameter vectors that differ by a fixed
+amount along σ_0, centered at the uniform law.
+Their success probabilities are p±a c d for a
+fixed c>0. If p=0 or p=1 the observation carries
+zero separation. Otherwise the Bernoulli relative
+entropy is at most C a² d²/[p(1−p)]≤C' a² q.
+This bound holds for every score and for either
+arm. The sequential entropy chain rule gives it
+per trial even when scores and arms depend on the
+previous bits. The usual two-point testing bound
+therefore gives the matching sample order.
+
+If the reported score must lie in [r,1−r] for
+a fixed 0<r<1/2, the sample order becomes a⁻² q⁻².
+The same two alternatives then have relative
+entropy at most C_r a² q² per trial, since the
+probabilities stay away from both endpoints.
+For the upper bound replace the two plateau
+levels by 1/2±(1/2−r)q. This obeys the slope and
+range restrictions. Its mean encodes the desired
+coefficient at order aq with bounded variance.
+These two rates distinguish the rare-event bit
+record from an attenuated bit record. The estimates
+at first-order signal scale use a=a_T, and their
+arithmetic correction remains O(e_T/a_T) for
+the exact plateau digit tests.
+
+Which first-order directions can a wider common kernel erase
+
+Use the full reported angle law and now allow η≥δ.
+For a single bit j, a support-bounded static detector
+can erase its signed input direction σ_j exactly
+if and only if η≥2^j δ. More generally, below that
+threshold every nonzero combination of the bits
+j through 5 survives in the full detector law.
+
+Indeed the signed input of such a combination is
+constant on successive address blocks of width
+B=2^j. Take the first nonzero block and its first
+address s. Any input that can produce an output
+in the support interval of s has index at distance
+at most floor(η/δ) from s. If η<Bδ, those inputs
+are all in earlier zero blocks or the same nonzero
+block. Their signed values therefore have one
+common sign or zero. The output interval receives
+the whole mass contributed by s with that sign,
+and no contribution of the opposite sign. The
+signed output cannot vanish.
+
+At η=Bδ pair every address with its bit-j flip.
+Their separation is 2Bδ. Sending both members of
+each pair to its midpoint erases σ_j. This
+detector commutes with reflection of the address
+grid. It preserves the other five independent
+first-order bit directions because those bits are
+constant within each pair, and the pair midpoints
+are distinct.
+
+In particular the rank of the full first-order
+detector response is at least 6−j for η<2^j δ.
+For (2^j−1)δ≤η<2^jδ this bound is sharp. Collapse
+each aligned block of 2^j addresses to its
+midpoint. It stays within the error bound and
+erases exactly the j lowest bits while leaving
+the remaining bit directions independent on the
+distinct block midpoints. This is a rank bound
+for the full output law, independent of the
+moment bank used above when the intervals are
+disjoint.

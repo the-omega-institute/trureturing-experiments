@@ -1,0 +1,82 @@
+Four-edge pairs at two fixed directed first-angle offsets
+
+Write t,s for the signed Cayley half-angle controls of the two first
+edges. Fix the directed relative Cayley parameter
+
+    c=(s−t)/(1+st) ∈ {1/2,−1/2}.
+
+Under either individual control change x→−1/x, it becomes −1/c.
+Under both changes it returns to c. The transport reciprocal leaves
+the control relation unchanged. Thus the existing 32 representative
+marked components cover all signs after testing c∈{±1/2,±2}. These
+coordinate changes retain finite nonzero controls for admissible acute
+edges because they are taken only after the original controls exclude
+zero. The graph s=(t+c)/(1−ct) has a finite denominator wherever both
+represented controls are finite.
+
+Use the exact reset polynomial F and the retained phase factor H
+for a representative marked component. For the graph substitute
+s=(t+c)/(1−ct) into each and clear its own power of 1−ct. The
+resultant in τ is a polynomial in t. Every synchronized rational
+pair on the graph with finite transport must give a rational root.
+The earlier fixed-transport argument handles τ=∞. The substitutions,
+resultants, and rational-root extractions are over Q, with the same
+phase and normalization exclusions as the marked-component replay.
+
+The exact replay waist-four-four-fixed-first-offset.py gives 32
+nonzero resultants for each of the four mountings, with maximum
+degree 160. None of the 128 resultants has a rational root. Hence
+the four mountings admit no strictly acute, positive-clock rational
+4+4 synchronization at either prescribed relative first angle.
+There is no bound on individual control or transport heights in
+these slices. Other first-angle differences remain open.
+
+The same graph calculation excludes every nonzero finite directed
+offset c of reduced height at most four. In addition to the four
+chart values in the first run, pass
+
+    1 -1 1/3 -1/3 2/3 -2/3 1/4 -1/4 3/4 -3/4
+
+to the replay. Including each negative reciprocal gives 18 more
+chart values. Together these two runs cover all 22 possible values,
+because height at most four requires coprime numerator and
+denominator of absolute value at most four. The additional run gives
+576 nonzero resultants of degree at most 160 and no rational roots.
+All 704 exact tests leave the individual first controls and finite
+transport at unbounded height. The same-first-control calculation
+already excludes c=0 in the strict acute range. An admissible
+original pair has |t|,|s|<1, hence 1+st>0 and finite offset.
+
+Projective residue exclusions at unbounded offset height
+
+Write the two first controls as [a:b] and [x:y]. Their directed
+offset is [xb−ay:by+ax]. For a prime p≡3 modulo 4, this is an
+everywhere-defined map on the finite set of projective control
+pairs. Indeed, if both entries vanish the two controls agree, and
+the second entry is a nonzero scalar times a²+b². The map commutes
+with primitive projective reduction. Thus every omitted residue
+excludes a full p-adic class of offsets at arbitrary height.
+
+The replay waist-four-four-offset-residues.py clears content from
+both marked equations, specializes to every projective first-control
+pair and finds common roots in the projective transport line. For
+finite transport it tests roots of the specialized polynomial gcd.
+It tests infinity by vanishing of the two homogeneous leading
+coefficients. The computation includes the control points at
+infinity and covers both c and −1/c under the sign reductions.
+At p=31 the long-first negative mounting has no residue c=1 or
+c=−1, even before the two marked projections and the normalization
+squares are imposed. The other three mountings give the full
+offset line in this test.
+
+The --marked run at 59 also requires both certified degree-48
+projections and that the two reconstructed normalization norms be
+squares, including zero. Their coordinate degrees are even, so the
+square tests are valid in the unit charts at infinity. Over the 32
+representative marked components the offset-image sizes are 32 to
+50 of the 60 projective residues. In total 529 component-residue
+pairs are excluded. After applying the reciprocal control changes
+and taking the union across all eight representative components of
+each mounting, all 60 residues remain. The exact branchwise masks
+are in waist-four-four-offset-marked59.log. These cut arbitrary
+height slices within specified marked components.

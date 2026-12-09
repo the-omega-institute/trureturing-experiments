@@ -1,0 +1,86 @@
+[
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/run-science.py",
+    "target": "run-science.py",
+    "source_sha256": "b14e5b364098f77aa425ead47be89fd11ec5a1f38af8c7f8267e3478e4b929b8",
+    "target_sha256": "cb10cf69d104ed22355d1884d45b6a56fa6fe3b3e7ae5e52359c66aa5eef368d",
+    "diff": "--- run-science.py\n+++ run-science.py\n@@ -7,7 +7,7 @@\n start=time.monotonic();steps=[]\n (B/'science-handle.json').write_text(json.dumps(dict(pid=os.getpid(),command=[sys.executable,str(Path(__file__))],started_unix=time.time(),source_sha256=sha(Path(__file__))),indent=2)+'\\n')\n for stem in ['block-square','fourth-power']:\n- source=B/('r306-'+stem+'.cpp');binary=source.with_suffix('')\n+ source=B/('r307-'+stem+'.cpp');binary=source.with_suffix('')\n  cmd=['xcrun','clang++','-O3','-std=c++17','-isysroot','/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk',str(source),'-o',str(binary)]\n  t=time.monotonic();p=subprocess.run(cmd,capture_output=True,text=True,env=env)\n  row=dict(command=cmd,exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr,seconds=time.monotonic()-t,source_sha256=sha(source))\n@@ -15,7 +15,7 @@\n  steps.append(row);(B/'native-compile.json').write_text(json.dumps(steps,indent=2)+'\\n')\n  if p.returncode:raise SystemExit(p.returncode)\n for stage in ['coefficients','square-check','fourth-check']:\n- source=B/('r306-'+stage+'.py');t=time.monotonic()\n+ source=B/('r307-'+stage+'.py');t=time.monotonic()\n  print('Starting',stage,flush=True)\n  with (B/(stage+'.stdout')).open('w') as out,(B/(stage+'.stderr')).open('w') as err:\n   p=subprocess.run([sys.executable,'-u',str(source)],env=env,stdout=out,stderr=err)\n"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/postprocess-science.py",
+    "target": "postprocess-science.py",
+    "source_sha256": "e8b43fc53ff7f0b032638248e4c4a66a947700e7f4a906474885fec6b1e050fd",
+    "target_sha256": "ae525b0584dd7d861fbdf4f92a536303b9555b215e5fd04994bd7ae495884f00",
+    "diff": "--- postprocess-science.py\n+++ postprocess-science.py\n@@ -5,10 +5,10 @@\n B=Path(__file__).parent;sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\n original=json.loads((B/'science-terminal.json').read_text())\n assert original['status']=='complete' and original['exit_code']==0\n-native=B/'r306-fourth-certificates.json';square=B/'r306-square-certificates.json'\n+native=B/'r307-fourth-certificates.json';square=B/'r307-square-certificates.json'\n v=json.loads(native.read_text());q=json.loads(square.read_text())\n assert v['status']=='complete' and not v['unresolved']\n-assert v['carriers']==list(range(1201,1217))\n+assert v['carriers']==list(range(1217,1233))\n assert [x['carrier'] for x in q['receipts']]==v['carriers']\n assert v['square_receipt_sha256']==sha(square)\n assert v['target']==str(F(2057305236341,409600000000))\n@@ -46,8 +46,8 @@\n  affine_gain_over_weighted=affine['band_improvement'],\n  maximum_affine_weight_bits=max(x['maximum_weight_bits'] for x in affine['receipts']),\n  maximum_affine_action_bits=max(x['maximum_action_bits'] for x in affine['receipts']),\n- prospective_original_pairs=1215,prospective_interval_conclusions=102,\n- historical_pairs_preserved=1199,historical_conclusions_preserved=100,\n+ prospective_original_pairs=1231,prospective_interval_conclusions=104,\n+ historical_pairs_preserved=1215,historical_conclusions_preserved=102,\n  target=v['target'],crossing_debit=v['crossing_debit'],coefficient_error=v['coefficient_error'],\n  no_new_native_action_for_affine=True,Lean_verified=False,independent_full_native_replay=False)\n (B/'acceptance.json').write_text(json.dumps(report,indent=2)+'\\n');print(json.dumps({k:z for k,z in report.items() if k not in ['steps','carriers']},indent=2))\n"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-block-square.cpp",
+    "target": "r307-block-square.cpp",
+    "source_sha256": "9c944f2052b8ca27164ae2bb6d4a974508ed0faae89592c1185c14974f1dabe8",
+    "target_sha256": "9c944f2052b8ca27164ae2bb6d4a974508ed0faae89592c1185c14974f1dabe8",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-power.cpp",
+    "target": "r307-fourth-power.cpp",
+    "source_sha256": "96819b36afbf366e92a3c52895de47ccc3e6578a9b3448de2a5558f57f0479f6",
+    "target_sha256": "96819b36afbf366e92a3c52895de47ccc3e6578a9b3448de2a5558f57f0479f6",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-coefficients.py",
+    "target": "r307-coefficients.py",
+    "source_sha256": "97be9f9869607b55b951abffab813d1627210e47b646232bbc8842269dbff74c",
+    "target_sha256": "8da2bba5963df0040240caba767475904c3685665976d0bf04e3fd5a118b2383",
+    "diff": "--- r306-coefficients.py\n+++ r307-coefficients.py\n@@ -1,4 +1,4 @@\n-\"\"\"Exact p=1201..1216 interval coefficient producer for eleven phase sectors; no positivity claim.\n+\"\"\"Exact p=1217..1232 interval coefficient producer for eleven phase sectors; no positivity claim.\n \n All acceptance uses integers and rational intervals; no floating FFT/eigenvalue.\n A finite noncommutative block-Toeplitz square retains endpoint corrections.\n@@ -16,7 +16,7 @@\n N,M,m,K=512,1024,524288,149999\n D,W=2**20,2**25\n sample=True\n-carriers=list(range(1201,1217))\n+carriers=list(range(1217,1233))\n P=len(carriers)\n sectors=list(range(-5,6))\n L=len(sectors)\n@@ -93,5 +93,5 @@\n         qi[:,s,t,lag]+=(wr*ai+wi*ar)//divisor\n     if (number+1)%80==0:print('enclosed signed terms',number+1,'/322',flush=True)\n assert not qr[:,:,:,0].any() and not qi[:,:,:,0].any()\n-np.savez(B/'r306-coefficients.npz',qr=qr,qi=qi,carriers=carriers)\n-print('p=1201..1216 complete eleven-sector interval coefficients written; not a positivity certificate',flush=True)\n+np.savez(B/'r307-coefficients.npz',qr=qr,qi=qi,carriers=carriers)\n+print('p=1217..1232 complete eleven-sector interval coefficients written; not a positivity certificate',flush=True)\n"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-square-check.py",
+    "target": "r307-square-check.py",
+    "source_sha256": "bed72fb1af54ca459b0c0707e48cbb7fe4ad5c4148950b5945aa9072556bf396",
+    "target_sha256": "de333929f5a101e816f5c2c478aae69b9af62b64a50296eb675c551c0031de7e",
+    "diff": "--- r306-square-check.py\n+++ r307-square-check.py\n@@ -1,4 +1,4 @@\n-\"\"\"Complete eleven-sector p=1201..1216 squared-row certificates; manual, not Lean.\n+\"\"\"Complete eleven-sector p=1217..1232 squared-row certificates; manual, not Lean.\n \n The native producer covers every scalar row. Arbitrary-precision products below\n independently check five full sector blocks, including both finite endpoints.\n@@ -40,11 +40,11 @@\n \n def main():\n     start = time.monotonic()\n-    path = B/'r306-coefficients.npz'\n+    path = B/'r307-coefficients.npz'\n     initial_digest = digest(path)\n     a = np.load(path)\n     carriers = a['carriers'].tolist()\n-    assert carriers == list(range(1201, 1217))\n+    assert carriers == list(range(1217, 1233))\n     qr, qi = a['qr'], a['qi']\n     assert qr.shape == qi.shape == (16, 11, 11, 512)\n     assert not qr[:, :, :, 0].any() and not qi[:, :, :, 0].any()\n@@ -53,10 +53,10 @@\n         payload.extend(struct.pack('<q', p))\n         payload.extend(qr[ix].astype('<i8').tobytes())\n         payload.extend(qi[ix].astype('<i8').tobytes())\n-    result = subprocess.run([str(B/'r306-block-square')], input=payload,\n+    result = subprocess.run([str(B/'r307-block-square')], input=payload,\n                             capture_output=True)\n-    (B/'r306-block-square.stdout').write_bytes(result.stdout)\n-    (B/'r306-block-square.stderr').write_bytes(result.stderr)\n+    (B/'r307-block-square.stdout').write_bytes(result.stdout)\n+    (B/'r307-block-square.stderr').write_bytes(result.stderr)\n     assert result.returncode == 0 and not result.stderr, result.returncode\n     receipts = [json.loads(line) for line in result.stdout.splitlines()]\n     assert [v['carrier'] for v in receipts] == carriers\n@@ -112,17 +112,17 @@\n                  independent_square_entries=605)\n         print(json.dumps({k: val for k, val in v.items() if k != 'square_entries'}), flush=True)\n     assert digest(path) == initial_digest\n-    report = dict(status='complete', scope='all eleven-sector p=1201..1216 squared rows',\n+    report = dict(status='complete', scope='all eleven-sector p=1217..1232 squared rows',\n                   native_exit_code=result.returncode, receipts=receipts,\n                   unresolved=[v['carrier'] for v in receipts if not v['squared_row_pass']],\n                   dimension=5632, coefficient_error=str(DELTA),\n                   coefficient_file_sha256=initial_digest,\n                   coefficient_array_sha256={k: hashlib.sha256(a[k].astype('<i8').tobytes()).hexdigest()\n                                             for k in ['qr', 'qi', 'carriers']},\n-                  sources={n: digest(B/n) for n in ['r306-coefficients.py',\n-                           'r306-block-square.cpp', 'r306-square-check.py', 'r85-complete-integrals.py']},\n+                  sources={n: digest(B/n) for n in ['r307-coefficients.py',\n+                           'r307-block-square.cpp', 'r307-square-check.py', 'r85-complete-integrals.py']},\n                   seconds=time.monotonic()-start)\n-    (B/'r306-square-certificates.json').write_text(json.dumps(report, indent=2)+'\\n')\n+    (B/'r307-square-certificates.json').write_text(json.dumps(report, indent=2)+'\\n')\n     print('Squared-row pass:', 16-len(report['unresolved']), '/16; unresolved:', report['unresolved'], flush=True)\n \n \n"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r306-fourth-check.py",
+    "target": "r307-fourth-check.py",
+    "source_sha256": "68e40bee72a6a77f346230c9d5401a6fe5094aaf443b6dc3cfa95c108790af59",
+    "target_sha256": "58f1efc19641e4fa706616fd8028235e481a1d266bfb37f7d16bede8b9ffaaa4",
+    "diff": "--- r306-fourth-check.py\n+++ r307-fourth-check.py\n@@ -9,7 +9,7 @@\n import hashlib,importlib.util,json,math,struct,subprocess,time\n import numpy as np\n B=Path(__file__).parent\n-spec=importlib.util.spec_from_file_location('sq306',B/'r306-square-check.py')\n+spec=importlib.util.spec_from_file_location('sq307',B/'r307-square-check.py')\n sqmod=importlib.util.module_from_spec(spec);spec.loader.exec_module(sqmod)\n D,TARGET,DELTA,gamma_lower=sqmod.D,sqmod.TARGET,sqmod.DELTA,sqmod.gamma_lower\n E,P,n=4096,2**28,5632\n@@ -29,19 +29,19 @@\n  return k\n \n def main():\n- start=time.monotonic();sp=B/'r306-square-certificates.json';cp=B/'r306-coefficients.npz'\n+ start=time.monotonic();sp=B/'r307-square-certificates.json';cp=B/'r307-coefficients.npz'\n  ssha,csha=sha(sp),sha(cp);sq=json.loads(sp.read_text())\n  assert sq['status']=='complete' and sq['coefficient_file_sha256']==csha\n- a=np.load(cp);carriers=a['carriers'].tolist();assert carriers==list(range(1201,1217))\n+ a=np.load(cp);carriers=a['carriers'].tolist();assert carriers==list(range(1217,1233))\n  receipts=[]\n  for ix,p in enumerate(carriers):\n   then=time.monotonic();s=sq['receipts'][ix];assert s['carrier']==p\n   qr,qi=a['qr'][ix],a['qi'][ix]\n   payload=bytearray(struct.pack('<qqq',1,512,p));payload.extend(qr.astype('<i8').tobytes());payload.extend(qi.astype('<i8').tobytes())\n-  mp=B/f'r306-rounded-square-p{p}.bin';assert not mp.exists()\n-  cmd=[str(B/'r306-fourth-power'),str(mp)]\n+  mp=B/f'r307-rounded-square-p{p}.bin';assert not mp.exists()\n+  cmd=[str(B/'r307-fourth-power'),str(mp)]\n   r=subprocess.run(cmd,input=payload,capture_output=True)\n-  (B/f'r306-fourth-p{p}.stdout').write_bytes(r.stdout);(B/f'r306-fourth-p{p}.stderr').write_bytes(r.stderr)\n+  (B/f'r307-fourth-p{p}.stdout').write_bytes(r.stdout);(B/f'r307-fourth-p{p}.stderr').write_bytes(r.stderr)\n   assert r.returncode==0 and not r.stderr,(p,r.returncode)\n   v=json.loads(r.stdout);assert v['carrier']==p and v['dimension']==n and v['rounded_square_denominator']==E\n   assert mp.stat().st_size==2*n*n*4\n@@ -91,7 +91,7 @@\n    unweighted_quartic_k=k,staged_chord_k=staged,\n    independent_rounded_square_entries=605,independent_fourth_entries=5,\n    rounded_square_sha256=msha,seconds=time.monotonic()-then)\n-  (B/f'r306-fourth-p{p}.json').write_text(json.dumps(v,indent=2)+'\\n')\n+  (B/f'r307-fourth-p{p}.json').write_text(json.dumps(v,indent=2)+'\\n')\n   print(json.dumps({k:x for k,x in v.items() if k not in ['square_entries','fourth_rows','residue_rows']}),flush=True)\n   receipts.append(v)\n   assert sha(mp)==msha\n@@ -101,11 +101,11 @@\n  assert sha(sp)==ssha and sha(cp)==csha\n  minimum,carrier=min((F(v['matching_lower']),v['carrier']) for v in receipts)\n  report=dict(status='complete',carriers=carriers,receipts=receipts,square_receipt_sha256=ssha,\n-  sources={name:sha(B/name) for name in ['r306-fourth-power.cpp','r306-fourth-check.py']},\n+  sources={name:sha(B/name) for name in ['r307-fourth-power.cpp','r307-fourth-check.py']},\n   unresolved=[v['carrier'] for v in receipts if v['status']!='pass'],\n   minimum_carrier=carrier,minimum_matching=str(minimum),band_floor=str(minimum-LOSS),\n   coefficient_error=str(DELTA),crossing_debit=str(LOSS),target=str(TARGET),\n   target_rows_checked=n*len(receipts),refined_weights_computed=True,seconds=time.monotonic()-start)\n- (B/'r306-fourth-certificates.json').write_text(json.dumps(report,indent=2)+'\\n')\n+ (B/'r307-fourth-certificates.json').write_text(json.dumps(report,indent=2)+'\\n')\n  print('Unweighted target test complete; unresolved:',report['unresolved'],flush=True)\n if __name__=='__main__':main()\n"
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/r85-complete-integrals.py",
+    "target": "r85-complete-integrals.py",
+    "source_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "target_sha256": "e1c5649b07fa8089f032a3768749c87336fbc029fc242d0da8a89b31e1a6dcbe",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/paired-row-certificate.py",
+    "target": "paired-row-certificate.py",
+    "source_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+    "target_sha256": "d382878c17e0d04e9e1633d5fb763b2b955f20d38596cb55aa64cba793e11790",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/weighted-paired-certificate.py",
+    "target": "weighted-paired-certificate.py",
+    "source_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+    "target_sha256": "865a9ab80b6c63883703f944197367e5042197d447a0a4df6d5c0a0a0ad73959",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/affine-weight-certificate.py",
+    "target": "affine-weight-certificate.py",
+    "source_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+    "target_sha256": "301a4238d03fae06861f90c914455d5c8c9fdb285e5fc926b947f3245a000367",
+    "diff": ""
+  },
+  {
+    "source": "/Users/macstudio/omega/research/rh-autoresearch/lanes/rh11-books-unification-rh/r306-evidence/audit-native-affine.py",
+    "target": "audit-native-affine.py",
+    "source_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+    "target_sha256": "78e45341032705c9df4577c53f8c698931317630ca17a6e76fc63fa8b890ff19",
+    "diff": ""
+  }
+]

@@ -1,0 +1,118 @@
+Scalar FRACTRAN for the complete static-waist actuation
+
+The compiled static-waist comparison uses seven preparation
+arcs and 78 arcs in one return block. Its endpoint controller
+can use one ordered list of 167 ordinary scalar FRACTRAN
+fractions. The six measured bits determine its initial
+integer. Every fraction carries a fixed physical instruction
+label, so first-integral selection drives the actual arc.
+No arithmetic exposure of the address is repeated between
+blocks.
+
+Use any literal exact-waist source frame (C,V,S,K_s) of
+the specified normal circle. Choose the sign of its waist
+axis K_s to align its determinant with the physical frame
+(H_s C_0,H_s V_0,H_s S_0,1). This preserves exact waist.
+The resulting proper change of basis maps the oriented
+continuous literal pulse to H_s G_0 H_s⁻¹, with the
+corresponding inverse. Thus the one canonical gate pair
+can be selected by the arm and stage alone. Its target
+frame still depends on all six address bits through H_s.
+
+Encode each negative address bit e_j by presence of a
+prime, with the positive sign encoded by absence. Use
+prime lists
+
+    A=(13,11,7,5,3,2),  B=(17,19,23,29,31,37).
+
+The lists here are indexed from the least significant bit.
+The literal catalogue assigns the prime 2 to the most
+significant bit and 13 to the least significant. If the
+phase source gives the product D_+ of the positive primes,
+the initial address register therefore uses 30030/D_+.
+
+For bit j the live prime is in bank A or B. Its bank
+is known from the prescribed stage, even when the bit
+is zero. The address starts with all bits in bank A.
+The prelude consists of the fixed initial minor
+arc from d to x and the six register slots W_s. Each
+register slot migrates its bit A→B. The 78-slot return
+then consists of six triplets of groups:
+
+    W_s inverse with bit migration B→A, one G_0^±1,
+    W_s with migration A→B.
+
+Hence at the end of each full block the six bits are
+again in bank B. The physical sign at a W_s slot is
+2e_j−1 and that of the corresponding inverse slot is
+its negative. The dyadic angular magnitude is fixed
+by j. Inverse slots use the reverse bit order. All
+labels therefore implement the same compiled trajectories
+and the same four clock signatures as the physical-word
+construction.
+
+The arm bit is encoded by the absence or presence of
+prime 41, with prime 43 as its alternate bank. Its
+first three reads choose minus when zero and plus when
+one. After each read the prime, if present, migrates
+to the other bank. At the fourth canonical pulse both
+values request minus and the conditional migration
+restores the initial arm bank. The last two canonical
+pulses both request minus without an arm test.
+
+The scalar rules
+
+Number the 85 phases by p=0,...,84. The first seven
+form the preparation, and phases 7 through 84 repeat.
+Put c_p=47^(1+floor(p/2)) at even p and
+c_p=53^(1+floor(p/2)) at odd p. Consecutive phase labels,
+including the edge 84→7, use different primes. A phase
+with no bit operation uses the fraction c_q/c_p.
+
+For a bit read moving from prime u to prime v, use two
+fractions
+
+    c_q v/(c_p u)       c_q/c_p
+
+in that order. The first migrates a present bit and
+emits the label for one. If the live prime is absent,
+the first is ineligible and the second emits the zero
+label. All prime banks are disjoint from the phase
+primes, and the address pairs and arm pair use distinct
+primes. The initial state is the product of c_0, the
+present address primes in A, and 41 when the arm bit is
+one. For each phase's two rules the output phase q
+is the same. Their physical sign labels can coincide
+at the fourth canonical pulse because the prime still
+migrates conditionally.
+
+Order within each phase bank by decreasing exponent.
+An integer at phase p has just one phase-prime factor,
+so every rule from the other bank fails. A larger
+exponent in the same bank also fails. The intended
+phase has either its present-bit fraction or the
+default fraction eligible. Smaller exponents cannot
+be reached in the priority order. This proves exact
+selection by the scalar FRACTRAN divisibility rule.
+After the first 78-slot block the entire integer is
+restored to its precise entry value. Thus the label
+sequence repeats with the same address and arm. It is
+enough to stop at a counted block boundary.
+
+There are 13 preparation fractions, from one fixed
+arc and six bit reads. Each block has 144 register
+fractions, from 72 read-and-migrate slots. Its six
+canonical slots use eight fractions for four arm
+tests and two fractions for two fixed pulses. The
+sum is 167. The two phase exponents never exceed 43
+and the bit exponents never exceed one. There is no
+step or time dependence in the fractions or labels.
+
+This is a scalar control computation. The integer is
+read by the calibrated rotation selector, which fires
+the corresponding initial, register, or canonical arc
+on the same static body. The timing and probe claims
+use the actual physical paths of the compiled
+static-waist construction. The phase primes are a
+bound on digital addressing, while the physical
+calibration keeps the waist and probe registration.

@@ -1,0 +1,101 @@
+Minimum second moments for the ordinary offset filters
+
+Use the first-harmonic density f(u)=(1+cos u)/(2π) and the address bit
+S_θ(u)=sgn cos(θ+u) from native-hidden-address-bit-proof.txt. For a
+complex square-integrable weight w write g=f w. The conditions for
+the unselected filter are E w=1 and E(w S_θ)=0 for all θ. The
+conditions for the selected odd filter at a nonzero odd exponent k
+are E w=0 and E(w S_θ)=κ_k exp(ikθ) for all θ. Here κ_k is the nonzero
+k-th Fourier coefficient of the square wave.
+
+On the unselected filter the Fourier condition is exactly
+g(u+π)=g(u) almost everywhere. On the selected filter it is exactly
+
+    [g(u)−g(u+π)]/2 = exp(−iku)/(2π).
+
+Indeed the square wave has every odd Fourier coefficient nonzero and
+every even coefficient zero. Multiplying those coefficients by the
+moments of g gives precisely the convolution as a function of θ.
+Since E|w|² is finite and f is integrable, g is integrable. Uniqueness
+of its Fourier coefficients identifies the odd part.
+
+On 0≤u<π let a=f(u), b=f(u+π). For an even correction g(u)=g(u+π)=e(u)
+the cost is the integral of |e|²(1/a+1/b). Subject to the prescribed
+mean 2 integral e = m, weighted Cauchy–Schwarz gives the unique
+minimum g proportional to (1/a+1/b)^(-1). This reciprocal is
+(sin²u)/(4π). The resulting w is m w_0, with w_0=2(1−cos u) and
+E|w_0|²=2. In particular the minimum of the unselected cost is 2.
+
+For a selected k the minimum with the given odd part and arbitrary
+mean is w=exp(−iku). It has the required odd part because f's
+nonconstant factor gives only even harmonics after multiplication.
+It is orthogonal in the f-weighted squared norm to every correction
+with g even under the half-turn. Indeed pairing u and u+π in the
+inner product cancels the correction pointwise. Thus its unit second
+moment adds to the minimum cost of the prescribed mean correction.
+Its mean is 1/2 if |k|=1 and zero otherwise. Consequently the unique
+optimal selected filter is
+
+    w_k=exp(−iku)−1_(|k|=1) w_0/2,
+
+with second moment 3/2 at |k|=1 and one at every other odd k.
+
+For a fixed sign monomial and fixed harmonic split in the one-output
+composite experiment, these choices minimize the raw second moment
+among products of one-position filters with the same exact
+isolation and normalized phase coefficient. The endpoint outcome
+has absolute value one. Independent offsets factor the second
+moment even though the gate depends on their signs. This statement
+extends to any observation convention whose squared output is
+identically one. It does not assert optimality among non-product
+estimators that combine several matrix entries or sign monomials.
+
+If a positive even exponent r is encoded by the sum of two odd
+exponents, the normalized one-prime phase second moment is minimized
+by the split 1 and r−1, in either order. After factoring out
+(π/2)^4, the cost is k² l² times 3/2 for each entry of absolute
+value 1. For r=2 the split 1+1 has the minimum. For r≥4 the
+split 1+(r−1) gives (3/2)(r−1)². Two positive odd entries
+both at least 3 have product at least 3(r−3) when available,
+and 9(r−3)² exceeds (3/2)(r−1)² for r≥6. With one negative
+entry of absolute value 1 the other is r+1, giving larger
+cost. With a negative entry of absolute value at least 3 the
+product is at least 3(r+3), again larger. For a zero-sum pair
+the smallest analogous cost is attained by 1 and −1. These
+bounds identify exactly the cost of the extra offset filtering
+in the literal three-slot phase observation.
+
+Finite records generated at the offset sampler
+
+The offset sampler can emit a finite randomized record with the
+required conditional weight. For an unused position, the least
+possible uniform bound on a filter isolating the constant term is
+
+    M = 1/(1−2/π).
+
+Indeed the even condition for g and the bound |w|≤M imply
+|g(u)|≤M min(f(u),f(u+π)). The integral of this minimum over the
+circle is 1−2/π, so normalization requires the stated M. At the
+sampler, emit one bit with success probability
+min(f(u),f(u+π))/f(u) wherever f(u)>0. Score success by M and
+failure by zero. Its conditional weight gives equality, and
+its second moment is M, since the score has mean one.
+
+The real and imaginary parts of the selected weight can be rounded
+separately to two values with the same conditional mean. For |k|>1
+both coordinate ranges are [−1,1]. For |k|=1 its real range is
+[−3,1] and its imaginary range is [−1,1]. Thus two randomized
+bits per selected position suffice when the sampler has a fixed
+requested exponent. Offset-local randomness independent of the
+endpoint measurement and across positions leaves its conditional
+weighted mean unchanged. This lets the composite observer keep the
+bits in place of the full offset values.
+
+Finite deterministic weights at unused positions cannot meet the
+constant-isolation conditions. On the set where g is nonzero,
+g(u)=g(u+π) implies a ratio of their two deterministic weights
+equal to f(u+π)/f(u). A finite set of nonzero weights has only
+finitely many ratios. Each of these level sets of the density
+ratio has measure zero, contradicting E w=1. The finite record
+construction therefore needs randomized access within the sampler
+as well as the original marked offset law.

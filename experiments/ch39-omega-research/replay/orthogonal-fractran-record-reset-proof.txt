@@ -1,0 +1,85 @@
+Controlled address reset using balanced first-enabled FRACTRAN steps
+
+The record in Experiments #2247 consists of one six-bit squarefree
+address label for each of the ten native pulses. Use distinct prime
+positions for the different chronological wires. Suppose two known
+records A and B are retained on the two path arms as computational
+basis states, with no inaccessible copy. In that model the parity
+protocol reads a path X multiplied by bit flips on A XOR B.
+The same cross term can be recovered by conditionally aligning the
+address before the ordinary path detector.
+
+The computational transition has an exact version using the
+first-enabled FRACTRAN convention of Quantum Geometry §38.18.4.
+Represent a record by the squarefree product N of its occupied wire
+primes. Use disjoint path and instruction-stage tags C_(j,b), all
+prime and distinct from the record primes. The value b in {0,1}
+is the existing path basis bit, and block j starts on input C_(j,b) N.
+For the j-th wire p to flip on arm 1, put the following fractions
+in chronological block order.
+
+    C_(j+1,1)/(C_(j,1) p)
+    p C_(j+1,1)/C_(j,1)
+    C_(j+1,0)/C_(j,0)
+
+The two arm-1 fractions test whether p divides N and toggle it.
+The arm-0 fraction retains N. Each branch executes one beat and
+advances to the next stage, because exactly the current path's
+stage tag is present. The first fraction takes precedence on arm 1
+when p divides N. The tag changes alone on arm 0. Distinct stage
+tags and record primes prevent accidental enabling. At the last
+stage the program halts with no enabled fraction. Reading C_(j,b)
+as the basis value b in the input or output stage, the full map is
+the reversible controlled XOR on the squarefree address, including
+on records other than A and B. It takes one beat for each selected
+wire and the same number of beats on both arms. The concrete
+ten-pulse pair in #2247 differs on twelve wires, so this code has
+twelve beats and thirty-six fractions. Forward testing follows
+directly from the divisibility predicates, and reversing the same
+bit flips restores the record.
+
+For just the promised two known words, a one-beat version suffices.
+Use distinct input tags P_0,P_1 and output tags Q_0,Q_1. With input
+P_0 A or P_1 B, apply the first eligible member of
+
+    Q_1 A / (P_1 B)
+    Q_0 / P_0.
+
+The reduced fraction on the first arm retains the selector P_1 in
+its denominator because that prime is distinct from A and B.
+Both outputs carry the same record A and distinct logical path
+tags. The pair of basis transitions is an isometry on the
+two-dimensional promised input. The longer XOR code gives a
+permutation for every legal record, with the same stage accounting
+on every legal input. In either case the extra duration is common
+provided the physical port charges a constant duration per
+matched instruction beat.
+
+For coherent use, the instruction engine must implement the
+linear extension of the reversible basis map with clean
+workspace and a calibrated common relative phase. On arm 0 the
+retained record is A and stays A. On arm 1 the controlled flips
+map B to A. The record therefore contributes the factor one to
+the path cross matrix element, with all other source overlaps
+and spin factors carried as before. This derives the operator
+that a coherent pulse controller must lift from the exact
+arithmetic program. The available integer transition theorem
+certifies the basis action and balanced beat count.
+
+A retained first-enabled instruction trace prevents coherent
+address erasure if the trace itself can distinguish the paths.
+There is an elementary necessity argument for the two input
+records. On any two equal-length runs choosing the same
+multipliers, their positive integer ratio is unchanged.
+In particular their exponent differences on all record primes
+are unchanged. Since aligning distinct address records requires
+changing at least one such difference, the runs of any such
+FRACTRAN eraser must choose different multiplier sequences.
+If an engine exports those complete sequences as orthogonal
+states in an inaccessible register, it leaves a record of the
+path even when its data registers are aligned. The physical
+interface can instead apply a clean reversible controlled
+permutation, or retain coherent access to each distinguishing
+wire and its phase so that the joint readout of #2247 applies.
+The arithmetic compilation and retained-trace obstruction
+identify exactly what that implementation must supply.

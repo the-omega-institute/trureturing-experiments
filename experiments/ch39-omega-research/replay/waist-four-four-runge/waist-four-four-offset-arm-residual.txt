@@ -1,0 +1,181 @@
+Separate control residuals on the unequal-first 4+4 components
+
+Let C be a marked normalization with first controls t and s of
+degree D and transport tau of degree 48. Write Z_t, Z_s and Z_tau
+for the Gaussian divisors, the zero divisors of 1+t², 1+s² and
+1+tau². Let A=min(Z_t,Z_s) and J_t=min(Z_t,Z_tau), with J_s
+defined by exchanging the arms. The same-orientation part of A
+is the fixed divisor B and its opposite-orientation part is C_cross.
+These parts have degrees 2m and 2M. The latter follows by applying
+the generic-line multiplicity formula at (−i,i) and at its
+conjugate. Each J_t and J_s has degree four. They are disjoint
+from A, since the Gaussian transport analysis gives a non-Gaussian
+opposite control at each shared point.
+
+Take primitive integer norms M_t, M_s and N_tau, and put
+g=gcd(M_t,M_s). The residual integers are
+
+    R_t=M_t/lcm(g,gcd(M_t,N_tau)),
+    R_s=M_s/lcm(g,gcd(M_s,N_tau)).
+
+They are coprime because they divide M_t/g and M_s/g respectively.
+The product R_t R_s recovers the crossing-cancelled offset residual
+R up to a bounded factor. At a prime let x=v_p(M_t), y=v_p(M_s),
+w=v_p(N_tau), u=min(x,y) and k=v_p(K), so 0≤k≤u. Then
+
+    v_p(R_t R_s) = max(0, |x−y|−max(0,w−u)),
+    v_p(R)       = max(0, |x−y|−max(0,w−2k)).
+
+Their difference has absolute value at most min(w,u). Thus the
+reduced numerator and denominator of R/(R_t R_s) each divide
+gcd(g,N_tau), which is bounded by disjointness of A and Z_tau.
+
+The effectiveness argument for the first arm uses the divisor
+L_t=Z_t−A−J_t, of degree 2D−2m−2M−4. For independent signs
+epsilon, eta in {−1,1} use the four rational bases
+
+    (1+s^(2 epsilon))(1+tau^(2 eta))/(1+t²).
+
+At a point in the support of L_t let a be the order of 1+t²,
+and let b and d be the nonnegative coefficients of Z_s and Z_tau.
+Since A and J_t are disjoint, at least one of b,d is zero. The
+positive residual coefficient is a−b−d. At a Gaussian value we have
+1+r^(-2)=(1+r²)/r². Inversion preserves the zero order because the
+coordinate is a unit. At every other value, the associated numerator
+factor has order at most zero in either chart. Thus the order of
+each base is at most b+d−a. Interchange t and s for the other arm.
+
+At a finite prime p choose the numerator signs so both controls in
+the numerator have unit denominators. The valuation of the base
+is at least v_p(M_s)+v_p(N_tau)−v_p(M_t). In particular it is
+at least −v_p(R_t), since the sum of the two nonnegative valuations
+dominates their maximum. This bound uses the actual primitive
+integers and applies at every prime, including primes of bad
+reduction. The denominator 1+t² can have a nonunit denominator,
+which only improves the bound. Rational points at poles or zeros
+of the coordinate charts can be checked separately as finite fibres.
+
+For sufficiently large h choose a rational function with pole divisor
+exactly h L_t by Riemann–Roch. Relative to any one of the four bases,
+the coefficients of its monic equation are polynomials in the base
+of degree at most hj for the j-th coefficient. This follows by
+taking the elementary symmetric functions of the conjugates. The
+conjugates have integral values at every finite place of the base
+line and pole order at most h in the base valuation at infinity.
+Choose one integer S clearing all polynomial coefficient denominators.
+Replacing f by Sf multiplies the j-th coefficient by S^j, making
+it integral for all four equations. At each p use the equation for the sign choice
+above. The Newton polygon, or direct comparison of term valuations,
+shows that the rational function has valuation at least −h v_p(R_t)
+after this scaling. Since L_t has no real point, the function is
+bounded on the compact real locus. Its rational height is therefore
+at most a fixed constant times R_t^h.
+
+Comparing pole degrees gives, for positive degree L_t,
+
+    H(tau) ≪_delta min(R_t,R_s)^(48/(2D−2m−2M−4)+delta).
+
+For effectiveness one can use a basepoint-free multiple of the
+divisor b(f)_infty−a(tau)_infty with positive degree, choosing b/a
+arbitrarily close from above to deg(tau)/deg(f). The resulting
+height comparison is effective for the explicit curve and functions.
+Its identity is H(tau)^a ≪ H(f)^b: the height of b(f)_infty−a(tau)_infty
+is bounded below by the height of a projective morphism from a
+basepoint-free multiple. This also holds over Q(i), with degree 48
+for the transport and absolute heights. Normalization, Riemann–Roch,
+and elimination compute the functions, divisors, and integer
+relations. The real coordinate bounds follow by real algebraic
+elimination in projective charts. The finitely many chart endpoints
+and singular image pairs are checked in the original marked systems.
+The two exact ruling contacts sum to 48−2m. Their lesser is at
+least M, so M≤24−m on all 32 rows. The resulting admissible
+exponent before delta is 1 for D=50 and 12/13 for D=52, attained
+by this degree calculation when the mixed jet gives M=24−m.
+Thus bounding either residual gives an effective transport cutoff.
+The same cutoff can use either the reduced numerator or reduced
+denominator of M_t/M_s.
+
+There is a separate prime-support condition for each arm. Let k_t
+be the number of retained irreducible factors of the norm of the
+ruling t=−i and its conjugate, after excluding the Gaussian root
+and the tabulated shared-transport quadratics. Each factor gives
+one disjoint nonempty support of L_t, regardless of multiplicity.
+The projection here is to the free control s. Define k_s from the
+ruling s=i in the same way. Choose one nonconstant Riemann–Roch
+function with poles only on each support. Its integrality equations
+over the four bases work as above without a bound on the exponents
+at primes of R_t. At two the base valuation is at least −1 because
+v_2(M_t)≤1. At any remaining prime at most one function can escape
+its uniform local bound. For an explicit bound, the image of any
+pair of functions in P¹×P¹ misses (∞,∞) by disjointness of their
+poles. Their integer polynomial relation therefore has nonzero
+coefficient of its monomial of largest degree in both variables.
+Write that coefficient as c. If both values have valuation less
+than −v_p(c), that monomial has strictly smaller valuation than
+every other term, contradicting the relation. Taking maxima over
+the pairs gives uniform constants, including at bad primes.
+Let S_t be the set of odd primes dividing R_t. Mark at most one
+function at each p in S_t if its valuation violates the joint bound.
+When |S_t|≤k_t−1, some function is unmarked at every such prime.
+It is integral at all other odd primes and has a uniform bound at
+two. Its denominator divides a fixed integer obtained from the
+nonzero corner coefficients and the bound at two. Its bounded
+real value gives bounded rational height and finite fibres. The same argument
+applies if R_s has at most k_s−1. This criterion works when the
+other arm has arbitrarily many residual primes. The full exact
+factorization gives (k_t,k_s)=(8,8) on 24 rows and (9,9) on eight.
+
+Separate bounds for the two common-control orientations
+
+Take c_−=(s−t)/(1+st) and c_+=(s+t)/(1−st), and write G_−,G_+
+for the integer cancellations of these two pencils. The unreduced
+denominator plus i times the numerator is (b−ia)(y+ix) for c_−
+and (b+ia)(y+ix) for c_+. A split odd prime p has conjugate Gaussian
+factors. A primitive input factor has positive valuation at at most
+one of the two, since divisibility by both would divide both integer
+coordinates by p. If the two controls have the same Gaussian root,
+the factors of the difference pencil have opposite prime supports.
+The valuation of its rational gcd is their minimum, v_p(g), while
+the sum pencil has zero rational gcd valuation. Opposite roots
+exchange the roles. At two each input norm has valuation at most one.
+Both cancellations divide g, since each common factor divides each
+norm by the prime factorization of the displayed products. When
+v_2(g)=1 all four coordinates are odd, so both numerators and both
+denominators are even. This gives equality at two and proves
+
+    G_− G_+ = 2^v_2(g) g,    G_− = G,    G_+ = 2^v_2(g) K.
+
+Work over Q(i) and choose a rational function with pole divisor
+h min([t=i],[s=i]) for equal orientation, or h min([t=i],[s=−i])
+for opposite orientation. The degrees of these two pole divisors
+are hm and hM, respectively. In the equal case use the bases
+1/(t−i) and 1/(s−i). In the opposite case use 1/(t−i) and 1/(s+i).
+At each Gaussian prime use the base with smaller denominator
+valuation. For t the denominator ideal divides (a−ib), and for
+s it divides (x−iy) or (x+iy), respectively. The monic-polynomial
+argument over Q(i) shows that the function's denominator ideal
+divides the h-th power of their Gaussian gcd ideal after fixed
+scaling. Its norm is G_−^h or G_+^h. At both embeddings the values
+are bounded on the real rational locus, since both the function
+and its conjugate have only nonreal poles. The absolute height
+is therefore bounded by a constant times G_±^(h/2), using the
+degree two of Q(i). The effective pole-degree comparison gives
+
+    H(tau) ≪_delta min(G^(24/m+delta), K^(24/M+delta)).
+
+The possible factor two between G_+ and K is absorbed in the
+constant. Both m and M are positive on all 32 components, since
+their local ruling contacts are supported at points of the plane
+curve. Under the hypothesis that g has at most one distinct odd
+prime divisor, the disjoint odd prime supports leave one of G,K
+with no odd prime divisor. Its two-adic valuation is at most one,
+so it is at most two. This gives effective finite enumeration
+with arbitrary prime powers in g and arbitrarily many prime
+divisors in either residual arm.
+
+The characteristic-zero mixed jets now give M=24−m on all 32
+rows. At (−i,i) both ruling contacts equal this multiplicity, so
+the two control orders agree on every normalized branch there.
+The same equality of orders at the same-orientation base points
+follows from the zero surviving base contacts. The separate arm
+pole degrees 48 and 52 are exact in eight and 24 rows respectively.

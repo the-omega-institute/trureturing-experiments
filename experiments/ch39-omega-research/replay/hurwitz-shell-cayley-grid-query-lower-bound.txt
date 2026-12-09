@@ -1,0 +1,155 @@
+Exact phase-grid labels force a Cayley query lower bound on RH windows
+
+Fix h≠0 and a phase grid of size 2M≥2, where M may depend on T.
+At a positive zeta ordinate γ≤T, assign the grid phase nearest to
+exp(ihγ), with any fixed rule on ties. Suppose the occurrence mark is
+available through V_θ=diag(1,exp(iθ)) with θ(γ)=2 arctan(1/(2γ)).
+The query preparation may use V_θ, its inverse, or a fixed control of
+one sign in each slot. The exact full-program phase comparison is one
+fixed unitary on the prepared system. In this model every sufficiently
+large actual RH window [T/2,T] requires Ω(T² log log T) preparation
+queries, uniformly in M. The bound applies even when many catalogue
+entries share one grid phase.
+
+Use the Littlewood counting remainder under the book's classical RH
+input, recorded at line 899 of appendix-g-waist-spin-calibration.md
+at Books f83a99c69d3837559bf14c71385f8801dc17ffdd. For u∈[T/2,T],
+the zero count N(u) equals a smooth term with derivative
+log(u/(2π))/(2π) plus O(log T/log log T), uniformly. For a sufficiently
+large fixed C₀, put L=C₀/log log T. Every interval of length L in this
+window contains a zero, since the increase of the smooth term exceeds
+both counting remainders in absolute value. Multiplicity is allowed.
+
+Set k(t)=floor(M h t/π+1/2) away from the ties. Take a grid boundary t*
+with M h t*/π a half-integer nearest 3T/4. Its distance from 3T/4 is
+bounded by π/(2|h|), uniformly in M. Apply the counting bound to the
+intervals (t*−2L,t*−L] and (t*+L,t*+2L]. Choose one actual zero γ− and
+γ+ in each. Their phases are on opposite sides of the boundary.
+The rounded integers differ in magnitude by at least one and at most
+1+4M|h|L/π. For large T we have 4|h|L<π/4. The rounded integers
+are therefore distinct modulo 2M, giving distinct grid phases. For
+M≥2 they are distinct modulo M as well, so their squares also differ.
+This is independent of tie choices, since the central boundary is
+strictly between the two heights.
+
+The Cayley derivative on [T/2,T] has magnitude at most 4/T². Therefore
+the angular separation of the two marks is at most 16C₀/(T² log log T).
+Exact return with distinct scalars forces their complete program states
+to be orthogonal. Each fixed-sign query increases the projective angle
+by at most half the separation of the two oracle angles. Telescoping
+the slots and requiring a final projective angle π/2 gives
+
+    n ≥ π T² log log T/(16C₀).
+
+The fixed-sign projective argument is the two-mark bound in
+native-finite-cayley-query-exact-proof.txt. If the relative phase is
+squared with a known residual clock, the result applies to the exact
+programmed grid labels and to the distinct squared grid phases before
+the residual factor. The proof only assumes a fixed nonzero programmed
+frequency, uniform RH zero counting, and the specified Cayley interface.
+With a positive lower bound on each query slot's duration and fixed
+stationary reserve, this exact-grid route cannot serve arbitrarily high
+windows on one carrier. Enlarging the shell register leaves this
+preparation cost in place.
+
+The count is stable under full-vector return error below the phase
+grid resolution. If a fixed unitary W returns each normalized program
+u_j with ||W u_j−z_j u_j||≤ε, unitarity and two applications of
+Cauchy–Schwarz give
+
+    |z_+−z_−| |⟨u_−,u_+⟩| ≤ 2ε.
+
+The distinct grid phases have chord separation at least
+2 sin(π/(2M)). Thus ε≤sin(π/(2M))/2 forces a projective distance of
+at least π/3 for the same near pair. The lower bound remains of order
+T² log log T, with two-thirds of the exact-return constant.
+
+Continuous exposure version. On a common reference system let the
+mark-dependent Hamiltonian be H_θ(t)=H_0(t)+θK(t), with H_0 and K
+independent of the mark. For a pair of marks let U_−,U_+ be their
+propagators. The relative propagator U_−*U_+ has generator
+
+    (θ_+−θ_−) U_−* K(t) U_−.
+
+Subtract its midpoint spectral scalar. This changes only the overall
+phase and leaves an operator of norm |θ_+−θ_−| diam(K(t))/2, with diam
+the largest minus the smallest eigenvalue. The Fubini–Study distance
+between the two outputs of any common pure input is thus at most
+
+    (|θ_+−θ_−|/2) ∫ diam(K(t)) dt.
+
+Mark-independent pulses may be inserted at any time, since they
+preserve that relative distance and spectral diameter. Orthogonality
+of the chosen two program states now forces the same lower bound
+π T² log log T/(16C₀) on integrated spectral diameter. In
+particular a fixed upper bound on instantaneous spectral diameter
+forces this growth in time. This version covers sign switches and
+fractional Cayley exposures with the specified linear marked coupling.
+
+Finer phase grids and Montgomery's restricted-band estimate. When
+M/log T→∞, the query and exposure lower bounds improve to Ω(T² log T).
+The bound also holds for full-vector return error o(1/log T). Use the
+restricted-band weighted pair statistic in section 3.2 of
+ch03-riemann-zeros-fejer-and-landau.md at the same Books pin. Choose a
+real smooth nonnegative nonzero function supported in (−1/4,1/4) and
+let f be the squared modulus of its inverse Fourier transform. Then
+f≥0, f(0)>0 and its Fourier transform has compact support in (−1,1).
+Montgomery's estimate gives
+
+    ∑_(0<γ,γ′≤T) f((γ−γ′)log T/(2π)) 4/(4+(γ−γ′)²) = O(T log T).
+
+The sum counts analytic multiplicities. For some fixed c>0, each pair
+with |γ−γ′|<d=c/log T contributes at least a fixed positive amount.
+Thus the number of ordered pairs with this distance, including equal
+heights and their multiplicities, is at most B T log T for fixed B.
+
+In [T/2,T], the zero count with multiplicity is at least A T log T for
+some A>0. Put L=C/log T with C>max(2c,B/A²). Suppose no two distinct
+ordinates in this window had distance in [d,L]. Group the ordered
+ordinates into successive clusters with gaps <d. Each cluster has
+diameter <d, because the first cumulative separation reaching d
+would be less than 2d and thus in [d,L]. The gaps between clusters
+are >L. For cluster masses n_i counted with multiplicity and at most
+1+T/(2L)≤T/L clusters, Cauchy–Schwarz yields
+
+    ∑_i n_i² ≥ A² C T log T > B T log T.
+
+This contradicts the close-pair bound. A pair in [d,L] therefore exists.
+Its angular separation in the Cayley input is at most 4C/(T² log T).
+The angular separation at the target exp(ihγ) lies in
+[|h|c/log T,|h|C/log T]. Rounding moves each phase by at most π/(2M),
+which is o(1/log T). Hence the rounded scalars are separated by
+Ω(1/log T), also after squaring. The near-orthogonality inequality
+above yields a positive projective distance, approaching π/2 under
+o(1/log T) return error. The query and continuous exposure bounds
+follow as before. This proof uses the restricted band of the proved
+pair estimate and allows arbitrary zero multiplicities.
+
+Parallel query access in the same stationary reserve. If a single
+marked exposure contributes spectral diameter at most κ at each time
+and r(t) such exposures run concurrently, subadditivity of spectral
+diameter gives diam(K(t))≤κ r(t). The 2a stationary reserve then
+requires κ∫ r(t)dt=Ω(T² log T) in the fine-grid regime. In particular
+its peak concurrent exposure count must grow at least as
+Ω(T² log T/(2aκ)). This statement charges the joint marked generator
+even if the mark is retained coherently and the auxiliary wires are
+entangled.
+
+A finite catalogue can trade time for simultaneous exposure if clean
+parallel oracle wires exist. Use the positive-coefficient polynomial
+Q(X)=∑_(k=0)^n p_k X^k from the exact finite-catalogue proof, with
+Q(1)=1 and Q(exp(i(θ_j−θ_i)))=0 for distinct target labels. Prepare
+
+    ∑_(k=0)^n sqrt(p_k)|1^k 0^(n−k)⟩.
+
+One simultaneous ordinary query on each of these n wires gives
+coefficient sqrt(p_k) exp(ikθ) on the weight-k basis vector. Programs
+with distinct grid labels are orthogonal by Q. A fixed unitary can
+copy that label into blank workspace by its associated orthogonal
+projections. Apply the guarded signed shifts, reverse the label
+extraction and apply the simultaneous inverse layer, then reverse
+the initial preparation. This uses two query layers for a blank
+return and n wires sharing the same retained mark. Their joint
+generator has diameter n times the single-wire diameter. The
+preparation, label extraction and fixed controls retain their own
+stationary time costs.

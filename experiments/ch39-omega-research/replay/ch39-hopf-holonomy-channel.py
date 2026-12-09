@@ -1,5 +1,7 @@
 """Exact rational witnesses for descent and phase averaging of spherical holonomy."""
 from fractions import Fraction as Q
+from functools import cache
+from itertools import combinations_with_replacement, product
 from pathlib import Path
 from random import Random
 from runpy import run_path
@@ -457,7 +459,754 @@ def certify_werner_pair(c, skew, length):
     )
 
 
+PAULI = (
+    ((1, 0), (0, 1)),
+    ((0, 1), (1, 0)),
+    ((0, -1j), (1j, 0)),
+    ((1, 0), (0, -1)),
+)
+
+
+def tensor(left, right):
+    return [[left[i][k] * right[j][l] for k, l in product(range(2), repeat=2)]
+            for i, j in product(range(2), repeat=2)]
+
+
+def matrix_sum(*terms):
+    size = len(terms[0][1])
+    return [[sum(scale * matrix[i][j] for scale, matrix in terms) for j in range(size)]
+            for i in range(size)]
+
+
+def trace(matrix):
+    return sum(row[i] for i, row in enumerate(matrix))
+
+
+def real_fraction(value, denominator):
+    # Complex components stay small Gaussian integers until this division.
+    assert value.imag == 0 and value.real == int(value.real)
+    return Q(int(value.real), denominator)
+
+
+def signed_product_preparation(left, right, left_sign, right_sign):
+    identity = PAULI[0]
+    return tensor(matrix_sum((1, identity), (left_sign, left)),
+                  matrix_sum((1, identity), (right_sign, right)))
+
+
+def certify_fixed_replacement_channel():
+    """Replay raw Bell and Pauli readouts of one fixed replacement per visibility."""
+    identity, x, y, z = PAULI
+    axes = (x, y, z)
+    identity_pair = tensor(identity, identity)
+    diagonal = tuple(tensor(axis, axis) for axis in axes)
+    cycle = ((x, y), (y, z), (z, x))
+    observed = tuple(tensor(left, right) for left, right in cycle)
+    a, b, c = observed
+    assert matmul(a, b) == matmul(b, a) == matrix_sum((-1, c))
+    pure = matrix_sum((1, identity_pair), (1, a), (1, b), (-1, c))
+    assert pure == [[pure[j][i].conjugate() for j in range(4)] for i in range(4)]
+    assert trace(pure) == 4 and matmul(pure, pure) == matrix_sum((4, pure))
+
+    # Unit trace preparations and projector effects are represented by 4 times their matrices.
+    signed = tuple(product((1, -1), repeat=2))
+
+    bell = {
+        (s, t): matrix_sum((1, identity_pair), (s, diagonal[0]), (t, diagonal[1]),
+                          (-s * t, diagonal[2]))
+        for s, t in signed
+    }
+    assert all(trace(effect) == 4 and matmul(effect, effect) == matrix_sum((4, effect))
+               for effect in bell.values())
+    assert matrix_sum(*((1, effect) for effect in bell.values())) == matrix_sum((4, identity_pair))
+    singlet = bell[(-1, -1)]
+    preparations = tuple(signed_product_preparation(left, right, s, t)
+                         for left, right in product(axes, repeat=2) for s, t in signed)
+    assert all(trace(preparation) == 4 for preparation in (singlet, *preparations))
+    local = tuple(tensor(axis, identity) for axis in axes) + tuple(tensor(identity, axis) for axis in axes)
+    visibilities = (Q(0), Q(1, 4), Q(1, 3), Q(1, 2), Q(1))
+
+    for visibility in visibilities:
+        denominator = visibility.denominator
+        numerator = visibility.numerator
+        replacement = matrix_sum((numerator, pure), (denominator - numerator, identity_pair))
+
+        def expectation(preparation, observable):
+            output = matrix_sum((trace(preparation), replacement))
+            value = trace(matmul(output, observable))
+            return real_fraction(value, 16 * denominator)
+
+        assert all(expectation(preparation, axis) == 0
+                   for preparation in (singlet, *preparations) for axis in local)
+        probabilities = tuple(expectation(singlet, effect) / 4 for effect in bell.values())
+        assert probabilities == (Q(1, 4),) * 4
+
+        readings, balanced_readings = [], []
+        for (left, right), observable in zip(cycle, observed):
+            raw = tuple(expectation(signed_product_preparation(left, right, s, t), observable)
+                        for s, t in signed)
+            assert raw == (raw[0],) * 4
+            balanced_readings.append(sum(s * t * mean for (s, t), mean in zip(signed, raw)) / 4)
+            readings.append(raw[0])
+        assert readings == [visibility, visibility, -visibility]
+        assert balanced_readings == [0, 0, 0]
+        slack = min(1 + sum(sign * mean for sign, mean in zip(pattern, readings))
+                    for pattern in PAULI_SIGNS)
+        assert (slack >= 0) == (visibility <= Q(1, 3))
+        assert max(0, -slack / 3) == max(0, visibility - Q(1, 3))
+
+    print("fixed replacement channel: uniform operational marginals, "
+          f"raw Bell probabilities {', '.join(map(str, probabilities))}, "
+          f"positive-input readings {', '.join(map(str, readings))}, "
+          f"balanced signed readings {', '.join(map(str, balanced_readings))}")
+    print(f"fixed replacement visibility: {len(visibilities)} exact controls, compatible through 1/3, "
+          "sharp coordinatewise tolerance max(0, v - 1/3)")
+
+
+def matrix_adjoint(matrix):
+    return tuple(tuple(value.conjugate() for value in column) for column in zip(*matrix))
+
+
+def matrix_conjugate(operator, matrix):
+    return matmul(matmul(operator, matrix), matrix_adjoint(operator))
+
+
+def abs_square(value):
+    return value.real**2 + value.imag**2
+
+
+def singlet_labelled_bell():
+    identity = PAULI[0]
+    pair_identity = tensor(identity, identity)
+    diagonal = tuple(tensor(axis, axis) for axis in PAULI[1:])
+    singlet = matrix_sum((1, pair_identity), *((-1, axis) for axis in diagonal))
+    bell = tuple(matrix_conjugate(tensor(identity, axis), singlet) for axis in PAULI)
+    assert all(trace(effect) == 4 and matmul(effect, effect) == matrix_sum((4, effect))
+               for effect in bell)
+    assert matrix_sum(*((1, effect) for effect in bell)) == matrix_sum((4, pair_identity))
+    return bell
+
+
+def bell_xor_law(transition, sampling_law):
+    return tuple(sum(sampling_law[i] * transition[i][i ^ k] for i in range(4))
+                 for k in range(4))
+
+
+def certify_correlated_phase_bell_calibration():
+    """Compare the singlet-only Bell law with the uniformly labeled transition law."""
+    identity = PAULI[0]
+    phase = ((1, 0), (0, 1j))
+    phase_pair = tensor(phase, phase)
+    inverse_pair = matrix_adjoint(phase_pair)
+    bell = singlet_labelled_bell()
+
+    def expectation(noise, preparation, observable, scale=1):
+        # Preparation and Bell effects have numerator four times the normalized matrix.
+        value = sum(trace(matmul(matrix_conjugate(unitary, preparation), observable))
+                    for unitary in (phase_pair, inverse_pair))
+        mixed_value = trace(preparation) * trace(observable)
+        return ((1 - noise) * real_fraction(value, 8 * scale)
+                + noise * real_fraction(mixed_value, 16 * scale))
+
+    def local_calibration(noise, on_left):
+        transfer = []
+        for prepared, measured in product(range(1, 4), repeat=2):
+            means = []
+            for sign in (1, -1):
+                eigenstate = matrix_sum((1, identity), (sign, PAULI[prepared]))
+                preparation = tensor(eigenstate, identity) if on_left else tensor(identity, eigenstate)
+                observable = tensor(PAULI[measured], identity) if on_left else tensor(identity, PAULI[measured])
+                means.append(expectation(noise, preparation, observable))
+            assert sum(means) == 0
+            value = (means[0] - means[1]) / 2
+            assert value == ((1 - noise) if prepared == measured == 3 else 0)
+            if prepared == measured:
+                transfer.append(value)
+        return tuple((1 + sum(sign * value for sign, value in zip(signs, transfer))) / 4
+                     for signs in PAULI_SIGNS)
+
+    coupling = run_path(str(Path(__file__).with_name("ch39-pauli-coupling-reconstruct.py")))
+    cells = coupling["CELLS"]
+    marginals = coupling["marginals"]
+    cycles = (((1, 2), (2, 3), (3, 1)), ((1, 3), (3, 2), (2, 1)))
+
+    def readouts(table, axes):
+        return tuple(sum(mass * PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1]
+                         for i, row in enumerate(table) for j, mass in enumerate(row))
+                     for a, b in axes)
+
+    def low_noise_witness(noise):
+        weights = {(0, 0): (1 - noise) / 2, (3, 3): (1 - noise) / 2}
+        for cell in ((0, 1), (1, 3), (2, 2), (3, 0)):
+            weights[cell] = noise / 4
+        return tuple((weights.get((i, j), 0) + weights.get((i ^ 3, j ^ 3), 0)) / 2
+                     for i, j in cells)
+
+    def raw_witness(noise):
+        if noise <= Q(1, 2):
+            weights = low_noise_witness(noise)
+        else:
+            weights = tuple(2 * (1 - noise) * value + (2 * noise - 1) / 16
+                            for value in low_noise_witness(Q(1, 2)))
+        return tuple(weights[offset:offset + 4] for offset in range(0, 16, 4))
+
+    # The obstructing XY sign can disagree on a typical-typical cell only at XOR Z.
+    for i, j in cells:
+        if i in (0, 3) and j in (0, 3) and PAULI_SIGNS[i][0] * PAULI_SIGNS[j][1] == -1:
+            assert i ^ j == 3
+
+    noise_values = tuple(Q(i, 32) for i in range(33))
+    for noise in noise_values:
+        left, right = (local_calibration(noise, on_left) for on_left in (True, False))
+        typical_weight = (1 - noise) / 2 + noise / 4
+        assert left == right == (typical_weight, noise / 4, noise / 4, typical_weight)
+        bell_transition = tuple(
+            tuple(expectation(noise, preparation, effect, scale=4) for effect in bell)
+            for preparation in bell
+        )
+        assert all(row == tuple((1 - noise) * (label == image) + noise / 4 for label in range(4))
+                   for row, image in zip(bell_transition, (0, 2, 1, 3)))
+        singlet_only = bell_transition[0]
+        averaged_xor = bell_xor_law(bell_transition, (Q(1, 4),) * 4)
+        assert singlet_only == (1 - 3 * noise / 4, noise / 4, noise / 4, noise / 4)
+        assert averaged_xor == left
+
+        for a, b in cycles[0] + cycles[1]:
+            axis_a, axis_b = PAULI[a], PAULI[b]
+            observable = tensor(axis_a, axis_b)
+            signed_means = []
+            for s, t in product((1, -1), repeat=2):
+                preparation = signed_product_preparation(axis_a, axis_b, s, t)
+                raw_mean = expectation(noise, preparation, observable)
+                assert raw_mean == 0
+                signed_means.append(s * t * raw_mean)
+            assert sum(signed_means) / 4 == 0
+
+        # Cross-class cells are exactly XOR X or Y. Each rare-rare cell counts twice
+        # in the sum of rare marginals. A typical mismatch uses the XOR Z budget.
+        cross_mass = singlet_only[1] + singlet_only[2]
+        rare_rare_mass = (sum(left[1:3]) + sum(right[1:3]) - cross_mass) / 2
+        mismatch_bound = cross_mass + rare_rare_mass + singlet_only[3]
+        radius = max(0, 1 - 2 * mismatch_bound)
+        assert radius == max(0, 1 - 2 * noise)
+
+        witness = raw_witness(noise)
+        assert min(min(row) for row in witness) >= 0
+        assert marginals(witness) == (left, right, singlet_only)
+        assert readouts(witness, cycles[0]) == (radius, 0, 0)
+        transpose = tuple(zip(*witness))
+        assert marginals(transpose) == (left, right, singlet_only)
+        assert readouts(transpose, cycles[1]) == (0, 0, radius)
+
+        averaged_witness = tuple(tuple(
+            (1 - noise) * Q(i in (0, 3) and j in (0, 3), 4) + noise / 16
+            for j in range(4)) for i in range(4))
+        assert min(min(row) for row in averaged_witness) >= 0
+        assert marginals(averaged_witness) == (left, right, averaged_xor)
+        assert all(readouts(averaged_witness, axes) == (0, 0, 0) for axes in cycles)
+
+    print(f"correlated phase Bell calibration: {len(noise_values)} exact noise values, "
+          "both directions and all signed preparations")
+    print("singlet-only tolerance max(0, 1-2ε), uniformly labeled Bell XOR tolerance 0")
+
+
+def weighted_trace(kraus, preparation, observable, scale=1):
+    # Apply rational weights after forming the small Gaussian-integer matrix traces.
+    return sum(weight * real_fraction(trace(matmul(matrix_conjugate(operator, preparation), observable)), scale)
+               for weight, operator in kraus)
+
+
+def assert_trace_preserving(kraus):
+    gram = tuple((weight, matmul(matrix_adjoint(operator), operator)) for weight, operator in kraus)
+    assert all(weight >= 0 for weight, _ in gram)
+    for i, j in product(range(4), repeat=2):
+        assert sum(weight * real_fraction(matrix[i][j].real, 1) for weight, matrix in gram) == (i == j)
+        assert sum(weight * real_fraction(matrix[i][j].imag, 1) for weight, matrix in gram) == 0
+
+
+def certify_uniform_bell_input():
+    """Check one common Pauli table for uniform input and exact nonuniform obstructions."""
+    labels = range(4)
+    cells = tuple(product(labels, repeat=2))
+    axes = (1, 2, 3)
+    identity = PAULI[0]
+    pauli_pair = {(i, j): tensor(PAULI[i], PAULI[j]) for i, j in cells}
+    pair_identity = pauli_pair[0, 0]
+    bell = singlet_labelled_bell()
+    cycles = (((1, 2), (2, 3), (3, 1)), ((1, 3), (3, 2), (2, 1)))
+    coupling = run_path(str(Path(__file__).with_name("ch39-pauli-coupling-reconstruct.py")))
+    marginals = coupling["marginals"]
+    uniform = (Q(1, 4),) * 4
+
+    def certificate(kraus):
+        assert_trace_preserving(kraus)
+
+        table = tuple(tuple(sum(weight * real_fraction(
+            abs_square(trace(matmul(pauli_pair[i, j], operator))), 16)
+            for weight, operator in kraus) for j in labels) for i in labels)
+        assert min(map(min, table)) >= 0 and sum(map(sum, table)) == 1
+
+        transfer = {(a, b): weighted_trace(kraus, pauli, pauli, 4)
+                    for (a, b), pauli in pauli_pair.items()}
+
+        def character(axis, label):
+            return 1 if axis == 0 else PAULI_SIGNS[label][axis - 1]
+
+        for a, b in cells:
+            predicted = sum(table[i][j] * character(a, i) * character(b, j) for i, j in cells)
+            assert transfer[a, b] == predicted
+            # For the identity axis use a mixed spectator. The other axes use both eigenstates.
+            left_signs = (1, -1) if a else (1,)
+            right_signs = (1, -1) if b else (1,)
+            measured = 0
+            for left_sign, right_sign in product(left_signs, right_signs):
+                left = matrix_sum((1, identity), (left_sign, PAULI[a])) if a else identity
+                right = matrix_sum((1, identity), (right_sign, PAULI[b])) if b else identity
+                measured += left_sign * right_sign * weighted_trace(
+                    kraus, tensor(left, right), pauli_pair[a, b], 4)
+            assert measured / (len(left_signs) * len(right_signs)) == transfer[a, b]
+
+        left = tuple((1 + sum(character(a, i) * transfer[a, 0] for a in axes)) / 4 for i in labels)
+        right = tuple((1 + sum(character(b, j) * transfer[0, b] for b in axes)) / 4 for j in labels)
+        transition = tuple(tuple(weighted_trace(kraus, preparation, effect, 16) for effect in bell)
+                           for preparation in bell)
+        assert all(min(row) >= 0 and sum(row) == 1 for row in transition)
+        xor = bell_xor_law(transition, uniform)
+        assert marginals(table) == (left, right, xor)
+        for t in labels:
+            assert sum(xor[label] * character(t, label) for label in labels) == transfer[t, t]
+        return left, right, transition, transfer
+
+    cnot = [[int(row == (col ^ (col // 2))) for col in labels] for row in labels]
+    entangler = matrix_sum((3, pair_identity), (4j, pauli_pair[3, 3]))
+    damping = (
+        (Q(1, 4), tensor(((2, 0), (0, 1)), identity)),
+        (Q(3, 4), tensor(((0, 1), (0, 0)), identity)),
+    )
+    assert weighted_trace(damping, pair_identity, pauli_pair[3, 0], 4) == Q(3, 4)
+    channels = (
+        ((Q(1), cnot),),
+        ((Q(1, 25), entangler),),
+        damping,
+        ((Q(2, 125), entangler), *((Q(3, 5) * weight, operator) for weight, operator in damping)),
+    )
+    for kraus in channels:
+        certificate(kraus)
+
+    rotated = {}
+    for axis in axes:
+        kraus = tuple((Q(1, 8), tensor(gate, gate))
+                      for gate in (matrix_sum((1, identity), (sgn * 1j, PAULI[axis])) for sgn in (1, -1)))
+        left, right, transition, transfer = certificate(kraus)
+        law = tuple(Q(label in (0, axis), 2) for label in labels)
+        assert left == right == law
+        assert all(transfer[pair] == 0 for cycle in cycles for pair in cycle)
+        rotated[axis] = (law, transition)
+
+    nonuniform_checked = 0
+    axis_counts = dict.fromkeys(axes, 0)
+    denominator = 12
+    for samples in combinations_with_replacement(labels, denominator):
+        sampling_law = tuple(Q(samples.count(label), denominator) for label in labels)
+        if sampling_law == uniform:
+            continue
+        axis = next(axis for axis in axes if sampling_law[0] + sampling_law[axis] != Q(1, 2))
+        law, transition = rotated[axis]
+        xor = bell_xor_law(transition, sampling_law)
+        mass_identity = sampling_law[0] + sampling_law[axis]
+        assert xor == tuple(mass_identity if k == 0 else 1 - mass_identity if k == axis else 0
+                            for k in labels)
+        table = tuple(tuple(
+            (xor[0] if i == j else xor[axis]) / 2 if i in (0, axis) and j in (0, axis) else 0
+            for j in labels) for i in labels)
+        assert min(map(min, table)) >= 0 and marginals(table) == (law, law, xor)
+        for cycle in cycles:
+            a, b = next(pair for pair in cycle if axis not in pair)
+            assert all(PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1] == (1 if i == j else -1)
+                       for i, j in product((0, axis), repeat=2))
+            readout = sum(table[i][j] * PAULI_SIGNS[i][a - 1] * PAULI_SIGNS[j][b - 1] for i, j in cells)
+            assert readout == 2 * mass_identity - 1 != 0
+        nonuniform_checked += 1
+        axis_counts[axis] += 1
+    print(f"uniform Bell input: {len(channels) + len(rotated)} exact CPTP channels, "
+          "all 16 Pauli transfers and both operational local laws")
+    print(f"nonuniform Bell input: {nonuniform_checked} denominator-{denominator} laws, "
+          f"both cycles for each, selected axes {tuple(axis_counts.values())}")
+
+
+def certify_biased_bell_calibration_obstruction():
+    """Use only the calibrated local and Bell XOR laws to rule out the shared table."""
+    labels = range(4)
+    identity = PAULI[0]
+    pair_identity = tensor(identity, identity)
+    bell = singlet_labelled_bell()
+
+    @cache
+    def calibration(axis, same_sign, squared_sine):
+        # Average the two angle-reversed product unitaries. Their even term has
+        # rational coefficients; the odd term only retains its squared scale.
+        direction = 1 if same_sign else -1
+        generator = PAULI[axis]
+        denominator = squared_sine.denominator
+        numerator = squared_sine.numerator
+        even = matrix_sum((denominator - numerator, pair_identity),
+                          (-direction * numerator, tensor(generator, generator)))
+        odd = matrix_sum((1, tensor(generator, identity)),
+                         (direction, tensor(identity, generator)))
+        kraus = ((Q(1, denominator**2), even), (squared_sine * (1 - squared_sine), odd))
+        assert_trace_preserving(kraus)
+
+        local_laws = []
+        for side in (0, 1):
+            local_axes = tuple(tensor(p, identity) if side == 0 else tensor(identity, p) for p in PAULI[1:])
+            transfer = tuple(tuple(weighted_trace(kraus, prep, observable, 4) for observable in local_axes)
+                             for prep in local_axes)
+            expected = tuple(1 if measured == axis else 1 - 2 * squared_sine for measured in range(1, 4))
+            assert transfer == tuple(tuple(value if i == j else 0 for j in range(3))
+                                     for i, value in enumerate(expected))
+            diagonal = tuple(transfer[i][i] for i in range(3))
+            local_laws.append(tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
+                                    for character in PAULI_SIGNS))
+        expected_law = tuple(1 - squared_sine if i == 0 else squared_sine if i == axis else 0 for i in labels)
+        assert local_laws == [expected_law, expected_law]
+
+        change = 4 * squared_sine * (1 - squared_sine)
+        transition = tuple(tuple(weighted_trace(kraus, preparation, effect, 16) for effect in bell)
+                           for preparation in bell)
+        for label, row in enumerate(transition):
+            active = (label not in (0, axis)) if same_sign else (label in (0, axis))
+            assert row == tuple(
+                (1 - change if target == label else change if target == (label ^ axis) else 0)
+                if active else int(target == label) for target in labels)
+        return local_laws, transition
+
+    def verify_axis(sampling_law, axis):
+        first_mass = sampling_law[0] + sampling_law[axis]
+        heavier = max(first_mass, 1 - first_mass)
+        same_sign = first_mass < Q(1, 2)
+        slope = 4 * heavier - 2
+        optimum = (2 * heavier - 1) / (4 * heavier)
+        optimum_gap = (2 * heavier - 1)**2 / (4 * heavier)
+        assert 0 < optimum < 1
+        # Match the linear and constant coefficients after completing the square.
+        assert 8 * heavier * optimum == slope
+        assert optimum_gap == 4 * heavier * optimum**2
+        tangent = (2 * heavier - 1) / 2
+        trial = tangent**2 / (1 + tangent**2)
+
+        def gap(squared_sine):
+            (left, right), transition = calibration(axis, same_sign, squared_sine)
+            measured = bell_xor_law(transition, sampling_law)
+            expected = 4 * heavier * squared_sine * (1 - squared_sine)
+            assert measured == tuple(1 - expected if i == 0 else expected if i == axis else 0 for i in labels)
+            difference = measured[axis] - left[axis] - right[axis]
+            assert difference > 0
+            assert difference == optimum_gap - 4 * heavier * (squared_sine - optimum)**2
+            return difference
+
+        trial_gap = gap(trial)
+        assert gap(optimum) == optimum_gap
+        return trial_gap, optimum_gap, same_sign
+
+    denominator = 12
+    nonuniform = axis_cases = 0
+    trial_gaps, optimum_gaps, angle_choices = [], [], set()
+    for samples in combinations_with_replacement(labels, denominator):
+        law = tuple(Q(samples.count(label), denominator) for label in labels)
+        axes = [axis for axis in range(1, 4) if law[0] + law[axis] != Q(1, 2)]
+        assert bool(axes) == (law != (Q(1, 4),) * 4)
+        nonuniform += bool(axes)
+        for axis in axes:
+            trial_gap, optimum_gap, same_sign = verify_axis(law, axis)
+            trial_gaps.append(trial_gap)
+            optimum_gaps.append(optimum_gap)
+            angle_choices.add((axis, same_sign))
+            axis_cases += 1
+    assert angle_choices == set(product(range(1, 4), (False, True)))
+    assert min(trial_gaps) == Q(46, 21025)
+    assert min(optimum_gaps) == Q(1, 84)
+
+    near_counts = ((301, 299, 300, 300), (299, 301, 300, 300))
+    for counts in near_counts:
+        law = tuple(Q(count, 1200) for count in counts)
+        _, optimum_gap, _ = verify_axis(law, 3)
+        assert optimum_gap == Q(1, 721200)
+    print(f"Bell calibration obstruction: {nonuniform} nonuniform denominator-{denominator} laws, "
+          f"{axis_cases} axis cases, both angle choices on all three axes")
+    print(f"Calibration-only gap: smallest trial {min(trial_gaps)}, smallest optimum {min(optimum_gaps)}, "
+          f"{len(near_counts)} denominator-1200 controls with optimum {optimum_gap}")
+
+
+def signed_local_pauli_law(kraus, left):
+    identity = PAULI[0]
+    diagonal = []
+    for pauli in PAULI[1:]:
+        observable = tensor(pauli, identity) if left else tensor(identity, pauli)
+        outcomes = []
+        for sign in (1, -1):
+            probe = matrix_sum((1, identity), (sign, pauli))
+            prepared = tensor(probe, identity) if left else tensor(identity, probe)
+            outcomes.append(sign * weighted_trace(kraus, prepared, observable, 4))
+        diagonal.append(sum(outcomes) / 2)
+    return tuple((1 + sum(sign * value for sign, value in zip(character, diagonal))) / 4
+                 for character in PAULI_SIGNS)
+
+
+def certify_bell_gap_with_off_axis_weight():
+    """Replay a CPTP counterexample to retaining the rotation-family gap after support expands."""
+    bell = singlet_labelled_bell()
+    identity = PAULI[0]
+    controls = ((5, 3, 0, 0), (0, 0, 0, 0), (5, 5, 5, 5), (3, 3, 0, 0), (0, 5, 4, 3))
+    complement = {0: 5, 3: 4, 4: 3, 5: 0}
+    for axis in range(1, 4):
+        other_axes = tuple(i for i in range(1, 4) if i != axis)
+        order = (0, axis, *other_axes)
+        left_axis = tensor(PAULI[axis], identity)
+        for amplitudes in controls:
+            flip = dict(zip(order, amplitudes))
+            stay = {i: complement[f] for i, f in flip.items()}
+            # Each Bell matrix has trace 4. Each Kraus numerator therefore uses denominator 20.
+            stay_matrix = matrix_sum(*((stay[i], bell[i]) for i in range(4)))
+            flip_matrix = matmul(left_axis, matrix_sum(*((flip[i], bell[i]) for i in range(4))))
+            kraus = ((Q(1, 400), stay_matrix), (Q(1, 400), flip_matrix))
+            assert_trace_preserving(kraus)
+
+            transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                               for probe in bell)
+            for i, row in enumerate(transition):
+                assert row == tuple(Q(stay[i] ** 2, 25) if j == i
+                                    else Q(flip[i] ** 2, 25) if j == (i ^ axis)
+                                    else 0 for j in range(4))
+
+            left = signed_local_pauli_law(kraus, True)
+            right = signed_local_pauli_law(kraus, False)
+            union_bound = 2 - left[0] - right[0]
+            flip_cost = Q(sum(f ** 2 for f in flip.values()), 100)
+            flip_cost += Q(sum((flip[i] - flip[j]) ** 2 for i, j in ((0, axis), other_axes)), 200)
+            stay_cost = Q(sum(z ** 2 for z in stay.values()), 50) - Q(sum(stay.values()) ** 2, 200)
+            assert union_bound == flip_cost + stay_cost
+
+            if amplitudes == (5, 3, 0, 0):
+                assert tuple(left[i] for i in order) == (Q(13, 20), Q(1, 4), Q(1, 20), Q(1, 20))
+                assert left == right
+                assert bell_xor_law(transition, (1, 0, 0, 0))[axis] == 1
+                sharp_bound = sum(min(left[i], right[i ^ axis]) for i in range(4))
+                assert 1 - union_bound == Q(3, 10) > Q(1, 4)
+                assert 1 - sharp_bound == Q(2, 5)
+
+    print(f"Off-axis calibration gap: {3 * len(controls)} exact channels, all three axes, "
+          "singlet-input excess 3/10 over the union bound and 2/5 over the sharp XOR bound")
+
+
+def singleton_matching_kraus(axis, bell, zero, shifted, other):
+    """Build the singleton-cut channel from three integer amplitude ratios."""
+    normalization = shifted ** 2 + 2 * other ** 2
+    target_probability = 1 - Q(3 * zero ** 2, normalization)
+    target = matmul(tensor(PAULI[axis], PAULI[0]), bell[0])
+    kraus = [(target_probability / 16, target)]
+    for branch in (1, 2, 3):
+        # The Bell projectors in this replay are scaled by four.
+        diagonal = matrix_sum((zero, bell[0]), (shifted, bell[branch]),
+                              *((other, bell[a]) for a in (1, 2, 3) if a != branch))
+        free_word = tensor(PAULI[branch], PAULI[axis])
+        kraus.append((Q(1, 16 * normalization), matmul(free_word, diagonal)))
+    return kraus
+
+
+def certify_sharp_singlet_bell_calibration_gap():
+    """Check the four-Kraus singleton-cut construction against actual signed calibrations."""
+    bell = singlet_labelled_bell()
+    labels = range(4)
+    ratios = (Q(1), Q(13, 10), Q(3, 2))
+    for axis in (1, 2, 3):
+        for ratio in ratios:
+            m, n = ratio.numerator, ratio.denominator
+            c2 = 1 / (ratio ** 2 + 2)
+            target_probability = 1 - 3 * c2 / 16
+            kraus = singleton_matching_kraus(axis, bell, n, 4 * m, 4 * n)
+            assert_trace_preserving(kraus)
+            left = signed_local_pauli_law(kraus, True)
+            right = signed_local_pauli_law(kraus, False)
+            observed = weighted_trace(kraus, bell[0], bell[axis], 16)
+            matching_bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+            assert observed == target_probability
+            assert matching_bound == 1 + left[0] - right[axis]
+            gap = observed - matching_bound
+            assert gap == Q(3, 4) * (Q(1, 4) + 2 * ratio) / (ratio ** 2 + 2)
+            if ratio == Q(13, 10):
+                assert (observed, matching_bound, gap) == (Q(467, 492), Q(91, 246), Q(95, 164))
+                assert gap > Q(9, 16)
+
+    # For beta=(sqrt(129)-1)/8, beta²=2-beta/4. Multiplying
+    # beta*(1/4+2*beta) reduces to the same coefficients as 2+beta².
+    beta_squared = (Q(2), Q(-1, 4))
+    numerator_at_root = (2 * beta_squared[0], Q(1, 4) + 2 * beta_squared[1])
+    denominator_at_root = (2 + beta_squared[0], beta_squared[1])
+    assert numerator_at_root == denominator_at_root
+    # (8*beta+1)²=129 and beta>0 uniquely determines the square-root branch.
+    assert (64 * beta_squared[0] + 1, 64 * beta_squared[1] + 16) == (129, 0)
+    # beta*(1+sqrt(129)) = beta*(2+8*beta) = 16, so the gain is 3(1+sqrt(129))/64.
+    assert (8 * beta_squared[0], 2 + 8 * beta_squared[1]) == (16, 0)
+    print("Sharp singlet Bell calibration: 9 exact channels on all three axes, "
+          "rational gap 95/164, radical optimum 3(1+sqrt(129))/64")
+
+
+def certify_mixed_bell_calibration_gap():
+    """Replay one maximizing channel from each side of the cut crossover."""
+    bell = singlet_labelled_bell()
+    labels = range(4)
+
+    def check_channel(axis, kraus, mixture, cut, expected_lr, expected_transition, expected):
+        assert_trace_preserving(kraus)
+        left = signed_local_pauli_law(kraus, True)
+        right = signed_local_pauli_law(kraus, False)
+        assert (left, right) == expected_lr
+        transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                           for probe in bell)
+        assert transition == expected_transition
+        sampling_law = tuple((1 - mixture) / 4 + (mixture if a == 0 else 0) for a in labels)
+        observed = bell_xor_law(transition, sampling_law)[axis]
+        matching_bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+        assert matching_bound == sum(left[i] if i in cut else right[i ^ axis] for i in labels)
+        assert (observed, matching_bound, observed - matching_bound) == expected
+
+    for axis in (1, 2, 3):
+        cut = {0, 3}
+        target_pair = matrix_sum((1, bell[0]), (1, bell[3]))
+        other_pair = matrix_sum((1, bell[1]), (1, bell[2]))
+        target = matmul(tensor(PAULI[axis], PAULI[0]), target_pair)
+        other = matmul(tensor(PAULI[1], PAULI[axis]), other_pair)
+        pair_transition = tuple(tuple(int(b == (a ^ axis ^ (0 if a in cut else 1)))
+                                      for b in labels) for a in labels)
+        uniform = (Q(1, 4),) * 4
+        pair_laws = ((uniform, (Q(1, 2), 0, 0, Q(1, 2))) if axis == 3 else
+                     ((0, Q(1, 2), Q(1, 2), 0), uniform))
+        check_channel(axis, ((Q(1, 16), target), (Q(1, 16), other)), Q(1, 2), cut,
+                      pair_laws, pair_transition, (Q(3, 4), Q(1, 2), Q(1, 4)))
+
+        mixture = Q(18, 23)
+        s = 1 + 3 * mixture
+        gamma = Q(11, 14)
+        # The positive eigenvalue selects the singleton profile B/C=1/gamma, A/C=1/s.
+        assert gamma ** 2 - gamma / (2 * s) == Q(1, 2)
+        zero, shifted, other = 23, 98, 77
+        assert (Q(zero, other), Q(shifted, other)) == (1 / s, 1 / gamma)
+        norm = shifted ** 2 + 2 * other ** 2
+        singleton_transition = []
+        for a in labels:
+            row = [Q(0)] * 4
+            if a == 0:
+                row[axis] = Q(6625, 7154)
+            for branch in (1, 2, 3):
+                amplitude = zero if a == 0 else shifted if a == branch else other
+                row[a ^ axis ^ branch] = Q(amplitude ** 2, norm)
+            singleton_transition.append(tuple(row))
+        singleton_laws = ((Q(551, 8176),) + (Q(7625, 24528),) * 3,
+                          tuple(Q(5875 if i == axis else 767, 8176) for i in labels))
+        gap = Q(3, 4) * (gamma - (1 - mixture))
+        assert gap > (s - 1) ** 2 / (4 * s)
+        check_channel(axis, singleton_matching_kraus(axis, bell, zero, shifted, other),
+                      mixture, {0}, singleton_laws, tuple(singleton_transition),
+                      (Q(72875, 94024), Q(713, 2044), Q(549, 1288)))
+        assert gap == Q(549, 1288)
+
+    print("Mixed Bell calibration: six exact CPTP channels on all three axes, "
+          "two-label cut at 1/2 gives 3/4 - 1/2 = 1/4, "
+          "singleton cut at 18/23 gives 72875/94024 - 713/2044 = 549/1288")
+
+
+def certify_nonsymmetric_bell_calibration_gap():
+    """Check the cut optima at a Bell input law with four distinct masses."""
+    labels = range(4)
+    bell = singlet_labelled_bell()
+    sampling_law = tuple(Q(weight, 96) for weight in (11, 24, 27, 34))
+
+    def pair_gain(a, b):
+        m, n = sorted((sampling_law[a], sampling_law[b]))
+        y = min(Q(1), 1 / (4 * n))
+        return max(Q(0), y / 2 - m - n * y ** 2)
+
+    pair_optima = tuple(sum(pair_gain(a, a ^ e) for a in labels if a < (a ^ e))
+                        for e in (1, 2, 3))
+    assert pair_optima == (Q(13, 96), Q(31, 288), Q(101, 1632))
+    assert max(pair_optima) == pair_optima[0]
+
+    # The dual constraints are the Schur complement tests for the three Bell partitions.
+    dual = tuple(Q(weight, 96) for weight in (17, 24, 27, 34))
+    assert all(d >= mu > 0 for d, mu in zip(dual, sampling_law))
+    singleton_optimum = sum(dual) - 1
+    assert singleton_optimum == Q(1, 16)
+    for half in ({0, 1}, {0, 2}, {0, 3}):
+        reciprocal_product = sum(1 / dual[a] for a in half)
+        reciprocal_product *= sum(1 / dual[b] for b in labels if b not in half)
+        assert reciprocal_product <= 64
+        if half == {0, 3}:
+            assert reciprocal_product == 64
+
+    amplitudes = (12, 9, 8, 6)
+    profile = tuple(Q(amplitude, 12) for amplitude in amplitudes)
+    assert all(0 <= x <= 1 for x in profile)
+    for a in labels:
+        opposite = (profile[b] for b in labels if (a in {0, 3}) != (b in {0, 3}))
+        assert dual[a] * profile[a] == sum(opposite) / 8
+        assert (dual[a] - sampling_law[a]) * (1 - profile[a] ** 2) == 0
+
+    def measure(axis, kraus, other_shift, target_probabilities):
+        assert_trace_preserving(kraus)
+        transition = tuple(tuple(weighted_trace(kraus, probe, effect, 16) for effect in bell)
+                           for probe in bell)
+        for a, row in enumerate(transition):
+            expected = [Q(0)] * 4
+            expected[a ^ axis] = target_probabilities[a]
+            expected[a ^ other_shift] = 1 - target_probabilities[a]
+            assert row == tuple(expected)
+        left = signed_local_pauli_law(kraus, True)
+        right = signed_local_pauli_law(kraus, False)
+        assert all(sum(law) == 1 and min(law) >= 0 for law in (left, right))
+        return bell_xor_law(transition, sampling_law)[axis], left, right
+
+    pair_cut = {0, 1}
+    in_pair = matrix_sum((1, bell[0]), (1, bell[1]))
+    outside_pair = matrix_sum((1, bell[2]), (1, bell[3]))
+    diagonal = matrix_sum(*zip(amplitudes, bell))
+    target_probabilities = tuple(1 - x ** 2 for x in profile)
+    for axis in (1, 2, 3):
+        target_word = tensor(PAULI[axis], PAULI[0])
+        other = matmul(tensor(PAULI[2], PAULI[axis]), in_pair)
+        pair_kraus = ((Q(1, 16), matmul(target_word, outside_pair)), (Q(1, 16), other))
+        observed, left, right = measure(axis, pair_kraus, axis ^ 2, (0, 0, 1, 1))
+        bound = sum(min(left[i], right[i ^ axis]) for i in labels)
+        assert bound == sum(left[i] if i in pair_cut else right[i ^ axis] for i in labels)
+        assert (observed, bound, observed - bound) == (Q(61, 96), Q(1, 2), pair_optima[0])
+
+        # Resolve the target sector into separate Bell projectors to keep all matrix entries integral.
+        target = [(chance / 16, matmul(target_word, bell[a]))
+                  for a, chance in enumerate(target_probabilities) if chance > 0]
+        other_shift = axis ^ 3
+        for label in labels:
+            for cut in ({label}, set(labels) - {label}):
+                free, = (i for i in labels if i not in cut and (i ^ 3) in cut)
+                word = tensor(PAULI[free], PAULI[free ^ other_shift])
+                kraus = (*target, (Q(1, 16 * 12 ** 2), matmul(word, diagonal)))
+                observed, left, right = measure(axis, kraus, other_shift, target_probabilities)
+                penalty = sum(left[i] if i in cut else right[i ^ axis] for i in labels)
+                assert (observed, penalty, observed - penalty) == (
+                    Q(17, 32), Q(15, 32), singleton_optimum)
+
+    print("Nonsymmetric Bell calibration on all three axes. "
+          "All 24 singleton and complementary cuts attain 17/32 - 15/32 = 1/16, "
+          "certified by the dual. Two-label maximum 61/96 - 1/2 = 13/96.")
+
+
 def main():
+    certify_biased_bell_calibration_obstruction()
+    certify_bell_gap_with_off_axis_weight()
+    certify_sharp_singlet_bell_calibration_gap()
+    certify_mixed_bell_calibration_gap()
+    certify_nonsymmetric_bell_calibration_gap()
+    certify_uniform_bell_input()
+    certify_correlated_phase_bell_calibration()
+    certify_fixed_replacement_channel()
     certify_signed_rotor_controls()
     certify_independent_purity()
     certify_skew_phase_channel()

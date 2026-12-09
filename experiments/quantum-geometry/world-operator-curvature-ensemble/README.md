@@ -50,3 +50,50 @@ For the upper bound, let \(k=\min p_i\). The remaining \(d-1\) entries have sum 
 Use the eight rows \((3,0),(0,1),(0,2),(0,2),(1,1),(1,-1),(1,i),(1,-i)\), scaled by \(1/\sqrt{13}\). Then \(Q=\operatorname{diag}(4,4,57)/338\). The effect restricted to the support is \(g(485I-96Z)/676\). A coordinate measurement followed by a binary output with probabilities \((233/468,425/468,425/468,425/468,3/4,3/4,3/4,3/4)\) times \(g\) realizes the same mean even after pinching. The replay checks all three antipodal ensembles by comparing their full matrices before and after pinching. At half pinching the worst bias is \(159/2704\), and the mean changes by \(36/169\) between local \(-Z\) and \(+Z\) preparations. The hidden choice among antipodal ensembles gives the same mean \(1455/2704\).
 
 A retarded curvature model with linear response to this source mean would predict a local polarization contrast \(36/169\) times the independently calibrated response to a unit change in source mean, and zero contrast when only an unreceived remote ensemble label changes. These two preparation controls require the same local apparatus state and the same response kernel. The result fixes the scalar source calibration and its irreducible fit error. The gravitational response kernel and its coupling must come from a dynamical model or a separate measurement. [Simon, Bužek and Gisin](https://doi.org/10.1103/PhysRevLett.87.170405)
+
+## Optimal binary calibration on two independent copies
+
+For an arbitrary density matrix \(\rho\) in \(d\ge2\) slots, compare its purity before and after partial pinching. The loss is
+\[
+C(\rho)=\operatorname{tr}(\rho^2)-\operatorname{tr}(D_\eta(\rho)^2)
+=g\sum_{i\ne j}|\rho_{ij}|^2,
+\qquad g=\eta(2-\eta).
+\]
+For an input \(\rho\otimes\rho\), the signed observable \(g(F-P_{\mathrm{same}})\) has exact mean \(C(\rho)\). Here \(F\) swaps the two copies and \(P_{\mathrm{same}}\) projects onto the same-coordinate vectors \(|ii\rangle\). Its eigenvalues are \(0\) on those vectors, \(+g\) on the symmetric off-diagonal pairs, and \(-g\) on the antisymmetric pairs.
+
+For a binary output, use \(E=(2g/3)P_+\), where \(P_+\) projects onto the symmetric off-diagonal pairs. Write \(a=\sum_{i\ne j}\rho_{ii}\rho_{jj}\) and \(b=\sum_{i\ne j}|\rho_{ij}|^2\). Its click probability is \(g(a+b)/3\). Positivity of each principal two-dimensional block gives \(0\le b\le a\), and \(\sum_i\rho_{ii}^2\ge1/d\) gives \(a\le1-1/d\). The absolute bias is \((g/3)|a-2b|\le g(1-1/d)/3\). A flat pure state and the maximally mixed state attain the two bias signs.
+
+For the converse, average the iid inputs of flat pure states whose coordinate phases independently take uniform third roots of unity. In the two-copy density matrix each coordinate phase exponent belongs to \(\{-2,-1,0,1,2\}\), so averaging keeps exactly the entries with matching unordered coordinate pairs. The averaged input is \(T=(P_{\mathrm{same}}+2P_+)/d^2\), and \(2I/d^2-T=(P_{\mathrm{same}}+2P_-)/d^2\) is positive, where \(P_-\) projects onto the antisymmetric off-diagonal pairs. The maximally mixed state has target zero, so any binary effect of uniform error \(e\) clicks on \(I/d^2\) with probability at most \(e\). Each twirled pure state has target \(g(1-1/d)\), so its average click probability is at least \(g(1-1/d)-e\). Positivity of the effect and the operator bound on \(T\) place that average at most \(2e\), proving the matching lower bound.
+
+The replay checks the complete twirled matrix, the signed and binary expectations on pure and mixed inputs, and the eight-slot coordinate and Walsh controls above at \(\eta=1/2\). Two independent draws give the same \(I/d^2\) joint matrix for either ensemble. They give binary probability \(7/32\) and signed mean zero. If both copies share one pure branch, the coordinate ensemble gives zero for both outputs and the Walsh ensemble gives binary probability \(7/16\) and signed mean \(21/32\). The shared-label protocol uses joint inputs \(\sum_s w_s P_s\otimes P_s\); the minimax statement concerns \(\rho\otimes\rho\).
+
+Run **`python3 ch39-two-copy-purity.py`** from this directory.
+
+## Detecting a shared phase label with local readouts
+
+Prepare two flat pure states with coordinate phases drawn from third roots of unity. Sharing one phase vector gives \(T=(I+F-Q)/d^2\), where \(F\) is the swap and \(Q=\sum_i|ii\rangle\langle ii|\). Drawing the two phase vectors independently gives \(U=I/d^2\). Both joint inputs have single-copy marginals \(I/d\), and both have joint coordinate probabilities \(1/d^2\). This comparison uses flat phase draws in both preparations.
+
+The difference \(T-U=(F-Q)/d^2\) is \(+1/d^2\) on the symmetric off-diagonal pairs, \(-1/d^2\) on the antisymmetric off-diagonal pairs, and zero on the same-coordinate subspace. The largest absolute binary click gap is therefore \((d-1)/(2d)\), achieved by the symmetric off-diagonal projector. For effects whose two outcomes have positive partial transpose, one may instead test \((T-U)^\Gamma=(|\Omega\rangle\langle\Omega|-Q)/d^2\), where \(\Omega=\sum_i|ii\rangle\). Its positive spectral contribution is \((d-1)/d^2\) on the ray of \(\Omega\), and its negative part has the same trace. The transformed effect lies between zero and identity, so the absolute click gap is at most \((d-1)/d^2\). This also bounds measurements by local operations and classical communication. [Matthews, Wehner and Winter](https://arxiv.org/abs/0810.2327)
+
+In eight slots, measure both copies in the same real Walsh basis and compare the output labels. The equal-label effect \(M=\sum_s |w_sw_s\rangle\langle w_sw_s|\) is invariant under partial transpose. Its expectation on \(\Omega\) is \(8\), and \(\operatorname{tr}(MQ)=1\) because the Walsh vectors have flat coordinate magnitudes. This local measurement with comparison attains the positive-partial-transpose bound. The replay calculates the probabilities as exact rational matrix contractions.
+
+| Click rule | Shared phase vector | Independent vectors | Gap |
+| --- | ---: | ---: | ---: |
+| Joint symmetric off-diagonal projection | \(7/8\) | \(7/16\) | \(7/16\) |
+| Equal outputs in the local Walsh bases | \(15/64\) | \(1/8\) | \(7/64\) |
+| Equal outputs in the coordinate bases | \(1/8\) | \(1/8\) | \(0\) |
+| One fixed Walsh outcome on a single copy | \(1/8\) | \(1/8\) | \(0\) |
+
+In a retarded source fixture, gather the measurement record at the actuator before launching the compact conserved stress. Use its click bit to select either zero stress or the unit compact potential delayed by four time units, with the same normalization and unit gain in all four readouts. The delayed source lies in the future cone of the actuator record. The continuum reference enclosure at \(R=40\) and source-relative phase \(-5/16\) gives a positive unit response between \(265\) and \(273\) in the normalized tide \(R\delta R_{0203}/(4G)\). Multiplying by the click gaps gives a joint mean contrast between \(117\) and \(119\), a local Walsh mean contrast between \(29\) and \(30\), and zero for both controls. The assigned stress response is part of the model. [Finite-distance reference calibration](../compact-ward-density/README.md#three-tidal-samples-with-unknown-common-detector-gain)
+
+Run **`python3 ch39-shared-phase-local-readout.py`** from this directory.
+
+## Source variance with a fixed unread channel
+
+At eight slots and half pinching, an optimal marker record explains \(3/5\) of a single Walsh contrast variance. Two independent Walsh contrasts measured from one shared record have a sharp combined bound of \(7/6\), attained by a blockwise Hadamard measurement. The same pinching channel also admits an uninformative record. [Proof and independent replay](pinching-stress-variance.md)
+
+[Shared-record detector mixing](shared-detector-mixing.md) proves the unique covariance at maximal shared variance and gives tests using two independently calibrated response directions.
+
+[Exact symmetric tilted-detector bound](tilted-walsh-support.md) gives the optimal common-record variance, an attaining measurement, and its near-parallel limit.
+
+[Arbitrary near-parallel detector bisectors](arbitrary-walsh-bisector.md) gives the leading deficit for every orientation and a finite-angle estimate that accounts for spectral degeneracies.

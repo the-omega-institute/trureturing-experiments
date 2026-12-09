@@ -1,0 +1,35 @@
+An oriented Landau readout after erasing the registered path record
+
+Fix a prime-power base x>1 and put D=log x. Use the positive ordinates with multiplicity up to T, with RH as the same input to the fixed-base Landau sum used in registered-echo-landau-reference-drift-proof.txt. Write c_x=−Λ_R(x)/(2π√x). The normalized sum of cos(γD) converges to c_x≠0.
+
+For any exact optimal reference, first identify its admitted address set. Use the coherent stationary-versus-local-word comparison and common fourth gate from native-quotient-optimal-address-tomography.py. The registered measurement and sign correction preserve the complex auxiliary overlap. In the known endpoint sign convention it is i r, with r one of ±a, ±3a, a=2m_*/√3. Spin flip changes r to −r.
+
+Consider the calibrated mark port that supplies both exposures exp(−iγD) and exp(iγD) on the same control comparison and preserves the label and auxiliary overlap. Allow an unknown relative scalar error δ_γ common to the two signs at each ordinate. Their complex means are
+
+    z_±(γ)=i r exp(iδ_γ) exp(∓iγD).
+
+Define the oriented statistic as the imaginary part of their average, summed over positive ordinates and divided by T. The exact summand is r cos(δ_γ) cos(γD). The sine term cancels because the two spectral signs are compared with the same scalar error. Under zero error the statistic converges to r c_x, so its sign relative to the known c_x determines the spin-flip orientation. With a constant error δ independent of the mark and |δ|<π/2, the limit is r cos(δ)c_x and has the same orientation.
+
+For independent possible relative errors |δ_γ|<=η_T<=π, let P_T=sum (cos(γD))_+ and N_T^-=sum (−cos(γD))_+. The sharp worst absolute deviation from the zero-error statistic is
+
+    |r|(1−cos η_T) max(P_T,N_T^-)/T.
+
+Indeed 1−cos δ_γ ranges over [0,1−cos η_T]. Taking the top endpoint exactly where the cosine has the chosen sign attains the corresponding extreme, and all other choices lie between the two extremes. The first-harmonic fixed-base Landau bound at exp(jD) for every integer j gives equidistribution of γD modulo 2π after normalization by the zero count. In particular P_T and N_T^- are both asymptotic to the zero count divided by π. Riemann–von Mangoldt then gives exact uniform preservation of r c_x precisely when (1−cos η_T) log T tends to zero. For small η_T this is equivalent to η_T=o((log T)^(−1/2)).
+
+The ordinary quadratic Landau tester remains equal for the spin-flip pair from native-quotient-landau-spin-flip-proof.txt. This oriented statistic instead uses the first imaginary moment of the calibrated comparison after erasing the registered path record. Its physical prerequisites are the binary spectral-sign exposure at fixed ordinate, their common scalar error, and the calibrated imaginary analyzer on the same control register.
+
+A real analyzer with one retained phase bit
+
+Assume the same pair of spectral signs with common error at each ordinate. For a binary X measurement on the control in each setting, the difference of the real means is
+
+    (Re z_+(γ) − Re z_−(γ))/2 = r cos(δ_γ) sin(γD).
+
+Let b_γ=sign(sin(γD)), with either value assigned at a zero of the sine. Multiply the difference by b_γ and average over the positive ordinate catalogue with its counting normalization. The expected statistic is
+
+    r E_γ[cos(δ_γ) |sin(γD)|].
+
+Thus a real analyzer and the retained bit b_γ suffice to determine orientation for an arbitrary mark-dependent shared scalar error bounded by η<π/2. Equidistribution at the fixed base gives liminf absolute signal at least (2/π)|r| cos η. This counting-normalized sign test uses the positive weight |sin(γD)|. It complements the 1/T-normalized arithmetic coefficient, whose cancellations give the drift sensitivity proved above. At η=π/2 the permitted constant error δ_γ=π/2 gives zero signal. In that case the difference channel alone has no orientation.
+
+If the phase bit is read incorrectly on some marks, let p_w=E[|sin(γD)| 1_{bit incorrect}] and q=E[|sin(γD)|]. The worst orientation margin divided by |r| is (q−p_w) cos η−p_w. It is attained with |δ|=η on correct bits and δ=0 on wrong bits. Therefore the orientation is uniformly correct when p_w/q<cos η/(1+cos η) and q>0. Phase enclosures may abstain near zero sine, which drops only their small total weight. The proof uses the known signed mark or its calibrated phase bit. A readout averaged before obtaining this bit retains the odd-sine cancellation.
+
+With fresh samples from the finite ordinate catalogue, use b_γ(X_+−X_−)/2, a bounded random variable in [−1,1]. Its mean has the stated orientation margin. If the certified margin is \mu>0, n independent trials have wrong orientation probability at most exp(−n\mu²/2) by Hoeffding. Each trial holds the same absolute ordinate through the two exposures. The actual S-arc interface still has to supply the two signed exposures and the mark or phase bit on the same registered control comparison.

@@ -1,0 +1,36 @@
+{
+  "review": "Independent read-only review by codex/review_r307, corrected after owner-discovered failure",
+  "initial_review_incomplete": true,
+  "initial_native_failure": {
+    "helper_exit_code": 2,
+    "owner_exit_code": 1,
+    "source": "failed-attempt-1"
+  },
+  "blocking_findings_repaired": [
+    "Both C++ native admission guards retained1201..1216 and now admit1217..1232."
+  ],
+  "remaining_static_findings": [],
+  "native_results_verified": false,
+  "source_files_verified": 12,
+  "claims": [
+    "Carrier/output identity and prospective totals updated; repaired run reuses successful unchanged coefficient generation.",
+    "Full kernels were re-read; only carrier input admission literals are range-dependent.",
+    "All analytic tails, signed terms, primitive corrections, finite endpoints and arithmetic guards remain."
+  ],
+  "counts": {
+    "prior_pairs": 1215,
+    "new_pairs": 1231,
+    "prior_interval_conclusions": 102,
+    "new_interval_conclusions": 104,
+    "signed_prefix_dimension": 13865984,
+    "including_lowest_dimension": 13877248,
+    "remaining_positive_blocks": 148767
+  },
+  "conditions": [
+    "Actual repaired execution still requires terminal acceptance.",
+    "Publish only against synchronized accepted8796 source.",
+    "Manual evidence only; no independent full native replay,Lean proof,continuous17/2 solution or beyondDirichlet solution."
+  ],
+  "final_fixed_review": "All12 current manifest target digests and stored unified diffs match actual sources. Both native guards admit1217..1232. Original successful coefficient exit, producer digest,file digest,three array digests and carrier list independently verified. No outstanding static/data-identity defect; repaired native acceptance still required.",
+  "final_static_data_review_passed": true
+}

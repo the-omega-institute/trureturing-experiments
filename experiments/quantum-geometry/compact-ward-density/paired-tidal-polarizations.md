@@ -1,0 +1,35 @@
+# Paired finite-radius tidal gains from one record
+
+Use the [compact Ward source](README.md#retarded-wave-at-fixed-density-current-and-trace) with the un-sheared potential \(W(t,\mathbf y)=\phi(t-y_1)\prod_j\phi(y_j)\), where \(\phi(s)=(1-s^2)_+^8\). The two sources are the original trace-free stress and its active rotation through \(-\pi/4\) about \(e_1\). Rotate the tensor indices and the support together. Use the detector coordinates \((E_\times,E_+)=(R_{0203},(R_{0202}-R_{0303})/2)\) along the \(e_1\) axis.
+
+## Exact finite-distance transfer and causal launch
+
+For \(P_2=\operatorname{diag}(1,-1,1)\), the two Ward operators in the source construction have parities \(a(P_2D)=-P_2a(D)\) and \(b(P_2D)=P_2b(D)\). Under \(P_3=\operatorname{diag}(1,1,-1)\) the signs reverse, with \(a(P_3D)=P_3a(D)\) and \(b(P_3D)=-P_3b(D)\). The potential is invariant under both reflections. At the observer \(Re_1\), the retarded distance is invariant under both changes of integration variable. This gives \(h=-P_j h P_j^T\) for the spatial metric difference, leaving only the \(23,32\) entries. The source has zero trace and \(T^{0\mu}=0\), so in the no-incoming harmonic solution \(R_{0i0j}=-\partial_t^2 h_{ij}/2\) in units with light speed one. An active rotation by \(\theta\) sends the cross/plus pair of the rotated profile to \(J(\cos2\theta,-\sin2\theta)\) in the fixed detector basis, at every axial time and radius outside the support. This follows by conjugating the transverse tensor by the rotation. [Linearized retarded solution and tidal observable](https://faculty.washington.edu/seattle/physics544/2011-lectures/thorne-GR.pdf#page=142)
+
+Let \(m_A,m_B\in[-1,1]\) be two posterior means from one marker record at the origin. Let that record select the coefficients of the original and rotated stresses, with both potentials translated by four time units. Each perturbation is trace free and conserved by the Ward identities, and the linear combination has the same properties. Every nonzero source event has \(t>2\) and \(|\mathbf y|<\sqrt3\), so it lies in the future cone of the record. Use the three existing phase taps \((3/32,1/8,5/32)\) at \(R=40\), with weights \((1/2,-1,1/3)\) and reception times \(t=4+R+u_i\). In the normalization \(R R_{0i0j}/(4G)\), the previous rational certificate gives the common scalar gain
+\[
+97.932333828348<J<97.932333828350 .
+\]
+After subtracting the common background, the resulting two-channel response is \(J(m_A,m_B)\). The same scalar gain remains common under a shared sampling-time shift. [Continuum certificate for the taps and the shared shift](README.md#continuum-certificate-for-a-shared-time-shift-at-r40)
+
+A common static energy completion works for both stresses and all coefficients. Let \(B(\mathbf y)=\prod_j(1-y_j^2)_+^5\), and let \(Q\) be the nominal rotation. The [existing entry bound](README.md#common-positive-energy-for-the-conserved-stress-pair) gives \(\|S_\times(t,\mathbf y)\|_{\rm op}\le8160 B(\mathbf y)\) and hence \(\|S_+(t,\mathbf y)\|_{\rm op}\le8160 B(Q^{-1}\mathbf y)\). Taking the common static density to be \(8160[B(\mathbf y)+B(Q^{-1}\mathbf y)]\) gives zero momentum density and dominates the norm of \(m_A S_\times+m_B S_+\). Thus each prescription obeys the type-I dominant energy inequality on the flat background. When the rotations may vary freely with the record one can use a common smooth radial density plateau on the ball of radius \(\sqrt3\) that dominates \(16320\), tapered outside a larger ball. Bounded branch amplitudes allow a common rescaling of the density and pressures. These constructions assign a causal stress to the record. The stress-generation mechanism and backreaction require their own dynamics. [Type-I energy inequalities](https://doi.org/10.1093/ptep/ptaa009)
+
+## Error fixed across records
+
+After dividing by \(J\), the two gain columns are unit vectors \(u,v\) in the transverse detector plane. Their Gram matrix has diagonal entries one and off-diagonal entry \(\kappa=u\cdot v\). If the differential error from the nominal \(\pi/4\) source rotation separation is \(\delta\), then \(|\kappa|=|\sin(2\delta)|\). A common rotation of the detector axes leaves the summed centered variance invariant. In the Walsh basis \(G^TG\) has eigenvectors \((1,\pm1)/\sqrt2\), so the previous symmetric tilted optimum applies exactly. Write it as \(H(|\kappa|)\). Its endpoints are \(7/6\) and \(6/5\), and for \(|\kappa|<1\) it is strictly below \(6/5\). This result allows a fixed differential source angle and a fixed symmetric linear response. [Exact symmetric optimum](../world-operator-curvature-ensemble/tilted-walsh-support.md)
+
+## Error linked to the record
+
+Suppose each record selects unit gain columns \(u_h,v_h\) with \(|u_h\cdot v_h|\le c\), where \(0\le c\le1\). Let \(z_h=m_A(h)u_h+m_B(h)v_h\), and let \(p_h\) be the record probabilities. The centered trace obeys
+\[
+\mathbb E\|z-\mathbb Ez\|^2\le
+\mathbb E\|z\|^2
+\le(1+c)\mathbb E(m_A^2+m_B^2)\le (1+c)\frac76.
+\]
+The middle inequality follows by separating the nonnegative terms
+\(c(|m_A|-|m_B|)^2\) and \(2(c|m_A m_B|-\kappa_h m_A m_B)\).
+The first inequality is sharp precisely at zero output mean. When \(c>0\), equality in the middle requires equal coordinate magnitudes on every positive-probability record, and the correlation must have magnitude \(c\) and the sign of \(m_A m_B\) whenever that product is nonzero.
+
+The blockwise Hadamard measurement gives signs \((\epsilon,\nu)\in\{-1,1\}^2\), each equally probable within its block. The posterior magnitudes are \(r=2/3\) in the block of total mass \(3/4\) and \(r=1\) in the block of mass \(1/4\). Keep the first gain column fixed at \((1,0)\) and use \((\epsilon\nu c,\sqrt{1-c^2})\) for the second. Opposite records have the same gain, so their output means cancel. The four sign patterns then give squared output norm \(2(1+c)r^2\). The exact maximum is \((1+c)7/6\), including centered output. It follows that the orthogonal independently optimized reference trace \(6/5\) separates from this worst-case common-record class precisely when \(c<1/35\). With only a bound on the record-linked differential angle and with \(\delta\) measured from the nominal setting within \(|\delta|\le\pi/4\), the required maximum absolute differential error is strictly below \(\tfrac12\arcsin(1/35)\), about \(0.819^\circ\). This comparison uses an independently calibrated orthogonal reference and a common scalar \(J\). A record-linked gain magnitude or timing error also needs a bound. [Joint marker witness](../world-operator-curvature-ensemble/pinching-stress-variance.md#two-contrasts-one-record)
+
+Run `python3 ch39-paired-tidal-polarizations.py` from this directory. The script reconstructs the full tidal tensor from the Ward polynomial symbols, rotates the source coordinates inside the quadrature, and checks the scalar continuum gain and exact conditional trace controls. The off-axis check shows that retaining the on-axis detector frame at a displaced observer can give both readouts from one source.

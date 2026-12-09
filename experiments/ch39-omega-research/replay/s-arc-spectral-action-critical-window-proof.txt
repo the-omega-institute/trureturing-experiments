@@ -1,0 +1,17 @@
+Sharp action deficit at the scale 1/T for exact sampled return
+
+Keep the two-arm interaction model of s-arc-spectral-exposure-rigidity-proof.txt. Fix D>0 and let the cutoff-dependent action budget be E_T<=D. At every actual positive zeta ordinate gamma<=T, require the two complete outputs to lie on the same ray. Allow arbitrary mark-independent controls and fixed calibration phases within the supplied interaction model. Let the uniform error be
+
+    max_(0<gamma<=T) |f_T(gamma)−exp(iD gamma)|.
+
+If T(D−E_T)->c with finite c>=0, the infimum of this error tends to 2 sin(min(c,2pi)/4). The case of negative D follows by conjugation and replacing D by its absolute value.
+
+The needed improvement over the real-axis Lipschitz argument comes from the full density of exact return samples. Write g_T=1−f_T f_T# as in the earlier proof. It vanishes at every sampled ordinate and satisfies |g_T(x+iy)|<=2 exp(2 E_T |y|). Let K_T be the number of distinct positive ordinates through T. Under the project RH input and Littlewood's bound, K_T>=c_0 T log log T for some c_0>0 and sufficiently large T. For any real x in [0,T] the disk with centre x and radius T contains every one of those ordinates. On the disk of radius 2T centred at x, |g_T|<=2 exp(4E_T T). Jensen's formula at that centre therefore gives
+
+    |g_T(x)| <= 2 exp(4 E_T T) 2^(-K_T).
+
+At a zero of g_T the inequality holds directly. It also holds if g_T is identically zero. The bound is uniform in x and in the chosen interaction controls. In particular |f_T| differs uniformly from one on [0,T] by at most exp(−c_1 T log log T) for sufficiently large T.
+
+Let beta_T be a continuous phase of f_T on [0,T]. The derivative bound |f_T'|<=E_T gives |beta_T'|<=E_T/|f_T|. Thus the continuous relative phase beta_T(x)−Dx has derivative at most −(D−E_T)+O(exp(−c_1 T log log T)). For any fixed eta in (0,1), its image on [eta T,T] contains an interval of length at least c(1−eta)−o(1). An interval of angles of length L<=2pi necessarily includes an angle whose distance on the unit circle from 1 is at least 2 sin(L/4). At length at least 2pi the interval contains an odd multiple of pi. The absolute derivative of the relative phase is uniformly bounded by 2D+o(1). The same RH counting estimate used in the earlier proof places a sampled ordinate within O(1/log log T) of any point of [eta T,T]. The sampled error therefore inherits the circle bound up to o(1). Let eta decrease to zero to obtain the claimed limiting lower bound.
+
+For the upper bound choose the ideal scalar exposures on the two arms with slopes −E_T/2 and E_T/2 and a constant compensating phase b_T=(D−E_T)T/2. They give f_T(x)=exp(i(E_T x+b_T)), with complete ray return and budget E_T. The relative angle on [0,T] lies in the centred interval of length T(D−E_T). Its maximum distance from 1 is exactly 2 sin(min(T(D−E_T),2pi)/4). Taking the limit proves sharpness. The construction uses the assumed scalar interaction and does not establish physical availability on the actual S-arc port.

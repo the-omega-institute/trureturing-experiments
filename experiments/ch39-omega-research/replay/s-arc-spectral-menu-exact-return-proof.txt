@@ -1,0 +1,17 @@
+Sharp phase error for a finite menu below the action threshold
+
+Use the bounded height-linear interaction model of s-arc-spectral-exposure-rigidity-proof.txt. Fix D>0 and one uniform action bound E<D. Permit a finite menu of K schedules selected by a readable height label. Each candidate schedule is fixed across heights, and the whole menu can be selected anew at each cutoff. Only the schedule actually used at an ordinate is required to give exact joint ray return. Then the optimal worst complex phase error through T tends to
+
+    2 sin(pi/(2K)).
+
+For a candidate f_T set z_T(x)=f_T(x)exp(−iDx). Its real-axis values lie in the closed unit disk. For every fixed integer m>=1 the normalized mean of z_T(gamma)^m over actual positive ordinates tends to zero uniformly in the candidate. The earlier contour and counting proof applies to f_T^m, with growth exponent mE, derivative bound mE on the real axis and positive frequency gap m(D−E). The conjugates give the negative moments on the unit circle and the corresponding conjugate monomials throughout the disk.
+
+Suppose a candidate has joint ray return and error at most epsilon at an ordinate, for 0<=epsilon<2. Its z_T value lies on the unit-circle arc I where |z−1|<=epsilon, with normalized arc length a=(2/pi)arcsin(epsilon/2). For any eta>0 choose a nonnegative real trigonometric polynomial P with P>=1 on I and circle mean at most a+eta. One construction is to use a continuous nonnegative cap equal to one on I and supported on an arbitrarily short enlargement, approximate it uniformly by trigonometric polynomials and add the uniform approximation bound. Let H_P be its harmonic extension to the disk. Explicitly replace positive Fourier powers by z^m and negative powers by conj(z)^m. Its nonnegative boundary values make it nonnegative throughout the disk.
+
+On each ordinate where this candidate is good, H_P(z_T(gamma))>=1. On all other ordinates it is nonnegative. Its mean over ordinates equals the constant coefficient of P plus o(1), by the moment estimate. Thus the fraction of marks that one candidate covers is at most a+eta+o(1), uniformly in all schedules with the given action bound. A union of K candidates can cover the entire catalogue with this error only if K a>=1 in the limit, letting eta tend to zero. This yields the lower bound.
+
+To attain it, choose K scalar comparisons
+
+    f_j(x)=exp(i E x+2 pi i j/K),    j=0,...,K−1,
+
+with exact ray return under the action bound. For each mark the reader selects the nearest phase on this menu to the target. The wrapped angular defect is at most pi/K. Opposite fixed scalar exposures give slope E in the interaction model, and mark-independent phase calibration supplies the menu offsets. Conjugation treats negative D. This theorem quantifies the benefit of a finite classical height-dependent choice while retaining exact joint return at its selected marks. The phase selector requires an accessible height label and the shared action calibration.

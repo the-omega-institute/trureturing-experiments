@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "source": "run-science.py",
+      "sha256": "3527bfc5ca7e0348b41c1e461ef1aeee5c61df73031f076ed346be9001052efb",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 1532.6929042499978,
+      "stdout_sha256": "b065b69aaf9e9ed6d1c4d73bd92075a001874f7db9fa65fc4f6a1e776cd29466",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "postprocess-science.py",
+      "sha256": "ae525b0584dd7d861fbdf4f92a536303b9555b215e5fd04994bd7ae495884f00",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "seconds": 14.721814916934818,
+      "stdout_sha256": "5c9e65416f80485740650f44762fd1936f2d90a24a36fca3ec3cb8a4e88c51d0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "exit_code": 0,
+  "seconds": 1547.4184918750543,
+  "max_child_rss_bytes": 601047040
+}

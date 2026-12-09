@@ -1,0 +1,75 @@
+Offset congruence classes excluded from four-versus-four matches
+
+In all four mountings, the directed first-angle offset c cannot
+reduce to 345133139233 modulo 5876101180163. This congruence for a
+reduced rational c means its denominator is a unit modulo the
+modulus and its numerator is the displayed multiple of that
+denominator modulo the modulus. The seven local conditions are
+
+    prime      31  59  67  71  79  83  103
+    c mod p     1  17   5   3  27  14    2
+
+Each of the 32 representative marked systems is forbidden by
+at least one listed prime. The verification uses primitive
+projective coordinates. At each prime test the two offset values
+c and −1/c because a change of sign chart may take the negative
+reciprocal. Fix an offset residue q and substitute
+
+    t=[a:b],  s=[a+qb:b−qa]
+
+into the homogeneous equations. The two coordinates for s cannot
+both vanish over these inert prime fields. At each projective
+point for t the verifier enumerates the common finite roots of
+the transport polynomials and includes the point at infinity
+when both homogeneous leading coefficients vanish. Zero
+specializations are handled projectively.
+
+The stronger tests also require both degree-48 marked projection
+equations and both square normalizations, including zero. The
+projection factors are identified by their preserved bidegrees.
+Any rational matching produces a root of these equations in
+each reduced projective chart. The final certificate uses the
+reset and phase test alone for the nine rows assigned to 31.
+All other assigned rows have both certified projections and both
+norm tests. The independent fixed-offset graph replay verifies
+the following allocation of witness primes.
+
+    prime      31  59  67  71  79  83  103
+    rows        9   8   6   1   5   2    1
+
+The CRT class therefore excludes a rational match regardless
+of the mounting, signed representative, or the heights of the
+controls and transport. The independent verifier is
+waist-four-four-offset-crt.py --verify.
+
+The scan also gives separate classes for individual mountings.
+For short-first negative it gives 111757 modulo 280663, for
+short-first positive it gives 14448232 modulo 22172377, and
+for long-first negative it gives 1 modulo 31. The last class
+also has the negative partner from the single-prime test.
+
+A two-prime class for long-first positive
+
+For the long-first positive mounting, a rational matching offset
+c cannot be congruent to 5 modulo 31 and 1 modulo 59. Equivalently
+the residue class c≡532 modulo 1829 is excluded, with the numerator
+and denominator interpreted in the primitive projective charts.
+
+Use the eight representative marked systems of that mounting. For
+each system and prime, calculate the projective image of the two
+first controls under c=[xb−ay:by+ax]. At an inert prime this map
+has no base pair. Modulo 31 impose the homogeneous reset and phase
+equations. Modulo 59 also impose the two degree-48 marked projections
+and the two square normalization conditions. Include all charts at
+infinity and allow square-zero reductions. Every rational marking
+must give a point passing these tests.
+
+A reciprocal change of a first control changes c to −1/c. Count a
+system as forbidden by a prime when both the specified residue and
+its negative reciprocal are absent. The phase and reset sign
+reductions therefore prevent a rational marking in a system if
+either prime forbids it. The exact replay checks that the union for
+c≡5 mod 31 and c≡1 mod 59 covers all eight long-first positive
+systems. Since 532≡5 mod 31 and 532≡1 mod 59, the Chinese remainder
+class has the asserted form. The long-first negative mounting has
+the separate exclusion c≡±1 mod 31 already proved in the archive.

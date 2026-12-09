@@ -1,0 +1,101 @@
+Matched native words with a common signed vector frame and a complex overlap
+
+Use the zero-based 64-word catalogue indexes of Experiments #2216.
+All six words below begin and end at the signed quaternion normal 1.
+Each literal pulse passes the signed half-overlap guard, and within
+each row the two normal paths have equal axial clock profiles.
+
+    slot    signal word       reference word      respective factors
+    1       (37,52)           (1,62)              -i, 1
+    2       (1,13,1,13)      (1,13,62,31)        -1, -j
+    3       (1,61,61,41)     (1,19,44,32)        -i, j
+
+Each indicated factor means the diagonal Spin(4) pair (u,u).
+If the respective words act successively on one common signed vector
+frame, the total signal factor is (-i)(-1)(-i)=1 and the total
+reference factor is j(-j)=1. Both frame rotations are exactly the
+identity, even at the level of the accumulated Spin(4) pair. In the
+identity setting use the reference word on both arms in every slot.
+That setting also returns the signed vector frame exactly and has the
+same ten-pulse clock.
+
+Suppose each slot also acts on a separate fundamental spin register,
+with conditional state on that register independent of the others and
+of the common non-spin overlap. The relative spin operators are
+represented by -i, -j, -k, respectively, because the relative
+factor is the reference inverse times the signal factor.
+Choose the registered spin axes so that i and j read positive means
+p_i and p_j on the first two factors and k reads positive mean p_k
+on the last. Then the relative tensor overlap is
+
+    (-i p_i)(-i p_j)(-i p_k) = i p_i p_j p_k.
+
+If the two reference probes are prepared on the + eigenlines for j and
+k, then p_j=p_k=1 and the complex gain is i p_i times the non-spin
+overlap. Thus the clock-matched frame construction can replace one
+ordinary +i phase module with a shared ten-pulse block. Repeating it
+on conditional independent copies supplies the same i^r p^r moments
+used in the phase threshold and RH-normalized readout.
+
+The normal paths determine the literal clock. For a pulse with left and right imaginary sign
+triples U,V at x, define B=Ux-xV and T=-UxV. Write c=cos(pi t/3) and
+s=sin(pi t/3). The exact path is c^2 x+cs B/sqrt(3)+s^2 T/3. At
+every matched pulse the full coefficient lists projected to span(1,i)
+agree up to a single simultaneous sign. Half-overlap makes the
+normal speed constant on each pulse and fixes its normal-overlap
+history. The same registered inverse-Gauss speed and common timelike
+timing then give the same proper-time histories. The replay also
+excludes the axial poles throughout each pulse. The i coordinate
+is a quadratic form in (c,s), and I plus and I minus its symmetric
+matrix are positive definite by exact rational determinant tests.
+
+The frame action in this construction is a shared sequential vector
+action. The three fundamental spin factors are separate internal
+systems. A setting record that retains the individual local frames
+or relative operations at intermediate times can still change the
+non-spin overlap. The three matched word pairs and total terminal
+frame are explicit. Physical use additionally requires coherent
+operation on the separate spin registers, preparation of the two
+reference eigenlines, and a common non-spin overlap for the complete
+paths. Equal terminal rotation alone only identifies that vector
+frame observable.
+
+Why two collinear factors or two independent axial directions cannot
+give the same frame-matched quarter phase
+
+The native gates have left and right octant half-unit rotors. The
+octant rotors with positive scalar coordinate are (1+s_1 i+s_2 j+
+s_3 k)/2. In the binary tetrahedral group their quotient by the
+normal quaternion subgroup Q8 has order three. There are two cosets
+of positive-scalar half-unit rotors, distinguished by the sign of
+s_1 s_2 s_3. Conjugating by a group member preserves the coset.
+This can be checked using the four even coordinate sign flips
+from Q8 and the axis cycle of (1+i+j+k)/2.
+
+On a pulse from normal x, the half-overlap guard says that
+x^(-1) L x and R differ in exactly one imaginary sign. They therefore
+have inverse quotient classes. Along any guarded word their left
+and right totals have inverse classes. Closing the signed normal
+requires equal totals. In a group of order three this forces both
+into Q8. For several slots, compare the two arm totals in Q8/{±1}.
+This is the four-element abelian group whose nonidentity elements
+are the three axes. Equality of the shared terminal frame requires
+the sum of the relative classes to vanish. With two slots the
+nonidentity classes must occur as a matched pair. Their product
+spin gain is real because each pure imaginary quaternion has a
+pure imaginary expectation in any spin density. With three slots
+the three distinct axes give a sum of zero and a genuinely imaginary
+gain as above. If all spin states are collinear with the same i axis,
+any nonzero term uses only class 1 or i, and frame matching forces the
+number of i classes to be even for arbitrary slot count.
+
+Under the matched axial coefficient definition used for the explicit
+words, the replay exhausts all guarded closed words of lengths one
+through three. It groups equal-length words by their successive
+clock signatures and compares all relative terminal factors in each
+group. Relative i is possible at length two. Relative j and k first
+occur at length four, as witnessed above. Thus ten pulses is the
+minimum per arm among three closed slots with these matched axial
+coefficients and a nonzero imaginary product at a common final
+frame. Equality of more general physical clock observables can
+permit comparisons beyond this coefficient criterion.
