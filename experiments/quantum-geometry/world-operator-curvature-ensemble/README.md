@@ -87,3 +87,7 @@ In eight slots, measure both copies in the same real Walsh basis and compare the
 In a retarded source fixture, gather the measurement record at the actuator before launching the compact conserved stress. Use its click bit to select either zero stress or the unit compact potential delayed by four time units, with the same normalization and unit gain in all four readouts. The delayed source lies in the future cone of the actuator record. The continuum reference enclosure at \(R=40\) and source-relative phase \(-5/16\) gives a positive unit response between \(265\) and \(273\) in the normalized tide \(R\delta R_{0203}/(4G)\). Multiplying by the click gaps gives a joint mean contrast between \(117\) and \(119\), a local Walsh mean contrast between \(29\) and \(30\), and zero for both controls. The assigned stress response is part of the model. [Finite-distance reference calibration](../compact-ward-density/README.md#three-tidal-samples-with-unknown-common-detector-gain)
 
 Run **`python3 ch39-shared-phase-local-readout.py`** from this directory.
+
+## Source variance with a fixed unread channel
+
+At eight slots and half pinching, an optimal marker record explains (3/5) of a single Walsh contrast variance. Two independent Walsh contrasts measured from one shared record have a sharp combined bound of (7/6), attained by a blockwise Hadamard measurement. The same pinching channel also admits an uninformative record. [Proof and independent replay](pinching-stress-variance.md)
