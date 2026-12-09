@@ -95,3 +95,5 @@ At eight slots and half pinching, an optimal marker record explains \(3/5\) of a
 [Shared-record detector mixing](shared-detector-mixing.md) proves the unique covariance at maximal shared variance and gives tests using two independently calibrated response directions.
 
 [Exact symmetric tilted-detector bound](tilted-walsh-support.md) gives the optimal common-record variance, an attaining measurement, and its near-parallel limit.
+
+[Arbitrary near-parallel detector bisectors](arbitrary-walsh-bisector.md) gives the leading deficit for every orientation and a finite-angle estimate that accounts for spectral degeneracies.
