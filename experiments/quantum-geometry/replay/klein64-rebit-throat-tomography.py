@@ -1277,6 +1277,67 @@ def verify_five_by_five_spectral_stability():
               f"product moments={len(tests)**2}")
 
 
+def verify_five_by_five_orbit_tilt():
+    table = octonion_basis_table()
+    indices = range(5)
+    identity = tuple(tuple(int(i == j) for j in indices) for i in indices)
+    columns = tuple(table[i][j] for i, j in product(indices, repeat=2))
+    factor = tuple(zip(*columns, strict=True))
+    maximizer = multiply(columns, factor)
+    covariance = multiply(factor, columns)
+
+    def normal(matrix):
+        # The (1,2),(2,4) entry minus the (0,0),(1,4) entry.
+        return matrix[7][14] - matrix[0][9]
+
+    generator_checks = 0
+    for i, j in combinations(indices, 2):
+        skew = tuple(
+            tuple(int((r, s) == (i, j)) - int((r, s) == (j, i)) for s in indices)
+            for r in indices
+        )
+        generators = (tensor(skew, identity), tensor(identity, skew))
+        for side, generator in enumerate(generators):
+            tangent = add(multiply(maximizer, generator), scale(-1, multiply(generator, maximizer)))
+            assert normal(tangent) == 0, (side, i, j)
+            generator_checks += 1
+    assert generator_checks == 20
+
+    # Only the first five product columns change under the input tilt.
+    inside, outside = columns[:5], table[5][:5]
+    assert maximizer[7][14] == maximizer[0][9] == 0
+    # The second entry pairs the tilted column (0,0) with the unit column (1,4).
+    assert outside[0] == columns[9]
+    inside_factor = tuple(zip(*inside, strict=True))
+    outside_factor = tuple(zip(*outside, strict=True))
+    difference = add(multiply(outside_factor, outside), scale(-1, multiply(inside_factor, inside)))
+    cross = multiply(inside_factor, outside)
+    cross = add(cross, tuple(zip(*cross, strict=True)))
+
+    # Expand the squared trace of R + s² E + cs H using c² + s² = 1.
+    assert trace(multiply(covariance, covariance)) == 89
+    assert trace(multiply(covariance, difference)) == -7
+    assert trace(multiply(difference, difference)) == trace(multiply(cross, cross)) == 6
+    assert trace(multiply(covariance, cross)) == trace(multiply(difference, cross)) == 0
+    print(f"Orbit tangent: {generator_checks} exact skew generators annihilated.")
+
+    for parameter in map(Fraction, (0, "1/8", "-1/8", "1/16", "1/32", "1/128")):
+        c = (1 - parameter**2) / (1 + parameter**2)
+        s = 2 * parameter / (1 + parameter**2)
+        assert c > 0 and c**2 + s**2 == 1
+        tilted_columns = add(scale(c, inside), scale(s, outside)) + columns[5:]
+        tilted_factor = tuple(zip(*tilted_columns, strict=True))
+        gram = multiply(tilted_columns, tilted_factor)
+        flat_real_product_blocks(gram, identity)
+        tilted_covariance = multiply(tilted_factor, tilted_columns)
+        assert tilted_covariance == add(covariance, add(scale(s**2, difference), scale(c*s, cross)))
+        purity = trace(multiply(gram, gram))
+        assert purity == trace(multiply(tilted_covariance, tilted_covariance)) == 89 - 8*s**2
+        assert normal(gram) == -s
+        assert trace(gram) == 25
+        print(f"c={c} s={s} tr(C^2)={purity} deficit={89 - purity} normal={normal(gram)}")
+
+
 def verify_five_by_five_leading_five():
     pairs = tuple(product(range(5), repeat=2))
     wedge_pairs = tuple(combinations(range(5), 2))
@@ -1477,6 +1538,8 @@ if __name__ == "__main__":
                          help="replay the sharp scalar spectrum bound after the rank-two skew reduction")
     replays.add_argument("--five-by-five-spectral-stability", action="store_true",
                          help="replay full-rank near-maximal five-by-five octonion mixtures")
+    replays.add_argument("--five-by-five-orbit-tilt", action="store_true",
+                         help="replay the exact lower orbit-distance witness for five-by-five Grams")
     replays.add_argument("--five-by-five-leading-five", action="store_true",
                          help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
@@ -1510,6 +1573,8 @@ if __name__ == "__main__":
         verify_five_by_five_spectral_cap("sharp")
     elif arguments.five_by_five_spectral_stability:
         verify_five_by_five_spectral_stability()
+    elif arguments.five_by_five_orbit_tilt:
+        verify_five_by_five_orbit_tilt()
     elif arguments.five_by_five_leading_five:
         verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:

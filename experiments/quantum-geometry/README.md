@@ -644,6 +644,14 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 Let $C_*$ be the raw rank-eight octonion Gram at the maximum and take $C_s=(1-s)C_*+sI_{25}$. The replay checks six rational values, including both endpoints, and all 225 spanning real product moments at each value. For $s>0$ the rank is 25, even as the purity approaches $89/625$. In raw units the trace-of-square deficit is $64s(2-s)$, the leading-eigenvalue loss is $4s$, the spectral mass after the eighth entry is $17s$, and the $\ell^1$ displacement is $34s$. Their ratios show that the linear order of the corresponding near-maximal bounds is optimal. The global stability estimates follow from the spectral argument in the linked derivation. [Proof and constants](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7560625162)
 
+### A transverse tilt of the five-by-five maximizer
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-orbit-tilt
+```
+
+Tilt the first octonion input vector to $ce_0+se_5$ with $c^2+s^2=1$. The replay verifies six rational tilts, including the unperturbed maximizer and both signs. The exact raw purity deficit is $8s^2$. The difference between two specified Gram entries equals $-s$ on the tilted family and vanishes on all twenty generators of the local rotation orbit tangent. The linked proof uses this transverse displacement to establish the sharp square-root order of matrix distance. [Distance proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7562270415)
+
 ### A four-dimensional restriction of five-by-five norm composition
 
 ~~~sh
