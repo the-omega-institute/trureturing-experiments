@@ -1,0 +1,58 @@
+{
+  "certificates": [
+    {
+      "H": "[10.2813067100084513343582505168151742694316165518996686 +/- 6.68e-53]",
+      "K": 16384,
+      "N": 2433237520,
+      "V": "17",
+      "W": "278529/16384",
+      "actual_cutoff_debit_over_C": "[2.76683428939315893107230797300455120524882694131370556899e-7 +/- 1.69e-64]",
+      "directed_margin": "[1.0312551972940537823690749368310464215318216657331060 +/- 8.44e-53]",
+      "endpoint_center": "[-9.3174741408702762595713080898396825553264686167140354 +/- 4.70e-53]",
+      "normalized_radius": "[8.286218943576222477202233153008636133794646950980929437 +/- 4.27e-55]",
+      "physical_roots": false,
+      "q": 32,
+      "shortcut_margin": "[0.9588703136413114352972916770012924334557360316974007 +/- 5.22e-53]",
+      "side": "right",
+      "tail_over_C": "[0.250001343894151311007121076715886939499049075921684381451 +/- 4.30e-58]",
+      "transfer_allowance": 8,
+      "u": "1/32"
+    },
+    {
+      "H": "[10.2813067100084513343582505168151742694316165518996686 +/- 6.68e-53]",
+      "K": 16384,
+      "N": 2433220080,
+      "V": "278527/16384",
+      "W": "17",
+      "actual_cutoff_debit_over_C": "[2.76684609711918244531632002887729946723498583393097932247e-7 +/- 4.93e-64]",
+      "directed_margin": "[0.9589200763959712318299951121692427621348076140386296 +/- 6.39e-53]",
+      "endpoint_center": "[9.2451391497710084951502198005951111592971095863674190 +/- 6.17e-53]",
+      "normalized_radius": "[8.286219073375037263320224688425868397162301972328789398 +/- 2.53e-55]",
+      "physical_roots": false,
+      "q": 32,
+      "shortcut_margin": "[0.9588700540487485099720293430870310321248877144290132 +/- 5.74e-53]",
+      "side": "left",
+      "tail_over_C": "[0.250001343898967465573327231894760552509353493066796951185 +/- 3.85e-58]",
+      "transfer_allowance": 8,
+      "u": "1/32"
+    }
+  ],
+  "counts": {
+    "assertions": 7342,
+    "ceiling_free_acquisition_controls": 108,
+    "exact_phase_cells": 17584,
+    "frequency_integrals": 2004,
+    "generic_resonance_controls": 18,
+    "moving_heads": 270,
+    "orbit_controls": 161,
+    "resonance_certificates": 2
+  },
+  "generic_resonance": {
+    "K": 16384,
+    "lower_margin": "31194951/83886080",
+    "scope": "Uniform written conditional geometry estimate; no actual-root claim.",
+    "strictly_above": "1/3"
+  },
+  "scope": "Independent finite supporting checks; written analytic estimates and inherited physical suppliers are not Lean-verified.",
+  "source_sha256": "e08b0118348fe80e34cd60844b70f961ed0c12576202dd6ffde0aea88ea0d20d"
+}
