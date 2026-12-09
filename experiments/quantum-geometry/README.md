@@ -646,7 +646,29 @@ Fix the trace-$25$ maximizing octonion Gram $C_0$ and let $P$ project onto its k
 
 Let $k=7/40$. For two cells with the same XOR label $g$, let $h$ be the common label of the opposite rectangle diagonal. Put $n_g$ and $n_h$ for their support sizes. The signed edge difference is $\sigma_a e_a-\sigma_b e_b$, where $\sigma_a$ and $\sigma_b$ are the signs of the corresponding column entries of the octonion factor. Form $S$ by summing the outer products of these differences with weights $2k-(1/n_g+1/n_h)/2$. The replay checks all 32 nonnegative weights. Each difference is orthogonal to the range of $C_0$.
 
-In $Y=P+2kC_0+S$, the entries on opposite diagonals of every input rectangle agree. Thus the block-flat constraints give $\operatorname{tr}(YC)=\operatorname{tr}Y=178k$ for every feasible $C$. Since $S$ and $C$ are positive semidefinite, $k\,d(C)-\operatorname{tr}(PC)=\operatorname{tr}(SC)\ge0$. The right-factor sign rotation above attains equality with derivative pair $(56/5,64)$. The sharp limiting tail-to-deficit ratio along fixed chords is therefore $7/40$. The coefficient for arbitrary paths toward the set of maximizing Grams remains open. [Directional proof record](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7568457787)
+In $Y=P+2kC_0+S$, the entries on opposite diagonals of every input rectangle agree. Thus the block-flat constraints give $\operatorname{tr}(YC)=\operatorname{tr}Y=178k$ for every feasible $C$. Since $S$ and $C$ are positive semidefinite, $k\,d(C)-\operatorname{tr}(PC)=\operatorname{tr}(SC)\ge0$. The right-factor sign rotation above attains equality with derivative pair $(56/5,64)$. The sharp limiting tail-to-deficit ratio along fixed chords is therefore $7/40$. The next bound controls all paths in a neighborhood of the local orbit. [Directional proof record](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7568457787)
+
+#### Uniform tail bound near the octonion orbit
+
+Let $C$ be a feasible real product-flat Gram in the model above. Let $\mathcal O$ be the local $SO(5)\times SO(5)$ orbit of $C_0$. Write $\delta=\operatorname{dist}_{\mathrm F}(C,\mathcal O)$, $\epsilon=89-\operatorname{tr}(C^2)$, and $T$ for the sum of the 17 smallest raw eigenvalues. When $\delta\le 1/4$ and $\epsilon\le 1/4$, the replay certifies the finite calculations for
+
+$$
+T\le \frac7{40}\epsilon+\frac{343}{13200}\epsilon^2.
+$$
+
+For $\epsilon\le 1/140$ at the same orbit distance, the quadratic coefficient improves to $343/16000$. For the trace-one state $C/25$, the sharp linear coefficient is $35/8$. The rank-13 sign chord approaches the sharp coefficient and has positive raw quadratic term $157/64000$. Thus a uniform remainder of order $o(\epsilon^2)$ is impossible.
+
+Choose a closest point on $\mathcal O$ and conjugate it to $C_0$. The difference $D=C-C_0$ is orthogonal to the orbit tangent $U$ and lies in the flat difference space $L$ spanned by the signed rectangles. Put $Q=P+S$ and $k=7/40$. The dual identity gives $\operatorname{tr}(QC)=k(\epsilon+\delta^2)$ and $P\preceq Q\preceq(3/2)P$. The replay decomposes the forms into eight XOR grades using the local product signs that fix $C_0$ and $Q$. The subspace $D\in L$ with $PDP=0$ has dimension 22. In this subspace the quadratic form $h(D)=\operatorname{tr}(QD C_0^+D)-k\|D\|_{\mathrm F}^2$ has radical $U$ of dimension 14 and equals $(21/160)\|D\|_{\mathrm F}^2$ on its orthogonal complement. Here $C_0^+$ is the inverse of $C_0$ on its range and zero on its kernel. The replay also verifies $h(D)+a\|PDP\|_{\mathrm F}^2\ge b\|D\|_{\mathrm F}^2$ on $L\cap U^\perp$ for $(a,b)=(1,3/40)$ and $(7/10,1/1000)$ by rational congruence elimination.
+
+Use the range and kernel blocks of $C_0$ to write $C$ with diagonal blocks $A,N$ and off-diagonal block $B$. Here $A$ is positive definite, $N=PDP$, and the block column $Z=(-A^{-1}B,I)^{\mathsf T}$ satisfies $Z^{\mathsf T}CZ=H=N-B^{\mathsf T}A^{-1}B\succeq0$. Testing the projection onto its range in the variational formula for $T$ gives $T\le\operatorname{tr}((Z^{\mathsf T}Z)^{-1}H)\le\operatorname{tr}H$. Also $A^{-1}\succeq(1+\delta/2)^{-1}(C_0|_{\operatorname{ran}C_0})^{-1}$ because the least positive eigenvalue of $C_0$ is 2.
+
+Set $\Delta=T-k\epsilon$ and $x=\delta^2$. Combining the trace bound, the dual identity, and either certified pair $(a,b)$ gives
+
+$$
+(1+\delta/2)\Delta\le ak^2\epsilon^2-[b-k\delta/2-ak^2(2\epsilon+x)]x.
+$$
+
+The projector $P$ also gives $\Delta\le kx$. With the first pair, the bracket is at least $919/25600>k^2$. If $\Delta>0$, this forces $\delta<\epsilon$ and yields $\Delta\le\min\{kx,k^2\epsilon^2-x/32\}$. Its maximum is $(343/13200)\epsilon^2$. When $\epsilon\le1/140$, substituting $\delta<\epsilon$ makes the bracket for the second pair strictly positive, giving the smaller coefficient. The estimate applies to every feasible Gram at the stated distance. Extending it by compactness to all near-maximizers requires identifying the full maximizing set with $\mathcal O$.
 
 ### Spectral stability near the five-by-five maximum
 

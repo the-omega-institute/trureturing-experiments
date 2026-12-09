@@ -1061,6 +1061,155 @@ def verify_five_by_five_directional_tail(cells, factor, anchor, rotated_gram, wi
           f"tail slope={tail_slope} deficit slope={deficit_slope} optimum={bound}")
 
 
+    verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack, bound)
+
+
+def verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack, bound):
+    """Certify quadratic estimates at the octonion orbit using exact rational forms."""
+    size = len(cells)
+    pairs = tuple(combinations(range(5), 2))
+
+    def transpose(matrix):
+        return tuple(zip(*matrix, strict=True))
+
+    def flatten(matrix):
+        return tuple(entry for row in matrix for entry in row)
+
+    def identity(dimension):
+        return tuple(tuple(Fraction(i == j) for j in range(dimension))
+                     for i in range(dimension))
+
+    def nullspace(matrix, dimension):
+        rows = [list(map(Fraction, row)) for row in matrix]
+        pivots = []
+        for column in range(dimension):
+            index = len(pivots)
+            pivot = next((i for i in range(index, len(rows)) if rows[i][column]), None)
+            if pivot is None:
+                continue
+            rows[index], rows[pivot] = rows[pivot], rows[index]
+            pivot_value = rows[index][column]
+            rows[index] = [value / pivot_value for value in rows[index]]
+            for i, row in enumerate(rows):
+                if i != index and row[column]:
+                    rows[i] = [value - row[column] * entry
+                               for value, entry in zip(row, rows[index], strict=True)]
+            pivots.append(column)
+        return tuple(
+            tuple(-rows[pivots.index(i)][free] if i in pivots else Fraction(i == free)
+                  for i in range(dimension))
+            for free in range(dimension) if free not in pivots
+        )
+
+    def check_psd(matrix, subspace=None):
+        if subspace is not None:
+            if not subspace:
+                return
+            matrix = multiply(multiply(subspace, matrix), transpose(subspace))
+        assert matrix == transpose(matrix)
+        residual = [list(row) for row in matrix]
+        for i, row in enumerate(residual):
+            pivot = row[i]
+            assert pivot >= 0
+            if pivot == 0:
+                assert not any(row[i + 1:])
+                continue
+            for j in range(i + 1, len(row)):
+                for column in range(i + 1, len(row)):
+                    residual[j][column] -= residual[j][i] * row[column] / pivot
+
+    q = add(kernel, slack)
+    check_psd(add(scale(Fraction(3, 2), kernel), scale(-1, q)))
+
+    # Group the rectangle basis and the infinitesimal local rotations by XOR grade.
+    rectangles = [[] for _ in range(8)]
+    for (i, k), (j, l) in product(pairs, repeat=2):
+        a, b, c, d = 5*i+j, 5*k+l, 5*i+l, 5*k+j
+        rectangle = [[Fraction(0)] * size for _ in cells]
+        rectangle[a][b] = rectangle[b][a] = Fraction(1, 2)
+        rectangle[c][d] = rectangle[d][c] = -Fraction(1, 2)
+        rectangles[i ^ k ^ j ^ l].append(rectangle)
+    orbit = [[] for _ in range(8)]
+    for side, (first, second) in product(range(2), pairs):
+        skew = [[0] * size for _ in cells]
+        for index, (i, j) in enumerate(cells):
+            coordinate = (i, j)[side]
+            if coordinate in (first, second):
+                other = second if coordinate == first else first
+                column = 5*other+j if side == 0 else 5*i+other
+                skew[index][column] = 1 if coordinate == first else -1
+        product_with_anchor = multiply(skew, anchor)
+        orbit[first ^ second].append(flatten(add(product_with_anchor, transpose(product_with_anchor))))
+
+    # The rows of the factor divided by their squared norms give the square root
+    # factor for the pseudoinverse. All traces then stay rational.
+    inverse_factor = tuple(
+        tuple(Fraction(entry, width) for entry in row)
+        for row, width in zip(factor, widths, strict=True)
+    )
+    tangent_dimensions = []
+    orbit_ranks = []
+    for grade, grade_rectangles in enumerate(rectangles):
+        basis = tuple(map(flatten, grade_rectangles))
+        dimension = len(basis)
+        unit = identity(dimension)
+        assert multiply(basis, transpose(basis)) == unit
+        compressed = tuple(flatten(multiply(multiply(kernel, r), kernel))
+                           for r in grade_rectangles)
+        compression_form = multiply(compressed, transpose(compressed))
+        inverse_images = tuple(multiply(inverse_factor, r) for r in grade_rectangles)
+        images = tuple(map(flatten, inverse_images))
+        q_images = tuple(flatten(multiply(image, q)) for image in inverse_images)
+        curvature = add(multiply(q_images, transpose(images)), scale(-bound, unit))
+
+        tangent = nullspace(compression_form, dimension)
+        orbit_coordinates = multiply(orbit[grade], transpose(basis))
+        assert multiply(orbit_coordinates, basis) == tuple(orbit[grade])
+        orbit_normal = nullspace(orbit_coordinates, dimension)
+        orbit_rank = dimension - len(orbit_normal)
+        tangent_normal = nullspace(compression_form + orbit_coordinates, dimension)
+        for direction in orbit_coordinates:
+            assert not any(multiply((direction,), compression_form)[0])
+            if tangent:
+                assert not any(multiply((direction,), multiply(curvature, transpose(tangent)))[0])
+        assert len(tangent_normal) == len(tangent) - orbit_rank
+        tangent_dimensions.append(len(tangent))
+        orbit_ranks.append(orbit_rank)
+
+        normal_gap = Fraction(21, 160)
+        if tangent_normal:
+            gap_form = add(curvature, scale(-normal_gap, unit))
+            assert not any(map(any, multiply(multiply(tangent_normal, gap_form),
+                                             transpose(tangent_normal))))
+        for penalty, margin in ((1, Fraction(3, 40)), (Fraction(7, 10), Fraction(1, 1000))):
+            shifted = add(add(curvature, scale(penalty, compression_form)), scale(-margin, unit))
+            check_psd(shifted, orbit_normal)
+
+    assert tangent_dimensions == [0, 2, 2, 2, 4, 4, 4, 4]
+    assert orbit_ranks == [0, 2, 2, 2, 2, 2, 2, 2]
+    radius = Fraction(1, 4)
+    large_gap = Fraction(3, 40) - bound * radius / 2 - bound**2 * (2*radius + radius**2)
+    assert large_gap == Fraction(919, 25600) > bound**2
+    beta = Fraction(1, 32)
+    assert large_gap >= beta * (1 + radius/2)
+    large_coefficient = bound**3 / (bound + beta)
+    small_deficit = Fraction(1, 140)
+    small_coefficient = Fraction(7, 10) * bound**2
+    small_gap = (Fraction(1, 1000) - bound * small_deficit / 2
+                 - small_coefficient * (2*small_deficit + small_deficit**2))
+    assert small_gap == Fraction(433, 6400000) > 0
+    assert (large_coefficient, small_coefficient) == (Fraction(343, 13200), Fraction(343, 16000))
+
+    # Expand the exact sign chord from the rank-13 witness.
+    quotient_derivative = Fraction(1, 8) + Fraction(64, 4 * 5 * 10**2)
+    sign_chord_coefficient = quotient_derivative / 64
+    assert sign_chord_coefficient == Fraction(157, 64000)
+    print(f"Near-octonion tail certificate tangent rank={sum(tangent_dimensions)} "
+          f"orbit rank={sum(orbit_ranks)} leading={bound} "
+          f"quadratic bounds={large_coefficient},{small_coefficient} "
+          f"sign-chord quadratic term={sign_chord_coefficient}")
+
+
 def verify_five_by_five_four_plane():
     basis = tuple(tuple(int(i == j) for i in range(4)) for j in range(4))
     zero = (0,) * 4
