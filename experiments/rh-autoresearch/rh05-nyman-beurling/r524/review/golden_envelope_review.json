@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "arithmetic": "exact Q(sqrt(5)); no floating-point comparisons",
+  "checks": {
+    "quadratic_approximation": 12629,
+    "fibonacci_error": 17,
+    "shifted_blocks": 1261,
+    "greedy_prefix": 2048,
+    "weighted_prefix": 2048,
+    "rational_envelope": 1152
+  },
+  "total": 19155,
+  "scope": "finite support only; no actual root or physical supplier verified"
+}

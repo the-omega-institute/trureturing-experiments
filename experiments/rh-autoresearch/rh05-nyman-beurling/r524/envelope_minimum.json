@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "arithmetic": "exact Q(sqrt(5))",
+  "checks": {
+    "cap_monotonicity": 32814,
+    "denominator_cost_monotonicity": 32814,
+    "noncoprime_nearest_reduction": 12929,
+    "record_reduction": 57,
+    "infinite_denominator_tail": 57,
+    "exact_envelope_majorizes_actual_sum": 57,
+    "numerator_sensitive_recovery": 57
+  },
+  "total": 78785,
+  "samples": [
+    {
+      "N": 1,
+      "p": 1,
+      "q": 2,
+      "envelope": {
+        "lower_numerator": "23606797749978969640",
+        "upper_numerator": "23606797749978969641",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "23606797749978969640",
+        "upper_numerator": "23606797749978969641",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 8
+    },
+    {
+      "N": 8,
+      "p": 3,
+      "q": 5,
+      "envelope": {
+        "lower_numerator": "78854381999831757127",
+        "upper_numerator": "78854381999831757128",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "16116286761736519032",
+        "upper_numerator": "16116286761736519033",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 64
+    },
+    {
+      "N": 32,
+      "p": 3,
+      "q": 5,
+      "envelope": {
+        "lower_numerator": "136417527999327028509",
+        "upper_numerator": "136417527999327028510",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "13756181477377757150",
+        "upper_numerator": "13756181477377757151",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 256
+    },
+    {
+      "N": 64,
+      "p": 8,
+      "q": 13,
+      "envelope": {
+        "lower_numerator": "170578645742243800608",
+        "upper_numerator": "170578645742243800609",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "13222860631045428013",
+        "upper_numerator": "13222860631045428014",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 512
+    },
+    {
+      "N": 128,
+      "p": 8,
+      "q": 13,
+      "envelope": {
+        "lower_numerator": "198754971582167698897",
+        "upper_numerator": "198754971582167698898",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "10897675326090133227",
+        "upper_numerator": "10897675326090133228",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 1024
+    },
+    {
+      "N": 256,
+      "p": 21,
+      "q": 34,
+      "envelope": {
+        "lower_numerator": "256140014073818071982",
+        "upper_numerator": "256140014073818071983",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "11642613135982872919",
+        "upper_numerator": "11642613135982872920",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 2048
+    },
+    {
+      "N": 512,
+      "p": 21,
+      "q": 34,
+      "envelope": {
+        "lower_numerator": "273817379684987681316",
+        "upper_numerator": "273817379684987681317",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "11825446333393063233",
+        "upper_numerator": "11825446333393063234",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 4096
+    },
+    {
+      "N": 1024,
+      "p": 21,
+      "q": 34,
+      "envelope": {
+        "lower_numerator": "311448539033951320285",
+        "upper_numerator": "311448539033951320286",
+        "denominator": "100000000000000000000"
+      },
+      "actual_D": {
+        "lower_numerator": "11803667273545031164",
+        "upper_numerator": "11803667273545031165",
+        "denominator": "100000000000000000000"
+      },
+      "all_q_greater_than_excluded": 8192
+    }
+  ],
+  "scope": "finite cutoffs with certified all-denominator minima; no actual root"
+}
