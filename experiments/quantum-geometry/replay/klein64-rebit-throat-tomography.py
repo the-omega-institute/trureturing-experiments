@@ -611,6 +611,72 @@ def verify_five_by_five():
             print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
 
 
+def verify_three_factor_cross_energy():
+    identity = tensor(IDENTITY, IDENTITY)
+    zero = scale(0, identity)
+    first_sector = add(identity, scale(-1, tensor(J, J)))
+    u, v = (1, 0, 0, -1), (0, 1, 1, 0)
+    factor = (u, v)
+    assert multiply(tuple(zip(*factor, strict=True)), factor) == first_sector
+    assert multiply(factor, tuple(zip(*factor, strict=True))) == scale(2, IDENTITY)
+    verify_projector(scale(Fraction(1, 2), first_sector))
+    skew = tuple(tuple(Fraction(u[i]*v[j] - v[i]*u[j], 2) for j in range(4))
+                 for i in range(4))
+    assert tuple(zip(*skew, strict=True)) == scale(-1, skew)
+
+    def blocks(top_left, top_right, bottom_left, bottom_right):
+        return (tuple(a + b for a, b in zip(top_left, top_right, strict=True))
+                + tuple(a + b for a, b in zip(bottom_left, bottom_right, strict=True)))
+
+    # Group the two copies by the measured control and the joint spectator.
+    exchange = ((0, 0, 0, 0), (0, 0, Fraction(1, 2), 0),
+                (0, Fraction(1, 2), 0, 0), (0, 0, 0, 0))
+    spectator_pairs = tuple(product(range(4), repeat=2))
+    swap = tuple(tuple(int(pair == other[::-1]) for other in spectator_pairs)
+                 for pair in spectator_pairs)
+    grouped_observable = tensor(exchange, swap)
+    order = tuple((2*a + b)*16 + 4*i + j
+                  for a, i, b, j in product(range(2), range(4), range(2), range(4)))
+    observable = tuple(tuple(grouped_observable[i][j] for j in order) for i in order)
+    vertical = tensor(Z, identity)
+    mixed = scale(Fraction(1, 8), tensor(IDENTITY, identity))
+    baseline_energy = trace(identity)
+    cap = trace(multiply(first_sector, first_sector)) - baseline_energy
+    assert baseline_energy == cap == 4
+
+    for label, cross, schur_scale, raw_energy, readouts in (
+        ("zero cross block", zero, 1, 0, (Fraction(1, 3), Fraction(1, 9))),
+        ("skew cross block", skew, Fraction(1, 2), 2, (Fraction(1, 4), Fraction(1, 10))),
+    ):
+        cross_transpose = tuple(zip(*cross, strict=True))
+        schur = add(first_sector, scale(-1, multiply(cross, cross_transpose)))
+        assert schur == scale(schur_scale, first_sector)
+        # The Schur complement is a positive multiple of the certified projector.
+        triangular = blocks(identity, cross, zero, identity)
+        raw = blocks(first_sector, cross, cross_transpose, identity)
+        assert raw == multiply(multiply(triangular, blocks(schur, zero, zero, identity)),
+                               tuple(zip(*triangular, strict=True)))
+        assert trace(raw) == 8
+        state = scale(Fraction(1, 8), raw)
+        assert trace(state) == 1
+        moments = 0
+        for factors in product((IDENTITY, X, Z), repeat=3):
+            test = reduce(tensor, factors)
+            assert symmetric_expectation(state, test) == symmetric_expectation(mixed, test)
+            moments += 1
+        assert moments == 27
+        assert sum(value**2 for row in cross for value in row) == raw_energy
+        measured = trace(multiply(observable, tensor(state, state)))
+        assert measured == Fraction(raw_energy, 8**2)
+        for c, expected in zip((Fraction(1), Fraction(1, 2)), readouts, strict=True):
+            z = symmetric_expectation(next_frame(state, c), vertical)
+            refined = c**2 * cap / (2*baseline_energy + c**2 * (cap + 2*raw_energy))
+            assert z == refined == expected
+        print(f"{label} | Schur factor {schur_scale} | flat moments {moments} | "
+              f"raw cross energy {raw_energy} | two-copy expectation {measured}")
+        print(f"  z(c=1)={readouts[0]}  z(c=1/2)={readouts[1]}")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -656,6 +722,8 @@ if __name__ == "__main__":
                          help="replay the sharp real four-by-n purity witnesses")
     replays.add_argument("--five-by-five", action="store_true",
                          help="replay the restricted octonion purity witnesses")
+    replays.add_argument("--three-factor-cross-energy", action="store_true",
+                         help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
     if arguments.output_disk:
         verify_output_disks()
@@ -667,6 +735,8 @@ if __name__ == "__main__":
         verify_four_by_n()
     elif arguments.five_by_five:
         verify_five_by_five()
+    elif arguments.three_factor_cross_energy:
+        verify_three_factor_cross_energy()
     elif arguments.three_level:
         verify_three_level_composition()
     else:
