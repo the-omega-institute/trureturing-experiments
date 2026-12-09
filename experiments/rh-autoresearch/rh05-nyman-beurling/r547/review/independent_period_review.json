@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "assertions": 1838,
+  "counts": {
+    "exact_chi_modulus": 129,
+    "functional_equation": 129,
+    "vertical_sine": 129,
+    "explicit_mellin_tail_positive": 80,
+    "mellin_tail_below_total": 80,
+    "disk_majorant_below_three_halves": 1,
+    "geometric_g_tail": 257,
+    "geometric_primitive_derivative_tail": 257,
+    "divisor_harmonic_square": 200,
+    "harmonic_log_bound": 200,
+    "top_edge_geometric_ratio": 1,
+    "horizontal_reciprocal_height": 101,
+    "vertical_reciprocal_height": 101,
+    "contour_inside_mellin_disk": 101,
+    "complete_Hurwitz_BBLS_control": 8,
+    "g_zero_coefficient": 1,
+    "interior_direct_divisor_tail": 6,
+    "primary_period_identity": 3,
+    "exact_twice_primitive_identity": 1,
+    "signed_primitive_no_gap_amplification": 16,
+    "real_signed_G_cancels_at_w_one": 4,
+    "finite_reciprocal_vertical_integral": 3,
+    "derived_slope_bound_at_rational_cusp": 3,
+    "finite_reciprocal_secant_integral": 9,
+    "truncated_secant_bound": 9,
+    "complete_cusp_lower_bound_support": 9
+  },
+  "examples": [
+    {
+      "N": 1,
+      "delta": "1/100",
+      "truncated_secant": "[0.150291360896949185 +/- 5.79e-19]",
+      "complete_BBLS_center": "[-4.3495087844802787450818355266398956 +/- 3.35e-35]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-5 +/- 8.83e-26]",
+      "error_lower_bound": "[4.499714852499687652 +/- 5.10e-19]",
+      "necessary_log_N": null
+    },
+    {
+      "N": 1,
+      "delta": "1/100000000",
+      "truncated_secant": "[0.170235127380877686 +/- 7.93e-19]",
+      "complete_BBLS_center": "[-18.160019347444552849189784254746081 +/- 1.88e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-17 +/- 8.83e-38]",
+      "error_lower_bound": "[18.330254474825430450 +/- 6.90e-19]",
+      "necessary_log_N": "[-0.4858779260316786966848317 +/- 4.22e-26]"
+    },
+    {
+      "N": 1,
+      "delta": "1/1000000000000000000000000000000",
+      "truncated_secant": "[0.170235147380877636 +/- 7.93e-19]",
+      "complete_BBLS_center": "[-68.816891388313557897585596257802593 +/- 3.80e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-61 +/- 8.83e-82]",
+      "error_lower_bound": "[68.987126535694435534 +/- 3.84e-19]",
+      "necessary_log_N": "[4.665066012110497306634258 +/- 6.66e-26]"
+    },
+    {
+      "N": 4,
+      "delta": "1/100",
+      "truncated_secant": "[-0.078494447284213220 +/- 6.97e-19]",
+      "complete_BBLS_center": "[-4.3495087844802787450818355266398956 +/- 3.35e-35]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-5 +/- 8.83e-26]",
+      "error_lower_bound": "[4.270929044318525247 +/- 3.92e-19]",
+      "necessary_log_N": null
+    },
+    {
+      "N": 4,
+      "delta": "1/100000000",
+      "truncated_secant": "[0.080507383266752512 +/- 3.83e-19]",
+      "complete_BBLS_center": "[-18.160019347444552849189784254746081 +/- 1.88e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-17 +/- 8.83e-38]",
+      "error_lower_bound": "[18.240526730711305276 +/- 4.86e-19]",
+      "necessary_log_N": "[-0.4858779260316786966848317 +/- 4.22e-26]"
+    },
+    {
+      "N": 4,
+      "delta": "1/1000000000000000000000000000000",
+      "truncated_secant": "[0.080507543266751995 +/- 7.14e-19]",
+      "complete_BBLS_center": "[-68.816891388313557897585596257802593 +/- 3.80e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-61 +/- 8.83e-82]",
+      "error_lower_bound": "[68.897398931580309893 +/- 4.64e-19]",
+      "necessary_log_N": "[4.665066012110497306634258 +/- 6.66e-26]"
+    },
+    {
+      "N": 16,
+      "delta": "1/100",
+      "truncated_secant": "[-0.930764600919098111 +/- 4.26e-19]",
+      "complete_BBLS_center": "[-4.3495087844802787450818355266398956 +/- 3.35e-35]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-5 +/- 8.83e-26]",
+      "error_lower_bound": "[3.418658890683640356 +/- 6.64e-19]",
+      "necessary_log_N": null
+    },
+    {
+      "N": 16,
+      "delta": "1/100000000",
+      "truncated_secant": "[0.030073964439342849 +/- 6.47e-19]",
+      "complete_BBLS_center": "[-18.160019347444552849189784254746081 +/- 1.88e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-17 +/- 8.83e-38]",
+      "error_lower_bound": "[18.190093311883895613 +/- 5.44e-19]",
+      "necessary_log_N": "[-0.4858779260316786966848317 +/- 4.22e-26]"
+    },
+    {
+      "N": 16,
+      "delta": "1/1000000000000000000000000000000",
+      "truncated_secant": "[0.030074964439339533 +/- 8.20e-19]",
+      "complete_BBLS_center": "[-68.816891388313557897585596257802593 +/- 3.80e-34]",
+      "complete_BBLS_radius": "[8.5292877540278407817e-61 +/- 8.83e-82]",
+      "error_lower_bound": "[68.846966352752897430 +/- 5.29e-19]",
+      "necessary_log_N": "[4.665066012110497306634258 +/- 6.66e-26]"
+    }
+  ],
+  "elapsed_seconds": 1.5013023340143263,
+  "evidence_scope": "Directed finite arithmetic and source checks; no Lean compilation or physical endpoints."
+}

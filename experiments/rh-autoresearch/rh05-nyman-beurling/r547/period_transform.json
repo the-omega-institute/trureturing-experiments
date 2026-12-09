@@ -1,0 +1,55 @@
+{
+  "kind": "finite directed diagnostics, not Lean or physical endpoints",
+  "assertions": {
+    "published_twentieth_coefficient": 1,
+    "finite_coefficients_below_cauchy_bound": 65,
+    "whole_disk_majorant": 1,
+    "finite_positive_constants": 1,
+    "top_edge_geometric_ratio": 1,
+    "twice_primitive_derivative_tail": 64,
+    "exact_divisor_hyperbola_sum": 250,
+    "harmonic_square_majorant": 250,
+    "logarithmic_derivative_majorant": 250,
+    "explicit_correction_precision_schedule": 6,
+    "fixed_base_primitive_derivative_tail": 48,
+    "exact_conditional_uniform_schedule_cost": 1,
+    "independent_mellin_polynomial_overlap": 4,
+    "mellin_disk_value_majorant": 4,
+    "period_value_at_one": 1,
+    "literal_period_identity": 3,
+    "exact_affine_functional": 23
+  },
+  "total_assertions": 973,
+  "disk_majorant": "[1.2767519942443630187255781504208754 +/- 3.69e-35]",
+  "mellin_fixtures": [
+    {
+      "z": "1.0000000000000000000000000000000000",
+      "g0": "[0.08297110104646 +/- 1.86e-15] + [+/- 1.06e-15]j",
+      "mellin_tail": "[1.0513016699066904332e-15 +/- 1.46e-35]",
+      "quadrature_radius": "[3.0443284832640454967e-25 +/- 1.09e-45]",
+      "taylor_radius": "0"
+    },
+    {
+      "z": "[0.80000000000000000000000000000000000 +/- 3e-40] + [0.10000000000000000000000000000000000 +/- 3e-40]j",
+      "g0": "[0.06750103231391 +/- 5.44e-15] + [0.00792775512082 +/- 2.58e-15]j",
+      "mellin_tail": "[1.0513016699066904332e-15 +/- 1.46e-35]",
+      "quadrature_radius": "[2.5518871861534809472e-25 +/- 8.24e-46]",
+      "taylor_radius": "[1.4702299674954066720e-34 +/- 2.30e-54]"
+    },
+    {
+      "z": "[1.2000000000000000000000000000000000 +/- 3e-39] + [0.20000000000000000000000000000000000 +/- 3e-40]j",
+      "g0": "[0.09820359296978 +/- 6.05e-15] + [0.01461784040235 +/- 3.03e-15]j",
+      "mellin_tail": "[1.0513016699066904332e-15 +/- 1.46e-35]",
+      "quadrature_radius": "[2.4542365560346408227e-25 +/- 3.74e-46]",
+      "taylor_radius": "[7.1306948402843013729e-28 +/- 2.21e-48]"
+    },
+    {
+      "z": "1.0000000000000000000000000000000000 + 0.50000000000000000000000000000000000j",
+      "g0": "[0.08494333836552 +/- 3.87e-15] + [0.03807355789531 +/- 4.60e-15]j",
+      "mellin_tail": "[1.0513016699066904332e-15 +/- 1.46e-35]",
+      "quadrature_radius": "[3.4289404525734279404e-25 +/- 2.89e-45]",
+      "taylor_radius": "[1.6116868971475151565e-11 +/- 1.58e-31]"
+    }
+  ],
+  "reciprocal_cutoff_necessary_condition": "(1+log N)^2 >= (pi/5)*(log(1/delta)-18), for error<=1, delta<=1/2"
+}
