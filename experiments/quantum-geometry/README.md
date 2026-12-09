@@ -578,6 +578,16 @@ For two independently prepared copies of a real rebit, consider a single fixed a
 
 The two inputs with equal populations and coherences $\pm1/4$ then give identical accepted outputs because their two-copy matrices agree on the $00,11$ support. The replay verifies the target square polynomial, giving opposite normalized coherences $\pm2c/(4+c^2)$ for every real $c\ne0$. The obstruction applies to every operation under these hypotheses. At $c=0$ the replay runs the fixed collision instrument on all seven inputs. It accepts with probability $p^2+q^2$ and returns the corresponding normalized squared populations. The claim concerns preparation of a conditional state, while two-copy expectation estimates give measurement statistics. [Formalization request #1859](https://github.com/the-omega-institute/trureturing-requests/issues/1859)
 
+### Local response of a finite-copy preparation operation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --finite-copy-local-response
+~~~
+
+At the pure computational anchor, the accepted operation returns the anchor and succeeds with probability $q>0$. The replay constructs real Kraus families for 120 parameter choices with one or four input copies and three acceptance probabilities. It computes each effect matrix and checks that it is bounded by the identity. It propagates the first-order coefficients of the diagonal path $\operatorname{diag}(1,t)/(1+t)$ and the coherent path proportional to $(|0\rangle+t|1\rangle)(\langle0|+t\langle1|)$ through the accepted operation. Both observed numerators vanish at the anchor, so the conditional slopes divide the corresponding output coefficients by $q$.
+
+The sampled pairs of slopes obey $0\le\ell\le k/q$ and $|z|^2\le\min(k\ell,k/q)$, where $\ell$ is the wrong-label probability slope and $z$ is the off-diagonal slope. The checks include zero leakage, the cases of equality, and the one-copy case with zero remaining capacity. The analytic region for arbitrary $k$ and complex $z$ requires the Cauchy–Schwarz argument and the general Kraus construction. [Registered local response](https://github.com/the-omega-institute/trureturing-requests/issues/1859#issuecomment-7546227182)
+
 ### Real three-by-n purity modulo four
 
 ~~~sh
