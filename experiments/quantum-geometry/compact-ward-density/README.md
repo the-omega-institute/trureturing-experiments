@@ -895,3 +895,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Free radial scalar collision](radial-scalar-ward-packet.md) generates the compact Ward coefficient with finite-energy matter fields and a local dynamical frame. It gives a signed two-pulse exterior tide with a zero interval between the pulses.
 
 [Compensated scalar rotation](compensated-scalar-rotation.md) moves branch dependence to a causal finite-energy pointer. Including its stress gives a common scalar kinetic tensor and an independently calibrated Ward readout.
+
+[Coherent scalar pointer write](coherent-scalar-pointer-write.md) starts from a common quantum state, computes the smeared sine response, and gives the optimal joint guessing rate when the same pointer must retain that response.
