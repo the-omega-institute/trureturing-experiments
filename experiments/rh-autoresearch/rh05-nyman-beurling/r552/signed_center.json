@@ -1,0 +1,62 @@
+{
+  "kind": "directed complete original-coordinate finite center; no Lean or physical endpoint certificate",
+  "precision_bits": 12288,
+  "source_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "r551_error_source_sha256": "72a626f57737e7a943d981a9da04e19df9f4a82a15e2ace09ef122e5aed860ef",
+  "complete_E_occurrences": 22074,
+  "components": [
+    {
+      "component": "unshared_height1",
+      "pairs": 2716,
+      "normalized_value": "[5.72810836396585738960163389567371773901642704849952593523470e+2635 +/- 2.18e+2575]"
+    },
+    {
+      "component": "unshared_height2",
+      "pairs": 2789,
+      "normalized_value": "[-5.26967524288187316920144791732454222727575175433522259747041e+2635 +/- 2.07e+2575]"
+    },
+    {
+      "component": "shared_tau",
+      "normalized_value": "[-3.23347048356856752244163479181283366837965471083625051211984e+2635 +/- 5.31e+2574]"
+    },
+    {
+      "component": "shared_d",
+      "normalized_value": "[2.77457938733864525586722285344532731197190581497947534284930e+2635 +/- 3.27e+2575]"
+    }
+  ],
+  "E_rest": "[-4.57975145938046174225960018330844667073601692471831506258028e+2631 +/- 2.62e+2571]",
+  "D_log": "[2.84604804843346780605893931605318338912612323408924160660460e-5 +/- 3.60e-65]",
+  "D_tail": "[-0.00211591934063219168486690176520454939850748969250970755979337 +/- 4.28e-63]",
+  "complete_center": "[-4.57975145938046174225960018330844667073601692471831506258028e+2631 +/- 2.62e+2571]",
+  "absolute_arithmetic_radius": "[5.982274466505271867696179e-1062 +/- 2.41e-1087]",
+  "inherited_complete_analytic_error": "[2.9081407546600017219143654479515552 +/- 7.34e-35]",
+  "complete_written_fixture_determinant_enclosure": "[-4.57975145938046174225960018330844667073601692471831506258028e+2631 +/- 2.62e+2571]",
+  "positive_fixture_determinant": false,
+  "negative_fixture_determinant": true,
+  "physical_endpoint_containment": false,
+  "original_root_uniqueness": false,
+  "assertions": {
+    "positive_exact_log_ratio": 8439,
+    "stable_E_pair_identity": 168,
+    "exact_log_ratio_divided_by_gap": 8,
+    "stable_full_anchor_log_identity": 7,
+    "original_modular_inverse": 4,
+    "complete_euclidean_termination": 4,
+    "complete_original_suffix": 4,
+    "original_suffix_parity": 4,
+    "all_22080_original_prefix_occurrences": 1,
+    "exact_common_source_count": 2,
+    "common_original_signs": 2,
+    "all_nonhead_unshared_terms_paired": 2,
+    "unchanged_unshared_pair_counts": 2,
+    "exact_opposite_pair_sign": 5505,
+    "all_shared_terms_paired": 1,
+    "exact_shared_opposite_sign": 2766,
+    "all_22074_remaining_E_occurrences_once": 1,
+    "finite_complete_signed_center": 1,
+    "small_absolute_center_arithmetic_radius": 1,
+    "inherited_complete_analytic_error": 1
+  },
+  "total_assertions": 16923,
+  "runtime_seconds": 160.181
+}

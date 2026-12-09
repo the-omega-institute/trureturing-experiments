@@ -1,0 +1,23 @@
+{
+  "kind": "independent directed curvature enclosure; no Lean or physical endpoint certificate",
+  "source_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "precision_bits": 512,
+  "D_log_curvature_enclosure": "[2.84604804843346780605893931605318338912612323408924160660459640107614691381298567817884052e-5 +/- 4.65e-95]",
+  "internal_arithmetic_radius": "[8.80196264053974685517730845360e-157 +/- 1.59e-187]",
+  "positive_scale_A_u_s_minus_u": "[4.42494151565768930295986514055553747261530880337612212153891974807894810941777331236075007e-5 +/- 4.59e-96]",
+  "stable_Theta": "[0.0004995004995004995004995004995004995004995004995004995004995004995004995 +/- 5.01e-76]",
+  "curvature_formula": "F(C)=-2*t*sinh(t), C=cosh(t), t<0; F_second=2*(t-cosh(t)*sinh(t))/sinh(t)^3",
+  "exact_scale_formula": "A*u*(s-u)=Theta*(1-x0*x1)*(1-x0*x2)*(1-x1*x2)/(4*x0*x1*x2)",
+  "assertions": {
+    "exact_positive_scale_identity": 175,
+    "exact_c_coordinate_affine_weight": 175,
+    "strictly_negative_curvature": 50,
+    "finite_divided_difference_enclosure_control": 49,
+    "finite_stable_scale_control": 49,
+    "positive_original_log_block": 1,
+    "small_original_log_block_radius": 1
+  },
+  "total_assertions": 500,
+  "producer_source_read": false,
+  "producer_result_read": false
+}

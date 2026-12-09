@@ -1,0 +1,40 @@
+{
+  "kind": "independent literal directed finite computation; no Lean or endpoint certificate",
+  "source_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "precision_bits": 50000,
+  "prefix_occurrences": 22080,
+  "removed_complete_head_occurrences": 6,
+  "remaining_E_occurrences": 22074,
+  "E_rest": "[-4.57975145938046174225960018330844667073601692471831506258027738247122844451866949228194462e+2631 +/- 4.04e+2541]",
+  "D_log": "[2.84604804843346780605893931605318338912612323408924160660459640107614691381298567817884052e-5 +/- 4.65e-95]",
+  "D_tail": "[-0.00211591934063219168486690176520454939850748969250970755979337427206070936730214638116784142 +/- 3.47e-93]",
+  "full_signed_center": "[-4.57975145938046174225960018330844667073601692471831506258027738247122844451866949228194462e+2631 +/- 4.04e+2541]",
+  "full_signed_center_internal_radius": "[4.60749205049425704662641016925e-1659 +/- 2.28e-1689]",
+  "direct_Theta": "[0.0004995004995004995004995004995004995004995004995004995004995004995004995 +/- 5.01e-76]",
+  "direct_us": "[1.00000000000000000000000000000 +/- 3e-35]",
+  "all_four_signed_E_rest_branches": [
+    "[-1.7850340352971088178587901182229023611187461029540e+10752 +/- 3.40e+10702]",
+    "[1.7850340352971088178587901182229023611187461029540e+10752 +/- 3.40e+10702]",
+    "[1.7850340352971088178587901182229023611187461029540e+10752 +/- 3.40e+10702]",
+    "[-1.7850340352971088178587901182229023611187461029540e+10752 +/- 3.40e+10702]"
+  ],
+  "removed_E_heads_before_complete_g_cancellation": "[-2.8641551117166882190362929014970739315763350414668e+5268 +/- 1.12e+5217]",
+  "assertions": {
+    "direct_ordered_height_differences": 1,
+    "direct_relative_weight": 1,
+    "literal_inverse": 4,
+    "literal_termination": 4,
+    "retained_suffix": 4,
+    "retained_parity": 4,
+    "literal_prefix_coprime_range": 22080,
+    "complete_original_source_accounting": 1,
+    "direct_positive_anchor_coefficient": 1,
+    "finite_literal_center": 1,
+    "small_literal_normalized_arithmetic_radius": 1,
+    "exact_stable_pair_identity_control": 208
+  },
+  "total_assertions": 22310,
+  "producer_source_read": false,
+  "producer_result_read": false,
+  "physical_endpoint_containment": false
+}
