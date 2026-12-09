@@ -889,3 +889,5 @@ The [exact phase-arc residual replay](phase-arc-exact-residual.md) gives the ful
 The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the sharp calibrated band for a sequence of exponential complex returns. It constructs finite spectra at the boundary and checks separation with finite amplitude errors.
 
 [Paired finite-radius polarization calibration](paired-tidal-polarizations.md) gives the simultaneous cross and plus tide, its common causal source completion, and the covariance allowance for record-linked angular error.
+
+[Local curvature interaction](ward-curvature-coupling.md) derives this stress from an electric and magnetic Weyl coupling at linear order. It gives an exactly silent exterior control for compact Ricci couplings and checks a restriction on interpreting the pulse as a canonical scalar.
