@@ -1,0 +1,46 @@
+{
+  "supporting_assertions": 1391,
+  "s_box_exact": [
+    "21618869703616786/114190565148191607",
+    "43237739407233574/228381130296383213"
+  ],
+  "s_box_ball": "[0.18932273148452104 +/- 8.43e-18]",
+  "kernel_negative_mass": "28/27",
+  "kernel_positive_mass": "1/27",
+  "kernel_total_variation": "29/27",
+  "smooth_correction_derivative": "[-0.01932233309434288 +/- 6.26e-18]",
+  "complete_J_derivative_budget": "[0.16992154344115862 +/- 4.40e-18]",
+  "full_B_derivative_absolute_cap": "19/100",
+  "endpoint_source_secant_debit": "[1.039390024503573956851812289492861509336702393992559387985437583994121851835 +/- 4.35e-76]",
+  "weighted_smooth_derivative": "[-2.270012651183901 +/- 2.48e-16]",
+  "weighted_complete_J_derivative_budget": "[2.5948335411755236 +/- 8.65e-17]",
+  "weighted_full_C_derivative_cap": "973/200",
+  "two_root_force_debit_cap": "8",
+  "terminal_interior_rational_cusp": "1388436926/7333704279",
+  "cusp_canonical_cf": [
+    0,
+    5,
+    3,
+    1,
+    1,
+    4,
+    1,
+    9,
+    4,
+    4,
+    2,
+    2,
+    2,
+    98,
+    1,
+    38,
+    1,
+    3
+  ],
+  "limitations": [
+    "Conditional on inherited literal-source and complete reciprocity suppliers.",
+    "Rational fixtures check exact algebra and do not realize original roots.",
+    "Finite C1 corrections supply no independent signed terminal-source estimate.",
+    "No Lean/kernel verification or uniqueness result is claimed."
+  ]
+}
