@@ -1,0 +1,1782 @@
+{
+  "scope": "finite supporting checks; no Lean or physical-root acceptance",
+  "source_sha256": "da40e91373de66237a5a5b265dcb01bd4aa06913f2e5d8951d0187841fd3b2e8",
+  "assertions": {
+    "absolute_second_order_bound": 46,
+    "actual_cutoff_defect": 27897,
+    "actual_gauss_domain": 27897,
+    "actual_gauss_equals_affine": 9299,
+    "actual_prefix_digits": 9299,
+    "actual_weight_at_left": 46,
+    "alternating_curvature_sign": 792,
+    "center_drift_normalization": 46,
+    "center_second_moment_comparison": 46,
+    "center_tangent_second_order_bound": 46,
+    "center_transport_mean_bound": 46,
+    "continuant_slope": 9846,
+    "curvature_increases_on_cylinder": 792,
+    "denominator_sum": 88,
+    "depth_free_curvature_bound": 792,
+    "depth_free_rational_center_bound": 46,
+    "exact_center_curvature_lower_bound": 46,
+    "exact_left_curvature_upper_bound": 46,
+    "exact_scale_equals_mean_center_distance": 46,
+    "geometric_log_not_terminal_log_one": 1,
+    "increasing_curvatures": 792,
+    "independent_first_derivative_forms": 792,
+    "integer_rational_residuals": 88,
+    "literal_ceiling": 88,
+    "mean_between_monotone_endpoints": 88,
+    "midpoint_error_constant": 88,
+    "midpoint_parity": 88,
+    "odd_physical_center_gap": 46,
+    "one_sided_center_tangent_remainder": 46,
+    "original_band_second_order_multiplier": 1,
+    "original_band_symbolic_multiplier": 1,
+    "positive_actual_gap": 88,
+    "positive_affine_prefix": 88,
+    "rational_center_upper_bound": 46,
+    "rational_last_weight": 88,
+    "same_cutoff_reaches_prefix": 27897,
+    "shortened_slope_differs_by_q": 22,
+    "shortened_value_agrees": 22,
+    "simplified_transport_identity": 46,
+    "small_cutoff_saturates_before_j": 1,
+    "strict_prefix_monotonicity": 792,
+    "third_derivative_algebra": 792,
+    "trapezoid_error_constant": 88,
+    "trapezoid_parity": 88,
+    "unchanged_physical_input": 1,
+    "unimodular_determinant": 9846,
+    "width_free_normalized_remainder": 46
+  },
+  "total_assertions": 129232,
+  "fixtures": [
+    {
+      "digits": [
+        32
+      ],
+      "q": "32",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        32
+      ],
+      "q": "32",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        33
+      ],
+      "q": "33",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        33
+      ],
+      "q": "33",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        32,
+        1
+      ],
+      "q": "33",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        32,
+        1
+      ],
+      "q": "33",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        1,
+        32
+      ],
+      "q": "65",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        1,
+        32
+      ],
+      "q": "65",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        5,
+        6,
+        9,
+        7
+      ],
+      "q": "2019",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        5,
+        6,
+        9,
+        7
+      ],
+      "q": "2019",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        4,
+        6,
+        2
+      ],
+      "q": "229",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        4,
+        6,
+        2
+      ],
+      "q": "229",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        7,
+        2,
+        6,
+        2
+      ],
+      "q": "237",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        7,
+        2,
+        6,
+        2
+      ],
+      "q": "237",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        8,
+        6,
+        9,
+        1
+      ],
+      "q": "559",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        8,
+        6,
+        9,
+        1
+      ],
+      "q": "559",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        9,
+        4,
+        5,
+        1,
+        7
+      ],
+      "q": "12873",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        9,
+        4,
+        5,
+        1,
+        7
+      ],
+      "q": "12873",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        6,
+        4,
+        3,
+        6,
+        2
+      ],
+      "q": "7898",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        6,
+        4,
+        3,
+        6,
+        2
+      ],
+      "q": "7898",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        5,
+        7,
+        9,
+        3,
+        6,
+        4,
+        2
+      ],
+      "q": "60249",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        5,
+        7,
+        9,
+        3,
+        6,
+        4,
+        2
+      ],
+      "q": "60249",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        1,
+        7,
+        6,
+        2,
+        1,
+        7
+      ],
+      "q": "10573",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        1,
+        7,
+        6,
+        2,
+        1,
+        7
+      ],
+      "q": "10573",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        9,
+        6,
+        2,
+        1,
+        8,
+        4,
+        6,
+        2
+      ],
+      "q": "83856",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        9,
+        6,
+        2,
+        1,
+        8,
+        4,
+        6,
+        2
+      ],
+      "q": "83856",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        4,
+        6,
+        4,
+        4,
+        8,
+        3,
+        1
+      ],
+      "q": "63474",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        4,
+        6,
+        4,
+        4,
+        8,
+        3,
+        1
+      ],
+      "q": "63474",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        6,
+        6,
+        8,
+        1,
+        1,
+        6,
+        5,
+        5,
+        1
+      ],
+      "q": "133581",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        6,
+        6,
+        8,
+        1,
+        1,
+        6,
+        5,
+        5,
+        1
+      ],
+      "q": "133581",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        9,
+        4,
+        5,
+        9,
+        8,
+        8,
+        6,
+        7
+      ],
+      "q": "36617603",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        9,
+        4,
+        5,
+        9,
+        8,
+        8,
+        6,
+        7
+      ],
+      "q": "36617603",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        3,
+        9,
+        4,
+        4,
+        2,
+        7,
+        2,
+        1,
+        6,
+        7
+      ],
+      "q": "1216425",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        3,
+        9,
+        4,
+        4,
+        2,
+        7,
+        2,
+        1,
+        6,
+        7
+      ],
+      "q": "1216425",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        2,
+        1,
+        9,
+        3,
+        6,
+        1,
+        2,
+        3,
+        1
+      ],
+      "q": "35655",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        2,
+        1,
+        9,
+        3,
+        6,
+        1,
+        2,
+        3,
+        1
+      ],
+      "q": "35655",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        3,
+        4,
+        6,
+        8,
+        6,
+        1,
+        9,
+        1,
+        4,
+        1
+      ],
+      "q": "2509653",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        3,
+        4,
+        6,
+        8,
+        6,
+        1,
+        9,
+        1,
+        4,
+        1
+      ],
+      "q": "2509653",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        6,
+        9,
+        1,
+        4,
+        9,
+        1,
+        9,
+        5,
+        8,
+        2,
+        7
+      ],
+      "q": "20024627",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        6,
+        9,
+        1,
+        4,
+        9,
+        1,
+        9,
+        5,
+        8,
+        2,
+        7
+      ],
+      "q": "20024627",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        5,
+        8,
+        2,
+        1,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        9,
+        7
+      ],
+      "q": "656034177",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        5,
+        8,
+        2,
+        1,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        9,
+        7
+      ],
+      "q": "656034177",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        3,
+        2,
+        6,
+        8,
+        4,
+        2,
+        9,
+        8,
+        8,
+        5,
+        5,
+        1
+      ],
+      "q": "66980972",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        3,
+        2,
+        6,
+        8,
+        4,
+        2,
+        9,
+        8,
+        8,
+        5,
+        5,
+        1
+      ],
+      "q": "66980972",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        1,
+        4,
+        7,
+        5,
+        9,
+        4,
+        8,
+        7,
+        8,
+        2,
+        4,
+        1
+      ],
+      "q": "341559885",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        1,
+        4,
+        7,
+        5,
+        9,
+        4,
+        8,
+        7,
+        8,
+        2,
+        4,
+        1
+      ],
+      "q": "341559885",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        2,
+        9,
+        8,
+        2,
+        5,
+        1,
+        3,
+        3,
+        8,
+        1,
+        6,
+        6,
+        1
+      ],
+      "q": "12158311",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        2,
+        9,
+        8,
+        2,
+        5,
+        1,
+        3,
+        3,
+        8,
+        1,
+        6,
+        6,
+        1
+      ],
+      "q": "12158311",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        2,
+        1,
+        8,
+        8,
+        8,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        3,
+        6,
+        1
+      ],
+      "q": "961305297",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        2,
+        1,
+        8,
+        8,
+        8,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        3,
+        6,
+        1
+      ],
+      "q": "961305297",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        3,
+        4,
+        2,
+        7,
+        7,
+        2,
+        1,
+        5,
+        2,
+        3,
+        6,
+        7,
+        8,
+        2
+      ],
+      "q": "161016049",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        3,
+        4,
+        2,
+        7,
+        7,
+        2,
+        1,
+        5,
+        2,
+        3,
+        6,
+        7,
+        8,
+        2
+      ],
+      "q": "161016049",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        7,
+        5,
+        3,
+        4,
+        6,
+        8,
+        2,
+        7,
+        1,
+        4,
+        3,
+        8,
+        6,
+        1
+      ],
+      "q": "3418172527",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        7,
+        5,
+        3,
+        4,
+        6,
+        8,
+        2,
+        7,
+        1,
+        4,
+        3,
+        8,
+        6,
+        1
+      ],
+      "q": "3418172527",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        6,
+        2,
+        5,
+        2,
+        6,
+        3,
+        6,
+        9,
+        4,
+        5,
+        5,
+        7,
+        4,
+        1
+      ],
+      "q": "5403805759",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        6,
+        2,
+        5,
+        2,
+        6,
+        3,
+        6,
+        9,
+        4,
+        5,
+        5,
+        7,
+        4,
+        1
+      ],
+      "q": "5403805759",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        5,
+        9,
+        6,
+        8,
+        9,
+        9,
+        1,
+        3,
+        5,
+        8,
+        8,
+        5,
+        8,
+        5,
+        1,
+        1
+      ],
+      "q": "136236036127",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        5,
+        9,
+        6,
+        8,
+        9,
+        9,
+        1,
+        3,
+        5,
+        8,
+        8,
+        5,
+        8,
+        5,
+        1,
+        1
+      ],
+      "q": "136236036127",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        8,
+        4,
+        3,
+        4,
+        9,
+        5,
+        2,
+        8,
+        4,
+        4,
+        4,
+        6,
+        2,
+        7,
+        1
+      ],
+      "q": "14037902555",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        8,
+        4,
+        3,
+        4,
+        9,
+        5,
+        2,
+        8,
+        4,
+        4,
+        4,
+        6,
+        2,
+        7,
+        1
+      ],
+      "q": "14037902555",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        3,
+        6,
+        3,
+        7,
+        4,
+        3,
+        7,
+        8,
+        8,
+        2,
+        6,
+        3,
+        9,
+        8,
+        8,
+        2,
+        1
+      ],
+      "q": "236179270013",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        3,
+        6,
+        3,
+        7,
+        4,
+        3,
+        7,
+        8,
+        8,
+        2,
+        6,
+        3,
+        9,
+        8,
+        8,
+        2,
+        1
+      ],
+      "q": "236179270013",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        3,
+        3,
+        4,
+        6,
+        5,
+        3,
+        6,
+        6,
+        1,
+        5,
+        7,
+        7,
+        8,
+        6,
+        3,
+        1
+      ],
+      "q": "90741859720",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        3,
+        3,
+        4,
+        6,
+        5,
+        3,
+        6,
+        6,
+        1,
+        5,
+        7,
+        7,
+        8,
+        6,
+        3,
+        1
+      ],
+      "q": "90741859720",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        5,
+        2,
+        9,
+        1,
+        8,
+        6,
+        6,
+        5,
+        9,
+        4,
+        4,
+        5,
+        7,
+        9,
+        4,
+        7,
+        7,
+        1
+      ],
+      "q": "2660699521399",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        5,
+        2,
+        9,
+        1,
+        8,
+        6,
+        6,
+        5,
+        9,
+        4,
+        4,
+        5,
+        7,
+        9,
+        4,
+        7,
+        7,
+        1
+      ],
+      "q": "2660699521399",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        9,
+        5,
+        7,
+        6,
+        3,
+        8,
+        9,
+        4,
+        3,
+        3,
+        2,
+        8,
+        8,
+        2,
+        9,
+        8,
+        7,
+        1
+      ],
+      "q": "4486736642372",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        9,
+        5,
+        7,
+        6,
+        3,
+        8,
+        9,
+        4,
+        3,
+        3,
+        2,
+        8,
+        8,
+        2,
+        9,
+        8,
+        7,
+        1
+      ],
+      "q": "4486736642372",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        1,
+        3,
+        5,
+        3,
+        2,
+        5,
+        1,
+        6,
+        9,
+        8,
+        2,
+        1,
+        5,
+        8,
+        7,
+        8,
+        8,
+        7
+      ],
+      "q": "433739700715",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        1,
+        3,
+        5,
+        3,
+        2,
+        5,
+        1,
+        6,
+        9,
+        8,
+        2,
+        1,
+        5,
+        8,
+        7,
+        8,
+        8,
+        7
+      ],
+      "q": "433739700715",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        6,
+        6,
+        9,
+        6,
+        7,
+        2,
+        6,
+        9,
+        1,
+        6,
+        3,
+        1,
+        6,
+        3,
+        7,
+        7,
+        3,
+        1
+      ],
+      "q": "1141827739082",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        6,
+        6,
+        9,
+        6,
+        7,
+        2,
+        6,
+        9,
+        1,
+        6,
+        3,
+        1,
+        6,
+        3,
+        7,
+        7,
+        3,
+        1
+      ],
+      "q": "1141827739082",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        1,
+        4,
+        9,
+        3,
+        2,
+        5,
+        9,
+        6,
+        8,
+        2,
+        5,
+        9,
+        1,
+        3,
+        3,
+        6,
+        9,
+        3,
+        1
+      ],
+      "q": "2592771958939",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        1,
+        4,
+        9,
+        3,
+        2,
+        5,
+        9,
+        6,
+        8,
+        2,
+        5,
+        9,
+        1,
+        3,
+        3,
+        6,
+        9,
+        3,
+        1
+      ],
+      "q": "2592771958939",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        8,
+        4,
+        8,
+        7,
+        5,
+        5,
+        6,
+        9,
+        6,
+        1,
+        3,
+        1,
+        5,
+        9,
+        5,
+        9,
+        4,
+        6,
+        1
+      ],
+      "q": "8446829522402",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        8,
+        4,
+        8,
+        7,
+        5,
+        5,
+        6,
+        9,
+        6,
+        1,
+        3,
+        1,
+        5,
+        9,
+        5,
+        9,
+        4,
+        6,
+        1
+      ],
+      "q": "8446829522402",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        7,
+        2,
+        3,
+        6,
+        7,
+        4,
+        5,
+        4,
+        3,
+        6,
+        5,
+        5,
+        7,
+        7,
+        8,
+        5,
+        1,
+        8,
+        3,
+        1,
+        2
+      ],
+      "q": "29883363265063",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        7,
+        2,
+        3,
+        6,
+        7,
+        4,
+        5,
+        4,
+        3,
+        6,
+        5,
+        5,
+        7,
+        7,
+        8,
+        5,
+        1,
+        8,
+        3,
+        1,
+        2
+      ],
+      "q": "29883363265063",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        2,
+        8,
+        1,
+        4,
+        5,
+        8,
+        1,
+        8,
+        6,
+        7,
+        3,
+        6,
+        3,
+        4,
+        2,
+        4,
+        4,
+        9,
+        1,
+        5,
+        2
+      ],
+      "q": "2575077517580",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        2,
+        8,
+        1,
+        4,
+        5,
+        8,
+        1,
+        8,
+        6,
+        7,
+        3,
+        6,
+        3,
+        4,
+        2,
+        4,
+        4,
+        9,
+        1,
+        5,
+        2
+      ],
+      "q": "2575077517580",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        4,
+        8,
+        1,
+        1,
+        6,
+        5,
+        8,
+        4,
+        5,
+        5,
+        8,
+        3,
+        5,
+        4,
+        1,
+        4,
+        2,
+        7,
+        2,
+        7,
+        3,
+        1
+      ],
+      "q": "7965770502290",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        4,
+        8,
+        1,
+        1,
+        6,
+        5,
+        8,
+        4,
+        5,
+        5,
+        8,
+        3,
+        5,
+        4,
+        1,
+        4,
+        2,
+        7,
+        2,
+        7,
+        3,
+        1
+      ],
+      "q": "7965770502290",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        8,
+        2,
+        9,
+        4,
+        3,
+        9,
+        4,
+        9,
+        3,
+        6,
+        3,
+        6,
+        3,
+        9,
+        2,
+        7,
+        7,
+        9,
+        4,
+        5,
+        5,
+        1
+      ],
+      "q": "1197294834768524",
+      "parity": 0,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        8,
+        2,
+        9,
+        4,
+        3,
+        9,
+        4,
+        9,
+        3,
+        6,
+        3,
+        6,
+        3,
+        9,
+        2,
+        7,
+        7,
+        9,
+        4,
+        5,
+        5,
+        1
+      ],
+      "q": "1197294834768524",
+      "parity": 0,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        9,
+        6,
+        3,
+        9,
+        4,
+        7,
+        2,
+        8,
+        4,
+        8,
+        8,
+        9,
+        5,
+        9,
+        9,
+        3,
+        8,
+        1,
+        8,
+        5,
+        4,
+        7,
+        1
+      ],
+      "q": "42812212710947731",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        9,
+        6,
+        3,
+        9,
+        4,
+        7,
+        2,
+        8,
+        4,
+        8,
+        8,
+        9,
+        5,
+        9,
+        9,
+        3,
+        8,
+        1,
+        8,
+        5,
+        4,
+        7,
+        1
+      ],
+      "q": "42812212710947731",
+      "parity": 1,
+      "endpoint_extension": true
+    },
+    {
+      "digits": [
+        1,
+        3,
+        2,
+        7,
+        1,
+        3,
+        3,
+        1,
+        4,
+        9,
+        5,
+        7,
+        8,
+        5,
+        1,
+        5,
+        6,
+        1,
+        8,
+        2,
+        5,
+        4,
+        7
+      ],
+      "q": "13113053112571",
+      "parity": 1,
+      "endpoint_extension": false
+    },
+    {
+      "digits": [
+        1,
+        3,
+        2,
+        7,
+        1,
+        3,
+        3,
+        1,
+        4,
+        9,
+        5,
+        7,
+        8,
+        5,
+        1,
+        5,
+        6,
+        1,
+        8,
+        2,
+        5,
+        4,
+        7
+      ],
+      "q": "13113053112571",
+      "parity": 1,
+      "endpoint_extension": true
+    }
+  ],
+  "physical": {
+    "r569_result_sha256": "a4ec458dae6565d4cbbf8ca27e132d9b026b994ce1ce36a26c5fd2d511012734",
+    "inputs_sha256": {
+      "r564/parity_cutoff.json": "dfb7ce10c0ed5145dc41ef18f104cb5d0e6e73c6d52935d10b80ed2b3a45ee4d",
+      "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+      "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+      "r519/anchor_exclusion.json": "9303cbada98235a6e83b4ab4918e1d0949378e01ee1a6ea80848611a73bcbe29",
+      "r560/finite_wilton.json": "800046ec5444df0ddee3ff3afeacfa12368cfd6644983a8dacf792479c5e4404",
+      "r563/denominator_discrepancy.json": "a87967742d10150259ce6afbea0e8655325e9cfd14cb6608bf093c64b8ecf722"
+    },
+    "qmin": "2342862584645599190260046449368907999386575129620779573918640730228074596398173613016934676834945327552790992809845044534163769367084503930258354318554823789011753790935182255019717363642352170608666990921184813534148109487079193443883805471140680781139766244935330586786987859805747850530291394357359465710836279168694530583829036971976359805720657866366910644199576748734305698802476508027649106938073369501392735589489957248584994901828387880308016233337098237138980021964905402893459807649262749491814836141386976906817501895739833261718758486840098341202628826989289189542397515438031887969041283121329044034436808060947988233737127625795841047542563249859753355947019341343728020793571534710976967902211743748238504451886075124189264400616267168115104739128850302244632137704685823056697231476121669306926077191836414063525303155609227203770919997722689807496841907265566245087792720446232457036312598231003245747204323193106685070771208519722129771391107014104360385610357612750841052823848248463967450902627103009098390500365709178291128661678797902327356413499660257111239898516526605443047571778604195852140927052842457095977701095958654198501467144709056087672704413005002223875567775887237018170125765031885031667850929052125620665110124879714098626659732848205955863919640736019874175301180253580606650960201043124843638627748851950823979851504146889463842619305026635253548500692661493349848171116352349554178971",
+    "prefix_error_multiplier": "[1.4025985890862226293297343399714732055178288270410776927210620414312742781702439887816271754977e-1422 +/- 4.30e-1517]",
+    "affine_remainder_multiplier": "[2.2675252209909753518151679326084670439525686640738961688387454446669642887139619489938020144462e-1426 +/- 3.43e-1521]",
+    "normalized_remainder_multiplier": "289/512",
+    "meaning": "multiply by exp(-Tsharp); original phases and root existence unverified"
+  }
+}
