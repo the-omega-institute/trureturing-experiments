@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "verification": "exact finite arithmetic; no Lean or analytic-realization verification",
+  "counts": {
+    "zero_mean_and_boundary": 500,
+    "universal_prefix": 500,
+    "fixed_length_prefix": 12632,
+    "prefix_symmetry": 12632,
+    "literal_tail_identity": 5992,
+    "tail_absolute_bound": 5992,
+    "tail_signed_bound": 5992,
+    "quarter_bound": 5992,
+    "prefix_sharpness": 38,
+    "ramp_decomposition": 384,
+    "ramp_positivity": 384,
+    "ramp_transport": 384,
+    "golden_scale": 177,
+    "golden_lower": 177,
+    "golden_error": 177,
+    "golden_scaled_error": 177,
+    "golden_no_crossing": 2755,
+    "golden_rational_head": 177,
+    "golden_actual_upper": 177,
+    "golden_actual_lower": 177,
+    "golden_signed_certificate": 177,
+    "golden_enclosure": 177
+  },
+  "assertions": 55770,
+  "period_cutoff_fixtures": 5992,
+  "ramp_fixtures": 384,
+  "golden_fixtures": 177,
+  "source_commit": "618dc478634a4d9290522b143ec0746db8692d03"
+}

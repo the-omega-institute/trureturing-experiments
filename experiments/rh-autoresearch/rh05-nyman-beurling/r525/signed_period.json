@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "arithmetic": "exact Fraction and Q(sqrt(5))",
+  "checks": {
+    "period_zero_mean": 711,
+    "universal_prefix_bound": 711,
+    "signed_first_period_pairing": 711,
+    "fixed_length_prefix_bound": 22962,
+    "exact_incomplete_abel_tail": 17052,
+    "one_sided_signed_tail": 17052,
+    "universal_quarter_tail": 17052,
+    "one_period_upper": 5684,
+    "prefix_extremizer_positive": 47,
+    "prefix_extremizer_negative": 47,
+    "all_crossing_ramp": 576,
+    "nonnegative_ramp": 576,
+    "exact_transport": 576,
+    "finite_complete_crossing_source": 576,
+    "paired_signed_certificate": 192,
+    "golden_selected_denominator": 254,
+    "golden_positive_error": 254,
+    "golden_small_error": 254,
+    "golden_no_first_period_crossing": 5229,
+    "golden_first_period_bounded": 254,
+    "golden_signed_envelope_bounded": 254,
+    "golden_exact_majorization": 254,
+    "display_lower_enclosure": 10,
+    "display_upper_enclosure": 10
+  },
+  "assertions": 91298,
+  "period_fixtures": 17052,
+  "crossing_fixtures": 576,
+  "golden_cutoffs": 254,
+  "golden_samples": [
+    {
+      "N": 9,
+      "p": 3,
+      "q": 5,
+      "Dq": "-3/20",
+      "positive_prefix": "1/5",
+      "signed_upper": {
+        "lower_numerator": "20794513083144060101",
+        "upper_numerator": "20794513083144060102",
+        "denominator": "100000000000000000000"
+      },
+      "actual_DN": {
+        "lower_numerator": "17500862289493266450",
+        "upper_numerator": "17500862289493266451",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "N": 64,
+      "p": 8,
+      "q": 13,
+      "Dq": "3923/360360",
+      "positive_prefix": "5/13",
+      "signed_upper": {
+        "lower_numerator": "29414532078130136494",
+        "upper_numerator": "29414532078130136495",
+        "denominator": "100000000000000000000"
+      },
+      "actual_DN": {
+        "lower_numerator": "13222860631045428013",
+        "upper_numerator": "13222860631045428014",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "N": 256,
+      "p": 21,
+      "q": 34,
+      "Dq": "215915618341/2831442213600",
+      "positive_prefix": "10/17",
+      "signed_upper": {
+        "lower_numerator": "24432251549570445384",
+        "upper_numerator": "24432251549570445385",
+        "denominator": "100000000000000000000"
+      },
+      "actual_DN": {
+        "lower_numerator": "11642613135982872919",
+        "upper_numerator": "11642613135982872920",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "N": 1024,
+      "p": 21,
+      "q": 34,
+      "Dq": "215915618341/2831442213600",
+      "positive_prefix": "10/17",
+      "signed_upper": {
+        "lower_numerator": "79740776509703693687",
+        "upper_numerator": "79740776509703693688",
+        "denominator": "100000000000000000000"
+      },
+      "actual_DN": {
+        "lower_numerator": "11803667273545031164",
+        "upper_numerator": "11803667273545031165",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "N": 4096,
+      "p": 55,
+      "q": 89,
+      "Dq": "4968149557058276057210321186263985/48812682848590115810150917287950784",
+      "positive_prefix": "70/89",
+      "signed_upper": {
+        "lower_numerator": "53465494995157552483",
+        "upper_numerator": "53465494995157552484",
+        "denominator": "100000000000000000000"
+      },
+      "actual_DN": {
+        "lower_numerator": "11799849709922280427",
+        "upper_numerator": "11799849709922280428",
+        "denominator": "100000000000000000000"
+      }
+    }
+  ],
+  "scope": "finite arithmetic only; no physical suppliers or Lean verification"
+}
