@@ -55,3 +55,5 @@ An independently exact \(A_0\) defines a different calibration budget. The two r
 ## Replay
 
 Run the sibling Python replay, `python3 ch39-measurement-shell-optics.py`. It compares screen readings, the source kick and regular curvature controls, and checks the bounded-error calibration with independent forward propagation.
+
+The [five-screen readout](measurement-shell-five-screens.md) controls a varying background and the attenuation of a finite-width optical impulse.
