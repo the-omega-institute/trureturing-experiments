@@ -1,0 +1,55 @@
+{
+  "kind": "independent written identity/finite supporting controls; no Lean or endpoint certificate",
+  "input_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "three_term_formula": "g(q)+g(1-q)-g(q/(1-q))/(1-q)=(kappa*q+log(1-q))/(pi*q*(1-q))",
+  "complete_head_formula": "[R+L(q)-L(q+e)+pi*(g(q+e)-g(q))]/(2*sqrt(a*b))",
+  "g_derivative_bound_on_3_10_to_3_4": "[0.817127340386042506931148366756369867119981322 +/- 4.59e-46]",
+  "g_second_derivative_bound": "[1.76439728069782131464475929348445704971897919 +/- 3.29e-45]",
+  "L_derivative_bound": "[10.4812378090902596629844315003667294919219480 +/- 5.89e-45]",
+  "fixtures": [
+    {
+      "height": 1,
+      "larger_branch_case": "larger_a",
+      "q": "[0.41354004615640520027513090165661523 +/- 4.52e-36]",
+      "complementarity_defect": "[2.5349665052756995944947345540592207e-10965 +/- 3.99e-11000]",
+      "absolute_rational_R": "[8.6154719725173338697336590509460575e-5483 +/- 1.99e-5518]",
+      "full_physical_factor_A_weight_over_2sqrtab": "[2.0984610491412317854118702391315188e+5269 +/- 2.55e+5234]",
+      "normalized_rational_bound": "[1.8079232354295602091809074030071662e-213 +/- 4.97e-248]",
+      "normalized_smooth_defect_bound": "[6.9410904747058237401456114619562341e-5695 +/- 2.64e-5730]",
+      "normalized_complete_head_bound": "[1.8079232354295602091809074030071662e-213 +/- 4.97e-248]"
+    },
+    {
+      "height": 2,
+      "larger_branch_case": "larger_b",
+      "q": "[0.31620442393048657765549737704150434 +/- 2.16e-37]",
+      "complementarity_defect": "[2.5349665052756995944947345540592207e-10965 +/- 3.99e-11000]",
+      "absolute_rational_R": "[1.1267529507927688390207624891836893e-5482 +/- 4.01e-5517]",
+      "full_physical_factor_A_weight_over_2sqrtab": "[2.0984610491412317854118702391315188e+5269 +/- 2.55e+5234]",
+      "normalized_rational_bound": "[2.3644471792435724105045773013446979e-213 +/- 3.32e-248]",
+      "normalized_smooth_defect_bound": "[6.9410904747058237401456114619562341e-5695 +/- 2.64e-5730]",
+      "normalized_complete_head_bound": "[2.3644471792435724105045773013446979e-213 +/- 3.32e-248]"
+    }
+  ],
+  "combined_complete_head_normalized_absolute_bound": "[4.17237041467313261968548470435186418284067353e-213 +/- 1.83e-258]",
+  "assertions": {
+    "inhomogeneous_three_term_literal_cotangent": 264,
+    "literal_cotangent_oddness": 264,
+    "homogeneous_three_term_countercontrol": 264,
+    "modular_inverse_exact_sum": 560,
+    "complementarity_defect": 560,
+    "equal_head_zero_coefficients": 560,
+    "larger_inverse_branch": 301,
+    "three_term_source_domain": 560,
+    "paid_complementarity_rewrite": 560,
+    "complete_elementary_head_cancellation": 560,
+    "complete_head_identity_literal_cotangent": 560,
+    "positive_L_derivative_domain": 1,
+    "decreasing_L_derivative_domain": 1,
+    "compact_derivative_caps": 1,
+    "physical_fixture_inverse_sum": 2,
+    "physical_fixture_compact_segment": 2,
+    "original_six_heads_with_E_small_bound": 1
+  },
+  "total_assertions": 5021,
+  "scope": "Only literal six analytic heads AND their six elementary E heads; other E prefix, signed paired analytic remainder, shared tail and original endpoint transport remain."
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "written period reduction with directed source-coordinate computations; not Lean",
+  "source_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "prior_remainder_sha256": "7fa6f1a2496c3844276412420208b5b4c020d185d8dd5a36f43adea01720ccca",
+  "source_occurrences": 22080,
+  "removed_complete_E_and_g_head_occurrences": [
+    [
+      1,
+      "b",
+      0
+    ],
+    [
+      1,
+      "a",
+      0
+    ],
+    [
+      1,
+      "a",
+      1
+    ],
+    [
+      2,
+      "b",
+      0
+    ],
+    [
+      2,
+      "b",
+      1
+    ],
+    [
+      2,
+      "a",
+      0
+    ]
+  ],
+  "remaining_elementary_E_occurrences": 22074,
+  "g_prime_bound": "[0.817127340386042506931148366756369867119981322 +/- 4.59e-46]",
+  "L_prime_bound": "[10.4812378090902596629844315003667294919219480 +/- 5.89e-45]",
+  "heads": [
+    {
+      "height": 1,
+      "q": "[0.413540046156405200275130901656615234514495906 +/- 4.62e-46]",
+      "epsilon": "[2.53496650527569959449473455405922073986995554e-10965 +/- 3.84e-11010]",
+      "rational_R": "[-8.61547197251733386973365905094605751981653019e-5483 +/- 2.13e-5528]",
+      "L_difference_stable": "[-9.22495938486489504379911251139266092323312701e-10965 +/- 2.19e-11010]",
+      "physical_factor_without_sign": "[2.09846104914123178541187023913151877459587521e+5269 +/- 1.47e+5224]",
+      "signed_complete_head_center": "[1.80792323542956020918090740300716624967556365e-213 +/- 9.99e-259]",
+      "only_unacquired_g_increment_radius": "[1.36556617977168015168429489237365301167496591e-5695 +/- 4.59e-5741]"
+    },
+    {
+      "height": 2,
+      "q": "[0.316204423930486577655497377041504340215779598 +/- 4.62e-46]",
+      "epsilon": "[2.53496650527569959449473455405922073986995554e-10965 +/- 3.84e-11010]",
+      "rational_R": "[1.12675295079276883902076248918368934004305592e-5482 +/- 9.89e-5528]",
+      "L_difference_stable": "[-2.25824061238352108439107019220616894338621730e-10964 +/- 2.21e-11009]",
+      "physical_factor_without_sign": "[2.09846104914123178541187023913151877459587521e+5269 +/- 1.47e+5224]",
+      "signed_complete_head_center": "[2.36444717924357241050457730134469793316510988e-213 +/- 8.22e-259]",
+      "only_unacquired_g_increment_radius": "[1.36556617977168015168429489237365301167496591e-5695 +/- 4.59e-5741]"
+    }
+  ],
+  "signed_joint_head_elementary_center": "[4.17237041467313261968548470435186418284067353e-213 +/- 1.83e-258]",
+  "joint_head_unacquired_g_increment_radius": "[2.73113235954336030336858978474730602334993182e-5695 +/- 9.18e-5741]",
+  "joint_head_absolute_bound": "[4.17237041467313261968548470435186418284067353e-213 +/- 1.83e-258]",
+  "inherited_complete_paired_analytic_remainder": "[2.9081407546600017219143654479515552 +/- 7.33e-35]",
+  "complete_error_after_dropping_six_E_and_g_heads": "[2.9081407546600017219143654479515552 +/- 7.33e-35]",
+  "certified_uniform_rounded_error_cap": "2.909",
+  "remaining_center": "all original E-prefix occurrences except six heads + original d(v)*log(v) determinant + exact original-anchor shared suffix",
+  "signed_full_center_acquired": false,
+  "physical_endpoint_containment_acquired": false,
+  "assertions": {
+    "positive_L_prime": 1,
+    "negative_L_second_derivative": 1,
+    "same_physical_source": 1,
+    "exact_modular_inverse_sum": 2,
+    "exact_complementarity_defect": 2,
+    "larger_a_one_Euclid_step": 1,
+    "exact_compact_segment": 2,
+    "two_equal_head_coefficients": 2,
+    "all_previous_unmatched_indices_retained": 2,
+    "same_signed_g_coefficient": 6,
+    "same_source_argument": 6,
+    "stable_L_increment_pays_derivative_bound": 2,
+    "larger_b_one_Euclid_step": 1,
+    "all_six_E_and_g_heads": 1,
+    "directed_positive_complete_head_fixture": 1,
+    "complete_normalized_head_cap": 1,
+    "complete_normalized_analytic_increment_cap": 1,
+    "complete_analytic_and_head_cap": 1
+  },
+  "total_assertions": 34
+}
