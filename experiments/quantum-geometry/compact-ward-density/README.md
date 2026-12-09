@@ -877,3 +877,5 @@ The [physical four-hold remainder replay](four-hold-physical-remainder.md) prove
 The [four-hold timing replay](four-hold-timing.md) tunes the sharp contrast for a common uncertain start and gives an exact small-error bound for setting-specific timing uncertainty. It verifies a single-setting advance that raises the closed contrast and a larger delay where the band-edge envelope fails.
 
 The [finite-hold overlap replay](unbounded-spectrum.md) constructs a closed spectrum with at most twice the number of prescribed holds when the class has no common spectral width bound. An exact eight-slot example matches four exponential probabilities and returns at the next hold.
+
+The [half-hold minimum band replay](half-hold-minimum-band.md) gives the least spectral width for matching the exponential survival probabilities at a half hold and a full hold. It verifies the transition from two edge frequencies to an occupied center and two edges, and compares both single-hold width bounds.
