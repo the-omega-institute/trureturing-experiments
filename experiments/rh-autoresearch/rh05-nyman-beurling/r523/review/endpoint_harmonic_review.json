@@ -1,0 +1,23 @@
+{
+  "checks": 1594270,
+  "finite_endpoint_fixtures": 1940,
+  "reduced_rational_fixtures": 1966,
+  "status": "supporting_exact_checks_passed",
+  "physical_derivative_debit": "55*pi^2/(243*(Y-1)) < 3/(Y-1)",
+  "complete_source_tail_normalized": "sum_(n>N) min(1/n,1/(4*delta*n^2)) < 1/(4*N*delta)",
+  "physical_cutoff_cost": "N*delta + 1/(4*N*delta) <= 545/544",
+  "rational_harmonic_consequence": "H_N^+(p/q) <= log(q), all reduced p/q and N>=1",
+  "rational_extremizer": "H_N^+(p/q) <= H_N^+((q-1)/q), every N>=1",
+  "sharp_rational_cap": "H_floor(q/2)-2*floor(q/2)/q, q>=2, attained p=q-1 and N=floor(q/2)",
+  "reused_inputs": [
+    "r478/r479 all-crossing finite identity and 1/(4*N) source tail",
+    "r480 rational drift bound"
+  ],
+  "not_verified": [
+    "Lean/kernel",
+    "analytic reconstruction supplier",
+    "actual root existence",
+    "actual root arithmetic",
+    "uniform irrational endpoint bound"
+  ]
+}

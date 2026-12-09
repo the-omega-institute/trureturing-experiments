@@ -1,0 +1,14 @@
+{
+  "input_commit": "9bd37a34f898e021e876d073b08fccc0a93b4465",
+  "source_sha256": "aa11c1808a980867d4251d2ce3f6a25032225133062d2db224ff42933c7f6c74",
+  "python": "3.12.13",
+  "supporting_assertions": 1718760,
+  "finite_increment_fixtures": 572,
+  "reduced_rational_fixtures": 1308,
+  "all_N_claim": "H_N(p/q)<=Cq-Harmonic(floor(N/q))/q, Cq=Harmonic(floor(q/2))-2floor(q/2)/q, q>=2",
+  "sharp_cap_attained": "p=q-1, N=floor(q/2)",
+  "conditional_root_consequence": "lower rational endpoint denominator q>2exp(Y-15)",
+  "analytic_source_verified": false,
+  "actual_root_pair_acquired": false,
+  "lean_verified": false
+}
