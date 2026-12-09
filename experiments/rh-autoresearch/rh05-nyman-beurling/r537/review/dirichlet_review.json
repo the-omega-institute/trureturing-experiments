@@ -1,0 +1,10 @@
+{
+  "endpoint_modulus_tests": 45,
+  "assertions": 128721,
+  "exact_pair_fixtures": 3272,
+  "direct_complete_period_nodes": 256,
+  "schedule_integer_p_checks": 4000,
+  "precision_bits": 256,
+  "status": "pass",
+  "scope": "finite supporting assertions and direct complete-period pointwise enclosures; no physical roots, kernel acceptance, or universal complexity claim"
+}

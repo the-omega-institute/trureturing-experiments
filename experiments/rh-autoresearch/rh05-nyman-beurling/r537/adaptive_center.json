@@ -1,0 +1,220 @@
+{
+  "scope": "supporting finite diagnostics and directed literal-source fixtures; no physical roots or Lean acceptance",
+  "supporting_assertions": 5482,
+  "counts": {
+    "reduced_Dirichlet_witness": 481,
+    "exact_inverse_square_root_floor": 481,
+    "H_squared_budget": 481,
+    "linear_offset_product_budget": 481,
+    "quadratic_offset_product_budget": 481,
+    "original_ceiling_cutoff": 481,
+    "whole_strip_substitution": 1924,
+    "unbounded_offsets_valid_adaptive_center": 97,
+    "same_finite_source_two_roots": 16,
+    "same_anchor_original_residual": 16,
+    "adaptive_tail_original_residual_consumer": 16,
+    "whole_strip_63_over_2": 1,
+    "uniform_adaptive_schedule": 86,
+    "right_tail_schedule_polynomial": 80,
+    "all_retained_nodes_universal_real_envelope": 330,
+    "directed_arithmetic_below_analytic_budget": 6,
+    "complete_Hurwitz_inside_asymmetric_certificate": 6,
+    "complete_integral_Euler_bound": 6,
+    "serialized_center_contains_directed_value": 6,
+    "serialized_complete_enclosure_contains_Hurwitz": 6
+  },
+  "fixtures": [
+    {
+      "x": "0",
+      "z": "1/64",
+      "delta": "1/64",
+      "r": "0",
+      "q": 1,
+      "N": 32,
+      "alpha": "1",
+      "beta": "0",
+      "nodes": 55,
+      "mean_integral": "[-0.355270114150599825856572648646941288352705187 +/- 8.47e-47]",
+      "Euler_center": "1/128",
+      "quadrature": "[-0.347472057158776509590409734982130109009656460 +/- 2.06e-46]",
+      "complete_Hurwitz": "[-0.347472057101799107843996001841078000204414684 +/- 4.02e-47]",
+      "analytic_radius": "[1.725022264578378579590187e-8 +/- 6.50e-34]",
+      "arithmetic_radius": "[3.0758791045967362068e-300 +/- 4.48e-320]",
+      "serialized_center_radius": "[2.0600000070579448118e-46 +/- 1.36e-66]",
+      "complete_enclosure": "[-0.3474721 +/- 6.01e-8]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        1,
+        1
+      ],
+      "complete_period_levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "x": "1/100",
+      "z": "11/1000",
+      "delta": "1/1000",
+      "r": "0",
+      "q": 1,
+      "N": 500,
+      "alpha": "11",
+      "beta": "10",
+      "nodes": 55,
+      "mean_integral": "[-0.000757626056334319008182813774610623601525583769 +/- 1.45e-49]",
+      "Euler_center": "1/2000",
+      "quadrature": "[-0.000293832537706991738802243330758208561924237824 +/- 1.66e-49]",
+      "complete_Hurwitz": "[-0.000293832560827840331375028389954007197483676465 +/- 3.97e-49]",
+      "analytic_radius": "[1.104014249330162290937720e-9 +/- 2.79e-34]",
+      "arithmetic_radius": "[7.0926340746005813080e-298 +/- 1.75e-318]",
+      "serialized_center_radius": "[1.6600000046610858268e-49 +/- 2.55e-69]",
+      "complete_enclosure": "[-0.00029383 +/- 3.65e-9]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        1,
+        1
+      ],
+      "complete_period_levels": [
+        2,
+        4
+      ]
+    },
+    {
+      "x": "3/10",
+      "z": "197/640",
+      "delta": "1/128",
+      "r": "3/10",
+      "q": 10,
+      "N": 64,
+      "alpha": "1",
+      "beta": "0",
+      "nodes": 55,
+      "mean_integral": "[-0.00332893823796423843263897307471867822947747861 +/- 1.49e-48]",
+      "Euler_center": "1/256",
+      "quadrature": "[0.000696928483161249156510500531175150210278229255 +/- 4.62e-49]",
+      "complete_Hurwitz": "[0.000696928483735386974597520625523036119181410757 +/- 2.10e-49]",
+      "analytic_radius": "[8.625111322891892897950935e-9 +/- 3.25e-34]",
+      "arithmetic_radius": "[4.8476951027281141060e-297 +/- 1.60e-317]",
+      "serialized_center_radius": "[4.6200000163313483185e-49 +/- 2.91e-69]",
+      "complete_enclosure": "[0.0006969 +/- 3.72e-8]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        3,
+        2
+      ],
+      "complete_period_levels": [
+        3,
+        4
+      ]
+    },
+    {
+      "x": "-7/20",
+      "z": "-171/500",
+      "delta": "1/125",
+      "r": "-1/3",
+      "q": 3,
+      "N": 63,
+      "alpha": "-13/12",
+      "beta": "-25/12",
+      "nodes": 55,
+      "mean_integral": "[0.00206954124015756108648294205032848616045349625 +/- 1.52e-48]",
+      "Euler_center": "9319/2551500",
+      "quadrature": "[0.00474486302114274440849182493122367612182674991 +/- 2.94e-48]",
+      "complete_Hurwitz": "[0.00474486244281304889143667326443524900083823271 +/- 1.93e-48]",
+      "analytic_radius": "[8.832113994641298327501758e-9 +/- 2.28e-34]",
+      "arithmetic_radius": "[5.4368459910821026777e-296 +/- 1.75e-316]",
+      "serialized_center_radius": "[2.9400000105085374326e-48 +/- 3.61e-68]",
+      "complete_enclosure": "[0.0047449 +/- 4.59e-8]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        2,
+        2
+      ],
+      "complete_period_levels": [
+        4,
+        6
+      ]
+    },
+    {
+      "x": "7/13",
+      "z": "713/1300",
+      "delta": "1/100",
+      "r": "1/2",
+      "q": 2,
+      "N": 50,
+      "alpha": "63/13",
+      "beta": "50/13",
+      "nodes": 55,
+      "mean_integral": "[-0.000427170873835188892491506336650906616740858618 +/- 1.70e-49]",
+      "Euler_center": "9/2600",
+      "quadrature": "[0.00124783660224835000136298735529143523810189448 +/- 7.86e-49]",
+      "complete_Hurwitz": "[0.00124783522049495134470415404732229520851307794 +/- 3.54e-48]",
+      "analytic_radius": "[1.104014249330162290937720e-8 +/- 2.79e-33]",
+      "arithmetic_radius": "[2.7339160738845546924e-296 +/- 4.59e-316]",
+      "serialized_center_radius": "[7.8600000318396447312e-49 +/- 9.62e-70]",
+      "complete_enclosure": "[0.0012478 +/- 4.77e-8]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        1,
+        2
+      ],
+      "complete_period_levels": [
+        3,
+        8
+      ]
+    },
+    {
+      "x": "1/3",
+      "z": "28/81",
+      "delta": "1/81",
+      "r": "1/3",
+      "q": 3,
+      "N": 41,
+      "alpha": "1",
+      "beta": "0",
+      "nodes": 55,
+      "mean_integral": "[-0.0367875597591765096138684423968249141077251587 +/- 1.10e-47]",
+      "Euler_center": "-629/136161",
+      "quadrature": "[-0.0411792394084697310158726088941481729885377326 +/- 2.14e-48]",
+      "complete_Hurwitz": "[-0.0411792393732774773258190952414091098744797650 +/- 8.78e-48]",
+      "analytic_radius": "[1.362980554728595420910765e-8 +/- 8.84e-34]",
+      "arithmetic_radius": "[2.8521473403928281217e-297 +/- 1.72e-317]",
+      "serialized_center_radius": "[2.1400000073716350501e-48 +/- 3.65e-68]",
+      "complete_enclosure": "[-0.0411792 +/- 5.31e-8]",
+      "relative_error_terms": [
+        "[1.685431438885785487412026e-7 +/- 3.41e-32]",
+        "[9.354711054415818335455833e-7 +/- 3.00e-32]",
+        "[1.908650933757530081278473e-21 +/- 2.21e-46]"
+      ],
+      "endpoint_filter_levels": [
+        1,
+        2
+      ],
+      "complete_period_levels": [
+        1,
+        5
+      ]
+    }
+  ]
+}
