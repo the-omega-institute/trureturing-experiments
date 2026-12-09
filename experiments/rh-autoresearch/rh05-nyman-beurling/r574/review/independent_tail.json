@@ -1,0 +1,34 @@
+{
+  "scope": "independent finite exact review; not Lean or original-root exclusion",
+  "program_sha256": "f95f640bc44efab29ac82c4d634149bbedf6e51bccb3171a081fb39ad6d6314a",
+  "assertions": {
+    "exact_right_seam_block": 11815,
+    "exact_left_seam_limit_block": 11815,
+    "exact_block_cell_midpoint": 11815,
+    "strict_block_constant": 840,
+    "exact_harmonic_tail": 2437,
+    "exact_shifted_prefix_block_partition": 2437,
+    "arbitrary_shift_block": 2437,
+    "weighted_period_claim_refuted": 3,
+    "zero_shift_correct_weighted_value": 3,
+    "phase_shift_weighted_counterexample": 1,
+    "literal_original_cutoff": 6,
+    "uniform_actual_moving_cutoff_harmonic_bound": 25,
+    "positive_original_weight_mass": 6
+  },
+  "total_assertions": 43640,
+  "minimal_q_ge_2_weighted_counterexample": {
+    "q": 2,
+    "c": 1,
+    "N": 0,
+    "value": "1/4",
+    "claimed": "1/12"
+  },
+  "shifted_weighted_counterexample": {
+    "q": 4,
+    "c": 3,
+    "N": 1,
+    "value": "7/24"
+  },
+  "moving_cutoff_points": 25
+}
