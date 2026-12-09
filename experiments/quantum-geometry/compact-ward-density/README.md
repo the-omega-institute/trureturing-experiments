@@ -887,3 +887,5 @@ The [phase-resolved half-hold replay](half-hold-phase-band.md) gives the exact s
 The [exact phase-arc residual replay](phase-arc-exact-residual.md) gives the full set of second-moment residuals at fixed half-hold amplitude as an intersection of two disks. It verifies the exact nearest residual and constructs spectra on the arc with at most three slots.
 
 The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the sharp calibrated band for a sequence of exponential complex returns. It constructs finite spectra at the boundary and checks separation with finite amplitude errors.
+
+[Paired finite-radius polarization calibration](paired-tidal-polarizations.md) gives the simultaneous cross and plus tide, its common causal source completion, and the covariance allowance for record-linked angular error.
