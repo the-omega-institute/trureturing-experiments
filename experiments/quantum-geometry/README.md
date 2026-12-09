@@ -636,6 +636,10 @@ Mix a restricted octonion Gram with its conjugate by independent local diagonal 
 
 A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
 
+For the box using the first five octonion coordinates on both factors, let $C_0$ be the raw Gram. Let $C_1$ conjugate $C_0$ by a right-factor rotation with diagonal $(-1,-1,-1,-1,1)$. Both endpoint Grams have trace $25$ and flat real product readings, so $C(t)=(1-t)C_0+tC_1$ has the same readings for $0\le t\le1$. The eight XOR blocks each have two possible nonzero eigenvalues. If a block has $n$ cells with $m$ negative signs, its two roots have sum $n$ and product $4m(n-m)t(1-t)$.
+
+For small positive $t$, the eight larger roots precede all smaller roots. The raw purity deficit is $\varepsilon=64t(1-t)$ and the mass after the eighth ordered eigenvalue is $8t+(5-\sqrt{25-64t(1-t)})/2$. The tail-to-deficit ratio tends to $7/40$ from above, or $35/8$ after trace-one normalization of the Gram. The replay verifies three exact rational spectra, each with rank $13$. It also enumerates all $256$ independent diagonal sign choices on this fixed box. For every nonconstant mixture it computes the limiting ratio from the XOR blocks. The largest is $7/40$. The unrestricted stability coefficient remains open.
+
 ### Spectral stability near the five-by-five maximum
 
 ```sh
