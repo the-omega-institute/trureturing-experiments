@@ -1,0 +1,138 @@
+{
+  "scope": "exact finite synthetic interpolation and inherited physical sign audits; no complete-source reacquisition or Lean/kernel acceptance",
+  "python_minimum": "3.12",
+  "arithmetic": "exact fractions.Fraction interpolation; Arb 1024-bit inherited physical signs",
+  "random_seed": 558,
+  "common_Y_requires_one_triple_intersection": true,
+  "C1_excludes_only_opposite_saturated_adjacent_slopes_for_positive_L": true,
+  "finite_C1_slope_pair_constructions": 861,
+  "joint_interval_and_polygon_fixtures": 7468,
+  "physical_sign_audit": {
+    "scope": "directed finite arithmetic on inherited full analytic suppliers; no source reacquisition or Lean/kernel acceptance",
+    "arb_precision_bits": 1024,
+    "inherited_result_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+    "original_source_sha256": "12ae1f1bfc2e751da270ca6e4c2edf1e2df897ea6438435f378a8c69a26ea419",
+    "all_four_source_allocation_strings": {
+      "discretization": "[3.3119685693330957434e-257 +/- 1.88e-277]",
+      "left": "[9.5370760615332809260e-217 +/- 4.73e-237]",
+      "right": "[4.1938963624020429000e-220 +/- 4.11e-240]",
+      "source": "[1.3832298543076248781e-216 +/- 1.38e-236]"
+    },
+    "sum_of_all_analytic_component_uppers": [
+      "[2.33735685009719317500853411005843135762304789949716230309396592943734610691831393111648289e-216 +/- 3.29e-307]",
+      "[2.33735685009719317500853411005843135762304789949716230309396592943734610691831393111648289e-216 +/- 3.29e-307]"
+    ],
+    "original_total_analytic_radius_upper": [
+      "[2.33735685009719317502850000007920776619564355081121239727542331543834476127663103347239559e-216 +/- 3.36e-306]",
+      "[2.33735685009719317502850000007920776619564355081121239727542331543834476127663103347239559e-216 +/- 3.36e-306]"
+    ],
+    "retained_analytic_radius": [
+      "[2.33735685009719317502850000007920776619564355081121239727542331543834476127662999998191122e-216 +/- 4.05e-306]",
+      "[2.33735685009719317502850000007920776619564355081121239727542331543834476128337000001808878e-216 +/- 4.05e-306]"
+    ],
+    "arithmetic_source_radius": [
+      "[9.30000003409446058335394158900664178908360083695205190638670298051191850274781999998704845e-235 +/- 2.58e-326]",
+      "[9.30000003409446058335394158900664178908360083695205190638670298051191850275218000001295155e-235 +/- 2.59e-326]"
+    ],
+    "complete_Green_radius": [
+      "[4.83827735318233726748130639859555556190503981941486930433848473000001339633848999999369977e-5265 +/- 1.94e-5355]",
+      "[4.83827735318233726748130639859555556190503981941486930433848473000001339634151000000630023e-5265 +/- 1.94e-5355]"
+    ],
+    "saved_residual_full_endpoint_hull": [
+      "[-9.82185716236889385846493735517190579342814122340914423904099400284988765319871638935985130e-216 +/- 4.41e-306]",
+      "[-5.14714341389265658021400129310555488459902850293831141958672259521908277860844361063381090e-216 +/- 1.61e-306]"
+    ],
+    "original_right_branch_extent_in_cusp_radii": [
+      "[32.8479564817875738539583326806159425954030025786411418715864082492184003055989299999962328 +/- 2.46e-89]",
+      "[32.8479564817875738539583326806159425954030025786411418715864082492184003056010700000037672 +/- 2.46e-89]"
+    ],
+    "samples": [
+      {
+        "physical_offset_in_cusp_radii": 4,
+        "physical_offset": [
+          "[6.52351345346890593857364269098044663191366461248732675583561270131514538406479999991053830e-2848 +/- 6.36e-2939]",
+          "[6.52351345346890593857364269098044663191366461248732675583561270131514538409520000008946170e-2848 +/- 6.36e-2939]"
+        ],
+        "complete_global_source_modulus": [
+          "[4.27772018688267302378910066089161967956938041716848342858807958840684311582035951293699005e-2844 +/- 1.54e-2934]",
+          "[4.27772018688267302378910066089161967956938041716848342858807958840684311584029700944299414e-2844 +/- 4.64e-2934]"
+        ],
+        "smooth_plus_complete_source_transport_radius": [
+          "[4.28685310571752949210310376065899230485405954762596568604624944618868431935805023291407848e-2844 +/- 4.38e-2934]",
+          "[4.28685310571752949210310376065899230485405954762596568604624944618868431937803028946590571e-2844 +/- 1.80e-2934]"
+        ],
+        "F_enclosure": [
+          "[-6.83425014189089128050049171206569364935715607282490307511099334229651501454000408619992053e-216 +/- 4.53e-306]",
+          "[-2.15953638260819958268302180070738589483764673715784253405371860344492781096098840745092586e-216 +/- 2.83e-306]"
+        ],
+        "normalized_window_absolute_upper": [
+          "[0.0712930528209300431817577579190756976636278451366305106383464571403764784780693999998273547 +/- 1.90e-92]",
+          "[0.0712930528209300431817577579190756976636278451366305106383464571403764784781306000001726453 +/- 1.90e-92]"
+        ],
+        "sign": "negative"
+      },
+      {
+        "physical_offset_in_cusp_radii": 16,
+        "physical_offset": [
+          "[2.60940538138756237542945707639217865276546584499493070233424508052605815362591999996421532e-2847 +/- 2.55e-2938]",
+          "[2.60940538138756237542945707639217865276546584499493070233424508052605815363808000003578468e-2847 +/- 2.55e-2938]"
+        ],
+        "complete_global_source_modulus": [
+          "[1.71072633435645986198538444862314394792118309437567988868158265484737946900718359618469688e-2843 +/- 2.22e-2933]",
+          "[1.71072633435645986198538444862314394792118309437567988868158265484737946901515690906150363e-2843 +/- 4.33e-2933]"
+        ],
+        "smooth_plus_complete_source_transport_radius": [
+          "[1.71437950189040244931098568853009299803505474655867279166485059796011595042225988417553225e-2843 +/- 3.08e-2933]",
+          "[1.71437950189040244931098568853009299803505474655867279166485059796011595043025022107066826e-2843 +/- 3.46e-2933]"
+        ],
+        "F_enclosure": [
+          "[2.12857093575279808274264599119087805139139430172216199908351363619477639491924717331430321e-216 +/- 4.22e-307]",
+          "[6.80328469503548978056011590254918580591090363738922254014078837504636359849826285206329788e-216 +/- 2.13e-306]"
+        ],
+        "normalized_window_absolute_upper": [
+          "[0.0712930528209300431817577579190756976636278451366305106383464571403764784780693999998273547 +/- 1.90e-92]",
+          "[0.0712930528209300431817577579190756976636278451366305106383464571403764784781306000001726453 +/- 1.90e-92]"
+        ],
+        "sign": "positive"
+      }
+    ],
+    "conditional_original_root_existence_by_continuity": true,
+    "root_uniqueness_or_two_root_existence_claimed": false
+  },
+  "assertions": {
+    "C1_boundary_test_equals_polygon_barycenter_test": 4844,
+    "Lipschitz_feasible_but_C1_impossible_saturated_countercontrol": 2,
+    "all_four_original_analytic_source_allocations_are_retained": 1,
+    "common_endpoint_derivative_is_preserved": 1722,
+    "common_midpoint_slopes_obey_bound": 4846,
+    "complete_global_modulus_domain": 2,
+    "derivative_covers_entire_normalized_segment": 1722,
+    "eliminated_anchor_interval_is_nonempty": 4846,
+    "inherited_full_supplier_strict_physical_sign": 2,
+    "inherited_positive_physical_scale_and_negative_secondary_cusp": 1,
+    "integrated_derivative_matches_exact_secant": 1722,
+    "interval_elimination_equals_independent_polygon_feasibility": 7468,
+    "linear_derivative_extrema_obey_bound": 4782,
+    "nonempty_derivative_piece": 4782,
+    "opposite_saturations_have_incompatible_node_derivatives": 6,
+    "physical_sample_inside_original_normalized_supplier_window": 2,
+    "physical_sample_inside_unchanged_original_right_branch": 2,
+    "piecewise_derivative_is_continuous": 3060,
+    "positive_short_transition_width": 1530,
+    "saturated_segment_has_matching_endpoint": 192,
+    "saved_physical_residual_hull_covers_all_saved_source_and_Green_radii": 1,
+    "separate_anchor_Y_intersection_countercontrol": 1,
+    "separate_pair_Y_intersection_countercontrol": 1,
+    "serialized_analytic_radius_covers_sum_of_all_original_component_uppers": 1,
+    "serialized_analytic_radius_retains_original_total_allocation": 1,
+    "single_common_witness_stays_in_both_input_intervals": 4844,
+    "triple_common_Y_intersection_is_required": 1,
+    "two_serialized_outward_endpoint_balls": 8,
+    "unchanged_original_physical_supplier_digest": 3,
+    "unsaturated_plateau_strictly_inside_bound": 1530
+  },
+  "total_assertions": 47925,
+  "source_sha256": "02998349fefad21f6ce4fbd8e1a09398fb6019e1e321a267af3fc8c8e71a20ec",
+  "original_physical_sign_check_performed": true,
+  "trureturing_sources_or_git_state_mutated": false
+}
