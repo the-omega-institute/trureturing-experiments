@@ -1,0 +1,41 @@
+{
+  "scope": "finite exact identities and directed complete-source fixtures; no physical endpoint acquisition or Lean check",
+  "precision_bits": 192,
+  "supporting_assertions": 16029,
+  "counts": {
+    "finite_complete_residual_identity": 1400,
+    "finite_complete_B_identity": 1400,
+    "exact_finite_tent_identity": 1400,
+    "middle_wall_full_tent": 1400,
+    "anchor_final_walls_zero_tent": 1400,
+    "coherent_two_root_fixture": 1400,
+    "two_root_residual_exact_tail": 1400,
+    "rational_cusp_exact_prefix": 2764,
+    "rational_centered_harmonic_bound": 2764,
+    "rational_periodic_slope_mean": 691,
+    "prescribed_cutoff_unchanged": 2,
+    "complete_source_residual_formula": 2,
+    "determinant_tail_cusp_cancellation": 2,
+    "complete_rational_cusp_remainder": 4
+  },
+  "fixtures": [
+    {
+      "q": 2,
+      "eta": "1/256",
+      "N": 1,
+      "J_increment_over_eta_log": "[-1.02489652356943236419463242971937455216367064437495042 +/- 3.97e-54]",
+      "J_limit": "-1",
+      "A_increment_over_eta_log": "[1.27608088415444638340285989235241985423844611861161835 +/- 4.74e-54]",
+      "A_limit": "1"
+    },
+    {
+      "q": 6,
+      "eta": "1/256",
+      "N": 3,
+      "J_increment_over_eta_log": "[-0.88825952537577117387295715832762609265041497328418603 +/- 3.82e-54]",
+      "J_limit": "-1",
+      "A_increment_over_eta_log": "[4.70471684082027425819049687737083349317174791418483385 +/- 8.18e-54]",
+      "A_limit": "5"
+    }
+  ]
+}

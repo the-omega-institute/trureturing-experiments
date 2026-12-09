@@ -1,0 +1,131 @@
+{
+  "scope": "exact finite identities and directed complete rational source; no physical roots or Lean acceptance",
+  "supporting_assertions": 1641,
+  "counts": {
+    "finite_joint_Peano_tent_including_internal_walls": 144,
+    "same_source_exact_residual_identity": 144,
+    "centered_rational_period_zero_mean": 128,
+    "exact_rational_harmonic_cusp_head": 384,
+    "cusp_head_has_no_unpaid_crossing": 384,
+    "complete_centered_harmonic_bound": 384,
+    "complete_integer_source_normalization": 1,
+    "complete_integer_cusp_bound": 4,
+    "complete_rational_cusp_explicit_bound": 12,
+    "complete_joint_determinant_cusp_bound": 12,
+    "literal_normalized_residual_cusp_bound": 12,
+    "complete_correlated_residual_increases": 12,
+    "complete_correlated_determinant_decreases": 12,
+    "complete_global_log_modulus": 8
+  },
+  "fixtures": [
+    {
+      "q": 2,
+      "N": 1,
+      "eta": "1/128",
+      "J_ratio": "[-1.03077514588019278215611289411 +/- 2.72e-30]",
+      "A_ratio": "[1.31895993607532187861750316006 +/- 3.17e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 1
+    },
+    {
+      "q": 4,
+      "N": 2,
+      "eta": "1/128",
+      "J_ratio": "[-0.950837446246791873217713721859 +/- 4.42e-31]",
+      "A_ratio": "[3.16219892436460904675612696342 +/- 7.01e-31]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 3
+    },
+    {
+      "q": 8,
+      "N": 4,
+      "eta": "1/128",
+      "J_ratio": "[-0.815945729228290955341380946840 +/- 3.82e-31]",
+      "A_ratio": "[6.00341925851396042533821830415 +/- 1.07e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 7
+    },
+    {
+      "q": 2,
+      "N": 1,
+      "eta": "1/512",
+      "J_ratio": "[-1.02111747575755688108499971510 +/- 3.59e-32]",
+      "A_ratio": "[1.24384881988926466714515062166 +/- 4.06e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 1
+    },
+    {
+      "q": 4,
+      "N": 2,
+      "eta": "1/512",
+      "J_ratio": "[-0.958472765024184765164199571338 +/- 9.97e-32]",
+      "A_ratio": "[3.11534156810341723752361197544 +/- 4.70e-31]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 3
+    },
+    {
+      "q": 8,
+      "N": 4,
+      "eta": "1/512",
+      "J_ratio": "[-0.853503204019050546209620561304 +/- 1.59e-31]",
+      "A_ratio": "[6.20235798234594433998636592402 +/- 3.39e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 7
+    },
+    {
+      "q": 2,
+      "N": 1,
+      "eta": "1/2048",
+      "J_ratio": "[-1.01656723313857285618129652000 +/- 1.58e-31]",
+      "A_ratio": "[1.19837931946701721693003736073 +/- 4.68e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 1
+    },
+    {
+      "q": 4,
+      "N": 2,
+      "eta": "1/2048",
+      "J_ratio": "[-0.965147827295012315766162740191 +/- 3.73e-31]",
+      "A_ratio": "[3.09134916959778873486084186124 +/- 6.76e-31]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 3
+    },
+    {
+      "q": 8,
+      "N": 4,
+      "eta": "1/2048",
+      "J_ratio": "[-0.879270819103125709430455694753 +/- 4.58e-31]",
+      "A_ratio": "[6.34130288827086883141854459221 +/- 1.97e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 7
+    },
+    {
+      "q": 2,
+      "N": 1,
+      "eta": "1/8192",
+      "J_ratio": "[-1.01383986614491803137128457569 +/- 5.51e-31]",
+      "A_ratio": "[1.16756325480810366915136084443 +/- 3.34e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 1
+    },
+    {
+      "q": 4,
+      "N": 2,
+      "eta": "1/8192",
+      "J_ratio": "[-0.970282098665713197121200368506 +/- 2.59e-31]",
+      "A_ratio": "[3.07648664104342794778890277090 +/- 2.10e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 3
+    },
+    {
+      "q": 8,
+      "N": 4,
+      "eta": "1/8192",
+      "J_ratio": "[-0.897613445846140081752860859549 +/- 1.76e-31]",
+      "A_ratio": "[6.44097503520479286118940466678 +/- 3.74e-30]",
+      "asymptotic_J_ratio": -1,
+      "asymptotic_A_ratio": 7
+    }
+  ],
+  "arithmetic_precision_bits": 192
+}
