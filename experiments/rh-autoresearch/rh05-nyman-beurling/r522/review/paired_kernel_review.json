@@ -1,0 +1,26 @@
+{
+  "status": "supporting_checks_passed",
+  "assertions": 3684,
+  "scope": "exact rational kernel masses, signs, all tails, chart covariance and Peano hinge reconstruction",
+  "analytic_suppliers_proved": false,
+  "actual_root_pairs_constructed": false,
+  "lean_verified": false,
+  "root_scale_consequence": "conditional original pairs require 2 sum D_n > Y*delta/2; no contradiction",
+  "complete_quadrature_sign_fixtures": [
+    {
+      "x": "41/10",
+      "delta": "1/10000",
+      "sign": -1,
+      "lower_decimal_diagnostic": -3.795750635115269e-05,
+      "upper_decimal_diagnostic": -3.7945776483958596e-05
+    },
+    {
+      "x": "49/10",
+      "delta": "1/10000",
+      "sign": 1,
+      "lower_decimal_diagnostic": 4.1394945202247116e-05,
+      "upper_decimal_diagnostic": 4.1407394548882543e-05
+    }
+  ],
+  "result": "Peano kernel is nonpositive, affine moments vanish, Bernoulli lattice normalization is correct; no positivity on nonconvex actual Phi"
+}
