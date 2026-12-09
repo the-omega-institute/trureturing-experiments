@@ -1,0 +1,131 @@
+{
+  "scope": "Independent exact algebra and directed controls; no Lean or original endpoints",
+  "exact_algebra_cases": 27405,
+  "assertions": {
+    "exact_rational_curvature_and_sign": 27405,
+    "exact_inverse_sqrt_coefficient": 27405,
+    "exact_kappa_annihilation": 27405,
+    "exact_arbitrary_shared_analytic_values": 4144,
+    "literal_finite_sum_oddness": 1932,
+    "anchor_exact_first_modular_inverse": 28,
+    "anchor_exact_second_modular_inverse": 28,
+    "signed_anchor_chain": 28,
+    "raw_anchor_mismatch_preserved": 28,
+    "moderate_physical_normalization": 4,
+    "moderate_physical_sign": 4,
+    "original_fixture_joint_coefficient_sign": 1,
+    "fixture_asymptotic_limit_control": 1,
+    "fixture_actual_modular_inverse": 4,
+    "fixture_exact_retained_suffix": 4,
+    "fixture_exact_signed_retained_suffix": 4,
+    "complete_sqrt_prefix_improves_coarse_envelope": 4,
+    "fixture_all_two_step_growth": 22078,
+    "complete_coarse_prefix_still_large": 1,
+    "complete_sqrt_prefix_still_large": 1,
+    "inherited_joint_suffix_radius": 1,
+    "anchor_wrong_oddness_sign_countercontrol": 1,
+    "original_anchor_literal_oddness": 1,
+    "whole_b_suffix_literal_cotangent_value": 1,
+    "whole_a_suffix_literal_cotangent_value": 1,
+    "entire_suffix_including_elementary_terms": 1
+  },
+  "total_assertions": 110515,
+  "physical": {
+    "source_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+    "inherited_g_data_sha256": "26f16e4f346cbac342263bed7f8bbb79968f62d302bfb1ee2eb5f9acb47f25ae",
+    "normalized_curvature": "[-0.0004995004995004995004995004995004995004995 +/- 5.01e-46]",
+    "normalized_g_coefficients": [
+      "[-3.921107195640183452807366775253111311723e-7 +/- 2.22e-47]",
+      "[0.0003923067749238003544533770458640737867379 +/- 8.27e-45]",
+      "[-7.846135498476007089067540917281475734758e-7 +/- 1.66e-47]"
+    ],
+    "joint_suffix_value": "[1.686159087196621891953154e-5 +/- 4.46e-30]",
+    "joint_suffix_radius": "[3.225054944023269104038113e-30 +/- 3.87e-56]",
+    "complete_shared_suffix_value": "[-0.00211591934063219168486690176520454939850748969 +/- 2.51e-48]",
+    "small_cotangent_values": [
+      "[0.898922043580146214638287193587684009619796857 +/- 1.47e-46]",
+      "[1.79784420656067400141910033774085400935085634 +/- 4.49e-45]"
+    ],
+    "complete_coarse_prefix_radius": "[1.616922503580233459030629e+8118 +/- 3.37e+8093]",
+    "complete_sqrt_prefix_radius": "[7.876877273929272341166253e+8117 +/- 3.63e+8092]",
+    "chains": [
+      {
+        "name": "r1",
+        "chains": [
+          {
+            "branch": "b",
+            "length": 5485,
+            "tail": [
+              [
+                5483,
+                2,
+                2001
+              ],
+              [
+                5484,
+                1,
+                2
+              ]
+            ],
+            "coarse_radius": "[2.182433389104203848471783e-2635 +/- 1.15e-2660]",
+            "sqrt_majorant_radius": "[1.063177729695461551199866e-2635 +/- 1.84e-2660]"
+          },
+          {
+            "branch": "a",
+            "length": 5485,
+            "tail": [
+              [
+                5484,
+                1,
+                1000
+              ]
+            ],
+            "coarse_radius": "[4.367049211597511900792038e-2635 +/- 4.47e-2660]",
+            "sqrt_majorant_radius": "[2.127418637120618563950932e-2635 +/- 2.34e-2660]"
+          }
+        ]
+      },
+      {
+        "name": "r2",
+        "chains": [
+          {
+            "branch": "b",
+            "length": 5559,
+            "tail": [
+              [
+                5557,
+                2,
+                2001
+              ],
+              [
+                5558,
+                1,
+                2
+              ]
+            ],
+            "coarse_radius": "[2.182433389104203848471783e-2635 +/- 1.15e-2660]",
+            "sqrt_majorant_radius": "[1.063177729695461551199866e-2635 +/- 1.84e-2660]"
+          },
+          {
+            "branch": "a",
+            "length": 5557,
+            "tail": [
+              [
+                5556,
+                1,
+                1000
+              ]
+            ],
+            "coarse_radius": "[4.367049211597511900792038e-2635 +/- 4.47e-2660]",
+            "sqrt_majorant_radius": "[2.127418637120618563950932e-2635 +/- 2.34e-2660]"
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Elementary terms and all original endpoint transport budgets remain.",
+    "Shared analytic values are inherited directed enclosures, not new quadrature.",
+    "Finite controls do not prove universal analytic statements."
+  ]
+}
