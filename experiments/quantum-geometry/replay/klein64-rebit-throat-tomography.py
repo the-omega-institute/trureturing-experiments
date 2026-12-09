@@ -272,6 +272,89 @@ def verify_seven_state_instrument():
     print(f"c=0 collision probabilities for all 7 inputs: {', '.join(map(str, probabilities))}")
 
 
+def verify_finite_copy_local_response():
+    def dyad(left, right):
+        return tuple(tuple(a*b for b in right) for a in left)
+
+    def tensor_value_and_derivative(base, tangent, k):
+        value, derivative = base, tangent
+        for _ in range(k - 1):
+            derivative = add(tensor(derivative, base), tensor(value, tangent))
+            value = tensor(value, base)
+        return value, derivative
+
+    def verify(k, alpha, beta, fill):
+        dimension = 2**k
+        anchor = (1,) + (0,) * (dimension - 1)
+        zero = (0,) * dimension
+        excitations = {2**i: i for i in range(k)}
+        width = 1 if k == 1 else 2
+        # Walsh rows give a rational orthonormal basis at k=1 and k=4.
+        rows = tuple(
+            tuple(Fraction((-1)**((i & excitations[word]).bit_count() % 2), width)
+                  if word in excitations else 0 for word in range(dimension))
+            for i in range(k)
+        )
+        basis = (anchor, *rows)
+        assert multiply(basis, tuple(zip(*basis, strict=True))) == tuple(
+            tuple(int(i == j) for j in range(k+1)) for i in range(k+1)
+        )
+
+        main = (tuple(alpha*x for x in anchor), tuple(beta*x for x in rows[0]))
+        capacities = (1 - beta**2,) + (Fraction(1),) * (k - 1)
+        # A nonnegative weight represents the squared real Kraus prefactor.
+        weighted = [(Fraction(1), main)]
+        weighted.extend((fill*capacity, (zero, row))
+                        for capacity, row in zip(capacities, rows, strict=True)
+                        if fill*capacity > 0)
+        assert all(weight >= 0 for weight, _ in weighted)
+        if sum(capacities) == 0:
+            assert len(weighted) == 1
+        branches = tuple((weight, operator, tuple(zip(*operator, strict=True)))
+                         for weight, operator in weighted)
+        effect = reduce(add, (scale(weight, multiply(adj, operator))
+                              for weight, operator, adj in branches))
+        q = alpha**2
+        effect_weights = (q, beta**2 + fill*capacities[0]) + (fill,) * (k - 1)
+        assert all(0 <= weight <= 1 for weight in effect_weights)
+        assert effect == reduce(add, (scale(weight, dyad(row, row))
+                                      for weight, row in zip(effect_weights, basis, strict=True)))
+
+        def accepted(matrix):
+            return reduce(add, (scale(weight, multiply(multiply(operator, matrix), adj))
+                                for weight, operator, adj in branches))
+
+        base = ((1, 0), (0, 0))
+        # The scalar normalizations of both input paths cancel on conditioning.
+        value, diagonal_tangent = tensor_value_and_derivative(base, ((0, 0), (0, 1)), k)
+        _, coherent_tangent = tensor_value_and_derivative(base, X, k)
+        assert value == dyad(anchor, anchor)
+        assert accepted(value) == ((q, 0), (0, 0)) and 0 < q <= 1
+        # Both observed numerators vanish at the anchor, so their slopes divide by q.
+        leakage = accepted(diagonal_tangent)[1][1] / q
+        coherence = accepted(coherent_tangent)[0][1] / q
+        assert leakage == (beta**2 + fill*(k-beta**2)) / q
+        assert coherence == width*beta / alpha
+        assert 0 <= leakage <= k / q
+        assert coherence**2 <= min(k*leakage, k/q)
+        no_capacity = sum(capacities) == 0
+        assert (leakage == k/q) == (fill == 1 or no_capacity)
+        assert (coherence**2 == k/q) == (abs(beta) == 1)
+        assert (coherence**2 == k*leakage) == (fill == 0 or no_capacity)
+        return q, leakage, coherence
+
+    probes = tuple(product((1, 4), map(Fraction, ("1", "3/4", "1/2")),
+                           map(Fraction, ("-1", "-1/2", "0", "1/2", "1")),
+                           map(Fraction, ("0", "1/3", "1/2", "1"))))
+    results = {parameters: verify(*parameters) for parameters in probes}
+    for parameters in ((1, Fraction(1), Fraction(1), Fraction(0)),
+                       (4, Fraction(3, 4), Fraction(1, 2), Fraction(0)),
+                       (4, Fraction(3, 4), Fraction(1, 2), Fraction(1))):
+        q, leakage, coherence = results[parameters]
+        print(f"k={parameters[0]} q={q} wrong-label slope={leakage} off-diagonal slope={coherence}")
+    print(f"{len(results)} exact Kraus instruments verified")
+
+
 def verify_three_level_composition():
     gram_factor = DOT_CROSS_FACTOR
     transpose_factor = tuple(zip(*gram_factor, strict=True))
@@ -892,6 +975,8 @@ if __name__ == "__main__":
     replays = parser.add_mutually_exclusive_group()
     replays.add_argument("--seven-state-instrument", action="store_true",
                          help="replay the seven-state conditional preparation certificate")
+    replays.add_argument("--finite-copy-local-response", action="store_true",
+                         help="replay first-order responses of accepted finite-copy instruments")
     replays.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
     replays.add_argument("--three-level", action="store_true", help="replay the real three-level witnesses")
     replays.add_argument("--rectangular-purity", action="store_true",
@@ -915,6 +1000,8 @@ if __name__ == "__main__":
         verify_qutrit_by_n()
     elif arguments.seven_state_instrument:
         verify_seven_state_instrument()
+    elif arguments.finite_copy_local_response:
+        verify_finite_copy_local_response()
     elif arguments.four_by_n:
         verify_four_by_n()
     elif arguments.five_by_five:
