@@ -606,6 +606,16 @@ Restrict each input to the first five Cayley–Dickson basis vectors. The output
 
 With all eight basis vectors on the second input, the companion $5\times8$ witness has rank 8 and purity $1/8$. Each cross block has squared Frobenius norm 8. This saturates the per-pair bound from the two isometric slices, giving raw $\operatorname{tr}(C^2)=40+2\cdot10\cdot8=200$.
 
+### Five-by-five purity for signed-coordinate products
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-signed
+~~~
+
+Suppose every product of input basis vectors is a signed vector from one orthonormal output basis. Each used output label contributes its multiplicity as an eigenvalue of the row Gram matrix. There are at least eight used labels by the independent four-by-five rank bound, applied to a restriction of the first input. Two distinct rows share an even number of labels because the cross Gram is skew and pairs shared labels at transposed positions. The replay exhausts all ten multiplicity profiles with at least eight labels, multiplicities at most four, and raw squared trace above 81. None has row supports of size five with all pair intersections even. [Four-by-five rank bound](https://github.com/the-omega-institute/trureturing-requests/issues/1843)
+
+If a label occurs five times, put it on the diagonal by permuting the columns. Skew symmetry then requires the other labels to occur at paired positions across the diagonal. For each label those pairs form a matching, so its multiplicity is two or four. With at least eight used labels, raw squared trace is at most 89, and equality forces spectrum $(5,4,4,4,2,2,2,2)$. The replay checks all 784 polarized mixed coefficients of the signed octonion table and all 3,136 five-by-five coordinate boxes. Of those boxes, 448 give 89 with a label occurring five times and 2,688 give 81 with maximum multiplicity four. It also constructs an exact Gram witness for each value. These bounds concern the signed-coordinate subclass of the five-by-five problem. [Registered subclass probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7544331441)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh

@@ -1,6 +1,7 @@
 """Replay exact real-product witnesses for a normalized-square beat."""
 
 import argparse
+from collections import Counter
 from fractions import Fraction
 from functools import reduce
 from itertools import combinations, product
@@ -619,12 +620,17 @@ def octonion_product(left, right):
     return first + second
 
 
-def verify_five_by_five():
+def octonion_basis_table():
     basis = tuple(tuple(int(i == j) for j in range(8)) for i in range(8))
     table = tuple(tuple(octonion_product(u, v) for v in basis) for u in basis)
     for i, j in product(range(8), repeat=2):
         # Each column has the single signed unit entry specified by XOR.
         assert tuple(map(abs, table[i][j])) == basis[i ^ j]
+    return table
+
+
+def verify_five_by_five():
+    table = octonion_basis_table()
 
     def verify_flat_factor(factor, n, raw_purity):
         transposed = tuple(zip(*factor, strict=True))
@@ -688,6 +694,99 @@ def verify_five_by_five():
             _, rotated_row_gram, rotated_moments = verify_flat_factor(rotated, n, raw_purity)
             assert rotated_row_gram == row_gram
             print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
+
+
+def verify_signed_five_by_five():
+    table = octonion_basis_table()
+    labels = tuple(tuple(i ^ j for j in range(8)) for i in range(8))
+    signs = tuple(tuple(table[i][j][labels[i][j]] for j in range(8)) for i in range(8))
+    pairs = tuple(combinations(range(8), 2))
+    for (i, j), (a, b) in product(pairs, repeat=2):
+        # Polarized mixed coefficients of the actual signed table.
+        first = signs[i][a] * signs[j][b] * (labels[i][a] == labels[j][b])
+        second = signs[i][b] * signs[j][a] * (labels[i][b] == labels[j][a])
+        assert first + second == 0
+
+    subsets = tuple(combinations(range(8), 5))
+    histogram = Counter()
+    for left, right in product(subsets, repeat=2):
+        frequencies = Counter(labels[i][j] for i, j in product(left, right)).values()
+        histogram[max(frequencies), sum(frequency**2 for frequency in frequencies)] += 1
+    assert histogram == {(5, 89): 448, (4, 81): 2688}
+    print(f"Octonion coordinate boxes={sum(histogram.values())} histogram={sorted(histogram.items())}")
+    print(f"Signed octonion table: {len(pairs)**2} polarized mixed coefficients verified")
+
+    left = (0, 1, 2, 3, 4)
+    identity = tuple(tuple(int(i == j) for j in range(5)) for i in range(5))
+    for right, raw_purity, spectrum in (
+        (left, 89, (5, 4, 4, 4, 2, 2, 2, 2)),
+        ((0, 1, 2, 4, 5), 81, (4, 4, 3, 3, 3, 3, 3, 2)),
+    ):
+        factor = tuple(zip(*(table[i][j] for i, j in product(left, right)), strict=True))
+        transposed = tuple(zip(*factor, strict=True))
+        state = multiply(transposed, factor)
+        row_gram = multiply(factor, transposed)
+        energies = diagonal(row_gram)
+        assert row_gram == tuple(tuple(energy if i == j else 0 for j in range(8))
+                                 for i, energy in enumerate(energies))
+        assert tuple(sorted(energies, reverse=True)) == spectrum
+        assert exact_matrix_rank(state) == 8
+        assert trace(state) == 25 and trace(multiply(state, state)) == raw_purity
+        flat_real_product_blocks(state, identity)
+        print(f"rows={left} columns={right} spectrum={spectrum} raw purity={raw_purity}")
+
+    rows = range(5)
+    row_pairs = tuple(combinations(rows, 2))
+    supports = {width: tuple(combinations(rows, width)) for width in range(1, 5)}
+    pair_masks = {
+        support: sum(1 << i for i, (a, b) in enumerate(row_pairs) if a in support and b in support)
+        for choices in supports.values() for support in choices
+    }
+
+    def frequency_profiles(total, cap):
+        if total == 0:
+            yield ()
+        for frequency in range(min(total, cap), 0, -1):
+            for tail in frequency_profiles(total - frequency, frequency):
+                yield (frequency, *tail)
+
+    def has_even_row_intersections(profile):
+        def place_label(index, row_sizes, parity, previous_choice):
+            if index == len(profile):
+                return row_sizes == (5,) * 5 and parity == 0
+            frequency = profile[index]
+            start = previous_choice if index and frequency == profile[index - 1] else 0
+            # Row relabeling fixes the first support. Equal-frequency labels
+            # can be placed in nondecreasing support order.
+            choices = supports[frequency][start:] if index else supports[frequency][:1]
+            remaining = len(profile) - index - 1
+            for choice, support in enumerate(choices, start=start):
+                sizes = tuple(size + (row in support) for row, size in enumerate(row_sizes))
+                if all(size <= 5 <= size + remaining for size in sizes):
+                    if place_label(index + 1, sizes, parity ^ pair_masks[support], choice):
+                        return True
+            return False
+
+        return place_label(0, (0,) * 5, 0, 0)
+
+    candidates = []
+    for profile in frequency_profiles(25, 4):
+        energy = sum(frequency**2 for frequency in profile)
+        if len(profile) >= 8 and energy > 81:
+            candidates.append((energy, profile))
+    assert len(candidates) == 10
+    for energy, profile in sorted(candidates, reverse=True):
+        assert not has_even_row_intersections(profile)
+        print(f"energy={energy} profile={profile} parity-compatible incidences=0")
+
+    # A frequency-five label leaves ten transposed pairs. Every other label
+    # occupies a matching of size one or two among those pairs.
+    energies = tuple((25 + 4*doubles + 16*quadruples, doubles, quadruples)
+                     for quadruples in range(6)
+                     for doubles in (10 - 2*quadruples,)
+                     if doubles + quadruples >= 7)
+    assert max(energies) == (89, 4, 3)
+    print("Signed-coordinate bound at rank at least 8: raw purity ≤ 89, or ≤ 81 without a frequency-five label")
 
 
 def verify_three_factor_cross_energy():
@@ -803,6 +902,8 @@ if __name__ == "__main__":
                          help="replay the sharp real four-by-n purity witnesses")
     replays.add_argument("--five-by-five", action="store_true",
                          help="replay the restricted octonion purity witnesses")
+    replays.add_argument("--five-by-five-signed", action="store_true",
+                         help="replay signed-coordinate five-by-five purity and row incidence")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
                          help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
@@ -818,6 +919,8 @@ if __name__ == "__main__":
         verify_four_by_n()
     elif arguments.five_by_five:
         verify_five_by_five()
+    elif arguments.five_by_five_signed:
+        verify_signed_five_by_five()
     elif arguments.three_factor_cross_energy:
         verify_three_factor_cross_energy()
     elif arguments.three_level:
