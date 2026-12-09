@@ -1,0 +1,172 @@
+{
+  "scope": "finite supporting controls; no Lean or original-root acquisition",
+  "source_sha256": "4e2fe06ca0b22c741e14f8969acf0170f5f57757f9afc59a4a47a4796c5e128b",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "assertions": {
+    "actual_ordered_digit": 150,
+    "complete_phase_seam_sweep_maximum": 42,
+    "complete_phase_seam_sweep_minimum": 42,
+    "exact_envelope_in_actual_cf_geometry": 10,
+    "exact_inverse_cylinder_gap": 10,
+    "exact_width_seam_formula": 522,
+    "finite_control_for_uniform_tail": 1800,
+    "half_integer_exact_envelope": 20,
+    "half_width_infinite_value": 1,
+    "integer_width_zero_head": 20,
+    "joint_both_signed_deficits": 1800,
+    "joint_envelope": 1800,
+    "literal_cutoff_reaches_prefix": 150,
+    "literal_original_gap_cutoff": 10,
+    "noninteger_width_unique_maximum": 1749,
+    "noninteger_width_unique_minimum": 1749,
+    "odd_same_side_actual_interval": 10,
+    "periodic_numerator": 1800,
+    "piecewise_affine_phase_chord": 957,
+    "sample_above_exact_width_minimum": 1566,
+    "sample_below_certified_width_maximum": 1566,
+    "scalar_deficit_identity": 4225,
+    "scalar_translation_bound": 4225,
+    "simultaneous_global_maximum": 1800,
+    "simultaneous_global_minimum": 1800,
+    "stationary_inside_seam_cell": 58,
+    "two_scalar_phase_distance_suppliers": 1800,
+    "unchanged_original_input": 1,
+    "uniform_full_head_cutoff_condition": 10
+  },
+  "total_assertions": 29693,
+  "width_boxes": [
+    {
+      "K": 1,
+      "interval": [
+        "1/997",
+        "3/4"
+      ],
+      "seams": 2,
+      "stationary_candidates": 0,
+      "minimum": "1/4",
+      "maximum_upper": "[0.99899699097291875626880641925777331995987963891675025075225677031 +/- 9.33e-67]"
+    },
+    {
+      "K": 1,
+      "interval": [
+        "1",
+        "3/2"
+      ],
+      "seams": 2,
+      "stationary_candidates": 1,
+      "minimum": "0",
+      "maximum_upper": "[0.17157287525380990239662255158060384286065624924610385364664052402 +/- 1.47e-66]"
+    },
+    {
+      "K": 1,
+      "interval": [
+        "7/6",
+        "11/4"
+      ],
+      "seams": 3,
+      "stationary_candidates": 2,
+      "minimum": "0",
+      "maximum_upper": "[0.17157287525380990239662255158060384286065624924610385364664052402 +/- 1.47e-66]"
+    },
+    {
+      "K": 2,
+      "interval": [
+        "1/997",
+        "3/4"
+      ],
+      "seams": 3,
+      "stationary_candidates": 0,
+      "minimum": "1/3",
+      "maximum_upper": "[1.4979939819458375125376128385155466399197592778335005015045135406 +/- 2.19e-65]"
+    },
+    {
+      "K": 2,
+      "interval": [
+        "1",
+        "3/2"
+      ],
+      "seams": 2,
+      "stationary_candidates": 1,
+      "minimum": "0",
+      "maximum_upper": "[0.20849737787081881899676849272147914857948163383509963926333108160 +/- 2.14e-66]"
+    },
+    {
+      "K": 2,
+      "interval": [
+        "7/6",
+        "11/4"
+      ],
+      "seams": 5,
+      "stationary_candidates": 4,
+      "minimum": "0",
+      "maximum_upper": "[0.20849737787081881899676849272147914857948163383509963926333108160 +/- 2.14e-66]"
+    },
+    {
+      "K": 5,
+      "interval": [
+        "1/997",
+        "3/4"
+      ],
+      "seams": 9,
+      "stationary_candidates": 1,
+      "minimum": "167/450",
+      "maximum_upper": "[2.2783182881979271146773654296221999331327315279170845870946171849 +/- 1.21e-65]"
+    },
+    {
+      "K": 5,
+      "interval": [
+        "1",
+        "3/2"
+      ],
+      "seams": 6,
+      "stationary_candidates": 4,
+      "minimum": "0",
+      "maximum_upper": "[0.23085609279487845679047623071031868047705919354960667500130035631 +/- 1.36e-67]"
+    },
+    {
+      "K": 5,
+      "interval": [
+        "7/6",
+        "11/4"
+      ],
+      "seams": 19,
+      "stationary_candidates": 11,
+      "minimum": "0",
+      "maximum_upper": "[0.23085609279487845679047623071031868047705919354960667500130035631 +/- 1.36e-67]"
+    },
+    {
+      "K": 12,
+      "interval": [
+        "1/997",
+        "3/4"
+      ],
+      "seams": 36,
+      "stationary_candidates": 2,
+      "minimum": "18919807/48024900",
+      "maximum_upper": "[3.0911745698857032859038877093039580501967663452116812197052919219 +/- 4.19e-65]"
+    },
+    {
+      "K": 12,
+      "interval": [
+        "1",
+        "3/2"
+      ],
+      "seams": 24,
+      "stationary_candidates": 8,
+      "minimum": "0",
+      "maximum_upper": "[0.24343647385587237318782429997470219547589102450332946458215585994 +/- 2.87e-66]"
+    },
+    {
+      "K": 12,
+      "interval": [
+        "7/6",
+        "11/4"
+      ],
+      "seams": 75,
+      "stationary_candidates": 24,
+      "minimum": "0",
+      "maximum_upper": "[0.24343647385587237318782429997470219547589102450332946458215585994 +/- 2.87e-66]"
+    }
+  ],
+  "M_infinity_at_half": "[0.6168502750680849136771556874922594459571062129525494141508343360137528 +/- 1.41e-72]"
+}
