@@ -1021,7 +1021,7 @@ def verify_five_by_five_four_plane():
             print("Hodge amplitude at theta=0: original identification=0, top-output SVD identification=2")
 
 
-def verify_five_by_five_spectral_cap(*, explicit_gap=False):
+def verify_five_by_five_spectral_cap(study="original"):
     def constant(value):
         return (Fraction(value), 0, 0)
 
@@ -1098,8 +1098,11 @@ def verify_five_by_five_spectral_cap(*, explicit_gap=False):
         peak = max(record[0] for record in candidates)
         return len(candidates), sorted((record for record in candidates if record[0] == peak), reverse=True)
 
-    if explicit_gap:
+    if study == "explicit-gap":
         verify_five_by_five_explicit_gap(maximizing_spectra)
+        return
+    if study == "sharp":
+        verify_five_by_five_sharp_purity(maximizing_spectra)
         return
 
     switch = Fraction(32, 75)
@@ -1195,6 +1198,28 @@ def verify_five_by_five_explicit_gap(maximizing_spectra):
     print(f"Original nonlinear cap crossing bracket: ({lower}, {upper})")
     print(f"Original nonlinear relaxed normalized peak bracket: ({peak_at_cutoff(upper)/625}, "
           f"{peak_at_cutoff(lower)/625})")
+
+
+def verify_five_by_five_sharp_purity(maximizing_spectra):
+    # For 0 <= deficit <= 3/4, the chord of sqrt(1-deficit) gives
+    # a fifth-eigenvalue cap of 2 + 4*deficit/3. Otherwise use cap 4.
+    split = Fraction(3, 4)
+    maximizing_spectrum = (5, 4, 4, 4, 2, 2, 2, 2) + (0,) * 17
+    assert sum(maximizing_spectrum) == 25
+    assert sum(value**2 for value in maximizing_spectrum) == 89
+
+    near_count, near_maxima = maximizing_spectra(
+        Fraction(0), split, (2, Fraction(4, 3), 0)
+    )
+    assert near_count == 60 and near_maxima == [(89, 0, 2, maximizing_spectrum)]
+    print(f"Leading eigenvalue at least 17/4: {near_count} checked vertices, raw maximum 89")
+    print(f"  Unique maximizing spectrum: {maximizing_spectrum[:8]}")
+
+    far_count, far_maxima = maximizing_spectra(split, Fraction(1), (4, 0, 0))
+    assert far_count == 46 and {record[0] for record in far_maxima} == {Fraction(705, 8)}
+    print(f"Leading eigenvalue between 4 and 17/4: {far_count} checked vertices, "
+          f"raw maximum {far_maxima[0][0]}")
+    print(f"Normalized maximum: {Fraction(89, 625)}")
 
 
 def verify_five_by_five_leading_five():
@@ -1393,6 +1418,8 @@ if __name__ == "__main__":
                          help="replay the exact five-by-five spectral relaxation and its ties")
     replays.add_argument("--five-by-five-explicit-gap", action="store_true",
                          help="replay the tightened five-by-five spectral bound and algebraic bracket")
+    replays.add_argument("--five-by-five-sharp-purity", action="store_true",
+                         help="replay the sharp scalar spectrum bound after the rank-two skew reduction")
     replays.add_argument("--five-by-five-leading-five", action="store_true",
                          help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
@@ -1421,7 +1448,9 @@ if __name__ == "__main__":
     elif arguments.five_by_five_spectral_cap:
         verify_five_by_five_spectral_cap()
     elif arguments.five_by_five_explicit_gap:
-        verify_five_by_five_spectral_cap(explicit_gap=True)
+        verify_five_by_five_spectral_cap("explicit-gap")
+    elif arguments.five_by_five_sharp_purity:
+        verify_five_by_five_spectral_cap("sharp")
     elif arguments.five_by_five_leading_five:
         verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:
