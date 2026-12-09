@@ -1,0 +1,164 @@
+{
+  "scope": "written joint finite-wall theorem; supporting controls only",
+  "source_sha256": "4b40110836f60cf4a1d7d8c511569351c41b2d2eaac606f1717fb0ca461b4701",
+  "assertions": {
+    "uniform_cutoff_defect": 5951,
+    "exact_convergent_weight": 5951,
+    "same_endpoint_center_geometry": 5951,
+    "literal_original_cutoff": 4685,
+    "one_wall_with_open_left_endpoint": 176895,
+    "exact_finite_forward_secant": 4685,
+    "exact_finite_backward_secant": 4685,
+    "joint_wall_mass_lower_bound": 4685,
+    "joint_signed_log_filter": 4685,
+    "harmonic_cutoff_dominates_nested_cutoff": 4500,
+    "harmonic_charge_dominates_both_stopped_logs": 4500,
+    "filtered_weight_below_original": 4500,
+    "active_center_past_corrected_midpoint": 3714,
+    "exact_active_cutoff_constraint": 3714,
+    "active_center_improves_actual_gap_bound": 3714,
+    "active_unsaturated_product_lower_bound": 3714,
+    "active_next_cutoff_lower_bound": 3714,
+    "distinct_rational_centers_own_disjoint_walls": 5299,
+    "charged_wall_is_actual_original_pair_wall": 5299,
+    "saturated_large_log_center_before_midpoint": 12,
+    "saturated_large_log_has_no_positive_weight": 12,
+    "nonempty_active_fixtures": 1,
+    "nonempty_inactive_fixtures": 1,
+    "nonempty_saturated_fixtures": 1,
+    "nonempty_unsaturated_fixtures": 1,
+    "nonempty_rational_left_seam_fixtures": 1,
+    "nonempty_rational_right_seam_fixtures": 1,
+    "nonempty_large_log_saturated_cancellation_fixtures": 1,
+    "exact_arbitrary_digit_family": 4,
+    "unsaturated_family_exact_nested_cutoffs": 4,
+    "active_center_can_lie_beyond_original_gap": 4,
+    "outside_gap_family_literal_cutoff": 4,
+    "deep_active_fixture_uses_same_convergent": 1,
+    "deep_active_fixture_keeps_relative_gap_and_product": 1,
+    "deep_active_integer_cutoff_nonempty_control": 1,
+    "moderate_phase_has_same_deep_convergent": 1,
+    "all_phase_active_integer_cutoff_nonempty_control": 1,
+    "all_phase_refinement_does_not_assume_tiny_phase": 1,
+    "unchanged_original_physical_supplier_fingerprint": 5,
+    "same_complete_error_forces_uncancelled_log_above_L": 1,
+    "responsible_phase_below_one_sixteenth": 1,
+    "every_eligible_actual_denominator_exceeds_five": 1,
+    "every_eligible_previous_denominator_pays_cutoff_defect": 1,
+    "original_next_cutoff_concrete_lower_bound": 1,
+    "same_original_signed_margin_is_strictly_positive": 1,
+    "actual_gap_additive_geometry_gain": 1,
+    "geometry_strictly_improves_previous_additive_cutoff_gain": 1
+  },
+  "total_assertions": 260907,
+  "finite_controls": {
+    "fixtures": 4685,
+    "kinds": {
+      "rational_right_seam": 77,
+      "rational_left_seam": 8170,
+      "active": 3714,
+      "saturated": 1098,
+      "unsaturated": 3402,
+      "inactive": 786,
+      "large_log_saturated_cancellation": 12
+    },
+    "maximum_owned_frequencies": 16,
+    "joint_samples": [
+      {
+        "y": "11/4",
+        "delta": "2/7",
+        "N": 2,
+        "Rplus": "3/8",
+        "joint_charge": "3/8",
+        "distinct_owned_frequencies": 2
+      },
+      {
+        "y": "12/5",
+        "delta": "2/19",
+        "N": 5,
+        "Rplus": "3/40",
+        "joint_charge": "3/40",
+        "distinct_owned_frequencies": 2
+      },
+      {
+        "y": "14/5",
+        "delta": "1/4",
+        "N": 2,
+        "Rplus": "3/5",
+        "joint_charge": "3/5",
+        "distinct_owned_frequencies": 2
+      },
+      {
+        "y": "14/5",
+        "delta": "2/7",
+        "N": 2,
+        "Rplus": "9/10",
+        "joint_charge": "9/10",
+        "distinct_owned_frequencies": 2
+      }
+    ]
+  },
+  "outside_gap_controls": [
+    {
+      "A": "16",
+      "q": 30,
+      "rho": "2",
+      "next_cutoff": 30
+    },
+    {
+      "A": "64",
+      "q": 30,
+      "rho": "2",
+      "next_cutoff": 30
+    },
+    {
+      "A": "1000",
+      "q": 30,
+      "rho": "2",
+      "next_cutoff": 30
+    },
+    {
+      "A": "1000000000000",
+      "q": 30,
+      "rho": "2",
+      "next_cutoff": 30
+    }
+  ],
+  "physical": {
+    "inputs_sha256": {
+      "r564/parity_cutoff.json": "dfb7ce10c0ed5145dc41ef18f104cb5d0e6e73c6d52935d10b80ed2b3a45ee4d",
+      "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3"
+    },
+    "required_uncancelled_odd_log": [
+      "[8.7389855626544840800372687476994990131941990251552997979331869429e+4056 +/- 1.40e+3991]",
+      "[8.7389855626544840800372687476994990131941990251552997979331869429e+4056 +/- 1.40e+3991]"
+    ],
+    "eligible_odd_stage_lower": 2769,
+    "minimal_eligible_convergent_denominator": [
+      "[2.3428625846455991902600464493689079993865751296207795739186407302e+1425 +/- 2.81e+1360]",
+      "[2.3428625846455991902600464493689079993865751296207795739186407302e+1425 +/- 2.81e+1360]"
+    ],
+    "next_cutoff_nonstrict_integer_lower": [
+      "[5.8571564616139979756501161234222699984664378240519489347966018256e+1424 +/- 2.99e+1359]",
+      "[5.8571564616139979756501161234222699984664378240519489347966018256e+1424 +/- 2.99e+1359]"
+    ],
+    "simple_next_cutoff_strict_lower": "5.857e1424",
+    "actual_log_inverse_gap_additive_gain": [
+      "[6563.3771148694437080547906284459792276851586021945155234668681303 +/- 4.04e-62]",
+      "[6563.3771148694437080547906284459792276851586021945155234668681303 +/- 4.04e-62]"
+    ],
+    "previous_cutoff_additive_gain": [
+      "[3281.8299069009571261857305346564506937303236131706373501181830319 +/- 3.31e-62]",
+      "[3281.8299069009571261857305346564506937303236131706373501181830319 +/- 3.31e-62]"
+    ],
+    "additional_gain_over_previous_cutoff": [
+      "[3281.5472079684865818690600937895285339548349890238781733486850985 +/- 2.67e-62]",
+      "[3281.5472079684865818690600937895285339548349890238781733486850985 +/- 2.67e-62]"
+    ],
+    "effective_weight": "max(0,w_j-2*max(0,1-(r_j-y)/Delta)/q_j)",
+    "original_roots_excluded": false,
+    "inherited_physical_suppliers_compiled": false,
+    "new_Lean_acceptance": false,
+    "changed_height_or_root_endpoints": false
+  }
+}
