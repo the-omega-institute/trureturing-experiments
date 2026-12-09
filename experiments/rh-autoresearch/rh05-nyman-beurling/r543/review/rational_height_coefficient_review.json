@@ -1,0 +1,26 @@
+{
+  "scope": "independent primary-source formula audit and finite diagnostics, not Lean acceptance",
+  "primary_pdf_sha256": "4c786619a6d2a81b1de6808f489a8a4f8c85de42d4a50d5c20f58f4a518fd9f9",
+  "primary_formula_locator": "printed page39 Proposition89; page38 Proposition85",
+  "r541_input_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "full_rational_argument_denominator_digits": 5483,
+  "stable_nonzero_kappa_coefficient_difference": [
+    "[-1.9304632724593418014473770795606672458210352885701991013167621940e-2639 +/- 3.32e-2704]",
+    "[-1.9304632724593418014473770795606672458210352885701991013167621940e-2639 +/- 3.32e-2704]"
+  ],
+  "standard_Baker_log_algebraic_hypotheses_automatically_discharged": false,
+  "transcendence_impossibility_or_no_other_route_claimed": false,
+  "original_fixed_height_changed": false,
+  "assertions": {
+    "exact_original_argument_shift": 1,
+    "both_arguments_below_one": 1,
+    "full_reduced_argument_denominator": 1,
+    "unimodular_argument_reduction": 1,
+    "kappa_coefficient_strictly_negative": 1,
+    "exact_coefficient_square_difference": 256,
+    "prop89_unit_normalization": 1,
+    "prop85_prop89_reciprocal_consistency": 64,
+    "normalized_height_reciprocal_consistency": 64
+  },
+  "total_assertions": 390
+}

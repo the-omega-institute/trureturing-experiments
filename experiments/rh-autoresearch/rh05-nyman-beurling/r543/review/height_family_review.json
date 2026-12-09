@@ -1,0 +1,44 @@
+{
+  "scope": "independent directed diagnostics, conditional on analytic suppliers, not Lean/kernel acceptance",
+  "original_F_at_interior_rational_enclosure": [
+    "[-2.3528396030690465988789228604374077989828808855513705380137398531e-216 +/- 4.92e-281]",
+    "[2.3218741562136450989385470509208999555366284501156900030435348858e-216 +/- 7.19e-283]"
+  ],
+  "same_common_anchor_enclosure_for_tuned_exact_family": [
+    "[-7.4690175647030744693692814193804764172904586454558875618791460994e-216 +/- 1.67e-281]",
+    "[-7.4690175647030744693692814193804764172904586454558875617783655314e-216 +/- 2.19e-282]"
+  ],
+  "one_minus_K_anchor_over_K_interior": [
+    "[1.0683189106431430430814703498682891568137556611164142848618447577e-5478 +/- 4.58e-5544]",
+    "[1.0683189106431430430814703498682891568137556611164142848618447577e-5478 +/- 4.58e-5544]"
+  ],
+  "outer_scale_log_inverse_lower": [
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]",
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]"
+  ],
+  "original_left_root_depth_log_inverse_lower": [
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]",
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]"
+  ],
+  "tuned_height_is_original_T0": false,
+  "original_root_uniqueness_or_existence_proved": false,
+  "depth_condition_requires_prelocalized_cusp_root": true,
+  "assertions": {
+    "full_interior_physical_denominator": 1,
+    "original_full_residual_at_interior_rational": 1,
+    "uniform_K_derivative_over_K_at_r_coefficient": 1,
+    "height_tuning_changes_smooth_slope_by_less_than_one": 1,
+    "same_anchor_weight_difference_positive": 1,
+    "exact_height_family_preserves_saved_common_anchor_interval": 1,
+    "inner_scale_less_than_outer_scale": 1,
+    "both_scales_in_complete_cusp_domain": 1,
+    "all_three_roots_inside_saved_physical_band": 1,
+    "full_physical_outer_scale_log_lower": 1,
+    "inner_left_sign_in_units_of_t": 624,
+    "inner_right_sign_in_units_of_t": 624,
+    "outer_left_sign_in_units_of_u": 624,
+    "unrestricted_envelope_maximum_inside_physical_cusp_domain": 1,
+    "original_left_root_requires_extreme_negative_residual_depth": 1
+  },
+  "total_assertions": 1884
+}

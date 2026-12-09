@@ -1,0 +1,122 @@
+{
+  "scope": "independent written argument and finite diagnostics, not Lean verification",
+  "universal_source": "Phi=sum B2(fract(n*x))/n^2 including all tails",
+  "secant_implies_fixed_finite_denominator_cap": false,
+  "secant_implies_bounded_denominator_cusp_in_fixed_K_gap_neighborhood": false,
+  "countercontrols_are_original_physical_roots": false,
+  "physical_fixed_height_changed": false,
+  "normalization_preserving_resonance_is_one_root_necessary_only": true,
+  "logarithmic_construction_cases": [
+    {
+      "B": 1,
+      "K": 0,
+      "q": 2
+    },
+    {
+      "B": 1,
+      "K": 1,
+      "q": 2
+    },
+    {
+      "B": 1,
+      "K": 5,
+      "q": 2
+    },
+    {
+      "B": 1,
+      "K": 30,
+      "q": 2
+    },
+    {
+      "B": 2,
+      "K": 0,
+      "q": 3
+    },
+    {
+      "B": 2,
+      "K": 1,
+      "q": 3
+    },
+    {
+      "B": 2,
+      "K": 5,
+      "q": 3
+    },
+    {
+      "B": 2,
+      "K": 30,
+      "q": 3
+    },
+    {
+      "B": 3,
+      "K": 0,
+      "q": 4
+    },
+    {
+      "B": 3,
+      "K": 1,
+      "q": 4
+    },
+    {
+      "B": 3,
+      "K": 5,
+      "q": 4
+    },
+    {
+      "B": 3,
+      "K": 30,
+      "q": 4
+    },
+    {
+      "B": 7,
+      "K": 0,
+      "q": 8
+    },
+    {
+      "B": 7,
+      "K": 1,
+      "q": 8
+    },
+    {
+      "B": 7,
+      "K": 5,
+      "q": 8
+    },
+    {
+      "B": 7,
+      "K": 30,
+      "q": 8
+    },
+    {
+      "B": 20,
+      "K": 0,
+      "q": 21
+    },
+    {
+      "B": 20,
+      "K": 1,
+      "q": 21
+    },
+    {
+      "B": 20,
+      "K": 5,
+      "q": 21
+    },
+    {
+      "B": 20,
+      "K": 30,
+      "q": 21
+    }
+  ],
+  "assertions": {
+    "both_endpoints_in_cusp_domain": 21,
+    "literal_complete_source_secant_enclosure": 21,
+    "arbitrarily_negative_complete_secant_from_supplier": 60,
+    "constructed_both_endpoints_in_cusp_domain": 60,
+    "whole_K_gap_neighborhood_avoids_bounded_denominators": 60,
+    "exact_rational_separation": 6348,
+    "literal_complete_global_modulus": 9,
+    "normalization_preserving_root_to_rational_transport": 9
+  },
+  "total_assertions": 6588
+}
