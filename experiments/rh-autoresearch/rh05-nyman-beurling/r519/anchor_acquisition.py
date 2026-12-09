@@ -138,6 +138,35 @@ def compare():
                 check(bmin<=bmax)
                 summary['possible_integer_digit_bounds']=[bmin,bmax]
         summaries.append(summary)
+    surviving_odd_chart=None
+    if root_v>0:
+        p,q,pp,r=even
+        S0,S1plus=qc*q+rc*p,qc*r+rc*pp
+        w=Y/(root_v*arb(S0)**2)-arb(S1plus)/S0
+        if w>1 and w<2:
+            cplus=F(p+pp,q+r)
+            lo,hi=[F(*(int(x) for x in e)) for e in geom['certificates'][1]['corridor']]
+            check(lo<c<cplus<hi)
+            check(p*(q+r)-(p+pp)*q==-1)
+            yplus=int(inp['chart_integer'])+(Pnum+Pprev*cplus)/(qc+rc*cplus)
+            check(yplus.denominator==S0+S1plus)
+            prefix_cap=sum(x+3 for x in digits+[1])
+            check(prefix_cap==1764)
+            vplus=Y/(arb(S0)*(S0+S1plus))
+            Fplus=R+vplus+arb(0,debit.upper())
+            check(Fplus>0)
+            z=w-1
+            check(z>0 and z<1)
+            surviving_odd_chart={'anchor':[str(cplus.numerator),str(cplus.denominator)],
+                'prefix_length':201,'appended_canonical_digit':1,
+                'finite_prefix_U_cap':prefix_cap,
+                'matrix':[str(p+pp),str(p),str(q+r),str(q)],
+                'physical_denominator':str(S0+S1plus),
+                'physical_affine_slope':str(S0),
+                'F_anchor_from_complete_transport':Fplus.str(110),
+                'common_delta_from_complete_transport':(arb(S0+S1plus)**3*Fplus).str(110),
+                'necessary_root_child_parameter':z.str(110),
+                'new_source_grid_used':False,'uniqueness_claimed':False}
     S0=int(inp['S'])
     delta=arb(S0)**3*Fvalue
     check(delta<0 or delta>0)
@@ -183,6 +212,7 @@ def compare():
             'anchor_Green':(delta_scale*Esm).str(70)},
         'normalized_odd_combined_residual_upper':normalized_odd_upper.str(120),
         'joint_finite_Fourier_certificate':fourier_certificate,
+        'surviving_root_candidate_odd_chart':surviving_odd_chart,
         'canonical_even_prefix_length':len(digits),'odd_prefix_length':len(digits)+1,
         'charts':summaries,'assertions':count,
         'paired_H_J_acquired':False,'all_root_uniqueness_claimed':False,
