@@ -1,0 +1,95 @@
+{
+  "scope": "directed finite supporting checks; universal analytic suppliers remain written premises",
+  "fixed_trureturing_input": "da702e3292db9370337cea2639f12658c36df7d2",
+  "saved_physical_data_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "original_parent_source_sha256": "c138238636332dd75a6bcef737fee4006bbc5fb7e41b766b1393d4aaed9dc568",
+  "physical_Y": [
+    "[4.5797514593804617422596001833084466707360169247183150625802773825e+2631 +/- 2.88e+2566]",
+    "[4.5797514593804617422596001833084466707360169247183150625802773825e+2631 +/- 2.88e+2566]"
+  ],
+  "fixture": "r1=P/Q+4/Q^2, r2=P/Q+6/Q^2; neither is a certified root approximant",
+  "physical_gap": [
+    "[6.5235134534689059385736426909804466319136646124873267558356127013e-2848 +/- 1.52e-2913]",
+    "[6.5235134534689059385736426909804466319136646124873267558356127013e-2848 +/- 1.52e-2913]"
+  ],
+  "positive_compression_R": [
+    "[2.8488504283817147815505875996487710848366817629771047596315860205e-5479 +/- 4.56e-5544]",
+    "[2.8488504283817147815505875996487710848366817629771047596315860205e-5479 +/- 4.56e-5544]"
+  ],
+  "anchor_radius": [
+    "[2.3373568661332778244505676440642078201467588988382456185248832054e-216 +/- 1.87e-283]",
+    "[2.3373568661332778244505676440642078201467588988382456185248832054e-216 +/- 1.87e-283]"
+  ],
+  "compressed_anchor_radius_in_L_over_beta": [
+    "[6.6587801093647309007907386656544703825416310892113389902732916424e-5695 +/- 2.54e-5760]",
+    "[6.6587801093647309007907386656544703825416310892113389902732916424e-5695 +/- 2.54e-5760]"
+  ],
+  "complete_pair_radius_in_L_over_beta": [
+    "[4.2868531057175294921031037606589923048540595476259656860462494462e-2844 +/- 1.14e-2909]",
+    "[4.2868531057175294921031037606589923048540595476259656860462494462e-2844 +/- 1.14e-2909]"
+  ],
+  "normalized_complete_determinant_enclosure": [
+    "[-2.9876070258812297877477125677521905669161834581823550247113950132e-216 +/- 3.09e-281]",
+    "[-2.9876070258812297877477125677521905669161834581823550247113950132e-216 +/- 3.09e-281]"
+  ],
+  "complete_determinant_enclosure": [
+    "[-1.0606171804923130536488707829539037363454660462124319729602387855e-10759 +/- 4.72e-10824]",
+    "[-1.0606171804923130536488707829539037363454660462124319729602387855e-10759 +/- 4.72e-10824]"
+  ],
+  "anchor_shared_to_independent_radius_ratio": [
+    "[1.4244252141908573907752937998243855424183408814885523798157930103e-5479 +/- 2.73e-5544]",
+    "[1.4244252141908573907752937998243855424183408814885523798157930103e-5479 +/- 2.73e-5544]"
+  ],
+  "inherited_actual_pair_modulus_over_smooth_center_lower": [
+    "[3.6246508456259348776573911698194413188690308191991078902424537264e+1423 +/- 1.10e+1358]",
+    "[3.6246508456259348776573911698194413188690308191991078902424537264e+1423 +/- 1.10e+1358]"
+  ],
+  "transformed_denominator_digits": [
+    5483,
+    5483
+  ],
+  "common_cyclotomic_modulus_digits": 21936,
+  "tightened_cyclotomic_modulus_digits": 21936,
+  "tightened_to_original_modulus_ratio": 1,
+  "coefficient_field_degree_bound": "phi(m8) <= 2 phi(m4); phi not evaluated",
+  "literal_cotangent_term_count_digits": 5483,
+  "log10_crude_Weil_height_E_upper": [
+    "[5487.3280266322110453367357547518863106332922560381659835049024714 +/- 2.41e-62]",
+    "[5487.3280266322110453367357547518863106332922560381659835049024714 +/- 2.41e-62]"
+  ],
+  "intrinsic_degree_lower_bound_or_required_cost_claimed": false,
+  "original_root_existence_uniqueness_or_actual_endpoint_separation_claimed": false,
+  "effective_Baker_lower_bound_acquired": false,
+  "original_height_and_all_budgets_preserved": true,
+  "counts": {
+    "transformed_rational_is_reduced": 5,
+    "unimodular_full_denominator": 5,
+    "exact_inverse_physical_coordinates": 5,
+    "stable_s_equals_literal_s": 5,
+    "positive_logarithmic_derivative_lower": 5,
+    "logarithmic_derivative_upper": 5,
+    "integrated_ratio_bounds": 15,
+    "gap_over_height_coefficient_cap": 15,
+    "shared_anchor_vs_independent_interval_ratio": 15,
+    "complete_signed_determinant_identity": 45,
+    "literal_BBLS_full_source_same_height_identity": 3,
+    "small_full_determinant_is_separated": 3,
+    "common_anchor_complete_interval_inclusion": 243,
+    "both_fixture_points_inside_saved_necessary_band": 1,
+    "original_Y_reacquired_not_serialized_log_reused": 1,
+    "physical_shared_anchor_coefficient_cap": 1,
+    "physical_shared_anchor_coefficient_lower_with_finite_slack": 1,
+    "both_fixtures_in_original_absolute_domain": 1,
+    "literal_autocorrelation_denominators_have_5483_digits": 1,
+    "complete_physical_fixture_determinant_negative": 1,
+    "physical_fixture_sign_has_point_one_percent_margin": 1,
+    "compressed_anchor_debit_below_1e_minus_5694": 1,
+    "inherited_actual_gap_modulus_budget_dominates_smooth_center": 1,
+    "large_fixture_gap_is_far_above_actual_pair_regime": 1,
+    "radicals_absorbed_by_only_one_extra_cyclotomic_two_factor": 1,
+    "quadratic_conductor_divides_tightened_modulus": 255,
+    "explicit_common_cyclotomic_modulus_contains_every_cotangent": 1,
+    "finite_literal_sum_inventory_not_executed_at_physical_scale": 1
+  },
+  "total_assertions": 638
+}
