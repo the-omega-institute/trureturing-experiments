@@ -1,0 +1,98 @@
+{
+  "scope": "conditional written mathematics and supporting arithmetic; not Lean",
+  "assumptions": [
+    "original fixed-height graph and Green reconstruction",
+    "original complete Bernoulli/AC cubic source supplier",
+    "both original root equations and root-range barrier"
+  ],
+  "input_bindings": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r519/review/signed.json": "af34f477dbea7c4c1f7cc462ec5d6eed12135666bacc303da9db87441e0de620",
+    "r514/transport_cell.json": "fa6b6be06a3dc2609b2b92df3f39ba63b7bc1acc70520ceaa7b2bdc9661167f7"
+  },
+  "root_box": [
+    "135809434851808393/250000000000000000",
+    "271618869703616787/500000000000000000"
+  ],
+  "reciprocal_root_box": [
+    "[0.8408146700028115367425245613208573587530616996599908545841056515412681443496891608337398246269766457 +/- 2.79e-101]",
+    "[0.8408146700028115435197218599159772560277388279113380707642119432043015711834614373169437176329292427 +/- 1.10e-101]"
+  ],
+  "K_direct_root_conditioned": "[5.9442963469276466253441269141994101482183993993285932667e+4045 +/- 6.99e+3989]",
+  "log10_K_direct": "[4045.77410045260770094215049487261581658613107159567588336959 +/- 3.25e-57]",
+  "root_range_correction": "[1.61827826488107057442671426414370966293156612947429106832960923034424665699468870017820033e+284 +/- 4.68e+194]",
+  "H_smooth_upper": "[-0.1072154330306405047507042113869236360598521561543619317516636274254599925120080075484925106502078527 +/- 3.81e-102]",
+  "K_reciprocal_negative": "[1.0942347918268533944097304227246164766162601865573486314e+4046 +/- 5.32e+3990]",
+  "simple_K0": "5*10^4045",
+  "simple_Kw0": "10^4046",
+  "same_delta": "[2.126272813558596115e+4045 +/- 6.10e+4026]",
+  "Smax": "[1.89095378060602556758753213550827500850702489526009159644372021036521511882410847777395426e+1414 +/- 4.29e+1324]",
+  "paired_Green_child_debit": "[9.015651056618677942559508860808318848981885207736609979e-3850 +/- 2.61e-3905]",
+  "paired_Green_relative_to_K": "[1.5166893658117303714031442343420380435819979735859227875e-7895 +/- 4.19e-7951]",
+  "head_cap_for_M_2_to_power": {
+    "1": "[1.672095117155149607542554383032109705367163459240890993961455223529921 +/- 4.59e-70]",
+    "8": "[17.48466740457799334815853134974991913069212694937917313952599925267765 +/- 4.15e-69]",
+    "64": "[683.5326727602822943019373716586693428906322643101294527284920666653651 +/- 3.50e-68]",
+    "367": "[20922.91499904728024134615851192822313870126638427484598173590134357066 +/- 3.60e-67]",
+    "704": "[76417.96053101137897932114463583736861791742002734314663577100708016836 +/- 1.91e-66]",
+    "4096": "[2569404.568265505278369766000689127570579100808496301022350163118239029 +/- 4.33e-64]"
+  },
+  "chosen_absolute_tail_radius_cost_log_M_plus_one_lower": "[5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+4045 +/- 1e+3941]",
+  "chosen_radius_cost_exact_expression": "5*10^4045-3/2-log(pi^2*(5*10^4045)/4)",
+  "chosen_radius_cost_subtracted_loss": "[9317.969304483927801956828583991269171673124712214765318411509893429262873428428703047594348352076438 +/- 4.45e-97]",
+  "conclusions": [
+    "Gamma prime < -K on a segment bounded by two original roots",
+    "direct complete oriented source secant > K",
+    "H prime < -K on that same root segment",
+    "reciprocal complete oriented source secant < -Krec, retaining J3 and J4",
+    "reciprocal gap < exp(3/2-Krec) and direct gap < b\u00b2 exp(3/2-Krec); no uniqueness",
+    "demanding complete absolute-tail radius <=K0/2 forces log(M+1)>K0-3/2-log(pi\u00b2 K0/4) on a direct root pair"
+  ],
+  "unresolved": [
+    "all inherited analytic supplier proofs",
+    "signed complete tail bounds uniformly to the diagonal",
+    "no separation lower bound or actual second root"
+  ],
+  "counts": {
+    "original_parent": 1,
+    "odd_determinant": 1,
+    "original_even_determinant": 1,
+    "prefix_length": 1,
+    "actual_prefix_cap": 1,
+    "acquired_root_box_contained": 1,
+    "box_domain": 1,
+    "reciprocal_digit_one": 1,
+    "same_original_corridor": 1,
+    "physical_S0": 1,
+    "physical_S1": 1,
+    "physical_factors_positive": 1,
+    "ordered_test_pair": 60,
+    "parent_oriented_distance": 60,
+    "physical_oriented_distance": 60,
+    "reciprocal_gap": 60,
+    "stronger_reciprocal_gap_transport": 60,
+    "strict_negative_root_segment_force": 1,
+    "direct_force_rational_lower": 1,
+    "reciprocal_smooth_term_negative": 1,
+    "reciprocal_force_rational_lower": 1,
+    "simple_certified_force_constants": 1,
+    "range_debit_preserved_small": 1,
+    "same_positive_delta": 1,
+    "original_Green_constant_preserved": 1,
+    "positive_Green_debit_relative": 1,
+    "full_weighted_Green_identity": 1,
+    "same_anchor_both_roots": 180,
+    "reciprocal_secant_first_split": 180,
+    "reciprocal_secant_second_split": 180,
+    "anchor_eliminated_exactly": 180,
+    "direct_signed_tail_required": 6,
+    "reciprocal_negative_tail_required": 6,
+    "complete_positive_mass_tail_lower_bound": 128,
+    "chosen_radius_cost_algebra": 120,
+    "chosen_radius_cost_logarithmic_loss_only": 1
+  },
+  "assertions": 1303,
+  "Lean_verified": false,
+  "uniqueness_claimed": false
+}

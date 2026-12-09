@@ -1,0 +1,40 @@
+{
+  "scope": "conditional written mathematics and supporting arithmetic; not Lean/kernel acceptance",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "anchor_result_sha256": "9303cbada98235a6e83b4ab4918e1d0949378e01ee1a6ea80848611a73bcbe29",
+  "same_height": true,
+  "same_anchor_delta_retained": true,
+  "box": [
+    "135809434851808393/250000000000000000",
+    "271618869703616787/500000000000000000"
+  ],
+  "prefix_length": 201,
+  "Cj": 1764,
+  "K": "[5.9442963469276466253441269141994101482183993993285932667e+4045 +/- 6.99e+3989]",
+  "Kupper": "[1.09899986926746856034243455981178750111350571244303593720519858453879779562797680613118032e+4046 +/- 2.44e+3956]",
+  "log10_K": "[4045.77410045260770094215049487261581658613107159567588336959 +/- 3.25e-57]",
+  "certified_direct_K0": "5*10^4045",
+  "smooth_H_correction_upper": "[-0.10721543303064050475070421138692363605985215615436193175166362742545999251200801 +/- 2.46e-81]",
+  "reciprocal_w_box": [
+    "228381130296383213/271618869703616787",
+    "114190565148191607/135809434851808393"
+  ],
+  "K_reciprocal": "[1.0942347918268533944097304227246164766162601865573486314e+4046 +/- 5.32e+3990]",
+  "certified_reciprocal_K0": "10^4046",
+  "direct_gap_bound": "d_z < exp(3/2-5*10^4045)",
+  "reciprocal_gap_bound": "d_w < exp(3/2-10^4046), d_z < box_upper^2*exp(3/2-10^4046)",
+  "paired_child_Green": "[9.015651056618677942559508860808318848981885207736609979e-3850 +/- 2.61e-3905]",
+  "paired_Green_over_K": "[1.5166893658117303714031442343420380435819979735859227875e-7895 +/- 4.19e-7951]",
+  "selected_absolute_tail_log_cutoff_lower": "[5.000000000000000000000000000000000000000000000000000000000000000000000e+4045 +/- 1e+3971]",
+  "selected_absolute_tail_cost_exact_expression": "5*10^4045-3/2-log(pi^2*(5*10^4045)/4)",
+  "selected_absolute_tail_cost_subtracted_loss": "[9317.9693044839278019568285839912691716731247122147653184115098934292628734284287 +/- 3.06e-78]",
+  "unit_delta_source_tolerance": "[4.86740982410110293240352393938266690724464497280112157464539493735948751055574458015620498e-4243 +/- 3.47e-4333]",
+  "additional_source_decimal_places_for_unit_delta": "[4026.68142710795044677276171361420014985279343789256685312422447 +/- 2.95e-60]",
+  "source_discretization_and_left_right_grid_and_tail_errors_retained": true,
+  "both_reciprocal_integrals_retained": true,
+  "uniqueness_claimed": false,
+  "analytic_supplier_proof_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": 1485
+}
