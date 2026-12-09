@@ -899,3 +899,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Coherent scalar pointer write](coherent-scalar-pointer-write.md) starts from a common quantum state, computes the smeared sine response, and gives the optimal joint guessing rate when the same pointer must retain that response.
 
 [Retarded scalar donor and pointer](retarded-scalar-donor-pointer.md) propagates both fields, certifies a cubic correction to the single-pass signal, and computes the energy exchanged with the prescribed switch.
+
+[A dynamical scalar switch in flat FLRW](dynamical-switch-flrw.md) includes the switch in the matter equations and recomputes the fourth-order pointer and seventh-order expansion-rate response with exact rational coefficients.
