@@ -2,6 +2,8 @@
 
 A local polarization flip in the [single-copy calibration](../world-operator-curvature-ensemble/README.md#best-single-copy-calibration-on-a-rank-two-support) changes the dimensionless source reading by \(36/169\) at half pinching. A proposed coupling can use this contrast as a coefficient of a signed density perturbation. Its spatial profile must allow a conserved stress completion before it can serve as a source for linearized gravity.
 
+A distributional comparison uses the same conservation requirement at the future cone of a position measurement. It evaluates the positive bulk and singular terms along a complete background null line in the frozen-source model. [Averaged null energy of a measurement shell](measurement-shell-averaging.md)
+
 ## Exact criterion for ordinary commuting shifts
 
 Represent a finitely supported source by a polynomial with time shift \(z_0\) and spatial shifts \(z_i\), with lattice origins translated if necessary. Write \(D_\mu=z_\mu-1\). A prescribed density \(\rho\) admits finitely supported current \(J_i\) and symmetric stress \(S_{ij}\) satisfying
