@@ -1,0 +1,115 @@
+{
+  "scope": "independent conditional written mathematics; no Lean or actual root acquisition",
+  "fixed_trureturing_input": "13c555578ff0541c64a7c560649eb7989b488d94",
+  "signed_mass_formula": "(b-a)*(b^2+a*b+2*a^2), for 0<a<b<=3a",
+  "sharpness_scope": "all bounded sources of range width one; not asserted sharp for Bernoulli source",
+  "threefold_failure_fixture": {
+    "a": "1",
+    "b": "4",
+    "extra_positive_mass": "10/27",
+    "optimal_mass": "1792/27"
+  },
+  "full_physical_denominator_digits": 1424,
+  "full_physical_Q": [
+    "[5.5369960876580338733322785050058409229508983042969919184898666158e+1423 +/- 2.70e+1358]",
+    "[5.5369960876580338733322785050058409229508983042969919184898666158e+1423 +/- 2.70e+1358]"
+  ],
+  "physical_modular_inverse_phase": [
+    "[0.96550527667473589962932025683040409277952073199331641309167803747 +/- 2.58e-66]",
+    "[0.96550527667473589962932025683040409277952073199331641309167803747 +/- 2.58e-66]"
+  ],
+  "scaled_actual_root_band": [
+    [
+      "[3.4456629519267427609564022577279570980103982909561182359906430458 +/- 3.89e-65]",
+      "[3.4456629519267427609564022577279570980103982909561182359906430458 +/- 3.89e-65]"
+    ],
+    [
+      "[6.5750663117194811781768320814997076875059811490857149054459057672 +/- 1.76e-65]",
+      "[6.5750663117194811781768320814997076875059811490857149054459057672 +/- 1.76e-65]"
+    ]
+  ],
+  "simple_scaled_band": [
+    "3445/1000",
+    "6576/1000"
+  ],
+  "reciprocal_phase_band": [
+    [
+      "[1.1175734031954171648361329088985306134607859388059684812181987187 +/- 3.27e-65]",
+      "[1.1175734031954171648361329088985306134607859388059684812181987187 +/- 3.27e-65]"
+    ],
+    [
+      "[1.2557810386486110810516714905023924817490417769860595190423311579 +/- 3.19e-65]",
+      "[1.2557810386486110810516714905023924817490417769860595190423311579 +/- 3.19e-65]"
+    ]
+  ],
+  "complete_pair_smooth_error_coefficient_upper": [
+    "[71.133160321553730016091351645443384572941884483008921318586427306 +/- 1.67e-64]",
+    "[71.133160321553730016091351645443384572941884483008921318586427306 +/- 1.67e-64]"
+  ],
+  "uniform_negative_reciprocal_secant_magnitude_lower": [
+    "[3.8561535755833010497049709766076676458795150321599749440285388491e+4054 +/- 3.31e+3989]",
+    "[3.8561535755833010497049709766076676458795150321599749440805712989e+4054 +/- 4.74e+3989]"
+  ],
+  "original_Y": [
+    "[4.5797514593804617422596001833084466707360169247183150625802025755e+2631 +/- 3.43e+2566]",
+    "[4.5797514593804617422596001833084466707360169247183150626419978442e+2631 +/- 4.25e+2566]"
+  ],
+  "original_common_anchor_must_be_retained": true,
+  "countermodel": {
+    "same_literal_Phi": true,
+    "same_Y_slope": true,
+    "same_anchor_interval": true,
+    "same_actual_anchor_value_not_claimed": true,
+    "original_physical_S_not_reconstructed": true,
+    "number_of_IVT_root_intervals": 3,
+    "cusp_denominator_is_Q_squared": true,
+    "anchor_center": [
+      "[-7.4690175647030744693692814193804764172904586454558875618791468681e-216 +/- 1.61e-281]",
+      "[-7.4690175647030744693692814193804764172904586454558875617783647627e-216 +/- 2.35e-281]"
+    ],
+    "anchor_error_upper": [
+      "[1.0692809370234241813766628785965417122565759747414595549769604811e-2843 +/- 1.95e-2909]",
+      "[1.0692809370234241813766628785965417122565759747414595549769604811e-2843 +/- 1.95e-2909]"
+    ],
+    "log_inverse_larger_scale": [
+      "[1.4040751175105370513466808569060204701446034569206719337755388963e+5479 +/- 1.41e+5414]",
+      "[1.4040751175105370513466808569060204701446034569206719337944842912e+5479 +/- 2.67e+5414]"
+    ]
+  },
+  "root_pair_exclusion_proved": false,
+  "source_suppliers_compiled": false,
+  "checks": {
+    "valid_threefold_domain": 2376,
+    "signed_mass_equal_exact": 2376,
+    "bounded_source_extremizer_exact": 2376,
+    "independent_polynomial_integral_decomposition": 16632,
+    "range_one_bound_exact": 16632,
+    "outside_domain_extra_positive_mass": 1,
+    "outside_domain_optimal_mass": 1,
+    "original_two_unimodular_matrices": 1,
+    "full_physical_denominator": 1,
+    "independent_physical_rational_matches_saved": 1,
+    "actual_modular_inverse_not_numerator": 1,
+    "saved_actual_root_band_inside_simple_scaled_band": 1,
+    "whole_band_obeys_threefold_domain": 1,
+    "reciprocal_band_above_one_without_integer_seam": 1,
+    "kappa_coarse_bound": 1,
+    "elementary_secant_bound_domain": 1,
+    "elementary_bound_finite_remainder": 1,
+    "uniform_reciprocal_negative_force_exceeds_3_8e4054": 1,
+    "uniform_reciprocal_force_below_3_9e4054": 1,
+    "complete_pair_smooth_error_coefficient_below_72": 1,
+    "reciprocal_order_and_pair_gap": 29,
+    "actual_physical_gap_preserved": 29,
+    "countermodel_full_reduced_cusp_denominator": 1,
+    "countermodel_positive_exponential_scales": 1,
+    "both_test_scales_in_full_rational_cusp_domain": 1,
+    "both_test_scales_inside_root_band_margin": 1,
+    "countermodel_three_root_neighborhood_inside_saved_band": 1,
+    "countermodel_anchor_inside_complete_saved_interval": 1,
+    "left_near_point_positive_sign": 540,
+    "left_far_point_negative_slope_sign": 540,
+    "right_near_point_positive_sign": 540
+  },
+  "total_assertions": 42091
+}

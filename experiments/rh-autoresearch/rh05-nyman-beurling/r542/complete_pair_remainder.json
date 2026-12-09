@@ -1,0 +1,94 @@
+{
+  "scope": "conditional written mathematics and finite diagnostics, not Lean/kernel acceptance",
+  "fixed_trureturing_input": "13c555578ff0541c64a7c560649eb7989b488d94",
+  "r541_result_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "saved_scaled_actual_root_band": [
+    [
+      "[3.4456629519267427609564022577279570980103982909561182359906430458 +/- 3.89e-65]",
+      "[3.4456629519267427609564022577279570980103982909561182359906430458 +/- 3.89e-65]"
+    ],
+    [
+      "[6.5750663117194811781768320814997076875059811490857149054459057672 +/- 1.76e-65]",
+      "[6.5750663117194811781768320814997076875059811490857149054459057672 +/- 1.76e-65]"
+    ]
+  ],
+  "full_physical_inverse_phase": [
+    "[0.96550527667473589962932025683040409277952073199331641309167803747 +/- 2.58e-66]",
+    "[0.96550527667473589962932025683040409277952073199331641309167803747 +/- 2.58e-66]"
+  ],
+  "full_reciprocal_source_band": [
+    [
+      "[1.1175949975369555519180049369812764042109822309133531855559071153 +/- 1.64e-66]",
+      "[1.1175949975369555519180049369812764042109822309133531855559071153 +/- 1.64e-66]"
+    ],
+    [
+      "[1.2557251890549705609260618663971159427361769093677205553078523871 +/- 1.73e-66]",
+      "[1.2557251890549705609260618663971159427361769093677205553078523871 +/- 1.73e-66]"
+    ]
+  ],
+  "uniform_smooth_secant_debit": [
+    "[71.653327951908743572738404659100857242377457696568139947760916471 +/- 3.58e-64]",
+    "[71.653327951908743572738404659100857242377457696568139947760916471 +/- 3.58e-64]"
+  ],
+  "necessary_negative_reciprocal_secant_magnitude_lower": [
+    "[3.8421311989448163186151347185109124908035895229521204896866172858e+4054 +/- 3.08e+3989]",
+    "[3.8421311989448163186151347185109124908035895229521204896866172858e+4054 +/- 3.08e+3989]"
+  ],
+  "countermodel_center_scaled_offset": "5",
+  "countermodel_full_reduced_denominator_digits": 2848,
+  "countermodel_full_reduced_denominator_is_Q_squared": true,
+  "countermodel_same_anchor_enclosure": [
+    [
+      "[-7.4690175647030744693692814193804764172904586454558875618791460988e-216 +/- 4.33e-281]",
+      "[-7.4690175647030744693692814193804764172904586454558875618791460988e-216 +/- 4.33e-281]"
+    ],
+    [
+      "[-7.4690175647030744693692814193804764172904586454558875617783655321e-216 +/- 3.80e-281]",
+      "[-7.4690175647030744693692814193804764172904586454558875617783655321e-216 +/- 3.80e-281]"
+    ]
+  ],
+  "countermodel_cusp_constant": [
+    "[13117.410157847144210486673152301463233289597562076707485305457001 +/- 5.4e-64]",
+    "[13117.410157847144210486673152301463233289597562076707485305457001 +/- 5.4e-64]"
+  ],
+  "countermodel_log_inverse_outer_scale_lower": [
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]",
+    "[1.4040751175105370513466808569060204701446034569206719337755388964e+5479 +/- 2.24e+5414]"
+  ],
+  "countermodel_has_three_roots_conditional_on_complete_cusp_supplier": true,
+  "countermodel_is_original_fixed_physical_graph": false,
+  "original_root_existence_or_exclusion_established": false,
+  "original_cutoff_anchor_source_and_error_budgets_replaced": false,
+  "improvement_over_r540_gap_bound_claimed": false,
+  "literal_complete_rational_pair_fixtures": 63,
+  "assertions": {
+    "exact_signed_masses": 16,
+    "positive_mass": 16,
+    "monomial_exact_two_point_identity": 208,
+    "range_width_controls_full_signed_measure": 208,
+    "bounded_source_attains_sharp_constant": 16,
+    "outside_domain_additional_positive_mass": 1,
+    "outside_domain_exact_total_variation": 1,
+    "b_le_three_a_is_necessary_for_simple_bound": 1,
+    "full_physical_modular_inverse": 1,
+    "full_physical_cusp_reduced": 1,
+    "saved_actual_root_band_enclosed": 1,
+    "entire_band_satisfies_pair_domain": 1,
+    "full_reciprocal_band_no_integer_seam": 1,
+    "complete_smooth_pair_secant_debit_below_72": 1,
+    "elementary_physical_secant_debit_below_3281": 1,
+    "negative_reciprocal_force_exceeds_3_84e4054": 1,
+    "interior_countermodel_rational_has_full_squared_denominator": 1,
+    "countermodel_center_inside_saved_root_band": 1,
+    "countermodel_t0_less_than_t1": 1,
+    "both_model_scales_in_complete_cusp_domain": 1,
+    "three_model_roots_stay_inside_original_band": 1,
+    "countermodel_scales_exponentially_smaller_than_pair_budgets": 1,
+    "same_signed_common_anchor_interval_contains_affine_countermodel": 1,
+    "inner_left_sign_coefficient": 378,
+    "outer_left_sign_coefficient": 378,
+    "right_sign_coefficient": 378,
+    "literal_complete_source_pair_bound": 63
+  },
+  "total_assertions": 1679
+}
