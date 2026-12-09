@@ -568,6 +568,16 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 At dimensions $2\times n$, match all real symmetric product statistics of the uniform state. The replay constructs a Gram factor from disjoint two-dimensional skew rotations, with one extra row for an odd-dimensional null direction. It checks exact trace-one purity $1/n-(n\bmod2)/(2n^2)$, the attained rank $n+(n\bmod2)$ by rational row elimination, and all basis product moments for $1\le n\le10$. For a further two-level control, it computes the full normalized-square matrix at four rational retentions and three mixtures and checks a rational rotation of each endpoint. [Formalization request #1828](https://github.com/the-omega-institute/trureturing-requests/issues/1828)
 
+### Seven-state certificate for conditional preparation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --seven-state-instrument
+~~~
+
+For two independently prepared copies of a real rebit, consider a single fixed accepted completely positive trace-nonincreasing operation $\Phi$. Require positive acceptance probability on each input and the normalized-square state as the conditional output. The two pure computational inputs force accepted outputs $a|0\rangle\langle0|$ and $b|1\rangle\langle1|$. For the three diagonal mixtures with populations $p=1/3,1/2,2/3$ and $q=1-p$, the replay checks the exact homogeneous linear system on $(a-b,x,y)$, where $x,y$ are the diagonal entries of $\Phi(|01\rangle\langle01|)+\Phi(|10\rangle\langle10|)$. Matching the conditional odds gives rows $(pq,q^2,-p^2)$ of rank three. The mixed outputs are positive, so their zero traces force all accepted Kraus columns at $01$ and $10$ to vanish.
+
+The two inputs with equal populations and coherences $\pm1/4$ then give identical accepted outputs because their two-copy matrices agree on the $00,11$ support. The replay verifies the target square polynomial, giving opposite normalized coherences $\pm2c/(4+c^2)$ for every real $c\ne0$. The obstruction applies to every operation under these hypotheses. At $c=0$ the replay runs the fixed collision instrument on all seven inputs. It accepts with probability $p^2+q^2$ and returns the corresponding normalized squared populations. The claim concerns preparation of a conditional state, while two-copy expectation estimates give measurement statistics. [Formalization request #1859](https://github.com/the-omega-institute/trureturing-requests/issues/1859)
+
 ### Real three-by-n purity modulo four
 
 ~~~sh
