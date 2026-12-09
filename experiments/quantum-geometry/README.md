@@ -577,3 +577,11 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 Fix flat real symmetric product statistics at dimensions $3\times n$. In each group of four second-factor coordinates, multiplication by an imaginary quaternion gives a Gram factor. The residual block has dimension zero, one, two or three. The replay constructs integer factors for $1\le n\le12$ and checks exact purity $(9n-\delta)/(9n^2)$ with $\delta=0,6,8,6$ in residue order. It also checks the diagonal and skew-block identities, a rational product input across all summands, and the transported blocks and total Frobenius deficit after a rational orthonormal change of frame. The request gives the argument for the upper bound. [Formalization request #1831](https://github.com/the-omega-institute/trureturing-requests/issues/1831)
 
 It also checks by exact row elimination that the attaining Gram matrices have rank $n+(0,2,2,1)_{n\bmod4}$. For $n=6$ and $10$, replacing a four-coordinate block and the two-coordinate residual with two three-coordinate blocks preserves flatness and rank and reduces the raw trace of the square by four. At $n=6$ both states have rank eight, and their raw traces of the square are 46 and 42. [Rank proof and Stiefel attribution](https://github.com/the-omega-institute/trureturing-books/issues/8449#issuecomment-7539473337)
+
+### Real four-by-n purity and rank
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --four-by-n
+~~~
+
+Fix all real rank-one product statistics of $I_{4n}/(4n)$. For $1\le n\le12$, the replay forms integer Gram matrices from full and restricted quaternion blocks, verifies each polarized product moment through its diagonal and skew blocks, and checks the sum of the four three-coordinate squared traces. For $n=4q+r$, the attaining raw squared trace is $64q+4r^2$ and exact elimination returns rank $4\lceil n/4\rceil$. At $n=6$ the two rank-eight witnesses give raw traces 80 and 72. Their trace-one two-copy swap expectations differ by $1/72$ in a measurement model with a calibrated global swap. [Formalization request #1843](https://github.com/the-omega-institute/trureturing-requests/issues/1843)
