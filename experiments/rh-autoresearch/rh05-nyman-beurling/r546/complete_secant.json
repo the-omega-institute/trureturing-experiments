@@ -1,0 +1,212 @@
+{
+  "scope": "written complete-source diagnostics, not Lean or physical-root acceptance",
+  "supporting_assertions": 6752,
+  "counts": {
+    "complete_period_starting_phase": 570,
+    "complete_secant_schedule": 329,
+    "retained_node_global_small_t_majorant": 5519,
+    "retained_node_large_t_majorant": 296,
+    "arithmetic_radius_charged": 9,
+    "total_radius_within_budget": 9,
+    "serialized_center_contains_Arb_value": 9,
+    "complete_Hurwitz_secant_inside_certificate": 5,
+    "even_source_exact_symmetric_zero": 1,
+    "complete_signed_tiny_gap_secant": 1,
+    "complete_signed_tiny_gap_lower": 1,
+    "common_anchor_three_point_complete_consumer": 1,
+    "inherited_possible_gap_minimum_logarithmic_level": 1,
+    "exact_lower_bound_for_this_schedule_nodes": 1
+  },
+  "acquisitions": [
+    {
+      "x": "0",
+      "z": "1",
+      "delta": "1",
+      "p": 32,
+      "bits": 1024,
+      "nodes": 211,
+      "left": 182,
+      "right": 28,
+      "ell": "4/25",
+      "euclidean_levels": [
+        1,
+        1
+      ],
+      "center": "[+/- 6.55e-308]",
+      "arithmetic_radius": "[6.5435056247289857997e-308 +/- 3.57e-328]",
+      "analytic_radius": "[5.6422830394925435266e-14 +/- 6.44e-35]",
+      "errors": {
+        "whole_strip": "[2.2104224076143767305e-17 +/- 1.51e-37]",
+        "left_discrete": "[5.6400726170849291499e-14 +/- 2.43e-34]",
+        "right_discrete": "[1.2818093467906575622e-36 +/- 3.32e-56]"
+      },
+      "seconds": 0.074284,
+      "complete_Hurwitz": "[+/- 1.13e-308]"
+    },
+    {
+      "x": "-2/7",
+      "z": "1/7",
+      "delta": "3/7",
+      "p": 32,
+      "bits": 1024,
+      "nodes": 217,
+      "left": 188,
+      "right": 28,
+      "ell": "4/25",
+      "euclidean_levels": [
+        3,
+        2
+      ],
+      "center": "[0.174632737610401871126885667191347779636239655873088314409879 +/- 3.12e-61]",
+      "arithmetic_radius": "[9.0882433278551884401e-293 +/- 1.78e-313]",
+      "analytic_radius": "[5.0420821222471961776e-14 +/- 2.36e-34]",
+      "errors": {
+        "whole_strip": "[3.1468654958761730570e-17 +/- 4.18e-37]",
+        "left_discrete": "[5.0389352567513200045e-14 +/- 1.94e-34]",
+        "right_discrete": "[1.2818093467906575622e-36 +/- 3.32e-56]"
+      },
+      "seconds": 0.132555,
+      "complete_Hurwitz": "[0.174632737610401871126885294975779801154428655899525562676355 +/- 4.60e-61]"
+    },
+    {
+      "x": "1/5",
+      "z": "2/7",
+      "delta": "3/35",
+      "p": 32,
+      "bits": 1024,
+      "nodes": 232,
+      "left": 202,
+      "right": 29,
+      "ell": "8/51",
+      "euclidean_levels": [
+        2,
+        2
+      ],
+      "center": "[-0.436584217690752272113025965755294168587170284622997810262950 +/- 3.54e-61]",
+      "arithmetic_radius": "[3.3286879714070035550e-292 +/- 2.87e-312]",
+      "analytic_radius": "[5.0570647368771024930e-14 +/- 5.80e-35]",
+      "errors": {
+        "whole_strip": "[2.1640598690410240092e-17 +/- 1.24e-37]",
+        "left_discrete": "[5.0549006770080614690e-14 +/- 3.43e-35]",
+        "right_discrete": "[2.5075235524708613993e-39 +/- 2.75e-60]"
+      },
+      "seconds": 0.100851,
+      "complete_Hurwitz": "[-0.436584217690752881915301597621616905141214097550012382596581 +/- 4.73e-61]"
+    },
+    {
+      "x": "197/600",
+      "z": "203/600",
+      "delta": "1/100",
+      "p": 32,
+      "bits": 1024,
+      "nodes": 245,
+      "left": 215,
+      "right": 29,
+      "ell": "8/51",
+      "euclidean_levels": [
+        4,
+        6
+      ],
+      "center": "[-0.201574056165860182310970957576454402999144882580219622882984 +/- 2.92e-62]",
+      "arithmetic_radius": "[8.7551379570478838983e-290 +/- 3.89e-310]",
+      "analytic_radius": "[5.6414753021552329815e-14 +/- 3.44e-34]",
+      "errors": {
+        "whole_strip": "[3.2072764588945696772e-17 +/- 4.45e-37]",
+        "left_discrete": "[5.6382680256963384119e-14 +/- 4.28e-34]",
+        "right_discrete": "[2.5075235524708613993e-39 +/- 2.75e-60]"
+      },
+      "seconds": 0.300159,
+      "complete_Hurwitz": "[-0.201574056165860182310971167316064427473905496631973519140511 +/- 4.97e-61]"
+    },
+    {
+      "x": "1/3",
+      "z": "101/300",
+      "delta": "1/300",
+      "p": 32,
+      "bits": 1024,
+      "nodes": 252,
+      "left": 222,
+      "right": 29,
+      "ell": "8/51",
+      "euclidean_levels": [
+        2,
+        5
+      ],
+      "center": "[-1.28518104471262871757089850242149571067151658217356148219691 +/- 2.76e-60]",
+      "arithmetic_radius": "[8.1487776412141774049e-289 +/- 8.09e-310]",
+      "analytic_radius": "[5.6452408210708420479e-14 +/- 7.87e-35]",
+      "errors": {
+        "whole_strip": "[3.7407302884979642950e-17 +/- 1.73e-37]",
+        "left_discrete": "[5.6415000907823440836e-14 +/- 1.29e-34]",
+        "right_discrete": "[2.5075235524708613993e-39 +/- 2.75e-60]"
+      },
+      "seconds": 0.237329,
+      "complete_Hurwitz": "[-1.28518104471263257688316087008207262128527477959670766470423 +/- 4.65e-60]"
+    },
+    {
+      "x": "-1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "z": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "delta": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "p": 48,
+      "bits": 3184,
+      "nodes": 2480,
+      "left": 2435,
+      "right": 44,
+      "ell": "1/9",
+      "euclidean_levels": [
+        2,
+        2
+      ],
+      "center": "[+/- 7.29e-738]",
+      "arithmetic_radius": "[7.2888985858166093954e-738 +/- 2.20e-758]",
+      "analytic_radius": "[7.8917762174982700670e-19 +/- 2.05e-39]",
+      "errors": {
+        "whole_strip": "[3.5577320938230388656e-23 +/- 4.24e-43]",
+        "left_discrete": "[7.8914204442888877631e-19 +/- 7.04e-40]",
+        "right_discrete": "[8.4472256714154991534e-56 +/- 4.36e-76]"
+      },
+      "seconds": 4.217067
+    },
+    {
+      "x": "1/3",
+      "z": "100000000000000000000000000000000000000000000000003/300000000000000000000000000000000000000000000000000",
+      "delta": "1/100000000000000000000000000000000000000000000000000",
+      "p": 48,
+      "bits": 1856,
+      "nodes": 1423,
+      "left": 1379,
+      "right": 43,
+      "ell": "8/71",
+      "euclidean_levels": [
+        2,
+        5
+      ],
+      "center": "[-37.7586561529787749372820515885535622148425233796201327062868 +/- 3.61e-59]",
+      "arithmetic_radius": "[7.7889870702534695866e-439 +/- 4.52e-459]",
+      "analytic_radius": "[8.2634715681276455992e-19 +/- 2.61e-39]",
+      "errors": {
+        "whole_strip": "[4.0837568979266382209e-23 +/- 1.32e-43]",
+        "left_discrete": "[8.2630631924378529354e-19 +/- 4.82e-39]",
+        "right_discrete": "[2.4019854712620695110e-53 +/- 1.79e-73]"
+      },
+      "seconds": 2.844385
+    }
+  ],
+  "three_point_consumer": {
+    "c": "1/7",
+    "x": "2/7",
+    "z": "1/3",
+    "R": "2/5",
+    "weight": "6/5",
+    "center": "[0.630255822812392701054690895927939098256045304495278923877756 +/- 1.72e-61]",
+    "analytic_radius": "[1.1609892404222704902e-13 +/- 3.03e-33]",
+    "complete_Hurwitz": "[0.630255822812395875252009715820721893383276060094634507829246 +/- 4.07e-61]"
+  },
+  "conditional_actual_gap_schedule": {
+    "premise": "log(1/delta)>166*10^4053",
+    "minimum_k": 13472,
+    "nodes_strictly_greater_than": "2.7989675e4058",
+    "scope": "specified uniform schedule only; no algorithmic lower bound"
+  },
+  "reused_evaluator_sha256": "1e8b3d87efd3f06ca4e0101dd9c24cb81a9d4254fff9caa9176e020d26950bfa"
+}
