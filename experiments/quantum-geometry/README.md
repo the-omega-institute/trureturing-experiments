@@ -636,6 +636,14 @@ Mix a restricted octonion Gram with its conjugate by independent local diagonal 
 
 A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
 
+### Spectral stability near the five-by-five maximum
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-spectral-stability
+```
+
+Let $C_*$ be the raw rank-eight octonion Gram at the maximum and take $C_s=(1-s)C_*+sI_{25}$. The replay checks six rational values, including both endpoints, and all 225 spanning real product moments at each value. For $s>0$ the rank is 25, even as the purity approaches $89/625$. In raw units the trace-of-square deficit is $64s(2-s)$, the leading-eigenvalue loss is $4s$, the spectral mass after the eighth entry is $17s$, and the $\ell^1$ displacement is $34s$. Their ratios show that the linear order of the corresponding near-maximal bounds is optimal. The global stability estimates follow from the spectral argument in the linked derivation. [Proof and constants](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7560625162)
+
 ### A four-dimensional restriction of five-by-five norm composition
 
 ~~~sh
