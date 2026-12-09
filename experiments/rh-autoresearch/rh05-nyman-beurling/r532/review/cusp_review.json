@@ -1,0 +1,97 @@
+{
+  "scope": "independent exact finite regrouping and full-tail cusp signs; no Lean",
+  "cases": 1230,
+  "counts": {
+    "finite_original_vs_inverse_cusp_sum": 1230,
+    "exact_cusp_location_bijection": 1230,
+    "inverse_location_is_literal_cusp": 11792,
+    "excluded_initial_cusp_has_zero_P": 276,
+    "transformed_initial_cusp_has_zero_contribution": 276,
+    "q_one_nonpositive_finite_cusp_sum": 12,
+    "complete_cusp_sign_fixture": 6,
+    "both_signed_cusp_values_exist": 1,
+    "literal_P_cell_polynomial": 11844,
+    "literal_source_cell_polynomial": 11844,
+    "complete_joint_negative_certificate": 1,
+    "complete_source_matches_joint_with_full_tail": 1,
+    "complete_paired_atoms_positive_certificate": 1,
+    "complete_total_remainder_negative": 1
+  },
+  "assertions": 38515,
+  "fixtures": [
+    {
+      "a": 1,
+      "q": 2,
+      "N": 1,
+      "c": "-1",
+      "center_float": 0.20559592675870964,
+      "radius": "1/24000",
+      "certified_sign": 1
+    },
+    {
+      "a": 1,
+      "q": 1,
+      "N": 1,
+      "c": "3",
+      "center_float": -0.693162089131258,
+      "radius": "9/64000",
+      "certified_sign": -1
+    },
+    {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "c": "1/2",
+      "center_float": -9.677630983210831e-07,
+      "radius": "9/5120000000",
+      "certified_sign": -1
+    },
+    {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "c": "-1/2",
+      "center_float": -8.834323182555088e-06,
+      "radius": "9/5120000000",
+      "certified_sign": -1
+    },
+    {
+      "a": 2,
+      "q": 3,
+      "N": 100,
+      "c": "1/2",
+      "center_float": -8.834323182555088e-06,
+      "radius": "9/5120000000",
+      "certified_sign": -1
+    },
+    {
+      "a": 2,
+      "q": 3,
+      "N": 100,
+      "c": "-1/2",
+      "center_float": -9.677630983210831e-07,
+      "radius": "9/5120000000",
+      "certified_sign": -1
+    }
+  ],
+  "joint_fixture": {
+    "parameters": {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "S": "20"
+    },
+    "cells": 3948,
+    "ac_through_S": "[-2.603221684249548628760426358e-5 +/- 1.52e-33]",
+    "atom_through_S": "424580435841813716851/54118051543024268800000000",
+    "atom_through_S_float": 7.845449415418605e-06,
+    "joint_through_S": "[-1.818676742707688067972817351e-5 +/- 2.58e-33]",
+    "complete_joint_tail_radius": "8649/5120000000",
+    "complete_source_remainder": "[-1.816563614169886452587726518e-5 +/- 3.29e-33]",
+    "complete_atom_center_float": 7.866560084234004e-06,
+    "complete_atom_radius": "9/2560000000"
+  },
+  "physical_root_acquisition": false
+}

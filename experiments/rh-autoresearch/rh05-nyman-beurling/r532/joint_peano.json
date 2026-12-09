@@ -1,0 +1,68 @@
+{
+  "scope": "finite exact/interval support, not Lean or physical-root verification",
+  "counts": {
+    "exact_cusp_reciprocity_vs_residue_enumeration": 2436,
+    "literal_piece_polynomial": 16198,
+    "literal_peano_polynomial": 16198,
+    "finite_joint_euler_identity_including_right_endpoint": 26,
+    "general_joint_full_tail_with_zero_or_negative_frequencies": 24,
+    "joint_complete_peano_encloses_independent_hurwitz_tail": 2,
+    "complete_joint_remainder_strict_sign": 2,
+    "complete_paired_atom_has_opposite_sign": 2,
+    "physical_omitted_tail_below_global_profile_cap_at_sufficient_stop": 1,
+    "physical_fixture_requires_more_than_10pow1423_cusp_events": 1
+  },
+  "assertions": 34890,
+  "fixtures": [
+    {
+      "a": 1,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "stop": "20",
+      "continuous_pieces": 3948,
+      "atom_count": 60,
+      "continuous_partial": "[-2.603221684249548628760426358e-5 +/- 1.52e-33]",
+      "atom_partial_exact": "424580435841813716851/54118051543024268800000000",
+      "atom_partial": "[7.845449415418605607876090066e-6 +/- 9.03e-35]",
+      "atom_full_tail_radius": "9/6400000",
+      "joint_partial": "[-1.818676742707688067972817351e-5 +/- 2.58e-33]",
+      "joint_full_tail_radius": "8649/5120000000",
+      "joint_full_interval": "[-2e-5 +/- 3.51e-6]",
+      "independent_complete": "[-1.816563614169886452587726518e-5 +/- 3.29e-33]"
+    },
+    {
+      "a": 2,
+      "q": 3,
+      "N": 100,
+      "delta": "1/200",
+      "theta": "-1/2",
+      "stop": "20",
+      "continuous_pieces": 3948,
+      "atom_count": 60,
+      "continuous_partial": "[2.603221684249548628760426358e-5 +/- 1.52e-33]",
+      "atom_partial_exact": "-424580435841813716851/54118051543024268800000000",
+      "atom_partial": "[-7.845449415418605607876090066e-6 +/- 9.03e-35]",
+      "atom_full_tail_radius": "9/6400000",
+      "joint_partial": "[1.818676742707688067972817351e-5 +/- 2.58e-33]",
+      "joint_full_tail_radius": "8649/5120000000",
+      "joint_full_interval": "[2e-5 +/- 3.51e-6]",
+      "independent_complete": "[1.816563614169886452587726518e-5 +/- 3.29e-33]"
+    }
+  ],
+  "physical_diagnostic": {
+    "scope": "box-resolution source diagnostic; no physical endpoint pair acquired",
+    "q_digits": 1424,
+    "stop": "20",
+    "joint_tail_radius_decade": -2848,
+    "tail_radius_over_profile_cap_decade": 0,
+    "cusp_event_count_decade": 1425,
+    "peano_lattice_node_count_decade": 2847,
+    "first_dyadic_stop_below_profile_cap": "32",
+    "cusp_event_count_at_sufficient_stop_decade": 1425,
+    "scale_source_sha256": "5037eddcb49ddf5a1afe49a82cc1e74cdc62dca9818f621496a676a22151b112"
+  },
+  "program_sha256": "3bdea10ff133fcaa7d32c9f87a1b76ad03ff4c68e1d2a170fdc32bf095b14b4c",
+  "metric_delta": 0
+}
