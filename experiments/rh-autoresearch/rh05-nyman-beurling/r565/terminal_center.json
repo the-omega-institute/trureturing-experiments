@@ -1,0 +1,139 @@
+{
+  "scope": "Finite supporting controls for written original-pair terminal-center theorem",
+  "source_sha256": "748a0e50e9d6596c16e11fa80ab46fd03afcac601d5b4b30fb517574780f9957",
+  "assertions": {
+    "exact_uniform_cutoff_defect": 20081,
+    "exact_weight_convergent_denominator": 20081,
+    "exact_full_convergent_center_geometry": 20081,
+    "exact_affine_roundoff_recurrence": 20081,
+    "finite_reverse_product_defect_majorant": 20081,
+    "adjacent_gauss_product_contraction": 23454,
+    "literal_original_gap_ceiling": 8,
+    "saturated_odd_center_precedes_midpoint": 8,
+    "actual_pair_crosses_same_center": 8,
+    "nonempty_forced_saturation_geometry_controls": 1,
+    "source_constant_range": 1,
+    "antisymmetric_cusp_derivative_margin": 1,
+    "complete_source_two_point_crossing_expansion": 102,
+    "complete_source_crossing_secant_units": 102,
+    "both_quadratic_source_errors_paid": 102,
+    "left_half_antisymmetric_cusp_sign": 34,
+    "complete_source_left_half_secant_upper": 34,
+    "exact_midpoint_cusp_cancellation": 34,
+    "right_half_sign_boundary_control": 34,
+    "antisymmetric_derivative_directed_control": 1024,
+    "fixed_total_cusp_sign_directed_control": 992,
+    "single_cusp_function_need_not_increase_on_whole_domain": 1,
+    "signed_original_center_negative_under_crossing_margin": 12,
+    "unchanged_full_physical_supplier_input": 5,
+    "unique_inherited_absolute_Y_source": 1,
+    "original_threshold_dominates_twice_fixed_slope": 1,
+    "forced_saturated_phase_below_one_sixteenth": 1,
+    "strict_Y_minus_seventeen_denominator_barrier": 1,
+    "coarse_original_log_denominator_barrier": 1
+  },
+  "total_assertions": 126367,
+  "cutoff_geometry": {
+    "largest_observed_defect": "40/21",
+    "saturated_midpoint_controls": 8,
+    "universal_defect_bound": "4"
+  },
+  "complete_source_samples": [
+    {
+      "q": 2,
+      "tau": "1/2",
+      "theta": "1/4",
+      "actual_secant": [
+        "[-0.072455280176118752593457689996992992740634042046903292328210735408 +/- 3.48e-67]",
+        "[-0.072455280176118752593457689996992992740634042046903292328210735408 +/- 3.48e-67]"
+      ],
+      "antisymmetric_term": [
+        "[-0.085430853584929384102340563130954149287314477505499178965731340972 +/- 3.63e-67]",
+        "[-0.085430853584929384102340563130954149287314477505499178965731340972 +/- 3.63e-67]"
+      ]
+    },
+    {
+      "q": 2,
+      "tau": "1/2",
+      "theta": "1/2",
+      "actual_secant": [
+        "[-3.4469497760683292258109555020928155798745974643723209013010495217e-95 +/- 2.93e-160]",
+        "[3.4469497760683292258109555020928155798745974643723209013010495217e-95 +/- 2.93e-160]"
+      ],
+      "antisymmetric_term": [
+        "[-3.4581763392851048764846196288070498546840604434187415193327357485e-96 +/- 5.19e-162]",
+        "[3.4581763392851048764846196288070498546840604434187415193327357485e-96 +/- 5.19e-162]"
+      ]
+    },
+    {
+      "q": 2,
+      "tau": "1/2",
+      "theta": "3/4",
+      "actual_secant": [
+        "[0.072455280176118752593457689996992992740634042046903292328210735408 +/- 3.48e-67]",
+        "[0.072455280176118752593457689996992992740634042046903292328210735408 +/- 3.48e-67]"
+      ],
+      "antisymmetric_term": [
+        "[0.085430853584929384102340563130954149287314477505499178965731340972 +/- 3.63e-67]",
+        "[0.085430853584929384102340563130954149287314477505499178965731340972 +/- 3.63e-67]"
+      ]
+    },
+    {
+      "q": 2,
+      "tau": "1/8",
+      "theta": "1/4",
+      "actual_secant": [
+        "[-0.39705640931492433178483561444470314197786043152377203134261292148 +/- 2.24e-66]",
+        "[-0.39705640931492433178483561444470314197786043152377203134261292148 +/- 2.24e-66]"
+      ],
+      "antisymmetric_term": [
+        "[-0.77857803414487469351957268458913071736281461186575443308641135047 +/- 4.97e-66]",
+        "[-0.77857803414487469351957268458913071736281461186575443308641135047 +/- 4.97e-66]"
+      ]
+    },
+    {
+      "q": 2,
+      "tau": "1/8",
+      "theta": "1/2",
+      "actual_secant": [
+        "[-5.0466666880125580906895082469943915500708504260838374693321578635e-94 +/- 1.50e-160]",
+        "[5.0466666880125580906895082469943915500708504260838374693321578635e-94 +/- 1.50e-160]"
+      ],
+      "antisymmetric_term": [
+        "[-6.3842240714320909337610567217196707239303362556159422262853890096e-96 +/- 1.33e-162]",
+        "[6.3842240714320909337610567217196707239303362556159422262853890096e-96 +/- 1.33e-162]"
+      ]
+    },
+    {
+      "q": 2,
+      "tau": "1/8",
+      "theta": "3/4",
+      "actual_secant": [
+        "[0.39705640931492433178483561444470314197786043152377203134261292148 +/- 2.24e-66]",
+        "[0.39705640931492433178483561444470314197786043152377203134261292148 +/- 2.24e-66]"
+      ],
+      "antisymmetric_term": [
+        "[0.77857803414487469351957268458913071736281461186575443308641135047 +/- 4.97e-66]",
+        "[0.77857803414487469351957268458913071736281461186575443308641135047 +/- 4.97e-66]"
+      ]
+    }
+  ],
+  "physical": {
+    "inputs_sha256": {
+      "r564/parity_cutoff.json": "dfb7ce10c0ed5145dc41ef18f104cb5d0e6e73c6d52935d10b80ed2b3a45ee4d",
+      "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+      "r561/convergent_root_residual.py": "6fda619e368dc5b46dc20118c6b46515409d147021a3a8d06609da6d01f15a9d"
+    },
+    "conditional_saturated_log_denominator_strict_lower": "Y-17",
+    "sharper_symbolic_log_denominator_strict_lower": "Y-16-30*exp(2*Y-32-L)",
+    "coarse_log_denominator_strict_lower": "4.57e2631",
+    "literal_original_gap_cutoff": "ceil(1/(2*Delta))",
+    "fixed_original_T0_preserved": true,
+    "all_source_and_smooth_errors_retained": true,
+    "new_numerical_quadrature": false,
+    "original_root_pair_excluded": false,
+    "independent_RH_proof": false,
+    "new_Lean_acceptance": false,
+    "physical_suppliers_inherited_uncompiled": true
+  }
+}

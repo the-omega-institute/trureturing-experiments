@@ -1,0 +1,48 @@
+{
+  "scope": "independent finite controls; no Lean or original-root certificate",
+  "python": "3.12.13",
+  "arb_precision_bits": 256,
+  "source_sha256": "7518ae83ac30847555d96c7d57172186dd90d6e04ebaf527bc6cba21c597e91e",
+  "assertions": 511785,
+  "counts": {
+    "uniform_cutoff_defect_strict_four": 48920,
+    "defect_recursion_reconstruction": 48920,
+    "exact_convergent_weight": 48920,
+    "denominator_dominates_stage_index": 48920,
+    "one_step_cutoff_defect_exact": 48920,
+    "adjacent_gauss_product_strict_half": 48920,
+    "reverse_suffix_product_geometric_majorant": 120429,
+    "exact_reverse_suffix_defect_sum": 48920,
+    "literal_original_gap_cutoff": 464,
+    "saturated_center_offset_bound": 464,
+    "saturated_center_before_gap_midpoint": 464,
+    "nonempty_saturated_geometry_controls": 1,
+    "source_cusp_constant_range": 1,
+    "half_domain_entropy_margin": 1,
+    "strict_y_minus_seventeen_barrier": 1,
+    "same_total_crossing_entropy_sign": 11856,
+    "fixed_total_entropy_derivative_positive": 11856,
+    "complete_two_endpoint_quadratic_allowance": 11856,
+    "right_half_entropy_upper_bound": 11856,
+    "two_cusp_sides_denominator_logs_cancel": 48,
+    "source_error_keeps_original_units": 48
+  },
+  "saturated_offset_cases": 464,
+  "largest_sampled_defect": "1635/701",
+  "entropy_cases": 11856,
+  "C_enclosure": [
+    "[0.260661401507812622954147382728832848680635611335643226828536 +/- 1.54e-61]",
+    "[0.260661401507812622954147382728832848680635611335643226828536 +/- 1.54e-61]"
+  ],
+  "conditional_conclusions": [
+    "eta_j=N*w_j-N_j is strictly below four",
+    "saturated xi<=1/16 and q>=5 imply r-y<Delta/2",
+    "two-root crossing with tau=q^2*Delta<=1/2 and r-y<=Delta/2 forces Y<=log(q)+16+30*tau",
+    "with original two-root suppliers, Delta<exp(-L), L>2*Y, exp(-L)<=1/16, q>=5, saturation and log(N_j)>L imply log(q)>Y-17"
+  ],
+  "limitations": [
+    "original physical reconstruction and slope suppliers are inherited",
+    "no original-root pair exclusion or residual acquisition",
+    "large denominator alternative remains"
+  ]
+}
