@@ -1021,6 +1021,115 @@ def verify_five_by_five_four_plane():
             print("Hodge amplitude at theta=0: original identification=0, top-output SVD identification=2")
 
 
+def verify_five_by_five_spectral_cap():
+    def constant(value):
+        return (Fraction(value), 0, 0)
+
+    def sum_affine(*forms):
+        return tuple(sum(terms) for terms in zip(*forms, strict=True))
+
+    def times(form, factor):
+        return tuple(factor * coefficient for coefficient in form)
+
+    def difference(left, right):
+        return sum_affine(left, times(right, -1))
+
+    def evaluate(form, deficit, tail):
+        offset, deficit_coefficient, tail_coefficient = form
+        return offset + deficit_coefficient * deficit + tail_coefficient * tail
+
+    def crossing(first, second):
+        c, a, b = first
+        f, e, g = second
+        determinant = a*g - b*e
+        if determinant:
+            return Fraction(b*f - c*g, determinant), Fraction(c*e - a*f, determinant)
+        return None
+
+    def maximizing_spectra(lower, upper, fifth_cap):
+        deficit, tail = (0, 1, 0), (0, 0, 1)
+        leading = difference(constant(5), deficit)
+        front = [leading]
+        for bound in (constant(4), constant(4), constant(4), fifth_cap, fifth_cap):
+            front.append(sum_affine(front[-1], bound))
+        sixth_options = (constant(22), difference(constant(23), tail), front[-1])
+        candidates = set()
+        for sixth in sixth_options:
+            # p6 is the minimum of its three caps. There must be room for
+            # five terms at least lambda_7 above the tail, and for the tail.
+            constraints = [
+                difference(deficit, constant(lower)),
+                difference(constant(upper), deficit),
+                tail,
+                difference(fifth_cap, tail),
+                difference(sixth, sum_affine(leading, times(tail, 5))),
+                difference(sum_affine(sixth, times(tail, 19)), constant(25)),
+                *(difference(option, sixth) for option in sixth_options),
+            ]
+            # Breaks of the prefix majorizer subdivide the polygon into cells
+            # on which the full spectrum is affine in (deficit, tail).
+            breaks = [
+                difference(bound, difference(sixth, times(tail, 6 - k)))
+                for k, bound in enumerate(front[1:-1], start=2)
+            ] + [
+                difference(constant(25), sum_affine(sixth, times(tail, k - 6)))
+                for k in range(7, 26)
+            ]
+            for first, second in combinations(constraints + breaks, 2):
+                point = crossing(first, second)
+                if point is None or any(evaluate(form, *point) < 0 for form in constraints):
+                    continue
+                delta, cutoff = point
+                mass = evaluate(sixth, *point)
+                prefixes = [Fraction(0), evaluate(leading, *point)]
+                prefixes += [
+                    min(evaluate(bound, *point), mass - (6 - k)*cutoff)
+                    for k, bound in enumerate(front[1:], start=2)
+                ]
+                prefixes += [min(Fraction(25), mass + (k - 6)*cutoff) for k in range(7, 26)]
+                spectrum = tuple(right - left for left, right in zip(prefixes, prefixes[1:]))
+                assert len(spectrum) == 25 and sum(spectrum) == 25
+                assert all(left >= right >= 0 for left, right in zip(spectrum, spectrum[1:]))
+                assert spectrum[1] <= 4 and spectrum[4] <= evaluate(fifth_cap, *point)
+                assert prefixes[6] <= 22 and prefixes[7] <= 23
+                assert spectrum[6] == cutoff
+                candidates.add((sum(value**2 for value in spectrum), delta, cutoff, spectrum))
+
+        peak = max(record[0] for record in candidates)
+        return len(candidates), sorted((record for record in candidates if record[0] == peak), reverse=True)
+
+    switch = Fraction(32, 75)
+    slope = Fraction(75, 16)
+    peak = Fraction(505973, 5625)
+    prefix = (Fraction(343, 75), 4, 4, 4, 4)
+    zeros = (0,) * 16
+    expected = [
+        (peak, switch, Fraction(91, 75), prefix + (Fraction(91, 75),)*3 + (Fraction(59, 75),) + zeros),
+        (peak, switch, Fraction(1), prefix + (Fraction(107, 75), 1, 1, 1) + zeros),
+    ]
+    for label, lower, upper, fifth_cap, count in (
+        ("near", Fraction(0), switch, (2, slope, 0), 61),
+        ("far", switch, Fraction(1), constant(4), 46),
+    ):
+        vertex_count, maxima = maximizing_spectra(lower, upper, fifth_cap)
+        assert vertex_count == count and maxima == expected
+        print(f"{label}: {vertex_count} distinct checked vertices, {len(maxima)} maximizing vertices")
+        for squared_trace, delta, cutoff, spectrum in maxima:
+            print(f"  tr(C²)={squared_trace} delta={delta} lambda_7={cutoff} "
+                  f"spectrum={tuple(str(value) for value in spectrum if value)}")
+
+    # The coefficient in the sharper analytic fifth cap increases up to
+    # the switch. Bound its square root there from below by 53/70.
+    root_lower = Fraction(53, 70)
+    assert 0 < root_lower and root_lower**2 < 1 - switch
+    coefficient = (6 - 2*switch) / (5 - 2*switch) * (Fraction(3, 2) + 4/(1 + root_lower))
+    assert coefficient == Fraction(179297, 38253) < slope and slope*switch == 2
+    sharper_fifth_cap = 2 + coefficient*switch
+    assert sharper_fifth_cap == Fraction(11475454, 2868975) < 4
+    print(f"Relaxation maximum raw={peak} normalized={peak/625}")
+    print(f"Sharper fifth cap at both maximizing spectra={sharper_fifth_cap} < 4")
+
+
 def verify_three_factor_cross_energy():
     identity = tensor(IDENTITY, IDENTITY)
     zero = scale(0, identity)
@@ -1142,6 +1251,8 @@ if __name__ == "__main__":
                          help="replay equal mixtures of octonion Grams and their local sign conjugates")
     replays.add_argument("--five-by-five-four-plane", action="store_true",
                          help="replay five-by-five witnesses with a four-dimensional restriction")
+    replays.add_argument("--five-by-five-spectral-cap", action="store_true",
+                         help="replay the exact five-by-five spectral relaxation and its ties")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
                          help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
@@ -1165,6 +1276,8 @@ if __name__ == "__main__":
         verify_five_by_five_sign_mixtures()
     elif arguments.five_by_five_four_plane:
         verify_five_by_five_four_plane()
+    elif arguments.five_by_five_spectral_cap:
+        verify_five_by_five_spectral_cap()
     elif arguments.three_factor_cross_energy:
         verify_three_factor_cross_energy()
     elif arguments.three_level:

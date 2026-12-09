@@ -646,6 +646,18 @@ These witnesses use quaternion multiplication on the first four coordinates of e
 
 At $\theta=0$, the four-form component of the alternating Gram residual has operator norm zero when the two input bases are identified by their original coordinates. The SVD identification from the top output direction given by the real unit conjugates the second quaternion input. Under that identification the same four-form computation gives operator norm two. [Registered four-plane comparison](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7548532010)
 
+### Exact five-by-five spectral relaxation
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-spectral-cap
+~~~
+
+For the raw Gram matrix let $\lambda_i$ denote its decreasing eigenvalues, $p_k=\sum_{i\le k}\lambda_i$, $\delta=5-\lambda_1$, and $t=\lambda_7$. This replay takes as premises the trace $p_{25}=25$, nonnegativity, the contraction cap $\lambda_2\le4$, and the projection-tail bounds $p_6\le22,\ p_7\le23$. It uses the near cap $\lambda_5\le 2+(75/16)\delta$ on $0\le\delta\le32/75$, and the cap $\lambda_5\le4$ on $32/75\le\delta\le1$.
+
+With $b$ the applicable fifth-eigenvalue cap, the majorizing sixth prefix is $S=\min(22,23-t,\lambda_1+12+2b)$. The earlier prefixes must leave room for entries at least $t$ through the sixth entry, so the program caps them by $S-(6-k)t$. Later prefixes fill the remaining mass with entries no larger than $t$. The bounds switch on affine lines in $(\delta,t)$. Within each resulting polygonal cell the majorizing spectrum is affine, and its squared norm is convex, so a maximum is attained at a vertex. Strict convexity in the spectrum ensures that any maximizing point has the spectrum of a maximizing vertex. The replay evaluates all feasible line intersections with exact fractions.
+
+Each interval attains the same relaxed raw maximum $505973/5625$, or $505973/3515625$ after normalization. Both maximizing spectra start with $(343/75,4,4,4,4)$. Their positive tails are $(91/75,91/75,91/75,59/75)$ and $(107/75,1,1,1)$. At their common deficit $32/75$, the sharper analytic estimate with $\sqrt{1-\delta}\ge53/70$ gives $\lambda_5\le11475454/2868975<4$. The replay verifies the scalar arithmetic for this exclusion. [Spectral premises and strictness argument](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7549479418)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
