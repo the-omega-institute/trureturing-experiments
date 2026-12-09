@@ -1,0 +1,6 @@
+{
+  "assertions": 89886,
+  "exact_rational_fixtures": 772,
+  "scope": "Exact finite psi/floor, all-crossing ramp, weighted harmonic joint identity, grid bounds and B2 finite secants only; no actual roots, physical suppliers, infinite-tail verification or Lean acceptance.",
+  "conclusion": "For each fixed rational upper cusp A/B the complete joint arithmetic quantity has a positive harmonic drift; the ramp remains bounded. For B=2 it vanishes identically and the joint quantity is H_M/2-1, with a strict-interior variant."
+}
