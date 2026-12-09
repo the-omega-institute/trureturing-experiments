@@ -942,6 +942,85 @@ def verify_five_by_five_sign_mixtures():
           f"purity={Fraction(squared_trace, trace(state)**2)} moments={moments}")
 
 
+def verify_five_by_five_four_plane():
+    basis = tuple(tuple(int(i == j) for i in range(4)) for j in range(4))
+    zero = (0,) * 4
+    cells = tuple(product(range(5), repeat=2))
+    identity = tuple(tuple(int(i == j) for j in range(5)) for i in range(5))
+
+    def hodge_coefficients(gram):
+        def residual(i, j, k, l):
+            ij, ji = 5*i + j, 5*j + i
+            kl, lk = 5*k + l, 5*l + k
+            # The alternating wedge column is (F(i,j) − F(j,i)) / sqrt(2).
+            return -Fraction(gram[ij][kl] - gram[ij][lk] - gram[ji][kl] + gram[ji][lk], 2)
+
+        # Project the residual to embedded four-forms in the wedge basis.
+        return tuple(
+            (residual(i, j, k, l) - residual(i, k, j, l) + residual(i, l, j, k)) / 3
+            for i, j, k, l in combinations(range(5), 4)
+        )
+
+    def column(i, j, theta, tau):
+        if i < 4 and j < 4:
+            return quaternion_product(basis[i], basis[j]) + zero + zero + (0,)
+        if i < 4:
+            return zero + basis[i] + zero + (0,)
+        if j < 4:
+            scalar, *imaginary = basis[j]
+            conjugate = (scalar, *(-value for value in imaginary))
+            return (zero + tuple(-theta * value for value in conjugate)
+                    + tuple(tau * value for value in basis[j]) + (0,))
+        return (theta, 0, 0, 0) + zero + zero + (tau,)
+
+    for theta, tau in ((0, 1), (Fraction(3, 5), Fraction(4, 5)), (1, 0)):
+        assert theta**2 + tau**2 == 1
+        columns = tuple(column(i, j, theta, tau) for i, j in cells)
+        core = tuple(vector for (i, j), vector in zip(cells, columns, strict=True)
+                     if i < 4 and j < 4)
+        assert all(not any(vector[4:]) for vector in core)
+        assert exact_matrix_rank(core) == 4
+        assert sum(value**2 for value in columns[-1][:4]) == theta**2
+
+        factor = tuple(zip(*columns, strict=True))
+        gram = multiply(columns, factor)
+        covariance = multiply(factor, columns)
+        rank = exact_matrix_rank(gram)
+        squared_trace = trace(multiply(gram, gram))
+        assert rank == exact_matrix_rank(factor) == (8 if theta == 1 else 13)
+        assert trace(gram) == trace(covariance) == 25
+        assert squared_trace == trace(multiply(covariance, covariance)) == 73 + 16*theta**2
+        flat_real_product_blocks(gram, identity)
+        moments = 0
+        for u, v in product(symmetric_test_vectors(5), repeat=2):
+            image = multiply(factor, tuple((x * y,) for x, y in product(u, v)))
+            assert sum(value**2 for (value,) in image) == sum(x*x for x in u) * sum(y*y for y in v)
+            moments += 1
+        assert moments == 225
+        print(f"Four-plane witness theta={theta} rank={rank} trace={trace(gram)} "
+              f"tr(C²)={squared_trace} purity={Fraction(squared_trace, 625)} moments={moments}")
+
+        if theta == 0:
+            # The real unit of the core is a top output eigenvector.
+            assert covariance == tuple(
+                tuple((4 if i < 4 else 1) if i == j else 0 for j in range(13))
+                for i in range(13)
+            )
+            assert tuple(vector[0] for vector in columns) == tuple(
+                (1 if i == 0 else -1) if i == j and i < 4 else 0 for i, j in cells
+            )
+            # Quaternion conjugation on the second core and identity on its
+            # normal is the SVD identification for that scalar coefficient.
+            aligned = tuple(tuple(-value for value in vector) if 0 < j < 4 else vector
+                            for (_, j), vector in zip(cells, columns, strict=True))
+            aligned_gram = multiply(aligned, tuple(zip(*aligned, strict=True)))
+            original_hodge = hodge_coefficients(gram)
+            aligned_hodge = hodge_coefficients(aligned_gram)
+            assert original_hodge == (0,) * 5
+            assert abs(aligned_hodge[0]) == 2 and aligned_hodge[1:] == (0,) * 4
+            print("Hodge amplitude at theta=0: original identification=0, top-output SVD identification=2")
+
+
 def verify_three_factor_cross_energy():
     identity = tensor(IDENTITY, IDENTITY)
     zero = scale(0, identity)
@@ -1061,6 +1140,8 @@ if __name__ == "__main__":
                          help="replay signed-coordinate five-by-five purity and row incidence")
     replays.add_argument("--five-by-five-sign-mixtures", action="store_true",
                          help="replay equal mixtures of octonion Grams and their local sign conjugates")
+    replays.add_argument("--five-by-five-four-plane", action="store_true",
+                         help="replay five-by-five witnesses with a four-dimensional restriction")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
                          help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
@@ -1082,6 +1163,8 @@ if __name__ == "__main__":
         verify_signed_five_by_five()
     elif arguments.five_by_five_sign_mixtures:
         verify_five_by_five_sign_mixtures()
+    elif arguments.five_by_five_four_plane:
+        verify_five_by_five_four_plane()
     elif arguments.three_factor_cross_energy:
         verify_three_factor_cross_energy()
     elif arguments.three_level:

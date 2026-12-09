@@ -636,6 +636,16 @@ Mix a restricted octonion Gram with its conjugate by independent local diagonal 
 
 A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
 
+### A four-dimensional restriction of five-by-five norm composition
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-four-plane
+~~~
+
+These witnesses use quaternion multiplication on the first four coordinates of each input. The projection of the product of the two unit normals onto the four-dimensional output span has length $\theta$. For $\theta=0,3/5,1$, the replay checks all 225 spanning real product moments and obtains ranks $13,13,8$ and raw squared traces $73,1969/25,89$, respectively. These are the values of $73+16\theta^2$ for the three witnesses. The raw trace is 25, so the normalized purity is the squared trace divided by 625.
+
+At $\theta=0$, the four-form component of the alternating Gram residual has operator norm zero when the two input bases are identified by their original coordinates. The SVD identification from the top output direction given by the real unit conjugates the second quaternion input. Under that identification the same four-form computation gives operator norm two. [Registered four-plane comparison](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7548532010)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
