@@ -872,6 +872,76 @@ def verify_signed_five_by_five():
     print("Signed-coordinate bound at rank at least 8: raw purity ≤ 89, or ≤ 81 without a frequency-five label")
 
 
+def verify_five_by_five_sign_mixtures():
+    table = octonion_basis_table()
+    subsets = tuple(combinations(range(8), 5))
+    cells = tuple(product(range(5), repeat=2))
+    # A global sign has no effect on conjugation. Fix each first local sign.
+    sign_masks = tuple(
+        sum(1 << cell for cell, (i, j) in enumerate(cells)
+            if ((row_mask >> i) ^ (column_mask >> j)) & 1)
+        for row_mask, column_mask in product(range(0, 32, 2), repeat=2)
+    )
+    assert len(set(sign_masks)) == 256
+
+    rank_counts = Counter()
+    for left, right in product(subsets, repeat=2):
+        label_masks = [0] * 8
+        for cell, (i, j) in enumerate(product(left, right)):
+            label_masks[i ^ j] |= 1 << cell
+        assert all(label_masks)
+        for sign_mask in sign_masks:
+            # Each label contributes one rank per nonempty sign class.
+            splits = sum(0 < (mask & sign_mask) < mask for mask in label_masks)
+            rank_counts[8 + splits] += 1
+
+    assert sum(rank_counts.values()) == len(subsets)**2 * len(sign_masks) == 802816
+    assert rank_counts == {8: 25088, 11: 3584, 13: 311808, 14: 215040, 15: 71680, 16: 175616}
+    print(f"Octonion sign mixtures={sum(rank_counts.values())} rank counts={sorted(rank_counts.items())}")
+
+    # Both factors use the first five basis vectors and negate the second one.
+    signs = (1, -1, 1, 1, 1)
+    cell_signs = tuple(signs[i] * signs[j] for i, j in cells)
+    original_factor = tuple(zip(*(table[i][j] for i, j in cells), strict=True))
+    factor = tuple(
+        tuple(entry if cell_sign == sign else 0
+              for entry, cell_sign in zip(axis, cell_signs, strict=True))
+        for axis in original_factor for sign in (1, -1)
+    )
+    transposed = tuple(zip(*factor, strict=True))
+    state = multiply(transposed, factor)
+    original = multiply(tuple(zip(*original_factor, strict=True)), original_factor)
+    conjugated = tuple(
+        tuple(cell_signs[i] * cell_signs[j] * value for j, value in enumerate(row))
+        for i, row in enumerate(original)
+    )
+    assert state == scale(Fraction(1, 2), add(original, conjugated))
+
+    row_gram = multiply(factor, transposed)
+    energies = diagonal(row_gram)
+    assert row_gram == tuple(
+        tuple(energy if i == j else 0 for j in range(len(energies)))
+        for i, energy in enumerate(energies)
+    )
+    spectrum = tuple(sorted(filter(None, energies), reverse=True))
+    assert spectrum == (5,) + (2,) * 10
+    assert exact_matrix_rank(state) == exact_matrix_rank(factor) == 11
+    assert trace(state) == trace(row_gram) == 25
+    squared_trace = trace(multiply(state, state))
+    assert squared_trace == trace(multiply(row_gram, row_gram)) == 65
+
+    identity = tuple(tuple(int(i == j) for j in range(5)) for i in range(5))
+    flat_real_product_blocks(state, identity)
+    moments = 0
+    for u, v in product(symmetric_test_vectors(5), repeat=2):
+        image = multiply(factor, tuple((a * b,) for a, b in product(u, v)))
+        assert sum(value**2 for (value,) in image) == sum(a*a for a in u) * sum(b*b for b in v)
+        moments += 1
+    assert moments == 225
+    print(f"Rank-11 witness spectrum={spectrum} trace={trace(state)} tr(C²)={squared_trace} "
+          f"purity={Fraction(squared_trace, trace(state)**2)} moments={moments}")
+
+
 def verify_three_factor_cross_energy():
     identity = tensor(IDENTITY, IDENTITY)
     zero = scale(0, identity)
@@ -989,6 +1059,8 @@ if __name__ == "__main__":
                          help="replay the restricted octonion purity witnesses")
     replays.add_argument("--five-by-five-signed", action="store_true",
                          help="replay signed-coordinate five-by-five purity and row incidence")
+    replays.add_argument("--five-by-five-sign-mixtures", action="store_true",
+                         help="replay equal mixtures of octonion Grams and their local sign conjugates")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
                          help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
@@ -1008,6 +1080,8 @@ if __name__ == "__main__":
         verify_five_by_five()
     elif arguments.five_by_five_signed:
         verify_signed_five_by_five()
+    elif arguments.five_by_five_sign_mixtures:
+        verify_five_by_five_sign_mixtures()
     elif arguments.three_factor_cross_energy:
         verify_three_factor_cross_energy()
     elif arguments.three_level:
