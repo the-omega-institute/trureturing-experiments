@@ -1,0 +1,55 @@
+{
+  "evidence": "supporting symbolic/exact/ball diagnostics; no Lean or actual roots",
+  "counts": {
+    "both_original_root_equations": 1,
+    "signed_secant_normalization": 1,
+    "same_anchor_weighted_identity": 1,
+    "centering_sign": 1,
+    "complete_integral_derivative": 1,
+    "hyperbolic_regrouping": 600,
+    "divisor_count": 600,
+    "count_envelope": 600,
+    "same_child_distance": 18,
+    "complete_tail_force_charge": 18,
+    "root_conditioned_secant_threshold": 18,
+    "exact_complete_fourier_tail_mass": 8,
+    "abel_boundary_tail_refinement": 8,
+    "bernoulli_fourier_with_complete_tail": 5,
+    "two_literal_series_complete_tail_comparison": 15,
+    "signed_fourier_trig_identity": 15,
+    "finite_head_derivative_cap": 15,
+    "absolute_tail_sufficient_cutoff": 4,
+    "fixed_prescription_unresolved_gap": 4,
+    "fixed_cutoff_near_diagonal_loss": 9
+  },
+  "assertions": 1942,
+  "series": {
+    "native_cutoff": 2048,
+    "fourier_cutoff": 4096,
+    "complete_fourier_mass_tail": "[0.00255563922810199882980971473299076736994193166914200 +/- 7.34e-54]"
+  },
+  "cutoff_diagnostics": [
+    {
+      "b": 13,
+      "log_M_sufficient_at_gap_cap": "[21.1298987149230734721069748831306372096105358895204142328 +/- 4.12e-56]",
+      "absolute_error_upper_bound": "[0.00061620058143739122269346417432861420878356931893977070583 +/- 7.86e-60]"
+    },
+    {
+      "b": 100,
+      "log_M_sufficient_at_gap_cap": "[112.210340371976182736071965818737456830404405954515091904 +/- 1.40e-55]",
+      "absolute_error_upper_bound": "[5.142099821888379577342702624843101649034161888754927228e-5 +/- 5.68e-60]"
+    },
+    {
+      "b": 1000,
+      "log_M_sufficient_at_gap_cap": "[1016.81551055796427410410794872810618524560660893177263786 +/- 4.03e-54]",
+      "absolute_error_upper_bound": "[4.58701991283329077170598723512167308617780914791441110e-6 +/- 5.20e-60]"
+    },
+    {
+      "b": 10000,
+      "log_M_sufficient_at_gap_cap": "[10021.4206807439523654721439316374749136608088119090301838 +/- 9.51e-54]",
+      "absolute_error_upper_bound": "[4.5128514221478066965438309417553942785580517627035328e-7 +/- 6.07e-60]"
+    }
+  ],
+  "root_equation": "delta=T-H; both endpoints share delta",
+  "boundary": "signed actual-root tail/anchor data still unacquired"
+}

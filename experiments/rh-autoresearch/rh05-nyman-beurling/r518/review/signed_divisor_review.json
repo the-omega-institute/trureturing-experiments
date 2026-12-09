@@ -1,0 +1,50 @@
+{
+  "kind": "independent mathematical supporting checks; not Lean acceptance",
+  "root_sign": "delta=T-H",
+  "secant_orientation": "(Phi(z_minus)-Phi(z_plus))/(z_plus-z_minus)",
+  "common_anchor_centering": "plus c*(v^2-u^2)/d",
+  "single_root_interval": "delta in t^3*f_M(z)+J(t)-H(t) +/- t^3*R_M/pi^2",
+  "exact_tail_mass": "R_M=pi^4/36-sum_{m<=M}tau(m)/m^2",
+  "counts": {
+    "symbolic_common_anchor": 1,
+    "symbolic_root_sign": 2,
+    "symbolic_paired_root": 1,
+    "symbolic_weighted_atom": 1,
+    "symbolic_centering": 1,
+    "symbolic_signed_secant": 1,
+    "symbolic_other_endpoint_secant": 1,
+    "symbolic_anchor_endpoint_substitution": 1,
+    "symbolic_complete_tail_charge": 1,
+    "exact_divisor_count": 80,
+    "exact_count_bound": 80,
+    "exact_head_envelope": 80,
+    "interval_exact_tail_positive": 81,
+    "interval_exact_tail_below_abel": 81,
+    "exact_hyperbola_regrouping": 1280,
+    "exact_discrete_abel": 80,
+    "exact_partial_tail_cap": 80,
+    "interval_sharp_head_abel": 79,
+    "exact_child_orientation": 184,
+    "exact_child_gap": 184,
+    "exact_force_multiplier": 184,
+    "positive_analytic_tail_cap": 1,
+    "interval_complete_source_consistency": 31,
+    "interval_signed_increment_identity": 10,
+    "interval_fixed_cutoff_error_growth": 10
+  },
+  "total_assertions": 2535,
+  "diagnostics": {
+    "source_cases": 31,
+    "N": 1024,
+    "M": 2048,
+    "exact_mass": "[0.00477367493373960021770479773573568865872018078408380 +/- 2.57e-54]",
+    "cap_formula": "2(log M+2)/M-D(M)/M^2",
+    "last_source_allowance": "[0.000730094714575471951082934799920087663977454424522818138637 +/- 8.94e-61]"
+  },
+  "limitations": [
+    "No actual physical root pair is acquired or generated.",
+    "Fixed-cutoff absolute Fourier remainder diverges as d tends to zero.",
+    "This does not disprove a signed root-conditioned tail estimate.",
+    "Same model family as producer; independent implementation, no producer code read."
+  ]
+}
