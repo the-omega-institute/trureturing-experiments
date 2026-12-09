@@ -585,3 +585,13 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 ~~~
 
 Fix all real rank-one product statistics of $I_{4n}/(4n)$. For $1\le n\le12$, the replay forms integer Gram matrices from full and restricted quaternion blocks, verifies each polarized product moment through its diagonal and skew blocks, and checks the sum of the four three-coordinate squared traces. For $n=4q+r$, the attaining raw squared trace is $64q+4r^2$ and exact elimination returns rank $4\lceil n/4\rceil$. At $n=6$ the two rank-eight witnesses give raw traces 80 and 72. Their trace-one two-copy swap expectations differ by $1/72$ in a measurement model with a calibrated global swap. [Formalization request #1843](https://github.com/the-omega-institute/trureturing-requests/issues/1843)
+
+### Restricted octonion witness for real five-by-five purity
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five
+~~~
+
+Restrict each input to the first five Cayley–Dickson basis vectors. The output of each basis product occupies the coordinate indexed by the bitwise XOR of its inputs, with a sign. For the raw Gram matrix $C$, exact elimination gives rank 8 and the row Gram diagonal is $(5,4,4,4,2,2,2,2)$. The trace of the square is 89, giving purity $89/625$ for the trace-one state $C/25$. The replay checks 225 product moments spanning the real symmetric tests on the two factors, all ten pairs of first-factor slices, and the same moments after a rational change of both local bases. The exact maximum remains open in the request. [Formalization request #1853](https://github.com/the-omega-institute/trureturing-requests/issues/1853)
+
+With all eight basis vectors on the second input, the companion $5\times8$ witness has rank 8 and purity $1/8$. Each cross block has squared Frobenius norm 8. This saturates the per-pair bound from the two isometric slices, giving raw $\operatorname{tr}(C^2)=40+2\cdot10\cdot8=200$.
