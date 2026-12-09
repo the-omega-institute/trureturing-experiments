@@ -349,7 +349,7 @@ def verify_rectangular_purity():
           f"and {rotation_checks} exact rotated readouts")
 
 
-def qutrit_gram_factor(n):
+def qutrit_gram_factor(block_sizes):
     # Each row uses a separate output coordinate for its summand of the second factor.
     quaternion = (
         (0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1),
@@ -363,15 +363,12 @@ def qutrit_gram_factor(n):
         (0, 0, 0, 0, 1, 0),
         (0, 0, 0, 0, 0, 1),
     )
-    quotient, remainder = divmod(n, 4)
-    residuals = ((), IDENTITY_THREE, two_level_residual, DOT_CROSS_FACTOR)
-    blocks = (quaternion,) * quotient
-    if remainder:
-        blocks += (residuals[remainder],)
+    n = sum(block_sizes)
+    factors = ((), IDENTITY_THREE, two_level_residual, DOT_CROSS_FACTOR, quaternion)
     rows = []
     offset = 0
-    for block in blocks:
-        width = len(block[0]) // 3
+    for width in block_sizes:
+        block = factors[width]
         for row in block:
             packed = [0] * (3 * n)
             for i in range(3):
@@ -382,32 +379,51 @@ def qutrit_gram_factor(n):
     return tuple(rows)
 
 
+def qutrit_blocks(raw_state, identity):
+    n = len(identity)
+    blocks = tuple(
+        tuple(
+            tuple(row[j * n:(j + 1) * n] for row in raw_state[i * n:(i + 1) * n])
+            for j in range(3)
+        )
+        for i in range(3)
+    )
+    for i in range(3):
+        assert blocks[i][i] == identity
+    for i, j in combinations(range(3), 2):
+        assert tuple(zip(*blocks[i][j], strict=True)) == scale(-1, blocks[i][j])
+    return blocks
+
+
 def verify_qutrit_by_n():
     frame = ((Fraction(3, 5), Fraction(4, 5), 0),
              (Fraction(-12, 25), Fraction(9, 25), Fraction(4, 5)),
              (Fraction(16, 25), Fraction(-12, 25), Fraction(3, 5)))
     assert multiply(frame, tuple(zip(*frame, strict=True))) == IDENTITY_THREE
     for n in range(1, 13):
-        factor = qutrit_gram_factor(n)
+        quotient, remainder = divmod(n, 4)
+        block_sizes = (4,) * quotient + ((remainder,) if remainder else ())
+        factor = qutrit_gram_factor(block_sizes)
         transpose_factor = tuple(zip(*factor, strict=True))
         raw_state = multiply(transpose_factor, factor)
         output_gram = multiply(factor, transpose_factor)
         identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
         assert trace(raw_state) == trace(output_gram) == 3 * n
-        blocks = tuple(
-            tuple(
-                tuple(row[j * n:(j + 1) * n] for row in raw_state[i * n:(i + 1) * n])
-                for j in range(3)
-            )
-            for i in range(3)
-        )
-        for i in range(3):
-            assert blocks[i][i] == identity
-        for i, j in combinations(range(3), 2):
-            assert tuple(zip(*blocks[i][j], strict=True)) == scale(-1, blocks[i][j])
+        blocks = qutrit_blocks(raw_state, identity)
         raw_purity = 9 * n - (0, 6, 8, 6)[n % 4]
         assert trace(multiply(raw_state, raw_state)) == raw_purity
         assert trace(multiply(output_gram, output_gram)) == raw_purity
+        minimum_rank = n + (0, 2, 2, 1)[remainder]
+        assert exact_matrix_rank(raw_state) == minimum_rank
+        if remainder == 2 and quotient:
+            # Splitting a 4+2 contribution into 3+3 preserves rank and reduces purity.
+            split_factor = qutrit_gram_factor((4,) * (quotient - 1) + (3, 3))
+            split_state = multiply(tuple(zip(*split_factor, strict=True)), split_factor)
+            assert exact_matrix_rank(split_state) == minimum_rank
+            assert trace(multiply(split_state, split_state)) == raw_purity - 4
+            qutrit_blocks(split_state, identity)
+            print(f"n={n:2d}  rank={minimum_rank}  split tr(C²)={raw_purity - 4}")
+
 
         # Each coordinate of the mixed second input is nonzero.
         u = (Fraction(3, 2), Fraction(-2, 3), Fraction(5, 7))
@@ -432,7 +448,8 @@ def verify_qutrit_by_n():
             assert deficit >= 0
             deficits.append(deficit)
         assert 2 * sum(deficits) == 9 * n - raw_purity
-        print(f"n={n:2d}  tr(C²)={raw_purity:3d}  purity={Fraction(raw_purity, 9 * n * n)}")
+        print(f"n={n:2d}  tr(C²)={raw_purity:3d}  purity={Fraction(raw_purity, 9 * n * n)}"
+              f"  attaining rank={minimum_rank}")
 
     print("12 exact Gram witnesses, mixed-input product checks, and rational frame checks")
 
