@@ -881,3 +881,5 @@ The [finite-hold overlap replay](unbounded-spectrum.md) constructs a closed spec
 The [half-hold minimum band replay](half-hold-minimum-band.md) gives the least spectral width for matching the exponential survival probabilities at a half hold and a full hold. It verifies the transition from two edge frequencies to an occupied center and two edges, and compares both single-hold width bounds.
 
 The [phase-resolved half-hold replay](half-hold-phase-band.md) gives the exact spectral width for a fixed complex half-hold amplitude and its square at the full hold. It verifies the unique three-slot spectrum, the free-phase optimum and a robust mismatch bound for probability-matching spectra.
+
+The [exact phase-arc residual replay](phase-arc-exact-residual.md) gives the full set of second-moment residuals at fixed half-hold amplitude as an intersection of two disks. It verifies the exact nearest residual and constructs spectra on the arc with at most three slots.
