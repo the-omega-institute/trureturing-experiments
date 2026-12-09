@@ -1,0 +1,189 @@
+{
+  "supporting_assertions": 19187,
+  "counts": {
+    "Euclidean_moments_vs_literal_sum": 16500,
+    "complete_endpoint_filter_vs_literal_sum": 2064,
+    "symmetric_whole_strip_constant": 300,
+    "symmetric_real_line_constant": 300,
+    "complete_source_inside_centered_Euler_bound": 8,
+    "signed_complete_fixture": 6,
+    "huge_cutoff_exact_Euler_center": 1,
+    "relative_whole_strip_schedule": 3,
+    "centered_directed_rounding_below_analytic_radius": 2,
+    "complete_periodic_centered_sign": 2,
+    "centered_plan_radius_below_profile_cap": 1
+  },
+  "fixtures": [
+    {
+      "N": 99,
+      "a": 1,
+      "q": 3,
+      "delta": "1/198",
+      "Euler_center": "-1/891",
+      "centered_radius": "37/104544",
+      "complete_Hurwitz": "[-0.001122087373760993705477175740752668621008 +/- 2.79e-43]",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "N": 100,
+      "a": 1,
+      "q": 3,
+      "delta": "1/200",
+      "Euler_center": "1/450",
+      "centered_radius": "111/320000",
+      "complete_Hurwitz": "[0.002204056586080523357696344957045503639096 +/- 6.79e-44]",
+      "levels": [
+        2,
+        2
+      ]
+    },
+    {
+      "N": 101,
+      "a": 1,
+      "q": 3,
+      "delta": "1/202",
+      "Euler_center": "-1/909",
+      "centered_radius": "111/326432",
+      "complete_Hurwitz": "[-0.001085576220412231283064328156701184550065 +/- 1.76e-44]",
+      "levels": [
+        2,
+        1
+      ]
+    },
+    {
+      "N": 100,
+      "a": 2,
+      "q": 3,
+      "delta": "1/200",
+      "Euler_center": "-1/450",
+      "centered_radius": "111/320000",
+      "complete_Hurwitz": "[-0.002204056586080523357696344957045503639096 +/- 6.79e-44]",
+      "levels": [
+        2,
+        2
+      ]
+    },
+    {
+      "N": 31,
+      "a": 1,
+      "q": 1,
+      "delta": "1/62",
+      "Euler_center": "0",
+      "centered_radius": "15/30752",
+      "complete_Hurwitz": "[+/- 1.31e-95]",
+      "levels": [
+        1,
+        1
+      ]
+    },
+    {
+      "N": 47,
+      "a": 2,
+      "q": 5,
+      "delta": "1/94",
+      "Euler_center": "-6/1175",
+      "centered_radius": "295/70688",
+      "complete_Hurwitz": "[-0.004921182575946203466927996747975194381338 +/- 3.83e-43]",
+      "levels": [
+        2,
+        2
+      ]
+    },
+    {
+      "N": 51,
+      "a": 3,
+      "q": 7,
+      "delta": "1/102",
+      "Euler_center": "-3/833",
+      "centered_radius": "63/9248",
+      "complete_Hurwitz": "[-0.003510731219090607505263362364305934603292 +/- 4.20e-44]",
+      "levels": [
+        2,
+        2
+      ]
+    },
+    {
+      "N": 19,
+      "a": 1,
+      "q": 3,
+      "delta": "4/151",
+      "Euler_center": "2/171",
+      "centered_radius": "635901/66285376",
+      "complete_Hurwitz": "[0.01094160611881145244997980017676701494662 +/- 4.68e-42]",
+      "levels": [
+        2,
+        2
+      ]
+    }
+  ],
+  "huge_cutoff_center": "1/450000000000000000000",
+  "physical_diagnostic": {
+    "scope": "chosen symmetric scale fixture based on saved width; not certified inside J or at roots",
+    "input_sha256": "5037eddcb49ddf5a1afe49a82cc1e74cdc62dca9818f621496a676a22151b112",
+    "q_digits": 1424,
+    "N_bits": 9456,
+    "levels": [
+      2767,
+      2767
+    ],
+    "Euler_center": "[1.0488103975967147805030685044274013545486796624111e-2847 +/- 1.90e-2897]",
+    "real_remainder_bound": "[3.39914286370359764124259101401e-2846 +/- 1.24e-2876]",
+    "whole_strip_L1_bound": "[2.84291948600664529994834884808e-2845 +/- 5.70e-2877]",
+    "profile_cap": "[1.18635704422422052137293699979e-2848 +/- 2.48e-2878]",
+    "real_bound_over_profile_cap": "[286.519381349175214282872900001 +/- 1.27e-28]",
+    "q_squared_delta": "[10.2072947417596707397759391213 +/- 1.83e-29]",
+    "center_sign_certified": false,
+    "relative_quadrature_plan": {
+      "p": 8,
+      "nodes": 55,
+      "analytic_radius": "[4.35521169295672671391314234041e-2853 +/- 3.30e-2883]",
+      "analytic_radius_over_profile_cap": "[3.67108006325757967019558850851e-5 +/- 3.68e-35]",
+      "full_quadrature_executed": false
+    },
+    "seconds": 8.535383
+  },
+  "centered_acquisitions": [
+    {
+      "N": "100",
+      "a": 1,
+      "q": 3,
+      "p": 12,
+      "bits": 1536,
+      "nodes": 74,
+      "levels": [
+        4,
+        6
+      ],
+      "center": "1/450",
+      "residual": "[-1.816563614181425231370010851789759260618961428077555964e-5 +/- 2.56e-60]",
+      "value": "[0.002204056586080407969908522113704324629616032607941446663 +/- 4.21e-58]",
+      "analytic_radius": "[1.94870571434988644535002941649e-12 +/- 2.94e-42]",
+      "rounding_radius": "[3.46434042817967431733720192138e-449 +/- 4.25e-479]",
+      "complete_periodic_source": true,
+      "seconds": 0.271927
+    },
+    {
+      "N": "100000000000000000000",
+      "a": 1,
+      "q": 3,
+      "p": 20,
+      "bits": 1536,
+      "nodes": 120,
+      "levels": [
+        4,
+        6
+      ],
+      "center": "1/450000000000000000000",
+      "residual": "[-1.789397113847067211131878463465584128314426925574402149e-41 +/- 1.91e-96]",
+      "value": "[2.222222222222222222204328251083751550110903437587566381e-21 +/- 6.10e-77]",
+      "analytic_radius": "[7.12271301622272366829911165446e-51 +/- 2.97e-82]",
+      "rounding_radius": "[7.34661231303449576950484065214e-411 +/- 1.75e-441]",
+      "complete_periodic_source": true,
+      "seconds": 0.278869
+    }
+  ],
+  "scope": "written mathematical bound; no Lean or actual-root acceptance"
+}

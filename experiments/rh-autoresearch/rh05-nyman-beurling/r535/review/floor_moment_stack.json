@@ -1,0 +1,4 @@
+{
+  "exact_stack_vs_recursive_assertions": 12800,
+  "scope": "Same degree-three recurrence evaluated by independent recursion and explicit dependency stack; no universal Lean proof."
+}

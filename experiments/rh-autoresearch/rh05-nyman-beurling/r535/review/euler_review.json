@@ -1,0 +1,19 @@
+{
+  "assertions": 56624,
+  "endpoint_cases": 1740,
+  "complex_center_cases": 560,
+  "maximum_original_pointwise_ratio": "0.4574245281531962759916364",
+  "maximum_shifted_pointwise_ratio": "0.6098993708709283679888485",
+  "huge_input_bits": [
+    532,
+    399
+  ],
+  "huge_output_bits": [
+    1059,
+    1590,
+    1587,
+    2118
+  ],
+  "moment_cache": "CacheInfo(hits=178486, misses=69611, maxsize=None, currsize=69611)",
+  "scope": "Exact finite floor moments and endpoint reconstruction; high-precision complex diagnostics support but do not prove the universal EM/whole-strip theorem."
+}
