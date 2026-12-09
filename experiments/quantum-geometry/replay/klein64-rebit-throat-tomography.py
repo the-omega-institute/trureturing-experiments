@@ -1130,6 +1130,77 @@ def verify_five_by_five_spectral_cap():
     print(f"Sharper fifth cap at both maximizing spectra={sharper_fifth_cap} < 4")
 
 
+def verify_five_by_five_leading_five():
+    pairs = tuple(product(range(5), repeat=2))
+    wedge_pairs = tuple(combinations(range(5), 2))
+    test_vectors = tuple(symmetric_test_vectors(5))
+
+    def volume(first, second):
+        indices = first + second
+        if set(indices) != {0, 1, 2, 3}:
+            return 0
+        inversions = sum(left > right for left, right in combinations(indices, 2))
+        return (-1) ** inversions
+
+    def wedge_vector(pair):
+        i, j = pair
+        return tuple(int((a, b) == pair) - int((a, b) == (j, i)) for a, b in pairs)
+
+    wedges = {pair: wedge_vector(pair) for pair in wedge_pairs}
+    leading = tuple(int(i == j) for i, j in pairs)
+    null_symmetric = [
+        tuple(int((i, j) == (a, b)) + int((j, i) == (a, b)) for i, j in pairs)
+        for a, b in wedge_pairs
+    ] + [
+        tuple(int(i == j == a) - int(i == j == 4) for i, j in pairs) for a in range(4)
+    ]
+    normal_wedges = [wedges[i, 4] for i in range(4)]
+    coupled_wedges = (
+        ((0, 1), (2, 3)),
+        ((0, 2), (1, 3)),
+        ((0, 3), (1, 2)),
+    )
+
+    for amplitude in map(Fraction, (0, "1/2", 1, "3/2", 2)):
+        gram = tuple(
+            tuple(
+                int(i == j and k == l) + int(i == k and j == l) - int(i == l and j == k)
+                - amplitude * volume((i, j), (k, l)) / 2
+                for k, l in pairs
+            )
+            for i, j in pairs
+        )
+        for left, right in product(test_vectors, repeat=2):
+            vector = tuple(left[i] * right[j] for i, j in pairs)
+            moment = sum(x * cell * y for x, row in zip(vector, gram, strict=True)
+                         for cell, y in zip(row, vector, strict=True))
+            assert moment == sum(x**2 for x in left) * sum(y**2 for y in right)
+
+        basis = [(5, leading)]
+        basis += [(0, vector) for vector in null_symmetric]
+        basis += [(2, vector) for vector in normal_wedges]
+        for first, second in coupled_wedges:
+            for sign in (-1, 1):
+                vector = tuple(x + sign * volume(first, second) * y
+                               for x, y in zip(wedges[first], wedges[second], strict=True))
+                basis.append((2 - sign * amplitude, vector))
+
+        assert len(basis) == 25
+        assert exact_matrix_rank([vector for _, vector in basis]) == 25
+        for eigenvalue, vector in basis:
+            assert eigenvalue >= 0
+            assert tuple(sum(x * y for x, y in zip(row, vector, strict=True)) for row in gram) == (
+                tuple(eigenvalue * x for x in vector)
+            )
+        rank = exact_matrix_rank(gram)
+        raw_square = trace(multiply(gram, gram))
+        assert trace(gram) == 25
+        assert rank == (8 if amplitude == 2 else 11)
+        assert raw_square == 65 + 6 * amplitude**2
+        print(f"q={amplitude} rank={rank} tr(C²)={raw_square} "
+              f"purity={raw_square/625} eigenbasis={len(basis)} moments={len(test_vectors)**2}")
+
+
 def verify_three_factor_cross_energy():
     identity = tensor(IDENTITY, IDENTITY)
     zero = scale(0, identity)
@@ -1253,6 +1324,8 @@ if __name__ == "__main__":
                          help="replay five-by-five witnesses with a four-dimensional restriction")
     replays.add_argument("--five-by-five-spectral-cap", action="store_true",
                          help="replay the exact five-by-five spectral relaxation and its ties")
+    replays.add_argument("--five-by-five-leading-five", action="store_true",
+                         help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
                          help="replay the paired real three-factor cross-energy witnesses")
     arguments = parser.parse_args()
@@ -1278,6 +1351,8 @@ if __name__ == "__main__":
         verify_five_by_five_four_plane()
     elif arguments.five_by_five_spectral_cap:
         verify_five_by_five_spectral_cap()
+    elif arguments.five_by_five_leading_five:
+        verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:
         verify_three_factor_cross_energy()
     elif arguments.three_level:
