@@ -1,0 +1,80 @@
+{
+  "assertions": 31113,
+  "counts": {
+    "exact_q5_irrational_minimal_polynomial": 1,
+    "q5_nonconstant_exact_source": 1,
+    "exact_q5_algebraic_multiple_not_rational_multiple": 1,
+    "complete_hurwitz_endpoint_and_midpoint_normalization": 92,
+    "strict_B2_fold_order": 80,
+    "strict_cosecant_fold_order": 80,
+    "all_residue_pair_permutation": 5840,
+    "distinguished_conjugate_moved": 5680,
+    "exact_prefix_sum_rearrangement_gap": 5680,
+    "paid_original_Phi_gap": 5680,
+    "one_over_five_q_gap": 5680,
+    "fixed_even_midpoint": 1966,
+    "complete_exact_real_orbit_size": 12,
+    "exact_even_source": 92,
+    "exact_stabilizer_plus_minus_one": 92,
+    "unchanged_reduced_physical_cusp": 1,
+    "physical_gcd_divides_j_squared": 2,
+    "unimodular_height_numerator": 2,
+    "unimodular_height_denominator": 2,
+    "stronger_factorization_free_degree_bound": 2,
+    "relative_endpoint_perturbation_small": 12,
+    "complete_log_transport_debit": 12,
+    "paid_two_endpoint_and_gap_perturbation": 12,
+    "strict_original_endpoint_budget": 12,
+    "norm_lower_certificate_below_single_source_grid_radius": 78,
+    "original_gap_relative_tolerance": 1
+  },
+  "fixed_input_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "source_q5": "-19/4500 + 4*sqrt(5)/3125",
+  "q5_scaled_integer": "-2375 + 720*sqrt(5)",
+  "fixtures": [
+    {
+      "j": 4,
+      "physical_denominator_digits": 2848,
+      "raw_gcd": 1,
+      "height_denominator_digits": 5483,
+      "guaranteed_source_degree_lower_decimal_exponent": 2843,
+      "log10_physical_denominator": "[2847.48654843329472554143183305463373959873750442696167273872 +/- 4.14e-57]"
+    },
+    {
+      "j": 6,
+      "physical_denominator_digits": 2848,
+      "raw_gcd": 1,
+      "height_denominator_digits": 5483,
+      "guaranteed_source_degree_lower_decimal_exponent": 2843,
+      "log10_physical_denominator": "[2847.48654843329472554143183305463373959873750442696167273872 +/- 4.14e-57]"
+    }
+  ],
+  "dyadic_norm_budget": [
+    {
+      "k": 3,
+      "degree": "2",
+      "log_inverse_bound": "[28.9422825467223055226233242047201101327359766447976927576692 +/- 4.34e-59]",
+      "source_grid_radius": "[0.267036795139986327354308030364544142018875033590063813530170 +/- 2.39e-63]"
+    },
+    {
+      "k": 10,
+      "degree": "256",
+      "log_inverse_bound": "[10753.7178149067979800547036847577625200109856031408227330969 +/- 2.94e-56]",
+      "source_grid_radius": "[0.00445538036433564375175271158986325305118676829978652724381225 +/- 3.86e-63]"
+    },
+    {
+      "k": 40,
+      "degree": "274877906944",
+      "log_inverse_bound": "[45838856487407.3999808789678139610752550843250899313143967119 +/- 1.31e-47]",
+      "source_grid_radius": "[1.36056016358260229417767354697322113184307024806778215038084e-11 +/- 8.99e-72]"
+    },
+    {
+      "k": 80,
+      "degree": "302231454903657293676544",
+      "log_inverse_bound": "[100678167114176348171098444.825287448250744956446408631919957 +/- 4.53e-34]",
+      "source_grid_radius": "[2.38413807903164460683836429441395348430418935080636233647273e-23 +/- 4.84e-84]"
+    }
+  ],
+  "original_theta_upper": "[2.15538002164909638554216867469879518072289156626506024096386e-1426 +/- 4.58e-1486]",
+  "limits": "Written mathematics and finite support only; no Lean, actual endpoint acquisition, root uniqueness, or full-graph algebraic separation."
+}

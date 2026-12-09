@@ -1,0 +1,62 @@
+{
+  "assertions": 16821,
+  "by_label": {
+    "cyclotomic_denominator_coprime": 495,
+    "exact_inverse": 495,
+    "integral_weight_multiplier": 495,
+    "integral_source_multiplier": 322,
+    "exact_even_conjugates": 322,
+    "exact_galois_action": 5044,
+    "full_real_cyclotomic_orbit": 30,
+    "nonzero_integral_norm_separation": 262,
+    "complete_symmetric_Hurwitz_formula": 1966,
+    "exact_boundary_q_one": 1,
+    "complete_source_range": 1965,
+    "strict_rearrangement_explicit_gap": 1808,
+    "coarse_gap_q_minus_three": 1808,
+    "coarse_one_over_five_q_gap": 1808
+  },
+  "exact_degrees_q3_to32": {
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "6": 1,
+    "7": 3,
+    "8": 2,
+    "9": 3,
+    "10": 2,
+    "11": 5,
+    "12": 2,
+    "13": 6,
+    "14": 3,
+    "15": 4,
+    "16": 4,
+    "17": 8,
+    "18": 3,
+    "19": 9,
+    "20": 4,
+    "21": 6,
+    "22": 5,
+    "23": 11,
+    "24": 4,
+    "25": 10,
+    "26": 6,
+    "27": 9,
+    "28": 6,
+    "29": 14,
+    "30": 4,
+    "31": 15,
+    "32": 8
+  },
+  "exact_cyclotomic_q_range": [
+    3,
+    32
+  ],
+  "directed_Hurwitz_q_range": [
+    1,
+    80
+  ],
+  "precision_bits": 160,
+  "seconds": 6.457502542063594,
+  "scope": "Finite exact/directed checks; not Lean acceptance or actual-root transport."
+}
