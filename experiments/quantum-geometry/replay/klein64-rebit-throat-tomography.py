@@ -1321,6 +1321,17 @@ def verify_five_by_five_orbit_tilt():
     assert trace(multiply(covariance, cross)) == trace(multiply(difference, cross)) == 0
     print(f"Orbit tangent: {generator_checks} exact skew generators annihilated.")
 
+    # The output covariance is the direct sum of two singleton blocks and
+    # three two-by-two blocks. The signs of the off-diagonal terms do not
+    # affect the two-by-two characteristic factors.
+    diagonal = (5, 4, 4, 4, 2, 2, 2, 2)
+    shifts = (-1, 0, -1, -1, 0, 1, 1, 1)
+    couplings = {(0, 5): 1, (2, 7): -1, (3, 6): 1}
+    for i, j in product(range(8), repeat=2):
+        assert covariance[i][j] == (diagonal[i] if i == j else 0)
+        assert difference[i][j] == (shifts[i] if i == j else 0)
+        assert cross[i][j] == couplings.get((min(i, j), max(i, j)), 0)
+
     for parameter in map(Fraction, (0, "1/8", "-1/8", "1/16", "1/32", "1/128")):
         c = (1 - parameter**2) / (1 + parameter**2)
         s = 2 * parameter / (1 + parameter**2)
@@ -1335,7 +1346,18 @@ def verify_five_by_five_orbit_tilt():
         assert purity == trace(multiply(tilted_covariance, tilted_covariance)) == 89 - 8*s**2
         assert normal(gram) == -s
         assert trace(gram) == 25
-        print(f"c={c} s={s} tr(C^2)={purity} deficit={89 - purity} normal={normal(gram)}")
+        u = s**2
+        block_factors = []
+        for i, j in couplings:
+            block_trace = tilted_covariance[i][i] + tilted_covariance[j][j]
+            block_det = (tilted_covariance[i][i] * tilted_covariance[j][j]
+                         - tilted_covariance[i][j] * tilted_covariance[j][i])
+            block_factors.append((block_trace, block_det))
+        assert block_factors == [(7, 10 + 2*u), (6, 8 + u), (6, 8 + u)]
+        assert all(constant > 0 and linear > 0 for linear, constant in block_factors)
+        assert tilted_covariance[1][1] == 4 and tilted_covariance[4][4] == 2
+        print(f"c={c} s={s} tr(C^2)={purity} deficit={89 - purity} normal={normal(gram)} "
+              f"rank=8 quadratic constants={10 + 2*u},{8 + u},{8 + u}")
 
 
 def verify_five_by_five_leading_five():
