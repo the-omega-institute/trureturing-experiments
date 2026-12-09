@@ -658,6 +658,16 @@ With $b$ the applicable fifth-eigenvalue cap, the majorizing sixth prefix is $S=
 
 Each interval attains the same relaxed raw maximum $505973/5625$, or $505973/3515625$ after normalization. Both maximizing spectra start with $(343/75,4,4,4,4)$. Their positive tails are $(91/75,91/75,91/75,59/75)$ and $(107/75,1,1,1)$. At their common deficit $32/75$, the sharper analytic estimate with $\sqrt{1-\delta}\ge53/70$ gives $\lambda_5\le11475454/2868975<4$. The replay verifies the scalar arithmetic for this exclusion. [Spectral premises and strictness argument](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7549479418)
 
+
+### Five-by-five spectral bound with an explicit improvement
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-explicit-gap
+```
+
+This mode reuses the exact vertex enumeration. It checks cap 3, the cutoff `533377/1250000` from the original weighted estimate, and the cutoff `433/1000` from the tighter weighted estimate. It verifies the two maximizing spectra for each rational relaxation and brackets the original nonlinear cap crossing. The tighter bound on normalized squared trace is `44955489/312500000`. The spectra attaining each relaxation maximum satisfy the tested eigenvalue constraints. Realizability by a flat product Gram remains open. [Model and tighter estimate](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552091073) · [Majorization proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7551971606)
+
+
 ### Five-by-five spectra at leading eigenvalue five
 
 ~~~sh

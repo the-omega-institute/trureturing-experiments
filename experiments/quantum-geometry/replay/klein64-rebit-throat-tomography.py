@@ -1021,7 +1021,7 @@ def verify_five_by_five_four_plane():
             print("Hodge amplitude at theta=0: original identification=0, top-output SVD identification=2")
 
 
-def verify_five_by_five_spectral_cap():
+def verify_five_by_five_spectral_cap(*, explicit_gap=False):
     def constant(value):
         return (Fraction(value), 0, 0)
 
@@ -1098,6 +1098,10 @@ def verify_five_by_five_spectral_cap():
         peak = max(record[0] for record in candidates)
         return len(candidates), sorted((record for record in candidates if record[0] == peak), reverse=True)
 
+    if explicit_gap:
+        verify_five_by_five_explicit_gap(maximizing_spectra)
+        return
+
     switch = Fraction(32, 75)
     slope = Fraction(75, 16)
     peak = Fraction(505973, 5625)
@@ -1128,6 +1132,69 @@ def verify_five_by_five_spectral_cap():
     assert sharper_fifth_cap == Fraction(11475454, 2868975) < 4
     print(f"Relaxation maximum raw={peak} normalized={peak/625}")
     print(f"Sharper fifth cap at both maximizing spectra={sharper_fifth_cap} < 4")
+
+
+def verify_five_by_five_explicit_gap(maximizing_spectra):
+    def crossing_polynomial(deficit):
+        # On [0, 1] both sides of the unsquared cap comparison are nonnegative.
+        root_side_squared = 64 * (3 - deficit)**2 * (1 - deficit)
+        rational_side_squared = (14 + 5*deficit - 3*deficit**2)**2
+        return root_side_squared - rational_side_squared
+
+    def peak_at_cutoff(deficit):
+        return 93 - 8*deficit + 2*deficit**2
+
+    count, maxima = maximizing_spectra(Fraction(0), Fraction(1), (3, 0, 0))
+    assert count == 43 and {entry[0] for entry in maxima} == {89}
+    print(f"Fifth cap 3: {count} distinct checked vertices, raw maximum 89")
+
+    def verify_cutoff(label, deficit, expected_peak, expected_gap, cap_evidence):
+        leading = 5 - deficit
+        tail = 1 + deficit/2
+        prefix = (leading, 4, 4, 4, 4)
+        zeros = (0,) * 16
+        peak = peak_at_cutoff(deficit)
+        assert peak == expected_peak
+        expected = [
+            (peak, deficit, tail, prefix + (tail, tail, tail, 2 - tail) + zeros),
+            (peak, deficit, Fraction(1), prefix + (2*tail - 1, 1, 1, 1) + zeros),
+        ]
+        near = maximizing_spectra(Fraction(0), deficit, (2, 2/deficit, 0))
+        far = maximizing_spectra(deficit, Fraction(1), (4, 0, 0))
+        assert near == (61, expected) and far == (46, expected)
+        old_peak = Fraction(505973, 5625)
+        gap = (old_peak - peak) / 625
+        assert gap == expected_gap > 0
+        print(f"{label} cutoff {deficit}: {cap_evidence}")
+        print(f"Near and far: {near[0]} and {far[0]} checked vertices, two shared maxima")
+        for _, _, lambda_seven, spectrum in expected:
+            print(f"  lambda_7={lambda_seven} spectrum={tuple(str(value) for value in spectrum if value)}")
+        print(f"Raw maximum={peak} normalized={peak/625} normalized improvement={gap}")
+
+    deficit = Fraction(533377, 1250000)
+    polynomial = crossing_polynomial(deficit)
+    assert polynomial == Fraction(52272886202755622231, 2441406250000000000000000) > 0
+    verify_cutoff("Original weighted cap", deficit, Fraction(70273856024129, 781250000000),
+                  Fraction(1545782839, 4394531250000000), f"positive polynomial {polynomial}")
+
+    tighter_deficit = Fraction(433, 1000)
+    root_lower = Fraction(7529, 10000)
+    other_root_lower = Fraction(236, 125)
+    assert 0 < root_lower and root_lower**2 <= 1 - tighter_deficit
+    assert 0 < other_root_lower and other_root_lower**2 <= 4 - tighter_deficit
+    weight = 1 + 1/(2*other_root_lower + root_lower)
+    fifth_cap = 2 + weight*(Fraction(3, 2)*tighter_deficit + 4*(1 - root_lower))
+    assert fifth_cap == Fraction(1811358531, 452890000) < 4
+    verify_cutoff("Tighter weighted cap", tighter_deficit, Fraction(44955489, 500000),
+                  Fraction(178999, 2812500000), f"fifth eigenvalue upper bound {fifth_cap} < 4")
+
+    lower = Fraction(426701631, 10**9)
+    upper = Fraction(426701632, 10**9)
+    assert deficit < lower < upper
+    assert crossing_polynomial(lower) > 0 > crossing_polynomial(upper)
+    print(f"Original nonlinear cap crossing bracket: ({lower}, {upper})")
+    print(f"Original nonlinear relaxed normalized peak bracket: ({peak_at_cutoff(upper)/625}, "
+          f"{peak_at_cutoff(lower)/625})")
 
 
 def verify_five_by_five_leading_five():
@@ -1324,6 +1391,8 @@ if __name__ == "__main__":
                          help="replay five-by-five witnesses with a four-dimensional restriction")
     replays.add_argument("--five-by-five-spectral-cap", action="store_true",
                          help="replay the exact five-by-five spectral relaxation and its ties")
+    replays.add_argument("--five-by-five-explicit-gap", action="store_true",
+                         help="replay the tightened five-by-five spectral bound and algebraic bracket")
     replays.add_argument("--five-by-five-leading-five", action="store_true",
                          help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
@@ -1351,6 +1420,8 @@ if __name__ == "__main__":
         verify_five_by_five_four_plane()
     elif arguments.five_by_five_spectral_cap:
         verify_five_by_five_spectral_cap()
+    elif arguments.five_by_five_explicit_gap:
+        verify_five_by_five_spectral_cap(explicit_gap=True)
     elif arguments.five_by_five_leading_five:
         verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:
