@@ -665,8 +665,15 @@ Each interval attains the same relaxed raw maximum $505973/5625$, or $505973/351
 python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-explicit-gap
 ```
 
-This mode reuses the exact vertex enumeration. It checks cap 3, the cutoff `533377/1250000` from the original weighted estimate, and the cutoff `433/1000` from the tighter weighted estimate. It verifies the two maximizing spectra for each rational relaxation and brackets the original nonlinear cap crossing. The tighter bound on normalized squared trace is `44955489/312500000`. The spectra attaining each relaxation maximum satisfy the tested eigenvalue constraints. Realizability by a flat product Gram remains open. [Model and tighter estimate](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552091073) · [Majorization proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7551971606)
+This mode reuses the exact vertex enumeration. It checks cap 3, the cutoff `533377/1250000` from the original weighted estimate, and the cutoff `433/1000` from the tighter weighted estimate. It verifies the two maximizing spectra for each rational relaxation and brackets the original nonlinear cap crossing. The tighter bound on normalized squared trace is `44955489/312500000`. The spectra attaining each relaxation maximum satisfy the tested eigenvalue constraints. The later rank-two skew estimate excludes these maximizing relaxed spectra from the flat Gram model. [Model and tighter estimate](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552091073) · [Majorization proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7551971606)
 
+### Sharp unrestricted purity after the rank-two skew reduction
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-sharp-purity
+```
+
+This mode checks the two rational spectrum relaxations used after the real Grassmannian intersection. At leading eigenvalue `17/4` or higher, it applies the affine fifth-eigenvalue cap from the square-root chord and returns the unique relaxed maximizing spectrum `(5,4,4,4,2,2,2,2)` with raw squared trace 89. Between leading eigenvalues 4 and `17/4`, it checks the constant fifth cap 4. The argument for leading eigenvalues below 4 and the rank-two skew reduction are in the written proof. The octonion Gram realizes the maximizing spectrum. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848) · [Exact octonion witness](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
 
 ### Five-by-five spectra at leading eigenvalue five
 
