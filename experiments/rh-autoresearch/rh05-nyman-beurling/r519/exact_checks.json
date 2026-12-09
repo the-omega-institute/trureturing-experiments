@@ -1,0 +1,7 @@
+{
+  "supporting_assertions": 189,
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "actual_phase_finite_checks": true,
+  "full_primitive_factor": "1/3",
+  "no_Lean_verification": true
+}

@@ -54,8 +54,13 @@ def source():
     flat=load('literal_source',ROOT/'r501/flattened_laplace.py')
     flat.run(OUT/'input.json',OUT/'source704.json',P,2048)
 
+def test():
+    old=load('original_finite_checks',ROOT/'r509/signed_anchor.py')
+    old.OUT=OUT
+    old.exact_checks()
+
 def compare():
-    ctx.prec=2048
+    ctx.prec=20000
     count=0
     def check(value):
         nonlocal count
@@ -122,12 +127,16 @@ def compare():
             'entire_side_excluded':not aligned}
         if aligned:
             w=sign*Y/(root_v*arb(S0)**2)-arb(S1)/S0
-            check(w>1)
-            # w=b+z, including both closed-cell endpoints.
-            bmin=int((w.lower()-1).ceil().unique_fmpz())
-            bmax=int(w.upper().floor().unique_fmpz())
-            check(bmin<=bmax)
-            summary.update({'b_plus_z':w.str(100),'possible_integer_digit_bounds':[bmin,bmax]})
+            unit_domain=bool(w>1)
+            summary.update({'reciprocal_parameter':w.str(100),
+                'CF_unit_domain_certified':unit_domain})
+            if unit_domain:
+                # w=b+z, including both closed-cell endpoints. Interpret as
+                # CF digits only after checking the unit parameter domain.
+                bmin=int((w.lower()-1).ceil().unique_fmpz())
+                bmax=int(w.upper().floor().unique_fmpz())
+                check(bmin<=bmax)
+                summary['possible_integer_digit_bounds']=[bmin,bmax]
         summaries.append(summary)
     S0=int(inp['S'])
     delta=arb(S0)**3*Fvalue
@@ -138,6 +147,22 @@ def compare():
     check(c.denominator*(qc+rc*c)==S0)
     parentE=Qc**3*Fvalue
     check(abs(parentE)>arb.pi()**2/24)
+    normalized_odd_upper=R+debit
+    fourier_certificate=None
+    if root_v>0:
+        check(normalized_odd_upper<0)
+        joint_margin=-arb(S0)**3*normalized_odd_upper
+        check(joint_margin>1)
+        check(arb.pi()**2/36<arb(1)/3)
+        check(F(2,3*13**3)<1)
+        # K_M=delta+H-Jrec-t^3*f_M; K_M<=-joint_margin+a_M.
+        # Exclusion requires K_M < -a_M, thus TWO omitted-tail radii.
+        fourier_certificate={'all_integer_M_ge_one':True,'M_one_suffices':True,
+            't_range':'0<t<=1/13','joint_margin_lower':joint_margin.lower().str(100),
+            'two_tail_radii_upper':'2/(3*13^3)',
+            'strict_gap_lower':(joint_margin-arb(2)/(3*13**3)).lower().str(100),
+            'separate_H_J_acquisition_claimed':False}
+    delta_scale=arb(S0)**3
     out={'scope':'conditional written mathematics; not Lean/kernel acceptance',
         'condition':sm['condition']+'; original complete source transport and all-return window',
         'input_sha256':sha(OUT/'input.json'),'source_sha256':sha(OUT/'source704.json'),
@@ -152,6 +177,12 @@ def compare():
         'linearization':lin.str(60),'root_Green_allowance':green.str(60),
         'transport_debit':debit.str(60),'root_scaled_displacement':root_v.str(120),
         'common_anchor_delta':delta.str(120),'parent_E':parentE.str(100),
+        'delta_error_radii':{'source_analytic':(delta_scale*rad).str(70),
+            'finite_source_serialized':(delta_scale*finite.rad()).str(70),
+            'smooth_floor':(delta_scale*C.rad()).str(70),
+            'anchor_Green':(delta_scale*Esm).str(70)},
+        'normalized_odd_combined_residual_upper':normalized_odd_upper.str(120),
+        'joint_finite_Fourier_certificate':fourier_certificate,
         'canonical_even_prefix_length':len(digits),'odd_prefix_length':len(digits)+1,
         'charts':summaries,'assertions':count,
         'paired_H_J_acquired':False,'all_root_uniqueness_claimed':False,
@@ -160,5 +191,5 @@ def compare():
     print(json.dumps(out,indent=2),flush=True)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(); ap.add_argument('mode',choices=['acquire','source','compare']); a=ap.parse_args()
-    {'acquire':acquire,'source':source,'compare':compare}[a.mode]()
+    ap=argparse.ArgumentParser(); ap.add_argument('mode',choices=['acquire','source','test','compare']); a=ap.parse_args()
+    {'acquire':acquire,'source':source,'test':test,'compare':compare}[a.mode]()
