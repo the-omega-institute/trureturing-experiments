@@ -1,0 +1,7 @@
+{
+  "scope": "exact finite supporting controls; not Lean",
+  "program_sha256": "eaa3fbf853226c617d3e7e090f1d29f502af8ab94fc204b7d6156dea8ebd3f3d",
+  "head_identity_controls": 1500,
+  "tail_normalization_controls": 1000,
+  "total_assertions": 2500
+}

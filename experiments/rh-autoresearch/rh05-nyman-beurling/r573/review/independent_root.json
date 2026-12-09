@@ -1,0 +1,147 @@
+{
+  "scope": "conditional original-physical root enclosure; independent arithmetic, not Lean",
+  "program_sha256": "9c6c6b957a88658e5e5fe14306160c0d37358abdc62b33e952d57788779692cd",
+  "source_result_sha256": "f862d983bd35ad337712dfe2ffa93e9e19bbfd14ca5ecbfda3e7e56dd6150aff",
+  "source_radius": "[9.3336033539628351536911850089966172734747717991583067943734767715106512734538282e-235 +/- 2.80e-315]",
+  "all_original_root_offsets_R": [
+    "10020724550049099167793202287079/1000000000000000000000000000000",
+    "10020724550049099170292487720531/1000000000000000000000000000000"
+  ],
+  "width_R": "624821358363/250000000000000000000000000000",
+  "root_box_contains_every_original_root_in_inherited_interval": true,
+  "common_cf_length": 2779,
+  "extension_after_2765": [
+    34,
+    17,
+    2,
+    7,
+    1,
+    3,
+    3,
+    1,
+    16,
+    2,
+    1,
+    1,
+    1,
+    276
+  ],
+  "next_digit_range": [
+    2,
+    3
+  ],
+  "odd_stage_tails": [
+    {
+      "stage": 2767,
+      "xi_bounds": [
+        "[0.46975162855639058341541053229651774726390741099047696811988404669963872616614027 +/- 6.62e-82]",
+        "[0.46975162855639114082044524903829783560221216151308285394395364678605451961194494 +/- 3.37e-81]"
+      ],
+      "log_upper": "[0.75555117383690167802279466747638360989543988033047830876108876009118711004588492 +/- 3.68e-81]"
+    },
+    {
+      "stage": 2769,
+      "xi_bounds": [
+        "[0.76490776424320795915346333050681458908784646991875775693345216591706124880742499 +/- 1.70e-81]",
+        "[0.76490776424336026160742675009615351220037306655452273399882170576100487428728403 +/- 3.70e-81]"
+      ],
+      "log_upper": "[0.26800002204142336894863256364399275307848776135319606411095155474898829587840938 +/- 3.66e-81]"
+    },
+    {
+      "stage": 2771,
+      "xi_bounds": [
+        "[0.25364962301231183052222545592441448212783823249751243338823285065010341946303946 +/- 3.40e-82]",
+        "[0.25364962301506752032116877408811345224123616480850368534101603860994245034886618 +/- 6.04e-82]"
+      ],
+      "log_upper": "[1.3718014012220235831091044172650460059156589917721437290485174299721517571558266 +/- 1.39e-80]"
+    },
+    {
+      "stage": 2773,
+      "xi_bounds": [
+        "[0.061068491876338024335011203399470935016987147188007475706378117865283035547535489 +/- 1.33e-83]",
+        "[0.061068491924560413453322803880251093979712343437542755777253773116993744164035287 +/- 2.48e-82]"
+      ],
+      "log_upper": "[2.7957592270522163021883418930153728221278515622735552161734045084232266929449941 +/- 1.72e-80]"
+    },
+    {
+      "stage": 2775,
+      "xi_bounds": [
+        "[0.66626551339948186564979976117128789853374868032917786878493599218205361911573664 +/- 3.15e-81]",
+        "[0.66626560532183609992215054101520791783329789666404710715721649873711265130903419 +/- 8.24e-82]"
+      ],
+      "log_upper": "[0.40606701912103568077619457939771748731050410982333309798301372504344204680690497 +/- 2.67e-81]"
+    },
+    {
+      "stage": 2777,
+      "xi_bounds": [
+        "[0.99639396031913552131662177614198766564165850690792146653319322297912531313618553 +/- 2.31e-81]",
+        "[0.99639478563289232335539878681748623845506728148767765068638158209221224528808613 +/- 9.25e-82]"
+      ],
+      "log_upper": "[0.0036125571147553356703219060928650527724576952416181738112603658296047614515962830 +/- 3.19e-83]"
+    },
+    {
+      "stage": 2779,
+      "xi_bounds": [
+        "[0.31253355489122796013939223443598782969010569289964345565431459429867111285471136 +/- 6.45e-82]",
+        "[0.37601656188370594157399422006922193803208366778362512504182195358461874617121452 +/- 4.51e-81]"
+      ],
+      "log_upper": "[1.1630434399181040738688736269288086610264591372968526989175524279671404939617753 +/- 2.85e-80]"
+    }
+  ],
+  "actual_original_joint_head": {
+    "stage": 2773,
+    "K": 256,
+    "S_K_bounds": [
+      "[-0.64060416565868821512974728732579957717025017783422178931818498458031636443213724 +/- 2.18e-83]",
+      "[-0.64059754525771473302500231882118032616257495531512474809441503055572531334191711 +/- 3.74e-81]"
+    ],
+    "distance_to_integers_lower": "[0.37505640773522760440953235550419229936177949156804354816960454573645419187857088 +/- 2.56e-83]",
+    "log_tail_subtraction_upper": "[15931.162576443412489852539078451287425497628410513368806292098588989130832036009 +/- 9.95e-77]",
+    "all_K_le_million_full_tail_certificate_nonexcluding": true
+  },
+  "forced_huge_log_odd_stage_at_least": 2781,
+  "assertions": {
+    "exact_tail_cancellation": 18,
+    "exact_positive_center_scale": 18,
+    "exact_same_cell_joint_head": 108,
+    "exact_joint_head_harmonic_bound": 108,
+    "exact_full_tail_debit": 108,
+    "unchanged_original_source_and_smooth_input": 1,
+    "unchanged_original_stored_quadrature": 1,
+    "final_incremental_parameters": 1,
+    "strict_incremental_grid_endpoint_counts": 1,
+    "independent_increment_sum_overlap": 1,
+    "independent_complete_source_overlap": 1,
+    "new_complete_source_radius_target": 1,
+    "old_serialization_uncertainty_retained": 1,
+    "same_old_source_enclosure_compatibility": 1,
+    "inherited_odd_chart_orientation": 1,
+    "original_physical_chart_orientation": 1,
+    "original_full_physical_supplier_segment": 4,
+    "physical_evaluation_in_original_window": 3,
+    "global_complete_source_modulus_domain": 3,
+    "unchanged_secondary_center_negative": 1,
+    "positive_root_tube_denominators": 1,
+    "strict_original_root_interval": 1,
+    "preregistered_root_band_contraction": 1,
+    "full_physical_signed_root_bracket": 2,
+    "ordered_fractional_root_box": 1,
+    "unchanged_original_CF_prefix": 1,
+    "unchanged_original_resolved_extension": 1,
+    "strictly_deeper_original_common_CF": 1,
+    "original_odd_stage_tail_box": 7,
+    "resolved_odd_stage_cannot_supply_giant_log": 7,
+    "actual_original_joint_head_box": 1,
+    "actual_original_joint_integer_distance": 1,
+    "actual_box_tail_resolution_subtraction": 1,
+    "actual_literal_cutoff_full_activity": 1,
+    "actual_all_interval_prefix_reachability": 1,
+    "all_million_head_complete_tail_exceeds_twice_target": 1,
+    "all_million_head_certificate_distance_below_twice_target": 1,
+    "actual_original_head_acquired": 1
+  },
+  "assertion_total": 413,
+  "root_uniqueness_claimed": false,
+  "original_pair_or_gap_acquired": false,
+  "Lean_verification_claimed": false
+}
