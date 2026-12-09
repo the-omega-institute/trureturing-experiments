@@ -1222,6 +1222,61 @@ def verify_five_by_five_sharp_purity(maximizing_spectra):
     print(f"Normalized maximum: {Fraction(89, 625)}")
 
 
+
+def verify_five_by_five_spectral_stability():
+    table = octonion_basis_table()
+    factor = tuple(zip(*(table[i][j] for i, j in product(range(5), repeat=2)), strict=True))
+    transpose = tuple(zip(*factor, strict=True))
+    attaining_gram = multiply(transpose, factor)
+    covariance = multiply(factor, transpose)
+    energies = diagonal(covariance)
+    assert energies == (5, 4, 4, 4, 2, 2, 2, 2)
+    assert all(covariance[i][j] == 0 for i, j in combinations(range(8), 2))
+    target = energies + (0,) * 17
+    identity = tuple(tuple(int(i == j) for j in range(25)) for i in range(25))
+
+    tests = tuple(symmetric_test_vectors(5))
+    for amount in (Fraction(0), Fraction(1, 1000), Fraction(1, 500),
+                   Fraction(1, 200), Fraction(1, 2), Fraction(1)):
+        gram = add(scale(1 - amount, attaining_gram), scale(amount, identity))
+        assert trace(gram) == 25
+        rank = exact_matrix_rank(gram)
+        assert rank == (8 if amount == 0 else 25)
+
+        spectrum = tuple((1 - amount) * value + amount for value in target)
+        projected_rows = multiply(gram, transpose)
+        assert projected_rows == tuple(
+            tuple(value * eigenvalue for value, eigenvalue in zip(row, spectrum[:8], strict=True))
+            for row in transpose
+        )
+        # The other seventeen dimensions are the kernel of the attaining Gram.
+        assert exact_matrix_rank(add(gram, scale(-amount, identity))) == (0 if amount == 1 else 8)
+
+        purity = trace(multiply(gram, gram))
+        assert purity == sum(value**2 for value in spectrum)
+        deficit = 89 - purity
+        leading_loss = target[0] - spectrum[0]
+        tail_mass = sum(spectrum[8:])
+        distance = sum(abs(a - b) for a, b in zip(spectrum, target, strict=True))
+        assert (deficit, leading_loss, tail_mass, distance) == (
+            64 * amount * (2 - amount), 4 * amount, 17 * amount, 34 * amount
+        )
+        if deficit < Fraction(7, 8):
+            assert leading_loss <= Fraction(2, 9) * deficit
+            assert tail_mass <= Fraction(13, 18) * deficit
+            assert distance <= Fraction(103, 27) * deficit
+
+        for left, right in product(tests, repeat=2):
+            vector = tuple(a * b for a, b in product(left, right))
+            image = multiply(gram, tuple((value,) for value in vector))
+            moment = sum(value * entry for value, (entry,) in zip(vector, image, strict=True))
+            assert moment == sum(value**2 for value in vector)
+
+        print(f"s={amount} rank={rank} tr(C^2)={purity} deficit={deficit} "
+              f"leading loss={leading_loss} tail mass={tail_mass} L1={distance} "
+              f"product moments={len(tests)**2}")
+
+
 def verify_five_by_five_leading_five():
     pairs = tuple(product(range(5), repeat=2))
     wedge_pairs = tuple(combinations(range(5), 2))
@@ -1420,6 +1475,8 @@ if __name__ == "__main__":
                          help="replay the tightened five-by-five spectral bound and algebraic bracket")
     replays.add_argument("--five-by-five-sharp-purity", action="store_true",
                          help="replay the sharp scalar spectrum bound after the rank-two skew reduction")
+    replays.add_argument("--five-by-five-spectral-stability", action="store_true",
+                         help="replay full-rank near-maximal five-by-five octonion mixtures")
     replays.add_argument("--five-by-five-leading-five", action="store_true",
                          help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
@@ -1451,6 +1508,8 @@ if __name__ == "__main__":
         verify_five_by_five_spectral_cap("explicit-gap")
     elif arguments.five_by_five_sharp_purity:
         verify_five_by_five_spectral_cap("sharp")
+    elif arguments.five_by_five_spectral_stability:
+        verify_five_by_five_spectral_stability()
     elif arguments.five_by_five_leading_five:
         verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:
