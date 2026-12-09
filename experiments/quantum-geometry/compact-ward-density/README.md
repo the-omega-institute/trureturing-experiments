@@ -879,3 +879,5 @@ The [four-hold timing replay](four-hold-timing.md) tunes the sharp contrast for 
 The [finite-hold overlap replay](unbounded-spectrum.md) constructs a closed spectrum with at most twice the number of prescribed holds when the class has no common spectral width bound. An exact eight-slot example matches four exponential probabilities and returns at the next hold.
 
 The [half-hold minimum band replay](half-hold-minimum-band.md) gives the least spectral width for matching the exponential survival probabilities at a half hold and a full hold. It verifies the transition from two edge frequencies to an occupied center and two edges, and compares both single-hold width bounds.
+
+The [phase-resolved half-hold replay](half-hold-phase-band.md) gives the exact spectral width for a fixed complex half-hold amplitude and its square at the full hold. It verifies the unique three-slot spectrum, the free-phase optimum and a robust mismatch bound for probability-matching spectra.
