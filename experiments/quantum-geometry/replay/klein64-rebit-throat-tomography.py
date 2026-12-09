@@ -942,6 +942,72 @@ def verify_five_by_five_sign_mixtures():
           f"purity={Fraction(squared_trace, trace(state)**2)} moments={moments}")
 
 
+    canonical_masks = tuple(
+        sum(1 << cell for cell, (i, j) in enumerate(cells) if i ^ j == label)
+        for label in range(8)
+    )
+    widths = tuple(mask.bit_count() for mask in canonical_masks)
+    assert widths == (5, 4, 4, 4, 2, 2, 2, 2)
+
+    def split_weights(sign_mask):
+        negative = ((mask & sign_mask).bit_count() for mask in canonical_masks)
+        return tuple(count * (width - count)
+                     for count, width in zip(negative, widths, strict=True))
+
+    ratios = Counter()
+    for sign_mask in sign_masks:
+        weights = split_weights(sign_mask)
+        if sum(weights):
+            tail_slope = sum(Fraction(4 * w, n) for w, n in zip(weights, widths, strict=True))
+            ratios[tail_slope / (8 * sum(weights))] += 1
+    assert sum(ratios.values()) == 248
+    assert max(ratios) == Fraction(7, 40) and ratios[Fraction(7, 40)] == 8
+
+    # Flip four right coordinates to retain determinant one.
+    right = (-1, -1, -1, -1, 1)
+    rotation = tuple(right[j] for _, j in cells)
+    rotated_factor = tuple(
+        tuple(entry * sign for entry, sign in zip(row, rotation, strict=True))
+        for row in original_factor
+    )
+    rotated_gram = multiply(tuple(zip(*rotated_factor, strict=True)), rotated_factor)
+    flat_real_product_blocks(original, identity)
+    flat_real_product_blocks(rotated_gram, identity)
+    difference = add(rotated_gram, scale(-1, original))
+    assert trace(multiply(original, original)) == trace(multiply(rotated_gram, rotated_gram)) == 89
+    assert trace(multiply(original, difference)) == -32
+    assert trace(multiply(difference, difference)) == 64
+
+    overlap = diagonal(multiply(original_factor, tuple(zip(*rotated_factor, strict=True))))
+    determinants = tuple(n**2 - inner**2 for n, inner in zip(widths, overlap, strict=True))
+    assert determinants == (16, 0, 0, 0, 4, 4, 4, 4)
+
+    for slope in (Fraction("6.39"), Fraction("6.399"), Fraction("6.3999")):
+        # Parameterize the quadratic discriminant as a rational square.
+        amount = (64 - 10 * slope) / (64 - slope**2)
+        root = 5 - slope * amount
+        assert 0 < amount < Fraction(1, 100) and root > 0
+        assert root**2 == 25 - 64 * amount * (1 - amount)
+        loss = (5 - root) / 2
+        spectrum = (5 - loss, 4, 4, 4, *((2 * (1 - amount),) * 4),
+                    loss, *((2 * amount,) * 4), *((0,) * 12))
+        assert min(spectrum[:8]) > max(spectrum[8:])
+        mixed = add(original, scale(amount, difference))
+        flat_real_product_blocks(mixed, identity)
+        assert exact_matrix_rank(mixed) == 13
+        assert trace(mixed) == sum(spectrum) == 25
+        purity = trace(multiply(mixed, mixed))
+        deficit = 89 - purity
+        assert purity == sum(value**2 for value in spectrum)
+        assert 0 < deficit == 64 * amount * (1 - amount)
+        tail = sum(spectrum[8:])
+        assert tail == 8 * amount + loss
+        assert tail / deficit == 1 / (8 * (1 - amount)) + 1 / (2 * (5 + root)) > Fraction(7, 40)
+        print(f"Sign rotation t={amount} rank=13 raw deficit={deficit} tail/deficit={tail / deficit}")
+
+    print(f"Maximum limiting raw tail/deficit among fixed-box sign mixtures: {max(ratios)}")
+
+
 def verify_five_by_five_four_plane():
     basis = tuple(tuple(int(i == j) for i in range(4)) for j in range(4))
     zero = (0,) * 4
@@ -1549,7 +1615,7 @@ if __name__ == "__main__":
     replays.add_argument("--five-by-five-signed", action="store_true",
                          help="replay signed-coordinate five-by-five purity and row incidence")
     replays.add_argument("--five-by-five-sign-mixtures", action="store_true",
-                         help="replay equal mixtures of octonion Grams and their local sign conjugates")
+                         help="replay ranks and spectral tails of octonion Gram sign mixtures")
     replays.add_argument("--five-by-five-four-plane", action="store_true",
                          help="replay five-by-five witnesses with a four-dimensional restriction")
     replays.add_argument("--five-by-five-spectral-cap", action="store_true",
