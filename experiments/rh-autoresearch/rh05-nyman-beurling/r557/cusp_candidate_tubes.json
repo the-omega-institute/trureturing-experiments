@@ -1,0 +1,96 @@
+{
+  "assertions": 63839,
+  "counts": {
+    "complete_source_pointwise_envelope": 30,
+    "quadratic_to_linear_tube": 30,
+    "complete_source_J_normalization": 30,
+    "scalar_exclusion_controls": 30,
+    "outward_crossing_brackets": 136,
+    "at_most_two_side_components": 120,
+    "no_spurious_sampled_component_interiors": 19011,
+    "negative_A_single_turn_sign": 14832,
+    "all_sampled_band_points_covered": 5646,
+    "four_components_including_center": 60,
+    "nonnegative_A_strict_decrease": 9888,
+    "side_range_lower_endpoint": 1950,
+    "side_range_upper_with_stationary_point": 1950,
+    "stationary_value_formula": 30,
+    "cross_cusp_concavity_countercontrol": 1,
+    "exact_gap_shell_feasibility": 6075,
+    "constructed_exact_gap_witness": 3100,
+    "original_gap_shell_geometry_control": 81,
+    "conditioned_determinant_no_separation": 729,
+    "saturation_keeps_actual_gap": 1,
+    "scalar_bound_saturation_not_physical_weight_claim": 1,
+    "center_acquisition_radius_over_offset": 108
+  },
+  "precision_bits": 256,
+  "component_samples": [
+    {
+      "q": 1,
+      "side_counts": [
+        2,
+        2
+      ],
+      "total": 4
+    },
+    {
+      "q": 2,
+      "side_counts": [
+        2,
+        2
+      ],
+      "total": 4
+    },
+    {
+      "q": 3,
+      "side_counts": [
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "q": 5,
+      "side_counts": [
+        1,
+        1
+      ],
+      "total": 2
+    }
+  ],
+  "complete_source_controls": [
+    {
+      "p": 0,
+      "q": 1,
+      "scope": "untuned_synthetic_S_not_original_height"
+    },
+    {
+      "p": 1,
+      "q": 2,
+      "scope": "untuned_synthetic_S_not_original_height"
+    },
+    {
+      "p": 1,
+      "q": 3,
+      "scope": "untuned_synthetic_S_not_original_height"
+    },
+    {
+      "p": 2,
+      "q": 5,
+      "scope": "untuned_synthetic_S_not_original_height"
+    },
+    {
+      "p": 3,
+      "q": 7,
+      "scope": "untuned_synthetic_S_not_original_height"
+    }
+  ],
+  "max_components_per_center_including_zero": 4,
+  "max_pairs_per_fixed_center_pair": 16,
+  "normalised_automatic_bound": "87/1022 < 1/8",
+  "acquired_J_radius": "q*alpha/t+q*beta_radius",
+  "original_physical_roots_acquired": false,
+  "signed_physical_determinant_separated": false,
+  "lean_compiled": false
+}

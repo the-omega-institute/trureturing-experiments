@@ -1,0 +1,25 @@
+{
+  "status": "supporting_exact_checks_passed",
+  "assertions": 143473,
+  "counts": {
+    "constructed_product_witness": 7012,
+    "constructed_shell_witness": 7012,
+    "gap_condition_vs_independent_elimination": 12544,
+    "lower_endpoint_equality_retained": 1,
+    "upper_endpoint_equality_retained": 1,
+    "negative_center_increasing_before_turn": 36,
+    "negative_center_decreasing_after_turn": 36,
+    "turning_equality_retained": 36,
+    "nonnegative_center_strictly_decreasing": 24,
+    "full_local_remainder_linearization": 32,
+    "actual_shell_bounds_center_gap": 1536,
+    "nonempty_tubes_force_corrected_model_inside_budget": 115200,
+    "strictly_below_previous_exclusion_threshold": 1,
+    "abstract_envelope_sharpness_control": 1,
+    "reduced_center_geometry_sharpness_control": 1
+  },
+  "scope": "independent scalar-envelope and exact-gap feasibility controls",
+  "physical_roots_acquired": false,
+  "complete_original_source_evaluated": false,
+  "lean_compiled": false
+}
