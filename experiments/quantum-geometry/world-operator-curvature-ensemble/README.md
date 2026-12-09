@@ -90,4 +90,4 @@ Run **`python3 ch39-shared-phase-local-readout.py`** from this directory.
 
 ## Source variance with a fixed unread channel
 
-At eight slots and half pinching, an optimal marker record explains (3/5) of a single Walsh contrast variance. Two independent Walsh contrasts measured from one shared record have a sharp combined bound of (7/6), attained by a blockwise Hadamard measurement. The same pinching channel also admits an uninformative record. [Proof and independent replay](pinching-stress-variance.md)
+At eight slots and half pinching, an optimal marker record explains \(3/5\) of a single Walsh contrast variance. Two independent Walsh contrasts measured from one shared record have a sharp combined bound of \(7/6\), attained by a blockwise Hadamard measurement. The same pinching channel also admits an uninformative record. [Proof and independent replay](pinching-stress-variance.md)
