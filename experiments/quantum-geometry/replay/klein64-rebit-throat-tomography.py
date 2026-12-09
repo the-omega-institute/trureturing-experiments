@@ -10,6 +10,14 @@ IDENTITY = ((1, 0), (0, 1))
 X = ((0, 1), (1, 0))
 Z = ((1, 0), (0, -1))
 J = ((0, -1), (1, 0))
+IDENTITY_THREE = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+# Columns of the multiplication (u dot v, u cross v) in the product basis.
+DOT_CROSS_FACTOR = (
+    (1, 0, 0, 0, 1, 0, 0, 0, 1),
+    (0, 0, 0, 0, 0, 1, 0, -1, 0),
+    (0, 0, -1, 0, 0, 0, 1, 0, 0),
+    (0, 1, 0, -1, 0, 0, 0, 0, 0),
+)
 
 
 def scale(factor, matrix):
@@ -185,14 +193,7 @@ def verify_output_disks():
 
 
 def verify_three_level_composition():
-    # Columns of the multiplication (u dot v, u cross v) in the product basis.
-    identity_three = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-    gram_factor = (
-        (1, 0, 0, 0, 1, 0, 0, 0, 1),
-        (0, 0, 0, 0, 0, 1, 0, -1, 0),
-        (0, 0, -1, 0, 0, 0, 1, 0, 0),
-        (0, 1, 0, -1, 0, 0, 0, 0, 0),
-    )
+    gram_factor = DOT_CROSS_FACTOR
     transpose_factor = tuple(zip(*gram_factor, strict=True))
     row_gram = multiply(gram_factor, transpose_factor)
     assert diagonal(row_gram) == (3, 2, 2, 2)
@@ -203,7 +204,7 @@ def verify_three_level_composition():
     block = scale(Fraction(1, 9), multiply(transpose_factor, gram_factor))
     assert trace(block) == 1
     assert trace(multiply(block, block)) == Fraction(7, 27)
-    mixed_block = scale(Fraction(1, 9), tensor(identity_three, identity_three))
+    mixed_block = scale(Fraction(1, 9), tensor(IDENTITY_THREE, IDENTITY_THREE))
 
     # These six matrices span all real symmetric one-site tests.
     symmetric_tests = tuple(
@@ -218,7 +219,7 @@ def verify_three_level_composition():
         test = tensor(first, second)
         assert symmetric_expectation(block, test) == symmetric_expectation(mixed_block, test)
 
-    identity_block = tensor(identity_three, identity_three)
+    identity_block = tensor(IDENTITY_THREE, IDENTITY_THREE)
     mixed = tensor(mixed_block, scale(Fraction(1, 2), IDENTITY))
     endpoint = scale(
         Fraction(1, 2),
@@ -348,6 +349,94 @@ def verify_rectangular_purity():
           f"and {rotation_checks} exact rotated readouts")
 
 
+def qutrit_gram_factor(n):
+    # Each row uses a separate output coordinate for its summand of the second factor.
+    quaternion = (
+        (0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1),
+        (1, 0, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0),
+        (0, 0, 0, -1, 1, 0, 0, 0, 0, 1, 0, 0),
+        (0, 0, 1, 0, 0, -1, 0, 0, 1, 0, 0, 0),
+    )
+    two_level_residual = (
+        (1, 0, 0, 1, 0, 0),
+        (0, -1, 1, 0, 0, 0),
+        (0, 0, 0, 0, 1, 0),
+        (0, 0, 0, 0, 0, 1),
+    )
+    quotient, remainder = divmod(n, 4)
+    residuals = ((), IDENTITY_THREE, two_level_residual, DOT_CROSS_FACTOR)
+    blocks = (quaternion,) * quotient
+    if remainder:
+        blocks += (residuals[remainder],)
+    rows = []
+    offset = 0
+    for block in blocks:
+        width = len(block[0]) // 3
+        for row in block:
+            packed = [0] * (3 * n)
+            for i in range(3):
+                start = i * n + offset
+                packed[start:start + width] = row[i * width:(i + 1) * width]
+            rows.append(tuple(packed))
+        offset += width
+    return tuple(rows)
+
+
+def verify_qutrit_by_n():
+    frame = ((Fraction(3, 5), Fraction(4, 5), 0),
+             (Fraction(-12, 25), Fraction(9, 25), Fraction(4, 5)),
+             (Fraction(16, 25), Fraction(-12, 25), Fraction(3, 5)))
+    assert multiply(frame, tuple(zip(*frame, strict=True))) == IDENTITY_THREE
+    for n in range(1, 13):
+        factor = qutrit_gram_factor(n)
+        transpose_factor = tuple(zip(*factor, strict=True))
+        raw_state = multiply(transpose_factor, factor)
+        output_gram = multiply(factor, transpose_factor)
+        identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
+        assert trace(raw_state) == trace(output_gram) == 3 * n
+        blocks = tuple(
+            tuple(
+                tuple(row[j * n:(j + 1) * n] for row in raw_state[i * n:(i + 1) * n])
+                for j in range(3)
+            )
+            for i in range(3)
+        )
+        for i in range(3):
+            assert blocks[i][i] == identity
+        for i, j in combinations(range(3), 2):
+            assert tuple(zip(*blocks[i][j], strict=True)) == scale(-1, blocks[i][j])
+        raw_purity = 9 * n - (0, 6, 8, 6)[n % 4]
+        assert trace(multiply(raw_state, raw_state)) == raw_purity
+        assert trace(multiply(output_gram, output_gram)) == raw_purity
+
+        # Each coordinate of the mixed second input is nonzero.
+        u = (Fraction(3, 2), Fraction(-2, 3), Fraction(5, 7))
+        v = tuple(Fraction((-1) ** j * (j + 1), j + 2) for j in range(n))
+        image = multiply(factor, tuple((a * b,) for a, b in product(u, v)))
+        assert sum(value**2 for (value,) in image) == sum(a*a for a in u) * sum(b*b for b in v)
+
+        # Rotate the qutrit factor via its Gram representation and compare each
+        # resulting block with the signed bivector expansion.
+        rotated_factor = multiply(factor, tensor(tuple(zip(*frame, strict=True)), identity))
+        rotated = multiply(tuple(zip(*rotated_factor, strict=True)), rotated_factor)
+        deficits = []
+        for i, j in combinations(range(3), 2):
+            a, b = frame[i], frame[j]
+            cross = tuple(a[(k + 1) % 3] * b[(k + 2) % 3]
+                          - a[(k + 2) % 3] * b[(k + 1) % 3] for k in range(3))
+            actual = tuple(row[j * n:(j + 1) * n] for row in rotated[i * n:(i + 1) * n])
+            expected = add(add(scale(cross[0], blocks[1][2]), scale(cross[1], blocks[2][0])),
+                           scale(cross[2], blocks[0][1]))
+            assert actual == expected
+            deficit = n - sum(value**2 for row in actual for value in row)
+            assert deficit >= 0
+            deficits.append(deficit)
+        assert 2 * sum(deficits) == 9 * n - raw_purity
+        print(f"n={n:2d}  tr(C²)={raw_purity:3d}  purity={Fraction(raw_purity, 9 * n * n)}")
+
+    print("12 exact Gram witnesses, mixed-input product checks, and rational frame checks")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -387,11 +476,15 @@ if __name__ == "__main__":
     replays.add_argument("--three-level", action="store_true", help="replay the real three-level witnesses")
     replays.add_argument("--rectangular-purity", action="store_true",
                          help="replay the sharp real two-by-n purity witnesses")
+    replays.add_argument("--qutrit-by-n", action="store_true",
+                         help="replay the sharp three-by-n purity witnesses")
     arguments = parser.parse_args()
     if arguments.output_disk:
         verify_output_disks()
     elif arguments.rectangular_purity:
         verify_rectangular_purity()
+    elif arguments.qutrit_by_n:
+        verify_qutrit_by_n()
     elif arguments.three_level:
         verify_three_level_composition()
     else:
