@@ -1,0 +1,109 @@
+{
+  "status": "supporting_exact_rational_checks_passed",
+  "physical_suppliers_validated": false,
+  "lean_compiled": false,
+  "period_fixtures": 2805,
+  "floor_remainder_fixtures": 1512,
+  "cutoff_fixtures": 684,
+  "checks": {
+    "constant_enclosures": 3,
+    "pi_square_bound": 1,
+    "finite_floor_swap": 2805,
+    "finite_reciprocal_step": 2805,
+    "right_hand_integer_hit": 2805,
+    "numerator_reflection": 2805,
+    "full_local_error_enclosure": 2805,
+    "simplified_local_error_enclosure": 2805,
+    "euclidean_integer_budget": 2805,
+    "two_step_square_potential": 2805,
+    "uniform_five_fourths_radius": 2805,
+    "complete_profile_enclosure": 2805,
+    "terminal_exact": 2805,
+    "bernoulli_floor_remainder": 1512,
+    "complete_cutoff_identity": 684,
+    "continued_fraction_cutoff_upper": 684,
+    "two_digit_cusp_main": 130,
+    "two_digit_cusp_growth": 130,
+    "huge_two_step_chain": 3
+  },
+  "assertions": 34002,
+  "cusp_samples": [
+    {
+      "m": 2,
+      "S_diagnostic": -0.05,
+      "profile_interval": {
+        "lower_numerator": "-8263501874548938245",
+        "upper_numerator": "-8263501874548936171",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "m": 8,
+      "S_diagnostic": 0.41775210084033615,
+      "profile_interval": {
+        "lower_numerator": "48043319450650224688",
+        "upper_numerator": "48043319450650226866",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "m": 32,
+      "S_diagnostic": 1.0446322131028754,
+      "profile_interval": {
+        "lower_numerator": "116066209658638274569",
+        "upper_numerator": "116066209658638276779",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "m": 128,
+      "S_diagnostic": 1.7204645968782437,
+      "profile_interval": {
+        "lower_numerator": "185814948865949005937",
+        "upper_numerator": "185814948865949008156",
+        "denominator": "100000000000000000000"
+      }
+    },
+    {
+      "m": 1024,
+      "S_diagnostic": 2.755075879086846,
+      "profile_interval": {
+        "lower_numerator": "290177952582289978968",
+        "upper_numerator": "290177952582289981189",
+        "denominator": "100000000000000000000"
+      }
+    }
+  ],
+  "huge_profile_samples": [
+    {
+      "exponent": 20,
+      "steps": 2,
+      "profile_interval": {
+        "lower_numerator": "2246303445013441782733",
+        "upper_numerator": "2246303445013441784954",
+        "denominator": "100000000000000000000"
+      },
+      "written_theorem_radius": "5/4"
+    },
+    {
+      "exponent": 100,
+      "steps": 2,
+      "profile_interval": {
+        "lower_numerator": "11456643816989624518815",
+        "upper_numerator": "11456643816989624521037",
+        "denominator": "100000000000000000000"
+      },
+      "written_theorem_radius": "5/4"
+    },
+    {
+      "exponent": 500,
+      "steps": 2,
+      "profile_interval": {
+        "lower_numerator": "57508345676870538199175",
+        "upper_numerator": "57508345676870538201397",
+        "denominator": "100000000000000000000"
+      },
+      "written_theorem_radius": "5/4"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "scope": {
+    "max_exact_denominator": 128,
+    "max_analytic_denominator": 64,
+    "decimal_precision": 90
+  },
+  "checks": {
+    "exact_local_recurrence": 5021,
+    "exact_floor_swap": 5021,
+    "original_right_endpoint": 5021,
+    "exact_terminal": 127,
+    "terminal_01": 5021,
+    "exact_weight_telescope": 20781,
+    "potential_small_ratio": 14683,
+    "exact_chain_parity": 5021,
+    "exact_potential_lt_one": 5021,
+    "potential_backward_induction": 20781,
+    "potential_forward_backward": 5021,
+    "integer_ratio_bound": 5021,
+    "coarse_endpoint_sum": 5021,
+    "stirling_bounds_numeric": 1259,
+    "harmonic_bounds_numeric": 1259,
+    "floor_remainder_bound_numeric": 1259,
+    "local_total_interval_numeric": 1259,
+    "main_profiles_numeric": 1259,
+    "local_analytic_recurrence_numeric": 1259,
+    "full_profile_reconstruct_numeric": 1259,
+    "log_profile_reconstruct_numeric": 1259,
+    "full_profile_global_bound_numeric": 1259,
+    "log_profile_global_bound_numeric": 1259,
+    "potential_large_ratio": 6098,
+    "rho_bound_numeric": 25774
+  },
+  "total_assertions": 146023,
+  "max_exact_potential": {
+    "value": "3187985531/3234999768",
+    "p_q": [
+      55,
+      89
+    ]
+  },
+  "max_full_profile_abs_error": {
+    "value": "0.19965993965278871354928436898193352229415832047673",
+    "p_q": [
+      63,
+      64
+    ]
+  },
+  "max_log_profile_abs_error": {
+    "value": "0.35408182001631636726769647500936522084978256382906",
+    "p_q": [
+      63,
+      64
+    ]
+  },
+  "analytic_bounds": {
+    "full_profile": "pi^2/24",
+    "log_profile": "5/6+pi^2/24 < 5/4"
+  },
+  "evidence_boundary": "Finite exact arithmetic and high-precision fixtures; no actual-root acquisition, physical-supplier validation, or Lean/kernel acceptance."
+}
