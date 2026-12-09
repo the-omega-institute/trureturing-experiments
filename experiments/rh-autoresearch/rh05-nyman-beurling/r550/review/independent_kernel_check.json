@@ -1,0 +1,43 @@
+{
+  "kind": "independent directed finite controls; no Lean or physical-root certificate",
+  "input_sha256": "5af97d11bfa4b31f9acfd2f43e2b7bcf0e1bde130eed396655de27b71430691c",
+  "prefix_occurrences": 22080,
+  "shared_pairs_by_branch": [
+    2766,
+    2766
+  ],
+  "grouped_terms": 16548,
+  "mass_S": "[1.6460970396387481237054228637053622e-4058 +/- 5.30e-4095]",
+  "raw_mass_S": "[1.2031489661319814365976787380742169e-2634 +/- 4.07e-2669]",
+  "normalized_mass_A_S": "[1.3721457009772584765169268513413962e+6694 +/- 3.17e+6659]",
+  "mass_improvement_log10": "[1423.86386396833002683380669436 +/- 3.10e-27]",
+  "M_zero": "[+/- 8.35e-4171]",
+  "frequency_radius": "[6059.6230243974769916584389596244525 +/- 1.43e-32]",
+  "t_ratio": "[1.424425214190857390775294e-5479 +/- 2.01e-5504]",
+  "b_shared_coefficient": "[2.014945003923472493152163e-5479 +/- 4.71e-5504]",
+  "a_shared_coefficient": "[1.006969017453009741705229e-5479 +/- 3.50e-5504]",
+  "sufficient_integer_T_quarter": 4910,
+  "tail_at_T": "[0.050187954584159757713371237869458089 +/- 4.13e-38]",
+  "tail_at_T_minus1": "[1.1611475358887868825913160290659653 +/- 2.90e-35]",
+  "tail_at_18": "[6.5035313798487002088972603985603364e+6670 +/- 4.14e+6635]",
+  "checks": {
+    "stable_t_ratio_control": 49,
+    "stable_b_difference_control": 49,
+    "stable_a_difference_control": 49,
+    "positive_shared_coefficients": 49,
+    "rationalized_delta_x": 49,
+    "Euclidean_unit_termination": 4,
+    "literal_fixture_suffix": 4,
+    "complete_prefix_count": 1,
+    "complete_exact_shared_count": 2,
+    "shared_parity": 5532,
+    "no_cross_branch_identification": 10967,
+    "complete_grouped_term_count": 1,
+    "strict_positive_grouped_mass": 1,
+    "grouping_decreases_mass": 1,
+    "sufficient_complete_contour_tail": 1,
+    "previous_integer_majorant_exceeds_budget": 1,
+    "strip_derivative_envelope_control": 21
+  },
+  "total_assertions": 16781
+}
