@@ -1,0 +1,232 @@
+{
+  "analytic_bounds": {
+    "A": "barw*log(1/xi)<=A<=barw*(log(1/xi)+C(v*xi)); C increasing; C<C(1/16)<1.046077<17/16",
+    "c": "c=1-4/(N*w_j(y))>31/32",
+    "one_wall": "fails at inherited common frequency: n_j(y)*(xi-zeta)>q/2-1/4",
+    "rational_endpoint": "x_j(r)=0,w_j(r)=1/q,m(r)=0 are extensions; r may canonically terminate before j when a_j=1",
+    "saturation_measure": "|E|<=1/(c*N*q); |E|/Delta<=1/(c*a*q)<64/(31*q)",
+    "transport": "m(y)-m(z)=a*q-E_y+E_z, E_t=eta_j*x_j+frac(n_j*x_j); abs(error)<5/4",
+    "transport_integer_bands": "even q: q/2+{-1,0,1}; odd q: {(q-1)/2,(q+1)/2}; at z=r respectively q/2+{-1,0} and {(q-1)/2}",
+    "weighted_loss": "0<=G-A<=1/(c*a*q^2); (G-A)/barw<=68/(31*q)"
+  },
+  "arb_precision_bits": 192,
+  "complete_source_bridge": {
+    "conditional_conclusion": "|average(lambda_N)-Y|<22+1/(4*a)<=45/2",
+    "finite_ftc_scope": "all frequencies 1..8208 in one exact rational interval",
+    "finite_transfer_premise": "|D_N(t)-lambda_N(t)|<8 almost everywhere",
+    "finiteness": "actual positive cutoff decreases by >=1 per stage; <=N stages; each stopped log is in [0,log N]; Borel finite sum",
+    "full_tail_bound": "|secant(Phi-Phi_N)| < 1/(4*a), from range diameter 1/4 and sum_{n>N} n^-2 < 1/N",
+    "not_established": [
+      "the 14 or 8 premises",
+      "remaining signed descendant-tail control",
+      "original-root uniqueness",
+      "synthetic examples are physical roots"
+    ],
+    "root_premise": "F(y)=F(z)=0 for the SAME original pair",
+    "smooth_supplier_premise": "|S\u2032(t)-Y|<=14 on [y,z]",
+    "source": "Phi=sum B2(fract(n*x))/n^2; F=S-Phi"
+  },
+  "constant_at_alpha_1_over_16": "[1.04607623348332331835742945938428654817310652475227787168 +/- 2.51e-57]",
+  "counts": {
+    "b2_range_checks": 128,
+    "cases": 186,
+    "complete_rational_tail_checks": 3,
+    "eta_checks": 7896,
+    "exact_ceiling_cases": 40,
+    "finite_source_term_ftc_checks": 8208,
+    "paired_complete_block_checks": 2412,
+    "paired_finite_abel_checks": 804,
+    "paired_grid_freezing_checks": 4824,
+    "paired_literal_ceiling_checks": 162,
+    "paired_partial_sum_checks": 44796,
+    "partition_cells": 1730,
+    "rational_endpoint_cases": 42,
+    "selected_decimal_corollary_checks": 3
+  },
+  "examples": [
+    {
+      "N": 8208,
+      "a": "1/2",
+      "aq": "16",
+      "digits": [
+        32
+      ],
+      "fixed_frequency_walls": 16,
+      "geometric_additive_constant_bound": "[1.00146404948685203735568774755629838594979211386316945498 +/- 3.31e-57]",
+      "m_difference": 16,
+      "minimum_cell_n_j": 256,
+      "n_y": 256,
+      "n_z": 256,
+      "q": 32,
+      "q_scaled_relative_loss": "[2.0056776583269606629864766553506445672242831309471322 +/- 4.89e-53]",
+      "qprev": 1,
+      "saturation_fraction": "171/2731",
+      "stopped_additive_excess": "[0.93878662266413451663736035207659074322403326602107157 +/- 5.67e-54]",
+      "transport_error": "0",
+      "xi": "1/16",
+      "zeta": "0"
+    },
+    {
+      "N": 8729,
+      "a": "8729/17457",
+      "aq": "8729/529",
+      "digits": [
+        33
+      ],
+      "fixed_frequency_walls": 16,
+      "geometric_additive_constant_bound": "[1.0014197076768593652026933418236177002265790616037896182 +/- 9.11e-56]",
+      "m_difference": 16,
+      "minimum_cell_n_j": 264,
+      "n_y": 264,
+      "n_z": 264,
+      "q": 33,
+      "q_scaled_relative_loss": "[2.005510962003457862861799147572108584245096045180618 +/- 2.42e-52]",
+      "qprev": 1,
+      "saturation_fraction": "529/8713",
+      "stopped_additive_excess": "[0.94064664822220912693415397371537198555248524205286180 +/- 8.70e-54]",
+      "transport_error": "-265/529",
+      "xi": "1/16",
+      "zeta": "0"
+    },
+    {
+      "N": 8745,
+      "a": "1/2",
+      "aq": "33/2",
+      "digits": [
+        1,
+        1,
+        16
+      ],
+      "fixed_frequency_walls": 16,
+      "geometric_additive_constant_bound": "[1.0028379233126692111100335547026233290348086096265333756 +/- 5.58e-56]",
+      "m_difference": 16,
+      "minimum_cell_n_j": 263,
+      "n_y": 263,
+      "n_z": 265,
+      "q": 33,
+      "q_scaled_relative_loss": "[2.011024557069305188103206352425415869817672641038172 +/- 4.12e-52]",
+      "qprev": 2,
+      "saturation_fraction": "265/4357",
+      "stopped_additive_excess": "[0.9418977852196599629856939682654895147979094386859827 +/- 1.16e-53]",
+      "transport_error": "-1/2",
+      "xi": "1/16",
+      "zeta": "0"
+    },
+    {
+      "N": 157095242,
+      "a": "31419048400/62838096539",
+      "aq": "1099666694000/62838096539",
+      "digits": [
+        2,
+        16,
+        1
+      ],
+      "fixed_frequency_walls": 18,
+      "geometric_additive_constant_bound": "[1.000706957705435996108001638272284631879393652062967421 +/- 4.73e-55]",
+      "m_difference": 18,
+      "minimum_cell_n_j": 4484206,
+      "n_y": 4484206,
+      "n_z": 4484223,
+      "q": 35,
+      "q_scaled_relative_loss": "[+/- 4.69e-48]",
+      "qprev": 33,
+      "saturation_fraction": "0",
+      "stopped_additive_excess": "[0.001955676710603987778535775925841530888549494442 +/- 3.22e-49]",
+      "transport_error": "31419043702/62838096539",
+      "xi": "1/1000",
+      "zeta": "51/51200"
+    }
+  ],
+  "formal_status": "analytic derivation and exact-rational/Arb checks; no Lean build requested or performed",
+  "independence": "derived before reading any parent r567 candidate; no candidate read",
+  "python": "3.12.13",
+  "root_free_sharpness": {
+    "argument": "v*xi=1/(16q) ->0, so G/barw-ell_y=C(v*xi)->1, and (G-A)/barw<=68/(31q)->0; thus stopped excess tends to1",
+    "family": "digits[q], xi=1/16, z=r, q even tending to infinity",
+    "samples": [
+      {
+        "q": 32,
+        "q_scaled_relative_loss": "[2.0056776583269606629864766553506445672242831309471322 +/- 4.89e-53]",
+        "stopped_additive_excess": "[0.93878662266413451663736035207659074322403326602107157 +/- 5.67e-54]"
+      },
+      {
+        "q": 64,
+        "q_scaled_relative_loss": "[2.002884321914666848553304193959914386539240743489912 +/- 4.95e-52]",
+        "stopped_additive_excess": "[0.96943715572112847571772927740400627812653151171502400 +/- 6.16e-54]"
+      },
+      {
+        "q": 128,
+        "q_scaled_relative_loss": "[2.00145351053347733002564188539540357154310851701971 +/- 2.37e-51]",
+        "stopped_additive_excess": "[0.9847298057231950241524717112502559909943406079866342 +/- 2.49e-53]"
+      },
+      {
+        "q": 256,
+        "q_scaled_relative_loss": "[2.00072958960780751653199178494929330535931503810655 +/- 8.35e-51]",
+        "stopped_additive_excess": "[0.9923677430926196165726294277165244469754973632343745 +/- 5.49e-53]"
+      },
+      {
+        "q": 1024,
+        "q_scaled_relative_loss": "[2.0001829285010518597535176837689958756292228291283 +/- 7.84e-50]",
+        "stopped_additive_excess": "[0.998092471949985256682640606786307644918834165851162 +/- 1.45e-52]"
+      },
+      {
+        "q": 4096,
+        "q_scaled_relative_loss": "[2.00004576530747531625072102374189258405232964437 +/- 4.81e-48]",
+        "stopped_additive_excess": "[0.999523151620119942608376663709385207286651110595731 +/- 8.18e-52]"
+      }
+    ],
+    "scope": "does not assert these synthetic endpoints are roots; excludes a uniform additive constant below1 only in the root-free geometric class"
+  },
+  "side_effects": "only this review program and requested terminal JSON; no git, worktree, shared index, builds, or other-job changes",
+  "source_sha256": "4ad8ed5849ad49fc042663eed8444dd9272b3caa12ed96f16287a8961e2395b2",
+  "status": "checks_passed",
+  "stronger_complete_paired_tail": {
+    "K": "sum_{i=1}^q abs(i-(q+1)/2)=floor(q^2/4)",
+    "buffer_maximum": "q/8-2*q*c_q^2 at real s=q*(1/2+2*c_q), hence <=q/8",
+    "c_q": "1/(4*q^2)+(dy+dz)*K/q",
+    "c_q_in_original_scope": "<=5/4096<1/4",
+    "complete_abel_bound": "abs(sum_{n>N} h_n/n^2)<=c_q*sum_{n>N} n^-2+q/(8*(N+1)^2)",
+    "complete_block": "abs(sum h_n over any q consecutive indices)<=q*c_q",
+    "complete_phi_evaluation": "Phi(a/b)=b^-2*sum_{j=1}^b B2(fract(j*a/b))*HurwitzZeta(2,j/b); absolute convergence justifies residue regrouping",
+    "complete_rational_examples": [
+      {
+        "N": 32,
+        "complete_tail_secant": "[0.0734782845311615871288034559062603125552889303135879831 +/- 5.08e-56]",
+        "p": 1,
+        "q": 2,
+        "rigorous_secant_bound": "5/32"
+      },
+      {
+        "N": 144,
+        "complete_tail_secant": "[0.00113762744028712058480282457724754781997913956894657 +/- 3.64e-54]",
+        "p": 2,
+        "q": 3,
+        "rigorous_secant_bound": "11/144"
+      },
+      {
+        "N": 200,
+        "complete_tail_secant": "[0.01214947179654835067533486869397240985105660696632084 +/- 5.08e-54]",
+        "p": 2,
+        "q": 5,
+        "rigorous_secant_bound": "13/400"
+      }
+    ],
+    "conditional_original_pair": "|C_N-Y|<14+1/(2*q^2)+q*D and |Lambda-Y|<22+1/(2*q^2)+q*D, for SAME original roots and supplied 14/8 premises",
+    "fixed_height_anchor": "retain S(y)=Phi(y); a secant condition alone is necessary and cannot certify two original roots",
+    "hypotheses": "gcd(p,q)=1; dy=D>=dz>=0; Delta=D-dz>0; c_q<1/4; arbitrary integer N>=1 for Abel bound",
+    "literal_N_fixtures": 162,
+    "literal_ceiling_secant": "<2*c_q+q*Delta/2<=1/(2*q^2)+q*D<=5/2048 under q>=32, xi<=1/16",
+    "nonaligned_N_fixtures": 494,
+    "partial_sum": "abs(A_k)<=k*c_q+min(s*(1/4-c_q),(q-s)*(1/4+c_q))<=k*c_q+q/8",
+    "scope": "root-free complete Fourier tail estimate; no original-root uniqueness or remaining signed CF-descendant estimate; no literature or priority claim",
+    "selected_decimal_corollaries": {
+      "not_independently_verified": "the original selected qmin acquisition and Tsharp>log(2*qmin); the latter needs the supplied exact threshold comparison, not just separate lower bounds",
+      "supplied_denominator_lower_bound": "qmin>2.3428e1425",
+      "verified_consequences": [
+        "1/qmin^2<1.823e-2851",
+        "64/(31*qmin)<8.813e-1426",
+        "68/(31*qmin)<9.364e-1426"
+      ]
+    }
+  }
+}
