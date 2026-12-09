@@ -1008,6 +1008,59 @@ def verify_five_by_five_sign_mixtures():
     print(f"Maximum limiting raw tail/deficit among fixed-box sign mixtures: {max(ratios)}")
 
 
+    verify_five_by_five_directional_tail(cells, original_factor, original, rotated_gram, widths)
+
+
+def verify_five_by_five_directional_tail(cells, factor, anchor, rotated_gram, widths):
+    """Check a dual bound for every chord from the fixed octonion Gram."""
+    labels = tuple(i ^ j for i, j in cells)
+    signs = tuple(map(sum, zip(*factor, strict=True)))
+    size = len(cells)
+    bound = Fraction(7, 40)
+    kernel = tuple(
+        tuple(int(a == b) - Fraction(anchor[a][b], widths[labels[a]]) for b in range(size))
+        for a in range(size)
+    )
+    assert trace(kernel) == 17
+    assert multiply(kernel, kernel) == kernel
+    assert not any(map(any, multiply(kernel, anchor)))
+
+    # Each edge adds weight times the outer product of a signed difference.
+    slack = [[Fraction(0) for _ in cells] for _ in cells]
+    weights = Counter()
+    for a, b in combinations(range(size), 2):
+        tag = labels[a]
+        if tag != labels[b]:
+            continue
+        (i, j), (k, l) = cells[a], cells[b]
+        assert i != k and j != l
+        paired_tag = i ^ l
+        assert paired_tag == k ^ j
+        weight = 2 * bound - (Fraction(1, widths[tag]) + Fraction(1, widths[paired_tag])) / 2
+        assert weight >= 0
+        weights[weight] += 1
+        slack[a][a] += weight
+        slack[b][b] += weight
+        slack[a][b] -= weight * signs[a] * signs[b]
+        slack[b][a] = slack[a][b]
+
+    assert weights == {Fraction(0): 8, Fraction(1, 10): 12, Fraction(1, 8): 12}
+    slack = tuple(map(tuple, slack))
+    assert not any(map(any, multiply(slack, anchor)))
+    dual = add(add(kernel, scale(2 * bound, anchor)), slack)
+    for (i, k), (j, l) in product(combinations(range(5), 2), repeat=2):
+        assert dual[5*i+j][5*k+l] == dual[5*i+l][5*k+j]
+    assert trace(dual) == 178 * bound == Fraction(623, 20)
+
+    tail_slope = trace(multiply(kernel, rotated_gram))
+    deficit_slope = 2 * (89 - trace(multiply(anchor, rotated_gram)))
+    assert (tail_slope, deficit_slope) == (Fraction(56, 5), 64)
+    assert tail_slope == bound * deficit_slope
+    assert trace(multiply(slack, rotated_gram)) == 0
+    print(f"Directional tail certificate dual trace={trace(dual)} "
+          f"tail slope={tail_slope} deficit slope={deficit_slope} optimum={bound}")
+
+
 def verify_five_by_five_four_plane():
     basis = tuple(tuple(int(i == j) for i in range(4)) for j in range(4))
     zero = (0,) * 4

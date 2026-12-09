@@ -640,6 +640,14 @@ For the box using the first five octonion coordinates on both factors, let $C_0$
 
 For small positive $t$, the eight larger roots precede all smaller roots. The raw purity deficit is $\varepsilon=64t(1-t)$ and the mass after the eighth ordered eigenvalue is $8t+(5-\sqrt{25-64t(1-t)})/2$. The tail-to-deficit ratio tends to $7/40$ from above, or $35/8$ after trace-one normalization of the Gram. The replay verifies three exact rational spectra, each with rank $13$. It also enumerates all $256$ independent diagonal sign choices on this fixed box. For every nonconstant mixture it computes the limiting ratio from the XOR blocks. The largest is $7/40$. The unrestricted stability coefficient remains open.
 
+#### Sharp directional tail bound at the octonion Gram
+
+Fix the trace-$25$ maximizing octonion Gram $C_0$ and let $P$ project onto its kernel. For any other feasible raw Gram $C$, form the chord $C(t)=(1-t)C_0+tC$. The positive spectrum of $C_0$ is separated from zero, so the right derivative of the tail at $t=0$ is $\operatorname{tr}(PC)$. The purity deficit has derivative $d(C)=2(89-\operatorname{tr}(C_0C))$. This is positive because it equals $89-\operatorname{tr}(C^2)+\|C-C_0\|_{\mathrm F}^2$.
+
+Let $k=7/40$. For two cells with the same XOR label $g$, let $h$ be the common label of the opposite rectangle diagonal. Put $n_g$ and $n_h$ for their support sizes. The signed edge difference is $\sigma_a e_a-\sigma_b e_b$, where $\sigma_a$ and $\sigma_b$ are the signs of the corresponding column entries of the octonion factor. Form $S$ by summing the outer products of these differences with weights $2k-(1/n_g+1/n_h)/2$. The replay checks all 32 nonnegative weights. Each difference is orthogonal to the range of $C_0$.
+
+In $Y=P+2kC_0+S$, the entries on opposite diagonals of every input rectangle agree. Thus the block-flat constraints give $\operatorname{tr}(YC)=\operatorname{tr}Y=178k$ for every feasible $C$. Since $S$ and $C$ are positive semidefinite, $k\,d(C)-\operatorname{tr}(PC)=\operatorname{tr}(SC)\ge0$. The right-factor sign rotation above attains equality with derivative pair $(56/5,64)$. The sharp limiting tail-to-deficit ratio along fixed chords is therefore $7/40$. The coefficient for arbitrary paths toward the set of maximizing Grams remains open. [Directional proof record](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7568457787)
+
 ### Spectral stability near the five-by-five maximum
 
 ```sh
