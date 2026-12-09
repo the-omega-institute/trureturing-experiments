@@ -897,3 +897,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Compensated scalar rotation](compensated-scalar-rotation.md) moves branch dependence to a causal finite-energy pointer. Including its stress gives a common scalar kinetic tensor and an independently calibrated Ward readout.
 
 [Coherent scalar pointer write](coherent-scalar-pointer-write.md) starts from a common quantum state, computes the smeared sine response, and gives the optimal joint guessing rate when the same pointer must retain that response.
+
+[Retarded scalar donor and pointer](retarded-scalar-donor-pointer.md) propagates both fields, certifies a cubic correction to the single-pass signal, and computes the energy exchanged with the prescribed switch.
