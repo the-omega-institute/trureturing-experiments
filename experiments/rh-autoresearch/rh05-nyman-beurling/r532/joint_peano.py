@@ -218,6 +218,25 @@ def general_joint_tests(old):
                       'general_joint_full_tail_with_zero_or_negative_frequencies')
 
 
+def original_cutoff_resonance(old):
+    for q in range(2, 130, 2):
+        n, delta, theta = q//2, F(1, q), F(-1)
+        k = old.corrector(1, q, n, delta, theta)
+        lower = q*sum((F(j, q)*(1-F(j, q))/((q+j)**2)
+                       for j in range(1, q+1)), F(0))
+        exact_lower = F(q*q-1, 24*q*q)
+        check(k == F(1, 2*q), 'original_cutoff_resonant_endpoint_corrector')
+        check(lower >= exact_lower >= F(1, 32), 'resonant_uniform_positive_error_floor')
+        check(n*delta == F(1, 2) and q*delta == 1,
+              'resonant_original_cutoff_and_fixed_mesh')
+        check(variation(n*delta, theta) == 28,
+              'resonant_variation_normalization')
+        if q in [2, 4, 8]:
+            direct = ((old.rational_source_tail(F(1, q), n)-old.rational_source_tail(F(0), n))/ball(delta)
+                      -old.integral_mean(old.profile_module(), q, n*delta, theta)-ball(k))
+            check(direct < -ball(exact_lower), 'complete_resonant_source_error_below_negative_floor')
+
+
 def fixture(a, old):
     q, n, delta, theta, stop = 3, 100, F(1, 200), F(-1, 2), F(20)
     ac, pieces = integrate_ac(a, q, n, delta, theta, stop)
@@ -280,6 +299,7 @@ def main():
     exact_regroup_tests()
     old = old_module()
     general_joint_tests(old)
+    original_cutoff_resonance(old)
     rows = [fixture(a, old) for a in [1, 2]]
     diagnostic = physical_diagnostic()
     result = {'scope': 'finite exact/interval support, not Lean or physical-root verification',
