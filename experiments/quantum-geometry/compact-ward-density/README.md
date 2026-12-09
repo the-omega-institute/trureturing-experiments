@@ -901,3 +901,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Retarded scalar donor and pointer](retarded-scalar-donor-pointer.md) propagates both fields, certifies a cubic correction to the single-pass signal, and computes the energy exchanged with the prescribed switch.
 
 [A dynamical scalar switch in flat FLRW](dynamical-switch-flrw.md) includes the switch in the matter equations and recomputes the fourth-order pointer and seventh-order expansion-rate response with exact rational coefficients.
+
+[Kinetic-energy labels and Ramsey coherence](stress-labelled-ramsey.md) checks when parity-even stress labels preserve the quantum phase information in a sign-controlled pointer.
