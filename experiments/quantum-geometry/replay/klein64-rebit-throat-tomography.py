@@ -363,15 +363,18 @@ def qutrit_gram_factor(block_sizes):
         (0, 0, 0, 0, 1, 0),
         (0, 0, 0, 0, 0, 1),
     )
-    n = sum(block_sizes)
     factors = ((), IDENTITY_THREE, two_level_residual, DOT_CROSS_FACTOR, quaternion)
+    return direct_sum_gram_factor(3, block_sizes, factors)
+
+
+def direct_sum_gram_factor(left_dimension, block_sizes, factors):
+    n = sum(block_sizes)
     rows = []
     offset = 0
     for width in block_sizes:
-        block = factors[width]
-        for row in block:
-            packed = [0] * (3 * n)
-            for i in range(3):
+        for row in factors[width]:
+            packed = [0] * (left_dimension * n)
+            for i in range(left_dimension):
                 start = i * n + offset
                 packed[start:start + width] = row[i * width:(i + 1) * width]
             rows.append(tuple(packed))
@@ -379,18 +382,20 @@ def qutrit_gram_factor(block_sizes):
     return tuple(rows)
 
 
-def qutrit_blocks(raw_state, identity):
+def flat_real_product_blocks(raw_state, identity):
     n = len(identity)
+    left_dimension = len(raw_state) // n
+    assert len(raw_state) == left_dimension * n
     blocks = tuple(
         tuple(
             tuple(row[j * n:(j + 1) * n] for row in raw_state[i * n:(i + 1) * n])
-            for j in range(3)
+            for j in range(left_dimension)
         )
-        for i in range(3)
+        for i in range(left_dimension)
     )
-    for i in range(3):
+    for i in range(left_dimension):
         assert blocks[i][i] == identity
-    for i, j in combinations(range(3), 2):
+    for i, j in combinations(range(left_dimension), 2):
         assert tuple(zip(*blocks[i][j], strict=True)) == scale(-1, blocks[i][j])
     return blocks
 
@@ -409,7 +414,7 @@ def verify_qutrit_by_n():
         output_gram = multiply(factor, transpose_factor)
         identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
         assert trace(raw_state) == trace(output_gram) == 3 * n
-        blocks = qutrit_blocks(raw_state, identity)
+        blocks = flat_real_product_blocks(raw_state, identity)
         raw_purity = 9 * n - (0, 6, 8, 6)[n % 4]
         assert trace(multiply(raw_state, raw_state)) == raw_purity
         assert trace(multiply(output_gram, output_gram)) == raw_purity
@@ -421,7 +426,7 @@ def verify_qutrit_by_n():
             split_state = multiply(tuple(zip(*split_factor, strict=True)), split_factor)
             assert exact_matrix_rank(split_state) == minimum_rank
             assert trace(multiply(split_state, split_state)) == raw_purity - 4
-            qutrit_blocks(split_state, identity)
+            flat_real_product_blocks(split_state, identity)
             print(f"n={n:2d}  rank={minimum_rank}  split tr(C²)={raw_purity - 4}")
 
 
@@ -452,6 +457,70 @@ def verify_qutrit_by_n():
               f"  attaining rank={minimum_rank}")
 
     print("12 exact Gram witnesses, mixed-input product checks, and rational frame checks")
+
+
+def quaternion_product(left, right):
+    a, b, c, d = left
+    p, q, r, s = right
+    return (
+        a*p - b*q - c*r - d*s,
+        a*q + b*p + c*s - d*r,
+        a*r - b*s + c*p + d*q,
+        a*s + b*r - c*q + d*p,
+    )
+
+
+def verify_four_by_n():
+    basis = tuple(tuple(int(i == j) for j in range(4)) for i in range(4))
+    factors = ((),) + tuple(
+        tuple(zip(*(quaternion_product(u, v) for u, v in product(basis, basis[:width])),
+                  strict=True))
+        for width in range(1, 5)
+    )
+
+    def verify_blocks(widths):
+        n = sum(widths)
+        factor = direct_sum_gram_factor(4, widths, factors)
+        transposed = tuple(zip(*factor, strict=True))
+        state = multiply(transposed, factor)
+        row_gram = multiply(factor, transposed)
+        row_diagonal = [width for width in widths for _ in basis]
+        assert row_gram == tuple(
+            tuple(width if i == j else 0 for j in range(len(row_diagonal)))
+            for i, width in enumerate(row_diagonal)
+        )
+        identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
+        flat_real_product_blocks(state, identity)
+        assert trace(state) == 4*n
+        rank = exact_matrix_rank(state)
+        assert rank == len(row_diagonal)
+        purity = trace(multiply(state, state))
+        assert purity == sum(width**2 for width in row_diagonal)
+        triple_purities = []
+        for i, j, k in combinations(range(4), 3):
+            coordinates = [a*n+b for a in (i, j, k) for b in range(n)]
+            triple = tuple(tuple(state[r][c] for c in coordinates) for r in coordinates)
+            triple_purities.append(trace(multiply(triple, triple)))
+        triple_cap = 9*n - (0, 6, 8, 6)[n % 4]
+        assert all(value <= triple_cap for value in triple_purities)
+        assert sum(triple_purities) == 2*purity + 4*n
+        return rank, purity
+
+    for n in range(1, 13):
+        quotient, remainder = divmod(n, 4)
+        widths = (4,) * quotient + ((remainder,) if remainder else ())
+        rank, purity = verify_blocks(widths)
+        assert rank == 4*((n+3)//4)
+        assert purity == 16*n - (0, 12, 16, 12)[remainder]
+        print(f"n={n:2d}  tr(C²)={purity:3d}  purity={Fraction(purity, (4*n)**2)}  rank={rank}")
+
+    for n, widths, expected_gap in ((5, (3, 2), 16), (6, (3, 3), 8), (9, (3, 3, 3), 24)):
+        rank, purity = verify_blocks(widths)
+        assert rank == 4*((n+3)//4)
+        assert purity == 16*n - (0, 12, 16, 12)[n % 4] - expected_gap
+        print(f"n={n:2d}  alternative tr(C²)={purity:3d}  same rank={rank}")
+
+    print("12 quaternion witnesses and 3 matched-rank purity comparisons verified.")
 
 
 def main():
@@ -495,6 +564,8 @@ if __name__ == "__main__":
                          help="replay the sharp real two-by-n purity witnesses")
     replays.add_argument("--qutrit-by-n", action="store_true",
                          help="replay the sharp three-by-n purity witnesses")
+    replays.add_argument("--four-by-n", action="store_true",
+                         help="replay the sharp real four-by-n purity witnesses")
     arguments = parser.parse_args()
     if arguments.output_disk:
         verify_output_disks()
@@ -502,6 +573,8 @@ if __name__ == "__main__":
         verify_rectangular_purity()
     elif arguments.qutrit_by_n:
         verify_qutrit_by_n()
+    elif arguments.four_by_n:
+        verify_four_by_n()
     elif arguments.three_level:
         verify_three_level_composition()
     else:
