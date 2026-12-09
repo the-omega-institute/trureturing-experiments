@@ -559,3 +559,11 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 ~~~
 
 Use the same beat on a real tensor product with local dimensions $3,3,2$. The dot and cross products give a Gram factor for a rank-four state on the first two sites. The replay checks purity $7/27$, flat input statistics on a basis of 108 symmetric product tests per witness, and 24 exact output vectors. The endpoint places this state in one control block and the maximally mixed state in the other. It gives readout radius $1/7$ at $c=1/2$ and $2/5$ at $c=1$. The general bound from purity at most $1/3$ gives $1/2$ at $c=1$. The sharp upper bound is argued in the formalization request. [Formalization request #1827](https://github.com/the-omega-institute/trureturing-requests/issues/1827)
+
+### Real two-by-n purity and parity
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --rectangular-purity
+~~~
+
+At dimensions $2\times n$, match all real symmetric product statistics of the uniform state. The replay constructs a Gram factor from disjoint two-dimensional skew rotations, with one extra row for an odd-dimensional null direction. It checks exact trace-one purity $1/n-(n\bmod2)/(2n^2)$, the attained rank $n+(n\bmod2)$ by rational row elimination, and all basis product moments for $1\le n\le10$. For a further two-level control, it computes the full normalized-square matrix at four rational retentions and three mixtures and checks a rational rotation of each endpoint. [Formalization request #1828](https://github.com/the-omega-institute/trureturing-requests/issues/1828)

@@ -3,7 +3,7 @@
 import argparse
 from fractions import Fraction
 from functools import reduce
-from itertools import product
+from itertools import combinations, product
 
 
 IDENTITY = ((1, 0), (0, 1))
@@ -265,6 +265,89 @@ def verify_three_level_composition():
     print("  c = 1/2 gives radius 1/7. c = 1 gives radius 2/5, below the purity-based bound 1/2.")
 
 
+def exact_matrix_rank(matrix):
+    rows = [list(map(Fraction, row)) for row in matrix]
+    rank = 0
+    for column in range(len(rows[0])):
+        pivot = next((i for i in range(rank, len(rows)) if rows[i][column]), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for row in rows[rank + 1:]:
+            factor = row[column] / rows[rank][column]
+            if factor:
+                for j in range(column, len(row)):
+                    row[j] -= factor * rows[rank][j]
+        rank += 1
+    return rank
+
+
+def symmetric_test_vectors(dimension):
+    for i in range(dimension):
+        yield tuple(int(j == i) for j in range(dimension))
+    for i, j in combinations(range(dimension), 2):
+        yield tuple(int(k in (i, j)) for k in range(dimension))
+
+
+def verify_rectangular_purity():
+    sectors = tuple(projection(IDENTITY, Z, sign) for sign in (1, -1))
+    rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
+    moments = axis_checks = rotation_checks = 0
+    for n in range(1, 11):
+        identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
+        skew = [[0] * n for _ in range(n)]
+        for j in range(0, n - 1, 2):
+            skew[j][j + 1] = 1
+            skew[j + 1][j] = -1
+        factor = tuple(left + tuple(right) for left, right in zip(identity, skew, strict=True))
+        if n % 2:
+            factor += ((0,) * (2 * n - 1) + (1,),)
+        witness = scale(Fraction(1, 2 * n), multiply(tuple(zip(*factor, strict=True)), factor))
+        assert trace(witness) == 1
+        assert diagonal(witness) == (Fraction(1, 2 * n),) * (2 * n)
+        state_rank = exact_matrix_rank(witness)
+        assert state_rank == n + n % 2
+        purity = trace(multiply(witness, witness))
+        assert purity == Fraction(1, n) - Fraction(n % 2, 2 * n * n)
+        for u, v in product(symmetric_test_vectors(2), symmetric_test_vectors(n)):
+            w = tuple(a * b for a in u for b in v)
+            rank_one = tuple(tuple(a * b for b in w) for a in w)
+            expected = Fraction(sum(a * a for a in w), 2 * n)
+            assert symmetric_expectation(witness, rank_one) == expected
+            moments += 1
+
+        environment_identity = tensor(IDENTITY, identity)
+        uniform_block = scale(Fraction(1, 2 * n), environment_identity)
+        uniform = scale(Fraction(1, 2), tensor(IDENTITY, uniform_block))
+        endpoint = scale(
+            Fraction(1, 2),
+            add(tensor(sectors[0], witness), tensor(sectors[1], uniform_block)),
+        )
+        lifted = tensor(rotation, environment_identity)
+        observables = tuple(tensor(test, environment_identity) for test in (X, Z))
+        for retention, mixture in product(
+            (Fraction(0), Fraction(1, 2), Fraction(1), Fraction(-3, 2)),
+            (Fraction(0), Fraction(2, 5), Fraction(1)),
+        ):
+            state = add(scale(mixture, endpoint), scale(1 - mixture, uniform))
+            power = (retention * mixture) ** 2 * (n - n % 2)
+            expected = power / (2 * n + power)
+            result = next_frame(state, retention)
+            readout = tuple(symmetric_expectation(result, obs) for obs in observables)
+            assert readout == (0, expected)
+            axis_checks += 1
+            if retention == 1 and mixture == 1:
+                rotated = multiply(multiply(lifted, state), tuple(zip(*lifted, strict=True)))
+                result = next_frame(rotated, retention)
+                hx, hz = (symmetric_expectation(result, obs) for obs in observables)
+                assert (hx, hz) == (Fraction(24, 25) * expected, Fraction(-7, 25) * expected)
+                assert hx * hx + hz * hz == expected * expected
+                rotation_checks += 1
+        print(f"n={n} purity={purity} attaining_rank={state_rank}")
+    print(f"{moments} exact product moments, {axis_checks} exact axis readouts, "
+          f"and {rotation_checks} exact rotated readouts")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -302,9 +385,13 @@ if __name__ == "__main__":
     replays = parser.add_mutually_exclusive_group()
     replays.add_argument("--output-disk", action="store_true", help="replay the output disk witnesses")
     replays.add_argument("--three-level", action="store_true", help="replay the real three-level witnesses")
+    replays.add_argument("--rectangular-purity", action="store_true",
+                         help="replay the sharp real two-by-n purity witnesses")
     arguments = parser.parse_args()
     if arguments.output_disk:
         verify_output_disks()
+    elif arguments.rectangular_purity:
+        verify_rectangular_purity()
     elif arguments.three_level:
         verify_three_level_composition()
     else:
