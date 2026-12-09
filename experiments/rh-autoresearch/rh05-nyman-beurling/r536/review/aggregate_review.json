@@ -1,0 +1,35 @@
+{
+  "supporting_assertions": 128,
+  "nodes": 55,
+  "independent_node_comparisons": [
+    {
+      "index": -42,
+      "independent_literal_over_delta": "[2.99429831082685611172385825085838659379188328179102546634613e-13 +/- 1.85e-73]",
+      "centered_normalized_agreement": true
+    },
+    {
+      "index": 0,
+      "independent_literal_over_delta": "[0.159311247283058947040769478265000034126480240556589089787851 +/- 4.22e-61]",
+      "centered_normalized_agreement": true
+    },
+    {
+      "index": 12,
+      "independent_literal_over_delta": "[2.50738771348388623462287193963868966212215021340164609965626e-21 +/- 1.84e-81]",
+      "centered_normalized_agreement": true
+    }
+  ],
+  "source_sha256": "5037eddcb49ddf5a1afe49a82cc1e74cdc62dca9818f621496a676a22151b112",
+  "producer_result_sha256": "98d21e90e5305144047ac6a75fe9f9d5c08b5062371813faa877cc9893dcb2d8",
+  "independent_result_sha256": "40be63b7acc92467ec1aecfd5a1f245ed5e2f7c34cd79534ab45aa01fd40455b",
+  "independent_Euler_result_sha256": "bebb1e71a0f3b50035ed7e9850996946d422f71a447f28cecf77f54e24697298",
+  "analytic_error_over_H2": "[1.7617429799025016814938963949786979265866660991731e-7 +/- 3.02e-57]",
+  "finite_quadrature_residual_over_H2": "[1.696941434477924889712737136721767480875032164e-1424 +/- 8.40e-1470]",
+  "arithmetic_radius_over_H2": "[7.3123464204192318472301491209685002e-1470 +/- 3.10e-1505]",
+  "complete_tail_enclosure_over_H2": "[0.042426 +/- 3.55e-7]",
+  "complete_tail_enclosure": "[1.04881e-2847 +/- 4.76e-2853]",
+  "fixture_positive": true,
+  "actual_roots_verified": false,
+  "Lean_verified": false,
+  "scope": "One chosen symmetric rational fixture; every analytic and directed arithmetic debit retained; no physical root inference.",
+  "program_sha256": "de65d9f075ac6e26b30c7ace1da60d1fcc5d852c4e1bbfbde4b17f2b7268673a"
+}

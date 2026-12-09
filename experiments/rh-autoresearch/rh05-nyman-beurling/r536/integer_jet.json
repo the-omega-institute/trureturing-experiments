@@ -1,0 +1,7 @@
+{
+  "direct_finite_source_checks": 1008,
+  "bounded_exponential_fixture_checks": 6,
+  "supporting_assertions": 1014,
+  "precision_bits": 1024,
+  "scope": "independent finite-source comparisons of optimized integer jet"
+}

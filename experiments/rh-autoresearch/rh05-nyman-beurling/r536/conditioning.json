@@ -1,0 +1,52 @@
+{
+  "scope": "observed conditioning and elapsed times for the same leftmost selected-fixture node; not a uniform precision or runtime theorem",
+  "fractional_jet_probes": [
+    {
+      "bits": 1024,
+      "normalized_radius": "1.10488718389107e8239",
+      "seconds": 30.591173
+    },
+    {
+      "bits": 2048,
+      "normalized_radius": "6.18577778024575e7930",
+      "seconds": 34.630538
+    },
+    {
+      "bits": 4096,
+      "normalized_radius": "1.91514541023005e7314",
+      "seconds": 37.099988
+    },
+    {
+      "bits": 8192,
+      "normalized_radius": "1.87998914125581e6081",
+      "seconds": 50.057382
+    }
+  ],
+  "integer_jet_left_node_probes": [
+    {
+      "bits": 32768,
+      "exponential_evaluation": "unbounded-argument native exp",
+      "normalized_radius": "1.57601154770014e-1317",
+      "seconds": 107.496026
+    },
+    {
+      "bits": 32768,
+      "exponential_evaluation": "rigorous tiny-ball enclosure beyond B",
+      "normalized_radius": "1.53836396133132e-1317",
+      "seconds": 41.480359
+    }
+  ],
+  "native_profile": {
+    "samples": 13,
+    "samples_in_huge_exponential_path": 8,
+    "physical_footprint_peak_MiB": 645.1
+  },
+  "oracle": {
+    "task_id": "65d04939-db8b-435a-ac47-7fd06f21f9ce",
+    "observed_model_switcher": "gpt_6_pro",
+    "observed_model_effort": "pro",
+    "native_exit": 0,
+    "DONE": true,
+    "role": "reasoning only; no execution or proof acceptance"
+  }
+}
