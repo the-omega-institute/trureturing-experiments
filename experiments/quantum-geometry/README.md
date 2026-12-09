@@ -652,6 +652,8 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 Tilt the first octonion input vector to $ce_0+se_5$ with $c^2+s^2=1$. The replay verifies six rational tilts, including the unperturbed maximizer and both signs. The exact raw purity deficit is $8s^2$. The difference between two specified Gram entries equals $-s$ on the tilted family and vanishes on all twenty generators of the local rotation orbit tangent. The linked proof uses this transverse displacement to establish the sharp square-root order of matrix distance. [Distance proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7562270415)
 
+Write $u=s^2$. The output covariance has singleton eigenvalues $4$ and $2$. Its remaining eigenvalues occur in three pairs. One pair is $(7\pm\sqrt{9-8u})/2$. Each of the other two is $3\pm\sqrt{1-u}$. The replay checks the three quadratic factors with exact rational arithmetic. The raw Gram has these eight positive eigenvalues and seventeen zeros. As $u$ decreases to zero, the leading eigenvalue loss divided by the raw purity deficit tends to $1/12$. The ordered spectrum's $\ell^1$ distance from the maximizing spectrum divided by the same deficit tends to $5/12$.
+
 ### A four-dimensional restriction of five-by-five norm composition
 
 ~~~sh
