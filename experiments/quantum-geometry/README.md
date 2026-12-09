@@ -658,6 +658,16 @@ With $b$ the applicable fifth-eigenvalue cap, the majorizing sixth prefix is $S=
 
 Each interval attains the same relaxed raw maximum $505973/5625$, or $505973/3515625$ after normalization. Both maximizing spectra start with $(343/75,4,4,4,4)$. Their positive tails are $(91/75,91/75,91/75,59/75)$ and $(107/75,1,1,1)$. At their common deficit $32/75$, the sharper analytic estimate with $\sqrt{1-\delta}\ge53/70$ gives $\lambda_5\le11475454/2868975<4$. The replay verifies the scalar arithmetic for this exclusion. [Spectral premises and strictness argument](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7549479418)
 
+### Five-by-five spectra at leading eigenvalue five
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-leading-five
+~~~
+
+In top-output aligned coordinates, the scalar component is the dot product. On antisymmetric coordinates the remaining Gram block is $2I-Q$, with $Q$ the operator of a four-form. A four-form amplitude $q\in[0,2]$ gives eigenvalues 5, three copies of $2+q$, four copies of 2, three copies of $2-q$, and fourteen zeros. The raw squared trace is $65+6q^2$. The rank is 11 for $q<2$ and 8 at $q=2$.
+
+The replay builds rational Grams for $q=0,1/2,1,3/2,2$. It checks all 225 spanning product moments, a complete eigenbasis with nonnegative eigenvalues, and the rank and squared trace by exact arithmetic. [Leading-eigenvalue classification and registered replay](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7550764129)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
