@@ -1,15 +1,17 @@
 {
-  "assertions": 58263,
-  "exact_rational_fixtures": 1148,
+  "assertions": 58824,
+  "exact_rational_fixtures": 1199,
   "general_prefix_scope": "B=2..17, every coprime 0<A<B, M in {1,2,3,7}",
   "zero_ramp_scope": "M=1..256, base, strict-interior and common rational shift",
+  "paired_residual_fixtures": 51,
   "verified": [
     "literal complete finite ramp and cutoff",
     "finite B2 secant",
     "strict integer-wall convention",
     "positive harmonic joint decomposition",
     "one-sided ramp quadrature bounds",
-    "tail-bound algebra only"
+    "tail-bound algebra only",
+    "coherent finite-source two-root residual identity and affine cancellation"
   ],
   "not_verified": [
     "actual root equations",

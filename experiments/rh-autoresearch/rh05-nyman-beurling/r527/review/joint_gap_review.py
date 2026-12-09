@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from math import gcd
 from pathlib import Path
 import json
+from itertools import product
 
 checks = 0
 fixtures = 0
@@ -42,6 +43,31 @@ def literal(nmax, r, x, z):
             if x < t:
                 cross += 2 * (z - t) / (delta * n)
     return dn, cross, ramp
+
+
+def phi_finite(nmax, u):
+    return sum((b2(n * u) / (n * n) for n in range(1, nmax + 1)), F(0))
+
+
+def hinge(nmax, r, u):
+    ans = F(0)
+    for n in range(1, nmax + 1):
+        lo = (n * r).numerator // (n * r).denominator
+        hi = (n * u).numerator // (n * u).denominator
+        ans += sum((2 * (u - F(k, n)) / n for k in range(lo + 1, hi + 1)), F(0))
+    return ans
+
+
+def positive_hinge(nmax, r, x, z):
+    h, delta = x - r, z - x
+    ans = F(0)
+    for n in range(1, nmax + 1):
+        lo = (n * r).numerator // (n * r).denominator
+        hi = (n * z).numerator // (n * z).denominator
+        for k in range(lo + 1, hi + 1):
+            t = F(k, n)
+            ans += 2 * (t - r if t <= x else h * (z - t) / delta) / n
+    return ans
 
 
 for B in range(2, 11):
@@ -121,10 +147,62 @@ for M in range(1, 201):
     check(dn == harmonic(M) / 2 - 1 + F(M, q * (q + 1)))
     fixtures += 2
 
+elimination_fixtures = 0
+conditioning_ratios = [F(1, 1000), F(1), F(1000)]
+for r, delta, ratio in product([F(0), F(1, 4), F(-2, 3)], [F(1, 4), F(1, 10)], conditioning_ratios):
+    h, d = ratio * delta, (ratio + 1) * delta
+    x, z = r + h, r + d
+    N = -((-1 / (2 * delta)).numerator // (-1 / (2 * delta)).denominator)
+    pr, px, pz = (phi_finite(N, u) for u in (r, x, z))
+    dn = sum((psi(n * r) / n for n in range(1, N + 1)), F(0))
+    ax, az = hinge(N, r, x), hinge(N, r, z)
+    t = (az - ax) / delta
+    u = h * t - ax
+    check(px - pr == h * dn + N * h * h - ax)
+    check(pz - pr == d * dn + N * d * d - az)
+    check(u == positive_hinge(N, r, x, z))
+    check(u >= 0)
+
+    def elimination(er, ex, ez, residual):
+        global checks, fixtures, elimination_fixtures
+        # Abstract source samples: the unique interpolating quadratic has
+        # F(x)=F(z)=0; these are not original fixed-height physical roots.
+        sr, sx, sz = pr + er + residual, px + ex, pz + ez
+        cs = (h * (sz - sr) - d * (sx - sr)) / delta
+        le = (d * ex - h * ez - delta * er) / delta
+        check(residual == cs - N * h * d + u + le)
+        check(sx - (px + ex) == sz - (pz + ez) == 0)
+        check(sr - (pr + er) == residual)
+        fixtures += 1
+        elimination_fixtures += 1
+        return le
+
+    tau = F(1, 4 * N + 1)
+    vertex_values = []
+    for er, ex, ez in product([F(0), tau], repeat=3):
+        le = (d * ex - h * ez - delta * er) / delta
+        check(abs(le) <= d * tau / delta)
+        vertex_values.append(le)
+        for residual in [F(0), F(1, 3), F(-2, 5)]:
+            check(elimination(er, ex, ez, residual) == le)
+    check(max(vertex_values) == d * tau / delta)
+    check(min(vertex_values) == -d * tau / delta)
+    check(tau < F(1, 4 * N))
+    tail_samples = [phi_finite(N + 3, v) - phi_finite(N, v) for v in (r, x, z)]
+    tau_partial = sum((F(1, 4 * n * n) for n in range(N + 1, N + 4)), F(0))
+    check(max(tail_samples) - min(tail_samples) <= tau_partial)
+    check(tau_partial < F(1, 4 * N))
+    for residual in [F(0), F(1, 3), F(-2, 5)]:
+        le = elimination(*tail_samples, residual)
+        check(abs(le) <= d * tau_partial / delta)
+        check(abs(le) < d / (4 * N * delta))
+
 result = {
     "assertions": checks,
     "exact_rational_fixtures": fixtures,
-    "scope": "Exact finite psi/floor, all-crossing ramp, weighted harmonic joint identity, grid bounds and B2 finite secants only; no actual roots, physical suppliers, infinite-tail verification or Lean acceptance.",
+    "elimination_fixtures": elimination_fixtures,
+    "conditioning_ratios": [str(v) for v in conditioning_ratios],
+    "scope": "Exact finite psi/floor, all-crossing ramp, weighted harmonic joint identity, grid bounds, B2 finite secants, abstract three-point root elimination, coherent finite Bernoulli tails and range-corner sharpness; no original physical roots, physical suppliers, infinite-tail verification or Lean acceptance.",
     "conclusion": "For each fixed rational upper cusp A/B the complete joint arithmetic quantity has a positive harmonic drift; the ramp remains bounded. For B=2 it vanishes identically and the joint quantity is H_M/2-1, with a strict-interior variant."
 }
 out = Path(__file__).with_suffix(".json")

@@ -51,6 +51,16 @@ def literal(N, r, x, z):
     return d - crossing, ramp, secant
 
 
+def finite_phi(N, t):
+    return sum((bernoulli(n * t) / (n * n) for n in range(1, N + 1)), Q(0))
+
+
+def crossing_primitive(N, r, u):
+    return sum((2 * (u - Q(k, n)) / n
+                for n in range(1, N + 1)
+                for k in range(floor(n * r) + 1, floor(n * u) + 1)), Q(0))
+
+
 for B in range(2, 18):
     for A in range(1, B):
         if gcd(A, B) != 1:
@@ -126,14 +136,65 @@ for M in range(1, 257):
     require(shifted_secant == secant + 2 * N * shift)
     fixtures += 3
 
+paired_fixtures = 0
+for B in range(2, 8):
+    for A in range(1, B):
+        if gcd(A, B) != 1:
+            continue
+        D = pow(A, -1, B)
+        C = (A * D - 1) // B
+        for M in (1, 2, 5):
+            q = B * M + D
+            r = Q(A * M + C, q)
+            step = Q(1, B * q)
+            x, z = r + step / 3, r + 2 * step / 3
+            h, d, delta = x - r, z - r, z - x
+            N = -floor(-1 / (2 * delta))
+            L = N + 11
+            # A coherent finite source and a polynomial residual check algebra
+            # only. This function S is not the physical analytic supplier.
+            def residual(t):
+                return (t - x) * (t - z)
+            def smooth_label(t):
+                return finite_phi(L, t) + residual(t)
+            def tail(t):
+                return finite_phi(L, t) - finite_phi(N, t)
+            R = residual(r)
+            require(residual(x) == residual(z) == 0)
+            primitive_x = crossing_primitive(N, r, x)
+            primitive_z = crossing_primitive(N, r, z)
+            T = (primitive_z - primitive_x) / delta
+            joint, literal_T, _ = literal(N, r, x, z)
+            require(T == literal_T)
+            U = h * T - primitive_x
+            require(U >= 0)
+            C_S = (h * (smooth_label(z) - smooth_label(r))
+                   - d * (smooth_label(x) - smooth_label(r))) / delta
+            theta = (d * tail(x) - h * tail(z) - delta * tail(r)) / delta
+            require(R == C_S - N * h * d + U + theta)
+            tau = sum((Q(1, 4 * n * n) for n in range(N + 1, L + 1)), Q(0))
+            require(abs(theta) <= d * tau / delta)
+            require(tau < Q(1, 4 * N))
+            require(abs(R - C_S + N * h * d - U) < d / (4 * N * delta))
+            root_bound = ((smooth_label(x) - smooth_label(r)) / h
+                          + N * h + (R - U) / h - (tail(x) - tail(r)) / h)
+            require(joint == root_bound)
+            affine_C = (h * (smooth_label(z) + 7 * z - 3 - smooth_label(r) - 7 * r + 3)
+                        - d * (smooth_label(x) + 7 * x - 3 - smooth_label(r) - 7 * r + 3)) / delta
+            require(affine_C == C_S)
+            fixtures += 1
+            paired_fixtures += 1
+
 result = {
     "assertions": assertions,
     "exact_rational_fixtures": fixtures,
     "general_prefix_scope": "B=2..17, every coprime 0<A<B, M in {1,2,3,7}",
     "zero_ramp_scope": "M=1..256, base, strict-interior and common rational shift",
+    "paired_residual_fixtures": paired_fixtures,
     "verified": ["literal complete finite ramp and cutoff", "finite B2 secant",
                  "strict integer-wall convention", "positive harmonic joint decomposition",
-                 "one-sided ramp quadrature bounds", "tail-bound algebra only"],
+                 "one-sided ramp quadrature bounds", "tail-bound algebra only",
+                 "coherent finite-source two-root residual identity and affine cancellation"],
     "not_verified": ["actual root equations", "fixed physical anchor", "analytic suppliers",
                      "infinite tail theorem", "Lean compilation", "kernel acceptance"],
 }
