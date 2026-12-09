@@ -626,6 +626,16 @@ Suppose every product of input basis vectors is a signed vector from one orthono
 
 If a label occurs five times, put it on the diagonal by permuting the columns. Skew symmetry then requires the other labels to occur at paired positions across the diagonal. For each label those pairs form a matching, so its multiplicity is two or four. With at least eight used labels, raw squared trace is at most 89, and equality forces spectrum $(5,4,4,4,2,2,2,2)$. The replay checks all 784 polarized mixed coefficients of the signed octonion table and all 3,136 five-by-five coordinate boxes. Of those boxes, 448 give 89 with a label occurring five times and 2,688 give 81 with maximum multiplicity four. It also constructs an exact Gram witness for each value. These bounds concern the signed-coordinate subclass of the five-by-five problem. [Registered subclass probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7544331441)
 
+### Ranks of five-by-five octonion sign mixtures
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-sign-mixtures
+~~~
+
+Mix a restricted octonion Gram with its conjugate by independent local diagonal sign matrices, with equal weights. Every XOR label occurs because two five-element subsets of the eight labels intersect after any translation. In the mixture each label contributes one to the rank for each nonempty sign class among its cells. The replay enumerates 3,136 coordinate boxes with 256 sign choices per box, fixing the first sign in both lists. The 802,816 mixtures have ranks 8, 11, 13, 14, 15 and 16. The rank-11 witness uses the first five basis vectors on both factors and flips the second vector on each. Its raw Gram has trace 25 and squared trace 65, giving purity $13/125$. The replay checks its rank by exact elimination, verifies the signed mixture equality, and checks all 225 spanning real product moments.
+
+A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
