@@ -523,6 +523,94 @@ def verify_four_by_n():
     print("12 quaternion witnesses and 3 matched-rank purity comparisons verified.")
 
 
+def octonion_product(left, right):
+    def conjugate(quaternion):
+        scalar, *imaginary = quaternion
+        return (scalar, *(-value for value in imaginary))
+
+    a, b = left[:4], left[4:]
+    c, d = right[:4], right[4:]
+    # Cayley–Dickson multiplication on quaternion pairs.
+    ac = quaternion_product(a, c)
+    d_bar_b = quaternion_product(conjugate(d), b)
+    da = quaternion_product(d, a)
+    b_c_bar = quaternion_product(b, conjugate(c))
+    first = tuple(x - y for x, y in zip(ac, d_bar_b, strict=True))
+    second = tuple(x + y for x, y in zip(da, b_c_bar, strict=True))
+    return first + second
+
+
+def verify_five_by_five():
+    basis = tuple(tuple(int(i == j) for j in range(8)) for i in range(8))
+    table = tuple(tuple(octonion_product(u, v) for v in basis) for u in basis)
+    for i, j in product(range(8), repeat=2):
+        # Each column has the single signed unit entry specified by XOR.
+        assert tuple(map(abs, table[i][j])) == basis[i ^ j]
+
+    def verify_flat_factor(factor, n, raw_purity):
+        transposed = tuple(zip(*factor, strict=True))
+        state = multiply(transposed, factor)
+        row_gram = multiply(factor, transposed)
+        size = 5 * n
+        assert trace(state) == trace(row_gram) == size
+        assert exact_matrix_rank(state) == exact_matrix_rank(factor) == 8
+        assert trace(multiply(state, state)) == trace(multiply(row_gram, row_gram)) == raw_purity
+        identity = tuple(tuple(int(i == j) for j in range(n)) for i in range(n))
+        blocks = flat_real_product_blocks(state, identity)
+
+        # Rank-one tests at the basis vectors and pair sums span each real
+        # symmetric matrix space. Evaluate them on the factor independently.
+        moments = 0
+        for u, v in product(symmetric_test_vectors(5), symmetric_test_vectors(n)):
+            image = multiply(factor, tuple((a * b,) for a, b in product(u, v)))
+            assert sum(value**2 for (value,) in image) == sum(a*a for a in u) * sum(b*b for b in v)
+            moments += 1
+        assert moments == 15 * n * (n + 1) // 2
+        return blocks, row_gram, moments
+
+    for n, row_energies, raw_purity in (
+        (5, (5, 4, 4, 4, 2, 2, 2, 2), 89),
+        (8, (5,) * 8, 200),
+    ):
+        factor = tuple(zip(*(table[i][j] for i, j in product(range(5), range(n))), strict=True))
+        blocks, row_gram, moments = verify_flat_factor(factor, n, raw_purity)
+        assert row_gram == tuple(
+            tuple(energy if i == j else 0 for j in range(8))
+            for i, energy in enumerate(row_energies)
+        )
+        pair_energies = []
+        coefficient_checks = 0
+        for i, j in combinations(range(5), 2):
+            block = blocks[i][j]
+            # The u_i*u_j*v_a*v_b coefficient is twice this sum.
+            for a, b in combinations(range(n), 2):
+                assert block[a][b] + block[b][a] == 0
+                coefficient_checks += 1
+            pair_gram = multiply(tuple(zip(*block, strict=True)), block)
+            # At width five, only pairs involving the fifth slice lose two more rows.
+            expected = 8 if n == 8 else (4 if j < 4 else 2)
+            assert sorted(diagonal(pair_gram)) == [0] * (n - expected) + [1] * expected
+            assert all(pair_gram[a][b] == 0 for a, b in combinations(range(n), 2))
+            pair_energies.append(trace(pair_gram))
+        assert 5 * n + 2 * sum(pair_energies) == raw_purity
+        print(f"[5,{n},8] rank=8  row energies={row_energies}  pair energies={tuple(pair_energies)}")
+        print(f"  tr(C²)={raw_purity}  purity={Fraction(raw_purity, (5*n)**2)}  "
+              f"moments={moments}  mixed coefficients={coefficient_checks}")
+
+        if n == 5:
+            rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
+            frame = (
+                *(row + (0, 0, 0) for row in rotation),
+                *((0, 0) + row for row in IDENTITY_THREE),
+            )
+            frame_transpose = tuple(zip(*frame, strict=True))
+            assert multiply(frame, frame_transpose) == blocks[0][0]
+            rotated = multiply(factor, tensor(frame, frame_transpose))
+            _, rotated_row_gram, rotated_moments = verify_flat_factor(rotated, n, raw_purity)
+            assert rotated_row_gram == row_gram
+            print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
+
+
 def main():
     identity_two = tensor(IDENTITY, IDENTITY)
     # The one-site Y is iJ, so the real two-site word YY is -J tensor J.
@@ -566,6 +654,8 @@ if __name__ == "__main__":
                          help="replay the sharp three-by-n purity witnesses")
     replays.add_argument("--four-by-n", action="store_true",
                          help="replay the sharp real four-by-n purity witnesses")
+    replays.add_argument("--five-by-five", action="store_true",
+                         help="replay the restricted octonion purity witnesses")
     arguments = parser.parse_args()
     if arguments.output_disk:
         verify_output_disks()
@@ -575,6 +665,8 @@ if __name__ == "__main__":
         verify_qutrit_by_n()
     elif arguments.four_by_n:
         verify_four_by_n()
+    elif arguments.five_by_five:
+        verify_five_by_five()
     elif arguments.three_level:
         verify_three_level_composition()
     else:
