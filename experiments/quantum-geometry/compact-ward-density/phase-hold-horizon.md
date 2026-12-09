@@ -46,6 +46,25 @@ For the arc form use the monomial basis \(1,W,\ldots,W^{n-1}\). Only the two opp
 
 The two disks exactly characterize attainability by the frequency-selective moment theorem. Their intersection is nonempty because any spectrum realizing the prefix has some next moment. Consequently the closest point to zero in the arc disk belongs to the ordinary disk. The sharp last-hold error is \(2\max(0,|s|-\delta)\). For \(n=2\) this recovers the earlier exact phase residual. At the two-hold cutoff \(c=c_2\), put \(q=x-c\) and \(\nu=z+D/(2q)\). The arc-weighted law has mass \(q\) and mean \(\nu\) with \(|\nu|=1\). It concentrates at \(\nu\), giving the forced third residual \(\eta=D\nu\), of modulus \(D\). [Two-disk phase residual](phase-arc-exact-residual.md)
 
+## Real first return and an explicit third-hold spectrum
+
+For \(z=r\in(-1,1)\), the two-hold prefix is feasible when \(c\le(r-1)/2\). Put
+\[
+L=\frac{r-\sqrt{r^2+8}}4,\qquad b=\max(c,L),\qquad
+D=1-r^2,\qquad a=r+\frac{D}{2(r-b)}.
+\]
+The exact third-hold mismatch and the cutoff for three exact matches are
+\[
+\min |m_3-r^3|=\frac{D(1+rb-2b^2)}{r-b},\qquad c_3(r)=L.
+\]
+Let \(p=(r-b)/(a-b)\). Give the conjugate pair \(b\pm i\sqrt{1-b^2}\) mass \((1-p)/2\) per slot and the pair \(a\pm i\sqrt{1-a^2}\) mass \(p/2\) per slot. The two coordinates satisfy \(-1<b<r<a\le1\). Their real-coordinate mean is \(r\) and their variance is \((r-b)(a-r)=D/2\), which ensures \(m_2=r^2\). At \(a=1\) the two upper slots coincide.
+
+Write \(X=\operatorname{Re}W\) and \(S=\mathbb E X^2=(1+r^2)/2\). For \(c>L\), every feasible law has \(X\ge b=c\), so \(\mathbb E[(X-b)(X-a)^2]\ge0\). Using \((r-b)a=S-br\), this is
+\[
+\mathbb E X^3\ge(a+b)S-abr.
+\]
+The real part of \(m_3\) is \(4\mathbb E X^3-3r\). Substituting the lower bound and subtracting \(r^3\) gives the stated positive gap. The constructed spectrum has zero cubic integrand and cancels the imaginary part, so it attains the complex-modulus bound. For \(c\le L\), the construction with \(b=L\) lies in the permitted arc and gives zero gap because \(1+rL-2L^2=0\). At the two-hold cutoff the formula gives \(D\), and the two phases at \(a=1\) merge.
+
 ## Replay and physical scope
 
 Run **`python3 ch39-phase-hold-horizon.py`** from this directory. It computes the cutoff in the real tridiagonal basis and independently checks it against the raw complex monomial form. It constructs spectra at the cutoff from the zero-form polynomials, and evaluates negative-arc-form witnesses at narrower bands. It also checks sharp last-hold errors at four hold counts, with witnesses that attain them.
