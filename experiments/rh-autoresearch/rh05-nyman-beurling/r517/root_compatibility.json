@@ -1,0 +1,49 @@
+{
+  "scope": "finite supporting diagnostics; not Lean/kernel acceptance",
+  "repo_input": "8cdcee117274b27b2921d9016afb895fdd1f0d4e",
+  "counts": {
+    "complete_integral_derivatives": 2,
+    "constant_centering_cancellation": 1,
+    "same_anchor_exact_elimination": 2,
+    "smooth_average_identity": 1,
+    "distinct_anchor_negative_control": 1,
+    "tail_secant_polynomial": 2,
+    "exponential_threshold_rearrangement": 1,
+    "periodic_term_bound": 49152,
+    "complete_infinite_difference_enclosure": 24,
+    "harmonic_split": 600,
+    "smooth_oscillation_control": 120,
+    "smooth_lipschitz_control": 120,
+    "reciprocal_child_distance": 15,
+    "deep_child_constant": 15,
+    "concrete_exponential_collapse": 15,
+    "anchor_center_order": 15,
+    "actual_odd_prefix": 1,
+    "actual_prefix_cap": 1,
+    "original_physical_chart": 1,
+    "actual_depth_threshold": 1,
+    "rational_source_width_cap": 1,
+    "directed_original_depth_threshold": 1,
+    "unchanged_corridor_containment": 6,
+    "original_source_distance": 6,
+    "original_physical_distance": 6
+  },
+  "assertions": 50110,
+  "actual_geometry": {
+    "input_sha256": {
+      "r513/input.json": "d9c4ec9353e26bf43414466e65ab31993575f2947b7e06d63f0f96df1c345bf0",
+      "r514/transport_cell.json": "fa6b6be06a3dc2609b2b92df3f39ba63b7bc1acc70520ceaa7b2bdc9661167f7",
+      "r516/signed_descent.json": "71a03eba2b859dfb4679e25a62a0d9b067cd045df102cf3a77a82e20022751cf"
+    },
+    "odd_prefix_length": 201,
+    "Cj": 1763,
+    "containment_digit_lower_bound": "13",
+    "depth_requirement": "log b >= Dbar + 33/10; no huge b constructed",
+    "Dbar": "(q+r)(Amax+Cj)+((97/32)(q+r)+3r(q+r)^2)*(5/12)",
+    "log10_depth_log_b_threshold": "[4046.096951273749200725706369134327668463736003158533603 +/- 3.61e-52]",
+    "actual_root_pair_constructed": false,
+    "anchor_residual_acquired": false
+  },
+  "retained_boundary": "same physical graph and height; no uniqueness or new actual root",
+  "pair_conclusion": "|z1-z2| < exp(3/2-b) under the stated deep-digit premise"
+}
