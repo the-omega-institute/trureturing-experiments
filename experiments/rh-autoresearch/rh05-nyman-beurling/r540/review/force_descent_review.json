@@ -1,0 +1,111 @@
+{
+  "scope": "conditional written mathematics, no Lean/kernel verification",
+  "common_digits": [
+    5,
+    3,
+    1,
+    1,
+    4,
+    1,
+    9,
+    4,
+    4,
+    2,
+    2,
+    2,
+    98,
+    1
+  ],
+  "terminal_interval": [
+    "37007960/2438471647",
+    "175021640/4776953573"
+  ],
+  "inverse_prefix_matrix": [
+    [
+      8646659,
+      8734518
+    ],
+    [
+      45671531,
+      46135601
+    ]
+  ],
+  "terminal_cusp": "4/155",
+  "terminal_cusp_margins": [
+    "4017652788/377963105285",
+    "8020539908/740427803815"
+  ],
+  "force_amplification_interval": [
+    "[46819086.27766976927438137688351458854055071219441891186 +/- 4.11e-48]",
+    "[46819086.27766976927438137688351458854055071219441891186 +/- 4.11e-48]"
+  ],
+  "complete_force_debit_interval": [
+    "[4405363345.205044147072701582891857598990040453364288455 +/- 9.60e-47]",
+    "[4405363345.205044147072701582891857598990040453364288455 +/- 9.60e-47]"
+  ],
+  "force_lower_sci": "[608648121.6097070005669578994856896510271592585274458542 +/- 3.34e-47] * 10^4045",
+  "inverse_prefix_denominator_min": "2154538965060219/46008899",
+  "local_log_coefficient_interval": [
+    "[2.135881067967247302948527306494716344173818400730557999e-8 +/- 1.02e-63]",
+    "[2.135881067967247302948527306494716344173818400730557999e-8 +/- 1.02e-63]"
+  ],
+  "local_linear_coefficient_interval": [
+    "[12.85420210656593901092624821211542621218038822760077466 +/- 1.20e-54]",
+    "[12.85420210656593901092624821211542621218038822760077466 +/- 1.20e-54]"
+  ],
+  "local_log_coefficient_exact": "20866861739050295810438388422098544105417218090324434058783573184347791345538985173996531701949940582601882645642318040599743492758435508153199354619533450214043028182722650288633307/976967400104802042436866777500281000027401803660740384705842501050916366358827304123066085314225761631845955873026445157326124223008932272430976060372679893401161895916750511414058328282067",
+  "local_linear_coefficient_exact": "4477768923769898173612510758795492287851783997163177498027205214733271321909286667131477710481988938672249540104955107961588790435087777891228310923879348193531781965474235234282425383086733763109603216823966990631299073033938333007197468183999567888746751530145677658738262644487002276705195740376422214870348014764394178018066294063668276124484882203777195835760731119948319576674539585197/348350592798183049174218017416505378071508406298599100634360863637567151244314186321422597271873522145369185779376085065819929649874296539189419486931154986184838221115980661736207630984999367118505378601260210774762078965800916978666351628217480500800845655715412901442892875212754646877806799671175837991688664205649470256327942420078548429978303522748949877333285935601249743127278278120",
+  "digit_free_local_log_coefficient": "[7.825602691085209951393180198435391113484161583624406288e-10 +/- 1.63e-65]",
+  "digit_free_local_linear_coefficient": "[12.85420358985906174353092771051420996012544520681986346 +/- 4.25e-54]",
+  "digit_free_gap_cutoff": "[1.007296487630391311001236636018379465195300253129887191e-19 +/- 2.92e-74]",
+  "minimal_denominator_cusp": "253213163/1337468359",
+  "minimal_denominator": 1337468359,
+  "log_coefficient_ratio_to_necessary_minimum": "[1.046649598943171968286030648379267692007484436574097595 +/- 5.78e-56]",
+  "D_sign": "D=beta-t*(log(1/t)+1-kappa)-t^2/2",
+  "acceptance": "force recurrence and complete local logarithmic modulus accepted under original suppliers; stronger necessary separation, no uniqueness or uniform Lipschitz claim",
+  "assertions": {
+    "independent_chain_rule": 1,
+    "legal_gauss_digit": 14,
+    "common_full_cylinder": 14,
+    "same_rational_cusp_retained": 14,
+    "orientation_determinant": 14,
+    "full_box_pullback": 238,
+    "exact_gap_transport": 1904,
+    "complete_debit_retained": 14,
+    "maximal_common_depth": 1,
+    "common_digits": 1,
+    "terminal_exact_interval": 1,
+    "next_digit_split": 1,
+    "even_descent_retains_negative_force": 1,
+    "exact_original_cusp_reconstruction": 1,
+    "terminal_cusp": 1,
+    "rational_amplification_lower": 1,
+    "rational_amplification_upper": 1,
+    "rational_complete_debit_upper": 1,
+    "strict_force_threshold": 1,
+    "mobius_denominator_positive": 1,
+    "two_orientation_worst_case_debit": 3336,
+    "local_log_coefficient_exact_reciprocal": 1,
+    "local_log_coefficient_upper": 1,
+    "local_linear_coefficient_positive": 1,
+    "local_modulus_strict_exponent": 1,
+    "whole_transformed_pair_distance": 1274,
+    "minimal_cubic_weight_coefficient": 1274,
+    "cubic_weight_drift_bound": 1274,
+    "logarithm_direction": 1274,
+    "digit_free_final_coefficient": 1,
+    "digit_free_gap_cutoff": 1,
+    "digit_free_stronger_exponent": 1,
+    "digit_free_exact_pair_control": 249,
+    "minimal_terminal_rational": 1,
+    "minimal_cusp_reduced_denominator": 1,
+    "minimal_cusp_inside_same_box": 1,
+    "near_optimal_log_coefficient": 1,
+    "bounded_minimum_denominator_control": 960,
+    "literal_beta_majorant": 1,
+    "literal_kappa_range": 1,
+    "complete_C_absolute_majorant": 1,
+    "complete_quadratic_debit_majorant": 1
+  },
+  "total_assertions": 11881
+}
