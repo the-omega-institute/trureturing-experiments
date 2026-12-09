@@ -567,3 +567,11 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 ~~~
 
 At dimensions $2\times n$, match all real symmetric product statistics of the uniform state. The replay constructs a Gram factor from disjoint two-dimensional skew rotations, with one extra row for an odd-dimensional null direction. It checks exact trace-one purity $1/n-(n\bmod2)/(2n^2)$, the attained rank $n+(n\bmod2)$ by rational row elimination, and all basis product moments for $1\le n\le10$. For a further two-level control, it computes the full normalized-square matrix at four rational retentions and three mixtures and checks a rational rotation of each endpoint. [Formalization request #1828](https://github.com/the-omega-institute/trureturing-requests/issues/1828)
+
+### Real three-by-n purity modulo four
+
+~~~sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --qutrit-by-n
+~~~
+
+Fix flat real symmetric product statistics at dimensions $3\times n$. In each group of four second-factor coordinates, multiplication by an imaginary quaternion gives a Gram factor. The residual block has dimension zero, one, two or three. The replay constructs integer factors for $1\le n\le12$ and checks exact purity $(9n-\delta)/(9n^2)$ with $\delta=0,6,8,6$ in residue order. It also checks the diagonal and skew-block identities, a rational product input across all summands, and the transported blocks and total Frobenius deficit after a rational orthonormal change of frame. The request gives the argument for the upper bound. [Formalization request #1831](https://github.com/the-omega-institute/trureturing-requests/issues/1831)
