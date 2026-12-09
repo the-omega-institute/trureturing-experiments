@@ -2,6 +2,7 @@
 
 from cmath import exp, phase
 from math import acos, cos, pi, prod, sqrt
+from random import Random
 
 
 def bisection_for_positive_definite(matrix):
@@ -225,6 +226,43 @@ def check_last_hold():
               f"witness moment error {error:.3g}.")
 
 
+def check_real_third_hold():
+    """Compare the explicit real-mean result with the complex moment criterion."""
+    rng = Random(2348)
+    real_means = [-0.9, -0.6, 0.0, 0.4, 0.85]
+    real_means.extend(rng.uniform(-0.95, 0.95) for _ in range(40))
+    maximum_error = 0.0
+    for r in real_means:
+        variance = 1 - r**2
+        cutoff = (r - sqrt(r**2 + 8)) / 4
+        prefix_cutoff = (r - 1) / 2
+        raw_cutoff = bisection_for_positive_definite(lambda c: localizer(r, 3, c))
+        assert abs(cutoff - raw_cutoff) < 2e-12
+        for c in (max(-1, cutoff - 0.03), cutoff, (cutoff + prefix_cutoff) / 2, prefix_cutoff):
+            b = max(c, cutoff)
+            a = r + variance / (2 * (r - b))
+            upper_mass = (r - b) / (a - b)
+            assert c <= b < r < a <= 1 + 2e-12 and 0 < upper_mass < 1
+            lower_phase = complex(b, sqrt(max(0, 1 - b**2)))
+            upper_phase = complex(a, sqrt(max(0, 1 - a**2)))
+            moments = [(1 - upper_mass) * (lower_phase**k).real
+                       + upper_mass * (upper_phase**k).real for k in (1, 2, 3)]
+            gap = variance * (1 + r*b - 2*b**2) / (r - b)
+            error = max(abs(moments[0] - r), abs(moments[1] - r**2),
+                        abs(moments[2] - r**3 - gap))
+            assert error < 2e-12
+            maximum_error = max(maximum_error, error)
+
+            arc = endpoint_schur(localizer(r, 3, c))
+            schur_gap = 2 * max(0, abs(arc[0][1]) - arc[0][0].real)
+            assert abs(gap - schur_gap) < 2e-12
+            if c == prefix_cutoff:
+                assert abs(gap - variance) < 2e-12
+    print(f"45 real-mean cutoffs and 180 explicit spectra verified, "
+          f"largest moment error {maximum_error:.3g}.")
+
+
 if __name__ == "__main__":
     main()
     check_last_hold()
+    check_real_third_hold()
