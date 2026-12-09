@@ -893,3 +893,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Local curvature interaction](ward-curvature-coupling.md) derives this stress from an electric and magnetic Weyl coupling at linear order. It gives an exactly silent exterior control for compact Ricci couplings and checks a restriction on interpreting the pulse as a canonical scalar.
 
 [Free radial scalar collision](radial-scalar-ward-packet.md) generates the compact Ward coefficient with finite-energy matter fields and a local dynamical frame. It gives a signed two-pulse exterior tide with a zero interval between the pulses.
+
+[Compensated scalar rotation](compensated-scalar-rotation.md) moves branch dependence to a causal finite-energy pointer. Including its stress gives a common scalar kinetic tensor and an independently calibrated Ward readout.
