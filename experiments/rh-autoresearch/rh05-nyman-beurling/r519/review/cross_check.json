@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "same_exact_original_input": 13,
+    "same_independent_smooth_floor": 1,
+    "independent_complete_intervals_overlap": 5,
+    "correct_producer_CF_parity": 1,
+    "same_original_odd_side_exclusion": 1,
+    "same_canonical_right_parameter_interval": 1,
+    "same_canonical_right_unit_domain": 1,
+    "same_canonical_right_digit_bounds": 1,
+    "same_normalized_complete_odd_compatibility_interval": 1,
+    "same_surviving_odd_chart_acquired": 1,
+    "same_exact_root_bearing_odd_chart": 6,
+    "same_source_digit_one_transport": 1,
+    "independent_appended_anchor_root_intervals_overlap": 3,
+    "surviving_chart_retains_pair_gap": 1,
+    "same_joint_Fourier_certificate_acquired": 1,
+    "same_all_M_and_M_one_certificate": 1,
+    "same_complete_two_radius_Fourier_domain": 1,
+    "both_independent_joint_gaps_exceed_one": 1,
+    "owner_two_radius_gap_strictly_positive": 1,
+    "joint_Fourier_scope_without_separate_H_J": 1,
+    "all_owner_scaled_delta_errors_retained": 1,
+    "preserved_claim_boundaries": 1
+  },
+  "assertions": 45,
+  "producer_result_sha256": "9303cbada98235a6e83b4ab4918e1d0949378e01ee1a6ea80848611a73bcbe29",
+  "independent_result_sha256": "af34f477dbea7c4c1f7cc462ec5d6eed12135666bacc303da9db87441e0de620",
+  "scope": "independent source and parent comparison; no Lean/kernel acceptance"
+}
