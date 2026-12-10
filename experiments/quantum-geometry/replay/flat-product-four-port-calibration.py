@@ -304,6 +304,116 @@ def check_threshold(coefficient):
     print("The four-port purity certificate holds at probability error 1/91281.")
 
 
+
+def check_masked_threshold():
+    shift = Q(23, 100)
+    coefficient = Q(829, 100)
+    residual_bound = Q(1479, 5000)
+    g_cut, d_cut = Q(7, 100), Q(3, 100)
+    k = Q(247, 450) - Q(71, 50)*shift + Q(29, 25)*shift**2
+    a = Q(1, 6) - shift/2 + Q(3, 4)*shift**2
+    b = Q(11, 36) - Q(3, 4)*shift**2
+    c = Q(1, 9) + shift**2/4
+    outer = k + Q(7, 50)*c
+    outer_g, outer_d = a - c/10, b - Q(3, 5)*c
+    assert min(outer_g, outer_d) > 0
+    g_region = outer - outer_g*g_cut
+    d_region = outer - outer_d*d_cut
+
+    tail = g_cut/(2 - 8*g_cut)
+    assert tail == Q(7, 144)
+    tail_norm = (1 + (Q(2, 3) + Q(4, 3)*tail)*tail)/(2 - 4*tail)
+    norm_coefficient = Q(23, 40)
+    assert tail_norm <= norm_coefficient
+    assert (Q(9, 25) - Q(1, 5))**2 >= Q(4, 5)*d_cut
+    theta = Q(11, 50)
+    q_base = (1 + theta)*Q(2, 25)
+    q_d = (1 + theta)*Q(19, 25) + (1 + 1/theta)*norm_coefficient*4*g_cut
+    q_g = (1 + 1/theta)*norm_coefficient*Q(9, 40)
+    assert (q_base, q_d, q_g) == (Q(61, 625), Q(100101, 55000), Q(12627, 17600))
+    assert a > c*q_g and b > c*q_d
+    assert (g_region, d_region, k + c*q_base) == (
+        Q(106393097, 360000000), Q(13289471, 45000000), Q(22184107, 75000000))
+    assert max(g_region, d_region, k + c*q_base) < residual_bound
+
+    m = Q(1, 51096)
+    raw_width = N*m
+    centered_cutoff = Q(5951613, 250000)
+    for count, cap, squared_margin in (
+        (40, Q(54, 25), Q(9129, 1562500)),
+        (41, Q(2), Q(251, 20000)),
+    ):
+        energy = 100 + Q(3, 4)*count
+        residual_allowance = coefficient - shift*(8 + cap/2)
+        assert residual_allowance > 0
+        assert residual_allowance**2 - energy*residual_bound == squared_margin > 0
+    purity_margin = 24 - energy*raw_width**2 - centered_cutoff*(1 + coefficient*raw_width)**2
+    assert purity_margin == Q(29153979803, 10443204864000000) > 0
+    return m
+
+
+def check_masked_fixture(m, settings):
+    cycle_a = {(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)}
+    cycle_b = {(0, 2), (1, 2), (1, 3), (3, 4), (0, 4)}
+    rectangles = (
+        {(a, (0, 1)) for a in cycle_a}
+        | {(a, (2, 3)) for a in cycle_a & cycle_b}
+        | {(a, (2, 4)) for a in cycle_a - cycle_b}
+        | {(a, (3, 4)) for a in cycle_b - cycle_a}
+    )
+    all_ports = {(pair(a, s), pair(b, t))
+                 for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS)}
+    supply = {(pair(a, s), pair(b, t))
+              for (a, b), s, t in product(rectangles, SIGNS, SIGNS)}
+    keep = {((0, 1), (0, 1)): {(1, 1)}, ((1, 2), (0, 1)): {(1, 1)},
+            ((2, 3), (0, 1)): {(1, 1), (-1, -1)}}
+    mask = {(a, b) for a, b in supply
+            if (a[0], b[0]) not in keep or (a[1], b[1]) in keep[a[0], b[0]]}
+    extra = (pair((0, 1), -1), pair((0, 1), -1))
+    star = (pair((0, 1), 1), pair((0, 1), 1))
+    assert (len(all_ports), len(supply), len(mask)) == (400, 48, 40)
+    assert star in mask and extra in supply - mask
+
+    def effect(ports):
+        entries = [[Q(0) for _ in CELLS] for _ in CELLS]
+        for a, b in ports:
+            for ((i, k), s), ((j, ell), t) in product(projector(a).items(), projector(b).items()):
+                entries[D*i+j][D*k+ell] += s*t
+        return entries
+
+    assert effect(all_ports) == [[16*(i == j) for j in range(N)] for i in range(N)]
+    # Deleting positive projectors preserves this upper bound.
+    assert effect(supply) == [[2*(i == j and i != N - 1)
+                               for j in range(N)] for i in range(N)]
+    assert effect(mask)[0][6] / 16 == Q(1, 64)
+
+    alpha = Q(25, 24)*m
+    assert 0 < alpha < 1
+    pure = effect((star,))
+    # The positive identity and the positive rank-one product projector
+    # give a strictly positive raw Gram that is invariant under transpose on Bob.
+    gram = [[(1-alpha)*(i == j) + N*alpha*pure[i][j] for j in range(N)]
+            for i in range(N)]
+    check_physical_even(gram, settings)
+    purity = sum(value**2 for row in gram for value in row) / N**2
+    assert purity == Q(1, 25) + Q(25, 24)*m*m < Q(49, N**2)
+
+    probabilities = {port: raw_outcome(gram, *port)/N for port in all_ports}
+    normalized = {port: raw_outcome(gram, *port)/(16*N) for port in all_ports}
+    assert sum(probabilities.values()) == 16 and sum(normalized.values()) == 1
+    for flags, count in ((mask, 40), (mask | {extra}, 41)):
+        assert len(flags) == count and flags <= supply
+        assert effect(flags)[23][23] == 2
+        for port, probability in probabilities.items():
+            width = m if port in flags else m/2
+            assert 0 < probability < 1
+            assert abs(probability - Q(1, N)) <= width
+            assert abs(normalized[port] - Q(1, 16*N)) <= width/16
+        assert max(abs(probabilities[port] - Q(1, N)) for port in all_ports - flags) == 7*m/32
+    assert probabilities[star] - Q(1, N) == m
+    print("The 40- and 41-port masks pass all 400 exact readouts at probability error 1/51096.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -312,3 +422,4 @@ if __name__ == "__main__":
     check_four_port_frame()
     check_weighted_dual()
     check_threshold(check_direct_box(check_schmidt_certificate()))
+    check_masked_fixture(check_masked_threshold(), settings)
