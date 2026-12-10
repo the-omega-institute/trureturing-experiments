@@ -310,10 +310,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.5298\ {\rm ppm},\\
- 280 & 54.4170\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 54.4078\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.4170
+One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.4078
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -380,7 +380,7 @@ At the second radius this cap-279 policy exceeds \(1/20\).
 The 278-shot nominal exclusion and radius monotonicity give the
 minimum of 279 throughout the closed interval shown above.
 
-### An admissible channel excluding 279
+### Uniform replacement converses
 
 At a setting with \(k>0\) active nominal rectangles, replace the
 label by a fresh uniform fine label with probability \(125\epsilon/(4k)\).
@@ -483,6 +483,103 @@ Worst-state risk is at least the prior average. Ignoring extra
 shots extends the exclusion to earlier caps, and larger radii
 admit the same channel.
 
+### Nonuniform replacement converse at 54.4078 ppm
+
+Set \(e=272039/5000000000\) and \(s=1/4000000000\).
+At an active setting with \(k\) rectangles, put \(s_1=s\), \(s_2=0\)
+and \(\rho_k=125(e-s_k/2)/(4k)\). Keep the nominal label
+with probability \(1-\rho_k\). Otherwise draw a fresh label with
+probability \(1/25+s_k/(4k\rho_k)\) per active label and
+\(1/25-s_k/((25-4k)\rho_k)\) per neutral label. At idle settings
+keep the label. The rule uses the setting pair and the active port
+locations. It uses fresh private randomness and is common to all
+fixtures and histories. Only the resulting fine label is recorded.
+
+Of the \(4k\) active labels, \(2k\) agree with the fixture and \(2k\)
+disagree. Relative to nominal, each agreeing label loses
+\((e-s_k)/(2k)\), each disagreeing label gains \(e/(2k)\), and each
+neutral label loses \(s_k/(25-4k)\). The TV is exactly \(e\) on every
+active conditional row and zero on idle rows.
+
+With the setting pair known, the postprocessing can use one shared
+branch draw and local port resets. At a singleton the four active
+labels form the product of two local port pairs. Use keep, independent
+uniform resets over the five ports, and independent uniform resets
+over the two active pairs with probabilities \(1-\rho_1\),
+\(\rho_1-\alpha\) and \(\alpha=25s/21\), respectively. Use the same
+rule with \(\alpha=0\) at the shared setting. The singleton TV on each
+wing relative to its nominal uniform marginal is \(5s/7\).
+For example, Alice's active ports at \((2,3)\) have probability
+\(1/5+5s/14\) each, while at the idle setting \((2,2)\) they each
+have probability \(1/5\). Separate controllers with access only to
+their respective settings and setting-independent shared randomness
+cannot reproduce this remote-setting dependence. The 54.4170 ppm
+uniform replacement converse above applies with uniform marginals.
+Exposing internal channel information or requiring exact uniform
+marginals changes the experiment. In particular, observing the
+actual branch before a shot can violate the conditional TV budget.
+
+Use the same 56 ppm reference and its strict lower risk bound
+\(R_0=12503851340667061/250000000000000000\).
+For comparison, further erase each active reference label to a
+uniform neutral label with probability \(\lambda_1=11/5000000\)
+at singleton settings and \(\lambda_2=23953/26879999992\) at the
+shared setting. Use the identity on neutral labels and idle settings.
+Any policy on the erased reference can be simulated on the original
+reference using the same paid measurements and private draws, so its
+risk is still strictly above \(R_0\). The auxiliary erased reference
+has no radius obligation in the transfer.
+
+In agreeing, disagreeing and neutral order, the target masses are
+\[
+ q_k=(14k/125-e+s_k,\ 6k/125+e,\ 1-4k/25-s_k).
+\]
+The erased reference masses are
+\[
+ p_k=((1-\lambda_k)(14k/125-d),\
+      (1-\lambda_k)(6k/125+d),\ 1-4k/25+(4k/25)\lambda_k),
+ \qquad d=56/10^6.
+\]
+Both laws are uniform within each of these three groups, so the
+raw-label likelihood ratios are the group ratios \(p_k/q_k\). The
+grouping is for analysis and the policy can use the full raw labels.
+Write \(a_k,b_k,n_k\) for the ratios in that order. They satisfy
+\(a_1<a_2<1<n_1=n_2<b_2<b_1\). The replay checks the exact call
+difference
+\(\sum_g(p_{1g}-tq_{1g})_+-\sum_g(p_{2g}-tq_{2g})_+\)
+at all breakpoints. It is nonnegative there, hence everywhere by
+affinity between breakpoints and equality outside the range. At the
+common neutral ratio the difference is
+\(3574441077/2099999999375000000000\). The singleton factor thus
+dominates the shared factor in convex order, and dominates the
+constant idle factor by Jensen's inequality.
+
+Condition on a fixture and the policy's private seed, using the same
+seed in both experiments. The likelihood ratio \(L\) of erased
+reference to target on a full transcript is the product of the
+conditional ratios because the action rule is common. Backward
+induction for the convex payoff \((L-u)_+\) bounds its expectation
+under the target by the product of 279 independent singleton factors.
+This bound holds at every history and survives averaging over the seed
+and the uniform prior on fixtures. A policy that stops early can pad
+with paid idle shots and keep its original decision.
+
+Under the independent product use the cutoff \(u\) at 36 agreeing,
+24 disagreeing and 219 neutral labels. Of the 39,340 count triples,
+24,567 have ratio above \(u\) and one ties. The strict target tail
+is below \(1/20\) and adding the tie takes it above \(1/20\).
+For the policy's error event \(E\), the erased reference probability
+is bounded by \(u\,P_{\rm target}(E)+\mathbb E_{\rm target}(L-u)_+\).
+The exact product sum bounds the latter expectation by
+\(P_{\rm iid,ref}(L>u)-uP_{\rm iid,target}(L>u)\). The resulting
+strict lower bound on target prior risk exceeds \(1/20\) by a
+quantity in \((170628,170629)/10^{15}\). Worst-fixture risk is at
+least prior risk. Radius nesting and the 280-copy upper bound give
+the stated interval through 104.49 ppm. Applying the same transfer
+at 54.4077 ppm gives a negative certificate margin. If the singleton
+tilt is removed and the neutral ratios are rematched, the call
+difference at their common neutral ratio is \(-11/150000000000\).
+
 Run the nominal replay above to verify exclusion through 278.
 The following commands verify the robust controller and the
 reference and transferred adverse bounds. The C++ build uses
@@ -506,4 +603,11 @@ g++ -O3 -std=c++17 -Wall -Wextra -Werror "$replay/flat-product-phase-robust-poli
 "$out/robust" --r68-279 237649 237650
 node --max-old-space-size=512 "$replay/flat-product-phase-censored-bellman.js" --adverse-56 15 15 15 15 279 > "$out/adverse.jsonl"
 python3 -B "$replay/flat-product-phase-robust-adverse.py" "$out/adverse.jsonl"
+~~~
+
+For a lightweight replay of all adverse transfers and the grouped
+charge, supply the retained 56 ppm JSONL directly.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-robust-adverse.py "$capture"
 ~~~

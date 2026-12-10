@@ -3,7 +3,7 @@ import sys
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from fractions import Fraction as F
-from math import comb
+from math import comb, lcm, prod
 from hashlib import sha256
 
 N, D = 279, 4_000_000
@@ -211,6 +211,95 @@ print('grouped_risk_lower_56', new_lower)
 print('risk_margin_54_6866 floor_1e15', new_margin*10**15//1,
       sha256(str(new_margin).encode()).hexdigest())
 
+NONUNIFORM_RADIUS = F(544078, TRANSFER_DEN)
+SINGLETON_SHIFT = F(1, 4_000_000_000)
+REFERENCE_RADIUS = F(56, 10**6)
+
+
+def channel_parameters(k, radius, shift):
+    shift = shift if k == 1 else F(0)
+    if k == 0:
+        return F(0), F(1,25), F(1,25)
+    redraw = (radius-shift/2)*F(125,4*k)
+    active = F(1,25) + shift/(4*k*redraw)
+    neutral = F(1,25) - shift/((25-4*k)*redraw)
+    assert 0 < redraw < 1 and min(active, neutral) > 0
+    assert 4*k*active + (25-4*k)*neutral == 1
+    return redraw, active, neutral
+
+
+def erasure_rates(shift):
+    singleton = F(11,5_000_000)
+    neutral_excess = (shift + F(4,25)*singleton)/(F(21,25)-shift)
+    return (F(0), singleton, F(17,8)*neutral_excess)
+
+
+ERASURE = erasure_rates(SINGLETON_SHIFT)
+assert ERASURE[2] == F(23953,26879999992)
+
+
+def target_masses(k, radius, shift):
+    return (F(14*k,125)-radius+shift, F(6*k,125)+radius,
+            1-F(4*k,25)-shift)
+
+
+def reference_masses(k, erasure):
+    agree, disagree, neutral = target_masses(k, REFERENCE_RADIUS, F(0))
+    return ((1-erasure)*agree, (1-erasure)*disagree,
+            neutral+erasure*F(4*k,25))
+
+
+def tv(left, right):
+    return sum(abs(p-q) for p,q in zip(left,right))/2
+
+
+def audit_nonuniform_row(k, rows, signs, nominal):
+    redraw, active_mass, neutral_mass = channel_parameters(k, NONUNIFORM_RADIUS, SINGLETON_SHIFT)
+    active_labels = [edge >= 0 for edge,_ in rows]
+    target = [(1-redraw)*mass + redraw*(active_mass if active else neutral_mass)
+              for mass,active in zip(nominal,active_labels)]
+    assert sum(target) == 1 and min(target) > 0
+    assert tv(nominal,target) == (NONUNIFORM_RADIUS if k else 0)
+    alice_ports = [slice(i,i+5) for i in range(0,25,5)]
+    bob_ports = [slice(i,25,5) for i in range(5)]
+    expected_wing_tv = F(1,5600000000) if k == 1 else F(0)
+    for ports in (alice_ports,bob_ports):
+        nominal_wing = [sum(nominal[port]) for port in ports]
+        target_wing = [sum(target[port]) for port in ports]
+        assert nominal_wing == [F(1,5)]*5
+        assert tv(nominal_wing,target_wing) == expected_wing_tv
+    if k == 0:
+        assert target == nominal
+        return
+    shift = SINGLETON_SHIFT if k == 1 else F(0)
+    # A common branch coin selects keep, uniform reset, or a reset on the
+    # active product of two local port pairs.
+    active_reset = F(25,21)*shift
+    assert 0 <= active_reset <= redraw
+    assert all(redraw*(active_mass if active else neutral_mass)
+               == (redraw-active_reset)/25 + (active_reset/4 if active else 0)
+               for active in active_labels)
+    erasure = ERASURE[k]
+    assert 0 < erasure < 1
+    ref_redraw = REFERENCE_RADIUS*F(125,4*k)
+    original = [(1-ref_redraw)*mass+ref_redraw/25 for mass in nominal]
+    erased_mass = erasure*sum(m for m,a in zip(original, active_labels) if a)
+    assert erased_mass == erasure*F(4*k,25)
+    reference = [(1-erasure)*mass if a else mass + erased_mass/(25-4*k)
+                 for mass,a in zip(original,active_labels)]
+    assert sum(reference) == 1 and min(reference) > 0
+
+    q = target_masses(k, NONUNIFORM_RADIUS, shift)
+    p = reference_masses(k, erasure)
+    for (e,score), ideal, actual, ref in zip(rows,nominal,target,reference):
+        group = 2 if e < 0 else int(score*signs[e] < 0)
+        width = 25-4*k if group == 2 else 2*k
+        assert (actual*width, ref*width) == (q[group], p[group])
+        assert actual-ideal == (-(NONUNIFORM_RADIUS-shift)/(2*k),
+                                NONUNIFORM_RADIUS/(2*k),
+                                -shift/(25-4*k))[group]
+
+
 # Audit the raw physical label model for the reference and target trials.
 sharp_trials = ((544170, '54_4170', 729818), (544169, '54_4169', -243199))
 prior_radii = (F(5474,10**8), F(56,10**6), F(NEW_RADIUS_NUM,TRANSFER_DEN))
@@ -222,6 +311,7 @@ def ports(mid):
     return [((mid,),0)] + pairs
 
 counts = Counter()
+nonuniform_rows = 0
 for i,j in product(range(5),repeat=2):
     rows = []
     for (p,u),(q,v) in product(ports(i),ports(j)):
@@ -231,10 +321,16 @@ for i,j in product(range(5),repeat=2):
     observed = Counter(e for e,s in rows if e>=0)
     assert observed == Counter({e:4 for e in active.get((i,j),())})
     k = len(observed)
+    if k == 1:
+        # The four active labels form the product of two local port pairs.
+        active_pairs = {(r//5,r%5) for r,(e,_) in enumerate(rows) if e >= 0}
+        assert len({a for a,b in active_pairs}) == len({b for a,b in active_pairs}) == 2
     for x,y,c,z in product((-1,1),repeat=4):
         signs = (x,y,x*c,y*c,c,z)
         nominal = [F(5+2*s*signs[e],125) if e>=0 else F(1,25) for e,s in rows]
         assert sum(nominal) == 1
+        audit_nonuniform_row(k, rows, signs, nominal)
+        nonuniform_rows += 1
         for m in prior_radii + sharp_radii:
             keep = 1-m*125/(4*k) if k else F(1)
             assert 0 <= keep <= 1
@@ -268,3 +364,84 @@ for units, label, floor in sharp_trials:
     assert F(floor,10**15) < margin < F(floor+1,10**15)
     print(f'risk_margin_{label} floor_1e15', margin*10**15//1,
           sha256(str(margin).encode()).hexdigest())
+
+
+def call_gap(radius, shift):
+    q1 = target_masses(1, radius, shift)
+    q2 = target_masses(2, radius, F(0))
+    _, erase1, erase2 = erasure_rates(shift)
+    p1, p2 = reference_masses(1, erase1), reference_masses(2, erase2)
+    a1,b1,n1 = (p/q for p,q in zip(p1,q1))
+    a2,b2,n2 = (p/q for p,q in zip(p2,q2))
+    assert n1 == n2
+    assert all(sum(masses) == 1 and min(masses) > 0 for masses in (q1,q2,p1,p2))
+    # The call difference is affine between these breakpoints.
+    gaps = {}
+    for t in {a1,a2,b1,b2,n1,F(1)}:
+        singleton = sum(max(0,p-t*q) for p,q in zip(p1,q1))
+        shared = sum(max(0,p-t*q) for p,q in zip(p2,q2))
+        gaps[t] = singleton-shared
+    if shift:
+        assert a1 < a2 < 1 < n1 < b2 < b1
+        assert min(gaps.values()) == 0
+    return q1, p1, n1, gaps
+
+
+def trinomial_transfer(target, reference, cut):
+    target_den = lcm(*(mass.denominator for mass in target))
+    reference_den = lcm(*(mass.denominator for mass in reference))
+    tq = [[int(mass*target_den)**i for i in range(N+1)] for mass in target]
+    rp = [[int(mass*reference_den)**i for i in range(N+1)] for mass in reference]
+    cut_q = prod(powers[i] for powers,i in zip(tq,cut))
+    cut_p = prod(powers[i] for powers,i in zip(rp,cut))
+    total_q, total_p = target_den**N, reference_den**N
+    tail_q = tail_p = tie_q = mass_q = mass_p = strict_types = ties = 0
+    for i in range(N+1):
+        for j in range(N-i+1):
+            k = N-i-j
+            q = tq[0][i]*tq[1][j]*tq[2][k]
+            p = rp[0][i]*rp[1][j]*rp[2][k]
+            multiplicity = comb(N,i)*comb(N-i,j)
+            mass_q += multiplicity*q
+            mass_p += multiplicity*p
+            comparison = p*cut_q - q*cut_p
+            if comparison > 0:
+                tail_q += multiplicity*q
+                tail_p += multiplicity*p
+                strict_types += 1
+            elif comparison == 0:
+                assert (i,j,k) == cut
+                tie_q += multiplicity*q
+                ties += 1
+    assert (mass_q,mass_p) == (total_q,total_p) and ties == 1
+    qtail, qtie, ptail = F(tail_q,total_q), F(tie_q,total_q), F(tail_p,total_p)
+    assert qtail < TARGET < qtail+qtie
+    cutoff = F(cut_p*total_q,cut_q*total_p)
+    bound = ptail+cutoff*(TARGET-qtail)
+    return (sharp_lower-bound)/cutoff, strict_types
+
+
+assert nonuniform_rows == 400
+print('400 nonuniform physical setting and fixture rows, 10000 fine labels')
+_, _, neutral, gaps = call_gap(NONUNIFORM_RADIUS, F(0))
+assert gaps[neutral] == -F(11,150000000000)
+
+# The new reduced rationals have up to about 6000 decimal digits per integer.
+if hasattr(sys, 'set_int_max_str_digits'):
+    sys.set_int_max_str_digits(8000)
+for radius, label, floor, digest in (
+    (NONUNIFORM_RADIUS, '54_4078', 170628,
+     'ad32c95934ddbe44d9d830ec47b515563892b206160fe1138d667a342db99e4d'),
+    (NONUNIFORM_RADIUS-F(1,TRANSFER_DEN), '54_4077', -796615,
+     '29286aaad6db07f090dce06370ad033cb4cd656bb6051fcd051f0dbf74ccabc3'),
+):
+    target, reference, neutral, gaps = call_gap(radius, SINGLETON_SHIFT)
+    if radius == NONUNIFORM_RADIUS:
+        assert gaps[neutral] == F(3574441077,2099999999375000000000)
+    margin, strict_types = trinomial_transfer(target, reference, (36,24,219))
+    if radius == NONUNIFORM_RADIUS:
+        assert strict_types == 24567
+    assert F(floor,10**15) < margin < F(floor+1,10**15)
+    observed_digest = sha256(str(margin).encode('ascii')).hexdigest()
+    assert observed_digest == digest
+    print(f'risk_margin_{label} floor_1e15', floor, observed_digest)
