@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<38041/2000\). The feasible set is closed
+attained maximum \(19\le M<950991/50000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
@@ -112,26 +112,32 @@ The arcsine derivative is at least one and at most \(9/8\) on
 \([0,1/3]\). It follows that
 \(\arcsin J+\arcsin\sqrt V\le\arcsin s+\arcsin\sqrt{V_0}\).
 
-## Same-frame plane minor
+## Two-sided plane constraint
 
 Continue with the actual slices \(U=A(u)\) and \(W=A(w)=H_{\rm sym}+K\)
-in the single leading SVD alignment. Choose signs with \(c=u\cdot w\ge0\).
-For every real \(x\), contraction of \(A(u+xw)\) gives the matrix inequality
+in the single leading SVD alignment. Orient \(u\) and \(U\) together so
+that \(c=u\cdot w\ge0\). Contraction for every real \(\alpha,\beta\) gives
+\(\|\alpha U+\beta W\|_{\rm op}^2\le\alpha^2+2c\alpha\beta+\beta^2\),
+and the transpose obeys the same bound. Testing on unit right and left
+vectors \(v,k\) gives two nonnegative quadratic forms in \(\alpha,\beta\).
+Their coefficient minors give
 \[
-D+2xB+x^2E\succeq0,\quad
-D=I-U^TU,\quad E=I-W^TW,\quad B=cI-\operatorname{sym}(U^TW).
+\begin{aligned}
+(c-\langle Uv,Wv\rangle)^2&\le(1-\|Uv\|^2)(1-\|Wv\|^2),\\
+(c-\langle U^Tk,W^Tk\rangle)^2&\le(1-\|U^Tk\|^2)(1-\|W^Tk\|^2).
+\end{aligned}
 \]
-On any unit right vector \(y\) it implies the scalar coefficient minor
+These inequalities include zero diagonal coefficients. For paired
+least singular vectors \(Wv=jk,\ W^Tk=jv\), with \(j=\sigma_5(W)\),
+both mixed terms are \(jd\), with \(d=k^TUv\) signed. Thus
 \[
-(c-\langle Uy,Wy\rangle)^2\le
-(1-\|Uy\|^2)(1-\|Wy\|^2).
+(c-jd)^2\le(1-j^2)\bigl(1-\max(\|Uv\|^2,\|U^Tk\|^2)\bigr).
 \]
-This follows from nonnegativity of the all-real quadratic, including
-zero diagonal coefficients. By Cauchy--Schwarz, with
-\(\theta=\arccos c\), it gives
-\[
-|\arcsin\|Uy\|-\arcsin\|Wy\||\le\theta.
-\]
+When \(j=0\), any unit pair from the right and left kernels works.
+When \(j=1\), the inequality forces \(d=c\).
+For the two norms \(x,y\) in either minor, Cauchy--Schwarz gives
+\(c\le xy+\sqrt{(1-x^2)(1-y^2)}\), so
+\(|\arcsin x-\arcsin y|\le\theta=\arccos c\).
 The projective angle is at most the sum of the angles of \(u,w\) to
 the common bottom eigenline. The squared projection bounds onto
 the leading four-space are \(X=(2t-r-m)/g\) for \(u\) and
@@ -241,9 +247,65 @@ The replay checks each constant comparison using rational arithmetic.
 All the estimates concern the same \(W\) selected by the leading
 skew theorem and the actual collision \(U\).
 
+## Completion concentration
+
+Label the deleted index \(0\) and a maximizing positive edge \((i,0)\).
+Put \(Q=e-h_0\), the sum of the deficits at the other three indices,
+and \(a_0=1-(M_{i0}+M_{0i})/2\). Use the same contraction \(L\)
+and doubly stochastic \(M\ge (L_{ij}^2)\) from the weighted completion.
+The energy bound gives \(F_0\ge s-e-\Delta\), and \(F_0\le\sqrt{h_0}-h_0\).
+Thus
+\[
+\Delta\ge(s-\sqrt{h_0})(1-s-\sqrt{h_0})
+       \ge Q(1-2s)/(2s).
+\]
+Every other positive edge meets \(0\) and has \(h\le Q\), so its
+correction is at most \(\sqrt Q\). Their combined directed mass is
+at most \(2a_0\). Applying the energy bound with \(F_0\le s-e\) gives
+\[
+(s-e-\sqrt Q)a_0\le\Delta,\qquad 0\le a_0\le1.
+\]
+
+Write \(a_{jk}=\sqrt{(1-p_j)(1+p_k)}\) in the completion formula
+\((H_{\rm sym})_{jk}=(a_{jk}L_{jk}+a_{kj}L_{kj})/2\).
+Weighted Cauchy--Schwarz on a principal corner bounds its Frobenius
+square by the sum of \(w_{jk}M_{jk}\) over that corner, with
+\[
+w_{jk}=(a_{jk}+a_{kj})a_{jk}/2
+      =\operatorname{row}_j+\operatorname{col}_k+F_{jk}/2,\quad
+\operatorname{row}_j=(d_j+1-p_j)/2,\quad
+\operatorname{col}_j=(d_j+p_j-1)/2.
+\]
+The two weights at each index are nonnegative and sum to \(d_j\).
+Inside the retained corner all corrections \(F_{jk}\le0\). The
+three indices other than \(i,0\) contribute at most \(Q\) using the
+row and column sums of one. At \(i\) the retained sums are at most
+\(1-M_{i0}\) and \(1-M_{0i}\). Since \(d_i\le R=e+8b_0^2/7\),
+this gives \(\|H_4\|_{\rm F}^2\le Q+2Ra_0\). If \(R\le15/64\),
+then \(p_i\ge7/8\) and \(1-p_i\le8d_i/15\), so each weight at \(i\)
+is at most \(23d_i/30\). This sharpens the bound to \(Q+(23/15)Ra_0\).
+
+Pad \(H_4\) by zero in the deleted row and column to form \(E_4\).
+The remainder \(W-E_4\) has rank at most four, since it is the sum
+of the rank-at-most-two skew part and the rank-at-most-two symmetric
+border. On a unit right kernel vector of \(W-E_4\),
+\(\|Wv\|=\|E_4 v\|\le\|H_4\|_{\rm F}\). On a unit left kernel vector the
+same bound holds for \(\|W^Tk\|\). Each corresponding norm of \(U\) or
+\(U^T\) is at least \(\sqrt t\). Either side of the plane constraint
+therefore gives
+\[
+\sqrt t\le \sin\min\bigl(\pi/2,\arcsin\min(1,\|H_4\|_{\rm F})
+                      +\arcsin\sqrt X+\arcsin\sqrt{V_0}\bigr).
+\tag{5}
+\]
+To bound the corner, use \(b_0\le\min(3s/4,56A_0/43)\) and
+\(\Delta\le s-m\) with (3). When \(\Delta<s\),
+\(f\le3+\sqrt{s^2+b_0^2}-b_0\) implies
+\(b_0\le\Delta+\Delta^2/(2(s-\Delta))\).
+
 ## Exact closed-box check
 
-Set \(\eta_*=41/2000>1/64\), and take
+Set \(\eta_*=991/50000>1/64\), and take
 \(N=50000\cdot2^{24}\) so the threshold and outer endpoints are
 represented exactly. Cover \([0,1/4]\times[0,1/2]\times[0,1]\)
 by closed bisection. For a box let \(e_*\) be \(s_{\rm lo}^2\)
@@ -285,7 +347,7 @@ the grid to compute an upper bound. Compose the operation to obtain
 \(\arcsin s+\arcsin\sqrt X+\arcsin\sqrt{V_0}\).
 If \(t_{\rm lo}>P^2\) the old angular test excludes the box.
 
-For the new minor test, use the same operation with
+For the fourth-singular-value test, use the same operation with
 \(\sqrt{t_{\rm hi}}\) rounded up in place of \(s_{\rm hi}\)
 to obtain a fourth-singular-value upper bound. When \(P\le1/3\),
 the angular sum is unclipped for any admissible point. By the
@@ -296,24 +358,40 @@ A_0\le\tfrac98(P-\sqrt{t_{\rm lo}}),
 where the lower square root is rounded down. Thus both guards and
 the two distinct exclusion caps are tested with inclusive integer
 comparisons. The strict separation in (4) excludes equality in
-the caps. Both children contain the midpoint and every leaf must
-pass an exclusion test.
+the caps.
+
+The fifth test uses the same \(P\le1/3\) guard and requires
+\(s_{\rm lo}>0\). It rounds the bounds on \(A_0,b_0,\Delta,Q,R,a_0\)
+upward, using \(\sqrt{g(s-m)}=g\sqrt{V_0}\le\sqrt{V_0}\) in (3).
+It makes up to three tightening passes on \(b_0,\Delta\) while the
+upper bound on \(\Delta\) is strictly below \(s_{\rm lo}\).
+For \(s-e-\sqrt Q\), use \(s_{\rm lo}\) in \(s-s^2\), which increases on
+the root interval, and round the squared term and \(\sqrt Q\) upward.
+Divide for the \(a_0\) bound only when this lower bound is positive.
+Use the sharper corner estimate only when the upper bound on \(R\)
+is at most \(15/64\). The test excludes a box when \(t_{\rm lo}\)
+strictly exceeds the square of the rounded-up sine in (5). Both
+children contain the midpoint and every leaf must pass an exclusion test.
 
 ~~~sh
 python3 -I -B experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py
 ~~~
 
-The replay gives 804 linear, 280596 energy, 22135 angular and 376080
-minor exclusions after 679614 splits, for 679615 leaves.
+The replay gives 802 linear, 78289 energy, 41494 angular, 22389
+fourth-singular-value and 30451 completion concentration exclusions
+after 173424 splits, for 173425 leaves.
 Reaching the split limit or the grid resolution raises an error.
 Together with the matrix reduction and attainment, this finite
-integer computation gives the strict bound.
+integer computation excludes the upper endpoint and gives the strict bound.
 
 ## Regression anchors and numerical scope
 
 The #2722 replay checks the signed-octonion spectrum and PSD
 completion identity. The #2753 three-cut certificate established
 \(M<951029/50000\).
+The replay retains the #2770 four-cut cover at \(\eta_*=41/2000\)
+with 804 linear, 280596 energy, 22135 angular and 376080 minor
+exclusions after 679614 splits.
 The previous scalar relaxation has an exact survivor at
 \((\eta,s,t,r)=(41/2000,11/250,169/2000,1261/10000)\).
 The replay checks its positive energy and angular slacks with
@@ -323,9 +401,10 @@ coupling and shows a bad-plane minor of \(-5/16\), illustrating
 the importance of the relative frame. The fixtures concern only the scalar relaxation and the two-plane
 constraint.
 
-Exploratory runs at \(19.02048\) and with only the first minor guard
-at \(19.0205\) reached grid exhaustion. Their unresolved boxes leave
-the respective exclusions undecided. Full-class sharpness at 19
+Earlier four-cut runs at \(19.02048\) and with only the first minor
+guard at \(19.0205\) reached grid exhaustion. The five-cut run at
+\(950990/50000\) also reaches grid exhaustion, leaving that ceiling
+undecided. Full-class sharpness at 19
 remains open. The strict upper bound here is a mathematical proof
 using the pinned skew theorem and exact integer cover. Its Lean
 formalization and hosted checks are pending.
