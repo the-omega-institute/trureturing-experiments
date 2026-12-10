@@ -1,0 +1,36 @@
+{
+  "program_sha256": "329b962223766b869b18f40f3f710942a4dee8a5d6d13d7eb6082b435723d794",
+  "input_sha256": {
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "r636/refined_source.json": "121a0cee4e687133179f0f6e45fabf02edd571b83d0b786745359a7c0e1b3542",
+    "r636/fixed_parent_level.json": "cc96ab8a339ce2e6c527e65834dba99d70ad018f5f917b44484b7dd2b993cc9c",
+    "r636/review/independent_right.py": "e6cdceda992d3a944f5952a524a91abad15acfe528f03b8c789589f4c575e691",
+    "r636/review/independent_right.json": "435721dafc76f44d580faa4fc98b652c858b1489ab95c66e71d93b32d4bff0a7",
+    "r636/mixed_right_recovery.py": "5cb48987b428a14bd2d79f5bdc2747171e62e13b722027aeea78a6d22029284b",
+    "r634/refined_source.json": "b6b89624fc334f14bb8c89bea3aac947222f6fb46711f2d0c9efaf29d98c808f"
+  },
+  "assertions": {
+    "exact_physical_gap_positive_with_full_denominators": 153,
+    "literal_original_N_not_returned_gap_cutoff": 153,
+    "literal_N_returned_tail_preserves_full_physical_gap": 153,
+    "independent_program_hash_matches_saved_output": 1,
+    "owner_program_hash_matches_saved_output": 1,
+    "owner_paired_row_overlaps_independent_seven_jet_row": 70,
+    "native_row_difference_below_explicit_tolerance": 70,
+    "all_seventy_native_rows_compared": 1,
+    "independent_complete_source_and_signed_correction_match": 4,
+    "all_fifteen_independent_debits_match": 15,
+    "all_twelve_untargeted_debits_byte_exact": 12,
+    "actual_last_acquired_and_minimal_new_endpoints_match": 3,
+    "signed_acquisition_and_complete_tail_fit_old_debit": 3,
+    "independent_full_consumer_and_band_endpoints_match": 6,
+    "both_complete_consumers_strictly_positive": 1,
+    "same_native_band_strictly_below_actual_parent": 1,
+    "no_infinite_or_original_pair_or_Lean_acceptance_claim": 1
+  },
+  "total_assertions": 648,
+  "scope": "finite exact geometry and independently computed numerical comparison",
+  "physical_realization_verified": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false
+}
