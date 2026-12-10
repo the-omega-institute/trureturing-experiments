@@ -176,6 +176,108 @@ def check_fixture_copy_counts():
         print(f"{name} needs {25 * shots} total shots under the equal-count radius bound.")
 
 
+WITNESS_SHOTS = 6000
+WITNESS_MASS = Fraction(8, 25)
+WITNESS_SCALE = Fraction(5, 2)
+WITNESS_MEAN_SLACK = Fraction(33, 1000)
+WITNESS_LOG = Fraction(371, 100)
+WITNESS_SHOT_BOUND = WITNESS_SCALE * (1 + WITNESS_MASS) / WITNESS_SHOTS
+
+
+def fixed_witness_interval(counts_by_midpoint):
+    """Return the raw center, variance cap and outward-rounded radius."""
+    if len(counts_by_midpoint) != 5:
+        raise ValueError("Supply five (+1, -1, 0) count triples in midpoint order.")
+    means = []
+    for counts in counts_by_midpoint:
+        if (len(counts) != 3 or any(type(count) is not int or count < 0 for count in counts)
+                or sum(counts) != WITNESS_SHOTS):
+            raise ValueError("Each count triple must have 6000 nonnegative integer counts in total.")
+        plus, minus, _ = counts
+        means.append(Fraction(plus - minus, WITNESS_SHOTS))
+
+    center = 1 + WITNESS_SCALE * sum(means)
+    lower = [min(WITNESS_MASS, max(0, abs(mean) - WITNESS_MEAN_SLACK)) for mean in means]
+    variance_cap = (10 - WITNESS_SCALE**2 * sum(value**2 for value in lower)) / WITNESS_SHOTS
+    radicand = 2 * WITNESS_LOG * variance_cap
+    scale = 10**6
+    scaled = radicand * scale**2
+    index = isqrt(scaled.numerator // scaled.denominator)
+    index += int(index**2 < scaled)
+    radius = Fraction(index, scale) + WITNESS_SHOT_BOUND * WITNESS_LOG / 3
+    return center, variance_cap, radius
+
+
+def check_fixed_witness():
+    shots, h = WITNESS_SHOTS, WITNESS_MASS
+    assert 25 * shots == 150_000 and 5 * shots == 30_000
+    assert 5 * WITNESS_SCALE**2 * h == 10
+    assert WITNESS_SHOT_BOUND == Fraction(11, 20000)
+    addend = WITNESS_SHOT_BOUND * WITNESS_LOG / 3
+    assert addend == Fraction(4081, 6000000)
+    mean_log = Fraction(93, 10)
+    mean_linear = (1 + h) * mean_log / (3 * shots)
+    assert WITNESS_MEAN_SLACK > mean_linear
+    assert (WITNESS_MEAN_SLACK - mean_linear)**2 > 2 * h * mean_log / shots
+    assert log_bounds(10000)[1] < mean_log
+    assert log_bounds(Fraction(2000, 49))[1] < WITNESS_LOG
+
+    # Contract the exact aligned vector against each of the 100 odd generators.
+    def j(pair, i, k):
+        return int((i, k) == pair) - int((k, i) == pair)
+
+    for p, other in product(PAIRS, repeat=2):
+        contraction = Fraction(sum(j(p, i, k) * j(other, i, k)
+                                   for i, k in product(LABELS, repeat=2)), 5)
+        assert contraction == Fraction(2, 5) * (p == other)
+    assert WITNESS_SCALE == Fraction(2, 5) * Fraction(25, 4)
+    assert WITNESS_SCALE / 25 == Fraction(1, 10)
+
+    readout = run_path(str(Path(__file__).with_name("flat-product-phase-readout.py")))
+    gram = readout["graph_state"](Fraction(1, 3), readout["constant_sign"])
+    pt = readout["transpose_second"](gram)
+    cell = readout["cell"]
+    true_witness = Fraction(sum(pt[cell(i, i)][cell(k, k)]
+                                for i, k in product(LABELS, repeat=2)), 5)
+    assert true_witness == -Fraction(1, 3)
+    expected_triple = (640, 1280, 4080)
+    quad = readout["QUADRATURE"]
+    for b in LABELS:
+        matching = [p for p in PAIRS if midpoint(p) == b]
+        assert len(matching) == 2
+        plus, minus = (
+            sum(readout["raw_probability"](gram, p, p, s, t, quad, quad) / 25
+                for p in matching for s, t in product((-1, 1), repeat=2) if s * t == sign)
+            for sign in (1, -1)
+        )
+        assert plus + minus == h
+        assert (plus, minus, 1 - h) == tuple(Fraction(c, shots) for c in expected_triple)
+    true_mean = Fraction(expected_triple[0] - expected_triple[1], shots)
+    assert 1 + WITNESS_SCALE * 5 * true_mean == true_witness
+    assert (10 - WITNESS_SCALE**2 * 5 * true_mean**2) / shots == Fraction(434, 45 * shots)
+
+    balanced = (960, 960, 4080)
+    records = [
+        (expected_triple,) * 5,
+        ((480, 1440, 4080),) * 2 + (expected_triple,) * 2 + (balanced,),
+        (balanced,) * 5,
+        ((shots, 0, 0),) * 5,
+    ]
+    results = [fixed_witness_interval(record) for record in records]
+    for _, variance_cap, radius in results:
+        root = radius - addend
+        radicand = 2 * WITNESS_LOG * variance_cap
+        assert (root - Fraction(1, 10**6))**2 < radicand <= root**2
+    center, cap, radius = results[0]
+    assert center == true_witness and cap == Fraction(2831159, 1728000000)
+    assert (center - radius, center + radius) == (-Fraction(177709, 400000), -Fraction(266873, 1200000))
+    assert results[1][0] == center and results[1][2] == Fraction(662269, 6000000) < radius
+    assert results[2][1] == Fraction(10, shots)
+    assert results[2][2] == Fraction(671317, 6000000) < Fraction(9, 80)
+    assert results[3][1] == Fraction(34, 5 * shots)
+    assert true_witness + 2 * Fraction(9, 80) == -Fraction(13, 120)
+    print("Fixed aligned witness coefficients, 95 percent radius and fixture counts verified.")
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -183,3 +285,4 @@ if __name__ == "__main__":
     check_conjugate_scores_and_pilot()
     check_exact_flat_radii()
     check_fixture_copy_counts()
+    check_fixed_witness()
