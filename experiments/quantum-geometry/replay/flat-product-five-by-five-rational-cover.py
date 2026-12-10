@@ -1,4 +1,4 @@
-"""Exclude p5 >= 95079/5000 by exact closed-box bisection."""
+"""Exclude p5 >= 95069/5000 by exact closed-box bisection."""
 
 from fractions import Fraction as Q
 from math import isqrt
@@ -10,6 +10,7 @@ ETA = 991 * (GRID // 50000)
 PREVIOUS_ETA = 41 * (GRID // 2000)
 THIRD_SLICE_ETA = 795 * (GRID // 50000)
 REFINED_ETA = 790 * (GRID // 50000)
+PAIRED_GRAM_ETA = 690 * (GRID // 50000)
 
 
 def ceil_div(n, d):
@@ -60,7 +61,7 @@ def check_guard_constants():
         print(f"minor constants {a} {lower}")
 
 
-def transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
+def transport_excluded(fourth, residual, alignment, err, rt, mix, correlation_lower):
     if alignment >= GRID:
         return False
     orthogonal = isqrt(GRID2 - alignment*alignment)
@@ -68,13 +69,109 @@ def transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
            - ceil_div(alignment*residual, GRID))
     # At the outward upper pair (err, rt), the maximum on [low, 1]
     # occurs at low when low is at or above the stationary point.
-    if low <= 0 or low*low*(err*err + rt*rt) < err*err*GRID2:
+    if low <= 0 or low > GRID or low*low*(err*err + rt*rt) < err*err*GRID2:
         return False
     rhs = mix + ceil_div(err*low + rt*above_root(GRID2 - low*low), GRID)
-    return isqrt(GRID2 - theta*theta) > rhs
+    return correlation_lower > rhs
 
 
-def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False):
+def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
+    # The same coefficient Gram controls both sides at the retained vector.
+    lhs = isqrt((GRID2-u*u)*(GRID2-v*v)) // GRID
+    c_lower = max(0, lhs - above_root(v*v*(u*u-blo*blo), GRID2))
+    q_square = GRID2 - c_lower*c_lower - blo*blo
+    if q_square < 0:
+        return True
+    q = above_root(q_square)
+    retained_root = above_root(retained*GRID)
+    mixed_remainder = (ceil_div(bhi*residual, GRID)
+                       + ceil_div(q*min(ceil_div(retained, 2),
+                                        ceil_div(residual*retained_root, GRID)), GRID))
+    # Keep the coefficient 1-j^2 in the Schur bound. The corner bound
+    # retained <= 1/16 + 1/56 + 2/GRID ensures a positive denominator.
+    correlated_remainder = above_root(
+        retained*(bhi*bhi*GRID + q*q*retained), GRID2
+    )
+    mixed_remainder = min(mixed_remainder, correlated_remainder)
+    schur_root = isqrt(GRID2 - residual*residual)
+    difference = max(0, c_lower*schur_root // GRID
+                     - ceil_div(mixed_remainder*GRID, schur_root))
+    upper_square = GRID - difference*difference // GRID
+    if upper_square < tl:
+        return True
+    if tl <= 0 or fourth <= 0:
+        return False
+
+    diagonal = bhi + min(retained_root, residual + ceil_div(q*retained_root, GRID))
+    sqrt_t_low = isqrt(tl*GRID)
+    rt = above_root((GRID-tl)*GRID)
+    singular_gap = GRID + m - 3*th
+    if singular_gap > 0:
+        distance = above_root((upper_square-tl)*GRID2, singular_gap)
+        if distance < GRID:
+            # One squared norm is at most upper_square and each is at least t.
+            norm_cap = min(GRID, above_root((2*upper_square-tl)*GRID))
+            sqrt_t_high = above_root(th*GRID)
+            dot = diagonal + ceil_div(norm_cap*distance, GRID)
+            alignment = ceil_div(dot*GRID, sqrt_t_low)
+            err = ceil_div(sqrt_t_high*distance, GRID)
+            mix = ceil_div(sqrt_t_high*residual, GRID)
+            if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
+                return True
+
+    alignment = ceil_div(diagonal*GRID, sqrt_t_low)
+    err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
+    mix = ceil_div(above_root(upper_square*GRID)*residual, GRID)
+    return transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower)
+
+
+def cover_beta(tl, th, m, retained, residual, u, v, fourth):
+    pending = [(0, u, 0)]
+    while pending:
+        lo, hi, depth = pending.pop()
+        if paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, lo, hi):
+            continue
+        if depth == 4 or hi-lo < 2:
+            return False
+        mid = (lo+hi) // 2
+        pending.extend(((mid, hi, depth+1), (lo, mid, depth+1)))
+    return True
+
+
+def fourth_singular_lower(sl, dh, star_cap, retained, retained_root, residual, refined, paired):
+    if star_cap <= 0:
+        return None
+    deleted_square = min(GRID, ceil_div(dh*GRID, star_cap))
+    radicand = 2*(GRID+sl-dh-retained) - deleted_square
+    if radicand <= 0:
+        return None
+    deleted_diagonal = above_root(deleted_square*GRID)
+    mu = isqrt(radicand*GRID // 4) - ceil_div(deleted_diagonal, 2) - retained_root
+    if refined:
+        # Lower bound on twice the squared border norm in squared grid units.
+        twice_border_square = (GRID+sl-dh-deleted_square)*GRID - residual*residual
+        if twice_border_square > 0:
+            # Substitute the upper diagonal magnitudes before squaring their difference.
+            border_root = isqrt(2*twice_border_square + (deleted_diagonal-residual)**2)
+            mu = max(mu, (border_root-deleted_diagonal-residual) // 2)
+    if mu <= 0 or mu*mu <= 2*dh*GRID:
+        return None
+    # Compress H off the skew support and bound the two-block quadratic form.
+    delta_root = above_root(dh*GRID)
+    loss = ceil_div((mu+delta_root)*dh*GRID, mu*mu-dh*GRID)
+    if refined:
+        # The determinant of the skew-support compression is at least 1-Delta.
+        skew = GRID - dh
+    else:
+        skew = isqrt((2*GRID-dh)*GRID // 2) - delta_root
+    if paired:
+        symmetric = 2*isqrt(mu*mu-dh*GRID) - mu
+    else:
+        symmetric = mu - loss
+    return (skew+symmetric - above_root((skew-symmetric)**2 + 4*dh*GRID)) // 2
+
+
+def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False, paired=False):
     # All endpoints are in grid units. Here u bounds sqrt(X) and v bounds sqrt(V_*).
     border = GRID // 8
     if dh < sl:
@@ -111,74 +208,54 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False):
     if lhs > cross + rt + along_w + remainder:
         return 2
 
-    if star_cap <= 0:
-        return None
-    deleted_square = min(GRID, ceil_div(dh*GRID, star_cap))
-    radicand = 2*(GRID+sl-dh-retained) - deleted_square
-    if radicand <= 0:
-        return None
-    deleted_diagonal = above_root(deleted_square*GRID)
-    mu = isqrt(radicand*GRID // 4) - ceil_div(deleted_diagonal, 2) - retained_root
-    if refined:
-        # Lower bound on twice the squared border norm in squared grid units.
-        twice_border_square = (GRID+sl-dh-deleted_square)*GRID - residual*residual
-        if twice_border_square > 0:
-            # Substitute the upper diagonal magnitudes before squaring their difference.
-            border_root = isqrt(2*twice_border_square + (deleted_diagonal-residual)**2)
-            mu = max(mu, (border_root-deleted_diagonal-residual) // 2)
-    if mu <= 0 or mu*mu <= 2*dh*GRID:
-        return None
-    # Compress H off the skew support and bound the two-block quadratic form.
-    delta_root = above_root(dh*GRID)
-    loss = ceil_div((mu+delta_root)*dh*GRID, mu*mu-dh*GRID)
-    if refined:
-        # The determinant of the skew-support compression is at least 1-Delta.
-        skew = GRID - dh
-    else:
-        skew = isqrt((2*GRID-dh)*GRID // 2) - delta_root
-    symmetric = mu - loss
-    fourth = (skew+symmetric - above_root((skew-symmetric)**2 + 4*dh*GRID)) // 2
-    sqrt_t_high = above_root(th*GRID)
-    if fourth > clipped_sum_sine(sqrt_t_high, theta):
-        return 3
+    fourth = fourth_singular_lower(sl, dh, star_cap, retained, retained_root,
+                                  residual, refined, paired)
+    if fourth is not None:
+        sqrt_t_high = above_root(th*GRID)
+        if fourth > clipped_sum_sine(sqrt_t_high, theta):
+            return 3
 
-    correlation = max(0, lhs-cross-ceil_div(residual*residual, GRID)-remainder)
-    upper_square = GRID - correlation*correlation // GRID
-    if upper_square < tl:
-        return 4
-    if tl == 0 or fourth <= 0:
-        return None
+        correlation = max(0, lhs-cross-ceil_div(residual*residual, GRID)-remainder)
+        upper_square = GRID - correlation*correlation // GRID
+        if upper_square < tl:
+            return 4
+        if tl > 0 and fourth > 0:
+            # Optionally transpose the entire pencil to take the smaller U norm.
+            transverse_diagonal = retained_root
+            if refined:
+                transverse_diagonal = min(retained_root, residual + ceil_div(retained_root*theta, GRID))
+            sqrt_t_low = isqrt(tl*GRID)
+            c_lower = isqrt(GRID2 - theta*theta)
+            singular_gap = GRID + m - 3*th
+            if singular_gap > 0:
+                distance = above_root((upper_square-tl)*GRID2, singular_gap)
+                if distance < GRID:
+                    dot = u + transverse_diagonal + ceil_div(norm_cap*distance, GRID)
+                    alignment = ceil_div(dot*GRID, sqrt_t_low)
+                    err = ceil_div(sqrt_t_high*distance, GRID)
+                    mix = ceil_div(sqrt_t_high*residual, GRID)
+                    if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
+                        return 5
 
-    # Optionally transpose the entire pencil to take the smaller U norm.
-    transverse_diagonal = retained_root
-    if refined:
-        transverse_diagonal = min(retained_root, residual + ceil_div(retained_root*theta, GRID))
-    sqrt_t_low = isqrt(tl*GRID)
-    singular_gap = GRID + m - 3*th
-    if singular_gap > 0:
-        distance = above_root((upper_square-tl)*GRID2, singular_gap)
-        if distance < GRID:
-            dot = u + transverse_diagonal + ceil_div(norm_cap*distance, GRID)
-            alignment = ceil_div(dot*GRID, sqrt_t_low)
-            err = ceil_div(sqrt_t_high*distance, GRID)
-            mix = ceil_div(sqrt_t_high*residual, GRID)
-            if transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
-                return 5
+            alignment = ceil_div((u+transverse_diagonal)*GRID, sqrt_t_low)
+            err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
+            mix = ceil_div(above_root(upper_square*GRID)*residual, GRID)
+            if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
+                return 4
 
-    alignment = ceil_div((u+transverse_diagonal)*GRID, sqrt_t_low)
-    err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
-    mix = ceil_div(above_root(upper_square*GRID)*residual, GRID)
-    if transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
-        return 4
+    if paired and tl > 0 and dh-dl <= GRID//512:
+        if cover_beta(tl, th, m, retained, residual, u, v, fourth or 0):
+            return 6
     return None
 
 
-def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False):
+def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False, paired=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     while pending:
         lo, hi, depth = pending.pop()
-        reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi, refined=refined)
+        reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi,
+                                 refined=refined, paired=paired)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -189,7 +266,7 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False):
     return 2 + mask
 
 
-def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=False):
+def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=False, paired=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -202,7 +279,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=Fal
     assert gap > 0
     u = min(GRID, above_root((q_hi-m)*GRID2, gap))
     if inner_depth is not None:
-        return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, refined=refined)
+        return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth,
+                           refined=refined, paired=paired)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -245,20 +323,21 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=Fal
     return None
 
 
-def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None, refined=False):
+def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None, refined=False, paired=False):
+    assert not paired or (refined and inner_depth is not None)
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
     else:
         assert 0 <= eta < GRID // 16 and 0 <= inner_depth <= 20 and split_limit > 0
-        count = 2 + (1 << 6)
+        count = 2 + (1 << (7 if paired else 6))
     pending = [(0, GRID // 4, 0, GRID // 2, 0, GRID)]
     leaves = [0] * count
     splits = 0
     while pending:
         box = pending.pop()
         reason = exclusion(box, eta, concentration=concentration,
-                           inner_depth=inner_depth, refined=refined)
+                           inner_depth=inner_depth, refined=refined, paired=paired)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -380,3 +459,9 @@ if __name__ == "__main__":
     }
     assert splits == 78532
     print(f"PASS eta >= 790/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
+    *counts, splits = cover(85_000, eta=PAIRED_GRAM_ETA, inner_depth=6,
+                             refined=True, paired=True)
+    nonzero = {i: n for i, n in enumerate(counts) if n}
+    assert splits == 60204 and sum(counts) == 60205
+    assert sum(n for i, n in nonzero.items() if i >= 66) == 26407
+    print(f"PASS eta >= 690/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
