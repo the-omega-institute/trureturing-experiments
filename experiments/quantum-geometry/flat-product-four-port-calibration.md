@@ -525,6 +525,86 @@ the subtracted radical up with integer square roots. It proves
 \(f(d)>0\) for both stated endpoints, excluding the initial
 purity assumption.
 
+
+## Lower and upper bounds on the critical width
+
+For the same traded profile let \(m_*\) be the minimum true probability
+width at which a real PPT state reaches purity \(49/625\). The minimum
+exists because the feasible set of states at or above that purity is
+closed and compact and the maximum scaled port deviation is continuous.
+The bounds are
+\[
+ \frac1{34110}<m_*\le
+ \sqrt{\frac{48197471056899840000000000}
+ {3840356016262273393205681648411}}.
+\]
+The upper endpoint is approximately \(0.003542634780421\).
+Both bounds refer to the same 48 wide ports and 352 half-width ports.
+
+For the lower bound use \(F=123M_0^2\) in place of the squared
+even-norm bound, and retain \(s=1+(824633/100000)M_0\).
+After the sign count, the 12 large positive magnitudes have
+linear deficit at least \(q=t/s\) by their mass cap.
+Reduce their deficits coordinatewise to total \(q\).
+Their squared deficit sum is then at least \(2q-q^2\).
+Using their lower bound and the tail square gives
+\(\epsilon\ge2q(1-q)\). With \(q<1/2\), the exact guard
+\(\epsilon<2(9/50)(41/50)\) gives \(t<(9/50)s\).
+
+The centered diagonal cap is \(\beta\ge\sqrt{24F/25}\).
+Given \(t<U\), the large raw magnitudes satisfy
+\(a_i^2\ge s^2(1-\epsilon)-U^2\).
+Choose \(L\) so this implies \(1+v_i+a_i\ge L\).
+Repeat the common-state trace argument to get
+\[
+ t^2-Lt+\eta+2F+\sqrt{F(24L^2+96/25)}\ge0.
+\]
+The left side decreases on \([0,U]\) if \(2U<L\).
+A positive \(LT-T^2-\eta-2F\) with square above
+\(F(24L^2+96/25)\) therefore gives \(t<T\).
+Apply this twice, first with \(L=9/5\), \(T=43/1000\),
+then with \(L=18401/10000\), \(T=4177145/10^8\).
+
+For the 18 unreserved directions the sum \(z\) of diagonal
+entries of \(V\) is at most a rational upper root
+\(z_0\ge\sqrt{126F/25}\). The other seven entries have squared
+sum at least \(z^2/7\). The 18 squared magnitudes are at most
+\(18+F+2z-z^2/7\le18+2z_0+7F/25\), since \(z_0<7\).
+Use this estimate in the earlier wing and leakage calculation.
+It gives \(f(\delta)\le0\) with
+\[
+ d=1-\frac{6-2z_0-(32/25)F-T^2-\eta}{6s^2},\qquad
+ D=\epsilon+(T/s)^2.
+\]
+The derivative bound applies on \([0,d]\).
+With \(a=1-d,b=1-D+5d,w=1+D/2-5d\) the endpoint has
+\(f(d)=2\sqrt{ab}-w-2\sqrt{2d}(\sqrt{a}+\sqrt{b})\).
+Two guarded squarings give the sign of
+\[
+ [4ab+w^2-8d(a+b)]^2-[4w+16d]^2ab .
+\]
+The replay checks the guards and its positive sign at \(1/34110\).
+
+For the upper bound expand the symmetric matrix \(B\) from the
+archived integer upper triangle. With Bob transpose \(\Gamma\),
+put \(A=(B+B^\Gamma)/2\), \(X=(B-B^\Gamma)/2\) and
+\(B_q=A+qX\) with \(q=4000163/4000000\).
+The state along the ray is \((I+\lambda B_q/10^8)/25\).
+The two traceless parity parts are Frobenius-orthogonal. Their
+unscaled squared energies are \(8150550848913611\) and
+\(231852803778964419\), so the ray's raw purity is
+\(25+\lambda^2(\|A\|_{\rm F}^2+q^2\|X\|_{\rm F}^2)/10^{16}\).
+The odd part vanishes on real product projectors. From all 400
+ports the maximum weighted absolute value of \(4\langle B,Q\rangle\)
+is 35427990, with double weight on the 352 narrower ports.
+The true probability width is therefore \(35427990\lambda/10^{10}\).
+
+At the rational endpoint \(\lambda=999953647/10^9\) both raw
+matrices are positive definite, as verified by exact Schur
+complements. Convexity gives PPT on the entire segment from
+zero to this endpoint. The ray reaches \(49/625\) at the
+displayed algebraic width strictly before that endpoint.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
