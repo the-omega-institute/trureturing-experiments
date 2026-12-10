@@ -1,0 +1,7 @@
+{
+  "scope": "exact finite supporting Abel terminal checks; not universal proof or Lean",
+  "program_sha256": "207cddfcc934340aba6976be66dd6324fff1a3c11f6ced49a9f5d565c5498003",
+  "count": 792,
+  "terminal_term_retained": true,
+  "raw_interval_phase_retained": true
+}
