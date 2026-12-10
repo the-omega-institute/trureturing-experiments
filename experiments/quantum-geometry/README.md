@@ -800,4 +800,4 @@ The two signs of the witness lie in distinct local rotation orbits. A crossed tr
 
 When some real orthonormal first-factor basis gives at most three nonzero blocks in each row, the exact maximum raw purity is 45. This subclass has at least four local orthogonal orbits at equality. The new pair has one product line in the centered kernel, while the two five-rectangle witnesses have five each. [Proof and exact replay](flat-product-ppt-degree-three.md)
 
-With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $42+\sqrt5$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)
+With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $43+4/(3\sqrt3)$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)

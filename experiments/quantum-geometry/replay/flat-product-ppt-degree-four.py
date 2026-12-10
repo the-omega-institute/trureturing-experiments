@@ -99,10 +99,10 @@ def check_matching(math, leaf_block, leaf_couplings):
         total_loss += loss
     assert is_psd(add(eye(5), total_m, -1))
     assert 2*total_loss == 20 - norm(x)
-    assert total_loss >= min(second_eigenvalues)
-    # Compare the raw purity 45-2*loss to 42+sqrt(5) without using floats.
+    delta = min(second_eigenvalues)
+    assert total_loss >= delta + (1 - delta)**3
     raw = 25 + norm(x)
-    assert raw <= 42 or (raw-42)**2 <= 5
+    assert raw <= 43 or 27 * (raw - 43)**2 <= 16
     return second_eigenvalues
 
 
@@ -231,6 +231,17 @@ def check_path_psd_only(math):
     print("PSD-only case: exact flat support and exact NPT certificate")
 
 
+def check_edge_union(math):
+    terms = [(i, (i + 1) % 5, (2 * i) % 5, (2 * i + 1) % 5, 1) for i in range(5)]
+    centered = math["matrix_from_terms"](terms)
+    square = math["multiply"](centered, centered)
+    assert math["multiply"](square, centered) == centered
+    assert math["trace"](square) == 20
+    leaf_union = EDGES | {(3, 4)}
+    assert support_edges(math, centered) <= leaf_union
+    print("The union of the two support templates admits raw purity 45.")
+
+
 def main():
     replay = Path(__file__).resolve().parent
     math = run_path(str(replay / "flat-product-ppt-degree-three.py"))
@@ -244,12 +255,6 @@ def main():
     assert check_matching(math, singular, (a3, a4)) == [F(8, 9), F(19, 100)]
     rank_one = add(skew(0, 1), skew(2, 3))
     assert check_matching(math, rank_one, (zero(5, 5), zero(5, 5))) == [F(8, 9), 0]
-    # q>=tau is equivalent to (3-2q)^2<=5 for q in [0,1].
-    assert (3-2*F(8, 9))**2 < 5 < (3-2*F(19, 100))**2
-    # tau=(3-sqrt(5))/2 solves tau^2-3*tau+1=0.
-    rational_part, radical_part = F(3, 2), F(-1, 2)
-    assert rational_part**2 + 5*radical_part**2 - 3*rational_part + 1 == 0
-    assert 2*rational_part*radical_part - 3*radical_part == 0
     print("Matching leaves: exact regular, singular and rank-one Schur deficits.")
     check_independent_triple(math)
     regular_path = skew(0, 1, F(1, 8))
@@ -260,6 +265,7 @@ def main():
         skew(0, 1, F(3, 5)), skew(0, 1, F(4, 5)), projection=True,
     )
     check_path_sharpness(math)
+    check_edge_union(math)
     check_path_psd_only(math)
     eps = F(1, 2000)
     assert 25 + 18 * (1 + 81 * eps)**2 + (85 * eps)**2 == F(177957323, 4000000) < 45

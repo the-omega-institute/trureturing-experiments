@@ -45,7 +45,7 @@ corresponding orthonormal eigenbasis. Then
 \]
 All deficit terms are nonnegative. In fact,
 \[
-\operatorname{tr}C^2\le 42+\sqrt5<45 .
+\operatorname{tr}C^2\le 43+\frac{4}{3\sqrt3}<44 .
 \tag{2}
 \]
 
@@ -66,22 +66,30 @@ In \(\operatorname{tr}(Q_H M_H)\), the two entries of \(A_i\) on
 the summand of (1). Also \(\operatorname{tr}Q_H=5-\|H\|_F^2\) and
 \(\|X\|_F^2=2(\|B\|_F^2+\|D\|_F^2+\sum_i\|A_i\|_F^2)\).
 
-For (2), set \(\tau=(3-\sqrt5)/2\), the root in \((0,1)\) of
-\(\tau=(1-\tau)^2\), and denote the second largest eigenvalue of \(Q_H\) by
-\(q_H\). The spectrum of \(Q_H\) has the form \((1,q_H,q_H,r_H,r_H)\)
-with \(0\le r_H\le q_H\le1\), by the normal form of a real skew matrix.
-If both \(q_H\ge\tau\), their spectral subspaces for \([\tau,1]\) meet in a
-unit vector \(v\) since each dimension is at least three. Then
-\(Q_H\succeq\tau vv^{\mathsf T}\) and the sum of the trace terms in (1) is
-at least \(\tau (2-v^{\mathsf T}(M_B+M_D)v)\ge\tau\).
+Let \(q_H\) denote the second largest eigenvalue of \(Q_H\). The spectrum is
+\((1,q_H,q_H,r_H,r_H)\) by the normal form of a real skew matrix. Let
+\(\delta=\min(q_B,q_D)\) and write \(R\) for the sum of the two trace terms in (1).
+The top-three spectral subspaces have a common unit vector \(v\). As
+\(Q_H\succeq\delta vv^{\mathsf T}\), the bound \(M_B+M_D\preceq I\) yields
+\(R\ge\delta\).
 
-If \(q_H<\tau\) for one pair, let \(u\) be a unit eigenvector on its
-eigenvalue-one line. Write \(m=u^{\mathsf T}M_Hu\in[0,1]\).
-In the pairing loss in (1), terms from the pairs containing the line
-\(\mathbb R u\) contribute at least \((1-q_H)^2m\) since all positive transverse
-eigenvalues are at most \(q_H\). The trace term contributes at least \(1-m\).
-Their sum is at least \((1-q_H)^2>\tau\). This also applies when \(q_H=0\):
-then all the \(A_i\) in that pair vanish and \(m=0\). This proves (2).
+For the matrix \(H\) with \(q_H=\delta\), take a unit eigenvector \(u\) at
+eigenvalue one and put \(m=u^{\mathsf T}M_Hu\). Its trace term alone gives
+\(R\ge1-m\). In the pairing loss, keep the pairs containing \(u\). Every
+positive transverse eigenvalue is at most \(\delta\), so the pairing loss is at
+least \(km\), where \(k=(1-\delta)^2\). At \(\delta=0\) the incident skew
+blocks vanish and \(m=0\). At \(\delta=1\), the pairing loss is nonnegative
+and \(k=0\).
+
+Weight the two bounds on \(R\) by \(1-k\) and \(k\). The total deficit in (1)
+divided by two is at least
+\[
+ R+km\ge(1-k)\delta+k=\delta+(1-\delta)^3
+   \ge 1-\frac{2}{3\sqrt3}.
+\]
+The last inequality follows by factoring
+\(z^3-z+2/(3\sqrt3)=(z-1/\sqrt3)^2(z+2/\sqrt3)\) at \(z=1-\delta\).
+Doubling the deficit proves (2).
 The best constant for the matching pattern remains open here.
 
 ## A path and an isolated leaf
@@ -114,6 +122,16 @@ A_3=J_{04}/\sqrt2,\quad A_4=J_{13}+J_{02}/\sqrt2.
 The three half-weight planes 24, 04 and 02 sum to the projection onto coordinates 0, 2 and 4 in \(UU^T\). The unit plane 13 supplies the complementary projection, so \(UU^T=I_5\). The leaf dilation has \(T^3=T\) because its two edge planes are disjoint and unit. Also \(UT=0\) by the displayed block supports. Thus \(X_*^2=\operatorname{diag}(I_5,U^TU+T^2)\) is a projection: \(U^TU\) and \(T^2\) are orthogonal projections with orthogonal ranges. This proves the contraction and gives \(\operatorname{tr}X_*^2=18\). Equivalently \(X_*^3=X_*\), with sign multiplicities nine and zero multiplicity seven by trace zero.
 
 Let \(H\) have only first-factor edge 02, with block \(J_{01}\), and its transpose. Then \(\|H\|_{\rm op}=1\), \(\|H\|_F^2=4\), and \(\langle H,X_*\rangle_F=0\). For every real \(t>0\) set \(X_t=(X_*+tH)/(1+t)\). The triangle inequality proves \(\|X_t\|_{\rm op}\le1\), and all six required blocks are nonzero. Its raw purity is exactly \(25+(18+4t^2)/(1+t)^2\), converging to 43 as \(t\downarrow0\). Thus strictness at every point of the exact-support stratum does not provide a uniform improvement below 43 on that stratum.
+
+### Allowing the union of the edges
+
+A model with either of the two stated leaf templates has raw purity at most
+\(43+4/(3\sqrt3)\). Allowing each edge in their union gives the additional leaf
+edge pattern \(12,23,34\). This larger graph allows the five cyclic rectangles.
+With indices modulo five they use
+\(J_{i,i+1}\otimes J_{2i,2i+1}\) for \(0\le i<5\). The supports are disjoint,
+so their sum is a contraction of squared Frobenius norm 20 and gives raw
+purity 45 in the union support. The replay checks this distinction.
 
 ### Positivity and finite real calibration
 
