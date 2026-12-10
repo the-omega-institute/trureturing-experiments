@@ -116,6 +116,30 @@ def check_endpoint():
     assert raw_radical / 625 == Fraction(6, 6250)
 
 
+def check_two_singular_cutoff():
+    epsilon = Fraction(3, 16)
+    endpoint = Fraction(1, 4)
+    assert 12 - 5 * epsilon / 2 > 11
+    assert 12 + 2 * epsilon < 13
+    assert endpoint * (1 - endpoint) == epsilon
+    assert epsilon / 6 == endpoint**2 / 2
+    assert 2 - Fraction(7, 13) / 4 == Fraction(97, 52) > Fraction(5, 4)
+    assert Fraction(14, 13) - 1 > Fraction(49, 169) / 4
+
+    skew_threshold = 1 - Fraction(7, 26) * (Fraction(1, 4) - 3 * endpoint**2) - endpoint
+    tangent_rate = 1 - Fraction(21, 13) * endpoint
+    assert skew_threshold == Fraction(305, 416)
+    assert tangent_rate == Fraction(31, 52)
+    endpoint_margin = 2 * skew_threshold**2 - Fraction(59, 52) + Fraction(29, 26) * endpoint**2
+    slope_margin = 4 * skew_threshold * tangent_rate - Fraction(58, 26) * endpoint
+    assert endpoint_margin == Fraction(881, 86528) > 0
+    assert slope_margin == Fraction(6439, 5408) > 0
+    assert 49 - epsilon == Fraction(781, 16)
+    assert (49 - epsilon) / 625 == Fraction(781, 10000)
+    assert Fraction(153, 48)**2 < 11
+    print("Exact two-singular-value checks hold for raw purity below 781/16.")
+
+
 def check_lower_witness():
     fixture = run_path(str(Path(__file__).with_name("flat-product-ppt-purity.py")))
     weights = dict.fromkeys(fixture["five_cyclic_rectangles"](), 1)
@@ -131,4 +155,5 @@ if __name__ == "__main__":
     check_monotonicity_constants()
     check_endpoint()
     print('Exact scalar checks hold for the strict PPT purity gap.')
+    check_two_singular_cutoff()
     check_lower_witness()
