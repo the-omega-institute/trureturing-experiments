@@ -1,0 +1,36 @@
+{
+  "scope": "directed finite normalization controls for paper shifted-cusp derivation; not Lean",
+  "program_sha256": "3aa43ddb70f79d8d73b01991b6b4d5a12d423ad9a3d428ae93374c824c0c9f6a",
+  "source": "https://arxiv.org/html/1305.4395v1",
+  "source_equations": [
+    58,
+    70,
+    73
+  ],
+  "rational_phi1_identity": "phi1(b/d)=pi*V(b,d)/(2*d), from grouped digamma series and reflection",
+  "cusp_coefficient": "C_r=2d*phi1(r)+d*A(r)-d*(log(r)+kappa)+2log(d)-1+kappa",
+  "shifted_limit": "F(x)/x^2-log(x) -> -Lambda, for d=2b+1",
+  "finite_anchor_positivity_from_eventual_growth_claimed": false,
+  "complete_Green_reconstruction_proved": false,
+  "Lean_verification_claimed": false,
+  "actual_parent": [
+    {
+      "b": 1000,
+      "d": 2001,
+      "phi1": "[1.41202344413065565389099799193522938940555694941814248720396992181634936656575443446279161765815202964203385395114141986076215311942510589231452126844 +/- 1.40e-150]",
+      "A_rational_cotangent_expression": "[0.771134555593915042316360315610798108124828332833366624194729588320092959931351790159266160168968359615663000786413516519387785395193818742864053591351 +/- 3.89e-151]",
+      "Lambda_from_BM_cusp": "[6059.62302439747699165843895962445248576548890361960669460145757725717038077478544739614665778379946871489067003358600303509612787490415801764712499511 +/- 4.24e-147]",
+      "Lambda_saved": "[6059.62302439747699165843895962445248576548890361960669460145757725717038077478544739614665778379946871489067003358600303509612787490415801764712499511 +/- 4.24e-147]",
+      "log10Y": "[2631.66084190971817946562553306432835392277549131419323244241707709381119228804716429886984948102202341093643119587468934528372119851002290279636347308 +/- 2.92e-147]"
+    }
+  ],
+  "assertions": {
+    "unimodular_plus_parent": 17,
+    "digamma_pairing_phi1_positive_sign": 17,
+    "exact_shifted_constant_matches_parent": 17,
+    "physical_leading_coefficient_square_is_one": 17,
+    "literal_saved_parent_same_T_and_Lambda": 1,
+    "large_actual_shift": 1
+  },
+  "total_assertions": 70
+}

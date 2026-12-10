@@ -1,0 +1,31 @@
+{
+  "scope": "exact finite dictionary controls for cited BBLS77; no infinite theorem or Lean verification",
+  "program_sha256": "032450e441c8d8c6ea8367942ed073114ad294a4285abaa7cd41262c7e96d3b1",
+  "source": "https://arxiv.org/pdf/math/0306251v1",
+  "source_sha256": "4c786619a6d2a81b1de6808f489a8a4f8c85de42d4a50d5c20f58f4a518fd9f9",
+  "source_locator": "printed p35 Proposition77, overbar p is the modular inverse",
+  "dual_phase": "bar_b=d-2; bar_b/d+1/(d^2*t)=x+1",
+  "terminal_coefficient": "D^3*(d*t)^3=1",
+  "Delta_uniform_difference_bound": "M=zeta(2)/4=pi^2/24",
+  "absolute_kernel_integral": "29*t^3/54",
+  "unscaled_remainder_bound": "abs(R_Delta)<=7*pi^2*d^3*t^3/81",
+  "physical_remainder_bound": "[0.8529287754027840781708819382609019499653814302553769677147338967103742439127708234692890595806156250 +/- 2.76e-101]",
+  "exact_source_transport": "-D^3*R_Delta=-Phi(x)+6*U^3*integral_x^infty Phi(s)/(s+2/d)^4 ds-2*U^2*integral_x^infty Phi(s)/(s+2/d)^3 ds, U=x+2/d",
+  "complete_Green_transport_proved": false,
+  "root_existence_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "assertions": {
+    "actual_dual_numerator_is_inverse": 17,
+    "literal_rational_argument_increment": 68,
+    "full_source_phase_is_original_x_mod_one": 68,
+    "physical_terminal_coefficient_is_one": 68,
+    "signed_reciprocal_weight_exact": 68,
+    "dual_baseline_constant_cancels": 68,
+    "absolute_kernel_integral": 3,
+    "complete_terminal_plus_integral_budget": 1,
+    "physical_uniform_remainder_constant_below_one": 1,
+    "literal_huge_anchor_same_source_phase": 1
+  },
+  "total_assertions": 363
+}
