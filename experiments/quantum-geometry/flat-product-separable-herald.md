@@ -714,6 +714,225 @@ fraction below \(99/100\) when failures are kept first, and one when
 passes are kept first. A state-changing filter before analysis needs a
 verified joint readout law or calibration for the filtered experiment.
 
+### Rank-two retention at the joint calibration budgets
+
+Keep the same source, complete first submeasurement, matched public
+signs, physical qubit bases and aligned dilation environments. Require
+rank two for each \(F_s\), and use the bounds
+\[
+ \delta=1/100,\qquad a_s,b_s\le\tau=1/8000,\qquad \eta=1/10000 .
+\]
+For every flag on the original completed readout law satisfying
+\(r=\Pr(R\mid H)\ge270543/500000\), the retained conditional pass
+probability is strictly greater than \(99/100\).
+
+Suppress the sign in the reference estimates. Let \(P_j\) project onto
+the normalized eigenvectors \(u_j\) of \(E\), with eigenvalues
+\(\lambda_1=1/2,\lambda_2=2/9\), and \(Q=I-P_1-P_2\).
+The support-label nonsinglet mass is at most
+\((299/450)\delta^2\) by the square-root identity and support-row
+estimate above. The kernel labels contribute
+\(\operatorname{tr}(N SQS)\), with \(S=\sqrt F\). Those environment
+labels are orthogonal to the support label.
+
+Write \(P_F\) for the range projection and \(F^+\) for the
+Moore–Penrose inverse. Since \(QF=Q(F-E)\), we have
+\(FQF\preceq\delta^2 P_F\) because the left-hand side is supported on
+\(P_F\) and has norm at most \(\delta^2\). Conjugating by
+\((F^+)^{1/2}\) gives \(SQS\preceq\delta^2 F^+\).
+For the two positive eigenpairs \((\mu_j,v_j)\) of \(F\),
+Weyl's inequality gives \(\mu_1\ge49/100,\mu_2\ge191/900\).
+The identity
+\[
+ (\mu_j I-E)(I-P_j)v_j=(I-P_j)(F-E)v_j
+\]
+and the separation of \(\mu_j\) from the other nominal eigenvalues
+give \(\|(I-P_j)v_j\|\le\epsilon_j\), where
+\(\epsilon_1=9/241,\epsilon_2=9/191\). The lower
+bounds for these separations are \(241/900\) and \(191/900\).
+
+The displayed signed-table marginal \(N\) satisfies
+\(Nu_1=(2/225)u_1\), \(\langle u_2,Nu_2\rangle=9/225\) and
+\(\|(I-P_2)Nu_2\|=9/(225\sqrt2)<29/1000\). Decompose each
+unit \(v_j\) along \(u_j\) and its orthogonal complement, using
+\(N\preceq21I/225\). This gives
+\[
+ \begin{aligned}
+ n_1&=(2+19\epsilon_1^2)/225,\\
+ n_2&=9/225+2(29/1000)\epsilon_2+(12/225)\epsilon_2^2,\\
+ \langle v_j,Nv_j\rangle&\le n_j .
+ \end{aligned}
+\]
+Consequently the reference nonsinglet mass on each sign is at most
+\[
+ W=\frac{299}{450}\delta^2+
+ \delta^2\left(\frac{n_1}{49/100}+\frac{n_2}{191/900}\right)
+ =\frac{2631713747652497}{29745517292998500000}.
+\]
+
+A sharper lower bound for the original acceptance uses the positive
+kernel compression of \(C\). In the orthonormal basis containing
+\(u_1,u_2,e_3\), the operator \(225(C-QCQ)\) has scalar \(4\) on
+\(u_1\), the block
+\(\begin{pmatrix}9&-9/\sqrt2\\-9/\sqrt2&0\end{pmatrix}\)
+on \(u_2,e_3\), and zero on the remaining directions. Its trace norm
+is \(4+9\sqrt3\). Since \(QE=0\), \(QFQ\succeq0\), and \(C\succeq0\),
+\[
+ p_s^F=\operatorname{tr}(FC)\ge
+ \frac{4-\delta(4+9\sqrt3)}{225}.
+\]
+Indeed \(\operatorname{tr}((F-E)QCQ)=\operatorname{tr}(QFQ C)\ge0\),
+and trace duality bounds the remaining change from
+\(\operatorname{tr}(EC)=4/225\).
+
+The rank-two eigenvalue upper bounds give
+\(q_s=\operatorname{tr}(F_s)/5\le13/90+2\delta/5<(193/500)^2\).
+Alice's isometry on the actual support preserves the accepting norm.
+Bob's map perturbation changes that norm by at most
+\(\tau\sqrt{q_s}\). Thus the actual sign acceptance satisfies
+\[
+ p'_s>p_*=
+ \left[\sqrt{\frac{4-(4+9\sqrt3)/100}{225}}
+       -\frac{193}{4000000}\right]^2>0.
+\]
+The quantity inside the square is positive. The product-map expansion
+above bounds the norm of the difference of the two purified output
+vectors by \(\tau(\sqrt{p_s^F}+\sqrt{q_s})\). The bound
+\(p_s^F\le4/225+(13/45)\delta<(18/125)^2\)
+makes this change strictly smaller than
+\(d=53/800000\). Project onto the nonsinglet sector to obtain
+\(p'_s-f'_s<(\sqrt W+d)^2\). Sum over the two signs and use the
+complete analyzer effect inequality \(|m'-f'|\le\eta p'\).
+With \(n'=\operatorname{tr}((I-M)\sigma')\), the original pooled
+readout satisfies \(p'=m'+n'\) and
+\[
+ 1-u=\frac{n'}{p'}<
+ \eta+\frac{(\sqrt W+d)^2}{p_*}=\frac{r_*}{100}.
+\]
+Outward rational square-root bounds in the replay certify
+\[
+ \frac{541085}{1000000}<r_*<\frac{270543}{500000}.
+\]
+For \(r\ge r_*\) the retained failure fraction is at most
+\((1-u)/r<1/100\), including when \(r=r_*\).
+For the rational upper enclosure \(r_{\rm hi}\) of \(r_*\) in the replay,
+the reserve at \(r_0=270543/500000\) is at least
+\((r_0-r_{\rm hi})/(100r_0)>1/200000000\) above the target pass fraction. This uses
+the worst selection on the entire pooled original law, including
+selection correlated with the sign and analyzer outcome.
+
+### A calibrated instrument and a sharp flag on its law
+
+Retain the same physical budgets. Use the raw norm-\(\sqrt2\) vectors
+\[
+ u_0=e_0+i e_1,\quad q=e_0-i e_1,\quad
+ v_s=i e_2+s e_4,\quad
+ k_s=\frac{17}{19}(i e_2-s e_4)-\frac{12}{19}e_3 .
+\]
+For each sign these four vectors are mutually orthogonal. For
+\(t_0=1/100,t_1=9/400\) define rational rotations
+\(c_j=(1-t_j^2)/(1+t_j^2)\), \(h_j=2t_j/(1+t_j^2)\).
+Set \(a=c_0u_0+h_0q\), \(b_s=c_1v_s+h_1k_s\), and
+\[
+ F_s=aa^\dagger/4+b_s b_s^\dagger/9,\quad
+ V'_s=V_s,\quad T_s=B_s^\dagger,\quad M=(1-\eta)P_- .
+\]
+Each \(F_s\) has eigenvalues \(1/2,2/9,0,0,0\).
+The first tilted line is shared on both signs and lives in the first
+two coordinates. Its summed effect is a projection. The other two
+lines lie in the last three coordinates and their summed effect is
+at most \(4I/9\) there. Hence the positive abort exists.
+The norm of a difference of rank-one projections in a two-plane
+is the sine of the angle between the lines, by its two eigenvalues.
+The two orthogonal blocks of \(F_s-E_s\) have norms
+\(h_0/2=100/10001\) and \(2h_1/9=1600/160081\), both below
+\(1/100\). The map errors are zero. The analyzer has eigenvalues
+\(1-\eta,0,0,0\), and its complementary effect has eigenvalues
+\(\eta,1,1,1\). In particular both effects are positive and
+\(\|M-P_-\|_{\rm op}=\eta\).
+
+Under the prescribed square-root instrument and fixed decoder,
+the adjoint columns in Alice's support label are
+\((c_0a/2,c_1b_s/3)\). Use \(q/\sqrt2,k_s/\sqrt2\) as the first
+two kernel basis vectors. Their reset labels have adjoint columns
+\((h_0a/2,0)\) and \((h_1b_s/3,0)\), and the third kernel label
+vanishes. The sum over kernel labels is basis invariant.
+Bob's adjoints are the columns of \(\sqrt2 K A_s\). The replay
+forms the three signed-product Grams on each sign, adds them with
+the source normalization, and computes \(p'_s,f'_s,m'_s,n'_s\).
+It independently checks \(p'_s=\operatorname{tr}(F_s C_s)\) and
+the complete effects \(M,I-M\).
+
+Both signs have the same original readout masses. The exact pooled
+probabilities per original input are
+\[
+ \begin{aligned}
+ p'&=\frac{7524161312437903949768}{208188219890886729417225},\\
+ m'&=\frac{26678762296949761581690785225257391}
+               {740974449137386494613234191446281250},\\
+ n'&=\frac{908145859516023876691184207493481}
+               {6668770042236478451519107723016531250},
+ \qquad m'+n'=p'.
+ \end{aligned}
+\]
+Define
+\[
+ r_w=100n'/p'=
+ \frac{908145859516023876691184207493481}
+      {2410170065320638781119082512348100}.
+\]
+Here \(376797/10^6<r_w<376798/10^6\). On a completed \(H\)
+trial keep every failure, and retain each pass with probability
+\[
+ \alpha=\frac{99 n'}{m'}=
+ \frac{908145859516023876691184207493481}
+      {2425342026995432871062798656841581}.
+\]
+On trials outside \(H\), set \(R=0\). Conditional on \(H\), the
+four cells for (pass retained, pass discarded, fail retained, fail
+discarded) on each of the two signs are
+\((99n',m'-99n',n',0)/(2p')\). They are nonnegative and their row
+sums reproduce the original sign-resolved analyzer probabilities.
+Their total over signs is one. Per input, Alice aborts with
+probability \(32/45\) and each matched Bob rejection has mass
+\(13/90-p'/2\). Thus the flag extends a normalized complete
+experiment. It gives \(\Pr(R\mid H)=r_w\), with equal retention
+by sign, and \(\Pr(Y=+\mid H,R)=99/100\).
+At \(r=3/8<r_w\) the same failure-first construction yields
+a fraction strictly below \(99/100\).
+
+For any fixed original law with pass fraction \(u\), put
+\(x=\Pr(Y=+,R\mid H)\). The four cells are
+\(x,u-x,r-x,1-u-r+x\). Their nonnegativity is equivalent to
+\(\max(0,r+u-1)\le x\le\min(u,r)\). Thinning by the pooled outcome
+class realizes either endpoint while preserving the sign-resolved
+marginal. Dividing by \(r>0\) yields the sharp fixed-law interval.
+In particular
+every flag at retention \(r>0\) gives a strict \(99/100\) floor
+exactly when \(r>100(1-u)\). If separate sign retention rates
+\(r_s\) are prescribed, with \(\pi_s=\Pr(s\mid H)\) and
+\(u_s=\Pr(Y=+\mid H,s)\), the attainable interval has lower
+and upper numerators
+\(\sum_s\pi_s\max(0,r_s+u_s-1)\) and
+\(\sum_s\pi_s\min(r_s,u_s)\), each divided by
+\(\sum_s\pi_s r_s>0\). The conditional law given each sign
+supplies both attaining rules.
+
+For the uniform physical problem let
+\(r_{\rm unif}=\sup_{\rm calibrated\ instruments}100(1-u)\)
+under the stated budgets. We have \(r_w\le r_{\rm unif}\le r_*\),
+and the sufficient theorem holds at \(r_*\) as well.
+The exact value of \(r_{\rm unif}\) remains open. For \(r>r_{\rm unif}\)
+the strict floor holds uniformly, and for \(r<r_{\rm unif}\) some
+calibrated law admits a failing flag. Strictness at \(r=r_{\rm unif}\)
+depends on attainment of the supremum. At the lower obstruction \(r_w\)
+the strict floor already fails. The attained sharpness is for the
+displayed instrument's completed law. The uniform bound concerns
+population analyzer outcomes with a flag on the same law.
+State-changing filters require their own verified readout law,
+and retained-state fidelity requires additional quantum-output
+premises.
+
 ## Exact replay
 
 ~~~sh
@@ -730,3 +949,6 @@ analyzer outcomes in an exact two-sign fixture with unequal branch
 acceptance probabilities.
 The joint calibration check verifies the larger rank-two map budget,
 the complete analyzer denominator and the retention examples.
+The rank-two retention check certifies the sharpened radical bound,
+the strict reserve at the rational cutoff, and the attaining physical
+fixed-law flag with both analyzer effects and all abort probabilities.
