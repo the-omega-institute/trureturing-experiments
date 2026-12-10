@@ -298,3 +298,148 @@ node --max-old-space-size=384 "$replay/flat-product-phase-censored-bellman.js" 1
 node --max-old-space-size=128 "$replay/flat-product-phase-censored-bellman.js" 2 1 1 2 8 > "$out/small.jsonl"
 python3 -B "$replay/flat-product-phase-censored-audit.py" "$out/full.jsonl" "$out/upper.jsonl" "$out/small.jsonl"
 ~~~
+
+## Conditional total variation of the raw labels
+
+Keep the same 16 fixtures, 25 settings, full label histories and hard
+budget. For each fixed true fixture, let the label law on a shot be
+within total variation \(\epsilon\) of the nominal law for the chosen
+setting, conditional on the past. The readout kernel may depend on the
+state and the full history. Risk is unconditional worst-state error,
+maximized over these kernels. The minimum hard budget is
+\[
+ \begin{cases}
+ 279 & 0\le\epsilon\le 47.30\ {\rm ppm},\\
+ 280 & 54.74\le\epsilon\le 104.49\ {\rm ppm}.
+ \end{cases}
+\]
+One ppm is \(10^{-6}\) in total variation. Between 47.30 and 54.74
+ppm, the feasible minimum is either 279 or 280. The recorded stable
+settings and exact weights describe calibration of this measurement
+model.
+
+### A policy with a uniform history-dependent error bound
+
+Use the five signed scores \((x,y,b,a,z)\), with caps
+\((10,10,9,9,11)\). Ignore the \(c\) score. At a rectangle that
+has reached its cap ignore later hits. For each horizon use the
+nominal Bellman action maximizing the expected absolute posterior
+class margin. Sort the magnitude pairs \((|x|,|b|),(|y|,|a|)\);
+keep their four-sign parity when all four are nonzero and the
+magnitude of \(z\). This is the quotient by the model's sign
+flips and the simultaneous companion exchange. In case of a
+tie choose the first setting in order shared, \(b\), \(a\), idle,
+\(z\), and undo a strict pair swap to act. The idle action ignores
+all labels. The terminal decision uses the sign of the nominal
+posterior class mean in physical score coordinates, with a fair
+draw at zero.
+
+The replay constructs these actions with exact integers. With
+likelihood weights \(L_f\) as above, the integer terminal value
+is \(|\sum_f\kappa_f L_f|\). A stay contributes
+\(125-20k\) times the value at the same score when \(k\) rectangles
+are active. The integer likelihood cancellation gives continuation
+coefficients 2 for an outward hit and 42 for an inward hit. Both
+directions at score zero are outward.
+
+For the robust evaluation orient all scores by the true signs.
+The nominal action is invariant under this translation, which
+also transforms the class and decision by the same sign. At a
+fixed state let \(v\) be the continuation loss on the raw label
+outcomes. The greatest conditional expectation over the TV ball is
+\[
+ \mathbb E_{\rm nominal}v+\epsilon(\max v-\min v).
+\]
+The upper bound follows from the variation of \(v\). To attain it,
+shift \(\epsilon\) from a minimizing raw label to a maximizing
+one. Every nominal fine label has mass at least \(3/125\), greater
+than the radii used here, and the recipient has room for the added
+mass. The exact supremum therefore depends on the history only
+through the oriented scores and the remaining horizon. This gives
+the same robust risk at every fixture. Rounding the recurrence
+up on a grid of \(10^{-10}\) bounds the risk from above. The
+overestimate is at most one grid unit per shot by contraction in
+the sup norm.
+
+At 279 and \(\epsilon=4730/10^8\) the integer upper risk is
+\(499999655/10^{10}\). At 280 and \(\epsilon=10449/10^8\) it is
+\(499999725/10^{10}\). Risk is nondecreasing in the permitted
+radius. The nominal exclusion of 278 also applies to every radius,
+since the nominal kernel is admissible.
+
+### An admissible channel excluding 279
+
+At a setting with \(k>0\) active nominal rectangles, replace the
+label by a fresh uniform fine label with probability \(125\epsilon/(4k)\).
+Leave the other settings nominal. This channel is common to all
+fixtures and has raw conditional TV exactly \(\epsilon\) on active
+settings. The uniform replacement flag is hidden. Both nominal
+marginals are uniform, so a fresh independent uniform Alice port
+has the same conditional replacement law.
+
+First take the reference radius \(56\) ppm. Run the six-score
+recurrence with every cap equal to 15. Each rectangle retains mass
+20 over 125, so the censored refinement applies. The hit weights
+in denominator \(4{,}000{,}000\) are \(2H,2L\), with
+\(H=224000-56r,\ L=320000-H\), where \(r=1\) for an edge in the
+shared setting and \(r=2\) for a singleton. At grid size \(Q=2^{27}\),
+two directional floors in one rectangle lose at most \(37/25\)
+grid units since \(4Q/25\) has fractional part \(12/25\).
+Including at most two active rectangles, the terminal rounding and
+one floor per layer gives reliability error at most
+\((1+279(99/25))/Q\). The recorded integer reliability is 120789092
+and the censored prior-risk lower bound is
+\(167844127/3355443200\).
+
+To refine censored zeroes to raw labels, substitute the frozen
+score sign in the hidden rectangle. The total mass on zero is
+independent of this substitution. The simulation can differ only
+after a wrong freeze and a further visit to that edge. For a queried
+wrong-frozen edge, the mismatch probability is \(2(H-L)/4{,}000{,}000\).
+The replay bounds the aggregate mismatch by allowing each edge its
+own query decisions and charging for each query. A nonnegative
+price at each shot is split as half to each shared edge or all to
+one singleton. Subtract these charges in the single-edge Bellman
+recurrence, then add back the sum of prices. That yields a bound
+for any original adaptive policy since every shot pays at most one
+whole price. The risk lower bound after subtraction is greater than
+\(0.050012286972369\) at the reference radius.
+
+For the target radius \(54.74\) ppm, compare likelihoods to the
+reference on complete histories. On a \(k\)-rectangle setting the
+single-shot likelihood factor takes three values
+\(1-\Delta/A_k,\ 1+\Delta/B_k,\ 1\), where \(\Delta\) is the radius
+difference and \(A_k,B_k\) are the target agreeing and disagreeing
+masses. Each side of 1 has expected deviation \(\Delta\). The
+singleton values bound the interval for any setting and dominate
+the factor in convex order by the two secants through 1. The idle
+factor is 1. Applying the conditional convex bounds successively
+gives dominance by the product of 279 independent singleton
+factors, even when settings depend on every preceding label.
+
+If the target error is \(R\), then for any cutoff \(u>0\) the
+reference error is at most
+\(\mathbb E[(L-u)_+]+u R\), where \(L\) is the singleton product.
+Indeed the indicator of error is at most one, and the positive-part
+expectation for an adaptive transcript is bounded by the convex
+comparison. The replay uses the cutoff at 27 agreeing and 19
+disagreeing singleton outcomes. Exact multinomial arithmetic
+then puts the target prior risk above \(1/20+2585/10^{11}\).
+Worst-state risk is at least the prior average. Ignoring extra
+shots extends the exclusion to earlier caps, and larger radii
+admit the same channel.
+
+Run the nominal replay above to verify exclusion through 278.
+The following commands verify the robust controller and the
+reference and transferred adverse bounds. The C++ build uses
+OpenSSL BIGNUM for nominal integer action selection. The adverse
+Node recurrence uses 28,808,176 states.
+
+~~~sh
+replay=experiments/quantum-geometry/replay
+out=$(mktemp -d)
+g++ -O3 -std=c++17 -Wall -Wextra -Werror "$replay/flat-product-phase-robust-policy.cpp" -o "$out/robust" -lcrypto
+"$out/robust" 4730 10449
+node --max-old-space-size=512 "$replay/flat-product-phase-censored-bellman.js" --adverse-56 15 15 15 15 279 > "$out/adverse.jsonl"
+python3 -B "$replay/flat-product-phase-robust-adverse.py" "$out/adverse.jsonl"
+~~~

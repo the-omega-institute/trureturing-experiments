@@ -1,10 +1,15 @@
 'use strict'
 const assert = require('node:assert/strict')
 const { createHash } = require('node:crypto')
-// Integer quantization. Every Number operation in the update is exact
-// under the 2^52 absolute bound on sums of weighted signed differences.
-const SCALE = 2 ** 26
+// Total hit probability is at most 8/25. Weighted differences are exact
+// Numbers even at grid size 2^27, since (8/25)*2^54 is below 2^53.
+const adverseReadout = process.argv[2] === '--adverse-56'
+const SCALE = 2 ** (adverseReadout ? 27 : 26)
 const S = BigInt(SCALE)
+const ppm = adverseReadout ? 56n : 0n
+const normalizer = 4000000n
+const high = [1n, 1n, 2n, 2n, 2n, 2n].map(k => 224000n - k * ppm)
+const low = high.map(w => 320000n - w)
 const FLIPS = Array.from({length: 8}, (_, h) => {
   const x = h & 1, y = (h >> 1) & 1, c = h >> 2
   return x | (y << 1) | ((x ^ c) << 2) | ((y ^ c) << 3) | (c << 4)
@@ -23,7 +28,7 @@ function geometry(caps) {
   const [shared, , companion, , bridge] = caps
   const nPairs = (shared + 1) * (companion + 1)
   const dimensions = nPairs * nPairs * (bridge + 1)
-  assert(dimensions <= 1_000_000)
+  assert(dimensions <= (adverseReadout ? 1_100_000 : 1_000_000))
   const ids = new Uint32Array(32 * dimensions)
   ids.fill(0xffffffff)
   const mag = [], masks = []
@@ -58,17 +63,18 @@ function geometry(caps) {
     }
   }
   const N = mag.length, K = caps[5]+1
-  assert(N * K <= 24_000_000, `state budget: ${N*K}`)
+  assert(N * K <= (adverseReadout ? 30_000_000 : 24_000_000), `state budget: ${N*K}`)
   const target = Array.from({length: 10}, () => new Uint32Array(N))
   const weight = Array.from({length: 10}, () => new Uint32Array(N))
   const terminal = new Uint32Array(N*K)
   const maxCap = Math.max(...caps)
-  const p7 = Array.from({length: maxCap+1}, (_,j) => 7n ** BigInt(j))
-  const p3 = Array.from({length: maxCap+1}, (_,j) => 3n ** BigInt(j))
+  const pHigh = high.map(w => Array.from({length: maxCap+1}, (_,j) => w ** BigInt(j)))
+  const pLow = low.map(w => Array.from({length: maxCap+1}, (_,j) => w ** BigInt(j)))
+  const zHighPowers = pHigh[5], zLowPowers = pLow[5]
   const zPos = new Uint32Array(K), zNeg = new Uint32Array(K)
   for (let z=0; z<K-1; z++) {
-    zPos[z] = Number(S*(14n*p7[z]+6n*p3[z])/(125n*(p7[z]+p3[z])))
-    zNeg[z] = Number(S*(6n*p7[z]+14n*p3[z])/(125n*(p7[z]+p3[z])))
+    zPos[z] = Number(S*(2n*high[5]*zHighPowers[z]+2n*low[5]*zLowPowers[z])/(normalizer*(zHighPowers[z]+zLowPowers[z])))
+    zNeg[z] = Number(S*(2n*low[5]*zHighPowers[z]+2n*high[5]*zLowPowers[z])/(normalizer*(zHighPowers[z]+zLowPowers[z])))
   }
   for (let i = 0; i < N; i++) {
     const m = mag[i], mask = masks[i]
@@ -78,7 +84,7 @@ function geometry(caps) {
     for (let h = 0; h < 8; h++) {
       let l = 1n
       for (let e = 0; e < 5; e++) {
-        l *= ((FLIPS[h] ^ mask) & (1 << e) ? p3 : p7)[m[e]]
+        l *= ((FLIPS[h] ^ mask) & (1 << e) ? pLow[e] : pHigh[e])[m[e]]
       }
       mass += l
       category += CLASS[h] * l
@@ -87,7 +93,7 @@ function geometry(caps) {
     if (category < 0n) category = -category
     for (let z=0; z<K; z++) {
       terminal[i*K+z] = Number(
-        S*category*(p7[z]-p3[z])/(mass*(p7[z]+p3[z])))
+        S*category*(zHighPowers[z]-zLowPowers[z])/(mass*(zHighPowers[z]+zLowPowers[z])))
     }
     for (let e = 0; e < 5; e++) {
       const bit = 1 << e
@@ -102,7 +108,7 @@ function geometry(caps) {
         assert(nextId < N)
         target[k][i] = nextId*K
         const agree = s ? mass-plus[e] : plus[e]
-        weight[k][i] = Number(S*(6n*mass+8n*agree)/(125n*mass))
+        weight[k][i] = Number(S*(2n*low[e]*mass+2n*(high[e]-low[e])*agree)/(normalizer*mass))
       }
     }
   }
@@ -149,7 +155,7 @@ function solve(caps, horizon) {
     }
   }
 }
-const args = process.argv.slice(2).map(Number)
+const args = process.argv.slice(adverseReadout ? 3 : 2).map(Number)
 assert(args.length === 5 && args.every(Number.isSafeInteger))
 const [shared,companion,c,z,horizon] = args
 assert(shared>=1 && companion>=1 && c>=0 && z>=1 && horizon>=1 && horizon<=279)
