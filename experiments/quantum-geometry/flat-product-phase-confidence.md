@@ -376,6 +376,73 @@ exceeds the optimal 503-copy fixed reliability \(r(r+d)^2\) by
 \(rd(r-d)>0\). The optimal budget among all adaptive policies
 remains open.
 
+## A 407-copy policy
+
+With the same nominal triangle model, use a pilot with counts
+\(115,116,116\) and a continuation of 60 copies. The continuation
+allocation may depend on the pilot and is fixed before its outcomes
+are observed. The worst-state error of the rule below lies strictly
+between \(4985471722855442/10^{17}\) and
+\(4985471722855443/10^{17}\).
+
+Let \(w_n(s)\) be the coefficient at score \(s\) for the integer walk
+with weights \(6,105,14\) at increments \(-1,0,1\).
+Set \(h=60\). For each pilot count \(n\), cap the magnitude of its
+pilot sum at \(h\), giving a bin \(t=\min(|S|,h)\).
+For \(k\le h\), define an integer \(B(n,k,t)\).
+At \(t=0\) take
+\[
+ B(n,k,0)=\frac{w_n(0)}2\sum_x |w_k(x)-w_k(-x)|.
+\]
+For \(0<t<h\) take
+\[
+ B(n,k,t)=\sum_x |w_n(t)w_k(x)-w_n(-t)w_k(-x)|.
+\]
+For \(t=h\) take
+\[
+ B(n,k,h)=125^k\sum_{s\ge h}\bigl(w_n(s)-w_n(-s)\bigr).
+\]
+Under the fair prior on an edge sign, \(B(n,k,t)/125^{n+k}\)
+is the expected absolute posterior mean on bin \(t\), integrated
+over pilot and continuation outcomes. At zero there is one pilot
+score, producing the factor \(1/2\). Otherwise the two opposite
+scores contribute equally. In the last bin, the continuation can
+at most bring a pilot total to zero. The posterior mean cannot
+change sign, so its expected magnitude is the pilot magnitude.
+
+For observed bins \(t_0,t_1,t_2\), choose the lexicographically first
+allocation maximizing
+\(\prod_i B(n_i,k_i,t_i)\) over \(k_i\ge0\) with \(\sum_i k_i=h\).
+The pilot-bin probabilities are independent of the chosen allocation.
+In the last bin the conditional gain is identically one for each
+actual pilot score, so aggregating those scores changes neither
+which comparisons determine the optimum nor the final reliability.
+The likelihood still factors on each realized path. Given the
+pilot, the three posterior signs are independent and the
+continuation observations factor by edge. The final classifier
+therefore uses the three total sum signs and a fair draw at ties.
+The rule is invariant under negating pilot signs because it uses
+only the absolute score bins. As in the two-copy continuation,
+the risk is equal across the 16 states and is the minimax risk
+for the stated pilot and continuation menu.
+
+Sum these maximum integer products over all triples of pilot bins
+to obtain \(V\), with reliability \(V/125^{407}\). The replay
+groups the last two allocations by their total and uses symmetry of
+their pilot counts to halve the pairs of bins. The same calculation
+certifies the intermediate policies in the table. All counts include
+every pilot and continuation copy.
+
+| Pilot counts | Continuation copies | Total copies | Worst-state error, rounded |
+| --- | ---: | ---: | ---: |
+| \(164,165,165\) | 3 | 497 | \(0.04994405\) |
+| \(158,158,158\) | 10 | 484 | \(0.04977019\) |
+| \(115,116,116\) | 60 | 407 | \(0.04985472\) |
+
+The best achievable budget over all adaptive strategies remains
+open. This calculation uses the nominal conditional law of a
+fresh copy at each chosen setting.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
