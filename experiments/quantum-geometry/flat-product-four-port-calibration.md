@@ -351,6 +351,79 @@ has a positive definite PPT fixture saturating all its port widths
 and attaining even energy \(136M^2\). The improved estimate above
 uses the signed arrangement of the traded mask.
 
+## Sharp energies for the traded mask
+
+For the same fixed 48-port arrangement, the sharp even Frobenius
+energy is \(123M^2\) and the sharp readout energy is \(129M^2\).
+The two maxima can occur at different PPT states. These bounds
+give the sufficient probability width \(m\le1/50826\).
+
+For \(M>0\) put \(W=V/M\). Fix a Bob pair \(b=(j,\ell)\) and
+sign \(t\). For the Alice pair \(a=(i,k)\) write \(p_a,q_a\)
+for the normalized deviations \(y/M\) at Alice signs \(+,-\),
+respectively. The four-port formula gives
+\[
+ p_a+q_a=r_i+r_k,\qquad
+ r_i=(W_{ij,ij}+W_{i\ell,i\ell})/2+tW_{ij,i\ell}.
+\]
+In this block impose these equalities and the two widths
+\(|p_a|\le h_a,\ |q_a|\le k_a\), where each width is 1 or \(1/2\).
+The block is bounded because the ten pair sums determine the
+five \(r_i\)'s. For readout energy sum \(p_a^2+q_a^2\).
+For the even energy sum
+\(\sum_i r_i^2+\tfrac12\sum_a(p_a-q_a)^2\) in each block.
+Summing the latter over both Bob signs and all Bob pairs gives
+an upper bound on \(\|W\|_{\rm F}^2\). In fact, writing \(D\) for
+the reshaped diagonal and \(A\) for the matrix of Alice-only
+entries \(A_{a,j}=W_{ij,kj}\), the excess is
+\[
+ \tfrac12(\|D\|_{\rm F}^2+\|D\mathbf1\|^2)
+       +\|A\|_{\rm F}^2+\|A\mathbf1\|^2.
+\]
+This follows from the identity for five pair sums above after
+adding the \(t=+,-\) contributions. The Bob-only and
+both-index-changing entries have exactly their Frobenius weights.
+
+Both objectives are convex, so maximize them at vertices of
+the block polytope. At least one of \(p_a,q_a\) must be an
+endpoint on every edge, since moving their difference would
+otherwise give a feasible segment through the point. The
+incidence rows of edges with both values at endpoints must
+span the five \(r_i\)'s. Otherwise perturb \(r\) in their
+common nullspace, retaining an active endpoint on each
+remaining edge. For each of the 162 invertible five-row
+incidence matrices, the replay enumerates the possible sums
+of two signed endpoints and solves for \(r\). It checks the
+remaining boxes. At any fixed \(r\), an endpoint maximizing
+\(|p_a-q_a|\) maximizes both local objectives, because the sum
+\(p_a+q_a\) is already fixed. This computes both block maxima
+using only integer comparisons after scaling by eight.
+
+Each Bob pair has the same widths at both Bob signs. A maximizing
+block is realized at \(t=+\) by setting the Bob-only entries to
+\(r_i\), the symmetric opposite-corner entries to
+\((p_a-q_a)/2\), and the diagonal and Alice-only entries to
+zero. Its \(t=-\) readouts are the negatives of those at plus.
+The constructions for distinct Bob pairs use disjoint entries,
+so they give simultaneous witnesses with no excess over
+Frobenius energy. Summing the ten pairs gives 129 and 123.
+The replay constructs both optimizing matrices and verifies all
+400 ports of their strictly positive partial-transpose-invariant
+Grams at \(m=1/50826\).
+
+Reuse the centered shift \(\lambda=49/200\) and residual bound
+\(84878083/300000000\) with the new readout energy 129.
+For \(K=824633/100000\) the positive difference
+\(K-9\lambda\) has square greater than \(129\) times that bound.
+Thus \(\|X\|_{\rm op}\le1+KM\), and flat rescaling gives
+\[
+ 625\operatorname{tr}(\rho^2)
+ < 25+123M^2+(5951613/250000)(1+KM)^2.
+\]
+The right side increases in \(M\ge0\) and is strictly below
+49 at \(M=25/50826\). At \(M=0\) the port frame forces \(V=0\)
+and the flat bound applies directly.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
