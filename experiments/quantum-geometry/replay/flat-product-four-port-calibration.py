@@ -1,6 +1,7 @@
 """Exact checks of real projective outcome and purity certificates."""
 from collections import Counter
 from fractions import Fraction as Q
+from functools import lru_cache
 from itertools import combinations, product
 
 D = 5
@@ -586,6 +587,108 @@ def check_traded_masked_threshold():
         assert frobenius_even_squared(even) == even_energy*raw_width**2
         assert sum(value**2 for row in gram for value in row)/N**2 == purity < Q(49, 625)
     print("48 traded ports pass 22 matching relations and both full endpoint fixtures.")
+    return mask
+
+
+
+def check_sharp_traded_energies(mask, settings):
+    bases = []
+    for basis in combinations(PAIRS, 5):
+        matrix = [[Q(i in edge) for i in range(D)] + [Q(row == i) for i in range(D)]
+                  for row, edge in enumerate(basis)]
+        for i in range(D):
+            pivot = next((r for r in range(i, D) if matrix[r][i]), None)
+            if pivot is None:
+                break
+            matrix[i], matrix[pivot] = matrix[pivot], matrix[i]
+            scale = matrix[i][i]
+            matrix[i] = [value/scale for value in matrix[i]]
+            for r in range(D):
+                if r != i:
+                    scale = matrix[r][i]
+                    matrix[r] = [a - scale*b
+                                 for a, b in zip(matrix[r], matrix[i], strict=True)]
+        else:
+            doubled = tuple(tuple(2*value for value in row[D:]) for row in matrix)
+            assert all(value.denominator == 1 for row in doubled for value in row)
+            bases.append((basis, tuple(tuple(map(int, row)) for row in doubled)))
+    assert len(bases) == 162
+
+    @lru_cache
+    def optimum(widths):
+        # The readouts p,q and the row values r are scaled by eight.
+        levels = {edge: {s*h + t*k for s, t in product(SIGNS, repeat=2)}
+                  for edge, (h, k) in zip(PAIRS, widths, strict=True)}
+        maxima = [-1, -1]
+        witnesses = [None, None]
+        for basis, inverse in bases:
+            for right in product(*(levels[edge] for edge in basis)):
+                if next((value for value in right if value), 0) < 0:
+                    continue
+                twice_r = [sum(x*y for x, y in zip(row, right, strict=True))
+                           for row in inverse]
+                assert all(value % 2 == 0 for value in twice_r)
+                r = tuple(value//2 for value in twice_r)
+                sums = [r[i] + r[k] for i, k in PAIRS]
+                bounds = [(max(-h, total-k), min(h, total+k))
+                          for total, (h, k) in zip(sums, widths, strict=True)]
+                if any(lo > hi for lo, hi in bounds):
+                    continue
+                p = [max((lo, hi), key=lambda x: abs(2*x-total))
+                     for (lo, hi), total in zip(bounds, sums, strict=True)]
+                q = [total-value for total, value in zip(sums, p, strict=True)]
+                differences = tuple(a-b for a, b in zip(p, q, strict=True))
+                objectives = (
+                    2*sum(a*a + b*b for a, b in zip(p, q, strict=True)),
+                    2*sum(x*x for x in r) + sum(delta*delta for delta in differences),
+                )
+                for i, value in enumerate(objectives):
+                    if value > maxima[i]:
+                        maxima[i] = value
+                        witnesses[i] = (r, differences)
+        return tuple(Q(value, 64) for value in maxima), tuple(witnesses)
+
+    maxima = []
+    witnesses = []
+    for b in PAIRS:
+        widths = tuple(tuple(4*(1 + ((pair(a, s), pair(b, 1)) in mask))
+                             for s in (1, -1)) for a in PAIRS)
+        assert all(((pair(a, s), pair(b, 1)) in mask) == ((pair(a, s), pair(b, -1)) in mask)
+                   for a, s in product(PAIRS, SIGNS))
+        scores, candidates = optimum(widths)
+        maxima.append(scores)
+        witnesses.append(candidates)
+    assert maxima == [
+        (18, Q(35, 2)), (12, Q(93, 8)), (11, 10), (11, 10), (12, Q(93, 8)),
+        (11, 10), (11, 10), (15, Q(117, 8)), (12, Q(93, 8)), (16, 16),
+    ]
+    assert tuple(map(sum, zip(*maxima, strict=True))) == (129, 123)
+
+    m = Q(1, 50826)
+    M = N*m
+    for objective, maximum in enumerate((129, 123)):
+        gram = [[Q(i == j) for j in range(N)] for i in range(N)]
+        for (j, ell), candidates in zip(PAIRS, witnesses, strict=True):
+            r, differences = candidates[objective]
+            for i, value in enumerate(r):
+                gram[D*i+j][D*i+ell] = gram[D*i+ell][D*i+j] = M*Q(value, 8)
+            for (i, k), delta in zip(PAIRS, differences, strict=True):
+                gram[D*i+j][D*k+ell] = gram[D*k+ell][D*i+j] = M*Q(delta, 16)
+                gram[D*i+ell][D*k+j] = gram[D*k+j][D*i+ell] = M*Q(delta, 16)
+        check_physical_even(gram, settings)
+        ports = [(pair(a, s), pair(b, t)) for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS)]
+        deviations = {port: raw_outcome(gram, *port) - 1 for port in ports}
+        assert all(abs(value) <= (M if port in mask else M/2) for port, value in deviations.items())
+        energies = (sum(value**2 for value in deviations.values()), frobenius_even_squared(gram))
+        assert energies[objective] == maximum*M*M
+
+    slope = Q(824633, 100000)
+    allowance = slope - 9*Q(49, 200)
+    assert allowance > 0
+    assert allowance**2 - 129*Q(84878083, 300000000) == Q(924789, 10000000000) > 0
+    margin = 24 - 123*M*M - Q(5951613, 250000)*(1+slope*M)**2
+    assert margin == Q(1309472116301627, 1148125456000000000000) > 0
+    print("Sharp traded-mask readout and Frobenius energies give the endpoint 1/50826.")
 
 
 if __name__ == "__main__":
@@ -597,4 +700,4 @@ if __name__ == "__main__":
     check_weighted_dual()
     check_threshold(check_direct_box(check_schmidt_certificate()))
     check_masked_fixture(check_masked_threshold(), settings)
-    check_traded_masked_threshold()
+    check_sharp_traded_energies(check_traded_masked_threshold(), settings)
