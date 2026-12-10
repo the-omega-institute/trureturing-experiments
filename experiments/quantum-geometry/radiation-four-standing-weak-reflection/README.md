@@ -50,9 +50,7 @@ Write \(a_{\rm vol}\) for the reference scale factor and \(H_{\rm ref}>0\) for i
         L=2a_{\rm vol}H_{\rm ref},\qquad
         b=\frac{H_{\rm ref}X e^{-2u}w'}{9\lambda}.
 \]
-The physical frame speed of the material fluid has signed value
-\(\sqrt{X}\,e^{-u}w'/(6\lambda)\), since
-\(\sqrt z/\lambda=\sqrt{1-\lambda^{-3}}\). Convert it to the coordinate velocity with \(e^{-u}/a_{\rm vol}\) and multiply by \(2/3\), as the material label momentum derivative with respect to \(\partial_\theta T\) is \(2/3\). This gives \(b\) using \(X=(a_{\rm vol}H_{\rm ref})^{-2}\). The lapse equation and its source are those of the volume-rate prescription after imposing the compensating shift in the material gauge. [Adjoint trace equation and lapse flux](https://github.com/the-omega-institute/trureturing-experiments/pull/2412)
+The normal derivative of the material label, divided by its spatial frame derivative, is \(\sqrt X e^{-u}w'/(6\lambda)\). The Eulerian fluid velocity is its negative, since the material labels are constant along the fluid four-velocity. Thus \(v_E=-\sqrt X e^{-u}w'/(6\lambda)\). The downward corner gives \(v_E(0-)<0<v_E(0+)\) in the increasing spatial orientation. The drift \(b\) uses the signed normal label derivative, converted to coordinate units by \(e^{-u}/a_{\rm vol}\) and multiplied by \(2/3\) from the trace derivative of the label momentum. The lapse equation and its source are those of the volume-rate prescription after imposing the compensating shift in the material gauge. [Adjoint trace equation and lapse flux](https://github.com/the-omega-institute/trureturing-experiments/pull/2412)
 
 On the right, \(b<0\) and \(b(0+)=-k_0<0\). On the left \(b>0\), with opposite nonzero limit. For a nonnegative locally integrable lapse \(N\), the distributional equation gives \(bN\in W^{1,1}_{\rm loc}\). Its continuous value at the corner must be zero, since it has opposite one-sided signs. On the right let \(k=-b\), \(q=kN\) and \(a_T=2H_{\rm ref} y/3\). Then
 \[
