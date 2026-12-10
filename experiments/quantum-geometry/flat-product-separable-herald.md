@@ -1,6 +1,6 @@
 # Exact singlet success with a separable instrument
 
-One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $2101/3275$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25$ on the same input. For complete separable instruments the rate lies in $[2101/3275,17/25)$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
+One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $2101/3275$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25$ on the same input. For complete separable instruments the rate lies in $[2101/3275,674006382355/10^{12})$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
 
 ## Branch constraints
 
@@ -167,10 +167,74 @@ For one-way communication the sharper $16/25$ bound follows from the existing pe
 
 The exact optimum of complete separable instruments and the optimal success of interactive local filtering on this input remain open. The preparation and phase-preserving transport of the two registers in the chapter's spacetime model remain open. [Chapter issue #8449](https://github.com/the-omega-institute/trureturing-books/issues/8449)
 
+## A numerical gap for complete separable instruments
+
+Write \(U=I\otimes K\), \(C=25\rho\), and \(X=U\rho^\Gamma U=(2I-UCU)/25\), where \(\Gamma\) transposes Bob's coordinates. Vectorize coefficient matrices in the product basis. The signed rows of the pinned multiplication Gram give the negative directions of \(X\). They are \(w_0=\operatorname{vec}(I_5)/\sqrt5\), with negative mass \(3/25\), and \(w_i=\operatorname{vec}(J_i)/2\) for the three self-dual quaternion skew matrices, with negative mass \(2/25\) each. The other four skew rows vanish on the quaternion block and belong to the kernel. If \(P_+\) projects off all eight rows, \(X_+=(2/25)P_+\).
+
+### A quantitative rank-two constraint
+
+For any complex matrix \(M\) of rank at most two set \(S=(M+M^{\mathsf T})/2\). Let \(E\) be the orthogonal residual of the skew part off the seven skew rows and put
+\[
+ \tau^2=\|S\|_{\rm F}^2-\frac{|\operatorname{tr}S|^2}{4}+\|E\|_{\rm F}^2.
+\]
+The symmetric part has rank at most four, so Cauchy–Schwarz on its image projector gives \(\tau^2\ge0\). Removing the scalar and skew rows gives
+\(\|P_+\operatorname{vec}M\|^2=|\langle w_0,\operatorname{vec}M\rangle|^2/4+\tau^2\).
+We show \(|M_{44}|\le7\tau\).
+
+For rank \(S\le3\) this follows from \(\tau\ge\|S\|_{\rm F}/2\), and for \(\operatorname{tr}S=0\) from \(\tau\ge\|S\|_{\rm F}\). Otherwise scale to \(\operatorname{tr}S=4\). If \(P\) projects onto its image, set \(e_s=\|S-P\|_{\rm F}\), \(g_s=\|E\|_{\rm F}\). Then \(\tau^2=e_s^2+g_s^2\). If \(\tau>1/6\), \(|S_{44}|\le1+e_s<7\tau\).
+
+For \(\tau\le1/6\), write \(P=I-ww^\dagger\) with \(w=a+ib\) phased so that \(a,b\) are orthogonal real vectors and \(c=\|a\|\ge s=\|b\|\). Since \(S\) is complex symmetric,
+\[
+ e_s^2=\|S-\operatorname{Re}P\|_{\rm F}^2+2c^2s^2,\qquad
+ \|\operatorname{Re}P-P_0\|_{\rm F}=\sqrt2s^2,
+ \quad P_0=I-aa^{\mathsf T}/c^2 .
+\]
+Thus \(s\le e_s\) and \(r=\|S-P_0\|_{\rm F}\le e_s/c\le(36/35)e_s\) by Cauchy–Schwarz. Choose an oriented basis of \(H\) in which the \(H\) block of \(P_0\) is \(L_0=\operatorname{diag}(1-b_0,1,1,1)\), where \((P_0)_{44}=b_0\). Write \(B,J\) for the symmetric and skew parts of the \(H\) block of \(M\). If \(d=(J_{01},J_{02},J_{03})\) and \(k=(J_{23},J_{31},J_{12})\), Hodge star exchanges these two triples. The pinned rows imply \(\|d-k\|\le g_s\) and \(\|*J-J\|_{\rm F}\le2g_s\).
+
+The rank constraint gives
+\[
+ B(*J)B=-\operatorname{pf}(J)J .
+\]
+For invertible \(B\), the kernels of \(I\pm B^{-1}J\) each have dimension at least two and have zero intersection, so \((B^{-1}J)^2=I\). The identity follows from \(J(*J)=-\operatorname{pf}(J)I\). To cover singular \(B\), factor \(B+J\) into two matrices with inner dimension two. Interpolate those factors to a factorization of the direct sum of two copies of \(\left(\begin{smallmatrix}1&i\\-i&1\end{smallmatrix}\right)\). The symmetric determinant is a polynomial nonzero at the latter endpoint, so the identity extends to the initial point by continuity.
+
+The trailing three-coordinate compression of \(B+J\) has a kernel. The symmetric part there is within \(r\) of \(I_3\), while the skew part has operator norm at most \(\|k\|\) by the complex cross-product norm identity. Hence \(\|k\|\ge1-r\), \(\ell=\min(\|d\|,\|k\|)\ge1-r-g_s\ge3/4\), and \(\|J\|_{\rm F}\le2\ell+\sqrt2g_s\).
+Replace \(B\) by \(L_0\) and \(*J\) by \(J\) in the rank identity. The errors in Frobenius norm are at most \((2+r)r\|J\|_{\rm F}\) and \(2g_s\). The resulting residual \(L_0JL_0-\mu J\), with \(\mu=-\operatorname{pf}(J)\), has triples \((1-b_0-\mu)d\) and \((1-\mu)k\). Its norm is at least \(\ell b_0\). Using \(r\le6/35\) and \(\sqrt2g_s/\ell\le1/3\) gives
+\[
+ |M_{44}|\le b_0+r\le (156/25)e_s+(8/3)g_s\le7\tau .
+\]
+Homogeneity restores the unscaled result.
+
+### Cost of completing the product instrument
+
+For a success Kraus map \(A_j^\dagger\otimes B_j^\dagger\) with the local correction included, set \(L_j=(A_j^\dagger\otimes B_j^{\mathsf T})U\). Such transposed product maps over all flags satisfy \(\sum_j L_j^\dagger L_j=I\). For the negative unit vector \(v=\operatorname{vec}(I_2)/\sqrt2\) of the transposed singlet, put \(P_v=vv^\dagger\) and \(T=\sum_{j\text{ successful}}L_j^\dagger P_vL_j\). Each \(L_j^\dagger v\) has a rank-at-most-two reshape. With \(f=\operatorname{vec}(|4\rangle\langle4|)\) the quantitative leakage bound gives
+\[
+ p/2\le\operatorname{tr}(TD),\qquad
+ D=\frac2{25}\sum_{i=1}^3w_iw_i^\dagger+\frac1{10}w_0w_0^\dagger-\frac2{1225}ff^\dagger .
+\]
+On \(g=\operatorname{vec}(P_H)/2,f\), the positive unit eigenvector of \(D\) is \(h=(2g+\xi f)/\sqrt{4+\xi^2}\) with \(\xi=(\sqrt{61217}-151)/98\). The other positive eigenspace is spanned by \(w_1,w_2,w_3\). The total positive spectral mass satisfies \(2\operatorname{tr}(D_+)=(1417+\sqrt{61217})/2450\).
+
+Put \(m=\langle f,Tf\rangle\), \(d_h=\langle h,(I-T)h\rangle\), and \(d_Q=\sum_i\langle w_i,(I-T)w_i\rangle\). We use the full instrument identity
+\[
+ I-T=\sum_{j\text{ successful}}L_j^\dagger(I-P_v)L_j+\sum_{j\text{ failed}}L_j^\dagger L_j .
+\]
+A branch contained in \(H\) contributes zero to \(m\). For a mixed branch, the normal form from the branch constraints gives \(A=(x,u+\alpha e)\) and, in the corrected singlet gauge, \(B=\kappa KA\). A phase correction on Bob's first column enforces this gauge when the two off-diagonal column products initially differ by phase. Output transformations preserving the singlet also preserve \(P_v\) after transposition. In this gauge \(L_j\operatorname{vec} M=\kappa\operatorname{vec}(A^\dagger M A)\), and the contribution to \(m\) is \(t a^2/2\), with \(t=|\kappa|^2\), \(a=|\alpha|^2\).
+
+In the quaternion matrix representation, left and right special unitaries put \(x=\operatorname{diag}(0,\sqrt{2X_0})\), \(X_0=\|x\|^2\). They preserve \(h,f\) and the sum of compression costs on the three \(w_i\). The determinant polarization condition gives \(u=\left(\begin{smallmatrix}0&b\\c&d\end{smallmatrix}\right)\) and \(bc=\alpha^2\). Write \(B_0=|b|^2/2\), \(C_0=|c|^2/2\), \(Y=\|u\|^2\ge B_0+C_0\). The two quaternion generators with off-diagonal compression have \(|\langle x,J_i u\rangle|^2=X_0 B_0\). The corresponding output entries are perpendicular to \(v\), giving a cost at least \(tX_0B_0\) on the three \(w_i\) after their factor \(1/2\). The difference of the two diagonal entries of the compression on \(h\) gives cost at least \(t(X_0-Y-\xi a)^2/[2(4+\xi^2)]\).
+
+If \(X_0\ge C_0\), the first cost is at least \(ta^2/4\) by \(a^2=4B_0C_0\). If \(X_0<C_0\), write \(r_0=C_0-X_0\). Then \(Y+\xi a-X_0\ge2(1+\xi)\sqrt{r_0 B_0}\). Since \(2(1+\xi)^2\ge4+\xi^2\), the second cost is at least \(tr_0B_0\). The combined cost is again at least \(ta^2/4\). Summing gives \(d_h+d_Q\ge m/2\).
+
+Finally \(S_{\rm loss}=\operatorname{tr}(D_+)-\operatorname{tr}(TD)\ge(2/25)(d_h+d_Q)\). Polarized Cauchy–Schwarz for \(T\) and \(I-T\) gives \(|\langle f,h\rangle|\le\sqrt m+\sqrt{d_h}\). Hence
+\[
+ 2 S_{\rm loss}\ge
+ \frac{4\xi^2}{25(4+\xi^2)(3+2\sqrt2)}.
+\]
+Subtract this loss from \(2\operatorname{tr}(D_+)\) to bound the success probability of each complete separable instrument and its supremum. The replay brackets the resulting algebraic upper within
+\((674006382354,674006382355)/10^{12}\), above the feasible lower \(2101/3275\).
+
 ## Exact replay
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-separable-herald.py
 ~~~
 
-The replay follows the signed table and verifies the branch Grams, both failure-effect decompositions, and the rank-two leakage premises and constants.
+The replay follows the signed table and verifies the branch Grams, both failure-effect decompositions, the rank-two leakage constants, and the numerical upper brackets.

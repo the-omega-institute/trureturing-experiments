@@ -103,6 +103,38 @@ def hermitian_pd(matrix):
                 a[i][j] = add(a[i][j], scale(-1 / pivot, mul(a[i][k], a[k][j])))
 
 
+def check_quantitative_upper():
+    e_coefficient, skew_coefficient = Q(156, 25), Q(8, 3)
+    assert 49 - e_coefficient**2 - skew_coefficient**2 == Q(16601, 5625) > 0
+    assert (Q(36, 35)**2 + 1) * Q(1, 6)**2 < Q(1, 4)**2
+    assert Q(2, 25) / 49 == Q(2, 1225)
+
+    h00, h01, h11 = Q(2, 25), Q(1, 25), Q(1, 50) - Q(2, 1225)
+    trace = h00 + h11
+    determinant = h00 * h11 - h01**2
+    assert (trace, determinant) == (Q(241, 2450), -Q(4, 30625))
+    assert trace**2 - 4 * determinant == Q(61217, 2450**2)
+    assert 151**2 + 4*49*196 == 61217
+
+    scale_root = 10**15
+    root_lo = Q(247420694364881289, scale_root)
+    root_hi = root_lo + Q(1, scale_root)
+    sqrt2_lo = Q(1414213562373095, scale_root)
+    sqrt2_hi = sqrt2_lo + Q(1, scale_root)
+    assert root_lo**2 < 61217 < root_hi**2
+    assert sqrt2_lo**2 < 2 < sqrt2_hi**2
+    xi_lo, xi_hi = (root_lo-151)/98, (root_hi-151)/98
+    assert Q(49, 50) < xi_lo < xi_hi < 1
+    assert 2*(1+xi_lo)**2 > 4 + xi_hi**2
+    loss_lo = 4*xi_lo**2 / (25*(4+xi_lo**2)*(3+2*sqrt2_hi))
+    loss_hi = 4*xi_hi**2 / (25*(4+xi_hi**2)*(3+2*sqrt2_lo))
+    assert Q(1, 200) < loss_lo < loss_hi
+    ceiling_lo = (1417+root_lo)/2450 - loss_hi
+    ceiling_hi = (1417+root_hi)/2450 - loss_lo
+    assert Q(674006382354, 10**12) < ceiling_lo < ceiling_hi < Q(674006382355, 10**12)
+    print("PASS exact root brackets, leakage constants, and complete SEP ceiling 674006382355/10^12")
+
+
 def weight_four_plane(effect):
     return sum(effect[5*i+j][5*i+j][0] for i, j in product(range(4), repeat=2))
 
@@ -360,6 +392,7 @@ def main():
     print(f"PASS exact eight-branch residual is positive definite, p={raw_total / 25}")
     print("PASS rational dual coefficients, p <= 56/75 by analytic branch inequality")
     check_improved_completion()
+    check_quantitative_upper()
 
 
 if __name__ == "__main__":
