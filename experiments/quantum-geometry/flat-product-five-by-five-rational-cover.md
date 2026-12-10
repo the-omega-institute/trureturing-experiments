@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<95069/5000\). The feasible set is closed
+attained maximum \(19\le M<95068/5000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
@@ -543,6 +543,42 @@ and the displayed diagonal bound and \(c_{\rm lo}\) from the same
 interval. The guards and strict comparisons in the transport tests
 continue to apply.
 
+### Shared left and right projections for the projected transport
+
+In a paired Gram interval retain \(D_v\le d_{\rm hi}\). Let \(E_R,E_L\)
+be the right and left spaces of the bottom singular pair of \(U\),
+with orthogonal projectors \(P_R,P_L\). With \(t>0\) and
+\(\gamma=1+m-3t>0\), the squared singular values off these spaces
+are at least \(t+\gamma\). Set \(x_R=\|(I-P_R)v\|\) and
+\(x_L=\|(I-P_L)v\|\). The gaps for \(U^TU,UU^T\) give
+\[
+ x_R^2+x_L^2\le 2(D_v-t)/\gamma,\qquad
+ x_R x_L\le (D_v-t)/\gamma.
+\]
+After the same whole-pencil transpose used in the projected transport,
+the selected norm is the smaller one, so
+\(x_R^2\le (D_v-t)/\gamma\).
+Put \(h=(d_{\rm hi}-t)/\gamma\). When \(h<1\), we can use
+\(v_R=P_R v/\|P_R v\|\) and \(y=Uv_R/\sqrt t\). Orthogonality of the
+left singular spaces gives the identity
+\[
+ v^TUv=\|P_Rv\|\sqrt t\,\langle v,y\rangle+
+             \langle(I-P_L)v,U(I-P_R)v\rangle .
+\]
+The last term has absolute value at most \(x_R x_L\) by contraction.
+Consequently an upper bound \(D_{\rm diag}\) on \(|v^TUv|\) gives
+\[
+ |\langle v,y\rangle|
+ \le \frac{D_{\rm diag}+h}{\sqrt{1-h}\sqrt t}.
+\]
+Use the minimum of this bound and the earlier projected alignment
+bound. The projected mixed and stationarity tests then apply unchanged.
+For a closed box use \(h\le(d_{\rm hi}-t_{\rm lo})/
+(1+m_{\rm lo}-3t_{\rm hi})\) when the denominator is positive. Round
+this numerator contribution upward. Round both denominator factors
+down, with \(\sqrt{1-h}\) bounded via the upward-rounded
+\(\sqrt h\). A vanishing rounded denominator skips this refinement.
+
 ## Exact closed-box check
 
 The Schur estimate can retain the dependence between the diagonal and
@@ -569,7 +605,7 @@ Cauchy–Schwarz for the pairs \((j,\sqrt{R-j^2})\) and
 \((b,q\sqrt R)\). Use the smaller of this estimate and the previous
 remainder bound. The replay rounds both improvements outward.
 
-Use \(\eta_*=690/50000\) for the paired Gram cover,
+Use \(\eta_*=680/50000\) for the paired Gram cover,
 \(\eta_*=790/50000\) for the refined third-slice cover and
 \(\eta_*=795/50000\) for the earlier third-slice cover, on the same
 grid \(N=50000\cdot2^{24}\). The linear and energy exclusions use the
@@ -609,11 +645,11 @@ leaves with the earlier estimates. The refined replay uses 78,532
 outer splits and excludes all 78,533 leaves. It excludes the closed
 threshold \(\eta\ge790/50000\), so attainment gives the strict upper
 bound \(M<95079/5000\), an improvement of \(1/10000\).
-The paired Gram replay uses 60,204 outer splits and excludes all
-60,205 leaves, of which 26,407 use rule 6. It excludes the closed
-threshold \(\eta\ge690/50000\). Since \(19+690/50000=95069/5000\),
-attainment gives \(M<95069/5000\), an improvement of \(1/500\)
-over the 19.0158 endpoint.
+The paired Gram replay uses 35,516 outer splits and excludes all
+35,517 leaves, of which 11,448 use rule 6. It excludes the closed
+threshold \(\eta\ge680/50000\). Since \(19+680/50000=95068/5000\),
+attainment gives \(M<95068/5000\), an improvement of \(1/5000\)
+over the 19.0138 endpoint.
 
 ## Earlier exact covers
 
@@ -720,5 +756,3 @@ cover at 19.0159 reaches open grid cells at \(\eta_*=750/50000\)
 and at zero. The refined cover reaches open grid cells at
 \(\eta_*=700/50000\) and at zero. An open cell records an unresolved
 necessary condition. Full-class sharpness at 19 remains open.
-Lean formalization of the strict
-endpoint and hosted checks are pending.

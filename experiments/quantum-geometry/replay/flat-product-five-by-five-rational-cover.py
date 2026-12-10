@@ -1,4 +1,4 @@
-"""Exclude p5 >= 95069/5000 by exact closed-box bisection."""
+"""Exclude p5 >= 95068/5000 by exact closed-box bisection."""
 
 from fractions import Fraction as Q
 from math import isqrt
@@ -10,7 +10,7 @@ ETA = 991 * (GRID // 50000)
 PREVIOUS_ETA = 41 * (GRID // 2000)
 THIRD_SLICE_ETA = 795 * (GRID // 50000)
 REFINED_ETA = 790 * (GRID // 50000)
-PAIRED_GRAM_ETA = 690 * (GRID // 50000)
+PAIRED_GRAM_ETA = 680 * (GRID // 50000)
 
 
 def ceil_div(n, d):
@@ -114,6 +114,15 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
             sqrt_t_high = above_root(th*GRID)
             dot = diagonal + ceil_div(norm_cap*distance, GRID)
             alignment = ceil_div(dot*GRID, sqrt_t_low)
+            # Share the singular projections of the same collision slice.
+            # The two complementary projection errors have product at most
+            # (upper_square - tl) / singular_gap by AM-GM on both norms.
+            projection_cosine = isqrt(GRID2 - distance*distance)
+            if projection_cosine > 0:
+                product = ceil_div((upper_square-tl)*GRID, singular_gap)
+                shared_alignment = ceil_div(
+                    (diagonal+product)*GRID2, projection_cosine*sqrt_t_low)
+                alignment = min(alignment, shared_alignment)
             err = ceil_div(sqrt_t_high*distance, GRID)
             mix = ceil_div(sqrt_t_high*residual, GRID)
             if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
@@ -462,6 +471,6 @@ if __name__ == "__main__":
     *counts, splits = cover(85_000, eta=PAIRED_GRAM_ETA, inner_depth=6,
                              refined=True, paired=True)
     nonzero = {i: n for i, n in enumerate(counts) if n}
-    assert splits == 60204 and sum(counts) == 60205
-    assert sum(n for i, n in nonzero.items() if i >= 66) == 26407
-    print(f"PASS eta >= 690/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
+    assert splits == 35516 and sum(counts) == 35517
+    assert sum(n for i, n in nonzero.items() if i >= 66) == 11448
+    print(f"PASS eta >= 680/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
