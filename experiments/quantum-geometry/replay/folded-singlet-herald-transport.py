@@ -470,6 +470,199 @@ def check_coherent_route_readout(p):
     assert all(tuple(sum(row[i] for i in (o,o+2)) for o in (0,1))==(p/2,p/2)
                for row in odd_rows)
     print("PASS positive route lifts, amplitude-derived rows, conjugation, dephasing and scores")
+    return coherent, swapped, mixture
+
+
+def completed_quadrature_rows(p, sectors):
+    """Return the two five-atom laws conditional on the scheduled basis.
+
+    Each sector supplies two nonnegative survival amplitudes and the
+    normalized complex overlap, in the order z=+1, z=-1.
+    """
+    assert 0 <= p <= 1
+    assert len(sectors) == 2
+    for a, b, overlap in sectors:
+        assert 0 <= a <= 1 and 0 <= b <= 1
+        assert dot(overlap, overlap) <= 1
+    rows = []
+    for basis in (0, 1):
+        outcomes = tuple(
+            Q(p, 8) * (a*a + b*b + 2*outcome*a*b*overlap[basis])
+            for a, b, overlap in sectors for outcome in (1, -1)
+        )
+        rows.append(outcomes + (1 - sum(outcomes),))
+    assert all(min(row) >= 0 and sum(row) == 1 for row in rows)
+    assert rows[0][-1] == rows[1][-1]
+    return tuple(rows)
+
+
+def signed_quadratures(rows):
+    # The fifth atom and the other spin sector both contribute zero.
+    return tuple(tuple(row[index] - row[index + 1] for row in rows)
+                 for index in (0, 2))
+
+
+def quadrature_orientation(moments):
+    (x_plus, y_plus), (x_minus, y_minus) = moments
+    return y_plus*x_minus - x_plus*y_minus
+
+
+def ideal_overlap(assignment, spin):
+    return Q(4, 5), Q(3*assignment*spin, 5)
+
+
+def check_phase_invariant_quadratures(p, pinned_rows):
+    ideal_orientation = (p/2)**2 * Q(24, 25)
+    assert ideal_orientation == Q(1536, 15625)
+    for assignment, target in zip((1, -1), pinned_rows[:2], strict=True):
+        sectors = tuple((1, 1, ideal_overlap(assignment, z)) for z in (1, -1))
+        rows = completed_quadrature_rows(p, sectors)
+        assert rows == target
+        assert quadrature_orientation(signed_quadratures(rows)) == assignment*ideal_orientation
+    diagonal = completed_quadrature_rows(p, ((1, 1, ZERO), (1, 1, ZERO)))
+    assert diagonal == pinned_rows[2]
+    assert quadrature_orientation(signed_quadratures(diagonal)) == 0
+    print("PASS phase-invariant signed determinants +/-1536/15625 and diagonal control")
+
+    fixtures = (
+        (1, (Q(3, 5), Q(4, 5)), (Q(3, 4), Q(1, 2)), Q(9, 20), Q(576, 15625)),
+        (-1, (Q(3, 10), -Q(2, 5)), (Q(1), Q(1, 2)), Q(13, 25), -Q(192, 15625)),
+    )
+    for assignment, gain, (a, b), retained, expected in fixtures:
+        plus = multiply(gain, ideal_overlap(assignment, 1))
+        minus = multiply(gain, ideal_overlap(assignment, -1))
+        sectors = ((1, a, plus), (b, 1, minus))
+        rows = completed_quadrature_rows(p, sectors)
+        moments = signed_quadratures(rows)
+        assert tuple(row[-1] for row in rows) == (1 - retained,)*2
+        assert moments == ((p/2*a*plus[0], p/2*a*plus[1]),
+                           (p/2*b*minus[0], p/2*b*minus[1]))
+        assert quadrature_orientation(moments) == expected
+        assert expected == assignment*ideal_orientation*a*b*dot(gain, gain)
+
+        # Check a deterministic TV sign certificate on the completed laws.
+        tv_cap = Q(1, 100)
+        thinned = completed_quadrature_rows((1 - tv_cap)*p, sectors)
+        for row, other in zip(rows, thinned, strict=True):
+            tv = sum(abs(x - y) for x, y in zip(row, other, strict=True))/2
+            assert tv == tv_cap*retained <= tv_cap
+        coordinate_cap = 2*tv_cap
+        error = coordinate_cap*sum(abs(x) for vector in moments for x in vector)
+        error += 2*coordinate_cap**2
+        actual_error = abs(quadrature_orientation(signed_quadratures(thinned)) - expected)
+        assert actual_error <= error < abs(expected)
+    print("PASS arbitrary common phase factor, unequal route erasures and TV sign certificate")
+
+    # Reproduce the rational calibration bound using a sector-dependent error.
+    gain_floor, epsilon = Q(4, 5), Q(1, 10)
+    sector_bound = Q(24, 25)*gain_floor**2 - 2*gain_floor*epsilon - epsilon**2
+    margin = (p/2)**2 * sector_bound/2
+    assert margin == Q(8888, 390625)
+    for assignment in (1, -1):
+        plus = (Q(16, 25), assignment*(Q(12, 25) - epsilon))
+        minus = (plus[0], -plus[1])
+        rows = completed_quadrature_rows(p, ((1, 1, plus), (Q(1, 2), 1, minus)))
+        assert rows[0][-1] == 1 - Q(13, 25)
+        assert assignment*quadrature_orientation(signed_quadratures(rows)) >= margin
+    print("PASS calibrated signed margin >= 8888/390625 per assignment")
+
+    coherent_plus, coherent_minus = (ideal_overlap(1, z) for z in (1, -1))
+    lost_arm = completed_quadrature_rows(p, ((0, 1, coherent_plus), (1, 1, coherent_minus)))
+    assert lost_arm[0][-1] == 1 - Q(12, 25)
+    assert quadrature_orientation(signed_quadratures(lost_arm)) == 0
+    aligned = (Q(4, 5), 0)
+    at_calibration_threshold = completed_quadrature_rows(p, ((1, 1, aligned),)*2)
+    assert quadrature_orientation(signed_quadratures(at_calibration_threshold)) == 0
+
+    assert pinned_rows[0][0] == pinned_rows[1][0]
+    y_only = tuple(
+        completed_quadrature_rows(p, tuple(
+            (1, 1, multiply((0, 1), ideal_overlap(assignment, z))) for z in (1, -1)
+        ))[1]
+        for assignment in (1, -1)
+    )
+    assert y_only[0] == y_only[1]
+
+    # Select after the outcome on the diagonal control. Even sector-resolved
+    # retention is matched between bases, while the two signs are fabricated.
+    for assignment in (1, -1):
+        masks = ((True, False, True, False),
+                 tuple(z*o == assignment for z, o in product((1, -1), repeat=2)))
+        selected = []
+        for row, mask in zip(diagonal, masks, strict=True):
+            kept = tuple(mass if keep else 0 for mass, keep in zip(row[:4], mask, strict=True))
+            selected.append(kept + (1 - sum(kept),))
+        assert tuple(row[-1] for row in selected) == (1 - p/2,)*2
+        assert all(sum(row[:2]) == sum(row[2:4]) == p/4 for row in selected)
+        assert quadrature_orientation(signed_quadratures(selected)) == assignment*Q(32, 625)
+    print("PASS loss and calibration boundaries, one-quadrature ambiguity and selective erasure spoof")
+
+
+def check_relative_gain_calibration(p):
+    radius = Q(24, 25)
+    gain_plus = (Q(3, 5), Q(4, 5))
+    survival_factor = (p/2)**2
+    margin = survival_factor/2 * Q(9, 10)**2 * (radius - Q(1, 4))
+    assert margin == Q(11502, 390625)
+    for assignment in (1, -1):
+        normal = (radius, Q(-7*assignment, 25))
+        assert dot(normal, normal) == 1
+        plus = multiply(ideal_overlap(assignment, 1), gain_plus)
+        for distance in (Q(1, 4), radius, Q(49, 50), Q(1)):
+            offset = tuple(-distance*part for part in normal)
+            ratio = (1 + offset[0], offset[1])
+            assert dot(offset, offset) == distance**2
+            assert dot(ratio, ratio) <= 1
+            gain_minus = multiply(gain_plus, ratio)
+            minus = multiply(ideal_overlap(assignment, -1), gain_minus)
+            rows = completed_quadrature_rows(p, ((1, 1, plus), (1, 1, minus)))
+            orientation = quadrature_orientation(signed_quadratures(rows))
+            assert assignment*orientation == survival_factor * (radius - distance)
+            if distance == radius:
+                assert ratio == (Q(49, 625), Q(168*assignment, 625))
+                assert dot(ratio, ratio) == Q(7, 25)**2
+    print("PASS relative gain disk, sharp radius 24/25 in both assignments and calibrated margin")
+
+
+def check_fixed_sample_projection(p):
+    # This model attains the signal mean floor at total retention 13/25.
+    anchor = (Q(47, 50), Q(-4, 50))
+    offset = (anchor[0] - 1, anchor[1])
+    assert dot(offset, offset) == Q(1, 10)**2
+    gain_minus = tuple(Q(9, 10)*part for part in anchor)
+    plus = multiply(ideal_overlap(1, 1), anchor)
+    minus = multiply(ideal_overlap(1, -1), gain_minus)
+    rows = completed_quadrature_rows(p, ((Q(1, 2), 1, plus), (1, 1, minus)))
+    assert 1 - rows[1][-1] == Q(13, 25)
+    outcome_plus, outcome_minus = rows[1][:2]
+    occupancy = (outcome_plus + outcome_minus)/2
+    mean = (outcome_plus - outcome_minus)/2
+    assert occupancy == Q(1, 10) and mean == Q(1, 25)
+    assert quadrature_orientation(signed_quadratures(rows)) >= Q(11502, 390625)
+
+    common_gain = (Q(4, 5), Q(-3, 5))
+    plus = multiply(ideal_overlap(1, 1), common_gain)
+    minus = multiply(ideal_overlap(1, -1), common_gain)
+    rows = completed_quadrature_rows(p, ((1, 1, plus), (1, 1, minus)))
+    moments = signed_quadratures(rows)
+    assert moments[0][1] == 0
+    assert quadrature_orientation(moments) == Q(1536, 15625)
+
+    tilt = Q(9, 8)
+    even = (tilt + 1/tilt)/2 - 1
+    odd = (tilt - 1/tilt)/2
+    occupancy_cap = p*2/8
+    assert occupancy_cap == Q(4, 25)
+    null_mgf = 1 + occupancy_cap*even
+    signal_mgf = null_mgf - mean*odd
+    assert (even, odd) == (Q(1, 144), Q(17, 144))
+    assert (null_mgf, signal_mgf) == (Q(901, 900), Q(3587, 3600))
+    attempts, cutoff = 3700, 74
+    false_positive = null_mgf**attempts / tilt**cutoff
+    false_negative = signal_mgf**attempts * tilt**cutoff
+    assert false_positive < Q(9981, 1_000_000) < Q(1, 100)
+    assert false_negative < Q(9379, 1_000_000) < Q(1, 100)
+    print("PASS anchored Y projection, common phase obstruction and exact 3700-attempt bounds")
 
 
 def check_coherent_route_schedule():
@@ -547,5 +740,8 @@ if __name__ == "__main__":
     check_joint_tolerance()
     check_distributed_herald(probabilities)
     accepted = check_common_decoder_region(probabilities)
-    check_coherent_route_readout(accepted)
+    folded_rows = check_coherent_route_readout(accepted)
     check_coherent_route_schedule()
+    check_phase_invariant_quadratures(accepted, folded_rows)
+    check_relative_gain_calibration(accepted)
+    check_fixed_sample_projection(accepted)
