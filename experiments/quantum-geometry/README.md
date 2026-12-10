@@ -742,6 +742,10 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 This mode checks the two rational spectrum relaxations used after the real Grassmannian intersection. At leading eigenvalue `17/4` or higher, it applies the affine fifth-eigenvalue cap from the square-root chord and returns the unique relaxed maximizing spectrum `(5,4,4,4,2,2,2,2)` with raw squared trace 89. Between leading eigenvalues 4 and `17/4`, it checks the constant fifth cap 4. The argument for leading eigenvalues below 4 and the rank-two skew reduction are in the written proof. The octonion Gram realizes the maximizing spectrum. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848) · [Exact octonion witness](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
 
+### Same-prefix distances without an eigenvalue-five anchor
+
+At raw leading-five prefix $69/4$, two real product-flat Grams have attained squared Frobenius distances $49/24$ and $1$ to the full purity-maximizer orbit. The unanchored Gram is positive definite and satisfies the full raw product cap. Such pairs exist at every raw prefix in $[13,19)$. [Proof and exact rational replay](flat-product-unanchored-distance.md)
+
 ### Fifth spectral prefix of a real flat Gram
 
 The five largest raw eigenvalues sum to strictly less than $19243/1000$. When the leading two eigenvalues are equal, the bound is $95681/5019$. The proof uses the residual of a singular direction in the leading plane and a rank-two alternating slice. [Proof and exact scalar replay](flat-product-fifth-prefix.md) An exact local product involution gives the sharp conditional bound $p_5≤19$, and a small cross-block norm yields the same bound without a symmetry assumption.
