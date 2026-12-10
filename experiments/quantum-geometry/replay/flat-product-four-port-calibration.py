@@ -1084,10 +1084,12 @@ def joint_traded_deficit_cap(F, s):
     return 1 - (target - max_joint) / (6*z)
 
 
-def discounted_traded_width_endpoint(width_denominator, *, sharpen_tangent=False):
+def discounted_traded_width_endpoint(
+    width_denominator, *, sharpen_tangent=False, odd_slope=Q(824633, 100000)
+):
     M = Q(N, width_denominator)
     F, E = 123*M*M, 129*M*M
-    s = 1 + Q(824633, 100000)*M
+    s = 1 + odd_slope*M
     z = s*s
     d = joint_traded_deficit_cap(F, s)
     trace_cap = upper_root(Q(48, 25)*E)
@@ -1130,6 +1132,93 @@ def check_sharpened_traded_width():
     assert wider_feedback > 1
     assert Q(1, 12433) < Q(1, 12432)
     print("PASS exact sufficient width 1/12432 for strict raw PPT purity below 49.")
+
+
+def check_shifted_traded_dual():
+    shift = Q(47, 200)
+    slope = Q(206, 25)
+    k = Q(247, 450) - Q(71, 50)*shift + Q(29, 25)*shift**2
+    a = Q(1, 6) - shift/2 + Q(3, 4)*shift**2
+    b = Q(11, 36) - Q(3, 4)*shift**2
+    c = Q(1, 9) + shift**2/4
+    cap = Q(2401, 8256)
+    allowance = slope - 9*shift
+    assert allowance > 0 and allowance**2 == 129*cap
+    assert slope < Q(824633, 100000)
+
+    g_decay, d_decay = a - c/10, b - Q(3, 5)*c
+    assert min(g_decay, d_decay, c) > 0
+
+    def affine_bound(g, d):
+        return k + Q(7, 50)*c - g_decay*g - d_decay*d
+
+    def box_bound(g_lo, g_hi, d_lo, d_hi):
+        # Bound the Schmidt tail t and the squared norm of Z - 2ZZ^T Z.
+        tail = g_hi/(2 - 8*g_hi)
+        for _ in range(2):
+            assert 0 <= tail < Q(1, 2)
+            tail = g_hi/(2 - 4*tail)
+        assert 0 <= tail < Q(1, 2)
+        residual = g_hi*(1 + (Q(2, 3) + Q(4, 3)*tail)*tail)/(2 - 4*tail)
+        leading = Q(2, 25) + (Q(3, 5) + upper_root(Q(4, 5)*d_hi))*d_hi
+        entry = min(
+            Q(1, 5) + upper_root(Q(2, 5)*d_hi),
+            (upper_root(Q(2, 25)) + upper_root(d_hi) + upper_root(residual))**2,
+        )
+        fourth_moment = (upper_root(leading) + upper_root(residual*entry))**2
+        return min(affine_bound(g_lo, d_lo), k - a*g_lo - b*d_lo + c*fourth_moment)
+
+    g_cut, d_cut = Q(2, 25), Q(1, 25)
+    assert 0 < g_cut < Q(1, 4) and d_cut > 0
+    max_bound = max(affine_bound(g_cut, 0), affine_bound(0, d_cut))
+    assert max_bound < cap
+    boxes = [(Q(0), g_cut, Q(0), d_cut, 0)]
+    leaves = max_depth = 0
+    while boxes:
+        g_lo, g_hi, d_lo, d_hi, depth = boxes.pop()
+        bound = box_bound(g_lo, g_hi, d_lo, d_hi)
+        if bound < cap:
+            leaves += 1
+            max_depth = max(max_depth, depth)
+            max_bound = max(max_bound, bound)
+        else:
+            assert depth < 30
+            if a*(g_hi - g_lo) >= b*(d_hi - d_lo):
+                mid = (g_lo + g_hi)/2
+                boxes.extend(((g_lo, mid, d_lo, d_hi, depth + 1),
+                              (mid, g_hi, d_lo, d_hi, depth + 1)))
+            else:
+                mid = (d_lo + d_hi)/2
+                boxes.extend(((g_lo, g_hi, d_lo, mid, depth + 1),
+                              (g_lo, g_hi, mid, d_hi, depth + 1)))
+
+    assert (leaves, max_depth) == (2090, 20)
+    assert cap - max_bound == Q(2944163971066786348717, 241875000000000000000000000000) > 0
+    print(f"PASS shifted odd dual at shift {shift}, slope {slope}, and residual cap {cap} "
+          f"on {leaves} closed boxes (maximum depth {max_depth}) and the outer region.")
+    return slope
+
+
+def check_shifted_traded_width():
+    slope = check_shifted_traded_dual()
+    grid = 10**12
+    for denominator, seed_lower, feedback_lower in (
+        (12431, 24075911, 1396733663348),
+        (Q(62152, 5), 1331837, 1396650727525),
+        (12430, -13831704, 1396595436302),
+    ):
+        _, _, _, _, seed, feedback, _ = discounted_traded_width_endpoint(
+            denominator, sharpen_tangent=True, odd_slope=slope
+        )
+        assert Q(seed_lower, grid) < seed < Q(seed_lower + 1, grid)
+        assert Q(feedback_lower, grid) < feedback < Q(feedback_lower + 1, grid)
+        assert feedback > 1 and (seed > 0 if denominator != 12430 else seed < 0)
+        print(f"Shifted dual at {1/Q(denominator)}: "
+              f"seed ({seed_lower},{seed_lower + 1})/10^12, "
+              f"feedback ({feedback_lower},{feedback_lower + 1})/10^12.")
+
+    assert Q(1, 12432) < Q(1, 12431) < Q(5, 62152) < Q(1, 12430)
+    print("PASS exact sufficient width 5/62152 for strict raw PPT purity below 49.")
 
 
 def traded_triangle(data, expected_denominator):
@@ -1367,3 +1456,4 @@ if __name__ == "__main__":
     check_sharpened_traded_width()
     anchor, anchor_width = check_refined_traded_upper(traded, previous_square)
     check_tighter_traded_upper(traded, anchor, anchor_width)
+    check_shifted_traded_width()
