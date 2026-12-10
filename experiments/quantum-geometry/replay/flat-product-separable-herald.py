@@ -2,6 +2,7 @@
 
 from fractions import Fraction as Q
 from itertools import product
+from math import isqrt
 from collections import Counter
 from pathlib import Path
 from runpy import run_path
@@ -119,20 +120,32 @@ def check_quantitative_upper():
     scale_root = 10**15
     root_lo = Q(247420694364881289, scale_root)
     root_hi = root_lo + Q(1, scale_root)
-    sqrt2_lo = Q(1414213562373095, scale_root)
-    sqrt2_hi = sqrt2_lo + Q(1, scale_root)
     assert root_lo**2 < 61217 < root_hi**2
-    assert sqrt2_lo**2 < 2 < sqrt2_hi**2
     xi_lo, xi_hi = (root_lo-151)/98, (root_hi-151)/98
     assert Q(49, 50) < xi_lo < xi_hi < 1
     assert 2*(1+xi_lo)**2 > 4 + xi_hi**2
-    loss_lo = 4*xi_lo**2 / (25*(4+xi_lo**2)*(3+2*sqrt2_hi))
-    loss_hi = 4*xi_hi**2 / (25*(4+xi_hi**2)*(3+2*sqrt2_lo))
-    assert Q(1, 200) < loss_lo < loss_hi
-    ceiling_lo = (1417+root_lo)/2450 - loss_hi
-    ceiling_hi = (1417+root_hi)/2450 - loss_lo
-    assert Q(674006382354, 10**12) < ceiling_lo < ceiling_hi < Q(674006382355, 10**12)
-    print("PASS exact root brackets, leakage constants, and complete SEP ceiling 674006382355/10^12")
+
+    eta = Q(3, 100)
+    assert Q(2, 25) - 2*eta == Q(1, 50)
+
+    def shifted_block(xi):
+        norm = 4 + xi**2
+        return (h00 - 8*eta/norm, h01 - 4*eta*xi/norm,
+                h11 - eta*(1 + 2*xi**2/norm))
+
+    a_lo, b_hi, c_hi = shifted_block(xi_lo)
+    a_hi, b_lo, c_lo = shifted_block(xi_hi)
+    assert 0 < a_lo < a_hi and 0 < b_lo < b_hi and c_lo < c_hi < 0
+    discriminant_lo = (a_lo-c_hi)**2 + 4*b_lo**2
+    discriminant_hi = (a_hi-c_lo)**2 + 4*b_hi**2
+    lower_index = isqrt(int(discriminant_lo * scale_root**2))
+    upper_index = isqrt(int(discriminant_hi * scale_root**2)) + 1
+    low_root, high_root = Q(lower_index, scale_root), Q(upper_index, scale_root)
+    assert low_root**2 <= discriminant_lo < discriminant_hi < high_root**2
+    ceiling_lo = Q(12, 25) + 4*eta + a_lo + c_lo + low_root
+    ceiling_hi = Q(12, 25) + 4*eta + a_hi + c_hi + high_root
+    assert Q(672249354181, 10**12) < ceiling_lo < ceiling_hi < Q(672249354182, 10**12)
+    print("PASS exact root brackets and complete SEP ceiling 672249354182/10^12")
 
 
 def weight_four_plane(effect):

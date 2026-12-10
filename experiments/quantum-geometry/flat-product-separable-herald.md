@@ -1,6 +1,6 @@
 # Exact singlet success with a separable instrument
 
-One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $2101/3275$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25$ on the same input. For complete separable instruments the rate lies in $[2101/3275,674006382355/10^{12})$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
+One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $2101/3275$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25$ on the same input. For complete separable instruments the rate lies in $[2101/3275,672249354182/10^{12})$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
 
 ## Branch constraints
 
@@ -206,7 +206,7 @@ Homogeneity restores the unscaled result.
 
 ### Cost of completing the product instrument
 
-For a success Kraus map \(A_j^\dagger\otimes B_j^\dagger\) with the local correction included, set \(L_j=(A_j^\dagger\otimes B_j^{\mathsf T})U\). Such transposed product maps over all flags satisfy \(\sum_j L_j^\dagger L_j=I\). For the negative unit vector \(v=\operatorname{vec}(I_2)/\sqrt2\) of the transposed singlet, put \(P_v=vv^\dagger\) and \(T=\sum_{j\text{ successful}}L_j^\dagger P_vL_j\). Each \(L_j^\dagger v\) has a rank-at-most-two reshape. With \(f=\operatorname{vec}(|4\rangle\langle4|)\) the quantitative leakage bound gives
+For a success Kraus map \(A_j^\dagger\otimes B_j^\dagger\) with the local correction included, set \(L_j=(A_j^\dagger\otimes B_j^{\mathsf T})U\). Relabel zero-probability success terms on the specified source as failure. This preserves the success probability and retains every term in the completeness sum. The transposed product maps over all flags satisfy \(\sum_j L_j^\dagger L_j=I\). For the negative unit vector \(v=\operatorname{vec}(I_2)/\sqrt2\) of the transposed singlet, put \(P_v=vv^\dagger\) and \(T=\sum_{j\text{ successful}}L_j^\dagger P_vL_j\). Each \(L_j^\dagger v\) has a rank-at-most-two reshape. With \(f=\operatorname{vec}(|4\rangle\langle4|)\) the quantitative leakage bound gives
 \[
  p/2\le\operatorname{tr}(TD),\qquad
  D=\frac2{25}\sum_{i=1}^3w_iw_i^\dagger+\frac1{10}w_0w_0^\dagger-\frac2{1225}ff^\dagger .
@@ -217,19 +217,27 @@ Put \(m=\langle f,Tf\rangle\), \(d_h=\langle h,(I-T)h\rangle\), and \(d_Q=\sum_i
 \[
  I-T=\sum_{j\text{ successful}}L_j^\dagger(I-P_v)L_j+\sum_{j\text{ failed}}L_j^\dagger L_j .
 \]
-A branch contained in \(H\) contributes zero to \(m\). For a mixed branch, the normal form from the branch constraints gives \(A=(x,u+\alpha e)\) and, in the corrected singlet gauge, \(B=\kappa KA\). A phase correction on Bob's first column enforces this gauge when the two off-diagonal column products initially differ by phase. Output transformations preserving the singlet also preserve \(P_v\) after transposition. In this gauge \(L_j\operatorname{vec} M=\kappa\operatorname{vec}(A^\dagger M A)\), and the contribution to \(m\) is \(t a^2/2\), with \(t=|\kappa|^2\), \(a=|\alpha|^2\).
+A branch contained in \(H\) contributes zero to \(m\). For a mixed branch, the normal form from the branch constraints gives \(A=(x,u+\alpha e)\) and, in the corrected singlet gauge, \(B=\kappa KA\). A phase correction on Bob's first column enforces this gauge when the two off-diagonal column products initially differ by phase. The basis rotations used for the normal form are followed by this singlet correction. Any two corrected gauges differ by a transformation preserving the singlet, whose action after transposing Bob preserves \(P_v\). In this gauge \(L_j\operatorname{vec} M=\kappa\operatorname{vec}(A^\dagger M A)\), and the contribution to \(m\) is \(t a^2/2\), with \(t=|\kappa|^2\), \(a=|\alpha|^2\).
 
 In the quaternion matrix representation, left and right special unitaries put \(x=\operatorname{diag}(0,\sqrt{2X_0})\), \(X_0=\|x\|^2\). They preserve \(h,f\) and the sum of compression costs on the three \(w_i\). The determinant polarization condition gives \(u=\left(\begin{smallmatrix}0&b\\c&d\end{smallmatrix}\right)\) and \(bc=\alpha^2\). Write \(B_0=|b|^2/2\), \(C_0=|c|^2/2\), \(Y=\|u\|^2\ge B_0+C_0\). The two quaternion generators with off-diagonal compression have \(|\langle x,J_i u\rangle|^2=X_0 B_0\). The corresponding output entries are perpendicular to \(v\), giving a cost at least \(tX_0B_0\) on the three \(w_i\) after their factor \(1/2\). The difference of the two diagonal entries of the compression on \(h\) gives cost at least \(t(X_0-Y-\xi a)^2/[2(4+\xi^2)]\).
 
 If \(X_0\ge C_0\), the first cost is at least \(ta^2/4\) by \(a^2=4B_0C_0\). If \(X_0<C_0\), write \(r_0=C_0-X_0\). Then \(Y+\xi a-X_0\ge2(1+\xi)\sqrt{r_0 B_0}\). Since \(2(1+\xi)^2\ge4+\xi^2\), the second cost is at least \(tr_0B_0\). The combined cost is again at least \(ta^2/4\). Summing gives \(d_h+d_Q\ge m/2\).
 
-Finally \(S_{\rm loss}=\operatorname{tr}(D_+)-\operatorname{tr}(TD)\ge(2/25)(d_h+d_Q)\). Polarized Cauchy–Schwarz for \(T\) and \(I-T\) gives \(|\langle f,h\rangle|\le\sqrt m+\sqrt{d_h}\). Hence
+Define \(P_Q=\sum_i w_iw_i^\dagger\), \(P_h=hh^\dagger\), \(P_f=ff^\dagger\), and \(G=P_f+2P_h+2P_Q\). The coupled restriction is \(\operatorname{tr}(TG)\le8\). Since \(0\preceq T\preceq I\), for every \(\eta\ge0\),
 \[
- 2 S_{\rm loss}\ge
- \frac{4\xi^2}{25(4+\xi^2)(3+2\sqrt2)}.
+ \frac p2\le \operatorname{tr}\bigl(T(D-\eta G)\bigr)+8\eta
+ \le\operatorname{tr}\bigl((D-\eta G)_+\bigr)+8\eta .
 \]
-Subtract this loss from \(2\operatorname{tr}(D_+)\) to bound the success probability of each complete separable instrument and its supremum. The replay brackets the resulting algebraic upper within
-\((674006382354,674006382355)/10^{12}\), above the feasible lower \(2101/3275\).
+Take \(\eta=3/100\). The three quaternion eigenvalues become \(1/50\). The remaining block on \(g,f\) is
+\[
+ \begin{pmatrix}
+  2/25-8\eta/(4+\xi^2) & 1/25-4\eta\xi/(4+\xi^2)\\
+  1/25-4\eta\xi/(4+\xi^2) &
+  1/50-2/1225-\eta\bigl(1+2\xi^2/(4+\xi^2)\bigr)
+ \end{pmatrix}.
+\]
+Its determinant is negative, so it has a single positive eigenvalue. Applying the two-by-two eigenvalue formula bounds every complete instrument and its supremum. The replay brackets that bound strictly between \(672249354181/10^{12}\) and \(672249354182/10^{12}\). The feasible lower remains \(2101/3275\).
+
 
 ## Exact replay
 
