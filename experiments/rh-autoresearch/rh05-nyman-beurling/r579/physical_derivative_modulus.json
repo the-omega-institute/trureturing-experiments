@@ -1,0 +1,82 @@
+{
+  "scope": "written conditional theorem with supporting symbolic/directed checks",
+  "input_source_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "program_sha256": "3ba046a3f2094c9bdebe1a724a93b3ab2b64cdd0a0f413af8c7b22c1add87eca",
+  "counts": {
+    "exact_parameter_kernel_derivative": 1,
+    "exact_second_parameter_derivative": 1,
+    "exact_lower_boundary_derivative": 1,
+    "full_signed_kernel_primitive": 1,
+    "full_signed_tail_endpoint_zero": 1,
+    "full_signed_kernel_integral": 1,
+    "absolute_tail_majorant_primitive": 1,
+    "absolute_tail_endpoint_zero": 1,
+    "complete_absolute_tail_mass": 1,
+    "complete_reciprocal_fourth_tail": 1,
+    "constant_source_complete_mass": 1,
+    "exact_diagonal_source_sign": 1,
+    "moving_diagonal_coefficient_derivative": 1,
+    "constant_source_derivative_cancellation": 1,
+    "full_smooth_composition_second_derivative": 1,
+    "exact_logarithmic_smooth_second_derivative": 1,
+    "square_root_term_first_derivative": 1,
+    "square_root_term_second_derivative": 1,
+    "complete_tail_derivative_constant_eight": 1,
+    "moving_source_total_constant_ten": 1,
+    "physical_modulus_simplification": 1,
+    "depth_free_logarithmic_coefficient": 1,
+    "physical_modulus_increases_on_half_interval": 1,
+    "actual_full_series_parameter_domain": 1,
+    "full_smooth_R_derivative_budgets": 1,
+    "full_smooth_second_derivative_below_four": 1,
+    "joint_prefix_physical_oscillation_threshold": 1,
+    "original_pair_gap_exponent_nine_tenths": 1,
+    "joint_envelope_increases_on_half_interval": 1,
+    "denominator_logarithm_absorption": 1,
+    "complete_height_logarithm_control": 20,
+    "entire_L2_derivative_enclosures": 20,
+    "complete_square_root_derivative_budgets": 20,
+    "full_R_derivative_controls": 60,
+    "full_Ksm_curvature_controls": 60,
+    "same_denominator_logarithm_normalization": 8,
+    "actual_physical_scale_normalization": 56,
+    "joint_finite_prefix_bound": 56,
+    "small_stage_oscillation_bound": 32,
+    "unchanged_original_physical_input": 1
+  },
+  "total_assertions": 363,
+  "budget": {
+    "omega_at_two_power_minus_16_upper": "15963/163840",
+    "beta_lower_bound": "241854201821/268435456000",
+    "smooth_second_derivative_upper": "1533094134171718812781/500602164963484500000"
+  },
+  "smooth_fixtures": [
+    {
+      "Y": "64",
+      "shift": "-1",
+      "T": "[0.0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.68e-156]",
+      "Ksm_second": "[2.96853502391110197344543849334954492649970199042231770383970368348390546625458378679341985672300437075267739660835476492152026266052415673455225273075920 +/- 4.85e-153]"
+    },
+    {
+      "Y": "64",
+      "shift": "-1",
+      "T": "1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Ksm_second": "[2.96853502391110197344550402429377089287981134339050370814089859902950608474940341782690776580380613724124388368754787227363120825348393934459830364474501 +/- 2.67e-153]"
+    },
+    {
+      "Y": "64",
+      "shift": "-1",
+      "T": "[1.99000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.27e-154]",
+      "Ksm_second": "[2.96853502391110197344556955523799685925992069635868971244209351457510670324422304886039567488460790372981037076674097962574215384644372195464435455873082 +/- 1.32e-153]"
+    }
+  ],
+  "physical_modulus": "h*(5+4/(Y-1)*log(1/h)), 0<h<=1/2, original complete K=F+Phi",
+  "same_center_consequence": "if d0>=0 and both original same-side roots then t-s<st*exp(-9/(10*s)), t<=2^-16",
+  "unresolved": [
+    "original all-point source/Green realization is uncompiled",
+    "responsible original center and d0 sign are not acquired",
+    "no original-root exclusion"
+  ],
+  "lean_verified": false,
+  "new_verified_milestones": 0
+}
