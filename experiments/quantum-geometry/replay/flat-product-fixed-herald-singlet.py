@@ -60,38 +60,52 @@ def main():
         if value + partial_transpose != 2 * ((i, j) == (k, ell)):
             raise ArithmeticError("The octonion Gram failed the product-readout complement identity")
 
-    # Evaluate G(A0 ⊗ B0) on all four columns and all eight factor coordinates.
-    re = [[0] * len(outputs) for _ in range(8)]
-    im = [[0] * len(outputs) for _ in range(8)]
-    for (i, j), label in zip(inputs, signed_labels):
-        k = abs(label) - 1
-        sign = 1 if label > 0 else -1
-        for col, (a, b) in enumerate(outputs):
-            ar, ai = alice_real[i][a], alice_imag[i][a]
-            br, bi = bob_real[j][b], bob_imag[j][b]
-            re[k][col] += sign * (ar * br - ai * bi)
-            im[k][col] += sign * (ar * bi + ai * br)
-    w = [0, 1, -1, 0]
-    expected_real = [[2 * x if k == 0 else 0 for x in w] for k in range(8)]
-    expected_imag = [[2 * x if k == 1 else 0 for x in w] for k in range(8)]
-    if re != expected_real or im != expected_imag:
-        raise ArithmeticError("The filtered factor differs from 2(e0 + i e1)wᵀ")
+    # Conjugate success maps use the opposite signs in the imaginary numerators.
+    w_singlet = (0, 1, -1, 0)
+    w_parallel = (1, 0, 0, 1)
+    total = Fraction(0)
+    for alice_sign, bob_sign in product((1, -1), repeat=2):
+        re = [[0] * len(outputs) for _ in range(8)]
+        im = [[0] * len(outputs) for _ in range(8)]
+        for (i, j), label in zip(inputs, signed_labels):
+            k = abs(label) - 1
+            sign = 1 if label > 0 else -1
+            for col, (a, b) in enumerate(outputs):
+                ar, ai = alice_real[i][a], alice_sign * alice_imag[i][a]
+                br, bi = bob_real[j][b], bob_sign * bob_imag[j][b]
+                re[k][col] += sign * (ar * br - ai * bi)
+                im[k][col] += sign * (ar * bi + ai * br)
 
-    # Squaring the joint isometry's denominator 2 and dividing by tr(G†G) gives 100.
-    raw_output = gram(re, im)
-    sign_matrix = [[x * y for y in w] for x in w]
-    if raw_output != [[(8 * x, 0) for x in row] for row in sign_matrix]:
-        raise ArithmeticError("The output Gram differs from 8ww† before normalization")
-    success_matrix = [[Fraction(x, 4 * raw_trace) for x, _ in row] for row in raw_output]
-    probability = sum(success_matrix[j][j] for j in range(4))
-    conditional = [[entry / probability for entry in row] for row in success_matrix]
-    if probability != Fraction(4, 25) or conditional != [
-        [Fraction(x, 2) for x in row] for row in sign_matrix
-    ]:
-        raise ArithmeticError("The herald probability or normalized singlet differs")
-    print(f"PASS trace={raw_trace} squared_trace={raw_squared_trace} joint_herald={probability}")
-    for row in conditional:
-        print(" ".join(map(str, row)))
+        expected = w_singlet if alice_sign == bob_sign else w_parallel
+        product_output = gram(re, im)
+        if product_output != [[(8 * x * y, 0) for y in expected] for x in expected]:
+            raise ArithmeticError("The branch differs from its predicted Bell state")
+        probability = sum(Fraction(product_output[j][j][0], 4 * raw_trace) for j in range(4))
+        if probability != Fraction(4, 25):
+            raise ArithmeticError("A successful pair differs from 4/25")
+        total += probability
+
+        # J sends e0 to e1 and e1 to -e0. Each wing uses it on its own minus outcome.
+        corrected = [0] * len(outputs)
+        for col, (a, b) in enumerate(outputs):
+            image_a, sign_a = (a, 1) if alice_sign == 1 else (1 - a, (-1)**a)
+            image_b, sign_b = (b, 1) if bob_sign == 1 else (1 - b, (-1)**b)
+            corrected[2 * image_a + image_b] = sign_a * sign_b * expected[col]
+        if tuple(corrected) not in (w_singlet, tuple(-x for x in w_singlet)):
+            raise ArithmeticError("The local corrections failed to produce a singlet")
+
+    # A filter and its conjugate span precisely the first four coordinates.
+    for real, imag in ((alice_real, alice_imag), (bob_real, bob_imag)):
+        for i, j in product(range(5), repeat=2):
+            value = sum(real[i][k]*real[j][k] + imag[i][k]*imag[j][k] for k in range(2))
+            if value != (1 if i == j and i < 4 else 0):
+                raise ArithmeticError("The two local success effects do not sum to the four-plane projection")
+
+    if total != Fraction(16, 25):
+        raise ArithmeticError("The four-branch aggregate differs from 16/25")
+    print(f"PASS trace={raw_trace} squared_trace={raw_squared_trace} one_branch=4/25 four_branches={total}")
+    for x in w_singlet:
+        print(" ".join(str(Fraction(x * y, 2)) for y in w_singlet))
 
 
 if __name__ == "__main__":

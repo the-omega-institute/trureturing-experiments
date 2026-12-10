@@ -19,6 +19,28 @@ For arbitrary complex local success contractions, let \(A,B\) be their adjoints 
 
 The two success maps can act before the choices of local Pauli directions. In this finite tensor product model, the conditional correlator is \(-a\cdot b\). The directions \(a_0=z\), \(a_1=x\), \(b_0=(z+x)/\sqrt2\), and \(b_1=(z-x)/\sqrt2\) give absolute CHSH value \(2\sqrt2\). The chapter's remaining geometric task is to construct the two local instruments in distinct spacelike regions and preserve the singlet under preparation and transport. [Chapter composition issue](https://github.com/the-omega-institute/trureturing-books/issues/8449)
 
+## Two local success outcomes
+
+Each wing can use its filter and the complex conjugate filter as two distinct success outcomes. The corresponding two input subspaces are orthogonal and sum to the four-plane spanned by (e_0,ldots,e_3). Complete each local instrument with one failure effect on the (e_4) line. The signs (+) and (-) label the original and conjugate success filters.
+
+| Alice | Bob | Joint probability | Normalized output before correction |
+|---|---|---:|---|
+| (+) | (+) | (4/25) | (psi^-) |
+| (+) | (-) | (4/25) | (Phi^+) |
+| (-) | (+) | (4/25) | (Phi^+) |
+| (-) | (-) | (4/25) | (psi^-) |
+
+Here (|Phi^+
+angle=(|00
+angle+|11
+angle)/sqrt2). Each wing applies the unitary (J|0
+angle=|1
+angle, J|1
+angle=-|0
+angle) on its own minus outcome. Applying (J) on one wing sends (Phi^+) to the singlet up to phase. Applying it on both wings preserves the singlet up to phase. Both local corrections can be included in the success maps before choosing later measurement settings.
+
+All four joint outcomes now yield exactly the same normalized singlet, with total probability (16/25). This rate is optimal for one copy and at most two successful product-map labels per wing, with one Kraus map for each local label. Any fixed local unitary correction can be absorbed into a success contraction. The single product branch bound then gives at most (4/25) for each of the at most four contributing pairs.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-fixed-herald-singlet.py
 ~~~
