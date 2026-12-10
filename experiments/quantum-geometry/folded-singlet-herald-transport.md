@@ -577,6 +577,42 @@ as a miss has probability at most \(\eta\), the total miss is at most
 leaves between 42 and 43 parts per million for \(\eta\) in this bound.
 Calibration and control attempts have separate costs.
 
+#### A hard-cap lower bound for all rules on these records
+
+Any randomized rule with both errors at most \(1/100\) on the registered
+sparse-test classes needs at least 1282 active paid attempts in its
+deterministic cap. Fix the transferred calibration information in common
+under the two hypotheses. Take independent copies of the anchor-edge signal
+above. For the null use the same source, survivals and coherences except set
+\(\Im c_{+,+}=0\), which gives \(\mu=0\) and \(q=1/10\).
+Every return is heralded, and under either law the herald probability
+conditional on either labelled erasure is \((16/25-13/25)/(12/25)=1/4\).
+Use the same conditional flag law given herald status and the same timing
+and ID schedule. This gives both hypotheses a common conditional metadata
+law given the ten-atom record.
+
+The full one-attempt likelihood ratio is \(7/5,3/5,1\) on \(T=+1,-1,0\),
+respectively. A rule capped at \(n\) can be simulated on \(n\) attempts by
+ignoring records after it stops, including when its stopping and decision
+use the full record and private randomization. By Neyman–Pearson the
+most powerful test of size \(1/100\) fills the size budget in decreasing
+order of likelihood ratio, with a randomized decision at the boundary.
+Given \(k\) informative attempts and \(a\) positive signs the ratio is
+\(7^a3^{k-a}/5^k\). The replay sums the integer-weighted binomial tails
+above or at ratio 2 and sorts the remaining candidates in \([1,2)\).
+There is at most one candidate per \(k\), since increasing \(a\) by one
+multiplies the ratio by \(7/3\).
+
+The exact optimum power at 1281 is between \(0.989952378374\) and
+\(0.989952378375\), below \(99\%\). At 1282 it is between
+\(0.990001578991\) and \(0.990001578992\) for this pair. The two-point
+calculation and the registered 1662-attempt rule bracket the composite
+optimal cap in \([1282,1662]\). Calibration and controls have separate
+costs.
+
+Run the [exact replay](replay/folded-singlet-hard-cap.py) with
+`python3 -IB experiments/quantum-geometry/replay/folded-singlet-hard-cap.py`.
+
 ### A schedule in two spatial dimensions
 
 In a local Minkowski chart, use light speed one. Let Alice be at
