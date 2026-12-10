@@ -3,10 +3,10 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<951029/50000\). The feasible set is closed
+attained maximum \(19\le M<38041/2000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
-A positive cap \(B\) scales both bounds by \(B\). At unit cap the
-subclass \(\lambda_1(C)\ge4\) has maximum 19.
+A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
+At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
 
 ## Pinned premises
 
@@ -91,8 +91,8 @@ c_0+b_0=\frac{h_0}{h_0+F_0}\le e/m\le1/4,\qquad
 r_0\le2(c_0+b_0)^2\le1/8,\qquad b_0\le1/8.
 \]
 Delete the leading alignment's row and column of deficit \(d_0\).
-The retained skew part and the removed border each have rank at most
-two. On the retained hyperplane, contraction gives
+The whole skew part and the removed symmetric border each have rank
+at most two. On the retained hyperplane, contraction gives
 \((x^TPx)^2+(x^TH_{\rm sym}x)^2\le1\) for unit \(x\), so the retained
 symmetric part has squared operator norm at most \(1+e-d_0\), the
 sum of the retained deficits.
@@ -112,59 +112,220 @@ The arcsine derivative is at least one and at most \(9/8\) on
 \([0,1/3]\). It follows that
 \(\arcsin J+\arcsin\sqrt V\le\arcsin s+\arcsin\sqrt{V_0}\).
 
-The projective angle \(\theta\) between \(u,w\) is at most the sum of
-their angles to \(E^\perp\). The squared projection of \(u\) is at most
-\(U=(2t-r-m)/g\). For a least right singular vector \(y\) of \(A(w)\),
-each functional \(z'\mapsto x^TA(z')y\) for unit \(x\) has norm at
-most one and absolute value at \(w\) at most \(J\).
-Maximizing \(\alpha\cos\theta+\sqrt{1-\alpha^2}\sin\theta\) over
-\(0\le\alpha\le J\), then taking the supremum over \(x\) and testing
-\(y\) for the least singular value at \(u\), gives
+## Same-frame plane minor
+
+Continue with the actual slices \(U=A(u)\) and \(W=A(w)=H_{\rm sym}+K\)
+in the single leading SVD alignment. Choose signs with \(c=u\cdot w\ge0\).
+For every real \(x\), contraction of \(A(u+xw)\) gives the matrix inequality
 \[
-\arcsin\sqrt t\le
-\min(\pi/2,\arcsin s+\arcsin\sqrt{V_0}+\arcsin\sqrt U).
+D+2xB+x^2E\succeq0,\quad
+D=I-U^TU,\quad E=I-W^TW,\quad B=cI-\operatorname{sym}(U^TW).
 \]
+On any unit right vector \(y\) it implies the scalar coefficient minor
+\[
+(c-\langle Uy,Wy\rangle)^2\le
+(1-\|Uy\|^2)(1-\|Wy\|^2).
+\]
+This follows from nonnegativity of the all-real quadratic, including
+zero diagonal coefficients. By Cauchy--Schwarz, with
+\(\theta=\arccos c\), it gives
+\[
+|\arcsin\|Uy\|-\arcsin\|Wy\||\le\theta.
+\]
+The projective angle is at most the sum of the angles of \(u,w\) to
+the common bottom eigenline. The squared projection bounds onto
+the leading four-space are \(X=(2t-r-m)/g\) for \(u\) and
+\(V_f=(f-3-m)/g\le V\le V_0\) for \(w\).
+
+The collision guarantees dimension at least two for
+\(\ker(U^TU-tI)\). On any two-dimensional subspace of this kernel,
+\(\|Uy\|=\sqrt t\) for unit \(y\). The singular-value min-max principle
+thus gives
+\[
+\sigma_4(W)\le
+\sin\min(\pi/2,\arcsin\sqrt t+\arcsin\sqrt X+\arcsin\sqrt{V_0}).
+\tag{1}
+\]
+Using the same scalar minor on a least right singular vector of \(W\)
+gives
+\[
+\arcsin\sqrt t\le\arcsin J+\arcsin\sqrt X+\arcsin\sqrt{V_f}.
+\tag{2}
+\]
+
+Define the angular slack \(A_0\) and the energy deficit \(\Delta\) by
+\[
+A_0=\arcsin s+\arcsin\sqrt X+\arcsin\sqrt{V_0}-\arcsin\sqrt t,
+\qquad \Delta=3+s-f.
+\]
+By (2) and the previous bounds
+\(\arcsin\sqrt{V_0}-\arcsin\sqrt V\ge5b_0/4\) and
+\(\arcsin J-\arcsin s\le27b_0/56\), we have
+\(A_0\ge43b_0/56\ge0\). In particular the scalar angular bound
+\(\arcsin\sqrt t\le\min(\pi/2,\arcsin s+\arcsin\sqrt X+\arcsin\sqrt{V_0})\) holds.
+If \(s>m\), rationalize the square-root difference and use the
+arcsine derivative lower bound one to obtain
+\[
+\frac{\Delta}{2\sqrt{g(s-m)}}\le
+\arcsin\sqrt{V_0}-\arcsin\sqrt{V_f}
+\le A_0+\arcsin J-\arcsin s.
+\]
+Since \(J^2-s^2=8b_0^2/7\), the derivative upper bound \(9/8\) gives
+\[
+\Delta\le2\sqrt{g(s-m)}
+\left(A_0+\frac98\frac{4b_0^2}{7s}\right).
+\tag{3}
+\]
+When \(s=m\), the energy bounds give \(\Delta=0\) directly.
+
+Order the leading alignment so the deficit \(d_0\) is last. The
+total deficit off this index is \(1+e-d_0<1\), so all positive
+corrections meet this index. Their directed mass in the same doubly
+stochastic matrix \(M\) is at most \(2(1-M_{55})\).
+Consequently \(\|H_{\rm sym}\|_F^2\le1+s-(s-e)M_{55}\) and
+\(f\le3+s-(s-e)M_{55}\), since \(\|K\|_F^2\le2\).
+In the #2722 completion with contraction factor \(L\),
+\((H_{\rm sym})_{55}^2=d_0 L_{55}^2\le M_{55}\).
+Write
+\[
+H_{\rm sym}=\begin{pmatrix}H_4&h\\h^T&d\end{pmatrix},
+\qquad d^2\le\Delta/(s-e),\qquad \|H_4\|_{\rm op}\le J.
+\]
+The retained-corner bound is the same one used to bound the least
+singular value. If \(\varepsilon\ge J\), then \(\|H_4\|_F^2\le4\varepsilon^2\)
+and the energy of the border satisfies
+\[
+2\|h\|^2\ge1+s-\Delta-4\varepsilon^2-d^2.
+\]
+The symmetric border with zero retained corner has two singular
+values at least \(\|h\|-|d|/2\), by the two eigenvalues
+\((d\pm\sqrt{d^2+4\|h\|^2})/2\). Singular-value perturbation then bounds
+\(\sigma_2(H_{\rm sym})\ge\|h\|-|d|/2-\varepsilon\).
+
+The skew part has rank at most two and its two possible nonzero
+singular values coincide at \(\kappa\). The energy bounds give
+\(\kappa^2\ge1-\Delta/2\). In the guards below this is positive.
+For the orthogonal projector \(R\) onto the rank-two skew support,
+contraction yields
+\[
+H_{\rm sym}^2-K^2=(W^TW+WW^T)/2\preceq I,\qquad
+\|H_{\rm sym}R\|_F^2\le2(1-\kappa^2)\le\Delta.
+\]
+Set \(H_0=(I-R)H_{\rm sym}(I-R)\).
+Orthogonal block expansion gives
+\(\|H_{\rm sym}-H_0\|_F^2\le2\|H_{\rm sym}R\|_F^2\le2\Delta\).
+For \(\rho\ge\sqrt{2\Delta}\), singular-value perturbation gives
+\(\sigma_2(H_0)\ge\|h\|-|d|/2-\varepsilon-\rho\).
+The two skew singular values and the two lower-bounded singular
+values of \(H_0\) act on orthogonal spaces. Perturbing their sum once
+more by \(H_{\rm sym}-H_0\) yields
+\[
+\sigma_4(W)\ge
+\min(\kappa,\|h\|-|d|/2-\varepsilon-\rho)-\rho.
+\tag{4}
+\]
+
+For \(1/25\le s\le1/20\) and \(\sqrt{V_0}\le3/20\),
+\(\sqrt{g(s-m)}=g\sqrt{V_0}\le3/20\).
+Using (3), the symmetric border bound and (4), the following exact
+rational constants give strict bounds in each of two guards.
+In both rows use \(\varepsilon=51/1000\), \(\|h\|>71/100\) and
+\(\kappa>71/100\).
+
+| Upper bound on \(A_0\) | Upper bound on \(b_0\) | Upper bound on \(\Delta\) | Upper bound on \(\lvert d\rvert\) | \(\rho\) | Strict lower bound on \(\sigma_4(W)\) | Exclusion cap from (1) |
+|---|---|---|---|---|---|---|
+| \(1/750\) | \(1/500\) | \(1/2200\) | \(11/100\) | \(31/1000\) | \(271/500\) | \(27/50\) |
+| \(1/3000\) | \(1/2000\) | \(1/9000\) | \(55/1000\) | \(15/1000\) | \(1203/2000\) | \(3/5\) |
+
+The replay checks each constant comparison using rational arithmetic.
+All the estimates concern the same \(W\) selected by the leading
+skew theorem and the actual collision \(U\).
 
 ## Exact closed-box check
 
-Set \(\eta_*=1029/50000>1/64\). Cover
-\([0,1/4]\times[0,1/2]\times[0,1]\) by closed dyadic bisection.
-The projection quotient decreases in \(\eta,e\) for \(H\le1/2\)
-since the derivative numerators are \(H-1+e\) and \(5H-4-\eta\).
-With \(g_*=1-\eta_*-5s_{\rm lo}^2>0\), the projection upper bounds are
-\[
-V_*=\frac{\max_{[s_{\rm lo},s_{\rm hi}]}(s-4s^2)-\eta_*}{g_*},\qquad
-U_*=\frac{\min(t_{\rm hi},2t_{\rm hi}-r_{\rm lo})-\eta_*-4s_{\rm lo}^2}{g_*}.
-\]
-The maximum uses \(1/8\) clamped to the interval. Negative numerators
-exclude a box. The other linear tests use \(r>t\) and \(r+t\le1\).
+Set \(\eta_*=41/2000>1/64\), and take
+\(N=50000\cdot2^{24}\) so the threshold and outer endpoints are
+represented exactly. Cover \([0,1/4]\times[0,1/2]\times[0,1]\)
+by closed bisection. For a box let \(e_*\) be \(s_{\rm lo}^2\)
+rounded down to the grid and \(m_*=\eta_*+4e_*\).
+Let \(H_*=\min(t_{\rm hi},2t_{\rm hi}-r_{\rm lo})\); this bounds
+\(2t-r\) since \(r>t\). The linear cuts use
+\(s\ge m\), \(r>t\), \(r+t\le1\), \(2t-r\ge m\) and \(t>m\).
 
-For energy, bound the three terms of \(F\) separately. When
+For energy, bound the three terms of \(F\) separately, rounding the
+positive root up and the subtracted root down. When
 \(4r_{\rm hi}\le1-t_{\rm hi}\) and \(4t_{\rm hi}\le1-r_{\rm hi}\),
 the corresponding terms in the partial derivatives yield
 \(\partial_rF\ge0,\ \partial_tF\le0\), so use \(F(t_{\rm lo},r_{\rm hi})\)
-by continuity. The comparison is \(\sqrt C<\sqrt D+k\) with \(k>0\).
-For \(R=C-D-k^2\), test \(R<0\) or \(R^2<4Dk^2\).
+by continuity. Compare the resulting upper bound strictly against
+\(\eta_*+3e_*\).
 
-For the angle put \(T=t_{\rm lo},\ P=s_{\rm hi}^2,\ U=U_*,\ V=V_*\).
-With \(T>P\) and \(U+V<1\), compare the squared sines of the acute
-difference and sum using
+The projection quotient decreases in \(\eta,e\) for \(H\le1/2\)
+since the derivative numerators are \(H-1+e\) and \(5H-4-\eta\).
+It increases in \(H\). Lowering \(\eta,e\) keeps the positive
+denominator positive. Therefore with \(g_*=1-\eta_*-5e_*\),
+upper bounds for the projections are
 \[
-D=T+P-2TP-(U+V-2UV),\quad I=TP(1-T)(1-P),\quad K=UV(1-U)(1-V).
+V_*=(s_{\rm hi}-m_*)/g_*,\qquad X_*=(H_*-m_*)/g_*.
 \]
-The strict exclusion is \(D>0\), \(R=D^2-4(I+K)>0\), and
-\(R^2>64IK\). These are the guarded squarings of
-\(D>2(\sqrt I+\sqrt K)\). The replay clears denominators with
-integers on a \(2^{24}\) grid and uses the exact rational threshold.
-Both children contain the midpoint and every leaf must pass an
-exclusion test.
+After the linear cuts both numerators are nonnegative. The replay
+rounds their square roots up and clips them to one.
+
+For sine coordinates \(a,b\in[0,1]\) the function
+\[
+\sin\min(\pi/2,\arcsin a+\arcsin b)=
+\begin{cases}
+1 & a^2+b^2\ge1,\\
+a\sqrt{1-b^2}+b\sqrt{1-a^2} & a^2+b^2<1
+\end{cases}
+\]
+is increasing in both arguments. Round each positive term up on
+the grid to compute an upper bound. Compose the operation to obtain
+\(P\), an upper bound on the sine of the clipped sum
+\(\arcsin s+\arcsin\sqrt X+\arcsin\sqrt{V_0}\).
+If \(t_{\rm lo}>P^2\) the old angular test excludes the box.
+
+For the new minor test, use the same operation with
+\(\sqrt{t_{\rm hi}}\) rounded up in place of \(s_{\rm hi}\)
+to obtain a fourth-singular-value upper bound. When \(P\le1/3\),
+the angular sum is unclipped for any admissible point. By the
+mean value theorem and the derivative bound on \([0,1/3]\),
+\[
+A_0\le\tfrac98(P-\sqrt{t_{\rm lo}}),
+\]
+where the lower square root is rounded down. Thus both guards and
+the two distinct exclusion caps are tested with inclusive integer
+comparisons. The strict separation in (4) excludes equality in
+the caps. Both children contain the midpoint and every leaf must
+pass an exclusion test.
 
 ~~~sh
 python3 -I -B experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py
 ~~~
 
-The replay gives 917 linear, 175636 energy, and 210755 angular
-exclusions after 387307 splits. Reaching the split limit or the grid
-resolution raises an error. This checks the scalar exclusion, which,
-with the matrix reduction and attainment, yields the strict bound.
-Full-class sharpness at 19 remains open.
+The replay gives 804 linear, 280596 energy, 22135 angular and 376080
+minor exclusions after 679614 splits, for 679615 leaves.
+Reaching the split limit or the grid resolution raises an error.
+Together with the matrix reduction and attainment, this finite
+integer computation gives the strict bound.
+
+## Regression anchors and numerical scope
+
+The #2722 replay checks the signed-octonion spectrum and PSD
+completion identity. The #2753 three-cut certificate established
+\(M<951029/50000\).
+The previous scalar relaxation has an exact survivor at
+\((\eta,s,t,r)=(41/2000,11/250,169/2000,1261/10000)\).
+The replay checks its positive energy and angular slacks with
+directed roots, then excludes the same row using (1)--(4).
+The equal-spectrum plane fixture retains the same Frobenius
+coupling and shows a bad-plane minor of \(-5/16\), illustrating
+the importance of the relative frame. The fixtures concern only the scalar relaxation and the two-plane
+constraint.
+
+Exploratory runs at \(19.02048\) and with only the first minor guard
+at \(19.0205\) reached grid exhaustion. Their unresolved boxes leave
+the respective exclusions undecided. Full-class sharpness at 19
+remains open. The strict upper bound here is a mathematical proof
+using the pinned skew theorem and exact integer cover. Its Lean
+formalization and hosted checks are pending.
