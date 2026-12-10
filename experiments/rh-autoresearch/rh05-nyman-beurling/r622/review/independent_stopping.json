@@ -1,0 +1,157 @@
+{
+  "scope": "independent finite exact controls; no roots, analytic acceptance or Lean verification",
+  "program_sha256": "3b14da33d5af41ea8b5fc80a59a9850bc5740a75fb62d6cdf0ccca55f404b241",
+  "prior_quadratic_arithmetic_sha256": "54dd07077bc97bb1af12f1043be2e6601fd7531a39b1d1648edeef3e450c6064",
+  "stopping_branches": {
+    "controlled": 76,
+    "remote": 26,
+    "comparable": 2,
+    "internal": 4
+  },
+  "forced_branches": {
+    "internal": 16,
+    "comparable": 16,
+    "remote": 16
+  },
+  "physical_rational_cases": 1890,
+  "quadratic_remote_cases": [
+    {
+      "B": 8,
+      "q": 1,
+      "q_previous": 1,
+      "J": 1451,
+      "native_cutoff_j0": 7255
+    },
+    {
+      "B": 20,
+      "q": 1,
+      "q_previous": 1,
+      "J": 9671,
+      "native_cutoff_j0": 48355
+    },
+    {
+      "B": 32012,
+      "q": 1,
+      "q_previous": 1,
+      "J": 25618723391,
+      "native_cutoff_j0": 128093616955
+    },
+    {
+      "B": 8,
+      "q": 2,
+      "q_previous": 1,
+      "J": 4729,
+      "native_cutoff_j0": 23645
+    },
+    {
+      "B": 20,
+      "q": 2,
+      "q_previous": 1,
+      "J": 31405,
+      "native_cutoff_j0": 157025
+    },
+    {
+      "B": 32012,
+      "q": 2,
+      "q_previous": 1,
+      "J": 83004779029,
+      "native_cutoff_j0": 415023895145
+    },
+    {
+      "B": 8,
+      "q": 5,
+      "q_previous": 2,
+      "J": 28295,
+      "native_cutoff_j0": 141475
+    },
+    {
+      "B": 20,
+      "q": 5,
+      "q_previous": 2,
+      "J": 187751,
+      "native_cutoff_j0": 938755
+    },
+    {
+      "B": 32012,
+      "q": 5,
+      "q_previous": 2,
+      "J": 495979329959,
+      "native_cutoff_j0": 2479896649795
+    }
+  ],
+  "cutoff_cases": [
+    {
+      "gap_bits": 10,
+      "native_bits": 10,
+      "auxiliary_bits": 19
+    },
+    {
+      "gap_bits": 100,
+      "native_bits": 100,
+      "auxiliary_bits": 199
+    },
+    {
+      "gap_bits": 9602,
+      "native_bits": 9602,
+      "auxiliary_bits": 19203
+    },
+    {
+      "gap_bits": 10000,
+      "native_bits": 10000,
+      "auxiliary_bits": 19999
+    }
+  ],
+  "assertions": {
+    "positive_complete_quotient_digit": 2886,
+    "first_small_cylinder_stop": 108,
+    "exact_cylinder_length": 108,
+    "midpoint_inside_stopping_cylinder": 108,
+    "exact_complete_quotient_reconstruction": 108,
+    "convergent_orientation_parity": 108,
+    "all_one_center_same_cylinder": 108,
+    "all_one_center_midpoint_distance": 108,
+    "pair_covered_at_three_halves_radius": 108,
+    "controlled_prefix_digit_cap": 76,
+    "first_offending_digit_only": 32,
+    "exact_signed_parent_distance": 32,
+    "physical_parent_height_bounds": 32,
+    "external_parent_membership": 87,
+    "remote_parent_ratio_below_two": 69,
+    "comparable_parent_ratio": 18,
+    "comparable_parent_full_height_budget": 18,
+    "internal_parent_membership": 20,
+    "forced_parent_parity": 16,
+    "each_parent_branch_nonempty": 48,
+    "forced_case_literal_pair_cutoff": 48,
+    "all_three_branches_realized": 1,
+    "physical_chart_determinant": 90,
+    "literal_physical_denominator_not_terminal_height": 1890,
+    "physical_rational_transport": 1890,
+    "physical_chart_both_orientations": 1890,
+    "quadratic_base_chart_unimodular": 3,
+    "embedded_counterfamily_chart_determinant": 9,
+    "large_digit_counterfamily_in_retained_tail_band": 9,
+    "embedded_discriminant_five": 9,
+    "embedded_exact_quadratic_root": 9,
+    "embedded_signed_root_derivative": 9,
+    "forbidden_cylinder_positive_margin": 9,
+    "all_denominator_parent_norm_contradiction_constant": 9,
+    "finite_norm_nonzero": 765,
+    "finite_norm_exact_identity": 765,
+    "finite_norm_lower_bound": 765,
+    "counterfamily_literal_native_cutoff": 27,
+    "counterfamily_uniform_parent_norm_radius": 27,
+    "counterfamily_first_large_digit_parent_remote": 27,
+    "BA_branch_literal_N_finite_recursion_range": 4,
+    "BA_branch_auxiliary_cutoff_range": 4,
+    "BA_branch_complete_tail_three_eighths_radius": 4,
+    "BA_branch_tail_binary_slack_given_prior_E_bound": 2
+  },
+  "total_assertions": 12463,
+  "verified_metric_delta": 0,
+  "limits": [
+    "the analytic finite-reciprocity identity and prior E bound are not proved here",
+    "finite controls support the written all-denominator norm argument",
+    "neither counterfamily endpoint is asserted to satisfy the original equations"
+  ]
+}

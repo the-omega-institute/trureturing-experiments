@@ -1,0 +1,71 @@
+{
+  "assertions": 32319,
+  "counts": {
+    "previous_cylinder_not_stopped": 8391,
+    "irrational_nontermination": 8391,
+    "prefix_determinant": 8391,
+    "controlled_center_distance": 603,
+    "left_endpoint_in_comparable_radius": 603,
+    "right_endpoint_in_comparable_radius": 603,
+    "controlled_finite_prefix_digit_cap": 603,
+    "controlled_infinite_all_one_tail_cap": 603,
+    "literal_native_cutoff": 1080,
+    "native_cutoff_product": 1080,
+    "signed_parent_distance_with_full_denominator": 477,
+    "large_digit_height": 477,
+    "external_far_height": 429,
+    "remote_ratio_below_two": 420,
+    "internal_including_endpoint": 48,
+    "comparable_external_ratio": 9,
+    "comparable_collar_height": 9,
+    "all_four_irrational_stopping_branches_realized": 1,
+    "actual_chart_unimodular": 1,
+    "actual_physical_denominator_bits": 1,
+    "initial_four_orientation_reversal": 1,
+    "counterfamily_physical_determinant": 2,
+    "counterfamily_discriminant_five": 2,
+    "actual_band_large_digit_center": 2,
+    "counterfamily_in_actual_retained_band": 2,
+    "counterfamily_quadratic_root": 2,
+    "counterfamily_derivative_sign": 2,
+    "forbidden_digit_cylinder_boundary_margin": 2,
+    "counterfamily_literal_native_cutoff": 6,
+    "all_denominator_parent_norm_radius": 6,
+    "all_denominator_parent_norm_contradiction": 6,
+    "first_excessive_digit_parent_is_remote": 6,
+    "remote_full_physical_height": 6,
+    "fixed_cap_center_cover_obstruction": 12,
+    "terminal_denominator_is_physical": 10,
+    "sampled_rational_norm_nonzero": 10,
+    "sampled_exact_rational_norm_bound": 10,
+    "unchanged_fixed_T0_input_hash": 1,
+    "all_fourteen_retained_debits": 1,
+    "quarter_power_bound_monotonicity_coefficients": 1,
+    "general_BA_finite_error_binary_bound": 1,
+    "general_BA_complete_tail_bound": 1,
+    "general_BA_literal_cutoff_range": 3,
+    "complete_tail_keeps_actual_gap": 3,
+    "retained_original_two_root_secant_separation": 1
+  },
+  "finite_branch_cases": {
+    "controlled": 603,
+    "remote": 420,
+    "internal": 48,
+    "comparable": 9
+  },
+  "physical_counterfamilies": [
+    {
+      "B": 32012,
+      "J_bits": 9701,
+      "remote_Q_bits": 4836
+    },
+    {
+      "B": 64023,
+      "J_bits": 9703,
+      "remote_Q_bits": 4836
+    }
+  ],
+  "lean_verified": false,
+  "original_roots_acquired": false,
+  "analytic_identities": "external written suppliers; not certified by these controls"
+}
