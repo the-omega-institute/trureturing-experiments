@@ -674,6 +674,9 @@ $$
 
 The projector $P$ also gives $\Delta\le kx$. With the first pair, the bracket is at least $919/25600>k^2$. If $\Delta>0$, this forces $\delta<\epsilon$ and yields $\Delta\le\min\{kx,k^2\epsilon^2-x/32\}$. Its maximum is $(343/13200)\epsilon^2$. When $\epsilon\le1/140$, substituting $\delta<\epsilon$ makes the bracket for the second pair strictly positive, giving the smaller coefficient. The estimate applies to every feasible Gram at the stated distance. Extending it by compactness to all near-maximizers requires identifying the full maximizing set with $\mathcal O$.
 
+For paths approaching the local orbit, the sharp asymptotic quadratic coefficient is $157/64000$. Write $d(D)=-2\operatorname{tr}(C_0D)$ and $h(D)=\operatorname{tr}((P+S)DC_0^+D)-k\lVert D\rVert_{\mathrm F}^2$ for $D=C-C_0$. The same replay verifies $h(V)+(157/64000)d(V)^2\ge0$ on the 23-dimensional space $SPVP=0$ inside the real product-flat difference space. It computes each XOR-graded kernel and checks the restricted form by exact elimination. The existing local bound forces $\delta<\epsilon$ whenever $\Delta=T-k\epsilon>0$. Thus $D/\epsilon$ stays bounded and any limiting direction $V$ satisfies $d(V)=1$ and $SPVP=0$. The latter follows from $PDP\succeq0$ and $0\le\operatorname{tr}(SPDP)\le k\delta^2-\Delta$. The Schur-complement bound gives $\Delta\le-h(D)+O(\delta^3)$, so $\limsup\Delta/\epsilon^2\le157/64000$. The rank-13 sign chord attains this coefficient in the limit. Extending the statement to every near-maximizing sequence requires the separate classification of the purity maximizers.
+
+
 ### Spectral stability near the five-by-five maximum
 
 ```sh
