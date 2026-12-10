@@ -464,8 +464,47 @@ def check_receiver_held_first_effect():
     print("PASS fixed quaternion first effect 3/25, nonproduct obstruction, refined success 8/25")
 
 
+
+def check_mixed_public_first_effect():
+    x = [scale(Q(1, 2), ONE), scale(Q(1, 2), I), ZERO, ZERO, ZERO]
+    branches = [(x, [ZERO, ZERO, scale(Q(1, 3), I), ZERO, (Q(sign, 3), 0)])
+                for sign in (1, -1)]
+    singlet = (0, 1, -1, 0)
+    target = [[(Q(1, 9)*u*v, 0) for v in singlet] for u in singlet]
+    effects = []
+    for columns in branches:
+        partner = tuple(octonion_conjugate(v) for v in columns)
+        raw = [[scale(4, value) for value in row] for row in branch_gram(columns, partner)]
+        assert raw == target
+        assert gram(columns) == [[(Q(1, 2), 0), ZERO], [ZERO, (Q(2, 9), 0)]]
+        assert Q(2, 25)*trace(raw) == Q(4, 225)
+        effects.append([[scale(2, value) for value in row] for row in local_effect(columns)])
+
+    opposite_partner = tuple(octonion_conjugate(v) for v in branches[1])
+    cross = branch_gram(branches[0], opposite_partner)
+    # Bob's optimized effect has twice the unscaled weight.
+    assert scale(8, cross[3][3]) == (Q(16, 81), 0)
+
+    combined = [[add(effects[0][i][j], effects[1][i][j]) for j in range(5)]
+                for i in range(5)]
+    assert all(
+        combined[i][j] == add(scale(2, mul(x[i], conj(x[j]))),
+                              (Q(2, 9), 0) if i == j and i in (2, 4) else ZERO)
+        for i, j in product(range(5), repeat=2))
+    assert combined[4][4] == (Q(2, 9), 0) and all(combined[i][4] == ZERO for i in range(4))
+    assert trace(combined) == Q(13, 9)
+    # The coarse spectrum is (1, 2/9, 2/9, 0, 0).
+    assert 2*dot(x, x)[0] == 1
+    assert all(combined[i][i] == (Q(2, 9), 0) for i in (2, 4))
+    # E_+ <= E follows because the residual is exactly the other PSD effect.
+    assert [[add(combined[i][j], scale(-1, effects[0][i][j])) for j in range(5)]
+            for i in range(5)] == effects[1]
+    print("PASS mixed public branches give 4/225 each and the private rank-three effect fails.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     main()
     check_receiver_held_first_effect()
+    check_mixed_public_first_effect()

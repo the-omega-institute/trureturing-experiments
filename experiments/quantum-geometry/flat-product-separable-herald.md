@@ -344,6 +344,74 @@ reply sum to \(F_b\otimes D_b\preceq E\). The two small entries give
 trace at most four, giving the same upper bound. The replay checks
 the exact singlet branch Grams and both effect budgets.
 
+## A fixed public first effect involving the fifth coordinate
+
+Keep the receiver-held acceptance and fixed-public-context model.
+Let \(e=e_4\), \(P=P_H\), and suppose the first effect \(E\) has
+\(a=\langle e,Ee\rangle>0\). Put \(h=PEe\) and
+\(S=PEP-hh^\dagger/a\) on \(H\). A positive exact singlet rate
+is possible precisely when \(S=xx^\dagger\) has rank one and
+\[
+ h^T h=-a^2,\qquad x^T x=x^T h=0 .
+\]
+These transposes use the signed-basis complex bilinear form.
+The \(x\) condition is invariant under its unimodular choice.
+In that case write \(u=h/\sqrt a\), \(q=\|x\widetilde u\|^2+a\|x\|^2\),
+and \(\lambda=\lambda_{\max}(E)\). The unconditional optimum
+is \(2q/(25\lambda)\).
+
+At a positive accepted Bob term, all effective Alice adjoints
+have their output on the corrected singlet line or zero.
+Their effects sum to \(E\) because Alice's terminal channel
+preserves trace. If the Bob adjoint had range in \(H\), the
+two diagonal product constraints would force the \(e\)
+components of every Alice term to vanish. That contradicts
+\(a>0\).
+
+Use the same output basis rotation on both wings, preserving
+the singlet line, so Bob's two columns are \(y\in H\) and
+\(v+\beta e\), with \(y,\beta\ne0\). For an Alice term write the
+columns as \(x_j+\alpha_j e\). The \(He\) part of the two zero
+diagonal products and the zero off-diagonal sum yields
+\[
+ \alpha_0=0,\qquad
+ \beta x_1=-\alpha_1\widetilde v,\qquad
+ \beta x_0=-\alpha_1\widetilde y .
+\]
+Thus every effective Alice adjoint for this Bob term is
+proportional to \(KB\). A zero-output term also has \(x_0=0\)
+from its \(01\) product, which forces \(\alpha_1=0\) and the
+whole term to vanish. Consequently \(E\) is a positive
+multiple of \(KBB^\dagger K\), of rank two.
+
+Choose a representative \(A=(x,u+\sqrt a\, e)\) with
+\(AA^\dagger=E\). The two zero diagonals and the opposite
+off-diagonals of the product with \(KA\) give the three
+bilinear identities in the statement by quaternion norm
+polarization. Conversely these identities make the two
+diagonals zero and the off-diagonals opposite. Each nonzero
+product has squared norm \(q\), with a nonzero \(He\) part.
+For a refined Bob term with \(BB^\dagger=tKEK\), its mass
+after summing Alice's effects is \(2tq/25\). Bob's effect
+budget gives \(\sum t\le1/\lambda\). To attain the bound,
+realize Alice's first effect by \(A^\dagger\), and let Bob's
+accepting adjoint be \(KA/\sqrt\lambda\).
+Both unused local effects admit abort completions.
+
+A rational fixture separates public and private first
+information. Take \(x=(e_0+i e_1)/2\) and
+\(A_\pm=(x,(i e_2\pm e_4)/3)\). Each public effect \(E_\pm\)
+has nonzero eigenvalues \(1/2,2/9\), and its optimized
+unconditional mass is \(4/225\). The two effects sum to
+a valid first submeasurement of rank three. When their
+sign label is private at Bob's decision, the resulting
+public effect has \(a=2/9\) and \(h=0\), hence zero
+receiver-held success. With an additional terminal Alice
+accept flag, \(E_+\) is an available subeffect of the coarse
+first effect and its \(4/225\) branch is again attainable.
+The replay checks the matched singlet products, a crossed
+product, and the first and terminal effect budgets.
+
 ## Exact replay
 
 ~~~sh
