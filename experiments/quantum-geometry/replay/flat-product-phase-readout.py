@@ -191,9 +191,17 @@ def check_grouped_bases():
 
 def check_spectral_margin():
     score_error = Q(1, 10000)
-    exact_flat_radius = 125 * score_error
-    assert exact_flat_radius == Q(1, 80)
-    assert 1 - Q(49, 50) - exact_flat_radius == Q(3, 400)
+    coefficient_error = 25 * score_error / 4
+    orientation = [[int(i < k) - int(k < i) for k in LABELS] for i in LABELS]
+    cells = list(product(LABELS, repeat=2))
+    errors = [[coefficient_error * orientation[i][k] * orientation[j][ell]
+               for k, ell in cells]
+              for i, j in cells]
+    assert transpose_second(errors) == scale(-1, errors)
+    row_bound = max(sum(map(abs, row)) for row in errors)
+    assert row_bound == 16 * coefficient_error == Q(1, 100)
+    assert frobenius_squared(errors) == (125 * score_error)**2
+    assert 1 - Q(49, 50) - row_bound == Q(1, 100)
 
 
 if __name__ == "__main__":

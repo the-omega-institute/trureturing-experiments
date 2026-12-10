@@ -33,16 +33,18 @@ A product of two such local bases gives four rectangle scores from the same outc
 
 Let \(J_{ik}=e_i e_k^{\mathsf T}-e_k e_i^{\mathsf T}\). The 100 matrices \(J_{ik}\otimes J_{j\ell}\) form a Frobenius-orthogonal basis of the odd part of a real symmetric Gram, each with squared norm four. Indeed, partial-transpose oddness and total symmetry force alternation in both pairs of indices. For the linear reconstruction \(\widehat X=\sum\widehat x_{ik,j\ell}J_{ik}\otimes J_{j\ell}\),
 \[
- \|\widehat X-X\|_{\rm op}\le \|\widehat X-X\|_{\rm F}
+ \|\widehat X-X\|_{\rm F}
  =2\sqrt{\sum(\widehat x_{ik,j\ell}-x_{ik,j\ell})^2}
  \le 125e/\gamma .
 \]
+In the row for cell \((i,j)\), only the 16 cells \((k,\ell)\) with \(k\ne i\) and \(\ell\ne j\) can be nonzero. Each such entry is a signed copy of one coefficient error. The maximum absolute row sum bounds the operator norm of the real symmetric error matrix, giving \(\|\widehat X-X\|_{\rm op}\le100e/\gamma\).
+
 If \(\|V\|_{\rm op}\le\eta\), the smallest eigenvalue of the raw partial transpose lies in
 \[
- [1-\lambda_{\max}(\widehat X)-(\eta+125e/\gamma),\
-  1-\lambda_{\max}(\widehat X)+(\eta+125e/\gamma)] .
+ [1-\lambda_{\max}(\widehat X)-(\eta+100e/\gamma),\
+  1-\lambda_{\max}(\widehat X)+(\eta+100e/\gamma)] .
 \]
-This follows by comparing Rayleigh quotients for \(C^\Gamma=I+V-X\) and \(I-\widehat X\). A nonnegative lower endpoint certifies PPT. A negative upper endpoint certifies NPT. In a numerical application use a certified enclosure for \(\lambda_{\max}(\widehat X)\). For example, exact flatness, exact quadrature and \(e=1/10000\) give radius \(1/80\). An upper bound \(49/50\) on the reconstructed largest eigenvalue certifies a positive raw partial transpose with margin at least \(3/400\).
+This follows by comparing Rayleigh quotients for \(C^\Gamma=I+V-X\) and \(I-\widehat X\). A nonnegative lower endpoint certifies PPT. A negative upper endpoint certifies NPT. In a numerical application use a certified enclosure for \(\lambda_{\max}(\widehat X)\). For example, exact flatness, exact quadrature and \(e=1/10000\) give radius \(1/100\). An upper bound \(49/50\) on the reconstructed largest eigenvalue certifies a positive raw partial transpose with margin at least \(1/100\).
 
 ## Why signs matter
 
