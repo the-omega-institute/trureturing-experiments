@@ -766,6 +766,7 @@ def verify_five_by_five():
               f"moments={moments}  mixed coefficients={coefficient_checks}")
 
         if n == 5:
+            verify_five_by_five_partial_transpose(blocks, row_energies)
             rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
             frame = (
                 *(row + (0, 0, 0) for row in rotation),
@@ -777,6 +778,36 @@ def verify_five_by_five():
             _, rotated_row_gram, rotated_moments = verify_flat_factor(rotated, n, raw_purity)
             assert rotated_row_gram == row_gram
             print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
+
+
+def verify_five_by_five_partial_transpose(blocks, row_energies):
+    # Each block has fixed first-factor indices. Transposing the second
+    # factor transposes within blocks, including the diagonal blocks.
+    for i, j, k, l in product(range(5), repeat=4):
+        identity_entry = int(i == k and j == l)
+        assert blocks[i][k][l][j] == 2 * identity_entry - blocks[i][k][j][l]
+
+    # The nonzero eigenvalues of the raw Gram are the verified diagonal
+    # entries of the row Gram. The remaining 17 eigenvalues are zero.
+    spectrum = row_energies + (0,) * (25 - len(row_energies))
+    ppt_limit = Fraction(1, max(spectrum) - 1)
+    assert ppt_limit == Fraction(1, 4)
+    for t, expected in (
+        (Fraction(0), Fraction(0)),
+        (ppt_limit, Fraction(0)),
+        (Fraction(1, 3), Fraction(1, 75)),
+        (Fraction(1, 2), Fraction(1, 10)),
+        (Fraction(1), Fraction(9, 25)),
+    ):
+        partial_transpose_spectrum = tuple(1 + t * (1 - value) for value in spectrum)
+        assert sum(partial_transpose_spectrum) == 25
+        assert (min(partial_transpose_spectrum) >= 0) == (t <= ppt_limit)
+        negative_mass = -sum(value for value in partial_transpose_spectrum if value < 0)
+        assert Fraction(negative_mass, 25) == expected
+    endpoint_negativity = sum(Fraction(max(value - 2, 0), 25) for value in spectrum)
+    assert endpoint_negativity == Fraction(9, 25)
+    print(f"  positive partial transpose for t <= {ppt_limit}, "
+          f"endpoint negativity={endpoint_negativity}")
 
 
 def verify_signed_five_by_five():
