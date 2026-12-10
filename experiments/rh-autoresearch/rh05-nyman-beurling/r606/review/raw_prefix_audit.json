@@ -1,0 +1,41 @@
+{
+  "scope": "exact finite controls and statement-provenance audit; no Lean",
+  "program_sha256": "dcb14d0cc7040bf64cbc9e08dea7a29675877c1fc713f6a70843781748444588",
+  "raw_program_sha256": "066ec51ab73c8fae35abde73fe9abb2fe213853f03e2591a0067c29fb7c833cc",
+  "raw_prefix_argument": "Each arbitrary-shift q_i block is bounded by1/(6q_i)+floor(q_i^2/4)/(q_i*q_next) for B2 and1/(8q_i^2)+floor(q_i^2/4)/(2*q_i*q_next) for B3. Greedy caps bound the raw sum. Stored C2 adds upward-rounded nonnegative mu*B, so also bounds raw prefixes, while centered prefixes need that addition.",
+  "ranges": {
+    "reverse_baseline": {
+      "old_cutoff": "2^368",
+      "new_cutoff": "2^367",
+      "first_grid": -22804,
+      "last_acquired_grid": -22300,
+      "last_required_grid": 562
+    },
+    "forward_R573": {
+      "old_cutoff": "2^367",
+      "new_cutoff": "2^400",
+      "first_grid": -22804,
+      "last_acquired_grid": -22300,
+      "last_required_grid": 562
+    },
+    "combined_acquired": {
+      "old_cutoff": "2^368",
+      "new_cutoff": "2^400",
+      "first_grid": -22804,
+      "last_acquired_grid": -22300
+    }
+  },
+  "both_omission_allowances_retained": true,
+  "reverse_radius": "[6.97689895685156061090587437747540765473891012058394245112347488743893558613788909320302047582867943700000000000000000000000000000000000000000000000000e-431 +/- 1.16e-531]",
+  "forward_radius": "[6.97689895685156061090587437747540765473891012058394245112347488743893558613788909320302047582867943700000000000000000000000000000000000000000000000000e-431 +/- 1.24e-531]",
+  "assertions": {
+    "exact_raw_origin_B2": 11085,
+    "exact_centered_origin_B2": 11085,
+    "exact_raw_origin_B3": 11085,
+    "same_node_exact_telescoping": 27,
+    "current_raw_budget_nonnegative_mean_enlargement": 8,
+    "reverse_allowance_identity": 1,
+    "two_allowances_numerical_agreement": 1
+  },
+  "total_assertions": 33292
+}
