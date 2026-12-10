@@ -1,0 +1,53 @@
+{
+  "scope": "post-blind comparison and owner-strip audit; finite supporting checks, no Lean",
+  "program_sha256": "0ca4bb981ef11fd16a5c9e279d1c5089308cf7e70a13a8d6e678c17bcdf61b8f",
+  "blind_result_sha256": "593561c3d2875592d973ce8ff2ac36d2ad6b211a2ec838aec3255844b2be9ff9",
+  "owner_source_result_sha256": "5d028a0ed79a0a4877cae33da11d89bfc30eb8bbb2a8bb17793459facd80c535",
+  "owner_physical_result_sha256": "036131d3d4fe72479ffcc0fcbaf5d5d1879b11fd177943e135dcf8cd1d0767cc",
+  "owner_strip_program_sha256": "23a54a5489e6761cfa6f27a8aaebc6cbd33af8e937963a2988c15be5c4cb0df0",
+  "old_strip_formula_containment": true,
+  "owner_boundary_constant": [
+    "[14.869616649251088559898842418826502936041185428086080091093307321257440326415296064444624366953151595629002268 +/- 1.74e-109]",
+    "[14.869616649251088559898842418826502936041185428086080091093307321257440326415296064444624366953151595629002268 +/- 1.74e-109]"
+  ],
+  "exact_band_width_ratio": [
+    "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "both_same_mathematical_verdicts": true,
+  "counts": {
+    "saved_blind_physical_producer_identity": 1,
+    "saved_blind_consumer_precedes_owner_read": 1,
+    "current_owner_source_and_physical_producer_identity": 1,
+    "owner_physical_binds_current_source": 1,
+    "all_use_same_r597_finite_source": 1,
+    "identical_complete_serialized_finite_grid": 1,
+    "zero_new_grid_nodes_both_consumers": 1,
+    "owner_strip_domain_and_cosine_lower_bound": 1,
+    "owner_24_constant_dominates_both_boundary_integrals": 1,
+    "owner_serialized_strip_debit_contains_recomputation": 1,
+    "owner_discretization_threshold": 1,
+    "old_discretization_formula_containment": 1,
+    "all_eight_nontarget_debits_identical": 8,
+    "complete_reverse_conversion_debit_preserved": 1,
+    "independent_strip_bound_strictly_smaller": 1,
+    "same_source_complete_balls_overlap": 1,
+    "rounded_physical_source_radii_agree": 1,
+    "physical_third_child_height_enclosures_overlap": 1,
+    "both_certify_strict_negative_height": 1,
+    "same_exact_physical_third_child": 1,
+    "same_full_parent_and_child_denominator_bits": 1,
+    "same_new_common_cf_length": 1,
+    "same_acquired_digit_three": 1,
+    "same_remaining_next_digit_range": 1,
+    "same_reciprocal_phase_tube": 1,
+    "same_strict_crossing_and_both_tie_exclusion": 1,
+    "exact_root_bands_overlap": 1,
+    "exact_root_band_width_agreement_100_digits": 1,
+    "contraction_factors_agree": 1,
+    "identical_full_latest_gap_denominator": 1,
+    "same_complete_original_pair_gap_barrier": 1,
+    "neither_claims_original_pair_exclusion": 1
+  },
+  "total_assertions": 39
+}

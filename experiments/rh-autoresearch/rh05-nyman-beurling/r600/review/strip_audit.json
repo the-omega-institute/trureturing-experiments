@@ -1,0 +1,51 @@
+{
+  "scope": "independent written contour/interlace audit, finite supporting checks; not Lean",
+  "program_sha256": "9ae0600a250802140b163b70803dd93eb6945f1f9af6ae09f01d2d5ae17fb4dd",
+  "retained_r597_sha256": "e74c5fd1d11664114b59e9864a4eebddef0e4515b47874f1394b2f7b2c81123a",
+  "coefficient_L1_bound": "sum |c_n|/n^3 < 1/3 for |a|<=1, every finite K or infinity",
+  "strip_formula": "2/[3*cos(d)^3*(exp(2*pi*d/h)-1)]",
+  "interlace_formula": "F=(E+O)/2; adaptive epsilon contributes epsilon/2",
+  "old_grid": "h=1/90,M=26800,R=580",
+  "old_odd_node_count": 27380,
+  "new_nodes_needed_for_strip_only": 0,
+  "bound_by_width": {
+    "pi_over_three": "[3.532766473955302126313326753764662742437090948312646009299568213806288595397710758449290355132907177e-257 +/- 4.95e-357]",
+    "two_pi_over_five": "[5.486572109729993910706212371421664380177460340326665493743937548304991611819128169016917027863778386e-308 +/- 3.55e-408]",
+    "five_pi_over_twelve": "[1.292157052133291344008326368784949911881454968157433507673077649043750501272382215150135292923727830e-320 +/- 4.91e-420]",
+    "four_pi_over_nine": "[1.583870441583312561261736955262959164120203336737359970285969702646068879632184009322273570012485846e-341 +/- 3.96e-441]",
+    "near_boundary": "[5.586571208279325600116326066591800879541016898102816137114635335904650817948421203399656141777848818e-378 +/- 4.35e-478]"
+  },
+  "retained_all_non_discretization_debits": {
+    "left": "[2.145799335275047633843443163010919631111792344351884072802171023506762751924511138455690703696841571e-258 +/- 5.43e-359]",
+    "source": "[4.387641328457681842665188863429271466584120847387821067074129581145676489716015062173870655536696767e-259 +/- 1.29e-360]",
+    "right": "[2.290267247259512368366096709743944563563949546079037819053304110190461597075756280212419411816160903e-269 +/- 2.19e-369]",
+    "omitted_increment": "[6.976898956851560610905874377475407654738910120583942451123474887438935586137889093203020475828679437e-431 +/- 1.24e-531]",
+    "omitted_r588_cutoff_increment": "[9.355340055046578671781102757901558559613989237890560654367184997165060589169273655674815934833539736e-258 +/- 4.29e-358]",
+    "omitted_new_cutoff_increment": "[8.153032943868290736138697573782188047916076998525371375003050942510557872092283002893676144166820387e-258 +/- 3.49e-358]",
+    "omitted_r593_cutoff_increment": "[8.145747507122011651867775652563641971815613615028496159143724895536868983587952401163294395762477121e-258 +/- 3.87e-358]",
+    "omitted_r596_cutoff_increment": "[9.039558425470466861378877513399419257224802427371982683498694562367266594921320755919797484423735400e-259 +/- 2.85e-359]"
+  },
+  "new_analytic_radius": "[2.914263981672764623650802090862483824993580396890798699755530195120018460846337261261140332986124949e-257 +/- 2.76e-357]",
+  "direct_fixtures": 108,
+  "contour_proof": "For each Fourier frequency shift the horizontal contour toward its decaying side by d. Each boundary L1 norm is at most A/cos(d)^3. Sum the two geometric Fourier tails. Decay and normal convergence hold for every d<pi/2, uniformly in finite K, and pass to infinite K by absolute coefficient L1 summability.",
+  "physical_output_read": false,
+  "owner_r600_output_read": false,
+  "assertions": {
+    "zeta2_integral_tail_below_five_thirds": 1,
+    "zeta3_integral_tail_below_five_fourths": 1,
+    "uniform_coefficient_L1_below_one_third": 1,
+    "B2_finite_fixtures": 1001,
+    "B3_finite_fixtures": 1001,
+    "exact_interlace_identity": 36,
+    "adaptive_even_error_halved_exactly": 36,
+    "exact_odd_node_count": 36,
+    "finite_L1_bound": 36,
+    "direct_finite_trapezoid_with_tail_check": 108,
+    "strict_valid_strip": 5,
+    "unchanged_grid_disc_below_1e_minus_306": 1,
+    "wider_fixed_strip_below_1e_minus_340": 1,
+    "all_nine_old_debits_seen": 1,
+    "new_analytic_radius_under_2p914265e_minus_257": 1
+  },
+  "total_assertions": 2266
+}
