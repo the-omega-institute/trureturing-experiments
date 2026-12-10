@@ -1,0 +1,140 @@
+{
+  "scope": "conditional written suppliers and finite arithmetic; not Lean or original-root exclusion",
+  "program_sha256": "7544fb69b69f6b225d70dcca6b5493e5b5d3bc81442b88664c89b81b49a5b304",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "source_result_sha256": "f862d983bd35ad337712dfe2ffa93e9e19bbfd14ca5ecbfda3e7e56dd6150aff",
+  "source_program_sha256": "e176a4ae278643ac512928ed1e006725586353ef4b22d84015c9c51a87ad8635",
+  "parent_stage": 2779,
+  "parent_denominator_bits": 4758,
+  "parent_alpha": [
+    "[0.003614990346359754321369245667051774339276992794211083091559975770825136631897359390434132384431959156 +/- 1.89e-103]",
+    "[0.003614990346359754321369245667051774339276992794211083091559975770825136631897359390434132384431959156 +/- 1.89e-103]"
+  ],
+  "actual_V": [
+    "[2.659303441645712513645943060643145619266972507031547776499300379652405023937603874821096147735413875 +/- 4.97e-100]",
+    "[3.199879108961830338540186631446831065947648635052073478570763644907433322104335616318818010100298643 +/- 2.86e-100]"
+  ],
+  "next_odd_banks": [
+    "(2,1)",
+    "(3,n), all integers n>=5"
+  ],
+  "rational_cut": "V=3, even stage2780; not assigned as a root",
+  "F_even_cut": [
+    "[-6.123523483698070958743042790850328709350911187032094390525041646050997856706785236367861348000098034e-235 +/- 1.12e-335]",
+    "[1.255647666909168863393020317132642410435925884327710495639027219172591650097750368935409870825247798e-234 +/- 3.63e-334]"
+  ],
+  "original_parent_p_upper": [
+    "[-5.708365561025460714187230388608864314530820984137764939677525652549770413984259611837604710523582670e+4063 +/- 4.90e+3963]",
+    "[-5.708365561025460714187230388608864314530820984137764939677525652549770413984259611837604710523582670e+4063 +/- 4.90e+3963]"
+  ],
+  "uniform_A_lower": [
+    "[5.708365561025460714187230388608864314530820984137764939677525652549770413984259611837604710523582670e+4063 +/- 4.90e+3963]",
+    "[5.708365561025460714187230388608864314530820984137764939677525652549770413984259611837604710523582670e+4063 +/- 4.90e+3963]"
+  ],
+  "complete_slope_bound": "p_child<=-A*R-C, A=-p_parent-375>0",
+  "even_cut_p_lower": [
+    "[1.714573236947298166608221455685019264089550631967196104476052759266544745239906363740192197099368176e+4064 +/- 2.08e+3964]",
+    "[1.714573236947298166608221455685019264089550631967196104476052759266544745239906363740192197099368176e+4064 +/- 2.08e+3964]"
+  ],
+  "complete_first_fan_reduction": "at most one n>=5 slab candidate, its first strictly negative E_n=D_cut+g(1/(n+alpha_cut))",
+  "both_banks_reduction": "at most two candidate centers including the negative-side terminal-one cut; no exclusion claimed",
+  "source_T_fixtures": [
+    {
+      "n": 1,
+      "T": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "n": 2,
+      "T": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "n": 3,
+      "T": [
+        "[-0.2015332626926908722882309175157950813648962497880822861744316594875692423473726537426805542457844632 +/- 6.25e-102]",
+        "[-0.2015332626926908722882309175157950813648962497880822861744316594875692423473726537426805542457844632 +/- 6.25e-102]"
+      ]
+    },
+    {
+      "n": 4,
+      "T": [
+        "[-0.3926990816987241548078304229099378605246461749218882276218680740384770507857761248285043531677646335 +/- 2.24e-102]",
+        "[-0.3926990816987241548078304229099378605246461749218882276218680740384770507857761248285043531677646335 +/- 2.24e-102]"
+      ]
+    },
+    {
+      "n": 5,
+      "T": [
+        "[-0.5597143728140030095775097008448258627956044078142185156866164808716573136722898345047768687949111971 +/- 2.61e-101]",
+        "[-0.5597143728140030095775097008448258627956044078142185156866164808716573136722898345047768687949111971 +/- 2.61e-101]"
+      ]
+    },
+    {
+      "n": 6,
+      "T": [
+        "[-0.7053664194244180530088082113052827847771368742582880016105108082064923482158042880993819398602456212 +/- 2.19e-101]",
+        "[-0.7053664194244180530088082113052827847771368742582880016105108082064923482158042880993819398602456212 +/- 2.19e-101]"
+      ]
+    },
+    {
+      "n": 7,
+      "T": [
+        "[-0.8336934584628817551758069883013698559919229230157358977720424937732634281193744221113023189326485338 +/- 3.49e-101]",
+        "[-0.8336934584628817551758069883013698559919229230157358977720424937732634281193744221113023189326485338 +/- 3.49e-101]"
+      ]
+    },
+    {
+      "n": 8,
+      "T": [
+        "[-0.9480594489685199356848155466675245728514738860938495055075425249080313999232103636504202200133602882 +/- 3.19e-101]",
+        "[-0.9480594489685199356848155466675245728514738860938495055075425249080313999232103636504202200133602882 +/- 3.19e-101]"
+      ]
+    }
+  ],
+  "full_cusp_log_constant_retained": true,
+  "fixed_T0_both_original_equations_literal_N_all_allowances_retained": true,
+  "original_later_responsible_center_acquired": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "joint_slope_elimination_identity": 1,
+    "unchanged_parent_jet_descendant_value_variation": 1,
+    "unchanged_parent_jet_descendant_slope_variation": 1,
+    "full_cusp_log_normalization": 1,
+    "literal_complete_source_amplitude": 1,
+    "literal_universal_cusp_constant": 1,
+    "directed_log_three": 1,
+    "directed_log_four_point_two": 1,
+    "all_fan_slope_debit_below_375": 1,
+    "directed_log_five": 1,
+    "complete_even_cut_derivative_modulus": 1,
+    "complete_even_cut_derivative_positive_terms": 1,
+    "even_cut_gprime_at_least_one": 1,
+    "literal_T_one_over_n_sign": 64,
+    "literal_cotangent_summand_negative": 1984,
+    "entire_first_fan_normalized_domain": 500,
+    "same_joint_periodic_tail": 500,
+    "directed_entire_fan_slope_majorant": 500,
+    "first_negative_index_excludes_every_later_slab": 720,
+    "same_original_input_and_fixed_height": 1,
+    "same_completed_source_acquisition": 1,
+    "same_actual_first_unresolved_stage": 1,
+    "original_parent_negative_orientation": 1,
+    "exact_actual_unresolved_digit_fan": 1,
+    "original_even_cut_inside_acquired_band": 1,
+    "terminal_one_bank_and_even_cut_same_center": 1,
+    "entire_parent_cut_segment_in_original_physical_domain": 2,
+    "entire_parent_cut_in_same_ordered_cylinder": 1,
+    "original_parent_uniform_negative_slope_supplier": 1,
+    "original_even_cut_gprime_supplier": 1,
+    "actual_even_cut_right_fan_geometry": 4,
+    "actual_even_cut_full_denominator_scale": 4,
+    "original_even_cut_residual_still_unresolved": 1
+  },
+  "total_assertions": 4302
+}
