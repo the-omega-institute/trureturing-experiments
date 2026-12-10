@@ -16,6 +16,15 @@ OVERRIDES = {
     111: 1372, 113: 1372, 115: 1372, 117: 1360, 120: 1372, 125: 1365,
 }
 
+CAP_1395 = 1395
+OVERRIDES_1395 = OVERRIDES | {
+    103: 1298, 108: 1331, 111: 1340, 115: 1364,
+    124: 1391, 129: 1387, 131: 1389, 133: 1392, 134: 1383, 139: 1389,
+}
+
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled.")
+
 
 def vertices(q_range, w_range):
     """Derive the score hull from the registered conditional rate bounds."""
@@ -82,18 +91,42 @@ def check_clock(binary, null, signal):
     print('PASS full-history rational toy trees, inclusive last attempt, minus arrival, zero and tail indexing', flush=True)
 
 
+def check_policy(binary, cap, table, late, null, signal, expected):
+    assert all(0 < k < len(table) and table[k] > 1 and k < t <= cap
+               for k, t in late.items())
+    size, power = evaluate(binary, cap, table, late, null, signal)
+    miss = UNIT-power
+    assert (size, miss) == expected
+    assert max(size, miss) < UNIT//100
+    allowance = (Q(1, 100) - Q(max(size, miss), UNIT)) / (1 - Q(max(size, miss), UNIT))
+    print(f'cap={cap}\nconditional_size_upper={size}/{UNIT}\nconditional_power_lower={power}/{UNIT}\nconditional_miss_upper={miss}/{UNIT}', flush=True)
+    return allowance
+
+
+def check_activation_traces(cap, table, late):
+    # Both records have k signs and B(k)-1 pluses, with the minuses first.
+    for k, paid in late.items():
+        plus = table[k] - 1
+        prefix = (-1,)*(k-plus) + (1,)*(plus-1)
+        for arrival, expected in ((paid-1, (False, cap)), (paid, (True, paid))):
+            scores = prefix + (0,)*(arrival-k) + (1,) + (0,)*(cap-arrival)
+            assert decision(scores, cap, table, late) == expected, (k, arrival)
+    assert decision((1,)*57 + (0,)*(cap-58) + (1,), cap, table, late) == (True, cap)
+    for score in (0, -1):
+        assert decision((score,)*cap, cap, table, late) == (False, cap)
+    print(f'PASS cap={cap} all {len(late)} paired activation traces and three deadline traces', flush=True)
+
+
 def main():
     inherited = run_path(str(HERE / "folded-singlet-first-passage.py"))
     inherited["check_physical_fixtures"]()
     generated, _ = inherited["optimize"](1403, Q(51, 50))
     table = generated[:477]
-    assert len(table) == 477 and table[0] == 1
+    assert len(generated) == 1404 and len(table) == 477 and table[0] == 1
     assert all(generated[k] == k + 1 for k in range(len(table), len(generated)))
     table_bytes = (" ".join(map(str, table)) + "\n").encode()
     assert sha256(table_bytes).hexdigest() == "913357de8ad5bb4f414c8e7cc13b7729bc87c675c17122565ac84839e28172e1"
     cap, late = CAP, OVERRIDES
-    assert all(0 < k < len(table) and table[k] > 1 and k <= t <= cap
-               for k, t in late.items())
     print("PASS regenerated exact table and no-crossing suffix", flush=True)
     with tempfile.TemporaryDirectory(prefix="folded-singlet-paid-clock-") as tmp:
         scratch = Path(tmp)
@@ -105,11 +138,9 @@ def main():
         subprocess.run(command, check=True)
         print('PASS compiled paid-clock replay kernel', flush=True)
         check_clock(binary, null, signal)
-        size, power = evaluate(binary, cap, table, late, null, signal)
-        miss = UNIT-power
-        print(f'cap={cap}\nconditional_size_upper={size}/{UNIT}\nconditional_power_lower={power}/{UNIT}\nconditional_miss_upper={miss}/{UNIT}', flush=True)
-        assert (size, miss) == (9992769348, 9994975587)
-        assert max(size, miss) < UNIT//100
+        allowance = check_policy(binary, cap, table, late, null, signal,
+                                 (9992769348, 9994975587))
+        assert allowance == Q(5024413, 990005024413)
         # Test an actual delayed threshold in the generated table, with a path
         # that stays below every earlier boundary. Delay all arrivals except
         # the first 102 to time 1376, so the informative arrival at 1376
@@ -121,7 +152,21 @@ def main():
         assert decision(early, cap, table, late) == (False, cap)
         print('PASS actual k=103 arrival at t=1376 versus t=1375 followed by zeros', flush=True)
 
+        cap, late = CAP_1395, OVERRIDES_1395
+        allowance = check_policy(binary, cap, table, late, null, signal,
+                                 (9999979441, 9999682792))
+        assert allowance == Q(20559, 990000020559)
+        print(f'common_calibration_failure_allowance={allowance}', flush=True)
+        check_activation_traces(cap, table, late)
+
+        # The checked stationary anchor-edge signal law is (70,30,900)/1000.
+        # Put it on the maximizing side to get an upper bound on power.
+        edge = [(70, 30, 900)]
+        upper, _ = evaluate(binary, cap-1, table, late, edge, edge)
+        miss_lower = UNIT-upper
+        assert miss_lower == 10063420887 and miss_lower > UNIT//100
+        print(f'cap={cap-1} frozen_rule_stationary_miss_lower={miss_lower}/{UNIT}', flush=True)
+
+
 if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run with Python assertions enabled.")
     main()
