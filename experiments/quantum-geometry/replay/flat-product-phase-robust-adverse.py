@@ -21,11 +21,21 @@ assert meta == {
     "states": 28808176,
     "horizon": N,
 }
-row = rows[-1]
 grid = 2**27
-assert row["h"] == N and row["initial"] == 120789092
-assert row["denominator"] == 2*grid
-assert row["sha256"] == sha256(str(10*row["initial"]-9*grid).encode("ascii")).hexdigest()
+expected_initial = {277: 120527157, 278: 120658735, 279: 120789092}
+assert [(row["h"], row["initial"]) for row in rows] == list(expected_initial.items())
+for row in rows:
+    h, initial = row["h"], row["initial"]
+    coarse_error = 5*h + 1
+    risk_lo = grid - initial - coarse_error
+    risk_hi = grid - initial + coarse_error
+    assert row["denominator"] == 2*grid and row["error"] == coarse_error
+    assert (row["riskLo"], row["riskHi"]) == (risk_lo, risk_hi)
+    assert row["strictPass"] == (10*risk_hi < grid)
+    assert row["strictFail"] == (10*risk_lo > grid)
+    digest = sha256(str(10*initial-9*grid).encode("ascii")).hexdigest()
+    assert row["sha256"] == digest
+row = rows[-1]
 # The floor deficits across at most four hits sum to at most 74/25 units.
 CENSORED = F((grid-row["initial"])*25-(N*99+25),50*grid)
 assert CENSORED == F(167844127,3355443200)
