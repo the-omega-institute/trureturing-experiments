@@ -9,8 +9,9 @@ PPT/NPT error strictly below \(1/20\).
 
 The minimum is exactly 312 on either of the two triangle menus.
 With all 25 settings available, the minimum lies between 245 and
-312 inclusive. An eight-state prior supplies the lower bound for
-the full setting menu. The upper bound uses a single explicit rule.
+280 inclusive. An eight-state prior supplies the lower bound for
+the full setting menu. A policy that chooses between two triangles
+during the experiment gives the upper bound.
 
 ## The 312-copy triangle policy
 
@@ -116,6 +117,63 @@ At 244 copies its optimal Bayes risk is strictly between
 \(502856934822988/10^{16}\) and \(502856934822989/10^{16}\).
 This excludes every hard budget up to 244 in the unrestricted
 full model. The exact unrestricted minimum remains open.
+
+## A 280-copy policy with late triangle selection
+
+Before selecting a triangle, retain the scores for
+\(x=s_{12},y=s_{03},z=s_{01}\). Setting \((4,0)\) monitors \(x,y\)
+on disjoint rectangles and \((3,4)\) monitors \(z\). The other
+two available actions try the companion settings \((1,2)\) and
+\((2,3)\), which read \(a=s_{02}\) and \(b=s_{13}\), respectively.
+A companion shot scoring zero leaves the choice open. A nonzero
+selects the triangle \((x,z,a)\) or \((y,z,b)\) and initializes
+the companion at magnitude one. After a choice keep only its
+triangle and use the three single-edge actions. Freeze each
+retained score at magnitude 12. At the 280-copy horizon use
+final score parity, with a fair draw at a tie or absent choice.
+
+Under the uniform prior either tuple \((x,y,z,a)\) or
+\((x,y,z,b)\) consists of four independent fair signs. The sign
+relations are \(b=axy\) and \(\kappa=xza=yzb\).
+Before selection a zero companion score has probability \(105/125\)
+independent of all signs, so both companions remain unmeasured in
+the posterior. After selection the retained signs give a triangle
+likelihood, and the other shared-setting edge can be discarded.
+
+Let \(T_k\) be the selected-triangle value from the magnitude
+recurrence above with frozen scores, without an oracle.
+Let \(U_k(x,y,z)\) denote the value at three unselected magnitudes
+with the same scaling \(125^k p_xp_yp_z\).
+Here \(T_0(x,y,z)=q_xq_yq_z\) and \(U_0=0\).
+Use the existing recurrence to evaluate the double and single
+edge actions that keep the choice open. A companion action has
+scaled value
+\[
+ \begin{split}
+ 105U_{k-1}(x,y,z)+2p_y T_{k-1}(x,z,1),\\
+ 105U_{k-1}(x,y,z)+2p_x T_{k-1}(y,z,1),
+ \end{split}
+\]
+respectively. The nonzero hit has probability \(20/125\)
+and replaces the dropped factor \(p_y\) or \(p_x\) by \(p_1=10\),
+giving its coefficient. Maximize over the four actions, breaking
+ties by the order \((1,2),(2,3),(4,0),(3,4)\). After selection
+break ties by the retained score order of shared edge, edge 01,
+and companion. These integer action tables define the policy
+at each measured history.
+
+For every physical state, orient each edge score by its true
+sign for the analysis. The resulting increment law, including
+the two exclusive hits of the shared setting, is the same at
+all states. Magnitudes and first nonzero companion hits are
+unchanged, and either selected triangle has class parity.
+Thus the exact backward-prior value is the policy's worst-state
+reliability. The replay also pushes the all-positive signed
+outcome law forward through the action tables and obtains the
+same value without posterior weights. It gives the 280-copy
+error strictly between \(495363000907605/10^{16}\) and
+\(495363000907606/10^{16}\). The 245 lower bound above still
+applies to policies using any of the 25 settings.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-adaptive-hard-cap.py
