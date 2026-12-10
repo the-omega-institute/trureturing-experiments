@@ -96,12 +96,15 @@ def hermitian_pd(matrix):
     """Exact Schur elimination of an asserted Hermitian positive matrix."""
     a = [row[:] for row in matrix]
     n = len(a)
+    pivots = []
     for k in range(n):
         pivot, imag = a[k][k]
         assert imag == 0 and pivot > 0, (k, a[k][k])
+        pivots.append(pivot)
         for i in range(k + 1, n):
             for j in range(k + 1, n):
                 a[i][j] = add(a[i][j], scale(-1 / pivot, mul(a[i][k], a[k][j])))
+    return pivots
 
 
 def check_quantitative_upper():
@@ -908,10 +911,12 @@ def check_retention_bound():
     print(f"PASS sufficient endpoint in [{endpoint_lo},{endpoint_hi}] below {cutoff}")
     print(f"PASS original pooled analyzer_fraction>{original_floor} "
           f"worst retention reserve>{reserve}>1/200000000")
+    return kernel
 
 
-def check_retention_witness():
-    delta, eta, target = Q(1, 100), Q(1, 10000), Q(99, 100)
+def retention_readouts(t0, t1, tilt, axis):
+    """Per-sign Born masses for the two rationally rotated effect lines."""
+    delta, eta = Q(1, 100), Q(1, 10000)
     basis = tuple([scale(i == j, ONE) for i in range(5)] for j in range(5))
     zero = [ZERO]*5
     u = [ONE, I, ZERO, ZERO, ZERO]
@@ -926,11 +931,11 @@ def check_retention_witness():
     def quadratic(matrix, x, y):
         return dot(x, [dot(tuple(map(conj, row)), y) for row in matrix])
 
-    c0, h0 = rotation(Q(1, 100))
-    c1, h1 = rotation(Q(9, 400))
+    c0, h0 = rotation(t0)
+    c1, h1 = rotation(t1)
     assert c0*c0+h0*h0 == c1*c1+h1*h1 == 1
-    assert h0/2 == Q(100, 10001) < delta
-    assert Q(2, 9)*h1 == Q(1600, 160081) < delta
+    displacements = (h0/2, Q(2, 9)*h1)
+    assert all(0 < distance < delta for distance in displacements)
     a = combine(c0, u, h0, q)
     singlet = (0, 1, -1, 0)
     projector = [[(Q(x*y, 2), 0) for y in singlet] for x in singlet]
@@ -959,8 +964,7 @@ def check_retention_witness():
     readouts = []
     for sign in (1, -1):
         v = [ZERO, ZERO, I, ZERO, (sign, 0)]
-        k = combine(Q(17, 19), [ZERO, ZERO, I, ZERO, (-sign, 0)],
-                    Q(-12, 19), basis[3])
+        k = combine(tilt, [ZERO, ZERO, I, ZERO, (-sign, 0)], axis, basis[3])
         assert gram((u, q, v, k)) == [
             [scale(2*(i == j), ONE) for j in range(4)] for i in range(4)]
         b = combine(c1, v, h1, k)
@@ -1020,6 +1024,15 @@ def check_retention_witness():
         readouts.append((p, f, m, n))
 
     assert readouts[0] == readouts[1]
+    return readouts, displacements
+
+
+def check_retention_witness():
+    target = Q(99, 100)
+    readouts, displacements = retention_readouts(
+        Q(1, 100), Q(9, 400), Q(17, 19), Q(-12, 19)
+    )
+    assert displacements == (Q(100, 10001), Q(1600, 160081))
     p, f, m, n = map(sum, zip(*readouts, strict=True))
     assert p == Q(7524161312437903949768, 208188219890886729417225)
     assert m == Q(26678762296949761581690785225257391, 740974449137386494613234191446281250)
@@ -1065,6 +1078,99 @@ def check_retention_witness():
     print(f"PASS sharp fixed-law r={r_w} alpha={alpha} retained_pass={retained_pass/retained}")
     print(f"PASS sign-resolved joint given H {cells}")
     print(f"PASS at retention 3/8 failure-first fraction={test}. Uniform endpoint open.")
+    return r_w
+
+
+def retention_support_gram(sign):
+    """Triplet Gram for the two rescaled support-column deviations."""
+    basis = tuple([scale(i == j, ONE) for i in range(5)] for j in range(5))
+    nominal = ([ONE, I, ZERO, ZERO, ZERO], [ZERO, ZERO, I, ZERO, (sign, 0)])
+    denominators = (2, 3)
+    partner = [[scale(Q(1, k), z) for z in octonion_conjugate(column)]
+               for column, k in zip(nominal, denominators, strict=True)]
+    full = branch_gram(basis, partner)
+    # The symmetric 01/10 channel contributes to every block. The 00 and
+    # 11 channels contribute to their own diagonal blocks.
+    entries = []
+    for j, i in product(range(2), range(5)):
+        row = []
+        for h, k in product(range(2), range(5)):
+            triplet = scale(Q(1, 2), full[2*i+1-j][2*k+1-h])
+            if j == h:
+                triplet = add(triplet, full[2*i+j][2*k+h])
+            row.append(scale(Q(4*denominators[j]*denominators[h], 25), triplet))
+        entries.append(row)
+    return entries
+
+
+def check_improved_retention_bound(kernel):
+    weights = (Q(183, 1000), Q(295, 1000))
+    for sign in (1, -1):
+        triplet_gram = retention_support_gram(sign)
+        assert all(triplet_gram[i][j] == conj(triplet_gram[j][i])
+                   for i, j in product(range(10), repeat=2))
+        certificate = [
+            [add(scale(weights[i//5]*(i == j), ONE), scale(-1, triplet_gram[i][j]))
+             for j in range(10)] for i in range(10)
+        ]
+        pivots = hermitian_pd(certificate)
+        assert len(pivots) == 10 and min(pivots) == Q(98703, 12949880)
+        print(f"PASS sign={sign:+d} improved support Gram minimum Schur pivot={min(pivots)}")
+
+    delta, tau, eta = Q(1, 100), Q(1, 8000), Q(1, 10000)
+    support = sum(weights)
+    assert support == Q(239, 500) < Q(299, 450)
+    W = delta**2*support + kernel
+    assert W == Q(62313753090357749, 892365518789955000000)
+    root_w_hi, root_p_lo = Q(83565, 10**7), Q(1300276, 10**7)
+    root3_hi = Q(1732051, 10**6)
+    assert root_w_hi**2 > W and root3_hi**2 > 3
+    assert root_p_lo**2 < (4-delta*(4+9*root3_hi))/225
+    amplitude_lo = root_p_lo - tau*Q(193, 500)
+    assert amplitude_lo > 0
+    d = tau*(Q(18, 125)+Q(193, 500))
+    failure_hi = eta + (root_w_hi+d)**2/amplitude_lo**2
+    cutoff = 100*failure_hi
+    reserve = Q(1, 100) - failure_hi/Q(43, 100)
+    assert cutoff == Q(290528722820569, 675785257056900)
+    assert cutoff < Q(43, 100) < Q(270543, 500000)
+    assert reserve == Q(29468856949, 14529383026723350) > Q(1, 500000)
+    print(f"PASS improved W={W} original failure<{failure_hi}")
+    print(f"PASS strict 99/100 at retention={cutoff} and reserve at 43/100>{reserve}")
+    return cutoff
+
+
+def check_improved_retention_witness(old_witness, cutoff):
+    readouts, _ = retention_readouts(
+        Q(10001, 10**6), Q(2251, 10**5), Q(-23, 27), Q(20, 27)
+    )
+    p, f, m, n = map(sum, zip(*readouts, strict=True))
+    r_w, alpha = 100*n/p, 99*n/m
+    assert r_w == Q(
+        226672531697869121975730741259193878218150998052639820538436338254051,
+        589215589832042098191112559893806173059374666241282503660633825405100,
+    )
+    assert old_witness < Q(3847, 10000) < r_w < Q(3848, 10000) < cutoff
+    assert 0 < alpha < 1
+    cells = [(alpha*ms/p, (1-alpha)*ms/p, ns/p, Q(0)) for _, _, ms, ns in readouts]
+    for (ps, _, ms, ns), row in zip(readouts, cells, strict=True):
+        assert all(x >= 0 for x in row)
+        assert row[0]+row[1] == ms/p and row[2]+row[3] == ns/p and sum(row) == ps/p
+        assert (row[0]+row[2])/(ps/p) == r_w
+    assert sum(map(sum, cells)) == 1
+    retained = sum(row[0]+row[2] for row in cells)
+    retained_pass = sum(row[0] for row in cells)/retained
+    assert retained == r_w and retained_pass == Q(99, 100)
+    abort = Q(32, 45)
+    rejects = [Q(13, 90)-ps for ps, _, _, _ in readouts]
+    assert min(rejects) > 0 and abort+sum(rejects)+p == 1
+    probe = Q(19, 50)
+    assert old_witness < probe < r_w and n/p < probe
+    assert 1-n/p/probe < Q(99, 100)
+    print(f"PASS improved witness p={p} f={f} m={m} n={n}")
+    print(f"PASS improved witness abort={abort} Bob rejections={rejects}")
+    print(f"PASS improved witness retention={r_w} alpha={alpha} retained_pass={retained_pass}")
+    print(f"PASS improved witness at {probe} gives failure-first pass={1-n/p/probe}")
 
 
 if __name__ == "__main__":
@@ -1074,5 +1180,7 @@ if __name__ == "__main__":
     check_receiver_held_first_effect()
     check_mixed_public_first_effect()
     check_map_analyzer_tolerances()
-    check_retention_bound()
-    check_retention_witness()
+    kernel = check_retention_bound()
+    old_witness = check_retention_witness()
+    cutoff = check_improved_retention_bound(kernel)
+    check_improved_retention_witness(old_witness, cutoff)
