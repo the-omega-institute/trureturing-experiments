@@ -1,12 +1,10 @@
 # A strict upper bound for the full five-by-five PPT model
 
-For every real symmetric Gram \(C\) on \(\mathbb R^5\otimes\mathbb R^5\) with flat real product readout and positive complex partial transpose, the maximum raw purity lies in
+For real symmetric PSD Grams \(C\) on \(\mathbb R^5\otimes\mathbb R^5\) with flat real product readout and positive partial transpose, the attained maximum raw purity lies in
 \[
-\left[45,\frac{469+6\sqrt{11}}{10}\right),
-\qquad
-\frac{469+6\sqrt{11}}{10}=49-\frac{21-6\sqrt{11}}{10}.
+\left[45,\frac{12201613}{250000}\right).
 \]
-In particular, the centered spectrum \((+1)^{12},0,(-1)^{12}\) is impossible. More generally, every real centered contraction in this model has \(\operatorname{rank}(I-X^2)\ge3\). There are no support, cyclic symmetry, separability, or Schmidt-rank hypotheses.
+The bound applies to the full exact-flat PPT class. Divide raw purity by 625 for the trace-one model. Every real centered contraction \(X=C-I\) in this class has \(\operatorname{rank}(I-X^2)\ge3\), which excludes the centered spectrum \((+1)^{12},0,(-1)^{12}\).
 
 ## Model and Schmidt equations
 
@@ -208,9 +206,42 @@ The lower bound minus the upper bound equals \(2k^2-59/52+(29/26)x^2\). The tang
 \]
 This contradiction excludes the entire range \(e\ge24-3/16\). The feasible set is compact. Thus the attained normalized purity maximum belongs to \([9/125,781/10000)\).
 
+## A tighter deficit estimate
+
+The same two compression directions give the strict normalized cutoff \(12201613/156250000\). Put \(x_0=127/500\) and \(\epsilon_0=3x_0^2=48387/250000\), and suppose that \(e\ge24-\epsilon_0\). The preceding sign count still gives twelve large magnitudes on each sign and a leftover \(t\le2\epsilon_0\), since \(12-5\epsilon_0/2>11\) and \(12+2\epsilon_0<13\). The sum of the squared deficits on the large subspace \(Z\) satisfies \(D_Z\le\epsilon_0+t^2\). Each magnitude on \(Z\) exceeds \(3/4\), by \(1-\epsilon_0-(2\epsilon_0)^2>9/16\). The rank-two incidence bound implies there are three such magnitudes at most \(r\) on each sign.
+
+Reserve \(\delta=1-r^2\) at the six selected indices as before. The positive excess on a selected magnitude \(a\) is \((r+a)(r-a)\ge(3/2)(r-a)\). At all other positive indices it is \((1+a)(1-a)\ge(3/2)(1-a)\). On the negative sign the linear deficit is at least \(3(1-r)\). The positive linear deficit exceeds the negative one by \(t\), so \(D_Z\ge6\delta+3t/2\). Hence
+\[
+6\delta+t(3/2-t)\le\epsilon_0<2/9.
+\]
+This gives \(t<1/6\) by monotonicity on \([0,2\epsilon_0]\) and \(t^2\le(\epsilon_0-6\delta)/8\). Set
+\[
+x=\sqrt{2\delta},\qquad a_0=x_0^2,\qquad A=19/8,\qquad
+s=a_0+A(a_0-x^2),\qquad S=27a_0/8<1/4.
+\]
+Then \(0\le x\le x_0\) and \(D_Z-4\delta\le s\le S\). Dropping two indices leaves at least four reserved deficits, so the largest two deficits on \(Z\) sum to at most \(s\). Dropping one leaves at least five, so every individual deficit on \(Z\) is at most \(s-\delta\).
+
+On the two-dimensional intersection \(H\cap\ker T\cap Z\), every unit vector has squared image norm under \(Q\) at least \(1-s+\delta\). The maximum-minimum formula for singular values therefore bounds each of the two leading squared singular deficits by \(s-\delta\). Their sum is at most \(s\) by the same projection trace bound as above. For \(0\le u\le1/4\), squaring proves \(\sqrt{1-u}\ge1-u/2-u^2/5\). Consequently
+\[
+\sigma_1(Q)+\sigma_2(Q)\ge2-s/2-s(s-\delta)/5.
+\]
+If \(k<x\), the block triangle bound would give \(\sigma_1+\sigma_2<5x_0<2-S/2-S^2/5\). Thus \(k\ge x\), and the signed trace estimate yields \(k\ge1-x-s/4-s(s-\delta)/10\).
+
+On the remaining unit product direction, write \(p,q\) for the largest squared deficits on each sign of \(Z\). Then \(p+q\le s\) and \(p,q\ge\delta\). Set \(h=1-(p+q)/2\ge3/4\) and \(b=(p-q)/2\). The spectral lower bound is \(\sqrt{h^2-b^2}\ge h-b^2/h\), by rationalizing the difference from \(h\). It is therefore at least \(1-s/2-(s-2\delta)^2/3\). The weighted leakage upper bound \(\delta+2(1-k^2)\) implies
+\[
+2k^2-1-s/2-\delta-(s-2\delta)^2/3\le0.
+\]
+
+Put \(z=x_0-x\), \(y=a_0-x^2\), \(k_0=1-x_0-a_0/4-a_0^2/20\) and \(L=1-2x_0(A/4+(2A+1/2)S/10)\). Here \(0\le y\le2x_0z\) and \(y\le a_0\). The derivative of \(s(s-\delta)\) in \(y\) is \(A(s-\delta)+(A+1/2)s\le(2A+1/2)S\). This gives \(k\ge k_0+Lz\). The identities \(s/2+\delta=a_0+(A-1)y/2\) and \(s-2\delta=(A+1)y\), together with \(y^2\le a_0y\), lower-bound the left side of the preceding inequality by
+\[
+2k_0^2-1-a_0+
+\left[4k_0L-2x_0\bigl((A-1)/2+(A+1)^2a_0/3\bigr)\right]z.
+\]
+The constant and the coefficient of \(z\) are positive by exact rational evaluation. This excludes \(e\ge24-\epsilon_0\) and places the attained normalized maximum in \([9/125,12201613/156250000)\).
+
 ## Exact replay
 
-The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities, the scalar comparisons for both quantitative cutoffs, and the five-rectangle lower witness.
+The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities, the scalar comparisons for the quantitative cutoffs, and the five-rectangle lower witness.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-ppt-strict-gap.py

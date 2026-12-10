@@ -140,6 +140,43 @@ def check_two_singular_cutoff():
     print("Exact two-singular-value checks hold for raw purity below 781/16.")
 
 
+def check_tighter_deficit_cutoff():
+    endpoint = Fraction(127, 500)
+    endpoint_squared = endpoint**2
+    epsilon = 3 * endpoint_squared
+    reserve_rate = Fraction(3, 2)
+    remainder_cap = Fraction(1, 6)
+    assert 12 - 5 * epsilon / 2 > 11 and 12 + 2 * epsilon < 13
+    assert 1 - epsilon - (2 * epsilon)**2 > Fraction(9, 16)
+    assert 2 * epsilon < reserve_rate / 2
+    assert epsilon < remainder_cap * (reserve_rate - remainder_cap)
+
+    remainder_ratio = remainder_cap / (reserve_rate - remainder_cap)
+    deficit_coefficient = (4 + 6 * remainder_ratio) / 2
+    maximum_deficit = 3 * (1 + remainder_ratio) * endpoint_squared
+    assert remainder_ratio == Fraction(1, 8)
+    assert deficit_coefficient == Fraction(19, 8)
+    assert maximum_deficit == (1 + deficit_coefficient) * endpoint_squared < Fraction(1, 4)
+
+    # The squared comparison for sqrt(1-u) has factor 3/20-u/5-u^2/25 after removing u^2.
+    assert Fraction(3, 20) - maximum_deficit / 5 - maximum_deficit**2 / 25 > 0
+    assert 1 - maximum_deficit / 2 - maximum_deficit**2 / 5 > 0
+    assert 5 * endpoint < 2 - maximum_deficit / 2 - maximum_deficit**2 / 5
+    assert 4 * (1 - maximum_deficit / 2) >= 3
+
+    skew_threshold = 1 - endpoint - endpoint_squared / 4 - endpoint_squared**2 / 20
+    product_derivative_cap = (2 * deficit_coefficient + Fraction(1, 2)) * maximum_deficit
+    slope = 1 - 2 * endpoint * (deficit_coefficient / 4 + product_derivative_cap / 10)
+    product_loss = (deficit_coefficient - 1) / 2 + (deficit_coefficient + 1)**2 * endpoint_squared / 3
+    endpoint_margin = 2 * skew_threshold**2 - 1 - endpoint_squared
+    slope_margin = 4 * skew_threshold * slope - 2 * endpoint * product_loss
+    assert skew_threshold > 0 and slope > 0
+    assert endpoint_margin > Fraction(29, 100000) and slope_margin > Fraction(139, 100)
+    cutoff = (49 - epsilon) / 625
+    assert cutoff == Fraction(12201613, 156250000) < Fraction(781, 10000)
+    print(f"Tighter deficit cutoff is {cutoff}, with positive constant and slope margins.")
+
+
 def check_lower_witness():
     fixture = run_path(str(Path(__file__).with_name("flat-product-ppt-purity.py")))
     weights = dict.fromkeys(fixture["five_cyclic_rectangles"](), 1)
@@ -156,4 +193,5 @@ if __name__ == "__main__":
     check_endpoint()
     print('Exact scalar checks hold for the strict PPT purity gap.')
     check_two_singular_cutoff()
+    check_tighter_deficit_cutoff()
     check_lower_witness()
