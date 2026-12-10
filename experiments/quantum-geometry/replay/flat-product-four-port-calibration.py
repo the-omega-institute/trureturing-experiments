@@ -1084,7 +1084,7 @@ def joint_traded_deficit_cap(F, s):
     return 1 - (target - max_joint) / (6*z)
 
 
-def discounted_traded_width_endpoint(width_denominator):
+def discounted_traded_width_endpoint(width_denominator, *, sharpen_tangent=False):
     M = Q(N, width_denominator)
     F, E = 123*M*M, 129*M*M
     s = 1 + Q(824633, 100000)*M
@@ -1093,7 +1093,11 @@ def discounted_traded_width_endpoint(width_denominator):
     trace_cap = upper_root(Q(48, 25)*E)
     a = 4 + trace_cap
     assert z < Q(8, 5)
-    discount = E*(Q(8, 5)-z)/(2*trace_cap*(1+z))
+    if sharpen_tangent:
+        # On the tangent branch L_R >= a, so H = 1 + L_R/4 >= 1 + a/4.
+        discount = E*(Q(4, 5)-z/(1+a/4))/(2*trace_cap)
+    else:
+        discount = E*(Q(8, 5)-z)/(2*trace_cap*(1+z))
     theta = a*discount/(4*z)
     assert 0 < theta and a + 4*z*theta <= a*a/4
     h = 1 - a*a/(16*z)
@@ -1112,51 +1116,104 @@ def check_discounted_traded_width():
     print("PASS exact sufficient width 1/12433 for strict raw PPT purity below 49.")
 
 
-def check_critical_traded_width(mask):
-    margin = dual_purity_margin(14060)
-    assert Q(2331, 10**7) < margin < Q(2332, 10**7)
-    assert dual_purity_margin(14050) < 0
+def check_sharpened_traded_width():
+    _, _, _, _, seed, feedback, _ = discounted_traded_width_endpoint(
+        12432, sharpen_tangent=True
+    )
+    assert Q(1176, 10**8) < seed < Q(1177, 10**8)
+    assert Q(139687133, 10**8) < feedback < Q(139687134, 10**8)
 
-    folder = Path(__file__).parent
-    data = loads((folder / "flat-product-four-port-traded-ray.json").read_text())
+    _, _, _, _, wider_seed, wider_feedback, _ = discounted_traded_width_endpoint(
+        12431, sharpen_tangent=True
+    )
+    assert -Q(2615, 10**8) < wider_seed < -Q(2614, 10**8)
+    assert wider_feedback > 1
+    assert Q(1, 12433) < Q(1, 12432)
+    print("PASS exact sufficient width 1/12432 for strict raw PPT purity below 49.")
+
+
+def read_traded_ray(filename):
+    data = loads(Path(__file__).with_name(filename).read_text())
     denominator = data["denominator"]
     upper = data["upper_triangle"]
     assert type(denominator) is int and denominator == 10**12
     assert list(map(len, upper)) == list(range(N, 0, -1))
     assert all(type(value) is int for row in upper for value in row)
-    matrix = [[upper[min(i, j)][abs(i-j)] for j in range(N)] for i in range(N)]
-    gamma = partial_transpose(matrix)
+    return [[Q(upper[min(i, j)][abs(i-j)], denominator)
+             for j in range(N)] for i in range(N)]
+
+
+def check_traded_ppt_pencil(mask, centered, shift):
+    gamma = partial_transpose(centered)
+    check_psd = run_path(str(Path(__file__).with_name("flat-product-ppt-signed-orbits.py")))["check_psd"]
+    for value in (centered, gamma):
+        assert all(value[i][j] == value[j][i] for i, j in product(range(N), repeat=2))
+        assert sum(value[i][i] for i in range(N)) == 0
+        shifted = [[(1-shift)*(i == j) + value[i][j]
+                    for j in range(N)] for i in range(N)]
+        check_psd(shifted)
 
     wide_widths, narrow_widths = [], []
     for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS):
         port = pair(a, s), pair(b, t)
-        score = 4*raw_outcome(matrix, *port)
-        assert score == 4*raw_outcome(gamma, *port)
-        if port in mask:
-            wide_widths.append(abs(score))
-        else:
-            narrow_widths.append(2*abs(score))
+        score = raw_outcome(centered, *port)
+        assert score == raw_outcome(gamma, *port)
+        deviation = score / N
+        assert 0 <= Q(1, N) + deviation <= 1
+        widths = wide_widths if port in mask else narrow_widths
+        widths.append(abs(deviation))
     assert (len(wide_widths), len(narrow_widths)) == (48, 352)
-    wide_max, narrow_max = max(wide_widths), max(narrow_widths)
-    assert (wide_max, narrow_max) == (354259996059, 354259996034)
+    energy = sum(value**2 for row in centered for value in row)
+    return energy, max(wide_widths), max(narrow_widths)
 
-    check_psd = run_path(str(folder / "flat-product-ppt-signed-orbits.py"))["check_psd"]
-    diagonal = 1 - Q(1, 10**9)
-    for value in (matrix, gamma):
-        assert all(value[i][j] == value[j][i] for i, j in product(range(N), repeat=2))
-        assert sum(value[i][i] for i in range(N)) == 0
-        shifted = [[diagonal*(i == j)+Q(value[i][j], denominator)
-                    for j in range(N)] for i in range(N)]
-        check_psd(shifted)
 
-    energy = sum(value**2 for row in matrix for value in row)
-    assert energy == 24000092039919209651037354
-    crossing_squared = Q(24*denominator**2, energy)
+def check_critical_traded_width(mask):
+    margin = dual_purity_margin(14060)
+    assert Q(2331, 10**7) < margin < Q(2332, 10**7)
+    assert dual_purity_margin(14050) < 0
+
+    ray = read_traded_ray("flat-product-four-port-traded-ray.json")
+    energy, wide, narrow = check_traded_ppt_pencil(mask, ray, Q(1, 10**9))
+    assert (wide, 2*narrow) == (Q(354259996059, 10**14), Q(354259996034, 10**14))
+    assert energy == Q(24000092039919209651037354, 10**24)
+    crossing_squared = 24/energy
     assert 0 < crossing_squared < 1
-    upper_square = crossing_squared*Q(max(wide_max, narrow_max), 100*denominator)**2
+    upper_square = crossing_squared * max(wide, 2*narrow)**2
     assert upper_square == Q(125500144807722695531481, 10000038349966337354598897500)
     assert Q(3542593167680, 10**15)**2 < upper_square < Q(3542593167681, 10**15)**2
     print("PASS exact lower width 1/14060 and the 400-port PPT ray upper bracket.")
+    return upper_square
+
+
+def check_refined_traded_upper(mask, previous_square):
+    ray = read_traded_ray("flat-product-four-port-refined-traded-ray.json")
+    energy, wide, narrow = check_traded_ppt_pencil(mask, ray, Q(1, 10**9))
+    assert energy == Q(12000000065073750130793061, 500000000000000000000000)
+    assert wide == Q(44281637401, 12500000000000)
+    assert narrow == Q(177126549583, 100000000000000)
+    assert energy > 24 and 2*narrow < wide
+    upper_square = (24/energy) * wide**2
+    assert upper_square == Q(31373814574618272556816, 2500000013557031277248554375)
+    assert Q(354253098247, 10**14)**2 < upper_square < Q(354253098248, 10**14)**2
+    print(f"PASS exact refined 400-port PPT ray with upper width squared {upper_square}.")
+
+    # Reconstruct the rational state at purity 49/625 from the same ray.
+    reference = [[0] * N for _ in range(N)]
+    for i, j, value in ((1, 24, -1), (2, 23, 1), (3, 22, -1), (4, 21, 1),
+                        (6, 19, -1), (7, 18, -1), (8, 17, 1), (9, 16, 1),
+                        (11, 19, 1), (12, 18, 1), (13, 17, -1), (14, 16, -1)):
+        reference[i][j] = reference[j][i] = value
+    separation = sum((ray[i][j] - reference[i][j])**2
+                     for i, j in product(range(N), repeat=2))
+    weight = (energy - 24) / separation
+    witness = [[(1-weight)*ray[i][j] + weight*reference[i][j]
+                for j in range(N)] for i in range(N)]
+    energy, wide, narrow = check_traded_ppt_pencil(mask, witness, Q(1, 10**10))
+    assert energy == 24 and (N + energy) / N**2 == Q(49, 625)
+    assert wide == Q(2248653796736561625494672, 634759105150243753269826525)
+    assert narrow == Q(1124326898234981401007422, 634759105150243753269826525)
+    assert 2*narrow < wide and upper_square < wide**2 < previous_square
+    print(f"PASS exact rational 400-port PPT witness at purity 49/625 and width {wide}.")
 
 
 if __name__ == "__main__":
@@ -1170,7 +1227,7 @@ if __name__ == "__main__":
     check_masked_fixture(check_masked_threshold(), settings)
     traded = check_traded_masked_threshold()
     check_sharp_traded_energies(traded, settings)
-    check_critical_traded_width(traded)
+    previous_square = check_critical_traded_width(traded)
 
     assert check_joint_purity_bound(34150, Q(0), Q(43, 1000)) == Q(10435089, 125000000000) > 0
     assert check_joint_purity_bound(50820, Q(7, 125), Q(7, 100)) == Q(248175381, 31250000000) > 0
@@ -1179,3 +1236,5 @@ if __name__ == "__main__":
     check_quadratic_traded_width()
     check_conditioned_traded_width()
     check_discounted_traded_width()
+    check_sharpened_traded_width()
+    check_refined_traded_upper(traded, previous_square)
