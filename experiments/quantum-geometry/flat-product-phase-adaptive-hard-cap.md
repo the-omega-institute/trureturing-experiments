@@ -440,10 +440,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
- 280 & 54.40770389\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 54.4077037890\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.40770389
+One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.4077037890
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -913,7 +913,7 @@ rowwise maximizing transfer for this fixed controller. The resulting
 worst-fixture risk lies in
 \([50000001053,50000001332]/10^{12}\). This interval applies to the
 fixed action and terminal decision rules in that recurrence. The full-law minimum remains open between 47.529815
-and 54.40770389 ppm.
+and 54.4077037890 ppm.
 
 Use the full nominal Bellman capture produced by the 278-shot
 command above and the controller capture from the `--r68-279 237649 237650`
@@ -926,12 +926,12 @@ python3 -B experiments/quantum-geometry/replay/flat-product-phase-full-law-audit
 ~~~
 
 
-## Independent local product readout at 54.40770389 ppm
+## Independent local product readout at 54.4077037890 ppm
 
-At raw TV \(e=5440770389/10^{14}\), a single stationary balanced
+At raw TV \(e=54407703789/10^{15}\), a single stationary balanced
 product law forces every causal randomized controller with a hard
 cap of 279 paid copies to have worst-fixture error strictly above
-\(1/20+41466/10^{18}\). The controller may know the law, choose
+\(1/20+635233/10^{21}\). The controller may know the law, choose
 among all 25 settings from the full labelled history, and stop early.
 
 Use the same 16 fixed fixtures on \(\mathbb C^5\otimes\mathbb C^5\).
@@ -1024,8 +1024,9 @@ inequality. The pointwise maximum is the call of the five-point law
 It is the least one-step common majorant in convex order. The replay
 checks the equality at profile knots and their interval midpoints.
 The old three-point comparator \((q_1,p_1+(-\delta,\delta,0))\)
-dominates the five-point law. Its likelihood at the count triple
-\((36,24,219)\) supplies the fixed cutoff \(t>0\).
+dominates the five-point law. The replay retains the cutoff obtained
+from its likelihood at the count triple \((36,24,219)\) for the four
+historical radii.
 
 Fix the fixture and the controller's complete private seed.
 At the same fine history, the conditional action is the same in
@@ -1042,31 +1043,52 @@ fixture prior, for the error event \(E\) we obtain
 \]
 The target's worst-fixture risk is at least \(Q(E)\).
 
-For the iid call sum, clear a common denominator of \(p_*,q_*\)
-and the denominator of the cutoff. Group counts by the first and
-last atoms. In each block the smallest and largest likelihood
-products place all remaining counts on one of the two extreme
-middle atoms. A block below the cutoff contributes zero. In a
-block above the cutoff the hinge is affine, so sum over the middle
-atoms by pooling their masses separately under \(p_*\) and \(q_*\).
-Enumerate the middle counts in the eight blocks that straddle the
-cutoff. This gives the exact rational call using integer arithmetic.
+Write \(B(e)=\inf_{t\ge 0}[t/20+\mathbb E_{q_*^{279}}[(L_*^{(279)}-t)_+]]\).
+At the two refined radii below, take \(t\) to be the product of the five
+likelihoods at the count vector \((36,34,172,13,24)\). The exact tails
+straddle \(1/20\) strictly between \(q_*^{279}(L_*^{(279)}>t)\) and
+\(q_*^{279}(L_*^{(279)}\ge t)\). Accept above \(t\) and randomize at
+equality to attain size \(1/20\). This test attains the displayed
+objective at \(t\), and the objective at every cutoff bounds its
+power from above. Hence this cutoff attains \(B(e)\).
 
-The open intervals below are for the comparison margin
-\((R_0-\mathbb E[(L_*^{(279)}-t)_+])/t-1/20\).
+The replay clears denominators to compare likelihood products using
+integers. It groups count types by the first and last atom counts.
+The extremes of each block place all remaining counts on one of
+the two extreme middle atoms. A block strictly below the cutoff
+contributes zero. In a block strictly above it, pool the middle
+masses under each law separately. Enumerate the middle counts in
+the nine remaining blocks, including the unique tie type, and weight
+each by its multinomial multiplicity. This gives the exact tails and
+the exact call \(p_*^{279}(L_*^{(279)}>t)-tq_*^{279}(L_*^{(279)}>t)\).
 
-| Raw TV in ppm | Open interval in units of \(10^{-18}\) |
-| --- | --- |
-| 54.40777602 | \((697966071,697966072)\) |
-| 54.40777600 | \((697772555,697772556)\) |
-| 54.40770389 | \((41466,41467)\) |
-| 54.40770388 | \((-55294,-55293)\) |
+| Raw TV in ppm | Open interval for \(10^{21}(R_0-B(e))\) | Open interval for \(10^{21}(R_0-B(e))/t\) |
+| --- | --- | --- |
+| 54.4077037889 | \((-332227,-332226)\) | \((-332146,-332145)\) |
+| 54.4077037890 | \((635388,635389)\) | \((635233,635234)\) |
 
-The 54.40770389 ppm row gives the strict converse. The 54.40770388
-ppm row leaves feasibility at that radius open. The three-point
-transfer remains a historical replay at 54.40777602 and 54.40777600
-ppm with respective margins in \((105591,105592)/10^{18}\) and
-\((-87857,-87856)/10^{18}\).
+The second row gives the strict converse. At 54.4077037889 ppm
+every cutoff fails to certify the same converse with this reference
+floor and iid comparator. A larger common one-step majorant can only
+raise the iid call. The comparison value \(B(e)\) is nonincreasing
+for \(0\le e\le d\). In each active row the agreement likelihood is
+at most the disagreement likelihood. As \(e\) increases, the
+agreement contribution to a fixed call can increase only while
+the disagreement contribution decreases at the same rate. This
+monotonicity passes to the common majorant and its iid product.
+The five-atom formula is continuous throughout the refined bracket
+because its ordering inequalities are affine in \(e\) after clearing
+positive denominators. The cutoff infimum can be restricted to
+\([0,20]\), since its value at \(t=0\) is one. The resulting
+continuous \(B(e)\) crosses the reference floor inside the open
+bracket. The actual minimax transition remains open.
+
+The historical five-point fixed-cutoff margins at 54.40777602,
+54.40777600, 54.40770389 and 54.40770388 ppm lie respectively in
+\((697966071,697966072)\), \((697772555,697772556)\), \((41466,41467)\)
+and \((-55294,-55293)\), in units of \(10^{-18}\). The older
+three-point transfer at the first two radii has respective margins
+in \((105591,105592)/10^{18}\) and \((-87857,-87856)/10^{18}\).
 
 ### Scope of asymmetric local swaps
 
@@ -1121,7 +1143,7 @@ The arbitrary conditional joint-TV upper bound at 104.49 ppm and
 the 279-copy certificate through 47.529815 ppm apply by class
 inclusion. The identity law supplies the nominal 278-copy exclusion.
 Radius nesting gives minimum 279 on \([0,47.529815]\) ppm and
-minimum 280 on \([54.40770389,104.49]\) ppm in the independent
+minimum 280 on \([54.4077037890,104.49]\) ppm in the independent
 product, separated local-setting with shared randomness, and
 arbitrary conditional joint-TV models. The intervening minimum is
 279 or 280. The product witness increases disagreeing live masses,

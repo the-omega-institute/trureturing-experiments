@@ -3,7 +3,7 @@ from collections import Counter
 from fractions import Fraction as F
 from hashlib import sha256
 from itertools import product
-from math import comb, lcm, prod
+from math import comb, gcd, lcm, prod
 import sys
 
 PORTS = range(5)
@@ -35,6 +35,13 @@ EXPECTED_MARGIN_FLOORS = {
     5440770389: 41466,
     5440770388: -55294,
 }
+OPTIMAL_CUTOFF_COUNTS = (36, 34, 172, 13, 24)
+# Raw TV is units/10**16. The other columns are the strict lower
+# endpoints for 10**21 times the reference gap and transferred margin.
+OPTIMAL_TRIALS = (
+    (544077037889, -332227, -332146),
+    (544077037890, 635388, 635233),
+)
 ALLOCATIONS = (F(0), F(1, 3), F(1, 2), F(1))
 U5 = (F(1, 5),) * 5
 
@@ -249,49 +256,66 @@ def replay(radius):
           f"maps=6*3125 rows=400*25 probabilities/map sha256={digest.hexdigest()}", flush=True)
 
 
-def product_call(q, p, cutoff):
-    """Evaluate the iid hinge exactly by grouping counts of atoms 0 and 4."""
+def product_tails(q, p, cutoff, horizon=HORIZON):
+    """Sum strict and tie probabilities by grouping counts of atoms 0 and 4."""
     ratios = tuple(pi / qi for qi, pi in zip(q, p))
     assert all(a < b for a, b in zip(ratios, ratios[1:]))
-    denominator = lcm(*(mass.denominator for mass in q + p))
-    q_integer, p_integer = (tuple(int(denominator * mass) for mass in law)
-                            for law in (q, p))
-    cut_num, cut_den = cutoff.as_integer_ratio()
+    q_den, p_den = (lcm(*(mass.denominator for mass in law)) for law in (q, p))
+    q_integer, p_integer = (tuple(int(den * mass) for mass in law)
+                            for den, law in ((q_den, q), (p_den, p)))
+    q_scale, p_scale = q_den**horizon, p_den**horizon
+    p_factor = cutoff.denominator * q_scale
+    q_factor = cutoff.numerator * p_scale
+    common = gcd(p_factor, q_factor)
+    p_factor, q_factor = p_factor // common, q_factor // common
 
     def powers(base):
         row = [1]
-        for _ in range(HORIZON):
+        for _ in range(horizon):
             row.append(row[-1] * base)
         return row
 
     q_power, p_power = (tuple(powers(v) for v in law) for law in (q_integer, p_integer))
     q_pool, p_pool = (powers(sum(law[1:4])) for law in (q_integer, p_integer))
-    choose = tuple(tuple(comb(n, j) for j in range(n + 1)) for n in range(HORIZON + 1))
+    choose = tuple(tuple(comb(n, j) for j in range(n + 1)) for n in range(horizon + 1))
 
-    total = positive_blocks = mixed_blocks = 0
-    for first in range(HORIZON + 1):
-        for last in range(HORIZON - first + 1):
-            middle = HORIZON - first - last
-            p_base = cut_den * p_power[0][first] * p_power[4][last]
-            q_base = cut_num * q_power[0][first] * q_power[4][last]
-            if p_base * p_power[3][middle] <= q_base * q_power[3][middle]:
+    q_strict = q_tie = p_strict = positive_blocks = mixed_blocks = tie_types = 0
+    for first in range(horizon + 1):
+        for last in range(horizon - first + 1):
+            middle = horizon - first - last
+            p_base = p_power[0][first] * p_power[4][last]
+            q_base = q_power[0][first] * q_power[4][last]
+            left, right = p_factor * p_base, q_factor * q_base
+            if left * p_power[3][middle] < right * q_power[3][middle]:
                 continue
-            multiplicity = choose[HORIZON][first] * choose[HORIZON - first][last]
-            if p_base * p_power[1][middle] >= q_base * q_power[1][middle]:
+            outer = choose[horizon][first] * choose[horizon - first][last]
+            if left * p_power[1][middle] > right * q_power[1][middle]:
                 positive_blocks += 1
-                block = p_base * p_pool[middle] - q_base * q_pool[middle]
-            else:
-                mixed_blocks += 1
-                block = 0
-                for low in range(middle + 1):
-                    for center in range(middle - low + 1):
-                        high = middle - low - center
-                        p_term = p_base * p_power[1][low] * p_power[2][center] * p_power[3][high]
-                        q_term = q_base * q_power[1][low] * q_power[2][center] * q_power[3][high]
-                        if p_term > q_term:
-                            block += choose[middle][low] * choose[middle - low][center] * (p_term - q_term)
-            total += multiplicity * block
-    return F(total, cut_den * denominator**HORIZON), positive_blocks, mixed_blocks
+                q_strict += outer * q_base * q_pool[middle]
+                p_strict += outer * p_base * p_pool[middle]
+                continue
+            mixed_blocks += 1
+            for low in range(middle + 1):
+                for center in range(middle - low + 1):
+                    high = middle - low - center
+                    p_middle = p_power[1][low] * p_power[2][center] * p_power[3][high]
+                    q_middle = q_power[1][low] * q_power[2][center] * q_power[3][high]
+                    diff = left * p_middle - right * q_middle
+                    if diff >= 0:
+                        weight = outer * choose[middle][low] * choose[middle - low][center]
+                        if diff > 0:
+                            q_strict += weight * q_base * q_middle
+                            p_strict += weight * p_base * p_middle
+                        else:
+                            q_tie += weight * q_base * q_middle
+                            tie_types += 1
+    return (F(q_strict, q_scale), F(q_tie, q_scale), F(p_strict, p_scale),
+            (positive_blocks, mixed_blocks, tie_types))
+
+
+def product_call(q, p, cutoff):
+    q_strict, _, p_strict, (positive, mixed, _) = product_tails(q, p, cutoff)
+    return p_strict - cutoff * q_strict, positive, mixed
 
 
 def extreme_test(extreme):
@@ -366,6 +390,42 @@ def fraction_digest(value):
     return sha256(ascii_ratio).hexdigest()
 
 
+def print_asymmetric_test(extreme):
+    count, excess = extreme_test(extreme)
+    roc_floor = 225825490659503
+    assert count == 19 and F(roc_floor, 10**18) < excess < F(roc_floor + 1, 10**18)
+    print(f"asymmetric test size=1/20 cutoff_count={count} "
+          f"power_minus_reference_floor_1e18=({roc_floor},{roc_floor+1}) "
+          f"reduced_sha256={fraction_digest(excess)}", flush=True)
+
+
+def check_optimal_cutoff(units, gap_floor, margin_floor):
+    radius = F(units, 10**16)
+    replay(radius)
+    (q, p), extreme, _, call_gap = compare(radius)
+    assert sum(OPTIMAL_CUTOFF_COUNTS) == HORIZON
+    cutoff = prod((pi / qi)**count for qi, pi, count in zip(q, p, OPTIMAL_CUTOFF_COUNTS))
+    q_strict, q_tie, p_strict, blocks = product_tails(q, p, cutoff)
+    assert q_strict < TARGET < q_strict + q_tie
+    tie_probability = (TARGET - q_strict) / q_tie
+    power = p_strict + tie_probability * cutoff * q_tie
+    assert power == cutoff * TARGET + (p_strict - cutoff * q_strict)
+    gap = REF_RISK - power
+    margin = gap / cutoff
+    assert F(gap_floor, 10**21) < gap < F(gap_floor + 1, 10**21)
+    assert F(margin_floor, 10**21) < margin < F(margin_floor + 1, 10**21)
+    assert blocks == (24582, 9, 1)
+    print(f"ppm={units // 10**10}.{units % 10**10:010d} "
+          f"balanced_join_atoms=5 asymmetric_call_gap_at_n={call_gap}")
+    print(f"optimal cutoff_counts={OPTIMAL_CUTOFF_COUNTS} cutoff_sha256={fraction_digest(cutoff)} "
+          f"strict/mixed/tie_types={blocks}")
+    print(f"reference_minus_ROC_1e21=({gap_floor},{gap_floor+1}) "
+          f"reduced_sha256={fraction_digest(gap)} "
+          f"margin_1e21=({margin_floor},{margin_floor+1}) "
+          f"reduced_sha256={fraction_digest(margin)}")
+    print_asymmetric_test(extreme)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -384,15 +444,12 @@ def main():
         floor = EXPECTED_MARGIN_FLOORS[units]
         assert F(floor, 10**18) < margin < F(floor + 1, 10**18)
         assert (positive, mixed) == (24582, 8)
-        count, excess = extreme_test(extreme)
-        roc_floor = 225825490659503
-        assert count == 19 and F(roc_floor, 10**18) < excess < F(roc_floor + 1, 10**18)
         print(f"units={units} balanced_join_atoms=5 old_call_gap={old_gap}")
         print(f"exact hinge blocks positive={positive} mixed={mixed} "
               f"margin_1e18=({floor},{floor+1}) reduced_sha256={fraction_digest(margin)}")
-        print(f"asymmetric test size=1/20 cutoff_count={count} "
-              f"power_minus_reference_floor_1e18=({roc_floor},{roc_floor+1}) "
-              f"reduced_sha256={fraction_digest(excess)}", flush=True)
+        print_asymmetric_test(extreme)
+    for units, gap_floor, margin_floor in OPTIMAL_TRIALS:
+        check_optimal_cutoff(units, gap_floor, margin_floor)
 
 
 if __name__ == "__main__":
