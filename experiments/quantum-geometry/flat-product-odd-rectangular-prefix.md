@@ -309,3 +309,107 @@ In the middle range take \(r=\sqrt{4-\lambda_1}\). Then
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-odd-rectangular-prefix.py
 ~~~
+
+## Rigidity at a fourth eigenvalue of four
+
+Let \(\lambda_1\ge\cdots\ge\lambda_{25}\) be the raw eigenvalues of the
+same real positive semidefinite Gram with unit product cap. Then
+\[
+  \lambda_4\ge4\quad\Longrightarrow\quad\lambda_5\le2.
+\]
+The signed-octonion fixture in the replay attains both endpoints.
+
+Compress the Gram to its first five eigenmodes. Reshape each
+eigenvector, scaled by the square root of its eigenvalue, into a
+five-by-five slice. Their real linear pencil \(A(z)\) satisfies
+\(\|A(z)\|_{\rm op}\le\|z\|\). Indeed the product cap bounds the sum of
+the squares of the five slice pairings, and Cauchy–Schwarz bounds each
+linear combination. The Frobenius covariance of the five slices is
+diagonal with the original leading eigenvalues.
+
+On the top four coefficient directions, every unit slice has squared
+Frobenius norm at least four. The odd determinant vanishes somewhere
+on their connected unit sphere. The resulting singular contraction
+has four singular values equal to one. Make one common left and right
+orthogonal change of basis so the singular slice is
+\(P=\operatorname{diag}(I_4,0)\), at a unit coefficient \(z_0\).
+
+For a unit coefficient \(b\perp z_0\), write the blocks of \(B=A(b)\)
+as \(K,h,k^T,d\), with \(K\) of size four. The pencil inequality
+\((1+t^2)I-(P+tB)^T(P+tB)\succeq0\) for both signs of \(t\)
+forces \(K+K^T=0\). Congruence by
+\(\operatorname{diag}(t^{-1}I_4,1)\), followed by \(t\to0\),
+gives the positive semidefinite block matrix
+\[
+  \begin{pmatrix}I_4-K^TK-kk^T&-h\\-h^T&1\end{pmatrix}.
+\]
+Thus \(D=I_4-K^TK-kk^T-hh^T\succeq0\), with trace
+\(4-\|B\|_{\rm F}^2+d^2\). In the top four coefficient directions,
+the constraints \(b\perp z_0\) and \(d=0\) leave a subspace of
+dimension at least two. Take a two-dimensional plane in it. For every
+unit \(b\) in that plane, \(D=0\) by its trace bound.
+
+The upper-left blocks of \(I-B^TB\) and \(I-BB^T\) are now \(hh^T\)
+and \(kk^T\). For a positive semidefinite block matrix the cross
+column belongs to the range of its upper-left block. Skewness gives
+\(Kh=Kk=0\). If \(h=k=0\), \(K\) is orthogonal. Otherwise \(K\) has a
+nonzero kernel and even rank. Rank zero would require
+\(I_4=kk^T+hh^T\), so the rank is two. On \(\ker K\), the identity
+\(KK^T+kk^T+hh^T=I_4\) makes \(h,k\) an orthonormal basis. On their
+orthogonal complement \(K\) is a skew isometry.
+
+On the unit circle of the coefficient plane, \(\|h\|^2\) is continuous
+and takes values in \(\{0,1\}\). If it were one throughout the
+circle, the coefficient of the oriented volume form in
+\(h^\flat\wedge k^\flat\wedge\omega_K\), where
+\(\omega_K(x,y)=\langle Kx,y\rangle\), would take values in
+\(\{-1,1\}\) and would change sign at the antipode. Connectedness
+excludes that case. All slices in the plane therefore have
+\(h=k=d=0\).
+
+Choose orthonormal coefficients in the plane, with retained blocks
+\(K_1,K_2\). For each retained vector \(x\in\mathbb R^4\) the
+three outputs \(x,K_1x,K_2x\) each have norm \(\|x\|\). Their Gram
+matrix is bounded above by \(\|x\|^2 I_3\) by the common pencil
+bound. Its deficit has zero diagonal, hence is zero.
+In particular \(K_1K_2=-K_2K_1\). Put \(J=K_1K_2\). For \(x\ne0\),
+\(x,K_1x,K_2x,Jx\) form an orthogonal basis of the retained space.
+For any unit coefficient perpendicular to the three reference
+coefficients, add its output to the preceding Gram matrix. The
+three zero deficit diagonals force its retained output to lie in
+\(\mathbb R\,Jx\). If its retained block is \(T\), the linear
+map \(J^TT\) preserves every line and is scalar, as seen on basis
+vectors and their pairwise sums.
+
+Consequently the map from five coefficient directions to retained
+blocks has image in \(\operatorname{span}(I_4,K_1,K_2,J)\). A
+unit coefficient in its kernel has a slice supported on the last
+row and column. Its rank is at most two, so its squared Frobenius
+norm is at most two. The least coefficient covariance eigenvalue
+is \(\lambda_5\), which proves the implication.
+
+In the subclass \(\lambda_1\ge4\), the completion estimate above
+gives \(\lambda_5\le7-\lambda_1\) and the odd determinant gives
+\(\lambda_2\le4\). Equality of the prefix with 19 forces
+\(\lambda_2=\lambda_3=\lambda_4=4\) and
+\(\lambda_5=7-\lambda_1\). Rigidity and \(\lambda_1\le5\)
+then force the leading profile \((5,4,4,4,2)\).
+
+The threshold at four also has a neighborhood free of strict witnesses.
+The set of
+contractive real pencils is compact, and covariance eigenvalues are
+continuous. On the closed subset \(\lambda_5\ge3\), the implication
+above separates \(\lambda_4\) from four by some fixed \(\delta>0\).
+If this subset is empty, the strict prefix witness below is already
+excluded. For any witness with \(p_5=\sum_{i=1}^5\lambda_i>19\),
+the existing bounds give \(19/5<\lambda_1<4\). Write
+\(s=\sqrt{4-\lambda_1}\). Ordering gives \(\lambda_5>3\), and the
+completion bound \(\lambda_5\le3+s\) gives
+\(\lambda_4>4+3s^2-s\). Hence \(s>\delta\).
+Every strict witness has \(\lambda_1<4-\delta^2\).
+This compactness argument gives a positive separation without specifying
+its size.
+
+The replay checks the signed-octonion endpoint, a compatible pair of
+retained skew isometries, and the exact two-direction mixed branch
+that the circle argument must exclude.

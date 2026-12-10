@@ -125,6 +125,36 @@ def check_psd_completion_estimate():
     print("PASS PSD completion weight identity and five-by-five ceiling 305/16.")
 
 
+def check_fourth_eigenvalue_rigidity_controls():
+    first = ((0, -1, 0, 0), (1, 0, 0, 0), (0, 0, 0, -1), (0, 0, 1, 0))
+    second = ((0, 0, -1, 0), (0, 0, 0, 1), (1, 0, 0, 0), (0, -1, 0, 0))
+
+    def entry(left, right, i, j):
+        return sum(left[i][k] * right[k][j] for k in range(4))
+
+    for matrix in (first, second):
+        for i, j in product(range(4), repeat=2):
+            assert matrix[i][j] == -matrix[j][i]
+            assert entry(matrix, matrix, i, j) == -(i == j)
+    for i, j in product(range(4), repeat=2):
+        assert entry(first, second, i, j) == -entry(second, first, i, j)
+
+    # The mixed branch can occur for a single transverse direction.
+    # These nine input pairs determine each bivariate quadratic identity.
+    reference = tuple(tuple(int(i == j and i < 4) for j in range(5)) for i in range(5))
+    mixed = ((0, -1, 0, 0, 0), (1, 0, 0, 0, 0), (0, 0, 0, 0, 1),
+             (0, 0, 0, 0, 0), (0, 0, 0, 1, 0))
+    for a, b in product((-1, 0, 1), repeat=2):
+        pencil = tuple(tuple(a * p + b * q for p, q in zip(row_p, row_q, strict=True))
+                       for row_p, row_q in zip(reference, mixed, strict=True))
+        vector = (0, 0, b, 0, -a)
+        for i, j in product(range(5), repeat=2):
+            deficit = (a*a + b*b) * (i == j) - sum(row[i] * row[j] for row in pencil)
+            assert deficit == vector[i] * vector[j]
+    print("PASS fourth-eigenvalue rigidity controls and exact mixed branch.")
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -137,3 +167,4 @@ if __name__ == "__main__":
     print("PASS exact sharp odd-width spectra for two through four rows, five-row edge cases, and even-width complex spectra")
     check_five_by_five_gap()
     check_psd_completion_estimate()
+    check_fourth_eigenvalue_rigidity_controls()
