@@ -1,4 +1,4 @@
-"""Exclude p5 >= 95063/5000 by exact closed-box bisection."""
+"""Exclude p5 >= 59414/3125 by exact closed-box bisection."""
 
 import argparse
 from fractions import Fraction as Q
@@ -16,6 +16,8 @@ ENDPOINT_ETA = 665 * (GRID // 50000)
 WEIGHTED_TRACE_NUMERATOR = 650
 COMBINED_NUMERATOR = 640
 CROSS_FRAME_NUMERATOR = 630
+TRANSPORT_NUMERATOR = 625
+FINAL_NUMERATOR = 624
 
 
 def ceil_div(n, d):
@@ -80,6 +82,13 @@ def transport_excluded(fourth, residual, alignment, err, rt, mix, correlation_lo
     return correlation_lower > rhs
 
 
+def orthogonal_error_mix(along, cap, err):
+    # The transverse error is perpendicular to v and ||W^T y|| <= 1.
+    if along*GRID < err*cap:
+        return ceil_div(along*cap, GRID)
+    return ceil_div(2*along*cap*GRID - err*cap*cap, 2*GRID2)
+
+
 def projected_mixed_cap(alignment, retained, residual, trace_projection):
     if trace_projection is None or alignment >= GRID:
         return residual
@@ -92,7 +101,8 @@ def projected_mixed_cap(alignment, retained, residual, trace_projection):
 
 
 def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi,
-                         *, r_high=None, combined=False, trace_projection=None):
+                         *, r_high=None, combined=False, trace_projection=None,
+                         orthogonal_error=False):
     # The same coefficient Gram controls both sides at the retained vector.
     lhs = isqrt((GRID2-u*u)*(GRID2-v*v)) // GRID
     c_lower = max(0, lhs - above_root(v*v*(u*u-blo*blo), GRID2))
@@ -163,30 +173,39 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi,
                 alignment = min(alignment, shared_alignment)
             err = ceil_div(sqrt_t_high*distance, GRID)
             mixed_cap = projected_mixed_cap(alignment, retained, residual, trace_projection)
-            mix = ceil_div(sqrt_t_high*mixed_cap, GRID)
+            mix = (orthogonal_error_mix(sqrt_t_high, mixed_cap, err)
+                   if orthogonal_error else ceil_div(sqrt_t_high*mixed_cap, GRID))
             if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
                 return True
 
     alignment = ceil_div(diagonal*GRID, sqrt_t_low)
     err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
+    if orthogonal_error and upper_square*upper_square <= tl*GRID:
+        # The variance is increasing up to the upper squared-norm cap.
+        err = min(err, above_root((GRID-upper_square)*(upper_square-tl)*GRID, upper_square))
     mixed_cap = projected_mixed_cap(alignment, retained, residual, trace_projection)
-    mix = ceil_div(above_root(upper_square*GRID)*mixed_cap, GRID)
+    along = above_root(upper_square*GRID)
+    mix = (orthogonal_error_mix(along, mixed_cap, err)
+           if orthogonal_error else ceil_div(along*mixed_cap, GRID))
     return transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower)
 
 
 def cover_beta(tl, th, m, retained, residual, u, v, fourth, *,
-               r_high=None, combined=False, trace_projection=None):
+               r_high=None, combined=False, trace_projection=None, orthogonal_error=False,
+               reverse=False):
     pending = [(0, u, 0)]
     max_depth = 4 if r_high is None else 6
     while pending:
         lo, hi, depth = pending.pop()
         if paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, lo, hi,
-                                r_high=r_high, combined=combined, trace_projection=trace_projection):
+                                r_high=r_high, combined=combined, trace_projection=trace_projection,
+                                orthogonal_error=orthogonal_error):
             continue
         if depth == max_depth or hi-lo < 2:
             return False
         mid = (lo+hi) // 2
-        pending.extend(((mid, hi, depth+1), (lo, mid, depth+1)))
+        high, low = (mid, hi, depth+1), (lo, mid, depth+1)
+        pending.extend((low, high) if reverse else (high, low))
     return True
 
 
@@ -228,7 +247,8 @@ def fourth_singular_lower(sl, dh, star_cap, retained, retained_root, residual, r
 
 
 def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *,
-                    refined=False, paired=False, r_high=None, combined=False, cross_frame=False):
+                    refined=False, paired=False, r_high=None, combined=False, cross_frame=False,
+                    orthogonal_error=False, reverse=False):
     # All endpoints are in grid units. Here u bounds sqrt(X) and v bounds sqrt(V_*).
     border = GRID // 8
     if dh < sl:
@@ -319,33 +339,37 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *,
                        + ceil_div(frobenius*above_root((3*GRID+retained)*GRID), 2*GRID))
         trace_projection = (frobenius, trace_ratio) if cross_frame else None
         if cover_beta(tl, th, m, retained, residual, u, v, fourth,
-                      r_high=r_high, combined=combined, trace_projection=trace_projection):
+                      r_high=r_high, combined=combined, trace_projection=trace_projection,
+                      orthogonal_error=orthogonal_error, reverse=reverse):
             return 7
     return None
 
 
 def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
-                refined=False, paired=False, r_high=None, combined=False, cross_frame=False):
+                refined=False, paired=False, r_high=None, combined=False, cross_frame=False,
+                orthogonal_error=False, reverse=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     while pending:
         lo, hi, depth = pending.pop()
         reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi,
                                  refined=refined, paired=paired, r_high=r_high,
-                                 combined=combined, cross_frame=cross_frame)
+                                 combined=combined, cross_frame=cross_frame,
+                                 orthogonal_error=orthogonal_error, reverse=reverse)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
             return None
         else:
             mid = (lo+hi) // 2
-            pending.extend(((mid, hi, depth+1), (lo, mid, depth+1)))
+            high, low = (mid, hi, depth+1), (lo, mid, depth+1)
+            pending.extend((low, high) if reverse else (high, low))
     return 2 + mask
 
 
 def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
               refined=False, paired=False, weighted_trace=False, combined=False,
-              cross_frame=False):
+              cross_frame=False, orthogonal_error=False, reverse=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -360,7 +384,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
     if inner_depth is not None:
         return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth,
                            refined=refined, paired=paired, r_high=rh if weighted_trace else None,
-                           combined=combined, cross_frame=cross_frame)
+                           combined=combined, cross_frame=cross_frame,
+                           orthogonal_error=orthogonal_error, reverse=reverse)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -405,11 +430,12 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
 
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
-          cross_frame=False, reverse=False):
+          cross_frame=False, orthogonal_error=False, reverse=False):
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
     assert not combined or weighted_trace
     assert not cross_frame or combined
+    assert not orthogonal_error or cross_frame
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
@@ -424,7 +450,8 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
         reason = exclusion(box, eta, concentration=concentration,
                            inner_depth=inner_depth, refined=refined, paired=paired,
                            weighted_trace=weighted_trace, combined=combined,
-                           cross_frame=cross_frame)
+                           cross_frame=cross_frame, orthogonal_error=orthogonal_error,
+                           reverse=reverse and orthogonal_error)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -561,12 +588,36 @@ def check_landed_covers():
 
 def check_weighted_cover(limit, numerator, *, reverse=False):
     eta = numerator * (GRID // 50000)
+    orthogonal_error = numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
     *counts, splits = cover(limit, eta=eta, inner_depth=8, refined=True, paired=True,
                             weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
-                            cross_frame=numerator == CROSS_FRAME_NUMERATOR, reverse=reverse)
+                            cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
+                            orthogonal_error=orthogonal_error, reverse=reverse)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
+    if numerator == CROSS_FRAME_NUMERATOR:
+        assert (splits, leaves) == (42230, 42231)
+    if numerator == TRANSPORT_NUMERATOR and GRID == (50000 << 24):
+        assert (splits, leaves) == (49274, 49275)
+        assert histogram == [
+            (0, 869), (1, 28190), (3, 61), (4, 195), (5, 1), (8, 34), (10, 9),
+            (12, 6), (20, 8), (21, 1), (24, 7), (34, 2), (36, 84), (37, 2),
+            (40, 17), (42, 3), (44, 68), (52, 2), (130, 240), (131, 4),
+            (132, 10990), (133, 2), (136, 4), (138, 51), (140, 7480),
+            (148, 18), (152, 1), (164, 244), (170, 1), (172, 110), (180, 2),
+            (196, 209), (202, 6), (204, 354),
+        ]
+    if numerator == FINAL_NUMERATOR and GRID == (50000 << 24):
+        assert (splits, leaves) == (51408, 51409)
+        assert histogram == [
+            (0, 875), (1, 29117), (3, 61), (4, 194), (5, 1), (8, 33), (10, 11),
+            (12, 6), (20, 9), (24, 7), (34, 2), (36, 83), (37, 2), (40, 15),
+            (42, 3), (44, 64), (52, 2), (56, 2), (130, 239), (131, 4),
+            (132, 11615), (133, 2), (136, 5), (138, 51), (140, 8016),
+            (148, 18), (152, 1), (164, 244), (170, 1), (172, 117), (180, 2),
+            (196, 242), (202, 4), (204, 361),
+        ]
     print(f"PASS p5 < {19 + excess}: eta={excess} grid={GRID} reverse={reverse} "
           f"splits={splits} leaves={leaves}")
     print(histogram)
@@ -578,16 +629,22 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--final", action="store_true", help="run only the 59414/3125 cover")
+    modes.add_argument("--transport", action="store_true", help="run only the 1521/80 cover")
     modes.add_argument("--cross-frame", action="store_true", help="run only the 95063/5000 cover")
     modes.add_argument("--combined", action="store_true", help="run only the 11883/625 cover")
     modes.add_argument("--weighted-trace", action="store_true", help="run only the 19.013 cover")
-    parser.add_argument("--reverse", action="store_true", help="visit upper outer children first")
+    parser.add_argument("--reverse", action="store_true", help="visit upper outer children first (also inner children in the two transport covers)")
     parser.add_argument("--bits", type=int, choices=(24, 28), default=24)
     parser.add_argument("--limit", type=int, default=500_000, help="outer split limit per cover")
     args = parser.parse_args()
     if args.limit <= 0:
         parser.error("--limit must be positive")
-    if args.cross_frame:
+    if args.final:
+        numerators = (FINAL_NUMERATOR,)
+    elif args.transport:
+        numerators = (TRANSPORT_NUMERATOR,)
+    elif args.cross_frame:
         numerators = (CROSS_FRAME_NUMERATOR,)
     elif args.combined:
         numerators = (COMBINED_NUMERATOR,)
@@ -595,13 +652,16 @@ def main():
         numerators = (WEIGHTED_TRACE_NUMERATOR,)
     else:
         if args.reverse or args.bits != 24 or args.limit != 500_000:
-            parser.error("replay options require --cross-frame, --combined, or --weighted-trace")
+            parser.error("replay options require a standalone cover flag")
         check_landed_covers()
-        numerators = (WEIGHTED_TRACE_NUMERATOR, COMBINED_NUMERATOR, CROSS_FRAME_NUMERATOR)
+        numerators = (WEIGHTED_TRACE_NUMERATOR, COMBINED_NUMERATOR, CROSS_FRAME_NUMERATOR,
+                      TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
     GRID = 50000 << args.bits
     GRID2 = GRID**2
     for numerator in numerators:
-        check_weighted_cover(args.limit, numerator, reverse=args.reverse)
+        reverse = args.reverse or (len(numerators) > 1
+                                   and numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR))
+        check_weighted_cover(args.limit, numerator, reverse=reverse)
 
 
 if __name__ == "__main__":
