@@ -112,8 +112,54 @@ def weight_symmetric_one_fifth(effect):
                 + 2*effect[5*i+4][20+i][0]) / 2 for i in range(4))
 
 
+def check_rank_two_leakage():
+    cells = tuple(product(range(5), repeat=2))
+    bob_signs = (1, -1, -1, -1, -1)
+    rows = [
+        {(i, j): bob_signs[j] * (int(OCTONION_TABLE[i][j] == k) - int(OCTONION_TABLE[i][j] == -k))
+         for i, j in cells}
+        for k in range(1, 9)
+    ]
+
+    def inner(left, right):
+        return sum(left[cell] * right[cell] for cell in cells)
+
+    assert all(rows[0][i, j] == (i == j) for i, j in cells)
+    assert all(row[i, j] == -row[j, i] for row in rows[1:] for i, j in cells)
+    assert all(not row[i, j] for row in rows[1:4] for i, j in cells if 4 in (i, j))
+    assert all(not row[i, j] for row in rows[4:] for i, j in cells if (i < 4) == (j < 4))
+    multiplicities = [inner(row, row) for row in rows]
+    assert multiplicities == [5, 4, 4, 4, 2, 2, 2, 2]
+    assert all(inner(left, right) == 0
+               for i, left in enumerate(rows) for right in rows[i + 1:])
+
+    four_plane = {(i, j): int(i == j and i < 4) for i, j in cells}
+    for first, second in product(range(1, 4), repeat=2):
+        assert all(sum(rows[first][i, k] * rows[second][k, j]
+                       + rows[second][i, k] * rows[first][k, j] for k in range(5))
+                   == -2 * int(first == second) * four_plane[i, j] for i, j in cells)
+    # H + iJ has rank two by the idempotent relation and trace. Its symmetric
+    # component attains the leakage bound q/4.
+    leakage = {cell: four_plane[cell] - Q(4, 5) * rows[0][cell] for cell in cells}
+    assert all(inner(leakage, row) == 0 for row in rows)
+    assert inner(leakage, leakage) == Q(inner(four_plane, rows[0])**2, 4 * multiplicities[0])
+
+    bell = {(0, 0): 0, (0, 1): 1, (1, 0): -1, (1, 1): 0}
+    negative_vector = {cell: int(cell[0] == cell[1]) for cell in bell}
+    assert all(sum(Q(bell[i, ell] * bell[k, j], 2) * negative_vector[k, ell] for k, ell in bell)
+               == -Q(negative_vector[i, j], 2) for i, j in bell)
+    negative_mass = [Q(multiplicity - 2, 25) for multiplicity in multiplicities[:4]]
+    scalar_weight = negative_mass[0] - Q(1, 50)
+    ceiling = 2 * (scalar_weight + sum(negative_mass[1:]))
+    four_plane_ceiling = 2 * (scalar_weight * Q(4, 5) + sum(negative_mass[1:]))
+    assert ceiling == Q(17, 25) and four_plane_ceiling == Q(16, 25)
+    assert ceiling - Q(513, 800) == Q(31, 800)
+    print(f"PASS exact skew rows, sharp scalar leakage, SEP ceiling {ceiling}, four-plane ceiling {four_plane_ceiling}")
+
+
 def main():
     check_fixture()
+    check_rank_two_leakage()
     epsilon = Q(1, 32)
     delta = 2 * epsilon**2
     x = [ONE, I, ZERO, ZERO, ZERO]
