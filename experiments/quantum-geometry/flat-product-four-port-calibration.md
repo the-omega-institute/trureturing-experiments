@@ -150,8 +150,98 @@ Put \(s=1+(1481/100)\epsilon\). The Gram \(I+X/s\) is exactly real product-flat 
 \]
 The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/91281\). Thus a true probability error of at most \(1/91281\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the rational threshold and the adjacent larger error. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
 
+## Unequal calibration widths on a flagged mask
+
+Let \(H\) be a subset of signed ports and let \(G_H=\sum_{\alpha\in H}Q_\alpha\).
+For a single real PPT state, assume the true projector probabilities
+differ from \(1/25\) by at most \(m\) on \(H\) and \(m/2\) elsewhere.
+The normalized effects \(Q_\alpha/16\) sum to identity. In that POVM
+the reference is \(1/400\) and the two widths are \(m/16,m/32\).
+Then \(\operatorname{tr}(\rho^2)<49/625\) for \(0\le m\le1/51096\)
+under either condition in the table.
+
+| Number of flagged ports | Bound on \(G_H\) |
+|---:|---:|
+| At most 40 | \(G_H\preceq(54/25)I\) |
+| At most 41 | \(G_H\preceq2I\) |
+
+Set \(M=25m\), \(L=100+3|H|/4\), \(K=829/100\), and let \(\mu\)
+be the operator bound from the table. The even frame estimate gives
+\(\|V\|_{\rm F}^2\le\sum y_\alpha^2\le LM^2\). For the same
+Schmidt-capped probe \(z\), use \(\lambda=23/100\) and the centered shift
+\(v=w-\lambda(r-\mathbf 1/25)\). The trace condition gives
+\(\sum y_\alpha=0\). Since \(r_\alpha\ge0\), \(\sum r_\alpha=16\)
+and \(\sum_H r_\alpha=z^{\mathsf T}G_Hz\le\mu\), we get
+\[
+ |z^{\mathsf T}Vz|\le M\left[\sqrt{L\|v\|^2}+\lambda(8+\mu/2)\right].
+\]
+
+For this shift, \(\|v\|^2\le1479/5000\). The frame identities above
+give \(\|v\|^2=k-ag-bd+cq\), where centering subtracts \(16/25\) from
+\(\|r\|^2\), and
+\[
+ (k,a,b,c)=(638219/2250000,\ 10961/120000,\ 95717/360000,\ 44761/360000).
+\]
+Using \(q\le7/50+g/10+3d/5\), the residual is at most
+\[
+ \frac{5419079}{18000000}-\frac{284069}{3600000}g
+                         -\frac{172151}{900000}d.
+\]
+This gives \(106393097/360000000\) when \(g\ge7/100\) and
+\(13289471/45000000\) when \(d\ge3/100\).
+
+On the remaining rectangle, use the Schmidt tail \(t\) and
+\(W=2ZZ^{\mathsf T}Z\) from the estimate above. The same two bounds
+on \(u\) give \(t\le2g\) and \(g\ge2t(1-2t)\). Insert \(t\le14/100\)
+into the latter to get \(t\le7/144=T\) and then \(t\le g/(2-4T)\).
+In the squared norm of \(Z-W\) the leading two terms sum to at most
+\(2t^2\). The last three sum to at most \(t-(4/3)(1-t)t^2\), since
+their Schmidt populations have sum \(t\), squared sum at least
+\(t^2/3\), and each is at most \(t\). Hence
+\[
+ \|Z-W\|_{\rm F}^2\le g\,\frac{1+(2/3+4T/3)T}{2-4T}\le(23/40)g .
+\]
+
+The row and column populations are at most \(1/5+\sqrt{4d/5}\le9/25\).
+The cross term of the population expansion above is therefore at
+most \(9d/50\). This gives \(\sum Z_{ij}^2W_{ij}^2\le2/25+(19/25)d\).
+If the row and column populations at an entry both exceed \(1/5+x\),
+their zero-sum deviation energies give \(d\ge 5x^2/2\). Consequently
+\(Z_{ij}^2\le1/5+\sqrt{2d/5}\le9/40+4d\), where the last squared
+difference is \((1/40-4d)^2\). Apply
+\((w+b)^2\le(1+\theta)w^2+(1+1/\theta)b^2\) entrywise with \(w=W_{ij}\),
+\(b=(Z-W)_{ij}\), and \(\theta=11/50\), weighted by \(Z_{ij}^2\).
+Using \(gd\le(7/100)d\) gives
+\[
+ q\le \frac{61}{625}+\frac{100101}{55000}d+\frac{12627}{17600}g.
+\]
+Both slopes in the residual bound are then negative. This region gives
+at most \(22184107/75000000\). All three bounds are below \(1479/5000\).
+
+For either row of the table, \(K-\lambda(8+\mu/2)>0\) and its square
+exceeds \(1479L/5000\). Positivity on \(z\) gives \(\|X\|_{\rm op}\le1+KM\).
+Apply the exact-flat purity estimate to \(I+X/(1+KM)\) as in the
+equal-width argument. Orthogonality gives
+\[
+ 625\operatorname{tr}(\rho^2)
+ <25 + \frac{5951613}{250000}(1+KM)^2 + LM^2 .
+\]
+The smallest margin below 49 in the two rows occurs at
+\(L=523/4\) and \(M=25/51096\). It is
+\(29153979803/10443204864000000\).
+
+The replay constructs two masks among the 48 ports on 12 coordinate
+rectangles. Their full supply sums to
+\(2(I-|4,4\rangle\langle4,4|)\) in zero-based coordinates. Deleting eight
+or seven positive projectors preserves the bound \(G_H\preceq2I\).
+Both masks attain the cap and the normalized 40-port effect has a
+nonzero off-diagonal entry. A strictly positive PPT state built by
+mixing the identity with one flagged product projector has error
+\(m\) there. The replay checks all 400 signed outcomes in both
+probability units.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
 
-The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, the shifted port weights and the probability threshold.
+The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, the shifted port weights, the probability thresholds and the two flagged masks.
