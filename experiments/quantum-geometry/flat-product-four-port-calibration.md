@@ -5,8 +5,13 @@ Let \(C\) be a real symmetric positive semidefinite Gram on \(\mathbb R^5\otimes
  D=\operatorname{diag}(V),\qquad
  V=(C+C^\Gamma)/2-I,\qquad X=(C-C^\Gamma)/2 .
 \]
+Here \(\Gamma(C)_{ij,k\ell}=C_{i\ell,kj}\) is Bob's partial transpose.
 For each coordinate pair \(i<k\) and \(j<\ell\), measure the real product ports
-\((e_i+s e_k)/\sqrt2\otimes(e_j+t e_\ell)/\sqrt2\), with \(s,t=\pm1\). Denote their probabilities by \(p_{st}\). Suppose the true raw deviations satisfy \(|25p_{st}-1|\le\epsilon\) in all 400 ports.
+\((e_i+s e_k)/\sqrt2\otimes(e_j+t e_\ell)/\sqrt2\), with \(s,t=\pm1\).
+If \(Q_{st}\) projects onto that port, the unconditional probability is
+\(p_{st}=\operatorname{tr}(\rho Q_{st})\) for the same state \(\rho\) across
+all settings. Suppose the raw deviations satisfy \(|25p_{st}-1|\le\epsilon\)
+in all 400 ports.
 
 The 400 ports fit in 25 product bases. For each local label \(r\) modulo five, use the real sum and difference on each of the pairs \(\{r-1,r+1\}\), \(\{r-2,r+2\}\) and the singleton \(e_r\). Each unordered pair appears once, and each product basis supplies four rectangles and four signed ports per rectangle. [Basis grouping in the signed phase protocol](flat-product-phase-readout.md)
 
@@ -531,17 +536,17 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/12769\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 1/12432\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12769}<m_*\le
- \sqrt{\frac{125500144807722695531481}{10000038349966337354598897500}}.
+ \frac1{12432}<m_*\le
+ \sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}.
 \]
 The set of real PPT states at the target purity is closed and compact and is
-nonempty by the ray below. The maximum weighted port deviation is continuous,
+nonempty by the refined ray below. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\). The probabilities are from the same state in all settings.
+\(m/16,m/32\), which at \(m=1/12432\) are \(1/198912,1/397824\).
 Along a segment from \(I/25\), weighted deviations scale linearly and the purity
 excess over \(1/25\) scales quadratically. Thus the attained minimum is also
 the threshold for purity at least \(49/625\). Its exact value remains open.
@@ -1160,10 +1165,37 @@ the same two inequalities with
 \(13969/10^4<4ck_0<13970/10^4\). The shared leakage contradiction
 excludes raw purity at least 49. Nesting extends the conclusion to
 all \(0\le m\le1/12433\). Compactness gives \(m_*>1/12433\).
-The calculation at \(1/12432\) gives a negative seed and leaves
-that endpoint open.
+This choice of tangent coefficient gives a negative seed at \(1/12432\).
 
-### An exact PPT ray
+### Sharpening the tangent on the active rectangle branch
+
+Set \(M_0=25/12432\) in the same fixed-mask proof. The tangent is used
+only for \(L_R\ge a=4+J\), where \(H\ge1+a/4\). Keeping the full interior
+term in the squared norm bound gives
+\[
+ \langle V,P+XPX\rangle
+ \le JH-\frac{E}{2J}\left(\frac45-\frac{z}{H}\right)u
+ \le JH-\eta_{\rm sharp}u,\qquad
+ \eta_{\rm sharp}=\frac{E}{2J}\left(\frac45-\frac{z}{1+a/4}\right)>0.
+\]
+The second bound uses that \(4/5-z/H\) increases with \(H>0\).
+Use \(\theta=a\eta_{\rm sharp}/(4z)\) in the same rectangle and leakage
+inequalities. On \(L_R\le a\), the checked guard \(a+4z\theta\le a^2/4\)
+again gives \(L_R+\theta u\le a^2/4\). The four-pass tail bound, the
+reserved deficits and \(h=1-a^2/(16z)\) use the preceding formulas.
+
+The replay checks the derivative and leakage guards and gives
+\[
+ \frac{1176}{10^8}<2k_0^2-1-d<\frac{1177}{10^8},\qquad
+ \frac{139687133}{10^8}<4ck_0<\frac{139687134}{10^8}.
+\]
+The positive seed and feedback greater than one give the same shared
+leakage contradiction. Nesting the probability boxes yields
+\(\operatorname{tr}(\rho^2)<49/625\) for every \(0\le m\le1/12432\).
+The sharpened tangent gives a negative seed at \(1/12431\), leaving that
+endpoint open.
+
+### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
 triangle, with zero trace and squared Frobenius norm
@@ -1180,6 +1212,55 @@ purity is \(25+\lambda^2\|B_{\rm ray}\|_F^2/10^{24}\). It reaches 49 at
 \(\lambda=\sqrt{24\cdot 10^{24}/\|B_{\rm ray}\|_F^2}<1\). The resulting width
 is between \(0.003542593167680\) and \(0.003542593167681\).
 [Integer upper triangle](replay/flat-product-four-port-traded-ray.json)
+
+### A refined PPT ray and a rational state at the target purity
+
+Expand the refined integer upper triangle symmetrically in cell order
+\(5i+j\) and divide it by \(10^{12}\) to obtain \(H\).
+The replay verifies that \(H\) is traceless and that both \(I+H\)
+and \(I+H^\Gamma\) remain positive semidefinite after subtracting
+\(I/10^9\). The segment \(\rho(\lambda)=(I+\lambda H)/25\) is therefore
+PPT for \(0\le\lambda\le1\).
+[Integer upper triangle](replay/flat-product-four-port-refined-traded-ray.json)
+
+For a traceless centered matrix \(A\) with \(\rho=(I+A)/25\), the
+probability deviation is \(\langle A,Q_\alpha\rangle/25\) and the
+purity is \((25+\|A\|_F^2)/625\). At \(\lambda=1\) the replay evaluates
+all 400 ports and gives
+\[
+ \|H\|_F^2=\frac{12000000065073750130793061}{500000000000000000000000}>24,
+ \qquad m_{\rm ray}=\frac{44281637401}{12500000000000}.
+\]
+Here the wide maximum is \(m_{\rm ray}\) and the narrow maximum is
+\(177126549583/100000000000000<m_{\rm ray}/2\). At
+\(\lambda=\sqrt{24/\|H\|_F^2}<1\) the purity reaches \(49/625\).
+The squared width \(24m_{\rm ray}^2/\|H\|_F^2\) gives the upper endpoint
+of the bracket, with width between \(0.00354253098247\) and
+\(0.00354253098248\).
+
+The same triangle also gives a rational state. Use the symmetric
+matrix \(P\) with the following nonzero entries above its diagonal
+and zeros elsewhere on and above the diagonal:
+\[
+\begin{array}{rrrr}
+(1,24,-1)&(2,23,1)&(3,22,-1)&(4,21,1)\\
+(6,19,-1)&(7,18,-1)&(8,17,1)&(9,16,1)\\
+(11,19,1)&(12,18,1)&(13,17,-1)&(14,16,-1).
+\end{array}
+\]
+With \(b=(\|H\|_F^2-24)/\|H-P\|_F^2\), set
+\(A=(1-b)H+bP\). The replay checks \(\operatorname{tr}(A)=0\) and
+\(\|A\|_F^2=24\) directly and certifies \(I+A-I/10^{10}\succeq0\)
+and \(I+A^\Gamma-I/10^{10}\succeq0\). At \(\rho=(I+A)/25\) the wide
+and narrow maxima over the same fixed mask are
+\[
+ m_{\rm rat}=\frac{2248653796736561625494672}{634759105150243753269826525},
+ \qquad
+ \frac{1124326898234981401007422}{634759105150243753269826525}
+ <\frac{m_{\rm rat}}2 .
+\]
+This gives an explicit rational PPT state at purity \(49/625\) and
+width \(m_{\rm rat}\). The refined ray gives the smaller upper endpoint.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
