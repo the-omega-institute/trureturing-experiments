@@ -310,10 +310,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.5298\ {\rm ppm},\\
- 280 & 54.6866\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 54.4170\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.6866
+One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.4170
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -451,6 +451,34 @@ lower bound \(204852353082702347/4096000000000000000\).
 With the same singleton count cutoff, the exact transfer at 54.6866
 ppm then gives a prior-risk margin over \(1/20\) between
 \(717057/10^{15}\) and \(717058/10^{15}\).
+
+The same cap-15 recurrence gives a stronger risk lower bound.
+Write \(r_h\) for the exact censored Bayes risk and
+\(R_h=(Q-w_h)/(2Q)\) for the grid risk from integer reliability \(w_h\).
+Let \(p,g\) be the exact and grid predictive rows for any action.
+Every hit weight is rounded down, sending at most \(74/(25Q)\)
+in total to stay, whose exact mass is at least \(17/25\). Thus
+\(p\ge\beta g\) componentwise for \(\beta=17Q/(17Q+74)\),
+also after merging outcomes with the same successor. The weighted
+reliability differences have absolute sum at most \((8/25)Q^2<2^{53}\),
+and the division by \(Q\) is exact in binary. The terminal and layer
+floors of reliability each round risk up by at most \(E=1/(2Q)\).
+Using nonnegative risks and stochastic grid rows gives
+\[
+ r_h\ge\beta\min_a\mathbb E_g r_{h-1}
+ \ge\beta^h\bigl(\min_a\mathbb E_g R_{h-1}-hE\bigr)
+ \ge\beta^h(R_h-(h+1)E).
+\]
+The terminal case is \(r_0\ge R_0-E\). At the recorded root
+\(w_{279}=120789092\), the improved censored lower bound is strictly
+above \(50024071685689369/10^{18}\). Subtracting the same grouped
+mismatch charge gives a raw reference risk strictly above
+\(12503851340667061/250000000000000000\).
+
+At 54.4170 ppm the exact transfer with the same cutoff puts the
+certified margin in \((729818,729819)/10^{15}\). At 54.4169 ppm
+the margin for this certificate is in \((-243199,-243198)/10^{15}\),
+so that trial leaves the minimum unresolved.
 Worst-state risk is at least the prior average. Ignoring extra
 shots extends the exclusion to earlier caps, and larger radii
 admit the same channel.
@@ -460,6 +488,15 @@ The following commands verify the robust controller and the
 reference and transferred adverse bounds. The C++ build uses
 OpenSSL BIGNUM for nominal integer action selection. The adverse
 Node recurrence uses 28,808,176 states.
+
+The Python adverse replay can use the retained full 56 ppm JSONL
+with SHA-256
+`3ec1be1dc41b54f7f2eb1050f5777a76f9434b6f05d4e637c9bc82bce55216da`.
+Its original producer ran successfully with SHA-256
+`d4a8d9e49c60c069c3000eaefc32cabf5a3b4c317fc402200e73e93064e27b57`
+at `PHASE_TV_PPM=56`. The new bound uses the same recorded row
+with digest
+`9e6e6e47ef2e353061dbb91bfda3237558e72a9da9801764f6e943a1e154c5f0`.
 
 ~~~sh
 replay=experiments/quantum-geometry/replay
