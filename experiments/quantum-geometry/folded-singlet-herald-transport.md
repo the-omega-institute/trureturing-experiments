@@ -874,28 +874,88 @@ With these activations and a deadline of 1394, the stationary
 anchor-edge signal from the full-record converse gives miss at least
 \(10063420887/10^{12}>1/100\). For a threshold-crossing rule with a
 deadline at most 1394 and pointwise no lower thresholds, a positive call
-implies a crossing by that truncation on the same path. Feasibility at
-1394 remains open.
+implies a crossing by that truncation on the same path.
 
 For the registered finite folded signed-\(Y\) experiment, condition on
 common usable transferred pre-active calibration and impose the stated
 rate bounds at every supported live full paid history. With conditional
 size and miss each at most \(1/100\), the minimum deterministic active
 paid cap over all full-record rules, including rules with private
-randomization, lies in \([1289,1395]\). The policy attaining the upper
-endpoint uses no randomization. Calibration and control trials have
+randomization, is bounded by \([1289,1395]\) using this policy. The
+1395 rule uses no randomization. Calibration and control trials have
 separate costs.
 
 The exact replay regenerates the threshold table, checks the original
 1399 rule and examples, exercises all 17 paired activation traces at
-1395, and evaluates the recurrence for both caps and the 1394
-truncation. It
-requires Python 3.10 or later with assertions enabled and a C++17
-compiler named g++.
+1395, and evaluates the recurrence for those two caps and the frozen
+1394 truncation. It requires Python 3.10 or later with assertions
+enabled and a C++17 compiler named g++.
 
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-paid-clock.py
 ~~~
+
+### Deterministic paid-clock cap of 1394
+
+Keep the registered folded experiment with ordered assignment \(+1\)
+and usable transferred pre-active calibration. At each supported live
+full paid history the arms are equally and coherently prepared, the
+accepted spin marginal is \(I/2\), and the committed same-ID joint
+herald mass is \(16/25\). Arm- and spin-preserving survival is basis-
+and outcome-independent and precedes the fresh fair \(X/Y\) draw.
+The signed score is \(T=o\) on returned \(Y,z=+1\) records and zero
+otherwise. Under the null require \(q\le4/25\) and \(E[T]\le0\).
+Under the signal require total retention \(R\ge13/25\) and the
+absolute anchor \(\lvert g_+-1\rvert\le1/10\) in the signed return
+frame. These are conditional premises.
+
+Write \(u=x+y\) for the sum of the two selected-arm survivals. The four
+survivals sum to \(25R/4\) and the other two sum to at most two, so
+\(5/4\le u\le2\). The Born law, including the fair basis draw, gives
+\[
+ q=P(|T|=1)=\frac{2u}{25},\qquad
+ p_+=P(T=+1)=\frac{u+2\sqrt{xy}\,\Im c_{+,+}}{25}.
+\]
+Here \(c_{+,+}=(4+3i)g_+/5\), so \(\Im c_{+,+}\ge1/2\).
+The survivals satisfy \(xy\ge u-1\). Also
+\(\sqrt{u-1}\ge(2u-1)/3\) because both sides are nonnegative and
+\(9(u-1)-(2u-1)^2=(4u-5)(2-u)\ge0\). It follows that
+\[
+ \frac{5u-1}{75}\le p_+\le q.
+\]
+Both bounds are affine in \(u\). Interpolating between the endpoints of
+each bound and then between the two bounds gives the signal hull with
+vertices \((70,30,900),(100,0,900),(120,40,840),(160,0,840)\), in
+plus, minus, zero order and with denominator 1000. The two lower
+vertices occur at selected survivals \((1/4,1)\) and \((1,1)\) with
+the anchor-edge overlaps and full survival in the other sector.
+
+Use the same base threshold table and replace the 1395 activation
+times at counts 124 and 125 with 1385 and 1369. Add activation at count
+118 on attempt 1386 and at count 136 on attempt 1388. Each gate lowers
+its threshold by one starting on its activation attempt. Check for
+crossing only on an informative arrival, including attempt 1394.
+A history still live after that attempt stops negative.
+
+The same outward-rounded recurrence with the coupled hull gives
+conditional size at most \(9999485100/10^{12}\) and miss at most
+\(9997451045/10^{12}\). The continuation bounds hold at every
+supported full history by conditional expectation, with extrema over
+vertices of its allowed law. Both errors are strictly below \(1/100\).
+Charging every calibration failure as an error gives the common
+sufficient failure allowance \(5149/9900005149\).
+
+At count 118 the new rule crosses after 45 minuses, 72 pluses, 1268
+zeros and one plus on attempt 1386. With zeros afterward, the frozen
+1395 rule truncated at 1394 calls this record negative. The stationary
+miss bound above still applies to that truncation.
+
+The minimum deterministic active paid cap for the registered full-record
+experiment, allowing private randomization, lies in \([1289,1394]\).
+The 1394 policy is deterministic. Calibration and control costs are
+separate. The paid-clock replay checks both conditional errors, the
+coupled Born endpoints, all 19 paired activation traces, and the
+inclusive deadline.
 
 ### A schedule in two spatial dimensions
 

@@ -22,6 +22,9 @@ OVERRIDES_1395 = OVERRIDES | {
     124: 1391, 129: 1387, 131: 1389, 133: 1392, 134: 1383, 139: 1389,
 }
 
+CAP_1394 = 1394
+OVERRIDES_1394 = OVERRIDES_1395 | {118: 1386, 124: 1385, 125: 1369, 136: 1388}
+
 if not __debug__:
     raise SystemExit("Run with Python assertions enabled.")
 
@@ -34,6 +37,24 @@ def vertices(q_range, w_range):
         assert all(p.denominator == 1 for p in law)
         triples.add(tuple(map(int, law)))
     return sorted(triples)
+
+
+def coupled_signal_vertices(score_law):
+    """Use the affine lower Born bound and the upper bound p_plus <= q."""
+    registered = run_path(str(HERE / "folded-singlet-herald-transport.py"))
+    selected = (Q(4, 5), Q(1, 2))
+    other = (Q(396, 625), -Q(1413, 2500))
+    laws = []
+    for u, amplitude in ((Q(5, 4), Q(1, 2)), (Q(2), Q(1))):
+        q, floor = 2*u/25, (5*u-1)/75
+        sectors = ((amplitude, 1, selected), (1, 1, other))
+        assert u == amplitude**2 + 1
+        assert score_law(registered, sectors) == (floor, q-floor, 1-q)
+        for plus in (floor, q):
+            law = tuple(DEN*p for p in (plus, q-plus, 1-q))
+            assert all(p.denominator == 1 for p in law)
+            laws.append(tuple(map(int, law)))
+    return laws
 
 
 def evaluate(binary, cap, table, late, null, signal):
@@ -166,6 +187,15 @@ def main():
         miss_lower = UNIT-upper
         assert miss_lower == 10063420887 and miss_lower > UNIT//100
         print(f'cap={cap-1} frozen_rule_stationary_miss_lower={miss_lower}/{UNIT}', flush=True)
+
+        coupled_signal = coupled_signal_vertices(inherited["score_law"])
+        print('coupled signal vertices', coupled_signal, flush=True)
+        cap, late = CAP_1394, OVERRIDES_1394
+        allowance = check_policy(binary, cap, table, late, null, coupled_signal,
+                                 (9999485100, 9997451045))
+        assert allowance == Q(5149, 9900005149)
+        print(f'common_calibration_failure_allowance={allowance}', flush=True)
+        check_activation_traces(cap, table, late)
 
 
 if __name__ == "__main__":
