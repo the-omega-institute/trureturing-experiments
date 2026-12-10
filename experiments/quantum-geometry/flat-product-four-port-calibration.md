@@ -152,110 +152,92 @@ The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilo
 
 ## Unequal calibration widths on a flagged mask
 
-Let (H) be a subset of the signed ports, and put
-(G_H=sum_{alphain H}Q_alpha). Assume a single real PPT state has
-true projector probability errors at most (m) on (H) and (m/2)
-elsewhere. The normalized effects (Q_alpha/16) sum to identity. In
-that POVM the reference probability is (1/400) and the two error
-widths are (m/16) and (m/32). The bound
-[
- operatorname{tr}(
-ho^2)<49/625
- qquad	ext{holds for}qquad 0le mle1/51096
-]
-whenever either of the following count and operator conditions holds.
+Let \(H\) be a subset of signed ports and let \(G_H=\sum_{\alpha\in H}Q_\alpha\).
+For a single real PPT state, assume the true projector probabilities
+differ from \(1/25\) by at most \(m\) on \(H\) and \(m/2\) elsewhere.
+The normalized effects \(Q_\alpha/16\) sum to identity. In that POVM
+the reference is \(1/400\) and the two widths are \(m/16,m/32\).
+Then \(\operatorname{tr}(\rho^2)<49/625\) for \(0\le m\le1/51096\)
+under either condition in the table.
 
-| Number of flagged ports | Bound on (G_H) |
+| Number of flagged ports | Bound on \(G_H\) |
 |---:|---:|
-| At most 40 | (G_Hpreceq(54/25)I) |
-| At most 41 | (G_Hpreceq2I) |
+| At most 40 | \(G_H\preceq(54/25)I\) |
+| At most 41 | \(G_H\preceq2I\) |
 
-Set (M=25m), (L=100+3|H|/4), (K=829/100), and
-(mu) equal to the bound for the chosen row. The even frame estimate
-gives (|V|_{
-m F}^2lesum y_alpha^2le LM^2). For the same
-Schmidt-capped probe (z), let (lambda=23/100) and use the centered
-shift (v=w-lambda(r-mathbf 1/25)). The trace condition gives
-(sum y_alpha=0). Since (r_alphage0), (sum r_alpha=16), and
-(sum_{H}r_alpha=z^{mathsf T}G_Hzlemu), we obtain
-[
- |z^{mathsf T}Vz|le Mleft[sqrt{L|v|^2}+lambda(8+mu/2)
-ight].
-]
+Set \(M=25m\), \(L=100+3|H|/4\), \(K=829/100\), and let \(\mu\)
+be the operator bound from the table. The even frame estimate gives
+\(\|V\|_{\rm F}^2\le\sum y_\alpha^2\le LM^2\). For the same
+Schmidt-capped probe \(z\), use \(\lambda=23/100\) and the centered shift
+\(v=w-\lambda(r-\mathbf 1/25)\). The trace condition gives
+\(\sum y_\alpha=0\). Since \(r_\alpha\ge0\), \(\sum r_\alpha=16\)
+and \(\sum_H r_\alpha=z^{\mathsf T}G_Hz\le\mu\), we get
+\[
+ |z^{\mathsf T}Vz|\le M\left[\sqrt{L\|v\|^2}+\lambda(8+\mu/2)\right].
+\]
 
-For this shift one has (|v|^2le1479/5000). In fact the frame
-identities above give (|v|^2=k-ag-bd+cq), where centering subtracts
-(16/25) from (|r|^2), and
-[
- (k,a,b,c)=
- (638219/2250000, 10961/120000, 95717/360000, 44761/360000).
-]
-Using (qle7/50+g/10+3d/5), the residual is at most
-[
- rac{5419079}{18000000}-rac{284069}{3600000}g
-                         -rac{172151}{900000}d.
-]
-This gives (106393097/360000000) when (gge7/100), and
-(13289471/45000000) when (dge3/100).
+For this shift, \(\|v\|^2\le1479/5000\). The frame identities above
+give \(\|v\|^2=k-ag-bd+cq\), where centering subtracts \(16/25\) from
+\(\|r\|^2\), and
+\[
+ (k,a,b,c)=(638219/2250000,\ 10961/120000,\ 95717/360000,\ 44761/360000).
+\]
+Using \(q\le7/50+g/10+3d/5\), the residual is at most
+\[
+ \frac{5419079}{18000000}-\frac{284069}{3600000}g
+                         -\frac{172151}{900000}d.
+\]
+This gives \(106393097/360000000\) when \(g\ge7/100\) and
+\(13289471/45000000\) when \(d\ge3/100\).
 
-To handle the remaining rectangle, use the tail (t) and matrix
-(W=2ZZ^{mathsf T}Z) from the Schmidt estimate above. The same two
-bounds on (u) give (tle2g) and (gge2t(1-2t)). Insert
-(tle14/100) into the latter inequality to obtain
-(tle7/144=T) and then (tle g/(2-4T)).
-In the squared norm of (Z-W), the leading terms are at most (2t^2).
-The remaining three terms are at most
-(t-(4/3)(1-t)t^2), since their squared Schmidt coefficients have sum
-(t), squared sum at least (t^2/3), and each is at most (t).
-Consequently
-[
- |Z-W|_{
-m F}^2le
- g,rac{1+(2/3+4T/3)T}{2-4T}le(23/40)g .
-]
-The row and column populations are at most
-(1/5+sqrt{4d/5}le9/25). The cross term in the population expansion
-above is therefore at most (9d/50). This gives
-(sum Z_{ij}^2W_{ij}^2le2/25+(19/25)d).
-If both the row and column populations at an entry exceed (1/5+x),
-their zero-sum deviation energies contribute at least (5x^2/2) to
-(d). It follows that (Z_{ij}^2le1/5+sqrt{2d/5}le9/40+4d),
-where the last squared difference is ((1/40-4d)^2).
+On the remaining rectangle, use the Schmidt tail \(t\) and
+\(W=2ZZ^{\mathsf T}Z\) from the estimate above. The same two bounds
+on \(u\) give \(t\le2g\) and \(g\ge2t(1-2t)\). Insert \(t\le14/100\)
+into the latter to get \(t\le7/144=T\) and then \(t\le g/(2-4T)\).
+In the squared norm of \(Z-W\) the leading two terms sum to at most
+\(2t^2\). The last three sum to at most \(t-(4/3)(1-t)t^2\), since
+their Schmidt populations have sum \(t\), squared sum at least
+\(t^2/3\), and each is at most \(t\). Hence
+\[
+ \|Z-W\|_{\rm F}^2\le g\,\frac{1+(2/3+4T/3)T}{2-4T}\le(23/40)g .
+\]
 
-Apply ((w+b)^2le(1+	heta)w^2+(1+1/	heta)b^2) entrywise with
-(w=W_{ij}), (b=(Z-W)_{ij}) and (	heta=11/50), weighted by
-(Z_{ij}^2). The previous two estimates and (gdle(7/100)d) give
-[
- qle rac{61}{625}+rac{100101}{55000}d+rac{12627}{17600}g.
-]
-Both resulting slopes in (k-ag-bd+cq) are negative, so this region
-gives at most (22184107/75000000). All three bounds are below
-(1479/5000).
+The row and column populations are at most \(1/5+\sqrt{4d/5}\le9/25\).
+The cross term of the population expansion above is therefore at
+most \(9d/50\). This gives \(\sum Z_{ij}^2W_{ij}^2\le2/25+(19/25)d\).
+If the row and column populations at an entry both exceed \(1/5+x\),
+their zero-sum deviation energies give \(d\ge 5x^2/2\). Consequently
+\(Z_{ij}^2\le1/5+\sqrt{2d/5}\le9/40+4d\), where the last squared
+difference is \((1/40-4d)^2\). Apply
+\((w+b)^2\le(1+\theta)w^2+(1+1/\theta)b^2\) entrywise with \(w=W_{ij}\),
+\(b=(Z-W)_{ij}\), and \(\theta=11/50\), weighted by \(Z_{ij}^2\).
+Using \(gd\le(7/100)d\) gives
+\[
+ q\le \frac{61}{625}+\frac{100101}{55000}d+\frac{12627}{17600}g.
+\]
+Both slopes in the residual bound are then negative. This region gives
+at most \(22184107/75000000\). All three bounds are below \(1479/5000\).
 
-For either row of the table, (K-lambda(8+mu/2)>0) and its square
-exceeds (1479L/5000). Evaluating positivity on (z) gives
-(|X|_{
-m op}le1+KM). The argument for equal widths now applies
-with (s=1+KM) and the even energy (LM^2), yielding
-[
- 625,operatorname{tr}(
-ho^2)
- <25 + rac{5951613}{250000}(1+KM)^2+LM^2 .
-]
-The smallest margin below 49 across the two rows and the stated error
-range occurs at (L=523/4), (M=25/51096). It is
-(29153979803/10443204864000000). These thresholds are sufficient
-calibration conditions for true probabilities.
+For either row of the table, \(K-\lambda(8+\mu/2)>0\) and its square
+exceeds \(1479L/5000\). Positivity on \(z\) gives \(\|X\|_{\rm op}\le1+KM\).
+Apply the exact-flat purity estimate to \(I+X/(1+KM)\) as in the
+equal-width argument. Orthogonality gives
+\[
+ 625\operatorname{tr}(\rho^2)
+ <25 + \frac{5951613}{250000}(1+KM)^2 + LM^2 .
+\]
+The smallest margin below 49 in the two rows occurs at
+\(L=523/4\) and \(M=25/51096\). It is
+\(29153979803/10443204864000000\).
 
-The exact replay constructs two signed masks on 12 coordinate
-rectangles. The 48 ports on those rectangles sum to
-(2(I-|4,4
-anglelangle4,4|)) in zero-based coordinates. Deleting
-eight or seven ports preserves the bound (G_Hpreceq2I).
-Both masks attain that bound and the normalized 40-port effect has a
+The replay constructs two masks among the 48 ports on 12 coordinate
+rectangles. Their full supply sums to
+\(2(I-|4,4\rangle\langle4,4|)\) in zero-based coordinates. Deleting eight
+or seven positive projectors preserves the bound \(G_H\preceq2I\).
+Both masks attain the cap and the normalized 40-port effect has a
 nonzero off-diagonal entry. A strictly positive PPT state built by
-mixing the identity with one flagged product projector reaches error
-(m) there. The replay checks all 400 signed outcomes and their
+mixing the identity with one flagged product projector has error
+\(m\) there. The replay checks all 400 signed outcomes in both
 probability units.
 
 ~~~sh
