@@ -1,0 +1,66 @@
+{
+  "scope": "Independent uncompiled analytic proof with exact rational and high-precision identity support; no original root exclusion",
+  "program_sha256": "ecd7a99da22902479662a8b29806d77675b35fe593368baa80178708125262da",
+  "native_input_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "constant": 512,
+  "small_radius_constant": 64,
+  "large_radius_constant": 388,
+  "statement": "For canonical rational depth K and full q, R as R597, q^2*hmax<2/3, delta>0: |R(h2)-R(h1)| <=512*q*hmax*delta*(1+log(1/(q^2*delta))). Both sides, crossing0, and h=0 ties included.",
+  "dimensionless_derivative": "u=(-1)^K*q^2*h, alpha=qprev/q; d[q^3 R((-1)^K*u/q^2)]/du=(1-alpha*u)*W({u/(1-alpha*u)})-sign(u)*log(1/|u|) a.e.",
+  "exponential_integrability": "Gauss invariance and beta[k-1]<=2^-floor(k/2), weights sum4, give integral_0^1 exp(|W|/8) dx <=pi. Hence integral_J |W| <=8*|J|*log(pi/|J|) for J subset[0,1]. No BMO premise.",
+  "small_radius_proof": [
+    "One/two functional equations give smooth magnitude <=5*v*(1+log(1/v)) plus +/-v*W({1/v-beta}), beta in[0,1].",
+    "On [a,b], b<=1/4, delta=b-a, if a>=b/2: integral exp(|W({1/v-beta})|/8)dv <=2*pi*(delta+b^2); Jensen gives integral v|W| <=24*b*delta*(1+log(1/delta)).",
+    "If a<b/2, unit-period splitting after reciprocal substitution gives integral_0^b exp(...)dv <=pi*(b+b^2)<=5*pi*b/4. Jensen yields integral v|W|<=11*b^2<=22*b*delta.",
+    "Splitting at0 and binary entropy gives total tail<=48*H*delta*(1+log(1/delta)); smooth<=10*H*delta*(1+log(1/delta)); total<=58, rounded64."
+  ],
+  "large_radius_proof": [
+    "For |u|<2/3, s=u/(1-alpha*u), 1-alpha*u<=5/3, du/ds<25/9, and image length ell<=9*delta.",
+    "Periodicity gives integral_J exp(|W({s})|/8)du <=(25*pi/9)*(9*delta+1). Since delta<4/3, log(M/delta)<=log(325*pi/(9*delta))<5+log(1/delta)<=7*(1+log(1/delta)).",
+    "Jensen and coefficient5/3 give W term <=(280/3)*delta*(1+log(1/delta)); rearrangement gives cusp log term<=3*delta*(1+log(1/delta)).",
+    "For H>=1/4 total<97*delta*(1+log(1/delta))<=388*H*delta*(1+log(1/delta))."
+  ],
+  "ties": "R is absolutely continuous after continuous cusp extension at0. Equal endpoints give0; each one-sided proof extends to0, and opposite-side increments split at0 with binary entropy.",
+  "integer_cut_extension": "K=0,q=1,qprev=0, beta[-1]=1, alpha[0]=fract(x), epsilon=1; same derivative proof and C512/C64 apply at every integer cut.",
+  "canonical_depth_boundary": "Use canonical finite expansion last digit>=2, fixed K; no branch-dependent alternate depth is substituted. On |u|<2/3, s>-2/3 and canonical last digit+s>1, so firstK-1 digits persist. alpha_K={s}; s may exceed1, accounted by periodic W.",
+  "native": {
+    "canonical_depth": 2804,
+    "q_bits": 4795,
+    "alpha": "0.264991860190479492641902583631195644342207038545644918892986",
+    "u_containing_tube": [
+      "-0.036908685858739339308206898023662754169029301602675401818916",
+      "0.120238004066256711198898710199884767980359006989897329422578"
+    ],
+    "H": "0.120238004066256711198898710199884767980359006989897329422578"
+  },
+  "max_identity_error": "2.828481586e-90",
+  "assertions": {
+    "rational_cf_reconstruction": 179,
+    "fixed_depth_beta_exact": 1074,
+    "fixed_depth_gauss_exact": 1074,
+    "common_first_K_minus_one_digits": 1074,
+    "two_sided_functional_equation_identity": 716,
+    "small_radius_smooth_bound": 716,
+    "integer_cut_K_zero_functional_identity": 4,
+    "pair_product_fibonacci_surrogate": 6734,
+    "deterministic_weight_sum_partial": 1,
+    "large_radius_entropy_constant": 1,
+    "positive_actual_interval_log_factor": 1,
+    "small_interval_entropy_constant": 1,
+    "reciprocal_tail_entropy_constant": 1,
+    "directed_large_radius_entropy_constant": 1,
+    "directed_positive_actual_interval_log_factor": 1,
+    "directed_small_interval_entropy_constant": 1,
+    "directed_reciprocal_tail_entropy_constant": 1,
+    "native_child_canonical_depth_and_orientation": 1,
+    "native_third_child_digit": 1,
+    "full_physical_denominator_preserved": 1,
+    "entire_native_root_containing_tube_within_modulus_domain": 1,
+    "native_preceding_denominator_ratio": 1
+  },
+  "total_assertions": 11585,
+  "original_fixed_T0_root_equations_modified": false,
+  "original_pair_excluded": false,
+  "Lean_verified": false,
+  "verified_metric_delta": 0
+}

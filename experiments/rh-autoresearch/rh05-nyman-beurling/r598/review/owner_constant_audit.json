@@ -1,0 +1,25 @@
+{
+  "program_sha256": "636e57686cf7ed0760c3a14bc8fe9fcf37d847f02412d4e76c69f50cfbcf0c33",
+  "independent_program_sha256": "ecd7a99da22902479662a8b29806d77675b35fe593368baa80178708125262da",
+  "independent_result_sha256": "55a76c93922ac5c7b945e15dabc88e97a46f5964e02fe5c008387e609259c7c5",
+  "scope": "Written C128 proof and domain; no Lean, no original root exclusion",
+  "verdict": "C128 valid for canonical rational depth (last digit>=2), and K0 integer cuts.",
+  "canonical_ratio": "a=qprev/q=1/(a_K+qprevprev/qprev)<=1/2. Hence t<2/3 implies t/(1-a*t)<1 on canonical side; no far-piece split needed there.",
+  "canonical_domain_requirement": "The canonical FE requires t<1/(1+a). Canonical a<=1/2 and t<2/3 imply this condition. An arbitrary-alpha statement without this condition requires a separate far-branch analysis.",
+  "opposite_near": "b=1-a,D=1-b*t, t<T=1/(1+b). D>=1/2. Smooth absolute value <=t*(log(1/t)+7): denominator-log contribution<=16*t/3; numerator-log contribution<=5*t/3.",
+  "opposite_far": "t>=T>=1/2,0<v=t/D<2; D<=1<=2*t; dt=D^2*dv<=dv. Smooth magnitude<3<=6*t and periodic exponential mass<=2*pi<=4*pi*H.",
+  "entropy_combination": "Reciprocal near mass<=pi*(H+H^2)<=5*pi*H/3. Near and far subinterval entropies combine using log-sum inequality to tail<=16*H*delta*log(8*pi*H/delta), on the actual delta, not a containing width.",
+  "same_side_bound": "Smooth<=H*delta*(log(1/delta)+8); add tail and use H<2/3, delta<=H. Constant8+16log(8pi)<64, logarithmic coefficient17<64.",
+  "cross_side_bound": "Split at0; binary entropy addslog2. Since delta<4/3,1+log(1/delta)>log2; factor2 gives128. Equal endpoints and cusp ties extend by continuity.",
+  "implementation_boundary": "No branch-dependent alternate depth is substituted for fixed canonicalK. K0 usesbeta[-1]=1 andalpha0=fract. No physical x->1/(Lx), normalized Gram swap or Alpoge carrier identification is introduced.",
+  "checks": {
+    "same_side_constant": true,
+    "opposite_side_entropy_factor": true,
+    "far_smooth_constant": true,
+    "positive_interval_factor": true,
+    "near_plus_far_exponential_mass": true
+  },
+  "total_assertions": 5,
+  "original_pair_excluded": false,
+  "Lean_verified": false
+}

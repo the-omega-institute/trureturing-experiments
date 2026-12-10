@@ -1,0 +1,74 @@
+{
+  "scope": "Independent exact/directed support for the conditional ACTUAL crossing remainder bound only",
+  "program_sha256": "68259f52a35d126327bd59c04f260d62b3a79eb221d4780ca08b42c8d2f185de",
+  "native_input_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "original_r519_input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "native": {
+    "q_bits": 4793,
+    "q_child_bits": 4795,
+    "alpha": [
+      "[0.773700819644752040654138224657577804724440488058665080347542540507900613129454611814402157 +/- 2.73e-91]",
+      "[0.773700819644752040654138224657577804724440488058665080347542540507900613129454611814402157 +/- 2.73e-91]"
+    ],
+    "w_containing_band": [
+      "[0.256548665046581365358916696689799393161728136406596751766430006499310211591750984276433693 +/- 5.53e-93]",
+      "[0.267583613448665775549498972080424393161728136406596751766430006499310211591750984276433693 +/- 5.53e-93]"
+    ],
+    "t_containing_band": [
+      "[2.96344880290664994191262101442199025888424788779094734596828659849482265273107576548685231 +/- 6.08e-91]",
+      "[3.12419512072913610409828995973449025888424788779094734596828659849482265273107576548685231 +/- 6.08e-91]"
+    ],
+    "containing_ell": [
+      "[0.160746317295370486190423205971411040984694040276461170041506135392415442023906797548124310 +/- 1.12e-91]",
+      "[0.160746317295370486190423205971411040984694040276461170041506135392415442023906797548124310 +/- 1.12e-91]"
+    ],
+    "containing_H": [
+      "[0.124195120465578266100667090063945779376594907929177930989039666191030373743029164260914464 +/- 4.49e-91]",
+      "[0.124195120465578266100667090063945779376594907929177930989039666191030373743029164260914464 +/- 4.49e-91]"
+    ]
+  },
+  "uniform_partial_primitive": "For actual t2<t1,ell=t1-t2<1,H=max(|t2-3|,|t1-3|)<2/3, R(s-3)-R(t2-3) is uniformly <=128*H*ell*(1+log(1/ell)); use the increment theorem on each partial interval and monotonicity of x(1+log(1/x)) on(0,1).",
+  "weighted_Abel": "T_R=(1/d)*integral Rprime(t-3)/(alpha+t)^3dt, d=integral dt/(alpha+t)^2=w2-w1. Weighted integration by parts bounds|T_R|<=B*w2^3/d=128*H*w2^2/w1*(1+log(1/ell)).",
+  "actual_crossing_premise": "If and only if the actual endpoints satisfy t2<=3<=t1 (equivalently original y<=c3<=z), H<=ell=d/(w1*w2). The fact the containing tube crosses3 does not establish this premise.",
+  "crossing_conclusion": "Under that actual crossing premise: |T_R|<=128*d*w2/w1^2*(1+log(w1*w2/d))<1100*d*(1+log(1/d)) for native1/5<w1<w2<1/3.",
+  "superexponential_conclusion": "Keep A=2.9e4074 and actual Delta. Existing log(1/Delta)>A and q<2^4793 implyd=q^2*Delta<exp(-A+7000). Since x(1+log(1/x)) increases on(0,1), the conditional remainder is<exp(-A/2). No exponential of the enormousA was numerically evaluated.",
+  "log_exponent_correction": [
+    "[16388.7994450535210069445603934491111868798047859301100385899514345036317388402624460080570 +/- 3.26e-86]",
+    "[16388.7994450535210069445603934491111868798047859301100385899514345036317388402624460080570 +/- 3.26e-86]"
+  ],
+  "j_zero_validity": "In the defined family f_j(t)=beta[j-1](fract(t))*W(alpha_j(fract(t))), j0 gives beta[-1]=1,alpha0=identity and hencef0=W(fract(t)). At the native parent chart, alpha_2803=w/(1-alpha*w)=1/t and beta_2802=(1-alpha*w)/q. The exact Wilton FE W(1/t)=log(t)-(1/t)*W(fract(t)) supplies this phase after extracting one more Gauss term.",
+  "remaining_source_obligation": "The above chart/FE proves the phase correspondence, not the complete originalF weighted coefficient/sign/Green transport or that both fixedT0 equations produceT0 with no other terms. Main signed cusp derivative, finite prefix terms and physical transport remain; no claim forj>0 or full signed chord is made.",
+  "ties": "Actual t2=3 or t1=3 are allowed by continuous cusp primitive extension andH<=ell; equal roots are excluded by the originaly<z premise.",
+  "original_fixed_T0_root_equations_modified": false,
+  "literal_N_modified": false,
+  "actual_root_crossing_established": false,
+  "original_pair_excluded": false,
+  "Lean_verified": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "unchanged_parent_full_denominator_bits": 1,
+    "native_w_containing_domain": 1,
+    "containing_reciprocal_tube_crosses_integer_three": 1,
+    "actual_reciprocal_interval_identity_on_containing_endpoints": 1,
+    "containing_tube_ell_less_than_one": 1,
+    "containing_crossing_H_le_ell": 1,
+    "entire_native_tube_inside_integer_cusp_modulus_domain": 1,
+    "same_physical_third_child_cut": 1,
+    "same_full_physical_child_denominator": 1,
+    "physical_child_maps_exactly_to_reciprocal_integer_cut": 1,
+    "exact_native_alpha_2803_transport": 2,
+    "exact_native_beta_2802_transport": 2,
+    "native_terminal_Gauss_reciprocal": 2,
+    "next_Gauss_phase_is_fract_t": 2,
+    "uniform_native_crossing_coefficient": 1,
+    "log_reciprocal_width_loss_bounded_by_log_one_over_d": 1,
+    "original_gap_barrier_strictly_stronger_than_A": 1,
+    "q_squared_exponent_bound": 1,
+    "crossing_remainder_superexponential_tail": 1,
+    "bounded_log_A_correction": 1,
+    "coefficient_log_bound": 1,
+    "partial_primitive_actual_mass_domain": 16356,
+    "all_exact_actual_crossing_and_zero_tie_H_le_delta": 2986
+  },
+  "total_assertions": 19367
+}

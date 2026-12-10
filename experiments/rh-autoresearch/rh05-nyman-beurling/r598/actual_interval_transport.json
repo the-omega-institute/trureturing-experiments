@@ -1,0 +1,68 @@
+{
+  "scope": "conditional unsigned residual consumer; no full signed root chord claim",
+  "program_sha256": "6c01f3de40d543e9a2f552861ef2aea3fe21322eed727f70589348e18bb10c21",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "source_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "finite_source_sha256": "e74c5fd1d11664114b59e9864a4eebddef0e4515b47874f1394b2f7b2c81123a",
+  "analytic_debit_count_retained": 9,
+  "source_parameters_retained": {
+    "K_bits": 432,
+    "B_bits": 448,
+    "left": 26800,
+    "right": 580,
+    "h": "1/90"
+  },
+  "parent_denominator_bits": 4793,
+  "w_containing_tube": [
+    [
+      "[0.25654866506561868531712893405086704366334880655898603557727801146855246075155368 +/- 2.77e-81]",
+      "[0.25654866506561868531712893405086704366334880655898603557727801146855246075155368 +/- 2.77e-81]"
+    ],
+    [
+      "[0.26758361342962845559128673471935674266010746625420746795558200153006796243194829 +/- 1.33e-81]",
+      "[0.26758361342962845559128673471935674266010746625420746795558200153006796243194829 +/- 1.33e-81]"
+    ]
+  ],
+  "t_containing_tube": [
+    [
+      "[2.9634488031702077799102438840925347383919008676527167609475335307986149317191224 +/- 3.33e-80]",
+      "[2.9634488031702077799102438840925347383919008676527167609475335307986149317191224 +/- 3.33e-80]"
+    ],
+    [
+      "[3.1241951204655782661006670900639457793765949079291779309890396661910303737430292 +/- 3.58e-80]",
+      "[3.1241951204655782661006670900639457793765949079291779309890396661910303737430292 +/- 3.58e-80]"
+    ]
+  ],
+  "synthetic_rational_interval_count": 60,
+  "actual_interval_mass": "d=w2-w1=q^2*Delta",
+  "actual_reciprocal_width": "ell=d/(w1*w2)",
+  "general_residual_bound": "128*H*(w2^2/w1)*(1+log(1/ell))",
+  "crossing_residual_bound": "1100*d*(1+log(1/d))",
+  "crossing_gap_consequence": "< exp(-A/2), A=2.9e4074",
+  "crossing_hypothesis": "ACTUAL t2<=3<=t1, not containing-tube crossing",
+  "full_physical_F_transport_verified": false,
+  "both_original_root_equations_and_literal_N_retained": true,
+  "height_sign_acquired": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "literal_original_input": 1,
+    "all_nine_analytic_debits_retained": 9,
+    "native_full_physical_w_bounds": 1,
+    "native_integer_cut_domain": 1,
+    "parent_chart_full_denominator_bits": 1,
+    "parent_coordinate_log_cost": 1,
+    "retained_conditional_original_gap_barrier": 1,
+    "crossing_exponential_error_bound_in_log_domain": 1,
+    "coarse_weighted_constant": 1,
+    "synthetic_crossing_or_tie_inside_native_tube": 60,
+    "actual_interval_exact_reciprocal_width": 60,
+    "actual_interval_exact_mass": 60,
+    "crossing_radius_controls_actual_width": 60,
+    "no_inverse_gap_amplification_identity": 60,
+    "crossing_H_le_actual_width_direction": 60,
+    "directed_coarse_actual_interval_bound": 60
+  },
+  "total_assertions": 437
+}

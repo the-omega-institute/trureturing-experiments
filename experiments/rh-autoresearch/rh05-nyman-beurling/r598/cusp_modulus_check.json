@@ -1,0 +1,85 @@
+{
+  "scope": "finite exact/directed supporting checks for written uncompiled modulus",
+  "program_sha256": "ec298d3b00e2df6b7d10a68866017470247ea6d93b65be807d678de9b4fe4aeb",
+  "prior_source_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "same_side_written_constant": 64,
+  "two_sided_written_constant": 128,
+  "constants": {
+    "pi_exponential_moment_upper": [
+      "[3.1415926535897932384626433832795028841971693993751058209749445923078164062862090 +/- 1.38e-81]",
+      "[3.1415926535897932384626433832795028841971693993751058209749445923078164062862090 +/- 1.38e-81]"
+    ],
+    "same_side_constant_majorant": [
+      "[59.586742840467777638321979451641414653980723455937237342010609599237098172702564 +/- 3.75e-79]",
+      "[59.586742840467777638321979451641414653980723455937237342010609599237098172702564 +/- 3.75e-79]"
+    ],
+    "opposite_side_entropy_minimum": [
+      "[0.019170746988273763143548872547996000420990154741983689372654305157313427309524820 +/- 5.61e-83]",
+      "[0.019170746988273763143548872547996000420990154741983689372654305157313427309524820 +/- 5.61e-83]"
+    ]
+  },
+  "small_rational_branch_samples": 3878,
+  "native_chart": {
+    "stage": 2803,
+    "physical_third_child_denominator_bits": 4795,
+    "physical_scaled_radius": [
+      "[0.12023800406625671119889871019988476798035900698989732942257759859879690839509001 +/- 1.89e-81]",
+      "[0.12023800406625671119889871019988476798035900698989732942257759859879690839509001 +/- 1.89e-81]"
+    ],
+    "reciprocal_actual_tube": [
+      [
+        "[2.9634488031702077799102438840925347383919008676527167609475335307986149317191224 +/- 3.33e-80]",
+        "[2.9634488031702077799102438840925347383919008676527167609475335307986149317191224 +/- 3.33e-80]"
+      ],
+      [
+        "[3.1241951204655782661006670900639457793765949079291779309890396661910303737430292 +/- 3.58e-80]",
+        "[3.1241951204655782661006670900639457793765949079291779309890396661910303737430292 +/- 3.58e-80]"
+      ]
+    ],
+    "reciprocal_cut": 3,
+    "reciprocal_cut_depth": 0,
+    "reciprocal_cut_denominator": 1,
+    "reciprocal_containing_radius": [
+      "[0.12419512046557826610066709006394577937659490792917793098903966619103037374302916 +/- 4.27e-81]",
+      "[0.12419512046557826610066709006394577937659490792917793098903966619103037374302916 +/- 4.27e-81]"
+    ],
+    "both_original_equations_and_literal_N_preserved": true,
+    "all_source_debits_preserved_by_reference": true,
+    "original_pair_exclusion_claimed": false,
+    "height_sign_acquired": false
+  },
+  "infinite_measure_theorem_computationally_certified": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "same_side_64_constant": 1,
+    "same_side_log_coefficient": 1,
+    "crossing_128_constant": 1,
+    "full_two_sided_rhs_positive": 1,
+    "gauss_pair_product_bound": 2016,
+    "fibonacci_free_beta_decay": 6404,
+    "canonical_reduced_rational": 277,
+    "canonical_previous_denominator_bound": 277,
+    "continuant_orientation": 277,
+    "both_sides_in_physical_fractional_domain": 3878,
+    "same_depth_exact_terminal_correspondence": 3878,
+    "opposite_wilton_two_step_identity": 1939,
+    "opposite_near_cusp_remainder_identity": 1471,
+    "canonical_tail_below_one": 1939,
+    "canonical_wilton_remainder_identity": 1939,
+    "opposite_far_branch_threshold": 468,
+    "actual_integer_cut_depth_zero": 14,
+    "original_input_hash_unchanged": 1,
+    "both_roots_and_literal_N_retained": 1,
+    "same_reciprocal_tube_crosses_third_child": 1,
+    "reciprocal_tube_outer_bounds": 1,
+    "integer_cut_modulus_domain": 1,
+    "unchanged_full_physical_third_child": 1,
+    "physical_cut_modulus_domain": 1,
+    "actual_reciprocal_interval_width": 29,
+    "actual_weighted_mass": 29,
+    "no_inverse_gap_in_primitive_increment_transport": 29
+  },
+  "total_assertions": 24875
+}
