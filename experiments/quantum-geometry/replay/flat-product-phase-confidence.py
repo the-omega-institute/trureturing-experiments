@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from itertools import combinations, product
-from math import isqrt
+from math import isqrt, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -347,9 +347,9 @@ def check_switch_orbit_identification():
     print("All 16 shift-orbit laws verified, with exactly three optimal triples of extra settings.")
 
 
-def integer_score_reliabilities(low, zero, high, counts):
+def integer_score_statistics(low, zero, high, counts):
     coefficients = [1]
-    reliabilities = {}
+    statistics = {}
     denominator = low + zero + high
     for n in range(1, max(counts) + 1):
         next_coefficients = [0] * (2*n + 1)
@@ -360,8 +360,15 @@ def integer_score_reliabilities(low, zero, high, counts):
         coefficients = next_coefficients
         assert sum(coefficients) == denominator**n
         if n in counts:
-            reliabilities[n] = sum(coefficients[n+1:]) - sum(coefficients[:n])
-    return tuple(reliabilities[n] for n in counts)
+            signed = sum(coefficients[n+1:]) - sum(coefficients[:n])
+            tied = coefficients[n]
+            near = coefficients[n+1] - coefficients[n-1]
+            statistics[n] = (signed, tied, near)
+    return tuple(statistics[n] for n in counts)
+
+
+def integer_score_reliabilities(low, zero, high, counts):
+    return tuple(signed for signed, _, _ in integer_score_statistics(low, zero, high, counts))
 
 
 def check_three_setting_minimax_threshold():
@@ -398,6 +405,32 @@ def check_triangle_calibration_drift():
     print("The 503-shot triangle TV cutoff lies strictly between the two rational endpoints.")
 
 
+
+def check_adaptive_triangle_allocation():
+    a165, a166, a167 = integer_score_statistics(6, 105, 14, (165, 166, 167))
+    pilot = (a165, a166, a166)
+    signed = tuple(row[0] for row in pilot)
+    tied = tuple(row[1] for row in pilot)
+    near = tuple(row[2] for row in pilot)
+    pilot_product = prod(signed)
+    one_tie = sum(tied[i]*prod(signed[j] for j in range(3) if j != i) for i in range(3))
+    two_ties = sum(signed[i]*prod(tied[j] for j in range(3) if j != i) for i in range(3))
+    no_tie_near = pilot_product - prod(a - c for a, c in zip(signed, near, strict=True))
+    reliability = 125**2*pilot_product + 1840*one_tie + 64*two_ties + 168*no_tie_near
+    total = 125**499
+    assert 10*reliability > 9*total
+    error = Fraction(total - reliability, 2*total)
+    assert Fraction(4994042660279230, 10**17) < error < Fraction(4994042660279231, 10**17)
+
+    r = Fraction(a167[0], 125**167)
+    first_increment = Fraction(8*a167[1], 125**168)
+    assert 0 < first_increment < r
+    fixed_reliability = r*(r + first_increment)**2
+    adaptive_reliability = r**3 + 3*r**2*first_increment
+    assert adaptive_reliability - fixed_reliability == r*first_increment*(r-first_increment) > 0
+    print("The 499-copy adaptive experiment has exact worst-state risk below 1/20.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -409,3 +442,4 @@ if __name__ == "__main__":
     check_switch_orbit_identification()
     check_three_setting_minimax_threshold()
     check_triangle_calibration_drift()
+    check_adaptive_triangle_allocation()
