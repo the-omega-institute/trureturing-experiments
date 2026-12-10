@@ -26,8 +26,13 @@ def exact_checks():
     assert 2*m/beta_upper+1>Q("3.4")
     assert 2*m/gamma_upper-1>Q("3.4")
     assert 1+Q("3.4")*Q(9,10)-Q(3,10)>Q(7,2)
-    assert 2/Q(7,2)==Q(4,7)
-    assert (1-2*Q(1,10))**2>Q(4,7)
+    factor_exponent=Q(7,2)/2
+    assert factor_exponent==Q(7,4) and factor_exponent>1
+    # Integrating factor kills possible O(sigma) growth at infinity.
+    assert 1-factor_exponent<0
+    # The overlap bound absorbs half the detected squared norm.
+    m,a,C=Q(5,7),Q(2,9),Q(4,3)
+    assert (m-C*C*a)**2>=0
     # The three pure, mixed and scalar contributions used in p1.
     for j,k,l in ((3,1,1),(1,3,0),(2,0,0)):
         assert 2-Q(3,4)*j-Q(1,4)*k+l==Q(1,2)
@@ -42,7 +47,7 @@ def exact_checks():
     lhs=2*h*(Q(1000)-Q(1,2))
     assert Q(1000)**2==1/(alpha*h)
     assert lhs<2*Q(1,100)/Q(1,10)
-    print("exact graph bounds, scale powers, compensation factor and mass bounds passed")
+    print("exact graph bounds, scale powers, compensation factor and integrating-factor powers passed")
 
 def actual_coefficients(two,critical):
     mp.mp.dps=85

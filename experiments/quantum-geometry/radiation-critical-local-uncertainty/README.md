@@ -1,6 +1,6 @@
 # Local quantum uncertainty at the actual critical-arrival curve
 
-The actual two-standing radiation evolution has a possible complementary critical record space. Its nonzero directions would produce normalized homogeneous entrance trajectories with zero weak initial value at criticality. The previous ray classification confines every compact longitudinal semiclassical measure in finitely many transverse oscillator channels to the critical-arrival stable curves. We now use that quantitative microlocal exclusion, a first-subleading correction of the saddle observables and a positive local cutoff current to prove a necessary constraint on every such actual entrance trajectory. Its time-averaged finite-channel mass in a fixed small saddle neighborhood is at most \(4/7\). Consequently for every fixed compact longitudinal phase-space cutoff and every fixed finite transverse index window, the entrance path has a tail of norm at least \(1/10\) along a sequence of times approaching criticality. Thus the actual entrance cannot be jointly tight at the longitudinal critical scale with finite transverse occupation.
+The actual two-standing radiation evolution has a possible complementary critical record space. Its nonzero directions would produce normalized homogeneous entrance trajectories with zero weak initial value at criticality. The previous ray classification confines every compact longitudinal semiclassical measure in finitely many transverse oscillator channels to the critical-arrival stable curves. We now use that quantitative microlocal exclusion, a first-subleading correction of the saddle observables and a positive local cutoff current to prove a necessary constraint on every such actual entrance trajectory. Its integrated finite-channel mass in a fixed small saddle neighborhood decays as criticality is approached. Combining this estimate with exact overlap transport gives pointwise vanishing for every compact longitudinal phase-space cutoff and every fixed finite transverse window. Quantitatively, the squared detected norm is \(O((1+|\log h|)h^{1/4})\), where \(h\) is the distance from the critical reading. Thus every compact fixed-channel critical-scale semiclassical measure of a possible actual entrance is zero.
 
 [Actual coupled positive-drift polynomial](https://github.com/the-omega-institute/trureturing-experiments/issues/2503) · [Critical record complement](https://github.com/the-omega-institute/trureturing-experiments/issues/2553) · [Actual compact regular-flow and finite-band estimates](https://github.com/the-omega-institute/trureturing-experiments/issues/2571)
 
@@ -182,46 +182,96 @@ Let \(P_K^{\rm phys}\) denote the total physical Hermite projection and \(W=1+N_
 \]
 This argument involves actual weak dynamics rather than propagation of a separately postulated saddle state.
 
-Sum the observables over both longitudinal ends and \(0\le n\le N\), for a fixed \(N\). The ends are orthogonal in physical position, and the combined correction operator has norm at most \(1+C_N\sqrt h\) on the finite input levels. The cutoff norm is at most \(1+Ch\), from \(0\le\lambda\le1\) and the same Weyl positivity estimate. Since each \(L_{n,h}\le2\sigma+C\), the summed positive observable has norm at most \((2\sigma+C)(1+C_N\sqrt h)^2\). The errors in (13) are integrable in \(\sigma\). Replacing the corrected components by \(\Pi_N w_\sigma\) adds another integrable \(O(\sqrt h)\) error. Integration in logarithmic time therefore gives
+Sum the observables over both longitudinal ends and \(0\le n\le N\), for a fixed \(N\). Denote their summed expectation by \(\mathcal M(\sigma)\) and let
+\[
+ a_N(\sigma)=\sum_{\pm,\,0\le n\le N}
+                      \|\Lambda_\pm z_{n,h,\pm}\|^2 .
+\]
+The constant \(C_{\alpha,R}\) below may be enlarged to cover the finitely many channels. Since each \(L_{n,h}\) is positive and bounded by \(2\sigma+C_{\alpha,R}\), its expectation upper bound uses exactly the same localized mass as (13):
+\[
+ 0\le\mathcal M(\sigma)\le (2\sigma+C_{\alpha,R})a_N(\sigma),
+ \qquad
+ \mathcal M'(\sigma)\ge\tfrac72 a_N(\sigma)-e_N(\sigma),
+ \qquad
+ e_N(\sigma)\le C_N(1+\sigma)e^{-\sigma/4}. \tag{14}
+\]
+The combined correction operator on the retained input levels is \(1+O_N(\sqrt h)\) in norm, compared to their fixed isometric inclusion. The cutoffs have norm at most \(1+Ch\), from \(0\le\lambda\le1\) and the Weyl positivity estimate. Therefore \(a_N(\sigma)\) stays bounded, and \(\mathcal M(\sigma)=O(\sigma)\).
+
+The first estimate in (14) sharpens the derivative lower bound to
+\[
+ \mathcal M'(\sigma)\ge
+     \frac{7/2}{2\sigma+C_{\alpha,R}}\mathcal M(\sigma)-e_N(\sigma) .
+\]
+For sufficiently large \(\sigma\), define \(j(\sigma)=(2\sigma+C_{\alpha,R})^{-7/4}\). Then \((j\mathcal M)'\ge-j e_N\). Since \(\mathcal M=O(\sigma)\), \(j\mathcal M\to0\) as \(\sigma\to\infty\). Integrating this inequality from \(\sigma\) to infinity gives
+\[
+ 0\le\mathcal M(\sigma)
+   \le j(\sigma)^{-1}\int_\sigma^\infty j(t)e_N(t)\,dt
+   \le C_N(1+\sigma)e^{-\sigma/4}.
+\]
+The last estimate follows since \(j\) is decreasing, and direct integration bounds the exponentially decreasing error. In particular \(\mathcal M(\sigma)\to0\). Integrating the second inequality in (14) to infinity now gives the stronger tail bound
+\[
+ \int_\sigma^\infty a_N(t)\,dt
+     \le \tfrac27\left(\int_\sigma^\infty e_N(t)\,dt
+                                     -\mathcal M(\sigma)\right)
+     \le C_N(1+\sigma)e^{-\sigma/4}.  \tag{15}
+\]
+Replacing the corrected components by the projections of the actual \(w_{\sigma,\pm}\) changes the squared detected norm by \(O_N(\sqrt h)\), integrable with a smaller tail bound. Thus (15) holds also for the actual localized finite-channel mass
+\[
+ \widetilde a_N(\sigma)=
+             \sum_\pm\|\Lambda_\pm\Pi_N w_{\sigma,\pm}\|^2 .
+\]
+The two cutoffs equal one on fixed small saddle neighborhoods. All constants may depend on the fixed finite set of transverse channels.
+
+## Pointwise vanishing on the entire compact critical scale
+
+Return to the scaled pair \((X,P)\) with parameter \(h\) and write \(v_h=\mathcal D_h u(c+h)\). Let \(\chi\) be any real smooth compact phase-space cutoff and let \(\Pi_N\) be any fixed finite transverse projection. Put
+\[
+ A_h=\chi^w\otimes\Pi_N,\qquad
+ m_h=\|A_h v_h\|^2,\qquad
+ g_h=\mathcal D_h^{-1}A_h^* A_h v_h .
+\]
+The operators \(A_h\) have bounded norm, and \(\|g_h\|\le C\sqrt{m_h}\).
+
+By the preceding classification estimate, \(g_h\) can be localized, with error \(O(h^{1/4})\) in physical Hilbert norm, to any prescribed fixed neighborhood of the compact portion of the critical-arrival stable curves meeting the support of \(\chi\). More precisely choose a compact cutoff \(\chi_s\) supported in that neighborhood, equal to one near this compact stable portion. In the finite symbolic product \((1-\chi_s)^w\chi^w{}^*\chi^w\), all retained terms are supported in a compact set separated from the stable curves. The earlier two-region exclusion gives \(O(h^{1/4})\) on the actual entrance state in those finite channels, with the sufficiently high-order composition remainder smaller. Thus \(g_h\) differs from the vector \(\mathcal D_h^{-1}(\chi_s^w\otimes\Pi_N)\mathcal D_h g_h\) by \(O(h^{1/4})\). If the support does not meet the stable curves, the classification estimate already gives the required vanishing directly.
+
+Every compact stable portion is separated from \(X=0\), because the stable graph for \(q<0\) has \(v>0\), and hence \(XP>3/(8a)\) in the positive-position chart. Therefore its logarithmic phase coordinates are bounded. Its classical log flow converges uniformly to the saddle on that compact portion, by the stable-curve classification and smooth local stable dynamics. Choose \(\Delta>0\) fixed so that all its images for log durations \(d\in[\Delta,\Delta+1]\) lie in the interiors of the neighborhoods where the saddle cutoffs in (15) equal one. Shrink the support neighborhood for \(\chi_s\), if necessary, so that all its images under these finite-time flows remain in the same interiors. This follows by uniform continuous dependence on the compact collection of time intervals and initial data. Both reflected ends can be treated using a common \(\Delta\).
+
+For \(h'=he^{-d}\), denote the actual reversed contraction by
+\[
+ R_{h,d}=V(c+h,c+h')^* .
+\]
+On the compact stable-neighborhood localized vector just constructed, the previous finite-channel diagonal propagation with its two gap corrections approximates this reversed contraction up to \(O(\sqrt h)\) in norm. In the constant-\(h\) scaling the flow segment is compact from \(\tau=1\) to \(e^{-d}>0\), separated from \(X=0\), uniformly over \(d\in[\Delta,\Delta+1]\). The local scalar propagators and their microlocal localization estimates therefore have uniform constants on these segments. They transport the finite transverse channels and the prescribed phase-space neighborhood, with \(O(\sqrt h)\) channel-conjugation and divided residual errors. At the end, the physical dilation at \(h'\) changes the scaled variables by \(X'=e^{-3d/4}X,\ P'=e^{-d/4}P\), with corresponding semiclassical parameter \(h'\). This is exactly the logarithmic-coordinate flow used to choose \(\Delta\), and its linear change of scaled variables preserves the stated microlocal cutoffs. The final point transformation into the logarithmic chart is fixed. The usual local Weyl expansion and scalar localization show that the appropriate saddle cutoff acts as identity on the propagated vector, up to arbitrarily high-order microlocal error. These errors are uniform in the fixed \(d\)-interval.
+
+Let \(\mathcal B_{h'}\) denote the physical self-adjoint operator corresponding to \(\Lambda_\pm\Pi_N\) in the two orthogonal end charts, extended by zero outside their guarded position regions. Thus
+\(\|\mathcal B_{h'}u(c+h')\|^2=\widetilde a_N(-\log h')\).
+The compact propagation estimate, contractivity on the \(O(h^{1/4})\) omitted part of \(g_h\), and the preceding cutoffs give
+\[
+ \|(1-\mathcal B_{h'})R_{h,d}g_h\|\le C_{\chi,N,\Delta}h^{1/4}
+          \qquad(\Delta\le d\le\Delta+1). \tag{16}
+\]
+
+Crucially, it is unnecessary to estimate the other parts of the entrance state under this evolution. The actual forward homogeneous identity is \(u(c+h)=V(c+h,c+h')u(c+h')\), so the overlap of the transported localized test is exact:
+\[
+ m_h=\langle g_h,u(c+h)\rangle
+       =\langle R_{h,d}g_h,u(c+h')\rangle.
+\]
+Inserting the self-adjoint \(\mathcal B_{h'}\), using (16), the norm of \(g_h\) and contraction, yields
+\[
+ m_h\le C\sqrt{m_h}\sqrt{\widetilde a_N(\sigma+d)}
+                  +C h^{1/4}
+      \le\tfrac12m_h+C'\widetilde a_N(\sigma+d)+C h^{1/4},
+ \qquad \sigma=-\log h .
+\]
+This uses only the overlap test and does not require the omitted entrance mass to be small. Integrate in \(d\) over the unit interval \([\Delta,\Delta+1]\), and apply the actual localized tail estimate (15). We obtain the pointwise bound
 \[
  \boxed{\displaystyle
- \limsup_{\Sigma\to\infty}\frac1{\Sigma-\sigma_0}
-   \int_{\sigma_0}^{\Sigma}
-      \sum_{\pm}\|\Lambda_{\pm}\Pi_N w_{\sigma,\pm}\|^2\,d\sigma
-       \le\frac47 . }\tag{14}
+ \|(\chi^w\otimes\Pi_N)\mathcal D_hu(c+h)\|^2
+            \le C_{\chi,N}(1+|\log h|)\,h^{1/4} . }\tag{17}
 \]
-The two \(\Lambda_\pm\) can be chosen equal to one on fixed small saddle neighborhoods. The result holds for each fixed finite \(N\); the logarithmic constants may depend on it. It follows from the actual polynomial and the previous quantitative compact exclusion, while allowing arbitrary entrance mass elsewhere.
+It applies to every smooth compact longitudinal cutoff, including cutoffs meeting \(X=0\), and to every fixed finite transverse window.
 
-## The actual entrance cannot remain jointly tight
-
-Return to the longitudinal critical coordinate pair \((X,P)\) with semiclassical parameter \(h\), and write \(v_h=\mathcal D_h u(c+h)\). Suppose a fixed compact \(0\le\chi\le1\) in this plane and a fixed finite transverse projection \(\Pi_N\) satisfy
-\[
- \limsup_{h\downarrow0}\|(1-\chi^w\otimes\Pi_N)v_h\|<\tfrac1{10}.
- \tag{15}
-\]
-The preceding classification estimate removes the part of \(\chi\) outside any chosen neighborhood of the compact portion of the critical-arrival stable curves meeting its support, with error \(O(h^{1/4})\). That compact portion is separated from \(X=0\), since the stable graph for \(q<0\) has \(v>0\) and hence \(XP>3/(8a)\) in the positive-position chart. In particular both logarithmic phase coordinates are bounded on it. The classical log flow along these compact stable portions converges uniformly to the saddle in both reflected charts, from the global stable-curve classification and smooth finite-dimensional local stable dynamics. Choose a sufficiently large but fixed \(\Delta>0\) so that their images after log time \(\Delta\) lie within the region where the cutoffs used in (14) equal one. A fixed sufficiently small neighborhood of this compact portion has the same finite-time property.
-
-For \(h'=he^{-\Delta}\), the actual entrance identity is
-\(u(c+h)=V(c+h,c+h')u(c+h')\). Consequently
-\[
- \|V(c+h,c+h')^*u(c+h)-u(c+h')\|^2
- \le \|u(c+h')\|^2-\|u(c+h)\|^2\longrightarrow0 ,
- \tag{16}
-\]
-by positivity and \(0\le V^*V\le1\). Propagate the compact stable-curve cutoff vector backwards over this fixed log interval. In the original constant-\(h\) scaling it is a compact regular segment from \(\tau=1\) to \(e^{-\Delta}>0\), separated from \(X=0\). The previous compact finite-channel diagonal propagation with its two gap corrections approximates the actual reversed evolution there with \(O(\sqrt h)\) error. Its scalar flow and Weyl cutoffs give a finite-channel terminal vector localized in the propagated compact region, with norm equal to the cutoff input norm up to \(O(\sqrt h)\). The physical dilation at \(h'\) changes scaled variables by
-\(X'=e^{-3\Delta/4}X,\ P'=e^{-\Delta/4}P\), with the corresponding parameter \(h'\). This is exactly the logarithmic flow used to choose \(\Delta\). Hence the evolved cutoff vector at that time lies microlocally in the local saddle region of (14).
-
-By (15) the cutoff input has norm at least \(9/10+o(1)\); its omitted part has norm at most \(1/10+o(1)\). Reverse contractivity preserves this error bound. Equation (16) identifies the resulting reverse state with the actual earlier entrance, up to \(o(1)\). The cutoffs in (14) have norm \(1+o(1)\) and are identity microlocally on the propagated portion. Thus under (15) the square root of the summed localized mass in (14) at every sufficiently large \(\sigma+\Delta\) is at least \(4/5+o(1)\). Its average squared mass is therefore at least \(16/25>4/7\), a contradiction.
-
-We conclude the actual necessary bound
-\[
- \boxed{\displaystyle
- \text{For every compact }0\le\chi\le1\text{ and each finite }N,\qquad
- \limsup_{h\downarrow0}\|(1-\chi^w\otimes\Pi_N)\mathcal D_hu(c+h)\|
-           \ge\tfrac1{10}. }\tag{17}
-\]
-This applies to every unit critical complementary record direction. The defect would have to evade the entire compact longitudinal and bounded transverse description with a positive tail, even after concentrating its compact finite-channel measures on the classically stable curves. Ruling out that remaining scaled or transverse tail for the actual generator would settle the critical atom. Equations (14) and (17) neither use an assumed domain at the critical reading nor assume this tail control.
+In particular every subsequential semiclassical measure tested in finite transverse channels vanishes on all compact subsets of the longitudinal critical-scale phase plane. The hypothetical complementary critical direction, whose physical norm tends to one, would have to leave these compact sets or transverse occupation windows altogether. Indeed for each fixed \(\chi,N\) the norm of \((1-\chi^w\otimes\Pi_N)\mathcal D_hu(c+h)\) tends to one by (17). The actual polynomial gives this necessary escape of the remaining mass without an assumed maximal graph domain at the critical reading. Control of the high longitudinal or transverse tails is still required to exclude a nonzero critical record complement.
 
 ## Replay
 
-The companion script reads the pinned actual critical coefficient producer, checks the exact first-subleading scaling and compensation algebra, and verifies the constants in (4), (10), (14) and (17). A finite numerical fixture integrates the nonlinear graph-compensation equation for a smooth compact source on each locally contracting graph. It checks the resulting residual and the corrected uncertainty slope separation. The local operator derivative and the non-tightness bounds above follow from the analytical proof.
+The companion script reads the pinned actual critical coefficient producer, checks the exact first-subleading scaling and compensation algebra, and verifies the constants in (4), (10), (14) and the integrating-factor exponent of (15). A finite numerical fixture integrates the nonlinear graph-compensation equation for a smooth compact source on each locally contracting graph. It checks the resulting residual and the corrected uncertainty slope separation. The local operator derivative and pointwise norm exclusion above follow from the analytical proof.
