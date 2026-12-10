@@ -3,8 +3,9 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<95068/5000\). The feasible set is closed
+attained maximum \(19\le M<190133/10000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
+The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
 
@@ -605,9 +606,9 @@ Cauchy–Schwarz for the pairs \((j,\sqrt{R-j^2})\) and
 \((b,q\sqrt R)\). Use the smaller of this estimate and the previous
 remainder bound. The replay rounds both improvements outward.
 
-Use \(\eta_*=680/50000\) for the paired Gram cover,
-\(\eta_*=790/50000\) for the refined third-slice cover and
-\(\eta_*=795/50000\) for the earlier third-slice cover, on the same
+Use \(\eta_*=665/50000\) for the endpoint and retain the paired Gram
+cover at \(680/50000\). Use \(\eta_*=790/50000\) for the refined
+third-slice cover and \(\eta_*=795/50000\) for the earlier cover, on the same
 grid \(N=50000\cdot2^{24}\). The linear and energy exclusions use the
 earlier outer cuts described below. In a surviving outer box, the
 projection quotient \((H-\eta-4e)/(1-\eta-5e)\) decreases in
@@ -650,6 +651,13 @@ The paired Gram replay uses 35,516 outer splits and excludes all
 threshold \(\eta\ge680/50000\). Since \(19+680/50000=95068/5000\),
 attainment gives \(M<95068/5000\), an improvement of \(1/5000\)
 over the 19.0138 endpoint.
+
+The same paired Gram rules at \(\eta_*=665/50000\) use 57,021 outer
+splits and exclude all 57,022 leaves, of which 23,992 use rule 6.
+The closed threshold includes \(\eta=665/50000\), so every feasible
+\(C\) has \(p_5(C)<19+665/50000=190133/10000\). Applying this strict
+inequality to a maximizer gives \(M<190133/10000\), improving the
+19.0136 endpoint by \(3/10000\).
 
 ## Earlier exact covers
 
