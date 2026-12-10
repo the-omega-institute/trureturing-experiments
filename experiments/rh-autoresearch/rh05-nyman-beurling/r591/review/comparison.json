@@ -1,0 +1,74 @@
+{
+  "scope": "independent serialized physical-consumer comparison; no Lean acceptance",
+  "program_sha256": "2808d78952a4449246c0a8dc6e692972c46f63088f391e241a3bf831b869fe82",
+  "native_sha256": "918cad062582e65e0c3110b2bedc8424209c87f6d71116bb8729e3d1fcedbc18",
+  "independent_consumed_sha256": "52e35c619135ac380c59a1accc9e9fdfe3e76ad58e9c43162357541de4969dfd",
+  "relative_endpoint_offset": [
+    "[2.4793052041873089909264216393540153090219668253052193597268867947346647316693717498421757409490129199860314654e-217 +/- 2.59e-327]",
+    "[2.4793052041873089909264216393540153090219668253052193597268867947346647316693717498421757409490129199860314654e-217 +/- 2.59e-327]"
+  ],
+  "same_physical_center_stage2794_and_fixed2792_child4": true,
+  "same_full_denominator": true,
+  "positive_side_surviving_pair": true,
+  "negative_side_fan_screen_excludes_positive_side_pair": false,
+  "slope_bridge": "p_plus=-p_minus-2C; exact written identity, numerical enclosures overlap",
+  "optional_expanded_bracket_direct_signs_certified": true,
+  "optional_bracket_bounds": [
+    {
+      "lower": [
+        "[4.0773067040971973211385584503664966501735009725396363103213850471374219509368804648743468120083435665901640606e+4067 +/- 2.73e+3957]",
+        "[2.7414590425371028000707176405452275670992781392738014528529325180172912109986474665006015032995551209127609182e+4069 +/- 3.07e+3959]"
+      ],
+      "upper": [
+        "[4.0773070963910578935537217838438024532801246222322853294720572600692653584704098405950989179584603549064980401e+4067 +/- 2.15e+3957]",
+        "[2.7414590386141641943465660072104545090682119027768749626614257958879727769233121727433939822400539530295975784e+4069 +/- 2.61e+3959]"
+      ]
+    },
+    {
+      "lower": [
+        "[-2.7139121869685605980686826552565442283115999800532023916441454960077791691954351616254524478193975921797145354e+4069 +/- 4.06e+3959]",
+        "[-1.3226211472429771209350599214981627714056850504797301894426828461862177706156499773594412639925906932855257877e+4067 +/- 1.69e+3957]"
+      ],
+      "upper": [
+        "[-2.7139121830456219923445310219217711702805337435562759014526387738784607351200998678682449267598964242965511956e+4069 +/- 4.51e+3959]",
+        "[-1.3226215395368376933502232549754685745123087001723792085933550591180611781491793530801933699427074816018597672e+4067 +/- 3.19e+3957]"
+      ]
+    }
+  ],
+  "initial_ratio_candidate_rejection_retained": true,
+  "original_pair_exclusion_claimed": false,
+  "counts": {
+    "exact_rational_nonempty_tube_intersection": 1,
+    "relative_endpoint_offset_below_1e_minus200": 1,
+    "same_common_length": 1,
+    "same_complete_added_word": 1,
+    "native_two_new_digits": 1,
+    "same_next_digit_range": 1,
+    "same_fixed_stage2792": 1,
+    "same_full_physical_child_point_and_denominator": 6,
+    "same_child_denominator_bits": 6,
+    "same_signed_child": 6,
+    "overlapping_child_value_and_normalization": 12,
+    "same_first_negative_child": 1,
+    "same_reciprocal_phase_box": 1,
+    "same_gap_stage": 1,
+    "same_gap_full_denominator": 1,
+    "same_complete_source_gap_estimate": 1,
+    "terminal_one_word_exact_same_physical_point": 1,
+    "terminal_one_word_exact_same_full_denominator": 1,
+    "surviving_representation_even_positive_orientation": 1,
+    "both_tubes_strictly_on_positive_side": 1,
+    "opposite_sign_one_sided_slopes": 1,
+    "same_point_opposite_slope_bridge": 1,
+    "same_point_same_normalized_value": 1,
+    "optional_bracket_same_current_even_center": 1,
+    "optional_bracket_complete_cylinder_domain": 2,
+    "bracket_actual_physical_domain": 2,
+    "optional_expanded_bracket_direct_physical_signs": 1,
+    "native_bracket_left_overlap": 1,
+    "native_bracket_right_overlap": 1,
+    "initial_candidate_rejection_preserved": 1,
+    "no_unproved_uniqueness_claim": 1
+  },
+  "total_assertions": 59
+}

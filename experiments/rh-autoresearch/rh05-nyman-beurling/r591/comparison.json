@@ -1,0 +1,78 @@
+{
+  "scope": "finite conditional consumer comparison and prospective budget; no Lean or original-pair exclusion",
+  "program_sha256": "fc4b8dfbdab7fc8d8e0c738f4ad777d0508108bc3dd898ea3932ddc35df29a5a",
+  "native_sha256": "918cad062582e65e0c3110b2bedc8424209c87f6d71116bb8729e3d1fcedbc18",
+  "independent_sha256": "52e35c619135ac380c59a1accc9e9fdfe3e76ad58e9c43162357541de4969dfd",
+  "source_sha256": "bc8e79969def5c82e6e771ed56d0163e021dd92f951984ae97fa847ad6262365",
+  "initial_comparison_schema_exit": 1,
+  "corrected_debit_schema": "serialized lower-upper endpoint pair",
+  "endpoint_offset_fraction_width": "[2.4793052041873089909264216393540153090219668253052193597268867947346647316693717498421757409490129199860314654e-217 +/- 2.59e-327]",
+  "fourth_child_F": [
+    "[-3.318084422660458944307197324242134997775654086296887351258585443982596514476581665141259071838380610e-248 +/- 2.25e-349]",
+    "[-1.098084397345355452261723308532502867448635710265644235453195126615235745470709241416624481157232589e-248 +/- 1.87e-348]"
+  ],
+  "new_digits_after2792": [
+    3,
+    1
+  ],
+  "next_digit_range": [
+    11,
+    35
+  ],
+  "gap_barrier": [
+    "[4.888950187771767816219235740546979746619778176587539958584324492191211660231670544627221207598819605e+4070 +/- 3.78e+3970]",
+    "[4.888950187771767816219235740546979746619778176587539958584324492191211660231670544627221207598819605e+4070 +/- 3.78e+3970]"
+  ],
+  "complete_fixed2792_fan_screen": true,
+  "same_physical_center_opposite_orientation": true,
+  "original_pair_excluded": false,
+  "native_initial_optional_crossing_candidate_failed": true,
+  "next_acquisition": {
+    "new_left_nodes": 100,
+    "new_indices": [
+      -25900,
+      -25801
+    ],
+    "unchanged_K_bits": 416,
+    "unchanged_B_bits": 432,
+    "unchanged_h": "1/90",
+    "initial_prospective_target_check_exit": 1,
+    "rejected_rounded_target": "2.807e-249",
+    "prospective_left_debit": "[1.0012523418971175044890210708043417577642913642500107599469285233877886594292552218799008786677228712793262355e-249 +/- 3.05e-359]",
+    "prospective_total_analytic_radius": "[2.8070266743646735025528794712115630685951258020970733154678222483140973506042426809673309750253690905476473987e-249 +/- 4.82e-359]",
+    "current_left_fraction": "[0.83650967713462102090282662905931224668363026157815139482208662345797783732230962053933851333970747198464622747 +/- 3.17e-111]",
+    "nodes_acquired": false,
+    "sign_or_digit_resolution_guaranteed": false
+  },
+  "total_assertions": 113,
+  "assertions": {
+    "producer_program_hash": 4,
+    "same_serialized_source": 1,
+    "cached_consume_did_not_reacquire_nodes": 1,
+    "same_phase_grid_index": 34,
+    "scalar_ball_contains_independent_flattened_ball": 34,
+    "whole_correction_crosschecked": 1,
+    "all_serialized_debits_overlap": 7,
+    "exact_rational_tubes_intersect": 1,
+    "endpoint_rounding_difference_below_1e_minus_190_of_width": 1,
+    "same_common_word_length": 1,
+    "same_two_new_digits": 1,
+    "same_next_unresolved_digit": 1,
+    "same_latest_gap_bound": 1,
+    "same_original_even_cut": 1,
+    "all_six_child_signs_agree": 6,
+    "all_six_child_values_overlap": 6,
+    "same_first_strict_negative_index": 1,
+    "complete_fixed_even_fan_slab_screen": 1,
+    "terminal_one_is_same_physical_fourth_child": 1,
+    "terminal_one_full_denominator_identity": 1,
+    "terminal_one_preceding_denominator_identity": 1,
+    "opposite_orientations_at_same_center": 1,
+    "whole_both_root_tubes_on_positive_side": 1,
+    "same_negative_physical_center_height": 1,
+    "slope_enclosures_compatible_with_exact_side_flip": 1,
+    "no_original_pair_exclusion_claim": 1,
+    "next_hundred_left_nodes_analytic_budget": 1,
+    "next_left_budget_smaller": 1
+  }
+}
