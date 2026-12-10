@@ -1,6 +1,6 @@
 # Exact singlet success with a separable instrument
 
-One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $513/800$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25=512/800$ on the same input. For complete separable instruments the rate lies in $[513/800,18/25]$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
+One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $513/800$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25=512/800$ on the same input. For complete separable instruments the rate lies in $[513/800,17/25)$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
 
 ## Branch constraints
 
@@ -91,11 +91,46 @@ The average leaves exactly the coherence $c$ and its adjoint together with the f
 
 Subtracting these six averages from $I-E$ leaves a diagonal matrix with nonnegative entries, verified by the replay with exact rational arithmetic. Each remaining diagonal term is itself a product projector with nonnegative weight. Each product vector in the decomposition gives a product Kraus map to the fixed product failure state by taking its adjoint and preparing the two local output basis vectors. Undoing Bob's coordinate change by $K$ preserves this product form. Together with the eight successful maps this gives a trace-preserving separable instrument, with success probability $513/800$.
 
-## Upper bound for complete separable instruments
+## A strict upper bound for complete separable instruments
 
-Partial transposition of the input and output replaces Bob's factor of each product Kraus map by its coordinate conjugate. The resulting map on the output with classical flags is completely positive and trace-preserving by the partially transposed completeness identity. It contracts the trace norm on Hermitian inputs. The success flags contribute trace norm $2p$, since the two-qubit singlet has partially transposed trace norm $2$. The other flags contribute at least their total trace $1-p$.
+In Bob's changed coordinates, write $C'=(I\otimes K) C (I\otimes K)$ and $X=(2I-C')/25$ for the partial transpose of the normalized input. Identify a vector on the two input wings with its $5\times5$ coefficient matrix. This identification preserves the Frobenius norm and identifies Schmidt rank with matrix rank.
 
-The signed table gives raw Gram eigenvalues $5,4,4,4,2,2,2,2$ and seventeen zeros, by the multiplicities of the eight signed output labels. The complement identity gives $\rho^\Gamma=(2I-C)/25$, so its negative eigenvalues sum to $-9/25$ and its trace norm is $43/25$. Thus $1+p\le43/25$, giving $p\le18/25$. This bound also applies to finite-round local operations with classical communication, whose branch maps are product Kraus terms and whose full instrument is complete. [Finite-dimensional LOCC and separable instruments](https://arxiv.org/abs/1210.4583)
+The eight signed rows defining $C'$, reshaped as matrices, are mutually orthogonal. The first is $I_5$ and the other seven are skew-symmetric under ordinary transpose. Their squared norms are $5,4,4,4,2,2,2,2$, respectively. Denote the normalized scalar row by $w_0=\operatorname{vec}(I_5)/\sqrt5$ and the next three by $w_1,w_2,w_3$. If $P_+$ is the projector onto the orthogonal complement of all eight rows, the positive and negative parts of $X=X_+-X_-$ are
+$$
+ X_+=\tfrac{2}{25}P_+,\qquad
+ X_-=\tfrac{3}{25}|w_0\rangle\langle w_0|
+    +\tfrac{2}{25}\sum_{k=1}^3 |w_k\rangle\langle w_k|.
+$$
+The other four signed rows span $\ker X$.
+
+## Trace-norm equality and the rank constraint
+
+Refine a complete separable instrument by product Kraus terms. Every successful refined output remains an unnormalized singlet by positivity and support on the common line. Transposing Bob's input and output replaces each Bob Kraus factor by its coordinate conjugate. If $L_j$ is the resulting product Kraus map composed on the right with $U$, completeness gives $\sum_j L_j^\dagger L_j=I$. For the singlet output let $v=(|00\rangle+|11\rangle)/\sqrt2$, the unit negative eigenvector after partial transposition. Put $z_j=L_j^\dagger v$ on success branches and set $T=\sum_{\rm succ}|z_j\rangle\langle z_j|$. Each $z_j$ has Schmidt rank at most two. Since $|v\rangle\langle v|\preceq I$, one has $0\preceq T\preceq I$. The negative eigenvalue of the partial transpose of a normalized singlet is $-1/2$, so
+$$
+ \frac p2=\operatorname{tr}\bigl(T(X_- - X_+)\bigr),\qquad
+ \frac{9}{25}-\frac p2
+    =\operatorname{tr}((I-T)X_-)+\operatorname{tr}(T X_+).
+$$
+The two terms on the right are nonnegative. ### Rank two forces leakage
+
+For any rank-at-most-two coefficient matrix $M$, write $M=s I_5+Q+R$ for its orthogonal decomposition into the scalar row, the seven skew rows, and the positive subspace, respectively. Put $S=(M+M^{\mathsf T})/2$ and $q=|\langle w_0,\operatorname{vec}(M)\rangle|^2=5|s|^2$. The projector onto $\operatorname{im} S$ gives $|\operatorname{tr}S|^2\le4\|S\|_F^2$ by Frobenius Cauchy–Schwarz and $\operatorname{rank}S\le4$. Since $S=sI_5+\operatorname{Sym}R$, with the summands orthogonal, this yields
+$$
+ \|R\|_F^2\ge\|S\|_F^2-q
+ \ge |\operatorname{tr} M|^2/4-q=q/4.
+$$
+This coefficient is sharp on the rank-two class. Let $P_H=\operatorname{diag}(1,1,1,1,0)$ and let $J$ be the signed row for quaternion output $e_1$ in the conjugated coordinates. The table gives $J^2=-P_H$ and $P_HJ=JP_H=J$. Hence $M=P_H+iJ$ satisfies $M^2=2M$ and $\operatorname{tr}M=4$, so has rank two. Its positive part in the orthogonal decomposition is $R=P_H-\tfrac45 I_5$, with $\|R\|_F^2=4/5=q/4$.
+
+Multiplication by $2/25$ gives $\langle z,X_+z\rangle\ge |\langle w_0,z\rangle|^2/50$ on each success vector. Define the positive operator $Y=X_--|w_0\rangle\langle w_0|/50$. Summation gives $p/2\le\operatorname{tr}(TY)\le\operatorname{tr}Y=17/50$. For the subcollection of successes with both local adjoint ranges in $H=\operatorname{span}_{\mathbb C}(e_0,\ldots,e_3)$, use its partial sum $T_H\preceq P_H\otimes P_H$. The three imaginary negative rows are fully supported there and the scalar row has squared projected norm $4/5$. Therefore the total mass of that subcollection satisfies $p_H/2\le (2/25)3+(1/10)(4/5)=8/25$. The fixed local construction at #2583 attains $p_H=16/25$ in a complete instrument.
+
+### Equality would contradict the four-plane bound
+
+If a rank-at-most-two $M$ with $s\ne0$ saturates the leakage inequality, every inequality in its derivation is an equality. In particular $R$ is symmetric, $\operatorname{rank}S=4$, and equality in Frobenius Cauchy–Schwarz gives $S=cB$, where $c\ne0$ and $B$ is the Hermitian projector onto $\operatorname{im}S$. Symmetry forces $B$ to be real, so $B=I_5-uu^{\mathsf T}$ for a real unit vector $u$. Write $M/c=B+D$, with $D$ in the span of the seven skew rows. The rank of $S$ forces $\operatorname{im} M+\operatorname{im}M^{\mathsf T}=\operatorname{im}S$, so $D$ is supported on $\operatorname{im}B$. On this four-dimensional space $B+D$ and $B-D$ both have rank two, hence $D$ has two-dimensional eigenspaces for $-1$ and $+1$ which together span the space. It follows that $D^2=B$.
+
+Relative to $H\oplus\mathbb C e_4$, the skew row span has block form $D=\begin{pmatrix}A&-b\\b^{\mathsf T}&0\end{pmatrix}$ with $A^2=-\lambda I_4$ for a complex $\lambda$, by anticommutation of the three four-plane generators. Comparing the upper block in $D^2=I_5-uu^{\mathsf T}$ gives $(-\lambda-1)I_4=bb^{\mathsf T}-u_Hu_H^{\mathsf T}$. The right side has rank at most two, so $bb^{\mathsf T}=u_Hu_H^{\mathsf T}$. The bottom diagonal gives $-b^{\mathsf T}b=\|u_H\|^2$, and taking the trace of the upper equality gives $b^{\mathsf T}b=\|u_H\|^2$. Thus $u_H=0$, $b=0$, and $M$ is supported on $H\otimes H$.
+
+If $p=17/25$, every success vector saturates the leakage inequality and $\operatorname{tr}(TY)=\operatorname{tr}Y$. Since $Y$ has strictly positive scalar weight, the latter condition requires $\langle w_0,Tw_0\rangle=1$. Only scalar-bearing success vectors contribute to this expectation. The preceding classification puts them all in $H\otimes H$, so their partial sum is bounded by $P_H\otimes P_H$, giving $\langle w_0,Tw_0\rangle\le4/5$. This is a contradiction.
+
+The strict inequality holds for the supremum as well. In the relaxed optimization retain $0\preceq T\preceq I$ and require $T$ to be a nonnegative sum of projectors onto unit Schmidt-rank-at-most-two vectors. This feasible set is compact. Each member has trace at most 25 and is a factor in $[0,25]$ times an element of the compact finite-dimensional convex hull of those unit projectors. The preceding exclusion of equality applies to every such sum, and the continuous linear objective attains its maximum on the compact set. Thus the supremum $p_*$ for complete separable instruments satisfies $513/800\le p_*<17/25$.
 
 For one-way communication the sharper $16/25$ bound follows from the existing per-sender-flag estimate. For each sender flag $a$ the receiver may choose a fresh finite instrument with $\sum_b B_{b\mid a}B_{b\mid a}^\dagger\preceq I$. The bound $25\sum_b p_{ab}\le4\operatorname{tr}(P_H A_a A_a^\dagger)$ only uses that budget for the fixed $a$. Summing over $a$ gives $16/25$. Signed octonion conjugation relates the swapped restricted Gram to the original by local unitaries, so either wing can send. The two-success-outcome construction attains the bound with the receiver holding the final accept bit. In this schedule both wings can draw their settings independently at a prescribed later time on every trial. [Sharp finite local instruments](flat-product-fixed-herald-singlet.md)
 
@@ -107,4 +142,4 @@ The exact optimum of complete separable instruments and the optimal success of i
 python3 -B experiments/quantum-geometry/replay/flat-product-separable-herald.py
 ~~~
 
-The replay follows the existing signed table and verifies the branch Grams, both effect bounds and the failure-effect decomposition.
+The replay follows the signed table and verifies the branch Grams, the failure-effect decomposition, and the rank-two leakage premises and constants.
