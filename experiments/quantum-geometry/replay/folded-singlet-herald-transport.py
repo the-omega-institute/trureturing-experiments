@@ -294,6 +294,64 @@ def check_distributed_herald(probabilities):
     print("PASS distributed local gates, strict spacelike intervals and all 20 completed record atoms")
 
 
+
+def check_common_decoder_region(probabilities):
+    releases = ((-36, 0), (-36, 32))
+    deadlines = ((2, 0), (30, 32))
+    padding = 1
+    starts = (max(t-x+padding for t, x in releases),
+              max(t+x+padding for t, x in releases))
+    stops = (min(t-x-padding for t, x in deadlines),
+             min(t+x-padding for t, x in deadlines))
+    assert (starts, stops) == ((-35, -3), (-3, 1))
+
+    def centers(duration):
+        start_u, start_v = starts
+        stop_u, stop_v = stops
+        if min(stop_u-start_u, stop_v-start_v) < duration:
+            return None
+        lower = max(3 + duration/2, (start_v-stop_u+duration)/2)
+        upper = min(17 - duration/2, (stop_v-start_u-duration)/2)
+        return (lower, upper) if lower <= upper else None
+
+    assert centers(Q(4)) == (5, 15)
+    assert centers(Q(65, 16)) is None
+    all_slacks = []
+    clearance = []
+    for x, v, duration in product((5, 15), (Q(-11, 4), Q(-9, 4)), (2, 3)):
+        start = v - x
+        incoming = [start-t-abs(x-site)-padding for t, site in releases]
+        outgoing = [t-start-duration-abs(x-site)-padding for t, site in deadlines]
+        all_slacks.append(incoming + outgoing)
+        clearance.append(min(x-Q(duration, 2)-3, 17-x-Q(duration, 2)))
+    # Each slack is affine on this box, so its minimum is at a corner.
+    assert list(map(min, zip(*all_slacks, strict=True))) == [
+        Q(9, 4), Q(1, 4), Q(1, 4), Q(25, 4)]
+    assert min(clearance) == Q(1, 2)
+
+    source, join = (16, -97, -96), (16, 64, 65)
+    delivery = ((0, -79, -78), (32, -79, -78))
+    flags = ((0, -40, -38), (32, -40, -38))
+    commitments = ((0, -37, -36), (32, -37, -36))
+    decoder = (10, Q(-25, 2), Q(-19, 2))
+    gates = ((0, 2, 4), (32, 30, 32))
+    settings = ((0, 8, 11), (32, 36, 39))
+    for values in zip(delivery, flags, commitments, gates, settings, strict=True):
+        delivered, flag, commit, gate, setting = values
+        route = (source, delivered, flag, commit, decoder, gate, setting, join)
+        assert all(finish[1]-start[2]-abs(finish[0]-start[0]) >= padding
+                   for start, finish in zip(route[:-1], route[1:], strict=True))
+    alice, bob = settings
+    assert ((bob[1]+bob[0])-(alice[2]+alice[0]),
+            (alice[1]-alice[0])-(bob[2]-bob[0])) == (57, 1)
+    q_accepted = sum(Q(probabilities[i][j], 400)
+                     for i, a in enumerate(FLAGS) for j, b in enumerate(FLAGS)
+                     if a[0] == b[0] == 0)
+    assert q_accepted == Q(16, 25)
+    assert score((1, 0, 0, 0)) == -Q(14, 5)
+    print("PASS finite common decoder, strict padded slacks and four-tick capacity")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -302,3 +360,4 @@ if __name__ == "__main__":
     check_schedule()
     check_joint_tolerance()
     check_distributed_herald(probabilities)
+    check_common_decoder_region(probabilities)

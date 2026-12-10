@@ -191,6 +191,77 @@ outcome prior to this erasure, so the equality concerns the completed
 record with the prescribed erasure. This model requires local
 instruments, matched trial identifiers and setting independence.
 
+## A common decoder with finite support
+
+A different schedule can make the joint accept bit available before
+both measurement gates. Keep the finite source, same-trial flags and
+accepted output from the distributed experiment. Use a stationary
+decoder with duration \(d\) and require its entire causal diamond to
+lie within a specified spatial interval. The following feasibility
+condition uses the common decoder position in every leg of the test.
+
+Let input release tips be \((f_i,y_i)\), with time first, and output
+deadlines be \((s_j,z_j)\). Use ingress and egress padding \(p_i,q_j\).
+Set
+\[
+ L_\pm=\max_i(f_i\pm y_i+p_i),\qquad
+ U_\pm=\min_j(s_j\pm z_j-q_j).
+\]
+For a decoder starting at \((t,x)\), put \(u=t-x\) and \(v=t+x\).
+The padded causal conditions are exactly
+\(u\in[L_-,U_--d]\), \(v\in[L_+,U_+-d]\).
+Ordering these tips orders every event in the corresponding
+diamonds by transitivity. When both null intervals are nonempty,
+the possible center positions comprise
+\[
+ \left[(L_+-U_-+d)/2,\ (U_+-L_--d)/2\right].
+\]
+The extrema are attained at opposite corners of the rectangle.
+Every intermediate position is attained by convexity. To fit the
+full support inside \([\ell,r]\), intersect with
+\([\ell+d/2,r-d/2]\) and require that interval nonempty.
+At an admissible center \(x\), the decoder start times are exactly
+\[
+ \left[
+ \max_i(f_i+p_i+|x-y_i|),\
+ \min_j(s_j-q_j-|x-z_j|)-d
+ \right].
+\]
+
+For the chart above, advance preparation through flag commitment
+by 37 ticks. Keep Alice's local gate at \([2,4]\) and put Bob's
+at \([30,32]\), keeping the setting and join supports unchanged.
+Use the two commitment future tips as releases and the two gate
+past tips as deadlines, with one tick of padding on all four legs.
+Take the spatial interval \([3,17]\). The null bounds are
+\((L_-,L_+)=(-35,-3)\) and \((U_-,U_+)=(-3,1)\).
+Every \(x\in[5,15]\), \(v\in[-11/4,-9/4]\), and \(d\in[2,3]\)
+gives a feasible decoder with \(t=v-x\). At \(x=10\), for example,
+it can run from \(-25/2\) to \(-19/2\).
+The full spatial support has at least half a tick of clearance.
+The four padded legs have strictly positive extra slack, and
+the two measurement diamonds retain the strict null gaps 57 and 1.
+
+The maximum duration is four ticks, attained with \(v=-3\) and
+centers in \([5,15]\). Padding equality is allowed in this endpoint
+test. If the four legs need strictly positive extra slack,
+four ticks is the supremum. Charging the maximum travel distance
+of each leg independently would exclude the displayed open region.
+For Bob's release through the decoder to Alice's gate, the travel
+sum at a shared \(x\in[5,15]\) is \((32-x)+x=32\).
+Taking separate maxima would charge \(27+15=42\) using two
+different centers.
+
+At each allowed decoder the shared bit is the AND of the two
+committed local success flags. It reaches both gates before their
+settings, which are freshly drawn on every trial. The finite
+record has the same all-flags acceptance mass \(16/25\) and
+identity-transport accepted CHSH value \(-14/5\). The replay
+checks the strict schedule, the maximum duration, and the
+common-bit record law. Physical realization of the assumed
+source, controls and support regions in the chapter's folded
+geometry remains open.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
 ~~~
