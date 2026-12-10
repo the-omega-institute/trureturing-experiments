@@ -271,8 +271,10 @@ path modes in a phase-stable common return frame. Prepare equal
 coherent amplitudes in the modes, or use their equal diagonal
 mixture as a control. Fix the signs of spin \(Z\) and path \(X,Y\)
 and the analyzer's mode order across both route assignments.
-Use a fair fresh \(X/Y\) choice after return. Every failed attempt
-has an erasure record.
+Record a fresh fair \(X/Y\) choice in the scheduled post-return
+slot on every attempt, independently of the upstream flags and
+route assignment. If no heralded payload returns, record that
+basis and the erasure.
 
 Let the three Bloch marks be \(a=(0,0,1), b=(1,0,0)\), and
 \(c=(0,3/5,4/5)\). On each directed edge apply the positive
