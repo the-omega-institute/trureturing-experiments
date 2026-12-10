@@ -1,4 +1,4 @@
-"""Exclude p5 >= 95068/5000 by exact closed-box bisection."""
+"""Exclude p5 >= 190133/10000 by exact closed-box bisection."""
 
 from fractions import Fraction as Q
 from math import isqrt
@@ -11,6 +11,7 @@ PREVIOUS_ETA = 41 * (GRID // 2000)
 THIRD_SLICE_ETA = 795 * (GRID // 50000)
 REFINED_ETA = 790 * (GRID // 50000)
 PAIRED_GRAM_ETA = 680 * (GRID // 50000)
+ENDPOINT_ETA = 665 * (GRID // 50000)
 
 
 def ceil_div(n, d):
@@ -474,3 +475,9 @@ if __name__ == "__main__":
     assert splits == 35516 and sum(counts) == 35517
     assert sum(n for i, n in nonzero.items() if i >= 66) == 11448
     print(f"PASS eta >= 680/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
+    *counts, splits = cover(85_000, eta=ENDPOINT_ETA, inner_depth=6,
+                             refined=True, paired=True)
+    nonzero = {i: n for i, n in enumerate(counts) if n}
+    assert splits == 57021 and sum(counts) == 57022
+    assert sum(n for i, n in nonzero.items() if i >= 66) == 23992
+    print(f"PASS eta >= 665/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
