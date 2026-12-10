@@ -853,6 +853,220 @@ def check_joint_calibration(delta, nonsinglet_amplitude, eta):
     print(f"PASS same-law retention at least {retention_floor} gives retained_fraction>{target}")
 
 
+def sqrt_interval(lo, hi=None):
+    """Enclose square roots of [lo, hi] on a 10^-18 rational grid."""
+    if hi is None:
+        hi = lo
+    grid = 10**18
+    assert 0 <= lo <= hi
+    lower = Q(isqrt(lo.numerator*grid**2//lo.denominator), grid)
+    upper = Q(isqrt(hi.numerator*grid**2//hi.denominator)+1, grid)
+    assert lower**2 <= lo <= hi < upper**2
+    return lower, upper
+
+
+def check_retention_bound():
+    delta, tau, eta = Q(1, 100), Q(1, 8000), Q(1, 10000)
+    high, low = Q(1, 2), Q(2, 9)
+    mu1, mu2 = high-delta, low-delta
+    gap1, gap2 = high-low-delta, min(mu2, high-low-delta)
+    assert (mu1, mu2, gap1, gap2) == (Q(49, 100), Q(191, 900),
+                                      Q(241, 900), Q(191, 900))
+    eps1, eps2 = delta/gap1, delta/gap2
+    assert (eps1, eps2) == (Q(9, 241), Q(9, 191))
+    assert Q(9, 225)**2/2 < Q(29, 1000)**2
+    n1 = (2+19*eps1**2)/225
+    n2 = Q(9, 225)+2*Q(29, 1000)*eps2+Q(12, 225)*eps2**2
+    support = Q(23, 225)*(1/high+1/low)*delta**2
+    kernel = delta**2*(n1/mu1+n2/mu2)
+    W = support+kernel
+    assert support == Q(299, 4500000)
+    assert kernel == Q(196586812921979, 8923655187899550000)
+    assert W == Q(2631713747652497, 29745517292998500000)
+    assert Q(4, 225)+Q(13, 45)*delta < Q(18, 125)**2
+    assert (high+low+2*delta)/5 < Q(193, 500)**2
+    d = tau*(Q(18, 125)+Q(193, 500))
+    assert d == Q(53, 800000)
+
+    root3_lo, root3_hi = sqrt_interval(Q(3))
+    pF_lo = (4-delta*(4+9*root3_hi))/225
+    pF_hi = (4-delta*(4+9*root3_lo))/225
+    a_lo, a_hi = sqrt_interval(pF_lo, pF_hi)
+    bob_shift = tau*Q(193, 500)
+    assert 0 < bob_shift < a_lo
+    p_lo, p_hi = (a_lo-bob_shift)**2, (a_hi-bob_shift)**2
+    w_lo, w_hi = sqrt_interval(W)
+    endpoint_lo = 100*(eta+(w_lo+d)**2/p_hi)
+    endpoint_hi = 100*(eta+(w_hi+d)**2/p_lo)
+    cutoff = Q(270543, 500000)
+    assert Q(541085, 1000000) < endpoint_lo < endpoint_hi < cutoff
+    original_floor = 1-endpoint_hi/100
+    reserve = 1-endpoint_hi/(100*cutoff)-Q(99, 100)
+    assert original_floor > Q(49729457, 50000000)
+    assert reserve > Q(1, 200000000)
+    print(f"PASS sharpened rank-two bound W={W} d={d} p_star in [{p_lo},{p_hi}]")
+    print(f"PASS sufficient endpoint in [{endpoint_lo},{endpoint_hi}] below {cutoff}")
+    print(f"PASS original pooled analyzer_fraction>{original_floor} "
+          f"worst retention reserve>{reserve}>1/200000000")
+
+
+def check_retention_witness():
+    delta, eta, target = Q(1, 100), Q(1, 10000), Q(99, 100)
+    basis = tuple([scale(i == j, ONE) for i in range(5)] for j in range(5))
+    zero = [ZERO]*5
+    u = [ONE, I, ZERO, ZERO, ZERO]
+    q = [ONE, scale(-1, I), ZERO, ZERO, ZERO]
+
+    def rotation(t):
+        return (1-t*t)/(1+t*t), 2*t/(1+t*t)
+
+    def combine(c, a, h, b):
+        return [add(scale(c, x), scale(h, y)) for x, y in zip(a, b, strict=True)]
+
+    def quadratic(matrix, x, y):
+        return dot(x, [dot(tuple(map(conj, row)), y) for row in matrix])
+
+    c0, h0 = rotation(Q(1, 100))
+    c1, h1 = rotation(Q(9, 400))
+    assert c0*c0+h0*h0 == c1*c1+h1*h1 == 1
+    assert h0/2 == Q(100, 10001) < delta
+    assert Q(2, 9)*h1 == Q(1600, 160081) < delta
+    a = combine(c0, u, h0, q)
+    singlet = (0, 1, -1, 0)
+    projector = [[(Q(x*y, 2), 0) for y in singlet] for x in singlet]
+    identity = [[scale(i == j, ONE) for j in range(4)] for i in range(4)]
+    analyzer = [[scale(1-eta, v) for v in row] for row in projector]
+    fail_effect = [[add(identity[i][j], scale(-1, analyzer[i][j]))
+                    for j in range(4)] for i in range(4)]
+    # Exact effects in the singlet/complement eigenbasis. Check the
+    # projector identity and the complete analyzer, including no-clicks.
+    assert trace(projector) == 1
+    assert all(dot(projector[i], projector[j]) == projector[i][j]
+               for i, j in product(range(4), repeat=2))
+    assert 0 < eta < 1
+    assert all(add(analyzer[i][j], fail_effect[i][j]) == identity[i][j]
+               for i, j in product(range(4), repeat=2))
+
+    # Check the maximally mixed marginals directly on the signed rows.
+    source_gram = [[scale(4, z) for z in row] for row in branch_gram(basis, basis)]
+    for i, j in product(range(5), repeat=2):
+        for indices in ([(5*i+k, 5*j+k) for k in range(5)],
+                        [(5*k+i, 5*k+j) for k in range(5)]):
+            assert (sum(source_gram[l][m][0] for l, m in indices),
+                    sum(source_gram[l][m][1] for l, m in indices)) == scale(5*(i == j), ONE)
+    assert trace(source_gram) == 25
+
+    readouts = []
+    for sign in (1, -1):
+        v = [ZERO, ZERO, I, ZERO, (sign, 0)]
+        k = combine(Q(17, 19), [ZERO, ZERO, I, ZERO, (-sign, 0)],
+                    Q(-12, 19), basis[3])
+        assert gram((u, q, v, k)) == [
+            [scale(2*(i == j), ONE) for j in range(4)] for i in range(4)]
+        b = combine(c1, v, h1, k)
+        assert gram((a, b)) == [[scale(2*(i == j), ONE) for j in range(2)] for i in range(2)]
+        assert dot(u, a) == (2*c0, 0) and dot(v, b) == (2*c1, 0)
+        assert a[2:] == zero[2:] and b[:2] == zero[:2]
+        # The shared first eigenspace consumes exactly its projection.
+        # On the disjoint last three coordinates the sum is <= 4I/9.
+        assert 2*Q(1, 2) == 1 and 2*Q(2, 9) < 1
+        columns = ([scale(Q(1, 2), z) for z in u],
+                   [scale(Q(1, 3), z) for z in v])
+        partner = tuple(octonion_conjugate(x) for x in columns)
+        assert gram(partner) == [[(Q(1, 2), 0), ZERO], [ZERO, (Q(2, 9), 0)]]
+        # Verify C and N on the nominal support, including the off-line
+        # terms used in the refined acceptance and leakage estimates.
+        full = branch_gram(basis, partner)
+        C, N = [
+            [[scale(Q(8, 25), add(full[2*i][2*j], scale(weight, full[2*i+1][2*j+1])))
+              for j in range(5)] for i in range(5)] for weight in (1, Q(1, 2))]
+        for matrix, diagonal, coupling in ((C, 13, 4), (N, 11, 2)):
+            expected = [[scale(diagonal*(i == j), ONE) for j in range(5)] for i in range(5)]
+            for i, j, value in ((0, 1, 9), (2, 3, -9), (2, 4, -coupling*sign)):
+                expected[i][j] = scale(value, I)
+                expected[j][i] = conj(expected[i][j])
+            assert [[scale(225, z) for z in row] for row in matrix] == expected
+            assert 9**2+coupling**2 < 100
+        for matrix, eigenvalue in ((C, 4), (N, 2)):
+            image_u = [dot(tuple(map(conj, row)), u) for row in matrix]
+            image_v = [dot(tuple(map(conj, row)), v) for row in matrix]
+            assert image_u == [scale(Q(eigenvalue, 225), z) for z in u]
+            assert image_v == combine(Q(9, 225), v, Q(-9, 225), basis[3])
+        # The compression of C-QCQ to the normalized v,e3 plane
+        # has negative determinant and trace-norm square 243/225².
+        assert 9**2+4*Q(9**2, 2) == 243
+        assert quadratic(N, v, v) == (Q(18, 225), 0)
+        assert Q(9, 225)**2/2 < Q(29, 1000)**2
+
+        support = ([scale(c0/2, z) for z in a], [scale(c1/3, z) for z in b])
+        reset0 = ([scale(h0/2, z) for z in a], zero)
+        reset1 = ([scale(h1/3, z) for z in b], zero)
+        # branch_gram divides by four, while Bob's adjoints carry sqrt(2).
+        grams = [branch_gram(label, partner) for label in (support, reset0, reset1)]
+        accepted_state = [
+            [scale(Q(8, 25), add(add(grams[0][i][j], grams[1][i][j]), grams[2][i][j]))
+             for j in range(4)] for i in range(4)]
+
+        def born(effect):
+            terms = [mul(effect[i][j], accepted_state[j][i])
+                     for i, j in product(range(4), repeat=2)]
+            assert sum(z[1] for z in terms) == 0
+            return sum(z[0] for z in terms)
+
+        p, f, m, n = trace(accepted_state), born(projector), born(analyzer), born(fail_effect)
+        p_born = Q(1, 4)*quadratic(C, a, a)[0]+Q(1, 9)*quadratic(C, b, b)[0]
+        assert p_born == p == m+n > 0
+        assert m == (1-eta)*f and n == p-f+eta*f > 0
+        readouts.append((p, f, m, n))
+
+    assert readouts[0] == readouts[1]
+    p, f, m, n = map(sum, zip(*readouts, strict=True))
+    assert p == Q(7524161312437903949768, 208188219890886729417225)
+    assert m == Q(26678762296949761581690785225257391, 740974449137386494613234191446281250)
+    assert n == Q(908145859516023876691184207493481, 6668770042236478451519107723016531250)
+    assert p == m+n and m/p > target
+    u = m/p
+    r_w = 100*n/p
+    alpha = 99*n/m
+    assert r_w == Q(908145859516023876691184207493481, 2410170065320638781119082512348100)
+    assert Q(376797, 10**6) < r_w < Q(376798, 10**6)
+    assert alpha == Q(908145859516023876691184207493481, 2425342026995432871062798656841581)
+    assert 0 < alpha < 1
+    cells = []
+    for ps, fs, ms, ns in readouts:
+        # Joint probabilities conditional on H, still resolved by sign.
+        row = (alpha*ms/p, (1-alpha)*ms/p, ns/p, Q(0))
+        assert all(x >= 0 for x in row)
+        assert row[0]+row[1] == ms/p and row[2]+row[3] == ns/p
+        assert sum(row) == ps/p
+        assert (row[0]+row[2])/(ps/p) == r_w
+        cells.append(row)
+    assert sum(map(sum, cells)) == 1
+    retained = sum(row[0]+row[2] for row in cells)
+    retained_pass = sum(row[0] for row in cells)
+    assert retained == r_w and retained_pass/retained == target
+    alice_sign_mass = Q(13, 90)
+    abort = 1-2*alice_sign_mass
+    rejects = [alice_sign_mass-ps for ps, _, _, _ in readouts]
+    assert abort == Q(32, 45) and min(rejects) > 0
+    assert abort+sum(rejects)+p == 1
+
+    # Test the endpoints of the four-cell law, with both tiny and full
+    # retentions as well as the sharp equality and strict counterexample.
+    for r in (n/(2*p), Q(3, 8), r_w, Q(270543, 500000), Q(1)):
+        for x in (max(Q(0), r+u-1), min(r, u)):
+            joint = (x, u-x, r-x, 1-u-r+x)
+            assert all(z >= 0 for z in joint) and sum(joint) == 1
+            assert joint[0]+joint[1] == u and joint[0]+joint[2] == r
+    test = 1-n/p/Q(3, 8)
+    assert n/p < Q(3, 8) < r_w and test < target
+    print(f"PASS physical rank-two witness p={p} f={f} m={m} n={n} u={u}")
+    print(f"PASS complete analyzer and abort law abort={abort} Bob rejections={rejects}")
+    print(f"PASS sharp fixed-law r={r_w} alpha={alpha} retained_pass={retained_pass/retained}")
+    print(f"PASS sign-resolved joint given H {cells}")
+    print(f"PASS at retention 3/8 failure-first fraction={test}. Uniform endpoint open.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -860,3 +1074,5 @@ if __name__ == "__main__":
     check_receiver_held_first_effect()
     check_mixed_public_first_effect()
     check_map_analyzer_tolerances()
+    check_retention_bound()
+    check_retention_witness()
