@@ -1171,6 +1171,253 @@ def check_improved_retention_witness(old_witness, cutoff):
     print(f"PASS improved witness abort={abort} Bob rejections={rejects}")
     print(f"PASS improved witness retention={r_w} alpha={alpha} retained_pass={retained_pass}")
     print(f"PASS improved witness at {probe} gives failure-first pass={1-n/p/probe}")
+    return r_w
+
+
+# Exact joint reference-acceptance and nonsinglet certificate.
+RETENTION_BASIS = tuple(tuple(scale(i == j, ONE) for i in range(5)) for j in range(5))
+RETENTION_ZERO5 = (ZERO, )*5
+RETENTION_DELTA, RETENTION_TAU, RETENTION_ETA = Q(1, 100), Q(1, 8000), Q(1, 10000)
+RETENTION_EIG = (Q(1, 2), Q(2, 9))
+
+
+def retention_norm2(v):
+    result, im = dot(v, v)
+    assert im == 0
+    return result
+
+
+def retention_combine(c, u, h, v):
+    return tuple(add(scale(c, x), scale(h, y)) for x, y in zip(u, v, strict=True))
+
+
+def retention_matvec(matrix, x):
+    return tuple(dot(tuple(map(conj, row)), x) for row in matrix)
+
+
+def retention_lines(sign):
+    u = (ONE, I, ZERO, ZERO, ZERO)
+    v = (ZERO, ZERO, I, ZERO, (sign, 0))
+    q = tuple(map(conj, u))
+    z = (ZERO, ZERO, I, ZERO, (-sign, 0))
+    return u, v, q, z
+
+
+def retention_raw_product(left, right):
+    out = [ZERO]*8
+    for i, j in product(range(5), repeat=2):
+        signed_label = OCTONION_TABLE[i][j]
+        out[abs(signed_label)-1] = add(
+            out[abs(signed_label)-1],
+            scale(1 if signed_label > 0 else -1, mul(left[i], right[j])))
+    return tuple(out)
+
+
+def check_joint_retention_marginals():
+    columns = [retention_raw_product(a, b) for a, b in product(RETENTION_BASIS, repeat=2)]
+    source_gram = gram(columns)
+    assert sum(source_gram[i][i][0] for i in range(25)) == 25
+    for i, j in product(range(5), repeat=2):
+        for keys in ([(5*i+h, 5*j+h) for h in range(5)],
+                     [(5*h+i, 5*h+j) for h in range(5)]):
+            assert (sum(source_gram[r][c][0] for r, c in keys),
+                    sum(source_gram[r][c][1] for r, c in keys)) == (5*(i==j), 0)
+    print("PASS trace 25 and both source marginals I/5")
+
+
+def retention_direct_support_gram(sign):
+    partner = [octonion_conjugate(col) for col in retention_lines(sign)[:2]]
+    ks = (2, 3)
+    columns = []
+    for j, i in product(range(2), range(5)):
+        trip = [(), (), ()]
+        for b in range(2):
+            x = retention_raw_product(RETENTION_BASIS[i], partner[b])
+            trip[j+b] = tuple(scale(Q(ks[j], 5*ks[b]), z) for z in x)
+        columns.append(tuple(col or (ZERO, )*8 for col in trip))
+    out = []
+    for x in columns:
+        row = []
+        for y in columns:
+            row.append(add(add(dot(x[0], y[0]), dot(x[2], y[2])),
+                           scale(Q(1, 2), dot(x[1], y[1]))))
+        out.append(row)
+    return out
+
+
+def retention_marginal_effect(sign, reset):
+    nominal = retention_lines(sign)[:2]
+    bob = [tuple(scale(Q(1, k), x) for x in octonion_conjugate(col))
+           for col, k in zip(nominal, (2, 3), strict=True)]
+    full = branch_gram(RETENTION_BASIS, bob)
+    weight = Q(1, 2) if reset else Q(1)
+    matrix = [[scale(Q(8, 25), add(full[2*i][2*j], scale(weight, full[2*i+1][2*j+1])))
+               for j in range(5)] for i in range(5)]
+    diagonal, coupling = (11, 2) if reset else (13, 4)
+    expected = [[scale(Q(diagonal, 225)*(i == j), ONE) for j in range(5)] for i in range(5)]
+    for i, j, val in ((0, 1, 9), (2, 3, -9), (2, 4, -coupling*sign)):
+        expected[i][j] = scale(Q(val, 225), I)
+        expected[j][i] = conj(expected[i][j])
+    assert matrix == expected
+    return matrix
+
+
+def check_joint_retention_bound(prior_cutoff):
+    mu = RETENTION_EIG[1]-RETENTION_DELTA
+    eps = RETENTION_DELTA/mu
+    a, b, graph_bound = Q(3, 2500), Q(7, 20), Q(59, 1250)
+    assert a >= b/(1-b)*eps**2
+    assert graph_bound**2*(1-eps**2) > eps**2
+    kappa, n_upper, gamma = Q(29, 1000), Q(21, 225), Q(4, 5)
+    assert kappa**2 > Q(9, 225)**2/2
+    assert 9**2+2**2 < 10**2
+    reset_extra = kappa*graph_bound*gamma+n_upper*graph_bound**2
+    reset_weights = (Q(2, 225)+reset_extra, Q(9, 225)+reset_extra+kappa*graph_bound/gamma)
+
+    weights = (Q(43, 25), Q(29, 10))
+    for eigen, weight in zip(RETENTION_EIG, weights, strict=True):
+        assert 0 < weight-mu/eigen and (weight-mu/eigen)**2 < 4*mu/eigen
+    alpha = (Q(1986, 10000), Q(4881, 10000))
+    t = Q(781, 200000)
+    for sign in (1, -1):
+        u, v, _, _ = retention_lines(sign)
+        C, N = retention_marginal_effect(sign, False), retention_marginal_effect(sign, True)
+        assert retention_matvec(C, u) == retention_combine(Q(4, 225), u, 0, RETENTION_ZERO5)
+        assert retention_matvec(C, v) == retention_combine(Q(9, 225), v, Q(-9, 225), RETENTION_BASIS[3])
+        assert retention_matvec(N, u) == retention_combine(Q(2, 225), u, 0, RETENTION_ZERO5)
+        assert retention_matvec(N, v) == retention_combine(Q(9, 225), v, Q(-9, 225), RETENTION_BASIS[3])
+        assert (RETENTION_EIG[0]*Q(4, 225)+RETENTION_EIG[1]*Q(9, 225)) == Q(4, 225)
+        # Nominal Alice support and Bob partner columns, with the shared
+        # sqrt(2) Bob factor accounted for in the squared mass.
+        nominal = [retention_combine(Q(1, k), col, 0, RETENTION_ZERO5)
+                   for k, col in zip((2, 3), (u, v), strict=True)]
+        partner = [octonion_conjugate(col) for col in nominal]
+        x = [retention_raw_product(l, r) for l, r in product(nominal, partner)]
+        triplet_middle = retention_combine(1, x[1], 1, x[2])
+        assert all(retention_norm2(col) == 0 for col in (x[0], triplet_middle, x[3]))
+        assert Q(2, 25)*sum(map(retention_norm2, x)) == Q(4, 225)
+        P = [[scale(Q(1, 2), add(mul(u[i], conj(u[j])), mul(v[i], conj(v[j]))))
+              for j in range(5)] for i in range(5)]
+        L = retention_support_gram(sign)
+        assert L == retention_direct_support_gram(sign)
+        dual = [[scale(-1, z) for z in row] for row in L]
+        for h in range(2):
+            for i, j in product(range(5), repeat=2):
+                identity = scale(i == j, ONE)
+                complement = add(identity, scale(-1, P[i][j]))
+                condition = add(scale(1-weights[h]*a, identity), scale(weights[h]*b, P[i][j]))
+                dual[5*h+i][5*h+j] = add(
+                    dual[5*h+i][5*h+j],
+                    add(scale(alpha[h], condition), scale(-reset_weights[h]/RETENTION_EIG[h], complement)))
+        c_raw = retention_matvec(C, u)+retention_matvec(C, v)
+        for row, term in zip(dual, c_raw, strict=True):
+            row.append(scale(t, term))
+        dual.append([scale(t, conj(term)) for term in c_raw]+
+                    [(2*(t*Q(4, 225)-sum(alpha)*RETENTION_DELTA**2), 0)])
+        assert all(dual[i][j] == conj(dual[j][i]) for i, j in product(range(11), repeat=2))
+        pivots = hermitian_pd(dual)
+        assert min(pivots) > Q(1, 10**8)
+        print(f"PASS 100 triplet Gram entries and joint Schur certificate sign={sign:+d} "
+              f"t={t} all 11 pivots > 1/100000000")
+    p_amplitude_lower = Q(1300276, 10**7)
+    assert Q(1732051, 10**6)**2 > 3
+    assert p_amplitude_lower**2 < (4-RETENTION_DELTA*(4+9*Q(1732051, 10**6)))/225
+    assert Q(4, 225)+Q(13, 45)*RETENTION_DELTA < Q(18, 125)**2
+    assert (sum(RETENTION_EIG)+2*RETENTION_DELTA)/5 < Q(193, 500)**2
+    d_bob, d = Q(193, 500)*RETENTION_TAU, (Q(18, 125)+Q(193, 500))*RETENTION_TAU
+    root_t_upper = Q(624900, 10**7)
+    assert root_t_upper**2 > t > 0 and p_amplitude_lower > d_bob
+    cutoff = 100*(RETENTION_ETA+((root_t_upper*p_amplitude_lower+d)/(p_amplitude_lower-d_bob))**2)
+    assert cutoff == Q(2149781185201960193, 5279572320757031250)
+    assert cutoff < Q(51, 125) < prior_cutoff
+    print(f"PASS joint original failure < {cutoff/100} and strict retained 99/100 at r >= {cutoff} (<51/125)")
+    return cutoff
+
+
+def retention_rotation(t):
+    c, h = (1-t*t)/(1+t*t), 2*t/(1+t*t)
+    assert c*c+h*h == 1
+    return c, h
+
+
+def check_joint_retention_witness(prior_witness, cutoff):
+    t0, t1 = Q(10001, 10**6), Q(225114, 10**7)
+    c0, h0 = retention_rotation(t0)
+    c1, h1 = retention_rotation(t1)
+    shifts = (h0/2, Q(2, 9)*h1)
+    assert max(shifts) < RETENTION_DELTA
+    x = Q(99, 500)
+    tilt, axis = -(1-2*x*x)/(1+2*x*x), 4*x/(1+2*x*x)
+    assert tilt*tilt+axis*axis/2 == 1
+    bob_t0, bob_t1 = -RETENTION_TAU/2, 3*RETENTION_TAU/4
+    b0, g0 = retention_rotation(bob_t0)
+    b1, g1 = retention_rotation(bob_t1)
+    a_cos, a_sin = retention_rotation(RETENTION_TAU/2)
+    assert 2*(1-a_cos) < RETENTION_TAU**2
+    assert 2*(1-b0) < RETENTION_TAU**2 and Q(8, 9)*(1-b1) < RETENTION_TAU**2
+    assert 2*RETENTION_EIG[0] == 1 and 2*RETENTION_EIG[1] == Q(4, 9) < 1
+    assert 0 < RETENTION_ETA < 1
+    readouts = []
+    for sign in (1, -1):
+        u, v, q, z = retention_lines(sign)
+        z_alice = retention_combine(tilt, z, axis, RETENTION_BASIS[3])
+        z_bob = retention_combine(Q(7, 11), z, Q(-12, 11), RETENTION_BASIS[3])
+        assert Q(7, 11)**2+Q(-12, 11)**2/2 == 1
+        twice_identity = [[(2*(i == j), 0) for j in range(4)] for i in range(4)]
+        assert gram((u, q, v, z_alice)) == twice_identity == gram((u, q, v, z_bob))
+        a, b = retention_combine(c0, u, h0, q), retention_combine(c1, v, h1, z_alice)
+        assert retention_norm2(a) == retention_norm2(b) == 2
+        assert a[2:] == RETENTION_ZERO5[2:] and b[:2] == RETENTION_ZERO5[:2]
+        bob = [
+            tuple(scale(Q(1, k), y) for y in octonion_conjugate(col))
+            for k, col in ((2, retention_combine(b0, u, g0, q)), (3, retention_combine(b1, v, g1, z_bob)))
+        ]
+        assert gram(bob) == [[(RETENTION_EIG[i]*(i==j), 0) for j in range(2)] for i in range(2)]
+        columns = [
+            tuple(scale(c0/2, z) for z in a), tuple(scale(c1/3, z) for z in b),
+            tuple(scale(h0/2, z) for z in a), RETENTION_ZERO5,
+            tuple(scale(h1/3, z) for z in b), RETENTION_ZERO5,
+        ]
+        for i, j in ((0, 2), (1, 4)):
+            first, second = columns[i], columns[j]
+            columns[i] = retention_combine(a_cos, first, -a_sin, second)
+            columns[j] = retention_combine(a_sin, first, a_cos, second)
+
+        p, f = Q(0), Q(0)
+        p_cross, f_cross = Q(0), Q(0)
+        for label in range(3):
+            left = columns[2*label:2*label+2]
+            x = [retention_raw_product(l, r) for l, r in product(left, bob)]
+            p += Q(2, 25)*sum(map(retention_norm2, x))
+            f += Q(1, 25)*retention_norm2(retention_combine(1, x[1], -1, x[2]))
+            g = branch_gram(left, bob)
+            p_cross += Q(8, 25)*trace(g)
+            f_cross += Q(4, 25)*(g[1][1][0]+g[2][2][0]-2*g[1][2][0])
+        assert (p, f) == (p_cross, f_cross)
+        readouts.append((p, f))
+    assert readouts[0] == readouts[1]
+    p, f = map(sum, zip(*readouts, strict=True))
+    m, n = (1-RETENTION_ETA)*f, p-(1-RETENTION_ETA)*f
+    r, alpha = 100*n/p, 99*n/m
+    assert r == Q(
+        49224360187292405739799650282754636483899783178565959621593947697135357922952408167174916073001132538942425013532147201271298689571119729734467,
+        127401489831180879217550843272819115963128546004114088356997500288885672807164837991676609945570856611316083869118459871722590748307454573446700,
+    )
+    probe = Q(193, 500)
+    assert prior_witness < probe < Q(3863, 10000) < r < Q(3864, 10000) < cutoff
+    assert n/p < probe and 1-n/p/probe < Q(99, 100)
+    assert 0 < alpha < 1 and sum(RETENTION_EIG)/5 == Q(13, 90) and p == m+n
+    abort, reject = 1-2*sum(RETENTION_EIG)/5, sum(RETENTION_EIG)/5-p/2
+    assert abort == Q(32, 45) and reject > 0 and abort+2*reject+p == 1
+    cells = (alpha*m/(2*p), (1-alpha)*m/(2*p), n/(2*p), Q(0))
+    assert all(c>=0 for c in cells) and sum(cells) == Q(1, 2)
+    assert cells[0]+cells[1] == m/(2*p) and cells[2]+cells[3] == n/(2*p)
+    assert 2*(cells[0]+cells[2]) == r and cells[0]/(cells[0]+cells[2]) == Q(99, 100)
+    print(f"PASS joint witness effect displacements={shifts[0]}, {shifts[1]} and both map distances < {RETENTION_TAU}")
+    print(f"PASS two exact Born calculations; pooled p={p} f={f} m={m} n={n}")
+    print(f"PASS retained 99/100 at r={r} alpha={alpha}")
+    print(f"PASS joint witness complete law abort={abort} matched Bob reject per sign={reject}")
+    print(f"PASS joint witness strict failure at retention {probe}")
 
 
 if __name__ == "__main__":
@@ -1183,4 +1430,7 @@ if __name__ == "__main__":
     kernel = check_retention_bound()
     old_witness = check_retention_witness()
     cutoff = check_improved_retention_bound(kernel)
-    check_improved_retention_witness(old_witness, cutoff)
+    prior_witness = check_improved_retention_witness(old_witness, cutoff)
+    joint_cutoff = check_joint_retention_bound(cutoff)
+    check_joint_retention_marginals()
+    check_joint_retention_witness(prior_witness, joint_cutoff)

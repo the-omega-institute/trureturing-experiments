@@ -1053,7 +1053,223 @@ Here \(r_w<19/50<3847/10000<r_{\rm new}<3848/10000\).
 Failure-first retention gives strict failure for every
 \(0<r<r_{\rm new}\), including \(19/50\).
 
-#### Attainment of the uniform endpoint
+### Joint acceptance and leakage bound
+
+Under the same rank-two budgets, the strict \(99/100\) retained
+pass floor holds for every same-law flag at
+\[
+ r\ge U_{\rm joint}=\frac{2149781185201960193}{5279572320757031250}
+                 <\frac{51}{125}.
+\]
+The improved instrument below attains \(99/100\) at
+\(3863/10000<r_{\rm joint}<3864/10000\). It improves the lower
+obstruction \(r_{\rm new}\) above. Thus
+\(r_{\rm joint}\le r_{\rm unif}\le U_{\rm joint}\).
+
+#### Joint reference certificate
+
+Fix a sign and suppress its index. Write \(\mathcal U=(u_0,u_1)\),
+\(P=\mathcal U\mathcal U^\dagger\) and \(Q=I-P\). Set
+\(D=F-E\), \(S=\sqrt F\), \(S_0=\sqrt E\), \(J=S-S_0\), and \(w_j=\sqrt{\lambda_j}Ju_j\).
+Let \(p^F\) and \(\ell^F\) denote the success mass and the unnormalized
+nonsinglet mass for \(V S,B_s\). The replay obtains the compressed effects
+\(C,N\) from the signed table. For a reference Bob acceptance with
+Alice decoded by the reference isometry, the success mass is \(\operatorname{tr}(FC)\). If Alice
+outputs \(|0\rangle\), the nonsinglet effect weights the Bob outputs by
+\(1,1/2\), giving \(N\) and the reset leakage \(\operatorname{tr}(N S Q S)\).
+In the standard coordinates, \(225 C\) and \(225 N\) have diagonals \(13\)
+and \(11\). Their only nonzero entries above the diagonal are
+\((0,1)=9i\), \((2,3)=-9i\), and \((2,4)=-4si\) for \(225 C\) or
+\(-2si\) for \(225 N\). Both are positive. In particular
+\[
+ \operatorname{tr}(EC)=p_0=\frac4{225},\qquad
+ \mathcal U^\dagger N \mathcal U=\operatorname{diag}(2/225,9/225),\quad
+ Q N u_0=0,\quad \|Q N u_1\|=\frac{9}{225\sqrt2},\quad \|N\|<21/225.
+\]
+Since \(F=E+S_0J+JS_0+J^2\) and \(C\succeq0\),
+\[
+ p^F\ge p_0+2\operatorname{Re}\sum_j\langle w_j, C u_j\rangle.
+\]
+The support-label nonsinglet mass equals \(w^\dagger L_s w\), where \(w\)
+is the stack of the two \(w_j\). Indeed, the nominal support triplet is
+zero, and the four change columns are
+\(x_{jl}=k_j G(w_j\otimes K a_l)/(5 k_l)\). The norms of the \(00\) and
+\(11\) columns and of \((x_{01}+x_{10})/\sqrt2\) give the three triplet
+masses. The replay compares all 100 entries of \(L_s\) for each sign
+with a direct signed-product evaluation.
+
+Let \(P_F\) project onto \(\operatorname{ran}F\), let
+\(\mu=2/9-\delta=191/900\), and put \(\epsilon=\delta/\mu=9/191\).
+Since the two positive eigenvalues of \(F\) are at least \(\mu\),
+\(QF=QD\) implies \(\|Q P_F\|\le\epsilon\). To compare the reverse
+projection, take orthonormal columns \(V_F\) for \(P_F\). The squared
+singular values of \(\mathcal U^\dagger V_F\) are at least \(1-\epsilon^2\).
+By taking the adjoint, \(\|(I-P_F)\mathcal U\|\le\epsilon\), and so
+\(\|P(I-P_F)\|\le\epsilon\). The triangle inequality and weighted
+Cauchy–Schwarz give
+\[
+ \|P y\|\le\|P_F y\|+\epsilon\|y\|,
+ \qquad P_F\succeq bP-aI,\quad b=7/20,\quad a=3/2500
+ \ \ge\ b\epsilon^2/(1-b).
+\]
+The exact square-root equation is \(D u_j=(I+S/\sqrt{\lambda_j})w_j\).
+On \(\operatorname{ran}F\), the added quadratic weight in
+\((I+S/\sqrt{\lambda_j})^2\) is at least
+\(2\sqrt{\mu/\lambda_j}+\mu/\lambda_j\). Hence for
+\((d_0,d_1)=(43/25,29/10)\) the following stronger budgets hold:
+\[
+ w_j^\dagger D_j w_j\le \|D u_j\|^2\le\delta^2,\qquad
+ D_j=(1-d_j a)I+d_j bP.
+\]
+
+The same \(w_j\) determine the reset contribution up to a bounded graph
+factor. The exact graph of \(\operatorname{ran}F\) over \(P\) is
+\(\mathcal U+X\), with \(X=Q V_F (\mathcal U^\dagger V_F)^{-1}\). Thus
+\(\|X\|\le\epsilon/\sqrt{1-\epsilon^2}<g=59/1250\).
+Write \(A=\mathcal U^\dagger S \mathcal U\) and \(B=Q S \mathcal U\). Hermiticity and the range
+condition give \(B=XA\) and \(QS=B(\mathcal U+X)^\dagger\). The reset mass is
+\(\operatorname{tr}(B (\mathcal U+X)^\dagger N(\mathcal U+X) B^\dagger)\), with
+\(B e_j=Q w_j/\sqrt{\lambda_j}\). For \(y=(y_0,y_1)\) the cross term
+in the core of this trace is bounded above by
+\(2\kappa g|y_1|\|y\|\) with \(\kappa=29/1000\). Apply
+\(2|y_1|\|y\|\le \gamma\|y\|^2+|y_1|^2/\gamma\) with \(\gamma=4/5\),
+and bound \(X^\dagger N X\preceq(21/225)g^2 I\). This gives
+\[
+ \ell^F\le w^\dagger\mathcal H_s w,\qquad
+ \mathcal H_s=L_s+\operatorname{diag}(\beta_0 Q/\lambda_0,\beta_1 Q/\lambda_1),
+\]
+where
+\[
+ \beta_0=2/225+\zeta,\quad
+ \beta_1=9/225+\zeta+\kappa g/\gamma,\quad
+ \zeta=\kappa g\gamma+(21/225)g^2 .
+\]
+
+For each sign, set \(c_{\rm raw}=(C a_0,C a_1)\) as a stacked column,
+\((\alpha_0,\alpha_1)=(1986/10000,4881/10000)\), and \(t=781/200000\).
+The exact \(11\times11\) certificate is positive definite:
+\[
+ \begin{pmatrix}
+ \operatorname{diag}(\alpha_0 D_0,\alpha_1 D_1)-\mathcal H_s
+     & t c_{\rm raw} \\
+ t c_{\rm raw}^\dagger & 2[t p_0-(\alpha_0+\alpha_1)\delta^2]
+ \end{pmatrix}\succ0.
+\]
+All eleven Gaussian-rational Schur pivots exceed \(1/10^8\) on each
+sign in the stated block and standard-coordinate order. Evaluate this
+matrix on \((w,1/\sqrt2)\) and use the two budgets \(w_j^\dagger
+D_j w_j\le\delta^2\). The resulting inequality is
+\(\ell^F<t(p_0+2\operatorname{Re}\sum_j\langle w_j,Cu_j\rangle)
+\le t p^F\). Acceptance and leakage are therefore controlled jointly.
+
+#### Calibrated maps and completed-law retention
+
+The trace norm of \(C-QCQ\) is \((4+9\sqrt3)/225\). Its nonzero
+block, in coordinates \(u_0,u_1,e_3\) and in units of \(1/225\), is the
+direct sum of \(4\) and
+\(\left(\begin{smallmatrix}9&-9/\sqrt2\\-9/\sqrt2&0\end{smallmatrix}\right)\).
+Positivity of \(\operatorname{tr}(F Q C Q)\) therefore gives
+\(p^F\ge(4-\delta(4+9\sqrt3))/225\). Also
+\(p^F\le4/225+\delta\,\operatorname{tr} C<(18/125)^2\), and
+\(q=\operatorname{tr}(F)/5<(193/500)^2\) by the marginal and Weyl.
+In particular \(\sqrt{p^F}>a_*=1300276/10^7\).
+
+Let \(p\) and \(\ell\) be the actual accepting and nonsinglet masses
+for the current sign. On a purification of the input, compare \(V'_s S_s\otimes T_s\) and
+\(V_s S_s\otimes B_s\) using the two terms
+\((V'_s-V_s)S_s\otimes B_s\) and \(V'_s S_s\otimes(T_s-B_s)\).
+Their norms on the state are at most \(\tau\sqrt{p^F}\) and
+\(\tau\sqrt q\), respectively. Projection onto nonsinglet outputs
+is a contraction, so \(\sqrt{\ell}<\sqrt{t p^F}+d\) with
+\(d=53/800000\). The Alice isometry changes no acceptance mass.
+The norm loss from Bob is less than \(d_B=193/4000000\), giving
+\(\sqrt p>\sqrt{p^F}-d_B>0\). Since
+\(x\mapsto(\sqrt t\,x+d)/(x-d_B)\) decreases for \(x>d_B\), the analyzer
+inequality \(I-M\preceq I-P_-+\eta I\) and the outward bound
+\(\sqrt t<624900/10^7\) give
+\[
+ \Pr(Y=\mathrm{fail}\mid H,s)
+ < \eta+\left(\frac{(624900/10^7)a_*+d}{a_*-d_B}\right)^2
+ = U_{\rm joint}/100.
+\]
+The denominator is the sum of the two positive sign-specific
+acceptance masses. For each original copy, Alice records a sign or
+abort, Bob records accept or reject for the matched sign, and the
+complete analyzer records \(Y\) on every \(H\) trial, assigning no-click
+to failure. The later flag \(R\) extends that completed law. Its retained
+failure mass conditional on \(H\) is bounded above by the original
+failure mass. Pooling by sign masses gives a pass fraction strictly
+greater than \(1-U_{\rm joint}/(100r)\) on \(H\cap R\). A filter applied
+before the analyzer requires a separately verified completed law.
+
+#### Calibrated observable witness
+
+Write \(c(t)=(1-t^2)/(1+t^2)\), \(h(t)=2t/(1+t^2)\).
+For each sign let \(q_0=e_0-i e_1\), \(z_s=i e_2-s e_4\), and
+\[
+ x=99/500,\quad
+ z_A=-\frac{1-2x^2}{1+2x^2}z_s+\frac{4x}{1+2x^2}e_3,\qquad
+ z_B=\frac7{11}z_s-\frac{12}{11}e_3 .
+\]
+Take \(t_0=10001/10^6,\ t_1=225114/10^7\).
+With \(a=c(t_0)a_0+h(t_0)q_0\), \(b=c(t_1)a_1+h(t_1)z_A\), set
+\(F_s=aa^\dagger/4+bb^\dagger/9\).
+Both rotated raw vectors have norm \(\sqrt2\) and occupy orthogonal
+blocks. The two signs share the first line, which uses its projection
+when added. Their second blocks add to at most \(4I/9\).
+The effect displacements are \(h(t_0)/2\) and \(2h(t_1)/9\) on the two
+blocks, both less than \(1/100\) by the rank-one projection distance
+formula for equal eigenvalues.
+
+Use the nominal kernel basis with first two vectors \(q_0/\sqrt2\),
+\(z_A/\sqrt2\), and any orthogonal third vector, with their corresponding
+reset labels. For a fixed alternative kernel basis, an isometric
+coordinate change on the reset labels gives the same instrument and
+distances. The nonzero adjoint columns of \(V_s S_s\), in qubit order
+within each label, are included in the three pairs
+\[
+ (c(t_0)a/2,c(t_1)b/3),\qquad (h(t_0)a/2,0),\qquad (h(t_1)b/3,0).
+\]
+Number the six displayed columns from zero. Right-multiply this
+adjoint by the direct sum of the real rotation
+\(\left(\begin{smallmatrix} c & h \\ -h & c\end{smallmatrix}\right)\)
+on pairs \((0,2)\) and \((1,4)\), and the identity elsewhere.
+Here \(c=c(\tau/2)\), \(h=h(\tau/2)\). The Alice map is still isometric
+on the accepting support and has calibration displacement bounded by
+\(\sqrt{2(1-c)}<\tau\).
+
+Choose the adjoint columns of Bob's new map to be
+\[
+ \frac{\sqrt2}{2}K[c(-\tau/2)a_0+h(-\tau/2)q_0],\qquad
+ \frac{\sqrt2}{3}K[c(3\tau/4)a_1+h(3\tau/4)z_B].
+\]
+They are orthogonal with norms \(1,2/3\), so the map is a contraction.
+The displacement columns are orthogonal and their squared norms are
+\(2[1-c(-\tau/2)]\) and \((8/9)[1-c(3\tau/4)]\), both less than
+\(\tau^2\).
+
+Use the complete analyzer with \(M=(1-\eta)P_-\).
+The replay computes the two sign-resolved Born laws by direct signed
+products and by the existing branch Gram routine. Both calculations
+and both signs give equal results. With \(p,f,m,n\) denoting pooled accept,
+singlet, analyzer pass, and analyzer fail, respectively, we have
+\(m=(1-\eta)f\) and \(n=p-m\). The Alice abort probability is \(32/45\).
+The matched Bob reject probability on each sign
+is \(13/90-p/2\). Keep all failures, each pass with probability
+\(\alpha=99n/m\), and nothing off \(H\). Conditional on \(H\), the four
+cells on each sign in order pass-retain, pass-discard, fail-retain,
+fail-discard are \((99n,m-99n,n,0)/(2p)\). This gives retained pass
+\(99/100\) at the exact fraction
+\[
+  r_{\rm joint}=\frac{100n}{p}
+  =\frac{49224360187292405739799650282754636483899783178565959621593947697135357922952408167174916073001132538942425013532147201271298689571119729734467}
+        {127401489831180879217550843272819115963128546004114088356997500288885672807164837991676609945570856611316083869118459871722590748307454573446700}.
+\]
+Failure-first thinning violates the strict floor at every
+\(0<r<r_{\rm joint}\), including \(193/500\), which lies above
+\(r_{\rm new}\).
+
+### Attainment of the uniform endpoint
 
 In fixed finite aligned environments the supremum defining
 \(r_{\rm unif}\) is a maximum. Write \(W_s=V'_s\sqrt{F_s}\) and use
@@ -1106,3 +1322,6 @@ fixed-law flag with both analyzer effects and all abort probabilities.
 The improved bracket check certifies the two projected support Grams,
 the rational sufficient endpoint, and the stronger complete witness
 with its fixed-law equality flag.
+The joint bound checks the positive eleven-by-eleven certificate for each sign,
+the outward rational bounds for calibration, and the improved complete
+observable witness, including the post-analyzer flag and its equality point.
