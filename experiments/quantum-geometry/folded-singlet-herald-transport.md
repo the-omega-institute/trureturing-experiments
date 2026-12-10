@@ -496,6 +496,87 @@ The hosted run covers the merged baseline.
 [Baseline experiment #2740](https://github.com/the-omega-institute/trureturing-experiments/pull/2740) ·
 [Hosted CodeQL run for the #2740 merge](https://github.com/the-omega-institute/trureturing-experiments/actions/runs/48604409581)
 
+### Capped sparse test of the calibrated \(Y\) projection
+
+Use the same preregistered ordered assignment \(s=+1\) and cell
+\((Y,z=+1)\). Retain each paid attempt's ID, assignment, committed
+same-ID herald flags and timing, return and fresh fair basis, and raw
+\((z,o)\) or basis-labelled erasure. Each of the ten raw atoms has the
+basis included. At total retention \(R=\widehat p_+=13/25\) the two
+erasure atoms each have joint mass \(6/25\). Erasures, \(X\) and the
+other spin sector all score zero and consume a paid attempt.
+
+Stop at the first 132 informative attempts (\(|T|=1\)) and report
+positive if at least 80 of their signs are positive. If fewer than
+132 informative attempts are seen within 1662 paid attempts, report
+negative. The null is \(\mu\le0,\ q\le4/25\). Under the signal assume
+the same committed source and arm- and spin-preserving,
+basis- and outcome-independent survival model, \(R\ge13/25\), and
+the absolute anchor \(|g_+-1|\le1/10\) in the signed return frame.
+All bounds used below must hold conditional on the previous paid
+records and usable calibration information. A stationary independent
+batch with valid transferred premises suffices.
+
+Put \(x=r_{0,+}, y=r_{1,+}, v=\sqrt{xy}\). The other two arm
+survivals sum to at most two, so \(x+y\ge5/4\). Also
+\((1-x)(1-y)\ge0\) gives \(x+y\le1+v^2\), hence \(v\ge1/2\).
+The completed raw law gives \(q=2(x+y)/25\ge1/10\).
+Since \(m_{+,+}=(4+3i)/5\) has unit modulus, the anchor implies
+\(\Im c_{+,+}\ge1/2\). Thus for the conditional sign probability
+\(w=P(T=+1\mid |T|=1)\),
+\[
+ w=\tfrac12+\frac{v\Im c_{+,+}}{x+y}
+ \ge\tfrac12+\frac{v}{2(1+v^2)}\ge\tfrac7{10}.
+\]
+Here \(v/(1+v^2)\) is increasing on \([0,1]\). A direct certificate
+of \(xy\ge1/4\) alone still gives \(w\ge7/10\), and AM-GM gives
+\(q\ge2/25\). With that rate floor the same count and sign
+thresholds give a sufficient cap of 2082. In fact, \(x=y=1/2\)
+and \(\Im c_{+,+}=1/2\) give \(q=2/25,\ w=3/4\), whose exact
+miss probability exceeds \(1\%\) at 1662.
+
+Write \(U(n,k,p)=P(\operatorname{Bin}(n,p)\ge k)\), with value
+one for \(k\le0\) and zero for \(k>n\). With \(n\) paid attempts
+left, \(\ell\) informative attempts needed and \(d\) positive signs
+needed, consider \(U(n,\ell,q_0)U(\ell,d,w_0)\).
+At an informative attempt, larger \(w\) increases its expected continuation.
+At \(w=w_0\) the sign average gives \(U(\ell,d,w_0)\) by the
+binomial recursion. The resulting informative continuation has
+count factor \(U(n-1,\ell-1,q_0)\), at least as large as the
+zero-score factor \(U(n-1,\ell,q_0)\). Using the count recursion
+and the decision boundaries yields a lower bound on the probability
+of a positive call for the floors \((q_0,w_0)=(1/10,7/10)\).
+Reversing both inequalities gives an upper bound under the null
+ceilings \((4/25,1/2)\). This argument also covers varying
+history-conditional rates.
+Consequently the false-positive and false-negative bounds are
+\[
+ U(1662,132,4/25)U(132,80,1/2)<9216/10^6,\qquad
+ 1-U(1662,132,1/10)U(132,80,7/10)<9959/10^6 .
+\]
+Each paid attempt contributes conditional expected informative count
+at least \(1/10\) under the signal, and the observed count at stop
+is at most 132. Thus the expected number of paid attempts is at most
+1320. Full-survival diagonal control attains the null bound under
+independent trials. The stationary anchor-edge fixture with gain
+\((47-4i)/50\) and survivals \((1/4,1,1,1)\) has raw score law
+\((P(T=+1),P(T=-1),P(T=0))=(7/100,3/100,9/10)\) and
+attains the signal bound. At 1661 its miss exceeds \(1\%\), proving
+minimality for the fixed count and sign thresholds.
+
+A nominal anchor radius \(a\) and an effective coherence residual
+\(\varepsilon\) suffice when \(a+\varepsilon\le1/10\).
+Relative gain agreement allows a common phase that makes the selected
+\(Y\) mean zero. Matching retention and even matching spin totals
+across bases can still allow outcome-dependent loss to spoof the
+sparse score, as the replay shows. Physical use requires independent
+source, signed phase-reference and loss controls with transfer to the
+active instrument. If a bad transfer or calibration no-call counted
+as a miss has probability at most \(\eta\), the total miss is at most
+\(\eta+(1-\eta)b\) for the conditional miss bound \(b\). The 1662 rule
+leaves between 42 and 43 parts per million for \(\eta\) in this bound.
+Calibration and control attempts have separate costs.
+
 ### A schedule in two spatial dimensions
 
 In a local Minkowski chart, use light speed one. Let Alice be at
