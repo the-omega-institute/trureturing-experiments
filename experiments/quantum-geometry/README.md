@@ -756,6 +756,10 @@ In top-output aligned coordinates, the scalar component is the dot product. On a
 
 The replay builds rational Grams for $q=0,1/2,1,3/2,2$. It checks all 225 spanning product moments, a complete eigenbasis with nonnegative eigenvalues, and the rank and squared trace by exact arithmetic. [Leading-eigenvalue classification and registered replay](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7550764129)
 
+### Exact distance to the five-by-five purity maximizers
+
+For a real product-flat PSD Gram with an exact eigenvalue-five anchor, the leading five raw eigenvalues determine the attained Frobenius distance to the full maximizer orbit. At four-form amplitude $q=0$, the nearest matrices form a $4$-sphere, with raw squared distance $24$ and trace-one squared distance $24/625$. [Proof and standard-library rational replay](flat-product-anchored-distance.md)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
