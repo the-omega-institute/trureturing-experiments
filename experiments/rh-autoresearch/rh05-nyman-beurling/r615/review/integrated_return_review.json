@@ -1,6 +1,6 @@
 {
   "scope": "independent exact finite arithmetic; not Lean or improper integral proof",
-  "source_sha256": "1dd94b0cb10988c06a7e59f580af001aa6f218443aa1f4569343e51e75c87768",
+  "source_sha256": "3ab2154e73b9e9b39d519c2f7b772c057375a4b2ca116ce093827c850a46b4b7",
   "assertions": {
     "negative_unimodular_chart": 4,
     "even_prefix_exact_rational_J_cancellation": 168,
@@ -21,9 +21,25 @@
     "new_gap_improves_prior_recorded_bound": 1,
     "new_gap_improvement_ratio": 1,
     "physical_denominator_log_offset_absorbs_three": 1,
-    "original_alpha_strict_lower_bound": 1
+    "original_alpha_strict_lower_bound": 1,
+    "direct_combined_crossing_support": 787,
+    "combined_actual_saw_cell": 563,
+    "combined_cell_exact_derivative": 563,
+    "combined_cutoff_half_open_range": 39,
+    "combined_cutoff_actual_phase": 39,
+    "exact_complete_endpoint_plus_crossing_return": 60,
+    "combined_original_chord_endpoint_signs": 60,
+    "combined_cancelled_N_beta_g_integral": 60,
+    "combined_exact_probability_normalization": 60,
+    "combined_boundary_row_count": 60,
+    "combined_concavity_dimensionless_bound": 364,
+    "combined_positive_probability_density": 364,
+    "combined_decreasing_probability_density": 364,
+    "combined_original_cutoff_boundary_bound": 9,
+    "combined_zero_width_left_rows_exercised": 1,
+    "combined_right_boundary_height_equalities_exercised": 1
   },
-  "total_assertions": 22198,
+  "total_assertions": 25592,
   "cases": 100,
   "sample_cases": [
     {
@@ -111,6 +127,13 @@
     "improvement_ratio": "[1.09972319162548540204636265999375816925160284006927820528456834409354888737308589947627868 +/- 4.52e-90]",
     "conditional_on_both_original_roots_and_prior_reconstruction": true,
     "actual_pair_exclusion_claimed": false
+  },
+  "combined_endpoint_crossing_identity": {
+    "cases": 60,
+    "zero_width_left_rows": 21,
+    "right_boundary_height_equalities": 19,
+    "psi_at_integers": "-1/2",
+    "stronger_resonance_bound_claimed": false
   },
   "original_pair_exclusion_claimed": false
 }
