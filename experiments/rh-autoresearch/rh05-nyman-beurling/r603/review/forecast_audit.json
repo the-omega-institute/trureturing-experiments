@@ -1,0 +1,54 @@
+{
+  "scope": "independent prospective source budget; future nodes and signs not acquired",
+  "program_sha256": "739d80af0981f7ff8c82b12fb301299dc61e2fd349822eaf64ffe25f5610b3fc",
+  "source_sha256": "c4ee11f694bcb82e46c8748b2c7b7b586c6b869e5b1a3d35e3532ed5c0195628",
+  "minimum_precision": 1536,
+  "future_component_radius_targets": "each <=1e-300",
+  "R573_repair": {
+    "K_bits": 400,
+    "first": -24600,
+    "last": -22805,
+    "nodes": 1796
+  },
+  "R591_repair": {
+    "old_bits": 400,
+    "new_bits": 408,
+    "first": -24659,
+    "last": -24626,
+    "nodes": 34
+  },
+  "new_left": {
+    "K_bits": 440,
+    "first": -27458,
+    "last": -27301,
+    "nodes": 158,
+    "target": "1e-264",
+    "tail": "[9.79408765831180298912299605266427420040443272437408073844310422877617951068590230467098411295571840132530475189345153267576760054478360099775044329301e-265 +/- 5.67e-416]"
+  },
+  "new_cutoff_recovery": {
+    "old_bits": 432,
+    "new_bits": 440,
+    "first": -26700,
+    "last": -26654,
+    "nodes": 47,
+    "target": "1e-267",
+    "tail": "[8.50999573292851906628418729045525265052391712234087924837122249785649750757222550707439413945757461635195323502082152679289821132699846153354771816977e-268 +/- 3.38e-418]"
+  },
+  "total_nodes": 2035,
+  "prospective_retained_finite_radius": "[5.55222244149818514139239412321203944123547891886867505874517929259526389001633418606455577922967241400052609509565375542475887468127884750103631550823e-271 +/- 4.17e-421]",
+  "prospective_analytic_radius": "[7.84971021289791468785481058367369836880038739716149069239423161447039305450263281430157815019983229196522032895476307726785679832896023909179624714595e-264 +/- 2.11e-415]",
+  "prospective_complete_radius_before_new_arithmetic_serialization": "[7.84971076812015883767332472291311069000433152070938257926173748898832231402902181593499675665541021493246172900737258683323234080484770721968099724958e-264 +/- 1.77e-414]",
+  "both_fixed_T0_equations_literal_N_preserved": true,
+  "future_child_sign_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "owner_r603_read": false,
+  "assertions": {
+    "retained_left_reproduced": 1,
+    "tail_monotonic_domain": 53,
+    "retained_tail_reproduced": 1,
+    "minimal_left_endpoint": 1,
+    "minimal_cutoff_endpoint": 1,
+    "prospective_retained_finite_radius": 1
+  },
+  "total_assertions": 58
+}
