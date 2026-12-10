@@ -221,7 +221,7 @@ s=a_0+A(a_0-x^2),\qquad S=27a_0/8<1/4.
 \]
 Then \(0\le x\le x_0\) and \(D_Z-4\delta\le s\le S\). Dropping two indices leaves at least four reserved deficits, so the largest two deficits on \(Z\) sum to at most \(s\). Dropping one leaves at least five, so every individual deficit on \(Z\) is at most \(s-\delta\).
 
-On the two-dimensional intersection \(H\cap\ker T\cap Z\), every unit vector has squared image norm under \(Q\) at least \(1-s+\delta\). The maximum-minimum formula for singular values therefore bounds each of the two leading squared singular deficits by \(s-\delta\). Their sum is at most \(s\) by the same projection trace bound as above. For \(0\le u\le1/4\), squaring proves \(\sqrt{1-u}\ge1-u/2-u^2/5\). Consequently
+Choose a two-dimensional subspace of \(H\cap\ker T\cap Z\). On this subspace every unit vector has squared image norm under \(Q\) at least \(1-s+\delta\). The maximum-minimum formula for singular values therefore bounds each of the two leading squared singular deficits by \(s-\delta\). Their sum is at most \(s\) by the same projection trace bound as above. For \(0\le u\le1/4\), squaring proves \(\sqrt{1-u}\ge1-u/2-u^2/5\). Consequently
 \[
 \sigma_1(Q)+\sigma_2(Q)\ge2-s/2-s(s-\delta)/5.
 \]
