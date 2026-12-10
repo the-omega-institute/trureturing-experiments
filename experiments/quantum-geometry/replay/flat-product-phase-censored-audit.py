@@ -2,6 +2,7 @@ from fractions import Fraction
 from itertools import product
 from math import prod
 import json
+from hashlib import sha256
 import sys
 
 EDGES = ((1,2),(0,3),(1,3),(0,2),(2,3),(0,1))
@@ -108,6 +109,12 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     model = physical_labels()
     assert len(sys.argv) == 4, 'Supply the full, upper and small JSONL runs.'
+    expected = {
+        278: ((14, 14, 14, 14, 14, 14), 1291109, 19366635, {277: 60323032, 278: 60388488}),
+        279: ((12, 12, 12, 12, 4, 13), 221945, 3107230,
+              {277: 60323030, 278: 60388486, 279: 60453332}),
+        8: ((2, 2, 1, 1, 1, 2), 62, 186, {8: 868999}),
+    }
     horizons = set()
     for fname in sys.argv[1:]:
         with open(fname) as f:
@@ -117,12 +124,18 @@ def main():
         n = row['h']
         assert n == meta['horizon'] and n not in horizons
         horizons.add(n)
+        caps, geometry_states, states, values = expected[n]
+        assert tuple(meta['caps']) == caps
+        assert (meta['geometryStates'], meta['states']) == (geometry_states, states)
+        assert [(r['h'], r['initial']) for r in rows] == list(values.items())
+        for r in rows:
+            gap = 10*r['initial'] - 9*SCALE
+            assert r['sha256'] == sha256(str(gap).encode('ascii')).hexdigest()
         assert row['denominator'] == 2*SCALE and row['error'] == 5*n+1
         risk = (Fraction(row['riskLo'],2*SCALE),Fraction(row['riskHi'],2*SCALE))
         assert risk == (Fraction(SCALE-score-(5*n+1),2*SCALE),
                         Fraction(SCALE-score+(5*n+1),2*SCALE))
-        caps = meta['caps']
-        if n == 278 and caps == [14]*6:
+        if n == 278:
             # For each true state r^B/(1+r^B) bounds the chance of a wrong
             # boundary at any of the six edges, using the stopped martingale.
             charge = sum(Fraction(3**b,3**b+7**b) for b in caps)
@@ -133,11 +146,9 @@ def main():
             print('unrestricted 278 strict margin',margin)
             assert margin > 0
         elif n == 279:
-            assert caps == [12, 12, 12, 12, 4, 13]
             print('279 strict worst-state risk upper bound',risk[1])
             assert risk[1] < Fraction(1,20)
         elif n == 8:
-            assert caps == [2, 2, 1, 1, 1, 2]
             truth = independently_solve(caps,n,model)
             assert risk[0] <= (1-truth)/2 <= risk[1]
         else:
