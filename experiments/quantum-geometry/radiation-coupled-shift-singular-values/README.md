@@ -61,55 +61,49 @@ For \(0<a<1\) the number of singular values strictly exceeding \(a\) is bounded 
 
 Fix a positive shift and a strictly positive elapsed time. The zero-padded finite evolutions converge in operator norm as the occupation cutoff increases, and in each Schatten class. The uniform singular-value bound alone does not prove norm convergence from strong convergence. We also control the initial and final occupation tails.
 
-On each finite section let (u_M) solve the shifted equation and set (E(t)=|Wu_M(t)|^2). The finite-occupation product rule, with the section projection commuting with (W), gives
-[
- E'=langle u_M,i[C_{delta,M},W^2]u_M
-angle
-       -deltalangle u_M,{D_{delta,M},W^2}u_M
-angle ,
-]
-where ({D,W^2}=DW^2+W^2D=2WDW+[W,[W,D]]). Both (C_{delta,M}) and (D_{delta,M}) have a fixed Hermite band and entries bounded by (C w_alpha^2), with (w_alpha=1+n_1+n_2), uniformly on the compact time interval. On the band, (w_alpha,w_eta) are comparable and their difference is bounded. Hence the entries of ([W,[W,D_{delta,M}]]) are bounded by (C w_alpha^2), and those of (i[C_{delta,M},W^2]) by (C w_alpha^3). The row and column sums of the corresponding weighted conjugations are uniformly bounded, because the band is fixed. Therefore
-[
- egin{split}
- |langle u_M,[W,[W,D_{delta,M}]]u_M
-angle|
-    &le C|Wu_M|^2,\
- |langle u_M,i[C_{delta,M},W^2]u_M
-angle|
-    &le C|W^{3/2}u_M|^2 .
- end{split}
-]
-Coercivity gives (langle Wu_M,D_{delta,M}Wu_M
-anglege c|W^2u_M|^2). The spectral scalar inequality
-(|W^{3/2}u_M|^2leeta|W^2u_M|^2+(4eta)^{-1}|Wu_M|^2)
-then proves (E'(t)le B_delta E(t)) with (B_deltage0) finite and independent of (M), by choosing (eta) sufficiently small at the fixed shift. The unweighted norm identity gives
-(2cdeltaint_s^t E(v)dvle|u_M(s)|^2).
-At some (v) between (s) and ((s+t)/2) one thus has
-(E(v)le|u_M(s)|^2/(cdelta(t-s))).
-Propagation of this energy estimate from (v) to (t) gives
-[
- |W U_{delta,M}(t,s)|
-       le K=left(rac{e^{B_delta(t-s)}}{cdelta(t-s)}
-ight)^{1/2}.
- 	ag{5a}
-]
-The time-reversed finite adjoint evolution has real generator (-C_{delta,M}(t+s-r)) and damping (D_{delta,M}(t+s-r)), so the same estimates give (|W U_{delta,M}(t,s)^*|le K), increasing (B_delta) if necessary. These statements use the retained solution with zero padding. A possible identity extension outside the section would not satisfy them.
+On each finite section let \(u_M\) solve the shifted equation and set \(E(t)=\|Wu_M(t)\|^2\). The finite-occupation product rule, with the section projection commuting with \(W\), gives
+\[
+ E'=\langle u_M,i[C_{\delta,M},W^2]u_M\rangle
+       -\delta\langle u_M,\{D_{\delta,M},W^2\}u_M\rangle .
+\]
+Here \(\{D,W^2\}=DW^2+W^2D=2WDW+[W,[W,D]]\). Both \(C_{\delta,M}\) and \(D_{\delta,M}\) have fixed Hermite bandwidth and entries bounded by \(Cw_\alpha^2\), uniformly on the compact time interval, where \(w_\alpha=1+n_1+n_2\). On that band \(w_\alpha,w_\beta\) are comparable and their difference is bounded. Hence the double commutator has entries of order \(w_\alpha^2\), and the real commutator has entries of order \(w_\alpha^3\). Bounded row and column counts give
+\[
+ \begin{split}
+ |\langle u_M,[W,[W,D_{\delta,M}]]u_M\rangle|
+    &\le C\|Wu_M\|^2,\\
+ |\langle u_M,i[C_{\delta,M},W^2]u_M\rangle|
+    &\le C\|W^{3/2}u_M\|^2.
+ \end{split}
+\]
+Coercivity gives \(\langle Wu_M,D_{\delta,M}Wu_M\rangle\ge c\|W^2u_M\|^2\). The scalar inequality
+\(\|W^{3/2}u_M\|^2\le\eta\|W^2u_M\|^2+(4\eta)^{-1}\|Wu_M\|^2\)
+then gives \(E'(t)\le B_\delta E(t)\), with \(B_\delta\ge0\) finite and independent of \(M\), by choosing \(\eta\) sufficiently small at fixed shift. The unweighted norm identity gives
+\(2c\delta\int_s^t E(v)\,dv\le\|u_M(s)\|^2\).
+At some \(v\) between \(s\) and \((s+t)/2\) one therefore has
+\(E(v)\le\|u_M(s)\|^2/[c\delta(t-s)]\).
+Propagating this estimate from \(v\) to \(t\) gives
+\[
+ \|WU_{\delta,M}(t,s)\|
+ \le K=\left(\frac{e^{B_\delta(t-s)}}{c\delta(t-s)}\right)^{1/2}.
+ \tag{5a}
+\]
+The time-reversed finite adjoint evolution has real generator \(-C_{\delta,M}(t+s-r)\) and damping \(D_{\delta,M}(t+s-r)\), so the same estimates give \(\|WU_{\delta,M}(t,s)^*\|\le K\), increasing \(B_\delta\) if necessary. These statements use the retained solution with zero padding.
 
-For the occupation projection (P_L), both end tails now obey
-[
- |(1-P_L) U_{delta,M}|+|U_{delta,M}(1-P_L)|
-       le 2K/(L+2).
- 	ag{5b}
-]
-The same estimates pass to (U_delta) by the known strong convergence, applied to each fixed input and each of the bounded operators formed with the projections. For any fixed (L), strong convergence implies norm convergence of (P_L U_{delta,M}P_L) to (P_L U_delta P_L) on the finite-dimensional range. Together with the two tail estimates this proves
-(|U_{delta,M}-U_delta|	o0).
+For the occupation projection \(P_L\), both tails obey
+\[
+ \|(1-P_L)U_{\delta,M}\|+\|U_{\delta,M}(1-P_L)\|
+ \le 2K/(L+2).
+ \tag{5b}
+\]
+The same estimates pass to \(U_\delta\) by the known strong convergence, applied to each fixed input and each bounded operator formed with the projections. For fixed \(L\), strong convergence implies norm convergence of the finite-dimensional corners \(P_LU_{\delta,M}P_L\) to \(P_LU_\delta P_L\). Together with the two tail estimates this proves
+\(\|U_{\delta,M}-U_\delta\|\to0\).
 Finally the singular-value addition inequality for compact operators gives
-[
- s_{2k-1}(U_{delta,M}-U_delta)
-   le s_k(U_{delta,M})+s_k(U_delta)
-   le 2e^{-cdelta(t-s)k}.
-]
-Each singular value of the difference tends to zero by its operator-norm convergence. Dominated convergence of the summable exponential majorant, using monotonicity between the displayed indices, proves (sum_{jge1}s_j(U_{delta,M}-U_delta)^p	o0) for every (p>0). The bound (5a) is allowed to grow as the shift tends to zero. The fixed-shift approximation therefore has a distinct limit regime from the real boundary.
+\[
+ s_{2k-1}(U_{\delta,M}-U_\delta)
+ \le s_k(U_{\delta,M})+s_k(U_\delta)
+ \le 2e^{-c\delta(t-s)k}.
+\]
+Each singular value of the difference tends to zero by operator-norm convergence. Dominated convergence of this summable exponential majorant, using monotonicity between the displayed indices, proves \(\sum_{j\ge1}s_j(U_{\delta,M}-U_\delta)^p\to0\) for every \(p>0\). The bound (5a) may grow as the shift tends to zero.
 
 ## The real boundary
 

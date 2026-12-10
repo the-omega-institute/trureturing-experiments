@@ -83,6 +83,31 @@ In particular the following estimate for the physical cutoff with its usual init
 \]
 The identity extension contributes only the additional fixed-input tail \(\|(1-P_M)\psi\|\).
 
+## Quantitative two-sided operator approximation
+
+For zero-padded shifted evolutions one can strengthen (2) to an operator estimate at each positive elapsed time \(T=t-s\). The weighted energy argument of the fixed-shift singular-value result gives, on the finite retained space,
+\[
+ E=\|Wu\|^2,\qquad
+ E'\le -2c\delta\|W^2u\|^2+C\|W^{3/2}u\|^2+C\delta E.
+\]
+Indeed the real commutator with \(W^2\) has band entries of size \(O(W^3)\), whereas \(\{D_\delta,W^2\}=2WD_\delta W+[W,[W,D_\delta]]\) and the double commutator has band entries of size \(O(W^2)\). The scalar spectral inequality \(w^3\le \eta w^4+w^2/(4\eta)\), with \(\eta\) proportional to \(\delta\), yields \(E'\le (C_1/\delta)E\) for small shifts, with constants independent of \(M\). This also holds for the reversed adjoint. ([Weighted moment argument](https://github.com/the-omega-institute/trureturing-experiments/blob/524462bdec0145d83d24ba241ebf3747f887aa43/experiments/quantum-geometry/radiation-coupled-shift-singular-values/README.md))
+
+Take \(\ell=\min(T,\delta)\). The unweighted damping identity ensures some \(r\in[t-\ell,t]\) has \(E(r)\le\|\psi\|^2/(2c\delta\ell)\). Propagating to \(t\) costs at most \(\exp(C_1\ell/\delta)\le\exp(C_1)\). Thus both the forward and reversed adjoint finite shifted maps have \(W\)-weighted operator norm at most \(C/\sqrt{\delta\ell}\). The corresponding two-sided tail bounds pass to the infinite shifted map by strong convergence at fixed positive shift. As \(1-Q_M\) vanishes below \(W=(M+1)/3\), both the finite right tail and infinite left tail have norm at most \(C/((M+1)\sqrt{\delta\ell})\). The exact decomposition
+\[
+ U_{\delta,M}-U_\delta=
+ U_{\delta,M}(1-Q_M)
+ +(U_{\delta,M}Q_M-Q_MU_\delta)
+ -(1-Q_M)U_\delta
+\]
+and (1) then give
+\[
+ \boxed{\|U_{\delta,M}(t,s)-U_\delta(t,s)\|
+ \le \frac{C}{\delta(M+1)}
+       +\frac{C}{(M+1)\sqrt{\delta\min(T,\delta)}}.}
+ \tag{3}
+\]
+For a fixed \(T>0\), the right side is \(O(1/(\delta(M+1)))\) as \(\delta\downarrow0\). Consequently the large diagonal regime controls the approximation to the positive-shift infinite map in operator norm. This estimate is for zero-padded section maps. The identity-extended maps still agree on fixed input vectors in the limit, but their exterior is unitary and cannot approximate the compact shifted map in operator norm.
+
 ## A sufficient diagonal strong limit
 
 The established all-target real lower-shift limit gives
@@ -95,7 +120,7 @@ Let \(\delta_M\downarrow0\) with \(\delta_M(M+1)\to\infty\). The terminal tail o
 \]
 The same conclusion holds for the identity extension on fixed inputs. Both estimates employ the actual coupled coefficients and the polynomial finite band. For the adjoints on strict intervals the identical argument applies after reversing time, since the reverse generator has the same coercive imaginary shift form and its strong real boundary is established there.
 
-The small-shift and large-shift sufficient conditions describe genuinely different outcomes at a pair where the actual escaping-packet theorem gives positive norm loss. The intermediate scales between these sufficient conditions retain the same weak limit; their fixed-input norm limits remain a question. In particular the estimates do not assert a sharp threshold in the joint cutoff-shift parameter, and the large-shift conclusion here concerns fixed inputs.
+The small-shift and large-shift sufficient conditions describe genuinely different outcomes at a pair where the actual escaping-packet theorem gives positive norm loss. The intermediate scales between these sufficient conditions retain the same weak limit; their fixed-input norm limits remain a question. In particular the estimates do not assert a sharp threshold in the joint cutoff-shift parameter, and real strong convergence in the large-shift regime holds on fixed inputs, with (3) additionally quantifying the operator approximation to the shifted infinite map.
 
 ## Replay
 
