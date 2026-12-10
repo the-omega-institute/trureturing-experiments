@@ -48,6 +48,28 @@ h_upper = F(1,2) + F(14,13)*F(1,4)
 assert h_upper < 1
 crossing_margin = 1 - h_upper
 
+# Repeat the interval calculation with the squared-trace fifth eigenvalue bound.
+tangent_point = F(21,50)
+alpha = F(4,5) + tangent_point**2 / 5
+beta = F(8,5) + 2*tangent_point / 5
+gamma = 1 - 2*alpha / beta**2
+split = F(9,20)
+assert (alpha, beta) == (F(10441,12500), F(221,125))
+assert gamma >= 0 and max(split, alpha / beta) <= beta / 2
+squared_trace_bounds = []
+for lo, hi, k, c, _ in intervals:
+    assert k*hi + c*hi**2 <= alpha
+    q = 3 - gamma*c - (k + c*hi)**2 / beta**2
+    assert q > 0
+    vertex = gamma*k / (2*q)
+    argmax = max(lo, min(hi, vertex))
+    squared_trace_bounds.append(19 + alpha**2 / beta**2 + gamma*k*argmax - q*argmax**2)
+
+outer_bounds = (19 + low_branch_gain, 19 + F(4,5)*(1 - split)**2, 19 + split**2)
+squared_trace_cap = max(*squared_trace_bounds, *outer_bounds)
+assert squared_trace_cap == F(1524728518555351367,79238676490870000)
+assert squared_trace_cap < F(19243,1000) < universal_cap
+
 # Top-tied branch.  The first interval uses a <= (16/21) r^2 and c=81/80.
 tie_small_a_margin = F(20,21) - (F(79,81))**2
 assert tie_small_a_margin >= 0
@@ -87,6 +109,7 @@ for i, margins in enumerate(interval_margins, 1):
     print('interval', i, 'margins =', margins)
 print('quadratic gains =', quadratic_gains)
 print('universal cap =', universal_cap, 'trace-one =', universal_cap/F(25))
+print('squared-trace cap =', squared_trace_cap, '<', F(19243,1000))
 print('crossing h<1 margin at r=1/2 =', crossing_margin)
 print('tie small support margin =', tie_small_a_margin)
 print('tie gain =', tie_gain)
