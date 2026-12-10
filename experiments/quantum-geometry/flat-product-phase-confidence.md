@@ -181,6 +181,77 @@ population laws. This claim concerns the fixed shifted support and local
 diagonal sign switches. The finite-sample interval above uses the original
 five scored settings.
 
+
+## Exact 503-copy threshold with three fixed settings
+
+Suppose the state is one fixed member of the 16 sign-switch states above.
+Use independent unfiltered copies, known quadrature calibration, and full
+labelled outcomes. Among fixed allocations supported on at most three
+settings, the smallest total with minimax PPT/NPT error strictly below
+\(1/20\) is 503. Either of the triples containing a triangle through \(01\)
+attains this with counts \(167,168,168\). A fair class draw resolves ties.
+
+Every separating triple observes four signs. Its three observed edges
+other than \(01\) form a spanning tree. Under the uniform prior on the 16
+states, the four signs are independent fair bits. On edge \(e\) give a
+shot on its rectangle score \(-uv\), and all other shots score zero.
+If \(S_e\) is its total, the likelihood ratio between signs \(+\) and
+\(-\) is \((7/3)^{S_e}\). The full likelihood factors over edges,
+including the two disjoint rectangles measured in one setting.
+The optimal classifier multiplies the signs of \(S_e\) on the cycle
+through \(01\). Swapping the labelled outcomes within the appropriate
+rectangles shows that the error is the same for every state. The
+uniform-prior Bayes error is therefore also the minimax error.
+For a nonseparating set, the switch argument pairs every PPT state
+with an NPT state of identical measured law. Its uniform-prior error
+is \(1/2\).
+
+For a positive edge its single-shot score \(-1,0,1\) has probabilities
+\(6/125,105/125,14/125\). Let \(r_n=A_n/125^n\) be the expected sign of
+the sum for \(n\) such shots, where the sign of zero is zero and
+\[
+ A_n=\sum_j\operatorname{sgn}(j-n)[z^j](6+105z+14z^2)^n .
+\]
+The classifier's error is \((1-R)/2\). For a triangle \(R=r_a r_b r_c\)
+at allocation \(a,b,c\), since each cycle edge uses a different setting.
+For the four-edge cycle, two cycle edges share a setting. Conditional
+on the identities of its rectangle hits, the signs are independent
+with positive probability \(7/10\). If the two hit counts are \(K,L\)
+and \(d_h\) is the expected sign of \(h\) such readings, their
+contribution is \(\mathbb E[d_Kd_L]\le\mathbb E[d_K]=r_b\).
+Here \(0\le d_h\le1\) by comparison with a fair sign walk. Thus the
+corresponding triangle allocation bounds every square allocation.
+
+Let \(T_n=[z^0](105+14z+6z^{-1})^n\). A step at zero adds \(8T_n\) to
+the unnormalized sign expectation. The contributions from steps that
+enter zero cancel, since the weights at \(+1\) and \(-1\) are in the
+ratio \(14:6\). Hence \(r_{n+1}-r_n=8T_n/125^{n+1}\).
+Put \(q=\sqrt{84}\). The symmetric coefficients of
+\((105+q(z+z^{-1}))^n\) decrease weakly away from zero. Indeed, if
+\(D_n(k)\) is the difference of consecutive coefficients at \(k,k+1\),
+then convolution takes nonnegative differences to nonnegative
+differences. For \(k\ge1\) the weights are \(q,105,q\), and at zero
+they are \(105-q,q\) by symmetry. These coefficients have the same
+central term \(T_n\), so \(T_{n+1}\le(105+2q)T_n<125T_n\).
+The increments of \(r_n\) are positive and strictly decreasing.
+Moving one shot from the larger of two counts to the smaller
+increases their product whenever the counts differ by at least two.
+The optimal counts are balanced.
+
+The exact replay gives
+\[
+ 10A_{167}^2 A_{168}< 9\cdot125^{502},\qquad
+ 10A_{167} A_{168}^2> 9\cdot125^{503}.
+\]
+These inequalities compare the balanced reliability with \(9/10\).
+The 502-copy lower bound also excludes smaller allocations by padding
+one already measured setting and ignoring the added outcomes. It
+applies to state-independent randomization of fixed schedules with
+the same hard budget, because the uniform prior bounds each schedule.
+The count covers the three-setting experiment. Any separately required
+equal-midpoint measurements add to the total.
+
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
