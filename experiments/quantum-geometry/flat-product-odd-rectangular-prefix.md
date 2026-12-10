@@ -156,6 +156,68 @@ left coordinate to the four-row quaternion witness, with new
 orthogonal output coordinates. Its positive spectrum is
 \((3,3,3,3,1,1,1)\).
 
+
+## Quantitative gap for five rows and five columns
+
+With only the real product upper bound, the five-by-five class satisfies
+\[
+ 19\le \sup_C p_5(C)\le 58/3 .
+\]
+For the lower bound, the signed octonion Gram has exact flat real product
+readouts and leading eigenvalues \(5,4,4,4,2\). The upper bound uses
+the [four-parameter skew rank theorem](https://github.com/the-omega-institute/trureturing/blob/b5f0b7041b9b8e4b77f7279b09c43b1bf5caee16/D5/S3/LinearAlgebra/Matrix/SkewFiveRankTwo.lean#L251).
+
+Use the compressed pencil above. Let \(\lambda_1,\ldots,\lambda_5\)
+be its covariance eigenvalues in decreasing order, and let \(Q\)
+be its value at a unit leading eigendirection. Write
+\(\delta=5-\lambda_1=\operatorname{tr}(I-Q^TQ)\). Equip its
+four-dimensional transverse space with orthonormal coordinates.
+For the corresponding pencil \(V(x)\), contraction gives
+\(\|tQ+V(x)\|_{\rm op}^2\le t^2+\|x\|^2\) for every real \(t,x\).
+The odd determinant already gives \(\lambda_2\le4\).
+
+A full real singular value decomposition of \(Q\) gives an
+orthogonal \(O\) such that \(P=O^TQ\) is positive semidefinite
+and \(P\preceq I\). The single left multiplication \(O^T\) applies
+to every slice, preserving all Frobenius inner products. Write
+\(W(x)=O^TV(x)=H(x)+K(x)\), with \(H\) symmetric and \(K\) skew.
+The skew rank theorem gives a unit transverse \(x\) with
+\(\operatorname{rank} K(x)\le2\). Its skew part is a contraction
+because it is the average of \(W(x)\) and \(-W(x)^T\). Hence
+\(\|K(x)\|_{\rm F}^2\le2\).
+
+Fix any unit transverse \(x\) and average the squared vector
+bounds for \(tP+W(x)\) and its transpose. On a unit eigenvector
+\(e_i\) of \(H(x)\) with eigenvalue \(s_i\), put
+\[
+ d_i=1-\|Pe_i\|^2,\qquad p_i=e_i^TPe_i,\qquad k_i=\|K(x)e_i\|^2.
+\]
+The averaged inequality is
+\[
+ d_i t^2-2p_i s_i t+1-s_i^2-k_i\ge0.
+\]
+For \(d_i>0\) evaluate at \(t=p_i s_i/d_i\). For \(d_i=0\) the
+linear coefficient must vanish. Both yield
+\(s_i^2(p_i^2+d_i)\le d_i(1-k_i)\). Since \(P^2\preceq P\),
+\(p_i\ge1-d_i\). In particular
+\[
+ p_i^2+d_i\ge (1-d_i)^2+d_i
+             =3/4+(d_i-1/2)^2 .
+\]
+Summing over the orthonormal eigenvectors gives
+\(\|H(x)\|_{\rm F}^2\le 4\delta/3\), since \(\sum_i d_i=\delta\).
+Apply this estimate to the rank witness. Frobenius orthogonality
+and the transverse Rayleigh quotient give
+\(\lambda_5\le\|V(x)\|_{\rm F}^2\le2+4\delta/3\).
+
+If \(\delta\le1\), the first four eigenvalues sum to at most
+\(5-\delta+12\), giving \(p_5\le19+\delta/3\le58/3\).
+If \(\delta\ge1\), the first four sum to at most \(4(5-\delta)\),
+giving \(p_5\le22-8\delta/3\le58/3\). For an isometric top slice
+this argument gives \(p_5\le19\). The replay checks the signed
+octonion lower bound and the exact scalar identities used for
+the deficit and the crossover at \(\delta=1\).
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-odd-rectangular-prefix.py
 ~~~

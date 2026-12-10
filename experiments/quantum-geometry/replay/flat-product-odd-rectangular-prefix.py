@@ -1,6 +1,7 @@
 """Check exact parity bounds on signed complex and quaternion product Grams."""
 
 from collections import Counter
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 from runpy import run_path
@@ -77,6 +78,26 @@ def check_equality_fixtures():
     check_fixture(5, 3, 9, columns, [3]*4 + [1]*3)
 
 
+def check_five_by_five_gap():
+    columns = {}
+    for i, j in product(range(5), repeat=2):
+        entry = TABLE[i][j]
+        columns[i, j] = ((0, abs(entry)), 1 if entry > 0 else -1)
+    check_fixture(5, 5, 19, columns, [5, 4, 4, 4, 2, 2, 2, 2])
+
+    bound = Fraction(58, 3)
+    half = Fraction(1, 2)
+    # The degree-two identity is determined by these three rational values.
+    for d in (0, half, 1):
+        assert (1-d)**2 + d == Fraction(3, 4) + (d-half)**2
+    # Each affine remainder is determined by two exact values.
+    for delta in (0, 1):
+        assert bound - (19 + Fraction(delta, 3)) == Fraction(1-delta, 3)
+    for delta in (1, 5):
+        assert bound - (22 - Fraction(8*delta, 3)) == Fraction(8*(delta-1), 3)
+    assert 21 - bound == Fraction(5, 3)
+    print("PASS five-by-five octonion lower bound 19 and deficit ceiling 58/3.")
+
 
 if __name__ == "__main__":
     if not __debug__:
@@ -88,3 +109,4 @@ if __name__ == "__main__":
         check_fixture(2, width, 2*width)
     check_equality_fixtures()
     print("PASS exact sharp odd-width spectra for two through four rows, five-row edge cases, and even-width complex spectra")
+    check_five_by_five_gap()
