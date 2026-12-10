@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<95079/5000\). The feasible set is closed
+attained maximum \(19\le M<95069/5000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
@@ -498,9 +498,79 @@ Resolving \(u\) along \(z_0,w\) and the orthogonal component of norm at most
 \]
 Use this rounded-up numerator bound in both transport tests.
 
+### Paired Gram constraints for the 19.0142 cover
+
+Orient the collision coefficient \(u\) so that \(c=\langle w,u\rangle\ge0\).
+With \(b=|\beta|\), the coefficient Gram of \(z_0,w,u\) has determinant
+\(q^2=1-b^2-c^2\). The norm of the component of \(u\) orthogonal to
+\(z_0,w\) is \(q\). On a closed interval \([b_{\rm lo},b_{\rm hi}]\),
+bound \(c\) below by \(c_{\rm lo}=\max(0,A-\sqrt{V_*(X-b_{\rm lo}^2)})\)
+using the outward upper bounds on \(X,V_*\). Then bound \(q^2\) above by
+\(1-b_{\rm lo}^2-c_{\rm lo}^2\). A strictly negative upper bound excludes
+the interval, and zero permits a vanishing orthogonal component.
+
+Contraction gives positive semidefiniteness of the coefficient Gram
+minus the physical Gram of \((Pv,B,Uv)\) and also of \((Pv,B,U^Tv)\).
+The \(w,u\) minor of their average gives
+\[
+(c-M_v)^2\le(1-j^2)(1-D_v),\qquad
+M_v=\langle B,\operatorname{sym}(U)v\rangle .
+\]
+The transverse functional has value \(j^2\) at \(w\), so its restriction
+perpendicular to \(w\) has norm at most \(j\sqrt{R-j^2}\), including at
+\(j=0\). With outward upper bounds \(q_{\rm hi}\) and \(J\), this yields
+\[
+M_v\le cj^2+T,\qquad T=b_{\rm hi}J+q_{\rm hi}\min(R/2,J\sqrt R),
+\qquad
+|v^TUv|\le b_{\rm hi}+\min(\sqrt R,J+q_{\rm hi}\sqrt R).
+\]
+The retained deficit satisfies \(R\le1/16+1/56\) before rounding.
+Even with outward rounding \(J<1\). Dividing the minor by \(1-j^2\)
+and using the positive part gives
+\[
+D_v\le d_{\rm hi}=1-\max(0,c_{\rm lo}k-T/k)^2,\qquad
+k=\sqrt{1-J^2}.
+\]
+Indeed \(c_{\rm lo}x-T/x\) increases for \(x>0\), and
+\(\sqrt{1-j^2}\ge k\). The replay rounds \(k\) and \(c_{\rm lo}k\)
+down, \(T\) and its quotient by the rounded-down \(k\) up, and the
+squared positive part down before subtracting it from one.
+If \(d_{\rm hi}<t\) the interval is excluded. Otherwise the smaller
+squared norm of \(Uv,U^Tv\) is at most \(d_{\rm hi}\) and both norms
+are at most \(\min(1,\sqrt{2d_{\rm hi}-t})\). In the two transport
+tests use this bound for \(L\), \(d_{\rm hi}\) for \(b_{\max}^2\),
+and the displayed diagonal bound and \(c_{\rm lo}\) from the same
+interval. The guards and strict comparisons in the transport tests
+continue to apply.
+
 ## Exact closed-box check
 
-Use \(\eta_*=790/50000\) for the refined third-slice cover and
+The Schur estimate can retain the dependence between the diagonal and
+off-diagonal blocks of the symmetric part \(H\). On the skew support,
+write \(A\) for its diagonal block and \(C\) for the cross block. Set
+\(a=\|A\|_{\rm op}\). The support energy bound gives
+\(\|C\|_{\rm op}^2\le\Delta-a^2\). If \(H\) has a positive eigenvalue
+at least \(\mu\), with \(\mu^2>2\Delta\), eliminating its component
+in the skew support gives a Rayleigh quotient on the complement at
+least \(\mu-(\Delta-a^2)/(\mu-a)\). Set
+\(x=\mu-\sqrt{\mu^2-\Delta}\). The identity
+\(\Delta=2\mu x-x^2\) yields
+\((\Delta-a^2)/(\mu-a)\le2x\) from \((a-x)^2\ge0\).
+Apply the same argument to \(-H\). The resulting lower bound on
+both signed magnitudes is \(2\sqrt{\mu^2-\Delta}-\mu\).
+
+In the common evaluation estimate, the transverse remainder is
+also at most
+\[
+ b j+qj\sqrt{R-j^2}\le\sqrt{R(b^2+q^2R)}.
+\]
+Replace \(j\) before the second radical by \(\sqrt R\) and use
+Cauchy–Schwarz for the pairs \((j,\sqrt{R-j^2})\) and
+\((b,q\sqrt R)\). Use the smaller of this estimate and the previous
+remainder bound. The replay rounds both improvements outward.
+
+Use \(\eta_*=690/50000\) for the paired Gram cover,
+\(\eta_*=790/50000\) for the refined third-slice cover and
 \(\eta_*=795/50000\) for the earlier third-slice cover, on the same
 grid \(N=50000\cdot2^{24}\). The linear and energy exclusions use the
 earlier outer cuts described below. In a surviving outer box, the
@@ -512,7 +582,12 @@ every feasible \(\Delta\). The six leaf labels are unsigned residual,
 first and second signed minors,
 fourth singular value, unprojected transport or \(b_{\max}^2<t\),
 and projected transport. The projected test is attempted before
-unprojected transport.
+unprojected transport. The replay tries rule 6 on a remaining
+\(\Delta\) interval when \(t_{\rm lo}>0\) and the interval width is at
+most \(1/512\). The rule requires closed bisection to exclude the entire
+\(b\) interval from zero to the outward upper bound on \(\sqrt X\).
+The \(b\) cover uses depth four. An unresolved \(b\) child leaves its
+\(\Delta\) interval for further subdivision.
 
 Round all bounds outward with integer square roots and divisions.
 Use a positive lower denominator for each refinement, cap sine
@@ -534,6 +609,11 @@ leaves with the earlier estimates. The refined replay uses 78,532
 outer splits and excludes all 78,533 leaves. It excludes the closed
 threshold \(\eta\ge790/50000\), so attainment gives the strict upper
 bound \(M<95079/5000\), an improvement of \(1/10000\).
+The paired Gram replay uses 60,204 outer splits and excludes all
+60,205 leaves, of which 26,407 use rule 6. It excludes the closed
+threshold \(\eta\ge690/50000\). Since \(19+690/50000=95069/5000\),
+attainment gives \(M<95069/5000\), an improvement of \(1/500\)
+over the 19.0158 endpoint.
 
 ## Earlier exact covers
 
