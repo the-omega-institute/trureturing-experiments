@@ -104,6 +104,8 @@ def check_lower_witness():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run this exact replay with Python assertions enabled.")
     check_projective_class()
     check_block_identities()
     check_rational_gap()
