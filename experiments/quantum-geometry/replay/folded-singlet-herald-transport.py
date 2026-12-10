@@ -12,6 +12,8 @@ BITS = (0, 1)
 FLAGS = tuple(product(BITS, repeat=2))
 ZERO = (0, 0)
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+ALICE_AXES = (Z, X)
+BOB_AXES = ((Q(4, 5), 0, Q(3, 5)), (Q(-3, 5), 0, Q(4, 5)))
 
 
 def multiply(a, b):
@@ -121,11 +123,10 @@ def rotate(q, vector):
     return tuple(Q(x, dot(q, q)) for x in result[1:])
 
 
-def score(q):
-    b0 = tuple(Q(3*z + 4*x, 5) for z, x in zip(Z, X, strict=True))
-    b1 = tuple(Q(4*z - 3*x, 5) for z, x in zip(Z, X, strict=True))
-    r0, r1 = rotate(q, b0), rotate(q, b1)
-    return -dot(Z, r0) - dot(Z, r1) - dot(X, r0) + dot(X, r1)
+def score(q, alice=ALICE_AXES, bob=BOB_AXES):
+    a0, a1 = alice
+    r0, r1 = (rotate(q, axis) for axis in bob)
+    return -dot(a0, r0) - dot(a0, r1) - dot(a1, r0) + dot(a1, r1)
 
 
 def check_transport():
@@ -181,9 +182,58 @@ def check_schedule():
     print("PASS causal slack 1/16, return slack 3/16, and cross-wing spacelike slack 13/16")
 
 
+def check_joint_tolerance():
+    raw = (9, 0, 1, 0)
+    folded = tuple(Q(entry, dot(raw, raw)) for entry in quaternion_product(raw, raw))
+    assert folded == (Q(40, 41), 0, Q(9, 41), 0)
+    cap = Q(1, 4)
+    assert abs(folded[2] / folded[0]) <= cap
+    nominal_floor = Q(2, 5) * (7*(1-cap**2) - 2*cap) / (1+cap**2)
+    assert nominal_floor == Q(194, 85)
+
+    rotations = ((50, 0, 1, 0), (50, 0, -1, 0), (50, 1, 0, 0), (50, 0, 0, 1))
+    nominal = ALICE_AXES + BOB_AXES
+    axes = tuple(rotate(rotor, axis) for rotor, axis in zip(rotations, nominal, strict=True))
+    assert all(dot(axis, axis) == 1 for axis in axes)
+    chord_squared = tuple(sum((x-y)**2 for x, y in zip(axis, original, strict=True))
+                          for axis, original in zip(axes, nominal, strict=True))
+    assert chord_squared == (Q(4, 2501), Q(4, 2501), Q(36, 62525), Q(36, 62525))
+    chord_cap = Q(1, 25)
+    assert all(0 < length <= chord_cap**2 for length in chord_squared)
+    alice_sum = bob_sum = 2 * chord_cap
+    analyzer_loss = Q(3, 2) * (alice_sum + bob_sum) + alice_sum * bob_sum
+    assert Q(3, 2)**2 > 2 and analyzer_loss == Q(154, 625)
+
+    source_scale = alice_scale = bob_scale = Q(1, 2)
+    source_error = alice_error = bob_error = Q(1, 1000)
+    local_loss = ((1+alice_error)*(1+bob_error)*source_error
+                  + Q(4, 5)*(alice_error+bob_error) + alice_error*bob_error)
+    trace_bound = source_scale * alice_scale * bob_scale * local_loss
+    reference_mass = source_scale * alice_scale * bob_scale * Q(16, 25)
+    assert 0 < trace_bound < reference_mass == Q(2, 25)
+    guarantee = nominal_floor - analyzer_loss - 8 * trace_bound / reference_mass
+    assert guarantee == Q(2724644983, 1360000000) > 2
+
+    # Each local reset channel adds its own scaled success probability.
+    eps_a, eps_b = alice_scale * alice_error, bob_scale * bob_error
+    assert alice_scale + eps_a < 1 and bob_scale + eps_b < 1
+    source_mass = (1-source_error) * source_scale
+    good = (1-source_error) * reference_mass
+    reset = source_mass * (Q(4, 5)*(alice_scale*eps_b + bob_scale*eps_a) + eps_a*eps_b)
+    mass = good + reset
+    assert mass == Q(640959399, 8000000000) > reference_mass - trace_bound
+    alice_mass = source_mass * (Q(4, 5)*alice_scale + eps_a)
+    assert alice_mass == Q(800199, 4000000) and mass / alice_mass == Q(801, 2000)
+    reference_score = -score(folded, axes[:2], axes[2:])
+    actual_score = good * reference_score / mass
+    assert actual_score == Q(5284067713792000, 2248738080395427) > guarantee
+    print(f"PASS joint herald and analyzer errors, accepted score >= {guarantee} > 2")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     check_herald()
     check_transport()
     check_schedule()
+    check_joint_tolerance()

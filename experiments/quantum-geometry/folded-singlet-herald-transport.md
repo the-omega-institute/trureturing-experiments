@@ -60,6 +60,86 @@ For a projective rotation angle $\theta$, take $w/\sqrt N=\cos(\theta/2)$ and $y
 
 A product of endpoint frame changes telescopes on every closed path. As an example of a specified edge law, send each unit Bloch vector $a$ to a nonantipodal $b$ by the shortest rotor represented by $(1+a\cdot b,a\times b)$. On a triangle based at $a$ the projective product is $(S_0,D_0a)$ with $S_0=1+a\cdot b+b\cdot c+c\cdot a$ and $D_0=a\cdot(b\times c)$. This gives a computable relative transport in the supplied gate model. The folded substrate still needs a common source control, regional readout embeddings, and an actual edge law on their retained qubits. [Canonical Cayley rotation](https://github.com/the-omega-institute/trureturing/blob/c477af399162a1551c3ca7e7eae42fe091b4a5b7/D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.lean)
 
+
+## Joint tolerance for herald and analyzer errors
+
+Keep the fixed circuit with two local corrected success maps \(H_A,H_B\)
+and the same-trial joint acceptance rule. The normalized reference source
+\(\rho\) has local success probabilities \(4/5\) and joint success \(16/25\).
+Allow a subnormalized reference \(W_0=t\rho\) and scaled maps
+\(D_A^0=s_AH_A,D_B^0=s_BH_B\), with \(t,s_A,s_B>0\) at most one. The joint
+reference success mass is \(p_0=(16/25)ts_As_B\).
+
+Let the actual source \(W\) satisfy \(\|W-W_0\|_1\le t\delta\).
+The actual maps are completely positive and trace-nonincreasing, with
+\(\|D_X-D_X^0\|_\diamond\le s_X\eta_X\) for \(X=A,B\). The diamond norm
+bounds the error when the other register is retained. Both systems use
+the same flag-preserving unitary transport in matched frames and a common
+upstream accepted population for all four setting pairs. If the maps
+depend on a record, the bounds apply to its blocks before summing those
+blocks and conditioning.
+
+A telescoping comparison of the joint success states gives the trace-norm
+distance bound \(ts_As_B L\), where
+$$
+ L=(1+\eta_A)(1+\eta_B)\delta
+   +\frac45(\eta_A+\eta_B)+\eta_A\eta_B .
+$$
+The source difference passes through the two actual maps with norms at
+most \(s_X(1+\eta_X)\). On \(W_0\), the first map difference retains the
+other wing's actual success trace at most \(ts_B(4/5+\eta_B)\).
+The other difference retains the reference trace \(ts_A(4/5)\).
+The same unitary transport preserves the trace norm.
+
+If the two unnormalized outcome laws have \(\ell^1\) distance at most \(D\),
+the total variation between the two laws completed with an erasure
+outcome is at most \(D\), including the difference of their success masses.
+For positive actual mass \(p\), the conditional total variation is at most
+\(D/\max(p,p_0)\le D/p_0\), by adding and subtracting the smaller successful
+law with the larger denominator. In this comparison \(D\le ts_As_BL\).
+Each binary correlator changes by at most twice that total variation.
+The actual accepted law uses \(p\) exactly once. In a sequential run the
+joint mass is the source mass times \(P(A)P(B\mid A)\).
+
+If the relative Cayley norm is at most \(\kappa<1/3\), the nominal oriented
+score \(-S\) is at least
+\[
+ m(\kappa)=\frac25\,\frac{7(1-\kappa^2)-2\kappa}{1+\kappa^2}.
+\]
+Let \(d_A,d_B\) be the sums of the two analyzer chord errors on each wing.
+Changing the axes lowers the bound by at most
+\[
+ L_{\rm axes}=\min\!\bigl(2(d_A+d_B),\sqrt2(d_A+d_B)+d_Ad_B\bigr).
+\]
+The first bound expands one correlator at a time using unit axes. For the
+second, the linear terms use the sums and differences of the nominal
+orthogonal axes, which have length \(\sqrt2\). The terms bilinear in the
+axis changes are bounded by \(d_Ad_B\). Thus, whenever \(ts_As_B L<p_0\),
+the actual oriented accepted score is at least
+\[
+ m(\kappa)-L_{\rm axes}-\frac{25}{2}L .
+\]
+The right-hand side exceeding two gives a sufficient joint tolerance.
+
+For an exact example, square the normalized quaternion ray \((9,0,1,0)\)
+on one wing and use the identity on the other. The relative normalized
+quaternion is \((40,0,9,0)/41\), inside \(\kappa=1/4\).
+Rotate the four nominal axes by the rays \((50,0,1,0)\), \((50,0,-1,0)\),
+\((50,1,0,0)\), and \((50,0,0,1)\) in the order \(a_0,a_1,b_0,b_1\).
+Each chord error is less than \(1/25\). Take \(t=s_A=s_B=1/2\) and
+\(\delta=\eta_A=\eta_B=1/1000\). Using \(\sqrt2<3/2\), the bound is
+\(2724644983/1360000000>2\).
+
+The example is realized by \(W=(1-\delta)W_0\) and local maps
+\(D_X=s_X H_X+s_X\eta_X J\), where \(J\) traces its input and returns
+\(I_2/2\) with a plus success flag. Both are trace-nonincreasing since the
+sum of their local success effects is bounded by \(s_X(1+\eta_X)I\).
+The mixed reset terms have zero Pauli correlators and add to the actual
+success mass. The replay checks that this mass is
+\(640959399/8000000000\) and that the exact conditional score exceeds the
+uniform bound. These are finite-model calculations with the prescribed
+source, certified local operations, transported qubits, and timing.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
 ~~~
