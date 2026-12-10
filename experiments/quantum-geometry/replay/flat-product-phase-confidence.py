@@ -347,6 +347,26 @@ def check_switch_orbit_identification():
     print("All 16 shift-orbit laws verified, with exactly three optimal triples of extra settings.")
 
 
+def check_three_setting_minimax_threshold():
+    # Integer coefficients for the positive-edge score walk, centred at n.
+    coefficients = [1]
+    reliabilities = {}
+    for n in range(1, 169):
+        next_coefficients = [0] * (2*n + 1)
+        for j, weight in enumerate(coefficients):
+            next_coefficients[j] += 6 * weight
+            next_coefficients[j+1] += 105 * weight
+            next_coefficients[j+2] += 14 * weight
+        coefficients = next_coefficients
+        assert sum(coefficients) == 125**n
+        if n in (167, 168):
+            reliabilities[n] = sum(coefficients[n+1:]) - sum(coefficients[:n])
+    a167, a168 = (reliabilities[n] for n in (167, 168))
+    assert 10 * a167**2 * a168 < 9 * 125**502
+    assert 10 * a167 * a168**2 > 9 * 125**503
+    print("Three-setting worst-state error crosses 1/20 strictly between 502 and 503 copies.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -356,3 +376,4 @@ if __name__ == "__main__":
     check_fixture_copy_counts()
     check_fixed_witness()
     check_switch_orbit_identification()
+    check_three_setting_minimax_threshold()
