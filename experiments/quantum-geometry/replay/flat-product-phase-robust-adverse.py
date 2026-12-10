@@ -110,7 +110,7 @@ def transfer(units, a, b, U=10**8):
     hb = [br[i]*bh[N-i] for i in range(N+1)]
     numcut = ha[a]*hb[b]
     k = F(numcut,ah[N]*bh[N])
-    p0 = p1 = 0
+    p0 = p1 = tie0 = 0
     mass0 = mass1 = 0
     for i in range(N+1):
         for j in range(N-i+1):
@@ -118,15 +118,18 @@ def transfer(units, a, b, U=10**8):
             m0,m1 = c*ah[i]*bh[j],c*ar[i]*br[j]
             mass0 += m0
             mass1 += m1
-            if ha[i]*hb[j] > numcut:
+            ratio_num = ha[i]*hb[j]
+            if ratio_num > numcut:
                 p0 += m0
                 p1 += m1
+            elif ratio_num == numcut:
+                tie0 += m0
     assert mass0 == mass1 == U**N
     p0,p1 = F(p0,U**N),F(p1,U**N)
-    return p1+k*(TARGET-p0), p0, k
+    return p1+k*(TARGET-p0), p0, k, F(tie0,U**N)
 
 # Exact 54.74 ppm witness, reusing the checked 56 ppm censored Bellman row.
-bound, p0, cutoff = transfer(5474,27,19)
+bound, _, cutoff, _ = transfer(5474,27,19)
 assert F(500122611044,10**13) < bound < F(500122611045,10**13)
 assert F(2586,10**11) < lower-bound < F(2587,10**11)
 assert (lower-bound)/cutoff > F(2585,10**11)
@@ -200,7 +203,7 @@ grouped = F(sum(FEES)+shared_root+singleton_root, GRID)
 assert grouped == F(69330584169,8000000000000000)
 new_lower = CENSORED-grouped
 assert new_lower == F(204852353082702347,4096000000000000000)
-new_bound, _, new_cutoff = transfer(NEW_RADIUS_NUM, 27, 19, TRANSFER_DEN)
+new_bound, _, new_cutoff, _ = transfer(NEW_RADIUS_NUM, 27, 19, TRANSFER_DEN)
 new_margin = (new_lower-new_bound)/new_cutoff
 assert F(717057,10**15) < new_margin < F(717058,10**15)
 print('grouped_charge', grouped)
@@ -208,14 +211,17 @@ print('grouped_risk_lower_56', new_lower)
 print('risk_margin_54_6866 floor_1e15', new_margin*10**15//1,
       sha256(str(new_margin).encode()).hexdigest())
 
-# Audit the raw physical label model for the reference and both targets.
+# Audit the raw physical label model for the reference and target trials.
+sharp_trials = ((544170, '54_4170', 729818), (544169, '54_4169', -243199))
+prior_radii = (F(5474,10**8), F(56,10**6), F(NEW_RADIUS_NUM,TRANSFER_DEN))
+sharp_radii = tuple(F(units,TRANSFER_DEN) for units, _, _ in sharp_trials)
 edges = ((1,2),(0,3),(1,3),(0,2),(2,3),(0,1))
 active = {(4,0):(0,1),(2,3):(2,),(1,2):(3,),(0,1):(4,),(3,4):(5,)}
 def ports(mid):
     pairs = [(tuple(sorted(((mid-r)%5,(mid+r)%5))),d) for r,d in product((1,2),(-1,1))]
     return [((mid,),0)] + pairs
 
-count = 0
+counts = Counter()
 for i,j in product(range(5),repeat=2):
     rows = []
     for (p,u),(q,v) in product(ports(i),ports(j)):
@@ -229,16 +235,36 @@ for i,j in product(range(5),repeat=2):
         signs = (x,y,x*c,y*c,c,z)
         nominal = [F(5+2*s*signs[e],125) if e>=0 else F(1,25) for e,s in rows]
         assert sum(nominal) == 1
-        for m in (F(5474,10**8),F(56,10**6),F(NEW_RADIUS_NUM,TRANSFER_DEN)):
+        for m in prior_radii + sharp_radii:
             keep = 1-m*125/(4*k) if k else F(1)
+            assert 0 <= keep <= 1
             actual = [keep*r+(1-keep)/25 for r in nominal]
-            assert sum(actual) == 1
+            assert sum(actual) == 1 and all(r > 0 for r in actual)
             assert sum(abs(r-t) for r,t in zip(nominal,actual))/2 == (m if k else 0)
             for e in active.get((i,j),()):
                 assert sum(r for r,(ee,_) in zip(actual,rows) if e==ee) == F(20,125)
                 for score in (-1,1):
                     prob = (5+2*keep*score*signs[e])/125
                     assert sum(1 for r,es in zip(actual,rows) if es==(e,score) and r==prob) == 2
-            count += 1
-assert count == 1200
+            counts[m] += 1
+assert all(counts[m] == 400 for m in prior_radii + sharp_radii)
 print('1200 exact physical setting, fixture, radius rows')
+print('800 additional exact physical setting, fixture, radius rows')
+
+# Each exact hit weight dominates its grid weight. At most 74/(25*grid)
+# is moved to stay, whose exact mass is at least 17/25.
+beta = F(17*grid,17*grid+74)
+rounded_lower = beta**N * F(grid-row["initial"]-(N+1),2*grid)
+sharp_censored = F(50024071685689369,10**18)
+assert sharp_censored < rounded_lower < sharp_censored + F(1,10**18)
+sharp_lower = sharp_censored-grouped
+assert sharp_lower == F(12503851340667061,250000000000000000)
+print('multiplicative_censored_risk_lower_56', sharp_censored)
+print('multiplicative_grouped_risk_lower_56', sharp_lower)
+for units, label, floor in sharp_trials:
+    bound, tail, cutoff, tie = transfer(units, 27, 19, TRANSFER_DEN)
+    assert tail < TARGET < tail+tie
+    margin = (sharp_lower-bound)/cutoff
+    assert F(floor,10**15) < margin < F(floor+1,10**15)
+    print(f'risk_margin_{label} floor_1e15', margin*10**15//1,
+          sha256(str(margin).encode()).hexdigest())
