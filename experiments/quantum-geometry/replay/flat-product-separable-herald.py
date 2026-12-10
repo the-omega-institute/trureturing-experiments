@@ -527,6 +527,7 @@ def check_tight_perturbation(branches, combined):
     witness_delta = Q(1, 1000)
     kernels = []
     pooled_acceptance = pooled_singlet = Q(0)
+    readouts = []
     singlet = (0, 1, -1, 0)
     for sign, columns in zip((1, -1), branches, strict=True):
         partner = tuple(octonion_conjugate(v) for v in columns)
@@ -607,6 +608,8 @@ def check_tight_perturbation(branches, combined):
         assert singlet_mass == (4 + 8*witness_delta)/225
         pooled_acceptance += acceptance
         pooled_singlet += singlet_mass
+        readouts.append(calibrated_readout(sign, columns, partner, bob_reset,
+                                           effect_trace[0], witness_delta))
 
     # F_+ + F_- has these eigenvalues along the shared support line,
     # its conjugate, and e2, e3, e4, respectively.
@@ -658,9 +661,95 @@ def check_tight_perturbation(branches, combined):
           f" accepted_fidelity={witness_fidelity}")
 
 
+    analyzer_pass, analyzer_fail, born_accept = map(sum, zip(*readouts, strict=True))
+    accepted = analyzer_pass + analyzer_fail
+    assert 0 < analyzer_pass < accepted == born_accept
+    assert accepted != 2*(Q(13, 90) + 3*witness_delta/5)
+    branch_fractions = [passed/born for passed, _, born in readouts]
+    pooled_fraction = analyzer_pass/accepted
+    assert readouts[0][2] != readouts[1][2]
+    assert min(branch_fractions) < pooled_fraction < max(branch_fractions)
+    assert pooled_fraction != sum(branch_fractions)/2
+    assert pooled_fraction > Q(9879, 10000)
+    print(f"PASS calibrated two-sign readout p={accepted} equals pooled analyzer pass plus fail")
+
+
+def calibrated_readout(sign, columns, partner, bob_reset, reference_accept, delta):
+    # Adjoint columns for Alice diag(1,z) and Bob k diag(1,conj(z)).
+    t = Q(1, 50000 if sign == 1 else 100000)
+    z = ((1-t**2)/(1+t**2), 2*t/(1+t**2))
+    k = 1-t
+    eta = Q(1, 10000)
+    assert mul(z, conj(z)) == ONE
+    # |z-1| <= 2t and ||k diag(1,conj(z))-I|| <= 3t.
+    assert (z[0]-1)**2 + z[1]**2 <= (2*t)**2
+    assert (k*z[0]-1)**2 + (k*z[1])**2 <= (3*t)**2
+    assert 3*t <= eta
+    alice = (columns[0], [mul(conj(z), value) for value in columns[1]])
+    bob = ([scale(k, value) for value in partner[0]],
+           [mul(scale(k, z), value) for value in partner[1]])
+    support = branch_gram(alice, bob)
+    # The kernel resets to |0> and Bob's phase preserves its diagonal state.
+    assert bob_reset[0][1] == bob_reset[1][0] == ZERO
+    acceptance = Q(8, 25)*trace(support) + delta*k**2*trace(bob_reset)
+    singlet = (Q(4, 25)*(support[1][1][0] + support[2][2][0] - 2*support[1][2][0])
+               + delta*k**2*bob_reset[1][1][0]/2)
+    assert singlet == k**2*(Q(4, 225)*z[0]**2 + Q(8, 225)*delta)
+    # Bob's output unitary cancels in T†T, leaving k² D.
+    born_accept = k**2*reference_accept
+    assert acceptance == born_accept == k**2*Q(1013, 56250)
+    analyzer_pass = (1-eta)*singlet
+    analyzer_fail = (acceptance-singlet) + eta*singlet
+    assert analyzer_fail > 0
+
+    # Alice's nominal output Z also preserves the herald and flips the Bell line.
+    flipped = branch_gram((columns[0], [scale(-1, value) for value in columns[1]]), partner)
+    assert Q(8, 25)*trace(flipped) == Q(4, 225)
+    assert flipped[1][1][0] + flipped[2][2][0] - 2*flipped[1][2][0] == 0
+    return analyzer_pass, analyzer_fail, born_accept
+
+
+def check_map_analyzer_tolerances():
+    tolerance = Q(1, 10000)
+    shift = (Q(29, 200) + Q(79, 200))*tolerance
+    assert shift == Q(27, 500000)
+    for delta, rank_two, nonsinglet_amplitude, target, expected in (
+        (Q(1, 1000), False, Q(727, 50000), Q(9879, 10000),
+         (Q(87299, 2500000), Q(814309, 22500000), Q(21925209279031, 22193659690000))),
+        (Q(1, 100), True, Q(1243, 100000), Q(99, 100),
+         (Q(7429, 250000), Q(93139, 2250000), Q(39024815451707, 39418382930000))),
+    ):
+        effect_change = Q(13, 45)*delta
+        first_sign_upper = Q(13, 90) + delta
+        assert Q(4, 225) + effect_change <= Q(29, 200)**2
+        assert first_sign_upper <= Q(79, 200)**2
+        if rank_two:
+            gap = Q(2, 9) - delta
+            assert gap > 0
+            kernel_loss = Q(21, 225)*2*delta**2/gap
+        else:
+            assert Q(44, 225)*delta < Q(7, 500)**2
+            assert Q(13, 50) < Q(51, 100)**2
+            kernel_loss = (Q(7, 500) + Q(51, 100)*delta)**2
+        assert Q(299, 450)*delta**2 + kernel_loss < nonsinglet_amplitude**2
+        amplitude = Q(2, 15) - Q(5, 6)*delta - shift
+        assert amplitude > 0
+        singlet_lower = 2*amplitude**2
+        nonsinglet_upper = 2*(nonsinglet_amplitude + shift)**2
+        fraction_lower = singlet_lower/(singlet_lower + nonsinglet_upper) - tolerance
+        acceptance_change = 2*(effect_change + first_sign_upper*2*tolerance)
+        p_min, p_max = Q(8, 225)-acceptance_change, Q(8, 225)+acceptance_change
+        assert 0 < p_min <= p_max <= 1
+        assert (p_min, p_max, fraction_lower) == expected
+        assert fraction_lower > target
+        print(f"PASS calibrated endpoints delta={delta} rank_two_required={rank_two}"
+              f" p=[{p_min},{p_max}] analyzer_fraction>={fraction_lower} > {target}")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     main()
     check_receiver_held_first_effect()
     check_mixed_public_first_effect()
+    check_map_analyzer_tolerances()

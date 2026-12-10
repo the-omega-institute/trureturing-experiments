@@ -536,6 +536,113 @@ fidelity is \(1002/1013<99/100\). The witness loss
 uniform rank-free upper bound \(W_{\rm free}/(L+W_{\rm free})
 =11\delta+O(\delta^{3/2})\).
 
+## Calibrated accepting maps and singlet analyzer
+
+Keep the fixed source, effect budget, and public sign feed-forward above.
+Write \(V_s\) for the isometry with the fixed decoder's Kraus labels in
+an environment and \(B=B_s^\dagger\) for the nominal Bob map on sign \(s\).
+Let \(W_s=V'_s S_s\) be Alice's actual accepting dilation, where
+\(W_s^\dagger W_s=F_s\) and \(V'_s\) is isometric on
+\(\operatorname{ran}F_s\). Let \(T_s\) be Bob's actual accepting
+contraction. The two maps act as \(W_s\otimes T_s\) on this sign.
+Compare in the physical qubit bases and aligned environment embeddings,
+padding the nominal maps when necessary. The map tolerances are induced
+Euclidean operator norms
+\[
+ \|(V'_s-V_s)|_{\operatorname{ran}F_s}\|_{\rm op}\le a_s,\qquad
+ \|T_s-B\|_{\rm op}\le b_s .
+\]
+The first bound measures the change of Alice's decoder on the accepted
+support. A rotation of the unobserved Kraus labels can change these
+matrix distances while preserving the CP maps. Calibration of the input
+effects alone gives neither map bound.
+For instance, multiplying Alice's output by \(Z=\operatorname{diag}(1,-1)\)
+preserves all sign, accept, and abort probabilities for every input.
+At nominal effects and with nominal Bob, both signs then give the
+orthogonal Bell state and the pooled acceptance is still \(8/225\).
+
+Let \(D'_s=T_s^\dagger T_s\) and let \(\sigma'_s\) be the accepted
+two-qubit output after tracing out the environments. Write
+\(\sigma'=\sum_s\sigma'_s\), \(p'=\operatorname{tr}\sigma'\) and
+\(f'=\operatorname{tr}(P_-\sigma')\). The final analyzer is a
+two-outcome measurement after heralding with effect \(0\preceq M\preceq I\)
+and \(\|M-P_-\|_{\rm op}\le\eta\). Its positive outcome has mass
+\(m'=\operatorname{tr}(M\sigma')\) per original input. For \(p'>0\),
+its conditional probability is \(m'/p'\). The counts are
+\[
+ \frac{N_{\rm accept,\ analyzer+}}{
+       N_{\rm accept,\ analyzer+}+N_{\rm accept,\ analyzer-}},
+\]
+with both signs pooled after Bob's matching accept decision. Every
+accepted trial enters one of these two counts, including no-clicks
+assigned to the negative outcome. Selecting on a separate readout flag
+changes the conditioning event. For finite data this ratio is an
+empirical fraction. The bounds below concern its underlying conditional
+probability.
+
+For the effect-\(F_s\) reference using \(V_s\) and \(B\), set
+\(p_s^F=\operatorname{tr}[(F_s\otimes D_s)\rho]\) and
+\(q_s=\operatorname{tr}(F_s)/5\). Operator order and the maximally mixed
+marginals give
+\[
+ \begin{aligned}
+ p'_s&=\operatorname{tr}[(F_s\otimes D'_s)\rho],\\
+ |p_s^F-4/225|&\le(13/45)\delta,\qquad q_s\le13/90+\delta,\\
+ |p'_s-p_s^F|&\le q_s\min(1,2b_s).
+ \end{aligned}
+\]
+Here \(\operatorname{tr}D_s=13/9\), and the difference of Bob's input
+effects has norm at most \(2b_s\) by expanding the difference of the
+two products. The bound by \(1\) follows because both are effects.
+
+On a unit purification, expand
+\(W_s\otimes T_s-V_s S_s\otimes B
+=(V'_s-V_s)S_s\otimes B+W_s\otimes(T_s-B)\).
+The two terms have norms at most \(a_s\sqrt{p_s^F}\) and \(b_s\sqrt{q_s}\)
+on that vector, by operator order. Thus the purified output changes by
+at most \(d_s=a_s\sqrt{p_s^F}+b_s\sqrt{q_s}\).
+A direct dilation bound \(\|W_s-V_s S_s\|_{\rm op}\le\gamma_s\) also
+permits \(\gamma_s\sqrt{13/45}\) as the first term in \(d_s\).
+For representation-independent calibration, diamond-norm bounds
+\(\epsilon_{A,s},\epsilon_{B,s}\) on the differences of the subnormalized
+accepting CP maps from their respective references instead give a
+branch trace-norm error at most \((13/45)\epsilon_{A,s}+q_s\epsilon_{B,s}\).
+This follows by expanding the difference of the two product maps
+and using the input trace of each term. The table uses the dilation bounds.
+
+Project the two purified outputs onto the singlet and its complement.
+The reference bounds \(L,W\) above and the triangle inequalities give
+\(f'\ge\ell=\sum_s[\sqrt L-d_s]_+^2\) and
+\(p'-f'\le u=\sum_s(\sqrt W+d_s)^2\), where \([x]_+=\max(0,x)\).
+For \(p'>0\) this gives \(f'/p'\ge\ell/(\ell+u)\), with a lower bound
+of zero when \(\ell=0\). Operator order gives
+\(|m'-f'|\le\eta p'\), so \(m'/p'\ge\max(0,\ell/(\ell+u)-\eta)\)
+with the same convention. An acceptance upper bound \(p'\le P_{\max}\)
+also gives \(m'\ge[\ell-\eta P_{\max}]_+\) per original input.
+A perfect singlet with \(M=(1-\eta)P_-\) attains the linear analyzer loss. If \(M\) is a rank-one projector and
+\(0\le\eta\le1\), projecting the singlet and its complement onto the
+analyzer line instead gives
+\[
+ m'/p'\ \ge\ [\sqrt{1-\eta^2}\sqrt r-\eta\sqrt{1-r}]_+^2,\qquad r=f'/p'.
+\]
+The coefficients bound the overlap with the singlet and the norm of
+\(M(I-P_-)\), respectively. The lower bound is increasing in \(r\).
+
+For \(a_s,b_s,\eta\le1/10000\) on both signs, the upper bounds
+\(\sqrt{p_s^F}\le29/200\) and \(\sqrt{q_s}\le79/200\) throughout the
+two intervals give \(d_s\le27/500000\). Over each interval \(\sqrt L\)
+decreases and \(W\) increases. Rational upper bounds on \(\sqrt W\)
+at the two endpoints are \(727/50000\) and \(1243/100000\), respectively.
+
+| Alice effect tolerance | Pooled acceptance \(p'\) interval | Lower bound on \(m'/p'\) | Strict floor |
+|---|---:|---:|---:|
+| \(\delta\le 1/1000\), arbitrary ranks | \([87299/2500000,814309/22500000]\) | \(21925209279031/22193659690000\) | \(9879/10000\) |
+| \(\delta\le 1/100\), both \(F_s\) rank two | \([7429/250000,93139/2250000]\) | \(39024815451707/39418382930000\) | \(99/100\) |
+
+The rank-five witness above belongs to the arbitrary-rank uncertainty
+set with exact maps and analyzer. Its fraction \(1002/1013\) still
+rules out a uniform \(99/100\) floor in that set.
+
 ## Exact replay
 
 ~~~sh
@@ -547,3 +654,6 @@ both failure-effect decompositions, the rank-two leakage constants,
 and the numerical upper brackets. For the perturbation bounds it
 checks the conditional marginals, rational endpoints, and the
 rank-five witness with the pooled acceptance denominator.
+It also checks the simultaneous calibration endpoints and pools both
+analyzer outcomes in an exact two-sign fixture with unequal branch
+acceptance probabilities.
