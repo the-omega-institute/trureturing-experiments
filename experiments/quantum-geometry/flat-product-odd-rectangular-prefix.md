@@ -156,6 +156,156 @@ left coordinate to the four-row quaternion witness, with new
 orthogonal output coordinates. Its positive spectrum is
 \((3,3,3,3,1,1,1)\).
 
+
+## Quantitative gap for five rows and five columns
+
+With only the real product upper bound, the five-by-five class satisfies
+\[
+ 19\le \sup_C p_5(C)\le 58/3 .
+\]
+For the lower bound, the signed octonion Gram has exact flat real product
+readouts and leading eigenvalues \(5,4,4,4,2\). The upper bound uses
+the [four-parameter skew rank theorem](https://github.com/the-omega-institute/trureturing/blob/b5f0b7041b9b8e4b77f7279b09c43b1bf5caee16/D5/S3/LinearAlgebra/Matrix/SkewFiveRankTwo.lean#L251).
+
+Use the compressed pencil above. Let \(\lambda_1,\ldots,\lambda_5\)
+be its covariance eigenvalues in decreasing order, and let \(Q\)
+be its value at a unit leading eigendirection. Write
+\(\delta=5-\lambda_1=\operatorname{tr}(I-Q^TQ)\). Equip its
+four-dimensional transverse space with orthonormal coordinates.
+For the corresponding pencil \(V(x)\), contraction gives
+\(\|tQ+V(x)\|_{\rm op}^2\le t^2+\|x\|^2\) for every real \(t,x\).
+The odd determinant already gives \(\lambda_2\le4\).
+
+A full real singular value decomposition of \(Q\) gives an
+orthogonal \(O\) such that \(P=O^TQ\) is positive semidefinite
+and \(P\preceq I\). The single left multiplication \(O^T\) applies
+to every slice, preserving all Frobenius inner products. Write
+\(W(x)=O^TV(x)=H(x)+K(x)\), with \(H\) symmetric and \(K\) skew.
+The skew rank theorem gives a unit transverse \(x\) with
+\(\operatorname{rank} K(x)\le2\). Its skew part is a contraction
+because it is the average of \(W(x)\) and \(-W(x)^T\). Hence
+\(\|K(x)\|_{\rm F}^2\le2\).
+
+Fix any unit transverse \(x\) and average the squared vector
+bounds for \(tP+W(x)\) and its transpose. On a unit eigenvector
+\(e_i\) of \(H(x)\) with eigenvalue \(s_i\), put
+\[
+ d_i=1-\|Pe_i\|^2,\qquad p_i=e_i^TPe_i,\qquad k_i=\|K(x)e_i\|^2.
+\]
+The averaged inequality is
+\[
+ d_i t^2-2p_i s_i t+1-s_i^2-k_i\ge0.
+\]
+For \(d_i>0\) evaluate at \(t=p_i s_i/d_i\). For \(d_i=0\) the
+linear coefficient must vanish. Both yield
+\(s_i^2(p_i^2+d_i)\le d_i(1-k_i)\). Since \(P^2\preceq P\),
+\(p_i\ge1-d_i\). In particular
+\[
+ p_i^2+d_i\ge (1-d_i)^2+d_i
+             =3/4+(d_i-1/2)^2 .
+\]
+Summing over the orthonormal eigenvectors gives
+\(\|H(x)\|_{\rm F}^2\le 4\delta/3\), since \(\sum_i d_i=\delta\).
+Apply this estimate to the rank witness. Frobenius orthogonality
+and the transverse Rayleigh quotient give
+\(\lambda_5\le\|V(x)\|_{\rm F}^2\le2+4\delta/3\).
+
+If \(\delta\le1\), the first four eigenvalues sum to at most
+\(5-\delta+12\), giving \(p_5\le19+\delta/3\le58/3\).
+If \(\delta\ge1\), the first four sum to at most \(4(5-\delta)\),
+giving \(p_5\le22-8\delta/3\le58/3\). For an isometric top slice
+this argument gives \(p_5\le19\). The replay checks the signed
+octonion lower bound and the exact scalar identities used for
+the deficit and the crossover at \(\delta=1\).
+
+
+## Tighter five-by-five bound from positive semidefinite completion
+
+The same model satisfies \(p_5\le305/16\), and \(p_5\le19\) if the
+largest eigenvalue of the *original Gram* is at least four. The
+octonion Gram attains 19 in that subclass.
+
+For this estimate let the parameter \(z\) range over the leading
+five-dimensional eigenspace of \(C\). Set \(F=C^{1/2}\) and define
+\(u^TA(z)v=z^TF(u\otimes v)\). Cauchy–Schwarz and the product upper
+bound give \(\|A(z)\|_{\rm op}\le\|z\|\). In an orthonormal Gram
+eigenframe the parameter covariance is diagonal with the five
+leading eigenvalues of \(C\), since the coefficient Gram is
+\(FF^T=C\). Apply the odd determinant and the skew rank argument
+to this pencil.
+
+Use a fixed pair of orthogonal changes on every slice to diagonalize
+the leading slice by singular value decomposition. In the preceding
+notation \(P=\operatorname{diag}(p_i)\), with \(0\le p_i\le1\).
+Use \(W=H+K\) for the same rank witness with \(\|K\|_{\rm F}^2\le2\).
+The symmetric part of \(aP+bW\) has norm at most \(\sqrt{a^2+b^2}\).
+At \(a=1-t^2,\ b=-2t\) this gives
+\[
+ X+2tH+t^2Y\succeq0\qquad(X=I-P,\ Y=I+P).
+\]
+
+There is a cross block \(Z\) with symmetric part \(H\) such that
+\(\begin{pmatrix}X&Z\\Z^T&Y\end{pmatrix}\succeq0\).
+For a proof, project the cone of positive semidefinite block matrices
+onto their two diagonal blocks and the symmetric part of the cross
+block. The image is closed because bounded diagonal traces bound
+the Frobenius norms of the original positive semidefinite matrices.
+The dual under the trace pairing consists of positive semidefinite
+blocks \(\begin{pmatrix}A&J\\J&D\end{pmatrix}\) with \(J=J^T\).
+Add a positive multiple of \(I\) to \(A\) and let it tend to zero
+at the end. For \(A\) positive definite, diagonalize
+\(A^{-1/2}JA^{-1/2}\) in an orthonormal basis \(q_i\) with eigenvalues
+\(t_i\). Put \(u_i=A^{1/2}q_i\). The dual block is a sum of outer
+products of \((u_i,t_i u_i)\) and a vertical block with diagonal
+\(D-JA^{-1}J\succeq0\). Each term pairs nonnegatively with
+\((X,H,Y)\) by the quadratic bound and \(Y\succeq0\). Separation
+for closed convex cones gives the claimed completion.
+
+The Schur complement with \(Y>0\) writes
+\(Z=X^{1/2}L Y^{1/2}\) with \(\|L\|_{\rm op}\le1\). For the zero
+diagonal of \(X\), \(ZY^{-1/2}\) has zero rows, so the corresponding
+rows of \(L\) can be set to zero. With
+\(a_{ij}=\sqrt{(1-p_i)(1+p_j)}\), weighted Cauchy–Schwarz gives
+\[
+ \|H\|_{\rm F}^2\le\sum_{ij}w_{ij}L_{ij}^2,\qquad
+ w_{ij}=(a_{ij}+a_{ji})a_{ij}/2 .
+\]
+Indeed \(H_{ij}=(a_{ij}L_{ij}+a_{ji}L_{ji})/2\), and summing both
+terms of the squared bound over ordered pairs gives the expression.
+Each row and column sum of \(L_{ij}^2\) is at most one. Add the
+outer product of the row and column deficits divided by their
+common sum when it is positive. The result is a doubly stochastic
+matrix \(M\) with \(\|H\|_{\rm F}^2\le\sum_{ij} w_{ij}M_{ij}\).
+
+Set \(d_i=1-p_i^2\), \(\delta=\sum d_i\), \(a=p_ip_j\),
+\(c=\sqrt{d_id_j}\), and \(h=a+c\le1\). Then
+\[
+ w_{ij}=\frac{d_i+d_j+p_j-p_i}{2}+\frac{(c-a)(1-h)}{2}.
+\]
+The first part sums to \(\delta\) against \(M\). The correction
+vanishes on the diagonal. Its positive terms require \(d_i+d_j>1\)
+because \(c^2-a^2=d_i+d_j-1\). If \(\delta\le1\), this yields
+\(\|H\|_{\rm F}^2\le\delta\).
+
+For \(1\le\delta\le6/5\), put \(x=\delta-1\). For each pair with
+\(z=d_i+d_j-1>0\), \(h\ge\sqrt z\) and \(z\le x\), so the correction
+is at most \((\sqrt z-z)/2\le(\sqrt x-x)/2\). The last inequality
+uses \(\sqrt x+\sqrt z\le2/\sqrt5<1\). The unordered pairs with
+\(z>0\) have no disjoint edges, since their four defects would sum
+to more than two. They have no triangle, since three defects
+would sum to more than \(3/2\). Such a family of pairs shares a
+vertex. The row and column sums at that vertex bound the oriented
+pair mass of \(M\) by two. Hence \(\|H\|_{\rm F}^2\le1+\sqrt x\).
+
+For \(\lambda_1\ge4\) we have \(\delta\le1\) and
+\(\lambda_5\le2+\delta\), so \(p_5\le(5-\delta)+12+2+\delta=19\).
+For \(\lambda_1\le19/5\) the bound \(p_5\le5\lambda_1\) gives 19.
+In the middle range take \(r=\sqrt{4-\lambda_1}\). Then
+\[
+ p_5\le4\lambda_1+3+r
+      =19+r-4r^2=305/16-4(r-1/8)^2 .
+\]
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-odd-rectangular-prefix.py
 ~~~
