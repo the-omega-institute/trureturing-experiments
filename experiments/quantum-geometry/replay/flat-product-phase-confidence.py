@@ -347,24 +347,55 @@ def check_switch_orbit_identification():
     print("All 16 shift-orbit laws verified, with exactly three optimal triples of extra settings.")
 
 
-def check_three_setting_minimax_threshold():
-    # Integer coefficients for the positive-edge score walk, centred at n.
+def integer_score_reliabilities(low, zero, high, counts):
     coefficients = [1]
     reliabilities = {}
-    for n in range(1, 169):
+    denominator = low + zero + high
+    for n in range(1, max(counts) + 1):
         next_coefficients = [0] * (2*n + 1)
         for j, weight in enumerate(coefficients):
-            next_coefficients[j] += 6 * weight
-            next_coefficients[j+1] += 105 * weight
-            next_coefficients[j+2] += 14 * weight
+            next_coefficients[j] += low * weight
+            next_coefficients[j+1] += zero * weight
+            next_coefficients[j+2] += high * weight
         coefficients = next_coefficients
-        assert sum(coefficients) == 125**n
-        if n in (167, 168):
+        assert sum(coefficients) == denominator**n
+        if n in counts:
             reliabilities[n] = sum(coefficients[n+1:]) - sum(coefficients[:n])
-    a167, a168 = (reliabilities[n] for n in (167, 168))
+    return tuple(reliabilities[n] for n in counts)
+
+
+def check_three_setting_minimax_threshold():
+    a167, a168 = integer_score_reliabilities(6, 105, 14, (167, 168))
     assert 10 * a167**2 * a168 < 9 * 125**502
     assert 10 * a167 * a168**2 > 9 * 125**503
     print("Three-setting worst-state error crosses 1/20 strictly between 502 and 503 copies.")
+
+
+
+def check_triangle_calibration_drift():
+    lower = Fraction(74421419721156, 10**19)
+    upper = Fraction(74421419721157, 10**19)
+    assert 0 < lower < upper < Fraction(4, 125)
+    for radius, expected_sign in ((lower, 1), (upper, -1)):
+        numerator, denominator = radius.as_integer_ratio()
+        weights = (6*denominator + 125*numerator, 105*denominator,
+                   14*denominator - 125*numerator)
+        a167, a168 = integer_score_reliabilities(*weights, (167, 168))
+        gap = 10*a167*a168**2 - 9*(125*denominator)**503
+        assert expected_sign * gap > 0
+
+        flip = 125*radius/8
+        for sign in (-1, 1):
+            before = {(u, v): (1 - Fraction(2, 5)*u*v*sign)/25
+                      for u, v in product((-1, 1), repeat=2)}
+            after = {(u, v): (1-flip)*probability + flip*before[-u, v]
+                     for (u, v), probability in before.items()}
+            assert sum(abs(after[outcome]-old) for outcome, old in before.items())/2 == radius
+            low = sum(probability for (u, v), probability in after.items() if u*v*sign == 1)
+            high = sum(probability for (u, v), probability in after.items() if u*v*sign == -1)
+            assert (low, 1-low-high, high) == (Fraction(6, 125)+radius,
+                                              Fraction(105, 125), Fraction(14, 125)-radius)
+    print("The 503-shot triangle TV cutoff lies strictly between the two rational endpoints.")
 
 
 if __name__ == "__main__":
@@ -377,3 +408,4 @@ if __name__ == "__main__":
     check_fixed_witness()
     check_switch_orbit_identification()
     check_three_setting_minimax_threshold()
+    check_triangle_calibration_drift()
