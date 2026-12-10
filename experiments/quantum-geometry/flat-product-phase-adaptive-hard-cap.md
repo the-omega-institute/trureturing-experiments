@@ -117,7 +117,7 @@ and apply the recurrence with actions \(\{x,y\}\) and \(\{z\}\).
 At 244 copies its optimal Bayes risk is strictly between
 \(502856934822988/10^{16}\) and \(502856934822989/10^{16}\).
 This excludes every hard budget up to 244 in the unrestricted
-full model. The exact unrestricted minimum remains open.
+full model. The stronger 278-copy exclusion is proved below.
 
 ## A 280-copy policy with late triangle selection
 
@@ -285,7 +285,8 @@ Its worst-state risk is at most \(208029/4194304<1/20\).
 
 Run from the experiment repository root with Node 22 and Python 3.
 The full run uses 19,366,635 states and reserves a Node heap of at most
-512 MiB. The Python audit verifies the two threshold inequalities
+512 MiB. The Node commands compute the Bellman rows. The Python
+audit checks their expected values and the two threshold inequalities,
 and compares the small run with an independent signed-state exact
 integer recurrence.
 
