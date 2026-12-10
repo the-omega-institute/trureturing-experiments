@@ -2,6 +2,7 @@
 
 from fractions import Fraction as Q
 from itertools import product
+from math import isqrt
 from collections import Counter
 from pathlib import Path
 from runpy import run_path
@@ -101,6 +102,50 @@ def hermitian_pd(matrix):
         for i in range(k + 1, n):
             for j in range(k + 1, n):
                 a[i][j] = add(a[i][j], scale(-1 / pivot, mul(a[i][k], a[k][j])))
+
+
+def check_quantitative_upper():
+    e_coefficient, skew_coefficient = Q(156, 25), Q(8, 3)
+    assert 49 - e_coefficient**2 - skew_coefficient**2 == Q(16601, 5625) > 0
+    assert (Q(36, 35)**2 + 1) * Q(1, 6)**2 < Q(1, 4)**2
+    assert Q(2, 25) / 49 == Q(2, 1225)
+
+    h00, h01, h11 = Q(2, 25), Q(1, 25), Q(1, 50) - Q(2, 1225)
+    trace = h00 + h11
+    determinant = h00 * h11 - h01**2
+    assert (trace, determinant) == (Q(241, 2450), -Q(4, 30625))
+    assert trace**2 - 4 * determinant == Q(61217, 2450**2)
+    assert 151**2 + 4*49*196 == 61217
+
+    scale_root = 10**15
+    root_lo = Q(247420694364881289, scale_root)
+    root_hi = root_lo + Q(1, scale_root)
+    assert root_lo**2 < 61217 < root_hi**2
+    xi_lo, xi_hi = (root_lo-151)/98, (root_hi-151)/98
+    assert Q(49, 50) < xi_lo < xi_hi < 1
+    assert 2*(1+xi_lo)**2 > 4 + xi_hi**2
+
+    eta = Q(3, 100)
+    assert Q(2, 25) - 2*eta == Q(1, 50)
+
+    def shifted_block(xi):
+        norm = 4 + xi**2
+        return (h00 - 8*eta/norm, h01 - 4*eta*xi/norm,
+                h11 - eta*(1 + 2*xi**2/norm))
+
+    a_lo, b_hi, c_hi = shifted_block(xi_lo)
+    a_hi, b_lo, c_lo = shifted_block(xi_hi)
+    assert 0 < a_lo < a_hi and 0 < b_lo < b_hi and c_lo < c_hi < 0
+    discriminant_lo = (a_lo-c_hi)**2 + 4*b_lo**2
+    discriminant_hi = (a_hi-c_lo)**2 + 4*b_hi**2
+    lower_index = isqrt(int(discriminant_lo * scale_root**2))
+    upper_index = isqrt(int(discriminant_hi * scale_root**2)) + 1
+    low_root, high_root = Q(lower_index, scale_root), Q(upper_index, scale_root)
+    assert low_root**2 <= discriminant_lo < discriminant_hi < high_root**2
+    ceiling_lo = Q(12, 25) + 4*eta + a_lo + c_lo + low_root
+    ceiling_hi = Q(12, 25) + 4*eta + a_hi + c_hi + high_root
+    assert Q(672249354181, 10**12) < ceiling_lo < ceiling_hi < Q(672249354182, 10**12)
+    print("PASS exact root brackets and complete SEP ceiling 672249354182/10^12")
 
 
 def weight_four_plane(effect):
@@ -360,6 +405,7 @@ def main():
     print(f"PASS exact eight-branch residual is positive definite, p={raw_total / 25}")
     print("PASS rational dual coefficients, p <= 56/75 by analytic branch inequality")
     check_improved_completion()
+    check_quantitative_upper()
 
 
 if __name__ == "__main__":
