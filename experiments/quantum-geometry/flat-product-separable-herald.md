@@ -933,6 +933,157 @@ State-changing filters require their own verified readout law,
 and retained-state fidelity requires additional quantum-output
 premises.
 
+### Improved uniform retention bracket
+
+With the rank-two instrument, budgets and same-law retention above,
+write \(r_{\rm new}\) for the stronger fixed-law obstruction below.
+The uniform cutoff satisfies
+\[
+ r_{\rm new}\le r_{\rm unif}\le
+ U=\frac{290528722820569}{675785257056900}<\frac{43}{100}.
+\]
+Every flag with \(r\ge U\) gives a retained pass fraction strictly
+above \(99/100\). The strict floor fails on the displayed new law
+at \(r=r_{\rm new}\) and below it.
+
+#### Triplet Gram for the support label
+
+For a fixed sign let \(a_0=e_0+i e_1\), \(a_1=i e_2+s e_4\),
+and \((k_0,k_1)=(2,3)\). Use \(u_j=a_j/\sqrt2\),
+\(\lambda_j=2/k_j^2\), \(S=\sqrt F\), and \(J=S-\sqrt E\).
+The square-root identity \(SJ+J\sqrt E=F-E\) implies
+\[
+ (S+\sqrt{\lambda_j}I)Ju_j=(F-E)u_j .
+\]
+Consequently \(w_j=\sqrt{\lambda_j}Ju_j\) satisfies
+\(\|w_j\|\le\delta\) because
+\(S+\sqrt{\lambda_j}I\succeq\sqrt{\lambda_j}I\).
+The changed Alice adjoint column on the support label is
+\(Ju_j=k_j w_j/\sqrt2\). Bob's reference adjoint column is
+\(\sqrt2 K a_\ell/k_\ell\).
+
+The nominal reference output on this label is a singlet with mass
+\(4/225\) on each sign. After projection onto its orthogonal complement,
+only the change in the purified output contributes. Including the
+source normalization, its signed-product columns are
+\[
+ x_{j\ell}=\frac{k_j}{5k_\ell}G(w_j\otimes K a_\ell).
+\]
+The triplet vectors \(|00\rangle\),
+\((|01\rangle+|10\rangle)/\sqrt2\) and \(|11\rangle\) are real in these
+bases, so conjugation of the product columns in the purification
+preserves the projected mass. That mass is
+\[
+ \|x_{00}\|^2+\tfrac12\|x_{01}+x_{10}\|^2+\|x_{11}\|^2 .
+\]
+In block order \((w_0,w_1)\) let \(L_s\) be the Hermitian Gram of
+this quadratic form. The signed table gives the certificate
+\[
+ \operatorname{diag}\bigl((183/1000)I_5,(295/1000)I_5\bigr)-L_s\succ0
+ \qquad(s=+1,-1).
+\]
+The replay constructs the ten-by-ten matrix in the standard input
+coordinates and checks ten positive Gaussian-rational Schur pivots
+on each sign, with minimum \(98703/12949880\) on both. Thus the support
+label contributes at most \((239/500)\delta^2\).
+
+Use the reset estimate and reference acceptance bounds from the
+rank-two retention proof above. The two orthogonal environment contributions now
+give
+\[
+ W_{\rm new}=\delta^2\left(\frac{239}{500}
+              +\frac{n_1}{49/100}+\frac{n_2}{191/900}\right)
+   =\frac{62313753090357749}{892365518789955000000}.
+\]
+By rational squaring,
+\(\sqrt{W_{\rm new}}<83565/10^7\),
+\(\sqrt3<1732051/10^6\), and
+\(\sqrt{p_s^F}>1300276/10^7\).
+The same two-map perturbation bounds give a triplet amplitude below
+\(83565/10^7+53/800000\) and an accepting amplitude above
+\(1300276/10^7-193/4000000>0\) on each sign. After summing over signs,
+the analyzer adds at most \(\eta\) to the pooled failure fraction.
+Hence
+\[
+ 1-u<\eta+\frac{(83565/10^7+53/800000)^2}
+                   {(1300276/10^7-193/4000000)^2}
+     =\frac{290528722820569}{67578525705690000}=\frac{U}{100}.
+\]
+The failure-first formula proves strictness at \(r=U\). At
+\(r\ge43/100\) the surplus over \(99/100\) exceeds
+\(29468856949/14529383026723350>1/500000\).
+
+#### Stronger calibrated witness
+
+Use the same two-line construction, square-root instrument, reference
+maps and analyzer as the preceding witness. In that construction use
+\[
+ t_0=\frac{10001}{1000000},\qquad t_1=\frac{2251}{100000},\qquad
+ k_s=-\frac{23}{27}(i e_2-s e_4)+\frac{20}{27}e_3 .
+\]
+The four raw vectors are again orthogonal of norm \(\sqrt2\) since
+\(2(23/27)^2+(20/27)^2=2\). The shared line and the two lines in the
+orthogonal three-plane give the same bounds on the sum of the effects.
+The exact displacements satisfy \(h_0/2<1/100\) and \(2h_1/9<1/100\),
+and both map errors vanish. The analyzer \(M=(1-\eta)P_-\)
+has the calibrated norm error \(\eta\) and complete complement \(I-M\).
+
+Let \(p_{\rm new},f_{\rm new},m_{\rm new},n_{\rm new}\) be the pooled
+acceptance, singlet, pass and failure masses computed from the three
+support and reset column pairs above, with these new parameters.
+The replay computes these four masses as rationals and checks the
+acceptance independently by \(\operatorname{tr}(F_s C_s)\) on each sign.
+The two signs again have equal masses,
+\(m_{\rm new}=(1-\eta)f_{\rm new}\) and
+\(n_{\rm new}=p_{\rm new}-m_{\rm new}\).
+Their full outside-herald law has Alice abort mass \(32/45\) and
+matched Bob rejection mass \(13/90-p_{\rm new}/2\) on each sign.
+
+Keep all failures, thin passes at rate \(99n_{\rm new}/m_{\rm new}\)
+and take \(R=0\) outside \(H\). The four conditional cells on each sign
+are \((99n_{\rm new},m_{\rm new}-99n_{\rm new},n_{\rm new},0)/(2p_{\rm new})\).
+They preserve the sign-resolved original marginal and give retained pass
+exactly \(99/100\) at
+\[
+ r_{\rm new}=\frac{100n_{\rm new}}{p_{\rm new}}=
+ \frac{226672531697869121975730741259193878218150998052639820538436338254051}
+      {589215589832042098191112559893806173059374666241282503660633825405100}.
+\]
+Here \(r_w<19/50<3847/10000<r_{\rm new}<3848/10000\).
+Failure-first retention gives strict failure for every
+\(0<r<r_{\rm new}\), including \(19/50\).
+
+#### Attainment of the uniform endpoint
+
+In fixed finite aligned environments the supremum defining
+\(r_{\rm unif}\) is a maximum. Write \(W_s=V'_s\sqrt{F_s}\) and use
+\[
+ W_s^\dagger W_s=F_s,\qquad
+ (W_s-V_s\sqrt{F_s})^\dagger(W_s-V_s\sqrt{F_s})\preceq\tau^2 F_s.
+\]
+The second inequality is the aligned calibration because \(\sqrt{F_s}\)
+maps onto the actual support. Conversely \(W_s(\sqrt{F_s})^+\) is
+isometric on that support by the first equality. The two positive
+eigenvalues have the fixed lower bounds above, so rank two remains
+closed within the calibrated class. These constraints, the contraction
+and analyzer constraints, and the effect budgets give a closed bounded
+set of matrices. Its pooled failure fraction is continuous since the
+pooled acceptance has a uniform positive lower bound.
+
+If arbitrary aligned environment dimensions with reference padding are
+allowed, keep the reference subspaces fixed and compress the additional
+environment components isometrically. Per sign there are at most four
+additional Alice components from a rank-two input support and two
+output coordinates, and at most ten Bob components from five input
+coordinates and two output coordinates. The reference spans on the
+two signs together have dimensions at most eight for Alice and two
+for Bob. Environments of dimensions \(16\) and \(22\), respectively,
+therefore suffice and preserve the map norms and Born probabilities.
+In these classes the worst calibrated law attains \(99/100\) at
+\(r_{\rm unif}\) by the failure-first flag, so the strict uniform
+floor holds exactly for \(r>r_{\rm unif}\). The maximizing instrument
+and the exact cutoff value remain open.
+
 ## Exact replay
 
 ~~~sh
@@ -952,3 +1103,6 @@ the complete analyzer denominator and the retention examples.
 The rank-two retention check certifies the sharpened radical bound,
 the strict reserve at the rational cutoff, and the attaining physical
 fixed-law flag with both analyzer effects and all abort probabilities.
+The improved bracket check certifies the two projected support Grams,
+the rational sufficient endpoint, and the stronger complete witness
+with its fixed-law equality flag.
