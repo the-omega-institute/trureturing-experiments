@@ -347,9 +347,9 @@ def check_switch_orbit_identification():
     print("All 16 shift-orbit laws verified, with exactly three optimal triples of extra settings.")
 
 
-def integer_score_statistics(low, zero, high, counts):
+def integer_score_coefficients(low, zero, high, counts):
     coefficients = [1]
-    statistics = {}
+    rows = {0: coefficients} if 0 in counts else {}
     denominator = low + zero + high
     for n in range(1, max(counts) + 1):
         next_coefficients = [0] * (2*n + 1)
@@ -360,11 +360,20 @@ def integer_score_statistics(low, zero, high, counts):
         coefficients = next_coefficients
         assert sum(coefficients) == denominator**n
         if n in counts:
-            signed = sum(coefficients[n+1:]) - sum(coefficients[:n])
-            tied = coefficients[n]
-            near = coefficients[n+1] - coefficients[n-1]
-            statistics[n] = (signed, tied, near)
-    return tuple(statistics[n] for n in counts)
+            rows[n] = coefficients
+    return rows
+
+
+def integer_score_statistics(low, zero, high, counts):
+    rows = integer_score_coefficients(low, zero, high, counts)
+    statistics = []
+    for n in counts:
+        coefficients = rows[n]
+        signed = sum(coefficients[n+1:]) - sum(coefficients[:n])
+        tied = coefficients[n]
+        near = coefficients[n+1] - coefficients[n-1]
+        statistics.append((signed, tied, near))
+    return tuple(statistics)
 
 
 def integer_score_reliabilities(low, zero, high, counts):
@@ -431,6 +440,58 @@ def check_adaptive_triangle_allocation():
     print("The 499-copy adaptive experiment has exact worst-state risk below 1/20.")
 
 
+
+def check_score_binned_adaptive_allocation():
+    def bayes_masses(pilot_count, continuation_count, rows):
+        pilot = rows[pilot_count]
+        tail = sum(pilot[pilot_count+s] - pilot[pilot_count-s]
+                   for s in range(continuation_count, pilot_count+1))
+        table = []
+        for k in range(continuation_count+1):
+            continuation = rows[k]
+            row = []
+            for s in range(continuation_count):
+                difference = sum(abs(pilot[pilot_count+s]*continuation[k+x]
+                                     - pilot[pilot_count-s]*continuation[k-x])
+                                 for x in range(-k, k+1))
+                if s == 0:
+                    assert difference % 2 == 0
+                    difference //= 2
+                row.append(difference)
+            row.append(tail * 125**k)
+            combined = rows[pilot_count+k]
+            center = pilot_count+k
+            assert sum(row) == sum(combined[center+1:]) - sum(combined[:center])
+            table.append(row)
+        return table
+
+    cases = (
+        ((164, 165, 165), 3, 4994404889780859),
+        ((158, 158, 158), 10, 4977018722380556),
+        ((115, 116, 116), 60, 4985471722855442),
+    )
+    for counts, h, lower in cases:
+        assert counts[1] == counts[2]
+        required = set(range(h+1))
+        required.update(n+k for n in counts for k in range(h+1))
+        rows = integer_score_coefficients(6, 105, 14, required)
+        first = bayes_masses(counts[0], h, rows)
+        paired = bayes_masses(counts[1], h, rows)
+        reliability = 0
+        for t in range(h+1):
+            for u in range(t, h+1):
+                pair_maxima = [max(paired[j][t]*paired[budget-j][u]
+                                   for j in range(budget+1))
+                               for budget in range(h+1)]
+                for s in range(h+1):
+                    best = max(first[k][s]*pair_maxima[h-k] for k in range(h+1))
+                    reliability += (1 + (t != u))*best
+        total = 125**(sum(counts)+h)
+        assert 10*reliability > 9*total
+        assert lower*2*total < (total-reliability)*10**17 < (lower+1)*2*total
+    print("Exact pilot-bin allocation certificates pass at 497, 484 and 407 copies.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -443,3 +504,4 @@ if __name__ == "__main__":
     check_three_setting_minimax_threshold()
     check_triangle_calibration_drift()
     check_adaptive_triangle_allocation()
+    check_score_binned_adaptive_allocation()
