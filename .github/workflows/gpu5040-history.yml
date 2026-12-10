@@ -1,0 +1,78 @@
+name: GPU5040 trial history
+on:
+  pull_request:
+    paths:
+      - 'experiments/gpu5040-history/**'
+      - '.github/workflows/gpu5040-history.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/gpu5040-history/**'
+      - '.github/workflows/gpu5040-history.yml'
+permissions:
+  contents: read
+jobs:
+  history:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/gpu5040-history
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing
+          ref: 95d6e2f482492b7166c1b35d98132f8b9fe00d12
+          path: certificates
+          sparse-checkout: Evidence/D5/S3/Quantum
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 9a1740e55c7f8d0419d8049aea47a6e05488db38
+          path: historical
+          sparse-checkout: tools/scripts/agent/gpu5040
+          persist-credentials: false
+      - name: Compare the published SQLite verification records and query filters
+        working-directory: source/experiments/gpu5040-history
+        run: |
+          cargo fmt --check
+          cargo test --locked
+          cargo build --release --locked
+          python3 -B tests/registry.py "$GITHUB_WORKSPACE/historical/tools/scripts/agent/gpu5040" "$GITHUB_WORKSPACE/certificates/Evidence/D5/S3/Quantum" target/release/trureturing-gpu5040-history
+      - name: Verify the schema, limit and table filter policy
+        if: matrix.platform != 'linux-aarch64'
+        working-directory: source/experiments/gpu5040-history
+        shell: bash
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            archive=verus-0.2026.04.24.f8e1704-x86-linux.zip
+            digest=36b3268ed3a70d948d0d7cb59a5397c54c52e519fc4a644311dadec02d240ce9
+            verifier=verus-x86-linux/verus
+          else
+            archive=verus-0.2026.04.24.f8e1704-arm64-macos.zip
+            digest=023e0a6e67bb9927f43a8757ebdec318b50cbfe1fec4a1c320c53d5fd71008e7
+            verifier=verus-arm64-macos/verus
+          fi
+          curl --fail --location --retry 3 "https://github.com/verus-lang/verus/releases/download/release/0.2026.04.24.f8e1704/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "$digest  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
+      - name: Package the tested binary
+        working-directory: source/experiments/gpu5040-history
+        run: tar -czf "$RUNNER_TEMP/trureturing-gpu5040-history-${{ matrix.platform }}.tar.gz" -C target/release trureturing-gpu5040-history
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-gpu5040-history-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-gpu5040-history-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
