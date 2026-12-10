@@ -278,6 +278,75 @@ def check_fixed_witness():
     assert true_witness + 2 * Fraction(9, 80) == -Fraction(13, 120)
     print("Fixed aligned witness coefficients, 95 percent radius and fixture counts verified.")
 
+def check_switch_orbit_identification():
+    readout = run_path(str(Path(__file__).with_name("flat-product-phase-readout.py")))
+    raw_probability = readout["raw_probability"]
+    identity = readout["identity"]
+    cell = readout["cell"]
+    phase = readout["QUADRATURE"]
+    edges = tuple(combinations(range(4), 2))
+    bases = tuple(product(LABELS, repeat=2))
+    local_pairs = {b: [edge for edge in PAIRS if midpoint(edge) == b] for b in LABELS}
+    extra = tuple(basis for basis in bases if basis[0] != basis[1])
+    coupling = Fraction(2, 5)
+    state_laws = []
+
+    for ppt, switch in product((False, True), product((-1, 1), repeat=3)):
+        vertex_signs = (1, *switch)
+        signs = {(i, k): vertex_signs[i] * vertex_signs[k] for i, k in edges}
+        if ppt:
+            signs[0, 1] *= -1
+        raw = identity()
+        for (i, k), sign in signs.items():
+            a, b = cell(i, i+1), cell(k, k+1)
+            c, d = cell(i, k+1), cell(k, i+1)
+            raw[a][b] = raw[b][a] = coupling * sign
+            raw[c][d] = raw[d][c] = -coupling * sign
+
+        laws = {}
+        for a, b in bases:
+            law = []
+            for left, right in product(local_pairs[a], local_pairs[b]):
+                shifted = tuple(i+1 for i in left)
+                active = signs.get(left, 0) if right == shifted else 0
+                for u, v in product((-1, 1), repeat=2):
+                    actual = raw_probability(raw, left, right, u, v, phase, phase) / 25
+                    assert actual == (1 - u*v*coupling*active) / 25
+                    law.append(actual)
+            # One singleton on each side accounts for the nine remaining outcomes.
+            for pair in local_pairs[b]:
+                assert raw[cell(a, pair[0])][cell(a, pair[1])] == 0
+                law.extend((Fraction(1, 25),) * 2)
+            for pair in local_pairs[a]:
+                assert raw[cell(pair[0], b)][cell(pair[1], b)] == 0
+                law.extend((Fraction(1, 25),) * 2)
+            law.append(Fraction(raw[cell(a, b)][cell(a, b)], 25))
+            assert len(law) == 25 and sum(law) == 1
+            laws[a, b] = tuple(law)
+        assert all(laws[b, b] == (Fraction(1, 25),) * 25 for b in LABELS)
+        state_laws.append((ppt, laws))
+
+    differences = {
+        frozenset(basis for basis in extra if left[basis] != right[basis])
+        for left_ppt, left in state_laws for right_ppt, right in state_laws
+        if left_ppt and not right_ppt
+    }
+    assert len(differences) == 8
+    optimal = {
+        schedule for size in range(4) for schedule in combinations(extra, size)
+        if all(set(schedule) & difference for difference in differences)
+    }
+    assert optimal == {
+        ((0, 1), (3, 4), (4, 0)),
+        ((1, 2), (3, 4), (4, 0)),
+        ((2, 3), (3, 4), (4, 0)),
+    }
+    for schedule in optimal:
+        signatures = {tuple(laws[basis] for basis in schedule) for _, laws in state_laws}
+        assert len(signatures) == 16
+    print("All 16 shift-orbit laws verified, with exactly three optimal triples of extra settings.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -286,3 +355,4 @@ if __name__ == "__main__":
     check_exact_flat_radii()
     check_fixture_copy_counts()
     check_fixed_witness()
+    check_switch_orbit_identification()
