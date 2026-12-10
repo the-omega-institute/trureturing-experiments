@@ -186,17 +186,77 @@ def check_weighted_dual():
     assert 400 * Q(127, 225) == Q(2032, 9)
 
 
-def check_threshold():
-    squared_coefficient = Q(2032, 9)
+def check_schmidt_certificate():
+    # The far region uses Cauchy directly.
+    old_bound = Q(127, 225)
+    base = Q(247, 450)
+    bound = Q(2791, 5000)
+    g_max, d_max = Q(1, 24), Q(2, 75)
+    assert Q(1, 2) + Q(1, 225) + Q(1, 6) - Q(11, 90) == base
+    assert old_bound - Q(7, 45)*g_max == Q(3013, 5400) < bound
+    assert old_bound - Q(43, 180)*d_max == Q(3767, 6750) < bound
+
+    # In the near region, bound the residual and the row and column populations.
+    tail_max = g_max / (2*(1 - 4*g_max))
+    residual = Q(5, 9)
+    population_max = Q(7, 20)
+    a0 = Q(2, 25)
+    assert tail_max == Q(1, 40)
+    assert (1 + 2*tail_max) / (2*(1 - 2*tail_max)) == Q(21, 38) < residual
+    assert Q(4, 5)*d_max < (population_max - Q(1, 5))**2
+    assert Q(2, 5) + population_max == Q(3, 4)
+    assert Q(5, 4)*a0 == Q(1, 10)
+
+    # For A=A0+3d/4 and v=g(a+bd+cg), show D>0 and D^2-4Av>0.
+    a, b, c = residual/10, 10*residual, 10*residual**2
+    e = 9*(bound - base) - a0
+    s = Q(3, 2) - a
+    assert (a, b, c, e) == (Q(1, 18), Q(50, 9), Q(250, 81), Q(19, 5000))
+    g_slope, d_slope = s - c*g_max, 2 - b*g_max
+    assert e > 0 and g_slope > 0 and d_slope > 0
+    linear = 2*g_slope*d_slope - 4*a0*b - 3*(a + c*g_max)
+    quadratic = d_slope**2 - 3*b*g_max
+    assert linear == Q(121979, 52488) > 0
+    assert quadratic == Q(28381, 11664) > 0
+
+    # The constant in d is e^2-Lg+(H-2scg)g^2+c^2g^4.
+    linear_g = 4*a0*a - 2*e*s
+    quad_g = s*s - 2*e*c - 4*a0*c
+    split = Q(1, 100)
+    assert (linear_g, quad_g) == (Q(17, 2500), Q(871, 810))
+    assert quad_g - 2*s*c*split > Q(49, 50)
+    assert quad_g - 2*s*c*g_max > Q(7, 10)
+    assert 4*e*e*Q(49, 50) - linear_g**2 == Q(3239, 312500000) > 0
+    assert Q(7, 10)*split - linear_g == Q(1, 5000) > 0
+
+    # Each pair is the numerator of (cos(2theta)/sqrt(15), sin(2theta)).
+    angles = ((1, -1), (1, -1), (-1, -1), (-1, -1), (0, 4))
+    assert all(15*x*x + y*y == 16 for x, y in angles)
+    assert tuple(map(sum, zip(*angles))) == (0, 0)
+    masses = {(i, j): (1 + Q(15*x*w + y*t, 16))/25
+              for (i, (x, y)), (j, (w, t)) in product(enumerate(angles), repeat=2)}
+    assert Counter(masses.values()) == {Q(2, 25): 9, Q(1, 200): 8, Q(3, 100): 8}
+    assert all(sum(masses[i, j] for j in range(D)) == Q(1, 5) for i in range(D))
+    assert all(sum(masses[i, j] for i in range(D)) == Q(1, 5) for j in range(D))
+    q = sum(mass**2 for mass in masses.values())
+    assert q == Q(13, 200)
+    witness = base + q/9
+    assert witness == Q(1001, 1800) < bound
+    assert 400 * bound == Q(5582, 25)
+    print(f"Schmidt-capped dual coefficient is below {bound}, witness {witness}.")
+    return 400 * bound
+
+
+def check_threshold(squared_coefficient):
     centered_cutoff = Q(5951613, 250000)
-    for denominator, succeeds in ((92611, True), (92610, False)):
+    for denominator, succeeds in ((92098, True), (92097, False)):
         epsilon = Q(25, denominator)
         isolated_root = (24 - centered_cutoff - (centered_cutoff*squared_coefficient + 400)*epsilon**2) / (
             2*centered_cutoff*epsilon
         )
         assert isolated_root > 0
         assert (isolated_root**2 > squared_coefficient) == succeeds
-    print("The four-port purity certificate holds at probability error 1/92611.")
+    print("The four-port purity certificate holds at probability error 1/92098.")
 
 
 if __name__ == "__main__":
@@ -206,4 +266,4 @@ if __name__ == "__main__":
     check_sharp_energy_fixture(settings)
     check_four_port_frame()
     check_weighted_dual()
-    check_threshold()
+    check_threshold(check_schmidt_certificate())

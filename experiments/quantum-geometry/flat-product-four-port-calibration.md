@@ -53,23 +53,71 @@ For instance, the sum of the two single-axis masses is \(h-2q\). The constant-se
 \[
  |z^{\mathsf T}Vz|^2\le E\left(\frac12+\frac1{225}+\frac u3-\frac{11h}{36}+\frac q9\right).
 \]
-For distinct rows of \(Z\), the square of their inner product is at most five times the sum of the squared entrywise products. Apply the same inequality to distinct columns and add to obtain \(2u-h\le5(h-2q)\), or \(q\le(3h-u)/5\). Each list of five populations sums to one, so \(h\ge2/5\). Substitution with \(u\le1/2\) bounds the coefficient of \(E\) by \(127/225\). Evaluate \(\pm X\preceq I+V\) on \(z\) and use \(E\le400\epsilon^2\) to conclude
-\[
- \|X\|_{\rm op}\le 1+\sqrt{2032/9}\epsilon .
-\]
-The same estimate holds when \(X=0\).
+For distinct rows of \(Z\), the square of their inner product is at most five times the sum of the squared entrywise products. Apply the same inequality to distinct columns and add to obtain \(2u-h\le5(h-2q)\), or \(q\le(3h-u)/5\). Each list of five populations sums to one, so \(h\ge2/5\).
+
+## A sharper bound from the Schmidt spectrum
+
+The weighted dual estimate can retain the almost rank-two structure of $Z$. Write $g=1-2u$ and $d=h-2/5$. The Cauchy bound gives $F\le127/225-(7/45)g-(43/180)d$, where $F$ is the coefficient of $E$. If $g\ge1/24$ or $d\ge2/75$, this gives $F\le3013/5400$ or $F\le3767/6750$, respectively. Each is below $2791/5000$.
+
+On the remaining rectangle let $t=1-\lambda_1-\lambda_2$, with $\lambda_1\ge\lambda_2$ the largest two squared singular values. Since $u\le\lambda_1/2+\lambda_2(1-\lambda_1)\le1/4+\lambda_2/2$, we have $t\le2g\le1/12$. The two leading deficits from $1/2$ sum to $t$, and the three tail values also sum to $t$. Thus $u\le1/2-t+2t^2$, giving $g\ge2t(1-2t)$ and $t\le3g/5\le1/40$. Write $W=2ZZ^{\mathsf T}Z$ and $B=Z-W$. From their singular values,
+
+$$
+ \|B\|_{\rm F}^2=\sum_i\lambda_i(1-2\lambda_i)^2
+ \le t+2t^2\le(5/9)g.
+$$
+
+Write $m_{ij}=Z_{ij}^2$ with row and column populations $r_i,c_j$. Set $\alpha_i=r_i-1/5$, $\beta_j=c_j-1/5$. Both deviation vectors sum to zero, and their squared norms sum to $d$. Each squared deviation is at most $(4/5)d$ by Cauchy on the other four entries. Hence $r_i,c_j\le7/20$. The bound $|W_{ij}|\le\sqrt{2r_i c_j}$ follows from $\|Z\|_{\rm op}\le1/\sqrt2$. Also
+
+$$
+ \sum_{ij}m_{ij}r_ic_j
+ =\frac1{25}+\frac d5+\sum_{ij}m_{ij}\alpha_i\beta_j
+ \le\frac1{25}+\frac{3d}{8}.
+$$
+
+For the last inequality, use $2\alpha_i\beta_j\le\alpha_i^2+\beta_j^2$ and $r_i,c_j\le7/20$. This gives $\sum m_{ij}W_{ij}^2\le A=2/25+3d/4$. The separate bound $|W_{ij}|\le(r_i+c_j)/\sqrt2\le\sqrt2/5+\sqrt d$ and $\|B\|_{\rm F}^2\le5g/9$ imply
+
+$$
+ m_{ij}\le(\sqrt2/5+\sqrt d+\sqrt{5g/9})^2\le 1/10+10d+(50/9)g.
+$$
+
+Here the last inequality uses $(x+y)^2\le (5/4)x^2+5y^2$ on the constant term and then $(a+b)^2\le2(a^2+b^2)$. Therefore $\sum m_{ij}B_{ij}^2\le v=g(a+bd+cg)$ for $a=1/18$, $b=50/9$, and $c=250/81$. The weighted triangle inequality gives $q\le(\sqrt A+\sqrt v)^2$.
+
+To check the radical bound, put $U=2791/5000$, $A_0=2/25$, $e=19/5000$, $s=3/2-a$. Since $F=247/450-g/6-11d/36+q/9$, it suffices to bound $q$ strictly below $9(U-247/450)+(3/2)g+(11/4)d=A+v+D$, where
+
+$$
+ D=e+(s-cg)g+(2-bg)d.
+$$
+
+Both slope factors are positive. In $D^2-4Av$, the coefficients of $d$ and $d^2$ are at least $(121979/52488)g$ and $28381/11664$, respectively, by using $g\le1/24$. Its constant part is
+
+$$
+ e^2-Lg+(H-2scg)g^2+c^2g^4,\qquad
+ L=17/2500,\quad H=871/810.
+$$
+
+For $g\le1/100$ the quadratic coefficient exceeds $49/50$ and $4e^2(49/50)-L^2>0$. For $1/100\le g\le1/24$ the coefficient exceeds $7/10$ and $(7/10)(1/100)>L$. The constant part is positive in either case. Consequently $D>2\sqrt{Av}$ and $F<U$ uniformly on the Schmidt-capped domain.
+
+A rank-two tensor witnesses $F=1001/1800$. Take five planar unit vectors $v_i=(\cos\theta_i,\sin\theta_i)$ with doubled phases $(\sqrt{15}-i)/4$ twice, $(-\sqrt{15}-i)/4$ twice, and $i$ once. Their doubled phases sum to zero, so the matrix with rows $\sqrt{2/5}v_i^{\mathsf T}$ has orthonormal columns. Calling that matrix $T$, use $Z=TT^{\mathsf T}/\sqrt2$. The two squared singular values are $1/2$, all row and column populations are $1/5$, and its entry masses consist of nine copies of $2/25$, eight copies of $1/200$, and eight copies of $3/100$. Thus $u=1/2$, $h=2/5$ and $q=13/200$.
+
+Evaluate $\pm X\preceq I+V$ on $z$ and use $E\le400\epsilon^2$. This gives
+
+$$
+ \|X\|_{\rm op}\le 1+\sqrt{5582/25}\,\epsilon .
+$$
+
+The same estimate holds when $X=0$.
 
 ## Purity and the probability threshold
 
-Put \(s=1+\sqrt{2032/9}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(12201613/250000\). Orthogonality of the parity spaces gives
+Put \(s=1+\sqrt{5582/25}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(12201613/250000\). Orthogonality of the parity spaces gives
 \[
  \operatorname{tr}(C^2)
  <25+\frac{5951613}{250000}s^2+400\epsilon^2 .
 \]
-The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/92611\). Thus a true probability error of at most \(1/92611\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the radical comparison by isolating the square root and squaring a positive rational endpoint. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
+The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/92098\). Thus a true probability error of at most \(1/92098\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the radical comparison by isolating the square root and squaring a positive rational endpoint. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
 
-The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example and the rational inequalities at the error threshold.
+The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, and the probability threshold.
