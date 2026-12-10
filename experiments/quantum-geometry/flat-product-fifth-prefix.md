@@ -187,6 +187,127 @@ displayed relaxed extremizer lies outside the exact-flat domain.
 The replay also applies the stronger bound to the asymmetric witness
 below, giving \(p_5<1771/100\).
 
+### The second eigenvalue strengthens the coupling condition
+
+Keep the two diagonal prefix caps and assume \(\lambda_2(C)\le4\).
+The full block relaxation then gives
+\[
+ Q_5\ge \frac{87}{8}+\frac72\bigl(p_5(C)-19\bigr).
+\]
+It attains equality at \(p_5=19\), \(Q_5=87/8\). Exact real product flatness
+makes the inequality strict, so \(Q_5\le87/8\) implies \(p_5<19\).
+
+Use the same leading five-frame and diagonal data \(a_k,b_k\) as above.
+Put \(W_{kl}=v_k^{\mathsf T}Xw_l\), and let \(g_k\) and \(m_k\) be the gap
+and the upper eigenvalue of the \(k\)th paired compression. Thus
+\[
+ g_k^2=(a_k-b_k)^2+4W_{kk}^2,\quad
+ m_k=(a_k+b_k+g_k)/2,\quad p_5\le\sum_k m_k,\quad Q_5\ge\|W\|_{\mathrm F}^2 .
+\]
+At \(\gamma=7/2\), the scalar maximum of \(\gamma m_k-W_{kk}^2\) is
+\[
+ H(a,b)=\frac{\gamma(a+b)}2+
+ \frac{\gamma^2+(a-b)^2-(\gamma-a-b)_+^2}{4}.
+\]
+It is attained at \(g=\min(\gamma,a+b)\). The partial derivatives on the
+two sides of \(a+b=\gamma\) agree at the boundary, are at least \(1/4\),
+and are nondecreasing in their respective variables. Padding sums to \(9\)
+and \(13\) and maximizing at the two vertex pairings therefore gives
+\(\sum_k H(a_k,b_k)\le K=223/4\).
+
+Let \(P\) be the total increase of \(H\) from padding to \(a',b'\).
+With \(\alpha_k=2-a'_k\) and \(\beta_k=(3-b'_k)/2\), both nonnegative
+and of sum one, put
+\[
+ \eta=K-\sum_kH(a_k,b_k),\quad e_k=H(a_k,b_k)-\gamma m_k+W_{kk}^2,
+ \quad \Delta=Q_5-\gamma p_5+K .
+\]
+Then \(\Delta=\eta+\sum_k e_k+\gamma(\sum_k m_k-p_5)+Q_5-\sum_k W_{kk}^2\),
+with each term nonnegative. Expanding \(H\) gives
+\[
+ \eta=P+\frac{1-\|\alpha\|^2}{4}+1-\|\beta\|^2+\alpha\cdot\beta+
+ \frac{\sum_k(\alpha_k+2\beta_k-3/2)_+^2-1/4}{4}.
+\]
+
+It suffices to consider \(\Delta\le1/8\). The three terms involving the
+norms and overlap sum to at most \(3/16\). If \(i,j\) maximize \(\alpha,\beta\),
+then \(\beta_j\ge13/16\), \(\alpha_j\le3/13\), and \(\alpha_i\ge1/4\),
+so \(i\ne j\). Put \(s=1-\alpha_i\), \(t=1-\beta_j\). Retain the \(j\)th
+hinge term and use \(1-\|\alpha\|^2\ge s\) and
+\(1-\|\beta\|^2\ge2t(1-t)\). This yields
+\(\eta\ge P+s/4+(3/2)t-t^2\ge P+s/4+t\).
+The overall padding is at most \(4P\). In the three remaining indices
+\(J\), the deficits \(d^A_k=2-a_k,\ d^B_k=3-b_k\) thus sum to at most
+\(s+2t+4P\le4\eta\). On those padding paths \(a\ge3/2\), \(b\ge5/2\),
+\(a+b\ge9/2\), and the respective partials of \(H\) are at least \(1,2\).
+Let \(P_J\) be the part of the padding cost on \(J\). Each unit
+of padding there costs at least twice its weight in
+\(L=\sum_{k\in J}(d^A_k/2+d^B_k)\). Thus
+\(L\le s/2+2t+P_J/2\le2\eta\).
+Also \(e_k=r_k^2\) on \(J\), where \(r_k=(g_k-\gamma)/2\).
+
+For each \(k\in J\) take a local upper unit eigenvector with real
+coordinates \(c_k,h_k\), and compress \(C\) to the orthonormal triple
+\((c_k v_k,h_k w_k)\). Its matrix \(M\) is
+\[
+ \frac{17}{4} I-D+
+ \operatorname{diag}\bigl(D_{kk}-(d^A_k+d^B_k)/2\bigr)
+ +\operatorname{diag}(r_k)+N .
+\]
+Here \(D\) compresses \(\operatorname{diag}(2I-A,3I-B)\), and \(N\)
+has zero diagonal and entries \(c_k h_lW_{kl}+h_k c_lW_{lk}\) off it.
+For \(0\preceq E\preceq I\) the two terms involving \(D\) contribute
+at least \(-L\) to \(\operatorname{tr}(EM)\). Put
+\(q_k=(d^A_k+d^B_k)/2\). Since \(D\succeq0\) and \(0\le E_{kk}\le1\),
+their trace contribution is bounded below by
+\(-\sum_k[D_{kk}+(q_k-D_{kk})_+]=-\sum_k\max(D_{kk},q_k)\).
+Both \(q_k\) and \(D_{kk}=c_k^2d^A_k+h_k^2d^B_k\) are at most
+\(d^A_k/2+d^B_k\), using \(c_k^2<1/2\) since \(b_k>a_k\).
+
+Take \(E\) to be the bottom-two spectral projector of \(M\).
+Interlacing bounds both of these eigenvalues by \(\lambda_2(C)\le4\). Write \(u\) for the
+vector of \(r_k\) and ordered off-diagonal \(W_{kl}\) on \(J\), and \(z\)
+for the corresponding coefficients \(E_{kk}\) and \(2E_{kl}c_kh_l\).
+Then \(\|u\|^2\le\Delta-\eta\). The off-diagonal coefficient pair has
+\(c_k^2h_l^2+c_l^2h_k^2<1/2\), so \(\|z\|^2\le\operatorname{tr}(E^2)=2\).
+The trace bound gives
+\[
+ \frac12\le 2\eta-u\cdot z
+ \le 2\eta+2\|u\|^2+\frac{\|z\|^2}{8}
+ \le 2\Delta+\frac14 .
+\]
+This proves \(\Delta\ge1/8\).
+
+At equality the stronger Cauchy bound
+\(1/2\le2\eta+\sqrt{2(1/8-\eta)}\) forces \(\eta=0\).
+The padding and both spreads vanish, so the two low coordinates are
+distinct. Equality in the coefficient estimate makes \(E\) diagonal
+with two ones, and equality in the square gives \(u=-z/4\).
+The two selected gaps on \(J\) are 3 and the third is \(7/2\).
+The other two pairs have gaps \(7/2\) and 3 by scalar maximization.
+Equality in \(\|u\|^2\le\Delta-\eta\) makes every residual term outside
+\(u\) vanish, including the leading trace slack and the off-diagonal
+entries of \(W\) outside \(J	imes J\). The entries inside \(J	imes J\)
+vanish off the diagonal by \(u=-z/4\). In both frames the four
+directions at the scalar cap are eigenvectors of their diagonal block,
+so the paired compression separates into two-by-two blocks.
+It has leading roots \(17/4,4,4,15/4,3\). The leading trace slack vanishes
+and interlacing forces the same five roots in \(C\).
+
+The relaxed example uses those five pairs and fills out the two blocks
+with uncoupled diagonal entries of spectra \(1,0,0,0,0\) and
+\(1,1,0,0,0,0,0,0,0,0\). The cross squares are
+\(33/16,45/16,2,2,2\). For real exact flatness, the known squared-trace
+bound at \(\lambda_1=17/4\) gives \(\lambda_5\le59/20<3\).
+It excludes all contacts. The replay verifies the rational constants
+and the relaxed example. In that example, add \(h\) to the first two
+gaps at the distinct low coordinates, with \(|h|\le1/4\). The remaining
+roots preserve positivity and \(\lambda_2=4\). This gives
+\(p_5=19+h\) and \(Q_5=87/8+(7/2)h+h^2/2\). Taking arbitrarily small
+positive and negative \(h\) shows that \(7/2\) is the unique slope of
+an affine lower bound through this contact. The exact-flat minimum at
+\(p_5=19\) remains open.
+
 ### A witness outside the product-involution class
 
 Start from the signed octonion factor $G$, rotate the second input basis by a rational orthogonal matrix $U$, and multiply each resulting column at position $(i,j)$ by adjoining a unit real vector $v_j$. Use
