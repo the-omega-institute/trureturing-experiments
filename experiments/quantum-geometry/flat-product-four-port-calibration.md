@@ -343,7 +343,9 @@ parity orthogonality now give
 The right side is increasing and strictly below 49 at \(M=25/51042\).
 
 The replay checks the projector identities and all 400 true readouts
-of a positive definite PPT fixture at the endpoint. It also checks
+of a positive definite PPT fixture at the endpoint. For that fixture,
+\(\|y\|^2=(253/8)M^2\) and \(\|V\|_{\rm F}^2=(1949/64)M^2\).
+It also checks
 an untraded 48-port mask with the same summed operator. That mask
 has a positive definite PPT fixture saturating all its port widths
 and attaining even energy \(136M^2\). The improved estimate above
