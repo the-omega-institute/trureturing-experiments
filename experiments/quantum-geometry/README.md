@@ -774,7 +774,7 @@ Twenty-five product bases with calibrated quadrature recover the 100 signed odd 
 
 A simultaneous confidence bound uses the 16 distinct product bases that contribute to each matrix row. It also gives finite-copy budgets for the two exact PPT and NPT fixtures. [Confidence proof and exact replay](flat-product-phase-confidence.md)
 
-The same grouping with real sum and difference ports gives a finite calibration bound. Under PPT, a true probability deviation of at most $1/107250$ in each of the 400 signed ports gives raw purity strictly below 49. The four sign averages control the diagonal defect. [Four-port proof and exact replay](flat-product-four-port-calibration.md)
+The same grouping with real sum and difference ports gives a finite calibration bound. Under PPT, a true probability deviation of at most $1/92611$ in each of the 400 signed ports gives raw purity strictly below 49. The four sign averages control the diagonal defect. [Four-port proof and exact replay](flat-product-four-port-calibration.md)
 
 The witness has a complex product decomposition. For an ordered coordinate pair $p$, write $P_p$ for its diagonal projector and $R_p^\pm=(P_p\pm iJ_p)/2$ for its two orthogonal rank-one projectors. The rectangle contribution to $C$ is $2(R_p^+\otimes R_q^-+R_p^-\otimes R_q^+)$. The five diagonal cells give coordinate product projectors. Thus the trace-one witness is a mixture of ten complex product vectors of weight $2/25$ and five coordinate product vectors of weight $1/25$. Its rank is 15, so 15 is the minimum number of product terms. Real product readouts of this mixture equal $1/25$. The complex product projectors $R_p^+\otimes R_q^-$ and $R_p^+\otimes R_q^+$ instead read $2/25$ and zero.
 

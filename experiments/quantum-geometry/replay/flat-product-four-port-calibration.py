@@ -152,19 +152,51 @@ def check_four_port_frame():
     print('Four-port Parseval identity and even-sector projection norm checked exactly.')
 
 
+def check_weighted_dual():
+    # Four orthogonal columns of squared norm 1/4. The first two rows overlap.
+    z = {(i, j): Q(0) for i, j in CELLS}
+    z[0, 0], z[1, 0] = Q(3, 10), Q(2, 5)
+    for i in range(2, D):
+        z[i, i - 1] = Q(1, 2)
+    row_populations = [sum(z[i, j]**2 for j in range(D)) for i in range(D)]
+    column_populations = [sum(z[i, j]**2 for i in range(D)) for j in range(D)]
+    h = sum(value**2 for value in row_populations + column_populations)
+    u = sum(sum(z[i, j] * z[k, j] for j in range(D))**2
+            for i, k in product(range(D), repeat=2))
+    q = sum(value**4 for value in z.values())
+    assert u == Q(1, 4) and h >= Q(2, 5) and 2*u - h <= 5*(h - 2*q)
+
+    double_axis = sum(((z[i, j]*z[k, ell] + z[i, ell]*z[k, j])/2)**2
+                      for (i, j), (k, ell) in product(CELLS, repeat=2) if i != k and j != ell)
+    axes = ([z[i, j]*z[k, j] for j in range(D)] for i, k in PAIRS)
+    transposed_axes = ([z[i, j]*z[i, ell] for i in range(D)] for j, ell in PAIRS)
+    sequences = [*axes, *transposed_axes]
+    one_axis = 2*sum(sum(value**2 for value in seq) for seq in sequences)
+    constant = 2*sum(sum(seq)**2 / D for seq in sequences)
+    doubly_centered = sum((z[i, j]**2 - row_populations[i]/D - column_populations[j]/D + Q(1, N))**2
+                          for i, j in CELLS)
+    marginal = sum((row_populations[i]/D + column_populations[j]/D - Q(2, N))**2 for i, j in CELLS)
+    assert double_axis == (1 + u)/2 - h + q
+    assert one_axis == h - 2*q and constant == (2*u - h)/5 > 0
+    assert doubly_centered == q - h/5 + Q(1, N)
+    assert marginal == h/5 - Q(2, N)
+    weighted = double_axis + Q(2, 3)*(one_axis - constant) + constant/4 + Q(4, 9)*doubly_centered + marginal/6
+    assert weighted == Q(1, 2) + Q(1, 225) + u/3 - Q(11, 36)*h + q/9
+    assert Q(1, 2) + Q(1, 225) + Q(14, 45)/2 - Q(43, 180)*Q(2, 5) == Q(127, 225)
+    assert 400 * Q(127, 225) == Q(2032, 9)
+
+
 def check_threshold():
-    root_lower = Q(168522995463527, 10**13)
-    root_upper = Q(168522995463528, 10**13)
-    assert root_lower**2 < 284 < root_upper**2
-    denominator = 4290
-    centered_cutoff = Q(381, 16)
-    upper = 25 + centered_cutoff * (1 + root_upper / denominator)**2 + Q(400, denominator**2)
-    assert upper < 49
-    preceding = denominator - 1
-    lower = 25 + centered_cutoff * (1 + root_lower / preceding)**2 + Q(400, preceding**2)
-    assert lower > 49
-    assert 25 * denominator == 107250
-    print("The four-port purity certificate holds at probability error 1/107250.")
+    squared_coefficient = Q(2032, 9)
+    centered_cutoff = Q(5951613, 250000)
+    for denominator, succeeds in ((92611, True), (92610, False)):
+        epsilon = Q(25, denominator)
+        isolated_root = (24 - centered_cutoff - (centered_cutoff*squared_coefficient + 400)*epsilon**2) / (
+            2*centered_cutoff*epsilon
+        )
+        assert isolated_root > 0
+        assert (isolated_root**2 > squared_coefficient) == succeeds
+    print("The four-port purity certificate holds at probability error 1/92611.")
 
 
 if __name__ == "__main__":
@@ -173,4 +205,5 @@ if __name__ == "__main__":
     settings = check_schedule()
     check_sharp_energy_fixture(settings)
     check_four_port_frame()
+    check_weighted_dual()
     check_threshold()

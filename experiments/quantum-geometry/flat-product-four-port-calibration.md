@@ -37,31 +37,36 @@ The constant 400 is sharp. Take \(V=\epsilon(J-I)\otimes(J-I)\) and \(X=0\). Eac
 
 If \(M=\|X\|_{\rm op}>0\), choose a real unit vector \(z\) whose eigenvalue for \(X\) is \(M\) or \(-M\), and give \(X\) the corresponding sign so its eigenvalue on \(z\) is \(M\). For each unit real \(u\), the compression of this signed \(X\) to \(u\otimes\mathbb R^5\) is zero by alternation. Let \(v\) be the normalized projection of \(z\) to that subspace if the projection is nonzero. The remaining eigenvalues of signed \(X\) are at least \(-M\), so its Rayleigh quotient at \(v\) is at least \(M(2|\langle v,z\rangle|^2-1)\). The zero quotient bounds the squared projection of \(z\) by \(1/2\). Taking \(u\) to be each left Schmidt vector shows all squared Schmidt coefficients \(\lambda_i\) of \(z\) are at most \(1/2\). They sum to one, so \(\sum_i\lambda_i^2\le1/2\).
 
-For \(P=zz^{\mathsf T}\), its even projection \(P_{\rm e}=(P+P^\Gamma)/2\) satisfies
+Reshape \(z\) into \(Z\) with row index in the first factor. Set \(u=\|ZZ^{\mathsf T}\|_{\rm F}^2=\sum_i\lambda_i^2\), \(q=\sum_{i,j}Z_{ij}^4\), and let \(h\) be the sum of the squared row populations and the squared column populations of \(Z\). Put \(P=zz^{\mathsf T}\), \(P_{\rm e}=(P+P^\Gamma)/2\), and let \(E\) be the squared deviations summed over the 400 ports. The expansion in Schmidt coordinates gives \(\|P_{\rm e}\|_{\rm F}^2=(1+u)/2\).
+
+The pair-incidence operator \(3I+J\) has eigenvalue 3 on zero-mean sequences and 8 on constant sequences. The exact formula for \(E\) therefore weights the mutually orthogonal parts of \(V\) as follows, relative to squared Frobenius norm. The constant diagonal part drops out because \(\operatorname{tr}V=0\).
+
+| Part | Weight in \(E\) | Squared mass of \(P_{\rm e}\) |
+|---|---:|---:|
+| Both indices change | \(1\) | \((1+u)/2-h+q\) |
+| One index changes, zero-mean sequence | \(3/2\) | \(h-2q-(2u-h)/5\) |
+| One index changes, constant sequence | \(4\) | \((2u-h)/5\) |
+| Doubly centered diagonal | \(9/4\) | \(q-h/5+1/25\) |
+| Row and column marginals of the centered diagonal | \(6\) | \(h/5-2/25\) |
+
+For instance, the sum of the two single-axis masses is \(h-2q\). The constant-sequence mass follows from row and column inner products, since projecting a five-entry sequence onto its mean contributes the square of its sum divided by 5. Dividing the last column by the respective weights and summing gives the weighted Cauchy–Schwarz estimate
 \[
- \|P_{\rm e}\|_{\rm F}^2=\tfrac12(1+\langle P,P^\Gamma\rangle_{\rm F})
- =\tfrac12(1+\textstyle\sum_i\lambda_i^2)\le3/4 .
+ |z^{\mathsf T}Vz|^2\le E\left(\frac12+\frac1{225}+\frac u3-\frac{11h}{36}+\frac q9\right).
 \]
-The middle identity follows by expanding \(z\) in Schmidt coordinates. Let \(q=\|\operatorname{diag}(P_{\rm e})\|_{\rm F}^2\). This diagonal contains the 25 squared coordinates of \(z\), so \(q\ge1/25\). The diagonal part of the pairing with \(V\) can use \(\operatorname{diag}(P_{\rm e})-I/25\) because \(\operatorname{tr}D=0\). Its squared norm is \(q-1/25\). Weighted Cauchy–Schwarz with the preceding even norm budget gives
+For distinct rows of \(Z\), the square of their inner product is at most five times the sum of the squared entrywise products. Apply the same inequality to distinct columns and add to obtain \(2u-h\le5(h-2q)\), or \(q\le(3h-u)/5\). Each list of five populations sums to one, so \(h\ge2/5\). Substitution with \(u\le1/2\) bounds the coefficient of \(E\) by \(127/225\). Evaluate \(\pm X\preceq I+V\) on \(z\) and use \(E\le400\epsilon^2\) to conclude
 \[
- |z^{\mathsf T}Vz|
- \le 20\epsilon\,\sqrt{3/4-q+\tfrac49(q-1/25)}
- \le \sqrt{284}\epsilon .
-\]
-Evaluating \(\pm X\preceq I+V\) on \(z\) gives
-\[
- \|X\|_{\rm op}\le 1+\sqrt{284}\epsilon .
+ \|X\|_{\rm op}\le 1+\sqrt{2032/9}\epsilon .
 \]
 The same estimate holds when \(X=0\).
 
 ## Purity and the probability threshold
 
-Put \(s=1+\sqrt{284}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(781/16\). Orthogonality of the parity spaces gives
+Put \(s=1+\sqrt{2032/9}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(12201613/250000\). Orthogonality of the parity spaces gives
 \[
  \operatorname{tr}(C^2)
- <25+\frac{381}{16}s^2+400\epsilon^2 .
+ <25+\frac{5951613}{250000}s^2+400\epsilon^2 .
 \]
-At \(\epsilon\le1/4290\), the right-hand side is below 49. Thus a true probability error of at most \(1/107250\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The four sign averages supply the diagonal contribution to the bound. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
+The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/92611\). Thus a true probability error of at most \(1/92611\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the radical comparison by isolating the square root and squaring a positive rational endpoint. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
