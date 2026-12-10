@@ -760,7 +760,7 @@ def upper_root(value):
     return upper
 
 
-def common_state_deficit_cap(even_energy, s, tail_passes):
+def common_state_deficit_cap(even_energy, s, tail_passes, *, condition_on_tail=False):
     z = s**2
     assert 0 < even_energy < 1
 
@@ -789,8 +789,14 @@ def common_state_deficit_cap(even_energy, s, tail_passes):
         assert 0 < T < U < L/2 and L*U/s < 4
         linear_deficit = (epsilon + (U/s)**2)/(1+b)
         slack = L*T - T*T - 2*even_energy
+        norm_squared = Q(96, 25) + L**2*linear_deficit**2
+        if condition_on_tail:
+            # To exclude t >= T, bound (L*t/s - 2)^2 at T on [T, U].
+            assert L*U/s < 2
+            x = L*T/s
+            norm_squared += x*x - 4*x
         assert slack > 0
-        assert slack**2 > even_energy*(Q(96, 25) + L**2*linear_deficit**2)
+        assert 0 < norm_squared and slack**2 > even_energy*norm_squared
         U = T
 
     # The same 18-state cap controls the largest one or two deficits.
@@ -914,15 +920,19 @@ def check_refined_traded_width():
     print("PASS exact sufficient width 1/12797 for strict raw PPT purity below 49.")
 
 
-def quadratic_traded_width_endpoint(width_denominator):
+def quadratic_traded_width_endpoint(width_denominator, *, condition_on_tail=False):
     M = Q(N, width_denominator)
     F, E = 123*M**2, 129*M**2
     s = 1 + Q(824633, 100000)*M
     z = s**2
+    if condition_on_tail:
+        first_tail, second_tail = Q(27, 1000), Q(119, 5000)
+    else:
+        first_tail, second_tail = Q(29, 1000), Q(1, 40)
     d = common_state_deficit_cap(F, s, (
-        (Q(81, 100), Q(9, 5), Q(29, 1000)),
-        (Q(19, 20), Q(97, 50), Q(1, 40)),
-    ))
+        (Q(81, 100), Q(9, 5), first_tail),
+        (Q(19, 20), Q(97, 50), second_tail),
+    ), condition_on_tail=condition_on_tail)
     assert 0 < d <= Q(1, 20)
     trace_cap = upper_root(Q(48, 25)*E)
     h = 1 - (1 + (trace_cap + z*upper_root(Q(84, 25)*F))/4)/z
@@ -970,6 +980,25 @@ def check_quadratic_traded_width():
     assert -Q(1345, 10**8) < wider_seed < -Q(1344, 10**8)
     assert wider_feedback > 1
     print("PASS exact sufficient width 1/12773 for strict raw PPT purity below 49.")
+
+
+def check_conditioned_traded_width():
+    d, h, _, _, seed, feedback, old_margin = quadratic_traded_width_endpoint(
+        12769, condition_on_tail=True
+    )
+    assert d == Q(23965615677741438739, 505064194837629187500)
+    assert h == Q(2104342189761016093, 134683785290034450000)
+    assert Q(850, 10**8) < seed < Q(851, 10**8)
+    assert Q(13854, 10**4) < feedback < Q(13855, 10**4)
+    assert old_margin < 0
+    assert quadratic_traded_width_endpoint(12769)[4] < 0
+
+    _, _, _, _, wider_seed, wider_feedback, _ = quadratic_traded_width_endpoint(
+        12768, condition_on_tail=True
+    )
+    assert -Q(2852, 10**8) < wider_seed < -Q(2851, 10**8)
+    assert wider_feedback > 1
+    print("PASS exact sufficient width 1/12769 for strict raw PPT purity below 49.")
 
 
 def check_critical_traded_width(mask):
@@ -1037,3 +1066,4 @@ if __name__ == "__main__":
     print("Joint even and odd bounds certify raw purity below 49 at width 1/34150.")
     check_refined_traded_width()
     check_quadratic_traded_width()
+    check_conditioned_traded_width()

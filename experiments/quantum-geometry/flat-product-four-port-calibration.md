@@ -531,10 +531,10 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/12773\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 1/12769\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12773}<m_*\le
+ \frac1{12769}<m_*\le
  \sqrt{\frac{125500144807722695531481}{10000038349966337354598897500}}.
 \]
 The set of real PPT states at the target purity is closed and compact and is
@@ -993,6 +993,34 @@ purity at least 49. The width \(1/12772\) gives a negative seed with
 these constants. This seed calculation leaves that endpoint open.
 Compactness gives \(1/12773<m_*\). The exact ray below continues to
 bound \(m_*\) from above.
+
+### Conditioning the tail estimate on the proposed upper bound
+
+At \(M_0=25/12769\) the same sign-count guards force 12 large
+eigenvalues of each sign under the raw purity contradiction hypothesis.
+The remaining eigenvalue \(t\) may vanish, so this covers both ranks 24
+and 25 of \(X\). Write \(U\) for the current upper bound on \(t\), starting
+at \(s/2\). To exclude \(t\ge T\), use \(0<T<U<L/2\) and \(LU/s<2\).
+On \([T,U]\), \(Lt-t^2-2F\) increases and \((Lt/s-2)^2\) decreases.
+The centered norm calculation in the small-eigenvalue bound therefore gives
+\[
+ LT-T^2-2F \le
+ \sqrt{F\bigl[96/25-4LT/s+(LT/s)^2+L^2J^2\bigr]},\qquad
+ J=\frac{\epsilon+(U/s)^2}{1+b}.
+\]
+The same-state identity \(\langle V,Y\rangle=0\) supplies the coefficient
+whose squared norm contains \((Lt/s-2)^2\). The replay checks positive
+left sides and the strict reverse squared inequalities for
+\((b,L,T)=(81/100,9/5,27/1000)\) and \((19/20,97/50,119/5000)\), using
+the first bound as \(U\) in the second pass.
+
+Use \(T=119/5000\) in the 18-direction deficit estimate and apply the same
+eight quadratic rectangle updates. The shared leakage rows give
+\(850/10^8<g_0<851/10^8\) and \(13854/10^4<4ck_0<13855/10^4\).
+The endpoint contradiction gives strict purity below \(49/625\) for
+\(m\le1/12769\) by nesting the boxes. At this endpoint the half-widths for
+\(Q_\alpha/16\) are \(1/204304,1/408608\). At \(1/12768\) the same
+calculation has a negative seed and leaves the purity bound open.
 
 ### An exact PPT ray
 
