@@ -300,6 +300,89 @@ def audit_nonuniform_row(k, rows, signs, nominal):
                                 -shift/(25-4*k))[group]
 
 
+# Local-setting-only realization. The same fresh hidden branch distribution
+# is used for every fixture, setting pair and preceding transcript.
+U5 = F(1,5)
+SINGLETON_ALPHA = F(25,21)*SINGLETON_SHIFT
+rho1, _, _ = channel_parameters(1, NONUNIFORM_RADIUS, SINGLETON_SHIFT)
+rho2, _, _ = channel_parameters(2, NONUNIFORM_RADIUS, SINGLETON_SHIFT)
+local_weights = (SINGLETON_ALPHA, rho2-SINGLETON_ALPHA, rho1-rho2, 1-rho1)
+assert all(w > 0 for w in local_weights) and sum(local_weights) == 1
+assert local_weights == (F(1,3360000000), F(5712817,6720000000),
+                         F(1088151,1280000000), F(1277823693,1280000000))
+branch_den = lcm(*(w.denominator for w in local_weights))
+assert branch_den == 26880000000
+assert tuple(w*branch_den for w in local_weights) == (8,22851268,22851171,26834297553)
+
+
+def local_matrices(reset_ports):
+    # These four local stochastic matrices use only one setting and raw port.
+    # Given the common branch, the two wings draw independently.
+    keep = tuple(tuple(F(u == v) for v in range(5)) for u in range(5))
+    uniform = ((U5,)*5,)*5
+    reset = (tuple(F(1,len(reset_ports)) if v in reset_ports else F(0)
+                   for v in range(5)),)*5
+    matrices = (reset, uniform, keep if len(reset_ports)==5 else uniform, keep)
+    assert all(sum(row)==1 and min(row)>=0 for matrix in matrices for row in matrix)
+    return matrices
+
+
+alice_supports = ((3,4),(1,2),(1,2),(3,4),tuple(range(5)))
+bob_supports = (tuple(range(5)),(3,4),(1,2),(1,2),(3,4))
+alice_matrices = tuple(map(local_matrices, alice_supports))
+bob_matrices = tuple(map(local_matrices, bob_supports))
+
+
+def local_kernel(i,j,rows,k):
+    A, B = alice_matrices[i], bob_matrices[j]
+    kernel = []
+    for a,b in product(range(5),repeat=2):
+        kernel.append(tuple(sum(w*left[a][u]*right[b][v]
+                                for w,left,right in zip(local_weights,A,B))
+                            for u,v in product(range(5),repeat=2)))
+    assert all(sum(row)==1 and min(row)>=0 for row in kernel)
+    if k:
+        redraw, active_mass, neutral_mass = channel_parameters(
+            k, NONUNIFORM_RADIUS, SINGLETON_SHIFT)
+        # Compare all raw-input/output entries with the pair-aware kernel.
+        for raw,row in enumerate(kernel):
+            assert row == tuple((1-redraw)*(raw==out) +
+                                redraw*(active_mass if e>=0 else neutral_mass)
+                                for out,(e,_) in enumerate(rows))
+    return kernel
+
+
+def audit_local_row(nominal,kernel,k,i,j):
+    actual = tuple(sum(p*row[out] for p,row in zip(nominal,kernel))
+                   for out in range(25))
+    assert sum(actual)==1 and min(actual)>0
+    pa, pb = alice_supports[i], bob_supports[j]
+    if k:
+        expected_tv = NONUNIFORM_RADIUS
+    else:
+        # The nominal idle ports are independent and uniform. The three
+        # non-reset branches preserve U25, and the first resets to pa x pb.
+        assert nominal == [F(1,25)]*25
+        expected_tv = SINGLETON_ALPHA*(1-F(len(pa)*len(pb),25))
+        assert actual == tuple((1-SINGLETON_ALPHA)/25 +
+                               (SINGLETON_ALPHA/(len(pa)*len(pb))
+                                if u in pa and v in pb else 0)
+                               for u,v in product(range(5),repeat=2))
+        assert expected_tv > 0
+    assert tv(actual,nominal)==expected_tv<=NONUNIFORM_RADIUS
+    # For each wing the marginal depends only on its own setting.
+    for support,indices in ((pa,[slice(u*5,u*5+5) for u in range(5)]),
+                            (pb,[slice(v,25,5) for v in range(5)])):
+        marginal = tuple(sum(actual[indices[u]]) for u in range(5))
+        expected = tuple((1-SINGLETON_ALPHA)*U5 +
+                         (SINGLETON_ALPHA/len(support) if u in support else 0)
+                         for u in range(5))
+        assert marginal == expected
+        assert tv(marginal,[U5]*5) == (F(5,7)*SINGLETON_SHIFT
+                                         if len(support)==2 else 0)
+    return expected_tv
+
+
 # Audit the raw physical label model for the reference and target trials.
 sharp_trials = ((544170, '54_4170', 729818), (544169, '54_4169', -243199))
 prior_radii = (F(5474,10**8), F(56,10**6), F(NEW_RADIUS_NUM,TRANSFER_DEN))
@@ -312,6 +395,8 @@ def ports(mid):
 
 counts = Counter()
 nonuniform_rows = 0
+local_tvs = Counter()
+local_kernel_cells = 0
 for i,j in product(range(5),repeat=2):
     rows = []
     for (p,u),(q,v) in product(ports(i),ports(j)):
@@ -325,12 +410,15 @@ for i,j in product(range(5),repeat=2):
         # The four active labels form the product of two local port pairs.
         active_pairs = {(r//5,r%5) for r,(e,_) in enumerate(rows) if e >= 0}
         assert len({a for a,b in active_pairs}) == len({b for a,b in active_pairs}) == 2
+    kernel = local_kernel(i,j,rows,k)
+    local_kernel_cells += sum(map(len,kernel))
     for x,y,c,z in product((-1,1),repeat=4):
         signs = (x,y,x*c,y*c,c,z)
         nominal = [F(5+2*s*signs[e],125) if e>=0 else F(1,25) for e,s in rows]
         assert sum(nominal) == 1
         audit_nonuniform_row(k, rows, signs, nominal)
         nonuniform_rows += 1
+        local_tvs[audit_local_row(nominal,kernel,k,i,j)] += 1
         for m in prior_radii + sharp_radii:
             keep = 1-m*125/(4*k) if k else F(1)
             assert 0 <= keep <= 1
@@ -346,6 +434,12 @@ for i,j in product(range(5),repeat=2):
 assert all(counts[m] == 400 for m in prior_radii + sharp_radii)
 print('1200 exact physical setting, fixture, radius rows')
 print('800 additional exact physical setting, fixture, radius rows')
+assert local_kernel_cells == 15625
+assert local_tvs == Counter({NONUNIFORM_RADIUS:80, SINGLETON_SHIFT:192,
+                             F(5,7)*SINGLETON_SHIFT:128})
+print('local-setting-only instrument',local_kernel_cells,'kernel cells,',
+      sum(local_tvs.values()),'conditional fixture and setting rows')
+print('local-setting-only TV counts', sorted((str(r),n) for r,n in local_tvs.items()))
 
 # Each exact hit weight dominates its grid weight. At most 74/(25*grid)
 # is moved to stay, whose exact mass is at least 17/25.

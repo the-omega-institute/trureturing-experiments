@@ -580,6 +580,100 @@ at 54.4077 ppm gives a negative certificate margin. If the singleton
 tilt is removed and the neutral ratios are rematched, the call
 difference at their common neutral ratio is \(-11/150000000000\).
 
+### Local-setting-only realization at 54.4078 ppm
+
+The same active kernels admit a separated implementation after changing
+the idle laws. Use the preceding \(e,s,\rho_1,\rho_2\) and
+\(\alpha=25s/21\). For the zero-based physical port order in the replay,
+the local reset supports are
+
+| Local setting | Alice | Bob |
+|---|---|---|
+| 0 | 3,4 | all five |
+| 1 | 1,2 | 3,4 |
+| 2 | 1,2 | 1,2 |
+| 3 | 3,4 | 1,2 |
+| 4 | all five | 3,4 |
+
+On each paid shot, independently of the fixture, settings, nominal
+ports, preceding transcript and decoder seed, draw a hidden common
+branch with the following weights.
+
+* \(\alpha\). Each wing independently redraws uniformly on its local
+  reset support.
+* \(\rho_2-\alpha\). Each wing independently redraws uniformly over
+  all five ports.
+* \(\rho_1-\rho_2\). Each wing redraws uniformly over all five ports
+  except that Alice at setting 4 and Bob at setting 0 keep their ports.
+* \(1-\rho_1\). Each wing keeps its port.
+
+The weights are positive and sum to one. They have integer counts
+\((8,22851268,22851171,26834297553)\) over \(26880000000\).
+A fresh uniform common draw over those counts suffices. Once the
+branch is chosen, the wings use fresh independent private randomness.
+Each wing uses only its local setting, nominal port and branch. In
+particular, no communication or access to the remote setting is
+needed. The local stochastic postprocessing of a nominal projective
+measurement with projectors \(\Pi_x\) gives the outcome instrument
+\(\sigma\mapsto\sum_x K(u\mid x)\Pi_x\sigma\Pi_x\). Summing over
+outcomes gives a trace-preserving map. The branch selects a product
+of such local instruments.
+
+At the four singleton settings the reset supports give exactly the
+active rectangle. The combined branches give the same full transition
+kernel as the preceding pair-aware construction. At the shared
+setting \((4,0)\) the first two branches both give independent uniform
+resets and the last two keep both ports, reproducing that full kernel
+as well.
+
+On every idle setting the nominal law is independent uniform on 25
+labels. Write \(D_A,D_B\) for the respective uniform distributions
+on the local reset supports. The new idle law is
+\((1-\alpha)U_{25}+\alpha D_A\otimes D_B\).
+It is fixture-independent. The 12 idle settings with two-port
+supports on both wings have TV \(s\); the other eight have TV
+\(5s/7\). Thus the largest joint TV over all settings and fixtures
+is exactly \(e\). The local output marginal is
+\((1-\alpha)U_5+\alpha D_A\) or
+\((1-\alpha)U_5+\alpha D_B\), independent of the remote setting.
+Freshness of the branch, private draws and copies ensures these same
+joint rows conditional on the fixture, chosen setting and every
+accessible past. This calibration averages over the hidden branch.
+For example, at a singleton the first branch alone has TV \(21/25\).
+
+The full preceding pair-aware table cannot satisfy local marginal
+consistency, as its active and idle Alice marginals at \((2,3)\)
+and \((2,2)\) demonstrate. The new table changes all idle laws and
+keeps the active kernels. A causal decoder can simulate either
+experiment on the other by paying for each selected shot, forwarding
+the active label and replacing the idle label by a fresh sample
+from the desired fixture-independent idle law for that setting.
+Induction on the conditional transcript laws with the same decoder
+seed preserves the complete simulated transcript and stopping and
+decision laws for every fixture. This classical simulation occurs
+at the decoder after each paid shot and requires no communication
+between measurement wings.
+
+Consequently the exact preceding strict 279-copy converse transfers
+to the separated model, including policies choosing among all 25
+settings and stopping early. Equivalently, equip the auxiliary
+reference with the same fixture-independent idle laws to give
+idle likelihood ratio one. The reference's lower bound survives
+the same paid simulation. The active ratios, call inequality and
+iid product sum are unchanged. The margin remains in
+\((170628,170629)/10^{15}\).
+The robust upper bound for arbitrary conditionally joint-TV calibrated
+rows applies to this subclass as well. The identity instrument is
+admissible for the nominal converse. The exact minimum in this
+local-setting-only model is therefore 280 on \([54.4078,104.49]\)
+ppm and 279 on \([0,47.5298]\) ppm under the stated fixed-fixture,
+paid-copy, worst-fixture risk criterion. Exact uniform output local
+marginals would exclude this construction. The existing uniform
+one-wing reset certificate at 54.4170 ppm remains applicable.
+The replay checks all 15,625 raw transition entries and 400
+fixture/setting rows, including every idle law and both local
+marginals.
+
 Run the nominal replay above to verify exclusion through 278.
 The following commands verify the robust controller and the
 reference and transferred adverse bounds. The C++ build uses
