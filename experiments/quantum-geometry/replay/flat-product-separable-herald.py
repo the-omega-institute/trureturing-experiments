@@ -157,6 +157,95 @@ def check_rank_two_leakage():
     print(f"PASS exact skew rows, sharp scalar leakage, SEP ceiling {ceiling}, four-plane ceiling {four_plane_ceiling}")
 
 
+def rectangle_remainder(residual, rectangles):
+    remainder = [row[:] for row in residual]
+    for (i, j), (k, l), coherence, weights in rectangles:
+        first, second, cross_first, cross_second = weights
+        assert min(weights) > 0
+        assert first * second == cross_first * cross_second == coherence**2
+        for (row, col), weight in zip(((i, j), (k, l), (i, l), (k, j)), weights, strict=True):
+            index = 5*row + col
+            remainder[index][index] = add(remainder[index][index], (-weight, 0))
+        row, col = 5*i + j, 5*k + l
+        remainder[row][col] = add(remainder[row][col], (-coherence, 0))
+        remainder[col][row] = add(remainder[col][row], (-coherence, 0))
+    assert all(remainder[i][j] == ZERO for i, j in product(range(25), repeat=2) if i != j)
+    diagonal = [remainder[i][i] for i in range(25)]
+    assert all(real >= 0 and imag == 0 for real, imag in diagonal)
+    return [real for real, _ in diagonal]
+
+
+def check_improved_completion():
+    q = Q(5, 131)
+    v = q**2
+    loss = Q(131, 80)
+    delta = loss * v
+    z = Q(1, 410)
+    slack = Q(1, 10**6)
+    a = 1 / (2 * (loss - v/2 - z)) + slack
+    b = loss - Q(3, 2) - slack
+    c = loss - 2*a - slack
+    cells = list(product(range(5), repeat=2))
+    residual = [[(int(i == j), 0) for j in range(25)] for i in range(25)]
+    for index, (i, j) in enumerate(cells):
+        if i < 4 and j < 4:
+            weight = 1 - delta - (Q(1, 2) if i in (1, 2) and j in (1, 2) else 0)
+            assert 0 < weight < 1
+            residual[index][index] = add(residual[index][index], (-weight, 0))
+
+    # Substitute the square root into the signed-table output Gram exactly.
+    # A common denominator sqrt(2) in the columns makes the fifth numerator
+    # proportional to sqrt(2q). Each Gram entry has degree at most four.
+    x = [ONE, I, ZERO, ZERO, ZERO]
+    eta = [ZERO, ZERO, (-1, 0), conj(I), ZERO]
+    zeta = [scale(-1, conj(entry)) for entry in eta]
+    for theta in (1, -1):
+        values = {}
+        for t in (0, 1, -1, 2, -2):
+            u = [add(h, mul((0, theta*q), j)) for h, j in zip(eta, zeta, strict=True)]
+            u[4] = (t, theta*t)
+            columns = [x, u]
+            values[t] = branch_gram(columns, list(map(octonion_conjugate, columns)))
+        assert values[1] == values[-1] and values[2] == values[-2]
+        bell = (0, 1, -1, 0)
+        t_squared = 2*q
+        for i, j in product(range(4), repeat=2):
+            at_zero, at_one, at_two = (values[t][i][j] for t in (0, 1, 2))
+            from_zero = add(at_one, scale(-1, at_zero))
+            quartic = scale(Q(1, 12), add(add(at_two, scale(-1, at_zero)), scale(-4, from_zero)))
+            quadratic = add(from_zero, scale(-1, quartic))
+            exact_entry = add(at_zero, add(scale(t_squared, quadratic), scale(t_squared**2, quartic)))
+            assert exact_entry == (2 * (1+q) * bell[i] * bell[j], 0)
+
+    # In these coordinates x is e_1. The fifth coordinate of u carries
+    # one factor of sqrt(q), and the two sign choices cancel every odd power.
+    for theta in (1, -1):
+        u = (ZERO, ZERO, ONE, (0, theta*q), (1, theta))
+        for row, (i, j) in enumerate(cells):
+            for col, (k, l) in enumerate(cells):
+                left = add(mul(u[i], conj(u[k])), (int(i == k == 1), 0))
+                right = add(mul(u[j], conj(u[l])), (int(j == l == 1), 0))
+                radical_power = (i, j, k, l).count(4)
+                if radical_power % 2 == 0:
+                    contribution = scale(q**(radical_power//2) / 4, mul(left, right))
+                    residual[row][col] = add(residual[row][col], scale(-1, contribution))
+
+    rectangles = (
+        ((2, 2), (3, 3), v/2, (a*v, v/(4*a), v/2, v/2)),
+        ((2, 3), (3, 2), -v/2, (v/2, v/2, a*v, v/(4*a))),
+        ((2, 3), (4, 4), -v, (b*v, v/b, v, v)),
+        ((3, 2), (4, 4), -v, (b*v, v/b, v, v)),
+        ((2, 4), (4, 2), -q, (q, q, c*v, 1/c)),
+        ((3, 4), (4, 3), -q**3, (q**3, q**3, z*v, v*v/z)),
+    )
+    assert min(rectangle_remainder(residual, rectangles)) == Q(1, 686440000)
+
+    assert (1+q)**2 / 2 < 1
+    probability = (16 * (1-delta) + 2*q) / 25
+    assert probability == Q(2101, 3275) > Q(513, 800)
+    print(f"PASS mixed singlet Grams and 625 completeness entries for eight success and 49 failure products, p={probability}")
+
+
 def main():
     check_fixture()
     check_rank_two_leakage()
@@ -239,23 +328,7 @@ def main():
         ((2, 4), (4, 2), Q(-1, 32), (Q(1, 32), Q(1, 32), Q(5, 4096), Q(4, 5))),
         ((3, 4), (4, 3), Q(-1, 32768), (Q(1, 32768),) * 4),
     )
-    remainder = [row[:] for row in transformed]
-    for (i, j), (k, l), coefficient, weights in rectangles:
-        a, b, cross_a, cross_b = weights
-        assert all(weight > 0 for weight in weights)
-        assert a*b == cross_a*cross_b == coefficient**2
-        for cell, weight in zip(((i, j), (k, l), (i, l), (k, j)), weights, strict=True):
-            index = pairs.index(cell)
-            remainder[index][index] = add(remainder[index][index], (-weight, 0))
-        first, second = pairs.index((i, j)), pairs.index((k, l))
-        for row, column in ((first, second), (second, first)):
-            remainder[row][column] = add(remainder[row][column], (-coefficient, 0))
-    for row, column in product(range(25), repeat=2):
-        value = remainder[row][column]
-        if row == column:
-            assert value[0] >= 0 and value[1] == 0
-        else:
-            assert value == ZERO
+    rectangle_remainder(transformed, rectangles)
     print("PASS six four-phase product rectangles and nonnegative diagonal separable remainder")
     transpose = [[residual[5*i+l][5*k+j] for k, l in product(range(5), repeat=2)]
                  for i, j in product(range(5), repeat=2)]
@@ -286,6 +359,7 @@ def main():
     print(f"PASS single compressed violation raw={raw_probability} four-plane={cost}")
     print(f"PASS exact eight-branch residual is positive definite, p={raw_total / 25}")
     print("PASS rational dual coefficients, p <= 56/75 by analytic branch inequality")
+    check_improved_completion()
 
 
 if __name__ == "__main__":

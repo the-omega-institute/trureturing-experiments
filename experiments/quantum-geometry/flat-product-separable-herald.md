@@ -1,6 +1,6 @@
 # Exact singlet success with a separable instrument
 
-One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $513/800$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25=512/800$ on the same input. For complete separable instruments the rate lies in $[513/800,17/25)$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
+One copy of the canonical normalized five-by-five octonion Gram admits a complete separable instrument that heralds the two-qubit singlet with probability $2101/3275$. Its eight success maps and its failure maps are all products after refining their flags. Finite fixed local instruments and one-way local communication have sharp rate $16/25$ on the same input. For complete separable instruments the rate lies in $[2101/3275,17/25)$. The positive semidefinite witness below also gives $56/75$ as an upper bound under the sole joint success-effect constraint. [Canonical Gram and local-instrument bound](flat-product-fixed-herald-singlet.md)
 
 ## Branch constraints
 
@@ -91,6 +91,37 @@ The average leaves exactly the coherence $c$ and its adjoint together with the f
 
 Subtracting these six averages from $I-E$ leaves a diagonal matrix with nonnegative entries, verified by the replay with exact rational arithmetic. Each remaining diagonal term is itself a product projector with nonnegative weight. Each product vector in the decomposition gives a product Kraus map to the fixed product failure state by taking its adjoint and preparing the two local output basis vectors. Undoing Bob's coordinate change by $K$ preserves this product form. Together with the eight successful maps this gives a trace-preserving separable instrument, with success probability $513/800$.
 
+## A higher-rate complete packing
+
+Use the same four quaternion-plane branches and corrections. For the four mixed branches take
+$$
+ q=\frac5{131},\qquad
+ u_\theta=\eta+\theta q\zeta,\qquad
+ \alpha_{\theta,\sigma}=\sigma(1+\theta)\sqrt q
+ \quad(\theta\in\{i,-i\},\,\sigma\in\{1,-1\}).
+$$
+The adjoint column maps before weighting are $A=(x,u_\theta+\alpha_{\theta,\sigma}e)$ and $B=KA$. In the quaternion matrix coordinates of the branch constraints, $x=\operatorname{diag}(0,\sqrt2)$ and $u_\theta$ has off-diagonal entries $\sqrt2\,\theta q$ and $\sqrt2$. The determinant and adjugate give $n(x)=0$, $n(u_\theta)=-2\theta q=-\alpha_{\theta,\sigma}^2$, and $x\widetilde u_\theta+u_\theta\widetilde x=0$. The two off-diagonal products are opposite, each with squared norm $2+2q$, so the raw singlet trace is $4(1+q)$. Use the scaled column maps $A/2$ and $KA/\sqrt2$ to give weight $1/8$ to each mixed effect. Both are contractions because the largest unscaled local eigenvalue is $(1+q)^2$.
+
+Put $v=q^2$, $k=131/80$, and $\delta=kv$. Give each plane branch weight $1-\delta$, with $1/2$ subtracted for the $(1,1)$ branch. Averaging the mixed effects over $\sigma$ cancels the odd powers of $\sqrt q$. Use the same six rectangles and corner order as above, with
+$$
+ z=\frac1{410},\qquad s=\frac1{10^6},\qquad
+ a=\frac1{2(k-v/2-z)}+s,\qquad b=k-\frac32-s,\qquad c=k-2a-s.
+$$
+
+| Rectangle in the order above | Coherence | Four diagonal weights |
+| --- | ---: | --- |
+| 1 | $v/2$ | $av,\ v/(4a),\ v/2,\ v/2$ |
+| 2 | $-v/2$ | $v/2,\ v/2,\ av,\ v/(4a)$ |
+| 3 and 4 | $-v$ | $bv,\ v/b,\ v,\ v$ |
+| 5 | $-q$ | $q,\ q,\ cv,\ 1/c$ |
+| 6 | $-q^3$ | $q^3,\ q^3,\ zv,\ v^2/z$ |
+
+The replay computes the four mixed output Grams from the signed table by exact even-polynomial interpolation at $\sqrt{2q}$. It then constructs the success-effect sum and subtracts the six averages from its complement. All 600 off-diagonal entries vanish, and the 25 diagonal entries have positive minimum $1/686440000$. The four phases and the diagonal remainder give 49 product maps to the product failure state. The eight successful maps have total probability
+$$
+ p=\frac{16(1-\delta)+2q}{25}=\frac{2101}{3275}.
+$$
+At the specified $k$, the quadratic rate is largest at $q=1/(16k)=5/131$. The displayed rectangle weights verify completeness there.
+
 ## A strict upper bound for complete separable instruments
 
 In Bob's changed coordinates, write $C'=(I\otimes K) C (I\otimes K)$ and $X=(2I-C')/25$ for the partial transpose of the normalized input. Identify a vector on the two input wings with its $5\times5$ coefficient matrix. This identification preserves the Frobenius norm and identifies Schmidt rank with matrix rank.
@@ -130,7 +161,7 @@ Relative to $H\oplus\mathbb C e_4$, the skew row span has block form $D=\begin{p
 
 If $p=17/25$, every success vector saturates the leakage inequality and $\operatorname{tr}(TY)=\operatorname{tr}Y$. Since $Y$ has strictly positive scalar weight, the latter condition requires $\langle w_0,Tw_0\rangle=1$. Only scalar-bearing success vectors contribute to this expectation. The preceding classification puts them all in $H\otimes H$, so their partial sum is bounded by $P_H\otimes P_H$, giving $\langle w_0,Tw_0\rangle\le4/5$. This is a contradiction.
 
-The strict inequality holds for the supremum as well. In the relaxed optimization retain $0\preceq T\preceq I$ and require $T$ to be a nonnegative sum of projectors onto unit Schmidt-rank-at-most-two vectors. This feasible set is compact. Each member has trace at most 25 and is a factor in $[0,25]$ times an element of the compact finite-dimensional convex hull of those unit projectors. The preceding exclusion of equality applies to every such sum, and the continuous linear objective attains its maximum on the compact set. Thus the supremum $p_*$ for complete separable instruments satisfies $513/800\le p_*<17/25$.
+The strict inequality holds for the supremum as well. In the relaxed optimization retain $0\preceq T\preceq I$ and require $T$ to be a nonnegative sum of projectors onto unit Schmidt-rank-at-most-two vectors. This feasible set is compact. Each member has trace at most 25 and is a factor in $[0,25]$ times an element of the compact finite-dimensional convex hull of those unit projectors. The preceding exclusion of equality applies to every such sum, and the continuous linear objective attains its maximum on the compact set. Thus the supremum $p_*$ for complete separable instruments satisfies $2101/3275\le p_*<17/25$.
 
 For one-way communication the sharper $16/25$ bound follows from the existing per-sender-flag estimate. For each sender flag $a$ the receiver may choose a fresh finite instrument with $\sum_b B_{b\mid a}B_{b\mid a}^\dagger\preceq I$. The bound $25\sum_b p_{ab}\le4\operatorname{tr}(P_H A_a A_a^\dagger)$ only uses that budget for the fixed $a$. Summing over $a$ gives $16/25$. Signed octonion conjugation relates the swapped restricted Gram to the original by local unitaries, so either wing can send. The two-success-outcome construction attains the bound with the receiver holding the final accept bit. In this schedule both wings can draw their settings independently at a prescribed later time on every trial. [Sharp finite local instruments](flat-product-fixed-herald-singlet.md)
 
@@ -142,4 +173,4 @@ The exact optimum of complete separable instruments and the optimal success of i
 python3 -B experiments/quantum-geometry/replay/flat-product-separable-herald.py
 ~~~
 
-The replay follows the signed table and verifies the branch Grams, the failure-effect decomposition, and the rank-two leakage premises and constants.
+The replay follows the signed table and verifies the branch Grams, both failure-effect decompositions, and the rank-two leakage premises and constants.
