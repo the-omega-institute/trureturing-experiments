@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<950991/50000\). The feasible set is closed
+attained maximum \(19\le M<95079/5000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
@@ -90,6 +90,7 @@ Then \(f\le3+e+F_0\) implies \(F_0\ge\eta+3e\), and
 c_0+b_0=\frac{h_0}{h_0+F_0}\le e/m\le1/4,\qquad
 r_0\le2(c_0+b_0)^2\le1/8,\qquad b_0\le1/8.
 \]
+The bound on \(b_0\) uses \(b_0<c_0\) on the positive edge.
 Delete the leading alignment's row and column of deficit \(d_0\).
 The whole skew part and the removed symmetric border each have rank
 at most two. On the retained hyperplane, contraction gives
@@ -303,7 +304,238 @@ To bound the corner, use \(b_0\le\min(3s/4,56A_0/43)\) and
 \(f\le3+\sqrt{s^2+b_0^2}-b_0\) implies
 \(b_0\le\Delta+\Delta^2/(2(s-\Delta))\).
 
+## Third-slice constraints
+
+Use the leading slice \(P=A(z_0)\) in the same frame as \(W\) and
+\(U\). The collision's auxiliary SVD is used only for the scalar
+energy and deficit estimates. The estimates below use \(\eta>0\). The older angular guard
+\(\eta\ge1/64\) is used only in the earlier covers. The bound
+\(f\le3+\sqrt{e+b_0^2}-b_0\) gives
+\[
+b_0\le\min\!\left(\tfrac18,\frac{e-m^2}{2m},
+                 \Delta+\frac{\Delta^2}{2(s-\Delta)}\right),
+\qquad 0\le\Delta\le s-m<s .
+\]
+Write \(R=e+8b_0^2/7\) for the retained deficit bound. The completion
+weights above also give \(\|E_4\|_{\rm F}^2\le R\) directly by summing
+the retained row and column weights. A unit \(v\) can be chosen
+orthogonal to the deleted coordinate, the off-diagonal symmetric
+border, and the at most two-dimensional range of \(K\). In particular
+\[
+Wv=W^T v=E_4v=B,\qquad
+j^2=\|B\|^2\le\min(R,Q+2Ra_0).
+\]
+Use \(Q+(23/15)Ra_0\) in place of \(Q+2Ra_0\) when \(R\le15/64\).
+Here \(j\) denotes this common norm. The unsigned plane bound gives
+both \(\|Uv\|,\|U^Tv\|\le L=\sin\min(\pi/2,\arcsin j+\theta)\).
+Each norm is at least \(\sqrt t\).
+
+Let \(V_*=(s-m-\Delta)/g\), and put \(\beta=\langle z_0,u\rangle\).
+The leading four-space contains \(z_0\) and \(w\perp z_0\), so
+the inner product in the remaining three directions has magnitude
+at most \(\sqrt{V_*}\sqrt{X-\beta^2}\). The reverse triangle
+inequality with the bottom-line contribution gives
+\[
+c\ge A-\sqrt{V_*}\sqrt{X-\beta^2},\qquad
+A=\sqrt{(1-X)(1-V_*)},\quad |\beta|\le\sqrt X .
+\]
+Through the same bottom line, \(\theta\le\min(\pi/2,\arcsin\sqrt X+
+\arcsin\sqrt{V_*})\).
+
+For a retained unit \(x\), the functional \(z\mapsto x^TA(z)x\) has
+norm at most one and value at least \(\sqrt{1-R}\) on \(z_0\).
+Thus the retained symmetric corner of \(A(z)\) has operator norm at
+most \(\sqrt R\|z\|\) for \(z\perp z_0\). Average the left and right
+squared norm quadratic forms at \(v\) before taking their minor.
+With \(D_v=(\|Uv\|^2+\|U^Tv\|^2)/2\ge t\), this gives
+\[
+c\le \langle B,\operatorname{sym}(U)v\rangle+
+       \sqrt{(1-j^2)(1-D_v)}.
+\]
+The mixed term is at most \(j(|\beta|+\sqrt R)\). The transverse
+functional \(z\mapsto\langle B,\operatorname{sym}(A(z))v\rangle\)
+also has value \(j^2\) at \(w\) and norm at most \(j\sqrt R\).
+Resolving \(u\) along \(z_0,w\) and their orthogonal complement
+therefore bounds the mixed term by \(j|\beta|+cj^2+B_*\), where
+\(B_*=j\sqrt{R-j^2}\sin\theta\le\min(R/2,j\sqrt R)\sin\theta\).
+Combining each estimate with the covariance lower bound absorbs
+\(\sqrt{V_*}\sqrt{X-\beta^2}+j|\beta|\) into \(G=\sqrt{X(V_*+j^2)}\)
+by Cauchy--Schwarz. For the first estimate, apply Cauchy--Schwarz
+again to \(j\sqrt R+\sqrt{(1-j^2)(1-t)}\). For the second, use
+\(c\le1\) and \(\sqrt{1-j^2}\le1-j^2/2\).
+The two signed tests thus require
+\[
+A\le G+\sqrt{1-t+R},\qquad
+A\le G+\sqrt{1-t}+(1-\sqrt{1-t}/2)j^2+B_* .
+\]
+Keeping \(D_v\) in the averaged minor gives \(D_v\le1-C_0^2\)
+if \(C_0=A-G-j^2-B_*>0\).
+
+### Fourth singular value of the same witness
+
+The deleted diagonal square is at most \(D_0=\min(1,\Delta/(s-e))\).
+The two opposite-sign eigenvalues of the symmetric border, the
+energy lower bound \(\|H_{\rm sym}\|_{\rm F}^2\ge1+s-\Delta\), and
+Weyl's inequality give opposite-sign eigenvalues of \(H_{\rm sym}\)
+of magnitude at least
+\[
+\mu=\sqrt{(1+s-\Delta-R)/2-D_0/4}-\sqrt{D_0}/2-\sqrt R
+\]
+when the radical is defined and \(\mu>0\).
+Let \(\Pi\) project onto the skew support of \(K\), which has dimension
+two since \(\|K\|_{\rm F}^2\ge2-\Delta>0\). As above,
+\(\|H_{\rm sym}\Pi\|_{\rm F}^2\le\Delta\) and
+\(\kappa\ge\sqrt{1-\Delta/2}\). For an eigenvector \(x\) of \(H_{\rm sym}\)
+with \(|\lambda|\ge\mu\), put \(d^2=\|\Pi x\|^2\le\Delta/\mu^2\).
+The Rayleigh numerator on \((I-\Pi)x\) is
+\(\lambda(1-2d^2)+\langle\Pi x,H_{\rm sym}\Pi x\rangle\).
+The last term has absolute value at most \(\sqrt\Delta\,d^2\).
+If \(\mu^2>2\Delta\), division by \(1-d^2\) gives opposite-sign
+Rayleigh bounds on the compressed \(H_{\rm sym}\) of magnitude at least
+\(h_*=\mu-(\mu+\sqrt\Delta)\Delta/(\mu^2-\Delta)\).
+
+On the four-space formed by the skew support and the two corresponding
+compressed eigenvectors, the diagonal blocks of \(W\) have least
+singular values at least \(k_*=\sqrt{1-\Delta/2}-\sqrt\Delta\) and
+\(h_*\) when positive. The off-diagonal blocks have norm at most
+\(\sqrt\Delta\). For unit input with block norms \(x,y\), Cauchy--Schwarz
+and the two reverse triangle inequalities bound the projected output
+norm below by \(k_*x^2+h_*y^2-2\sqrt\Delta\,xy\).
+Its least quadratic eigenvalue
+\[
+q_*=\tfrac12\left(k_*+h_*-\sqrt{(k_*-h_*)^2+4\Delta}\right)
+\]
+is a lower bound for \(\sigma_4(W)\) whenever it is positive.
+The unsigned minor on the two-dimensional least right space of \(U\)
+gives the cap \(\sin\min(\pi/2,\arcsin\sqrt t+\theta)\).
+
+### Transport through the collision slice
+
+Transpose the whole pencil if needed to select the smaller norm
+\(b_U=\|Uv\|\). Let \(b_{\max}^2\) be the upper bound on \(b_U^2\)
+from \(D_v\), or one if \(C_0\le0\). A contradiction follows if
+\(b_{\max}^2<t\). Since \(\|U\|_{\rm F}^2\ge3+m\) and the first two
+squared singular values are at most one, the gap above the bottom
+pair is at least \(\gamma=1+m-3t\). When \(\gamma>0\) and
+\(\delta_U=\sqrt{(b_{\max}^2-t)/\gamma}<1\), the normalized projection
+onto the right least space has the form \(v_R=pv+z\) with
+\(0\le p\le1\) and \(\|z\|\le\delta_U\). Set \(y=Uv_R/\sqrt t\).
+Then \(y\) is unit and \(U^Ty=\sqrt t\,v_R\). The third-slice
+quadratic-form bound above gives \(|v^TUv|\le\sqrt X+\sqrt R\).
+Consequently
+\[
+|\langle v,y\rangle|\le(\sqrt X+\sqrt R+L\delta_U)/\sqrt t,\qquad
+\langle U^Ty,W^Ty\rangle\le\sqrt t\,j+\sqrt t\,\delta_U\|W^Ty\|.
+\]
+For the alternative \(y=Uv/b_U\), the alignment bound is
+\((\sqrt X+\sqrt R)/\sqrt t\). The mixed bound is
+\(b_Uj+\mathrm{err}\,\|W^Ty\|\) with
+\(\mathrm{err}^2\le(1-t)(b_{\max}^2-t)/t\). Indeed the spectral
+inequality \(a^2\le(1+t)a-t\) on \(a\in[t,1]\), applied to \(U^TU\),
+bounds \(\|U^Ty-b_Uv\|^2\) by
+\((1-b_U^2)(b_U^2-t)/b_U^2\). Both constructions use \(t>0\).
+
+For either construction, if \(\alpha<1\) bounds \(|\langle v,y\rangle|\),
+min-max on \(\operatorname{span}(v,y_\perp)\), where \(y_\perp\) is the
+unit component perpendicular to \(v\), gives
+\[
+\|W^Ty\|\ge\sqrt{\max(0,q_*^2-j^2)}\sqrt{1-\alpha^2}-\alpha j
+\]
+when \(q_*>0\). With a positive lower bound \(x_0\) for this norm,
+the left minor bounds \(c\) by
+\(\mathrm{mix}+\mathrm{err}\,x+r_t\sqrt{1-x^2}\) at \(x=\|W^Ty\|\),
+using the corresponding mixed bound and \(r_t\ge\sqrt{1-t}\).
+At outward upper bounds on \(\mathrm{err},r_t\), this expression is
+nonincreasing on \([x_0,1]\) if
+\(x_0^2(\mathrm{err}^2+r_t^2)\ge\mathrm{err}^2\).
+Evaluate at \(x_0\) and compare strictly with the covariance lower
+bound on \(c\).
+
+### Refinements for the 19.0158 cover
+
+Let \(S\) be the two-dimensional skew support and \(\Pi\) its orthogonal
+projection. Averaging the squared norms of \(W\) and \(W^T\) on an
+orthonormal basis of \(S\) gives
+\(\|H_{\rm sym}\Pi\|_{\rm F}^2+2\kappa^2\le2\).
+Write \(H_S\) for the compression of \(H_{\rm sym}\) to \(S\). In order
+two the compressed \(W\) has determinant
+\[
+\kappa^2+\det H_S\ge\kappa^2-\tfrac12\|H_S\|_{\rm F}^2
+                 \ge2\kappa^2-1\ge1-\Delta>0.
+\]
+Its largest singular value is at most one, so its least singular value
+is at least \(1-\Delta\). Use this lower bound for \(k_*\).
+
+Let \(J\) be an upper bound on \(\|E_4\|_{\rm F}\) from the corner
+estimates, which also bounds \(j\). Let \(h\) be the off-diagonal
+symmetric border vector. Then
+\[
+2\|h\|^2\ge 1+s-\Delta-D_0-J^2.
+\]
+When this lower bound is positive, compress \(H_{\rm sym}\) to the
+deleted coordinate and \(h/\|h\|\). Its diagonal entries have magnitudes
+at most \(a=\sqrt{D_0}\) and \(b=J\). Comparing in Loewner order
+with diagonals \((a,b)\) and \((-a,-b)\) at the same off-diagonal
+entry \(\|h\|\), and using interlacing, gives a second lower bound on
+both signed eigenvalue magnitudes,
+\[
+\mu_{\rm border}
+=\sqrt{(1+s-\Delta-D_0-J^2)/2+(a-b)^2/4}-(a+b)/2
+\]
+when positive. The bound increases with the squared border norm and
+decreases with each diagonal magnitude. Round the squared border
+bound down and the magnitudes up before forming \((a-b)^2\), then round
+the square root and half difference down. Take the larger of this
+bound and the earlier Weyl bound for \(\mu\), with the same Rayleigh
+quotient guard \(\mu^2>2\Delta\).
+
+The transverse part of \(z\mapsto v^TA(z)v\) has norm at most \(\sqrt R\),
+and its value at \(w\) is \(v^TB\), of magnitude at most \(j\).
+Resolving \(u\) along \(z_0,w\) and the orthogonal component of norm at most
+\(\sin\theta\) gives the refined diagonal bound
+\[
+|v^TUv|\le\sqrt X+\min(\sqrt R,J+\sqrt R\sin\theta).
+\]
+Use this rounded-up numerator bound in both transport tests.
+
 ## Exact closed-box check
+
+Use \(\eta_*=790/50000\) for the refined third-slice cover and
+\(\eta_*=795/50000\) for the earlier third-slice cover, on the same
+grid \(N=50000\cdot2^{24}\). The linear and energy exclusions use the
+earlier outer cuts described below. In a surviving outer box, the
+projection quotient \((H-\eta-4e)/(1-\eta-5e)\) decreases in
+\(\eta,e\) for \(H\le1/2\). Its derivative numerators are \(H-1+e\)
+and \(5H-4-\eta\). For \(V_*\) use \(H=s_{\rm hi}-\Delta_{\rm lo}\).
+The closed inner interval \([0,s_{\rm hi}-m_{\rm lo}]\) contains
+every feasible \(\Delta\). The six leaf labels are unsigned residual,
+first and second signed minors,
+fourth singular value, unprojected transport or \(b_{\max}^2<t\),
+and projected transport. The projected test is attempted before
+unprojected transport.
+
+Round all bounds outward with integer square roots and divisions.
+Use a positive lower denominator for each refinement, cap sine
+addition at \(\pi/2\), and skip the fourth-value or transport test
+when its stated guards fail. Lower endpoints for \(k_*,h_*\) and an
+upper endpoint for \(\sqrt\Delta\) lower the quadratic on nonnegative
+block norms. The transport test checks the stationary condition on
+the very same upper pair used to evaluate its right-hand side.
+The root box and each inner interval are split into closed children
+sharing the midpoint. Inner depth six or grid exhaustion with an
+unexcluded child causes outer refinement. An unexcluded outer box
+at grid resolution or the split limit causes a nonzero exit.
+
+Outer count slots 0 and 1 correspond to the linear and energy cuts.
+An outer box excluded by a complete inner cover goes in slot
+\(2+\operatorname{OR}(1\ll i)\), over all its accepting inner rules \(i\).
+The 19.0159 regression uses 72,758 outer splits and excludes all 72,759
+leaves with the earlier estimates. The refined replay uses 78,532
+outer splits and excludes all 78,533 leaves. It excludes the closed
+threshold \(\eta\ge790/50000\), so attainment gives the strict upper
+bound \(M<95079/5000\), an improvement of \(1/10000\).
+
+## Earlier exact covers
 
 Set \(\eta_*=991/50000>1/64\), and take
 \(N=50000\cdot2^{24}\) so the threshold and outer endpoints are
@@ -377,9 +609,9 @@ children contain the midpoint and every leaf must pass an exclusion test.
 python3 -I -B experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py
 ~~~
 
-The replay gives 802 linear, 78289 energy, 41494 angular, 22389
-fourth-singular-value and 30451 completion concentration exclusions
-after 173424 splits, for 173425 leaves.
+The retained five-cut replay gives 802 linear, 78289 energy, 41494
+angular, 22389 fourth-singular-value and 30451 completion concentration
+exclusions after 173424 splits, for 173425 leaves.
 Reaching the split limit or the grid resolution raises an error.
 Together with the matrix reduction and attainment, this finite
 integer computation excludes the upper endpoint and gives the strict bound.
@@ -403,8 +635,10 @@ constraint.
 
 Earlier four-cut runs at \(19.02048\) and with only the first minor
 guard at \(19.0205\) reached grid exhaustion. The five-cut run at
-\(950990/50000\) also reaches grid exhaustion, leaving that ceiling
-undecided. Full-class sharpness at 19
-remains open. The strict upper bound here is a mathematical proof
-using the pinned skew theorem and exact integer cover. Its Lean
-formalization and hosted checks are pending.
+\(950990/50000\) also reached grid exhaustion. The third-slice
+cover at 19.0159 reaches open grid cells at \(\eta_*=750/50000\)
+and at zero. The refined cover reaches open grid cells at
+\(\eta_*=700/50000\) and at zero. An open cell records an unresolved
+necessary condition. Full-class sharpness at 19 remains open.
+Lean formalization of the strict
+endpoint and hosted checks are pending.
