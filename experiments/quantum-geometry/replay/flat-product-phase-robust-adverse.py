@@ -539,3 +539,36 @@ for radius, label, floor, digest in (
     observed_digest = sha256(str(margin).encode('ascii')).hexdigest()
     assert observed_digest == digest
     print(f'risk_margin_{label} floor_1e15', floor, observed_digest)
+
+
+# Independent private local product readout and exact convex-order transfer.
+PRODUCT_SHIFT = F(346853, 10**12)
+for numerator, floor, digest in (
+    (5440777602, 105591, '9d7011fded88942a93dc0bbbec10b678f7f9616b5d4cfae0de6b1a00f4d08eaf'),
+    (5440777600, -87857, '00e6949891273d2d1fa1d45702a878d22f3bd17900e27f28f601d2069516d5c2'),
+):
+    radius = F(numerator, 10**14)
+    q1, q2 = (target_masses(k, radius, F(0)) for k in (1, 2))
+    erase1 = PRODUCT_SHIFT / F(4, 25)
+    erase2 = PRODUCT_SHIFT * F(17, 21) / F(8, 25)
+    p1, p2 = reference_masses(1, erase1), reference_masses(2, erase2)
+    neutral = p1[2] / q1[2]
+    assert neutral == p2[2] / q2[2]
+
+    def call(q, p, threshold):
+        return sum(max(0, v-threshold*u) for u, v in zip(q, p))
+
+    defect = call(q2, p2, neutral) - call(q1, p1, neutral)
+    assert defect == PRODUCT_SHIFT / 4800
+    comparator = (p1[0]-defect, p1[1]+defect, p1[2])
+    laws = ((q1, comparator), (q1, p1), (q2, p2), ((F(1),), (F(1),)))
+    assert all(sum(q) == sum(p) == 1 and min(q+p) > 0 for q, p in laws)
+    knots = {v/u for q, p in laws for u, v in zip(q, p)}
+    assert all(call(q1, comparator, t) >= call(q, p, t)
+               for q, p in laws for t in knots)
+    assert call(q1, comparator, neutral) == call(q2, p2, neutral)
+    margin, strict = trinomial_transfer(q1, comparator, (36, 24, 219))
+    assert strict == 24583
+    assert F(floor, 10**18) < margin < F(floor+1, 10**18)
+    assert sha256(str(margin).encode('ascii')).hexdigest() == digest
+    print('independent_product', radius, 'margin_floor_1e18', floor, digest)
