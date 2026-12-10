@@ -539,11 +539,13 @@ on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
 \(0\le m\le 1/12432\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<m_*\le
- \sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}.
+ \frac1{12432}<m_*\le w_S<\frac{3542530982}{10^{12}}
+ <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
+ <m_{\rm rat}.
 \]
+The rational PPT state constructed below attains the width \(w_S\).
 The set of real PPT states at the target purity is closed and compact and is
-nonempty by the refined ray below. The maximum weighted port deviation is continuous,
+nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
 \(m/16,m/32\), which at \(m=1/12432\) are \(1/198912,1/397824\).
@@ -1234,8 +1236,8 @@ all 400 ports and gives
 Here the wide maximum is \(m_{\rm ray}\) and the narrow maximum is
 \(177126549583/100000000000000<m_{\rm ray}/2\). At
 \(\lambda=\sqrt{24/\|H\|_F^2}<1\) the purity reaches \(49/625\).
-The squared width \(24m_{\rm ray}^2/\|H\|_F^2\) gives the upper endpoint
-of the bracket, with width between \(0.00354253098247\) and
+The squared width \(24m_{\rm ray}^2/\|H\|_F^2\) gives an upper bound
+on \(m_*\), with width between \(0.00354253098247\) and
 \(0.00354253098248\).
 
 The same triangle also gives a rational state. Use the symmetric
@@ -1260,7 +1262,36 @@ and narrow maxima over the same fixed mask are
  <\frac{m_{\rm rat}}2 .
 \]
 This gives an explicit rational PPT state at purity \(49/625\) and
-width \(m_{\rm rat}\). The refined ray gives the smaller upper endpoint.
+width \(m_{\rm rat}\). The refined ray crosses the target purity at a
+width smaller than \(m_{\rm rat}\).
+
+### A rational state below both refined witness widths
+
+Split the rational centered matrix \(A\) above into the even and odd
+parts \(V=(A+A^\Gamma)/2\) and \(X=(A-A^\Gamma)/2\). Partial transpose
+is an orthogonal involution for the Frobenius inner product, so
+\(V\perp X\). Write \(v=\|V\|_F^2\), \(x=\|X\|_F^2\), and \(v+x=24\).
+With \(t=7/10^{12}\) and \(q=vxt^2\), define
+\[
+ S=\frac{(1-q-2xt)V+(1-q+2vt)X}{1+q}.
+\]
+Both parts are traceless. The direction \(vX-xV\) is orthogonal to \(A\)
+and has squared norm \(24vx\). Thus
+\[
+ \|S\|_F^2=24\frac{(1-q)^2+4q}{(1+q)^2}=24.
+\]
+Every real product projector \(Q_\alpha\) is fixed by partial transpose.
+The \(X\) component contributes zero to its probability deviation, so
+the deviations are all scaled by \(f=(1-q-2xt)/(1+q)\),
+where the exact replay checks \(0<f<1\).
+
+The replay constructs \(S\) from the existing refined triangle and checks
+both \(I+S-I/10^{11}\succeq0\) and \(I+S^\Gamma-I/10^{11}\succeq0\)
+by exact Schur complements. The state \((I+S)/25\) therefore has
+purity \(49/625\) and width \(w_S=fm_{\rm rat}\). Checking all 400
+deviations with the fixed traded mask gives \(w_S<3542530982/10^{12}\).
+Squaring the positive cap puts it strictly below the refined ray's
+width at the purity crossing.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py

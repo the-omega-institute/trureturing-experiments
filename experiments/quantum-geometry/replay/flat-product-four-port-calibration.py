@@ -1185,6 +1185,23 @@ def check_critical_traded_width(mask):
     return upper_square
 
 
+def improve_rational_traded_witness(centered):
+    gamma = partial_transpose(centered)
+    even = [[(centered[i][j] + gamma[i][j])/2 for j in range(N)] for i in range(N)]
+    odd = [[(centered[i][j] - gamma[i][j])/2 for j in range(N)] for i in range(N)]
+    even_energy = sum(value**2 for row in even for value in row)
+    odd_energy = sum(value**2 for row in odd for value in row)
+    assert even_energy > 0 and odd_energy > 0 and even_energy + odd_energy == 24
+    parameter = Q(7, 10**12)
+    q = even_energy*odd_energy*parameter**2
+    even_scale = (1 - q - 2*odd_energy*parameter)/(1 + q)
+    odd_scale = (1 - q + 2*even_energy*parameter)/(1 + q)
+    assert 0 < even_scale < 1
+    improved = [[even_scale*even[i][j] + odd_scale*odd[i][j]
+                 for j in range(N)] for i in range(N)]
+    return improved, even_scale
+
+
 def check_refined_traded_upper(mask, previous_square):
     ray = read_traded_ray("flat-product-four-port-refined-traded-ray.json")
     energy, wide, narrow = check_traded_ppt_pencil(mask, ray, Q(1, 10**9))
@@ -1214,6 +1231,17 @@ def check_refined_traded_upper(mask, previous_square):
     assert narrow == Q(1124326898234981401007422, 634759105150243753269826525)
     assert 2*narrow < wide and upper_square < wide**2 < previous_square
     print(f"PASS exact rational 400-port PPT witness at purity 49/625 and width {wide}.")
+
+    improved, even_scale = improve_rational_traded_witness(witness)
+    improved_energy, improved_wide, improved_narrow = check_traded_ppt_pencil(
+        mask, improved, Q(1, 10**11)
+    )
+    assert improved_energy == 24
+    assert (improved_wide, improved_narrow) == (even_scale*wide, even_scale*narrow)
+    assert 2*improved_narrow < improved_wide < Q(3542530982, 10**12)
+    assert Q(3542530982, 10**12)**2 < upper_square
+    print("PASS exact improved rational 400-port PPT witness at purity 49/625 "
+          "and width below 3542530982/10^12, strictly below both refined upper witnesses.")
 
 
 if __name__ == "__main__":
