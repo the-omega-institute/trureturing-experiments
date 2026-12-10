@@ -1,0 +1,42 @@
+{
+  "status": "supporting_checks_passed",
+  "assertions": 2293,
+  "counts": {
+    "original_input_provenance": 1,
+    "symbolic_root_chord": 3,
+    "symbolic_entropy": 1,
+    "symbolic_slope_matching": 4,
+    "symbolic_integrated_modulus": 3,
+    "directed_universal_budget": 3,
+    "exact_universal_budget": 5,
+    "directed_stable_entropy": 128,
+    "literal_source_range": 153,
+    "literal_source_symmetry": 153,
+    "literal_source_full_tail": 153,
+    "literal_signed_chord": 102,
+    "synthetic_two_root_algebra": 102,
+    "literal_complete_modulus": 102,
+    "literal_slope_envelope": 102,
+    "exact_cone_coefficients": 30,
+    "directed_cones": 1248
+  },
+  "cone_parameter_cases": 180,
+  "original_input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "program_sha256": "7b7515b1668ddc26370747562c9e51a3585c519c17a2d52eb8ad697297cb632e",
+  "symbolic_backend": "sympy 1.14.0",
+  "directed_backend": "python-flint arb, 512 bits",
+  "universal_budget_upper_exact": "10461511701/107374182400",
+  "claims_checked": [
+    "p = sigma*q*(Kprime(r)-T_r)-C by cusp/cylinder matching",
+    "signed complete reciprocal chord slope identity",
+    "integrated Jprime modulus and stable entropy quotient",
+    "positive orientation: d < s*t*exp(-31*q/s), under A>=32*q",
+    "negative orientation: t<exp(-A/2) or d<s*t*exp(-15*q/s)"
+  ],
+  "boundaries": [
+    "All-point original physical/source realization remains an uncompiled premise.",
+    "Synthetic affine-J fixtures are algebra controls, not the original physical K or T0.",
+    "No actual original root, responsible cusp, signed T_r or original p is acquired.",
+    "No original-root exclusion, Lean/kernel, freeze or registration result is claimed."
+  ]
+}
