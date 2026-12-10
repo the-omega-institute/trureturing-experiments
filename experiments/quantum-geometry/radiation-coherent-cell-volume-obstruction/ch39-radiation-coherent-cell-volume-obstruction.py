@@ -3,7 +3,7 @@
 import argparse
 from fractions import Fraction
 from hashlib import sha256
-from math import cos, exp, log, pi, sin, sqrt
+from math import cos, exp, log1p, pi, prod, sin, sqrt
 from pathlib import Path
 
 SOURCE = "radiation-areal-reciprocal-quantization"
@@ -35,13 +35,15 @@ def check_sampling():
                 observed = 2*pi*sum(v*v for v in q)/length
                 exact = 2*pi*mean*mean+pi*sum(1/k for k in range(1,n+1))
                 assert abs(observed-exact) < 1e-9
-                peak = max(profile(x) for x in fine)
-                a = peak-mean
+                samples_exp = sum(exp(v) for v in q)/length
                 assert abs(sum(q)-length*mean) < 1e-9
-                assert sum(abs(v-mean) for v in q) <= 2*length*a+1e-8
-                j0 = max(range(length), key=q.__getitem__)
-                total = sum(v for j,v in enumerate(q) if j != j0)
-                assert total <= (length-1)*mean + 1e-9
+                bound = 2*length*log1p(samples_exp*exp(-mean))
+                assert sum(abs(v-mean) for v in q) <= bound+1e-8
+                integral = sum(exp(profile(x)) for x in fine)/len(fine)
+                shifted = [sum(exp(profile(x+theta)) for x in grid)/length
+                           for theta in fine[::32]]
+                assert abs(sum(shifted)/len(shifted)-integral) < 1e-7*integral
+                assert sum(value <= 2*integral for value in shifted)*2 >= len(shifted)
                 count += 1
     return count
 
@@ -69,10 +71,46 @@ def check_conditional_momentum():
     return count
 
 
+def determinant(matrix):
+    rows = [list(row) for row in matrix]
+    value = Fraction(1)
+    for j in range(len(rows)):
+        pivot = next((i for i in range(j,len(rows)) if rows[i][j]), None)
+        if pivot is None:
+            return Fraction(0)
+        if pivot != j:
+            rows[j], rows[pivot] = rows[pivot], rows[j]
+            value = -value
+        entry = rows[j][j]
+        value *= entry
+        for i in range(j+1,len(rows)):
+            scale = rows[i][j]/entry
+            for k in range(j+1,len(rows)):
+                rows[i][k] -= scale*rows[j][k]
+            rows[i][j] = Fraction(0)
+    return value
+
+
+def check_weighted_difference():
+    count=0
+    for length in (3,5,9,17):
+        for weights in ([Fraction(1)]*length,
+                        [Fraction(i+1, i+2) for i in range(length)],
+                        [Fraction((i%3)+1, i+1) for i in range(length)]):
+            total=sum(weights)
+            matrix = []
+            for j in range(length-1):
+                matrix.append([weights[j]*(int(k<j)-sum(weights[k+1:])/total)
+                               for k in range(length-1)])
+            assert abs(determinant(matrix)) == prod(weights)/total
+            count += 1
+    return count
+
+
 def phase_volume_example():
     for n in (100, 1000, 10000, 100000):
-        energy = 0.1*sqrt(n/log(n))
-        base = energy*energy*log(exp(1)*energy*n)/n
+        energy = 0.1*n
+        base = energy*energy/(n*n)
         assert base < 1
         print("N =", n, "cell-volume base =", f"{base:.7g}")
 
@@ -87,6 +125,7 @@ def main():
     print("Exact discrete frequency checks:", check_frequencies())
     print("Configuration sampling fixtures:", check_sampling())
     print("Conditional momentum fixtures:", check_conditional_momentum())
+    print("Weighted-difference determinant fixtures:", check_weighted_difference())
     phase_volume_example()
 
 

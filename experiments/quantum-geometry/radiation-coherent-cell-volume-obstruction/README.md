@@ -17,84 +17,68 @@ The constant trace mean may therefore be a function of the cutoff. All coordinat
 
 ## Configuration sublevel volume
 
-Let E≥1 and consider an energy sublevel H≤E. Write M=max q, a=M−q̄≥0. The function M−q is nonnegative and has mean a. Its complex Fourier coefficients therefore have modulus at most a, since the Fourier exponential has modulus one. For each nonzero integer frequency the coefficient of q has the same modulus bound. Summing the derivative Fourier series gives \(\|q'\|_\infty\le N(N+1)a\). Consequently the one-unit neighborhood of the maximum has length at least a fixed positive multiple of \([N^2(1+a)]^{-1}\). The first energy bound then implies
-
-\[
- M\le\log(C E N^2(1+a)).
-\]
-
-Since \(M=a+\bar q\) and \(\log(1+a)\le a/2+C_0\), this gives
-
-\[
- a\le C[\log(eEN)+(-\bar q)_+],\qquad
- e^{\bar q}\le CE.                                              \tag{1}
-\]
-
-The second inequality is Jensen applied to the positive configuration term. Constants may be enlarged uniformly when passing between normalized average and the coordinate integral.
-
-Use L=2N+1 equally spaced sample points \(x_j=2\pi j/L\). The weighted sample map
+Let \(E\ge1\) and use \(L=2N+1\) equally spaced sample points \(x_j=2\pi j/L\). The weighted sample map
 
 \[
  \mathcal S(q)_j=\sqrt{2\pi/L}\,q(x_j)
 \]
 
-is an isometry from the degree-N real trigonometric space with its coordinate L² pairing onto Euclidean \(\mathbb R^L\). Indeed q² has degree at most 2N<L, so its discrete average equals the circle average. The nonconstant coefficient space maps to the zero-sum hyperplane. Constant means give parallel affine hyperplanes.
+is an isometry from the real trigonometric space of degree N in the coordinate L² pairing onto Euclidean \(\mathbb R^L\). Indeed q² has degree at most \(2N<L\), so its discrete average equals the circle average. The nonconstant coefficient space maps to the zero-sum hyperplane. Constant means give parallel affine hyperplanes.
 
-At the grid points, \(q(x_j)-\bar q\le a\) and their sum is zero by Fourier quadrature. Thus the total absolute deviation is at most 2La, and the weighted sample nonconstant vector lies in a zero-sum section of an L1 ball of radius \(r=2\sqrt{2\pi L}a\).
+The energy sublevel S={H≤E} is invariant under common spatial translations of q and P, which are orthogonal transformations of each coefficient space and preserve Liouville volume. The average over spatial translation θ of \(L^{-1}\sum_j e^{q(x_j+\theta)}\) equals the circle average of \(e^q\), at most CE by the configuration bound. At least half of translations therefore satisfy \(L^{-1}\sum_j e^{q(x_j+\theta)}\le 2CE\). Integrating the corresponding indicator over S and θ and using translation invariance, Tonelli gives \(\operatorname{vol}(S)\le 2\operatorname{vol}(S_{\rm grid})\), where \(S_{\rm grid}\) imposes the latter grid bound at θ=0. The inequality is valid for extended volumes.
 
-An affine hyperplane section of an L1 ball of radius r in \(\mathbb R^L\) has d-dimensional volume at most \(\sqrt L(2r)^d/d!\). To see this, delete the last coordinate. The remaining vector lies in the d-dimensional L1 ball with volume \((2r)^d/d!\). The omitted coordinate is given by the sum constraint and the graph has constant Jacobian \(\sqrt L\). Using \(d!\ge(d/e)^d\) and \(d=2N\), the configuration volume is bounded by
+On this grid write \(f_j=q(x_j)-\bar q\), so \(\sum_j f_j=0\). The elementary bound \(t_+\le\log(1+e^t)\) and concavity of the logarithm give
 
 \[
- \operatorname{vol}_d\{q: \exists P,\ H(q,P)\le E\}
- \le\left[\frac{C(\log(eEN)+(-\bar q)_+)}{\sqrt N}\right]^d.    \tag{2}
+ \sum_j|f_j|=2\sum_j(f_j)_+
+ \le 2L\log(1+2CEe^{-\bar q}).
 \]
 
-Here (1) gives a common radius bound for the entire projection onto the q coordinates.
+The weighted sample vector of nonconstant coefficients thus lies in a zero-sum section of an L1 ball of radius \(r=2\sqrt{2\pi L}\log(1+2CEe^{-\bar q})\).
+
+An affine hyperplane section of an L1 ball of radius r in \(\mathbb R^L\) has d-dimensional volume at most \(\sqrt L(2r)^d/d!\). Delete one coordinate. The remaining vector lies in the d-dimensional L1 ball of volume \((2r)^d/d!\), and the omitted coordinate satisfies the sum constraint with graph Jacobian \(\sqrt L\). Using \(d!\ge(d/e)^d\) and d=2N, the configuration volume of the grid-restricted projection is at most
+
+\[
+ \left[\frac{C\log(1+CEe^{-\bar q})}{\sqrt N}\right]^d.       \tag{1}
+\]
 
 ## Conditional momentum volume
 
-Fix any such q. The corresponding momentum sublevel may be empty. If nonempty, consider any two admissible momenta P₁,P₂ with the same prescribed mean. The difference \(\Delta P=P_1-P_2\) has zero mean, so it vanishes somewhere on the circle. For their retained shape difference \(\Delta u=\Delta P/R\), the total-variation bound on the two energies gives
+Fix any q in that projection. If the momentum sublevel is nonempty, fix one admissible P_* with the prescribed mean. For another admissible P, write \(p_j=P(x_j)-P_*(x_j)\), \(R_j=R_*e^{q(x_j)}\), and \(v_j=p_j/R_j\). Their continuous shape difference has total variation at most \(2E/c\), by subtracting the two quantities \(u-2q/3\) in the positive momentum bound. The grid samples obey
 
 \[
- \operatorname{TV}(\Delta u)\le
- \operatorname{TV}(u_1-2q/3)+\operatorname{TV}(u_2-2q/3)
- \le 2c^{-1}E .
+ \sum_j p_j=0,\qquad
+ \sum_{j=0}^{L-2}|v_{j+1}-v_j|\le 2E/c.                    \tag{2}
 \]
 
-Because \(\Delta u\) is zero somewhere, this controls every pointwise difference. Hence
+Write y_j=v_{j+1}-v_j for j=0,...,L-2. The map from y to p on the zero-sum hyperplane is linear and invertible. From \(v_j=v_0+\sum_{k<j}y_k\), the weighted sum constraint \(\sum_jR_jv_j=0\) gives
 
 \[
-                  |P_1(x)-P_2(x)|\le CE e^{q(x)}.               \tag{3}
+ v_0=-\sum_{k=0}^{L-2}y_k\frac{\sum_{j>k}R_j}{\sum_jR_j}.
 \]
 
-This conditional argument uses neither a sign of the individual momenta nor their magnitude. It uses only the fixed common mean and the positive trace profile.
-
-Apply the same isometric grid coordinates to P. By (3) its possible jth weighted sample lies in an interval of length at most \(CE e^{q(x_j)}/\sqrt L\). Delete the coordinate j₀ at which the sampled q is largest. The conditional volume in the affine mean-P hyperplane is at most the product of the remaining lengths times the Jacobian \(\sqrt L\). The sum of the sampled q is \(L\bar q\) and \(q(x_{j_0})\ge\bar q\). Therefore
+In the Jacobian from y to the vector \((v_0,\ldots,v_{L-2})\), subtract successive rows to recover \(y_0,\ldots,y_{L-3}\). The remaining coefficient of \(y_{L-2}\) in \(v_0\) is \(-R_{L-1}/\sum_jR_j\). Multiplying by the diagonal conversion from v to p gives the absolute determinant of the forward map after deleting the last p coordinate,
 
 \[
- \operatorname{vol}_d\{P:H(q,P)\le E\}
- \le\sqrt L\left[\frac{CE}{\sqrt L}\right]^d
-          \exp\left(\sum_{j\ne j_0}q(x_j)\right)
- \le\left[\frac{CEe^{\bar q}}{\sqrt N}\right]^d .            \tag{4}
+              \frac{\prod_{j=0}^{L-1}R_j}{\sum_{j=0}^{L-1}R_j}.
 \]
 
-The last constant absorbs \(\sqrt L\) uniformly in N.
-
-All sublevels are closed, the projections are Lebesgue measurable (or the bound can be applied directly to the explicitly enclosing configuration ball), and Tonelli integrates the conditional volume (4). Combining (2) and (4), note from (1) that
+The full weighted sample volume has the additional Jacobian \(\sqrt L(2\pi/L)^{d/2}\), by the isometric sampling and hyperplane graph. The L1 ball for y in (2) has volume \((4E/c)^d/d!\). Since the samples have geometric mean \(R_*e^{\bar q}\), the arithmetic-geometric mean inequality implies \(\prod_jR_j/\sum_jR_j\le (R_*e^{\bar q})^d/L\). Therefore the conditional momentum volume in the nonconstant coefficients is at most
 
 \[
- e^{\bar q}[\log(eEN)+(-\bar q)_+]
- \le CE\log(eEN)+1/e.
+                \left[\frac{CEe^{\bar q}}{N^{3/2}}\right]^d.   \tag{3}
 \]
 
-It follows that the joint nonlinear sublevel has phase volume
+The estimate holds for every prescribed momentum mean. It controls the volume using differences of admissible fields of the same mean.
+
+Integrate (3) over the enclosing configuration ball of (1), use \(x\log(1+b/x)\le b\) for x>0, b≥0, and include the translation factor two. This proves
 
 \[
  \operatorname{vol}_{2d}\{H\le E\}
- \le\left[\frac{C E^2\log(eEN)}{N}\right]^d.                  \tag{5}
+     \le 2\left[\frac{CE^2}{N^2}\right]^d.                  \tag{4}
 \]
 
-This estimate is independent of both prescribed means. The role of conditional volume matters here. A momentum estimate that only bounded the absolute momentum instead of its differences would require an extra sign or mean condition.
+All sublevels are closed and the explicit enclosing ball suffices for the Tonelli estimate. The bound is uniform in both prescribed means.
 
 ## From Liouville volume to operator spectrum
 
@@ -111,25 +95,25 @@ For \(b_N=(1+H)^{-1}\) the complementary region has \(b_N\le1/(1+E)\). Therefore
 
 \[
  \|B_N\|\le
- \left[\frac{C E^2\log(eEN)}{\hbar N}\right]^d
-       +\frac{1}{1+E}.                                      \tag{6}
+ 2\left[\frac{C E^2}{\hbar N^2}\right]^d
+       +\frac{1}{1+E}.                                      \tag{5}
 \]
 
-For large N choose \(E_N=\epsilon\sqrt{N/\log N}\) with ε>0 sufficiently small depending on the fixed reference parameters and ℏ. Then the first term of (6) is at most \(2^{-d}\) for all sufficiently large N. The reciprocal quantum Hamiltonian \(K_N=B_N^{-1}-1\) is defined by spectral calculus because the symbol is strictly positive and the covariant resolution gives zero kernel. Its spectrum has lower bound
+For large N choose \(E_N=\epsilon N\) with ε>0 sufficiently small depending on the fixed reference parameters and ℏ. Then the first term of (5) is at most \(2^{-d}\) for all sufficiently large N. The reciprocal quantum Hamiltonian \(K_N=B_N^{-1}-1\) is defined by spectral calculus because the symbol is strictly positive and the covariant resolution gives zero kernel. Its spectrum has lower bound
 
 \[
-                 c_\hbar\sqrt{N/\log N}-1                      \tag{7}
+                 c_\hbar N-1                      \tag{6}
 \]
 
 with \(c_\hbar>0\) independent of both prescribed means and of the coherent seed.
 
-Equations (6) and (7) resolve the coherent metric question for the prescribed-mean sector even if different-cutoff representations have no common infinite Fock embedding. For the full dynamic mean pair, use any family of normalized covariant measurements with tight mean-mode readings on each fixed input vector in a consistent Hilbert-space embedding. On a box of side 2M in the two mean coefficients, integration of the uniform conditional phase volume (5) multiplies the estimate in (6) by at most a fixed constant (C M^2/hbar), accounting for the extra canonical resolution cell. The complement of the box has probability tending uniformly to zero as M increases, by tightness. For fixed M, take N to infinity with (E=E_N), then let M increase. This proves strong convergence of (B_N) to zero, since (0le B_Nle1). It also gives strong escape of bounded-energy spectral projections. Tightness holds for the fixed oscillator mean-mode measurement in a standard Fock embedding, including arbitrary input entanglement with the nonconstant modes.
+Equations (5) and (6) resolve the coherent metric question for the prescribed-mean sector even if different-cutoff representations have no common infinite Fock embedding. For the full dynamic mean pair, use any family of normalized covariant measurements with tight mean-mode readings on each fixed input vector in a consistent Hilbert-space embedding. On a box of side 2M in the two mean coefficients, integration of the uniform conditional phase volume (4) multiplies the estimate in (5) by at most a fixed constant \(CM^2/\hbar\), accounting for the extra canonical resolution cell. The complement of the box has probability tending uniformly to zero as M increases, by tightness. For fixed M, take N to infinity with \(E=E_N\), then let M increase. This proves strong convergence of \(B_N\) to zero, since \(0\le B_N\le1\). It also gives strong escape of bounded-energy spectral projections. Tightness holds for the fixed oscillator mean-mode measurement in a standard Fock embedding, including arbitrary input entanglement with the nonconstant modes.
 
 These conclusions use fixed normalization of the actual classical energy and fixed positive ℏ. A nontrivial continuum limit of the full model would require an additional change of construction.
 
 ## Replay
 
-The companion checks the pinned exact energy, the elementary frequency and sample isometry formulas, the configuration deviation and conditional momentum sample estimates for explicit fields, and finite values of the final cell-volume bound.
+The companion checks the pinned exact energy, the elementary frequency and sample isometry formulas, the translated grid bound, conditional momentum sample determinant and variation estimates for explicit fields, and finite values of the final cell-volume bound.
 
 ~~~sh
 python3 -B ch39-radiation-coherent-cell-volume-obstruction.py
