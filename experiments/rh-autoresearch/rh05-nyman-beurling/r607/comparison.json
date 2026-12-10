@@ -1,0 +1,70 @@
+{
+  "scope": "independent finite source/physical/budget comparison; not Lean",
+  "program_sha256": "f32fe80026668e03400a8dcce04df595e4f569ad57a9f353cca7025b04f60d91",
+  "inputs_sha256": {
+    "refined_source.json": "5413f7086964ba79aa92e768d4cd2e429d6bc6f6901943360c09f2015f727aeb",
+    "native_child.json": "ae67dcfc1604a0b30a8a8f99044d5b932f15e14f0a24441af86539c7c676ceac",
+    "next_plan.json": "178d65a93d5f7d44bb9d5bae4eb66bd37854f734334847116080f1c5cf58b758",
+    "review/independent_source.json": "320a468d81a75e8196107971fca94f0402fc330d12acd866dec533056f7ce2da",
+    "review/independent_physical.json": "8a2ee432a0d0692c86da57de85d15576f43526330f4b2dcb48e09008e0597cd1",
+    "review/branch_forecast.json": "5ccadfdab44d7ecb500fc614d75e8a4f6e5e6fa405a2a7ff9aea27861b61d35c"
+  },
+  "all_100_node_balls_agree": true,
+  "finite_midpoint_difference": "[2.430075972694180221678665913516341198799457742192231746764868189813722368398297241513569071352375336876105492637713136267163062881390533907087311268210957912145e-364 +/- 4.16e-524]",
+  "maximum_exact_root_endpoint_difference": "[5.306130680338088297443591122898503256072403884840233173156065521317181866411996999610141310476241295284383967745375277479879416296005860828245746103164918550275e-2996 +/- 4.28e-3156]",
+  "strict_child3_height": [
+    "[-2.533607978105631831247432681470396648122451483197946466164239327515212446300769301363450838205664594521158419886072144653040233244347892125366501077447878041683e-272 +/- 2.19e-432]",
+    "[-7.156079495468507241073782449039878715171953998390265151699478369049008657489163719145683715151783434990362994763368554377885935572034652999314953525415702994327e-273 +/- 3.99e-433]"
+  ],
+  "new_common_digits": [
+    2,
+    1
+  ],
+  "next_digit_range": [
+    2,
+    9
+  ],
+  "forecast_debit_label_correspondence": {
+    "omitted_r608_cutoff_increment": "omitted_r607_cutoff_increment"
+  },
+  "both_fixed_T0_equations_literal_N_preserved": true,
+  "root_existence_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "producer_identity": 6,
+    "independent_outputs_saved_before_comparison": 1,
+    "same_literal_original_input": 1,
+    "source_consumer_identity": 1,
+    "exact_same_100_nodes": 1,
+    "independent_node_overlap": 100,
+    "owner_ball_inside_independent_scalar_ball": 100,
+    "independent_analytic_debit": 12,
+    "independent_source_component": 3,
+    "finite_midpoint_agreement": 1,
+    "independent_rational_bands_overlap": 1,
+    "rational_endpoint_agreement": 1,
+    "same_common_digits_and_next_range": 1,
+    "same_full_gap_denominator": 1,
+    "independent_physical_conclusion": 3,
+    "same_full_child_denominator": 5,
+    "independent_child_height": 5,
+    "strict_negative_unchanged_third_child": 1,
+    "same_future_grid_partition": 4,
+    "same_592_future_nodes": 1,
+    "same_historical_future_partition": 42,
+    "same_historical_future_tail": 7,
+    "all_thirteen_future_debits": 13,
+    "same_future_analytic_sum": 1,
+    "same_left_only_obstruction_budget": 2,
+    "independent_left_only_no_sign_obstruction": 3,
+    "left_only_margin_difference_subordinate": 6,
+    "same_current_stage2820_child": 12,
+    "no_future_acquisition_or_sign": 1,
+    "same_anchor_two_exact_roots_impossible": 1,
+    "independent_anchors_can_create_spurious_feasibility": 1,
+    "no_original_pair_exclusion_claim": 1
+  },
+  "total_assertions": 339
+}
