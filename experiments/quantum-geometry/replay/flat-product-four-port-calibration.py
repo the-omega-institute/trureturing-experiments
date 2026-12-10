@@ -1132,15 +1132,24 @@ def check_sharpened_traded_width():
     print("PASS exact sufficient width 1/12432 for strict raw PPT purity below 49.")
 
 
-def read_traded_ray(filename):
-    data = loads(Path(__file__).with_name(filename).read_text())
+def traded_triangle(data, expected_denominator):
     denominator = data["denominator"]
     upper = data["upper_triangle"]
-    assert type(denominator) is int and denominator == 10**12
+    assert type(denominator) is int and denominator == expected_denominator
     assert list(map(len, upper)) == list(range(N, 0, -1))
     assert all(type(value) is int for row in upper for value in row)
     return [[Q(upper[min(i, j)][abs(i-j)], denominator)
              for j in range(N)] for i in range(N)]
+
+
+def read_traded_ray(filename):
+    data = loads(Path(__file__).with_name(filename).read_text())
+    return traded_triangle(data, 10**12)
+
+
+def traded_ports():
+    for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS):
+        yield pair(a, s), pair(b, t)
 
 
 def check_traded_ppt_pencil(mask, centered, shift):
@@ -1154,8 +1163,7 @@ def check_traded_ppt_pencil(mask, centered, shift):
         check_psd(shifted)
 
     wide_widths, narrow_widths = [], []
-    for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS):
-        port = pair(a, s), pair(b, t)
+    for port in traded_ports():
         score = raw_outcome(centered, *port)
         assert score == raw_outcome(gamma, *port)
         deviation = score / N
@@ -1242,6 +1250,98 @@ def check_refined_traded_upper(mask, previous_square):
     assert Q(3542530982, 10**12)**2 < upper_square
     print("PASS exact improved rational 400-port PPT witness at purity 49/625 "
           "and width below 3542530982/10^12, strictly below both refined upper witnesses.")
+    return improved, improved_wide
+
+
+def matrix_inner(left, right):
+    return sum(a*b for lrow, rrow in zip(left, right, strict=True)
+               for a, b in zip(lrow, rrow, strict=True))
+
+
+def tighter_traded_witness(anchor, target):
+    # Project onto the tangent space at the traceless anchor, then use
+    # the rational stereographic chart of the radius-sqrt(24) sphere.
+    mean = sum(target[i][i] for i in range(N)) / N
+    projection = matrix_inner(target, anchor) / 24
+    tangent = [[(target[i][j] - mean*(i == j) - projection*anchor[i][j])/2
+                for j in range(N)] for i in range(N)]
+    assert sum(tangent[i][i] for i in range(N)) == matrix_inner(tangent, anchor) == 0
+    energy = matrix_inner(tangent, tangent)
+    return [[((24-energy)*anchor[i][j] + 48*tangent[i][j])/(24+energy)
+             for j in range(N)] for i in range(N)]
+
+
+def check_traded_neighborhood(mask, witness, dual):
+    assert dual.keys() == {"denominator", "positive", "negative", "factors"}
+    positive, negative = dual["positive"], dual["negative"]
+    assert len(positive) == len(negative) == 400
+    assert all(type(weight) is int and weight >= 0 for weight in positive + negative)
+    assert sum(weight > 0 for weight in positive + negative) == 288
+    total = sum(positive) + sum(negative)
+    weighted = [[Q(0)] * N for _ in range(N)]
+    for port, plus, minus in zip(traded_ports(), positive, negative, strict=True):
+        weight = Q((plus-minus)*(1 if port in mask else 2), total)
+        if weight:
+            for (i, k), a in projector(port[0]).items():
+                for (j, l), b in projector(port[1]).items():
+                    weighted[D*i+j][D*k+l] += weight*a*b
+
+    denominator = dual["denominator"]
+    assert type(denominator) is int and denominator == 10**16
+
+    def gram(rows):
+        assert len(rows) == N and all(len(row) == 9 for row in rows)
+        assert all(type(value) is int for row in rows for value in row)
+        return [[Q(sum(a*b for a, b in zip(row, col, strict=True)), denominator**2)
+                 for col in rows] for row in rows]
+
+    primal, transposed = map(gram, dual["factors"])
+    gamma = partial_transpose(transposed)
+    support = [[weighted[i][j] - primal[i][j] - gamma[i][j]
+                for j in range(N)] for i in range(N)]
+    pairing = matrix_inner(support, witness)
+    slope = pairing / 24
+    mean = sum(support[i][i] for i in range(N)) / N
+    residual = [[support[i][j] - slope*witness[i][j] - mean*(i == j)
+                 for j in range(N)] for i in range(N)]
+    residual_cap = Q(3, 200000000)
+    assert matrix_inner(residual, residual) < residual_cap**2
+    assert Q(3704, 10**5) < slope < Q(3705, 10**5)
+    intercept = pairing - sum(primal[i][i] + transposed[i][i] for i in range(N))
+    assert Q(3542530827961619, 10**18) < intercept/N < Q(3542530827961620, 10**18)
+    radius = Q(1, 10**6)
+    local_floor = (intercept - slope*radius**2/2 - residual_cap*radius) / N
+    assert Q(3542530827960278, 10**18) < local_floor < Q(3542530827960279, 10**18)
+    print("PASS exact local PPT width above 3542530827960278/10^18 within raw radius 1/10^6.")
+
+
+def check_tighter_traded_upper(mask, anchor, anchor_width):
+    def unique_keys(items):
+        data = dict(items)
+        if len(data) != len(items):
+            raise ValueError("Repeated key in traded PPT neighborhood certificate.")
+        return data
+
+    path = Path(__file__).with_name("flat-product-four-port-traded-neighborhood.json")
+    certificate = loads(path.read_text(), object_pairs_hook=unique_keys)
+    assert certificate.keys() == {"target", "dual"}
+    assert certificate["target"].keys() == {"denominator", "upper_triangle"}
+    target = traded_triangle(certificate["target"], 10**16)
+    witness = tighter_traded_witness(anchor, target)
+    energy, wide, narrow = check_traded_ppt_pencil(mask, witness, Q(1, 10**14))
+    assert energy == 24 and (N + energy) / N**2 == Q(49, 625)
+    assert 2*narrow < wide
+    assert Q(3542530827994, 10**15) < wide < Q(3542530827995, 10**15)
+    assert Q(1, 12432) < wide < Q(3542530828, 10**12) < anchor_width
+    assert Q(1538, 10**13) < anchor_width - wide < Q(1539, 10**13)
+    binding = [port for port in traded_ports()
+               if (1 if port in mask else 2) * abs(raw_outcome(witness, *port)) == N*wide]
+    assert binding == [(pair((0, 4), -1), pair((0, 1), 1))]
+    delta = [[witness[i][j] - anchor[i][j] for j in range(N)] for i in range(N)]
+    assert Q(448, 10**9)**2 < matrix_inner(delta, delta) < Q(449, 10**9)**2
+    print("PASS tighter rational PPT witness at purity 49/625 with width in "
+          "(3542530827994,3542530827995)/10^15 and unique binding port (04,01,-1,+1).")
+    check_traded_neighborhood(mask, witness, certificate["dual"])
 
 
 if __name__ == "__main__":
@@ -1265,4 +1365,5 @@ if __name__ == "__main__":
     check_conditioned_traded_width()
     check_discounted_traded_width()
     check_sharpened_traded_width()
-    check_refined_traded_upper(traded, previous_square)
+    anchor, anchor_width = check_refined_traded_upper(traded, previous_square)
+    check_tighter_traded_upper(traded, anchor, anchor_width)
