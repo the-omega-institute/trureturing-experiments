@@ -1,0 +1,46 @@
+{
+  "scope": "independent comparison and analytic budget only; no new complete acquisition or Lean",
+  "program_sha256": "c9aabe28edd369397c679a2136d852102313e72aa6695a43b63fd88b6b61a3dc",
+  "independent_result_sha256": "b4e1947df32c620ff72b89dda359cb3daca970d1e109d70ed2d03b77872d0b35",
+  "owner_result_sha256": "09aef39b16fb88ac1dd4b980b1644faa8064c1b35a3f8036995713b2f0314cde",
+  "prospective_K408_discrepancy": {
+    "K": {
+      "C2": "4425105261035779021492760854859052455867156471109/91343852333181432387730302044767688728495783936",
+      "C3": "1104260967346050030144442567732330420487926362859/45671926166590716193865151022383844364247891968",
+      "J": "232"
+    },
+    "B": {
+      "C2": "73912811962345049832312794373324015073425632988115/1461501637330902918203684832716283019655932542976",
+      "C3": "18445957423979946854418236257612080672694604168341/730750818665451459101842416358141509827966271488",
+      "J": "242"
+    }
+  },
+  "prospective_source": "[1.157294683781186679081119319182991131798429627413473662651769490610416908203341905128605408140160692e-244 +/- 1.25e-344]",
+  "prospective_left": "[6.528482458043525918914165450336924112086739021989437872298068857495131347655373585332679264453640481e-245 +/- 2.07e-345]",
+  "prospective_total": "[1.810142929585870467829469402817750143341505803354191901552437043318256485392705508548102889015294448e-244 +/- 2.08e-344]",
+  "all_claims_compared_agree": true,
+  "original_pair_or_Lean_completion_claimed": false,
+  "counts": {
+    "independent_program_current": 1,
+    "owner_program_current": 1,
+    "same_native_common_word_length": 1,
+    "same_native_new_digits": 1,
+    "same_unresolved_next_range": 1,
+    "same_original_root_width": 1,
+    "same_root_tube_contraction": 1,
+    "same_exact_saved_root_endpoints": 1,
+    "same_first_strict_negative_sample": 1,
+    "same_new_cut_signed_jet": 2,
+    "same_second_child_signed_values": 2,
+    "same_complete_first_fan_screen": 1,
+    "same_direct_n1_value": 1,
+    "same_half_cylinder_scope_boundary": 1,
+    "same_bracketed_crossing_phase": 1,
+    "no_crossing_uniqueness_claimed": 1,
+    "no_original_pair_exclusion_claimed": 1,
+    "independent_global_discrepancy_matches_saved": 3,
+    "independent_K408_budget_matches_saved": 3,
+    "note_prospective_bounds_outward": 1
+  },
+  "total_assertions": 26
+}
