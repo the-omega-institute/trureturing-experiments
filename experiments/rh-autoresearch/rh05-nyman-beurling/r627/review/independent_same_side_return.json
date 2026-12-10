@@ -1,0 +1,6 @@
+{
+  "assertions": 4522,
+  "arithmetic": "exact Fraction",
+  "coarse_uniform_return_error_upper_bound": "775/16",
+  "scope": "operator/common-level algebra and coordinate controls; no infinite reconstruction or actual root-pair certificate"
+}
