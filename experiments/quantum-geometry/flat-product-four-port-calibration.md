@@ -536,10 +536,11 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/12432\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 5/62152\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
+ \frac1{12432}<\frac1{12431}<\frac5{62152}
+ <m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
  <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
  <m_{\rm rat}.
@@ -549,7 +550,7 @@ The set of real PPT states at the target purity is closed and compact and is
 nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\), which at \(m=1/12432\) are \(1/198912,1/397824\).
+\(m/16,m/32\), which at \(m=5/62152\) are \(5/994432,5/1988864\).
 Along a segment from \(I/25\), weighted deviations scale linearly and the purity
 excess over \(1/25\) scales quadratically. Thus the attained minimum is also
 the threshold for purity at least \(49/625\). Its exact value remains open.
@@ -1195,8 +1196,112 @@ The replay checks the derivative and leakage guards and gives
 The positive seed and feedback greater than one give the same shared
 leakage contradiction. Nesting the probability boxes yields
 \(\operatorname{tr}(\rho^2)<49/625\) for every \(0\le m\le1/12432\).
-The sharpened tangent gives a negative seed at \(1/12431\), leaving that
-endpoint open.
+With the odd slope \(824633/100000\), the sharpened tangent gives a
+negative seed at \(1/12431\).
+
+### A shifted odd dual for the common-state endpoint
+
+Keep the traded mask and let \(M=25m\). The sharp energy bounds give
+\(\|V\|_{\rm F}^2\le123M^2\) and \(\|y\|_2^2\le129M^2\).
+For \(X\ne0\) take the extremal unit eigenvector \(z\) and the Schmidt-capped
+reshape \(Z\) from the positivity argument. Use the same \(u,h,q\) as in the
+inverse-frame calculation, and \(g=1-2u\), \(d=h-2/5\).
+Set \(r_\alpha=z^{\mathsf T}Q_\alpha z\), \(r_0=r-\mathbf1/25\).
+The canonical inverse-frame weights \(w\) above satisfy
+\(w\cdot y=z^{\mathsf T}Vz\). Since \(\sum_\alpha y_\alpha=0\), the term
+\(r_0\cdot y\) equals \(r\cdot y\). The overlaps \(r_\alpha\) sum to 16,
+and the wide overlaps sum to at most 2 by the traded mask's projector
+sum \(2(I-|4,4\rangle\langle4,4|)\). With the two widths this gives
+\(|r_0\cdot y|\le9M\).
+
+For \(L=47/200\) let \(v=w-Lr_0\). The inverse-frame identities give
+\[
+\begin{aligned}
+ \|w\|^2&=1/2+1/225+u/3-11h/36+q/9,\\
+ \langle w,r_0\rangle&=23/50+u/2,\\
+ \|r_0\|^2&=3/4+3u/2+3h/4+q/4-16/25.
+\end{aligned}
+\]
+Here the centering uses \(\sum_\alpha w_\alpha=0\), which follows from
+\(\mathcal S(I)=16I\) and \(\operatorname{tr}(P_0)=0\).
+Expanding in \(g,d,q\) gives
+\[
+\begin{aligned}
+ \|v\|^2&=k-ag-bd+cq, & k&=247/450-71L/50+29L^2/25,\\
+ a&=1/6-L/2+3L^2/4, & b&=11/36-3L^2/4, & c&=1/9+L^2/4 .
+\end{aligned}
+\]
+Thus \(|z^{\mathsf T}Vz|\le M(\sqrt{129\|v\|^2}+9L)\).
+
+The earlier Cauchy estimate gives \(q\le7/50+g/10+3d/5\).
+Both \(a-c/10\) and \(b-3c/5\) are positive. The resulting affine
+bound evaluated at \((2/25,0)\) and \((0,1/25)\) covers
+\(g\ge2/25\) or \(d\ge1/25\). Within the remaining rectangle take any
+closed subrectangle with upper endpoints \(g_H,d_H\). The same Schmidt
+tail \(t=1-\lambda_1-\lambda_2\) satisfies \(t\le2g\) and
+\(g\ge2t(1-2t)\). Start with \(T=g_H/(2-8g_H)\) and twice replace it
+with \(g_H/(2-4T)\). The starting bound follows from \(t\le2g_H\),
+and each substitution follows from the second tail inequality and
+\(t\le T<1/2\).
+
+Put \(Z_0=2ZZ^{\mathsf T}Z\) and \(B=Z-Z_0\). In
+\(\|B\|_{\rm F}^2=\sum_i\lambda_i(1-2\lambda_i)^2\), the leading two
+terms are at most \(2t^2\), since their deficits from \(1/2\) sum to \(t\).
+The three other terms total at most \(t-4(1-t)t^2/3\), since each
+\(\lambda_i\le t\) there and \(\sum_{i>2}\lambda_i^2\ge t^2/3\).
+It follows that
+\[
+ \|B\|_{\rm F}^2\le t[1+(2/3+4t/3)t]
+ \le G=\frac{g_H}{2-4T}[1+(2/3+4T/3)T].
+\]
+Write \(m_{ij}=Z_{ij}^2\), with row and column populations \(r_i,c_j\)
+and centered populations \(\alpha_i=r_i-1/5,\ \beta_j=c_j-1/5\).
+Their total centered energy is \(d\). Each population is at most
+\(1/5+\sqrt{4d/5}\) by Cauchy on the other four coordinates.
+Using \(|(Z_0)_{ij}|^2\le2r_ic_j\), expand
+\[
+ \sum_{ij}m_{ij}r_ic_j
+ =1/25+d/5+\sum_{ij}m_{ij}\alpha_i\beta_j
+ \le1/25+d/5+(1/5+\sqrt{4d/5})d/2.
+\]
+The last bound follows from \(2\alpha_i\beta_j\le\alpha_i^2+\beta_j^2\)
+and summing against \(m_{ij}\). Hence
+\(\sum m_{ij}(Z_0)_{ij}^2\le A_0=2/25+(3/5+\sqrt{4d_H/5})d_H\).
+Also \(m_{ij}\le\min(r_i,c_j)\le1/5+\sqrt{2d/5}\). Indeed, if both
+populations exceed \(1/5+x\), their total centered energy is at least
+\(5x^2/2\). From \(|(Z_0)_{ij}|\le(r_i+c_j)/\sqrt2\le\sqrt{2}/5+\sqrt d\)
+and \(|B_{ij}|\le\sqrt G\), we have a second bound on each \(m_{ij}\).
+The weighted triangle inequality now gives
+\[
+ q\le(\sqrt{A_0}+\sqrt{B_0})^2,\qquad
+ B_0=G\min\!\left(1/5+\sqrt{2d_H/5},
+                    (\sqrt{2/25}+\sqrt{d_H}+\sqrt G)^2\right).
+\]
+
+The replay uses the lower endpoints for \(-ag-bd\) and the upper
+endpoints for the fourth-moment bound. It rounds roots up on a
+\(10^{-12}\) rational grid. Bisection replaces each box with two closed
+children whose union is the parent. It checks the resulting 2090
+leaves of maximum depth 20 and the outer region against the strict
+residual cap \(2401/8256\). For \(K=206/25\), we have \(K>9L\) and
+\((K-9L)^2=129(2401/8256)\). Evaluating the appropriate PPT sign on
+\(z\) yields \(\|X\|_{\rm op}\le1+KM\), which also holds for \(X=0\).
+
+Use \(M_0=25(5/62152)\), \(F=123M_0^2\), \(E=129M_0^2\), and
+\(s=1+(206/25)M_0\) in the preceding joint tail and sharpened tangent
+arguments. These arguments use \(s\) as an upper bound on \(\|X\|_{\rm op}\)
+and the replay rechecks their guards with this choice. At this endpoint,
+the seed \(g_0=2k_0^2-1-d\) is strictly between \(1331837/10^{12}\)
+and \(1331838/10^{12}\). The feedback \(4ck_0\) is strictly between
+\(1396650727525/10^{12}\) and \(1396650727526/10^{12}\).
+The shared leakage inequality \(e\ge c g_0+4ck_0e\), where \(e\ge0\)
+and the leakage coefficient \(c>0\), is impossible. The endpoint caps
+also apply to all smaller widths, so the exclusion holds throughout
+the fixed-mask, common-state class at target purity or higher.
+
+At \(1/12431\) the seed is also positive. At \(1/12430\) it lies between
+\(-13831704/10^{12}\) and \(-13831703/10^{12}\) with feedback greater
+than one, so this certificate leaves that endpoint open.
 
 ### The original exact PPT ray
 
