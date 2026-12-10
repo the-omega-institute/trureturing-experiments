@@ -791,3 +791,5 @@ Write $\theta$ for the coefficients of $D$ in the 100 orthogonal rectangle matri
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-ppt-orbit.py
 ~~~
+
+The two signs of the witness lie in distinct local rotation orbits. A crossed trace polynomial of degree five takes values $10$ and $-10$ on the anchors. If $d$ is the raw Frobenius distance to either orbit, then $45-\operatorname{tr}(C^2)\ge\sqrt{560/199}\,d-d^2$. This also holds for distance to their union. [Proof and exact replay](flat-product-ppt-signed-orbits.md)
