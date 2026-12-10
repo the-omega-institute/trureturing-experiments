@@ -1,0 +1,83 @@
+{
+  "scope": "independently derived literal-source weighted Wilton dictionary; finite controls, not Lean",
+  "program_sha256": "528801ae7b6ccfb3bd7c79bf767ec33cf2bebf30ad0eb660678215cb37ef4122",
+  "original_input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "native_source_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "finite_source_sha256": "e74c5fd1d11664114b59e9864a4eebddef0e4515b47874f1394b2f7b2c81123a",
+  "dictionary": "T_W=p+epsJ-L-3*Avg(u^2*Phi)+2*T_G",
+  "analytic_input": "Phi is absolutely continuous and Phi-prime=-W+2G a.e.; G is the complete alternating beta-weighted BM F series",
+  "kappa": [
+    "[1.26066140150781262295414738272883284868063561133564322682853584608066366508 +/- 3.15e-75]",
+    "[1.26066140150781262295414738272883284868063561133564322682853584608066366508 +/- 3.15e-75]"
+  ],
+  "Gstar": [
+    "[5.77840448837413513500763707123825312961416470740610857632981698771757765180 +/- 2.78e-75]",
+    "[5.77840448837413513500763707123825312961416470740610857632981698771757765180 +/- 2.78e-75]"
+  ],
+  "uniform_root_error": [
+    "[335.414021656925125938111637329455076560196646242822508656554126398474122175 +/- 8.38e-74]",
+    "[335.414021656925125938111637329455076560196646242822508656554126398474122175 +/- 8.38e-74]"
+  ],
+  "uniform_entropy_charge": [
+    "[0.486434412386150047614333119566448295301818886601163893487854884007414014017 +/- 4.06e-76]",
+    "[0.486434412386150047614333119566448295301818886601163893487854884007414014017 +/- 4.06e-76]"
+  ],
+  "uniform_geometric_charge": [
+    "[0.0132112864913488366531384496340383826717139693376128464728454352225592372352 +/- 9.17e-78]",
+    "[0.0132112864913488366531384496340383826717139693376128464728454352225592372352 +/- 9.17e-78]"
+  ],
+  "reused_height_sign_charge": [
+    "[332.327581234552029780912657984378108029574633374638648298935432732673982708 +/- 3.17e-73]",
+    "[332.327581234552029780912657984378108029574633374638648298935432732673982708 +/- 3.17e-73]"
+  ],
+  "reused_height_absolute_charge": [
+    "[332.505057202063486252310290500917229478858610287812324387838611318255587833 +/- 5.39e-74]",
+    "[332.505057202063486252310290500917229478858610287812324387838611318255587833 +/- 5.39e-74]"
+  ],
+  "reused_height_window_log_prefactor": [
+    "[6059.85976210581198854033087065156874569594048560747715988830077810194219872 +/- 6.99e-73]",
+    "[6059.85976210581198854033087065156874569594048560747715988830077810194219872 +/- 6.99e-73]"
+  ],
+  "crossing_constant_338_verified": true,
+  "crossing_coefficient": "Aw=(2*r^2-s^2-t^2)/(2*d)=-r*eta-(au^2+bu^2)/(2*d)",
+  "crossing_consequence": "|r*eta*log(1/ell)-A|<338, conditional on both original equations and the actual crossing remainder",
+  "native_root_coordinate_containing_tube": [
+    [
+      "[0.256548665065618685317128934050867043663348806558986035577278011468552460752 +/- 4.47e-76]",
+      "[0.256548665065618685317128934050867043663348806558986035577278011468552460752 +/- 4.47e-76]"
+    ],
+    [
+      "[0.267583613429628455591286734719356742660107466254207467955582001530067962432 +/- 5.18e-77]",
+      "[0.267583613429628455591286734719356742660107466254207467955582001530067962432 +/- 5.18e-77]"
+    ]
+  ],
+  "crossing_fixtures_including_ties": 21,
+  "actual_roots_known_to_cross": false,
+  "height_sign_acquired": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "exact_weighted_log_coefficient_geometry": 1,
+    "directed_kappa_bound": 1,
+    "complete_G_series_bound": 1,
+    "whole_physical_root_dictionary_error": 1,
+    "whole_crossing_entropy_charge": 1,
+    "whole_crossing_coefficient_geometry_charge": 1,
+    "complete_crossing_constant_338": 1,
+    "reused_height_sign_charge_340": 1,
+    "reused_height_absolute_charge_340": 1,
+    "finite_CS_AMGM_lower_controls": 1000,
+    "finite_xlogx_upper_controls": 1000,
+    "same_literal_original_input": 1,
+    "unchanged_source_parameters": 1,
+    "all_nine_analytic_debits_retained": 1,
+    "actual_containing_tube_in_uniform_bridge_domain": 1,
+    "native_slope_supports_strict_crossing_asymmetry": 1,
+    "reused_height_window_prefactor_6061": 1,
+    "actual_mass_crossing_geometric_identity": 21,
+    "actual_mass_reciprocal_width": 21,
+    "actual_width_geometric_charge_direction": 21
+  },
+  "total_assertions": 2078
+}

@@ -1,0 +1,55 @@
+{
+  "scope": "independent signed weighted principal-cusp controls, conditional physical dictionary; not Lean",
+  "program_sha256": "75dc87b158f546a1a199397a5f968695cf8aa65613f15e88e744bb19f9b887a1",
+  "literal_input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "native_source_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "finite_source_sha256": "e74c5fd1d11664114b59e9864a4eebddef0e4515b47874f1394b2f7b2c81123a",
+  "weight_parameter_B": [
+    "[3.773700819644752040654138224657577804724440488058665080347542540507901 +/- 3.87e-70]",
+    "[3.773700819644752040654138224657577804724440488058665080347542540507901 +/- 3.87e-70]"
+  ],
+  "native_parent_q_bits": 4793,
+  "closed_primitive": "A_B(h)=sgn(h)*(K_B(h)-K_B(0)), with continuous h=0 convention",
+  "exact_main_average": "(A_B(t1-3)-A_B(t2-3))/d, d=1/(alpha+t2)-1/(alpha+t1)",
+  "crossing_equal_radii_main_sign": "negative",
+  "larger_right_radius_counterexample": {
+    "a": "1/100",
+    "b": "a+a^2/(2*B)",
+    "signed_main_numerator": [
+      "[-6.425832038897013441790732082849252557723882566983042501226085358660513e-6 +/- 3.25e-77]",
+      "[-6.425832038897013441790732082849252557723882566983042501226085358660513e-6 +/- 3.25e-77]"
+    ]
+  },
+  "conditional_physical_dictionary": "T_W=p+epsJ-L-3*Avg(u^2*Phi)+2*T_G, requiring genuine Phi AC and Phi-prime=-W+2G",
+  "actual_interval_fixtures": 45,
+  "full_physical_F_transport_verified": false,
+  "fixed_T0_root_exclusion_claimed": false,
+  "new_digit_or_height_sign_claimed": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "positive_primitive_symbolic_derivative": 1,
+    "negative_primitive_symbolic_derivative": 1,
+    "complete_cubic_source_derivative": 1,
+    "literal_original_source_hash": 1,
+    "nine_debits_present_unchanged": 1,
+    "full_native_weight_parameter": 1,
+    "full_parent_denominator": 1,
+    "rigorous_binomial_series_domain": 72,
+    "rigorous_positive_upper_binomial_tail": 72,
+    "closed_primitive_matches_independent_series": 12,
+    "principal_cusp_primitive_positive_on_both_sides": 12,
+    "equal_radius_crossing_has_negative_weighted_main": 6,
+    "crossing_exact_actual_mass": 35,
+    "crossing_actual_reciprocal_width": 35,
+    "signed_crossing_main_including_ties": 35,
+    "negative_endpoint_tie_positive_main": 5,
+    "balanced_crossing_negative_main": 5,
+    "positive_endpoint_tie_negative_main": 5,
+    "same_side_signed_main": 10,
+    "same_side_actual_mass_positive": 10,
+    "asymmetric_counterexample_right_radius_larger": 1,
+    "larger_right_radius_does_not_force_positive_weighted_main": 1
+  },
+  "total_assertions": 323
+}

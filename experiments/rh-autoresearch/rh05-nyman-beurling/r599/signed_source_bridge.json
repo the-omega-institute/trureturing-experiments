@@ -1,0 +1,95 @@
+{
+  "scope": "written literal-source weighted identity and conditional actual-crossing certificate",
+  "program_sha256": "8605c6f81c6242fd5971cb68f33c3dba3a8b35975661b5db72870250ff833fbb",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "physical_source_sha256": "5d3aa4ea1dd1aaeec953ed9d43148434baf867fa94925bb2f700762954c13b21",
+  "finite_source_sha256": "e74c5fd1d11664114b59e9864a4eebddef0e4515b47874f1394b2f7b2c81123a",
+  "source_parameters_retained": {
+    "K_bits": 432,
+    "B_bits": 448,
+    "left": 26800,
+    "right": 580,
+    "h": "1/90"
+  },
+  "analytic_debits_retained": 9,
+  "parent_denominator_bits": 4793,
+  "child_denominator_bits": 4795,
+  "G_absolute_bound": [
+    "[5.7784044883741351350076370712382531296141647074061085763298169877175776517972241 +/- 4.53e-81]",
+    "[5.7784044883741351350076370712382531296141647074061085763298169877175776517972241 +/- 4.53e-81]"
+  ],
+  "whole_root_transport_debit": [
+    "[335.41402165692512593811163732945507656019664624282250865655412639847412217508376 +/- 3.50e-78]",
+    "[335.41402165692512593811163732945507656019664624282250865655412639847412217508376 +/- 3.50e-78]"
+  ],
+  "entropy_debit": [
+    "[0.48643441238615004761433311956644829530181888660116389348785488400741401401740541 +/- 3.02e-81]",
+    "[0.48643441238615004761433311956644829530181888660116389348785488400741401401740541 +/- 3.02e-81]"
+  ],
+  "geometric_log_debit": [
+    "[0.013211286491348836653138449634038382671713969337612846472845435222559237235190842 +/- 2.62e-82]",
+    "[0.013211286491348836653138449634038382671713969337612846472845435222559237235190842 +/- 2.62e-82]"
+  ],
+  "conditional_crossing_gap_lower_expression": [
+    "[1.0980248992460212498192833682780833220831509945709635429693130046216365070580474e+4075 +/- 2.99e+3995]",
+    "[1.0980248992460212498192833682780833220831509945709635429693130046216365070580474e+4075 +/- 2.99e+3995]"
+  ],
+  "conditional_negative_center_window_log_prefactor": [
+    "[6059.8597621058119885403308706515687456959404856074771598883007781019421987193014 +/- 3.58e-77]",
+    "[6059.8597621058119885403308706515687456959404856074771598883007781019421987193014 +/- 3.58e-77]"
+  ],
+  "unchanged_third_child_F": [
+    "[-9.579505931043174844876213599824944498147015291032215449631078875950203145367915456712040208802895196e-257 +/- 4.73e-357]",
+    "[2.940559250268085545267889904962361820896187920399176111704346436821453201808889457475981960749164169e-257 +/- 9.62e-358]"
+  ],
+  "synthetic_cusp_fixtures": 100,
+  "actual_mass": "d=t-s=ell/((B-a)*(B+b))=q^2*Delta",
+  "exact_root_identity": "T_W=p+epsJ-L-3*Avg(u^2*Phi)+2*T_G",
+  "crossing_asymmetry": "abs(r*eta*log(1/ell)-A)<338; eta=(t+s-2*r)/(t-s)>0",
+  "literature_source": "Balazard-Martin arXiv:1305.4395 (39),(40),(44),(45),(57),(70)",
+  "same_side_sign_exclusion_claimed": false,
+  "actual_crossing_acquired": false,
+  "new_height_sign_acquired": false,
+  "both_original_fixed_T0_equations_and_literal_N_retained": true,
+  "inherited_physical_Green_realization_is_Lean_verified": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "positive_closed_primitive_derivative": 1,
+    "negative_closed_primitive_derivative": 1,
+    "nonzero_primitive_constant_retained": 1,
+    "original_mobius_orientation_minus_one": 1,
+    "exact_physical_asymmetry_correction": 1,
+    "actual_reciprocal_mass": 1,
+    "exact_signed_log_coefficient": 1,
+    "unique_terminal_chain_derivative": 1,
+    "terminal_chain_derivative_is_literal_P": 1,
+    "literal_source_derivative_with_bounded_G": 1,
+    "both_root_signed_transport_identity": 1,
+    "literal_original_fixed_T0_source": 1,
+    "all_nine_analytic_debits_retained": 9,
+    "native_unchanged_containing_domain": 1,
+    "full_child_denominator_preserved": 1,
+    "distinct_parent_child_denominator_bits": 1,
+    "explicit_complete_G_bound": 1,
+    "complete_root_transport_debit": 1,
+    "signed_cusp_entropy_debit": 1,
+    "signed_cusp_geometry_debit": 1,
+    "complete_crossing_asymmetry_debit": 1,
+    "unchanged_actual_slope_magnitude_lower_bound": 1,
+    "conditional_crossing_gap_lower_bound": 1,
+    "retained_R598_actual_crossing_residual_less_than_one": 1,
+    "conditional_negative_center_window_log_prefactor": 1,
+    "original_third_child_height_remains_unresolved": 1,
+    "closed_plus_vs_independent_series": 20,
+    "closed_minus_vs_independent_series": 20,
+    "both_endpoint_to_zero_primitives_positive": 20,
+    "equal_reciprocal_radii_have_strict_negative_weight_bias": 20,
+    "crossing_and_tie_full_weight_identity": 100,
+    "actual_mass_entropy_bound": 100,
+    "asymmetry_with_exact_weight": 100,
+    "geometric_log_charge_has_no_inverse_gap": 100
+  },
+  "total_assertions": 514
+}
