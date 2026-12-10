@@ -1,0 +1,356 @@
+{
+  "scope": "exact independent finite rational controls; no Lean claim",
+  "assertions": {
+    "pair_domain": 96,
+    "literal_ceiling": 96,
+    "signed_primitive_crossing_identity": 96,
+    "unilateral_primitive_crossing_identity": 96,
+    "same_pair_binary_mask": 929,
+    "primitive_crossing_support_exact": 96,
+    "signed_midpoint_range": 136,
+    "actual_crossing_endpoint_convention": 282,
+    "actual_multiplicity_harmonic_weight": 136,
+    "continued_fraction_unimodular_matrix": 21,
+    "signed_full_denominator_gap": 21,
+    "bounded_control_size": 21,
+    "primitive_chart_preserves_gcd": 220,
+    "physical_height_cutoff": 70,
+    "primitive_chart_exact_inverse": 70,
+    "signed_midpoint_full_chart_transport": 70,
+    "complete_oriented_chart_crossing_support": 21,
+    "signed_finite_continued_fraction_decomposition": 21,
+    "integer_cusp_positive_harmonic": 27,
+    "integer_cusp_negative_harmonic": 27,
+    "rational_cusp_centered_prefix_bound": 1593,
+    "rational_cusp_exact_period_mean": 58,
+    "rational_cusp_low_block_exact": 174,
+    "left_cusp_weighted_periodic_residual": 232,
+    "right_cusp_weighted_periodic_residual": 232,
+    "left_cusp_complete_positive_crossing_debit": 232,
+    "right_cusp_complete_negative_crossing_debit": 232,
+    "left_cusp_full_harmonic_estimate": 232,
+    "right_cusp_full_harmonic_estimate": 232
+  },
+  "total_assertions": 5769,
+  "charts": [
+    {
+      "prefix": [
+        0,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "4/3",
+      "right_tail": "7/3",
+      "N": 4,
+      "crossings": 1,
+      "Sigma": "1847/11340"
+    },
+    {
+      "prefix": [
+        0,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "2",
+      "right_tail": "4",
+      "N": 4,
+      "crossings": 1,
+      "Sigma": "21/80"
+    },
+    {
+      "prefix": [
+        0,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "3/2",
+      "right_tail": "5/2",
+      "N": 5,
+      "crossings": 1,
+      "Sigma": "181/1260"
+    },
+    {
+      "prefix": [
+        0,
+        2
+      ],
+      "determinant": 1,
+      "left_tail": "4/3",
+      "right_tail": "7/3",
+      "N": 11,
+      "crossings": 2,
+      "Sigma": "-132791/1047200"
+    },
+    {
+      "prefix": [
+        0,
+        2
+      ],
+      "determinant": 1,
+      "left_tail": "2",
+      "right_tail": "4",
+      "N": 12,
+      "crossings": 3,
+      "Sigma": "3317/388080"
+    },
+    {
+      "prefix": [
+        0,
+        2
+      ],
+      "determinant": 1,
+      "left_tail": "3/2",
+      "right_tail": "5/2",
+      "N": 12,
+      "crossings": 2,
+      "Sigma": "-8119/138600"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "7/3",
+      "right_tail": "4/3",
+      "N": 20,
+      "crossings": 4,
+      "Sigma": "10470117025/32265048816"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "4",
+      "right_tail": "2",
+      "N": 23,
+      "crossings": 4,
+      "Sigma": "798601189489/3489172486800"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "5/2",
+      "right_tail": "3/2",
+      "N": 24,
+      "crossings": 4,
+      "Sigma": "155980522265/539706271104"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "7/3",
+      "right_tail": "4/3",
+      "N": 27,
+      "crossings": 4,
+      "Sigma": "-656209190743/4872348280800"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "4",
+      "right_tail": "2",
+      "N": 28,
+      "crossings": 5,
+      "Sigma": "-2419389795191543/11330217588690000"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "5/2",
+      "right_tail": "3/2",
+      "N": 31,
+      "crossings": 5,
+      "Sigma": "-69563778682834811/487062075944505600"
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "7/3",
+      "right_tail": "4/3",
+      "N": 11,
+      "crossings": 3,
+      "Sigma": "132791/1047200"
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "4",
+      "right_tail": "2",
+      "N": 12,
+      "crossings": 3,
+      "Sigma": "-3317/388080"
+    },
+    {
+      "prefix": [
+        3,
+        1,
+        1
+      ],
+      "determinant": -1,
+      "left_tail": "5/2",
+      "right_tail": "3/2",
+      "N": 12,
+      "crossings": 2,
+      "Sigma": "8119/138600"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "7/3",
+      "right_tail": "4/3",
+      "N": 20,
+      "crossings": 4,
+      "Sigma": "10470117025/32265048816"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "4",
+      "right_tail": "2",
+      "N": 23,
+      "crossings": 4,
+      "Sigma": "798601189489/3489172486800"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "determinant": -1,
+      "left_tail": "5/2",
+      "right_tail": "3/2",
+      "N": 24,
+      "crossings": 4,
+      "Sigma": "155980522265/539706271104"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "4/3",
+      "right_tail": "7/3",
+      "N": 27,
+      "crossings": 4,
+      "Sigma": "656209190743/4872348280800"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "2",
+      "right_tail": "4",
+      "N": 28,
+      "crossings": 5,
+      "Sigma": "2419389795191543/11330217588690000"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "determinant": 1,
+      "left_tail": "3/2",
+      "right_tail": "5/2",
+      "N": 31,
+      "crossings": 5,
+      "Sigma": "69563778682834811/487062075944505600"
+    }
+  ],
+  "integer_cusp_controls": [
+    {
+      "N": 2,
+      "left": "1",
+      "right": "-1"
+    },
+    {
+      "N": 3,
+      "left": "4/3",
+      "right": "-4/3"
+    },
+    {
+      "N": 5,
+      "left": "107/60",
+      "right": "-107/60"
+    },
+    {
+      "N": 10,
+      "left": "6121/2520",
+      "right": "-6121/2520"
+    },
+    {
+      "N": 20,
+      "left": "48075383/15519504",
+      "right": "-48075383/15519504"
+    },
+    {
+      "N": 50,
+      "left": "12393715325101056607559/3099044504245996706400",
+      "right": "-12393715325101056607559/3099044504245996706400"
+    },
+    {
+      "N": 100,
+      "left": "13072228774926101616930841864397885376575/2788815009188499086581352357412492142272",
+      "right": "-13072228774926101616930841864397885376575/2788815009188499086581352357412492142272"
+    },
+    {
+      "N": 200,
+      "left": "67184272568386188733570933392720184048718413446285711435600487793966261723887051706247233/12492355141960232023683917288697829904903495658709527193661000811749408076321384817296000",
+      "right": "-67184272568386188733570933392720184048718413446285711435600487793966261723887051706247233/12492355141960232023683917288697829904903495658709527193661000811749408076321384817296000"
+    },
+    {
+      "N": 400,
+      "left": "1135361101431315411426263864515785727060784403028966384972551469425253608180793405228970915783080345094060571223866579648996117494705396674354657712999097857785925150841071/187046829073114601650818088978393541681209145313523704295048172193984970320336574588961640760313676135013142307766553383804638697532241829188594060015362048530542880992000",
+      "right": "-1135361101431315411426263864515785727060784403028966384972551469425253608180793405228970915783080345094060571223866579648996117494705396674354657712999097857785925150841071/187046829073114601650818088978393541681209145313523704295048172193984970320336574588961640760313676135013142307766553383804638697532241829188594060015362048530542880992000"
+    }
+  ],
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false
+}

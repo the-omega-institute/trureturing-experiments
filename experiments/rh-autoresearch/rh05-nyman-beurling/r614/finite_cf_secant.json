@@ -1,0 +1,429 @@
+{
+  "scope": "exact finite identities and retained geometry; not Lean",
+  "program_sha256": "cbe906504ed77027eb2892c6d61e73cc9e73e75c84a6594bfdeff8b86da59b54",
+  "trureturing_observation_pin": "77632b6380ddd7c1388f4e2a55d846fcadc41bc9",
+  "finite_reciprocity_source": {
+    "url": "https://arxiv.org/pdf/1807.05719v1",
+    "pdf_sha256": "32bda8c415fd8b4ec294e861098ff2fecb1b6683e8d392247da588f9d319f907",
+    "definition": "printed p17 equation31",
+    "identity": "printed p18 Proposition8 equations34-35",
+    "B1_at_integers": 0,
+    "signed_epsilon_bounds": [
+      "-5/(8*x*v)",
+      "1/(2*x*v)"
+    ],
+    "signed_bounds_source": "derived from the six exact source terms"
+  },
+  "assertions": {
+    "even_prefix_orientation": 16,
+    "full_physical_gap": 16,
+    "literal_pair_cutoff": 16,
+    "binary_actual_crossing_mask": 559,
+    "exact_half_open_lattice_support": 559,
+    "all_integer_chart_image": 559,
+    "signed_weight_full_denominators": 559,
+    "rational_boundary_ray_allocation": 58,
+    "recursive_orientation_flip": 501,
+    "recursive_physical_height": 501,
+    "recursive_same_crossing": 501,
+    "complete_all_lattice_multiplicity_unfolding": 16,
+    "all_lattice_unilateral_secant": 16,
+    "all_lattice_signed_secant": 16,
+    "complete_integer_tail_partition": 16,
+    "exact_retained_boundary_harmonic": 28,
+    "signed_actual_phase_abel_block": 80,
+    "one_global_cutoff_subdivision": 1,
+    "child_reset_counterexample": 1,
+    "BM_complete_tail_negative_square": 1,
+    "BM_endpoint_polynomial_exact_minimum": 1,
+    "BM_endpoint_polynomial_exact_maximum": 1,
+    "BM_signed_lower_constant": 30,
+    "BM_signed_upper_constant": 30,
+    "BM_complete_endpoint_domain": 120,
+    "finite_CF_rational_corrections_telescope": 68,
+    "actual_moving_cutoff_product": 68,
+    "original_fixed_input": 1,
+    "actual_retained_stage": 1,
+    "actual_fractional_chart_numerator": 1,
+    "actual_even_chart_determinant": 1,
+    "actual_five_possible_integer_bins": 1,
+    "exact_retained_band_inverse": 1,
+    "actual_full_denominator_band": 1,
+    "common_prefix_recomputed_from_original_band": 1,
+    "all_original_prefix_columns_recomputed": 1,
+    "every_prefix_BM_cutoff_admissible": 1,
+    "all_fourteen_source_allowances": 1,
+    "prior_conditional_pair_scope_unchanged": 1,
+    "no_inherited_exclusion": 1
+  },
+  "total_assertions": 4351,
+  "lattice_controls": [
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "u": "7/5",
+      "v": "13/5",
+      "N": 20,
+      "crossings_with_multiplicity": 5,
+      "integer_bins": [
+        1,
+        2
+      ],
+      "boundary_rays": [
+        2
+      ],
+      "Sigma": "219607567973/747962495280"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "u": "2",
+      "v": "4",
+      "N": 23,
+      "crossings_with_multiplicity": 7,
+      "integer_bins": [
+        2,
+        3
+      ],
+      "boundary_rays": [
+        2,
+        3
+      ],
+      "Sigma": "798601189489/3489172486800"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "u": "16/5",
+      "v": "36/5",
+      "N": 30,
+      "crossings_with_multiplicity": 7,
+      "integer_bins": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "boundary_rays": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "Sigma": "8337613602061570138721/115560101050754125708800"
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "u": "5/2",
+      "v": "21/8",
+      "N": 302,
+      "crossings_with_multiplicity": 83,
+      "integer_bins": [
+        2
+      ],
+      "boundary_rays": [],
+      "Sigma": "37689970145985868304389795107205038601451801894434465694294984863579339909342651256408052442938303010841375845522135365623842034076125001944453749037684174596377331047177549884119196998882601/142492007234581093407406904709543400620994416671533411516711869532522681479460958046271189050473093547973398219743614572858018294361941124804874093001761143409396209621025923716658799103360000"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "u": "7/5",
+      "v": "13/5",
+      "N": 26,
+      "crossings_with_multiplicity": 7,
+      "integer_bins": [
+        1,
+        2
+      ],
+      "boundary_rays": [
+        2
+      ],
+      "Sigma": "-4723938559004069/34437757648694400"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "u": "2",
+      "v": "4",
+      "N": 28,
+      "crossings_with_multiplicity": 8,
+      "integer_bins": [
+        2,
+        3
+      ],
+      "boundary_rays": [
+        2,
+        3
+      ],
+      "Sigma": "-2419389795191543/11330217588690000"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "u": "16/5",
+      "v": "36/5",
+      "N": 35,
+      "crossings_with_multiplicity": 8,
+      "integer_bins": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "boundary_rays": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "Sigma": "-164280033031122157633849/451800179305895920500000"
+    },
+    {
+      "prefix": [
+        0,
+        2,
+        1
+      ],
+      "u": "5/2",
+      "v": "21/8",
+      "N": 376,
+      "crossings_with_multiplicity": 102,
+      "integer_bins": [
+        2
+      ],
+      "boundary_rays": [],
+      "Sigma": "-33030307652247587355584145922011917009981110595180831764982544730587421727539602841139822446406599813147236791377061303042467966023380034237181917366496442059406157680044681665271841629191096022020141568835760290192675308668636245803392103/188387507332749631973968398163384065601371193985937399982368935871072480642728047982134326811878972898060662052693264431432150216954199259372311222452694947128905382667178025959360587254866334624319887285806139831443017184932726747648000000"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "u": "7/5",
+      "v": "13/5",
+      "N": 20,
+      "crossings_with_multiplicity": 5,
+      "integer_bins": [
+        1,
+        2
+      ],
+      "boundary_rays": [
+        2
+      ],
+      "Sigma": "219607567973/747962495280"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "u": "2",
+      "v": "4",
+      "N": 23,
+      "crossings_with_multiplicity": 7,
+      "integer_bins": [
+        2,
+        3
+      ],
+      "boundary_rays": [
+        2,
+        3
+      ],
+      "Sigma": "798601189489/3489172486800"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "u": "16/5",
+      "v": "36/5",
+      "N": 30,
+      "crossings_with_multiplicity": 7,
+      "integer_bins": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "boundary_rays": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "Sigma": "8337613602061570138721/115560101050754125708800"
+    },
+    {
+      "prefix": [
+        2,
+        1,
+        2
+      ],
+      "u": "5/2",
+      "v": "21/8",
+      "N": 302,
+      "crossings_with_multiplicity": 83,
+      "integer_bins": [
+        2
+      ],
+      "boundary_rays": [],
+      "Sigma": "37689970145985868304389795107205038601451801894434465694294984863579339909342651256408052442938303010841375845522135365623842034076125001944453749037684174596377331047177549884119196998882601/142492007234581093407406904709543400620994416671533411516711869532522681479460958046271189050473093547973398219743614572858018294361941124804874093001761143409396209621025923716658799103360000"
+    },
+    {
+      "prefix": [
+        0,
+        3,
+        1
+      ],
+      "u": "7/5",
+      "v": "13/5",
+      "N": 49,
+      "crossings_with_multiplicity": 13,
+      "integer_bins": [
+        1,
+        2
+      ],
+      "boundary_rays": [
+        2
+      ],
+      "Sigma": "-63502350867609714581253234336223/179687339786924122524755031648000"
+    },
+    {
+      "prefix": [
+        0,
+        3,
+        1
+      ],
+      "u": "2",
+      "v": "4",
+      "N": 53,
+      "crossings_with_multiplicity": 15,
+      "integer_bins": [
+        2,
+        3
+      ],
+      "boundary_rays": [
+        2,
+        3
+      ],
+      "Sigma": "-91106699029702164417758610777509/228809193006774041942034982106880"
+    },
+    {
+      "prefix": [
+        0,
+        3,
+        1
+      ],
+      "u": "16/5",
+      "v": "36/5",
+      "N": 63,
+      "crossings_with_multiplicity": 16,
+      "integer_bins": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "boundary_rays": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "Sigma": "-898187824538502435012614081837139364141759/1747953430133698260929662399236294751500000"
+    },
+    {
+      "prefix": [
+        0,
+        3,
+        1
+      ],
+      "u": "5/2",
+      "v": "21/8",
+      "N": 702,
+      "crossings_with_multiplicity": 186,
+      "integer_bins": [
+        2
+      ],
+      "boundary_rays": [],
+      "Sigma": "-1206215855876458723314981432176972163138875807535682598270154289901782421521547961183793698373815614469626330860872031330929617044935777551590731930659247438636147489661963414328484575285672388095998720758656502780430885157278899121748745253263591611844893968392625185077595185789055710137143907715736642168832745671647879790966147561682948032625663166964767787796076457153846748648949967795681619759716638839695116406116067178083912600803260832689496821175915412200032641/3241819547581187772573614099708160567104265126229320625028264257009271303498749333419605410368560904089858851522723034593966362980062322148463002070092073851763456450268939066090258050307761717746215073958962337991089780908893983411478451274086495548243091210997800007758547043268375538370764353885274695086353114085910082710778947261497365529662333843201629916870086227715308584570506608857900779379100732153104050437920124292841088190352898193990661900948534530600000000"
+    }
+  ],
+  "global_cutoff_regression": {
+    "parent_N": 2,
+    "global_cutoff_value": "-1",
+    "child_reset_value": "-13/12"
+  },
+  "original_geometry": {
+    "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "band_sha256": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "source_sha256": "7b6b9b36460e28a9679fee55b65df569388d2e9110d4d6352901cd729acd14dc",
+    "stage": 2828,
+    "q_bits": 4833,
+    "qprev_bits": 4833,
+    "q_log10": "[1454.83273426401026192143137895085310790721020333969347068123 +/- 1.92e-57]",
+    "containing_tail_lower": "[3.63635761399415210553471371365988016152386069747383895452658 +/- 1.08e-60]",
+    "containing_tail_upper": "[7.00455609000716778559288849585186730400953399455022641677062 +/- 7.14e-61]",
+    "containing_width_log10": "[-2910.66171136304454804280034047216477360528287730888522029927 +/- 3.15e-57]",
+    "partial_quotient_sum": 32011,
+    "prefix_inverse_alpha_budget": 34839,
+    "combined_CF_error_uniform_upper": "[1.89799177638800667667470979061412043563757167588766625927506e-2906 +/- 2.80e-2967]",
+    "possible_integer_bins": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "allowance_keys": [
+      "left",
+      "source",
+      "right",
+      "discretization",
+      "omitted_increment",
+      "omitted_r588_cutoff_increment",
+      "omitted_new_cutoff_increment",
+      "omitted_r593_cutoff_increment",
+      "omitted_r596_cutoff_increment",
+      "omitted_r602_cutoff_increment",
+      "omitted_r605_cutoff_increment",
+      "omitted_r606_cutoff_increment",
+      "omitted_r608_cutoff_increment",
+      "omitted_r611_cutoff_increment"
+    ],
+    "actual_endpoints_or_N_acquired": false
+  },
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0
+}
