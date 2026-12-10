@@ -107,17 +107,51 @@ $$
 
 The same estimate holds when $X=0$.
 
+## Direct use of the simultaneous port bounds
+
+The true deviations lie in the coordinate box $|y_\alpha|\le\epsilon$, where $y_\alpha=\langle Q_\alpha,V\rangle$ for the 400 product projectors. Let $\mathcal A$ send $V$ to $(y_\alpha)_\alpha$, and put $\mathcal S=\mathcal A^*\mathcal A$ on the even symmetric sector. The local frame on symmetric matrices is
+
+$$
+ \mathcal S_{\rm loc}B=B+\tfrac12\operatorname{diag}(B)+\tfrac12\operatorname{tr}(B)I .
+$$
+
+This follows by summing both signs for each coordinate pair. The product frame is $\mathcal S_{\rm loc}\otimes\mathcal S_{\rm loc}$. The inverse applied to the local port projector on pair $\{i,k\}$ with sign $s$ is
+$B_{ik,s}=(E_{ii}+E_{kk})/3-I/12+(s/2)(E_{ik}+E_{ki})$, of trace $1/4$. Here $E_{ik}$ is a matrix unit. Let $P_0=P_{\rm e}-I/25$ and define the canonical weight vector $w=\mathcal A\mathcal S^{-1}P_0$. For each product port $\alpha$ its weight is $w_\alpha=z^{\mathsf T}(B_{\rm L}\otimes B_{\rm R})z-1/400$. The weights obey $\mathcal A^*w=P_0$, so
+$|z^{\mathsf T}Vz|\le \epsilon\|w\|_1$.
+
+Let $r_\alpha=z^{\mathsf T} Q_\alpha z$. These overlaps are nonnegative and sum to $16$, since the local ports sum to $4I$. For $\lambda=1/11$ the triangle and Cauchy inequalities give
+
+$$
+ \|w\|_1\le 16\lambda+20\|w-\lambda r\|_2.
+$$
+
+The squared weight norm is the previous coefficient $F$, and the cross term is $\langle w,r\rangle=\langle P_0,P_{\rm e}\rangle=23/50+u/2$. The squared overlap norm follows from the local frame formula. The identity term contributes $(1+u)/2$. The one-factor diagonal projections contribute $h/2$, and the one-factor trace terms contribute $u$. The remaining terms are the two diagonal projections $q/4$, the mixed diagonal and trace terms $h/4$, and the double trace $1/4$. Hence
+
+$$
+ \|r\|_2^2=3/4+3u/2+3h/4+q/4
+ \ \le\ 367/200-(29/40)g+(9/10)d
+$$
+
+using $q\le(3h-u)/5$. The $g,d$ terms in $\|w-\lambda r\|_2^2$ are consequently bounded by $\kappa[(7/45)g+(43/180)d]$ with $\kappa=1719/6776$. The earlier Cauchy bound shows $(7/45)g+(43/180)d\le127/225-F$. Applying $F<2791/5000$ gives
+
+$$
+ \|w-\lambda r\|_2^2\le(1-\kappa)(2791/5000)+\kappa(127/225)
+ -2\lambda(71/100)+\lambda^2(367/200)=15105687/33880000 .
+$$
+
+The replay squares a positive difference to verify $16\lambda+20\sqrt{15105687/33880000}<1481/100$. Evaluate $\pm X\preceq I+V$ on the capped top eigenvector $z$ to obtain $\|X\|_{\rm op}\le1+(1481/100)\epsilon$. This bound uses the simultaneous true deviations on the fixed signed ports.
+
 ## Purity and the probability threshold
 
-Put \(s=1+\sqrt{5582/25}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(12201613/250000\). Orthogonality of the parity spaces gives
+Put \(s=1+(1481/100)\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(12201613/250000\). Orthogonality of the parity spaces gives
 \[
  \operatorname{tr}(C^2)
  <25+\frac{5951613}{250000}s^2+400\epsilon^2 .
 \]
-The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/92098\). Thus a true probability error of at most \(1/92098\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the radical comparison by isolating the square root and squaring a positive rational endpoint. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
+The right-hand side increases with \(\epsilon\ge0\) and is below 49 at \(\epsilon=25/91281\). Thus a true probability error of at most \(1/91281\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The replay verifies the rational threshold and the adjacent larger error. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
 
-The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, and the probability threshold.
+The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, the shifted port weights and the probability threshold.

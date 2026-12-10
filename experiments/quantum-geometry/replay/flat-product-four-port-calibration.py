@@ -185,6 +185,37 @@ def check_weighted_dual():
     assert Q(1, 2) + Q(1, 225) + Q(14, 45)/2 - Q(43, 180)*Q(2, 5) == Q(127, 225)
     assert 400 * Q(127, 225) == Q(2032, 9)
 
+    ports = [pair(pair_indices, sign) for pair_indices in PAIRS for sign in SIGNS]
+    projectors = [projector(port) for port in ports]
+    duals = []
+    for indices, sign in ports:
+        i, k = indices
+        entries = {(a, a): Q(1, 4) if a in indices else Q(-1, 12) for a in range(D)}
+        entries[i, k] = entries[k, i] = Q(sign, 2)
+        duals.append(entries)
+        assert sum(entries[a, a] for a in range(D)) == Q(1, 4)
+
+    def expectation(left, right):
+        return sum(a*b*z[i, j]*z[k, ell] for (i, k), a in left.items()
+                   for (j, ell), b in right.items())
+
+    port_pairs = list(product(projectors, repeat=2))
+    overlaps = [expectation(left, right) for left, right in port_pairs]
+    weights = [expectation(left, right) - Q(1, 400)
+               for left, right in product(duals, repeat=2)]
+    assert len(overlaps) == len(weights) == 400 and min(overlaps) >= 0
+    assert sum(overlaps) == 16 and sum(weights) == 0
+    for (i, j), (k, ell) in product(CELLS, repeat=2):
+        target = (z[i, j]*z[k, ell] + z[i, ell]*z[k, j])/2
+        if (i, j) == (k, ell):
+            target -= Q(1, N)
+        reconstructed = sum(weight * left.get((i, k), 0) * right.get((j, ell), 0)
+                            for weight, (left, right) in zip(weights, port_pairs, strict=True))
+        assert reconstructed == target
+    assert sum(weight**2 for weight in weights) == weighted
+    assert sum(overlap**2 for overlap in overlaps) == Q(3, 4) + 3*u/2 + 3*h/4 + q/4
+    assert sum(weight*overlap for weight, overlap in zip(weights, overlaps, strict=True)) == Q(23, 50) + u/2
+
 
 def check_schmidt_certificate():
     # The far region uses Cauchy directly.
@@ -244,19 +275,33 @@ def check_schmidt_certificate():
     assert witness == Q(1001, 1800) < bound
     assert 400 * bound == Q(5582, 25)
     print(f"Schmidt-capped dual coefficient is below {bound}, witness {witness}.")
-    return 400 * bound
+    return bound
 
 
-def check_threshold(squared_coefficient):
+def check_direct_box(capped_bound):
+    shift = Q(1, 11)
+    g_ratio = (shift/2 - Q(29, 40)*shift**2) / Q(7, 45)
+    d_ratio = (Q(9, 10)*shift**2) / Q(43, 180)
+    assert 0 < d_ratio < g_ratio == Q(1719, 6776) < 1
+    residual = ((1 - g_ratio)*capped_bound + g_ratio*Q(127, 225)
+                - 2*shift*Q(71, 100) + shift**2*Q(367, 200))
+    assert residual == Q(15105687, 33880000)
+    coefficient = Q(1481, 100)
+    assert coefficient > 16*shift
+    assert ((coefficient - 16*shift)/20)**2 - residual == Q(209667, 3388000000) > 0
+    assert coefficient**2 < 400*capped_bound
+    print(f"Direct port-box coefficient is at most {coefficient}.")
+    return coefficient
+
+
+def check_threshold(coefficient):
     centered_cutoff = Q(5951613, 250000)
-    for denominator, succeeds in ((92098, True), (92097, False)):
-        epsilon = Q(25, denominator)
-        isolated_root = (24 - centered_cutoff - (centered_cutoff*squared_coefficient + 400)*epsilon**2) / (
-            2*centered_cutoff*epsilon
-        )
-        assert isolated_root > 0
-        assert (isolated_root**2 > squared_coefficient) == succeeds
-    print("The four-port purity certificate holds at probability error 1/92098.")
+
+    def margin(epsilon):
+        return 24 - centered_cutoff*(1 + coefficient*epsilon)**2 - 400*epsilon**2
+
+    assert margin(Q(25, 91281)) > 0 > margin(Q(25, 91280))
+    print("The four-port purity certificate holds at probability error 1/91281.")
 
 
 if __name__ == "__main__":
@@ -266,4 +311,4 @@ if __name__ == "__main__":
     check_sharp_energy_fixture(settings)
     check_four_port_frame()
     check_weighted_dual()
-    check_threshold(check_schmidt_certificate())
+    check_threshold(check_direct_box(check_schmidt_certificate()))
