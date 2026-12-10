@@ -81,6 +81,119 @@ def verify(n, cap):
     print(n, cap, len(mass), digest)
 
 
+CAP = 12
+STATES = tuple(product(range(CAP + 1), repeat=3))
+IDS = {s: i for i, s in enumerate(STATES)}
+P = [7**j + 3**j for j in range(CAP + 1)]
+Q = [7**j - 3**j for j in range(CAP + 1)]
+
+def transitions(scores, coordinates):
+    idle = 125
+    moves = []
+    for i in coordinates:
+        j = scores[i]
+        if j == CAP:
+            continue
+        idle -= 20
+        jumps = ((1, 4),) if j == 0 else ((1, 2), (-1, 42))
+        for delta, weight in jumps:
+            target = scores[:i] + (j + delta,) + scores[i + 1:]
+            moves.append((IDS[target], weight))
+    return [(IDS[scores], idle), *moves]
+
+def dot(values, moves):
+    return sum(w * values[i] for i, w in moves)
+
+def replay_late_selection(horizon):
+    tri_actions = [tuple(transitions(s, (i,)) for i in range(3)) for s in STATES]
+    open_actions = [(transitions(s, (0, 1)), transitions(s, (2,))) for s in STATES]
+    commits = [(2 * P[y], IDS[x, z, 1], 2 * P[x], IDS[y, z, 1]) for x, y, z in STATES]
+    mass = [prod(P[j] for j in s) for s in STATES]
+    for i, (actions, old_actions, commit) in enumerate(zip(tri_actions, open_actions, commits)):
+        assert all(dot(mass, a) == 125 * mass[i] for a in actions + old_actions)
+        u, a, v, b = commit
+        assert u * mass[a] == v * mass[b] == 20 * mass[i]
+    triangle = [prod(Q[j] for j in s) for s in STATES]
+    uncommitted = [0] * len(STATES)
+    policies = [None]
+    for n in range(1, horizon + 1):
+        triangle_next = []
+        tri_policy = bytearray()
+        for actions in tri_actions:
+            values = [dot(triangle, a) for a in actions]
+            best = max(values)
+            triangle_next.append(best)
+            tri_policy.append(values.index(best))
+        open_next = []
+        open_policy = bytearray()
+        for i, ((u, a, v, b), (double, z)) in enumerate(zip(commits, open_actions)):
+            idle = 105 * uncommitted[i]
+            values = [idle + u * triangle[a], idle + v * triangle[b],
+                      dot(uncommitted, double), dot(uncommitted, z)]
+            best = max(values)
+            open_next.append(best)
+            open_policy.append(values.index(best))
+        assert all(v <= m * 125**n for v, m in zip(open_next, mass))
+        triangle, uncommitted = triangle_next, open_next
+        policies.append((tri_policy, open_policy))
+        if n in (279, 280):
+            den = 8 * 125**n
+            value = uncommitted[0]
+            lo = (den - value) * 10**16 // (2 * den)
+            assert lo * 2 * den < (den - value) * 10**16 < (lo + 1) * 2 * den
+            gap = 10 * value - 9 * den
+            print(n, lo, sha256(str(gap).encode()).hexdigest(), flush=True)
+            if n == 279:
+                assert gap < 0 and lo == 500159045799374
+                assert sha256(str(gap).encode()).hexdigest() == "880b02b32c3cbeb0833c4439975a34276012a45e32e0eb5abeb4247241be8b86"
+            if n == 280:
+                assert gap > 0 and lo == 495363000907605
+                assert sha256(str(gap).encode()).hexdigest() == "a9179140a7fbb2980d78c0bbf44398c8a96a545a7ffe29dd33002fd8af394f07"
+    return uncommitted[0], policies
+
+def add_true_oriented(scores, coordinates, weight, destination):
+    idle = 125
+    for i in coordinates:
+        j = scores[i]
+        if abs(j) == CAP:
+            continue
+        idle -= 20
+        for step, count in ((-1, 6), (1, 14)):
+            target = scores[:i] + (j + step,) + scores[i + 1:]
+            destination[target] += count * weight
+    destination[scores] += idle * weight
+
+def forward_late_selection(horizon, policies):
+    uncommitted = {(0, 0, 0): 1}
+    committed = {}
+    elapsed = 0
+    peak_entries = 1
+    for n in range(horizon, 0, -1):
+        tri_policy, open_policy = policies[n]
+        open_next = defaultdict(int)
+        tri_next = defaultdict(int)
+        for scores, weight in uncommitted.items():
+            action = open_policy[IDS[tuple(map(abs, scores))]]
+            if action < 2:
+                open_next[scores] += 105 * weight
+                tri_next[scores[action], scores[2], -1] += 6 * weight
+                tri_next[scores[action], scores[2], 1] += 14 * weight
+            else:
+                axes = (0, 1) if action == 2 else (2,)
+                add_true_oriented(scores, axes, weight, open_next)
+        for scores, weight in committed.items():
+            action = tri_policy[IDS[tuple(map(abs, scores))]]
+            add_true_oriented(scores, (action,), weight, tri_next)
+        uncommitted, committed = open_next, tri_next
+        elapsed += 1
+        peak_entries = max(peak_entries, len(uncommitted) + len(committed))
+        assert sum(uncommitted.values()) + sum(committed.values()) == 125**elapsed
+    value = sum(w * prod((j > 0) - (j < 0) for j in scores)
+                for scores, w in committed.items())
+    print('signed forward', horizon, 'peak states', peak_entries, flush=True)
+    return value
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -113,3 +226,5 @@ if __name__ == "__main__":
     assert actual == expected
     print(actual)
     verify(312, 12)
+    exact, policies = replay_late_selection(280)
+    assert forward_late_selection(280, policies) * 8 == exact
