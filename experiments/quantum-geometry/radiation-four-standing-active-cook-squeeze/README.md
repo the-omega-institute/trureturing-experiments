@@ -1,6 +1,6 @@
 # The logarithmic energy step in the four-standing Cook coordinates
 
-At the longitudinal width of the four-standing polynomial Cook packets, the completed exact coherent-state energy has a sharp limiting spectral threshold. The window is exponential in the large ray amplitude and in its longitudinal spread. Below the threshold, the short-time exact evolution tends strongly to the initial state. Time averages of the full short-time family converge strongly to the projection onto that lower region. This determines the averaged evolution for every input in the squeezed chart.
+At the longitudinal width of the four-standing polynomial Cook packets, the completed exact coherent-state energy has a sharp limiting spectral threshold. The window is exponential in the large ray amplitude and in its longitudinal spread. Below the threshold, the short-time exact evolution tends strongly to the initial state. The full evolution converges to the lower-region projection in the weak operator topology in measure of duration. Its time averages converge strongly to the same projection times the integral of the time weight.
 
 ## The affine chart and the energy scale
 
@@ -91,13 +91,39 @@ For \(v=P_s v\), split the frozen spectral calculus at fixed \(E>0\). The low pa
 \]
 Use the uniform frozen comparison and the spectral theorem, which gives \(\widehat b(H_h(t_h))\) for the frozen integral, with \(\widehat b(E)=\int b(\tau)e^{-i\tau E}\,d\tau\). This continuous multiplier has \(\widehat b(\infty)=0\) by the Riemann–Lebesgue lemma, so the foregoing two-sector calculus proves (3).
 
+## Weak operator convergence in duration
+
+For every \(T<\infty\) and fixed chart vectors \(v,w\),
+\[
+ \int_{-T}^{T}\left|\langle w,(V_h(\tau)-P_s)v\rangle\right|^2\,d\tau
+                              \longrightarrow0.                      \tag{4}
+\]
+To show this, fix the reference readings \(t_h\) and write \(H_h=H_h(t_h)\). Its kernel is zero because its symbol is strictly positive and the coherent transform is isometric. For a vector \(v\), let \(\mu_{h,v}(B)=\langle v,\mathbf 1_B(H_h)v\rangle\) denote its scalar spectral measure. The measure induced by \(E\mapsto l^{-1}\log E\) converges weakly to the spectral measure of \(\nu X-s\) on \(v\). Indeed the threshold at a logarithmic height \(r\) is exactly the projection at energy \(1\) for the same chart with \(s\) replaced by \(s+r\). Equation (1) gives convergence of all these cumulative masses to \(\|\mathbf 1_{\{\nu X-s<r\}}v\|^2\). The limit is absolutely continuous since \(X\) is multiplication by a real coordinate and \(\nu>0\).
+
+Assume first that \(v\) has longitudinal support on \(\nu X\ge s+2\delta\) for some \(\delta>0\). The logarithmic law gives \(\mu_{h,v}([0,e^{l\delta}])\to0\). Above \(e^{l\delta}\), any energy interval of length at most \(2R\) maps to a log interval of length at most \(2R e^{-l\delta}/l\). For any sequence of interval widths \(\gamma_h\to0\), the maximum mass of a log interval of that width tends to zero. To see this, the log cumulative functions converge uniformly by monotonicity and continuity of the limiting cumulative function. One can first make both tails small and then use a finite partition into fixed intervals of small limit mass to sandwich the cumulative functions. If \(D_h\) is the uniform cumulative error and \(\omega\) a modulus for the limiting cumulative function, the mass of any log interval of width at most \(\gamma_h\) is bounded by \(2D_h+\omega(\gamma_h)\). Closed endpoints follow by taking one-sided limits. Consequently for each fixed \(R>0\),
+\[
+ m_h(R):=\sup_{E\ge0}\mu_{h,v}([E-R,E+R])
+ \ \le\ \mu_{h,v}([0,e^{l\delta}])
+      + 2D_h + \omega(2R e^{-l\delta}/l)\ \longrightarrow0.           \tag{5}
+\]
+Spectral measures in this formula are extended by zero on negative energies. The bound compares windows at arbitrary energy centers, including intervals meeting the low-energy edge.
+
+Let \(\rho_h(B)=\langle w,\mathbf 1_B(H_h)v\rangle\), a finite complex measure. For any Borel \(B\), partition \(B\) and use orthogonal spectral projections and Cauchy–Schwarz to obtain \(|\rho_h|(B)\le\sqrt{\mu_{h,w}(B)\mu_{h,v}(B)}\). In particular \(|\rho_h|(\mathbb R)\le\|w\|\|v\|\), and its maximum mass in an interval of radius \(R\) is at most \(\|w\|\sqrt{m_h(R)}\). The squared \(L^2[-T,T]\) norm of the frozen matrix element is the double spectral integral against \(\rho_h\otimes\overline{\rho_h}\) with kernel
+\[
+ K_T(E-E')=\int_{-T}^T e^{-i\tau(E-E')}\,d\tau,\qquad
+ |K_T(d)|\le\min(2T,2/|d|).
+\]
+The restriction to \(|E-E'|\le R\) is bounded in modulus by \(2T\|w\|^2\|v\|\sqrt{m_h(R)}\). The complementary region contributes at most \(2\|w\|^2\|v\|^2/R\). Let \(h\) tend to zero and then \(R\) to infinity. This proves (4) in the frozen comparison for these upper-side inputs. Approximation extends it to every \(v=(1-P_s)v\). On the lower-side inputs, uniform strong convergence already holds. The uniform short-time comparison to the frozen group proves (4) for \(V_h\).
+
+Both \(V_h(\tau)\) and \(P_s\) lie in the operator unit ball. A countable dense set of vector pairs metrizes its weak operator topology. Equation (4) and the bound on the unit ball give convergence in measure of that metric by testing finitely many pairs and bounding the remaining weighted tail. In particular, from any sequence \(h\to0\) one can extract a subsequence with almost-everywhere weak operator convergence on each compact duration interval.
+
 For a vector with \((1-P_s)v\ne0\), there can be no strong propagator limit throughout any fixed duration interval of positive length. If a strong limit existed there, even along a subsequence almost everywhere in \(\tau\), integration against all compactly supported time tests in that interval would identify its value as \(P_s v\) almost everywhere. Unitarity would keep its norm at \(\|v\|\), a contradiction. The question of weak cancellation at individual nonzero durations remains open for this exact family. For example, a growing sequence of integer energies always has the same phase at duration \(2\pi\), so the spectral step alone cannot give pointwise cancellation.
 
-The spectral limit and (3) also apply to chart inputs \(v_h\to v\) in norm. The readouts are uniformly bounded, so the change of input costs \(O(\|v_h-v\|)\). In particular one can start the exact-symbol evolution at a strict reference reading with the polynomial Cook profile of equation (5) in the fixed chart at that reading. After removing its scalar phase, the chart inputs converge to the leading product of longitudinal and transverse oscillator eigenstates. The projection \(P_s\) reads the part of that longitudinal profile with \(\nu X<s\). [Polynomial Cook profiles](https://github.com/the-omega-institute/trureturing-experiments/pull/2680)
+The spectral and propagation limits also apply to chart inputs \(v_h\to v\) in norm. The readouts are uniformly bounded, so the change of input costs \(O(\|v_h-v\|)\). In particular one can start the exact-symbol evolution at a strict reference reading with the polynomial Cook profile of equation (5) in the fixed chart at that reading. After removing its scalar phase, the chart inputs converge to the leading product of longitudinal and transverse oscillator eigenstates. The projection \(P_s\) reads the part of that longitudinal profile with \(\nu X<s\). [Polynomial Cook profiles](https://github.com/the-omega-institute/trureturing-experiments/pull/2680)
 
 ## Replay
 
-The standard-library companion checks the source pins, affine shifts, the covariance and Gaussian energy estimates, and scalar time averages. It uses exact rational arithmetic for the scaling comparisons and compares sample Gaussian moments with quadrature.
+The standard-library companion checks the source pins, affine shifts, the covariance and Gaussian energy estimates, scalar time averages, and the spectral-window bound on a family with an atomless logarithmic limit. It uses exact rational arithmetic for the scaling comparisons and compares sample Gaussian moments with quadrature.
 
 Run in the published experiment directory. The flags accept explicit input files when using scratch copies.
 

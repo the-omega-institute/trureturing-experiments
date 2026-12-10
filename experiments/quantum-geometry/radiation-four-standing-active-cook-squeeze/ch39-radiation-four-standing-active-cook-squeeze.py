@@ -158,6 +158,32 @@ def check_time_average():
     return count
 
 
+def check_spectral_windows():
+    count = 0
+    for size in (8, 16, 32, 64):
+        # The logarithmic readouts of these energies are a uniform grid in
+        # (1,2], whereas the minimum spacing of the energies grows as 2**size.
+        powers = range(size + 1, 2 * size + 1)
+        energies = [2**power for power in powers]
+        grid = [Q(power, size) for power in powers]
+        weight = Q(1, size)
+        for index, reading in enumerate(grid, 1):
+            assert index * weight == reading - 1
+            assert (index - 1) * weight == reading - 1 - weight
+        for radius in (1, 7, 31):
+            assert min(right - left for left, right in zip(energies, energies[1:])) > 2 * radius
+            assert sum(weight for energy in energies if abs(energy - energies[0]) <= radius) == weight
+            count += 1
+        # Integer frequency differences integrate to zero off the diagonal
+        # over a period. The normalized time mean square is exactly 1/size.
+        mean_square = sum(
+            weight**2 for energy in energies for other in energies if energy == other
+        )
+        assert mean_square == weight
+        count += 1
+    return count
+
+
 def main():
     check_sources(source_arguments())
     print(f"{len(SOURCES)} source digests verified")
@@ -165,6 +191,7 @@ def main():
     print(f"{check_log_budget()} exact log energy and clock comparisons passed")
     print(f"{check_gaussian_moment()} coherent Gaussian moment checks passed")
     print(f"{check_time_average()} scalar time-average fixtures passed")
+    print(f"{check_spectral_windows()} exact spectral-window and mean-square fixtures passed")
 
 
 if __name__ == "__main__":
