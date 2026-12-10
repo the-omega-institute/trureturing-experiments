@@ -415,59 +415,126 @@ product, and the first and terminal effect budgets.
 
 ## Perturbed public effects with a fixed decoder
 
-Use the preceding signed-octonion source and the two nominal
-effects \(E_s=A_sA_s^\dagger\), \(s=+,-\), each with positive
-eigenvalues \(1/2,2/9\). The perturbed effects \(F_s\succeq0\)
-satisfy \(F_++F_-\preceq I\) and \(\|F_s-E_s\|_{\rm op}\le\delta\).
-Alice uses the square-root Kraus operator \(\sqrt{F_s}\) and
-sends the sign. Bob uses his nominal contraction \(B_s^\dagger\).
-Alice decodes the nominal support isometrically and maps its
-orthogonal complement to \(|0\rangle\) through separate Kraus
-terms. This decoder is trace preserving. Bob's flag records
-acceptance.
+Use the signed-octonion source \(\rho=G^\dagger G/25\), with
+\(G(e_i\otimes e_j)\) given by the signed table. For each public
+sign \(s\), let \(U_s\) have the two normalized columns of \(A_s\).
+Write \(P_s=U_sU_s^\dagger\), \(Q_s=I-P_s\), and let
+\(P_{1},P_{2s}\) be the two column projections of \(U_s\). The
+nominal effect is \(E_s=P_1/2+2P_{2s}/9\). Assume
+\(F_s\succeq0\), \(F_++F_-\preceq I\), and
+\(\|F_s-E_s\|_{\rm op}\le\delta\) for each sign.
 
-Let \(p_s\) and \(f_s\) be the accepted trace and the singlet
-projector expectation in the subnormalized output for sign \(s\).
-Write \(p=p_++p_-\) and \(f=f_++f_-\) per original input, with
-aborts contributing zero. The squared singlet fidelity conditioned
-on acceptance is \(f/p\). Nominally \(p=f=8/225\).
+Alice implements the signs with \(S_s=\sqrt{F_s}\) and the abort
+with \(\sqrt{I-F_+-F_-}\). Bob accepts with \(B_s^\dagger\), where
+\(B_s=\sqrt2 K A_s\) and \(K=\operatorname{diag}(1,-1,-1,-1,-1)\).
+Since \(B_s^\dagger B_s=\operatorname{diag}(1,4/9)\), his accepting
+effect \(D_s=B_sB_s^\dagger\) admits an abort completion. Alice's
+decoder uses \(U_s^\dagger\) and \(|0\rangle\langle q|\) for an
+orthonormal basis of \(\operatorname{ran}Q_s\). The decoder effects
+sum to \(P_s+Q_s=I\).
 
-For \(R=\sqrt{F_s}-\sqrt{E_s}\), the equality
-\(\sqrt{E_s}R+R\sqrt{F_s}=F_s-E_s\) bounds each nominal support
-row of \(R\) by \(\delta/\sqrt{\lambda}\), where \(\lambda\) is
-the corresponding positive eigenvalue. To see this, multiply
-the row of \(F_s-E_s\) on the right by
-\((\sqrt{\lambda}I+\sqrt{F_s})^{-1}\). The source marginal \(I/5\)
-and Bob's contraction bound the change in the purified support
-output by \(\sqrt{13/10}\,\delta\le6\delta/5\).
-The nominal singlet amplitude has norm \(2/15\), so the
-support contributes at least \(L=(2/15-6\delta/5)^2\) to \(f_s\)
-and contributes at most \((6\delta/5)^2\) nonsinglet mass.
-
-Write \(Q_s\) for the projection onto the nominal kernel. The
-decoded kernel contributes accepted mass at most
-\(\operatorname{tr}(Q_sF_sQ_s)/5\). The trace is at most
-\(d=3\delta\). If \(F_s\) has rank two, its least positive
-eigenvalue is at least \(2/9-\delta\). Then \(Q_sF_s\) has
-rank at most two and norm at most \(\delta\), giving the
-stronger trace bound \(d=2\delta^2/(2/9-\delta)\).
-With \(W=(6\delta/5)^2+d/5\), each sign satisfies
-\(f_s\ge L\) and \(p_s-f_s\le W\). Hence
+For the accepted subnormalized output \(\sigma_s\), write
+\(p_s=\operatorname{tr}\sigma_s\) and
+\(f_s=\operatorname{tr}(P_-\sigma_s)\), where \(P_-\) projects onto
+\((|01\rangle-|10\rangle)/\sqrt2\). Trace preservation of the
+decoder gives
 \[
- p\ge f\ge 2L,\qquad \frac fp\ge\frac{L}{L+W}.
+ C_s=\operatorname{tr}_B[(I\otimes D_s)\rho],\qquad
+ p_s=\operatorname{tr}[(F_s\otimes D_s)\rho]
+     =\operatorname{tr}(F_s C_s).
 \]
-The support lower bound decreases and the leakage upper bound
-increases over either tested interval.
+The first sign alone has probability \(\operatorname{tr}(F_s)/5\),
+since \(\rho_A=I/5\). The accepted state after pooling is
+\((\sigma_++\sigma_-)/p\), where \(p=p_++p_-\). Its squared singlet
+fidelity is \(f/p\), where \(f=f_++f_-\). Nominally each sign gives
+\(\sigma_s=(4/225)P_-\), so \(p=f=8/225\). The decoder output and
+Bob's accepting map determine \(f\). Applying a \(Z\) to Bob's
+nominal output preserves \(D_s\) and \(p_s\) and gives \(f_s=0\).
 
-| Operator-norm tolerance for each effect | Lower bound on \(p\) and \(f\) | Lower bound on \(f/p\) |
-|---|---:|---:|
-| \(\delta\le 1/1000\) | \(982081/28125000\) | \(29/30\) |
-| \(\delta\le 1/100\), both perturbed effects of rank two | \(8281/281250\) | \(39/40\) |
+Let \(N_s=\operatorname{tr}_B[(I\otimes
+B_s\operatorname{diag}(1,1/2)B_s^\dagger)\rho]\). A decoder kernel
+term resets Alice to \(|0\rangle\), for which Bob's \(|1\rangle\)
+weight contributes half to the singlet. Thus its total
+nonsinglet contribution after summing the kernel terms is
+\(\operatorname{tr}(S_s Q_s S_s N_s)=\|N_s^{1/2} S_s Q_s\|_F^2\).
+Direct signed-table multiplication gives the following data for
+both signs. The matrices \(225C_s\) and \(225N_s\) have constant
+diagonals \(13\) and \(11\), respectively. Their upper-triangular
+entries off the diagonal vanish except at \(01,23,24\), where
+they are \((9i,-9i,-4si)\) and \((9i,-9i,-2si)\). After subtracting the
+diagonal, the \(2\times2\) block has
+eigenvalues \(\pm9\) and the \(3\times3\) block has eigenvalues
+\(0,\pm\sqrt{97}\) for \(C_s\) and \(0,\pm\sqrt{85}\) for \(N_s\).
+Hence
+\[
+ 0\preceq C_s\preceq \frac{23}{225}I,\qquad
+ 0\preceq N_s\preceq \frac{21}{225}I,\qquad
+ P_s N_s P_s=\frac{2P_1+9P_{2s}}{225},\qquad
+ \operatorname{tr}(Q_s N_s)=\frac{44}{225}.
+\]
 
-The replay verifies the nominal effects and the rational
-endpoints. It also checks a kernel perturbation with leakage
-linear in \(\delta\), which tests the rank condition used for
-the quadratic leakage estimate.
+Suppress the sign and put \(R=S-\sqrt E\). The identity
+\(\sqrt E R+RS=F-E\) gives
+\(u^\dagger R=u^\dagger(F-E)(\sqrt{\lambda}I+S)^{-1}\) for each
+normalized support eigenvector \(u\) of \(E\) with eigenvalue
+\(\lambda>0\). Thus \(\|U^\dagger R\|_F^2\le(13/2)\delta^2\).
+On a purification of \(\rho\), the squared change in the support
+output vector is \(\operatorname{tr}(R P R C)\le(299/450)\delta^2\).
+The nominal vector lies in the singlet sector and has norm \(2/15\).
+Projection onto the singlet sector yields \(f_s\ge
+L=(2/15-5\delta/6)^2\) over the intervals below. Projection onto
+its complement bounds the support nonsinglet mass by
+\((299/450)\delta^2\).
+
+For arbitrary ranks write \(SQ=H+J\) with \(H=PSQ=PRQ\) and
+\(J=QSQ\). The support compression of \(N\) gives
+\(\|N^{1/2}H\|_F^2\le(13/50)\delta^2\).
+Since \(J^2\preceq QFQ\preceq\delta Q\),
+\(\|N^{1/2}J\|_F^2\le44\delta/225\). The triangle inequality
+therefore bounds \(p_s-f_s\) by
+\[
+ W_{\rm free}=\frac{299}{450}\delta^2+
+ \left(\sqrt{\frac{44\delta}{225}}+\sqrt{\frac{13}{50}}\,\delta\right)^2 .
+\]
+If \(F\) has rank two and \(\delta<2/9\), Weyl's inequality gives
+its least positive eigenvalue at least \(2/9-\delta\).
+With \(F^+\) the Moore–Penrose inverse,
+\(QFQ=(QF)F^+(FQ)\). Since \(QF\) has rank at most two and
+operator norm at most \(\delta\),
+\(\operatorname{tr}(QFQ)\le2\delta^2/(2/9-\delta)\).
+Using \(N\preceq(21/225)I\) then gives
+\[
+ W_2=\frac{299}{450}\delta^2+\frac{21}{225}\frac{2\delta^2}{2/9-\delta}
+\]
+as an upper bound on \(p_s-f_s\). The kernel expression keeps
+\(SQS\) in its original order for noncommuting effects.
+
+Pooling yields \(p\ge f\ge2L>0\) and \(f/p\ge L/(L+W)\) for the
+applicable \(W\). On each stated interval \(L\) decreases and
+\(W\) increases. At the rank-free endpoint,
+\(\sqrt{44\delta/225}<7/500\) and \(\sqrt{13/50}<51/100\), so
+rational arithmetic gives the table.
+
+| Operator-norm tolerance for each effect | Lower bound on \(p\) and \(f\) | Lower bound on \(f/p\) | Simpler fidelity bound |
+|---|---:|---:|---:|
+| \(\delta\le 1/1000\) | \(2809/80000\) | \(1580062500/1599070909\) | \(247/250\) |
+| \(\delta\le 1/100\), both perturbed effects of rank two | \(1/32\) | \(26859375/27124793\) | \(99/100\) |
+
+For an endpoint witness use \(F_s=E_s+\delta Q_s\) at both signs.
+Each perturbation has norm \(\delta\) and each \(F_s\) has rank five
+for \(\delta>0\). The summed effect has eigenvalues
+\(1,2\delta,2/9+\delta,2\delta,2/9+\delta\) along the shared first
+support line, its complex conjugate, and \(e_2,e_3,e_4\).
+It fits the effect budget for \(0\le\delta\le1/2\).
+Here \(S_s=\sqrt{E_s}+\sqrt{\delta}\,Q_s\), and the kernel decoder
+produces \(\delta |0\rangle\langle0|\otimes
+\operatorname{diag}(4/25,16/225)\). In addition to the nominal
+singlet this gives \(p_s=(4+52\delta)/225\) and
+\(f_s=(4+8\delta)/225\). At \(\delta=1/1000\) the pooled squared
+fidelity is \(1002/1013<99/100\). The witness loss
+\(11\delta/(1+13\delta)\) attains the leading coefficient of the
+uniform rank-free upper bound \(W_{\rm free}/(L+W_{\rm free})
+=11\delta+O(\delta^{3/2})\).
 
 ## Exact replay
 
@@ -475,4 +542,8 @@ the quadratic leakage estimate.
 python3 -B experiments/quantum-geometry/replay/flat-product-separable-herald.py
 ~~~
 
-The replay follows the signed table and verifies the branch Grams, both failure-effect decompositions, the rank-two leakage constants, and the numerical upper brackets.
+The replay follows the signed table and verifies the branch Grams,
+both failure-effect decompositions, the rank-two leakage constants,
+and the numerical upper brackets. For the perturbation bounds it
+checks the conditional marginals, rational endpoints, and the
+rank-five witness with the pooled acceptance denominator.
