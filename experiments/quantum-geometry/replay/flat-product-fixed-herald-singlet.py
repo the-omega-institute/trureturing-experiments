@@ -30,6 +30,24 @@ def gram(real, imag):
     ]
 
 
+
+def filtered_gram(alice_real, alice_imag, bob_real, bob_imag):
+    """Gram of the filtered product columns, using their integer numerators."""
+    outputs = tuple(product(range(len(alice_real[0])), range(len(bob_real[0]))))
+    real = [[0] * len(outputs) for _ in range(8)]
+    imag = [[0] * len(outputs) for _ in range(8)]
+    for i, j in product(range(5), repeat=2):
+        label = OCTONION_TABLE[i][j]
+        row = abs(label) - 1
+        sign = 1 if label > 0 else -1
+        for column, (a, b) in enumerate(outputs):
+            ar, ai = alice_real[i][a], alice_imag[i][a]
+            br, bi = bob_real[j][b], bob_imag[j][b]
+            real[row][column] += sign * (ar * br - ai * bi)
+            imag[row][column] += sign * (ar * bi + ai * br)
+    return gram(real, imag)
+
+
 def main():
     # Numerators of the two 5×2 isometries, with common denominator sqrt(2).
     alice_real = ((1, 0), (0, 0), (0, 1), (0, 0), (0, 0))
@@ -60,24 +78,24 @@ def main():
         if value + partial_transpose != 2 * ((i, j) == (k, ell)):
             raise ArithmeticError("The octonion Gram failed the product-readout complement identity")
 
+    quaternion_sign = (1, -1, -1, -1)
+    if any(abs(OCTONION_TABLE[i][j]) > 4 for i, j in product(range(4), repeat=2)):
+        raise ArithmeticError("Quaternion products leave the four-plane")
+    for i in range(4):
+        if OCTONION_TABLE[i][4] != i + 5 or OCTONION_TABLE[4][i] != quaternion_sign[i] * (i + 5):
+            raise ArithmeticError("The signed table disagrees with the complementary product identity")
+    if OCTONION_TABLE[4][4] != -1:
+        raise ArithmeticError("The fifth basis vector does not square to minus one")
+
     # Conjugate success maps use the opposite signs in the imaginary numerators.
     w_singlet = (0, 1, -1, 0)
     w_parallel = (1, 0, 0, 1)
     total = Fraction(0)
     for alice_sign, bob_sign in product((1, -1), repeat=2):
-        re = [[0] * len(outputs) for _ in range(8)]
-        im = [[0] * len(outputs) for _ in range(8)]
-        for (i, j), label in zip(inputs, signed_labels):
-            k = abs(label) - 1
-            sign = 1 if label > 0 else -1
-            for col, (a, b) in enumerate(outputs):
-                ar, ai = alice_real[i][a], alice_sign * alice_imag[i][a]
-                br, bi = bob_real[j][b], bob_sign * bob_imag[j][b]
-                re[k][col] += sign * (ar * br - ai * bi)
-                im[k][col] += sign * (ar * bi + ai * br)
-
+        alice_flag_imag = tuple(tuple(alice_sign * x for x in row) for row in alice_imag)
+        bob_flag_imag = tuple(tuple(bob_sign * x for x in row) for row in bob_imag)
         expected = w_singlet if alice_sign == bob_sign else w_parallel
-        product_output = gram(re, im)
+        product_output = filtered_gram(alice_real, alice_flag_imag, bob_real, bob_flag_imag)
         if product_output != [[(8 * x * y, 0) for y in expected] for x in expected]:
             raise ArithmeticError("The branch differs from its predicted Bell state")
         probability = sum(Fraction(product_output[j][j][0], 4 * raw_trace) for j in range(4))
@@ -103,6 +121,41 @@ def main():
 
     if total != Fraction(16, 25):
         raise ArithmeticError("The four-branch aggregate differs from 16/25")
+    failure_real = ((0,), (0,), (0,), (0,), (1,))
+    failure_imag = ((0,),) * 5
+    failure_pair = filtered_gram(failure_real, failure_imag, failure_real, failure_imag)
+    reject_total = Fraction(failure_pair[0][0][0], raw_trace)
+    if reject_total != Fraction(1, 25):
+        raise ArithmeticError("The double failure probability differs from 1/25")
+    for sign in (1, -1):
+        alice_flag_imag = tuple(tuple(sign * x for x in row) for row in alice_imag)
+        bob_flag_imag = tuple(tuple(sign * x for x in row) for row in bob_imag)
+        for output in (
+            filtered_gram(alice_real, alice_flag_imag, failure_real, failure_imag),
+            filtered_gram(failure_real, failure_imag, bob_real, bob_flag_imag),
+        ):
+            probability = sum(Fraction(output[j][j][0], 2 * raw_trace) for j in range(2))
+            if probability != Fraction(2, 25):
+                raise ArithmeticError("A single failure probability differs from 2/25")
+            reject_total += probability
+    if total + reject_total != 1:
+        raise ArithmeticError("The nine flag probabilities do not sum to one")
+
+    # Both ranges can use the fifth basis vector on a positive accepted branch.
+    mixed_real = ((1, 0), (0, 0), (0, 0), (0, 0), (0, 1))
+    mixed_imag = ((0, 0), (1, 0), (0, 1), (0, 0), (0, 0))
+    conjugation = (*quaternion_sign, -1)
+    partner_real = tuple(tuple(sign * x for x in row) for sign, row in zip(conjugation, mixed_real))
+    partner_imag = tuple(tuple(sign * x for x in row) for sign, row in zip(conjugation, mixed_imag))
+    if gram(mixed_real, mixed_imag) != twice_identity or gram(partner_real, partner_imag) != twice_identity:
+        raise ArithmeticError("The two fifth-coordinate filters fail the isometry check")
+    mixed_output = filtered_gram(mixed_real, mixed_imag, partner_real, partner_imag)
+    if mixed_output != [[(4 * x * y, 0) for y in w_singlet] for x in w_singlet]:
+        raise ArithmeticError("The fifth-coordinate witness failed to give a singlet")
+    mixed_probability = sum(Fraction(mixed_output[j][j][0], 4 * raw_trace) for j in range(4))
+    if mixed_probability != Fraction(2, 25):
+        raise ArithmeticError("The fifth-coordinate witness probability differs from 2/25")
+    print(f"PASS reject={reject_total} fifth_coordinate_branch={mixed_probability}")
     print(f"PASS trace={raw_trace} squared_trace={raw_squared_trace} one_branch=4/25 four_branches={total}")
     for x in w_singlet:
         print(" ".join(str(Fraction(x * y, 2)) for y in w_singlet))
