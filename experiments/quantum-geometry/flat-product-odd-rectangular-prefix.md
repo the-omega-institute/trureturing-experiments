@@ -413,3 +413,222 @@ its size.
 The replay checks the signed-octonion endpoint, a compatible pair of
 retained skew isometries, and the exact two-direction mixed branch
 that the circle argument must exclude.
+
+## All profiles at the fourth-eigenvalue threshold
+
+Under the same real PSD and unit product-cap hypotheses, the preceding
+rigidity and the bounds \(\lambda_1\le5\), \(\lambda_2\le4\) identify the
+possible leading profiles when \(\lambda_4\ge4\) as exactly
+\[
+  \{(a,4,4,4,b):4\le a\le5,\quad 0\le b\le2\}.
+\]
+Necessity uses ordering and positive semidefiniteness in addition to
+those bounds. For sufficiency take the two real skew orthogonal blocks
+\[
+ K_1=\begin{pmatrix}
+ 0&-1&0&0\\1&0&0&0\\0&0&0&-1\\0&0&1&0
+ \end{pmatrix},\qquad
+ K_2=\begin{pmatrix}
+ 0&0&-1&0\\0&0&0&1\\1&0&0&0\\0&-1&0&0
+ \end{pmatrix}.
+\]
+For \(J=K_1K_2\), \(k=e_0\), \(h=Jk\), and
+\(z=(r_0,r_1,r_2,r_3,t)\), put
+\[
+ Q=r_0I_4+r_1K_1+r_2K_2+r_3J,\qquad
+ A(z)=\begin{pmatrix}Q&th\\tk^T&-r_3\end{pmatrix}.
+\]
+The three blocks \(K_1,K_2,J\) are skew orthogonal and pairwise
+anticommute. In particular
+\(Q^TQ=\|r\|^2 I_4\), \(h^TQk=r_3\), and
+\(\|Q^Th-r_3k\|^2=r_0^2+r_1^2+r_2^2\).
+With \(E=I_4-kk^T\) and \(g=Q^Th-r_3k\), we have
+\(Eg=g\), and the exact matrix polynomial identity is
+\[
+ \|z\|^2I_5-A(z)^TA(z)=
+ \begin{pmatrix}t^2E&-tg\\-tg^T&g^Tg\end{pmatrix}
+ =M(z)^TM(z),\qquad M(z)=\begin{pmatrix}tE&-g\end{pmatrix}.
+\]
+Thus \(\|A(z)\|_{\rm op}\le\|z\|\) for all real coefficients.
+The slices \(A_i=A(e_i)\), indexed from zero, are pairwise
+Frobenius orthogonal with squared norms \((4,4,4,5,2)\).
+
+Let \(v_i=\operatorname{vec}(A_i)\) in ordered tensor coordinates,
+so \(v_i^T(x\otimes y)=x^TA_i y\). For all real \(x,y\), the
+supremum of \((x^TA(z)y)^2\) over unit real \(z\) equals
+\(\sum_i(x^TA_i y)^2\) by the Euclidean dual norm. It is at most
+\(\|x\|^2\|y\|^2\) by the polynomial deficit. Now define
+\[
+ C(a,b)=\sum_{i=0}^2 v_iv_i^T
+       +\frac{a}{5}v_3v_3^T+\frac{b}{2}v_4v_4^T.
+\]
+The weights lie in \([0,1]\), so \(0\preceq C(a,b)\preceq C(5,2)\)
+and the product cap holds. Orthogonality gives eigenvalues
+\(4,4,4,a,b\) on the five mutually orthogonal vectors, and zero on
+their twenty-dimensional orthogonal complement. Sorting gives the
+claimed profile, including both boundary values \(a=4\) and \(b=0\).
+The rank is four if \(b=0\) and five if \(b>0\).
+The prefix equals \(a+12+b\), attaining 19 only at \((a,b)=(5,2)\).
+This construction allows arbitrary real parameters in the rectangle
+and requires only rational arithmetic when \(a,b\) are rational.
+
+The replay checks the fifteen homogeneous quadratic matrix coefficients
+of \(A^TA+M^TM=\|z\|^2I_5\), every Frobenius pairing, and the
+spectral action of each of the three coefficient matrices of
+\(C(a,b)\). These coefficient identities establish the whole family.
+It also checks the sign of the bottom-right entry in \(A(z)\) by a
+product direction on which reversing that sign would violate the cap.
+## An explicit separation from four
+
+In the same real five-by-five positive semidefinite unit-product-cap
+model, the fourth-eigenvalue implication has the following quantitative
+form:
+\[
+  \lambda_4\ge 4-\frac1{400}
+  \quad\Longrightarrow\quad
+  \lambda_5<\frac{1912043}{640000}<3 .
+\]
+Consequently \(p_5>19\) implies
+\[
+  \frac{19}{5}<\lambda_1<4-\frac1{160000}.
+\]
+
+Use the common pencil on the five leading Gram eigenmodes from the
+rigidity proof. Put \(\delta=1/400\), \(\tau=1/20\), and
+\(\alpha=\tau+\delta\). In the top four coefficient directions choose
+a singular unit slice by the odd determinant. Its squared Frobenius norm
+is at least \(4-\delta>3\). Hence its rank is four, and one common left
+and right orthogonal change makes the slice
+\(P=A(z_0)=\operatorname{diag}(D,0)\), with \(D\) diagonal and
+\(0\preceq D\preceq I_4\). The squared singular deficits on the retained
+space sum to at most \(\delta\), so
+\(\|I-D^2\|\le\delta\) and \(\|I-D\|\le\delta\).
+Here matrix norms without a subscript are operator norms.
+
+For a unit \(b\perp z_0\) write
+\(B=A(b)=\begin{pmatrix}L&h\\k^T&d\end{pmatrix}\) and
+\(L=S+K\) with \(S\) symmetric and \(K\) skew. For each retained unit
+vector \(x\), the evaluation map on the orthonormal coefficients
+\(z_0,b\), applied to \((x,0)\), is a contraction. Its two-by-two Gram
+deficit gives
+\[
+ |\langle Dx,Lx\rangle|^2
+ \le (1-\|Dx\|^2)(1-\|B(x,0)\|^2)\le\delta.
+\]
+Since \(\|L\|\le1\), this yields \(\|S\|\le\alpha\).
+Also \(\|K\|\le1\) by averaging \(L\) with \(-L^T\).
+In the top four coefficient directions, the constraints \(b\perp z_0\)
+and \(d=0\) leave a subspace of dimension at least two. Fix a two-plane
+there and restrict \(b\) to its unit circle.
+
+For \(t\ne0\), apply congruence by
+\(\operatorname{diag}((\pm t)^{-1}I_4,1)\) to the respective deficits
+\((1+t^2)I_5-(P\pm tB)^T(P\pm tB)\) and average. The result is positive
+semidefinite and has blocks
+\[
+ \begin{pmatrix}
+ (I-D^2)/t^2+I_4-L^TL-kk^T & -Dh\\
+ -h^TD & g
+ \end{pmatrix},
+ \qquad g=1+t^2(1-\|h\|^2)\ge1.
+\]
+The Schur complement bounds \(L^TL+kk^T+g^{-1}Dhh^TD\) by
+\(I_4+(I-D^2)/t^2\). To replace the last term by \(hh^T\), use
+\[
+ \|hh^T-g^{-1}Dhh^TD\|
+ \le 2\delta\|h\|^2+t^2\|h\|^2(1-\|h\|^2)
+ \le 2\delta+t^2/4 .
+\]
+The first estimate uses \(hh^T-Dhh^TD=(I-D)hh^T+Dhh^T(I-D)\),
+\(1-g^{-1}\le g-1\), and \(\|Dh\|\le\|h\|\).
+Apply the same argument to \(B^T\) and average the two operator
+bounds. Since \((L^TL+LL^T)/2=K^TK+S^2\), taking \(t^2=2\tau\) gives
+\[
+ M:=K^TK+hh^T+kk^T\preceq (1+\beta) I_4,\qquad
+ \beta=\tau+2\delta.
+\]
+Here \(\delta/t^2+t^2/4=\tau\).
+Frobenius orthogonality and \(d=0\) give
+\(\operatorname{tr}M=\|B\|_{\rm F}^2-\|S\|_{\rm F}^2
+ \ge4-\delta-4\alpha^2\).
+
+On the coefficient circle the scalar coefficient of the volume form in
+\(h^\flat\wedge k^\flat\wedge\omega_K\) is continuous and odd, so choose
+a unit \(b\) where it vanishes. If \(h,k\) are independent, let
+\(W=\operatorname{span}(h,k)\) and \(V=W^\perp\). The wedge vanishes
+exactly when the \(V\)-to-\(V\) compression of \(K\) is zero. If
+\(h,k\) are dependent, their common orthogonal complement has dimension
+at least three. Choose a unit vector \(v_1\) there and a unit vector
+\(v_2\) there perpendicular to both \(v_1\) and \(Kv_1\). Set
+\(V=\operatorname{span}(v_1,v_2)\) and \(W=V^\perp\). In both cases
+\(h,k\in W\) and \(K=\begin{pmatrix}0&-G^T\\G&H\end{pmatrix}\)
+on \(V\oplus W\). The trace of the \(W\)-compression of \(M\) is
+at most \(2(1+\beta)\), so the trace of its \(V\)-compression is
+\(\|G\|_{\rm F}^2\ge2-\rho\), with
+\[
+ \rho=\delta+4\alpha^2+2\beta=\frac{4941}{40000}.
+\]
+It follows that \(\|K\|_{\rm F}^2\ge2\|G\|_{\rm F}^2\ge4-2\rho\).
+The squared singular values of a real skew matrix in dimension four
+occur in pairs and are at most one here. Thus \(K^TK\succeq(1-\rho)I_4\).
+Its polar factor \(J=K(K^TK)^{-1/2}\) is skew orthogonal, since \(K\)
+commutes with \(K^TK=-K^2\) and its positive square root. For every
+retained unit vector \(x\), \((Jx)^TKx\ge\sqrt{1-\rho}\).
+
+Write \(T_z=S_z+K_z\) for the retained block of the slice at a unit
+coefficient \(z\perp z_0,b\). The scalar evaluations at \(x,Jx\) for
+the orthonormal coefficients \(b,z\) have sum of squares at most one.
+Because \((Jx)^TLx\ge\sqrt{1-\rho}-\alpha>0\), this gives
+\[
+ |(Jx)^TT_zx|^2
+ \le1-(\sqrt{1-\rho}-\alpha)^2
+ <(15/32)^2.
+\]
+For the strict bound use
+\(0<\alpha^2<1-\rho<(15/16)^2\) and
+\(\rho+2\alpha(15/16)-\alpha^2<(15/32)^2\).
+
+On the three-dimensional coefficient complement of \(z_0,b\), the
+linear map \(z\mapsto(K_z+JK_zJ)/2\) has range in the space of skew
+matrices anticommuting with \(J\). This space has dimension two. In a
+frame with two identical planar rotation blocks for \(J\), an
+anticommuting skew matrix has zero diagonal blocks and its upper-right
+block has the form \(\begin{pmatrix}u&v\\v&-u\end{pmatrix}\).
+Hence the map has a unit kernel vector \(z\). For this \(z\), \(K_z\)
+commutes with \(J\) and \(J^TK_z\) is symmetric. Using the preceding
+scalar bound and \(\|S_z\|\le\alpha\) yields
+\[
+ \|T_z\|\le\|S_z\|+\|J^TK_z\|
+ <15/32+2\alpha=459/800 .
+\]
+The difference \(A(z)-\operatorname{diag}(T_z,0)\) has rank at most two.
+On its kernel, of dimension at least three, the operator norm of
+\(A(z)\) is at most \(\|T_z\|\). The singular-value min-max principle
+therefore bounds the third through fifth singular values by \(\|T_z\|\).
+The first two are at most one. The least covariance eigenvalue satisfies
+\(\lambda_5\le\|A(z)\|_{\rm F}^2<2+3(459/800)^2=1912043/640000<3\).
+
+Finally, if \(p_5=19+\eta\) with \(\eta>0\), ordering and the
+previous completion bound give \(19/5<\lambda_1<4\). Put
+\(s=\sqrt{4-\lambda_1}\). Ordering gives
+\(\lambda_5\ge3+\eta+4s^2>3\). Using \(\lambda_5\le3+s\) also gives
+\(\lambda_4\ge4+\eta+3s^2-s\). The quantitative implication forces
+\(\lambda_4<4-\delta\), hence \(s>\delta+\eta+3s^2>\delta\).
+Squaring gives the stated gap.
+
+The two conclusions apply to the same raw Gram. At exact saturation
+\(\lambda_4=4\), the rectangle gives the sharper bound \(\lambda_5\le2\).
+Its \(p_5=19\) endpoint has \(\lambda_1=5\), and is also the unique
+leading profile at equality anywhere in the guard \(\lambda_1\ge4\).
+The rank-five endpoint witness has trace 19 and zero energy on
+\(e_4\otimes e_1\), so equality of the leading profile permits
+nonflat Grams.
+
+For \(p_5=19\) with \(19/5<\lambda_1<4\), the same scalar argument
+with \(\eta=0\) gives \(\lambda_5\ge3+4s^2>3\) and
+\(s>\delta+3s^2\). When \(\lambda_1=19/5\), the upper separation
+already holds by direct comparison. Thus every \(p_5\ge19\) with
+\(\lambda_1<4\) satisfies \(\lambda_1<4-1/160000\), and ordering
+and the quantitative estimate give \(\lambda_4<4-1/400\).
+The remaining region \(19/5<\lambda_1<4-1/160000\) remains open
+to strict witnesses under these estimates.
