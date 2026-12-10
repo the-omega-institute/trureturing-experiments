@@ -682,7 +682,8 @@ The cap 1404 is optimal for rules with a fixed paid deadline whose
 positive decisions occur on informative arrivals and depend only
 on the sign prefix and private randomization. This family also allows
 a randomized positive call before sampling and early negative
-decisions. The all-rule composite optimum is now in \([1282,1404]\).
+decisions. Together with the two-point converse, this gives the
+preliminary all-rule enclosure \([1282,1404]\).
 
 For the restricted converse, fix common usable information and compare
 the two attaining iid laws. Write \(U_j(n,k)\) for the probability of
@@ -724,8 +725,8 @@ spin and outcome ports. Condition on usable pre-active calibration and fix
 the ordered assignment \(+1\). The paid cap excludes calibration and
 control trials. With both conditional errors at most \(1/100\), every
 randomized rule requires a deterministic paid cap of at least 1289. The
-first-passage rule gives the upper endpoint 1404 in the same model.
-The current conditional enclosure is \([1289,1404]\).
+first-passage rule gives the upper endpoint 1404 before the paid-clock
+improvements below.
 
 Use the stationary anchor-edge signal with selected-arm survivals
 \((1/4,1)\), selected overlap \((4/5,1/2)\), other-arm survivals
@@ -816,14 +817,14 @@ value.
 | First paid attempt | 1376 | 1384 | 1372 | 1372 | 1383 | 1372 | 1372 | 1372 | 1360 | 1372 | 1365 |
 
 Stop positive at the first crossing, including on the 1399th paid
-attempt. An erasure only advances the paid clock. A history still live
+attempt. A zero score only advances the paid clock. A history still live
 at the deadline stops negative. Late arrival can change the call on a
 fixed sign prefix. For example, 36 minus signs and 66 plus signs
 followed by another plus at attempt 1376 can cross at count 103. If
 that same plus arrives one attempt earlier, the prefix remains live.
 
 The proof uses the convex hull of allowed ternary step laws. In the
-order plus, minus, erasure, their null vertices with denominator 1000
+order plus, minus, zero, their null vertices with denominator 1000
 are \((0,0,1000),(0,160,840),(80,80,840)\). The signal vertices are
 \((70,30,900),(100,0,900),(112,48,840),(160,0,840)\). These hulls
 follow from the rate and sign intervals by separately affine
@@ -840,14 +841,55 @@ history reaching the relevant counts. The rounded root values give
 size at most \(9992769348/10^{12}\) and miss at most
 \(9994975587/10^{12}\), both strictly below \(1/100\).
 
-Together with the full-record converse of 1289, the optimal paid cap
-under this calibration lies in \([1289,1399]\). Calibration and control
-trials are charged separately. If calibration failure is counted as an
+This policy gives the intermediate enclosure \([1289,1399]\) with the
+full-record converse. If calibration failure is counted as an
 error, each hypothesis can allow failure probability at most
-\(5024413/990005024413\) while preserving the \(1/100\) guarantee.
+\(5024413/990005024413\) while preserving the \(1/100\) guarantee for
+this policy.
 
-The exact replay regenerates the threshold table, checks the clock at
-crossings and erasures, and evaluates the integer recurrence. It
+### Deterministic paid-clock cap of 1395
+
+Use the same finite hop laws, paid score, base threshold table and
+crossing convention. The following activation times replace the
+1399 table. An unlisted count uses its base threshold throughout.
+
+| Informative count | 103 | 104 | 106 | 108 | 109 | 111 | 113 | 115 | 117 | 120 | 124 | 125 | 129 | 131 | 133 | 134 | 139 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First paid attempt | 1298 | 1384 | 1372 | 1331 | 1383 | 1340 | 1372 | 1364 | 1360 | 1372 | 1391 | 1365 | 1387 | 1389 | 1392 | 1383 | 1389 |
+
+Process attempt 1395 before the negative deadline. A sequence of 57
+plus scores, 1337 zeros and one plus first crosses on that attempt.
+The all-zero and all-minus sequences end negative at the deadline.
+At count 103, the 36-minus, 67-plus prefix crosses when its last
+plus arrives on attempt 1298. With the last plus on attempt 1297
+and only zeros afterward, the decision is negative.
+
+The same rounded recurrence gives conditional size at most
+\(9999979441/10^{12}\) and miss at most \(9999682792/10^{12}\).
+Both bounds are strictly below \(1/100\). Counting calibration failure
+as an error gives a common sufficient failure bound
+\(20559/990000020559\) for the two hypotheses.
+
+With these activations and a deadline of 1394, the stationary
+anchor-edge signal from the full-record converse gives miss at least
+\(10063420887/10^{12}>1/100\). For a threshold-crossing rule with a
+deadline at most 1394 and pointwise no lower thresholds, a positive call
+implies a crossing by that truncation on the same path. Feasibility at
+1394 remains open.
+
+For the registered finite folded signed-\(Y\) experiment, condition on
+common usable transferred pre-active calibration and impose the stated
+rate bounds at every supported live full paid history. With conditional
+size and miss each at most \(1/100\), the minimum deterministic active
+paid cap over all full-record rules, including rules with private
+randomization, lies in \([1289,1395]\). The policy attaining the upper
+endpoint uses no randomization. Calibration and control trials have
+separate costs.
+
+The exact replay regenerates the threshold table, checks the original
+1399 rule and examples, exercises all 17 paired activation traces at
+1395, and evaluates the recurrence for both caps and the 1394
+truncation. It
 requires Python 3.10 or later with assertions enabled and a C++17
 compiler named g++.
 
