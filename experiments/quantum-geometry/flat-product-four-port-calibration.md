@@ -6,7 +6,7 @@ Let \(C\) be a real symmetric positive semidefinite Gram on \(\mathbb R^5\otimes
  V=(C+C^\Gamma)/2-I,\qquad X=(C-C^\Gamma)/2 .
 \]
 For each coordinate pair \(i<k\) and \(j<\ell\), measure the real product ports
-\((e_i+s e_k)/\sqrt2\otimes(e_j+t e_\ell)/\sqrt2\), with \(s,t=\pm1\). Denote their probabilities by \(p_{st}\). Suppose the true raw deviations satisfy \(|25p_{st}-1|\le\epsilon\) in all 400 ports. Suppose \(|C_{ij,ij}-1|\le d\) for all 25 coordinate products. The exact-population case has \(d=0\).
+\((e_i+s e_k)/\sqrt2\otimes(e_j+t e_\ell)/\sqrt2\), with \(s,t=\pm1\). Denote their probabilities by \(p_{st}\). Suppose the true raw deviations satisfy \(|25p_{st}-1|\le\epsilon\) in all 400 ports.
 
 The 400 ports fit in 25 product bases. For each local label \(r\) modulo five, use the real sum and difference on each of the pairs \(\{r-1,r+1\}\), \(\{r-2,r+2\}\) and the singleton \(e_r\). Each unordered pair appears once, and each product basis supplies four rectangles and four signed ports per rectangle. [Basis grouping in the signed phase protocol](flat-product-phase-readout.md)
 
@@ -17,12 +17,21 @@ Write \(p=\{i,k\}\), \(q=\{j,\ell\}\) and use the even entries \(a_{p,j}=V_{ij,k
  25p_{st}-1=m+s(a_{p,j}+a_{p,\ell})/2+
                   t(b_{i,q}+b_{k,q})/2+st c_{p,q}.
 \]
-The four sign functions are orthogonal. Thus the sum over the four ports of the squared deviation is \(4m^2+(a_{p,j}+a_{p,\ell})^2+(b_{i,q}+b_{k,q})^2+4c_{p,q}^2\). For any five real coordinates \(z_j\), \(\sum_{j<\ell}(z_j+z_\ell)^2=3\sum_jz_j^2+(\sum_jz_j)^2\). Let \(S\) sum all squares of the \(a\) and \(b\) entries, and \(W\) sum the squares of the \(c\) entries. Summing over rectangles gives a lower bound \(3S+4W\) on the sum of squared deviations. The off-diagonal even part has Frobenius norm squared \(2S+4W\). Therefore
+The four sign functions are orthogonal. Thus the sum over the four ports of the squared deviation is \(4m^2+(a_{p,j}+a_{p,\ell})^2+(b_{i,q}+b_{k,q})^2+4c_{p,q}^2\). For any five real coordinates \(z_j\), \(\sum_{j<\ell}(z_j+z_\ell)^2=3\sum_jz_j^2+(\sum_jz_j)^2\). Let \(S\) sum all squares of the \(a\) and \(b\) entries, and \(W\) sum the squares of the \(c\) entries. The squared off-diagonal even norm is \(2S+4W\). The squared deviations summed over the 400 ports are at least \(4\sum_{p,q}m^2+3S+4W\).
+
+Let \(\Delta=(D_{ij,ij})_{i,j}\) be the diagonal defect reshaped into a five-by-five array. Let \(F\) have one row for each coordinate pair with a 1 at both members of the pair and zeros elsewhere. Then \(F^{\mathsf T}F=3I+J\), where \(J\) is the all-ones matrix. The array of rectangle means \(m\) is \(F\Delta F^{\mathsf T}/4\). Expanding the squared norm using \(F^{\mathsf T}F\) gives
 \[
- \|V-D\|_{\rm F}^2\le400\epsilon^2,\qquad
- \|V\|_{\rm F}^2\le25d^2+400\epsilon^2 .
+ 4\sum_{p,q}m^2
+ =\frac14\left(9\|\Delta\|_{\rm F}^2+3\|\Delta\mathbf 1\|^2+
+ 3\|\Delta^{\mathsf T}\mathbf 1\|^2+(\mathbf 1^{\mathsf T}\Delta\mathbf 1)^2\right).
 \]
-For exact coordinate populations the constant 400 is sharp. Take \(V=\epsilon(J-I)\otimes(J-I)\), where \(J\) is the all-ones matrix, and \(X=0\). Each port has deviation \(st\epsilon\), and the 400 off-diagonal entries of \(V\) have magnitude \(\epsilon\). At \(0\le\epsilon\le1/16\) the norm bound verifies positivity of \(I+V\), whose partial transpose is identical.
+Together these estimates yield
+\[
+ \|V\|_{\rm F}^2
+ \le \|V-D\|_{\rm F}^2+\tfrac94\|D\|_{\rm F}^2
+ \le400\epsilon^2 .
+\]
+The constant 400 is sharp. Take \(V=\epsilon(J-I)\otimes(J-I)\) and \(X=0\). Each port has deviation \(st\epsilon\), and the 400 off-diagonal entries of \(V\) have magnitude \(\epsilon\). At \(0\le\epsilon\le1/16\) the norm bound verifies positivity of \(I+V\), whose partial transpose is identical.
 
 ## A bound using positivity of both signs
 
@@ -33,20 +42,26 @@ For \(P=zz^{\mathsf T}\), its even projection \(P_{\rm e}=(P+P^\Gamma)/2\) satis
  \|P_{\rm e}\|_{\rm F}^2=\tfrac12(1+\langle P,P^\Gamma\rangle_{\rm F})
  =\tfrac12(1+\textstyle\sum_i\lambda_i^2)\le3/4 .
 \]
-The middle identity follows by expanding \(z\) in Schmidt coordinates. The diagonal of \(P_{\rm e}\) consists of the 25 squares of the coordinates of \(z\). Its squared norm is at least \(1/25\) by Cauchy–Schwarz. Pairing \(V-D\) with \(P_{\rm e}\) removes that diagonal. Thus \(z^{\mathsf T}Vz\le d+20\epsilon\sqrt{71/100}\). Evaluating \(\pm X\preceq I+V\) on \(z\) gives
+The middle identity follows by expanding \(z\) in Schmidt coordinates. Let \(q=\|\operatorname{diag}(P_{\rm e})\|_{\rm F}^2\). This diagonal contains the 25 squared coordinates of \(z\), so \(q\ge1/25\). The diagonal part of the pairing with \(V\) can use \(\operatorname{diag}(P_{\rm e})-I/25\) because \(\operatorname{tr}D=0\). Its squared norm is \(q-1/25\). Weighted Cauchy–Schwarz with the preceding even norm budget gives
 \[
- \|X\|_{\rm op}\le 1+d+\sqrt{284}\epsilon .
+ |z^{\mathsf T}Vz|
+ \le 20\epsilon\,\sqrt{3/4-q+\tfrac49(q-1/25)}
+ \le \sqrt{284}\epsilon .
+\]
+Evaluating \(\pm X\preceq I+V\) on \(z\) gives
+\[
+ \|X\|_{\rm op}\le 1+\sqrt{284}\epsilon .
 \]
 The same estimate holds when \(X=0\).
 
 ## Purity and the probability threshold
 
-Put \(s=1+d+\sqrt{284}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(781/16\). Orthogonality of the parity spaces gives
+Put \(s=1+\sqrt{284}\epsilon\). The Gram \(I+X/s\) is exactly real product-flat and PPT. Its raw purity is strictly less than \(781/16\). Orthogonality of the parity spaces gives
 \[
  \operatorname{tr}(C^2)
- <25+\frac{381}{16}s^2+25d^2+400\epsilon^2 .
+ <25+\frac{381}{16}s^2+400\epsilon^2 .
 \]
-At \(d=0\) and \(\epsilon\le1/4290\), the right-hand side is below 49. Equivalently, when the coordinate populations are exactly \(1/25\), a true probability error of at most \(1/107250\) on every required signed outcome gives \(\operatorname{tr}(\rho^2)<49/625\). With estimated coordinate populations, use a certified positive \(d\) and the displayed inequality. The deviations in the theorem are bounds on the true probabilities. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
+At \(\epsilon\le1/4290\), the right-hand side is below 49. Thus a true probability error of at most \(1/107250\) on each of the 400 signed outcomes gives \(\operatorname{tr}(\rho^2)<49/625\). The four sign averages supply the diagonal contribution to the bound. [The exact-flat cutoff](flat-product-ppt-strict-gap.md) · [The real calibration model](flat-product-calibration.md)
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
