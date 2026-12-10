@@ -36,6 +36,8 @@ Define the isometry \(E:\ell^2(\mathbb N)\to H\) on its basis by \(Ee_j=z_j\). I
 \]
 This scalar compression applies even when \(B\) has no eigenvalue equal to \(q\). The proof uses finite-dimensional projection and weak convergence.
 
+The operator-theoretic antecedent is the infinite-rank numerical range. Li, Poon and Sze identify its relative interior in Theorem 5.2 of their 2008 paper. The paired-vector proof here specializes that result to the positive bulk Gram operator, while the actual radiation results establish its essential endpoints and the physical complementary record identity. [Higher rank numerical ranges and low rank perturbations of quantum channels](https://arxiv.org/html/0710.2898v2#S5.Thmtheorem2) · [DOI](https://doi.org/10.1016/j.jmaa.2008.08.016)
+
 ## Conditional recovery and erasure channels
 
 The normalized maps
