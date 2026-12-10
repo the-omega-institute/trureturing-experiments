@@ -2,9 +2,9 @@
 
 For every real symmetric Gram \(C\) on \(\mathbb R^5\otimes\mathbb R^5\) with flat real product readout and positive complex partial transpose, the maximum raw purity lies in
 \[
-\left[45,\frac{14699}{300}\right),
+\left[45,\frac{4899}{100}\right),
 \qquad
-\frac{14699}{300}=49-\frac{1}{300}.
+\frac{4899}{100}=49-\frac{1}{100}.
 \]
 In particular, the centered spectrum \((+1)^{12},0,(-1)^{12}\) is impossible. More generally, every real centered contraction in this model has \(\operatorname{rank}(I-X^2)\ge3\). There are no support, cyclic symmetry, separability, or Schmidt-rank hypotheses.
 
@@ -82,21 +82,21 @@ Let \(W=U\oplus U'\), and let \(L_0=W^\perp\) be the remaining line of \(F\). Th
 
 ## Explicit purity gap
 
-Set \(\epsilon=1/300\) and suppose \(e=\operatorname{tr} X^2\ge24-\epsilon\). After changing sign if needed, the negative side has at most 12 eigenvalues. Since \(m\ge e/2\ge12-\epsilon/2\) and each magnitude is at most one, that side has exactly 12 eigenvalues, each of magnitude at least \(1-\epsilon/2\). Also
+Set \(\epsilon=1/100\) and suppose \(e=\operatorname{tr} X^2\ge24-\epsilon\). After changing sign if needed, the negative side has at most 12 eigenvalues. Since \(m\ge e/2\ge12-\epsilon/2\) and each magnitude is at most one, that side has exactly 12 eigenvalues, each of magnitude at least \(1-\epsilon/2\). At least ten negative magnitudes are at least \(1-\epsilon/6\). Otherwise the nine largest contribute at most nine and the last three contribute strictly less than \(3(1-\epsilon/6)\), contradicting the lower bound on \(m\). Also
 \[
 \sum_{\lambda\in\operatorname{spec}X}|\lambda|(1-|\lambda|)=2m-e\le\epsilon .
 \]
-On the positive side, magnitudes below \(1/2\) sum to at most \(2\epsilon\). For magnitudes at least \(1/2\), the sum of their deficits from one is at most \(2\epsilon\). The number \(h\) of positive magnitudes at least \(1/2\) satisfies \(h-2\epsilon\le m\le h+2\epsilon\), hence is exactly 12. These 12 magnitudes are each at least \(1-2\epsilon\). The 24 corresponding positive and negative eigenvectors span a subspace \(Z\) on which \(\|Xz\|\ge(1-2\epsilon)\|z\|\).
+On the positive side, magnitudes below \(1/2\) sum to at most \(2\epsilon\). For magnitudes at least \(1/2\), the sum of their deficits from one is at most \(2\epsilon\). The number \(h\) of positive magnitudes at least \(1/2\) satisfies \(h-2\epsilon\le m\le h+2\epsilon\), hence is exactly 12. Let \(g=4949/5000\). Each of the 24 magnitudes at least \(1/2\) is at least \(g\), since \(g(1-g)>\epsilon\) and \(t(1-t)\) decreases for \(1/2\le t\le1\). Their eigenvectors span a subspace \(Z\) on which \(\|Xz\|\ge g\|z\|\).
 
-Use the projective bundle argument on the negative subspace with \(a=1-\epsilon/2\). It gives \(R=A\otimes U\) of coefficient \(r\ge a\), so \(1-r^2\le\epsilon\). Keep \(B,V,H,N,D,T\) as above, now allowing the couplings to \(R\). The two diagonal blocks of \(D\) retain their forms \(J_A\otimes K\) and \(J\otimes J_U\). Let \(k=\max(\|K\|_{\rm op},\|J\|_{\rm op})\). Swapping second indices bijects the entries of the off-diagonal block with those of \(P_NX|_R\) up to sign. Consequently that block has Frobenius norm at most \(2\sqrt\epsilon\) by (1), and
+Use the projective bundle argument on the ten-dimensional negative subspace with \(a=1-\epsilon/6\). It gives \(R=A\otimes U\) of coefficient \(r\ge a\), so \(1-r^2\le \ell=\epsilon/3\). Keep \(B,V,H,N,D,T\) as above, now allowing the couplings to \(R\). The two diagonal blocks of \(D\) retain their forms \(J_A\otimes K\) and \(J\otimes J_U\). Let \(k=\max(\|K\|_{\rm op},\|J\|_{\rm op})\). Swapping second indices bijects the entries of the off-diagonal block with those of \(P_NX|_R\) up to sign. Consequently that block has Frobenius norm at most \(2\sqrt\ell\) by (1), and
 \[
-\|D\|_{\rm op}\le k+2\sqrt\epsilon .
+\|D\|_{\rm op}\le k+2\sqrt\ell .
 \]
-Choose a unit vector \(z\in H\cap\ker(T)\cap Z\), which has dimension at least \(12-9-1=2\). Its \(N\)-component under \(X\) is zero and its \(R\)-component has norm at most \(\sqrt\epsilon\) by symmetry and (1). Therefore
+Choose a unit vector \(z\in H\cap\ker(T)\cap Z\), which has dimension at least \(12-9-1=2\). Its \(N\)-component under \(X\) is zero and its \(R\)-component has norm at most \(\sqrt\ell\) by symmetry and (1). Therefore
 \[
-(1-2\epsilon)^2\le\|Xz\|^2\le(k+2\sqrt\epsilon)^2+\epsilon.
+g^2\le\|Xz\|^2\le(k+2\sqrt\ell)^2+\ell.
 \]
-Since \(\sqrt\epsilon<29/500\) and \((149/150)^2>(7/8+29/250)^2+1/300\), this gives \(k>7/8\).
+Since \(\sqrt\ell<289/5000\) and \(g^2>(109/125+2(289/5000))^2+\ell\), this forces \(k>109/125\).
 
 Exchange factors if necessary so that \(K\) has norm \(k\). Its skew normal form gives \(U'\subset V\) with the compression to \(R'=A\otimes U'\) equal, up to orientation, to \(kJ_A\otimes J_{U'}\). As before put \(W=U\oplus U'\) and \(L_0=W^\perp\). For \(X\) applied to \(A\otimes L_0\), output into \(E\otimes L_0\) is zero. Symmetry and second-factor alternation give
 \[
@@ -110,9 +110,9 @@ Exchange factors if necessary so that \(K\) has norm \(k\). Its skew normal form
 &\le 4(1-r^2)+4(1-k^2).
 \end{aligned}
 \]
-The last step applies (1) to both rectangles, since \(A\otimes W=R\oplus R'\) and \(E\otimes L_0\) is orthogonal to both. The right-hand side is less than \(4(1/300+1-(7/8)^2)=1141/1200<(149/150)^2\). But \(A\otimes L_0\) intersects \(Z\) nontrivially, and the \(X\)-norm on a unit vector in that intersection is at least \(149/150\). This contradiction excludes \(e\ge24-1/300\).
+The last step applies (1) to both rectangles, since \(A\otimes W=R\oplus R'\) and \(E\otimes L_0\) is orthogonal to both. The right-hand side is less than \(4(\ell+1-(109/125)^2)<g^2\). But \(A\otimes L_0\) intersects \(Z\) nontrivially, and the \(X\)-norm on a unit vector in that intersection is at least \(g\). This contradiction excludes \(e\ge24-1/100\).
 
-The five cyclic rectangles have disjoint coordinate support, with four active vertices per rectangle and eigenvalues \(+1,+1,-1,-1\) on each. They attain raw purity \(45\). The feasible space of centered contractions is compact, so the strict upper bound applies to its attained maximum. In trace-one units this gives the interval \([9/125,14699/187500)\). [Cyclic packing and local orbit certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2480)
+The five cyclic rectangles have disjoint coordinate support, with four active vertices per rectangle and eigenvalues \(+1,+1,-1,-1\) on each. They attain raw purity \(45\). The feasible space of centered contractions is compact, so the strict upper bound applies to its attained maximum. In trace-one units this gives the interval \([9/125,4899/62500)\). [Cyclic packing and local orbit certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2480)
 
 ## Exact replay
 

@@ -78,22 +78,25 @@ def check_block_identities():
 
 
 def check_rational_gap():
-    epsilon = Fraction(1, 300)
-    root_upper = Fraction(29, 500)
-    large_magnitude = 1 - 2 * epsilon
-    second_rectangle_threshold = Fraction(7, 8)
-    assert root_upper**2 > epsilon
-    assert (1 - epsilon / 2) ** 2 >= 1 - epsilon
+    epsilon = Fraction(1, 100)
+    first_rectangle_threshold = 1 - epsilon / 6
+    first_leakage = epsilon / 3
+    root_upper = Fraction(289, 5000)
+    high_magnitude = Fraction(4949, 5000)
+    second_rectangle_threshold = Fraction(109, 125)
+    assert 9 + 3 * first_rectangle_threshold == 12 - epsilon / 2
     assert 12 - epsilon / 2 > 11 + 2 * epsilon
     assert 13 - 2 * epsilon > 12
-    assert large_magnitude == Fraction(149, 150)
-    assert large_magnitude**2 > (second_rectangle_threshold + 2 * root_upper) ** 2 + epsilon
-    assert 4 * (epsilon + 1 - second_rectangle_threshold**2) == Fraction(1141, 1200)
-    assert Fraction(1141, 1200) < large_magnitude**2
+    assert 1 - epsilon / 2 > Fraction(1, 2)
+    assert Fraction(1, 2) < high_magnitude < 1
+    assert high_magnitude * (1 - high_magnitude) > epsilon
+    assert 1 - first_rectangle_threshold**2 <= first_leakage < root_upper**2
+    assert high_magnitude**2 > (second_rectangle_threshold + 2 * root_upper) ** 2 + first_leakage
+    assert high_magnitude**2 > 4 * (first_leakage + 1 - second_rectangle_threshold**2)
     raw_purity_bound = 49 - epsilon
-    assert raw_purity_bound == Fraction(14699, 300)
-    assert raw_purity_bound / 625 == Fraction(14699, 187500)
-    print("The rational comparisons give the raw purity threshold 14699/300.")
+    assert raw_purity_bound == Fraction(4899, 100)
+    assert raw_purity_bound / 625 == Fraction(4899, 62500)
+    print("The rational comparisons give the raw purity threshold 4899/100.")
 
 
 def check_lower_witness():
