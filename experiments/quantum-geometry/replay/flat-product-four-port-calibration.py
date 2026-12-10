@@ -414,6 +414,180 @@ def check_masked_fixture(m, settings):
     print("The 40- and 41-port masks pass all 400 exact readouts at probability error 1/51096.")
 
 
+def check_traded_masked_threshold():
+    def ports(rectangles, alice_signs=SIGNS):
+        return {(pair(a, s), pair(b, t)) for a, b in rectangles
+                for s, t in product(alice_signs, SIGNS)}
+
+    def edge(label):
+        return tuple(int(i) for i in label)
+
+    def effect(terms):
+        entries = Counter()
+        for (a, b), weight in terms:
+            for (ik, r), (jl, s) in product(projector(a).items(), projector(b).items()):
+                entries[ik, jl] += 4 * weight * r * s
+        return entries
+
+    cycle_a = set(map(edge, '01 12 23 34 04'.split()))
+    cycle_b = set(map(edge, '02 12 13 34 04'.split()))
+    rectangles = (
+        {(a, (0, 1)) for a in cycle_a}
+        | {(a, (2, 3)) for a in cycle_a & cycle_b}
+        | {(a, (2, 4)) for a in cycle_a - cycle_b}
+        | {(a, (3, 4)) for a in cycle_b - cycle_a}
+    )
+    supply = ports(rectangles)
+    mask = supply.copy()
+    trades = ('01 01 24 02 14', '12 01 23 02 13',
+              '23 01 24 04 12', '34 01 23 03 12')
+    for row in trades:
+        a, b, c, d, e = map(edge, row.split())
+        remove = ports(((a, b), (a, c)), (-1,))
+        add = ports(((a, d), (a, e)), (-1,))
+        assert remove <= mask and not (add & mask)
+        assert effect((p, 1) for p in remove) == effect((p, 1) for p in add)
+        mask.difference_update(remove)
+        mask.update(add)
+    expected = Counter({((i, i), (j, j)): 8 for i, j in CELLS if (i, j) != (4, 4)})
+    assert len(supply) == len(mask) == 48
+    assert effect((p, 1) for p in supply) == effect((p, 1) for p in mask) == expected
+    assert Counter(Counter((a[0], b[0]) for a, b in mask).values()) == {4: 4, 2: 16}
+
+    cycles = {
+        '01': ('02 14 04 12', '03 24 04 23'),
+        '02': ('01 23 02 13',), '03': ('01 34 03 14',),
+        '04': ('01 23 02 13',), '12': ('01 23 02 13',),
+        '13': ('01 23 03 12',), '14': ('01 23 02 13',),
+        '23': ('01 24 04 12', '02 34 04 23'),
+        '24': ('01 24 02 14',),
+    }
+    uses = Counter()
+    light_counts = Counter()
+    for b, rows in cycles.items():
+        for t, row in product(SIGNS, rows):
+            terms = [((pair(edge(a), s), pair(edge(b), t)), weight)
+                     for a, weight in zip(row.split(), (1, 1, -1, -1))
+                     for s in SIGNS]
+            support = {p for p, _ in terms}
+            assert len(support) == 8 and sum(weight for _, weight in terms) == 0
+            assert effect(terms) == Counter()
+            light_count = len(support - mask)
+            assert light_count % 2 == 1
+            light_counts[light_count] += 1
+            uses.update(support)
+    assert light_counts == {5: 8, 7: 14}
+    assert all(count <= 1 + (p in mask) for p, count in uses.items())
+    energy = 100 + Q(3, 4)*len(mask) - Q(light_counts.total(), 4)
+    assert energy == Q(261, 2)
+
+    def residual_terms(shift):
+        shift = Q(shift)
+        return (Q(247, 450) - Q(71, 50)*shift + Q(29, 25)*shift**2,
+                Q(1, 6) - shift/2 + Q(3, 4)*shift**2,
+                Q(11, 36) - Q(3, 4)*shift**2,
+                Q(1, 9) + shift**2/4)
+
+    g_cut, d_cut = Q(7, 100), Q(3, 100)
+    tail = g_cut/(2 - 8*g_cut)
+    norm_bound = Q(23, 40)
+    assert tail == Q(7, 144)
+    assert (1 + (Q(2, 3) + Q(4, 3)*tail)*tail)/(2 - 4*tail) == Q(3221, 5616)
+    assert Q(3221, 5616) < norm_bound
+    assert (Q(9, 25) - Q(1, 5))**2 >= Q(4, 5)*d_cut
+    theta = Q(11, 50)
+    q_base = (1 + theta)*Q(2, 25)
+    q_g = (1 + 1/theta)*norm_bound*Q(11, 50)
+    q_d = (1 + theta)*Q(19, 25) + (1 + 1/theta)*norm_bound*5*g_cut
+    assert (q_base, q_g, q_d) == (Q(61, 625), Q(1403, 2000), Q(449509, 220000))
+
+    shift = Q(49, 200)
+    k, a, b, c = residual_terms(shift)
+    assert min(a-c/10, b-3*c/5, a-c*q_g, b-c*q_d) > 0
+    outer = k + Q(7, 50)*c
+    residual = max(outer - (a-c/10)*g_cut, outer - (b-3*c/5)*d_cut, k+c*q_base)
+    assert residual == k+c*q_base == Q(84878083, 300000000)
+    coefficient = Q(165627, 20000)
+    allowance = coefficient - 9*shift
+    assert allowance > 0
+    assert allowance**2 - energy*residual == Q(25287, 400000000) > 0
+
+    def margin(denominator, slope):
+        width = Q(25, denominator)
+        return 24 - energy*width**2 - Q(5951613, 250000)*(1+slope*width)**2
+
+    assert margin(51042, coefficient) == Q(8460595181747, 46316191360000000000) > 0
+    low = Q(828133, 100000)
+
+    def gap(shift):
+        k, _, _, c = residual_terms(shift)
+        return energy*(k+c*q_base) - (low-9*shift)**2
+
+    constant = gap(0)
+    linear = (gap(1)-gap(-1))/2
+    quadratic = gap(1)-constant-linear
+    assert quadratic == Q(367821, 5000) > 0
+    assert 4*quadratic*constant-linear**2 == Q(163462961331, 12500000000000) > 0
+    assert margin(51041, low) == -Q(32818160367618357, 10420734724000000000000)
+    raw_width = Q(25, 51042)
+    traded_rectangles = Counter((a[0], b[0]) for a, b in mask)
+    full_rectangles = {rectangle for rectangle, count in traded_rectangles.items() if count == 4}
+    half_rectangles = {(a[0], b[0]): a[1] for a, b in mask
+                       if (a[0], b[0]) not in full_rectangles}
+
+    def physical_fixture(traded):
+        def skew(i, k):
+            return {(0, 1): 1, (1, 0): -1}.get((i, k), 0)
+
+        gram = []
+        for i, j in CELLS:
+            row = []
+            for k, ell in CELLS:
+                even = Q(1, 16) if traded and i == k and j != ell else Q(0)
+                if i != k and j != ell:
+                    rectangle = (tuple(sorted((i, k))), tuple(sorted((j, ell))))
+                    if traded:
+                        even = (Q(15, 16) if rectangle in full_rectangles
+                                else Q(half_rectangles.get(rectangle, 0), 2))
+                    else:
+                        even = Q(1) if rectangle in rectangles else Q(1, 2)
+                odd = Q(skew(i, k)*skew(j, ell), 4)
+                row.append(Q(i == k and j == ell) + raw_width*even + odd)
+            gram.append(row)
+        return gram
+
+    expected = (
+        (mask, True, Q(50967, 68056), Q(253, 8), Q(4210143012749, 104211430560000),
+         {Q(1): 8, Q(7, 8): 8, Q(9, 16): 32}, {Q(7, 16): 32, Q(1, 16): 320}),
+        (supply, False, Q(25371, 34028), Q(136), Q(65783550541, 1628303602500),
+         {Q(1): 48}, {Q(1, 2): 352}),
+    )
+    all_ports = ports(product(PAIRS, PAIRS))
+    for flags, traded, psd_gap, score_energy, purity, heavy, light in expected:
+        gram = physical_fixture(traded)
+        transposed = partial_transpose(gram)
+        for physical in (gram, transposed):
+            assert physical == [list(col) for col in zip(*physical, strict=True)]
+            assert sum(physical[i][i] for i in range(N)) == N
+            gap = min(physical[i][i] - sum(abs(physical[i][j]) for j in range(N) if i != j)
+                      for i in range(N))
+            assert gap == psd_gap > 0
+        readings = {p: raw_outcome(gram, *p) for p in all_ports}
+        assert len(readings) == 400 and sum(readings.values()) == 16*N
+        assert all(raw > 0 for raw in readings.values())
+        assert all(raw_outcome(transposed, *port) == raw for port, raw in readings.items())
+        assert Counter(abs(readings[p] - 1)/raw_width for p in flags) == heavy
+        assert Counter(abs(readings[p] - 1)/raw_width for p in all_ports - flags) == light
+        assert max(heavy) <= 1 and max(light) <= Q(1, 2)
+        even = [[(left + right)/2 for left, right in zip(a, b, strict=True)]
+                for a, b in zip(gram, transposed, strict=True)]
+        assert sum((raw - 1)**2 for raw in readings.values()) == score_energy*raw_width**2
+        even_energy = Q(1949, 64) if traded else score_energy
+        assert frobenius_even_squared(even) == even_energy*raw_width**2
+        assert sum(value**2 for row in gram for value in row)/N**2 == purity < Q(49, 625)
+    print("48 traded ports pass 22 matching relations and both full endpoint fixtures.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -423,3 +597,4 @@ if __name__ == "__main__":
     check_weighted_dual()
     check_threshold(check_direct_box(check_schmidt_certificate()))
     check_masked_fixture(check_masked_threshold(), settings)
+    check_traded_masked_threshold()
