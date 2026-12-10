@@ -3,7 +3,10 @@ from collections import Counter
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations, product
+from json import loads
 from math import isqrt
+from pathlib import Path
+from runpy import run_path
 
 D = 5
 N = D * D
@@ -749,6 +752,91 @@ def check_joint_purity_bound(width_denominator, gap, leftover_cap):
     return product_lower - delta_cap - 2 + 2*skew_lower**2
 
 
+def joint_purity_margin(width_denominator, gap, first_tail, weight, tail):
+    def upper_root(value):
+        grid = 10**12
+        result = Q(isqrt(value.numerator*grid**2 // value.denominator) + 1, grid)
+        assert (result - Q(1, grid))**2 <= value < result**2
+        return result
+
+    width = Q(25, width_denominator)
+    even_energy = 123*width**2
+    odd_cap = 1 + Q(824633, 100000)*width
+    deficit = 24 - (24 - even_energy - gap)/odd_cap**2
+    tail_ratio = Q(9, 50)
+    assert 0 < deficit < 2*tail_ratio*(1-tail_ratio) < Q(2, 5)
+    diagonal_cap = upper_root(Q(24, 25)*even_energy)
+
+    for previous, slope, proposed in (
+        (tail_ratio*odd_cap, Q(9, 5), first_tail),
+        (first_tail, weight, tail),
+    ):
+        assert slope > 1 - diagonal_cap and 0 < proposed < previous < slope/2
+        assert odd_cap**2*(1-deficit) - previous**2 >= (slope-1+diagonal_cap)**2
+        slack = slope*proposed - proposed**2 - gap - 2*even_energy
+        assert slack > 0 and slack**2 > even_energy*(24*slope**2+Q(96, 25))
+
+    selected_cap = upper_root(Q(126, 25)*even_energy)
+    assert selected_cap < 7
+    delta = 1 - (6-2*selected_cap-Q(32, 25)*even_energy-tail**2-gap)/(6*odd_cap**2)
+    total = deficit + (tail/odd_cap)**2
+    assert 0 < delta <= Q(1, 40) and 6*delta <= total <= Q(3, 10)
+    first, second = 1-delta, 1-total+5*delta
+    w = 1+total/2-5*delta
+    h = 4*first*second+w*w-8*delta*(first+second)
+    j = 4*w+16*delta
+    assert min(first, second, w, h, j) > 0 and 4*first*second > w*w
+    return h*h-j*j*first*second
+
+
+def check_critical_traded_width(mask):
+    folder = Path(__file__).parent
+    data = loads((folder / "flat-product-four-port-traded-ray.json").read_text())
+    denominator = data["denominator"]
+    upper = data["upper_triangle"]
+    assert denominator == 10**8 and list(map(len, upper)) == list(range(N, 0, -1))
+    matrix = [[Q(upper[min(i, j)][abs(i-j)]) for j in range(N)] for i in range(N)]
+    gamma = partial_transpose(matrix)
+    even = [[(matrix[i][j]+gamma[i][j])/2 for j in range(N)] for i in range(N)]
+    odd = [[(matrix[i][j]-gamma[i][j])/2 for j in range(N)] for i in range(N)]
+    assert sum(even[i][i] for i in range(N)) == sum(odd[i][i] for i in range(N)) == 0
+    assert sum(even[i][j]*odd[i][j] for i, j in product(range(N), repeat=2)) == 0
+    even_energy = sum(x*x for row in even for x in row)
+    odd_energy = sum(x*x for row in odd for x in row)
+    assert (even_energy, odd_energy) == (8150550848913611, 231852803778964419)
+
+    odd_scale = Q(4000163, 4000000)
+    limit = Q(999953647, 1000000000)
+    ray = [[even[i][j]+odd_scale*odd[i][j] for j in range(N)] for i in range(N)]
+    ports = [(pair(a, s), pair(b, t)) for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS)]
+    widths = []
+    for port in ports:
+        u = 4*raw_outcome(matrix, *port)
+        assert 4*raw_outcome(ray, *port) == u
+        widths.append(abs(u) if port in mask else 2*abs(u))
+    max_width = max(widths)
+    assert len(widths) == 400 and max_width == 35427990
+
+    endpoint = [[Q(i == j)+limit*ray[i][j]/denominator for j in range(N)] for i in range(N)]
+    check_psd = run_path(str(folder / "flat-product-ppt-signed-orbits.py"))["check_psd"]
+    for value in (endpoint, partial_transpose(endpoint)):
+        assert all(value[i][j] == value[j][i] for i, j in product(range(N), repeat=2))
+        assert sum(value[i][i] for i in range(N)) == N
+        check_psd([[value[i][j]-Q(i == j, 10**10) for j in range(N)] for i in range(N)])
+
+    energy = even_energy+odd_scale**2*odd_energy
+    crossing_squared = 24*denominator**2/energy
+    assert 0 < crossing_squared < limit**2 < 1
+    assert limit*max_width/(100*denominator) == Q(3542634780637953, 10**18)
+    upper_square = crossing_squared*(max_width/(100*denominator))**2
+    assert upper_square == Q(48197471056899840000000000, 3840356016262273393205681648411)
+    assert Q(3542634780421, 10**15)**2 < upper_square < Q(3542634780422, 10**15)**2
+
+    assert joint_purity_margin(34110, Q(0), Q(43, 1000), Q(18401, 10000), Q(4177145, 10**8)) > 0
+    assert joint_purity_margin(34109, Q(0), Q(43, 1000), Q(18401, 10000), Q(4177271, 10**8)) < 0
+    print("PASS exact lower width 1/34110 and the 400-port PPT ray upper bracket.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -758,7 +846,9 @@ if __name__ == "__main__":
     check_weighted_dual()
     check_threshold(check_direct_box(check_schmidt_certificate()))
     check_masked_fixture(check_masked_threshold(), settings)
-    check_sharp_traded_energies(check_traded_masked_threshold(), settings)
+    traded = check_traded_masked_threshold()
+    check_sharp_traded_energies(traded, settings)
+    check_critical_traded_width(traded)
 
     assert check_joint_purity_bound(34150, Q(0), Q(43, 1000)) == Q(10435089, 125000000000) > 0
     assert check_joint_purity_bound(50820, Q(7, 125), Q(7, 100)) == Q(248175381, 31250000000) > 0
