@@ -3,6 +3,8 @@
 from fractions import Fraction
 from itertools import combinations, product
 from math import isqrt
+from pathlib import Path
+from runpy import run_path
 
 LABELS = range(5)
 PAIRS = tuple(combinations(LABELS, 2))
@@ -60,6 +62,77 @@ def sqrt_bounds(value):
     return Fraction(floor, scale), Fraction(floor + 1, scale)
 
 
+def check_conjugate_scores_and_pilot():
+    readout = run_path(str(Path(__file__).with_name("flat-product-phase-readout.py")))
+    gram = readout["identity"]()
+    cell = readout["cell"]
+    raw_probability = readout["raw_probability"]
+    local_pairs = [pair for pair in PAIRS if midpoint(pair) == 0]
+    rectangles = tuple(product(local_pairs, repeat=2))
+    phases = ((Fraction(3, 5), Fraction(4, 5)), (Fraction(5, 13), Fraction(12, 13)))
+    shots = (37, 59)
+    left_ports = ((1, 1), (1, -1), (-1, 1), (-1, -1))
+    gram[cell(1, 1)][cell(1, 1)] += Fraction(1, 8)
+    gram[cell(0, 0)][cell(0, 0)] -= Fraction(1, 8)
+
+    for (i, k), (j, ell) in rectangles:
+        a, b, c, d = (cell(x, y) for x, y in product((i, k), (j, ell)))
+        gram[a][d] = gram[d][a] = Fraction(1, 4)
+        gram[b][c] = gram[c][b] = Fraction(-1, 8)
+    assert readout["trace"](gram) == 25
+    assert all(row[i] > sum(abs(value) for j, value in enumerate(row) if i != j)
+               for i, row in enumerate(gram))
+
+    masses, proxies = [], []
+    moment_from_outcomes = [Fraction(0), Fraction(0)]
+    for index, (left, right) in enumerate(rectangles):
+        phase_left = phases[local_pairs.index(left)]
+        phase_right = phases[local_pairs.index(right)]
+        gain = phase_left[1] * phase_right[1]
+        estimates, weights = [], []
+        mass = sum(gram[cell(i, j)][cell(i, j)] for i, j in product(left, right)) / Fraction(25)
+        for setting, phase_sign in enumerate((1, -1)):
+            phase = (phase_right[0], phase_sign * phase_right[1])
+            probabilities = [raw_probability(gram, left, right, s, t, phase_left, phase) / 25
+                             for s, t in left_ports]
+            assert all(p > 0 for p in probabilities)
+            assert sum(probabilities) == mass
+            mean = sum(s * t * p for (s, t), p in zip(left_ports, probabilities))
+            weight = -phase_sign * Fraction(25, 8) / gain
+            estimates.append(weight * mean)
+            weights.append(weight)
+            signed_weight = (-1)**index * weight
+            moment_from_outcomes[setting] += sum((signed_weight * s * t)**2 * p
+                                                for (s, t), p in zip(left_ports, probabilities))
+        assert sum(estimates) == Fraction(3, 16)
+        masses.append(mass)
+        proxies.append(sum(weight**2 / n for weight, n in zip(weights, shots)))
+
+    assert 1 - sum(masses) == Fraction(71, 200)
+    assert len(set(proxies)) > 1
+    assert sum(moment / n for moment, n in zip(moment_from_outcomes, shots)) == sum(
+        q * h for q, h in zip(proxies, masses)
+    )
+
+    # Counts in a representative valid pilot equal the coordinate law exactly.
+    counts = [int(8 * gram[index][index]) for index in range(25)]
+    assert sum(counts) == 200
+    row_mass = sum(Fraction(counts[cell(i, j)], 200) * (1 + 3 * (i == 1)) * (1 + 3 * (j == 1))
+                   for i, j in product(LABELS, repeat=2))
+    rectangle_mass_sum = sum(
+        Fraction(counts[cell(i, j)], 200)
+        for left, right in product(PAIRS, repeat=2) if 1 in left and 1 in right
+        for i, j in product(left, right)
+    )
+    assert row_mass == rectangle_mass_sum == Fraction(527, 200)
+
+    # With a uniform state, a pilot concentrated at one cell can miss a whole rectangle.
+    _, log_upper = log_bounds(15000)
+    _, slack_upper = sqrt_bounds(log_upper / 1000)
+    assert slack_upper < Fraction(1, 10) < Fraction(4, 25)
+    print("Nonflat conjugate scores and unequal sample proxies agree with exact Born probabilities.")
+
+
 def check_exact_flat_radii():
     shots = 2_000_000
     gain = Fraction(25, 4)
@@ -107,5 +180,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     check_score_schedule()
+    check_conjugate_scores_and_pilot()
     check_exact_flat_radii()
     check_fixture_copy_counts()

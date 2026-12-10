@@ -6,11 +6,11 @@ Let \(\rho=C/25\) for a real symmetric positive semidefinite Gram \(C\) with tra
 
 A basis contains four active rectangles, one for each pair of two-dimensional local outcome planes. For rectangle \(r\), record \(Z_r=st\) if both outcomes fall in its planes, with port signs \(s,t\); record zero otherwise. Each shot has at most one nonzero score among the four. The plane probability \(h_r=\mathbb E Z_r^2\) is the sum of the four coordinate probabilities in \(r\). If \(H_b=\sum_{r\in b}h_r\) for basis \(b\), the four-dimensional score is zero with probability \(1-H_b\), and equals \(\pm e_r\) with probability \((h_r\pm\mathbb E Z_r)/2\). Its covariance is \(\operatorname{diag}(h)-\mu\mu^{\mathsf T}\), where \(\mu\) is the vector of means.
 
-At exact quadrature the coefficient estimate is \(-25\overline Z_r/4\). With two calibrated conjugate settings of signed sine product \(g_r\ne0\), it is
+At exact quadrature the coefficient estimate is \(-25\overline Z_r/4\). For two settings with actual phases \((\phi_r,\psi_r)\) and \((\phi_r,-\psi_r)\), use the same oriented pairs and the actual signed sine product \(g_r=\sin\phi_r\sin\psi_r\ne0\). The estimate is
 \[
  \widehat x_r=-\frac{25}{8g_r}(\overline Z_{r,+}-\overline Z_{r,-}).
 \]
-In both cases the mean is the true odd coefficient \(x_r\). Write the estimator as \(\widehat x_r=\sum_j a_{rj}\overline Z_{rj}\), where \(j\) indexes the setting or the two conjugate settings in the scheduled basis of \(r\) and \(n_{bj}\) counts its copies. Define
+In both cases the mean is the true odd coefficient \(x_r\). A certified lower bound on \(|g_r|\) bounds the variance and shot-size parameters below. If the measured phases can deviate from exact conjugation or the reconstruction uses a nominal gain, include a separate bound on the resulting deterministic bias. Write the estimator as \(\widehat x_r=\sum_j a_{rj}\overline Z_{rj}\), where \(j\) indexes the setting or the two conjugate settings in the scheduled basis of \(r\) and \(n_{bj}\) counts its copies. Define
 \[
  q_r=\sum_j a_{rj}^2/n_{bj},\qquad w_r=\max_j |a_{rj}|/n_{bj}.
 \]
@@ -51,11 +51,11 @@ Exact real product flatness gives \(h_r=4/25\) for every rectangle. Otherwise, o
 \[
  (1+3\mathbf 1_{d_1=i})(1+3\mathbf 1_{d_2=j})\in\{1,4,16\}.
 \]
-Set \(t=\sqrt{\log(150/\alpha_0)/(2N_0)}\). The 150 one-sided Hoeffding bounds hold jointly except with probability \(\alpha_0\). They give caps \(\min(1,\widehat h_r+t)\), \(\min(1,\widehat H_b+t)\), and \(\min(16,\widehat S_c+15t)\), respectively. Substitute the individual mass caps in the second-moment proxies. The group and row proxies can also be bounded by the group or row mass cap times the largest \(q_r\) in that group or row. Use the smaller certified bound for each. Conditional on the independent population sample, the preceding phase bounds apply on the mass event. The full failure allowance increases by \(\alpha_0\).
+Set \(t=\sqrt{\log(150/\alpha_0)/(2N_0)}\). The 150 one-sided Hoeffding bounds hold jointly except with probability \(\alpha_0\). They give caps \(\min(1,\widehat h_r+t)\), \(\min(1,\widehat H_b+t)\), and \(\min(16,\widehat S_c+15t)\), respectively. Substitute the individual mass caps in the second-moment proxies. The group and row proxies can also be bounded by the group or row mass cap times the largest \(q_r\) in that group or row. Use the smaller certified bound for each. For every pilot record whose caps contain the true populations, the conditional probability of a phase failure is at most \(\alpha+\beta+\chi\). If the pilot determines the phase design, fix that design and its counts before measuring fresh copies. Averaging over pilot records gives unconditional failure probability at most \(\alpha_0+\alpha+\beta+\chi\).
 
 At exact flatness, 2,000,000 independent shots per quadrature basis give 50,000,000 shots total. With \((\alpha,\beta,\chi)=(1/50,1/100,1/50)\), simultaneous raw error bounds of \(0.008\) per coefficient, \(0.017\) per group, and \(0.044\) in operator norm hold with probability at least \(0.95\). The associated trace-one bounds divide these numbers by 25. The replay encloses the logarithms and square roots by rational arithmetic.
 
-For a separately certified \(\|V\|_{\rm op}\le\eta\), a row error bound \(R\) and an enclosure \([a,b]\) for \(\lambda_{\max}(\widehat X)\) give a raw partial-transpose minimum eigenvalue interval \([1-b-R-\eta,1-a+R+\eta]\). Its lower endpoint can certify PPT and its upper endpoint can certify NPT. The operator norm of the even part needs an independent bound from real readouts when it is estimated. Add the even calibration failure probability to the total risk. [Real calibration](flat-product-calibration.md) · [Four-port calibration](flat-product-four-port-calibration.md)
+For a separately certified \(\|V\|_{\rm op}\le\eta\), a row error bound \(R\) and an enclosure \([a,b]\) for \(\lambda_{\max}(\widehat X)\) give a raw partial-transpose minimum eigenvalue interval \([1-b-R-\eta,1-a+R+\eta]\). Its lower endpoint can certify PPT and its upper endpoint can certify NPT. The even bound must hold for the PSD model before establishing PPT. For example, the four real signed ports give \(\eta=\sqrt{25d^2+400\epsilon^2}\) when the true raw coordinate deviation is at most \(d\) and the true raw four-port deviation is at most \(\epsilon\). Add the even calibration failure probability by a union bound. [Real calibration](flat-product-calibration.md) · [Four-port calibration](flat-product-four-port-calibration.md)
 
 ## Copy counts for the exact fixtures
 
