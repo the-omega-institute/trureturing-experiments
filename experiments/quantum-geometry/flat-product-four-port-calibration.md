@@ -528,82 +528,260 @@ purity assumption.
 
 ## Lower and upper bounds on the critical width
 
-For the same traded profile let \(m_*\) be the minimum true probability
-width at which a real PPT state reaches purity \(49/625\). The minimum
-exists because the feasible set of states at or above that purity is
-closed and compact and the maximum scaled port deviation is continuous.
-The bounds are
+For one real symmetric trace-one PPT state, center the 400 product-projector
+probabilities at \(1/25\). Use true probability half-width \(m\) on the fixed
+48 traded ports above and \(m/2\) on the other 352 ports. For
+\(0\le m\le 1/14060\) the purity is strictly below \(49/625\). The minimum
+width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{34110}<m_*\le
- \sqrt{\frac{48197471056899840000000000}
- {3840356016262273393205681648411}}.
+ \frac1{14060}<m_*\le
+ \sqrt{\frac{125500144807722695531481}{10000038349966337354598897500}}.
 \]
-The upper endpoint is approximately \(0.003542634780421\).
-Both bounds refer to the same 48 wide ports and 352 half-width ports.
+The set of real PPT states at the target purity is closed and compact and is
+nonempty by the ray below. The maximum weighted port deviation is continuous,
+so the strict lower bound holds at the attained minimum. For the normalized
+effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
+\(m/16,m/32\).
 
-For the lower bound use \(F=123M_0^2\) in place of the squared
-even-norm bound, and retain \(s=1+(824633/100000)M_0\).
-After the sign count, the 12 large positive magnitudes have
-linear deficit at least \(q=t/s\) by their mass cap.
-Reduce their deficits coordinatewise to total \(q\).
-Their squared deficit sum is then at least \(2q-q^2\).
-Using their lower bound and the tail square gives
-\(\epsilon\ge2q(1-q)\). With \(q<1/2\), the exact guard
-\(\epsilon<2(9/50)(41/50)\) gives \(t<(9/50)s\).
+### Common-state bound on the small eigenvalue
 
-The centered diagonal cap is \(\beta\ge\sqrt{24F/25}\).
-Given \(t<U\), the large raw magnitudes satisfy
-\(a_i^2\ge s^2(1-\epsilon)-U^2\).
-Choose \(L\) so this implies \(1+v_i+a_i\ge L\).
-Repeat the common-state trace argument to get
+Put \(C=25\rho=I+V+X\) with \(V^\Gamma=V\) and \(X^\Gamma=-X\). These parts are
+traceless and Frobenius orthogonal. Here
+\(X\in\Lambda^2\mathbb R^5\otimes\Lambda^2\mathbb R^5\). The fixed-mask
+calibration gives, with \(M_0=25/14060\),
 \[
- t^2-Lt+\eta+2F+\sqrt{F(24L^2+96/25)}\ge0.
+ \|V\|_F^2\le F=123M_0^2,\quad
+ \sum_\alpha|\langle V,Q_\alpha\rangle|^2\le129M_0^2,\quad
+ \|X\|_{\rm op}\le s=1+\frac{824633}{100000}M_0.
 \]
-The left side decreases on \([0,U]\) if \(2U<L\).
-A positive \(LT-T^2-\eta-2F\) with square above
-\(F(24L^2+96/25)\) therefore gives \(t<T\).
-Apply this twice, first with \(L=9/5\), \(T=43/1000\),
-then with \(L=18401/10000\), \(T=4177145/10^8\).
+The first two estimates follow from the pair-incidence vertex enumeration
+above. The third uses the centered inverse-frame bound on a Schmidt-capped
+extreme eigenvector and positivity of \(I+V\pm X\). All three caps apply
+throughout the interval of widths. Assume raw purity at least 49, so
+\(e:=\operatorname{tr}(X^2)\ge24-F\).
 
-For the 18 unreserved directions the sum \(z\) of diagonal
-entries of \(V\) is at most a rational upper root
-\(z_0\ge\sqrt{126F/25}\). The other seven entries have squared
-sum at least \(z^2/7\). The 18 squared magnitudes are at most
-\(18+F+2z-z^2/7\le18+2z_0+7F/25\), since \(z_0<7\).
-Use this estimate in the earlier wing and leakage calculation.
-It gives \(f(\delta)\le0\) with
+In an eigenbasis of \(X\) write \(v_i=V_{ii}\), and let \(a_i\) be the raw
+eigenvalue magnitudes. Both PSD signs imply \(0\le a_i\le1+v_i\). For any set
+of \(j\) indices, the sum of the corresponding \(v_i\) is at most
+\(\sqrt{j(25-j)F/25}\) by trace centering and Cauchy–Schwarz. Call an upper
+rational rounding of that radical \(b_j\) and put \(c_j=j+b_j\). The
+corresponding square sum of magnitudes is at most \(j+2b_j+F\).
+
+Orient \(X\) to have at most twelve negative eigenvalues, and denote its common
+sign mass by \(\mu\). Since \(2s\mu\ge e\), the guard \(2sc_{11}<24-F\) forces
+exactly twelve negatives. Each negative magnitude exceeds \(s/2\) by
+\((24-F)/(2s)-c_{11}>s/2\). Their squared mass is at most \(E_-=12+2b_{12}+F\),
+and \(\mu\le c_{12}\). If at most eleven positive magnitudes are at least
+\(s/2\), the positive squared mass is at most \(s(c_{12}+c_{11})/2\). This
+follows by using \(a^2\le sa\) on the large entries and \(a^2\le sa/2\) on the
+others. If thirteen positives are at least \(s/2\), use \(a^2\le(3s/2)a-s^2/2\)
+on all thirteen, for a total at most \(3sc_{12}/2-13s^2/2\). In each case the
+sum with \(E_-\) is strictly below \(24-F\), as checked by the replay.
+
+Write \(Z\) for the 24 large eigendirections and \(t\) for the remaining
+nonnegative eigenvalue. First \(t\le U=s/2\). For any \(i\in Z\), subtract the
+cap on the other 23 and the tail square to obtain \(a_i^2\ge1-2b_{23}-2F-U^2\).
+Set \(Y=X/s\). For \(i\in Z\) put \(c_i'=-\operatorname{sign}(X_i)\). The
+numbers \(h_i=1+v_i-a_i\) are nonnegative. If \(1+v_i+a_i\ge L\), summing the
+differences of squares and using \(\operatorname{tr} V=0\) gives
+\(L\sum_Z h_i\le2F+t^2-2v_0\), with \(v_0\) the tail diagonal. Also
+\(t\le\sum_Z c_i'v_i+\sum_Z h_i\) by \(\operatorname{tr}X=0\).
+
+Let \(A\) have entries \(c_i'\) on \(Z\) and zero on its complement, and let
+\(P_0\) project onto the tail. By parity orthogonality the linear term in the
+combined inequality is \(\langle V,L(A+Y)-2P_0\rangle\). Put
+\(\epsilon=24-(24-F)/s^2\). If \(a_i/s\ge b\) and \(LU/s<4\), the centered
+coefficient has squared norm at most
 \[
- d=1-\frac{6-2z_0-(32/25)F-T^2-\eta}{6s^2},\qquad
- D=\epsilon+(T/s)^2.
+ \frac{96}{25}+L^2 J^2,\qquad
+ J=\frac{\epsilon+(U/s)^2}{1+b}.
 \]
-The derivative bound applies on \([0,d]\).
-With \(a=1-d,b=1-D+5d,w=1+D/2-5d\) the endpoint has
-\(f(d)=2\sqrt{ab}-w-2\sqrt{2d}(\sqrt{a}+\sqrt{b})\).
-Two guarded squarings give the sign of
+Indeed the squared norm before centering is
+\(L^2\sum_Z(1-a_i/s)^2+(Lt/s-2)^2\), the trace is \(-2\), and
+\(\sum_Z(1-a_i/s)\le J\). Thus \(t^2-Lt+2F+\sqrt{F(96/25+L^2J^2)}\ge0\). The
+replay checks the hypotheses, monotonicity on \([0,U]\) and a negative value at
+the proposed new upper bound. The two triples \((b,L,T)\) are
+\((81/100,9/5,1/40)\) and \((19/20,97/50,11/500)\). Hence \(t<T=11/500\).
+
+### Common-state caps on the largest deficits
+
+Choose a maximizing rectangle \(R\), the tensor product of two local
+two-planes, and let \(r\) be the maximum absolute rectangle coefficient of
+\(Y\). Set \(\delta=1-r^2\). At most nine eigenvalues of either sign have
+magnitudes strictly above \(r\) by the rank-two incidence argument. The
+argument uses the standard cohomology ring of
+\(\mathbb{RP}^4\times\mathbb{RP}^4\) over \(\mathbb F_2\) and Whitney sum,
+tensor-line and rank axioms for Stiefel–Whitney classes. For the rank-nine
+bundle \(S_{[x],[y]}=x\otimes\mathbb R^5+\mathbb R^5\otimes y\), \(w(S)^{-1}\)
+has nonzero degree-seven term \(p^4q^3+p^3q^4\). A rank-nine subbundle of a
+trivial bundle of rank at most 15 would have a complement of rank at most six,
+so projection onto the complement of a ten-dimensional spectral subspace must
+have a kernel vector in some \(S_{[x],[y]}\). Such a vector has real Schmidt
+rank at most two and hence absolute \(Y\) Rayleigh quotient at most \(r\). This
+proves the count. There are therefore six reserved squared deficits at least
+\(\delta\) on \(Z\), with three on each sign.
+
+For any 18 eigendirections, write \(v\) for the sum of their diagonal entries
+of \(V\). The other seven entries have squared sum at least \(v^2/7\) by trace
+zero. The 18 squared magnitudes sum to at most \(18+2v+F-v^2/7\), which is at
+most \(18+2b_{18}+7F/25\). Here \(v\le b_{18}<7\), and \(b_{18}\) is an upper
+rounding. To see that the displayed bound remains valid with the rounding,
+first evaluate \(2v-v^2/7\) at the exact radical \(\sqrt{126F/25}\) and then
+round up its linear term.
+
+Let \(I\subseteq Z\) be a set of \(j=0,1,2\) directions. Among the remaining
+directions select \(6-j\) reserved deficits at least \(\delta\). The other 18
+raw squared magnitudes have the common-state cap above, and the tail has square
+at most \(T^2\). Subtracting these caps from \(e\ge24-F\) gives
 \[
- [4ab+w^2-8d(a+b)]^2-[4w+16d]^2ab .
+ \sum_{i\in I}(1-a_i^2/s^2)\le 6d-(6-j)\delta,\qquad
+ d=1-\frac{6-2b_{18}-(32/25)F-T^2}{6s^2}.
 \]
-The replay checks the guards and its positive sign at \(1/34110\).
+In particular \(\delta\le d\). The cases \(j=1,2\) bound the largest
+individual deficit and the sum of the largest two. The chosen directions can
+depend on \(X\) because the centered diagonal cap is uniform over all 18
+directions.
 
-For the upper bound expand the symmetric matrix \(B\) from the
-archived integer upper triangle. With Bob transpose \(\Gamma\),
-put \(A=(B+B^\Gamma)/2\), \(X=(B-B^\Gamma)/2\) and
-\(B_q=A+qX\) with \(q=4000163/4000000\).
-The state along the ray is \((I+\lambda B_q/10^8)/25\).
-The two traceless parity parts are Frobenius-orthogonal. Their
-unscaled squared energies are \(8150550848913611\) and
-\(231852803778964419\), so the ray's raw purity is
-\(25+\lambda^2(\|A\|_{\rm F}^2+q^2\|X\|_{\rm F}^2)/10^{16}\).
-The odd part vanishes on real product projectors. From all 400
-ports the maximum weighted absolute value of \(4\langle B,Q\rangle\)
-is 35427990, with double weight on the 352 narrower ports.
-The true probability width is therefore \(35427990\lambda/10^{10}\).
+### Inverse-Gram bound with Bob transpose
 
-At the rational endpoint \(\lambda=999953647/10^9\) both raw
-matrices are positive definite, as verified by exact Schur
-complements. Convexity gives PPT on the entire segment from
-zero to this endpoint. The ray reaches \(49/625\) at the
-displayed algebraic width strictly before that endpoint.
+Write \(P\) for the projection onto \(R\), \(P_N\) for the projection onto the
+product of its two local orthogonal complements, and call the remaining
+12-dimensional space the wings. By maximization, the block between \(R\) and
+the wings vanishes. Indeed with one plane fixed, the other maximizing two-plane
+reduces the corresponding real skew form at its largest singular value. Use
+\(Q=PXP\), \(B=P_NXP\), \(u=\|B\|_F^2\) and \(z=s^2\). Then
+\(Q^2=z(1-\delta)P\), \(B^*B\preceq z\delta I_R\), and
+\(P+XPX=(1+z(1-\delta))P+(QB^*+BQ)+BB^*\).
+
+Since \(I+V\) is positive definite by \(F<1\), \(I+V\pm X\succeq0\) imply
+\(X(I+V)^{-1}X\preceq I+V\) by conjugation and squaring a self-adjoint
+contraction. Also \((I+V)^{-1}\succeq I-V\) by the scalar reciprocal inequality
+on the spectrum of \(V\). Tracing the resulting inequality against \(P\) yields
+\[
+ 4z(1-\delta)+u\le4+\langle V,P+XPX\rangle .
+\]
+This step uses positivity of both signs of the same state.
+
+For a local rank-two orthogonal projection, its squared norm in the inverse
+local port frame is at most \(7/5\). The frame eigenvalues are \(1,3/2,4\) on
+the off-diagonal, traceless diagonal and scalar sectors. The scalar mass is
+\(4/5\), and assigning the rest to weight 1 gives the stated estimate. The
+frame on even tensors is the tensor product. Centering \(P\) removes \(1/25\)
+from its inverse-frame squared norm, giving \(48/25\). Thus
+\(|\langle V,P\rangle|\le J_R\) with \(J_R\) the upper rounding of
+\(M_0\sqrt{129(48/25)}\). If \(w=\operatorname{tr}(XPX)\), then
+\(0\le w\le 4z\) and \(\|XPX\|_F^2\le zw\) because \(XPX\) has rank at most
+four and eigenvalues in \([0,z]\). The centered squared norm is therefore at
+most \(zw-w^2/25\le (84/25)z^2\). The trace estimate first gives
+\(u\le4z(\delta-h)\) for \(h=1-(1+(J_R+zb_4)/4)/z\).
+
+To refine \(h\), set \(\ell=7/4\) and \(\alpha=1+z(1-\delta)-\ell\ge0\). Pair
+\(V\) with \(\ell P\) in the inverse frame and pair the remainder in Frobenius
+norm. In the basis adapted to the two planes, the cross term \(W=QB^*+BQ\) has
+support in \(R\leftrightarrow N\). Bob transpose exchanges that support with
+the off-diagonal wing blocks. These supports are disjoint, so
+\[
+ \left\|\tfrac12(W+W^\Gamma)\right\|_F^2
+ =\tfrac12\|W\|_F^2=z(1-\delta)u .
+\]
+Bob transpose commutes with real local orthogonal changes of basis. The even
+cross term remains orthogonal to \(P\), \(I\) and the even projection of
+\(BB^*\), whose support is in \(N\leftrightarrow N\). The centered \(P\) and
+centered even part of \(BB^*\) have inner product \(-4u/25\). Finally,
+\(\|BB^*\|_F^2\le z\delta u\). Dropping the nonpositive product with \(\alpha\)
+gives
+\[
+ \big\|\big(P+XPX-\ell P\big)_{\mathrm{even,centered}}\big\|_F^2
+ \le \frac{84}{25}\alpha^2+z(1+d)u .
+\]
+Substitute \(u\le4z(\delta-h)\) and maximize this convex quadratic bound on
+\([h,d]\) at its endpoints. Calling the maximum \(J\), update \(h\) to the
+greater of its previous value and
+\(1-(1+(\ell J_R+\overline{\sqrt{FJ}})/4)/z\). Either bound holds for the same
+state. The replay uses eight updates and upper rational roundings throughout.
+
+### Wing and product-vector inequalities
+
+The following estimates use block exchange, signed trace and the two-rectangle
+estimate. [Strict-gap proof](flat-product-ppt-strict-gap.md)
+
+The wing compression of \(Y\) has diagonal blocks \(J_A\otimes K\) and
+\(J\otimes J_U\) with three-dimensional skew factors \(K,J\), and off-diagonal
+block of Frobenius norm \(\sqrt u/s\). Put
+\(k=\max(\|K\|_{\rm op},\|J\|_{\rm op})\le r\). The intersection of the wings,
+\(Z\), and the kernel of the block mapping the wings into \(N\) has dimension
+at least \(12-1-9=2\). On this intersection \(Y\) agrees with the wing
+compression. The one- and two-direction bounds with \(D=6d\) imply individual
+squared singular deficits at most \(D-5\delta\) and their sum at most
+\(D-4\delta\), by the min-max and trace variational principles applied to the
+two largest singular values. The two deficits can be increased as needed to
+reach the total \(D-4\delta\) while each stays below \(D-5\delta\), since
+\(D\ge6\delta\). On that line segment concavity places the minimum of the sum
+of square roots at an endpoint, with deficits \(\delta\) and \(D-5\delta\).
+Thus
+\[
+ \sigma_1+\sigma_2\ge \sqrt{1-\delta}+\sqrt{1-D+5\delta}.
+\]
+The block triangle bound excludes \(k<\sqrt{2\delta}\) because it would give
+\(\sigma_1+\sigma_2<5\sqrt{2\delta}\le 3/2\), while the lower bound exceeds
+\(8/5\). Thus \(k\ge\sqrt u/(s\sqrt2)\) and the signed trace estimate
+\(\sigma_1+\sigma_2\le2k+\sqrt{2u}/s\) applies. It gives
+\[
+ k\ge K_h(\delta)=\tfrac12(\sqrt{1-\delta}+\sqrt{1-D+5\delta})-\sqrt{2(\delta-h)}.
+\]
+
+Exchange the factors if necessary so that \(K\) has norm \(k\). Use its
+two-plane and its kernel line in the three-dimensional space. The
+two-dimensional tensor plane formed by the kernel line and the opposite
+factor's original two-plane meets \(Z\) in a product vector. Its image under
+\(Y\) has squared norm at most \(\delta+2(1-k^2)\). In detail, the two
+rectangles of coefficients \(r,k\) give weighted blocks into a
+three-dimensional output space. The sum of the two positive semidefinite output
+products divided by \(1-r^2\) and \(1-k^2\), respectively, is bounded by
+identity by contraction. Each block has rank at most two. Moving the
+kernel-line index using Bob alternation identifies the sum of the unweighted
+output traces with the image norm squared. Applying the total rank-three trace
+cap and the second block's rank-two cap yields the stated bound.
+
+The product vector has zero expectation for \(Y\). If \(p,q\) are the largest
+squared deficits on the two signs in \(Z\), its spectral support excludes the
+open interval with endpoints \(-\sqrt{1-q},\sqrt{1-p}\). The quadratic with
+these roots gives squared image norm at least \(\sqrt{(1-p)(1-q)}\). The
+reserved deficits give \(p,q\ge\delta\), and the new two-direction bound gives
+\(p+q\le D-4\delta\). Using \((p-\delta)(q-\delta)\ge0\) gives the necessary
+inequality
+\[
+ f_h(\delta)=\sqrt{(1-\delta)(1-D+5\delta)}-\delta-2+2K_h(\delta)^2\le0 .
+\]
+On \([h,d]\) the product radical exceeds \(4/5\), and its derivative is at most
+\((4+D)/(2\cdot4/5)<3\). Each square root in \(K_h\) exceeds \(4/5\) and
+\(\sqrt{2(\delta-h)}\le3/10\), so \(K_h>1/2\). Also \(K_h'\le25/16-10/3<-1\) in
+the interior by \(d\le9/200\). Hence \(f_h'<0\) in the interior, with
+continuity at \(h\). At \(d\) the two radicals have identical argument \(1-d\)
+because \(D=6d\). The required sign is the sign of
+\[
+ f_h(d)=1-4h-4\sqrt{2(d-h)(1-d)}.
+\]
+The replay verifies \(1-4h>0\) and \((1-4h)^2-32(d-h)(1-d)>2331/10^7\) at
+\(m=1/14060\). This contradicts the necessary inequality.
+
+### An exact PPT ray
+
+Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
+triangle, with zero trace and squared Frobenius norm
+\(24000092039919209651037354\). For
+\(C(\lambda)=I+\lambda B_{\rm ray}/10^{12}\), the replay verifies
+\(C(1)-I/10^9\succeq0\) and \(C(1)^\Gamma-I/10^9\succeq0\) by exact Schur
+complements. Thus the whole segment \(0\le\lambda\le1\) gives real PPT states
+\(C(\lambda)/25\). All 400 product-projector evaluations agree under Bob
+transpose. The maxima of the weighted absolute integers
+\(4\langle B_{\rm ray},Q_\alpha\rangle\), with weight two on narrow ports and
+one on wide ports, are \(354259996034\) and \(354259996059\), respectively.
+Thus the true probability width is \(354259996059\lambda/10^{14}\). The raw
+purity is \(25+\lambda^2\|B_{\rm ray}\|_F^2/10^{24}\). It reaches 49 at
+\(\lambda=\sqrt{24\cdot 10^{24}/\|B_{\rm ray}\|_F^2}<1\). The resulting width
+is between \(0.003542593167680\) and \(0.003542593167681\).
+[Integer upper triangle](replay/flat-product-four-port-traded-ray.json)
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py

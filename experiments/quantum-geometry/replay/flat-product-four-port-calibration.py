@@ -752,89 +752,132 @@ def check_joint_purity_bound(width_denominator, gap, leftover_cap):
     return product_lower - delta_cap - 2 + 2*skew_lower**2
 
 
-def joint_purity_margin(width_denominator, gap, first_tail, weight, tail):
-    def upper_root(value):
-        grid = 10**12
-        result = Q(isqrt(value.numerator*grid**2 // value.denominator) + 1, grid)
-        assert (result - Q(1, grid))**2 <= value < result**2
-        return result
+def upper_root(value):
+    grid = 10**12
+    assert value >= 0
+    upper = Q(isqrt(value.numerator * grid**2 // value.denominator) + 1, grid)
+    assert (upper - Q(1, grid))**2 <= value < upper**2
+    return upper
 
-    width = Q(25, width_denominator)
-    even_energy = 123*width**2
-    odd_cap = 1 + Q(824633, 100000)*width
-    deficit = 24 - (24 - even_energy - gap)/odd_cap**2
-    tail_ratio = Q(9, 50)
-    assert 0 < deficit < 2*tail_ratio*(1-tail_ratio) < Q(2, 5)
-    diagonal_cap = upper_root(Q(24, 25)*even_energy)
 
-    for previous, slope, proposed in (
-        (tail_ratio*odd_cap, Q(9, 5), first_tail),
-        (first_tail, weight, tail),
-    ):
-        assert slope > 1 - diagonal_cap and 0 < proposed < previous < slope/2
-        assert odd_cap**2*(1-deficit) - previous**2 >= (slope-1+diagonal_cap)**2
-        slack = slope*proposed - proposed**2 - gap - 2*even_energy
-        assert slack > 0 and slack**2 > even_energy*(24*slope**2+Q(96, 25))
+def dual_purity_margin(width_denominator):
+    M = Q(N, width_denominator)
+    even_energy = 123*M**2
+    s = 1 + Q(824633, 100000)*M
+    z = s**2
+    assert 0 < even_energy < 1
 
-    selected_cap = upper_root(Q(126, 25)*even_energy)
+    def centered_cap(rank):
+        return upper_root(Q(rank*(N-rank), N)*even_energy)
+
+    def mass_cap(rank):
+        return rank + centered_cap(rank)
+
+    # Raw common-state PSD caps for the sign-count proof.
+    target = 24 - even_energy
+    negative_energy = 12 + 2*centered_cap(12) + even_energy
+    assert 2*s*mass_cap(11) < target
+    assert target/(2*s) - mass_cap(11) > s/2
+    assert negative_energy + s/2*(mass_cap(12)+mass_cap(11)) < target
+    assert negative_energy + 3*s/2*mass_cap(12) - 13*z/2 < target
+
+    # Bound the smaller eigenvalue using parity orthogonality.
+    epsilon = 24 - target/z
+    U = s/2
+    beta = centered_cap(1)
+    for b, L, T in ((Q(81, 100), Q(9, 5), Q(1, 40)),
+                    (Q(19, 20), Q(97, 50), Q(11, 500))):
+        assert 0 < b < 1
+        assert z*b*b <= 1 - 2*centered_cap(23) - 2*even_energy - U*U
+        assert L <= 1 - beta + s*b
+        assert 0 < T < U < L/2 and L*U/s < 4
+        linear_deficit = (epsilon + (U/s)**2)/(1+b)
+        slack = L*T - T*T - 2*even_energy
+        assert slack > 0
+        assert slack**2 > even_energy*(Q(96, 25) + L**2*linear_deficit**2)
+        U = T
+
+    # The same 18-state cap controls the largest one or two deficits.
+    selected_cap = centered_cap(18)
     assert selected_cap < 7
-    delta = 1 - (6-2*selected_cap-Q(32, 25)*even_energy-tail**2-gap)/(6*odd_cap**2)
-    total = deficit + (tail/odd_cap)**2
-    assert 0 < delta <= Q(1, 40) and 6*delta <= total <= Q(3, 10)
-    first, second = 1-delta, 1-total+5*delta
-    w = 1+total/2-5*delta
-    h = 4*first*second+w*w-8*delta*(first+second)
-    j = 4*w+16*delta
-    assert min(first, second, w, h, j) > 0 and 4*first*second > w*w
-    return h*h-j*j*first*second
+    d = 1 - (6 - 2*selected_cap - Q(32, 25)*even_energy - T*T)/(6*z)
+    D = 6*d
+    assert 0 < d <= Q(9, 200) and D <= Q(27, 100)
+
+    # Rectangle projection in the local inverse measurement frame.
+    trace_cap = upper_root(Q(48, 25)*129*M*M)
+    shift = 1 - (1 + (trace_cap + z*centered_cap(4))/4)/z
+    ell = Q(7, 4)
+    assert 0 < ell <= 1 + z*(1-d)
+    for _ in range(8):
+        assert 0 < shift < d
+        remainder = max(
+            Q(84, 25)*(1+z*(1-shift)-ell)**2,
+            Q(84, 25)*(1+z*(1-d)-ell)**2 + z*(1+d)*4*z*(d-shift),
+        )
+        total_cap = ell*trace_cap + upper_root(even_energy*remainder)
+        updated = 1 - (1 + total_cap/4)/z
+        assert 0 < updated < d
+        shift = max(shift, updated)
+
+    assert 0 < shift < d
+    # Low-k contradiction and derivative bounds on the full interval.
+    assert 50*d < Q(8, 5)**2 and 2*d <= Q(3, 10)**2
+    assert (1-d)*(1-D) > Q(4, 5)**2
+    assert 1-D > Q(4, 5)**2 and 1-d > Q(4, 5)**2
+    assert (4+D)/(2*Q(4, 5)) < 3
+    assert 5/(4*Q(4, 5)) - Q(10, 3) < -1
+    # At the endpoint both radicals have the same argument 1-d.
+    w = 1 - 4*shift
+    assert w > 0
+    return w*w - 32*(d-shift)*(1-d)
 
 
 def check_critical_traded_width(mask):
+    margin = dual_purity_margin(14060)
+    assert Q(2331, 10**7) < margin < Q(2332, 10**7)
+    assert dual_purity_margin(14050) < 0
+
     folder = Path(__file__).parent
     data = loads((folder / "flat-product-four-port-traded-ray.json").read_text())
     denominator = data["denominator"]
     upper = data["upper_triangle"]
-    assert denominator == 10**8 and list(map(len, upper)) == list(range(N, 0, -1))
-    matrix = [[Q(upper[min(i, j)][abs(i-j)]) for j in range(N)] for i in range(N)]
+    assert type(denominator) is int and denominator == 10**12
+    assert list(map(len, upper)) == list(range(N, 0, -1))
+    assert all(type(value) is int for row in upper for value in row)
+    matrix = [[upper[min(i, j)][abs(i-j)] for j in range(N)] for i in range(N)]
     gamma = partial_transpose(matrix)
-    even = [[(matrix[i][j]+gamma[i][j])/2 for j in range(N)] for i in range(N)]
-    odd = [[(matrix[i][j]-gamma[i][j])/2 for j in range(N)] for i in range(N)]
-    assert sum(even[i][i] for i in range(N)) == sum(odd[i][i] for i in range(N)) == 0
-    assert sum(even[i][j]*odd[i][j] for i, j in product(range(N), repeat=2)) == 0
-    even_energy = sum(x*x for row in even for x in row)
-    odd_energy = sum(x*x for row in odd for x in row)
-    assert (even_energy, odd_energy) == (8150550848913611, 231852803778964419)
 
-    odd_scale = Q(4000163, 4000000)
-    limit = Q(999953647, 1000000000)
-    ray = [[even[i][j]+odd_scale*odd[i][j] for j in range(N)] for i in range(N)]
-    ports = [(pair(a, s), pair(b, t)) for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS)]
-    widths = []
-    for port in ports:
-        u = 4*raw_outcome(matrix, *port)
-        assert 4*raw_outcome(ray, *port) == u
-        widths.append(abs(u) if port in mask else 2*abs(u))
-    max_width = max(widths)
-    assert len(widths) == 400 and max_width == 35427990
+    wide_widths, narrow_widths = [], []
+    for a, b, s, t in product(PAIRS, PAIRS, SIGNS, SIGNS):
+        port = pair(a, s), pair(b, t)
+        score = 4*raw_outcome(matrix, *port)
+        assert score == 4*raw_outcome(gamma, *port)
+        if port in mask:
+            wide_widths.append(abs(score))
+        else:
+            narrow_widths.append(2*abs(score))
+    assert (len(wide_widths), len(narrow_widths)) == (48, 352)
+    wide_max, narrow_max = max(wide_widths), max(narrow_widths)
+    assert (wide_max, narrow_max) == (354259996059, 354259996034)
 
-    endpoint = [[Q(i == j)+limit*ray[i][j]/denominator for j in range(N)] for i in range(N)]
     check_psd = run_path(str(folder / "flat-product-ppt-signed-orbits.py"))["check_psd"]
-    for value in (endpoint, partial_transpose(endpoint)):
+    diagonal = 1 - Q(1, 10**9)
+    for value in (matrix, gamma):
         assert all(value[i][j] == value[j][i] for i, j in product(range(N), repeat=2))
-        assert sum(value[i][i] for i in range(N)) == N
-        check_psd([[value[i][j]-Q(i == j, 10**10) for j in range(N)] for i in range(N)])
+        assert sum(value[i][i] for i in range(N)) == 0
+        shifted = [[diagonal*(i == j)+Q(value[i][j], denominator)
+                    for j in range(N)] for i in range(N)]
+        check_psd(shifted)
 
-    energy = even_energy+odd_scale**2*odd_energy
-    crossing_squared = 24*denominator**2/energy
-    assert 0 < crossing_squared < limit**2 < 1
-    assert limit*max_width/(100*denominator) == Q(3542634780637953, 10**18)
-    upper_square = crossing_squared*(max_width/(100*denominator))**2
-    assert upper_square == Q(48197471056899840000000000, 3840356016262273393205681648411)
-    assert Q(3542634780421, 10**15)**2 < upper_square < Q(3542634780422, 10**15)**2
-
-    assert joint_purity_margin(34110, Q(0), Q(43, 1000), Q(18401, 10000), Q(4177145, 10**8)) > 0
-    assert joint_purity_margin(34109, Q(0), Q(43, 1000), Q(18401, 10000), Q(4177271, 10**8)) < 0
-    print("PASS exact lower width 1/34110 and the 400-port PPT ray upper bracket.")
+    energy = sum(value**2 for row in matrix for value in row)
+    assert energy == 24000092039919209651037354
+    crossing_squared = Q(24*denominator**2, energy)
+    assert 0 < crossing_squared < 1
+    upper_square = crossing_squared*Q(max(wide_max, narrow_max), 100*denominator)**2
+    assert upper_square == Q(125500144807722695531481, 10000038349966337354598897500)
+    assert Q(3542593167680, 10**15)**2 < upper_square < Q(3542593167681, 10**15)**2
+    print("PASS exact lower width 1/14060 and the 400-port PPT ray upper bracket.")
 
 
 if __name__ == "__main__":
