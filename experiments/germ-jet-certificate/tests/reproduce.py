@@ -43,5 +43,9 @@ with TemporaryDirectory() as temp:
             assert result.returncode==code and not result.stdout,(path,result.stderr)
             if code==1:assert f'generated output differs: {path}'.encode() in result.stderr
             assert guard.read_bytes()==b'preserve me\n' and not missing.exists()
+        abbreviated=subprocess.run([*command,'--mod','0-60','--out',module,'--met',guard,'--ch'],capture_output=True)
+        assert abbreviated.returncode==0 and not abbreviated.stdout and not abbreviated.stderr
+        assert guard.read_bytes()==b'preserve me\n'
+        assert b'--modes must be exactly 0-60' in run('0-59',module,guard,True).stderr
         print(name,len(module.read_bytes()),sha256(module.read_bytes()).hexdigest(),sha256(metadata.read_bytes()).hexdigest())
     assert generated['original']==generated['rust']

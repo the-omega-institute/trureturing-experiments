@@ -10,9 +10,12 @@ use std::process::ExitCode;
 use tempfile::NamedTempFile;
 
 #[derive(Parser)]
-#[command(about = "Generate or reproduce the golden 61-mode germ jet certificate")]
+#[command(
+    infer_long_args = true,
+    about = "Generate or reproduce the golden 61-mode germ jet certificate"
+)]
 struct Inputs {
-    #[arg(long,value_parser=["0-60"])]
+    #[arg(long,value_parser=parse_modes)]
     modes: String,
     #[arg(long)]
     output: PathBuf,
@@ -20,6 +23,13 @@ struct Inputs {
     metadata: PathBuf,
     #[arg(long)]
     check: bool,
+}
+fn parse_modes(value: &str) -> Result<String, &'static str> {
+    if value == "0-60" {
+        Ok(value.into())
+    } else {
+        Err("--modes must be exactly 0-60")
+    }
 }
 fn prepare(path: &Path, data: &str) -> io::Result<NamedTempFile> {
     let directory = path
