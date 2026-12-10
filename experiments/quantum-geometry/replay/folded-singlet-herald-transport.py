@@ -95,6 +95,7 @@ def check_herald():
     assert sum(map(sum, expected_probabilities)) == 400
     assert Q(sum(sum(row[:2]) for row in expected_probabilities[:2]), 400) == Q(16, 25)
     print("PASS purified source and sixteen exact flag probabilities, corrected success 16/25")
+    return probabilities
 
 
 def dot(left, right):
@@ -230,10 +231,74 @@ def check_joint_tolerance():
     print(f"PASS joint herald and analyzer errors, accepted score >= {guarantee} > 2")
 
 
+def check_distributed_herald(probabilities):
+    # Clock ticks with c=1. Each triple is (site, first tip, last tip).
+    source, join = (16, -60, -59), (16, 64, 65)
+    deliveries = ((0, -42, -41), (32, -42, -41))
+    flags = ((0, -3, -1), (32, -3, -1))
+    commits = ((0, 0, 1), (32, 0, 1))
+    gates = ((0, 2, 4), (32, 2, 4))
+    bell = ((0, 8, 11), (32, 36, 39))
+
+    for delivery, flag, commit, gate, draw in zip(deliveries, flags, commits, gates, bell, strict=True):
+        route = (source, delivery, flag, commit, gate, draw, join)
+        assert all(finish[1]-start[2]-abs(finish[0]-start[0]) >= 1
+                   for start, finish in zip(route[:-1], route[1:], strict=True))
+
+    # A 1+1 dimensional causal diamond is a rectangle in null coordinates.
+    alice, bob = bell
+    u_gap = (bob[1]+bob[0]) - (alice[2]+alice[0])
+    v_gap = (alice[1]-alice[0]) - (bob[2]-bob[0])
+    assert (u_gap, v_gap) == (57, 1)
+
+    def holder_window(site, draws):
+        start = max(last + abs(site-x) + 1 for x, _, last in commits)
+        finish = min(first - abs(site-x) - 1 for x, first, _ in draws)
+        return start, finish
+
+    assert holder_window(32, (bob,)) == (34, 35)
+    assert holder_window(32, bell) == (34, -25)
+    # Even a freely chosen common computation cannot use both raw flags
+    # before Alice draws. Earliest common arrival, with zero padding, is 15.
+    raw_common_start = flags[0][2] + (flags[1][0] - flags[0][0]) // 2
+    assert raw_common_start == 15 > alice[1]
+
+    coarse = Counter()
+    for i, flag_a in enumerate(FLAGS):
+        for j, flag_b in enumerate(FLAGS):
+            coarse[flag_a[0] == 0, flag_b[0] == 0] += Q(probabilities[i][j], 400)
+    assert tuple(coarse[h] for h in product((False, True), repeat=2)) == (Q(1, 25), Q(4, 25),
+                                                                         Q(4, 25), Q(16, 25))
+
+    distributed = Counter()
+    comparator = Counter()
+    correlators = []
+    for x, y in product(BITS, repeat=2):
+        axes_dot = dot(ALICE_AXES[x], BOB_AXES[y])
+        ideal_law = {(a, b): Q(1-a*b*axes_dot, 4)
+                     for a, b in product((-1, 1), repeat=2)}
+        for gates_open, mass in coarse.items():
+            if all(gates_open):
+                for outcome, chance in ideal_law.items():
+                    distributed[x, y, outcome] += mass * chance / 4
+            else:
+                distributed[x, y, None] += mass / 4
+        comparator[x, y, None] = Q(9, 100)
+        for outcome, chance in ideal_law.items():
+            comparator[x, y, outcome] = Q(4, 25) * chance
+        accepted = sum(distributed[x, y, outcome] for outcome in ideal_law)
+        correlators.append(sum(a*b*distributed[x, y, (a, b)] for a, b in ideal_law) / accepted)
+    assert distributed == comparator and len(distributed) == 20
+    assert sum(distributed.values()) == 1
+    assert sum(correlators[:3]) - correlators[3] == -Q(14, 5)
+    print("PASS distributed local gates, strict spacelike intervals and all 20 completed record atoms")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    check_herald()
+    probabilities = check_herald()
     check_transport()
     check_schedule()
     check_joint_tolerance()
+    check_distributed_herald(probabilities)

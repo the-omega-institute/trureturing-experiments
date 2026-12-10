@@ -140,6 +140,57 @@ success mass. The replay checks that this mass is
 uniform bound. These are finite-model calculations with the prescribed
 source, certified local operations, transported qubits, and timing.
 
+
+## Distributed local gates and a later acceptance record
+
+Each wing can commit its own success bit and trial identifier, correct
+its local sign, and gate its local measurement payload before the setting
+draws. Both settings are still drawn independently on every trial. A
+later matcher computes the AND of the two committed bits for the same
+trial, admitting both outcomes this way or reporting erasure. The two
+local success maps on the admitted trial are the same corrected maps
+\(D_A,D_B\) as above. The grouped conditional state is proportional to
+\((D_A\otimes D_B)(\rho)\) in both record interfaces.
+
+In a \(1+1\)-dimensional Minkowski example with \(c=1\), use sites 0 and
+32 for Alice and Bob and site 16 for the common source and the matcher.
+One clock tick is \(1/16\) of the earlier coordinate unit. The intervals
+are the two tips of each support's causal diamond.
+
+| Operation | Alice | Bob | Midpoint |
+| --- | ---: | ---: | ---: |
+| Source | | | \([-60,-59]\) |
+| Delivery | \([-42,-41]\) | \([-42,-41]\) | |
+| Flag and local correction | \([-3,-1]\) | \([-3,-1]\) | |
+| Commit the flag | \([0,1]\) | \([0,1]\) | |
+| Gate the local payload | \([2,4]\) | \([2,4]\) | |
+| Draw setting and read output | \([8,11]\) | \([36,39]\) | |
+| Match the two records | | | \([64,65]\) |
+
+Each ordered operation pair has at least one tick of margin after travel
+between sites. Across the two full measurement diamonds the minimum
+null-coordinate gaps are 57 and 1 tick, so the regions are strictly
+spacelike. Both local two-tick gates fit. Even with zero routing padding,
+the earliest point that can receive both raw flags is at time 15, after
+Alice's draw at time 8. With one tick of padding and the committed flags,
+Bob can start a joint decision at time 34 and must finish by time 35 to
+use it before his draw. If the decision at Bob must also precede Alice's
+draw causally, it must finish by time \(-25\). The distributed protocol
+keeps the local payloads available on the stated schedule, with the
+joint decision at the later matcher.
+
+On the corrected source the two committed success bits have the four
+probabilities \(1/25,4/25,4/25,16/25\) in \(00,01,10,11\) order.
+Given a setting pair, the accepted outcomes have the singlet
+probabilities \((1-ab\,a_x\cdot b_y)/4\) at identity transport. With
+uniform setting draws, a later AND and a mathematical reference that
+erases on the same AND give the same 20 labelled probabilities.
+Each setting pair has one erasure atom of mass \(9/100\). The accepted
+CHSH score is \(-14/5\). A rejected trial can have a single local
+outcome prior to this erasure, so the equality concerns the completed
+record with the prescribed erasure. This model requires local
+instruments, matched trial identifiers and setting independence.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
 ~~~
