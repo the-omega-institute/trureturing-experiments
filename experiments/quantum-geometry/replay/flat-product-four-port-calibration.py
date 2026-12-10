@@ -872,6 +872,11 @@ def refined_traded_width_endpoint(width_denominator):
         assert 0 < update < d
         h = max(h, update)
 
+    return traded_leakage_endpoint(d, h)
+
+
+def traded_leakage_endpoint(d, h):
+    D = 6*d
     # The low-k triangle and derivative bounds hold on the entire interval.
     assert 0 < h < d
     assert 2*d <= Q(8, 25)**2
@@ -907,6 +912,64 @@ def check_refined_traded_width():
     assert -Q(1202, 10**8) < wider_seed < -Q(1201, 10**8)
     assert wider_feedback > 1
     print("PASS exact sufficient width 1/12797 for strict raw PPT purity below 49.")
+
+
+def quadratic_traded_width_endpoint(width_denominator):
+    M = Q(N, width_denominator)
+    F, E = 123*M**2, 129*M**2
+    s = 1 + Q(824633, 100000)*M
+    z = s**2
+    d = common_state_deficit_cap(F, s, (
+        (Q(81, 100), Q(9, 5), Q(29, 1000)),
+        (Q(19, 20), Q(97, 50), Q(1, 40)),
+    ))
+    assert 0 < d <= Q(1, 20)
+    trace_cap = upper_root(Q(48, 25)*E)
+    h = 1 - (1 + (trace_cap + z*upper_root(Q(84, 25)*F))/4)/z
+    ell = Q(173, 100)
+    assert 1 < ell <= 1 + z*(1-d)
+    a = 4 + trace_cap
+
+    # This lower bound on the u derivative is uniform on the rectangle
+    # 0 <= delta <= d, 0 <= u <= 4*z*d.
+    assert z - Q(8, 25)*(1+z-ell) - Q(8, 25)*z*d > 0
+
+    def remainder_bound(delta, shift):
+        alpha = 1 + z*(1-delta) - ell
+        u = 4*z*(delta-shift)
+        return Q(84, 25)*alpha**2 + (z-Q(8, 25)*alpha)*u - u**2/25
+
+    for _ in range(8):
+        assert 0 < h < d
+        # Substitution gives a convex quadratic with leading term 4*z**2.
+        remainder = max(remainder_bound(h, h), remainder_bound(d, h))
+        total_cap = ell*trace_cap + upper_root(F*remainder)
+        excess = total_cap - trace_cap
+        assert excess > 0
+        # For a rectangle trace L >= a, L + (L-a)**2/a <= 4+total_cap.
+        rectangle_cap = (a + upper_root(a*a + 4*a*excess))/2
+        assert rectangle_cap > a
+        assert rectangle_cap*(rectangle_cap-a) > a*excess
+        update = 1 - rectangle_cap/(4*z)
+        assert 0 < update < d
+        h = max(h, update)
+
+    return traded_leakage_endpoint(d, h)
+
+
+def check_quadratic_traded_width():
+    d, h, w_bar, k0, seed, feedback, _ = quadratic_traded_width_endpoint(12773)
+    assert d == Q(23977859249200439737, 505375646635629187500)
+    assert h == Q(21049943732185330673, 1347668391028344500000)
+    assert w_bar == Q(63073458247, 250000000000)
+    assert k0 == Q(72369509279, 100000000000)
+    assert Q(2355, 10**8) < seed < Q(2356, 10**8)
+    assert Q(13854, 10**4) < feedback < Q(13855, 10**4)
+
+    _, _, _, _, wider_seed, wider_feedback, _ = quadratic_traded_width_endpoint(12772)
+    assert -Q(1345, 10**8) < wider_seed < -Q(1344, 10**8)
+    assert wider_feedback > 1
+    print("PASS exact sufficient width 1/12773 for strict raw PPT purity below 49.")
 
 
 def check_critical_traded_width(mask):
@@ -973,3 +1036,4 @@ if __name__ == "__main__":
     assert check_joint_purity_bound(50820, Q(7, 125), Q(7, 100)) == Q(248175381, 31250000000) > 0
     print("Joint even and odd bounds certify raw purity below 49 at width 1/34150.")
     check_refined_traded_width()
+    check_quadratic_traded_width()

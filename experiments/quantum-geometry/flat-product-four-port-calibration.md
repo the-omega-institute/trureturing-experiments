@@ -531,10 +531,10 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/12797\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 1/12773\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12797}<m_*\le
+ \frac1{12773}<m_*\le
  \sqrt{\frac{125500144807722695531481}{10000038349966337354598897500}}.
 \]
 The set of real PPT states at the target purity is closed and compact and is
@@ -916,6 +916,83 @@ At \(1/12796\), the same rounding gives a negative seed, so the argument
 fails its seed guard. At \(1/12797\), the earlier squared-margin test
 evaluated with these refined rectangle bounds is negative. The shared
 leakage estimate gives the contradiction at this width.
+
+### Quadratic trace coupling for the common state
+
+With the same 48 traded ports at half-width \(m\) and the other 352
+at \(m/2\), the unconditional projector probabilities centered at
+\(1/25\) imply \(\operatorname{tr}(\rho^2)<49/625\) whenever
+\(m\le1/12773\). For effects \(Q_\alpha/16\), the center is \(1/400\)
+and the two endpoint half-widths are \(1/204368,1/408736\).
+Take \(M_0=25/12773\) in the preceding deficit bounds, with the same
+\(F=123M_0^2\), \(E=129M_0^2\), \(s=1+(824633/100000)M_0\) and
+\(z=s^2\).
+
+Write \(A=I+V\), \(t=\operatorname{tr}(VP)\),
+\(L=\|XP\|_F^2=4z(1-\delta)+u\), and
+\(\phi=\langle V,XPX\rangle\). The bound \(F<1\) gives \(A\succ0\).
+The two PSD signs give \(XA^{-1}X\preceq A\).
+Apply Hilbert–Schmidt Cauchy–Schwarz to \(A^{-1/2}XP\) and \(A^{1/2}XP\).
+For the same rectangle and even correction this yields
+\[
+ L^2\le \operatorname{tr}(PX A^{-1}XP)
+          \operatorname{tr}(PX A XP)
+       \le (4+t)(L+\phi).
+\]
+Equivalently,
+\[
+ L+\frac{(L-4-t)^2}{4+t}\le4+t+\phi.
+\]
+The first inequality also holds for any orthogonal projection \(P\),
+with \(4\) replaced by its rank. In probability units, if
+\(E_\rho=(\rho+\rho^\Gamma)/2\) and \(O_\rho=(\rho-\rho^\Gamma)/2\),
+it reads
+\[
+ \bigl(\operatorname{tr}(P O_\rho^2)\bigr)^2
+ \le \operatorname{tr}(P E_\rho)\,
+      \operatorname{tr}(P O_\rho E_\rho O_\rho).
+\]
+
+Use \(\ell=173/100\) and the centered even remainder from the
+inverse-Gram argument. With \(\alpha=1+z(1-\delta)-\ell\), retain
+the full squared-norm bound
+\[
+ B(\delta,u)=\tfrac{84}{25}\alpha^2+
+              (z-\tfrac8{25}\alpha)u-\tfrac1{25}u^2.
+\]
+For \(0\le\delta\le d\) and \(0\le u\le4zd\), the replay checks
+\(z-\tfrac8{25}(1+z-\ell)-\tfrac8{25}zd>0\), a lower bound on
+\(\partial_u B\). A current valid \(h\) gives \(h\le\delta\le d\)
+and \(u\le4z(\delta-h)\). After substituting this upper bound for \(u\),
+the coefficient of \(\delta^2\) is \(4z^2\). Thus the maximum of the
+resulting quadratic occurs at \(h\) or \(d\). Write \(J\) for this
+maximum, \(J_R\) for the rounded inverse-frame trace cap, and
+\(b=\ell J_R+\overline{\sqrt{FJ}}\). Then \(t+\phi\le b\).
+
+Set \(a=4+J_R\). For \(L\ge a\), the function
+\(x\mapsto (L-x)^2/x\) decreases for \(0<x\le L\). Since
+\(4+t\le a\), the trace inequality implies
+\(L+(L-a)^2/a\le4+b\), or \(L(L-a)\le a(b-J_R)\). For
+\(L\le a\), the same upper cap below holds because \(b\ge J_R\).
+In both cases,
+\[
+ L\le L_{\rm cap}=\frac{a+\overline{\sqrt{a^2+4a(b-J_R)}}}{2}.
+\]
+Replace \(h\) by \(\max(h,1-L_{\rm cap}/(4z))\).
+This retains \(\omega^2\le4(\delta-h)\) for the shared wing leakage.
+
+Eight updates with rational outward rounding give
+\[
+ d=\frac{23977859249200439737}{505375646635629187500},\qquad
+ h=\frac{21049943732185330673}{1347668391028344500000}.
+\]
+The preceding wing and product-vector inequalities now give
+\(2355/10^8<g_0<2356/10^8\) and
+\(13854/10^4<4ck_0<13855/10^4\). The contradiction excludes raw
+purity at least 49. The width \(1/12772\) gives a negative seed with
+these constants. This seed calculation leaves that endpoint open.
+Compactness gives \(1/12773<m_*\). The exact ray below continues to
+bound \(m_*\) from above.
 
 ### An exact PPT ray
 
