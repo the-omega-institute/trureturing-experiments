@@ -10,7 +10,8 @@ from runpy import run_path
 from subprocess import check_output, run
 from tempfile import TemporaryDirectory
 
-assert __debug__, "Run with Python assertions enabled."
+if not __debug__:
+    raise SystemExit("Run with Python assertions enabled.")
 
 BASE = Q(401, 400)
 UNIT = 1 << 31

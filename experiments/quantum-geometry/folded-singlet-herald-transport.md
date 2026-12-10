@@ -725,6 +725,7 @@ the ordered assignment \(+1\). The paid cap excludes calibration and
 control trials. With both conditional errors at most \(1/100\), every
 randomized rule requires a deterministic paid cap of at least 1289. The
 first-passage rule gives the upper endpoint 1404 in the same model.
+The current conditional enclosure is \([1289,1404]\).
 
 Use the stationary anchor-edge signal with selected-arm survivals
 \((1/4,1)\), selected overlap \((4/5,1/2)\), other-arm survivals
@@ -784,7 +785,9 @@ The bound applies to earlier stopping by ignoring the unused records
 in a length-1288 sequence. The adaptive feasibility question at cap 1289
 remains open.
 
-Run the exact replay with Python 3 and a C++17 compiler named g++.
+The [exact replay](replay/folded-singlet-adaptive-converse.py)
+requires Python 3.10 or later with assertions enabled and a C++17
+compiler named g++.
 The driver generates the transition table and executable in a temporary
 directory.
 
