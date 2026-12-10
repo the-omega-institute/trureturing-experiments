@@ -766,6 +766,8 @@ def verify_five_by_five():
               f"moments={moments}  mixed coefficients={coefficient_checks}")
 
         if n == 5:
+            verify_five_by_five_partial_transpose(blocks, row_energies)
+            verify_five_by_five_separable_endpoint(blocks, factor[0])
             rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
             frame = (
                 *(row + (0, 0, 0) for row in rotation),
@@ -777,6 +779,77 @@ def verify_five_by_five():
             _, rotated_row_gram, rotated_moments = verify_flat_factor(rotated, n, raw_purity)
             assert rotated_row_gram == row_gram
             print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
+
+
+def verify_five_by_five_partial_transpose(blocks, row_energies):
+    # Each block has fixed first-factor indices. Transposing the second
+    # factor transposes within blocks, including the diagonal blocks.
+    for i, j, k, l in product(range(5), repeat=4):
+        identity_entry = int(i == k and j == l)
+        assert blocks[i][k][l][j] == 2 * identity_entry - blocks[i][k][j][l]
+
+    # The nonzero eigenvalues of the raw Gram are the verified diagonal
+    # entries of the row Gram. The remaining 17 eigenvalues are zero.
+    spectrum = row_energies + (0,) * (25 - len(row_energies))
+    ppt_limit = Fraction(1, max(spectrum) - 1)
+    assert ppt_limit == Fraction(1, 4)
+    for t, expected in (
+        (Fraction(0), Fraction(0)),
+        (ppt_limit, Fraction(0)),
+        (Fraction(1, 3), Fraction(1, 75)),
+        (Fraction(1, 2), Fraction(1, 10)),
+        (Fraction(1), Fraction(9, 25)),
+    ):
+        partial_transpose_spectrum = tuple(1 + t * (1 - value) for value in spectrum)
+        assert sum(partial_transpose_spectrum) == 25
+        assert (min(partial_transpose_spectrum) >= 0) == (t <= ppt_limit)
+        negative_mass = -sum(value for value in partial_transpose_spectrum if value < 0)
+        assert Fraction(negative_mass, 25) == expected
+    endpoint_negativity = sum(Fraction(max(value - 2, 0), 25) for value in spectrum)
+    assert endpoint_negativity == Fraction(9, 25)
+    print(f"  positive partial transpose for t <= {ppt_limit}, "
+          f"endpoint negativity={endpoint_negativity}")
+
+
+def verify_five_by_five_separable_endpoint(blocks, scalar_row):
+    cells = tuple(product(range(5), repeat=2))
+    signs = tuple(scalar_row[5*i+i] for i in range(5))
+    assert all(abs(sign) == 1 for sign in signs)
+    aligned = tuple(tuple(signs[i] * signs[k] * blocks[i][k][j][l]
+                          for k, l in cells) for i, j in cells)
+    planes = tuple(combinations(range(5), 2))
+    projectors = {
+        plane: tuple(tuple(int(i == k and i in plane) for k in range(5)) for i in range(5))
+        for plane in planes
+    }
+    skew = {
+        (a, b): tuple(tuple(int((i, k) == (a, b)) - int((i, k) == (b, a))
+                            for k in range(5)) for i in range(5))
+        for a, b in planes
+    }
+
+    # Each summand is four times an equally weighted pair of complex product
+    # projectors. Opposite imaginary signs cancel the mixed imaginary terms.
+    contribution = tuple((0,) * 25 for _ in cells)
+    count = 0
+    for p, q in product(planes, repeat=2):
+        signed_coefficient = aligned[5*p[0]+q[0]][5*p[1]+q[1]]
+        if not signed_coefficient:
+            continue
+        assert abs(signed_coefficient) == 1
+        contribution = add(contribution, add(tensor(projectors[p], projectors[q]),
+                                               scale(signed_coefficient, tensor(skew[p], skew[q]))))
+        count += 1
+
+    # Four times the raw Gram at t=1/4 is 3I+C. The residual must be a
+    # nonnegative diagonal, which is a mixture of the coordinate products.
+    target = tuple(tuple(3 * int(i == j) + aligned[i][j] for j in range(25)) for i in range(25))
+    residual = add(target, scale(-1, contribution))
+    assert all(residual[i][j] == 0 for i, j in product(range(25), repeat=2) if i != j)
+    assert all(entry >= 0 for entry in diagonal(residual))
+    assert count == 16 and trace(residual) == 36
+    print(f"  separable endpoint verified by {2*count} complex products "
+          f"and {sum(entry > 0 for entry in diagonal(residual))} coordinate products")
 
 
 def verify_signed_five_by_five():
