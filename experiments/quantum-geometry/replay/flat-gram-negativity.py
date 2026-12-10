@@ -72,6 +72,8 @@ def check_joint_tail_bound():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run this exact replay with Python assertions enabled.")
     fifth_raw_bound = check_fifth_bound()
     sixth_raw_bound_squared = check_sixth_bound()
     assert 9**2 < sixth_raw_bound_squared < fifth_raw_bound**2 < 10**2
