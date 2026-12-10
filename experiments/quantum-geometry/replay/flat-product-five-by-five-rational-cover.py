@@ -1,13 +1,18 @@
-"""Exclude p5 >= 38041/2000 by exact closed-box bisection."""
+"""Exclude p5 >= 950991/50000 by exact closed-box bisection."""
 
 from fractions import Fraction as Q
 from math import isqrt
 
-# This grid represents the threshold and outer endpoints exactly.
+# This grid represents both thresholds and the outer endpoints exactly.
 GRID = 50000 * (1 << 24)
 GRID2 = GRID**2
-ETA_NUM, ETA_DEN = 41, 2000
-ETA = ETA_NUM * (GRID // ETA_DEN)
+ETA = 991 * (GRID // 50000)
+PREVIOUS_ETA = 41 * (GRID // 2000)
+
+
+def ceil_div(n, d):
+    assert n >= 0 and d > 0
+    return (n + d - 1) // d
 
 
 def above_root(n, d=1):
@@ -23,7 +28,7 @@ def clipped_sum_sine(a, b):
                + above_root(b*b*(GRID2-a*a), GRID2))
 
 
-def energy_excluded(tl, th, rl, rh, e):
+def energy_excluded(tl, th, rl, rh, e, eta):
     # On the monotone region use F(tl, rh). Else separate the three terms.
     if 4 * rh <= GRID - th and 4 * th <= GRID - rh:
         difference = rh - tl
@@ -31,7 +36,7 @@ def energy_excluded(tl, th, rl, rh, e):
         difference = max(0, rl - th)
     c = above_root((GRID - tl) * rh)
     b = isqrt(tl * (GRID - rh))
-    return c - b - difference < ETA + 3 * e
+    return c - b - difference < eta + 3 * e
 
 
 def check_guard_constants():
@@ -53,16 +58,16 @@ def check_guard_constants():
         print(f"minor constants {a} {lower}")
 
 
-def exclusion(box):
+def exclusion(box, eta=ETA, *, concentration=True):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
-    m = ETA + 4*e
+    m = eta + 4*e
     q_hi = min(th, 2*th-rl)
     if sh < m or rh <= tl or rl + tl > GRID or q_hi < m or th <= m:
         return 0
-    if energy_excluded(tl, th, rl, rh, e):
+    if energy_excluded(tl, th, rl, rh, e, eta):
         return 1
-    gap = GRID - ETA - 5*e
+    gap = GRID - eta - 5*e
     assert gap > 0
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     u = min(GRID, above_root((q_hi-m)*GRID2, gap))
@@ -79,16 +84,42 @@ def exclusion(box):
         if (50*fourth <= 27*GRID
                 or (27000*(angle-t_lower) <= 8*GRID and 5*fourth <= 3*GRID)):
             return 3
+
+    # Bound the retained symmetric corner using the shared completion weights.
+    if concentration and sl > 0 and 3*angle <= GRID:
+        slack = ceil_div(9*(angle-t_lower), 8)
+        border = min(ceil_div(56*slack, 43), ceil_div(3*sh, 4))
+        delta = ceil_div(2*v*(slack + ceil_div(9*border*border, 14*sl)), GRID)
+        delta = min(delta, sh-m)
+        for _ in range(3):
+            if delta >= sl:
+                break
+            border = min(border, delta + ceil_div(delta*delta, 2*(sl-delta)))
+            delta = min(delta, ceil_div(2*v*(slack + ceil_div(9*border*border, 14*sl)), GRID))
+
+        deficit = ceil_div(2*sh*delta, GRID-2*sh)
+        multiplier = sl - ceil_div(sl*sl, GRID) - above_root(deficit*GRID)
+        if multiplier > 0:
+            retained = ceil_div(sh*sh, GRID) + ceil_div(8*border*border, 7*GRID)
+            missing_mass = min(GRID, ceil_div(delta*GRID, multiplier))
+            edge_weight = 2*retained*missing_mass
+            if 64*retained <= 15*GRID:
+                edge_weight = ceil_div(23*retained*missing_mass, 15)
+            residual = min(GRID, above_root(deficit*GRID + edge_weight))
+            trial = clipped_sum_sine(residual, theta)
+            if tl*GRID > trial*trial:
+                return 4
     return None
 
 
-def cover(split_limit=1_500_000):
+def cover(split_limit=1_500_000, *, eta=ETA, concentration=True):
+    assert 64 * eta >= GRID
     pending = [(0, GRID // 4, 0, GRID // 2, 0, GRID)]
-    leaves = [0, 0, 0, 0]
+    leaves = [0] * (5 if concentration else 4)
     splits = 0
     while pending:
         box = pending.pop()
-        reason = exclusion(box)
+        reason = exclusion(box, eta, concentration=concentration)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -99,7 +130,7 @@ def cover(split_limit=1_500_000):
         )
         lo, hi = box[axis:axis + 2]
         if hi - lo <= 1:
-            raise RuntimeError(f"grid exhausted at {box}")
+            raise RuntimeError(f"grid exhausted at {box} after {splits} splits, leaf counts {leaves}")
         if splits >= split_limit:
             raise RuntimeError(f"split limit reached at {box}")
         mid = (lo + hi) // 2
@@ -177,7 +208,7 @@ def check_regressions():
     row = tuple(int(x * GRID) for x in (s, t, r))
     assert all(Q(x, GRID) == y for x, y in zip(row, (s, t, r)))
     box = tuple(x for x in row for _ in range(2))
-    assert exclusion(box) == 3
+    assert exclusion(box, PREVIOUS_ETA, concentration=False) == 3
     print("PASS scalar survivor excluded by same-frame fourth-singular-value minor")
 
 
@@ -186,6 +217,9 @@ if __name__ == "__main__":
         raise SystemExit("Run with Python assertions enabled.")
     check_guard_constants()
     check_regressions()
-    linear, energy, angular, minor, splits = cover()
+    linear, energy, angular, minor, splits = cover(eta=PREVIOUS_ETA, concentration=False)
     assert (linear, energy, angular, minor, splits) == (804, 280596, 22135, 376080, 679614)
     print(f"PASS eta >= 41/2000: {linear=} {energy=} {angular=} {minor=} {splits=}")
+    linear, energy, angular, minor, completion, splits = cover()
+    assert (linear, energy, angular, minor, completion, splits) == (802, 78289, 41494, 22389, 30451, 173424)
+    print(f"PASS eta >= 991/50000: {linear=} {energy=} {angular=} {minor=} {completion=} {splits=}")
