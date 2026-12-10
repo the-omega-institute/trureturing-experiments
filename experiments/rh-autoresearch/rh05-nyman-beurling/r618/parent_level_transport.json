@@ -1,0 +1,401 @@
+{
+  "scope": "finite algebra and directed arithmetic, not Lean acceptance",
+  "program_sha256": "6a56905e8650774c6945c48ac8ee149a52df3b300a3662ab4e7c58d0b8db0dbd",
+  "counts": {
+    "both_root_equations_after_exact_elimination": 2,
+    "complete_reciprocal_operator_annihilates_constants": 1,
+    "signed_kernel_absolute_integral": 1,
+    "centered_cubic_constant": 1,
+    "strict_negative_mismatch_budget": 1,
+    "entropy_transport_budget": 1,
+    "one_point_envelope_budget": 1,
+    "rational_level_kappa_coefficient_strictly_decreasing_below_one": 1,
+    "paper_V_uses_inverse_in_alternative_cot_sum": 119,
+    "finite_paper_cotangent_majorant": 119,
+    "correlated_complete_remainder_secant": 1200,
+    "correlated_divided_remainder_for_level_elimination": 1200,
+    "complete_cubic_operator_bound": 2400,
+    "source_centering_exact_invariance": 1200,
+    "sharp_correlated_smooth_level_bound": 1200,
+    "centered_source_bound": 1,
+    "centered_cubic_below_half": 1,
+    "entropy_endpoint_constants": 1,
+    "closed_original_parent_distances": 1260,
+    "closed_literal_N_denominator": 1260,
+    "original_physical_distance_difference": 1260,
+    "comparable_original_parent_distances": 1260,
+    "cubic_remainder_in_original_denominator": 1260,
+    "negative_level_budget_each_chart": 1260,
+    "entropy_budget_each_chart": 1260,
+    "envelope_budget_each_chart": 1260,
+    "actual_entropy_factor": 1260,
+    "external_parent_primitive_original_denominator": 1,
+    "external_parent_in_unchanged_root_containing_band": 1,
+    "full_transfer_interval_inside_Wphys": 3,
+    "actual_Q_epsilon_at_most_one_sixteenth": 1,
+    "elementary_negative_log_tau_domain": 1,
+    "chart_q_is_original_parent_modular_inverse": 1,
+    "original_autocorrelation_rational_is_reduced": 1,
+    "noncancelling_kappa_coefficient_domain": 1,
+    "fixed_T0_input_unchanged": 1,
+    "all_fourteen_source_allowances_retained": 1
+  },
+  "total_assertions": 18802,
+  "sample_charts": [
+    {
+      "q": 1,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "11661/5711",
+      "Q_squared_d1": "1380/5711",
+      "level_relative_budget": "64312465/260924168"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "128068809/64028803",
+      "Q_squared_d1": "64020/64028803",
+      "level_relative_budget": "4103021560259257/32797500908902472"
+    },
+    {
+      "q": 2,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "1403/689",
+      "Q_squared_d1": "828/3445",
+      "level_relative_budget": "4455381/18988840"
+    },
+    {
+      "q": 2,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "384210695/192090677",
+      "Q_squared_d1": "192060/192090677",
+      "level_relative_budget": "36915716877755049/295190625522546632"
+    },
+    {
+      "q": 3,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "4347/2137",
+      "Q_squared_d1": "3588/14959",
+      "level_relative_budget": "411936337/1790173448"
+    },
+    {
+      "q": 3,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "1664920125/832400047",
+      "Q_squared_d1": "832260/832400047",
+      "level_relative_budget": "693112234672405969/5543118705964817672"
+    },
+    {
+      "q": 4,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "39813/19583",
+      "Q_squared_d1": "4692/19583",
+      "level_relative_budget": "698645041/3067951112"
+    },
+    {
+      "q": 4,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "2177208165/1088528063",
+      "Q_squared_d1": "1088340/1088528063",
+      "level_relative_budget": "1185187887324313009/9479146751508255752"
+    },
+    {
+      "q": 5,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "16399/8069",
+      "Q_squared_d1": "1932/8069",
+      "level_relative_budget": "117846473/520870088"
+    },
+    {
+      "q": 5,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "896498735/448218693",
+      "Q_squared_d1": "149380/149406231",
+      "level_relative_budget": "66980311476130243/535733324679008664"
+    },
+    {
+      "q": 6,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "58581/28831",
+      "Q_squared_d1": "6900/28831",
+      "level_relative_budget": "1497855985/6649812488"
+    },
+    {
+      "q": 6,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "640356849/320156819",
+      "Q_squared_d1": "320100/320156819",
+      "level_relative_budget": "102518152090640665/820003110017590088"
+    },
+    {
+      "q": 7,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "13593/6691",
+      "Q_squared_d1": "8004/33455",
+      "level_relative_budget": "80414329/358155848"
+    },
+    {
+      "q": 7,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "3714072285/1856912111",
+      "Q_squared_d1": "1856580/1856912111",
+      "level_relative_budget": "3448644064555813201/27584980703827810568"
+    },
+    {
+      "q": 8,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "25783/12693",
+      "Q_squared_d1": "1012/4231",
+      "level_relative_budget": "32075617/143210888"
+    },
+    {
+      "q": 8,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "128071525/64031519",
+      "Q_squared_d1": "64020/64031519",
+      "level_relative_budget": "4100586957506801/32800283403578888"
+    },
+    {
+      "q": 9,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "86733/42703",
+      "Q_squared_d1": "10212/42703",
+      "level_relative_budget": "3261156241/14588369672"
+    },
+    {
+      "q": 9,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "4738648365/2369168143",
+      "Q_squared_d1": "2368740/2369168143",
+      "level_relative_budget": "5613639198773295889/44903661518448547592"
+    },
+    {
+      "q": 10,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "13731/6761",
+      "Q_squared_d1": "11316/47327",
+      "level_relative_budget": "3999452017/17918759432"
+    },
+    {
+      "q": 10,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "5250936405/2625296159",
+      "Q_squared_d1": "2624820/2625296159",
+      "level_relative_budget": "6892944070700982001/55137439379681226248"
+    },
+    {
+      "q": 11,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "35167/17317",
+      "Q_squared_d1": "4140/17317",
+      "level_relative_budget": "534779145/2399027912"
+    },
+    {
+      "q": 11,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "384214963/192094945",
+      "Q_squared_d1": "38412/38418989",
+      "level_relative_budget": "7380847833340413/59040748631284840"
+    },
+    {
+      "q": 12,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "22977/11315",
+      "Q_squared_d1": "13524/56575",
+      "level_relative_budget": "1140367421/5121169000"
+    },
+    {
+      "q": 12,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "6275512485/3137552191",
+      "Q_squared_d1": "3136980/3137552191",
+      "level_relative_budget": "9845168424194243761/78753870009991203848"
+    },
+    {
+      "q": 13,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "124269/61199",
+      "Q_squared_d1": "14628/61199",
+      "level_relative_budget": "6665926417/29962540808"
+    },
+    {
+      "q": 13,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "6787800525/3393680207",
+      "Q_squared_d1": "3393060/3393680207",
+      "level_relative_budget": "11518087905759819409/92136522779068502792"
+    },
+    {
+      "q": 14,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "44551/21941",
+      "Q_squared_d1": "5244/21941",
+      "level_relative_budget": "856142249/3851259848"
+    },
+    {
+      "q": 14,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "2433362855/1216602741",
+      "Q_squared_d1": "405460/405534247",
+      "level_relative_budget": "493415268785358947/3946992611756568216"
+    },
+    {
+      "q": 15,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "143037/70447",
+      "Q_squared_d1": "16836/70447",
+      "level_relative_budget": "8819898577/39702238472"
+    },
+    {
+      "q": 15,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "7812376605/3905936239",
+      "Q_squared_d1": "3905220/3905936239",
+      "level_relative_budget": "15257541478528860241/122050703225067720968"
+    },
+    {
+      "q": 16,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "152421/75071",
+      "Q_squared_d1": "17940/75071",
+      "level_relative_budget": "10009781425/45085240328"
+    },
+    {
+      "q": 16,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "1664932929/832412851",
+      "Q_squared_d1": "832260/832412851",
+      "level_relative_budget": "692963022789293017/5543289236079585608"
+    },
+    {
+      "q": 17,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "67/33",
+      "Q_squared_d1": "92/385",
+      "level_relative_budget": "157879/711480"
+    },
+    {
+      "q": 17,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "2945650895/1472730757",
+      "Q_squared_d1": "1472460/1472730757",
+      "level_relative_budget": "2169090503423898569/17351487060910344392"
+    },
+    {
+      "q": 18,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "171189/84319",
+      "Q_squared_d1": "20148/84319",
+      "level_relative_budget": "12615340657/56877550088"
+    },
+    {
+      "q": 18,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "9349240725/4674320287",
+      "Q_squared_d1": "4673460/4674320287",
+      "level_relative_budget": "21850758361777145329/174794161163678098952"
+    },
+    {
+      "q": 19,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "180573/88943",
+      "Q_squared_d1": "21252/88943",
+      "level_relative_budget": "14031017041/63286857992"
+    },
+    {
+      "q": 19,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "896502615/448222573",
+      "Q_squared_d1": "448140/448222573",
+      "level_relative_budget": "200916587294367769/1607227799573922632"
+    },
+    {
+      "q": 20,
+      "q0": 1,
+      "k": 4,
+      "distance_ratio": "63319/31189",
+      "Q_squared_d1": "7452/31189",
+      "level_relative_budget": "1724661993/7782029768"
+    },
+    {
+      "q": 20,
+      "q0": 1,
+      "k": 1000,
+      "distance_ratio": "3457938935/1728858773",
+      "Q_squared_d1": "1728540/1728858773",
+      "level_relative_budget": "2989140070371016809/23911621255832524232"
+    }
+  ],
+  "actual": {
+    "stage": 2828,
+    "band_sha256": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "Q_digits": 1456,
+    "xi_numerator_digits": 4088,
+    "w_denominator_digits": 4091,
+    "log10_Y": "[2631.66084190971817946562553306432835392277549131419323244242 +/- 2.93e-57]",
+    "Q_times_Y": "[1.4639860806706068469810286141669101170678816817998e+4087 +/- 3.94e+4037]",
+    "log10_Q_times_Y": "[4087.16553694754430954560056497521161120332222532838525542412 +/- 3.44e-57]",
+    "xi_inside_Wphys": true,
+    "Y_above_80Q": true,
+    "source_allowances": [
+      "left",
+      "source",
+      "right",
+      "discretization",
+      "omitted_increment",
+      "omitted_r588_cutoff_increment",
+      "omitted_new_cutoff_increment",
+      "omitted_r593_cutoff_increment",
+      "omitted_r596_cutoff_increment",
+      "omitted_r602_cutoff_increment",
+      "omitted_r605_cutoff_increment",
+      "omitted_r606_cutoff_increment",
+      "omitted_r608_cutoff_increment",
+      "omitted_r611_cutoff_increment"
+    ],
+    "original_root_pair_acquired": false,
+    "rational_level_mismatch_evaluated": false
+  },
+  "new_source_nodes": 0,
+  "original_pair_exclusion_claimed": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0
+}

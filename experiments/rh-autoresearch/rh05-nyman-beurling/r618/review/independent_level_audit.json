@@ -1,0 +1,32 @@
+{
+  "scope": "independent finite polynomial-source and rational-chart controls",
+  "program_sha256": "82bd66563ebe2c3e8bb4d9034718d6784db0571765d279036c32f12bd2f1689c",
+  "owner_program_imported": false,
+  "counts": {
+    "larger_distance_root_identity": 1,
+    "smaller_distance_root_identity": 1,
+    "source_constant_annihilation": 1,
+    "complete_absolute_kernel_mass": 1,
+    "cubic_centered_coefficient": 1,
+    "uniform_level_budget": 1,
+    "uniform_entropy_budget": 1,
+    "uniform_envelope_exponent": 1,
+    "correlated_polynomial_secant": 324,
+    "correlated_polynomial_level": 324,
+    "centered_polynomial_cubic": 648,
+    "arbitrary_constant_source_invariance": 324,
+    "exact_original_chart_distances": 855,
+    "comparable_distances_in_chart": 855,
+    "actual_parent_denominator_scale": 855,
+    "forced_roots_entropy_distance_upper": 1710,
+    "forced_roots_entropy_distance_lower": 1710,
+    "forced_roots_strict_negative_level_band": 1710,
+    "both_forced_root_equations": 3420
+  },
+  "total_assertions": 12743,
+  "forced_root_models": 1710,
+  "actual_original_roots_acquired": false,
+  "Lean_acceptance_claimed": false,
+  "full_BBLS_theorem_numerically_verified": false,
+  "quantitative_rational_mismatch_lower_bound_supplied": false
+}
