@@ -126,6 +126,61 @@ endpoint below zero certifies NPT. PPT requires spectral control. A witness
 chosen using the production data or a claim reported jointly with the
 simultaneous bounds above needs its own error accounting.
 
+
+## Exact blindness and recovery on two sign-switch orbits
+
+Fix vertices \(V=\{0,1,2,3\}\), let \(J_{ik}=|i\rangle\langle k|-|k\rangle\langle i|\), and use the shifted support
+\[
+ \rho_s=\frac1{25}\left(I_{25}+\frac25\sum_{i<k\in V}s_{ik}
+                         J_{ik}\otimes J_{i+1,k+1}\right).
+\]
+The NPT base has all signs positive. The PPT base reverses edge \(01\).
+These are real product-flat states because each skew factor has zero quadratic
+form on real vectors. On the four aligned cells, the skew correction divided
+by \(2/5\) is the signed four-vertex adjacency matrix. Its spectrum is
+\((3,-1,-1,-1)\) for the positive base and \((1,-1,\sqrt5,-\sqrt5)\) for
+the reversed base. In the second case use the two differences within
+the pairs \(\{0,1\}\) and \(\{2,3\}\), then their normalized pair sums.
+The other nontrivial blocks are six signed two-cell couplings with eigenvalues
+\(\pm1\). Partial transpose negates the correction. Both states are positive,
+and the positive base has a negative partial-transpose eigenvalue \(-1/125\).
+Local diagonal sign changes preserve these spectra. They replace
+\(s_{ik}\) by \(g_i g_k s_{ik}\) with \(g_i=\pm1\), giving eight distinct states
+per base after fixing \(g_0=1\).
+
+Each equal-midpoint setting \((b,b)\) has the uniform full outcome law in all
+16 states. For an active rectangle only the shifted pair
+\((i+1,k+1)\) contributes on the second wing. Its midpoint is one more modulo
+five, so the following five settings are the only ones that read signs.
+
+| Setting | Active first-wing edges |
+| --- | --- |
+| \((0,1)\) | \(23\) |
+| \((1,2)\) | \(02\) |
+| \((2,3)\) | \(13\) |
+| \((3,4)\) | \(01\) |
+| \((4,0)\) | \(03,12\) |
+
+On an active rectangle the outcome with local signs \(u,v\) has probability
+\((1-(2/5)uvs_{ik})/25\). The unswitched base states differ only at \((3,4)\).
+With independently unknown fixed switches, the measured edges must contain
+a cycle through \(01\). The product of signs along such a cycle is invariant
+under the switches and differs between the bases. If the schedule omits edge \(01\), the base states already agree. If it reads
+\(01\) without closing such a cycle, deleting that edge disconnects its
+endpoints. Flipping the vertex signs on one endpoint component then
+reproduces the one-edge difference on the measured graph.
+
+Three extra settings are necessary and sufficient. The setting \((3,4)\) is
+necessary to include \(01\). One other setting can add at most two edges, and
+the only two-edge setting, \((4,0)\), makes a tree with edge \(01\). Add
+\((0,1)\), \((1,2)\), or \((2,3)\) to those two settings to obtain a spanning
+graph with a cycle through \(01\). Omitting \((4,0)\) leaves only the single-edge
+settings, two of which together with \(01\) cannot form a cycle. Each of the
+three schedules distinguishes all 16 states via their full labelled
+population laws. This claim concerns the fixed shifted support and local
+diagonal sign switches. The finite-sample interval above uses the original
+five scored settings.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
