@@ -239,6 +239,111 @@ Take \(\eta=3/100\). The three quaternion eigenvalues become \(1/50\). The remai
 Its determinant is negative, so it has a single positive eigenvalue. Applying the two-by-two eigenvalue formula bounds every complete instrument and its supremum. The replay brackets that bound strictly between \(672249354181/10^{12}\) and \(672249354182/10^{12}\). The feasible lower remains \(2101/3275\).
 
 
+## A fixed public first effect on the quaternion sector
+
+Use one copy of the same Gram. Fix an Alice first POVM and a
+distinguished public outcome with effect \(0\ne E\preceq I\) supported
+on \(H\). Optimize over its finite local CP realizations. Bob receives
+that outcome and his reply determines acceptance. Alice may act on
+the reply but her ensuing channel preserves trace. The effect \(E\)
+is fixed for the classical context available to Bob. For a public seed,
+apply the claim at each seed with its actual effect. All accepted
+positive outputs must give the exact singlet after local correction.
+
+The quaternion matrix representation divided by \(\sqrt2\) is a
+unitary map \(U_H\) from \(H\) to two-by-two complex matrices in
+Frobenius norm. Identify the matrix space with the tensor of its row
+and column coordinates. Positive success at the distinguished
+outcome is possible exactly when
+\[
+ U_HEU_H^\dagger=F\otimes D,\qquad 0\ne F\succeq0,\quad D\succ0
+\]
+with two-by-two factors. The optimal unconditional success is
+\((8/25)\operatorname{tr}(F)\lambda_{\min}(D)\). The probability of
+the first outcome itself is \(\operatorname{tr}(E)/5\).
+
+Refine the Bob reply into Kraus adjoints with columns \(b_0,b_1\).
+Alice's terminal channel composed with her first map has effective
+Kraus adjoints with columns \(a_0,a_1\). Their effects sum to \(E\)
+for each reply. In a local singlet gauge every positive pair has
+zero diagonal products and two opposite nonzero off-diagonal
+products. This follows because the sum of positive branch outputs
+is supported on the singlet line. All Alice columns lie in \(H\).
+On a positive pair Bob's columns do too by the branch constraints.
+
+In row-column coordinates put \(Y_j=U_H K b_j\) and \(A_j=U_H a_j\).
+The four product matrices are \(\sqrt2 A_j\operatorname{adj}(Y_k)\).
+An invertible \(Y_j\) would force \(A_j=0\) from the zero diagonal
+product. Thus \(Y_j=v_j r_j^T\) has rank one for each \(j\).
+With \(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\),
+one has \(\operatorname{adj}(Y_j)=Jr_j v_j^T J^T\). The diagonal
+condition gives \(A_j=u_j r_j^T\). The nonzero off-diagonal products
+require \(r_0,r_1\) independent. Their opposite equality makes
+\(v_0,v_1\) proportional. Take their common direction \(v\) to be
+unit and absorb their scalars in the \(r_j\). The opposite equality
+then gives \(u_0=u_1=u\).
+
+For this Bob map, an Alice term with zero output would have both
+columns annihilate both \(Jr_0\) and \(Jr_1\) in matrix coordinates.
+These vectors span \(\mathbb C^2\), so the term vanishes. Every
+nonzero term therefore contributes an effect \(uu^\dagger\otimes D_b\)
+with \(D_b=r_0r_0^\dagger+r_1r_1^\dagger\succ0\). Their sum equals
+the fixed \(E\) since Alice's terminal channel preserves trace.
+This proves the factorization condition, including for effects of
+rank four.
+
+For each active refined Bob reply \(b\), the two tensor factorizations
+of \(E\) give \(D_b=c_bD\) with \(c_b>0\). The Bob budget in the
+\(K\) coordinates gives
+\[
+ \sum_b c_b v_bv_b^\dagger\otimes D\preceq I_4.
+\]
+Testing the column factor at a top eigenvector of \(D\) and tracing
+the row factor gives \(\sum_b c_b\le2/\lambda_{\max}(D)\).
+The squared norm of either off-diagonal product is
+\(2\|u\|^2|\det[r_0,r_1]|^2\). Summing both products over the Alice
+terms gives \(4c_b\operatorname{tr}(F)\det(D)/25\) for this reply.
+The Bob budget gives the upper bound. To attain it, decompose
+\(F=\sum_u uu^\dagger\) and take \(r_j\) as the columns of a square
+root of \(D\). Alice uses adjoints with columns \(U_H^{-1}(u r_j^T)\).
+The label \(u\) can remain private. Bob uses the two orthogonal unit
+directions \(v\) with columns
+\(K U_H^{-1}(v r_j^T)/\sqrt{\lambda_{\max}(D)}\).
+Complete the unused effects with abort maps. The two Bob replies
+give the singlet with Alice's terminal action equal to identity.
+
+For example \(F=\operatorname{diag}(1/2,1/4)\) and
+\(D=\operatorname{diag}(1,1/2)\) give unconditional mass \(3/25\)
+and conditional mass \(8/15\). In the same row-column coordinates,
+the rank-four effect \(\operatorname{diag}(1,1/2,1/2,1)\) has zero
+receiver-held success. The determinant of its two-by-two table of
+diagonal entries is \(3/4\). A tensor product has determinant
+zero in that table.
+
+For the latter effect let Alice publicly refine the first outcome into
+\(T_i=|i\rangle\langle i|\otimes I_2/2\) for \(i=0,1\), with the
+remaining part of \(E\) labelled abort. Bob's two row directions
+with \(D=I_2\) give four branches, each of mass \(2/25\).
+The same four branches are possible with the coarse first outcome
+if Alice may supply a terminal accept flag. Her first operation is
+\(\sqrt E\). For each effective adjoint \(A_i\), her terminal adjoint
+is \((\sqrt E)^+ A_i\), with the inverse acting on the support of \(E\). The inequality
+\(T_0+T_1\preceq E\) ensures a positive terminal failure effect.
+Both variants attain \(8/25\).
+
+For public refinement this bound is optimal. Replace each positive
+product subeffect \(F_b\otimes D_b\) by
+\(\lambda_{\min}(D_b)F_b\otimes I_2\). This preserves its optimum
+and fits the effect budget. The two small diagonal entries of \(E\)
+bound each of the two total row weights by \(1/2\).
+For terminal acceptance, the positive Alice terms at a refined Bob
+reply sum to \(F_b\otimes D_b\preceq E\). The two small entries give
+\((F_b)_{00}(D_b)_{11},(F_b)_{11}(D_b)_{00}\le1/2\). Using
+\(\det D_b\le(D_b)_{00}(D_b)_{11}\) bounds that reply's success by
+\(2\operatorname{tr}(D_b)/25\). Bob's effects on \(H\) have total
+trace at most four, giving the same upper bound. The replay checks
+the exact singlet branch Grams and both effect budgets.
+
 ## Exact replay
 
 ~~~sh

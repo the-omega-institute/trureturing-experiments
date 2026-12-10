@@ -408,7 +408,64 @@ def main():
     check_quantitative_upper()
 
 
+
+def check_receiver_held_first_effect():
+    # The inverse quaternion images of the row-major matrix units.
+    units = (
+        [ONE, scale(-1, I), ZERO, ZERO, ZERO],
+        [ZERO, ZERO, ONE, scale(-1, I), ZERO],
+        [ZERO, ZERO, scale(-1, ONE), scale(-1, I), ZERO],
+        [ONE, I, ZERO, ZERO, ZERO],
+    )
+    assert gram(units) == [[scale(2*(i == j), ONE) for j in range(4)] for i in range(4)]
+    rows = (units[:2], units[2:4])
+    bob_rows = [tuple(octonion_conjugate(q) for q in row) for row in rows]
+    singlet = (0, 1, -1, 0)
+    target = [[(2*x*y, 0) for y in singlet] for x in singlet]
+    for alice, bob in product(rows, bob_rows):
+        assert branch_gram(alice, bob) == target
+    raw_mass = Q(trace(target), 25)
+    assert raw_mass == Q(4, 25)
+    # The branch helper divides the Bob column by sqrt(2). Undo
+    # that division to check the unit fifth-coordinate abort.
+    bob_abort = ([ZERO, ZERO, ZERO, ZERO, ONE],)
+    for alice in rows:
+        abort = branch_gram(alice, bob_abort)
+        assert [[scale(2, value) for value in row] for row in abort] == [
+            [ONE, ZERO], [ZERO, ONE]]
+
+    # Positive square-root scalings of the two columns multiply the
+    # equal off-diagonal amplitudes by the same factor.
+    row_weights = (Q(1, 2), Q(1, 4))
+    column_weights = (Q(1), Q(1, 2))
+    product_effect = tuple(f*d for f, d in product(row_weights, column_weights))
+    bob_effect = column_weights*2
+    assert product_effect == (Q(1, 2), Q(1, 4), Q(1, 4), Q(1, 8))
+    assert all(0 < x <= 1 for x in (*product_effect, *bob_effect))
+    success = 2*raw_mass*sum(row_weights)*column_weights[0]*column_weights[1]
+    first = sum(product_effect)/5
+    assert success == Q(3, 25) and success/first == Q(8, 15)
+
+    nonproduct = (Q(1), Q(1, 2), Q(1, 2), Q(1))
+    assert nonproduct[0]*nonproduct[3] - nonproduct[1]*nonproduct[2] == Q(3, 4)
+    assert min(nonproduct) == Q(1, 2) and max(nonproduct) == 1
+    refined = (Q(1, 2),)*4
+    assert all(0 <= t <= e for t, e in zip(refined, nonproduct, strict=True))
+    assert all(t/e <= 1 for t, e in zip(refined, nonproduct, strict=True))
+    first = sum(nonproduct)/5
+    refined_mass = sum(refined)/5
+    branch = raw_mass/2
+    success = 4*branch
+    assert (first, refined_mass, branch, success) == (Q(3, 5), Q(2, 5), Q(2, 25), Q(8, 25))
+    # Reject masses from the first complement, coarse residual or
+    # terminal Alice complement, and Bob's fifth coordinate.
+    assert (1-first, first-refined_mass, refined_mass-success) == (Q(2, 5), Q(1, 5), Q(2, 25))
+    assert (1-first, first/5, 4*first/5-success) == (Q(2, 5), Q(3, 25), Q(4, 25))
+    print("PASS fixed quaternion first effect 3/25, nonproduct obstruction, refined success 8/25")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     main()
+    check_receiver_held_first_effect()
