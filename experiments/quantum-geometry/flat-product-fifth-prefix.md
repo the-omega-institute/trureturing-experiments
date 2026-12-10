@@ -2,7 +2,7 @@
 
 Let \(C\) be a real positive semidefinite Gram on \(\mathbb R^5\otimes\mathbb R^5\), with identity quadratic values on all real products. Write \(\lambda_1\ge\cdots\ge\lambda_{25}\) for its raw eigenvalues and \(p_5=\sum_{i=1}^5\lambda_i\). The trace is 25. The bounds below are
 \[
- p_5\le\frac{74003}{3840},\qquad
+ p_5<\frac{19243}{1000},\qquad
  p_5\le\frac{95681}{5019}\quad\text{when }\lambda_1=\lambda_2 .
 \]
 The trace-one bounds divide both quantities by 25. The proof applies to the real product-flat positive semidefinite class. The octonion Gram has leading eigenvalues \(5,4,4,4,2\), so it attains \(p_5=19\). This leaves a gap to the upper bound. [Frozen octonion spectrum](https://github.com/the-omega-institute/trureturing/pull/42442)
@@ -70,7 +70,15 @@ The largest bound is \(19+1/4+83/3840=74003/3840\).
 
 At a leading tie, \(g=0\), and the coupled estimate gives \(a\le3r^2/(4-r^2)\) for \(r^2<1/5\). At \(r^2\ge1/5\) ordering gives \(p_5\le19\). For \(r\le1/4\), bound \(a\le16r^2/21\) and \(2/(1+\sqrt{1-a})\le81/80\). Then \(p_5-19\le\sqrt{16/21}\,r-(4-81/80)r^2\le320/5019\). For \(1/4\le r\le\sqrt{1/5}\), use \(a\le15r^2/19\), \(\sqrt{15/19}\le8/9\) and the bound \(21/20\) on the same reciprocal. The resulting quadratic \(8r/9-59r^2/20\) decreases on this interval. Its maximum \(109/2880\) is below \(320/5019\). This gives the tied cap \(19+320/5019=95681/5019\).
 
-The replay checks the rational majorants and their maxima. It also checks a residual obstruction for an aligned slice with \(d_1^2=63/64\), \(d_2=d_3=d_4=1\), and \(Q_2=Q_3=Q_4=w\). This slice gives \(m=255/64\) and squared residual \(63/4096\). Assigning \(w\) to an eigendirection of \(A\) with eigenvalue \(m\) would require the residual to be zero.
+## The squared-trace improvement
+
+When \(\lambda_1\ge4\), put \(s=\sqrt{\lambda_1-4}\). Align the slice of a unit leading eigendirection with an input diagonal \(D\) whose five entries lie in \([0,1]\). The entries have square sum \(4+s^2\), so each entry is at least \(s\) and \(\operatorname{tr}D\ge4+s\). Indeed \((1+s)(1-d)\le1-d^2\) for each entry \(d\). In an eigenbasis of a symmetric section of the rank-two alternating mate, its symmetric eigenvalues \(b_i\) and the diagonal readouts \(a_i\) of \(D\) satisfy \(a_i^2+b_i^2\le1\). Cauchy–Schwarz gives \(\sum_i b_i^2\le5-(\operatorname{tr} D)^2/5\). The alternating part contributes at most two. Hence \(\lambda_5\le7-(4+s)^2/5\). [Lean candidate](https://github.com/the-omega-institute/trureturing/pull/42657)
+
+The \(\lambda_1\le4\) branch above gives \(p_5\le1913/100\). For \(s\ge9/20\), the squared-trace estimate and \(\lambda_2\le4\) give \(p_5-19\le(4/5)(1-s)^2\le121/500\). For \(s\le9/20\) and \(r\ge1/2\), ordering gives \(p_5-19\le81/400\). It remains to bound the range \(0\le s\le9/20\), \(0\le r\le1/2\).
+
+Use \(H=kr+cr^2\) with the same three pairs \((k,c)\) as above. The tangent to \(7-(4+s)^2/5\) at \(s=21/50\) is \(3+\alpha-\beta s\), where \(\alpha=10441/12500\) and \(\beta=221/125\). For all three intervals, \(H\le\alpha\) and \(z=(\alpha-H)/\beta\) lies in \([0,\beta/2]\). If \(s\le z\), then \(s^2+\lambda_5\le z^2+3+H\) by the border bound. If \(s\ge z\), the same follows from the tangent and the decrease of \(s^2-\beta s\) on \([0,\beta/2]\). Consequently \(p_5-19\le H+z^2-3r^2\). For an interval with right endpoint \(u\), put \(\gamma=1-2\alpha/\beta^2\) and \(q=3-\gamma c-(k+cu)^2/\beta^2\). Then \(H+z^2-3r^2\le\alpha^2/\beta^2+\gamma kr-qr^2\). The replay checks the maximum of each quadratic on its interval. The largest gives \(p_5\le1524728518555351367/79238676490870000<19243/1000\).
+
+The replay also checks a residual obstruction for an aligned slice with \(d_1^2=63/64\), \(d_2=d_3=d_4=1\), and \(Q_2=Q_3=Q_4=w\). This slice gives \(m=255/64\) and squared residual \(63/4096\). Assigning \(w\) to an eigendirection of \(A\) with eigenvalue \(m\) would require the residual to be zero.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-fifth-prefix.py

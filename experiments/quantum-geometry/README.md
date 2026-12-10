@@ -738,7 +738,7 @@ This mode checks the two rational spectrum relaxations used after the real Grass
 
 ### Fifth spectral prefix of a real flat Gram
 
-The five largest raw eigenvalues sum to at most $74003/3840$. When the leading two eigenvalues are equal, the bound is $95681/5019$. The proof uses the residual of a singular direction in the leading plane and a rank-two alternating slice. [Proof and exact scalar replay](flat-product-fifth-prefix.md)
+The five largest raw eigenvalues sum to strictly less than $19243/1000$. When the leading two eigenvalues are equal, the bound is $95681/5019$. The proof uses the residual of a singular direction in the leading plane and a rank-two alternating slice. [Proof and exact scalar replay](flat-product-fifth-prefix.md)
 
 ### Five-by-five spectra at leading eigenvalue five
 
