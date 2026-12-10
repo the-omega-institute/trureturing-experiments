@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<190133/10000\). The feasible set is closed
+attained maximum \(19\le M<95063/5000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
@@ -20,6 +20,9 @@ Compression gives a five-parameter order-five pencil \(A\), with
 \(z^TSz=\|A(z)\|_{\rm F}^2\) has the original five leading eigenvalues.
 The odd determinant gives \(\lambda_2(S)\le4\).
 [The #2722 experiment](flat-product-odd-rectangular-prefix.md)
+
+The paired Gram certificate at \(190133/10000\) is the #2825
+baseline at merge 022770ab816d69dca4b9a8322242728ee915a164.
 
 At any unit reference, use one full SVD alignment of the whole pencil.
 Set \(d_i=1-p_i^2\) for the reference singular values and \(\delta=\sum d_i\).
@@ -658,6 +661,440 @@ The closed threshold includes \(\eta=665/50000\), so every feasible
 \(C\) has \(p_5(C)<19+665/50000=190133/10000\). Applying this strict
 inequality to a maximizer gives \(M<190133/10000\), improving the
 19.0136 endpoint by \(3/10000\).
+
+## Weighted trace cover at 19.013
+
+Use the same real product-capped class, with no rank restriction on
+the original Gram, and suppose \(\eta=p_5(C)-19\ge650/50000=13/1000\).
+The compression and skew theorem above give \(P=A(z_0)\),
+\(W=A(w)\) and \(U=A(u)\) in the same leading SVD frame, with \(v\)
+the common retained unit vector. The necessary ranges are
+\(0<s<1/4,\ m<t\le1/2,\ t<r\le1-t,\ m\le2t-r,\ g>0\), and
+\(0\le\Delta\le s-m\le1/16\). Here \(e=s^2=4-\lambda_1\),
+\(m=\eta+4e,\ g=1-\eta-5e\),
+\(\Delta=3+s-\|W\|_{\rm F}^2\),
+\(X=(2t-r-m)/g\), \(V_*=(s-m-\Delta)/g\), and
+\(b=|\langle z_0,u\rangle|\le\sqrt X\).
+Since \(r>t\), \(m\le2t-r\) implies \(m<t\).
+
+### Trace bound on the same retained corner
+
+Write \(P=\operatorname{diag}(P_4,p_0)\) with \(P_4\) positive
+diagonal, \(H=(W+W^T)/2\), and \(d=H_{00}\). The covariance and
+\(w\perp z_0\) give
+\[
+\langle P_4,H_4\rangle_{\rm F}=\langle P,W\rangle_{\rm F}-p_0d=-p_0d.
+\]
+For a retained unit vector \(x\), let \(a=x^T P_4x\) and
+\(D=\|P_4\|_{\rm F}^2\). Orthogonal projection of \(xx^T\) and
+\(H_4\) off the line spanned by \(P_4\) gives
+\[
+ |x^TH_4x|\le \frac{a|p_0d|}{D}
+    +\sqrt{1-a^2/D}\sqrt{\|H_4\|_{\rm F}^2-|p_0d|^2/D}.
+\]
+Use \(\sqrt{1-R}\le a\le1\), \(4-R\le D\le4\), and the
+completion bound \(J\ge\|H_4\|_{\rm F}\). If \(B_{\rm edge}\)
+bounds \(b_0\), then \(p_0^2\le8B_{\rm edge}^2/7\). With
+\(D_0=\min(1,\Delta/(s-s^2))\) as above, \(d^2\le D_0\).
+The resulting bound on the symmetric operator norm gives
+\[
+ j=\|Wv\|=\|W^Tv\|=\|H_4v\|\le
+ J_{\rm tr}=\min\left(J,\frac{\sqrt{8B_{\rm edge}^2D_0/7}}{4-R}
+                         +\frac{J\sqrt{3+R}}2\right).
+\]
+Use \(J_{\rm tr}\) in the paired Gram remainder and Schur denominator,
+the paired upper bounds on the diagonal and mixed term, and both
+transport estimates. All of these bounds use the same \(v\).
+The fourth-value estimate uses the Frobenius cap \(J\).
+
+### Weighted tail of the two projections
+
+The third squared singular value of \(U\) is at least
+\(a_*=\max(1-r,1+m-2t)\). The neighbor deficit \(r\) is the
+largest of the three deficits outside the bottom pair. Any larger
+deficit would give a second positive-edge neighbor. Also
+\(\|U\|_{\rm F}^2\ge3+m\) and the top two squared singular values
+are at most one, proving the other term of the maximum.
+Let \(x_i=\sigma_i(U)^2\) for \(i\le3\), and let \(l_i,r_i\) be
+the coordinates of \(v\) on the corresponding left and right
+singular vectors. For \(a_*>t\), the tail of the shared diagonal
+identity satisfies
+\[
+ \left|\sum_{i=1}^3\sqrt{x_i}\, l_i r_i\right|
+ \le\frac{\sqrt{a_*}}{a_*-t}
+       \sqrt{(\|Uv\|^2-t)(\|U^Tv\|^2-t)}
+ \le\frac{\sqrt{a_*}}{a_*-t}(D_v-t).
+\]
+Indeed \(\sqrt{x}/(x-t)\) decreases for \(x>t\ge0\), with
+derivative \(-(x+t)/(2\sqrt{x}(x-t)^2)\), so weighted
+Cauchy–Schwarz with weights \(x_i-t\) gives the first inequality.
+The arithmetic–geometric mean inequality gives the second one.
+The same gap \(a_*-t\) bounds the selected projection's squared
+distance by \((d_{\rm hi}-t)/(a_*-t)\). It is the projection of the
+side selected by the whole-pencil transpose, as in the earlier test.
+Use the weighted tail in the shared alignment numerator, with the same
+downward bounds on \(\|P_Rv\|\) and \(\sqrt t\).
+
+### Rotated compression for the fourth singular value
+
+In the skew support write \(K=\kappa L\) with \(L^T=-L\) and
+\(L^2=-I\), and let \(A_S\) be the symmetric compression of \(H\).
+The inherited bounds give \(\kappa^2\ge1-\Delta/2\),
+\(\|H\Pi\|_{\rm F}^2\le\Delta\), and
+\(\sigma_{\min}(A_S+\kappa L)\ge1-\Delta\). Take the two
+opposite-sign eigenvectors of the compression of \(H\) to the
+orthogonal complement in the Schur estimate above. Their signed
+diagonal block \(D_S\) has both magnitudes at least \(h_*\), and
+the off-diagonal block \(F\) from these vectors into the skew
+support has \(\|F\|_{\rm F}^2\le\Delta\).
+
+Let \(\alpha=\operatorname{tr}(A_S)/2\),
+\(A_0=A_S-\alpha I\), and \(O=(\alpha I-\kappa L)/\sqrt{\alpha^2+\kappa^2}\).
+Since \(L A_0\) is symmetric and traceless in dimension two,
+\(O(A_S+\kappa L)\) is symmetric with trace \(2\sqrt{\alpha^2+\kappa^2}\).
+Its determinant is positive by the inherited determinant estimate
+and \(\det O=1\), so it is positive definite with least eigenvalue at
+least \(1-\Delta\). Left multiply the four-dimensional compression
+by \(\operatorname{diag}(O,T)\), with \(T\) the diagonal matrix of
+signs of \(D_S\), choosing either sign at zero. The symmetric part
+has diagonal blocks \(O(A_S+\kappa L)\), \(|D_S|\), and off-diagonal
+block \(G=(OF+FT)/2\). On each column \(f_i\) of \(F\),
+\(\langle Of_i,f_i\rangle=\alpha\|f_i\|^2/\sqrt{\alpha^2+\kappa^2}\).
+The square of the cosine factor is at most \(\Delta/2\) since
+\(\alpha^2\le\Delta/2\) and \(\kappa^2\ge1-\Delta/2\).
+Consequently
+\[
+ \|G\|_{\rm op}^2\le\|G\|_{\rm F}^2
+ \le \tfrac12(1+\sqrt{\Delta/2})\|F\|_{\rm F}^2\le 3\Delta/5 ,
+\]
+using \(\Delta/2\le1/32<1/25\).
+For block norms \(x,y\ge0\) the quadratic form is bounded below by
+\(k_*x^2+h_*y^2-2\sqrt{3\Delta/5}\,xy\), with \(k_*=1-\Delta\).
+The norm of an output bounds the inner product against the unit input
+after the orthogonal left multiplication. Min–max on the four-space
+therefore gives the earlier fourth-value formula with \(12\Delta/5\)
+in place of \(4\Delta\) under the radical whenever the result is
+positive. The replay uses this improvement only when the upper
+endpoint for \(\Delta\) is at most \(1/16\).
+
+### Directed arithmetic and coverage
+
+Let \(N=50000\cdot2^k\), \(k=24\) or \(28\). A grid integer \(a\)
+represents \(a/N\). For nonnegative integer \(n\) and \(d>0\),
+\(\mathrm{ceil\_div}(n,d)=\lceil n/d\rceil\).
+Writing \(j=\operatorname{isqrt}(n\mathbin{//}d)\) gives
+\(dj^2\le n<d(j+1)^2\), so \(\mathrm{above\_root}(n,d)\)
+returns \(j\) if equality holds on the left and \(j+1\) otherwise.
+Integer floor and square root in the lower bounds round toward
+\(-\infty\) and toward zero, respectively.
+
+- The outer lower integer for \(e\) is \(s_l^2\mathbin{//}N\).
+  The threshold numerator in grid units is exactly \(650(N/50000)\).
+  Thus the energy and linear tests use lower \(e,m,\eta\).
+  The two projection quotients decrease in \(e,\eta\) by the
+  derivative tests above and increase in \(H\). The upper \(H\)
+  inputs are \(\min(t_h,2t_h-r_l)\) and \(s_h-\Delta_l\).
+  Use the positive denominator at the lower \(e,\eta\) pair
+  and an upper root, capped by one, for each projection sine.
+- For the trace, the integer border cap \(B\) is the minimum of
+  \(N/8\), the ceiling of \((s_h^2-m_l^2)/(2m_l)\), and, when
+  \(\Delta_h<s_l\), \(\Delta_h+\lceil\Delta_h^2/(2(s_l-\Delta_h))\rceil\).
+  Each available term is an upper bound by monotonicity in the displayed
+  endpoints. Here and in the remaining rounding formulas endpoints
+  with subscripts are in grid units. The retained integer \(R_N\) is the
+  sum of the ceilings of \(s_h^2/N\) and \(8B^2/(7N)\).
+  It satisfies \(R_N/N\le1/16+1/56+2/N<1\).
+  The inherited \(J_N\) is the smaller of the upward square root for
+  \(R\) and the upward square root from concentration. Concentration
+  rounds \(2s\Delta/(1-2s)\) up, rounds \(s-s^2\) down at \(s_l\),
+  and subtracts the upward square root of the upper \(Q\).
+  It divides by the resulting lower endpoint only if positive,
+  rounds the mass up and clips at one. The sharper \(23/15\)
+  weight rounds up and is used only when \(64R_N\le15N\).
+- Put \(S=s_l-\lceil s_l^2/N\rceil\), a lower integer for \(s-s^2\)
+  by monotonicity on \([0,1/4]\). The deleted-diagonal square cap
+  \(D_N\) is \(\min(N,\lceil\Delta_h N/S\rceil)\) for \(S>0\)
+  and \(N\) otherwise by contraction. The integer
+  \(F_N=\mathrm{above\_root}(8B^2D_N,7N)\) bounds \(N|p_0d|\).
+  The trace integer is the smaller of \(J_N\) and
+  \(\lceil F_N N/(4N-R_N)\rceil+
+    \lceil J_N\,\mathrm{above\_root}((3N+R_N)N)/(2N)\rceil\).
+  The first denominator is a positive lower bound in grid units.
+  Both products use nonnegative upper inputs and each quotient rounds up.
+- For the weighted tail, \(A_N=\max(N-r_h,N+m_l-2t_h)\) is a
+  lower bound on \(Na_*\). If \(A_N-t_h>0\), substitute the lower
+  endpoint for \(a_*\) and the upper endpoint for \(t\) in the
+  decreasing-in-\(a_*\), increasing-in-\(t\) ratio. After this
+  substitution, round the root of \(A_N N\) up and the quotient
+  \((d_N-t_l)\mathrm{above\_root}(A_N N)/(A_N-t_h)\) up, where
+  \(d_N\) bounds \(ND_v\) from above. The distance integer is
+  \(\mathrm{above\_root}((d_N-t_l)N^2,A_N-t_h)\), used only if
+  less than \(N\). The square roots of \(N^2-\mathrm{distance}^2\)
+  and \(t_lN\) round down. With their positive product as denominator,
+  the shared alignment quotient has upper numerator
+  \(N^2\) times the sum of the upper diagonal and tail integers, and
+  rounds up. The unshared and unprojected quotients retain their landed
+  directions. The projected \(\mathrm{err}\) and \(\mathrm{mix}\)
+  round up the products of the upward \(\sqrt{t_h}\) with the upward
+  distance and the residual cap respectively.
+- For the rotated fourth value, the Weyl and border estimates supply
+  a lower \(\mu\). The guard \(\mu_N^2>2\Delta_hN\) uses this lower
+  integer and the upper \(\Delta_h\). On that region the Schur
+  expression \(2\sqrt{\mu^2-\Delta}-\mu\) increases in \(\mu\)
+  and decreases in \(\Delta\). Evaluate at these endpoints and
+  round its root down. Use \(N-\Delta_h\) for the skew magnitude.
+  The integer \(\lceil12\Delta_hN/5\rceil\) bounds the new
+  coupling term in squared grid units, and \(4\Delta_hN\) is the
+  earlier coupling term when the rotation guard fails. With the two
+  lower diagonal entries fixed, round the full discriminant root up
+  and the final half difference down. This lowers the smaller
+  eigenvalue of the quadratic form used in the min–max bound.
+  The angular comparison uses an upper \(\sqrt{t_h}\) and upper
+  clipped sine sums, with the same argument \(\theta\) as the
+  inherited fourth-value check.
+- The paired predicate uses the landed rounding for its lower
+  \(c_{\rm lo}\), upper \(q\), minor and transport with the new
+  upper residual. Each mixed remainder uses nonnegative upper
+  inputs. Rounding the square root of \(1-J_{\rm tr}^2\) down
+  and the quotient by it up preserves the lower Schur difference.
+  The terminal comparison uses its lower norm bound and checks the
+  stationarity inequality exactly on the same upper pair used to
+  round the transport right-hand side up.
+
+The outer root is the closed box \([0,1/4]\times[0,1/2]\times[0,1]\).
+The closed inner root for \(\Delta\) is \([0,s_h-m_l]\) in grid units
+after the necessary domain tests. The replay first tries the
+#2825 third-slice cuts numbered 0 through 5. On a remaining
+\(\Delta\) interval with \(t_l>0\) and width at most \(1/512\),
+rule 6 tries the rotated fourth-value angular test. Rule 7 tries
+the trace and weighted-tail paired test on every child of the closed
+\(b\) interval \([0,\overline{\sqrt X}]\). Both children include
+their integer midpoint, so flooring a midpoint leaves no gap.
+Inner limits of eight \(\Delta\) splits and six \(b\) splits along a
+path leave unresolved boxes for outer refinement. Outer grid or split
+limit exhaustion is an error. The accepted leaf count must equal one
+plus the split count. The endpoint replay uses only the single Python
+file and the Python standard library. Its predicates and input constants
+are defined in that file.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --weighted-trace
+python3 -IB experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --weighted-trace --reverse --bits 28
+~~~
+
+The reverse run visits upper outer children first on the finer grid.
+Both runs give 34,613 outer splits and 34,614 leaves with identical
+rule histograms. The cover excludes the entire closed region
+\(\eta\ge13/1000\), including its endpoint. Applying it to a maximizer
+gives \(19\le M<19013/1000\). This improves the #2825 strict upper
+bound by \(3/10000\). The signed-octonion lower witness and scaling in
+the product cap apply as above. The endpoint is a classical
+argument with an integer replay.
+
+## Combined weighted trace and diagonal cover at 19.0128
+
+Set \(\eta_*=640/50000=8/625\). For every \(\eta\ge\eta_*\),
+the scalar reduction above uses \(\eta>0\), and the weighted trace
+identity, projection tail, and rotated compression apply on the
+same necessary domain. The projection quotients use the same
+monotonicity in \(\eta,e\), evaluated with this lower threshold.
+R87 adds two estimates on the same retained unit vector \(v\),
+using \(J_{\rm tr}\) for the common residual and \(J\) for the
+rotated fourth singular value.
+
+### Shared transverse diagonal budget
+
+Let \(b=|z_0^Tu|\), orient \(u\) so that \(c=w^Tu\ge0\), and
+write \(q^2=1-b^2-c^2\). The functional \(z\mapsto v^TA(z)v\)
+has norm at most one and its coefficient on \(z_0\) is at least
+\(\sqrt{1-R}\). Its squared norm on \(z_0^\perp\) is at most \(R\).
+The coefficient on \(w\) has magnitude \(h=|v^TWv|\le j\le J_{\rm tr}\).
+The remaining perpendicular part therefore has squared norm at most
+\(R-h^2\). On a \(b\) interval, set \(K=1-b_{\rm lo}^2\) and use
+the paired Gram lower bound \(c_{\rm lo}\) with \(c\ge c_{\rm lo}\).
+Then \(c^2+q^2\le K\) and Cauchy–Schwarz gives
+\[
+ |v^TUv|\le b_{\rm hi}+ch+q\sqrt{R-h^2}\le b_{\rm hi}+\sqrt{KR}.
+\]
+If \(J_{\rm tr}^2\le R\) and \(J_{\rm tr}^2 K\le c_{\rm lo}^2 R\),
+also use
+\[
+ |v^TUv|\le b_{\rm hi}+c_{\rm lo}J_{\rm tr}
+             +\sqrt{(K-c_{\rm lo}^2)(R-J_{\rm tr}^2)}.
+\]
+The interval is excluded if \(K-c_{\rm lo}^2<0\). For \(K,R>0\)
+and otherwise feasible inputs, replace \(q\) by \(\sqrt{K-c^2}\).
+At fixed \(c\) the resulting transverse bound increases in \(h\)
+up to \(c\sqrt{R/K}\), which is at least \(J_{\rm tr}\).
+At \(h=J_{\rm tr}\) it decreases in \(c\) for
+\(c\ge J_{\rm tr}\sqrt{K/R}\), which includes \(c_{\rm lo}\).
+If \(K=0\) or \(R=0\), the transverse bound is zero, and so is the
+guarded corner term whenever its guards hold. These estimates also
+hold when \(R,J_{\rm tr}\) are replaced with outward upper caps.
+Use their minimum with the earlier diagonal cap in both transport tests.
+
+### Mixed remainder at the trace cap
+
+Before taking uniform caps, the paired Gram argument gives
+\(M_v-cj^2\le b_{\rm hi}j+q_{\rm hi}j\sqrt{R-j^2}\).
+On \(0\le j\le\sqrt{R/2}\), the squared product \(j^2(R-j^2)\)
+increases with \(j^2\). When \(2J_{\rm tr}^2\le R\), the following is
+another upper bound on \(M_v-cj^2\).
+\[
+ T_{\rm new}=b_{\rm hi}J_{\rm tr}
+         +q_{\rm hi}J_{\rm tr}\sqrt{R-J_{\rm tr}^2}.
+\]
+Use the minimum with the preceding remainder caps in the Schur
+estimate for \(D_v\). Both new estimates apply to the same \(v,U,W\).
+
+### Directed arithmetic and coverage
+
+Use the grids and closed bisections of the weighted-only certificate.
+The lower excess in grid units is \(640(N/50000)\). In the following
+integer formulas \(b_l,b_h,c_l\) represent the outward endpoints
+for \(b,c\), \(R_N\) is the retained upper integer, and \(J_N\)
+is the trace residual upper integer. Define
+\[
+ K_2=N^2-b_l^2,\qquad R_2=R_N N,\qquad Q_2=K_2-c_l^2.
+\]
+An interval with \(Q_2<0\) is excluded by the coefficient Gram.
+The Cauchy bound for the transverse diagonal in grid units is
+\(\mathrm{above\_root}(K_2 R_2,N^2)\). When \(J_N^2\le R_2\) and
+\(J_N^2 K_2\le c_l^2 R_2\), take its minimum with
+\[
+ \mathrm{ceil\_div}\!\left(c_l J_N+
+       \mathrm{above\_root}(Q_2(R_2-J_N^2)),\,N\right).
+\]
+Then take the minimum with the earlier transverse cap and add \(b_h\).
+When \(2J_N^2\le R_2\), the extra integer upper bound for the mixed
+remainder is
+\[
+ \mathrm{ceil\_div}(b_h J_N,N)
+ +\mathrm{ceil\_div}\!\left(
+   \mathrm{above\_root}(Q_2)\,
+   \mathrm{ceil\_div}(J_N\,\mathrm{above\_root}(R_2-J_N^2),N),\,N\right).
+\]
+The integer guards compare the exact rational caps represented by the
+grid. All factors in the new upper bounds are nonnegative under their
+guards, and each root and each division in these formulas rounds up.
+The inherited Schur, transport, and angular comparisons keep their
+directed rounding.
+
+The replay tests the inherited exclusions and rotated angle before
+the combined paired Gram cuts. Both endpoints of the root box and
+the two children of each split are included, with depth limits of
+eight for \(\Delta\) and six for \(b\). An unresolved inner interval
+requires outer refinement. Exhausting the outer budget or grid
+resolution with an unresolved box fails the replay.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --combined
+python3 -IB experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --combined --reverse --bits 28
+~~~
+
+Both runs use 43,784 outer splits and exclude all 43,785 leaves
+with identical rule histograms. Exclusion of the entire closed
+region \(\eta\ge8/625\) gives \(p_5(C)<19+8/625=11883/625\).
+Applying this bound to a maximizer gives \(19\le M<11883/625\),
+improving the weighted-only endpoint by \(1/5000\) and the #2825
+endpoint by \(1/2000\). The replay certifies this classical bound.
+
+## Transport by Frobenius projection at 19.0126
+
+Set \(\eta_*=630/50000=63/5000\). The combined cover applies its
+domain cuts, projection quotients, diagonal bound, and Schur bound at
+this lower threshold. The following projection sharpens the mixed term
+of the transport minor. All quantities refer to the same leading SVD
+frame and actual collision slice.
+
+Let \(y\) be a unit vector from either transport, \(y_4\) its retained
+projection, and \(a=|\langle v,y\rangle|\). Write
+\(B=H_4v\), identifying retained vectors with their zero extensions.
+The common-vector relation is \(Wv=W^Tv=B\). For the symmetric matrix
+\(Q=(vy_4^T+y_4v^T)/2\),
+\[
+ \langle y,B\rangle=\langle Q,H_4\rangle_{\rm F},\qquad
+ \|Q\|_{\rm F}^2=(\|y_4\|^2+a^2)/2\le(1+a^2)/2.
+\]
+Let \(D=\|P_4\|_{\rm F}^2\). The retained deficit cap gives
+\(4-R\le D\le4\) and \(\sqrt{1-R}\le\sigma_i(P_4)\le1\).
+In particular \(\|P_4-I\|_{\rm op}\le R\), and hence
+\[
+ (a-R)_+\le|\langle P_4,Q\rangle_{\rm F}|\le a+R .
+\]
+For \(Q_\perp\), the Frobenius projection of \(Q\) off \(P_4\),
+\[
+ \|Q_\perp\|_{\rm F}^2
+ \le (1+a^2)/2-(a-R)_+^2/4
+ \le 1/2+a^2/4+aR/2 .
+\]
+The last step uses \((a-R)_+^2\ge a^2-2aR\).
+The projected part of \(H_4\) has Frobenius norm at most \(J\).
+The parallel part uses \(\langle P_4,H_4\rangle_{\rm F}=-p_0H_{00}\).
+Take \(T\ge |p_0H_{00}|/(4-R)\). Splitting the inner product into
+these two parts and using the common-vector norm bound gives
+\[
+ |\langle y,B\rangle|\le
+ L(\alpha):=\min\{J_{\rm tr},\,
+ T(\alpha+R)+J\sqrt{1/2+\alpha^2/4+\alpha R/2}\},
+ \qquad a\le\alpha<1.
+\]
+The expression inside the minimum is increasing in the nonnegative
+alignment cap \(\alpha\).
+
+For the projected transport write \(U^Ty=\sqrt t(pv+z)\),
+with \(0\le p\le1\) and \(\|z\|\le\delta_U\). Its mixed term is at
+most \(\sqrt t L(\alpha)+\sqrt t\delta_U\|W^Ty\|\).
+For the other choice of \(y\), write \(U^Ty=b_Uv+z\), where
+\(b_U=\|Uv\|\) and \(\|z\|\le\mathrm{err}\). The mixed term is at
+most \(b_U L(\alpha)+\mathrm{err}\|W^Ty\|\).
+Both bounds follow from \(Wv=B\) and Cauchy–Schwarz on the remainder.
+They also hold after transposing the whole pencil since \(P_4,H_4,B\)
+are preserved. The min–max lower bound on \(\|W^Ty\|\) still uses
+\(J_{\rm tr}\).
+
+The threshold integer is \(630(N/50000)\). Use the trace numerator
+\(\tau_N\) from the weighted cover and
+\(T_N=\mathrm{ceil\_div}(\tau_N N,4N-R_N)\).
+For the integer alignment cap \(A_N<N\), round the radical and
+the mixed coefficient up by taking
+\[
+ \begin{aligned}
+ F_N&=\mathrm{above\_root}\!\left(
+ N^2/2+\mathrm{ceil\_div}(A_N^2,4)
+      +\mathrm{ceil\_div}(A_N R_N,2)\right),\\
+ L_N&=\min\{J_{{\rm tr},N},\,
+   \mathrm{ceil\_div}(T_N(A_N+R_N),N)
+   +\mathrm{ceil\_div}(J_N F_N,N)\}.
+ \end{aligned}
+\]
+Here \(J_N\) is the Frobenius cap in grid units before the weighted
+trace reduction, and \(N^2/2\) is an integer. In the two transport
+branches multiply \(L_N\) by the upward \(\sqrt{t_h}\) and the
+upward square root of the Schur cap, respectively, rounding each
+product up. The lower bound on the transported norm, the
+stationarity guard, and the strict exclusion comparison use the
+inherited arithmetic. A transport branch with \(A_N\ge N\) gives
+no exclusion.
+
+The replay uses the same closed outer, \(\Delta\), and \(b\) boxes
+as the combined cover, with shared midpoints and the same depth
+limits. The standalone command uses only the Python standard library.
+The no-flag suite runs the #2825 covers, the weighted and combined
+covers, and this cover.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --cross-frame
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --cross-frame --reverse --bits 28
+~~~
+
+Each grid and outer traversal order gives 42,230 outer splits and
+42,231 excluded leaves with the same rule histogram. The cover
+excludes \(\eta\ge63/5000\), including equality. The
+attained full-class maximum therefore satisfies \(19\le M<95063/5000\),
+an improvement of \(1/5000\) over the combined endpoint. The
+signed-octonion witness gives the lower endpoint. Full-class equality
+at 19 remains open.
 
 ## Earlier exact covers
 

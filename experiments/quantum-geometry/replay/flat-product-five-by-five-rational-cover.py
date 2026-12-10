@@ -1,5 +1,6 @@
-"""Exclude p5 >= 190133/10000 by exact closed-box bisection."""
+"""Exclude p5 >= 95063/5000 by exact closed-box bisection."""
 
+import argparse
 from fractions import Fraction as Q
 from math import isqrt
 
@@ -12,6 +13,9 @@ THIRD_SLICE_ETA = 795 * (GRID // 50000)
 REFINED_ETA = 790 * (GRID // 50000)
 PAIRED_GRAM_ETA = 680 * (GRID // 50000)
 ENDPOINT_ETA = 665 * (GRID // 50000)
+WEIGHTED_TRACE_NUMERATOR = 650
+COMBINED_NUMERATOR = 640
+CROSS_FRAME_NUMERATOR = 630
 
 
 def ceil_div(n, d):
@@ -76,7 +80,19 @@ def transport_excluded(fourth, residual, alignment, err, rt, mix, correlation_lo
     return correlation_lower > rhs
 
 
-def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
+def projected_mixed_cap(alignment, retained, residual, trace_projection):
+    if trace_projection is None or alignment >= GRID:
+        return residual
+    frobenius, trace_ratio = trace_projection
+    # Frobenius projection of sym(v y_ret^T) off P4.
+    factor = above_root(GRID2//2 + ceil_div(alignment*alignment, 4)
+                        + ceil_div(alignment*retained, 2))
+    return min(residual, ceil_div(frobenius*factor, GRID)
+               + ceil_div(trace_ratio*(alignment+retained), GRID))
+
+
+def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi,
+                         *, r_high=None, combined=False, trace_projection=None):
     # The same coefficient Gram controls both sides at the retained vector.
     lhs = isqrt((GRID2-u*u)*(GRID2-v*v)) // GRID
     c_lower = max(0, lhs - above_root(v*v*(u*u-blo*blo), GRID2))
@@ -88,6 +104,12 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
     mixed_remainder = (ceil_div(bhi*residual, GRID)
                        + ceil_div(q*min(ceil_div(retained, 2),
                                         ceil_div(residual*retained_root, GRID)), GRID))
+    # With the trace cap, j*sqrt(R-j^2) increases throughout the allowed range.
+    retained_square = retained*GRID
+    if combined and 2*residual*residual <= retained_square:
+        transverse = ceil_div(residual*above_root(retained_square-residual*residual), GRID)
+        mixed_remainder = min(mixed_remainder, ceil_div(bhi*residual, GRID)
+                              + ceil_div(q*transverse, GRID))
     # Keep the coefficient 1-j^2 in the Schur bound. The corner bound
     # retained <= 1/16 + 1/56 + 2/GRID ensures a positive denominator.
     correlated_remainder = above_root(
@@ -103,10 +125,23 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
     if tl <= 0 or fourth <= 0:
         return False
 
-    diagonal = bhi + min(retained_root, residual + ceil_div(q*retained_root, GRID))
+    diagonal_rest = min(retained_root, residual + ceil_div(q*retained_root, GRID))
+    if combined:
+        # The w component and the remaining diagonal use the same budget.
+        remaining = GRID2 - blo*blo
+        diagonal_rest = min(diagonal_rest, above_root(remaining*retained_square, GRID2))
+        if (residual*residual <= retained_square
+                and residual*residual*remaining <= c_lower*c_lower*retained_square):
+            corner_root = above_root(q_square*(retained_square-residual*residual))
+            corner = ceil_div(c_lower*residual + corner_root, GRID)
+            diagonal_rest = min(diagonal_rest, corner)
+    diagonal = bhi + diagonal_rest
     sqrt_t_low = isqrt(tl*GRID)
     rt = above_root((GRID-tl)*GRID)
-    singular_gap = GRID + m - 3*th
+    top_floor = GRID + m - 2*th
+    if r_high is not None:
+        top_floor = max(top_floor, GRID-r_high)
+    singular_gap = top_floor - th
     if singular_gap > 0:
         distance = above_root((upper_square-tl)*GRID2, singular_gap)
         if distance < GRID:
@@ -120,35 +155,43 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi):
             # (upper_square - tl) / singular_gap by AM-GM on both norms.
             projection_cosine = isqrt(GRID2 - distance*distance)
             if projection_cosine > 0:
-                product = ceil_div((upper_square-tl)*GRID, singular_gap)
+                # The weighted tail uses sqrt(a)/(a-t), decreasing in a>t.
+                tail_root = GRID if r_high is None else above_root(top_floor*GRID)
+                product = ceil_div((upper_square-tl)*tail_root, singular_gap)
                 shared_alignment = ceil_div(
                     (diagonal+product)*GRID2, projection_cosine*sqrt_t_low)
                 alignment = min(alignment, shared_alignment)
             err = ceil_div(sqrt_t_high*distance, GRID)
-            mix = ceil_div(sqrt_t_high*residual, GRID)
+            mixed_cap = projected_mixed_cap(alignment, retained, residual, trace_projection)
+            mix = ceil_div(sqrt_t_high*mixed_cap, GRID)
             if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
                 return True
 
     alignment = ceil_div(diagonal*GRID, sqrt_t_low)
     err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
-    mix = ceil_div(above_root(upper_square*GRID)*residual, GRID)
+    mixed_cap = projected_mixed_cap(alignment, retained, residual, trace_projection)
+    mix = ceil_div(above_root(upper_square*GRID)*mixed_cap, GRID)
     return transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower)
 
 
-def cover_beta(tl, th, m, retained, residual, u, v, fourth):
+def cover_beta(tl, th, m, retained, residual, u, v, fourth, *,
+               r_high=None, combined=False, trace_projection=None):
     pending = [(0, u, 0)]
+    max_depth = 4 if r_high is None else 6
     while pending:
         lo, hi, depth = pending.pop()
-        if paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, lo, hi):
+        if paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, lo, hi,
+                                r_high=r_high, combined=combined, trace_projection=trace_projection):
             continue
-        if depth == 4 or hi-lo < 2:
+        if depth == max_depth or hi-lo < 2:
             return False
         mid = (lo+hi) // 2
         pending.extend(((mid, hi, depth+1), (lo, mid, depth+1)))
     return True
 
 
-def fourth_singular_lower(sl, dh, star_cap, retained, retained_root, residual, refined, paired):
+def fourth_singular_lower(sl, dh, star_cap, retained, retained_root, residual, refined, paired,
+                          *, rotated=False):
     if star_cap <= 0:
         return None
     deleted_square = min(GRID, ceil_div(dh*GRID, star_cap))
@@ -178,10 +221,14 @@ def fourth_singular_lower(sl, dh, star_cap, retained, retained_root, residual, r
         symmetric = 2*isqrt(mu*mu-dh*GRID) - mu
     else:
         symmetric = mu - loss
-    return (skew+symmetric - above_root((skew-symmetric)**2 + 4*dh*GRID)) // 2
+    coupling_square = 4*dh*GRID
+    if rotated and 16*dh <= GRID:
+        coupling_square = ceil_div(12*dh*GRID, 5)
+    return (skew+symmetric - above_root((skew-symmetric)**2 + coupling_square)) // 2
 
 
-def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False, paired=False):
+def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *,
+                    refined=False, paired=False, r_high=None, combined=False, cross_frame=False):
     # All endpoints are in grid units. Here u bounds sqrt(X) and v bounds sqrt(V_*).
     border = GRID // 8
     if dh < sl:
@@ -254,18 +301,38 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False, paired=
                 return 4
 
     if paired and tl > 0 and dh-dl <= GRID//512:
-        if cover_beta(tl, th, m, retained, residual, u, v, fourth or 0):
+        if r_high is None:
+            if cover_beta(tl, th, m, retained, residual, u, v, fourth or 0):
+                return 6
+            return None
+        fourth = fourth_singular_lower(sl, dh, star_cap, retained, retained_root,
+                                      residual, refined, paired, rotated=True) or 0
+        if fourth > clipped_sum_sine(above_root(th*GRID), theta):
             return 6
+        # The trace improves the common-vector norm. The fourth-value
+        # estimate above still uses the Frobenius bound on the corner.
+        deleted_square = min(GRID, ceil_div(dh*GRID, star_cap)) if star_cap > 0 else GRID
+        trace = above_root(8*border*border*deleted_square, 7*GRID)
+        frobenius = residual
+        trace_ratio = ceil_div(trace*GRID, 4*GRID-retained)
+        residual = min(frobenius, trace_ratio
+                       + ceil_div(frobenius*above_root((3*GRID+retained)*GRID), 2*GRID))
+        trace_projection = (frobenius, trace_ratio) if cross_frame else None
+        if cover_beta(tl, th, m, retained, residual, u, v, fourth,
+                      r_high=r_high, combined=combined, trace_projection=trace_projection):
+            return 7
     return None
 
 
-def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False, paired=False):
+def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
+                refined=False, paired=False, r_high=None, combined=False, cross_frame=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     while pending:
         lo, hi, depth = pending.pop()
         reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi,
-                                 refined=refined, paired=paired)
+                                 refined=refined, paired=paired, r_high=r_high,
+                                 combined=combined, cross_frame=cross_frame)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -276,7 +343,9 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False, paired
     return 2 + mask
 
 
-def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=False, paired=False):
+def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
+              refined=False, paired=False, weighted_trace=False, combined=False,
+              cross_frame=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -290,7 +359,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=Fal
     u = min(GRID, above_root((q_hi-m)*GRID2, gap))
     if inner_depth is not None:
         return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth,
-                           refined=refined, paired=paired)
+                           refined=refined, paired=paired, r_high=rh if weighted_trace else None,
+                           combined=combined, cross_frame=cross_frame)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -333,21 +403,28 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=Fal
     return None
 
 
-def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None, refined=False, paired=False):
+def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
+          refined=False, paired=False, weighted_trace=False, combined=False,
+          cross_frame=False, reverse=False):
     assert not paired or (refined and inner_depth is not None)
+    assert not weighted_trace or paired
+    assert not combined or weighted_trace
+    assert not cross_frame or combined
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
     else:
         assert 0 <= eta < GRID // 16 and 0 <= inner_depth <= 20 and split_limit > 0
-        count = 2 + (1 << (7 if paired else 6))
+        count = 2 + (1 << (6 + paired + weighted_trace))
     pending = [(0, GRID // 4, 0, GRID // 2, 0, GRID)]
     leaves = [0] * count
     splits = 0
     while pending:
         box = pending.pop()
         reason = exclusion(box, eta, concentration=concentration,
-                           inner_depth=inner_depth, refined=refined, paired=paired)
+                           inner_depth=inner_depth, refined=refined, paired=paired,
+                           weighted_trace=weighted_trace, combined=combined,
+                           cross_frame=cross_frame)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -362,8 +439,9 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
         if splits >= split_limit:
             raise RuntimeError(f"split limit reached at {box}")
         mid = (lo + hi) // 2
-        pending.append(box[:axis] + (mid, hi) + box[axis + 2:])
-        pending.append(box[:axis] + (lo, mid) + box[axis + 2:])
+        high_child = box[:axis] + (mid, hi) + box[axis + 2:]
+        low_child = box[:axis] + (lo, mid) + box[axis + 2:]
+        pending.extend((low_child, high_child) if reverse else (high_child, low_child))
         splits += 1
 
     if sum(leaves) != splits + 1:
@@ -440,9 +518,7 @@ def check_regressions():
     print("PASS scalar survivor excluded by same-frame fourth-singular-value minor")
 
 
-if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run with Python assertions enabled.")
+def check_landed_covers():
     check_guard_constants()
     check_regressions()
     linear, energy, angular, minor, splits = cover(eta=PREVIOUS_ETA, concentration=False)
@@ -481,3 +557,52 @@ if __name__ == "__main__":
     assert splits == 57021 and sum(counts) == 57022
     assert sum(n for i, n in nonzero.items() if i >= 66) == 23992
     print(f"PASS eta >= 665/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
+
+
+def check_weighted_cover(limit, numerator, *, reverse=False):
+    eta = numerator * (GRID // 50000)
+    *counts, splits = cover(limit, eta=eta, inner_depth=8, refined=True, paired=True,
+                            weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
+                            cross_frame=numerator == CROSS_FRAME_NUMERATOR, reverse=reverse)
+    leaves = sum(counts)
+    histogram = [(i, n) for i, n in enumerate(counts) if n]
+    excess = Q(eta, GRID)
+    print(f"PASS p5 < {19 + excess}: eta={excess} grid={GRID} reverse={reverse} "
+          f"splits={splits} leaves={leaves}")
+    print(histogram)
+
+
+def main():
+    global GRID, GRID2
+    if not __debug__:
+        raise SystemExit("Run with Python assertions enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--cross-frame", action="store_true", help="run only the 95063/5000 cover")
+    modes.add_argument("--combined", action="store_true", help="run only the 11883/625 cover")
+    modes.add_argument("--weighted-trace", action="store_true", help="run only the 19.013 cover")
+    parser.add_argument("--reverse", action="store_true", help="visit upper outer children first")
+    parser.add_argument("--bits", type=int, choices=(24, 28), default=24)
+    parser.add_argument("--limit", type=int, default=500_000, help="outer split limit per cover")
+    args = parser.parse_args()
+    if args.limit <= 0:
+        parser.error("--limit must be positive")
+    if args.cross_frame:
+        numerators = (CROSS_FRAME_NUMERATOR,)
+    elif args.combined:
+        numerators = (COMBINED_NUMERATOR,)
+    elif args.weighted_trace:
+        numerators = (WEIGHTED_TRACE_NUMERATOR,)
+    else:
+        if args.reverse or args.bits != 24 or args.limit != 500_000:
+            parser.error("replay options require --cross-frame, --combined, or --weighted-trace")
+        check_landed_covers()
+        numerators = (WEIGHTED_TRACE_NUMERATOR, COMBINED_NUMERATOR, CROSS_FRAME_NUMERATOR)
+    GRID = 50000 << args.bits
+    GRID2 = GRID**2
+    for numerator in numerators:
+        check_weighted_cover(args.limit, numerator, reverse=args.reverse)
+
+
+if __name__ == "__main__":
+    main()
