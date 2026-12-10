@@ -767,6 +767,7 @@ def verify_five_by_five():
 
         if n == 5:
             verify_five_by_five_partial_transpose(blocks, row_energies)
+            verify_five_by_five_separable_endpoint(blocks, factor[0])
             rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
             frame = (
                 *(row + (0, 0, 0) for row in rotation),
@@ -808,6 +809,47 @@ def verify_five_by_five_partial_transpose(blocks, row_energies):
     assert endpoint_negativity == Fraction(9, 25)
     print(f"  positive partial transpose for t <= {ppt_limit}, "
           f"endpoint negativity={endpoint_negativity}")
+
+
+def verify_five_by_five_separable_endpoint(blocks, scalar_row):
+    cells = tuple(product(range(5), repeat=2))
+    signs = tuple(scalar_row[5*i+i] for i in range(5))
+    assert all(abs(sign) == 1 for sign in signs)
+    aligned = tuple(tuple(signs[i] * signs[k] * blocks[i][k][j][l]
+                          for k, l in cells) for i, j in cells)
+    planes = tuple(combinations(range(5), 2))
+    projectors = {
+        plane: tuple(tuple(int(i == k and i in plane) for k in range(5)) for i in range(5))
+        for plane in planes
+    }
+    skew = {
+        (a, b): tuple(tuple(int((i, k) == (a, b)) - int((i, k) == (b, a))
+                            for k in range(5)) for i in range(5))
+        for a, b in planes
+    }
+
+    # Each summand is four times an equally weighted pair of complex product
+    # projectors. Opposite imaginary signs cancel the mixed imaginary terms.
+    contribution = tuple((0,) * 25 for _ in cells)
+    count = 0
+    for p, q in product(planes, repeat=2):
+        signed_coefficient = aligned[5*p[0]+q[0]][5*p[1]+q[1]]
+        if not signed_coefficient:
+            continue
+        assert abs(signed_coefficient) == 1
+        contribution = add(contribution, add(tensor(projectors[p], projectors[q]),
+                                               scale(signed_coefficient, tensor(skew[p], skew[q]))))
+        count += 1
+
+    # Four times the raw Gram at t=1/4 is 3I+C. The residual must be a
+    # nonnegative diagonal, which is a mixture of the coordinate products.
+    target = tuple(tuple(3 * int(i == j) + aligned[i][j] for j in range(25)) for i in range(25))
+    residual = add(target, scale(-1, contribution))
+    assert all(residual[i][j] == 0 for i, j in product(range(25), repeat=2) if i != j)
+    assert all(entry >= 0 for entry in diagonal(residual))
+    assert count == 16 and trace(residual) == 36
+    print(f"  separable endpoint verified by {2*count} complex products "
+          f"and {sum(entry > 0 for entry in diagonal(residual))} coordinate products")
 
 
 def verify_signed_five_by_five():
