@@ -616,6 +616,8 @@ Restrict each input to the first five Cayley–Dickson basis vectors. The output
 
 From one copy of this witness, two fixed local complex filters give a two-qubit singlet with joint success probability $4/25$. The sharp aggregate probability is $16/25$ over finite fixed local instruments, attained with two success outcomes per side and local corrections. [Proof and exact replay](flat-product-fixed-herald-singlet.md)
 
+A complete separable instrument attains $513/800$ on the same input. Six product-vector averages and a nonnegative diagonal give its exact failure completion. [Separable construction and limits](flat-product-separable-herald.md)
+
 For the same five-by-five witness, the replay checks all 625 entries of the partial transpose identity `C^Γ = 2I − C`. Consider the trace-one mixture $\rho_t=((1-t)I+tC)/25$ for $0\le t\le1$. Its partially transposed eigenvalues are $(1+t(1-\lambda))/25$, where $\lambda$ runs over the raw Gram spectrum. The largest raw eigenvalue is 5, so the partial transpose is positive semidefinite exactly for $t\le1/4$. The negativity, defined as the sum of the absolute values of the negative eigenvalues, is $(\max(4t-1,0)+3\max(3t-1,0))/25$. It reaches $9/25$ at the octonion endpoint. The real product readouts remain flat on the entire segment.
 
 For the full real product-flat class, two additional eigenvalue-prefix bounds give the normalized negativity upper bound $(401+60\sqrt2)/1250$. The octonion endpoint attains $9/25$. [Proof and exact arithmetic replay](flat-gram-negativity.md)
