@@ -1,0 +1,108 @@
+
+private theorem all_mode_enclosures (v : ℕ) (hv : v < 61) :
+    (((((modeBounds v).termReLo : ℝ) ≤ ((2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ∧ ((2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ≤ (modeBounds v).termReHi) ∧ (((modeBounds v).termImLo : ℝ) ≤ ((2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ∧ ((2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ≤ (modeBounds v).termImHi)) ∧
+      ((((modeBounds v).derivReLo : ℝ) ≤ (-(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ∧ (-(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ≤ (modeBounds v).derivReHi) ∧ (((modeBounds v).derivImLo : ℝ) ≤ (-(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ∧ (-(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ≤ (modeBounds v).derivImHi))) := by
+  interval_cases v
+@dispatcher@
+
+private theorem generated_term_sum_re_bounds :
+    (∑ v ∈ Finset.range 61, ((modeBounds v).termReLo : ℝ)) ≤ (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ∧
+      (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ≤ ∑ v ∈ Finset.range 61, ((modeBounds v).termReHi : ℝ) := by
+  apply sum_re_le_of_bounds
+  intro v hv
+  exact (all_mode_enclosures v (by simpa using hv)).1.1
+
+private theorem generated_term_sum_im_bounds :
+    (∑ v ∈ Finset.range 61, ((modeBounds v).termImLo : ℝ)) ≤ (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ∧
+      (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ≤ ∑ v ∈ Finset.range 61, ((modeBounds v).termImHi : ℝ) := by
+  apply sum_im_le_of_bounds
+  intro v hv
+  exact (all_mode_enclosures v (by simpa using hv)).1.2
+
+private theorem generated_deriv_sum_re_bounds :
+    (∑ v ∈ Finset.range 61, ((modeBounds v).derivReLo : ℝ)) ≤ (∑ v ∈ Finset.range 61, -(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ∧
+      (∑ v ∈ Finset.range 61, -(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ≤ ∑ v ∈ Finset.range 61, ((modeBounds v).derivReHi : ℝ) := by
+  apply sum_re_le_of_bounds
+  intro v hv
+  exact (all_mode_enclosures v (by simpa using hv)).2.1
+
+set_option maxHeartbeats 1000000 in
+-- Exact normalization expands all 61 generated lower endpoints.
+private theorem center_re_lower : @term_re_lo_sum@ ≤ (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re := by
+  calc
+    @term_re_lo_sum@ = ∑ v ∈ Finset.range 61, ((modeBounds v).termReLo : ℝ) := by norm_num [modeBounds, Finset.sum_range_succ]
+    _ ≤ _ := generated_term_sum_re_bounds.1
+
+set_option maxHeartbeats 1000000 in
+-- Exact normalization expands all 61 generated upper endpoints.
+private theorem center_re_upper : (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re ≤ @term_re_hi_sum@ := by
+  calc
+    _ ≤ ∑ v ∈ Finset.range 61, ((modeBounds v).termReHi : ℝ) := generated_term_sum_re_bounds.2
+    _ = @term_re_hi_sum@ := by norm_num [modeBounds, Finset.sum_range_succ]
+
+set_option maxHeartbeats 1000000 in
+-- Exact normalization expands all 61 generated lower endpoints.
+private theorem center_im_lower : @term_im_lo_sum@ ≤ (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im := by
+  calc
+    @term_im_lo_sum@ = ∑ v ∈ Finset.range 61, ((modeBounds v).termImLo : ℝ) := by norm_num [modeBounds, Finset.sum_range_succ]
+    _ ≤ _ := generated_term_sum_im_bounds.1
+
+set_option maxHeartbeats 1000000 in
+-- Exact normalization expands all 61 generated upper endpoints.
+private theorem center_im_upper : (∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im ≤ @term_im_hi_sum@ := by
+  calc
+    _ ≤ ∑ v ∈ Finset.range 61, ((modeBounds v).termImHi : ℝ) := generated_term_sum_im_bounds.2
+    _ = @term_im_hi_sum@ := by norm_num [modeBounds, Finset.sum_range_succ]
+
+private theorem local_term_hasDerivAt (s : ℂ) (v : ℕ) :
+    HasDerivAt (fun z : ℂ => (2 : ℂ) ^ (-z * (o5Beta v : ℂ)))
+      ((2 : ℂ) ^ (-s * (o5Beta v : ℂ)) * Complex.log 2 * (-(o5Beta v : ℂ))) s := by
+  have he : HasDerivAt (fun z : ℂ => -z * (o5Beta v : ℂ))
+      (-(o5Beta v : ℂ)) s := by
+    simpa [id] using (hasDerivAt_id s).neg.mul_const (o5Beta v : ℂ)
+  simpa only [mul_assoc] using he.const_cpow (c := (2 : ℂ))
+    (Or.inl (by norm_num))
+
+private theorem deriv_g_eq_sum : deriv (g 60) c = ∑ v ∈ Finset.range 61, -(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ)) := by
+  unfold g
+  calc
+    deriv (fun s => ∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-s * (o5Beta v : ℂ))) c =
+        ∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ)) * Complex.log 2 * (-(o5Beta v : ℂ)) :=
+      (HasDerivAt.fun_sum fun v _ => local_term_hasDerivAt c v).deriv
+    _ = ∑ v ∈ Finset.range 61, -(o5Beta v : ℂ) * (Real.log 2 : ℂ) * (2 : ℂ) ^ (-c * (o5Beta v : ℂ)) := by
+      apply Finset.sum_congr rfl
+      intro v hv
+      rw [show Complex.log (2 : ℂ) = (Real.log 2 : ℂ) from (Complex.ofReal_log (by norm_num)).symm]
+      ring
+
+/-- The generated coordinate assembly certifies the center norm. -/
+theorem g60_center_norm_lt : ‖g 60 c‖ < 4 / 10 ^ 10 := by
+  change ‖∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))‖ < 4 / 10 ^ 10
+  have hre : |(∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).re| ≤ @re_abs@ := by
+    rw [abs_le]
+    constructor <;> linarith [center_re_lower, center_re_upper]
+  have him : |(∑ v ∈ Finset.range 61, (2 : ℂ) ^ (-c * (o5Beta v : ℂ))).im| ≤ @im_abs@ := by
+    rw [abs_le]
+    constructor <;> linarith [center_im_lower, center_im_upper]
+  exact (norm_le_of_re_im_bounds hre him).trans_lt (by norm_num)
+
+set_option maxHeartbeats 1000000 in
+-- Exact normalization expands all 61 generated derivative lower endpoints.
+/-- The 61-entry exact derivative sum exceeds the advertised `1.87` margin. -/
+theorem g60_center_deriv_re_gt : 187 / 100 < (deriv (g 60) c).re := by
+  rw [deriv_g_eq_sum]
+  calc
+    (187 / 100 : ℝ) < @deriv_re_lo_sum@ := by norm_num
+    _ = ∑ v ∈ Finset.range 61, ((modeBounds v).derivReLo : ℝ) := by norm_num [modeBounds, Finset.sum_range_succ]
+    _ ≤ _ := generated_deriv_sum_re_bounds.1
+
+/-- Bind-only closure: the `p = 2` golden local factor has a zero near `c`. -/
+theorem germLocalFactor_two_has_zero_near_candidate :
+    ∃ z ∈ Metric.ball c (1 / 10 ^ 8), germLocalFactor z 2 = 0 :=
+  germ_zero_of_center_jet g60_center_norm_lt g60_center_deriv_re_gt g60_curvature_le
+
+#print axioms g60_center_norm_lt
+#print axioms g60_center_deriv_re_gt
+#print axioms germLocalFactor_two_has_zero_near_candidate
+
+end D5.S3.Analytic.GermWindow.GermZeroCertificate
