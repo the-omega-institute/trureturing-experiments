@@ -211,7 +211,7 @@ At \(\gamma=7/2\), the scalar maximum of \(\gamma m_k-W_{kk}^2\) is
 \]
 It is attained at \(g=\min(\gamma,a+b)\). The partial derivatives on the
 two sides of \(a+b=\gamma\) agree at the boundary, are at least \(1/4\),
-and are increasing in their respective variables. Padding sums to \(9\)
+and are nondecreasing in their respective variables. Padding sums to \(9\)
 and \(13\) and maximizing at the two vertex pairings therefore gives
 \(\sum_k H(a_k,b_k)\le K=223/4\).
 
@@ -240,8 +240,11 @@ The overall padding is at most \(4P\). In the three remaining indices
 \(J\), the deficits \(d^A_k=2-a_k,\ d^B_k=3-b_k\) thus sum to at most
 \(s+2t+4P\le4\eta\). On those padding paths \(a\ge3/2\), \(b\ge5/2\),
 \(a+b\ge9/2\), and the respective partials of \(H\) are at least \(1,2\).
-In particular \(L=\sum_{k\in J}(d^A_k/2+d^B_k)\le2\eta\). Also
-\(e_k=r_k^2\) on \(J\), where \(r_k=(g_k-\gamma)/2\).
+Let \(P_J\) be the part of the padding cost on \(J\). Each unit
+of padding there costs at least twice its weight in
+\(L=\sum_{k\in J}(d^A_k/2+d^B_k)\). Thus
+\(L\le s/2+2t+P_J/2\le2\eta\).
+Also \(e_k=r_k^2\) on \(J\), where \(r_k=(g_k-\gamma)/2\).
 
 For each \(k\in J\) take a local upper unit eigenvector with real
 coordinates \(c_k,h_k\), and compress \(C\) to the orthonormal triple
@@ -254,11 +257,15 @@ coordinates \(c_k,h_k\), and compress \(C\) to the orthonormal triple
 Here \(D\) compresses \(\operatorname{diag}(2I-A,3I-B)\), and \(N\)
 has zero diagonal and entries \(c_k h_lW_{kl}+h_k c_lW_{lk}\) off it.
 For \(0\preceq E\preceq I\) the two terms involving \(D\) contribute
-at least \(-L\) to \(\operatorname{tr}(EM)\). Indeed \(D\succeq0\),
-\(D_{kk}=c_k^2d^A_k+h_k^2d^B_k\), and \(c_k^2<1/2\) because \(b_k>a_k\).
+at least \(-L\) to \(\operatorname{tr}(EM)\). Put
+\(q_k=(d^A_k+d^B_k)/2\). Since \(D\succeq0\) and \(0\le E_{kk}\le1\),
+their trace contribution is bounded below by
+\(-\sum_k[D_{kk}+(q_k-D_{kk})_+]=-\sum_k\max(D_{kk},q_k)\).
+Both \(q_k\) and \(D_{kk}=c_k^2d^A_k+h_k^2d^B_k\) are at most
+\(d^A_k/2+d^B_k\), using \(c_k^2<1/2\) since \(b_k>a_k\).
 
 Take \(E\) to be the bottom-two spectral projector of \(M\).
-Interlacing gives \(\operatorname{tr}(EM)\le8\). Write \(u\) for the
+Interlacing bounds both of these eigenvalues by \(\lambda_2(C)\le4\). Write \(u\) for the
 vector of \(r_k\) and ordered off-diagonal \(W_{kl}\) on \(J\), and \(z\)
 for the corresponding coefficients \(E_{kk}\) and \(2E_{kl}c_kh_l\).
 Then \(\|u\|^2\le\Delta-\eta\). The off-diagonal coefficient pair has
@@ -278,7 +285,10 @@ distinct. Equality in the coefficient estimate makes \(E\) diagonal
 with two ones, and equality in the square gives \(u=-z/4\).
 The two selected gaps on \(J\) are 3 and the third is \(7/2\).
 The other two pairs have gaps \(7/2\) and 3 by scalar maximization.
-The entire off-diagonal energy of \(W\) vanishes. In both frames the four
+Equality in \(\|u\|^2\le\Delta-\eta\) makes every residual term outside
+\(u\) vanish, including the leading trace slack and the off-diagonal
+entries of \(W\) outside \(J	imes J\). The entries inside \(J	imes J\)
+vanish off the diagonal by \(u=-z/4\). In both frames the four
 directions at the scalar cap are eigenvectors of their diagonal block,
 so the paired compression separates into two-by-two blocks.
 It has leading roots \(17/4,4,4,15/4,3\). The leading trace slack vanishes
@@ -290,8 +300,13 @@ with uncoupled diagonal entries of spectra \(1,0,0,0,0\) and
 \(33/16,45/16,2,2,2\). For real exact flatness, the known squared-trace
 bound at \(\lambda_1=17/4\) gives \(\lambda_5\le59/20<3\).
 It excludes all contacts. The replay verifies the rational constants
-and the relaxed example. The exact-flat minimum at \(p_5=19\) remains
-open.
+and the relaxed example. In that example, add \(h\) to the first two
+gaps at the distinct low coordinates, with \(|h|\le1/4\). The remaining
+roots preserve positivity and \(\lambda_2=4\). This gives
+\(p_5=19+h\) and \(Q_5=87/8+(7/2)h+h^2/2\). Taking arbitrarily small
+positive and negative \(h\) shows that \(7/2\) is the unique slope of
+an affine lower bound through this contact. The exact-flat minimum at
+\(p_5=19\) remains open.
 
 ### A witness outside the product-involution class
 

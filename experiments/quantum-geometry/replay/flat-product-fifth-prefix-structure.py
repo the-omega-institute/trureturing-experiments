@@ -218,7 +218,7 @@ def check_second_eigenvalue_budget():
     assert sum(r*r for r in spectrum) == 57 + 2*sum(squares) == Q(315, 4)
     assert multiplier*sum(spectrum[:5]) - sum(squares) == support_constant
     assert 7 - (4+Q(1, 2))**2/5 == Q(59, 20) < spectrum[4]
-    # Signed perturbations establish the necessity of the new supporting slope.
+    # Check both endpoints of the continuous relaxed perturbation in the article.
     for h in (Q(-1, 4), Q(1, 4)):
         trial_gaps = (multiplier+h, multiplier+h, Q(3), Q(3), Q(3))
         trial_upper = sorted(((a+b+g)/2 for (a, b), g in
