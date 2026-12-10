@@ -96,6 +96,7 @@ def asymmetric_witness(anchor):
     coupling = sum(matrix[D*i + j][D*k + ell]**2
                    for i, j, k, ell in product((3, 4), range(D), (0, 1, 2), range(D)))
     assert Q(329, 50) < coupling < Q(659, 100) < Q(36, 5)
+    assert 19 + Q(4, 13) * (coupling - Q(173, 16)) < Q(1771, 100)
     diagonal_sign = [(1 if TABLE[i][i] > 0 else -1) if i == j else 0 for i, j in CELLS]
     assert sum(diagonal_sign[a] * matrix[a][b] * diagonal_sign[b]
                for a, b in product(range(N), repeat=2)) > 2 * sum(x*x for x in diagonal_sign)
@@ -126,9 +127,40 @@ def asymmetric_witness(anchor):
     print("PASS exact-flat NPT witness, coupling in (329/50,659/100), modular ranks (5,5,24)")
 
 
+def check_stronger_budget():
+    multiplier = Q(13, 4)
+    distinct = ((1, 3), (2, 3), (2, 3), (2, 3), (2, 1))
+    coincident = ((1, 1), (2, 3), (2, 3), (2, 3), (2, 3))
+    penalties = []
+    for pairing in (distinct, coincident):
+        upper, lower, squares = [], [], []
+        for a, b in pairing:
+            gap = min(Q(a+b), max(abs(a-b), multiplier))
+            cross_square = (gap**2 - (a-b)**2) / 4
+            assert 0 <= cross_square <= a*b
+            upper.append((a+b+gap)/2)
+            lower.append((a+b-gap)/2)
+            squares.append(cross_square)
+        assert min(upper) >= max(lower)
+        penalties.append(multiplier * sum(upper) - sum(squares))
+        if pairing == distinct:
+            assert sum(upper) == 19
+            assert sorted(upper, reverse=True)[1] == Q(33, 8) > 4
+            assert sum(squares) == Q(173, 16)
+            # The remaining A and B eigenvalues are 1 and (1,1), then zeros.
+            assert sum(a for a, _ in pairing) + 1 == 10
+            assert sum(b for _, b in pairing) + 2 == 15
+            assert sum(b*b for _, b in pairing) + 2 == 39
+    distinct_value, coincident_value = penalties
+    assert distinct_value == Q(815, 16) > coincident_value
+    assert 19 * multiplier - distinct_value == Q(173, 16)
+    print("PASS paired 2-by-2 PSD relaxation at p5=19 and Q5=173/16")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     check_table()
     asymmetric_witness(canonical_gram())
+    check_stronger_budget()
     print("PASS conditional budget table and signed octonion attainment at 19")
