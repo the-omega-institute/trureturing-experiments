@@ -881,7 +881,7 @@ def refined_traded_width_endpoint(width_denominator):
     return traded_leakage_endpoint(d, h)
 
 
-def traded_leakage_endpoint(d, h):
+def traded_leakage_endpoint(d, h, *, leakage_scale=Q(1)):
     D = 6*d
     # The low-k triangle and derivative bounds hold on the entire interval.
     assert 0 < h < d
@@ -889,7 +889,9 @@ def traded_leakage_endpoint(d, h):
     assert 1-d > Q(4, 5)**2 and 1-D > Q(4, 5)**2
     assert (1-d)*(1-D) > Q(4, 5)**2
     assert (4+D)/(2*Q(4, 5)) < 3
-    w_bar = upper_root(2*(d-h))
+    assert leakage_scale >= 1
+    w_bar = upper_root(2*(d-h)/leakage_scale)
+    assert leakage_scale*w_bar <= Q(8, 25)
     k0 = upper_root(1-d) - Q(1, 10**12) - w_bar
     assert k0 > w_bar > 0
     eta = 1/Q(8, 25) - 5/(4*Q(4, 5))
@@ -1001,6 +1003,115 @@ def check_conditioned_traded_width():
     print("PASS exact sufficient width 1/12769 for strict raw PPT purity below 49.")
 
 
+def joint_traded_deficit_cap(F, s):
+    z = s*s
+    target = 24-F
+    assert 0 < F < 1 and 1 < z < Q(8, 5)
+
+    grid_unit = Q(1, 10**12)
+
+    def centered_cap(rank):
+        return upper_root(Q(rank*(25-rank), 25)*F)
+
+    cap1, cap11, cap12, cap18, cap23 = map(centered_cap, (1, 11, 12, 18, 23))
+    mass11, mass12 = 11+cap11, 12+cap12
+    negative_energy = 12+2*cap12+F
+    assert 2*s*mass11 < target
+    assert target/(2*s)-mass11 > s/2
+    assert negative_energy+s/2*(mass12+mass11) < target
+    assert negative_energy+3*s/2*mass12-13*z/2 < target
+    assert cap18 < 7
+
+    # The grid splits at zero and its clipped intervals cover [-cap1, cap1].
+    step = Q(1, 10000)
+    count = cap1 // step + 1
+    critical = upper_root(Q(18, 175)*F)
+    U = s/2
+    for _ in range(4):
+        # b lower-bounds a_i/s on all 24 large eigendirections.
+        b = upper_root((1-2*cap23-2*F-U*U)/z)-grid_unit
+        L = 1-cap1+s*b
+        assert 0 < b < 1 and z*b*b <= 1-2*cap23-2*F-U*U
+        assert L > 0
+        R = (1-b)*(24+(U*U-target)/z)/(1+b)
+        c = 25*L/(24*s)
+        assert R >= 0 and c*U < 2
+        max_tail = Q(0)
+        max_joint = None
+        for i in range(-count, count):
+            a = max(-cap1, i*step)
+            end = min(cap1, (i+1)*step)
+            assert a <= end and (end <= 0 or a >= 0)
+            residual = F-Q(25, 24)*min(a*a, end*end)
+            if residual < 0:
+                continue
+            slope = L-c*a
+            assert slope > 2*U
+            numerator = 2*F-2*a+L*upper_root(residual*R)
+            if numerator < 0:
+                continue
+            discriminant = slope*slope-4*numerator
+            assert discriminant > 0
+            lower_radical = upper_root(discriminant)-grid_unit
+            assert lower_radical >= 0
+            tail = min(U, 2*numerator/(slope+lower_radical))
+            max_tail = max(max_tail, tail)
+
+            # v is the sum of the 18 selected diagonals of V. Its conditional
+            # upper bound peaks at -sqrt(18F/175) as a function of v_0.
+            if end <= -critical:
+                endpoint = end
+            elif a >= -critical+grid_unit:
+                endpoint = a
+            else:
+                endpoint = None
+            if endpoint is None:
+                selected = cap18
+            else:
+                sq = F-Q(25, 24)*endpoint*endpoint
+                assert sq >= 0
+                selected = min(cap18, -Q(3, 4)*endpoint+upper_root(Q(9, 2)*sq))
+
+            assert selected+end < 6
+            # Minimize v_0^2+(selected+v_0)^2/6 on this same bin.
+            diag = min(max(-selected/7, a), end)
+            joint = 18+2*selected+F-diag*diag-(selected+diag)**2/6+tail*tail
+            if max_joint is None or joint > max_joint:
+                max_joint = joint
+        assert max_joint is not None
+        U = min(U, Q((max_tail*10**8)//1+1, 10**8))
+
+    return 1 - (target - max_joint) / (6*z)
+
+
+def discounted_traded_width_endpoint(width_denominator):
+    M = Q(N, width_denominator)
+    F, E = 123*M*M, 129*M*M
+    s = 1 + Q(824633, 100000)*M
+    z = s*s
+    d = joint_traded_deficit_cap(F, s)
+    trace_cap = upper_root(Q(48, 25)*E)
+    a = 4 + trace_cap
+    assert z < Q(8, 5)
+    discount = E*(Q(8, 5)-z)/(2*trace_cap*(1+z))
+    theta = a*discount/(4*z)
+    assert 0 < theta and a + 4*z*theta <= a*a/4
+    h = 1 - a*a/(16*z)
+    return traded_leakage_endpoint(d, h, leakage_scale=1+theta)
+
+
+def check_discounted_traded_width():
+    _, _, _, _, seed, feedback, _ = discounted_traded_width_endpoint(12433)
+    assert Q(3012, 10**8) < seed < Q(3013, 10**8)
+    assert Q(13969, 10**4) < feedback < Q(13970, 10**4)
+
+    _, _, _, _, wider_seed, wider_feedback, _ = discounted_traded_width_endpoint(12432)
+    assert -Q(778, 10**8) < wider_seed < -Q(777, 10**8)
+    assert wider_feedback > 1
+    assert Q(1, 12769) < Q(1, 12454) < Q(1, 12433)
+    print("PASS exact sufficient width 1/12433 for strict raw PPT purity below 49.")
+
+
 def check_critical_traded_width(mask):
     margin = dual_purity_margin(14060)
     assert Q(2331, 10**7) < margin < Q(2332, 10**7)
@@ -1067,3 +1178,4 @@ if __name__ == "__main__":
     check_refined_traded_width()
     check_quadratic_traded_width()
     check_conditioned_traded_width()
+    check_discounted_traded_width()

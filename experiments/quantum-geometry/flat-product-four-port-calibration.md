@@ -1022,6 +1022,147 @@ The endpoint contradiction gives strict purity below \(49/625\) for
 \(Q_\alpha/16\) are \(1/204304,1/408608\). At \(1/12768\) the same
 calculation has a negative seed and leaves the purity bound open.
 
+### Using the interior term in the rectangle estimate
+
+For the same fixed traded mask, the sufficient true probability width is
+\(1/12433\). Let \(M_0=25/12433\). Use \(F=123M_0^2\), \(E=129M_0^2\),
+\(s=1+(824633/100000)M_0\) and \(z=s^2\) as above. Assume raw purity at
+least 49. The sign-count bounds give the two sets of twelve large
+magnitudes on \(Z\), with a nonnegative tail \(t\). The rank-two
+incidence argument applies to \(Y=X/s\). [Rank-two incidence](flat-product-ppt-strict-gap.md#explicit-purity-gap)
+
+#### Joint tail and energy bound
+
+With a current tail cap \(U\), choose \(b,L\) as in the small-eigenvalue
+bound, so \(sb\le a_i\) and \(L\le1+v_i+a_i\) on \(Z\). Set
+\(r_i=1-a_i/s\) and \(R_b=(1-b)[24+(U^2-24+F)/z]/(1+b)\). Since
+\(r_i^2\le(1-b)r_i\) and \(r_i(1+a_i/s)=1-a_i^2/z\), the energy
+requirement \(\operatorname{tr}X^2\ge24-F\) gives
+\(\sum_Z r_i^2\le R_b\).
+
+Use \(A=-\operatorname{sgn}(X)\) on \(Z\), zero on the tail, and let
+\(q_i\) be the diagonal of \(A+Y\) in the same eigenbasis.
+The tail argument gives
+\(Lt-t^2-2F\le L\langle V,A+Y\rangle-2v_0\), where \(v_0\) is the
+tail diagonal of \(V\). The sums on \(Z\) of the \(v_i\) and \(q_i\)
+are \(-v_0\) and \(-t/s\). Centering both vectors on \(Z\) bounds their
+squared norms by \(F-25v_0^2/24\) and \(R_b\). The pairing on the full 25
+directions adds \(25v_0t/(24s)\) to the centered pairing. Therefore
+\[
+ Lt-t^2-2F\le (ct-2)v_0+
+ L\sqrt{(F-25v_0^2/24)R_b},\qquad c=\frac{25L}{24s}.
+\]
+Cover \([-b_1,b_1]\) by clipped grid intervals \([a,e]\) of step
+\(1/10000\), where \(b_j\) is the upper rounding of
+\(\sqrt{j(25-j)F/25}\). Each interval is on one side of zero. In the
+interval the residual \(B=F-(25/24)\min(a^2,e^2)\) bounds the first
+squared norm. If \(B<0\), the interval is infeasible. Since \(cU<2\),
+\((L-ca)t-t^2\le A_0=2F-2a+L\overline{\sqrt{BR_b}}\).
+The replay checks \(L-ca>2U\) before using this bound.
+If \(A_0<0\), this guard makes the interval infeasible.
+Inverting the increasing quadratic gives a tail cap
+\[
+ T_{[a,e]}=\min\!\left(U,\frac{2A_0}{L-ca+
+ \underline{\sqrt{(L-ca)^2-4A_0}}}\right).
+\]
+Use the maximum of these caps, rounded up and clipped at \(U\), for the
+next pass. The replay uses four passes from \(U=s/2\).
+
+For a selected set of 18 directions in \(Z\) with diagonal sum \(v\),
+centered Cauchy–Schwarz on \(Z\) gives
+\[
+ v\le g(v_0)=-3v_0/4+\sqrt{(9/2)(F-25v_0^2/24)} .
+\]
+The function increases up to \(-\sqrt{18F/175}\) and decreases after it
+on its domain. Upper bound it by the appropriate endpoint on each
+interval, or by \(b_{18}\) on intervals meeting the outward enclosure
+of the critical point. Call this bound \(\bar v\). The remaining six
+diagonals on \(Z\) have squared mass at least \((v+v_0)^2/6\) by their
+sum. Consequently the selected squared magnitudes plus the squared tail
+are bounded by
+\[
+ 18+2\bar v+F-\min_{x\in[a,e]}\left(x^2+
+ \frac{(\bar v+x)^2}{6}\right)+T_{[a,e]}^2.
+\]
+Here \(v\mapsto 2v-(v+v_0)^2/6\) is increasing for \(v\le\bar v\)
+by the checked inequality \(\bar v+e<6\). The penalty is minimized
+by clamping \(-\bar v/7\) to \([a,e]\). Let \(J_{18}\) be the maximum
+in the last pass. Define \(d=1-(24-F-J_{18})/(6z)\). The six reserved
+squared deficits from a maximizing rectangle still give the bounds
+\(6d-(6-j)\delta\) on the sum of any \(j=0,1,2\) specified deficits.
+Indeed, complete those \(j\) directions to six with reserved directions,
+then apply \(J_{18}\) to the other 18 and the tail.
+
+#### Rectangle trace with the interior term
+
+For the maximizing rectangle \(P=P_A\otimes P_B\), let
+\(L_R=\|XP\|_F^2=4z(1-\delta)+u\), where \(u\) is the squared norm
+of the coupling to the interior. Use the centered even part of
+\(P+XPX\) in the invariant inverse-frame metric
+\[
+ \|D\|_*^2=\|D\|_F^2-\tfrac3{20}
+   \bigl(\|\operatorname{Tr}_A D\|_F^2+\|\operatorname{Tr}_B D\|_F^2\bigr).
+\]
+This bounds the true inverse-frame norm from above. The local frame
+dominates \(I+3\Pi\), with \(\Pi\) the scalar projection, by its
+eigenvalues \(1,3/2,4\). Tensoring and inverting gives the stated metric
+on centered tensors. Thus \(|\langle V,D\rangle|\le\sqrt E\,\|D\|_*\).
+
+Write the centered even observable as \(\alpha P_c+W_e+D_c\), with
+\(\alpha=1+z(1-\delta)\), \(W_e\) the even cross term and \(D_c\) the
+centered even part of the interior product. As above
+\(\|W_e\|_F^2=z(1-\delta)u\). Its partial traces vanish and it is
+orthogonal to the other terms. One has \(\|P_c\|_*^2=48/25\) and the
+metric pairing of \(P_c\) and \(D_c\) equals \(2u/25\) because their
+Frobenius pairing is \(-4u/25\) and each partial-trace pairing is \(-4u/5\).
+Each uncentered partial trace of the interior product has trace \(u\)
+on a three-plane, so its squared norm is at least \(u^2/3\).
+Using the centered version of that estimate and the bound
+\(B^*B\preceq z\delta P\) for the interior block \(B\) gives
+\(\|D_c\|_*^2\le z\delta u-2u^2/25\). With \(H=1+L_R/4\), substitution
+of \(\alpha=H-u/4\) gives
+\[
+ \|\alpha P_c+W_e+D_c\|_*^2\le
+ \tfrac{48}{25}H^2+(z-\tfrac45 H)u .
+\]
+For \(L_R\ge4\), set \(\kappa=8/5-z>0\) and
+\(J=\overline{\sqrt{48E/25}}\). The tangent bound
+\(\sqrt{y-x}\le\sqrt y-x/(2\sqrt y)\), with
+\(y=J^2H^2\) and \(x=E\kappa u\), gives
+\[
+ \langle V,P+XPX\rangle\le JH-\eta u,\qquad
+ \eta=\frac{E\kappa}{2J(1+z)} ,
+\]
+since \(H\le1+z\).
+
+Set \(a=4+J\) and \(\theta=a\eta/(4z)\). For \(L_R\ge a\), apply the
+preceding two-sign PSD inequality with \(4+\operatorname{tr}(VP)\le a\).
+The map \(x\mapsto(L_R-x)^2/x\) decreases for \(0<x\le L_R\), so
+\[
+ L_R+(L_R-a)^2/a\le4+JH-\eta u .
+\]
+It follows that \(L_R(a^2/4-L_R)\ge a\eta u\), and \(L_R\le4z\)
+gives \(L_R+\theta u\le a^2/4\). For \(L_R\le a\), the same conclusion
+follows from the checked \(a+4z\theta\le a^2/4\) and \(u\le4z\).
+Thus with \(h=1-a^2/(16z)\) the wing leakage obeys
+\[
+ \omega^2=\frac{u}{z}\le\frac{4(\delta-h)}{1+\theta}.
+\]
+
+In the shared leakage argument use
+\(w_\delta=\sqrt{2(\delta-h)/(1+\theta)}\). The same endpoint derivative
+bound \(K'(\delta)\le-25/16\) follows from
+\((1+\theta)\bar w\le8/25\), since \(w'_\delta=1/[(1+\theta)w_\delta]\)
+for \(\delta>h\). The other wing and product-vector estimates give
+the same two inequalities with
+\(c=(k_0-\bar w)/(4\bar w(k_0+\bar w))\). The exact replay gives
+\(3012/10^8<2k_0^2-1-d<3013/10^8\) and
+\(13969/10^4<4ck_0<13970/10^4\). The shared leakage contradiction
+excludes raw purity at least 49. Nesting extends the conclusion to
+all \(0\le m\le1/12433\). Compactness gives \(m_*>1/12433\).
+The calculation at \(1/12432\) gives a negative seed and leaves
+that endpoint open.
+
 ### An exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
