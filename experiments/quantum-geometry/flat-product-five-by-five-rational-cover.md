@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<190159/10000\). The feasible set is closed
+attained maximum \(19\le M<95079/5000\). The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
 At unit cap the subclass \(\lambda_1(C)\ge4\) has maximum 19.
@@ -451,10 +451,58 @@ nonincreasing on \([x_0,1]\) if
 Evaluate at \(x_0\) and compare strictly with the covariance lower
 bound on \(c\).
 
+### Refinements for the 19.0158 cover
+
+Let \(S\) be the two-dimensional skew support and \(\Pi\) its orthogonal
+projection. Averaging the squared norms of \(W\) and \(W^T\) on an
+orthonormal basis of \(S\) gives
+\(\|H_{\rm sym}\Pi\|_{\rm F}^2+2\kappa^2\le2\).
+Write \(H_S\) for the compression of \(H_{\rm sym}\) to \(S\). In order
+two the compressed \(W\) has determinant
+\[
+\kappa^2+\det H_S\ge\kappa^2-\tfrac12\|H_S\|_{\rm F}^2
+                 \ge2\kappa^2-1\ge1-\Delta>0.
+\]
+Its largest singular value is at most one, so its least singular value
+is at least \(1-\Delta\). Use this lower bound for \(k_*\).
+
+Let \(J\) be an upper bound on \(\|E_4\|_{\rm F}\) from the corner
+estimates, which also bounds \(j\). Let \(h\) be the off-diagonal
+symmetric border vector. Then
+\[
+2\|h\|^2\ge 1+s-\Delta-D_0-J^2.
+\]
+When this lower bound is positive, compress \(H_{\rm sym}\) to the
+deleted coordinate and \(h/\|h\|\). Its diagonal entries have magnitudes
+at most \(a=\sqrt{D_0}\) and \(b=J\). Comparing in Loewner order
+with diagonals \((a,b)\) and \((-a,-b)\) at the same off-diagonal
+entry \(\|h\|\), and using interlacing, gives a second lower bound on
+both signed eigenvalue magnitudes,
+\[
+\mu_{\rm border}
+=\sqrt{(1+s-\Delta-D_0-J^2)/2+(a-b)^2/4}-(a+b)/2
+\]
+when positive. The bound increases with the squared border norm and
+decreases with each diagonal magnitude. Round the squared border
+bound down and the magnitudes up before forming \((a-b)^2\), then round
+the square root and half difference down. Take the larger of this
+bound and the earlier Weyl bound for \(\mu\), with the same Rayleigh
+quotient guard \(\mu^2>2\Delta\).
+
+The transverse part of \(z\mapsto v^TA(z)v\) has norm at most \(\sqrt R\),
+and its value at \(w\) is \(v^TB\), of magnitude at most \(j\).
+Resolving \(u\) along \(z_0,w\) and the orthogonal component of norm at most
+\(\sin\theta\) gives the refined diagonal bound
+\[
+|v^TUv|\le\sqrt X+\min(\sqrt R,J+\sqrt R\sin\theta).
+\]
+Use this rounded-up numerator bound in both transport tests.
+
 ## Exact closed-box check
 
-Use \(\eta_*=795/50000\) in the third-slice cover and the same grid
-\(N=50000\cdot2^{24}\). The linear and energy exclusions use the
+Use \(\eta_*=790/50000\) for the refined third-slice cover and
+\(\eta_*=795/50000\) for the earlier third-slice cover, on the same
+grid \(N=50000\cdot2^{24}\). The linear and energy exclusions use the
 earlier outer cuts described below. In a surviving outer box, the
 projection quotient \((H-\eta-4e)/(1-\eta-5e)\) decreases in
 \(\eta,e\) for \(H\le1/2\). Its derivative numerators are \(H-1+e\)
@@ -481,9 +529,11 @@ at grid resolution or the split limit causes a nonzero exit.
 Outer count slots 0 and 1 correspond to the linear and energy cuts.
 An outer box excluded by a complete inner cover goes in slot
 \(2+\operatorname{OR}(1\ll i)\), over all its accepting inner rules \(i\).
-The exact replay uses 72,758 outer splits and excludes all 72,759 leaves.
-It excludes the closed threshold \(\eta\ge795/50000\), so attainment
-gives the strict upper bound \(M<190159/10000\).
+The 19.0159 regression uses 72,758 outer splits and excludes all 72,759
+leaves with the earlier estimates. The refined replay uses 78,532
+outer splits and excludes all 78,533 leaves. It excludes the closed
+threshold \(\eta\ge790/50000\), so attainment gives the strict upper
+bound \(M<95079/5000\), an improvement of \(1/10000\).
 
 ## Earlier exact covers
 
@@ -586,7 +636,9 @@ constraint.
 Earlier four-cut runs at \(19.02048\) and with only the first minor
 guard at \(19.0205\) reached grid exhaustion. The five-cut run at
 \(950990/50000\) also reached grid exhaustion. The third-slice
-cover above certifies a smaller endpoint, and its exploratory runs at
-\(\eta_*=750/50000\) and at zero reach open grid cells. Full-class
-sharpness at 19 remains open. Lean formalization of the strict
+cover at 19.0159 reaches open grid cells at \(\eta_*=750/50000\)
+and at zero. The refined cover reaches open grid cells at
+\(\eta_*=700/50000\) and at zero. An open cell records an unresolved
+necessary condition. Full-class sharpness at 19 remains open.
+Lean formalization of the strict
 endpoint and hosted checks are pending.

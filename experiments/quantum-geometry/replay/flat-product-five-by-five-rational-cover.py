@@ -1,4 +1,4 @@
-"""Exclude p5 >= 190159/10000 by exact closed-box bisection."""
+"""Exclude p5 >= 95079/5000 by exact closed-box bisection."""
 
 from fractions import Fraction as Q
 from math import isqrt
@@ -9,6 +9,7 @@ GRID2 = GRID**2
 ETA = 991 * (GRID // 50000)
 PREVIOUS_ETA = 41 * (GRID // 2000)
 THIRD_SLICE_ETA = 795 * (GRID // 50000)
+REFINED_ETA = 790 * (GRID // 50000)
 
 
 def ceil_div(n, d):
@@ -73,7 +74,7 @@ def transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
     return isqrt(GRID2 - theta*theta) > rhs
 
 
-def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh):
+def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *, refined=False):
     # All endpoints are in grid units. Here u bounds sqrt(X) and v bounds sqrt(V_*).
     border = GRID // 8
     if dh < sl:
@@ -116,13 +117,25 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh):
     radicand = 2*(GRID+sl-dh-retained) - deleted_square
     if radicand <= 0:
         return None
-    mu = isqrt(radicand*GRID // 4) - ceil_div(above_root(deleted_square*GRID), 2) - retained_root
+    deleted_diagonal = above_root(deleted_square*GRID)
+    mu = isqrt(radicand*GRID // 4) - ceil_div(deleted_diagonal, 2) - retained_root
+    if refined:
+        # Lower bound on twice the squared border norm in squared grid units.
+        twice_border_square = (GRID+sl-dh-deleted_square)*GRID - residual*residual
+        if twice_border_square > 0:
+            # Substitute the upper diagonal magnitudes before squaring their difference.
+            border_root = isqrt(2*twice_border_square + (deleted_diagonal-residual)**2)
+            mu = max(mu, (border_root-deleted_diagonal-residual) // 2)
     if mu <= 0 or mu*mu <= 2*dh*GRID:
         return None
     # Compress H off the skew support and bound the two-block quadratic form.
     delta_root = above_root(dh*GRID)
     loss = ceil_div((mu+delta_root)*dh*GRID, mu*mu-dh*GRID)
-    skew = isqrt((2*GRID-dh)*GRID // 2) - delta_root
+    if refined:
+        # The determinant of the skew-support compression is at least 1-Delta.
+        skew = GRID - dh
+    else:
+        skew = isqrt((2*GRID-dh)*GRID // 2) - delta_root
     symmetric = mu - loss
     fourth = (skew+symmetric - above_root((skew-symmetric)**2 + 4*dh*GRID)) // 2
     sqrt_t_high = above_root(th*GRID)
@@ -137,19 +150,22 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh):
         return None
 
     # Optionally transpose the entire pencil to take the smaller U norm.
+    transverse_diagonal = retained_root
+    if refined:
+        transverse_diagonal = min(retained_root, residual + ceil_div(retained_root*theta, GRID))
     sqrt_t_low = isqrt(tl*GRID)
     singular_gap = GRID + m - 3*th
     if singular_gap > 0:
         distance = above_root((upper_square-tl)*GRID2, singular_gap)
         if distance < GRID:
-            dot = u + retained_root + ceil_div(norm_cap*distance, GRID)
+            dot = u + transverse_diagonal + ceil_div(norm_cap*distance, GRID)
             alignment = ceil_div(dot*GRID, sqrt_t_low)
             err = ceil_div(sqrt_t_high*distance, GRID)
             mix = ceil_div(sqrt_t_high*residual, GRID)
             if transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
                 return 5
 
-    alignment = ceil_div((u+retained_root)*GRID, sqrt_t_low)
+    alignment = ceil_div((u+transverse_diagonal)*GRID, sqrt_t_low)
     err = above_root((GRID-tl)*(upper_square-tl)*GRID, tl)
     mix = ceil_div(above_root(upper_square*GRID)*residual, GRID)
     if transport_excluded(fourth, residual, alignment, err, rt, mix, theta):
@@ -157,12 +173,12 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh):
     return None
 
 
-def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth):
+def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *, refined=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     while pending:
         lo, hi, depth = pending.pop()
-        reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi)
+        reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi, refined=refined)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -173,7 +189,7 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth):
     return 2 + mask
 
 
-def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None):
+def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None, refined=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -186,7 +202,7 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None):
     assert gap > 0
     u = min(GRID, above_root((q_hi-m)*GRID2, gap))
     if inner_depth is not None:
-        return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth)
+        return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, refined=refined)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -229,7 +245,7 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None):
     return None
 
 
-def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None):
+def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None, refined=False):
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
@@ -241,7 +257,8 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
     splits = 0
     while pending:
         box = pending.pop()
-        reason = exclusion(box, eta, concentration=concentration, inner_depth=inner_depth)
+        reason = exclusion(box, eta, concentration=concentration,
+                           inner_depth=inner_depth, refined=refined)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -354,3 +371,12 @@ if __name__ == "__main__":
     }
     assert splits == 72758
     print(f"PASS eta >= 795/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
+    *counts, splits = cover(150_000, eta=REFINED_ETA, inner_depth=6, refined=True)
+    nonzero = {i: n for i, n in enumerate(counts) if n}
+    assert nonzero == {
+        0: 545, 1: 36984, 3: 45, 4: 603, 5: 43, 8: 74, 9: 3, 10: 7, 12: 25,
+        20: 147, 21: 3, 24: 38, 34: 3, 35: 5, 36: 32945, 37: 9, 40: 101,
+        42: 4, 44: 6887, 52: 54, 56: 8,
+    }
+    assert splits == 78532
+    print(f"PASS eta >= 790/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
