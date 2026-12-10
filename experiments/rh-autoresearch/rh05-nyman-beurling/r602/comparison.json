@@ -1,0 +1,59 @@
+{
+  "scope": "independent finite acquisition comparison; conditional analytic and physical suppliers; not Lean",
+  "program_sha256": "7065f9bad1cae431dcdbf993643e6aab5d12819c44b4515dbad7a91b6d40b5fb",
+  "inputs_sha256": {
+    "refined_source.json": "07672b24cd4de8c16c87401543cdeee4a9922dc186c9a7934d3d58941cdcc50a",
+    "native_child.json": "b526a05c82094d95b280ec09683b6e3210ccc5145557e80e19557fe7c889d9b0",
+    "review/independent_source.json": "f916ae13d0434b6b9729c2ab13fad28d7b0181e50ede2dccae57efa180cfd32d",
+    "review/independent_physical.json": "40ab8ea5387cb142af56a89ca7157785892481a5db03b7091b697aa9bbebe8c4"
+  },
+  "all_1341_node_balls_agree": true,
+  "finite_midpoint_difference": "[3.241152837510829761527568337590426887967145320071230682959048863572012863081370946550937576320846749234883947067452816729739318113978339644417123924051369238876e-369 +/- 3.40e-529]",
+  "analytic_upper_rounding_difference": "[-2.672725046469698510901166004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-413 +/- 2.71e-413]",
+  "maximum_exact_root_endpoint_difference": "[7.077136971859353853366443695184897521563956148734019711191131430190149124561442398497126111445839415273330471562040776361032396538141250294764226634631275709010e-3001 +/- 2.00e-3161]",
+  "strict_child24_height": [
+    "[-3.727801809342091755850575283292874659177699702085195217447762754226838098169285352474970524924263843222651913318436201745325048644112088943604096736846226413938e-259 +/- 2.03e-419]",
+    "[-3.594552055178116434904170153795966773107389863445222987137719413250226127797436392408484110645718773339817492464663798209745575686512522875293796787107038598592e-259 +/- 3.04e-419]"
+  ],
+  "new_common_digits": [
+    23,
+    1,
+    2,
+    1
+  ],
+  "next_digit_range": [
+    2,
+    4
+  ],
+  "both_fixed_T0_equations_literal_N_preserved": true,
+  "actual_root_existence_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "current_producer_hash": 4,
+    "current_source_consumer_hash": 1,
+    "independent_results_saved_before_owner_read": 1,
+    "one_original_input": 1,
+    "same_exact_acquisition_partition": 1,
+    "independent_node_overlap": 1341,
+    "higher_precision_flattened_node_inside_scalar_ball": 1341,
+    "exact_four_node_counts": 1,
+    "independent_analytic_component_overlap": 10,
+    "independent_source_component_overlap": 5,
+    "independent_analytic_upper_rounding_difference_subordinate": 1,
+    "independent_exact_root_bands_overlap": 1,
+    "independent_root_endpoint_difference_subordinate": 1,
+    "same_acquired_and_unresolved_joint_digits": 1,
+    "same_full_gap_denominator": 1,
+    "independent_physical_conclusion_overlap": 3,
+    "same_actual_child_full_denominator": 6,
+    "independent_actual_child_height": 6,
+    "same_acquired_center_geometry": 6,
+    "independent_acquired_center_enclosure": 24,
+    "strict_negative_child24_after_full_serialized_transport": 1,
+    "no_original_pair_exclusion_claim": 1,
+    "independent_finite_midpoint_difference_subordinate_to_retained_radius": 1
+  },
+  "total_assertions": 2759
+}

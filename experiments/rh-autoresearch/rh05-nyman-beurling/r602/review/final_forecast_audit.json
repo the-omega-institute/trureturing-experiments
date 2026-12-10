@@ -1,0 +1,93 @@
+{
+  "scope": "independent future-budget and current-floor audit; no future source acquisition and no Lean",
+  "program_sha256": "595525ab0682104f971dd008f9567536a003d442d40496ebe90a0b270677abf8",
+  "owner_plan_sha256": "87cfee41e7bb1e6b6d12488b83d216a9721a5dc9ca49447e1f5dc446d9964d04",
+  "independent_source_sha256": "f916ae13d0434b6b9729c2ab13fad28d7b0181e50ede2dccae57efa180cfd32d",
+  "independent_discrepancy_sha256": "8416bfd918996ca83df27405f7cd8bb7b069911b644d76f83ab1168903b05cf0",
+  "prospective_historical_recoveries": [
+    {
+      "debit": "omitted_r588_cutoff_increment",
+      "first": -24586,
+      "last": -24570,
+      "nodes": 17,
+      "tail": "[7.16164936196084907123152166096434325566979262741635685263906676322246258119650681390596737106069693379609717280739675679277098958847861538580772665081e-267 +/- 2.95e-417]"
+    },
+    {
+      "debit": "omitted_new_cutoff_increment",
+      "first": -25104,
+      "last": -25085,
+      "nodes": 20,
+      "tail": "[7.63035698711456614644174347559732938978311097566611895334773544332558289204690021901174142974151156919606285405738924933784718808433308666840472877982e-267 +/- 2.95e-417]"
+    },
+    {
+      "debit": "omitted_r593_cutoff_increment",
+      "first": -25629,
+      "last": -25604,
+      "nodes": 26,
+      "tail": "[9.93998470010188422600181735694819818029499075576608992581830851295839691501730062587446344020018834822136703061525374989273893260490996516873102748161e-267 +/- 1.11e-417]"
+    },
+    {
+      "debit": "omitted_r596_cutoff_increment",
+      "first": -26165,
+      "last": -26128,
+      "nodes": 38,
+      "tail": "[8.81906573695917649652768216657802825589271965936794581715264673119862756617304478927132052153711816636188228681291637571333680601285319553386826644698e-267 +/- 4.92e-417]"
+    }
+  ],
+  "prospective_finite_radius": "[8.92888921944690743806125907321357886862334519686032027866700625359542957937231599520988869874199287676720157605290157700606547179026275582739416564813e-263 +/- 2.74e-413]",
+  "prospective_analytic_radius": "[5.59828856863726471635570855430061525390833054314820660749927513785571543595402275060318378508097964731848966745262735454294375740542116870903089997773e-263 +/- 3.06e-413]",
+  "prospective_complete_radius_before_new_arithmetic_and_serialization": "[1.45271777880841721544169676275141941225316757400085268861662813914511450153263387458130724838229725240856912435055289315490092291956839245364250656259e-262 +/- 4.04e-412]",
+  "raw_and_serialized_correction_radii": {
+    "owner_R588_raw": "[2.15488890877380091000065832273548304237088633679128738946800527540427701366740930983130880418645352283218316762849421245609256624065073395206650269945306921328526538922523699386180e-490 +/- 3.90e-670]",
+    "owner_R588_serialized": "[2.16000000813528869738768322908514166953269591690203629487388834683326889248004812045835858979363805367276844339354402375888286007230332276380914883019e-490 +/- 3.61e-640]",
+    "independent_R588_raw": "[3.33744448813831357154059211306714693818452138462341120743613102011517296553595695162115745394883551244282340487897964058590453036553491624669861932267e-375 +/- 3.58e-525]",
+    "independent_R588_serialized": "[3.34000001593216634821827324173740910942787568574976638922742346476218293471321530366464830524761175999841002553799179480533125878863031672383199803862e-375 +/- 3.36e-525]",
+    "owner_new_raw": "[3.25588892431584065450478070236209035993319274817786143791035487162725621265888570344077287863895479143444527074260308963025848886327924386972959251822464479082592063888183811156226e-481 +/- 8.72e-662]",
+    "owner_new_serialized": "[3.26000000699073726241053248764324039877771624654443871577604003276793824498709672537711976230695789699464905483253631372835620171110351110093803705900e-481 +/- 2.92e-631]"
+  },
+  "future_source_nodes_evaluated": 0,
+  "text_numerical_bounds_passed_with_explicit_raw_correction_radius_qualifiers": true,
+  "assertions": {
+    "current_plan_producer": 1,
+    "current_owner_source": 1,
+    "current_source_producer": 1,
+    "independent_floor_producer": 1,
+    "forecast_exact_total_nodes": 1,
+    "owner_raw_or_explicit_serialized_radius_text": 7,
+    "independent_raw_replacement_radius_text": 1,
+    "complete_physical_source_radius_text": 1,
+    "physical_band_text": 1,
+    "conditional_gap_barrier_text": 1,
+    "common_digit_text": 1,
+    "current_full_denominator_bits_text": 1,
+    "actual_child_height_text": 2,
+    "old_child_full_denominator_bits_text": 2,
+    "actual_tail_phase_text": 1,
+    "all_ten_analytic_text_bounds": 10,
+    "midpoint_difference_text": 1,
+    "exact_root_endpoint_difference_text": 1,
+    "independent_analytic_upper_rounding_text": 1,
+    "independent_same_child_conclusion": 4,
+    "independent_nominal_midpoint_translation": 4,
+    "same_retained_certificate_radius": 4,
+    "same_complete_removable_budget": 4,
+    "strict_method_floor_text_bound": 2,
+    "text_R_lower_bound": 1,
+    "text_T_upper_bound": 1,
+    "R587_component_union_contains_saved_finite_ball": 1,
+    "R587_reconstruction_midpoint_translation_subordinate": 1,
+    "R587_dominant_saved_radius_text": 1,
+    "prospective_finite_text_bound": 1,
+    "independent_reconstruction_upper_rounding_subordinate": 1,
+    "decreasing_log_envelope_domain": 117,
+    "independent_old_tail_reproduced": 4,
+    "independent_minimal_integer_endpoint": 4,
+    "next_tail_text_bound": 4,
+    "producer_endpoint_partition_agreement": 4,
+    "independent_tail_rounding_agreement": 4,
+    "prospective_complete_text_bounds": 1,
+    "independent_analytic_rounding_agreement": 1,
+    "independent_exact_501_node_count": 1
+  },
+  "total_assertions": 201
+}
