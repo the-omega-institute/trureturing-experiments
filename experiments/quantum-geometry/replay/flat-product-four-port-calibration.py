@@ -128,16 +128,27 @@ def check_four_port_frame():
     energy = sum(c[a][b]**2 for a,b in product(range(N), repeat=2) if a != b)
     assert energy == 2*singles + double_energy
     assert observed == diagonal_contribution + 3*singles + sums + double_energy
-    assert energy <= observed
+    diagonal = [[c[5*i+j][5*i+j] for j in range(D)] for i in range(D)]
+    diagonal_energy = sum(value**2 for row in diagonal for value in row)
+    row_sum_energy = sum(sum(row)**2 for row in diagonal)
+    column_sum_energy = sum(sum(column)**2 for column in zip(*diagonal))
+    diagonal_sum = sum(map(sum, diagonal))
+    assert diagonal_contribution == (
+        9 * diagonal_energy + 3 * row_sum_energy + 3 * column_sum_energy + diagonal_sum**2
+    ) / 4
+    assert energy + Q(9, 4) * diagonal_energy <= observed
     # Even projection norm identity for a real unit rank-two maximally entangled tensor.
     z = [Q(0)] * N
     # Use the unnormalized vector (1,1); squared norm 2, projection norm squares scale by 4.
-    z[0] = z[6] = 1
+    z[0] = z[6] = Q(1)
     projector_z = [[z[a]*z[b] for b in range(N)] for a in range(N)]
     pt = partial_transpose(projector_z)
     projected = [[(projector_z[a][b]+pt[a][b])/2 for b in range(N)] for a in range(N)]
     assert sum(x*x for row in projected for x in row) / 4 == Q(3,4)
     assert sum(projected[a][b]**2 for a,b in product(range(N), repeat=2) if a!=b)/4 == Q(1,4)
+    centered_test_energy = sum((projected[a][a] / 2 - Q(1, N))**2 for a in range(N))
+    assert centered_test_energy == Q(1, 2) - Q(1, N)
+    assert Q(1, 4) + Q(4, 9) * centered_test_energy <= Q(71, 100)
     print('Four-port Parseval identity and even-sector projection norm checked exactly.')
 
 

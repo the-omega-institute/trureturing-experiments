@@ -736,6 +736,10 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 This mode checks the two rational spectrum relaxations used after the real Grassmannian intersection. At leading eigenvalue `17/4` or higher, it applies the affine fifth-eigenvalue cap from the square-root chord and returns the unique relaxed maximizing spectrum `(5,4,4,4,2,2,2,2)` with raw squared trace 89. Between leading eigenvalues 4 and `17/4`, it checks the constant fifth cap 4. The argument for leading eigenvalues below 4 and the rank-two skew reduction are in the written proof. The octonion Gram realizes the maximizing spectrum. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848) · [Exact octonion witness](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
 
+### Fifth spectral prefix of a real flat Gram
+
+The five largest raw eigenvalues sum to at most $74003/3840$. When the leading two eigenvalues are equal, the bound is $95681/5019$. The proof uses the residual of a singular direction in the leading plane and a rank-two alternating slice. [Proof and exact scalar replay](flat-product-fifth-prefix.md)
+
 ### Five-by-five spectra at leading eigenvalue five
 
 ~~~sh
@@ -770,7 +774,7 @@ Twenty-five product bases with calibrated quadrature recover the 100 signed odd 
 
 A simultaneous confidence bound uses the 16 distinct product bases that contribute to each matrix row. It also gives finite-copy budgets for the two exact PPT and NPT fixtures. [Confidence proof and exact replay](flat-product-phase-confidence.md)
 
-The same grouping with real sum and difference ports gives a finite calibration bound. With exact coordinate populations and PPT, a true probability deviation of at most $1/107250$ in each of the 400 signed ports gives raw purity strictly below 49. The estimate also gives a bound when the coordinate populations have certified uncertainty. [Four-port proof and exact replay](flat-product-four-port-calibration.md)
+The same grouping with real sum and difference ports gives a finite calibration bound. Under PPT, a true probability deviation of at most $1/107250$ in each of the 400 signed ports gives raw purity strictly below 49. The four sign averages control the diagonal defect. [Four-port proof and exact replay](flat-product-four-port-calibration.md)
 
 The witness has a complex product decomposition. For an ordered coordinate pair $p$, write $P_p$ for its diagonal projector and $R_p^\pm=(P_p\pm iJ_p)/2$ for its two orthogonal rank-one projectors. The rectangle contribution to $C$ is $2(R_p^+\otimes R_q^-+R_p^-\otimes R_q^+)$. The five diagonal cells give coordinate product projectors. Thus the trace-one witness is a mixture of ten complex product vectors of weight $2/25$ and five coordinate product vectors of weight $1/25$. Its rank is 15, so 15 is the minimum number of product terms. Real product readouts of this mixture equal $1/25$. The complex product projectors $R_p^+\otimes R_q^-$ and $R_p^+\otimes R_q^+$ instead read $2/25$ and zero.
 
