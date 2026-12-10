@@ -519,6 +519,7 @@ def check_mixed_public_first_effect():
     print("PASS mixed public branches give 4/225 each and the private rank-three effect fails.")
 
     check_tight_perturbation(branches, combined)
+    check_rank_two_calibrated_readout(branches)
 
 
 def check_tight_perturbation(branches, combined):
@@ -709,6 +710,77 @@ def calibrated_readout(sign, columns, partner, bob_reset, reference_accept, delt
     return analyzer_pass, analyzer_fail, born_accept
 
 
+def check_rank_two_calibrated_readout(branches):
+    delta, tau, eta = Q(1, 100), Q(1, 8000), Q(1, 10000)
+    target, k = Q(99, 100), 1-tau
+    singlet = (0, 1, -1, 0)
+    readouts = []
+    for columns, r, t in zip(branches, (Q(99, 100), Q(1)),
+                             (Q(1, 16000), Q(1, 32000)), strict=True):
+        # F = r² E is rank two and dominated by E. T = k B is a contraction.
+        z = ((1-t**2)/(1+t**2), 2*t/(1+t**2))
+        assert 0 < r <= 1 and 0 < k <= 1
+        assert (1-r**2)/2 <= delta and 1-k == tau
+        assert mul(z, conj(z)) == ONE
+        assert (z[0]-1)**2 + z[1]**2 <= (2*t)**2 <= tau**2
+        # Scaling the second adjoint column by conj(z) phases Alice's output.
+        alice = ([scale(r, v) for v in columns[0]],
+                 [mul(scale(r, conj(z)), v) for v in columns[1]])
+        bob = tuple([scale(k, v) for v in octonion_conjugate(column)]
+                    for column in columns)
+        raw = branch_gram(alice, bob)
+        accepted = Q(8, 25)*trace(raw)
+        born_accept = Q(4, 225)*r**2*k**2
+        assert accepted == born_accept
+        assert all(raw[i][j] == ZERO for i, j in product(range(4), repeat=2)
+                   if i in (0, 3) or j in (0, 3))
+        singlet_mass = Q(4, 25)*sum(singlet[i]*singlet[j]*raw[i][j][0]
+                                   for i, j in product(range(4), repeat=2))
+        assert singlet_mass == accepted/(1+t**2)
+        # The occupied complement is the symmetric Bell line. Analyzer
+        # no-clicks on the singlet also count toward its failure outcome.
+        complement_mass = Q(4, 25)*(raw[1][1][0] + raw[2][2][0] + 2*raw[1][2][0])
+        passed = (1-eta)*singlet_mass
+        failed = complement_mass + eta*singlet_mass
+        assert 0 < passed < accepted and failed > 0
+        readouts.append((passed, failed, accepted))
+
+    first, second = readouts
+    assert first[2] != second[2]
+    assert all(passed + failed == accepted for passed, failed, accepted in readouts)
+    passed, failed, accepted = map(sum, zip(*readouts, strict=True))
+    assert passed + failed == accepted == Q(1266947203801, 36000000000000) > 0
+    alice_sign_mass = Q(13, 90)*(1 + Q(99, 100)**2)
+    assert accepted < alice_sign_mass
+    pooled = passed/accepted
+    assert passed/alice_sign_mass < pooled
+    assert pooled == Q(5190194285413381094400, 5190713369345280019801) > target
+    branch_fractions = (first[0]/first[2], second[0]/second[2])
+    assert min(branch_fractions) < pooled < max(branch_fractions)
+    assert pooled != sum(branch_fractions)/2
+    singlet_fraction = passed/((1-eta)*accepted)
+    assert 0 < singlet_fraction-pooled <= eta
+    print(f"PASS rank-two calibrated instrument p={accepted} analyzer_fraction={pooled}")
+
+    # Use the same retention on each original sign, with two selection rules.
+    retention = Q(1, 100)
+    failure_first_pass = Q(0)
+    retained = Q(0)
+    for branch_pass, branch_fail, branch_accept in readouts:
+        kept = retention*branch_accept
+        assert 0 < branch_fail < kept <= branch_pass
+        # Failure-first keeps branch_fail and fills from passes.
+        # Pass-first can fill the entire retained mass from passes.
+        failure_first_pass += kept-branch_fail
+        retained += kept
+    lower = failure_first_pass/retained
+    assert retained == retention*accepted
+    assert lower == 1-(1-pooled)/retention
+    assert lower == Q(5138804976155387479701, 5190713369345280019801) < target
+    assert min(1, pooled/retention) == 1
+    print(f"PASS matched post-herald retention {retention} gives pass fractions {lower} and 1")
+
+
 def check_map_analyzer_tolerances():
     tolerance = Q(1, 10000)
     shift = (Q(29, 200) + Q(79, 200))*tolerance
@@ -744,6 +816,41 @@ def check_map_analyzer_tolerances():
         assert fraction_lower > target
         print(f"PASS calibrated endpoints delta={delta} rank_two_required={rank_two}"
               f" p=[{p_min},{p_max}] analyzer_fraction>={fraction_lower} > {target}")
+
+        if rank_two:
+            check_joint_calibration(delta, nonsinglet_amplitude, tolerance)
+
+
+def check_joint_calibration(delta, nonsinglet_amplitude, eta):
+    tau, target = Q(1, 8000), Q(99, 100)
+    displacement = Q(27, 50)*tau
+    amplitude = Q(2, 15)-Q(5, 6)*delta
+    assert amplitude > displacement > 0 and nonsinglet_amplitude > 0
+    original_floor, retention_floor = Q(495001, 500000), Q(4999, 5000)
+    for floor, expected_J, expected_margin in (
+        (target, Q(85382113, 50000000000000),
+         Q(80042011551661, 625000000000000000000000000)),
+        (original_floor, Q(8380416251, 5000000000000000),
+         Q(531864006053520001, 25000000000000000000000000000000)),
+    ):
+        # Compare the shared displacement against the unit cone normal.
+        v = floor + eta
+        assert 0 < v < 1
+        J = amplitude**2*(1-v) - displacement**2 - nonsinglet_amplitude**2*v
+        cross_margin = J**2 - 4*displacement**2*nonsinglet_amplitude**2*v
+        assert J == expected_J > 0
+        assert cross_margin == expected_margin > 0
+    rectangular = (amplitude-displacement)**2/(
+        (amplitude-displacement)**2 + (nonsinglet_amplitude+displacement)**2)
+    assert target + eta - rectangular == Q(19322773, 2522290730000) > 0
+    acceptance_change = 2*(Q(13, 45)*delta + (Q(13, 90)+delta)*min(1, 2*tau))
+    p_min, p_max = Q(8, 225)-acceptance_change, Q(8, 225)+acceptance_change
+    assert 0 < p_min == Q(53461, 1800000) < p_max == Q(74539, 1800000) < 1
+    assert 0 < retention_floor <= 1
+    assert 1 - (1-original_floor)/retention_floor == target
+    print(f"PASS joint rank-two budgets tau={tau} eta={eta} p=[{p_min},{p_max}]"
+          f" analyzer_fraction>{original_floor}")
+    print(f"PASS same-law retention at least {retention_floor} gives retained_fraction>{target}")
 
 
 if __name__ == "__main__":

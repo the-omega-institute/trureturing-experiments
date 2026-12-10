@@ -643,6 +643,77 @@ The rank-five witness above belongs to the arbitrary-rank uncertainty
 set with exact maps and analyzer. Its fraction \(1002/1013\) still
 rules out a uniform \(99/100\) floor in that set.
 
+## Joint map and analyzer calibration
+
+Keep the fixed source, public sign feed-forward and either effect regime above.
+For each sign assume both aligned map errors \(a_s,b_s\le\tau\), and use the
+same complete analyzer with \(\|M-P_-\|_{\rm op}\le\eta\). Take
+\(A=2/15-5\delta/6\), \(w=\sqrt W\) for the applicable leakage bound, and
+\[
+ d=\tau\left(\sqrt{4/225+(13/45)\delta}+\sqrt{13/90+\delta}\right)
+ \le 27\tau/50 .
+\]
+For \(c>0\) and \(v=c+\eta<1\), a sufficient calibration region is
+\[
+ d\le A\sqrt{1-v}-w\sqrt v .
+\]
+Uniform rational bounds \((A_{\rm lower},w_{\rm upper})\) are
+\((53/400,727/50000)\) for arbitrary rank at \(\delta\le1/1000\), and
+\((1/8,1243/100000)\) for rank two on both signs at \(\delta\le1/100\).
+Any upper bound on \(d\) can be used.
+
+For each sign let \(x,y\) be the singlet and complement projection norms
+of the reference purification, and let \(x',y'\) be the actual norms.
+Then \(x\ge A,\ y\le w\) and reverse triangle in each orthogonal sector
+gives \((x'-x)^2+(y'-y)^2\le d_s^2\le d^2\).
+The pairing of \((x',y')\) with the unit normal
+\((\sqrt{1-v},-\sqrt v)\) is at least \(A\sqrt{1-v}-w\sqrt v-d\).
+The region implies \(x'\ge A-d>0\) and
+\((x')^2\ge v((x')^2+(y')^2)\). Pooling yields \(f'/p'\ge v\), and
+\(|m'-f'|\le\eta p'\) yields \(m'/p'\ge c\). A strict cone inequality
+gives a strict floor. This is a sufficient region for physical instruments.
+
+For rational bounds, write \(J=A^2(1-v)-d^2-w^2v\).
+Squaring the nonnegative sides twice gives the equivalent tests
+\(J\ge0\) and \(J^2\ge4d^2w^2v\), with both comparisons strict for a
+strict floor. At rank two and \(\delta=1/100\), the pair
+\((\tau,\eta)=(1/8000,1/10000)\) gives \(m'/p'>99/100\) and
+\(53461/1800000\le p'\le74539/1800000\).
+The replay checks these bounds and a calibrated rank-two fixture with
+unequal branch acceptances and unequal analyzer fractions. It uses
+\(F_s=r_s^2E_s\), with \((r_+,r_-)=(99/100,1)\), Bob's map
+\((1-\tau)B\) on each sign, and \(M=(1-\eta)P_-\). Alice applies
+\(\operatorname{diag}(1,(1-t_s^2+2it_s)/(1+t_s^2))\) to the reference
+decoder output with \((t_+,t_-)=(1/16000,1/32000)\).
+
+### Original herald and later retention
+
+The original herald \(H\) consists of Alice's public sign and Bob's
+matched accept. On every \(H\) trial the calibrated analyzer supplies
+one label \(Y\), with no-click assigned to failure. The pooled pass
+and fail masses are \(m'\) and \(p'-m'\), so their sum \(p'>0\) is the
+observable denominator. Sum the masses before dividing. The population
+analyzer fraction \(m'/p'\) differs from the conditional squared singlet
+fidelity \(f'/p'\) by at most \(\eta\).
+
+If a later flag \(R\) selects from the same completed readout law,
+write \(u=\Pr(Y=+\mid H)\) and \(r=\Pr(R\mid H)>0\).
+The retained pass mass conditional on \(H\) lies between
+\(\max(0,r+u-1)\) and \(\min(u,r)\) by containment. Retaining failures
+or passes first attains the two endpoints, with thinning within a class.
+Dividing by \(r\) gives the sharp retained fraction interval
+\[
+ [\max(0,1-(1-u)/r),\ \min(1,u/r)].
+\]
+The replay certifies \(u>495001/500000\) at the same rank-two budgets,
+so \(r\ge4999/5000\) on this law suffices for a retained floor strictly
+above \(99/100\). Conditional independence of \(R\) and \(Y\) given
+\(H\) preserves \(u\). Equal retention by sign permits outcome
+selection. In the replay, keeping \(1/100\) on each sign yields a
+fraction below \(99/100\) when failures are kept first, and one when
+passes are kept first. A state-changing filter before analysis needs a
+verified joint readout law or calibration for the filtered experiment.
+
 ## Exact replay
 
 ~~~sh
@@ -657,3 +728,5 @@ rank-five witness with the pooled acceptance denominator.
 It also checks the simultaneous calibration endpoints and pools both
 analyzer outcomes in an exact two-sign fixture with unequal branch
 acceptance probabilities.
+The joint calibration check verifies the larger rank-two map budget,
+the complete analyzer denominator and the retention examples.
