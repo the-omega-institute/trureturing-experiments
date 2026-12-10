@@ -310,6 +310,72 @@ The error is below \(1/20\) for \(0\le\delta<\delta_*\) and equals
 million in total variation per shot under the stated independence
 and allocation assumptions.
 
+## Two-stage allocation using the pilot scores
+
+Use the same fixed-state, independently prepared, calibrated triangle
+experiment. Collect \(165,166,166\) pilot copies. Choose where to spend
+the final two copies from the three pilot score sums.
+
+- If exactly one sum is zero, spend both copies on that edge.
+- If exactly two sums are zero, spend one copy on each tied edge.
+- If no sum is zero and at least one has absolute value one, spend both
+  copies on the first such edge in the prescribed order.
+- In every other case spend both copies on the first edge.
+
+Use the parity of the three final sum signs and a fair class draw at
+ties. This policy uses exactly 499 copies and has worst-state error
+between \(4994042660279230/10^{17}\) and \(4994042660279231/10^{17}\).
+Both endpoints are below \(1/20\).
+
+The uniform prior makes the three triangle signs and the nuisance
+sign independent. The conditional likelihood along each realized
+adaptive path still factors by sign. Each action is a deterministic
+function of the observed history, so it contributes the same selection
+factor under all sign assignments for that history. If
+\(h(s)=|(7/3)^s-1|/((7/3)^s+1)\), the conditional mean reliability of
+the parity classifier is the product of the three \(h\) values.
+All allocations above use only magnitudes and a fixed ordering.
+Changing any calibrated edge sign negates its score, preserves the
+decision about allocation, and negates the corresponding predicted sign.
+Thus every state has the same error. The classifier attains
+the Bayes risk for this policy and hence its minimax risk.
+
+For one edge, an extra copy increases expected \(h\) by \(8/125\)
+at zero, with no increase at a nonzero sum. To see this, the posterior
+mean of the sign is a martingale, and from a nonzero sum one step can
+at most reach zero without changing sign. Applying this one-step
+calculation twice gives the two-copy increase \(1840/15625\) at zero,
+\(336/78125\) at absolute sum one, and zero at larger magnitudes.
+At absolute sum one, \(h=2/5\), so the relative gain is \(168/15625\).
+These cases determine an optimal allocation of the final two copies
+given the pilot. When all three pilot sums are zero, at least one
+edge will remain tied.
+
+For pilot count \(n_i\), let \(A_i\) denote its integer score-sign
+sum as above, \(T_i\) the coefficient at score zero, and \(C_i\)
+the coefficient at score one minus that at minus one. Dividing
+\(A_i,T_i,C_i\) by \(125^{n_i}\) gives the mean of \(h\), the tied
+probability, and the mean of \(h\) on absolute sum one. The numerator
+\(V\) of the final mean reliability over denominator \(D=125^{499}\)
+is
+\[
+ V=125^2\prod_i A_i
+ +1840\sum_i T_i\prod_{j\ne i}A_j
+ +64\sum_i A_i\prod_{j\ne i}T_j
+ +168\left(\prod_i A_i-\prod_i(A_i-C_i)\right).
+\]
+The three added terms come from one tie, two ties, or an absolute
+one without ties. The replay verifies the stated interval by
+integer comparisons with \((D-V)/(2D)\).
+
+A simpler policy uses 501 pilot copies with counts \(167,167,167\).
+Spend the last copy on the unique tie when present and otherwise
+use the first edge. For \(r=A_{167}/125^{167}\) and
+\(d=8T_{167}/125^{168}\), the resulting reliability \(r^3+3r^2d\)
+exceeds the optimal 503-copy fixed reliability \(r(r+d)^2\) by
+\(rd(r-d)>0\). The optimal budget among all adaptive policies
+remains open.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
