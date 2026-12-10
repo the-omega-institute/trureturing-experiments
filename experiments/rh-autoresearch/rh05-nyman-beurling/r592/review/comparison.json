@@ -1,0 +1,30 @@
+{
+  "scope": "independent comparison of complete serialized physical consumers; not Lean",
+  "program_sha256": "6877e00f5c4ce26c696d1c05bf8bc8e19a0e998ab99f988c42c541d05c258b27",
+  "owner_consumer_sha256": "cd2c41537dfbf4255e9a6c7bd74a3fb668294a53de965dfb44c1d9ebe58b3bd0",
+  "independent_consumer_sha256": "f572d806acc00bf0dd2e41cd033f97d396a0f127200561d67063d583f63c8a5d",
+  "original_pair_exclusion_claimed": false,
+  "initial_width_interval_overlap_exit": 1,
+  "width_comparison_uses_exact_endpoint_inclusion": true,
+  "counts": {
+    "independent_consumer_current_program": 1,
+    "owner_consumer_current_program": 1,
+    "both_consume_same_owner_source": 1,
+    "same_original_input": 1,
+    "same_common_cf_length": 1,
+    "same_no_new_common_digit": 1,
+    "same_next_digit_range": 1,
+    "physical_tubes_overlap": 1,
+    "independent_outer_union_tube_contains_owner_tube": 1,
+    "same_denominator_gap_formula_overlaps": 1,
+    "same_joint_reciprocal_phase": 1,
+    "both_leave_first_negative_unacquired": 1,
+    "same_exact_physical_child": 23,
+    "same_full_reduced_physical_denominator": 23,
+    "physical_child_height_balls_overlap": 23,
+    "physical_child_normalized_heights_overlap": 23,
+    "all_direct_child_signs_agree": 23,
+    "neither_claims_original_pair_exclusion": 1
+  },
+  "total_assertions": 128
+}
