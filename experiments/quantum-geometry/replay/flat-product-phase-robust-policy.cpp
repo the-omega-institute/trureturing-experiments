@@ -6,8 +6,11 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <charconv>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
+#include <system_error>
 #include <vector>
 #include <openssl/bn.h>
 #include <memory>
@@ -85,6 +88,20 @@ struct Row {
 };
 
 int main(int argc, char** argv) {
+    std::vector<uint64_t> tolerances;
+    for (int arg = 1; arg < argc; ++arg) {
+        const std::string_view input(argv[arg]);
+        uint64_t tolerance = 0;
+        const auto end = input.data() + input.size();
+        const auto parsed = std::from_chars(input.data(), end, tolerance);
+        if (parsed.ec != std::errc{} || parsed.ptr != end || tolerance > den*6/125) {
+            std::cerr << "Expected an integer conditional-TV numerator over "
+                      << den << " at most " << den*6/125 << ".\n";
+            return 2;
+        }
+        tolerances.push_back(tolerance);
+    }
+
     std::vector<Score> representatives;
     std::vector<int> ids(2*(cap[0]+1)*(cap[1]+1)*(cap[2]+1)*(cap[3]+1)*(cap[4]+1),-1);
     for (int x=0; x<=cap[0]; ++x) for (int y=0; y<=cap[1]; ++y)
@@ -198,9 +215,7 @@ int main(int argc, char** argv) {
         }
     }
 
-    for (int arg=1; arg<argc; ++arg) {
-        uint64_t tolerance=std::stoul(argv[arg]);
-        assert(tolerance <= den*6/125);
+    for (const uint64_t tolerance : tolerances) {
         std::vector<uint64_t> old=terminal, next(size);
         for (int h=1; h<=horizon; ++h) {
             for (int i=0; i<size; ++i) {
