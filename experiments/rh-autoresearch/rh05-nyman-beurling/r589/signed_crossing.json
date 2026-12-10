@@ -1,0 +1,91 @@
+{
+  "scope": "written conditional mathematics and finite directed controls; not Lean",
+  "program_sha256": "0b8a8bf6ae251adae36da0ab843acca50e15b873ed5aee21bb85f067fb7fb67a",
+  "fitted_J_fixtures": 135,
+  "rational_source_program_sha256": "1d800e77bb40a149c0cefcd9c2adf37f4e8e79d77b2b0a6ec440e1f5646fe6be",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "source_sha256": "a57c43ea0680e1c7c9be4281da8ac66a7fdba4a35fecff5d386e8605ca9c4484",
+  "native_parent_sha256": "e8829adf82020ffd6743f4b97802287c5be87f0c362e9c6887ac7f57a10b6d2f",
+  "normalized_phase_four": [
+    "[0.200537203646727734371064503248771997500036359013196835520447829667823737194486034751075501 +/- 1.25e-91]",
+    "[0.200537203646727734371064503248771997500036359013196835520447829667823737194486034751075501 +/- 1.25e-91]"
+  ],
+  "full_denominator_bits": 4776,
+  "full_denominator_sha256": "56ddb288656ede42868a6a5630c9b472ba3d80c50b6d6d777e41b93ebcc4448d",
+  "F_at_physical_phase_four": [
+    "[-7.27070703082633814576046821863992033073682989977970171771835115210667884765135964661631648e-245 +/- 1.37e-335]",
+    "[2.91292933682815133522032576909408161634452831499238752826465930098099109671316069780000671e-244 +/- 1.85e-334]"
+  ],
+  "parent_q_cubed_F_at_phase_four": [
+    "[-2.59101777370344632095500502146222909831377542210749243145719140230687733755665155073737127e+4066 +/- 4.52e+3976]",
+    "[1.03806295729075196885148765572539770845373119242508336246355553385477849457815458629680455e+4067 +/- 2.40e+3977]"
+  ],
+  "source_radius_all_allowances_and_serialization": [
+    "[1.82000000904366212286764600564410610586131252178661089345513061887426129744004288319228144e-244 +/- 4.82e-334]",
+    "[1.82000000904366212286764600564410610586131252178661089345513061887426129744004288319228144e-244 +/- 4.82e-334]"
+  ],
+  "slope_magnitude_A": [
+    "[3.24693173226803752870697861894299577915760902627590492977678252308869480164349728750932906e+4068 +/- 4.32e+3978]",
+    "[3.24693173226803752870697861894299577915760902627590492977678252308869480164349728750932906e+4068 +/- 4.32e+3978]"
+  ],
+  "uniform_chord_error_upper": [
+    "[306.181504723455431377155084247022093467112728158960924190238528796450342194160036946538714 +/- 4.66e-88]",
+    "[306.181504723455431377155084247022093467112728158960924190238528796450342194160036946538714 +/- 4.66e-88]"
+  ],
+  "uniform_geometric_extra_upper": [
+    "[0.0437369741962597774690011668818085482563990622893862211142044278140708462618519545543337229 +/- 2.47e-92]",
+    "[0.0437369741962597774690011668818085482563990622893862211142044278140708462618519545543337229 +/- 2.47e-92]"
+  ],
+  "conditional_crossing_gap_barrier": [
+    "[1.61911688864871599806339494257870292710748843404761606320757341227162318511862040640720651e+4069 +/- 2.70e+3979]",
+    "[1.61911688864871599806339494257870292710748843404761606320757341227162318511862040640720651e+4069 +/- 2.70e+3979]"
+  ],
+  "ratio_to_retained_all_pair_barrier": [
+    "[4.98660588566712817551904661249582235198064233076894290315478727703307303890263349848698002 +/- 4.82e-90]",
+    "[4.98660588566712817551904661249582235198064233076894290315478727703307303890263349848698002 +/- 4.82e-90]"
+  ],
+  "strict_crossing_log_physical_height_upper": [
+    "[-3.24693000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+4068 +/- 1e+3974]",
+    "[-3.24693000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+4068 +/- 1e+3974]"
+  ],
+  "physical_height_prefactor_log": [
+    "[6059.84616784208935038780300580202554921022786801780676790002263902581752613620710274839742 +/- 3.01e-87]",
+    "[6059.84616784208935038780300580202554921022786801780676790002263902581752613620710274839742 +/- 3.01e-87]"
+  ],
+  "phase_four_center_height_resolved": false,
+  "both_original_root_equations_and_literal_N_preserved": true,
+  "both_roots_known_to_cross_phase_four": false,
+  "original_root_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "exact_geometric_coefficient": 1,
+    "phase_fraction_partition": 1,
+    "phase_and_geometric_coefficients_agree": 1,
+    "exact_signed_complete_crossing_chord": 1,
+    "exact_center_height_source_sign": 1,
+    "fixture_in_general_domain": 45,
+    "complete_cusp_remainder": 90,
+    "both_fitted_root_equations": 135,
+    "literal_complete_source_signed_identity_including_ties": 135,
+    "general_chord_debit": 135,
+    "general_geometric_debit": 135,
+    "literal_center_height_source_sign_including_tie": 135,
+    "same_fixed_odd_center": 1,
+    "unchanged_original_input": 1,
+    "retained_source_identity": 1,
+    "full_reduced_physical_denominators": 1,
+    "same_original_chart_center_four": 1,
+    "phase_four_crosses_acquired_tube_only": 1,
+    "same_original_root_coordinate_domain": 1,
+    "whole_normalized_segment_in_same_ordered_cylinder": 1,
+    "whole_normalized_segment_in_original_physical_domain": 1,
+    "center_four_in_original_physical_supplier_domain": 1,
+    "actual_center_height_sign_unresolved": 1,
+    "all_acquired_crossings_have_small_actual_reciprocal_width": 1,
+    "native_uniform_signed_and_geometric_debits": 1,
+    "stronger_original_gap_barrier_retained": 1,
+    "crossing_branch_gap_barrier_stronger": 1
+  },
+  "total_assertions": 830
+}
