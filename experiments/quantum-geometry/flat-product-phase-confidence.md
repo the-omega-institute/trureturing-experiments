@@ -252,6 +252,65 @@ The count covers the three-setting experiment. Any separately required
 equal-midpoint measurements add to the total.
 
 
+## Calibration drift at the 503-copy allocation
+
+Fix one of the two triangle schedules and use counts (167,168,168).
+Conditional on the fixed unknown state, keep all shots independent.
+Allow each shot's actual law on the full labelled outcomes to have
+total variation distance at most (delta) from its calibrated law.
+Here total variation is one half of the sum of absolute probability
+differences. The actual laws may vary from shot to shot.
+
+Put (d=min(delta,4/125)). For a score oriented to its true edge sign,
+let (r_n(d)) be the expected sign of a sum of (n) independent draws
+from the law
+[
+ Pr(-1)=6/125+d,qquad Pr(0)=105/125,qquad Pr(1)=14/125-d .
+]
+The minimax error of the fixed experiment is
+[
+ rac{1-r_{167}(d)r_{168}(d)^2}{2}.
+]
+To prove the upper bound, coarsen each full outcome to the oriented
+score on the one triangle edge read by its setting. Total variation
+bounds the probabilities of scores at least (1) and at least (0)
+below by (14/125-d) and (119/125-d), respectively, when
+(delta=d). Coupling each score to an independent draw from the
+displayed law by matching quantiles shows that the actual sum has
+expected sign at least (r_n(d)). The sign expectations are
+nonnegative since (dle4/125). The three edge-group decisions are
+independent. Their product with a fair class draw on ties attains the
+bound. When (deltage4/125), a fair class draw has error (1/2).
+
+For the matching lower bound, in the rectangle for the triangle edge
+flip the reported left sign with probability (125d/8). Leave every
+other label, including the second active rectangle at ((4,0)),
+unchanged. The full label swap exchanges score masses (14/125) and
+(6/125) at either edge sign, so this channel has total variation
+cost (d). The full likelihood ratio for a scored edge with total
+(S) becomes (((14/125-d)/(6/125+d))^S). Under the uniform prior
+on the 16 states, the observed edge signs are independent fair bits
+and the likelihood still factors over edges. The Bayes decision for
+the class parity therefore uses exactly the three sum signs and a
+fair draw at ties. Its error attains the expression above, which
+lower bounds the minimax error among all full-transcript classifiers.
+At (d=4/125) the three scored edges have identical laws for both
+signs and the class parity is a fair bit conditional on the transcript.
+
+Moving probability from (+1) to (-1) strictly decreases (r_n(d))
+for (n>0) on this interval. Coupling all other coordinates gives
+monotonicity, and the event where they are all zero gives strictness.
+The exact cutoff (delta_*) solves
+(r_{167}(delta_*)r_{168}(delta_*)^2=9/10), with rational bracket
+[
+ rac{74421419721156}{10^{19}} < delta_* <
+ rac{74421419721157}{10^{19}} .
+]
+Thus the error is strictly below (1/20) for (0ledelta<delta_*),
+and equals (1/20) at the cutoff. The tolerance is about
+(7.44214) parts per million in total variation per shot. This result
+uses the independent-shot model and the stated fixed triangle allocation.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
