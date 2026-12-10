@@ -1147,20 +1147,38 @@ def verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack,
         tuple(Fraction(entry, width) for entry in row)
         for row, width in zip(factor, widths, strict=True)
     )
+    # Differentiate the exact rank-13 sign chord at its octonion endpoint.
+    quotient_derivative = Fraction(1, 8) + Fraction(64, 4 * 5 * 10**2)
+    sign_chord_coefficient = quotient_derivative / 64
+    assert sign_chord_coefficient == Fraction(157, 64000)
+
     tangent_dimensions = []
     orbit_ranks = []
+    equality_dimensions = []
     for grade, grade_rectangles in enumerate(rectangles):
         basis = tuple(map(flatten, grade_rectangles))
         dimension = len(basis)
         unit = identity(dimension)
         assert multiply(basis, transpose(basis)) == unit
-        compressed = tuple(flatten(multiply(multiply(kernel, r), kernel))
-                           for r in grade_rectangles)
+        kernel_restrictions = tuple(multiply(multiply(kernel, r), kernel)
+                                    for r in grade_rectangles)
+        compressed = tuple(map(flatten, kernel_restrictions))
         compression_form = multiply(compressed, transpose(compressed))
         inverse_images = tuple(multiply(inverse_factor, r) for r in grade_rectangles)
         images = tuple(map(flatten, inverse_images))
         q_images = tuple(flatten(multiply(image, q)) for image in inverse_images)
         curvature = add(multiply(q_images, transpose(images)), scale(-bound, unit))
+
+        # First-order saturation forces S P D P = 0, where P is the
+        # kernel projector and S is the positive directional slack.
+        slack_restrictions = tuple(flatten(multiply(slack, block))
+                                   for block in kernel_restrictions)
+        equality_space = nullspace(transpose(slack_restrictions), dimension)
+        slopes = scale(-2, multiply(basis, transpose((flatten(anchor),))))
+        shifted_curvature = add(curvature, scale(
+            sign_chord_coefficient, multiply(slopes, transpose(slopes))))
+        check_psd(shifted_curvature, equality_space)
+        equality_dimensions.append(len(equality_space))
 
         tangent = nullspace(compression_form, dimension)
         orbit_coordinates = multiply(orbit[grade], transpose(basis))
@@ -1200,10 +1218,9 @@ def verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack,
     assert small_gap == Fraction(433, 6400000) > 0
     assert (large_coefficient, small_coefficient) == (Fraction(343, 13200), Fraction(343, 16000))
 
-    # Expand the exact sign chord from the rank-13 witness.
-    quotient_derivative = Fraction(1, 8) + Fraction(64, 4 * 5 * 10**2)
-    sign_chord_coefficient = quotient_derivative / 64
-    assert sign_chord_coefficient == Fraction(157, 64000)
+    assert equality_dimensions == [1, 2, 2, 2, 4, 4, 4, 4]
+    print(f"Sharp asymptotic near-orbit quadratic coefficient={sign_chord_coefficient}, "
+          f"equality space dimension={sum(equality_dimensions)}")
     print(f"Near-octonion tail certificate tangent rank={sum(tangent_dimensions)} "
           f"orbit rank={sum(orbit_ranks)} leading={bound} "
           f"quadratic bounds={large_coefficient},{small_coefficient} "
