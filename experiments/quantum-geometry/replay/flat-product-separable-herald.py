@@ -471,14 +471,31 @@ def check_mixed_public_first_effect():
                 for sign in (1, -1)]
     singlet = (0, 1, -1, 0)
     target = [[(Q(1, 9)*u*v, 0) for v in singlet] for u in singlet]
+    eigenvalues = (Q(1, 2), Q(2, 9))
+    high, low = eigenvalues
+    nominal_amplitude = Q(2, 15)
+    kernel_vector = (ZERO, ZERO, ZERO, ONE, ZERO)
     effects = []
     for columns in branches:
         partner = tuple(octonion_conjugate(v) for v in columns)
         raw = [[scale(4, value) for value in row] for row in branch_gram(columns, partner)]
         assert raw == target
-        assert gram(columns) == [[(Q(1, 2), 0), ZERO], [ZERO, (Q(2, 9), 0)]]
-        assert Q(2, 25)*trace(raw) == Q(4, 225)
-        effects.append([[scale(2, value) for value in row] for row in local_effect(columns)])
+        assert gram(columns) == [[(high, 0), ZERO], [ZERO, (low, 0)]]
+        nominal_mass = Q(2, 25)*trace(raw)
+        assert nominal_mass == nominal_amplitude**2 == Q(4, 225)
+        effect = [[scale(2, value) for value in row] for row in local_effect(columns)]
+        effects.append(effect)
+        first_mass = trace(effect)/5
+        assert first_mass == Q(13, 90) and nominal_mass/first_mass == Q(8, 65)
+
+        # The decoder sends extra e3 mass to Alice's zero state.
+        # branch_gram scales both inputs by 1/sqrt(2), while Bob uses sqrt(2).
+        leakage = [[scale(Q(8, 25), value) for value in row]
+                   for row in branch_gram((kernel_vector,), partner)]
+        assert leakage == [[(Q(1, 25), 0), ZERO], [ZERO, (Q(4, 225), 0)]]
+        acceptance = nominal_mass + trace(leakage)/100
+        singlet_mass = nominal_mass + leakage[1][1][0]/200
+        assert singlet_mass/acceptance == Q(402, 413) < Q(39, 40)
 
     opposite_partner = tuple(octonion_conjugate(v) for v in branches[1])
     cross = branch_gram(branches[0], opposite_partner)
@@ -500,6 +517,29 @@ def check_mixed_public_first_effect():
     assert [[add(combined[i][j], scale(-1, effects[0][i][j])) for j in range(5)]
             for i in range(5)] == effects[1]
     print("PASS mixed public branches give 4/225 each and the private rank-three effect fails.")
+
+    # Both signed-table marginals are I/5 by the parity check in check_fixture.
+    # Bound the error in the two support rows of the square-root instrument.
+    assert sum(1/value for value in eigenvalues)/5 == Q(13, 10) <= Q(6, 5)**2
+    for delta, rank_two, mass_target, fidelity_target in (
+        (Q(1, 1000), False, Q(982081, 28125000), Q(29, 30)),
+        (Q(1, 100), True, Q(8281, 281250), Q(39, 40)),
+    ):
+        error = Q(6, 5)*delta
+        amplitude = nominal_amplitude - error
+        assert amplitude > 0
+        singlet_lower = amplitude**2
+        kernel_trace = 3*delta
+        if rank_two:
+            gap = low - delta
+            assert gap > 0
+            kernel_trace = min(kernel_trace, 2*delta**2/gap)
+        nonsinglet_upper = error**2 + kernel_trace/5
+        assert 2*singlet_lower == mass_target
+        assert (1 - fidelity_target)*singlet_lower >= fidelity_target*nonsinglet_upper
+        print(f"PASS perturbation delta={delta} rank_two_required={rank_two}"
+              f" pooled_acceptance>={mass_target} pooled_singlet_mass>={mass_target}"
+              f" accepted_fidelity>={fidelity_target}")
 
 
 if __name__ == "__main__":

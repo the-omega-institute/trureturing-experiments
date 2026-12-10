@@ -412,6 +412,63 @@ first effect and its \(4/225\) branch is again attainable.
 The replay checks the matched singlet products, a crossed
 product, and the first and terminal effect budgets.
 
+
+## Perturbed public effects with a fixed decoder
+
+Use the preceding signed-octonion source and the two nominal
+effects \(E_s=A_sA_s^\dagger\), \(s=+,-\), each with positive
+eigenvalues \(1/2,2/9\). The perturbed effects \(F_s\succeq0\)
+satisfy \(F_++F_-\preceq I\) and \(\|F_s-E_s\|_{\rm op}\le\delta\).
+Alice uses the square-root Kraus operator \(\sqrt{F_s}\) and
+sends the sign. Bob uses his nominal contraction \(B_s^\dagger\).
+Alice decodes the nominal support isometrically and maps its
+orthogonal complement to \(|0\rangle\) through separate Kraus
+terms. This decoder is trace preserving. Bob's flag records
+acceptance.
+
+Let \(p_s\) and \(f_s\) be the accepted trace and the singlet
+projector expectation in the subnormalized output for sign \(s\).
+Write \(p=p_++p_-\) and \(f=f_++f_-\) per original input, with
+aborts contributing zero. The squared singlet fidelity conditioned
+on acceptance is \(f/p\). Nominally \(p=f=8/225\).
+
+For \(R=\sqrt{F_s}-\sqrt{E_s}\), the equality
+\(\sqrt{E_s}R+R\sqrt{F_s}=F_s-E_s\) bounds each nominal support
+row of \(R\) by \(\delta/\sqrt{\lambda}\), where \(\lambda\) is
+the corresponding positive eigenvalue. To see this, multiply
+the row of \(F_s-E_s\) on the right by
+\((\sqrt{\lambda}I+\sqrt{F_s})^{-1}\). The source marginal \(I/5\)
+and Bob's contraction bound the change in the purified support
+output by \(\sqrt{13/10}\,\delta\le6\delta/5\).
+The nominal singlet amplitude has norm \(2/15\), so the
+support contributes at least \(L=(2/15-6\delta/5)^2\) to \(f_s\)
+and contributes at most \((6\delta/5)^2\) nonsinglet mass.
+
+Write \(Q_s\) for the projection onto the nominal kernel. The
+decoded kernel contributes accepted mass at most
+\(\operatorname{tr}(Q_sF_sQ_s)/5\). The trace is at most
+\(d=3\delta\). If \(F_s\) has rank two, its least positive
+eigenvalue is at least \(2/9-\delta\). Then \(Q_sF_s\) has
+rank at most two and norm at most \(\delta\), giving the
+stronger trace bound \(d=2\delta^2/(2/9-\delta)\).
+With \(W=(6\delta/5)^2+d/5\), each sign satisfies
+\(f_s\ge L\) and \(p_s-f_s\le W\). Hence
+\[
+ p\ge f\ge 2L,\qquad \frac fp\ge\frac{L}{L+W}.
+\]
+The support lower bound decreases and the leakage upper bound
+increases over either tested interval.
+
+| Operator-norm tolerance for each effect | Lower bound on \(p\) and \(f\) | Lower bound on \(f/p\) |
+|---|---:|---:|
+| \(\delta\le 1/1000\) | \(982081/28125000\) | \(29/30\) |
+| \(\delta\le 1/100\), both perturbed effects of rank two | \(8281/281250\) | \(39/40\) |
+
+The replay verifies the nominal effects and the rational
+endpoints. It also checks a kernel perturbation with leakage
+linear in \(\delta\), which tests the rank condition used for
+the quadratic leakage estimate.
+
 ## Exact replay
 
 ~~~sh
