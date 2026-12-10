@@ -157,10 +157,91 @@ def check_stronger_budget():
     print("PASS paired 2-by-2 PSD relaxation at p5=19 and Q5=173/16")
 
 
+def check_second_eigenvalue_budget():
+    multiplier = Q(7, 2)
+    distinct = ((1, 3), (2, 3), (2, 3), (2, 3), (2, 1))
+    coincident = ((1, 1), (2, 3), (2, 3), (2, 3), (2, 3))
+
+    def score(a, b):
+        gap = min(Q(a+b), multiplier)
+        return multiplier * (a+b+gap)/2 - (gap**2-(a-b)**2)/4
+
+    vertex_bound = sum(score(a, b) for a, b in distinct)
+    assert vertex_bound == Q(223, 4)
+    assert sum(score(a, b) for a, b in coincident) == vertex_bound - Q(3, 2)
+    # Constants in the concentration and rank-two compression proof.
+    cutoff = Q(1, 8)
+    spread_bound = cutoff + Q(1, 16)
+    assert spread_bound == Q(3, 16) < Q(1, 4)
+    assert 1 - spread_bound == Q(13, 16)
+    assert spread_bound/(1-spread_bound) == Q(3, 13) < Q(1, 4)
+    assert multiplier/2 - Q(3, 2) == Q(1, 4)
+    assert multiplier/2 + (Q(3, 2)-3)/2 == 1
+    assert multiplier/2 + (Q(5, 2)-2)/2 == 2
+    assert Q(1, 2) - 2*spread_bound > 0
+    assert Q(3, 2) - spread_bound >= 1
+    assert 5 - 4*cutoff > multiplier
+    # Young's inequality with coefficient norm squared at most two.
+    rank_two_deficit = 2*((5+multiplier)/2 - 4)
+    correction = (rank_two_deficit - Q(2, 8))/2
+    assert correction == cutoff
+    support_constant = vertex_bound - correction
+    assert support_constant == Q(445, 8)
+    assert 19*multiplier - support_constant == Q(87, 8)
+
+    gaps = (multiplier, multiplier, Q(3), Q(3), Q(3))
+    squares, roots = [], []
+    for (a, b), gap in zip(distinct, gaps, strict=True):
+        cross_square = (gap**2 - (a-b)**2)/4
+        assert 0 <= cross_square <= a*b
+        upper, lower = (a+b+gap)/2, (a+b-gap)/2
+        assert upper+lower == a+b and upper*lower == a*b-cross_square
+        assert lower >= 0
+        squares.append(cross_square)
+        roots.extend((upper, lower))
+    assert squares == [Q(33, 16), Q(45, 16), Q(2), Q(2), Q(2)]
+    # Uncoupled padding provides the full 10+15 dimensions.
+    a_spectrum = sorted([a for a, _ in distinct] + [1] + [0]*4, reverse=True)
+    b_spectrum = sorted([b for _, b in distinct] + [1, 1] + [0]*8, reverse=True)
+    assert len(a_spectrum) == 10 and len(b_spectrum) == 15
+    assert max(a_spectrum) == 2 and max(b_spectrum) == 3
+    assert sum(a_spectrum[:5]) == 9 and sum(b_spectrum[:5]) == 13
+    assert sum(a_spectrum) == 10 and sum(b_spectrum) == 15
+    assert a_spectrum[4] == b_spectrum[4] == 1
+    assert sum(a*a for a in a_spectrum) == 18
+    assert sum(b*b for b in b_spectrum) == 39
+    spectrum = sorted(roots + [1]*3 + [0]*12, reverse=True)
+    assert len(spectrum) == 25 and spectrum[-1] >= 0
+    assert spectrum[:5] == [Q(17, 4), Q(4), Q(4), Q(15, 4), Q(3)]
+    assert sum(spectrum[:5]) == 19 and spectrum[1] == 4
+    assert sum(squares) == Q(87, 8)
+    assert sum(r*r for r in spectrum) == 57 + 2*sum(squares) == Q(315, 4)
+    assert multiplier*sum(spectrum[:5]) - sum(squares) == support_constant
+    assert 7 - (4+Q(1, 2))**2/5 == Q(59, 20) < spectrum[4]
+    # Signed perturbations establish the necessity of the new supporting slope.
+    for h in (Q(-1, 4), Q(1, 4)):
+        trial_gaps = (multiplier+h, multiplier+h, Q(3), Q(3), Q(3))
+        trial_upper = sorted(((a+b+g)/2 for (a, b), g in
+                              zip(distinct, trial_gaps, strict=True)), reverse=True)
+        trial_lower = [(a+b-g)/2 for (a, b), g in
+                       zip(distinct, trial_gaps, strict=True)]
+        assert min(trial_lower) >= 0 and min(trial_upper) >= max(1, *trial_lower)
+        trial_squares = [(g*g-(a-b)**2)/4 for (a, b), g in
+                         zip(distinct, trial_gaps, strict=True)]
+        assert all(0 <= q <= a*b for (a, b), q in zip(distinct, trial_squares, strict=True))
+        assert trial_upper[1] == 4 and sum(trial_upper) == 19+h
+        assert sum(trial_squares) == Q(87, 8) + multiplier*h + h*h/2
+        if h < 0:
+            assert sum(trial_squares) == Q(321, 32)
+            assert Q(87, 8) + Q(13, 4)*h - sum(trial_squares) == Q(1, 32)
+    print("PASS shifted support (7/2)*p5-445/8 and capped minimizer at p5=19, Q5=87/8")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     check_table()
     asymmetric_witness(canonical_gram())
     check_stronger_budget()
+    check_second_eigenvalue_budget()
     print("PASS conditional budget table and signed octonion attainment at 19")
