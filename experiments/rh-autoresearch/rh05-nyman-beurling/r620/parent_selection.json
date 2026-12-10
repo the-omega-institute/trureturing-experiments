@@ -1,0 +1,613 @@
+{
+  "scope": "exact finite arithmetic and algebraic identities; no Lean acceptance",
+  "program_sha256": "54dd07077bc97bb1af12f1043be2e6601fd7531a39b1d1648edeef3e450c6064",
+  "rational_cases": [
+    {
+      "gap": "1/2",
+      "Qmax": 0,
+      "candidates": []
+    },
+    {
+      "gap": "1/7",
+      "Qmax": 1,
+      "candidates": [
+        "-1"
+      ]
+    },
+    {
+      "gap": "1/31",
+      "Qmax": 3,
+      "candidates": []
+    },
+    {
+      "gap": "1/101",
+      "Qmax": 5,
+      "candidates": []
+    },
+    {
+      "gap": "1/2",
+      "Qmax": 0,
+      "candidates": []
+    },
+    {
+      "gap": "1/7",
+      "Qmax": 1,
+      "candidates": []
+    },
+    {
+      "gap": "1/31",
+      "Qmax": 3,
+      "candidates": []
+    },
+    {
+      "gap": "1/101",
+      "Qmax": 5,
+      "candidates": []
+    },
+    {
+      "gap": "1/2",
+      "Qmax": 0,
+      "candidates": []
+    },
+    {
+      "gap": "1/7",
+      "Qmax": 1,
+      "candidates": []
+    },
+    {
+      "gap": "1/31",
+      "Qmax": 3,
+      "candidates": []
+    },
+    {
+      "gap": "1/101",
+      "Qmax": 5,
+      "candidates": []
+    },
+    {
+      "gap": "1/2",
+      "Qmax": 0,
+      "candidates": []
+    },
+    {
+      "gap": "1/7",
+      "Qmax": 1,
+      "candidates": []
+    },
+    {
+      "gap": "1/31",
+      "Qmax": 3,
+      "candidates": []
+    },
+    {
+      "gap": "1/101",
+      "Qmax": 5,
+      "candidates": []
+    },
+    {
+      "gap": "1/2",
+      "Qmax": 0,
+      "candidates": []
+    },
+    {
+      "gap": "1/7",
+      "Qmax": 1,
+      "candidates": []
+    },
+    {
+      "gap": "1/31",
+      "Qmax": 3,
+      "candidates": []
+    },
+    {
+      "gap": "1/101",
+      "Qmax": 5,
+      "candidates": []
+    }
+  ],
+  "quadratic_cases": [
+    {
+      "gap": "1/190",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/380",
+      "Qmax": 10,
+      "candidates": []
+    },
+    {
+      "gap": "1/1520",
+      "Qmax": 21,
+      "candidates": []
+    },
+    {
+      "gap": "1/6080",
+      "Qmax": 42,
+      "candidates": []
+    },
+    {
+      "gap": "1/590",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "1/1180",
+      "Qmax": 18,
+      "candidates": []
+    },
+    {
+      "gap": "1/4720",
+      "Qmax": 37,
+      "candidates": []
+    },
+    {
+      "gap": "1/18880",
+      "Qmax": 74,
+      "candidates": []
+    },
+    {
+      "gap": "1/3890",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "1/7780",
+      "Qmax": 47,
+      "candidates": []
+    },
+    {
+      "gap": "1/31120",
+      "Qmax": 95,
+      "candidates": []
+    },
+    {
+      "gap": "1/124480",
+      "Qmax": 191,
+      "candidates": []
+    },
+    {
+      "gap": "1/26510",
+      "Qmax": 88,
+      "candidates": []
+    },
+    {
+      "gap": "1/53020",
+      "Qmax": 124,
+      "candidates": []
+    },
+    {
+      "gap": "1/212080",
+      "Qmax": 249,
+      "candidates": []
+    },
+    {
+      "gap": "1/848320",
+      "Qmax": 499,
+      "candidates": []
+    }
+  ],
+  "rectangle_cases": [
+    {
+      "gap": "1/190",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "21/3800",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "11/1900",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/200",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/190",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "21/3800",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "9/1900",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/200",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/190",
+      "Qmax": 7,
+      "candidates": []
+    },
+    {
+      "gap": "1/760",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "21/15200",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "11/7600",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "1/800",
+      "Qmax": 15,
+      "candidates": []
+    },
+    {
+      "gap": "1/760",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "21/15200",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "9/7600",
+      "Qmax": 15,
+      "candidates": []
+    },
+    {
+      "gap": "1/800",
+      "Qmax": 15,
+      "candidates": []
+    },
+    {
+      "gap": "1/760",
+      "Qmax": 14,
+      "candidates": []
+    },
+    {
+      "gap": "1/590",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "21/11800",
+      "Qmax": 12,
+      "candidates": []
+    },
+    {
+      "gap": "11/5900",
+      "Qmax": 12,
+      "candidates": []
+    },
+    {
+      "gap": "19/11800",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "1/590",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "21/11800",
+      "Qmax": 12,
+      "candidates": []
+    },
+    {
+      "gap": "9/5900",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "19/11800",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "1/590",
+      "Qmax": 13,
+      "candidates": []
+    },
+    {
+      "gap": "1/2360",
+      "Qmax": 26,
+      "candidates": []
+    },
+    {
+      "gap": "21/47200",
+      "Qmax": 25,
+      "candidates": []
+    },
+    {
+      "gap": "11/23600",
+      "Qmax": 25,
+      "candidates": []
+    },
+    {
+      "gap": "19/47200",
+      "Qmax": 27,
+      "candidates": []
+    },
+    {
+      "gap": "1/2360",
+      "Qmax": 26,
+      "candidates": []
+    },
+    {
+      "gap": "21/47200",
+      "Qmax": 25,
+      "candidates": []
+    },
+    {
+      "gap": "9/23600",
+      "Qmax": 27,
+      "candidates": []
+    },
+    {
+      "gap": "19/47200",
+      "Qmax": 27,
+      "candidates": []
+    },
+    {
+      "gap": "1/2360",
+      "Qmax": 26,
+      "candidates": []
+    },
+    {
+      "gap": "1/3890",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "21/77800",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "11/38900",
+      "Qmax": 32,
+      "candidates": []
+    },
+    {
+      "gap": "19/77800",
+      "Qmax": 34,
+      "candidates": []
+    },
+    {
+      "gap": "1/3890",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "21/77800",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "9/38900",
+      "Qmax": 35,
+      "candidates": []
+    },
+    {
+      "gap": "19/77800",
+      "Qmax": 34,
+      "candidates": []
+    },
+    {
+      "gap": "1/3890",
+      "Qmax": 33,
+      "candidates": []
+    },
+    {
+      "gap": "1/15560",
+      "Qmax": 67,
+      "candidates": []
+    },
+    {
+      "gap": "21/311200",
+      "Qmax": 66,
+      "candidates": []
+    },
+    {
+      "gap": "11/155600",
+      "Qmax": 64,
+      "candidates": []
+    },
+    {
+      "gap": "19/311200",
+      "Qmax": 69,
+      "candidates": []
+    },
+    {
+      "gap": "1/15560",
+      "Qmax": 67,
+      "candidates": []
+    },
+    {
+      "gap": "21/311200",
+      "Qmax": 66,
+      "candidates": []
+    },
+    {
+      "gap": "9/155600",
+      "Qmax": 71,
+      "candidates": []
+    },
+    {
+      "gap": "19/311200",
+      "Qmax": 69,
+      "candidates": []
+    },
+    {
+      "gap": "1/15560",
+      "Qmax": 67,
+      "candidates": []
+    },
+    {
+      "gap": "1/26510",
+      "Qmax": 88,
+      "candidates": []
+    },
+    {
+      "gap": "21/530200",
+      "Qmax": 86,
+      "candidates": []
+    },
+    {
+      "gap": "1/24100",
+      "Qmax": 84,
+      "candidates": []
+    },
+    {
+      "gap": "19/530200",
+      "Qmax": 90,
+      "candidates": []
+    },
+    {
+      "gap": "1/26510",
+      "Qmax": 88,
+      "candidates": []
+    },
+    {
+      "gap": "21/530200",
+      "Qmax": 86,
+      "candidates": []
+    },
+    {
+      "gap": "9/265100",
+      "Qmax": 93,
+      "candidates": []
+    },
+    {
+      "gap": "19/530200",
+      "Qmax": 90,
+      "candidates": []
+    },
+    {
+      "gap": "1/26510",
+      "Qmax": 88,
+      "candidates": []
+    },
+    {
+      "gap": "1/106040",
+      "Qmax": 176,
+      "candidates": []
+    },
+    {
+      "gap": "21/2120800",
+      "Qmax": 172,
+      "candidates": []
+    },
+    {
+      "gap": "1/96400",
+      "Qmax": 168,
+      "candidates": []
+    },
+    {
+      "gap": "19/2120800",
+      "Qmax": 181,
+      "candidates": []
+    },
+    {
+      "gap": "1/106040",
+      "Qmax": 176,
+      "candidates": []
+    },
+    {
+      "gap": "21/2120800",
+      "Qmax": 172,
+      "candidates": []
+    },
+    {
+      "gap": "9/1060400",
+      "Qmax": 186,
+      "candidates": []
+    },
+    {
+      "gap": "19/2120800",
+      "Qmax": 181,
+      "candidates": []
+    },
+    {
+      "gap": "1/106040",
+      "Qmax": 176,
+      "candidates": []
+    }
+  ],
+  "physical": {
+    "stage": 2828,
+    "q_digits": 1455,
+    "leading_coefficient_digits": 2911,
+    "band_sha256": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "source_sha256": "cbf20f83a542fab7b2c2742e11efb708c01edb1e5061f8a006b26693421deee8",
+    "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "allowance_keys": [
+      "left",
+      "source",
+      "right",
+      "discretization",
+      "omitted_increment",
+      "omitted_r588_cutoff_increment",
+      "omitted_new_cutoff_increment",
+      "omitted_r593_cutoff_increment",
+      "omitted_r596_cutoff_increment",
+      "omitted_r602_cutoff_increment",
+      "omitted_r605_cutoff_increment",
+      "omitted_r606_cutoff_increment",
+      "omitted_r608_cutoff_increment",
+      "omitted_r611_cutoff_increment"
+    ],
+    "all_denominators_excluded_by_norm_proof": true,
+    "synthetic_endpoints_are_original_roots": "not established",
+    "actual_original_pair_excluded": false
+  },
+  "assertions": {
+    "both_orientation_collar_equivalence": 21163,
+    "complete_finite_convergent_filter": 108,
+    "strict_finite_denominator_bound": 1,
+    "eligible_is_convergent_of_both_endpoints": 1,
+    "integer_unimodular_physical_chart": 5,
+    "physical_polynomial_discriminant_five": 5,
+    "primitive_integral_physical_polynomial": 5,
+    "exact_quadratic_mobius_transport": 5,
+    "literal_polynomial_root": 5,
+    "signed_discriminant_derivative": 5,
+    "exact_all_one_tail_bounds": 5,
+    "physical_leading_coefficient_lower_bound": 5,
+    "strict_all_denominator_norm_contradiction": 5,
+    "strict_robust_rectangle_norm_contradiction": 5,
+    "short_complete_remainder_two_sided_sign_budget": 5,
+    "entire_left_collar_inside_fixed_tail_box": 5,
+    "entire_right_collar_inside_fixed_tail_box": 5,
+    "nonzero_integer_norm": 200,
+    "exact_physical_quadratic_norm_identity": 200,
+    "physical_norm_lower_bound_no_denominator_exceptions": 200,
+    "literal_original_cutoff_exact": 25,
+    "every_scale_norm_margin": 25,
+    "finite_quadratic_counterfamily_confirmation": 16,
+    "robust_rectangle_exact_gap_range": 72,
+    "robust_rectangle_no_eligible_parent": 72,
+    "actual_center_has_original_denominator": 1,
+    "actual_chart_integer_shift_absorbed": 1,
+    "full_counterfamily_and_both_collars_in_unchanged_band": 1,
+    "unchanged_fixed_T0_input": 1,
+    "all_fourteen_inherited_allowances_retained": 1
+  },
+  "total_assertions": 22153,
+  "verified_metric_delta": 0
+}
