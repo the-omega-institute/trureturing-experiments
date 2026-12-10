@@ -775,3 +775,17 @@ The standard-library replay verifies the three-by-three block pattern, exact com
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-ppt-purity.py
 ~~~
+
+#### Local maximality in the full PPT model
+
+In the five-by-five model, write $X_0$ for the centered five-rectangle witness. Let $d$ be the raw Frobenius distance of $X=C-I$ to the orbit of $X_0$ under independent $SO(5)$ rotations of the two factors. The bound
+$$45-\operatorname{tr}(C^2)\ \ge\ d/\sqrt{2}-d^2$$
+holds for every feasible $C$. Thus the witness has strictly greater purity than every feasible matrix at orbit distance $0<d<1/\sqrt{2}$. This bound applies to feasible directions with arbitrary real coefficients. In trace-one units, distance divides by $25$ and purity deficit divides by $625$.
+
+Choose a closest orbit point, which exists by compactness, and rotate both matrices so that this point is $X_0$. The difference $D=X-X_0$ is orthogonal to the twenty local commutators by first variation of the squared distance. Let $D_{++}$ and $D_{--}$ be its compressions to the $+1$ and $-1$ eigenspaces of $X_0$. Positivity of $I\pm X$ gives $D_{++}\preceq0$ and $D_{--}\succeq0$. Consequently $-\operatorname{tr}(X_0D)$ is at least the square root of $\|D_{++}\|_{\mathrm F}^2+\|D_{--}\|_{\mathrm F}^2$.
+
+Write $\theta$ for the coefficients of $D$ in the 100 orthogonal rectangle matrices, each of Frobenius norm two. The rows of $V$ are the rectangle coefficients of the twenty commutators. Let $M\theta$ list the entries of both compressions in the signed edge bases, using vectors of norm $\sqrt{2}$. The replay checks $\operatorname{rank} M=80$, $\operatorname{rank} V=20$, $MV^{\mathsf T}=0$, and $M^{\mathsf T}M+V^{\mathsf T}V\succeq2I$ by exact rational elimination. Then $V\theta=0$ implies $\|M\theta\|_2\ge\sqrt{2}\|\theta\|_2$. Converting to orthonormal bases divides the compression entries by two. Since $\|D\|_{\mathrm F}=2\|\theta\|_2$, we get $-\operatorname{tr}(X_0D)\ge d/(2\sqrt{2})$. Expanding $45-\operatorname{tr}(C^2)=-2\operatorname{tr}(X_0D)-\|D\|_{\mathrm F}^2$ proves the bound.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-ppt-orbit.py
+~~~

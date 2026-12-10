@@ -111,12 +111,16 @@ def check_attaining_gram(dimension, weights, nonzero_spectrum, expected_purity):
     return raw
 
 
+def five_cyclic_rectangles():
+    return [((r, (r + 1) % 5), ((r + 2) % 5, (r + 4) % 5)) for r in range(5)]
+
+
 def main():
     check_three_by_three_blocks()
     check_attaining_gram(3, {((1, 2), (1, 2)): 1}, [1] * 5 + [2] * 2, Fraction(13, 81))
     print("3-by-3 PPT witness purity: 13/81 (spectrum: 2 x 2, 1 x 5, 0 x 2)")
 
-    rectangles = [((r, (r + 1) % 5), ((r + 2) % 5, (r + 4) % 5)) for r in range(5)]
+    rectangles = five_cyclic_rectangles()
     raw = check_attaining_gram(5, dict.fromkeys(rectangles, 1), [1] * 5 + [2] * 10, Fraction(9, 125))
     print("5-by-5 PPT witness purity: 9/125 (attaining the coordinate cell-budget bound)")
     print("5-by-5 complex separable witness: 10 projectors of weight 2/25 and 5 of weight 1/25")
