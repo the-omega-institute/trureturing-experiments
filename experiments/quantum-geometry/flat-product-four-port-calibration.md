@@ -240,6 +240,115 @@ mixing the identity with one flagged product projector has error
 \(m\) there. The replay checks all 400 signed outcomes in both
 probability units.
 
+## Forty-eight flagged ports with matching trades
+
+Keep the real PPT and simultaneous probability premises above. Use
+48 flagged ports, with error width \(m\) there and \(m/2\) elsewhere.
+For the specific arrangement below, \(0\le m\le1/51042\) still gives
+\(\operatorname{tr}(\rho^2)<49/625\).
+
+Use the same 12-rectangle supply as the previous replay. Its first
+and second cycles on Alice's coordinate pairs are
+\(C=\{01,12,23,34,04\}\) and \(D=\{02,12,13,34,04\}\).
+Include all signs on \(C\times\{01\}\), \((C\cap D)\times\{23\}\),
+\((C\setminus D)\times\{24\}\), and \((D\setminus C)\times\{34\}\).
+For each Alice pair in the table, trade the indicated Bob pairs
+using Alice sign minus and both Bob signs.
+
+| Alice pair | Remove Bob pairs | Add Bob pairs |
+| --- | --- | --- |
+| 01 | 01, 24 | 02, 14 |
+| 12 | 01, 23 | 02, 13 |
+| 23 | 01, 24 | 04, 12 |
+| 34 | 01, 23 | 03, 12 |
+
+Summing both Bob signs gives the coordinate projector of that pair.
+Each trade uses two matchings on the same four Bob coordinates and
+preserves their summed projector. Thus the 48 flagged projectors
+still sum to \(G_H=2(I-|4,4\rangle\langle4,4|)\) and
+\(\|G_H/16\|_{\rm op}=1/8\).
+
+There can be at most 48 distinct ports under the cap \(G_H\preceq2I\).
+Trace first gives at most 50. At 50 the cap would force equality
+with \(2I\). Taking traces against
+\((J-I)\otimes I\), \(I\otimes(J-I)\), and
+\((J-I)\otimes(J-I)\) shows that the sums of \(s,t,st\) would all
+vanish. This requires equal counts of each sign pair, impossible
+at 50 even if repeats are allowed. At 49 there is a rectangle with
+an odd number of selected ports. In \(2I-G_H\) each of its two
+opposite-corner entries has odd numerator in quarters. All four
+diagonals must then be positive by PSD. Their sum is one, so all
+four are \(1/4\) and every other row and column vanishes. A second
+odd rectangle would need the same four cells. Each side entry of
+this rectangle is therefore an odd multiple of \(1/4\) as well.
+PSD bounds all six absolute entries by \(1/4\), and equality in
+Gram Cauchy–Schwarz forces a rank-one matrix. Bob-transpose
+invariance forces its four signs to factor between the wings.
+The slack is itself one port projector, contradicting the
+50-port case after adjoining it.
+
+The arrangement gives a stronger even energy bound. A cycle row in
+the replay specifies one Bob pair and two matchings on four Alice
+coordinates. For each Bob sign, sum both Alice signs on the first
+matching and subtract their sum on the second. This gives a zero
+linear combination of the eight deviations, because the associated
+projector combination is zero. There are 22 such relations. Each
+uses an odd number of unflagged ports. Each flagged port occurs in
+at most two of the relations, and each unflagged port at most one.
+
+As above let \(M=25m\). Write \(b_\alpha=1\) on the mask and
+\(b_\alpha=1/2\) elsewhere, and let
+\(\Delta_\alpha=b_\alpha M-|y_\alpha|\).
+Rounding the eight entries of each relation to their same-sign box
+endpoints produces a sum with absolute value at least \(M/2\).
+The half-width entries give an odd multiple of \(M/2\) modulo \(M\).
+The true sum is zero. Thus
+\(\sum_\alpha \nu_\alpha\Delta_\alpha\ge11M\), where \(\nu_\alpha\)
+is the number of relations using that port. Now
+\[
+ 136M^2-\|y\|^2=\sum_\alpha(b_\alpha M+|y_\alpha|)\Delta_\alpha
+ \ \ge\ \tfrac M2\sum_\alpha\nu_\alpha\Delta_\alpha .
+\]
+Consequently \(\|V\|_{\rm F}^2\le\|y\|^2\le(261/2)M^2\).
+
+Use the same centered frame shift with \(\lambda=49/200\).
+The bound on \(G_H\) gives \(|r\cdot y|\le9M\).
+The frame identities give \(\|v\|^2=k-ag-bd+cq\), with
+\[
+\begin{split}
+ k&=247/450-71\lambda/50+29\lambda^2/25,\\
+ a&=1/6-\lambda/2+3\lambda^2/4,\\
+ b&=11/36-3\lambda^2/4,\qquad
+ c=1/9+\lambda^2/4 .
+\end{split}
+\]
+Outside the small Schmidt rectangle the same affine bound on \(q\)
+applies. Inside, replace the entrywise
+estimate by \(Z_{ij}^2\le11/50+5d\). This follows by comparing
+\(\sqrt{2d/5}\) to \(1/50+5d\), whose squared difference is
+\((1/50-5d)^2\). The same weighted Young inequality then gives
+\[
+ q\le61/625+(1403/2000)g+(449509/220000)d .
+\]
+The residual decreases in \(g,d\) on this rectangle. Comparing the
+three region bounds gives \(\|v\|^2\le84878083/300000000\).
+For \(K=165627/20000\), the positive difference \(K-9\lambda\)
+has square greater than \((261/2)(84878083/300000000)\).
+Consequently \(\|X\|_{\rm op}\le1+KM\). The same flat rescaling and
+parity orthogonality now give
+\[
+ 625\operatorname{tr}(\rho^2) <
+ 25+(261/2)M^2+(5951613/250000)(1+KM)^2 .
+\]
+The right side is increasing and strictly below 49 at \(M=25/51042\).
+
+The replay checks the projector identities and all 400 true readouts
+of a positive definite PPT fixture at the endpoint. It also checks
+an untraded 48-port mask with the same summed operator. That mask
+has a positive definite PPT fixture saturating all its port widths
+and attaining even energy \(136M^2\). The improved estimate above
+uses the signed arrangement of the traded mask.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
