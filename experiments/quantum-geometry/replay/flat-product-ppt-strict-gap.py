@@ -77,26 +77,43 @@ def check_block_identities():
     print("Rectangle block exchanges hold coefficient by coefficient.")
 
 
-def check_rational_gap():
-    epsilon = Fraction(1, 100)
-    first_rectangle_threshold = 1 - epsilon / 6
-    first_leakage = epsilon / 3
-    root_upper = Fraction(289, 5000)
-    high_magnitude = Fraction(4949, 5000)
-    second_rectangle_threshold = Fraction(109, 125)
-    assert 9 + 3 * first_rectangle_threshold == 12 - epsilon / 2
-    assert 12 - epsilon / 2 > 11 + 2 * epsilon
-    assert 13 - 2 * epsilon > 12
-    assert 1 - epsilon / 2 > Fraction(1, 2)
-    assert Fraction(1, 2) < high_magnitude < 1
-    assert high_magnitude * (1 - high_magnitude) > epsilon
-    assert 1 - first_rectangle_threshold**2 <= first_leakage < root_upper**2
-    assert high_magnitude**2 > (second_rectangle_threshold + 2 * root_upper) ** 2 + first_leakage
-    assert high_magnitude**2 > 4 * (first_leakage + 1 - second_rectangle_threshold**2)
-    raw_purity_bound = 49 - epsilon
-    assert raw_purity_bound == Fraction(4899, 100)
-    assert raw_purity_bound / 625 == Fraction(4899, 62500)
-    print("The rational comparisons give the raw purity threshold 4899/100.")
+def endpoint_polynomial(defect):
+    return 1 - 56 * defect + 80 * defect**2
+
+
+def check_monotonicity_constants():
+    epsilon = Fraction(1, 8)
+    x = Fraction(3, 20)
+    root = Fraction(9, 10)
+    assert epsilon / 6 < x**2
+    assert 1 - 2 * epsilon / 3 > root**2
+    assert (1 - x**2) * (1 - 4 * epsilon / 3) > root**2
+    assert root - 2 * x == Fraction(3, 5)
+    assert 3 * x / root == Fraction(1, 2)
+    upper_g_derivative = x * (6 + 4 * epsilon / 3) / root
+    assert upper_g_derivative == Fraction(37, 36)
+    assert upper_g_derivative + 4 * (root - 2 * x) * (3 * x / root - 2) < 0
+
+
+def check_endpoint():
+    # Insert d = (7 - 2 sqrt(11)) / 20 into the polynomial.
+    rational = Fraction(7, 20)
+    radical = -Fraction(1, 10)
+    assert 1 - 56 * rational + 80 * (rational**2 + 11 * radical**2) == 0
+    assert -56 * radical + 160 * rational * radical == 0
+    assert radical < 0
+    assert 0 < Fraction(11, 600) < Fraction(1, 48)
+    assert endpoint_polynomial(Fraction(11, 600)) == Fraction(1, 4500)
+    assert endpoint_polynomial(Fraction(1, 48)) < 0
+    assert -56 + 160 * Fraction(1, 48) < 0
+    assert 6 * Fraction(11, 600) == Fraction(11, 100)
+    assert 6 * Fraction(1, 48) == Fraction(1, 8)
+    raw_rational = 49 - 6 * rational
+    raw_radical = -6 * radical
+    assert raw_rational == Fraction(469, 10)
+    assert raw_radical == Fraction(6, 10)
+    assert raw_rational / 625 == Fraction(469, 6250)
+    assert raw_radical / 625 == Fraction(6, 6250)
 
 
 def check_lower_witness():
@@ -111,5 +128,7 @@ if __name__ == "__main__":
         raise SystemExit("Run this exact replay with Python assertions enabled.")
     check_projective_class()
     check_block_identities()
-    check_rational_gap()
+    check_monotonicity_constants()
+    check_endpoint()
+    print('Exact scalar checks hold for the strict PPT purity gap.')
     check_lower_witness()

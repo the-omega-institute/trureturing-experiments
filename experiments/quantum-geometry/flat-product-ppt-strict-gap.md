@@ -2,9 +2,9 @@
 
 For every real symmetric Gram \(C\) on \(\mathbb R^5\otimes\mathbb R^5\) with flat real product readout and positive complex partial transpose, the maximum raw purity lies in
 \[
-\left[45,\frac{4899}{100}\right),
+\left[45,\frac{469+6\sqrt{11}}{10}\right),
 \qquad
-\frac{4899}{100}=49-\frac{1}{100}.
+\frac{469+6\sqrt{11}}{10}=49-\frac{21-6\sqrt{11}}{10}.
 \]
 In particular, the centered spectrum \((+1)^{12},0,(-1)^{12}\) is impossible. More generally, every real centered contraction in this model has \(\operatorname{rank}(I-X^2)\ge3\). There are no support, cyclic symmetry, separability, or Schmidt-rank hypotheses.
 
@@ -82,41 +82,97 @@ Let \(W=U\oplus U'\), and let \(L_0=W^\perp\) be the remaining line of \(F\). Th
 
 ## Explicit purity gap
 
-Set \(\epsilon=1/100\) and suppose \(e=\operatorname{tr} X^2\ge24-\epsilon\). After changing sign if needed, the negative side has at most 12 eigenvalues. Since \(m\ge e/2\ge12-\epsilon/2\) and each magnitude is at most one, that side has exactly 12 eigenvalues, each of magnitude at least \(1-\epsilon/2\). At least ten negative magnitudes are at least \(1-\epsilon/6\). Otherwise the nine largest contribute at most nine and the last three contribute strictly less than \(3(1-\epsilon/6)\), contradicting the lower bound on \(m\). Also
+Suppose \(e=\operatorname{tr}X^2\ge24-\epsilon\), where \(0<\epsilon\le 1/8\). Let \(m\) be the spectral mass on each sign. After replacing \(X\) by \(-X\) if needed the negative side has at most 12 eigenvalues, so \(12-\epsilon/2\le e/2\le m\le12\). That side has exactly 12 magnitudes, all at least \(1-\epsilon/2\). Also \(\sum_\lambda|\lambda|(1-|\lambda|)=2m-e\le\epsilon\). The sum of the positive magnitudes below \(1/2\) is at most \(2\epsilon\), and the sum of deficits from one among the positive magnitudes at least \(1/2\) is at most \(2\epsilon\). Thus the number \(h\) of positive magnitudes at least \(1/2\) satisfies \(h-2\epsilon\le m\le h+2\epsilon\), which forces \(h=12\). Write \(t\in[0,2\epsilon]\) for the remaining eigenvalue, including zero. Let \(Z\) be the 24-dimensional space of the large magnitudes and let
 \[
-\sum_{\lambda\in\operatorname{spec}X}|\lambda|(1-|\lambda|)=2m-e\le\epsilon .
+D=\sum_{\lambda\text{ on }Z}(1-\lambda^2)=24-e+t^2\le\epsilon+t^2 .
 \]
-On the positive side, magnitudes below \(1/2\) sum to at most \(2\epsilon\). For magnitudes at least \(1/2\), the sum of their deficits from one is at most \(2\epsilon\). The number \(h\) of positive magnitudes at least \(1/2\) satisfies \(h-2\epsilon\le m\le h+2\epsilon\), hence is exactly 12. Let \(g=4949/5000\). Each of the 24 magnitudes at least \(1/2\) is at least \(g\), since \(g(1-g)>\epsilon\) and \(t(1-t)\) decreases for \(1/2\le t\le1\). Their eigenvectors span a subspace \(Z\) on which \(\|Xz\|\ge g\|z\|\).
 
-Use the projective bundle argument on the ten-dimensional negative subspace with \(a=1-\epsilon/6\). It gives \(R=A\otimes U\) of coefficient \(r\ge a\), so \(1-r^2\le \ell=\epsilon/3\). Keep \(B,V,H,N,D,T\) as above, now allowing the couplings to \(R\). The two diagonal blocks of \(D\) retain their forms \(J_A\otimes K\) and \(J\otimes J_U\). Let \(k=\max(\|K\|_{\rm op},\|J\|_{\rm op})\). Swapping second indices bijects the entries of the off-diagonal block with those of \(P_NX|_R\) up to sign. Consequently that block has Frobenius norm at most \(2\sqrt\ell\) by (1), and
-\[
-\|D\|_{\rm op}\le k+2\sqrt\ell .
-\]
-Choose a unit vector \(z\in H\cap\ker(T)\cap Z\), which has dimension at least \(12-9-1=2\). Its \(N\)-component under \(X\) is zero and its \(R\)-component has norm at most \(\sqrt\ell\) by symmetry and (1). Therefore
-\[
-g^2\le\|Xz\|^2\le(k+2\sqrt\ell)^2+\ell.
-\]
-Since \(\sqrt\ell<289/5000\) and \(g^2>(109/125+2(289/5000))^2+\ell\), this forces \(k>109/125\).
+Denote by \(r\) the largest absolute rectangle coefficient \(\left|\langle e_2\otimes f_2,X(e_1\otimes f_1)\rangle\right|\) over local orthonormal pairs. Compactness gives a maximizing rectangle. For a unit tensor \(v\) of rank at most two, its real Schmidt decomposition \(v=s_1e_1\otimes f_1+s_2e_2\otimes f_2\) and double alternation give \(|\langle Xv,v\rangle|\le 2s_1s_2r\le r\), including rank one by taking \(s_2=0\). By the bundle conclusion applied to high spectral subspaces, neither sign can have ten magnitudes strictly larger than \(r\). Applying it to the negative space also gives \(r\ge1-\epsilon/2>1/2\).
 
-Exchange factors if necessary so that \(K\) has norm \(k\). Its skew normal form gives \(U'\subset V\) with the compression to \(R'=A\otimes U'\) equal, up to orientation, to \(kJ_A\otimes J_{U'}\). As before put \(W=U\oplus U'\) and \(L_0=W^\perp\). For \(X\) applied to \(A\otimes L_0\), output into \(E\otimes L_0\) is zero. Symmetry and second-factor alternation give
+Set \(\delta=1-r^2\) and \(\rho=1-r\). Each sign has at least three magnitudes \(a\) on \(Z\) with \(a\le r\), hence each has at least three squared deficits \(\ge\delta\). The total linear deficits \(\sum(1-a)\) on the negative and positive sides of \(Z\) are respectively \(12-m\) and \(12-m+t\). Select three magnitudes \(a\le r\) on each sign and reserve \(\delta\) from each squared deficit. On the positive selected values the excess \((r-a)(r+a)\) is at least \(r-a\) since \(a\ge1/2\) and \(r>1/2\). On the other positive values, \(1-a^2\ge1-a\). Thus the positive excess is at least \(12-m+t-3\rho\ge t\), using the three selected negative values to get \(12-m\ge3\rho\). It follows that \(D\ge6\delta+t\). Since \(t\le1/4\), we obtain
 \[
-\begin{aligned}
-\|X P_{A\otimes L_0}\|_F^2
-&=\|P_{A\otimes W}X P_{A\otimes L_0}\|_F^2
- +\|P_{B\otimes W}X P_{A\otimes L_0}\|_F^2\\
-&=\|P_{A\otimes L_0}X P_{A\otimes W}\|_F^2
- +\|P_{B\otimes L_0}X P_{A\otimes W}\|_F^2\\
-&=\|P_{E\otimes L_0}X P_{A\otimes W}\|_F^2\\
-&\le 4(1-r^2)+4(1-k^2).
-\end{aligned}
+\epsilon\ge6\delta+t(1-t),\qquad
+0\le\delta\le\epsilon/6,\qquad
+D-4\delta\le s:=4\epsilon/3-6\delta .
+\tag{1}
 \]
-The last step applies (1) to both rectangles, since \(A\otimes W=R\oplus R'\) and \(E\otimes L_0\) is orthogonal to both. The right-hand side is less than \(4(\ell+1-(109/125)^2)<g^2\). But \(A\otimes L_0\) intersects \(Z\) nontrivially, and the \(X\)-norm on a unit vector in that intersection is at least \(g\). This contradiction excludes \(e\ge24-1/100\).
+The last inequality uses \(t^2\le t(1-t)/3\le(\epsilon-6\delta)/3\).
 
-The five cyclic rectangles have disjoint coordinate support, with four active vertices per rectangle and eigenvalues \(+1,+1,-1,-1\) on each. They attain raw purity \(45\). The feasible space of centered contractions is compact, so the strict upper bound applies to its attained maximum. In trace-one units this gives the interval \([9/125,4899/62500)\). [Cyclic packing and local orbit certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2480)
+Two spectral consequences of (1) will be used. Remove the two largest squared deficits on \(Z\) when estimating the deficit sum, so at least four of the remaining deficits are \(\ge\delta\). Then the second-largest squared deficit is at most \((D-4\delta)/2\le s/2\). Removing one eigenvector with the largest deficit from \(Z\) therefore gives a 23-dimensional invariant subspace \(Z_{23}\) on which
+\[
+\|Xz\|^2\ge (1-s/2)\|z\|^2.
+\tag{2}
+\]
+Let \(p,q\) be the largest squared deficits on each sign of \(Z\). Then \(p,q\ge\delta\) and \(p+q\le D-4\delta\le s\), using the two other reserved deficits on each sign. Write \(a=\sqrt{1-p}\), \(b=\sqrt{1-q}\). The polynomial \((\lambda-a)(\lambda+b)\) is nonnegative on the spectrum on \(Z\), with \(a\) assigned to the positive sign. If \(z\) is a unit product vector in \(Z\), then \(\langle Xz,z\rangle=0\) and consequently
+\[
+\|Xz\|^2\ge ab\ge\sqrt{(1-\delta)(1-s+\delta)} .
+\tag{3}
+\]
+For the last inequality, expand \((1-p)(1-q)\) and use \((p-\delta)(q-\delta)\ge0\).
+
+### The maximizing rectangle and its complement
+
+Let \(A\subset E,\ U\subset F\) be the maximizing planes, \(B=A^\perp,\ V=U^\perp\), and use
+\[
+R=A\otimes U,\quad H=(A\otimes V)\oplus(B\otimes U),\quad N=B\otimes V.
+\]
+The compression to \(R\) is a signed \(rJ_A\otimes J_U\), with \(J_A,J_U\) skew quarter turns in the respective orthonormal bases. Moreover \(P_HX|_R=0\). To see this, fix \(U\). The coefficient becomes the bilinear form of a skew operator on \(E\) with the two \(U\)-basis vectors fixed. Its norm is \(r\), since its maximizing unit pair can be taken orthogonal, and the chosen \(A\) attains the norm. Equality in Cauchy–Schwarz shows that the operator sends each \(A\)-basis vector to a signed \(r\) multiple of the other. The entries from \(R\) to \(B\otimes U\) therefore vanish. Fixing \(A\) yields the corresponding zero into \(A\otimes V\).
+
+The two diagonal blocks of \(P_HX|_H\) are \(J_A\otimes K\) and \(J\otimes J_U\), where \(K\) and \(J\) are skew on \(V\) and \(B\) respectively. Write \(k=\max(\|K\|_{\rm op},\|J\|_{\rm op})\le r\), the last inequality following by varying a rectangle with its other factor fixed. The off-diagonal block has the same Frobenius norm as \(L=P_NX|_R\), since swapping the second indices exchanges the blocks coefficient by coefficient up to sign. By contraction and the compression on \(R\), \(L^*L\preceq\delta I_R\), so the off-diagonal block has operator norm at most \(2\sqrt{\delta}\). The symmetric operator with only the off-diagonal blocks has that same operator norm bound.
+
+Let \(T=P_NX|_H\). Because \(\dim H=12,\ \dim N=9\) and \(\operatorname{codim}Z_{23}=2\), there is a unit vector \(z\in H\cap\ker T\cap Z_{23}\). Its image under \(X\) lies in \(H\). By (2),
+\[
+\sqrt{1-s/2}\le k+2\sqrt{\delta}.
+\tag{4}
+\]
+
+### Two rectangles and a product vector
+
+Swap the factors if necessary so that \(\|K\|_{\rm op}=k\). The three-dimensional skew operator \(K\) has a two-plane \(U'\subset V\) on which it is a signed \(kJ_{U'}\) and a perpendicular kernel line \(\mathbb R\ell\) with \(\ell\) unit. Put \(R'=A\otimes U'\) and \(W=U\oplus U'\). The compression to \(A\otimes W=R\oplus R'\) is block diagonal, with each block squaring to \(r^2 I_R\) or \(k^2 I_{R'}\). The block diagonal form uses \(P_HX|_R=0\). For every \(u\in R,v\in R'\), contraction gives
+\[
+\left\|P_{B\otimes\mathbb R\ell}X(u+v)\right\|^2
+\le \delta\|u\|^2+\delta'\|v\|^2,\qquad \delta'=1-k^2\ge\delta .
+\tag{5}
+\]
+
+The two-dimensional \(A\otimes\mathbb R\ell\) meets \(Z\) in a unit product vector \(a_0\otimes\ell\), with \(a_0\) unit. Its image is in \(B\otimes W\). The compression into \(A\otimes F\) vanishes by the reducing \(U\) block of the skew form on \(F\) with \(A\) fixed and by \(K\ell=0\). The components in \(E\otimes\mathbb R\ell\) vanish by second-factor alternation. Identify \(B\otimes\mathbb R\ell\) with \(B\) and define \(G_1:U\to B,\ G_2:U'\to B\) by applying \(P_{B\otimes\mathbb R\ell}X\) to \(a_0\) tensored with their inputs. Moving \(\ell\) to the other second-factor index gives
+\[
+\|X(a_0\otimes\ell)\|^2=\|G_1\|_F^2+\|G_2\|_F^2 .
+\]
+If \(\delta>0\), (5) gives \(S_1+S_2\preceq I_B\), where \(S_1=G_1G_1^*/\delta,\ S_2=G_2G_2^*/\delta'\). Hence \(\operatorname{tr}(S_1+S_2)\le3\) and \(\operatorname{tr}S_2\le2\) by its rank. Therefore
+\[
+\|X(a_0\otimes\ell)\|^2
+=\delta\operatorname{tr}(S_1+S_2)+(\delta'-\delta)\operatorname{tr}S_2
+\le\delta+2(1-k^2).
+\tag{6}
+\]
+For \(\delta=0\), (5) gives \(G_1=0\) and \(\|G_2\|_F^2\le2\delta'\) directly.
+
+### The strict cutoff
+
+Set \(x=\sqrt{\delta}\), \(c=\sqrt{1-2\epsilon/3+3x^2}\), and \(g=\sqrt{(1-x^2)(1-4\epsilon/3+7x^2)}\). In the range \(0\le x\le\sqrt{\epsilon/6}\), \(c-2x>0\). Combining (3), (4), and (6) gives the necessary inequality
+\[
+f(x):=g+2(c-2x)^2-2-x^2\le0.
+\tag{7}
+\]
+For \(\epsilon\le1/8\), the range has \(x\le3/20\), \(c,g\ge9/10\), \(c-2x\ge3/5\), and \(3x/c\le1/2\). Differentiation gives
+\[
+g'=\frac{x(6+4\epsilon/3-14x^2)}{g}\le\frac{37}{36},\qquad
+f'=g'+4(c-2x)(3x/c-2)-2x<0.
+\]
+At the right endpoint, put \(d=\epsilon/6\). Here \(s=2d\) and
+\[
+f(\sqrt d)=1+4d-8\sqrt{d(1-d)} .
+\]
+The difference of the squares of the positive terms is \(1-56d+80d^2\), whose smaller root is \(d_*=(7-2\sqrt{11})/20\). Define \(\epsilon_*=6d_*=(21-6\sqrt{11})/10<1/8\). Thus and for \(\epsilon=\epsilon_*\), (7) forces \(\delta=d_*\).
+
+At this endpoint (1) forces \(t=0\), and \(6\delta\le D\le\epsilon_*=6\delta\). The six reserved deficits exhaust \(D\). Thus each sign has nine magnitudes 1 and three magnitudes \(r\). In the span of the nine positive unit eigenvectors and one eigenvector for \(r\), take a unit tensor \(v\) of rank at most two by the bundle conclusion. Its Rayleigh quotient is at least \(r\) and at most \(r\) by the Schmidt bound. Therefore \(Xv=rv\), and \(v\) is in a maximizing rectangle \(R\) obtained from its two Schmidt pairs. Use this choice of \(R\) in the compression argument. Now \(Lv=0\), so \(\|L\|_F^2\le3\delta\) since \(L^*L\preceq\delta I_R\). Replacing \(2\sqrt{\delta}\) in (4) by \(\sqrt{3\delta}\) makes the upper bound for (6) strictly smaller than \(2(1-(c-2x)^2)+\delta\), since \(c-2x>0\) and \(\delta>0\). At \(x=\sqrt{d_*}\) this last bound equals \(g\), contradicting (3). This excludes \(e\ge24-\epsilon_*\) including equality.
+
+The feasible centered contractions form a closed and bounded set in a finite-dimensional space. The strict bound therefore holds for the attained maximum. The five-rectangle cyclic witness attains raw purity \(45\). In trace-one units the resulting interval is \([9/125,(469+6\sqrt{11})/6250)\). [Cyclic witness and local orbit certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2480)
 
 ## Exact replay
 
-The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities in product coordinates, the rational comparisons, and the five-rectangle lower witness. The vector-bundle obstruction and the spectral-rank arguments are given above.
+The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities, the rational bounds for the derivative and the scalar endpoint polynomial, and the five-rectangle lower witness.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-ppt-strict-gap.py
