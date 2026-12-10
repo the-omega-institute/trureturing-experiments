@@ -760,10 +760,7 @@ def upper_root(value):
     return upper
 
 
-def dual_purity_margin(width_denominator):
-    M = Q(N, width_denominator)
-    even_energy = 123*M**2
-    s = 1 + Q(824633, 100000)*M
+def common_state_deficit_cap(even_energy, s, tail_passes):
     z = s**2
     assert 0 < even_energy < 1
 
@@ -785,8 +782,7 @@ def dual_purity_margin(width_denominator):
     epsilon = 24 - target/z
     U = s/2
     beta = centered_cap(1)
-    for b, L, T in ((Q(81, 100), Q(9, 5), Q(1, 40)),
-                    (Q(19, 20), Q(97, 50), Q(11, 500))):
+    for b, L, T in tail_passes:
         assert 0 < b < 1
         assert z*b*b <= 1 - 2*centered_cap(23) - 2*even_energy - U*U
         assert L <= 1 - beta + s*b
@@ -800,13 +796,24 @@ def dual_purity_margin(width_denominator):
     # The same 18-state cap controls the largest one or two deficits.
     selected_cap = centered_cap(18)
     assert selected_cap < 7
-    d = 1 - (6 - 2*selected_cap - Q(32, 25)*even_energy - T*T)/(6*z)
+    return 1 - (6 - 2*selected_cap - Q(32, 25)*even_energy - T*T)/(6*z)
+
+
+def dual_purity_margin(width_denominator):
+    M = Q(N, width_denominator)
+    even_energy = 123*M**2
+    s = 1 + Q(824633, 100000)*M
+    z = s**2
+    d = common_state_deficit_cap(even_energy, s, (
+        (Q(81, 100), Q(9, 5), Q(1, 40)),
+        (Q(19, 20), Q(97, 50), Q(11, 500)),
+    ))
     D = 6*d
     assert 0 < d <= Q(9, 200) and D <= Q(27, 100)
 
     # Rectangle projection in the local inverse measurement frame.
     trace_cap = upper_root(Q(48, 25)*129*M*M)
-    shift = 1 - (1 + (trace_cap + z*centered_cap(4))/4)/z
+    shift = 1 - (1 + (trace_cap + z*upper_root(Q(84, 25)*even_energy))/4)/z
     ell = Q(7, 4)
     assert 0 < ell <= 1 + z*(1-d)
     for _ in range(8):
@@ -831,6 +838,75 @@ def dual_purity_margin(width_denominator):
     w = 1 - 4*shift
     assert w > 0
     return w*w - 32*(d-shift)*(1-d)
+
+
+def refined_traded_width_endpoint(width_denominator):
+    M = Q(N, width_denominator)
+    F, E = 123*M**2, 129*M**2
+    s = 1 + Q(824633, 100000)*M
+    z = s**2
+    d = common_state_deficit_cap(F, s, (
+        (Q(81, 100), Q(9, 5), Q(29, 1000)),
+        (Q(19, 20), Q(97, 50), Q(1, 40)),
+    ))
+    D = 6*d
+    assert 0 < d <= Q(1, 20) and D <= Q(3, 10)
+    trace_cap = upper_root(Q(48, 25)*E)
+    h = 1 - (1 + (trace_cap + z*upper_root(Q(84, 25)*F))/4)/z
+    ell = Q(173, 100)
+    assert ell <= 1 + z*(1-d)
+
+    # The centered even remainder is convex after bounding the coefficient
+    # of u by its value at d and substituting u <= 4*z*(delta-h).
+    cross_coefficient = z - Q(8, 25)*(1 + z*(1-d) - ell)
+    assert cross_coefficient > 0
+
+    def remainder_bound(delta, shift):
+        alpha = 1 + z*(1-delta) - ell
+        return Q(84, 25)*alpha**2 + 4*z*cross_coefficient*(delta-shift)
+
+    for _ in range(8):
+        assert 0 < h < d
+        bound = max(remainder_bound(h, h), remainder_bound(d, h))
+        update = 1 - (1 + (ell*trace_cap + upper_root(F*bound))/4)/z
+        assert 0 < update < d
+        h = max(h, update)
+
+    # The low-k triangle and derivative bounds hold on the entire interval.
+    assert 0 < h < d
+    assert 2*d <= Q(8, 25)**2
+    assert 1-d > Q(4, 5)**2 and 1-D > Q(4, 5)**2
+    assert (1-d)*(1-D) > Q(4, 5)**2
+    assert (4+D)/(2*Q(4, 5)) < 3
+    w_bar = upper_root(2*(d-h))
+    k0 = upper_root(1-d) - Q(1, 10**12) - w_bar
+    assert k0 > w_bar > 0
+    eta = 1/Q(8, 25) - 5/(4*Q(4, 5))
+    assert eta == Q(25, 16) and 4*k0*eta > 3
+
+    seed = 2*k0*k0 - 1 - d
+    coefficient = (k0-w_bar)/(4*w_bar*(k0+w_bar))
+    assert coefficient > 0
+    feedback = 4*k0*coefficient
+    assert 1-4*h > 0
+    old_margin = (1-4*h)**2 - 32*(d-h)*(1-d)
+    return d, h, w_bar, k0, seed, feedback, old_margin
+
+
+def check_refined_traded_width():
+    d, h, w_bar, k0, seed, feedback, old_margin = refined_traded_width_endpoint(12797)
+    assert d == Q(2001889727312969516, 42270531118635765625)
+    assert h == Q(1049274864700014458927, 67632849789817225000000)
+    assert w_bar == Q(25236764103, 10**11)
+    assert k0 == Q(144733132379, 2*10**11)
+    assert Q(2498, 10**8) < seed < Q(2499, 10**8)
+    assert Q(13846, 10**4) < feedback < Q(13847, 10**4)
+    assert -Q(911, 10**4) < old_margin < -Q(910, 10**4)
+
+    _, _, _, _, wider_seed, wider_feedback, _ = refined_traded_width_endpoint(12796)
+    assert -Q(1202, 10**8) < wider_seed < -Q(1201, 10**8)
+    assert wider_feedback > 1
+    print("PASS exact sufficient width 1/12797 for strict raw PPT purity below 49.")
 
 
 def check_critical_traded_width(mask):
@@ -896,3 +972,4 @@ if __name__ == "__main__":
     assert check_joint_purity_bound(34150, Q(0), Q(43, 1000)) == Q(10435089, 125000000000) > 0
     assert check_joint_purity_bound(50820, Q(7, 125), Q(7, 100)) == Q(248175381, 31250000000) > 0
     print("Joint even and odd bounds certify raw purity below 49 at width 1/34150.")
+    check_refined_traded_width()

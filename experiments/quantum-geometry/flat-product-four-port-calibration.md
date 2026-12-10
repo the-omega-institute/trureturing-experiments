@@ -529,19 +529,25 @@ purity assumption.
 ## Lower and upper bounds on the critical width
 
 For one real symmetric trace-one PPT state, center the 400 product-projector
-probabilities at \(1/25\). Use true probability half-width \(m\) on the fixed
-48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/14060\) the purity is strictly below \(49/625\). The minimum
+probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
+on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
+\(0\le m\le 1/12797\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{14060}<m_*\le
+ \frac1{12797}<m_*\le
  \sqrt{\frac{125500144807722695531481}{10000038349966337354598897500}}.
 \]
 The set of real PPT states at the target purity is closed and compact and is
 nonempty by the ray below. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\).
+\(m/16,m/32\). The probabilities are from the same state in all settings.
+Along a segment from \(I/25\), weighted deviations scale linearly and the purity
+excess over \(1/25\) scales quadratically. Thus the attained minimum is also
+the threshold for purity at least \(49/625\). Its exact value remains open.
+
+The next four subsections give the earlier \(1/14060\) proof. The shared
+leakage argument below extends the sufficient width.
 
 ### Common-state bound on the small eigenvalue
 
@@ -765,6 +771,152 @@ because \(D=6d\). The required sign is the sign of
 The replay verifies \(1-4h>0\) and \((1-4h)^2-32(d-h)(1-d)>2331/10^7\) at
 \(m=1/14060\). This contradicts the necessary inequality.
 
+### Extending the sufficient width to \(1/12797\)
+
+Use the same port energy, even norm and Schmidt caps with \(M_0=25/12797\).
+The exact sign-count checks and the two tail passes with
+\((b,L,T)=(81/100,9/5,29/1000)\) and \((19/20,97/50,1/40)\)
+give the 24-direction subspace \(Z\) with tail bound \(T=1/40\).
+Use this \(T\) in \(d\), with the same six reserved deficits and the
+\(j=0,1,2\) bounds. The finite incidence class calculation and alternating
+block identities have their own exact replay. [Strict-gap proof](flat-product-ppt-strict-gap.md)
+
+#### Refining the rectangle trace
+
+Use the same initial bound \(u\le4z(\delta-h)\) and choose \(\ell=173/100\).
+The centered even part of \(BB^*\) has squared norm at most
+\(z\delta u-u^2/25\) by \(B^*B\preceq z\delta I_R\). Its cross term with
+\(\alpha(P-4I/25)\) is \(-8\alpha u/25\). The cross block from \(R\) to the
+interior contributes \(z(1-\delta)u\) after even projection, as above.
+Together these give
+\[
+ \big\|\big(P+XPX-\ell P\big)_{\mathrm{even,centered}}\big\|_F^2
+ \le (84/25)\alpha^2+(z-8\alpha/25)u-u^2/25 .
+\]
+The coefficient of \(u\) is at most \(z-8[1+z(1-d)-\ell]/25\), which is
+positive by the replay. Drop the last term, substitute \(u\le4z(\delta-h)\)
+and use the maximum of the resulting convex quadratic at \(h,d\). Apply the
+same update to \(h\) for eight iterations. Write \(Q\) for the wing compression
+of \(Y\), \(\mathcal U\) for its off-diagonal block, and
+\(\omega=\|\mathcal U\|_F\). The Bob-transpose exchange gives \(u=z\omega^2\),
+so the refined bound is \(\omega^2\le4(\delta-h)\).
+
+#### Wing trace and shared leakage rows
+
+Write \(R=A_0\otimes U_0\), with local orthogonal complements \(B_0,W_0\).
+The wings are \(H_L=A_0\otimes W_0\) and \(H_R=B_0\otimes U_0\),
+and the interior is \(N=B_0\otimes W_0\).
+
+Write \(Q=D_0+O\) with block diagonal \(D_0\). Its two diagonal blocks
+are tensor products of a skew turn and a three-dimensional skew operator.
+Exchange the factors if necessary so the stronger skew norm \(k\)
+is in \(H_L\). The corresponding kernel subspace
+\(H_0=A_0\otimes\mathbb R\lambda\subset H_L\) has dimension two. Its unit
+local vector \(\lambda\) spans the kernel of that three-dimensional skew
+operator. Let \(\gamma=\|P_{H_0}\mathcal U\|_F^2\) and
+\(u_1=\|P_{H_L\ominus H_0}\mathcal U\|_F=\sqrt{\omega^2-\gamma}\).
+
+The subspace \(H_L\oplus H_R\) meets \(Z\) and the kernel of the map into
+\(N\) in dimension at least two, by \(12-1-9=2\). On that intersection the
+\(Y\) action is its wing compression. The \(j=1,2\) deficit bounds and
+concavity of the square root give
+\(\sigma_1(Q)+\sigma_2(Q)\ge\sqrt{1-\delta}+\sqrt{1-D+5\delta}\).
+These radicals exceed \(4/5\). If \(k<\sqrt{2\delta}\), the wing triangle
+bound gives a sum less than \(5\sqrt{2\delta}\le8/5\).
+Thus \(u_1\le\omega\le\sqrt2 k\).
+
+Take the signed rank-two spectral projector \(S\) for the two largest
+absolute eigenvalues of \(Q\). Set \(v=\operatorname{tr}(P_{H_0}S^2)\),
+\(x=\|S_{H_0,H_R}\|_F\) and
+\(b=\|S_{H_L\ominus H_0,H_R}\|_F\). Then \(x^2\le v\),
+and the squared Frobenius norm of the compression of \(S\) to
+\(H_0^\perp\) in the wings is
+\(2-2v+\|S_{H_0,H_0}\|_F^2\le2-v-x^2\).
+The diagonal trace is at most \(k(2-v)\) from the two signed Rayleigh
+quotients. It is also at most
+\(2k\sqrt{2-v-x^2-2b^2}\) by the nuclear norm bound on two rank-at-most-two
+diagonal blocks in that compression. Using
+\(2\sqrt{q}\le1+q\) and \(2b^2\ge2\sqrt2 b-1\), the diagonal trace is
+bounded by
+\[
+ k(2-v)+k\min(0,\,2-x^2-2\sqrt2 b).
+\]
+After adding \(2bu_1\), this piecewise-linear upper bound takes its
+maximum at \(b=(2-x^2)/(2\sqrt2)\), since \(u_1\le\sqrt2 k\).
+Adding the kernel cross trace \(2x\sqrt\gamma\), using \(v\ge x^2\)
+and completing the square gives
+\[
+ \sigma_1(Q)+\sigma_2(Q)
+ \le 2k+\sqrt2 u_1+\frac{\gamma}{k+u_1/\sqrt2}.
+\]
+The same estimate with the loss omitted gives the initial
+\(k\ge K(\delta)\), where
+\[
+ w_\delta=\sqrt{2(\delta-h)},\quad
+ K(\delta)=\tfrac12\bigl(\sqrt{1-\delta}+\sqrt{1-D+5\delta}\bigr)-w_\delta.
+\]
+Indeed, substituting \(\gamma=\omega^2-u_1^2\) and using \(k\ge\omega/\sqrt2\)
+bounds the right-hand side of the trace estimate by \(2k+\sqrt2\omega\).
+
+The two-dimensional space \(A_0\otimes\mathbb R\lambda\) meets \(Z\) in a unit product tensor
+\(a\otimes\lambda\). Its image lies in \(B_0\otimes(W_0'\oplus U_0)\),
+where \(W_0'=W_0\ominus\mathbb R\lambda\). Let \(G_1,G_2\) be the
+two leakage maps from \(a\otimes U_0, a\otimes W_0'\), respectively,
+to \(B_0\otimes\mathbb R\lambda\). Moving \(\lambda\) across the Bob
+indices gives \(\|Y(a\otimes\lambda)\|^2=\|G_1\|_F^2+\|G_2\|_F^2\).
+The same exchange identifies \(G_1\), up to transpose and sign, with the
+rows indexed by \(a\otimes\lambda\) in \(\mathcal U\). Consequently
+\(\|G_1\|_F^2\le\gamma\).
+The compression of \(Y\) to \(A_0\otimes W_0'\) has square \(k^2 I\).
+Contraction leaves squared norm at most \(1-k^2\) per unit column for its
+coupling out of that rectangle. Restricting to the two columns in
+\(a\otimes W_0'\) gives \(\|G_2\|_F^2\le2(1-k^2)\).
+For the opposite-sign largest deficits \(p,q\) on \(Z\), the zero product
+expectation and the quadratic with roots \(\sqrt{1-p},-\sqrt{1-q}\)
+give squared image norm at least \(\sqrt{(1-p)(1-q)}\).
+Using \(p,q\ge\delta\) and \(p+q\le D-4\delta\) yields
+\[
+ \gamma\ge P(\delta)-2+2k^2,\qquad
+ P(\delta)=\sqrt{(1-\delta)(1-D+5\delta)}.
+\]
+
+#### Endpoint contradiction
+
+Choose \(\bar w\ge\sqrt{2(d-h)}\) and \(k_0\le K(d)\) by rational
+outward rounding. The scalar guards give \(\bar w<k_0\),
+\(P'(\delta)<3\), and \(K'(\delta)\le-25/16\) on \((h,d]\).
+In the latter estimate, \(w_\delta\le8/25\) and the two leading radicals
+exceed \(4/5\). Continuity includes \(h\).
+
+Since \(u_1/\sqrt2\le a_1=\sqrt{w_\delta^2-\gamma/2}\),
+the wing trace bound can use \(a_1\) in place of \(u_1/\sqrt2\) after
+dividing by two. Indeed \(a\mapsto a+\gamma/[2(k+a)]\) increases for
+\(a\ge0\) because \(\gamma\le2w_\delta^2<2k^2\).
+The loss relative to the previous bound \(k+w_\delta\) is
+\[
+ (w_\delta-a_1)\frac{k-w_\delta}{k+a_1}
+ \ \ge\ c\gamma,\qquad c=\frac{k_0-\bar w}{4\bar w(k_0+\bar w)}.
+\]
+This follows from \(w_\delta-a_1=\gamma/[2(w_\delta+a_1)]\),
+\(k\ge k_0\), and \(w_\delta\le\bar w\). If \(w_\delta=0\), both sides
+of the loss bound are zero. Thus \(e=k-K(\delta)\ge c\gamma\).
+
+The derivative of \(P(\delta)-2+2K(\delta)^2\) is below
+\(3-4k_0(25/16)<0\). Its minimum is at \(d\), where it is at least
+\(g_0=2k_0^2-1-d\). Since \(k+K(\delta)\ge2k_0\),
+\[
+ \gamma\ge g_0+4k_0e,\qquad
+ e\ge c\,g_0+4ck_0e.
+\]
+The exact rational guards give
+\(2498/10^8<g_0<2499/10^8\) and
+\(13846/10^4<4ck_0<13847/10^4\). The final inequality contradicts
+\(e\ge0\). This step uses the same leakage rows in both inequalities.
+At \(1/12796\), the same rounding gives a negative seed, so the argument
+fails its seed guard. At \(1/12797\), the earlier squared-margin test
+evaluated with these refined rectangle bounds is negative. The shared
+leakage estimate gives the contradiction at this width.
+
 ### An exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
@@ -788,3 +940,6 @@ python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibratio
 ~~~
 
 The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, the shifted port weights, the probability thresholds and the two flagged masks.
+
+The width extension uses a classical proof. The replay checks its finite
+identities and rational hypotheses with Python assertions enabled.
