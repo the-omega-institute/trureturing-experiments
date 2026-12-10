@@ -3,6 +3,7 @@
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import product
+from math import comb
 from pathlib import Path
 from runpy import run_path
 
@@ -632,13 +633,13 @@ def check_fixed_sample_projection(p):
     gain_minus = tuple(Q(9, 10)*part for part in anchor)
     plus = multiply(ideal_overlap(1, 1), anchor)
     minus = multiply(ideal_overlap(1, -1), gain_minus)
-    rows = completed_quadrature_rows(p, ((Q(1, 2), 1, plus), (1, 1, minus)))
-    assert 1 - rows[1][-1] == Q(13, 25)
-    outcome_plus, outcome_minus = rows[1][:2]
+    edge_rows = completed_quadrature_rows(p, ((Q(1, 2), 1, plus), (1, 1, minus)))
+    assert 1 - edge_rows[1][-1] == Q(13, 25)
+    outcome_plus, outcome_minus = edge_rows[1][:2]
     occupancy = (outcome_plus + outcome_minus)/2
     mean = (outcome_plus - outcome_minus)/2
     assert occupancy == Q(1, 10) and mean == Q(1, 25)
-    assert quadrature_orientation(signed_quadratures(rows)) >= Q(11502, 390625)
+    assert quadrature_orientation(signed_quadratures(edge_rows)) >= Q(11502, 390625)
 
     common_gain = (Q(4, 5), Q(-3, 5))
     plus = multiply(ideal_overlap(1, 1), common_gain)
@@ -663,6 +664,105 @@ def check_fixed_sample_projection(p):
     assert false_positive < Q(9981, 1_000_000) < Q(1, 100)
     assert false_negative < Q(9379, 1_000_000) < Q(1, 100)
     print("PASS anchored Y projection, common phase obstruction and exact 3700-attempt bounds")
+    return edge_rows
+
+
+SPARSE_DESIGN = (1662, 132, 80)
+
+
+def sparse_projection_score(basis, outcome):
+    """Score a paid atom in the ordered assignment, with None for erasure."""
+    if basis == "Y" and outcome is not None and outcome[0] == 1:
+        return outcome[1]
+    return 0
+
+
+def capped_sparse_projection(records):
+    """Replay the preregistered decision and return (positive, paid count)."""
+    cap, needed, threshold = SPARSE_DESIGN
+    records = iter(records)
+    informative = positive = 0
+    for paid in range(1, cap + 1):
+        try:
+            basis, outcome = next(records)
+        except StopIteration:
+            raise ValueError("missing paid record before the stopping rule") from None
+        score = sparse_projection_score(basis, outcome)
+        informative += abs(score)
+        positive += score == 1
+        if informative == needed:
+            return positive >= threshold, paid
+    return False, cap
+
+
+def binomial_upper(n, k, probability):
+    """Exact probability of at least k successes in n binomial trials."""
+    if k <= 0:
+        return Q(1)
+    if k > n:
+        return Q(0)
+    a, d = probability.numerator, probability.denominator
+    below = sum(comb(n, j) * a**j * (d - a)**(n - j) for j in range(k))
+    return 1 - Q(below, d**n)
+
+
+def check_capped_sparse_projection(p, edge_rows):
+    cap, needed, threshold = SPARSE_DESIGN
+    outcomes = (*product((1, -1), repeat=2), None)
+
+    def score_law(rows):
+        masses = dict.fromkeys((1, -1, 0), Q(0))
+        for basis, row in zip(("X", "Y"), rows, strict=True):
+            for outcome, mass in zip(outcomes, row, strict=True):
+                masses[sparse_projection_score(basis, outcome)] += mass/2
+        return masses[1], masses[-1], masses[0]
+
+    diagonal = completed_quadrature_rows(p, ((1, 1, ZERO),)*2)
+    assert score_law(diagonal) == (Q(2, 25), Q(2, 25), Q(21, 25))
+    assert tuple(row[-1]/2 for row in edge_rows) == (Q(6, 25),)*2
+    assert score_law(edge_rows) == (Q(7, 100), Q(3, 100), Q(9, 10))
+    print("PASS sparse projection of ten raw atoms, including both erasures of mass 6/25")
+
+    # Selective post-outcome loss on diagonal control spoofs the edge score.
+    spoof = []
+    for row, removed in zip(diagonal, ((3, 3), (1, 5)), strict=True):
+        a, b = (Q(n, 50) for n in removed)  # Convert joint removals to basis rows.
+        spoof.append((row[0] - a, row[1] - b, *row[2:4], row[4] + a + b))
+    assert tuple(row[-1]/2 for row in spoof) == (Q(6, 25),)*2
+    assert all(sum(row[:2]) == Q(1, 5) for row in spoof)
+    assert score_law(spoof) == score_law(edge_rows)
+
+    plus, minus = ("Y", (1, 1)), ("Y", (1, -1))
+    zeroes = [("X", None), ("Y", None), ("X", (1, 1)), ("Y", (-1, 1))]
+    padding = (zeroes * cap)[:cap - needed]
+    borderline = [plus]*threshold + [minus]*(needed - threshold)
+    assert capped_sparse_projection(padding + borderline + [minus]) == (True, cap)
+    assert capped_sparse_projection(padding + borderline[1:] + [minus]) == (False, cap)
+    assert capped_sparse_projection(padding + borderline[:-1] + [("Y", None)]) == (False, cap)
+    assert capped_sparse_projection(borderline + [minus]) == (True, needed)
+
+    fair_sign_tail = binomial_upper(needed, threshold, Q(1, 2))
+    signal_sign_tail = binomial_upper(needed, threshold, Q(7, 10))
+    alpha = binomial_upper(cap, needed, Q(4, 25)) * fair_sign_tail
+    beta = 1 - binomial_upper(cap, needed, Q(1, 10)) * signal_sign_tail
+    previous_beta = 1 - binomial_upper(cap - 1, needed, Q(1, 10)) * signal_sign_tail
+    assert alpha < Q(9216, 10**6) < Q(1, 100)
+    assert Q(9958220176, 10**12) < beta < Q(9958220177, 10**12) < Q(1, 100)
+    assert Q(1, 100) < Q(10001953608, 10**12) < previous_beta < Q(10001953609, 10**12)
+    assert needed/Q(1, 10) == 1320
+
+    # Equal selected survivals 1/2 give q=2/25, w=3/4 at the anchor edge.
+    direct_rate = Q(2, 25)
+    direct_beta = 1 - binomial_upper(cap, needed, direct_rate)*binomial_upper(
+        needed, threshold, Q(3, 4))
+    assert direct_beta > Q(1, 100)
+    assert 1 - binomial_upper(2082, needed, direct_rate)*signal_sign_tail < Q(9970, 10**6)
+
+    # Budget for a generic calibration/transfer failure counted as a miss.
+    remaining_budget = (Q(1, 100) - beta)/(1 - beta)
+    assert Q(42, 10**6) < remaining_budget < Q(43, 10**6)
+    print("PASS sparse cap 1662/132/80, exact errors, 1661 failure and E_signal[paid] <= 1320")
+    print("PASS direct-only counterexample at 1662 and generic signal calibration budget (42,43) ppm")
 
 
 def check_coherent_route_schedule():
@@ -744,4 +844,5 @@ if __name__ == "__main__":
     check_coherent_route_schedule()
     check_phase_invariant_quadratures(accepted, folded_rows)
     check_relative_gain_calibration(accepted)
-    check_fixed_sample_projection(accepted)
+    edge_rows = check_fixed_sample_projection(accepted)
+    check_capped_sparse_projection(accepted, edge_rows)
