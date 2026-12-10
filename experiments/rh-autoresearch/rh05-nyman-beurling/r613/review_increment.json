@@ -1,0 +1,16 @@
+{
+  "asymmetric_increment_lower": "-2*M*L-Pmax*Xi-Z",
+  "asymmetric_increment_upper": "M*L+Pmax*Xi+Z+T",
+  "green_derivative_constant_over_zeta4": "5/16+1/253125",
+  "lean_evidence": false,
+  "literal_N_tail_bound": "abs(infinite_secant-finite_N_secant)<=1/2",
+  "pair_exclusion": false,
+  "rational_endpoint_crossing_tests": 8,
+  "smooth_asymptotic_constant": "s0=(Ar/2-1)/b-1/d=beta+gamma-2alpha",
+  "smooth_derivative_upper": "2*zeta_phase^3/(5*d)",
+  "smooth_strip_bound": "abs(Csm'-Y-s0)<25/(8*Y)",
+  "source_phi_range": "[-zeta(2)/12,zeta(2)/6]",
+  "strip_hypotheses": "b=1000,d=2001,0<=Ar<=2,Y>=4,abs(x-(Y-alpha))<=1/Y",
+  "supporting_exact_assertions": 2670,
+  "total_source_secant_bound": "abs((Phi(z)-Phi(y))/(z-y)-(Y+s0))<5/Y for original roots in Wphys"
+}
