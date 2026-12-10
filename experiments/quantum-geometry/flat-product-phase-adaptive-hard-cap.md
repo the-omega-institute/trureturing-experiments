@@ -299,6 +299,136 @@ node --max-old-space-size=128 "$replay/flat-product-phase-censored-bellman.js" 2
 python3 -B "$replay/flat-product-phase-censored-audit.py" "$out/full.jsonl" "$out/upper.jsonl" "$out/small.jsonl"
 ~~~
 
+## Conditional calibration for neutral-port resets
+
+The fixed nominal 279-copy controller with caps \((12,12,11,11,13)\)
+certifies the following closed intervals of joint raw-label total
+variation \(\epsilon\).
+
+| Permitted reset | Endpoint \(\epsilon\) | Endpoint in ppm | Minimum paid copies |
+| --- | ---: | ---: | ---: |
+| Either or both wings | \(1322211/10^{10}\) | 132.2211 | 279 |
+| One fixed designated wing | \(2154603/10^{10}\) | 215.4603 | 279 |
+
+Take \(\epsilon\) to bound total variation conditional on the fixed true
+fixture, selected setting pair and complete accessible past, averaging
+over hidden reset modes and redraws. Each wing keeps its port or redraws
+from the complement of its local setting's full active port union. The
+five informative pairs form a matching, so each wing can determine its
+union from its own setting. The joint modes and redraws are independent
+of both current nominal outcomes under the same conditioning. Hidden
+shared randomness can correlate the wings. The decoder receives the
+output labels and uses only their score increments. The controller pays
+for all 279 copies and uses the exact nominal Bellman table described
+below, with caps as above. It ignores \(c\), idle labels and hits on
+frozen coordinates. At a tie in the terminal posterior sign it draws
+an independent fair coin.
+
+### Conditional likelihood ratios
+
+At an informative setting with \(k\in\{1,2\}\) physical rectangles,
+let \(A,B\) be the active unions and write \(\alpha=2k/5\),
+\(\beta=1-\alpha\). The two rectangles at the shared setting use
+disjoint ports on each wing. The nominal masses of
+\(A\times B,A\times B^c,A^c\times B\) are
+\(\alpha^2,\alpha\beta,\alpha\beta\).
+If \(\rho\) is the probability of any reset and \(p_A,p_B\) are the
+probabilities of an Alice-only or Bob-only reset, the nominal masses
+minus the reset masses are
+\[
+\rho\alpha^2,\qquad \alpha(\rho\beta-p_B),\qquad
+\alpha(\rho\beta-p_A).
+\]
+The sum of their positive parts is bounded by raw TV. Since
+\(p_A+p_B\le\rho\), this sum is at least
+\(\rho\alpha^2+\alpha\max(0,2\rho\beta-\rho)
+=\rho\alpha\max(\alpha,\beta)\).
+With a designated wing, its active marginal loses mass \(\rho\alpha\).
+For \(k=1,2\), the upper bounds on \(\rho\) are
+\(\epsilon\) times \((25/6,25/16)\) for either-wing resets and
+\((5/2,5/4)\) for designated-wing resets. These bounds use physical rectangles
+even when some of their scores are frozen.
+
+With \(\ell\le k\) live monitored rectangles, the nominal probability
+of a score increment is \(s=4\ell/25\). Every reset forces the score to
+stay. The nominal score law \(P\) is fixed given the fixture, selected
+pair and score history. Averaging over admissible raw histories therefore
+gives the row \((1-\rho)P+\rho\delta_{\rm stay}\) with an averaged
+\(\rho\) obeying the same bound. Under the nominal row, the likelihood
+ratio takes values \(1-\rho\) and \(1+\rho s/(1-s)\) with probabilities
+\(s\) and \(1-s\). All nominal live increments and the stay have positive
+mass. Ignored settings and rows with no live scores give the ratio 1.
+
+Increasing \(\ell\) to \(k\) and \(\rho\) to its TV bound expands the
+support interval. Every row ratio has mean one, so the chord inequality
+for convex functions gives domination by the expanded two-point law.
+With either-wing resets the singleton full-live interval dominates
+the shared one, since \(25/16\le25/6\) and \(25/34\le50/63\).
+With a designated wing the singleton full-live law results from
+merging the last two atoms below into their conditional mean
+\(1+10\epsilon/21\). The shared full-live law results from merging the
+first two into \(1-5\epsilon/4\). Both merges decrease convex expectations.
+
+| Permitted reset | Dominating likelihood ratio \(D\) | Nominal probabilities |
+| --- | --- | --- |
+| Either or both wings | \(1-25\epsilon/6,\ 1+50\epsilon/63\) | \((4,21)/25\) |
+| One fixed designated wing | \(1-5\epsilon/2,\ 1,\ 1+10\epsilon/17\) | \((4,4,17)/25\) |
+
+### Exact risk comparison
+
+For a fixed fixture let \(L\) be the product of the 279 conditional
+likelihood ratios along the score history. The common terminal coin
+contributes ratio 1. If \(f\) is convex, then
+\(x\mapsto\mathbb E[f(xD_1\cdots D_j)]\) is convex for independent
+copies of \(D\). Backward conditioning applies the row domination to
+these functions at each prefix. Consequently the expectation of any
+convex function of \(L\) under the nominal law is bounded by its
+expectation at \(W=\prod_{i=1}^{279}D_i\), even with adaptive choices
+and history-dependent resets.
+
+The nominal controller has the same error at every fixture by the
+physical sign flips. From the exact nominal integer recurrence the
+floor of \(10^{16}\) times that error is \(496008130212068\). Increase
+this by one before dividing, so \(R=496008130212069/10^{16}\) is
+a strict upper bound. With the error event \(E\), for every \(u\ge0\)
+the perturbed error is bounded by
+\[
+\mathbb E_P[L\mathbf 1_E]\le
+uR + \mathbb E[(W-u)_+].
+\]
+Take \(u\) to be the product at the count vector \((35,244)\) or
+\((35,44,200)\), respectively, in the atom orders above. Integer
+multinomial sums give \(\Pr(W>u)<R<\Pr(W\ge u)\) in both cases.
+The bound uses all mass above \(u\) and the fraction of the tie mass
+needed to reach \(R\).
+
+| Trial (ppm) | Open interval for the comparison upper bound, in units of \(10^{-15}\) |
+| ---: | ---: |
+| 132.2211 | \((49999999803365,49999999803366)\) |
+| 132.2212 | \((50000000106283,50000000106284)\) |
+| 215.4603 | \((49999999867342,49999999867343)\) |
+| 215.4604 | \((50000000053231,50000000053232)\) |
+
+The right endpoint is the conservative risk rounding. The two certified
+trial radii have strict margins greater than \(196634/10^{15}\) and
+\(132657/10^{15}\). They are the lower endpoints of the adjacent
+\(0.0001\)-ppm comparison brackets. The larger trials exceed the
+threshold in the comparison and leave the actual critical radii open.
+The upper guarantees extend down to zero by nesting of the calibrated
+classes. The identity instrument belongs to both classes. The nominal
+278-copy uniform-prior lower bound for full-label causal policies,
+with paid padding for smaller caps, proves the minimum throughout.
+
+Run the lightweight transfer replay with the retained output of
+`flat-product-phase-robust-policy.cpp --r68-279`, or with output from
+the corresponding nominal-only controller invocation. The replay
+uses exact rational arithmetic and prints hashes of the reduced
+comparison bounds and margins.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-neutral-reset.py "$capture"
+~~~
+
 ## Conditional total variation of the raw labels
 
 Keep the same 16 fixtures, 25 settings, full label histories and hard
@@ -309,11 +439,11 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 47.5298\ {\rm ppm},\\
+ 279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
  280 & 54.4078\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.4078
+One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.4078
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -378,7 +508,8 @@ The origin risk is enclosed by
 first radius the strict margin is at least \(353/10^{12}\).
 At the second radius this cap-279 policy exceeds \(1/20\).
 The 278-shot nominal exclusion and radius monotonicity give the
-minimum of 279 throughout the closed interval shown above.
+minimum of 279 through 47.5298 ppm. The transfer below extends this
+certificate to 47.529815 ppm.
 
 ### Uniform replacement converses
 
@@ -666,7 +797,7 @@ The robust upper bound for arbitrary conditionally joint-TV calibrated
 rows applies to this subclass as well. The identity instrument is
 admissible for the nominal converse. The exact minimum in this
 local-setting-only model is therefore 280 on \([54.4078,104.49]\)
-ppm and 279 on \([0,47.5298]\) ppm under the stated fixed-fixture,
+ppm and 279 on \([0,47.529815]\) ppm under the stated fixed-fixture,
 paid-copy, worst-fixture risk criterion. Exact uniform output local
 marginals would exclude this construction. The existing uniform
 one-wing reset certificate at 54.4170 ppm remains applicable.
@@ -704,4 +835,89 @@ charge, supply the retained 56 ppm JSONL directly.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-robust-adverse.py "$capture"
+~~~
+
+## Full-law certificate through 47.529815 ppm
+
+For the fixed 16-fixture experiment, the minimum hard paid budget for
+worst-fixture error strictly below \(1/20\) is 279 for every
+\(0\le\epsilon\le9505963/200000000000\). The nominal law is the
+25-setting, 25-label law above. In the radius-\(\epsilon\) model,
+the raw joint row can depend on the fixture, the selected setting and
+the full accessible past. Its TV distance from that fixture's nominal
+row at the selected setting is at most \(\epsilon\) at every history.
+The fixture is fixed throughout and copies are freshly prepared.
+
+The **lower bound** uses the admissible nominal law and the uniform
+prior over all 16 fixtures. Its risk lower bound
+\(2276575517214829069/45515100937101770752>1/20\) at 278 shots is
+valid for every privately randomized causal protocol that can choose
+any of the 25 settings from the full raw-label history. Padding covers
+all smaller hard budgets and early stopping. Worst-fixture risk
+dominates prior risk. The original censoring proof and its replay
+correction are recorded in [#2702](https://github.com/the-omega-institute/trureturing-experiments/pull/2702)
+and [#2713](https://github.com/the-omega-institute/trureturing-experiments/pull/2713).
+
+The **upper bound** uses one 279-shot score-adaptive policy for every
+fixture and every admissible law. Use the earlier nominal controller
+with caps \((12,12,11,11,13)\) in \((x,y,b,a,z)\) order, its first
+maximizer in shared, \(b\), \(a\), idle, \(z\) order, and the inverse
+companion exchange only after a strict lexicographic reversal. Ignore
+\(c\), idle outcomes and saturated scores. Decide by the nominal
+posterior class sign with an independent fair tie draw. The rounded
+robust recurrence gives worst-fixture error at most
+\(U=49999999647/10^{12}\) at \(e_0=237649/5000000000\), as recorded
+in [#2752](https://github.com/the-omega-institute/trureturing-experiments/pull/2752).
+
+Fix a fixture. At each score history let \(r\) be the nominal successor
+row and \(q\) the actual successor row. The setting is fixed by the
+score history. Averaging admissible raw rows and projecting to
+successors gives \(\operatorname{TV}(q,r)\le e_1\), where
+\(d=3/200000000000\) and \(e_1=e_0+d\). Set
+\(p=r+(e_0/e_1)(q-r)\), so \(\operatorname{TV}(p,r)\le e_0\) and
+\(\operatorname{TV}(q,p)\le d\). Use \(q=r\) at histories of zero
+actual probability. Each successor fiber is a set of fine labels.
+Distribute \(p\) on each fiber by the nominal conditional fractions.
+The resulting raw row has TV from nominal equal to the successor TV,
+so the risk of the lifted law \(P\) is at most \(U\).
+
+Every successor has nominal mass at least \(6/125\). The live signed
+hits have mass \(6/125\) or \(14/125\) and the stay has mass at least
+\(85/125\). Thus \(p_i\ge m=6/125-e_0\). The positive and negative
+parts of \(q-p\) each have mass at most \(d\), so
+\(\sum_i(q_i-p_i)^2/p_i\le 2d^2/m\).
+For the actual score transcript law \(Q\), the likelihood ratio
+\(L\) has \(\mathbb E_P L=1\), and conditioning one step at a time
+gives
+\[
+ \mathbb E_P(L-1)^2\le (1+2d^2/m)^{279}-1
+ \le\frac{a}{1-a}<\frac{26185}{10^{22}},
+ \qquad a=279\cdot 2d^2/m .
+\]
+The geometric bound uses \(\binom{279}{j}\le279^j\). The common
+terminal tie kernel leaves the likelihood ratio unchanged. Centering
+the error indicator and applying Cauchy–Schwarz gives
+\[
+ \Pr_Q(\mathrm{error})\le U+
+ \sqrt{\frac{19}{400}\frac{26185}{10^{22}}}
+ < U+\frac{3527}{10^{13}}
+ =\frac{499999999997}{10^{13}}<\frac1{20}.
+\]
+Here \(19/400\) bounds the error variance under \(P\), since
+\(\Pr_P(\mathrm{error})\le U<1/20\).
+This is a fixturewise guarantee and radius nesting includes the
+whole closed interval. The exact minimum on the separated
+local-setting-only subclass follows by inclusion and nominal
+admissibility. The reported failure at 47.5300 ppm is for the fixed
+controller. The full-law minimum remains open between 47.529815
+and 54.4078 ppm.
+
+Use the full nominal Bellman capture produced by the 278-shot
+command above and the controller capture from the `--r68-279 237649 237650`
+invocation. The following replay reads the two captures and
+recomputes the exact threshold inequalities with Python integers and
+fractions.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-full-law-audit.py "$full" "$policy"
 ~~~
