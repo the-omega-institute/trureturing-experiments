@@ -1,7 +1,7 @@
 import json
 import sys
 from collections import Counter
-from itertools import product
+from itertools import combinations_with_replacement, product
 from fractions import Fraction as F
 from math import comb
 from hashlib import sha256
@@ -97,12 +97,12 @@ lower = CENSORED-charge
 assert F(9160864983507,10**18) < charge < F(9160864983508,10**18)
 assert F(50012286972369,10**15) < lower < F(50012286972370,10**15)
 
-def transfer(units, a, b):
-    # m is in units of 1/10^8. Choose an independent-singleton cutoff
-    # obtained by taking a agreeing and b disagreeing outcomes.
-    U = 10**8
+def transfer(units, a, b, U=10**8):
+    # Choose an independent-singleton cutoff at a agreeing and b
+    # disagreeing outcomes, with the target radius in units of 1/U.
     A0,B0,Z = 14*U//125-units,6*U//125+units,105*U//125
-    A1,B1 = 14*U//125-5600,6*U//125+5600
+    reference = 56*U//10**6
+    A1,B1 = 14*U//125-reference,6*U//125+reference
     assert A0+B0+Z == A1+B1+Z == U
     powers = [[p**i for i in range(N+1)] for p in (A0,B0,A1,B1,Z)]
     ah,bh,ar,br,stay = powers
@@ -137,7 +137,78 @@ for name,value in (
     print(name,format(float(value),'.17g'),sha256(str(value).encode()).hexdigest())
 
 
-# Audit the raw physical label model for both channels.
+
+# At 56 ppm, bound first-mismatch probability with two priced groups.
+# A shot queries both shared edges, queries one singleton, or does neither.
+GRID = PRICE_DEN*10**6
+GROUP_PRICE = [(105*p+50)//100 for p in PRICE]
+FEES = [GROUP_PRICE[(h-1)//10]*10**6 for h in range(1,N+1)]
+TRANSFER_DEN = 10**10
+NEW_RADIUS_NUM = 546866
+
+
+def grouped_charge(size, shared, mult):
+    states = list(combinations_with_replacement(range(-15,16), size))
+    assert len(states) == (496 if shared else 46376)
+    index = {s: i for i,s in enumerate(states)}
+    hit, miss = 448000-112*mult, 192000+112*mult
+    actions = []
+    for s in states:
+        # Identical singleton scores give identical actions in sorted coordinates.
+        queries = [range(size)] if shared else [
+            (e,) for e in range(size) if e == 0 or s[e] != s[e-1]
+        ]
+        state_actions = []
+        for query in queries:
+            mismatch = 0
+            hits = []
+            for e in query:
+                if s[e] == -15:
+                    mismatch += hit-miss
+                elif s[e] != 15:
+                    for step, weight in ((1,hit),(-1,miss)):
+                        new_score = s[:e] + (s[e]+step,) + s[e+1:]
+                        hits.append((index[tuple(sorted(new_score))], weight))
+            stay = D - mismatch - sum(weight for _,weight in hits)
+            assert stay >= 0
+            if mismatch or hits:
+                state_actions.append((mismatch*GRID, stay, hits))
+        actions.append(state_actions)
+
+    old = [0]*len(states)
+    for fee in FEES:
+        next_values = old.copy()  # Waiting is free and leaves the scores unchanged.
+        for i, state_actions in enumerate(actions):
+            best = old[i]
+            for reward, stay, hits in state_actions:
+                numerator = reward + stay*old[i] - D*fee
+                for target, weight in hits:
+                    numerator += weight*old[target]
+                best = max(best, (numerator+D-1)//D)
+            next_values[i] = best
+        old = next_values
+    return old[index[(0,)*size]]
+
+
+# Ceiling each query makes the group potentials upper bounds. Before the first
+# mismatch, at most one group pays the shot price. Summing their Bellman
+# inequalities bounds the mismatch probability by both roots plus all fees.
+shared_root = grouped_charge(2, True, 1)
+singleton_root = grouped_charge(4, False, 2)
+assert (sum(FEES), shared_root, singleton_root) == (66412000000,31690779927,40558388411)
+grouped = F(sum(FEES)+shared_root+singleton_root, GRID)
+assert grouped == F(69330584169,8000000000000000)
+new_lower = CENSORED-grouped
+assert new_lower == F(204852353082702347,4096000000000000000)
+new_bound, _, new_cutoff = transfer(NEW_RADIUS_NUM, 27, 19, TRANSFER_DEN)
+new_margin = (new_lower-new_bound)/new_cutoff
+assert F(717057,10**15) < new_margin < F(717058,10**15)
+print('grouped_charge', grouped)
+print('grouped_risk_lower_56', new_lower)
+print('risk_margin_54_6866 floor_1e15', new_margin*10**15//1,
+      sha256(str(new_margin).encode()).hexdigest())
+
+# Audit the raw physical label model for the reference and both targets.
 edges = ((1,2),(0,3),(1,3),(0,2),(2,3),(0,1))
 active = {(4,0):(0,1),(2,3):(2,),(1,2):(3,),(0,1):(4,),(3,4):(5,)}
 def ports(mid):
@@ -158,7 +229,7 @@ for i,j in product(range(5),repeat=2):
         signs = (x,y,x*c,y*c,c,z)
         nominal = [F(5+2*s*signs[e],125) if e>=0 else F(1,25) for e,s in rows]
         assert sum(nominal) == 1
-        for m in (F(5474,10**8),F(56,10**6)):
+        for m in (F(5474,10**8),F(56,10**6),F(NEW_RADIUS_NUM,TRANSFER_DEN)):
             keep = 1-m*125/(4*k) if k else F(1)
             actual = [keep*r+(1-keep)/25 for r in nominal]
             assert sum(actual) == 1
@@ -169,5 +240,5 @@ for i,j in product(range(5),repeat=2):
                     prob = (5+2*keep*score*signs[e])/125
                     assert sum(1 for r,es in zip(actual,rows) if es==(e,score) and r==prob) == 2
             count += 1
-assert count == 800
-print('800 exact physical setting, fixture, radius rows')
+assert count == 1200
+print('1200 exact physical setting, fixture, radius rows')

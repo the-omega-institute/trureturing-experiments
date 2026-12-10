@@ -309,11 +309,11 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 47.30\ {\rm ppm},\\
- 280 & 54.74\le\epsilon\le 104.49\ {\rm ppm}.
+ 279 & 0\le\epsilon\le 47.5298\ {\rm ppm},\\
+ 280 & 54.6866\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.30 and 54.74
+One ppm is \(10^{-6}\) in total variation. Between 47.5298 and 54.6866
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -366,6 +366,19 @@ At 279 and \(\epsilon=4730/10^8\) the integer upper risk is
 \(499999725/10^{10}\). Risk is nondecreasing in the permitted
 radius. The nominal exclusion of 278 also applies to every radius,
 since the nominal kernel is admissible.
+
+For 279 shots, the caps \((12,12,11,11,13)\) give a second policy
+with the same nominal action order and terminal rule. The replay
+fixes its nominal action table before allocating the oriented states.
+It then evaluates the same conditional TV recurrence on a
+\(10^{-12}\) risk grid, with \(\epsilon=t/(5\cdot10^9)\).
+The origin risk is enclosed by
+\([49999999368,49999999647]/10^{12}\) at 47.5298 ppm and by
+\([50000001053,50000001332]/10^{12}\) at 47.5300 ppm. At the
+first radius the strict margin is at least \(353/10^{12}\).
+At the second radius this cap-279 policy exceeds \(1/20\).
+The 278-shot nominal exclusion and radius monotonicity give the
+minimum of 279 throughout the closed interval shown above.
 
 ### An admissible channel excluding 279
 
@@ -425,6 +438,19 @@ expectation for an adaptive transcript is bounded by the convex
 comparison. The replay uses the cutoff at 27 agreeing and 19
 disagreeing singleton outcomes. Exact multinomial arithmetic
 then puts the target prior risk above \(1/20+2585/10^{11}\).
+For the sharper endpoint, group the two shared edges in one potential
+and the four singleton edges in another. Inside each group, keep all
+oriented edge scores, including the signs of frozen scores relative to
+the true fixture. The shared setting's edge-hit events are mutually
+exclusive. Charge one fee per query of a group. Every shot queries at
+most one group. Summing the two potential inequalities up to the
+first mismatch bounds its probability by their initial values plus
+the sum of the fees. The rounded potentials give a mismatch upper
+bound \(69330584169/8000000000000000\) and a raw reference prior-risk
+lower bound \(204852353082702347/4096000000000000000\).
+With the same singleton count cutoff, the exact transfer at 54.6866
+ppm then gives a prior-risk margin over \(1/20\) between
+\(717057/10^{15}\) and \(717058/10^{15}\).
 Worst-state risk is at least the prior average. Ignoring extra
 shots extends the exclusion to earlier caps, and larger radii
 admit the same channel.
@@ -440,6 +466,7 @@ replay=experiments/quantum-geometry/replay
 out=$(mktemp -d)
 g++ -O3 -std=c++17 -Wall -Wextra -Werror "$replay/flat-product-phase-robust-policy.cpp" -o "$out/robust" -lcrypto
 "$out/robust" 4730 10449
+"$out/robust" --r68-279 237649 237650
 node --max-old-space-size=512 "$replay/flat-product-phase-censored-bellman.js" --adverse-56 15 15 15 15 279 > "$out/adverse.jsonl"
 python3 -B "$replay/flat-product-phase-robust-adverse.py" "$out/adverse.jsonl"
 ~~~
