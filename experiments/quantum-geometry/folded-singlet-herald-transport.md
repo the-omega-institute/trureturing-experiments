@@ -369,6 +369,11 @@ Either basis alone can be spin-even for both assignments under an
 unknown common phase. Record both quadratures in each assignment to
 verify each sign under this nuisance model.
 
+When gains or survivals depend on the paid history, these determinant
+bounds use the moments conditional on that history. Pooling moments
+across histories can reverse the sign of \(J_s\) even with a common gain
+across spin sectors within each history.
+
 For a calibration bound, assume \(|\lambda_s|\ge\ell>0\) and
 \(|c_{s,z}-\lambda_s(4+3isz)/5|\le\varepsilon<3\ell/5\).
 After division by \(\lambda_s\), both real parts are positive and
@@ -658,10 +663,15 @@ attain the two bounds.
 
 The exact mixed size is in \((9996832089,9996832090)/10^{12}\) and the
 exact mixed miss probability is in \((9996971775,9996971776)/10^{12}\).
-Both are below \(1\%\). If joint calibration or transfer failure has
-probability at most \(\eta\) under each hypothesis, charging all such
-failures as errors gives \(\eta+(1-\eta)b\) for conditional error bound
-\(b\). The common allowable \(\eta\) lies in
+Both are below \(1\%\). Let \(G\) denote usable calibration and transfer.
+Charging each failure as an error gives a bound equal to the
+preregistered weighted average of \(\eta_j+(1-\eta_j)b_j\), where
+\(\eta_j=P(G^c\mid j)\) and \(b_j\) bounds the error conditional on
+\(G\) and table \(j\). If \(P(G^c)\le\eta\) and the table weights
+conditional on \(G\) are the preregistered weights, or if
+\(\eta_j\le\eta\) for every table, the bound is at most
+\(\eta+(1-\eta)b\), where \(b\) is the preregistered average of the
+\(b_j\). The common allowable \(\eta\) in this bound lies in
 \((3058803,3058804)/10^{12}\). Calibration and controls have separate
 costs. The product-only signal with selected survivals \(1/2,1/2\),
 other survivals one, and the anchor-edge coherences has \(q=2/25\),
@@ -705,6 +715,85 @@ with `python3 -IB experiments/quantum-geometry/replay/folded-singlet-first-passa
 Add `--thresholds` for the preregistration tables. The exact verification
 computes the policy by backward induction and independently weights
 the remaining uncrossed sign prefixes by final occupancy to evaluate it.
+
+### Adaptive full-record lower bound of 1289 paid attempts
+
+Keep the calibrated experiment above, including both herald flags, the
+precommitted shot schedule, the fair post-survival basis, and signed raw
+spin and outcome ports. Condition on usable pre-active calibration and fix
+the ordered assignment \(+1\). The paid cap excludes calibration and
+control trials. With both conditional errors at most \(1/100\), every
+randomized rule requires a deterministic paid cap of at least 1289. The
+first-passage rule gives the upper endpoint 1404 in the same model.
+The current conditional enclosure is \([1289,1404]\).
+
+Use the stationary anchor-edge signal with selected-arm survivals
+\((1/4,1)\), selected overlap \((4/5,1/2)\), other-arm survivals
+\((1,1)\), and other overlap \((396/625,-1413/2500)\). Its selected gain
+\((47-4i)/50\) is at distance \(1/10\) from one and its total
+retention is \(13/25\). The null uses 287 admissible actions. An action
+\((q,b)\) has selected arms with survival \(25q/4\) and overlap
+\((16/25,0)\). The other arms have survival \(25b/8\) and the same
+overlap as the signal. Each action obeys the null selected rate bound
+\(q\le4/25\) and has zero selected conditional \(Y\) mean. A hidden
+classical record of simulated refinement labels can select the next
+action. Given any visible history, the resulting null is a mixture of
+admissible actions. Its selected rate and mean still obey the null
+conditions. The signal law is identical at every such history.
+
+In the order \(Y,+,+\), \(Y,+,-\), returned \(X\) on the selected
+spin, heralded erasure, other-spin return, and unheralded erasure,
+the signal bin masses are
+\[
+ (7/100,3/100,1/10,3/25,8/25,9/25).
+\]
+The null masses are
+\[
+ (q/2,q/2,q,16/25-2q-b,b,9/25).
+\]
+On each bin the full-record kernel is shared by signal and null,
+including the labelled herald flags and basis, with the common fixed
+schedule. The replay verifies this at fine-flag, signed-flag and
+flag-bit resolutions. Keeping the two erased bins separate is necessary
+because their likelihood ratios can differ.
+
+For the first five bins, refine a null mass \(a\) and signal mass \(d\)
+into adjacent exact likelihood ratios \(B^j,B^{j+1}\) bracketing
+\(d/a\), with \(B=401/400\). Use nonnegative null masses whose sum is
+\(a\) and weighted sum is \(d\). The refinement preserves the original
+laws after the added labels are discarded. The ratio on the remaining
+bin is one. Fix a policy that maximizes the rounded recurrence at each
+remaining time and accumulated ratio exponent, using a fixed tie order.
+The policy depends on the refinement labels but is fixed independently
+of any tester.
+
+For the two complete refined laws put \(c=128/125\) and
+\(D=\sum_x\min(P_1(x),cP_0(x))\). A size-\(1/100\) test has power at most
+\(1+c/100-D\), by summing \((P_1-cP_0)_+\) against its rejection
+probabilities. The terminal row at exponent \(j\) is a downward-rounded
+version of \(\min(1,c/B^j)\). The recurrence takes the maximum over
+actions of the previous row averaged against downward-rounded signal
+weights. It uses unit \(2^{31}\), zero continuation off the retained
+range, and unsigned accumulators bounded by \(2^{62}\). Nonnegative
+weights and downward rounding prove by induction that the recurrence
+lower bounds the chosen policy's deficit. At cap 1288 this gives
+\(D\ge43521554/2147483648\) and hence
+\[
+ \text{power}\le3321800510243/3355443200000<99/100.
+\]
+The bound applies to earlier stopping by ignoring the unused records
+in a length-1288 sequence. The adaptive feasibility question at cap 1289
+remains open.
+
+The [exact replay](replay/folded-singlet-adaptive-converse.py)
+requires Python 3.10 or later with assertions enabled and a C++17
+compiler named g++.
+The driver generates the transition table and executable in a temporary
+directory.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-adaptive-converse.py
+~~~
 
 ### A schedule in two spatial dimensions
 
