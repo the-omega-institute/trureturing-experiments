@@ -424,6 +424,107 @@ The right side increases in \(M\ge0\) and is strictly below
 49 at \(M=25/50826\). At \(M=0\) the port frame forces \(V=0\)
 and the flat bound applies directly.
 
+
+## A wider bound using the common state
+
+For the same traded widths on a single real PPT state, \(m\le
+1/34150\) guarantees \(\operatorname{tr}(\rho^2)<49/625\). At
+\(m\le1/50820\) the same method gives \(\operatorname{tr}(\rho^2)<
+6118/78125\). These are sufficient probability widths for the
+specified 48 signed ports, with half the width at every other port.
+
+Fix the endpoint width \(M_0=25/N_0\), and let \(B=(111/10)M_0\),
+\(s=1+(824633/100000)M_0\). Then \(\|V\|_{\rm F}\le B\) and
+\(Y=X/s\) is a traceless contraction, uniformly for \(m\le1/N_0\).
+Assume that the raw purity is at least \(49-\eta\). This implies
+\(\|X\|_{\rm F}^2\ge24-B^2-\eta\). Put
+\(\epsilon=24-(24-B^2-\eta)/s^2\).
+
+Orient \(Y\) so that its negative sign has at most twelve eigenvalues.
+The common signed mass is in \([12-\epsilon/2,12]\), since the squared
+mass is at least \(24-\epsilon\). For \(\epsilon<2/5\) the negative
+sign has twelve magnitudes, each at least \(1-\epsilon/2\). The sum
+of \(|\lambda|(1-|\lambda|)\) is at most \(\epsilon\). Among the positive
+magnitudes, those below \(1/2\) have mass at most \(2\epsilon\), and
+those at least \(1/2\) have total linear deficit at most
+\(2\epsilon\). Their count is between \(12-5\epsilon/2\) and
+\(12+2\epsilon\), hence equals twelve. Write \(Z\) for the 24 large
+eigendirections. The remaining eigenvalue \(t\) in raw \(X\) units
+satisfies \(0\le t\le U=2\epsilon s\), and
+\(\operatorname{tr}_Z(I-Y^2)\le \epsilon+(t/s)^2\).
+
+In the eigenbasis of \(X\), write \(v_i\) for the diagonal of \(V\)
+and \(a_i\) for the raw magnitudes on \(Z\); let \(v_0\) be the
+remaining diagonal entry. The inequalities \(I+V\pm X\succeq0\) give
+\(h_i=1+v_i-a_i\ge0\). Also \(\sum v_i=0\) over all coordinates
+and \(\sum v_i^2\le B^2\). Each large magnitude satisfies
+\(a_i^2\ge s^2(1-\epsilon)-U^2\). The replay checks that
+\(1+v_i+a_i\ge L=8/5\). Subtracting the squared magnitudes from
+the squared caps gives \(L\sum_Z h_i\le\eta+2B^2+t^2-2v_0\).
+For \(c_i=+1\) on the negative sign and \(-1\) on the large positive
+sign, trace zero gives \(t=\sum_Z c_i a_i\le\sum_Z c_i v_i+\sum_Z h_i\).
+The coefficient vector \((Lc_i,-2)\) has centered squared norm
+\(24L^2+96/25\). Thus
+\[
+g(t)=t^2-Lt+\eta+2B^2+B(81/10)\ge0.
+\]
+The replay checks \(g(T),g(U)<0\) and \(0<T<U\), with \(T=43/1000\)
+at \(N_0=34150,\eta=0\), and \(T=7/100\) at \(N_0=50820,\eta=7/125\).
+Convexity excludes \(t\in[T,U]\).
+
+Use the rank-two incidence, maximizing rectangle, signed trace and
+weighted leakage arguments from the [strict gap proof](flat-product-ppt-strict-gap.md).
+Let \(r\) be the largest absolute rectangle coefficient of \(Y\) and
+\(\delta=1-r^2\). Each sign has at least three large magnitudes at
+most \(r\). For the remaining 18 directions the centered indicator
+has norm \(\sqrt{126/25}<9/4\). Therefore the corresponding raw
+squared magnitudes sum to at most \(18+(9/2)B+B^2\). Summing all
+25 magnitudes yields
+\[
+\delta\le 1-\frac{6-(9/2)B-2B^2-T^2-\eta}{6s^2}.
+\]
+Use \(d\) as the upper rounding of this bound and \(D\) as the upper
+rounding of \(\epsilon+(T/s)^2\), to a grid of \(10^{-6}\). Six
+squared deficits are at least \(\delta\). Any two deficits on \(Z\)
+have sum at most \(S=D-4\delta\), and any individual one is at most
+\(S-\delta\).
+
+For the maximizing rectangle, its two wings form the
+12-dimensional space \(H\) and the remaining block \(N\) has
+dimension nine. The space \(H\cap Z\cap\ker(P_NY|_H)\) contains
+two orthonormal vectors. On their span the compressed map
+\(P_HY|_H\) agrees with \(Y\). The individual and trace bounds on
+the squared deficits give \(u_i=1-\sigma_i^2\le S-\delta\) for each
+of its two largest singular values and \(u_1+u_2\le S\). Since
+\(S\ge2\delta\), concavity of \(\sqrt{1-u}\) gives
+\(\sigma_1+\sigma_2\ge\sqrt{1-\delta}+\sqrt{1-D+5\delta}\).
+The wing off-diagonal block has Frobenius norm at most
+\(2\sqrt{\delta}\). If the larger skew-block norm \(k\) were below
+\(\sqrt{2\delta}\), the block triangle bound would give
+\(\sigma_1+\sigma_2<5\sqrt{2\delta}\), below the preceding lower
+bound. The signed trace inequality therefore gives
+\[
+k\ge K(\delta)=
+\frac{\sqrt{1-\delta}+\sqrt{1-D+5\delta}}2-\sqrt{2\delta}.
+\]
+The weighted leakage argument produces a unit product vector in
+\(Z\) with squared image norm at most \(\delta+2(1-k^2)\).
+Its expectation of \(Y\) vanishes. For the largest opposite-sign
+deficits \(p,q\), the spectral support of \(Y|_Z\) lies outside
+\((-\sqrt{1-q},\sqrt{1-p})\). Averaging the quadratic with these two
+roots gives squared image norm at least
+\(\sqrt{(1-p)(1-q)}\ge P(\delta)=\sqrt{(1-\delta)(1-D+5\delta)}\),
+using \(p,q\ge\delta\) and \(p+q\le D-4\delta\).
+
+Consequently \(f(\delta)=P(\delta)-\delta-2+2K(\delta)^2\le0\).
+On \(0<\delta\le d\le1/40\) and \(6d\le D\le3/10\),
+\(P>4/5\), \(P'<3\), \(K\ge11/20\), and
+\(K'\le25/16-4\). These bounds give \(f'<0\), with continuity at
+zero. The replay rounds the positive radicals at \(d\) down and
+the subtracted radical up with integer square roots. It proves
+\(f(d)>0\) for both stated endpoints, excluding the initial
+purity assumption.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~

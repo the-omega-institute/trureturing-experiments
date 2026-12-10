@@ -3,6 +3,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import combinations, product
+from math import isqrt
 
 D = 5
 N = D * D
@@ -691,6 +692,63 @@ def check_sharp_traded_energies(mask, settings):
     print("Sharp traded-mask readout and Frobenius energies give the endpoint 1/50826.")
 
 
+def check_joint_purity_bound(width_denominator, gap, leftover_cap):
+    grid = 10**6
+
+    def ceil_on_grid(value):
+        return Q(-((-value.numerator * grid) // value.denominator), grid)
+
+    def lower_root(value):
+        assert value >= 0
+        lower = Q(isqrt(value.numerator * grid**2 // value.denominator), grid)
+        assert lower**2 <= value < (lower + Q(1, grid))**2
+        return lower
+
+    width = Q(25, width_denominator)
+    even_cap = Q(111, 10) * width
+    odd_cap = 1 + Q(824633, 100000) * width
+    epsilon = 24 - (24 - even_cap**2 - gap) / odd_cap**2
+    initial_leftover_cap = 2 * epsilon * odd_cap
+    slack_weight = Q(8, 5)
+    centered_norm_cap = Q(81, 10)
+    assert Q(111, 10)**2 > 123 and Q(9, 4)**2 > Q(126, 25)
+    assert 0 < epsilon < Q(2, 5) and even_cap < 1
+    assert 0 < leftover_cap < initial_leftover_cap
+    assert odd_cap**2 * (1 - epsilon) - initial_leftover_cap**2 >= (
+        slack_weight - 1 + even_cap
+    )**2
+    assert centered_norm_cap**2 >= 24 * slack_weight**2 + Q(96, 25)
+
+    def leftover_quadratic(t):
+        return t**2 - slack_weight*t + gap + 2*even_cap**2 + even_cap*centered_norm_cap
+
+    assert leftover_quadratic(leftover_cap) < 0
+    assert leftover_quadratic(initial_leftover_cap) < 0
+    delta_cap = ceil_on_grid(
+        1 - (6 - Q(9, 2)*even_cap - 2*even_cap**2 - leftover_cap**2 - gap)
+        / (6 * odd_cap**2)
+    )
+    deficit_cap = ceil_on_grid(epsilon + (leftover_cap / odd_cap)**2)
+    assert 0 < delta_cap <= Q(1, 40) and 6*delta_cap <= deficit_cap <= Q(3, 10)
+
+    # Bound the derivative on the full interval before checking its right endpoint.
+    assert Q(39, 40)*Q(7, 10) > Q(4, 5)**2
+    assert Q(43, 10) / (2*Q(4, 5)) < 3
+    assert 2*Q(1, 40) < Q(1, 4)**2
+    assert 5*Q(1, 4) < 2*Q(4, 5)
+    derivative_cap = Q(25, 16) - 4
+    assert derivative_cap < 0
+    assert 3 - 1 + 4*(Q(4, 5) - Q(1, 4))*derivative_cap < 0
+
+    product_lower = lower_root((1 - delta_cap) * (1 - deficit_cap + 5*delta_cap))
+    skew_lower = (
+        (lower_root(1 - delta_cap) + lower_root(1 - deficit_cap + 5*delta_cap)) / 2
+        - lower_root(2*delta_cap) - Q(1, grid)
+    )
+    assert skew_lower > 0
+    return product_lower - delta_cap - 2 + 2*skew_lower**2
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -701,3 +759,7 @@ if __name__ == "__main__":
     check_threshold(check_direct_box(check_schmidt_certificate()))
     check_masked_fixture(check_masked_threshold(), settings)
     check_sharp_traded_energies(check_traded_masked_threshold(), settings)
+
+    assert check_joint_purity_bound(34150, Q(0), Q(43, 1000)) == Q(10435089, 125000000000) > 0
+    assert check_joint_purity_bound(50820, Q(7, 125), Q(7, 100)) == Q(248175381, 31250000000) > 0
+    print("Joint even and odd bounds certify raw purity below 49 at width 1/34150.")
