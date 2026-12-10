@@ -518,28 +518,144 @@ def check_mixed_public_first_effect():
             for i in range(5)] == effects[1]
     print("PASS mixed public branches give 4/225 each and the private rank-three effect fails.")
 
-    # Both signed-table marginals are I/5 by the parity check in check_fixture.
-    # Bound the error in the two support rows of the square-root instrument.
-    assert sum(1/value for value in eigenvalues)/5 == Q(13, 10) <= Q(6, 5)**2
-    for delta, rank_two, mass_target, fidelity_target in (
-        (Q(1, 1000), False, Q(982081, 28125000), Q(29, 30)),
-        (Q(1, 100), True, Q(8281, 281250), Q(39, 40)),
+    check_tight_perturbation(branches, combined)
+
+
+def check_tight_perturbation(branches, combined):
+    basis = tuple([scale(i == j, ONE) for i in range(5)] for j in range(5))
+    identity = gram(basis)
+    witness_delta = Q(1, 1000)
+    kernels = []
+    pooled_acceptance = pooled_singlet = Q(0)
+    singlet = (0, 1, -1, 0)
+    for sign, columns in zip((1, -1), branches, strict=True):
+        partner = tuple(octonion_conjugate(v) for v in columns)
+        assert gram(partner) == [[(Q(1, 2), 0), ZERO], [ZERO, (Q(2, 9), 0)]]
+        # Bob uses sqrt(2) times the partner. The squared singular values are 1 and 4/9.
+        support = ([scale(2, v) for v in columns[0]],
+                   [scale(3, v) for v in columns[1]])
+        kernel = ([ONE, scale(-1, I), ZERO, ZERO, ZERO],
+                  [ZERO, ZERO, I, ZERO, (-sign, 0)], basis[3])
+        decoder_basis = (*support, *kernel)
+        assert gram(decoder_basis) == [
+            [scale(norm * (i == j), ONE) for j in range(5)]
+            for i, norm in enumerate((2, 2, 2, 2, 1))
+        ]
+        projection = local_effect(support)
+        kernels.append([[add(identity[i][j], scale(-1, projection[i][j]))
+                         for j in range(5)] for i in range(5)])
+
+        # Both marginals use the accepting Bob adjoint. The nonsinglet
+        # marginal weights his |1> by 1/2 when Alice's decoder resets to |0>.
+        full_gram = branch_gram(basis, partner)
+        bob_zero = [[scale(Q(8, 25), full_gram[2*i][2*j])
+                     for j in range(5)] for i in range(5)]
+        bob_one = [[scale(Q(8, 25), full_gram[2*i+1][2*j+1])
+                    for j in range(5)] for i in range(5)]
+        for weight, diagonal, coupling in ((1, 13, 4), (Q(1, 2), 11, 2)):
+            matrix = [[add(bob_zero[i][j], scale(weight, bob_one[i][j]))
+                       for j in range(5)] for i in range(5)]
+            assert [[scale(225, value) for value in row] for row in matrix] == [
+                [(diagonal, 0), (0, 9), ZERO, ZERO, ZERO],
+                [(0, -9), (diagonal, 0), ZERO, ZERO, ZERO],
+                [ZERO, ZERO, (diagonal, 0), (0, -9), (0, -coupling*sign)],
+                [ZERO, ZERO, (0, 9), (diagonal, 0), ZERO],
+                [ZERO, ZERO, (0, coupling*sign), ZERO, (diagonal, 0)],
+            ]
+            # The off-diagonal block radii are 9 and sqrt(9^2 + coupling^2).
+            assert 9**2 + coupling**2 < 10**2
+        decoder_gram = branch_gram(decoder_basis, partner)
+        # Each input row of the decoder has its own normalization.
+        assert [
+            [scale(Q(4, 25), add(decoder_gram[2*i][2*j], scale(Q(1, 2), decoder_gram[2*i+1][2*j+1])))
+             for j in range(2)] for i in range(2)
+        ] == [[(Q(2, 225), 0), ZERO], [ZERO, (Q(9, 225), 0)]]
+
+        # For F = E + delta Q, the support Kraus is unchanged and the
+        # three kernel Kraus terms add incoherently after the reset.
+        bob_reset = [[ZERO, ZERO], [ZERO, ZERO]]
+        for i, weight in zip(range(2, 5), (Q(1, 2), Q(1, 2), Q(1)), strict=True):
+            for a, b in product(range(2), repeat=2):
+                term = scale(Q(8, 25)*weight, decoder_gram[2*i+a][2*i+b])
+                bob_reset[a][b] = add(bob_reset[a][b], term)
+        assert bob_reset == [[(Q(4, 25), 0), ZERO], [ZERO, (Q(16, 225), 0)]]
+        reset_trace = trace(bob_reset)
+        reset_singlet = bob_reset[1][1][0]/2
+        assert reset_trace - reset_singlet == Q(44, 225)
+        nominal = [[scale(Q(8, 25), value) for value in row]
+                   for row in branch_gram(columns, partner)]
+        assert nominal == [[(Q(2, 225)*u*v, 0) for v in singlet] for u in singlet]
+        # Same Bob effect, with a Z on his output, gives zero singlet mass.
+        phase_flipped = (partner[0], [scale(-1, v) for v in partner[1]])
+        flipped = branch_gram(columns, phase_flipped)
+        assert trace(flipped)*Q(8, 25) == trace(nominal)
+        assert sum(singlet[i]*singlet[j]*flipped[i][j][0]
+                   for i, j in product(range(4), repeat=2)) == 0
+
+        acceptance = trace(nominal) + witness_delta*reset_trace
+        singlet_mass = trace(nominal) + witness_delta*reset_singlet
+        # Verify the Born probability Tr(F C) independently of the output trace.
+        effect_trace = ZERO
+        # Divide the eigenvalues by the squared norms of the basis columns.
+        effect_weights = (Q(1, 4), Q(1, 9), witness_delta/2, witness_delta/2, witness_delta)
+        for vector, weight in zip(decoder_basis, effect_weights, strict=True):
+            conditional = [add(dot(tuple(map(conj, a)), vector), dot(tuple(map(conj, b)), vector))
+                           for a, b in zip(bob_zero, bob_one, strict=True)]
+            effect_trace = add(effect_trace, scale(weight, dot(vector, conditional)))
+        assert effect_trace == (acceptance, 0)
+        assert acceptance == (4 + 52*witness_delta)/225
+        assert singlet_mass == (4 + 8*witness_delta)/225
+        pooled_acceptance += acceptance
+        pooled_singlet += singlet_mass
+
+    # F_+ + F_- has these eigenvalues along the shared support line,
+    # its conjugate, and e2, e3, e4, respectively.
+    budget_eigenvalues = (1, 2*witness_delta, Q(2, 9)+witness_delta,
+                          2*witness_delta, Q(2, 9)+witness_delta)
+    shared_line = local_effect(([ONE, I, ZERO, ZERO, ZERO],))
+    conjugate_line = local_effect(([ONE, scale(-1, I), ZERO, ZERO, ZERO],))
+    for i, j in product(range(5), repeat=2):
+        budget = add(combined[i][j], scale(witness_delta, add(kernels[0][i][j], kernels[1][i][j])))
+        expected = add(shared_line[i][j], scale(budget_eigenvalues[1], conjugate_line[i][j]))
+        if i == j and i >= 2:
+            expected = add(expected, (budget_eigenvalues[i], 0))
+        assert budget == expected
+    assert all(0 <= value <= 1 for value in budget_eigenvalues)
+    assert pooled_acceptance == Q(1013, 28125) > 0
+    assert pooled_singlet == Q(1002, 28125)
+    witness_fidelity = pooled_singlet / pooled_acceptance
+    assert witness_fidelity == Q(1002, 1013) < Q(99, 100)
+
+    row_bound = 1/Q(1, 2) + 1/Q(2, 9)
+    support_error = Q(23, 225)*row_bound
+    assert support_error == Q(299, 450) < Q(5, 6)**2
+    assert Q(9, 225)*row_bound == Q(13, 50) < Q(51, 100)**2
+    assert Q(44, 225)*witness_delta < Q(7, 500)**2
+    rank_two_delta = Q(1, 100)
+    gap = Q(2, 9) - rank_two_delta
+    assert gap > 0
+    for delta, rank_two, kernel_loss, mass_target, fidelity_target in (
+        (witness_delta, False, (Q(7, 500) + Q(51, 100)*witness_delta)**2,
+         Q(2809, 80000), Q(247, 250)),
+        (rank_two_delta, True, Q(21, 225)*2*rank_two_delta**2/gap,
+         Q(1, 32), Q(99, 100)),
     ):
-        error = Q(6, 5)*delta
-        amplitude = nominal_amplitude - error
+        amplitude = Q(2, 15) - Q(5, 6)*delta
         assert amplitude > 0
         singlet_lower = amplitude**2
-        kernel_trace = 3*delta
-        if rank_two:
-            gap = low - delta
-            assert gap > 0
-            kernel_trace = min(kernel_trace, 2*delta**2/gap)
-        nonsinglet_upper = error**2 + kernel_trace/5
+        nonsinglet_upper = support_error*delta**2 + kernel_loss
         assert 2*singlet_lower == mass_target
-        assert (1 - fidelity_target)*singlet_lower >= fidelity_target*nonsinglet_upper
-        print(f"PASS perturbation delta={delta} rank_two_required={rank_two}"
+        fidelity_lower = singlet_lower/(singlet_lower + nonsinglet_upper)
+        assert fidelity_lower >= fidelity_target
+        if not rank_two:
+            assert fidelity_lower == Q(1580062500, 1599070909) < witness_fidelity
+        else:
+            assert fidelity_lower == Q(26859375, 27124793)
+        print(f"PASS tighter perturbation delta={delta} rank_two_required={rank_two}"
               f" pooled_acceptance>={mass_target} pooled_singlet_mass>={mass_target}"
               f" accepted_fidelity>={fidelity_target}")
+    print(f"PASS rank-five witness p={pooled_acceptance} f={pooled_singlet}"
+          f" accepted_fidelity={witness_fidelity}")
 
 
 if __name__ == "__main__":
