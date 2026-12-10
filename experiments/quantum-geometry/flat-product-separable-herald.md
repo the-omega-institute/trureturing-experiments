@@ -245,7 +245,9 @@ Use one copy of the same Gram. Fix an Alice first POVM and a
 distinguished public outcome with effect \(0\ne E\preceq I\) supported
 on \(H\). Optimize over its finite local CP realizations. Bob receives
 that outcome and his reply determines acceptance. Alice may act on
-the reply but her ensuing channel preserves trace. All accepted
+the reply but her ensuing channel preserves trace. The effect \(E\)
+is fixed for the classical context available to Bob. For a public seed,
+apply the claim at each seed with its actual effect. All accepted
 positive outputs must give the exact singlet after local correction.
 
 The quaternion matrix representation divided by \(\sqrt2\) is a
@@ -324,8 +326,8 @@ remaining part of \(E\) labelled abort. Bob's two row directions
 with \(D=I_2\) give four branches, each of mass \(2/25\).
 The same four branches are possible with the coarse first outcome
 if Alice may supply a terminal accept flag. Her first operation is
-\(\sqrt E\), and the terminal adjoints are the effective ones
-composed with \(E^{-1/2}\) on its support. The inequality
+\(\sqrt E\). For each effective adjoint \(A_i\), her terminal adjoint
+is \((\sqrt E)^+ A_i\), with the inverse acting on the support of \(E\). The inequality
 \(T_0+T_1\preceq E\) ensures a positive terminal failure effect.
 Both variants attain \(8/25\).
 
