@@ -203,6 +203,37 @@ for interior targets. We may always choose such targets with margin in the drift
 \]
 Here \(x_+=\max(x,0)\). In particular, if \(R_*\sqrt h\le\sqrt{p_*}/2\), the deficit is at least \(p_*h/4>0\). The sharper coefficient in (12), using the actual time integral of \(p_\theta\), yields a lower bound whose quotient by \(h\) has lower limit at least \(p_\theta(s,\theta_o(s))\). The conclusion is a fixed-target norm statement and does not require equality of the pointwise norm with its representative at exceptional times. It also proves positive dissipation measure on every such sufficiently short interval. The homogeneous output has nonzero outgoing dynamic trace there.
 
+## Exact initial rate of norm loss
+
+The bound is sharp to leading order for this particular tail source. Indeed, joint weak continuity and contractivity imply
+\[
+ \sup_{s\le r\le s+h}\|V(s+h,r)R_o(r)-R_o(s)\|\longrightarrow0 .
+\]
+For the fixed vector \(R_o(s)\), the squared difference is bounded above by
+\(2\|R_o(s)\|^2-2\operatorname{Re}\langle R_o(s),V(s+h,r)R_o(s)\rangle\).
+The matrix element tends uniformly to \(\|R_o(s)\|^2\) on this shrinking time triangle by joint weak continuity and the identity on the diagonal. Replacing \(R_o(s)\) by \(R_o(r)\) in the propagated term changes the norm bound by a quantity tending uniformly to zero, by strong continuity of \(R_o\). Thus (5) gives in Hilbert norm
+\[
+ V(s+h,s)\varphi_o(s)=\varphi_o(s+h)-ihR_o(s)+o(h).
+\]
+The squared norm of \(\varphi_o(t)\) is constant because its time-dependent phase has unit modulus. Applying (6) and (11) with \(y=\varphi_o\) and \(R=R_o\) therefore yields
+\[
+ \langle R_o(s),\varphi_o(s)\rangle
+   -\langle\varphi_o(s),R_o(s)\rangle=i p_\theta(s,\theta_o(s)).
+\]
+This distributional identity is pointwise by continuity of both scalar pairings and the angular derivative. Expanding the squared norm and using strong continuity of the tail proves
+\[
+ \lim_{h\downarrow0}\frac{\|\varphi_o(s)\|^2-
+               \|V(s+h,s)\varphi_o(s)\|^2}{h}
+          =p_\theta(s,\theta_o(s)).
+\tag{14}
+\]
+The measure lower bound from (12) with the actual integral of \(p_\theta\), and the upper bound of its cumulative mass by the pointwise norm deficit, also give
+\[
+ \lim_{h\downarrow0}\frac{\mu_{s,\varphi_o(s)}((s,s+h])}{h}
+                   =p_\theta(s,\theta_o(s)).
+\]
+Both limits hold without an assumption of composition at every intermediate time.
+
 ## Consequences for finite-support sources
 
 For a fixed such target time, \(V(s+h,s)\) is a bounded contraction, and (13) exhibits an input with strict inequality of squared norms. The quadratic functional \(f\mapsto\|f\|^2-\|V(s+h,s)f\|^2\) is continuous. Finite Hermite vectors are dense, so some finite-support input also has strict deficit at this target.
@@ -215,6 +246,16 @@ In addition, the bounded linear map
 has norm at most one by (2). Its value at \(\varphi_o(s)\) has strictly positive norm by (12). Density gives a single finite-support input whose trace norm on this fixed interval is nonzero. By (1) its positive dissipation measure has nonzero mass there, so it has strict norm deficit at the final target. This density conclusion on a fixed interval does not supply one finite-support initial vector with a positive lower bound at all arbitrarily small forward times. The finite-support Gevrey bound from the earlier study applies to each such fixed vector. The tail in (13) has infinite occupation support, so the linear short-time lower bound for that explicit input is consistent with the finite-support Gevrey estimates.
 
 Returning to the original conformal time removes a scalar phase of modulus one and changes time by a smooth increasing map. Strict norm loss is preserved, as is a positive linear lower bound up to the positive local time-change factor. The constructed source can be placed at any strictly postcritical time of the short drift region. Reachability of such an infinite tail from arbitrary incoming precritical data is a separate problem.
+
+## Reversed propagation and the crossing
+
+The reversed time coordinate \(x=-t\) has generator \(\widetilde A(x)=-A(-x)\). Its normalized form satisfies \(\widetilde B'(x)=B'(-x)\ge c\,1\). The finite reversed propagator is the adjoint of the original forward propagator. Its lower common shift is the adjoint of the original forward lower common shift, since Schwarz adjoint symmetry converts the upper shift in the reversed direction to the lower shift in the original direction. Hence the same variational, weak-limit and dissipation arguments apply to the reversed analytic family on the crossing interval. Its principal angular symbol is \(-p(-x,\theta)\). Consequently its outgoing root is the original incoming root, and the logarithmic exponent of a dynamic tail is unchanged by reversal, since the angular velocity, principal angular derivative and first subleading row all reverse sign.
+
+Applying (13) and (14) to the reversed family yields strict backward norm loss for the original incoming tail at any fixed strictly postcritical source \(t\), with exact initial squared-loss rate \(|p_\theta(t,\theta_i(t))|\). The backward positive dissipation measure is nonzero on every sufficiently short interval from that source in the reversed time direction. This same measure construction on the larger crossing interval has a nonincreasing representative of the reversed norm, with the actual squared norm bounded above by that representative at each fixed target. Its positive accumulated loss thus persists at every earlier target through the critical time \(t_c\), including \(t_c\) itself. In particular
+\[
+ \|V(t_c,t)\varphi_i(t)\|<\|\varphi_i(t)\|.
+\]
+It follows from \(V(t_c,t)=V(t,t_c)^*\) that \(V(t,t_c)\) is not a coisometry. For any earlier source on the incoming unitary interval, the known strong finite propagation through the incoming endpoint gives the factorization \(V(t,s)=V(t,t_c)U(t_c,s)\), with \(U(t_c,s)\) unitary. Hence these forward maps also fail to be coisometries. The existence of a strictly contracting forward input from the critical or a precritical source remains a separate question.
 
 ## Replay
 
