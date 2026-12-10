@@ -45,4 +45,4 @@ with tempfile.TemporaryDirectory() as scratch:
     modified = Path(scratch)/"modified.json"
     modified.write_text(json.dumps(original))
     result = subprocess.run([binary, modified], capture_output=True)
-    assert result.returncode == 2 and b"SHA-256" in result.stderr and result.stdout == b""
+    assert result.returncode == 1 and b"SHA-256" in result.stderr and result.stdout == b""

@@ -261,7 +261,7 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(err) => {
             eprintln!("gpu5040-replay: {err}");
-            ExitCode::from(2)
+            ExitCode::FAILURE
         }
     }
 }
