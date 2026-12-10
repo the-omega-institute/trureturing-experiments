@@ -539,11 +539,12 @@ on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
 \(0\le m\le 1/12432\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<m_*\le w_S<\frac{3542530982}{10^{12}}
+ \frac1{12432}<m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
+ <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
  <m_{\rm rat}.
 \]
-The rational PPT state constructed below attains the width \(w_S\).
+The rational PPT states constructed below attain \(w_S\) and \(w_W\).
 The set of real PPT states at the target purity is closed and compact and is
 nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
@@ -1292,6 +1293,59 @@ purity \(49/625\) and width \(w_S=fm_{\rm rat}\). Checking all 400
 deviations with the fixed traded mask gives \(w_S<3542530982/10^{12}\).
 Squaring the positive cap puts it strictly below the refined ray's
 width at the purity crossing.
+
+### A tighter rational PPT witness and its local width bound
+
+The [exact replay input](replay/flat-product-four-port-traded-neighborhood.json)
+contains the rounded target and the dual data. Reflect the target's integer
+upper triangle in cell order \(5i+j\) and divide by \(10^{16}\). Let \(B_0\)
+be its traceless part. Using the same \(S\) as above, set
+\[
+ T=\tfrac12\bigl(B_0-\tfrac{\langle B_0,S\rangle}{24}S\bigr),\qquad
+ u=\|T\|_F^2,\qquad W=\frac{(24-u)S+48T}{24+u}.
+\]
+The Frobenius pairing \(\langle T,S\rangle\) and the trace of \(T\) vanish.
+Thus \(W\) is traceless and
+\(24(24-u)^2+48^2u=24(24+u)^2\) gives \(\|W\|_F^2=24\).
+The replay checks both \(I+W-I/10^{14}\) and \(I+W^\Gamma-I/10^{14}\) by exact
+Schur complements. It evaluates all 400 probabilities for \((I+W)/25\)
+and obtains
+\[
+ \frac{3542530827994}{10^{15}}<w_W<\frac{3542530827995}{10^{15}},
+ \qquad \frac{1538}{10^{13}}<w_S-w_W<\frac{1539}{10^{13}}.
+\]
+The unique binding port is wide, with zero-based Alice pair \((0,4)\),
+Bob pair \((0,1)\) and signs \((-1,+1)\).
+
+For every real symmetric traceless \(A=25\rho-I\), put
+\(w(A)=\max_\alpha k_\alpha|\langle A,Q_\alpha\rangle|/25\), with
+\(k_\alpha=1\) on wide ports and \(2\) on narrow ports. Normalize the two
+arrays of nonnegative signed weights by their combined sum. Each array
+uses Alice pair, Bob pair, Alice sign and Bob sign in lexicographic order,
+with signs ordered \((-1,+1)\). The weights give
+\(D_0=\sum_\alpha(\alpha_\alpha^+-\alpha_\alpha^-)k_\alpha Q_\alpha\)
+and \(25w(A)\ge\langle D_0,A\rangle\).
+The two matrix factors, each divided by \(10^{16}\), give the positive
+semidefinite row Gram matrices \(P_+\) and \(P_\Gamma\).
+If \(I+A,I+A^\Gamma\succeq0\), their nonnegative pairings with these Gram
+matrices give
+\[
+ 25w(A)\ge\langle H_0,A\rangle-\operatorname{tr}P_+-\operatorname{tr}P_\Gamma,
+ \qquad H_0=D_0-P_+-(P_\Gamma)^\Gamma .
+\]
+Decompose \(H_0=\lambda W+\nu I+R\), where
+\(\lambda=\langle H_0,W\rangle/24\) and \(\nu=\operatorname{tr}(H_0)/25\).
+Put \(a=\langle H_0,W\rangle-\operatorname{tr}P_+-\operatorname{tr}P_\Gamma\).
+The exact checks give \(0.03704<\lambda<0.03705\) and
+\(\|R\|_F<3/200000000\). At purity at least \(49/625\),
+\[
+ 2\langle W,A-W\rangle=\|A\|_F^2-24-\|A-W\|_F^2\ge-\|A-W\|_F^2.
+\]
+For \(r=\|A-W\|_F\) this yields
+\(25w(A)\ge a-\lambda r^2/2-\|R\|_F r\). Substituting the radius
+\(10^{-6}\) and the residual cap proves \(w(A)>3542530827960278/10^{18}\)
+throughout that closed Frobenius ball in the centered coordinates. The ball
+contains \(S\). The lower bound is local.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
