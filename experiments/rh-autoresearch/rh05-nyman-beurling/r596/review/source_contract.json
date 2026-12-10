@@ -1,0 +1,6 @@
+{
+  "scope": "fixed physical coefficient and Bernoulli phase only; no Lean",
+  "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+  "checks": 5,
+  "pass": true
+}
