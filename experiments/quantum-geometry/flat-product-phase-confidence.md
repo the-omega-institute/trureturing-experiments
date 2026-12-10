@@ -67,6 +67,65 @@ For target radius \(t>0\), solving the quadratic in \(\sqrt n\) gives \(R(n)<t\)
 
 For the signed pentagon at magnitude \(1/3\), the PPT margin is \(1-\sqrt5/3\). The smallest equal allocation meeting this radius bound at \(\chi=1/50\) is 225,399 shots per basis, or 5,634,975 total. The all-positive signs have NPT margin \(1/3\), giving 131,649 per basis, or 3,291,225 total. These counts are for a 98 percent operator event in the stated model. [Exact fixture spectra](flat-product-phase-readout.md)
 
+
+## A 95 percent interval for the fixed aligned witness
+
+Prespecify \(q=\frac1{\sqrt5}\sum_{i=0}^4 e_i\otimes e_i\), the increasing order within
+each local pair, and phase \(+\pi/2\) on both wings. Under exact real product flatness,
+\(C^\Gamma=I-X\). For increasing pairs \(p,p'\), the contraction
+\(q^{\mathsf T}(J_p\otimes J_{p'})q=\langle J_p,J_{p'}\rangle_{\rm F}/5\)
+is \(2/5\) for \(p=p'\) and zero otherwise. Thus the raw witness is
+\(W=q^{\mathsf T}C^\Gamma q=1-(2/5)\sum_p x_{p,p}\).
+
+Of the 25 settings, only the five equal-midpoint settings \((b,b)\) enter this
+witness. Let \(Y_b\) be the sum of the two scores with matching local pairs,
+with zero on every other outcome. The scores are exclusive, so with
+\(m_b=\mathbb E Y_b\) one has \(Y_b\in\{+1,-1,0\}\), \(\mathbb E Y_b^2=h=8/25\),
+and \(|m_b|\le h\). For \(n=6000\) shots per setting (150,000 total
+and 30,000 scored by this witness), let \(a_b=(N_{b,+}-N_{b,-})/n\). Then
+\[
+ \widehat W=1+\tfrac52\sum_b a_b,\qquad
+ \mathbb E\widehat W=W,\qquad
+ \operatorname{Var}(\widehat W)=\bigl(10-\tfrac{25}4\sum_b m_b^2\bigr)/n.
+\]
+Each \(a_b\) uses all \(n\) copies in its setting, including zeros. The physical
+estimate is \(\widehat W/25=1/25+(1/10)\sum_b a_b\).
+
+Set \(d=33/1000\), \(L=371/100\) and \(M=11/20000\). Compute
+\[
+ \ell_b=\min(h,\max(0,|a_b|-d)),\qquad
+ V_{\rm cap}=\bigl(10-\tfrac{25}4\sum_b\ell_b^2\bigr)/n,\qquad
+ R=\frac{\lceil 10^6\sqrt{2L V_{\rm cap}}\rceil}{10^6}+\frac{4081}{6000000}.
+\]
+The raw interval is \([\widehat W-R,\widehat W+R]\). Divide its endpoints by
+25 for \(q^{\mathsf T}\rho^\Gamma q\).
+
+For centered independent summands, the same Bernstein argument uses their
+total variance \(v\) and an absolute bound \(w\) on each centered summand.
+For each \(a_b\), take \(v\le h/n,\ w=(1+h)/n,\ L_m=93/10\). Its radius is
+less than \(d\), and the probability that any of the five bounds fails is at most
+\(10e^{-L_m}<1/1000\). On their common event, \(\ell_b\le |m_b|\), hence
+\(V_{\rm cap}\ge\operatorname{Var}(\widehat W)\). For \(\widehat W-W\),
+take \(v=\operatorname{Var}(\widehat W)\) and
+\(w=(5/2)(1+h)/n=M\). At \(L=371/100\) the two-sided failure is at most
+\(2e^{-L}<49/1000\), and \(ML/3=4081/6000000\). On the common event
+the cap and outward rounding only enlarge this fixed-law radius. A union
+bound gives coverage at least \(19/20\), with the same shots used for the
+center and cap.
+
+Every record has \(R\le671317/6000000<9/80\). In the all-positive fixture,
+\(W=-1/3\), so on the coverage event the upper endpoint is at most
+\(W+2R\le-13/120\). This certifies NPT with probability at least \(19/20\)
+in that fixture. The synthetic count triple \((640,1280,4080)\) in
+\((+1,-1,0)\) order, repeated in each scored setting, gives the raw
+interval \([-177709/400000,-266873/1200000]\).
+
+Coverage assumes fixed identification and allocation, exact flatness and
+quadrature, and independent copies of the same state throughout. An upper
+endpoint below zero certifies NPT. PPT requires spectral control. A witness
+chosen using the production data or a claim reported jointly with the
+simultaneous bounds above needs its own error accounting.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-confidence.py
 ~~~
