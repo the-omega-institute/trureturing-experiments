@@ -1,0 +1,26 @@
+{
+  "scope": "exact finite correspondence controls, analytic source theorem cited; no Lean",
+  "program_sha256": "f2123bd3a441ff5cf72fdf3709795a5038afba21b9f7c03d8425a82b9515cd03",
+  "source": "https://arxiv.org/html/1305.4395v1",
+  "locators": [
+    "Proposition24 Eq(58)",
+    "Eq(73)"
+  ],
+  "physical_cusp": "F(a/b+h)-F(a/b)=-(1/b)*abs(h)*log(abs(h))+O_(a,b)(abs(h))",
+  "rational_cusp_analytic_proof_by_finite_tests_claimed": false,
+  "interval_wide_monotonicity_refuted_from_cited_analytic_cusp": true,
+  "original_pair_exclusion_claimed": false,
+  "root_existence_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "unimodular_reduction_identities": 1547,
+    "literal_reduced_Mobius_image": 1547,
+    "physical_cusp_coefficient_is_inverse_physical_denominator": 1547,
+    "exact_physical_argument_increment": 3094,
+    "pointwise_envelope_margin": 4,
+    "same_anchor_multiple_roots_with_small_error": 68,
+    "same_source_signed_quotient_equality": 4
+  },
+  "total_assertions": 7811
+}

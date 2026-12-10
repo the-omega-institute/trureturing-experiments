@@ -1,0 +1,68 @@
+{
+  "scope": "finite comparison after independent results frozen; no Lean/infinite supplier validation",
+  "program_sha256": "295e85c9864f96bef8fca05cedb7c6878fdd63c4f03681f7363206bc4b79fbac",
+  "inputs_sha256": {
+    "refined_source.json": "fed4651a59d09eb2dac9fcffba56dfa26455b1cbfe2161a7d38235663f92935d",
+    "native_child.json": "36d74679e3cd13de576cf73945b70b22fbdaa75332d2280713b63cf5983b460a",
+    "next_plan.json": "d63c62e5f287aad7cd44b945c80762f765fe04e929401e8cc2f566ce131b8a22",
+    "audit/actual_branch.json": "97d3df82581210d329ccf0b48d846e8beda55400d422bd2c469a6733283c2217",
+    "review/independent_source.json": "5e0283d9b6e548c6578fd2d7ff086a11589c14681c2bb31f6d08893bf9e45d0c",
+    "review/independent_physical.json": "b0ea18e58518a8f5dd20509fc2d53e1acfb75660dfa5ac296d34d34519cccda1",
+    "review/actual_fan.json": "dab162b2907dd3a27953733619e29b5e9a23205ad577a7dd0c66f24aeb751cb4",
+    "review/branch_forecast.json": "4141e70ef90166fd12d1f6a24f1cb7c30b0555db3230fe6269493ba9edf423e8",
+    "review/targeted_plan.json": "67546d428d5173974e86bb8accca932284f3643cbce5b0a10589a5f223f79f5e"
+  },
+  "node_balls": 331,
+  "all_node_balls_overlap": true,
+  "node_ball_containment_counts": {
+    "owner_contains_scalar": 331,
+    "scalar_contains_owner": 0
+  },
+  "maximum_node_midpoint_difference": "[4.93830884595060727746407526679439312452833411374887581301031186912013137119715809616885502623813668666183292763546510516166907027295618268546745982016647306395657637364389736272655e-477 +/- 6.29e-658]",
+  "finite_midpoint_difference": "[3.08883028908343795898677067204760272249621407312953504319583466088460493774448884342533242369755582239029440448359944240009448071072640611643202969767248268720937980762625196835999e-477 +/- 4.20e-657]",
+  "maximum_exact_root_endpoint_difference": "[6.74453693935017125460744554154720531192888900899110222293557453900658746825904748646000035037998452049677580205065008570348351174053902796089642741642340291278618349272532407483778e-3109 +/- 4.44e-3290]",
+  "all13_current_and_future_debits_agree": true,
+  "exact_common_CF_length": 2825,
+  "new_common_digits": [
+    6
+  ],
+  "next_digit_range": [
+    2,
+    4
+  ],
+  "future_acquisition_nodes": 108,
+  "future_signed_correction_and_sign_unacquired": true,
+  "owner_child9_recomputed_after_comparison_started": true,
+  "root_existence_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "assertions": {
+    "producer_identity": 9,
+    "independent_freeze_before_comparison": 1,
+    "same_literal_original_input": 1,
+    "source_consumer_identity": 1,
+    "exact_prescribed_331_node_partition": 1,
+    "each_independent_scalar_node_agrees": 331,
+    "complete_thirteen_debit_set": 1,
+    "each_independent_analytic_debit_agrees": 13,
+    "complete_source_agrees": 3,
+    "subordinate_measured_source_midpoint_difference": 1,
+    "independent_actual_root_tubes_overlap": 1,
+    "subordinate_measured_exact_root_endpoint_difference": 1,
+    "exact_common_CF_and_next_range_agree": 1,
+    "same_full_gap_denominator": 1,
+    "physical_conclusion_agrees": 3,
+    "all_eight_audited_children_agree": 8,
+    "comparison_child_domain": 6,
+    "all_owner_child_signs_and_heights_agree": 6,
+    "entire_actual_fan_agrees": 1,
+    "exact_next_108_node_plan_agrees": 1,
+    "future_complete_debit_keyset_agrees": 1,
+    "each_future_debit_agrees": 13,
+    "complete_future_radius_agrees": 2,
+    "all_latest_stage_children_agree": 18,
+    "future_sign_not_claimed": 1,
+    "no_original_pair_exclusion_or_existence_claimed": 8
+  },
+  "total_assertions": 434
+}
