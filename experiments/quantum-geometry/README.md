@@ -799,3 +799,5 @@ python3 -B experiments/quantum-geometry/replay/flat-product-ppt-orbit.py
 The two signs of the witness lie in distinct local rotation orbits. A crossed trace polynomial of degree five takes values $10$ and $-10$ on the anchors. If $d$ is the raw Frobenius distance to either orbit, then $45-\operatorname{tr}(C^2)\ge\sqrt{560/199}\,d-d^2$. This also holds for distance to their union. [Proof and exact replay](flat-product-ppt-signed-orbits.md)
 
 When some real orthonormal first-factor basis gives at most three nonzero blocks in each row, the exact maximum raw purity is 45. This subclass has at least four local orthogonal orbits at equality. The new pair has one product line in the centered kernel, while the two five-rectangle witnesses have five each. [Proof and exact replay](flat-product-ppt-degree-three.md)
+
+With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $42+\sqrt5$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)
