@@ -1,0 +1,63 @@
+{
+  "scope": "conditional independent finite comparison; not Lean",
+  "program_sha256": "6f8a5c7e216ce0feeef8a3dd6d941cea5e3a8de9cef1758ff55937da9af9bbc1",
+  "inputs_sha256": {
+    "refined_source.json": "101a68b5873eb401642f78c2c08b0faa1d0b6ff135aae5f6629e5d7353e6bf10",
+    "native_child.json": "8267184952a7552be01952d72513f7f64bc3d3349edf4a6ead1289c63c699c14",
+    "review/independent_source.json": "c6e71273533e0caab67040b94afc3c49a74745fee4984af547d61cd35f2dd43d",
+    "review/independent_physical.json": "befe550a94e025d8a786b8001650152acdc116c5128334dc48a31121a0aa2f50"
+  },
+  "all_795_node_balls_agree": true,
+  "finite_midpoint_difference": "[1.548034083575264441181107104338364296692745084318174407906038491049552060203458194489328353858432740422758843266652294923096342528715140197855587739396036658771e-366 +/- 3.54e-528]",
+  "analytic_upper_rounding_difference": "[1.622279441287574600984433697140000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-418 +/- 1.64e-418]",
+  "maximum_exact_root_endpoint_difference": "[3.380170512101717712372112933211226027454430910474558121875435862389712972916663103481026573731752658788273342380398924391764176757893535834551477591471110693841e-2998 +/- 1.47e-3158]",
+  "strict_child18_height": [
+    "[-5.287638369398572401733811480488618824390803620506036103370680961670079148308235834898803576338035607981218740405162131359736301241624377120140651023642099315880e-265 +/- 3.32e-425]",
+    "[-5.282258369314787913197171644102879089050031300172325116717461494356818907792504243815058873761121619134867520319937868731917215057482860866426746238686540906375e-265 +/- 3.22e-425]"
+  ],
+  "strict_child19_height": [
+    "[2.556769927818548773971719677397836570177874524089816319629669156444691158613563697052966906605512297153741697299592868657017341951289219707920018748488810897062e-265 +/- 1.26e-425]",
+    "[2.562149927902333262508359513783576305518646844423527306282888623757951399129295288136711609182426286000092917384817131284836428135430735961633923533444369306566e-265 +/- 2.21e-425]"
+  ],
+  "new_common_digits": [
+    18,
+    1,
+    1,
+    1
+  ],
+  "next_digit_range": [
+    20,
+    24
+  ],
+  "both_fixed_T0_equations_literal_N_preserved": true,
+  "root_existence_claimed": false,
+  "original_pair_exclusion_claimed": false,
+  "Lean_verification_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "producer_identity": 4,
+    "source_consumer_identity": 1,
+    "blind_outputs_saved_before_comparison": 1,
+    "same_original_input": 1,
+    "identical_795_node_partition": 1,
+    "independent_node_overlap": 795,
+    "flattened_node_inside_scalar_ball": 795,
+    "exact_seven_group_counts": 1,
+    "independent_analytic_component": 11,
+    "independent_source_component": 3,
+    "analytic_upper_rounding_difference": 1,
+    "independent_rational_bands_overlap": 1,
+    "band_endpoint_difference_subordinate": 1,
+    "same_common_and_unresolved_digits": 1,
+    "same_full_gap_denominator": 1,
+    "independent_physical_conclusion": 3,
+    "same_child_full_denominator": 6,
+    "independent_child_height": 6,
+    "same_acquired_center": 5,
+    "independent_center_enclosure": 20,
+    "complete_stage2811_child18_negative_child19_positive": 1,
+    "no_pair_exclusion_claim": 1,
+    "finite_midpoint_difference_subordinate": 1
+  },
+  "total_assertions": 1661
+}
