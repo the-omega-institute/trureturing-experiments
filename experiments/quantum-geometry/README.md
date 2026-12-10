@@ -616,7 +616,7 @@ Restrict each input to the first five Cayley–Dickson basis vectors. The output
 
 From one copy of this witness, two fixed local complex filters give a two-qubit singlet with joint success probability $4/25$. The sharp aggregate probability is $16/25$ over finite fixed local instruments, attained with two success outcomes per side and local corrections. [Proof and exact replay](flat-product-fixed-herald-singlet.md)
 
-A complete separable instrument attains $513/800$ on the same input. Six product-vector averages and a nonnegative diagonal give its exact failure completion. [Separable construction and limits](flat-product-separable-herald.md)
+A complete separable instrument attains $2101/3275$ on the same input. Six product-vector averages and a positive diagonal give its exact failure completion. [Separable construction and limits](flat-product-separable-herald.md)
 
 The finite two-register transport model realizes the $16/25$ herald with a common-past source and a causal setting schedule. For the chapter's rational CHSH settings, relative projective transport with Cayley norm below $1/3$ preserves strict violation. [Folded singlet herald and transport](folded-singlet-herald-transport.md)
 
