@@ -1,0 +1,116 @@
+{
+  "scope": "independent exact finite arithmetic; not Lean or improper integral proof",
+  "source_sha256": "1dd94b0cb10988c06a7e59f580af001aa6f218443aa1f4569343e51e75c87768",
+  "assertions": {
+    "negative_unimodular_chart": 4,
+    "even_prefix_exact_rational_J_cancellation": 168,
+    "complete_moving_cutoff_split_bound": 500,
+    "exact_low_frequency_mean_weight": 500,
+    "exact_high_frequency_bound": 500,
+    "exact_cell_antiderivative": 9816,
+    "centered_B2_each_atom_bound": 3928,
+    "rational_ray_same_global_height": 6693,
+    "exact_height_cutoff_boundary": 78,
+    "fixed_original_input_hash": 1,
+    "actual_original_band_integer_chart": 1,
+    "actual_containing_reciprocal_tail_width": 1,
+    "actual_full_denominator_ratio": 1,
+    "actual_full_denominator_above_five": 1,
+    "actual_original_physical_gap_formula": 1,
+    "new_claimed_gap_lower_bound": 1,
+    "new_gap_improves_prior_recorded_bound": 1,
+    "new_gap_improvement_ratio": 1,
+    "physical_denominator_log_offset_absorbs_three": 1,
+    "original_alpha_strict_lower_bound": 1
+  },
+  "total_assertions": 22198,
+  "cases": 100,
+  "sample_cases": [
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/7",
+      "b": "2/7",
+      "N": 1,
+      "M": 0,
+      "integrated_terminal": "0"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/7",
+      "b": "2/7",
+      "N": 7,
+      "M": 6,
+      "integrated_terminal": "-5962751/14817600"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/7",
+      "b": "2/7",
+      "N": 6,
+      "M": 5,
+      "integrated_terminal": "-112229/302400"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/7",
+      "b": "2/7",
+      "N": 9,
+      "M": 7,
+      "integrated_terminal": "-6593651/14817600"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/4",
+      "b": "1/3",
+      "N": 1,
+      "M": 0,
+      "integrated_terminal": "0"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/4",
+      "b": "1/3",
+      "N": 7,
+      "M": 5,
+      "integrated_terminal": "-521/2400"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/4",
+      "b": "1/3",
+      "N": 10,
+      "M": 8,
+      "integrated_terminal": "-10237/64800"
+    },
+    {
+      "q": 1,
+      "q0": 1,
+      "a": "1/4",
+      "b": "1/3",
+      "N": 13,
+      "M": 10,
+      "integrated_terminal": "-3268721/21902400"
+    }
+  ],
+  "original_gap_geometry": {
+    "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "band_sha256": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "precision_bits": 1536,
+    "reciprocal_tail_width": "[0.132236233534563041931823852594720665226040378598701533610963023975030499089352335696619292 +/- 3.45e-91]",
+    "dmin_over_q": "[1.09972319162548540204636265999375816925160284006927820528456834409354888737308589947627868 +/- 4.52e-90]",
+    "dmax_over_dmin": "[1.08399315095494836784387759776272149607072569143747511257769596255516788010198762462707034 +/- 3.93e-90]",
+    "new_gap_bound_dmin_times_chart_integer_minus_43326": "[3.42656959977568297712339937153267930442577747689612741933149703482597107920829876113883618e+4086 +/- 3.02e+3996]",
+    "old_recorded_gap_bound": "[3.11584735674339883996831905100346045145955905174353390901651763392160412212613187207583060e+4086 +/- 8.30e+3995]",
+    "improvement_ratio": "[1.09972319162548540204636265999375816925160284006927820528456834409354888737308589947627868 +/- 4.52e-90]",
+    "conditional_on_both_original_roots_and_prior_reconstruction": true,
+    "actual_pair_exclusion_claimed": false
+  },
+  "original_pair_exclusion_claimed": false
+}
