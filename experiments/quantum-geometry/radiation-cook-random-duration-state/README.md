@@ -29,7 +29,7 @@ It has trace \(\|u\|^2\). By the group law its Hilbert–Schmidt norm squared eq
 \[
   \operatorname{Tr} B_h(u)^2 =
     \int\!\!\int b(\tau)b(\sigma)
-            |\langle u,W_h(\tau-\sigma)u\rangle|^2,d\tau\,d\sigma.
+            |\langle u,W_h(\tau-\sigma)u\rangle|^2\,d\tau\,d\sigma.
 \]
 Equivalently this integrates the squared matrix element against \(b*\widetilde b\), with \(\widetilde b(\tau)=b(-\tau)\). This convolution is integrable and compactly supported, and the squared matrix elements are uniformly bounded. Approximate the convolution in \(L^1\) by bounded functions and apply local \(L^2\) convergence of the matrix element. The integral tends to zero. This estimate uses coherence between two distinct durations of the same propagator. It holds for duration laws with an integrable density even when that density is unbounded.
 
@@ -52,11 +52,7 @@ For a pure input with \(p_0=\|Pv\|^2<1\), operator-norm convergence to \(|Pv\ran
 \]
 The bound sums the entropy over indices \(j\ge2\). An exactly vanishing \(\lambda_{h,2}\) is impossible at late enough \(h\), since the total weight off the first eigenvector tends to \(1-p_0>0\). The limiting pure-input purity and entropy quantify different features of the same escaping upper weight.
 
-More generally, let (p_0=operatorname{Tr}(P
-ho)<1). Operator-norm convergence implies that each decreasing eigenvalue of (Phi_h(
-ho)) converges to the corresponding decreasing eigenvalue of (P
-ho P), by the min-max characterization. For fixed (M), the sum of the first (M) eigenvalues of the average thus converges to a value at most (p_0). The entropy on the remaining eigenvalues is bounded below by their total mass times (log(1/lambda_{h,M+1})). The limiting ((M+1))-st eigenvalue of the compression is at most (p_0/(M+1)). Taking the lower limit at fixed (M) and then letting (M) increase gives infinite entropy in the limit whenever (p_0<1). This argument allows the entropy at a finite (h) itself to be infinite.
-
+More generally, let \(p_0=\operatorname{Tr}(P\rho)<1\). Operator-norm convergence implies that each decreasing eigenvalue of \(\Phi_h(\rho)\) converges to the corresponding decreasing eigenvalue of \(P\rho P\), by the min-max characterization. For fixed \(M\), the sum of the first \(M\) eigenvalues of the average thus converges to a value at most \(p_0\). The entropy on the remaining eigenvalues is bounded below by their total mass times \(\log(1/\lambda_{h,M+1})\). The limiting \((M+1)\)-st eigenvalue of the compression is at most \(p_0/(M+1)\). Taking the lower limit at fixed \(M\) and then letting \(M\) increase gives infinite entropy in the limit whenever \(p_0<1\). This argument allows the entropy at a finite \(h\) itself to be infinite.
 
 ## The operation seen by a finite receiver
 
