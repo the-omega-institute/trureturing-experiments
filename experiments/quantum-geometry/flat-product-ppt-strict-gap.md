@@ -170,9 +170,47 @@ At this endpoint (1) forces \(t=0\), and \(6\delta\le D\le\epsilon_*=6\delta\). 
 
 The feasible centered contractions form a closed and bounded set in a finite-dimensional space. The strict bound therefore holds for the attained maximum. The five-rectangle cyclic witness attains raw purity \(45\). In trace-one units the resulting interval is \([9/125,(469+6\sqrt{11})/6250)\). [Cyclic witness and local orbit certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2480)
 
+## The strict rational bound \(781/16\)
+
+The same rectangle argument can use two high-singular directions. The resulting normalized cutoff \(781/10000\) strengthens the cutoff above.
+
+### Signed trace of a compression
+
+Let \(Q=D+O\) be self-adjoint on a two-block orthogonal sum. The operator \(D\) is block diagonal, \(\|D\|_{\rm op}\le k\), and \(O\) has off-diagonal block \(U\) and zero diagonal blocks. If \(k\ge \|U\|_{\rm F}/\sqrt2\), then
+\[
+\sigma_1(Q)+\sigma_2(Q)\le 2k+\sqrt2\,\|U\|_{\rm F}.
+\]
+Choose orthonormal eigenvectors for the two indicated singular values, and let \(S\) be the signed sum of their rank-one projectors, using the signs of the corresponding eigenvalues. Then \(\operatorname{tr}(SQ)=\sigma_1+\sigma_2\) and \(\|S\|_{\rm F}^2=2\). Write \(b=\|S_{12}\|_{\rm F}\in[0,1]\). The off-diagonal trace is at most \(2b\|U\|_{\rm F}\). For the diagonal trace the original two Rayleigh quotients give \(2k\). Using the nuclear norms of the two diagonal blocks of \(S\) gives \(2k\sqrt{2-2b^2}\), since each block has rank at most two and their squared Frobenius norms sum to \(2-2b^2\). If \(b\le1/\sqrt2\), the first diagonal estimate proves the result. Otherwise use \(\sqrt{2-2b^2}\le2-\sqrt2 b\), whose two sides are nonnegative and whose squared difference is \((2b-\sqrt2)^2\). The combined upper bound is then nonincreasing in \(b\) by the hypothesis, so its value at \(1/\sqrt2\) suffices.
+
+### Two directions in the complement of the rectangle
+
+Assume \(e=\operatorname{tr}X^2\ge24-\epsilon\) with \(\epsilon=3/16\). The sign-count argument gives a 24-dimensional invariant subspace \(Z\) with twelve magnitudes at least \(1/2\) on each sign. To see that the count still applies, orient the smaller sign to be negative, with mass \(m\ge12-\epsilon/2\). This forces twelve negative magnitudes, each at least \(1-\epsilon/2\). The sum of \(|\lambda|(1-|\lambda|)\) is at most \(\epsilon\). The other side has large magnitudes with total deficit at most \(2\epsilon\), and small magnitudes with total mass at most \(2\epsilon\). Since \(12-5\epsilon/2>11\) and \(12+2\epsilon<13\), its large count is twelve. Denote the leftover nonnegative eigenvalue by \(t\), so \(t\le3/8\).
+
+Let \(r\) be the largest absolute rectangle coefficient, \(\delta=1-r^2\), and \(D_Z\) the sum of the squared deficits on \(Z\). The rank-two incidence and spectral reserve give \(6\delta+t\le D_Z\le3/16+t^2\). Thus \(t(1-t)\le3/16\). It follows that \(t\le1/4\) and \(t^2\le t(1-t)/3\). Put \(s=1/4-6\delta\). We have \(\delta\le1/32\) and \(D_Z-4\delta\le s\). The two largest squared deficits sum to at most \(s\), since any two omissions leave at least four of the six reserved deficits.
+
+Use the maximizing rectangle \(R\), the two side spaces with direct sum \(H\) of dimension 12, and the interior space \(N\) of dimension 9. Set \(T=P_NX|_H\) and \(Q=P_HX|_H\). The coupling from \(H\) to \(R\) vanishes. Since \(\operatorname{codim}Z=1\), the intersection \(H\cap\ker T\cap Z\) has dimension at least two. On it the action of \(X\) equals that of \(Q\). The sum of squared norms on two orthonormal vectors in the intersection is at least \(2-s\), by the projection trace bound on \(I-X^2\) restricted to \(Z\). Hence \(\sigma_1(Q)^2+\sigma_2(Q)^2\ge2-s\).
+
+Write \(x=\sqrt{2\delta}\in[0,1/4]\) and let \(k\) be the larger of the two skew-block norms in the diagonal of \(Q\). The off-diagonal block of \(Q\) has Frobenius norm at most \(2\sqrt\delta\). Each singular value of \(Q\) is at most one. For \(0\le u\le1/4\), \(\sqrt{1-u}\ge1-7u/13\) by squaring, so \(\sigma_1(Q)+\sigma_2(Q)\ge2-7s/13\). If \(k<x\), the block triangle bound gives \(\sigma_1+\sigma_2<2(1+\sqrt2)x\le5/4\), contradicting \(2-7s/13\ge97/52\). Thus \(k\ge x\), so the signed trace estimate applies. It gives
+\[
+k\ge1-\frac7{26}s-x
+\ge\frac{305}{416}+\frac{31}{52}\left(\frac14-x\right),
+\]
+where the second inequality follows by substituting \(s=1/4-3x^2\) and completing the square.
+
+### Contradiction from the remaining product direction
+
+Take the unit product vector in \(Z\) from the weighted contraction argument for the two rectangles. The signs of the Rayleigh quotient give squared image norm at least \(\sqrt{(1-p)(1-q)}\), where \(p,q\) are the largest deficits on the two signs. Here \(p+q\le s\), so this is at least \(1-7s/13\). Weighted leakage bounds the same squared norm by \(\delta+2(1-k^2)\).
+
+The lower bound minus the upper bound equals \(2k^2-59/52+(29/26)x^2\). The tangent lower bounds for the two squares at \(305/416\) and \(1/4\) give
+\[
+2k^2-59/52+(29/26)x^2\ge
+\frac{881}{86528}+\frac{6439}{5408}\left(\frac14-x\right)>0.
+\]
+This contradiction excludes the entire range \(e\ge24-3/16\). The feasible set is compact. Thus the attained normalized purity maximum belongs to \([9/125,781/10000)\).
+
 ## Exact replay
 
-The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities, the rational bounds for the derivative and the scalar endpoint polynomial, and the five-rectangle lower witness.
+The replay checks the cohomology-ring calculation over \(\mathbb F_2\), the block entry identities, the scalar comparisons for both quantitative cutoffs, and the five-rectangle lower witness.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-ppt-strict-gap.py
