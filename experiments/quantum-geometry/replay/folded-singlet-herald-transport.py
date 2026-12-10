@@ -350,7 +350,193 @@ def check_common_decoder_region(probabilities):
     assert q_accepted == Q(16, 25)
     assert score((1, 0, 0, 0)) == -Q(14, 5)
     print("PASS finite common decoder, strict padded slacks and four-tick capacity")
+    return q_accepted
 
+
+def check_coherent_route_readout(p):
+    def edge(first, second):
+        assert dot(first, first) == dot(second, second) == 1
+        assert dot(first, second) > -1
+        return (1 + dot(first, second),) + cross(first, second)
+
+    marks = {"a":(0,0,1), "b":(1,0,0), "c":(0,Q(3,5),Q(4,5))}
+    routes = {"ref":"aca", "plus":"abca", "minus":"acba"}
+    raw = {}
+    for label, route in routes.items():
+        q = (1,0,0,0)
+        norm = 1
+        for l,r in zip(route,route[1:]):
+            e = edge(marks[l],marks[r])
+            norm *= dot(e,e)
+            q = quaternion_product(e, q)
+        assert dot(q,q)==norm
+        raw[label]=q
+        assert q[0]>0
+    assert raw["ref"] == (Q(18,5),0,0,0)
+    assert raw["plus"] == (Q(18,5),0,0,Q(6,5))
+    assert raw["minus"] == (Q(18,5),0,0,-Q(6,5))
+    # Each loop is a positive multiple of (3,0,0,+/-1).
+    # Positive normalization gives U=(3I -/+ i Z)/sqrt(10).
+    signs = (1,-1)
+    pairs = tuple(product(signs, repeat=2))
+    def eigen(label,z):
+        q=raw[label]
+        scale=q[0]/3
+        assert scale>0 and q[1:3]==(0,0)
+        return q[0]/scale,-z*q[3]/scale
+
+    def tables(assignment, coherent):
+        result=[]
+        for basis in ("X","Y"):
+            row=[]
+            for z,o in pairs:
+                u,v=(eigen(label,z) for label in assignment)
+                assert dot(u,u)==dot(v,v)==10
+                analyzer=(o,0) if basis=="X" else (0,-o)
+                # Spin sector probability 1/2, two Hadamard factors squared
+                # give 1/4, and the common loop norm square is 10.
+                amplitude = add_terms((u, multiply(analyzer, v)))
+                mass=dot(amplitude,amplitude) if coherent else dot(u,u)+dot(v,v)
+                row.append(p*mass/80)
+            result.append(tuple(row)+(1-p,))
+        return tuple(result)
+
+    coherent=tables(("plus","minus"),True)
+    swapped=tables(("minus","plus"),True)
+    mixture=tables(("plus","minus"),False)
+    assert mixture==tables(("minus","plus"),False)
+    expected=(((36,4,36,4,45),(32,8,8,32,45)),
+              ((36,4,36,4,45),(8,32,32,8,45)),
+              ((20,20,20,20,45),(20,20,20,20,45)))
+    for rows, target in zip((coherent,swapped,mixture),expected,strict=True):
+        assert all(sum(row)==1 and min(row)>=0 for row in rows)
+        assert tuple(tuple(125*x for x in row) for row in rows)==target
+
+    def moments(rows,z):
+        # Both basis rows have the same occupied spin-sector mass p/2.
+        offset=0 if z==1 else 2
+        out=[]
+        for row in rows:
+            a,b=row[offset:offset+2]
+            assert a+b==p/2
+            out.append((a-b)/(a+b))
+        return tuple(out)
+
+    for s,t in ((1,coherent),(-1,swapped)):
+        m={z:moments(t,z) for z in signs}
+        assert m=={z:(Q(4,5),s*z*Q(3,5)) for z in signs}
+        assert all(dot(v,v)==1 for v in m.values())
+        assert multiply(m[-1],conjugate(m[1]))==(Q(7,25),-s*Q(24,25))
+        for z in signs:
+            order=("plus","minus") if s==1 else ("minus","plus")
+            u,v=(eigen(label,z) for label in order)
+            assert tuple(Q(x,10) for x in multiply(conjugate(u),v))==m[z]
+    assert all(moments(mixture,z)==(0,0) for z in signs)
+
+    def tv(a,b):
+        return sum(abs(x-y) for x,y in zip(a,b,strict=True))/2
+
+    def signed_score(rows):
+        return sum(z*o*x for (z,o),x in zip(pairs,rows[1][:4],strict=True))/2
+
+    for rows in (coherent,swapped):
+        distances=tuple(tv(r,m) for r,m in zip(rows,mixture,strict=True))
+        assert distances==(Q(32,125),Q(24,125)) and sum(distances)/2==Q(28,125)
+        assert sum(rows[1][i] for i in (0,2))==p/2
+    assert tv(coherent[1],swapped[1])==Q(48,125)
+    assert tuple(signed_score(rows) for rows in (coherent,swapped,mixture))==(Q(24,125),-Q(24,125),0)
+    # Unobserved orthogonal tags kill the cross block. Identity gates
+    # with a spin-dependent unit overlap can imitate the coherent moments.
+    def rows_from_overlap(relative, overlap):
+        lower={z:multiply(relative[z],overlap[z]) for z in signs}
+        return tuple(tuple(p*(1+o*lower[z][basis])/4 for z,o in pairs)+(1-p,)
+                     for basis in (0,1))
+
+    unit=dict.fromkeys(signs,(Q(1),Q(0)))
+    orthogonal=dict.fromkeys(signs,(Q(0),Q(0)))
+    for rows in (coherent,swapped):
+        phase={z:moments(rows,z) for z in signs}
+        assert rows_from_overlap(phase,unit)==rows
+        assert rows_from_overlap(phase,orthogonal)==mixture
+        assert rows_from_overlap(unit,phase)==rows
+        half=dict.fromkeys(signs,(Q(1,2),Q(0)))
+        partial=rows_from_overlap(phase,half)
+        assert all(2*x==y+m for row,ideal,control in zip(partial,rows,mixture,strict=True)
+                   for x,y,m in zip(row,ideal,control,strict=True))
+    # A purely spin-odd phase can hide from both unconditioned path quadratures.
+    odd={z:(0,z) for z in signs}
+    odd_rows=rows_from_overlap(odd,unit)
+    assert odd_rows!=mixture
+    assert all(tuple(sum(row[i] for i in (o,o+2)) for o in (0,1))==(p/2,p/2)
+               for row in odd_rows)
+    print("PASS positive route lifts, amplitude-derived rows, conjugation, dephasing and scores")
+
+
+def check_coherent_route_schedule():
+    A=(0,0)
+    a,b,c=(32,0),(Q(65,2),0),(32,Q(1,2))
+    slots={
+     "src":(-97,-96,(16,0)), "AND":(-Q(25,2),-Q(19,2),(10,0)),
+     "launch":(Q(129,4),Q(259,8),a), "early_b":(Q(133,4),Q(267,8),b),
+     "early_c":(Q(133,4),Q(267,8),c), "late_b":(Q(137,4),Q(275,8),b),
+     "late_c":(Q(137,4),Q(275,8),c), "return":(Q(141,4),Q(283,8),a),
+     "basis":(Q(285,8),Q(287,8),a), "readA":(8,11,A), "readB":(36,39,a),
+     "match":(64,65,(16,0))}
+    chains=[]
+    for wing,site,gate in (("A",A,(2,4)),("B",a,(30,32))):
+        delivery,flag,commit,g=("deliver"+wing,"flag"+wing,"commit"+wing,"gate"+wing)
+        slots.update({delivery:(-79,-78,site),flag:(-40,-38,site),
+                      commit:(-37,-36,site),g:(*gate,site)})
+        chains.append(("src",delivery,flag,commit,"AND",g))
+    triangles=(("launch","early_b","late_c","return"),
+               ("launch","early_c","late_b","return"))
+    route_chains=triangles+(("launch","late_c","return"),)
+    chains.extend(route_chains)
+    chains.extend((("gateA","readA","match"),("gateB","launch"),
+                   ("return","basis","readB","match")))
+    edges={leg for chain in chains for leg in zip(chain,chain[1:])}
+    assert len(edges)==23
+
+    def leg(l,r):
+        _,end,x=slots[l]
+        start,_,y=slots[r]
+        return start-end,sum((u-v)**2 for u,v in zip(x,y,strict=True))
+
+    for start,end,(x,y) in slots.values():
+        half=Q(end-start,2)
+        assert -100<start<end<68 and -2<x-half<=x+half<35 and -2<y-half<=y+half<2
+    for l,r in edges:
+        dt,d2=leg(l,r)
+        assert dt>=Q(1,8) and (dt-Q(1,8))**2>=d2
+    assert leg("basis","readB")==(Q(1,8),0)
+    for route in triangles:
+        gaps=[leg(l,r) for l,r in zip(route,route[1:])]
+        assert all(dt==Q(7,8) for dt,d2 in gaps)
+        assert min(dt*dt-d2 for dt,d2 in gaps)==Q(17,64)
+    for l,r,distance in (("commitA","AND",10),("commitB","AND",22),
+                         ("AND","gateA",10),("AND","gateB",22)):
+        assert leg(l,r)[1]==distance**2
+    assert tuple(leg(l,r)[0]-d-1 for l,r,d in (("commitA","AND",10),
+     ("commitB","AND",22),("AND","gateA",10),("AND","gateB",22)))==(Q(25,2),Q(1,2),Q(1,2),Q(33,2))
+    assert slots["readB"][0]+a[0]-slots["readA"][1]==57
+    assert slots["readA"][0]-(slots["readB"][1]-a[0])==1
+    for name in set().union(*map(set,route_chains),{"basis","readB"}):
+        start,end,(x,y)=slots[name]
+        assert end-x<=7 and start+x>11
+    for route in route_chains:
+        for l,r in zip(route,route[1:]):
+            _,end,(x,_) = slots[l]
+            start,_,(y,_) = slots[r]
+            # Each endpoint lies within the open spacelike strip of Alice's
+            # readout, which is convex and hence includes the connector.
+            assert max(end-x,start-y)<8 and min(end+x,start+y)>11
+    crossings=[]
+    for l,r in (("early_b","late_c"),("early_c","late_b")):
+        _,end,x=slots[l]
+        start,_,y=slots[r]
+        crossings.append((Q(end+start,2),)+tuple(Q(u+v,2) for u,v in zip(x,y,strict=True)))
+    assert crossings==[(Q(541,16),Q(129,4),Q(1,4))]*2
+    print("PASS 23 fixed causal links, 1/8 slack, 17/64 triangle margin, crossing, decoder and readout gaps")
 
 if __name__ == "__main__":
     if not __debug__:
@@ -360,4 +546,6 @@ if __name__ == "__main__":
     check_schedule()
     check_joint_tolerance()
     check_distributed_herald(probabilities)
-    check_common_decoder_region(probabilities)
+    accepted = check_common_decoder_region(probabilities)
+    check_coherent_route_readout(accepted)
+    check_coherent_route_schedule()

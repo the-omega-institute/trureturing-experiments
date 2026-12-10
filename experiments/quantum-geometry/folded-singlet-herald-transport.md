@@ -262,6 +262,100 @@ common-bit record law. Physical realization of the assumed
 source, controls and support regions in the chapter's folded
 geometry remains open.
 
+
+## Ordered coherent routes with a diagonal control
+
+Use the same committed AND and its accepted Bob marginal \(I_2/2\),
+with accepted mass \(p=16/25\) per trial. After Bob's gate keep two
+path modes in a phase-stable common return frame. Prepare equal
+coherent amplitudes in the modes, or use their equal diagonal
+mixture as a control. Fix the signs of spin \(Z\) and path \(X,Y\)
+and the analyzer's mode order across both route assignments.
+Use a fair fresh \(X/Y\) choice after return. Every failed attempt
+has an erasure record.
+
+Let the three Bloch marks be \(a=(0,0,1), b=(1,0,0)\), and
+\(c=(0,3/5,4/5)\). On each directed edge apply the positive
+normalized lift of \((1+n_i\cdot n_j,n_i\times n_j)\) in the
+convention \(q_0 I-i\boldsymbol q\cdot\boldsymbol\sigma\).
+The return routes are \(a\to b\to c\to a\) and
+\(a\to c\to b\to a\). Their products are
+\[
+ U_+=(3I-iZ)/\sqrt{10},\qquad U_-=(3I+iZ)/\sqrt{10}.
+\]
+For spin \(Z=z\), the ideal measured path moments satisfy
+\[
+ m_z=\mathbb E[o\mid X,z,\mathrm{accept}]
+        +i\,\mathbb E[o\mid Y,z,\mathrm{accept}]
+     =(4+3iz)/5 .
+\]
+The spin-relative phase \(m_-/m_+\) is \((7-24i)/25\).
+Exchange the routes between the fixed physical modes to get
+\((7+24i)/25\). Both assignments use future-directed paths.
+
+The replay derives the following all-attempt row weights in
+denominator 125, conditional on the selected basis. The row order
+is \((z+,o+),(z+,o-),(z-,o+),(z-,o-),\mathrm{erasure}\).
+
+| Preparation and assignment | \(X\) weights | \(Y\) weights |
+|---|---|---|
+| Coherent \(+,-\) | \((36,4,36,4,45)\) | \((32,8,8,32,45)\) |
+| Coherent \(-,+\) | \((36,4,36,4,45)\) | \((8,32,32,8,45)\) |
+| Diagonal mixture, either assignment | \((20,20,20,20,45)\) | \((20,20,20,20,45)\) |
+
+With basis recorded and chosen fairly, the total variation from
+the diagonal control is \(28/125\) for either coherent assignment.
+The all-attempt statistic \(zo\,\mathbf 1_{\{Y,\mathrm{accept}\}}\)
+has mean \(+24/125\) or \(-24/125\), and zero for the control.
+
+For a shared accepted dilation with route maps \(V_0,V_1\) and
+input spin state \(\rho\), the retained spin and path cross block is
+\(C=\alpha^*\beta\operatorname{Tr}_E(V_1\rho V_0^\dagger)\).
+The equal diagonal control preserves the two diagonal blocks.
+Interference requires \(C\ne0\). Orthogonal route tags in the
+environment set \(C=0\). A spin-dependent environmental overlap
+can reproduce the ideal rows even with identity spin gates.
+Inferring the spin transport phase from the rows therefore
+requires independent calibration of route coherence, signed
+analyzers and the common return frame.
+
+### A schedule in two spatial dimensions
+
+In a local Minkowski chart, use light speed one. Let Alice be at
+\((0,0)\), and take \(a=(32,0), b=(65/2,0), c=(32,1/2)\) as
+spatial sites for Bob and two relays. These coordinates specify
+sites, while the Bloch marks specify the controlled spin gates.
+Use the source and matcher at \((16,0)\) and common decoder at
+\((10,0)\). Each operation occupies a stationary causal diamond
+with the indicated past and future tip times.
+
+| Operation | Past tip | Future tip |
+|---|---:|---:|
+| Source | \(-97\) | \(-96\) |
+| Both deliveries | \(-79\) | \(-78\) |
+| Both flags | \(-40\) | \(-38\) |
+| Both commits | \(-37\) | \(-36\) |
+| AND | \(-25/2\) | \(-19/2\) |
+| Alice gate, Bob gate | \(2,30\) | \(4,32\) |
+| Launch | \(129/4\) | \(259/8\) |
+| Early visits at \(b,c\) | \(133/4\) | \(267/8\) |
+| Late visits at \(b,c\) | \(137/4\) | \(275/8\) |
+| Return | \(141/4\) | \(283/8\) |
+| Bob basis draw | \(285/8\) | \(287/8\) |
+| Alice read, Bob read | \(8,36\) | \(11,39\) |
+| Matcher | \(64\) | \(65\) |
+
+Both triangle routes use the same launch, an early relay followed
+by the opposite late relay, and the same return. A reference
+route uses the late \(c\) relay alone. The replay checks 23 causal
+links with timelike slack at least \(1/8\), and the minimum squared
+Minkowski interval on either triangle is \(17/64\). The middle
+links cross at \((t,x,y)=(541/16,129/4,1/4)\). The device model
+requires separate coherent modes at that crossing. The Bob route
+and readout supports are spacelike from Alice's readout. This
+schedule specifies the finite protocol whose source preparation,
+edge lifts, coherence and readout a folded realization must supply.
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
 ~~~
