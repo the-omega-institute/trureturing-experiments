@@ -1,0 +1,60 @@
+{
+  "scope": "finite comparison after independently frozen acquisition and physical reconstruction; not infinite-source/Lean verification",
+  "program_sha256": "f3172912c48393a9948186ea8ef8436987288b1a65b29e6dbc9297da633070e1",
+  "inputs_sha256": {
+    "refined_source.json": "ba71f48e4160c59090d6006fc2bcc0f53ef38f4a132e3c215c4a0318dfeaa167",
+    "native_child.json": "a9ea3ff78b37ea20698de24d87001c98c642ea604aa2f1d7ec68da405e8ded0e",
+    "actual_branch.json": "6958036aa5acfba63226788b859f76b74e5000482991fad64534ad2398e83ee8",
+    "next_plan.json": "3f171192b024b3b44a7773527653884420c5532e0e2ca8afdee97bb6560b16a6",
+    "review/independent_source.json": "6e3bf521e97c515cd28ea00a95d3f10d382511adf56257003488d5c8d18bff16",
+    "review/independent_physical.json": "81431c24cba221120798f537fab5718b3dbd95f4e723aad8f26d82c9061a9375",
+    "review/actual_fan.json": "8b46b79520832b8435416230a7bf2982e6321189dcbf6d123bd3bf0de6fcc1f9",
+    "review/branch_forecast.json": "29773838e207c021c68fde3941ee7e97065a9742452a731821551c26306f023a",
+    "review/cutoff_plan.json": "22e9713757e54cb6fa538b8584e8bb05012766acb8b1406aa3fe2d42525cd1d3"
+  },
+  "node_balls": 108,
+  "all_node_balls_overlap": true,
+  "owner_contains_scalar_node_balls": 108,
+  "maximum_node_midpoint_difference": "[1.14652364458938614615307949860237231097515044894457316873301500202277530295999080154224995191491331562554347385129632688030244741599470912905904778111338537890471343975302859178672e-476 +/- 2.30e-656]",
+  "finite_midpoint_difference": "[6.03878902551283237665517760631037572982620322953692401242044239993510978066865247525527719106783204530886659993967718713907222583416560170472819393312860359869043803132042412182717e-477 +/- 1.65e-657]",
+  "maximum_exact_root_endpoint_difference": "[1.31858444264347609049817584106722541758009270929648676717228844893850227659219965012814433626752366513651962000894406607495031766809784660710980572356533969161651350165278200855580e-3108 +/- 8.45e-3289]",
+  "all13_current_and14_future_debits_agree": true,
+  "exact_common_cf_length": 2826,
+  "new_common_digits": [
+    3
+  ],
+  "next_digit_range": [
+    1,
+    23
+  ],
+  "future_acquisition_nodes": 341,
+  "future_signed_corrections_and_signs_unacquired": true,
+  "original_pair_exclusion_claimed": false,
+  "root_existence_claimed": false,
+  "Lean_verification_claimed": false,
+  "assertions": {
+    "producer_identity": 9,
+    "independent_conclusions_frozen_before_comparison": 1,
+    "one_literal_source": 1,
+    "exact108_node_partition": 1,
+    "each_scalar_node_overlaps": 108,
+    "complete13_current_debits": 1,
+    "each_current_debit_agrees": 13,
+    "source_ball_agrees": 3,
+    "subordinate_finite_midpoint_difference": 1,
+    "actual_tube_agrees": 1,
+    "common_cf_and_next_range_agree": 1,
+    "same_complete_gap_denominator": 1,
+    "physical_conclusions_agree": 3,
+    "all8_parent_children_agree": 8,
+    "complete_infinite_fan_agrees": 1,
+    "all18_next_children_agree": 18,
+    "left_only_obstructions_agree": 1,
+    "exact_future_plan_agrees": 6,
+    "complete14_future_debits": 1,
+    "each_future_debit_agrees": 14,
+    "future_complete_budget_agrees": 3,
+    "no_existence_or_exclusion_claim": 9
+  },
+  "total_assertions": 205
+}
