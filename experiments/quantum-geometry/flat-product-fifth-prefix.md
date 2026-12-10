@@ -114,6 +114,79 @@ with the five largest singular values $s_i$ including zeros as needed. Since $f$
 
 For a $1+4$ split, use the sum of $\left(\begin{smallmatrix}I&X\\X^{\mathsf T}&2I\end{smallmatrix}\right)$ and $0\oplus(B-2I)$. The first term has $p_5=10+\sum_i f(s_i^2)$ by the same block eigenvalues. The second contributes at most $E_2(B)\le8$ by Ky Fan subadditivity and the two $2\times5$ compression bounds. Thus $\sum_i s_i^2\le6/5$ suffices for $p_5(C)\le19$ in this split.
 
+### A stronger coupling condition from the two diagonal prefixes
+
+In an orthogonal \(2+3\) split let \(Q_5=\sum_{i=1}^5 s_i(X)^2\). For the
+same raw real product-flat PSD Gram,
+\[
+ Q_5\ \ge\ \frac{173}{16}+\frac{13}{4}\bigl(p_5(C)-19\bigr).
+\]
+In particular \(Q_5\le173/16\) suffices for \(p_5(C)\le19\). The proof
+retains the individual block prefix bounds \(p_5(A)\le9\) and \(p_5(B)\le13\)
+as well as the scalar caps.
+
+To obtain the two prefix bounds, factor \(C=G^{\mathsf T}G\). On an
+\(m\)-dimensional slice space, with \(m=2\) or \(3\), the maps
+\(G_x(y)=G(x\otimes y)\) are isometries for unit \(x\).
+For any rank-five orthogonal projector \(E\) in the output, the matrix
+of \(EG_x\) between the second input and the range of \(E\) has
+determinant odd and continuous in \(x\). Every two-dimensional slice
+plane contains a unit \(x\) where that determinant vanishes. There
+\(\|EG_x\|_{\mathrm F}^2\le4\), since it is a contraction of rank at most
+four. Thus the quadratic form \(5\|x\|^2-\|EG_x\|_{\mathrm F}^2\)
+has value at least one on a unit vector in every two-plane. All but
+possibly its smallest eigenvalue are at least one, by testing the
+plane of its two smallest eigenvectors. Its trace is at least \(m-1\).
+The resulting projected covariance trace is at most \(4m+1\).
+Maximizing over \(E\) gives the claimed two block prefixes.
+
+Take five orthonormal vectors attaining \(p=p_5(C)\) and write their two
+block components, after diagonalizing the left component's Gram, as
+\(\sqrt{t_i}\,v_i\) and \(\sqrt{1-t_i}\,w_i\).
+The \(v_i\) and \(w_i\) are orthonormal five-frames, completed freely
+where the corresponding component vanishes. Set
+\[
+ a_i=v_i^{\mathsf T}A v_i,\qquad b_i=w_i^{\mathsf T}B w_i,\qquad
+ x_i=v_i^{\mathsf T}X w_i.
+\]
+Then \(0\le a_i\le2\), \(0\le b_i\le3\), \(\sum a_i\le9\),
+\(\sum b_i\le13\), \(x_i^2\le a_i b_i\), and \(\sum x_i^2\le Q_5\).
+The last two inequalities come from the paired PSD compression and
+the Frobenius norm of the rank-five cross-block compression.
+Each vector contributes at most the upper eigenvalue of its paired
+two-by-two compression.
+
+Fix \(\gamma=13/4\). For diagonal pair \(a,b\), the maximum contribution
+to \(p-Q_5/\gamma\) is bounded by
+\[
+ F_\gamma(a,b)=\max_{0\le z\le ab}
+ \left(\frac{a+b+\sqrt{(a-b)^2+4z}}{2}-\frac{z}{\gamma}\right).
+\]
+The maximizing spectral gap is \(\gamma\) clipped to
+\([\,|a-b|,a+b\,]\). The resulting function is increasing and convex
+in each coordinate separately. With \(b\) fixed, its derivatives in
+\(a\) on the separate pieces are \(0\) or \(1\) when the lower gap is
+active, \((1+(a-b)/\gamma)/2\) in the interior, and \(1-b/\gamma\)
+when the upper gap is active. They agree at the boundaries and are
+nondecreasing. The same argument applies with \(a\) fixed.
+Therefore \(\sum_i F_\gamma(a_i,b_i)\) is maximized on vertices of the
+two respective capped boxes with sums filled to \(9\) and \(13\).
+These vertices are permutations of \((1,2,2,2,2)\) and \((1,3,3,3,3)\).
+They yield two pairings, according to whether the two entries equal
+to one occupy the same index. At this \(\gamma\) the larger value of
+\(\gamma\sum_i F_\gamma(a_i,b_i)\) is \(815/16\), with distinct indices.
+Thus \(Q_5\ge (13/4)p_5(C)-815/16\).
+
+The paired relaxation attains \(p_5=19\), \(Q_5=173/16\) by using the
+distinct pairing, taking square roots of the maximizing \(z\) as the
+cross entries, and padding the blocks with uncoupled diagonal
+eigenvalues to reach traces \(10\) and \(15\). The replay checks that
+relaxation and its second eigenvalue \(33/8\). Exact real flatness
+imposes \(\lambda_2(C)\le4\) by the leading-plane argument above, so the
+displayed relaxed extremizer lies outside the exact-flat domain.
+The replay also applies the stronger bound to the asymmetric witness
+below, giving \(p_5<1771/100\).
+
 ### A witness outside the product-involution class
 
 Start from the signed octonion factor $G$, rotate the second input basis by a rational orthogonal matrix $U$, and multiply each resulting column at position $(i,j)$ by adjoining a unit real vector $v_j$. Use
