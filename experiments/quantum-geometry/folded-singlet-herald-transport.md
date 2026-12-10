@@ -795,6 +795,66 @@ directory.
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-adaptive-converse.py
 ~~~
 
+### Deterministic paid-clock cap of 1399
+
+Keep the same history-conditional calibration scope. Under the null the
+informative rate is at most \(4/25\) and its conditional plus probability
+is at most \(1/2\). Under the signal the informative rate is at least
+\(1/10\) and at most \(4/25\), and the conditional plus probability is
+at least \(7/10\). The bounds apply at each supported live full paid
+history, including the original herald flags and signed ports.
+
+Generate the sign-prefix thresholds using the existing optimizer at
+horizon 1403 and penalty \(51/50\). Use the first 477 table entries.
+The later thresholds make crossing impossible. At an informative
+arrival with count \(k\), lower its threshold by one when \(k\) is in
+the following table and the current paid time is at least the listed
+value.
+
+| Informative count | 103 | 104 | 106 | 108 | 109 | 111 | 113 | 115 | 117 | 120 | 125 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First paid attempt | 1376 | 1384 | 1372 | 1372 | 1383 | 1372 | 1372 | 1372 | 1360 | 1372 | 1365 |
+
+Stop positive at the first crossing, including on the 1399th paid
+attempt. An erasure only advances the paid clock. A history still live
+at the deadline stops negative. Late arrival can change the call on a
+fixed sign prefix. For example, 36 minus signs and 66 plus signs
+followed by another plus at attempt 1376 can cross at count 103. If
+that same plus arrives one attempt earlier, the prefix remains live.
+
+The proof uses the convex hull of allowed ternary step laws. In the
+order plus, minus, erasure, their null vertices with denominator 1000
+are \((0,0,1000),(0,160,840),(80,80,840)\). The signal vertices are
+\((70,30,900),(100,0,900),(112,48,840),(160,0,840)\). These hulls
+follow from the rate and sign intervals by separately affine
+interpolation. The completed input law can depend on all prior
+records.
+
+At each paid time, a backward calculation bounds the positive-call
+probability at every live informative-count and plus-count pair.
+Use the maximum over null vertices with upward rounding and the
+minimum over signal vertices with downward rounding, in units of
+\(10^{-12}\). A crossing has value one and the terminal live values
+are zero. Inductively these are valid bounds conditional on any full
+history reaching the relevant counts. The rounded root values give
+size at most \(9992769348/10^{12}\) and miss at most
+\(9994975587/10^{12}\), both strictly below \(1/100\).
+
+Together with the full-record converse of 1289, the optimal paid cap
+under this calibration lies in \([1289,1399]\). Calibration and control
+trials are charged separately. If calibration failure is counted as an
+error, each hypothesis can allow failure probability at most
+\(5024413/990005024413\) while preserving the \(1/100\) guarantee.
+
+The exact replay regenerates the threshold table, checks the clock at
+crossings and erasures, and evaluates the integer recurrence. It
+requires Python 3.10 or later with assertions enabled and a C++17
+compiler named g++.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-paid-clock.py
+~~~
+
 ### A schedule in two spatial dimensions
 
 In a local Minkowski chart, use light speed one. Let Alice be at
