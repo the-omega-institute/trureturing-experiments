@@ -1,0 +1,179 @@
+{
+  "scope": "exact finite arithmetic and algebra; no Lean or infinite-integral acceptance",
+  "program_sha256": "51196168e0e49d763ea9b72a13ac20b65957ab7cda10b09fbd44f1fa3211d4e9",
+  "reused_quad_source_sha256": "54dd07077bc97bb1af12f1043be2e6601fd7531a39b1d1648edeef3e450c6064",
+  "counts": {
+    "elementary_log_digit_bound_below_eleven": 1,
+    "prefix_error_decreases_with_smaller_radius": 1,
+    "terminal_error_decreases_with_smaller_radius": 1,
+    "reciprocity_error_decreases_with_smaller_radius": 1,
+    "all_smaller_radii_uniform_binary_error_bound": 1,
+    "all_smaller_radii_complete_binary_error_bound": 1,
+    "signed_original_two_root_strip_with_retained_half_debit_incompatible": 1,
+    "BM_square_remainder_delta_range": 5049,
+    "BM_square_remainder_lower_bound": 5049,
+    "BM_square_remainder_upper_bound": 5049,
+    "literal_pair_dependent_cutoff": 138,
+    "finite_Bernoulli_secant_is_normalized_sawtooth_integral": 138,
+    "whole_rectangle_gap_radius_comparison": 36,
+    "literal_N_in_uniform_finite_reciprocity_range": 36,
+    "auxiliary_estimation_cutoff_in_range": 36,
+    "complete_infinite_tail_preserves_original_gap": 36,
+    "physical_center_integer_numerator": 1,
+    "physical_chart_integer_second_numerator": 1,
+    "physical_chart_unimodularity": 1,
+    "literal_physical_quadratic_center": 1,
+    "physical_discriminant_five": 1,
+    "original_physical_denominator_bit_length": 1,
+    "original_physical_height_lower_bound": 1,
+    "nonterminated_quadratic_complete_quotient": 3100,
+    "bounded_actual_digit": 3100,
+    "prefix_unimodularity": 3100,
+    "original_common_digit_sum": 1,
+    "literal_quadratic_tail_after_original_prefix": 1,
+    "first_terminal_digit_four": 1,
+    "periodic_all_one_tail": 1,
+    "original_full_denominator_reconstructed": 1,
+    "unchanged_original_fixed_T0_input": 1,
+    "all_fourteen_original_debits_retained": 1,
+    "uniform_radius_binary_threshold": 4,
+    "finite_prefix_selected": 4,
+    "largest_denominator_below_quarter_power_threshold": 4,
+    "next_denominator_bounded_ratio": 4,
+    "whole_radius_inside_common_cylinder_margin": 4,
+    "source_modulus_argument_in_range": 4,
+    "prefix_length_logarithmic_bound": 4,
+    "finite_BM_uniform_error_binary_bound": 4,
+    "complete_source_uniform_error_binary_bound": 4,
+    "both_radius_endpoints_in_exact_common_cylinder": 20,
+    "all_sample_complete_quotients_have_digit_bound": 140,
+    "exact_complete_quotient_perturbation_bound": 140,
+    "exact_affine_beta_perturbation_bound": 140
+  },
+  "total_assertions": 25364,
+  "physical": {
+    "band_sha256": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "source_sha256": "cbf20f83a542fab7b2c2742e11efb708c01edb1e5061f8a006b26693421deee8",
+    "q_bits": 4833,
+    "common_prefix_length": 2828,
+    "digit_sum": 32011,
+    "digit_bound": 32011,
+    "all_original_debits": [
+      "left",
+      "source",
+      "right",
+      "discretization",
+      "omitted_increment",
+      "omitted_r588_cutoff_increment",
+      "omitted_new_cutoff_increment",
+      "omitted_r593_cutoff_increment",
+      "omitted_r596_cutoff_increment",
+      "omitted_r602_cutoff_increment",
+      "omitted_r605_cutoff_increment",
+      "omitted_r606_cutoff_increment",
+      "omitted_r608_cutoff_increment",
+      "omitted_r611_cutoff_increment"
+    ],
+    "cases": [
+      {
+        "rectangle_scale_j": 0,
+        "radius_denominator_bits": 9678,
+        "prefix_length_m": 1422,
+        "selected_denominator_bits": 2401,
+        "lambda_integer_upper_bound": 9673,
+        "finite_error_lt_two_pow": -2350,
+        "complete_error_lt_two_pow": -2300
+      },
+      {
+        "rectangle_scale_j": 64,
+        "radius_denominator_bits": 9742,
+        "prefix_length_m": 1434,
+        "selected_denominator_bits": 2417,
+        "lambda_integer_upper_bound": 9737,
+        "finite_error_lt_two_pow": -2350,
+        "complete_error_lt_two_pow": -2300
+      },
+      {
+        "rectangle_scale_j": 1024,
+        "radius_denominator_bits": 10702,
+        "prefix_length_m": 1575,
+        "selected_denominator_bits": 2655,
+        "lambda_integer_upper_bound": 10697,
+        "finite_error_lt_two_pow": -2350,
+        "complete_error_lt_two_pow": -2300
+      },
+      {
+        "rectangle_scale_j": 4096,
+        "radius_denominator_bits": 13774,
+        "prefix_length_m": 2012,
+        "selected_denominator_bits": 3420,
+        "lambda_integer_upper_bound": 13769,
+        "finite_error_lt_two_pow": -2350,
+        "complete_error_lt_two_pow": -2300
+      }
+    ],
+    "root_to_secant_supplier": "inherited written analytic identity, not Lean verified",
+    "conditional_rectangle_root_exclusion": true,
+    "general_original_pair_excluded": false
+  },
+  "finite_secant_examples": [
+    {
+      "y": "0",
+      "gap": "1/3",
+      "N": 2,
+      "secant": "-5/6"
+    },
+    {
+      "y": "0",
+      "gap": "1/7",
+      "N": 4,
+      "secant": "-127/84"
+    },
+    {
+      "y": "0",
+      "gap": "1/19",
+      "N": 10,
+      "secant": "-115039/47880"
+    },
+    {
+      "y": "1/3",
+      "gap": "1/3",
+      "N": 2,
+      "secant": "0"
+    },
+    {
+      "y": "1/3",
+      "gap": "1/7",
+      "N": 4,
+      "secant": "-1/84"
+    },
+    {
+      "y": "1/3",
+      "gap": "1/19",
+      "N": 10,
+      "secant": "-68851/191520"
+    },
+    {
+      "y": "8/13",
+      "gap": "1/3",
+      "N": 2,
+      "secant": "49/78"
+    },
+    {
+      "y": "8/13",
+      "gap": "1/7",
+      "N": 4,
+      "secant": "1889/6552"
+    },
+    {
+      "y": "8/13",
+      "gap": "1/19",
+      "N": 10,
+      "secant": "2604829/7469280"
+    }
+  ],
+  "bound_D_abs_lt": 64,
+  "uniform_complete_secant_abs_lt": 65,
+  "experimental_checks_are_not_the_analytic_proof": true
+}
