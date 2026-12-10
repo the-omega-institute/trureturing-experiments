@@ -389,11 +389,20 @@ prior_radii = (F(5474,10**8), F(56,10**6), F(NEW_RADIUS_NUM,TRANSFER_DEN))
 sharp_radii = tuple(F(units,TRANSFER_DEN) for units, _, _ in sharp_trials)
 edges = ((1,2),(0,3),(1,3),(0,2),(2,3),(0,1))
 active = {(4,0):(0,1),(2,3):(2,),(1,2):(3,),(0,1):(4,),(3,4):(5,)}
+
+
+product_trials = (
+    (F(5440777602, 10**14), 105591, '9d7011fded88942a93dc0bbbec10b678f7f9616b5d4cfae0de6b1a00f4d08eaf'),
+    (F(5440777600, 10**14), -87857, '00e6949891273d2d1fa1d45702a878d22f3bd17900e27f28f601d2069516d5c2'),
+)
+
+
 def ports(mid):
     pairs = [(tuple(sorted(((mid-r)%5,(mid+r)%5))),d) for r,d in product((1,2),(-1,1))]
     return [((mid,),0)] + pairs
 
 counts = Counter()
+product_rows = Counter()
 nonuniform_rows = 0
 local_tvs = Counter()
 local_kernel_cells = 0
@@ -419,6 +428,27 @@ for i,j in product(range(5),repeat=2):
         audit_nonuniform_row(k, rows, signs, nominal)
         nonuniform_rows += 1
         local_tvs[audit_local_row(nominal,kernel,k,i,j)] += 1
+        # Apply the Alice-only channel with Bob's nominal port fixed.
+        bob_marginal = [sum(nominal[v::5]) for v in range(5)]
+        assert bob_marginal == [U5]*5
+        alice_marginal = [sum(nominal[u:u+5]) for u in range(0,25,5)]
+        assert alice_marginal == [U5]*5
+        local_width = 2 if i == 4 else 1
+        assert k in (0, local_width)
+        for radius, _, _ in product_trials:
+            redraw = 125*radius/(4*local_width)
+            assert 0 < redraw < 1
+            recorded = [(1-redraw)*mass + redraw*bob_marginal[n % 5]/5
+                        for n,mass in enumerate(nominal)]
+            assert sum(recorded) == 1 and tv(nominal,recorded) == (radius if k else 0)
+            grouped_masses = target_masses(k,radius,F(0)) if k else (0,0,1)
+            for (edge,score),ideal,mass in zip(rows,nominal,recorded):
+                group = 2 if edge < 0 else int(score*signs[edge] < 0)
+                group_width = 25-4*k if group == 2 else 2*k
+                assert mass*group_width == grouped_masses[group]
+                if group == 1:
+                    assert mass-ideal == radius/(2*k)
+            product_rows[radius,k] += 1
         for m in prior_radii + sharp_radii:
             keep = 1-m*125/(4*k) if k else F(1)
             assert 0 <= keep <= 1
@@ -543,11 +573,8 @@ for radius, label, floor, digest in (
 
 # Independent private local product readout and exact convex-order transfer.
 PRODUCT_SHIFT = F(346853, 10**12)
-for numerator, floor, digest in (
-    (5440777602, 105591, '9d7011fded88942a93dc0bbbec10b678f7f9616b5d4cfae0de6b1a00f4d08eaf'),
-    (5440777600, -87857, '00e6949891273d2d1fa1d45702a878d22f3bd17900e27f28f601d2069516d5c2'),
-):
-    radius = F(numerator, 10**14)
+for radius, floor, digest in product_trials:
+    assert tuple(product_rows[radius,k] for k in range(3)) == (320,64,16)
     q1, q2 = (target_masses(k, radius, F(0)) for k in (1, 2))
     erase1 = PRODUCT_SHIFT / F(4, 25)
     erase2 = PRODUCT_SHIFT * F(17, 21) / F(8, 25)
@@ -572,3 +599,4 @@ for numerator, floor, digest in (
     assert F(floor, 10**18) < margin < F(floor+1, 10**18)
     assert sha256(str(margin).encode('ascii')).hexdigest() == digest
     print('independent_product', radius, 'margin_floor_1e18', floor, digest)
+print(sum(product_rows.values()), 'independent-product setting, fixture, radius rows')
