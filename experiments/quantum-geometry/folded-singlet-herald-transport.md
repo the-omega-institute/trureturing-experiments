@@ -321,6 +321,181 @@ Inferring the spin transport phase from the rows therefore
 requires independent calibration of route coherence, signed
 analyzers and the common return frame.
 
+### Phase-invariant comparison with detection erasures
+
+Let \(s=+1\) denote the ordered routes and \(s=-1\) the swapped routes.
+Start with the committed mass \(p=16/25\) and spin marginal \(I_2/2\).
+Suppose the accepted route map preserves both arm and spin. In sector
+\(z\), let \(r_0,r_1\in[0,1]\) be the two arm survival probabilities and
+let \(c_{s,z}\) be the complex coherence with \(|c_{s,z}|\le1\).
+The unnormalized path state in that sector is
+\[
+ \frac{p}{4}
+ \begin{pmatrix} r_0 & \sqrt{r_0r_1}\,\overline{c_{s,z}}\\
+                 \sqrt{r_0r_1}\,c_{s,z}&r_1\end{pmatrix}.
+\]
+The Born rule for the signed Pauli projectors \((I+oB)/2\) gives the
+all-attempt masses conditional on the scheduled basis \(B\),
+\[
+ P(z,o\mid s,B)=\frac p8(r_0+r_1+2o\sqrt{r_0r_1}\,q_B),\qquad
+ q_X=\Re c_{s,z},\quad q_Y=\Im c_{s,z}.
+\]
+The two outcomes in each sector sum to \(p(r_0+r_1)/4\), so
+\(\widehat p_s=(p/4)\sum_{j,z}r_j\). Each basis row includes an
+erasure of mass \(1-\widehat p_s\). The model completes herald and route
+survival before the fresh basis draw. Detector losses included in
+\(r_j\) must admit the same basis- and outcome-independent model.
+With fair \(X/Y\), each labelled erasure has joint mass
+\((1-\widehat p_s)/2\).
+
+Take the signed outcome in the indicated spin sector and assign zero
+to erasures and the other sector. The two expectations per basis cell
+give \(M_{s,z}=X_{s,z}+iY_{s,z}=(p/2)\sqrt{r_0r_1}\,c_{s,z}\).
+The orientation is
+\[
+ J_s=-\Im(M_{s,-}\overline{M_{s,+}})
+     =Y_{s,+}X_{s,-}-X_{s,+}Y_{s,-}.
+\]
+If \(c_{s,z}=\lambda_s(4+3isz)/5\), the common phase cancels and
+\[
+ J_s=s\,\frac{1536}{15625}\,|\lambda_s|^2
+         \sqrt{\prod_{j,z}r_j}.
+\]
+The gain may differ between route assignments. The diagonal control
+has \(J_s=0\). The replay reproduces the ideal rows above and tests
+unequal losses with \((\widehat p_+,J_+)=(9/20,576/15625)\) and
+\((\widehat p_-,J_-)=(13/25,-192/15625)\).
+Either basis alone can be spin-even for both assignments under an
+unknown common phase. Record both quadratures in each assignment to
+verify each sign under this nuisance model.
+
+For a calibration bound, assume \(|\lambda_s|\ge\ell>0\) and
+\(|c_{s,z}-\lambda_s(4+3isz)/5|\le\varepsilon<3\ell/5\).
+After division by \(\lambda_s\), both real parts are positive and
+the imaginary parts have signs \(sz\). This gives \(sJ_s>0\) if all
+four arm survivals are positive. The union bound for the product of
+four numbers in \([0,1]\) gives
+\(\prod_{j,z}r_j\ge\max(0,4\widehat p_s/p-3)\).
+Thus \(\widehat p_s>12/25\) suffices when only total retention is known.
+At equality one arm can be absent. At \(\varepsilon=3\ell/5\) with
+\(\lambda_s=\ell=1\), both overlaps can equal \(4/5\) with full retention.
+Either boundary can give \(J_s=0\).
+
+Expanding the coherence product gives a signed lower bound
+\((24/25)|\lambda_s|^2-2|\lambda_s|\varepsilon-\varepsilon^2\) before
+multiplying by \((p/2)^2\sqrt{\prod_{j,z}r_j}\). For
+\(\widehat p_s\ge13/25\), \(\ell\ge4/5\), and \(\varepsilon\le1/10\),
+the product square root is at least \(1/2\) and the quadratic is
+increasing over the allowed gain magnitudes. These conditions give
+\(sJ_s\ge8888/390625\).
+
+A deterministic readout perturbation bound uses total variation
+\(d\) on each completed basis row. Each signed coordinate changes by
+at most \(h=2d\) since its score lies in \([-1,1]\).
+Expanding the two products in \(J_s\) bounds its change by
+\(h\sum_z(|X_{s,z}|+|Y_{s,z}|)+2h^2\), using the reference row
+moments. A strict bound below \(|J_s|\) preserves the sign.
+
+Outcome-dependent detection can fake both signs on the diagonal
+control. Keep only \(o=+1\) in \(X\) and only \(zo=s\) in \(Y\).
+Each basis retains \(8/25\) and gives the same two sector masses as the
+other basis, yet the completed laws give \(J_s=s\,32/625\). Signed
+analyzer handedness, detection timing and spin-dependent environmental
+overlap require independent calibration to attribute the sign to spin
+transport. The replay gives probabilities for the finite instrument model.
+
+### Relative gain calibration
+
+In a fixed assignment write \(m_{s,z}=(4+3isz)/5\) and
+\(c_{s,z}=m_{s,z}g_z\). Put \(K=(p/2)^2\sqrt{\prod_{j,z}r_{j,z}}\) and
+\(w=g_-\overline{g_+}\). Since
+\(m_{s,-}\overline{m_{s,+}}=(7-24is)/25\), the same completed determinant gives
+\[
+ sJ_s=K\bigl[(24/25)\Re w-s(7/25)\Im w\bigr].
+\]
+If \(|g_+|\ge\ell>0\) and \(|g_-/g_+-1|\le\delta<24/25\), then
+\[
+ sJ_s\ge K\ell^2(24/25-\delta).
+\]
+Indeed, \(w/|g_+|^2=g_-/g_+\), and the functional on the two real
+coordinates has unit normal \((24/25,-7s/25)\). Its minimum on the disk
+of radius \(\delta\) about \(1\) is \(24/25-\delta\). The same bound holds
+if \(|g_--g_+|\le\delta\max(|g_-|,|g_+|)\) with that maximum at least
+\(\ell\). Divide by the larger gain and conjugate the ratio when the
+larger gain is \(g_-\). Positive survival of all four arms gives a strict
+sign. In particular, total retention \(\widehat p_s>12/25\) suffices.
+
+The radius \(24/25\) is sharp even with all four survivals equal to one.
+For \(|g_+|=1\), set \(g_-/g_+=1-t(24-7is)/25\). This ratio has modulus
+at most one for \(0\le t\le1\), and \(sJ_s/K=24/25-t\). At \(t=24/25\)
+the ratio is \((49+168is)/625\), with modulus \(7/25\). The sign reverses
+for \(24/25<t\le1\).
+
+For \(\widehat p_s\ge13/25\), the survival product is at least \(1/4\)
+and \(K\ge32/625\). With \(|g_+-1|\le1/10\) and \(\delta\le1/4\), this
+gives \(sJ_s\ge11502/390625\). If the gains are nominal and the calibration
+also allows \(|c_{s,z}-m_{s,z}g_z|\le\varepsilon_z\), expand the coherence
+product and subtract
+\(K(|g_-|\varepsilon_++|g_+|\varepsilon_-+\varepsilon_-\varepsilon_+)\)
+from the nominal bound. A positive remaining margin certifies the sign.
+
+### Fixed-sample test of the calibrated \(Y\) projection
+
+Fix the ordered assignment \(s=+1\) and the cell with \(z=+1\) and
+\(B=Y\) before collecting the batch. Score \(T=o\) on a retained shot in
+this cell and \(T=0\) on every other paid attempt. Keep the trial ID,
+assignment, committed herald flags, return and basis records, the
+physical raw \(z,o\) where present, and the basis-labelled erasure
+otherwise. The fair basis draw follows herald and survival on every
+attempt, including empty returns.
+
+Let \(q=P(|T|=1)\) and \(\mu=E[T]\). The completed law and the fair draw
+give \(q=p(r_{0,+}+r_{1,+})/8\le4/25\) and
+\(\mu=(p/4)\sqrt{r_{0,+}r_{1,+}}\Im c_{+,+}\). The null is \(\mu\le0\),
+which includes the matched diagonal control. For the signal, independently
+certify \(|g_+-1|\le1/10\) and \(\widehat p_s\ge13/25\), or certify
+\(r_{0,+}r_{1,+}\ge1/4\) directly in place of the total retention bound.
+The product bound above implies this sector bound since the other sector's
+product is at most one. The absolute anchor gives
+\(\Im c_{+,+}\ge3/5-1/10=1/2\), hence \(\mu\ge1/25\).
+
+For \(a=9/8\), the ternary score has
+\(E[a^{\pm T}]=1+q/144\pm17\mu/144\). Thus the null upper bound for
+\(E[a^T]\) is \(901/900\) and the signal upper bound for \(E[a^{-T}]\)
+is \(3587/3600\). Independent stationary attempts suffice. The same
+calculation applies when the corresponding bounds hold conditional on
+every past record, by iterating conditional expectation. In that case
+the fresh draw and the survival and calibration premises also apply
+conditionally.
+
+Preregister \(N=3700\) paid attempts in this assignment and report a
+positive result when \(S_N=\sum_{i=1}^N T_i\ge74\). Markov's inequality
+bounds the false-positive and false-negative probabilities, respectively, by
+\[
+ (901/900)^{3700}(8/9)^{74}<9981/10^6,\qquad
+ (3587/3600)^{3700}(9/8)^{74}<9379/10^6.
+\]
+On the false-negative event \(S_N<74\), one has \(a^{-S_N}\ge a^{-74}\).
+Every herald failure, loss, \(X\) draw and other-spin outcome counts
+toward \(N\). Debit calibration and control attempts separately. For an
+independent calibration gate with failure probability at most \(\beta\),
+add \(\beta\) to the applicable bound on a false call and certify that the
+calibration applies to the active routes. A retention point estimate
+alone supplies no such certificate.
+
+The test detects the specified \(Y\) projection. For example, a common
+gain \(g_+=g_-=(4-3i)/5\) gives zero selected \(Y\) mean with a positive
+determinant. The determinant uses both quadratures and both spin sectors
+in each assignment. The causal schedule and the exact rational replay
+describe the finite model. A physical deployment still requires the
+joint source fidelity, causal herald and loss receipts, separate coherent
+modes at the crossing, signed analyzer and overlap calibration on the
+active gates, and measured data. Source marginals, matched flag
+probabilities and completed counts alone cannot establish those premises.
+The hosted run covers the merged baseline.
+[Baseline experiment #2740](https://github.com/the-omega-institute/trureturing-experiments/pull/2740) ·
+[Hosted CodeQL run for the #2740 merge](https://github.com/the-omega-institute/trureturing-experiments/actions/runs/48604409581)
+
 ### A schedule in two spatial dimensions
 
 In a local Minkowski chart, use light speed one. Let Alice be at
@@ -359,5 +534,5 @@ schedule specifies the finite protocol whose source preparation,
 edge lifts, coherence and readout a folded realization must supply.
 
 ~~~sh
-python3 -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
+python3 -I -B experiments/quantum-geometry/replay/folded-singlet-herald-transport.py
 ~~~
