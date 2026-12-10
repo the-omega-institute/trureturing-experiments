@@ -440,10 +440,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
- 280 & 54.4078\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 54.40777602\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.4078
+One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.40777602
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -910,7 +910,7 @@ whole closed interval. The exact minimum on the separated
 local-setting-only subclass follows by inclusion and nominal
 admissibility. The reported failure at 47.5300 ppm is for the fixed
 controller. The full-law minimum remains open between 47.529815
-and 54.4078 ppm.
+and 54.40777602 ppm.
 
 Use the full nominal Bellman capture produced by the 278-shot
 command above and the controller capture from the `--r68-279 237649 237650`
@@ -921,3 +921,74 @@ fractions.
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-full-law-audit.py "$full" "$policy"
 ~~~
+
+
+## Independent local product readout at 54.40777602 ppm
+
+In the same fixed-fixture, 25-setting experiment, require the conditional
+classical readout kernel to factor over the wings with hidden independent
+local draws. Each wing uses only its own setting and nominal port. For
+all fixtures, settings and accessible pasts, the joint recorded row
+averaged over these draws must be within raw TV \(e\) of its nominal row.
+The risk convention is worst-fixture unconditional error strictly below
+\(1/20\) under every admissible law. The following certificate excludes
+all hard budgets at most 279 at \(e=2720388801/50000000000000\).
+
+Let \(k_i=2\) for Alice setting 4 and \(k_i=1\) otherwise. Alice
+uses \((1-r_i)I+r_iU_5\), where \(r_i=125e/(4k_i)\) and \(U_5\)
+is uniform redraw. Bob keeps his nominal port. The coins are fresh,
+private and independent of the fixture, the past and Bob. The nominal
+marginals are uniform, so an active row becomes
+\((1-r_i)P+r_iU_{25}\), and its TV is exactly \(e\). Idle rows stay
+uniform. For an active row with \(k=k_i\) rectangles, group fine labels
+by agreement, disagreement and neutral relative to the fixed fixture.
+Their masses are \(q_k=(14k/125-e,6k/125+e,1-4k/25)\).
+
+Use the 56 ppm reference with strict prior error lower bound
+\(R_0=12503851340667061/250000000000000000\). Erase each active
+reference label into a uniformly drawn neutral label with probability
+\(\lambda_1=s/(4/25)\) or \(\lambda_2=(17s/21)/(8/25)\), where
+\(s=346853/10^{12}\). This postprocessing depends only on the selected
+setting and recorded label. Any controller on the erased reference
+can be simulated causally on the original reference using exactly the
+same paid copies, so its error is strictly above \(R_0\). Write
+\(p_k=((1-\lambda_k)(14k/125-d),(1-\lambda_k)(6k/125+d),
+1-4k/25+\lambda_k4k/25)\), where \(d=56/10^6\).
+
+The ratios on fine labels are constant within these groups. For the
+call function \(C(q,p;t)=\sum_g(p_g-tq_g)_+\), the two neutral
+ratios agree at \(n=1+s/(21/25)\) and
+\(C(q_2,p_2;n)-C(q_1,p_1;n)=s/4800\). Set
+\(p_* = p_1+(-s/4800,s/4800,0)\). The replay checks that the
+call function for \((q_1,p_*)\) dominates both active laws and the
+idle point mass at every likelihood-ratio breakpoint. Affinity between
+breakpoints and the common tails prove convex-order domination.
+
+Fix the fixture and the controller seed. Conditional on any raw
+history, the same causal controller selects the same action in the
+two experiments. The likelihood multiplies by a conditionally dominated
+one-step factor. Convexity of \(x\mapsto\mathbb E[f(xW)]\) for a
+nonnegative independent comparator factor \(W\) and convex \(f\)
+iterates the domination through 279 paid shots. Pad an early stop
+with idle shots and keep its decision. Averaging over the seed and
+uniform fixture prior gives the same comparison for randomized
+controllers. With cutoff \(u\) at count triple \((36,24,219)\),
+write \(T\) for the strict upper likelihood-ratio tail of the iid
+comparator product. The error event \(E\) satisfies
+\(P_{\rm erased}(E)\le u Q(E)+P_*^{279}(T)-uQ_1^{279}(T)\).
+The exact trinomial sum has 24583 strict triples out of 39340 and a
+single tie. The margin
+\((R_0-P_*^{279}(T))/u+Q_1^{279}(T)-1/20\) is strictly between
+\(105591/10^{18}\) and \(105592/10^{18}\). Thus worst-fixture
+error exceeds \(1/20+105591/10^{18}\). At 54.40777600 ppm, the same
+transfer's margin lies in \((-87857,-87856)/10^{18}\).
+
+The arbitrary conditional joint-TV upper bound at 104.49 ppm and the
+279-copy certificate through 47.529815 ppm apply by class inclusion.
+The identity readout supplies the nominal 278-copy exclusion. Radius
+nesting therefore gives minimum 279 on \([0,47.529815]\) ppm and
+minimum 280 on \([54.40777602,104.49]\) ppm, also for the broader
+local-setting and arbitrary joint-TV models. The intermediate interval
+has minimum either 279 or 280. The product readout increases each
+live disagreeing cell by \(e/(2k)\), so the neutral-reset guarantee
+through 132.2211 ppm applies to its own restricted class only.
