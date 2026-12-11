@@ -6,6 +6,7 @@ Run the replay from the repository root with Python 3.11 or later.
 
 ~~~sh
 python3 experiments/quantum-geometry/octant-gaussian-descent/replay.py
+python3 experiments/quantum-geometry/octant-gaussian-descent/chabauty.py
 ~~~
 
 ## Gaussian factors
@@ -45,3 +46,16 @@ At each local prime, a square class is determined by valuation parity and the un
 | \(3-2i\) | 4 | 8 |
 
 Thus \(|E(K)/2E(K)|\le8\). The two good reductions at 17 have orders 20 and 12, so prime-to-17 torsion has order dividing 4. The good reduction at 61 has order 60 and excludes 17-primary torsion. The three rational two-torsion points and the point at infinity account for all torsion. Exact doubling gives \(2P_0=(-7-48i,8+63i)\), so \(P_0\) has infinite order. This proves rank one. The subsequent Chabauty computation studies the rational values of \(\lambda\) on the indicated coset. [Chabauty argument and acceptance record](https://github.com/the-omega-institute/trureturing-books/issues/9447)
+
+
+## Chabauty at 61
+
+Write \(P_0=kG+\tau_0\) for a generator \(G\) of the free quotient and a two-torsion point \(\tau_0\). A nonsquare Kummer coordinate for every torsion translate shows that \(k\) is odd. At the two reductions at \(17\), the order of the reduction of \(P_0\) is divisible by \(3\) and \(5\), respectively. At the inert prime \(151\), the curve has \(22692=61\cdot372\) points and \(372P_0\) has nonzero reduction. These reduction tests show \(k\) is coprime to \(2,3,5,61\).
+
+For \(P\in P_0+2E(K)\), one has \(kP=nP_0\) for an odd integer \(n\). Each of the two reductions at \(61\) has order \(60\), and the reduction of \(P_0\) has order \(30\). Hence the reduction of \(P\) is \(aP_0\) at both places, where \(a\equiv n/k\pmod{30}\). A rational \(\lambda(P)\) gives the same projective residue at both places. The replay tests all 30 residues and gets \(a\equiv\pm1\). Since \(\lambda\) depends only on \(X\), replace \(P\) by \(-P\) if necessary to work in the disk of \(P_0\).
+
+Let \(Q=30P_0\). Then \(k(P-P_0)\) is an integer multiple of \(Q\), so \(P=P_0+tQ\) in both formal groups for the same \(t\in\mathbb Z_{61}\). Denote the two embeddings at \(61\) by \(\sigma,\bar\sigma\). The difference
+\[
+\theta(t)=\sigma\bigl(\lambda(P_0+tQ)\bigr)-\bar\sigma\bigl(\lambda(P_0+tQ)\bigr)
+\]
+vanishes at \(t=0\). The formal logarithm of \(Q\) is divisible by \(61\) at both embeddings. The function \(\lambda\) is regular on the disk of \(P_0\), where \(X\) is a unit. Its derivatives along the integral invariant vector field remain integral there. Thus the coefficient of \(t^j\) in \(\theta\) has valuation at least \(j-v_{61}(j!)\), which is at least \(2\) for \(j\ge2\). Exact arithmetic gives \(\operatorname{Im}\lambda(31P_0)\equiv61\cdot14\pmod{61^2}\). The linear coefficient is congruent to \(\theta(1)\pmod{61^2}\) and has valuation exactly \(1\). Strassmann's theorem gives at most one zero in \(\mathbb Z_{61}\), which is \(0\). This leaves \(P=\pm P_0\) and \(\lambda=1\). [Chabauty derivation](https://github.com/the-omega-institute/trureturing-books/issues/9447) · [Strassmann's theorem, Lombardo, Theorem 1.6](https://arxiv.org/abs/2208.03830)
