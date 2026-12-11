@@ -3981,6 +3981,67 @@ two child streams, and the final composition, in that order. The final
 composition has SHA-256
 `68bb204b6d5a1f33bdd3160d297d41d9505c321e09c35353e96761c1c4a474b7`.
 
+### Strict width \(1/10289\)
+
+Let \(m_*\) minimize the largest weighted deviation from the projective
+center \(1/25\) over real symmetric trace-one states on
+\(\mathbb R^5\otimes\mathbb R^5\) with \(\rho\succeq0\),
+\(\rho^\Gamma\succeq0\), and \(\operatorname{tr}(\rho^2)\ge49/625\).
+Here \(\Gamma\) is Bob partial transpose. Keep the same 400 projectors
+and traded mask, with weight 1 on the 48 wide ports and 2 on the 352
+narrow ports. The closed projective half-widths excluded below are
+\(1/10289,1/20578\). Dividing the projectors by 16 gives normalized POVM
+center \(1/400\) and half-widths \(1/164624,1/329248\).
+
+Write \(25\rho=I+V+X\) with Bob-even \(V\) and Bob-odd \(X\).
+The readings see only \(V\). With \(F_0=\|V\|_F^2\) and \(M=25m\),
+the inherited frame cap is \(0\le F_0/M^2\le123\). At a fixed width,
+recompute the projected \([h,d]\times[0,1]\) geometry on each closed
+\(F_0/M^2\) strip. Start with the inherited physical response through
+depth 17. On its unresolved cells use the signed-wing and coupled
+parity and weak-marginal reserve from the \(1/10290\) replay, with
+further closed alternating midpoint splits where needed. Each terminal
+cell has a strict trace or moment exclusion. Replay each strip to
+verify the closed partition, including both sides of shared faces.
+
+The following regions use the coordinate at their respective replay
+widths. All retained strips have zero unresolved cells.
+
+| Projective width | Closed range for \(F_0/M^2\) | Strips | Excluded cells |
+| --- | --- | ---: | ---: |
+| \(1/10280\) | \([0,237/2]\) | 41 | 1360 |
+| \(1/10289\) | \([473/4,957/8]\) | 8 | 784 |
+| \(1/10289\) | \([957/8,479/4]\) | 2 | 159 |
+| \(1/10289\) | \([479/4,241/2]\) | 3 | 167 |
+| \(1/10289\) | \([241/2,123]\) | 10 | 194 |
+
+The \(1/10289\) box lies inside the \(1/10280\) box. Writing
+\(m=1/10289\) and \(m_0=1/10280\), the same state has
+\(F_0/(25m_0)^2=(m/m_0)^2F_0/(25m)^2\). The first row therefore covers
+through \((237/2)(10289/10280)^2=25089654477/211356800>473/4\)
+in the target coordinate. The five regions cover \([0,123]\).
+The 64 strips and 2,664 excluded terminal cells count each replay
+separately in the overlap.
+
+The feasible purity-floor set is compact and contains the earlier
+exact-purity PPT witness. The weighted maximum of the finitely many
+absolute readings is continuous, so exclusion of the closed box
+proves \(m_*>1/10289\). Radial mixing toward \(I/25\) preserves PPT,
+takes any state at the floor to exact purity, and weakly decreases
+every deviation. The minima at the floor and at exact purity
+\(49/625\) coincide. The increase over \(1/10290\) is
+\(1/105873810\).
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10289
+~~~
+
+The complete standard output has SHA-256
+`0d229b6850e205abd6b36eeab08353a4e8606b24a028b7e8c696c79c9775087d`.
+It reproduces the R157 whole-cover JSON. The region labels retain
+the names of the original audits for comparison. The replay
+recomputes all five regions from the registered code and strip endpoints.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
