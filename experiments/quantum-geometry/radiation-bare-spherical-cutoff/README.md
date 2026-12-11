@@ -453,3 +453,8 @@ The [joint weak-charge borderline](oblique-borderline.md) gives the sharp
 divergence criterion for the oblique balance and the mixed limit at a
 positive finite Hankel argument. Its exact arithmetic replay is
 oblique-borderline-check.py.
+
+The [compact finite-Hankel remainder](oblique-compact-remainder.md)
+bounds the error on compact affine-label intervals inside the exact
+finite-cutoff domain. The arithmetic replay checks the exponents and
+dependence on the charge-radius product.
