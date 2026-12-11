@@ -1,0 +1,12 @@
+{
+  "scope": "comparison after both independent calculations sealed",
+  "checks": 161,
+  "program_sha256": "44e46a17acc1a8088ad1678697425542b178b241aca7ac254ee75d1266853de8",
+  "producer_sha256": "a1ee3ba339b29d991eaa9dcecb1eaf0bdbdcfd3bac6faee8dd74fdb2978a2a00",
+  "reviewer_sha256": "15f42558d2b5b9faedfef8acf2f1dd4a2306b4481c595b5ceb341b1ea90baa2f",
+  "same_Codex_family": true,
+  "shared_Arb": true,
+  "shared_scalar_primitives": true,
+  "complete_u1_evaluation_still_unresolved": true,
+  "Lean_acceptance_claimed": false
+}
