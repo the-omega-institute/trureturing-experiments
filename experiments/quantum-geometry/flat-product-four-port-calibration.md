@@ -3717,6 +3717,31 @@ python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibrat
 python3 -IB -c 'from hashlib import sha256; from pathlib import Path; assert sha256(Path("ppt-10315.out").read_bytes()).hexdigest() == "c16ef5fb20e4cb0ca5dda675a7631592249d1f89a21e4cbd4ca5fd0694729ae0"'
 ~~~
 
+
+### Strict width \(1/10314\)
+
+The same selected-column Gram and product-overlap bounds exclude the
+closed width \(1/10314\) for the registered real trace-one \(5\otimes5\)
+PPT model at purity at least \(49/625\). The radial mixing and compactness
+argument above applies at exact purity as well. The upper witness
+\(w_{116}\) still gives the same upper endpoint, so
+\(1/10314 < m_* < w_{116}\).
+
+The closed projective half-widths are \(1/10314\) and \(1/20628\).
+The normalized POVM half-widths are \(1/165024\) and \(1/330048\).
+The increase over the previous strict lower bound is \(1/106388910\).
+
+The replay recomputes all 58 strips with \(M=25/10314\). It verifies
+1,176 closed leaves, including 260 wing-trace exclusions and 916 moment
+exclusions. The deepest leaf has depth 15. The least positive margin
+among the checked geometric comparisons lies in
+\([983904,983905)/10^{12}\). The replay checks the exact cover digest
+against the independently reproduced rational certificate.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10314
+~~~
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper

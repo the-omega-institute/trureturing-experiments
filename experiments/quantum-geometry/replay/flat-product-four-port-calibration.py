@@ -3480,7 +3480,13 @@ def _check_product_overlap_cover(width, strips, depth_limit):
         frontier_count=len(frontier),
         frontier_sha256=sha256(dumps(frontier,default=str,separators=(",",":")).encode()).hexdigest(),
     )
-    if width == Q(1,10315):
+    if width == Q(1,10314):
+        leaves, moment, splits, split_frontier = 1176, 916, 1118, 41
+        least_margin = "[983904,983905)/10^12"
+        increment = Q(1,106388910)
+        half_widths = (Q(1,20628),Q(1,165024),Q(1,330048))
+        certificate_sha256 = "dc7c15bc4ccb2f2498c11d3aa3904e501819aebe113671fd0e76847f55459934"
+    elif width == Q(1,10315):
         leaves, moment, splits, split_frontier = 1166, 906, 1108, 38
         least_margin = "[322611,322612)/10^12"
         increment = Q(1,106409540)
@@ -3510,7 +3516,7 @@ def _check_product_overlap_cover(width, strips, depth_limit):
 def check_common_trace_traded_width(mask, denominator=10329):
     """Exclude the chosen closed endpoint in the registered real fixed-mask model."""
     mode = {
-        10315: "physical", 10316: "physical",
+        10314: "physical", 10315: "physical", 10316: "physical",
         10317: "physical", 10318: "physical", 10319: "physical", 10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
         10327: "contraction",
         10328: "mixed", 10329: "rect",
@@ -3529,7 +3535,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
     strips = tuple(pairwise(endpoints))
     assert endpoints[0] == 0 and endpoints[-1] == 123
     assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
-    if denominator in (10315,10316):
+    if denominator in (10314,10315,10316):
         _check_product_overlap_cover(width,strips,depth_limit)
         print(f"PASS m_* > {width} for the fixed traded mask.")
         print("Normalized POVM half-widths excluded", width/16, width/32)
@@ -3742,7 +3748,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    if argv[1:] in (["--ppt-10315"], ["--ppt-10316"], ["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
+    if argv[1:] in (["--ppt-10314"], ["--ppt-10315"], ["--ppt-10316"], ["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
                     ["--ppt-10326"], ["--ppt-10327"], ["--ppt-10328"], ["--ppt-10329"]):
         denominator = int(argv[1].removeprefix("--ppt-"))
         traded = check_traded_masked_threshold()
