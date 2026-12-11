@@ -267,7 +267,12 @@ def main():
                       help="transfer closed tag 34466 after tag 52768")
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903",
                       action="store_true", dest="physical_tag903",
-                      help="also exclude the whole closed tag903 cell")
+                      help="exclude the whole closed tag903 cell after tag34466")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143",
+                      action="store_true", dest="tag903_then_parent143",
+                      help="exclude closed tag903, then the six closed parent 143 leaves")
+    parser.add_argument("--parent143-fixed-rayleigh", action="store_true",
+                        help="transfer six closed parent 143 leaves on the selected R148 batch branch")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -285,10 +290,15 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    tag903 = args.physical_tag903
+    tag903 = args.physical_tag903 or args.tag903_then_parent143
+    if tag903 and args.parent143_fixed_rayleigh:
+        parser.error("--parent143-fixed-rayleigh is for the legacy branch. "
+                     "Select the explicit --r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143 mode.")
     tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466 or tag903
     tag52768 = args.r148_closed_batch_plus_tag52768 or tag34466
     closed_batch = args.r148_closed_batch or tag52768
+    if args.parent143_fixed_rayleigh and not closed_batch:
+        parser.error("--parent143-fixed-rayleigh requires a --r148-closed-batch mode")
     tag53420 = args.upper_covariance_tag53420 or closed_batch
     tag49179 = args.upper_covariance_tag49179 or tag53420
     tag558 = args.upper_rayleigh_tag558 or tag49179
@@ -355,7 +365,10 @@ def main():
                             upper_covariance_tag53420=tag53420,
                             r148_closed_batch=closed_batch,
                             upper_covariance_tag52768=tag52768,
-                            lower_covariance_tag34466=tag34466, physical_tag903=tag903)
+                            lower_covariance_tag34466=tag34466,
+                            parent143_fixed_rayleigh=args.parent143_fixed_rayleigh,
+                            physical_tag903=tag903,
+                            tag903_then_parent143=args.tag903_then_parent143)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

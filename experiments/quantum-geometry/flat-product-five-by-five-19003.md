@@ -596,6 +596,16 @@ closed rational bands have a strict floor-minus-cap margin greater than
 The partition has 177,811 excluded leaves and 33,880 remaining closed
 leaves, beginning at tag 559. The global inclusive threshold remains open.
 
+## Fixed Rayleigh exclusion in R115 parent 143
+
+The opt-in `--parent143-fixed-rayleigh` flag transfers the six closed tags
+559, 560, 561, 908, 909 and 1180, with empty suffixes. The certificate uses
+the physical leading-five covariance of the collision pair. Its uniform
+Rayleigh bound contradicts the ambient upper compression throughout the
+closed coordinate hull. The retained count is 33,876 after the 357-cell
+stage, 33,875 through tag 52768, and 33,874 through tag 34466. See the
+[parent 143 proof](replay/flat-product-five-by-five-19003/upper-rayleigh-parent143-proof.md).
+
 ## Closed tag 903 after tag 34466
 
 Use the mode `--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903`
@@ -612,3 +622,18 @@ the actual spectral ceiling. The exclusion includes the face
 
 The partition has 177,812 exclusions and 33,879 residual leaves,
 beginning at tag 559. The global inclusive threshold remains open.
+
+## Closed tag 903 followed by the six closed parent 143 cells
+
+Use the explicit mode
+`--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143`
+with the same pinned input bundles and scratch options. It checks the
+closed tag 903 transfer first on the tag 34466 partition. It then checks the
+six parent 143 leaves on that exact tag 903 partition. The six-cell hull
+is closed-disjoint from the tag 903 and tag 902 cells. The two certificates
+use their respective original physical premises and cutoff.
+
+The sequential partition has 177,818 excluded leaves and 33,873 remaining
+closed leaves. Its first surviving ordered tag is 562 with the empty
+suffix, and tag 902 remains in the partition. The global inclusive
+threshold remains open.

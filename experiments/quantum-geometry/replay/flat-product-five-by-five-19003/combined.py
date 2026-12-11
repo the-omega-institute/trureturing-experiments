@@ -82,8 +82,12 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_rayleigh_tag558=False, upper_covariance_tag49179=False,
                     upper_covariance_tag53420=False, r148_closed_batch=False,
                     upper_covariance_tag52768=False, lower_covariance_tag34466=False,
-                    physical_tag903=False):
+                    parent143_fixed_rayleigh=False, physical_tag903=False,
+                    tag903_then_parent143=False):
+    assert not tag903_then_parent143 or physical_tag903
+    assert not (physical_tag903 and parent143_fixed_rayleigh)
     assert not physical_tag903 or lower_covariance_tag34466
+    assert not parent143_fixed_rayleigh or r148_closed_batch
     assert not lower_covariance_tag34466 or upper_covariance_tag52768
     assert not upper_covariance_tag52768 or r148_closed_batch
     assert not r148_closed_batch or upper_covariance_tag53420
@@ -239,4 +243,9 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
     if physical_tag903:
         extend = runpy.run_path(str(HERE / "physical-tag903.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if parent143_fixed_rayleigh or tag903_then_parent143:
+        extend = runpy.run_path(str(HERE / "upper-rayleigh-parent143.py"))["extend"]
+        decode = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
+                        decode_address=decode, after_tag903=tag903_then_parent143)
     return report
