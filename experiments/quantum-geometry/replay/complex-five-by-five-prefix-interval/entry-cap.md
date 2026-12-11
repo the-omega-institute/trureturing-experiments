@@ -158,4 +158,4 @@ The cap bounds each coordinate diagonal of the original Gram by one. PSD bounds 
 
 ## Exact replay
 
-Run `python3 -IBS entry_cap.py` from this directory. The standard-library replay checks the cube vertices, Haar quadrature, Chern polynomial, comparison bounds, and exact minima of both branches. It prints the positive surplus for the full admitted interval. The [earlier interval and witness](README.md) give the complex Gram setup and a separate exact replay of the attaining lower witness.
+Run `python3 -IBS entry_cap.py` from this directory. The standard-library replay checks the cube vertices, Haar quadrature, comparison bounds, and exact minima of both branches. It prints the positive surplus for the full admitted interval. The [earlier interval and witness](README.md) give the complex Gram setup and a separate replay that checks the Chern polynomial and the attaining lower witness.
