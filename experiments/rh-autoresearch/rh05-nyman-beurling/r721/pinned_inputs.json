@@ -1,0 +1,77 @@
+{
+  "read_only_trureturing_commit": "dab5a8b96c2712e3499d3085d045717f7741f553",
+  "dependencies": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r654/refined_source.json": "9854b6aa88dda93f246607261ddb18b31a7b8bbea2480f8d5ead924afa844f38",
+    "r696/refined_source.json": "32a082d750023cbbe68969dafd889afdeb5eb544c62ae4901c9532897b1da897",
+    "r563/denominator_discrepancy.py": "066ec51ab73c8fae35abde73fe9abb2fe213853f03e2591a0067c29fb7c833cc",
+    "r630/recover_carrier.py": "ad2e8bb0a6e5bf3ed2a1d6fb61bf64aa9b488e4f1be04e9bcbb3e4ed9bdc4e2f",
+    "r501/flattened_laplace.py": "d539f2e0abcd500c2537e288009b12628cb1ee811e7ff148661193b8e9dcb3d4",
+    "r501/review/scalar_flatten.py": "4dce089bb68902aa495d32dfac032d80d5dd3efc887f8e9a2010f626a64c52e5",
+    "r718/signed_left_laplace.json": "702fe75a578f92f98fde067cc76d8d25637ae447dbe5426a4f037cefbbf3001f",
+    "r719/signed_cutoff_tail.json": "28667e7dc35d5633cea390d8f5f03288a81a726f6c42b8f1f5d25d42dbba38ed",
+    "r720/signed_cutoff_tail.json": "cc2b8e2c3cace0e46d86e12cade0ab58f30338b7605e393acee5073095a4a488",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98"
+  },
+  "independent_reviewer_dependencies": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r654/refined_source.json": "9854b6aa88dda93f246607261ddb18b31a7b8bbea2480f8d5ead924afa844f38",
+    "r696/refined_source.json": "32a082d750023cbbe68969dafd889afdeb5eb544c62ae4901c9532897b1da897",
+    "r501/review/scalar_flatten.py": "4dce089bb68902aa495d32dfac032d80d5dd3efc887f8e9a2010f626a64c52e5",
+    "r718/review/signed_tail_review.json": "0a0648fecb8a1256f109dca79d7958fa79a5ff394390c80cae561b524a0e410f",
+    "r719/review/cutoff_review.json": "d63ff52b155eae10a1d5c6753e047131c4d1b8b1e2ce5e718c89e2e1cf728321",
+    "r720/review/cutoff_review.json": "d717991e7cbd4d63f2e5fec028e4c5acf9ae76f6e10fc7c70bba8ddf3ebd00a1",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98"
+  },
+  "programs": {
+    "signed_cutoff_tail.py": "48063fdee6133bd6b9fce5de4fb0d6e4275c59842d97e28bebb4be62863abe10",
+    "review/cutoff_review.py": "66ab0c5e64beb3ef092042296769a28d73bc5a233cad161d88939ec1493d1d11",
+    "review/compare_cutoff.py": "89034227c99099d1ce3953c3a59b44a129a57d3331650db68ec29e8d10355bb3"
+  },
+  "verification": {
+    "python": "3.12.13",
+    "python_flint": "0.8.0",
+    "producer_exit": 0,
+    "reviewer_exit": 0,
+    "comparison_exit": 0,
+    "producer_checks": 282,
+    "reviewer_checks": 1275,
+    "comparison_checks": 176,
+    "total_overlapping_supporting_checks": 1733,
+    "Lean_acceptance_claimed": false,
+    "same_Codex_family": true,
+    "shared_Arb": true,
+    "shared_scalar_primitives": true
+  },
+  "oracle_reasoning": {
+    "request_sha256": "a6c14cb4debffe0216ac12f656618b97e38663fffb235974f91f5c05d9591fd1",
+    "carrier_exit": 0,
+    "status": "COMPLETE",
+    "reason_code": "COMPLETE",
+    "pool": "chrono-chatgpt-pro-pool",
+    "task_id": "3b2a3cbf-1ea7-4a86-bfe3-8a80f08e3378",
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "used_as_validation": false,
+    "rejected_integral_endpoint_suggestion": {
+      "wrong_next_node_integral_is_less_than_first_envelope_atom": true,
+      "production_affected": false,
+      "regression": "review/comparison.json#rejected_shifted_integral"
+    }
+  },
+  "read_only_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "closing_shared_dev_commit_observed": "3c0eb75954dc2c24892b29257643a1d595121b61",
+  "all_four_read_source_hashes_match_fixed_input_commit": true
+}

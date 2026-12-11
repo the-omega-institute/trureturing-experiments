@@ -1,0 +1,22 @@
+{
+  "scope": "comparison after both independent calculations sealed",
+  "checks": 176,
+  "program_sha256": "89034227c99099d1ce3953c3a59b44a129a57d3331650db68ec29e8d10355bb3",
+  "producer_sha256": "48063fdee6133bd6b9fce5de4fb0d6e4275c59842d97e28bebb4be62863abe10",
+  "reviewer_sha256": "66ab0c5e64beb3ef092042296769a28d73bc5a233cad161d88939ec1493d1d11",
+  "same_Codex_family": true,
+  "shared_Arb": true,
+  "shared_scalar_primitives": true,
+  "conditional_u1_evaluation_strictly_negative": true,
+  "whole_region_excluded": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "rejected_shifted_integral": {
+    "dimensionless_x": "[133.638388306423787648264304047921330097772169631039749396672147776379225012727340075321786 +/- 4.30e-88]",
+    "wrong_cap_over_first_atom": "[0.683613431402025595263741841186270144729480131073024515413664006215673381592679018266167111 +/- 3.31e-91]",
+    "wrong_shifted_integral": "[1.78279432037419309797886600966101722248940916595379963256787036014911538820887779612638407e-313 +/- 6.40e-404]",
+    "first_positive_envelope_atom": "[2.60789832159653870646626350629575695605276178952272934830896835274259298481668628514977610e-313 +/- 1.84e-403]",
+    "rejected": true,
+    "production_affected": false
+  }
+}
