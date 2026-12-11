@@ -1893,6 +1893,12 @@ def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
     check_stronger_joint_traded_trace(stronger_goal, slope)
     print(f"PASS m_* > {stronger_goal} by the parity and Schur-complement reserves.")
     print("Normalized POVM half-widths excluded", stronger_goal/16, stronger_goal/32)
+    projected_goal = Q(1, 10496)
+    assert projected_goal - stronger_goal == Q(33, 110512384) > 0
+    assert projected_goal**2 < ray_upper_squared
+    check_stronger_joint_traded_trace(projected_goal, slope, projected_parity=True)
+    print(f"PASS m_* > {projected_goal} by projected parity and the two-wing trace.")
+    print("Normalized POVM half-widths excluded", projected_goal/16, projected_goal/32)
 
 
 def lower_root(value):
@@ -1997,12 +2003,37 @@ def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
     return not unresolved
 
 
-def check_stronger_joint_traded_trace(width, slope):
+def projected_joint_traded_parity(z, weight, left, right, p_lo, k_lo,
+                                  leakage_lo, leakage_hi, baseline):
+    # Partial transpose sends the strong-wing/interior cross term into
+    # the strong wing's kernel. The leakage through T has a two-column cap.
+    disjoint = baseline + z**2*(
+        k_lo**2*p_lo
+        + 2*(weight-1)*(1-right)*max(0, leakage_lo-2*right)
+    )
+
+    # The wing trace bounds k^2 + j, where j is the leakage through T.
+    # Young's inequality bounds the cancellation by a concave quadratic in j.
+    a = weight*lower_root(1-right)
+    young_scale = Q(7, 10)
+    assert a >= upper_root(1-left) and a > young_scale and a**2 >= k_lo**2
+    quadratic = a/young_scale - 1
+    k_square_plus_leakage = (2-p_lo+leakage_hi)/2
+    linear = a*young_scale + quadratic*k_square_plus_leakage - k_lo**2
+    j = min(leakage_hi, 2*right, max(0, linear/(2*quadratic)))
+    coupled = z**2*((a**2-k_lo**2)*leakage_lo + k_lo**2*p_lo
+                     - j*(linear-quadratic*j))
+    return max(disjoint, coupled)
+
+
+def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
     weight = Q(13, 5)
     E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(width, slope)
     k0 = r - w
     n, squared_frob, T = joint_rectangle_wing_frame(E, weight)
     print(f"Endpoint {width} rectangle weight {weight} with parity and refined deficit reserves")
+    if projected_parity:
+        print("Using the projected parity and two-wing trace reserves")
     print("PASS rectangle and wing guards; h", traded_interval(h), "d", traded_interval(d),
           "leakage coefficient", traded_interval(gain))
 
@@ -2033,7 +2064,13 @@ def check_stronger_joint_traded_trace(width, slope):
         full_norm_cap = (squared_frob + 8*weight**2*z*(1-left)
                          + z*(L_lo + weight*(weight-1)*LR_hi) - (n+L_lo)**2/25)
         # Bob transpose exchanges the rectangle-interior and cross-wing blocks.
-        parity = 2*z**2*(weight-1)**2*(1-right)*v_lo**2*W2_lo
+        leakage_lo = 2*v_lo**2*W2_lo
+        parity = z**2*(weight-1)**2*(1-right)*leakage_lo
+        if projected_parity:
+            leakage_hi = 2*v_hi**2*W2_hi
+            parity = projected_joint_traded_parity(
+                z, weight, left, right, p_lo, k_lo, leakage_lo, leakage_hi, parity
+            )
         rectangle_coeff = z*weight**2*(1-right)
         # The Schur complement bounds the mixed block square by z*right times the wing deficit.
         old_wing_coeff = z*k_lo**2

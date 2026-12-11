@@ -1938,6 +1938,96 @@ python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibrati
 
 The diagonal state with entries \(4/125\) except for one increment by \(1/5\) establishes nonemptiness at purity \(49/625\). The verifier checks its trace and purity exactly. The trace-one PPT family at or above that purity is compact, and width is continuous. Thus exclusion of the closed width box gives a strict lower endpoint for the attained minimum. Radial scaling toward \(I/25\) preserves PPT, scales all deviations linearly and scales purity excess quadratically, so the minimum agrees at exact purity. The analytic proof is classical and the finite verification uses integer and rational arithmetic.
 
+### Projected parity and the two-wing trace
+
+For one real symmetric trace-one PPT state shared by the same 400
+unconditional readings at purity at least \(49/625\), the attained
+projective half-width on the registered 48/352 mask satisfies
+\[
+ \frac1{10496}<m_*\le w_R<\frac{3542530827976824139109}{10^{24}},
+\]
+where \(w_R\) is the rational PPT witness width below. The gain over the
+preceding strict lower endpoint is \(33/110512384\). In the normalized
+POVM, the excluded wide and narrow half-widths are \(1/167936\) and
+\(1/335872\), about center \(1/400\).
+
+Set \(M=25/10496\) and use the preceding \(F,E,z,\alpha\), rectangle, and
+Schur-complement estimates with their guards recalculated at this width.
+In the stronger wing, let \(\lambda\) span the skew kernel and use the
+unit \(a\) from the product-vector estimate. Write
+\(T'=(a^\perp\cap A_0)\otimes W'_0\) and
+\(N_\lambda=A_0^\perp\otimes\mathbb R\lambda\). Put
+\[
+ e=2w^2,\qquad j=\|P_T Y P_{W_R}\|_F^2,\qquad
+ \gamma=\|P_{A_0\otimes\mathbb R\lambda}Y P_{W_R}\|_F^2,\qquad
+ g_2=\|P_{N_\lambda}YP_T\|_F^2 .
+\]
+The two row subspaces are orthogonal, so \(0\le\gamma\le e-j\).
+The rectangle compression and \(Y^2\preceq I\) give
+\((P_NYP_R)^\mathsf T(P_NYP_R)\preceq\delta P_R\). By Bob alternation,
+the entries counted by \(j\) are a signed rearrangement of a restriction
+of the two rectangle columns in \(a\otimes U_0\), giving \(j\le2\delta\).
+The preceding product-vector estimate gives \(g_2\ge p(\delta)-\gamma\).
+The \(T\) columns have orthogonal outputs into \(T',W_R,N_\lambda\).
+Their trace therefore gives
+\[
+ 2\ge L_T/z\ge2k^2+j+g_2,\qquad k^2+j\le(2-p(\delta)+e)/2.
+\]
+
+When Bob transpose sends the \(R,N\) block of \(G_c\) into \(W_L,W_R\),
+the rectangle quarter-turn sends the \(a\) rows to the \(a^\perp\) rows
+and permutes the \(U_0\) indices up to sign. The squared norms on \(T'\)
+and its complement in \(W_L\) are \(z^2(\alpha r)^2j\) and
+\(z^2(\alpha r)^2(e-j)\). The original \(W_L,W_R\) block comes from
+\(XP_TX\) and has norm \(zk\sqrt j\) supported on \(T'\). The reverse
+triangle inequality on \(T'\), with the four block orientations
+counted as above, gives \(z^2[(\alpha r)^2(e-j)+(\alpha r-k)^2j]\).
+The separate \(T',N_\lambda\) block of \(XP_TX\) has squared norm
+\(z^2k^2g_2\). Its transpose under \(\Gamma\) pairs it with the block from
+\((a^\perp\cap A_0)\otimes\mathbb R\lambda\) to \(A_0^\perp\otimes W'_0\).
+That block vanishes because the stronger wing skew form kills \(\lambda\)
+and the rectangle columns have zero wing output. These four orientations
+are disjoint from the first four, so they add \(z^2k^2g_2\) to the reserve.
+
+Use \(k\le r\), \(\alpha\ge1\), and \(\gamma\le e-j\) in the sum of the
+two contributions. It is bounded below by
+\[
+ z^2\big[(\alpha-1)^2 r^2 e+k^2p(\delta)
+              +2(\alpha-1)r^2\max(0,e-2\delta)\big].
+\]
+On a closed cell \([\ell,u]\times[v_-,v_+]\), evaluate this at the lower
+bounds \(1-u,k_-,p_-,e_-=2v_-^2W(\ell)^2\) for \(r^2,k,p,e\) and
+the upper bound \(u\) for \(\delta\).
+
+For a second bound, take \(a_*=\alpha\,\underline{\sqrt{1-u}}\),
+\(\kappa=7/10\), and \(e_+=2v_+^2W(u)^2\). The replay checks
+\(a_*\ge\overline{\sqrt{1-\ell}}\), \(a_*>\kappa\), and \(a_*^2\ge k_-^2\).
+Replacing \(\alpha r\) by \(a_*\) reduces the two squares. Since
+\(g_2\ge0\) and \(g_2\ge p-e+j\), the two contributions divided by
+\(z^2\) are together at least
+\[
+ (a_*^2-k_-^2)e+k_-^2p-j(2a_*k-k^2-k_-^2).
+\]
+With \(b=a_*/\kappa-1>0\) and \(K_*=(2-p_-+e_+)/2\), the square
+\((k-\kappa)^2\ge0\) and the wing trace bound give
+\(2a_*k-k^2\le a_*\kappa+b(K_*-j)\).
+Set \(c=a_*\kappa+bK_*-k_-^2\). The maximum of \(j(c-bj)\) on
+\(0\le j\le\min(e_+,2u)\) occurs at
+\(j_*=\min(e_+,2u,\max(0,c/(2b)))\). This yields the second cell bound
+\[
+ z^2\big[(a_*^2-k_-^2)e_-+k_-^2p_--j_*(c-bj_*)\big].
+\]
+
+The calibration driver takes the larger cell bound as its odd-norm
+reserve and runs the preceding trace updates on the same state.
+The rational cover closes 440 leaves at depth 27, with 12 wing trace
+cuts, 428 moment cuts and zero unresolved cells. The least positive
+moment margin lies in \([30595,30596)/10^{12}\).
+The depth-30 cover leaves a cell unresolved at \(1/10496\) with the
+projected reserve disabled, and at \(1/10495\) with it enabled. The
+optimum remains open. Compactness and radial scaling give the same
+attained minimum at exact purity as at or above the purity floor.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
