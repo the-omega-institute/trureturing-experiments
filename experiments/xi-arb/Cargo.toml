@@ -1,0 +1,17 @@
+[package]
+name = "trureturing-xi-arb"
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "_trureturing_xi_arb"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.26", features = ["extension-module", "abi3-py39"] }
+verus_builtin_macros = "=0.0.0-2026-11-22-0344"
+
+[build-dependencies]
+pyo3-build-config = "0.26"
