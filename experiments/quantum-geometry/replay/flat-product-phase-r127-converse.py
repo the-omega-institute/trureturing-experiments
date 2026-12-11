@@ -195,19 +195,41 @@ def evaluate(ppm, eta, t, lower, want_pass):
             'certificate_passes':want_pass,
             'row_audit':grouped_row_audit(radius,eta)}
 
-def rows_at(radius, audited_rows, nominal, kappa):
+def rows_at(radius, audited_rows, nominal, kappa, mix=MIX):
     output = []
     for changed, tv in audited_rows:
         assert sum(abs(a-b) for a,b in zip(changed,nominal))/2 == tv
         pre = tuple(p/(1-kappa) for p in changed[:-1]) + (nominal[-1],)
         standard = tuple(q+radius/OLD_PRE*(p-q) for p,q in zip(pre,nominal))
-        mixed = tuple((1-MIX)*a+MIX*b for a,b in zip(standard,changed))
+        mixed = tuple((1-mix)*a+mix*b for a,b in zip(standard,changed))
         assert all(min(row)>0 and sum(row)==1 for row in (pre,standard,mixed))
-        assert mixed[-1] == nominal[-1] + MIX*ETA
+        assert mixed[-1] == nominal[-1] + mix*ETA
         mixed_tv = sum(abs(a-b) for a,b in zip(mixed,nominal))/2
-        assert mixed_tv <= (1-MIX)*radius+MIX*tv <= radius
+        assert mixed_tv <= (1-mix)*radius+mix*tv <= radius
         output.append({'row':list(map(str,mixed)), 'tv':str(mixed_tv)})
     return {'ppm':str(radius*PPM), 'maximum_mixture_rows':output}
+
+def audit_grid_pair(before, at, margin, mix, before_test_mass, lower,
+                    audited_rows, nominal, kappa):
+    radius = F(at)/PPM
+    assert F(at)-F(before) == F(1, 10**15)
+    assert 0 < mix <= MIX and radius > OLD_PRE
+    charge = mix*(radius-OLD_PRE+ETA)
+    return dict(
+        exact_threshold_ppm=at,
+        exact_threshold_raw_radius=str(radius),
+        converse_risk_strictly_above=str(THRESHOLD+margin),
+        root_mixture_lambda=str(mix),
+        exact_joint_mix_coupling_bound=str(charge),
+        mixed_neutral_mass=str(nominal[-1]+mix*ETA),
+        mixed_neutral_mass_each_label=str((nominal[-1]+mix*ETA)/17),
+        root_rows=rows_at(radius, audited_rows, nominal, kappa, mix),
+        exact_comparisons=[
+            evaluate(before, F(0), before_test_mass, lower, False),
+            evaluate(at, F(0), THRESHOLD+margin+charge, lower, True),
+        ],
+    )
+
 
 def audit_subrow(lower):
     old_radius = OLD_PRE + ETA
@@ -230,7 +252,21 @@ def audit_subrow(lower):
         evaluate(LOWER, F(0), T, lower, False),
         evaluate(UPPER, F(0), T, lower, True),
     ]
+    fine_at = "52.369098335255740"
+    original_margin_before, original_margin_at = "52.369098335256971", "52.369098335256972"
+    assert F(LOWER) < F(fine_at) < F(original_margin_before) < F(original_margin_at) < F(UPPER)
+    original_margin_before_charge = MIX*(F(original_margin_before)/PPM-OLD_PRE+ETA)
+    assert 0 < original_margin_before_charge < MIX_ALLOWANCE
     return dict(
+        exact_grid_refinement={
+            "earliest_grid_bound": audit_grid_pair(
+                "52.369098335255739", fine_at, F(1, 10**21), F(1, 10**13),
+                THRESHOLD, lower, audited_rows, nominal, kappa),
+            "original_margin": audit_grid_pair(
+                original_margin_before, original_margin_at, MARGIN, MIX,
+                THRESHOLD+MARGIN+original_margin_before_charge,
+                lower, audited_rows, nominal, kappa),
+        },
         exact_threshold_ppm=UPPER,
         exact_threshold_raw_radius=str(upper_radius),
         converse_risk_strictly_above=str(THRESHOLD + MARGIN),

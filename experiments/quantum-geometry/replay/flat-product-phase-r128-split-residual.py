@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Exact continuation of the authenticated R127 anchors (Python 3.9+)."""
+"""Exact physical next-grid continuation of the R127 anchors (Python 3.9+)."""
 
 from fractions import Fraction as F
 from hashlib import sha256
-from itertools import product
+from itertools import permutations, product
 from argparse import ArgumentParser
 from pathlib import Path
 from runpy import run_path
@@ -22,13 +22,16 @@ ANCHOR_UPPER = F(54975535127, 2**40)
 NOMINAL_LOWER = F(4958642471569, GRID)
 NOMINAL_278 = F(2276575517214829069, 45515100937101770752)
 LIMIT = F(1, 20)
-INCUMBENT = 4923795709
-ENDPOINT = 4923797566
+NEXT_GRID = 4923797567
 MASS = F(6, 125)
 TIES = ((19, 10), (7, 20))
 PROB_DEN = lcm(125, ANCHOR.denominator, GRID)
 DUAL_DEN = 10**24
 DIAG_GRID = 10**20
+AXIS_SETTINGS = ((4, 0), (4, 0), (2, 3), (1, 2), (0, 1), (3, 4))
+ACTION_SETTINGS = ((4, 0), (2, 3), (1, 2), (0, 0), (0, 1), (3, 4))
+STAY = 0
+BORN_DEN, RAW_MIN, PLUS, MINUS = 125, 3, 14, 6
 
 
 def integer_powers(radius):
@@ -57,7 +60,7 @@ def fraction_digest(value):
                   integer_bytes(value.denominator)).hexdigest()
 
 
-def split_residual(radius_numerator):
+def split_residual(radius_numerator, *, physical=False):
     radius = F(radius_numerator, GRID)
     tables = [integer_powers(t) for t in (F(0), ANCHOR, radius)]
     denominator = PROB_DEN**H
@@ -122,7 +125,7 @@ def split_residual(radius_numerator):
         scaled_floor(LIMIT - portable_upper, DIAG_GRID),
         scaled_floor(LIMIT - upper, DIAG_GRID) + 1,
     ]
-    return {
+    result = {
         "radius": str(radius),
         "r_numerator_over_10pow14": radius_numerator,
         "count_cells": cells,
@@ -135,7 +138,136 @@ def split_residual(radius_numerator):
         "strict_margin_interval_numerators_over_10pow20": margin_interval,
         "exact_optimum_fraction_binary_sha256": fraction_digest(upper),
         "portable_upper_fraction_binary_sha256": fraction_digest(portable_upper),
-    }, upper, portable_upper
+    }
+    if physical:
+        # Both the exact tied witness and the portable objective have negative
+        # residual on the all-3 cell.
+        assert 1 - lam + mu < 0 and DUAL_DEN - lam_short + mu_short < 0
+        result["physical_prefix_cut"] = physical_prefix_cut(
+            tables, denominator, lam_short, mu_short, radius,
+        )
+    return result, upper, portable_upper
+
+
+def projected_weights(live_axes):
+    return {STAY: BORN_DEN - (PLUS + MINUS) * len(live_axes),
+            **{k: PLUS for k in live_axes}, **{-k: MINUS for k in live_axes}}
+
+
+def physical_decoder_constraints(radius):
+    # Integer labels 1..6 denote the six positive oriented unit moves.
+    action_axes = [tuple(k for k, mapped in enumerate(AXIS_SETTINGS, 1)
+                         if mapped == setting) for setting in ACTION_SETTINGS]
+    assert tuple(action_axes) == ((1, 2), (3,), (4,), (), (5,), (6,))
+    assert 0 < ANCHOR < radius < F(RAW_MIN, BORN_DEN) < MASS
+    third_num = BORN_DEN - 2 * MINUS
+    overlap = F(PLUS - MINUS, third_num)
+    minimum_stay = min(projected_weights(axes)[STAY] for axes in action_axes)
+    # The zero direction ignores the symbol and keeps the nominal row.
+    stay_on_3 = min(F(minimum_stay, BORN_DEN), F(minimum_stay - MINUS, third_num))
+    shared = projected_weights(action_axes[0])
+    stay_at_zero_if_two_misses = F(shared[STAY], third_num)
+    plus_branch = F(PLUS, third_num)
+    assert MASS == F(MINUS, BORN_DEN)
+    assert stay_at_zero_if_two_misses * stay_on_3 >= overlap
+
+    checked = 0
+    for axes in action_axes:
+        for mask in product((False, True), repeat=len(axes)):
+            live = tuple(k for k, enabled in zip(axes, mask) if enabled)
+            weights = projected_weights(live)
+            nominal = {cell: F(weight, BORN_DEN) for cell, weight in weights.items()}
+            for direction in (None, *permutations(weights, 2)):
+                if direction is None:
+                    first = second = third = nominal
+                    assert nominal[STAY] >= overlap
+                else:
+                    i, j = direction
+                    first = {cell: F(cell == i) for cell in weights}
+                    second = {cell: F(cell == j) for cell in weights}
+                    third = {cell: F(weight - MINUS * (cell in direction), third_num)
+                             for cell, weight in weights.items()}
+                    for cell in direction:
+                        if weights[cell] > MINUS:
+                            assert third[cell] >= overlap
+                    if direction in ((-1, -2), (-2, -1)):
+                        assert third[STAY] == stay_at_zero_if_two_misses
+                        assert third[1] == third[2] == plus_branch
+                assert sum(third.values()) == 1 and min(third.values()) >= 0
+                assert third[STAY] >= stay_on_3
+                if live == (1, 2):
+                    # At either negative singleton the shared setting still
+                    # has both axes live. A positive move reverses the hit.
+                    assert min(third[1], third[2]) >= overlap
+                for t in (F(0), ANCHOR, radius):
+                    for cell, p in nominal.items():
+                        delta = 0 if direction is None else ((cell == i) - (cell == j))
+                        assert (MASS + t) * first[cell] + (MASS - t) * second[cell] + (
+                            1 - 2 * MASS
+                        ) * third[cell] == p + t * delta
+                checked += 1
+    return overlap, stay_on_3, stay_at_zero_if_two_misses, plus_branch, checked
+
+
+def physical_prefix_cut(tables, denominator, lam_short, mu_short, radius):
+    overlap, stay_on_3, root_stay, plus_branch, checked = physical_decoder_constraints(
+        radius,
+    )
+    cutoff, rounds = 30, 4
+    pairs = ("1/3", "2/3", "13/33", "23/33", "11/13", "12/13", "21/23", "22/23")
+    # Single ordered words, without multinomial factors. Prefixes add at
+    # most two occurrences of either signed symbol to a retained suffix.
+    residual = {}
+    for i, j in product(range(cutoff + 3), repeat=2):
+        n, a, r = (seq_weight(table, i, j) for table in tables)
+        residual[i, j] = r * DUAL_DEN - lam_short * a + mu_short * n
+
+    rows, leaves = [], []
+    prior = F(0)
+    for k in range(rounds):
+        gains = {}
+        for pair in pairs:
+            left, right = pair.split("/")
+            assert len(left) == len(right)
+            li, lj = left.count("1"), left.count("2")
+            ri, rj = right.count("1"), right.count("2")
+            suffix = H - k - len(left)
+            total = 0
+            for i, j in product(range(cutoff + 1), repeat=2):
+                e, f = residual[i + li, j + lj], residual[i + ri, j + rj]
+                if e < 0 < f or f < 0 < e:
+                    total += comb(suffix, i) * comb(suffix - i, j) * min(abs(e), abs(f))
+            gains[pair] = overlap * root_stay**k * F(total, denominator * DUAL_DEN)
+        plus = min(gains["13/33"], gains["23/33"])
+        stop = min(gains["1/3"], gains["2/3"], plus)
+        # Prefixes 31 and 32 have the same counts as 13 and 23. The two
+        # positive singleton branches after symbol 3 are disjoint.
+        advance = (min(gains["11/13"], gains["12/13"])
+                   + min(gains["21/23"], gains["22/23"]) + 2 * plus_branch * plus)
+        rows.append({
+            "k": k,
+            "pair_deduction_floor_over_10pow20":
+                {pair: scaled_floor(gain, DIAG_GRID) for pair, gain in gains.items()},
+            "stop_floor_over_10pow20": scaled_floor(stop, DIAG_GRID),
+            "continue_floor_over_10pow20": scaled_floor(advance, DIAG_GRID),
+        })
+        leaves.append(prior + stop)
+        prior += advance
+    leaves.append(prior)
+    return {
+        "all3_exact_witness_value": 0,
+        "all3_physical_value_lower": str(stay_on_3**H / 2),
+        "overlap_lower": str(overlap),
+        "symbol3_stay_lower": str(stay_on_3),
+        "symbol3_continue_at_zero": str(root_stay),
+        "symbol3_each_positive_singleton_on_continue": str(plus_branch),
+        "physical_direction_cases_checked": checked,
+        "suffix_cutoff_inclusive": cutoff,
+        "rows": rows,
+        "leaf_deduction_floor_numerators_over_10pow20":
+            [scaled_floor(leaf, DIAG_GRID) for leaf in leaves],
+        "separation_floor_numerator_over_10pow20": scaled_floor(min(leaves), DIAG_GRID),
+    }
 
 
 def pvm_basis(midpoint):
@@ -149,7 +281,7 @@ def pvm_basis(midpoint):
 
 def born_row_checks():
     edges = ((1, 2), (0, 3), (1, 3), (0, 2), (2, 3), (0, 1))
-    settings = ((4, 0), (4, 0), (2, 3), (1, 2), (0, 1), (3, 4))
+    assert set(AXIS_SETTINGS) == set(ACTION_SETTINGS) - {(0, 0)}
     pairs = {(edge, tuple(e + 1 for e in edge)): k for k, edge in enumerate(edges)}
     port_space = tuple(product(range(5), repeat=2))
     bases = tuple(pvm_basis(i) for i in range(5))
@@ -164,7 +296,7 @@ def born_row_checks():
             ):
                 matrix[u, v] = matrix[v, u] = 2 * sign * mark
         for setting in port_space:
-            live_axes = [k + 1 for k, st in enumerate(settings) if st == setting]
+            live_axes = [k + 1 for k, st in enumerate(AXIS_SETTINGS) if st == setting]
             outcomes = []
             for (left, ls, lu), (right, rs, ru) in product(*(bases[i] for i in setting)):
                 vector = [((i, j), ar*br-ai*bi, ar*bi+ai*br)
@@ -172,12 +304,12 @@ def born_row_checks():
                 numerator = sum(matrix.get((u, v), 0) * (ur*vr+ui*vi)
                                 for (u, ur, ui), (v, vr, vi) in product(vector, repeat=2))
                 k = pairs.get((ls, rs))
-                group = 0 if k is None or settings[k] != setting else (k+1)*(-lu*ru*marks[k])
+                group = 0 if k is None or AXIS_SETTINGS[k] != setting else (k+1)*(-lu*ru*marks[k])
                 expected = 5 + 2*((group > 0) - (group < 0))
                 assert numerator == expected * len(vector)
                 outcomes.append((group, expected))
-            assert sum(weight for _, weight in outcomes) == 125
-            assert 3 <= min(weight for _, weight in outcomes) <= 5
+            assert sum(weight for _, weight in outcomes) == BORN_DEN
+            assert all(RAW_MIN <= weight <= 7 for _, weight in outcomes)
             counts[0] += 1
             counts[1] += len(outcomes)
             for live_mask in product((0, 1), repeat=len(live_axes)):
@@ -185,10 +317,8 @@ def born_row_checks():
                 projected = {0: 0, **{sign*k: 0 for k in live for sign in (1, -1)}}
                 for group, weight in outcomes:
                     projected[group if abs(group) in live else 0] += weight
-                expected = {0: 125-20*len(live), **{k: 14 for k in live},
-                            **{-k: 6 for k in live}}
-                assert projected == expected
-                assert min(projected.values()) >= 125 * MASS
+                assert projected == projected_weights(live)
+                assert min(projected.values()) >= BORN_DEN * MASS
                 counts[2] += 1
     assert counts == [400, 10000, 512]
     return counts
@@ -273,13 +403,14 @@ def main():
     parser.add_argument("--native", action="store_true", help="replay the native 279-query anchor")
     check_anchor(parser.parse_args().native)
     assert F(0) < NOMINAL_LOWER < ANCHOR_UPPER < LIMIT < NOMINAL_278
-    assert ANCHOR < F(INCUMBENT, GRID) < F(ENDPOINT, GRID) < F(3, 125)
-    first, first_optimum, first_upper = split_residual(ENDPOINT)
-    next_row, next_optimum, _ = split_residual(ENDPOINT + 1)
-    assert first_optimum <= first_upper < LIMIT < next_optimum
-    assert first["strict_margin_interval_numerators_over_10pow20"][0] > 0
-    assert next_row["strict_margin_interval_numerators_over_10pow20"][1] < 0
-    grid_upper = scaled_floor(first_upper, DIAG_GRID) + 1
+    radius = F(NEXT_GRID, GRID)
+    born_cases = born_row_checks()
+    next_row, next_optimum, portable_upper = split_residual(NEXT_GRID, physical=True)
+    assert LIMIT < next_optimum <= portable_upper
+    uncut_excess = -scaled_floor(LIMIT - portable_upper, DIAG_GRID)
+    cut = next_row["physical_prefix_cut"]["separation_floor_numerator_over_10pow20"]
+    strict_margin = cut - uncut_excess
+    grid_upper = DIAG_GRID // 20 - strict_margin
     assert F(grid_upper, DIAG_GRID) < LIMIT
     print(json.dumps({
         "anchor_radius": str(ANCHOR),
@@ -288,10 +419,12 @@ def main():
         "nominal_278_full_record_lower": str(NOMINAL_278),
         "source_minimum_mass": str(MASS),
         "source_common_probability_denominator": PROB_DEN,
-        "born_rows_raw_cells_projection_cases": born_row_checks(),
-        "calibration_separation": calibration_checks(F(ENDPOINT, GRID)),
+        "born_rows_raw_cells_projection_cases": born_cases,
+        "calibration_separation": calibration_checks(radius),
+        "uncut_excess_upper_numerator_over_10pow20": uncut_excess,
+        "strict_margin_lower_numerator_over_10pow20": strict_margin,
         "risk_upper_numerator_over_10pow20": grid_upper,
-        "endpoints": [first, next_row],
+        "next_grid": next_row,
     }, indent=2))
 
 

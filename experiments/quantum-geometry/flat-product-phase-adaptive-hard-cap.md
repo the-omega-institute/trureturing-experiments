@@ -3299,39 +3299,180 @@ the replay.
 
 ### The current 279-to-280 query interval
 
-Use the fixed-fixture full-history conditional joint total-variation
-model from the preceding results. The least paid hard cap is 279 on
-\([0,49.23797566]\) ppm and 280 on \([52.36909833526,104.49]\) ppm.
-The cap in the open interval between them remains undetermined.
+In the fixed-fixture full-history conditional joint total-variation
+model, the least paid hard cap is 279 on \([0,49.23797567]\) ppm
+and 280 on \([52.369098335255740,104.49]\) ppm. The cap in the open
+interval between them remains undetermined.
 
-For the upper endpoint of the 279 interval, the fixed policy uses the
-time-and-score action table and a randomized terminal vote on the
-clipped absolute phase margin. The native integer Bellman anchor
-propagates all 279 layers at raw radius \(54132256/2^{40}\), giving a
-worst-fixture error no larger than \(54975535127/2^{40}\).
-The affine row extension admits a common decoder from independent
-ternary draws with source rows \((m-t,m+t,1-2m)\) at \(m=6/125\).
-The error is a linear functional of the corresponding count test.
-The split residual envelope uses the nominal lower error and the
-native anchor upper error as constraints, and sums the remaining
-positive residual exactly. It gives a worst-law error upper bound
-\(4999999999993514516/10^{20}<1/20\) at 49.23797566 ppm.
-At the next grid point the enlarged ternary-source test class contains
-a counterexample to that envelope. The physical optimum there is open.
-The nominal full-record lower bound for 278 supplies minimality.
+For the 279-query upper endpoint, fix one arbitrary fixture
+\((x,y,c,z)\in\{\pm1\}^{4}\), with class sign \(xycz\), on fresh
+unfiltered copies. On each paid query, the 25-entry raw joint row is
+within half-\(\ell^1\) distance \(t\) of the Born row conditional on
+the fixture, the actual midpoint product PVM setting, and the entire
+accessible raw past. This row averages any private state under the
+same conditioning. The controller decides with a fresh independent
+coin. The cap statement uses this conditional joint constraint.
+
+The fixed R127 action table depends only on time and score. The scores
+start at zero, are oriented by \((x,y,xc,yc,c,z)\), and freeze at absolute
+caps \((14,14,14,14,5,14)\). The settings
+\((4,0),(2,3),(1,2),(0,0),(0,1),(3,4)\) have candidate axes
+\((0,1),(2),(3),(),(4),(5)\), respectively, using zero-based axis indices.
+With \(k\) live axes the projected nominal row assigns
+\((125-20k)/125\) to stay and \(14/125,6/125\) to the positive and
+negative unit moves of each live axis. Each raw Born mass is at least
+\(3/125\). The checker verifies these values on all 16 fixtures,
+all 25 settings, and the live-axis masks. The source keys its
+action table by sign orbits. In particular, its action at \(+e_i\)
+and \(-e_i\) is the same at each time for \(i=0,1\). Both axes are
+live at those singletons when the shared setting \((4,0)\) is chosen.
+The terminal conditional loss is a function of score at each fixed
+fixture and is \(1/2\) at zero because the clipped signed vote includes
+\(\operatorname{sign}(s_z)\).
+
+The authenticated native anchor gives error at most
+\(B=54975535127/2^{40}\) at \(a=54132256/2^{40}\) for the same
+controller. The inherited nominal capped-score Bayes bound and fixture
+equivariance give error at least \(L=4958642471569/10^{14}\) at
+zero for each fixture. Set \(r=4923797567/10^{14}\), \(m=6/125\)
+and \(H=279\).
+
+**A representative with the same target risk.** At \(r\), fix a fixture
+and average the conditional raw rows over the raw histories with the
+same time and oriented score. The setting is constant in this average.
+Convexity preserves the row constraint, and induction in time preserves
+each score marginal and the terminal risk. Use nominal rows at
+unvisited scores. Projection gives a row \(p+r d\), where \(p\) is
+nominal and \(d\) lies in the convex hull of zero and the transfers
+\(e_i-e_j\) between distinct nonempty successor cells. Indeed, the
+positive and negative masses of \(d\) coincide and are at most one.
+Match them to form the transfers, and assign the unused weight to zero.
+
+Draw one transfer independently at every time-score entry before using
+the table. The entry used now is independent of the current score,
+which depends only on earlier entries. The mixture of deterministic
+tables therefore represents the projected law at \(r\). Each fixed
+table gives an admissible raw law \(p+t d\) after projection for every
+\(0\le t\le r\). Lift each transfer by choosing one raw label in each
+cell and moving \(t\) from the donor label to the receiver label.
+The raw floor exceeds \(r\), so the lift is feasible in every row.
+The anchors apply to each table's own physical laws at \(a\) and zero.
+
+**Ternary decoder and slack.** Use \(H\) independent symbols with
+probabilities \((m+t,m-t,113/125)\). For a transfer \(e_i-e_j\),
+symbols 1 and 2 select \(i,j\) respectively, and symbol 3 uses the row
+\((p-m e_i-m e_j)/(113/125)\). For the zero transfer every symbol
+uses \(p\). In both cases the decoder depends on time and score and
+is independent of \(t\). Write \(P_t(w)\) for the ordered-word law
+and \(P_t(i,j)\) for its count law. Use the portable multipliers
+\(\lambda=1000100852498310636962282/10^{24}\) and
+\(\mu=100847784533999594556/10^{24}\). For a word \(w\), set
+\(e(w)=P_r(w)-\lambda P_a(w)+\mu P_0(w)\) and write \(b(w)\)
+for its conditional loss. Its slack is
+\(
+e(w)_+(1-b(w))+(-e(w))_+ b(w)
+\).
+For equal-length prefixes \(X,Y\) whose decoded score laws have
+at least \(\theta\) mass on the same score \(s\), compare \(Xu\)
+and \(Yu\) for each common suffix \(u\). Their continuation loss at
+\(s\) is identical. When their residual signs oppose, the combined
+slack restricted to those two masses is at least
+\(\theta\min(|e(Xu)|,|e(Yu)|)\). Slack is nonnegative on every
+remaining portion of decoder randomness.
+
+There is also a separate all-3 obstruction. Under symbol 3, the
+zero transfer stays with probability at least \(85/125=17/25\),
+and a nonzero transfer stays with probability at least \(79/113\).
+The uniform lower bound is \(17/25\), also under history-dependent
+direction choice. The decoded all-stay path ends at zero, so
+\(b_{0,0}\ge(17/25)^{279}/2>0\). The exact enlarged-class witness
+has negative residual at \((0,0)\) and \(b_{0,0}=0\).
+
+**Prefix comparisons.** Take \(\theta=8/113\). Start at zero and
+repeat the following at most four times on the portion that has
+stayed at zero under each leading 3.
+
+1. For a zero transfer or a transfer selecting a cell of weight at
+   least \(14/125\), compare \(1,3\) or \(2,3\) and stop. In the
+   zero case the rows coincide. In the other case the corresponding
+   certain hit under 1 or 2 has mass at least \(8/113\) under 3.
+2. The remaining transfers select both \(6/125\) cells, so the setting
+   is shared and 1 and 2 reach the two negative singletons. If either
+   singleton uses the shared setting next, a 3 from that singleton
+   reverses its hit with probability at least \(8/113\). The branch
+   \(33\) has probability at least \((85/113)(17/25)>8/113\) of
+   staying twice. Compare \(13,33\) or \(23,33\) and stop.
+3. Otherwise the negative singletons and, by sign equivariance,
+   the positive singletons use nonshared settings next. Each such
+   row has at most one \(6/125\) cell, so step 1 applies at each
+   singleton. Charge one pair from \(11,13\) or \(12,13\) after the
+   first symbol 1, and one pair from \(21,23\) or \(22,23\) after 2.
+   The first symbol 3 gives each positive singleton probability
+   \(14/113\). In each singleton branch, charge one pair from
+   \(31,33\) or \(32,33\). The two pairs have the same count data as
+   \(13,33\) and \(23,33\) respectively. These comparisons use
+   disjoint portions of decoder randomness. The separate branch
+   where the first symbol 3 stays at zero has weight \(85/113\)
+   and continues to the next round.
+
+At round \(k=0,1,2,3\), let \(G_k(X,Y)\) be the sum of the
+opposite-sign minimum residual magnitudes for \(3^k Xu,3^k Yu\)
+multiplied by \((8/113)(85/113)^k\). For each pair the checker
+keeps suffix counts \(i,j\in[0,30]\) and uses multiplicities
+\(\binom{n}{i}\binom{n-i}{j}\) at \(n=279-k-|X|\). Other suffixes
+contribute nonnegative slack. Writing \(V_k=\min(G_k(13,33),G_k(23,33))\),
+the stop deduction is the minimum of \(G_k(1,3),G_k(2,3),V_k\).
+The continue deduction is the sum of the two minima from the
+negative singleton branches and \((28/113)V_k\) from the positive
+branches. The four stop paths and the all-continue path give the
+integer floors \(2696905,2797461,2865239,2910925,2381064\) on the
+\(10^{20}\) grid, including the preceding continue deductions.
+
+Every ordered word of a given count has the same source probability
+at each radius. Averaging over permutations gives a common \(b_{ij}\).
+With \(E_{ij}=P_r(i,j)-\lambda P_a(i,j)+\mu P_0(i,j)\), the check
+therefore imposes the linear constraint
+\[
+\sum_{i,j}\bigl((E_{ij})_+(1-b_{ij})+(-E_{ij})_+ b_{ij}\bigr)
+\ \ge\ 2381064/10^{20}.
+\]
+It holds for each deterministic table and its mixtures. The
+split-residual upper before this deduction is
+\(\lambda B-\mu L+\sum_{i,j}(E_{ij})_+\), which exceeds \(1/20\)
+by at most \(1970692/10^{20}\). Thus the worst risk at \(r\) is
+at most \(4999999999999589628/10^{20}=1/20-410372/10^{20}\).
+Radius nesting gives the bound throughout \([0,r]\). The inherited
+nominal full-record lower bound
+\(2276575517214829069/45515100937101770752>1/20\) for 278 paid
+queries supplies minimality. Nominal readout is admissible at every
+radius, and a smaller hard cap can pad to 278 queries.
 
 The converse uses the authenticated 52.4 ppm anchor as the reference
 law. A common decoder simulates each affine-retracted joint row,
 including its next private state. The ternary donor mass is \(14/125\)
 in the prefix and \(6/125\) for the last two queries. The exact
 likelihood-ratio comparison includes the threshold tie and randomization
-of the tests. The construction also admits a small root mixture that
-reports a fraction of the active labels as neutral. Its exact
-full-joint coupling allowance is below \(1/(5\cdot 10^{17})\).
-The strict reference risk margin still excludes 279 queries at
-52.36909833526 ppm, including randomized controllers. The accepted
-280-query policy supplies the other side of the cap bound through
-104.49 ppm.
+of the tests. When the first query uses the shared setting, a private mixture reports
+a fraction of the active labels as neutral. Each
+component satisfies the raw joint TV budget, and convexity preserves
+that budget when averaging private state conditional on the full
+accessible past and current setting. The coupling of the private
+successor, internal report, and shown report charges at most
+\(\lambda(|r-u_0|+10^{-8})\), where \(u_0=327244627/6250000000000\)
+is the old branch's radius before relabeling and \(\lambda\) is its
+mixture probability.
+
+At 52.369098335255740 ppm, \(\lambda=10^{-13}\) gives uniform-prior
+error strictly above \(1/20+10^{-21}\) for every controller capped
+at 279 paid queries, including randomized controllers. At the
+preceding \(10^{-15}\)-ppm grid point, 52.369098335255739 ppm,
+the optimal randomized ternary test already exceeds the reference
+risk lower bound at test mass \(1/20\).
+At 52.369098335256972 ppm, \(\lambda=10^{-10}\) retains the
+strict error bound \(1/20+10^{-17}\). Its charged comparison fails
+at 52.369098335256971 ppm. Both comparisons use the same likelihood
+threshold counts. The accepted 280-query policy supplies the cap
+bound through 104.49 ppm.
 
 Run the following from the experiment repository root. The optional
 native switch verifies the upper-bound anchor by recompiling and
