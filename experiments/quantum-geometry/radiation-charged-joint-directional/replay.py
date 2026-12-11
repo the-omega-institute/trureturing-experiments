@@ -193,7 +193,7 @@ def main():
         cases.append((label, ell, h, None, float(ell) * lam))
 
     print("case                   ell        h K digits           p        lambda"
-          "        ratio       asymptote  step/cut delta      cutoff range")
+          "        ratio       asymptote  step/cut delta      tail-only range")
     for label, ell, h, K, target in cases:
         if K is None:
             K, digits = lattice_mode(ell, h, target)

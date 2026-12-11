@@ -1,5 +1,5 @@
 Exact fractions: charge, clock exponents, cutoff constants, critical extrema 1/3 and 3
-case                   ell        h K digits           p        lambda        ratio       asymptote  step/cut delta      cutoff range
+case                   ell        h K digits           p        lambda        ratio       asymptote  step/cut delta      tail-only range
 axis K=h                1/16       32        2      17.265       276.24    0.9944974            1        8.38e-07 [0.9944974, 0.9944974]
 axis K=h                1/32      128        3      74.698      2390.35    0.9979801            1        4.72e-06 [0.9979801, 0.9979801]
 axis K=h                1/64      512        3      317.25      20304.1    0.9997615            1        0.000213 [0.9997579, 0.9997652]
