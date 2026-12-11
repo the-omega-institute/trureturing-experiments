@@ -117,4 +117,21 @@ for pairs in ([[31,4],[2,3],[3,7]], [[2,0],[3,0],[23,0]]):
 for rejected in ([[2,0],[3,1],[25,0]], [[2,2],[3,2],[31,16]], [[2,-1],[3,1],[23,0]], [[2,0],[2,0],[31,0]]):
     result=subprocess.run([executable],input=json.dumps(rejected).encode()+b'\n',capture_output=True)
     assert result.returncode==2 and not result.stdout
+# A foreground caller may wait for a box and check its budget before it submits the next.
+from selectors import DefaultSelector, EVENT_READ
+assert subprocess.check_output([executable,'--protocol'],input=b'')==b'request-response-v1\n'
+with subprocess.Popen([executable],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE) as server:
+    try:
+        with DefaultSelector() as events:
+            events.register(server.stdout,EVENT_READ)
+            for query in ([[2,0],[3,0],[23,0]], [[2,15],[3,15],[31,15]]):
+                server.stdin.write(json.dumps(query).encode()+b'\n')
+                server.stdin.flush()
+                assert events.select(15), "box response buffered until the next input"
+                assert json.loads(server.stdout.readline())==source['make_box'](query)
+        server.stdin.close()
+        assert server.wait(timeout=5)==0 and not server.stderr.read()
+    finally:
+        if server.returncode is None:
+            server.kill()
 print(json.dumps(dict(totals=combined, scientific={q:r['box_node_sha256'] for q,r in proof.items()}),sort_keys=True))
