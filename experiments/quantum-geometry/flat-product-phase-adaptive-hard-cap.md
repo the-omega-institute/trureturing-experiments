@@ -3297,12 +3297,12 @@ by transferring the reference risk. The sharp transition remains
 open. The analytic endgame and rounding bounds are premises of
 the replay.
 
-### The current 279-to-280 query interval
+### The physical next-grid upper bound and affine converse
 
-In the fixed-fixture full-history conditional joint total-variation
-model, the least paid hard cap is 279 on \([0,49.23797567]\) ppm
-and 280 on \([52.369098335255740,104.49]\) ppm. The cap in the open
-interval between them remains undetermined.
+This replay established minimum paid cap 279 on \([0,49.23797567]\) ppm
+and 280 on \([52.369098335255740,104.49]\) ppm in the fixed-fixture
+full-history conditional joint total-variation model. The later
+sections give the improved endpoints.
 
 For the 279-query upper endpoint, fix one arbitrary fixture
 \((x,y,c,z)\in\{\pm1\}^{4}\), with class sign \(xycz\), on fresh
@@ -3483,6 +3483,84 @@ python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r128-split-re
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r127-converse.py
 ```
 
+### Lifted full-history converse at 52.36218271 ppm
+
+Use the pinned R131 direct anchor at \(s=52363/10^9\) and the target
+\(r=5236218271/10^{14}\). Fix a causal anchor selector at \(s\) with
+deterministic tie breaks. Retain the oriented counts and disclosures,
+and retain the anchor information used for the two terminal choices.
+For fixture \(f\), private prefix \(H\), and actual setting \(a\), write
+\(K_s(f,H,a;H',j)\) for its joint row on private successors and raw
+groups. Let \(p_j\) be the Born group mass and
+\(q_j=\sum_{H'}K_s(f,H,a;H',j)\). Set
+\[
+q'_j=p_j+(r/s)(q_j-p_j),\qquad
+K_r(f,H,a;H',j)=K_s(f,H,a;H',j)\,q'_j/q_j.
+\]
+Each \(q_j\ge 6/125-s>0\), so the scale is positive and the support of
+the joint row is preserved. The selector, odds, cap splitting, and
+endgame posterior all use \(s\). Sample the fine label uniformly in
+the group after sampling \(H',j\).
+
+All 25 settings have the fixed Born grouping of the anchor. The
+shared setting \((4,0)\) probes \(x,y\). The singleton settings
+\((2,3),(1,2),(0,1),(3,4)\) probe \(xc,yc,c,z\), respectively. For
+\(k\) marks the sign groups have size 2 and Born masses \(A=14/125\)
+or \(B=6/125\). The neutral group has size \(25-4k\). The other
+20 settings are neutral. On each prefix report only its active
+mark can change, so the signed local checks also cover concurrent
+caps and disclosures on the other marks. Endgame rows lie in the
+convex hull of nominal and single transports of \(s\), since the
+donor and recipient masses of a grouped row within the TV ball
+can be paired and their total is at most \(s\).
+
+For a fixed raw transcript, update unnormalized fixture and private
+history weights by summing \(W(f,H)K_r(f,H,a;H',j)\) over \(H\).
+The factors for fine labels are the inverses of the selected group
+sizes. For an independent controller tape, the probability of tapes
+compatible with these actions, including the actual next action, is
+a common factor for every \(f,H'\). Conditional on the fixture,
+full fine transcript, and actual next setting, the row is a mixture
+of private-prefix rows. Each has fine joint half-\(L^1\) distance
+\(\frac12\sum_j|q'_j-p_j|=(r/s)\operatorname{TV}(q,p)\le r\),
+and the mixture obeys the same inequality. This also holds for a
+fixed compatible tape. Use a nominal version on null histories.
+
+For the comparison put \(D=A\) on the 277 prefix steps, and \(D=B\)
+on the last two. Write \(d=(p-q)_+/s\), \(u=(q-p)_+/s\) and
+\(m=\sum_j d_j=\sum_j u_j\le1\). The probability row
+\(c=(p-Dd-Bu)/(1-m(D+B))\) is nonnegative by the donor and recipient
+Born floors. The three group decoder rows are \(d+(1-m)c\),
+\(u+(1-m)c\), and \(c\). With input \((D-t,B+t,1-D-B)\) they
+generate \(q\) at \(t=s\) and \(q'\) at \(t=r\). At both radii
+sample the same conditional successor \(K_s/q_j\) and the same
+fine-label law. This gives a common decoder of the complete private
+and raw histories for both source products \(P\) and \(R\).
+A padded controller, even with an independent random tape, induces
+a single test \(g\in[0,1]\) of the 279 source symbols. Its error is
+measured for a uniform fixed fixture with class \(xycz\).
+
+The anchor gives \(E_Pg\ge L=900720068887219/18014398509481984\).
+Choose \(\theta=P/R\) at the cell with 27 donor and 19 recipient
+prefix draws and two neutral suffix draws. The integer comparison
+over 232686 cells gives, at \(\tau=5000000000001/10^{14}\),
+\[
+6154576/10^{20}\le L-\theta\tau-\sum(P-\theta R)_+
+   <6154577/10^{20}.
+\]
+Since \(E_Pg\le\theta E_Rg+\sum(P-\theta R)_+\), every controller
+with at most 279 paid queries has \(E_Rg>\tau>1/20\), and its
+worst-fixture error is at least its uniform-fixture error. Radius
+inclusion and the 280-query policy with error at most
+\(499999725/10^{10}\) through 104.49 ppm give minimum paid cap 280
+on the closed interval \([52.36218271,104.49]\) ppm.
+
+The existing direct replay also checks the lift with this option.
+
+```sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r131-direct-converse.py --lifted
+```
+
 ### Direct full-history converse at 52.363 ppm
 
 Evaluate the R125 reference directly at raw radius \(r=52363/10^9\),
@@ -3524,3 +3602,163 @@ capture.
 ```sh
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r131-direct-converse.py
 ```
+
+### Finite physical-prefix cuts at 49.23797569 ppm
+
+The least paid hard cap is 279 on \([0,49.23797569]\) ppm and 280
+on \([52.363,104.49]\) ppm. The transition remains open in
+\((49.23797569,52.363)\) ppm, of width \(3.12502431\) ppm. The
+new upper endpoint increases the preceding endpoint by \(0.00000002\)
+ppm using the same policy.
+
+Fix the fixture and the R127 policy above. In raw TV units put
+\[
+H=279,\quad m=6/125,\quad a=1691633/34359738368,\quad
+B=54975535127/1099511627776,\quad L=4958642471569/10^{14}.
+\]
+The premises are risk at most \(B\) at anchor radius \(a\) and nominal
+risk at least \(L\), both for this policy at every fixed fixture. Its
+action at a given time and oriented score is deterministic. The
+actual conditional rows satisfy half-\(\ell^1\) TV on all 25 joint
+reports given the fixture, actual setting and entire accessible past.
+The terminal coin is fresh and independent, so conditional loss is
+a function of the terminal score. At zero that loss is \(1/2\).
+
+**Physical realization.** Fix the target radius \(r\). Average the
+raw conditional rows over histories given time and score. Convexity
+preserves the TV constraint and induction preserves the score
+marginals. Project a row to successor cells with nominal masses \(p\).
+Its deviation divided by \(r\) is a mixture of zero and unit transfers
+\(e_i-e_j\). Choose the transfer independently at each time-score
+entry ahead of time. Because an entry occurs at most once on a path,
+this mixture reproduces the projected target law. It suffices to
+bound each deterministic transfer table.
+
+For \(d=e_i-e_j\) let the decoder \(K\) send symbol 1 to \(i\),
+symbol 2 to \(j\), and symbol 3 to the probability row
+\((p-me_i-me_j)/(1-2m)\). For \(d=0\) every decoder row equals \(p\).
+The projected floor \(m\) gives nonnegativity. For
+\(q_t=(m+t,m-t,1-2m)\), we have \(q_tK=p+td\).
+For any ternary row \(q\) within TV \(a\) of \(q_0\), TV contraction
+gives \(\operatorname{TV}(qK,p)\le a\). In each nonempty successor
+cell change one nominal raw representative by \((qK-p)_{\rm cell}\).
+The lifted row sums to one and is nonnegative since all raw nominal
+cells have mass at least \(3/125>a\). Its raw TV is exactly
+\(\operatorname{TV}(qK,p)\). The construction also works at \(r\)
+for \(q_r\) since \(r<3/125\).
+
+For a predictable source law \(Q\), take its row \(q\) from the
+private source history, then draw the current symbol, decode a
+successor and sample a raw label conditional on that successor
+from the lifted row. Before drawing the symbol the raw mixture
+is the lifted row. Conditioning on the accessible raw past
+averages such rows at the actual setting and retains the TV bound.
+At all radii and for all these laws the same \(K\), time-score table
+and terminal coin define \(b(w)\in[0,1]\), the conditional loss given
+the ordered source word \(w\). The source transitions depend on
+source prefixes alone. Conditional decoding along a fixed word
+therefore uses only those kernels. With \(P_t=q_t^{\otimes H}\),
+the representative risk is \(P_rb\), \(P_0b\ge L\), and \(Qb\le B\)
+for every such predictable anchor law. This argument imposes a
+physical necessary condition on \(b\) for the fixed policy.
+
+**Finite family.** Keep \(q_a\) for the first \(H-1\) queries. At each
+prefix count \((i,j)=(\#1,\#2)\) of length \(H-1\), independently
+specify one of the six TV-ball vertices
+\(q_0+a(e_h-e_\ell)\), \(h\ne\ell\), as the final row. These are
+\(6^{\binom{H+1}{2}}=6^{39060}\) inequalities \(Qb\le B\).
+Row mixtures belong to their convex hull by presampling a vertex at
+each count. More generally the family indexed by vertex assignments
+at every ordered prefix is finite and its convex hull gives every
+predictable anchor source law.
+
+Take nonnegative \(\lambda,\mu\) by solving the two residual ties at
+counts \((19,10),(7,20)\) and rounding down on the \(10^{24}\) grid.
+Define \(e=P_r-\lambda P_a+\mu P_0\) pointwise on ordered words.
+At each prefix \(v\) transfer
+\[
+g_v=\min\{(-e(v1))_+,\ e(v2)_+,\ \lambda aP_a(v)\}
+\]
+from symbol 1 to symbol 2 in units of \(\lambda P_a(v)\).
+This mixes \(q_a\) and \(q_0\), both in the vertex hull. The resulting
+anchor law \(Q^*\) has residual \(e^*=P_r-\lambda Q^*+\mu P_0\).
+The positive-part sum drops by \(\sum_v g_v\) since the changed
+residuals approach zero without crossing it. The replay sums the
+ordered-prefix multiplicities of each count. For
+\(U^*=\lambda B-\mu L+\sum_w(e^*(w))_+\), the exact identity is
+\[
+U^*-P_rb=\lambda(B-Q^*b)+\mu(P_0b-L)+D^*,\qquad
+D^*=\sum_w[(e^*(w))_+(1-b(w))+(-e^*(w))_+b(w)].
+\]
+Both anchor terms are nonnegative.
+
+**Early overlap.** Retain only suffixes ending in 3, where
+\(e^*=e\). Suppose two equal-length decoded prefixes have common
+score mass \(\theta\). A common suffix gives the same continuation
+from that score, so opposite residual signs charge at least
+\(\theta\min(|e(w)|,|e(w')|)\) in \(D^*\). At zero either a zero
+transfer or a selected cell of mass at least \(14/125\) gives a
+\(1/3\) or \(2/3\) prefix comparison with overlap at least \(8/113\).
+The only remaining case selects the two negative hits of the shared
+action. Conditional on the leading 3, the decoder assigns mass
+\(14/113\) to each positive singleton and \(85/113\) to the zero
+score. It assigns zero mass to both negative singletons.
+
+If either negative singleton next selects the shared action, its
+3 reverses that hit with probability at least \(8/113\). The 33
+branch stays twice with probability at least
+\((85/113)(17/25)>8/113\), giving \(13/33\) or \(23/33\).
+Otherwise each negative singleton and its positive counterpart use
+a nonshared action. The matching signs have the same time-score
+action by the R127 key. The two negative singletons give one
+comparison from each of \(\{11/13,12/13\}\) and
+\(\{21/23,22/23\}\). The two positive singletons independently give
+\(31/33\) or \(32/33\), each weighted by \(14/113\). These comparisons
+have the same residual count pairs as \(13/33\) or \(23/33\).
+The positive-singleton submasses and the remaining zero-score
+submass are disjoint inside the leading-3 branch. The negative
+comparisons use the leading-1 and leading-2 branches. Thus even
+when comparisons share a word, their score-history submasses can
+be charged separately. Recur only on the zero-score part of 3,
+with factor \(85/113\), for up to four rounds.
+
+For each comparison use suffix counts \(0\le i,j\le30\). For suffix
+length \(n\) there are \(\binom{n-1}{i}\binom{n-1-i}{j}\)
+ordered suffixes with those counts and final symbol 3. All omitted
+terms in \(D^*\) are nonnegative. The replay sums the charges and
+takes the minimum over the four possible first-stop leaves and the
+all-continue leaf. At raw \(r=4923797569/10^{14}\) the final transfer
+deducts at least \(17912767/10^{20}\) and the early overlap at least
+\(2136287/10^{20}\). Rounding the final-cut bound up and the overlap
+down gives risk at most \(4999999999998833988/10^{20}\), strictly
+below \(1/20\) by \(1166012/10^{20}\). Mixtures of transfer tables
+and the worst fixed fixture obey the same bound. TV-ball nesting
+and the nominal full-record 278-query converse give the stated
+closed interval.
+
+**Separate test at 49.23897567 ppm.** The two deductions are at
+least \(21513206/10^{20}\) and \(2565677/10^{20}\), respectively.
+The upper certificate there is \(5000000845595555203/10^{20}\).
+To assess the relaxation, set \(T(t)=P_t(\#1-\#2\ge7)\),
+\(s=(B-L)/(T(a)-T(0))\), \(c=L-sT(0)\), and
+\(b(w)=c+s\mathbf1_{\#1-\#2\ge7}\). Exact sums give
+\(0<c<c+s<1\) and \(P_rb\ge5000000828310524561/10^{20}\).
+Every predictable anchor law has \(q(1)\le m+a\) and \(q(2)\ge m-a\).
+Thus conditional increments \(+1,-1,0\) on symbols \(1,2,3\)
+are stochastically dominated by the \(q_a\) increment. Coupling
+with independent uniforms at each step yields \(Qb\le P_ab=B\).
+The replay also checks that the final transfer misses every one
+of the 273 prefix counts where the witness distinguishes \(v1\)
+from \(v2\). Hence \(Q^*b=B\), and the tested early residual
+inequality holds because \(D^*=U^*-P_rb\ge17287596317/10^{20}\).
+The witness is an ordered test in the evaluated relaxation.
+The physical 279-query feasibility at this radius remains open.
+
+Run the following standard-library replay from the experiment
+repository root with Python assertions enabled. It uses the
+registered anchor source and capture, the inherited Born-row
+audit, and integer and rational arithmetic for the new cuts.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r133-prefix-cuts.py
+~~~
