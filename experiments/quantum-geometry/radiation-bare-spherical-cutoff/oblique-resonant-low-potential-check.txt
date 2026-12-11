@@ -1,0 +1,23 @@
+exact guards: B>0, both Bessel signs and all normalizations
+signed lattice 3 inclusive [92, 2]
+signed lattice 3 strict [68, 0]
+signed lattice 5 inclusive [432, 2]
+signed lattice 5 strict [416, 0]
+signed lattice 25/4 inclusive [882, 18]
+signed lattice 25/4 strict [882, 18]
+signed lattice 63/8 inclusive [1910, 0]
+signed lattice 63/8 strict [1910, 0]
+resonance R=256 N=24 p_minus=1.520914930754309217 rho_slope=0.3331901427 R*phase_bound=0.384344
+affine R=256 p=1.520914930754309217 b_R(zeta=1)=1 b_R(zeta=2)=1.002537374825
+affine R=256 p=1.520914990358953992 b_R(zeta=1)=1 b_R(zeta=2)=1.002537374925
+resonance R=1024.25 N=97 p_minus=1.496780064473922446 rho_slope=0.3351515940 R*phase_bound=0.396768
+affine R=1024.25 p=1.496780064473922446 b_R(zeta=1)=1 b_R(zeta=2)=1.000622644211
+affine R=1024.25 p=1.496780065404563232 b_R(zeta=1)=1 b_R(zeta=2)=1.000622644211
+resonance R=1048576 N=98896 p_minus=1.499994408045123272 rho_slope=0.3333356489 R*phase_bound=0.395065
+affine R=1048576 p=1.499994408045123272 b_R(zeta=1)=1 b_R(zeta=2)=1.000000609034
+affine R=1048576 p=1.499994408045123272 b_R(zeta=1)=1 b_R(zeta=2)=1.000000609034
+Bessel I1=0.15061581839820 fixed-band integral=-1.150316127239E-5
+integral convergence R=1e20 g=-0.2221163020 baseline=0.6334164603
+integral convergence R=1e60 g=-0.2645887033 baseline=0.3961139754
+integral convergence R=1e120 g=-0.2602689458 baseline=0.3598682007
+integral convergence R=1e600 g=-0.2525297183 baseline=0.3378634079
