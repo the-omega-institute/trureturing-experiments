@@ -536,10 +536,10 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 5/62152\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 2/24857\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<\frac1{12431}<\frac5{62152}
+ \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}
  <m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
  <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
@@ -550,7 +550,7 @@ The set of real PPT states at the target purity is closed and compact and is
 nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\), which at \(m=5/62152\) are \(5/994432,5/1988864\).
+\(m/16,m/32\), which at \(m=2/24857\) are \(1/198856,1/397712\).
 Along a segment from \(I/25\), weighted deviations scale linearly and the purity
 excess over \(1/25\) scales quadratically. Thus the attained minimum is also
 the threshold for purity at least \(49/625\). Its exact value remains open.
@@ -1301,7 +1301,83 @@ the fixed-mask, common-state class at target purity or higher.
 
 At \(1/12431\) the seed is also positive. At \(1/12430\) it lies between
 \(-13831704/10^{12}\) and \(-13831703/10^{12}\) with feedback greater
-than one, so this certificate leaves that endpoint open.
+than one, so the unweighted certificate does not exclude that endpoint.
+
+### A weighted inverse-frame bound for the common-state endpoint
+
+Use the same real PPT state, traded mask, Schmidt-capped probe and
+centered even projection \(P_0=(zz^{\mathsf T}+(zz^{\mathsf T})^\Gamma)/2-I/25\).
+Let \(\mathcal A\) be the signed product-projector readout on even matrices and
+\(\mathcal S=\mathcal A^*\mathcal A\) its frame. For \(L=1/4\), the shifted
+weights satisfy \(\mathcal A^*(w-Lr_0)=(I-L\mathcal S)P_0\).
+Use \(H=(1-\theta)\mathcal S+\theta I\), with \(\theta=3/10\). The sharp
+energies apply simultaneously to the same \(V\), hence
+\[
+ \langle V,HV\rangle=(1-\theta)\|y\|_2^2+\theta\|V\|_{\rm F}^2
+ \le (636/5)M^2.
+\]
+Cauchy in this metric and the bound \(|r_0\cdot y|\le9M\) give
+\[
+ |z^{\mathsf T}Vz|\le M\bigl(\sqrt{(636/5)S}+9/4\bigr),\qquad
+ S=\big\langle (I-L\mathcal S)P_0,H^{-1}(I-L\mathcal S)P_0\big\rangle .
+\]
+Equivalently, conjugation by \(I\otimes\operatorname{diag}(1,e_1,\ldots,e_4)\)
+with independent signs preserves the mask, and the eleven occurring character
+projections resolve this pairing into orthogonal terms. They project onto
+Bob-diagonal blocks and the ten symmetric Bob off-diagonal blocks. The
+direct weighted pairing already sums all those terms.
+
+The local frame has eigenvalues \(1,3/2,4\) on the off-diagonal,
+traceless diagonal and scalar spaces. The squared components of \(P_0\)
+in the tensor frame are
+\[
+\begin{array}{c|c|c}
+ f&\|(P_0)_f\|_{\rm F}^2&(1-Lf)^2/((1-\theta)f+\theta)\\ \hline
+ 1&(1+u)/2-h+q&9/16\\
+ 3/2&(6h-2u)/5-2q&125/432\\
+ 9/4&q-1/25-d/5&49/480\\
+ 4&(2u-h)/5&0\\
+ 6&d/5&1/18
+\end{array}
+\]
+Here the scalar-scalar component vanishes. Before centering, the squared
+norm of the even projection is \((1+u)/2\). The Alice-diagonal and
+Bob-diagonal projections have squared norms given by the respective sums
+of squared populations, whose sum is \(h\). Their overlap has squared
+norm \(q\). Each one-factor scalar projection has squared norm \(u/5\).
+Further diagonal projection on the other factor gives that factor's
+sum of squared populations divided by five. Removing the overlaps and
+the scalar-scalar mass \(1/25\) gives the table.
+
+It follows that \(S=k-ag-bd+cq\), with
+\[
+ (k,a,b,c)=(59143/216000,143/1728,539/2400,371/4320).
+\]
+Reuse the preceding affine and weighted-triangle fourth-moment bounds
+on the entire Schmidt-capped domain. The replay checks the outer region
+and 2213 closed boxes of maximum depth 22 against the residual cap
+\(3576398809/12720000000\). The difference between that cap and the largest
+certified bound is \(44780950292935915577/9158400000000000000000000000>0\).
+The cap equals \((K-9/4)^2/(636/5)\) for \(K=82303/10000\).
+Testing the appropriate PPT sign yields \(\|X\|_{\rm op}\le1+KM\).
+The same inequality holds for \(X=0\).
+
+Take \(M_0=50/24857\) and use the existing joint tail and sharpened
+tangent estimates with \(F=123M_0^2\), \(E=129M_0^2\) and
+\(s=1+KM_0\). The replay checks every guard. The seed is strictly between
+\(6272202/10^{12}\) and \(6272203/10^{12}\), and the feedback is strictly
+between \(1396388936156/10^{12}\) and \(1396388936157/10^{12}\).
+The same leakage inequality gives a contradiction for nonnegative
+\(e\). These caps apply for every \(0\le m\le2/24857\), so the exclusion
+holds throughout the real PPT class with the fixed mask and common state.
+Compactness gives \(m_*>2/24857\). The exact improvement over \(5/62152\)
+is \(19/1544912264\).
+
+At \(3/37285\), this replay gives seed strictly between
+\(-46378/10^{12}\) and \(-46377/10^{12}\) with feedback greater than one.
+That endpoint remains open. The rational witness below gives the global
+upper bound, and its neighborhood estimate applies within the stated
+centered Frobenius ball.
 
 ### The original exact PPT ray
 
