@@ -1,4 +1,4 @@
-"""Exclude p5 >= 9503/500 by exact closed-box bisection."""
+"""Exclude spectral thresholds by exact closed-box bisection."""
 
 import argparse
 from fractions import Fraction as Q
@@ -585,6 +585,13 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
         return 0
     h_lo = eta + 3*e
     energy_hi = collision_energy_upper(tl, th, rl, rh)
+    if lift and 0 < tl <= th < rl <= rh < GRID:
+        # In this range F increases in r and decreases in t. Check the
+        # three derivative guards before bounding the joint corner.
+        if (16*(GRID-th) >= 49*rh and 16*tl >= GRID-rl
+                and GRID-rh >= 4*th):
+            corner_hi = above_root((GRID-tl)*rh)-isqrt(tl*(GRID-rh))-(rh-tl)
+            energy_hi = min(energy_hi, corner_hi)
     if energy_hi < h_lo:
         return 1
     if lift:
