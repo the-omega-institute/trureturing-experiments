@@ -3932,6 +3932,55 @@ The complete standard output has SHA-256
 The compact frontier JSON alone, without a newline, has SHA-256
 `20cb5d1bf87fe2d952dd31f08806b4215c50674a840a2b577615146dd4e7aeb3`.
 
+### Strict width \(1/10290\)
+
+For the same real \(5\times5\) PPT model, the complete R154 cover gives
+\(1/10290<m_*<w_{139}<w_{116}\) at the purity floor and at exact purity
+\(49/625\). The increase over \(1/10300\) is \(1/10598700\). The closed
+projective half-widths about \(1/25\) are \(1/10290,1/20580\) and the
+normalized POVM half-widths about \(1/400\) are \(1/164640,1/329280\).
+The raw scale is \(M=5/2058\).
+
+Recompute the inherited physical response at this width. For cells that
+remain, combine the cell-local signed-wing gain \(2K^2\ge 2k^2+G\gamma\)
+with the selected two-column bound \(j+\gamma_0\le 2\delta\). Here
+\(\gamma_0\) is the contribution to the kernel leakage from the two
+rectangle columns with weak Alice factor. The kernel product estimate
+gives \(g_2\ge p-\gamma_0\), hence both \(g_2\ge p-\gamma\) and
+\(g_2\ge p-2u+j\) on cells with \(\delta\le u\). In the physical
+response these give the two planes \(j+(G-1)\gamma\le H\) and
+\(2j+G\gamma\le H+2u\). The replay minimizes the common parity and
+weak marginal reserve over the resulting closed polygon. On each region
+where one affine function attains the complement maximum, it verifies
+the rational minimizer by the convex quadratic first-order inequality
+at every vertex. Both physical orientations use the same closed-cell
+guards and the inherited trace feedback.
+
+The inherited pass excludes 1,784 cells and leaves 79 open at depth 19.
+Physical refinement closes all remaining cells outside
+\([239/2,479/4]\) in \(F_0/M^2\). Replace this entire parent strip by
+\([239/2,957/8]\) and \([957/8,479/4]\). Recompute the geometry
+independently on each child and cover its full closed
+\([h,d]\times[0,1]\) region in \((\delta,v)\). The children close with
+126 and 103 leaves at maximum depth 21. The final 59 strips span
+\([0,123]\) and have 2,015 excluded leaves, maximum depth 23, and zero
+unresolved cells. The least positive moment margin is in
+\([11107,11108)/10^{12}\). Every midpoint subdivision includes its
+shared face in both children. Compactness gives strictness for the
+closed reading box. Radial mixing toward \(I/25\) gives the same minimum
+at exact purity.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10290
+~~~
+
+The complete standard output has SHA-256
+`44bf81648efa5488ee41b7f173fd31ba1219acbcbc4d78fda1daa5f19908b385`.
+It concatenates the pinned inherited and refined parent streams, the
+two child streams, and the final composition, in that order. The final
+composition has SHA-256
+`68bb204b6d5a1f33bdd3160d297d41d9505c321e09c35353e96761c1c4a474b7`.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
