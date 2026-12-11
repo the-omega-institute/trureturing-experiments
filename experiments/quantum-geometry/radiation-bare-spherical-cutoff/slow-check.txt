@@ -1,0 +1,4 @@
+PASS uniform charged slice, plane, low-p, and summed error exponents
+PASS Hankel recurrence, squared amplitudes, linear and logarithmic coefficients
+PASS signed sphere slice counting and linear moment
+PASS exact transverse cancellation and relative crossover algebra
