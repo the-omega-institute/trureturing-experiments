@@ -175,11 +175,14 @@ The complete derivations are in the overlay input directories
 ## Replay
 
 Use Python 3.11 or newer on a system with the multiprocessing fork
-start method. Run the following from the repository root. The two
-archives contain the byte-pinned inputs for the registered checker and
-the two additional overlays.
+start method. Run the following in a POSIX shell from the repository
+root with both replay directories present. The two archives contain the
+byte-pinned inputs for the registered checker and the two additional
+overlays. Run the block as a script so a failed checksum terminates it
+before extraction.
 
 ```sh
+set -eu
 replay="$PWD/experiments/quantum-geometry/replay/flat-product-five-by-five-19003"
 scratch=$(mktemp -d)
 mkdir "$scratch/core" "$scratch/overlays" "$scratch/work"
@@ -192,8 +195,12 @@ python3 -IBS "$replay/replay.py" --inputs "$scratch/core" --overlay-inputs "$scr
 The relocation manifest gives bundle member names, byte lengths, SHA-256
 digests and the dependency graph. In this mode the entry point verifies
 those bytes before it runs the historical overlays and passes the
-relocated geometry paths to the existing R117 replay. Omitting
-`--overlay-inputs` selects the R120 replay. The checker can read the historical input layout when invoked without `--inputs`.
+relocated geometry paths to the existing R117 replay. The child ignores
+Python environment variables and keeps its script-directory imports.
+Use both absolute input paths as shown for the merged #3044 partition.
+Omitting `--overlay-inputs` stops after R119 when using the relocated
+core inputs. The checker can read the historical input layout when
+invoked without `--inputs`.
 
 The command reruns the exact verifiers, compares their reports and
 ordered residual rows to the originals, and streams the verified R117
@@ -204,3 +211,18 @@ both row subtractions and replay the certificates from the portable
 inputs. The output records exact volumes
 and canonical SHA-256 digests. The global `76013/4000` replay is
 available separately in #3000.
+
+## R124 and R125 balanced-contraction extension
+
+With the same extracted inputs, add `--balanced` to the replay command
+above. The original invocation reports the merged #3044 partition.
+The extension transfers serial 53326 from R115 parent 7365 and a
+closed 48-leaf slab from R115 parent 5945. The successive counts are
+160,034 excluded and 51,657 residual, then **160,082 excluded and
+51,609 residual**. The final residual coordinate volume is
+`51609/17592186044416`.
+
+The checker verifies the original leaf ancestry, both ordered
+subtractions and 1,000 closed cost-band triples for each of the two regions.
+The open-threshold limitation and the separate global bound stated
+above still apply. See the [balanced-contraction derivation](replay/flat-product-five-by-five-19003/balanced-proof.md).
