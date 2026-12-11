@@ -1,0 +1,65 @@
+{
+  "read_only_trureturing_commit": "3c0eb75954dc2c24892b29257643a1d595121b61",
+  "read_only_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "all_read_source_hashes_match_fixed_input_commit": true,
+  "oracle_reasoning": {
+    "status": "COMPLETE",
+    "reason_code": "COMPLETE",
+    "pool": "chrono-chatgpt-pro-pool",
+    "carrier_exit": 0,
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "attempts": 1,
+    "reconnects": 0,
+    "broker_error": null
+  },
+  "oracle_output_used_as_verification": false,
+  "unadopted_oracle_suggestions": [
+    "The early floor(1/(4h))>=1 assertion fails at h=1/2; use floor(1/h) in the complete modulus proof.",
+    "The proposed small-log-N sufficient pair criterion has no established applicability under the inherited enormous lower gap barrier."
+  ],
+  "scope": "conditional written proof and directed supporting arithmetic; no Lean acceptance, physical realization or original-pair exclusion",
+  "dependencies": {
+    "r721/signed_cutoff_tail.json": "62db68ee71fc63a8bfacf6021582a853fa767e2b3bd438c5bea2db6e1d2ec713",
+    "r696/refined_source.json": "32a082d750023cbbe68969dafd889afdeb5eb544c62ae4901c9532897b1da897",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3"
+  },
+  "independent_reviewer_dependencies": {
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "r721/review/cutoff_review.json": "1e83efa289f969cf4f558e46abe43c44a6c986210d7356dbb5c587f60cd8139e",
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r519/anchor_acquisition.py": "3ee463073c47d4e2c0a0b0a564180a0084d4c357a8a30c626285dfb868dc3fcd",
+    "r513/signed_source.py": "32c124acdcc4c2ad945a0b50afc4c212ce918aa22a539a23e6b2b17e78d3ccda",
+    "r503/transport.py": "c138238636332dd75a6bcef737fee4006bbc5fb7e41b766b1393d4aaed9dc568"
+  },
+  "programs": {
+    "negative_collar.py": "9542ec09363b0388ad3ad3dfe77cf44c96700571194965e10f464d6af5beb631",
+    "review/collar_review.py": "2ebc37223f68865aeba3c449401aab0eec4400029b2f323466fdb43c2752ab4b",
+    "review/compare_collar.py": "4b5552f34aa852ee3286bbc0b94d12f696d04d4f808b46a23181b0719d216b0a"
+  },
+  "verification": {
+    "python": "3.12.13",
+    "python_flint": "0.8.0",
+    "producer_exit": 0,
+    "independent_review_carrier_exit": 0,
+    "review_program_exit": 0,
+    "comparison_exit": 0,
+    "producer_checks": 609,
+    "reviewer_checks": 118900,
+    "comparison_checks": 35,
+    "overlapping_checks_total": 119544
+  }
+}

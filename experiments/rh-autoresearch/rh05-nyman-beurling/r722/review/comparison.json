@@ -1,0 +1,28 @@
+{
+  "scope": "sealed independent collar comparison plus inherited-gap no-straddling arithmetic",
+  "producer_sha256": "c9c3058edc7fc5f811137827a2e8d3e4595b4579b7c5e382a346caf5423f01d2",
+  "reviewer_sha256": "c52498de5714be941ca6452baf9252de7a9a0d66b124cfd27739e955e7d3a83e",
+  "producer_program_sha256": "9542ec09363b0388ad3ad3dfe77cf44c96700571194965e10f464d6af5beb631",
+  "reviewer_program_sha256": "2ebc37223f68865aeba3c449401aab0eec4400029b2f323466fdb43c2752ab4b",
+  "checks": {
+    "fixed_producer_or_reviewer_input": 14,
+    "review_result_sealed_independently": 1,
+    "same_twenty_original_occurrences_exactly_once": 1,
+    "sixteen_untargeted_allowances_identical": 1,
+    "independent_nonzero_quantity_enclosures_overlap": 4,
+    "relative_quantity_agreement": 4,
+    "independent_complete_uniform_endpoints": 2,
+    "independent_outward_displayed_endpoint": 2,
+    "independent_exact_supremum_rational_equality": 1,
+    "independently_reassembled_full_denominator_collar_width": 1,
+    "independent_log_width_agreement": 1,
+    "gap_barrier_strictly_exceeds_straddling_cap": 1,
+    "rejected_oracle_small_cutoff_boundary": 1,
+    "original_pair_exclusion_not_claimed": 1
+  },
+  "total_checks": 35,
+  "all_twenty_occurrences_and_full_denominators_retained": true,
+  "model_diverse_verification": false,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
