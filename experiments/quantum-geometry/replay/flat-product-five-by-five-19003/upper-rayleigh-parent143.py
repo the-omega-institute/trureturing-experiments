@@ -29,6 +29,9 @@ INPUTS = {
     "R148_upper_covariance_tag52768": "123b3a26c43e0d262d629e9e56f8fdc83144c2e523b09f1f247ec2bf92e94d96",
     "R151_lower_covariance_tag34466": "c2f029985734c4360206643b07d658ca97644bb91957fdbed02fbfa871d24b6c",
 }
+TAG903_INPUT = {
+    "R154_physical_tag903": "030e3939b2394897b39d7ffce879039485b33a55ca7a93617591d2cdb3d87ab5",
+}
 RESERVED = {902, 903, 34466, 52768}
 
 
@@ -149,14 +152,16 @@ def ancestry(bundle, base, decode_address):
 
 
 def extend(bundle, post512, report, excluded, opened, base, summarize, *,
-           kernel_path=HERE / "upper-covariance-parent129-certificate.py", decode_address):
+           kernel_path=HERE / "upper-covariance-parent129-certificate.py", decode_address,
+           after_tag903=False):
     """Append the same six whole leaves to one authenticated predecessor."""
     if not __debug__:
         raise SystemExit("Enable assertions for the parent 143 certificate.")
     assert (report["threshold"], report["grid"], report["partition_leaves"],
             report["global_inclusive_threshold"]) == ("19003/1000", GRID, 211691, "open")
     by_stage = report["ordered_residual_stages"]
-    predecessor, = [label for label, digest in INPUTS.items() if digest == report["partition_sha256"]]
+    accepted = TAG903_INPUT if after_tag903 else INPUTS
+    predecessor, = [label for label, digest in accepted.items() if digest == report["partition_sha256"]]
     assert LABEL not in by_stage and LABEL not in excluded and LABEL not in report["by_exclusion_pass"]
     input_summary = summarize(report, excluded, opened, report["remaining_tagged_rows_sha256"])
     assert all(value == report[key] == by_stage[predecessor][key]
@@ -238,7 +243,7 @@ def extend(bundle, post512, report, excluded, opened, base, summarize, *,
         **report, **final,
         "by_exclusion_pass": {**report["by_exclusion_pass"], LABEL: transfer},
         "ordered_residual_stages": {**by_stage, LABEL: {
-            **final, "transferred": transfer, "predecessor_partition_sha256": INPUTS[predecessor],
+            **final, "transferred": transfer, "predecessor_partition_sha256": accepted[predecessor],
             "selected_ordered_tagged_rows_sha256": selected.hexdigest(),
             "unchanged_leaf_endpoints_sha256": leaf_endpoints,
         }},
