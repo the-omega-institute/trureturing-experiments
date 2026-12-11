@@ -1,0 +1,87 @@
+name: Offline actual xi scientific selftest
+on:
+  pull_request:
+    paths:
+      - 'experiments/xi-selftest/**'
+      - '.github/workflows/xi-selftest.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/xi-selftest/**'
+      - '.github/workflows/xi-selftest.yml'
+permissions:
+  contents: read
+jobs:
+  grid:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/xi-selftest
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing
+          ref: 862085db84a85c81122942cab97a5dffeccc8b06
+          path: historical
+          sparse-checkout: |
+            tools/Makefile
+            tools/scripts/agent/test_xi_quantization.py
+            tools/scripts/agent/xi_quantization.py
+            tools/scripts/agent/gpu5040/state_store.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
+        with:
+          version: 2026.11.12
+          install: false
+          cache: false
+      - name: Run the original Make selftest and the selected native component checks
+        working-directory: source/experiments/xi-selftest
+        shell: bash
+        run: |
+          cargo fmt --check
+          cargo build --release --locked
+          make -C "$GITHUB_WORKSPACE/historical/tools" xi-quantization-test
+          python3 -IB pack.py "$GITHUB_WORKSPACE/historical/tools/scripts/agent" target/release/author.pyz
+          cp readings.py reference.json target/release/
+          python3 -IB tests/installed.py target/release/trureturing-xi-selftest
+      - name: Verify the scientific selftest exit decision
+        if: matrix.platform != 'linux-aarch64'
+        working-directory: source/experiments/xi-selftest
+        shell: bash
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            archive=verus-0.2026.04.24.f8e1704-x86-linux.zip
+            digest=36b3268ed3a70d948d0d7cb59a5397c54c52e519fc4a644311dadec02d240ce9
+            verifier=verus-x86-linux/verus
+          else
+            archive=verus-0.2026.04.24.f8e1704-arm64-macos.zip
+            digest=023e0a6e67bb9927f43a8757ebdec318b50cbfe1fec4a1c320c53d5fd71008e7
+            verifier=verus-arm64-macos/verus
+          fi
+          curl --fail --location --retry 3 "https://github.com/verus-lang/verus/releases/download/release/0.2026.04.24.f8e1704/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "$digest  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
+      - name: Package the tested binary
+        working-directory: source/experiments/xi-selftest
+        run: tar -czf "$RUNNER_TEMP/trureturing-xi-selftest-${{ matrix.platform }}.tar.gz" -C target/release trureturing-xi-selftest author.pyz readings.py reference.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-xi-selftest-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-xi-selftest-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error

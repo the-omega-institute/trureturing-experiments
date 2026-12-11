@@ -1,0 +1,16 @@
+[tools."http:trureturing-xi-quantization-grid"]
+version = "0.1.0-alpha.2.pr.3209"
+bin = "trureturing-xi-quantization-grid"
+headers = { "Cache-Control" = "no-cache" }
+
+[tools."http:trureturing-xi-quantization-grid".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-quantization-grid-v0.1.0-alpha.2.pr.3209/trureturing-xi-quantization-grid-macos-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:a485b62c856e7c14590c262d23cc781afe7096af9a28def434aa9730607ffe55"
+
+[tools."http:trureturing-xi-quantization-grid".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-quantization-grid-v0.1.0-alpha.2.pr.3209/trureturing-xi-quantization-grid-linux-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:141c7fd7463b051caf1816a5991272c280f7a944de6f517559ecc099c195a6fb"
+
+[tools."http:trureturing-xi-quantization-grid".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-quantization-grid-v0.1.0-alpha.2.pr.3209/trureturing-xi-quantization-grid-linux-x86_64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:9dc43d82a8b7f66a1c84dfc9e8545cf9cf142048851d9d1dc92ec64c5fe9986a"

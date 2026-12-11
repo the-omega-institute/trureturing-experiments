@@ -1,0 +1,16 @@
+[tools."http:trureturing-xi-mps"]
+version = "0.1.0-alpha.1.pr.3214"
+bin = "_trureturing_xi_mps.abi3.so"
+headers = { "Cache-Control" = "no-cache" }
+
+[tools."http:trureturing-xi-mps".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-mps-v0.1.0-alpha.1.pr.3214/trureturing-xi-mps-macos-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:533aa11c7773c5b2812e9aa6ecfb1a1b7ba76a359477ccd45ab3b6afb0fcc6a8"
+
+[tools."http:trureturing-xi-mps".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-mps-v0.1.0-alpha.1.pr.3214/trureturing-xi-mps-linux-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:780a7ea053f0f167b0ad0a5e31873f1830fe0f5eaf654e146f6dc9c74069fb45"
+
+[tools."http:trureturing-xi-mps".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-mps-v0.1.0-alpha.1.pr.3214/trureturing-xi-mps-linux-x86_64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:fe8e775fb984d025a6539bce2bc454be51e924f66a3427924f3deb57ec89c981"
