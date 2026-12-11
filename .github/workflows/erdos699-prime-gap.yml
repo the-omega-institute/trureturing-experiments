@@ -28,19 +28,12 @@ jobs:
           path: source
           sparse-checkout: experiments/erdos699-prime-gap
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: aaee94f1ea40514f03cea32d2b0ba18501f832c9
-          path: certificates
-          sparse-checkout: tools/scripts/agent/openproblem
-          persist-credentials: false
       - name: Build and reproduce the published prime-gap certificate
         working-directory: source/experiments/erdos699-prime-gap
         run: |
           cargo fmt --check
           cargo build --release --locked
-          python3 tests/reproduce.py "$GITHUB_WORKSPACE/certificates/tools/scripts/agent/openproblem/erdos699-prime-gap-sieve.txt" target/release/trureturing-erdos699-prime-gap
+          python3 tests/reproduce.py "author/erdos699-prime-gap-sieve.txt" target/release/trureturing-erdos699-prime-gap
       - name: Verify segment bounds and record-gap selection
         if: matrix.platform != 'linux-aarch64'
         working-directory: source/experiments/erdos699-prime-gap

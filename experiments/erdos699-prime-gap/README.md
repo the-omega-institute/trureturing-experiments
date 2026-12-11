@@ -5,3 +5,5 @@ Run `trureturing-erdos699-prime-gap [endpoint [segment_odds]]` to write the JSON
 Native CI compares the default output byte for byte with the original C++17 program, checks short intervals using trial division, and checks rejected inputs. Verus verifies the segment boundary and the strict gap comparison used by the executable. The sieve, parser, allocation and JSON formatting are checked by execution.
 
 [Historical program and volume](https://github.com/the-omega-institute/trureturing/pull/9755) · [Recorded finite result](https://github.com/the-omega-institute/trureturing/issues/9670#issuecomment-5815122495)
+
+[Original programs, reproduction commands and references](author/README.md)

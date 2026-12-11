@@ -28,21 +28,13 @@ jobs:
           path: source
           sparse-checkout: experiments/erdos699-lucas
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: 5a0204a09ccbb0090325289a099b0c9c8592f039
-          path: author
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/scripts/agent/openproblem/erdos699-i3-lucas-reduction-check.py
-          persist-credentials: false
       - name: Compare the complete finite Lucas audit
         working-directory: source/experiments/erdos699-lucas
         run: |
           cargo fmt --check
           cargo test --release --locked
           cargo build --release --locked
-          python3 -I -B "$GITHUB_WORKSPACE/author/tools/scripts/agent/openproblem/erdos699-i3-lucas-reduction-check.py" > "$RUNNER_TEMP/author.stdout"
+          python3 -I -B "author/erdos699-i3-lucas-reduction-check.py" > "$RUNNER_TEMP/author.stdout"
           target/release/trureturing-erdos699-lucas > "$RUNNER_TEMP/actual.stdout"
           cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/actual.stdout"
       - name: Prove the Lucas digit comparison and termination

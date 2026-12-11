@@ -28,20 +28,13 @@ jobs:
           path: source
           sparse-checkout: experiments/curling-numbers
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: 70f8dd22bee2c4c3165620d746c047d1e8197847
-          path: certificates
-          sparse-checkout: tools/scripts/agent/openproblem
-          persist-credentials: false
       - name: Reproduce the paper examples and the original search shards
         working-directory: source/experiments/curling-numbers
         run: |
           cargo fmt --check
           cargo test --release --locked
           cargo build --release --locked
-          python3 tests/reproduce.py "$GITHUB_WORKSPACE/certificates/tools/scripts/agent/openproblem/curling-doubly-rotten.c" target/release/trureturing-curling-numbers
+          python3 tests/reproduce.py "author/curling-doubly-rotten.c" target/release/trureturing-curling-numbers
       - name: Verify strict tail comparison and shard progression
         if: matrix.platform != 'linux-aarch64'
         working-directory: source/experiments/curling-numbers

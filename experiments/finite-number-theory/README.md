@@ -17,3 +17,5 @@ The commands shown were checked with Python 3.12.13. Compare both standard outpu
 The Wang H₆ command above uses the default four-branch table comparison. The low-layer command reproduces layers 2–4. The complete single-branch H₆ factorization has a separate, longer runtime.
 
 The source snapshot preserves the file modes and bytes of the Tools release used by the downstream checkout. [Tools source](https://github.com/the-omega-institute/trureturing-tools/tree/9a1740e55c7f8d0419d8049aea47a6e05488db38/tools/scripts/agent/openproblem) · [Recorded author and release comparisons](https://github.com/the-omega-institute/trureturing/issues/36447#issuecomment-7619757498)
+
+[Original programs, reproduction commands and references](author/README.md)
