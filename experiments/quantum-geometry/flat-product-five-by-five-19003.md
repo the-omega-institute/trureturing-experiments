@@ -595,3 +595,13 @@ closed rational bands have a strict floor-minus-cap margin greater than
 \(37/1000\) at the inclusive score premise \(19003/1000\).
 The partition has 177,811 excluded leaves and 33,880 remaining closed
 leaves, beginning at tag 559. The global inclusive threshold remains open.
+
+## Fixed Rayleigh exclusion in R115 parent 143
+
+The opt-in `--parent143-fixed-rayleigh` flag transfers the six closed tags
+559, 560, 561, 908, 909 and 1180, with empty suffixes. The certificate uses
+the physical leading-five covariance of the collision pair. Its uniform
+Rayleigh bound contradicts the ambient upper compression throughout the
+closed coordinate hull. The retained count is 33,876 after the 357-cell
+stage, 33,875 through tag 52768, and 33,874 through tag 34466. See the
+[parent 143 proof](replay/flat-product-five-by-five-19003/upper-rayleigh-parent143-proof.md).
