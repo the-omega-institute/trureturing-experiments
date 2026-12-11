@@ -561,3 +561,22 @@ Use the same relocated input bundles and scratch directory documented
 above. The replay reports 177,809 excluded cells and 33,882 remaining
 closed cells. Tag 52768 is still in this mode's residual. The global
 inclusive threshold remains open.
+
+## Closed tag 52768 after the 357-cell batch
+
+Run `replay.py --r148-closed-batch-plus-tag52768` with the same input
+bundles and scratch options. The continuation reads the verified
+[exact certificate](replay/flat-product-five-by-five-19003/upper-covariance-tag52768-certificate.json)
+as a pinned input. It matches the whole leaf in the ordered residual
+and original projection stream, then transfers that leaf under its own
+exclusion pass.
+
+The certificate uses the same physical frame and shift \(1/80\).
+Its \(16\times16\) rational bands cover the entire closed displacement
+and mixing rectangle and prove a strict positive margin greater than
+\(1/5000\). The resulting covariance lower bound
+\(\lambda_{\max}(\Gamma_2)>4-s^2+1/80\) contradicts the physical
+compression on this cell at the inclusive score premise \(19003/1000\).
+The composed partition has 177,810 excluded cells and 33,881 remaining
+closed cells, beginning at tag 559. The global inclusive threshold
+remains open.
