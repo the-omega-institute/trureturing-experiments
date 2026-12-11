@@ -1,0 +1,17 @@
+R=3 inclusive plane(N,S)=(28, 136) off(N,S)=(94, 336)
+R=3 strict plane(N,S)=(24, 100) off(N,S)=(68, 192)
+R=17 inclusive plane(N,S)=(900, 129244) off(N,S)=(19578, 2230408)
+R=17 strict plane(N,S)=(888, 125776) off(N,S)=(19488, 2214224)
+R=32 inclusive plane(N,S)=(3208, 1639000) off(N,S)=(133856, 54450392)
+R=32 strict plane(N,S)=(3204, 1634904) off(N,S)=(133854, 54450392)
+R=64 inclusive plane(N,S)=(12852, 26292488) off(N,S)=(1085064, 1772371160)
+R=64 strict plane(N,S)=(12848, 26276104) off(N,S)=(1085062, 1772371160)
+R=257/4 inclusive plane(N,S)=(12964, 26752592) off(N,S)=(1097752, 1806996976)
+R=257/4 strict plane(N,S)=(12964, 26752592) off(N,S)=(1097752, 1806996976)
+R=128 inclusive plane(N,S)=(51432, 421021680) off(N,S)=(8731352, 57130214528)
+R=128 strict plane(N,S)=(51428, 420956144) off(N,S)=(8731350, 57130214528)
+R=256 winding=24 p_- in [1.520914930754309217, 1.520914930754309218] R^2 detuning(p_+) in [-0.38434366, -0.38434365]
+R=4097/4 winding=97 p_- in [1.496780064473922445, 1.496780064473922446] R^2 detuning(p_+) in [-0.39676787, -0.39676786]
+R=1048576 winding=98896 p_- in [1.499994408045123271, 1.499994408045123272] R^2 detuning(p_+) in [-0.39506468, -0.39506467]
+Both longitudinal signs use h=|n_1| in the #3220 carrier.
+At h=0 the carrier is exactly 1 and its charge derivative is 0.
