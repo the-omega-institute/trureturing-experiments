@@ -26,7 +26,7 @@ for first, last in ((-1, 0), (1, 0), (0, 229376), (2**63-1, 2**63-1)):
     else:
         raise AssertionError((first, last))
 assert not (package/'lib/operator/prime_slabs/search.metal').exists()
-command = package/'trureturing-prime-slab-kernel'
+command = package/'trureturing-prime-slab-kernel.py'
 loader = importlib.machinery.SourceFileLoader('issued_slab', str(command))
 spec = importlib.util.spec_from_loader(loader.name, loader)
 issued = importlib.util.module_from_spec(spec)

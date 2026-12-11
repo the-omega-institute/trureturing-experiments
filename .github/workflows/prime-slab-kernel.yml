@@ -80,7 +80,7 @@ jobs:
           "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
       - name: Package the tested binary
         working-directory: source/experiments/prime-slab-kernel
-        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-kernel-${{ matrix.platform }}.tar.gz" -C "$RUNNER_TEMP/issued" trureturing-prime-slab-kernel _trureturing_prime_slab_kernel.abi3.so lib
+        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-kernel-${{ matrix.platform }}.tar.gz" -C "$RUNNER_TEMP/issued" trureturing-prime-slab-kernel.py _trureturing_prime_slab_kernel.abi3.so lib
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: trureturing-prime-slab-kernel-${{ matrix.platform }}

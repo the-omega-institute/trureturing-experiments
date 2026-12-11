@@ -1,6 +1,6 @@
 # Prime-slab Metal search
 
-Run the installed trureturing-prime-slab-kernel command with the registered
+Run the installed trureturing-prime-slab-kernel.py command with the registered
 search, verify or device-test arguments. Use the original Python 3.12 environment
 with torch 2.8.0, numpy 2.0.2 and python-flint 0.8.0. GPU search and device tests
 require an Apple Metal device. Saved-window verification also runs on Linux.

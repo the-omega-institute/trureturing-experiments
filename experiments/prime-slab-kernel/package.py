@@ -22,6 +22,6 @@ for name, digest in members.items():
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
 copyfile(module, destination / '_trureturing_prime_slab_kernel.abi3.so')
-command = destination / 'trureturing-prime-slab-kernel'
+command = destination / 'trureturing-prime-slab-kernel.py'
 copyfile(crate / 'driver.py', command)
 command.chmod(0o755)
