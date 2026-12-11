@@ -110,6 +110,93 @@ struct Offsets {
 };
 
 using Branches = std::array<int,9>;
+// Observe the fixed R137 controller without changing catalogue action selection.
+constexpr std::array<Branches, 9> r137_dispatch{{
+    {8129, 7769, 7969, 7959, 7959, 7962, 7962, 7962, 7963},
+    {7763, 7378, 7636, 7624, 7624, 7637, 7637, 7637, 7637},
+    {7967, 7642, 7831, 7823, 7822, 7826, 7826, 7827, 7827},
+    {7958, 7632, 7822, 7814, 7815, 7819, 7819, 7818, 7817},
+    {7958, 7632, 7823, 7815, 7815, 7818, 7818, 7818, 7818},
+    {7963, 7638, 7827, 7819, 7819, 7823, 7823, 7821, 7821},
+    {7963, 7638, 7827, 7819, 7819, 7823, 7822, 7821, 7822},
+    {7963, 7638, 7827, 7819, 7819, 7821, 7821, 7822, 7822},
+    {7962, 7636, 7826, 7818, 7818, 7821, 7821, 7822, 7821},
+}};
+using Exact = __uint128_t;
+constexpr Exact fine_unit = Exact(unit) * unit;
+static_assert(2000 * fine_unit < ~Exact(0));
+
+struct RiskBounds {
+    Exact size_lo, size_hi, miss_lo, miss_hi;
+};
+
+void print_exact(std::ostream& out, Exact x) {
+    if (x >= 10) print_exact(out, x / 10);
+    out << char('0' + x % 10);
+}
+
+void print_bounds(std::ostream& out, const RiskBounds& risk) {
+    for (const Exact value : {risk.size_lo, risk.size_hi, risk.miss_lo, risk.miss_hi}) {
+        out << ' ';
+        print_exact(out, value);
+    }
+    out << '\n';
+}
+
+// Inputs share a scale. Output numerators have 2000 times that scale.
+// The even-numbered signal rows are the physically attained low-p rows.
+RiskBounds fold_risks(const std::vector<RiskBounds>& children, const Branches& edges) {
+    constexpr std::array<int, 6> start{0,1,2,3,5,7};
+    RiskBounds worst{};
+    for (int k = 0; k < 6; ++k) {
+        RiskBounds dot{};
+        for (int j = 0; j < 6; ++j) {
+            const int a = start[j], b = a + (j >= 3);
+            const auto& left = children[edges[a]];
+            const auto& right = children[edges[b]];
+            dot.size_lo += null_laws[k][j] * (left.size_lo + right.size_lo);
+            dot.size_hi += null_laws[k][j] * (left.size_hi + right.size_hi);
+            dot.miss_hi += signal_laws[k][j] * (left.miss_hi + right.miss_hi);
+            if (k % 2 == 0)
+                dot.miss_lo += signal_laws[k][j] * (left.miss_lo + right.miss_lo);
+        }
+        worst.size_lo = std::max(worst.size_lo, dot.size_lo);
+        worst.size_hi = std::max(worst.size_hi, dot.size_hi);
+        worst.miss_lo = std::max(worst.miss_lo, dot.miss_lo);
+        worst.miss_hi = std::max(worst.miss_hi, dot.miss_hi);
+    }
+    return worst;
+}
+
+void export_r137(std::ostream& out, const std::vector<RiskBounds>& fine) {
+    std::vector<bool> used(fine.size());
+    for (const auto& branch : r137_dispatch) {
+        for (int state : branch) {
+            assert(0 <= state && static_cast<std::size_t>(state) < fine.size());
+            used[state] = true;
+        }
+    }
+    for (std::size_t state = 0; state < fine.size(); ++state) {
+        if (used[state]) {
+            out << "leaf " << state;
+            print_bounds(out, fine[state]);
+        }
+    }
+    std::vector<RiskBounds> children;
+    Branches root{};
+    for (int i = 0; i < 9; ++i) {
+        root[i] = i;
+        out << "dispatch " << i;
+        for (int state : r137_dispatch[i]) out << ' ' << state;
+        out << '\n';
+        children.push_back(fold_risks(fine, r137_dispatch[i]));
+        out << "child " << i;
+        print_bounds(out, children.back());
+    }
+    out << "root";
+    print_bounds(out, fold_risks(children, root));
+}
+
 struct Action {
     Offsets offsets;
     Branches indices;
@@ -275,13 +362,18 @@ std::vector<Terminal> load_terminal(const char* frontier_path) {
 }
 
 template <int depth>
-int replay(int tail, int cap, int passes, int alignment, const char* frontier_path, const char* snapshot_path) {
+int replay(int tail, int cap, int passes, int alignment, const char* frontier_path, const char* snapshot_path, const char* r137_path) {
     const Grid<depth> grid;
     constexpr int states = Grid<depth>::states;
     std::vector<Wide> values(states), next(states);
     std::vector<Wide> sizes(states), next_sizes(states);
     constexpr Wide size_floor = (static_cast<__uint128_t>(unit)*1242714149) / 125000000000ULL;
     std::vector<Offsets> actions(states);
+    std::vector<RiskBounds> fine, fine_next;
+    if (r137_path) {
+        fine.resize(states);
+        fine_next.resize(states);
+    }
     const auto terminal = load_terminal(frontier_path);
     for (int i = 0; i < states; ++i) {
         const Wide bound = terminal_denominator * grid.nodes[i] / budget;
@@ -291,6 +383,12 @@ int replay(int tail, int cap, int passes, int alignment, const char* frontier_pa
         assert(unit % terminal_denominator == 0);
         sizes[i] = row.size * (unit / terminal_denominator);
         values[i] = row.miss * (unit / terminal_denominator);
+        if (r137_path) {
+            static_assert(fine_unit % terminal_denominator == 0);
+            const Exact size = row.size * (fine_unit / terminal_denominator);
+            const Exact miss = row.miss * (fine_unit / terminal_denominator);
+            fine[i] = {size, size, miss, miss};
+        }
     }
     const int root = grid.locate(private_root).index;
     std::ofstream snapshot(snapshot_path);
@@ -334,10 +432,29 @@ int replay(int tail, int cap, int passes, int alignment, const char* frontier_pa
                 worst_size = std::max(worst_size, sum);
             }
             next_sizes[i] = (worst_size + 1999) / 2000;
+            if (r137_path && t <= 1291) {
+                const auto dots = fold_risks(fine, selected.indices);
+                auto& bounds = fine_next[i];
+                bounds = {dots.size_lo / 2000, (dots.size_hi + 1999) / 2000,
+                          dots.miss_lo / 2000, (dots.miss_hi + 1999) / 2000};
+                assert(bounds.size_lo <= bounds.size_hi && bounds.miss_lo <= bounds.miss_hi);
+                assert(bounds.size_hi <= next_sizes[i] * Exact(unit));
+                assert(bounds.miss_hi <= next[i] * Exact(unit));
+            }
         }
         assert(std::is_sorted(next.rbegin(), next.rend()));
         values.swap(next);
         sizes.swap(next_sizes);
+        if (r137_path && t <= 1291) {
+            fine.swap(fine_next);
+            if (t == 1291) {
+                std::ofstream out(r137_path);
+                assert(out);
+                export_r137(out, fine);
+                out.close();
+                assert(out);
+            }
+        }
         if (t % 50 == 0 || t < 10 || t >= 1288 || t == cap) {
             std::cout << depth << ' ' << tail << ' ' << passes << ' ' << alignment << ' '
                       << t << ' ' << grid.nodes[root] << ' ' << values[root] << ' ' << sizes[root];
@@ -357,15 +474,19 @@ int replay(int tail, int cap, int passes, int alignment, const char* frontier_pa
 }
 
 int main(int argc, char** argv) {
-    assert(argc == 8);
+    if (argc != 8 && argc != 9) return 2;
     const int depth = std::atoi(argv[1]), tail = std::atoi(argv[2]), cap = std::atoi(argv[3]);
     const int passes = std::atoi(argv[4]), alignment = std::atoi(argv[5]);
     assert(tail == 3 && cap >= tail && passes >= 0 && alignment >= 0);
+    const char* r137_path = argc == 9 ? argv[8] : nullptr;
+    if (r137_path && (depth != 9 || cap != 1293 || passes != 10 || alignment != 16
+                     ))
+        return 2;
     switch (depth) {
-    case 7: return replay<7>(tail, cap, passes, alignment, argv[6], argv[7]);
-    case 8: return replay<8>(tail, cap, passes, alignment, argv[6], argv[7]);
-    case 9: return replay<9>(tail, cap, passes, alignment, argv[6], argv[7]);
-    case 10: return replay<10>(tail, cap, passes, alignment, argv[6], argv[7]);
+    case 7: return replay<7>(tail, cap, passes, alignment, argv[6], argv[7], r137_path);
+    case 8: return replay<8>(tail, cap, passes, alignment, argv[6], argv[7], r137_path);
+    case 9: return replay<9>(tail, cap, passes, alignment, argv[6], argv[7], r137_path);
+    case 10: return replay<10>(tail, cap, passes, alignment, argv[6], argv[7], r137_path);
     }
     return 2;
 }
