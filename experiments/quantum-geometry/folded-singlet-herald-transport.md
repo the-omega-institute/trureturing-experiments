@@ -1160,14 +1160,14 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 At \(a=809539/13750809539\), the minimum hard cap on active paid
 attempts is **1292** with private controller randomness in the
 registered class admitting the equal-failure full-record pair below.
-The deterministic bracket is **[1292,1296]** in that class.
+The deterministic bracket is **[1292,1294]** in that class.
 The three registrations have different budgets.
 
 | Registration | Minimum active paid cap | Open endpoint |
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1296]\), private randomness \(1292\) | Exact deterministic minimum |
+| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1294]\), private randomness \(1292\) | Exact deterministic minimum |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1414,6 +1414,65 @@ hypothesis \(h\) is \(1292(1-\eta_h)\), in
 \([17765000000000/13750809539,1292]\). With the admitted cap-1291
 converse, the registered minimum with private randomness is 1292.
 
+#### A record-deterministic cap of 1294
+
+At every supported full good history, refine each of the joint
+erasure, other-spin return and nonjoint erasure bins by its recorded
+basis. Each such bin's mass is fixed before the fresh fair basis
+draw. The other-spin return mass sums over the signed outcome. Thus
+the last three bins each split into two equiprobable sub-bins.
+The first three stay single. A causal instrument may see everything
+in the current record before choosing its next conditional law.
+
+For \(t\) attempts left and budget node \(j\), store one grid child
+for each single bin and one \(X/Y\) child pair for each refined bin.
+For a child statistic \(f\), write \(S_i(f)\) for twice the child value
+on a single bin, or the sum of the \(X/Y\) values on a refined bin.
+The local action must satisfy
+\[
+ \max_{v\in\mathcal V_0}\sum_i v_i S_i(j)\le2000j .
+\]
+Here \(\mathcal V_0,\mathcal V_1\) are the six null and six signal
+vertices of the registered hulls, with integer bin weights of
+denominator \(1000\). The rounded-up signal miss bound is
+\[
+ M_t(j)=\left\lceil
+ \frac{\max_{v\in\mathcal V_1}\sum_i v_i S_i(M_{t-1})}{2000}
+ \right\rceil .
+\]
+The replay also propagates a rounded-up null positive bound using
+\(\mathcal V_0\) and the same selected action. At zero attempts the
+terminal output is positive exactly at the largest budget node.
+Each child bound applies to all later histories. Averaging two such
+bounds within the current bin is valid because its current rate
+precedes the fair draw.
+
+For two attempts left the search includes deterministic short
+policies built from all \(512\) acceptance masks for the nine
+terminal outcomes. A dominated child mask or child pair can be
+replaced because the vertex weights are nonnegative. The replay
+checks every selected short policy by direct expansion of the
+vertex sums. With up to four attempts left it can also use the
+joint-herald and basis projection of the remaining trials. Its
+conditional one-record weights are \((16,16,9,9)/50\) under either
+hypothesis at every full history, so its word weights are exact
+products. Subset sums give the largest attainable positive mass
+within the current budget. Choosing the first subset of that mass
+in a fixed word order makes the terminal rule deterministic.
+Every continuation uses an actual grid node.
+
+Use the native replay's dyadic grid of \(21{,}505\) nodes and budget
+denominator \(2^{30}\). At the verified root label \(10{,}665{,}984\)
+the good size and miss bounds are respectively
+\(9933257669/10^{12}\) and \(9929320990/10^{12}\). Applying the
+registered pre-active charge gives
+\(109913465559/11000647631200\) and \(10987016209/1100064763120\),
+each strictly below \(1/100\). The policy uses exactly \(1294\) paid
+attempts on \(G\) and zero on a forced no-call. The known full-record
+cap-1291 exclusion gives the deterministic bracket \([1292,1294]\)
+in the class admitting its common-failure witness. The exact
+deterministic optimum remains open.
+
 #### R109 attains deterministic cap 1296
 
 Use the R108 six-bin core and offset selector for 1292 paid attempts,
@@ -1561,6 +1620,7 @@ checkout.
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py --larger-allowance
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1292-private
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1294
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1296
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1309
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1303-private

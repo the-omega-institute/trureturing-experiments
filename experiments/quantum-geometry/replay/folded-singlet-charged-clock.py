@@ -158,6 +158,28 @@ def check_deterministic_1296():
     print(f"expected_active_paid_range=[{cap * (1 - LARGER_ALLOWANCE)},{cap}]")
 
 
+def check_deterministic_1294():
+    with TemporaryDirectory(prefix="folded-record-deterministic-1294-") as temp:
+        binary = Path(temp) / "charged-record"
+        compile_clock("folded-singlet-charged-record-1294.cpp", binary)
+        result = run([str(binary), "9", "0", "1294", "10", "16"],
+                     check=True, capture_output=True, text=True)
+
+    assert result.stderr == "", result.stderr
+    row = tuple(map(int, result.stdout.splitlines()[-1].split()))
+    assert row == (9, 0, 10, 16, 1294, 10665984, 9929320990, 9933257669,
+                   10665984, 9929320990, 9933257669)
+    cap, root, miss, size = row[4:8]
+    bounds = Q(size, UNIT), Q(miss, UNIT)
+    print(f"cap={cap} root={root} recorded_outcomes=9")
+    print(f"conditional_size_upper={bounds[0]}")
+    print(f"conditional_miss_upper={bounds[1]}")
+    report_charge(LARGER_ALLOWANCE, LARGER_TARGET, bounds,
+                  (Q(109913465559, 11000647631200), Q(10987016209, 1100064763120)),
+                  Q(66742331, 990066742331))
+    print(f"expected_active_paid_range=[{cap * (1 - LARGER_ALLOWANCE)},{cap}]")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -172,6 +194,8 @@ def main():
                         help="certify the 1303-attempt policy with a private terminal draw")
     branch.add_argument("--larger-allowance-1292-private", action="store_true",
                         help="certify the R108 1292-attempt policy with a private terminal draw")
+    branch.add_argument("--larger-allowance-1294", action="store_true",
+                        help="certify the record-deterministic 1294-attempt policy")
     branch.add_argument("--larger-allowance-1296", action="store_true",
                         help="certify the R109 deterministic 1296-attempt policy")
     branch.add_argument("--larger-allowance-1397", action="store_true",
@@ -180,6 +204,9 @@ def main():
 
     first = run_path(str(HERE / "folded-singlet-first-passage.py"))
     first["check_physical_fixtures"]()
+    if args.larger_allowance_1294:
+        check_deterministic_1294()
+        return
     if args.larger_allowance_1296:
         check_deterministic_1296()
         return
