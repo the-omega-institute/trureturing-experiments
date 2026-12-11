@@ -1,0 +1,71 @@
+{
+  "repository": "the-omega-institute/trureturing",
+  "fixed_read_only_base": "5b9e1c4267ab9277b24d385b5b5afea454e6e70c",
+  "inspected_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "inspected_sources_match_fixed_input": true,
+  "python_version": "3.12.13",
+  "python_flint_version": "0.8.0",
+  "reasoning": {
+    "status": "COMPLETE",
+    "pool": "chrono-chatgpt-pro-pool",
+    "carrier_exit": 0,
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "attempts": 1
+  },
+  "oracle_role": "reasoning_only_not_numerical_verification",
+  "oracle_rejected_claims": {
+    "D_requires_doubling": "D_star=2D applies to raw sum; actual (t^3)/2 prefactor restores D exactly",
+    "fractional_power_interpretation": "actual prefactor is (t^3)/2, never t^(3/2)",
+    "Bernoulli_cosine_coefficient_one_over_two_pi_squared": "at zero this gives 1/12, while B2(0)=1/6; actual cosine coefficient is 1/pi^2"
+  },
+  "proposed_literature_used_as_premise": false,
+  "verification_commands": [
+    {
+      "command": "python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r728/signed_r611_tail.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r728/review/cutoff_review.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r728/review/compare_cutoff.py",
+      "exit_code": 0
+    }
+  ],
+  "supporting_assertions": {
+    "producer": 272,
+    "independent_reviewer": 1200,
+    "comparison": 170,
+    "total_overlapping": 1642
+  },
+  "independence": "independent implementations, same Codex model family, Arb and inherited suppliers",
+  "fresh_Lean_compilation": false,
+  "physical_realization_verified": false,
+  "new_verified_route_milestone": false,
+  "formalization_allocation_supplied": false,
+  "current_Nyman_title_PR_query": [
+    {
+      "number": 43478,
+      "observed_source_scope": "shifted-Xi shrinking-cap curvature; different consumer"
+    }
+  ],
+  "next_current_R588_endpoint": -24509,
+  "next_R588_head": [
+    -24508,
+    -24477
+  ],
+  "next_R588_first_remaining": -24476,
+  "next_anchor": "5/8",
+  "bounded_final_result_audit": "accept",
+  "oracle_staging_removed": true
+}
