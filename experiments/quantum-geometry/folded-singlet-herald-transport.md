@@ -957,6 +957,204 @@ separate. The paid-clock replay checks both conditional errors, the
 coupled Born endpoints, all 19 paired activation traces, and the
 inclusive deadline.
 
+### R97 public charged no-call at the calibrated allowance
+
+At the calibrated allowance \(a_*=3058803/10^{12}\), the minimum
+deterministic active paid cap for the public charged no-call model,
+allowing privately randomized rules, lies in **[1290,1394]**. The
+original good-transfer problem with two conditional error budgets of
+\(1/100\) has enclosure **[1289,1394]** and feasibility at **1289 is open**.
+The common allowance \(a_*\) is the rational value taken from the
+previous cap-1404 calibration guarantee.
+
+#### Registration and retained observations
+
+Use the original ordered assignment \(+1\), common precommitted shot
+schedule, and signed return frame. Before any active attempt report
+whether the transferred calibration is usable, \(G\), and retain any
+public calibration label \(J\). Under hypothesis \(h=0,1\), assume
+\(\eta_h=P_h(G^c)\le a_*\). On \(G^c\) issue a forced public no-call,
+with unit loss under each hypothesis. On \(G\) the decisions are
+positive or negative. The two unconditional losses are
+\[
+  \alpha=P_0(G^c)+P_0(G,\text{positive}),\qquad
+  \beta=P_1(G^c)+P_1(G,\text{negative}).
+\]
+Require each to be at most \(1/100\). Count every active attempt on
+\(G\), including herald failure and survival erasure. Calibration and
+controls are costed separately.
+
+On \(G\) a paid record consists of the trial ID and assignment, both
+committed flags with their timing, the basis even on erasure, the
+return bit, and the signed raw spin \(z\) and outcome \(o\) when
+returned. Given \(G\), every supported live history of these full paid
+records, including its public calibration information \(J\), has a
+committed same-ID joint herald mass of \(16/25\), accepted spin marginal
+\(I/2\), and equal coherent arms. Arm- and spin-preserving survival is
+basis- and outcome-independent and precedes a fresh fair \(X/Y\)
+draw. The original score map has \(T=o\) on returned \(Y,z=+1\)
+records and \(T=0\) elsewhere. The null requires \(q=P(|T|=1)\le4/25\)
+and \(E[T]\le0\). The signal requires \(R\ge13/25\) and
+\(\lvert g_+-1\rvert\le1/10\) with \(c_{+,+}=(4+3i)g_+/5\).
+These are premises at each supported live good history. The class
+contains the causal good-law pair below with a common fixed public
+label and \(\eta_0=\eta_1=a_*\). The transfer and the per-hypothesis
+failure allowance are premises of the registered model.
+
+For a fixed public label \(j\), write \(P_h^j(x)\) for the conditional
+good law of the complete paid record \(x\) and \(w_h(j)=P_h(G,J=j)\).
+The unconditional good mass at \((j,x)\) is \(w_h(j)P_h^j(x)\). Thus
+on \(G\) the observation and paid-kernel premises are those of the
+good-transfer problem, with \(j\) available to the decision rule.
+Every bound uniform in good histories and public labels also holds
+after averaging over the good labels. For a common failure rate \(a\),
+the unconditional budget on each side is equivalent to the
+conditional target \((1/100-a)/(1-a)\), which equals
+\(9996941197/999996941197\) at \(a=a_*\).
+
+#### The 1289-attempt converse uses the full paid record
+
+For a null parameter \(q\) and signal parameter \(s\), use the six paid
+bins \(Y,+,+\), \(Y,+,-\), selected \(X\) return, heralded erasure,
+other-spin return, and unheralded erasure. In this order the two
+probability vectors are
+\[
+\begin{aligned}
+ \mu_0&=(q/2,q/2,q,16/25-2q-b,b,9/25),\\
+ \mu_1&=(5s/6-1/75,s/6+1/75,s,3/25,13/25-2s,9/25),\\
+ b&=\min\{8/25,(13/25-2s)(16/25-2q)/(16/25-2s)\}.
+\end{aligned}
+\]
+The null uses balanced survivals within each spin sector and zero
+selected \(Y\) bias, matching the signal's selected \(X\) and
+other-spin conditional output laws. The signal mixes the endpoint
+survivals \(((1/4,1),(1,1))\) and
+\(((1,1),(5/8,5/8))\) in selected/other spin order, with high-endpoint
+weight \((s-1/10)/(3/50)\). Both have retention \(13/25\), selected
+overlap \(4/5+i/2\), selected gain \(47/50-2i/25\), and other-spin
+overlap \(396/625-1413i/2500\). The gain has distance exactly
+\(1/10\) from one. A uniform guarantee for fixed private seeds also
+holds after averaging over the private coins used for the endpoints
+and tags by the instrument.
+
+The registered null grid is \(q=i/20000\) for \(1200\le i\le3100\).
+The signal grid is \(s=j/100000\) for
+\(j\in\{10000,10001,10003,10007,10015,10030,10060,10120,10250,10750,16000\}\).
+For each of the 20,911 grid actions, the lower replay checks an
+explicit common conditional kernel from a bin to the 64 fine atoms
+of the paid record. It uses the two fine herald labels, the basis and
+the return data. The common ID, assignment and timing from the
+precommitted schedule can be adjoined to those atoms. For each atom
+\(x\) in bin \(i\), the check is
+\(P_0(x)\mu_1(i)=P_1(x)\mu_0(i)\).
+Thus the raw flags, erasure basis, and returned \(X\) and other-spin
+outputs are available even to a full-record tester. The two erasure
+bins have their own paid masses, and the three-valued score projection
+merges them with the other zero-score bins only for the upper policy.
+
+In each bin, split the null-to-signal likelihood ratio into adjacent
+powers of \(1001/1000\) by adding a private tag. The split preserves
+both paid marginals. Future actions depend causally on the tags and
+paid history, with the policy fixed before the decision rule is
+chosen. For accumulated null-to-signal likelihood \(B^e\) with
+\(B=1001/1000\), the terminal value under the signal law is
+\(\min(1,CB^e)\). The integer recurrence, scaled by \(2^{32}-1\), uses
+downward-rounded signal weights, downward-rounded terminal weighted
+overlap, and zero continuation outside the retained exponent range.
+At each state it selects an actual admissible action from the ones
+evaluated. Exact maximization over all actions is unnecessary for a
+lower enclosure. Marginalizing the tags can only increase overlap
+because the sum of the minima is at most the minimum of the summed
+masses. Padding with the prescribed further paid observations covers
+earlier stopping.
+
+Set \(C=1026072070023/10^{12}\). For any randomized good-branch rule
+with positive-call probability \(r(x)\), the good weighted loss at
+\(x\) is
+\(C P_0(x)r(x)+P_1(x)(1-r(x))\ge\min(C P_0(x),P_1(x))\).
+With several public labels the same bound uses the weighted good
+masses \(w_h(j)P_h^j(x)\) on each \((j,x)\).
+The replay certifies a cap-1289 good-branch weighted overlap of at
+least \(L=87002789/4294967295\). For the fixed-label witness with equal
+failure masses \(a_*\), the forced loss contributes exactly
+\((1+C)a_*\), and the good contribution is at least \((1-a_*)L\).
+Consequently
+\[
+ (1-a_*)L+(1+C)a_*-\frac{1+C}{100}
+ =\frac{2001506686264904808109890271}
+ {858993459000000000000000000000000}>0.
+\]
+All caps through 1289 are excluded in the charged model. At zero
+charge the good overlap enclosure \(L\) lies below \((1+C)/100\).
+The original full-record converse excludes caps through 1288 at its
+original conditional budgets.
+
+#### The 1394-attempt policy uses a projection of the paid record
+
+On \(G\), apply the preceding paid-clock rule to the score \(T\) with
+the same \(477\)-entry base threshold table from the horizon-1403
+optimizer at penalty \(51/50\). Starting from the registered
+cap-1394 activation map, replace these five activation attempts.
+
+| Informative count | 103 | 104 | 106 | 111 | 118 |
+|---|---:|---:|---:|---:|---:|
+| First attempt with lowered threshold | 1338 | 1376 | 1364 | 1344 | 1385 |
+
+For each informative arrival, increment the sign count and the plus
+count as appropriate. Call positive if the plus count reaches the
+threshold for that sign count, lowered by one from its activation
+attempt onward. Process attempt 1394, including a possible crossing,
+and call negative if still live. A zero advances the paid clock.
+
+The null score hull has vertices \((0,0,1000),(0,160,840),(80,80,840)\).
+For selected survivals \(x,y\) and \(u=x+y\), the retained Born law
+on \(G\) gives \(5/4\le u\le2\), \(q=2u/25\), and
+\(p_+=(u+2\sqrt{xy}\,\Im c_{+,+})/25\). The anchor gives
+\(\Im c_{+,+}\ge1/2\), and \((1-x)(1-y)\ge0\) gives \(xy\ge u-1\).
+Since \(9(u-1)-(2u-1)^2=(4u-5)(2-u)\ge0\), the affine bounds are
+\((5u-1)/75\le p_+\le q\). They give the signal hull with vertices
+\((70,30,900),(100,0,900),(120,40,840),(160,0,840)\).
+Both lists are in
+plus, minus, zero order with denominator 1000. The same score map
+applies to every full paid history. Conditional expectation at
+each such history bounds its continuation by the vertex extrema,
+even if its next paid kernel depends on the full record and on \(J\).
+The backward replay uses paid time, informative count and plus count.
+It maximizes and rounds up for null positive-call probability, and
+minimizes and rounds down for signal positive-call probability, in
+units of \(10^{-12}\). Crossing has value one and live terminal states
+have value zero.
+
+The conditional size and miss are at most \(9996588590/10^{12}\) and
+\(9995031251/10^{12}\). For either conditional bound \(b_h\), the
+unconditional error is at most
+\(\eta_h+(1-\eta_h)b_h\le a_*+(1-a_*)b_h\), using only the marginal
+failure bound on that side. The respective unconditional bounds are
+\[
+ \frac{999961681540483114223}{10^{23}},\qquad
+ \frac{9998059481168424347447}{10^{24}}.
+\]
+Each is strictly below \(1/100\). The same lower and upper
+certificates give the charged enclosure for a common allowance in
+\[
+ \left(\frac{326875612346979557}{172298209781234697955700},\
+       \frac{341141}{99000341141}\right].
+\]
+The lower endpoint comes from strict positivity of the weighted
+gap for the equal-failure witness, and the upper endpoint comes from
+the larger conditional error bound. The exact minimum inside the
+charged enclosure is open.
+
+Run the [full-record overlap replay](replay/folded-singlet-charged-overlap.py)
+and [paid-clock policy replay](replay/folded-singlet-charged-clock.py)
+from the experiments checkout with Python
+3.10 or later, assertions enabled, and a C++17 `g++` compiler.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
+~~~
+
 ### A schedule in two spatial dimensions
 
 In a local Minkowski chart, use light speed one. Let Alice be at
