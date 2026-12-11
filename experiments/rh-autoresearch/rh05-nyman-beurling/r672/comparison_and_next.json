@@ -1,0 +1,136 @@
+{
+  "scope": "finite-source comparison and exact next chart proposal; no complete new supplier bound",
+  "program_sha256": "f1f82dfc7da13efa35f57c4ca3249e08091f2ff861e221ede09ba325818faa22",
+  "input_sha256": {
+    "acquired_nodes.json": "6a57f08a0065f3fb752b1f52d06b4bdf9eab2ad48284db9de4483d33df16432a",
+    "refined_source.json": "653842186bb457a10b8d5704293dc287fc32f1e24e3c2eedb2bb92c10ad43668",
+    "fixed_parent_level.json": "3de8919cbaacd7470c6eb5176043c939d066a0cfe74e0dbfbf1a6ed8c8939fec",
+    "review/independent_four_difference.py": "51053c32661ca45686cdfa1d1813cd10a854978284d2b977e816fb47630f8978",
+    "review/independent_four_difference.json": "4558787f7cd1a4fef9c3f6f03816ee3bc3cc15fedc85568075f27661b7bc61e4"
+  },
+  "other_nineteen_strings_byte_exact": true,
+  "all_twenty_allowances_retained": true,
+  "owner_contains_independent": true,
+  "finite_radius_extra_exact": "2^-1023",
+  "complete_radius_extra_exact": "2^-1003",
+  "next_coordinate": "v=u47/(1-u47)=1/(V14-48)",
+  "next_same_original_band": [
+    "[0.0254816585541553619492834033602405796980942688327140421323145566487445235093220275521951292997918624699969553434057689858573372920992644823212747391930365292811740342586963179019787 +/- 3.74e-182]",
+    "[81.2184116900036094587565348852328211155764338617495276201626819016026636491819174358867132493465732701578781437196332920018881566298350475942118294996842100492109735813726403372508 +/- 2.48e-179]"
+  ],
+  "next_physical_orientation": -1,
+  "next_safe_band": [
+    "509633171083/20000000000000",
+    "20304602922501/250000000000"
+  ],
+  "next_A_affine": [
+    [
+      1432818,
+      3720595
+    ],
+    [
+      29675,
+      77057
+    ]
+  ],
+  "next_numerator_chain": [
+    [
+      3720595,
+      77057
+    ],
+    [
+      1432818,
+      29675
+    ],
+    [
+      854959,
+      17707
+    ],
+    [
+      577859,
+      11968
+    ],
+    [
+      277100,
+      5739
+    ],
+    [
+      23659,
+      490
+    ],
+    [
+      16851,
+      349
+    ],
+    [
+      6808,
+      141
+    ],
+    [
+      3235,
+      67
+    ],
+    [
+      338,
+      7
+    ],
+    [
+      193,
+      4
+    ],
+    [
+      145,
+      3
+    ],
+    [
+      48,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "next_supplier_complete_bound_proved": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "exact_producer_program_binding": 1,
+    "independent_program_sealed_before_producer_reads": 1,
+    "same_acquisition_source_and_physical_consumer": 1,
+    "actual_unchanged_prior_inputs": 24,
+    "independent_production_did_not_read_current_owner": 1,
+    "same_actual_historical_difference_node": 1,
+    "actual_signed_block_agrees": 1,
+    "all_four_actual_historical_nodes_identical": 4,
+    "each_signed_node_agrees": 4,
+    "whole_strict_tail_agrees": 1,
+    "all_actual_prefix_budgets_and_mean_agree": 1,
+    "all_twenty_allowances_byte_exact_between_producers": 1,
+    "all_twenty_analytic_allowances": 1,
+    "other_nineteen_original_strings_byte_exact": 19,
+    "every_inherited_finite_leaf_and_boundary_retained": 6,
+    "historical_difference_metadata_not_previous_single_cutoff": 1,
+    "owner_outward_balls_contain_independent_results": 1,
+    "exact_binary_radius_granularity_difference": 1,
+    "full_owner_parent_contains_independent_endpoint": 2,
+    "complete_conditional_parent_sign_and_straddle_agree": 1,
+    "same_original_pair_common_side_both_computations": 1,
+    "same_stronger_inherited_original_gap_barrier": 1,
+    "no_unproved_acceptance_or_root_exclusion": 3,
+    "next_same_original_shift48_band_positive": 1,
+    "safe_next_same_root_rectangle": 1,
+    "independent_next_original_band_contained": 1,
+    "next_shift48_exact_t_chart_and_negative_orientation": 1,
+    "next_chart_uses_same_literal_original_physical_roots": 1,
+    "exact_shift48_without_fake_reciprocal_depth": 1,
+    "next_full_physical_denominator_transport": 1,
+    "all_original_affine_coefficients_rebased_by_one_shift": 13
+  },
+  "total_assertions": 98
+}

@@ -1,0 +1,77 @@
+{
+  "scope": "sealed independent execution compared with actual producer; finite evidence only",
+  "program_sha256": "959877a682e822b3953fd92e2ea52c0a2724bcdb314b7d8b1889c605dfe9d8f3",
+  "producer_program_sha256": "e7242ad792bae136b2acd1549ff239cd90e3548c382b2090a22a4bd0a8f62ce9",
+  "independent_program_sha256": "51053c32661ca45686cdfa1d1813cd10a854978284d2b977e816fb47630f8978",
+  "producer_assertions": 135,
+  "independent_assertions": 367,
+  "producer_parent_bounds": [
+    "[-9.16701221949919740190072643562483104960571753525660616374648204128461097157981442306976156335682474584979615184353172732112296312305020397244869861162343901138735118597311346683505e-294 +/- 4.21e-474]",
+    "[-5.21236631943093616805225378117036825785266523562763787720746968187707439014234542889317579813131253163625039400897253436155586056129117439345741312743570419191960649421434249814895e-297 +/- 2.50e-477]"
+  ],
+  "independent_parent_bounds": [
+    "[-9.16701220783340217061049044824871174055800291504296308410013173351318172413022803587256613267632065712628237234859435319206993032035660995552329367610442879633821673304298014010599e-294 +/- 1.80e-475]",
+    "[-5.21237798522616745828824115728967730556728544927071752355777745330632183972873262608860647863540125515002988894634666341458866325488519131886234864644591924105405942434766922721333e-297 +/- 9.23e-478]"
+  ],
+  "producer_finite_radius_man_exp": [
+    603126061,
+    -1023
+  ],
+  "independent_finite_radius_man_exp": [
+    150781515,
+    -1021
+  ],
+  "producer_source_radius_man_exp": [
+    785355787,
+    -1004
+  ],
+  "independent_source_radius_man_exp": [
+    785355785,
+    -1004
+  ],
+  "finite_excess_units_2pow_minus1023": 1,
+  "source_excess_units_2pow_minus1004": 2,
+  "full_shift48_band_from_producer": [
+    "[0.0254816585541553619492834033602405796980942688327140421323145566487445235093220275521951292997918624699969553434057689858573372920992644823212747391930365292811740342586963179019787 +/- 3.74e-182]",
+    "[81.2184116900036094587565348852328211155764338617495276201626819016026636491819174358867132493465732701578781437196332920018881566298350475942118294996842100492109735813726403372508 +/- 2.48e-179]"
+  ],
+  "same_family_independent_execution": true,
+  "model_diverse_numerics_claimed": false,
+  "physical_realization_verified": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "producer_source_binding": 1,
+    "sealed_independent_source_binding": 1,
+    "independent_result_sealed_before_producer_access": 1,
+    "producer_dependency_binding": 14,
+    "independent_dependency_binding": 10,
+    "source_acquisition_binding": 1,
+    "parent_source_binding": 1,
+    "four_exact_grid_indices": 1,
+    "each_exact_coordinate_and_weight": 4,
+    "each_paired_nested_node_overlap": 4,
+    "each_flattened_nested_node_overlap": 4,
+    "signed_four_node_sum_overlap": 1,
+    "exact_independent_prefix_budgets_and_mean": 1,
+    "complete_strict_remainder_overlap": 1,
+    "strict_endpoint_convention": 1,
+    "positive_analytic_component": 20,
+    "other_nineteen_strings_identical": 19,
+    "all_twenty_components": 1,
+    "inherited_source_leaves_unchanged": 7,
+    "producer_finite_ball_contains_independent": 1,
+    "producer_complete_source_contains_independent": 1,
+    "exact_finite_radial_unit_difference": 1,
+    "exact_complete_radial_unit_difference": 1,
+    "producer_parent_outward_contains_independent_and_negative": 1,
+    "same_signed_parent_straddle_verdict": 1,
+    "same_original_pair_below_parent": 1,
+    "producer_same_pair_band_contains_independent": 1,
+    "same_stronger_gap_barrier": 1,
+    "same_native_parent": 1,
+    "full_physical_denominators": 1,
+    "honest_physical_and_Lean_boundary": 2
+  },
+  "total_assertions": 106
+}
