@@ -246,4 +246,11 @@ This limit is strictly positive by the following rational bound. For \(0<t\le1\)
 \]
 For any cutoff \(K_R\le aR\), \(a<1/4\), the same proof for the truncated potential gives a positive uniform asymptotic lower bound, by replacing \(9/64\) by \((9/64)(1-a^4)\) in the integral inequality. Uniform Riemann-sum errors for all such lower ends follow from bounded variation. The same nonzero limit for the full potential holds for the divided difference on \([p_R,p_R+R^{-3}]\), since \(h\Lambda_R\) changes by \(O(R^{-1})\) uniformly and (1) is uniform. Both longitudinal signs contribute identically. Reversing the phase convention conjugates the complete complex contribution and preserves its real part. The original uniform \(o(1)\) signed cancellation condition on the off-plane maximum therefore fails for \(V\). The exact complementary estimate keeps the longitudinal axis sum and gives uniform decay of the remainder after subtracting it.
 
-The proof of (1) is analytic. The accompanying replay checks the completed R153 sources, the arithmetic sign and rate guards and the signed sharp geometry at integer and noninteger radii. The retained R153 transition replay tests its own fixed corner.
+Equation (1) follows from the analytic estimates. The standalone check
+computes exact signed shell counts and rational constants. It samples the
+affine and phase brackets with finite-precision decimal arithmetic and
+compares two truncations of the Bessel integral. The asymptotic result uses
+the uniform matching and bottom-row estimates above. Its onset radius is
+unspecified. Separate provenance records bind the earlier transition and
+matching calculations to their source. The earlier transition calculation
+studies a fixed corner of the shell.
