@@ -1,0 +1,2 @@
+PASS exact charge identity, parameter endpoints, matching powers, tail moments, and box checks
+PASS exact Bessel bounds J0(2) >= 2/9 > 0 > -4199/16384 >= J0(3)
