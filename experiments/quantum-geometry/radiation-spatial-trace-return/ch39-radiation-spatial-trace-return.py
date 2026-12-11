@@ -31,6 +31,16 @@ def main(arguments):
     assert divided_second + 2 * divided_first / t == 12
     for k in (Q(0), Q(3, 2)):
         assert divided_second + 2 * divided_first / t + k**2 * divided == (second + k**2 * value) / t
+        # Write B=F/t and f=B/t, suppressing the fixed factor A^-2.
+        off_pulse_energy = 3 * divided / t**2 + 3 * divided_first / t + k**2 * divided
+        assert off_pulse_energy == (3 * first + k**2 * t * value) / t**2
+        # The logarithmic derivative of the Gaussian solution is -k²t/3.
+        # Evaluate the ODE on its exact local value and logarithmic slope.
+        gaussian_value = Q(7, 5)
+        gaussian_slope = -k**2 * t * gaussian_value / 3
+        physical_value = gaussian_value / t
+        physical_slope = gaussian_slope / t - gaussian_value / t**2
+        assert 3 * physical_value / t**2 + 3 * physical_slope / t + k**2 * physical_value == 0
 
     # A derivative-free ODE check at zero frequency: vanishing in the
     # limit first forces the affine slope to zero, then the constant.
@@ -54,7 +64,7 @@ def main(arguments):
         paired = jump_imaginary_part(center + displacement) + jump_imaginary_part(center - displacement)
         assert paired == -12 * epsilon / (displacement**2 + epsilon**2)
     assert jump_imaginary_part(center) * epsilon == -6
-    print("pinned inputs, late free-mode conjugation, and Cauchy jump sign passed")
+    print("pinned inputs, late trace and energy equations, and Cauchy jump sign passed")
 
 
 if __name__ == "__main__":
