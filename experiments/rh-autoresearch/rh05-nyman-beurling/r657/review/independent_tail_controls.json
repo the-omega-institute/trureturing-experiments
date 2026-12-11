@@ -1,0 +1,14 @@
+{
+  "scope": "small finite supporting controls; no uniform or physical verification claim",
+  "program_sha256": "59d31c052e8d7ff3dcf95cdce583230d45e35db629e845d1e9eaa53e276a5a2a",
+  "assertions": {
+    "literal_difference_matches_interval_sum": 3840,
+    "literal_difference_left_pointwise_envelope": 3840,
+    "right_decreasing_domain": 576,
+    "literal_complete_right_pointwise_envelope": 576,
+    "strictly_omitted_left_grid_subset": 48,
+    "strictly_following_right_grid_subset": 48,
+    "exact_literal_integrated_increment_identity": 48
+  },
+  "total_assertions": 8976
+}
