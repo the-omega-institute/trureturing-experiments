@@ -1574,8 +1574,8 @@ def check_traded_neighborhood(mask, witness, dual):
     print("PASS exact local PPT width above 3542530827960278/10^18 within raw radius 1/10^6.")
 
 
-def check_rational_traded_upper(mask, previous, previous_width):
-    path = Path(__file__).with_name("flat-product-four-port-rational-ppt.json")
+def check_rational_traded_upper_fixture(mask, filename):
+    path = Path(__file__).with_name(filename)
     fixture = loads(path.read_bytes())
     assert fixture.keys() == {"denominator", "upper_triangle"}
     denominator = fixture["denominator"]
@@ -1590,13 +1590,37 @@ def check_rational_traded_upper(mask, previous, previous_width):
     assert sum(value/16 for value in probabilities.values()) == 1
     width = max(wide, 2*narrow)
     assert wide < width
-    lower = Q(3542530827976824139108, 10**24)
-    upper = Q(3542530827976824139109, 10**24)
-    assert Q(5, 53308) < lower < width < upper < previous_width
     binding = (pair((1, 4), -1), pair((0, 4), -1))
     assert binding not in mask and probabilities[binding] == Q(1, N) - width/2
     assert [port for port, value in probabilities.items()
             if (1 if port in mask else 2)*abs(value - Q(1, N)) == width] == [binding]
+    return centered, width
+
+
+def check_tangent_traded_upper(mask, baseline_width):
+    _, width = check_rational_traded_upper_fixture(
+        mask, "flat-product-four-port-tangent-ppt.json"
+    )
+    assert width < baseline_width, "tangent witness must strictly improve the exact rational width"
+    lower = Q(354253082797682395182416, 10**26)
+    upper = Q(354253082797682395182417, 10**26)
+    assert lower < width < upper < baseline_width
+    assert Q(18728422, 10**26) < baseline_width - width < Q(18728423, 10**26)
+    print("PASS R107 tangent PPT witness with trace one and purity 49/625, "
+          "both raw pencils strictly above I/10^18.")
+    print("PASS R107 all 400 exact projector and POVM readings, "
+          "width (354253082797682395182416,354253082797682395182417)/10^26.")
+    print("PASS R107 strict width improvement over the pinned rational witness, "
+          "gain (18728422,18728423)/10^26.")
+
+
+def check_rational_traded_upper(mask, previous, previous_width):
+    centered, width = check_rational_traded_upper_fixture(
+        mask, "flat-product-four-port-rational-ppt.json"
+    )
+    lower = Q(3542530827976824139108, 10**24)
+    upper = Q(3542530827976824139109, 10**24)
+    assert Q(5, 53308) < lower < width < upper < previous_width
 
     delta = [[value - old for value, old in zip(row, old_row, strict=True)]
              for row, old_row in zip(centered, previous, strict=True)]
@@ -1605,6 +1629,7 @@ def check_rational_traded_upper(mask, previous, previous_width):
     print("PASS all 400 projector and POVM readings, width (3542530827976824139108,3542530827976824139109)/10^24, "
           "unique narrow binding port (14,04,-1,-1) with negative deviation.")
     print("PASS strict width improvement within the previous closed raw Frobenius ball.")
+    check_tangent_traded_upper(mask, width)
 
 
 def check_tighter_traded_upper(mask, anchor, anchor_width):
@@ -1899,6 +1924,14 @@ def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
     check_stronger_joint_traded_trace(projected_goal, slope, projected_parity=True)
     print(f"PASS m_* > {projected_goal} by projected parity and the two-wing trace.")
     print("Normalized POVM half-widths excluded", projected_goal/16, projected_goal/32)
+    joint_projected_goal = Q(1, 10482)
+    gain = joint_projected_goal - projected_goal
+    assert gain == Q(7, 55009536) > 0 and joint_projected_goal**2 < ray_upper_squared
+    check_stronger_joint_traded_trace(
+        joint_projected_goal, slope, projected_parity=True, joint_deficit=True
+    )
+    print(f"PASS m_* > {joint_projected_goal} by the joint projected deficit, exact gain {gain}.")
+    print("Normalized POVM half-widths excluded", joint_projected_goal/16, joint_projected_goal/32)
 
 
 def lower_root(value):
@@ -2026,7 +2059,31 @@ def projected_joint_traded_parity(z, weight, left, right, p_lo, k_lo,
     return max(disjoint, coupled)
 
 
-def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
+def joint_projected_deficit(z, weight, left, right, p_lo, k_lo,
+                            leakage_lo, leakage_hi, y_lo, q):
+    # Same-state bound k^2+j <= (2-p+e-y/z)/2; j is nonnegative.
+    trace_cap = (2-p_lo+leakage_hi-y_lo/z)/2
+    k2 = k_lo**2
+    if trace_cap < k2:
+        return None
+    j_hi = min(leakage_hi, 2*right, trace_cap-k2)
+    a = weight*lower_root(1-right)
+    scale = Q(7, 10)
+    assert a >= upper_root(1-left) and a > scale and a**2 >= k2 and q > 0
+    assert 0 <= leakage_lo <= leakage_hi and y_lo >= 0 and j_hi >= 0
+
+    # The Bob U_0 marginal trace increases by at least z*j. Its
+    # weighted norm bonus is at least (q*z/2)*j, on the same slice
+    # used in the parity cancellation. Subtract it from the loss.
+    quadratic = a/scale - 1
+    linear = a*scale + quadratic*trace_cap - k2 - q/(2*z)
+    j = min(j_hi, max(0, linear/(2*quadratic)))
+    return z**2*((a**2-k2)*leakage_lo+k2*p_lo-j*(linear-quadratic*j))
+
+
+def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
+                                      joint_deficit=False):
+    assert not joint_deficit or projected_parity
     weight = Q(13, 5)
     E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(width, slope)
     k0 = r - w
@@ -2034,6 +2091,8 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
     print(f"Endpoint {width} rectangle weight {weight} with parity and refined deficit reserves")
     if projected_parity:
         print("Using the projected parity and two-wing trace reserves")
+    if joint_deficit:
+        print("Using the joint wing deficit and projected Bob marginal reserve")
     print("PASS rectangle and wing guards; h", traded_interval(h), "d", traded_interval(d),
           "leakage coefficient", traded_interval(gain))
 
@@ -2049,7 +2108,7 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
         assert 0 < LR_hi <= 4*z and A_lo > w_hi and p_lo > 0
         wing_deficit_hi = 2*z - LT_lo
         if wing_deficit_hi < 0:
-            return "wing trace", None, False
+            return "wing trace", None, False, False
 
         # Minimize the joint trace quadratic over the cell's leakage range.
         if (weight+1)*w_hi <= A_lo:
@@ -2059,7 +2118,7 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
             L_lo = z*(4*weight*(1-right) + p_lo
                       + 2*weight*w_minimizer**2 + 2*(A_lo-w_minimizer)**2)
         if L_lo <= T or z >= 2*(n+L_lo)/25:
-            return None, None, False
+            return None, None, False, False
 
         full_norm_cap = (squared_frob + 8*weight**2*z*(1-left)
                          + z*(L_lo + weight*(weight-1)*LR_hi) - (n+L_lo)**2/25)
@@ -2082,38 +2141,55 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
         U = n*z
         for _ in range(12):
             if L_lo > U:
-                return "trace iteration", None, False
+                return "trace iteration", None, False, False
             q = 2*weight*(1+z*(1-right)) - (n+U)/5
             assert q > 0
             a1, a2 = q+2, q+2*z*k_lo**2
             marginal_floor = a1**2+a2**2+(a1+a2)**2/3+Q(10, 3)*q**2
             y_min = max(0, 2*z-U+weight*LR_hi)
             deficit = rectangle_coeff*(4*z-LR_hi) + wing_coeff*y_min
-            norm = full_norm_cap - deficit - parity - Q(3, 20)*marginal_floor
+            projected_reserve = parity
+            uses_joint = False
+            if joint_deficit:
+                # The projected term needs a lower bound on the actual wing
+                # deficit. The Schur substitution above instead uses R_hi
+                # inside a combined expression decreasing in the rectangle trace.
+                LR_lo = z*(4*(1-right)+leakage_lo)
+                y_lo = max(Q(0), 2*z-U+weight*LR_lo)
+                joint = joint_projected_deficit(
+                    z, weight, left, right, p_lo, k_lo, leakage_lo, leakage_hi, y_lo, q
+                )
+                if joint is None:
+                    return "trace iteration", None, False, False
+                uses_joint = joint > parity
+                projected_reserve = max(parity, joint)
+            norm = full_norm_cap - deficit - projected_reserve - Q(3, 20)*marginal_floor
             if lhs**2 > E*norm:
                 margin = lhs - upper_root(max(0, E*norm))
-                return "moment", margin, wing_coeff > old_wing_coeff and y_min > 0
+                assert margin > 0
+                return "moment", margin, wing_coeff > old_wing_coeff and y_min > 0, uses_joint
             response = upper_root(E*norm)
             discriminant = 4*T*(n+response) - 3*T**2
             assert discriminant > 0
             U = min(U, (T+upper_root(discriminant))/2)
         if L_lo > U:
-            return "trace iteration", None, False
-        return None, None, False
+            return "trace iteration", None, False, False
+        return None, None, False, False
 
     todo = [(h, d, Q(0), Q(1), 0)]
     cuts = Counter()
     covered_area = Q(0)
     min_margin = None
-    max_depth = splits = refined_cuts = 0
+    max_depth = splits = refined_cuts = joint_cuts = 0
     while todo:
         left, right, v_lo, v_hi, depth = todo.pop()
         assert h <= left < right <= d and 0 <= v_lo < v_hi <= 1
         max_depth = max(max_depth, depth)
-        reason, margin, refined = cell_cut(left, right, v_lo, v_hi)
+        reason, margin, refined, used_joint = cell_cut(left, right, v_lo, v_hi)
         if reason is not None:
             cuts[reason] += 1
             refined_cuts += refined
+            joint_cuts += used_joint
             covered_area += (right-left)*(v_hi-v_lo)
             if margin is not None:
                 min_margin = margin if min_margin is None else min(min_margin, margin)
@@ -2133,7 +2209,17 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False):
           f'{cuts["wing trace"]} wing trace cuts, {cuts["trace iteration"]} trace iteration cuts, '
           f'{cuts["moment"]} moment cuts and 0 unresolved cells.')
     print("Refined deficit used in", refined_cuts, "strict moment cuts")
+    if joint_deficit:
+        print("Joint projected reserve used in", joint_cuts, "strict moment cuts")
     print("Smallest positive moment margin", traded_interval(min_margin))
+    return {
+        "leaves": sum(cuts.values()), "depth": max_depth, "splits": splits,
+        "wing_trace_cuts": cuts["wing trace"], "trace_iteration_cuts": cuts["trace iteration"],
+        "moment_cuts": cuts["moment"], "refined_moment_cuts": refined_cuts,
+        "joint_moment_cuts": joint_cuts, "unresolved": 0,
+        "minimum_positive_margin": traded_interval(min_margin),
+        "h": traded_interval(h), "d": traded_interval(d), "leakage_coefficient": traded_interval(gain),
+    }
 
 
 if __name__ == "__main__":
