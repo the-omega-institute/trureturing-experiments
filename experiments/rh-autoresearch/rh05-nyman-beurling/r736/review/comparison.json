@@ -1,0 +1,47 @@
+{
+  "scope": "agreement of independent LEFT64 source enclosures; finite support only",
+  "program_sha256": "d5bab6d74d40434d181fcea32a541b0265a37d1a3491b610e676f2cc4175e45c",
+  "producer_program_sha256": "cbdf4e2287ab099b8bee57b9e98cf9cd3b1375ad9a503d59243201efa9c03433",
+  "producer_result_sha256": "a6e3e4edf89c4a15a2a6d9ae80e0dc8f49dbc05bc49ebcf7f93d825201dbc4b8",
+  "independent_program_sha256": "b31d98b2c41ef68c925cf451e80490544f27eb593c032c354b8bcbc04a4215fb",
+  "independent_result_sha256": "53fd5783d4916a56ad15eb0b11b8d509fc5a85467660ce067c73c85b96a701f6",
+  "maximum_node_difference_upper": "[9.77388214344023414264615476739514514515631593322856688817817231272421799958949510018367166187778251142648515472705909333911859273422578669983040550133539752194979552068093137295835e-803 +/- 1.26e-983]",
+  "LEFT_only_favorable_half_lower": "[3.74623860831254388455110392284717242781786817401925803502876340196811511916057183546859552414274453779937408728711446987012817628305719114269698492682637657470396847492549847839852e-296 +/- 5.71e-477]",
+  "prospective160_cap_only": {
+    "new_indices": [
+      -123301,
+      -123460
+    ],
+    "first_strict_remainder_j": -123461,
+    "cap": "[1.43854897008248194422865093712525959008077715699284570621202928025971791369627932902063408862065909142157363526404321632434503706095740062444071944116268947213162641883452928546089e-297 +/- 3.06e-477]",
+    "frozen_center_projection_at_6_over_11": "[-1.25904179413841943723522343442591694593238859367394970498946746734303714409596612319747466607332878697088229045175187172052294980324778541368149482633674501712271836000990251256397e-298 +/- 6.58e-477]",
+    "future_signed_head_evaluated": false,
+    "actual_future_anchor_sign_certified": false
+  },
+  "checks": {
+    "sealed_independent_program": 1,
+    "sealed_independent_result": 1,
+    "actual_program_identity": 2,
+    "fixed_supplier_input": 19,
+    "same_literal_new_node": 64,
+    "paired_jet_scalar_node_agreement": 64,
+    "all64_fresh_nodes_once": 1,
+    "whole_strict_infinite_remainder": 1,
+    "all_complete_numeric_enclosures_agree": 8,
+    "complete_endpoint_agreement": 4,
+    "independent_exact_budget_agreement": 4,
+    "same_full_chart_anchor": 5,
+    "same_full_physical_anchor_endpoint": 15,
+    "same_full_denominator_displacement": 5,
+    "chosen_complete_uniform_screen_negative": 1,
+    "six_elevenths_still_unresolved": 1,
+    "LEFT_only_perfect_resolution_cannot_certify_half": 1,
+    "RIGHT96_retained_bytewise": 1,
+    "entire_twenty_partition_retained_bytewise": 1,
+    "physical_scope_premises_retained": 2,
+    "no_claim_beyond_evidence": 4,
+    "original_N_and_gap_barrier_retained": 1,
+    "cap_only_next160_projection_with_frozen_current_center": 1
+  },
+  "total_checks": 207
+}
