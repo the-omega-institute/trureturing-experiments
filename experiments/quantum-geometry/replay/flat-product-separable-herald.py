@@ -1375,7 +1375,7 @@ def retention_rotation(t):
     return c, h
 
 
-def check_joint_retention_witness(prior_witness, cutoff):
+def retention_joint_witness_columns():
     t0, t1 = Q(10001, 10**6), Q(225114, 10**7)
     c0, h0 = retention_rotation(t0)
     c1, h1 = retention_rotation(t1)
@@ -1392,7 +1392,7 @@ def check_joint_retention_witness(prior_witness, cutoff):
     assert 2*(1-b0) < RETENTION_TAU**2 and Q(8, 9)*(1-b1) < RETENTION_TAU**2
     assert 2*RETENTION_EIG[0] == 1 and 2*RETENTION_EIG[1] == Q(4, 9) < 1
     assert 0 < RETENTION_ETA < 1
-    readouts = []
+    branches = []
     for sign in (1, -1):
         u, v, q, z = retention_lines(sign)
         z_alice = retention_combine(tilt, z, axis, RETENTION_BASIS[3])
@@ -1418,18 +1418,29 @@ def check_joint_retention_witness(prior_witness, cutoff):
             columns[i] = retention_combine(a_cos, first, -a_sin, second)
             columns[j] = retention_combine(a_sin, first, a_cos, second)
 
-        p, f = Q(0), Q(0)
-        p_cross, f_cross = Q(0), Q(0)
-        for label in range(3):
-            left = columns[2*label:2*label+2]
-            x = [retention_raw_product(l, r) for l, r in product(left, bob)]
-            p += Q(2, 25)*sum(map(retention_norm2, x))
-            f += Q(1, 25)*retention_norm2(retention_combine(1, x[1], -1, x[2]))
-            g = branch_gram(left, bob)
-            p_cross += Q(8, 25)*trace(g)
-            f_cross += Q(4, 25)*(g[1][1][0]+g[2][2][0]-2*g[1][2][0])
-        assert (p, f) == (p_cross, f_cross)
-        readouts.append((p, f))
+        branches.append((sign, columns, bob))
+    return shifts, branches
+
+
+def retention_witness_readout(columns, bob, a, b):
+    """Return acceptance and the Bell-vector mass for (a|01> + b|10>)/sqrt(2)."""
+    p = bell = p_cross = bell_cross = Q(0)
+    for label in range(3):
+        left = columns[2*label:2*label+2]
+        outputs = [retention_raw_product(l, r) for l, r in product(left, bob)]
+        p += Q(2, 25)*sum(map(retention_norm2, outputs))
+        bell += Q(1, 25)*retention_norm2(retention_combine(a, outputs[1], b, outputs[2]))
+        g = branch_gram(left, bob)
+        p_cross += Q(8, 25)*trace(g)
+        bell_cross += Q(4, 25)*(a*a*g[1][1][0]+b*b*g[2][2][0]+2*a*b*g[1][2][0])
+    assert (p, bell) == (p_cross, bell_cross)
+    return p, bell
+
+
+def check_joint_retention_witness(prior_witness, cutoff):
+    shifts, branches = retention_joint_witness_columns()
+    readouts = [retention_witness_readout(columns, bob, 1, -1)
+                for _, columns, bob in branches]
     assert readouts[0] == readouts[1]
     p, f = map(sum, zip(*readouts, strict=True))
     m, n = (1-RETENTION_ETA)*f, p-(1-RETENTION_ETA)*f
@@ -1453,6 +1464,77 @@ def check_joint_retention_witness(prior_witness, cutoff):
     print(f"PASS retained 99/100 at r={r} alpha={alpha}")
     print(f"PASS joint witness complete law abort={abort} matched Bob reject per sign={reject}")
     print(f"PASS joint witness strict failure at retention {probe}")
+    return r
+
+
+def check_unrestricted_retention_witness(joint_witness, cutoff):
+    # Rotate a common nominal-kernel plane with perpendicular raw vectors of norm sqrt(2).
+    q = retention_lines(1)[2]
+    z = tuple(mul((1, 1), v) for v in RETENTION_BASIS[3])
+    assert gram((q, z)) == [[(2, 0), ZERO], [ZERO, (2, 0)]]
+    c, h = retention_rotation(Q(1, 10**6))
+
+    def rotate(column):
+        a, b = scale(Q(1, 2), dot(q, column)), scale(Q(1, 2), dot(z, column))
+        along_q = add(scale(c-1, a), scale(-h, b))
+        along_z = add(scale(h, a), scale(c-1, b))
+        return tuple(add(v, add(mul(along_q, qi), mul(along_z, zi)))
+                     for v, qi, zi in zip(column, q, z, strict=True))
+
+    c_bell, h_bell = retention_rotation(Q(-43, 10**8))
+    eta = RETENTION_ETA
+    weight = 1-eta+h_bell**2/eta
+    assert 0 < weight <= 1 and weight*h_bell**2 <= eta*(weight-1+eta)
+    readouts = []
+    _, branches = retention_joint_witness_columns()
+    for sign, columns, bob in branches:
+        u, v = retention_lines(sign)[:2]
+        assert all(dot(line, kernel) == ZERO for line, kernel in product((u, v), (q, z)))
+        shrink = 1 if sign == 1 else 1-Q(1, 10**12)
+        # Both columns on the second supported line acquire the same factor.
+        scaled = [tuple(scale(shrink, x) for x in col) if j in (1, 4) else col
+                  for j, col in enumerate(columns)]
+        rotated = [rotate(col) for col in scaled]
+        effect = local_effect(rotated)  # This routine returns half the physical effect.
+        nominal = local_effect([tuple(scale(Q(1, k), x) for x in line)
+                                for k, line in ((2, u), (3, v))])
+        displacement = [[scale(2, add(f, scale(-1, e))) for f, e in zip(row_f, row_e, strict=True)]
+                        for row_f, row_e in zip(effect, nominal, strict=True)]
+        for direction in (1, -1):
+            hermitian_pd([[add((RETENTION_DELTA*(i == j), 0), scale(direction, value))
+                           for j, value in enumerate(row)] for i, row in enumerate(displacement)])
+        assert effect[0][3] != ZERO
+        alice_sign = 2*trace(effect)/5
+        assert alice_sign == (RETENTION_EIG[0]+RETENTION_EIG[1]*shrink**2)/5
+        p, bell = retention_witness_readout(rotated, bob, c_bell+h_bell, h_bell-c_bell)
+        m = weight*bell
+        assert 0 < m < p < alice_sign
+        readouts.append((alice_sign, p, m, p-m))
+
+    (q_plus, p_plus, _, _), (q_minus, p_minus, _, _) = readouts
+    assert q_plus != q_minus and p_plus != p_minus
+    _, p, m, n = map(sum, zip(*readouts, strict=True))
+    r, alpha = 100*n/p, 99*n/m
+    probe = Q(96593, 250000)
+    assert joint_witness < probe < r < Q(386373, 10**6) < cutoff
+    assert r-joint_witness > Q(7, 10**7) and n/p < probe
+    assert 1-n/(p*probe) < Q(99, 100)
+    assert 0 < alpha < 1 and p == m+n
+    abort = 1-q_plus-q_minus
+    assert abort > 0 and abort+sum(q_s-p_s for q_s, p_s, _, _ in readouts)+p == 1
+    cells = [(alpha*m_s/p, (1-alpha)*m_s/p, n_s/p, Q(0))
+             for _, _, m_s, n_s in readouts]
+    for (keep, discard, fail, drop), (_, p_s, m_s, n_s) in zip(cells, readouts, strict=True):
+        assert min(keep, discard, fail, drop) >= 0
+        assert keep+discard == m_s/p and fail+drop == n_s/p
+        assert keep+discard+fail+drop == p_s/p
+    assert sum(cell[0]+cell[2] for cell in cells) == r
+    assert sum(cell[0] for cell in cells)/r == Q(99, 100)
+    print(f"PASS unrestricted witness retained 99/100 at r={r}")
+    print(f"PASS gain > 7/10000000 over the joint witness and strict failure at retention {probe}")
+    print("PASS two exact Born calculations and complete causal law with unequal sign masses")
+    return r, abort, alpha, readouts, cells
+
 
 
 if __name__ == "__main__":
@@ -1468,4 +1550,5 @@ if __name__ == "__main__":
     prior_witness = check_improved_retention_witness(old_witness, cutoff)
     joint_cutoff = check_joint_retention_bound(cutoff)
     check_joint_retention_marginals()
-    check_joint_retention_witness(prior_witness, joint_cutoff)
+    joint_witness = check_joint_retention_witness(prior_witness, joint_cutoff)
+    check_unrestricted_retention_witness(joint_witness, joint_cutoff)
