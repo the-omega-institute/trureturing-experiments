@@ -435,3 +435,8 @@ The [moving-cutoff estimate](moving-cutoff.md) gives a joint scaling regime in w
 For \(Rx^\ell/\ell\) in a compact positive interval, the
 [critical Hankel profile](critical-cutoff.md) describes the bare comoving sum
 and controls the error from retaining the exact transverse endpoint.
+
+The [slowly diverging Hankel profile](slow-hankel.md) extends this window.
+The [longitudinal affine-null transfer](affine-null.md) derives the exact
+affine map and conditional moving-null estimates, including the nested
+limits, using the same prepared model and cutoff.

@@ -1,0 +1,5 @@
+PASS exact affine factors, null normalization, charge and Taylor coefficients
+PASS uniform affine, off-plane, axial, planar and profile error exponents
+PASS signed sphere sectors, plane cancellation and fixed-slice box count
+PASS crossover affine-first 1/4, cutoff-first 1/4 + pi/18
+PASS fixed-charge affine-first 14/529, cutoff-first +infinity
