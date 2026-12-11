@@ -4,8 +4,9 @@ The two six-record cuts exclude exactly the 12 edited parent pairs in the
 depth-five witness. The originating Lab model and all 81 displayed
 ordered parents are checked using exact rational arithmetic. The original
 depth-five witness has positive slack against both charged error budgets.
-Deterministic realization at cap 1293 remains open, as does feasibility of
-the common continuous six-record tree after any repair.
+A separate exact rational repair satisfies the common continuous six-record
+relaxation. Constructing a qualifying deterministic policy at cap 1293
+remains open.
 
 ## Replay
 
