@@ -3818,6 +3818,27 @@ and terminal paths.
 python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10311
 ~~~
 
+### Strict width \(1/10310\)
+
+For the registered real \(5\times5\) PPT model with 48 wide and 352 narrow
+projectors, the selected-column Gram and product-overlap bounds give
+\(1/10310<m_*<w_{139}<w_{116}\) at the purity floor and at exact purity
+\(49/625\). The increase over \(1/10311\) is \(1/106306410\). The closed
+projective half-widths about \(1/25\) are \(1/10310,1/20620\), and the
+normalized POVM half-widths about \(1/400\) are \(1/164960,1/329920\).
+
+At \(M=25/10310\), the exact replay covers the closed midpoint partition
+of \([h,d]\times[0,1]\) on each of the 58 strips. The 1,180 splits give
+1,238 excluded leaves, with 264 wing-trace and 974 moment exclusions
+(946 separate, 22 joint, and 6 split). The maximum depth is 17 within
+the limit of 19, all leaves are excluded, and the least positive
+geometric margin lies in \([90138,90139)/10^{12}\). The certificate
+digest pins the rational geometry, split frontier, and terminal paths.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10310
+~~~
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
