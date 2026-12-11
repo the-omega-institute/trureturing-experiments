@@ -8,6 +8,7 @@ from json import dumps, loads
 from math import isqrt
 from pathlib import Path
 from runpy import run_path
+from sys import argv
 
 D = 5
 N = D * D
@@ -2155,14 +2156,26 @@ def joint_projected_deficit(z, weight, left, right, p_lo, k_lo,
 
 def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
                                       joint_deficit=False, readout_cap=129,
-                                      even_cap=123, depth_limit=30):
+                                      even_cap=123, depth_limit=30,
+                                      trace_metrics=()):
     assert not joint_deficit or projected_parity
+    assert not trace_metrics or joint_deficit
     weight = Q(13, 5)
     E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(
         width, slope, readout_cap=readout_cap, even_cap=even_cap
     )
     k0 = r - w
     n, squared_frob, T = joint_rectangle_wing_frame(E, weight)
+    if trace_metrics:
+        # The physical Bob-scalar sector can see either marginal after
+        # orienting the stronger wing. Use their smaller squared norm.
+        smaller = 2*(2*weight)**2 + 2 - n*n/5
+        larger = (2*weight+2)**2 + (2*weight)**2 - n*n/5
+        assert 0 < smaller <= larger
+        frame_cap = squared_frob - n*n/25 - Q(3, 20)*(smaller+larger)
+        for credit, energy in trace_metrics:
+            assert credit > 0 and energy > 0 and frame_cap > credit*smaller
+            T = min(T, n+upper_root(energy*(frame_cap-credit*smaller)))
     print(f"Endpoint {width} rectangle weight {weight} with parity and refined deficit reserves")
     if projected_parity:
         print("Using the projected parity and two-wing trace reserves")
@@ -2181,6 +2194,9 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
         LR_hi = 4*z*(1-left) + 2*z*v_hi**2*W2_lo
         LT_lo = z*(p_lo + 2*k_lo**2)
         assert 0 < LR_hi <= 4*z and A_lo > w_hi and p_lo > 0
+        if trace_metrics:
+            assert g > 1 and 4+6*d-10*right > 0 and 1-6*d+5*right <= 1-right
+            assert k_lo > 0 and 4*v_hi**2/g < 4
         wing_deficit_hi = 2*z - LT_lo
         if wing_deficit_hi < 0:
             return "wing trace", None, False, False
@@ -2239,11 +2255,20 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
                 uses_joint = joint > parity
                 projected_reserve = max(parity, joint)
             norm = full_norm_cap - deficit - projected_reserve - Q(3, 20)*marginal_floor
-            if lhs**2 > E*norm:
-                margin = lhs - upper_root(max(0, E*norm))
+            response_square = E*norm
+            if trace_metrics:
+                weak_marginal = Q(10, 3)*q*q
+                assert marginal_floor >= 2*weak_marginal > 0
+                # The joint reserve already uses an increment at the baseline
+                # coefficient 3/20. Each credit below is an additional coefficient.
+                response_square = min(response_square, *(
+                    energy*(norm-credit*weak_marginal) for credit, energy in trace_metrics
+                ))
+            if lhs**2 > response_square:
+                margin = lhs - upper_root(max(0, response_square))
                 assert margin > 0
                 return "moment", margin, wing_coeff > old_wing_coeff and y_min > 0, uses_joint
-            response = upper_root(E*norm)
+            response = upper_root(response_square)
             discriminant = 4*T*(n+response) - 3*T**2
             assert discriminant > 0
             U = min(U, (T+upper_root(discriminant))/2)
@@ -2330,9 +2355,60 @@ def check_mixed_traded_width(mask):
     print("Normalized POVM half-widths excluded", goal/16, goal/32)
 
 
+def check_bob_frame_traded_width(mask):
+    goal = Q(1, 10420)
+    M = 25*goal
+    # These maxima use the Frobenius squares of the individual Bob
+    # contractions, whose sum is the Bob-frame energy of V.
+    assert check_traded_weighted_energy(mask, goal) == Q(633, 5)
+    assert check_traded_weighted_energy(mask, goal, mixed_tie=1) == 371
+    assert len(set(traded_ports()) - mask) == 352
+
+    endpoints = (0, 115, 118, 120, 121, Q(243, 2), 122, 123)
+    assert endpoints[0] == 0 and endpoints[-1] == 123
+    rows = []
+    for a, b in zip(endpoints, endpoints[1:]):
+        assert 0 <= a < b <= 123
+        readout_cap = min(129, 371-2*a)
+        budget = Q(min(1266, 2597-11*a))/10
+        slope = Q(9, 4) + upper_root(budget*TRADED_SCHMIDT_CAP)
+        metrics = (
+            (Q(9, 740), (1266-3*a)*M*M/7),
+            (Q(3, 100), (371-2*a)*M*M),
+        )
+        print(f"Closed even-energy strip [{a},{b}], readout cap {readout_cap}, "
+              f"weighted energy budget {budget}, odd slope {slope}")
+        rows.append(check_stronger_joint_traded_trace(
+            goal, slope, projected_parity=True, joint_deficit=True,
+            readout_cap=readout_cap, even_cap=b, depth_limit=32, trace_metrics=metrics,
+        ))
+
+    expected = ((43, 13), (62, 15), (83, 17), (55, 15), (48, 13), (48, 13), (49, 13))
+    assert tuple((row["leaves"], row["depth"]) for row in rows) == expected
+    assert tuple(sum(row[key] for row in rows) for key in (
+        "leaves", "wing_trace_cuts", "trace_iteration_cuts", "moment_cuts",
+        "joint_moment_cuts", "unresolved",
+    )) == (388, 81, 0, 307, 307, 0)
+    assert tuple(row["minimum_positive_margin"] for row in rows) == tuple(
+        f"[{lo},{lo+1})/10^12" for lo in (
+            438474773, 39168366, 3235668, 67571881, 41846425, 184624884, 89733376,
+        )
+    )
+    gain = goal - Q(1, 10435)
+    assert gain == Q(3, 21746540) > 0
+    assert (goal/16, goal/32) == (Q(1, 166720), Q(1, 333440))
+    print(f"PASS m_* > {goal}, exact gain {gain}, 388 closed leaves at depth 17, "
+          "81 wing-trace cuts, 307 strict moment cuts, 0 unresolved cells.")
+    print("Smallest positive moment margin [3235668,3235669)/10^12")
+    print("Normalized POVM half-widths excluded", goal/16, goal/32)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
+    if argv[1:] == ["--ppt-10420"]:
+        check_bob_frame_traded_width(check_traded_masked_threshold())
+        raise SystemExit(0)
     settings = check_schedule()
     check_sharp_energy_fixture(settings)
     check_four_port_frame()
@@ -2359,3 +2435,4 @@ if __name__ == "__main__":
     check_feedback_traded_trace_width(traded, slope, previous_square)
     check_mixed_traded_width(traded)
     check_r110_traded_upper(traded)
+    check_bob_frame_traded_width(traded)
