@@ -97,3 +97,8 @@ Using a common four-dimensional cut in both singular-vector bases gives the stro
 
 Keeping the dependence on \(y\) gives \(12\le M<28707/2000=14.3535\).
 [Proof and exact replay](y-dependent-reciprocal.md)
+
+## Bound from local fourth-minor weights
+
+Choosing the minor weights separately on five marginal-deviation intervals gives
+\(12\le M<14351/1000=14.351\). [Proof and exact replay](local-minor-weights.md)
