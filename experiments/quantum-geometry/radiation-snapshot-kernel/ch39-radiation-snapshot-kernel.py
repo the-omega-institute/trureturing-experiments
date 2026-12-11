@@ -98,6 +98,28 @@ def check_commutators(times, order, frequency, iterations):
     assert wave(primitive) == multiply(multiplier, powers[iterations])
 
 
+def check_infinite_time_moments():
+    # Use a signed polynomial density s−3/2 on [1,2]. The first
+    # moment of its Cauchy expansion vanishes, but the next survives.
+    def moment(order):
+        high = Q(2**(order + 2) - 1, order + 2)
+        low = Q(3, 2) * Q(2**(order + 1) - 1, order + 1)
+        return high - low
+
+    moments = [Q(0), Q(0)] + [moment(order) for order in range(5)]
+    assert moments[2] == 0
+    assert moments[3] == Q(1, 12)
+
+    def derivative_in_time(coefficients):
+        # If z=1/t, the time derivative is −z² d/dz.
+        return [Q(0), Q(0)] + [-n * value for n, value in enumerate(coefficients) if n]
+
+    energy_jet = derivative_in_time(moments)
+    trace_jet = derivative_in_time(energy_jet)
+    assert energy_jet[:5] == [0, 0, 0, 0, Q(-1, 4)]
+    assert trace_jet[:6] == [0, 0, 0, 0, 0, Q(1)]
+
+
 def main(arguments):
     if len(arguments) > 1:
         raise SystemExit("Supply only the pinned trace-return README.")
@@ -111,7 +133,8 @@ def main(arguments):
     for frequency in (Q(0), Q(3, 2)):
         check_late_kernel(times, order, frequency, iterations)
         check_commutators(times, order, frequency, iterations)
-    print("two all-space snapshots, four Wick jets, and the compact metric identity passed")
+    check_infinite_time_moments()
+    print("finite-slice cancellation, compact metric identity, and Cauchy moments passed")
 
 
 if __name__ == "__main__":
