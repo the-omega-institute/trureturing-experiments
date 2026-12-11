@@ -25,32 +25,26 @@ def check_sign_profile(m):
 
 
 def kernel_plateau(m):
-    k = math.ceil(2 * math.log(m))
+    k = math.ceil(4 * math.log(m) / math.log(math.log(m)))
     n = m // k
     assert k * (n - 1) <= m
     assert n > 10
-    mu = 5 / n
-
-    # On |x|<=1/(n*sqrt(k)), J>=11/12; use pi<4.
-    norm_lower = 11 / (48 * n * math.sqrt(k))
-    tail_bound = 16.0**(-k) / norm_lower
+    mu = 2 / n
+    # On the sign arc, Fejer squared modulus is at least 1-1/k^2.
+    tail_bound = (2 / k)**k
     assert tail_bound <= m**-2
     beta = min(1 - mu / (1 - mu), 1 - m**-2 / (1 - mu))
     assert beta > 0
 
-    # Sample the normalized kernel on a grid much finer than its width.
-    grid = 32 * m
-    x = 2 * np.pi * (np.arange(grid) - grid // 2) / grid
-    ratio = np.sinc(n*x/(2*np.pi))/np.sinc(x/(2*np.pi))
-    kernel = ratio**(2*k)
-    normalization = np.sum(kernel)
-    # Diagnostic plateau mass at the extremal positive momentum arc;
-    # the analytic tail bound above certifies every point of that arc.
-    arc = 5*np.pi/n
-    shift = np.pi/(m+1)
-    principal = (x + shift + np.pi) % (2*np.pi) - np.pi
-    plateau = np.sum(kernel[np.abs(principal) <= arc]) / normalization
-    assert plateau > 1 - 1e-13
+    # The complementary binomial probability at the arc boundary.
+    x = np.pi/(m+1)
+    t = (np.sinc(n*x/(2*np.pi))/np.sinc(x/(2*np.pi)))**2
+    error = 1-t
+    assert error <= 1/k**2
+    deficiency = sum(math.comb(k, j)*t**j*error**(k-j)
+                     for j in range((k+1)//2))
+    assert deficiency <= tail_bound
+    plateau = 1-deficiency
     return k, n, tail_bound, beta, plateau
 
 

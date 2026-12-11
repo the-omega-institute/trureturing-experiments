@@ -3,9 +3,9 @@
 For the full degree-\(m\) real Fourier space in the reciprocal areal model, the variational exponent \(\beta_m\) tends to one. Its deficit obeys
 \[
  \frac{c\log m}{m\log\log m}\ \le\ 1-\beta_m\
-                 \le\ \frac{C\log m}{m}
+                 \le\ \frac{C\log m}{m\log\log m}
 \]
-for all sufficiently large \(m\), with numerical positive constants. A sign-concentrated trigonometric profile and a positive normalized convolution kernel give the upper bound on the deficit. A quantitative interpolation argument on the rescaled circle gives the lower bound.
+for all sufficiently large \(m\), with numerical positive constants. A sign-concentrated trigonometric profile and a binomial polynomial of the Fejér kernel give the upper bound on the deficit. A quantitative interpolation argument on the rescaled circle gives the lower bound.
 
 ## Variational exponent
 
@@ -48,52 +48,44 @@ Its degree is at most \(m\), and its mean is zero. To verify the mean, the coeff
 \]
 The two sides are exactly the respective mean contributions of \(\cos x\) and \(a_m\) in the definition of \(p_0\). At \(x=0\) the value \(p_0(0)=(1-a_m)(\sum_j c_j)^2>0\), so this is a nonzero momentum shape. It can be normalized by its \(L^2\) norm preserving its signs. Its positivity is confined to the principal arc \(|x|<\theta_m\), because the squared modulus factor is nonnegative.
 
-## Positive flat-top kernel of bounded degree
+## Positive polynomial with a near-constant value on the sign arc
 
 Choose integers
 \[
-                   k=\lceil 2\log m\rceil,\qquad
-                   n=\left\lfloor\frac{m}{k}\right\rfloor .
+ k=\left\lceil\frac{4\log m}{\log\log m}\right\rceil,\qquad
+ n=\left\lfloor\frac{m}{k}\right\rfloor
 \]
-All subsequent estimates hold for sufficiently large \(m\), so \(n>10\). Consider the nonnegative real periodic trigonometric polynomial
+for sufficiently large \(m\). The normalized Fejér polynomial
 \[
-             J_{n,k}(x)=
-                  \left|\frac{\sin(nx/2)}{n\sin(x/2)}\right|^{2k},
+ b_n(x)=\left|\frac1n\sum_{j=0}^{n-1}e^{ijx}\right|^2
 \]
-with its removable value one at \(x=0\). It equals the \(k\)-th power of the normalized squared modulus of \(\sum_{j=0}^{n-1}e^{ijx}\), hence has integer degree at most \(k(n-1)\le m\). Normalize its integral to one in the circle Haar measure. Write
+is real, has degree \(n-1\), satisfies \(0\le b_n\le1\), and has mean \(1/n\). The squared modulus expansion and \(1-\cos t\le t^2/2\) give
 \[
-                       \mathcal J=\frac{J_{n,k}}{\int J_{n,k}\,dx/(2\pi)} .
+ 1-b_n(x)\le \frac{x^2}{2n^2}\sum_{j,l=0}^{n-1}(j-l)^2
+           =\frac{(n^2-1)x^2}{12}.
 \]
-On \(|x|\le1/(n\sqrt k)\), the inequality \(\sin y/y\ge1-y^2/6\) gives
-\[
- \left|\frac{\sin(nx/2)}{n\sin(x/2)}\right|
-                 \ge 1-\frac1{24k}.
-\]
-Here \(|\sin(x/2)|\le |x|/2\). Raising to the power \(2k\) leaves a numerical positive lower bound, for example \(1-2k/(24k)=11/12\) by Bernoulli's inequality. Integrating this interval gives \(\int J_{n,k}\,dx/(2\pi)\ge c_0/(n\sqrt k)\).
+On \(|x|\le\pi/(m+1)\), this is at most \(1/k^2\), using \(\pi^2<12\) and \(n\le m/k\).
 
-On the principal interval \(4\pi/n\le |x|\le\pi\), use \(|\sin(x/2)|\ge |x|/\pi\) to obtain
+To keep the mean small while reducing the error on this arc, use the degree-\(k\) binomial tail polynomial
 \[
- \left|\frac{\sin(nx/2)}{n\sin(x/2)}\right|
-                       \le\frac{\pi}{n|x|}\le\frac14 .
+ A_k(t)=\sum_{j=\lceil k/2\rceil}^k
+                  \binom{k}{j} t^j(1-t)^{k-j},\qquad 0\le t\le1 .
 \]
-Thus the normalized tail satisfies
+It lies between zero and one. Its binomial probability interpretation and Markov's inequality give \(A_k(t)\le kt/\lceil k/2\rceil\le2t\). If \(1-t\le 1/k^2\), each term in the complementary binomial sum contains at least \(\lfloor k/2\rfloor+1\) powers of \(1-t\). Hence
 \[
- \int_{|x|\ge4\pi/n}\mathcal J(x)\frac{dx}{2\pi}
-                 \le C_0 n\sqrt k\,16^{-k}\le m^{-2}             \tag{3}
+ 1-A_k(t)\le 2^k(1-t)^{\lfloor k/2\rfloor+1}
+                  \le (2/k)^k\le m^{-2}
 \]
-for sufficiently large \(m\), by the selected integer \(k\).
+for all sufficiently large \(m\). For the last inequality, \(k\log(k/2)/\log m\to4\) under the displayed choice of \(k\).
 
-Define \(u=\mathcal J*1_{\{|x|\le5\pi/n\}}\), with Haar convolution. This is a real polynomial of degree at most \(m\), since convolution retains only the Fourier support of \(\mathcal J\). It satisfies \(0\le u\le1\) and has mean \(\mu=5/n\). If \(|x|<\theta_m\), then the signed distance to the endpoints of the indicator arc is at least \(4\pi/n\). The missing normalized kernel mass at such a point is at most the tail in (3). In particular \(u(x)\ge1-m^{-2}\) on the positive set of the momentum shape above.
-
-Now set
+Set \(u=A_k(b_n)\). Its trigonometric degree is at most \(k(n-1)\le m\), and its mean \(\mu\) satisfies \(0\le\mu\le2/n\). It obeys \(0\le u\le1\), with \(u\ge1-m^{-2}\) everywhere on the sign arc of \(p_0\). Define
 \[
-                  Q=\frac{u-\mu}{1-\mu},\qquad
-       \beta=\min\left(1-\frac{\mu}{1-\mu},
-                          1-\frac{m^{-2}}{1-\mu}\right).
+        Q=\frac{u-\mu}{1-\mu},\qquad
+        \beta=1-\frac{\max\{\mu,m^{-2}\}}{1-\mu}.
 \]
-It has mean zero, degree at most \(m\), \(Q_{\max}\le1\), \(Q_{\min}\ge-\mu/(1-\mu)\), and \(Q\ge1-m^{-2}/(1-\mu)\) on the positive set of \(p_0\). Hence (1) holds for the normalized \(p_0\), for sufficiently large \(m\) where \(\beta>0\). Since \(\mu=5/n=O(\log m/m)\), this proves
+Then \(Q\) is mean zero, its degree is at most \(m\), and \(Q_{\max}\le1\). Its minimum is at least \(-\mu/(1-\mu)\). On the positive set of \(p_0\) it is at least \(1-m^{-2}/(1-\mu)\). For large \(m\), \(\mu\to0\) and \(\beta>0\), so all requirements in (1) are satisfied. In particular,
 \[
-                         1-\beta_m\le C\frac{\log m}{m}.         \tag{4}
+              1-\beta_m\le C\frac{\log m}{m\log\log m}.          \tag{4}
 \]
 
 ## Quantitative lower bound on the deficit
@@ -146,11 +138,11 @@ If \(M>\sqrt m\), then \(M\) is already larger than \(c\log m/\log\log m\) for l
 \]
 For \(M\ge\log m\) the desired bound again follows. If \(M<\log m\), then \(\log(e+M)\le C_4\log\log m\) for large \(m\), yielding \(M\ge c_5\log m/\log\log m\). Applying this to the maximal \(\beta_m\) proves the lower bound on its deficit. Together with (4) it gives the stated two inequalities.
 
-These are degree-asymptotic bounds on the variational exponents. In particular the rate \(2m\beta_m\) of the fixed-degree high-energy spectral count approaches \(2m\) with a deficit between positive multiples of \(\log m/\log\log m\) and \(\log m\). The constants of the fixed-degree spectral estimates themselves can depend on \(m\). Establishing the exact order of the remaining deficit between these bounds requires an additional extremal polynomial argument.
+These are degree-asymptotic bounds on the variational exponents. In particular the rate \(2m\beta_m\) of the fixed-degree high-energy spectral count approaches \(2m\) with a deficit of order \(\log m/\log\log m\). The constants of the fixed-degree spectral estimates themselves can depend on \(m\).
 
 ## Replay
 
-The NumPy companion checks the sine-vector recurrence, integer convolution degree, explicit positive-kernel tail certificate and quantitative interpolation certificate. Its numerical examples evaluate the inner plateau and the attained lower exponent at degrees \(512,1024,2048,4096,8192\). The certified lower bounds on \(\beta_m\) are approximately \(0.85294,0.92647,0.95935,0.97872,0.98826\), respectively. The rigorous estimates follow from the trigonometric inequalities and integer degree bounds above.
+The NumPy companion checks the sine-vector recurrence, integer composition degree, binomial tail certificate and quantitative interpolation certificate. Its numerical examples evaluate the inner plateau and the attained lower exponent at degrees \(512,1024,2048,4096,8192\). The certified lower bounds on \(\beta_m\) are approximately \(0.94118,0.96970,0.98413,0.99213,0.99582\), respectively. The rigorous estimates follow from the trigonometric inequalities and integer degree bounds above.
 
 ~~~sh
 python3 -B ch39-radiation-areal-degree-exponent.py
