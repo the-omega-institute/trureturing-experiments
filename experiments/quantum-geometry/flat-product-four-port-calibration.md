@@ -4064,6 +4064,54 @@ by \(16\) and \(32\) for the respective wide and narrow POVM half-widths.
 python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-radial-upper
 ~~~
 
+#### R139 improved exact-purity PPT upper witness
+
+Use the reconstructed R114 components \(V,X\) above and put
+\(v=\|V\|_F^2\), \(x=\|X\|_F^2=24-v\). Keep \(t=10^{-24}\) and
+\(b=1+t/20\), but set \(a'=1-37t/50\). Define
+\[
+ E'=a'^2v+b^2x,\qquad
+ \rho_{139}=\frac{I+\sqrt{24/E'}(a'V+bX)}{25}.
+\]
+Both R114 raw pencils lie strictly above \(tI\). Since \(0<v<1\)
+and \(x<25\), the change in either pencil has operator norm less than
+\((1-a')+5(b-1)=99t/100\). Thus \(I+a'V\pm bX\succ(t/100)I\).
+The replay also verifies both shifted pencils by exact Schur
+complements on the \(10^{32}\) integer grid with a 25-grid-unit
+diagonal safety allowance. It checks \(E'>24\), so radial mixing
+preserves the strict raw floor \(t/100\) for \(25\rho_{139}\) and
+\(25\rho_{139}^{\Gamma}\). Tracelessness and orthogonality of the
+even and odd parts give trace one and purity \(49/625\) for both
+the state and its partial transpose.
+
+For each of the 400 registered projectors the centered probability
+is multiplied by the common positive factor \(a'\sqrt{24/E'}\)
+from R114. The replay checks the 48 wide and 352 narrow scores,
+their agreement under partial transpose, and the normalized POVM
+total of one. The unique binding is still the positive narrow port
+with zero-based ordinal 361, Alice pair \((3,4)\) with sign \(-1\)
+and Bob pair \((0,1)\) with sign \(+1\). Its projective probability
+is \(1/25+w_{139}/2\). The gap in weighted absolute deviations to
+the next largest score is in \((46769227,46769228)/10^{32}\).
+
+The exact witness width satisfies
+\[
+ w_{139}^2=\frac{24w_{114}^2}{v+(b/a')^2x},\qquad
+ \frac{354253082797682393226303934909}{10^{32}}
+ < w_{139} <
+ \frac{354253082797682393226303934910}{10^{32}} .
+\]
+The R116 square has the same form with \(a=1-7t/10>a'\), so the
+gain \(w_{116}-w_{139}\) is strictly positive and lies in
+\((13688,13690)/10^{32}\). The single-binding Bob-plane descent
+proved above applies, giving \(m_*<w_{139}<w_{116}\) at exact
+purity and at the purity floor. The respective normalized POVM
+half-widths of this witness are \(w_{139}/16\) and \(w_{139}/32\).
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-r139-upper
+~~~
+
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
 ~~~
