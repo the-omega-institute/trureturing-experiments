@@ -1,0 +1,7 @@
+# Foreground actual-prime CPU flight limits
+
+`remaining_ns` and `reason` implement the existing operator's two limit decisions. The CPU pilot has a 600,000,000,000 ns cumulative evaluation allowance. A resumed pilot reads its accumulated expenditure from SQLite. The window uses its wall-clock allowance. The operator calls these functions in its foreground process, including when setting the per-tier alarm.
+
+`reason` observes the pending signal, the current clock, pilot expenditure and free output space in the original order. It stops observing once a decision is available. The two thresholds retain the original equality rules. `remaining_ns` reads a pending signal after the expenditure read so that a signal delivered during this work affects the returned allowance.
+
+The native module uses the decision functions checked by Verus in `src/policy.rs`. Clock readings, Python's finite UTC deadlines, nonnegative SQLite expenditure, filesystem free space and delivered signals are inputs supplied by the original process. Their acquisition and the original floating-point conversion are outside the integer proof. The tests compare return values, exceptions and observation order with both pinned original drivers using the published pilot and window costs. [Original operator](https://github.com/the-omega-institute/trureturing/pull/7966) · [Experiment](https://github.com/the-omega-institute/trureturing/pull/8037)
