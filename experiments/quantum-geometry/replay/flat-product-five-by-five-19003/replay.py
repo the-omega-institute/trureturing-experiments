@@ -263,6 +263,8 @@ def main():
                       help="transfer the R148 closed 357-cell batch after tag 53420")
     mode.add_argument("--r148-closed-batch-plus-tag52768", action="store_true",
                       help="transfer closed tag 52768 after the R148 closed 357-cell batch")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466", action="store_true",
+                      help="transfer closed tag 34466 after tag 52768")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -280,7 +282,9 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    closed_batch = args.r148_closed_batch or args.r148_closed_batch_plus_tag52768
+    tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466
+    tag52768 = args.r148_closed_batch_plus_tag52768 or tag34466
+    closed_batch = args.r148_closed_batch or tag52768
     tag53420 = args.upper_covariance_tag53420 or closed_batch
     tag49179 = args.upper_covariance_tag49179 or tag53420
     tag558 = args.upper_rayleigh_tag558 or tag49179
@@ -346,7 +350,8 @@ def main():
                             upper_covariance_tag49179=tag49179,
                             upper_covariance_tag53420=tag53420,
                             r148_closed_batch=closed_batch,
-                            upper_covariance_tag52768=args.r148_closed_batch_plus_tag52768)
+                            upper_covariance_tag52768=tag52768,
+                            lower_covariance_tag34466=tag34466)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(
