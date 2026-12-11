@@ -1,0 +1,52 @@
+{
+  "program_sha256": "fdb37147312861bd40381d4f31d9c6223f2ab6d2789e306bd1a2aa9091de0bd9",
+  "input_sha256": {
+    "refined_source.json": "63c274da9770d648a4a6d8c5d0b4d09d1d66d882fbfcf3f5448b5e755f5f69bd",
+    "fixed_parent_level.json": "6b9f741ac2b23d7a49740b4cd732b52a2a2d0d138057b06116c7c925a1d0e986",
+    "review/second_grid_independent.json": "73807952157d6c9705eabfab8f067f7ae353eab859edc53e64bca7d1bf20f7a4",
+    "review/review_second_source.json": "21dc1f870c89400b6b0ca7cc82f72b85f4c4d96d138a89c4fca9910526fb0fa8"
+  },
+  "same_T0_parent_level_bounds": [
+    "[-5.739893471417988092204002258146514085964410230189140531730221596268846927622066546537803415456157164371670251152317154759567824087989353944446690826007894548294e-290 +/- 3.88e-450]",
+    "[-1.198934026428264537130422708449992858246158025030197583457460679126566015041650724065721899558819956338749518125429571151041627138283025290564524394399162754736e-291 +/- 4.67e-452]"
+  ],
+  "actual_T_band": [
+    "[2.473745245950959920703111256849375163130131509044603825921993348761799162466021173113048052848799251440004996899649834802165075741702471308470212129199126362166 +/- 4.21e-160]",
+    "[2.476608745919543527877833134248595594869980348780455387010541720247968778972153035959428975033362269501959401897795957947492826978411114389009344064581525415219 +/- 2.43e-160]"
+  ],
+  "conditional_parent_sign": -1,
+  "parent_straddle_excluded": true,
+  "analytic_radius": "[2.66207576354499646291169776067578645251455099423025782251731871767084455276036988604083344342456485705278028166635663526993604153800074814756222488128756853512309128740778289773456e-290 +/- 4.11e-470]",
+  "two_line_L1_bound": "[14.86961664925108855989884241882650293604118542808608009109330732125744032641529606444462436695315160 +/- 4.38e-99]",
+  "original_pair_excluded": false,
+  "physical_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "actual_phase_reduced_for_exact_rational_mean": 1,
+    "executed_program_binding": 4,
+    "independent_math_preceded_owner_results": 1,
+    "complete_native_second_odd_bank": 1,
+    "all_saved_native_samples_independently_checked": 1,
+    "all_twenty_distinct_analytic_obligations": 1,
+    "independent_analytic_component_agrees": 20,
+    "complete_analytic_radius_agrees": 1,
+    "same_actual_completed_source": 1,
+    "independent_consumer_bound_to_owner": 1,
+    "independent_physical_consumer_agrees": 4,
+    "complete_straddle_window_agrees": 1,
+    "same_original_physical_parent": 4,
+    "same_endpoint_decision": 1,
+    "same_straddle_decision": 1,
+    "obsolete_coarse_source_not_reintroduced": 1,
+    "full_infinite_source_tail_retained": 1,
+    "honest_unverified_infinite_and_formal_boundary": 6,
+    "unchanged_original_objects_and_no_pair_exclusion": 3,
+    "strict_outward_inherited_T_cell": 1,
+    "printed_parent_bounds_strictly_outward_and_negative": 1,
+    "printed_original_root_T_band_strictly_outward": 1,
+    "independent_strict_negative_parent": 1,
+    "conditional_parent_endpoint_and_straddle_excluded": 1,
+    "uniform_integrated_boundary_budget": 1
+  },
+  "total_assertions": 60
+}
