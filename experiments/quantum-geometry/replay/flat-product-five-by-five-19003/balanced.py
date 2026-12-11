@@ -1,4 +1,4 @@
-"""Certify and transfer the R124 cell and R125 slab on the #3044 partition."""
+"""Certify balanced-contraction exclusions on the conditional partition."""
 
 from collections import Counter
 from fractions import Fraction as Q
@@ -25,6 +25,14 @@ PASSES = (
      "fbf8bec7d6b8dcc952ac3f9e61cda3ff0504ce70ea26823dfdee370ae62b5bad",
      "c6a6d5c9ce82357a8cdaeb975239c33df5825044eb01549db01b3a7fdd36d1a8"),
 )
+
+FULL_PARENTS = {
+    5945: ((41779200000, 41881600000, 112230400000, 112435200000, 136704000000, 136806400000),
+           (3, 48, 13)),
+    7365: ((43417600000, 43520000000, 111001600000, 111206400000, 136704000000, 136806400000),
+           (17, 1, 31)),
+}
+FULL_PASS = "R129_balanced_contraction_full_parents"
 
 
 def root(value, up=False):
@@ -136,27 +144,37 @@ def ancestry(bundle, parent_index, target, shape, base):
         ticks.append([(parent[axis] + k*step, parent[axis] + (k + 1)*step)
                       for k in range(start, start + count)])
     wanted = {sum(parts, ()) for parts in product(*ticks)}
-    with gzip.open(bundle / "r116/certificate.jsonl.gz", "rb") as stream:
-        header = json.loads(next(stream))
-        assert header["source_sha256"] == base["describe"](parent_path)["sha256"]
-        assert header["grid"] == GRID and header["depth"] == 6
-        line = next(row for index, row in enumerate(stream) if index == parent_index)
-    index, markers = json.loads(line)
-    assert index == parent_index
+    markers, origin = parent_markers(bundle, parent_index, parent, base)
     addresses = {}
     for address, mark, proof in markers:
-        assert len(address) <= 6 and set(address) <= {"0", "1"}
-        bounds = list(parent)
-        for axis, bit in zip((4, 0, 2, 4, 0, 2), address):
-            middle = (bounds[axis] + bounds[axis + 1]) // 2
-            bounds[axis + (bit == "0")] = middle
-        box = tuple(bounds)
+        box = decode_address(parent, address)
         if box in wanted:
             assert len(address) == 6 and mark == "open" and proof == [] and box not in addresses
             addresses[box] = address
     assert addresses.keys() == wanted
-    return addresses, {"r115_parent_index": parent_index, "r115_parent_endpoints": parent,
-                       "r116_parent_line_sha256": sha256(line).hexdigest()}
+    return addresses, origin
+
+
+def parent_markers(bundle, parent_index, parent, base):
+    with gzip.open(bundle / "r116/certificate.jsonl.gz", "rb") as stream:
+        header = json.loads(next(stream))
+        assert header["source_sha256"] == base["describe"](bundle / "r115/remaining.json")["sha256"]
+        assert header["grid"] == GRID and header["depth"] == 6
+        line = next(row for index, row in enumerate(stream) if index == parent_index)
+    index, markers = json.loads(line)
+    assert index == parent_index
+    return markers, {"r115_parent_index": parent_index, "r115_parent_endpoints": parent,
+                     "r116_parent_line_sha256": sha256(line).hexdigest()}
+
+
+def decode_address(parent, address):
+    assert len(address) <= 6 and set(address) <= {"0", "1"}
+    bounds = list(parent)
+    for axis, bit in zip((4, 0, 2, 4, 0, 2), address):
+        middle, remainder = divmod(bounds[axis] + bounds[axis + 1], 2)
+        assert remainder == 0 and bounds[axis] < middle < bounds[axis + 1]
+        bounds[axis + (bit == "0")] = middle
+    return tuple(bounds)
 
 
 def contacts(boxes, target):
@@ -241,3 +259,87 @@ def extend(bundle, post512, selected83, report, excluded, opened, base, summariz
     return {**report, **summary, "balanced_overlays": details,
             "by_exclusion_pass": {**report["by_exclusion_pass"],
                                   **{label: base["stats"](boxes[label]) for label, *_ in PASSES}}}
+
+
+def extend_full_parents(bundle, post512, report, excluded, opened, base, summarize):
+    """Prove both full parents and transfer their ordered post-#3063 residual rows."""
+    assert report["partition_sha256"] == PASSES[-1][-1]
+    parents = base["load"](bundle / "r115/remaining.json")["cells"]
+    balanced = set().union(*(excluded[label] for label, *_ in PASSES))
+    assert len(balanced) == sum(entry[4] for entry in PASSES) == 49
+    pending_balanced = balanced.copy()
+    pending = {}
+    details = {}
+    for index, (bounds, expected_counts) in FULL_PARENTS.items():
+        parent = parents[index]
+        assert tuple(parent) == bounds
+        markers, origin = parent_markers(bundle, index, parent, base)
+        fine_addresses = set()
+        groups = {"r116": [], "pr3063": [], "transferred": []}
+        for address, mark, proof in markers:
+            box = decode_address(parent, address)
+            # Expanding terminal prefixes tests disjointness and coverage even at mixed depths.
+            children = {address + "".join(bits) for bits in product("01", repeat=6 - len(address))}
+            assert children.isdisjoint(fine_addresses)
+            fine_addresses.update(children)
+            if mark != "open":
+                assert box in excluded["R116"]
+                groups["r116"].append(address)
+            else:
+                assert len(address) == 6 and proof == []
+                if box in balanced:
+                    pending_balanced.remove(box)
+                    groups["pr3063"].append(address)
+                else:
+                    assert box in opened and box not in pending
+                    pending[box] = (index, address)
+                    groups["transferred"].append(address)
+        assert len(fine_addresses) == 64
+        assert tuple(map(len, groups.values())) == expected_counts
+        details[index] = {**origin, "addresses_by_pass": groups, "ordered_ancestry": [],
+                          "certificate": certify(bounds, base["encode"])}
+    assert FULL_PARENTS[5945][0][1] < FULL_PARENTS[7365][0][0]
+    assert not pending_balanced
+    boxes = set(pending)
+    assert len(boxes) == 44 and boxes.isdisjoint(balanced)
+    # The full boxes contain the old transfers. Only the new leaves are subtracted.
+    contacts_3063 = Counter()
+    for box in boxes:
+        contacts_3063.update(contacts(balanced, box))
+
+    before, selected, remaining = sha256(), sha256(), sha256()
+    for line, row in base["residual_rows"](post512):
+        _, late, endpoints, parent, family = row
+        box = tuple(endpoints)
+        if box not in opened:
+            continue
+        before.update(line)
+        hit = pending.pop(box, None)
+        if hit is None:
+            remaining.update(line)
+        else:
+            index, address = hit
+            assert parent == index and late == "" and family == FAMILY
+            assert line == base["encode"](row)
+            selected.update(line)
+            details[index]["ordered_ancestry"].append({
+                "tagged_row": row, "cyclic_rst_address": address,
+                "row_sha256": sha256(line).hexdigest(),
+            })
+    assert not pending
+    assert before.hexdigest() == report["remaining_tagged_rows_sha256"]
+    assert selected.hexdigest() == "f8dc77cd146d80ef522bb4db3c2b58fa1d659f3b8c7aaf73a6bbd6c225fa7a1e"
+    assert remaining.hexdigest() == "2932e3159eb3b6358803c1ca04800dd7637a65e0feacf0f88b86038089b61a8c"
+    assert FULL_PASS not in excluded
+    opened.difference_update(boxes)
+    excluded[FULL_PASS] = boxes
+    summary = summarize(report, excluded, opened, remaining.hexdigest())
+    assert summary["full_cost_excluded"]["boxes"] == 160126
+    assert summary["closed_residual"]["boxes"] == 51565
+    return {**report, **summary, "full_parent_overlay": {
+                "base_partition_sha256": report["partition_sha256"],
+                "selected_tagged_rows_sha256": selected.hexdigest(),
+                "pr3063_contacts_by_dimension": dict(sorted(contacts_3063.items())),
+                "parents": details,
+            },
+            "by_exclusion_pass": {**report["by_exclusion_pass"], FULL_PASS: base["stats"](boxes)}}

@@ -228,7 +228,11 @@ def main():
     parser.add_argument("--scratch", required=True, type=Path, help="absolute private scratch directory")
     parser.add_argument("--inputs", type=Path, help="absolute path to the relocated R120 inputs")
     parser.add_argument("--overlay-inputs", type=Path, help="absolute 512- and 83-cell input directory")
-    parser.add_argument("--balanced", action="store_true", help="add the exact R124/R125 exclusions")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--balanced", action="store_true", help="add the exact R124/R125 exclusions")
+    mode.add_argument("--full-parents", action="store_true", help="add R124/R125 and the exact R129 full parents")
+    mode.add_argument("--principal-angle-family", action="store_true",
+                      help="replay the full parents, R126–R128, row 901, and parent 1014")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -246,8 +250,8 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    if args.balanced and args.overlay_inputs is None:
-        parser.error("--balanced requires --overlay-inputs")
+    if (args.balanced or args.full_parents or args.principal_angle_family) and args.overlay_inputs is None:
+        parser.error("the selected extension requires --overlay-inputs")
 
     combined = None
     if args.overlay_inputs is not None:
@@ -288,7 +292,9 @@ def main():
             command.extend(("--geometry-pins", str(geometry_paths)))
         def finalize(report, excluded, opened, residual):
             return combined(args.inputs, args.overlay_inputs, work, args.workers,
-                            report, excluded, opened, residual, balanced=args.balanced)
+                            report, excluded, opened, residual, balanced=args.balanced,
+                            full_parents=args.full_parents or args.principal_angle_family,
+                            principal_angle_family=args.principal_angle_family)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

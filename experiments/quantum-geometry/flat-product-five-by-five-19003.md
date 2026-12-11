@@ -226,3 +226,97 @@ The checker verifies the original leaf ancestry, both ordered
 subtractions and 1,000 closed cost-band triples for each of the two regions.
 The open-threshold limitation and the separate global bound stated
 above still apply. See the [balanced-contraction derivation](replay/flat-product-five-by-five-19003/balanced-proof.md).
+
+## R129 full-parent extension
+
+Use `--full-parents` in the replay command above. The replay certifies
+1,000 closed cost-band triples for each full closed R115 parent using the
+existing coordinate trace bound and physical premises.
+See the [balanced-contraction derivation](replay/flat-product-five-by-five-19003/balanced-proof.md).
+
+| R115 parent | Closed integer endpoints in `s-,s+,t-,t+,r-,r+` order | R116 excluded | #3063 excluded | Newly excluded | Minimum margin bracket in units of `10^-12` |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 5945 | 41779200000, 41881600000, 112230400000, 112435200000, 136704000000, 136806400000 | 3 | 48 | 13 | [62843396425, 62843396426] |
+| 7365 | 43417600000, 43520000000, 111001600000, 111206400000, 136704000000, 136806400000 | 17 | 1 | 31 | [66230859115, 66230859116] |
+
+The authenticated cyclic `r,s,t,r,s,t` terminal addresses cover all 64
+depth-six positions of each parent, including the coarser R116 exclusions.
+The checker transfers the 44 residual leaves in their existing row order
+and verifies that their interiors are disjoint from all 49 #3063 leaves.
+Closed boundary contacts are allowed. The partition has 211,691 leaves,
+with 160,126 excluded and 51,565 residual. Its residual fraction of the
+coordinate root is `51565/2199023255552`. The global inclusive threshold
+remains open.
+
+## Principal-angle family and row 901
+
+Use `--principal-angle-family` with the same relocated core and overlay
+inputs. This runs the two full-parent covariance certificates, then applies
+the previously certified R126, R127 and R128 transfers in order. It checks
+row 901 and parent 1014 with separate exact certificates. The selection
+hashes refer to whole tagged R116 leaves in their original order. The
+replay checks that the closed regions for the new transfers, the two full
+parents and the three rectangles have strictly positive pairwise gaps.
+Within parent 1014 and against earlier exclusions, leaves may share
+boundaries and have disjoint interiors.
+
+Parent 1014 has endpoints
+`[39321600000,39424000000,113459200000,113664000000,135884800000,135987200000]`
+on the existing grid. One of its 64 depth-six leaf positions is already
+excluded by R116. The other 63 leaves transfer to the principal-angle
+pass. Its 1,000 closed cost bands have minimum positive margin in
+`[58639940292,58639940293]/10^12` at zero-based band `(0,5,0)`.
+
+Use the same real leading-five collision frame, all-real-product cap,
+rank-two skew representation, common completion, weighted R120 budget,
+and strict R101 lower Frobenius compression as in the
+[balanced-contraction derivation](replay/flat-product-five-by-five-19003/balanced-proof.md).
+In the notation of that proof, compression of
+`S = I - H² - KᵀK ⪰ 0` to the skew plane U gives
+`||HU||op ≤ sqrt(ell/2)`. Diagonalize `U_Eᵀ U_E` with eigenvalues
+`x_1,x_2` and set `tau=x_1+x_2`. The J parts of the rotated columns are
+orthogonal and have lengths `sqrt(1-x_i)`. For their unit directions
+`j_i`, the E part of each column gives
+`(g sqrt(x_i)-sqrt(ell/2))_+ ≤ ||H_EJ j_i|| sqrt(1-x_i)`,
+where `g ≤ σ_min(H_EE)` and `y=||H_EJ||F`. Jensen's inequality for the
+nonnegative convex function
+`(g sqrt(x)-sqrt(ell/2))_+²/(1-x)` gives
+`g sqrt(tau) ≤ sqrt(ell) + y sqrt(1-tau/2)`. Convexity follows from the
+product of its nonnegative, nondecreasing convex numerator and
+`1/(1-x)`. If any `x_i=1`, the column bound gives `g ≤ sqrt(ell/2)`
+and the claim follows from `tau ≤ 2`.
+
+The averaged coordinate minors give `H_jj² ≤ d_j(S_jj+H_jj²)`
+for `d_j=1-p_j²`. Weighted Cauchy–Schwarz and
+`sum(d_j²) ≥ D²/2` over J give the retained trace bound
+`|T_J|² ≤ (D-D²/2)[ell+(1-ell/2)tau-y²-2H_12²]`.
+In each closed band the verifier solves the principal-angle quadratic,
+clips the bound at 2, and optionally tightens the trace bound with Young's
+inequality. With outward caps `a ≥ sqrt(ell)`, `Y ≥ y`, pick
+`eta=Y/a` when both are positive, `A=(1+eta)a²`, `B=1+1/eta`.
+Young gives `tau ≤ (A+Bv)/(g²+Bv/2)` for `v=y²`. If
+`B(g²-A/2) ≥ (g²+BY²/2)²`, that bound minus `v` is increasing
+on `[0,Y²]`, so the verifier may evaluate it at `Y²`. The positive
+band margins are the outward lower bound for `|T_E|` minus the upper
+bounds for `|T_J|` and `|C|`, contradicting `T_E=C-T_J`. The cost bands
+cover the entire feasible ranges of `D`, `m_b/epsilon` and `ell`,
+including endpoints.
+
+Row 901 has R115 parent 240, empty R117 address and endpoints
+`[38092800000,38118400000,130662400000,130713600000,156748800000,156774400000]`.
+For this cell use the same frame and scalar guards with the weaker R124
+budget `x0+ell+mu_B V_B/2+mu_i V_i/2+S_R+S_C ≤ epsilon-m_b`
+and the lower compression `Gamma_2 ⪰ (3+h+c0)I`. With
+`Q0=94101/1000000`, `A0=427443/500000`, `X0=99/1000` and
+`B0=A0-Q0`, the check bounds the compression product by
+`Q0 A0-B0 D`, gives `|T_J|² ≤ D X0`, and verifies
+`|T_E| > 773/2500`. Cauchy–Schwarz bounds the sum of the first two
+square-root caps by `sqrt(Q0 A0 (1+X0/B0)) < 302/1000`.
+The determinant of `Gamma_2-(3+h+c0)I` is therefore strictly less
+than `-81/1562500`. The argument covers all costs uniformly.
+
+The ordered replay retains 211,691 total leaves and reports
+177,416 excluded and 34,275 residual. The residual coordinate volume
+is `34275/17592186044416` and its fraction of the coordinate root is
+`34275/2199023255552`. The inclusive global threshold `19003/1000`
+remains open.
