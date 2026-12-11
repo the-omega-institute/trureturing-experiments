@@ -1,0 +1,11 @@
+compact band b in [1,3/2], z in [1/10,81/64], sphere ratio squared 4613/32768
+fast increment in [49/1179648,33596093/90832896] under correction guard
+slow curvature lower constant 2401/74649600; matching powers 43,15 -> 41,13
+6 exact reflected derivatives lose a nonzero term without matching rotation
+R=1024 W=0 h=[256,341] k=[4,8] signed=1720
+R=4097/4 W=1 h=[257,341] k=[5,8] signed=4080
+R=1536 W=3 h=[384,512] k=[6,12] signed=25284
+R=2048 W=4 h=[512,682] k=[8,16] signed=55404
+20 exact first Abel rows and 29 weighted slow sums
+16 width comparisons and 4 tail variation fixtures; dyadic equality at M^2=R
+PASS
