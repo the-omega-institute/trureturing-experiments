@@ -431,3 +431,7 @@ are diagnostic calculations. The analytic proof supplies the infinite
 past limit and uniform asymptotics.
 
 The [moving-cutoff estimate](moving-cutoff.md) gives a joint scaling regime in which the bare sums approach these endpoint sums.
+
+For \(Rx^\ell/\ell\) in a compact positive interval, the
+[critical Hankel profile](critical-cutoff.md) describes the bare comoving sum
+and controls the error from retaining the exact transverse endpoint.

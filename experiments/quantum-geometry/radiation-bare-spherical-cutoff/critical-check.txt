@@ -1,0 +1,4 @@
+PASS exact charge bound, geometry powers, and sector error exponents
+PASS formal Hankel energy derivative, Stieltjes moments, and ball cross-sections
+PASS rational-radius signed lattice counts, plane omission, and weighted slices
+PASS positive-charge cutoff paths and exact crossover cancellation
