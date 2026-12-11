@@ -1843,6 +1843,102 @@ def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
     assert goal**2 < ray_upper_squared
     assert (goal/16, goal/32) == (Q(5, 852928), Q(5, 1705856))
     print(f"PASS m_* > {goal}, exact gain {gain}. At 2/21323 this test has a negative margin.")
+    joint_goal = Q(1, 10555)
+    assert goal < joint_goal and joint_goal**2 < ray_upper_squared
+    assert joint_rectangle_wing_trace(joint_goal, slope, 256, Q(7, 3), True)
+    assert not joint_rectangle_wing_trace(joint_goal, slope, 256, Q(7, 3), False)
+    print(f"PASS m_* > {joint_goal} by the joint rectangle and wing second moment.")
+
+
+
+def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
+    # The same outward 10^-12 grid as the inherited trace checks.
+    def round_down(value):
+        return upper_root(value)-Q(1, 10**12)
+
+    M = 25*width
+    F,E = 123*M*M,129*M*M
+    z = (1+slope*M)**2
+    assert 0<F<1 and 1<z<Q(8,5)
+    d = joint_traded_deficit_cap(F, 1+slope*M)
+    b, theta = traded_rectangle_trace_cap(E, z, sharpen_tangent=True)
+    g,h = 1+theta,1-b*b/(16*z)
+    assert 0<h<d<1 and 1-6*d+5*h>0
+    w = upper_root(2*(d-h)/g)
+    r = round_down(1-d)
+    k0 = r-w
+    beta = round_down(1-6*d+5*h)
+    pi = round_down((1-d)*(1-6*d+5*h))
+    assert k0>w>0 and min(beta,pi)>0 and max(3,weight+1)*w<(r+beta)/2
+    kprime = 5/(4*beta)-1/(g*w)
+    psiprime = (4+6*d)/(2*pi)+4*k0*kprime
+    gain = k0*(k0-w)/(w*(k0+w))
+    assert kprime<0 and psiprime<0 and gain>1
+    print("PASS rectangle and wing guards; d",traded_interval(d),"h",traded_interval(h),"leakage coefficient",traded_interval(gain))
+
+    n = 4*weight+2
+    squared_frob = 4*weight**2+2
+    squared_marginals = ((2*weight+2)**2+3*(2*weight)**2+2-2*n*n/5)
+    frame_cap = squared_frob-n*n/25-Q(3,20)*squared_marginals
+    assert weight >= 1 and frame_cap > 0
+    T = n+upper_root(frame_cap*E)
+    min_margin = None
+    cut_by_trace = cut_by_norm = unresolved = 0
+    min_slack = None
+    max_unresolved = None
+    lower_bounds = []
+    # Each closed interval uses bounds from its respective left and right endpoints.
+    for j in range(cells):
+        left = h+(d-h)*Q(j,cells)
+        right = h+(d-h)*Q(j+1,cells)
+        wing_sum = (round_down(1-right)+round_down(1-6*d+5*right))/2
+        k_local = max(k0, wing_sum-upper_root(2*(right-h)/g))
+        product_bound = round_down((1-right)*(1-6*d+5*right))
+        L_lo = z*(4*weight*(1-right)+4*weight*(right-h)/g+product_bound+2*k_local*k_local)
+        lower_bounds.append(L_lo)
+        LR_hi = 4*z*(1-left)+4*z*(left-h)/g
+        assert L_lo > T and z < 2*(n+L_lo)/25
+        assert 0 < LR_hi <= 4*z and weight*(1-right) >= k_local**2
+        CG = (squared_frob+8*weight**2*z*(1-left)
+              + z*(L_lo+weight*(weight-1)*LR_hi)-(n+L_lo)**2/25)
+        lhs = L_lo+(L_lo-T)**2/T-n
+        assert lhs>0
+        U = n*z
+        for _ in range(5):
+            if L_lo>U:
+                cut_by_trace += 1
+                break
+            q = 2*weight*(1+z*(1-right))-(n+U)/5
+            assert q>0
+            a1,a2 = q+2,q+2*z*k_local*k_local
+            D = a1*a1+a2*a2+(a1+a2)**2/3+Q(10,3)*q*q
+            slack = z*(weight**2*(1-right)*(4*z-LR_hi)
+                       + k_local**2*max(0,2*z-U+weight*LR_hi)) if use_slack else Q(0)
+            assert slack >= 0
+            norm = CG-slack-Q(3,20)*D
+            if lhs**2 > E*norm:
+                margin = lhs-upper_root(max(0,E*norm))
+                assert margin>0
+                min_margin = margin if min_margin is None else min(min_margin,margin)
+                min_slack = slack if min_slack is None else min(min_slack,slack)
+                cut_by_norm += 1
+                break
+            R = upper_root(E*norm)
+            discriminant = 4*T*(n+R)-3*T*T
+            assert discriminant>0
+            U = min(U,(T+upper_root(discriminant))/2)
+        else:
+            unresolved += 1
+            margin = lhs-R
+            max_unresolved = margin if max_unresolved is None else max(max_unresolved,margin)
+    print("cells",cells,"trace cuts",cut_by_trace,"moment cuts",cut_by_norm,"unresolved",unresolved)
+    print("least L lower",traded_interval(min(lower_bounds)),"T",traded_interval(T))
+    if min_margin is not None:
+        print("smallest positive moment margin",traded_interval(min_margin))
+        print("smallest used second moment slack",traded_interval(min_slack))
+    if max_unresolved is not None:
+        print("largest unresolved margin",traded_interval(max_unresolved))
+    return not unresolved
 
 
 if __name__ == "__main__":
