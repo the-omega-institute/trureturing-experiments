@@ -1,0 +1,8 @@
+enlarged sphere ratio squared <= 4617/32768
+twice-phase increment in [49/1179648, 33596093/90832896] after the analytic error guard
+Hankel transfer powers >= 43 and 15, differentiated >= 41 and 13
+R=1024 h=[256,341] transverse=[4,8] signed=17200 interior/edge/corner=[16, 16, 4] two rows exact
+R=4097/4 h=[257,341] transverse=[5,8] signed=10880 interior/edge/corner=[9, 12, 4] two rows exact
+R=1536 h=[384,512] transverse=[6,12] signed=50568 interior/edge/corner=[36, 24, 4] two rows exact
+R=2048 h=[512,682] transverse=[8,16] signed=110808 interior/edge/corner=[64, 32, 4] two rows exact
+PASS: 8 rational rows, each checked after both Abel differences
