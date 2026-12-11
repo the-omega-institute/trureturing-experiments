@@ -19,8 +19,9 @@ The proof uses the exact calibrated label laws and counts every shot,
 including when the chosen setting gives no score change.
 
 Under arbitrary conditional joint TV, the
-[switched policy](#switched-joint-tv-endpoint-49224-ppm) gives the exact
-minimum of **279** throughout the closed interval from zero to 49.224 ppm.
+[switched policy](#switched-joint-tv-continuation-through-49230159-ppm)
+gives the exact minimum of **279** throughout the closed interval from zero
+to 49.230159 ppm.
 
 ## The 312-copy triangle policy
 
@@ -447,15 +448,15 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 49.223906146\ {\rm ppm},\\
- 280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
+ 279 & 0\le\epsilon\le 49.230159\ {\rm ppm},\\
+ 280 & 52.79212439\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 49.223906146 and
-52.80912573 ppm, the feasible minimum is either 279 or 280. The recorded stable
+One ppm is \(10^{-6}\) in total variation. Between 49.230159 and
+52.79212439 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model. See the [refined joint-TV endpoint](#fixed-action-joint-tv-endpoint-49223906146-ppm)
-and [selective converse](#selective-full-record-converse-at-5280912573-ppm).
+model. See the [switched continuation](#switched-joint-tv-continuation-through-49230159-ppm)
+and [full-record converse](#full-record-joint-tv-converse-at-5279212439-ppm).
 
 ### A policy with a uniform history-dependent error bound
 
@@ -1491,6 +1492,154 @@ captures run sequentially. Each needs several GiB of working memory.
 )
 ~~~
 
+## Full-record joint-TV converse at 52.79212439 ppm
+
+In the fixed-fixture midpoint experiment, at raw TV
+\(r=5279212439/10^{14}\) the worst-fixture risk of every causal controller
+with at most 279 paid shots, maximized over laws satisfying the
+conditional joint-TV constraint, is strictly greater than
+\(0.050000000000082171=1/20+82171/10^{18}\).
+This moves the R116 exclusion at 52.802404 ppm down by
+0.01027961 ppm. Nesting the admissible balls and using the
+[280-shot policy](#a-policy-with-a-uniform-history-dependent-error-bound)
+gives an exact minimum of **280** on \([52.79212439,104.49]\) ppm for
+arbitrary conditional joint TV. The restricted stationary and separated
+classes have the stationary witness above. The exact joint-TV transition
+remains open.
+
+### Reference law at 52.792125 ppm
+
+Use all 25 registered settings and 25 fine labels on fresh unfiltered
+copies of a single unknown fixture \(f=(x,y,c,z)\), with class
+\(\chi(f)=xycz\). The row bound is half-\(\ell^1\) TV at the true fixture,
+chosen setting and complete accessible pre-shot history. Controllers
+can condition on the full raw record and a fixture-independent private
+tape. A shorter controller can use paid padding and ignore the extra
+reports. The uniform prior used below draws the fixture once, and its
+average error lower bounds the worst-fixture error.
+
+Set \(s=5279212500/10^{14}\), \(A=14/125\) and \(B=6/125\). For the first
+278 shots, use the [selective prefix](#selective-revelation-and-causal-decoding)
+with caps \((17,17,17,17,17,22)\) on \((x,y,xc,yc,c,z)\).
+At a setting with \(k\) registered edges, each agreement group has mass
+\(A-s/k\), and each disagreement group has mass \(B+s/k\). Split each
+group uniformly over its fine labels. The \(k=0\) row is nominal. At a
+cap, the outward report splits into a blank of mass \(B+s/k\) and a
+disclosure of mass \(A-B-2s/k\) when the outward sign is true. The
+selective experiment pools the blanks, neutral labels and hits on
+already disclosed edges into stay. Given the visible state and the
+selective transition, the raw label can be decoded with probabilities
+independent of the fixture. Conversely a raw adversary can keep the
+selective state privately by sampling the reference flag conditional
+on the fixture, state, setting and actual raw label. This realizes the
+same joint law causally. The selective observer can simulate every raw
+controller, and its posterior uses the surviving score likelihoods
+subject to the disclosed signs.
+
+For that posterior \(w\) and each last action \(a\), let \(p_{f,a}(y)\)
+be the nominal grouped row, \(g_y=\sum_f w_f\chi(f)p_{f,a}(y)\),
+\(m=\sum_y g_y\) and \(W_a=\sum_y |g_y|\). Take a vector \(d\) with the
+signs of \(g\), \(|d_y|\le |g_y|\), and positive and negative masses
+each equal to \(b=\min(s,\sum_y(g_y)_+,\sum_y(-g_y)_+)\), using the
+registered order of the groups. The shifted row \(p_{f,a}-\chi(f)d\) is normalized
+and positive because every group has mass at least \(B>s\).
+Uniform splitting gives fine TV \(b\), and taking mixtures over hidden
+states at a fixed fixture and action preserves the TV budget. The
+last-shot signed gap is \(g-d\), so optimal terminal reliability is
+\(\max(|m|,\max_a W_a-2s)\). Maximizing the expected reliability
+backward over the selective prefix gives the informed Bayes reliability
+for the constructed law.
+
+The native recurrence at \(s\) has 104472312 states and binary64 root
+\(v=\mathtt{0x1.ccccccccb0d9dp-1}\). With \(G=2^{48}\), the terminal
+reliability error is below \(5/G\), and prefix floating-point error is
+below \((9/4)2^{-53}\) per update. The prefix recurrence floors each
+changing probability on the \(G\)-grid and assigns the residual to
+stay. The exact stay mass is at least \(17/25\), so every dyadic row
+entry is at most \(1+\eta\) times its exact counterpart for
+\(\eta=4/(G(17/25))\). Bellman sup-norm nonexpansiveness adds the
+rounding errors. Exact path weights dominate dyadic path weights by at
+least \(1-278\eta\), which bounds the nonnegative terminal error cost.
+The exact reference risk lower bound is
+\[
+ L=(1-278\eta)\frac{1-v-5/G-278(9/4)2^{-53}}2
+   =\frac{1077503010323743914679058489703}
+          {21550060203879899825443954491392}.
+\]
+
+### Likelihood transfer to the exclusion radius
+
+At \(r\), use the balanced prefix at \(r\) with the same conditional
+reference flag lift and use \((r/s)d\) for the last row. This is an
+admissible causal raw law. Write \(P\) for the target law at \(r\),
+\(Q\) for the reference law at \(s\), and \(Z=dQ/dP\) on the augmented
+record. The prior, private tape, controller actions and conditional
+flag probabilities cancel. Fine labels in a group have equal ratios.
+
+The prefix ratio for one live edge uses
+\(P_0=(A-r,B+r,1-A-B)\) and \(Q_0=(A-s,B+s,1-A-B)\).
+It dominates the idle and shared-edge ratios in convex order by
+comparing \(\mathbb E_P[(Z-t)_+]\) at all knots of the one-step
+ratios. For the last row let \(\delta=s-r\). A group gaining mass from
+\(P\) to \(Q\) has \(P\)-mass at least \(B\), and a group losing mass
+has \(P\)-mass at least \(B-r\). Total gains and losses are each at
+most \(\delta\). For \(t\ge 1\) the one-step call is bounded above
+by \((\delta-(t-1)B)_+\). For \(t\le 1\) the put is bounded above by
+\((\delta-(1-t)(B-r))_+\). These are the corresponding payoffs of the
+unit-mean ratio with rows
+\[
+ P_*=(B-r,B,1-2B+r),\qquad Q_*=(B-s,B+\delta,1-2B+r).
+\]
+Backward conditioning then bounds convex payoffs of the adaptive
+product by the product of 278 independent \(Q_0/P_0\) ratios and one
+independent \(Q_*/P_*\) ratio. Each next comparison preserves
+convexity in the product already accumulated.
+
+Use the threshold \(t=(Q_{0,1}/P_{0,1})^{27}
+(Q_{0,2}/P_{0,2})^{19}\), with indices 1 and 2 denoting agreement
+and disagreement. Let \(P_>,Q_>\) be the strict tail masses of that
+comparison product above \(t\). For any controller error event \(E\),
+\[
+ L\le Q(E)\le tP(E)+\mathbb E_P[(Z-t)_+]
+       \le tP(E)+Q_>-tP_>.
+\]
+Thus \(P(E)\ge P_>+(L-Q_>)/t\). The integer tail calculation uses
+denominator \((10^{14})^{279}\). Direct enumeration of all 117180
+lattice states matches the four strict-tail and tie numerators from
+the monotone binomial-tail calculation, with 77531 strict-tail
+states and one tie. The exact bound exceeds
+\(0.050000000000082171\).
+
+### Exclusion replay
+
+From the repository root, the checker authenticates the R116 inputs
+and R117 native capture, reconstructs the 400 nominal fine rows, and
+emits the exact reference and transfer fractions.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-r117-exclusion.py
+~~~
+
+To regenerate the reference capture, use GCC 12.2.0 with OpenMP and
+64-bit OpenSSL on x86-64 with AVX2. Allow several GiB of working RAM.
+
+~~~sh
+(
+  set -eu
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  c++ -std=c++17 -O3 -fopenmp -march=x86-64-v3 -ffp-contract=off \
+    -Wall -Wextra -Werror "$replay/flat-product-phase-final-class-shift.cpp" \
+    -lcrypto -o "$out/final-class-shift"
+  env OMP_NUM_THREADS=8 OMP_PROC_BIND=spread OMP_PLACES=cores \
+    "$out/final-class-shift" 5279212500 > "$out/5279212500.txt"
+  cmp "$out/5279212500.txt" "$replay/phase-r117-exclusion-captures/5279212500.txt"
+  python3 -B "$replay/flat-product-phase-r117-exclusion.py" \
+    --capture "$out/5279212500.txt"
+)
+~~~
+
 ## Uniform six-score certificate through 49.21447271 ppm
 
 The fixed 16-fixture experiment admits one deterministic score-adaptive
@@ -1769,8 +1918,8 @@ access to full raw histories and all 25 settings. That witness belongs
 to all four classes and has exact lower risk margin
 \(\frac{4077604583422684666066025840905134293}{5459055654197309867032576000000000000000000000}\).
 The 280-copy guarantee holds through 104.49 ppm. The
-[switched policy](#switched-joint-tv-endpoint-49224-ppm) extends the
-passing range through 49.224 ppm. The minimax transition above that
+[switched policy](#switched-joint-tv-continuation-through-49230159-ppm) extends
+the passing range through 49.230159 ppm. The minimax transition above that
 radius remains open and may differ by class.
 
 ### Terminal votes on the preceding action table
@@ -1847,8 +1996,8 @@ The R107 action table and terminal vote above give minimum paid hard cap
 of the four conditional raw-TV classes. The fixed controller and the
 terminal-vote families specified below have worst risk strictly above
 \(1/20\) from 49.223906480 ppm under arbitrary conditional joint TV.
-The [switched policy](#switched-joint-tv-endpoint-49224-ppm) reaches
-49.224 ppm in the same model.
+The [switched policy](#switched-joint-tv-continuation-through-49230159-ppm)
+reaches 49.230159 ppm in the same model.
 
 Keep the fixed unknown fixture, fresh independent unfiltered copies,
 25 midpoint PVM setting pairs, 25 raw joint labels and calibration
@@ -2239,4 +2388,144 @@ anchor.
   "$out/switched" --joint-tv-fine 14 14 5 14 50000 50000 49224000 > "$out/switched.txt"
   cmp "$replay/phase-r115-switched-captures/switched.txt" "$out/switched.txt"
 )
+~~~
+
+## Switched joint-TV continuation through 49.230159 ppm
+
+The minimum paid hard cap is **279** throughout the closed raw-TV interval
+\([0,49230159/10^{12}]\), or \([0,49.230159]\) ppm. At the right endpoint
+the worst risk of the pinned policy is at most \(4999999999404/10^{14}\),
+strictly below \(1/20\) by \(596/10^{14}\). The continuation uses the R115
+action table and exact terminal vote certified above at
+\(r_0=49224000/10^{12}\).
+The uniform risk upper bound there is \(U_0=4999993124419/10^{14}\).
+Use the table generated at \(r_0\) throughout the extended interval.
+
+### Causal laws with a fixed fixture
+
+Fix any one of the sixteen fixtures and any admissible raw law at
+\(r_+=49230159/10^{12}\). Let \(p\) be the nominal raw row at the setting
+chosen by the fixed policy for a given observable score history. The
+conditional raw row \(q\) given that score history is a mixture over
+compatible full raw histories. Every component has the same \(p\) and is
+within half-L1 TV \(r_+\) of it. Consequently \(q\) is also within \(r_+\).
+Define the reference row
+\[
+q_0 = p + (r_0/r_+)(q-p).
+\]
+Use this row on every full history that projects to the indicated score
+history. It defines an admissible causal raw law at \(r_0\) for the same
+fixture. At histories of probability zero under the wider law, take \(q=p\).
+Both laws have positive mass on every nominal raw label at all relevant
+histories because each nominal raw probability is at least \(3/125\) and
+\(r_+<3/125\).
+
+Let \(P,Q\) be the laws of the score trajectory induced by these reference
+and wider rows, respectively. The wider law constructed by conditioning
+has the same score-trajectory distribution as the original raw adversary.
+The TV difference between the two conditional score rows is at most
+\(\delta=r_+-r_0\), since the conditional raw rows differ by at most
+\((1-r_0/r_+)r_+=\delta\) and projection contracts TV. Every nonempty
+nominal score successor has mass at least \(6/125\). The live disagreement
+and agreement groups have respective masses \(6/125\) and \(14/125\) per
+live coordinate. The stay group has mass \(1-20k/125\) with \(k\le 2\)
+live coordinates for the selected setting, and includes frozen labels.
+Thus each feasible reference successor has mass at least
+\(a=6/125-r_0=47950776000/10^{12}\).
+
+### Comparison of trajectory likelihood ratios
+
+Under \(P\), the one-step conditional likelihood ratio \(\ell\) of the
+wider score kernel against the reference satisfies, at every history,
+\[
+1-t\le \ell\le 1+t,\qquad
+E_P[(\ell-1)_+\mid\mathrm{past}]
+= E_P[(1-\ell)_+\mid\mathrm{past}]\le\delta,\qquad t=\delta/a.
+\]
+The support bound follows from the TV bound on each component and the
+reference mass floor. For any convex function \(g\), bounding each side
+of \(g\) by the secants through \(1-t,1,1+t\) gives
+\[
+E_P[g(\ell)\mid\mathrm{past}]
+ \le a\,g(1-t)+(1-2a)\,g(1)+a\,g(1+t).
+\]
+Indeed the two conditional excess moments are equal, and the sum of the
+two secant increments \(g(1-t)+g(1+t)-2g(1)\) is nonnegative. The ratio
+between their common moment and \(t\) is at most \(\delta/t=a\).
+
+Let \(L\) be the 279-shot likelihood ratio \(dQ/dP\). Apply the conditional
+bound to \(g(x)=F(\lambda x)\), where \(F\) is convex and \(\lambda\) is
+the likelihood ratio accumulated on that prefix. The operator taking
+\(F(\lambda)\) to the mixture of \(F(\lambda(1-t)),F(\lambda)\) and
+\(F(\lambda(1+t))\) preserves convexity. Backward induction therefore
+bounds \(E_P F(L)\) by the same expectation for a product of 279 independent
+factors \(1-t,1,1+t\) with probabilities \(a,1-2a,a\).
+
+Let \(b\) be the terminal conditional error for the fixed fixture, with
+the fair tie coin integrated out so \(0\le b\le1\). For every
+\(\alpha\ge 0\),
+\[
+E_Q[b]\le \alpha U_0 + E_P[(L-\alpha)_+].
+\]
+This follows from \(E_P b\le U_0\) and
+\(b(L-\alpha)\le(L-\alpha)_+\). Apply the product bound to the convex
+function \(F(l)=(l-\alpha)_+\).
+
+### Exact arithmetic
+
+Choose \(\alpha=(1+t)^8\). For plus and minus counts \(i,j\), the product
+likelihood equals \((1+t)^{i-j}(1-t^2)^j\). It exceeds \(\alpha\) exactly
+when \(i-j>8\). The upper direction for \(i-j\le8\) is immediate. If
+\(i-j\ge9\), then \((1+t)(1-t^2)^{279}>1\) by
+\(279t(1+t)<1\) and Bernoulli's inequality.
+
+Write \(T(p_+,p_-,p_0)\) for the probability that the sum of 279
+independent steps \(+1,-1,0\) exceeds 8 under those probabilities. The
+product expectation of \(F\) is
+\[
+T(a+\delta,a-\delta,1-2a) - \alpha T(a,a,1-2a).
+\]
+The first term follows by weighting the reference trinomial path by its
+product likelihood. The integer calculation iterates the three-term
+convolution with row weights \(A+d,A-d,10^{12}-2A\) for the wider
+trinomial and \(A,A,10^{12}-2A\) for the reference, where
+\(A=47950776000\) and \(d=6159\). Each path law has denominator
+\((10^{12})^{279}\). A second calculation enumerates multinomial counts
+and evaluates the positive part directly. Both give the same upward
+rounding of the bound to denominator \(10^{14}\), namely
+\(4999999999404/10^{14}\). At 49.230160 ppm the comparison gives an upper
+bound of \(5000000000521/10^{14}\). The sharp feasibility radius remains open.
+
+### Exact minimum paid cap
+
+Nesting of conditional TV balls gives the 279-shot upper bound at every
+smaller radius with the same policy. The original #2992 nominal
+full-record converse gives worst risk at least
+\(2276575517214829069/45515100937101770752>1/20\) for any 278-shot
+controller with all 25 settings, full causal labels and
+fixture-independent private randomness. The nominal identity law belongs to every calibrated ball.
+A controller with a smaller paid cap could pad to 278 and ignore the
+additional shots. The same converse consequently excludes all caps
+below 279 on the entire extended interval.
+
+The proof concerns the fixed-fixture experiment with arbitrary
+history-dependent joint raw TV. The separate conditional score-TV
+certificate uses an additional score-law constraint. The 49.224 ppm
+likelihood lattice uses stationary comparison laws to bound weighted
+risk from below. Those lower bounds lie below \(1/20\). The selective 52.80912573 ppm result supplies a
+full-record 279-shot exclusion under its stated premises.
+
+### Continuation replay
+
+From the repository root, replay the Born rows and both exact
+continuation calculations. The checker verifies the switched source,
+the anchor capture and its two exit records. It checks 400 raw rows
+and 512 projections against the physical model. Integer convolution
+and multinomial enumeration agree at both grid points.
+
+~~~sh
+replay=experiments/quantum-geometry/replay
+python3 -B "$replay/flat-product-phase-switched-continuation.py"
+python3 -B "$replay/flat-product-phase-joint-tv.py"
+python3 -B "$replay/flat-product-phase-weighted-support.py"
 ~~~
