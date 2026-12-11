@@ -283,6 +283,15 @@ def main():
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls",
                       action="store_true", dest="physical_four_hulls",
                       help="transfer R157 closed parents 5957, 5961, 6335 and 6336 after parent5958")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls-plus-six-parent-batch",
+                      action="store_true", dest="physical_covariance_batch",
+                      help="transfer 206 leaves of the six closed R160 parents after the four-hull stage")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls-plus-six-parent-batch-plus-wide-covariance",
+                      action="store_true", dest="physical_wide_covariance",
+                      help="transfer 6083 leaves in the two closed R163 regions after the six-parent stage")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls-plus-six-parent-batch-plus-wide-covariance-plus-polar-closure",
+                      action="store_true", dest="physical_polar_closure",
+                      help="certify all 27404 canonical leaves remaining after R163")
     parser.add_argument("--parent143-fixed-rayleigh", action="store_true",
                         help="transfer six closed parent 143 leaves on the selected R148 batch branch")
     parser.add_argument("--workers", default=12, type=int)
@@ -302,7 +311,10 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    parent5958 = args.physical_parent5958 or args.physical_four_hulls
+    wide_covariance = args.physical_wide_covariance or args.physical_polar_closure
+    six_parent = args.physical_covariance_batch or wide_covariance
+    four_hulls = args.physical_four_hulls or six_parent
+    parent5958 = args.physical_parent5958 or four_hulls
     composed_tag902 = args.composed_tag902 or parent5958
     tag903_then_parent143 = args.tag903_then_parent143 or composed_tag902
     tag903 = args.physical_tag903 or tag903_then_parent143
@@ -389,7 +401,10 @@ def main():
                             tag903_then_parent143=tag903_then_parent143,
                             physical_tag902=tag902,
                             physical_parent5958=parent5958,
-                            physical_four_hulls=args.physical_four_hulls)
+                            physical_four_hulls=four_hulls,
+                            physical_covariance_batch=six_parent,
+                            physical_wide_covariance=wide_covariance,
+                            physical_polar_closure=args.physical_polar_closure)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

@@ -68,7 +68,7 @@ def partition_summary(base, excluded, opened, tagged_hash):
         "closed_residual": {
             **open_stats, "family": BASE["PROBE"],
             "hull": [end for i in AXES for end in (
-                min(box[i] for box in opened), max(box[i + 1] for box in opened))],
+                min(box[i] for box in opened), max(box[i + 1] for box in opened))] if opened else None,
         },
     }
 
@@ -84,7 +84,12 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_covariance_tag52768=False, lower_covariance_tag34466=False,
                     parent143_fixed_rayleigh=False, physical_tag903=False,
                     tag903_then_parent143=False, physical_tag902=False,
-                    physical_parent5958=False, physical_four_hulls=False):
+                    physical_parent5958=False, physical_four_hulls=False,
+                    physical_covariance_batch=False, physical_wide_covariance=False,
+                    physical_polar_closure=False):
+    assert not physical_polar_closure or physical_wide_covariance
+    assert not physical_wide_covariance or physical_covariance_batch
+    assert not physical_covariance_batch or physical_four_hulls
     assert not physical_four_hulls or (physical_parent5958 and physical_tag902
                                       and tag903_then_parent143 and physical_tag903)
     assert not physical_parent5958 or (tag903_then_parent143 and physical_tag902)
@@ -253,14 +258,24 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                                tag903_then_parent143=tag903_then_parent143,
                                physical_tag902=physical_tag902,
                                physical_parent5958=physical_parent5958,
-                               physical_four_hulls=physical_four_hulls)
+                               physical_four_hulls=physical_four_hulls,
+                               physical_covariance_batch=physical_covariance_batch,
+                               physical_wide_covariance=physical_wide_covariance,
+                               physical_polar_closure=physical_polar_closure)
 
 
 def physical_extensions(bundle, post, report, excluded, opened, *,
                         physical_tag903=False, parent143_fixed_rayleigh=False,
                         tag903_then_parent143=False, physical_tag902=False,
-                        physical_parent5958=False, physical_four_hulls=False):
+                        physical_parent5958=False, physical_four_hulls=False,
+                        physical_covariance_batch=False, physical_wide_covariance=False,
+                        physical_polar_closure=False):
     """Run the selected native suffix on the live post-tag34466 cover."""
+    if (physical_covariance_batch or physical_wide_covariance or physical_polar_closure) and not __debug__:
+        raise SystemExit("Enable assertions for the physical covariance transfers.")
+    assert not physical_polar_closure or physical_wide_covariance
+    assert not physical_wide_covariance or physical_covariance_batch
+    assert not physical_covariance_batch or physical_four_hulls
     assert not physical_four_hulls or (physical_parent5958 and physical_tag902
                                       and tag903_then_parent143 and physical_tag903)
     if parent143_fixed_rayleigh or tag903_then_parent143 or physical_tag902 or physical_parent5958:
@@ -284,4 +299,15 @@ def physical_extensions(bundle, post, report, excluded, opened, *,
         extend = runpy.run_path(str(HERE / "physical-four-hulls.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
                         decode_address=decode)
+    if physical_covariance_batch:
+        extend = runpy.run_path(str(HERE / "physical-covariance-batch.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
+                        decode_address=decode)
+    if physical_wide_covariance:
+        extend = runpy.run_path(str(HERE / "physical-wide-covariance.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
+                        decode_address=decode)
+    if physical_polar_closure:
+        extend = runpy.run_path(str(HERE / "physical-polar.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     return report

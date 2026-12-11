@@ -679,3 +679,11 @@ mode authenticates the next 116 closed residual cells and their predecessor
 identities. The lower covariance endpoint in the same completion frame
 excludes the local hulls with their faces included. The remaining partition
 has 33,693 closed cells. [Rational proof](replay/flat-product-five-by-five-19003/physical-four-hulls-proof.md)
+
+## Closed global threshold
+
+Continue the four-region replay with the `-plus-covariance-batch-plus-wide-covariance-plus-polar-closure` suffix. The three added stages exclude 206, 6,083, and 27,404 further closed cells. They authenticate the predecessor partitions and move each new exclusion exactly once. The final ledger counts all 211,691 cells as excluded.
+
+The polar stage applies a rotation-axis trace inequality to the three-dimensional block of the supported contraction. It combines the signed polar trace and the weighted contraction defect with the lower and upper covariance bounds in the same singular frame. The rational replay checks 111,744 closed bands from 1,746 parent cells with strict trace gap greater than \(1/20\). [Polar proof](replay/flat-product-five-by-five-19003/physical-polar-proof.md)
+
+Thus a real symmetric positive semidefinite Gram operator on \(\mathbb R^5\otimes\mathbb R^5\) satisfying the universal cap on real unit-product vectors has raw leading-five eigenvalue sum strictly below \(19003/1000\). This is a classical proof with an exact arithmetic certificate for the stated finite model. The earlier stage counts describe the bounds available at those checkpoints.

@@ -54,13 +54,18 @@ def expect():
     return json.loads(raw)
 
 
-def decode_families(bundle, expected, base, decode_address):
+def load_parents(bundle, base):
     for name, digest in SOURCE_PINS.items():
         assert base["describe"](bundle / name)["sha256"] == digest, name
     parents = base["load"](bundle / "r115/remaining.json")
     assert parents["grid"] == GRID
-    hulls = {parent: tuple(parents["cells"][parent]) for parent in PARENTS}
-    parent5958_hull = tuple(parents["cells"][5958])
+    return parents["cells"]
+
+
+def decode_families(bundle, expected, base, decode_address):
+    parents = load_parents(bundle, base)
+    hulls = {parent: tuple(parents[parent]) for parent in PARENTS}
+    parent5958_hull = tuple(parents[5958])
     assert all(min_width(a, b) <= 0 for a, b in combinations(hulls.values(), 2))
     assert all(min_width(box, parent5958_hull) == 0 for box in hulls.values())
     left, right = hulls[5957], hulls[6335]
@@ -69,6 +74,12 @@ def decode_families(bundle, expected, base, decode_address):
     assert list(joint) == expected["joint_hull"]
     assert base["volume"](joint) == base["volume"](left) + base["volume"](right)
 
+    selected, support = decode_markers(bundle, hulls, expected["families"], base, decode_address)
+    assert {parent: len(boxes) for parent, boxes in selected.items()} == COUNTS
+    return hulls, joint, selected, support
+
+
+def decode_markers(bundle, hulls, families, base, decode_address):
     with gzip.open(bundle / "r116/certificate.jsonl.gz", "rb") as stream:
         assert json.loads(next(stream)) == dict(
             grid=GRID, eta="3/1000", depth=6, source_sha256=SOURCE_PINS["r115/remaining.json"])
@@ -77,7 +88,7 @@ def decode_families(bundle, expected, base, decode_address):
 
     selected, support = {}, {}
     for parent, hull in hulls.items():
-        family = expected["families"][str(parent)]
+        family = families[str(parent)]
         assert list(hull) == family["hull"]
         assert sha256(records[parent]).hexdigest() == family["line_sha"]
         index, markers = json.loads(records[parent])
@@ -100,19 +111,19 @@ def decode_families(bundle, expected, base, decode_address):
             else:
                 assert kind == "projector-support" and len(proof) == 2
                 support[parent].add(box)
-        assert len(selected[parent]) == family["open"] == COUNTS[parent]
+        assert len(selected[parent]) == family["open"]
         assert len(support[parent]) == family["support"]
-    return hulls, joint, selected, support
+    return selected, support
 
 
-def projection_rows(bundle, expected, base, selected):
+def read_projection_rows(bundle, base, selected, *, whole_parents):
     owner = {box: parent for parent, boxes in selected.items() for box in boxes}
-    assert len(owner) == sum(COUNTS.values()) == 116
-    table, metadata = {}, {parent: [] for parent in PARENTS}
+    assert len(owner) == sum(map(len, selected.values()))
+    table, metadata = {}, {parent: [] for parent in selected}
     source = bundle / "projection/remaining.jsonl.gz"
     for index, (raw, row) in enumerate(base["residual_rows"](source), 1):
         box, parent = tuple(row[2]), row[3]
-        if box not in owner and parent not in selected:
+        if box not in owner and (not whole_parents or parent not in selected):
             continue
         assert owner[box] == parent and box not in table
         assert raw == base["encode"](row) and row[-1] == PROBE
@@ -122,7 +133,12 @@ def projection_rows(bundle, expected, base, selected):
                                      projection_ordinal_one_based=index,
                                      raw_sha256=sha256(raw).hexdigest()))
     assert table.keys() == owner.keys()
-    for parent in PARENTS:
+    return table, metadata
+
+
+def projection_rows(bundle, expected, base, selected):
+    table, metadata = read_projection_rows(bundle, base, selected, whole_parents=True)
+    for parent in selected:
         family = expected["families"][str(parent)]
         entries = metadata[parent]
         boxes = selected[parent]
@@ -138,7 +154,7 @@ def projection_rows(bundle, expected, base, selected):
     return table, metadata
 
 
-def stable_split(post, opened, table, base):
+def stable_split(post, opened, table, base, *, parents=PARENTS):
     incoming, selected, retained = sha256(), sha256(), sha256()
     seen, hits = set(), set()
     last, first = None, None
@@ -152,7 +168,7 @@ def stable_split(post, opened, table, base):
         last = tag
         seen.add(box)
         incoming.update(raw)
-        if box in table or row[3] in PARENTS:
+        if box in table or row[3] in parents:
             assert raw == table[box]
             hits.add(box)
             selected.update(raw)
