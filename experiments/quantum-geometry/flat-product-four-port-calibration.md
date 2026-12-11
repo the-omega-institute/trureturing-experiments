@@ -3902,6 +3902,36 @@ geometry, split frontier, and terminal paths.
 python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10307
 ~~~
 
+### Strict width \(1/10300\)
+
+For the registered real \(5\times5\) PPT model with 48 wide and 352 narrow
+projectors, the selected-column Gram and product-overlap bounds give
+\(1/10300<m_*<w_{139}<w_{116}\) at the purity floor and at exact purity
+\(49/625\). The increase over \(1/10307\) is \(7/106162100\). The closed
+projective half-widths about \(1/25\) are \(1/10300,1/20600\), and the
+normalized POVM half-widths about \(1/400\) are \(1/164800,1/329600\).
+
+At \(M=25/10300=1/412\), the replay covers the closed midpoint partition
+of \([h,d]\times[0,1]\) on each of the 58 registered \(F_0/M^2\) strips
+spanning \([0,123]\). The 1,388 splits give 1,446 excluded leaves
+and zero unresolved leaves, with 271 wing-trace and 1,175 moment
+exclusions (1,121 separate, 40 joint, and 14 split).
+The maximum depth is 19 within the limit of 19. The least positive
+moment margin lies in \([73504,73505)/10^{12}\). The 200
+recorded frontier splits have depths 14 through 18. The closed cover
+includes every shared boundary. Compactness gives the strict lower
+endpoint, and radial mixing gives the same minimum at exact purity.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10300
+~~~
+
+The complete standard output has SHA-256
+`541c5974af4f76036ef12645486b1ce83699107e7a50b40221a30e12ff171559`. The certificate JSON line, including its newline, has SHA-256
+`cd87088e33b15cb500a164b24c2736a11090fc1514c790f8ea37217a39055cbd`. It pins the rational geometry, split frontier, and terminal paths.
+The compact frontier JSON alone, without a newline, has SHA-256
+`20cb5d1bf87fe2d952dd31f08806b4215c50674a840a2b577615146dd4e7aeb3`.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
