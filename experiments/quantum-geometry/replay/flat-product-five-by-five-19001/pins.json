@@ -1,0 +1,1272 @@
+{
+  "accepted_19003": {
+    "archives": {
+      "core-inputs.tar.gz": {
+        "bytes": 8407406,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed/experiments/quantum-geometry/replay/flat-product-five-by-five-19003/bundle/core-inputs.tar.gz",
+        "sha256": "0eda27c74172dc31cde291671583c882461e572296299593acd2b5f18a407200"
+      },
+      "overlay-inputs.tar.gz": {
+        "bytes": 467299,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed/experiments/quantum-geometry/replay/flat-product-five-by-five-19003/bundle/overlay-inputs.tar.gz",
+        "sha256": "5cad54297950a5bf4e6f53a5461d5401e07733a0b61efeb00585484a53a3f392"
+      }
+    },
+    "landing_evidence": {
+      "48827103040-watch.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/48827103040-watch.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "compare.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/compare.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "landed-blob-match.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-blob-match.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "landed-compare.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-compare.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "landed-counts-verified.json": {
+        "bytes": 5,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-counts-verified.json",
+        "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+      },
+      "landed-replay.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-replay.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "landed.sha": {
+        "bytes": 41,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed.sha",
+        "sha256": "2c10ef507f3fe5dc3b931e79b078e25da854947ba996d79c1f3d0982e93e4b62"
+      },
+      "merged-pr.json": {
+        "bytes": 21126,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/merged-pr.json",
+        "sha256": "2256350589af10c5219dbd5c5baade767d2e973366220d78b8a3e08fe680cf09"
+      },
+      "replay.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/replay.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "merge_commit": "c0b76e0dcf278d0ee855f697037af25ade507aba",
+    "partition_sha256": "042b96ce7771fd58bd0b81375a2945711d0860fa4a75cf95097369828fb7585e",
+    "pr": 3266,
+    "proof": {
+      "bytes": 38082,
+      "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed/experiments/quantum-geometry/flat-product-five-by-five-19003.md",
+      "sha256": "dfb26eaf5d15b523441195ea357f78a66d3860a3dff28456681f52a5c27f2398"
+    },
+    "relocation": {
+      "bytes": 10076,
+      "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed/experiments/quantum-geometry/replay/flat-product-five-by-five-19003/relocation.json",
+      "sha256": "f353dd14ec67fd6b067478d5136cafd7472a6a8485a091ad4e100e6cc31c8150"
+    }
+  },
+  "bundle": {
+    "bytes": 5976232,
+    "sha256": "53becedc9115e9318cf626e47f605699f4b7886601829c40a003add3afd10cf3"
+  },
+  "expected_outputs": {
+    "ledger-summary.json": {
+      "bytes": 75501,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/ledger-summary.json",
+      "sha256": "52f0c4cd0035c197fd5b4a0e515443ef70cf181e0aad1b39c94e7d110c8bcdb8"
+    },
+    "ledger.jsonl": {
+      "bytes": 41708926,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/ledger.jsonl",
+      "sha256": "e8d488e4aeae7b21e015305cde9aebf82491e240768af09c3dfdc697f8185bf0"
+    }
+  },
+  "inputs": {
+    "collars.json": {
+      "original": {
+        "bytes": 3787711,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/cost-collars.json",
+        "sha256": "1d56a3b230da60d8c660f7a70ec40033beade43d9680d2d8745062b6868babdc"
+      }
+    },
+    "early_28.jsonl": {
+      "original": {
+        "bytes": 47252,
+        "path": "/tmp/ch39-r167-early-transfer.IiJxm47i/exact/parents-and-tags.jsonl",
+        "sha256": "3ffcd0c49746a8247c97563231bd65fb9a5bf5c0fb77d0c7a675448826547cb8"
+      }
+    },
+    "final_transfer.jsonl": {
+      "original": {
+        "bytes": 3358245,
+        "path": "/tmp/ch39-r165-polar-audit.aBFBzjeR/exact/selected.jsonl",
+        "sha256": "aa7c954301cc94548ba6eb7d2155fa6c3618ddf9dbe688655085f5eb7a64560e"
+      }
+    },
+    "floor.json": {
+      "original": {
+        "bytes": 231567,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r113-floor-failure-attribution/audit.json",
+        "sha256": "ac9f42a75f7a46442007c7066cc2805d8c59f717cf1a42ac7966cda37917756d"
+      }
+    },
+    "fourth_rectangle.json": {
+      "original": {
+        "bytes": 344412,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-closing-missing-bands/scratch/certificate.json",
+        "sha256": "5380dcc0e7635c8cac948ca88a101de0eee14208a3c6e9ba39c601a1cb866147"
+      }
+    },
+    "historical-final.jsonl": {
+      "original": {
+        "bytes": 19725516,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/historical-final.jsonl",
+        "sha256": "249cab94de87305048f0be11ba94c2903b1623abf4cc6d656b1247f68b04d75e"
+      }
+    },
+    "native-final.json": {
+      "landed_equivalent": {
+        "bytes": 17383692,
+        "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-replay.out",
+        "sha256": "c626b304b006cde0a463209797633733c9c46d46a077d43d01ce649a025d7f5e"
+      },
+      "original": {
+        "bytes": 17383692,
+        "path": "/tmp/ch39-r165-polar-port.eEegnytY/native-final.json",
+        "sha256": "c626b304b006cde0a463209797633733c9c46d46a077d43d01ce649a025d7f5e"
+      }
+    },
+    "parent_report.json": {
+      "original": {
+        "bytes": 267,
+        "path": "/tmp/ch39-r165-polar-obstruction.pamFfmn9/refined-19001.json",
+        "sha256": "8b10f06ac10c923d14bb537c9c9d10f8710a74e3beeb8644e26faf6738f9da5a"
+      }
+    },
+    "polar_parents.json": {
+      "original": {
+        "bytes": 1172213,
+        "path": "/tmp/ch39-r165-polar-audit.aBFBzjeR/exact/parents.json",
+        "sha256": "aafe7f27b69efa8551ac88baebcea09419fe49a890d98f74b4028f7023cf8b12"
+      }
+    },
+    "r113/forward.rows.json.gz": {
+      "landed_core_member": "r113/forward.rows.json.gz",
+      "original": {
+        "bytes": 565319,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/forward.rows.json.gz",
+        "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+      },
+      "r169_relocation": {
+        "bytes": 565319,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/forward.rows.json.gz",
+        "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+      }
+    },
+    "r115/remaining.json": {
+      "landed_core_member": "r115/remaining.json",
+      "original": {
+        "bytes": 584189,
+        "path": "/tmp/ch39-r115-signed.3ra2g2Hc/remaining.json",
+        "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+      },
+      "r169_relocation": {
+        "bytes": 584189,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r115/remaining.json",
+        "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+      }
+    },
+    "reason259_port.json": {
+      "original": {
+        "bytes": 11401,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-reason259-projector-port/replay-19001.json",
+        "sha256": "ba4425ce39f98d8c5303dd0115ec626f55be2b29eb7511bee214a7982f94ecc2"
+      }
+    },
+    "reopened.json": {
+      "original": {
+        "bytes": 5825741,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/reopened.json",
+        "sha256": "e6e05846af9ac2b088527ee93ad92475b25857952ce061eca16a060ef9f05548"
+      }
+    },
+    "signed.json": {
+      "original": {
+        "bytes": 593175,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/signed.json",
+        "sha256": "6f93c6dccd20854ea69ad78438b5eae6a45ac54d5a0e59f6a023d6c0ae0aae08"
+      }
+    }
+  },
+  "original_inputs": {
+    "R113.artifacts.final.remaining.json": {
+      "original": {
+        "bytes": 280067,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/final.remaining.json",
+        "sha256": "a62d6d362573b23c6a08265dc246e333a85eb5038aa0dcc1458fafc1fec5036e"
+      },
+      "relocated": {
+        "bytes": 280067,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/final.remaining.json",
+        "sha256": "a62d6d362573b23c6a08265dc246e333a85eb5038aa0dcc1458fafc1fec5036e"
+      }
+    },
+    "R113.artifacts.forward.remaining.json": {
+      "original": {
+        "bytes": 807121,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/forward.remaining.json",
+        "sha256": "aa283a36b450f9d7be28c877447c6f84e04163bf3abecc20431b6593bdc46494"
+      },
+      "relocated": {
+        "bytes": 807121,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/forward.remaining.json",
+        "sha256": "aa283a36b450f9d7be28c877447c6f84e04163bf3abecc20431b6593bdc46494"
+      }
+    },
+    "R113.artifacts.forward.rows.json.gz": {
+      "original": {
+        "bytes": 565319,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/forward.rows.json.gz",
+        "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+      },
+      "relocated": {
+        "bytes": 565319,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/forward.rows.json.gz",
+        "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+      }
+    },
+    "R113.artifacts.frontier.py": {
+      "original": {
+        "bytes": 9728,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/frontier.py",
+        "sha256": "295a7e6ca2b9726d78250e3ff5dbb3da274218e023eb16a2c11c16b130280714"
+      },
+      "relocated": {
+        "bytes": 9728,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/frontier.py",
+        "sha256": "295a7e6ca2b9726d78250e3ff5dbb3da274218e023eb16a2c11c16b130280714"
+      }
+    },
+    "R113.artifacts.late.json.gz": {
+      "original": {
+        "bytes": 49060,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/late.json.gz",
+        "sha256": "5e9309aed4362fdb543373230e5d1c53715c9f4d52ff42f6e0c5ba7ceedc76c4"
+      },
+      "relocated": {
+        "bytes": 49060,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/late.json.gz",
+        "sha256": "5e9309aed4362fdb543373230e5d1c53715c9f4d52ff42f6e0c5ba7ceedc76c4"
+      }
+    },
+    "R113.artifacts.outside.json.gz": {
+      "original": {
+        "bytes": 82271,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/outside.json.gz",
+        "sha256": "4a7bd086edfffdb346c08de87f733d8694374af93277051bf94ecc913643c4ae"
+      },
+      "relocated": {
+        "bytes": 82271,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r113/outside.json.gz",
+        "sha256": "4a7bd086edfffdb346c08de87f733d8694374af93277051bf94ecc913643c4ae"
+      }
+    },
+    "R114.artifacts.certificate.json": {
+      "original": {
+        "bytes": 105021,
+        "path": "/tmp/ch39-r114-fine.r16uKj3t/certificate.json",
+        "sha256": "c328096b67e531bb4c560400e2682038b8de8229a58539c78380fdac39115221"
+      },
+      "relocated": {
+        "bytes": 105021,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r114/certificate.json",
+        "sha256": "c328096b67e531bb4c560400e2682038b8de8229a58539c78380fdac39115221"
+      }
+    },
+    "R114.artifacts.certify.py": {
+      "original": {
+        "bytes": 9764,
+        "path": "/tmp/ch39-r114-fine.r16uKj3t/certify.py",
+        "sha256": "e4696bdea768b53f273173d6548d78eb66a1a17e0eb15c969e2c8ecc8700c722"
+      },
+      "relocated": {
+        "bytes": 9764,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r114/certify.py",
+        "sha256": "e4696bdea768b53f273173d6548d78eb66a1a17e0eb15c969e2c8ecc8700c722"
+      }
+    },
+    "R114.artifacts.remaining.json": {
+      "original": {
+        "bytes": 269849,
+        "path": "/tmp/ch39-r114-fine.r16uKj3t/remaining.json",
+        "sha256": "d21e753db466c25dd5b5808224bbd36f4e4a7157c9cf35f7e3870922ee2c53c8"
+      },
+      "relocated": {
+        "bytes": 269849,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r114/remaining.json",
+        "sha256": "d21e753db466c25dd5b5808224bbd36f4e4a7157c9cf35f7e3870922ee2c53c8"
+      }
+    },
+    "R115.exact_artifacts.candidate-0-1283.jsonl.gz": {
+      "original": {
+        "bytes": 73444,
+        "path": "/tmp/ch39-r115-signed.3ra2g2Hc/candidate-0-1283.jsonl.gz",
+        "sha256": "4ab3ed95e7b7734bad07e9b73ef310017e8016456f63beec90c22a10dd83a5f1"
+      },
+      "relocated": {
+        "bytes": 73444,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r115/candidate-0-1283.jsonl.gz",
+        "sha256": "4ab3ed95e7b7734bad07e9b73ef310017e8016456f63beec90c22a10dd83a5f1"
+      }
+    },
+    "R115.exact_artifacts.remaining.json": {
+      "original": {
+        "bytes": 584189,
+        "path": "/tmp/ch39-r115-signed.3ra2g2Hc/remaining.json",
+        "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+      },
+      "relocated": {
+        "bytes": 584189,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r115/remaining.json",
+        "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+      }
+    },
+    "R115.exact_artifacts.verified.json": {
+      "original": {
+        "bytes": 2123,
+        "path": "/tmp/ch39-r115-signed.3ra2g2Hc/verified.json",
+        "sha256": "493b3e7e3dec6cd19d5d0facea9f29ef339eb6463cf9a581f3c0087640065e31"
+      }
+    },
+    "R116.artifacts.certificate.jsonl.gz": {
+      "original": {
+        "bytes": 5083657,
+        "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/certificate.jsonl.gz",
+        "sha256": "4882a9af9f7912b460b92357943fbd70c257473577fcce7753b6a053b686dce3"
+      },
+      "relocated": {
+        "bytes": 5083657,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r116/certificate.jsonl.gz",
+        "sha256": "4882a9af9f7912b460b92357943fbd70c257473577fcce7753b6a053b686dce3"
+      }
+    },
+    "R116.artifacts.enclosure.py": {
+      "original": {
+        "bytes": 3483,
+        "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/enclosure.py",
+        "sha256": "574e9a351f582c4100b428ce3059236e22885fdab2d69002f00868bc475dfc78"
+      },
+      "relocated": {
+        "bytes": 3483,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r116/enclosure.py",
+        "sha256": "574e9a351f582c4100b428ce3059236e22885fdab2d69002f00868bc475dfc78"
+      }
+    },
+    "R116.artifacts.geometry.json.gz": {
+      "original": {
+        "bytes": 902834,
+        "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/geometry.json.gz",
+        "sha256": "641db874182143b6d8a9d0ede5bca95f605738da5a4c0c65acaaabfe071179de"
+      },
+      "relocated": {
+        "bytes": 902834,
+        "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core/r116/geometry.json.gz",
+        "sha256": "641db874182143b6d8a9d0ede5bca95f605738da5a4c0c65acaaabfe071179de"
+      }
+    }
+  },
+  "r169_artifacts": {
+    "historical-final.jsonl": {
+      "bytes": 19725516,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/historical-final.jsonl",
+      "sha256": "249cab94de87305048f0be11ba94c2903b1623abf4cc6d656b1247f68b04d75e"
+    },
+    "ledger-summary.json": {
+      "bytes": 75501,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/ledger-summary.json",
+      "sha256": "52f0c4cd0035c197fd5b4a0e515443ef70cf181e0aad1b39c94e7d110c8bcdb8"
+    },
+    "ledger.jsonl": {
+      "bytes": 41708926,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/ledger.jsonl",
+      "sha256": "e8d488e4aeae7b21e015305cde9aebf82491e240768af09c3dfdc697f8185bf0"
+    },
+    "ledger.py": {
+      "bytes": 14182,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/ledger.py",
+      "sha256": "08f086aea8c105635916cfdd0a40b3a0500a29d1136107ac973c2457d9b1e91a"
+    },
+    "original-inputs.json": {
+      "bytes": 6679,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/original-inputs.json",
+      "sha256": "aeaac77a9254323e1b84cea7e3fa5b6de0676f414723e94486066a3656df97e8"
+    },
+    "receipts.json": {
+      "bytes": 26606,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/receipts.json",
+      "sha256": "dedc4752de552a8089341befdd28d673fefa9e0a8dfe0e70ef0b9e031e6e02e6"
+    },
+    "reconstruct.py": {
+      "bytes": 8893,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/reconstruct.py",
+      "sha256": "5a4e8584d01fd1cae0c679011b0fd88de634458389dfde1dbba8969dc5899b56"
+    },
+    "source-pins.json": {
+      "bytes": 3238,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/source-pins.json",
+      "sha256": "4192479112299ff7760fafe38ab484c64f41cd73807d55f8b4bab88cbb9fe535"
+    },
+    "verify_sources.py": {
+      "bytes": 4716,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting/scratch/verify_sources.py",
+      "sha256": "d6f02cc7eee02cad29238d8bc69b57cf9570fb1663152620c1c7e9bef6f5fa67"
+    }
+  },
+  "r169_slot2": {
+    "attempt": 1,
+    "carrier_exit": 0,
+    "files": {
+      "carrier.exit": {
+        "bytes": 2,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/native-run-root/6b1c296ad4874726d5e6e8ea/attempt-1/carrier.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "completion.sentinel": {
+        "bytes": 9,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/native-run-root/6b1c296ad4874726d5e6e8ea/attempt-1/completion.sentinel",
+        "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+      },
+      "result.json": {
+        "bytes": 148977,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/native-run-root/6b1c296ad4874726d5e6e8ea/attempt-1/result.json",
+        "sha256": "bbf58a0bd329ba6ede3e80834ca705923219b12f04e14eca6b998ebcfc8d149d"
+      },
+      "status.json": {
+        "bytes": 1525,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/native-run-root/6b1c296ad4874726d5e6e8ea/attempt-1/status.json",
+        "sha256": "aa5002b8cbaf2e1fa9dcf548d85a48e06b7a9c6e90df44312163d4829e724b9e"
+      }
+    },
+    "flight_id": "6b1c296ad4874726d5e6e8ea",
+    "index": {
+      "bytes": 7980,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/batch-report.json",
+      "sha256": "2ab1ae0838c4843bad3c32a2117269f4feb68117d7e35de3957fe6eebc712eda"
+    },
+    "slot": 2,
+    "stage": "thinking",
+    "status": "COMPLETE",
+    "verdict": "propose",
+    "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r169-certificates.obp5tu_g/spectral-19001-failure-accounting"
+  },
+  "schema_version": 1,
+  "source_pins": {
+    "collars": {
+      "bytes": 3787711,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/cost-collars.json",
+      "sha256": "1d56a3b230da60d8c660f7a70ec40033beade43d9680d2d8745062b6868babdc"
+    },
+    "core": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/core",
+    "early_28": {
+      "bytes": 47252,
+      "path": "/tmp/ch39-r167-early-transfer.IiJxm47i/exact/parents-and-tags.jsonl",
+      "sha256": "3ffcd0c49746a8247c97563231bd65fb9a5bf5c0fb77d0c7a675448826547cb8"
+    },
+    "final_transfer": {
+      "bytes": 3358245,
+      "path": "/tmp/ch39-r165-polar-audit.aBFBzjeR/exact/selected.jsonl",
+      "sha256": "aa7c954301cc94548ba6eb7d2155fa6c3618ddf9dbe688655085f5eb7a64560e"
+    },
+    "floor": {
+      "bytes": 231567,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r113-floor-failure-attribution/audit.json",
+      "sha256": "ac9f42a75f7a46442007c7066cc2805d8c59f717cf1a42ac7966cda37917756d"
+    },
+    "fourth_rectangle": {
+      "bytes": 344412,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-closing-missing-bands/scratch/certificate.json",
+      "sha256": "5380dcc0e7635c8cac948ca88a101de0eee14208a3c6e9ba39c601a1cb866147"
+    },
+    "historical_checkpoint": {
+      "bytes": 7994,
+      "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/checkpoint.py",
+      "sha256": "dcd8fa108b4a92c312a954a0ef125f7d3a5ad1878f5c22908d5280b0f594daa4"
+    },
+    "landed_replay": {
+      "bytes": 17383692,
+      "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed-replay.out",
+      "sha256": "c626b304b006cde0a463209797633733c9c46d46a077d43d01ce649a025d7f5e"
+    },
+    "merged_pr": {
+      "bytes": 21126,
+      "path": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/merged-pr.json",
+      "sha256": "2256350589af10c5219dbd5c5baade767d2e973366220d78b8a3e08fe680cf09"
+    },
+    "model": "/tmp/ch39-8453-evidence/spectral-19003-polar-closure-root.WRIhrUPy/landed/experiments/quantum-geometry/replay/flat-product-five-by-five-19003",
+    "offline_manifest": {
+      "bytes": 16586,
+      "path": "/tmp/ch39-r164-spectral6083.qHStEH1p/offline/SHA256SUMS",
+      "sha256": "692d4bbede0c510b320d3cc3a9238dbae9479ead1ccaf8f44f6e9963f60999b0"
+    },
+    "old_final_report": {
+      "bytes": 17383692,
+      "path": "/tmp/ch39-r165-polar-port.eEegnytY/native-final.json",
+      "sha256": "c626b304b006cde0a463209797633733c9c46d46a077d43d01ce649a025d7f5e"
+    },
+    "parent_report": {
+      "bytes": 267,
+      "path": "/tmp/ch39-r165-polar-obstruction.pamFfmn9/refined-19001.json",
+      "sha256": "8b10f06ac10c923d14bb537c9c9d10f8710a74e3beeb8644e26faf6738f9da5a"
+    },
+    "polar_parents": {
+      "bytes": 1172213,
+      "path": "/tmp/ch39-r165-polar-audit.aBFBzjeR/exact/parents.json",
+      "sha256": "aafe7f27b69efa8551ac88baebcea09419fe49a890d98f74b4028f7023cf8b12"
+    },
+    "reason259_port": {
+      "bytes": 11401,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-reason259-projector-port/replay-19001.json",
+      "sha256": "ba4425ce39f98d8c5303dd0115ec626f55be2b29eb7511bee214a7982f94ecc2"
+    },
+    "reopened": {
+      "bytes": 5825741,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/reopened.json",
+      "sha256": "e6e05846af9ac2b088527ee93ad92475b25857952ce061eca16a060ef9f05548"
+    },
+    "signed": {
+      "bytes": 593175,
+      "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute/scratch/signed.json",
+      "sha256": "6f93c6dccd20854ea69ad78438b5eae6a45ac54d5a0e59f6a023d6c0ae0aae08"
+    }
+  },
+  "subsequent_context": {
+    "sshx-r171-localized-proofs.wuhw2v0x-slot1": {
+      "artifacts": [],
+      "receipt": {
+        "attempt": 1,
+        "carrier_exit": 0,
+        "files": {
+          "carrier.exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/native-run-root/6b1c2cde7faaa3e14277bd70/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "bytes": 9,
+            "path": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/native-run-root/6b1c2cde7faaa3e14277bd70/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          },
+          "result.json": {
+            "bytes": 17595,
+            "path": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/native-run-root/6b1c2cde7faaa3e14277bd70/attempt-1/result.json",
+            "sha256": "f54a091bc667c89bf01c78ef262c995d998058a82b39b6abae7200772eabd3d7"
+          },
+          "status.json": {
+            "bytes": 1531,
+            "path": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/native-run-root/6b1c2cde7faaa3e14277bd70/attempt-1/status.json",
+            "sha256": "bf7780e84c67b2cf991c6f7d083c3b299480c2b6755f56b5ce8f99b14811d8d8"
+          }
+        },
+        "flight_id": "6b1c2cde7faaa3e14277bd70",
+        "index": {
+          "bytes": 1347,
+          "path": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/batch-report.json.receipt.1.zJEztb",
+          "sha256": "72b0d369d33b6de85bf9774d4a62d6eae11202481e52480c229357a4e4ea5707"
+        },
+        "slot": 1,
+        "stage": "thinking",
+        "status": "COMPLETE",
+        "verdict": "propose",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r171-localized-proofs.wuhw2v0x/spectral-19001-threshold-mass-partition"
+      },
+      "scope": "Old R117 and R119 coordinates, bands and quaternary paths carried into #3266. Count refers to canonical closed partition tags and volume is scalar coordinate volume. The bound concerns certificate credit under a score perturbation.",
+      "summary": "Lowering the threshold from 19003/1000 to 19001/1000 raises the outward completion budget by 1/500. The weighted positive-part envelope saturates on all 1,985 R117 and R119 tags. A paired exact witness puts every perturbed archived margin below -1/4. The independently certified polar transfer at 19001/1000 still excludes these same tags. The full 19001/1000 result remains open."
+    },
+    "sshx-ten-r170-open-monotone.9dx3uj99-slot2": {
+      "artifacts": [
+        {
+          "bytes": 26497,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/spectral-19001-boundary-exact-index/scratch/refinement.json",
+          "sha256": "c9cda2811086a23cf50151ec86d0f96b124bc93300adc35b77f4871304829b76"
+        },
+        {
+          "bytes": 26497,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/spectral-19001-boundary-exact-index/scratch/refinement-recheck.json",
+          "sha256": "c9cda2811086a23cf50151ec86d0f96b124bc93300adc35b77f4871304829b76"
+        }
+      ],
+      "receipt": {
+        "attempt": 1,
+        "carrier_exit": 0,
+        "files": {
+          "carrier.exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b66fd8d9329a3d78ece/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "bytes": 9,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b66fd8d9329a3d78ece/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          },
+          "result.json": {
+            "bytes": 35457,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b66fd8d9329a3d78ece/attempt-1/result.json",
+            "sha256": "789b86cdf57da812174073dc75601fd7495f41f909755ae14b18c253eb4f4552"
+          },
+          "status.json": {
+            "bytes": 1535,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b66fd8d9329a3d78ece/attempt-1/status.json",
+            "sha256": "eb9b2f1e397ba7d86925fd8d4fb97b4c21dd3c9ca3895886dcb4c9c9eb83c2d1"
+          }
+        },
+        "flight_id": "6b1c2b66fd8d9329a3d78ece",
+        "index": {
+          "bytes": 1356,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/batch-report.json.receipt.2.J9kdUk",
+          "sha256": "87ec9fdd69ffef3350678219320bd992e3a22688398e2cc8827a7c689e1ac604"
+        },
+        "slot": 2,
+        "stage": "thinking",
+        "status": "COMPLETE",
+        "verdict": "propose",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/spectral-19001-boundary-exact-index"
+      },
+      "scope": "This classical calculation excludes the specified cost strip on one R115 leaf. Its whole-cost leaf and the whole-chart 19.001 target remain open. The exact main result for 19.003 is inherited background.",
+      "summary": "The disjoint first-failure identity composes the signed face tests with the inherited coordinate selectors. A new mixing strip is excluded on R115 parent 6 path 1 over four further coordinate children, including the R169 near corner."
+    },
+    "sshx-ten-r170-open-monotone.9dx3uj99-slot4": {
+      "artifacts": [
+        {
+          "bytes": 13640,
+          "path": "/tmp/ch39-8453-evidence/r170-19001-dual.IjbXl9aM/certificate.json",
+          "sha256": "1ecc408061f0ca0246a5a5a7af5565661c8376d6c11114dd3bc6d39ba031db62"
+        },
+        {
+          "bytes": 13640,
+          "path": "/tmp/ch39-8453-evidence/r170-19001-dual.IjbXl9aM/certificate-repeat.json",
+          "sha256": "1ecc408061f0ca0246a5a5a7af5565661c8376d6c11114dd3bc6d39ba031db62"
+        }
+      ],
+      "receipt": {
+        "attempt": 1,
+        "carrier_exit": 0,
+        "files": {
+          "carrier.exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b668ee2a2744c1d50be/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "bytes": 9,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b668ee2a2744c1d50be/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          },
+          "result.json": {
+            "bytes": 16250,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b668ee2a2744c1d50be/attempt-1/result.json",
+            "sha256": "7b686726c7fb3b2322f1244dd148572fb06acae334433581e4495536e2279058"
+          },
+          "status.json": {
+            "bytes": 1537,
+            "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/native-run-root/6b1c2b668ee2a2744c1d50be/attempt-1/status.json",
+            "sha256": "5a0e020545bb7993838e53e1087e627f3876a8cbbfcafc6176a5c906477d0bca"
+          }
+        },
+        "flight_id": "6b1c2b668ee2a2744c1d50be",
+        "index": {
+          "bytes": 1356,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/batch-report.json.receipt.4.wMaleA",
+          "sha256": "de5abe06ff9a108978e8287830dd9869b1e42822aea4ef4d23cee4308e84b2df"
+        },
+        "slot": 4,
+        "stage": "thinking",
+        "status": "COMPLETE",
+        "verdict": "propose",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r170-open-monotone.9dx3uj99/spectral-19001-model-dual-alternative"
+      },
+      "scope": "Classical proof and exact rational replay of the selected closed coordinate leaf and cost rectangle. Whole-chart 19.001 and full-cost closure of this leaf remain open. The historical lab #3266 result is the closed 19.003 model bound. This worker reused existing R168/R169 results as read-only inputs and made no nested dispatch.",
+      "summary": "A three-variable quadratic dual excludes the full enlarged fourth cost rectangle on R115 parent 6, child 1, at the inclusive threshold 19001/1000. The mixing upper face moves from 685/4096 to 694/4096 of the exact leaf budget. The old sufficient margin at the new caps is in (-622,-621)*10^-6."
+    }
+  },
+  "supplier_receipts": [
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e52fe136e29c0672d/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e52fe136e29c0672d/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 42250,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e52fe136e29c0672d/attempt-1/result.json",
+          "sha256": "a46a27d50500403216d1c9cf74338e1240bceec647dddc850966ae6ab9d45e69"
+        },
+        "status.json": {
+          "bytes": 1534,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e52fe136e29c0672d/attempt-1/status.json",
+          "sha256": "d620559446eb5c95fa91c3bc330d14af1e21f28336c2468bc2a38b2c45f01a6f"
+        }
+      },
+      "flight_id": "6b1c1c2e52fe136e29c0672d",
+      "index": {
+        "bytes": 8034,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/batch-report.json",
+        "sha256": "b9a88e9757bb0ede6a8dd1645369c753002ea749749eeb65f99aece46b29bb89"
+      },
+      "slot": 1,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/spectral-6083-canonical-port"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e5efa7d888f298dee/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e5efa7d888f298dee/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 26128,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e5efa7d888f298dee/attempt-1/result.json",
+          "sha256": "365f8016aa18c56aabf49e63a16a9ee094d0d098aa220109177b55f4ce22f3cc"
+        },
+        "status.json": {
+          "bytes": 1550,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/native-run-root/6b1c1c2e5efa7d888f298dee/attempt-1/status.json",
+          "sha256": "0e4f2d0c5d04e9616b3cfeb98ac2a1f3486e395a8fe8fd41d6c115b5c17c3f2b"
+        }
+      },
+      "flight_id": "6b1c1c2e5efa7d888f298dee",
+      "index": {
+        "bytes": 8034,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/batch-report.json",
+        "sha256": "b9a88e9757bb0ede6a8dd1645369c753002ea749749eeb65f99aece46b29bb89"
+      },
+      "slot": 2,
+      "stage": "thinking",
+      "status": "COMPLETE",
+      "verdict": "propose",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r164-larger-frontiers.f3w1z9m8/spectral-frontier-families"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbd30dc62286c1ebba/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbd30dc62286c1ebba/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 33520,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbd30dc62286c1ebba/attempt-1/result.json",
+          "sha256": "df7fead860bd59c7279a5c59f91e8b3dd84be8b5f7da1f71bb743dd055d3a8ac"
+        },
+        "status.json": {
+          "bytes": 1507,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbd30dc62286c1ebba/attempt-1/status.json",
+          "sha256": "42c4fe41b9b829c8f7300c82340c8c2f51c452dd9cef81e84d1c910352841924"
+        }
+      },
+      "flight_id": "6b1c1edbd30dc62286c1ebba",
+      "index": {
+        "bytes": 7694,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/batch-report.json",
+        "sha256": "fac03d20b5a80094fdc2b088eed18862e0346add3e584d8862ba1d93bad8b6ef"
+      },
+      "slot": 5,
+      "stage": "review",
+      "status": "COMPLETE",
+      "verdict": "approve",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/polar-global-predecessors"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbc1c51bc26b834e29/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbc1c51bc26b834e29/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 25147,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbc1c51bc26b834e29/attempt-1/result.json",
+          "sha256": "5641830d654c782cb220fbda541146d2f3f113977e7cbec9ea314cffa8aa01eb"
+        },
+        "status.json": {
+          "bytes": 1490,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edbc1c51bc26b834e29/attempt-1/status.json",
+          "sha256": "128ba309769769b55c356e232c2c8fbd487318ef8a05d03374c849629bb1d30a"
+        }
+      },
+      "flight_id": "6b1c1edbc1c51bc26b834e29",
+      "index": {
+        "bytes": 7694,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/batch-report.json",
+        "sha256": "fac03d20b5a80094fdc2b088eed18862e0346add3e584d8862ba1d93bad8b6ef"
+      },
+      "slot": 6,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/polar-native-replay-port"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edb544a9c7e3264374b/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edb544a9c7e3264374b/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 23016,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edb544a9c7e3264374b/attempt-1/result.json",
+          "sha256": "c35c831f30fb1f07c93f4e374ba9a18b3edd63c99eae0c3ca14b4f0b5704b63e"
+        },
+        "status.json": {
+          "bytes": 1509,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/native-run-root/6b1c1edb544a9c7e3264374b/attempt-1/status.json",
+          "sha256": "0eb8d9febed48db69b69b2882c30545be6f866a7296804b8caffcd891f198e7b"
+        }
+      },
+      "flight_id": "6b1c1edb544a9c7e3264374b",
+      "index": {
+        "bytes": 7694,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/batch-report.json",
+        "sha256": "fac03d20b5a80094fdc2b088eed18862e0346add3e584d8862ba1d93bad8b6ef"
+      },
+      "slot": 9,
+      "stage": "thinking",
+      "status": "COMPLETE",
+      "verdict": "propose",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r165-polar-audit.9c9awe58/polar-obstruction-stress"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffd230ea99b0e63ec/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffd230ea99b0e63ec/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 42989,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffd230ea99b0e63ec/attempt-1/result.json",
+          "sha256": "42a04bee734d20166ecf962cf419c325e9d259da32710120ac3ce82396cc95c1"
+        },
+        "status.json": {
+          "bytes": 1568,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffd230ea99b0e63ec/attempt-1/status.json",
+          "sha256": "decca012591072faa5c99efd0025cc17c2bea964f80cdb7c4daa461763d056fd"
+        }
+      },
+      "flight_id": "6b1c23bffd230ea99b0e63ec",
+      "index": {
+        "bytes": 8092,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/batch-report.json",
+        "sha256": "58d0bd41f3d0b08d43a3f7aa7bae0e1b463111c97516c9d39917b1c7751db579"
+      },
+      "slot": 0,
+      "stage": "review",
+      "status": "COMPLETE",
+      "verdict": "approve",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r113-floor-failure-attribution"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bf6f103967a21f5ec8/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bf6f103967a21f5ec8/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 39245,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bf6f103967a21f5ec8/attempt-1/result.json",
+          "sha256": "1c563f302c0261cbbbb6c18e71a96f00bff0f6fd897f24e61ac6edacdae317cc"
+        },
+        "status.json": {
+          "bytes": 1561,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bf6f103967a21f5ec8/attempt-1/status.json",
+          "sha256": "c3b0433b0748e46fd1e2f1fd75ac576ae24a20db7022524cc1227cf9510095e9"
+        }
+      },
+      "flight_id": "6b1c23bf6f103967a21f5ec8",
+      "index": {
+        "bytes": 8092,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/batch-report.json",
+        "sha256": "58d0bd41f3d0b08d43a3f7aa7bae0e1b463111c97516c9d39917b1c7751db579"
+      },
+      "slot": 2,
+      "stage": "thinking",
+      "status": "COMPLETE",
+      "verdict": "propose",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/r114-domain-recompute"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffdf979d94c4674cc/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffdf979d94c4674cc/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 13266,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffdf979d94c4674cc/attempt-1/result.json",
+          "sha256": "7be4854e55dcc9e66dee0fb47848a1f77d2c5640aee47e2c1752dda40d970d56"
+        },
+        "status.json": {
+          "bytes": 1569,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/native-run-root/6b1c23bffdf979d94c4674cc/attempt-1/status.json",
+          "sha256": "f8b152b2c391ac13958709b42ea3302c43d2f265655435f28c545ba140cb449d"
+        }
+      },
+      "flight_id": "6b1c23bffdf979d94c4674cc",
+      "index": {
+        "bytes": 8092,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/batch-report.json",
+        "sha256": "58d0bd41f3d0b08d43a3f7aa7bae0e1b463111c97516c9d39917b1c7751db579"
+      },
+      "slot": 3,
+      "stage": "thinking",
+      "status": "COMPLETE",
+      "verdict": "propose",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r167-threshold-frontier.2ey4f82j/polar-early-disjoint-transfer"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a104663b098f826e4c/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a104663b098f826e4c/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 10452,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a104663b098f826e4c/attempt-1/result.json",
+          "sha256": "cc6929004d55c31a1bf90d96bdd324391b96ca7ccb6726c73f378f253a8c43e1"
+        },
+        "status.json": {
+          "bytes": 1577,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a104663b098f826e4c/attempt-1/status.json",
+          "sha256": "db9571099be69733a6612aa864116dc863b082af7799c98048ded09952545e7e"
+        }
+      },
+      "flight_id": "6b1c26a104663b098f826e4c",
+      "index": {
+        "bytes": 8250,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json",
+        "sha256": "47604b5d709205868a10b79cf80f494b8be64474a629a0e450c39974af40f0e2"
+      },
+      "r169_numbered_index": {
+        "bytes": 1419,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json.receipt.1.AMfXuj",
+        "sha256": "78a34a9441415852fda45099009c0faf24211cb29bd3a87c8f5c494e6828faa4"
+      },
+      "slot": 1,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-reason259-projector-port"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1f13baa6ae6b98fda/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1f13baa6ae6b98fda/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 15271,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1f13baa6ae6b98fda/attempt-1/result.json",
+          "sha256": "de74fd44f614091ad413dcd3849940a0eec7b72778a282021cec89e04e416979"
+        },
+        "status.json": {
+          "bytes": 1592,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1f13baa6ae6b98fda/attempt-1/status.json",
+          "sha256": "896a6517a4c576c35ee831473a6d0c2f3cff83d3002c0c8f4edd50fc787f575e"
+        }
+      },
+      "flight_id": "6b1c26a1f13baa6ae6b98fda",
+      "index": {
+        "bytes": 8250,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json",
+        "sha256": "47604b5d709205868a10b79cf80f494b8be64474a629a0e450c39974af40f0e2"
+      },
+      "r169_numbered_index": {
+        "bytes": 1419,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json.receipt.3.ODnbKa",
+        "sha256": "40fa28deb0d7faf0efa8ec218038f1560c5bda8b88d47748fd860f3d3d070cba"
+      },
+      "slot": 3,
+      "stage": "thinking",
+      "status": "COMPLETE",
+      "verdict": "propose",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-closing-missing-bands"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/native-run-root/6b1b7c176eacca5a366cba97/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/native-run-root/6b1b7c176eacca5a366cba97/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 610775,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/native-run-root/6b1b7c176eacca5a366cba97/attempt-1/result.json",
+          "sha256": "50ada80f282342ed6e9cae30cf4a31d86db7d93c32ff960f5d1df9c7c17e3fad"
+        },
+        "status.json": {
+          "bytes": 1579,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/native-run-root/6b1b7c176eacca5a366cba97/attempt-1/status.json",
+          "sha256": "d927347064f00988254cc2a723484676e0ff131c6b747d353dffc6477be0954b"
+        }
+      },
+      "flight_id": "6b1b7c176eacca5a366cba97",
+      "index": {
+        "bytes": 8346,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/batch-report.json",
+        "sha256": "85c1abd76e7f098b303e0d910164d872bf0ee88810b93c578a0eaac57b11d9de"
+      },
+      "slot": 4,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-exact-release-and-frontier.zgewkUYI/spectral-19003-post-skew-frontier"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/native-run-root/6b1b7f31e5d9093d82ca8288/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/native-run-root/6b1b7f31e5d9093d82ca8288/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 137222,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/native-run-root/6b1b7f31e5d9093d82ca8288/attempt-1/result.json",
+          "sha256": "a48e6b4da8b4dbd14bf94d653709ff5d469dc366ea1062b134c848a98907d1fa"
+        },
+        "status.json": {
+          "bytes": 1547,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/native-run-root/6b1b7f31e5d9093d82ca8288/attempt-1/status.json",
+          "sha256": "dd4a717a5ae13dbde7bf89e783ca83f056ab22e7acaea6fa0bf21f1699d0b1c9"
+        }
+      },
+      "flight_id": "6b1b7f31e5d9093d82ca8288",
+      "index": {
+        "bytes": 8196,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/batch-report.json",
+        "sha256": "b78a3440b4e6a7e1d77a2977a82e7024c34338de3baf16199dace305a1b07ebc"
+      },
+      "slot": 3,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-anchor-and-open-bounds.RuqTcKRB/spectral-19003-fine-leaf-geometry"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/native-run-root/6b1b8300ad4321a5bc0fb9e5/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/native-run-root/6b1b8300ad4321a5bc0fb9e5/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 30179,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/native-run-root/6b1b8300ad4321a5bc0fb9e5/attempt-1/result.json",
+          "sha256": "24944438c9a78ccc5758d3d827b54c507b4ac5f8244cc7dad6ae60e38c2492b9"
+        },
+        "status.json": {
+          "bytes": 1587,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/native-run-root/6b1b8300ad4321a5bc0fb9e5/attempt-1/status.json",
+          "sha256": "cbb4e1a44ac1e6c21b94ba20c6dc517620f0e9b093d76a2fe06e0913f445b85a"
+        }
+      },
+      "flight_id": "6b1b8300ad4321a5bc0fb9e5",
+      "index": {
+        "bytes": 8390,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/batch-report.json",
+        "sha256": "140d318a0dda2c0b9c649643a2ad29bd85f4c2e8d0fb50c0330ca674389ac72e"
+      },
+      "slot": 0,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-stronger-structured-models.WWRDwwRR/spectral-19003-unresolved-boxes-subregion"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/native-run-root/6b1b857a173084774fbabc73/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/native-run-root/6b1b857a173084774fbabc73/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 28638,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/native-run-root/6b1b857a173084774fbabc73/attempt-1/result.json",
+          "sha256": "dc88e1ee4a1f6af2f728c7030d60367bf95804801b71ca6a18b0c41b74250b05"
+        },
+        "status.json": {
+          "bytes": 1612,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/native-run-root/6b1b857a173084774fbabc73/attempt-1/status.json",
+          "sha256": "760180897e4f848fd1720be1f8efbc79a5f4fd68010c707b861666ab6bcfa741"
+        }
+      },
+      "flight_id": "6b1b857a173084774fbabc73",
+      "index": {
+        "bytes": 8562,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/batch-report.json",
+        "sha256": "86a5f78dd79f691b42baf6afe1594b7a84756cb4c9815636eec8cb63cdc935bd"
+      },
+      "slot": 7,
+      "stage": "implementation",
+      "status": "COMPLETE",
+      "verdict": null,
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/spectral-19003-R115-final-frontier"
+    },
+    {
+      "attempt": 1,
+      "carrier_exit": 0,
+      "files": {
+        "carrier.exit": {
+          "bytes": 2,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1aebae2d05a9e91e0/attempt-1/carrier.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "completion.sentinel": {
+          "bytes": 9,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1aebae2d05a9e91e0/attempt-1/completion.sentinel",
+          "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+        },
+        "result.json": {
+          "bytes": 20747,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1aebae2d05a9e91e0/attempt-1/result.json",
+          "sha256": "1beafc246ef988d55c055879e22bdcf9de3319be6a129adeff51ff93547ac237"
+        },
+        "status.json": {
+          "bytes": 1586,
+          "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/native-run-root/6b1c26a1aebae2d05a9e91e0/attempt-1/status.json",
+          "sha256": "953587002e127b68dbcb361637fb44533ef8dbf10f3cd65046a8056ba05da351"
+        }
+      },
+      "flight_id": "6b1c26a1aebae2d05a9e91e0",
+      "index": {
+        "bytes": 8250,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json",
+        "sha256": "47604b5d709205868a10b79cf80f494b8be64474a629a0e450c39974af40f0e2"
+      },
+      "r169_numbered_index": {
+        "bytes": 1419,
+        "path": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/batch-report.json.receipt.2.WYk8DP",
+        "sha256": "69a0b6d4324fe95fdc16f0b92c661097b5470802f6aa6ca69afdd4406b6f5925"
+      },
+      "slot": 2,
+      "stage": "review",
+      "status": "COMPLETE",
+      "verdict": "approve",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-ten-r168-integration-frontier.ts9st41y/spectral-19001-early-cover-index"
+    }
+  ]
+}
