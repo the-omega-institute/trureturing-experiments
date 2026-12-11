@@ -1,0 +1,39 @@
+{
+  "scope": "independent proposal audit after sealed acquisition; no additional nodes acquired",
+  "program_sha256": "36a47dfa59139547ce7d8173fff4a29073cf445d788221475ad73a0c422c774f",
+  "dependency_sha256": {
+    "r659/review/independent_joint.json": "f8d71e221674af77d48531a6d7b10d45ab4be7bac7882fc759c0487afcff41c8",
+    "r659/review/finite_provenance.json": "f7e9bb6110abe54aea8255ceaea743960707081c73bc3a4afffa27f6fa5f982a",
+    "r659/next_component_proposal.py": "d2ba0985bddb77d3afb3272eaf727d0adc03b92d657a6e214097fe47c2e876e7",
+    "r659/next_component_proposal.json": "f2db148dccca1f0c7ecaa7333f562324a7f97930c6af0dc7cd77cd349165fb4b",
+    "r595/refined_source.json": "3a80d464954fb53c2ce4f14f9464854c457d8fb8efc66b48246bc65b86b06c3e"
+  },
+  "reads_owner_proposal_after_independent_seal": true,
+  "threshold": "[8.01800887723390042612311902439716946358744372690177649869896299426109105272335872630748447881784131331049230721332241884293049567819651948328916861695409805843276176728472061783055e-294 +/- 4.12e-474]",
+  "actual_component_radius": "[1.11500000278794954805547556095593000707268385961570810884315247878454911908060147288058584631833839497239387746893513607133848025891109796655703933313176832065052554741784009726967e-293 +/- 4.30e-473]",
+  "necessary_best_case_slack": "[3.13199115064559505443163658516213060713939486925530458973256179358440013808265600249837398436554263641344646747602894187045430691091446018228122471436358514807249370689368035486615e-294 +/- 4.71e-473]",
+  "proposal_is_not_separation_certificate": true,
+  "physical_realization_verified": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "independent_acquisition_sealed_before_owner_read": 1,
+    "exact_independent_100_node_definition_agrees": 7,
+    "same_literal_component": 1,
+    "actual_retained_factor": 1,
+    "all_twenty_independently_retained_strings": 1,
+    "all_twenty_present": 1,
+    "independent_infinite_source_cutoffs": 1,
+    "threshold_from_independent_full_parent": 1,
+    "actual_retained_component_radius": 1,
+    "positive_best_case_slack": 1,
+    "all_twenty_individual_analytic_components_below_threshold": 1,
+    "precise_R596_and_reverse_conversion_retained": 1,
+    "same_source_substitution_required": 1,
+    "no_sign_or_acquisition_inferred_from_radius": 1,
+    "original_problem_contract": 1,
+    "honest_unverified_physical_boundary": 1,
+    "exact_nested_scalar_necessary_condition": 729
+  },
+  "total_assertions": 751
+}

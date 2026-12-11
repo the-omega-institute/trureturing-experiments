@@ -1,0 +1,56 @@
+{
+  "scope": "agreement of finite directed evidence; infinite physical bridge unverified",
+  "program_sha256": "8f348bd26c279efdc83b59e0569a86308c91fc7e88867276d2eac75e238bc657",
+  "dependency_sha256": {
+    "r659/acquire_joint_cosets.py": "06f79b25d252b6ca3ad99167d37c1802cc7ac58ed86381a4281e47f387e83b1d",
+    "r659/refined_source.json": "98a956206c137186105f1a24344f13ce6385517a0c0c008265736071bfa83adf",
+    "r659/fixed_parent_level.json": "55fb8da1106029ad97950b278e3ad6d1400f570a7ff0d44b61b44966b4be2dac",
+    "r659/review/independent_joint.py": "9080fc5c998554ebe7fadfbb76d5d9110e80f6271227452d65168f88b3b411c2",
+    "r659/review/independent_joint.json": "f8d71e221674af77d48531a6d7b10d45ab4be7bac7882fc759c0487afcff41c8"
+  },
+  "compared_nodes": 576,
+  "largest_node_absolute_disagreement": "[5.40396509878254628718422291929272470630744362939473568574871363408351399265398196734100385458423976458224877914948689999390362473216284110136532333972631240821972320000785880338386e-776 +/- 1.75e-956]",
+  "actual_V12_band": [
+    "[1.32799264715690552567653368470802162256616681068489452029534256719148820264268627974136376490059383070245562892963778313197369391677587582547900404452080761910927420304367295624173 +/- 1.16e-180]",
+    "[1.33513969098432165678345981220697669895695905262628598674068693128231073174153545330038423029294791170432979330536610481934861001887845261956442593890957244640016632456903461933012 +/- 4.43e-180]"
+  ],
+  "parent_level_bounds": [
+    "[-1.60360177544678008522462380487943389271748874538035529973979259885221821054467174526149689576356826266209846144266448376858609913563930389665783372339081961168655235345694412356611e-293 +/- 8.22e-474]",
+    "[4.75639829762341208464324525584059368541612742681986834100469874350905695126444519390083657134217750667395925323246132578734081178865879545382035706261269458953839215989526351399683e-293 +/- 2.41e-473]"
+  ],
+  "parent_contains_zero": true,
+  "effective_source_radius": "[3.18000001786982371486955695055822289459046469375828289293808517874635078498522025006565404446406634271040681014566310617147860297783929924815844749617134075653385713198789049601497e-293 +/- 1.40e-473]",
+  "single_radius_separation_threshold": "[8.01800887723390042612311902439716946358744372690177649869896299426109105272335872630748447881784131331049230721332241884293049567819651948328916861695409805843276176728472061783055e-294 +/- 4.12e-474]",
+  "parent_straddle_excluded": false,
+  "original_pair_excluded": false,
+  "physical_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "independent_acquisition_sealed_without_owner_read": 1,
+    "same_fixed_complete_predecessor": 1,
+    "same_literal_input": 1,
+    "both_complete_576_banks": 1,
+    "same_actual_node_bank_coordinates_weights": 576,
+    "independently_evaluated_signed_nodes_agree": 576,
+    "all_and_only_requested_banks": 1,
+    "complete_sum_and_carriers_agree": 4,
+    "both_signed_subtotals_agree": 2,
+    "both_complete_remaining_tails_agree": 2,
+    "eighteen_other_strings_byte_unchanged": 18,
+    "replacement_tail_agrees": 2,
+    "new_overall_source_cutoffs_retained": 2,
+    "reverse_conversion_radius_byte_exact": 2,
+    "inherited_finite_radius_preserved": 2,
+    "complete_same_original_source_nested": 2,
+    "effective_physical_source_carriers_agree": 1,
+    "complete_physical_endpoints_identical": 1,
+    "both_complete_parents_unresolved": 1,
+    "unchanged_necessary_gap_supplier": 1,
+    "same_complete_parent_straddle_window": 1,
+    "same_original_root_band_still_crosses_parent": 1,
+    "each_analytic_debit_below_current_scalar_threshold": 20,
+    "whole_inherited_finite_radius_now_above_threshold": 1,
+    "no_original_pair_or_kernel_acceptance": 4
+  },
+  "total_assertions": 1224
+}

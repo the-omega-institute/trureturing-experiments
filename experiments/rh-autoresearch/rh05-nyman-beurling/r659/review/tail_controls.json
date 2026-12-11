@@ -1,0 +1,30 @@
+{
+  "program_sha256": "5e7e0e7e6457fa1919f4988495d2c398a4d3353e09ffec5e4a0e715546d0f875",
+  "dependency_sha256": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r658/refined_source.json": "29ca9881b508b4299eaa99ba833bbe47822cf19997e2b93536dd83c289e7bde5",
+    "r632/review/independent_source.py": "4d1dd349c59557f08fd737b8217eafba31dd988af07ed9306d0e5dc192598c07"
+  },
+  "left_tail": "[9.98226513535637939085119433880830379811477289218387495812751548773673546248746946736580586048645864703507744349397282921162805761582167243667913585128461887096389499099316588834255e-297 +/- 2.77e-477]",
+  "right_tail": "[5.94521809798495314027482259464167648251642682329485760449993772351061525346115503681141179518644180597159778010265887241424492996588790975975582404428226369903979334076220025589226e-297 +/- 5.07e-478]",
+  "right_formula_is_upper_bound_not_antiderivative": true,
+  "owner_r659_outputs_read": false,
+  "physical_realization_verified": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "fixed_complete_predecessor": 1,
+    "literal_complete_coefficient_domain": 1,
+    "left_density": 1,
+    "right_density": 1,
+    "pointwise_bracket_constant": 1,
+    "old_left_boundary": 1,
+    "old_right_boundary": 1,
+    "left_minimal_endpoint": 1,
+    "right_minimal_endpoint": 1,
+    "right_envelope_decreasing": 4,
+    "literal_pointwise_right_envelope": 459,
+    "literal_strictly_omitted_right_coset_tail": 27
+  },
+  "total_assertions": 499
+}
