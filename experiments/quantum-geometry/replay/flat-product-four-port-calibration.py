@@ -422,7 +422,7 @@ def check_masked_fixture(m, settings):
     print("The 40- and 41-port masks pass all 400 exact readouts at probability error 1/51096.")
 
 
-def check_traded_masked_threshold():
+def check_traded_masked_threshold(*, mask_only=False):
     def ports(rectangles, alice_signs=SIGNS):
         return {(pair(a, s), pair(b, t)) for a, b in rectangles
                 for s, t in product(alice_signs, SIGNS)}
@@ -461,6 +461,8 @@ def check_traded_masked_threshold():
     assert len(supply) == len(mask) == 48
     assert effect((p, 1) for p in supply) == effect((p, 1) for p in mask) == expected
     assert Counter(Counter((a[0], b[0]) for a, b in mask).values()) == {4: 4, 2: 16}
+    if mask_only:
+        return mask
 
     cycles = {
         '01': ('02 14 04 12', '03 24 04 23'),
@@ -1760,6 +1762,77 @@ def check_radial_traded_upper(centered, width):
           "both raw pencils strictly above I/(20*10^24).")
     print(f"PASS R116 width ({lower},{upper})/10^32 with the inherited unique positive "
           "narrow binding port (34,01,-1,+1).")
+
+
+def check_improved_radial_traded_upper(mask, centered, width):
+    # R139: rescale the checked R114 even/odd components, then mix with I/25.
+    t = Q(1, 10**24)
+    gamma = partial_transpose(centered)
+    even = [[(value + transposed)/2 for value, transposed in zip(row, grow)]
+            for row, grow in zip(centered, gamma)]
+    odd = [[(value - transposed)/2 for value, transposed in zip(row, grow)]
+           for row, grow in zip(centered, gamma)]
+    assert partial_transpose(even) == even
+    assert partial_transpose(odd) == [[-value for value in row] for row in odd]
+    assert sum(even[i][i] for i in range(N)) == sum(odd[i][i] for i in range(N)) == 0
+    v, x = matrix_inner(even, even), matrix_inner(odd, odd)
+    assert matrix_inner(even, odd) == 0 and 0 < v < 1 and x == 24-v
+
+    a, b = 1 - 37*t/50, 1 + t/20
+    old_a = 1 - 7*t/10
+    assert 0 < a < old_a < 1 < b
+    assert (1-a) + 5*(b-1) == 99*t/100
+    moved = [[a*e + b*o for e, o in zip(erow, orow)]
+             for erow, orow in zip(even, odd)]
+    moved_gamma = partial_transpose(moved)
+    assert moved_gamma == [[a*e - b*o for e, o in zip(erow, orow)]
+                           for erow, orow in zip(even, odd)]
+    # Exact shifted Schur tests for I+aV+bX and I+aV-bX.
+    floor = t/100
+    energy, wide, narrow = check_traded_ppt_pencil(mask, moved, floor, grid=10**32)
+    assert energy == a*a*v + b*b*x > 24
+    radial_squared = 24/energy
+    assert 0 < floor < 1 and 0 < radial_squared < 1
+    # The positive square root mixes each raw pencil with I and preserves its floor.
+    for pencil in (moved, moved_gamma):
+        assert sum(pencil[i][i] for i in range(N)) == 0
+        assert Q(N + radial_squared*matrix_inner(pencil, pencil), N**2) == Q(49, 625)
+
+    ports = tuple(traded_ports())
+    assert len(ports) == len(set(ports)) == 400 and len(mask) == 48 and mask <= set(ports)
+    deviations = {port: raw_outcome(moved, *port)/N for port in ports}
+    assert all(deviation == a*raw_outcome(centered, *port)/N
+               == raw_outcome(moved_gamma, *port)/N for port, deviation in deviations.items())
+    assert all(0 < Q(1, N) + deviation < 1 for deviation in deviations.values())
+    assert sum(deviations.values()) == 0 and Q(len(ports), 16*N) == 1
+    # After radial mixing the same positive factor multiplies every deviation.
+    scores = {port: (1 if port in mask else 2)*deviation
+              for port, deviation in deviations.items()}
+    moved_width = max(map(abs, scores.values()))
+    assert moved_width == max(wide, 2*narrow) == a*width
+    binding = (pair((3, 4), -1), pair((0, 1), 1))
+    assert ports[361] == binding and binding not in mask and scores[binding] == moved_width
+    other_width = max(abs(score) for port, score in scores.items() if port != binding)
+    assert other_width < moved_width
+
+    width_squared = radial_squared*moved_width**2
+    old_squared = 24*(old_a*width)**2/(old_a*old_a*v+b*b*x)
+    scale = 10**32
+    lower, upper = 354253082797682393226303934909, 354253082797682393226303934910
+    old_lower, old_upper = 354253082797682393226303948598, 354253082797682393226303948599
+    assert Q(lower, scale)**2 < width_squared < Q(upper, scale)**2
+    assert Q(upper, scale)**2 < Q(old_lower, scale)**2 < old_squared < Q(old_upper, scale)**2
+    # Positive gap from every other weighted absolute deviation, after mixing.
+    slack_squared = radial_squared*(moved_width-other_width)**2
+    assert Q(46769227, scale)**2 < slack_squared < Q(46769228, scale)**2
+    assert (old_lower-upper, old_upper-lower) == (13688, 13690)
+    print("PASS R139 exact-purity PPT witness at trace one and purity 49/625, "
+          "both raw pencils strictly above I/10^26.")
+    print(f"PASS R139 all 400 projector and POVM readings, width ({lower},{upper})/10^32, "
+          "unique positive narrow binding port 361 (34,01,-1,+1).")
+    print("PASS R139 strict gain over R116 in (13688,13690)/10^32, "
+          "gap to every other weighted absolute deviation at least 46769227/10^32.")
+    return width_squared
 
 
 def check_rational_traded_upper(mask, previous, previous_width):
@@ -3762,6 +3835,11 @@ if __name__ == "__main__":
         traded = check_traded_masked_threshold()
         check_r114_traded_upper(traded, check_r110_traded_upper(traded))
         raise SystemExit(0)
+    if argv[1:] == ["--ppt-r139-upper"]:
+        traded = check_traded_masked_threshold(mask_only=True)
+        check_improved_radial_traded_upper(
+            traded, *check_r114_traded_upper(traded, check_r110_traded_upper(traded)))
+        raise SystemExit(0)
     if argv[1:] == ["--ppt-radial-upper"]:
         traded = check_traded_masked_threshold()
         check_radial_traded_upper(*check_r114_traded_upper(traded, check_r110_traded_upper(traded)))
@@ -3795,3 +3873,4 @@ if __name__ == "__main__":
     check_bob_frame_traded_width(traded)
     centered, width = check_r114_traded_upper(traded, r110)
     check_radial_traded_upper(centered, width)
+    check_improved_radial_traded_upper(traded, centered, width)
