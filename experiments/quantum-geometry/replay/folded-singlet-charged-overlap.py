@@ -1,4 +1,5 @@
-"""Exact full-record lower certificate for the folded R97 charged model."""
+"""Exact full-record lower certificates for the folded charged model."""
+from argparse import ArgumentParser
 from collections import defaultdict
 from functools import cache
 from fractions import Fraction as Q
@@ -12,6 +13,11 @@ from tempfile import TemporaryDirectory
 
 if not __debug__:
     raise SystemExit("Run with Python assertions enabled.")
+
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("--larger-allowance", action="store_true",
+                    help="certify exclusion at cap 1290")
+larger_allowance = parser.parse_args().larger_allowance
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
@@ -108,7 +114,7 @@ height = 1000
 base = Q(height + 1, height)
 unit = 2**32 - 1
 radius = 16*height
-cap = 1289
+cap = 1290 if larger_allowance else 1289
 window = 120
 center_cut = Q(1023, 1000)
 s_grid = [Q(i,100000) for i in (10000,10001,10003,10007,10015,10030,10060,10120,10250,10750,16000)]
@@ -156,8 +162,13 @@ for k in range(1,radius+1):
 rows.append(terminal)
 payload = "\n".join(" ".join(map(str,row)) for row in rows)+"\n"
 print(f"PASS {count*len(s_grid)} exact 64-atom lifts and likelihood brackets [{min(shifts)},{max(shifts)}]",flush=True)
-print("payload SHA256",sha256(payload.encode()).hexdigest(),flush=True)
-assert sha256(payload.encode()).hexdigest() == "d9a94c53c22e2020c8397670d93b9e0ef3d6bec249e6c8a23e8cb6b95f98dc32"
+payload_digest = sha256(payload.encode()).hexdigest()
+print("payload SHA256", payload_digest, flush=True)
+assert payload_digest == (
+    "2b42a43002fcd50a4a5fb42d3f9c1c6d36829c3d0e402534a34b6d1f430ad42b"
+    if larger_allowance else
+    "d9a94c53c22e2020c8397670d93b9e0ef3d6bec249e6c8a23e8cb6b95f98dc32"
+)
 assert (min(shifts), max(shifts)) == (-1387, 950)
 with TemporaryDirectory(prefix="folded-r97-overlap-") as temp:
     binary = Path(temp) / "overlap"
@@ -173,21 +184,40 @@ print(lines[1], "q", Q(q_lo+index,q_den), "s", s_grid[group])
 
 attempts, *entries = map(int, lines[2].split())
 assert attempts == cap and len(entries) == 2 * window + 1
-weight = center_cut * power(3)
-overlap = Q(entries[window + 3], unit)
-assert (weight, overlap) == (Q(1026072070023, 10**12), Q(87002789, unit))
-eta = Q(3058803, 10**12)
+if larger_allowance:
+    previous_cap, *previous = map(int, lines[0].split())
+    assert previous_cap == 1289 and len(previous) == len(entries)
+    assert previous[window + 3] == 87002789
+    assert all(0 <= new <= old <= unit for old, new in zip(previous, entries, strict=True))
+    row_digest = sha256(lines[2].encode()).hexdigest()
+    assert row_digest == "fc3fcea31bdb75a6d48363112905525bb32d836abaf200969817e5a6f9534f34"
+    print(f"cap1290_row_sha256={row_digest}")
+    exponent = 2
+    eta = Q(809539, 13750809539)
+    expected = Q(1025047023, 10**9), Q(86749138, unit)
+else:
+    exponent = 3
+    eta = Q(3058803, 10**12)
+    expected = Q(1026072070023, 10**12), Q(87002789, unit)
+weight = center_cut * power(exponent)
+overlap = Q(entries[window + exponent], unit)
+assert (weight, overlap) == expected
 level = Q(1, 100)
 budget = (1 + weight) * level
 gap = (1 - eta) * overlap + (1 + weight) * eta - budget
-assert gap == Q(2001506686264904808109890271, 858993459000000000000000000000000)
-assert gap * 10**12 // 1 == 2330060
-
-# This lower enclosure at zero charge cannot decide conditional feasibility.
 conditional_gap = overlap - budget
-assert conditional_gap * 10**12 // 1 == -3805333
 allowance_lower = (budget - overlap) / (1 + weight - overlap)
-assert allowance_lower == Q(326875612346979557, 172298209781234697955700)
+assert gap > 0 and eta > allowance_lower
+if larger_allowance:
+    assert allowance_lower == Q(410853356765687, 15655930175676568700)
+    assert gap == Q(77269717812575802374751077, 1181185544995580540100000000000)
+    assert Q(3058803, 10**12) < allowance_lower
+else:
+    assert gap == Q(2001506686264904808109890271, 858993459000000000000000000000000)
+    assert gap * 10**12 // 1 == 2330060
+    # This lower enclosure at zero charge cannot decide conditional feasibility.
+    assert conditional_gap * 10**12 // 1 == -3805333
+    assert allowance_lower == Q(326875612346979557, 172298209781234697955700)
 print(f"cap={cap} weight={weight} good_overlap_lower={overlap}")
 print(f"charged_gap={gap} gap_floor_e12={gap * 10**12 // 1}")
 print(f"good_only_enclosure_gap_floor_e12={conditional_gap * 10**12 // 1}")
