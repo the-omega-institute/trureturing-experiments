@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 package, source, corner, paper = (Path(x).resolve() for x in sys.argv[1:5])
 mode = sys.argv[5]
+current_source = Path(sys.argv[6]).resolve()
 report = json.loads(paper.read_bytes())
 identity = report['identity']
 sys.path.insert(0, str(package))
@@ -34,6 +35,12 @@ loader.exec_module(issued)
 expected = identity | {'python': issued.operator.platform.python_version()}
 assert issued.identities(identity['input_sha256'], identity['precisions']) == expected
 
+current_files = dict(identity['files'])
+for name in issued.CPU_MEMBERS:
+    current_files[name] = issued.state_store.file_hash(current_source/name)
+current = expected | {'files': current_files, 'program_sha256': issued.state_store.hash_json(current_files)}
+assert issued.identities(identity['input_sha256'], identity['precisions'], True) == current
+
 if mode == 'portable':
     with TemporaryDirectory(prefix='slab-checkpoint-') as state:
         directory = Path(state) / 'window'
@@ -50,7 +57,7 @@ if mode == 'portable':
     print('Issued Metal identity, bounded dispatch, checkpoint rejection and restoration passed')
     raise SystemExit(0)
 
-def execute(program, operation, state, extra=(), failure=False):
+def execute(program, operation, state, extra=(), failure=False, expected_identity=None):
     args = [sys.executable, '-B', str(program), operation, '--state-dir', str(state),
             '--input', str(corner), '--input-sha256', identity['input_sha256'],
             '--first-box','148800','--last-box','148863', '--chunk-boxes','16', *extra]
@@ -58,7 +65,7 @@ def execute(program, operation, state, extra=(), failure=False):
     brief = json.loads(run.stdout.splitlines()[-1])
     assert run.returncode == brief['exit_code'] == int(failure), brief
     receipt = json.loads(Path(brief['artifact']).read_bytes())
-    assert receipt['identity'] == expected
+    assert receipt['identity'] == (expected_identity or expected)
     assert ('issued_kernel' in receipt) == (program == command)
     return receipt
 
@@ -73,12 +80,16 @@ with TemporaryDirectory(prefix='slab-window-') as folder:
     data = json.loads(saved)
     data['identity']['kernel_sha256'] = '0'*64
     checkpoint.write_text(json.dumps(data))
-    bad = execute(command, 'verify', state, failure=True)
+    bad = execute(command, 'verify', state, failure=True, expected_identity=current)
     assert 'identity/schema/window mismatch' in str(bad['error'])
     checkpoint.write_bytes(saved)
     assert execute(command, 'verify', state)['verification_replay_rows'] == 0
+    contemporary = state/'present'
+    current_operator = current_source/'prime_slab_search.py'
+    execute(current_operator, 'verify', contemporary, expected_identity=current)
+    execute(command, 'verify', contemporary, expected_identity=current)
     if mode == 'metal':
-        probe = execute(command, 'device-test', state)
+        probe = execute(command, 'device-test', state, expected_identity=current)
         names = [e['name'] for e in probe['events'] if e['kind']=='probe' and e['passed']]
         assert names == ['limb_probe','guard_probe','decode_probe','numerical_probe']
         partial = execute(historical, 'search', state, ['--max-chunks','1'])
@@ -92,8 +103,9 @@ with TemporaryDirectory(prefix='slab-window-') as folder:
             assert execute(reader,'verify',state)['verification_replay_rows'] == 1600
         # Run every box with the issued kernel and compare all returned payloads.
         fresh = state/'independent'
-        all_rows = execute(command,'search',fresh)
+        all_rows = execute(command,'search',fresh,expected_identity=current)
         assert all_rows['new_gpu_raw_rows'] == 1600
+        assert execute(current_operator,'verify',fresh,expected_identity=current)['verification_replay_rows'] == 1600
         assert all_rows['summary']['raw_stream_sha256'] == summary['raw_stream_sha256']
         assert summary['raw_stream_sha256'] == '1cea755d7428cb45f0a8a5aab2ea2c5fa450eec48a53c85d023ca32362edd3c6'
         assert summary['classification_stream_sha256'] == '48221af8551c0c20a9414b34c7d8b508b06945f6e848660a8417713ec10791f8'

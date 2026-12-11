@@ -15,3 +15,5 @@ and module digests outside the saved scientific identity.
 The tests compare the original and issued commands with the published (5,7,11)
 window, including an original checkpoint resumed by the issued program. The
 published report embeds eight complete reflected rows.
+
+New searches use the current Tools fingerprint. Resuming a checkpoint also accepts the original engineering fingerprint from before the CPU inquiry joined the archive.

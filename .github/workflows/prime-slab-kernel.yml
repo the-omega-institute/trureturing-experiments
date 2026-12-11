@@ -42,6 +42,13 @@ jobs:
           path: historical
           sparse-checkout: tools/scripts/agent
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 9a1740e55c7f8d0419d8049aea47a6e05488db38
+          path: current-tools
+          sparse-checkout: tools/scripts/agent
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -56,9 +63,9 @@ jobs:
             Linux) library=target/release/lib_trureturing_prime_slab_kernel.so ;;
             *) exit 2 ;;
           esac
-          python3 package.py "$GITHUB_WORKSPACE/historical/tools/scripts/agent" "$library" "$RUNNER_TEMP/issued"
+          python3 package.py "$GITHUB_WORKSPACE/current-tools/tools/scripts/agent" "$library" "$RUNNER_TEMP/issued"
           python3 -m pip install --only-binary=:all: python-flint==0.8.0
-          python3 -IB tests/compare.py "$RUNNER_TEMP/issued" "$GITHUB_WORKSPACE/historical/tools/scripts/agent" "$GITHUB_WORKSPACE/paper/docs/reports/prime-slab-corner-order-0909.json" "$GITHUB_WORKSPACE/paper/docs/reports/quantized-gh/prime-slab-5711-window-0910.json" portable
+          python3 -IB tests/compare.py "$RUNNER_TEMP/issued" "$GITHUB_WORKSPACE/historical/tools/scripts/agent" "$GITHUB_WORKSPACE/paper/docs/reports/prime-slab-corner-order-0909.json" "$GITHUB_WORKSPACE/paper/docs/reports/quantized-gh/prime-slab-5711-window-0910.json" portable "$GITHUB_WORKSPACE/current-tools/tools/scripts/agent"
       - name: Prove the Metal grid bounds
         if: matrix.platform != 'linux-aarch64'
         working-directory: source/experiments/prime-slab-kernel
