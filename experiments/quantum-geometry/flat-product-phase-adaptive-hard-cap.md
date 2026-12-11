@@ -439,14 +439,15 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
+ 279 & 0\le\epsilon\le 49.21447271\ {\rm ppm},\\
  280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 52.80912573
-ppm, the feasible minimum is either 279 or 280. The recorded stable
+One ppm is \(10^{-6}\) in total variation. Between 49.21447271 and
+52.80912573 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model.
+model. See the [six-score certificate](#uniform-six-score-certificate-through-4921447271-ppm)
+and [selective converse](#selective-full-record-converse-at-5280912573-ppm).
 
 ### A policy with a uniform history-dependent error bound
 
@@ -912,8 +913,8 @@ admissibility. At 47.5300 ppm the arbitrary joint-TV adversary attains the
 rowwise maximizing transfer for this fixed controller. The resulting
 worst-fixture risk lies in
 \([50000001053,50000001332]/10^{12}\). This interval applies to the
-fixed action and terminal decision rules in that recurrence. The selective converse below narrows the open interval for the full-law
-minimum to \((47.529815,52.80912573)\) ppm.
+fixed action and terminal decision rules in that recurrence. The six-score
+certificate below extends the uniform success interval.
 
 Use the full nominal Bellman capture produced by the 278-shot
 command above and the controller capture from the `--r68-279 237649 237650`
@@ -1443,7 +1444,7 @@ requires no additional Bellman input unit or cap change.
 
 The witness is admissible at every larger TV budget. The existing
 280-copy joint-TV policy and nominal 278-copy exclusion therefore
-give minimum 279 on \([0,47.529815]\) ppm and minimum 280 on
+give minimum 279 through the six-score endpoint below and minimum 280 on
 \([52.80912573,104.49]\) ppm for stationary independent local product
 readout, separated local-setting readout with hidden fresh common
 randomness, calibrated separated persistent memory under the
@@ -1479,5 +1480,159 @@ captures run sequentially. Each needs several GiB of working memory.
   done
   python3 -B "$replay/flat-product-phase-selective-witness.py" --captures \
     "$out/52809110.txt" "$out/52809127.txt"
+)
+~~~
+
+## Uniform six-score certificate through 49.21447271 ppm
+
+The fixed 16-fixture experiment admits one deterministic score-adaptive
+279-shot controller, with an independent fair terminal draw at ties,
+whose worst-fixture error is strictly below \(1/20\) at every radius up
+to \(4921447271/100000000000000\) in raw TV. The bound applies to arbitrary
+conditional joint-TV readout and hence to every registered calibrated
+class listed above. Conditioning on the selected setting, true fixture
+and accessible past averages any hidden readout randomness. Every shot
+counts, including idle measurements and stays. The nominal law belongs
+to all four classes, so its 278-copy converse makes the minimum exactly
+279 over this closed interval.
+
+### Six scores and endpoint risks
+
+In fixture order \((x,y,c,z)\) the class is the sign of \(xycz\).
+Use signed scores for \((x,y,xc,yc,c,z)\) with caps
+\((11,11,11,11,3,12)\). The live settings \((4,0),(2,3),(1,2),(0,1),(3,4)\)
+observe respectively the pair \(x,y\) and the four singleton scores in
+order. Score each active rectangle by \(-uv\) from its port signs.
+The shared hits are disjoint. A score stays fixed after reaching its
+cap. At fixed truth, orient the scores by their true edge signs.
+Each active oriented hit has nominal probabilities \(14/125\) for
+agreement and \(6/125\) for disagreement. All other labels stay at the
+current score. The exact Born replay covers 400 fixture-setting rows,
+10,000 fine cells and 512 combinations including capped rectangles.
+
+The action table is fixed before evaluating the TV risk. Construct it
+using a planning law that transfers 37.5 ppm from agreement to
+disagreement per shared rectangle and 50 ppm per singleton. The total
+hit mass on a live score is constant, so the planning posterior
+depends on its signed hit count and stays contribute a common factor.
+The planner floors posterior-predictive hit probabilities to a
+\(2^{30}\) grid, assigns residual mass to stay, and floors the selected
+nonnegative increase in reliability. Ties use the first action in the
+order shared, \(xc\), \(yc\), idle, \(c\), \(z\).
+The action key sorts the magnitude pairs for \((x,xc)\), \((y,yc)\)
+and reduces the first five score signs by the eight fixture flips on
+the nonzero support. The \(z\) score contributes its magnitude. A
+strict pair reversal swaps the two companion actions on return to
+physical coordinates. The final classifier uses the exact planning
+posterior class sign. Orienting by the true signs leaves the action key
+and pair reversal invariant and multiplies both the posterior class
+sign and true class by the same character.
+
+For the fixed action table use the conditional joint-TV Bellman rule
+\(\mathbb E_{\rm nominal}v+t(\max v-\min v)\) at raw radius \(t\).
+The maximizing transfer is attainable on fine labels throughout the
+endpoint calculations because every fine mass is at least \(3/125\)
+and each recipient has room. Induction therefore gives the exact worst
+risk before rounding, even for history-dependent rows. Ceiling on a
+\(10^{12}\) grid adds at most one unit per shot by sup-norm contraction.
+For the balanced-law calculation use the fixed stationary channel in
+which Alice swaps signs on the active pairs and Bob is the identity.
+Agreement loses \(t/k\) and disagreement gains \(t/k\) per active
+rectangle, where \(k\) counts the original rectangles of the setting
+before any score is capped. The same ceiling enclosure applies to
+that fixed-law recurrence.
+
+| Readout model at the stated radius | Radius (ppm) | Fixed-controller risk interval in \(10^{-12}\) units |
+| --- | ---: | ---: |
+| Arbitrary conditional joint TV | 48 | \([49989765122,49989765401]\) |
+| Arbitrary conditional joint TV | 50 | \([50006616700,50006616979]\) |
+| Known stationary balanced product law | 52 | \([49993707870,49993708149]\) |
+
+The lower end at 50 ppm exceeds \(1/20\) for this controller in the
+conditional joint-TV model. The 52 ppm success applies to the single
+balanced channel. The 52.80912573 ppm exclusion above applies to all
+279-shot causal controllers and follows from a separate witness.
+
+### Exact interpolation for the uniform guarantee
+
+Use raw TV units and write \(a=48/10^6\), \(b=50/10^6\). For a fixed
+fixture and any admissible law at an interior radius \(e\), condition
+on the score history and project the fine outcomes to their next
+score. The action is fixed by the score history. Convexity and
+projection preserve the TV bound. Write each projected row as
+\(r+ed\) for its nominal row \(r\), so \(d\) has total mass zero and
+each of its positive and negative parts has mass at most one.
+Use \(d=0\) at histories of zero probability. The rows \(r+td\) for
+\(t\in[a,b]\) preserve the same successor support and have masses at
+least \(m=6/125-b=959/20000\). Distribute the mass of each successor
+over its fine labels by the nominal conditional fractions. The
+lifted row has raw TV equal to the projected TV and is admissible at
+radius \(t\).
+
+Let \(f(t)=\mathbb E_t L\) for the terminal error indicator \(L\),
+including the independent tie draw. At step \(j\) write \(D_j\) for
+\(d\) at the observed successor divided by its probability under
+\(r+td\). The conditional first moment of \(D_j\) given the past is
+zero, and its conditional second moment is at most \(2/m\).
+For \(S_j=\sum_{i\le j} D_i\) and \(T_j=\sum_{i<k\le j}D_iD_k\), the
+increments of \(T_j\) are \(S_{j-1}D_j\). For \(n=279\),
+orthogonality of martingale increments gives
+\[
+ \mathbb E_tT_n=0,\qquad
+ \mathbb E_t T_n^2\le (2/m)^2 n(n-1)/2.
+\]
+Differentiating the finite product of affine transition factors gives
+\(f''(t)=2\mathbb E_t[L T_n]\). By TV-ball inclusion the risk of every
+lifted law on this segment is at most the upper endpoint envelope
+\(B=50006616979/10^{12}<1/2\). As \(u(1-u)\) increases for \(u\) in
+\([0,1/2]\), the variance of \(L\) is at most \(B(1-B)\).
+Cauchy–Schwarz with \(L-\mathbb E_tL\) gives
+\[
+ |f''(t)|^2\le 4B(1-B)(2/m)^2 n(n-1)/2
+ =\frac{1842328450058335853656731579}{143700156250000000000}.
+\]
+The squared bound lies between \(3580^2\) and \(3581^2\), giving
+the integer curvature bound \(K=3581\).
+With \(A=49989765401/10^{12}\) and \(w=(e-a)/(b-a)\), the chord bound is
+\[
+ f(e) \le (1-w)A+wB+\frac K2(e-a)(b-e).
+\]
+It holds for every chosen interior law and hence for the worst risk.
+The original R103 certificate used \(\operatorname{Var}(L)\le1/4\)
+and \(K=8220\) at 49.2142 ppm, with exact margin
+\(211424351/2500000000000000000\) below \(1/20\).
+At 49.21447271 ppm, the \(K=3581\) chord gives the strict margin
+\(1193473017186221/20000000000000000000000000000\). Its next grid point
+49.21447272 ppm has a negative chord margin for this \(K\).
+Radius nesting gives the uniform guarantee at every smaller budget.
+Together with the selective exclusion, this leaves
+\((49.21447271,52.80912573)\) ppm as the open interval for the minimax
+transition in each class.
+
+### Replay
+
+Run the source-bound endpoint capture and exact row and interpolation
+audits from the repository root. The selective witness entry point
+above checks the lower bound separately.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-observable-audit.py
+~~~
+
+To regenerate the endpoint capture, use C++17 and 64-bit OpenSSL.
+The native recurrence visits 1,610,947 planning states and 48,972,175
+oriented states. It requires about 1.5 GiB of working memory and
+writes a small executable and capture.
+
+~~~sh
+(
+  set -eu
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  g++ -O3 -std=c++17 -Wall -Wextra -Werror -ffp-contract=off \
+    "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
+  "$out/phase-policy" 11 11 3 12 50000 75000 48000 50000 b52000 > "$out/endpoints.txt"
+  python3 -B "$replay/flat-product-phase-observable-audit.py" --capture "$out/endpoints.txt"
 )
 ~~~
