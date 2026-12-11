@@ -35,13 +35,18 @@ jobs:
           path: experiment
           sparse-checkout: docs/reports/prime-slab-q23-q29-q31-20260914
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
       - name: Compare all retained prime slab boxes and exact node keys
         working-directory: source/experiments/prime-slab-box
         run: |
           cargo fmt --check
           cargo test --locked
           cargo build --release --locked
-          python3 -B tests/archive.py "$GITHUB_WORKSPACE/experiment/docs/reports/prime-slab-q23-q29-q31-20260914" target/release/trureturing-prime-slab-box
+          if [[ "$RUNNER_OS" == "macOS" ]]; then lib=lib_trureturing_prime_slab_box.dylib; else lib=lib_trureturing_prime_slab_box.so; fi
+          cp "target/release/$lib" target/release/_trureturing_prime_slab_box.abi3.so
+          python3 -B tests/archive.py "$GITHUB_WORKSPACE/experiment/docs/reports/prime-slab-q23-q29-q31-20260914" target/release/trureturing-prime-slab-box target/release/_trureturing_prime_slab_box.abi3.so
       - name: Verify the strict cutoff and reflection mask
         if: matrix.platform != 'linux-aarch64'
         working-directory: source/experiments/prime-slab-box
@@ -63,7 +68,7 @@ jobs:
           "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
       - name: Package the tested binary
         working-directory: source/experiments/prime-slab-box
-        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-box-${{ matrix.platform }}.tar.gz" -C target/release trureturing-prime-slab-box
+        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-box-${{ matrix.platform }}.tar.gz" -C target/release trureturing-prime-slab-box _trureturing_prime_slab_box.abi3.so
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: trureturing-prime-slab-box-${{ matrix.platform }}

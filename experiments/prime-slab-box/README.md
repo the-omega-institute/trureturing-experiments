@@ -4,4 +4,6 @@ The CPU driver enumerates the sorted corners and 25 guarded slots of each origin
 
 The executable reads standard input, writes results to standard output, and returns exit 2 on invalid input. Each complete line is flushed before the process reads the next request, so the operator can check its budget before submitting more work. The `--protocol` query reports `request-response-v1`. The caller owns tier evaluation, SQLite registration and the search budget.
 
+The release also includes a Python stable ABI module with `box_json(pairs)`. The original foreground driver can select this module and execute its exact box calculation in process. The standalone binary and Python entry call the same Rust implementation.
+
 The packaged comparison rebuilds all 12,288 boxes, tests full output against the original executed source, matches every box and each of the 85,819 generated node identities to the retained dataset, and verifies the three original shard hashes and durations. Verus checks the strict 5040 cutoff and the five-bit reflection guard. [Retained experiment](https://github.com/the-omega-institute/trureturing-experiments/blob/548946cde1534c491e52e016f9eda9adadea7ae9/docs/reports/prime-slab-q23-q29-q31-20260914/README.md) · [Original scheduler](https://github.com/the-omega-institute/trureturing/pull/7966)

@@ -12,7 +12,11 @@ import runpy
 import subprocess
 import sys
 
-dataset, executable = [Path(value).resolve() for value in sys.argv[1:]]
+dataset, executable, extension = [Path(value).resolve() for value in sys.argv[1:]]
+import importlib.util
+spec=importlib.util.spec_from_file_location('_trureturing_prime_slab_box',extension)
+module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
 meta=json.loads((dataset/'experiment.json').read_bytes())
 cpu_script=dataset/'producer-sources/aeb0733a1e38239cdf54a0ef9e1e2e5e88eb195e74c0c63135748be4b1ce165f.py'
 assert sha256(cpu_script.read_bytes()).hexdigest()==cpu_script.stem
@@ -49,7 +53,7 @@ def replay(shard):
         for pairs,line in zip(coordinates,lines,strict=True):
             got=json.loads(line)
             expected=source['make_box'](pairs)
-            assert got==expected, pairs
+            assert got==expected==json.loads(module.box_json(pairs)), pairs
             candidates[tuple(tuple(x) for x in pairs)]=digest(source['dumps'](got).encode())
     with lzma.LZMAFile(io.BytesIO(packed)) as stream:
         header=stream.readline()
