@@ -2028,6 +2028,67 @@ projected reserve disabled, and at \(1/10495\) with it enabled. The
 optimum remains open. Compactness and radial scaling give the same
 attained minimum at exact purity as at or above the purity floor.
 
+### Joint wing deficit and Bob marginal reserve
+
+For the same fixed-mask real PPT model and purity floor \(49/625\),
+the attained projective half-width satisfies
+\[
+ \frac1{10482}<m_*\le w_R<\frac{3542530827976824139109}{10^{24}}.
+\]
+The exact gain over \(1/10496\) is \(7/55009536\). In the normalized
+POVM, the excluded wide and narrow half-widths are \(1/167712\) and
+\(1/335424\) about center \(1/400\). Use \(M=25/10482\) and recompute
+the preceding frame, spectral, rectangle and wing bounds at this width.
+
+With the preceding notation, \(y=2z-L_T\ge0\) is the wing deficit.
+Combining \(2k^2+j+g_2\le 2-y/z\) with
+\(g_2\ge p-\gamma\) and \(\gamma\le e-j\) gives
+\[
+ k^2+j\le (2-p+e-y/z)/2 .
+\]
+In a cell with current \(L\le U\), use
+\[
+ R_-=z[4(1-u)+e_-]\le L_R,\qquad
+ y_-=\max(0,2z-U+\alpha R_-)\le y,\qquad
+ K_*=(2-p_-+e_+-y_-/z)/2 .
+\]
+If \(K_*<k_-^2\), the cell violates the wing trace. Otherwise
+\(0\le j\le J=\min(e_+,2u,K_*-k_-^2)\).
+The Schur reserve still evaluates its combined nonincreasing expression
+in \(L_R\) at \(R_+\).
+
+Let \(S=\operatorname{tr}[P_{U_0}\operatorname{tr}_A G_c]\). The
+\(B+\alpha XP_RX\) terms and the centering give the inherited floor
+\(2q\), where \(q=2\alpha[1+z(1-u)]-(n+U)/5>0\).
+The compression of \(XP_TX\) to \(W_R\subset\mathbb R^5\otimes U_0\)
+contributes \(zj\) to \(S\). Its other contributions are nonnegative,
+so \(S\ge2q+zj\). The Bob marginal is traceless and is preserved by
+even projection. Cauchy–Schwarz on the blocks of dimensions two and
+three gives the squared norm floor \(S^2/2+S^2/3\). Multiplication by
+\(3/20\) gives \(S^2/8\), at least \(q^2/2+qzj/2\). The first term
+is the weighted Bob floor already used above.
+
+Add the increment \(qzj/2\) to the coupled odd-norm bound for the same
+\(j\). With the preceding \(a_*\), \(\kappa=7/10\) and
+\(b=a_*/\kappa-1>0\), Young's inequality and \(k^2\le K_*-j\) give the
+joint reserve
+\[
+ z^2\big[(a_*^2-k_-^2)e_-+k_-^2p_- -j_*(c-bj_*)\big],\qquad
+ c=a_*\kappa+bK_*-k_-^2-\frac{q}{2z},\qquad
+ j_*=\min(J,\max(0,c/(2b))) .
+\]
+The replay uses the maximum of this joint reserve and the preceding
+projected parity reserve. It adds the inherited marginal floor outside
+that maximum, counting the increment once.
+
+The exact rational cover uses the same \(10^{-12}\) root grid, 12 trace
+updates per cell, and depth budget 30. It closes 453 leaves at depth 27
+with 12 wing-trace cuts and 441 strict moment cuts. All 441 moment cuts
+use the joint reserve, and the least positive moment margin is in
+\([17533,17534)/10^{12}\). Exclusion of the closed box gives the strict
+bound, and the same compactness and radial scaling argument applies at
+exact purity.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
@@ -2201,6 +2262,32 @@ and signs \((-1,-1)\). Its projector probability is \(1/25-w_R/2\).
 The replay also checks \(\|A_R-W\|_F<10^{-6}\), so the local lower bound
 above applies to the same ball in which this witness improves the upper
 bound.
+
+### R107 tangent PPT upper fixture
+
+The R107 fixture stores the centered matrix \(A_T\) in the same zero-based
+cell order \(5i+j\), with Alice first and Bob second. The density is
+\(\rho_T=(I+A_T)/25\). The stored entries already include the rational
+Cayley rotation on Alice's \((3,4)\) plane, with parameter
+\(9/(5\cdot10^{21})\). The replay evaluates the original traded mask in
+the fixed product basis. [Exact R107 upper triangle](replay/flat-product-four-port-tangent-ppt.json)
+
+The same shifted Schur checks prove that \(I+A_T\) and \(I+A_T^\Gamma\)
+strictly dominate \(I/10^{18}\), where \(\Gamma\) transposes Bob's indices.
+The replay checks trace one, purity \(49/625\), all 400 rational
+probabilities, and unit total probability after POVM normalization.
+The unique binding port remains narrow with Alice pair \((1,4)\), Bob
+pair \((0,4)\), and signs \((-1,-1)\).
+
+The width \(w_T=w(A_T)\) satisfies
+\[
+ \frac{354253082797682395182416}{10^{26}}<w_T<
+ \frac{354253082797682395182417}{10^{26}}<w_R,\qquad
+ \frac{18728422}{10^{26}}<w_R-w_T<\frac{18728423}{10^{26}}.
+\]
+Thus \(m_*\le w_T\). The wide normalized POVM cap is
+\(354253082797682395182417/(16\cdot10^{26})\), and the narrow cap is half
+that value.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
