@@ -470,3 +470,19 @@ the inherited collision and completion premises at the inclusive threshold
 The ordered transfer removes six leaves from the parent127 residual. The
 partition still has 211,691 leaves, with 177,437 excluded and 34,254 residual.
 Its first residual tag is `(147, "")`. The global inclusive threshold remains open.
+
+### R137 upper Rayleigh bound on tag 542
+
+Use `--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542`
+with the pinned core and overlay inputs. The checker reproduces the directed
+Rayleigh bound and its rational quadratic cross-check on 4,096 closed bands.
+The smallest directed trace margin lies in `[610692927,610692928]/10^12`
+at zero-based band `(0,63)`. See the [tag 542 proof](replay/flat-product-five-by-five-19003/upper-rayleigh-tag542-proof.md).
+
+The portable replay moves just tag `(542, "")`, at R115 parent 112 and R116
+address `110100`. It has 177,438 excluded and 34,253 residual leaves out of
+211,691, with first residual tag `(147, "")`. In the ledger that also includes
+the ten separately certified exclusions from R129 and parent 118, closing tag
+542 changes the counts from 177,447 excluded and 34,244 residual to 177,448
+excluded and 34,243 residual, with first residual tag `(557, "")`.
+The global inclusive threshold remains open.

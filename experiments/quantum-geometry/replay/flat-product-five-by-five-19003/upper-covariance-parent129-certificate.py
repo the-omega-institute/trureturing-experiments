@@ -27,8 +27,8 @@ def upper_sqrt(x):
 def bracket(x):
     return [(x*SCALE).__floor__(), (x*SCALE).__ceil__()]
 
-def coordinates():
-    sl, sh, tl, th, rl, rh = (Q(v, GRID) for v in PARENT)
+def coordinates(box=PARENT):
+    sl, sh, tl, th, rl, rh = (Q(v, GRID) for v in box)
     dl, dh = 1-th, 1-tl
     assert 0<sl<sh and 0<tl<th<rl<rh<min(dl,Q(1,2))
     r_guard = lower_sqrt(dl/rh)+lower_sqrt(tl/(1-rl))
@@ -53,7 +53,9 @@ def coordinates():
     bt_lo,bt_hi = lower_sqrt(tl*dh),upper_sqrt(th*dl)
     delta_hi = upper_sqrt(rh*(1-rh))-bt_lo
     assert delta_hi>=0
-    return locals()
+    out = locals().copy()
+    del out['box']
+    return out
 
 def geometry(c, Dhi, flo, fhi):
     R = (1-flo)*c['eps_hi']
