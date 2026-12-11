@@ -1065,11 +1065,12 @@ This improves the sufficient retention from
 \(40.71885\%\), to approximately \(40.55066\%\). The uniform threshold
 satisfies
 \[
- r_{\rm joint}\le r_{\rm unif}<U_{\rm joint}.
+ r_{\rm joint}<r_{\rm tilt}\le r_{\rm unif}<U_{\rm joint}.
 \]
 The calibrated instrument from #2865 below attains \(99/100\) at
 \(3863/10000<r_{\rm joint}<3864/10000\), improving the lower
-obstruction \(r_{\rm new}\) above.
+obstruction \(r_{\rm new}\) above. The unrestricted witness below attains
+the stronger lower obstruction \(r_{\rm tilt}\).
 
 #### Joint reference certificate
 
@@ -1277,6 +1278,62 @@ Failure-first thinning violates the strict floor at every
 \(0<r<r_{\rm joint}\), including \(193/500\), which lies above
 \(r_{\rm new}\).
 
+#### Unrestricted witness with a tilted analyzer
+
+Start with the preceding witness and put \(d_+=1\),
+\(d_-=1-10^{-12}\). Multiply the second supported square-root
+eigenvalue by \(d_s\), so its effect eigenvalue is \(2d_s^2/9\).
+Let \(U\) act on the ordered pair \(q_0,(1+i)e_3\) by
+\(\left(\begin{smallmatrix}c&-h\\h&c\end{smallmatrix}\right)\) with
+\((c,h)=(c(10^{-6}),h(10^{-6}))\), and act as the identity on its
+orthogonal complement. These equal-length orthogonal vectors lie in
+both reference kernels. Conjugate both scaled effects by \(U\).
+The common first line and the bound \(4I/9\) on the second blocks
+give the paired effect budget before conjugation. Rank two persists
+since \(d_s>0\), and the replay checks positive Schur pivots in both
+\(\delta I\pm(F_s-E_s)\) after the change. The traces differ, ruling
+out cross-sign reflection. Both \((0,3)\) entries are nonzero, ruling
+out commutation with \(\operatorname{diag}(1,1,-1,-1,-1)\).
+
+For the Alice decoder, \(U\) fixes the nominal support and transports
+the reset labels by a unitary \(L_s\) with \(V_sU=(I\otimes L_s)V_s\).
+If \(V'_s\) is the preceding calibrated decoder, use
+\((I\otimes L_s)V'_sU^\dagger\) on the rotated actual support.
+Its distance from \(V_s\) there equals the preceding aligned distance.
+The label unitary disappears when tracing out the environment, so the
+replay applies \(U\) to the scaled Alice adjoint columns. Use the
+preceding matched Bob maps.
+
+Write \(\psi_\pm=(|01\rangle\pm|10\rangle)/\sqrt2\), set
+\(v=-43/10^8\), \(z=c(v)\psi_-+h(v)\psi_+\), and take the common analyzer
+\(M=\ell P_z\) with \(\ell=1-\eta+h(v)^2/\eta\). The replay checks
+\(0<\ell\le1\) and \(\ell h(v)^2\le\eta(\ell-1+\eta)\). On the Bell
+plane the trace and determinant of \(M-P_-\) are \(\ell-1\) and
+\(-\ell h(v)^2\). The two inequalities give \(-\eta I\preceq M-P_-\preceq
+\eta I\), with zero difference off the plane.
+
+Compute each sign's accepting mass \(p_s\) and its pass mass \(m_s\)
+by signed products and independently by the branch Gram. Write
+\(n_s=p_s-m_s\), \(p=\sum_s p_s\), \(m=\sum_s m_s\), and \(n=\sum_s n_s\).
+Complete \(M,I-M\) on every herald. After this readout keep every
+failure and keep each pass with probability \(\alpha=99n/m\).
+The four cells on sign \(s\), conditional on \(H\), are
+\((\alpha m_s,(1-\alpha)m_s,n_s,0)/p\). Their outcome marginals are
+\(m_s/p,n_s/p\), using the pooled denominator even though \(p_+\ne p_-\).
+Off \(H\), Alice abort and matched Bob reject have masses
+\(1-\sum_s\operatorname{tr}F_s/5\) and \(\operatorname{tr}F_s/5-p_s\),
+respectively.
+
+The replay gives \(r_{\rm tilt}=100n/p\) exactly, with
+\[
+ r_{\rm joint}<\frac{96593}{250000}<r_{\rm tilt}
+ <\frac{386373}{10^6},\qquad r_{\rm tilt}-r_{\rm joint}>\frac{7}{10^7}.
+\]
+The retained pass fraction is \(99/100\) at \(r_{\rm tilt}\) and falls
+strictly below \(99/100\) at \(96593/250000\) under failure-first
+thinning. The scalar maxima of the unrestricted and diagonal classes
+remain open.
+
 #### Diagonal submodels
 
 Suppose both effects commute with \(J=\operatorname{diag}(1,1,-1,-1,-1)\).
@@ -1373,4 +1430,6 @@ with its fixed-law equality flag.
 The joint bound checks the positive eleven-by-eleven full certificate and
 six-by-six family-diagonal certificate for each sign, the outward rational
 calibration bounds, and the complete observable witness with its
-post-analyzer flag and equality point.
+post-analyzer flag and equality point. The unrestricted witness check verifies the
+tilted analyzer, both effect displacements, and the strict improvement
+with the full sign-resolved law.
