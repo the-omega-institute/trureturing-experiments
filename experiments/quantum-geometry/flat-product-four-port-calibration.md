@@ -2155,6 +2155,116 @@ depth 31 and depth budget 32. The least positive moment margin is in
 argument give the strict lower bound, and radial scaling gives the same
 attained minimum at exact purity. Its exact value remains open.
 
+### Bob-frame trace metrics and the strict width \(1/10420\)
+
+Let \(m_*\) be the minimum wide projective half-width for one real
+symmetric trace-one state \(\rho\) on \(\mathbb R^5\otimes\mathbb R^5\)
+with \(\rho,\rho^\Gamma\succeq0\) and purity at least \(49/625\), where
+\(\Gamma\) is Bob partial transpose. The same state supplies all 400
+unconditional projector readings onto
+\((e_i+s e_k)\otimes(e_j+t e_l)/2\), with \(i<k,\ j<l,\ s,t\in\{-1,1\}\).
+The registered mask has 48 wide and 352 narrow ports, with closed
+half-widths \(m\) and \(m/2\) about \(1/25\).
+Its SHA-256 is
+`0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30`.
+For this model the bracket is
+\[
+ \frac1{10420}<m_*\le w_c<\frac{354253082797682393226864981551}{10^{32}},
+\]
+where \(w_c\) is the R110 witness below. The strict lower endpoint
+improves by \(3/21746540\). The normalized effects \(Q_\alpha/16\) give
+excluded half-widths \(1/166720\) and \(1/333440\) about \(1/400\).
+
+Use \(25\rho=I+V+X\) as above with \(M=25/10420\), and retain the Bob
+frame in the contracted Frobenius term. Let \(S=S_A\otimes S_B\) be the
+product frame on the even space, \(K=I\otimes S_B\), and
+\[
+ E_0=\langle V,SV\rangle,\qquad F_0=\|V\|_F^2,\qquad
+ F_B=\langle V,KV\rangle.
+\]
+In each Bob contraction the Alice diagonal \(r\) satisfies
+\(r_i+r_k=p_{ik}+q_{ik}\), and its off-diagonal entries are
+\((p_{ik}-q_{ik})/2\). Its squared Frobenius norm is
+\(\sum_i r_i^2+\tfrac12\sum_{i<k}(p_{ik}-q_{ik})^2\).
+Summing these squares over Bob's 20 projectors gives exactly \(F_B\).
+The 162-basis weighted and mixed enumerations therefore give
+\[
+ 7E_0+3F_B\le1266M^2,\qquad E_0+2F_B\le371M^2 .
+\]
+On the closed strip \(a\le F_0/M^2\le b\), keep the preceding caps
+\(F=bM^2,\ E=M^2\min(129,371-2a)\) and the weighted Schmidt slope with
+\(C_a=\min(1266,2597-11a)/10\).
+
+Use \(J_\lambda=S+\lambda(K-I)\). The two inequalities for \(F_B\)
+give the strip energy caps
+\[
+ \langle V,J_{3/7}V\rangle\le M^2(1266-3a)/7,\qquad
+ \langle V,J_2 V\rangle\le M^2(371-2a).
+\]
+For \(J_0=S\) the cap is \(E\). The local frame eigenvalues on the
+symmetric off-diagonal, traceless diagonal, and scalar sectors are
+\(1,3/2,4\), respectively. Thus every eigenvalue of \(J_\lambda\)
+is at least one. The two scalar-factor sectors have eigenvalues at least
+\(4+3\lambda\) for physical Bob-scalar and at least \(4\) for
+physical Alice-scalar. For traceless symmetric \(D\), the squared norms
+of its two scalar-factor projections are the corresponding squared
+partial-trace norms divided by five. Consequently the even part \(D_e\)
+satisfies
+\[
+ \langle D_e,J_\lambda^{-1}D_e\rangle
+ \le \|D_e\|_F^2
+ -\frac3{20}\big(\|\operatorname{tr}_A D\|_F^2+\|\operatorname{tr}_B D\|_F^2\big)
+ -c_\lambda\|\operatorname{tr}_B D\|_F^2,\qquad
+ c_\lambda=\tfrac15\!\left(\tfrac14-\tfrac1{4+3\lambda}\right).
+\]
+Here \(c_{3/7}=9/740\) and \(c_2=3/100\). Cauchy–Schwarz pairs each
+dual bound with its own energy cap for the same \(V\).
+
+For \(D=B-nI/25\) with \(B=(13/5)P_R+P_T\), the two marginal spectra
+of \(B\) given above determine the centered squared norms. Use their
+smaller value for the extra physical \(\operatorname{tr}_B\) coefficient
+to cover either stronger-wing orientation. Take the minimum of the
+three upper bounds on \(t=\operatorname{tr}[B(I+V)]\).
+For \(D=G-(n+L)I/25\), \(G=B+XBX\), and \(L\le U\), each physical
+marginal has two diagonals at least \(q=2\alpha[1+z(1-u)]-(n+U)/5>0\)
+by the rectangle estimate. Tracelessness gives a squared marginal
+floor \(10q^2/3\) for either orientation. For each metric, subtract
+its extra \(c_\lambda(10q^2/3)\) from the inherited dual norm cap, then
+multiply by that metric's energy cap. The inherited joint reserve
+already includes the Bob marginal increment at coefficient \(3/20\).
+The extra coefficient is charged once. The trace test and its outward
+root update use the minimum of these three squared response caps.
+
+The same-state projected wing deficit uses \(R_-\). The combined
+nonincreasing Schur expression uses \(R_+\). The checker recalculates
+the rectangle, wing, monotonicity and projected parity guards in each
+strip and uses strict squared comparisons with \(L_->T_+\) and positive
+left-hand side. Both midpoint children include their shared boundary.
+The root \([h,d]\times[0,1]\) includes the edge \(\delta=h\), where
+every \(v\) describes zero leakage. The exact sum of closed leaf areas
+is \(d-h\) in each strip.
+
+| Closed strip for \(F_0/M^2\) | Leaves | Depth |
+| --- | ---: | ---: |
+| \([0,115]\) | 43 | 13 |
+| \([115,118]\) | 62 | 15 |
+| \([118,120]\) | 83 | 17 |
+| \([120,121]\) | 55 | 15 |
+| \([121,243/2]\) | 48 | 13 |
+| \([243/2,122]\) | 48 | 13 |
+| \([122,123]\) | 49 | 13 |
+
+The 388 leaves at maximum depth 17 consist of 81 wing-trace cuts and
+307 strict moment cuts. The least positive moment margin is in
+\([3235668,3235669)/10^{12}\). Every cell closes, so the closed width
+box at \(1/10420\) is excluded. Compactness and continuity make the
+lower bound strict for the attained minimum. Radial mixing with
+\(I/25\) gives the same minimum at exact purity.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10420
+~~~
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
