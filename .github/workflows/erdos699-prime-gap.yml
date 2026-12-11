@@ -1,0 +1,70 @@
+name: Erdos 699 prime-gap certificate
+on:
+  pull_request:
+    paths:
+      - 'experiments/erdos699-prime-gap/**'
+      - '.github/workflows/erdos699-prime-gap.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/erdos699-prime-gap/**'
+      - '.github/workflows/erdos699-prime-gap.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/erdos699-prime-gap
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing
+          ref: aaee94f1ea40514f03cea32d2b0ba18501f832c9
+          path: certificates
+          sparse-checkout: tools/scripts/agent/openproblem
+          persist-credentials: false
+      - name: Build and reproduce the published prime-gap certificate
+        working-directory: source/experiments/erdos699-prime-gap
+        run: |
+          cargo fmt --check
+          cargo build --release --locked
+          python3 tests/reproduce.py "$GITHUB_WORKSPACE/certificates/tools/scripts/agent/openproblem/erdos699-prime-gap-sieve.txt" target/release/trureturing-erdos699-prime-gap
+      - name: Verify segment bounds and record-gap selection
+        if: matrix.platform != 'linux-aarch64'
+        working-directory: source/experiments/erdos699-prime-gap
+        shell: bash
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            archive=verus-0.2026.04.24.f8e1704-x86-linux.zip
+            digest=36b3268ed3a70d948d0d7cb59a5397c54c52e519fc4a644311dadec02d240ce9
+            verifier=verus-x86-linux/verus
+          else
+            archive=verus-0.2026.04.24.f8e1704-arm64-macos.zip
+            digest=023e0a6e67bb9927f43a8757ebdec318b50cbfe1fec4a1c320c53d5fd71008e7
+            verifier=verus-arm64-macos/verus
+          fi
+          curl --fail --location --retry 3 "https://github.com/verus-lang/verus/releases/download/release/0.2026.04.24.f8e1704/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "$digest  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
+      - name: Package the tested binary
+        working-directory: source/experiments/erdos699-prime-gap
+        run: tar -czf "$RUNNER_TEMP/trureturing-erdos699-prime-gap-${{ matrix.platform }}.tar.gz" -C target/release trureturing-erdos699-prime-gap
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-erdos699-prime-gap-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-erdos699-prime-gap-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
