@@ -500,3 +500,19 @@ address `100100`. It has 177,439 excluded and 34,252 residual leaves out of
 211,691, with first residual tag `(147, "")`. The ledger including the ten
 separately certified exclusions has 177,449 excluded and 34,242 residual leaves,
 with first residual tag `(558, "")`. The global inclusive threshold remains open.
+
+
+### R141 upper Rayleigh bound on tag 558
+
+Use `--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542-plus-tag557-plus-ten-cells-plus-tag558` with the pinned core and overlay inputs. The [tag 558 proof](replay/flat-product-five-by-five-19003/upper-rayleigh-tag558-proof.md)
+covers the entire original closed leaf at R115 parent 137 and R116 address
+`100100`. The minimum directed trace margin lies in
+`[1672730356,1672730357]/10^12`. The minimum quadratic margin lies in
+`[515285,515286]/10^12`. Both occur at zero-based band `(0,63)` of the
+4,096 closed bands.
+
+Run this mode after the ten-cell exclusion stage. The native input starts
+at tag (558, "") and has 177,449 exclusions and 34,242 residuals.
+Transferring tag 558 gives 177,450 exclusions and 34,241 residuals
+out of 211,691 leaves. The next residual is tag (559, "").
+The inclusive global threshold remains open.
