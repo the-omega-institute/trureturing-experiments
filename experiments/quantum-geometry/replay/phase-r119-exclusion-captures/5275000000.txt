@@ -1,0 +1,9 @@
+selective=1 high=22394725000000,22394725000000,22389450000000 denominator=400000000000000 grid=281474976710656 caps=17,17,17,17,17,22 states=104472312 impossible_geometry_states=721
+two_shot=1 last_z=1 improvement_count=5837105
+h=50 root_floor=64090983130423 risk_grid_numerator_ceiling=217383993580233 root_hex=0x1.d252c24329bdfp-3
+h=100 root_floor=135235551894869 risk_grid_numerator_ceiling=146239424815787 root_hex=0x1.ebfbec207555bp-2
+h=150 root_floor=186993774683791 risk_grid_numerator_ceiling=94481202026865 root_hex=0x1.5423c307cd1e8p-1
+h=200 root_floor=221790366850361 risk_grid_numerator_ceiling=59684609860295 root_hex=0x1.936f300fba737p-1
+h=250 root_floor=244275315195451 risk_grid_numerator_ceiling=37199661515205 root_hex=0x1.bc558ec77c77p-1
+h=278 root_floor=253054349075975 risk_grid_numerator_ceiling=28420627634681 root_hex=0x1.cc4d9d2bcc0ep-1
+h=279 root_floor=253327650020872 risk_grid_numerator_ceiling=28147326689784 root_hex=0x1.cccce12ebc11ap-1
