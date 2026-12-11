@@ -1,0 +1,3 @@
+# Historical foreground flight limits
+
+This distribution exports the two original methods from the mathematical CPU experiment through the same module protocol as the independently issued Rust implementation. The packaging tests authenticate the exact method bytes against both original source revisions and replay the archived pilot and window costs. The injected callbacks supply the clock and disk checks used by the original driver. The restored caller still supplies its own SQLite store, pending signal and finite deadline. [Original methods](https://github.com/the-omega-institute/trureturing/pull/7966) · [Current Rust implementation](https://github.com/the-omega-institute/trureturing-experiments/pull/3264)

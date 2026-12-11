@@ -1,0 +1,80 @@
+name: Historical prime slab flight limits
+on:
+  pull_request:
+    paths:
+      - 'experiments/prime-slab-flight-historical/**'
+      - '.github/workflows/prime-slab-flight-historical.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/prime-slab-flight-historical/**'
+      - '.github/workflows/prime-slab-flight-historical.yml'
+permissions:
+  contents: read
+jobs:
+  grid:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/prime-slab-flight-historical
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing
+          ref: b093aa9f17b5223cd9c6c420ab7deb2791ca658a
+          path: engineering
+          sparse-checkout: tools/scripts/agent
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 9a1740e55c7f8d0419d8049aea47a6e05488db38
+          path: active
+          sparse-checkout: tools/scripts/agent
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-experiments
+          ref: 548946cde1534c491e52e016f9eda9adadea7ae9
+          path: experiment
+          sparse-checkout: docs/reports/prime-slab-q23-q29-q31-20260914/experiment.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compare observed budgets and stop order with both historical operators
+        working-directory: source/experiments/prime-slab-flight-historical
+        shell: bash
+        run: |
+          cargo fmt --check
+          cargo build --release --locked
+          case "$RUNNER_OS" in
+            macOS) library=target/release/lib_trureturing_prime_slab_flight.dylib ;;
+            Linux) library=target/release/lib_trureturing_prime_slab_flight.so ;;
+            *) exit 2 ;;
+          esac
+          cp "$library" target/release/_trureturing_prime_slab_flight.abi3.so
+          for source in engineering active; do
+            python3 -IB tests/author.py target/release/_trureturing_prime_slab_flight.abi3.so "$GITHUB_WORKSPACE/$source/tools/scripts/agent/prime_slab_cpu.py" "$GITHUB_WORKSPACE/experiment/docs/reports/prime-slab-q23-q29-q31-20260914/experiment.json"
+          done
+      - name: Package the tested binary
+        working-directory: source/experiments/prime-slab-flight-historical
+        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-flight-${{ matrix.platform }}.tar.gz" -C target/release _trureturing_prime_slab_flight.abi3.so
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-prime-slab-flight-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-prime-slab-flight-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
