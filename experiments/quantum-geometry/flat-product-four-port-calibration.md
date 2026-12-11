@@ -3519,6 +3519,204 @@ python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibrat
 ~~~
 
 
+### Product-overlap reserve and the strict width \(1/10316\)
+
+In the same real trace-one \(5\otimes5\) PPT model, at purity at least
+\(49/625\) and at exact purity \(49/625\), the attained minimum obeys
+\[
+ \frac1{10316}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}}.
+\]
+The increase over \(1/10317\) is \(1/106430172\). The 48 wide and 352
+narrow ports have excluded closed projective half-widths
+\(1/10316,1/20632\) about \(1/25\). The corresponding normalized POVM
+half-widths are \(1/165056,1/330112\) about \(1/400\).
+
+Recompute the geometry and trace budgets at \(M=25/10316\) using the
+frame caps and physical moment inequalities from the preceding cover.
+Use all 58 closed strips with endpoints \(0,108,i/4\)
+for \(436\le i\le492\) on the \(F_0/M^2\) axis. Each strip retains the
+closed domain \([h,d]\times[0,1]\) for \((\delta,v)\), with
+\(w=v\sqrt{2(\delta-h)/g}\). The root grid is \(10^{-12}\). Use the same
+three fixed supporting slope pairs and at most twelve trace feedback
+steps per cell.
+
+#### Simultaneous product bound
+
+Use the preceding definitions of \(Y,R,N,W_R,T,T',N_\lambda,e,j\),
+and \(g_2\). Write \(K\) for the physical \(T\)-to-\(T'\) isometry
+coefficient, \(k\) for its cell lower bound, and
+\(\gamma=\|P_{N_\lambda}Y|_R\|_F^2\). For each strip put
+\[
+ \bar w=\operatorname{up}\sqrt{2(d-h)/g},\qquad
+ G=\frac{k_0(k_0-\bar w)}{\bar w(k_0+\bar w)} .
+\]
+When \(0<\bar w<k_0\) and \(G>1\), the inherited signed wing bound
+gives \(K\ge A(\delta)-w+G\gamma/(4k_0)\), where
+\(A(\delta)=(\sqrt{1-\delta}+\sqrt{1-6d+5\delta})/2\).
+Indeed, the loss term uses
+\[
+ w-\sqrt{w^2-\gamma/2}=\frac{\gamma}{2(w+\sqrt{w^2-\gamma/2})}
+\]
+for \(w>0\), with \(\gamma=0\) when \(w=0\). The rounded derivative
+guard gives \(A(\delta)-w\ge k_0\), and the cell bound also gives
+\(A(\delta)-w\ge k\). Squaring gives \(2K^2\ge2k^2+G\gamma\).
+
+The \(T',W_R,N_\lambda\) outputs are orthogonal, so
+\(2K^2+j+g_2\le L_T/z\le2-y_{\rm lo}/z\). The product-vector estimate
+from the preceding section gives \(g_2\ge p_- -\gamma\) because
+\(0\le\gamma_0\le\gamma\). Consequently
+\[
+ j+(G-1)\gamma\le H=2-p_- -2k^2-y_{\rm lo}/z.
+\]
+A negative \(H\) excludes the cell. Otherwise the bounds are
+\[
+ 0\le\gamma\le\Gamma=\min(e_+,H/(G-1)),\quad
+ 0\le j\le\min(J,H),\quad
+ K^2-k^2\le (H+\Gamma-j)/2,
+\]
+where \(J\) is the inherited leakage cap. When \(\Gamma<p_-\),
+both factors in the simultaneous product bound are nonnegative.
+\[
+ K^2g_2\ge (k^2+G\gamma/2)(p_- -\gamma)
+ \ge P=\min\{k^2p_-,(k^2+G\Gamma/2)(p_- -\Gamma)\}.
+\]
+The quadratic is concave, with slack \(G\gamma(\Gamma-\gamma)/2\)
+above its endpoint chord.
+
+Put \(a_*=\alpha\,\operatorname{down}\sqrt{1-u}\) for the upper cell
+endpoint \(u\) and \(\alpha=13/5\). The inherited guard
+\(a_*\ge\operatorname{up}\sqrt{1-\ell}\ge K\), for lower endpoint \(\ell\),
+permits replacing \(\alpha\sqrt{1-\delta}\) by \(a_*\) in the
+disjoint parity squares. When \(a_*>k\), let \(t=a_*/k-1\).
+The tangent bound
+\[
+ 2a_*K-K^2\le 2a_*k-k^2+t(K^2-k^2)
+\]
+has slack \((a_*/k)(K-k)^2\). With the simultaneous product bound and
+\(e\ge e_-\), the projected parity floor is
+\[
+ z^2\left[
+ a_*^2e_-+P-
+ \left(2a_*k-k^2+t(H+\Gamma)/2\right)j+(t/2)j^2
+ \right].
+\]
+This floor uses the same \(j\) as the weak marginal increment and
+the inherited complement term in each physical orientation. Minimize
+their sum over the closed leakage interval by clipping the quadratic
+vertex on each side of the complement hinge. Retain the inherited
+uniform comparison and charge the constant marginals once. Apply
+the five physical metrics in each orientation and maximize over
+orientations. Use the selected-column cap at the current feedback
+iterate as the incoming cap for this refinement. If a refinement
+guard fails, retain the selected-column response.
+
+#### Replay of the closed cover
+
+The combined cover has 1,102 splits and 1,160 excluded leaves,
+consisting of 260 wing-trace and 900 strict moment cuts. At depth
+cap 19 it reaches depth 15 with zero unresolved cells. Alternating
+closed midpoint splits give a full prefix partition on every strip
+and the rational excluded areas equal the strip domains. The least
+positive unsquared moment margin is in
+\([2016159,2016160)/10^{12}\), on strip 36. The 36 depth-14 internal
+nodes each close after one split. The original selected-column-only
+replay at this width reaches depth 16 with 1,182 excluded leaves.
+
+Compactness and continuity give strictness from closed exclusion.
+Radial mixing with \(I/25\) preserves PPT and takes the purity floor
+to equality while scaling the widths, so the two minima coincide.
+The replay also reconstructs the exact R110, R114, and R116 witnesses.
+The exact \(w_{116}\) lies in
+\((354253082797682393226303948598,354253082797682393226303948599)/10^{32}\).
+The same binding-port and Bob-plane descent proof below yields
+\(m_*<w_{116}\).
+
+Run from the checkout root with Python 3 and the checked-in replay
+fixtures. The replay emits the exact rational strip data, closed
+terminal paths, and frontier. The second command verifies the SHA-256
+of the complete stdout, including the inherited upper-witness output.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10316 > ppt-10316.out &&
+python3 -IB -c 'from hashlib import sha256; from pathlib import Path; assert sha256(Path("ppt-10316.out").read_bytes()).hexdigest() == "4fcb4427bf6c6f394af6f00ee2195a974e3d25bf49d8a7fc225d5d90c549e312"'
+~~~
+
+
+### Strict width \(1/10315\)
+
+For the registered 48-wide/352-narrow mask, let \(m_*\) be the
+minimum of the maximum of the wide absolute deviations and twice the
+narrow absolute deviations. In the real trace-one \(5\otimes5\) PPT
+model at purity at least \(49/625\), and also at exact purity
+\(49/625\), the bound is
+\[
+ \frac1{10315}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}}.
+\]
+The closed projective half-widths about \(1/25\) are
+\(1/10315\) and \(1/20630\). The corresponding closed normalized
+POVM half-widths about \(1/400\) are \(1/165040\) and \(1/330080\).
+The increase in the strict lower bound is \(1/106409540\).
+
+Set \(M=25/10315\) and use the selected-column Gram and product-overlap
+responses above. Recompute the geometry and trace budgets on the 58
+closed strips with endpoints \(0,108,i/4\) for \(436\le i\le492\)
+in \(F_0/M^2\). On a strip \([a,b]\) use \(F=bM^2\),
+\(E=\min(129,371-2a)M^2\), and
+\[
+ z=\left(1+M\left(\frac94+
+ \operatorname{up}\sqrt{\min(1266,2597-11a)\,
+                      \frac{3576398809}{127200000000}}\right)\right)^2 .
+\]
+The outward square-root grid is \(10^{-12}\). On the strip domain
+\([h,d]\times[0,1]\), use \(w=v\sqrt{2(\delta-h)/g}\).
+The three supports are \((1,1)\), \((r,r)\), and
+\((r+1/500,r-3/500)\) with \(r=L_{\min}/T\).
+Apply the inherited Schur and marginal bounds and all five matched
+metrics in each physical orientation, taking the maximum over
+orientations. Use at most twelve directed feedback steps.
+
+In ascending strip order, visit the high child first and alternate
+midpoint splits in \(\delta\) and \(v\), retaining the shared face in
+both children. At depth cap 19 the cover reaches depth 15 with 1,108
+splits and 1,166 excluded leaves (260 wing-trace and 906 strict moment
+cuts). Every strip is a closed prefix partition with exact excluded
+area equal to its domain area. There are zero unresolved leaves.
+The least positive unsquared moment margin lies in
+\([322611,322612)/10^{12}\) on strip 47. The first of the 38 depth-14
+split parents is in strip 39, \([118,473/4]\), at path
+`11111111111111` with normalized rectangle
+\([127/128,1]\times[127/128,1]\).
+In the coordinate \((\delta-h)/(d-h)\), its two closed children
+meet at \(255/256\) and have unsquared margins in
+\([572600030,572600031)/10^{12}\) and
+\([1423319358,1423319359)/10^{12}\), respectively, in high-first order.
+
+The R136 rank-three shared-output Gram bound was audited on that
+unsplit parent. Its one-time insertion at feedback iteration seven
+improves the best squared gap to \([-30493181,-30493180)/10^{12}\)
+and leaves the parent unresolved. The replay certifies the parent
+via its two closed children using the selected-column and
+product-overlap responses.
+
+The real trace-one PPT purity-floor set is compact and nonempty.
+A diagonal state with entries \(29/125\) and 24 copies of \(4/125\)
+has purity \(49/625\). Attainment of the continuous width functional
+turns closed exclusion into a strict lower bound. Radial mixing with
+\(I/25\) preserves PPT and scales width by the mixing parameter and
+excess purity by its square, so the floor and exact-purity minima
+coincide. The existing R116 witness below gives the same upper
+endpoint, including its strict Bob-plane descent.
+
+The second command checks the SHA-256 of the complete replay stdout,
+including the exact rational cover and the inherited upper witness.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10315 > ppt-10315.out &&
+python3 -IB -c 'from hashlib import sha256; from pathlib import Path; assert sha256(Path("ppt-10315.out").read_bytes()).hexdigest() == "c16ef5fb20e4cb0ca5dda675a7631592249d1f89a21e4cbd4ca5fd0694729ae0"'
+~~~
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
