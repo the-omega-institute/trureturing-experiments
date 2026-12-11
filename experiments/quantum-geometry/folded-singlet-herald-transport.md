@@ -1160,14 +1160,14 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 At \(a=809539/13750809539\), the minimum hard cap on active paid
 attempts is **1292** with private controller randomness in the
 registered class admitting the equal-failure full-record pair below.
-The deterministic bracket is **[1292,1309]** in that class.
+The deterministic bracket is **[1292,1296]** in that class.
 The three registrations have different budgets.
 
 | Registration | Minimum active paid cap | Open endpoint |
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1309]\), private randomness \(1292\) | Exact deterministic minimum |
+| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1296]\), private randomness \(1292\) | Exact deterministic minimum |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1197,9 +1197,20 @@ failure probability \(\eta_h=P_h(G^c)\) for each hypothesis. It is
 separate from erasures within the active phase. The upper policy
 applies throughout \(0\le\eta_h\le a\), allowing different failure
 probabilities under the two hypotheses. The lower certificate uses
-admission of the replayed pair at \(\eta_0=\eta_1=a\). Whether the
-physical calibration protocol can saturate that allowance while
-realizing the pair's good-branch laws remains open.
+admission of the replayed pair at \(\eta_0=\eta_1=a\). In the
+finite-dimensional source-and-instrument model a selectable pre-active
+two-port transfer realizes this common failure rate. It sends the
+occupied calibration reference to the receiver and an orthogonal loss
+port with amplitudes \(\sqrt{1-a}\) and \(\sqrt a\), acting as the
+identity on the internal state. The receiver-occupancy effects are
+\((1-a)I\) and \(aI\). Success therefore preserves each normalized
+full good law, even with a retained reference. The send at \(x=16\)
+during \([-160,-159]\) and the public occupancy read at \(x=10\)
+during \([-150,-149]\) precede the first active source at \(x=16\)
+during \([-97,-96]\), with timelike slacks \(3\) and \(46\) in the
+schedule below. An already specified apparatus requires its own
+pre-active state and failure effect or an equivalent calibration
+measurement. Attainment in the chapter's folded substrate remains open.
 
 #### Cap 1291 is excluded
 
@@ -1403,6 +1414,66 @@ hypothesis \(h\) is \(1292(1-\eta_h)\), in
 \([17765000000000/13750809539,1292]\). With the admitted cap-1291
 converse, the registered minimum with private randomness is 1292.
 
+#### R109 attains deterministic cap 1296
+
+Use the R108 six-bin core and offset selector for 1292 paid attempts,
+with 13 refinement passes per node, the same first-on-ties order, and
+grid depth 9 in place of 8. The depth-9 grid has unit spacing below
+\(2^{10}\), lower-half spacing \(2^{e-9}\) for \(e=10,\ldots,28\),
+and 21505 nodes after reflection. Set \(B=2^{30}\),
+\(\delta=(9/50)^4=6561/6250000\), and start with budget
+\(j'=\lfloor10674833(1-\delta)\rfloor=10663626\).
+Use exact linear allocation updates and denote the final allocation's
+mean budget divided by \(B\) by \(u\). The
+[native replay](replay/folded-singlet-charged-private-1292.cpp)
+checks all 27,784,460 core transitions against the six null and six
+signal vertices, with upper-rounded miss bound \(9930352323/10^{12}\)
+at the new root. The null expectation of \(u\) is at most \(j'/B\).
+
+Pay for four additional scheduled attempts on \(G\). On each, read
+only the committed same-ID joint herald \(F\) and the recorded basis,
+including the basis on erasure. Given the complete past and \(G,J\),
+each of the two hypotheses gives \(P(F)=16/25\), and the basis draw
+is fair conditional on that past and the current commitments. Thus in
+symbol order \((F,X),(F,Y),(F^c,X),(F^c,Y)\) the probabilities are
+\((16,16,9,9)/50\) at every such history. Applying this identity
+successively, averaging over omitted tail fields, gives the product
+law on all 256 tail words conditional on the completed core history.
+The tail uses four fair basis bits and four biased herald indicators.
+The chronological order matters. A core basis bit can influence an
+adaptive instrument's later core bins and become biased conditional on
+the completed core word.
+
+Put \(x=\min(1,u/(1-\delta))\). Process the 256 words in descending
+mass order, with lexicographic ties in the symbol order above. Starting
+with residual \(x\), include a word exactly when its mass fits, then
+subtract its mass. Call positive exactly when the observed word is
+included. The replay checks normalization and checks in increasing
+mass order that every mass \(w\) satisfies \(w\le S+\delta\), where
+\(S\) is the sum of the preceding masses. For a target within the
+available total, descending greedy either takes the largest remaining
+mass and recurses, skips it and recurses if the smaller total covers
+the target, or takes all smaller masses and leaves a deficit less than
+\(w-S\le\delta\). This proves \(0\le x-p(x)<\delta\) for the selected
+mass \(p(x)\), with \(p(0)=0\) and \(p(1)=1\).
+
+The null positive mass is bounded by \(u/(1-\delta)\). If
+\(u\ge1-\delta\) the signal miss is zero. Otherwise
+\[
+1-p(x)\le 1-\frac{u}{1-\delta}+\delta\le(1+\delta)(1-u).
+\]
+Thus the good size and miss are at most
+\(2082739453125/209495049371648\) and
+\(62129855060341203/6250000000000000000\), respectively. Charging
+\(G^c\) at the registered allowance gives upper bounds
+\(225056733540953316799/22505675963069791207424\) and
+\(687476100663753233/68754047695000000000\). Both are below \(1/100\).
+The recorded fields determine the terminal call without a private
+tester draw. Paid count is 1296 on \(G\) and zero on \(G^c\), with
+expectation \(1296(1-\eta_h)\) under hypothesis \(h\). Together with the
+admitted cap-1291 converse the bracket is \([1292,1296]\). The exact
+deterministic minimum remains open.
+
 #### Earlier private cap-1303 policy
 
 Use the same six-bin budgets and initial state \(j=164\) but draw
@@ -1451,7 +1522,7 @@ when the class admits the equal-failure witness at the allowance in
 question. The 241 registered cap-1292 overlap
 enclosures give a best charged gap of
 \(-12526680025387234641/393728514998526846700000\) at
-\(C=1023/1000\). Physical attainment of the calibration allowance
+\(C=1023/1000\). Attainment of the calibration allowance in the fixed folded apparatus
 also remains open.
 
 #### Original R101 cap-1397 observations
@@ -1480,7 +1551,7 @@ Together, the certificates give **[1292,1397]** for common allowances in
 \left(\frac{8701666924422557}{172219414212442255700},\,
       \frac{21386917}{330021386917}\right].
 \]
-Physical attainment of the pre-active calibration allowance remains
+Attainment of the pre-active calibration allowance in the fixed folded apparatus remains
 open.
 
 With the same Python and compiler requirements as above, run the
@@ -1490,6 +1561,7 @@ checkout.
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py --larger-allowance
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1292-private
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1296
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1309
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1303-private
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance
