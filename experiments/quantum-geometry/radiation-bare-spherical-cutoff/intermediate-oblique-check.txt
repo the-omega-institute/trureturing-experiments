@@ -1,0 +1,3 @@
+PASS uniform affine bounds, crossing inequalities and Hankel error powers
+PASS fixed-charge threshold, affine domains, weighted ratios and ordered constants
+PASS weak-charge balance chart, finite bulk-plane weight and affine orders
