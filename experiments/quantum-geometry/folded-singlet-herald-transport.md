@@ -1158,16 +1158,16 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 ### Public charged no-call at the larger allowance
 
 At \(a=809539/13750809539\), the minimum hard cap on active paid
-attempts lies in **[1292,1394]**, improving the upper bound from 1397.
-The converse covers privately randomized causal rules using the full
-paid record. The attaining policy is deterministic. The three
-registrations have different budgets.
+attempts lies in **[1292,1309]** for deterministic rules and
+**[1292,1303]** when private controller randomness is allowed.
+The full-record converse covers privately randomized causal rules.
+The three registrations have different budgets.
 
 | Registration | Minimum active paid cap | Open endpoint |
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | \([1292,1394]\) | Exact minimum within the interval |
+| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1309]\), private randomness \([1292,1303]\) | Exact minima within these intervals |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1213,7 +1213,120 @@ At \(C=1025047023/10^9\), the replay gives overlap at least
 registered allowance is \(19763367812575802374751077/
 1181185544995580540100000000000\).
 
-#### R104 attains cap 1394
+#### R106 attains deterministic cap 1309
+
+On \(G\), project each of the first 1304 paid attempts to one of six
+bins in this order. A selected return means \(z=+1\).
+
+1. Selected \(Y\) return with \(o=+1\)
+2. Selected \(Y\) return with \(o=-1\)
+3. Selected \(X\) return
+4. Joint-herald erasure
+5. Other-spin return
+6. Nonjoint-herald erasure
+
+At any supported full history given \(G,J\), let \(q\) be the selected
+return mass in either basis, \(p\) the first bin's mass, and \(b\) the
+other-spin return mass. The fresh basis draw equates the selected
+return masses in \(X\) and \(Y\), and the six-bin law is
+\[
+ (p,\,q-p,\,q,\,16/25-2q-b,\,b,\,9/25).
+\]
+Under the null, \(0\le q\le4/25\), \(0\le p\le q/2\), and
+\(0\le b\le8/25\). Under the signal,
+\[
+ 1/10\le q\le4/25,\qquad
+ 5q/6-1/75\le p\le q,\qquad
+ 13/25-2q\le b\le8/25.
+\]
+Indeed, if the selected arm survivals are \(x,y\) with \(u=x+y\),
+then \(q=2u/25\). The other-spin mass is at most \(8/25\), so the
+retention floor forces \(u\ge5/4\). The gain disk gives
+\(\operatorname{Im}c_{+,+}\ge1/2\). By the Born law and
+\(xy\ge u-1\),
+\[
+ p\ge\frac{u+\sqrt{u-1}}{25}\ge\frac{5u-1}{75}
+   =5q/6-1/75 .
+\]
+The second inequality follows from
+\(9(u-1)-(2u-1)^2=(4u-5)(2-u)\ge0\).
+For either hypothesis, take the endpoints of \(q\) and the endpoints
+of the affine \(p,b\) intervals there. Interpolating in \(q,p,b\)
+gives the convex hull of the six distinct resulting laws, represented
+by integer weights of denominator 1000 in the native replay.
+
+The policy starts at state \(j=164\) on a grid \(0\le j\le N=16500\).
+For each state and number of remaining core attempts, it assigns the
+six children
+\[
+ C=(j+d+h-r,\ j-d+h-r,\ j-h-r,\ j-r,\ j+r,\ j).
+\]
+The replay searches integer directions \((d,h,r)=(km,lm,fm)\) with
+\(m\ge0\), \(l=-2,\ldots,2\), \(f=0,1,2\), and \(k=16\) except
+\(k=1\) when \(l=f=0\). It keeps the first admissible action attaining
+the smallest evaluated worst signal continuation, starting with the
+identity action. Every child lies on the grid. Under any null law the
+conditional expected child is \(j+d(2p-q)+r(2b-16/25)\le j\).
+
+After the core, pay for five further attempts and keep their basis
+bits, including on erasures. Read \(X=0,Y=1\) in arrival order as a
+five-bit integer \(K\), with the first bit most significant.
+Freshness at every full history makes \(K\) uniform on
+\(\{0,\ldots,31\}\) conditional on the core history. Call positive
+exactly when \(K<\lfloor32j/N\rfloor\). The terminal probability of
+a positive call is at most \(j/N\), and the null expected-child
+bound propagates it through the core.
+
+For the miss bound, set \(U=10^{12}\) and initialize
+\(V_0(j)=\lceil U(1-\lfloor32j/N\rfloor/32)\rceil\).
+For the chosen children at layer \(t\), set
+\[
+ V_t(j)=\left\lceil\max_{v}\sum_i v_i V_{t-1}(C_i)/1000\right\rceil ,
+\]
+where \(v\) runs over the six signal weight vectors. The native
+replay checks the chosen action against every null vertex and
+recomputes the maximum over the signal vertices before rounding
+up. Each recursion bound holds at every supported full history
+given \(G,J\), so the policy permits adaptive instruments. The
+policy is determined by the recorded bins and the five paid basis
+bits. [Native six-bin replay](replay/folded-singlet-charged-budget.cpp)
+
+At the root, the conditional size and miss are at most \(41/4125\)
+and \(9921067383/10^{12}\), respectively. Averaging over the good
+public labels and charging each hypothesis by its own marginal
+failure bound gives \(a+(1-a)b_h\) for conditional bound \(b_h\).
+The resulting size and miss bounds are
+\[
+ \frac{412428617}{41252428617},\qquad
+ \frac{109779372413}{11000647631200}.
+\]
+Both are strictly below \(1/100\). The upper policy supports
+allowances through \(1/16336\), inclusive. With the cap-1291
+converse, the deterministic interval \([1292,1309]\) holds for
+\[
+ \frac{8701666924422557}{172219414212442255700}<a\le\frac{1}{16336}
+\]
+when the class admits the equal-failure witness at the allowance in
+question. Cap 1292 and physical attainment of the pre-active
+allowance remain open.
+
+#### Private terminal randomization attains cap 1303
+
+Use the same six-bin budgets and initial state \(j=164\) but draw
+a private uniform integer \(K\) in \(\{0,\ldots,16499\}\) after the
+last of 1303 paid attempts on \(G\). The controller declares positive
+when \(K<j\). Conditional on the completed record, \(K\) remains uniform.
+The null supermartingale bounds conditional size by \(41/4125\).
+The rounded recurrence, with terminal miss \(1-j/16500\), bounds
+conditional miss by \(9901118612/10^{12}\). Charging the publicly visible
+no-call event gives size at most \(412428617/41252428617\) and miss at
+most \(27389983983/2750161907800\), both below \(1/100\). The bound averages
+over the private terminal draw for every admissible causal instrument.
+It requires a draw independent of the completed record and private to
+the controller. It uses zero extra physical copies on \(G\).
+Cap 1292 remains open.
+
+#### Earlier R104 cap-1394 policy
 
 Use the larger-allowance base table through informative rank 476,
 including the base threshold 80 at rank 128. Replace the activation
@@ -1278,12 +1391,14 @@ Together, the certificates give **[1292,1397]** for common allowances in
 Physical attainment of the pre-active calibration allowance remains
 open.
 
-With the same Python and compiler requirements as above, run both
-larger-allowance certificates and the original cap-1397 policy
-from the experiments checkout.
+With the same Python and compiler requirements as above, run the
+full-record converse, both new cap certificates, and
+the earlier policies from the experiments checkout.
 
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py --larger-allowance
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1309
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1303-private
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1397
 ~~~
