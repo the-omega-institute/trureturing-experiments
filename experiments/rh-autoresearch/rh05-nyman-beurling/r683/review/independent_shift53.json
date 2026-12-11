@@ -1,0 +1,177 @@
+{
+  "scope": "independent finite support; infinite realization, suppliers and original-pair exclusion unproved",
+  "program_sha256": "0b98d211b03b452bd2668eb41c4d8826d101fce248a5ba4ec77b2fa15139b6bb",
+  "dependency_sha256": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98",
+    "r664/twenty_eight_integral_return.json": "560cc8a6ef7e71425cbc0925e5595b734fc895b939b7029ddeb8f782feb0843a",
+    "r682/refined_source.json": "667f38d1b56f37787ac3387490f025e85a817b21800e0b6d6dc957b742f6b9b2",
+    "r682/fixed_parent_level.json": "ee4149953e3c57c83df60e66c700abb03cafb79c8216b5debe9a474862461dac"
+  },
+  "numerator_chain": [
+    [
+      4105880,
+      77057
+    ],
+    [
+      1581193,
+      29675
+    ],
+    [
+      943494,
+      17707
+    ],
+    [
+      637699,
+      11968
+    ],
+    [
+      305795,
+      5739
+    ],
+    [
+      26109,
+      490
+    ],
+    [
+      18596,
+      349
+    ],
+    [
+      7513,
+      141
+    ],
+    [
+      3570,
+      67
+    ],
+    [
+      373,
+      7
+    ],
+    [
+      213,
+      4
+    ],
+    [
+      160,
+      3
+    ],
+    [
+      53,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "safe_shift53_band": [
+    "4645860863137/100000000000000",
+    "6656330571528767/100000000000000"
+  ],
+  "actual_shift53_band": [
+    "[0.046458608631377658796286308397246176898968361313700243580507388782567760248213432766696361384914918616327408567619279395089121245061764320701163468156866868387532879465811724904836089091 +/- 5.07e-188]",
+    "[66.563305715287657673510552708033277387044772113528007665836197283304976605616596361944671959946207397203195207131312219881183841287439217272200686419964272268803613141197383947086984090 +/- 1.60e-184]"
+  ],
+  "physical_t_band": [
+    "[0.13870356031446962234562084066742683400220247756308805069104077088604654298393589636064055299003288992535628316738032602834818390256633773220515314467652611579261264443746497853028893511 +/- 1.05e-186]",
+    "[0.13870356031448710131221036548375529120345895461996101638370853288427943818742028484288997855013627589474385972440781555414704888575415945373907801866681685440219746550310384733100779404 +/- 1.53e-186]"
+  ],
+  "sharp_joint_lambda_coefficient": "[1930811.8075711542447616945538549278501570268780223074893222607140917881692189258094366642517483698438161953114632675109934584622102177262679319651908974867879759148965783547937263660109 +/- 9.82e-180]",
+  "absolute_recursive_debit": "[5442381701622.7062366123844336110659243212889266563775724285103022030538533485700154629356720695359330785165197059952871079372192281097394453827582856673272209790982583539114238841903709 +/- 1.98e-173]",
+  "independent_necessary_gap_lower": "[3.4282930973775765415885092603459947269958572291908127599373600620277434659292138059101477814436898603450113783203541343863457115769981329925413975179485065768489254649852782999643603614e+4093 +/- 3.98e+3908]",
+  "ratio_to_inherited": "[0.095972002378772290784582240275882548866189912717298170580524955460071906127372425779555001793858562767943779076107824185492414479799135736916999159803257025537956915793692443312451820093 +/- 9.68e-182]",
+  "retained_necessary_gap_log_lower": "[3.57218044054884554347721651112308046977856574527291017676583433876233984146813658297268253818019345295267948074208849114889530576571352096641819645918049814090630372097568346757569e+4094 +/- 3.60e+3914]",
+  "K53_derivative_error_bound": 562949953421312,
+  "complete_derivative_bound": "589338232507811/2",
+  "literal_N_tail_upper": "[8.9227337743993278742864689794444273547502159402398552724365749069911778299330541670755748399941673584059624832547114985325541205667871362071826304669247816393854077057094202343507489678e-2925 +/- 3.04e-3110]",
+  "explicit_common_M_endpoint_debit": "9012/343",
+  "parent_native_w": "30891427/150274198",
+  "parent_level_bounds": [
+    "[-4.9894838537845010659968836839638170163973436801053394604684207722075675935630150477204753565656666305665637210512508094003962892467558916584475777023946856244795904761897010911885235784e-294 +/- 2.73e-479]",
+    "[3.3607863398189140952368338861096472853225348093767678608281130960338320976594972706164457120286703213509432338957323362271584453770103890226146618192291974053783385256817825333462341173e-295 +/- 4.94e-480]"
+  ],
+  "parent_level_contains_zero": true,
+  "parent_straddle_log_window_lower": "[5.3546576936962912507545160788501811040284232851744701309530253895745598298094617004388351874169589690245947330075745442765343597872322034644038059414524179408127059636114031658031324531e+4094 +/- 2.00e+3909]",
+  "parent_physical_denominator_digits": 1464,
+  "parent_original_H_denominator_digits": 4099,
+  "complete_analytic_radius": "[2.6627745061000443664679436161800166996266976301874175552008338216210009898637270522318472797568822578087443180794098156812393718545955827961934994777009021999284559109129903211400416972e-294 +/- 2.32e-479]",
+  "finite_radius": "[6.7100004923386773276650277954250040544252435069048928485325136599515349934359139692968310365117359596361327483637431003627618423749630044148938061592022455554286716551388992449252871172e-300 +/- 4.52e-485]",
+  "all_twenty_allowances_retained": true,
+  "integral_terms": 30,
+  "raw_offsets": 14,
+  "physical_orientation": -1,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "independent_backwards_raw_chain": 1,
+    "negative_physical_orientation": 1,
+    "same_original_V14_supplier_coordinate": 1,
+    "same_physical_t_under_shift52_transition": 1,
+    "complete_positive_return_denominator": 1,
+    "raw_phase_and_periodic_shift": 1,
+    "all_thirteen_raw_shifts": 13,
+    "all_fourteen_ratio_orientations": 14,
+    "full_thirty_integral_fourteen_offset_identity": 47,
+    "every_retained_integral_coefficient_nonzero": 30,
+    "all_fourteen_offsets_retained": 1,
+    "AC_return_derivative_no_Phi_derivative": 1,
+    "exact_combined_reciprocal_smooth_term": 1,
+    "explicit_same_M_original_endpoint_identity": 1,
+    "complete_E0_bound": 1,
+    "split_centered_kernel_absolute_integral": 1,
+    "both_endpoint_debits_in_wide_kernel": 1,
+    "both_error_endpoints_survive_thirteen_cancellations": 1,
+    "fixed_original_input": 1,
+    "fixed_current_source": 1,
+    "saved_band_bound_to_current_source": 1,
+    "all_twenty_allowances_present": 1,
+    "every_current_allowance_positive": 20,
+    "K496_B512_mesh_strip_retained": 1,
+    "complete_original_source_flags": 1,
+    "reverse_conversion_and_all_finite_leaves_present": 1,
+    "same_original_unimodular_chart": 1,
+    "negative_full_physical_chart_determinant": 1,
+    "actual_H_domain": 1,
+    "both_full_physical_denominators": 1,
+    "literal_original_phase": 1,
+    "literal_original_moving_coefficient": 1,
+    "original_4037_place_smooth_enclosure": 1,
+    "complete_original_physical_window": 2,
+    "positive_inverse_denominator_both_endpoints": 2,
+    "both_original_shift52_roots_below_one": 1,
+    "saved_and_direct_inverse_paths_agree_to_outward_rounding": 1,
+    "safe_shift53_rectangle_contains_both_original_roots": 1,
+    "original_endpoints_for_E0_bound": 1,
+    "E0_complete_bound_premises": 1,
+    "broad_original_return_log_bounds": 1,
+    "complete_shift53_derivative_bound": 1,
+    "strict_decreasing_threshold_between_actual_roots": 1,
+    "original_hsec_nonnegative": 1,
+    "fourteen_positive_ordered_ratio_pairs": 14,
+    "first_thirteen_single_sign_centered_kernels": 13,
+    "last_rectangle_kernel_split_required": 1,
+    "terminal_inverse_range_uses_one_over_L": 1,
+    "stronger_inherited_barrier_retained": 1,
+    "same_endpoint_correlated_leading_factor": 54,
+    "each_full_rectangle_factor_bounds_actual_pair": 756,
+    "actual_negative_orientation_physical_gap": 54,
+    "physical_gap_both_full_denominators": 54,
+    "all_fourteen_reciprocal_gap_factors": 54,
+    "literal_original_physical_N": 54,
+    "literal_N_complete_terminal_tail": 54,
+    "both_weighted_endpoint_errors_retained": 54,
+    "literal_next_parent_native_coordinate": 1,
+    "full_parent_modular_inverse": 1,
+    "both_original_F_prefactors_positive": 3,
+    "original_parent_straddle_domain": 1
+  },
+  "total_assertions": 1335
+}
