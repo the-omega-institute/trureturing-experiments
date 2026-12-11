@@ -1,4 +1,4 @@
-"""Exclude p5 >= 59414/3125 by exact closed-box bisection."""
+"""Exclude p5 >= 1901/100 by exact closed-box bisection."""
 
 import argparse
 from fractions import Fraction as Q
@@ -18,6 +18,7 @@ COMBINED_NUMERATOR = 640
 CROSS_FRAME_NUMERATOR = 630
 TRANSPORT_NUMERATOR = 625
 FINAL_NUMERATOR = 624
+STABILITY_NUMERATOR = 500
 
 
 def ceil_div(n, d):
@@ -345,17 +346,101 @@ def third_slice_cut(sl, sh, tl, th, m, gap, u, dl, dh, *,
     return None
 
 
+def stability_excluded(sl, sh, q_hi, dl, threshold):
+    """Maximize min(s - Delta_lo, q_hi) - 3*s^2 on the closed s interval."""
+    kink = dl + q_hi
+    endpoints = (sl, sh, kink) if sl < kink < sh else (sl, sh)
+    if any(GRID * (min(s - dl, q_hi) - threshold) > 3*s*s for s in endpoints):
+        return False
+    if 6*sl < GRID < 6*sh:  # Evaluate s = 1/6 without rounding it to the grid.
+        if 2 * (min(GRID - 6*dl, 6*q_hi) - 6*threshold) > GRID:
+            return False
+    return True
+
+
+def skew_loss_bin_caps(sl, sh, lower_x, dh, *, high_bin):
+    """Outward caps for one closed bin of xi/Delta, with xi = 0 at Delta = 0."""
+    half = ceil_div(dh, 2)
+    budget, loss = (half, dh) if high_bin else (dh, half)
+    diagonal_weight = sl - ceil_div(sl*sl, GRID)
+    rho = max(lower_x, sl - budget)
+    if 16*loss > GRID or diagonal_weight <= 0 or rho <= 0:
+        return None
+    edge = min(GRID//8, budget + ceil_div(budget*budget, 2*rho))
+    retained = ceil_div(sh*sh, GRID) + ceil_div(8*edge*edge, 7*GRID)
+    deleted_square = ceil_div(budget*GRID, diagonal_weight)
+    energy = GRID + sl - budget
+    if deleted_square >= GRID or retained >= GRID or energy <= deleted_square + retained:
+        return None
+    diagonal = above_root(deleted_square*GRID)
+    frobenius = above_root(retained*GRID)
+    radicand = 2*energy*GRID - (diagonal + frobenius)**2
+    if radicand <= 0:
+        return None
+    mu = (isqrt(radicand) - diagonal - frobenius) // 2
+    if mu <= 0 or mu*mu <= 2*loss*GRID:
+        return None
+    skew = GRID - loss
+    symmetric = 2*isqrt(mu*mu - loss*GRID) - mu
+    if symmetric <= 0:
+        return None
+    coupling_square = 2*loss*GRID + ceil_div(loss*loss*GRID, 2*(2*GRID - loss))
+    fourth = (skew + symmetric - above_root((skew - symmetric)**2 + coupling_square)) // 2
+    if fourth <= 0:
+        return None
+    trace = above_root(8*edge*edge*deleted_square, 7*GRID)
+    trace_ratio = ceil_div(trace*GRID, 4*GRID - retained)
+    residual = min(frobenius, trace_ratio
+                   + ceil_div(frobenius*above_root((3*GRID + retained)*GRID), 2*GRID))
+    return retained, frobenius, trace_ratio, residual, fourth
+
+
+def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse):
+    if tl <= 0 or dh - dl > GRID//512:
+        return None
+    lower_x = max(m, eta + 3*e + GRID//100)
+    w_hi = sh - dl
+    if min(q_hi, w_hi) < lower_x:
+        return 0
+    denominator = GRID + eta + 3*e - 2*lower_x
+    assert denominator > 0
+    u = min(u, above_root((q_hi - lower_x)*GRID2, denominator))
+    v = min(GRID, above_root((w_hi - lower_x)*GRID2, denominator))
+    fourth_upper = clipped_sum_sine(above_root(th*GRID), clipped_sum_sine(v, u))
+    for high_bin in (False, True):
+        caps = skew_loss_bin_caps(sl, sh, lower_x, dh, high_bin=high_bin)
+        if caps is None:
+            return None
+        retained, frobenius, trace_ratio, residual, fourth = caps
+        if fourth > fourth_upper:
+            continue
+        if not cover_beta(tl, th, lower_x, retained, residual, u, v, fourth,
+                          r_high=r_high, combined=True, trace_projection=(frobenius, trace_ratio),
+                          orthogonal_error=True, reverse=reverse):
+            return None
+    return 7
+
+
 def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
                 refined=False, paired=False, r_high=None, combined=False, cross_frame=False,
-                orthogonal_error=False, reverse=False):
+                orthogonal_error=False, reverse=False, stability=None):
     pending = [(0, sh-m, 0)]
     mask = 0
+    if stability is not None:
+        eta, e, q_hi = stability
+        threshold = eta + GRID//100
     while pending:
         lo, hi, depth = pending.pop()
-        reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi,
-                                 refined=refined, paired=paired, r_high=r_high,
-                                 combined=combined, cross_frame=cross_frame,
-                                 orthogonal_error=orthogonal_error, reverse=reverse)
+        if stability is not None and stability_excluded(sl, sh, q_hi, lo, threshold):
+            reason = 0
+        else:
+            reason = third_slice_cut(sl, sh, tl, th, m, gap, u, lo, hi,
+                                     refined=refined, paired=paired, r_high=r_high,
+                                     combined=combined, cross_frame=cross_frame,
+                                     orthogonal_error=orthogonal_error, reverse=reverse)
+            if reason is None and stability is not None:
+                reason = skew_loss_cut(sl, sh, tl, th, m, u, lo, hi, eta=eta, e=e,
+                                       q_hi=q_hi, r_high=r_high, reverse=reverse)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -369,7 +454,7 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
 
 def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
               refined=False, paired=False, weighted_trace=False, combined=False,
-              cross_frame=False, orthogonal_error=False, reverse=False):
+              cross_frame=False, orthogonal_error=False, reverse=False, stability=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -378,6 +463,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
         return 0
     if energy_excluded(tl, th, rl, rh, e, eta):
         return 1
+    if stability and stability_excluded(sl, sh, q_hi, 0, eta + GRID//100):
+        return 0
     gap = GRID - eta - 5*e
     assert gap > 0
     u = min(GRID, above_root((q_hi-m)*GRID2, gap))
@@ -385,7 +472,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
         return cover_delta(sl, sh, tl, th, m, gap, u, inner_depth,
                            refined=refined, paired=paired, r_high=rh if weighted_trace else None,
                            combined=combined, cross_frame=cross_frame,
-                           orthogonal_error=orthogonal_error, reverse=reverse)
+                           orthogonal_error=orthogonal_error, reverse=reverse,
+                           stability=(eta, e, q_hi) if stability else None)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -430,12 +518,13 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
 
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
-          cross_frame=False, orthogonal_error=False, reverse=False):
+          cross_frame=False, orthogonal_error=False, reverse=False, stability=False):
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
     assert not combined or weighted_trace
     assert not cross_frame or combined
     assert not orthogonal_error or cross_frame
+    assert not stability or orthogonal_error
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
@@ -451,7 +540,7 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
                            inner_depth=inner_depth, refined=refined, paired=paired,
                            weighted_trace=weighted_trace, combined=combined,
                            cross_frame=cross_frame, orthogonal_error=orthogonal_error,
-                           reverse=reverse and orthogonal_error)
+                           reverse=reverse and orthogonal_error, stability=stability)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -588,11 +677,12 @@ def check_landed_covers():
 
 def check_weighted_cover(limit, numerator, *, reverse=False):
     eta = numerator * (GRID // 50000)
-    orthogonal_error = numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
+    stability = numerator == STABILITY_NUMERATOR
+    orthogonal_error = stability or numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
     *counts, splits = cover(limit, eta=eta, inner_depth=8, refined=True, paired=True,
                             weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
                             cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
-                            orthogonal_error=orthogonal_error, reverse=reverse)
+                            orthogonal_error=orthogonal_error, reverse=reverse, stability=stability)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
@@ -618,6 +708,15 @@ def check_weighted_cover(limit, numerator, *, reverse=False):
             (148, 18), (152, 1), (164, 244), (170, 1), (172, 117), (180, 2),
             (196, 242), (202, 4), (204, 361),
         ]
+    if stability and GRID == (50000 << 24):
+        assert (splits, leaves) == (27137, 27138)
+        assert histogram == [
+            (0, 780), (1, 20913), (3, 9), (4, 84), (5, 1), (8, 21), (11, 2),
+            (20, 2), (21, 1), (24, 3), (36, 15), (40, 6), (131, 3018), (132, 564),
+            (133, 837), (139, 417), (140, 55), (141, 240), (148, 21), (152, 1),
+            (163, 1), (164, 69), (165, 8), (168, 1), (172, 5), (173, 1),
+            (180, 2), (195, 9), (197, 3), (203, 21), (204, 3), (205, 25),
+        ]
     print(f"PASS p5 < {19 + excess}: eta={excess} grid={GRID} reverse={reverse} "
           f"splits={splits} leaves={leaves}")
     print(histogram)
@@ -629,6 +728,7 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--stability", action="store_true", help="run only the 19.01 cover")
     modes.add_argument("--final", action="store_true", help="run only the 59414/3125 cover")
     modes.add_argument("--transport", action="store_true", help="run only the 1521/80 cover")
     modes.add_argument("--cross-frame", action="store_true", help="run only the 95063/5000 cover")
@@ -640,7 +740,9 @@ def main():
     args = parser.parse_args()
     if args.limit <= 0:
         parser.error("--limit must be positive")
-    if args.final:
+    if args.stability:
+        numerators = (STABILITY_NUMERATOR,)
+    elif args.final:
         numerators = (FINAL_NUMERATOR,)
     elif args.transport:
         numerators = (TRANSPORT_NUMERATOR,)
