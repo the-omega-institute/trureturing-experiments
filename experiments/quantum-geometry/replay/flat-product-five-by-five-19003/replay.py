@@ -265,6 +265,8 @@ def main():
                       help="transfer closed tag 52768 after the R148 closed 357-cell batch")
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466", action="store_true",
                       help="transfer closed tag 34466 after tag 52768")
+    parser.add_argument("--parent143-fixed-rayleigh", action="store_true",
+                        help="transfer six closed parent 143 leaves on the selected R148 batch branch")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -285,6 +287,8 @@ def main():
     tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466
     tag52768 = args.r148_closed_batch_plus_tag52768 or tag34466
     closed_batch = args.r148_closed_batch or tag52768
+    if args.parent143_fixed_rayleigh and not closed_batch:
+        parser.error("--parent143-fixed-rayleigh requires a --r148-closed-batch mode")
     tag53420 = args.upper_covariance_tag53420 or closed_batch
     tag49179 = args.upper_covariance_tag49179 or tag53420
     tag558 = args.upper_rayleigh_tag558 or tag49179
@@ -351,7 +355,8 @@ def main():
                             upper_covariance_tag53420=tag53420,
                             r148_closed_batch=closed_batch,
                             upper_covariance_tag52768=tag52768,
-                            lower_covariance_tag34466=tag34466)
+                            lower_covariance_tag34466=tag34466,
+                            parent143_fixed_rayleigh=args.parent143_fixed_rayleigh)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(
