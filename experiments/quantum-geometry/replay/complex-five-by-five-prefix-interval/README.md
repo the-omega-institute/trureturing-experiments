@@ -88,3 +88,7 @@ The corresponding real problem has exact maximum 19 and a complete maximizer cla
 ## Stronger upper bound
 
 Individual pencil-entry caps and the three tensor marginals give the stronger strict bound \(M<28719/2000=14.3595\). [Proof and exact replay](entry-cap.md)
+
+## Bound from two principal minors
+
+Using a common four-dimensional cut in both singular-vector bases gives the stronger strict bound \(M<7177/500=14.354\). [Proof and exact replay](two-principal-minors.md)
