@@ -2511,7 +2511,72 @@ def _common_trace_projected_reserve(z, parameters, q, coefficient):
     j = min(limit,max(Q(0),linear/(2*curvature)))
     return z*z*(constant-j*(linear-curvature*j))
 
-def _common_trace_geometry(width, a, b):
+def _common_trace_complement_reserve(z, params, q, gap, weak_charge):
+    """Minimize projected parity plus both weak-marginal increments."""
+    constant, linear, curvature, limit = params
+    slope = Q(49,10)*z
+    weight = Q(2,3)*weak_charge
+    A = z*z*(curvature+Q(5,6)*weak_charge)
+    B = z*z*(-linear+Q(10,3)*weak_charge*q/z)
+    assert A > 0 and limit >= 0 and weight >= 0 and slope > 0
+    kink = min(limit,max(Q(0),-gap/slope))
+    candidates = []
+    for lo,hi,w in ((Q(0),kink,Q(0)),(kink,limit,weight)):
+        j = min(hi,max(lo,-(B+2*w*gap*slope)/(2*(A+w*slope*slope))))
+        candidates.append(z*z*constant+B*j+A*j*j+weight*max(0,gap+slope*j)**2)
+    return min(candidates)
+
+
+def _common_trace_physical_response(z, params, q, gap, weak, strong, parity,
+                                    residual, metrics, inherited):
+    """Take the weaker of the two physical orientation bounds."""
+    complement = Q(2,3)*max(0,gap)**2
+    orientation_caps = []
+    for bob_is_weak in (True,False):
+        cap = inherited
+        for base,extra,energy in metrics:
+            weak_charge = base+extra if bob_is_weak else base
+            strong_charge = base if bob_is_weak else base+extra
+            reserve = weak_charge*weak+strong_charge*strong+max(
+                parity+weak_charge*complement,
+                _common_trace_complement_reserve(z,params,q,gap,weak_charge),
+            )
+            cap = min(cap,energy*(residual-reserve))
+        orientation_caps.append(cap)
+    return max(orientation_caps)
+
+
+def _projection_trace_cap(M, a, b, n, squared_frob, weak_B, strong_B):
+    """Outward trace cap from the shared scalar and correlation energy budget."""
+    p = (weak_B+strong_B)/5
+    c = squared_frob-n*n/25-p
+    assert (p, c) == (Q(9182, 625), Q(5124, 625))
+    G = min(b, (129-a)/3, Q(371, 3)-a, Q(129, 4), Q(371, 6))
+    assert 0 <= G and 0 <= a < b <= 123
+    lines = ((b, 1), (Q(129), 4), (Q(371, 3), 2))
+    knots = {Q(0), G}
+    for (u, v), (s, t) in combinations(lines, 2):
+        crossing = (u-s)/(v-t)
+        if 0 < crossing < G:
+            knots.add(crossing)
+    pieces = tuple(pairwise(sorted(knots))) or ((Q(0), Q(0)),)
+    upper_responses = []
+    for lo, hi in pieces:
+        u, v = min(lines, key=lambda line: line[0]-line[1]*(lo+hi)/2)
+        assert all(u-v*g == min(s-t*g for s, t in lines) for g in (lo, hi))
+        assert u-v*hi >= 0
+        stationary = p*u/(v*(p+v*c))
+        g = min(hi, max(lo, stationary))
+        scalar_sq, correlation_sq = M*M*p*g, M*M*c*(u-v*g)
+        scalar, correlation = upper_root(scalar_sq), upper_root(correlation_sq)
+        assert scalar >= 0 and scalar*scalar >= scalar_sq
+        assert correlation >= 0 and correlation*correlation >= correlation_sq
+        upper_responses.append(scalar+correlation)
+    assert pieces[0][0] == 0 and pieces[-1][1] == G
+    return n+max(upper_responses)
+
+
+def _common_trace_geometry(width, a, b, *, projection=False):
     alpha = Q(13, 5)
     n = 4*alpha+2
     squared_frob = 4*alpha**2+2
@@ -2532,13 +2597,171 @@ def _common_trace_geometry(width, a, b):
     cap_B = squared_frob-n*n/25-Q(3,20)*(weak_B+strong_B)
     assert all(energy > 0 and cap_B-credit*weak_B > 0 for credit,energy in metrics)
     T = n+min(upper_root(energy*(cap_B-credit*weak_B)) for credit,energy in metrics)
-    return z,d,h,g,r-w,metrics,T
+    trace_budget = None
+    if projection:
+        cap = _projection_trace_cap(M, a, b, n, squared_frob, weak_B, strong_B)
+        trace_budget = dict(inherited=str(T), new=str(cap), used=str(min(T, cap)))
+        T = min(T, cap)
+    return z,d,h,g,r-w,metrics,T,trace_budget
 
-def _common_trace_cover(width, a, b, depth_limit):
+def _capped_rectangle_gap(cap, x_lo, x_hi):
+    """Lower bound cap*x - tr(D_R**2) on the feasible trace interval."""
+    assert cap > 0 and 0 <= x_lo <= x_hi
+    if x_lo > 4*cap:
+        return None
+    x_hi = min(x_hi, 4*cap)
+    bin_index = x_lo // cap
+    if x_hi > (bin_index+1)*cap:
+        return Q(0)
+    residual_lo, residual_hi = x_lo-bin_index*cap, x_hi-bin_index*cap
+    return min(residual_lo*(cap-residual_lo), residual_hi*(cap-residual_hi))
+
+
+def _shared_leakage_reserve(alpha, cap, x_lo, x_hi, y_lo, leakage_cap, rectangle_reserve):
+    """Strengthen the quadratic deficit by bounding the mixed block and rectangle jointly."""
+    assert cap > 0 and 0 <= x_lo <= x_hi <= 4*cap and y_lo >= 0 and leakage_cap >= 0
+    threshold = Q(9,10)*cap
+    gap = cap-threshold
+    cases = []
+    # For max d_i <= threshold, Schur bounds the mixed norm by threshold*y.
+    capped_gap = _capped_rectangle_gap(threshold, x_lo, x_hi)
+    if capped_gap is not None:
+        cases.append(alpha**2*(gap*x_lo+capped_gap)+2*alpha*gap*y_lo)
+    # For max d_i >= threshold, its row norm squared is at most leakage_cap*gap.
+    if x_hi >= threshold:
+        other_cap = min(cap, x_hi-threshold)
+        mixed_gap = max(Q(0), (cap-other_cap)*y_lo-(1-other_cap/cap)*leakage_cap*gap)
+        cases.append(rectangle_reserve+2*alpha*mixed_gap)
+    assert cases
+    return max(rectangle_reserve, min(cases))
+
+
+def _contraction_reserve(alpha, cap, leakage_cap, y_lo, rectangle_reserve):
+    """Bound the quadratic deficit reserve via the two blocks of K² <= K."""
+    if leakage_cap == 0:
+        return rectangle_reserve
+    assert cap > 0 and leakage_cap > 0 and y_lo >= 0
+    # K is D scaled to the interval [0, I] by diag(cap I_R, leakage_cap I_T).
+    # Its block inequalities bound the mixed squared norm t by
+    # (leakage_cap/cap)*(cap*x-tr(D_R**2)) and cap*(y-tr(D_T**2)/leakage_cap).
+    ratio = cap/leakage_cap
+    wing_factor = 2*alpha*ratio-1
+    by_wing = rectangle_reserve+(1+min(wing_factor,wing_factor/2))*y_lo**2
+    remainder = 2*alpha-alpha**2*ratio
+    if remainder < 0:
+        return by_wing
+    both_factor = remainder*ratio-1
+    by_both = alpha**2*ratio*cap*y_lo+(1+min(both_factor,both_factor/2))*y_lo**2
+    return max(by_wing, by_both)
+
+
+def _coupled_wing_deficit(alpha, z, right, k, U, R_plus, wing_deficit, rectangle_reserve):
+    """Use the same rectangle trace in both parts of the moment deficit."""
+    cap = z*right
+    leakage_cap = z*(1-k*k)
+    r = z*alpha**2*(1-right)
+    s = z-2*alpha*cap
+    x_lo = 4*z-R_plus
+    assert cap > 0 and leakage_cap >= 0 and x_lo >= 0 and wing_deficit >= 0
+    if leakage_cap == 0:
+        return None
+
+    ratio = cap/leakage_cap
+    c = 2*alpha*ratio-1
+    polynomials = [(s, min(c, c/2), rectangle_reserve, "wing")]
+    remainder = 2*alpha-alpha**2*ratio
+    if remainder >= 0:
+        f = remainder*ratio-1
+        polynomials.append((s+alpha**2*cap*ratio, min(f, f/2), Q(0), "both"))
+    # The derivative guard makes r*(4*z-L_R) + P(Y(L_R)) nonincreasing.
+    y = min(wing_deficit, max(Q(0), 2*z-U+alpha*R_plus))
+    bounds = []
+    for linear, quadratic, constant, branch in polynomials:
+        end_slope = linear+2*quadratic*wing_deficit
+        if min(linear, end_slope) >= 0 and alpha*max(linear, end_slope) <= r:
+            bounds.append((r*x_lo+linear*y+quadratic*y*y+constant, branch))
+    return max(bounds, default=None)
+
+
+def _gram_wing_reserves(alpha, z, right, k, U, R_plus, wing_deficit,
+                         rectangle_reserve, y_low, leakage_limit):
+    """Return guarded base deficits and same-state linear leakage credits."""
+    cap = z*right
+    leakage_cap = z*(1-k*k)
+    if leakage_cap <= 0 or y_low <= 0 or leakage_limit <= 0:
+        return ()
+    x_lo = 4*z-R_plus
+    r = z*alpha**2*(1-right)
+    s = z-2*alpha*cap
+    ratio = cap/leakage_cap
+    remainder = 2*alpha-alpha**2*ratio
+    y = min(wing_deficit,max(Q(0),2*z-U+alpha*R_plus))
+    assert cap > 0 and x_lo >= 0 and 0 < y_low <= y <= wing_deficit
+    branches = [(s,2*alpha*ratio-1,rectangle_reserve)]
+    if remainder >= 0:
+        branches.append((s+alpha**2*cap*ratio,remainder*ratio-1,Q(0)))
+    reserves = []
+    for linear,curvature,constant in branches:
+        if curvature <= 0 or linear < 0 or alpha*(linear+curvature*wing_deficit) > r:
+            continue
+        base = r*x_lo+linear*y+curvature*y*y/2+constant
+        slope = curvature*y_low*y_low*z/(4*leakage_cap)
+        reserves.append((base,slope))
+    return reserves
+
+
+def _gram_physical_response(z, params, q, gap, weak, strong, parity,
+                            norm, metrics, inherited, reserves):
+    """Minimize each Gram branch with the physical charges for its orientation."""
+    if not reserves:
+        return inherited
+    constant, linear, curvature, limit = params
+    complement = Q(2,3)*max(0,gap)**2
+    orientation_caps = []
+    for bob_is_weak in (True,False):
+        cap = inherited
+        for base,slope in reserves:
+            # Projected parity has linear term -z^2*linear*j.
+            tilted = (constant,linear-slope/(z*z),curvature,limit)
+            for symmetric,extra,energy in metrics:
+                bw = symmetric+extra if bob_is_weak else symmetric
+                bs = symmetric if bob_is_weak else symmetric+extra
+                uniform = parity+bw*complement
+                joint = _common_trace_complement_reserve(z,tilted,q,gap,bw)
+                cap = min(cap,energy*(norm-base-bw*weak-bs*strong-max(uniform,joint)))
+        orientation_caps.append(cap)
+    return max(orientation_caps)
+
+
+def _common_trace_cover(width, a, b, depth_limit, *, mode="rect",
+                        cell=None, on_split=None, on_response=None):
     alpha = Q(13, 5)
     n = 4*alpha+2
     squared_frob = 4*alpha**2+2
-    z,d,h,g,k0,metrics,T = _common_trace_geometry(width,a,b)
+    gram = mode == "gram"
+    physical = gram or mode == "physical"
+    coupled = physical or mode == "coupled"
+    projection = coupled or mode == "projection"
+    z,d,h,g,k0,metrics,T,trace_budget = _common_trace_geometry(width,a,b,projection=projection)
+    active_energy = coupled or mode == "hybrid"
+    symmetric = projection or mode == "symmetric" or active_energy
+    if symmetric:
+        # J_2 = 2*S-I has energy 2*E_0-F_0 and two equal marginal charges.
+        symmetric_energy = 2*metrics[0][1] - a*(25*width)**2
+        symmetric_charge = Q(6,35)
+        assert symmetric_energy > 0
+    if active_energy:
+        # J = 2*S + 4*K - 5*I, with K = I tensor S_B in physical coordinates.
+        # Use the registered E_0 + 2*F_B cap on this same strip.
+        hybrid_energy = (742-5*a)*(25*width)**2
+        hybrid_charge = Q(18,95)
+        bob_extra = hybrid_charge-symmetric_charge
+        assert hybrid_energy > 0 and bob_extra == Q(12,665)
+    if physical:
+        physical_metrics = tuple((Q(3,20),credit,energy) for credit,energy in metrics) + (
+            (symmetric_charge,Q(0),symmetric_energy),
+            (symmetric_charge,bob_extra,hybrid_energy),
+        )
     counts = Counter()
     margins = []
     def cut(left,right,v_lo,v_hi):
@@ -2574,33 +2797,33 @@ def _common_trace_cover(width, a, b, depth_limit):
         eigenvalue_cap = z*right
         x_lo, x_hi = 4*z-R_plus, 4*z-R_minus
         assert 0 <= x_lo <= x_hi <= 4*eigenvalue_cap
-        bin_index = x_lo // eigenvalue_cap
-        rectangle_reserve = Q(0)
-        if x_hi <= (bin_index+1)*eigenvalue_cap:
-            residual_lo = x_lo-bin_index*eigenvalue_cap
-            residual_hi = x_hi-bin_index*eigenvalue_cap
-            rectangle_reserve = alpha**2 * min(
-                residual_lo*(eigenvalue_cap-residual_lo),
-                residual_hi*(eigenvalue_cap-residual_hi),
-            )
-            assert rectangle_reserve >= 0
+        rectangle_reserve = alpha**2 * _capped_rectangle_gap(eigenvalue_cap, x_lo, x_hi)
+        assert rectangle_reserve >= 0
 
         parity = z*z*((alpha-1)**2*(1-right)*el+k*k*p+
                       2*(alpha-1)*(1-right)*max(0,el-2*right))
 
         ratio = L_min/T
-        # The support tangent uses the same ratio for every later iterate in this cell.
-        coefficients = (Q(1),ratio**2)
+        # Each choice of supporting slopes stays fixed during cell feedback.
+        choices = [(Q(1),Q(1),"separate"), (ratio,ratio,"joint")]
+        if mode in ("mixed", "contraction") or symmetric:
+            choices.append((ratio+Q(1,500),ratio-Q(3,500),"split"))
         shapes = []
-        for coeff in coefficients:
-            centered_trace = coeff*n+L_min
+        for kappa_r,kappa_t,name in choices:
+            lhs_slope = 2*kappa_t-1
+            assert lhs_slope > 0
+            sigma_r, sigma_t = kappa_r**2, kappa_t**2
+            n_sigma = 4*alpha*sigma_r+2*sigma_t
+            centered_trace = n_sigma+L_min
             assert z < 2*centered_trace/25
-            norm = (coeff**2*squared_frob+8*coeff*alpha**2*z*(1-left)
+            norm = (4*alpha**2*sigma_r**2+2*sigma_t**2+8*sigma_r*alpha**2*z*(1-left)
                     +z*(L_min+alpha*(alpha-1)*R_plus)-centered_trace**2/25)
-            lhs = ((2*ratio-1)*L_min-coeff*n if coeff > 1
-                   else L_min+(L_min-T)**2/T-n)
+            rectangle_term = 2*alpha*(kappa_r-kappa_t)
+            rectangle_term *= R_minus if rectangle_term >= 0 else R_plus
+            lhs = (L_min+(L_min-T)**2/T-n if name == "separate"
+                   else lhs_slope*L_min+rectangle_term-n_sigma)
             assert lhs > 0
-            shapes.append((coeff,norm,lhs))
+            shapes.append((sigma_r,sigma_t,n_sigma,rectangle_term,lhs_slope,norm,lhs,name))
         U = n*z
         last_update = "initial"
         for _ in range(12):
@@ -2615,38 +2838,99 @@ def _common_trace_cover(width, a, b, depth_limit):
                 return "trace iteration",None
             y_sub = max(0,2*z-U+alpha*R_plus)
             wing_slope = z*(1-2*alpha*right)
-            wing_reserve = t_coeff*y_sub
+            deficit = r_coeff*x_lo+t_coeff*y_sub+rectangle_reserve
             if 2*wing_deficit <= wing_slope and alpha*wing_slope <= r_coeff:
-                wing_reserve = max(wing_reserve,y_sub*(wing_slope-y_sub))
-            deficit = r_coeff*(4*z-R_plus)+wing_reserve+rectangle_reserve
+                quadratic_deficit = r_coeff*x_lo+y_sub*(wing_slope-y_sub)
+                deficit = max(deficit, quadratic_deficit+rectangle_reserve)
+                if mode in ("mixed", "contraction") or symmetric:
+                    leakage_cap = z*(1-k*k)
+                    reserve = _shared_leakage_reserve(
+                        alpha, eigenvalue_cap, x_lo, x_hi, y_low, leakage_cap, rectangle_reserve,
+                    )
+                    if mode == "contraction" or symmetric:
+                        contraction = _contraction_reserve(
+                            alpha, eigenvalue_cap, leakage_cap, y_low, rectangle_reserve,
+                        )
+                        if contraction > reserve:
+                            counts["contraction strengthened iterates"] += 1
+                            reserve = contraction
+                    if quadratic_deficit+reserve > deficit:
+                        counts["mixed spectral strengthened iterates"] += 1
+                        deficit = quadratic_deficit+reserve
+            if coupled:
+                bound = _coupled_wing_deficit(
+                    alpha, z, right, k, U, R_plus, wing_deficit, rectangle_reserve,
+                )
+                if bound is not None and bound[0] > deficit:
+                    deficit, branch = bound
+                    counts["coupled "+branch+" improvements"] += 1
+            gram_reserves = _gram_wing_reserves(
+                alpha,z,right,k,U,R_plus,wing_deficit,rectangle_reserve,y_low,params[-1],
+            ) if gram else ()
             updates = []
             cuts = []
-            for coeff,norm,lhs in shapes:
-                qc = q+(coeff-1)*(2*alpha-n/5)
-                a1,a2 = qc+2*coeff,qc+2*z*k*k
-                complement_gap = max(0,coeff+z*(3*k*k-2-alpha*eh)+y_low)
-                complement_floor = Q(2,3)*complement_gap**2
+            for sigma_r,sigma_t,n_sigma,rectangle_term,lhs_slope,norm,lhs,name in shapes:
+                qc = q+2*alpha*(sigma_r-1)-(n_sigma-n)/5
+                a1,a2 = qc+2*sigma_t,qc+2*z*k*k
+                complement_gap = sigma_t+z*(3*k*k-2-alpha*eh)+y_low
+                complement_floor = Q(2,3)*max(0,complement_gap)**2
                 weak = Q(10,3)*qc**2
                 strong = a1*a1+a2*a2+(a1+a2)**2/3
                 marginal = strong+weak+complement_floor
                 parity_limit = params[-1]
                 orientation_floor = min(complement_floor,
                     max(Q(0),strong-Q(5,6)*(2*qc+z*parity_limit)**2))
-                assert qc >= q > 0 and strong >= Q(5,6)*(2*qc+z*parity_limit)**2
+                assert qc > 0 and strong >= Q(5,6)*(2*qc+z*parity_limit)**2
                 response = min(
                     energy*(norm-deficit-Q(3,20)*marginal-credit*(weak+orientation_floor)-
                             max(parity,_common_trace_projected_reserve(z,params,qc,Q(3,20)+credit)))
                     for credit,energy in metrics
                 )
-                name = "joint" if coeff > 1 else "separate"
+                if symmetric:
+                    projected = _common_trace_projected_reserve(z,params,qc,symmetric_charge)
+                    symmetric_response = symmetric_energy*(
+                        norm-deficit-symmetric_charge*marginal-max(parity,projected)
+                    )
+                    if symmetric_response < response:
+                        counts["symmetric metric strengthened responses"] += 1
+                        response = symmetric_response
+                if active_energy:
+                    # The extra charge uses the physical tr_A marginal floor
+                    # in either wing orientation and the same leakage interval.
+                    projected = _common_trace_projected_reserve(z,params,qc,hybrid_charge)
+                    hybrid_response = hybrid_energy*(
+                        norm-deficit-symmetric_charge*marginal
+                        -bob_extra*(weak+orientation_floor)-max(parity,projected)
+                    )
+                    if hybrid_response < response:
+                        counts["hybrid strengthened responses"] += 1
+                        response = hybrid_response
+                if physical:
+                    bound = _common_trace_physical_response(
+                        z,params,qc,complement_gap,weak,strong,parity,
+                        norm-deficit,physical_metrics,response,
+                    )
+                    if bound < response:
+                        counts["wing complement strengthened responses"] += 1
+                        response = bound
+                if gram_reserves:
+                    bound = _gram_physical_response(
+                        z,params,qc,complement_gap,weak,strong,parity,
+                        norm,physical_metrics,response,gram_reserves,
+                    )
+                    if bound < response:
+                        counts["Gram strengthened responses"] += 1
+                        response = bound
+                if on_response is not None:
+                    on_response(lhs, response)
                 if lhs**2 > response:
                     margin = lhs-upper_root(max(0,response))
                     assert margin > 0
                     cuts.append((name,margin))
                     continue
                 response_root = upper_root(response)
-                if coeff > 1:
-                    candidate = (coeff*n+response_root)/(2*ratio-1)
+                if name != "separate":
+                    candidate = (n_sigma-rectangle_term+response_root)/lhs_slope
                 else:
                     disc = 4*T*(n+response_root)-3*T*T
                     assert disc > 0
@@ -2655,6 +2939,8 @@ def _common_trace_cover(width, a, b, depth_limit):
             if cuts:
                 name,margin = cuts[0]
                 counts[name+" moment"] += 1
+                if name == "split":
+                    counts["split-only at current iterate"] += 1
                 return "moment",margin
             update,name = min(updates)
             if update >= U:
@@ -2665,8 +2951,12 @@ def _common_trace_cover(width, a, b, depth_limit):
             return "trace iteration",None
         return None,None
 
-    todo = [(h,d,Q(0),Q(1),0)]
+    domain = (h,d,Q(0),Q(1)) if cell is None else cell
+    domain_area = (domain[1]-domain[0])*(domain[3]-domain[2])
+    todo = [(*domain,0)]
     area = Q(0)
+    unresolved_cells = []
+    unresolved_area = Q(0)
     depth_reached = 0
     while todo:
         left,right,v_lo,v_hi,depth = todo.pop()
@@ -2680,9 +2970,15 @@ def _common_trace_cover(width, a, b, depth_limit):
                 margins.append(margin)
             continue
         if depth == depth_limit:
-            return dict(strip=[str(a),str(b)], unresolved=True, depth=depth,
-                        cell=list(map(str,(left,right,v_lo,v_hi))),counts=dict(counts)),None
+            if not coupled:
+                return dict(strip=[str(a),str(b)], unresolved=True, depth=depth,
+                            cell=list(map(str,(left,right,v_lo,v_hi))),counts=dict(counts)),None
+            unresolved_cells.append(list(map(str,(left,right,v_lo,v_hi))))
+            unresolved_area += (right-left)*(v_hi-v_lo)
+            continue
         counts["splits"] += 1
+        if on_split is not None:
+            on_split((left,right,v_lo,v_hi),depth)
         if depth % 2 == 0:
             mid = (left+right)/2
             todo.extend(((left,mid,v_lo,v_hi,depth+1),(mid,right,v_lo,v_hi,depth+1)))
@@ -2690,49 +2986,229 @@ def _common_trace_cover(width, a, b, depth_limit):
             mid = (v_lo+v_hi)/2
             todo.extend(((left,right,v_lo,mid,depth+1),(left,right,mid,v_hi,depth+1)))
     leaves = sum(counts[key] for key in ("wing trace","trace iteration","moment"))
-    assert leaves == counts["splits"]+1 and area == d-h
+    assert leaves + len(unresolved_cells) == counts["splits"]+1
+    assert area + unresolved_area == domain_area and (unresolved_area == 0) == (not unresolved_cells)
     assert counts["moment"] == len(margins)
     margin = min(margins,default=None)
-    return dict(strip=[str(a),str(b)], unresolved=False, depth=depth_reached,
-                leaves=leaves, checked_area=True, counts=dict(counts),
-                minimum_margin=traded_interval(margin) if margin is not None else None),margin
+    row = dict(strip=[str(a),str(b)], unresolved=False, depth=depth_reached,
+               leaves=leaves, checked_area=True, counts=dict(counts),
+               minimum_margin=traded_interval(margin) if margin is not None else None)
+    if projection:
+        row["trace_budget"] = trace_budget
+    if coupled:
+        row.update(unresolved=len(unresolved_cells), unresolved_cells=unresolved_cells,
+                   excluded_area=str(area), unresolved_area=str(unresolved_area), domain_area=str(domain_area),
+                   exact_minimum_margin=str(margin) if margin is not None else None)
+    return row,margin
 
-def check_common_trace_traded_width(mask):
-    """Exclude the closed 1/10329 endpoint in the registered real fixed-mask model."""
-    width = Q(1, 10329)
-    depth_limit = 31
+def _check_10320_refinement(width, frontier):
+    """Replay the first depth-14 parent and its alternative closed v split."""
+    assert len(frontier) == 35 and len({(a,b) for a,b,_ in frontier}) == 8
+    a,b,cell = frontier[0]
+    assert (a,b) == (Q(118),Q(473,4))
+    _,d,h,*_ = _common_trace_geometry(width,a,b,projection=True)
+    left,right,v_lo,v_hi = cell
+    assert ((left-h)/(d-h),(right-h)/(d-h),v_lo,v_hi) == (Q(127,128),1,Q(127,128),1)
+    gaps = []
+    parent,margin = _common_trace_cover(
+        width,a,b,0,mode="physical",cell=cell,
+        on_response=lambda lhs,cap: gaps.append(lhs*lhs-cap),
+    )
+    assert parent["unresolved"] == 1 and margin is None
+    assert len(gaps) == 21 and max(gaps) < 0
+    assert traded_interval(max(gaps)) == "[-10719934,-10719933)/10^12"
+    split = Q(191,192)
+    assert split == v_lo+(v_hi-v_lo)/3
+    children = ((left,right,v_lo,split),(left,right,split,v_hi))
+    results = []
+    for child,expected in zip(children,("[20976869,20976870)/10^12",
+                                        "[15642400,15642401)/10^12")):
+        row,margin = _common_trace_cover(width,a,b,0,mode="physical",cell=child)
+        assert row["unresolved"] == 0 and row["leaves"] == row["counts"]["moment"] == 1
+        assert row["checked_area"] and margin > 0 and traded_interval(margin) == expected
+        results.append(dict(cell=list(map(str,child)),margin=str(margin),margin_interval=expected))
+    return dict(kind="10320_refinement",depth14_parents=len(frontier),
+                affected_strips=8,strip=list(map(str,(a,b))),cell=list(map(str,cell)),
+                evaluations=len(gaps),best_squared_gap=str(max(gaps)),
+                best_squared_gap_interval=traded_interval(max(gaps)),
+                split_v=str(split),children=results)
+
+
+def check_common_trace_traded_width(mask, denominator=10329):
+    """Exclude the chosen closed endpoint in the registered real fixed-mask model."""
+    mode = {
+        10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
+        10327: "contraction",
+        10328: "mixed", 10329: "rect",
+    }[denominator]
+    width = Q(1, denominator)
+    depth_limit = 19 if mode in ("gram", "physical", "coupled") else 31
     ports = set(traded_ports())
     assert len(ports) == 400 and mask <= ports
     assert len(mask) == 48 and len(ports - mask) == 352
     assert check_traded_weighted_energy(mask, width) == Q(633, 5)
     assert check_traded_weighted_energy(mask, width, mixed_tie=1) == 371
     endpoints = (Q(0), Q(108)) + tuple(Q(i, 4) for i in range(436, 493))
+    if mode == "contraction":
+        # Quarter the original closed strip [118, 473/4].
+        endpoints = tuple(sorted((*endpoints, Q(1889,16), Q(945,8), Q(1891,16))))
     strips = tuple(pairwise(endpoints))
     assert endpoints[0] == 0 and endpoints[-1] == 123
     assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
     rows, margins = [], []
+    frontier14 = []
     for a, b in strips:
-        row, margin = _common_trace_cover(width, a, b, depth_limit)
+        def record_split(cell,depth):
+            if depth == 14:
+                frontier14.append((a,b,cell))
+        if denominator == 10320:
+            z,d,h,g,k,metrics,T,budget = _common_trace_geometry(width,a,b,projection=True)
+            M = 25*width
+            root_input = Q(min(1266,2597-11*a),10)*TRADED_SCHMIDT_CAP
+            root = upper_root(root_input)
+            grid = Q(1,10**12)
+            assert (root-grid)**2 <= root_input < root**2 and (root/grid).denominator == 1
+            assert 0 < b*M*M < 1 and z == (1+M*(Q(9,4)+root))**2 and 1 < z < Q(8,5)
+            assert 0 < h < d < 1 and 1-6*d+5*h > 0 and g > 1 and k > 0
+            assert metrics[0] == (0,min(129,371-2*a)*M*M)
+            assert Q(62,5) < T < Q(62,5)*z and T == min(Q(budget["new"]),Q(budget["inherited"]))
+        row, margin = _common_trace_cover(
+            width,a,b,depth_limit,mode=mode,
+            on_split=record_split if denominator == 10320 else None,
+        )
         print(dumps(row, sort_keys=True), flush=True)
-        assert not row["unresolved"], row
+        if mode not in ("gram", "physical", "coupled"):
+            assert not row["unresolved"], row
         rows.append(row)
         if margin is not None:
             margins.append(margin)
+    assert all(not row["unresolved"] for row in rows)
     totals = Counter()
     for row in rows:
         totals.update(row["counts"])
     summary = dict(
-        width=str(width), mode="rect", depth_limit=depth_limit, strips=len(rows),
+        width=str(width), mode=mode, depth_limit=depth_limit, strips=len(rows),
         leaves=sum(row["leaves"] for row in rows), depth=max(row["depth"] for row in rows),
         counts=dict(totals), unresolved=0, minimum_positive_margin=traded_interval(min(margins)),
     )
     assert min(margins) > 0
-    assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 2307, 29)
-    assert totals == {"splits": 2249, "wing trace": 268, "moment": 2039,
-                      "separate moment": 1552, "joint moment": 487}
-    assert summary["minimum_positive_margin"] == "[7047,7048)/10^12"
-    assert width-Q(1, 10332) == Q(1, 35573076)
-    assert (width/16, width/32) == (Q(1, 165264), Q(1, 330528))
+    if denominator == 10320:
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1147, 15)
+        assert totals == {
+            "splits": 1089, "wing trace": 257, "moment": 890,
+            "separate moment": 871, "joint moment": 18, "split moment": 1,
+            "split-only at current iterate": 1, "mixed spectral strengthened iterates": 2817,
+            "contraction strengthened iterates": 2866, "coupled wing improvements": 2308,
+            "coupled both improvements": 3673, "symmetric metric strengthened responses": 17874,
+            "hybrid strengthened responses": 4989, "wing complement strengthened responses": 5124,
+        }
+        assert summary["minimum_positive_margin"] == "[1826753,1826754)/10^12"
+        assert width-Q(1,10321) == Q(1,106512720)
+        assert (width/2,width/16,width/32) == (Q(1,20640),Q(1,165120),Q(1,330240))
+        summary["exact_minimum_margin"] = str(min(margins))
+        summary["gram_strict_response_improvements"] = 0
+        refinement = _check_10320_refinement(width,frontier14)
+        assert all(Q(child["margin"]) > min(margins) for child in refinement["children"])
+        print(dumps(refinement,sort_keys=True))
+    elif mode == "gram":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1136, 15)
+        assert (totals["wing trace"], totals["moment"], totals["splits"]) == (257, 879, 1078)
+        assert totals["Gram strengthened responses"] == 0
+        assert summary["minimum_positive_margin"] == "[660334,660335)/10^12"
+        assert width-Q(1, 10322) == Q(1, 106533362)
+        assert (width/2, width/16, width/32) == (Q(1, 20642), Q(1, 165136), Q(1, 330272))
+        summary["exact_minimum_margin"] = str(min(margins))
+        summary["gram_strict_response_improvements"] = totals["Gram strengthened responses"]
+    elif mode == "physical":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1125, 15)
+        assert (totals["wing trace"], totals["moment"], totals["splits"]) == (255, 870, 1067)
+        assert totals["wing complement strengthened responses"] == 5051
+        assert summary["minimum_positive_margin"] == "[338512,338513)/10^12"
+        assert width-Q(1, 10323) == Q(1, 106554006)
+        assert (width/2, width/16, width/32) == (Q(1, 20644), Q(1, 165152), Q(1, 330304))
+        summary["exact_minimum_margin"] = str(min(margins))
+    elif mode == "coupled":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1117, 15)
+        assert totals == {
+            "splits": 1059, "wing trace": 255, "moment": 862,
+            "separate moment": 844, "joint moment": 18,
+            "mixed spectral strengthened iterates": 2626, "contraction strengthened iterates": 2680,
+            "symmetric metric strengthened responses": 17190, "hybrid strengthened responses": 4866,
+            "coupled wing improvements": 2128, "coupled both improvements": 3657,
+        }
+        assert summary["minimum_positive_margin"] == "[467827,467828)/10^12"
+        assert width-Q(1, 10324) == Q(1, 106574652)
+        assert (width/2, width/16, width/32) == (Q(1, 20646), Q(1, 165168), Q(1, 330336))
+        summary["exact_minimum_margin"] = str(min(margins))
+    elif mode == "projection":
+        budgets = [row["trace_budget"] for row in rows]
+        improvements = sum(Q(trace["used"]) < Q(trace["inherited"]) for trace in budgets)
+        summary["strict_trace_improvement_strips"] = improvements
+        assert improvements == 57
+        representative = rows[strips.index((Q(485, 4), Q(243, 2)))]["trace_budget"]
+        assert Q(representative["inherited"]) == Q(12491501283489, 10**12)
+        assert Q(representative["used"]) == Q(representative["new"]) == Q(12490012035237, 10**12)
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1281, 17)
+        assert totals == {
+            "splits": 1223, "wing trace": 270, "moment": 1011,
+            "separate moment": 980, "joint moment": 21, "split moment": 10,
+            "split-only at current iterate": 10, "mixed spectral strengthened iterates": 3625,
+            "contraction strengthened iterates": 3626, "symmetric metric strengthened responses": 20050,
+        }
+        assert summary["minimum_positive_margin"] == "[1386408,1386409)/10^12"
+        assert width-Q(1, 10325) == Q(1, 106595300)
+        assert (width/2, width/16, width/32) == (Q(1, 20648), Q(1, 165184), Q(1, 330368))
+    elif mode == "hybrid":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1101, 15)
+        assert totals == {
+            "splits": 1043, "wing trace": 255, "moment": 846,
+            "separate moment": 822, "joint moment": 23, "split moment": 1,
+            "split-only at current iterate": 1, "mixed spectral strengthened iterates": 2522,
+            "contraction strengthened iterates": 2577, "symmetric metric strengthened responses": 16434,
+            "hybrid strengthened responses": 4749,
+        }
+        assert summary["minimum_positive_margin"] == "[1620440,1620441)/10^12"
+        assert width-Q(1, 10326) == Q(1, 106615950)
+        assert (width/2, width/16, width/32) == (Q(1, 20650), Q(1, 165200), Q(1, 330400))
+    elif mode == "symmetric":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1242, 16)
+        assert totals == {
+            "splits": 1184, "wing trace": 270, "moment": 972,
+            "separate moment": 931, "joint moment": 34, "split moment": 7,
+            "split-only at current iterate": 7, "mixed spectral strengthened iterates": 3350,
+            "contraction strengthened iterates": 3378, "symmetric metric strengthened responses": 19016,
+        }
+        assert summary["minimum_positive_margin"] == "[34127,34128)/10^12"
+        assert width-Q(1, 10327) == Q(1, 106636602)
+        assert (width/16, width/32) == (Q(1, 165216), Q(1, 330432))
+    elif mode == "contraction":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (61, 2243, 23)
+        assert totals == {
+            "splits": 2182, "wing trace": 280, "moment": 1963,
+            "separate moment": 1712, "joint moment": 129, "split moment": 122,
+            "split-only at current iterate": 122, "mixed spectral strengthened iterates": 10092,
+            "contraction strengthened iterates": 9353,
+        }
+        assert summary["minimum_positive_margin"] == "[181243,181244)/10^12"
+        assert width-Q(1, 10328) == Q(1, 106657256)
+        assert (width/16, width/32) == (Q(1, 165232), Q(1, 330464))
+    elif mode == "mixed":
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 2024, 25)
+        assert totals == {
+            "splits": 1966, "wing trace": 268, "moment": 1756,
+            "separate moment": 1459, "joint moment": 155, "split moment": 142,
+            "split-only at current iterate": 142, "mixed spectral strengthened iterates": 5884,
+        }
+        assert summary["minimum_positive_margin"] == "[63251,63252)/10^12"
+        assert width-Q(1, 10329) == Q(1, 106677912)
+        assert (width/16, width/32) == (Q(1, 165248), Q(1, 330496))
+    else:
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 2307, 29)
+        assert totals == {"splits": 2249, "wing trace": 268, "moment": 2039,
+                          "separate moment": 1552, "joint moment": 487}
+        assert summary["minimum_positive_margin"] == "[7047,7048)/10^12"
+        assert width-Q(1, 10332) == Q(1, 35573076)
+        assert (width/16, width/32) == (Q(1, 165264), Q(1, 330528))
     print(dumps(summary, sort_keys=True))
     print(f"PASS m_* > {width} for the fixed traded mask.")
     print("Normalized POVM half-widths excluded", width/16, width/32)
@@ -2741,9 +3217,11 @@ def check_common_trace_traded_width(mask):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    if argv[1:] == ["--ppt-10329"]:
+    if argv[1:] in (["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
+                    ["--ppt-10326"], ["--ppt-10327"], ["--ppt-10328"], ["--ppt-10329"]):
+        denominator = int(argv[1].removeprefix("--ppt-"))
         traded = check_traded_masked_threshold()
-        check_common_trace_traded_width(traded)
+        check_common_trace_traded_width(traded, denominator)
         check_radial_traded_upper(*check_r114_traded_upper(traded, check_r110_traded_upper(traded)))
         raise SystemExit(0)
     if argv[1:] == ["--ppt-10420"]:
