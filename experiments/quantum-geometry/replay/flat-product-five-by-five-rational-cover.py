@@ -1,4 +1,4 @@
-"""Exclude p5 >= 47517/2500 by exact closed-box bisection."""
+"""Exclude p5 >= 9503/500 by exact closed-box bisection."""
 
 import argparse
 from fractions import Fraction as Q
@@ -20,6 +20,7 @@ TRANSPORT_NUMERATOR = 625
 FINAL_NUMERATOR = 624
 STABILITY_NUMERATOR = 500
 GEOMETRIC_NUMERATOR = 340
+COLLISION_NUMERATOR = 300
 
 
 def ceil_div(n, d):
@@ -465,10 +466,18 @@ def skew_loss_bin_caps(sl, sh, lower_x, dh, *, high_bin):
     return retained, frobenius, trace_ratio, residual, fourth
 
 
-def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse, geometric=False):
+def fourth_cutoff(*, geometric, collision=False):
+    # Gap below 4 in the obstruction for lambda_4.
+    if collision:
+        return 43 * (GRID // 2000)
+    return GRID // (64 if geometric else 100)
+
+
+def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse,
+                  geometric=False, collision=False):
     if tl <= 0 or dh - dl > GRID//512:
         return None
-    lower_x = max(m, eta + 3*e + GRID//(64 if geometric else 100))
+    lower_x = max(m, eta + 3*e + fourth_cutoff(geometric=geometric, collision=collision))
     w_hi = sh - dl
     if min(q_hi, w_hi) < lower_x:
         return 0
@@ -493,12 +502,12 @@ def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse
 
 def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
                 refined=False, paired=False, r_high=None, combined=False, cross_frame=False,
-                orthogonal_error=False, reverse=False, stability=None, geometric=False):
+                orthogonal_error=False, reverse=False, stability=None, geometric=False, collision=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     if stability is not None:
         eta, e, q_hi = stability
-        threshold = eta + GRID//(64 if geometric else 100)
+        threshold = eta + fourth_cutoff(geometric=geometric, collision=collision)
     while pending:
         lo, hi, depth = pending.pop()
         if stability is not None and stability_excluded(sl, sh, q_hi, lo, threshold):
@@ -510,7 +519,8 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
                                      orthogonal_error=orthogonal_error, reverse=reverse)
             if reason is None and stability is not None:
                 reason = skew_loss_cut(sl, sh, tl, th, m, u, lo, hi, eta=eta, e=e,
-                                       q_hi=q_hi, r_high=r_high, reverse=reverse, geometric=geometric)
+                                       q_hi=q_hi, r_high=r_high, reverse=reverse,
+                                       geometric=geometric, collision=collision)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -525,12 +535,13 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
 def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
               refined=False, paired=False, weighted_trace=False, combined=False,
               cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
-              geometric=False):
+              geometric=False, collision=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
     q_hi = min(th, 2*th-rl)
-    if geometric and stability_excluded(sl, sh, q_hi, 0, eta + GRID//64):
+    if geometric and stability_excluded(
+            sl, sh, q_hi, 0, eta + fourth_cutoff(geometric=True, collision=collision)):
         return 0
     if sh < m or rh <= tl or rl + tl > GRID or q_hi < m or th <= m:
         return 0
@@ -546,7 +557,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
                            refined=refined, paired=paired, r_high=rh if weighted_trace else None,
                            combined=combined, cross_frame=cross_frame,
                            orthogonal_error=orthogonal_error, reverse=reverse,
-                           stability=(eta, e, q_hi) if stability else None, geometric=geometric)
+                           stability=(eta, e, q_hi) if stability else None, geometric=geometric,
+                           collision=collision)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -591,7 +603,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
 
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
-          cross_frame=False, orthogonal_error=False, reverse=False, stability=False, geometric=False):
+          cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
+          geometric=False, collision=False):
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
     assert not combined or weighted_trace
@@ -599,6 +612,7 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
     assert not orthogonal_error or cross_frame
     assert not stability or orthogonal_error
     assert not geometric or stability
+    assert not collision or geometric
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
@@ -614,7 +628,8 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
                            inner_depth=inner_depth, refined=refined, paired=paired,
                            weighted_trace=weighted_trace, combined=combined,
                            cross_frame=cross_frame, orthogonal_error=orthogonal_error,
-                           reverse=reverse and orthogonal_error, stability=stability, geometric=geometric)
+                           reverse=reverse and orthogonal_error, stability=stability,
+                           geometric=geometric, collision=collision)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -751,14 +766,15 @@ def check_landed_covers():
 
 def check_weighted_cover(limit, numerator, *, reverse=False):
     eta = numerator * (GRID // 50000)
-    geometric = numerator == GEOMETRIC_NUMERATOR
+    collision = numerator == COLLISION_NUMERATOR
+    geometric = collision or numerator == GEOMETRIC_NUMERATOR
     stability = geometric or numerator == STABILITY_NUMERATOR
     orthogonal_error = stability or numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
     *counts, splits = cover(limit, eta=eta, inner_depth=8, refined=True, paired=True,
                             weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
                             cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
                             orthogonal_error=orthogonal_error, reverse=reverse, stability=stability,
-                            geometric=geometric)
+                            geometric=geometric, collision=collision)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
@@ -784,7 +800,7 @@ def check_weighted_cover(limit, numerator, *, reverse=False):
             (148, 18), (152, 1), (164, 244), (170, 1), (172, 117), (180, 2),
             (196, 242), (202, 4), (204, 361),
         ]
-    if geometric and GRID == (50000 << 24):
+    if numerator == GEOMETRIC_NUMERATOR and GRID == (50000 << 24):
         assert (splits, leaves) == (47519, 47520)
     if numerator == STABILITY_NUMERATOR and GRID == (50000 << 24):
         assert (splits, leaves) == (27137, 27138)
@@ -806,6 +822,7 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--collision", action="store_true", help="run only the 9503/500 cover")
     modes.add_argument("--geometric", action="store_true", help="run only the 47517/2500 cover")
     modes.add_argument("--stability", action="store_true", help="run only the 19.01 cover")
     modes.add_argument("--final", action="store_true", help="run only the 59414/3125 cover")
@@ -819,7 +836,9 @@ def main():
     args = parser.parse_args()
     if args.limit <= 0:
         parser.error("--limit must be positive")
-    if args.geometric:
+    if args.collision:
+        numerators = (COLLISION_NUMERATOR,)
+    elif args.geometric:
         numerators = (GEOMETRIC_NUMERATOR,)
     elif args.stability:
         numerators = (STABILITY_NUMERATOR,)
