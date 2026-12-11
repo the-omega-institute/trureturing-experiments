@@ -1,0 +1,21 @@
+[package]
+name = "trureturing-prime-slab-box"
+version = "0.1.0-alpha.3"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "_trureturing_prime_slab_box"
+crate-type = ["cdylib","rlib"]
+
+[dependencies]
+pyo3 = { version = "0.26", features = ["extension-module","abi3-py39"] }
+sha2 = "0.10"
+num-bigint = "0.4"
+num-rational = "0.4"
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+verus_builtin_macros = "=0.0.0-2026-11-22-0344"
+
+[build-dependencies]
+pyo3-build-config = "0.26"
