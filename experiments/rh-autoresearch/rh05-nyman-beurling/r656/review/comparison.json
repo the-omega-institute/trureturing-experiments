@@ -1,0 +1,30 @@
+{
+  "scope": "comparison after independent derivation and precise next-bank proposal",
+  "program_sha256": "4f8680535986a87d3d6b6f39eb9cc7419ab3548ba98ee0f4d7bec65ec1e9d2c9",
+  "dependency_sha256": {
+    "r656/twenty_four_integral_return.json": "45f040a20ef382c47d6874919d1a547d34264db3aaaaa85470d27347cb6bb4fe",
+    "r656/review/independent_twelfth.json": "af1a97ebe988f6d5b4246cb9f1bc94c4038a0047a7b65c4d074012dfa9759fb1",
+    "r656/review/source_increment_proposal.json": "6a69673cabcce08e6984b59845a2a80efd8bd57557db6f1190f034ecc52b7bef"
+  },
+  "all_compared_fields_byte_equal": true,
+  "owner_complete_return_matches_independent": true,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "independent_derivation_preceded_owner_comparison": 1,
+    "independent_program_binding": 1,
+    "owner_program_binding": 1,
+    "independent_input_identity": 7,
+    "same_owner_input_identity": 7,
+    "byte_exact_shared_result": 23,
+    "byte_exact_differently_named_result": 5,
+    "directed_same_root_band_agreement": 2,
+    "outward_lower_end": 1,
+    "outward_upper_end": 1,
+    "literal_original_physical_problem": 1,
+    "no_unearned_milestone": 1,
+    "all_other_nineteen_analytic_strings_unchanged": 19,
+    "proposal_not_acquisition": 1
+  },
+  "total_assertions": 71
+}
