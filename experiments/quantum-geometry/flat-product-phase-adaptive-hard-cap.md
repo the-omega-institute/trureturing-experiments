@@ -4019,3 +4019,22 @@ remains open.
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r149-time271-cut.py
 ~~~
+
+### Coupled support at the common shot-276 row
+
+The two reachable branches share a row decision at paid shot 276. Write
+\(S_{273}\) for the full earlier divided-difference loss on the
+time-273 branch, and \(S_{271}\) for the divided-difference loss on the
+time-271 branch restricted to the shared row's score-stay event. With
+the fixed registered decoder family and actual row transitions,
+\[
+S_{273}+\frac{23488102400000000000}{661042961260366689113}S_{271}
+\le \frac{108}{125}.
+\]
+One common decoder attains each of two supporting-line endpoints. The
+corner formed by the separate supports exceeds the bound by \(7/125\).
+The full 279-shot minimax comparison remains open.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r150-coupled-branch-dual.py
+~~~
