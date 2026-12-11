@@ -3742,6 +3742,38 @@ against the independently reproduced rational certificate.
 python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10314
 ~~~
 
+### Strict width \(1/10313\)
+
+For the registered real trace-one \(5\otimes5\) PPT model with the
+same 48 wide and 352 narrow projectors, the selected-column Gram
+and product-overlap bounds give
+\[
+ \frac{1}{10313}<m_*<w_{139}<w_{116},
+\]
+where \(w_{139}\) is the exact-purity witness verified below.
+The closed exclusion applies at purity at least \(49/625\).
+The compactness and radial mixing argument above gives the same
+attained minimum at exact purity \(49/625\).
+
+The improvement over \(1/10314\) is \(1/106368282\). The closed
+projective half-widths about \(1/25\) are \(1/10313,1/20626\).
+The corresponding normalized POVM half-widths about \(1/400\) are
+\(1/165008,1/330016\).
+
+At \(M=25/10313\) the replay recomputes all 58 closed strips. It
+checks the registered mask digest and reconstructs each closed
+midpoint partition of \([h,d]\times[0,1]\). All 1,188 leaves close
+after 1,130 splits, with 260 wing-trace and 928 moment exclusions
+(894 separate, 28 joint, and 6 split). No cell remains unresolved.
+The maximum depth is 16, within the replay limit of 19, and the
+least positive geometric margin lies in \([350367,350368)/10^{12}\).
+The replay pins the exact rational geometry and terminal paths
+against the reproduced certificate.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10313
+~~~
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
