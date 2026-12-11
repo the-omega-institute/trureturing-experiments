@@ -536,10 +536,10 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 2/24857\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 1/10687\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}
+ \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}<\frac1{10687}
  <m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
  <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
@@ -550,7 +550,7 @@ The set of real PPT states at the target purity is closed and compact and is
 nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\), which at \(m=2/24857\) are \(1/198856,1/397712\).
+\(m/16,m/32\), which at \(m=1/10687\) are \(1/170992,1/341984\).
 Along a segment from \(I/25\), weighted deviations scale linearly and the purity
 excess over \(1/25\) scales quadratically. Thus the attained minimum is also
 the threshold for purity at least \(49/625\). Its exact value remains open.
@@ -1373,11 +1373,159 @@ holds throughout the real PPT class with the fixed mask and common state.
 Compactness gives \(m_*>2/24857\). The exact improvement over \(5/62152\)
 is \(19/1544912264\).
 
-At \(3/37285\), this replay gives seed strictly between
+At \(3/37285\), the separate leakage test gives seed strictly between
 \(-46378/10^{12}\) and \(-46377/10^{12}\) with feedback greater than one.
-That endpoint remains open. The rational witness below gives the global
-upper bound, and its neighborhood estimate applies within the stated
-centered Frobenius ball.
+The rational witness below gives the global upper bound, and its neighborhood
+estimate applies within the stated centered Frobenius ball.
+
+### A joint PPT trace bound for the rectangle and wing columns
+
+Assume \(\operatorname{tr}(\rho^2)\ge49/625\), and take \(M_0=25m_0\),
+\(F=123M_0^2\), \(E=129M_0^2\), \(s=1+(82303/10000)M_0\) and \(z=s^2\).
+These caps apply to every state in the box \(m\le m_0\) and give
+\(\|X\|_F^2\ge24-F\). Use the four-pass deficit bound \(d\) and the 24 large
+eigendirections \(Z\), with twelve on each sign. For the maximizing rectangle
+\(R\), write \(P_R\) for its projection and \(\delta=1-r^2\) for the
+squared deficit of its coefficient in \(Y=X/s\). The \(j=0,1,2\)
+deficit bounds for specified directions in \(Z\) are \(6d-(6-j)\delta\).
+
+Let \(\omega\) be the Frobenius norm of the cross-wing block of \(Y\).
+The sharpened rectangle estimate gives
+\[
+ L_R=\operatorname{tr}(P_RX^2)=4z(1-\delta)+z\omega^2,\qquad
+ L_R+\theta z\omega^2\le b^2/4,
+\]
+where \(J=\overline{\sqrt{48E/25}}\), \(b=4+J\),
+\(\theta=bE(4/5-z/(1+b/4))/(8zJ)>0\), \(h=1-b^2/(16z)\), and \(g=1+\theta\).
+Thus \(h\le\delta\le d\). Put
+\[
+ w=\omega/\sqrt2,\quad W(\delta)=\sqrt{2(\delta-h)/g},\quad
+ A(\delta)=\tfrac12(\sqrt{1-\delta}+\sqrt{1-6d+5\delta}),\quad
+ p(\delta)=\sqrt{(1-\delta)(1-6d+5\delta)} .
+\]
+
+#### Lower bound from the two wing columns
+
+Use the factor labels of the stronger wing in the geometric argument.
+This relabeling leaves the two-sign PPT conditions, the even inverse-frame
+bound, and the scalar caps on the original state available. The two largest
+wing singular values have sum at least \(2A(\delta)\) by the preceding
+one- and two-direction deficit argument. With \(\bar w\) an upper rounding
+of \(W(d)\), the replay checks \(3\bar w<A(\delta)\) using lower
+roundings of the two radicals. If the stronger skew norm \(k\) were less
+than \(w\), the wing triangle bound would give a sum at most
+\(2k+2\omega<5w<2A(\delta)\). Thus \(k\ge w\). The same triangle
+bound gives \(k>0\) when \(w=0\).
+
+Use the kernel plane \(H_0=A_0\otimes\mathbb R\lambda\) and its
+cross-wing row energy \(\gamma\) as in the shared leakage argument.
+With \(w_1=\sqrt{w^2-\gamma/2}\), the signed wing trace bound gives
+\[
+ A(\delta)\le k+w_1+\frac{\gamma}{2(k+w_1)} .
+\]
+The loss relative to \(k+w\) is \((w-w_1)(k-w)/(k+w_1)\).
+Set \(K(\delta)=A(\delta)-W(\delta)\) and
+\(k_0=\underline{\sqrt{1-d}}-\bar w\). The derivative bound below gives
+\(k\ge A(\delta)-w\ge K(\delta)\ge k_0>\bar w\). For \(w>0\),
+\(w-w_1=\gamma/[2(w+w_1)]\), so the loss is at least \(c\gamma\),
+where \(c=(k_0-\bar w)/(4\bar w(k_0+\bar w))\). At \(w=0\) both
+the loss and \(\gamma\) vanish. Squaring the resulting lower bound on \(k\)
+gives \(2k^2\ge2(A(\delta)-w)^2+4k_0c\gamma\).
+
+Choose \(a\otimes\lambda\) of unit norm in \(H_0\cap Z\) and let
+\(T=a\otimes W_0'\), with \(W_0'=W_0\ominus\mathbb R\lambda\) and
+projection \(P_T\). The same exchanged maps \(G_1,G_2\) give
+\(\|Y(a\otimes\lambda)\|^2=\|G_1\|_F^2+\|G_2\|_F^2\) and
+\(\|G_1\|_F^2\le\gamma\). The \(Y\)-images of the two columns of \(T\)
+have wing components of squared norm \(k^2\) each in
+\((a^\perp\cap A_0)\otimes W_0'\), orthogonal to the image of \(G_2\).
+Consequently, with \(L_T=\operatorname{tr}(P_T X^2)\), one has
+\(\|G_2\|_F^2\le L_T/z-2k^2\). The zero product expectation and the
+opposite-sign deficit argument give \(\|Y(a\otimes\lambda)\|^2\ge p(\delta)\).
+Together these inequalities imply
+\[
+ L_T/z\ge p(\delta)+2(A(\delta)-w)^2+(4k_0c-1)\gamma .
+\]
+The replay checks \(4k_0c>1\), so the term in \(\gamma\) is nonnegative.
+
+Set \(B=2P_R+P_T\) and \(L=\operatorname{tr}(BX^2)=2L_R+L_T\).
+Then \(L/z\ge8(1-\delta)+4w^2+p(\delta)+2(A(\delta)-w)^2\).
+This lower bound decreases in \(w\) up to \(W(\delta)\) because the derivative
+is \(12w-4A(\delta)<0\). At \(w=W(\delta)\) the first two terms are
+nonincreasing in \(\delta\) since \(g\ge1\). For positive lower roundings
+\(b_*=\underline{\sqrt{1-6d+5h}}\) and
+\(p_*=\underline{\sqrt{(1-d)(1-6d+5h)}}\), the replay checks
+\[
+ K'(\delta)\le K'_{\rm hi}=\frac{5}{4b_*}-\frac1{g\bar w}<0,\qquad
+ (p+2K^2)'(\delta)\le\frac{4+6d}{2p_*}+4k_0 K'_{\rm hi}<0
+\]
+on \((h,d]\). Continuity covers \(h\). Evaluating at \(d\) gives
+\[
+ L\ge L_0=z\bigl[9(1-d)+8(d-h)/g+2k_0^2\bigr].
+\]
+
+#### Upper bound from the two PPT signs
+
+Let \(n=\operatorname{tr}B=10\), \(v=\langle V,B\rangle\), \(G=B+XBX\),
+and \(A_+=I+V\). The common-state PPT inequalities give
+\(XA_+^{-1}X\preceq A_+\) since \(F<1\). Hilbert–Schmidt Cauchy–Schwarz
+on \(A_+^{-1/2}XB^{1/2}\) and \(A_+^{1/2}XB^{1/2}\) yields
+\(L^2\le(n+v)(L+\langle V,XBX\rangle)\), or
+\[
+ L+\frac{(L-n-v)^2}{n+v}\le n+\langle V,G\rangle .
+\]
+The centered even inverse-frame bound above subtracts \(3/20\) times
+the sum of the squared partial-trace norms from the squared Frobenius norm.
+For \(B-nI/25\), these three squared norms are \(14,32,14\),
+respectively, with the Frobenius term first. Hence
+\(v\le v_{\rm hi}=\overline{\sqrt{71E/10}}\).
+The replay checks \(L_0>n+v_{\rm hi}\). On this branch the left
+side increases with \(L\) and decreases with \(n+v\).
+
+For \(G_c=G-(n+L)I/25\), use \(P_R X P_T=0\) by maximality and
+\(P_T X P_T=0\) by first-factor alternation. The cross term is
+\(2\operatorname{tr}(BXBX)=32z(1-\delta)\). Also \(X^2\preceq zI\)
+gives \(\|XBX\|_F^2\le z\operatorname{tr}(B^2X^2)=z(L+2L_R)\).
+Use \(L_R\le b^2/4\), \(\delta\ge h\), and the checked fact that
+\(zL-(n+L)^2/25\) decreases for \(L\ge L_0\). It follows that
+\[
+ \|G_c\|_F^2\le18+32z(1-h)+z(L_0+b^2/2)-(10+L_0)^2/25 .
+\]
+
+Put \(q=4(1+z(1-d))-2(1+z)>0\), since the centering term per marginal
+diagonal is \((n+L)/5\le2(1+z)\). In the Alice marginal of \(G_c\),
+the diagonals at \(a\) and its orthogonal partner in \(A_0\) are at least
+\(q+2\) and \(q+2zk_0^2\). The rectangle terms \(2P_R+2XP_RX\)
+supply the common contribution, and \(P_T\) and \(XP_TX\) supply
+the two respective extras. In the Bob marginal the two diagonals
+along \(U_0\) are at least \(q\) from the rectangle terms. In each
+marginal the remaining three diagonal entries sum to the negative sum
+of the first two. Thus the two squared partial-trace norms sum to at least
+\[
+ D_{\rm marg}=(q+2)^2+(q+2zk_0^2)^2+
+     \tfrac13(2q+2+2zk_0^2)^2+\tfrac{10}{3}q^2.
+\]
+Taking the even part preserves both partial traces and can only decrease
+the Frobenius term. Put
+\[
+ B_{\rm hi}=18+32z(1-h)+z(L_0+b^2/2)-(10+L_0)^2/25-\tfrac3{20}D_{\rm marg}.
+\]
+The inverse-frame pairing and the preceding PPT inequality require
+\[
+ L_0-10+\frac{(L_0-10-v_{\rm hi})^2}{10+v_{\rm hi}}\le
+ \overline{\sqrt{E B_{\rm hi}}}.
+\]
+
+At \(m_0=1/10687\) the exact replay places the left side minus the right
+side in \([36340310,36340311)/10^{12}\), a contradiction. The feedback
+\(4k_0c\) is in \([1149311146525,1149311146526)/10^{12}\) even with
+the earlier leakage seed \(2k_0^2-1-d\) in
+\([-73332010465,-73332010464)/10^{12}\). The same joint trace test at
+\(1/10686\) has margin in \([-6864850,-6864849)/10^{12}\).
+Feasibility at that width remains unresolved by this test. The certified
+lower endpoint increases by \(3483/265646759\) over \(2/24857\), a
+relative increase of \(3483/21374\). The exclusion covers \(0\le m\le1/10687\)
+and gives \(m_*>1/10687\) by the attained minimum above.
 
 ### The original exact PPT ray
 
@@ -1535,4 +1683,6 @@ python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibratio
 The exact replay checks the signed outcome identity, the measurement schedule, the sharp even-energy example, the Schmidt-capped rational certificate, its rank-two witness, the shifted port weights, the probability thresholds and the two flagged masks.
 
 The width extension uses a classical proof. The replay checks its finite
-identities and rational hypotheses with Python assertions enabled.
+identities and rational hypotheses with Python assertions enabled. For the joint
+trace extension it checks the registered traded mask hash, the positive margin
+at \(1/10687\), and the negative margin of the same test at \(1/10686\).
