@@ -1406,7 +1406,7 @@ def traded_ports():
         yield pair(a, s), pair(b, t)
 
 
-def check_traded_ppt_pencil(mask, centered, shift):
+def check_traded_ppt_pencil(mask, centered, shift, *, grid=None):
     gamma = partial_transpose(centered)
     check_psd = run_path(str(Path(__file__).with_name("flat-product-ppt-signed-orbits.py")))["check_psd"]
     for value in (centered, gamma):
@@ -1414,6 +1414,11 @@ def check_traded_ppt_pencil(mask, centered, shift):
         assert sum(value[i][i] for i in range(N)) == 0
         shifted = [[(1-shift)*(i == j) + value[i][j]
                     for j in range(N)] for i in range(N)]
+        if grid is not None:
+            # The entrywise rounding residual has Frobenius norm < N in grid units.
+            # Subtracting N*I makes a PSD check imply strict positivity before rounding.
+            shifted = [[grid * entry // 1 - N * (i == j)
+                        for j, entry in enumerate(row)] for i, row in enumerate(shifted)]
         check_psd(shifted)
 
     wide_widths, narrow_widths = [], []
@@ -1569,6 +1574,39 @@ def check_traded_neighborhood(mask, witness, dual):
     print("PASS exact local PPT width above 3542530827960278/10^18 within raw radius 1/10^6.")
 
 
+def check_rational_traded_upper(mask, previous, previous_width):
+    path = Path(__file__).with_name("flat-product-four-port-rational-ppt.json")
+    fixture = loads(path.read_bytes())
+    assert fixture.keys() == {"denominator", "upper_triangle"}
+    denominator = fixture["denominator"]
+    assert type(denominator) is int and denominator > 0
+    centered = traded_triangle(fixture, denominator)
+    energy, wide, narrow = check_traded_ppt_pencil(mask, centered, Q(1, 10**18), grid=10**24)
+    assert energy == 24 and Q(N + energy, N**2) == Q(49, 625)
+
+    probabilities = {port: (1 + raw_outcome(centered, *port))/N for port in traded_ports()}
+    assert len(probabilities) == 400 and mask <= probabilities.keys()
+    assert all(value > 0 for value in probabilities.values())
+    assert sum(value/16 for value in probabilities.values()) == 1
+    width = max(wide, 2*narrow)
+    assert wide < width
+    lower = Q(3542530827976824139108, 10**24)
+    upper = Q(3542530827976824139109, 10**24)
+    assert Q(5, 53308) < lower < width < upper < previous_width
+    binding = (pair((1, 4), -1), pair((0, 4), -1))
+    assert binding not in mask and probabilities[binding] == Q(1, N) - width/2
+    assert [port for port, value in probabilities.items()
+            if (1 if port in mask else 2)*abs(value - Q(1, N)) == width] == [binding]
+
+    delta = [[value - old for value, old in zip(row, old_row, strict=True)]
+             for row, old_row in zip(centered, previous, strict=True)]
+    assert matrix_inner(delta, delta) < Q(1, 10**6)**2
+    print("PASS rational PPT witness at purity 49/625 with both raw pencils strictly above I/10^18.")
+    print("PASS all 400 projector and POVM readings, width (3542530827976824139108,3542530827976824139109)/10^24, "
+          "unique narrow binding port (14,04,-1,-1) with negative deviation.")
+    print("PASS strict width improvement within the previous closed raw Frobenius ball.")
+
+
 def check_tighter_traded_upper(mask, anchor, anchor_width):
     def unique_keys(items):
         data = dict(items)
@@ -1596,6 +1634,7 @@ def check_tighter_traded_upper(mask, anchor, anchor_width):
     print("PASS tighter rational PPT witness at purity 49/625 with width in "
           "(3542530827994,3542530827995)/10^15 and unique binding port (04,01,-1,+1).")
     check_traded_neighborhood(mask, witness, certificate["dual"])
+    check_rational_traded_upper(mask, witness, wide)
 
 
 def traded_interval(value):

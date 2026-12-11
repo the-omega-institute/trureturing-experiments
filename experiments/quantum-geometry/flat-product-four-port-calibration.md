@@ -540,14 +540,15 @@ on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
 width \(m_*\) at purity \(49/625\) satisfies
 \[
  \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}<\frac1{10687}<\frac5{53308}
- <m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
+ <m_*\le w_R<\frac{3542530827976824139109}{10^{24}}<w_W
+ <\frac{3542530828}{10^{12}}<w_S
  <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
  <m_{\rm rat}.
 \]
-The rational PPT states constructed below attain \(w_S\) and \(w_W\).
-The set of real PPT states at the target purity is closed and compact and is
-nonempty by this state. The maximum weighted port deviation is continuous,
+The rational PPT states below attain \(w_R,w_W,w_S\), so the closed and
+compact set of real PPT states at the target purity is nonempty.
+The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
 \(m/16,m/32\), which at \(m=5/53308\) are \(5/852928,5/1705856\).
@@ -1991,6 +1992,31 @@ For \(r=\|A-W\|_F\) this yields
 \(10^{-6}\) and the residual cap proves \(w(A)>3542530827960278/10^{18}\)
 throughout that closed Frobenius ball in the centered coordinates. The ball
 contains \(S\). The lower bound is local.
+
+### Rational PPT upper fixture
+
+The [integer upper triangle](replay/flat-product-four-port-rational-ppt.json)
+in zero-based cell order \(5i+j\) specifies the real symmetric matrix \(A_R\).
+Reflect the entries across the diagonal and divide by the common positive
+denominator. The replay checks \(\operatorname{tr} A_R=0\) and
+\(\|A_R\|_F^2=24\), so \(\rho_R=(I+A_R)/25\) has trace one and purity
+\(49/625\). Both \(I+A_R\) and \(I+A_R^\Gamma\) strictly dominate
+\(I/10^{18}\). The replay checks shifted integer pencils on a grid of
+scale \(10^{24}\) by exact Schur complements, allowing for an entrywise
+rounding residual of Frobenius norm less than \(25\) in grid units.
+
+On the same 48 wide and 352 narrow ports, the 400 projector probabilities
+give the width \(w_R=w(A_R)\), with
+\[
+ \frac{3542530827976824139108}{10^{24}}<w_R<
+ \frac{3542530827976824139109}{10^{24}}.
+\]
+The normalized effects \(Q_\alpha/16\) sum to probability one. The unique
+binding port is narrow, with Alice pair \((1,4)\), Bob pair \((0,4)\),
+and signs \((-1,-1)\). Its projector probability is \(1/25-w_R/2\).
+The replay also checks \(\|A_R-W\|_F<10^{-6}\), so the local lower bound
+above applies to the same ball in which this witness improves the upper
+bound.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
