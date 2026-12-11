@@ -1616,6 +1616,20 @@ def check_tangent_traded_upper(mask, baseline_width):
           "gain (18728422,18728423)/10^26.")
 
 
+def rotate_traded_witness(centered, i, j, parameter, *, bob=False):
+    # Lift a rational plane rotation to the product basis.
+    r = parameter
+    c, s = (1-r*r)/(1+r*r), 2*r/(1+r*r)
+    assert c*c+s*s == 1
+    rows = [((k, 1),) for k in range(N)]
+    for k in range(D):
+        p, q = (D*k+i, D*k+j) if bob else (D*i+k, D*j+k)
+        rows[p] = ((p, c), (q, s))
+        rows[q] = ((p, -s), (q, c))
+    return [[sum(a*b*centered[k][l] for k, a in left for l, b in right)
+             for right in rows] for left in rows]
+
+
 def r110_traded_witness(anchor):
     gamma = partial_transpose(anchor)
     even = [[(a+b)/2 for a, b in zip(row, grow)] for row, grow in zip(anchor, gamma)]
@@ -1631,16 +1645,7 @@ def r110_traded_witness(anchor):
     moved = [[alpha*a+beta*b for a, b in zip(erow, orow)]
              for erow, orow in zip(even, odd)]
 
-    # Lift the Cayley rotation of Alice's (0,1) plane by the Bob identity.
-    r = Q(2, 10**22)
-    c, s = (1-r*r)/(1+r*r), 2*r/(1+r*r)
-    assert c*c+s*s == 1
-    rows = [((i, 1),) for i in range(N)]
-    for j in range(D):
-        rows[j] = ((j, c), (D+j, s))
-        rows[D+j] = ((j, -s), (D+j, c))
-    return [[sum(a*b*moved[k][l] for k, a in left for l, b in right)
-             for right in rows] for left in rows]
+    return rotate_traded_witness(moved, 0, 1, Q(2, 10**22))
 
 
 def check_r110_traded_upper(mask):
@@ -1673,6 +1678,88 @@ def check_r110_traded_upper(mask):
     print("PASS R110 width exceeds 1/10435 and strictly improves the #2971 witness "
           "by (1955551910720,1955551910721)/10^32.")
     return centered
+
+
+def check_r114_traded_upper(mask, r110):
+    canonical = dumps(sorted((a, b, s, t) for (a, s), (b, t) in mask), separators=(",", ":"))
+    assert sha256(canonical.encode()).hexdigest() == (
+        "0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30"
+    )
+    ports = tuple(traded_ports())
+    assert len(set(ports)) == 400 and len(mask) == 48 and mask <= set(ports)
+    assert all(((a, (b, t)) in mask) == ((a, (b, -t)) in mask)
+               for a, (b, t) in ports)
+
+    r112 = rotate_traded_witness(r110, 0, 2, Q(612, 10**24), bob=True)
+    centered = rotate_traded_witness(r112, 2, 4, Q(600, 10**24), bob=True)
+    centered = rotate_traded_witness(centered, 0, 1, Q(200, 10**24))
+    centered = rotate_traded_witness(centered, 1, 4, Q(200, 10**24))
+    energy, wide, narrow = check_traded_ppt_pencil(mask, centered, Q(1, 10**24), grid=10**30)
+    assert energy == 24 and Q(N + energy, N**2) == Q(49, 625)
+
+    def weighted_scores(matrix):
+        return {port: (1 if port in mask else 2)*raw_outcome(matrix, *port)/N
+                for port in ports}
+
+    deviations = {port: raw_outcome(centered, *port)/N for port in ports}
+    assert all(0 < Q(1, N) + value < 1 for value in deviations.values())
+    assert sum(Q(1, N) + value for value in deviations.values())/16 == 1
+    scores = {port: (1 if port in mask else 2)*value
+              for port, value in deviations.items()}
+    width = max(wide, 2*narrow)
+    binding = (pair((3, 4), -1), pair((0, 1), 1))
+    companion = (binding[0], pair((0, 1), -1))
+    assert ports[361] == binding and binding not in mask and scores[binding] == width
+    other_width = max(abs(score) for port, score in scores.items() if port != binding)
+    assert scores[companion] <= other_width < width
+
+    scale = 10**32
+    lower, upper = 354253082797682393226304205266, 354253082797682393226304205267
+    assert Q(1, 10420) < Q(lower, scale) < width < Q(upper, scale)
+    assert Q(46769227, scale) < width - other_width < Q(46769228, scale)
+    r110_width = max(map(abs, weighted_scores(r110).values()))
+    r112_width = max(map(abs, weighted_scores(r112).values()))
+    assert Q(560776284, scale) < r110_width - width < Q(560776285, scale)
+    assert Q(263163215, scale) < r112_width - width < Q(263163216, scale)
+    print("PASS R114 exact trace-one PPT witness at purity 49/625, "
+          "both raw pencils strictly above I/10^24.")
+    print(f"PASS R114 all 400 projector and POVM readings, width ({lower},{upper})/10^32, "
+          "unique positive narrow binding port (34,01,-1,+1).")
+    print("PASS R114 gains over R110 and R112, all 200 Bob sign pairs have equal weights, "
+          "and the binding port's same-deviation-sign companion has strict slack.")
+    return centered, width
+
+
+def check_radial_traded_upper(centered, width):
+    # Use the checked R114 pencils, both strictly above t*I.
+    t = Q(1, 10**24)
+    gamma = partial_transpose(centered)
+    even_energy = sum(((value + transposed)/2)**2
+                      for row, grow in zip(centered, gamma)
+                      for value, transposed in zip(row, grow))
+    odd_energy = 24 - even_energy
+    assert 0 < even_energy < 1 and 0 < odd_energy < 25
+
+    a, b = 1 - 7*t/10, 1 + t/20
+    assert 0 < a < 1 < b
+    # Frobenius bounds imply either pencil moves by less than 19*t/20.
+    assert (1 - a) + 5*(b - 1) == 19*t/20
+    energy = a*a*even_energy + b*b*odd_energy
+    assert energy > 24 + 9*t/10
+    # Radial mixing gives purity 49/625 and preserves the pencil floor t/20.
+    radial_squared = 24/energy
+    assert 0 < radial_squared < 1 and Q(N + radial_squared*energy, N**2) == Q(49, 625)
+
+    # All registered readouts see only the even part and scale by a*sqrt(radial_squared).
+    width_squared = radial_squared * (a*width)**2
+    scale = 10**32
+    lower, upper = 354253082797682393226303948598, 354253082797682393226303948599
+    assert Q(1, 10420) < Q(lower, scale) < Q(upper, scale) < a*width < width
+    assert Q(lower, scale)**2 < width_squared < Q(upper, scale)**2
+    print("PASS R116 exact-purity PPT witness at trace one and purity 49/625, "
+          "both raw pencils strictly above I/(20*10^24).")
+    print(f"PASS R116 width ({lower},{upper})/10^32 with the inherited unique positive "
+          "narrow binding port (34,01,-1,+1).")
 
 
 def check_rational_traded_upper(mask, previous, previous_width):
@@ -2409,6 +2496,14 @@ if __name__ == "__main__":
     if argv[1:] == ["--ppt-10420"]:
         check_bob_frame_traded_width(check_traded_masked_threshold())
         raise SystemExit(0)
+    if argv[1:] == ["--ppt-active-port"]:
+        traded = check_traded_masked_threshold()
+        check_r114_traded_upper(traded, check_r110_traded_upper(traded))
+        raise SystemExit(0)
+    if argv[1:] == ["--ppt-radial-upper"]:
+        traded = check_traded_masked_threshold()
+        check_radial_traded_upper(*check_r114_traded_upper(traded, check_r110_traded_upper(traded)))
+        raise SystemExit(0)
     settings = check_schedule()
     check_sharp_energy_fixture(settings)
     check_four_port_frame()
@@ -2434,5 +2529,7 @@ if __name__ == "__main__":
     check_joint_traded_trace_width(traded, slope, previous_square)
     check_feedback_traded_trace_width(traded, slope, previous_square)
     check_mixed_traded_width(traded)
-    check_r110_traded_upper(traded)
+    r110 = check_r110_traded_upper(traded)
     check_bob_frame_traded_width(traded)
+    centered, width = check_r114_traded_upper(traded, r110)
+    check_radial_traded_upper(centered, width)
