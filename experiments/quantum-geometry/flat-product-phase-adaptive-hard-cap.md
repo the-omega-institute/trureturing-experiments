@@ -3995,3 +3995,27 @@ experiment.
 ~~~sh
 python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r147-ordered-obstruction.py
 ~~~
+
+### A second support cut at paid time 271
+
+Use the same 279-shot controller family and fine-report law. At the
+common paid shot 271 row, source letter 1 gives score +1 and letter 2
+holds score zero. The two rows feed separate reachable branches of
+the same controller. Hold the time-273 loss vector fixed at all 27
+ordered words while the new branch uses the replay's common tables.
+The sharp support on the earlier branch is
+\[
+\left[-672/125,\ 1114027793260366689113/209715200000000000000\right].
+\]
+For the contribution to stopped loss, its three-tilt difference
+uses the factors in the replay and equals
+\(w(r)r(r-a)\langle C,\ell\rangle\), with \(w\) the actual
+source cylinder likelihood. The replay evaluates the sharp bounds,
+gives a separating rational witness, and verifies the shared
+completion with the time-273 branch. This is an exact result for
+the specified common decoder tables. The 279-shot minimax question
+remains open.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r149-time271-cut.py
+~~~
