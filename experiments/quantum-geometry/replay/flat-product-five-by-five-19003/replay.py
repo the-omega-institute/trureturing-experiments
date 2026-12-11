@@ -228,6 +228,7 @@ def main():
     parser.add_argument("--scratch", required=True, type=Path, help="absolute private scratch directory")
     parser.add_argument("--inputs", type=Path, help="absolute path to the relocated R120 inputs")
     parser.add_argument("--overlay-inputs", type=Path, help="absolute 512- and 83-cell input directory")
+    parser.add_argument("--balanced", action="store_true", help="add the exact R124/R125 exclusions")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -244,6 +245,9 @@ def main():
             if not path.is_file():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
+
+    if args.balanced and args.overlay_inputs is None:
+        parser.error("--balanced requires --overlay-inputs")
 
     combined = None
     if args.overlay_inputs is not None:
@@ -273,7 +277,7 @@ def main():
     with TemporaryDirectory(dir=args.scratch) as work:
         work = Path(work)
         check_overlays(work, sources, args.workers, args.inputs)
-        command = [sys.executable, "-Bs", str(registered / "replay.py"),
+        command = [sys.executable, "-EBs", str(registered / "replay.py"),
                    "--workers", str(args.workers), "--boxes"]
         if relocation is not None:
             geometry_paths = work / "geometry-pins.json"
@@ -284,7 +288,7 @@ def main():
             command.extend(("--geometry-pins", str(geometry_paths)))
         def finalize(report, excluded, opened, residual):
             return combined(args.inputs, args.overlay_inputs, work, args.workers,
-                            report, excluded, opened, residual)
+                            report, excluded, opened, residual, balanced=args.balanced)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

@@ -73,7 +73,7 @@ def partition_summary(base, excluded, opened, tagged_hash):
     }
 
 
-def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, residual):
+def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, residual, *, balanced=False):
     reduced = inputs / "reduced"
     directory = work / "reduced"
     directory.mkdir()
@@ -133,7 +133,7 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
         assert final["closed_residual"][key] == geo["new"]["open_" + key]
     assert final["full_cost_excluded"]["root_fraction"] == geo["new"]["closed_root_fraction"]
 
-    return {
+    report = {
         **final, "threshold": base["threshold"], "grid": base["grid"], "root": base["root"],
         "partition_leaves": base["partition_leaves"], "global_inclusive_threshold": "open",
         "registered_partition_sha256": base["registered_partition_sha256"],
@@ -153,3 +153,7 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                 "min_low_margin_bracket_1e12", "internal_r_midpoint_split_row")},
         },
     }
+    if balanced:
+        extend = runpy.run_path(str(HERE / "balanced.py"))["extend"]
+        return extend(bundle, post, geo["selected_rows"], report, excluded, opened, BASE, partition_summary)
+    return report
