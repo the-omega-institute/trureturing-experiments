@@ -1,6 +1,7 @@
 """Exact replay of the ordered quaternion filter and its trace-zero boundary."""
 from fractions import Fraction as F
 import json
+import sys
 from typing import NamedTuple
 
 
@@ -268,5 +269,154 @@ def main():
     ), default=str, sort_keys=True))
 
 
+def trace_margin_row(family, n, w1, w2, x, expected_raw, expected_first_trace=None):
+    norm1_sq, norm2_sq, x_sq = dot(w1, w1), dot(w2, w2), dot(x, x)
+    require(w1[0] == w2[0] == 0 and norm1_sq <= 1 and norm2_sq <= 1 and x_sq <= 1,
+            (family, n, "closed filter and state premises"))
+    d1, d2 = 1 - norm1_sq, 1 - norm2_sq
+    P = d1 * d2
+    lower = P**2 / 16
+
+    row, _ = ordered_case(w1, w2, x)
+    rho = density(x)
+    product = multiply(filter_matrix(w1), filter_matrix(w2))
+    raw = congruence(product, rho)
+    determinant = product[0][0] * product[1][1] + -(product[0][1] * product[1][0])
+    require(real_trace(rho) == 1 and determinant == Gaussian(P),
+            (family, n, "input trace and determinant"))
+    require(raw == expected_raw, (family, n, "closed matrix entries"))
+    trace_value = real_trace(raw)
+    require(trace_value == row["T"] == row["norm_sq_c"] * row["D"],
+            (family, n, "actual trace and quaternion trace"))
+    if expected_first_trace is not None:
+        require(row["first_trace"] == expected_first_trace, (family, n, "first trace"))
+    if trace_value > 0:
+        normalized = normalize(raw)
+        require(normalized == linear_combination((1 / trace_value, expected_raw))
+                and real_trace(normalized) == 1 and read_bloch(normalized) == row["output"],
+                (family, n, "normalized matrix and readout"))
+    else:
+        require(trace_value == 0 and raw == ((ZERO, ZERO), (ZERO, ZERO))
+                and normalize(raw) is None and row["output"] is None,
+                (family, n, "zero trace and unavailable normalization"))
+    ratio = None
+    if P > 0:
+        require(0 < lower < trace_value, (family, n, "strict trace margin"))
+        ratio = trace_value / P**2
+    return dict(family=family, n=n, w1=w1, w2=w2, x=x, x_sq=x_sq,
+                d1=d1, d2=d2, P=P, lower=lower, T=trace_value,
+                trace_margin=trace_value - lower, ratio=ratio, first_trace=row["first_trace"],
+                raw_matrix=raw, output=row["output"], norm_sq_c=row["norm_sq_c"], D=row["D"])
+
+
+def collinear_margin_row(family, n, a, b, x):
+    A, B = (1 + a) * (1 + b), (1 - a) * (1 - b)
+    x0, x1, z = x
+    upper_right = Gaussian(A * B * x0 / 2, -A * B * x1 / 2)
+    upper_diag, lower_diag = (1 + z) * A**2 / 2, (1 - z) * B**2 / 2
+    expected = ((Gaussian(upper_diag), upper_right),
+                (upper_right.conjugate(), Gaussian(lower_diag)))
+    row = trace_margin_row(family, n, vscale(a, QK), vscale(b, QK), x, expected)
+    require(row["P"] == A * B and row["T"] == upper_diag + lower_diag,
+            (family, n, "collinear deficit and trace"))
+    if row["P"] > 0:
+        require(row["ratio"] == (1 + z) / (2 * B**2) + (1 - z) / (2 * A**2),
+                (family, n, "collinear ratio"))
+    return row
+
+
+def trace_margin_sweep():
+    optimum = F(1, 16)
+    half = F(1, 2)
+    minus_k, plus_k = (F(0), F(0), F(-1)), (F(0), F(0), F(1))
+    grid = (2, 3, 4, 10, 100, 1000, 10**6)
+    rows = []
+    previous_boundary, previous_interior = F(1), F(1)
+    for n in grid:
+        a = 1 - F(1, n)
+        perturbation = F(1, n**5)
+        z = -1 + perturbation
+        boundary = collinear_margin_row("sharp_boundary", n, a, a, minus_k)
+        interior = collinear_margin_row("sharp_interior", n, a, a, (F(0), F(0), z))
+        off_axis = collinear_margin_row(
+            "sharp_off_axis", n, a, a, (perturbation / 3, 2 * perturbation / 3, z))
+        require(boundary["x_sq"] == 1 and interior["x_sq"] < 1 and off_axis["x_sq"] < 1
+                and off_axis["raw_matrix"][0][1].re != 0
+                and off_axis["raw_matrix"][0][1].im != 0,
+                (n, "boundary and two interior states with complex off-axis readout"))
+        boundary_ratio = F(n, 2 * n - 1)**4
+        interior_ratio = (1 - perturbation / 2) * boundary_ratio + F(1, 2 * n)
+        require(boundary["T"] == F(1, n**4) and boundary["P"] == F((2 * n - 1)**2, n**4)
+                and optimum < boundary["ratio"] == boundary_ratio < previous_boundary,
+                (n, "sharp boundary formulas and descent"))
+        require(boundary_ratio < interior["ratio"] == off_axis["ratio"] == interior_ratio
+                < min(previous_interior, boundary_ratio + F(1, 2 * n)),
+                (n, "sharp interior formula and descent"))
+        if n >= 4:
+            require(boundary_ratio - optimum <= F(1, 4 * n)
+                    and interior_ratio - optimum < F(3, 4 * n), (n, "limit bounds"))
+        previous_boundary, previous_interior = boundary_ratio, interior_ratio
+        rows.extend((boundary, interior, off_axis))
+
+    thresholds = {"sharp_boundary": ((10, F(1, 12)), (100, F(13, 200))),
+                  "sharp_interior": (), "sharp_off_axis": ()}
+    for family, cases in thresholds.items():
+        thresholds[family] = (*cases, (10**6, optimum + F(1, 10**6)))
+        for n, coefficient in thresholds[family]:
+            witness = next(row for row in rows if row["family"] == family and row["n"] == n)
+            require(witness["ratio"] < coefficient, (family, n, coefficient, "reject larger coefficient"))
+
+    for n in (2, 10, 1000):
+        a = 1 - F(1, n)
+        for family, left, right in (("left_approach", a, half), ("right_approach", half, a)):
+            row = collinear_margin_row(family, n, left, right, minus_k)
+            require(row["T"] == F(1, 4 * n**2) and row["ratio"] == F(2 * n, 3 * (2 * n - 1))**2
+                    and row["ratio"] > F(1, 9), (family, n, "one-filter endpoint approach"))
+            rows.append(row)
+
+    for family, a, b, expected_deficits in (
+        ("left_closed", F(1), half, (0, F(3, 4))),
+        ("right_closed", half, F(1), (F(3, 4), 0)),
+        ("both_closed", F(1), F(1), (0, 0)),
+    ):
+        zero = collinear_margin_row(family, None, a, b, minus_k)
+        antipode = collinear_margin_row(family + "_antipode", None, a, b, plus_k)
+        require((zero["d1"], zero["d2"]) == expected_deficits
+                and zero["T"] == zero["P"] == zero["lower"] == antipode["P"] == 0
+                and zero["ratio"] is antipode["ratio"] is zero["output"] is None
+                and antipode["T"] > 0 and antipode["output"] == plus_k,
+                (family, "strictness loss and positive antipode"))
+        rows.extend((zero, antipode))
+
+    # The left endpoint is the original #3085 rank-one witness. At the right
+    # endpoint the input belongs to the right filter's kernel.
+    minus_i = (F(-1), F(0), F(0))
+    half_j = vscale(half, QJ)
+    for n, a in ((10, F(9, 10)), (None, F(1))):
+        scale = (1 - a)**2
+        a_i = vscale(a, QI)
+        require(multiply(filter_matrix(a_i), filter_matrix(half_j))
+                != multiply(filter_matrix(half_j), filter_matrix(a_i)), "noncommuting control")
+        for family, w1, w2, x, first_trace, trace_value, out_x, out_y in (
+            ("noncommuting_left", a_i, half_j, (F(-3, 5), F(-4, 5), F(0)),
+             F(9, 20), F(9, 20) * scale, F(-1), F(0)),
+            ("noncommuting_right", half_j, a_i, minus_i,
+             scale, F(5, 4) * scale, F(-3, 5), F(4, 5)),
+        ):
+            diagonal = Gaussian(trace_value / 2)
+            off_diagonal = Gaussian(trace_value * out_x / 2, -trace_value * out_y / 2)
+            expected = ((diagonal, off_diagonal), (off_diagonal.conjugate(), diagonal))
+            row = trace_margin_row(family, n, w1, w2, x, expected, first_trace)
+            require(row["T"] == trace_value and (row["P"] == 0) == (n is None),
+                    (family, n, "noncommuting trace and strict-filter guard"))
+            rows.append(row)
+
+    print(json.dumps(dict(coefficient=optimum, grid=grid, thresholds=thresholds, rows=rows),
+                     default=str, sort_keys=True))
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--trace-margin-sweep"]:
+        trace_margin_sweep()
+    else:
+        main()
