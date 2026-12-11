@@ -1,4 +1,4 @@
-"""Check the R103 projected Born rows and exact uniform risk interpolation."""
+"""Check the projected Born rows and the direct and interpolated risk bounds."""
 
 from argparse import ArgumentParser
 from collections import Counter
@@ -13,11 +13,14 @@ HERE = Path(__file__).resolve().parent
 POLICY = HERE / "flat-product-phase-observable-policy.cpp"
 PHYSICAL = HERE / "flat-product-phase-product-converse.py"
 CAPTURE = HERE / "phase-r103-captures" / "observable-policy.txt"
+DIRECT_CAPTURE = HERE / "phase-r105-captures" / "observable-policy.txt"
 HORIZON = 279
 AGREE, DISAGREE = F(14, 125), F(6, 125)
 TARGET = F(1, 20)
 PPM = 10**6
 BALANCED_RADIUS = F(52, PPM)
+DIRECT_TV_UNITS = 49223
+DIRECT_RADIUS = F(DIRECT_TV_UNITS, 10**9)
 
 
 def pinned_bytes(path, digest):
@@ -57,7 +60,8 @@ def check_projected_rows():
                 active = [edge for edge, keep in zip(live, bits) if keep]
                 nominal_hits, balanced_hits = Counter(), Counter()
                 for ((_, a, u), (_, b, v)), p, q in zip(pairs, nominal, balanced):
-                    assert p >= F(3, 125) and q > 0
+                    assert F(3, 125) <= p <= F(7, 125) and q > 0
+                    assert DIRECT_RADIUS <= p and p + DIRECT_RADIUS <= 1
                     hits = [edge for edge in active if edges[edge] == (a, b)]
                     assert len(hits) <= 1
                     if hits:
@@ -88,8 +92,21 @@ def check_projected_rows():
     print(f"exact raw cells={cells} projected cap patterns={patterns} sha256={row_hash}")
 
 
+def read_risk(line, model, ppm, tv_units):
+    match = re.fullmatch(
+        rf"{model} radius_ppm={re.escape(str(ppm))} raw_tv={tv_units}/1000000000 "
+        r"risk=\[(\d+),(\d+)\]/1000000000000 strict_pass=([01])",
+        line,
+    )
+    assert match is not None
+    lower, upper, passes = map(int, match.groups())
+    assert 0 <= lower <= upper <= 10**12 and upper - lower == HORIZON
+    assert passes == (F(upper, 10**12) < TARGET)
+    print(line)
+    return F(lower, 10**12), F(upper, 10**12)
+
+
 def read_capture(path):
-    pinned_bytes(POLICY, "9f481245cade5216fd3c025c45fdfeb20aa1446d4f9903e38fc1e2a397a763f3")
     lines = pinned_bytes(
         path, "5888806eae2802f6dc8d8d9b820d825594e128357950a89455578619904c983e"
     ).decode("ascii").splitlines()
@@ -101,17 +118,7 @@ def read_capture(path):
     assert len(lines) == 5
     bounds = []
     for line, model, ppm in zip(lines[2:], ("joint_tv", "joint_tv", "balanced"), (48, 50, 52)):
-        match = re.fullmatch(
-            rf"{model} radius_ppm={ppm} raw_tv={ppm*1000}/1000000000 "
-            r"risk=\[(\d+),(\d+)\]/1000000000000 strict_pass=([01])",
-            line,
-        )
-        assert match is not None
-        lower, upper, passes = map(int, match.groups())
-        assert upper - lower == HORIZON
-        assert passes == (F(upper, 10**12) < TARGET)
-        bounds.append((F(lower, 10**12), F(upper, 10**12)))
-        print(line)
+        bounds.append(read_risk(line, model, ppm, ppm*1000))
     return bounds
 
 
@@ -154,15 +161,37 @@ def check_interpolation(bounds):
     print("strict_279_uniform_success=PASS")
 
 
+def check_direct(path):
+    lines = pinned_bytes(
+        path, "af66af2e12bb8fa9c2dfa5c96441801c14194e8c812c72adb23ab8b5f7ee4c49"
+    ).decode("ascii").splitlines()
+    assert len(lines) == 3
+    assert lines[:2] == [
+        "caps=12,12,12,12,4,13 tune=50000 shared_penalty=50000 "
+        "orbit_states=3107230 oriented_states=94921875",
+        "planning_grid_reliability=966414864/1073741824",
+    ]
+    lower, upper = read_risk(lines[2], "joint_tv", "49.223", DIRECT_TV_UNITS)
+    assert (lower, upper) == (F(49999999452, 10**12), F(49999999731, 10**12))
+    margin = TARGET - upper
+    assert margin == F(269, 10**12) > 0
+    print(f"direct_safe_ppm={PPM*DIRECT_RADIUS} raw_tv={DIRECT_RADIUS} margin={margin}")
+    print("strict_279_direct_uniform_success=PASS")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path, default=CAPTURE,
-                        help="path to a regenerated native endpoint capture")
+                        help="path to a regenerated R103 endpoint capture")
+    parser.add_argument("--direct-capture", type=Path, default=DIRECT_CAPTURE,
+                        help="path to a regenerated R105 endpoint capture")
     args = parser.parse_args()
+    pinned_bytes(POLICY, "9b79f1b6aabb0969ae069a204b532c664be91bfaf8c9edd8d791227643707b90")
     check_projected_rows()
     check_interpolation(read_capture(args.capture))
+    check_direct(args.direct_capture)
 
 
 if __name__ == "__main__":
