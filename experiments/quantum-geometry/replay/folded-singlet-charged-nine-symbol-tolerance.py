@@ -3,6 +3,7 @@
 All modes use the exact terminal tables. The R125 check also uses the
 replayed R124 catalogue and directed unprojected support output. Run with assertions.
 The prefix transition generator and the lower-support kernel are separate.
+For the R213 cut, append the R137 dispatch certificate and native support capture.
 """
 from bisect import bisect_right
 from fractions import Fraction
@@ -20,7 +21,7 @@ if finite_record in (["--four-record"], ["--six-record"]):
     assert len(argv) == 4, f"Usage: {argv[1]} DEPTH2_WITNESSES FRONTIER3"
     depth_two_path, depth_three_path = map(Path, argv[2:])
 else:
-    assert len(argv) in (5, 6)
+    assert len(argv) in (5, 6, 7)
     depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:5])
 den = 2000
 unit = 10**12
@@ -510,6 +511,69 @@ def check_r137(certificate_path):
         "paid_cap_bracket": [1293, 1294],
     }
 
-if len(argv) == 6:
-    output["R137_size_budget"] = check_r137(Path(argv[5]))
+def check_first_five_repair(r137, support_capture):
+    """Combine registered continuation support with the four fixed R137 branches."""
+    with support_capture.open("rb") as stream:
+        horizon = [line for line in stream if line.startswith(b"1292 ") and len(line.split()) == 3]
+    assert sha256(b"".join(horizon)).hexdigest() == (
+        "9ad0718dd264b2502974a830b3f17f57bd2581a81acb746d6800c31d3d665d0f"
+    ), "expected the R130 horizon-1292 support row"
+    cells = {index: cell for _, index, cell in (map(int, line.split()) for line in horizon)}
+
+    weight, step = Fraction(51, 50), Fraction(1001, 1000)
+    null = [Fraction(61 * n1 + 99 * n5, 160 * den)
+            for n1, n5 in zip(nulls[1], nulls[5], strict=True)]
+    signal = [Fraction(numerator, den) for numerator in signal_attained[0]]
+    free = []
+    for slot, index in enumerate((-350, 498, -13, 13, 13)):
+        slope = weight * null[slot] / signal[slot]
+        lattice_weight = Fraction(1023, 1000) * step**index
+        assert lattice_weight <= slope < lattice_weight * step
+        lower = signal[slot] * Fraction(cells[index], u48)
+        free.append((slot, index, cells[index], lower))
+
+    leaves = {index: (al, bl) for index, al, _, bl, _ in r137["leaf_bounds"]}
+    child_scale = r137["scales"][1]
+    fixed = []
+    for slot in range(5, 9):
+        sizes, misses = zip(*(leaves[index] for index in r137["dispatch"][slot]), strict=True)
+        al = dots((nulls[1],), sizes)[0]
+        bl = dots((signal_attained[0],), misses)[0]
+        lower = (weight * null[slot] * al + signal[slot] * bl) / child_scale
+        fixed.append((slot, al, bl, lower))
+
+    free_lower = sum(lower for _, _, _, lower in free)
+    fixed_lower = sum(lower for _, _, _, lower in fixed)
+    cap = (1 + weight) * g
+    excess = free_lower + fixed_lower - cap
+    assert excess > 0
+    miss_floor = charge(g + excess)
+    return {
+        "free_branches": [{"slot": slot, "lattice_index": index, "cell": cell,
+                           "weighted_good_lower": str(lower)}
+                          for slot, index, cell, lower in free],
+        "fixed_branches": [{"slot": slot, "size_N1_numerator": al, "miss_S0_numerator": bl,
+                            "weighted_good_lower": str(lower)}
+                           for slot, al, bl, lower in fixed],
+        "fixed_branch_risk_denominator": child_scale,
+        "weighted_good_free_lower": str(free_lower),
+        "weighted_good_fixed_lower": str(fixed_lower),
+        "weighted_good_cap": str(cap),
+        "weighted_good_excess_lower": str(excess),
+        "charged_size_cap": str(target),
+        "charged_miss_lower_at_size_cap": str(miss_floor),
+    }
+
+
+if len(argv) >= 6:
+    certificate = Path(argv[5])
+    if len(argv) == 7:
+        assert sha256(certificate.read_bytes()).hexdigest() == (
+            "a3583257eb6d8cdbaf2956b8bf665d2b2d54facb8fae6a07e168f939029c2494"
+        ), "expected the original R137 size_budget certificate"
+    output["R137_size_budget"] = check_r137(certificate)
+    if len(argv) == 7:
+        output["R213_first_five_repair"] = check_first_five_repair(
+            output["R137_size_budget"], Path(argv[6])
+        )
 print(json.dumps(output, indent=2, allow_nan=False))
