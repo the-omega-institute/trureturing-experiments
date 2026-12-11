@@ -440,3 +440,7 @@ The [slowly diverging Hankel profile](slow-hankel.md) extends this window.
 The [longitudinal affine-null transfer](affine-null.md) derives the exact
 affine map and conditional moving-null estimates, including the nested
 limits, using the same prepared model and cutoff.
+
+The [oblique affine-null transfer](oblique-null.md) gives angle-uniform
+conditional estimates and two witnesses with degenerating longitudinal
+momentum. Its exact replay is oblique-check.py.
