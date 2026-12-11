@@ -1,0 +1,1 @@
+exact finite-difference arithmetic OK: 1296 quotient cases and 5184 signed endpoint perturbations
