@@ -536,10 +536,10 @@ purity assumption.
 For one real symmetric trace-one PPT state, center the 400 product-projector
 probabilities at \(1/25\). Use true unconditional probability half-width \(m\)
 on the fixed 48 traded ports above and \(m/2\) on the other 352 ports. For
-\(0\le m\le 1/10687\) the purity is strictly below \(49/625\). The minimum
+\(0\le m\le 5/53308\) the purity is strictly below \(49/625\). The minimum
 width \(m_*\) at purity \(49/625\) satisfies
 \[
- \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}<\frac1{10687}
+ \frac1{12432}<\frac1{12431}<\frac5{62152}<\frac2{24857}<\frac1{10687}<\frac5{53308}
  <m_*\le w_W<\frac{3542530828}{10^{12}}<w_S
  <\frac{3542530982}{10^{12}}
  <\sqrt{\frac{31373814574618272556816}{2500000013557031277248554375}}
@@ -550,7 +550,7 @@ The set of real PPT states at the target purity is closed and compact and is
 nonempty by this state. The maximum weighted port deviation is continuous,
 so the strict lower bound holds at the attained minimum. For the normalized
 effects \(Q_\alpha/16\) the center is \(1/400\) and the half-widths are
-\(m/16,m/32\), which at \(m=1/10687\) are \(1/170992,1/341984\).
+\(m/16,m/32\), which at \(m=5/53308\) are \(5/852928,5/1705856\).
 Along a segment from \(I/25\), weighted deviations scale linearly and the purity
 excess over \(1/25\) scales quadratically. Thus the attained minimum is also
 the threshold for purity at least \(49/625\). Its exact value remains open.
@@ -1527,6 +1527,168 @@ lower endpoint increases by \(3483/265646759\) over \(2/24857\), a
 relative increase of \(3483/21374\). The exclusion covers \(0\le m\le1/10687\)
 and gives \(m_*>1/10687\) by the attained minimum above.
 
+### A weighted mask estimate and two common-state trace updates
+
+Keep the same real symmetric trace-one state \(\rho\), with both
+\(\rho,\rho^\Gamma\succeq0\) and \(25\rho=I+V+X\).
+For each unit product projector \(Q_\alpha\), put
+\(y_\alpha=\langle V,Q_\alpha\rangle\). Since the odd part has zero
+product expectation, the true centered projector probability is
+\(\operatorname{tr}(\rho Q_\alpha)-1/25=y_\alpha/25\).
+The fixed 48/352 traded mask gives \(|y_\alpha|\le M\) on the wide ports
+and \(|y_\alpha|\le M/2\) on the narrow ports, where \(M=25m\).
+The mask includes both Bob signs together at each Alice sign and edge
+pair. Its canonical serialization has SHA256
+`0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30`.
+
+#### Joint weighted energy and odd slope
+
+Let \(\mathcal S=\mathcal S_A\otimes\mathcal S_B=\mathcal A^*\mathcal A\)
+be the frame operator of the 400 signed product-projector readouts on
+the even subspace \(\mathrm{Sym}_5\otimes\mathrm{Sym}_5\).
+Each local frame is identity on the
+symmetric off-diagonal subspace. Its diagonal block has diagonal 2 and
+off-diagonal \(1/2\), giving traceless-diagonal and scalar eigenvalues \(3/2,4\).
+In particular \(I\otimes\mathcal S_B\succeq I\).
+
+For \(M>0\) divide \(V\) by \(M\) to obtain \(W\). Contract \(W\) against a
+fixed Bob projector \(Q_{b,t}\) to form the Alice matrix \(H_{b,t}\).
+Write \(r_i=(H_{b,t})_{ii}\). The two normalized Alice-sign readouts on
+edge \(a=(i,k)\) obey \(p_a+q_a=r_i+r_k\) and
+\(p_a-q_a=2(H_{b,t})_{ik}\). Thus the sum of
+\(\sum_i r_i^2+\tfrac12\sum_a(p_a-q_a)^2\) over Bob projectors is
+\(\langle W,(I\otimes\mathcal S_B)W\rangle\ge\|W\|_F^2\).
+Maximize seven times \(\sum_a(p_a^2+q_a^2)\) plus three times this
+per-projector surrogate. The two Bob signs have identical width boxes.
+
+The ten incidence rows span the five \(r_i\), so the block polytope is
+bounded. A continuous convex objective on this compact polytope attains
+a maximum at a vertex. At least one of \(p_a,q_a\)
+must be at an endpoint on each edge, or their difference can be perturbed
+with fixed \(r\). Where both are active the incidence rows must span,
+or \(r\) can be perturbed in their joint nullspace while preserving one
+active endpoint per other row. Therefore enumerate the 162 invertible
+five-row bases and all signed sums of endpoints. Global sign reversal
+allows the first nonzero sum to be positive. For fixed \(r\), an endpoint
+maximizing \(|p_a-q_a|\) maximizes both quadratic terms.
+For the ten Bob pairs in lexicographic order, the two-sign maxima are
+\(357/2,951/8,211/2,211/2,951/8,211/2,211/2,1191/8,951/8,160\).
+Their sum is 1266. The replay enumerates in units of one eighth of the
+normalized readout to keep the endpoint arithmetic integral. Summing the
+block bounds and multiplying by \(M^2\) gives
+\[
+ 7\sum_\alpha y_\alpha^2+3\|V\|_F^2\le1266M^2.
+\]
+A witness sets the plus block to its maximizer and
+the minus block to its negative using only Bob off-diagonal entries,
+with disjoint supports for distinct Bob pairs. The replay checks all
+400 ports, even parity, trace and strict diagonal dominance of the
+normalized PPT witness \(\rho=(I+MW)/25\) at the endpoint. The
+normalized readout and Frobenius energies are 129 and 121, respectively.
+Hence \(\langle V,\mathcal H V\rangle\le(633/5)M^2\) for
+\(\mathcal H=(7/10)\mathcal S+(3/10)I\). At \(M=0\) the frame forces \(V=0\).
+
+For the preceding weighted shifted dual, choose a unit eigenvector
+\(u\) of \(X\) with eigenvalue of maximal absolute value when \(X\ne0\).
+Its largest squared Schmidt coefficient is at most \(1/2\). The centered even
+projection \(P_0=(uu^\mathsf T+(uu^\mathsf T)^\Gamma)/2-I/25\) obeys
+\(\langle (I-\mathcal S/4)P_0,\mathcal H^{-1}(I-\mathcal S/4)P_0\rangle
+\le C_0=3576398809/12720000000\) by the preceding replayed Schmidt cover. The 48 wide
+projectors sum to \(2(I-|4,4\rangle\langle4,4|)\) and all 400 sum to \(16I\).
+Thus \(|\langle V,\mathcal SP_0\rangle|\le9M\).
+Cauchy–Schwarz in \(\mathcal H\) and testing the relevant PPT sign yield
+\(\|X\|_{\mathrm{op}}\le1+KM\) for
+\(K=9/4+\overline{\sqrt{(633/5)C_0}}=4108089423441/500000000000\).
+This also holds for \(X=0\). A bar denotes strict upward rounding at
+grid \(10^{-12}\), and the corresponding downward bound is one grid
+step below it.
+
+#### Trace updates on the original state
+
+At \(m_0\), take the preceding joint trace proof with the improved odd
+slope \(K\), \(s=1+25Km_0\), \(z=s^2\), \(F=123(25m_0)^2\)
+and \(E=129(25m_0)^2\). The four-pass deficit cap, rectangle tangent,
+wing estimates and all their scalar guards are recomputed with these
+values. In particular \(F<1\), \(0<h<d<1\), and \(L\ge L_0\) for the
+same maximizing rectangle and wing choice as above, where
+\[
+ L_0=z[9(1-d)+8(d-h)/g+2k_0^2].
+\]
+The joint trace proof uses the mask only through the scalar caps and the
+odd slope. Its relabeling of the stronger wing preserves those caps.
+
+Set \(B=2P_R+P_T\), \(n=10\), \(A=I+V\), \(t=\operatorname{tr}(BA)\),
+\(L=\operatorname{tr}(BX^2)\) and \(G=B+XBX\).
+For \(S=\operatorname{tr}(BXA^{-1}X)\) and
+\(U_A=\operatorname{tr}(BXAX)\), the mixed trace inequality has the
+exact slack
+\[
+ n+\langle V,G\rangle-L-\frac{(L-t)^2}{t}
+ =\frac{(t-S)U_A+SU_A-L^2}{t}\ge0 .
+\]
+Indeed, the common-state PPT signs imply \(XA^{-1}X\preceq A\),
+so \(0\le S\le t\) and \(U_A\ge0\).
+Hilbert–Schmidt Cauchy–Schwarz gives \(L^2\le SU_A\).
+The centered inverse-frame estimate for \(B\) gives
+\(t\le T=10+\overline{\sqrt{71E/10}}<L_0\).
+With \(H_2=X^2\preceq zI\), the norm inequality used above follows from
+\[
+ z\operatorname{tr}(B^2H_2)-\operatorname{tr}(BH_2BH_2)
+ =\operatorname{tr}(BH_2B(zI-H_2))\ge0.
+\]
+For \(G_c=G-(n+L)I/25\), the resulting centered Frobenius cap is
+\[
+ C_G=18+32z(1-h)+z(L_0+b^2/2)-(n+L_0)^2/25.
+\]
+
+For any established upper bound \(L\le U\), put
+\[
+ q_U=4(1+z(1-d))-(n+U)/5.
+\]
+The actual centering term in each marginal is \((n+L)/5\).
+The preceding marginal argument therefore applies with this improved
+lower bound \(q_U\) in place of \(q\). For \(q_U>0\), write
+\(a_1=q_U+2\) and \(a_2=q_U+2zk_0^2\). The sum of the squared marginal
+norms is at least
+\[
+ D_U=a_1^2+a_2^2+(a_1+a_2)^2/3+10q_U^2/3 .
+\]
+Even projection preserves the partial traces and contracts the norm.
+Start at \(U_0=nz\), and set
+\(R_U=\overline{\sqrt{E(C_G-3D_U/20)}}\).
+On the branch \(L\ge L_0>T\ge t>0\), the inverse-frame pairing and
+mixed trace inequality imply
+\[
+ L+(L-T)^2/T\le n+R_U .
+\]
+Solving the quadratic and rounding upward gives another upper bound
+\[
+ U_{\rm next}=\tfrac12(T+\overline{\sqrt{4T(n+R_U)-3T^2}}).
+\]
+Apply this update twice. Each uses the established bound on the same
+\(L\) of the same state and the same rectangle and wing projections.
+The last required inequality is
+\[
+ L_0-n+(L_0-T)^2/T\le R_{U_2}.
+\]
+
+At \(m_0=5/53308\), the exact replay places the left side minus the
+right side in \([2618396,2618397)/10^{12}\). It checks the positivity
+guards, the decreasing bounds \(U_0>U_1>U_2\ge L_0\), and the positive
+squared comparison. The two updates with the earlier slope \(82303/10000\)
+at this width yield margin \([-648447,-648446)/10^{12}\).
+At \(m_0=2/21323\) the improved slope and two updates yield margin
+\([-1700064,-1700063)/10^{12}\), leaving feasibility there open.
+
+By nesting the boxes the positive margin excludes purity at least
+\(49/625\) for all \(0\le m\le5/53308\). The exact upper ray and
+compactness argument above give the strict attained-minimum bound
+\(m_*>5/53308>1/10687\), an increase of \(127/569702596\) in the
+projector half-width. For the complete 400-effect POVM
+\(Q_\alpha/16\), the center is \(1/400\), and the endpoint wide and
+narrow probability half-widths are \(5/852928\) and \(5/1705856\).
+The exact critical value of the real fixed-mask PPT problem remains open.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
@@ -1686,3 +1848,10 @@ The width extension uses a classical proof. The replay checks its finite
 identities and rational hypotheses with Python assertions enabled. For the joint
 trace extension it checks the registered traded mask hash, the positive margin
 at \(1/10687\), and the negative margin of the same test at \(1/10686\).
+
+The weighted mask extension additionally enumerates all 162 invertible
+five-row incidence bases for each distinct Bob width pattern, checks the
+sharp weighted energy, and verifies the two common-state trace updates.
+It checks the strict positive margin at \(5/53308\), the comparison with
+the earlier slope, and the negative margin at \(2/21323\). All of these
+checks use exact rational arithmetic and outward-rounded square roots.

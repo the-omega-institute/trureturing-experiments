@@ -1598,6 +1598,253 @@ def check_tighter_traded_upper(mask, anchor, anchor_width):
     check_traded_neighborhood(mask, witness, certificate["dual"])
 
 
+def traded_interval(value):
+    grid = 10**12
+    n = value * grid // 1
+    return f"[{n},{n+1})/10^12"
+
+
+def traded_rational_inverse(matrix):
+    size = len(matrix)
+    rows = [[Q(v) for v in row] + [Q(i == j) for j in range(size)]
+            for i, row in enumerate(matrix)]
+    for i in range(size):
+        pivot = next((k for k in range(i, size) if rows[k][i]), None)
+        if pivot is None:
+            return None
+        rows[i], rows[pivot] = rows[pivot], rows[i]
+        rows[i] = [v / rows[i][i] for v in rows[i]]
+        for k in range(size):
+            if k != i and rows[k][i]:
+                rows[k] = [v - rows[k][i]*w for v, w in zip(rows[k], rows[i], strict=True)]
+    return [row[size:] for row in rows]
+
+
+def check_traded_weighted_energy(mask, width):
+    canonical = dumps(sorted((a,b,s,t) for (a,s),(b,t) in mask), separators=(",", ":"))
+    digest = sha256(canonical.encode()).hexdigest()
+    assert len(mask) == 48 and digest == "0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30"
+    print("PASS canonical mask 48/352 and SHA256", digest)
+    bases = []
+    for edges in combinations(PAIRS, 5):
+        matrix = [[int(i in edge) for i in range(5)] for edge in edges]
+        inv = traded_rational_inverse(matrix)
+        if inv is not None:
+            twice = tuple(tuple(2*x for x in row) for row in inv)
+            assert all(x.denominator == 1 for row in twice for x in row)
+            bases.append((tuple(PAIRS.index(a) for a in edges),
+                          tuple(tuple(int(x) for x in row) for row in twice)))
+    assert len(bases) == 162
+
+    @lru_cache
+    def maximize(widths):
+        # The readouts and r are scaled by 8. Divide the squared
+        # objective by 64 and include both Bob signs.
+        levels = [sorted({s*h+t*k for s,t in product(SIGNS, repeat=2)})
+                  for h,k in widths]
+        best = -1
+        witness = None
+        for edges, twice in bases:
+            for endpoints in product(*(levels[j] for j in edges)):
+                if next((x for x in endpoints if x), 0) < 0:
+                    continue
+                twice_r = [sum(a*b for a,b in zip(row, endpoints, strict=True)) for row in twice]
+                assert all(x % 2 == 0 for x in twice_r)
+                r = tuple(x//2 for x in twice_r)
+                sums = tuple(r[i]+r[k] for i,k in PAIRS)
+                bounds = [(max(-h, S-k), min(h, S+k))
+                          for S,(h,k) in zip(sums, widths, strict=True)]
+                if any(lo > hi for lo,hi in bounds):
+                    continue
+                p = tuple(max((lo,hi), key=lambda x: abs(2*x-S))
+                          for S,(lo,hi) in zip(sums,bounds,strict=True))
+                q = tuple(S-x for S,x in zip(sums,p,strict=True))
+                diff = tuple(x-y for x,y in zip(p,q,strict=True))
+                score = 14*sum(x*x+y*y for x,y in zip(p,q,strict=True))
+                score += 3*(2*sum(x*x for x in r)+sum(x*x for x in diff))
+                if score > best:
+                    best, witness = score, (r, diff)
+        assert witness is not None
+        return Q(best,64), witness
+
+    W = [[Q(0) for _ in CELLS] for _ in CELLS]
+    totals = []
+    for b in PAIRS:
+        widths = []
+        for a in PAIRS:
+            flags = []
+            for s in (1,-1):
+                flag = (pair(a,s),pair(b,1)) in mask
+                assert flag == ((pair(a,s),pair(b,-1)) in mask)
+                flags.append(4*(1+flag))
+            widths.append(tuple(flags))
+        maximum,(r,diff) = maximize(tuple(widths))
+        totals.append(maximum)
+        j,l = b
+        for i,n in enumerate(r):
+            W[5*i+j][5*i+l] = W[5*i+l][5*i+j] = Q(n,8)
+        for (i,k),n in zip(PAIRS,diff,strict=True):
+            for b1,b2 in (b,b[::-1]):
+                W[5*i+b1][5*k+b2] = W[5*k+b2][5*i+b1] = Q(n,16)
+    assert totals == list(map(Q, ("357/2","951/8","211/2","211/2","951/8",
+                                   "211/2","211/2","1191/8","951/8","160")))
+    assert sum(totals) == 1266
+    print("PASS 162 incidence bases and exact weighted Bob-pair maxima", ",".join(map(str,totals)))
+
+    y = {}
+    for a,s,b,t in product(PAIRS,SIGNS,PAIRS,SIGNS):
+        port = pair(a,s),pair(b,t)
+        y[port] = raw_outcome(W,*port)
+        assert abs(y[port]) <= (1 if port in mask else Q(1,2))
+    assert partial_transpose(W) == W and all(W[i][i] == 0 for i in range(25))
+    score, even = sum(x*x for x in y.values()), sum(x*x for row in W for x in row)
+    assert 7*score+3*even == 1266 and score <= 129 and even <= 123
+    M = 25*width
+    min_diagonal_surplus = min(1-M*sum(abs(x) for x in row) for row in W)
+    assert min_diagonal_surplus > 0
+    print(f"PASS weighted maximum attained by trace-normalized PPT even fixture. E/M^2={score}, F/M^2={even}, diagonal surplus={min_diagonal_surplus}")
+    return Q(sum(totals),10)
+
+
+def check_traded_trace_identities():
+    def mul(a,b):
+        return [[sum(x*y for x,y in zip(row,col,strict=True) if x and y)
+                 for col in zip(*b)] for row in a]
+    def add(a,b,c=1):
+        return [[x+c*y for x,y in zip(r,s,strict=True)] for r,s in zip(a,b,strict=True)]
+    def tr(a):
+        assert len(a)==len(a[0])
+        return sum(row[i] for i,row in enumerate(a))
+    def diag(values):
+        return [[Q(x if i==j else 0) for j in range(len(values))]
+                for i,x in enumerate(values)]
+    check_psd = run_path(str(Path(__file__).with_name("flat-product-ppt-signed-orbits.py")))["check_psd"]
+
+    def psd(a):
+        assert a == list(map(list, zip(*a)))
+        check_psd([row.copy() for row in a])
+
+    local = [[Q(2) if i==j else Q(1,2) for j in range(5)] for i in range(5)]
+    local_projs = [projector(pair(a,s)) for a,s in product(PAIRS,SIGNS)]
+    for i,j in CELLS:
+        assert sum(p.get((i,i),0)*p.get((j,j),0) for p in local_projs) == local[i][j]
+    for a in PAIRS:
+        for b in PAIRS:
+            assert sum(2*p.get(a,0)*p.get(b,0) for p in local_projs) == (a==b)
+        for i in range(5):
+            assert sum(p.get((i,i),0)*p.get(a,0) for p in local_projs) == 0
+    print("PASS exact local frame blocks and eigenvalues 1, 3/2, 4")
+
+    I = diag([1]*25)
+    B = diag([2 if i<2 and j<2 else int(i==0 and j in (2,3)) for i,j in CELLS])
+    e = Q(1,10000)
+    V = diag([e if ij==(0,0) else -e if ij==(1,1) else 0 for ij in CELLS])
+    A = add(I,V)
+    def skew(a,b):
+        return int((a,b)==(0,1))-int((a,b)==(1,0))
+    X = [[(1-2*e)*skew(i,k)*skew(j,l) for k,l in CELLS] for i,j in CELLS]
+    assert tr(A)==25 and mul(A,X)!=mul(X,A)
+    assert partial_transpose(add(A,X))==add(A,X,-1)
+    for sign in SIGNS:
+        psd(add(A,X,sign))
+    schur_term=mul(mul(X,traded_rational_inverse(A)),X)
+    psd(add(A,schur_term,-1))
+    L=tr(mul(B,mul(X,X)))
+    t=tr(mul(B,A))
+    S=tr(mul(B,schur_term))
+    U=tr(mul(B,mul(mul(X,A),X)))
+    G=add(B,mul(mul(X,B),X))
+    n=tr(B)
+    assert 0<=S<=t and L*L<=S*U
+    assert n+tr(mul(V,G))-L-(L-t)**2/t==((t-S)*U+S*U-L*L)/t>=0
+    assert tr(mul(mul(X,B),mul(X,B)))>=0
+    H=mul(X,X)
+    z=Q(1)
+    psd(add(I,H,-1))
+    assert z*tr(mul(mul(B,B),H))-tr(mul(mul(B,H),mul(B,H)))==tr(mul(mul(mul(B,H),B),add(I,H,-1)))>=0
+    print("PASS exact noncommuting 25-by-25 pencils, Schur Loewner check and mixed/norm trace identities")
+
+
+def feedback_traded_trace_margins(width, slope, feedback_steps):
+    grid = 10**12
+    M=25*width
+    F,E=123*M*M,129*M*M
+    s=1+slope*M
+    z=s*s
+    d=joint_traded_deficit_cap(F,s)
+    b,theta=traded_rectangle_trace_cap(E,z,sharpen_tangent=True)
+    h,g=1-b*b/(16*z),1+theta
+    assert 0<F<1 and 1<z<Q(8,5) and 0<h<d<1 and 1-6*d+5*h>0
+    w=upper_root(2*(d-h)/g)
+    r0=upper_root(1-d)-Q(1,grid)
+    b0=upper_root(1-6*d+5*h)-Q(1,grid)
+    p0=upper_root((1-d)*(1-6*d+5*h))-Q(1,grid)
+    k=r0-w
+    assert 0<w<k and 0<b0 and 0<p0 and 3*w<(r0+b0)/2
+    prime=Q(5,4)/b0-1/(g*w)
+    psi_prime=(4+6*d)/(2*p0)+4*k*prime
+    leakage_feedback=k*(k-w)/(w*(k+w))
+    assert prime<0 and psi_prime<0 and leakage_feedback>1
+    L0=z*(9*(1-d)+8*(d-h)/g+2*k*k)
+    n=10
+    t_hi=n+upper_root(E*Q(71,10))
+    assert L0>t_hi and z<2*(n+L0)/25
+    lhs=L0-n+(L0-t_hi)**2/t_hi
+    assert lhs>0
+    base=18+32*z*(1-h)+z*(L0+b*b/2)-(n+L0)**2/25
+
+    # The two passes narrow the upper bound for the same L and G.
+    upper_L=n*z
+    margins=[]
+    for iteration in range(feedback_steps+1):
+        q=4*(1+z*(1-d))-(n+upper_L)/5
+        assert q>0
+        a1,a2=q+2,q+2*z*k*k
+        marginal=a1*a1+a2*a2+(a1+a2)**2/3+Q(10,3)*q*q
+        G_bound=base-Q(3,20)*marginal
+        assert G_bound>0
+        rhs=upper_root(E*G_bound)
+        margin=lhs-rhs
+        margins.append(margin)
+        print(f"width {width}, slope {slope}, pass {iteration}: U {traded_interval(upper_L)}, L0 {traded_interval(L0)}, "
+              f"t_hi {traded_interval(t_hi)}, norm bound {traded_interval(G_bound)}, margin {traded_interval(margin)}")
+        if iteration < feedback_steps:
+            discriminant=4*t_hi*(n+rhs)-3*t_hi*t_hi
+            assert discriminant>0 and margin<0
+            refined=(t_hi+upper_root(discriminant))/2
+            assert L0<=refined<upper_L
+            upper_L=refined
+        else:
+            assert (lhs*lhs>E*G_bound)==(margin>0)
+    print(f"PASS derivative guards {traded_interval(prime)} {traded_interval(psi_prime)} and leakage feedback {traded_interval(leakage_feedback)}")
+    return tuple(margins)
+
+
+def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
+    goal=Q(5,53308)
+    energy=check_traded_weighted_energy(mask,goal)
+    check_traded_trace_identities()
+    cap=Q(3576398809,12720000000)
+    assert (old_slope-Q(9,4))**2==Q(636,5)*cap
+    slope=Q(9,4)+upper_root(energy*cap)
+    assert slope==Q(4108089423441,500000000000)<old_slope
+    print(f"PASS exact weighted energy {energy} and odd slope {slope}")
+
+    baseline=feedback_traded_trace_margins(Q(1,10686),old_slope,0)
+    assert traded_interval(baseline[-1])=="[-6864850,-6864849)/10^12"
+    old=feedback_traded_trace_margins(goal,old_slope,2)
+    assert traded_interval(old[-1])=="[-648447,-648446)/10^12"
+    improved=feedback_traded_trace_margins(goal,slope,2)
+    assert traded_interval(improved[-1])=="[2618396,2618397)/10^12"
+    wider=feedback_traded_trace_margins(Q(2,21323),slope,2)
+    assert traded_interval(wider[-1])=="[-1700064,-1700063)/10^12"
+    gain=goal-Q(1,10687)
+    assert gain==Q(127,569702596)>0
+    assert goal**2 < ray_upper_squared
+    assert (goal/16, goal/32) == (Q(5, 852928), Q(5, 1705856))
+    print(f"PASS m_* > {goal}, exact gain {gain}. At 2/21323 this test has a negative margin.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -1624,3 +1871,4 @@ if __name__ == "__main__":
     check_shifted_traded_width()
     slope = check_weighted_shifted_traded_width()
     check_joint_traded_trace_width(traded, slope, previous_square)
+    check_feedback_traded_trace_width(traded, slope, previous_square)
