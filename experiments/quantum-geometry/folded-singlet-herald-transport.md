@@ -1155,10 +1155,10 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.p
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 ~~~
 
-### R101 public charged no-call at the larger allowance
+### Public charged no-call at the larger allowance
 
 At \(a=809539/13750809539\), the minimum hard cap on active paid
-attempts lies in **[1292,1397]**, improving the upper bound from 1410.
+attempts lies in **[1292,1394]**, improving the upper bound from 1397.
 The converse covers privately randomized causal rules using the full
 paid record. The attaining policy is deterministic. The three
 registrations have different budgets.
@@ -1167,7 +1167,7 @@ registrations have different budgets.
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | \([1292,1397]\) | Exact minimum within the interval |
+| Public charged no-call at \(a=809539/13750809539\) | \([1292,1394]\) | Exact minimum within the interval |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1209,10 +1209,50 @@ including a tester using private coins, the weighted loss density is
 At \(C=1025047023/10^9\), the replay gives overlap at least
 \(L=86540024/(2^{32}-1)\). The charged weighted loss is at least
 \((1-a)L+(1+C)a\), which exceeds \((1+C)/100\) for
-\(a>8701666924422557/172219414212442255700\).
+\(a>8701666924422557/172219414212442255700\). The exact excess at the
+registered allowance is \(19763367812575802374751077/
+1181185544995580540100000000000\).
 
-#### Cap 1397 is attained
+#### R104 attains cap 1394
 
+Use the larger-allowance base table through informative rank 476,
+including the base threshold 80 at rank 128. Replace the activation
+map with the 44 R104 gates in the charged-clock replay. At rank 128
+the threshold is 80 before paid attempt 1379 and 79 from that
+attempt onward. Check for a crossing only on informative arrivals
+through and including paid attempt 1394, including a possible
+crossing on a minus arrival. A zero still advances paid time.
+There is no boundary beyond rank 476. Make a negative call after
+attempt 1394 if still live.
+
+Using the same null and coupled Born score hulls and directed
+integer recurrence, the conditional size and miss are at most
+\(9924286677/10^{12}\) and \(9940761977/10^{12}\), respectively.
+The replay bounds continuation at every supported full history and
+gives these initial bounds for each public label. Averaging over
+labels and charging the marginal failure on each side gives size
+and miss at most
+\[
+ \frac{109814784647}{11000647631200},\qquad
+ \frac{109996012947}{11000647631200}.
+\]
+Each is strictly below \(1/100\). With the cap-1291 exclusion, this
+gives **[1292,1394]** for common allowances in
+\[
+\left(\frac{8701666924422557}{172219414212442255700},\,
+      \frac{59238023}{990059238023}\right]
+\]
+when the class admits the equal-failure witness at the allowance in
+question. Cap 1292 remains open. The 241 registered cap-1292 overlap
+enclosures give a best charged gap of
+\(-12526680025387234641/393728514998526846700000\) at
+\(C=1023/1000\). Physical attainment of the calibration allowance
+also remains open.
+
+#### Original R101 cap-1397 observations
+
+R101 improved the upper bound from 1410 to 1397. The original
+policy and observed bounds are recorded here for replay.
 Use the charged cap-1394 base threshold table and add four paid
 attempts to each of its 19 activation times. At informative count
 128, raise the base threshold from 79 to 80 and activate its one-unit
@@ -1239,11 +1279,13 @@ Physical attainment of the pre-active calibration allowance remains
 open.
 
 With the same Python and compiler requirements as above, run both
-larger-allowance certificates from the experiments checkout.
+larger-allowance certificates and the original cap-1397 policy
+from the experiments checkout.
 
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py --larger-allowance
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1397
 ~~~
 
 ### A schedule in two spatial dimensions

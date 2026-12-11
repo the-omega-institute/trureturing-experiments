@@ -12,6 +12,16 @@ HERE = Path(__file__).resolve().parent
 UNIT = 10**12
 CAP = 1394
 EDITS = {103: 1338, 104: 1376, 106: 1364, 111: 1344, 118: 1385}
+R104_GATES = {
+    90: 1343, 91: 1365, 92: 1372, 93: 1377, 94: 1343, 95: 1372,
+    96: 1377, 97: 1343, 98: 1377, 99: 1377, 100: 1343, 101: 1377,
+    102: 1380, 103: 1323, 104: 1380, 105: 1382, 106: 1335, 107: 1382,
+    108: 1337, 109: 1381, 110: 1387, 111: 1345, 112: 1390, 113: 1373,
+    114: 1390, 115: 1357, 116: 1389, 117: 1361, 118: 1392, 120: 1373,
+    124: 1386, 125: 1376, 127: 1390, 128: 1379, 129: 1385, 131: 1387,
+    133: 1390, 134: 1384, 136: 1389, 139: 1390, 142: 1388, 145: 1388,
+    148: 1392, 152: 1392,
+}
 
 
 def main():
@@ -19,9 +29,12 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
 
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--larger-allowance", action="store_true",
-                        help="certify the 1397-attempt policy")
-    larger_allowance = parser.parse_args().larger_allowance
+    branch = parser.add_mutually_exclusive_group()
+    branch.add_argument("--larger-allowance", action="store_true",
+                        help="certify the R104 1394-attempt policy")
+    branch.add_argument("--larger-allowance-1397", action="store_true",
+                        help="replay the original 1397-attempt policy")
+    args = parser.parse_args()
 
     clock = run_path(str(HERE / "folded-singlet-paid-clock.py"))
     first = run_path(str(HERE / "folded-singlet-first-passage.py"))
@@ -42,16 +55,24 @@ def main():
     assert {k: base[k] for k in EDITS} == {103: 1298, 104: 1384, 106: 1372, 111: 1340, 118: 1386}
     gates = base | EDITS
     level = Q(1, 100)
-    if larger_allowance:
-        cap, eta = 1397, Q(809539, 13750809539)
-        expected = (9935839249, 9929669546)
+    if args.larger_allowance or args.larger_allowance_1397:
+        eta = Q(809539, 13750809539)
         expected_target = Q(1242714149, 125000000000)
-        expected_charged = Q(109941862939, 11000647631200), Q(54936998103, 5500323815600)
-        expected_allowance = Q(21386917, 330021386917)
         assert len(gates) == 19 and 128 not in gates and table[128] == 79
-        gates = {k: paid + 4 for k, paid in gates.items()}
         table[128] = 80
-        gates[128] = 1360
+        if args.larger_allowance:
+            cap, gates = CAP, R104_GATES
+            assert len(gates) == 44 and gates[128] == 1379
+            expected = (9924286677, 9940761977)
+            expected_charged = Q(109814784647, 11000647631200), Q(109996012947, 11000647631200)
+            expected_allowance = Q(59238023, 990059238023)
+        else:
+            cap = 1397
+            gates = {k: paid + 4 for k, paid in gates.items()}
+            gates[128] = 1360
+            expected = (9935839249, 9929669546)
+            expected_charged = Q(109941862939, 11000647631200), Q(54936998103, 5500323815600)
+            expected_allowance = Q(21386917, 330021386917)
         digest = sha256((" ".join(map(str, table)) + "\n").encode()).hexdigest()
         assert digest == "102f41bdbe866d9feb8cd48a778b040f3a37109d9827666156bf18d6ea33247f"
         print(f"paid_clock_cap={cap} table_sha256={digest}")
