@@ -2004,6 +2004,51 @@ python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" --four-rec
   "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv"
 ~~~
 
+#### Exact deterministic six-record frontier
+
+Under the four-record pilot's model, use a paid cap of six and a
+good-branch null size cap of \(79488/50^6\). The exact minimum worst
+signal miss is \(999995894290/100^6\), attained first at size
+\(78848/50^6\). The adjacent pairs of size and miss caps
+\((79488,999995894289)\) and \((78847,999995894290)\) are infeasible
+in count units. At size count at most \(78847\) the minimum miss count
+rises to \(999996022572\).
+
+Start with the two terminal decisions. Rectangularity gives each
+parent's two risks as separate row maxima of the weighted sums of
+the ordered child risks. All weights are nonnegative, so replacing a
+child by a Pareto-dominating child preserves feasibility. The largest
+attained null weight in each column is at least \(4/50\). In count
+units the bound on each child is therefore one quarter of the parent
+count cap, rounded down and bounded by the full child denominator.
+The resulting count caps from depth one through six are
+\(50,310,1242,4968,19872,79488\).
+
+On a Pareto frontier the larger-size child has smaller miss. The
+attained null weight at selected Y+ is at most its Y− weight in every
+row, and the attained signal weight at Y+ is at least its Y− weight.
+Placing the larger-size child at Y+ therefore improves both risks
+weakly. Each erasure or return pair has identical weights within the
+pair, so its Pareto-minimal sums suffice. The verifier enumerates
+these combinations, checks every retained dispatch against the
+enclosing signal rows, and compares the reconstructed depth-three
+prefix with the archived one. The six-record frontier certifies both
+exclusions, and its witness follows ordered child indices to the
+terminal decisions.
+
+Applying the once-only charge gives size cap
+\(21987211/343770238475\), least size \(21973131/343770238475\), and
+minimum miss \(1100060246839/1100064763120\). The simultaneous charged
+one-percent question at paid cap 1293 remains open.
+
+Use the same verified two terminal tables as in the four-record
+replay.
+
+~~~sh
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" --six-record \
+  "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv"
+~~~
+
 #### A stronger deterministic dispatch at paid cap 1293
 
 Keep the registered fixed label, nine-symbol observation, larger-allowance
