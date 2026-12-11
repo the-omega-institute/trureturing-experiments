@@ -1,0 +1,81 @@
+{
+  "read_only_trureturing_commit": "a2c87d46d8488c2f9beb19fa993845e65565afb7",
+  "first_oracle": {
+    "request_sha256": "64d986b403c77ad59f0ddce4d5b3b838030aa92271b67e9fe98b2842c21afd50",
+    "carrier_exit": 0,
+    "complete": true,
+    "metadata": {
+      "task_id": "a4ceb259-2f2f-4ad2-856d-dad0d1dacb06",
+      "conversation_id": null,
+      "pool": "chrono-chatgpt-pro-pool",
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro",
+      "usage_estimated": true
+    },
+    "used_as_validation": false,
+    "kernel_misread_as_t_to_the_three_halves": true
+  },
+  "normalized_kernel_oracle": {
+    "request_sha256": "3ab2a5d42118d0d75573fc18829b1a4dd26a55e6ad5acd39b7feb9caa7275c2a",
+    "carrier_exit": 0,
+    "complete": true,
+    "metadata": {
+      "task_id": "541ea771-a641-4058-b7bb-bd0d4bc577e0",
+      "conversation_id": null,
+      "pool": "chrono-chatgpt-pro-pool",
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro",
+      "usage_estimated": true
+    },
+    "used_as_validation": false,
+    "half_t_cubed_formula_audited": true
+  },
+  "dependencies": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r654/refined_source.json": "9854b6aa88dda93f246607261ddb18b31a7b8bbea2480f8d5ead924afa844f38",
+    "r696/refined_source.json": "32a082d750023cbbe68969dafd889afdeb5eb544c62ae4901c9532897b1da897",
+    "r563/denominator_discrepancy.py": "066ec51ab73c8fae35abde73fe9abb2fe213853f03e2591a0067c29fb7c833cc",
+    "r630/recover_carrier.py": "ad2e8bb0a6e5bf3ed2a1d6fb61bf64aa9b488e4f1be04e9bcbb3e4ed9bdc4e2f",
+    "r501/flattened_laplace.py": "d539f2e0abcd500c2537e288009b12628cb1ee811e7ff148661193b8e9dcb3d4",
+    "r501/review/scalar_flatten.py": "4dce089bb68902aa495d32dfac032d80d5dd3efc887f8e9a2010f626a64c52e5",
+    "r718/signed_left_laplace.json": "702fe75a578f92f98fde067cc76d8d25637ae447dbe5426a4f037cefbbf3001f",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98"
+  },
+  "independent_reviewer_dependencies": {
+    "r519/input.json": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
+    "r654/refined_source.json": "9854b6aa88dda93f246607261ddb18b31a7b8bbea2480f8d5ead924afa844f38",
+    "r696/refined_source.json": "32a082d750023cbbe68969dafd889afdeb5eb544c62ae4901c9532897b1da897",
+    "r501/review/scalar_flatten.py": "4dce089bb68902aa495d32dfac032d80d5dd3efc887f8e9a2010f626a64c52e5",
+    "r718/review/signed_tail_review.json": "0a0648fecb8a1256f109dca79d7958fa79a5ff394390c80cae561b524a0e410f",
+    "r519/smooth.json": "173329cd467b6550b3886fcb77ff2aa78d4a028dc927cd2072de883f08aee298",
+    "r558/joint_supplier.json": "25522e8ad0bba43c53de71ea0cff1a2314a09a63ad7a1c48ddef18c46726e8c3",
+    "r611/native_child.json": "05f6af98603a6edfad00f3348201615beb1c637e1fa973da5e7cfa09c3117b98"
+  },
+  "programs": {
+    "signed_cutoff_tail.py": "39cb60fbe961be8771b008c2d0b14402f1b5c88897372ef6e0918c29587b7d67",
+    "review/cutoff_review.py": "00db048f85fc0e33df15949dc700ccb2e7c6ef40409a65bbdb6704cb80dc2131",
+    "review/compare_cutoff.py": "aaacc60ae9dae5f14aed504025c19f0d5431a03ac45bf6db48673d63ec02b215"
+  },
+  "verification": {
+    "python": "3.12.13",
+    "python_flint": "0.8.0",
+    "producer_exit": 0,
+    "reviewer_exit": 0,
+    "comparison_exit": 0,
+    "producer_checks": 12317,
+    "reviewer_checks": 5724,
+    "comparison_checks": 129,
+    "Lean_acceptance_claimed": false
+  },
+  "read_only_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "displayed_outward_endpoint_checks": 5
+}
