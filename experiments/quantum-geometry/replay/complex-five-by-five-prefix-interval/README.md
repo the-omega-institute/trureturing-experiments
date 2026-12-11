@@ -92,3 +92,8 @@ Individual pencil-entry caps and the three tensor marginals give the stronger st
 ## Bound from two principal minors
 
 Using a common four-dimensional cut in both singular-vector bases gives the stronger strict bound \(M<7177/500=14.354\). [Proof and exact replay](two-principal-minors.md)
+
+## Bound from a variable reciprocal estimate
+
+Keeping the dependence on \(y\) gives \(12\le M<28707/2000=14.3535\).
+[Proof and exact replay](y-dependent-reciprocal.md)
