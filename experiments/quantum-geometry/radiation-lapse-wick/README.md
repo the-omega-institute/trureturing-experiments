@@ -38,11 +38,11 @@ Conversely, if the smooth covariance difference vanishes on \(\mathcal D^2\), th
 
 ## A finite widening of the past cone
 
-At \(\xi=1/6\), choose a fixed nonnegative nonzero real \(p\in C^\infty_c((s_*,T))\) and a smooth compact spatial cutoff \(\zeta\) that equals one on a ball of radius greater than \(T-s_*\). Use a trial with
+At \(\xi=1/6\), choose two times \(s_*<t_1<t_2<T\) and two translates \(\psi_1,\psi_2\) of the same smooth nonnegative even bump of integral one, centered at \(t_1,t_2\) with supports in \((s_*,T)\). Put \(p=t_2\psi_1-t_1\psi_2\). Then \(\int p=t_2-t_1>0\) and \(\int t\,p(t)dt=0\). Choose a smooth compact spatial cutoff \(\zeta\) equal to one on a ball of radius greater than \(T-s_*\). Use a trial with
 \[
  \widehat g_\lambda=-[1+\lambda p(t)\zeta(x)]^2dt^2+dx^2 .
 \]
-For all sufficiently small \(|\lambda|\), the causal portion of the observation cone after onset lies in the region \(\zeta=1\). In fact the coordinate speed is at most \(1+|\lambda|\|p\|_\infty\|\zeta\|_\infty\), and the fixed excess radius gives the claim. In this region \(\widehat g_\lambda\) is the Minkowski metric in the time \(\tau(t)=t+\lambda\int_{s_*}^t p(s)ds\), which agrees with \(t\) before onset. The conformally coupled field \(\chi\) there solves the free Minkowski equation in \((\tau,x)\). The event is fixed in the common radiation coordinates and the metric agrees with \(g_0\) near it. The trial changes the time coordinate of the event in the flat wave evolution.
+For all sufficiently small \(|\lambda|\), the causal portion of the observation cone after onset lies in the region \(\zeta=1\). In fact the coordinate speed is at most \(1+|\lambda|\|p\|_\infty\|\zeta\|_\infty\), and the fixed excess radius gives the claim. In this region \(\widehat g_\lambda\) is the Minkowski metric in the time \(\tau(t)=t+\lambda\int_{s_*}^t p(s)ds\), which agrees with \(t\) before onset. The conformally coupled field \(\chi\) there solves the free Minkowski equation in \((\tau,x)\). The worldline \(x=0\) is a timelike geodesic, because the lapse is spatially homogeneous near it and the metric has zero shift. Since the accumulated physical proper time since onset is \(\int_{s_*}^T At(1+\lambda p(t))dt\), the weighted zero moment of \(p\) leaves that clock reading exactly equal to the background value. Each lapse is positive at sufficiently small amplitudes, so \(X\) is the unique event on the central geodesic with this reading. Meanwhile the flat time at the event shifts by \(\lambda(t_2-t_1)\). The metric agrees with \(g_0\) near \(X\).
 
 Choose a smooth real \(H\) that is zero for \(q\le T\) and has \(H'(q)>0\) immediately to the right of \(T\). The radial free wave
 \[
@@ -56,6 +56,6 @@ Cauchy uniqueness on the local past corridor identifies this value from the unch
 
 ## Replay
 
-The standard-library replay checks the curvature coefficient of a lapse direction, the separated cross-slot response and the shift of the flat time along a compact pulse. Its finite counterexample uses algebraic samples of a radial wave with one-sided data. The smooth continuum construction in the proof supplies the full vanishing Taylor jet. Supply the pinned general-cone Wick README if the neighboring copy has changed.
+The standard-library replay checks the curvature coefficient of a lapse direction, the separated cross-slot response the shift of flat time and the equality of the accumulated physical proper time. Its finite counterexample uses algebraic samples of a radial wave with one-sided data. The smooth continuum construction in the proof supplies the full vanishing Taylor jet. Supply the pinned general-cone Wick README if the neighboring copy has changed.
 
 `python3 ch39-radiation-lapse-wick.py wick.md`

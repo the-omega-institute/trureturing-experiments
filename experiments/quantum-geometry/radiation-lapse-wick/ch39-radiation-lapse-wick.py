@@ -37,7 +37,14 @@ def main(arguments):
     assert wick_cross == Q(15, 7)
 
     time, onset, radius = Q(5), Q(2), Q(7, 2)
-    amplitude, pulse_integral = Q(1, 4), Q(2, 3)
+    first_center, second_center = Q(3), Q(11, 3)
+    amplitude = Q(1, 4)
+    pulse_integral = second_center - first_center
+    pulse_first_moment = second_center * first_center - first_center * second_center
+    assert pulse_first_moment == 0
+    background_clock = (time**2 - onset**2) / 2
+    trial_clock = background_clock + amplitude * pulse_first_moment
+    assert trial_clock == background_clock == Q(21, 2)
     shifted_time = time + amplitude * pulse_integral
     assert shifted_time == Q(31, 6)
     assert time - onset < shifted_time - onset < radius
