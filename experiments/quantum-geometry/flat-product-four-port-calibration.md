@@ -2089,6 +2089,72 @@ use the joint reserve, and the least positive moment margin is in
 bound, and the same compactness and radial scaling argument applies at
 exact purity.
 
+### Mixed even energy and the strip cover
+
+In the same real fixed-mask PPT model at purity at least \(49/625\),
+the attained projective half-width satisfies
+\[
+ \frac1{10435}<m_*\le w_T<\frac{354253082797682395182417}{10^{26}},
+\]
+where \(w_T\) is the tangent fixture below. The strict lower endpoint
+improves by \(47/109379670\). The excluded normalized POVM half-widths
+are \(1/166960\) and \(1/333920\) about \(1/400\).
+
+Write \(25\rho=I+V+X\) with \(V\) traceless and Bob-even and \(X\)
+Bob-odd. Let \(M=25m\), \(E_0=\sum_\alpha\langle V,Q_\alpha\rangle^2\)
+and \(F_0=\|V\|_F^2\). The fixed-mask even projection satisfies
+\[
+ E_0\le129M^2,\qquad F_0\le123M^2,\qquad E_0+2F_0\le371M^2 .
+\]
+The mixed inequality uses the same 162 invertible incidence bases as the
+weighted mask proof. At fixed Bob output, contract \(V/M\) to an Alice
+matrix with diagonal \(r\). Its two sign readings satisfy
+\(p_{ik}+q_{ik}=r_i+r_k\). For fixed \(r\), both squared objectives
+increase with \((p_{ik}-q_{ik})^2\), so the endpoint farthest from the
+midpoint maximizes their positive combination. At a vertex every edge
+has an active sign and five independent incidence rows from edges with
+both signs active determine \(r\). The sum of contracted Frobenius
+squares bounds \(F_0/M^2\) above because the Bob frame has least eigenvalue
+one. For \(M=0\) the spanning frame forces \(V=0\).
+
+The exact maxima for the mixed objective, including both Bob signs, are
+\(53,141/4,30,30,141/4,30,30,177/4,141/4,48\) in lexicographic
+Bob-edge order. Their sum is \(371\). Maximizing and minimizing the
+readout energy among ties yields \((E_0,F_0)/M^2=(129,121)\) and
+\((125,123)\), respectively. The replay checks all ports, even parity,
+trace and strict diagonal dominance for the two equality fixtures at
+\(M=25/10435\). Their Bob off-diagonal support gives equality in the
+frame surrogate. The fixtures establish sharpness for nonnegative
+linear objectives in the two-energy projection before the purity floor
+is imposed.
+
+Fix \(M=25/10435\). For a closed strip \(a\le F_0/M^2\le b\), use
+\(F=bM^2\) and \(E=\min(129,371-2a)M^2\) in the preceding cover. The
+same state's weighted even energy for \(H=(7S+3I)/10\), with \(S\)
+the product frame, obeys
+\[
+ \langle V,HV\rangle\le C_a M^2,\qquad
+ C_a=\min(1266,2597-11a)/10,
+\]
+since \(7E_0+3F_0=7(E_0+2F_0)-11F_0\). The shifted dual's frame
+term \(9/4\) and residual cap \(3576398809/12720000000\) are independent
+of the strip. Thus the same argument gives
+\(\|X\|_{\rm op}\le 1+M[9/4+\operatorname{up}\sqrt{C_a\,3576398809/12720000000}]\).
+These cap substitutions recompute the four tail passes, rectangle and
+wing bounds, and every guard in the joint projected cover. The wing
+deficit for the mixed parity and marginal reserve still uses \(R_-\),
+and the combined Schur expression uses \(R_+\).
+
+The closed strips have consecutive endpoints
+\(0,121,121.1,121.2,121.3,121.4,121.5,121.75,122,122.5,123\).
+They cover the full allowed even-energy range. The exact rectangle
+bisections close \(281,460,351,302,271,243,346,254,532,228\) leaves
+in these strips, respectively. All 3268 leaves close with maximum
+depth 31 and depth budget 32. The least positive moment margin is in
+\([1686,1687)/10^{12}\). Box nesting and the preceding compactness
+argument give the strict lower bound, and radial scaling gives the same
+attained minimum at exact purity. Its exact value remains open.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
