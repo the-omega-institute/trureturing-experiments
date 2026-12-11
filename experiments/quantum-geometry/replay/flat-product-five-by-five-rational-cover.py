@@ -1,4 +1,4 @@
-"""Exclude p5 >= 1901/100 by exact closed-box bisection."""
+"""Exclude p5 >= 47517/2500 by exact closed-box bisection."""
 
 import argparse
 from fractions import Fraction as Q
@@ -19,6 +19,7 @@ CROSS_FRAME_NUMERATOR = 630
 TRANSPORT_NUMERATOR = 625
 FINAL_NUMERATOR = 624
 STABILITY_NUMERATOR = 500
+GEOMETRIC_NUMERATOR = 340
 
 
 def ceil_div(n, d):
@@ -83,6 +84,71 @@ def transport_excluded(fourth, residual, alignment, err, rt, mix, correlation_lo
     return correlation_lower > rhs
 
 
+def coupled_signed_excluded(tl, fourth, residual, alignment, upper_square, variance,
+                            mix, c_lower):
+    if alignment >= GRID:
+        return False
+    low = (isqrt(max(0, fourth*fourth - residual*residual))
+           * isqrt(GRID2 - alignment*alignment) // GRID
+           - ceil_div(alignment*residual, GRID))
+    if not 0 < low <= GRID:
+        return False
+
+    budget = GRID - tl
+    tail_square = GRID2 - low*low
+    radial = low
+    if mix*mix*(upper_square + variance)*GRID <= upper_square*upper_square*low*low:
+        radial = above_root(low*low - mix*mix*GRID // upper_square)
+    common = mix + ceil_div(above_root(variance*GRID)*radial, GRID)
+
+    # The averaged Gram deficit first gives C - H.
+    if (variance < budget
+            and low*low*budget >= residual*residual*(budget - variance) + variance*GRID2
+            and c_lower > common + above_root((budget - variance)*tail_square, GRID)):
+        return True
+
+    # The collision spectrum improves this to C - H/C. Keep the exact
+    # numerator of the deficit through the guard and the upward root.
+    deficit = budget*budget - variance*GRID
+    return (residual < low and deficit >= 0
+            and deficit*(low*low - residual*residual)*budget >= variance*GRID2*tail_square
+            and c_lower > common + above_root(deficit*tail_square, GRID*budget))
+
+
+def signed_transport_excluded(tl, th, fourth, residual, diagonal, upper_square,
+                              mixed_remainder, c_lower, top_floor):
+    excess = upper_square - tl
+    sqrt_t_low = isqrt(tl*GRID)
+    rt = above_root((GRID - tl)*GRID)
+    mix = mixed_remainder + ceil_div(residual*residual, GRID)
+    alignment = ceil_div(diagonal*GRID, sqrt_t_low)
+    variance_numerator, variance_denominator = (GRID - tl)*excess, tl
+    if upper_square*upper_square <= tl*GRID:
+        variance_numerator, variance_denominator = (GRID - upper_square)*excess, upper_square
+    error = above_root(variance_numerator*GRID, variance_denominator)
+    if transport_excluded(fourth, residual, alignment, error, rt, mix, c_lower):
+        return True
+
+    # Either projected direction loses at most twice the mean least-space mass.
+    gap = top_floor - th
+    if gap > 0:
+        distance = above_root(excess*GRID2, gap)
+        if 2*distance*distance < GRID2:
+            cosine = isqrt(GRID2 - 2*distance*distance)
+            projection_tail = ceil_div(excess*above_root(top_floor*GRID), gap)
+            projected_alignment = ceil_div((diagonal + projection_tail)*GRID2, cosine*sqrt_t_low)
+            projected_error = ceil_div(above_root(th*GRID)*distance, GRID)
+            tail = above_root(excess*top_floor*GRID, gap)
+            projected_mix = mixed_remainder + ceil_div(residual*residual + residual*tail, GRID)
+            if transport_excluded(fourth, residual, projected_alignment, projected_error, rt,
+                                  projected_mix, c_lower):
+                return True
+
+    variance = ceil_div(variance_numerator, variance_denominator)
+    return coupled_signed_excluded(tl, fourth, residual, alignment, upper_square, variance,
+                                   mix, c_lower)
+
+
 def orthogonal_error_mix(along, cap, err):
     # The transverse error is perpendicular to v and ||W^T y|| <= 1.
     if along*GRID < err*cap:
@@ -103,7 +169,7 @@ def projected_mixed_cap(alignment, retained, residual, trace_projection):
 
 def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi,
                          *, r_high=None, combined=False, trace_projection=None,
-                         orthogonal_error=False):
+                         orthogonal_error=False, signed_transport=False):
     # The same coefficient Gram controls both sides at the retained vector.
     lhs = isqrt((GRID2-u*u)*(GRID2-v*v)) // GRID
     c_lower = max(0, lhs - above_root(v*v*(u*u-blo*blo), GRID2))
@@ -188,19 +254,23 @@ def paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, blo, bhi,
     along = above_root(upper_square*GRID)
     mix = (orthogonal_error_mix(along, mixed_cap, err)
            if orthogonal_error else ceil_div(along*mixed_cap, GRID))
-    return transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower)
+    if transport_excluded(fourth, residual, alignment, err, rt, mix, c_lower):
+        return True
+    return signed_transport and signed_transport_excluded(
+        tl, th, fourth, residual, diagonal, upper_square, mixed_remainder, c_lower, top_floor
+    )
 
 
 def cover_beta(tl, th, m, retained, residual, u, v, fourth, *,
                r_high=None, combined=False, trace_projection=None, orthogonal_error=False,
-               reverse=False):
+               reverse=False, signed_transport=False):
     pending = [(0, u, 0)]
     max_depth = 4 if r_high is None else 6
     while pending:
         lo, hi, depth = pending.pop()
         if paired_gram_excluded(tl, th, m, retained, residual, u, v, fourth, lo, hi,
                                 r_high=r_high, combined=combined, trace_projection=trace_projection,
-                                orthogonal_error=orthogonal_error):
+                                orthogonal_error=orthogonal_error, signed_transport=signed_transport):
             continue
         if depth == max_depth or hi-lo < 2:
             return False
@@ -395,10 +465,10 @@ def skew_loss_bin_caps(sl, sh, lower_x, dh, *, high_bin):
     return retained, frobenius, trace_ratio, residual, fourth
 
 
-def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse):
+def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse, geometric=False):
     if tl <= 0 or dh - dl > GRID//512:
         return None
-    lower_x = max(m, eta + 3*e + GRID//100)
+    lower_x = max(m, eta + 3*e + GRID//(64 if geometric else 100))
     w_hi = sh - dl
     if min(q_hi, w_hi) < lower_x:
         return 0
@@ -416,19 +486,19 @@ def skew_loss_cut(sl, sh, tl, th, m, u, dl, dh, *, eta, e, q_hi, r_high, reverse
             continue
         if not cover_beta(tl, th, lower_x, retained, residual, u, v, fourth,
                           r_high=r_high, combined=True, trace_projection=(frobenius, trace_ratio),
-                          orthogonal_error=True, reverse=reverse):
+                          orthogonal_error=True, reverse=reverse, signed_transport=geometric):
             return None
     return 7
 
 
 def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
                 refined=False, paired=False, r_high=None, combined=False, cross_frame=False,
-                orthogonal_error=False, reverse=False, stability=None):
+                orthogonal_error=False, reverse=False, stability=None, geometric=False):
     pending = [(0, sh-m, 0)]
     mask = 0
     if stability is not None:
         eta, e, q_hi = stability
-        threshold = eta + GRID//100
+        threshold = eta + GRID//(64 if geometric else 100)
     while pending:
         lo, hi, depth = pending.pop()
         if stability is not None and stability_excluded(sl, sh, q_hi, lo, threshold):
@@ -440,7 +510,7 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
                                      orthogonal_error=orthogonal_error, reverse=reverse)
             if reason is None and stability is not None:
                 reason = skew_loss_cut(sl, sh, tl, th, m, u, lo, hi, eta=eta, e=e,
-                                       q_hi=q_hi, r_high=r_high, reverse=reverse)
+                                       q_hi=q_hi, r_high=r_high, reverse=reverse, geometric=geometric)
         if reason is not None:
             mask |= 1 << reason
         elif depth == inner_depth or hi-lo < 2:
@@ -454,16 +524,19 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
 
 def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
               refined=False, paired=False, weighted_trace=False, combined=False,
-              cross_frame=False, orthogonal_error=False, reverse=False, stability=False):
+              cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
+              geometric=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
     q_hi = min(th, 2*th-rl)
+    if geometric and stability_excluded(sl, sh, q_hi, 0, eta + GRID//64):
+        return 0
     if sh < m or rh <= tl or rl + tl > GRID or q_hi < m or th <= m:
         return 0
     if energy_excluded(tl, th, rl, rh, e, eta):
         return 1
-    if stability and stability_excluded(sl, sh, q_hi, 0, eta + GRID//100):
+    if stability and not geometric and stability_excluded(sl, sh, q_hi, 0, eta + GRID//100):
         return 0
     gap = GRID - eta - 5*e
     assert gap > 0
@@ -473,7 +546,7 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
                            refined=refined, paired=paired, r_high=rh if weighted_trace else None,
                            combined=combined, cross_frame=cross_frame,
                            orthogonal_error=orthogonal_error, reverse=reverse,
-                           stability=(eta, e, q_hi) if stability else None)
+                           stability=(eta, e, q_hi) if stability else None, geometric=geometric)
     v = min(GRID, above_root((sh-m)*GRID2, gap))
     theta = clipped_sum_sine(v, u)
     angle = clipped_sum_sine(sh, theta)
@@ -518,13 +591,14 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
 
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
-          cross_frame=False, orthogonal_error=False, reverse=False, stability=False):
+          cross_frame=False, orthogonal_error=False, reverse=False, stability=False, geometric=False):
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
     assert not combined or weighted_trace
     assert not cross_frame or combined
     assert not orthogonal_error or cross_frame
     assert not stability or orthogonal_error
+    assert not geometric or stability
     if inner_depth is None:
         assert 64 * eta >= GRID
         count = 5 if concentration else 4
@@ -540,7 +614,7 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
                            inner_depth=inner_depth, refined=refined, paired=paired,
                            weighted_trace=weighted_trace, combined=combined,
                            cross_frame=cross_frame, orthogonal_error=orthogonal_error,
-                           reverse=reverse and orthogonal_error, stability=stability)
+                           reverse=reverse and orthogonal_error, stability=stability, geometric=geometric)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -677,12 +751,14 @@ def check_landed_covers():
 
 def check_weighted_cover(limit, numerator, *, reverse=False):
     eta = numerator * (GRID // 50000)
-    stability = numerator == STABILITY_NUMERATOR
+    geometric = numerator == GEOMETRIC_NUMERATOR
+    stability = geometric or numerator == STABILITY_NUMERATOR
     orthogonal_error = stability or numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
     *counts, splits = cover(limit, eta=eta, inner_depth=8, refined=True, paired=True,
                             weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
                             cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
-                            orthogonal_error=orthogonal_error, reverse=reverse, stability=stability)
+                            orthogonal_error=orthogonal_error, reverse=reverse, stability=stability,
+                            geometric=geometric)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
@@ -708,7 +784,9 @@ def check_weighted_cover(limit, numerator, *, reverse=False):
             (148, 18), (152, 1), (164, 244), (170, 1), (172, 117), (180, 2),
             (196, 242), (202, 4), (204, 361),
         ]
-    if stability and GRID == (50000 << 24):
+    if geometric and GRID == (50000 << 24):
+        assert (splits, leaves) == (47519, 47520)
+    if numerator == STABILITY_NUMERATOR and GRID == (50000 << 24):
         assert (splits, leaves) == (27137, 27138)
         assert histogram == [
             (0, 780), (1, 20913), (3, 9), (4, 84), (5, 1), (8, 21), (11, 2),
@@ -728,6 +806,7 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--geometric", action="store_true", help="run only the 47517/2500 cover")
     modes.add_argument("--stability", action="store_true", help="run only the 19.01 cover")
     modes.add_argument("--final", action="store_true", help="run only the 59414/3125 cover")
     modes.add_argument("--transport", action="store_true", help="run only the 1521/80 cover")
@@ -740,7 +819,9 @@ def main():
     args = parser.parse_args()
     if args.limit <= 0:
         parser.error("--limit must be positive")
-    if args.stability:
+    if args.geometric:
+        numerators = (GEOMETRIC_NUMERATOR,)
+    elif args.stability:
         numerators = (STABILITY_NUMERATOR,)
     elif args.final:
         numerators = (FINAL_NUMERATOR,)
