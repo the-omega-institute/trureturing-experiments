@@ -84,3 +84,7 @@ For \(N=999\), \(s=500/999\), \(t_0=999/1000\), and \(D=250999/1000000\). This f
 Run `python3 -IBS replay.py` from this directory. It checks the polynomial certificate and spectrum of the feasible witness, the coordinate product tests on its supporting plane, the Haar moments and quadrature arithmetic, the Chern polynomial identity, and the optimized threshold and strict endpoint comparisons. The continuous cap, bundle construction and rounding arguments are proved above.
 
 The corresponding real problem has exact maximum 19 and a complete maximizer classification. [Real sharp bound](https://github.com/the-omega-institute/trureturing-experiments/blob/97adfd4087bd646b9b84452fdae2eb722a693d3a/experiments/quantum-geometry/replay/flat-product-five-by-five-exact-prefix/README.md) · [Real maximizer orbits](https://github.com/the-omega-institute/trureturing-experiments/blob/1348fb3fe14f873e80b99923fd8a39098aa04fc0/experiments/quantum-geometry/replay/flat-product-five-by-five-maximizer-orbits/README.md)
+
+## Stronger upper bound
+
+Individual pencil-entry caps and the three tensor marginals give the stronger strict bound \(M<28719/2000=14.3595\). [Proof and exact replay](entry-cap.md)
