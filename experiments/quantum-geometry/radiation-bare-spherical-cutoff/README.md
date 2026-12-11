@@ -444,3 +444,7 @@ limits, using the same prepared model and cutoff.
 The [oblique affine-null transfer](oblique-null.md) gives angle-uniform
 conditional estimates and two witnesses with degenerating longitudinal
 momentum. Its exact replay is oblique-check.py.
+
+The [intermediate oblique regime](intermediate-oblique.md) derives the
+scaling threshold for longitudinal momentum that vanishes along a ray
+sequence. Its exact arithmetic replay is intermediate-oblique-check.py.
