@@ -2734,7 +2734,10 @@ def _gram_physical_response(z, params, q, gap, weak, strong, parity,
 
 
 def _common_trace_cover(width, a, b, depth_limit, *, mode="rect",
-                        cell=None, on_split=None, on_response=None):
+                        cell=None, on_split=None, on_response=None,
+                        joint_parameters=_common_trace_joint_parameters,
+                        physical_response=_common_trace_physical_response,
+                        on_gram_reserves=None, on_feedback=None):
     alpha = Q(13, 5)
     n = 4*alpha+2
     squared_frob = 4*alpha**2+2
@@ -2830,9 +2833,11 @@ def _common_trace_cover(width, a, b, depth_limit, *, mode="rect",
             if L_min > U:
                 counts[last_update+" feedback trace"] += 1
                 return "trace iteration",None
+            if on_feedback is not None:
+                on_feedback(U)
             q = 2*alpha*(1+z*(1-right))-(n+U)/5
             y_low = max(0,2*z-U+alpha*R_minus)
-            params = _common_trace_joint_parameters(z,right,p,k,el,eh,y_low,q)
+            params = joint_parameters(z,right,p,k,el,eh,y_low,q)
             if params is None:
                 counts[last_update+" projected trace"] += 1
                 return "trace iteration",None
@@ -2867,6 +2872,8 @@ def _common_trace_cover(width, a, b, depth_limit, *, mode="rect",
             gram_reserves = _gram_wing_reserves(
                 alpha,z,right,k,U,R_plus,wing_deficit,rectangle_reserve,y_low,params[-1],
             ) if gram else ()
+            if on_gram_reserves is not None:
+                on_gram_reserves(gram_reserves)
             updates = []
             cuts = []
             for sigma_r,sigma_t,n_sigma,rectangle_term,lhs_slope,norm,lhs,name in shapes:
@@ -2906,7 +2913,7 @@ def _common_trace_cover(width, a, b, depth_limit, *, mode="rect",
                         counts["hybrid strengthened responses"] += 1
                         response = hybrid_response
                 if physical:
-                    bound = _common_trace_physical_response(
+                    bound = physical_response(
                         z,params,qc,complement_gap,weak,strong,parity,
                         norm-deficit,physical_metrics,response,
                     )
@@ -3034,10 +3041,314 @@ def _check_10320_refinement(width, frontier):
                 split_v=str(split),children=results)
 
 
+def _kernel_complement_reserve(z, params, q, gap, kernel_gap, weak_charge):
+    """Minimize the joint reserve against both same-state marginal bounds."""
+    constant, linear, curvature, limit = params
+    A = z*z*(curvature+Q(5,6)*weak_charge)
+    B = -z*z*linear+Q(10,3)*weak_charge*q*z
+    weight = Q(2,3)*weak_charge
+    lines = ((Q(0),Q(0)), (gap,Q(49,10)*z), (kernel_gap,z))
+    assert A > 0 and weight >= 0 and limit >= 0 and z > 0
+    knots = {Q(0),limit}
+    for (c1,s1),(c2,s2) in combinations(lines,2):
+        cross = (c2-c1)/(s1-s2)
+        if 0 < cross < limit:
+            knots.add(cross)
+    pieces = tuple(pairwise(sorted(knots))) or ((Q(0),Q(0)),)
+    values = []
+    for lo,hi in pieces:
+        c,s = max(lines,key=lambda line: line[0]+line[1]*(lo+hi)/2)
+        assert all(c+s*j == max(ci+si*j for ci,si in lines) for j in (lo,hi))
+        vertex = -(B+2*weight*c*s)/(2*(A+weight*s*s))
+        j = min(hi,max(lo,vertex))
+        values.append(z*z*constant+B*j+A*j*j+weight*(c+s*j)**2)
+    return min(values)
+
+
+def _check_10318_refinement(width, frontier):
+    """Verify the first inherited parent and its same-state kernel marginal cut."""
+    assert len(frontier) == 40
+    a,b,cell = frontier[0]
+    assert (a,b) == (Q(471,4),Q(118))
+    z,d,h,g,k0,*_ = _common_trace_geometry(width,a,b,projection=True)
+    left,right,v_lo,v_hi = cell
+    normalized = ((left-h)/(d-h),(right-h)/(d-h),v_lo,v_hi)
+    assert normalized == (Q(127,128),1,Q(127,128),1) and right == d
+    alpha = Q(13,5)
+    wbar = upper_root(2*(d-h)/g)
+    assert k0 > wbar > 0
+    gain = k0*(k0-wbar)/(wbar*(k0+wbar))
+    assert gain > 1
+    A = (lower_root(1-left)+lower_root(1-6*d+5*left))/2
+    k = max(k0,A-v_hi*wbar)
+    ratio = right/(1-k*k)
+    eta = 2*alpha-alpha**2*ratio
+    wing,both = 2*alpha*ratio-1,eta*ratio-1
+    assert eta > 0 and wing < 0 and both < 0
+    assert tuple(map(traded_interval,(ratio,wing,both))) == (
+        "[112373402181,112373402182)/10^12",
+        "[-415658308658,-415658308657)/10^12",
+        "[-501022111719,-501022111718)/10^12",
+    )
+
+    def audit(part=cell, mode="physical", **callbacks):
+        pairs = []
+        row,margin = _common_trace_cover(
+            width,a,b,0,mode=mode,cell=part,
+            on_response=lambda lhs,cap: pairs.append((lhs,cap)), **callbacks,
+        )
+        return row,margin,pairs
+
+    baseline,margin,old = audit()
+    assert baseline["unresolved"] == 1 and margin is None and len(old) == 21
+    old_gap = max(lhs*lhs-cap for lhs,cap in old)
+    assert old_gap < 0 and traded_interval(old_gap) == "[-4006904,-4006903)/10^12"
+    gram_reserves = []
+    gram,margin,gram_pairs = audit(mode="gram",on_gram_reserves=gram_reserves.append)
+    assert gram["unresolved"] == 1 and margin is None and gram_pairs == old
+    assert len(gram_reserves) == 7 and not any(gram_reserves)
+
+    mid = (left+right)/2
+    assert (mid-h)/(d-h) == Q(255,256)
+    area = (right-left)*(v_hi-v_lo)
+    children = []
+    for part,expected in zip(((left,mid,v_lo,v_hi),(mid,right,v_lo,v_hi)),
+                             ("[1496866544,1496866545)/10^12","[645852879,645852880)/10^12")):
+        row,margin,_ = audit(part)
+        assert row["unresolved"] == 0 and row["leaves"] == row["counts"]["moment"] == 1
+        assert row["checked_area"] and margin > 0 and traded_interval(margin) == expected
+        children.append(dict(cell=part,margin=margin,margin_interval=expected,area=row["excluded_area"]))
+    assert sum(Q(child["area"]) for child in children) == area
+
+    def variant(*, kernel, narrow, uniform_only=False):
+        states = []
+        feedback = []
+
+        def joint_parameters(z,right,p,k,el,eh,y,q):
+            params = _common_trace_joint_parameters(z,right,p,k,el,eh,y,q)
+            H = 2-p-2*k*k-y/z
+            assert params is not None and p > eh and H >= 0
+            limit = min(params[-1],H) if narrow else params[-1]
+            gamma_hi = min(eh,H/(gain-1))
+            U = feedback[-1]
+            R_minus = z*(4*(1-right)+el)
+            assert y == max(0,2*z-U+alpha*R_minus)
+            states.append(dict(y_lower=y,U=U,
+                               inherited_limit=params[-1],overlap_H=H,
+                               limit=limit,gamma_upper=gamma_hi,
+                               extra_gap=alpha*z*(eh+el/2-Q(3,2)*gamma_hi),
+                               responses=[]))
+            if narrow and not kernel:
+                return params[:-1]+(limit,)
+            return params
+
+        def response(z,params,q,gap,weak,strong,parity,norm,metrics,inherited):
+            state = states[-1]
+            original = params[:-1]+(state["inherited_limit"],)
+            control = _common_trace_physical_response(
+                z,original,q,gap,weak,strong,parity,norm,metrics,inherited,
+            )
+            if not kernel:
+                return _common_trace_physical_response(
+                    z,params,q,gap,weak,strong,parity,norm,metrics,control,
+                )
+            selected = params[:-1]+(state["limit"],)
+            kernel_gap = gap+state["extra_gap"]
+            caps = []
+            assert len(metrics) == 5
+            for bob_is_weak in (True,False):
+                cap = control
+                for base,extra,energy in metrics:
+                    bw = base+extra if bob_is_weak else base
+                    bs = base if bob_is_weak else base+extra
+                    if uniform_only:
+                        joint = _common_trace_complement_reserve(z,selected,q,gap,bw)
+                    else:
+                        joint = _kernel_complement_reserve(z,selected,q,gap,kernel_gap,bw)
+                    uniform = parity+Q(2,3)*bw*max(0,gap,kernel_gap)**2
+                    cap = min(cap,energy*(norm-bw*weak-bs*strong-max(uniform,joint)))
+                caps.append(cap)
+            new = max(caps)
+            assert new <= control
+            state["responses"].append(dict(control_at_same_U=control,new=new,
+                                           baseline_gap=gap,kernel_gap=kernel_gap,
+                                           orientation_caps=caps))
+            return new
+
+        row,margin,pairs = audit(joint_parameters=joint_parameters,physical_response=response,
+                                 on_feedback=feedback.append)
+        if kernel:
+            responses = [item for state in states for item in state["responses"]]
+            for (lhs,cap),item in zip(pairs,responses,strict=True):
+                assert item["new"] == cap
+                item.update(demand=lhs,old_gap=lhs*lhs-item["control_at_same_U"],
+                            new_gap=lhs*lhs-cap,improvement=item["control_at_same_U"]-cap)
+        return row,margin,pairs,states
+
+    leakage,_,leakage_pairs,leakage_states = variant(kernel=False,narrow=True)
+    uniform,_,uniform_pairs,_ = variant(kernel=True,narrow=False,uniform_only=True)
+    assert leakage["unresolved"] == uniform["unresolved"] == 1
+    assert leakage_pairs == uniform_pairs == old and len(leakage_states) == 7
+    assert all(state["limit"] < state["inherited_limit"] for state in leakage_states)
+    joint,margin,pairs,states = variant(kernel=True,narrow=False)
+    narrowed,narrowed_margin,narrowed_pairs,_ = variant(kernel=True,narrow=True)
+    assert pairs == narrowed_pairs and margin == narrowed_margin
+    assert pairs[:3] == old[:3] and len(states) == 2 and len(pairs) == 6
+    assert all(len(state["responses"]) == 3 for state in states)
+    assert joint["unresolved"] == narrowed["unresolved"] == 0
+    assert joint["leaves"] == joint["counts"]["split moment"] == 1
+    assert Q(joint["excluded_area"]) == Q(narrowed["excluded_area"]) == area
+    decisive = states[1]["responses"][2]
+    assert decisive["control_at_same_U"] == old[5][1] and decisive["demand"] == old[5][0]
+    assert decisive["new_gap"]-decisive["old_gap"] == decisive["improvement"] > 0
+    assert decisive["new_gap"] == max(lhs*lhs-cap for lhs,cap in pairs)
+    intervals = {key: traded_interval(decisive[key]) for key in ("old_gap","new_gap","improvement")}
+    assert intervals == dict(old_gap="[-9165577,-9165576)/10^12",
+                             new_gap="[1349630,1349631)/10^12",
+                             improvement="[10515207,10515208)/10^12")
+    assert margin > 0 and traded_interval(margin) == "[3545323,3545324)/10^12"
+    pair_digests = {
+        name: sha256(dumps(values,default=str,separators=(",",":")).encode()).hexdigest()
+        for name,values in (("inherited",old),("gram",gram_pairs),("leakage_only",leakage_pairs),
+                            ("uniform_only",uniform_pairs),("joint",pairs),("joint_narrowed",narrowed_pairs))
+    }
+    return dict(kind="10318_refinement",depth14_parents=len(frontier),strip=(a,b),cell=cell,
+                normalized=normalized,split_delta_normalized=Q(255,256),children=children,
+                area=area,margin=margin,margin_interval=traded_interval(margin),
+                inherited_best_squared_gap=old_gap,gram_iterations=len(gram_reserves),
+                gram_admitted_reserves=sum(map(len,gram_reserves)),gram_ratio=ratio,
+                gram_eta=eta,wing_curvature=wing,both_curvature=both,wing_gain=gain,
+                pair_digests=pair_digests,feedback_states=states,intervals=intervals)
+
+
+def _selected_column_response_hooks(stats, *, gain=None, states=None, comparisons=None):
+    """Strengthen the physical response using the same two rectangle columns."""
+    if gain is not None:
+        assert 1 < gain < 2
+    old = selected = combined = None
+    selected_credit = combined_credit = Q(0)
+
+    def tighten(z, p, k, el, eh, y, bound, limit=None):
+        # g_2 >= p-e+j+max(0,e-bound) and k_phys^2+j <= trace.
+        trace = (2-p+bound-y/z)/2
+        credit = k*k*max(0,el-bound)
+        if trace < k*k or bound < 0:
+            return None,z*z*credit
+        constant,linear,curvature,J = old
+        new_limit = min(J,trace-k*k) if limit is None else min(J,trace-k*k,limit)
+        assert 0 <= new_limit <= J
+        return (constant+credit,linear-curvature*(eh-bound)/2,curvature,new_limit),z*z*credit
+
+    def parameters(z,right,p,k,el,eh,y,q):
+        nonlocal old,selected,combined,selected_credit,combined_credit
+        old = _common_trace_joint_parameters(z,right,p,k,el,eh,y,q)
+        if old is None:
+            return None
+        bound = min(eh,2*right)
+        selected,selected_credit = tighten(z,p,k,el,eh,y,bound)
+        if selected is None:
+            stats["selected_column_trace_exclusions"] += 1
+        elif selected != old:
+            stats["selected_column_joint_strengthenings"] += 1
+        if gain is not None:
+            H = 2-p-2*k*k-y/z
+            bound = min(bound,H/(gain-1))
+            combined,combined_credit = tighten(z,p,k,el,eh,y,bound,H)
+            if states is not None:
+                states.append(dict(z=z,u=right,p=p,k=k,el=el,eh=eh,y=y,H=H,
+                                   combined_bound=bound,combined_params=combined))
+        # The inherited scalar caps retain their original parameters.
+        return old
+
+    def response(z,params,q,gap,weak,strong,parity,norm,metrics,inherited):
+        assert params == old
+        def cap(parameters,credit,control):
+            if parameters is None:
+                return min(Q(0),control)
+            return _common_trace_physical_response(
+                z,parameters,q,gap,weak,strong,parity+credit,norm,metrics,control,
+            )
+        control = cap(old,Q(0),inherited)
+        selected_cap = cap(selected,selected_credit,control)
+        assert selected_cap <= control
+        if selected_cap < control:
+            stats["selected_column_response_strengthenings"] += 1
+        if gain is None:
+            return selected_cap
+        new = cap(combined,combined_credit,selected_cap)
+        assert new <= selected_cap
+        if comparisons is not None:
+            comparisons.append(dict(control=control,selected=selected_cap,new=new,
+                                    credit=combined_credit,normal=parity,combined_params=combined))
+        return new
+
+    return dict(joint_parameters=parameters,physical_response=response)
+
+
+def _check_10317_refinement(width, frontier):
+    """Compare the same first depth-14 parent with and without the wing loss."""
+    a,b,cell,depth = frontier[0]
+    assert (a,b,depth) == (Q(471,4),Q(118),14)
+    z,d,h,g,k0,*_ = _common_trace_geometry(width,a,b,projection=True)
+    left,right,v_lo,v_hi = cell
+    normalized = ((left-h)/(d-h),(right-h)/(d-h),v_lo,v_hi)
+    assert normalized == (Q(127,128),1,Q(127,128),1)
+    wbar = upper_root(2*(d-h)/g)
+    assert 0 < wbar < k0
+    gain = k0*(k0-wbar)/(wbar*(k0+wbar))
+    assert 1 < gain < 2
+
+    def audit(**hooks):
+        pairs = []
+        row,margin = _common_trace_cover(
+            width,a,b,0,mode="physical",cell=cell,
+            on_response=lambda lhs,cap: pairs.append((lhs,cap)),**hooks,
+        )
+        return row,margin,pairs,max(lhs*lhs-cap for lhs,cap in pairs)
+
+    control,_,old,old_gap = audit()
+    selected,_,column,column_gap = audit(**_selected_column_response_hooks(Counter()))
+    states,comparisons = [],[]
+    combined,margin,pairs,new_gap = audit(**_selected_column_response_hooks(
+        Counter(),gain=gain,states=states,comparisons=comparisons,
+    ))
+    area = (right-left)*(v_hi-v_lo)
+    assert control["unresolved"] == selected["unresolved"] == 1
+    assert len(old) == len(column) == 21
+    assert len(states) == 3 and len(pairs) == len(comparisons) == 9
+    assert combined["unresolved"] == 0 and combined["leaves"] == combined["counts"]["moment"] == 1
+    assert Q(combined["excluded_area"]) == Q(combined["domain_area"]) == area
+    assert all(0 <= state["combined_bound"] < state["el"] for state in states)
+    for (lhs,cap),item in zip(pairs,comparisons,strict=True):
+        assert cap == item["new"]
+        item.update(demand=lhs,baseline_gap=lhs*lhs-item["control"],
+                    selected_gap=lhs*lhs-item["selected"],combined_gap=lhs*lhs-cap)
+    decisive = comparisons[-1]
+    assert decisive["selected_gap"] < 0 < decisive["combined_gap"] == new_gap
+    intervals = dict(inherited=traded_interval(old_gap),selected=traded_interval(column_gap),
+                     combined=traded_interval(new_gap),margin=traded_interval(margin),
+                     same_feedback_inherited=traded_interval(decisive["baseline_gap"]),
+                     same_feedback_selected=traded_interval(decisive["selected_gap"]))
+    assert intervals == dict(inherited="[-20665642,-20665641)/10^12",
+                             selected="[-7299192,-7299191)/10^12",
+                             combined="[11369220,11369221)/10^12",
+                             margin="[29871652,29871653)/10^12",
+                             same_feedback_inherited="[-20547924,-20547923)/10^12",
+                             same_feedback_selected="[-7262768,-7262767)/10^12")
+    pair_digests = {
+        name: sha256(dumps(values,default=str,separators=(",",":")).encode()).hexdigest()
+        for name,values in (("inherited",old),("selected",column),("combined",pairs))
+    }
+    return dict(kind="10317_refinement",strip=(a,b),cell=cell,depth=depth,normalized=normalized,
+                area=area,gain=gain,intervals=intervals,margin=margin,
+                gaps=dict(inherited=old_gap,selected=column_gap,combined=new_gap),
+                pair_digests=pair_digests,feedback_states=states,same_feedback=comparisons)
+
+
 def check_common_trace_traded_width(mask, denominator=10329):
     """Exclude the chosen closed endpoint in the registered real fixed-mask model."""
     mode = {
-        10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
+        10317: "physical", 10318: "physical", 10319: "physical", 10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
         10327: "contraction",
         10328: "mixed", 10329: "rect",
     }[denominator]
@@ -3057,11 +3368,16 @@ def check_common_trace_traded_width(mask, denominator=10329):
     assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
     rows, margins = [], []
     frontier14 = []
+    frontier17 = []
+    column_stats = Counter()
+    hooks = _selected_column_response_hooks(column_stats) if denominator == 10317 else {}
     for a, b in strips:
         def record_split(cell,depth):
             if depth == 14:
                 frontier14.append((a,b,cell))
-        if denominator == 10320:
+            if denominator == 10317 and depth >= 14:
+                frontier17.append((a,b,cell,depth))
+        if denominator in (10317, 10318, 10319, 10320):
             z,d,h,g,k,metrics,T,budget = _common_trace_geometry(width,a,b,projection=True)
             M = 25*width
             root_input = Q(min(1266,2597-11*a),10)*TRADED_SCHMIDT_CAP
@@ -3074,8 +3390,12 @@ def check_common_trace_traded_width(mask, denominator=10329):
             assert Q(62,5) < T < Q(62,5)*z and T == min(Q(budget["new"]),Q(budget["inherited"]))
         row, margin = _common_trace_cover(
             width,a,b,depth_limit,mode=mode,
-            on_split=record_split if denominator == 10320 else None,
+            on_split=record_split if denominator in (10317,10318,10320) else None,
+            **hooks,
         )
+        if denominator in (10317,10318):
+            assert row["checked_area"] and not row["unresolved"]
+            assert Q(row["excluded_area"]) == Q(row["domain_area"]) == d-h
         print(dumps(row, sort_keys=True), flush=True)
         if mode not in ("gram", "physical", "coupled"):
             assert not row["unresolved"], row
@@ -3092,7 +3412,44 @@ def check_common_trace_traded_width(mask, denominator=10329):
         counts=dict(totals), unresolved=0, minimum_positive_margin=traded_interval(min(margins)),
     )
     assert min(margins) > 0
-    if denominator == 10320:
+    if denominator == 10317:
+        assert (summary["strips"],summary["leaves"],summary["depth"],depth_limit) == (58,1170,15,19)
+        assert (totals["wing trace"],totals["moment"],totals["trace iteration"],totals["splits"]) == (258,912,0,1112)
+        assert column_stats == dict(selected_column_joint_strengthenings=7661,
+                                    selected_column_response_strengthenings=15403)
+        assert summary["minimum_positive_margin"] == "[1732648,1732649)/10^12"
+        assert len(frontier17) == 41 and max(row["depth"] for row in rows[:37]) == 14
+        assert width-Q(1,10318) == Q(1,106450806)
+        assert (width/2,width/16,width/32) == (Q(1,20634),Q(1,165072),Q(1,330144))
+        assert width < Q(354253082797682393226303948598,10**32)
+        summary["exact_minimum_margin"] = str(min(margins))
+        summary["selected_columns_stats"] = dict(column_stats)
+        summary["frontier_depth_at_least_14"] = len(frontier17)
+        summary["frontier_sha256"] = sha256(dumps(frontier17,default=str,separators=(",",":")).encode()).hexdigest()
+        refinement = _check_10317_refinement(width,frontier17)
+        assert refinement["margin"] > min(margins)
+        print(dumps(refinement,default=str,sort_keys=True))
+    elif denominator == 10318:
+        assert (summary["strips"],summary["leaves"],summary["depth"],depth_limit) == (58,1168,15,19)
+        assert (totals["wing trace"],totals["moment"],totals["splits"]) == (258,910,1110)
+        assert summary["minimum_positive_margin"] == "[91414,91415)/10^12"
+        assert rows[37]["strip"] == ["471/4","118"] and rows[37]["depth"] == 15
+        assert max(row["depth"] for row in rows[:37]) == 14
+        assert width-Q(1,10319) == Q(1,106471442)
+        assert (width/2,width/16,width/32) == (Q(1,20636),Q(1,165088),Q(1,330176))
+        assert width < Q(354253082797682393226303948598,10**32)
+        summary["exact_minimum_margin"] = str(min(margins))
+        refinement = _check_10318_refinement(width,frontier14)
+        assert refinement["margin"] > min(margins)
+        print(dumps(refinement,default=str,sort_keys=True))
+    elif denominator == 10319:
+        assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1156, 15)
+        assert (totals["wing trace"], totals["moment"], totals["splits"]) == (257, 899, 1098)
+        assert summary["minimum_positive_margin"] == "[5285127,5285128)/10^12"
+        assert width-Q(1,10320) == Q(1,106492080)
+        assert (width/2,width/16,width/32) == (Q(1,20638),Q(1,165104),Q(1,330208))
+        summary["exact_minimum_margin"] = str(min(margins))
+    elif denominator == 10320:
         assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 1147, 15)
         assert totals == {
             "splits": 1089, "wing trace": 257, "moment": 890,
@@ -3217,7 +3574,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    if argv[1:] in (["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
+    if argv[1:] in (["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
                     ["--ppt-10326"], ["--ppt-10327"], ["--ppt-10328"], ["--ppt-10329"]):
         denominator = int(argv[1].removeprefix("--ppt-"))
         traded = check_traded_masked_threshold()
