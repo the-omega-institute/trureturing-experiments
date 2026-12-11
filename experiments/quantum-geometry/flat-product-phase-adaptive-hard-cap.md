@@ -3833,3 +3833,82 @@ audit, and integer and rational arithmetic for the new cuts.
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r133-prefix-cuts.py
 ~~~
+
+### Divided-difference support on a branch at paid time 273
+
+Use the frozen 279-shot R127 time-score policy on class-plus fixture
+\((1,1,1,1)\) with fresh unfiltered copies and the 25 fine reports of
+the midpoint product PVM. Use conditional joint half-\(L^1\) TV at
+the actual setting and accessible raw history. Resolve the terminal
+vote \(u\) on \(G=2^{40}\) by the independent coin, with conditional
+loss \((G-u)/(2G)\).
+
+Let \(q_t=(m+t,m-t,s)\) in the original letter order \(1,2,3\),
+where \(m=6/125\) and \(s=113/125\). Draw the source letters
+independently. Fix one time-score decoder table for every tilt. At a
+nominal grouped row \(p\), a zero transfer uses \(K_1=K_2=K_3=p\).
+For an ordered transfer from donor \(b\) to receiver \(e\), use
+\(K_1=\delta_e\), \(K_2=\delta_b\), and
+\(K_3=(125p-6\delta_e-6\delta_b)/113\). Each live mass is at least
+\(6/125\). Split the grouped outcomes using the nominal conditional
+fine-report law. The induced fine-report TV is \(t\) on a transfer row
+and zero on a zero-transfer row.
+
+Fix the prefix \(v=2^{117}1^{81}2^{75}\), vary shots 274 through 276
+in order, and fix \(112\) on shots 277 through 279. On every required
+prefix or tail letter, make the score-stay cell the receiver for 1
+or donor for 2, pairing it with the first other live cell. Use the
+singleton row when it is the only live cell. Given \(v\), this holds
+the score at zero through time 273. The all-\((0,0)\) fine prefix
+has conditional probability at least \(25^{-273}\) given \(v\).
+The tail holds the shot-276 score until the terminal coin. The source
+cylinder on which \(v\) and \(112\) are fixed has mass
+\[
+w(t)=(m+t)^{83}(m-t)^{193}.
+\]
+Conditional on this cylinder the three varied letters still have
+product law \(q_t^{\otimes3}\). For \(\ell_{ijk}\) the conditional loss
+on the full source word \(vijk112\), define
+\(F(t)=\sum_{ijk}q_t(i)q_t(j)q_t(k)\ell_{ijk}\) and \(J(t)=w(t)F(t)\).
+
+Set \(a=1691633/34359738368\), \(r=4923797569/10^{14}\),
+\(q=q_0\), and \(d=(1,-1,0)\). The coefficient tensor is
+\[
+C=q\otimes d\otimes d+d\otimes q\otimes d+d\otimes d\otimes q+
+  (r+a)d^{\otimes3}.
+\]
+Expanding the cubic product gives
+\(F(r)-(r/a)F(a)+(r/a-1)F(0)=r(r-a)\langle C,\ell\rangle\).
+The exact upper support of \(\langle C,\ell\rangle\) is \(108/125\).
+For the full cylinder contribution this gives
+\[
+J(r)-\frac{w(r)}{w(a)}\frac{r}{a}J(a)
+    +\frac{w(r)}{w(0)}\left(\frac{r}{a}-1\right)J(0)
+\ \le\ w(r)r(r-a)\frac{108}{125}.
+\]
+The replay enumerates all \(7\cdot7\cdot21\cdot21\) tables through
+the first two varied shots. It groups incoming coefficients by the
+actual score and optimizes one common last row at each score. It then
+evaluates the attaining table on all 27 ordered words. The lower support
+\(-191280913260366689113/209715200000000000000\) is attained as well.
+Linearity extends the two bounds to mixtures of the common tables.
+
+For a rational witness of independence from the earlier loss facet
+and the two comparison moments, start with the constant
+\(1952101/3906250\), the loss vector from zero transfers on the varied
+shots. Add increments \(113/256\) at \(113,223\) and \(-113/256\) at
+\(123,213\). At \(133,233,333\) add respectively
+\(-52863503/2^{40},105727119/2^{41},-3/2^{40}\).
+All entries remain in \([0,1]\). The moments \(F(0)\) and \(F(a)\)
+equal the original constant. The R144 loss facet in the original
+letter order has coefficients \(-b_i b_j d_k\) with \(b=(18,-6,113)\)
+and lower bound \(-1664\). Its value on the witness is zero.
+The new contrast is \(12769/8000\), above \(108/125\) by \(5857/8000\).
+Using \(1/2\) as the baseline gives a witness on the \(2^{-41}\) grid.
+These comparisons concern the specified branch.
+
+Run the standard-library replay from the experiment repository root.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r146-reachable-dual.py
+~~~
