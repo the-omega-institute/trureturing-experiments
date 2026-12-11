@@ -67,8 +67,8 @@ fn evaluate<'py>(
     let ops = Arithmetic {
         fraction: py.import("fractions")?.getattr("Fraction")?,
         arb: py.import("flint")?.getattr("arb")?,
-        one: 1.into_pyobject(py)?.into_any(),
-        zero: 0.into_pyobject(py)?.into_any(),
+        one: 1_i32_i32.into_pyobject(py)?.into_any(),
+        zero: 0_i32_i32.into_pyobject(py)?.into_any(),
     };
     let q0 = ops.fraction.call1((q0,))?;
     let q1 = ops.fraction.call1((q1,))?;
@@ -125,7 +125,7 @@ fn evaluate<'py>(
     let mu = ops.logq(&q1)?.div(3)?;
     let ell = ops.logq(least)?;
     let lower = mu.sub(&rho)?;
-    let two = 2.into_pyobject(py)?.into_any();
+    let two = 2_i32.into_pyobject(py)?.into_any();
     let upper = mu.add(two.mul(&rho)?)?;
     if !(lower.gt(0)? && upper.gt(0)?) {
         return Err(PyArithmeticError::new_err(
