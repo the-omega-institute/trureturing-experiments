@@ -70,11 +70,6 @@ def check_branch(name, coefficients, lower, upper, budget):
     minimum = value(coefficients, minimizer)
     require(minimum == global_minimum + quadratic * (minimizer - vertex)**2,
             f"{name} completed square identity")
-    print(f"{name} interval = [{lower}, {upper}]")
-    print(f"{name} coefficients (constant, linear, quadratic) = "
-          f"{constant}, {linear}, {quadratic}")
-    print(f"{name} whole-line vertex = {vertex}, minimum = {global_minimum}")
-    print(f"{name} closed-interval minimizer = {minimizer}, minimum = {minimum}")
     positive(f"{name} minimum minus L(A)", minimum - budget)
     return minimum
 
@@ -118,7 +113,6 @@ def replay(inputs):
     budget = (defect_cost * a_max**2 - crossing_cost * (1 - a_max - s)
               + quadratic * y_center**2)
     require(budget > 0 and 0 < y_lower < y_center < y_upper, "y endpoint order")
-    print(f"c = {c}, rho = {rho}, y center = {y_center}, L(A) = {budget}")
     positive("y lower endpoint square minus L(A)",
              quadratic * (y_lower - y_center)**2 - budget)
     positive("y upper endpoint square minus L(A)",
