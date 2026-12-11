@@ -1,0 +1,5 @@
+caps=14,14,14,14,5,14 tune=50000 shared_penalty=50000 orbit_states=7347990 oriented_states=225622639
+planning_grid_reliability=966414872/1073741824
+orientation_complete
+switched_entries=17094299
+joint_tv radius_ppm=49.240000 raw_tv=49240000/1000000000000 risk=[5000002801028,5000002801307]/100000000000000 strict_pass=0
