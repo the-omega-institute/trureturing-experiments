@@ -4038,3 +4038,27 @@ The full 279-shot minimax comparison remains open.
 ~~~sh
 python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r150-coupled-branch-dual.py
 ~~~
+
+### A uniform terminal decision bound at 52 ppm
+
+At the exact shot-279 physical row, condition on the displayed past
+and the controller tape. A common decoder gives the same bounded
+decision function on the fine reports for all outer source symbols.
+The row split forces
+\[
+\kappa d_\star(B) \ge (c-\delta)d_l(B)+\delta d_h(B)+c d_N(B)
+\]
+for each decision event \(B\). The difference is \(\delta\) times
+the nonnegative inner-star decision coordinate. The replay exercises
+zero, partial, and full allowed outflow at this row.
+
+Combining the row inequality with the nominal anchor and the
+predictable source comparison gives the controller-uniform Bayes
+error lower bound \(49968359695200876932667/10^{24}\) at 52 ppm.
+The replay evaluates the positive-part sum in exact integer
+arithmetic. The bound is below the worst-case target \(1/20\).
+Whether a 279-shot controller meets the target remains open.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r153-terminal-uniform.py
+~~~
