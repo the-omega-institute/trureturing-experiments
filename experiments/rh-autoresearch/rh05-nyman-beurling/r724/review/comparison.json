@@ -1,0 +1,12 @@
+{
+  "scope": "post-sealing independent comparison of complete-source secant derivation and physical instance",
+  "producer_result_sha256": "68d6201b3382ec43011c5ee23b66c86786412c8cafe3ef74c0ccab1532787bd5",
+  "independent_result_sha256": "2f07d5187c56fcfe6558c9408dbc531ea9c698230114c59d8c4fa3db04c3bd7c",
+  "checks": 29,
+  "mathematical_constants_agree": true,
+  "physical_denominator_agrees_exactly": true,
+  "complete_physical_cusp_lower_bound_recomputed": true,
+  "full_retained_gap_barrier_compared_directly": true,
+  "original_root_pair_excluded": false,
+  "Lean_acceptance_claimed": false
+}

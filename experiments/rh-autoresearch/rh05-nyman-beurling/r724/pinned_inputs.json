@@ -1,0 +1,23 @@
+{
+  "trureturing_input_sha": "bb1a8b1165d523e7f1a487206cbfeb93813e7653",
+  "source_sha256": {
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8",
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f"
+  },
+  "repository_sources_unchanged_from_fixed_input": true,
+  "oracle_reasoning_only": {
+    "status": "COMPLETE",
+    "carrier_exit": 0,
+    "task_id": "b8efda73-7dad-4555-a8db-52f009203740",
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    }
+  },
+  "oracle_incorrect_cutoff_caution_rejected": "0<Delta<1/2 implies NDelta<1 since N<1/(2Delta)+1",
+  "literature_suggestions_used_as_premises": false,
+  "new_Lean_build_or_guard": false
+}
