@@ -1,4 +1,4 @@
-// Fixed R108 six-bin budget policy and exact replay for the larger allowance.
+// Fixed six-bin cores for the R108 private and R109 deterministic certificates.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -19,11 +19,11 @@ using Law = std::array<Wide, 6>;
 using Children = std::array<Signed, 6>;
 
 constexpr Wide unit = 1'000'000'000'000ULL, denominator = 1000;
-constexpr int budget = 1 << 30, depth = 8, core = 1 << depth;
-constexpr int cap = 1292, passes = 13, max_width = 1 << (28 - depth);
-constexpr int states = 1 + (30 - depth) * 2 * core;
-constexpr int root = Wide(budget) * 1242714149 / 125000000000ULL;
-static_assert(unit <= (std::numeric_limits<Wide>::max() - max_width + 1) / max_width);
+constexpr int budget = 1 << 30, cap = 1292, passes = 13;
+constexpr int private_root = Wide(budget) * 1242714149 / 125000000000ULL;
+constexpr Wide tail_denominator = 50 * 50 * 50 * 50, tail_minimum = 9 * 9 * 9 * 9;
+constexpr int deterministic_root = private_root * (tail_denominator - tail_minimum)
+                                   / tail_denominator;
 static_assert(unit <= (std::numeric_limits<Wide>::max() - denominator + 1) / denominator);
 
 // Selected Y+, selected Y-, selected X, joint-herald erasure,
@@ -43,7 +43,9 @@ struct Cell {
     int index, shift, remainder;
 };
 
+template <int depth>
 Cell lower_half(int x) {
+    constexpr int core = 1 << depth;
     if (x < 2 * core) {
         return {x, 0, 0};
     }
@@ -54,8 +56,13 @@ Cell lower_half(int x) {
     return {shift * core + quotient, shift, x - (quotient << shift)};
 }
 
+template <int depth>
 class Grid {
+    static constexpr int core = 1 << depth, max_width = 1 << (28 - depth);
+    static_assert(unit <= (std::numeric_limits<Wide>::max() - max_width + 1) / max_width);
+
 public:
+    static constexpr int states = 1 + (30 - depth) * 2 * core;
     std::vector<int> nodes;
 
     Grid() {
@@ -82,7 +89,7 @@ public:
 
     // The selector finds the cell directly from the leading bit.
     Wide upper(const std::vector<Wide>& values, int x) const {
-        Cell cell = lower_half(std::min(x, budget - x));
+        Cell cell = lower_half<depth>(std::min(x, budget - x));
         if (x > budget / 2) {
             cell.index = states - 1 - cell.index;
             if (cell.remainder != 0) {
@@ -139,7 +146,8 @@ struct Action {
     Wide loss;
 };
 
-Action choose(const Grid& grid, const std::vector<Wide>& values, int index,
+template <int depth>
+Action choose(const Grid<depth>& grid, const std::vector<Wide>& values, int index,
               Offsets previous, Offsets neighbor) {
     const int j = grid.nodes[index], margin = std::min(j, budget - j);
     Action best{{}, denominator * values[index]};
@@ -202,7 +210,8 @@ Action choose(const Grid& grid, const std::vector<Wide>& values, int index,
     return best;
 }
 
-Wide verify_action(const Grid& grid, const std::vector<Wide>& values, int j, Action selected) {
+template <int depth>
+Wide verify_action(const Grid<depth>& grid, const std::vector<Wide>& values, int j, Action selected) {
     assert(selected.offsets.d >= 0 && selected.offsets.r >= 0);
     const auto c = children(j, selected.offsets);
     assert(std::all_of(c.begin(), c.end(), in_budget));
@@ -229,14 +238,9 @@ Wide verify_action(const Grid& grid, const std::vector<Wide>& values, int j, Act
     assert(worst == selected.loss);
     return (worst + denominator - 1) / denominator;
 }
-}  // namespace
 
-int main(int argc, char** argv) {
-    const bool emit_actions = argc == 2 && std::string_view(argv[1]) == "--actions";
-    if (argc != 1 && !emit_actions) {
-        return 2;
-    }
-    std::ios::sync_with_stdio(false);
+template <int depth>
+int replay(int root, bool emit_actions) {
     for (const auto& laws : {null_laws, signal_laws}) {
         for (const Law& law : laws) {
             Wide sum = 0;
@@ -246,7 +250,8 @@ int main(int argc, char** argv) {
             assert(sum == denominator);
         }
     }
-    const Grid grid;
+    const Grid<depth> grid;
+    constexpr int states = Grid<depth>::states;
     std::vector<Wide> values(states), next(states);
     std::vector<Offsets> actions(states);
     for (int i = 0; i < states; ++i) {
@@ -280,4 +285,22 @@ int main(int argc, char** argv) {
     }
     std::cout.flush();
     return std::cout ? 0 : 1;
+}
+}  // namespace
+
+int main(int argc, char** argv) {
+    std::ios::sync_with_stdio(false);
+    if (argc == 1) {
+        return replay<8>(private_root, false);
+    }
+    if (argc == 2) {
+        const std::string_view option = argv[1];
+        if (option == "--actions") {
+            return replay<8>(private_root, true);
+        }
+        if (option == "--deterministic-1296") {
+            return replay<9>(deterministic_root, false);
+        }
+    }
+    return 2;
 }

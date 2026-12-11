@@ -3,6 +3,8 @@
 from argparse import ArgumentParser
 from fractions import Fraction as Q
 from hashlib import sha256
+from itertools import product
+from math import prod
 from pathlib import Path
 from runpy import run_path
 from subprocess import run
@@ -96,6 +98,66 @@ def check_private_1292():
     print(f"expected_active_paid_range=[{cap * (1 - LARGER_ALLOWANCE)},{cap}]")
 
 
+def greedy_tail_words(alpha, atoms, denominator, gap):
+    target = min(Q(1), alpha / (1 - gap))
+    remaining = denominator * target
+    selected = set()
+    for weight, word in atoms:
+        if weight <= remaining:
+            selected.add(word)
+            remaining -= weight
+    return selected
+
+
+def check_deterministic_1296():
+    tail = 4
+    # Lexicographic symbol order is joint-X, joint-Y, nonjoint-X, nonjoint-Y.
+    symbol_weights = (16, 16, 9, 9)
+    denominator = sum(symbol_weights)**tail
+    atoms = [(prod(symbol_weights[s] for s in word), word)
+             for word in product(range(4), repeat=tail)]
+    atoms.sort(key=lambda atom: (-atom[0], atom[1]))
+    minimum = atoms[-1][0]
+    assert (len(atoms), minimum, denominator) == (256, 6561, 6250000)
+    gap = Q(minimum, denominator)
+    # This prefix condition bounds the residual of descending greedy by
+    # less than the minimum atom, for every target in [0, 1].
+    prefix = 0
+    for weight, _ in reversed(atoms):
+        assert weight <= prefix + minimum
+        prefix += weight
+    assert prefix == denominator
+    assert greedy_tail_words(Q(0), atoms, denominator, gap) == set()
+    assert greedy_tail_words(1 - gap, atoms, denominator, gap) == {word for _, word in atoms}
+    assert greedy_tail_words(Q(1), atoms, denominator, gap) == {word for _, word in atoms}
+    assert greedy_tail_words(gap * (1 - gap), atoms, denominator, gap) == {(2, 2, 2, 2)}
+
+    with TemporaryDirectory(prefix="folded-deterministic-1296-") as temp:
+        binary = Path(temp) / "charged-core"
+        compile_clock("folded-singlet-charged-private-1292.cpp", binary)
+        result = run([str(binary), "--deterministic-1296"], check=True,
+                     capture_output=True, text=True)
+
+    assert result.stderr == "", result.stderr
+    core, budget, states, root, miss, transitions = map(int, result.stdout.split())
+    assert (core, budget, states, root, miss) == (1292, 2**30, 21505, 10663626, 9930352323)
+    assert transitions == core * states
+    private_root = int(budget * LARGER_TARGET)
+    assert root == int(private_root * (1 - gap))
+    bounds = Q(root, budget) / (1 - gap), (1 + gap) * Q(miss, UNIT)
+    cap = core + tail
+    print(f"cap={cap} core={core} tail_paid={tail} budget_denominator={budget} grid_nodes={states} root={root}")
+    print(f"checked_transitions={transitions}")
+    print(f"tail_words={len(atoms)} tail_gap={gap} core_miss_upper={Q(miss, UNIT)}")
+    print(f"conditional_size_upper={bounds[0]}")
+    print(f"conditional_miss_upper={bounds[1]}")
+    report_charge(LARGER_ALLOWANCE, LARGER_TARGET, bounds,
+                  (Q(225056733540953316799, 22505675963069791207424),
+                   Q(687476100663753233, 68754047695000000000)),
+                  Q(305276014787, 5185307747963075))
+    print(f"expected_active_paid_range=[{cap * (1 - LARGER_ALLOWANCE)},{cap}]")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -110,12 +172,17 @@ def main():
                         help="certify the 1303-attempt policy with a private terminal draw")
     branch.add_argument("--larger-allowance-1292-private", action="store_true",
                         help="certify the R108 1292-attempt policy with a private terminal draw")
+    branch.add_argument("--larger-allowance-1296", action="store_true",
+                        help="certify the R109 deterministic 1296-attempt policy")
     branch.add_argument("--larger-allowance-1397", action="store_true",
                         help="replay the original 1397-attempt policy")
     args = parser.parse_args()
 
     first = run_path(str(HERE / "folded-singlet-first-passage.py"))
     first["check_physical_fixtures"]()
+    if args.larger_allowance_1296:
+        check_deterministic_1296()
+        return
     if args.larger_allowance_1292_private:
         check_private_1292()
         return
