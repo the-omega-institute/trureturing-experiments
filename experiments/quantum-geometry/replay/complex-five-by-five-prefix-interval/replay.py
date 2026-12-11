@@ -183,21 +183,23 @@ def verify_chern_arithmetic():
 def verify_endpoint():
     half = Q(1, 2)
     endpoint_ratio_squared = Q(3, 148)
-    check(endpoint_ratio_squared < Q(1, 7)**2, "critical deficit below one eighth")
     top_deficit = Q(1, 8)
-    minimum_threshold = Q(25, 74) * (1 - top_deficit)
-    maximum_threshold = Q(25, 74)
+    check(endpoint_ratio_squared < (top_deficit / (1 - top_deficit))**2,
+          "critical deficit below the range cap")
+
+    mean_coefficient = Q(50, 3)
+    marginal_penalty = Q(5, 6) / Q(4, 5)
+    check(marginal_penalty == Q(25, 24), "coefficient-marginal penalty")
+    square_gain = 1 / marginal_penalty
+    gathered_coefficient = 2 + square_gain
+    maximum_threshold = 1 / gathered_coefficient
+    minimum_threshold = maximum_threshold * (1 - top_deficit)
+    check(maximum_threshold == Q(25, 74) and minimum_threshold == Q(175, 592),
+          "optimized threshold endpoints")
     check(Q(1, 4) < minimum_threshold <= maximum_threshold < half, "threshold range")
     check(top_deficit / minimum_threshold < half, "common rank equals three")
-    mean_coefficient = Q(50, 3)
-    gathered_coefficient = 2 + Q(24, 25)
-    check(gathered_coefficient == Q(74, 25), "completed-square coefficient")
-    check(1 / gathered_coefficient / mean_coefficient == endpoint_ratio_squared,
-          "optimized threshold")
-    marginal_penalty = Q(5, 6) / Q(4, 5)
-    check(marginal_penalty == Q(25, 24) and 1 / marginal_penalty == Q(24, 25),
-          "coefficient-marginal penalty")
-    check(Q(74, 25) - Q(24, 25) == 2, "crossing trace at equality")
+    check(maximum_threshold / mean_coefficient == endpoint_ratio_squared, "optimized threshold")
+    check(gathered_coefficient - square_gain == 2, "crossing trace at equality")
     check((1 - LATITUDE) / LATITUDE == 5, "minor polynomial circle")
 
 
