@@ -1,0 +1,15 @@
+caps=14,14,14,14,5,14 tune=50000 shared_penalty=50000 orbit_states=7347990 oriented_states=225622639
+planning_grid_reliability=966414872/1073741824
+orientation_complete
+completed_layer=32
+completed_layer=64
+completed_layer=96
+completed_layer=128
+completed_layer=160
+completed_layer=192
+completed_layer=224
+completed_layer=256
+completed_layer=279
+switched_entries=56919388
+policy_sha256=3cff658f6091c69718d42e5a8df407e1cf886447d28461b9e3cc0b8243bcc270
+terminal_rule=clipped_phase_margin_times_sign_z threshold=1/10000 raw_tv=54139953/1099511627776 signed_vote_lower=989560719627/1099511627776 error_upper=109950908149/2199023255552 strict_pass=1
