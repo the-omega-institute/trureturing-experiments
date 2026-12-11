@@ -1615,6 +1615,65 @@ def check_tangent_traded_upper(mask, baseline_width):
           "gain (18728422,18728423)/10^26.")
 
 
+def r110_traded_witness(anchor):
+    gamma = partial_transpose(anchor)
+    even = [[(a+b)/2 for a, b in zip(row, grow)] for row, grow in zip(anchor, gamma)]
+    odd = [[(a-b)/2 for a, b in zip(row, grow)] for row, grow in zip(anchor, gamma)]
+    e, o = matrix_inner(even, even), matrix_inner(odd, odd)
+    assert e+o == 24 and matrix_inner(even, odd) == 0
+
+    t = Q(119036, 10**24)
+    q = e*o*t*t
+    alpha = (1-q-2*o*t)/(1+q)
+    beta = (1-q+2*e*t)/(1+q)
+    assert e*alpha**2+o*beta**2 == 24
+    moved = [[alpha*a+beta*b for a, b in zip(erow, orow)]
+             for erow, orow in zip(even, odd)]
+
+    # Lift the Cayley rotation of Alice's (0,1) plane by the Bob identity.
+    r = Q(2, 10**22)
+    c, s = (1-r*r)/(1+r*r), 2*r/(1+r*r)
+    assert c*c+s*s == 1
+    rows = [((i, 1),) for i in range(N)]
+    for j in range(D):
+        rows[j] = ((j, c), (D+j, s))
+        rows[D+j] = ((j, -s), (D+j, c))
+    return [[sum(a*b*moved[k][l] for k, a in left for l, b in right)
+             for right in rows] for left in rows]
+
+
+def check_r110_traded_upper(mask):
+    anchor, old_width = check_rational_traded_upper_fixture(
+        mask, "flat-product-four-port-tangent-ppt.json"
+    )
+    centered = r110_traded_witness(anchor)
+    energy, wide, narrow = check_traded_ppt_pencil(mask, centered, Q(1, 10**24), grid=10**30)
+    assert energy == 24 and Q(N + energy, N**2) == Q(49, 625)
+
+    probabilities = {port: (1 + raw_outcome(centered, *port))/N for port in traded_ports()}
+    assert len(probabilities) == 400 and mask <= probabilities.keys()
+    assert all(0 < value < 1 for value in probabilities.values())
+    assert sum(probabilities.values())/16 == 1
+    width = max(wide, 2*narrow)
+    binding = (pair((3, 4), -1), pair((0, 1), 1))
+    assert wide < width and binding not in mask
+    assert probabilities[binding] == Q(1, N) + width/2
+    assert [port for port, value in probabilities.items()
+            if (1 if port in mask else 2)*abs(value - Q(1, N)) == width] == [binding]
+
+    scale = 10**32
+    lower, upper = 354253082797682393226864981550, 354253082797682393226864981551
+    assert Q(1, 10435) < Q(lower, scale) < width < Q(upper, scale) < old_width
+    assert Q(1955551910720, scale) < old_width - width < Q(1955551910721, scale)
+    print("PASS R110 exact trace-one PPT witness at purity 49/625, "
+          "both raw pencils strictly above I/10^24.")
+    print(f"PASS R110 all 400 projector and POVM readings, width ({lower},{upper})/10^32, "
+          "unique positive narrow binding port (34,01,-1,+1).")
+    print("PASS R110 width exceeds 1/10435 and strictly improves the #2971 witness "
+          "by (1955551910720,1955551910721)/10^32.")
+    return centered
+
+
 def check_rational_traded_upper(mask, previous, previous_width):
     centered, width = check_rational_traded_upper_fixture(
         mask, "flat-product-four-port-rational-ppt.json"
@@ -2299,3 +2358,4 @@ if __name__ == "__main__":
     check_joint_traded_trace_width(traded, slope, previous_square)
     check_feedback_traded_trace_width(traded, slope, previous_square)
     check_mixed_traded_width(traded)
+    check_r110_traded_upper(traded)
