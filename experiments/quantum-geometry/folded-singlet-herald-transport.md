@@ -1158,16 +1158,16 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 ### Public charged no-call at the larger allowance
 
 At \(a=809539/13750809539\), the minimum hard cap on active paid
-attempts lies in **[1292,1309]** for deterministic rules and
-**[1292,1303]** when private controller randomness is allowed.
-The full-record converse covers privately randomized causal rules.
+attempts is **1292** with private controller randomness in the
+registered class admitting the equal-failure full-record pair below.
+The deterministic bracket is **[1292,1309]** in that class.
 The three registrations have different budgets.
 
 | Registration | Minimum active paid cap | Open endpoint |
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1309]\), private randomness \([1292,1303]\) | Exact minima within these intervals |
+| Public charged no-call at \(a=809539/13750809539\) | Deterministic \([1292,1309]\), private randomness \(1292\) | Exact deterministic minimum |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1191,6 +1191,15 @@ requires \(P(|T|=1)\le4/25\) and \(E[T]\le0\). The signal requires
 \(c_{+,+}=(4+3i)g_+/5\). At common failure probability \(a\), the
 effective conditional target is
 \((1/100-a)/(1-a)=1242714149/125000000000\).
+
+The allowance is a mathematical upper bound on the pre-active
+failure probability \(\eta_h=P_h(G^c)\) for each hypothesis. It is
+separate from erasures within the active phase. The upper policy
+applies throughout \(0\le\eta_h\le a\), allowing different failure
+probabilities under the two hypotheses. The lower certificate uses
+admission of the replayed pair at \(\eta_0=\eta_1=a\). Whether the
+physical calibration protocol can saturate that allowance while
+realizing the pair's good-branch laws remains open.
 
 #### Cap 1291 is excluded
 
@@ -1307,10 +1316,94 @@ converse, the deterministic interval \([1292,1309]\) holds for
  \frac{8701666924422557}{172219414212442255700}<a\le\frac{1}{16336}
 \]
 when the class admits the equal-failure witness at the allowance in
-question. Cap 1292 and physical attainment of the pre-active
-allowance remain open.
+question. Attainment of cap 1292 by a deterministic rule remains open.
 
-#### Private terminal randomization attains cap 1303
+#### R108 attains the private cap 1292
+
+On \(G\), use the six bins and full-history hulls above for exactly
+1292 paid attempts. Every erasure consumes a slot. Start with budget
+\(j_0=\lfloor 2^{30}(1/100-a)/(1-a)\rfloor=10674833\) in units of
+\(1/B\), where \(B=2^{30}\). The symmetric grid has unit spacing
+below \(2^9\) and spacing \(2^{e-8}\) on the lower-half intervals
+\([2^e,2^{e+1}]\) for \(e=9,\ldots,28\). Include the midpoint and
+reflect the lower half to cover \([0,B]\). This gives 11265 nodes.
+
+At remaining count \(t\) and grid node \(j\), the fixed computed
+action uses integers \(d,h,r,k\) with \(d,r\ge0\). With \(A=j+9k\),
+the child budgets in bin order are
+\[
+ (A+d+h-r,\ A-d+h-r,\ A-h-r,\ A-r,\ A+r,\ j-16k).
+\]
+The children lie in \([0,B]\). The common joint and nonjoint masses
+cancel the shifts involving \(k\) since \(640\cdot9=360\cdot16\).
+The expected null child is \(j+d(2p-q)+r(2b-16/25)\le j\).
+
+For a child \(x\) between consecutive nodes \(\ell<u\), let \(I_x\)
+allocate fractions \((u-x)/(u-\ell)\) and \((x-\ell)/(u-\ell)\)
+to the two nodes. At a node, \(I_x\) assigns all mass to that node.
+Use the same notation \(I_x f\) for the weighted average of a function
+on the nodes. Initialize the controller's probability vector with
+\(I_{j_0}\). When bin \(i\) arrives at count \(t\), apply \(I_{c_i(t,j)}\)
+to the mass at every node \(j\) and add the incoming masses. The whole
+vector is a deterministic function of the observed history. The
+interpolation preserves the mean budget.
+
+After the final record, call positive with probability equal to the
+vector's mean budget divided by \(B\). This uses one fresh private
+draw, independent of the completed record and the instrument, with
+zero additional paid attempts. Each interpolation has dyadic
+denominator dividing \(2^{20}\), so the final probability has
+denominator dividing \(2^{30+20(1292+1)}=2^{25890}\). A uniform
+25890-bit integer compared with the scaled threshold implements
+the terminal draw exactly. On \(G^c\) the policy makes the forced
+no-call and uses zero active attempts.
+
+The native replay computes the actions in order of increasing \(t\),
+then increasing \(j\), using only integer arithmetic. It starts each
+choice at the identity action. It tries the action from the preceding
+layer at the same node, the scaled action already selected at the
+left neighbor, and a pure signed-score offset. At each of up to
+13 successively finer step sizes, it evaluates the offsets in the
+fixed order in the source and keeps the first at ties. The actions
+can be streamed from the compiled replay with \(\texttt{--actions}\).
+Each line gives \(t,j\) followed by the six child budgets in bin
+order. Retain these by layer and use them in decreasing \(t\) during
+the paid run. The replay itself needs two value layers and one action
+row. [Native fixed policy and verifier](replay/folded-singlet-charged-private-1292.cpp)
+
+Set \(U=10^{12}\), \(V_0(j)=\lceil U(1-j/B)\rceil\), and
+\[
+ V_t(j)=\left\lceil
+     \frac{\max_v\sum_i v_i\lceil I_{c_i(t,j)} V_{t-1}\rceil}{1000}
+     \right\rceil ,
+\]
+where \(v\) ranges over the six signal weight vectors. At all
+14554380 node-layer pairs, the verifier checks the six child ranges
+and the null inequalities at all six vertices. It independently
+locates the interpolation cells by binary search, rounds their
+continuations upward, and computes the signal maximum by direct
+weighted sums. The root miss bound is \(\lceil I_{j_0}V_{1292}\rceil/U\).
+
+At every supported full history given \(G,J\), the law of the next
+bin applies to the entire deterministic vector. The null mean-budget
+bound and the signal \(V_t/U\) bound therefore propagate by weighting
+each node's bound with its current mass. The same policy works for
+all admissible causal instruments, including ones using the full
+history, private instrument tags, and knowledge of the policy.
+The risk averages over the single independent terminal draw and the
+instrument's law, then over the good public labels.
+
+The conditional size and miss upper bounds are \(10674833/1073741824\)
+and \(4962793511/500000000000\). Applying \(\eta_h+(1-\eta_h)b_h\)
+to the conditional bound \(b_h\) on each side gives charged upper
+bounds \(1153501481503587/115350150905331712\) and
+\(54914544221/5500323815600\) at the registered allowance. Both are
+strictly below \(1/100\). The expected active paid count under
+hypothesis \(h\) is \(1292(1-\eta_h)\), in
+\([17765000000000/13750809539,1292]\). With the admitted cap-1291
+converse, the registered minimum with private randomness is 1292.
+
+#### Earlier private cap-1303 policy
 
 Use the same six-bin budgets and initial state \(j=164\) but draw
 a private uniform integer \(K\) in \(\{0,\ldots,16499\}\) after the
@@ -1324,7 +1417,6 @@ most \(27389983983/2750161907800\), both below \(1/100\). The bound averages
 over the private terminal draw for every admissible causal instrument.
 It requires a draw independent of the completed record and private to
 the controller. It uses zero extra physical copies on \(G\).
-Cap 1292 remains open.
 
 #### Earlier R104 cap-1394 policy
 
@@ -1356,7 +1448,7 @@ gives **[1292,1394]** for common allowances in
       \frac{59238023}{990059238023}\right]
 \]
 when the class admits the equal-failure witness at the allowance in
-question. Cap 1292 remains open. The 241 registered cap-1292 overlap
+question. The 241 registered cap-1292 overlap
 enclosures give a best charged gap of
 \(-12526680025387234641/393728514998526846700000\) at
 \(C=1023/1000\). Physical attainment of the calibration allowance
@@ -1392,11 +1484,12 @@ Physical attainment of the pre-active calibration allowance remains
 open.
 
 With the same Python and compiler requirements as above, run the
-full-record converse, both new cap certificates, and
-the earlier policies from the experiments checkout.
+full-record converse and the cap certificates from the experiments
+checkout.
 
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-overlap.py --larger-allowance
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1292-private
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1309
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance-1303-private
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py --larger-allowance

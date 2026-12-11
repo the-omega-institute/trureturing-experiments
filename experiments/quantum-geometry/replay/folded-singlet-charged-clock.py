@@ -74,6 +74,28 @@ def check_budget(private_coin):
                   Q(1, 16336))
 
 
+def check_private_1292():
+    with TemporaryDirectory(prefix="folded-private-1292-") as temp:
+        binary = Path(temp) / "charged-private-1292"
+        compile_clock("folded-singlet-charged-private-1292.cpp", binary)
+        result = run([str(binary)], check=True, capture_output=True, text=True)
+
+    assert result.stderr == "", result.stderr
+    cap, budget, states, root, miss, transitions = map(int, result.stdout.split())
+    assert (cap, budget, states, root, miss) == (1292, 2**30, 11265, 10674833, 9925587022)
+    assert transitions == cap * states
+    assert root == budget * LARGER_TARGET.numerator // LARGER_TARGET.denominator
+    bounds = Q(root, budget), Q(miss, UNIT)
+    print(f"cap={cap} core={cap} tail_paid=0 budget_denominator={budget} grid_nodes={states} root={root}")
+    print(f"checked_transitions={transitions}")
+    print(f"conditional_size_upper={bounds[0]}")
+    print(f"conditional_miss_upper={bounds[1]}")
+    report_charge(LARGER_ALLOWANCE, LARGER_TARGET, bounds,
+                  (Q(1153501481503587, 115350150905331712), Q(54914544221, 5500323815600)),
+                  Q(1564631, 26576674775))
+    print(f"expected_active_paid_range=[{cap * (1 - LARGER_ALLOWANCE)},{cap}]")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -86,12 +108,17 @@ def main():
                         help="certify the R106 deterministic 1309-attempt policy")
     branch.add_argument("--larger-allowance-1303-private", action="store_true",
                         help="certify the 1303-attempt policy with a private terminal draw")
+    branch.add_argument("--larger-allowance-1292-private", action="store_true",
+                        help="certify the R108 1292-attempt policy with a private terminal draw")
     branch.add_argument("--larger-allowance-1397", action="store_true",
                         help="replay the original 1397-attempt policy")
     args = parser.parse_args()
 
     first = run_path(str(HERE / "folded-singlet-first-passage.py"))
     first["check_physical_fixtures"]()
+    if args.larger_allowance_1292_private:
+        check_private_1292()
+        return
     if args.larger_allowance_1309 or args.larger_allowance_1303_private:
         check_budget(args.larger_allowance_1303_private)
         return
