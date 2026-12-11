@@ -280,6 +280,9 @@ def main():
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958",
                       action="store_true", dest="physical_parent5958",
                       help="transfer closed parent5958 after tag903, parent143 and tag902")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls",
+                      action="store_true", dest="physical_four_hulls",
+                      help="transfer R157 closed parents 5957, 5961, 6335 and 6336 after parent5958")
     parser.add_argument("--parent143-fixed-rayleigh", action="store_true",
                         help="transfer six closed parent 143 leaves on the selected R148 batch branch")
     parser.add_argument("--workers", default=12, type=int)
@@ -299,7 +302,8 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    composed_tag902 = args.composed_tag902 or args.physical_parent5958
+    parent5958 = args.physical_parent5958 or args.physical_four_hulls
+    composed_tag902 = args.composed_tag902 or parent5958
     tag903_then_parent143 = args.tag903_then_parent143 or composed_tag902
     tag903 = args.physical_tag903 or tag903_then_parent143
     tag902 = args.physical_tag902 or composed_tag902
@@ -384,7 +388,8 @@ def main():
                             physical_tag903=tag903,
                             tag903_then_parent143=tag903_then_parent143,
                             physical_tag902=tag902,
-                            physical_parent5958=args.physical_parent5958)
+                            physical_parent5958=parent5958,
+                            physical_four_hulls=args.physical_four_hulls)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

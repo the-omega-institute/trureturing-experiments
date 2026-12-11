@@ -84,7 +84,9 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_covariance_tag52768=False, lower_covariance_tag34466=False,
                     parent143_fixed_rayleigh=False, physical_tag903=False,
                     tag903_then_parent143=False, physical_tag902=False,
-                    physical_parent5958=False):
+                    physical_parent5958=False, physical_four_hulls=False):
+    assert not physical_four_hulls or (physical_parent5958 and physical_tag902
+                                      and tag903_then_parent143 and physical_tag903)
     assert not physical_parent5958 or (tag903_then_parent143 and physical_tag902)
     assert not physical_tag902 or lower_covariance_tag34466
     assert not physical_tag902 or not physical_tag903 or tag903_then_parent143
@@ -250,14 +252,17 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                                parent143_fixed_rayleigh=parent143_fixed_rayleigh,
                                tag903_then_parent143=tag903_then_parent143,
                                physical_tag902=physical_tag902,
-                               physical_parent5958=physical_parent5958)
+                               physical_parent5958=physical_parent5958,
+                               physical_four_hulls=physical_four_hulls)
 
 
 def physical_extensions(bundle, post, report, excluded, opened, *,
                         physical_tag903=False, parent143_fixed_rayleigh=False,
                         tag903_then_parent143=False, physical_tag902=False,
-                        physical_parent5958=False):
+                        physical_parent5958=False, physical_four_hulls=False):
     """Run the selected native suffix on the live post-tag34466 cover."""
+    assert not physical_four_hulls or (physical_parent5958 and physical_tag902
+                                      and tag903_then_parent143 and physical_tag903)
     if parent143_fixed_rayleigh or tag903_then_parent143 or physical_tag902 or physical_parent5958:
         decode = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
     if physical_tag903:
@@ -273,6 +278,10 @@ def physical_extensions(bundle, post, report, excluded, opened, *,
                         decode_address=decode)
     if physical_parent5958:
         extend = runpy.run_path(str(HERE / "physical-parent5958.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
+                        decode_address=decode)
+    if physical_four_hulls:
+        extend = runpy.run_path(str(HERE / "physical-four-hulls.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
                         decode_address=decode)
     return report
