@@ -1,3 +1,4 @@
+mod evidence;
 mod policy;
 
 use clap::Parser;
@@ -19,6 +20,9 @@ struct Options {
     first: i64,
     #[arg(long)]
     last: i64,
+    /// Write the exact coverage, witnesses and rational tail for this interval.
+    #[arg(long)]
+    evidence: bool,
 }
 
 struct Interval {
@@ -67,28 +71,53 @@ impl Interval {
 
 const CLASSES: [&str; 3] = ["indefinite", "singular", "pd"];
 
+struct Grid([Interval; 3]);
+
+impl Grid {
+    fn read(input: &Value) -> Result<Self> {
+        Ok(Self([
+            Interval::read(input, "x")?,
+            Interval::read(input, "y")?,
+            Interval::read(input, "beta")?,
+        ]))
+    }
+
+    fn bins(&self, m: i64) -> Option<[i64; 3]> {
+        Some([
+            self.0[0].certified_bin(m)?,
+            self.0[1].certified_bin(m)?,
+            self.0[2].certified_bin(m)?,
+        ])
+    }
+}
+
+fn classes(m: i64, kx: i64, ky: i64, kb: i64) -> [u8; 2] {
+    let minor = m * m + m * ky - 2 * kx * kx;
+    [
+        policy::entrywise(kx.abs() < m, ky < m, minor),
+        policy::schur(kx.abs() < m, kb.abs() < m),
+    ]
+}
+
 fn stream(options: Options) -> Result<()> {
     if !policy::valid_range(options.first, options.last) {
         return Err("expected 1 <= first <= last <= 1400000".into());
     }
     let input: Value = serde_json::from_reader(io::stdin().lock())?;
-    let x = Interval::read(&input, "x")?;
-    let y = Interval::read(&input, "y")?;
-    let beta = Interval::read(&input, "beta")?;
+    if options.evidence {
+        let grid = Grid::read(&input["intervals"])?;
+        let report = evidence::report(&grid, &input, options.first, options.last)?;
+        serde_json::to_writer(io::stdout().lock(), &report)?;
+        return Ok(());
+    }
+    let grid = Grid::read(&input)?;
     let mut output = BufWriter::new(io::stdout().lock());
     for m in options.first..=options.last {
-        // With intervals in [-1,1], each resolved coordinate's absolute value is at most m.
-        let (Some(kx), Some(ky), Some(kb)) = (
-            x.certified_bin(m),
-            y.certified_bin(m),
-            beta.certified_bin(m),
-        ) else {
+        let Some([kx, ky, kb]) = grid.bins(m) else {
             writeln!(output, "{m},unresolved")?;
             continue;
         };
-        let minor = m * m + m * ky - 2 * kx * kx;
-        let direct = policy::entrywise(kx.abs() < m, ky < m, minor);
-        let schur = policy::schur(kx.abs() < m, kb.abs() < m);
+        let [direct, schur] = classes(m, kx, ky, kb);
         writeln!(
             output,
             "{m},{kx},{ky},{kb},{},{}",

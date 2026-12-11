@@ -49,6 +49,7 @@ jobs:
           cargo test --locked
           cargo build --release --locked
           python3 -B tests/archive.py "$GITHUB_WORKSPACE/historical/tools/scripts/agent" "$GITHUB_WORKSPACE/paper/docs/reports/xi-quantization-0908.md" target/release/trureturing-xi-quantization-grid
+          python3 -B tests/evidence.py "$GITHUB_WORKSPACE/historical/tools/scripts/agent" "$GITHUB_WORKSPACE/paper/docs/reports/xi-quantization-0908.md" target/release/trureturing-xi-quantization-grid
       - name: Verify range and class selection
         if: matrix.platform != 'linux-aarch64'
         working-directory: source/experiments/xi-quantization-grid
