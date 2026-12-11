@@ -1,0 +1,3 @@
+{"caps":[14,14,14,14,14,14],"geometryStates":1291109,"states":19366635,"horizon":278}
+{"h":277,"initial":60323032,"error":1386,"riskLo":6784446,"riskHi":6787218,"denominator":134217728,"strictPass":false,"strictFail":true,"sha256":"2eb431054580b837a4ff194596f3ff257fe0437d60ef883887ffbd4f5c688058"}
+{"h":278,"initial":60388488,"error":1391,"riskLo":6718985,"riskHi":6721767,"denominator":134217728,"strictPass":false,"strictFail":true,"sha256":"9d8f5628210462a7330834131a0d0d38316b80c6b3220e6a6fd4e755fedf852d"}
