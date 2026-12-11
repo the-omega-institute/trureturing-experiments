@@ -1,7 +1,7 @@
-"""Verify the fixed R125 root and its exact tolerance interval.
+"""Verify the fixed R125 root or the exact four-record deterministic bound.
 
-Inputs are original exact terminal tables, the replayed R124 catalogue at
-horizon 1292, and the directed unprojected support output. Run with assertions.
+Both modes use the exact terminal tables. The R125 check also uses the
+replayed R124 catalogue and directed unprojected support output. Run with assertions.
 The prefix transition generator and the lower-support kernel are separate.
 """
 from bisect import bisect_right
@@ -12,9 +12,15 @@ from pathlib import Path
 from sys import argv
 import json
 
-assert __debug__
-assert len(argv) in (5, 6)
-depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:5])
+if not __debug__:
+    raise SystemExit("Run with assertions enabled")
+four_record = argv[1:2] == ["--four-record"]
+if four_record:
+    assert len(argv) == 4, "Usage: --four-record DEPTH2_WITNESSES FRONTIER3"
+    depth_two_path, depth_three_path = map(Path, argv[2:])
+else:
+    assert len(argv) in (5, 6)
+    depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:5])
 den = 2000
 unit = 10**12
 a = Fraction(809539, 13750809539)
@@ -85,6 +91,82 @@ assert len(depth_three)==66564
 assert depth_three[0]==(0, den**3) and depth_three[-1]==(den**3, 0)
 assert all(l[0]<r[0] and l[1]>r[1] for l,r in zip(depth_three, depth_three[1:]))
 
+def charge(r):
+    return a+(1-a)*r
+
+
+def exclude_four_record(children, size_cap, miss_cap):
+    sizes, misses = zip(*children)
+    width = len(nulls[0])
+    last = len(children) - 1
+    pending = [((0,) * width, (last,) * width)]
+    cover = {"split": 0, "size": 0, "miss": 0}
+    while pending:
+        lo, hi = pending.pop()
+        null_at_lo = dots(nulls, [sizes[i] for i in lo])
+        if max(null_at_lo) > size_cap:
+            cover["size"] += 1
+            continue
+        if max(dots(signal_attained, [misses[i] for i in hi])) > miss_cap:
+            cover["miss"] += 1
+            continue
+
+        splits = []
+        for axis, (left, right) in enumerate(zip(lo, hi, strict=True)):
+            if left == right:
+                continue
+            # Prefer a split whose upper box already exceeds the size cap.
+            slack = min((size_cap - risk) // row[axis]
+                        for risk, row in zip(null_at_lo, nulls, strict=True)
+                        if row[axis])
+            limit = bisect_right(sizes, sizes[left] + slack) - 1
+            if limit < right:
+                splits.append((1, right - limit, axis, limit))
+            else:
+                splits.append((0, right - left, axis, (left + right) // 2))
+        assert splits, f"Feasible ordered dispatch at excluded miss cap: {lo}"
+        _, _, axis, cut = max(splits)
+        assert lo[axis] <= cut < hi[axis]
+        pending.append((lo[:axis] + (cut + 1,) + lo[axis + 1:], hi))
+        pending.append((lo, hi[:axis] + (cut,) + hi[axis + 1:]))
+        cover["split"] += 1
+    return cover
+
+
+if four_record:
+    # The archive and row products use denominator 2000 at each level.
+    size_den, miss_den = 50**4, 100**4
+    size_scale, miss_scale = den**4 // size_den, den**4 // miss_den
+    size_cap, size, miss = 4968, 4928, 99918268
+    excluded_miss = miss - 1
+    indices = (28, 0, 0, 0, 7, 0, 7, 0, 0)
+    assert all(weight % (den // 50) == 0 for row in nulls for weight in row)
+    assert all(weight % (den // 100) == 0 for row in signal_attained for weight in row)
+
+    # A feasible root bounds every child by a positive attained null weight.
+    min_column_max = min(map(max, zip(*nulls, strict=True)))
+    child_cap = size_cap * size_scale // min_column_max
+    eligible = bisect_right(depth_three, (child_cap, den**3))
+    children = depth_three[:eligible]
+    assert checked_risks(children, indices) == (size * size_scale, miss * miss_scale)
+    assert size <= size_cap
+    cover = exclude_four_record(children, size_cap * size_scale, excluded_miss * miss_scale)
+    print(json.dumps({
+        "ordered_depth3_indices": indices,
+        "eligible_depth3_rows": eligible,
+        "exclusion_cover": cover,
+        "good_size_cap": f"{size_cap}/{size_den}",
+        "good_witness_size": f"{size}/{size_den}",
+        "good_minimum_miss": f"{miss}/{miss_den}",
+        "good_excluded_miss_cap": f"{excluded_miss}/{miss_den}",
+        "charged_size_cap": str(charge(Fraction(size_cap, size_den))),
+        "charged_witness_size": str(charge(Fraction(size, size_den))),
+        "charged_minimum_miss": str(charge(Fraction(miss, miss_den))),
+        "charged_excluded_miss_cap": str(charge(Fraction(excluded_miss, miss_den))),
+    }, indent=2))
+    raise SystemExit(0)
+
+
 # Each row stores catalogue index, dyadic budget numerator, two upper
 # enclosures at horizon 1292, and the old R124 horizon-1293 action.
 states=read_rows(catalogue_path)
@@ -140,9 +222,6 @@ for p,q in combinations(range(9),2):
         assert max(base+sp*first_miss+sq*second_miss for base,sp,sq in objective)>=max(sd)
     count+=1
 assert count==36
-
-def charge(r):
-    return a+(1-a)*r
 
 # 1289 prefix ceilings before the exact first-record dot product.
 # A maximum over attained low-p rows agrees with the outer maximum on

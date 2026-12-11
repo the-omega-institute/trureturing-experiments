@@ -1966,6 +1966,44 @@ enumeration. It verifies the endpoint arithmetic from the pinned
 terminal tables and directed support output. The derivation above
 specifies the model and the separate directed-support computation.
 
+#### Exact deterministic four-record pilot
+
+Use the same fixed supported public label, signed frame, assignment \(+1\),
+precommitted schedule and nine ordered symbols. The null and signal
+choose their rectangular conditional laws after the full raw past.
+Every attempt counts, including erasure. A deterministic early stop
+can be padded with ignored records.
+
+At good-branch null size at most \(4968/6250000\), the exact minimum
+worst signal miss is \(99918268/100000000\). The ordered zero-based
+three-record child indices are `(28, 0, 0, 0, 7, 0, 7, 0, 0)`. They give
+size \(4928/6250000\) and attain the minimum against all six enclosing
+signal rows. On the attained banks the four-record denominators are
+\(50^4\) and \(100^4\). The largest null weight in each column is
+at least \(4/50\), so the size cap limits every child to size count
+1242 at depth three. The complete terminal frontier supplies 57
+eligible rows after Pareto replacement on the attained banks. In the
+ordered product of these rows, each box has a size lower bound at its
+low-index corner and a miss lower bound at its high-index corner.
+Splitting into adjacent boxes covers both selected Y orders and excludes miss
+\(99918267/100000000\) or lower. The attained miss lattice then
+excludes every budget below the witness.
+
+The once-only charge gives size cap \(11739139/13750809539\), witness
+size \(11651139/13750809539\) and minimum miss \(13739571389/13750809539\).
+The witness covers both marginal allowances up to \(a\), and the
+equal-failure no-call experiment gives the converse, including the
+charged excluded miss cap \(27479142503/27501619078\). Simultaneous
+charged one-percent feasibility at paid cap 1293 remains open.
+
+Verify and extract the archive as above, then replay the finite query
+from its two terminal tables with Python 3.10 or later.
+
+~~~sh
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" --four-record \
+  "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv"
+~~~
+
 #### A stronger deterministic dispatch at paid cap 1293
 
 Keep the registered fixed label, nine-symbol observation, larger-allowance
