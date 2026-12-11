@@ -462,3 +462,7 @@ dependence on the charge-radius product.
 The [matched-ratio finite difference](oblique-compact-monotonicity.md)
 quantifies the decrease at fixed preparation and exact common slices
 when the finite-cutoff error is smaller than the limiting difference.
+
+The [full affine-weight difference](oblique-affine-weight-difference.md)
+uses the same exact labels to quantify the increase in full weight
+under an explicit finite-cutoff separation.
