@@ -1,6 +1,6 @@
-"""Verify the fixed R125 root or the exact four-record deterministic bound.
+"""Verify the fixed R125 root or an exact finite-record deterministic bound.
 
-Both modes use the exact terminal tables. The R125 check also uses the
+All modes use the exact terminal tables. The R125 check also uses the
 replayed R124 catalogue and directed unprojected support output. Run with assertions.
 The prefix transition generator and the lower-support kernel are separate.
 """
@@ -8,15 +8,16 @@ from bisect import bisect_right
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
+from operator import add
 from pathlib import Path
 from sys import argv
 import json
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
-four_record = argv[1:2] == ["--four-record"]
-if four_record:
-    assert len(argv) == 4, "Usage: --four-record DEPTH2_WITNESSES FRONTIER3"
+finite_record = argv[1:2]
+if finite_record in (["--four-record"], ["--six-record"]):
+    assert len(argv) == 4, f"Usage: {argv[1]} DEPTH2_WITNESSES FRONTIER3"
     depth_two_path, depth_three_path = map(Path, argv[2:])
 else:
     assert len(argv) in (5, 6)
@@ -133,7 +134,157 @@ def exclude_four_record(children, size_cap, miss_cap):
     return cover
 
 
-if four_record:
+def pareto_rows(best):
+    frontier = []
+    for size, (miss, indices) in sorted(best.items()):
+        if not frontier or miss < frontier[-1][1]:
+            frontier.append((size, miss, indices))
+    return frontier
+
+
+def bounded_frontier(children, cap, null_bank, signal_bank):
+    """Lift a bounded attained-risk frontier by one ordered record."""
+    def remember(best, size, miss, indices):
+        previous = best.get(size)
+        if previous is None or miss < previous[0]:
+            best[size] = (miss, indices)
+
+    null_columns = tuple(zip(*null_bank, strict=True))
+    signal_columns = tuple(zip(*signal_bank, strict=True))
+    groups = ((0,), (1,), (2,), (3, 4), (5, 6), (7, 8))
+    options = []
+    for group in groups:
+        column = group[0]
+        null_weights = null_columns[column]
+        signal_weights = signal_columns[column]
+        group_cap = cap // max(null_weights)
+        if len(group) == 1:
+            rows = [(size, miss, (i,)) for i, (size, miss, _) in enumerate(children)
+                    if size <= group_cap]
+        else:
+            assert null_weights == null_columns[group[1]]
+            assert signal_weights == signal_columns[group[1]]
+            best_pair = {}
+            for i, (size, miss, _) in enumerate(children):
+                for j in range(i, len(children)):
+                    other_size, other_miss, _ = children[j]
+                    if size + other_size > group_cap:
+                        break
+                    remember(best_pair, size + other_size, miss + other_miss, (i, j))
+            rows = pareto_rows(best_pair)
+        options.append([
+            (tuple(weight * size for weight in null_weights),
+             tuple(weight * miss for weight in signal_weights), indices)
+            for size, miss, indices in rows
+        ])
+
+    best = {}
+
+    def visit(group, null_risks, signal_risks, indices):
+        if group == len(options):
+            remember(best, max(null_risks), max(signal_risks), indices)
+            return
+        # Options are in size order and all null weights are nonnegative.
+        for null_part, signal_part, picks in options[group]:
+            new_null = tuple(map(add, null_risks, null_part))
+            if max(new_null) > cap:
+                break
+            # Give the lower-miss child to selected Y+.
+            if group == 1 and picks[0] > indices[0]:
+                break
+            new_signal = tuple(map(add, signal_risks, signal_part))
+            visit(group + 1, new_null, new_signal, indices + picks)
+
+    visit(0, (0,) * len(null_bank), (0,) * len(signal_bank), ())
+    return pareto_rows(best)
+
+
+def six_record_report():
+    size_cap = 79488
+    size_den, miss_den = 50**6, 100**6
+    null_scale, miss_scale = den // 50, den // 100
+    assert all(weight % null_scale == 0 for row in nulls for weight in row)
+    assert all(weight % miss_scale == 0 for row in signal_attained for weight in row)
+    null_bank, signal_bank = (
+        tuple(tuple(weight // scale for weight in row) for row in bank)
+        for bank, scale in ((nulls, null_scale), (signal_attained, miss_scale))
+    )
+    assert all(row[0] <= row[1] for row in null_bank)
+    assert all(row[0] >= row[1] for row in signal_bank)
+    min_column_max = min(map(max, zip(*null_bank, strict=True)))
+    assert min_column_max > 0
+    caps = {6: size_cap}
+    for h in range(5, 0, -1):
+        caps[h] = min(50**h, caps[h + 1] // min_column_max)
+
+    frontiers = {0: [(0, 1, ()), (1, 0, ())]}
+    for h in range(1, 7):
+        children = frontiers[h - 1]
+        frontier = bounded_frontier(children, caps[h], null_bank, signal_bank)
+        child_risks = [row[:2] for row in children]
+        for size, miss, indices in frontier:
+            # Check each stored witness against all original enclosing rows.
+            assert checked_risks(child_risks, indices) == (
+                null_scale * size, miss_scale * miss)
+        frontiers[h] = frontier
+
+    size_archive_scale, miss_archive_scale = null_scale**3, miss_scale**3
+    eligible = bisect_right(depth_three, (caps[3] * size_archive_scale, den**3))
+    archived = depth_three[:eligible]
+    assert all(size % size_archive_scale == miss % miss_archive_scale == 0
+               for size, miss in archived)
+    assert [(size // size_archive_scale, miss // miss_archive_scale)
+            for size, miss in archived] == [
+        row[:2] for row in frontiers[3]
+    ]
+
+    root_frontier = frontiers[6]
+    size, miss, _ = root_frontier[-1]
+    assert (size, miss) == (78848, 999995894290)
+
+    def minimum_miss(cap):
+        index = bisect_right(root_frontier, cap, key=lambda row: row[0]) - 1
+        assert index >= 0
+        return root_frontier[index][1]
+
+    exclusions = []
+    for cap, miss_cap in ((size_cap, miss - 1), (size - 1, miss)):
+        minimum = minimum_miss(cap)
+        assert minimum > miss_cap
+        exclusions.append({"size_cap_count": cap, "miss_cap_count": miss_cap,
+                           "minimum_miss_count": minimum})
+
+    witness = {}
+    indices = {len(root_frontier) - 1}
+    for h in range(6, -1, -1):
+        nodes = {i: frontiers[h][i] for i in sorted(indices)}
+        witness[h] = nodes
+        indices = {child for _, _, dispatch in nodes.values() for child in dispatch}
+
+    return {
+        "paid_cap": 6,
+        "size_denominator": size_den,
+        "miss_denominator": miss_den,
+        "size_cap_count": size_cap,
+        "least_size_count": size,
+        "minimum_miss_count": miss,
+        "charged_size_cap": str(charge(Fraction(size_cap, size_den))),
+        "charged_least_size": str(charge(Fraction(size, size_den))),
+        "charged_minimum_miss": str(charge(Fraction(miss, miss_den))),
+        "adjacent_exclusions": exclusions,
+        "size_caps_by_depth": dict(sorted(caps.items())),
+        "frontier_rows_by_depth": {h: len(rows) for h, rows in frontiers.items()},
+        "six_record_frontier": [row[:2] for row in root_frontier],
+        "witness": witness,
+    }
+
+
+if finite_record == ["--six-record"]:
+    print(json.dumps(six_record_report(), indent=2, allow_nan=False))
+    raise SystemExit(0)
+
+
+if finite_record == ["--four-record"]:
     # The archive and row products use denominator 2000 at each level.
     size_den, miss_den = 50**4, 100**4
     size_scale, miss_scale = den**4 // size_den, den**4 // miss_den
