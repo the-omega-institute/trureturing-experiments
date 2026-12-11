@@ -39,11 +39,23 @@ Let \(P_j(\varepsilon)=\mathbf1_{[0,\varepsilon]}(K_j)\) at a common threshold \
  \tag{2}
 \]
 
-The soft factor is \(1-O(q_\varepsilon^2)\). Take the coherent state at the midpoint of the two soft ground displacements. In either shifted basis its mean number is \(q_\varepsilon/4\). The soft spectral projection includes the vacuum and the entire one-particle sector, so it rejects a probability at most \((q_\varepsilon/4)^2/2\), the second factorial moment bound for Poisson number. The two unit vectors obtained by projecting and normalizing the midpoint each differ from it by \(O(q_\varepsilon)\). The real part of their overlap is at least one minus half the square of their distance. Consequently
+The soft factor has sharper bounds in terms of
 \[
- \log\|P_1(\varepsilon)P_2(\varepsilon)\|
- =-\frac{\|\Delta v\|^2}{2}+\frac{q_\varepsilon}{2}
-      +O(q_\varepsilon^2).
+ q=q_\varepsilon,\qquad q_+=q_\varepsilon-q_{\varepsilon/2},\qquad
+ C(q)=\exp[\operatorname{arsinh}(q/2)-q/2].
+\]
+For the lower bound, retain the vacuum and all one-particle states in the soft space. Each has energy at most \(\varepsilon\). The overlap between this subspace and its Weyl translate by a vector of squared norm \(q\) is \(C(q)\). In the displacement direction the overlap matrix on vacuum and one particle is
+\[
+ e^{-q/2}\begin{pmatrix}1&-\sqrt q\\\sqrt q&1-q\end{pmatrix}.
+\]
+Every perpendicular one-particle direction contributes a scalar block \(e^{-q/2}\). Before the exponential factor, the two-dimensional block has determinant one and squared singular values summing to \(2+q^2\). Its largest singular value is \(\exp[\operatorname{arsinh}(q/2)]\), which proves the overlap formula. For the upper bound, split the soft space again at \(\varepsilon/2\) and ignore all energy below that split. At most one particle with \(\varepsilon/2<k\le\varepsilon\) fits the original energy threshold. Relaxing both soft projections to that one-particle restriction gives overlap \(C(q_+)\). The product norm of two orthogonal projections is the supremum of the absolute overlaps between unit vectors in their ranges, so these subspace restrictions and relaxations give
+\[
+ \frac{q_+}{2}-\operatorname{arsinh}(q_+/2)
+ \ \le\ 
+ -\log\|P_1(\varepsilon)P_2(\varepsilon)\|
+       -\frac{\|\Delta v\|^2-q_\varepsilon}{2}
+ \ \le\
+ \frac{q_\varepsilon}{2}-\operatorname{arsinh}(q_\varepsilon/2).
  \tag{3}
 \]
 If \(h\ne0\), its zeroth moment vanishes by the normalization of the two profiles. There is a first nonzero moment \(\mu_m=\int t^m h(t)\,dt\) at some \(m\ge1\), since its Fourier transform is entire and nonzero. Taylor expansion at zero gives
@@ -53,7 +65,7 @@ If \(h\ne0\), its zeroth moment vanishes by the normalization of the two profile
  \sim\frac{c\mu_m^2}{r^2(2m+1)(m!)^2}\,\varepsilon^{2m+1}.
  \tag{4}
 \]
-For example, translated copies of one normalized profile have \(m=1\), whereas two different centered even profiles with different second moments have \(m=2\).
+Since \(q_+/q_\varepsilon\to 1-2^{-(2m+1)}\) and \(q/2-\operatorname{arsinh}(q/2)=q^3/48+O(q^5)\), the loss from the soft factor in (3) is of exact order \(q_\varepsilon^3\). Its normalized lower and upper bounds tend to \((1-2^{-(2m+1)})^3/48\) and \(1/48\), respectively. Thus the leading logarithmic correction to the full ground overlap is \(q_\varepsilon/2\). For example, translated copies of one normalized profile have \(m=1\), whereas two different centered even profiles with different second moments have \(m=2\).
 
 For any threshold, the supremum of the smaller of the two state probabilities \(\langle P_j\rangle\) is \((1+\|P_1P_2\|)/2\). The upper bound follows from \(\|P_1+P_2\|=1+\|P_1P_2\|\). For a matching lower bound take unit vectors \(u_j\in\operatorname{Ran}P_j\) whose real overlap approaches \(\|P_1P_2\|\). Their normalized sum has each projection probability at least \((1+\langle u_1,u_2\rangle)/2\) by its overlap with \(u_j\). At zero threshold the optimizing state is the phase-aligned sum of the two coherent ground states. The limiting common confidence is therefore \((1+e^{-\|\Delta v\|^2/2})/2\), with its leading threshold correction from (3)–(4). All probabilities here are for choosing either of the two readings on the same state preparation. [Projection probability bound, Miyadera and Imai](https://arxiv.org/abs/0707.4450)
 

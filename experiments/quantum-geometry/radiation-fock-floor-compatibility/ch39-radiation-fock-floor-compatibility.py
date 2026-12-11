@@ -79,6 +79,12 @@ def verify_projections():
 
     for q in (0.002, 0.023, 0.17, 0.43):
         overlap = soft_overlap(q)
+        closed_form = math.exp(math.asinh(q / 2) - q / 2)
+        assert math.isclose(overlap, closed_form, abs_tol=1e-14)
+        upper_overlap = soft_overlap(q * (1 - 2**-3))
+        assert overlap < upper_overlap < 1
+        if q < 0.025:
+            assert math.isclose(-math.log(overlap) / q**3, 1 / 48, rel_tol=0.001)
         assert 1 - q**2 / 8 <= overlap <= 1 + 1e-14
         full_distance_sq = 0.83
         hard_overlap = math.exp(-(full_distance_sq - q) / 2)
@@ -113,7 +119,7 @@ def main():
     verify_means()
     verify_projections()
     verify_moments()
-    print("22 mean-region, coherent-state, projection and soft-moment fixtures passed")
+    print("32 mean-region, coherent-state, projection and soft-moment fixtures passed")
 
 
 if __name__ == "__main__":
