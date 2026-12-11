@@ -2205,3 +2205,322 @@ cover at 19.0159 reaches open grid cells at \(\eta_*=750/50000\)
 and at zero. The refined cover reaches open grid cells at
 \(\eta_*=700/50000\) and at zero. An open cell records an unresolved
 necessary condition. Full-class sharpness at 19 remains open.
+
+## Independent whole-root continuation at 19.00345
+
+At the inclusive threshold \(380069/20000=19.00345\), apply the
+same real symmetric PSD unit-product-cap model and the inherited reduction
+and common physical SVD-frame hypotheses above. Let \(\eta_*=69/20000\),
+\(h\ge\eta_*+3s^2\), and \(0\le D<Q=k-h-43/2000\), where
+\(k=2t-r\le t\). For a closed outer cell, the floor exclusion uses
+\[ Q\le \min(t_h,2t_h-r_l)-\eta_*-3s_l^2-43/2000. \]
+A nonpositive upper bound contradicts the strict floor, including equality.
+The energy corner uses the strict outward energy test and the independent
+squared comparison, and every projector simplex leaf requires a strictly
+positive rational margin in (9). Radical directions, positive denominators,
+monotonicity guards and closed midpoint simplex coverage use the preceding
+projector enclosure. The exact equality floor and energy boundary cases are
+also exercised by the continuation entry point.
+
+The new root search starts with all 1,024 depth-ten subtrees. It runs the
+registered integer exclusions with inner depth eight, using the projector
+condition from outer depth 23, with simplex depth three until depth 29 and
+six thereafter. The `tight_center` option of the canonical 19.0035 driver
+is false at this exact excess. The resulting endpoint-and-reason partition
+is independent of task completion order because it is sorted before hashing.
+Every successful loss and overlap cover is audited as a closed interval
+partition. At depth 30 the root has 62,154 leaves, of which 62,056 are
+excluded and 98 remain. The root's sorted tuple SHA-256 is
+`5eb8d9666303f65b87284cb2fd8d7c58c043827bf7d199a46dfee8af11a19954`.
+Of the 27,324 new root exclusions, 9 use the strict floor, 19,992 use
+energy, and 7,323 use the projector condition.
+
+Refine the 98 residuals by the same longest weighted side rule with at
+most six added outer splits along a branch and simplex depth eight. This
+uses 269 splits, with 352 excluded descendants and 15 unresolved. Refine
+those 15 with outer depth nine and simplex depth ten, yielding 85 excluded
+and nine unresolved descendants after 79 splits. The final nine pass
+registered reason 131, with full closed loss and overlap interval checks
+in both directions. Every certificate is verified from its exact endpoints
+and integer barycentric simplex addresses. The composition consumes the
+exact open endpoint set at each refinement, checks integer volume, and
+walks the complete binary tree to check coverage of the original root.
+
+| Stage | Excluded leaves | Remaining leaves | Added splits |
+|---|---:|---:|---:|
+| Root | 62056 | 98 | 62153 |
+| First refinement | 352 | 15 | 269 |
+| Second refinement | 85 | 9 | 79 |
+| Final replay | 9 | 0 | 0 |
+| Complete | 62502 | 0 | 62501 |
+
+Altogether there are 46,886 verified projector simplex leaves and 27,761
+floor, energy and projector exclusions. The exact integer volume is
+\(838860800000^3/8\), the complete sorted tuple SHA-256 is
+`92a9ec3c0313860c434d835494e4bbae2fec1ba0c0ea68080599c8de11d67d03`,
+and the global report SHA-256 is
+`9687aae75c2ec003ec34babe2ffd79ec721b74354fb6cd9b900f3e45cf352c43`.
+The compactness and attainment argument above now yields
+\(19\le\max p_5<380069/20000\), improving the upper bound by \(1/20000\).
+The argument uses the inherited classical geometric reductions and exact
+integer and rational certificate checks. The original Lean scalar lemmas
+and R109 common-plane matrix lemma have their separate scoped receipts.
+
+The continuation is replayable offline against the pinned canonical
+19.0035 source files using Python 3 with assertions enabled.
+
+~~~sh
+out=$(mktemp -d)
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-345-cover.py "$out/closure" --workers 1
+~~~
+
+The full entry point exits zero after all stages and deterministic receipt
+checks. The three intermediate searches each exit one for their nonempty
+residuals, and their certificate verifiers, final nine-cell replay and
+composition each exit zero. The `root-partition.json` file retains every
+outer endpoint and reason for the final composition.
+
+At the optional inclusive threshold \(76013/4000=19.00325\), the exact
+R106 source consists of 2,498 cells from the 19.0035 cover. Here 517
+energy and 816 projector exclusions leave 1,165 cells of relative root
+volume \(1165/1073741824\). A further local refinement closes 6,949
+descendants and leaves 5,405 with relative volume \(5405/34359738368\).
+Both local partitions and their strict certificate margins replay exactly.
+These computations cover only the local 19.00325 frontier. The next
+section independently starts from the full root and closes the threshold.
+
+## Physical support at the inclusive threshold 76013/4000 (19.00325)
+
+### Scope and inputs
+
+Let the original Gram be real symmetric and positive semidefinite on
+`R^5 tensor R^5`, of arbitrary rank, with a unit quadratic cap on every
+real product vector. The objective is its five largest raw eigenvalues,
+counting multiplicity and zeros. Use the original super-19 reduction,
+the exclusion of lambda_1 >= 4, the real contractive leading-five pencil,
+its common collision SVD frame with the rank-at-most-two transverse skew
+witness, the #2722 contraction completion, and the R101 inclusive fourth-value
+cutoff giving the strict fifth-eigenvalue floor q > 3+h+43/2000. The covariance is that of the same pencil in the same coefficient
+frame. The cap-region calculation below uses these premises and the
+original R107 energy and derivative bounds. The rank-two compression is
+applied only where F-h < 2, which excludes vanishing skew from that branch.
+
+The definitions are those of the R107 proof. In particular,
+`P=diag(p_1,p_2,sqrt(1-r),sqrt(t),sqrt(t))`, `W=H+K`, `J={1,2}`,
+`E={3,4,5}`, `d=1-t`, `k=2t-r`,
+`D=2-p_1^2-p_2^2`, `q=3+k-D`, `h=eta+3s^2`,
+`c0=43/2000`, `Q=k-h-c0`, and `epsilon=F-h`.
+The strict floor is `0 <= D < Q`. All products, matrix norms and
+orthogonal projections below are real. The symbols `v,m_b,ell` are the
+three R107 nonnegative costs, with `m=m_b/F` and
+`v+m_b+ell <= epsilon`. In the PSD branch `m<1` and
+`K^T K=kappa^2 Pi`, where Pi has rank two and
+`kappa^2=1-ell/2`.
+
+### Covariance and the physical minor
+
+The R107 weighted completion gives
+`||H||_F^2 <= 5-q+F-v-m_b`. The orthogonal decomposition of W yields
+`z=||W||_F^2 <= 4-k+D+F-v-m_b-ell`.
+Let `l=3+h+c0` and `u=4-s^2`. The lower covariance compression gives
+`|<P,W>_F|^2 <= (Q-D)(z-l)`. With `D < Q` the second factor is at most
+`1-2(h+c0)+F-v-m_b-ell`. For an independent bound, the two-sided
+covariance compression gives
+`|<P,W>_F|^2 <= (Q-D)(1-k-s^2+D)`, giving the alternative factor
+`1-h-c0-s^2`. The code uses the minimum of the two upper factors, with
+the nonnegative costs dropped in the first factor.
+
+Write `C=H_EJ`, `c=||C||_F` and
+`tau=tr(P_E Pi)=2-tr(P_J Pi)`, where P_E and P_J in this expression
+are coordinate projections. The inherited averaged cap minors at the
+two retained coordinates and Cauchy–Schwarz give
+`|sum_{j in J} p_j H_jj|^2 <= D(ell+kappa^2 tau-||H_:J||_F^2)`.
+This follows by summing the exact lower diagonals
+`1-||H e_j||^2-kappa^2 Pi_jj` of the two PSD coefficient minors.
+Dropping the retained-row energy and using `kappa^2 <= 1` gives
+`D(ell+tau-c^2)`. Thus it suffices to upper-bound `tau-c^2`.
+The sum of the covariance and retained-trace absolute values is at most
+`sqrt(Q (cov+ell+bound(tau-c^2)))` by Cauchy–Schwarz with
+the common factors `Q-D` and `D`.
+
+### Two-sided support of the common skew plane
+
+The two contraction defects are `S +/- T`, where
+`S=I-H^2-K^T K` and `T=HK-KH`. Both are PSD. Applying PSD
+Cauchy–Schwarz to each and then ordinary Cauchy–Schwarz to the two
+resulting terms gives `|x^T T y|^2 <= (x^T S x)(y^T S y)`.
+Take orthonormal basis matrices U for Pi and Uperp for its complement.
+Set `A=U^T H U` and `B=Uperp^T H U`.
+The off-diagonal block `Uperp^T T U` is B times kappa times
+a two-dimensional orthogonal skew rotation. If
+`Uperp^T S Uperp <= delta I`, take the supremum over complement
+unit vectors and sum over the two plane coordinates to obtain
+`kappa^2 ||B||_F^2 <= delta (ell-||A||_F^2-||B||_F^2)`.
+Here the bracket is exactly the trace of the plane block of S.
+In particular,
+`||B||_F^2 <= ell delta/(delta+kappa^2)`.
+Also `||A||_op <= sqrt(ell/2)` from the averaged plane defect.
+
+If `sigma_min(H_EE) >= gamma0 > 0`, write `X=U_J,Y=U_E`.
+The E rows of HU give `gamma0 sqrt(tau) <= c+sqrt(ell)`.
+The E rows of `HU=UA+Uperp B` also give
+`(gamma0-sqrt(ell/2)) sqrt(tau) <= c+sqrt(ell delta/(delta+kappa^2))`.
+The first pass uses `delta=1`. The refinement can certify a smaller
+delta. An upper bound tau0 on tau gives
+`||x_J|| <= sqrt(tau0)` for every unit x in the orthogonal complement
+because `||P_J Uperp||_F^2=tau`. For tau0 < 1 it follows that
+`||H x|| >= gamma0 sqrt(1-tau0)-c sqrt(tau0)` by restricting Hx
+to E. A nonnegative lower bound sigma (clipped at one) gives
+`delta=1-sigma^2`. For tau0 >= 1 take sigma=0.
+For each leakage estimate of the form `sqrt(tau) <= (c+a)/gamma`,
+cap the positive lower bound gamma at one. Then
+`(c+a)^2/gamma^2-c^2` is nondecreasing in both c and a on their
+nonnegative domains. Substitution of their upper bounds is valid even
+with the subtracted term. The alternative `tau-c^2 <= 2` always holds.
+
+### Diagonal lower bound
+
+For an edge the completion implies
+`2 H_jk^2 <= (1-p_j p_k)(L_jk^2+L_kj^2)`. This gives independent
+upper bounds on the squared J,B norm and on c without changing the
+R107 geometric construction or gamma formula.
+
+The second pass also retains the unused B weights in the principal
+plus star bound. Use `a=L_Bi`, `b=L_iB^T`,
+`alpha=1-||a||^2`, `beta=1-||b||^2`, `w=(a+b)/2`,
+and `n=w/||w||`. The row and column budget keeps an extra
+`rho_B alpha+gamma_B beta` below `D+r+d+F` in the upper bound on
+the principal plus star energy. In fact the principal block has at
+most `D+rho_i beta+gamma_i alpha`, and the two star caps add at most
+`(rho_B+gamma_i)||a||^2+(rho_i+gamma_B)||b||^2+F`.
+The mirrored two B rows and columns give
+`||H_BB n||^2 <= d(1-||w||^2)`. At most twice this squared norm
+is subtracted when passing from the B-block energy to the remaining
+diagonal in the `(n,n')` frame. Write
+`a0=(alpha+beta)/2` and
+`b0=sqrt(dr)||a-b||^2/(2F)`. Then `a0+b0=m`, and
+`1-||w||^2=a0+F b0/(2sqrt(dr))`.
+Since `rho_B >= gamma_B >= 0`, the net subtraction is bounded by
+`2rho_B a0+d F b0/sqrt(dr) <= (d+1-sqrt(t))m`.
+This uses `F<sqrt(dr)` and `2rho_B=d+1-sqrt(t) >= d`.
+Consequently the second pass can lower-bound the square of the
+`n'` diagonal by
+`d-epsilon-(1-sqrt((1-Q)t))V-(d+1-sqrt(t))m`,
+taking the sharper available upper coefficient on V from the R107
+weighted identity and the edge Cauchy bound. The first pass uses the
+same estimate with `2dm` as the last subtraction. Both keep the
+original center cancellation and the sparse three-by-three core
+error estimate.
+
+### Checking the closed cells
+
+Each cut subtracts the covariance, retained-trace and signed
+center bounds from the lower `sqrt(t) Z` of the remaining diagonal
+contribution. A strictly positive directed rational gap excludes the
+closed box. The original outward 10^(-18) radical grid encloses
+both sides by squared rational inequalities. The original derivative
+guards bound F on each box and the simplex addresses cover the entire
+set of nonnegative costs with sum at most epsilon. The verifier
+reconstructs integer barycentric maxima, requires prefix-free complete
+closed simplex covers, and recomputes each positive margin. Outer cells
+are verified by exact midpoint trees and rational volumes. The same
+inclusive excess 13/4000 is used in all three local certificates.
+The geometry above is a classical derivation. The original R109 Lean
+graph trace lemma is separately attested and the numerical proof uses
+the diagonal cap minors.
+
+For a further bound on the same subtraction, keep the difference of
+the two unused B weights. The identity
+`alpha-beta = <b+a,b-a>` gives
+`|alpha-beta| <= 2 sqrt(2 F b0/sqrt(dr))`.
+Since `rho_B-gamma_B=1-sqrt(t)`, the debit is bounded by
+`d m + (1-sqrt(t)) sqrt(2 F b0/sqrt(dr)) - d(1-F/sqrt(dr)) b0`.
+Completing the square in `sqrt(b0)` gives the upper bound
+`d m + (1-sqrt(t))^2 F / (2 d (sqrt(dr)-F))`.
+The third pass tests the positive denominator with outward endpoints
+and uses the minimum of this bound and the second-pass bound.
+
+### Retaining the deficit in the covariance bound
+
+For `x=|<P,W>_F|`, the final pass uses `x^2 <= (Q-D)(A+D)`, with
+`A <= min(1-k+F-h-c0, 1-k-s^2)`. The first term comes from the
+transverse energy and the second comes from the two-sided covariance
+compression. Let Qhi and Ahi be upper bounds from the box and take an
+outward rational upper bound M on `sqrt(Qhi Ahi)`. For `Ahi>Qhi`
+and `M>0`, set `b=(Ahi-Qhi)/(2M)>0`. Expanding the product and
+using `(x-M)^2 >= 0` gives
+`x <= M-bD` because the quadratic remainder is `-D^2`.
+With `E0 >= ell+tau-c^2`, completing the square gives
+`sqrt(D E0)-bD <= E0/(4b)`. The total covariance and retained
+trace is at most `M+E0/(4b)`, and the final pass takes the minimum
+with the previous Cauchy–Schwarz upper bound. These are closed
+inequalities, so the only strict comparison needed from the cell
+checker is the positive exclusion margin.
+
+### Whole-root consequence
+
+The global check starts independently at the full parameter root
+`[0,1/4] × [0,1/2] × [0,1]` with excess exactly `13/4000`.
+The hash-pinned R108 canonical integer driver has the original R110
+exclusion predicates at this excess. Its tighter center gate applies
+only at the earlier 19.0035 threshold. The registered root traversal
+audits every successful closed loss and overlap interval. The root
+tree auditor checks the exact full binary partition and integer
+volume. Every root terminal assigned to the new projector, floor,
+or energy rule is independently replayed from its simplex addresses.
+Those root terminals with no exclusion are joined to the four
+successive exact frontier verifications by digest. The binary
+refinement at each stage preserves the entire closed source union.
+The final residual is empty. The local replay of the R108 cells is
+a separate calculation and is unnecessary for the global implication.
+
+The original product-capped PSD set is closed, and its trace is at
+most 25 by the 25 standard product basis vectors. It is compact,
+and the five-largest-eigenvalue sum is continuous. The complete
+closed partition excludes the inclusive target, so the attained
+maximum is strictly below `76013/4000`.
+
+### Registered combined replay
+
+With both continuations applied to the R108 canonical 19.0035 candidate,
+use Python 3.11 or newer with assertions enabled.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-325-cover.py \
+  "$saved_345_forward" "$saved_325_root_and_refinements"
+~~~
+
+This read-only command validates the registered 19.00345 result and
+search/checker exits, pins the original 19.00325 root and frontier
+receipts by SHA-256, and independently checks the five 19.00325
+certificate files using the shared checker. The checker reconstructs
+midpoint trees and prefix-free simplex covers and compares all five
+verifier receipts byte for byte. The initial 19.00325 whole-root
+partition is attested by its original root receipt and canonical
+sorted tuple digest. Each refinement uses the exact residual from the
+preceding stage.
+
+| Stage at 19.00325 | Input cells | Added midpoint splits | Excluded leaves | Remaining | Search exit | Verifier exit |
+|---|---:|---:|---:|---:|---:|---:|
+| Full root | 1 | 70,595 | 69,260 | 1,336 | 1 | |
+| Verify root support/floor/energy subset | 30,829 | 0 | 30,829 | 0 | | 0 |
+| Completion | 1,336 | 916 | 957 | 1,295 | 1 | 0 |
+| Imbalance | 1,295 | 1,177 | 2,321 | 151 | 1 | 0 |
+| Deeper imbalance | 151 | 5,108 | 2,692 | 2,567 | 1 | 0 |
+| Covariance tangent | 2,567 | 0 | 2,567 | 0 | 0 | 0 |
+
+The support/floor/energy row rechecks a subset of the exclusions in
+the first row. The composed cover has 77,797 excluded leaves, 77,796
+splits, and 267,130 checked simplex triangles. The 19.00325 root's
+sorted tuple SHA-256 is
+`194220d97f1faae4a0736e994f25ef036fbe4df5014e6bbad2c2f8ce19f96963`.
+The final empty residual SHA-256 is
+`29c552063a260235f9ba5f2eb8d053974f23ba887ca004d8efed839f24ae0a9d`.
+The earlier 19.00345 complete partition SHA-256 is
+`92a9ec3c0313860c434d835494e4bbae2fec1ba0c0ea68080599c8de11d67d03`.
+Both programs carry file-level SHA-256 pins for the registered reports.
+
+Passing `--regenerate-325 --workers 1` with a fresh second path
+reruns the 19.00325 traversal and four searches under the same digest
+checks. This mode requires more than 8 MiB of output space. The first
+path still points to the saved 19.00345 forward replay.
