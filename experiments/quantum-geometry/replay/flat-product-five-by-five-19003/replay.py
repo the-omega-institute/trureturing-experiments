@@ -256,6 +256,9 @@ def main():
     mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542-plus-tag557-plus-ten-cells-plus-tag558-plus-tag49179",
                       dest="upper_covariance_tag49179", action="store_true",
                       help="transfer closed tag 49179 after tag 558")
+    mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542-plus-tag557-plus-ten-cells-plus-tag558-plus-tag49179-plus-tag53420",
+                      dest="upper_covariance_tag53420", action="store_true",
+                      help="transfer closed tag 53420 after tag 49179")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -273,7 +276,8 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    tag49179 = args.upper_covariance_tag49179
+    tag53420 = args.upper_covariance_tag53420
+    tag49179 = args.upper_covariance_tag49179 or tag53420
     tag558 = args.upper_rayleigh_tag558 or tag49179
     ten_cells = args.upper_covariance_ten_cells or tag558
     tag557 = args.boundary_plus_parent121_plus_parent124_plus_parent127_plus_parent129_plus_tag542_plus_tag557 or ten_cells
@@ -334,7 +338,8 @@ def main():
                             upper_frobenius_parent127=parent127, upper_covariance_parent129=parent129,
                             upper_rayleigh_tag542=tag542, upper_rayleigh_tag557=tag557,
                             upper_covariance_ten_cells=ten_cells, upper_rayleigh_tag558=tag558,
-                            upper_covariance_tag49179=tag49179)
+                            upper_covariance_tag49179=tag49179,
+                            upper_covariance_tag53420=tag53420)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

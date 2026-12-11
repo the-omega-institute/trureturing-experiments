@@ -533,3 +533,17 @@ ordered replay transfers this one leaf after checking its ancestry and
 all partition intersections. The result has 177,451 exclusions and
 34,240 closed residual cells, starting at tag 559. The global inclusive
 threshold remains open.
+
+## Upper covariance on closed tag 53420
+
+Use the same relaxed upper compression with shift \(1/80\). On closed
+tag 53420 the exact endpoint guards put the displacement and mixing
+coordinates in the inherited covariance domain. The replay covers the
+closed rectangle by \(64^2\) rational bands. Its weighted Young bound
+keeps the negative quadratic in displacement and leaves a margin greater
+than \(1/2000\) on each band. The replay also checks the direct sum of
+square-root bounds on every band.
+
+Append `-plus-tag53420` to the tag 49179 replay mode. The transfer gives
+177,452 full-cell exclusions and 34,239 remaining closed cells. The first
+remaining ordered tag is 559. The global inclusive threshold remains open.
