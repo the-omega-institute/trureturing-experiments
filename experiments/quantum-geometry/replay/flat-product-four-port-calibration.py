@@ -3,7 +3,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from functools import lru_cache
 from hashlib import sha256
-from itertools import combinations, product
+from itertools import combinations, pairwise, product
 from json import dumps, loads
 from math import isqrt
 from pathlib import Path
@@ -2490,9 +2490,262 @@ def check_bob_frame_traded_width(mask):
     print("Normalized POVM half-widths excluded", goal/16, goal/32)
 
 
+def _common_trace_joint_parameters(z, right, p, k, el, eh, y, q):
+    trace = (2-p+eh-y/z)/2
+    if trace < k*k:
+        return None
+    limit = min(eh,2*right,trace-k*k)
+    a = Q(13, 5)*lower_root(1-right)
+    scale = Q(7,10)
+    assert a > scale and a*a >= k*k
+    assert 0 <= el <= eh and y >= 0 and q > 0 and 0 <= z*limit <= 2
+    curvature = a/scale-1
+    linear = a*scale+curvature*trace-k*k
+    constant = (a*a-k*k)*el+k*k*p
+    return constant, linear, curvature, limit
+
+def _common_trace_projected_reserve(z, parameters, q, coefficient):
+    constant, linear, curvature, limit = parameters
+    linear -= coefficient*Q(10,3)*q/z
+    curvature += coefficient*Q(5,6)
+    j = min(limit,max(Q(0),linear/(2*curvature)))
+    return z*z*(constant-j*(linear-curvature*j))
+
+def _common_trace_geometry(width, a, b):
+    alpha = Q(13, 5)
+    n = 4*alpha+2
+    squared_frob = 4*alpha**2+2
+    weak_B = 2*(2*alpha)**2+2-n*n/5
+    strong_B = (2*alpha+2)**2+(2*alpha)**2-n*n/5
+    assert 0 < weak_B < strong_B
+    M = 25*width
+    E_cap = min(Q(129),371-2*a)
+    # 7E_0+3F_0 <= min(1266, 2597-11a) M^2 on this strip.
+    schmidt_budget = Q(min(1266,2597-11*a))/10
+    assert TRADED_SCHMIDT_CAP == Q(3576398809,12720000000)
+    slope = Q(9,4)+upper_root(schmidt_budget*TRADED_SCHMIDT_CAP)
+    E,z,d,h,g,w,r,*tail = joint_rectangle_wing_bounds(
+        width,slope,readout_cap=E_cap,even_cap=b)
+    assert E == E_cap*M*M and z == (1+slope*M)**2
+    assert 0 < h < d < 1 and g > 1 and tail[-1] > 1
+    metrics = ((Q(0),E),(Q(9,740),(1266-3*a)*M*M/7),(Q(3,100),(371-2*a)*M*M))
+    cap_B = squared_frob-n*n/25-Q(3,20)*(weak_B+strong_B)
+    assert all(energy > 0 and cap_B-credit*weak_B > 0 for credit,energy in metrics)
+    T = n+min(upper_root(energy*(cap_B-credit*weak_B)) for credit,energy in metrics)
+    return z,d,h,g,r-w,metrics,T
+
+def _common_trace_cover(width, a, b, depth_limit):
+    alpha = Q(13, 5)
+    n = 4*alpha+2
+    squared_frob = 4*alpha**2+2
+    z,d,h,g,k0,metrics,T = _common_trace_geometry(width,a,b)
+    counts = Counter()
+    margins = []
+    def cut(left,right,v_lo,v_hi):
+        W2_lo, W2_hi = 2*(left-h)/g, 2*(right-h)/g
+        w_hi = v_hi*upper_root(W2_hi)
+        A = (lower_root(1-left)+lower_root(1-6*d+5*left))/2
+        p = lower_root((1-left)*(1-6*d+5*left))
+        k = max(k0,A-w_hi)
+        el,eh = 2*v_lo**2*W2_lo,2*v_hi**2*W2_hi
+        R_plus = z*(4*(1-left)+2*v_hi**2*W2_lo)
+        R_minus = z*(4*(1-right)+el)
+        T_minus = z*(p+2*k*k)
+        assert 0 < R_plus <= 4*z and A > w_hi and p > 0 and k > 0
+        assert 4+6*d-10*right > 0 and 1-6*d+5*right <= 1-right and 4*v_hi**2/g < 4
+        assert R_minus <= R_plus and alpha*lower_root(1-right) >= upper_root(1-left)
+        wing_deficit = 2*z-T_minus
+        if wing_deficit < 0:
+            return "wing trace",None
+        # Minimize the joint leakage cost over the cell, including its kink at A-k0.
+        w_lo = v_lo*lower_root(W2_lo)
+        w_opt = min(A/(alpha+1), max(Q(0), A-k0))
+        w_use = min(w_hi, max(w_lo, w_opt))
+        assert 0 <= w_lo <= w_use <= w_hi
+        L_min = z*(4*alpha*(1-right)+p+2*(alpha*w_use**2+max(k0,A-w_use)**2))
+        if L_min <= T or z >= 2*(n+L_min)/25:
+            return None,None
+        r_coeff = z*alpha**2*(1-right)
+        t_coeff = max(z*k*k,z-wing_deficit-2*alpha*z*right)
+        assert 0 < t_coeff and alpha*t_coeff <= r_coeff
+
+        # The trace of the rank-four rectangle deficit determines how many
+        # eigenvalues can saturate its cap. The reserve is concave on each bin.
+        eigenvalue_cap = z*right
+        x_lo, x_hi = 4*z-R_plus, 4*z-R_minus
+        assert 0 <= x_lo <= x_hi <= 4*eigenvalue_cap
+        bin_index = x_lo // eigenvalue_cap
+        rectangle_reserve = Q(0)
+        if x_hi <= (bin_index+1)*eigenvalue_cap:
+            residual_lo = x_lo-bin_index*eigenvalue_cap
+            residual_hi = x_hi-bin_index*eigenvalue_cap
+            rectangle_reserve = alpha**2 * min(
+                residual_lo*(eigenvalue_cap-residual_lo),
+                residual_hi*(eigenvalue_cap-residual_hi),
+            )
+            assert rectangle_reserve >= 0
+
+        parity = z*z*((alpha-1)**2*(1-right)*el+k*k*p+
+                      2*(alpha-1)*(1-right)*max(0,el-2*right))
+
+        ratio = L_min/T
+        # The support tangent uses the same ratio for every later iterate in this cell.
+        coefficients = (Q(1),ratio**2)
+        shapes = []
+        for coeff in coefficients:
+            centered_trace = coeff*n+L_min
+            assert z < 2*centered_trace/25
+            norm = (coeff**2*squared_frob+8*coeff*alpha**2*z*(1-left)
+                    +z*(L_min+alpha*(alpha-1)*R_plus)-centered_trace**2/25)
+            lhs = ((2*ratio-1)*L_min-coeff*n if coeff > 1
+                   else L_min+(L_min-T)**2/T-n)
+            assert lhs > 0
+            shapes.append((coeff,norm,lhs))
+        U = n*z
+        last_update = "initial"
+        for _ in range(12):
+            if L_min > U:
+                counts[last_update+" feedback trace"] += 1
+                return "trace iteration",None
+            q = 2*alpha*(1+z*(1-right))-(n+U)/5
+            y_low = max(0,2*z-U+alpha*R_minus)
+            params = _common_trace_joint_parameters(z,right,p,k,el,eh,y_low,q)
+            if params is None:
+                counts[last_update+" projected trace"] += 1
+                return "trace iteration",None
+            y_sub = max(0,2*z-U+alpha*R_plus)
+            wing_slope = z*(1-2*alpha*right)
+            wing_reserve = t_coeff*y_sub
+            if 2*wing_deficit <= wing_slope and alpha*wing_slope <= r_coeff:
+                wing_reserve = max(wing_reserve,y_sub*(wing_slope-y_sub))
+            deficit = r_coeff*(4*z-R_plus)+wing_reserve+rectangle_reserve
+            updates = []
+            cuts = []
+            for coeff,norm,lhs in shapes:
+                qc = q+(coeff-1)*(2*alpha-n/5)
+                a1,a2 = qc+2*coeff,qc+2*z*k*k
+                complement_gap = max(0,coeff+z*(3*k*k-2-alpha*eh)+y_low)
+                complement_floor = Q(2,3)*complement_gap**2
+                weak = Q(10,3)*qc**2
+                strong = a1*a1+a2*a2+(a1+a2)**2/3
+                marginal = strong+weak+complement_floor
+                parity_limit = params[-1]
+                orientation_floor = min(complement_floor,
+                    max(Q(0),strong-Q(5,6)*(2*qc+z*parity_limit)**2))
+                assert qc >= q > 0 and strong >= Q(5,6)*(2*qc+z*parity_limit)**2
+                response = min(
+                    energy*(norm-deficit-Q(3,20)*marginal-credit*(weak+orientation_floor)-
+                            max(parity,_common_trace_projected_reserve(z,params,qc,Q(3,20)+credit)))
+                    for credit,energy in metrics
+                )
+                name = "joint" if coeff > 1 else "separate"
+                if lhs**2 > response:
+                    margin = lhs-upper_root(max(0,response))
+                    assert margin > 0
+                    cuts.append((name,margin))
+                    continue
+                response_root = upper_root(response)
+                if coeff > 1:
+                    candidate = (coeff*n+response_root)/(2*ratio-1)
+                else:
+                    disc = 4*T*(n+response_root)-3*T*T
+                    assert disc > 0
+                    candidate = (T+upper_root(disc))/2
+                updates.append((candidate,name))
+            if cuts:
+                name,margin = cuts[0]
+                counts[name+" moment"] += 1
+                return "moment",margin
+            update,name = min(updates)
+            if update >= U:
+                break
+            U,last_update = update,name
+        if L_min > U:
+            counts[last_update+" feedback trace"] += 1
+            return "trace iteration",None
+        return None,None
+
+    todo = [(h,d,Q(0),Q(1),0)]
+    area = Q(0)
+    depth_reached = 0
+    while todo:
+        left,right,v_lo,v_hi,depth = todo.pop()
+        assert h <= left < right <= d and 0 <= v_lo < v_hi <= 1
+        depth_reached = max(depth_reached,depth)
+        reason,margin = cut(left,right,v_lo,v_hi)
+        if reason:
+            counts[reason] += 1
+            area += (right-left)*(v_hi-v_lo)
+            if margin is not None:
+                margins.append(margin)
+            continue
+        if depth == depth_limit:
+            return dict(strip=[str(a),str(b)], unresolved=True, depth=depth,
+                        cell=list(map(str,(left,right,v_lo,v_hi))),counts=dict(counts)),None
+        counts["splits"] += 1
+        if depth % 2 == 0:
+            mid = (left+right)/2
+            todo.extend(((left,mid,v_lo,v_hi,depth+1),(mid,right,v_lo,v_hi,depth+1)))
+        else:
+            mid = (v_lo+v_hi)/2
+            todo.extend(((left,right,v_lo,mid,depth+1),(left,right,mid,v_hi,depth+1)))
+    leaves = sum(counts[key] for key in ("wing trace","trace iteration","moment"))
+    assert leaves == counts["splits"]+1 and area == d-h
+    assert counts["moment"] == len(margins)
+    margin = min(margins,default=None)
+    return dict(strip=[str(a),str(b)], unresolved=False, depth=depth_reached,
+                leaves=leaves, checked_area=True, counts=dict(counts),
+                minimum_margin=traded_interval(margin) if margin is not None else None),margin
+
+def check_common_trace_traded_width(mask):
+    """Exclude the closed 1/10329 endpoint in the registered real fixed-mask model."""
+    width = Q(1, 10329)
+    depth_limit = 31
+    ports = set(traded_ports())
+    assert len(ports) == 400 and mask <= ports
+    assert len(mask) == 48 and len(ports - mask) == 352
+    assert check_traded_weighted_energy(mask, width) == Q(633, 5)
+    assert check_traded_weighted_energy(mask, width, mixed_tie=1) == 371
+    endpoints = (Q(0), Q(108)) + tuple(Q(i, 4) for i in range(436, 493))
+    strips = tuple(pairwise(endpoints))
+    assert endpoints[0] == 0 and endpoints[-1] == 123
+    assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
+    rows, margins = [], []
+    for a, b in strips:
+        row, margin = _common_trace_cover(width, a, b, depth_limit)
+        print(dumps(row, sort_keys=True), flush=True)
+        assert not row["unresolved"], row
+        rows.append(row)
+        if margin is not None:
+            margins.append(margin)
+    totals = Counter()
+    for row in rows:
+        totals.update(row["counts"])
+    summary = dict(
+        width=str(width), mode="rect", depth_limit=depth_limit, strips=len(rows),
+        leaves=sum(row["leaves"] for row in rows), depth=max(row["depth"] for row in rows),
+        counts=dict(totals), unresolved=0, minimum_positive_margin=traded_interval(min(margins)),
+    )
+    assert min(margins) > 0
+    assert (summary["strips"], summary["leaves"], summary["depth"]) == (58, 2307, 29)
+    assert totals == {"splits": 2249, "wing trace": 268, "moment": 2039,
+                      "separate moment": 1552, "joint moment": 487}
+    assert summary["minimum_positive_margin"] == "[7047,7048)/10^12"
+    assert width-Q(1, 10332) == Q(1, 35573076)
+    assert (width/16, width/32) == (Q(1, 165264), Q(1, 330528))
+    print(dumps(summary, sort_keys=True))
+    print(f"PASS m_* > {width} for the fixed traded mask.")
+    print("Normalized POVM half-widths excluded", width/16, width/32)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
+    if argv[1:] == ["--ppt-10329"]:
+        traded = check_traded_masked_threshold()
+        check_common_trace_traded_width(traded)
+        check_radial_traded_upper(*check_r114_traded_upper(traded, check_r110_traded_upper(traded)))
+        raise SystemExit(0)
     if argv[1:] == ["--ppt-10420"]:
         check_bob_frame_traded_width(check_traded_masked_threshold())
         raise SystemExit(0)

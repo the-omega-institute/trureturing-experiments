@@ -2167,7 +2167,7 @@ The registered mask has 48 wide and 352 narrow ports, with closed
 half-widths \(m\) and \(m/2\) about \(1/25\).
 Its SHA-256 is
 `0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30`.
-For this model the bracket is
+The preceding Bob-frame endpoint gives the bracket
 \[
  \frac1{10420}<m_*<w_{116}<\frac{354253082797682393226303948599}{10^{32}},
 \]
@@ -2264,6 +2264,242 @@ lower bound strict for the attained minimum. Radial mixing with
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10420
 ~~~
+
+### Capped rectangle spectrum and the strict width \(1/10329\)
+
+Let \(m_*\) be the minimum wide projective half-width over real
+symmetric trace-one states \(\rho\) on \(\mathbb R^5\otimes\mathbb R^5\)
+with \(\rho,\rho^\Gamma\succeq0\) and \(\operatorname{tr}\rho^2\ge49/625\),
+where \(\Gamma\) is Bob partial transpose.
+The 400 unconditional projectors \(Q_i\) are onto
+\((e_a+s e_c)\otimes(e_b+t e_d)/2\) for \(a<c,\ b<d,\ s,t\in\{-1,1\}\).
+About center \(1/25\), the closed half-widths are \(m\) on the 48 wide
+ports of the registered mask and \(m/2\) on the other 352. The mask
+SHA-256 is
+`0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30`.
+The certificate gives
+\[
+ \frac{1}{10329}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}}.
+\]
+The exact R116 witness is given below. Its width is strictly above
+\(354253082797682393226303948598/10^{32}\). The lower endpoint improves
+on \(1/10332\) by \(1/35573076\). The projective half-widths excluded are
+\(1/10329\) and \(1/20658\). For \(Q_i/16\), the center is \(1/400\) and
+the excluded half-widths are \(1/165264\) and \(1/330528\).
+
+Use \(25\rho=I+V+X\) with traceless Bob-even \(V\), Bob-odd \(X\), and
+\(M=25/10329\). The frame energies are
+\(F_0=\|V\|_F^2,\ E_0=\langle V,SV\rangle,\ F_B=\langle V,KV\rangle\)
+with \(S=S_A\otimes S_B\), \(K=I\otimes S_B\), and the local symmetric
+frame operators \(S_A,S_B\) from the Bob-frame certificate. The centered
+purity constraint is
+\(F_0+\|X\|_F^2\ge24\). The inherited caps on
+\(E_0,F_0,E_0+2F_0,7E_0+3F_B,E_0+2F_B\), in units of \(M^2\),
+are \(129,123,371,1266,371\), respectively. On a strip
+\(a\le F_0/M^2\le b\), use \(F=bM^2\), \(E=\min(129,371-2a)M^2\),
+and \(X^2\preceq zI\) with
+\[
+ z=\left(1+M\left[\frac94+
+   \operatorname{up}\!\left(\frac{\min(1266,2597-11a)}{10}
+                      \frac{3576398809}{12720000000}\right)\right]\right)^2.
+\]
+Here \(\operatorname{up}\) rounds the square root outward on the
+\(10^{-12}\) grid. Since \(K\succeq I\), the mixed Bob-frame caps also
+bound the corresponding Frobenius energies. The Schmidt cap, tail
+passes, rectangle and wing geometry, and projected parity estimates are
+the ones established above. The stronger wing is named \(W_L\), allowing
+either physical orientation.
+
+#### Combining the two trace terms
+
+Use \(R,T,T'\) from the rectangle and active wing construction, with
+\(\alpha=13/5\), \(B=\alpha P_R+P_T\), \(n=\operatorname{tr}B=4\alpha+2\)
+and \(L=\operatorname{tr}(BX^2)=\alpha L_R+L_T\). For \(H=I+V\succ0\),
+both PPT signs imply \(XH^{-1}X\preceq H\). Hilbert–Schmidt
+Cauchy–Schwarz gives \(L^2\le t\,\operatorname{tr}(BXHX)\), where
+\(t=\operatorname{tr}(BH)>0\). Thus
+\[
+ L^2/t+t-L\le n+\langle V,B+XBX\rangle.
+\]
+Use \((L-\kappa t)^2/t\ge0\), substitute
+\(t=n+\langle V,B\rangle\), and center using \(\operatorname{tr}V=0\).
+With \(\sigma=\kappa^2\) the result is
+\[
+ (2\kappa-1)L\le \sigma n+\langle V,D_\sigma\rangle,\qquad
+ D_\sigma=\sigma B+XBX-(\sigma n+L)I/25 .
+\]
+In a cell with \(L\ge L_->T_+\ge t\), fix \(\kappa=L_-/T_+\).
+The upper bound \(T_+\) uses the three matched frame metrics for
+\(B-nI/25\) as in the Bob-frame proof. If \(C_\sigma\) bounds
+\(|\langle V,D_\sigma\rangle|^2\), exclude the cell when the square
+of the positive \((2\kappa-1)L_- -\sigma n\) exceeds \(C_\sigma\).
+Otherwise \((\sigma n+\operatorname{up}(C_\sigma))/(2\kappa-1)\) is
+another upper bound on \(L\). The replay also evaluates the separate
+trace test with \(D_1\) and retains the smaller upper bound.
+
+Since \(P_RXP_T=P_TXP_T=0\), the only contribution to
+\(\operatorname{tr}(BXBX)\) is \(4\alpha^2z(1-\delta)\) from the
+rectangle. With \(\Delta=z\operatorname{tr}(B^2X^2)-\|XBX\|_F^2\),
+\[
+ \|D_\sigma\|_F^2
+ =\sigma^2(4\alpha^2+2)+8\sigma\alpha^2z(1-\delta)
+  +z[L+\alpha(\alpha-1)L_R]-(\sigma n+L)^2/25-\Delta .
+\]
+Evaluate at \(\ell,R_+,L_-\) for the first three variable terms using
+the cell's left endpoint, rectangle trace upper bound, and the guard
+\(z<2(\sigma n+L_-)/25\). The odd projection of \(D_\sigma\) equals
+the odd projection of \(XBX\), so the projected parity reserves apply.
+
+#### Marginal and Schur reserves
+
+In a closed cell \([\ell,u]\times[v_-,v_+]\), use
+\(w=v\sqrt{2(\delta-h)/g}\), \(e=2w^2\), \(Y=X/\sqrt z\), and
+\(j=\|P_T Y P_{W_R}\|_F^2\). The rectangle block of \(Y\) is a scaled
+isometry and the active wing gives the cell bounds
+\(L_R=z[4(1-\delta)+2w^2]\), \(L_T\ge z(p_-+2k^2)\), and
+\(k\ge\max(k_0,A-w)\), where
+\[
+ A=\tfrac12\bigl[\operatorname{down}\sqrt{1-\ell}
+                   +\operatorname{down}\sqrt{1-6d+5\ell}\bigr],
+ \qquad p_-=\operatorname{down}\sqrt{(1-\ell)(1-6d+5\ell)}.
+\]
+Use the rational outer interval for \(w\) with endpoints
+\(v_-\operatorname{down}\sqrt{2(\ell-h)/g}\) and
+\(v_+\operatorname{up}\sqrt{2(u-h)/g}\).
+The convex function \(\alpha w^2+\max(k_0,A-w)^2\) on \(w\ge0\) attains
+its minimum at \(\min(A/(\alpha+1),\max(0,A-k_0))\) by the derivatives
+of its two quadratic branches. Clip this point to the cell's outer
+interval and insert the resulting cost in
+\(z[4\alpha(1-u)+p_-+2(\alpha w^2+\max(k_0,A-w)^2)]\) to obtain \(L_-\).
+
+Put \(y=2z-L_T\). For a current upper
+bound \(U\) on \(L\), use \(y_-=\max(0,2z-U+\alpha R_-)\).
+The wing trace implies
+\[
+ k^2+j\le K_*=(2-p_-+e_+-y_-/z)/2,\qquad
+ 0\le j\le J=\min(e_+,2u,K_*-k_-^2).
+\]
+The replay excludes a cell with \(K_*<k_-^2\), and checks \(zJ\le2\)
+on the remaining branch. Here \(R_\pm,k_-,p_-,e_\pm\) are the outward
+cell bounds from the inherited geometry.
+
+Define \(q_\sigma=2\alpha(\sigma+z(1-u))-(\sigma n+U)/5\).
+The stronger-wing factor's marginal has two diagonals at least
+\(q_\sigma+2\sigma\) and \(q_\sigma+2zk_-^2\). Write \(S_\sigma\)
+for the sum of their squared floors plus a third of the square of
+their sum. The other marginal has trace at least \(2q_\sigma+zj\) on
+\(U_0\). On the three-dimensional complement let \(d_W\) be the trace
+on the active plane \(W'_0\) and \(d_\lambda\) the diagonal on its
+kernel line. Centering cancels in \(d_W/2-d_\lambda\).
+The \(B\) and \(XP_TX\) terms supply at least \(\sigma+zk^2\) to
+\(d_W/2\). The rectangle leakage gives at most \(\alpha ze\) on the
+kernel line, and the \(XP_TX\) contribution there is at most
+\(L_T-2zk^2\) by the \(T'\) output. Hence
+\(d_W/2-d_\lambda\ge\sigma+z(3k^2-2-\alpha e)+y\). In particular,
+\[
+ \|\text{weak marginal}\|_F^2
+ \ \ge\ \tfrac56(2q_\sigma+zj)^2+C_\perp,\qquad
+ C_\perp=\tfrac23\max(0,\sigma+z(3k_-^2-2-\alpha e_+)+y_-)^2 .
+\]
+Indeed the complement variance from
+\(2(d_W/2)^2+d_\lambda^2=(d_W+d_\lambda)^2/3+
+ (2/3)(d_W/2-d_\lambda)^2\) is orthogonal to the two group traces.
+
+For \(J_\lambda=S+\lambda(K-I)\) take \(\lambda=0,3/7,2\).
+The strip energy caps are \(E,(1266-3a)M^2/7,(371-2a)M^2\).
+The local eigenvalues \(1,3/2,4\) yield a credit \(3/20\) on each squared
+marginal norm and extra credit \(c=0,9/740,3/100\) on the physical
+Bob-scalar sector's corresponding squared marginal. The checker
+verifies \(S_\sigma\ge(5/6)(2q_\sigma+zJ)^2\). Either orientation
+therefore permits the extra credit on the weak group trace floor and
+on \(\min(C_\perp,S_\sigma-(5/6)(2q_\sigma+zJ)^2)\). The baseline
+coefficient uses the entire complement variance floor.
+The weak group constant is \((10/3)q_\sigma^2\). Its increment
+\[
+ (3/20+c)\big[(10/3)q_\sigma zj+(5/6)z^2j^2\big]
+\]
+is coupled with the projected parity quadratic using the same \(j\).
+The replay clips the quadratic's vertex on \([0,J]\) and takes the
+larger of this bound and the separate parity floor with the constant
+credits. It multiplies each dual bound by its own strip energy cap
+and takes the smallest product.
+
+#### Capped rectangle spectrum
+
+Compress \(zI-X^2\) to \(R\oplus T\), giving the positive semidefinite
+matrix \(D\) with blocks \(D_R,D_T,D_{RT}\). Put
+\(x=\operatorname{tr}D_R=4z-L_R\) and \(y=\operatorname{tr}D_T=2z-L_T\).
+Expanding the deficit gives
+\[
+ \Delta=\alpha^2(zx-\operatorname{tr}D_R^2)
+       +zy-\operatorname{tr}D_T^2-2\alpha\|D_{RT}\|_F^2 .
+\]
+For the rectangle-to-interior map \(C=P_NY|_R\), the geometry gives
+\(D_R=z(\delta I_R-C^{\mathsf T}C)\). Thus the four eigenvalues of
+\(D_R\) lie in \([0,q]\) for the cell cap \(q=zu>0\).
+Write \(x=b_q q+r\) with \(b_q=\lfloor x/q\rfloor\) and \(0\le r<q\).
+At fixed \(x\), moving mass from the smaller of two interior eigenvalues
+to the larger increases their squared sum until one reaches an
+endpoint. A maximum therefore has at most one interior eigenvalue, giving
+\[
+ \operatorname{tr}D_R^2\le b_q q^2+r^2=qx-r(q-r).
+\]
+The rectangle contribution to \(\Delta\) is at least
+\(z\alpha^2(1-u)x+\alpha^2r(q-r)\). To bound the new term on the cell,
+use \(x\in[4z-R_+,4z-R_-]\). If this interval belongs to a single closed
+bin \([b_q q,(b_q+1)q]\), take the smaller endpoint value of the
+concave quadratic \((x-b_q q)((b_q+1)q-x)\) and multiply by \(\alpha^2\).
+Across bins use zero. Denote this nonnegative cell constant by \(C_R\).
+
+Positivity gives \(\operatorname{tr}D_T^2\le y^2\), and Gram
+factorization with \(D_R\preceq qI\) gives \(\|D_{RT}\|_F^2\le qy\).
+Thus with \(r_c=z\alpha^2(1-u)\) and \(s=z(1-2\alpha u)\),
+\(\Delta\ge r_c x+y(s-y)+C_R\).
+Use the quadratic wing bound when \(2(2z-T_-)\le s\) and
+\(\alpha s\le r_c\). The first guard gives monotonicity in \(y\)
+on its allowed interval, so use \(\max(0,2z-U+\alpha L_R)\).
+The second guard makes the resulting bound nonincreasing in \(L_R\),
+so evaluate it at \(R_+\). The inherited linear wing bound uses the
+same \(R_+\) substitution. Both bounds retain \(C_R\) in the
+squared Frobenius cap for all three frame metrics and at every
+trace update.
+
+#### Exact replay and scope
+
+From the experiments repository root, run the bracket replay with
+Python assertions enabled.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10329
+~~~
+
+The invocation verifies the mask, 162 weighted incidence bases, the
+lower cover, and the R116 upper witness. The lower cover is independent
+of the witness coordinates. The fixed strip endpoints are \(0,108\),
+then \(i/4\) for \(436\le i\le492\), covering \(0\le F_0/M^2\le123\).
+Each strip starts at \([h,d]\times[0,1]\) in \((\delta,v)\). The replay
+keeps both closed midpoint children at every split, checks the total
+leaf area \(d-h\), and performs at most 12 trace updates per cell.
+With a depth limit of 31, all 58 strips close in 2,307 leaves, reaching
+depth 29 with zero unresolved cells. There are 268 wing-trace cuts and
+2,039 strict moment cuts, of which 1,552 use the separate trace test
+and 487 use the common observable. The smallest positive moment margin
+is in \([7047,7048)/10^{12}\).
+
+The finite replay verifies the rational cover and guards for the
+analytic geometry above. Archived depth-31 runs with \(C_R=0\) at
+\(1/10329\) and with the wider endpoint \(1/10328\) both leave an
+unresolved cell in \([118,473/4]\). Those cells leave feasibility
+undetermined at the tested widths.
+
+The feasible set at the purity floor is compact and nonempty, and the
+width is a continuous maximum over the 400 weighted deviations.
+Exclusion of the closed box gives the strict lower bound for the
+attained minimum. Mixing radially with \(I/25\) preserves PPT and
+scales the width linearly and the purity excess quadratically, giving
+the same minimum at purity exactly \(49/625\). The optimum for this
+fixed mask remains open within the stated bracket.
 
 ### The original exact PPT ray
 
