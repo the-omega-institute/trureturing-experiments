@@ -73,11 +73,28 @@ def check_reciprocal_time():
     assert trace_coefficients == [0, Q(11, 18), Q(90), Q(534)]
 
 
+def check_finite_slices():
+    from itertools import product
+
+    # A selected late time contributes source powers r^-1 and r^-2.
+    # Differentiation can also act on the trigonometric or t^-1 factor.
+    for observation_count, wick_order in product((1, 2, 3), range(5)):
+        factor_power = wick_order + 2
+        polynomial_degree = 1 + observation_count * factor_power
+        iterations = polynomial_degree + 2
+        for denominator, source_weight, derivatives in product((1, 2), (0, 1), range(wick_order + 1)):
+            assert factor_power - denominator - derivatives >= 0
+            assert 1 - source_weight >= 0
+            degree = polynomial_degree - denominator - derivatives - source_weight
+            assert degree < iterations
+
+
 def main(arguments):
     check_sources(arguments)
     check_null_covariance()
     check_reciprocal_time()
-    print("pinned inputs, exact null primitive, and reciprocal-time trace moments passed")
+    check_finite_slices()
+    print("pinned inputs, null primitive, reciprocal-time trace moments, and finite-slice degrees passed")
 
 
 if __name__ == "__main__":
