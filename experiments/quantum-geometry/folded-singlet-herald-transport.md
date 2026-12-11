@@ -1966,6 +1966,38 @@ enumeration. It verifies the endpoint arithmetic from the pinned
 terminal tables and directed support output. The derivation above
 specifies the model and the separate directed-support computation.
 
+#### A stronger deterministic dispatch at paid cap 1293
+
+Keep the registered fixed label, nine-symbol observation, larger-allowance
+schedule, and pre-active charge. On the good pre-active port use the
+first two ordered observations to select one of the certified remaining
+tail controllers. The selector and all subsequent transitions are fixed
+before observing the data. On pre-active failure retain the public
+no-call rule.
+
+The exact checker bounds the charged size by
+\(275016130755427431530762447/27501619078000000000000000000\),
+strictly below \(1/100\). The charged miss is at least
+\(1101840508420499522872063819/110006476312000000000000000000\)
+and at most
+\(275460127105124955124535557/27501619078000000000000000000\).
+The lower endpoint exceeds \(1/100\). The miss improves over the
+previous certified dispatch by at least
+\(1023583125044875464443/27501619078000000000000000000\).
+The optimum paid cap remains in \([1293,1294]\).
+
+After verifying and extracting the pinned inputs and compiling the
+prefix generator as above, request the optional dispatch certificate.
+The last Python argument makes the exact checker replay both
+hypothesis-wise risks.
+
+~~~sh
+"$scratch/prefix" 9 3 1293 10 16 "$scratch/frontier3.tsv" "$scratch/root-input.tsv" "$scratch/dispatch-risk.tsv"
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" \
+  "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv" "$scratch/root-input.tsv" \
+  "$scratch/support-prefix-recomputed.out" "$scratch/dispatch-risk.tsv"
+~~~
+
 #### R109 attains deterministic cap 1296
 
 Use the R108 six-bin core and offset selector for 1292 paid attempts,

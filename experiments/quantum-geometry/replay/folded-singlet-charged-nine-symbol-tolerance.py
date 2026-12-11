@@ -6,14 +6,15 @@ The prefix transition generator and the lower-support kernel are separate.
 """
 from bisect import bisect_right
 from fractions import Fraction
+from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
 from sys import argv
 import json
 
 assert __debug__
-assert len(argv) == 5
-depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:])
+assert len(argv) in (5, 6)
+depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:5])
 den = 2000
 unit = 10**12
 a = Fraction(809539, 13750809539)
@@ -209,4 +210,76 @@ output={
   'minimax_charged_interval':[str(a+(1-a)*L/(1+w)),str(upper)],
   'weighted_certificates':certificates,
 }
-print(json.dumps(output,indent=2))
+def check_r137(certificate_path):
+    """Recompute both dispatch cuts from the fine native leaf enclosures."""
+    leaves, dispatch, cut_children = {}, {}, {}
+    root = None
+    fine = 10**24
+    for line in certificate_path.read_text().splitlines():
+        tag, *fields = line.split()
+        values = list(map(int, fields))
+        if tag == "root":
+            assert root is None and len(values) == 4
+            root = values
+        else:
+            index, *payload = values
+            table, width = {"leaf": (leaves, 4), "dispatch": (dispatch, 9),
+                            "child": (cut_children, 4)}[tag]
+            assert index not in table and len(payload) == width
+            table[index] = payload
+    assert set(dispatch) == set(cut_children) == set(range(9))
+    dispatch = [dispatch[i] for i in range(9)]
+    encoded = json.dumps(dispatch, separators=(",", ":")).encode()
+    assert sha256(encoded).hexdigest() == "27c91a685bc74053aee51400664916073907bd30d2fba580ae0c95a2274af250"
+    assert set(leaves) == {index for branch in dispatch for index in branch}
+    for index, (al, au, bl, bu) in leaves.items():
+        assert 0 <= index < len(states)
+        assert 0 <= al <= au <= fine and 0 <= bl <= bu <= fine
+
+    def row_dots(branch):
+        columns = zip(*branch, strict=True)
+        banks = (nulls, nulls, signal_attained, signal_outer)
+        return [dots(bank, column) for bank, column in zip(banks, columns, strict=True)]
+
+    for i, branch in enumerate(dispatch):
+        assert list(map(max, row_dots([leaves[state] for state in branch]))) == cut_children[i]
+    root_dots = row_dots([cut_children[i] for i in range(9)])
+    assert list(map(max, root_dots)) == root
+    root_scale = den**2 * fine
+    al, au, bl, bu = (Fraction(x, root_scale) for x in root)
+    assert 0 <= al <= au <= g < bl <= bu <= 1
+    charged = [charge(risk) for risk in (al, au, bl, bu)]
+    assert charged[1] < target < charged[2]
+
+    # #3077's earlier R127 fixed-policy interval comes from its
+    # exact one-record dot product and 1289 directed coarse ceilings.
+    r127_indices = (7961, 7634, 7825, 7817, 7817, 7821, 7821, 7821, 7820)
+    r127_dots = evaluate(children, r127_indices)
+    r127_miss_upper = charge(Fraction(max(r127_dots[1]), den*unit))
+    r127_miss_lower = r127_miss_upper-(1-a)*epsilon
+    assert r127_miss_lower == Fraction(1101844602753, 110006476312000)
+    gain = r127_miss_lower - charged[3]
+    assert gain > 0 and lower < target < charged[3]
+    return {
+        "dispatch": dispatch,
+        "leaf_bounds": [[index, *leaves[index]] for index in sorted(leaves)],
+        "child_bounds": [cut_children[i] for i in range(9)],
+        "scales": [fine, den*fine, root_scale],
+        "order": ["size lower", "size upper", "miss lower", "miss upper"],
+        "root_row_dots": root_dots,
+        "root_bounds": root,
+        "good_size": [str(al), str(au)],
+        "good_miss": [str(bl), str(bu)],
+        "charged_size": list(map(str, charged[:2])),
+        "charged_miss": list(map(str, charged[2:])),
+        "charged_size_slack_lower": str(target-charged[1]),
+        "charged_miss_excess_lower": str(charged[2]-target),
+        "R127_actual_miss_improvement_lower": str(gain),
+        "optimum_charged_miss_interval": [str(lower), str(charged[3])],
+        "minimax_charged_interval": [str(a+(1-a)*L/(1+w)), str(charged[3])],
+        "paid_cap_bracket": [1293, 1294],
+    }
+
+if len(argv) == 6:
+    output["R137_size_budget"] = check_r137(Path(argv[5]))
+print(json.dumps(output, indent=2, allow_nan=False))
