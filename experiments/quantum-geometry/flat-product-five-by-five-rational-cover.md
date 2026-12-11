@@ -2524,3 +2524,142 @@ Passing `--regenerate-325 --workers 1` with a fresh second path
 reruns the 19.00325 traversal and four searches under the same digest
 checks. This mode requires more than 8 MiB of output space. The first
 path still points to the saved 19.00345 forward replay.
+
+## Partial exclusion at the inclusive target 19003/1000 (R117)
+
+The attained lower value is 19 and the global maximum is strictly below
+`76013/4000 = 19.00325` by the complete cover above. The target
+`19003/1000 = 19.003` remains open. This continuation extends the registered
+R113–R116 partition by 1,189 closed boxes. The release base is the #3000
+merge `61b9d525ed9c373c4d481e0ede3a0f90d0a1d3ea`.
+
+### Model and premises
+
+Let `G` be an arbitrary-rank real symmetric positive semidefinite Gram
+matrix on `R^5 ⊗ R^5` with
+`(a⊗b)^T G(a⊗b) ≤ ||a||² ||b||²` for every real `a,b`. The score
+`p_5` sums the five largest raw eigenvalues with multiplicity and zero
+padding. The continuation uses the inherited super-19 leading-five
+orthonormal real contractive coefficient pencil, `lambda1 < 4`, the common
+collision SVD frame, the transverse rank-at-most-two skew witness, the
+#2722/R107 contraction completion, and the R101 strict fifth-eigenvalue
+floor `lambda5 > 3+h+43/2000`. The orthonormal coefficient directions
+`P` and `W` belong to the same pencil. The covariance, contraction and
+skew-plane estimates use their common physical frame.
+
+~~~text
+P = diag(p1,p2,sqrt(1-r),sqrt(t),sqrt(t)), W = H+K, H^T = H, K^T = -K
+J = {1,2}, i = 3, B = {4,5}, E = {i} ∪ B
+s^2 = 4-lambda1, h = 3/1000+3s^2, d = 1-t, k = 2t-r
+D = 2-p1^2-p2^2, Q = k-h-43/2000, 0 <= D < Q <= t
+F = sqrt(dr)-sqrt(t(1-r))-(r-t), epsilon = F-h
+v,m_b,ell >= 0, v+m_b+ell <= epsilon, m = m_b/F < 1
+ell = 2-||K||_F^2 < 2, K^T K = (1-ell/2) UU^T, U^T U = I_2
+~~~
+
+The scalar checker requires `0<t<r<1-t` across each new box, the R110
+derivative guards for the corner bounds on `F`, and positive denominators in
+the applicable support estimates. The cost upper bound is
+`epsilon_hi = F_hi-h_lo`.
+
+### Retained trace and the common deficit
+
+Write `T = sum_{j in J} p_j H_jj`, `c² = ||H_EJ||_F²`,
+`tau = tr(P_E UU^T)`, and `kappa² = 1-ell/2`. The averaged
+contraction minor gives
+`(p_j H_jj)² ≤ (1-p_j²)(1-||H e_j||²-kappa² (UU^T)_jj)`.
+Cauchy–Schwarz bounds `T²` by
+`D(ell+kappa² tau-c²-||H_JJ||_F²)`.
+Together with `T² ≤ (2-D)||H_JJ||_F²` this yields
+`T² ≤ D(1-D/2)(ell+(1-ell/2)tau-c²)`.
+On a cost triangle take `L ≥ ell`, `L < 2`, and `M ≥ tau-c²`
+from the inverse and leakage bounds. Since `tau ≤ 2`, evaluating the trace
+coefficient at `L` and dropping `-Lc²/2` gives the upper coefficient
+`E0 = L+(1-L/2)M`.
+
+The inherited floor-dependent covariance bound uses
+`|<P,W>_F|² ≤ (Q-D)(A+D)` with
+`A = min(1-k+F-h-43/2000-B_total, 1-k-s²)`, where
+`B_total` lower-bounds the actual total cost. For each R116 supporting
+line `R+b*x-bD` with `b>0`, put `y=1-D`. The common deficit satisfies
+`sqrt(D(1-D/2)E0)-bD = sqrt(E0/2)*sqrt(1-y²)+b*y-b ≤ sqrt(b²+E0/2)-b`.
+The checker takes the minimum of this joint upper bound, with the constant
+`R+b*x` included, and the inherited upper bounds. It uses outward
+square-root endpoints on the rational `10^-18` grid.
+
+### Coverage and limits
+
+The six closed total-cost bands have endpoint multipliers
+`0, 1/2, 3/4, 7/8, 15/16, 31/32, 1` of `epsilon_hi`. In each
+band any feasible cost triple is dominated coordinatewise by a point on
+its upper-total face. The verifier reconstructs a complete closed midpoint
+triangle cover of that face with integer barycentric coordinates, uses the
+triangle coordinate maxima as upper costs, and uses the band lower endpoint
+in the covariance bound. It checks 1,170,549 triangles in exact rational
+arithmetic with minimum margin between `267/250000000000` and
+`1069/1000000000000`, above the strict floor of `1/10^12`.
+
+The box refinement uses midpoint splits cycling through `r,s,t` at depth
+at most five. It starts with the 377 R116 residual boxes of the
+`R115_untouched` family and closes 133 parents in full and 165 in part.
+All endpoints are integers on grid `838860800000`, in the order
+`(s_lo,s_hi,t_lo,t_hi,r_lo,r_hi)`. The normalizing root is
+`[0,1/4] × [0,1/2] × [0,1]` of coordinate volume `1/8`.
+
+| Closed box partition | Boxes | Fraction of root volume |
+|---|---:|---:|
+| New R117 exclusions | 1,189 | 14661/18014398509481984 |
+| Cumulative full-cost exclusions | 157,618 | 18014398030187637/18014398509481984 |
+| Remaining original-probe-1 family | 53,277 | 29253/1099511627776 |
+| Remaining previously untouched R115 family | 796 | 13195/18014398509481984 |
+| Total remaining cover | 54,073 | 479294347/18014398509481984 |
+
+R117 removes `14661/27856` of its selected family by volume and
+`14661/479309008` of the full R116 remainder. Volumes measure scalar box
+geometry. The boxes have disjoint interiors. A shared face may belong to
+both the closed exclusion union and the closed residual cover. The exact
+unresolved scalar set is the closed residual cover with the closed
+exclusion union removed, subject to the physical guards. Membership in
+that set supplies only necessary conditions for a physical candidate.
+The inherited original-probe-1 corner in the unit-grid microbox in
+`expected.json` still gives a negative sufficient-test margin under R117
+(approximately `-0.0034882784`). It supplies neither a feasible pencil
+nor a lower bound.
+
+The R114 row-0 restricted check uses `p1-p2 ≥ 1/25` and
+`tau ≤ 1/25`, with `v+m_b ≤ 1/10000` sufficient for the leakage guard.
+Its box is already covered by the full-cost union. The separate R115
+signed fourth-moment exclusion on 1,283 parents requires
+`v+m_b ≤ 1/10000`, `ell ≤ 1/1024`, and `p1-p2 ≥ 1/25`. It
+contributes zero additional full-cost volume. The checked Lean
+canonical-owner candidate concerns the local signed projector moment under
+the full two-slice product cap. Admission, compiled registration and freeze
+are pending. The classical spectral reduction, transfer to the physical
+skew plane and numerical cover remain separate premises and evidence.
+
+### Replay
+
+The patch includes the original R117 certificate `coverage.json.gz`, its
+exact expected report, and the Python replay. The replay reconstructs the
+cumulative geometry through R116 from the original SHA-256-pinned inputs,
+checks the R116 geometry report, and replays every new R117 cost triangle.
+The older numerical inequalities enter through the prior verification,
+including the completed R116 directed checker and exact Fraction spot
+checks. The optional full-Fraction R116 run was discontinued. The 19.00325
+global checker is the separate registered combined replay above.
+
+Run from the repository root with Python 3.11 or newer and the original
+external files at the locations recorded in `pins.json`.
+
+~~~sh
+python3 -Bs experiments/quantum-geometry/replay/flat-product-five-by-five-partial/replay.py --workers 16
+~~~
+
+For relocated evidence, `--geometry-pins PATH` takes a JSON object mapping
+geometry input names from `pins.json` to replacement paths. The original
+byte lengths and SHA-256 checks still apply. The R116 geometry file is an
+optional cross-check because its exact rows are reconstructed from the
+R116 certificate. The summary prints the exact volumes, minimum margin and
+sorted-endpoint digests. Use `--boxes` to stream the verified closed
+partition as JSON Lines. Every row contains its excluded or remaining
+status, exclusion pass or residual family, and the six endpoints.

@@ -1,0 +1,116 @@
+{
+  "expanded_r117_source_sha256": "eac3691ca39865989e9470ca3ef44bcfadfd416dbddab273ca907136f63af481",
+  "geometry": {
+    "r110_historical_residual": {
+      "bytes": 200274,
+      "path": "/tmp/ch39-r110-spectral.5Tt43ojN/weights/root-last/remaining.json",
+      "sha256": "af632c30aa16d7c84a3e17fd31dd6dc2fdc200bc997635278edbd310e1e549b6"
+    },
+    "r113_coarse": {
+      "bytes": 82271,
+      "path": "/tmp/ch39-r113-19003.M6VwYOwt/outside.json.gz",
+      "sha256": "4a7bd086edfffdb346c08de87f733d8694374af93277051bf94ecc913643c4ae"
+    },
+    "r113_late": {
+      "bytes": 49060,
+      "path": "/tmp/ch39-r113-19003.M6VwYOwt/late.json.gz",
+      "sha256": "5e9309aed4362fdb543373230e5d1c53715c9f4d52ff42f6e0c5ba7ceedc76c4"
+    },
+    "r113_residual": {
+      "bytes": 280067,
+      "path": "/tmp/ch39-r113-19003.M6VwYOwt/final.remaining.json",
+      "sha256": "a62d6d362573b23c6a08265dc246e333a85eb5038aa0dcc1458fafc1fec5036e"
+    },
+    "r113_root_residual": {
+      "bytes": 807121,
+      "path": "/tmp/ch39-r113-19003.M6VwYOwt/forward.remaining.json",
+      "sha256": "aa283a36b450f9d7be28c877447c6f84e04163bf3abecc20431b6593bdc46494"
+    },
+    "r113_root_rows": {
+      "bytes": 565319,
+      "path": "/tmp/ch39-r113-19003.M6VwYOwt/forward.rows.json.gz",
+      "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+    },
+    "r114_cert": {
+      "bytes": 105021,
+      "path": "/tmp/ch39-r114-fine.r16uKj3t/certificate.json",
+      "sha256": "c328096b67e531bb4c560400e2682038b8de8229a58539c78380fdac39115221"
+    },
+    "r114_residual": {
+      "bytes": 269849,
+      "path": "/tmp/ch39-r114-fine.r16uKj3t/remaining.json",
+      "sha256": "d21e753db466c25dd5b5808224bbd36f4e4a7157c9cf35f7e3870922ee2c53c8"
+    },
+    "r115_cert": {
+      "bytes": 73444,
+      "path": "/tmp/ch39-r115-signed.3ra2g2Hc/candidate-0-1283.jsonl.gz",
+      "sha256": "4ab3ed95e7b7734bad07e9b73ef310017e8016456f63beec90c22a10dd83a5f1"
+    },
+    "r115_residual": {
+      "bytes": 584189,
+      "path": "/tmp/ch39-r115-signed.3ra2g2Hc/remaining.json",
+      "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+    },
+    "r116_cert": {
+      "bytes": 5083657,
+      "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/certificate.jsonl.gz",
+      "sha256": "4882a9af9f7912b460b92357943fbd70c257473577fcce7753b6a053b686dce3"
+    },
+    "r116_geometry": {
+      "bytes": 902834,
+      "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/geometry.json.gz",
+      "sha256": "641db874182143b6d8a9d0ede5bca95f605738da5a4c0c65acaaabfe071179de"
+    }
+  },
+  "r117_certificate": {
+    "bytes": 825207,
+    "sha256": "1018ca034bd90f8ede29abd2ab8cc106901cf0fca433594b963c9cf0a485dbfd"
+  },
+  "r117_original_checker": {
+    "bytes": 11121,
+    "path": "/tmp/r116-residual-private.DLFw28ve/check.py",
+    "sha256": "45fdf790ab80ce6daa5b16fe495924b737f5cd02dd34b28814b421fac0a6f05f"
+  },
+  "scalar_source_lineage": {
+    "R110": {
+      "tangent/support.py": {
+        "bytes": 11419,
+        "path": "/tmp/ch39-r110-spectral.5Tt43ojN/tangent/support.py",
+        "sha256": "9573e17b1e10352dc2ee71729a76f9fb7e808cfbc2b1f79ed6047f9980f57617"
+      }
+    },
+    "R111_R112": {
+      "R111_geometry_replay": {
+        "bytes": 6732,
+        "path": "/tmp/ch39-r111-19003.ocO3Qixj/replay.py",
+        "sha256": "30f448a3879418fff108a724319bf7da71a1166fb15bff3521d00c7f5d633e2b"
+      },
+      "R112_source": {
+        "bytes": 8901,
+        "path": "/tmp/ch39-r112-19003.1mf5MaTf/projected.py",
+        "sha256": "cd75b86e4dda15883deadb0bafcfdd44c2bb34baf5c1d85d86deda956057baf5"
+      }
+    },
+    "R113": {
+      "frontier.py": {
+        "bytes": 9728,
+        "path": "/tmp/ch39-r113-19003.M6VwYOwt/frontier.py",
+        "sha256": "295a7e6ca2b9726d78250e3ff5dbb3da274218e023eb16a2c11c16b130280714"
+      }
+    },
+    "R114": {
+      "certify.py": {
+        "bytes": 9764,
+        "path": "/tmp/ch39-r114-fine.r16uKj3t/certify.py",
+        "sha256": "e4696bdea768b53f273173d6548d78eb66a1a17e0eb15c969e2c8ecc8700c722"
+      }
+    },
+    "R116": {
+      "enclosure.py": {
+        "bytes": 3483,
+        "path": "/tmp/ch39-r116-frontier.RUIAoGDJ/enclosure.py",
+        "sha256": "574e9a351f582c4100b428ce3059236e22885fdab2d69002f00868bc475dfc78"
+      }
+    }
+  }
+}

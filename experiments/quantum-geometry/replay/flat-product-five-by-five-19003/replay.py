@@ -1,0 +1,305 @@
+"""Compose the two exact 19.003 overlays on the registered R117 cover."""
+
+import argparse
+from collections import defaultdict
+from fractions import Fraction
+from hashlib import file_digest, sha256
+from itertools import zip_longest
+import gzip
+import json
+from math import prod
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+GRID = 838860800000
+ROOT = (0, GRID // 4, 0, GRID // 2, 0, GRID)
+PROBE = "R115_open_original_probe_1"
+UNTOUCHED = "R115_untouched"
+PROJECTION_PASS = "R118_projection"
+UNTOUCHED_PASS = "R119_untouched"
+
+
+def load(path):
+    with path.open() as stream:
+        return json.load(stream)
+
+
+def certificate(path):
+    with gzip.open(path, "rt") as stream:
+        return json.load(stream)
+
+
+def describe(path):
+    with path.open("rb") as stream:
+        return {"bytes": path.stat().st_size, "sha256": file_digest(stream, "sha256").hexdigest()}
+
+
+def pin(path, expected):
+    assert path.is_absolute() and describe(path) == expected, path
+
+
+def encode(row):
+    return json.dumps(row, separators=(",", ":"), allow_nan=False).encode() + b"\n"
+
+
+def volume(box):
+    assert len(box) == 6 and all(type(end) is int for end in box), box
+    assert all(ROOT[i] <= box[i] < box[i + 1] <= ROOT[i + 1] for i in (0, 2, 4)), box
+    return prod(box[i + 1] - box[i] for i in (0, 2, 4))
+
+
+def stats(boxes):
+    value = sum(map(volume, boxes))
+    return {
+        "boxes": len(boxes),
+        "integer_volume": value,
+        "coordinate_volume": str(Fraction(value, GRID**3)),
+        "root_fraction": str(Fraction(value, volume(ROOT))),
+    }
+
+
+def endpoint_digest(boxes):
+    digest = sha256()
+    for box in sorted(boxes):
+        digest.update(encode(box))
+    return digest.hexdigest()
+
+
+def residual_rows(path):
+    with gzip.open(path, "rb") as stream:
+        for line in stream:
+            yield line, json.loads(line)
+
+
+def compare_overlay_outputs(name, directory, source):
+    actual = load(directory / "verified.json")
+    expected = load(source["verified.json"])
+    # gzip bytes can depend on zlib. Each report must name its own stream.
+    actual_residual = directory / "remaining.jsonl.gz"
+    expected_residual = source["remaining.jsonl.gz"]
+    assert actual.pop("remaining_sha256") == describe(actual_residual)["sha256"]
+    assert expected.pop("remaining_sha256") == describe(expected_residual)["sha256"]
+    assert actual == expected, name
+    with gzip.open(actual_residual, "rb") as fresh, gzip.open(expected_residual, "rb") as original:
+        for a, b in zip_longest(fresh, original):
+            assert a == b, name
+
+
+def check_overlays(work, sources, workers, bundle):
+    for name in ("projection", "untouched"):
+        directory = work / name
+        directory.mkdir()
+        source = sources[name]
+        (directory / "certificate.json.gz").symlink_to(source["certificate.json.gz"])
+        if bundle is None:
+            shutil.copyfile(source["verify.py"], directory / "verify.py")
+            if name == "projection":
+                (directory / "model.py").symlink_to(source["model.py"])
+            command = [sys.executable, "-EBs", str(directory / "verify.py"), "--workers", str(workers)]
+        else:
+            command = [sys.executable, "-IBS", str(HERE / "overlay.py"),
+                       str(bundle), str(source["verify.py"]), str(directory), str(workers)]
+        subprocess.run(command, stdout=sys.stderr, check=True)
+        compare_overlay_outputs(name, directory, source)
+
+
+def projection_rows(path):
+    data = certificate(path)
+    assert data["threshold"] == "19003/1000" and data["grid"] == GRID
+    assert data["family"] == PROBE
+    rows = [[index, "", box, parent, PROBE] for index, box, parent, _, _ in data["rows"]]
+    assert len(rows) == 1024
+    return rows
+
+
+def untouched_rows(path):
+    data = certificate(path)
+    assert data["threshold"] == "19003/1000" and data["grid"] == GRID
+    assert data["family"] == UNTOUCHED
+    rows = [row for row, _ in data["rows"]]
+    assert len(rows) == 796 and all(row[-1] == UNTOUCHED for row in rows)
+    return rows
+
+
+def compose(stream, projection, untouched, base_residual, final_residual, expected,
+            finalize=None):
+    projection_boxes = {tuple(row[2]) for row in projection}
+    untouched_boxes = {tuple(row[2]) for row in untouched}
+    assert len(projection_boxes) == len(projection) and len(untouched_boxes) == len(untouched)
+    assert projection_boxes.isdisjoint(untouched_boxes)
+
+    registered_hash = sha256()
+    excluded = defaultdict(set)
+    remaining = defaultdict(set)
+    all_boxes = set()
+    for line in stream:
+        registered_hash.update(line)
+        status, label, coordinates = json.loads(line)
+        box = tuple(coordinates)
+        volume(box)
+        assert box not in all_boxes and status in ("excluded", "remaining")
+        all_boxes.add(box)
+        (excluded if status == "excluded" else remaining)[label].add(box)
+    assert registered_hash.hexdigest() == expected["registered_partition_sha256"]
+    assert len(all_boxes) == 211691
+    assert set(remaining) == {PROBE, UNTOUCHED}
+    assert projection_boxes <= remaining[PROBE]
+    assert untouched_boxes == remaining[UNTOUCHED]
+    assert not ({PROJECTION_PASS, UNTOUCHED_PASS} & excluded.keys())
+
+    remaining[PROBE].difference_update(projection_boxes)
+    expected_untouched = {(row[0], row[1]): row for row in untouched}
+    assert len(expected_untouched) == len(untouched)
+    projection_keys = {(row[0], row[1]) for row in projection}
+    assert len(projection_keys) == len(projection) and projection_keys.isdisjoint(expected_untouched)
+
+    seen_keys = set()
+    seen_boxes = set()
+    final_rows = residual_rows(final_residual)
+    final_rows_hash = sha256()
+    base_rows_hash = sha256()
+    for line, row in residual_rows(base_residual):
+        base_rows_hash.update(line)
+        index, address, bounds, _, family = row
+        key, box = (index, address), tuple(bounds)
+        assert key not in seen_keys and box not in seen_boxes and key not in projection_keys
+        assert box in remaining[family]
+        seen_keys.add(key)
+        seen_boxes.add(box)
+        if family == UNTOUCHED:
+            assert row == expected_untouched.pop(key)
+        else:
+            final_line, final_row = next(final_rows)
+            assert row == final_row and line == final_line
+            final_rows_hash.update(line)
+    assert not expected_untouched and next(final_rows, None) is None
+    assert seen_boxes == remaining[PROBE] | remaining[UNTOUCHED]
+    assert base_rows_hash.hexdigest() == expected["r118_residual_rows_sha256"]
+
+    def partition_digest():
+        digest = sha256()
+        for status, groups in (("excluded", excluded), ("remaining", remaining)):
+            for label, boxes in sorted(groups.items()):
+                for box in sorted(boxes):
+                    digest.update(encode([status, label, box]))
+        return digest.hexdigest()
+
+    excluded[PROJECTION_PASS] = projection_boxes
+    assert partition_digest() == expected["r118_partition_sha256"]
+    excluded[UNTOUCHED_PASS] = untouched_boxes
+    del remaining[UNTOUCHED]
+    closed = set().union(*excluded.values())
+    opened = remaining[PROBE]
+    closed_stats, open_stats = stats(closed), stats(opened)
+    assert closed.isdisjoint(opened) and closed | opened == all_boxes
+    assert closed_stats["integer_volume"] + open_stats["integer_volume"] == volume(ROOT)
+    assert closed_stats["boxes"] == 159438 and open_stats["boxes"] == 52253
+    assert closed_stats["root_fraction"] == "1099511599035/1099511627776"
+    assert open_stats["root_fraction"] == "28741/1099511627776"
+    hull = [end for i in (0, 2, 4) for end in
+            (min(box[i] for box in opened), max(box[i + 1] for box in opened))]
+    report = {
+        "threshold": "19003/1000",
+        "grid": GRID,
+        "root": stats([ROOT]),
+        "partition_leaves": len(all_boxes),
+        "registered_partition_sha256": registered_hash.hexdigest(),
+        "partition_sha256": partition_digest(),
+        "excluded_endpoints_sha256": endpoint_digest(closed),
+        "remaining_endpoints_sha256": endpoint_digest(opened),
+        "remaining_tagged_rows_sha256": final_rows_hash.hexdigest(),
+        "by_exclusion_pass": {name: stats(boxes) for name, boxes in sorted(excluded.items())},
+        "full_cost_excluded": closed_stats,
+        "closed_residual": {"family": PROBE, "hull": hull, **open_stats},
+    }
+
+    if finalize is not None:
+        return finalize(report, excluded, opened, final_residual)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scratch", required=True, type=Path, help="absolute private scratch directory")
+    parser.add_argument("--inputs", type=Path, help="absolute path to the relocated R120 inputs")
+    parser.add_argument("--overlay-inputs", type=Path, help="absolute 512- and 83-cell input directory")
+    parser.add_argument("--workers", default=12, type=int)
+    args = parser.parse_args()
+    if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
+        parser.error("enable assertions and supply an absolute scratch path and positive worker count")
+
+    relocation = None
+    if args.inputs is not None:
+        if not args.inputs.is_absolute() or not args.inputs.is_dir():
+            parser.error("--inputs must be an existing absolute bundle directory")
+        relocation = load(HERE / "relocation.json")
+        assert relocation["format"] == 1
+        for filename, expected in relocation["files"].items():
+            path = args.inputs / filename
+            if not path.is_file():
+                parser.error(f"Missing pinned input {filename}: {path}")
+            pin(path, expected)
+
+    combined = None
+    if args.overlay_inputs is not None:
+        if relocation is None or not args.overlay_inputs.is_absolute() or not args.overlay_inputs.is_dir():
+            parser.error("--overlay-inputs requires --inputs and an existing absolute directory")
+        combined = runpy.run_path(str(HERE / "combined.py"))["checked_overlay"]
+        for name, expected in load(HERE / "overlay-inputs.json").items():
+            path = args.overlay_inputs / name
+            if not path.is_file():
+                parser.error(f"Missing pinned overlay input {name}: {path}")
+            pin(path, expected)
+
+    inputs = load(HERE / "pins.json")
+    registered = HERE.with_name("flat-product-five-by-five-partial")
+    for name, expected in inputs["registered_files"].items():
+        pin(registered / name, expected)
+
+    sources = {}
+    for name, entries in inputs["original_inputs"].items():
+        sources[name] = {}
+        for filename, entry in entries.items():
+            path = (Path(entry["path"]) if relocation is None else
+                    args.inputs / relocation["overlays"][name][filename])
+            pin(path, {key: entry[key] for key in ("bytes", "sha256")})
+            sources[name][filename] = path
+
+    with TemporaryDirectory(dir=args.scratch) as work:
+        work = Path(work)
+        check_overlays(work, sources, args.workers, args.inputs)
+        command = [sys.executable, "-Bs", str(registered / "replay.py"),
+                   "--workers", str(args.workers), "--boxes"]
+        if relocation is not None:
+            geometry_paths = work / "geometry-pins.json"
+            geometry_paths.write_text(json.dumps({
+                name: str(args.inputs / filename)
+                for name, filename in relocation["geometry"].items()
+            }))
+            command.extend(("--geometry-pins", str(geometry_paths)))
+        def finalize(report, excluded, opened, residual):
+            return combined(args.inputs, args.overlay_inputs, work, args.workers,
+                            report, excluded, opened, residual)
+
+        with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
+            report = compose(
+                process.stdout,
+                projection_rows(sources["projection"]["certificate.json.gz"]),
+                untouched_rows(sources["untouched"]["certificate.json.gz"]),
+                work / "projection" / "remaining.jsonl.gz",
+                work / "untouched" / "remaining.jsonl.gz",
+                inputs["intermediate_digests"],
+                finalize if combined is not None else None,
+            )
+            if process.wait() != 0:
+                raise subprocess.CalledProcessError(process.returncode, command)
+    print(json.dumps(report, sort_keys=True, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
