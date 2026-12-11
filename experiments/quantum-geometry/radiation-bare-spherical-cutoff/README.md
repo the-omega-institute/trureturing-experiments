@@ -448,3 +448,8 @@ momentum. Its exact replay is oblique-check.py.
 The [intermediate oblique regime](intermediate-oblique.md) derives the
 scaling threshold for longitudinal momentum that vanishes along a ray
 sequence. Its exact arithmetic replay is intermediate-oblique-check.py.
+
+The [joint weak-charge borderline](oblique-borderline.md) gives the sharp
+divergence criterion for the oblique balance and the mixed limit at a
+positive finite Hankel argument. Its exact arithmetic replay is
+oblique-borderline-check.py.
