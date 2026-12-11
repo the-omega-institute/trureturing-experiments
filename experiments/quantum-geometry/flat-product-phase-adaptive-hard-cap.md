@@ -3482,3 +3482,45 @@ replaying the 279-layer propagation.
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r128-split-residual.py
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r127-converse.py
 ```
+
+### Direct full-history converse at 52.363 ppm
+
+Evaluate the R125 reference directly at raw radius \(r=52363/10^9\),
+using input `5236300000` over denominator \(10^{14}\). Recompute the
+dyadic shared routings, both full allocations and all cap splits at
+this radius. The first 277 paid queries use the signed-count and
+disclosure kernel with caps \((17,17,17,17,17,22)\). The penultimate
+query compares the balanced branch with the R119 transport branch
+where the \(z\) magnitude is at most one. The last query uses the
+R119 class shift at \(r\).
+
+The prefix decoder uses the oriented successor before taking sign
+and exchange orbits. Its joint likelihood with a raw group factors
+as a fixture-independent coefficient times the successor likelihood
+factor. Fine labels are uniform within each group. The augmented
+observer can therefore generate the raw reports and run any
+controller with its independent random tape. Every private-history
+row at the actual setting lies in the radius-\(r\) TV ball. Averaging
+it conditional on the fixture, the full accessible past and the
+actual setting preserves the same bound. Ignored paid padding
+extends the exclusion from 279 queries to every smaller cap.
+
+With nearest binary64 rounding and contraction disabled, the
+reference's reliability allowance is
+\((128+277\cdot32)/2^{48}=281/8796093022208\).
+The hexadecimal root `0x1.cccccc43c194dp-1` gives a uniform-prior
+error lower bound \(900720068887219/18014398509481984\), strictly
+above \(1/20\). Worst-fixture error is at least this large.
+TV-ball inclusion extends the exclusion to every larger radius.
+With the established 280-query policy through 104.49 ppm, the
+minimum paid cap is 280 on \([52.363,104.49]\) ppm. The 279-query
+policy through 49.23797567 ppm and the nominal converse at 278
+give minimum cap 279 on \([0,49.23797567]\) ppm.
+
+Run the exact capture and menu check from the experiment repository
+root. It uses the analytic enclosure above and the pinned native
+capture.
+
+```sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r131-direct-converse.py
+```
