@@ -245,6 +245,12 @@ def verify_alternating_perturbation(d, sharp, kernel, w, scalar_eigenvalues):
             1 - Fraction(1, 25) * t - s,
         )
         assert all(0 <= 1 + dot(coefficients, values) <= 4 for values in scalar_eigenvalues)
+        for values in scalar_eigenvalues:
+            eigenvalue = 1 + dot(coefficients, values)
+            if values[2] == 2:
+                assert eigenvalue == 4 - Fraction(4, 25) * t - 2 * s >= 3
+            else:
+                assert eigenvalue <= 2
 
     kappa, border, bottom = Fraction(44, 125), Fraction(3, 125), Fraction(14, 125)
     assert apply(w, omega) == tuple(kappa * x - border * y for x, y in zip(omega, zero))
@@ -264,11 +270,23 @@ def verify_alternating_perturbation(d, sharp, kernel, w, scalar_eigenvalues):
     h_upper = kappa * t
     assert h_upper == Fraction(11, 125)
     gaps, distances = [], []
-    for extra in (0, s):
+    measurements = (
+        (0, Fraction(99, 25), Fraction(43391, 500)),
+        (s, Fraction(371, 100), Fraction(81217, 1000)),
+    )
+    for extra, second, purity in measurements:
         gram = linear_combination((1, sharp), (-t, w), (-extra, d))
         delta = linear_combination((1, gram), (-1, sharp))
         distance_squared = inner(delta, delta)
         assert distance_squared == kappa * t ** 2 + Fraction(48, 25) * t * extra + 24 * extra ** 2
+        assert second == 4 - 4 * t / 25 - 2 * extra
+        assert distance_squared == Fraction(196, 625) * t ** 2 + 6 * (4 - second - 2 * t / 25) ** 2
+        assert inner(gram, gram) == purity
+        assert purity == 65 - 176 * t / 25 + Fraction(196, 625) * t ** 2 + 24 * (1 - t / 25 - extra) ** 2
+        assert purity == (
+            65 + 6 * (second - 2) ** 2 + (24 * (second - 2) - 176) * t / 25
+            + Fraction(220, 625) * t ** 2
+        )
         distances.append(distance_squared)
         gaps.append(1 - 2 * (t + extra))
     assert gaps == [half, Fraction(1, 4)]
@@ -281,6 +299,93 @@ def verify_alternating_perturbation(d, sharp, kernel, w, scalar_eigenvalues):
     print("Squared minima 11/500 and 457/1000 (factor 457/22), with gaps 1/2 and 1/4.")
 
 
+def weighted_edge_gram(identity, d, c, offsets, b):
+    """Construct the rational Gram and its joint eigenvectors with the anchor."""
+    matchings = (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))
+    assert sum(offsets) == 0
+    weights = {(i, 4): c for i in range(4)}
+    basis = [
+        (vector({(i, i): 1 for i in range(5)}), 1 + 4 * c, 5),
+        (vector({(i, i): 1 for i in range(4)} | {(4, 4): -4}), 1 - c, 0),
+    ]
+    for ((i, j), (k, l)), offset in zip(matchings, offsets):
+        weights[i, j] = weights[k, l] = c + offset
+        diagonal = vector({(i, i): 1, (j, j): 1, (k, k): -1, (l, l): -1})
+        basis.append((diagonal, 1 - c + 2 * offset, 0))
+        for sign, anchor_value in ((1, 4), (-1, 0)):
+            phase = sign * epsilon(i, j, k, l)
+            skew = vector({(i, j): 1, (j, i): -1, (k, l): phase, (l, k): -phase})
+            basis.append((skew, 1 + c + offset + 2 * sign * b, anchor_value))
+    entries = {}
+    for (i, j), weight in weights.items():
+        entries[i, i, j, j] = entries[j, j, i, i] = weight
+        entries[i, j, j, i] = entries[j, i, i, j] = -weight
+        symmetric = vector({(i, j): 1, (j, i): 1})
+        basis.append((symmetric, 1 - weight, 0))
+    for i in range(4):
+        skew = vector({(i, 4): 1, (4, i): -1})
+        basis.append((skew, 1 + c, 2))
+    edges = matrix(lambda i, j, k, l: entries.get((i, j, k, l), 0))
+    return linear_combination((1, identity), (1, edges), (b, d)), basis
+
+
+def verify_spectral_collision(identity, d, sharp):
+    c = Fraction(24, 25)
+    h, q, p = Fraction(4, 25), Fraction(78203, 20000), Fraction(16890058427, 200000000)
+    records = (
+        ((Fraction(1, 100), Fraction(-1, 200), Fraction(-1, 200)),
+         Fraction(38803, 40000), Fraction(297, 20000), Fraction(17338427, 200000000)),
+        ((Fraction(101, 10000), Fraction(139, 20000), Fraction(-341, 20000)),
+         Fraction(38801, 40000), Fraction(29, 10000), Fraction(17818427, 200000000)),
+    )
+    for offsets, b, floor, minimum in records:
+        gram, basis = weighted_edge_gram(identity, d, c, offsets, b)
+        assert gram == tuple(zip(*gram))
+        delta = linear_combination((1, gram), (-1, identity))
+        assert partial_transpose(delta) == linear_combination((-1, delta))
+        assert sum(gram[i][i] for i in range(25)) == 25
+        assert len(basis) == 25 and all(dot(v, v) > 0 for v, _, _ in basis)
+        assert all(dot(u, v) == 0 for (u, _, _), (v, _, _) in combinations(basis, 2))
+        for v, value, anchor_value in basis:
+            assert apply(gram, v) == scale_vector(value, v)
+            assert apply(sharp, v) == scale_vector(anchor_value, v)
+
+        spectrum = sorted((value for _, value, _ in basis), reverse=True)
+        assert spectrum[-1] == floor > 0 and sum(spectrum) == 25
+        assert 5 - spectrum[0] == h and spectrum[1] == q and spectrum.count(q) == 1
+        assert inner(gram, gram) == sum(value ** 2 for value in spectrum) == p
+        offset_square = sum(offset ** 2 for offset in offsets)
+        assert p == 25 + 40 * c ** 2 + 8 * offset_square + 24 * b ** 2
+        # Each rank-k projector contributes at most the sum of the top k eigenvalues.
+        ranks = (1, 4, 8)
+        assert all(spectrum[k - 1] > spectrum[k] for k in ranks)
+        ordered_basis = sorted(basis, key=lambda record: record[1], reverse=True)
+        assert [anchor_value for _, _, anchor_value in ordered_basis] == [5] + [4] * 3 + [2] * 4 + [0] * 17
+        cap = spectrum[0] + 2 * sum(spectrum[:4]) + 2 * sum(spectrum[:8])
+        assert inner(gram, sharp) == 25 + 40 * c + 24 * b == cap
+        difference = linear_combination((1, gram), (-1, sharp))
+        assert inner(difference, difference) == p + 89 - 2 * cap == minimum
+        assert minimum == 40 * (1 - c) ** 2 + 8 * offset_square + 24 * (1 - b) ** 2
+    assert records[1][-1] - records[0][-1] == 48 * (records[0][1] - records[1][1]) == Fraction(3, 1250)
+
+    # Bracket the compatible family parameters for each pair (h,q) and (h,p).
+    lo, hi, s_hi = Fraction(227, 500), Fraction(91, 200), Fraction(1, 50)
+
+    def defect_polynomial(t):
+        return t ** 2 - (44 - 6 * h) * t + 25 * h * (5 - h)
+
+    def family_purity(t, s):
+        return 65 - 176 * t / 25 + Fraction(196, 625) * t ** 2 + 24 * (1 - t / 25 - s) ** 2
+
+    assert defect_polynomial(lo) > 0 > defect_polynomial(hi)
+    assert 2 * hi < 44 - 6 * h and hi + s_hi < Fraction(1, 2)
+    assert 4 - 4 * lo / 25 - 2 * s_hi < q < 4 - 4 * hi / 25
+    assert family_purity(lo, s_hi) < p < family_purity(hi, 0)
+    assert -Fraction(128, 25) + Fraction(220, 625) < 0
+    print(f"Two positive definite rational Grams share h={h}, lambda_2={q}, tr(G^2)={p}.")
+    print("Attained squared minima 17338427/200000000 and 17818427/200000000 (gap 3/1250).")
+
+
 def main():
     identity, a, c, d, sharp, kernel, w = matrix_data()
     eigenvalues = verify_blocks(a, c, d, sharp, kernel)
@@ -291,6 +396,7 @@ def main():
     verify_witnesses(identity, sharp, w, eigenvalues)
     print("Sharp limiting squared-distance coefficient 125/44 by the defect and distance formulas.")
     verify_alternating_perturbation(d, sharp, kernel, w, eigenvalues)
+    verify_spectral_collision(identity, d, sharp)
 
 
 if __name__ == "__main__":
