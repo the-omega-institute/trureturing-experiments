@@ -440,10 +440,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
- 280 & 54.4077037890\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 52.9\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 54.4077037890
+One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 52.9
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -913,7 +913,7 @@ rowwise maximizing transfer for this fixed controller. The resulting
 worst-fixture risk lies in
 \([50000001053,50000001332]/10^{12}\). This interval applies to the
 fixed action and terminal decision rules in that recurrence. The full-law minimum remains open between 47.529815
-and 54.4077037890 ppm.
+and 52.9 ppm.
 
 Use the full nominal Bellman capture produced by the 278-shot
 command above and the controller capture from the `--r68-279 237649 237650`
@@ -1122,9 +1122,8 @@ The reference power exceeds \(R_0\) by a number in
 For any \(t\ge0\), the size-power inequality then forces
 \(t/20+\operatorname{call}_{279}(t)>R_0\) for the iid product
 of any one-step majorant covering this family. This obstruction
-concerns that transfer with this reference floor. The asymmetric
-unknown-fixture classification risk and the true transition remain
-open. The balanced converse uses one admissible law.
+concerns that transfer with this reference floor. The unknown-fixture classification risk for this unequal allocation
+of symmetric swaps and the true transition remain open. The balanced converse uses one admissible law.
 
 The exact replay checks trace, positivity and partial-transpose
 class of all 16 states, orthogonality of the five local bases,
@@ -1139,13 +1138,187 @@ python3 -B experiments/quantum-geometry/replay/flat-product-phase-robust-adverse
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-product-converse.py
 ~~~
 
+## Direct full-record converse at 52.9 ppm
+
+A stationary balanced product law at raw TV \(d=529/10^7\)
+excludes 279 paid copies. The class decision uses the same 16
+fixtures described above, with a single fixed unknown fixture and
+fresh independent copies. The controller knows the family and may
+know the readout law. The observed labels are the selected setting
+and its two recorded ports. In particular the edge score is
+\(-uv\), and the agreement mark \(w=-uvs_e\) uses the unknown
+fixture only in the likelihood calculation. The full labelled
+history, including idle and neutral cells, is available to the
+controller, together with fixture-independent private randomness.
+The success criterion is unconditional worst-fixture PPT/NPT
+error strictly below \(1/20\). Uniform-prior Bayes error bounds
+worst-fixture error from below.
+
+### A stationary directional example
+
+For Alice setting \(i\), let \(k_i=2\) at setting 4 and \(k_i=1\)
+elsewhere, and set \(\bar g_i=d/(2k_i)\). Choose
+\(b\in\{0,10^{-9}\}\), \(\theta=25b\) and \(h_e=(-1)^j b\) for
+edge index \(j=0,\ldots,5\) in the order \((12,03,13,02,23,01)\).
+On the corresponding Alice pair use
+\[
+ g_i=\bar g_i+(2/125-\bar g_i)\theta,\qquad
+ r_u=(125g_i/2-25u h_e)/2.
+\]
+The input sign \(u\) flips with probability \(r_u\).
+The singleton and unused pair are fixed and Bob keeps his port.
+Each channel is stochastic and the local PVM Kraus construction
+above realizes it. For \(b=0\) these are the balanced swaps at
+radius \(d\). For \(b=10^{-9}\) the two input flip probabilities
+are unequal on every used pair.
+
+The fine recorded mass on a live rectangle is
+\(1/25+u h_e+(2/125-g_i)w\), while on its Alice pair outside the
+live rectangle it is \(1/25+u h_e\). Use \(h_e=0\) on unused
+ports. Each live pair contributes
+\(2\max(|h_e|,g_i)+3|h_e|\) to raw TV and each inactive pair
+contributes \(5|h_e|\). These costs add over Alice pairs.
+The maximum over all conditional rows is at the double setting,
+\[
+ e(d,b)=d+2b(19/5-25d/2).
+\]
+The asymmetric member has radius
+\(21163039471/400000000000000\), or 52.9075986775 ppm.
+Its Alice marginal is nonuniform. Both channels meet the
+history-conditional calibration budget with fresh private draws.
+
+The balanced experiment can simulate the directional one by a
+fixture-independent map of the recorded labels. On a live cell,
+keep the cell with probability \(1-\theta\). Otherwise replace
+Alice's sign by \(\operatorname{sgn}(h_e)\) and Bob's sign by a
+fair draw in that rectangle. Each rectangle has probability
+\(4/25\), so the simulated live mass equals
+\[
+ (1-\theta)[1/25+(2/125-\bar g_i)w]
+ +\theta(2/25)\mathbf1_{u=\operatorname{sgn}(h_e)}.
+\]
+On neutral outcomes draw a neutral cell with probability
+proportional to \(1/25+u h_e\). The neutral mass is
+\(1-4k/25\) at a setting with \(k\) live rectangles.
+This gives the directional law on every fine label, including
+those of idle settings. The same map works at each causal action
+selected by the controller from its previous simulated record.
+The replay verifies all 400 rows of both laws using the original
+fixture, local basis, Born probability and product transition
+helpers.
+
+### Finite enhancement of the balanced experiment
+
+For a live hit the balanced port law given the rectangle and
+score \(-uv\) has two equally likely fine labels. Neutral labels
+are uniform. Thus rectangle identity and signed score suffice to
+simulate the full balanced history. Enhance the score experiment
+by retaining each signed sum until its magnitude reaches 15.
+On the next hit of that rectangle, reveal its true edge sign on
+that paid shot and retain the sign. The controller in this
+enhanced experiment can simulate the ordinary score on the
+revealing shot and all later hits of the edge using that sign
+and the original conditional hit law. Before revelation it
+uses the ordinary scores. It can then sample the fine labels
+and apply the directional map. The physical controller receives
+only the recorded ports and this comparison gives the enhanced
+experiment additional information.
+
+For each unrevealed edge, an accumulated score of magnitude
+\(m\) has relative posterior weight \(H_e^m\) or \(L_e^m\)
+according as its sign agrees or disagrees with the fixture.
+Here the fine cell weights have denominator 40000000,
+\(H_{12}=H_{03}=2239471\), \(H_e=2238942\) for the four other
+edges, and \(L_e=3200000-H_e\). A revealed sign contributes a
+compatibility indicator. Old score factors for that edge are
+common to all surviving fixtures. The hit identities, neutral
+outcomes, cancelled score pairs and actions conditional on the
+private seed also contribute common factors. Hence the signed
+scores and known signs are sufficient even under adaptation.
+
+Write \(M\) for the sum of the 16 relative fixture weights and
+\(M_{e,t}\) for the sum over fixtures with \(s_e=t\).
+Below cap the probability of a score \(t\in\{-1,1\}\) on a
+queried edge is
+\[
+ \frac{2(H_e M_{e,t}+L_e(M-M_{e,t}))}{40000000M}.
+\]
+At cap the revelation of sign \(t\) has probability
+\((4/25) M_{e,t}/M\). Subsequent hits of a known edge leave the
+posterior unchanged. The double setting has four mutually
+exclusive nontrivial outcomes at most. All probability not
+carried by the changing outcomes is assigned to stay.
+
+Let \(v_0\) be the absolute posterior mean of \(xycz\) and
+\(v_h=\max_a\mathbb E[v_{h-1}\mid a]\) with one idle action and
+all five active actions. The optimal conditional prior risk
+is \((1-v_h)/2\). The sign changes of \((x,y,c)\) act on all
+five dependent scores and revealed signs, preserving absolute
+class margin. Exchanging \((x,xc)\) with \((y,yc)\) also
+preserves the action menu and weights. The independent sign
+\(z\) needs only its score magnitude or known status. The
+implementation enumerates 41810769 entries using these
+symmetries and checks representative lookup. The 577 impossible
+dependent-sign configurations have zero posterior mass.
+Positive-probability transitions from consistent states preserve
+consistency.
+
+On grid \(Q=2^{32}\), floor the terminal reliability and each
+of at most four hit weights, adding their remainders to stay.
+Floor each Bellman reliability update. The exact stay mass is
+at least \(17/25\). Thus an exact transition row dominates its
+grid row entrywise after multiplication of the latter by
+\(\beta=17Q/(17Q+100)\), including after merging successors.
+Terminal and layer reliability floors increase the corresponding
+risk by less than \(1/(2Q)\). Induction through the minimum
+over actions gives, for grid root \(w_h\),
+\[
+ r_h\ge\beta^h\frac{Q-w_h-h-1}{2Q}.
+\]
+The sum of hit probabilities is at most \(8/25\), so signed
+weighted differences in the integer update have absolute sum
+at most \((8/25)Q^2<2^{63}\). Preparation uses exact OpenSSL
+integers.
+
+The direct replay computes \(w_{279}=3865464663\) and verifies
+the positive risk numerator after rounding corrections. By
+\(\beta^{279}\ge1-27900/(17Q)\), the enhanced prior risk is at
+least
+\[
+ \frac{7839965882903789649}{156797324626531188736}
+ =\frac1{20}+\frac{498257886151061}{783986623132655943680}.
+\]
+This strictly excludes 279 copies for both physical laws,
+including a controller that knows the chosen law. Padding an
+early decision with ignored paid observations carries the
+exclusion to smaller hard caps. The calculation is a direct
+classification-risk bound on the 16-fixture prior. The earlier
+five-point transfer and its asymmetric allocation obstruction
+apply to their stated reference-comparison method.
+
+Replay from the repository root with assertions enabled.
+This calculation uses about 1.3 GB of working memory.
+
+~~~sh
+(
+  set -eu
+  reveal=$(mktemp)
+  capture=$(mktemp)
+  trap 'rm -f "$capture" "$reveal"' EXIT
+  c++ -std=c++17 -O3 -Wall -Wextra -Werror experiments/quantum-geometry/replay/flat-product-phase-product-reveal.cpp -lcrypto -o "$reveal"
+  "$reveal" > "$capture"
+  python3 -B experiments/quantum-geometry/replay/flat-product-phase-product-converse.py --direct "$capture"
+)
+~~~
+
 The arbitrary conditional joint-TV upper bound at 104.49 ppm and
 the 279-copy certificate through 47.529815 ppm apply by class
 inclusion. The identity law supplies the nominal 278-copy exclusion.
 Radius nesting gives minimum 279 on \([0,47.529815]\) ppm and
-minimum 280 on \([54.4077037890,104.49]\) ppm in the independent
+minimum 280 on \([52.9,104.49]\) ppm in the independent
 product, separated local-setting with shared randomness, and
-arbitrary conditional joint-TV models. The intervening minimum is
-279 or 280. The product witness increases disagreeing live masses,
+arbitrary conditional joint-TV models. The remaining open transition
+interval is \((47.529815,52.9)\) ppm, where the minimum is 279 or 280.
+The product witness increases disagreeing live masses,
 so the neutral-reset guarantee through 132.2211 ppm applies to
 its own restricted class only.
