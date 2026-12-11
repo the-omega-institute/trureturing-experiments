@@ -7,6 +7,7 @@
 #include <charconv>
 #include <cmath>
 #include <cstdint>
+#include <iomanip>
 #include <iostream>
 #include <string_view>
 #include <vector>
@@ -48,6 +49,11 @@ public:
 static_assert(sizeof(BN_ULONG)>=8);
 constexpr int H = 279;
 constexpr uint64_t D = 1000000000, U = 1000000000000;
+constexpr uint64_t FINE_D = 1000 * D, FINE_U = 100 * U;
+constexpr uint64_t MAX_FINE_TV = FINE_D / 10000; // 100 ppm
+static_assert(125 * FINE_U <= UINT64_MAX);
+static_assert((D/125)*124 + MAX_FINE_TV*(FINE_U/1000) <= UINT64_MAX);
+static_assert(1000*(D-1) + MAX_FINE_TV*999 + FINE_D-1 <= UINT64_MAX);
 constexpr int64_t Q = int64_t{1} << 30;
 constexpr std::array<unsigned, 8> flips{0, 5, 10, 15, 28, 25, 22, 19};
 constexpr std::array<int, 8> cls{1, -1, -1, 1, -1, 1, 1, -1};
@@ -243,12 +249,21 @@ std::vector<uint32_t> orient(const Geometry& g, const Planner& model) {
     return state;
 }
 
+uint64_t fine_ceiling(uint64_t value, uint64_t spread, uint64_t tv) {
+    // Split the exact numerator at 1000 before dividing by FINE_D.
+    const uint64_t high=(D/125)*(value%125)+tv*(spread/1000);
+    const uint64_t low=1000*(high%D)+tv*(spread%1000);
+    return value/125+high/D+(low+FINE_D-1)/FINE_D;
+}
+
+template<bool Fine = false>
 uint64_t risk(const Geometry& g, const std::vector<std::vector<uint8_t>>& actions,
               const std::vector<uint32_t>& state, uint64_t tv, bool balanced) {
     constexpr unsigned loss_shift=30;
     constexpr uint32_t action_mask=(1u<<loss_shift)-1;
+    constexpr uint64_t grid=Fine ? FINE_U : U;
     std::vector<uint64_t> before(g.dense), after(g.dense);
-    for (int i=0;i<g.dense;++i) before[i]=(state[i]>>loss_shift)*(U/2);
+    for (int i=0;i<g.dense;++i) before[i]=(state[i]>>loss_shift)*(grid/2);
     for (int h=1;h<=H;++h) {
 #ifdef _OPENMP
         #pragma omp parallel for schedule(static)
@@ -268,10 +283,12 @@ uint64_t risk(const Geometry& g, const std::vector<std::vector<uint8_t>>& action
                 value+=6*missed+14*hit;
                 lo=std::min({lo,missed,hit});
                 hi=std::max({hi,missed,hit});
-                if (balanced) shift+=int64_t(missed)-int64_t(hit);
+                if (!Fine && balanced) shift+=int64_t(missed)-int64_t(hit);
             }
             value+=stay*v;
-            if (balanced) {
+            if constexpr (Fine) {
+                after[i]=fine_ceiling(value,hi-lo,tv);
+            } else if (balanced) {
                 const uint64_t weighted=tv/(action==0 ? 2 : 1);
                 assert(action!=0 || tv%2==0);
                 const int64_t adjust=int64_t(weighted)*shift;
@@ -299,8 +316,14 @@ uint64_t integer(const char* arg, uint64_t max) {
 
 int main(int argc, char** argv) {
     assert(argc>=8);
-    const int shared=integer(argv[1],12), companion=integer(argv[2],12);
-    const int bridge=integer(argv[3],4), z=integer(argv[4],13);
+    const bool fine=std::string_view(argv[1])=="--joint-tv-fine";
+    if (fine) {
+        assert(argc>=9);
+        --argc;
+        ++argv;
+    }
+    const int shared=integer(argv[1],fine ? 13 : 12), companion=integer(argv[2],fine ? 13 : 12);
+    const int bridge=integer(argv[3],fine ? 5 : 4), z=integer(argv[4],fine ? 14 : 13);
     const uint64_t tune=integer(argv[5],100000), shared_penalty=integer(argv[6],200000);
     const Geometry g({shared,shared,companion,companion,bridge,z});
     const Planner model(g.cap,tune,shared_penalty);
@@ -310,6 +333,16 @@ int main(int argc, char** argv) {
     const auto actions=plan(g,model);
     const auto state=orient(g,model);
     for (int arg=7;arg<argc;++arg) {
+        if (fine) {
+            const auto tv=integer(argv[arg],MAX_FINE_TV);
+            const auto upper=risk<true>(g,actions,state,tv,false);
+            assert(upper>=H);
+            std::cout << "joint_tv radius_ppm=" << tv/1000000 << "." << std::setw(6)
+                      << std::setfill('0') << tv%1000000
+                      << " raw_tv=" << tv << "/" << FINE_D << " risk=[" << (upper-H) << "," << upper
+                      << "]/" << FINE_U << " strict_pass=" << (upper<FINE_U/20) << std::endl;
+            continue;
+        }
         const bool balanced=argv[arg][0]=='b';
         const auto tv=integer(argv[arg]+balanced,100000);
         const auto upper=risk(g,actions,state,tv,balanced);
