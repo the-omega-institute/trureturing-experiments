@@ -3880,6 +3880,10 @@ def check_common_trace_traded_width(mask, denominator=10329):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
+    if argv[1:] == ["--ppt-10289"]:
+        replay = run_path(str(Path(__file__).with_name("flat-product-ppt-10289-cover.py")))
+        replay["check_cover"](globals())
+        raise SystemExit(0)
     if argv[1:] == ["--ppt-10290"]:
         replay = run_path(str(Path(__file__).with_name("flat-product-ppt-10290-cover.py")))
         replay["check_cover"](globals())
