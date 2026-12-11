@@ -265,6 +265,9 @@ def main():
                       help="transfer closed tag 52768 after the R148 closed 357-cell batch")
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466", action="store_true",
                       help="transfer closed tag 34466 after tag 52768")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903",
+                      action="store_true", dest="physical_tag903",
+                      help="also exclude the whole closed tag903 cell")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -282,7 +285,8 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466
+    tag903 = args.physical_tag903
+    tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466 or tag903
     tag52768 = args.r148_closed_batch_plus_tag52768 or tag34466
     closed_batch = args.r148_closed_batch or tag52768
     tag53420 = args.upper_covariance_tag53420 or closed_batch
@@ -351,7 +355,7 @@ def main():
                             upper_covariance_tag53420=tag53420,
                             r148_closed_batch=closed_batch,
                             upper_covariance_tag52768=tag52768,
-                            lower_covariance_tag34466=tag34466)
+                            lower_covariance_tag34466=tag34466, physical_tag903=tag903)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

@@ -595,3 +595,20 @@ closed rational bands have a strict floor-minus-cap margin greater than
 \(37/1000\) at the inclusive score premise \(19003/1000\).
 The partition has 177,811 excluded leaves and 33,880 remaining closed
 leaves, beginning at tag 559. The global inclusive threshold remains open.
+
+## Closed tag 903 after tag 34466
+
+Use the mode `--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903`
+with the same pinned input bundles and scratch options. The continuation
+checks the exact original-projection row, R115 parent 241 and R116
+address 000100, then selects the same row in the tag 34466 residual.
+
+The [physical proof](replay/flat-product-five-by-five-19003/physical-tag903-proof.md)
+supplies both covariance premises from the same actual collision
+pair at the inclusive score \(19003/1000\). The replay verifies the
+two closed covariance band covers and the separate Rayleigh bound at
+the actual spectral ceiling. The exclusion includes the face
+\(r=6125/32768\) shared with the retained tag 902 cell.
+
+The partition has 177,812 exclusions and 33,879 residual leaves,
+beginning at tag 559. The global inclusive threshold remains open.
