@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<1901/100=19.01\) over arbitrary original Gram rank. The feasible set is closed
+attained maximum \(19\le M<47517/2500=19.0068\) over arbitrary original Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
@@ -1330,6 +1330,219 @@ It covers equality at the threshold and gives \(M<1901/100\).
 At product cap \(1/25\), the resulting strict bound is \(1901/2500\).
 The analytic inequalities are classical, with an exact integer check
 of the finite cover.
+
+## Geometric and averaged signed cover at 19.0068
+
+### Fourth-eigenvalue obstruction
+
+Suppose \(\lambda_4\ge 255/64\) and set \(d_0=1/64\).
+The determinant is odd on the leading four-dimensional coefficient
+space, so some unit reference \(a\) there has a singular matrix.
+Its squared Frobenius norm is at least \(4-d_0\), hence its rank is
+four. In a common SVD frame \(A(a)=\operatorname{diag}(D,0)\),
+\(P=I-D^2\succeq0\), \(\operatorname{tr}P\le d_0\), and
+\(\|I-D\|\le .008\). Matrix norms without subscripts are operator
+norms. Finite decimals denote exact rationals.
+
+The zero last-diagonal condition on the leading space orthogonal to
+\(a\) leaves at least a plane. For a unit direction \(q\) on its circle
+write \(A(q)=\left(\begin{smallmatrix}U&b\\ k^T&0\end{smallmatrix}\right)\)
+and \(U=S+K\) with \(S^T=S,\ K^T=-K\). The coefficient Gram minor at
+a unit \(v\in\mathbb R^4\) gives
+\[
+ |\langle Dv,Uv\rangle|^2\le
+ (1-\|Dv\|^2)(1-\|Uv\|^2-|k^Tv|^2).
+\]
+Thus \(\|S\|\le\sqrt{d_0}+.008=.133\).
+For \(z>0\) put \(d=\|b\|^2,\ \beta_z=1+z(1-d)\),
+\(D_b=Dbb^TD\), and \(U_b=U^Tbb^TU\).
+Taking the last-diagonal Schur complements of the right contraction
+deficits of \(A(a)\pm\sqrt z A(q)\), averaging and dividing by \(z\) gives
+\[
+ F_z=I-U^TU-kk^T+P/z-(D_b+zU_b)/\beta_z\succeq0.
+\]
+We have \(\|D_b-bb^T\|\le2(.008)d\) and \(d(1-d)\le1/4\), so
+\(\|bb^T-D_b/\beta_z\|\le 2(.008)+z/4\).
+At \(z=1/4\), drop \(zU_b/\beta_z\) and average the resulting bound
+with its counterpart for the transposed pencil. The identity
+\((U^TU+UU^T)/2=K^TK+S^2\) gives
+\[
+ T_0=K^TK+bb^T+kk^T\preceq (1+.141)I,\qquad
+ \operatorname{tr}T_0\ge 4-d_0-4(.133)^2 .
+\]
+
+Choose \(q\) at a zero of the odd volume coefficient
+\(b^\flat\wedge k^\flat\wedge\omega_K\), where
+\(\omega_K(v,w)=v^TKw\). For independent borders their common
+orthogonal complement is a two-plane \(V\) where the compression of
+\(K\) vanishes. For dependent borders, choose a unit \(v_1\) in their
+common orthogonal complement and a unit \(v_2\) there orthogonal to
+\(v_1,Kv_1\). Their span serves as \(V\). Put
+\(\rho=d_0+4(.133)^2+2(.141)\).
+The trace of \(T_0\) on \(V\) is the squared Frobenius norm of the
+cross block of \(K\), at least \(2-\rho\). The opposite block has
+the same norm, and the two singular squares of \(K\) occur in pairs
+and are at most one. Thus \(\sigma_{\min}(K)^2\ge1-\rho\) and
+\(\sigma_{\min}(K)\ge .794\). The Gram minor now gives
+\(\|S\|\le\sqrt{d_0[1-(.794-.133)^2]}+.008\le .102\) and
+\(\epsilon=\|I-U^TU\|=\|I-UU^T\|\le1-(.794-.102)^2\le .522\).
+
+Since \(UU^T+bb^T\preceq I\), \(d\le\epsilon<1\). The Schur complement at
+\(A(q)\) gives
+\[
+ F_\infty=I-U^TU-kk^T-U_b/(1-d)\succeq0,\qquad
+ \operatorname{tr}F_\infty\le d_0+d(\epsilon-d)/(1-d),
+\]
+using \(\|A(q)\|_F^2\ge4-d_0\) and \(b^TUU^Tb\ge(1-\epsilon)d\).
+Subtracting \(F_z\) gives
+\(F_\infty-F_z+P/z=(D_b-U_b/(1-d))/\beta_z\).
+On \(b/\sqrt d\) for \(d>0\), the form of \(D_b\) is at least
+\((1-d_0)d\) and that of \(U_b\) is at most \(d\|S\|^2\).
+By the trace upper bound and \(F_z\succeq0\), common upper bounds
+\(B,L,H\) on the border squares, \(\epsilon,\|S\|\) exclude \(d\ge h>0\) if
+\[
+ 1-d_0-\frac{H^2}{1-B}>
+ (1+z(1-h))\left[\frac{d_0(1+1/z)}h+\frac{L-h}{1-h}\right].
+\]
+Here \(B\le L<1\) and \((L-d)/(1-d)\) decreases. The transpose gives
+the same test for the other border. A successful step updates
+\(B=h,\ L=\min(L,d_0+2h)\), and the Gram minor bounds \(\|S\|\)
+by \(\sqrt{d_0(d_0+h)}+.008\) because
+\(\operatorname{tr}(I-U^TU-kk^T)\le d_0+h\).
+Start with \(B=L=.522,\ H=.102\), and use
+\((z,h,H_{\rm new})=(.5,.19,.065),(.625,.135,.057),(.75,.104,.052),(.75,.09,.049),
+(.75,.084,.048),(.75,.081,.047),(.75,.079,.047),(.75,.078,.047)\).
+These give \(\epsilon\le1373/8000,\ \|S\|\le .047\).
+The skew orthogonal polar factor \(J\) of \(K\) has
+\(\|J-U\|\le1-.9089+.047=.1381\), since
+\(I-K^TK\preceq(\epsilon+\|S\|^2)I\) and
+\((.9089)^2\le1-1373/8000-(.047)^2\).
+
+Among the remaining three coefficient directions choose a unit slice
+whose retained block \(T\) has skew part commuting with \(J\).
+The projection \(K'\mapsto(K'+JK'J)/2\) of skew matrices lands in
+the two-dimensional anticommuting space. In the frame of two
+quarter-turns its diagonal blocks vanish and its off-diagonal block
+is symmetric traceless. Thus the projection has a kernel in the
+remaining coefficient space. For the selected \(T\), the symmetric
+part of \(J^TT\) contains \(J^T\operatorname{skew}T\), orthogonal
+to \(\operatorname{sym}(J^T\operatorname{sym}T)\) because one
+commutes and the other anticommutes with \(J\). It follows that
+\(\|T\|_F^2\le\|\operatorname{sym}T\|_F^2+\|\operatorname{sym}(J^TT)\|_F^2\).
+Uniform averaging over the twelve vectors \(v=(e_i\pm e_j)/\sqrt2,\ i<j\)
+gives \(\mathbb E vv^T=I/4\) and
+\(\mathbb E(v^TNv)^2=((\operatorname{tr}N)^2+2\|\operatorname{sym}N\|_F^2)/24\).
+The two Gram minors bound the summed mean square of
+\(\langle Dv,Tv\rangle,\langle Uv,Tv\rangle\) by
+\((d_0+1373/8000)/4\). Replacing \(D,U\) by \(I,J\) changes the
+pair's \(L^2\) norm by at most \(\sqrt{(.008)^2+(.1381)^2}\|T\|_F/2\).
+Since \(3[(.008)^2+(.1381)^2]<(6/25)^2\), the fourth moment gives
+\((19/25)\|T\|_F\le\sqrt{3(d_0+1373/8000)}\).
+The last row and column have squared norms at most one each. Hence
+\(\lambda_5\le2+3(d_0+1373/8000)/(19/25)^2=34339/11552<3\).
+
+In the super-19 branch \(x\ge m>0\), so \(\lambda_4<255/64\).
+Together with \(\lambda_4\ge4+\eta+3e-x\) this gives
+\(x>\eta+3e+1/64\). Use \(1/64\) in both direct cuts and in the
+skew-loss floor \(L_*\) in place of \(1/100\). The existing projection,
+completion and third-singular-square bounds apply with the larger floor.
+
+### Averaged signed transport
+
+Use the collision slice \(U=A(u)\), witness \(W=A(w)\), and retained
+unit vector \(v\) with \(Wv=W^Tv=B\). Orient \(c=\langle u,w\rangle\ge0\).
+For \((S_i,V_i)=(U^T,W^T),(U,W)\) take \(b_i=\|S_i^Tv\|\),
+\(y_i=S_i^Tv/b_i\) and \(S_i y_i=b_iv+e_i\) with \(e_i\perp v\).
+Let \(D,h,X^2,A^2,M_0\) be the means of \(b_i^2,\|e_i\|^2,
+\|V_i y_i\|^2,\langle v,V_i y_i\rangle^2,
+b_i\langle v,V_i y_i\rangle\), respectively.
+Averaging the two PSD coefficient Gram deficits and applying
+Cauchy–Schwarz gives
+\[
+ c\le M_0+\sqrt h\sqrt{X^2-A^2}+\sqrt{1-D-h}\sqrt{1-X^2},
+ \qquad M_0^2\le DA^2,\quad A\le j=\|B\|.
+\]
+The anchor minor gives \(D\le D_+\).
+The signed main term is \(M_0=\langle B,(U+U^T)v/2\rangle\).
+The transverse functional \(z\mapsto\langle B,\operatorname{sym}A(z)v\rangle\)
+has norm at most \(j\sqrt R\) and takes value \(j^2\) at \(w\).
+Decomposing \(u\) along the reference, \(w\) and their orthogonal
+complement gives the upper cap \(m_0\) on \(M_0\) by adding the
+upper bound on \(j^2\) to the existing mixed remainder.
+
+For \(0<t_0\le t\) let \(C_0=1-t_0\). The spectrum of \(S_i S_i^T\)
+lies in \([t_0,1]\). Applying \((Z-t_0 I)(I-Z)\succeq0\) to
+\(Z=S_i S_i^T\) bounds
+\(\|e_i\|^2\le (1-b_i^2)(b_i^2-t_0)/b_i^2\le (C_0/t_0)(b_i^2-t_0)\).
+Hence \(D\ge t_0+t_0h/C_0\) and \(h\le H=C_0(D_+-t_0)/t_0\).
+When \(D_+^2\le t_0\), concavity and monotonicity of the sharper
+expression give \(H=(1-D_+)(D_+-t_0)/D_+\).
+The alignment cap \(\alpha\) on \(|\langle v,y_i\rangle|\) divides
+the diagonal cap on \(|\langle v,Uv\rangle|\) by \(\sqrt{t_0}\).
+Each plane spanned by \(v,y_i\) meets the leading four singular
+directions of \(V_i\), so for \(\alpha<1\) the triangle inequality
+gives \(X\ge x_0=\sqrt{\max(0,\sigma_4(W)^2-j^2)}\sqrt{1-\alpha^2}-\alpha j\).
+
+The first signed test uses \(1-D-h\le C_0\) and
+\(\sqrt{X^2-A^2}\le X\). The projected test uses \(S_i^TP_iv/
+(\sqrt t\|P_iv\|)\) for \(P_i\) the least singular space of \(S_i S_i^T\).
+With the three larger singular squares at least \(a_*>t\) and
+\(d=D-t\), the mean projection loss is at most \(d/(a_*-t)\)
+and the mean squared tail at most \(a_*d/(a_*-t)\).
+The signed main term gains at most \(j\sqrt{a_*d/(a_*-t)}\)
+in the upper bound, and the new error has mean square at most
+\(td/(a_*-t)\). The alignment uses the opposite complementary
+projection on each tail, so by AM–GM its correction is at most
+\(d\sqrt{a_*}/(a_*-t)\) before dividing the diagonal cap plus
+correction by \(\sqrt t\sqrt{1-2d/(a_*-t)}\).
+Use \(a_*=\max(1+L_*-2t_{\rm hi},1-r_{\rm hi})\) as the lower floor.
+Both tests bound the outward expression \(EX+\sqrt{C_0}\sqrt{1-X^2}\)
+at \(x_0\) when it lies on the descending side.
+
+The coupled tests use \(1-D-h\le C_0-\gamma h\) for
+\(\gamma=1\) or \(1/C_0\). For outward \(J_0\ge A\), set
+\(d_H=C_0-\gamma H\). Require \(J_0<x_0\le1,\ d_H\ge0\) and
+\(d_H(x_0^2-J_0^2)\ge\gamma^2H(1-x_0^2)\).
+The guard makes the radical sum nonincreasing in \(X^2\ge x_0^2\)
+for fixed \(h,A\), and at \(X=x_0\) nondecreasing in \(h\le H\).
+Both conclusions follow by differentiation and continuity. The cap
+is \(m_0+\sqrt H x_0+\sqrt{d_H(1-x_0^2)}\).
+Under \(m_0^2(D_++H)\le D_+^2x_0^2\), use
+\(\sqrt{x_0^2-m_0^2/D_+}\) in place of \(x_0\) in the first radical
+term, by \(M_0^2\le D_+A^2\) and monotonicity of
+\(z+\sqrt H\sqrt{x_0^2-z^2/D_+}\) up to \(m_0\).
+The first coupled test uses the equivalent guard
+\(C_0x_0^2\ge(C_0-H)J_0^2+H\) with \(H<C_0\), including \(x_0=J_0\).
+
+The replay rounds \(H,J_0,D_+,m_0\) upward and \(x_0,c\) downward.
+For \(\gamma=1/C_0\) the exact deficit is \((b^2-Nh_g)/(Nb)\)
+with \(b=N(1-t_0)\) and \(h_g=NH\). Use that fraction in the guard
+and upward root. The optional longitudinal correction floors its
+subtracted squared term. The comparison against the lower bound on
+\(c\) is strict.
+
+### Closed-cell replay
+
+The excess threshold is \(17/2500\), or 5,704,253,440 grid units at
+\(N=50000\cdot 2^{24}\). The outer closed root is
+\([0,1/4]\times[0,1/2]\times[0,1]\). Loss intervals start at
+\([0,s_{\rm hi}-m_*]\) with depth cap eight. The skew-loss
+absolute overlap intervals start at zero with depth cap six.
+Both children include the shared midpoint, and each accepted cover
+closes its full starting interval.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --geometric --bits 24 --limit 80000
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --geometric --reverse --bits 24 --limit 80000
+~~~
+
+Both traversals give 47,519 splits, 47,520 closed leaves and zero
+unresolved cells. The SHA-256 of the compact JSON array of sorted
+integer leaf coordinates and rule codes is
+693347d67cbdbda59d2fd679ac29a53e39f236f18854f054941690a247744610.
+The closed cells exclude equality at the challenged endpoint, giving
+\(M<47517/2500\) at cap one and \(M<47517/62500\) at cap \(1/25\).
+The sharp value and feasibility above 19 remain open.
 
 ## Earlier exact covers
 
