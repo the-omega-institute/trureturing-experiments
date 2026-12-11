@@ -83,11 +83,15 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_covariance_tag53420=False, r148_closed_batch=False,
                     upper_covariance_tag52768=False, lower_covariance_tag34466=False,
                     parent143_fixed_rayleigh=False, physical_tag903=False,
-                    tag903_then_parent143=False, physical_tag902=False):
+                    tag903_then_parent143=False, physical_tag902=False,
+                    physical_parent5958=False):
+    assert not physical_parent5958 or (tag903_then_parent143 and physical_tag902)
+    assert not physical_tag902 or lower_covariance_tag34466
+    assert not physical_tag902 or not physical_tag903 or tag903_then_parent143
+    assert not (physical_tag902 and parent143_fixed_rayleigh)
     assert not tag903_then_parent143 or physical_tag903
-    assert not ((physical_tag903 or physical_tag902) and parent143_fixed_rayleigh)
-    assert not (physical_tag903 and physical_tag902) or tag903_then_parent143
-    assert not (physical_tag903 or physical_tag902) or lower_covariance_tag34466
+    assert not (physical_tag903 and parent143_fixed_rayleigh)
+    assert not physical_tag903 or lower_covariance_tag34466
     assert not parent143_fixed_rayleigh or r148_closed_batch
     assert not lower_covariance_tag34466 or upper_covariance_tag52768
     assert not upper_covariance_tag52768 or r148_closed_batch
@@ -241,17 +245,34 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
     if lower_covariance_tag34466:
         extend = runpy.run_path(str(HERE / "lower-covariance-tag34466.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    return physical_extensions(bundle, post, report, excluded, opened,
+                               physical_tag903=physical_tag903,
+                               parent143_fixed_rayleigh=parent143_fixed_rayleigh,
+                               tag903_then_parent143=tag903_then_parent143,
+                               physical_tag902=physical_tag902,
+                               physical_parent5958=physical_parent5958)
+
+
+def physical_extensions(bundle, post, report, excluded, opened, *,
+                        physical_tag903=False, parent143_fixed_rayleigh=False,
+                        tag903_then_parent143=False, physical_tag902=False,
+                        physical_parent5958=False):
+    """Run the selected native suffix on the live post-tag34466 cover."""
+    if parent143_fixed_rayleigh or tag903_then_parent143 or physical_tag902 or physical_parent5958:
+        decode = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
     if physical_tag903:
         extend = runpy.run_path(str(HERE / "physical-tag903.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     if parent143_fixed_rayleigh or tag903_then_parent143:
         extend = runpy.run_path(str(HERE / "upper-rayleigh-parent143.py"))["extend"]
-        decode = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
                         decode_address=decode, after_tag903=tag903_then_parent143)
     if physical_tag902:
         extend = runpy.run_path(str(HERE / "physical-tag902.py"))["extend"]
-        decode = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
+                        decode_address=decode)
+    if physical_parent5958:
+        extend = runpy.run_path(str(HERE / "physical-parent5958.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary,
                         decode_address=decode)
     return report
