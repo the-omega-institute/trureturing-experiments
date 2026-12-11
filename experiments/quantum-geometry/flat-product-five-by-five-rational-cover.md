@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<9503/500=19.006\) over arbitrary original
+attained maximum \(19\le M<3801/200=19.005\) over arbitrary original
 Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
@@ -1754,6 +1754,115 @@ exclusions after 173424 splits, for 173425 leaves.
 Reaching the split limit or the grid resolution raises an error.
 Together with the matrix reduction and attainment, this finite
 integer computation excludes the upper endpoint and gives the strict bound.
+
+## The collision lift at 19.005
+
+Work in the common collision frame of the preceding cover. Let \(u\)
+be a unit collision coefficient and let \(v\perp u\) be the unit
+coefficient with the rank-two skew witness. Put \(P=A(u)\) and
+\(A(v)=H+K\), where \(H\) is symmetric and \(K\) is skew. On the
+leading five-dimensional coefficient space the Frobenius Gram \(S\)
+has eigenvalues \(\lambda_1,\ldots,\lambda_5\). Since
+\(\|K\|_{\rm F}^2\le2\), completing \(u,v\) to an orthonormal basis
+gives
+\[
+\|H\|_{\rm F}^2\ge 5+h-\|P\|_{\rm F}^2,\qquad
+h=p_5-19+3s^2,\quad s^2=4-\lambda_1 .
+\]
+
+The ordered singular diagonal of \(P\) is
+\((p_1,p_2,\sqrt{1-r},\sqrt t,\sqrt t)\). Put \(J=\{1,2\}\),
+\(i=3\), \(B=\{4,5\}\), \(d=1-t\), \(d_j=1-p_j^2\), and
+\(D=d_1+d_2\). With \(k=2t-r\) we have
+\(\|P\|_{\rm F}^2=3+k-D\). The preceding cutoff
+\(\lambda_5-3>h+43/2000\) gives \(0\le D<Q=k-h-43/2000\).
+Write \(F=\sqrt{dr}-\sqrt{t(1-r)}-(r-t)\) and
+\(\epsilon=F-h\ge0\).
+
+Use the preceding completion with a contraction \(L\) and weights
+\(a_{jk}=\sqrt{(1-p_j)(1+p_k)}\), so that
+\(2H_{jk}=a_{jk}L_{jk}+a_{kj}L_{kj}\).
+On a transpose-invariant set of entries the sum of \(H_{jk}^2\)
+equals the sum of \(w_{jk}L_{jk}^2\) minus the sum of
+\(\sqrt{d_jd_k}(L_{jk}-L_{kj})^2/4\), where
+\(w_{jk}=(a_{jk}^2+\sqrt{d_jd_k})/2\).
+Equivalently \(w_{jk}=\rho_j+\gamma_k+g_{jk}/2\), where
+\[
+\rho_j=(d_j+1-p_j)/2,\quad \gamma_j=(d_j+p_j-1)/2,\quad
+g_{jk}=(\sqrt{d_jd_k}-p_jp_k)(1-\sqrt{d_jd_k}-p_jp_k).
+\]
+The nonnegative \(\rho,\gamma\) contributions sum to at most
+\(\sum_jd_j\) by the row and column contractions. If \(Q\le t\),
+the only positive \(g_{jk}\) lie on the two orientations between
+\(i\) and \(B\), with value \(F\). For the entries between \(J\) and
+\(B\), the bound \(g_{jk}\le-M_0\) follows from \(d_j\le Q\), where
+\[
+M_0=(\sqrt{(1-Q)t}-\sqrt{Qd})(1-\sqrt t-\sqrt{Qd}).
+\]
+Use this bound when both factors are positive. For \(a=L_{B,i}\),
+\(b=L_{i,B}^{\mathsf T}\), \(\alpha=1-\|a\|^2\),
+\(\beta=1-\|b\|^2\), and
+\(V=\|L_{B,J}\|_{\rm F}^2+\|L_{J,B}\|_{\rm F}^2\), the lower bound on
+\(\|H\|_{\rm F}^2\) then gives
+\[
+\tfrac F2(\alpha+\beta)+\tfrac{M_0}2 V
+       +\tfrac{\sqrt{dr}}2\|a-b\|^2\le\epsilon.
+\tag{6}
+\]
+
+The weights meeting row or column \(i\) are at most their respective
+weights on \(i\times B\) or \(B\times i\). To see this, hold \(p_i\)
+fixed and differentiate in \(p_j\). The function \(w_{ij}\) decreases
+for \(p_j^2\ge(1-p_i)/2\) and \(w_{ji}\) decreases for \(p_j\ge0\).
+Here \(p_j^2\ge t>r/2\ge(1-p_i)/2\). These two sets therefore
+contribute at most \(r+d+F\), using one row and one column cap. The
+\(J\times J\) block contributes at most \(D\). Between \(J\) and \(B\)
+all weights are at most \(W=1-\sqrt t+\sqrt{Qd}/2\).
+Thus (6) gives
+\[
+ \|H_{B,B}\|_{\rm F}^2\ge N=d-\epsilon-2W\epsilon/M_0.
+\]
+
+For \(T=L_{B,B}\) the two contractions give
+\(TT^{\mathsf T}+aa^{\mathsf T}\preceq I\) and
+\(T^{\mathsf T}T+bb^{\mathsf T}\preceq I\). Also
+\(H_{B,B}=\sqrt d\,(T+T^{\mathsf T})/2\).
+In particular, \(\|T^{\mathsf T}a\|^2\le\alpha\) and
+\(\|Tb\|^2\le\beta\). When \(2\epsilon<F\), (6) gives
+\(\|a\|^2\ge1-2\epsilon/F>0\). Applying weighted Cauchy–Schwarz
+to \(\|H_{B,B}a\|\le\sqrt d\,(\sqrt{2(\alpha+\beta)}+\|a-b\|)/2\)
+bounds the square of the smaller absolute eigenvalue by
+\[
+ U=\frac{d\epsilon(4/F+2/\sqrt{dr})}{4(1-2\epsilon/F)} .
+\]
+
+The positive minor of \(S-\lambda_5I\) on the pair \(u,v\) gives
+\(|\langle P,A(v)\rangle_{\rm F}|\le\sqrt{Q-D}\) since the second
+diagonal is at most \(\lambda_1-\lambda_5<1\). The absolute sum of
+the first two diagonal contributions is at most \(\sqrt{2D}\).
+The middle diagonal contributes at most \(\sqrt{2r\epsilon/F}\)
+by \(L_{ii}^2\le\beta\) and (6). Hence
+\[
+ |\operatorname{tr}H_{B,B}|
+ \le Z=\frac{\sqrt{3Q}+\sqrt{2r\epsilon/F}}{\sqrt t},\qquad
+ N\le U+(Z+\sqrt U)^2 .
+\tag{7}
+\]
+The last inequality uses the two real eigenvalues of \(H_{B,B}\).
+It is necessary under the checked positivity and ordering guards.
+
+The exact replay uses \(\widehat Q=\min(t_h,2t_h-r_l)-h_l-43/2000\)
+and \(\widehat\epsilon=F_h-h_l\) with directed grid rounding. It
+excludes a box by (7) when a lower bound for \(N\) strictly exceeds
+an upper bound for its right side. Both directions close 45,033
+boxes at \(p_5=3801/200\). The same test leaves 407 boxes at
+\(p_5=4751/250\) at the recorded depth. The octonion witness gives
+the lower endpoint 19.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --bits 24 --limit 80000
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --reverse --bits 24 --limit 80000
+~~~
 
 ## Regression anchors and numerical scope
 

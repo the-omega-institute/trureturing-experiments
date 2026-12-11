@@ -3,6 +3,8 @@
 import argparse
 from fractions import Fraction as Q
 from math import isqrt
+import json
+from pathlib import Path
 
 # This grid represents the thresholds and the outer endpoints exactly.
 GRID = 50000 * (1 << 24)
@@ -21,6 +23,8 @@ FINAL_NUMERATOR = 624
 STABILITY_NUMERATOR = 500
 GEOMETRIC_NUMERATOR = 340
 COLLISION_NUMERATOR = 300
+LIFT_NUMERATOR = 250
+LIFT_REASON = 258
 
 
 def ceil_div(n, d):
@@ -41,7 +45,7 @@ def clipped_sum_sine(a, b):
                + above_root(b*b*(GRID2-a*a), GRID2))
 
 
-def energy_excluded(tl, th, rl, rh, e, eta):
+def collision_energy_upper(tl, th, rl, rh):
     # On the monotone region use F(tl, rh). Else separate the three terms.
     if 4 * rh <= GRID - th and 4 * th <= GRID - rh:
         difference = rh - tl
@@ -49,7 +53,41 @@ def energy_excluded(tl, th, rl, rh, e, eta):
         difference = max(0, rl - th)
     c = above_root((GRID - tl) * rh)
     b = isqrt(tl * (GRID - rh))
-    return c - b - difference < eta + 3 * e
+    return c - b - difference
+
+
+def energy_excluded(tl, th, rl, rh, e, eta):
+    return collision_energy_upper(tl, th, rl, rh) < eta + 3 * e
+
+
+def collision_lift_excluded(tl, th, rh, h_lo, q_hi, slack):
+    # Q bounds the combined energy slack and the first two SVD deficits.
+    if not 0 < q_hi <= tl or 2*slack >= h_lo:
+        return False
+    d_lo, d_hi = GRID-th, GRID-tl
+    root_t_lo, root_t_hi = isqrt(tl*GRID), above_root(th*GRID)
+    c_hi = above_root(q_hi*d_hi)
+    b_lo = isqrt((GRID-q_hi)*tl)
+    factor_lo = GRID-root_t_hi-c_hi
+    if b_lo <= c_hi or factor_lo <= 0:
+        return False
+    negative_edge = (b_lo-c_hi)*factor_lo // GRID
+    star_root_lo = isqrt(d_lo*tl)  # Physical r > t >= tl.
+    if min(negative_edge, star_root_lo, root_t_lo) <= 0:
+        return False
+
+    # Frobenius mass on the repeated least-singular plane.
+    edge_weight = GRID-root_t_lo+ceil_div(c_hi, 2)
+    norm_lower = d_lo-slack-ceil_div(2*edge_weight*slack, negative_edge)
+
+    # Cauchy-Schwarz combines the star mass and star mismatch terms.
+    star_budget = ceil_div(4*GRID2, h_lo) + ceil_div(2*GRID2, star_root_lo)
+    small_square = ceil_div(d_hi*slack*star_budget*h_lo,
+                            4*GRID2*(h_lo-2*slack))
+    trace_weighted = above_root(3*q_hi*GRID) + above_root(2*rh*slack*GRID, h_lo)
+    trace = ceil_div(trace_weighted*GRID, root_t_lo)
+    large = above_root(small_square*GRID) + trace
+    return (norm_lower-small_square)*GRID > large*large
 
 
 def check_guard_constants():
@@ -535,7 +573,7 @@ def cover_delta(sl, sh, tl, th, m, gap, u, inner_depth, *,
 def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
               refined=False, paired=False, weighted_trace=False, combined=False,
               cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
-              geometric=False, collision=False):
+              geometric=False, collision=False, lift=False):
     sl, sh, tl, th, rl, rh = box
     e = sl*sl // GRID
     m = eta + 4*e
@@ -545,8 +583,16 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
         return 0
     if sh < m or rh <= tl or rl + tl > GRID or q_hi < m or th <= m:
         return 0
-    if energy_excluded(tl, th, rl, rh, e, eta):
+    h_lo = eta + 3*e
+    energy_hi = collision_energy_upper(tl, th, rl, rh)
+    if energy_hi < h_lo:
         return 1
+    if lift:
+        q_slack = q_hi - h_lo - fourth_cutoff(geometric=True, collision=True)
+        if q_slack <= 0:
+            return 0
+        if collision_lift_excluded(tl, th, rh, h_lo, q_slack, energy_hi-h_lo):
+            return LIFT_REASON
     if stability and not geometric and stability_excluded(sl, sh, q_hi, 0, eta + GRID//100):
         return 0
     gap = GRID - eta - 5*e
@@ -604,7 +650,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
           cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
-          geometric=False, collision=False):
+          geometric=False, collision=False, lift=False, outer_depth=None, remaining=None):
+    assert not lift or (collision and remaining is not None and outer_depth is not None)
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
     assert not combined or weighted_trace
@@ -619,17 +666,18 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
     else:
         assert 0 <= eta < GRID // 16 and 0 <= inner_depth <= 20 and split_limit > 0
         count = 2 + (1 << (6 + paired + weighted_trace))
-    pending = [(0, GRID // 4, 0, GRID // 2, 0, GRID)]
-    leaves = [0] * count
+    root = (0, GRID // 4, 0, GRID // 2, 0, GRID)
+    pending = [(root, 0)]
+    leaves = [0] * (LIFT_REASON + 1 if lift else count)
     splits = 0
     while pending:
-        box = pending.pop()
+        box, depth = pending.pop()
         reason = exclusion(box, eta, concentration=concentration,
                            inner_depth=inner_depth, refined=refined, paired=paired,
                            weighted_trace=weighted_trace, combined=combined,
                            cross_frame=cross_frame, orthogonal_error=orthogonal_error,
                            reverse=reverse and orthogonal_error, stability=stability,
-                           geometric=geometric, collision=collision)
+                           geometric=geometric, collision=collision, lift=lift)
         if reason is not None:
             leaves[reason] += 1
             continue
@@ -639,6 +687,9 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
             key=lambda i: (box[i + 1] - box[i]) * (3 if i == 0 else 2),
         )
         lo, hi = box[axis:axis + 2]
+        if remaining is not None and (depth == outer_depth or hi-lo <= 1):
+            remaining.append(box)
+            continue
         if hi - lo <= 1:
             raise RuntimeError(f"grid exhausted at {box} after {splits} splits, leaf counts {leaves}")
         if splits >= split_limit:
@@ -646,10 +697,11 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
         mid = (lo + hi) // 2
         high_child = box[:axis] + (mid, hi) + box[axis + 2:]
         low_child = box[:axis] + (lo, mid) + box[axis + 2:]
-        pending.extend((low_child, high_child) if reverse else (high_child, low_child))
+        low, high = (low_child, depth+1), (high_child, depth+1)
+        pending.extend((low, high) if reverse else (high, low))
         splits += 1
 
-    if sum(leaves) != splits + 1:
+    if sum(leaves) + (len(remaining) if remaining is not None else 0) != splits + 1:
         raise RuntimeError("incomplete binary cover")
     return (*leaves, splits)
 
@@ -764,9 +816,11 @@ def check_landed_covers():
     print(f"PASS eta >= 665/50000: cuts={nonzero} {splits=} leaves={sum(counts)}")
 
 
-def check_weighted_cover(limit, numerator, *, reverse=False):
+def check_weighted_cover(limit, numerator, *, reverse=False, lift=False, outer_depth=None,
+                         report=None):
     eta = numerator * (GRID // 50000)
-    collision = numerator == COLLISION_NUMERATOR
+    collision = lift or numerator == COLLISION_NUMERATOR
+    remaining = [] if lift else None
     geometric = collision or numerator == GEOMETRIC_NUMERATOR
     stability = geometric or numerator == STABILITY_NUMERATOR
     orthogonal_error = stability or numerator in (TRANSPORT_NUMERATOR, FINAL_NUMERATOR)
@@ -774,7 +828,8 @@ def check_weighted_cover(limit, numerator, *, reverse=False):
                             weighted_trace=True, combined=numerator != WEIGHTED_TRACE_NUMERATOR,
                             cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
                             orthogonal_error=orthogonal_error, reverse=reverse, stability=stability,
-                            geometric=geometric, collision=collision)
+                            geometric=geometric, collision=collision, lift=lift,
+                            outer_depth=outer_depth, remaining=remaining)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
@@ -811,6 +866,20 @@ def check_weighted_cover(limit, numerator, *, reverse=False):
             (163, 1), (164, 69), (165, 8), (168, 1), (172, 5), (173, 1),
             (180, 2), (195, 9), (197, 3), (203, 21), (204, 3), (205, 25),
         ]
+    if lift:
+        print(f"LIFT eta={excess} grid={GRID} reverse={reverse} outer_depth={outer_depth} "
+              f"splits={splits} excluded={leaves} lift_cuts={counts[LIFT_REASON]} "
+              f"remaining={len(remaining)}")
+        if report is not None:
+            report.write_text(json.dumps({"grid": GRID, "eta": str(excess),
+                                          "cells": sorted(remaining)}, separators=(",", ":"))+"\n")
+        if remaining:
+            if report is None:
+                print(json.dumps(sorted(remaining), separators=(",", ":")))
+        else:
+            print(f"PASS p5 < {19 + excess}")
+        print(histogram)
+        return bool(remaining)
     print(f"PASS p5 < {19 + excess}: eta={excess} grid={GRID} reverse={reverse} "
           f"splits={splits} leaves={leaves}")
     print(histogram)
@@ -822,6 +891,7 @@ def main():
         raise SystemExit("Run with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--lift", action="store_true", help="test a strict bound using the collision lift")
     modes.add_argument("--collision", action="store_true", help="run only the 9503/500 cover")
     modes.add_argument("--geometric", action="store_true", help="run only the 47517/2500 cover")
     modes.add_argument("--stability", action="store_true", help="run only the 19.01 cover")
@@ -833,9 +903,24 @@ def main():
     parser.add_argument("--reverse", action="store_true", help="visit upper outer children first (also inner children in the two transport covers)")
     parser.add_argument("--bits", type=int, choices=(24, 28), default=24)
     parser.add_argument("--limit", type=int, default=500_000, help="outer split limit per cover")
+    parser.add_argument("--excess-units", type=int, help="lift excess in units of 1/50000")
+    parser.add_argument("--outer-depth", type=int, help="lift outer depth cap (default 30)")
+    parser.add_argument("--remaining", type=Path, help="write all unresolved lift cells as JSON")
     args = parser.parse_args()
     if args.limit <= 0:
         parser.error("--limit must be positive")
+    if not args.lift and any(option is not None for option in
+                             (args.excess_units, args.outer_depth, args.remaining)):
+        parser.error("lift options require --lift")
+    if args.lift:
+        numerator = LIFT_NUMERATOR if args.excess_units is None else args.excess_units
+        depth = 30 if args.outer_depth is None else args.outer_depth
+        if not 0 < numerator <= COLLISION_NUMERATOR or not 0 <= depth <= 100:
+            parser.error("lift excess or depth out of range")
+        GRID = 50000 << args.bits
+        GRID2 = GRID**2
+        return check_weighted_cover(args.limit, numerator, reverse=args.reverse, lift=True,
+                                    outer_depth=depth, report=args.remaining)
     if args.collision:
         numerators = (COLLISION_NUMERATOR,)
     elif args.geometric:
@@ -867,4 +952,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
