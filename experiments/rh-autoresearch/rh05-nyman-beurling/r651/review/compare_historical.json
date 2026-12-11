@@ -1,0 +1,115 @@
+{
+  "program_sha256": "1e370de93340094228e064a90a60e79d1fc1e89445308233339cd6fc54f88bf6",
+  "source_sha256": {
+    "historical_bank.py": "3965994746c0f85430d9d025d9a2c3dc779830165d609f193e668375dadb691d",
+    "refined_source.json": "ecd14ce29484ac109cf3b2dc25e6cb0e26f6e574bdc1b2f412b6b3c80415acfe",
+    "fixed_parent_level.json": "215e7866a4d827acb027de1af5532ef2a2ab4e97a829537a8c6cacf69269bc91",
+    "review/independent_historical.py": "517bf3d58c52fc3f9d95010e50418255d512e8968d3d6033e47a66777da1290d",
+    "review/independent_historical.json": "c8bb2236f3025a140a7167228801943f39118b5ea729873b331ba1adfa9fbf58"
+  },
+  "extra_independent_effective_source_radius": "[7.90905825969422278914250861786553435724907398161638974645177126517905628696117161036282690259155353920308033194328415432499955172016739543010142851397604448112228625711183763831561e-295 +/- 4.76e-475]",
+  "lower_endpoint_delta": "[7.90905825969422278914250861786553435724907398161638974645177126517905628696117161036282690259155353920308033194328415432499955172016739543010142851397604448112228625711183763840000e-295 +/- 8.46e-471]",
+  "upper_endpoint_delta": "[7.90905825969422278914250861786553435724907398161638974645177126517905628696117161036282690259155353920308033194328415432499955172016739543010142851397604448112228625711183763832000e-295 +/- 4.42e-472]",
+  "owner_source_recomputed_consumer": {
+    "parent_native_w": "161431/785296",
+    "parent_Z": "19/2",
+    "physical_denominator_digits": 1461,
+    "original_H_denominator_digits": 4096,
+    "level_bounds": [
+      "[-6.67272131761026562905711323743299947592521781869233124766815839318429472661179564614284997231890481334996283293183433008618063902144438222806866201489829623693215262447893596265531e-291 +/- 3.82e-471]",
+      "[-2.54303043155417107909506405262756277315741887295890620416091130813286835572588744212116587329405085934910680891293972758829626430847884287833347917316895091320249199920700448941259e-292 +/- 1.35e-472]"
+    ],
+    "sign": "negative",
+    "parent_endpoint_and_straddle_conditionally_excluded": true,
+    "parent_straddle_log_window_lower": "[2.79821241716275700204200252872243965321496565371612017016183600056831200257692491185172415101066082784767941995192489207496697425953039000667882457645420709480349468943655546619572e+4092 +/- 1.23e+3912]",
+    "negative_log_inverse_upper": "671.421491622924804687500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "native_t_band": [
+      "[0.138703560303943302969535966112975467537655221849047448924021127760262178053512551877071966259882660214474121751473735913511143156393502555251959526562416899940056392514020428113722 +/- 2.60e-181]",
+      "[0.138703560325009118802981305134502668562761577443603771081109588662454463493155895125972168772569350543072819247870903098840379973684860595284190034470908956543724162535796119212387 +/- 4.28e-182]"
+    ],
+    "actual_Z_band": [
+      "[9.50518506230593073664835825944485803768323986781959177902172630799890785265805746353325605492172847278739334023064000276426979362138110352321574990562042626931094135568220827938271 +/- 4.30e-180]",
+      "[9.63786969970147383830667800434785386574059837263716728184718373947358769067538583712815162459629532149090889026983814816101793655226830971150252932768876825561607542244911108622958 +/- 1.28e-180]"
+    ],
+    "largest_analytic_component": [
+      "omitted_new_cutoff_increment",
+      "[8.19251302215049614297052563757547135932599429927360979456361492125847041132768192086763022811602186875636977320783747614764789820672391075675815631735034167721435001288254553486103e-292 +/- 3.41e-472]"
+    ],
+    "largest_two_analytic_components": [
+      [
+        "omitted_new_cutoff_increment",
+        "[8.19251302215049614297052563757547135932599429927360979456361492125847041132768192086763022811602186875636977320783747614764789820672391075675815631735034167721435001288254553486103e-292 +/- 3.41e-472]"
+      ],
+      [
+        "omitted_r641_cutoff_increment",
+        "[2.31789426884100603065136265530298058401351459868373414983624952509424725863857400154210121271351229983130479332562206028780707271970906928373898361132148299270640097669441634179008e-292 +/- 1.63e-472]"
+      ]
+    ],
+    "largest_two_analytic_sum": "[1.05104072909915021736218882928784519433395088979573439443998644463527176699662559224097314408295341685876745665334595364354549709264329800404971399286718246699207509895769618766511e-291 +/- 1.18e-471]",
+    "largest_two_including_finite_sum": "[2.31925130634063385032633991731939029884317869576773688191309145912795619167043221490113634452738412319710921952751133469619347240723309543388403582239571022788569446309971296096096e-291 +/- 2.75e-471]",
+    "inherited_gap_log_lower": "[1.3577417085112828021082974520590032823847734746996550578677243141130933131582780110836834963584899289427231184935500288885800584657128126421525545277514759052008384319817e+4092 +/- 3.87e+3922]",
+    "all_twenty_allowances_retained": true,
+    "both_original_root_equations_retained": true,
+    "literal_N_changed": false,
+    "fixed_T0_changed": false,
+    "original_pair_excluded": false,
+    "physical_realization_verified": false,
+    "Lean_acceptance_claimed": false
+  },
+  "comparison_assertions": {
+    "owner_producer_binding": 1,
+    "owner_consumer_source_binding": 1,
+    "independent_program_binding": 1,
+    "independent_derivation_precedes_comparison": 1,
+    "all_owner_dependency_bindings": 6,
+    "all_owner_physical_supplier_bindings": 5,
+    "same_literal_inherited_source": 1,
+    "same_complete_51_signed_nodes": 1,
+    "same_literal_finite_cutoff_difference": 51,
+    "historical_coordinates_actual_quarter_weight": 51,
+    "independent_nested_jet_and_paired_node_agree": 51,
+    "all_five_signed_blocks_agree": 5,
+    "complete_signed_correction_agrees": 1,
+    "same_twenty_analytic_obligations": 1,
+    "all_twenty_positive_debits_independently_agree": 20,
+    "other_fifteen_debit_strings_byte_exact": 15,
+    "complete_infinite_source_tail_unchanged": 1,
+    "same_saved_finite_carrier_including_actual_radius": 1,
+    "inherited_serialized_finite_uncertainty_preserved": 1,
+    "inherited_reverse_conversion_metadata_kept": 1,
+    "independent_conservative_effective_source_contains_owner": 1,
+    "effective_source_centers_agree_to_saved_precision": 1,
+    "independent_complete_source_serialization_adds_radius": 1,
+    "both_parent_endpoint_deltas_equal_extra_source_radius": 1,
+    "independent_physical_consumer_matches_owner_exact_source": 2,
+    "independent_same_two_root_band_matches_owner_source": 2,
+    "both_complete_consumers_negative": 1,
+    "complete_parent_endpoint_and_strict_straddle_conditionally_excluded": 1,
+    "negative_magnitude_outside_complete_exponential_window": 1,
+    "same_two_roots_both_above_parent": 1,
+    "original_pair_gap_barrier_unchanged": 1,
+    "no_original_pair_or_infinite_realization_or_Lean_claim": 1
+  },
+  "comparison_assertion_total": 230,
+  "independent_consumer_assertions": {
+    "full_original_positive_chart": 1,
+    "literal_parent_full_numerator_denominator": 1,
+    "full_parent_modular_inverse": 1,
+    "both_full_physical_denominator_sizes": 1,
+    "both_parent_displacement_orientations": 58,
+    "both_parent_reciprocal_phases": 58,
+    "unchanged_smooth_floor": 1,
+    "same_original_fixed_T0_window": 2,
+    "full_parent_straddle_window_domain": 1,
+    "signed_parent_outside_complete_straddle_window": 1,
+    "same_two_root_tube_not_a_replaced_center": 1,
+    "strictly_nested_same_root_Z_band": 1,
+    "negative_parent_selects_upper_positive_orientation_Z_branch": 1,
+    "full_physical_same_pair_gap": 119,
+    "literal_original_N_not_chart_gap_cutoff": 119,
+    "literal_N_tail_complete_denominators": 119
+  },
+  "independent_consumer_assertion_total": 485,
+  "total_assertions": 715,
+  "scope": "finite directed comparison; infinite physical realization and Lean acceptance unproved"
+}
