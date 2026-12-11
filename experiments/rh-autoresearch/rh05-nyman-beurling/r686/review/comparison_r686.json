@@ -1,0 +1,57 @@
+{
+  "scope": "bounded independent finite comparison with conservative outer bands",
+  "program_sha256": "00a8b39d152dc45f7c8105523dd03d8270bc0787482bbba19ad8ffabe344f89b",
+  "producer_program_sha256": "8169132a07e1cabbe2e82bf0107faeed2ee34182901d45026a4bbeeb530a9d1e",
+  "independent_program_sha256": "2b513f870b433779a8d7ec6217df8aea166675837924c6685cddbef94f9410d7",
+  "parent_level_bounds": [
+    "[-3.96796653895331081747449417317239528913446482572641239857340615940285266523590756652762857600879612680335524060991491250918035271647452543685488409175161640052253254359196216260192e-294 +/- 1.86e-474]",
+    "[-2.72357058728718983839903444703100928388592218460016886683774194414932688093054105030263096089094849384447968169239922093530864380472500822991992522864491686677479502698318174263844e-296 +/- 4.75e-476]"
+  ],
+  "actual_shift54_return_band": [
+    "[0.0595442130235735900639144765985317278159211996393494354957127291264884638758481067882582514967803676250063271071636904759551503722203722347246849994219072785302998947472380394686701 +/- 5.75e-183]",
+    "[0.922127265196230322187403392584823050295871792555265077073055065588993170635752944899461936562844535882653003419732345054442538305890056190644717574558250561557455135170896514835973 +/- 3.63e-181]"
+  ],
+  "licensed_next_shift55_band": [
+    "[0.0633142076939190903626312261438834836320658416442275517357157473546708286913958075041461916235204759939766118971194515376577373786425402844972735101641616248695211504815006238204930 +/- 4.34e-182]",
+    "[11.8414650200726200029717820632309314598004064683792680015275054767513573707902184081607733394041860962678030708099232522552364813867106144447617423001787899729976680182521738871943 +/- 2.69e-179]"
+  ],
+  "physical_realization_verified": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "sealed_independent_implementation": 1,
+    "current_program_binding": 4,
+    "fixed_dependency_binding": 24,
+    "current_complete_source_binding": 1,
+    "current_acquisition_binding": 1,
+    "independent_input_boundary_recorded": 1,
+    "same_actual_historical_cutoffs": 1,
+    "exact_two_nodes_no_reacquisition": 1,
+    "historical_coordinate_and_current_weight_once": 2,
+    "both_producer_finite_node_evaluators": 2,
+    "independent_actual_signed_sum": 1,
+    "independent_exact_all_prefix_budget": 2,
+    "complete_nonzero_rational_mean": 1,
+    "independent_complete_strict_halfline_tail": 1,
+    "complete_remaining_halfline": 1,
+    "all_twenty_components": 1,
+    "every_positive_allowance_retained": 20,
+    "independent_component_strings_match": 20,
+    "other_nineteen_byte_exact": 19,
+    "all_finite_leaves_and_physical_boundaries_retained": 7,
+    "inherited_finite_radius_preserved": 1,
+    "producer_conservative_outer_serialization_contains_independent": 1,
+    "same_complete_analytic_radius": 1,
+    "same_original_physical_parent": 1,
+    "both_full_original_denominators": 1,
+    "complete_parent_strictly_negative": 2,
+    "conservative_parent_interval_contains_independent": 1,
+    "complete_same_pair_outer_band_preserved": 3,
+    "entire_original_pair_below_parent_independent_of_parent_sign": 1,
+    "both_conditional_parent_tests_agree": 1,
+    "stronger_inherited_gap_barrier_retained": 1,
+    "no_infinite_physical_or_kernel_upgrade": 8
+  },
+  "total_assertions": 133
+}
