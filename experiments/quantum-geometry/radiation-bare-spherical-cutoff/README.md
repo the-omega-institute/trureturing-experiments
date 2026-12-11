@@ -458,3 +458,7 @@ The [compact finite-Hankel remainder](oblique-compact-remainder.md)
 bounds the error on compact affine-label intervals inside the exact
 finite-cutoff domain. The arithmetic replay checks the exponents and
 dependence on the charge-radius product.
+
+The [matched-ratio finite difference](oblique-compact-monotonicity.md)
+quantifies the decrease at fixed preparation and exact common slices
+when the finite-cutoff error is smaller than the limiting difference.
