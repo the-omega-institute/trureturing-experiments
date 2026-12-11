@@ -486,3 +486,17 @@ the ten separately certified exclusions from R129 and parent 118, closing tag
 542 changes the counts from 177,447 excluded and 34,244 residual to 177,448
 excluded and 34,243 residual, with first residual tag `(557, "")`.
 The global inclusive threshold remains open.
+
+### R139 upper Rayleigh bound on tag 557
+
+Use `--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542-plus-tag557`
+with the pinned core and overlay inputs. The checker verifies the entire closed
+leaf using 4,096 closed bands, with directed trace margin in
+`[1262432861,1262432862]/10^12` and quadratic margin in `[95467,95468]/10^12`
+at zero-based band `(0,63)`. See the [tag 557 proof](replay/flat-product-five-by-five-19003/upper-rayleigh-tag557-proof.md).
+
+The portable replay transfers tag `(557, "")` at R115 parent 135 and R116
+address `100100`. It has 177,439 excluded and 34,252 residual leaves out of
+211,691, with first residual tag `(147, "")`. The ledger including the ten
+separately certified exclusions has 177,449 excluded and 34,242 residual leaves,
+with first residual tag `(558, "")`. The global inclusive threshold remains open.
