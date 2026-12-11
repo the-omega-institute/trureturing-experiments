@@ -1,4 +1,4 @@
-"""Replay the deterministic paid-clock policies for the folded charged model."""
+"""Replay the paid-clock policies for the folded charged model."""
 
 from argparse import ArgumentParser
 from fractions import Fraction as Q
@@ -11,6 +11,9 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 UNIT = 10**12
 CAP = 1394
+LEVEL = Q(1, 100)
+LARGER_ALLOWANCE = Q(809539, 13750809539)
+LARGER_TARGET = Q(1242714149, 125000000000)
 EDITS = {103: 1338, 104: 1376, 106: 1364, 111: 1344, 118: 1385}
 R104_GATES = {
     90: 1343, 91: 1365, 92: 1372, 93: 1377, 94: 1343, 95: 1372,
@@ -24,6 +27,53 @@ R104_GATES = {
 }
 
 
+def compile_clock(source, binary):
+    run(["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror",
+         str(HERE / source), "-o", str(binary)], check=True)
+
+
+def report_charge(eta, expected_target, bounds, expected_charged, expected_allowance):
+    conditional_target = (LEVEL - eta) / (1 - eta)
+    assert conditional_target == expected_target
+    size, miss = (eta + (1 - eta) * error for error in bounds)
+    assert (size, miss) == expected_charged
+    assert size < LEVEL and miss < LEVEL
+    worst = max(bounds)
+    allowance = (LEVEL - worst) / (1 - worst)
+    assert allowance == expected_allowance and eta <= allowance
+    print(f"effective_conditional_budget={conditional_target}")
+    print(f"unconditional_size_upper={size}")
+    print(f"unconditional_miss_upper={miss}")
+    print(f"allowance_upper_inclusive={allowance}")
+
+
+def check_budget(private_coin):
+    with TemporaryDirectory(prefix="folded-r106-budget-") as temp:
+        binary = Path(temp) / "charged-budget"
+        compile_clock("folded-singlet-charged-budget.cpp", binary)
+        command = [str(binary)]
+        if private_coin:
+            command.append("--private-terminal")
+        result = run(command, check=True, capture_output=True, text=True)
+
+    assert result.stderr == "", result.stderr
+    grid, core, tail, outcomes, root, miss = map(int, result.stdout.split())
+    if private_coin:
+        assert (grid, core, tail, outcomes, root, miss) == (16500, 1303, 0, 16500, 164, 9901118612)
+        charged_miss = Q(27389983983, 2750161907800)
+    else:
+        assert (grid, core, tail, outcomes, root, miss) == (16500, 1304, 5, 32, 164, 9921067383)
+        charged_miss = Q(109779372413, 11000647631200)
+    assert root == grid * LARGER_TARGET.numerator // LARGER_TARGET.denominator
+    bounds = Q(root, grid), Q(miss, UNIT)
+    print(f"cap={core + tail} core={core} tail_paid={tail} grid={grid} root={root}")
+    print(f"conditional_size_upper={bounds[0]}")
+    print(f"conditional_miss_upper={bounds[1]}")
+    report_charge(LARGER_ALLOWANCE, LARGER_TARGET, bounds,
+                  (Q(412428617, 41252428617), charged_miss),
+                  Q(1, 16336))
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -32,13 +82,21 @@ def main():
     branch = parser.add_mutually_exclusive_group()
     branch.add_argument("--larger-allowance", action="store_true",
                         help="certify the R104 1394-attempt policy")
+    branch.add_argument("--larger-allowance-1309", action="store_true",
+                        help="certify the R106 deterministic 1309-attempt policy")
+    branch.add_argument("--larger-allowance-1303-private", action="store_true",
+                        help="certify the 1303-attempt policy with a private terminal draw")
     branch.add_argument("--larger-allowance-1397", action="store_true",
                         help="replay the original 1397-attempt policy")
     args = parser.parse_args()
 
-    clock = run_path(str(HERE / "folded-singlet-paid-clock.py"))
     first = run_path(str(HERE / "folded-singlet-first-passage.py"))
     first["check_physical_fixtures"]()
+    if args.larger_allowance_1309 or args.larger_allowance_1303_private:
+        check_budget(args.larger_allowance_1303_private)
+        return
+
+    clock = run_path(str(HERE / "folded-singlet-paid-clock.py"))
     generated, _ = first["optimize"](1403, Q(51, 50))
     table = generated[:477]
     assert len(generated) == 1404 and len(table) == 477 and table[0] == 1
@@ -54,10 +112,9 @@ def main():
     base = clock["OVERRIDES_1394"]
     assert {k: base[k] for k in EDITS} == {103: 1298, 104: 1384, 106: 1372, 111: 1340, 118: 1386}
     gates = base | EDITS
-    level = Q(1, 100)
     if args.larger_allowance or args.larger_allowance_1397:
-        eta = Q(809539, 13750809539)
-        expected_target = Q(1242714149, 125000000000)
+        eta = LARGER_ALLOWANCE
+        expected_target = LARGER_TARGET
         assert len(gates) == 19 and 128 not in gates and table[128] == 79
         table[128] = 80
         if args.larger_allowance:
@@ -86,24 +143,14 @@ def main():
 
     with TemporaryDirectory(prefix="folded-r97-clock-") as temp:
         binary = Path(temp) / "paid-clock"
-        command = ["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror",
-                   str(HERE / "folded-singlet-paid-clock.cpp"), "-o", str(binary)]
-        run(command, check=True)
+        compile_clock("folded-singlet-paid-clock.cpp", binary)
         clock["check_clock"](binary, null, signal)
         clock["check_activation_traces"](cap, table, gates)
         allowance = clock["check_policy"](binary, cap, table, gates, null, signal, expected)
 
-    conditional_target = (level - eta) / (1 - eta)
-    assert conditional_target == expected_target
+    assert allowance == expected_allowance
     bounds = tuple(Q(error, UNIT) for error in expected)
-    size, miss = (eta + (1 - eta) * error for error in bounds)
-    assert (size, miss) == expected_charged
-    assert size < level and miss < level
-    assert allowance == expected_allowance and eta <= allowance
-    print(f"effective_conditional_budget={conditional_target}")
-    print(f"unconditional_size_upper={size}")
-    print(f"unconditional_miss_upper={miss}")
-    print(f"allowance_upper_inclusive={allowance}")
+    report_charge(eta, expected_target, bounds, expected_charged, expected_allowance)
 
 
 if __name__ == "__main__":
