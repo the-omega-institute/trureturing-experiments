@@ -415,8 +415,55 @@ def trace_margin_sweep():
                      default=str, sort_keys=True))
 
 
+def aligned_sensitivity_witness():
+    def secant_squared(a, b, x, y):
+        require(0 <= a < 1 and 0 <= b < 1, "strict aligned filters")
+        w1, w2 = vscale(a, QK), vscale(b, QK)
+        plus, minus = (1 + a) * (1 + b), (1 - a) * (1 - b)
+        scale = plus**2 + minus**2
+        kappa, h = (plus**2 - minus**2) / scale, 2 * plus * minus / scale
+        outputs = []
+        for state in (x, y):
+            row, _ = ordered_case(w1, w2, state)
+            px, py, z = state
+            d = 1 + kappa * z
+            require(row["T"] > 0 and row["output"] == (h * px / d, h * py / d, (z + kappa) / d),
+                    "aligned specialization of the normalized Bloch output")
+            outputs.append(row["output"])
+        chord = vadd(x, vscale(-1, y))
+        image_chord = vadd(outputs[0], vscale(-1, outputs[1]))
+        return dot(image_chord, image_chord) / dot(chord, chord)
+
+    a, b = F(1, 4), F(2, 7)
+    A, B = F(1, 2), F(3, 10)
+    x, y = (F(4, 17), F(0), F(-15, 34)), (F(36, 725), F(0), F(-429, 1450))
+    require(dot(x, x) == A**2 and dot(y, y) == B**2, "equal radii for the two comparisons")
+    axial = secant_squared(a, b, (0, 0, -A), (0, 0, -B))
+    off_axis = secant_squared(a, b, x, y)
+    require(off_axis == F(494551893501, 634591513765) > axial == F(225, 361),
+            "tilted inputs beat the southern axial pair")
+
+    moving_radius = []
+    for a, b in ((F(1, 2), F(1, 3)), (F(19, 20), F(19, 20)), (F(199, 200), F(199, 200))):
+        P = (1 - a*a) * (1 - b*b)
+        plus, minus = (1 + a) * (1 + b), (1 - a) * (1 - b)
+        kappa = (plus**2 - minus**2) / (plus**2 + minus**2)
+        require(0 < kappa < 1 and P == plus * minus, "moving mixed-state radius and deficit")
+        secant = 1 / (1 - kappa)
+        require(secant_squared(a, b, (0, 0, -1), (0, 0, -kappa)) == secant**2,
+                "moving-radius secant from the normalized output")
+        require(P**2 * secant == (P**2 + plus**4) / 2 >= F(1, 2),
+                "deficit-product scaling")
+        moving_radius.append(dict(a=a, b=b, P=P, kappa=kappa, secant=secant, scaled=P**2 * secant))
+
+    print(json.dumps(dict(axial_squared=axial, off_axis_squared=off_axis, moving_radius=moving_radius),
+                     default=str, sort_keys=True))
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--trace-margin-sweep"]:
         trace_margin_sweep()
+    elif sys.argv[1:] == ["--aligned-sensitivity-witness"]:
+        aligned_sensitivity_witness()
     else:
         main()
