@@ -28,16 +28,6 @@ jobs:
           path: source
           sparse-checkout: experiments/kneser-embeddings
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: c886d5988f65f7be3e8b49b57a8aaac7ecf44487
-          path: author
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /tools/scripts/agent/openproblem/kneser-embeddings.py
-            /tools/scripts/agent/openproblem/kneser-certificates.py
-          persist-credentials: false
       - name: Compare the embeddings and finite cover with the manuscript command
         working-directory: source/experiments/kneser-embeddings
         run: |
@@ -46,7 +36,7 @@ jobs:
           cargo build --release --locked
           python3 -m venv "$RUNNER_TEMP/author-env"
           "$RUNNER_TEMP/author-env/bin/pip" install --disable-pip-version-check "python-sat==1.9.dev27"
-          "$RUNNER_TEMP/author-env/bin/python" -I -B "$GITHUB_WORKSPACE/author/tools/scripts/agent/openproblem/kneser-embeddings.py" > "$RUNNER_TEMP/author.stdout"
+          "$RUNNER_TEMP/author-env/bin/python" -I -B "author/kneser-embeddings.py" > "$RUNNER_TEMP/author.stdout"
           target/release/trureturing-kneser-embeddings > "$RUNNER_TEMP/actual.stdout"
           cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/actual.stdout"
       - name: Prove triple intersection at every vertex
