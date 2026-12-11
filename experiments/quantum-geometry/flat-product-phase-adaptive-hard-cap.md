@@ -3296,3 +3296,48 @@ The 52.384866 ppm endpoint is a sufficient exclusion bound obtained
 by transferring the reference risk. The sharp transition remains
 open. The analytic endgame and rounding bounds are premises of
 the replay.
+
+### The current 279-to-280 query interval
+
+Use the fixed-fixture full-history conditional joint total-variation
+model from the preceding results. The least paid hard cap is 279 on
+\([0,49.23797566]\) ppm and 280 on \([52.36909833526,104.49]\) ppm.
+The cap in the open interval between them remains undetermined.
+
+For the upper endpoint of the 279 interval, the fixed policy uses the
+time-and-score action table and a randomized terminal vote on the
+clipped absolute phase margin. The native integer Bellman anchor
+propagates all 279 layers at raw radius \(54132256/2^{40}\), giving a
+worst-fixture error no larger than \(54975535127/2^{40}\).
+The affine row extension admits a common decoder from independent
+ternary draws with source rows \((m-t,m+t,1-2m)\) at \(m=6/125\).
+The error is a linear functional of the corresponding count test.
+The split residual envelope uses the nominal lower error and the
+native anchor upper error as constraints, and sums the remaining
+positive residual exactly. It gives a worst-law error upper bound
+\(4999999999993514516/10^{20}<1/20\) at 49.23797566 ppm.
+At the next grid point the enlarged ternary-source test class contains
+a counterexample to that envelope. The physical optimum there is open.
+The nominal full-record lower bound for 278 supplies minimality.
+
+The converse uses the authenticated 52.4 ppm anchor as the reference
+law. A common decoder simulates each affine-retracted joint row,
+including its next private state. The ternary donor mass is \(14/125\)
+in the prefix and \(6/125\) for the last two queries. The exact
+likelihood-ratio comparison includes the threshold tie and randomization
+of the tests. The construction also admits a small root mixture that
+reports a fraction of the active labels as neutral. Its exact
+full-joint coupling allowance is below \(1/(5\cdot 10^{17})\).
+The strict reference risk margin still excludes 279 queries at
+52.36909833526 ppm, including randomized controllers. The accepted
+280-query policy supplies the other side of the cap bound through
+104.49 ppm.
+
+Run the following from the experiment repository root. The optional
+native switch verifies the upper-bound anchor by recompiling and
+replaying the 279-layer propagation.
+
+```sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r128-split-residual.py
+python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r127-converse.py
+```
