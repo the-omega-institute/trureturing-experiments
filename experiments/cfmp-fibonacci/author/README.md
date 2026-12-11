@@ -1,0 +1,15 @@
+# CFMP manuscript programs
+
+Run each command from this directory with the Python 3 standard library and assertions enabled. Each program prints its finite checks as JSON. The Fibonacci check is also implemented by the [Rust experiment](../README.md).
+
+| Command | Manuscript or original results |
+| --- | --- |
+| `python3 cfmp_exposed_corner_check.py` | [Mixed Matching L1039](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_MIXED_MATCHING.md#L1039) |
+| `python3 cfmp_fibonacci_ramification_check.py` | [Cfmp2026Fibonacciobstruction L90](https://github.com/the-omega-institute/trureturing/blob/b799ae32e6817a039cd7f1a3a9fc73199e74837f/Library/Geometry/cfmp2026fibonacciobstruction.md#L90) · [Observation Dynamics L632](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_OBSERVATION_DYNAMICS.md#L632) |
+| `python3 cfmp_group_character_check.py` | [Group Transport L293](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_GROUP_TRANSPORT.md#L293) |
+| `python3 cfmp_incidence_group_check.py` | [Observation Dynamics L340](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_OBSERVATION_DYNAMICS.md#L340) |
+| `python3 cfmp_intrinsic_protection_check.py` | [Two Reservoirs L1091](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_TWO_RESERVOIRS.md#L1091) |
+| `python3 cfmp_matching_reservoir_check.py` | [Mixed Matching L1298](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_MIXED_MATCHING.md#L1298) |
+| `python3 cfmp_mixed_matching_check.py` | [Mixed Matching L248](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_MIXED_MATCHING.md#L248) · [Mixed Matching L578](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_MIXED_MATCHING.md#L578) |
+| `python3 cfmp_paired_transport_check.py` | [Two Reservoirs L579](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_TWO_RESERVOIRS.md#L579) |
+| `python3 cfmp_triangle_seed_check.py` | [Two Reservoirs L754](https://github.com/the-omega-institute/trureturing-source-theories/blob/013b719c03379627d4afb6152c666f40ed6ed67f/docs/develop/theory/CFMP_GEOMETRIC_REALIZATION_TWO_RESERVOIRS.md#L754) |

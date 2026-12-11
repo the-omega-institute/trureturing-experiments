@@ -5,3 +5,5 @@ Run `trureturing-figure-eight-f9` to check the eight rows for the witness $t=i$,
 The three coordinate operations used in the determinant calculation are checked in Verus against arithmetic modulo three. Native tests exercise the complete matrix, a damaged input, and operations on all nine field elements. CI compares the command's output with the accompanying author program.
 
 [Original certificate and manuscript](https://github.com/the-omega-institute/trureturing/pull/11517)
+
+The [original finite-field programs](author/README.md) reproduce the figure-eight and bouquet certificates.

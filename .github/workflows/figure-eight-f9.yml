@@ -28,21 +28,13 @@ jobs:
           path: source
           sparse-checkout: experiments/figure-eight-f9
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: b30eccf50c9ccd359742fb2375deeffd432256a1
-          path: author
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py
-          persist-credentials: false
       - name: Compare the F9 matrix certificate with its author
         working-directory: source/experiments/figure-eight-f9
         run: |
           cargo fmt --check
           cargo test --release --locked
           cargo build --release --locked
-          python3 -I -B "$GITHUB_WORKSPACE/author/tools/scripts/agent/rt/verify_fig8_f9_exact_rt.py" > "$RUNNER_TEMP/author.stdout"
+          python3 -I -B "author/verify_fig8_f9_exact_rt.py" > "$RUNNER_TEMP/author.stdout"
           target/release/trureturing-figure-eight-f9 > "$RUNNER_TEMP/actual.stdout"
           cmp "$RUNNER_TEMP/author.stdout" "$RUNNER_TEMP/actual.stdout"
       - name: Verify the field coordinate operations used by each minor
