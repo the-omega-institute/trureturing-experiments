@@ -3,7 +3,7 @@
 All modes use the exact terminal tables. The R125 check also uses the
 replayed R124 catalogue and directed unprojected support output. Run with assertions.
 The prefix transition generator and the lower-support kernel are separate.
-For the R213 cut, append the R137 dispatch certificate and native support capture.
+For the first-five repair cuts, append the R137 dispatch certificate and native support capture.
 """
 from bisect import bisect_right
 from fractions import Fraction
@@ -511,50 +511,71 @@ def check_r137(certificate_path):
         "paid_cap_bracket": [1293, 1294],
     }
 
-def check_first_five_repair(r137, support_capture):
-    """Combine registered continuation support with the four fixed R137 branches."""
+def read_repair_support(support_capture):
     with support_capture.open("rb") as stream:
         horizon = [line for line in stream if line.startswith(b"1292 ") and len(line.split()) == 3]
     assert sha256(b"".join(horizon)).hexdigest() == (
         "9ad0718dd264b2502974a830b3f17f57bd2581a81acb746d6800c31d3d665d0f"
     ), "expected the R130 horizon-1292 support row"
-    cells = {index: cell for _, index, cell in (map(int, line.split()) for line in horizon)}
+    return {index: cell for _, index, cell in (map(int, line.split()) for line in horizon)}
 
-    weight, step = Fraction(51, 50), Fraction(1001, 1000)
-    null = [Fraction(61 * n1 + 99 * n5, 160 * den)
-            for n1, n5 in zip(nulls[1], nulls[5], strict=True)]
+
+def check_first_five_repair(r137, cells, *, interpolate):
+    """Combine registered continuation support with the four fixed R137 branches."""
+    if interpolate:
+        u, v = Fraction(387867, 10**6), Fraction(632699, 10**6)
+        indices = (-348, 500, -11, 11, 11)
+        size_key, miss_key = "size_lower_numerator", "miss_lower_numerator"
+    else:
+        u, v = Fraction(51, 50) * Fraction(61, 160), Fraction(51, 50) * Fraction(99, 160)
+        indices = (-350, 498, -13, 13, 13)
+        size_key, miss_key = "size_N1_numerator", "miss_S0_numerator"
+    weight = u + v
+    weighted_null = [(u * n1 + v * n5) / den
+                     for n1, n5 in zip(nulls[1], nulls[5], strict=True)]
     signal = [Fraction(numerator, den) for numerator in signal_attained[0]]
+    step = Fraction(1001, 1000)
     free = []
-    for slot, index in enumerate((-350, 498, -13, 13, 13)):
-        slope = weight * null[slot] / signal[slot]
-        lattice_weight = Fraction(1023, 1000) * step**index
-        assert lattice_weight <= slope < lattice_weight * step
-        lower = signal[slot] * Fraction(cells[index], u48)
-        free.append((slot, index, cells[index], lower))
+    free_lower = 0
+    for slot, index in enumerate(indices):
+        slope = weighted_null[slot] / signal[slot]
+        left = Fraction(1023, 1000) * step**index
+        right = left * step
+        assert left <= slope < right
+        cell = cells[index]
+        branch = {"slot": slot, "lattice_index": index}
+        if interpolate:
+            theta = (slope - left) / (right - left)
+            branch.update(left_cell=cell, right_cell=cells[index + 1])
+            chord = (1 - theta) * cell + theta * cells[index + 1]
+            cell = chord.numerator // chord.denominator
+        lower = signal[slot] * Fraction(cell, u48)
+        free_lower += lower
+        free.append(dict(branch, cell=cell, weighted_good_lower=str(lower)))
 
     leaves = {index: (al, bl) for index, al, _, bl, _ in r137["leaf_bounds"]}
     child_scale = r137["scales"][1]
     fixed = []
+    fixed_lower = 0
     for slot in range(5, 9):
-        sizes, misses = zip(*(leaves[index] for index in r137["dispatch"][slot]), strict=True)
-        al = dots((nulls[1],), sizes)[0]
-        bl = dots((signal_attained[0],), misses)[0]
-        lower = (weight * null[slot] * al + signal[slot] * bl) / child_scale
-        fixed.append((slot, al, bl, lower))
+        if interpolate:
+            # check_r137 has verified both attained row maxima on the ordered leaves.
+            al, _, bl, _ = r137["child_bounds"][slot]
+        else:
+            sizes, misses = zip(*(leaves[index] for index in r137["dispatch"][slot]), strict=True)
+            al = dots((nulls[1],), sizes)[0]
+            bl = dots((signal_attained[0],), misses)[0]
+        lower = (weighted_null[slot] * al + signal[slot] * bl) / child_scale
+        fixed_lower += lower
+        fixed.append({"slot": slot, size_key: al, miss_key: bl, "weighted_good_lower": str(lower)})
 
-    free_lower = sum(lower for _, _, _, lower in free)
-    fixed_lower = sum(lower for _, _, _, lower in fixed)
     cap = (1 + weight) * g
     excess = free_lower + fixed_lower - cap
     assert excess > 0
     miss_floor = charge(g + excess)
     return {
-        "free_branches": [{"slot": slot, "lattice_index": index, "cell": cell,
-                           "weighted_good_lower": str(lower)}
-                          for slot, index, cell, lower in free],
-        "fixed_branches": [{"slot": slot, "size_N1_numerator": al, "miss_S0_numerator": bl,
-                            "weighted_good_lower": str(lower)}
-                           for slot, al, bl, lower in fixed],
+        "free_branches": free,
+        "fixed_branches": fixed,
         "fixed_branch_risk_denominator": child_scale,
         "weighted_good_free_lower": str(free_lower),
         "weighted_good_fixed_lower": str(fixed_lower),
@@ -573,7 +594,13 @@ if len(argv) >= 6:
         ), "expected the original R137 size_budget certificate"
     output["R137_size_budget"] = check_r137(certificate)
     if len(argv) == 7:
-        output["R213_first_five_repair"] = check_first_five_repair(
-            output["R137_size_budget"], Path(argv[6])
+        cells = read_repair_support(Path(argv[6]))
+        r137 = output["R137_size_budget"]
+        baseline = check_first_five_repair(r137, cells, interpolate=False)
+        improved = check_first_five_repair(r137, cells, interpolate=True)
+        assert Fraction(improved["charged_miss_lower_at_size_cap"]) > Fraction(
+            baseline["charged_miss_lower_at_size_cap"]
         )
+        output["R213_first_five_repair"] = baseline
+        output["R217_first_five_repair"] = improved
 print(json.dumps(output, indent=2, allow_nan=False))
