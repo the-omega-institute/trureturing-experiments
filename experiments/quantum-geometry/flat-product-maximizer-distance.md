@@ -240,6 +240,103 @@ and $457/1000$, a factor of $457/22$, with respective gap coefficients
 $1/2$ and $1/4$. Since $h_t<11/125$, the perturbed ratio exceeds
 $57125/968$, which is greater than $125/44+t/100$ at this $t$.
 
+## Reconstruction on the fixed family
+
+For the proper product conjugates of $G_{t,s}$ on the stated triangle,
+write $q=\lambda_2(G)$ in descending order counting multiplicity and
+$p=\operatorname{tr}(G^2)$. The smaller plane eigenvalue is at most 1
+by the Rayleigh test at $e_5\otimes e_5$. The $D=+2$ block gives
+$q=4-4t/25-2s>3$ with multiplicity three, and the other scalar
+eigenvalues are at most 2.
+
+The leading block gives $t^2-(44-6h)t+25h(5-h)=0$. Since $0<h<1$
+and $t<1/2$, we have $44-6h-2t>0$, so
+$$
+ t=\frac{44-6h-\sqrt{(44-6h)^2-100h(5-h)}}2,\qquad
+ s=\frac{4-4t/25-q}{2}.
+$$
+In terms of $h$ and $q$, the attained squared distance is
+$$
+ d(G)^2=\frac{196}{625}t^2+6(4-q-2t/25)^2 .
+$$
+The disjoint supports of $A,C,D$ also give
+$$
+ p=65-\frac{176}{25}t+\frac{196}{625}t^2+24(1-t/25-s)^2.
+$$
+At fixed $h$, the positive sign of $1-t/25-s$ gives
+$$
+ s=1-\frac{t}{25}-\sqrt{\frac{p-65+(176/25)t-(196/625)t^2}{24}}.
+$$
+At fixed $q$, substitution gives
+$$
+ p(t;q)=65+6(q-2)^2+\frac{24(q-2)-176}{25}t+\frac{220}{625}t^2.
+$$
+Its derivative is bounded above by $-128/25+220/625<0$ since
+$q\le4$ and $t<1/2$. Thus any pair among $h,q,p$ recovers $t,s$
+and the attained distance on this family. The pair also determines
+the proper product conjugacy class since all three measurements are
+conjugation invariants and each input in the family is a conjugate
+of the recovered $G_{t,s}$. Conjugating by a proper product rotation
+carries the unique nearest matrix $S$ to the corresponding nearest
+matrix for the rotated input.
+
+## Equal measurements with different attained distances
+
+Let $E_{ij}$ have entries $+1$ at $(ii,jj),(jj,ii)$ and $-1$ at
+$(ij,ji),(ji,ij)$, with all other entries zero. Take
+$$
+ H=I+bD+\sum_{i<j}w_{ij}E_{ij},\qquad c=24/25.
+$$
+Put $w_{i5}=c$ and use the common weight $c+\delta_r$ on each pair
+of opposite edges $(12,34),(13,24),(14,23)$, respectively. Both offset
+triples below sum to zero. The $E_{ij}$ and $D$ are symmetric and odd
+under partial transpose, so $H$ is symmetric and product-flat.
+
+| Matrix | $(\delta_1,\delta_2,\delta_3)$ | $b$ | Smallest eigenvalue | Attained raw $d^2$ |
+| --- | --- | ---: | ---: | ---: |
+| $H_1$ | $(1/100,-1/200,-1/200)$ | $38803/40000$ | $297/20000$ | $17338427/200000000$ |
+| $H_2$ | $(101/10000,139/20000,-341/20000)$ | $38801/40000$ | $29/10000$ | $17818427/200000000$ |
+
+In each case $h=4/25$, $q=78203/20000$, and $p=16890058427/200000000$.
+The simple second eigenvalue places both matrices outside the fixed
+family. Each of $(h,q)$ and $(h,p)$ occurs separately in the family.
+The common defect fixes $t\in(227/500,91/200)$, and the family values
+of $q$ and $p$ each cross the recorded values as $s$ rises from $0$
+to $1/50$ within the parameter triangle.
+
+The joint eigenbasis with $S$ starts with $\Omega$ of $H$ eigenvalue
+$1+4c$. The next three vectors are the $D=+2$ skew combinations on the
+opposite edge pairs with values $1+c+\delta_r+2b$. The next four
+are skew pairs involving index 5 with value $1+c$. The remaining values are $1-c$,
+$1-c+2\delta_r$ on the three diagonal differences, $1-w_{ij}$ on
+the ten symmetric off-diagonal pairs, and $1+c+\delta_r-2b$ on
+the three $D=-2$ skew combinations. The replay verifies the basis
+against the matrix entries, exact positivity, and strict gaps after
+ranks $1,4,8$.
+
+For every orbit matrix $T$, let $\Pi_k(T)$ project onto its first $k$
+eigenvectors for $k=1,4,8$. Then $T=\Pi_1(T)+2\Pi_4(T)+2\Pi_8(T)$.
+In an ordered $H$ eigenbasis the diagonal entries of $\Pi_k(T)$ are
+in $[0,1]$ and sum to $k$, so $\operatorname{tr}(H\Pi_k(T))$ is
+bounded above by the sum of the first $k$ eigenvalues of $H$.
+The joint basis and rank gaps make all three bounds equalities at
+$T=S$, attained by $P=Q=I_5$. This argument bounds every ambient
+orthogonal conjugate of $S$, so it applies in particular to the
+proper product orbit. The result in raw units is
+$$
+ d(H)^2=p+89-2\langle H,S\rangle_F,\qquad
+ \langle H,S\rangle_F=25+40c+24b .
+$$
+The squared distances differ by $48(b_1-b_2)=3/1250$. Thus even the
+triple $(h,q,p)$ fails to determine the distance or the proper product
+conjugacy class on the full real positive definite product-flat set.
+
+The displayed eigenbasis uses $\varepsilon_{1234}=1$. Choosing
+$J=\operatorname{diag}(-1,1,1,1,-1)\in SO(5)$ in both factors
+preserves $I,A,C$ and sends $D$ to $-D$. Conjugating both the input
+and target by $J\otimes J$ therefore gives the same result in the
+opposite four-form convention.
+
 ## Exact replay
 
 Run from the repository root.
@@ -255,3 +352,6 @@ intervals. The argument above proves attainment, global optimality of
 the coefficient, and exact nearestness along the full family. The replay
 also checks the alternating-form projector identities, triangle vertex
 bounds, common leading block, and exact fixed-defect comparison.
+It checks the family reconstruction formulas at the fixed-defect
+examples, the two weighted-edge spectra and overlap certificates,
+and the separate family compatibility brackets.
