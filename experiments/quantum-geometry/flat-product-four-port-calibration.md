@@ -2094,9 +2094,9 @@ exact purity.
 In the same real fixed-mask PPT model at purity at least \(49/625\),
 the attained projective half-width satisfies
 \[
- \frac1{10435}<m_*\le w_T<\frac{354253082797682395182417}{10^{26}},
+ \frac1{10435}<m_*\le w_c<\frac{354253082797682393226864981551}{10^{32}},
 \]
-where \(w_T\) is the tangent fixture below. The strict lower endpoint
+where \(w_c\) is the R110 witness below. The strict lower endpoint
 improves by \(47/109379670\). The excluded normalized POVM half-widths
 are \(1/166960\) and \(1/333920\) about \(1/400\).
 
@@ -2354,6 +2354,36 @@ The width \(w_T=w(A_T)\) satisfies
 Thus \(m_*\le w_T\). The wide normalized POVM cap is
 \(354253082797682395182417/(16\cdot10^{26})\), and the narrow cap is half
 that value.
+
+### R110 rational PPT upper witness
+
+Derive the witness from the R107 fixture \(A_T\). Set
+\(E=(A_T+A_T^\Gamma)/2\), \(O=(A_T-A_T^\Gamma)/2\),
+\(e=\|E\|_F^2\), and \(o=\|O\|_F^2\). For \(t=119036/10^{24}\)
+and \(q=eo\,t^2\), form
+\[
+ Y=\frac{1-q-2ot}{1+q}E+\frac{1-q+2et}{1+q}O .
+\]
+Let \(U\) be the identity off Alice's \((0,1)\) plane, with block
+\(\bigl(\begin{smallmatrix}1-r^2&2r\\-2r&1-r^2\end{smallmatrix}\bigr)/(1+r^2)\)
+there for \(r=2/10^{22}\), tensored with Bob's identity. Use
+\(A_c=UYU^\mathsf{T}\) and \(\rho_c=(I+A_c)/25\). The exact replay checks
+trace one and purity \(49/625\). It also certifies both raw pencils
+\(I+A_c\) and \(I+A_c^\Gamma\) strictly above \(I/10^{24}\) by shifted
+Schur checks on the \(10^{30}\) grid with the same rounding allowance.
+
+The replay evaluates the same 48 wide and 352 narrow ports in the fixed
+basis and checks the POVM normalization. The unique binding port is
+narrow, with Alice pair \((3,4)\), Bob pair \((0,1)\), and signs
+\((-1,+1)\). Its projector probability is \(1/25+w_c/2\). In projective
+half-width units,
+\[
+ \frac{354253082797682393226864981550}{10^{32}}< w_c <
+ \frac{354253082797682393226864981551}{10^{32}},\qquad
+ \frac{1955551910720}{10^{32}}<w_T-w_c<\frac{1955551910721}{10^{32}} .
+\]
+Divide the projective cap by \(16\) for the wide POVM cap and by \(32\)
+for the narrow POVM cap. The global optimum remains open.
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
