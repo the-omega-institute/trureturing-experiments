@@ -637,3 +637,24 @@ The sequential partition has 177,818 excluded leaves and 33,873 remaining
 closed leaves. Its first surviving ordered tag is 562 with the empty
 suffix, and tag 902 remains in the partition. The global inclusive
 threshold remains open.
+
+## Closed tag 902 after tag 903 and the six closed parent 143 cells
+
+Use the mode
+`--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902`
+with the same pinned input bundles and scratch options. The standalone
+mode `--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag902`
+transfers tag 902 directly after tag 34466.
+
+The [tag 902 proof](replay/flat-product-five-by-five-19003/physical-tag902-proof.md)
+uses the exact R101 floor on the ordered leading-five spectrum of the
+same real product-capped PSD Gram matrix at the inclusive score
+\(19003/1000\). It verifies 64 closed rational bands against the actual
+spectral ceiling. The exclusion covers the entire closed tag 902 cell,
+including \(r=6125/32768\), its common face with tag 903. The replay
+rejects positive-volume overlap and transfers the whole tag 902 leaf
+once, preserving the endpoint cover and the order of surviving tags.
+
+The sequential partition has 177,819 excluded leaves and 33,872
+remaining closed leaves, starting at tag 562 with the empty suffix.
+The global inclusive threshold remains open.
