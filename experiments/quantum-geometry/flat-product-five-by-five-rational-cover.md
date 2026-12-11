@@ -3,7 +3,8 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<47517/2500=19.0068\) over arbitrary original Gram rank. The feasible set is closed
+attained maximum \(19\le M<9503/500=19.006\) over arbitrary original
+Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
@@ -1543,6 +1544,135 @@ integer leaf coordinates and rule codes is
 The closed cells exclude equality at the challenged endpoint, giving
 \(M<47517/2500\) at cap one and \(M<47517/62500\) at cap \(1/25\).
 The sharp value and feasibility above 19 remain open.
+
+## Collision cover at 19.006
+
+### Sharper fourth-eigenvalue obstruction
+
+The R101 collision-band argument gives the following implication on
+the full real contractive pencil:
+\[
+ \lambda_4\ge7957/2000 \quad\Longrightarrow\quad
+ \lambda_5\le5128/1721<3.
+\]
+Use the odd determinant and odd wedge in the preceding obstruction
+with \(d_0=43/2000\), \(\|I-D\|\le .011\), \(\|S\|\le .158\) on
+the circle and \(z=3/10\). The upper bound on \(T_0\) is
+\((1+\beta)I\) with \(\beta=d_0/z+z/4+2(.011)=253/1500\).
+At the wedge zero, \(1-d_0-4(.158)^2-2\beta\ge(.735)^2\).
+The coefficient Gram minor then gives
+\(\|S\|\le .131\) and \(\|I-U^TU\|\le .636\), using
+\(\sigma_{\min}(U)\ge .735-\|S\|\).
+Starting from \(B=L=.636,\ H=.131\), the same strict Schur test
+gives the following updates, now using .011 in the bound on
+\(\|S\|\).
+
+| \(z\) | \(h\) | New \(H\) |
+|---:|---:|---:|
+| .450 | .302 | .095 |
+| .450 | .280 | .092 |
+| .450 | .249 | .088 |
+| .500 | .213 | .083 |
+| .550 | .179 | .077 |
+| .650 | .153 | .073 |
+| .700 | .137 | .070 |
+| .750 | .128 | .068 |
+| .750 | .123 | .067 |
+| .750 | .120 | .067 |
+| .750 | .119 | .066 |
+
+In particular \(\operatorname{tr}(I-U^TU)\le .2595\), from
+\(\|A(q)\|_F^2\ge4-d_0\) and the two border bounds. Write
+\(K=JQ\) with \(J\) skew orthogonal and \(Q\) positive, commuting
+with \(J\). The identity used for \(T_0\) gives
+\(Q^2\succeq (1-.2595-(.066)^2)I\), so \(Q\succeq .856I\).
+Also \(D\succeq .989I\).
+
+As before, choose a unit direction orthogonal to the two references
+whose retained block \(T=S_T+K_T\) has skew part commuting with \(J\).
+Then \(P_T=J^TK_T\) is symmetric and
+\(\|P_T\|_F=\|K_T\|_F\). At a fixed retained unit vector \(v\), average
+each mixed Gram entry with its counterpart for the transposed pencil.
+The resulting symmetric matrices are
+\[
+ N_D=\operatorname{sym}(D S_T),\qquad
+ N_U=\operatorname{sym}(S S_T+Q P_T).
+\]
+In an eigenbasis of \(D\) or \(Q\) the corresponding symmetrized
+product scales each entry of a symmetric matrix by the mean of two
+eigenvalues. With \(a=\|S_T\|_F\) and \(b_T=\|P_T\|_F\),
+\[
+ \|N_D\|_F\ge .989a,\qquad
+ \|N_U\|_F\ge\max(0,.856b_T-.066a).
+\]
+For \(\mu=18/25\), the sum of the squared lower bounds is at least
+\(\mu(a^2+b_T^2)\). In the nonnegative branch the relevant two-by-two
+form has diagonals \((.989)^2+(.066)^2-\mu,\ (.856)^2-\mu\) and
+off-diagonal \(-(.066)(.856)\), with positive diagonals and determinant.
+In the other branch use
+\((.989)^2\ge\mu(1+(.066/.856)^2)\).
+
+For \(G=D,U\) the Gram deficit on the compressed pencil bounds the
+square of the right mixed entry by the product of the right
+diagonal deficits. The left counterpart uses the transposed pencil.
+Average before squaring, using convexity. The same twelve-vector
+fourth moment gives
+\[
+ 2\|N_G\|_F^2\le (6-\|T\|_F^2)\operatorname{tr}(I-G^TG).
+\]
+In fact, the right product has fourth-moment numerator
+\((6-\|T\|_F^2)\operatorname{tr}(I-G^TG)
+ -2\operatorname{tr}((I-G^TG)T^TT)\).
+The subtracted trace is nonnegative because its factors are PSD.
+The left bound has the same trace and norm coefficients, and the
+squared mean also contributes the nonnegative term
+\((\operatorname{tr}N_G)^2\).
+Thus, with \(L_{\rm tr}=d_0+.2595=281/1000\),
+\[
+ \|T\|_F^2\le \frac{6L_{\rm tr}}{2\mu+L_{\rm tr}}=\frac{1686}{1721}.
+\]
+Adding the unit upper bound on each deleted border gives the claimed
+bound on \(\lambda_5\).
+
+### Directed cuts and replay
+
+In the super-19 branch \(x=\lambda_5-3>0\), so the obstruction
+forces \(\lambda_4<7957/2000\). The ordered covariance then gives
+\[
+ \min(s-\Delta,2t-r)\ge x>\eta+3s^2+43/2000.
+\]
+The strict inequality holds throughout the super-19 reduction. In
+particular it excludes the closed collision band
+\(9/125\le s\le73/1000,\ 1/25\le2t-r\le21/500,\ \eta\ge1/200\),
+where the lower bound exceeds the upper bound by at least \(13/250000\).
+
+Use \(43/2000\) in the outer and loss-interval direct cuts and in
+\(L_*=\max(\eta_*+4e_{\rm lo},\eta_*+3e_{\rm lo}+43/2000)\) for
+the skew-loss cuts. The direct cuts compare a closed-interval maximum
+against the strict lower bound, so equality excludes. The skew-loss
+cuts use the weak outward floor \(x\ge L_*\). The same projection
+quotient decreases in \(x,\eta,e\) on its stated domain. In each
+certified skew-loss cell the two closed ratio bins meet at \(1/2\),
+with \(\Delta=0\) included by the zero-ratio convention.
+
+The excess threshold \(3/500\) is exactly 5,033,164,800 grid units
+at \(N=50000\cdot2^{24}\). The outer root and the inner depth caps
+are those of the geometric cover. Both traversals use closed
+children with a common midpoint.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --collision --bits 24 --limit 80000
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --collision --reverse --bits 24 --limit 80000
+~~~
+
+Both runs close all 28,243 leaves after 28,242 splits, with maximum
+outer depth 27. The SHA-256 of the compact JSON array of sorted
+integer leaf coordinates and rule codes is
+a4bcdc76b7397c1d02530630758078d47497616c7ae9894499edd915603ff937.
+This excludes equality at \(9503/500\). Attainment and scaling give
+\(19\le M<9503/500\) at cap one and \(19/25\le M<9503/12500\)
+at cap \(1/25\). The previous \(47517/2500\) endpoint improves
+by \(1/1250\) at cap one.
 
 ## Earlier exact covers
 
