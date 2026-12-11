@@ -233,6 +233,16 @@ def main():
     mode.add_argument("--full-parents", action="store_true", help="add R124/R125 and the exact R129 full parents")
     mode.add_argument("--principal-angle-family", action="store_true",
                       help="replay the full parents, R126–R128, row 901, and parent 1014")
+    mode.add_argument("--upper-frobenius-parent121", action="store_true",
+                      help="add the certified upper Frobenius compression on parent 121")
+    mode.add_argument("--boundary-plus-parent121", action="store_true",
+                      help="add parent 121 and the exact boundary leaf 8390")
+    mode.add_argument("--boundary-plus-parent121-plus-parent124", action="store_true",
+                      help="add parent 124 to the boundary and parent 121 replay")
+    mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127", action="store_true",
+                      help="add certified parent 127 after the parent 124 replay")
+    mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129",
+                      action="store_true", help="add certified parent 129 after the parent 127 replay")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -250,7 +260,13 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    if (args.balanced or args.full_parents or args.principal_angle_family) and args.overlay_inputs is None:
+    parent129 = args.boundary_plus_parent121_plus_parent124_plus_parent127_plus_parent129
+    parent127 = args.boundary_plus_parent121_plus_parent124_plus_parent127 or parent129
+    parent124 = args.boundary_plus_parent121_plus_parent124 or parent127
+    boundary = args.boundary_plus_parent121 or parent124
+    upper_frobenius = args.upper_frobenius_parent121 or boundary
+    principal_angle = args.principal_angle_family or upper_frobenius
+    if (args.balanced or args.full_parents or principal_angle) and args.overlay_inputs is None:
         parser.error("the selected extension requires --overlay-inputs")
 
     combined = None
@@ -293,8 +309,11 @@ def main():
         def finalize(report, excluded, opened, residual):
             return combined(args.inputs, args.overlay_inputs, work, args.workers,
                             report, excluded, opened, residual, balanced=args.balanced,
-                            full_parents=args.full_parents or args.principal_angle_family,
-                            principal_angle_family=args.principal_angle_family)
+                            full_parents=args.full_parents or principal_angle,
+                            principal_angle_family=principal_angle,
+                            upper_frobenius_parent121=upper_frobenius,
+                            boundary_neighbor=boundary, upper_frobenius_parent124=parent124,
+                            upper_frobenius_parent127=parent127, upper_covariance_parent129=parent129)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

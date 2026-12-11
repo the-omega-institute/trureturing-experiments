@@ -74,7 +74,13 @@ def partition_summary(base, excluded, opened, tagged_hash):
 
 
 def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, residual, *,
-                    balanced=False, full_parents=False, principal_angle_family=False):
+                    balanced=False, full_parents=False, principal_angle_family=False,
+                    upper_frobenius_parent121=False, boundary_neighbor=False,
+                    upper_frobenius_parent124=False, upper_frobenius_parent127=False,
+                    upper_covariance_parent129=False):
+    assert not upper_covariance_parent129 or upper_frobenius_parent127
+    assert not upper_frobenius_parent127 or upper_frobenius_parent124
+    assert not upper_frobenius_parent124 or (upper_frobenius_parent121 and boundary_neighbor)
     reduced = inputs / "reduced"
     directory = work / "reduced"
     directory.mkdir()
@@ -163,5 +169,20 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                                                        BASE, partition_summary)
     if principal_angle_family:
         extend = runpy.run_path(str(HERE / "principal-angle.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if upper_frobenius_parent121:
+        extend = runpy.run_path(str(HERE / "upper-frobenius.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if boundary_neighbor:
+        extend = runpy.run_path(str(HERE / "boundary-neighbor.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if upper_frobenius_parent124:
+        extend = runpy.run_path(str(HERE / "upper-frobenius-parent124.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if upper_frobenius_parent127:
+        extend = runpy.run_path(str(HERE / "upper-frobenius-parent127.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if upper_covariance_parent129:
+        extend = runpy.run_path(str(HERE / "upper-covariance-parent129.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     return report
