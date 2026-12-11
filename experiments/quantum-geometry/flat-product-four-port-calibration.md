@@ -2169,9 +2169,9 @@ Its SHA-256 is
 `0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30`.
 For this model the bracket is
 \[
- \frac1{10420}<m_*\le w_c<\frac{354253082797682393226864981551}{10^{32}},
+ \frac1{10420}<m_*<w_{116}<\frac{354253082797682393226303948599}{10^{32}},
 \]
-where \(w_c\) is the R110 witness below. The strict lower endpoint
+where \(w_{116}\) is the R116 witness width below. The strict lower endpoint
 improves by \(3/21746540\). The normalized effects \(Q_\alpha/16\) give
 excluded half-widths \(1/166720\) and \(1/333440\) about \(1/400\).
 
@@ -2494,6 +2494,98 @@ half-width units,
 \]
 Divide the projective cap by \(16\) for the wide POVM cap and by \(32\)
 for the narrow POVM cap. The global optimum remains open.
+
+### R114 active-port PPT upper witness
+
+Use the same rational rotation block as in R110, in the ordered
+coordinate plane of the indicated factor. Apply these conjugations to
+\(A_c\) in order.
+
+| Factor | Plane | Parameter |
+| --- | --- | --- |
+| Bob | \((0,2)\) | \(612/10^{24}\) |
+| Bob | \((2,4)\) | \(600/10^{24}\) |
+| Alice | \((0,1)\) | \(200/10^{24}\) |
+| Alice | \((1,4)\) | \(200/10^{24}\) |
+
+The first step gives the R112 witness. Local real orthogonal
+conjugation preserves trace, purity and both PPT spectra. The replay
+also checks the final centered matrix by the shifted Schur test on the
+\(10^{30}\) grid. The state has trace one and purity \(49/625\), with
+both raw pencils strictly above \(I/10^{24}\). Its 400 projector
+probabilities agree with those of its Bob partial transpose and sum
+to 16. Its unique binding port is again the positive narrow port
+\((34,01,-1,+1)\), with probability \(1/25+w_{114}/2\). The open
+intervals below are in projective half-width units.
+
+| Quantity | Interval |
+| --- | --- |
+| \(w_{114}\) | \((354253082797682393226304205266,354253082797682393226304205267)/10^{32}\) |
+| \(w_c-w_{114}\) | \((560776284,560776285)/10^{32}\) |
+| \(w_{112}-w_{114}\) | \((263163215,263163216)/10^{32}\) |
+| Gap to the next largest weighted deviation | \((46769227,46769228)/10^{32}\) |
+
+Write each signed score as \(g=\sigma\omega(p-1/25)\), with
+\(\sigma=\pm1\) and mask weight \(\omega=1\) for wide ports and \(2\)
+for narrow ports. The width is the maximum of these scores. For each
+fixed Alice setting and Bob pair the mask gives both Bob signs the
+same weight. For a rotation through angle \(\theta\) in that Bob
+plane, let \(\widehat g\) be the score of the opposite Bob sign with
+the same \(\sigma\). The two Bob vectors are an orthonormal plane
+basis, so \(g+\widehat g\) is constant. The rotated quadratic form
+gives \(g''(0)=2(\widehat g(0)-g(0))\).
+
+If a positive width has a single binding score, its companion has
+strict slack and \(g''(0)<0\). Choose a small rotation in the descent
+direction if \(g'(0)\ne 0\). If \(g'(0)=0\), either direction
+decreases the binding score. The finitely many other scores remain
+below the starting width by continuity. The rotation preserves
+feasibility, so \(m_*<w_{114}\), and every positive-width local
+minimizer has at least two binding scores.
+
+If all bindings use one Bob plane and every same-\(\sigma\) companion
+has strict slack, the binding scores must have first derivatives of
+both signs at a local minimum. Otherwise a single rotation direction
+decreases all scores with nonzero derivative and negative curvature
+decreases the stationary scores. In particular, if all bindings
+use one Alice setting and one Bob pair, both Bob signs must bind
+with the same \(\sigma\). Opposite values of \(\sigma\) would give
+equal first derivatives from the constant-sum identity and leave
+both companions strictly slack.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-active-port
+~~~
+
+#### R116 exact-purity PPT upper witness
+
+Write the reconstructed R114 state as \(25\rho_{114}=I+V+X\), with Bob-even
+\(V\) and Bob-odd \(X\). Put \(t=10^{-24}\), \(a=1-7t/10\), \(b=1+t/20\),
+and \(E=a^2\|V\|_F^2+b^2\|X\|_F^2\). The R116 witness is
+\[
+\rho_{116}=\frac{I+\sqrt{24/E}\,(aV+bX)}{25}.
+\]
+The trace is one. The reconstruction gives \(\|V\|_F<1\) and
+\(\|X\|_F<5\). Scaling \(V,X\) moves either raw pencil by operator
+norm less than \(19t/20\), so \(I+aV\pm bX\succ(t/20)I\). The replay
+checks \(E>24+9t/10\). Mixing radially by \(\sqrt{24/E}\) preserves
+the strict pencil floor \(t/20\) and gives purity \(49/625\).
+
+All 400 centered readouts scale by \(a\sqrt{24/E}\). The positive
+narrow binding port stays unique, so the Bob-plane descent above
+makes \(m_*<w_{116}\). Comparing squares in rational arithmetic gives
+\[
+\frac{354253082797682393226303948598}{10^{32}}
+  < w_{116}=a\sqrt{24/E}\,w_{114}
+  < \frac{354253082797682393226303948599}{10^{32}}
+  < w_{114}.
+\]
+This uses the registered projective half-width scale. Divide \(w_{116}\)
+by \(16\) and \(32\) for the respective wide and narrow POVM half-widths.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-radial-upper
+~~~
 
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
