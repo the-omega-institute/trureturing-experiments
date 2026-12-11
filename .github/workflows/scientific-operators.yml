@@ -37,12 +37,7 @@ jobs:
       - name: Install scientific libraries
         shell: bash
         run: |
-          python -m pip install uv==0.10.12 numpy==2.0.2 python-flint==0.8.0
-          if [[ "$RUNNER_OS" == Linux ]]; then
-            python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
-          else
-            python -m pip install torch==2.8.0
-          fi
+          python -m pip install uv==0.10.12 numpy==2.0.2 python-flint==0.8.0 torch==2.8.0
       - name: Exercise GPU5040 training controls and numerical CPU smoke
         run: |
           python -B -m unittest discover -s tools/scripts/agent/gpu5040 -p 'test_*.py' -v
@@ -50,4 +45,5 @@ jobs:
       - name: Run the xi unit tests and CPU experiment
         run: |
           make -C tools xi-quantization-test
-          make -C tools xi-quantization XI_MODE=cpu XI_LAST=200 XI_STATE="$RUNNER_TEMP/xi" XI_REPORT="$RUNNER_TEMP/xi.md"
+          make -C tools xi-quantization XI_MODE=cpu XI_LAST=1399999 XI_STATE="$RUNNER_TEMP/xi" XI_REPORT="$RUNNER_TEMP/xi.md"
+          python -c 'import json, os, pathlib; run, = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "xi").glob("run-*.json"); data = json.loads(run.read_text()); assert data["classification_sha256"] == "81e77ccc81333be01c37c6fbb3a8168c37386f8293c18131ad45b9f7776e2b60"'
