@@ -3345,9 +3345,172 @@ def _check_10317_refinement(width, frontier):
                 pair_digests=pair_digests,feedback_states=states,same_feedback=comparisons)
 
 
+def _product_overlap_response_hooks(d, h, g, k0, column_stats, overlap_stats):
+    """Compose the selected-column cap with the same-state product bound."""
+    alpha = Q(13,5)
+    wbar = upper_root(2*(d-h)/g)
+    assert wbar > 0
+    gain = k0*(k0-wbar)/(wbar*(k0+wbar))
+    selected = _selected_column_response_hooks(column_stats)
+    overlap = None
+
+    def parameters(z, right, p, k, el, eh, y, q):
+        nonlocal overlap
+        old = selected["joint_parameters"](z,right,p,k,el,eh,y,q)
+        overlap = None
+        if old is None:
+            return None
+        if not (0 < wbar < k0 and gain > 1):
+            overlap_stats["gain_guard_fallback_iterates"] += 1
+            return old
+        H = 2-p-2*k*k-y/z
+        if H < 0:
+            overlap_stats["trace_impossible_iterates"] += 1
+            return None
+        gamma_bound = min(eh,H/(gain-1))
+        A = alpha*lower_root(1-right)
+        assert 0 <= gamma_bound and k >= k0 and A >= k > 0
+        if gamma_bound < p and A > k:
+            # The concave simultaneous product is bounded at its endpoints.
+            product_floor = min(k*k*p,(k*k+gain*gamma_bound/2)*(p-gamma_bound))
+            slope = A/k-1
+            overlap = (A*A*el+product_floor,2*A*k-k*k+slope*(H+gamma_bound)/2,
+                       slope/2,min(old[-1],H))
+            overlap_stats["admitted_iterates"] += 1
+        else:
+            overlap_stats["product_guard_fallback_iterates"] += 1
+        return old
+
+    def response(z, params, q, gap, weak, strong, parity, norm, metrics, incoming):
+        control = selected["physical_response"](
+            z,params,q,gap,weak,strong,parity,norm,metrics,incoming,
+        )
+        if overlap is None:
+            return control
+        cap = _common_trace_physical_response(
+            z,overlap,q,gap,weak,strong,parity,norm,metrics,control,
+        )
+        assert cap <= control
+        overlap_stats["strengthened_responses"] += int(cap < control)
+        return cap
+
+    return dict(joint_parameters=parameters,physical_response=response),wbar,gain
+
+
+def _closed_cover_paths(domain, splits):
+    """Reconstruct the full closed partition from the recorded midpoint splits."""
+    pending = [(domain,"")]
+    used = set()
+    terminals = []
+    while pending:
+        cell,path = pending.pop()
+        if cell not in splits:
+            terminals.append((cell,path))
+            continue
+        assert cell not in used and splits[cell] == len(path)
+        used.add(cell)
+        left,right,v_lo,v_hi = cell
+        if len(path) % 2 == 0:
+            mid = (left+right)/2
+            children = (left,mid,v_lo,v_hi),(mid,right,v_lo,v_hi)
+        else:
+            mid = (v_lo+v_hi)/2
+            children = (left,right,v_lo,mid),(left,right,mid,v_hi)
+        pending.extend((child,path+str(i)) for i,child in enumerate(children))
+    assert used == splits.keys()
+    return terminals
+
+
+def _check_product_overlap_cover(width, strips, depth_limit):
+    """Replay the selected-column and product-overlap response on all strips."""
+    rows,frontier = [],[]
+    counts,column_stats,overlap_stats = Counter(),Counter(),Counter()
+    for index,(a,b) in enumerate(strips,1):
+        z,d,h,g,k0,metrics,T,budget = _common_trace_geometry(width,a,b,projection=True)
+        M = 25*width
+        root_input = Q(min(1266,2597-11*a),10)*TRADED_SCHMIDT_CAP
+        root = upper_root(root_input)
+        grid = Q(1,10**12)
+        assert 0 <= root-grid and (root-grid)**2 <= root_input <= root**2
+        assert (root/grid).denominator == 1
+        assert z == (1+M*(Q(9,4)+root))**2 and 1 < z < Q(8,5)
+        assert 0 < h < d < 1 and 1-6*d+5*h > 0 and g > 1 and k0 > 0
+        assert 0 < b*M*M < 1 and metrics[0] == (0,min(129,371-2*a)*M*M)
+        assert Q(62,5) < T < Q(62,5)*z and T == min(Q(budget["new"]),Q(budget["inherited"]))
+
+        splits = {}
+        columns,overlap = Counter(),Counter()
+        hooks,wbar,gain = _product_overlap_response_hooks(d,h,g,k0,columns,overlap)
+
+        def record_split(cell, depth):
+            assert cell not in splits
+            splits[cell] = depth
+            if depth >= 14:
+                frontier.append((a,b,cell,depth))
+
+        row,margin = _common_trace_cover(
+            width,a,b,depth_limit,mode="physical",on_split=record_split,**hooks,
+        )
+        terminals = _closed_cover_paths((h,d,Q(0),Q(1)),splits)
+        assert row["checked_area"] and row["unresolved"] == 0 and not row["unresolved_cells"]
+        assert len(terminals) == row["leaves"] and len(splits) == row["counts"].get("splits",0)
+        assert max(len(path) for _,path in terminals) == row["depth"]
+        exact_area = sum((u-l)*(v_hi-v_lo) for (l,u,v_lo,v_hi),_ in terminals)
+        assert exact_area == Q(row["excluded_area"]) == Q(row["domain_area"]) == d-h
+        assert Q(row["unresolved_area"]) == 0
+        assert margin is None or margin > 0
+        counts.update(row["counts"])
+        column_stats.update(columns)
+        overlap_stats.update(overlap)
+        rows.append(dict(
+            index=index,row=row,geometry=dict(z=z,d=d,h=h,g=g,k0=k0,metrics=metrics,T=T,
+                                             trace_budget=budget,wbar=wbar,gain=gain),
+            column_stats=columns,overlap_stats=overlap,
+            terminal_paths=[path for _,path in terminals],unresolved_paths=[],
+        ))
+
+    minimum = min(Q(item["row"]["exact_minimum_margin"]) for item in rows
+                  if item["row"]["exact_minimum_margin"] is not None)
+    summary = dict(
+        mode="both",width=width,depth_limit=depth_limit,counts=counts,
+        depth=max(item["row"]["depth"] for item in rows),
+        leaves=sum(item["row"]["leaves"] for item in rows),unresolved=0,
+        exact_minimum_margin=minimum,minimum_margin_interval=traded_interval(minimum),
+        strips=len(rows),column_stats=column_stats,overlap_stats=overlap_stats,
+        frontier_count=len(frontier),
+        frontier_sha256=sha256(dumps(frontier,default=str,separators=(",",":")).encode()).hexdigest(),
+    )
+    if width == Q(1,10315):
+        leaves, moment, splits, split_frontier = 1166, 906, 1108, 38
+        least_margin = "[322611,322612)/10^12"
+        increment = Q(1,106409540)
+        half_widths = (Q(1,20630),Q(1,165040),Q(1,330080))
+        certificate_sha256 = "dcb4bd5070f1a9b50ea57ef6731c5c7e69417610065915b955e122d253216652"
+    else:
+        assert width == Q(1,10316)
+        leaves, moment, splits, split_frontier = 1160, 900, 1102, 36
+        least_margin = "[2016159,2016160)/10^12"
+        increment = Q(1,106430172)
+        half_widths = (Q(1,20632),Q(1,165056),Q(1,330112))
+        certificate_sha256 = "04559fbf6ad2f59c1de2d243dfe3f9f97c79bb941f276ccf334a721da1a5b4aa"
+    assert (summary["strips"],summary["leaves"],summary["depth"],depth_limit) == (58,leaves,15,19)
+    assert (counts["wing trace"],counts["moment"],counts["trace iteration"],counts["splits"]) == (260,moment,0,splits)
+    assert len(frontier) == split_frontier and all(depth == 14 for _,_,_,depth in frontier)
+    assert summary["minimum_margin_interval"] == least_margin
+    assert width-Q(1,width.denominator+1) == increment
+    assert (width/2,width/16,width/32) == half_widths
+    assert width < Q(354253082797682393226303948598,10**32)
+    certificate = dumps(dict(rows=rows,summary=summary,frontier=frontier),
+                        default=str,sort_keys=True,separators=(",",":"))
+    # Pin the exact combined-mode certificate, including all rational geometry and paths.
+    assert sha256((certificate+"\n").encode()).hexdigest() == certificate_sha256
+    print(certificate,flush=True)
+
+
 def check_common_trace_traded_width(mask, denominator=10329):
     """Exclude the chosen closed endpoint in the registered real fixed-mask model."""
     mode = {
+        10315: "physical", 10316: "physical",
         10317: "physical", 10318: "physical", 10319: "physical", 10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
         10327: "contraction",
         10328: "mixed", 10329: "rect",
@@ -3366,6 +3529,11 @@ def check_common_trace_traded_width(mask, denominator=10329):
     strips = tuple(pairwise(endpoints))
     assert endpoints[0] == 0 and endpoints[-1] == 123
     assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
+    if denominator in (10315,10316):
+        _check_product_overlap_cover(width,strips,depth_limit)
+        print(f"PASS m_* > {width} for the fixed traded mask.")
+        print("Normalized POVM half-widths excluded", width/16, width/32)
+        return
     rows, margins = [], []
     frontier14 = []
     frontier17 = []
@@ -3574,7 +3742,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    if argv[1:] in (["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
+    if argv[1:] in (["--ppt-10315"], ["--ppt-10316"], ["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
                     ["--ppt-10326"], ["--ppt-10327"], ["--ppt-10328"], ["--ppt-10329"]):
         denominator = int(argv[1].removeprefix("--ppt-"))
         traded = check_traded_masked_threshold()
