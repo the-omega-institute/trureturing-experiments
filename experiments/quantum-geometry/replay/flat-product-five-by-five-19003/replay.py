@@ -243,6 +243,8 @@ def main():
                       help="add certified parent 127 after the parent 124 replay")
     mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129",
                       action="store_true", help="add certified parent 129 after the parent 127 replay")
+    mode.add_argument("--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129-plus-tag542",
+                      action="store_true", help="add the certified tag 542 leaf after parent 129")
     parser.add_argument("--workers", default=12, type=int)
     args = parser.parse_args()
     if not __debug__ or not args.scratch.is_absolute() or args.workers < 1:
@@ -260,7 +262,8 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    parent129 = args.boundary_plus_parent121_plus_parent124_plus_parent127_plus_parent129
+    tag542 = args.boundary_plus_parent121_plus_parent124_plus_parent127_plus_parent129_plus_tag542
+    parent129 = args.boundary_plus_parent121_plus_parent124_plus_parent127_plus_parent129 or tag542
     parent127 = args.boundary_plus_parent121_plus_parent124_plus_parent127 or parent129
     parent124 = args.boundary_plus_parent121_plus_parent124 or parent127
     boundary = args.boundary_plus_parent121 or parent124
@@ -313,7 +316,8 @@ def main():
                             principal_angle_family=principal_angle,
                             upper_frobenius_parent121=upper_frobenius,
                             boundary_neighbor=boundary, upper_frobenius_parent124=parent124,
-                            upper_frobenius_parent127=parent127, upper_covariance_parent129=parent129)
+                            upper_frobenius_parent127=parent127, upper_covariance_parent129=parent129,
+                            upper_rayleigh_tag542=tag542)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(
