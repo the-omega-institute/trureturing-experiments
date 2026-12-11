@@ -273,10 +273,13 @@ def main():
                       help="exclude closed tag903, then the six closed parent 143 leaves")
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag902",
                       action="store_true", dest="physical_tag902",
-                      help="exclude the whole closed tag902 cell after tag34466")
+                      help="transfer closed tag902 after tag34466")
     mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902",
-                      action="store_true", dest="tag903_then_parent143_then_tag902",
-                      help="exclude tag903, then the six parent 143 leaves, then tag902")
+                      action="store_true", dest="composed_tag902",
+                      help="transfer closed tag902 after tag903 and parent143")
+    mode.add_argument("--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958",
+                      action="store_true", dest="physical_parent5958",
+                      help="transfer closed parent5958 after tag903, parent143 and tag902")
     parser.add_argument("--parent143-fixed-rayleigh", action="store_true",
                         help="transfer six closed parent 143 leaves on the selected R148 batch branch")
     parser.add_argument("--workers", default=12, type=int)
@@ -296,13 +299,15 @@ def main():
                 parser.error(f"Missing pinned input {filename}: {path}")
             pin(path, expected)
 
-    composed_tag902 = args.tag903_then_parent143_then_tag902
-    tag902 = args.physical_tag902 or composed_tag902
+    composed_tag902 = args.composed_tag902 or args.physical_parent5958
     tag903_then_parent143 = args.tag903_then_parent143 or composed_tag902
     tag903 = args.physical_tag903 or tag903_then_parent143
-    if (tag903 or tag902) and args.parent143_fixed_rayleigh:
+    tag902 = args.physical_tag902 or composed_tag902
+    if tag902 and args.parent143_fixed_rayleigh:
+        parser.error("Select the explicit composed mode for tag902 with parent143.")
+    if tag903 and args.parent143_fixed_rayleigh:
         parser.error("--parent143-fixed-rayleigh is for the legacy branch. "
-                     "Select an explicit sequential mode for the physical tags.")
+                     "Select the explicit --r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143 mode.")
     tag34466 = args.r148_closed_batch_plus_tag52768_plus_tag34466 or tag903 or tag902
     tag52768 = args.r148_closed_batch_plus_tag52768 or tag34466
     closed_batch = args.r148_closed_batch or tag52768
@@ -378,7 +383,8 @@ def main():
                             parent143_fixed_rayleigh=args.parent143_fixed_rayleigh,
                             physical_tag903=tag903,
                             tag903_then_parent143=tag903_then_parent143,
-                            physical_tag902=tag902)
+                            physical_tag902=tag902,
+                            physical_parent5958=args.physical_parent5958)
 
         with subprocess.Popen(command, stdout=subprocess.PIPE) as process:
             report = compose(

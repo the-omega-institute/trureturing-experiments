@@ -658,3 +658,16 @@ once, preserving the endpoint cover and the order of surviving tags.
 The sequential partition has 177,819 excluded leaves and 33,872
 remaining closed leaves, starting at tag 562 with the empty suffix.
 The global inclusive threshold remains open.
+
+## Closed parent 5958
+
+The sequential mode
+`--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958`
+removes the 63 remaining closed children of R115 parent 5958. The one
+previously excluded child stays in the exclusion partition. A simultaneous
+covariance bound applies to a common physical SVD frame on the entire
+parent hull and includes all its boundary faces. See the
+[proof](replay/flat-product-five-by-five-19003/physical-parent5958-proof.md).
+
+The cumulative partition has 177,882 excluded and 33,809 retained closed
+cells. The global inclusive threshold 19.003 remains open.
