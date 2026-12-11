@@ -55,3 +55,36 @@ F(w_2) B(1,x_b) F(w_2)^\dagger
 Its trace is \(9/20\), and its normalized Bloch vector is \((-1,0,0)\). The all-ones matrix \(F(w_1)\) annihilates this state, giving \(D=0\), \(N=0\), and a zero ordered congruence. The ordered center has trace \(5/2\), the ordered antipode \(-x_b\) has trace \(5\), and reversing the filters at \(x_b\) gives trace \(1\). The zero congruence admits no trace-one normalization. With Lean's totalized \(0^{-1}=0\), both vector terms at this boundary are zero, so this input witnesses the physical trace guard.
 
 For a separate coefficient control, \(w_1=2i\), \(w_2=-i/2\), \(x=x_+\) give \(c=0\) and \(T_G(x)=9/4\). The trace and coefficient guards are independent. All listed traces use the displayed, unscaled filter matrices.
+
+## Sharp trace margin for strict filters
+
+For a pure imaginary pair with squared norms less than one, write
+\(d_i=1-\|w_i\|^2\) and \(T=\operatorname{Re}\operatorname{tr}(G\rho G^\dagger)\).
+On the closed Bloch ball, the Lean trace-margin candidate proves
+\(T>(d_1d_2)^2/16>0\). The constant \(1/16\) is the greatest uniform
+constant in this inequality. [Lean #43290](https://github.com/the-omega-institute/trureturing/pull/43290)
+
+In the Pauli chart take \(w_1=w_2=(1-1/n)k\), \(n\ge2\), and the pure
+input \(x=-e_z\). The ordered diagonal matrices give \(T=1/n^4\) and
+\[
+ \frac{T}{(d_1d_2)^2}=\left(\frac n{2n-1}\right)^4
+ \downarrow \frac1{16}.
+\]
+The same limit holds along interior inputs. If
+\(z=-1+n^{-5}\), the trace gains
+\(\frac{1+z}{2}((2-1/n)^4-n^{-4})\) above the boundary trace.
+Its ratio to \((d_1d_2)^2\) tends to zero. Transverse components
+\((n^{-5}/3,2n^{-5}/3)\) still lie inside the ball and leave the trace
+unchanged for the diagonal pair.
+
+At \(x=-e_z\), the two pairs \((k,k/2)\) and \((k/2,k)\) give zero trace
+and a zero deficit product. The antipodal input gives trace \(9\)
+for either order.
+
+The optional sweep checks the actual congruence and exact Hamilton
+calculation on 37 rational inputs, including strict filter sequences
+and both boundary controls.
+
+~~~sh
+python3 -I -B experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-quaternion-bloch-noncentral.py --trace-margin-sweep
+~~~
