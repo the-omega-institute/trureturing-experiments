@@ -1,1 +1,43 @@
-bmFtZTogUHJpbWUtc2xhYiBleHBlcmltZW50IG9wZXJhdG9ycwpvbjoKICBwdWxsX3JlcXVlc3Q6CiAgICBwYXRoczoKICAgICAgLSBleHBlcmltZW50cy9wcmltZS1zbGFiLW9wZXJhdG9yLyoqCiAgICAgIC0gLmdpdGh1Yi93b3JrZmxvd3MvcHJpbWUtc2xhYi1vcGVyYXRvcnMueW1sCiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICAgIHBhdGhzOgogICAgICAtIGV4cGVyaW1lbnRzL3ByaW1lLXNsYWItb3BlcmF0b3IvKioKICAgICAgLSAuZ2l0aHViL3dvcmtmbG93cy9wcmltZS1zbGFiLW9wZXJhdG9ycy55bWwKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHJlYWQKam9iczoKICBzY2llbmNlOgogICAgc3RyYXRlZ3k6CiAgICAgIGZhaWwtZmFzdDogZmFsc2UKICAgICAgbWF0cml4OgogICAgICAgIHJ1bm5lcjogW3VidW50dS0yNC4wNC1hcm0sIG1hY29zLTE1XQogICAgcnVucy1vbjogXCR7eyBtYXRyaXgucnVubmVyIH19CiAgICB0aW1lb3V0LW1pbnV0ZXM6IDYwCiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEKICAgICAgICB3aXRoOgogICAgICAgICAgcGVyc2lzdC1jcmVkZW50aWFsczogZmFsc2UKICAgICAgICAgIHNwYXJzZS1jaGVja291dDogfAogICAgICAgICAgICBleHBlcmltZW50cy9wcmltZS1zbGFiLW9wZXJhdG9yCiAgICAgICAgICAgIGRvY3MvcmVwb3J0cy9wcmltZS1zbGFiLWNvcm5lci1vcmRlci0wOTA5Lmpzb24KICAgICAgICAgIHNwYXJzZS1jaGVja291dC1jb25lLW1vZGU6IGZhbHNlCiAgICAgIC0gdXNlczogYWN0aW9ucy9zZXR1cC1weXRob25AZWNlN2NiMDZjYWVmYTVmZmY3NDE5OGQ4NjQ5ODA2YzQ2NzhjNjFhMQogICAgICAgIHdpdGg6CiAgICAgICAgICBweXRob24tdmVyc2lvbjogJzMuMTInCiAgICAgIC0gcnVuOiBweXRob24zIC1tIHBpcCBpbnN0YWxsIHV2PT0wLjEwLjEyCiAgICAgIC0gbmFtZTogRXhlcmNpc2UgdGhlIG9yaWdpbmFsIHN1aXRlcyBhbmQgbmFtZWQgbXV0YXRpb25zCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBtYWtlIC1DIGV4cGVyaW1lbnRzL3ByaW1lLXNsYWItb3BlcmF0b3IgcHJpbWUtc2xhYi10ZXN0CiAgICAgICAgICBtYWtlIC1DIGV4cGVyaW1lbnRzL3ByaW1lLXNsYWItb3BlcmF0b3IgcHJpbWUtc2xhYi1jcHUtdGVzdAogICAgICAgICAgbWFrZSAtQyBleHBlcmltZW50cy9wcmltZS1zbGFiLW9wZXJhdG9yIHByaW1lLXNsYWItbXV0YXRpb24tdGVzdCBTTEFCX1NUQVRFPSIkUlVOTkVSX1RFTVAvc2xhYi1tdXRhdGlvbnMiCiAgICAgICAgICBtYWtlIC1DIGV4cGVyaW1lbnRzL3ByaW1lLXNsYWItb3BlcmF0b3IgcHJpbWUtc2xhYi1jcHUtbXV0YXRpb24tdGVzdAo=
+name: Prime-slab experiment commands
+on:
+  pull_request:
+    paths: &inputs
+      - 'tools/prime-slab.mk'
+      - 'tools/Makefile'
+      - 'tools/scripts/agent/prime_slab*.py'
+      - 'tools/scripts/agent/test_prime_slab_search.py'
+      - 'tools/scripts/agent/prime_slabs/**'
+      - 'tools/scripts/agent/gpu5040/state_store.py'
+      - 'docs/reports/prime-slab-corner-order-0909.json'
+      - '.github/workflows/prime-slab-operators.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  science:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            docs/reports/prime-slab-corner-order-0909.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install uv==0.10.12
+      - name: Exercise the original suites and named mutations
+        run: |
+          make -C tools prime-slab-test
+          make -C tools prime-slab-cpu-test
+          make -C tools prime-slab-mutation-test SLAB_STATE="$RUNNER_TEMP/slab mutations"
+          make -C tools prime-slab-cpu-mutation-test
