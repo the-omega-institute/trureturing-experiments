@@ -1689,6 +1689,160 @@ projector half-width. For the complete 400-effect POVM
 narrow probability half-widths are \(5/852928\) and \(5/1705856\).
 The exact critical value of the real fixed-mask PPT problem remains open.
 
+### A joint second moment for the rectangle and wing
+
+The same 400 unconditional readings now give \(m_*>1/10555\). At this width the normalized POVM halves are \(1/168880\) and \(1/337760\).
+
+Write \(25\rho=I+V+X\) and \(25\rho^\Gamma=I+V-X\). We use the inherited
+analytic ingredients from the preceding weighted mask and joint trace estimates.
+With \(M=25/10555\), these are the simultaneous even caps
+\(F=123M^2\) on \(\|V\|_F^2\) and \(E=129M^2\) on squared raw readings,
+and \(\|X\|_{\rm op}\le s=1+KM\) with \(K=4108089423441/500000000000\).
+Put \(z=s^2\) and \(Y=X/s\). For every traceless symmetric observable \(D\)
+the inverse-frame inequality gives
+\[
+ |\langle V,D\rangle|^2\le E\left(\|D_e\|_F^2-
+ \tfrac3{20}(\|\operatorname{tr}_A D\|_F^2+
+             \|\operatorname{tr}_B D\|_F^2)\right),\qquad
+ D_e=(D+D^\Gamma)/2.
+\]
+The tail, incidence, rectangle and wing arguments of the pinned proof
+give a maximizing rectangle \(R\) for \(Y\), with squared coefficient
+deficit \(\delta\in[h,d]\), and
+\(w\le W(\delta)=\sqrt{2(\delta-h)/g}\) with \(g>1\).
+Here \(w\) is the cross-wing Frobenius norm divided by \(\sqrt2\).
+Write \(P_J\) for the orthogonal projector onto \(J\) and
+\(L_J=\operatorname{tr}(P_J X^2)\). Then \(L_R=z(4(1-\delta)+2w^2)\).
+The stronger-wing construction supplies a skew norm \(k\) and a two-plane
+\(T=a\otimes W'_0\), with \(a\) a unit vector in the Alice rectangle plane
+and \(W'_0\) the active skew plane in the Bob complement. Define
+\[
+ A(\delta)=\tfrac12(\sqrt{1-\delta}+\sqrt{1-6d+5\delta}),\quad
+ p(\delta)=\sqrt{(1-\delta)(1-6d+5\delta)},\quad
+ K_w(\delta)=A(\delta)-W(\delta).
+\]
+The two wing columns give \(k\ge K_w(\delta)\ge k_0>0\) and
+\(L_T/z\ge p(\delta)+2(A(\delta)-w)^2\).
+The replay checks the inherited leakage and derivative guards,
+including \(K_w'<0\) and \((p+2K_w^2)'<0\) on \((h,d]\).
+
+## Deficit intervals and second moment
+
+Take \(B=\alpha P_R+P_T\), \(\alpha=7/3\), \(n=4\alpha+2\), \(H=X^2\)
+and \(L=\operatorname{tr}(BH)=\alpha L_R+L_T\).
+Partition \([h,d]\) into 256 equal closed intervals \([\ell,u]\).
+The lower bound
+\[
+ L/z\ge 4\alpha(1-\delta)+2\alpha w^2+p(\delta)+2(A(\delta)-w)^2
+\]
+decreases up to \(w=W(\delta)\) by the checked guard
+\((\alpha+1)\overline{W(d)}<A(\delta)\).
+After substituting \(w=W(\delta)\), the first two terms are jointly
+nonincreasing in \(\delta\) since \(g>1\), and the rest decrease by
+the derivative guard. At the endpoint \(h\) use continuity. Evaluating
+at \(u\) with outward rational roots on the \(10^{-12}\) grid gives
+\(L_i\le L\) and \(k_i\le k\). Here \(k_i\) is the maximum of \(k_0\)
+and a lower rounding of \(K_w(u)\) formed by rounding \(A(u)\) down
+and \(W(u)\) up. For \(L_i\) use the exact \(W(u)^2\).
+Evaluating the rectangle upper bound at \(\ell\) gives
+\(L_R\le U_R=4z(1-\ell)+4z(\ell-h)/g\).
+
+Maximality gives \(P_R X P_T=0\) and zero components in both wings for
+the \(X\)-image of \(R\). The rectangle component of this image is a
+scaled isometry with squared singular value \(z(1-\delta)\).
+The stronger-wing component of the \(X\)-image of \(T\) is a scaled
+isometry with squared singular value \(zk^2\) by the active skew plane
+construction. It follows by retaining the squared norms in these
+orthogonal output spaces that
+\[
+ (P_R+P_T)H(P_R+P_T)\succeq z[(1-\delta)P_R+k^2P_T].
+\]
+Multiplying on both sides by \(B\) and pairing with \(zI-H\succeq0\)
+gives
+\[
+ \Delta:=z\operatorname{tr}(B^2H)-\|XBX\|_F^2
+   =\operatorname{tr}(BHB(zI-H))
+   \ge z[\alpha^2(1-\delta)(4z-L_R)+k^2(2z-L_T)].
+\]
+The two defects on the right are nonnegative. With a current upper
+bound \(L\le U\), substitute \(2z-L_T\ge\max(0,2z-U+\alpha L_R)\).
+The resulting expression with \(k_i,1-u\) is nonincreasing in \(L_R\)
+since \(k_i^2\le\alpha(1-u)\). Thus
+\[
+ \Delta\ge S_{i,U}
+   :=z[\alpha^2(1-u)(4z-U_R)+k_i^2\max(0,2z-U+\alpha U_R)].
+\]
+Both terms use the same state and the same weighted projector.
+
+## Closing the trace bounds
+
+Let \(G=B+XBX\) and \(G_c=G-(n+L)I/25\).
+Using \(P_TXP_T=0\) by alternation and \(P_RXP_T=0\) by maximality,
+\[
+ \|G_c\|_F^2
+ =4\alpha^2+2+8\alpha^2z(1-\delta)
+  +z[L+\alpha(\alpha-1)L_R]-(n+L)^2/25-\Delta .
+\]
+The factor \(\alpha(\alpha-1)\) follows from
+\(B^2=B+\alpha(\alpha-1)P_R\).
+The checked derivative of \(zL-(n+L)^2/25\) is negative for \(L\ge L_i\).
+Consequently \(\|G_c\|_F^2\le C_i-S_{i,U}\), where
+\[
+ C_i=4\alpha^2+2+8\alpha^2z(1-\ell)
+       +z[L_i+\alpha(\alpha-1)U_R]-(n+L_i)^2/25 .
+\]
+Put \(q=2\alpha(1+z(1-u))-(n+U)/5>0\).
+The two Alice marginal diagonals in the rectangle, along \(a\) and its
+orthogonal partner, are at least \(q+2\) and \(q+2zk_i^2\). The extras
+are supplied by \(P_T\) and the stronger-wing component of \(XP_TX\).
+The two Bob marginal diagonals in the rectangle are at least \(q\).
+Cauchy–Schwarz on the other three diagonals in each trace-zero marginal
+gives a lower bound on the sum of squared marginal norms,
+\[
+ D_{i,U}=(q+2)^2+(q+2zk_i^2)^2
+       +\tfrac13(2q+2+2zk_i^2)^2+\tfrac{10}{3}q^2 .
+\]
+Even projection contracts the Frobenius norm and preserves the marginals.
+Apply the inverse-frame bound to \(G_c\) with squared norm cap
+\(N_{i,U}=C_i-S_{i,U}-3D_{i,U}/20\).
+
+Both PPT signs and \(F<1\) give \(X(I+V)^{-1}X\preceq I+V\).
+Hilbert–Schmidt Cauchy–Schwarz on \((I+V)^{-1/2}XB^{1/2}\) and
+\((I+V)^{1/2}XB^{1/2}\) yields
+\(L+(L-t)^2/t\le n+\langle V,G\rangle\) for \(t=\operatorname{tr}(B(I+V))>0\).
+The marginal spectra of \(B\) are \((2\alpha+2,2\alpha,0,0,0)\)
+and \((2\alpha,2\alpha,1,1,0)\).
+The inverse-frame inequality for \(B-nI/25\) gives
+\[
+ t\le T_{\mathrm{hi}}=n+\operatorname{up}(E C_B),\quad
+ C_B=4\alpha^2+2-n^2/25-
+       \tfrac3{20}[(2\alpha+2)^2+3(2\alpha)^2+2-2n^2/5],
+\]
+where \(\operatorname{up}(x)\) is the strict upper grid rounding
+of \(\sqrt{x}\). On the checked branch \(L\ge L_i>T_{\mathrm{hi}}\ge t>0\),
+the trace expression increases in \(L\) and decreases in \(t\).
+A cell is excluded for \(L_i>U\), or when the square of the positive
+\(L_i+(L_i-T_{\mathrm{hi}})^2/T_{\mathrm{hi}}-n\) exceeds \(E N_{i,U}\).
+For a negative norm cap the latter comparison also certifies infeasibility.
+If the comparison fails, invert the trace quadratic at
+\(n+\operatorname{up}(E N_{i,U})\) using an upward-rounded discriminant
+root, and take the minimum of the resulting upper bound and \(U\).
+Start each cell at \(U=nz\).
+
+One exact replay excludes 61 cells by the trace upper bound and 195 by
+the squared comparison within five passes per cell. The least reported
+positive moment margin lies in \([6788926,6788927)/10^{12}\).
+Removing \(S_{i,U}\) under the same subdivision and pass budget leaves
+two unresolved cells. This measures the effect of the compression
+inequality on this certificate.
+
+The trace-one PPT set at purity at least \(49/625\) is compact and
+nonempty by the rational witness below. The continuous width
+function attains its minimum. Exclusion of the closed width box implies
+\(m_*>1/10555\). Radial scaling toward \(I/25\) preserves PPT, scales
+width linearly, and scales purity excess quadratically. It identifies
+the minimum at exact purity with the minimum at or above target purity.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
