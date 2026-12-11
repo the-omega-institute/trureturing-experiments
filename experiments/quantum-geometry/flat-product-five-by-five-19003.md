@@ -320,3 +320,153 @@ The ordered replay retains 211,691 total leaves and reports
 is `34275/17592186044416` and its fraction of the coordinate root is
 `34275/2199023255552`. The inclusive global threshold `19003/1000`
 remains open.
+
+## Upper Frobenius compression on parent 121
+
+Use `--upper-frobenius-parent121` with the same relocated inputs to
+replay the principal-angle candidate and then transfer three whole leaves.
+The inclusive threshold is `19003/1000`. The input is a real PSD Gram on
+`R^5 ⊗ R^5` with unit cap on all real unit product vectors. The score is
+the sum of the leading five raw eigenvalues with multiplicities and zero
+padding. Use the common real collision frame above for orthonormal
+coefficient directions P and W, the contraction L for H, and
+`KᵀK=(1-ell/2)UUᵀ` with `UᵀU=I_2` and `0≤ell<2`.
+Write `Lambda=4-s²=lambda_1`, `h=3/1000+3s²`, `k=2t-r`,
+`q=3+k-D`, `w2=||W||_F²`, and `C=tr(PH)`. The ordinary coefficient
+trace estimate gives `x0=q+w2-7-h≥0`. The restriction of the
+coefficient Gram to the two orthonormal directions has diagonal
+`(q,w2)` and off-diagonal C, and is bounded above by `Lambda I`.
+
+Parent 121 has integer endpoints
+`[37785600000,37888000000,121241600000,121446400000,144076800000,144179200000]`
+on the same grid. Under the relaxed assumption
+`Gamma_2 ⪯ (Lambda+1/1000)I`, the diagonal and determinant give
+`0≤D≤B_+` and `C²≤(A_++D)(B_+-D)`, using `x0≥0`, where
+`A_+=1-k_lo-s_lo²+1/1000=7396936483/8388608000` and
+`B_+=k_hi-h_lo-s_lo²+1/1000=225825571/2097152000`.
+The product is decreasing on this interval because `A_+>B_+`.
+
+The common completion yields the bound
+`x0+ell+mu_i V_i/2+mu_B V_B/2+S_R+S_C≤R=epsilon-m_b`.
+To derive it, expand the off-diagonal entries of H. For each j,k,
+the coefficient of `L_jk²` in `2H_jk²` is `rho_j+gamma_k+g_jk/2`
+after recording the square correction
+`-sqrt(d_j d_k)(L_jk-L_kj)²/2`, where
+`g_jk=(sqrt(d_j d_k)-p_j p_k)(1-sqrt(d_j d_k)-p_j p_k)`.
+The weighted sum including the diagonal is `5-q-S_R-S_C`.
+The i,B corrections give `F-m_b`, the B,B correction is zero,
+and the J,J correction is nonpositive when `D<1`. The J,i and J,B
+corrections are at most `-mu_i` and `-mu_B` respectively in the
+directed coefficient corrections `g_jk). For J,i the needed endpoint
+monotonicity follows from the increase of
+`sqrt(1-r) sqrt(1-v)+sqrt(rv)` on `0≤v≤u<r`, where u is the upper
+endpoint of the deficit band. Substituting
+`||H||_F²=5-q+h+x0+ell` gives the shared budget.
+
+The verifier covers D and `f=m_b/epsilon` with ten equal closed bands
+each in `[0,B_+]` and `[0,1]`. It uses
+`R_+=(1-f_lo)epsilon_hi`,
+`m_+=f_hi epsilon_hi/(epsilon_hi+h_lo)` and
+`z_+²=f_hi epsilon_hi/(2sqrt(dr)_lo)`, with
+`epsilon_hi=17313999979373/16384000000000000`. It checks endpoint
+monotonicity of F, positivity of `epsilon` and the penalty factors,
+and the tail bounds by the balanced row and column argument.
+In the B basis with n along `(L_Bi+(L_iB)ᵀ)/2`, it subtracts
+`m_+ + z_+² + R_+ max(1/mu_B,1/(2rho_B),1/(2gamma_B))` from 1
+to bound `L_n'n'²` below by `T_0`. Mixed row and column defects
+give the error `e_s` on `|L_ii+L_nn|` and the (n,n') entry of
+the symmetric B block of L. The trace floor is
+`b_lo sqrt(T_0)-Delta_hi sqrt(m_+)-b_hi e_s`. The lower bound g
+for the least singular value of `H_EE` uses the smaller of the
+(i,n) block bound and the n' diagonal bound, less the coupling norm.
+
+The completion gives `y²≤G(R-ell)` for `y=||H_EJ||_F` and
+`G=max((1-j_*p_i)/mu_i,(1-j_*p_B)/mu_B)`, with
+`j_* = sqrt(1-u)`. Averaging the two product-cap signs gives
+`||HU||_F²≤ell`. The triangle inequality and shared budget yield
+`tau=||U_E||_F²≤(1+G)R/g²`. The coordinate minors then yield
+`|T_J|²≤D R_+ (1+(1+G)/g²)`. The resulting upper bounds for
+`|T_J|` and `|C|` sum to less than the retained trace floor,
+since `T_E=C-T_J` and all 100 outward band margins exceed
+`1/200`. The minimum bracket is `[6685641849,6685641850]/10^12`
+at zero-based band `(0,9)`.
+
+Parent 1014 uses the strict lower compression at `3+h+c0`,
+`c0=43/2000`, with a skew-cost band and the sharpened angle
+constraint. Parent 121 uses the relaxed upper compression and the
+coarser shared-budget estimate for tau and the trace. The lower
+compression, the signed quartic cap, the extra R127 skew debit and
+the sharpened principal-angle estimate are dispensable for this
+parent. For comparison the unrelaxed upper shifted-diagonal product
+exceeds the lower one by
+`(Lambda-3-h-c0)(c0-s²-x0)`. Both factors are positive here since
+`x0≤epsilon`. Adding the upper shift of `1/1000` further increases
+the upper product under the inherited upper compression.
+
+The replay matches tags 531, 532 and 546 to the unchanged R116
+ancestry at addresses `100010`, `100110` and `110100`. It checks
+that their interiors are disjoint from every other incoming leaf and that
+the retained rows preserve their original order. The transfer moves
+coordinate volume `3/17592186044416` and leaves 177,419 excluded
+and 34,272 residual. The residual volume is
+`34272/17592186044416` and its root fraction is
+`34272/2199023255552`. The inclusive global threshold remains open.
+
+### R133 boundary neighbor and upper Frobenius composition
+
+Run the replay with `--boundary-plus-parent121` and the same pinned core and
+overlay inputs. This mode starts from the principal-angle candidate, transfers
+parent 121's three surviving leaves, and transfers boundary tag (8390, "") from
+parent 1013. The [boundary proof](replay/flat-product-five-by-five-19003/boundary-neighbor-proof.md)
+and directed arithmetic cover the full closed leaf. Tag 8391 was transferred by
+the principal-angle pass. Its shared face with 8390 has zero volume.
+
+The ordered replay removes tags 531, 532, 546 and 8390 exactly once. It retains
+34271 leaves and records 177420 excluded leaves in the 211691-leaf partition.
+The residual coordinate volume is 34271/17592186044416, or
+34271/2199023255552 of the root. The global inclusive threshold remains open.
+
+### R134 upper Frobenius compression on parent 124
+
+Use `--boundary-plus-parent121-plus-parent124` with the same pinned core and
+overlay inputs. The [parent 124 proof](replay/flat-product-five-by-five-19003/upper-frobenius-parent124-proof.md)
+forces `lambda_max(Gamma_2) > 4 - s^2 + 1/200` on the whole closed R115
+parent. All 100 directed rational band margins exceed `1/2500`. The minimum
+is in `[440901012,440901013]/10^12` at zero-based band `(0,9)`. The physical
+upper compression excludes the parent.
+
+The replay checks the 32 R116 markers and transfers the ten surviving leaves
+with tags 533, 534, 535, 536, 537, 547, 548, 549, 554 and 555. The exclusion
+ledger has 177430 leaves and the ordered residual has 34261 in the same
+211691-leaf partition. The residual coordinate volume is
+`34261/17592186044416`, or `34261/2199023255552` of the root. The global
+inclusive threshold remains open.
+
+### R135 upper Frobenius compression on parent 127
+
+Use `--boundary-plus-parent121-plus-parent124-plus-parent127` with the same
+pinned core and overlay inputs. The [parent 127 proof](replay/flat-product-five-by-five-19003/upper-frobenius-parent127-proof.md)
+forces `lambda_max(Gamma_2) > 4 - s^2 + 1/125` on the whole closed R115
+parent. All 256 directed rational band margins exceed `1/2000`. The minimum
+is in `[680978531,680978532]/10^12` at zero-based band `(0,15)`.
+
+After parent 124 the replay transfers the single surviving tag (538, "") at
+R116 address 100110. The partition has 177431 excluded and 34260 residual
+leaves out of 211691. The residual coordinate volume is
+`34260/17592186044416`, or `34260/2199023255552` of the root. The global
+inclusive threshold remains open.
+
+
+### R136 upper coefficient covariance on parent 129
+
+Use `--boundary-plus-parent121-plus-parent124-plus-parent127-plus-parent129`
+with the same pinned core and overlay inputs. The
+[parent 129 proof](replay/flat-product-five-by-five-19003/upper-covariance-parent129-proof.md)
+checks 256 closed bands with a uniform margin greater than `1/2000`. Under
+the inherited collision and completion premises at the inclusive threshold
+`19003/1000`, it forces `lambda_max(Gamma_2) > 4-s^2+1/125` on closed parent
+129. The physical upper covariance is `Gamma_2 <= (4-s^2)I`.
+
+The ordered transfer removes six leaves from the parent127 residual. The
+partition still has 211,691 leaves, with 177,437 excluded and 34,254 residual.
+Its first residual tag is `(147, "")`. The global inclusive threshold remains open.
