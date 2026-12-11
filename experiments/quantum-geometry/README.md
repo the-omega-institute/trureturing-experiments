@@ -4,6 +4,8 @@ These programs accompany the book [Geometric Intuition for Quantum Computing](ht
 
 A spherical shell with a single equation of state has two radially stable radii, the same exterior ADM mass, and different central clock rates. The exact replay checks the material law and the conditional two-path clock channel in §39.13. [Bistable shell and central clock](bistable-shell-clock.md)
 
+The quadratic octant-edge replay checks the cycle trace equation through 36 blocks of two steps each. [Finite block periods](octant-edge-block-periods/README.md)
+
 An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
 
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
