@@ -3173,6 +3173,352 @@ also reconstructs the R116 upper witness and checks the hypotheses
 of its strict Bob-plane descent. The exact optimum remains open.
 
 
+### Exact closed cover at \(1/10319\)
+
+In the registered real fixed-mask PPT model, at purity at least \(49/625\)
+and at exact purity \(49/625\), the attained minimum satisfies
+\[
+ \frac1{10319}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}} .
+\]
+The increase over \(1/10320\) is \(1/106492080\).
+Use the same mask, frame, 58 closed strips, physical rectangle–wing
+inequalities, and directed rational roots as in the preceding section,
+with all width-dependent quantities recomputed at \(M=25/10319\).
+The excluded closed projective half-widths are \(1/10319,1/20638\).
+The corresponding normalized POVM half-widths are \(1/165104,1/330208\).
+
+In ascending strip order and high-child-first traversal, the first
+unexcluded depth-14 cell lies in \([118,473/4]\). Its closed box is
+\([127/128,1]^2\) in \((t,v)\), where \(t=(\delta-h)/(d-h)\).
+The largest of its 21 squared demand-minus-cap gaps is in
+\([-27351799,-27351798)/10^{12}\). On this cell the disjoint-output
+Gram reserve has \(q/A\in[112381422105,112381422106)/10^{12}\),
+where \(q=zu\) and \(A=z(1-k^2)\). Both branch curvatures are
+negative, so the canonical Gram test admits zero reserves and gives
+the same gaps. The closed split at \(t=255/256\) excludes both children.
+In increasing \(t\) order their moment margins are in
+\([1433107212,1433107213)/10^{12}\) and
+\([582213135,582213136)/10^{12}\).
+
+The inherited physical midpoint replay excludes all 1,156 leaves with
+257 wing-trace cuts and 899 strict moment cuts. Its maximum depth is 15
+at cap 19, with zero unresolved cells. Its least positive moment margin
+is in \([5285127,5285128)/10^{12}\). Compactness and radial mixing give
+strictness at the two purity conventions. The invocation reconstructs
+the R116 upper witness and checks the hypotheses of its strict Bob-plane
+descent.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10319
+~~~
+
+
+### Exact closed cover and same-state marginal cut at \(1/10318\)
+
+In the registered real fixed-mask PPT model, at purity at least \(49/625\)
+and at exact purity \(49/625\), the attained minimum satisfies
+\[
+ \frac1{10318}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}}.
+\]
+The increase over \(1/10319\) is \(1/106471442\). The excluded closed
+projective half-widths are \(1/10318,1/20636\), and the normalized POVM
+half-widths are \(1/165088,1/330176\).
+
+Use the same 400 real projectors in dimension \(5\otimes5\), traded mask
+of 48 wide ports, centered parity split \(25\rho=I+V+X\), and frame
+bounds as above. Recompute the strip geometry, scalar projection trace
+cap, and physical moment bounds at \(M=25/10318\) for all 58 closed
+strips, with directed roots on the \(10^{-12}\) grid. The inherited
+physical midpoint cover reaches depth 15 at cap 19. Its two closed
+children at each split retain the shared boundary. Exact area accounting
+gives 1,168 excluded leaves (258 wing-trace and 910 strict moment cuts),
+1,110 splits, and zero unresolved cells. The least positive unsquared
+moment margin lies in \([91414,91415)/10^{12}\).
+
+The inherited cover first splits a depth-14 parent on strip
+\([471/4,118]\), the 38th strip in ascending order. In high-child-first
+order this parent is \([127/128,1]^2\) in \(((\delta-h)/(d-h),v)\).
+Its best squared gap over 21 evaluations lies in
+\([-4006904,-4006903)/10^{12}\). In the Gram test with \(q=zu\) and
+\(A=z(1-k^2)\), \(q/A\) is in \([112373402181,112373402182)/10^{12}\).
+Both curvatures are negative, so the test admits zero reserves and
+leaves all 21 response pairs equal to the inherited ones. Splitting
+the parent at \((\delta-h)/(d-h)=255/256\) gives two closed children
+whose positive moment margins in increasing \(\delta\) order are in
+\([1496866544,1496866545)/10^{12}\) and
+\([645852879,645852880)/10^{12}\).
+
+#### Kernel-plane contribution on the first parent
+
+Use the stronger wing's factor labels for the geometric argument, as
+above. Write \(Y=X/\sqrt z\), \(R=A_0\otimes U_0\),
+\(W_R=A_0^\perp\otimes U_0\), \(N=A_0^\perp\otimes U_0^\perp\), and
+\(U_0^\perp=W'_0\oplus\mathbb R\lambda\). Use \(a_0\otimes\lambda\)
+in the inherited 24-direction spectral subspace, with
+\(T=a_0\otimes W'_0\), \(T'=a_1\otimes W'_0\), and orthonormal
+\(a_0,a_1\) in \(A_0\). In each physical orientation set
+\[
+ \begin{aligned}
+ e&=\|P_NY|_R\|_F^2,& j&=\|P_{W_R}Y|_T\|_F^2,\\
+ \gamma&=\|P_{A_0\otimes\lambda}Y|_{W_R}\|_F^2,&
+ g_2&=\|P_{A_0^\perp\otimes\lambda}Y|_T\|_F^2 .
+ \end{aligned}
+\]
+Partial-transpose oddness exchanges weak indices. Thus \(\gamma\)
+is also the rectangle leakage into \(A_0^\perp\otimes\lambda\), and
+the distinct \(W'_0\) leakage includes \(j\). Hence
+\(0\le\gamma\le e-j\). The product-vector estimate gives
+\(g_2\ge p(\delta)-\gamma\). The three output spaces \(T'\), \(W_R\)
+and \(A_0^\perp\otimes\lambda\) are orthogonal, giving
+\(L_T/z\ge2k_{\rm phys}^2+j+g_2\).
+
+With the same \(\bar w\) and \(k_0\) as in the two-wing trace bound,
+let \(c=(k_0-\bar w)/(4\bar w(k_0+\bar w))\) and \(G=4k_0c\).
+The inherited signed wing trace bound gives
+\(k_{\rm phys}\ge A(\delta)-w+c\gamma\). Both \(k_0\) and
+\(A_- - w_+\) are lower bounds for \(A(\delta)-w\), so for the cell's
+\(k=\max(k_0,A_- - w_+)\) we have \(2k_{\rm phys}^2\ge2k^2+G\gamma\).
+The exact strip guard gives \(G>1\). For the cell lower bounds
+\(p=p_-\) and \(y_{\rm lo}=\max(0,2z-U+(13/5)R_-)\) on
+\(2z-L_T\), define
+\[
+ H=2-p-2k^2-y_{\rm lo}/z .
+\]
+Combining the inequalities gives \(j+(G-1)\gamma\le H\).
+For the audited feedback states \(H\ge0\). In particular
+\(\gamma\le\gamma_{\rm hi}=\min(e_{\rm hi},H/(G-1))\) and \(j\le H\).
+
+Write \(d_W\) for the centered weak marginal trace on \(W'_0\) and
+\(d_\lambda\) for its expectation on \(\lambda\). With \(\alpha=13/5\),
+the rectangle contributes \(\alpha z((e-\gamma)/2-\gamma)\)
+to \(d_W/2-d_\lambda\), the wing contributes at least
+\(3zk_{\rm phys}^2+zj-L_T\), and the \(\sigma_T P_T\) term contributes
+\(\sigma_T\). The center cancels. Therefore
+\[
+ g_K=\sigma_T+z(3k^2-2+\alpha(e_{\rm lo}/2-3\gamma_{\rm hi}/2))+y_{\rm lo},
+ \qquad d_W/2-d_\lambda\ge g_K+zj .
+\]
+The inherited lower bound \(g_{\rm old}+(49/10)zj\) also holds on
+this same state. The weak-marginal projection onto
+\(\operatorname{diag}(1/2,1/2,-1)\) on \(W'_0\oplus\mathbb R\lambda\)
+is orthogonal to the \(U_0\)-versus-complement trace charge and has
+squared norm at least
+\[
+ \frac23\max(0,g_K+zj,g_{\rm old}+(49/10)zj)^2 .
+\]
+
+For each of the five matched metrics in each physical orientation,
+minimize projected parity plus the weak \(U_0\) increment and this
+complement charge on the closed inherited \(j\) interval. Use the
+intersections of the three affine terms in the maximum and the clipped
+rational quadratic vertex on each piece. Compare this minimum with the
+uniform parity floor plus the complement charge at \(j=0\). Charge
+the constant weak and strong marginal floors once, take the minimum
+over the matched metric caps and the inherited cap in each orientation,
+then the maximum of the two orientation caps. Use the same three
+supporting slope pairs and feedback as in the physical cover.
+
+On the first parent, either narrowing the leakage interval alone or
+improving the uniform term alone reproduces the 21 inherited exact
+response pairs. The joint marginal charge closes the parent at the
+split slope of the second feedback iterate, on the inherited \(j\)
+interval, with six response pairs. Adding \(j\le H\) to that joint
+charge gives exactly the same six pairs. At the same demand and
+feedback trace cap, the squared gap changes from
+\([-9165577,-9165576)/10^{12}\) to \([1349630,1349631)/10^{12}\).
+The unsquared margin is in \([3545323,3545324)/10^{12}\), and the
+single closed cut covers exactly the union of the two midpoint
+children. This gives a local substitution removing one split and
+one leaf. The replay verifies the inherited cover and this
+substitution separately.
+
+Compactness and radial mixing give strictness at the purity floor and
+at exact purity. The same invocation reconstructs the exact R116
+witness with width in
+\((354253082797682393226303948598,354253082797682393226303948599)/10^{32}\)
+and checks the binding-port hypotheses of its strict Bob-plane descent.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10318
+~~~
+
+
+### Selected-column Gram reserve and the strict width \(1/10317\)
+
+In the registered real fixed-mask PPT model, the attained minimum at
+purity at least \(49/625\), and also at exact purity \(49/625\), satisfies
+\[
+ \frac1{10317}<m_*<w_{116}<
+ \frac{354253082797682393226303948599}{10^{32}}.
+\]
+The increase over \(1/10318\) is \(1/106450806\). The excluded closed
+projective half-widths are \(1/10317,1/20634\), and the corresponding
+normalized POVM half-widths are \(1/165072,1/330144\).
+
+Use the same real trace-one \(5\otimes5\) PPT state class, 400 product
+projectors centered at \(1/25\), and fixed mask of 48 wide and 352
+narrow ports. With \(M=25/10317\), use the centered even/odd decomposition
+\(25\rho=I+V+X\) and the inherited frame, strip trace budget, Schur
+deficit, and matched physical inverse metrics. In units of \(M^2\) the
+caps on \(F_0,E_0,E_0+2F_0,E_0+2F_B,7E_0+3F_B\) are
+\(123,129,371,371,1266\), respectively. Recompute the strip geometry,
+including \(X^2\preceq zI\), on the same 58 closed strips at this \(M\),
+using the directed \(10^{-12}\) root grid. Keep the three inherited
+supporting slope pairs and at most twelve trace feedback steps per
+cell.
+
+#### Two-column Gram and parity bounds
+
+Use the same physical factor labels as at \(1/10318\). Write
+\(Y=X/\sqrt z\), \(R=A_0\otimes U_0\),
+\(W_R=A_0^\perp\otimes U_0\), \(N=A_0^\perp\otimes U_0^\perp\), and
+\(U_0^\perp=W'_0\oplus\mathbb R\lambda\). Let
+\(T=a_0\otimes W'_0,\ T'=a_1\otimes W'_0\), with orthonormal
+\(a_0,a_1\) spanning \(A_0\). Use
+\[
+ e=\|P_NY|_R\|_F^2,\qquad j=\|P_{W_R}Y|_T\|_F^2,\qquad
+ N_\lambda=A_0^\perp\otimes\mathbb R\lambda,\qquad
+ N_W=A_0^\perp\otimes W'_0 .
+\]
+The rectangle has output only in \(R+N\), with a
+\(\sqrt{1-\delta}\) isometry into \(R\). Restrict the contraction
+\(Y^2\preceq I\) to \(R_0=a_0\otimes U_0\), a two-dimensional
+subspace of \(R\). For \(C_0=P_NY|_{R_0}\) this yields the principal
+Gram bound \(0\preceq C_0^*C_0\preceq\delta I_{R_0}\).
+Oddness under transposing the weak indices exchanges \(u\in U_0\)
+and \(w\in W'_0\) in the entries
+\(Y[a_i,w;a_0,u]=-Y[a_i,u;a_0,w]\) for \(a_i\in A_0^\perp\).
+Thus the \(N_W\) component of these two columns has squared Frobenius
+norm \(j\). Let \(\gamma_0=\|P_{N_\lambda}Y|_{R_0}\|_F^2\).
+Orthogonality of \(N_\lambda,N_W\) gives
+\[
+ j+\gamma_0=\operatorname{tr}(C_0^*C_0)\le\min(e,2\delta).
+\]
+Symmetry and oddness under both local transposes give the same proof
+after interchanging the physical factors.
+
+Put \(g_2=\|P_{N_\lambda}Y|_T\|_F^2\). The same weak-index
+identity exchanges \(\lambda\) with the corresponding \(U_0\) and
+\(W'_0\) indices. The strong wing annihilates \(\lambda\), so the
+squared norm of \(Y(a_0\otimes\lambda)\) is \(\gamma_0+g_2\).
+The inherited 24-direction spectral bound for this product vector
+gives \(\gamma_0+g_2\ge p(\delta)\), where
+\(p(\delta)=\sqrt{(1-\delta)(1-6d+5\delta)}\).
+In a closed cell with \(\delta\le u\), \(e_-\le e\le e_+\), take
+\(B=\min(e_+,2u)\). Whenever \(j+\gamma_0\le B\), both bounds on
+\(j+\gamma_0\) give
+\[
+ g_2\ge p(\delta)-e+j+\max(0,e-B).
+\]
+The \(T',W_R,N_\lambda\) outputs from \(T\) are mutually orthogonal.
+The \(T'\) block is a \(k_{\rm phys}\) isometry with
+\(k\le k_{\rm phys}\le\sqrt{1-\delta}\), where \(k\) is the cell
+lower bound. Thus \(L_T/z\ge2k_{\rm phys}^2+j+g_2\) and
+\[
+ k_{\rm phys}^2+j\le K_B=(2-p_-+B-y_{\rm lo}/z)/2 ,
+ \qquad 2z-L_T\ge y_{\rm lo}.
+\]
+Here \(p_-\) is the inherited cell lower bound on \(p\) and
+\(y_{\rm lo}=\max(0,2z-U+(13/5)R_-)\) is recomputed at each
+feedback cap \(U\). When \(K_B<k^2\) the cell cannot contain a
+feasible state. Otherwise its leakage range tightens to
+\(0\le j\le\min(J,K_B-k^2)\) from the inherited \(0\le j\le J\).
+
+Set \(\alpha=13/5,\ r=\sqrt{1-\delta}\). The inherited disjoint
+odd contributions, divided by \(z^2\), have sum
+\[
+ (\alpha r)^2(e-j)+(\alpha r-k_{\rm phys})^2j+k_{\rm phys}^2g_2 .
+\]
+The new product bound adds at least \(k^2\max(0,e_--B)\) to the
+uniform parity floor in these units. For the projected floor put
+\(a_*=\alpha\,\operatorname{down}\sqrt{1-u}\) and \(s=7/10\).
+Since \(a_*/s-1>0\), the square
+\(a_*(k_{\rm phys}-s)^2/s\ge0\) gives
+\[
+ 2a_*k_{\rm phys}-k_{\rm phys}^2
+ \le a_*s+(a_*/s-1)(K_B-j).
+\]
+To bound the projected sum, replace \(\alpha r\) by \(a_*\) in
+both squares and use \(g_2\ge0\), so \(k_{\rm phys}^2 g_2\ge k^2g_2\).
+Relative to the inherited projected polynomial
+\(z^2(C-Lj+Dj^2)\), with \(D=a_*/s-1\), use
+\(C+k^2\max(0,e_--B)\), \(L-D(e_+-B)/2\), and the tighter
+leakage range. These are two valid floors for the same parity
+reserve. For each of the five matched metrics, minimize the
+projected floor plus the inherited weak-marginal increments on the
+closed leakage interval, using the clipped quadratic vertex on each
+piece separated by the complement activation. Compare with the
+uniform floor plus the complement charge at \(j=0\). Charge the
+constant weak and strong marginals once and take the minimum with
+the inherited cap in each physical orientation, then take the
+maximum over the two orientations. The result is valid pointwise
+at the current feedback cap.
+
+#### Combining the trace loss on the first parent
+
+The global cover uses \(B=\min(e_+,2u)\). Its first split at depth
+14 in ascending-strip, high-child-first order is in strip
+\([471/4,118]\), the 38th strip, with normalized
+\(((\delta-h)/(d-h),v)\) range \([127/128,1]^2\).
+For this parent the inherited signed wing trace bound strengthens
+the two-column estimate. Set
+\[
+ \bar w=\operatorname{up}\sqrt{2(d-h)/g},\qquad
+ G=\frac{k_0(k_0-\bar w)}{\bar w(k_0+\bar w)},\qquad
+ \gamma=\|P_{N_\lambda}Y|_R\|_F^2.
+\]
+The strip verifies \(1<G<2\). The inherited wing inequality gives
+\(2k_{\rm phys}^2\ge2k^2+G\gamma\). Since
+\(0\le\gamma_0\le\gamma\) and
+\(L_T/z\ge 2k_{\rm phys}^2+j+p(\delta)-\gamma_0\), we obtain
+\[
+ j+(G-1)\gamma\le H=2-p_--2k^2-y_{\rm lo}/z .
+\]
+Feasibility requires \(H\ge0\). As \(0<G-1<1\), this gives
+\((G-1)(j+\gamma_0)\le H\) and \(j\le H\).
+Use \(B=\min(e_+,2u,H/(G-1))\) in the preceding parity and trace
+formulas and add \(H\) to the minimum defining the upper endpoint
+of the \(j\) interval. This cut uses the inherited physical marginal
+charges.
+
+On this parent, the inherited physical and selected-column-only
+replays each take 21 response evaluations and leave the parent
+unresolved at depth zero relative to it. Their best squared gaps
+are in \([-20665642,-20665641)/10^{12}\) and
+\([-7299192,-7299191)/10^{12}\), respectively. The combined replay
+excludes the whole parent after nine evaluations. At the decisive
+common demand and feedback cap, the squared gap is in
+\([-20547924,-20547923)/10^{12}\) for the inherited response,
+\([-7262768,-7262767)/10^{12}\) for the selected-column-only
+response, and \([11369220,11369221)/10^{12}\) for the combined
+response. The combined unsquared margin is in
+\([29871652,29871653)/10^{12}\).
+
+The selected-column-only global certificate keeps both closed
+children at each alternating \(\delta,v\) midpoint split. At depth
+cap 19 it reaches depth 15, with 1,112 splits. The 258 wing-trace cuts and 912 strict
+moment cuts account for all 1,170 leaves, with zero unresolved cells. The exact excluded areas sum to the full domain
+in each strip. The least positive unsquared moment margin belongs
+to \([1732648,1732649)/10^{12}\). The first-parent combined result
+is a local audit of this cover.
+
+Compactness and continuity give attainment and strictness of the
+closed exclusion. Radial mixing with \(I/25\) preserves PPT and
+scales the projective widths linearly and the excess purity
+quadratically, giving the same minimum at purity equality. The
+replay reconstructs the exact R110, R114, and R116 witnesses below.
+The exact R116 width is in
+\((354253082797682393226303948598,354253082797682393226303948599)/10^{32}\).
+The existing binding-port and Bob-plane descent argument supplies
+the strict upper inequality \(m_*<w_{116}\).
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-four-port-calibration.py --ppt-10317
+~~~
+
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
