@@ -1,0 +1,72 @@
+{
+  "scope": "comparison of two independently authored finite enclosures",
+  "program_sha256": "7c1acb5f12737b66f1c0bf87c6c965326d1762ce6e33609119f5e46b1dc9c9ba",
+  "dependency_sha256": {
+    "acquire_one_node.py": "96e8f0467021d49815a458369776dc09ed391a859c1e2870839dec0d778556b0",
+    "acquired_node.json": "a03611cc69d9e5805f3f3be05fe64e87b612c2787158b36424eaa4ebbcc9f862",
+    "refined_source.json": "ee15f3ed3a4a7b2b743f83f5e7b1e1101d8a7a39105eba5b86e408743d3f7cd2",
+    "fixed_parent_level.json": "b5da6b8fdadbd00786db61f14b9fae1577b3092ec289f94cbb076d1d038b1b6d",
+    "review/independent_one_node.py": "e6a73d922915708683b6fd0e06807c8b84ca6a7a9214d1549b40440e4b18022b",
+    "review/independent_one_node.json": "10c290cf34af9e43a7f3bad01c05895b6f7f5466a14f42734a0fa0825f198d61"
+  },
+  "conditional_parent_sign": -1,
+  "conditional_parent_straddle_excluded": true,
+  "next_V14_outward_band": [
+    "3592986030148793/100000000000000",
+    "110523459775277/500000000000"
+  ],
+  "next_V14_inner_bounds": [
+    "[35.9298603014879394013989175070892688105968779552298075081128008841862454471081466726170501233321261891148133125268961005987740855592183097953032507479869968540758109776372198955344 +/- 2.52e-179]",
+    "[221.046919550553153671645776384998481580350170278891099954652057151828181477497393037708158994446775164708277658606622366634687014124662121780122758593701852923317236474770905197840 +/- 5.06e-180]"
+  ],
+  "next_t_numerator": [
+    77057,
+    21859
+  ],
+  "next_A_coefficient_pairs": [
+    [
+      29675,
+      77057
+    ],
+    [
+      8418,
+      21859
+    ]
+  ],
+  "next_physical_orientation": 1,
+  "next_return_integrals_required": 28,
+  "next_return_raw_offsets_required": 13,
+  "next_complete_return_established": false,
+  "original_pair_excluded": false,
+  "physical_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "owner_program_bound": 1,
+    "independent_program_bound": 1,
+    "independent_output_sealed": 1,
+    "current_source_bound": 1,
+    "fixed_independent_inputs": 7,
+    "same_owner_and_independent_inputs": 7,
+    "same_literal_signed_node": 1,
+    "accelerated_full_finite_sum_matches_independent_eight_terms": 1,
+    "complete_source_agreement": 3,
+    "same_complete_remaining_half_line": 1,
+    "all_twenty_allowances_on_both_paths": 1,
+    "complete_positive_analytic_component_agreement": 20,
+    "other_nineteen_strings_identical": 19,
+    "full_reverse_conversion_metadata_retained": 1,
+    "actual_reverse_conversion_leaf_retained_inside_finite_source": 1,
+    "inherited_finite_radius_not_subtracted": 1,
+    "original_parent_and_root_band_agreement": 4,
+    "conditional_signed_parent_and_straddle_agreement": 1,
+    "full_original_denominator_straddle_margin": 1,
+    "same_original_pair_entirely_below_parent": 1,
+    "outward_next_reciprocal_chart": 1,
+    "positive_next_physical_orientation": 1,
+    "same_native_original_chart": 3,
+    "no_formal_or_original_pair_overclaim": 3
+  },
+  "total_assertions": 82,
+  "total_executed_overlapping_assertions": 250
+}
