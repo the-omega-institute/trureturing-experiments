@@ -1,0 +1,118 @@
+{
+  "scope": "finite-source comparison and exact next chart proposal; no complete new supplier bound",
+  "program_sha256": "c2d28773e6a1648f6d00f335c0a71065f80595f9d3917f49b6dc5661548ee06c",
+  "input_sha256": {
+    "acquired_node.json": "7512598d9da2204732a2665c1335069b7e9ff1f9466627deee0ae35f0dcd5c3c",
+    "refined_source.json": "31f68579dc0ccfc14023505ad201c70ac80c20f4ded8c9a3ab0c3cd1578ea0db",
+    "fixed_parent_level.json": "afff5717ee9e5b63c617b52dfd8a2bda72885777d6f492f4a2a3d25d2eb6aedc",
+    "review/independent_difference_node.py": "d66da186aedadf13b5f2dad5d5dafd3e55e6b099b83842bc9cf1aa96f77f8d7d",
+    "review/independent_difference_node.json": "f265851bd19a37262ef389c4676c3fc8078f6bb2b4f69e13667d463c0702b72b"
+  },
+  "other_nineteen_strings_byte_exact": true,
+  "all_twenty_allowances_retained": true,
+  "owner_contains_independent": true,
+  "finite_radius_extra_exact": "2^-1022",
+  "complete_radius_extra_exact": "2^-1004",
+  "next_coordinate": "u=v46/(1-v46)=1/(V14-47)",
+  "next_same_original_band": [
+    "[0.0231460993082523957442912154339185662518986580963305336410545403089964642790607571872855950587956180789581316868127071719926725618863245240991745401910947056383832412843561053568157 +/- 3.24e-182]",
+    "[6.38099187995302631877275305336692794658993341782306853362184110566506778180824836992272120148644072891717680065865422927807234109810045621296160604341413931244280797478476424622513 +/- 1.54e-180]"
+  ],
+  "next_physical_orientation": -1,
+  "next_numerator_chain": [
+    [
+      3643538,
+      77057
+    ],
+    [
+      1403143,
+      29675
+    ],
+    [
+      837252,
+      17707
+    ],
+    [
+      565891,
+      11968
+    ],
+    [
+      271361,
+      5739
+    ],
+    [
+      23169,
+      490
+    ],
+    [
+      16502,
+      349
+    ],
+    [
+      6667,
+      141
+    ],
+    [
+      3168,
+      67
+    ],
+    [
+      331,
+      7
+    ],
+    [
+      189,
+      4
+    ],
+    [
+      142,
+      3
+    ],
+    [
+      47,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "next_supplier_complete_bound_proved": false,
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "exact_producer_program_binding": 1,
+    "independent_program_sealed_before_producer_reads": 1,
+    "same_acquisition_source_and_physical_consumer": 1,
+    "actual_unchanged_prior_inputs": 23,
+    "independent_production_did_not_read_current_owner": 1,
+    "same_actual_historical_difference_node": 1,
+    "actual_signed_node_agrees": 1,
+    "whole_strict_tail_agrees": 1,
+    "all_actual_prefix_budgets_and_mean_agree": 1,
+    "all_twenty_allowances_byte_exact_between_producers": 1,
+    "all_twenty_analytic_allowances": 1,
+    "other_nineteen_original_strings_byte_exact": 19,
+    "every_inherited_finite_leaf_and_boundary_retained": 6,
+    "historical_difference_metadata_not_previous_single_cutoff": 1,
+    "owner_outward_balls_contain_independent_results": 1,
+    "exact_binary_radius_granularity_difference": 1,
+    "full_owner_parent_contains_independent_endpoint": 2,
+    "complete_conditional_parent_sign_and_straddle_agree": 1,
+    "same_original_pair_common_side_both_computations": 1,
+    "same_stronger_inherited_original_gap_barrier": 1,
+    "no_unproved_acceptance_or_root_exclusion": 3,
+    "next_same_original_shift47_band_positive": 1,
+    "next_shift47_exact_t_chart_and_negative_orientation": 1,
+    "next_chart_uses_same_literal_original_physical_roots": 1,
+    "exact_shift47_without_fake_reciprocal_depth": 1,
+    "next_full_physical_denominator_transport": 1,
+    "all_original_affine_coefficients_rebased_by_one_shift": 13
+  },
+  "total_assertions": 87
+}
