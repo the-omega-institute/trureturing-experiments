@@ -170,10 +170,11 @@ fn audit_row<'py>(
         floating[6] + floating[7] < 0.0,
         floating[6] - floating[7] > 0.0,
     );
+    let proposed = ["inactive", "indeterminate", "negative", "positive"][usize::from(proposal)];
     let result = json!({
         "row_id": id, "kind":kind, "C":c.each_ref().map(integer), "D":d, "q0":x.to_string(),
         "q1":q1.to_string(), "exp_T1":t1.to_string(), "R_lower":integer(&r),
-        "guard_bits":bits,"active":active,"proposed":["inactive","indeterminate","negative","positive"][usize::from(proposal)],
+        "guard_bits":bits,"active":active,"proposed":proposed,
         "disagreements":disagreements,"gpu_error_bits":error
     });
     py.import("json")?
