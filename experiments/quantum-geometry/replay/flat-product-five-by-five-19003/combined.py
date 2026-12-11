@@ -73,7 +73,8 @@ def partition_summary(base, excluded, opened, tagged_hash):
     }
 
 
-def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, residual, *, balanced=False):
+def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, residual, *,
+                    balanced=False, full_parents=False, principal_angle_family=False):
     reduced = inputs / "reduced"
     directory = work / "reduced"
     directory.mkdir()
@@ -153,7 +154,14 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                 "min_low_margin_bracket_1e12", "internal_r_midpoint_split_row")},
         },
     }
-    if balanced:
-        extend = runpy.run_path(str(HERE / "balanced.py"))["extend"]
-        return extend(bundle, post, geo["selected_rows"], report, excluded, opened, BASE, partition_summary)
+    if balanced or full_parents:
+        extension = runpy.run_path(str(HERE / "balanced.py"))
+        report = extension["extend"](bundle, post, geo["selected_rows"], report,
+                                     excluded, opened, BASE, partition_summary)
+        if full_parents:
+            report = extension["extend_full_parents"](bundle, post, report, excluded, opened,
+                                                       BASE, partition_summary)
+    if principal_angle_family:
+        extend = runpy.run_path(str(HERE / "principal-angle.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     return report
