@@ -1,0 +1,71 @@
+name: Exact prime slab boxes
+on:
+  pull_request:
+    paths:
+      - 'experiments/prime-slab-box/**'
+      - '.github/workflows/prime-slab-box.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/prime-slab-box/**'
+      - '.github/workflows/prime-slab-box.yml'
+permissions:
+  contents: read
+jobs:
+  grid:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/prime-slab-box
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-experiments
+          ref: 548946cde1534c491e52e016f9eda9adadea7ae9
+          path: experiment
+          sparse-checkout: docs/reports/prime-slab-q23-q29-q31-20260914
+          persist-credentials: false
+      - name: Compare all retained prime slab boxes and exact node keys
+        working-directory: source/experiments/prime-slab-box
+        run: |
+          cargo fmt --check
+          cargo test --locked
+          cargo build --release --locked
+          python3 -B tests/archive.py "$GITHUB_WORKSPACE/experiment/docs/reports/prime-slab-q23-q29-q31-20260914" target/release/trureturing-prime-slab-box
+      - name: Verify the strict cutoff and reflection mask
+        if: matrix.platform != 'linux-aarch64'
+        working-directory: source/experiments/prime-slab-box
+        shell: bash
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            archive=verus-0.2026.04.24.f8e1704-x86-linux.zip
+            digest=36b3268ed3a70d948d0d7cb59a5397c54c52e519fc4a644311dadec02d240ce9
+            verifier=verus-x86-linux/verus
+          else
+            archive=verus-0.2026.04.24.f8e1704-arm64-macos.zip
+            digest=023e0a6e67bb9927f43a8757ebdec318b50cbfe1fec4a1c320c53d5fd71008e7
+            verifier=verus-arm64-macos/verus
+          fi
+          curl --fail --location --retry 3 "https://github.com/verus-lang/verus/releases/download/release/0.2026.04.24.f8e1704/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "$digest  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/$verifier" --crate-type=lib --no-cheating --no-external-by-default src/policy.rs -o "$RUNNER_TEMP/policy.rlib"
+      - name: Package the tested binary
+        working-directory: source/experiments/prime-slab-box
+        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-box-${{ matrix.platform }}.tar.gz" -C target/release trureturing-prime-slab-box
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-prime-slab-box-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-prime-slab-box-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
