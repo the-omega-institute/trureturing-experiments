@@ -1158,7 +1158,7 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 ### R101 public charged no-call at the larger allowance
 
 At \(a=809539/13750809539\), the minimum hard cap on active paid
-attempts lies in **[1291,1397]**, improving the upper bound from 1410.
+attempts lies in **[1292,1397]**, improving the upper bound from 1410.
 The converse covers privately randomized causal rules using the full
 paid record. The attaining policy is deterministic. The three
 registrations have different budgets.
@@ -1167,7 +1167,7 @@ registrations have different budgets.
 |---|---|---|
 | Good-transfer branch with both errors conditional on \(G\) at most \(1/100\) | \([1289,1394]\) | 1289 |
 | Public charged no-call at \(a_*=3058803/10^{12}\) (#2914) | \([1290,1394]\) | 1290 |
-| Public charged no-call at \(a=809539/13750809539\) | \([1291,1397]\) | Exact minimum within the interval |
+| Public charged no-call at \(a=809539/13750809539\) | \([1292,1397]\) | Exact minimum within the interval |
 
 Use the registration above with the larger allowance in the marginal
 premise \(P_h(G^c)\le a\) for each hypothesis. The public calibration
@@ -1192,7 +1192,7 @@ requires \(P(|T|=1)\le4/25\) and \(E[T]\le0\). The signal requires
 effective conditional target is
 \((1/100-a)/(1-a)=1242714149/125000000000\).
 
-#### Cap 1290 is excluded
+#### Cap 1291 is excluded
 
 Assume the class admits the replayed full-record causal pair with a
 common fixed public label \(J\) and equal pre-active failure masses
@@ -1201,15 +1201,15 @@ common conditional lift to all 64 fine atoms, and the likelihood
 recurrence above with one extra paid layer. The private instrument
 tags preserve the paid marginals and may determine later instrument
 actions. Marginalizing the tags can only increase overlap. Padding to
-1290 paid attempts handles early stopping. For any tester with
+1291 paid attempts handles early stopping. For any tester with
 conditional positive-call probability \(r(x)\) on paid record \(x\),
 including a tester using private coins, the weighted loss density is
 \(C P_0(x)r(x)+P_1(x)(1-r(x))\ge\min(CP_0(x),P_1(x))\).
 
 At \(C=1025047023/10^9\), the replay gives overlap at least
-\(L=86749138/(2^{32}-1)\). The charged weighted loss is at least
+\(L=86540024/(2^{32}-1)\). The charged weighted loss is at least
 \((1-a)L+(1+C)a\), which exceeds \((1+C)/100\) for
-\(a>410853356765687/15655930175676568700\).
+\(a>8701666924422557/172219414212442255700\).
 
 #### Cap 1397 is attained
 
@@ -1230,9 +1230,9 @@ marginal failure bound on that side. The charged bounds at the
 registered larger allowance are \(109941862939/11000647631200\) and
 \(54936998103/5500323815600\), each below \(1/100\). The size bound
 gives the inclusive upper allowance \(21386917/330021386917\).
-Together, the certificates give **[1291,1397]** for common allowances in
+Together, the certificates give **[1292,1397]** for common allowances in
 \[
-\left(\frac{410853356765687}{15655930175676568700},\,
+\left(\frac{8701666924422557}{172219414212442255700},\,
       \frac{21386917}{330021386917}\right].
 \]
 Physical attainment of the pre-active calibration allowance remains

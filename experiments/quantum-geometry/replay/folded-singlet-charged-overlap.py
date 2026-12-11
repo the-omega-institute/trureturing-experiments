@@ -16,7 +16,7 @@ if not __debug__:
 
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("--larger-allowance", action="store_true",
-                    help="certify exclusion at cap 1290")
+                    help="certify exclusion at cap 1291")
 larger_allowance = parser.parse_args().larger_allowance
 
 HERE = Path(__file__).resolve().parent
@@ -114,7 +114,7 @@ height = 1000
 base = Q(height + 1, height)
 unit = 2**32 - 1
 radius = 16*height
-cap = 1290 if larger_allowance else 1289
+cap = 1291 if larger_allowance else 1289
 window = 120
 center_cut = Q(1023, 1000)
 s_grid = [Q(i,100000) for i in (10000,10001,10003,10007,10015,10030,10060,10120,10250,10750,16000)]
@@ -165,7 +165,7 @@ print(f"PASS {count*len(s_grid)} exact 64-atom lifts and likelihood brackets [{m
 payload_digest = sha256(payload.encode()).hexdigest()
 print("payload SHA256", payload_digest, flush=True)
 assert payload_digest == (
-    "2b42a43002fcd50a4a5fb42d3f9c1c6d36829c3d0e402534a34b6d1f430ad42b"
+    "84fc8ce89768e2bca2a767b06b8c820b611efdf4964e1266395e584ebcdd5502"
     if larger_allowance else
     "d9a94c53c22e2020c8397670d93b9e0ef3d6bec249e6c8a23e8cb6b95f98dc32"
 )
@@ -186,15 +186,16 @@ attempts, *entries = map(int, lines[2].split())
 assert attempts == cap and len(entries) == 2 * window + 1
 if larger_allowance:
     previous_cap, *previous = map(int, lines[0].split())
-    assert previous_cap == 1289 and len(previous) == len(entries)
-    assert previous[window + 3] == 87002789
+    assert previous_cap == cap - 1 and len(previous) == len(entries)
+    assert sha256(lines[0].encode()).hexdigest() == "fc3fcea31bdb75a6d48363112905525bb32d836abaf200969817e5a6f9534f34"
+    assert previous[window + 2] == 86749138
     assert all(0 <= new <= old <= unit for old, new in zip(previous, entries, strict=True))
     row_digest = sha256(lines[2].encode()).hexdigest()
-    assert row_digest == "fc3fcea31bdb75a6d48363112905525bb32d836abaf200969817e5a6f9534f34"
-    print(f"cap1290_row_sha256={row_digest}")
+    assert row_digest == "6af0b0d17d8174892d1f1607248d26af1ce94f5c75d488bacbb1a99e1ca7b0cd"
+    print(f"cap{cap}_row_sha256={row_digest}")
     exponent = 2
     eta = Q(809539, 13750809539)
-    expected = Q(1025047023, 10**9), Q(86749138, unit)
+    expected = Q(1025047023, 10**9), Q(86540024, unit)
 else:
     exponent = 3
     eta = Q(3058803, 10**12)
@@ -209,8 +210,8 @@ conditional_gap = overlap - budget
 allowance_lower = (budget - overlap) / (1 + weight - overlap)
 assert gap > 0 and eta > allowance_lower
 if larger_allowance:
-    assert allowance_lower == Q(410853356765687, 15655930175676568700)
-    assert gap == Q(77269717812575802374751077, 1181185544995580540100000000000)
+    assert allowance_lower == Q(8701666924422557, 172219414212442255700)
+    assert gap == Q(19763367812575802374751077, 1181185544995580540100000000000)
     assert Q(3058803, 10**12) < allowance_lower
 else:
     assert gap == Q(2001506686264904808109890271, 858993459000000000000000000000000)
