@@ -440,10 +440,10 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 47.529815\ {\rm ppm},\\
- 280 & 52.9\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 52.9
+One ppm is \(10^{-6}\) in total variation. Between 47.529815 and 52.80912573
 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model.
@@ -912,8 +912,8 @@ admissibility. At 47.5300 ppm the arbitrary joint-TV adversary attains the
 rowwise maximizing transfer for this fixed controller. The resulting
 worst-fixture risk lies in
 \([50000001053,50000001332]/10^{12}\). This interval applies to the
-fixed action and terminal decision rules in that recurrence. The full-law minimum remains open between 47.529815
-and 52.9 ppm.
+fixed action and terminal decision rules in that recurrence. The selective converse below narrows the open interval for the full-law
+minimum to \((47.529815,52.80912573)\) ppm.
 
 Use the full nominal Bellman capture produced by the 278-shot
 command above and the controller capture from the `--r68-279 237649 237650`
@@ -1317,8 +1317,167 @@ inclusion. The identity law supplies the nominal 278-copy exclusion.
 Radius nesting gives minimum 279 on \([0,47.529815]\) ppm and
 minimum 280 on \([52.9,104.49]\) ppm in the independent
 product, separated local-setting with shared randomness, and
-arbitrary conditional joint-TV models. The remaining open transition
-interval is \((47.529815,52.9)\) ppm, where the minimum is 279 or 280.
+arbitrary conditional joint-TV models by this direct converse. The
+selective converse below extends the 280-copy interval downward.
 The product witness increases disagreeing live masses,
 so the neutral-reset guarantee through 132.2211 ppm applies to
 its own restricted class only.
+
+## Selective full-record converse at 52.80912573 ppm
+
+Use the same 16 fixed fixtures with class sign \(xycz\) and fresh
+independent unfiltered copies. Allow all 25 midpoint PVM settings and
+all 25 fine outcomes per setting, a fixture-independent random tape,
+full causal adaptation and terminal randomization. A controller may
+know the readout law and stop early. Padding with idle shots reduces
+every hard budget of at most 279 copies to the 279-step experiment.
+
+At radius \(p\) ppm put \(d=p/10^6\). On each live Alice pair use a
+fresh symmetric sign swap of probability \(125d/(8k)\), where \(k=2\)
+at Alice setting 4 and \(k=1\) at the other settings. Bob uses identity.
+The exact raw TV conditional on the fixture, setting and past is \(d\)
+at each of the five live settings and zero at idle settings. At each
+live edge the agreeing and disagreeing score masses are
+\(A=14/125-d/k\) and \(B=6/125+d/k\). Each score has two equiprobable
+fine labels. The total hit mass \(q=A+B=4/25\) is constant, and the
+neutral mass \(N=1-kq\) is uniform over its \(25-4k\) labels.
+
+### Selective revelation and causal decoding
+
+In the edge order \((12,03,13,02,23,01)\), the reference uses caps
+\((17,17,17,17,17,22)\). An unknown edge below cap keeps its ordinary
+score. At a capped unknown edge with score \(Cu\), \(u\in\{-1,1\}\),
+keep the ordinary inward score. A capped outward hit gives a blank
+with mass \(B\) and discloses sign \(u\) with mass
+\((A-B)\mathbf{1}_{s_e=u}\). Disclosed signs remain known. The
+reference pools each blank with neutral mass \(N\) and with mass
+\(q\) from each known live edge.
+
+In the visible reference state, split a pooled stay in proportion to
+those component masses, which are independent of the fixture. Decode
+a blank or disclosure as the outward score. For a known hit, use its
+known sign to sample agreement with probability \(A/q\) and
+disagreement with probability \(B/q\). Expand each score and each
+neutral category uniformly over its fine labels. The decoded row
+equals the physical row conditional on the fixture, chosen setting
+and both pasts. Feeding these decoded observations to any physical
+controller and using its next action in the reference reproduces its
+full transcript law by induction. The reference uniform-prior risk
+therefore bounds the physical uniform-prior risk from below, which
+in turn bounds unconditional worst-fixture risk from below.
+
+For unknown edges the posterior likelihood factors are the agreeing
+or disagreeing fine mass to the power of the unsigned score. A
+disclosure restricts compatibility and gives a common likelihood
+factor to compatible fixtures. A pooled stay also gives a common
+factor. The Bellman update maximizes the expected absolute posterior
+class mean over the five live actions and idle. The fixture gauge,
+companion exchange and independent sign reduction give 104472312
+table entries and 721 impossible dependent-sign geometry states.
+
+### Exact enclosure from two replay anchors
+
+The selective replay uses integer microppm inputs \(P\) with
+\(p=P/10^6\) and raw TV \(P/10^{12}\). Its common fine denominator is
+\(4000000000000\). The fine agreement numerators are
+\(224000000000-P\) for the double-setting edges and \(224000000000-2P\)
+for the singleton edges, with each disagreeing numerator equal to
+\(320000000000\) minus its agreeing numerator. The two anchor inputs
+are \(52809110\) and \(52809127\).
+
+The pinned source computes exact integer floors on \(Q=2^{48}\)
+for terminal reliability and each changing probability, with the
+residual assigned to stay. At most four probabilities are floored
+per action and stay is at least \(17/25\). With nearest binary64 and
+contraction disabled, the Bellman arithmetic contributes at most
+\((9/4)2^{-53}\) per reliability step. Indeed, the coarse error bound
+\((1+5h)/Q<1/100\) through \(h=279\) bounds each difference error by
+\(2^{-53}\). The total changing mass is at most \(8/25\). The weighted
+terms, pair sums and four-term sum are below \(1/8,1/4,1/2\) in
+magnitude, respectively. Their errors together with the final addition
+give the stated bound. Nonexpansiveness and the per-step row TV
+bound \(4/Q\) close the coarse induction.
+
+For a captured root \(w\), put \(\widehat R=(1-w)/2\),
+\(E=279(9/4)2^{-53}/2\) and \(\eta=4/[Q(17/25)]\). The dyadic row is
+entrywise at most \(1+\eta\) times its original row because only stay
+can gain mass. Comparing each policy path, taking minima and allowing
+for terminal flooring gives the lower risk bound
+\[
+ L(p)+1/20=(1-279\eta)\bigl(\widehat R-1/(2Q)-E\bigr)
+\]
+at either anchor, where the parenthesized risk is positive. The two
+hexadecimal roots are \(\mathtt{0x1.ccccccceeaa52p-1}\) at 52.809110
+ppm and \(\mathtt{0x1.cccccccc9f7d5p-1}\) at 52.809127 ppm.
+
+For a fixed deterministic reference policy with decision fixed, its
+risk is a polynomial in \(p\) since the conditional rows are affine
+in raw TV. To bound its curvature, write \(U_j=a'_j/a_j\) for the
+log derivative of the conditional probability of the \(j\)-th
+outcome with respect to raw TV, omitting permanently absent outcomes.
+The \(U_j\) are martingale differences conditional on the fixture.
+The second derivative of an error event is its expectation weighted
+by \((\sum_j U_j)^2-\sum_j U_j^2\). The multiplier has mean zero, so
+half its expected absolute value bounds the absolute curvature.
+By orthogonality this is at most \(\sum_j\mathbb E U_j^2\).
+For each action the ordinary edge terms are bounded by
+\(2/(k^2 B_0)\) per edge, where \(B_0=6/125\). At cap they are bounded
+by \((1/B_0+4/(14/125-B_0-2(52.9)/10^6))/k^2\).
+Stay adds at most \(25/17\) since its derivative has magnitude at most
+one. The sum is below 85 per step for \(k=1,2\) on \([0,52.9]\) ppm.
+Converting to derivatives per ppm gives
+\(K=279(85)/10^{12}=4743/200000000000\).
+
+Every fixed policy satisfies the same chord lower bound, so its
+minimum does as well. For \(s=52.809110\), \(t=52.809127\) and
+\(p=52.80912573\), the comparison risk minus \(1/20\) is at least
+\[
+ \frac{(t-p)L(s)+(p-s)L(t)}{t-s}-\frac{K}{2}(p-s)(t-p)
+ =
+ \frac{4077604583422684666066025840905134293}
+      {5459055654197309867032576000000000000000000000000000}>0 .
+\]
+This certifies strict exclusion at the exact raw TV
+\(5280912573/10^{14}\). The radius of this rational chord evaluation
+requires no additional Bellman input unit or cap change.
+
+The witness is admissible at every larger TV budget. The existing
+280-copy joint-TV policy and nominal 278-copy exclusion therefore
+give minimum 279 on \([0,47.529815]\) ppm and minimum 280 on
+\([52.80912573,104.49]\) ppm for stationary independent local product
+readout, separated local-setting readout with hidden fresh common
+randomness, calibrated separated persistent memory under the
+conditional joint-TV bound, and arbitrary conditional joint-TV
+readout. The physical minimax transition in the remaining open
+interval is unresolved. The neutral-reset and historical direct
+certificates retain their original hypotheses.
+
+From the repository root, check the pinned source and inherited
+anchor captures, recompute the exact enclosure, and reconstruct all
+400 fine rows (10000 cells) at the strict witness.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-selective-witness.py
+~~~
+
+To regenerate both captures on x86-64 with AVX2, GCC with OpenMP and
+64-bit OpenSSL, run the exact mixed-cap source recipe below. The
+captures run sequentially. Each needs several GiB of working memory.
+
+~~~sh
+(
+  set -eu
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  c++ -std=c++17 -O3 -fopenmp -march=x86-64-v3 -ffp-contract=off \
+    -Wall -Wextra -Werror -DSELECTIVE=1 -DCAP=17 -DZCAP=22 \
+    "$replay/flat-product-phase-selective-reveal.cpp" -lcrypto -o "$out/selective"
+  for units in 52809110 52809127; do
+    env OMP_NUM_THREADS=8 OMP_PROC_BIND=spread OMP_PLACES=cores \
+      "$out/selective" "$units" > "$out/$units.txt"
+  done
+  python3 -B "$replay/flat-product-phase-selective-witness.py" --captures \
+    "$out/52809110.txt" "$out/52809127.txt"
+)
+~~~
