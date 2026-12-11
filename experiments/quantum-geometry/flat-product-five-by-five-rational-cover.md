@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<3801/200=19.005\) over arbitrary original
+attained maximum \(19\le M<4751/250=19.004\) over arbitrary original
 Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
@@ -1862,6 +1862,42 @@ the lower endpoint 19.
 ~~~sh
 python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --bits 24 --limit 80000
 python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --reverse --bits 24 --limit 80000
+~~~
+
+## A joint corner bound at 19.004
+
+The preceding energy test requires
+\[
+ F(t,r)=\sqrt{(1-t)r}-\sqrt{t(1-r)}-(r-t)\ge h
+\]
+on a possible collision. Bounding the two radicals and the affine
+term independently can overestimate this energy. On a closed cell
+with \(0<t_l\le t_h<r_l\le r_h<1\), check
+\[
+ 16(1-t_h)\ge49r_h,\qquad
+ 16t_l\ge1-r_l,\qquad 1-r_h\ge4t_h .
+\]
+The partial derivatives satisfy
+\[
+ 2F_r=\sqrt{(1-t)/r}+\sqrt{t/(1-r)}-2,\qquad
+ 2F_t=2-\sqrt{r/(1-t)}-\sqrt{(1-r)/t}.
+\]
+The first two guards give roots at least \(7/4\) and \(1/4\) in
+\(2F_r\). The last gives a root at least 2 in \(2F_t\).
+Thus \(F(t,r)\le F(t_l,r_h)\) throughout the cell. One upper and
+one lower rounded square root enclose this single corner. The
+driver takes the minimum of that bound and the preceding bound.
+
+With this inequality the closed threshold \(p_5=4751/250\) is
+excluded. The lower witness still gives 19. The original residual
+test at this threshold identified 407 boxes. The three derivative
+guards hold on each of them, and exact evaluation gives
+\(F(t_l,r_h)-3s_l^2<333/100000\) in every box. The same corner
+argument is now applied during the traversal.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --excess-units 200 --bits 24 --limit 150000
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --excess-units 200 --reverse --bits 24 --limit 150000
 ~~~
 
 ## Regression anchors and numerical scope
