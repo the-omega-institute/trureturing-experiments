@@ -2051,3 +2051,100 @@ Node. The native recurrence needs roughly 5.2 GiB of memory.
     --nominal "$out/nominal.jsonl" --nominal-exit "$out/nominal.exit"
 )
 ~~~
+
+## Weighted full-record converse at 49.224 ppm
+
+Fix one fixture \(f=(x,y,c,z)\in\{-1,+1\}^4\) for all 279 paid
+shots, with terminal class \(\chi(f)=xycz\). The nominal experiment
+uses fresh independent unfiltered copies and the 25 midpoint product
+settings, each with 25 raw cells. At each history, the conditional
+reported row given the true fixture and the chosen setting may vary
+by half-\(\ell^1\) TV at most \(r\) from its nominal row. The TV balls
+constrain each fixture and history node separately. Controllers may
+use the full causal label history,
+including frozen-score reports, and fixture-independent private
+randomization. An early decision can be padded with ignored paid shots.
+
+For a strictly positive prior \(w\) with \(\sum_f w_f=1\), let
+\(S_{279}(w)=\inf_\pi\sum_f w_f\sup_Q
+\Pr_{f,\pi,Q}(\text{error})\). This weighted risk is a lower bound on
+the optimum worst-fixture risk. Use the stationary balanced sign-swap
+law at \(r=6153/125000000\) as a feasible choice for each fixture.
+With \(k\) live edges, each edge has agreement and disagreement masses
+\(A-r/k\) and \(B+r/k\), where \(A=14/125\) and \(B=6/125\).
+Neutral masses stay fixed. Raw TV equals \(r\) on live settings and
+zero on idle settings.
+
+For any fixed controller let \(P\) be the joint law of the fixture and
+full transcript at \(r\), with prior \(w\). Let \(Q\) use the same
+controller, the uniform prior \(u\), and the balanced law at
+\(s=5280912573/10^{14}\). The
+[selective full-record converse](#selective-full-record-converse-at-5280912573-ppm)
+gives \(Q(\text{error})\ge L\), where \(L\) is \(1/20\) plus the
+strict margin in its replay. The controller's kernels cancel in
+the likelihood ratio when its randomization and decision are included
+in the transcript. Each live row contributes conditional chi-square
+\((s-r)^2[1/(A-r/k)+1/(B+r/k)]/k\), maximized at \(k=1\).
+Write \(b=279(s-r)^2[1/(A-r)+1/(B+r)]<1\). The initial second
+moment \(\sum_f u_f^2/w_f\) appears once, since the same fixture
+persists. Iterated conditional expectation and
+\((1+b/279)^{279}\le 1/(1-b)\) give the joint chi-square upper bound
+\(D(w)=(\sum_f u_f^2/w_f)/(1-b)-1\).
+
+If \(P(\text{error})=p\), Cauchy–Schwarz on the centered error
+indicator gives \(L\le p+\sqrt{p(1-p)D(w)}\). For \(0<x<L<1/2\),
+the right side is increasing up to \(1/2\). When
+\((L-x)^2>x(1-x)D(w)\), continuity gives a uniform gap above \(x\)
+for all controllers, proving \(S_{279}(w)>x\). Exact arithmetic gives
+these strict lower bounds.
+
+| Prior \(w_f\) | Strict lower bound |
+| --- | ---: |
+| \(1/16\) | \(24964434109/500000000000\) |
+| \((1+z/10000)/16\) | \(49925610833/1000000000000\) |
+
+Both bounds lie below \(1/20\). The unrestricted 279-shot threshold
+at 49.224 ppm remains open.
+
+The replay checks the inherited selective-revelation captures and
+rational margin, all raw rows for both radii, and the squared
+inequalities at each claimed point and the next \(10^{-12}\) grid
+point. It uses the retained native Bellman anchors.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-weighted-support.py
+~~~
+
+### Finite likelihood lattice at 49.224 ppm
+
+Keep the same once-sampled fixture and the two stationary comparison
+laws. Given a fixture, let \(Z=dQ/dP\) be the likelihood ratio of the
+full transcript from the reference radius to \(49.224\) ppm. The
+controller chooses actions and takes its random draws by the same
+kernels under both laws. Those kernels cancel in \(Z\). A prior tilt
+contributes its density ratio once, before the first shot.
+
+The conditional single-shot ratio has at most three values, one for
+each of agreement, disagreement, and neutral. An idle setting gives
+ratio one. The one-live-edge setting dominates the idle and
+two-live-edge ratios in convex order. The replay compares
+\(\mathbb E[(Z_1-t)_+]\) at every knot of the three distributions.
+The call functions are affine between knots and have equal outer
+pieces because the ratios have mean one. Backward induction gives
+the same domination by the product of 279 independent one-edge
+ratios for the full adaptive transcript. At each step the expected
+future call is convex in the current ratio, and the conditional
+one-step comparison applies at each possible history.
+
+For an error event \(E\) and \(t>0\), write
+\(Q(E)\le tP(E)+\mathbb E_P[(Z-t)_+]\). Evaluate the call on the
+dominating lattice, using trinomial counts and the initial prior
+stratum. At the verified pivot the reference lower bound lies
+strictly between its open and closed upper-tail masses. Filling that
+tie to reach the reference lower bound gives the exact relaxation
+for this likelihood-ratio comparison. The integer replay gives
+strict weighted-risk lower bounds \(0.049965124813059915\) for the
+uniform prior and \(0.049963715351277412\) for
+\(w_f=(1+z/10000)/16\). The relaxed boundary still lies below
+\(1/20\). Feasibility at \(49.224\) ppm with unrestricted causal
+policies and budget 279 remains open.
