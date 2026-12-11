@@ -1,0 +1,19 @@
+R=3 inclusive rows=1 signed modes=50 first row=50 last row=50 axes=2 boundary=8
+R=3 strict rows=1 signed modes=42 first row=42 last row=42 axes=2 boundary=0
+R=63/8 inclusive rows=1 signed modes=386 first row=386 last row=386 axes=2 boundary=0
+R=63/8 strict rows=1 signed modes=386 first row=386 last row=386 axes=2 boundary=0
+R=16 inclusive rows=1 signed modes=1586 first row=1586 last row=1586 axes=2 boundary=0
+R=16 strict rows=1 signed modes=1586 first row=1586 last row=1586 axes=2 boundary=0
+R=17 inclusive rows=2 signed modes=3548 first row=1778 last row=1770 axes=4 boundary=8
+R=17 strict rows=2 signed modes=3540 first row=1770 last row=1770 axes=4 boundary=0
+R=256 inclusive rows=3 signed modes=1235062 first row=411714 last row=411650 axes=6 boundary=0
+R=256 strict rows=3 signed modes=1235062 first row=411714 last row=411650 axes=6 boundary=0
+R=4097/4 inclusive rows=5 signed modes=32958202 first row=6591682 last row=6591554 axes=10 boundary=0
+R=4097/4 strict rows=5 signed modes=32958202 first row=6591682 last row=6591554 axes=10 boundary=0
+R=4096 inclusive rows=7 signed modes=737896214 first row=105413834 last row=105413626 axes=14 boundary=0
+R=4096 strict rows=7 signed modes=737896214 first row=105413834 last row=105413626 axes=14 boundary=0
+inherited crossover samples: M=R/2 strictly interior and M=R exterior, h=1
+exact inverse, current, optical product, energy and pure phase derivative: 6 cases
+exact phase derivatives: 77/192, 2783/2880, 407/576, -89243/4800, -12842159/504000, -1354727/100800
+h=1 disk factor divided by pi: 81/97 + i*36/97
+conditional |[exp(i*theta)] P_1(theta,3/2)|^2 in (357716570/1000000000,357716571/1000000000)
