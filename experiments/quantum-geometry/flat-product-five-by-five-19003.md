@@ -580,3 +580,18 @@ compression on this cell at the inclusive score premise \(19003/1000\).
 The composed partition has 177,810 excluded cells and 33,881 remaining
 closed cells, beginning at tag 559. The global inclusive threshold
 remains open.
+
+## Closed tag 34466 after tag 52768
+
+Use `replay.py --r148-closed-batch-plus-tag52768-plus-tag34466` with the
+same pinned input bundles and scratch options. The continuation checks
+the original projection and parent address of the whole closed leaf,
+then verifies its membership in the ordered tag 52768 residual.
+
+The [lower-compression proof](replay/flat-product-five-by-five-19003/lower-covariance-tag34466-proof.md)
+uses the same leading-five collision frame, product cap, rank-two skew
+witness and common contraction as the preceding local stages. Four
+closed rational bands have a strict floor-minus-cap margin greater than
+\(37/1000\) at the inclusive score premise \(19003/1000\).
+The partition has 177,811 excluded leaves and 33,880 remaining closed
+leaves, beginning at tag 559. The global inclusive threshold remains open.

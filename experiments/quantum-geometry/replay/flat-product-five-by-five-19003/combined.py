@@ -81,7 +81,8 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_rayleigh_tag557=False, upper_covariance_ten_cells=False,
                     upper_rayleigh_tag558=False, upper_covariance_tag49179=False,
                     upper_covariance_tag53420=False, r148_closed_batch=False,
-                    upper_covariance_tag52768=False):
+                    upper_covariance_tag52768=False, lower_covariance_tag34466=False):
+    assert not lower_covariance_tag34466 or upper_covariance_tag52768
     assert not upper_covariance_tag52768 or r148_closed_batch
     assert not r148_closed_batch or upper_covariance_tag53420
     assert not upper_covariance_tag53420 or upper_covariance_tag49179
@@ -229,5 +230,8 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     if upper_covariance_tag52768:
         extend = runpy.run_path(str(HERE / "upper-covariance-tag52768.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if lower_covariance_tag34466:
+        extend = runpy.run_path(str(HERE / "lower-covariance-tag34466.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     return report
