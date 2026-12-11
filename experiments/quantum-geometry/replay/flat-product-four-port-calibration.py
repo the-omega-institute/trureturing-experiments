@@ -14,6 +14,7 @@ N = D * D
 CELLS = tuple(product(range(D), repeat=2))
 PAIRS = tuple(combinations(range(D), 2))
 SIGNS = (-1, 1)
+TRADED_SCHMIDT_CAP = Q(3576398809, 12720000000)
 
 
 def axis(i):
@@ -1262,7 +1263,7 @@ def check_weighted_shifted_traded_dual():
     allowance = slope - 9*shift
     assert allowance > 0 and slope < Q(206, 25)
     cap = allowance**2 / energy
-    assert cap == Q(3576398809, 12720000000)
+    assert cap == TRADED_SCHMIDT_CAP
     leaves, max_depth, max_bound = traded_dual_cover(k, a, b, c, cap)
     assert (leaves, max_depth) == (2213, 22)
     slack = cap - max_bound
@@ -1684,7 +1685,9 @@ def traded_rational_inverse(matrix):
     return [row[size:] for row in rows]
 
 
-def check_traded_weighted_energy(mask, width):
+def check_traded_weighted_energy(mask, width, *, mixed_tie=0):
+    assert mixed_tie in (-1, 0, 1)
+    reading_weight, frobenius_weight = (1, 2) if mixed_tie else (7, 3)
     canonical = dumps(sorted((a,b,s,t) for (a,s),(b,t) in mask), separators=(",", ":"))
     digest = sha256(canonical.encode()).hexdigest()
     assert len(mask) == 48 and digest == "0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30"
@@ -1706,7 +1709,7 @@ def check_traded_weighted_energy(mask, width):
         # objective by 64 and include both Bob signs.
         levels = [sorted({s*h+t*k for s,t in product(SIGNS, repeat=2)})
                   for h,k in widths]
-        best = -1
+        best = (-1, 0)
         witness = None
         for edges, twice in bases:
             for endpoints in product(*(levels[j] for j in edges)):
@@ -1724,12 +1727,14 @@ def check_traded_weighted_energy(mask, width):
                           for S,(lo,hi) in zip(sums,bounds,strict=True))
                 q = tuple(S-x for S,x in zip(sums,p,strict=True))
                 diff = tuple(x-y for x,y in zip(p,q,strict=True))
-                score = 14*sum(x*x+y*y for x,y in zip(p,q,strict=True))
-                score += 3*(2*sum(x*x for x in r)+sum(x*x for x in diff))
+                reading = 2*sum(x*x+y*y for x,y in zip(p,q,strict=True))
+                frobenius = 2*sum(x*x for x in r)+sum(x*x for x in diff)
+                score = (reading_weight*reading + frobenius_weight*frobenius,
+                         mixed_tie*reading)
                 if score > best:
                     best, witness = score, (r, diff)
         assert witness is not None
-        return Q(best,64), witness
+        return Q(best[0],64), witness
 
     W = [[Q(0) for _ in CELLS] for _ in CELLS]
     totals = []
@@ -1750,9 +1755,14 @@ def check_traded_weighted_energy(mask, width):
         for (i,k),n in zip(PAIRS,diff,strict=True):
             for b1,b2 in (b,b[::-1]):
                 W[5*i+b1][5*k+b2] = W[5*k+b2][5*i+b1] = Q(n,16)
-    assert totals == list(map(Q, ("357/2","951/8","211/2","211/2","951/8",
-                                   "211/2","211/2","1191/8","951/8","160")))
-    assert sum(totals) == 1266
+    if mixed_tie:
+        assert totals == list(map(Q, ("53","141/4","30","30","141/4",
+                                     "30","30","177/4","141/4","48")))
+        assert sum(totals) == 371
+    else:
+        assert totals == list(map(Q, ("357/2","951/8","211/2","211/2","951/8",
+                                      "211/2","211/2","1191/8","951/8","160")))
+        assert sum(totals) == 1266
     print("PASS 162 incidence bases and exact weighted Bob-pair maxima", ",".join(map(str,totals)))
 
     y = {}
@@ -1762,12 +1772,15 @@ def check_traded_weighted_energy(mask, width):
         assert abs(y[port]) <= (1 if port in mask else Q(1,2))
     assert partial_transpose(W) == W and all(W[i][i] == 0 for i in range(25))
     score, even = sum(x*x for x in y.values()), sum(x*x for row in W for x in row)
-    assert 7*score+3*even == 1266 and score <= 129 and even <= 123
+    assert reading_weight*score + frobenius_weight*even == sum(totals)
+    assert score <= 129 and even <= 123
+    if mixed_tie:
+        assert (score, even) == ((129, 121) if mixed_tie > 0 else (125, 123))
     M = 25*width
     min_diagonal_surplus = min(1-M*sum(abs(x) for x in row) for row in W)
     assert min_diagonal_surplus > 0
     print(f"PASS weighted maximum attained by trace-normalized PPT even fixture. E/M^2={score}, F/M^2={even}, diagonal surplus={min_diagonal_surplus}")
-    return Q(sum(totals),10)
+    return sum(totals) if mixed_tie else Q(sum(totals),10)
 
 
 def check_traded_trace_identities():
@@ -1888,7 +1901,7 @@ def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
     goal=Q(5,53308)
     energy=check_traded_weighted_energy(mask,goal)
     check_traded_trace_identities()
-    cap=Q(3576398809,12720000000)
+    cap=TRADED_SCHMIDT_CAP
     assert (old_slope-Q(9,4))**2==Q(636,5)*cap
     slope=Q(9,4)+upper_root(energy*cap)
     assert slope==Q(4108089423441,500000000000)<old_slope
@@ -1938,9 +1951,9 @@ def lower_root(value):
     return upper_root(value) - Q(1, 10**12)
 
 
-def joint_rectangle_wing_bounds(width, slope):
+def joint_rectangle_wing_bounds(width, slope, *, readout_cap=129, even_cap=123):
     M = 25*width
-    F,E = 123*M*M,129*M*M
+    F,E = even_cap*M*M,readout_cap*M*M
     z = (1+slope*M)**2
     assert 0<F<1 and 1<z<Q(8,5)
     d = joint_traded_deficit_cap(F, 1+slope*M)
@@ -2082,10 +2095,13 @@ def joint_projected_deficit(z, weight, left, right, p_lo, k_lo,
 
 
 def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
-                                      joint_deficit=False):
+                                      joint_deficit=False, readout_cap=129,
+                                      even_cap=123, depth_limit=30):
     assert not joint_deficit or projected_parity
     weight = Q(13, 5)
-    E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(width, slope)
+    E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(
+        width, slope, readout_cap=readout_cap, even_cap=even_cap
+    )
     k0 = r - w
     n, squared_frob, T = joint_rectangle_wing_frame(E, weight)
     print(f"Endpoint {width} rectangle weight {weight} with parity and refined deficit reserves")
@@ -2194,7 +2210,7 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
             if margin is not None:
                 min_margin = margin if min_margin is None else min(min_margin, margin)
             continue
-        assert depth < 30, ("unresolved rectangle-wing cell", left, right, v_lo, v_hi)
+        assert depth < depth_limit, ("unresolved rectangle-wing cell", left, right, v_lo, v_hi)
         splits += 1
         if depth % 2 == 0:
             mid = (left+right)/2
@@ -2220,6 +2236,39 @@ def check_stronger_joint_traded_trace(width, slope, *, projected_parity=False,
         "minimum_positive_margin": traded_interval(min_margin),
         "h": traded_interval(h), "d": traded_interval(d), "leakage_coefficient": traded_interval(gain),
     }
+
+
+def check_mixed_traded_width(mask):
+    goal = Q(1, 10435)
+    for tie in (1, -1):
+        assert check_traded_weighted_energy(mask, goal, mixed_tie=tie) == 371
+
+    cuts = tuple(map(Q, ("0", "121", "121.1", "121.2", "121.3", "121.4",
+                         "121.5", "121.75", "122", "122.5", "123")))
+    assert cuts[0] == 0 and cuts[-1] == 123
+    expected = ((281, 23), (460, 27), (351, 23), (302, 23), (271, 23),
+                (243, 23), (346, 23), (254, 23), (532, 31), (228, 21))
+    counts = []
+    for left, right in zip(cuts, cuts[1:]):
+        assert left < right
+        # Here left <= ||V||_F^2/M^2 <= right.
+        readout_cap = min(129, 371 - 2*left)
+        budget = min(Q(1266), 2597 - 11*left)/10  # 7E + 3F = 7(E + 2F) - 11F.
+        slope = Q(9, 4) + upper_root(budget*TRADED_SCHMIDT_CAP)
+        print(f"Closed even-energy strip [{left},{right}], readout cap {readout_cap}, "
+              f"weighted energy budget {budget}, odd slope {slope}")
+        stats = check_stronger_joint_traded_trace(
+            goal, slope, projected_parity=True, joint_deficit=True,
+            readout_cap=readout_cap, even_cap=right, depth_limit=32,
+        )
+        counts.append((stats["leaves"], stats["depth"]))
+    assert tuple(counts) == expected
+    gain = goal - Q(1, 10482)
+    assert gain == Q(47, 109379670) > 0
+    assert (goal/16, goal/32) == (Q(1, 166960), Q(1, 333920))
+    print(f"PASS m_* > {goal} by the mixed energy bound, exact gain {gain}, "
+          f"{sum(n for n, _ in counts)} closed leaves at depth {max(d for _, d in counts)}.")
+    print("Normalized POVM half-widths excluded", goal/16, goal/32)
 
 
 if __name__ == "__main__":
@@ -2249,3 +2298,4 @@ if __name__ == "__main__":
     slope = check_weighted_shifted_traded_width()
     check_joint_traded_trace_width(traded, slope, previous_square)
     check_feedback_traded_trace_width(traded, slope, previous_square)
+    check_mixed_traded_width(traded)
