@@ -79,7 +79,9 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_frobenius_parent124=False, upper_frobenius_parent127=False,
                     upper_covariance_parent129=False, upper_rayleigh_tag542=False,
                     upper_rayleigh_tag557=False, upper_covariance_ten_cells=False,
-                    upper_rayleigh_tag558=False, upper_covariance_tag49179=False):
+                    upper_rayleigh_tag558=False, upper_covariance_tag49179=False,
+                    upper_covariance_tag53420=False):
+    assert not upper_covariance_tag53420 or upper_covariance_tag49179
     assert not upper_covariance_tag49179 or upper_rayleigh_tag558
     assert not upper_rayleigh_tag558 or upper_covariance_ten_cells
     assert not upper_covariance_ten_cells or upper_rayleigh_tag557
@@ -207,6 +209,13 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
     if upper_covariance_tag49179:
         extend = runpy.run_path(str(HERE / "upper-covariance-tag49179.py"))["extend"]
         decode_address = runpy.run_path(str(HERE / "balanced.py"))["decode_address"]
+        report = extend(
+            bundle, post, report, excluded, opened, BASE, partition_summary,
+            kernel_path=HERE / "upper-covariance-parent129-certificate.py",
+            decode_address=decode_address,
+        )
+    if upper_covariance_tag53420:
+        extend = runpy.run_path(str(HERE / "upper-covariance-tag53420.py"))["extend"]
         report = extend(
             bundle, post, report, excluded, opened, BASE, partition_summary,
             kernel_path=HERE / "upper-covariance-parent129-certificate.py",
