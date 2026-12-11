@@ -248,7 +248,7 @@ the maximizing laws under separated memory depends on the information
 available to the wings.
 
 The retained unrestricted results give minimum 279 on
-\([0,49.223880]\) ppm and minimum 280 on \([52.80912573,104.49]\) ppm
+\([0,49.223906146]\) ppm and minimum 280 on \([52.80912573,104.49]\) ppm
 in all four classes. The unrestricted minimum within the intervening
 open interval, including at 52.8 ppm, can be 279 or 280 based on
 these bounds. The separate neutral-port reset results give minimum 279 through

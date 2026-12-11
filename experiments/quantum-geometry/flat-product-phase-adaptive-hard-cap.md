@@ -443,14 +443,14 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 49.223880\ {\rm ppm},\\
+ 279 & 0\le\epsilon\le 49.223906146\ {\rm ppm},\\
  280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 49.223880 and
+One ppm is \(10^{-6}\) in total variation. Between 49.223906146 and
 52.80912573 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model. See the [refined six-score certificate](#refined-six-score-certificate-through-49223880-ppm)
+model. See the [refined joint-TV endpoint](#fixed-action-joint-tv-endpoint-49223906146-ppm)
 and [selective converse](#selective-full-record-converse-at-5280912573-ppm).
 
 ### A policy with a uniform history-dependent error bound
@@ -1673,8 +1673,9 @@ maximum. The exact worst risk at 49.223 ppm lies in
 \([49999999452,49999999731]/10^{12}\). Its upper endpoint is
 \(269/10^{12}\) below \(1/20\). Radius nesting and the nominal
 278-copy converse yield minimum 279 throughout the closed interval
-\([0,49.223]\) ppm in all four registered classes. The refined certificate below extends the closed 279-copy interval to
-49.223880 ppm.
+\([0,49.223]\) ppm in all four registered classes. The refined
+certificates below extend the closed 279-copy interval to
+49.223906146 ppm.
 
 The Python audit above checks both pinned captures. The following
 regenerates the direct endpoint with GCC, OpenMP and 64-bit OpenSSL,
@@ -1764,7 +1765,7 @@ access to full raw histories and all 25 settings. That witness belongs
 to all four classes and has exact lower risk margin
 \(\frac{4077604583422684666066025840905134293}{5459055654197309867032576000000000000000000000}\).
 The 280-copy guarantee holds through 104.49 ppm. The minimax
-transition in \((49.223880,52.80912573)\) ppm remains open and may
+transition in \((49.223906146,52.80912573)\) ppm remains open and may
 differ by class.
 
 ### Terminal votes on the preceding action table
@@ -1831,5 +1832,222 @@ GCC, OpenMP and 64-bit OpenSSL.
     "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
   "$out/phase-policy" --joint-tv-fine 13 13 5 14 50000 50000 49223880 > "$out/refined.txt"
   python3 -B "$replay/flat-product-phase-observable-audit.py" --r107 "$out/refined.txt"
+)
+~~~
+
+## Fixed-action joint-TV endpoint 49.223906146 ppm
+
+The R107 action table and terminal vote above give minimum paid hard cap
+**279** on the closed interval from zero through 49.223906146 ppm in each
+of the four conditional raw-TV classes. The fixed controller and the
+terminal-vote families specified below have worst risk strictly above
+\(1/20\) from 49.223906480 ppm under arbitrary conditional joint TV.
+The unrestricted minimax transition remains open between 49.223906146
+and 52.80912573 ppm, including at 49.224 ppm.
+
+Keep the fixed unknown fixture, fresh independent unfiltered copies,
+25 midpoint PVM setting pairs, 25 raw joint labels and calibration
+conditional on true fixture, selected setting and full accessible
+pre-shot history. Hidden branches are averaged under this conditioning.
+Every measurement is paid. Use caps \((13,13,13,13,5,14)\), planning
+parameters \((t,p)=(50000,50000)\), planning grid \(2^{30}\), and the
+surrogate posterior vote with the private fair tie coin. The exact
+projected Bellman maximum and the \(279/10^{14}\) enclosure width
+are as in the preceding refined certificate.
+
+The extended pinned native fine capture adds the two adjacent radii
+below using the identical landed evaluator.
+
+| Raw TV radius (ppm) | Exact worst-risk enclosure |
+| --- | --- |
+| 49.223906 | \([4999999999598,4999999999877]/10^{14}\) |
+| 49.223907 | \([5000000000440,5000000000719]/10^{14}\) |
+
+Write \(l,a,b,c\) for 49.223880, 49.223906, 49.223907, 49.23 ppm,
+respectively, expressed in raw-TV units. Let \(L_j,U_j\) be the
+captured lower and upper risk bounds. For each fixture and every
+fixed choice of ordered successor transfers (or zero transfer) at
+each time and score, the risk \(f(r)\) is a polynomial in \(r\).
+The exact worst risk \(R(r)\) is the maximum of this finite family
+on \([0,c]\). The row \(q_i\) of a plan is nominal plus
+\(r(e_j-e_k)\) or nominal itself. These rows are attainable in the
+raw ball. The conditional log-density increments \(g_i=q_i'/q_i\)
+have mean zero and conditional second moment at most
+\(2/m\), where \(m=6/125-c>0\). The second density derivative relative
+to the density is \(2\sum_{i<j}g_i g_j\). Grouping by \(j\) gives
+orthogonal martingale differences and its second moment is at most
+\(4(2/m)^2\binom{279}{2}\). Its mean is zero. The terminal error
+takes values in \([0,1]\) and has variance at most
+\(U_c(1-U_c)\), since \(f(r)\le R(c)\le U_c<1/2\) by nesting.
+Cauchy–Schwarz and the exact inequality
+\[
+ 4(2/m)^2\binom{279}{2}U_c(1-U_c)<3581^2
+\]
+give \(|f''(r)|<K=3581\).
+
+For \(a\le r\le b\), the upper chord for every plan and Taylor's
+inequality for a plan attaining \(R(b)\), using \(f(c)\le U_c\),
+give respectively
+\[
+\begin{aligned}
+ R(r)&\le U_a+(U_b-U_a)\frac{r-a}{b-a}
+               +\frac K2(r-a)(b-r),\
+ R(r)&\ge L_b-(b-r)\left(\frac{U_c-L_b}{c-b}
+                           +\frac K2(c-r)\right).
+end{aligned}
+\]
+At \(r=49223906146/10^{15}\), the former is strictly below \(1/20\)
+by \(339999888376649/500000000000000000000000000000\).
+At \(r=49223906480/10^{15}\), the latter is strictly above \(1/20\)
+by \(2942599428775611/423125000000000000000000000000\).
+The immediately inward \(10^{-15}\) grid points 49223906147 and
+49223906479 do not settle their respective inequalities. Nesting
+extends the passing and failing conclusions outward. The nominal
+full-label 278-copy lower bound
+\(2276575517214829069/45515100937101770752>1/20\) and ignored-shot
+padding establish the hard-cap minimum for the closed passing interval.
+
+On \([a,b]\) the exact baseline risk is strictly increasing.
+For \(a\le x<y\le b\), Taylor at \(l\) for a plan attaining \(R(x)\)
+and at \(c\) for a plan attaining \(R(y)\), followed by the curvature
+bound on \([x,y]\), give
+\[
+ 8(y-x)<R(y)-R(x)<(17/2)(y-x).
+\]
+Indeed the lower slope guard is
+\((L_a-U_l)/(b-l)-K(b-l)/2-K(b-a)>8\) and the upper guard is
+\((U_c-L_a)/(c-b)+K(c-a)/2+K(b-a)<17/2\).
+The finite maximum is continuous, so the baseline has a unique
+crossing of \(1/20\) strictly inside the transported bracket of width
+0.000000334 ppm.
+
+### Fixed-action terminal families
+
+Keep every action entry fixed at its R107 value. Decoder-only tuning
+uses integer parameters \((t,p)\) at the terminal vote. For penalty
+\(q\) define
+\(T_q(k)=\operatorname{sgn}(k)((224000000-q)^{|k|}-
+(96000000+q)^{|k|})/((224000000-q)^{|k|}+(96000000+q)^{|k|})\).
+With \(A,B,C,D,E\) the first five \(T_q\) values at penalties
+\((p,p,2t,2t,2t)\), summing the fixture characters gives the sign
+of \(BC+AD+ABE+CDE\), times the sign of the \(z\) score.
+The sign is zero for \(z=0\). The formula is equivariant under
+the 16 fixture flips and invariant under companion pair exchange.
+The terminal enumeration uses these symmetries of the vote.
+
+There are 368491 five-coordinate representatives, including 2203
+structural ties and 169 additional ties. The latter have zero
+\(c\)-score, matched nonzero magnitudes for each pair and negative
+four-score sign product, so the two remaining terms cancel for all
+matched-pair tuning. Exact integer interval arithmetic with
+denominator \(10^{22}\) bounds the signed powers at parameter
+rectangle endpoints. Across \([49990,50010]^2\), 86 non-tied
+representatives require direct integer likelihood comparisons.
+Exactly 230 parameter pairs yield the unchanged vote. On the integer
+diagonal the maximal connected unchanged interval through the anchor
+is \([49974,50001]\). At 49973 the score \((-2,7,2,6,3,1)\)
+changes from PPT to NPT. At 50002 the score \((-2,8,2,7,2,1)\)
+changes from NPT to PPT. These are full-box vote comparisons whose
+reachability and effects on risk are open.
+
+Combine the unchanged decoder tunings with the following freedoms
+on the same fixed R107 action table.
+
+- Arbitrary score-only terminal probabilities at structural terminal
+  scores, with baseline votes elsewhere.
+- Arbitrary fine-label terminal probabilities at pre-final score
+  and final likelihood-group pairs for which the union of the
+  pre-score support and reported hit edge admits a class-reversing
+  fixture flip. Include frozen hits in this union and neutral groups
+  with no extra edge.
+
+Worst joint-TV risk is convex in the terminal probability kernel,
+since each preceding law is fixed independently of the private
+terminal coin. Fine labels within a group have identical likelihood
+for every fixture and permuting those labels preserves TV.
+Average these permutations, then average all 16 fixture flips
+with the associated class relabeling. The fixed action table is
+invariant under fixture flips, and the projected dynamics and raw TV
+balls are equivariant. On a structural score or group pair a
+class-reversing stabilizer forces the average vote to be fair.
+Both variation domains are invariant under these transformations.
+On their complement the unchanged baseline vote is already
+equivariant. The averaged decoder is the baseline, which belongs
+to the family and minimizes its worst risk. This proves the combined
+family obstruction from 49.223906480 ppm onward under arbitrary
+conditional joint TV.
+
+The full box contains 6332463 structural terminal scores (48 support
+patterns) and 37856 additional surrogate ties. Across all 25 settings
+and every pre-score, the forced raw terminal domain has 220629083
+likelihood-group pairs and 3930445279 fine-label pairs. These counts
+range over the full finite box and possible settings. Occupancy
+and selected-action counts are separate questions.
+
+The same averaging argument applies to a separately declared
+fixed-action family of terminal kernels on full likelihood-group
+histories that vary only when a class-reversing flip fixes the entire
+history. Here the support is the union of every reported hit edge,
+including frozen and subsequently cancelled hits. A zero final
+score alone does not establish this history stabilizer.
+
+Action replanning, nonstructural terminal votes and general use of
+earlier raw history lie outside the declared families. For example, a legal
+controller can select \((4,0)\) on the first fourteen shots. On a
+prefix of thirteen positive \(x\) hits the score freezes at \(+13\).
+Store whether shot 14 agrees with that frozen sign. On shot 15
+choose \((2,3)\) after agreement and \((1,2)\) after disagreement,
+with any admissible default on other prefixes. Both histories have
+the same time and capped score. Each specified group contains two
+fine labels with mass at least \(3/125-r>0\) near the endpoint,
+so both branches are reachable. The risk of this example is open.
+The family exclusion also leaves the 37856 nonstructural ties
+available for other terminal kernels.
+
+The separate conditional score-TV band 52.793959796132 to 52.8 ppm
+uses caps \((12,12,12,12,4,13)\), parameters \((52808,52808)\), and
+an additional TV bound of \(6040203868/10^{18}\) on the observed
+next censored-score law relative to the stationary balanced reference. The unrestricted
+minimum at 52.8 ppm remains open between 279 and 280.
+
+### Exact replay
+
+From the repository root, check the original landed source hashes,
+fine and coarse captures, exit records, exact Born rows, nominal
+converse and rational transport, then enumerate the terminal
+families independently using exact integers.
+
+~~~sh
+replay=experiments/quantum-geometry/replay
+python3 -B "$replay/flat-product-phase-joint-tv.py"
+python3 -B "$replay/flat-product-phase-joint-tv-structure.py"
+~~~
+
+The fine capture and nominal converse are the original exit-zero
+native outputs. The coarse capture is the inherited R107 capture.
+The compact replay uses those outputs and computes
+the rational transport and chamber directly. To regenerate the
+native anchors independently use GCC, OpenMP, 64-bit OpenSSL and
+Node. The native recurrence needs roughly 5.2 GiB of memory.
+
+~~~sh
+(
+  set -eu
+  export LC_ALL=C OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  g++ -O3 -march=native -fopenmp -std=c++17 -Wall -Wextra -Werror -ffp-contract=off \
+    "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
+  "$out/phase-policy" --joint-tv-fine 13 13 5 14 50000 50000 49223880 49223906 49223907 > "$out/fine.txt"
+  printf '0\n' > "$out/fine.exit"
+  "$out/phase-policy" 13 13 5 14 50000 50000 49224 49230 > "$out/coarse.txt"
+  printf '0\n' > "$out/coarse.exit"
+  node --max-old-space-size=512 "$replay/flat-product-phase-censored-bellman.js" 14 14 14 14 278 > "$out/nominal.jsonl"
+  printf '0\n' > "$out/nominal.exit"
+  python3 -B "$replay/flat-product-phase-joint-tv.py" \
+    --fine "$out/fine.txt" --fine-exit "$out/fine.exit" \
+    --coarse "$out/coarse.txt" --coarse-exit "$out/coarse.exit" \
+    --nominal "$out/nominal.jsonl" --nominal-exit "$out/nominal.exit"
 )
 ~~~
