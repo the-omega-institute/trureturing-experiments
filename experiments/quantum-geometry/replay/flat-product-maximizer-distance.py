@@ -224,6 +224,63 @@ def verify_witnesses(identity, sharp, w, scalar_eigenvalues):
               f"ratio in ({ratio_low}, {ratio_high})")
 
 
+def verify_alternating_perturbation(d, sharp, kernel, w, scalar_eigenvalues):
+    four = linear_combination((Fraction(1, 2), d), (1, kernel))
+    omega = vector({(i, i): 1 for i in range(5)})
+    zero = vector({(i, i): Fraction(1, 2) for i in range(4)} | {(4, 4): -2})
+    assert dot(omega, omega) == dot(zero, zero) == 5 and dot(omega, zero) == 0
+    for v, eigenvalues in scalar_blocks():
+        assert apply(four, v) == scale_vector(int(1 + sum(eigenvalues) == 4), v)
+    for v in (omega, zero):
+        assert apply(four, v) == apply(d, v) == scale_vector(0, v)
+    for eigenvalue in (0, 2, 4, 5):
+        assert 2 * (4 - eigenvalue) <= (4 - eigenvalue) ** 2
+        assert 2 * eigenvalue <= eigenvalue ** 2
+
+    half = Fraction(1, 2)
+    for t, s in ((0, 0), (half, 0), (0, half)):
+        coefficients = (
+            1 - Fraction(2, 25) * t,
+            1 - Fraction(1, 10) * t,
+            1 - Fraction(1, 25) * t - s,
+        )
+        assert all(0 <= 1 + dot(coefficients, values) <= 4 for values in scalar_eigenvalues)
+
+    kappa, border, bottom = Fraction(44, 125), Fraction(3, 125), Fraction(14, 125)
+    assert apply(w, omega) == tuple(kappa * x - border * y for x, y in zip(omega, zero))
+    assert apply(w, zero) == tuple(-border * x - bottom * y for x, y in zip(omega, zero))
+    assert 5 * bottom == Fraction(14, 25)
+    assert kappa * bottom + border ** 2 == Fraction(1, 25)
+    assert 5 - (kappa + bottom) / 2 > 4
+    alpha = border ** 2 / 4
+    assert alpha == Fraction(9, 62500) and 0 < alpha / (2 * kappa) < half
+    assert 8 * alpha / kappa ** 2 == Fraction(9, 968) < Fraction(1, 100)
+    assert (inner(w, w), inner(w, d), inner(d, d)) == (kappa, Fraction(24, 25), 24)
+
+    t, s = Fraction(1, 4), Fraction(1, 8)
+    upper, offdiag, lower = 5 - kappa * t, border * t, bottom * t
+    assert 10 - upper - lower == Fraction(253, 50)
+    assert (upper - lower) ** 2 + 4 * offdiag ** 2 == Fraction(59634, 50 ** 2)
+    h_upper = kappa * t
+    assert h_upper == Fraction(11, 125)
+    gaps, distances = [], []
+    for extra in (0, s):
+        gram = linear_combination((1, sharp), (-t, w), (-extra, d))
+        delta = linear_combination((1, gram), (-1, sharp))
+        distance_squared = inner(delta, delta)
+        assert distance_squared == kappa * t ** 2 + Fraction(48, 25) * t * extra + 24 * extra ** 2
+        distances.append(distance_squared)
+        gaps.append(1 - 2 * (t + extra))
+    assert gaps == [half, Fraction(1, 4)]
+    assert distances == [Fraction(11, 500), Fraction(457, 1000)]
+    assert distances[1] / distances[0] == Fraction(457, 22)
+    assert distances[1] / h_upper ** 2 == Fraction(57125, 968) > 1 / kappa + t / 100
+    print("Checked D = 2(P4 - K), the orbit spectral inequalities, and the parameter triangle.")
+    print("Checked the common leading block and the unperturbed ratio slope bound 9/968.")
+    print("t=1/4, s=0 or 1/8: common defect (253 - sqrt(59634))/100.")
+    print("Squared minima 11/500 and 457/1000 (factor 457/22), with gaps 1/2 and 1/4.")
+
+
 def main():
     identity, a, c, d, sharp, kernel, w = matrix_data()
     eigenvalues = verify_blocks(a, c, d, sharp, kernel)
@@ -233,6 +290,7 @@ def main():
     print("Checked the defect polynomial and its exact discriminant.")
     verify_witnesses(identity, sharp, w, eigenvalues)
     print("Sharp limiting squared-distance coefficient 125/44 by the defect and distance formulas.")
+    verify_alternating_perturbation(d, sharp, kernel, w, eigenvalues)
 
 
 if __name__ == "__main__":

@@ -175,6 +175,71 @@ The squared distance divided by $t^2$ tends to $\kappa$, and the
 defect divided by $t$ tends to $\kappa$. Hence
 $d(Y_t)^2/h(Y_t)^2\to 125/44$.
 
+## Alternating-form perturbation at fixed defect
+
+In the raw real model above, take $G_{t,s}=S-tW-sD$ for
+$0<t<1/2$ and $0\le s<1/2-t$. This replaces $c$ in the block
+table by $c-s$. The odd partial-transpose parity of $D$ preserves
+product-flatness. The 23 scalar eigenvalues are affine in $(t,s)$.
+They lie in $[0,4]$ at the vertices $(0,0),(1/2,0),(0,1/2)$, hence
+throughout the triangle. The two-dimensional block is independent
+of $s$. In the orthogonal equal-norm basis
+$(\Omega,\Omega_4/2-2e_5\otimes e_5)$ it is
+$$
+ B_t=\begin{pmatrix}5-\kappa t&3t/125\\3t/125&14t/125\end{pmatrix}.
+$$
+Its determinant is $t(14-t)/25>0$ and its upper-left entry exceeds 4.
+Thus $G_{t,s}$ is positive semidefinite. The larger eigenvalue $L_t$
+of $B_t$ is the largest eigenvalue of every $G_{t,s}$, so
+$h(G_{t,s})=h_t$.
+
+Let $P_4$ be the spectral projector of $S$ at eigenvalue 4.
+The blocks give $D=2(P_4-K)$ with $P_4K=0$. For every
+$T=(P\otimes Q)^{\mathsf T}S(P\otimes Q)$ with $P,Q\in SO(5)$,
+put $X=S-T$. On the spectrum $\{0,2,4,5\}$ of $T$ we have
+$2(4-\lambda)\le(4-\lambda)^2$ and $2\lambda\le\lambda^2$.
+Using $SP_4=4P_4$ and $SK=0$ gives
+$$
+ \begin{aligned}
+ \langle D,X\rangle_F
+ &=2\operatorname{tr}\bigl(P_4(4I-T)\bigr)+2\operatorname{tr}(KT)\\
+ &\le\|(4I-T)P_4\|_F^2+\|TK\|_F^2\\
+ &=\|XP_4\|_F^2+\|XK\|_F^2\le\|X\|_F^2.
+ \end{aligned}
+$$
+Together with $\langle W,X\rangle_F\le\|X\|_F^2$ above and
+the nonnegativity of $t,s$, expansion gives
+$$
+ \|G_{t,s}-T\|_F^2-\|G_{t,s}-S\|_F^2
+ \ge (1-2t-2s)\|S-T\|_F^2 .
+$$
+The identity rotations attain the minimum. The coefficient is positive
+when $t+s<1/2$, so $S$ is the unique minimizing orbit matrix. With
+$\langle W,D\rangle_F=24/25$ and $\|D\|_F^2=24$, the minimum is
+$$
+ d(G_{t,s})^2=\frac{44}{125}t^2+\frac{48}{25}ts+24s^2 .
+$$
+
+The characteristic equation of $B_t$ gives
+$$
+ h_t=\kappa t-\frac{(3t/125)^2}{L_t-14t/125}.
+$$
+Since $L_t\ge 5-\kappa t$ and $5-(\kappa+14/125)/2>4$,
+we have $0<t(\kappa-\alpha t)<h_t<\kappa t$ for
+$\alpha=9/62500$. For $u=\alpha t/\kappa\in(0,1/2)$,
+$(1-u)^{-2}-1=(2u-u^2)/(1-u)^2\le8u$. Thus the unperturbed
+defect-normalized squared minimum satisfies
+$$
+ \frac{125}{44}<\frac{d(G_{t,0})^2}{h_t^2}
+ \le\frac{125}{44}+\frac{9}{968}t<\frac{125}{44}+\frac{t}{100}.
+$$
+
+At $t=1/4$, the matrices with $s=0$ and $s=1/8$ both have
+$h_t=(253-\sqrt{59634})/100$. Their squared minima are $11/500$
+and $457/1000$, a factor of $457/22$, with respective gap coefficients
+$1/2$ and $1/4$. Since $h_t<11/125$, the perturbed ratio exceeds
+$57125/968$, which is greater than $125/44+t/100$ at this $t$.
+
 ## Exact replay
 
 Run from the repository root.
@@ -187,4 +252,6 @@ The standard-library replay checks the partial transpose projections,
 the kernel projector, an exact spectral block basis, the coefficients
 of the defect polynomial, and rational witnesses with certified ratio
 intervals. The argument above proves attainment, global optimality of
-the coefficient, and exact nearestness along the full family.
+the coefficient, and exact nearestness along the full family. The replay
+also checks the alternating-form projector identities, triangle vertex
+bounds, common leading block, and exact fixed-defect comparison.
