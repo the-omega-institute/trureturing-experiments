@@ -194,6 +194,9 @@ std::vector<std::vector<uint8_t>> plan(const Geometry& g, const Planner& model) 
         }
     }
     for (int h=1;h<=H;++h) {
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
         for (size_t i=0;i<n;++i) {
             const auto& row=rows[i];
             const int64_t v=before[i];
@@ -247,6 +250,9 @@ uint64_t risk(const Geometry& g, const std::vector<std::vector<uint8_t>>& action
     std::vector<uint64_t> before(g.dense), after(g.dense);
     for (int i=0;i<g.dense;++i) before[i]=(state[i]>>loss_shift)*(U/2);
     for (int h=1;h<=H;++h) {
+#ifdef _OPENMP
+        #pragma omp parallel for schedule(static)
+#endif
         for (int i=0;i<g.dense;++i) {
             const auto spec=state[i];
             int action=actions[h][(spec&action_mask)>>7];

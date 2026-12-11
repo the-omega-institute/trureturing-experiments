@@ -439,14 +439,14 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 49.21447271\ {\rm ppm},\\
+ 279 & 0\le\epsilon\le 49.223\ {\rm ppm},\\
  280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 49.21447271 and
+One ppm is \(10^{-6}\) in total variation. Between 49.223 and
 52.80912573 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model. See the [six-score certificate](#uniform-six-score-certificate-through-4921447271-ppm)
+model. See the [direct six-score certificate](#direct-six-score-certificate-through-49223-ppm)
 and [selective converse](#selective-full-record-converse-at-5280912573-ppm).
 
 ### A policy with a uniform history-dependent error bound
@@ -1605,14 +1605,13 @@ At 49.21447271 ppm, the \(K=3581\) chord gives the strict margin
 \(1193473017186221/20000000000000000000000000000\). Its next grid point
 49.21447272 ppm has a negative chord margin for this \(K\).
 Radius nesting gives the uniform guarantee at every smaller budget.
-Together with the selective exclusion, this leaves
-\((49.21447271,52.80912573)\) ppm as the open interval for the minimax
-transition in each class.
+The direct certificate below extends this uniform upper bound using
+a revised controller.
 
 ### Replay
 
-Run the source-bound endpoint capture and exact row and interpolation
-audits from the repository root. The selective witness entry point
+Check the pinned endpoint captures, exact rows and interpolation from
+the repository root. The selective witness entry point
 above checks the lower bound separately.
 
 ~~~sh
@@ -1634,5 +1633,63 @@ writes a small executable and capture.
     "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
   "$out/phase-policy" 11 11 3 12 50000 75000 48000 50000 b52000 > "$out/endpoints.txt"
   python3 -B "$replay/flat-product-phase-observable-audit.py" --capture "$out/endpoints.txt"
+)
+~~~
+
+## Direct six-score certificate through 49.223 ppm
+
+The same fixed 16 fixtures, fresh independent unfiltered copies, 25
+midpoint setting pairs and full joint labels admit a revised 279-shot
+controller at raw TV \(49223/10^9\). The scores, cap absorption,
+action key, \(2^{30}\) planning grid, action tie order and terminal
+posterior rule are as above. Set the caps to \((12,12,12,12,4,13)\)
+in order \((x,y,xc,yc,c,z)\). The planning surrogate transfers 25 ppm
+per shared rectangle and 50 ppm per singleton from agreement to
+disagreement. The action depends only on those six capped signed scores
+and the remaining shots, with the companion action restored on strict
+pair reversal and an independent fair draw at any terminal tie.
+
+Evaluate this fixed controller directly against every conditional
+joint-TV law. For each fixture, chosen setting and accessible history,
+the nominal successor expectation increases by at most the radius
+times the successor spread. The exact row audit verifies that every
+fine label has mass between \(3/125\) and \(7/125\), so moving
+\(49223/10^9\) between fine labels realizing the minimum and maximum
+is feasible. If all labels give the same loss, the spread is zero.
+Orientation by the true edge signs leaves the action key invariant
+and makes the terminal loss and nominal oriented rows identical
+across fixtures. The backward calculation therefore bounds
+unconditional worst-fixture error even under history-dependent
+readout, with hidden readout randomness averaged in the conditional
+row. All shots count, including idle measurements and stays.
+
+Ceiling each robust Bellman update on the \(10^{12}\) grid adds
+at most 279 units at the root by sup-norm nonexpansiveness of the row
+maximum. The exact worst risk at 49.223 ppm lies in
+\([49999999452,49999999731]/10^{12}\). Its upper endpoint is
+\(269/10^{12}\) below \(1/20\). Radius nesting and the nominal
+278-copy converse yield minimum 279 throughout the closed interval
+\([0,49.223]\) ppm in all four registered classes. The separate
+balanced-product witness at 52.80912573 ppm and the 280-shot guarantee
+through 104.49 ppm leave \((49.223,52.80912573)\) ppm open. The
+minimax transition can differ across classes.
+
+The Python audit above checks both pinned captures. The following
+regenerates the direct endpoint with GCC, OpenMP and 64-bit OpenSSL,
+then checks its exact output against the pinned capture. The direct
+recurrence visits 3,107,230 planning states and 94,921,875 oriented
+states, with roughly 3 GiB of working memory.
+
+~~~sh
+(
+  set -eu
+  export LC_ALL=C OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  g++ -O3 -march=native -fopenmp -std=c++17 -Wall -Wextra -Werror -ffp-contract=off \
+    "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
+  "$out/phase-policy" 12 12 4 13 50000 50000 49223 > "$out/direct.txt"
+  python3 -B "$replay/flat-product-phase-observable-audit.py" --direct-capture "$out/direct.txt"
 )
 ~~~
