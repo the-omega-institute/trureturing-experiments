@@ -439,14 +439,14 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 49.223\ {\rm ppm},\\
+ 279 & 0\le\epsilon\le 49.223880\ {\rm ppm},\\
  280 & 52.80912573\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 49.223 and
+One ppm is \(10^{-6}\) in total variation. Between 49.223880 and
 52.80912573 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model. See the [direct six-score certificate](#direct-six-score-certificate-through-49223-ppm)
+model. See the [refined six-score certificate](#refined-six-score-certificate-through-49223880-ppm)
 and [selective converse](#selective-full-record-converse-at-5280912573-ppm).
 
 ### A policy with a uniform history-dependent error bound
@@ -1669,10 +1669,8 @@ maximum. The exact worst risk at 49.223 ppm lies in
 \([49999999452,49999999731]/10^{12}\). Its upper endpoint is
 \(269/10^{12}\) below \(1/20\). Radius nesting and the nominal
 278-copy converse yield minimum 279 throughout the closed interval
-\([0,49.223]\) ppm in all four registered classes. The separate
-balanced-product witness at 52.80912573 ppm and the 280-shot guarantee
-through 104.49 ppm leave \((49.223,52.80912573)\) ppm open. The
-minimax transition can differ across classes.
+\([0,49.223]\) ppm in all four registered classes. The refined certificate below extends the closed 279-copy interval to
+49.223880 ppm.
 
 The Python audit above checks both pinned captures. The following
 regenerates the direct endpoint with GCC, OpenMP and 64-bit OpenSSL,
@@ -1691,5 +1689,143 @@ states, with roughly 3 GiB of working memory.
     "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
   "$out/phase-policy" 12 12 4 13 50000 50000 49223 > "$out/direct.txt"
   python3 -B "$replay/flat-product-phase-observable-audit.py" --direct-capture "$out/direct.txt"
+)
+~~~
+
+## Refined six-score certificate through 49.223880 ppm
+
+The fixture is one fixed unknown \((x,y,c,z)\in\{-1,1\}^4\), with
+NPT class iff \(xycz=+1\). The experiment uses fresh, independent,
+unfiltered copies, the 25 registered midpoint PVM setting pairs and
+their 25 raw joint labels. Calibration means raw joint total variation
+from the nominal Born row at each true fixture, selected setting and
+accessible history. Hidden readout randomness is averaged conditional
+on that history. The objective is unconditional worst-fixture,
+worst-law classification error at most \(1/20\). Every measured copy
+costs one, including an idle measurement, a stay and an outcome on an
+already capped rectangle.
+
+Use caps \((13,13,13,13,5,14)\) on \((x,y,xc,yc,c,z)\). The live
+settings in score order are \((4,0),(4,0),(2,3),(1,2),(0,1),(3,4)\).
+Idle uses \((0,0)\). Update an active score by \(-uv\) on a matching
+rectangle and freeze it at either cap. Shared hits are disjoint. The
+planning surrogate transfers 25 ppm per shared rectangle and 50 ppm
+per singleton from agreement to disagreement. Use the exact surrogate
+posterior and the preceding \(2^{30}\)-grid planner, including its
+tie order shared, \(xc\), \(yc\), idle, \(c\), \(z\) and restoration
+of the companion action on a strict pair swap. Use the exact
+surrogate posterior class sign at shot 279 and an independent fair
+draw at a tie.
+
+In true orientation each active edge has nominal hit masses \(14/125\)
+and \(6/125\) for agreement and disagreement. Assign residual mass to
+stay. The action key is invariant under fixture sign flips, and the
+terminal posterior sign transforms by the same character as the true
+class. This gives the same oriented recursion for every fixture.
+For continuation loss \(v\), the maximum over each conditional row is
+\[
+ \mathbb E_{\mathrm{nominal}} v+t(\max v-\min v).
+\]
+Each raw label has nominal mass in \([3/125,7/125]\). Through 100 ppm
+there is enough mass and room to transfer \(t\) between distinct
+labels attaining the extremes. With zero spread the nominal row
+attains the maximum. Backward induction bounds every admissible
+full-history law and attains the bound with one such row at each
+time and score. The terminal losses \(0,1/2,1\) are exact on the
+\(10^{14}\) grid. A rounded row is the ceiling of the exact
+continuation value in grid units. Monotonicity and sup-norm
+nonexpansiveness give an enclosure of width 279 grid units after 279
+steps.
+
+| Raw TV radius | Worst joint-TV risk for these caps | Strict margin |
+| --- | --- | --- |
+| \(49223880/10^{12}\) (49.223880 ppm) | \([4999999977692,4999999977971]/10^{14}\) | \(22029/10^{14}\) below \(1/20\) |
+| \(49224/10^9\) (49.224 ppm) | \([50000000647,50000000926]/10^{12}\) | \(647/10^{12}\) above \(1/20\) |
+
+Nesting extends the passing bound to the closed interval from zero
+through 49.223880 ppm. The nominal identity law belongs to all four
+classes and has the full-label 278-copy lower bound
+\(2276575517214829069/45515100937101770752>1/20\).
+Ignored-shot padding covers every smaller hard cap. Thus the minimum
+is 279 on the closed interval for stationary independent local
+product readout, separated local-setting readout with hidden fresh
+shared randomness, calibrated separated persistent memory, and
+arbitrary conditional joint-TV readout. Each class uses the
+conditional calibration above.
+
+The failure at 49.224 ppm applies to this fixed controller under
+arbitrary conditional joint TV. The stationary balanced product law
+at 52.80912573 ppm excludes every 279-copy causal controller with
+access to full raw histories and all 25 settings. That witness belongs
+to all four classes and has exact lower risk margin
+\(\frac{4077604583422684666066025840905134293}{5459055654197309867032576000000000000000000000}\).
+The 280-copy guarantee holds through 104.49 ppm. The minimax
+transition in \((49.223880,52.80912573)\) ppm remains open and may
+differ by class.
+
+### Terminal votes on the preceding action table
+
+For caps \((12,12,12,12,4,13)\), fix the preceding action table and
+allow arbitrary NPT vote probabilities at terminal scores fixed by a
+class-reversing fixture sign change. Keep the original
+posterior vote at all other scores. Worst joint-TV risk is convex in
+the terminal vote probabilities and invariant under the 16 fixture
+sign changes with the corresponding class relabeling. The nominal
+rows and their projected TV balls are equivariant under these
+changes. Every projected row lifts by redistributing each successor
+mass in nominal proportions within its raw-label bin, preserving TV.
+At each declared score, pairing each group element with its product
+by a class reversal that fixes the score averages the terminal vote
+to \(1/2\). Convexity then makes the original fair-tie vote a
+minimizer over this family.
+
+At \(r_0=49224/10^9\) the preceding controller has risk in
+\([50000007879,50000008158]/10^{12}\). Fix a maximizing row transfer
+plan at \(r_0\) and reduce each transfer to \(t\le r_0\). Along this
+path each projected mass is at least \(m=6/125-r_0\). The log
+likelihood derivative is a sum of 279 conditionally centered
+increments, each with conditional variance at most \(2/m\).
+The loss variance is at most \(u(1-u)\), where
+\(u=50000008158/10^{12}<1/2\). Cauchy–Schwarz gives a risk slope
+bounded by 24 since \(279(2/m)u(1-u)<24^2\). The margin at
+49.223672 ppm is therefore at least \(7/10^{12}\), and at
+49.223880 ppm it is at least \(4999/10^{12}\). This obstruction
+covers the specified terminal scores and fixed action table under
+arbitrary conditional joint TV.
+
+### Refined replay
+
+From the repository root run the observable audit with the R107
+option. The audit verifies the policy source and the byte-for-byte
+captures by SHA-256, checks the exact rows and recomputes the margins.
+The refined capture is the published native R107 stdout for caps
+\((13,13,13,13,5,14)\) and raw-TV numerator 49223880. The separate
+physical-witness replay checks both pinned anchors and its strict
+lower margin.
+
+~~~sh
+replay=experiments/quantum-geometry/replay
+python3 -B "$replay/flat-product-phase-observable-audit.py" --r107
+python3 -B "$replay/flat-product-phase-selective-witness.py"
+~~~
+
+The native recurrence uses 5,527,365 planning states and 169,529,679
+oriented states. It needs about 5.2 GiB of working memory and writes a
+small executable and capture. The fine branch preserves the planning
+grid and uses an exact split of the joint-TV numerator in 64-bit
+integers. The following command regenerates the refined capture with
+GCC, OpenMP and 64-bit OpenSSL.
+
+~~~sh
+(
+  set -eu
+  export LC_ALL=C OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  g++ -O3 -march=native -fopenmp -std=c++17 -Wall -Wextra -Werror -ffp-contract=off \
+    "$replay/flat-product-phase-observable-policy.cpp" -o "$out/phase-policy" -lcrypto
+  "$out/phase-policy" --joint-tv-fine 13 13 5 14 50000 50000 49223880 > "$out/refined.txt"
+  python3 -B "$replay/flat-product-phase-observable-audit.py" --r107 "$out/refined.txt"
 )
 ~~~

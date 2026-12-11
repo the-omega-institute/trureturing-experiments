@@ -14,6 +14,8 @@ POLICY = HERE / "flat-product-phase-observable-policy.cpp"
 PHYSICAL = HERE / "flat-product-phase-product-converse.py"
 CAPTURE = HERE / "phase-r103-captures" / "observable-policy.txt"
 DIRECT_CAPTURE = HERE / "phase-r105-captures" / "observable-policy.txt"
+R107_CAPTURES = HERE / "phase-r107-captures"
+R107_CAPTURE = R107_CAPTURES / "observable-policy-fine.txt"
 HORIZON = 279
 AGREE, DISAGREE = F(14, 125), F(6, 125)
 TARGET = F(1, 20)
@@ -21,6 +23,8 @@ PPM = 10**6
 BALANCED_RADIUS = F(52, PPM)
 DIRECT_TV_UNITS = 49223
 DIRECT_RADIUS = F(DIRECT_TV_UNITS, 10**9)
+R107_TV_UNITS = 49223880
+R107_RADIUS = F(R107_TV_UNITS, 10**12)
 
 
 def pinned_bytes(path, digest):
@@ -92,18 +96,18 @@ def check_projected_rows():
     print(f"exact raw cells={cells} projected cap patterns={patterns} sha256={row_hash}")
 
 
-def read_risk(line, model, ppm, tv_units):
+def read_risk(line, model, ppm, tv_units, tv_denominator=10**9, risk_denominator=10**12):
     match = re.fullmatch(
-        rf"{model} radius_ppm={re.escape(str(ppm))} raw_tv={tv_units}/1000000000 "
-        r"risk=\[(\d+),(\d+)\]/1000000000000 strict_pass=([01])",
+        rf"{model} radius_ppm={re.escape(str(ppm))} raw_tv={tv_units}/{tv_denominator} "
+        rf"risk=\[(\d+),(\d+)\]/{risk_denominator} strict_pass=([01])",
         line,
     )
     assert match is not None
     lower, upper, passes = map(int, match.groups())
-    assert 0 <= lower <= upper <= 10**12 and upper - lower == HORIZON
-    assert passes == (F(upper, 10**12) < TARGET)
+    assert 0 <= lower <= upper <= risk_denominator and upper - lower == HORIZON
+    assert passes == (F(upper, risk_denominator) < TARGET)
     print(line)
-    return F(lower, 10**12), F(upper, 10**12)
+    return F(lower, risk_denominator), F(upper, risk_denominator)
 
 
 def read_capture(path):
@@ -177,6 +181,58 @@ def check_direct(path):
     assert margin == F(269, 10**12) > 0
     print(f"direct_safe_ppm={PPM*DIRECT_RADIUS} raw_tv={DIRECT_RADIUS} margin={margin}")
     print("strict_279_direct_uniform_success=PASS")
+    return lines
+
+
+def check_r107(path):
+    # The projected-row check verifies this mass range for every fine label.
+    # A whole transfer fits both endpoints of any distinct-label move.
+    assert R107_RADIUS <= F(100, PPM) <= min(F(3, 125), 1 - F(7, 125))
+    fine = pinned_bytes(
+        path, "5f2051efc1765286d3766a1bedc693235402a98baa4194e9479d0c883fb83489"
+    ).decode("ascii").splitlines()
+    coarse = pinned_bytes(
+        R107_CAPTURES / "observable-policy-coarse.txt",
+        "38558d6f9ea47098a98a114ed4d8c0163fae9c36c073b5df93dbfec63a8de02f",
+    ).decode("ascii").splitlines()
+    assert fine[:2] == coarse[:2] == [
+        "caps=13,13,13,13,5,14 tune=50000 shared_penalty=50000 "
+        "orbit_states=5527365 oriented_states=169529679",
+        "planning_grid_reliability=966414872/1073741824",
+    ]
+    assert len(fine) == 3 and len(coarse) == 4
+    lower, upper = read_risk(fine[2], "joint_tv", "49.223880", R107_TV_UNITS, 10**12, 10**14)
+    assert (lower, upper) == (F(4999999977692, 10**14), F(4999999977971, 10**14))
+    margin = TARGET - upper
+    assert margin == F(22029, 10**14) > 0
+    assert (R107_RADIUS - DIRECT_RADIUS) * PPM == F(11, 12500)
+    failed_lower, _ = read_risk(coarse[2], "joint_tv", "49.224", 49224)
+    assert failed_lower - TARGET == F(647, 10**12) > 0
+    farther_lower, _ = read_risk(coarse[3], "joint_tv", "49.23", 49230)
+    assert farther_lower - TARGET == F(51200, 10**12) > 0
+    print(f"r107_safe_ppm=49.223880 raw_tv={R107_TV_UNITS}/1000000000000 margin={margin}")
+    print("strict_279_r107_uniform_success=PASS")
+
+
+def check_r106_transport(direct_lines):
+    lines = pinned_bytes(
+        R107_CAPTURES / "r106-with-fail.txt",
+        "f6709cc58b44eab661996e07d48d989ab9d5c42281a6e87b0c90f40ec5d3d7e5",
+    ).decode("ascii").splitlines()
+    assert len(lines) == 4
+    assert lines[:3] == direct_lines
+    lower, upper = read_risk(lines[3], "joint_tv", "49.224", 49224)
+    assert (lower, upper) == (F(50000007879, 10**12), F(50000008158, 10**12))
+    source_radius = F(49224, 10**9)
+    minimum_mass = DISAGREE - source_radius
+    family_radius = F(49223672, 10**12)
+    assert minimum_mass > 0 and 0 < upper < F(1, 2)
+    assert HORIZON * (2 / minimum_mass) * upper * (1 - upper) < 24**2
+    assert 0 < family_radius < R107_RADIUS < source_radius
+    family_gap = lower - 24 * (source_radius - family_radius) - TARGET
+    endpoint_gap = lower - 24 * (source_radius - R107_RADIUS) - TARGET
+    assert family_gap == F(7, 10**12) and endpoint_gap == F(4999, 10**12)
+    print(f"r106_family_excluded_ppm=49.223672 margin={family_gap} r107_ppm_margin={endpoint_gap}")
 
 
 def main():
@@ -187,11 +243,16 @@ def main():
                         help="path to a regenerated R103 endpoint capture")
     parser.add_argument("--direct-capture", type=Path, default=DIRECT_CAPTURE,
                         help="path to a regenerated R105 endpoint capture")
+    parser.add_argument("--r107", type=Path, nargs="?", const=R107_CAPTURE, metavar="CAPTURE",
+                        help="check the R107 certificate, optionally using regenerated stdout")
     args = parser.parse_args()
-    pinned_bytes(POLICY, "9b79f1b6aabb0969ae069a204b532c664be91bfaf8c9edd8d791227643707b90")
+    pinned_bytes(POLICY, "e0e03c7e32b171069b83b5ac89295bd9ccff645a950420a9abc7f71c7fc3931e")
     check_projected_rows()
     check_interpolation(read_capture(args.capture))
-    check_direct(args.direct_capture)
+    direct_lines = check_direct(args.direct_capture)
+    if args.r107 is not None:
+        check_r107(args.r107)
+        check_r106_transport(direct_lines)
 
 
 if __name__ == "__main__":
