@@ -3912,3 +3912,86 @@ Run the standard-library replay from the experiment repository root.
 ~~~sh
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r146-reachable-dual.py
 ~~~
+
+### Reachable ordered-state obstruction at paid shots 25 and 26
+
+Take fresh unfiltered copies at one fixed fixture
+\(f=(x,y,c_f,z)\in\{-1,+1\}^4\), with class \(xyc_fz\). Use conditional
+joint half-\(L^1\) TV for the 25 displayed fine labels at the actual
+setting and complete accessible history. The witness fixes
+\(f=(1,1,1,1)\). The anchor radius is \(s=52363/10^9\) and the target
+radius is \(r=13/250000\) (52 ppm). The other five scores stay zero.
+The live cap is \(+22\) and \(+23\) records positive disclosure.
+
+Use setting \((0,0)\) on shots 1 and 2 and require fine report
+\((0,0)\) at both. On shots 3 through 26 use the singleton \(z\)
+setting \((3,4)\) and require fine report \((3,4)\). Settings and
+reports use zero-based indices. Stop and decide \(-1\) on the first
+mismatch. Decide \(+1\) after 26 matches. At the witness fixture
+\((3,4)\) is one of the two positive fine reports at the singleton.
+The negative group has two fine reports and the neutral group has
+21. Split each displayed group uniformly over its fine reports.
+
+Put \(A=14/125\), \(B=6/125\), \(N=21/25\),
+\(a=A-r\), \(b=B+r\), \(h=A-s\), and \(l=B+s\).
+Write \(\delta=s-r\), \(\phi=\delta/(a-b)\),
+\(\alpha=a\phi\), \(\beta=b\phi\), and \(c=\alpha+\beta\).
+The independent base draws in order \(l,h,N,\star\) have laws
+\(P=(l,h,N,0)\) and \(Q=(l-c,h-\delta,N-c,\delta+2c)\).
+The idle fine draws are uniform and independent of the base symbols.
+During shots 3 through 24, \(S\) records the ordered star positions
+and \(D\) counts the starred outward reports whose hidden increment
+was reversed. After \(n\) matches in that block the score is \(n-2D\).
+On 22 consecutive base \(h\) draws with those matching reports it
+is \(+22\). Under \(Q\) a reversed star in place of the final \(h\)
+reaches \(+20\) with the same displayed prefix. Both incoming scores
+are reached before the controller pays for shot 25.
+
+For each of those scores let \(p_e,q_e\) be the two conditional laws
+on \(e=(\text{successor},\text{retained group},\text{displayed fine report})\).
+The call \(C(u)=\sum_e(q_e-up_e)_+\) of the agreeing-cap row is
+at least that of the interior row for every \(u\geq0\). The replay checks
+the breakpoints of both functions. Each call is affine between its
+breakpoints and constant beyond the largest one. At \(u=1\) the
+interior call is \(c=363/399350000\) and the cap call is
+\(2c=363/199675000\). The three cap cells with positive target mass
+and zero anchor mass have grouped masses \(c-\delta,c,\delta\)
+at \((22,N,-),(21,-,N),(22,N,+)\), respectively.
+
+On the branch with the first 24 base symbols all \(h\), fix another
+\(h\) at shot 25. With the retained positive group and exact fine
+report \((3,4)\), its conditional branch probabilities are
+\((h-l)/(2h)\) to disclose and \(l/(2h)\) to stay live. Both branches
+have positive mass under \(P\) and \(Q\). They share the full base word
+\(h^{25}\), the 23 retained singleton groups \(+\), the complete
+displayed transcript, and \((S,D)=(\varnothing,0)\). Both pay for shot
+26 at the same setting. The following entries are exact conditional
+probabilities under either law, with the exact report \((3,4)\) and
+retained group \(+\) required in each event.
+
+| Incoming score at shot 26 | Successor \(+22\) | Successor \(+23\) | New disclosure |
+| --- | ---: | ---: | ---: |
+| \(+22\), live | \(48052363/2000000000\) | \(31947637/1000000000\) | \(31947637/1000000000\) |
+| \(+23\), disclosed | \(0\) | \(111947637/2000000000\) | \(0\) |
+
+A single row keyed by the shared continuation inputs cannot realize
+both probabilities for successor \(+22\). Under \(P\) the marginal
+probability of the exact displayed report is \(h/2\) at either
+incoming score. Under \(Q\) it is \(a/2\) at either score. Summing over
+the private histories compatible with the public prefix preserves
+the fine marginals and their TV bounds.
+
+The stopped controller has risk \(1/2\) under both laws for the
+uniform fixture prior. It uses only \(z\) reports, and each \(z\)
+value has four fixtures of each class. **The whole-history
+279-versus-280 minimax claim at 52 ppm remains open.**
+
+The replay prints the full joint row certificate, including grouped
+and per-fine-label masses. It uses the pinned sibling
+`flat-product-phase-product-converse.py` for the exact Born rows.
+This shot-25/26 replay is separate from the time-273 support-function
+experiment.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r147-ordered-obstruction.py
+~~~
