@@ -4062,3 +4062,20 @@ Whether a 279-shot controller meets the target remains open.
 ~~~sh
 python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-r153-terminal-uniform.py
 ~~~
+
+### Uniform decision bounds at the last two paid rows
+
+Apply the common-decoder split to the nonregular row at paid shot 278
+and the terminal row at paid shot 279. In the predictable source
+comparison, use prefix cutoff 100 and multiplier \(500289/500000\).
+The resulting controller-uniform Bayes error lower bound at 52 ppm is
+\(49969079787728363637450/10^{24}\).
+
+The replay certifies the bound and reconstructs a scalar test satisfying
+the ordered-word relaxation with both terminal splits and proxy error
+below \(1/20\). The existence of a 279-shot physical controller meeting
+the target remains open.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-phase-two-endgame-uniform.py
+~~~
