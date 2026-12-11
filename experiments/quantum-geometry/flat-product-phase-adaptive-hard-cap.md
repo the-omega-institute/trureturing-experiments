@@ -19,9 +19,12 @@ The proof uses the exact calibrated label laws and counts every shot,
 including when the chosen setting gives no score change.
 
 Under arbitrary conditional joint TV, the
-[switched policy](#switched-joint-tv-curvature-continuation-through-49232099-ppm)
+[switched policy](#switched-joint-tv-continuation-through-4923212989-ppm)
 gives the exact minimum of **279** throughout the closed interval from zero
-to 49.232099 ppm.
+to 49.23212989 ppm. The [full-history converse](#full-history-joint-tv-converse-at-5255-ppm)
+gives the exact minimum of **280** on the closed interval from
+52.55 to 104.49 ppm. The intervening open interval has width
+3.31787011 ppm.
 
 ## The 312-copy triangle policy
 
@@ -448,15 +451,16 @@ state and the full history. Risk is unconditional worst-state error,
 maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
- 279 & 0\le\epsilon\le 49.232099\ {\rm ppm},\\
- 280 & 52.78870000\le\epsilon\le 104.49\ {\rm ppm}.
+ 279 & 0\le\epsilon\le 49.23212989\ {\rm ppm},\\
+ 280 & 52.55\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
-One ppm is \(10^{-6}\) in total variation. Between 49.232099 and
-52.78870000 ppm, the feasible minimum is either 279 or 280. The recorded stable
+One ppm is \(10^{-6}\) in total variation. Between 49.23212989 and
+52.55 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
-model. See the [switched continuation](#switched-joint-tv-curvature-continuation-through-49232099-ppm)
-and [full-record converse](#full-record-joint-tv-converse-at-5278870000-ppm).
+model. See the [switched continuation](#switched-joint-tv-continuation-through-4923212989-ppm)
+and [full-history converse](#full-history-joint-tv-converse-at-5255-ppm).
+The exact transition inside the open interval remains unresolved.
 
 ### A policy with a uniform history-dependent error bound
 
@@ -2136,8 +2140,8 @@ access to full raw histories and all 25 settings. That witness belongs
 to all four classes and has exact lower risk margin
 \(\frac{4077604583422684666066025840905134293}{5459055654197309867032576000000000000000000000}\).
 The 280-copy guarantee holds through 104.49 ppm. The
-[switched policy](#switched-joint-tv-curvature-continuation-through-49232099-ppm) extends
-the passing range through 49.232099 ppm. The minimax transition above that
+[switched policy](#switched-joint-tv-continuation-through-4923212989-ppm) extends
+the passing range through 49.23212989 ppm. The minimax transition above that
 radius remains open and may differ by class.
 
 ### Terminal votes on the preceding action table
@@ -2214,8 +2218,8 @@ The R107 action table and terminal vote above give minimum paid hard cap
 of the four conditional raw-TV classes. The fixed controller and the
 terminal-vote families specified below have worst risk strictly above
 \(1/20\) from 49.223906480 ppm under arbitrary conditional joint TV.
-The [switched policy](#switched-joint-tv-curvature-continuation-through-49232099-ppm)
-reaches 49.232099 ppm in the same model.
+The [switched policy](#switched-joint-tv-continuation-through-4923212989-ppm)
+reaches 49.23212989 ppm in the same model.
 
 Keep the fixed unknown fixture, fresh independent unfiltered copies,
 25 midpoint PVM setting pairs, 25 raw joint labels and calibration
@@ -2919,3 +2923,247 @@ the same compiler flags, `OMP_NUM_THREADS=16`, and native arguments
 `--joint-tv-fine 14 14 5 14 50000 50000 49240000`. Its original capture
 is `phase-r119-curvature-captures/run48.out`. This full oriented replay
 requires roughly 11 GiB of RAM.
+
+## Switched joint-TV continuation through 49.23212989 ppm
+
+For the fixed-fixture experiment with arbitrary causal conditional raw
+joint half-\(\ell^1\) TV, the exact minimum paid hard cap is **279** on
+\([0,4923212989/10^{14}]\), or \([0,49.23212989]\) ppm. This extends the
+curvature certificate by 0.00003089 ppm with the same R115 final-24
+policy frozen at \(a=49224000/10^{12}\). The exact 280-shot interval is
+\([52.55,104.49]\) ppm by the [full-history converse](#full-history-joint-tv-converse-at-5255-ppm).
+The open interval between the two guarantees has width 3.31787011 ppm.
+
+### Reduction to a three-outcome comparison
+
+Fix a true fixture and an admissible raw law at the target radius \(r\).
+Given the entire score prefix, the frozen policy fixes the next
+setting. The conditional fine row \(q\) averages raw-history rows
+about the same nominal row \(p\), so its TV distance from \(p\) is at
+most \(r\). At a null prefix take \(q=p\). The affine fine row
+\(p+t(q-p)/r\) is stochastic for \(0\le t\le r\), with TV at most \(t\).
+It gives the original score-path law at \(t=r\), an admissible anchor
+law at \(t=a\), and the nominal law at \(t=0\).
+
+Project each fine row to score successors and write it as
+\(\bar p+tu\). The direction sums to zero and
+\(s=\sum_i(u_i)_+\le 1\). For \(s>0\), choose the direction \(e_i-e_j\)
+with weight \((u_i)_+(-u_j)_+/s\) for each \(u_i>0>u_j\). Assign the
+remaining weight \(1-s\) to the zero direction. For \(s=0\), use only
+the zero direction. All nonempty nominal successors have mass at least
+\(m=6/125\) by the exact projection check.
+
+At each shot, draw a fresh symbol with law \((m+t,m-t,1-2m)\).
+For a chosen pair \(i,j\), decode the first two symbols as \(i,j\)
+and the third according to \((\bar p-m e_i-m e_j)/(1-2m)\).
+The zero direction decodes all symbols according to \(\bar p\).
+The resulting conditional row is \(\bar p+tu\). The direction choice
+and decoder may depend on the entire previously decoded score prefix,
+and are independent of \(t\).
+
+Compose these decoders for 279 paid shots and integrate the terminal
+tie coin. Conditional on the first two symbol counts \(i,j\), the
+order of the 279 symbols is uniform at every \(t\). Thus one set of
+conditional error values \(b_{ij}\in[0,1]\) satisfies
+\[
+ F(t)=\sum_{i,j}P_t(i,j)b_{ij},\qquad F(a)\le B,\qquad F(0)\ge L,
+\]
+where \(P_t\) is the multinomial count law,
+\(B=4999993124419/10^{14}\), and \(L=4958642471569/10^{14}\).
+The two risk anchors and the nominal projection check are those
+established in the curvature continuation above.
+
+### Exact certificate and scope
+
+For nonnegative \(\lambda,\mu\), the two anchor inequalities give
+\[
+ F(r)\le\lambda B-\mu L+
+ \sum_{i,j}\bigl(P_r(i,j)-\lambda P_a(i,j)+\mu P_0(i,j)\bigr)_+ .
+\]
+At \(r=4923212989/10^{14}\), use multipliers
+\(\lambda=10001648168557380000000/10^{22}\) and
+\(\mu=1648091546341327000/10^{22}\). The replay sums the positive
+residuals over the 39,340 cells with integer arithmetic. It checks
+the upper risk bound \(4999999999993/10^{14}<1/20\), with a certified
+margin of \(7/10^{14}\).
+
+At each of 49.23212989 and 49.23212990 ppm, the replay also solves for
+dual multipliers with zero residuals at \((19,10)\) and \((7,20)\).
+It sets the test to one on positive residuals and zero on negative
+ones, then solves for the two test values at the ties. Those values
+lie in \([0,1]\) and saturate both anchors, yielding equality with the
+exact dual. At 49.23212990 ppm the comparison optimum is strictly
+between \(5000000000001150/10^{17}\) and \(5000000000001151/10^{17}\).
+The comparison optimizes over all bounded count tests satisfying the
+two anchors. Feasibility of the frozen policy and the full-record
+minimum at that next grid point remain open.
+
+Nesting the TV balls proves feasibility at all smaller radii. The
+nominal full-record converse gives risk at least
+\(2276575517214829069/45515100937101770752>1/20\) at 278 shots.
+It applies to all 25 settings, full causal raw histories and
+fixture-independent controller randomness. Nominal readout belongs to
+every ball, and padding with ignored paid shots covers smaller caps.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-switched-count-certificate.py
+~~~
+
+## Full-history joint-TV converse at 52.55 ppm
+
+At raw radius \(r=1051/20000000\), the worst-fixture, worst-law risk
+of every controller with a paid hard cap of at most 279 is at least
+\(450361907903861/9007199254740992>1/20\). This uses a single admissible
+causal law for the fixed-fixture experiment with all 25 midpoint
+product-PVM settings and all 25 fine joint labels. The 280-shot policy
+through 104.49 ppm then gives exact minimum **280** on
+\([52.55,104.49]\) ppm. The switched-policy guarantee gives exact
+minimum **279** on \([0,49.23212989]\) ppm. The open interval between
+them has width 3.31787011 ppm.
+
+### Shared-setting rows and the history available to the controller
+
+Keep the fixture \(f=(x,y,c,z)\in\{-1,1\}^4\) fixed on fresh unfiltered
+copies, with class \(xycz\). The setting \((4,0)\) has disjoint
+\(x,y\) rectangles, each with nominal agreeing mass \(A=14/125\) and
+disagreeing mass \(B=6/125\). Each sign group splits uniformly into
+two fine labels. Write \(\alpha=A-r/2\) and \(\beta=B+r/2\). Take the
+balanced selective prefix row and multiply both \(x\) sign masses
+by \(1+d\) and both \(y\) sign masses by \(1-d\), leaving neutral mass
+unchanged. For \(|d|\le d_* = r/(2A-r)\) the row is normalized because
+both pairs originally sum to \(A+B\). The largest agreeing group is
+\((1+d_*)\alpha=A\). The smallest disagreeing group is at least \(B\)
+since \(r<A-B\) gives \(d_*\le r/(2B+r)\). Consequently the total
+incoming mass is \(2\beta-2B=r\), giving exact half-\(\ell^1\) TV
+\(r\) even after uniform fine splitting. Single-rectangle settings
+keep their \(A-r,B+r\) rows and idle settings stay nominal.
+
+With full fixture support, preserving each group's posterior requires
+its new likelihood vector to be proportional to the balanced one.
+Normalization across independent flips of \(x,y\) forces the two
+multipliers within each edge to coincide. Write them \(1+d_x,1+d_y\).
+Summing the disagreeing and agreeing differences separately gives TV
+lower bounds \(r+\beta(d_x+d_y)\) and \(r-\alpha(d_x+d_y)\).
+Therefore \(d_x+d_y=0\), the neutral multiplier is one, and the TV
+constraint requires \(|d_x|\le d_*\). The preceding direct construction
+also works after disclosures have reduced fixture support.
+
+Use signed score caps \((17,17,17,17,17,22)\) on
+\((x,y,xc,yc,c,z)\). At a cap the outward mass consists of a blank
+of mass \(\beta\) plus a disclosure of mass \(\alpha-\beta\) for
+agreeing fixtures, with the corresponding single-setting masses
+used on other ports. Both pieces at the shared setting get the
+same edge multiplier. A hit or disclosure then has its balanced
+likelihood multiplied by a fixture-independent constant. Neutral
+labels, cap blanks and reports on disclosed edges all pool into stay.
+Each stay contribution is constant on compatible fixtures, since
+disclosed signs are known. The raw-label decoder from an oriented
+augmented transition thus uses fixed conditional probabilities. A
+hit or disclosure fixes the sign group and permits a uniform fine
+split. On stay, use the relative weights of its contributing raw labels.
+
+For shots 1 through 277, let \(V\) be the exact continuation
+reliability, with \(V_0\) the stay value. Write \(G_x,G_y\) for the
+sums of balanced predictive moving weights times \(V_{\rm child}-V_0\)
+on the respective edges. Set
+\[
+ Q=2^{48},\qquad d_0=\lfloor Qd_*\rfloor/Q=66049021885/Q .
+\]
+The least gain over \(d\in\{-d_0,d_0\}\) is
+\[
+ G_x+G_y-d_0|G_x-G_y|.
+\]
+Choose a minimizing sign after the setting and before the report.
+The choice is a function of remaining time and the augmented state.
+It is the same for all compatible fixtures. The posterior therefore
+has the balanced signed-count form at every prefix state. The minimum
+is invariant under exchange of \(x,y\) with their companions. Fixture
+sign flips permute labels and can flip the class, preserving the
+optimal reliability. Use the signed and pair-exchange quotient from
+the two-shot replay. For the final two shots, pull the earlier
+two-shot construction back from a deterministically chosen canonical
+representative. A raw penultimate transport reports its group in the
+augmented record and needs only the uniform fine split. The selective
+option uses the decoder described above. The final class shift also
+uses a uniform fine split within each group. [Inherited two-shot proof](#full-record-joint-tv-converse-at-5278870000-ppm)
+
+The raw law can keep the augmentation private by sampling its
+conditional transition given the actual raw report and true fixed
+fixture. At each fixture, current setting and complete accessible
+raw past, averaging over compatible hidden paths mixes rows from
+the same convex TV ball about the nominal row. The mixing argument
+holds for any adaptive controller and any fixture-independent tape.
+Equivalently, an observer with the augmented record can sample an
+independent controller tape, decode each raw report online, and
+make the controller's next setting choice. For a fixed oriented path
+including the chosen settings, its joint likelihood with the decoded
+raw labels and tape factors into augmented transition likelihoods
+and fixture-independent factors for decoding, tape and controller
+decisions. Thus those choices add no fixture information given that
+oriented path. This gives the same joint distribution of fixture,
+raw history and decision in both sampling orders. It covers
+arbitrary randomization and the entire raw history. The Bellman
+maximum over settings and the optimal final class decision bound
+the reliability of every such simulation under the uniform fixture
+prior. Averaging risk over this prior gives a lower bound on worst
+fixture risk. Ignored paid shots pad any smaller hard cap, and TV
+ball nesting extends exclusion to larger radii.
+
+### Native enclosure and exact comparison
+
+The last two layers use the authenticated two-shot enclosure
+\(128/Q\) at this radius. At each prefix layer, every moving
+predictive weight is rounded down to the \(Q\)-grid by integer
+division before conversion to binary64. For either fixed choice of
+\(d\), the scaled floored row shifts less than
+\(4(1+d_0)/Q<5/Q\) from moves to stay. This is a TV bound since the
+row remains stochastic. It acts on the exact continuation in
+\([0,1]\). Both the minimum over rows and maximum over settings
+preserve the sup norm enclosure.
+
+For arithmetic on the stored values, take \(u=2^{-53}\). The
+accumulated error stays below \(0.01\), so stored differences have
+magnitude at most \(1.02\). The scaled moving weights sum to at
+most \(2(A+B)=8/25\). These bounds keep intermediate magnitudes
+below 2, allowing \(2u\) per elementary binary64 operation under
+round-to-nearest with contraction disabled. Each two-term edge sum
+costs at most \(10u\), including the propagated errors in the
+differences. The shared expression is \(1+d_0\) Lipschitz in the
+sum of the absolute errors of the two inputs. Its sum, difference,
+product and subtraction add at most \((6+2d_0)u\), and the center
+addition adds \(2u\). This totals less than \(2/Q\). The check
+evaluating both rows directly uses exactly representable \(1\pm d_0\).
+Each of its four weighted differences costs less than \(8u\),
+including the extra weight multiplication. Four running additions
+and the center cost at most \(10u\), also giving less than \(2/Q\).
+All other prefix settings use at most two moving terms. The resulting
+reliability allowance is
+\[
+ E=(128+277(5+2))/Q=2067/281474976710656 .
+\]
+The native root \(v\) is the exact dyadic `0x1.ccccbe4ea02b6p-1`.
+Round reliability up by \(E\) before converting to risk. The printed
+grid column is diagnostic. The exact result is
+\[
+ \frac{1-v-E}{2}
+ =\frac{450361907903861}{9007199254740992}
+ =\frac1{20}+\frac{9725834057}{45035996273704960}.
+\]
+
+The replay authenticates the inherited source, checks 400 Born rows
+and 10,000 fine cells, checks 320 rational shared-setting rows covering
+interior, cap and disclosed cases, and converts the capture to an
+exact risk bound. The native options require a C++17 compiler with
+OpenMP and OpenSSL, x86-64-v3 binary64 arithmetic and several GiB
+of RAM. Each regenerates the capture from the 279-layer recurrence.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-structural-converse.py
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-structural-converse.py --native
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-structural-converse.py --direct
+~~~
+
+The transition inside \((49.23212989,52.55)\) ppm remains unresolved.
+The converse concerns the arbitrary causal conditional joint-TV
+family. Stationary, separated and other restricted laws require
+separate converses.
