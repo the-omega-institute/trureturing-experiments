@@ -1,0 +1,85 @@
+name: Historical prime slab numerics
+on:
+  pull_request:
+    paths:
+      - 'experiments/prime-slab-numerics-historical/**'
+      - '.github/workflows/prime-slab-numerics-historical.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/prime-slab-numerics-historical/**'
+      - '.github/workflows/prime-slab-numerics-historical.yml'
+permissions:
+  contents: read
+jobs:
+  grid:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, platform: linux-x86_64 }
+          - { runner: ubuntu-24.04-arm, platform: linux-aarch64 }
+          - { runner: macos-15, platform: macos-aarch64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: source
+          sparse-checkout: experiments/prime-slab-numerics-historical
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing
+          ref: b093aa9f17b5223cd9c6c420ab7deb2791ca658a
+          path: engineering
+          sparse-checkout: tools/scripts/agent
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-tools
+          ref: 9a1740e55c7f8d0419d8049aea47a6e05488db38
+          path: active
+          sparse-checkout: tools/scripts/agent
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: the-omega-institute/trureturing-experiments
+          ref: 548946cde1534c491e52e016f9eda9adadea7ae9
+          path: experiment
+          sparse-checkout: |
+            /docs/reports/prime-slab-q23-q29-q31-20260914/
+            /docs/reports/quantized-gh/prime-slab-5711-window-0910.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compare directed CPU tiers and returned GPU records
+        working-directory: source/experiments/prime-slab-numerics-historical
+        shell: bash
+        run: |
+          python3 -m pip install --only-binary=:all: python-flint==0.8.0
+          cmp author.py "$GITHUB_WORKSPACE/engineering/tools/scripts/agent/prime_slabs/certify.py"
+          cmp author.py "$GITHUB_WORKSPACE/active/tools/scripts/agent/prime_slabs/certify.py"
+          cargo fmt --check
+          cargo build --release --locked
+          case "$RUNNER_OS" in
+            macOS) library=target/release/lib_trureturing_prime_slab_numerics.dylib ;;
+            Linux) library=target/release/lib_trureturing_prime_slab_numerics.so ;;
+            *) exit 2 ;;
+          esac
+          cp "$library" target/release/_trureturing_prime_slab_numerics.abi3.so
+          for source in engineering active; do
+            python3 -IB tests/retained.py target/release/_trureturing_prime_slab_numerics.abi3.so "$GITHUB_WORKSPACE/$source/tools/scripts/agent" "$GITHUB_WORKSPACE/experiment/docs/reports/quantized-gh/prime-slab-5711-window-0910.json" "$GITHUB_WORKSPACE/experiment/docs/reports/prime-slab-q23-q29-q31-20260914"
+          done
+      - name: Package the tested binary
+        working-directory: source/experiments/prime-slab-numerics-historical
+        run: tar -czf "$RUNNER_TEMP/trureturing-prime-slab-numerics-${{ matrix.platform }}.tar.gz" -C target/release _trureturing_prime_slab_numerics.abi3.so
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: trureturing-prime-slab-numerics-${{ matrix.platform }}
+          path: ${{ runner.temp }}/trureturing-prime-slab-numerics-${{ matrix.platform }}.tar.gz
+          if-no-files-found: error
