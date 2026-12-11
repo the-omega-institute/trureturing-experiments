@@ -21,10 +21,10 @@ including when the chosen setting gives no score change.
 Under arbitrary conditional joint TV, the
 [switched policy](#switched-joint-tv-continuation-through-4923212989-ppm)
 gives the exact minimum of **279** throughout the closed interval from zero
-to 49.23212989 ppm. The [full-history converse](#full-history-joint-tv-converse-at-5255-ppm)
+to 49.23212989 ppm. The [full-history converse](#full-history-joint-tv-converse-at-52384866-ppm)
 gives the exact minimum of **280** on the closed interval from
-52.55 to 104.49 ppm. The intervening open interval has width
-3.31787011 ppm.
+52.384866 to 104.49 ppm. The intervening open interval has width
+3.15273611 ppm.
 
 ## The 312-copy triangle policy
 
@@ -452,14 +452,14 @@ maximized over these kernels. The minimum hard budget is
 \[
  \begin{cases}
  279 & 0\le\epsilon\le 49.23212989\ {\rm ppm},\\
- 280 & 52.55\le\epsilon\le 104.49\ {\rm ppm}.
+ 280 & 52.384866\le\epsilon\le 104.49\ {\rm ppm}.
  \end{cases}
 \]
 One ppm is \(10^{-6}\) in total variation. Between 49.23212989 and
-52.55 ppm, the feasible minimum is either 279 or 280. The recorded stable
+52.384866 ppm, the feasible minimum is either 279 or 280. The recorded stable
 settings and exact weights describe calibration of this measurement
 model. See the [switched continuation](#switched-joint-tv-continuation-through-4923212989-ppm)
-and [full-history converse](#full-history-joint-tv-converse-at-5255-ppm).
+and [full-history converse](#full-history-joint-tv-converse-at-52384866-ppm).
 The exact transition inside the open interval remains unresolved.
 
 ### A policy with a uniform history-dependent error bound
@@ -2931,8 +2931,8 @@ joint half-\(\ell^1\) TV, the exact minimum paid hard cap is **279** on
 \([0,4923212989/10^{14}]\), or \([0,49.23212989]\) ppm. This extends the
 curvature certificate by 0.00003089 ppm with the same R115 final-24
 policy frozen at \(a=49224000/10^{12}\). The exact 280-shot interval is
-\([52.55,104.49]\) ppm by the [full-history converse](#full-history-joint-tv-converse-at-5255-ppm).
-The open interval between the two guarantees has width 3.31787011 ppm.
+\([52.384866,104.49]\) ppm by the [full-history converse](#full-history-joint-tv-converse-at-52384866-ppm).
+The open interval between the two guarantees has width 3.15273611 ppm.
 
 ### Reduction to a three-outcome comparison
 
@@ -3163,7 +3163,136 @@ python3 -B experiments/quantum-geometry/replay/flat-product-phase-structural-con
 python3 -B experiments/quantum-geometry/replay/flat-product-phase-structural-converse.py --direct
 ~~~
 
-The transition inside \((49.23212989,52.55)\) ppm remains unresolved.
+The 52.384866 ppm converse below narrows the transition interval.
 The converse concerns the arbitrary causal conditional joint-TV
 family. Stationary, separated and other restricted laws require
 separate converses.
+
+## Full-history joint-TV converse at 52.384866 ppm
+
+At raw conditional joint half-L1 TV radius \(r=26192433/500000000000\)
+(52.384866 ppm), every randomized 279-shot controller has worst-fixture
+risk strictly above \(t=500000001/10000000000\) under an explicit causal
+law. The exact transfer gives a margin greater than \(10^{-10}\) over
+\(1/20\). The minimum paid cap is **279** on the closed interval
+from zero through 49.23212989 ppm and **280** on the closed interval
+from 52.384866 through 104.49 ppm. The transition is open between
+49.23212989 and 52.384866 ppm, a width of 3.15273611 ppm.
+
+The fixture \((x,y,c,z)\) stays fixed across fresh unfiltered copies.
+Its class is \(xycz\). The controller can use all 25 settings, all
+25 raw labels and the entire accessible past, with a fixture-independent
+random tape. Every measurement is paid. The TV ball is evaluated
+conditional on the true fixture, current setting and accessible raw
+past, averaging the causal law's private state. The exact Born model
+has agreeing and disagreeing group masses \(A=14/125\) and
+\(B=6/125\), with two fine cells per sign group and mass \(1/25\)
+per neutral fine cell. The shared setting \((4,0)\) probes \(x,y\).
+The singleton settings \((2,3),(1,2),(0,1),(3,4)\) probe
+\(xc,yc,c,z\), respectively. The 20 idle settings are nominal.
+
+### Native reference at 52.4 ppm
+
+Use \(s=131/2500000\) and the R124 two-increment reference. It keeps the
+caps \((17,17,17,17,17,22)\) on \((x,y,xc,yc,c,z)\), the R123 balanced
+routings and the R119 final two steps. At the shared setting the
+reference can also spend all of \(s\) on one mark. Put
+\(a_0=A-s/2\), \(b_0=B+s/2\) and \(S=A+B\). For this full allocation
+the weakened mark uses the one-increment likelihood ray with weight
+\(w=1-s/(a_0-b_0)\) and a constant blank of mass \(B+s-wb_0\).
+The other mark uses the one-increment weight
+\(v=1-s/(2b_0)-sS/(2a_0(a_0-b_0))\) and a two-increment ray with
+agreeing and disagreeing masses
+\(H=sSa_0/(2b_0(a_0-b_0))\) and \(L_2=sSb_0/(2a_0(a_0-b_0))\).
+Their ratio is \((a_0/b_0)^2\). At the two-increment overshoot of one,
+move to the cap with masses \((L_2a_0/b_0,L_2)\) and disclose the
+residual agreeing mass. At overshoot of two, stay with mass \(L_2\)
+and disclose the residual agreeing mass. At a disclosed mark its true
+sign is already fixed on the support.
+
+The reference selects a branch at each state, horizon and setting
+using minimum continuation reliability, with deterministic tie-breaking.
+Its shared choice does not require the true fixture or controller tape. The successor and report
+kernel splits each group uniformly over its fine labels. The exact
+posterior after an oriented transition has the likelihood of its
+destination. Conditional on that transition and the setting, the
+report decoder is fixture-independent. The augmented observer can
+therefore simulate the raw controller with its independent tape.
+The uniform-prior augmented risk lower bound applies to every raw
+controller under the reference law.
+
+The native replay takes input \(5240000000/10^{14}\), with 277 prefix
+steps and two terminal steps. With \(Q=2^{48}\) and \(u=2^{-53}\), the
+analytic enclosure charges \(128/Q\) for the R119 endgame. The
+two-increment row loses less than \(9/Q\) in TV from flooring moving
+weights and the two scales, with the lost mass assigned to stay.
+The balanced and inherited rows cost at most \(5/Q\) in TV.
+Within magnitudes below two, binary64 nearest rounding with
+contraction disabled costs at most \(52u<2/Q\) for the new gain.
+The stochastic updates and min/max operations propagate sup-norm
+error additively. The conservative reliability allowance is
+\((128+277\cdot32)/Q=281/8796093022208\).
+The hexadecimal root `0x1.ccccb8995243fp-1` yields the exact
+reference risk lower bound \(900725347874753/18014398509481984\).
+
+### Retraction and partial-history bound
+
+Fix 0<r<s<B and put lambda=r/s and delta=s-r. At any joint history and setting, let p be the true-fixture nominal grouped row and q the grouped marginal of the reference kernel K for (next private state, fine label). Define a law R at radius r by drawing from the kernel
+
+    q_r(j) = p(j) + lambda (q(j)-p(j)),
+    K_r(next, fine) = K(next, fine) q_r(j)/q(j),
+
+where j is the group of fine. Every grouped mass q(j) is positive. This rule keeps the reference conditional law of (next, fine) given j at that joint history. Because the reference splits uniformly within j, the raw marginal is the same affine retraction on the 25 fine cells. Its TV from nominal is lambda TV(q,p) <= r. Conditioning on just the true fixture, setting and accessible history mixes such rows in a convex ball of radius r. Reference choices are evaluated with reference parameters even on an R history. Mutual absolute continuity of the joint kernels ensures the reference choices are defined on all R-supported histories. This defines a single law with a fixed fixture throughout and with no dependency on the controller's unseen tape.
+
+The one-step conditional second moment under R of the ratio K/K_r is exactly 1 + sum_j (q(j)-q_r(j))^2/q_r(j). The ratio depends only on the physical group at that joint history, even if the hidden successor branches. For a reference row set d_j=|q(j)-p(j)|. On each of the donor and recipient sets the sum of d_j is at most s. If the nominal donors have masses at least D, each donor term is bounded by (delta/s)^2 d_j^2/(D-lambda d_j). Summing gives at most delta^2/(D-r) since d/(D-lambda d) is increasing on [0,s]. For recipients with nominal masses at least B, the function d/(B+lambda d) is also increasing on [0,s], giving at most delta^2/(B+r). Take D=A in the prefix and D=B in the last two steps. The idle row is nominal. The resulting conditional chi-squared bounds are
+
+    c_prefix = delta^2 [1/(A-r)+1/(B+r)],
+    c_end    = delta^2 [1/(B-r)+1/(B+r)].
+
+Fix any adapted controller. Include its tape with the fixture at time zero under both laws. Every action is the same function of tape and past raw history under P and R, so the partial-history likelihood ratio L_t=dP_t/dR_t is a product of the per-step ratios. Conditioning on the full joint past shows that L_t^2 divided by the product of the first t bounds (1+c_i) is a nonnegative supermartingale with initial value 1. Hence
+
+    chi^2(P || R) <= (1+c_prefix)^277 (1+c_end)^2 - 1 <= X/(1-X),
+    X = 277 c_prefix + 2 c_end < 1.
+
+The last inequality follows from 1/(1+c_i)>=1-c_i and multiplication of factors in [0,1]. This proof uses the joint partial history at every stage and allows arbitrary raw-history adaptation.
+
+For the terminal error event E and e=R(E), apply Cauchy-Schwarz to (L_279-1)(1_E-e) to obtain P(E)-e<=sqrt(e(1-e) chi^2(P||R)). For a rational claimed strict lower bound t with 1/20<t<L<1/2, if e<=t then P(E)-e>=L-t and e(1-e)<=t(1-t). The following single exact inequality rules that out.
+
+    (L-t)^2 > t(1-t) X/(1-X).
+
+Expected error under the uniform prior lower-bounds worst-fixture error for this admissible law. Padding by ignored paid shots extends the exclusion to smaller caps, since the law is causal. TV nesting extends it to larger radii. The existing independent upper policy gives the minimum paid cap exactly 280 wherever the converse interval overlaps its guarantee through 104.49 ppm.
+
+### The target grouped law lies outside the single-increment rays
+
+For the balanced routing branches at the full-support initial shared setting, put a_0=A-s/2, b_0=B+s/2, a=A-r/2, b=B+r/2. For a reference routing branch with smaller multiplier 1-d, where d is the positive certified dyadic at s, the target marginal on a sign group of that edge has agreeing and disagreeing likelihoods a-lambda d a_0 and b-lambda d b_0. Their difference in the R124 dual inequality is
+
+    b q_r(agree) - a q_r(disagree) = lambda d (s-r)(A+B)/2 > 0.
+
+Agreement/disagreement here refers to the same oriented group at f and at the R124 involution flipping x and y. On either R124 full-allocation branch the untouched edge stays nominal after retraction, with corresponding positive difference r(A+B)/2. Thus the retraction of every possible initial reference branch gives a target grouped row outside the finite stay/single-increment likelihood cone audited by R124 at r. The caps only govern the reference private memory. The partial-history likelihood product supplies the target bound without a posterior closure assumption at r.
+
+### Exact arithmetic and replay
+
+At \(r=26192433/500000000000\), the radius difference is
+\(7567/500000000000\). The exact bounds are
+\[
+c_{\rm prefix}=\frac{229037956}{33620936795311338512775},\quad
+c_{\rm end}=\frac{229037956}{23999971414852230854625},\quad
+\frac{X}{1-X}=\frac{284512359865335968716}{149263309065097653817627964247659}.
+\]
+The replay evaluates the squared inequality with rational arithmetic.
+It checks all 400 nominal Born rows and 10,000 fine cells, the
+two-increment menu at the reference radius, the exact transfer and
+the previous R123 capture. The optional native replay recompiles the
+reference and reproduces its pinned capture byte-for-byte. It uses
+C++17, OpenMP, OpenSSL and x86-64-v3. The default native replay uses
+four threads and needs several GiB of RAM.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-r125-converse.py
+python3 -B experiments/quantum-geometry/replay/flat-product-phase-r125-converse.py --native
+~~~
+
+The 52.384866 ppm endpoint is a sufficient exclusion bound obtained
+by transferring the reference risk. The sharp transition remains
+open. The analytic endgame and rounding bounds are premises of
+the replay.
