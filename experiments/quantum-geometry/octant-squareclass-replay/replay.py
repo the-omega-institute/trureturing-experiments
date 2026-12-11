@@ -1,5 +1,6 @@
-"""Replay the local exclusions and rational Jacobian identifications for #9415."""
+"""Replay the vertex reduction and rational exclusions for #9415."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import product
 from math import isqrt
@@ -34,6 +35,67 @@ EXCLUSIONS = {
     (5, 5, 1, 6, 7, 5): ((-2, 1), (0, 1), "40a3", 5),
 }
 POSITIVE_TWIST = (2, 5, 13, 1, 7, 21)
+
+
+def add_polynomials(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def multiply_polynomials(a, b):
+    result = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            result[i + j] += x * y
+    return tuple(result)
+
+
+def verify_vertex_reduction():
+    # Work in the chart q = 1. Coordinates store powers of lambda in
+    # ascending order, padded to degree three.
+    axes = tuple(
+        tuple((int(i == j), 0, 0, 0) for j in range(3)) for i in range(3)
+    )
+    cells = [axes]
+    for _ in range(3):
+        children = []
+        for a, b, c in cells:
+            ab, bc, ca = [
+                tuple((0,) + add_polynomials(u, v)[:-1] for u, v in zip(left, right))
+                for left, right in ((a, b), (b, c), (c, a))
+            ]
+            children.extend(((a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)))
+        cells = children
+
+    vertices = {vertex for cell in cells for vertex in cell}
+    orbits = Counter(tuple(sorted(vertex)) for vertex in vertices)
+    norm_orbits = Counter()
+    for vertex, multiplicity in orbits.items():
+        norm = (0,) * 7
+        for coordinate in vertex:
+            norm = add_polynomials(norm, multiply_polynomials(coordinate, coordinate))
+        norm_orbits[norm, multiplicity] += 1
+
+    a, b, c, d, g, f = (form[::-1] for form in FORMS)
+    # Each row gives the exponent of lambda, the remaining factor, and the
+    # size of the coordinate permutation orbit.
+    expected = (
+        (0, (1,), 3),
+        (2, (2,), 3),
+        (4, (6,), 3),
+        (6, (22,), 3),
+        (2, b, 6),
+        (2, multiply_polynomials(a, b), 6),
+        (4, c, 6),
+        (4, tuple(2 * x for x in d), 3),
+        (4, tuple(2 * x for x in g), 6),
+        (4, f, 6),
+    )
+    assert norm_orbits == Counter(
+        ((0,) * power + factor + (0,) * (7 - power - len(factor)), multiplicity)
+        for power, factor, multiplicity in expected
+    )
+    assert (len(cells), len(vertices), len(orbits)) == (64, 45, 10)
+    print("Third layer: 64 cells, 45 vertex expressions, 10 norm orbits")
 
 
 def evaluate(form, p, q):
@@ -110,6 +172,7 @@ def verify_isomorphism(quadratic, linear, target, scale):
 
 
 def main():
+    verify_vertex_reduction()
     candidates = set(product(*CHOICES))
     assert len(candidates) == 524288
     for prime, precision, expected_count in SIEVE_STEPS:

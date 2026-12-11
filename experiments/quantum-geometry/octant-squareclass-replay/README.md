@@ -8,6 +8,25 @@ Run from the repository root with Python 3.11 or later.
 python3 experiments/quantum-geometry/octant-squareclass-replay/replay.py
 ~~~
 
+## Third-layer vertex reduction
+
+Starting from the three standard basis vectors, the replay uses \(\lambda(a+b)\) on every edge. After three rounds it obtains 64 cells and 45 distinct polynomial vertex expressions in the chart \(q=1\). Sorting the coordinates gives ten orbits. The table lists the exact norm powers and orbit sizes before rescaling each vertex to a primitive representative.
+
+| Squared norm | Orbit size |
+| --- | ---: |
+| \(1\) | 3 |
+| \(2\lambda^2\) | 3 |
+| \(6\lambda^4\) | 3 |
+| \(22\lambda^6\) | 3 |
+| \(\lambda^2 B\) | 6 |
+| \(\lambda^2 AB\) | 6 |
+| \(\lambda^4 C\) | 6 |
+| \(2\lambda^4 D\) | 3 |
+| \(2\lambda^4 G\) | 6 |
+| \(\lambda^4 F\) | 6 |
+
+Here each quadratic is evaluated at \((p,q)=(\lambda,1)\). For positive rational \(\lambda\), the displayed powers of \(\lambda\) and the rescalings used to clear denominators and take primitive representatives contribute only rational squares. Returning to coprime integer coordinates multiplies a quadratic by \(q^2\). The four constant classes use only primes at most 13. Since both \(B\) and \(AB\) appear, primes outside that bound occur in either of those classes exactly when they occur in \(A\) or \(B\). The factors \(2\) next to \(D\) and \(G\) affect only the prime \(2\). This gives the six forms used in the sieve.
+
 ## Local exclusions
 
 Use the forms \(A,B,C,D,G,F\) in that order.
