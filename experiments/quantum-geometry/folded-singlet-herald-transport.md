@@ -1160,7 +1160,6 @@ python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-clock.py
 At \(a=809539/13750809539\), the minimum hard cap on active paid
 attempts is **1292** with private controller randomness in the
 registered class admitting the equal-failure full-record pair below.
-The deterministic bracket is **[1292,1294]** in that class.
 The three registrations have different budgets.
 
 | Registration | Minimum active paid cap | Open endpoint |
@@ -1468,10 +1467,230 @@ the good size and miss bounds are respectively
 registered pre-active charge gives
 \(109913465559/11000647631200\) and \(10987016209/1100064763120\),
 each strictly below \(1/100\). The policy uses exactly \(1294\) paid
-attempts on \(G\) and zero on a forced no-call. The known full-record
-cap-1291 exclusion gives the deterministic bracket \([1292,1294]\)
-in the class admitting its common-failure witness. The exact
-deterministic optimum remains open.
+attempts on \(G\) and zero on a forced no-call.
+
+#### Selective deterministic converses at caps 1292 and 1293
+
+Fix a common admitted public label \(J\), a precommitted schedule, the
+signed frame and assignment \(+1\). Use the selectable registered model
+at \(a=809539/13750809539\). Admit the common R112 pre-active transfer
+with success effect \((1-a)I\), failure probability \(a\) under either
+hypothesis and a forced unit-loss public no-call at zero paid cost.
+On success the tester gives a binary decision. Each active attempt
+costs one, including erasures.
+
+At every supported full good history the same-ID herald has probability
+\(16/25\), the accepted spin marginal is \(I/2\), and the input arms are
+equal and coherent. Arm- and spin-preserving survival is committed
+before a fresh conditional fair \(X/Y\) draw. The record includes this
+basis on erasure. The null obeys \(q=P(|T|=1)\le4/25\) and
+\(2p-q=E[T]\le0\), with \(p=P(T=1)\). On signal the total return is
+at least \(13/25\) and the selected coherence is \(c=(4+3i)g/5\)
+with \(|g-1|\le1/10\). The witness uses the fresh fine-flag mass
+matrix \((8,8,2,2)^\mathsf{T}(8,8,2,2)/400\).
+
+A raw atom has coordinates \((i,j,B,z,o)\) for two fine flags, basis,
+spin and signed outcome. In the 64-atom raw alphabet a projection of
+\(m\) pairs identifies only \((i,j,Y,+1,-1)\) with \((i,j,Y,0,0)\)
+in the first \(m\) cells of \((0,0),(0,1),(1,0)\), keeping the
+merged labels distinct. One pair is the R116 projection. The nine
+symbols are selected \(Y+\), selected \(Y-\), selected \(X\) summed
+over signs, joint erasure split by basis, other-spin return split by
+basis and summed over signs, and nonjoint erasure split by basis.
+It distinguishes the two atoms in every projected pair.
+
+For every controller deterministic given \(J\) and the entire retained
+history in one of the following schedules, there exist an admissible
+null law and an admissible signal law for which at least one charged
+error exceeds \(1/100\). The tester can use the listed observations or
+any deterministic coarsening of them. Padding and ignoring unused slots
+covers earlier stopping. The instruments may depend on the fixed tester
+and adapt to the complete prior raw history. The tester's active
+observations are the retained records and fixed public information.
+
+| Cap | Fully raw slots | Projected slots | Remaining slots | Weighted good-error lower numerator over \(U\) |
+|---|---|---|---|---:|
+| 1292 | 1–1291 | | 1292 nine symbols | 5670757493346 |
+| 1293 | 1–1280 | 1281–1291 one pair each | 1292–1293 refined nine symbols as below | 5666839076256 |
+| 1293 | 1–1268 and 1291–1293 | 1269–1290 one pair each | | 5667433430059 |
+| 1293 | 1–1280 and 1292–1293 | 1281–1290 two pairs each, 1291 three pairs | | 5667661983473 |
+
+For the refined suffix, read the nine symbols at each slot. At 1292
+also read the complete raw atom on a nonjoint erasure. At 1293 also
+read it if both suffix observations are nonjoint erasures.
+
+This refinement contains the original R118 cap-1293 observation
+schedule at the same bound. The schedule with three fully raw final
+records strictly contains the deterministic R117 schedule, which
+projected one pair at each of 1269–1293. R117's randomized result
+has its own scope. The three cap-1293 schedules in the table are
+pairwise incomparable. The three-raw schedule trades raw distinctions
+at 1269–1280 for distinctions at 1291 and later. The two-raw schedule
+loses extra distinctions at 1281–1290 and restores suffix distinctions
+relative to the refined nine-symbol schedule.
+
+##### Attained suffix laws and support
+
+The returned mass conditional on a joint cell for spin \(z\), basis
+\(B\) and sign \(s\) is
+\((r_0+r_1+2s\sqrt{r_0r_1}\,c_{z,B})/16\), where \(c_{z,B}\) is
+the corresponding real or imaginary component. Each joint cell has
+mass \(4/25\). The joint erasure mass is equal across its eight
+atoms, and the nonjoint law is common. Each listed coherence and
+survival is attainable by the R112 arm-spin isometry. In spin \(z\)
+use returned environment vectors with overlap \(d_z=c_z/m_z\),
+where \(m_z=(4+3iz)/5\). The vectors can be taken as \(|0\rangle\)
+and \(d_z|0\rangle+\sqrt{1-|d_z|^2}|1\rangle\), with orthogonal
+loss labels and independently programmed spin blocks.
+
+For a fixed retained prefix and deterministic continuation let
+\(A\) be its maximum good size and \(B\) its maximum good miss over
+the respective finite witness families. Both extrema are attained.
+For two records, optimize the children independently by the observed
+label and then maximize the parent dot product. This gives the
+actual separate worst risks for each fixed continuation.
+
+For nine symbols, write the six bins as selected \(Y+\), selected
+\(Y-\), selected \(X\), joint erasure, other-spin return and nonjoint
+erasure. The attained null rows over 1000 are
+\((0,0,0,640,0,360)\), \((0,0,0,320,320,360)\),
+\((0,160,160,320,0,360)\), \((0,160,160,0,320,360)\),
+\((80,80,160,320,0,360)\), and \((80,80,160,0,320,360)\).
+The signal rows are \((70,30,100,120,320,360)\),
+\((120,40,160,120,200,360)\), and \((120,40,160,0,320,360)\).
+The null selected balanced survivals in the three row pairs are
+\(0,1,1\) with coherences \(0,-i,0\), respectively. Within each
+pair the other-spin arms are both zero or both one, with coherence
+\(396/625-1413i/2500\). The signal selected survival pairs are
+\((1/4,1),(1,1),(1,1)\) at coherence \(4/5+i/2\) and gain
+\(47/50-2i/25\). The other-spin balanced survivals are \(1,5/8,1\)
+at the same other-spin coherence. Split the last three bins evenly
+by basis. The Born replay checks these lifts.
+
+Enumerate the \(512\) one-record acceptance masks, computing the two
+worst risks for each before pruning. The one-record lower hull has
+vertices \((0,1),(1,0)\). For two records the joint contributions
+use any of the 22 Pareto children for each unsplit bin and any of the
+57 Pareto sums of pairs for each split bin. Nonnegative vertex masses
+justify this pruning. Add the two independent nonjoint contributions.
+The resulting lower convex hull has integer vertices
+\((0,4000000),(640000,3280000),(3564800,355200),(4000000,0)\)
+over \(4000000\). The support \(\min(xA+B)\) over these vertices
+bounds every deterministic suffix at weight \(x\ge0\).
+
+For the refined suffix, a last-record nonjoint raw refinement only
+changes the common contribution \((c,9/25-c)\) with
+\(0\le c\le9/25\). Its lower support uses the two endpoints already
+available on nine symbols, so the one-record hull is identical.
+The penultimate nonjoint labels likewise give the lower support
+\((9/25)\min(x,1)\), attained by constant continuations, even if
+each raw label has a different child. The joint branches use the
+original nine-symbol child sets. The two-record support is therefore
+identical to the original R118 support at every \(x\ge0\).
+
+For the full-raw terminal record use the following finite settings.
+The null selected arms are both zero or both one. At full survival
+use coherences from \(\{1,-1,-i,0,(3-4i)/5,(4-3i)/5,
+(-3-4i)/5,(-4-3i)/5\}\). The other arms are both zero or both one.
+For signal, use the three pairs of selected and other survival
+settings listed for the nine symbols, with selected coherence
+\((x+iy)/100\) for all integers \(69\le x\le91\), \(50\le y\le70\),
+\((x-80)^2+(y-60)^2\le100\) and \(x^2+y^2\le10000\).
+For both hypotheses choose the other-spin coherence independently
+from \(\{1,-1,i,-i,0,396/625-1413i/2500\}\) at nonzero survival.
+These ranges give the null score inequalities and the signal gain
+disk with returns \(13/25,13/25,16/25\).
+
+The four joint flag cells are equal at each returned basis, spin and
+sign. Thus accept counts from 0 to 4 for each basis and sign in
+each spin, and from 0 to 8 for joint erasure, exhaust the joint
+decisions. In units of \(D=4000000\), let \(n_s\) be the maximum
+selected null accept numerator at full survival, \(s_l,s_h\) the
+minimum selected signal accept numerators at low and high survival,
+and \(n_o,s_o\) the maximum null and minimum signal accept numerators
+on the other spin at full survival. With \(e\) accepted joint erasure
+atoms the joint null maximum and signal minimum accepted numerators are
+\[
+ \max(320000e,160000e+n_o,n_s+\max(160000e,n_o)),\qquad
+ \min(s_l+60000e+s_o,s_h+\min(60000e+5s_o/8,s_o)).
+\]
+The signal miss numerator is \(D\) minus the minimum accepted
+numerator after including nonjoint mass. Its common nonjoint term
+has the same endpoint support as above. Integer enumeration yields
+the lower hull \((0,D),(640000,3280000),(3520000,400000),(D,0)\)
+over \(D\). The last slot uses this hull in each fully raw endgame.
+Any earlier raw slots, including the other final raw slots, are
+handled by the prefix recurrence.
+
+##### Directed prefix bounds and charging
+
+In the prefix choose signal S0 throughout, the first signal row
+above. The null actions use \(q=i/20000\) for \(1200\le i\le3100\)
+and \(b=\min(8/25,(8/25)(16/25-2q)/(16/25-1/5))\).
+The balanced survivals are \(25q/4\) and \(25b/8\), with selected
+coherence \(16/25\) and the same other-spin coherence as S0.
+The six masses are \((q/2,q/2,q,16/25-2q-b,b,9/25)\).
+The replay checks proportionality of the two laws within each raw
+bin, including signed outcomes. For every pair merged, remove one
+quarter of the selected \(Y-\) bin and one eighth of joint erasure
+to form its distinct merged label. Merged labels have the same
+likelihood ratio as one another and can be grouped for calculation.
+
+For each grouped null/signal pair \((d,s)\), bracket \(d/s\) by
+\(B_0^j,B_0^{j+1}\) at \(B_0=1001/1000\). Split signal mass
+as \(s=s_0+s_1\) with \(d=s_0B_0^j+s_1B_0^{j+1}\). Split
+retained labels proportionally within each group. At projected
+slots recover each constituent raw atom in its hypothesis-specific
+Born proportions. These auxiliary tags are absent from the test
+history. The suffix depends only on the retained prefix, so its
+separately maximizing laws apply to every compatible auxiliary
+prefix. To realize the prefix without the tags, set the null
+controls at each full raw history using the conditional means
+of \((q,b)\). The raw Born law is affine in these parameters at
+the fixed coherences, and the mean settings remain admissible.
+
+The split shifts the likelihood state \(x_k=(1023/1000)B_0^k\)
+by \(j\) or \(j+1\). On \(|k|\le16000\), round the terminal
+likelihood arguments down on \(2^{72}\) and cap them at 100.
+Round terminal support, split signal weights and each backward
+step down in units of \(1/U\) for \(U=2^{48}-1\). Use zero
+outside the grid. For integer weights \(W_\ell\) and previous
+values \(V\), evaluate each examined action by
+\(\lfloor\sum_\ell W_\ell V(k+j_\ell)/U\rfloor\) and take the
+largest evaluated lower value. Each term is nonnegative and the
+128-bit sum is at most \(U^2\). Global search optimality is
+unnecessary because every selected action belongs to the checked
+family. Apply the banks in reverse slot order.
+
+At \(k=2\), the weight on size is \(w=1025047023/10^9\).
+For a table numerator \(r\), the weighted charged excess over
+\((1+w)/100\) is at least
+\[
+ (1-a)\left[r/U-(1+w)t\right],\qquad
+ t=\frac{1/100-a}{1-a}=\frac{1242714149}{125000000000}.
+\]
+The replay verifies strict positivity in all four rows. Enclosures
+below target for other schedules give no feasibility decision.
+
+With the full-record cap-1291 converse and the accepted cap-1294
+policy, the **full-raw deterministic bracket is \([1292,1294]\)**.
+The cap-1292 row also excludes all-nine-symbol controllers, while
+the accepted cap-1294 policy uses nine symbols throughout, giving
+the **nine-symbol deterministic bracket \([1293,1294]\)**.
+Unrestricted full-raw caps 1292 and 1293 and unrestricted
+nine-symbol cap 1293 remain open. The suffix argument requires a
+fixed deterministic continuation. The private-randomness minimum has
+the separate proof above. An installed apparatus requires its own
+admission of the selectable settings and common pre-active transfer.
+
+Run the [composed selective converse replay](replay/folded-singlet-charged-nine-symbol-converse.py)
+with Python 3.10 or later, assertions enabled, and C++17 `g++`.
+Use `--ubsan` for the same certificate with undefined-behavior
+sanitization in the native recurrence.
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-nine-symbol-converse.py
+~~~
 
 #### R109 attains deterministic cap 1296
 
