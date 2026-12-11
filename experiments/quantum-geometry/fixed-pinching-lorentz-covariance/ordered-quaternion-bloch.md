@@ -88,3 +88,23 @@ and both boundary controls.
 ~~~sh
 python3 -I -B experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-quaternion-bloch-noncentral.py --trace-margin-sweep
 ~~~
+
+## Aligned input sensitivity
+
+~~~sh
+python3 -I -B experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-quaternion-bloch-noncentral.py --aligned-sensitivity-witness
+~~~
+
+Take \(w_1=ak,\ w_2=bk\) with \(0\le a,b<1\), and write
+\(\lambda_\pm=(1\pm a)(1\pm b)\),
+\(P=(1-a^2)(1-b^2)=\lambda_+\lambda_-\),
+\(\kappa=(\lambda_+^2-\lambda_-^2)/(\lambda_+^2+\lambda_-^2)\), and
+\(h=2P/(\lambda_+^2+\lambda_-^2)\). The normalized Bloch output at
+\(x=(p,z)\) is \(f(x)=(hp,z+\kappa)/(1+\kappa z)\). The replay measures
+\(\|f(x)-f(y)\|_2^2/\|x-y\|_2^2\) using the normalized matrix readout.
+
+For \((a,b)=(1/4,2/7)\) and radii \((1/2,3/10)\), the southern axial pair
+gives \(225/361\). The pair \((4/17,0,-15/34),(36/725,0,-429/1450)\) at
+the same radii gives \(494551893501/634591513765\), which is greater.
+For \(\kappa>0\), the pair \((-e_z,-\kappa e_z)\) gives the unsquared
+secant \(1/(1-\kappa)\), with \(P^2/(1-\kappa)=(P^2+\lambda_+^4)/2\).
