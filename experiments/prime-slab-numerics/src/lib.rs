@@ -67,8 +67,8 @@ fn evaluate<'py>(
     let ops = Arithmetic {
         fraction: py.import("fractions")?.getattr("Fraction")?,
         arb: py.import("flint")?.getattr("arb")?,
-        one: 1_i32_i32.into_pyobject(py)?.into_any(),
-        zero: 0_i32_i32.into_pyobject(py)?.into_any(),
+        one: 1_i32.into_pyobject(py)?.into_any(),
+        zero: 0_i32.into_pyobject(py)?.into_any(),
     };
     let q0 = ops.fraction.call1((q0,))?;
     let q1 = ops.fraction.call1((q1,))?;
