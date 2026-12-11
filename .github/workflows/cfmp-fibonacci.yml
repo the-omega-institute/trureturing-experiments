@@ -28,21 +28,13 @@ jobs:
           path: source
           sparse-checkout: experiments/cfmp-fibonacci
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: ec6842992a47eab7ece3c04476f2cfd39d6dbddd
-          path: author
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/scripts/agent/cfmp/cfmp_fibonacci_ramification_check.py
-          persist-credentials: false
       - name: Recompute the finite checks and compare the author's complete JSON
         working-directory: source/experiments/cfmp-fibonacci
         run: |
           cargo fmt --check
           cargo test --release --locked
           cargo build --release --locked
-          python3 -I -B "$GITHUB_WORKSPACE/author/tools/scripts/agent/cfmp/cfmp_fibonacci_ramification_check.py" > "$RUNNER_TEMP/author.json"
+          python3 -I -B "author/cfmp_fibonacci_ramification_check.py" > "$RUNNER_TEMP/author.json"
           target/release/trureturing-cfmp-fibonacci > "$RUNNER_TEMP/actual.json"
           cmp "$RUNNER_TEMP/author.json" "$RUNNER_TEMP/actual.json"
       - name: Prove the predicted modular kernel size

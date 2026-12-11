@@ -33,9 +33,7 @@ jobs:
           repository: the-omega-institute/trureturing
           ref: f5088d3ebf41911c84c4642c5662e7fa46fca2f2
           path: certificates
-          sparse-checkout: |
-            D5/S3/Analytic/GermWindow
-            tools/scripts/agent
+          sparse-checkout: D5/S3/Analytic/GermWindow
           persist-credentials: false
       - name: Build and reproduce the published 61-mode certificate
         working-directory: source/experiments/germ-jet-certificate

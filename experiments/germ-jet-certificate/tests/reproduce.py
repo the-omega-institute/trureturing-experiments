@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 historical=Path(sys.argv[1]).resolve()
-generator=historical/'tools/scripts/agent/germ_jet_certificate.py'
+generator=Path(__file__).resolve().parents[1]/'author/germ_jet_certificate.py'
 tracked=historical/'D5/S3/Analytic/GermWindow/GermZeroCertificate.lean'
 binary=Path(sys.argv[2]).resolve()
 

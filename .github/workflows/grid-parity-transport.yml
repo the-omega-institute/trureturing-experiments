@@ -30,14 +30,6 @@ jobs:
             experiments/grid-parity-transport
             experiments/theory/grid-parity-transport
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: the-omega-institute/trureturing
-          ref: 2d620435430f4444815e51967161fd30e740c76b
-          path: author
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /tools/scripts/agent/grid-parity-transport/verify_parity_transport.py
-          persist-credentials: false
       - name: Compare the complete report, stdout and output-path failures
         working-directory: source/experiments/grid-parity-transport
         run: |
@@ -45,7 +37,7 @@ jobs:
           cargo test --release --locked
           cargo build --release --locked
           python3 -I -B tests/compare_author.py \
-            "$GITHUB_WORKSPACE/author/tools/scripts/agent/grid-parity-transport/verify_parity_transport.py" \
+            "author/verify_parity_transport.py" \
             "target/release/trureturing-grid-parity-transport" \
             "../theory/grid-parity-transport/verification.json"
       - name: Prove the routing endpoint balance
