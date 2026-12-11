@@ -1,0 +1,59 @@
+{
+  "scope": "independent comparison of complete same-source conditional parent10 evaluation",
+  "program_sha256": "cb873012d4233702d064a8c52b2d25cf77cdf3816c4dd3f131f0709c2e092509",
+  "dependency_sha256": {
+    "evaluate_parent10.py": "f2fcf19ac68d6f4a1a458a494d36207e06a16aef01c0bae8635deecb53fe9970",
+    "parent10.json": "ce6e02498977007beb7321b6b548eb6ab605bb8a2b7b4ab60fb7b7a54788fcd3",
+    "refined_source.json": "90a1be165bed1aa229060e97d532d21ca884a9207991c94d1e6db55f6dcad4b0",
+    "review/independent_parent10.py": "9ad706f22c5b8523ee2161120c1a85857a416d7b96e89cce64a325a1abed1d3d",
+    "review/independent_parent10.json": "8407512fbfb4dca0cf20487862e6d9963c29d1e4a5d22c468bf33ad9ea6e9fe1"
+  },
+  "all_twenty_analytic_strings_unchanged": true,
+  "finite_grid_unchanged": true,
+  "source_change": "tighter proved-containing outward serialization only",
+  "conditional_parent_sign": -1,
+  "same_original_pair_above10": true,
+  "safe_s_band": [
+    "10.01509927",
+    "58.67329266"
+  ],
+  "safe_next_negative_return_band": [
+    "0.02054514797",
+    "66.22835993"
+  ],
+  "same_original_pair_excluded": false,
+  "new_signed_nodes": 0,
+  "Lean_acceptance_claimed": false,
+  "physical_realization_verified": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "current_owner_program_bound": 1,
+    "independent_checker_sealed_before_owner_outputs": 1,
+    "exact_fresh_complete_source_bound": 1,
+    "all_fixed_inputs_agree": 7,
+    "finite_midpoint_and_radius_byte_exact": 1,
+    "all_twenty_error_strings_byte_exact": 1,
+    "every_analytic_debit_positive": 20,
+    "all_actual_finite_and_reverse_conversion_leaves_retained": 3,
+    "fresh_serialization_contains_same_complete_reconstruction": 2,
+    "fresh_serialization_inside_old_outward_ball": 2,
+    "only_representation_enlargement_removed": 2,
+    "same_old_parent_endpoints": 2,
+    "independent_parent_interval_inside_owner_outward_interval": 1,
+    "safe_complete_parent_bounds": 1,
+    "both_original_root_bands_above10_without_sign_based_branch_selection": 1,
+    "same_legal_negative_reciprocal_band": 1,
+    "same_native_parent": 1,
+    "both_full_original_denominator_sizes": 2,
+    "same_conditional_parent_judgment": 1,
+    "complete_straddle_margin": 2,
+    "same_stronger_inherited_gap_barrier": 2,
+    "no_acquisition_or_verified_metric_increment": 2,
+    "conditional_scope_not_overclaimed": 2,
+    "optional_analytic_tail_bound_not_used": 1,
+    "optional_bound_agrees": 1
+  },
+  "total_assertions": 61,
+  "owner_assertions": 338,
+  "reviewer_assertions": 135
+}
