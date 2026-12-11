@@ -1262,23 +1262,52 @@ def retention_marginal_effect(sign, reset):
     return matrix
 
 
+def retention_joint_pencil(P, C, L, c_raw, t, alpha, b, angles, weights, reset):
+    dual = [[scale(-1, z) for z in row] for row in L]
+    for h, eigen in enumerate(RETENTION_EIG):
+        eps = angles[h]
+        assert 0 < b < 1-eps**2
+        a = b*eps**2/(1-b-eps**2)
+        for i, j in product(range(5), repeat=2):
+            p = P[i][j]
+            q = add(scale(i == j, ONE), scale(-1, p))
+            budget = add(scale(1+weights[h]*b, p), scale(1-weights[h]*a, q))
+            change = add(scale(alpha[h], budget), scale(-reset[h]/eigen, q))
+            change = add(change, scale(t/eigen, C[i][j]))
+            dual[5*h+i][5*h+j] = add(dual[5*h+i][5*h+j], change)
+    for row, term in zip(dual, c_raw, strict=True):
+        row.append(scale(t, term))
+    dual.append([scale(t, conj(term)) for term in c_raw]+
+                [(2*(t*Q(4, 225)-sum(alpha)*RETENTION_DELTA**2), 0)])
+    return dual
+
+
 def check_joint_retention_bound(prior_cutoff):
-    mu = RETENTION_EIG[1]-RETENTION_DELTA
-    eps = RETENTION_DELTA/mu
-    a, b, graph_bound = Q(3, 2500), Q(7, 20), Q(59, 1250)
-    assert a >= b/(1-b)*eps**2
-    assert graph_bound**2*(1-eps**2) > eps**2
-    kappa, n_upper, gamma = Q(29, 1000), Q(21, 225), Q(4, 5)
+    delta, tau, eta = RETENTION_DELTA, RETENTION_TAU, RETENTION_ETA
+    eps0, eps1 = (delta/eigen for eigen in RETENTION_EIG)
+    graph0, graph1 = Q(201, 10000), Q(451, 10000)
+    assert graph0**2*(1-eps1**2) > eps0**2
+    assert graph1**2*(1-eps1**2) > eps1**2
+    kappa, n_upper, gamma = Q(283, 10000), Q(21, 225), Q(49, 50)
     assert kappa**2 > Q(9, 225)**2/2
     assert 9**2+2**2 < 10**2
-    reset_extra = kappa*graph_bound*gamma+n_upper*graph_bound**2
-    reset_weights = (Q(2, 225)+reset_extra, Q(9, 225)+reset_extra+kappa*graph_bound/gamma)
-
+    remainder = n_upper*graph1**2
+    reset = (Q(2, 225)+remainder+kappa*graph0*gamma,
+             Q(9, 225)+remainder+kappa*(2*graph1+graph0/gamma))
+    family_reset = (Q(2, 225)+Q(20, 225)*graph0**2,
+                    Q(9, 225)+remainder+2*kappa*graph1)
     weights = (Q(43, 25), Q(29, 10))
-    for eigen, weight in zip(RETENTION_EIG, weights, strict=True):
-        assert 0 < weight-mu/eigen and (weight-mu/eigen)**2 < 4*mu/eigen
-    alpha = (Q(1986, 10000), Q(4881, 10000))
-    t = Q(781, 200000)
+    family_weights = (Q(59, 20), weights[1])
+    mu = RETENTION_EIG[1]-delta
+    for eigen, lower, weight in (
+        (RETENTION_EIG[0], mu, weights[0]),
+        (RETENTION_EIG[1], mu, weights[1]),
+        (RETENTION_EIG[0], RETENTION_EIG[0]-delta, family_weights[0]),
+    ):
+        assert 0 < weight-lower/eigen and (weight-lower/eigen)**2 < 4*lower/eigen
+    t, family_t = Q(389, 100000), Q(773, 200000)
+    alpha = (Q(19660, 10**5), Q(48751, 10**5))
+    family_alpha = (Q(19498, 10**5), Q(48480, 10**5))
     for sign in (1, -1):
         u, v, _, _ = retention_lines(sign)
         C, N = retention_marginal_effect(sign, False), retention_marginal_effect(sign, True)
@@ -1300,37 +1329,43 @@ def check_joint_retention_bound(prior_cutoff):
               for j in range(5)] for i in range(5)]
         L = retention_support_gram(sign)
         assert L == retention_direct_support_gram(sign)
-        dual = [[scale(-1, z) for z in row] for row in L]
-        for h in range(2):
-            for i, j in product(range(5), repeat=2):
-                identity = scale(i == j, ONE)
-                complement = add(identity, scale(-1, P[i][j]))
-                condition = add(scale(1-weights[h]*a, identity), scale(weights[h]*b, P[i][j]))
-                dual[5*h+i][5*h+j] = add(
-                    dual[5*h+i][5*h+j],
-                    add(scale(alpha[h], condition), scale(-reset_weights[h]/RETENTION_EIG[h], complement)))
         c_raw = retention_matvec(C, u)+retention_matvec(C, v)
-        for row, term in zip(dual, c_raw, strict=True):
-            row.append(scale(t, term))
-        dual.append([scale(t, conj(term)) for term in c_raw]+
-                    [(2*(t*Q(4, 225)-sum(alpha)*RETENTION_DELTA**2), 0)])
-        assert all(dual[i][j] == conj(dual[j][i]) for i, j in product(range(11), repeat=2))
-        pivots = hermitian_pd(dual)
-        assert min(pivots) > Q(1, 10**8)
-        print(f"PASS 100 triplet Gram entries and joint Schur certificate sign={sign:+d} "
-              f"t={t} all 11 pivots > 1/100000000")
+        full = retention_joint_pencil(
+            P, C, L, c_raw, t, alpha, Q(3, 10), (eps1, eps1), weights, reset)
+        family = retention_joint_pencil(
+            P, C, L, c_raw, family_t, family_alpha, Q(31, 100),
+            (eps0, eps1), family_weights, family_reset)
+        # In the family-diagonal model w_0 lies in coordinates 0,1 and
+        # w_1 lies in coordinates 2,3,4. Keep the scalar coordinate 10.
+        family_coordinates = (0, 1, 7, 8, 9, 10)
+        family = [[family[i][j] for j in family_coordinates] for i in family_coordinates]
+        for name, matrix in (("full", full), ("family-diagonal", family)):
+            size = len(matrix)
+            assert all(matrix[i][j] == conj(matrix[j][i])
+                       for i, j in product(range(size), repeat=2))
+            assert min(hermitian_pd(matrix)) > Q(1, 10**9)
+            print(f"PASS {name} joint Schur certificate sign={sign:+d}: "
+                  f"all {size} pivots > 1/1000000000")
+
     p_amplitude_lower = Q(1300276, 10**7)
+    q_amplitude_upper = Q(193, 500)
     assert Q(1732051, 10**6)**2 > 3
-    assert p_amplitude_lower**2 < (4-RETENTION_DELTA*(4+9*Q(1732051, 10**6)))/225
-    assert Q(4, 225)+Q(13, 45)*RETENTION_DELTA < Q(18, 125)**2
-    assert (sum(RETENTION_EIG)+2*RETENTION_DELTA)/5 < Q(193, 500)**2
-    d_bob, d = Q(193, 500)*RETENTION_TAU, (Q(18, 125)+Q(193, 500))*RETENTION_TAU
-    root_t_upper = Q(624900, 10**7)
-    assert root_t_upper**2 > t > 0 and p_amplitude_lower > d_bob
-    cutoff = 100*(RETENTION_ETA+((root_t_upper*p_amplitude_lower+d)/(p_amplitude_lower-d_bob))**2)
-    assert cutoff == Q(2149781185201960193, 5279572320757031250)
-    assert cutoff < Q(51, 125) < prior_cutoff
-    print(f"PASS joint original failure < {cutoff/100} and strict retained 99/100 at r >= {cutoff} (<51/125)")
+    assert p_amplitude_lower**2 < (4-delta*(4+9*Q(1732051, 10**6)))/225
+    assert (sum(RETENTION_EIG)+2*delta)/5 < q_amplitude_upper**2
+    bob_loss = q_amplitude_upper*tau
+    assert p_amplitude_lower > bob_loss
+    cutoffs = []
+    for threshold, root_upper in ((t, Q(623699, 10**7)), (family_t, Q(621692, 10**7))):
+        assert root_upper**2 > threshold > 0
+        ratio = ((root_upper+tau)*p_amplitude_lower+bob_loss)/(p_amplitude_lower-bob_loss)
+        cutoffs.append(100*(eta+ratio**2))
+    cutoff, family_cutoff = cutoffs
+    assert cutoff == Q(42818023446721222233361, 105591446415140625000000)
+    assert family_cutoff == Q(10637949381628318429501, 26397861603785156250000)
+    landed_cutoff = Q(2149781185201960193, 5279572320757031250)
+    assert family_cutoff < cutoff < landed_cutoff < Q(51, 125) < prior_cutoff
+    print(f"PASS full original failure < {cutoff/100} and strict retained 99/100 at r >= {cutoff}")
+    print(f"PASS family-diagonal sufficient retention r >= {family_cutoff}")
     return cutoff
 
 

@@ -1058,19 +1058,25 @@ Failure-first retention gives strict failure for every
 Under the same rank-two budgets, the strict \(99/100\) retained
 pass floor holds for every same-law flag at
 \[
- r\ge U_{\rm joint}=\frac{2149781185201960193}{5279572320757031250}
-                 <\frac{51}{125}.
+ r\ge U_{\rm joint}=\frac{42818023446721222233361}{105591446415140625000000}.
 \]
-The improved instrument below attains \(99/100\) at
-\(3863/10000<r_{\rm joint}<3864/10000\). It improves the lower
-obstruction \(r_{\rm new}\) above. Thus
-\(r_{\rm joint}\le r_{\rm unif}\le U_{\rm joint}\).
+This improves the sufficient retention from
+\(2149781185201960193/5279572320757031250\) in #2865, approximately
+\(40.71885\%\), to approximately \(40.55066\%\). The uniform threshold
+satisfies
+\[
+ r_{\rm joint}\le r_{\rm unif}<U_{\rm joint}.
+\]
+The calibrated instrument from #2865 below attains \(99/100\) at
+\(3863/10000<r_{\rm joint}<3864/10000\), improving the lower
+obstruction \(r_{\rm new}\) above.
 
 #### Joint reference certificate
 
 Fix a sign and suppress its index. Write \(\mathcal U=(u_0,u_1)\),
 \(P=\mathcal U\mathcal U^\dagger\) and \(Q=I-P\). Set
-\(D=F-E\), \(S=\sqrt F\), \(S_0=\sqrt E\), \(J=S-S_0\), and \(w_j=\sqrt{\lambda_j}Ju_j\).
+\(\Delta=F-E\), \(S=\sqrt F\), \(S_0=\sqrt E\), \(L_0=S-S_0\), and
+\(w_j=\sqrt{\lambda_j}L_0u_j\).
 Let \(p^F\) and \(\ell^F\) denote the success mass and the unnormalized
 nonsinglet mass for \(V S,B_s\). The replay obtains the compressed effects
 \(C,N\) from the signed table. For a reference Bob acceptance with
@@ -1086,9 +1092,10 @@ and \(11\). Their only nonzero entries above the diagonal are
  \mathcal U^\dagger N \mathcal U=\operatorname{diag}(2/225,9/225),\quad
  Q N u_0=0,\quad \|Q N u_1\|=\frac{9}{225\sqrt2},\quad \|N\|<21/225.
 \]
-Since \(F=E+S_0J+JS_0+J^2\) and \(C\succeq0\),
+Since \(F=E+S_0L_0+L_0S_0+L_0^2\) and \(L_0^2\succeq L_0PL_0\),
 \[
- p^F\ge p_0+2\operatorname{Re}\sum_j\langle w_j, C u_j\rangle.
+ p^F\ge p_{\rm lb}(w)=p_0+2\operatorname{Re}\sum_j\langle w_j,C u_j\rangle
+                    +\sum_j w_j^\dagger Cw_j/\lambda_j.
 \]
 The support-label nonsinglet mass equals \(w^\dagger L_s w\), where \(w\)
 is the stack of the two \(w_j\). Indeed, the nominal support triplet is
@@ -1098,69 +1105,71 @@ zero, and the four change columns are
 masses. The replay compares all 100 entries of \(L_s\) for each sign
 with a direct signed-product evaluation.
 
-Let \(P_F\) project onto \(\operatorname{ran}F\), let
-\(\mu=2/9-\delta=191/900\), and put \(\epsilon=\delta/\mu=9/191\).
-Since the two positive eigenvalues of \(F\) are at least \(\mu\),
-\(QF=QD\) implies \(\|Q P_F\|\le\epsilon\). To compare the reverse
-projection, take orthonormal columns \(V_F\) for \(P_F\). The squared
-singular values of \(\mathcal U^\dagger V_F\) are at least \(1-\epsilon^2\).
-By taking the adjoint, \(\|(I-P_F)\mathcal U\|\le\epsilon\), and so
-\(\|P(I-P_F)\|\le\epsilon\). The triangle inequality and weighted
-Cauchy–Schwarz give
+Let \(P_F\) project onto \(\operatorname{ran}F\) and put
+\(\epsilon=\delta/\lambda_1=9/200\). The identity
+\((I-P_F)E=-(I-P_F)\Delta\) gives
+\(\|(I-P_F)u_j\|\le\delta/\lambda_j\) and
+\(\|(I-P_F)P\|\le\epsilon\) by inversion of \(E\) on \(P\).
+The two supports have equal rank. On each principal-angle plane,
+\(P_F\) has diagonal entries \(1-v^2,v^2\) and off-diagonal entry
+\(v\sqrt{1-v^2}\), where \(0\le v\le\epsilon\). For
+\(0<b<1-\epsilon^2\) and \(a=b\epsilon^2/(1-b-\epsilon^2)\), the matrix
+of \(P_F-bP+aQ\) on that plane has positive first diagonal and
+determinant \(a(1-b-v^2)-bv^2\ge0\). The inequality also holds on the
+shared support and the remaining orthogonal complement, so
+\(P_F\succeq bP-aQ\).
+
+The square-root identity is
+\(\Delta u_j=(I+S/\sqrt{\lambda_j})w_j\).
+On \(\operatorname{ran}F\) the added weight in this squared norm is
+at least \(2\sqrt{\mu/\lambda_j}+\mu/\lambda_j\), where
+\(\mu=\lambda_1-\delta=191/900\). Thus, with
+\((d_0,d_1)=(43/25,29/10)\),
 \[
- \|P y\|\le\|P_F y\|+\epsilon\|y\|,
- \qquad P_F\succeq bP-aI,\quad b=7/20,\quad a=3/2500
- \ \ge\ b\epsilon^2/(1-b).
-\]
-The exact square-root equation is \(D u_j=(I+S/\sqrt{\lambda_j})w_j\).
-On \(\operatorname{ran}F\), the added quadratic weight in
-\((I+S/\sqrt{\lambda_j})^2\) is at least
-\(2\sqrt{\mu/\lambda_j}+\mu/\lambda_j\). Hence for
-\((d_0,d_1)=(43/25,29/10)\) the following stronger budgets hold:
-\[
- w_j^\dagger D_j w_j\le \|D u_j\|^2\le\delta^2,\qquad
- D_j=(1-d_j a)I+d_j bP.
+ w_j^\dagger D_j w_j\le\|\Delta u_j\|^2\le\delta^2,\qquad
+ D_j=(1+d_j b)P+(1-d_j a)Q .
 \]
 
-The same \(w_j\) determine the reset contribution up to a bounded graph
-factor. The exact graph of \(\operatorname{ran}F\) over \(P\) is
-\(\mathcal U+X\), with \(X=Q V_F (\mathcal U^\dagger V_F)^{-1}\). Thus
-\(\|X\|\le\epsilon/\sqrt{1-\epsilon^2}<g=59/1250\).
-Write \(A=\mathcal U^\dagger S \mathcal U\) and \(B=Q S \mathcal U\). Hermiticity and the range
-condition give \(B=XA\) and \(QS=B(\mathcal U+X)^\dagger\). The reset mass is
-\(\operatorname{tr}(B (\mathcal U+X)^\dagger N(\mathcal U+X) B^\dagger)\), with
-\(B e_j=Q w_j/\sqrt{\lambda_j}\). For \(y=(y_0,y_1)\) the cross term
-in the core of this trace is bounded above by
-\(2\kappa g|y_1|\|y\|\) with \(\kappa=29/1000\). Apply
-\(2|y_1|\|y\|\le \gamma\|y\|^2+|y_1|^2/\gamma\) with \(\gamma=4/5\),
-and bound \(X^\dagger N X\preceq(21/225)g^2 I\). This gives
+The range of \(F\) is a graph \(Y=\mathcal U+X\) with \(X=QX\), since
+\(H=\mathcal U^\dagger P_F\mathcal U\succeq(1-\epsilon^2)I\).
+The projector onto this graph gives \(H^{-1}=I+X^\dagger X\).
+Then \(X^\dagger X\preceq (I-H)/(1-\epsilon^2)\) gives
+\(\|Xe_0\|<g_0=201/10000\) and \(\|X\|<g_1=451/10000\), using
+the separate estimate for \(u_0\). Write \(B=QS\mathcal U\), so
+\(QS=BY^\dagger\) by Hermiticity of \(S\) and its range.
+The reset mass is \(\operatorname{tr}(B Y^\dagger N Y B^\dagger)\)
+and \(B e_j=Qw_j/\sqrt{\lambda_j}\). For \(y=(y_0,y_1)\), the cross term
+in \(y^\dagger Y^\dagger N Y y\) is bounded above by
+\(2\kappa |y_1|(g_0|y_0|+g_1|y_1|)\) since \(QNu_0=0\) and
+\(\|QNu_1\|<\kappa=283/10000\).
+Use \(2|y_0 y_1|\le\gamma |y_0|^2+|y_1|^2/\gamma\) and
+\(X^\dagger N X\preceq n g_1^2 I\) with \(n=21/225\). This yields
 \[
  \ell^F\le w^\dagger\mathcal H_s w,\qquad
  \mathcal H_s=L_s+\operatorname{diag}(\beta_0 Q/\lambda_0,\beta_1 Q/\lambda_1),
 \]
 where
 \[
- \beta_0=2/225+\zeta,\quad
- \beta_1=9/225+\zeta+\kappa g/\gamma,\quad
- \zeta=\kappa g\gamma+(21/225)g^2 .
+ \beta_0=2/225+n g_1^2+\kappa g_0\gamma,\qquad
+ \beta_1=9/225+n g_1^2+\kappa(2g_1+g_0/\gamma).
 \]
 
-For each sign, set \(c_{\rm raw}=(C a_0,C a_1)\) as a stacked column,
-\((\alpha_0,\alpha_1)=(1986/10000,4881/10000)\), and \(t=781/200000\).
+For each sign, set \(c_{\rm raw}=(C a_0,C a_1)\) as a stacked column.
+Take \((\alpha_0,\alpha_1)=(19660,48751)/10^5\),
+\(t=389/100000\), \(b=3/10\), and \(\gamma=49/50\).
 The exact \(11\times11\) certificate is positive definite:
 \[
  \begin{pmatrix}
- \operatorname{diag}(\alpha_0 D_0,\alpha_1 D_1)-\mathcal H_s
+ \operatorname{diag}(\alpha_j D_j+t C/\lambda_j)-\mathcal H_s
      & t c_{\rm raw} \\
  t c_{\rm raw}^\dagger & 2[t p_0-(\alpha_0+\alpha_1)\delta^2]
  \end{pmatrix}\succ0.
 \]
-All eleven Gaussian-rational Schur pivots exceed \(1/10^8\) on each
-sign in the stated block and standard-coordinate order. Evaluate this
-matrix on \((w,1/\sqrt2)\) and use the two budgets \(w_j^\dagger
-D_j w_j\le\delta^2\). The resulting inequality is
-\(\ell^F<t(p_0+2\operatorname{Re}\sum_j\langle w_j,Cu_j\rangle)
-\le t p^F\). Acceptance and leakage are therefore controlled jointly.
+All eleven Gaussian-rational Schur pivots exceed \(1/10^9\) for each
+sign in block and standard-coordinate order. Evaluate on
+\((w,1/\sqrt2)\) and insert the two budgets \(w_j^\dagger D_jw_j\le\delta^2\).
+This gives \(\ell^F<t p_{\rm lb}(w)\le t p^F\) for either sign
+under the full rank-two calibration.
 
 #### Calibrated maps and completed-law retention
 
@@ -1169,10 +1178,9 @@ block, in coordinates \(u_0,u_1,e_3\) and in units of \(1/225\), is the
 direct sum of \(4\) and
 \(\left(\begin{smallmatrix}9&-9/\sqrt2\\-9/\sqrt2&0\end{smallmatrix}\right)\).
 Positivity of \(\operatorname{tr}(F Q C Q)\) therefore gives
-\(p^F\ge(4-\delta(4+9\sqrt3))/225\). Also
-\(p^F\le4/225+\delta\,\operatorname{tr} C<(18/125)^2\), and
-\(q=\operatorname{tr}(F)/5<(193/500)^2\) by the marginal and Weyl.
-In particular \(\sqrt{p^F}>a_*=1300276/10^7\).
+\(p^F\ge(4-\delta(4+9\sqrt3))/225\), giving
+\(\sqrt{p^F}>a_*=1300276/10^7\). The marginal and Weyl give
+\(\sqrt q<q_*=193/500\) for \(q=\operatorname{tr}(F)/5\).
 
 Let \(p\) and \(\ell\) be the actual accepting and nonsinglet masses
 for the current sign. On a purification of the input, compare \(V'_s S_s\otimes T_s\) and
@@ -1180,16 +1188,16 @@ for the current sign. On a purification of the input, compare \(V'_s S_s\otimes 
 \((V'_s-V_s)S_s\otimes B_s\) and \(V'_s S_s\otimes(T_s-B_s)\).
 Their norms on the state are at most \(\tau\sqrt{p^F}\) and
 \(\tau\sqrt q\), respectively. Projection onto nonsinglet outputs
-is a contraction, so \(\sqrt{\ell}<\sqrt{t p^F}+d\) with
-\(d=53/800000\). The Alice isometry changes no acceptance mass.
-The norm loss from Bob is less than \(d_B=193/4000000\), giving
-\(\sqrt p>\sqrt{p^F}-d_B>0\). Since
-\(x\mapsto(\sqrt t\,x+d)/(x-d_B)\) decreases for \(x>d_B\), the analyzer
-inequality \(I-M\preceq I-P_-+\eta I\) and the outward bound
-\(\sqrt t<624900/10^7\) give
+is a contraction, so \(\sqrt{\ell}<(\sqrt t+\tau)\sqrt{p^F}+\tau\sqrt q\).
+The Alice isometry preserves acceptance mass, hence
+\(\sqrt p\ge\sqrt{p^F}-\tau\sqrt q>0\).
+For \(x>h\ge0\) the ratio \(((z+\tau)x+h)/(x-h)\) is nonincreasing
+in \(x\) and increasing in \(h\) for \(z>0\).
+Use \(z=623699/10^7>\sqrt t\), \(x\ge a_*\), and \(h=\tau\sqrt q<\tau q_*\).
+The analyzer inequality \(I-M\preceq I-P_-+\eta I\) gives
 \[
  \Pr(Y=\mathrm{fail}\mid H,s)
- < \eta+\left(\frac{(624900/10^7)a_*+d}{a_*-d_B}\right)^2
+ < \eta+\left(\frac{(z+\tau)a_*+\tau q_*}{a_*-\tau q_*}\right)^2
  = U_{\rm joint}/100.
 \]
 The denominator is the sum of the two positive sign-specific
@@ -1269,6 +1277,46 @@ Failure-first thinning violates the strict floor at every
 \(0<r<r_{\rm joint}\), including \(193/500\), which lies above
 \(r_{\rm new}\).
 
+#### Diagonal submodels
+
+Suppose both effects commute with \(J=\operatorname{diag}(1,1,-1,-1,-1)\).
+The two blocks each have a nominal positive line of weight
+\(\lambda_j>\delta\), so rank two forces one positive line per block.
+The principal-angle and square-root bounds in each block now use
+\(\epsilon_j=\delta/\lambda_j\), \(\mu_j=\lambda_j-\delta\), and
+\((d_0,d_1)=(59/20,29/10)\). The reset quadratic form has zero mixed
+term between the two blocks. The norm of \(N\) in the first block is
+\(20/225\). Thus the reset weights become
+\[
+ \beta_0=2/225+(20/225)g_0^2,\qquad
+ \beta_1=9/225+n g_1^2+2\kappa g_1 .
+\]
+Use \(b=31/100\), \((\alpha_0,\alpha_1)=(19498,48480)/10^5\),
+and \(t=773/200000\) in the same pencil, restricted to the two
+coordinates of \(w_0\) in the first block, the three of \(w_1\) in the
+second, and the scalar coordinate. Each of the six pivots exceeds
+\(1/10^9\) on both signs. The transfer with \(z=621692/10^7>\sqrt t\)
+gives this submodel's strict upper endpoint
+\[
+ U_J=\frac{10637949381628318429501}{26397861603785156250000}.
+\]
+The calibrated witness above lies in this submodel.
+
+There is a separate reduction when \(F_-=D F_+D\) for
+\(D=\operatorname{diag}(1,1,1,1,-1)\). With \(P_\pm=(I\pm D)/2\),
+the effect budget becomes \(2P_\pm F_+P_\pm\preceq P_\pm\).
+The signed table is covariant under \(D\otimes D\), and this
+reflection interchanges the reference signs, with the corresponding
+unitary identification of the reset labels. Each pooled ratio is
+an acceptance-weighted average of the sign ratios. Either branch
+can be reflected to the other with the same analyzer, so the
+worst pooled ratio in this submodel equals its worst single-sign
+ratio under the displayed effect budget. The witness above has
+this reflection symmetry as well. The full bound applies under
+reflection alone, and \(U_J\) applies when the effects also commute
+with \(J\). Whether the reflection-constrained maximum equals the
+full maximum remains open.
+
 ### Attainment of the uniform endpoint
 
 In fixed finite aligned environments the supremum defining
@@ -1322,6 +1370,7 @@ fixed-law flag with both analyzer effects and all abort probabilities.
 The improved bracket check certifies the two projected support Grams,
 the rational sufficient endpoint, and the stronger complete witness
 with its fixed-law equality flag.
-The joint bound checks the positive eleven-by-eleven certificate for each sign,
-the outward rational bounds for calibration, and the improved complete
-observable witness, including the post-analyzer flag and its equality point.
+The joint bound checks the positive eleven-by-eleven full certificate and
+six-by-six family-diagonal certificate for each sign, the outward rational
+calibration bounds, and the complete observable witness with its
+post-analyzer flag and equality point.
