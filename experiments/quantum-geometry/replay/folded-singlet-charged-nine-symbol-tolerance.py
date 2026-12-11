@@ -1,0 +1,212 @@
+"""Verify the fixed R125 root and its exact tolerance interval.
+
+Inputs are original exact terminal tables, the replayed R124 catalogue at
+horizon 1292, and the directed unprojected support output. Run with assertions.
+The prefix transition generator and the lower-support kernel are separate.
+"""
+from bisect import bisect_right
+from fractions import Fraction
+from itertools import combinations
+from pathlib import Path
+from sys import argv
+import json
+
+assert __debug__
+assert len(argv) == 5
+depth_two_path, depth_three_path, catalogue_path, support_path = map(Path, argv[1:])
+den = 2000
+unit = 10**12
+a = Fraction(809539, 13750809539)
+target = Fraction(1, 100)
+g = Fraction(1242714149, 125000000000)
+w = Fraction(1025047023, 10**9)
+u48 = 2**48 - 1
+assert a + (1 - a)*g == target
+
+nulls = (
+    (0, 0, 0, 640, 640, 0, 0, 360, 360),
+    (0, 0, 0, 320, 320, 320, 320, 360, 360),
+    (0, 320, 320, 320, 320, 0, 0, 360, 360),
+    (0, 320, 320, 0, 0, 320, 320, 360, 360),
+    (160, 160, 320, 320, 320, 0, 0, 360, 360),
+    (160, 160, 320, 0, 0, 320, 320, 360, 360),
+)
+signal_attained = (
+    (140, 60, 200, 120, 120, 320, 320, 360, 360),
+    (240, 80, 320, 120, 120, 200, 200, 360, 360),
+    (240, 80, 320, 0, 0, 320, 320, 360, 360),
+)
+signal_outer = signal_attained + (
+    (200, 0, 200, 120, 120, 320, 320, 360, 360),
+    (320, 0, 320, 120, 120, 200, 200, 360, 360),
+    (320, 0, 320, 0, 0, 320, 320, 360, 360),
+)
+assert all(len(row)==9 and min(row)>=0 and sum(row)==den for row in nulls+signal_outer)
+
+def read_rows(path):
+    return [tuple(map(int, line.split())) for line in path.read_text().splitlines()]
+
+def dots(laws, values):
+    return [sum(x*y for x,y in zip(row, values, strict=True)) for row in laws]
+
+def evaluate(children, indices):
+    assert len(indices) == 9
+    assert 0 <= min(indices) <= max(indices) < len(children)
+    sizes, misses = zip(*(children[i] for i in indices), strict=True)
+    null_dots = dots(nulls, sizes)
+    signal_dots = dots(signal_outer, misses)
+    assert max(signal_dots)==max(signal_dots[:3])
+    return null_dots, signal_dots
+
+def checked_risks(children, indices):
+    return tuple(map(max, evaluate(children, indices)))
+
+# The seed stores actual deterministic acceptance masks and child indices.
+masks = []
+for mask in range(512):
+    accept = [(mask>>j)&1 for j in range(9)]
+    miss = [1-b for b in accept]
+    masks.append((max(dots(nulls, accept)), max(dots(signal_attained, miss)),
+                  max(dots(signal_outer, miss))))
+
+depth_two = []
+for size, miss, *indices in read_rows(depth_two_path):
+    assert len(indices) == 9 and 0 <= min(indices) <= max(indices) < 512
+    assert all(masks[i][1] == masks[i][2] for i in indices)
+    assert checked_risks([m[:2] for m in masks], indices) == (size, miss)
+    depth_two.append((size, miss))
+assert len(depth_two)==707
+depth_three=[]
+for size, miss, *indices in read_rows(depth_three_path):
+    assert checked_risks(depth_two, indices) == (size, miss)
+    depth_three.append((size, miss))
+assert len(depth_three)==66564
+assert depth_three[0]==(0, den**3) and depth_three[-1]==(den**3, 0)
+assert all(l[0]<r[0] and l[1]>r[1] for l,r in zip(depth_three, depth_three[1:]))
+
+# Each row stores catalogue index, dyadic budget numerator, two upper
+# enclosures at horizon 1292, and the old R124 horizon-1293 action.
+states=read_rows(catalogue_path)
+assert len(states)==21505
+for i, row in enumerate(states):
+    assert len(row)==13 and row[0]==i
+    node, size, miss=row[1:4]
+    assert 0<=node<=2**30 and 0<=size<=unit and 0<=miss<=unit
+    assert size*2**30<=node*unit+1289*2**30
+    assert 0<=min(row[4:])<=max(row[4:])<len(states)
+assert all(l[1]<r[1] and l[3]>=r[3] for l,r in zip(states,states[1:]))
+children = [r[2:4] for r in states]
+new_indices=(7962,7636,7826,7818,7818,7820,7820,7821,7820)
+old_indices=(7961,7634,7825,7817,7817,7821,7821,7819,7819)
+assert next(row[4:] for row in states if row[1]==10665984)==old_indices
+nd, sd=evaluate(children,new_indices)
+old_nd, old_sd=evaluate(children,old_indices)
+assert nd==[19863830442920,19883361642280,19121644929000,
+            19141176128360,19863830479560,19883361678920]
+assert sd==[19915841133460,19782806456800,19775245956400,
+            19607992104880,19372341085360,19364780584960]
+assert (max(old_nd),max(old_sd))==(19866882230000,19932762125960)
+
+# Verify all fixed-complement two-coordinate replacement problems.
+# A coordinate-dominated child never improves the size or miss objective.
+skyline=[]
+for size,miss,index in sorted((r[2],r[3],r[0]) for r in states):
+    if not skyline or miss<skyline[-1][1]:
+        skyline.append((size,miss,index))
+assert len(skyline)==8278
+sizes=[row[0] for row in skyline]
+size_limit = int(g*unit)*den
+assert g*unit == int(g*unit) and max(nd)<=size_limit
+count=0
+for p,q in combinations(range(9),2):
+    other=[k for k in range(9) if k not in (p,q)]
+    constraints=[
+        (size_limit-sum(law[k]*children[new_indices[k]][0] for k in other),
+         law[p],law[q]) for law in nulls
+    ]
+    objective=[
+        (sum(law[k]*children[new_indices[k]][1] for k in other),law[p],law[q])
+        for law in signal_outer
+    ]
+    for first_size,first_miss,_ in skyline:
+        residuals=[(bound-np*first_size,nq) for bound,np,nq in constraints]
+        if any(value<0 for value,_ in residuals):
+            break
+        second_limit=min((value//nq for value,nq in residuals if nq),default=unit)
+        second=bisect_right(sizes,second_limit)-1
+        assert second>=0
+        second_miss=skyline[second][1]
+        assert max(base+sp*first_miss+sq*second_miss for base,sp,sq in objective)>=max(sd)
+    count+=1
+assert count==36
+
+def charge(r):
+    return a+(1-a)*r
+
+# 1289 prefix ceilings before the exact first-record dot product.
+# A maximum over attained low-p rows agrees with the outer maximum on
+# child enclosures at every prefix state of the replay.
+epsilon=Fraction(1289,unit)
+A,B=[Fraction(max(ds),den*unit) for ds in (nd,sd)]
+old_B=Fraction(max(old_sd),den*unit)
+assert A<=g and B-epsilon>g
+assert B < old_B-epsilon
+cap,Lnum=read_rows(support_path)[-1]
+assert (cap,Lnum)==(1293,5658541131746)
+L=Fraction(Lnum,u48)
+lower=charge(L-w*g)
+upper=charge(B)
+assert lower<target<upper
+assert upper==Fraction(11018475743403,1100064763120000)
+assert lower==Fraction(771836853351221200356357573262693,77410175894853552338760900000000000)
+
+old_124_upper=Fraction(110277822893,11000647631200)
+old_3014_upper=charge(Fraction(9977910643,unit))
+old_3014_lower=charge(Fraction(199558187,20000000000))
+upper_1294=charge(Fraction(9929320990,unit))
+size_1294=charge(Fraction(9933257669,unit))
+assert size_1294<target and upper_1294<target
+assert upper<old_124_upper<old_3014_upper
+assert upper<old_3014_lower
+certificates={}
+for name, cap, numerator in (
+    ('#3040 final nine',1292,5670757493346),
+    ('#3040 nonjoint refinement',1293,5666839076256),
+    ('#3040 final three raw',1293,5667433430059),
+    ('#3040 final two raw',1293,5667661983473),
+    ('R121 unprojected',1293,5658414399929),
+    ('R123 unprojected',1293,5658541131746),
+):
+    weighted_good=Fraction(numerator,u48)
+    excess=(1-a)*(weighted_good-(1+w)*g)
+    certificates[name]={'cap':cap,'weighted_good_lower':str(weighted_good),
+                            'weighted_charged_excess_lower':str(excess)}
+    assert (excess>0)==name.startswith('#3040')
+
+output={
+  'checked_terminal_rows':[len(depth_two),len(depth_three)],
+  'child_catalogue_size':len(states),
+  'pareto_enclosures':len(skyline),
+  'fixed_complement_pairs_checked':count,
+  'new_indices':new_indices,'old_indices':old_indices,
+  'new_child_rows':[states[i][:4] for i in new_indices],
+  'null_dot_numerators':nd,'signal_dot_numerators':sd,
+  'old_null_dot_numerators':old_nd,'old_signal_dot_numerators':old_sd,
+  'good_upper':[str(A),str(B)],
+  'good_lower_fixed_policy':[str(A-epsilon),str(B-epsilon)],
+  'charged_upper':[str(charge(A)),str(upper)],
+  'charged_lower_fixed_policy':[str(charge(A-epsilon)),str(charge(B-epsilon))],
+  'optimum_charged_miss_interval':[str(lower),str(upper)],
+  'new_size_slack':str(target-charge(A)),
+  'new_miss_excess_interval':[str(charge(B-epsilon)-target),str(upper-target)],
+  'R124_upper_minus_new_upper':str(old_124_upper-upper),
+  'R124_fixed_policy_miss_improvement_lower':str(charge(old_B-epsilon)-upper),
+  'PR3014_cap1293_charged_miss_upper':str(old_3014_upper),
+  'PR3014_cap1293_charged_miss_lower':str(old_3014_lower),
+  'PR3014_cap1293_upper_minus_new_upper':str(old_3014_upper-upper),
+  'PR3014_cap1293_fixed_policy_miss_improvement_lower':str(old_3014_lower-upper),
+  'PR3014_cap1294_charged_upper':[str(size_1294),str(upper_1294)],
+  'minimax_charged_interval':[str(a+(1-a)*L/(1+w)),str(upper)],
+  'weighted_certificates':certificates,
+}
+print(json.dumps(output,indent=2))

@@ -1692,6 +1692,280 @@ sanitization in the native recurrence.
 python3 -IB experiments/quantum-geometry/replay/folded-singlet-charged-nine-symbol-converse.py
 ~~~
 
+#### A cap-1293 charged miss tolerance interval
+
+Fix the common supported public label \(J\), signed frame, assignment \(+1\)
+and precommitted schedule in the larger-allowance registration. The
+deterministic controller retains all nine symbols at every paid attempt.
+Each of the two composite risks is maximized over its own admissible causal
+law, conditional on every supported full raw past. The instrument commits
+before a fresh fair \(X/Y\) draw. Every active attempt costs one, including
+erasures. The admitted pre-active effects \((1-a)I,aI\), with
+\(a=809539/13750809539\), give the charge \(C(r)=a+(1-a)r\). The forced no-call
+has unit loss under each hypothesis and costs zero attempts.
+
+Write \(A,B\) for worst good null size and signal miss of the same policy.
+At good size budget \(t=1242714149/125000000000\), one has \(C(t)=1/100\).
+The cap-1293 deterministic nine-symbol optimum
+\(T_{1293}=\min_{\pi:\,C(A_\pi)\le 1/100} C(B_\pi)\) satisfies
+\[
+ \boxed{\frac{771836853351221200356357573262693}
+ {77410175894853552338760900000000000}
+ \le T_{1293}\le
+ \frac{1101844744543}{110006476312000}}.
+\]
+The interval is approximately \([0.009970741500441,0.010016180696652]\).
+It contains \(1/100\), so simultaneous \(1/100\) feasibility at cap 1293
+remains open.
+
+##### Deterministic cap-1293 witness
+
+Use the 66,564 exact three-record frontier rows and 707 depth-two witnesses.
+At horizon three choose the last frontier row with size at most the current
+dyadic node. Its witness maps the next record to a depth-two row, whose
+witness maps the following record to a one-record acceptance mask. Read
+the final symbol's bit. For remaining horizons \(h=4,\dots,1292\), use the
+prefix replay with grid depth nine, 21,505 dyadic nodes over \(2^{30}\),
+ten search passes and alignment 16. The selected nine children must meet
+all six nominal null budget inequalities. Propagate both risk numerators
+over \(Q=10^{12}\) by ceiling division of the maximum row dot by 2000.
+The null rows \(N\) are the six attained rows above. The signal hull uses
+the three attained rows \(S_0,S_1,S_2\) above and the outer rows
+\[
+ (200,0,200,120,120,320,320,360,360),\quad
+ (320,0,320,120,120,200,200,360,360),\quad
+ (320,0,320,0,0,320,320,360,360).
+\]
+The same selected transition determines both risk enclosures.
+
+On the first paid record use the following zero-based horizon-1292 state
+indices. Each later observed symbol selects one child of the current state.
+The controller uses exactly 1293 paid attempts on the good branch, so its
+mean paid cost under either hypothesis is \(17778750000000/13750809539\)
+at the fixed common \(a\).
+
+| Symbol | State index | Nominal node numerator over \(2^{30}\) | Good size upper numerator over \(Q\) | Good miss upper numerator over \(Q\) |
+|---|---:|---:|---:|---:|
+| selected Y+ | 7961 | 12992512 | 12100183563 | 8140195396 |
+| selected Y− | 7634 | 8011776 | 7461523874 | 13285793822 |
+| selected X, signs summed | 7825 | 10764288 | 10024993592 | 9921404830 |
+| joint erasure X | 7817 | 10633216 | 9902923599 | 10046732200 |
+| joint erasure Y | 7817 | 10633216 | 9902923599 | 10046732200 |
+| other-spin return X | 7821 | 10698752 | 9963958595 | 9983728507 |
+| other-spin return Y | 7821 | 10698752 | 9963958595 | 9983728507 |
+| nonjoint erasure X | 7821 | 10698752 | 9963958595 | 9983728507 |
+| nonjoint erasure Y | 7820 | 10682368 | 9948699846 | 9999415269 |
+
+All six null and all six outer signal dots in row order are
+\[
+\begin{aligned}
+ d_N&=(19844299245480,19883361642920,19102113731240,\\
+     &\quad19141176128680,19844299281480,19883361678920),\\
+ d_S&=(19915789682600,19789998836560,19774877950240,\\
+     &\quad19607053777040,19378350962480,19363230076160).
+\end{aligned}
+\]
+Divide by \(D=2000Q\). The maxima give the fixed policy's upper pair
+\[
+ \big(C(A^+),C(B^+)\big)=
+ \left(\frac{5500306021703}{550032381560000},
+       \frac{1101844744543}{110006476312000}\right).
+\]
+Its certified size slack is \(17793897/550032381560000\).
+
+The terminal risks are exact on \(Q\). In the selected prefix transitions
+the \(Y+\) child has at least the \(Y-\) index, and the enclosing misses
+are nonincreasing in index. At those enclosing values each signal outer
+row is dominated by its attained counterpart. The induction uses the
+conditional upper hull at every supported raw history and separately
+pastes attained maximizing rows on the retained prefixes of the fixed
+policy. Each row is a probability vector and its dot product is
+1-Lipschitz in the maximum norm. The 1,289 prefix ceilings therefore give
+\(\varepsilon=1289/Q\) for each risk. At the first-record dot no extra
+ceiling is taken, and both maximizing rows there are attained.
+The fixed policy's exact charged enclosures are
+\[
+ \begin{aligned}
+ C(A)&\in[5500305312753/550032381560000,\,
+           5500306021703/550032381560000],\\
+ C(B)&\in[1101844602753/110006476312000,\,
+           1101844744543/110006476312000].
+ \end{aligned}
+\]
+The prior R126 port of the R125 first-record vector
+`(7962,7636,7826,7818,7818,7820,7820,7821,7820)`
+has the same certified size upper and the miss upper
+\(11018475743403/1100064763120000\). The new upper is lower by
+\(28297973/1100064763120000\). Comparing the prior lower to the new
+upper proves an actual miss improvement of at least
+\(26880073/1100064763120000\).
+
+##### Exact minimum of the finite catalogue proxy
+
+Any size-feasible choice of nine listed continuations has maximum rounded
+null dot at most \(D(t+\varepsilon)=19883428962000\). The stricter rounded
+size cap is \(Dt=19883426384000\). Write \(U_i,V_i\) for a state's rounded size
+and miss numerators. For each coordinate \(j\), assign costs
+\[
+ c_j(i)=(3928426N_{1j}+6385480N_{5j})U_i+10^7S_{0j}V_i
+\]
+using zero-based rows. For either rounded cap \(H\) and row-0 objective
+at most \(M=19915789682600\), subtract the sum of the nine individual
+cost minima from \((3928426+6385480)H+10^7M\). Each individual and each
+partial sum of nonnegative reduced costs must fit the resulting budget.
+
+The enumeration checks all surviving selected-\(Y+\), selected-\(Y-\)
+and selected-\(X\) triples. Put
+\(P=\max(320U_{-},160(U_{+}+U_{-}))+320U_X\). For the three basis pairs
+let \(E,O,J_0\) be the sums of their size numerators. The maximum null dot
+is \(360J_0+\max(640E,320(E+O),P+320\max(E,O))\). Row 0 depends on the
+three pairs through their miss sums, with coefficients 120, 320 and 360.
+Every row has equal coefficients within each pair, so unordered pairs
+with repetition suffice. For each admissible triple and the first two
+pairs, a Pareto list finds the least-miss nonjoint pair fitting the
+remaining size. Every improving tuple has a nonjoint pair within the
+reduced-cost bound. The minimum-miss replacement fits the remaining size. Both caps give
+the exact row-0 proxy minimum \(M\). The exhibited minimum attains its
+maximum over the full six-row signal hull on row 0, so at the stricter
+cap it also minimizes the rounded outer signal objective.
+
+All 21,505 state indices and all 21,505 dyadic budget labels are unique.
+There are 11,613 distinct rounded \((U_i,V_i)\) pairs. Equal rounded
+pairs give the same proxy contributions at every coordinate, while the
+deterministic policy retains each original state label and its transition.
+The winning vector uses index 7817 twice and index 7821 three times.
+Those are assignments to separate observed symbols.
+
+Attainment of signal row 0 gives the actual lower bound
+\(C(M/D-\varepsilon)\) for every true size-feasible catalogue selection.
+Together with the exhibited policy, this encloses the optimum of this
+restricted class in
+\[
+ [1101844602753/110006476312000,\,
+  1101844744543/110006476312000]
+\]
+and excludes \(1/100\) for this class.
+
+##### Preservation of the unrestricted lower certificate
+
+For the terminal Pareto recurrence, choose one actual child per
+symbol. The R121 ordered exchanges on nondominated child pairs allow
+\(A_P\ge A_M\) for the selected \(Y+\), \(Y-\) children and
+\(A_E\le A_O\) for the basis averages on joint erasure and other-spin
+return. Write \(X\) for the selected-\(X\) child and \(C_0\) for the
+basis average on nonjoint erasure. The two risks compose as
+\[
+\begin{aligned}
+ D_s&=.08(A_P+A_M)+.16A_X,\\
+ L_s&=.07B_P+.03B_M+.10B_X,\\
+ H_s&=.12B_P+.04B_M+.16B_X,\\
+ A&=.36 A_{C_0}+\max(.32(A_E+A_O),D_s+.32A_O),\\
+ B&=.36 B_{C_0}+\max(L_s+.12B_E+.32B_O,
+                         H_s+.12B_E+.20B_O).
+\end{aligned}
+\]
+The lower-p attained signal rows attain the outer-row maxima in this
+ordered frontier. Dominance of a block is checked for both errors in
+every completion. Each basis-average pair retains both contributing
+child indices. The full three-record lift has 2,824 nondominated
+basis pair sums of the 707 depth-two rows. The exact directed join
+and an independent Cartesian join in the R123 computation obtained
+the same 66,564 Pareto pairs. Minimizing \(xA+B\) over these pairs
+forms the deterministic lower support at nonnegative weight \(x\). At the 32,001 directed grid cells the exact
+three-record support tightens 1,311 of the previous two-record
+propagated terminal cells. Use the maximum of the ordinary one-step
+lower enclosure and the exact three-record lower support, then apply
+1,290 full unprojected prefix layers with the admissible 1,901-action
+bank and directed arithmetic above. The affine conditional-mean
+marginalization of auxiliary likelihood tags and the selectable
+conditional terminal laws are essential here. There are zero projected
+slots. At weight \(w=1025047023/10^9\) the certified all-nine lower
+bound is
+\[
+ wA+B\ge L=\frac{5658541131746}{2^{48}-1}.
+\]
+For \(A\le t\) this gives \(C(B)\ge C(L-wt)\), precisely the lower
+endpoint of the tolerance interval. The weighted lower target is
+\((1+w)t=2516554587872428427/125000000000000000000\).
+The directed support is below this target by a charged weighted
+shortfall of \(2264905597314323031251426737307/ 77410175894853552338760900000000000\). All evaluated prefix actions
+are admissible, which certifies the lower direction without exhaustive
+action search.
+
+| Witness | Paid attempts on the good branch | Charged miss upper |
+|---|---:|---:|
+| #3014 fixed cap-1293 candidate | 1293 | \(110404648273/11000647631200\) |
+| R124 three-record-seeded policy, recorded with a root ceiling | 1293 | \(110277822893/11000647631200\) |
+| Prior R126 port of the R125 witness | 1293 | \(11018475743403/1100064763120000\) |
+| R127 witness | 1293 | \(1101844744543/110006476312000\) |
+| #3014 accepted cap-1294 policy | 1294 | \(10987016209/1100064763120\) |
+
+The #3014 fixed cap-1293 policy has charged size upper
+\(109913464107/11000647631200\) and attained miss lower bound
+\(2208092681/220012952624\). Its accepted cap-1294 policy has charged
+size upper \(109913465559/11000647631200\) and remains within both charged
+thresholds. At this fixed \(a\), the cap-1294 policy has mean paid cost
+\(17792500000000/13750809539\). The preceding #3040 cap-1292 final-nine
+converse covers nine-symbol controllers, since the earlier slots in that
+converse are fully raw. The three positive selective cap-1293 rows merge
+observations on intermediate attempts and apply to their specified
+schedules. The deterministic nine-symbol cap bracket is \([1293,1294]\).
+The deterministic full-raw cap bracket is \([1292,1294]\).
+Private controller randomness has the separate cap-1292 result.
+
+##### Replay inputs
+
+The prefix generator emits a full 21,505-row catalogue when run with
+`9 3 1293 10 16` and the exact frontier path and snapshot destination.
+The snapshot at argument `h` has risk columns at horizon \(h-1\) and
+transition columns at \(h\). Apply the R127 first-record vector explicitly
+when starting at horizon 1293. The horizon-1293 snapshot's final nine
+columns archive the R124 action for each node.
+
+Use the [prefix generator](replay/folded-singlet-charged-nine-symbol-tolerance.cpp),
+[baseline checker](replay/folded-singlet-charged-nine-symbol-tolerance.py),
+[exact catalogue enumerator](replay/folded-singlet-charged-nine-symbol-catalogue.cpp),
+and [catalogue endpoint checker](replay/folded-singlet-charged-nine-symbol-catalogue.py)
+with assertions enabled. The baseline checker takes the depth-two witnesses,
+three-record frontier, regenerated catalogue and directed support output.
+The exact catalogue enumerator takes the catalogue. The endpoint checker
+takes the catalogue, directed support output, enumeration output and
+baseline checker's JSON, in that order. The directed prefix lower bound
+and terminal completeness use the admitted R121/R123 premises above.
+
+
+The [replay inputs](replay/folded-nine-symbol-inputs/inputs.tar.gz) contain
+the exact finite terminal tables and the directed support capture.
+The [archive digest](replay/folded-nine-symbol-inputs/archive-sha256.txt)
+and [per-file digests](replay/folded-nine-symbol-inputs/input-sha256.txt)
+pin those inputs. Run from the root of the experiment repository in a
+POSIX shell with Python 3 and a C++17 compiler.
+
+```sh
+set -eu
+replay="$PWD/experiments/quantum-geometry/replay"
+inputs="$replay/folded-nine-symbol-inputs"
+scratch=$(mktemp -d)
+(cd "$inputs"; sha256sum -c archive-sha256.txt)
+tar -xzf "$inputs/inputs.tar.gz" -C "$scratch"
+(cd "$scratch"; sha256sum -c "$inputs/input-sha256.txt")
+c++ -std=c++17 -O3 "$replay/folded-singlet-charged-nine-symbol-tolerance.cpp" -o "$scratch/prefix"
+c++ -std=c++17 -O3 "$replay/folded-singlet-charged-nine-symbol-catalogue.cpp" -o "$scratch/catalogue"
+"$scratch/prefix" 9 3 1293 10 16 "$scratch/frontier3.tsv" "$scratch/root-input.tsv"
+"$scratch/catalogue" "$scratch/root-input.tsv" >"$scratch/enumeration.out"
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" \
+  "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv" "$scratch/root-input.tsv" \
+  "$scratch/support-prefix-recomputed.out" >"$scratch/baseline.json"
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-catalogue.py" \
+  "$scratch/root-input.tsv" "$scratch/support-prefix-recomputed.out" \
+  "$scratch/enumeration.out" "$scratch/baseline.json"
+```
+
+The procedure regenerates the 1293-layer policy catalogue and the
+enumeration. It verifies the endpoint arithmetic from the pinned
+terminal tables and directed support output. The derivation above
+specifies the model and the separate directed-support computation.
+
 #### R109 attains deterministic cap 1296
 
 Use the R108 six-bin core and offset selector for 1292 paid attempts,
