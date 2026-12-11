@@ -3553,7 +3553,13 @@ def _check_product_overlap_cover(width, strips, depth_limit):
         frontier_count=len(frontier),
         frontier_sha256=sha256(dumps(frontier,default=str,separators=(",",":")).encode()).hexdigest(),
     )
-    if width == Q(1,10314):
+    if width == Q(1,10313):
+        leaves, moment, splits, split_frontier = 1188, 928, 1130, 45
+        least_margin = "[350367,350368)/10^12"
+        increment = Q(1,106368282)
+        half_widths = (Q(1,20626),Q(1,165008),Q(1,330016))
+        certificate_sha256 = "f6b35308a5e95ea9ac1d6de1514bde718f8f5d3ffd27287352c37b16a6b29e3f"
+    elif width == Q(1,10314):
         leaves, moment, splits, split_frontier = 1176, 916, 1118, 41
         least_margin = "[983904,983905)/10^12"
         increment = Q(1,106388910)
@@ -3572,9 +3578,11 @@ def _check_product_overlap_cover(width, strips, depth_limit):
         increment = Q(1,106430172)
         half_widths = (Q(1,20632),Q(1,165056),Q(1,330112))
         certificate_sha256 = "04559fbf6ad2f59c1de2d243dfe3f9f97c79bb941f276ccf334a721da1a5b4aa"
-    assert (summary["strips"],summary["leaves"],summary["depth"],depth_limit) == (58,leaves,15,19)
+    deepest = 16 if width == Q(1,10313) else 15
+    assert (summary["strips"],summary["leaves"],summary["depth"],depth_limit) == (58,leaves,deepest,19)
     assert (counts["wing trace"],counts["moment"],counts["trace iteration"],counts["splits"]) == (260,moment,0,splits)
-    assert len(frontier) == split_frontier and all(depth == 14 for _,_,_,depth in frontier)
+    assert len(frontier) == split_frontier
+    assert all(14 <= depth < deepest for _,_,_,depth in frontier)
     assert summary["minimum_margin_interval"] == least_margin
     assert width-Q(1,width.denominator+1) == increment
     assert (width/2,width/16,width/32) == half_widths
@@ -3589,7 +3597,7 @@ def _check_product_overlap_cover(width, strips, depth_limit):
 def check_common_trace_traded_width(mask, denominator=10329):
     """Exclude the chosen closed endpoint in the registered real fixed-mask model."""
     mode = {
-        10314: "physical", 10315: "physical", 10316: "physical",
+        10313: "physical", 10314: "physical", 10315: "physical", 10316: "physical",
         10317: "physical", 10318: "physical", 10319: "physical", 10320: "physical", 10321: "gram", 10322: "physical", 10323: "coupled", 10324: "projection", 10325: "hybrid", 10326: "symmetric",
         10327: "contraction",
         10328: "mixed", 10329: "rect",
@@ -3608,7 +3616,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
     strips = tuple(pairwise(endpoints))
     assert endpoints[0] == 0 and endpoints[-1] == 123
     assert all(a < b for a, b in strips) and sum(b-a for a, b in strips) == 123
-    if denominator in (10314,10315,10316):
+    if denominator in (10313,10314,10315,10316):
         _check_product_overlap_cover(width,strips,depth_limit)
         print(f"PASS m_* > {width} for the fixed traded mask.")
         print("Normalized POVM half-widths excluded", width/16, width/32)
@@ -3821,7 +3829,7 @@ def check_common_trace_traded_width(mask, denominator=10329):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    if argv[1:] in (["--ppt-10314"], ["--ppt-10315"], ["--ppt-10316"], ["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
+    if argv[1:] in (["--ppt-10313"], ["--ppt-10314"], ["--ppt-10315"], ["--ppt-10316"], ["--ppt-10317"], ["--ppt-10318"], ["--ppt-10319"], ["--ppt-10320"], ["--ppt-10321"], ["--ppt-10322"], ["--ppt-10323"], ["--ppt-10324"], ["--ppt-10325"],
                     ["--ppt-10326"], ["--ppt-10327"], ["--ppt-10328"], ["--ppt-10329"]):
         denominator = int(argv[1].removeprefix("--ppt-"))
         traded = check_traded_masked_threshold()
