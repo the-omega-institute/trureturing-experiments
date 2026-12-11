@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<95063/5000\). The feasible set is closed
+attained maximum \(19\le M<59414/3125=19.01248\) over arbitrary original Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
@@ -945,7 +945,12 @@ another upper bound on \(M_v-cj^2\).
          +q_{\rm hi}J_{\rm tr}\sqrt{R-J_{\rm tr}^2}.
 \]
 Use the minimum with the preceding remainder caps in the Schur
-estimate for \(D_v\). Both new estimates apply to the same \(v,U,W\).
+estimate for \(D_v\). For \(R>0\), the vector \((j,j\sqrt{(R-j^2)/R})\) has norm at most
+\(\sqrt R\) because \(j^2(2-j^2/R)\le R\) for \(0\le j^2\le R\).
+Cauchy–Schwarz against \((b_{\rm hi},q_{\rm hi}\sqrt R)\) gives
+the correlated cap \(M_v-cj^2\le\sqrt{R(b_{\rm hi}^2+q_{\rm hi}^2R)}\).
+For \(R=0\) the remainder is zero. The shared diagonal and all
+of these remainder estimates apply to the same \(v,U,W\).
 
 ### Directed arithmetic and coverage
 
@@ -976,7 +981,13 @@ remainder is
 \]
 The integer guards compare the exact rational caps represented by the
 grid. All factors in the new upper bounds are nonnegative under their
-guards, and each root and each division in these formulas rounds up.
+guards, and each root and each division in these formulas rounds up. With
+\(q_N=\mathrm{above\_root}(Q_2)\), the correlated cap in grid units is
+\[
+ \mathrm{above\_root}\!\left(R_N(b_h^2N+q_N^2 R_N),\,N^2\right).
+\]
+Take the minimum of the available remainder caps. The Schur
+denominator uses the downward root of \(N^2-J_N^2\).
 The inherited Schur, transport, and angular comparisons keep their
 directed rounding.
 
@@ -1077,24 +1088,114 @@ stationarity guard, and the strict exclusion comparison use the
 inherited arithmetic. A transport branch with \(A_N\ge N\) gives
 no exclusion.
 
-The replay uses the same closed outer, \(\Delta\), and \(b\) boxes
-as the combined cover, with shared midpoints and the same depth
-limits. The standalone command uses only the Python standard library.
-The no-flag suite runs the #2825 covers, the weighted and combined
-covers, and this cover.
+## Orthogonal transport covers at 19.0125 and 19.01248
+
+Use the same Frobenius projection estimate \(L(\alpha)\) and the
+combined Schur remainder and diagonal caps. The refined covers take
+\(\eta_*=625/50000=1/80\) and \(\eta_*=624/50000=39/3125\).
+The scalar and combined cover estimates apply at both positive
+thresholds. The trace argument uses
+\(g=1-\eta-5e\ge1-s-e>0\) since \(m\le s\). The projection quotient
+\((H-\eta-4e)/(1-\eta-5e)\) increases in \(H\) and decreases in
+\(\eta,e\) on the required domain. The derivative numerators
+\(H-1+e\) and \(5H-4-\eta\) are negative for \(H\le1/2\),
+\(0\le e\le1/16\), and \(\eta\ge\eta_*\).
+Lowering \(\eta\) to \(\eta_*\) and \(e\) to the squared lower
+\(s\) endpoint rounded down preserves positivity of the denominator.
+The energy test also uses these lower values. All transport quantities
+refer to the same leading SVD frame and actual collision slice.
+
+### Mixed transport term and unprojected variance
+
+Write \(U^Ty=\beta_yv+z\), \(z\perp v\). In the projected branch
+\(|\beta_y|\le\sqrt t\) and \(\|z\|\le\sqrt t\,\delta_U\), from the
+normalized bottom-space projection. In the unprojected branch
+\(\beta_y=\|Uv\|\) and \(z=U^Ty-\beta_y v\). Put \(x=\|W^Ty\|\)
+and \(k=|\langle y,B\rangle|\). The component of \(W^Ty\) along \(v\)
+has magnitude \(k\), so \(0\le k\le x\le1\). With upper bounds
+\(A\ge|\beta_y|\), \(E\ge\|z\|\), and \(K\ge k\), one has
+\[
+ \langle U^Ty,W^Ty\rangle
+ \le Ak+E\sqrt{x^2-k^2}
+ \le Ex+Ak-Ek^2/2 .
+\]
+For \(x>0\), the last step follows from
+\(x-\sqrt{x^2-k^2}=k^2/(x+\sqrt{x^2-k^2})\ge k^2/2\).
+For \(x=0\) both \(x\) and \(k\) vanish.
+When \(A\ge EK\), the quadratic \(Ak-Ek^2/2\) increases on \([0,K]\),
+so use the constant \(AK-EK^2/2\). Otherwise use \(AK\), with
+the same linear term \(Ex\). Whole-pencil transposition preserves
+\(P_4,H_4,B\), and the min–max lower bound on \(x\) uses \(J_{\rm tr}\).
+
+For the unprojected branch put \(a_2=\|Uv\|^2\), let \(d\) be the
+outward Schur upper bound on \(a_2\), and set \(l=t_{\rm lo}>0\).
+The spectral bound above gives
+\(\|z\|^2\le(1-a_2)(a_2-t)/a_2\) for \(t\le a_2\le d\le1\).
+Replacing \(t\) by \(l\) gives a function with derivative
+\(-1+l/a_2^2\). If \(d^2\le l\), this derivative is nonnegative
+on \([l,d]\), so \((1-d)(d-l)/d\) is an upper bound on the
+variance. Take the minimum with the inherited error cap.
+
+### Directed arithmetic and strict exclusion
+
+For the orthogonal-error test let \(\mathcal A_N\) be the upward
+root bound in grid units on \(|\beta_y|\), using \(t_h\) and \(d\)
+in the projected and unprojected branches, respectively.
+Let \(E_N\) be the upper grid error integer and \(K_N=L_N\).
+If \(\mathcal A_N N\ge E_N K_N\), round the mixed constant up as
+\[
+ \mathrm{ceil\_div}\!\left(2\mathcal A_N K_N N-E_N K_N^2,\,2N^2\right).
+\]
+Otherwise round \(\mathcal A_N K_N/N\) up. For the unprojected
+error use the guard \(D^2\le L N\) for \(D=Nd\), \(L=Nl>0\).
+Under it, cap \(E_N\) further by
+\(\mathrm{above\_root}((N-D)(D-L)N,D)\).
+The lower norm bound and the strict transport exclusion retain
+their directed rounding. The stationarity guard uses the same upper
+\(E_N\) as the linear term in the terminal comparison.
+A transport branch with alignment cap \(A_N\ge N\) gives no exclusion.
+
+The closed outer root is \([0,1/4]\times[0,1/2]\times[0,1]\).
+The closed \(\Delta\) and \(b\) roots use the outward bounds described
+above, with path depths eight and six. Both children contain their
+common midpoint. The necessary domain includes the actual strict
+inequalities \(r>t\) and \(t>m\). All threshold comparisons include
+\(\eta=\eta_*\), and a decisive energy or transport comparison
+requires strict separation. An unresolved inner interval forces
+outer refinement. A successful run exhausts the outer stack with
+one more excluded leaf than splits. Grid and budget exhaustion
+raise errors.
+
+### Exact finite coverage
+
+The grid is \(N=50000\cdot2^{24}=838860800000\) in these runs.
+Each excess threshold is represented exactly as an integer. The
+table counts excluded outer leaves after both inner covers have
+resolved wherever required.
+
+| Excess threshold \(\eta_*\) | Strict upper bound on \(M\) | Grid threshold \(N\eta_*\) | Outer splits | Excluded leaves | Unresolved leaves |
+| --- | --- | ---: | ---: | ---: | ---: |
+| \(630/50000\) | \(95063/5000=19.0126\) | 10569646080 | 42,230 | 42,231 | 0 |
+| \(625/50000\) | \(1521/80=19.0125\) | 10485760000 | 49,274 | 49,275 | 0 |
+| \(624/50000\) | \(59414/3125=19.01248\) | 10468982784 | 51,408 | 51,409 | 0 |
 
 ~~~sh
 python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --cross-frame
-python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --cross-frame --reverse --bits 28
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --transport --reverse --bits 24 --limit 120000
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --final --reverse --bits 24 --limit 120000
 ~~~
 
-Each grid and outer traversal order gives 42,230 outer splits and
-42,231 excluded leaves with the same rule histogram. The cover
-excludes \(\eta\ge63/5000\), including equality. The
-attained full-class maximum therefore satisfies \(19\le M<95063/5000\),
-an improvement of \(1/5000\) over the combined endpoint. The
-signed-octonion witness gives the lower endpoint. Full-class equality
-at 19 remains open.
+The commands use only the Python standard library and report exact
+rule histograms. Labels 0 and 1 count the outer domain and energy
+exclusions. The other labels are two plus the bitmask of the
+\(\Delta\)-child rules. The no-flag suite includes these three covers
+along with the earlier weighted and combined covers and the #2825
+checks.
+
+The last cover excludes the entire region \(\eta\ge39/3125\),
+including equality. Compactness and continuity give \(M<59414/3125\)
+and the signed-octonion witness gives \(M\ge19\). Whether \(M=19\)
+remains open.
 
 ## Earlier exact covers
 
