@@ -3561,6 +3561,77 @@ The existing direct replay also checks the lift with this option.
 python3 -IB experiments/quantum-geometry/replay/flat-product-phase-r131-direct-converse.py --lifted
 ```
 
+### A physical loss constraint from the all-neutral source word
+
+Let \(r_0\) be the rational radius printed by the replay below. It is between
+\(52.36218270265494\) and \(52.36218270265496\) ppm. The minimum paid cap
+is 280 throughout \([r_0,104.49\,\mathrm{ppm}]\) under the fixed-fixture
+full-history joint-TV model. The gain at the lower endpoint comes from
+a constraint on tests of the product source.
+
+Use the preceding anchor \(s=52.363\) ppm and its uniform-fixture risk
+floor \(L=900720068887219/18014398509481984\) for cap 279. At each
+private history and actual setting, let \(p\) be the grouped nominal row
+and \(q_s\) the anchor row. Replace it by
+\(q_r=p+(r/s)(q_s-p)\), preserving the private successor law conditional
+on the report and the uniform splitting into fine reports. The anchor
+floor \(q_s(j)\ge B-s>0\) makes the conditional rule well defined.
+This scales the private-row total variation by \(r/s\). Mixtures over
+hidden histories preserve the bound at every accessible fine history,
+including after conditioning on any compatible controller tape.
+A controller that stops before 279 can be padded with ignored reports.
+
+For the common source decoder, let
+\(d=(p-q_s)_+/s,\ u=(q_s-p)_+/s\) and \(m=\sum_j d_j=\sum_j u_j\le1\).
+Write \(A=14/125,\ B=6/125\) and \(D=A\) for the first 277
+steps, \(D=B\) for the last two. Then
+\[
+c=\frac{p-Dd-Bu}{1-(D+B)m}
+\]
+is a probability row by the anchor's checked donor and recipient
+masses. Decode source symbols \(1,2,3\) with rows
+\(d+(1-m)c,\ u+(1-m)c,\ c\), respectively. Source rows
+\((D-t,B+t,1-D-B)\) yield the anchor and target grouped laws at
+\(t=s\) and \(t=r\). Both use the same decoder and private successors.
+
+At any setting the raw neutral group is the same across fixtures and
+has nominal mass at least \(N=17/25\). Because the donor and recipient
+supports are disjoint, the neutral-group mass of \(c\) is at least
+\((N-Dm)/(1-(D+B)m)\). Conditional on source word \(3^{279}\), coupling
+the neutral fine reports produces a common transcript measure with
+mass at least \((71/105)^{277}(17/25)^2\) for each fixture. This holds
+on each controller tape with its own sequence of actual settings.
+A test for the uniform fixture sign makes error on half of this common
+measure. If \(g\) is the uniform-fixture loss as a function of the
+source word and \(P,R\) are the two product source laws, then
+\[
+P(3^{279})g(3^{279})=R(3^{279})g(3^{279})
+\ \ge\ M=\tfrac12(71/125)^{277}(1921/3125)^2.
+\]
+
+At \(r=r_0\) put
+\(x=(A-s)/(A-r),\ y=(B+s)/(B+r)\) and \(\theta=x^{27}y^{19}>1\).
+Let \(T\) collect the count cells whose likelihood ratio exceeds
+\(\theta\). In \(\mathbb E_Pg-\theta\mathbb E_Rg\), the sum over
+positive terms is at most \(P(T)-\theta R(T)\) since \(g\le1\).
+The all-neutral word contributes at most \(-(\theta-1)M\).
+Therefore the target uniform-fixture risk is bounded below by
+\[
+ R(T)+\frac{L-P(T)+(\theta-1)M}{\theta}.
+\]
+This exceeds \(1/20\) by an amount strictly between
+\(1620893/10^{82}\) and \(1620894/10^{82}\). The replay also checks
+that the unrestricted product-source comparison alone fails at this
+radius. The paid-280 policy through 104.49 ppm then gives the stated
+minimum, using nesting in the allowed TV radius.
+
+Run the direct converse replay above for the anchor and the next
+command for the exact count tail and all-neutral correction.
+
+~~~sh
+python3 -IBu experiments/quantum-geometry/replay/flat-product-phase-neutral-history.py
+~~~
+
 ### Direct full-history converse at 52.363 ppm
 
 Evaluate the R125 reference directly at raw radius \(r=52363/10^9\),
