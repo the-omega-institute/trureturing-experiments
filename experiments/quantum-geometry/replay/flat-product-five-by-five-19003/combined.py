@@ -78,7 +78,8 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
                     upper_frobenius_parent121=False, boundary_neighbor=False,
                     upper_frobenius_parent124=False, upper_frobenius_parent127=False,
                     upper_covariance_parent129=False, upper_rayleigh_tag542=False,
-                    upper_rayleigh_tag557=False):
+                    upper_rayleigh_tag557=False, upper_covariance_ten_cells=False):
+    assert not upper_covariance_ten_cells or upper_rayleigh_tag557
     assert not upper_rayleigh_tag557 or upper_rayleigh_tag542
     assert not upper_rayleigh_tag542 or upper_covariance_parent129
     assert not upper_covariance_parent129 or upper_frobenius_parent127
@@ -193,5 +194,8 @@ def checked_overlay(bundle, inputs, work, workers, base, excluded, opened, resid
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     if upper_rayleigh_tag557:
         extend = runpy.run_path(str(HERE / "upper-rayleigh-tag557.py"))["extend"]
+        report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
+    if upper_covariance_ten_cells:
+        extend = runpy.run_path(str(HERE / "upper-covariance-ten-cells.py"))["extend"]
         report = extend(bundle, post, report, excluded, opened, BASE, partition_summary)
     return report
