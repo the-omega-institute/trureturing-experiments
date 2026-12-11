@@ -547,3 +547,17 @@ square-root bounds on every band.
 Append `-plus-tag53420` to the tag 49179 replay mode. The transfer gives
 177,452 full-cell exclusions and 34,239 remaining closed cells. The first
 remaining ordered tag is 559. The global inclusive threshold remains open.
+
+## Common shifted covariance on 357 closed cells
+
+The `--r148-closed-batch` mode follows tag 53420. The same shift
+\(1/80\) and deficit domain apply to fourteen coordinate blocks.
+The exact replay checks their closed cover, evaluates 764 rational
+parameter bands, and transfers the 357 matching leaves from the
+ordered residual. Its least lower margin lies in
+\([439090,439091)/10^{12}\).
+
+Use the same relocated input bundles and scratch directory documented
+above. The replay reports 177,809 excluded cells and 33,882 remaining
+closed cells. Tag 52768 is still in this mode's residual. The global
+inclusive threshold remains open.
