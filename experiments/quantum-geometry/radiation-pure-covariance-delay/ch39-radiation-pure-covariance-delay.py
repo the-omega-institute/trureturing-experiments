@@ -52,6 +52,10 @@ def verify_fixed_trace_bound():
         assert allowed_cross_square == (position - lower_root) * (upper_root - position)
         assert (allowed_cross_square >= 0) == (lower_root <= position <= upper_root)
     assert lower_root * (trace - lower_root) - vacuum**2 == 0
+    shift = Fraction(1, 4)
+    position, momentum = lower_root + shift, upper_root - shift
+    assert position + momentum == trace
+    assert position * momentum - vacuum**2 == shift * (upper_root - lower_root - shift) > 0
 
 
 def main():
