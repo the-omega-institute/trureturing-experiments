@@ -671,3 +671,11 @@ parent hull and includes all its boundary faces. See the
 
 The cumulative partition has 177,882 excluded and 33,809 retained closed
 cells. The global inclusive threshold 19.003 remains open.
+
+## Four closed covariance regions
+
+The `--r148-closed-batch-plus-tag52768-plus-tag34466-plus-tag903-plus-parent143-plus-tag902-plus-parent5958-plus-four-hulls`
+mode authenticates the next 116 closed residual cells and their predecessor
+identities. The lower covariance endpoint in the same completion frame
+excludes the local hulls with their faces included. The remaining partition
+has 33,693 closed cells. [Rational proof](replay/flat-product-five-by-five-19003/physical-four-hulls-proof.md)
