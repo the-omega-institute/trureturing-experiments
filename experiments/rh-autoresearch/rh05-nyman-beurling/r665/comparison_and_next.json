@@ -1,0 +1,78 @@
+{
+  "scope": "comparison of two independently authored finite enclosures",
+  "program_sha256": "1394e761fd553c52e2e7f10bfd280b1e9f4422cd5dd498b1f5322fb068742331",
+  "dependency_sha256": {
+    "acquire_one_node.py": "a690bb8b5318152f12596446c6cbd2245b3beede7f5ee180ceb1b4cb2dade7ed",
+    "acquired_node.json": "1a0cb7c14beb8f3065abf7e3d50334d1048dcc33020d0c186ba47ad2b7a316be",
+    "refined_source.json": "395a8b8cfedba639f9bb28aa7a7d535b653c81b4d162f8618a135a4a66fc066e",
+    "fixed_parent_level.json": "7bf86d7c7948b48f9354489be261e4152d7b35ad2b823a84736733ddfe48d3ff",
+    "review/independent_one_node.py": "92eca6f4352bae165ec42ee1470dcc020d6e78270b25acff913fc5232a66f9f9",
+    "review/independent_one_node.json": "13d32554e03ffad4ef16b54320883b2f7dfde7256b10f53b1ed59a2acc53abd7"
+  },
+  "conditional_parent_sign": -1,
+  "conditional_parent_straddle_excluded": true,
+  "next_V15_outward_band": [
+    "111057499097127/20000000000000000",
+    "20768225716721/1250000000000"
+  ],
+  "next_V15_inner_bounds": [
+    "[0.00555287495485635314096731287563236707865906221445772929423190659941980118174173335607775916647094167652754991631716136006212965667632848849776043232479224608045725768556272593163466 +/- 3.51e-183]",
+    "[16.6145805733767378949451920516070178455108154359024385972147367865686304682763085026265608409105181369421442317321862529329508643330653951492405044200448500159302527232157575597441 +/- 2.39e-179]"
+  ],
+  "next_t_numerator": [
+    2795911,
+    77057
+  ],
+  "next_A_coefficient_pairs": [
+    [
+      1076718,
+      2795911
+    ],
+    [
+      29675,
+      77057
+    ]
+  ],
+  "next_physical_orientation": -1,
+  "next_return_integrals_required": 30,
+  "next_return_raw_offsets_required": 14,
+  "next_complete_return_established": false,
+  "original_pair_excluded": false,
+  "physical_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "verified_metric_delta": 0,
+  "assertions": {
+    "owner_program_bound": 1,
+    "independent_program_bound": 1,
+    "independent_output_sealed": 1,
+    "current_source_bound": 1,
+    "fixed_owner_inputs_including_paired_transitive_source": 9,
+    "paired_transitive_scalar_source_bound": 1,
+    "fixed_independent_inputs": 7,
+    "same_owner_and_independent_inputs": 7,
+    "same_literal_signed_node": 1,
+    "accelerated_full_finite_sum_matches_independent_twelve_terms": 1,
+    "complete_source_agreement": 3,
+    "same_complete_remaining_half_line": 1,
+    "all_twenty_allowances_on_both_paths": 1,
+    "complete_positive_analytic_component_agreement": 20,
+    "other_nineteen_strings_identical": 19,
+    "full_reverse_conversion_metadata_retained": 1,
+    "actual_reverse_conversion_leaf_retained_inside_finite_source": 1,
+    "inherited_finite_radius_not_subtracted": 1,
+    "original_parent_and_root_band_agreement": 4,
+    "conditional_signed_parent_and_straddle_agreement": 1,
+    "full_original_denominator_straddle_margin": 1,
+    "same_original_pair_entirely_above_parent": 1,
+    "actual_same_pair_common_side_on_both_paths": 1,
+    "outward_next_reciprocal_chart": 1,
+    "negative_next_physical_orientation": 1,
+    "same_native_original_chart": 3,
+    "next_actual_same_pair_band_agreement": 2,
+    "same_complete_next_return_obligations": 1,
+    "same_inherited_complete_gap_barrier": 1,
+    "no_formal_or_original_pair_overclaim": 3
+  },
+  "total_assertions": 97,
+  "total_executed_overlapping_assertions": 287
+}
