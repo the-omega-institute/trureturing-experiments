@@ -1,0 +1,290 @@
+"""Complete conditional fourteenth return of the literal two-root problem.
+
+Exact algebra and directed finite evidence. Infinite physical realization,
+reciprocity, mixed-grid quadrature and actual AC suppliers remain premises.
+"""
+from collections import Counter
+from fractions import Fraction as Q
+from pathlib import Path
+import hashlib
+import json
+import math
+import sys
+import sympy as sy
+from flint import arb, ctx
+
+assert sys.version_info >= (3, 12)
+sys.set_int_max_str_digits(100000)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+COUNT = Counter()
+FIXED = 'a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7'
+NS = [(77057,21859),(29675,8418),(17707,5023),(11968,3395),
+      (5739,1628),(490,139),(349,99),(141,40),(67,19),(7,2),
+      (4,1),(3,1),(1,0),(0,1)]
+
+def ck(v, name):
+    assert v, name
+    COUNT[name] += 1
+
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(p): return json.loads((ROOT/p).read_text())
+def ab(x):
+    x = Q(x)
+    return arb(x.numerator)/x.denominator
+def st(x): return x.str(180, more=True)
+def nums(x): return [a*x+b for a,b in NS]
+def ratios(x):
+    n=nums(x)
+    return [n[i+1]/n[i] for i in range(13)]
+def pairs(l,u):
+    rl,ru=ratios(l),ratios(u)
+    return [(ru[i],rl[i]) if i%2==0 else (rl[i],ru[i]) for i in range(13)]
+def coords(u):
+    v=3+1/u
+    s=1+1/v
+    oldv=1+1/s
+    Z=9+1/oldv
+    J=2+1/Z
+    T=2+1/J
+    U=1+1/T
+    S=11+1/U
+    R=2+1/S
+    V=1+1/R
+    W=1+1/V
+    v0=2+1/W
+    return s,Z,T,S,V,v0
+def chi(u):
+    return u*math.prod(coords(u))
+
+def symbolic():
+    u,H=sy.symbols('u H',positive=True)
+    A=(29675+77057*H)*u+8418+21859*H
+    ns=nums(u); t=ns[0]/A
+    ck(sy.cancel(t-coords(u)[-1]/(1+H*coords(u)[-1]))==0,'literal_original_t_coordinate')
+    ck(sy.cancel(sy.diff(t,u)-1/A**2)==0,'positive_original_physical_orientation')
+    for i in range(13):
+        ck(NS[i+1][0]*NS[i][1]-NS[i+1][1]*NS[i][0]==(-1)**(i+1),
+           'all_thirteen_ratio_orientations')
+    P,p0,ph=sy.symbols('P p0 ph')
+    gs=sy.symbols('g0:13')
+    ints=[sy.symbols(f'I{i}_1 I{i}_2') for i in range(14)]
+    val=ph
+    for j in reversed(range(13)):
+        r=ns[j+1]/ns[j]; j1,j2=ints[j+1]
+        val=p0+gs[j]+r**3*val-6*j2+2*r*j1
+    i1,i2=ints[0]
+    raw=P-t**3*val+6*i2-2*t*i1
+    full=A**3*P+6*A**3*i2-2*ns[0]*A**2*i1
+    for j in range(13):
+        j1,j2=ints[j+1]
+        full += -ns[j]**3*(p0+gs[j])+6*ns[j]**3*j2-2*ns[j+1]*ns[j]**2*j1
+    residual=A**3*raw-full+ph
+    atoms=[P,p0,ph,*gs,*(z for pp in ints for z in pp)]
+    for atom in atoms:
+        ck(sy.cancel(sy.diff(residual,atom))==0,'complete_return_coefficient')
+    ck(residual.subs(dict.fromkeys(atoms,0))==0,'complete_return_constant')
+    for z in [z for pp in ints for z in pp]:
+        ck(sy.cancel(sy.diff(full,z))!=0,'all_twenty_eight_integral_coefficients_nonzero')
+    ck(sy.diff(full,p0)==-sum(n**3 for n in ns[:-1]),'all_thirteen_raw_offsets')
+    K,g,J1,J2=[sy.Function(z) for z in ('K12','g','J1','J2')]
+    v=3+1/u
+    ret=u**3*(K(v)-p0-g(1/u))+6*u**3*J2(1/u)-2*u**2*J1(1/u)
+    derivative=sy.diff(ret,u)
+    kp,gp,pv=sy.symbols('kp gp pv')
+    subs={z:{K:kp,g:gp,J1:pv/u,J2:pv/u**2}[z.expr.expr.func]
+          for z in derivative.atoms(sy.Subs)}
+    expected=3*u**2*K(v)-u*kp-3*u**2*(p0+g(1/u))+u*gp+18*u**2*J2(1/u)-4*u*J1(1/u)-4*pv/u
+    ck(sy.cancel(derivative.xreplace(subs)-expected)==0,'actual_derivative_without_Phi_derivative')
+    A12=(8418+21859*H)*v+4421+11480*H
+    ck(sy.cancel(u*A12-A)==0,'actual_positive_lambda_coefficient')
+    l,hi=sy.symbols('l hi',positive=True)
+    Af=lambda x:(29675+77057*H)*x+8418+21859*H
+    tf=lambda x:(77057*x+21859)/Af(x)
+    factor=(chi(hi)/chi(l))**3*Af(l)**2/Af(hi)
+    joint=tf(hi)/tf(l)**2
+    for d,e in pairs(l,hi): joint*=e/d**2
+    ck(sy.factor(joint-factor)==0,'correlated_odd_leading_factor')
+    for z in coords(u): ck(sy.factor(sy.diff(z,u))>0,'all_six_other_chi_factors_increase')
+    ck(sy.cancel(factor.subs(hi,l)-Af(l))==0,'sharp_geometric_diagonal_infimum')
+    ee=sy.symbols('eps0:14'); cs=sy.symbols('c0:13')
+    tr=sum((-1)**i*sy.prod(cs[:i])*(ee[i]+cs[i]*ee[i+1]) for i in range(13))
+    ck(sy.expand(tr-ee[0]-sy.prod(cs)*ee[13])==0,'twelve_internal_errors_cancel_odd_final_parity')
+    p,f,Ac,M,a,b,E0=sy.symbols('p f Ac M a b E0')
+    qs,gg,er=sy.symbols('q2:14'),sy.symbols('g1:14'),sy.symbols('e1:14')
+    def couple(start):
+        z=start+p*(gg[0]+er[0])
+        for i,qx in enumerate(qs,2): z=qx*(z+(-1)**(i+1)*(gg[i-1]+er[i-1]))
+        return z
+    first,second=couple(f*Ac),couple(p*(-M/a**2-E0))
+    ck(sy.cancel((first-second).subs(f,p*b/a**2).subs(M,-b*Ac-a*a*E0))==0,
+       'both_original_equations_with_same_M')
+    ck(sy.diff(first,Ac)==f*sy.prod(qs),'actual_S13_positive_leading_factor')
+    d,e,r=sy.symbols('d e r',positive=True)
+    kernel=-6*r*r+2*e*r
+    split=sy.integrate(kernel,(r,d,e/3))-sy.integrate(kernel,(r,e/3,e))
+    ck(sy.expand(split-(29*e**3/sy.Integer(27)+2*d**3-e*d*d))==0,
+       'complete_kernel_absolute_integral_when_three_d_le_e')
+    total=d*d+d*e+e*e+d*d+split/(e-d)
+    ck(sy.cancel(total-56*e**3/(27*(e-d)))==0,'wide_pair_complete_centered_debit')
+
+def main():
+    symbolic()
+    ctx.prec=60000
+    paths=('r519/input.json','r519/smooth.json','r558/joint_supplier.json',
+           'r611/native_child.json','r663/refined_source.json',
+           'r663/comparison_and_next.json','r662/twenty_six_integral_return.json')
+    inp,sm,phy,native,src,band,prev=[read(p) for p in paths]
+    ck(sha(ROOT/paths[0])==FIXED==src['input_sha256'],'same_literal_original_input')
+    ck(sha(ROOT/paths[4])==band['dependency_sha256']['refined_source.json'],'same_complete_R663_source')
+    ck(prev['K12_derivative_error_bound']==2**34,'actual_inherited_K12_supplier')
+    ck(len(src['error_components'])==20,'all_twenty_analytic_allowances')
+    for val in src['error_components'].values(): ck(arb(val)>0,'every_analytic_debit_positive')
+    ck((src['K_bits'],src['B_bits'],src['h'],src['strip_half_width'])==(496,512,'1/360','3*pi/8'),
+       'complete_K496_B512_source_retained')
+    ck(src['full_infinite_source_tail_retained'] and not src['old_coarse_complete_source_unioned_into_fine'],
+       'complete_current_source_without_obsolete_union')
+    ck(src['reconstructed_R630_parts']==read('r661/refined_source.json')['reconstructed_R630_parts'],
+       'all_precise_finite_leaves_and_actual_reverse_conversion_retained')
+    cc=native['centers'][-1]
+    q,q0=int(cc['q']),int(cc['qprev'])
+    U0=int(Q(*map(int,cc['r']))*q); U1=(U0*q0+1)//q
+    B=5*q+q0; H=Q(34*q+7*q0,B)
+    D12,P12=785296*q+161431*q0,785296*U0+161431*U1
+    D13,P13=2768313*q+569074*q0,2768313*U0+569074*U1
+    ck(U1*q-U0*q0==1 and P13*D12-P12*D13==1,'literal_positive_full_physical_chart')
+    ck(6<H<7,'actual_H_domain')
+    yc=Q(int(inp['y_num']),int(inp['y_den']))
+    Y=arb(phy['physical']['fresh_Y_ball_absolute_precision_retained'])
+    ck(sm['smooth_floor_places']==4037,'original_absolute_precision_smooth_floor')
+    scale=arb(10)**4037
+    smooth=arb(2*int(sm['smooth_floor'])+1)/(2*scale)+arb(0,(1/(2*scale)).upper())
+    green=max(arb(sm['complete_Green_error']).upper(),
+              sum((arb(z).upper() for z in sm['Green_error_components']),arb(0)).upper())
+    analytic=sum((arb(z).upper() for z in src['error_components'].values()),arb(0))
+    source=(arb(src['finite_grid'])+arb(0,analytic.upper())).union(arb(src['complete_source']))
+    def level(x):
+        d=ab(x-yc)
+        ck(-1<arb(sm['original_window_coordinate'])+Y*d<1,'actual_original_physical_window')
+        transport=abs(d)*(arb(31)/2-abs(d).log())
+        return smooth-source+Y*d+arb(0,green)+arb(0,transport.upper())
+    alpha=Q(5*U0+U1,B); fa=level(alpha); Q0=4*q+q0
+    E2=2*(2+arb(Q0).log()+5/Y)/arb(Q0)**2+8/arb(Q0)**3+2/arb(Q0)**4
+    tlo=(-fa.upper()-2*E2)*arb(B)**2/Y
+    thi=(-fa.lower()+2*E2)*arb(B)**2/Y
+    invt=lambda t:(21859-(8418+21859*ab(H))*t)/((29675+77057*ab(H))*t-77057)
+    ul,uu=invt(tlo),invt(thi)
+    savedl,savedu=map(arb,band['next_V14_inner_bounds'])
+    ck(ul>savedl and uu<savedu,'direct_original_root_band_within_saved_outward_band')
+    L,U=Q('35.92986030148792'),Q('221.046919550555')
+    ck(ab(L)<ul<uu<ab(U) and 35<L<U<222,'outward_same_root_V14_rectangle')
+    A=lambda x:(29675+77057*H)*x+8418+21859*H
+    tf=lambda x:(77057*x+21859)/A(x)
+    phys=lambda x:(P13*x+P12)/(D13*x+D12)
+    pb=pairs(L,U); factors=[e/d**2 for d,e in pb]
+    Astar,tmax=A(L),tf(U)
+    ck(B*A(L)==D13*L+D12 and B*A(U)==D13*U+D12,'both_full_physical_denominators')
+    C=arb.pi()**2/48; c=1-(2*arb.pi()).log()+arb.const_euler()
+    lam0=arb(B)*(Y-2-arb(B).log()); delta=5*arb(B)/Y
+    ck(c-ab(tmax).log()-1+ab(tmax)/B>0,'hsec_positive_from_actual_hprime')
+    lower=[-1,None,0,None,-2,None,-1,None,-2,None,0,None,-5]
+    upper=[None,1,None,1,None,1,None,1,None,1,None,0,None]
+    for i,((d,e),ll,hh) in enumerate(zip(pb,lower,upper)):
+        ck(0<d<e,'all_thirteen_ordered_pairs')
+        if i<12: ck(3*d>e,'first_twelve_complete_kernels_have_one_sign')
+        else:
+            ck(3*d<e,'last_pair_requires_kernel_split')
+            wide=ab(Q(56,27)*e**3/(e-d))
+            ck(wide<ab(Q(28,9)*e**2)<8*ab(e)**2,'wide_complete_kernel_bound')
+        if ll is not None: ck(ab(d).log()+1-c-ab(e)>ll,'oriented_gsec_lower')
+        if hh is not None: ck(ab(e).log()+1-c-ab(d)<hh,'oriented_gsec_upper')
+        ck(8*C*ab(e)**2<1,'every_complete_E_less_than_one')
+    debit=2*ab(factors[0]); costs=[]
+    for i,qx in enumerate(factors[1:],2):
+        cost=1-lower[i-1] if i%2 else upper[i-1]+1
+        costs.append(cost); debit=ab(qx)*(debit+cost)
+    tail=1/(2*arb(B)**2*ab(Astar)**2)
+    bound=ab(Astar)*(lam0-delta-8*C*ab(tmax)**2)-debit-1-tail
+    inherited=arb(prev['necessary_gap_log_lower'])
+    ck(bound>inherited,'strict_necessary_original_gap_gain')
+    rlo,rhi=arb(1)/222,arb(1)/35
+    ck(rhi*(rhi.log()-c)-rhi**2/2>-1 and rlo*(rlo.log()-c)-rlo**2/2<0,
+       'g_endpoint_bounds_on_supplier_domain')
+    ck(rlo.log()+1-c-rhi>-5 and rhi.log()+1-c-rlo<0,
+       'gprime_negative_and_bounded_on_supplier_domain')
+    deriv=5*222**2+222*2**34+5*222+Q(4,35)
+    ck(deriv<2**42,'complete_actual_K13_derivative_debit')
+    ck(ab(Astar)*lam0>2**42,'actual_K13_increases_between_same_roots')
+    ck(arb(2**42)-debit-ab(Astar)*(delta+8*C*ab(tmax)**2)>0,
+       'joint_bound_beats_supplier_after_common_lambda_cancellation')
+    for i in range(1,13):
+        lo=L+(U-L)*Q(i,15)
+        for j in range(i+1,15):
+            hi=L+(U-L)*Q(j,15); a,b=tf(lo),tf(hi)
+            pp=pairs(lo,hi); ff=b/a**2
+            for d,e in pp: ff*=e/d**2
+            exact=(chi(hi)/chi(lo))**3*A(lo)**2/A(hi)
+            ck(ff==exact and chi(hi)/chi(lo)>hi/lo>A(hi)/A(lo)>1,
+               'correlated_chi_and_affine_ratio_bounds')
+            ck(ff>(hi/lo)**3*A(lo)**2/A(hi)>A(lo)>Astar,'sharp_correlated_odd_factor')
+            ck(all(e/d**2<mm for (d,e),mm in zip(pp,factors)),'all_thirteen_rectangle_factor_bounds')
+            gap=phys(hi)-phys(lo)
+            ck(gap>0 and B*B*gap==b-a,'same_original_positive_physical_gap')
+            ck(hi-lo==gap*(D13*lo+D12)*(D13*hi+D12),'full_original_gap_denominators')
+            prod,cp,dp=Q(1),Q(1),Q(1)
+            for d,e in pp: prod*=d*e; cp*=d*d/e; dp*=d**3
+            ck(hi-lo==(b-a)/(a*b*prod),'complete_thirteen_reciprocal_gap_factors')
+            N=(gap.denominator+2*gap.numerator-1)//(2*gap.numerator)
+            ck(Q(1,2)<=N*gap<1,'literal_original_physical_N')
+            tail0=a*b/(4*B*B*N*gap); tail13=tail0*prod
+            ck(tail13==1/(4*N*(hi-lo)) and ab(tail13)<tail,'complete_original_N_tail')
+            ck(tail0+cp*tail13==a*b*(1+dp)/(4*B*B*N*gap),'complete_endpoint_tail_after_twelve_cancellations')
+    parent_u=Q(36)
+    ck(L<36<U and 35<L,'first_interior_integer_parent')
+    DD,p=36*D13+D12,36*P13+P12
+    parent=phys(parent_u); w=Q(36*569074+161431,36*2768313+785296)
+    ck(parent==Q(p,DD) and parent==(U0+U1*w)/(q+q0*w),'literal_parent_original_X')
+    pinv=DD-D13
+    ck(p*pinv%DD==1 and 0<pinv<DD,'actual_positive_parent_full_inverse')
+    for x in (L,(L+parent_u)/2,(parent_u+U)/2,U):
+        eps=x-parent_u; scaled=DD*DD*(phys(x)-parent)
+        ck(scaled==eps/(1+Q(D13,DD)*eps),'both_original_parent_displacement_branches')
+        ck(Q(pinv,DD)+1/scaled==1+1/eps,'complete_parent_phase_with_positive_chart')
+    value=level(parent); dp=5*arb(DD)/Y
+    Up=arb(DD)*(Y-2-5/Y-arb(DD).log())+2*arb(DD).log()-c-1
+    Kp=-2*arb(DD).log()+c+arb(2).log()+dp+1
+    window=Up+(2*arb(DD)).log()-(Up+Kp).log()
+    ck(dp<arb(1)/4 and Up+Kp>1,'full_parent_straddle_domain')
+    threshold=(value.rad().upper()-abs(value.mid()))/2
+    ranked=sorted(((arb(z).upper(),k) for k,z in src['error_components'].items()),reverse=True)
+    out={'scope':'conditional complete fourteenth return; original pair not excluded',
+         'program_sha256':sha(Path(__file__)),'input_sha256':FIXED,
+         'dependency_sha256':{p:sha(ROOT/p) for p in paths},
+         'safe_V14_band':[str(L),str(U)],'actual_V14_band':[st(ul.lower()),st(uu.upper())],
+         'sharp_joint_lambda_coefficient':st(ab(Astar)),'finite_joint_debit':st(debit),
+         'secant_costs_2_through_13':costs,
+         'wide_last_pair_e_over_d':st(ab(pb[-1][1]/pb[-1][0])),
+         'necessary_gap_log_lower':st(bound.lower()),'gain_over_inherited':st(bound/inherited),
+         'literal_N_tail_upper':st(tail.upper()),'K13_derivative_error_bound':2**42,
+         'complete_K13_derivative_debit':str(deriv),'next_parent_V14':str(parent_u),
+         'next_parent_native_w':str(w),'parent_modular_inverse':str(pinv),
+         'parent_physical_denominator_digits':len(str(DD)),
+         'parent_original_H_denominator_digits':len(str(((1000*parent+1)/(2001*parent+2)).denominator)),
+         'parent_level_bounds':[st(value.lower()),st(value.upper())],
+         'parent_level_contains_zero':value.contains(0),'parent_straddle_log_window_lower':st(window.lower()),
+         'actual_finite_radius':st(arb(src['finite_grid']).rad()),'complete_analytic_radius':st(analytic),
+         'single_radius_separation_threshold':st(threshold),
+         'largest_analytic_components':[[k,st(z)] for z,k in ranked],
+         'error_components_sha256':hashlib.sha256(json.dumps(src['error_components'],sort_keys=True).encode()).hexdigest(),
+         'all_twenty_allowances_retained':True,'fixed_T0_changed':False,'literal_N_changed':False,
+         'integral_terms':28,'raw_offsets':13,'physical_orientation':1,
+         'original_pair_excluded':False,'physical_realization_verified':False,
+         'Lean_acceptance_claimed':False,'verified_metric_delta':0,
+         'assertions':dict(COUNT),'total_assertions':sum(COUNT.values())}
+    (HERE/'twenty_eight_integral_return.json').write_text(json.dumps(out,indent=2)+'\n')
+    print(json.dumps({k:out[k] for k in ('actual_V14_band','sharp_joint_lambda_coefficient',
+        'finite_joint_debit','necessary_gap_log_lower','gain_over_inherited',
+        'complete_K13_derivative_debit','next_parent_native_w','parent_level_bounds',
+        'parent_level_contains_zero','single_radius_separation_threshold','total_assertions')},indent=2))
+
+if __name__=='__main__': main()
