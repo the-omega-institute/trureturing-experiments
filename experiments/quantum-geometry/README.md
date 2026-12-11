@@ -764,6 +764,13 @@ The replay builds rational Grams for $q=0,1/2,1,3/2,2$. It checks all 225 spanni
 
 For a real product-flat PSD Gram with an exact eigenvalue-five anchor, the leading five raw eigenvalues determine the attained Frobenius distance to the full maximizer orbit. At four-form amplitude $q=0$, the nearest matrices form a $4$-sphere, with raw squared distance $24$ and trace-one squared distance $24/625$. [Proof and standard-library rational replay](flat-product-anchored-distance.md)
 
+### Sharp distance bound from the leading eigenvalue
+
+For a real product-flat positive semidefinite five-by-five Gram $R$, the Frobenius distance $d$ to the purity-maximizing product rotation orbit is attained. In raw trace-25 units,
+$d^2\ge(125/44)(5-\lambda_1(R))^2$, with strict inequality when $\lambda_1(R)<5$.
+An explicit rational positive definite sequence has a unique nearest maximizer and approaches the coefficient $125/44$.
+[Proof and exact replay](flat-product-maximizer-distance.md)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
