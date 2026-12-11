@@ -7,6 +7,10 @@ A hard budget counts all measured copies. The aim is worst-state
 PPT/NPT error strictly below \(1/20\).
 [State, calibrated law and fixed experiments](flat-product-phase-confidence.md)
 
+The conditional score-TV refinement gives the exact 279-copy minimum on
+the restricted band from 52.793959796132 to 52.8 ppm.
+[Conditional score-TV certificate](flat-product-phase-score-tv.md)
+
 The minimum is exactly 312 on either of the two triangle menus.
 With all 25 settings available, the minimum is **279**. The full
 labelled experiment has worst-state error above \(1/20\) at 278 copies.
