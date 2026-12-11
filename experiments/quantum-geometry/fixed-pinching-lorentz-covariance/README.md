@@ -64,3 +64,7 @@ For the fixed-channel inference, prepare the spin independently of the spectator
 2\delta_{\rm first}+2\frac{1+\beta}{1-\beta}\delta_{\rm last}
 \]
 to the error radius of the order difference before dividing by \(\beta\). At \(\beta=4/5\) this contribution is \(2\delta_{\rm first}+18\delta_{\rm last}\).
+
+## Ordered quaternion filters on the closed Bloch ball
+
+For two successive spin filters in the fixed Pauli chart, the right filter acts first. An exact noncentral input gives normalized \(Z\) readouts \(3/31\) and \(3/35\) in the two orders. A rank-one boundary input has first trace \(9/20\) and ordered product trace zero. [Premises, calculation, and exact replay](ordered-quaternion-bloch.md)
