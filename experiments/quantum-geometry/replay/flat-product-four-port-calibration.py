@@ -1134,18 +1134,7 @@ def check_sharpened_traded_width():
     print("PASS exact sufficient width 1/12432 for strict raw PPT purity below 49.")
 
 
-def check_shifted_traded_dual():
-    shift = Q(47, 200)
-    slope = Q(206, 25)
-    k = Q(247, 450) - Q(71, 50)*shift + Q(29, 25)*shift**2
-    a = Q(1, 6) - shift/2 + Q(3, 4)*shift**2
-    b = Q(11, 36) - Q(3, 4)*shift**2
-    c = Q(1, 9) + shift**2/4
-    cap = Q(2401, 8256)
-    allowance = slope - 9*shift
-    assert allowance > 0 and allowance**2 == 129*cap
-    assert slope < Q(824633, 100000)
-
+def traded_dual_cover(k, a, b, c, cap):
     g_decay, d_decay = a - c/10, b - Q(3, 5)*c
     assert min(g_decay, d_decay, c) > 0
 
@@ -1192,6 +1181,21 @@ def check_shifted_traded_dual():
                 boxes.extend(((g_lo, g_hi, d_lo, mid, depth + 1),
                               (g_lo, g_hi, mid, d_hi, depth + 1)))
 
+    return leaves, max_depth, max_bound
+
+
+def check_shifted_traded_dual():
+    shift = Q(47, 200)
+    slope = Q(206, 25)
+    k = Q(247, 450) - Q(71, 50)*shift + Q(29, 25)*shift**2
+    a = Q(1, 6) - shift/2 + Q(3, 4)*shift**2
+    b = Q(11, 36) - Q(3, 4)*shift**2
+    c = Q(1, 9) + shift**2/4
+    cap = Q(2401, 8256)
+    allowance = slope - 9*shift
+    assert allowance > 0 and allowance**2 == 129*cap
+    assert slope < Q(824633, 100000)
+    leaves, max_depth, max_bound = traded_dual_cover(k, a, b, c, cap)
     assert (leaves, max_depth) == (2090, 20)
     assert cap - max_bound == Q(2944163971066786348717, 241875000000000000000000000000) > 0
     print(f"PASS shifted odd dual at shift {shift}, slope {slope}, and residual cap {cap} "
@@ -1219,6 +1223,70 @@ def check_shifted_traded_width():
 
     assert Q(1, 12432) < Q(1, 12431) < Q(5, 62152) < Q(1, 12430)
     print("PASS exact sufficient width 5/62152 for strict raw PPT purity below 49.")
+
+
+def check_weighted_shifted_traded_dual():
+    shift = Q(1, 4)
+    theta = Q(3, 10)
+    slope = Q(82303, 10000)
+    energy = (1-theta)*129 + theta*123
+    eigenvalues = (Q(1), Q(3, 2), Q(9, 4), Q(4), Q(6))
+    weights = tuple((1-shift*f)**2 / ((1-theta)*f + theta) for f in eigenvalues)
+    assert energy == Q(636, 5)
+    assert weights == (Q(9, 16), Q(125, 432), Q(49, 480), 0, Q(1, 18))
+
+    def residual(g, d, q):
+        # These five squared components come from the inverse frame of P_0.
+        u, h = (1-g)/2, Q(2, 5)+d
+        components = (
+            (1+u)/2 - h + q,
+            (6*h-2*u)/5 - 2*q,
+            q - Q(1, 25) - d/5,
+            (2*u-h)/5,
+            d/5,
+        )
+        return sum(weight*component for weight, component in zip(weights, components, strict=True))
+
+    k = residual(Q(0), Q(0), Q(0))
+    a = k - residual(Q(1), Q(0), Q(0))
+    b = k - residual(Q(0), Q(1), Q(0))
+    c = residual(Q(0), Q(0), Q(1)) - k
+    assert (k, a, b, c) == (Q(59143, 216000), Q(143, 1728), Q(539, 2400), Q(371, 4320))
+
+    allowance = slope - 9*shift
+    assert allowance > 0 and slope < Q(206, 25)
+    cap = allowance**2 / energy
+    assert cap == Q(3576398809, 12720000000)
+    leaves, max_depth, max_bound = traded_dual_cover(k, a, b, c, cap)
+    assert (leaves, max_depth) == (2213, 22)
+    slack = cap - max_bound
+    assert slack == Q(44780950292935915577, 9158400000000000000000000000) > 0
+    print(f"PASS weighted shifted odd dual at shift {shift}, theta {theta}, slope {slope}, "
+          f"and residual cap {cap} on {leaves} closed boxes (maximum depth {max_depth}) "
+          f"and the outer region. Exact slack {slack}.")
+    return slope
+
+
+def check_weighted_shifted_traded_width():
+    slope = check_weighted_shifted_traded_dual()
+    grid = 10**12
+    for width, seed_lower, feedback_lower in (
+        (Q(2, 24857), 6272202, 1396388936156),
+        (Q(3, 37285), -46378, 1396365897218),
+    ):
+        _, _, _, _, seed, feedback, _ = discounted_traded_width_endpoint(
+            1/width, sharpen_tangent=True, odd_slope=slope
+        )
+        assert Q(seed_lower, grid) < seed < Q(seed_lower + 1, grid)
+        assert Q(feedback_lower, grid) < feedback < Q(feedback_lower + 1, grid)
+        assert feedback > 1
+        print(f"Weighted shifted dual at {width}: "
+              f"seed ({seed_lower},{seed_lower + 1})/10^12, "
+              f"feedback ({feedback_lower},{feedback_lower + 1})/10^12.")
+
+    assert Q(2, 24857) - Q(5, 62152) == Q(19, 1544912264) > 0
+    assert Q(2, 24857) < Q(3, 37285)
+    print("PASS exact sufficient width 2/24857 for strict raw PPT purity below 49.")
 
 
 def traded_triangle(data, expected_denominator):
@@ -1457,3 +1525,4 @@ if __name__ == "__main__":
     anchor, anchor_width = check_refined_traded_upper(traded, previous_square)
     check_tighter_traded_upper(traded, anchor, anchor_width)
     check_shifted_traded_width()
+    check_weighted_shifted_traded_width()
