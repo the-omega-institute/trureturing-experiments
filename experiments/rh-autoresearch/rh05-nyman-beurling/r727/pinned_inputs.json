@@ -1,0 +1,71 @@
+{
+  "repository": "the-omega-institute/trureturing",
+  "fixed_read_only_base": "f39623bb72f870a263fc49d7eef44076cdcc4211",
+  "inspected_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "inspected_sources_match_fixed_input": true,
+  "python_version": "3.12.13",
+  "python_flint_version": "0.8.0",
+  "reasoning": {
+    "status": "COMPLETE",
+    "reason_code": "COMPLETE",
+    "pool": "chrono-chatgpt-pro-pool",
+    "carrier_exit": 0,
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "attempts": 1,
+    "reconnects": 0
+  },
+  "oracle_role": "reasoning_only_not_numerical_verification",
+  "oracle_rejected_claims": {
+    "combined_Abel_display_omits_n0_on_2C2": "Correct coefficient before t^3/2 is 2*C2*n0+mu*(L-K)*n0+2*abs(a)*C3/3",
+    "earlier_endpoint_ratio_categorically_invalid": "Earlier T_H ratio is a weaker valid majorant when less than one; actual geometric formula uses strict-next s_H"
+  },
+  "proposed_literature_used_as_premise": false,
+  "verification_commands": [
+    {
+      "command": "/opt/homebrew/opt/python@3.12/libexec/bin/python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r727/signed_r593_tail.py",
+      "exit_code": 0
+    },
+    {
+      "command": "/opt/homebrew/opt/python@3.12/libexec/bin/python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r727/review/cutoff_review.py",
+      "exit_code": 0
+    },
+    {
+      "command": "/opt/homebrew/opt/python@3.12/libexec/bin/python3 -B experiments/rh-autoresearch/rh05-nyman-beurling/r727/review/compare_cutoff.py",
+      "exit_code": 0
+    }
+  ],
+  "supporting_assertions": {
+    "producer": 277,
+    "independent_reviewer": 1179,
+    "comparison": 167,
+    "total_overlapping": 1623
+  },
+  "independence": "independent implementations, same Codex model family, Arb and inherited suppliers",
+  "bounded_final_result_audit": "accept",
+  "fresh_Lean_compilation": false,
+  "physical_realization_verified": false,
+  "new_verified_route_milestone": false,
+  "formalization_allocation_supplied": false,
+  "current_Nyman_title_PR_query": [
+    {
+      "number": 43478,
+      "observed_source_scope": "shifted-Xi shrinking-cap curvature; different consumer"
+    }
+  ],
+  "planned_next_current_R611_endpoint": -28597,
+  "planned_next_R611_head": [
+    -28596,
+    -28565
+  ],
+  "planned_next_R611_first_remaining": -28564,
+  "planned_next_anchor": "13/20"
+}
