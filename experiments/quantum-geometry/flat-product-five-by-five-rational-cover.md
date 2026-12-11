@@ -3,7 +3,7 @@
 Let \(C\) be real symmetric PSD on \(\mathbb R^5\otimes\mathbb R^5\) with
 \((x\otimes y)^TC(x\otimes y)\le\|x\|^2\|y\|^2\) for all real \(x,y\).
 The sum \(p_5(C)\) of its five largest eigenvalues with multiplicity has
-attained maximum \(19\le M<59414/3125=19.01248\) over arbitrary original Gram rank. The feasible set is closed
+attained maximum \(19\le M<1901/100=19.01\) over arbitrary original Gram rank. The feasible set is closed
 and bounded because \(0\le C_{ii}\le1\) and \(|C_{ij}|^2\le C_{ii}C_{jj}\).
 The leading sum is continuous and therefore attains its maximum.
 A positive cap \(B\) scales both bounds by \(B\), and a zero cap forces \(C=0\).
@@ -1196,6 +1196,140 @@ The last cover excludes the entire region \(\eta\ge39/3125\),
 including equality. Compactness and continuity give \(M<59414/3125\)
 and the signed-octonion witness gives \(M\ge19\). Whether \(M=19\)
 remains open.
+
+## Linear stability and closed skew-loss cover at 19.01
+
+Use the [linear stability theorem](flat-product-five-by-five-linear-stability.md)
+from #2882, merge `3a007bd901ac44049fc9928de150a9b30940fa80`.
+For \(0\le d\le1/100\), \(\lambda_4\ge4-d\) implies
+\(\lambda_5\le2+58d\). In the super-19 branch, \(x=\lambda_5-3\ge m>0\),
+so \(d=1/100\) gives \(\lambda_4<399/100\). Since the first three
+eigenvalues are at most \(4-e\), the necessary condition becomes
+\[
+x>\eta+3e+1/100,\qquad m\le x\le\min(s-\Delta,2t-r).
+\]
+For a closed box put \(q_{\rm hi}=\min(t_{\rm hi},2t_{\rm hi}-r_{\rm lo})\).
+The direct cut checks that the maximum of
+\(\min(s-\Delta_{\rm lo},q_{\rm hi})-3s^2\) on the closed \(s\) interval
+is at most \(\eta_*+1/100\). The endpoints, kink, and vertex \(s=1/6\)
+suffice. Use \(\Delta_{\rm lo}=0\) for the outer cut.
+
+For a unit slice of energy at most \(3+H_{\max}\), the squared projection
+onto the leading four coefficient directions is at most
+\[
+\frac{H_{\max}-x}{1+\eta+3e-2x}.
+\]
+Indeed the bottom eigenvalue is \(3+x\) and
+\(\lambda_4\ge19+\eta-3(4-e)-(3+x)\).
+The denominator is positive since \(x\le s<1/4\).
+At \(x\le H_{\max}\le1/2\), the quotient decreases as \(\eta,e,x\)
+increase, with \(x\)-derivative numerator \(2H_{\max}-1-\eta-3e\).
+Use \(\eta_*,e_{\rm lo}=\lfloor Ns_{\rm lo}^2\rfloor/N\), and
+\(L_*=\max(\eta_*+4e_{\rm lo},\eta_*+3e_{\rm lo}+1/100)\).
+The two energy caps \(q_{\rm hi}\) and \(s_{\rm hi}-\Delta_{\rm lo}\)
+give upper projection bounds for the collision slice and \(W\).
+Retain the earlier upper bound on the collision projection as well.
+In paired Gram transport, the collision energy is at least \(3+x\),
+so the lower bound \(1+m-2t_{\rm hi}\) for its third squared singular
+value may use \(L_*\) in place of \(m\).
+
+### Joint diagonal and skew loss
+
+Keep the leading SVD frame, the maximizing edge \((i,0)\), and its
+weighted completion. Write \(W=H+K\), let \(\kappa\) be the repeated
+singular value of \(K\), and put \(\xi=2(1-\kappa^2)\), \(S=s-e\).
+Then \(\|H\|_{\rm F}^2=1+s-\Delta+\xi\).
+All positive corrections meet index \(0\), and their directed mass
+is at most \(2(1-M_{00})\). The completion bound and
+\(F_0\le S\) therefore give
+\[
+ \Delta\ge\xi+S-F_0(1-M_{00})\ge\xi+S H_{00}^2 ,
+\]
+using \(H_{00}^2=d_0 L_{00}^2\le M_{00}\).
+In particular \(\xi\le\Delta\). Also, for \(\rho=s-\Delta+\xi\),
+\[
+ \rho-e\le F_0=\sqrt{h_0+b_0^2}-b_0-h_0
+     \le\sqrt{e+b_0^2}-b_0-e.
+\]
+The last inequality uses \(h_0\le e<1/16\) and \(b_0\le1/8\), on
+which the expression increases in \(h_0\). Since \(\rho\ge x>0\),
+squaring gives \(b_0\le(e-\rho^2)/(2\rho)\).
+
+Cover \(\xi/\Delta\) by the two closed bins \([0,1/2]\) and \([1/2,1]\).
+At \(\Delta=0\), use \(\xi=0\) in both. In a bin \([\alpha,\beta]\)
+put \(B=(1-\alpha)\Delta\), \(U_*=\beta\Delta\). Then
+\[
+ D=B/S\ge H_{00}^2,\quad
+ b_{\max}=\min\!\left(1/8,B+\frac{B^2}{2(s-B)}\right)\ge b_0,\quad
+ E=1+s-B\le\|H\|_{\rm F}^2.
+\]
+Here \(\rho\ge s-B\ge x\). Use \(R=e+8b_{\max}^2/7\) and \(J=\sqrt R\)
+for the retained corner. Its trace identity in the same frame gives
+\(\tau=\sqrt{8b_{\max}^2D/7}/(4-R)\) and the common norm bound
+\(j\le\min(J,\tau+J\sqrt{3+R}/2)\).
+
+### Fourth singular value and exact replay
+
+When \(E>D+R\), compression to the symmetric border plane and
+interlacing give both signed eigenvalue magnitudes of \(H\) at least
+\[
+ \mu=\frac{\sqrt{2E-(\sqrt D+J)^2}-\sqrt D-J}{2}
+\]
+where the radical is defined and \(\mu>0\). The squared border norm
+is at least \((E-D-R)/2\). Substituting the two upper diagonal
+magnitudes in the two-by-two signed eigenvalue estimates gives the
+displayed formula.
+
+The average of \(W^TW\) and \(WW^T\) bounds \(H^2-K^2\) by \(I\).
+Thus the squared Frobenius norm of \(H\) on the skew support is
+at most \(\xi\le U_*\). The skew block determinant and the
+complement Schur estimate above apply with \(U_*\) replacing \(\Delta\)
+and give \(k=1-U_*\) and \(h=2\sqrt{\mu^2-U_*}-\mu\) under \(\mu^2>2U_*\).
+For the rotated compression write the skew-support symmetric block
+as \(\gamma I+B_S\) with \(B_S\) traceless. With \(z=\sqrt2|\gamma|\),
+the cross block before rotation has squared Frobenius norm at most
+\(U_*-z^2\). The column norm calculation for the rotated block \(G\) gives
+\[
+4\|G\|_{\rm op}^2\le 2(U_*-z^2)(1+z/\sqrt{2-U_*})
+ \le 2U_*+\frac{U_*^2}{2(2-U_*)}.
+\]
+The first inequality uses \(\kappa^2\ge1-U_*/2\), and the second drops
+the negative cubic term and completes a square. The least eigenvalue
+of the resulting two-by-two lower quadratic form yields
+\[
+ \sigma_4(W)\ge\frac{k+h-\sqrt{(k-h)^2+2U_*+U_*^2/[2(2-U_*)]}}2
+\]
+when the right side is positive.
+
+Use the same integer grid and the same closed outer, \(\Delta\), and
+\(b\) subdivisions as at 19.01248. In each bin round \(B,U_*,D,R,J,\tau\)
+and the common norm cap up. Use \(\max(L_*,s_{\rm lo}-B_{\rm hi})\)
+as the lower denominator factor for the \(b_{\max}\) cap. Round
+\(S,E,\mu,h\) and the fourth-value bound down. The expression for
+\(\mu\) decreases in \(\sqrt D+J\) and increases in \(E\).
+On the guarded domain, \(h\) increases in \(\mu\) and decreases in
+\(U_*\). The least eigenvalue increases with both diagonal entries
+and decreases with the coupling cap. Round the coupling cap and its
+radical up. A failed guard leaves the bin unresolved.
+
+Apply the direct stability cut before the earlier inner rules.
+For an unresolved \(\Delta\) cell of width at most \(1/512\) with
+\(t_{\rm lo}>0\), both skew-loss bins must pass a strict fourth-value
+angle cut or a complete closed \(b\) cover using the existing
+cross-frame and orthogonal transport tests. A surviving bin forces
+further subdivision. The inner mask labels the direct stability cut
+with rule 0 and the two-bin cut with rule 7.
+
+~~~sh
+python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --stability --reverse --bits 24 --limit 100000
+~~~
+
+At \(\eta_*=1/100\), the grid threshold is 8,388,608,000.
+The replay excludes all 27,138 leaves after 27,137 outer splits.
+It covers equality at the threshold and gives \(M<1901/100\).
+At product cap \(1/25\), the resulting strict bound is \(1901/2500\).
+The analytic inequalities are classical, with an exact integer check
+of the finite cover.
 
 ## Earlier exact covers
 
