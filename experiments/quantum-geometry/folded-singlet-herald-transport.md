@@ -2081,6 +2081,75 @@ python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" \
   "$scratch/support-prefix-recomputed.out" "$scratch/dispatch-risk.tsv"
 ~~~
 
+##### Cap 1293 with the first five R137 continuations free
+
+Keep the registered model and the padded R137 dispatch decisions
+after first-record slots 5–8, in zero-based nine-symbol order. These
+slots are other-spin returns and nonjoint erasures, each split by
+basis. Allow arbitrary deterministic continuations after slots 0–4,
+including earlier stops represented by ignored legal records. At
+charged size at most \(1/100\), the charged miss is at least
+\[
+ \frac{96769475784656417383966737865796219431349}
+      {9676271986856694042345112500000000000000000}
+ \approx 0.01000069819410808765 .
+\]
+Thus any deterministic repair meeting both caps must change at least
+one of the four fixed continuations. Unrestricted deterministic
+cap-1293 feasibility remains open.
+
+Let \(A,B\) be the good-port worst size and miss, with continuation
+risks \(A_j,B_j\). For each hypothesis and each attained root row,
+choose near-worst continuation laws independently after every
+compatible full raw first record. The rectangular conditional
+constraints allow this pasting and each next instrument is chosen
+before the fresh fair basis draw. Taking the supremum gives the
+root row inequalities. Average the null inequalities for
+\(n=(61N_1+99N_5)/160\), use \(s=S_0\) for signal, and set
+\(v=51/50\). Here \(N_i,S_i\) index the attained banks from zero.
+Then \(vA+B\ge\sum_j(v n_j A_j+s_j B_j)\).
+
+Each free continuation has at most 1292 paid attempts. The same
+conditional model holds after each compatible full raw first
+record, so the unprojected support applies with the same
+deterministic decision rule under both hypotheses. For
+\(x_k=(1023/1000)(1001/1000)^k\), the directed cell \(c(1292,k)\)
+gives \(x_k A_j+B_j\ge c(1292,k)/(2^{48}-1)\).
+For slots 0–4 the indices \((-350,498,-13,13,13)\) satisfy
+\(x_k\le v n_j/s_j\) exactly. The free contribution is therefore at
+least \(\sum_{j=0}^4 s_j c(1292,k_j)/(2^{48}-1)\). For slots 5–8,
+apply attained \(N_1,S_0\) to the directed lower size and miss
+columns of the ordered second-record R137 tails, respectively.
+The replay adds these weighted lower bounds to the free contribution.
+
+Write \(C(r)=a+(1-a)r\) and \(t=(1/100-a)/(1-a)\).
+The lower bound on \(vA+B\) exceeds \((1+v)t\) by
+\[
+ \delta=\frac{614174189952450955964805981474493759}
+              {879609302220796875000000000000000000000000}.
+\]
+With \(A\le t\), this gives \(B\ge t+\delta\). The attained
+equal-failure no-call transfer applies the charge once at the root
+and gives \(C(B)\ge 1/100+(1-a)\delta\).
+
+After regenerating the R137 dispatch certificate above, reuse the
+registered [native support grid](replay/folded-singlet-cap1293-seven-feasible-grid/support-output.cpp).
+With its two-record terminal seed, 1290 unprojected updates reach
+horizon 1292. Supply the capture as the final checker argument.
+The checker pins the R137 certificate and the complete horizon-1292
+support row, then verifies the inequalities with exact fractions.
+
+~~~sh
+grid="$replay/folded-singlet-cap1293-seven-feasible-grid"
+c++ -std=c++17 -O3 "$grid/support-output.cpp" -o "$scratch/repair-support"
+"$scratch/repair-support" 1290 0 2 "$grid/support.in" \
+  <"$grid/certificate.in" >"$scratch/repair-support.tsv"
+python3 -IB "$replay/folded-singlet-charged-nine-symbol-tolerance.py" \
+  "$scratch/depth2-witness.tsv" "$scratch/frontier3.tsv" "$scratch/root-input.tsv" \
+  "$scratch/support-prefix-recomputed.out" "$scratch/dispatch-risk.tsv" \
+  "$scratch/repair-support.tsv"
+~~~
+
 #### R109 attains deterministic cap 1296
 
 Use the R108 six-bin core and offset selector for 1292 paid attempts,
