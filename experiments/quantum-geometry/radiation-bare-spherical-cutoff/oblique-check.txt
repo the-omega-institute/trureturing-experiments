@@ -1,0 +1,6 @@
+PASS exact signed oblique sums by sector, raw factor and fixed-slice box
+PASS exact angular coefficients, uniform error powers and degenerating control
+PASS weak charge: matched 5 pi^2/16; weighted baseline 4/9 + 5 pi/81
+PASS weak charge: fixed-s affine profile and iterated constants 1/4, 1/4 + pi/18
+PASS fixed charge: matched pi^2/4; weighted 21 pi/1250 versus 21 pi/2116
+PASS fixed charge: profile powers 2/25 and 1/23; endpoints 14/529 and 56/625
