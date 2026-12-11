@@ -1,0 +1,12 @@
+{
+  "comparison_checks": 76,
+  "producer_checks": 2092,
+  "reviewer_checks": 57090,
+  "total_overlapping_supporting_checks": 59258,
+  "producer_result_sha256": "7b024c599f8a8ce07dac062f518d3bd90e00761b404e6f9b073a4943526e0ce4",
+  "sealed_review_result_sha256": "f775f13b7c52b42d5e1dbcc3859243bbb099dadce7ef76f929fbd6dd4991ee5f",
+  "comparison_program_sha256": "35469dda363b6c325c173e5df4c4e02e7d6450b30a63e8dc7db985a288eba8b7",
+  "conclusion": "matching conditional negative anchor and whole left-W screen at17/20",
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
