@@ -182,25 +182,23 @@ def verify_chern_arithmetic():
 
 def verify_endpoint():
     half = Q(1, 2)
-    lower, upper = Q(373, 25), 15
-    deficit_bound = Q(223, 200)
-    discriminant = upper**2 - 4 * deficit_bound
-    check(discriminant == Q(11027, 50) and 0 < 2 * lower - upper, "positive square-root branch")
-    check((2 * lower - upper)**2 < discriminant < upper**2, "lower < upper endpoint < 15")
-    mean_bound = deficit_bound / 75
-    check(2 < lower / N - 2 * mean_bound and Q(upper, N) + 2 * mean_bound < 4,
-          "integer rank halfway between adjacent ranks")
-    half_defect = half * (1 - half)
-    marginal_bound = Q(2, 5) * deficit_bound - 30 * ATOM_WEIGHT * half_defect
-    check(marginal_bound == Q(73, 500), "permuted marginal bound")
-    trace_distance = Q(171, 500)
-    check(Q(4, 5) * marginal_bound < trace_distance**2, "trace deviation")
-    other_defect = deficit_bound / 3 - half_defect
-    rounding_distance = Q(71, 500)
-    check(2 * other_defect < half and other_defect < rounding_distance * (1 - rounding_distance),
-          "concentrated rounding")
-    check(trace_distance + rounding_distance == lower / N - Q(5, 2),
-          "strict separation from half-integer trace")
+    endpoint_ratio_squared = Q(3, 148)
+    check(endpoint_ratio_squared < Q(1, 7)**2, "critical deficit below one eighth")
+    top_deficit = Q(1, 8)
+    minimum_threshold = Q(25, 74) * (1 - top_deficit)
+    maximum_threshold = Q(25, 74)
+    check(Q(1, 4) < minimum_threshold <= maximum_threshold < half, "threshold range")
+    check(top_deficit / minimum_threshold < half, "common rank equals three")
+    mean_coefficient = Q(50, 3)
+    gathered_coefficient = 2 + Q(24, 25)
+    check(gathered_coefficient == Q(74, 25), "completed-square coefficient")
+    check(1 / gathered_coefficient / mean_coefficient == endpoint_ratio_squared,
+          "optimized threshold")
+    marginal_penalty = Q(5, 6) / Q(4, 5)
+    check(marginal_penalty == Q(25, 24) and 1 / marginal_penalty == Q(24, 25),
+          "coefficient-marginal penalty")
+    check(Q(74, 25) - Q(24, 25) == 2, "crossing trace at equality")
+    check((1 - LATITUDE) / LATITUDE == 5, "minor polynomial circle")
 
 
 def verify_worked_moments(modes, spectrum, marginal, expected_defect):
