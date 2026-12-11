@@ -1887,14 +1887,19 @@ def check_feedback_traded_trace_width(mask, old_slope, ray_upper_squared):
     assert joint_rectangle_wing_trace(joint_goal, slope, 256, Q(7, 3), True)
     assert not joint_rectangle_wing_trace(joint_goal, slope, 256, Q(7, 3), False)
     print(f"PASS m_* > {joint_goal} by the joint rectangle and wing second moment.")
+    stronger_goal = Q(1, 10529)
+    assert stronger_goal - joint_goal == Q(26, 111133595) > 0
+    assert stronger_goal**2 < ray_upper_squared
+    check_stronger_joint_traded_trace(stronger_goal, slope)
+    print(f"PASS m_* > {stronger_goal} by the parity and Schur-complement reserves.")
+    print("Normalized POVM half-widths excluded", stronger_goal/16, stronger_goal/32)
 
 
+def lower_root(value):
+    return upper_root(value) - Q(1, 10**12)
 
-def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
-    # The same outward 10^-12 grid as the inherited trace checks.
-    def round_down(value):
-        return upper_root(value)-Q(1, 10**12)
 
+def joint_rectangle_wing_bounds(width, slope):
     M = 25*width
     F,E = 123*M*M,129*M*M
     z = (1+slope*M)**2
@@ -1904,23 +1909,35 @@ def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
     g,h = 1+theta,1-b*b/(16*z)
     assert 0<h<d<1 and 1-6*d+5*h>0
     w = upper_root(2*(d-h)/g)
-    r = round_down(1-d)
+    r = lower_root(1-d)
     k0 = r-w
-    beta = round_down(1-6*d+5*h)
-    pi = round_down((1-d)*(1-6*d+5*h))
-    assert k0>w>0 and min(beta,pi)>0 and max(3,weight+1)*w<(r+beta)/2
+    beta = lower_root(1-6*d+5*h)
+    assert k0>w>0 and beta>0 and 3*w<(r+beta)/2
     kprime = 5/(4*beta)-1/(g*w)
-    psiprime = (4+6*d)/(2*pi)+4*k0*kprime
     gain = k0*(k0-w)/(w*(k0+w))
-    assert kprime<0 and psiprime<0 and gain>1
-    print("PASS rectangle and wing guards; d",traded_interval(d),"h",traded_interval(h),"leakage coefficient",traded_interval(gain))
+    assert kprime<0 and gain>1
+    return E, z, d, h, g, w, r, beta, kprime, gain
 
+
+def joint_rectangle_wing_frame(E, weight):
     n = 4*weight+2
     squared_frob = 4*weight**2+2
     squared_marginals = ((2*weight+2)**2+3*(2*weight)**2+2-2*n*n/5)
     frame_cap = squared_frob-n*n/25-Q(3,20)*squared_marginals
     assert weight >= 1 and frame_cap > 0
     T = n+upper_root(frame_cap*E)
+    return n, squared_frob, T
+
+
+def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
+    E, z, d, h, g, w, r, beta, kprime, gain = joint_rectangle_wing_bounds(width, slope)
+    k0 = r-w
+    pi = lower_root((1-d)*(1-6*d+5*h))
+    assert pi>0 and (weight+1)*w<(r+beta)/2
+    assert (4+6*d)/(2*pi)+4*k0*kprime<0
+    print("PASS rectangle and wing guards; d",traded_interval(d),"h",traded_interval(h),"leakage coefficient",traded_interval(gain))
+
+    n, squared_frob, T = joint_rectangle_wing_frame(E, weight)
     min_margin = None
     cut_by_trace = cut_by_norm = unresolved = 0
     min_slack = None
@@ -1930,9 +1947,9 @@ def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
     for j in range(cells):
         left = h+(d-h)*Q(j,cells)
         right = h+(d-h)*Q(j+1,cells)
-        wing_sum = (round_down(1-right)+round_down(1-6*d+5*right))/2
+        wing_sum = (lower_root(1-right)+lower_root(1-6*d+5*right))/2
         k_local = max(k0, wing_sum-upper_root(2*(right-h)/g))
-        product_bound = round_down((1-right)*(1-6*d+5*right))
+        product_bound = lower_root((1-right)*(1-6*d+5*right))
         L_lo = z*(4*weight*(1-right)+4*weight*(right-h)/g+product_bound+2*k_local*k_local)
         lower_bounds.append(L_lo)
         LR_hi = 4*z*(1-left)+4*z*(left-h)/g
@@ -1978,6 +1995,108 @@ def joint_rectangle_wing_trace(width, slope, cells, weight, use_slack):
     if max_unresolved is not None:
         print("largest unresolved margin",traded_interval(max_unresolved))
     return not unresolved
+
+
+def check_stronger_joint_traded_trace(width, slope):
+    weight = Q(13, 5)
+    E, z, d, h, g, w, r, _, _, gain = joint_rectangle_wing_bounds(width, slope)
+    k0 = r - w
+    n, squared_frob, T = joint_rectangle_wing_frame(E, weight)
+    print(f"Endpoint {width} rectangle weight {weight} with parity and refined deficit reserves")
+    print("PASS rectangle and wing guards; h", traded_interval(h), "d", traded_interval(d),
+          "leakage coefficient", traded_interval(gain))
+
+    def cell_cut(left, right, v_lo, v_hi):
+        # The relative leakage coordinate v means w = v * sqrt(2 * (delta - h) / g).
+        W2_lo, W2_hi = 2*(left-h)/g, 2*(right-h)/g
+        w_hi = v_hi*upper_root(W2_hi)
+        A_lo = (lower_root(1-left) + lower_root(1-6*d+5*left))/2
+        p_lo = lower_root((1-left)*(1-6*d+5*left))
+        k_lo = max(k0, A_lo-w_hi)
+        LR_hi = 4*z*(1-left) + 2*z*v_hi**2*W2_lo
+        LT_lo = z*(p_lo + 2*k_lo**2)
+        assert 0 < LR_hi <= 4*z and A_lo > w_hi and p_lo > 0
+        wing_deficit_hi = 2*z - LT_lo
+        if wing_deficit_hi < 0:
+            return "wing trace", None, False
+
+        # Minimize the joint trace quadratic over the cell's leakage range.
+        if (weight+1)*w_hi <= A_lo:
+            L_lo = z*(4*weight*(1-right) + 2*weight*v_hi**2*W2_lo) + LT_lo
+        else:
+            w_minimizer = A_lo/(weight+1)
+            L_lo = z*(4*weight*(1-right) + p_lo
+                      + 2*weight*w_minimizer**2 + 2*(A_lo-w_minimizer)**2)
+        if L_lo <= T or z >= 2*(n+L_lo)/25:
+            return None, None, False
+
+        full_norm_cap = (squared_frob + 8*weight**2*z*(1-left)
+                         + z*(L_lo + weight*(weight-1)*LR_hi) - (n+L_lo)**2/25)
+        # Bob transpose exchanges the rectangle-interior and cross-wing blocks.
+        parity = 2*z**2*(weight-1)**2*(1-right)*v_lo**2*W2_lo
+        rectangle_coeff = z*weight**2*(1-right)
+        # The Schur complement bounds the mixed block square by z*right times the wing deficit.
+        old_wing_coeff = z*k_lo**2
+        wing_coeff = max(old_wing_coeff, z - wing_deficit_hi - 2*weight*z*right)
+        assert 0 < wing_coeff and weight*wing_coeff <= rectangle_coeff
+
+        lhs = L_lo + (L_lo-T)**2/T - n
+        assert lhs > 0
+        U = n*z
+        for _ in range(12):
+            if L_lo > U:
+                return "trace iteration", None, False
+            q = 2*weight*(1+z*(1-right)) - (n+U)/5
+            assert q > 0
+            a1, a2 = q+2, q+2*z*k_lo**2
+            marginal_floor = a1**2+a2**2+(a1+a2)**2/3+Q(10, 3)*q**2
+            y_min = max(0, 2*z-U+weight*LR_hi)
+            deficit = rectangle_coeff*(4*z-LR_hi) + wing_coeff*y_min
+            norm = full_norm_cap - deficit - parity - Q(3, 20)*marginal_floor
+            if lhs**2 > E*norm:
+                margin = lhs - upper_root(max(0, E*norm))
+                return "moment", margin, wing_coeff > old_wing_coeff and y_min > 0
+            response = upper_root(E*norm)
+            discriminant = 4*T*(n+response) - 3*T**2
+            assert discriminant > 0
+            U = min(U, (T+upper_root(discriminant))/2)
+        if L_lo > U:
+            return "trace iteration", None, False
+        return None, None, False
+
+    todo = [(h, d, Q(0), Q(1), 0)]
+    cuts = Counter()
+    covered_area = Q(0)
+    min_margin = None
+    max_depth = splits = refined_cuts = 0
+    while todo:
+        left, right, v_lo, v_hi, depth = todo.pop()
+        assert h <= left < right <= d and 0 <= v_lo < v_hi <= 1
+        max_depth = max(max_depth, depth)
+        reason, margin, refined = cell_cut(left, right, v_lo, v_hi)
+        if reason is not None:
+            cuts[reason] += 1
+            refined_cuts += refined
+            covered_area += (right-left)*(v_hi-v_lo)
+            if margin is not None:
+                min_margin = margin if min_margin is None else min(min_margin, margin)
+            continue
+        assert depth < 30, ("unresolved rectangle-wing cell", left, right, v_lo, v_hi)
+        splits += 1
+        if depth % 2 == 0:
+            mid = (left+right)/2
+            todo.extend(((left, mid, v_lo, v_hi, depth+1), (mid, right, v_lo, v_hi, depth+1)))
+        else:
+            mid = (v_lo+v_hi)/2
+            todo.extend(((left, right, v_lo, mid, depth+1), (left, right, mid, v_hi, depth+1)))
+
+    assert sum(cuts.values()) == splits+1 and covered_area == d-h
+    assert min_margin is not None and min_margin > 0
+    print(f"PASS closed cover with {sum(cuts.values())} leaves at depth {max_depth}, "
+          f'{cuts["wing trace"]} wing trace cuts, {cuts["trace iteration"]} trace iteration cuts, '
+          f'{cuts["moment"]} moment cuts and 0 unresolved cells.')
+    print("Refined deficit used in", refined_cuts, "strict moment cuts")
+    print("Smallest positive moment margin", traded_interval(min_margin))
 
 
 if __name__ == "__main__":

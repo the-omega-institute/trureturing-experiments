@@ -1844,6 +1844,100 @@ function attains its minimum. Exclusion of the closed width box implies
 width linearly, and scales purity excess quadratically. It identifies
 the minimum at exact purity with the minimum at or above target purity.
 
+### Parity and Schur reserves for the joint moment
+
+For this same fixed mask and real PPT model, the minimum width satisfies \(m_*>1/10529\). The corresponding normalized POVM half-widths are \(1/168464\) and \(1/336928\).
+
+Suppose the closed width box at \(1/10529\) contains such a state. Write \(25\rho=I+V+X\) with \(V\) centered and even and \(X\) odd under \(\Gamma\). Set \(M=25/10529\), \(F=123M^2\), \(E=129M^2\), \(s=1+(4108089423441/500000000000)M\), \(z=s^2\), and \(Y=X/s\). Use the preceding frame, spectral, rectangle-wing and compression estimates. The driver recomputes their numerical guards at this width.
+
+In particular \(\|V\|_F^2\le F<1\), \(X^2\preceq zI\), and, for a centered symmetric \(D\),
+\[
+ |\langle V,D\rangle|^2\le E\left(\|D_e\|_F^2-\tfrac3{20}(\|\operatorname{tr}_A D\|_F^2+\|\operatorname{tr}_B D\|_F^2)\right),
+ \qquad D_e=(D+D^\Gamma)/2.
+\]
+Let \(R=A_0\otimes U_0\) be a maximizing rectangle for \(Y\) with coefficient of magnitude \(r=\sqrt{1-\delta}\). Denote the wings by \(W_L=A_0\otimes U_0^\perp\), \(W_R=A_0^\perp\otimes U_0\), and the interior by \(N=A_0^\perp\otimes U_0^\perp\). Orient the factor names so \(W_L\) has the stronger skew form of norm \(k\), with active plane \(W'_0\) in \(U_0^\perp\). The inherited unit vector \(a\in A_0\) gives \(T=a\otimes W'_0\). Write \(P_J\) for the orthogonal projector onto \(J\) and \(L_J=\operatorname{tr}(P_JX^2)\).
+
+The four checked tail passes supply \(d\). The rectangle argument supplies \(h\) and \(g>1\) with \(h\le\delta\le d\) and \(0\le w\le W(\delta)=\sqrt{2(\delta-h)/g}\). The cross-wing Frobenius norm of \(Y\) is \(\sqrt2w\). The \(R\)-to-wing blocks vanish. The rectangle block of \(Y\) is a signed isometry scaled by \(r\), and by alternation \(\|P_NYP_R\|_F=\sqrt2w\). Define
+\[
+ A(\delta)=\frac{\sqrt{1-\delta}+\sqrt{1-6d+5\delta}}2,\qquad
+ p(\delta)=\sqrt{(1-\delta)(1-6d+5\delta)}.
+\]
+The stronger-wing estimate gives
+\[
+ L_R/z=4(1-\delta)+2w^2,\qquad
+ k\ge A(\delta)-w\ge k_0>0,\qquad
+ L_T/z\ge p(\delta)+2(A(\delta)-w)^2 .
+\]
+Here \(k_0\) is the rounded lower bound on \(\sqrt{1-d}-W(d)\). The guard on \((A-W)'\) justifies using it throughout. The inequality for \(L_T\) uses the inherited leakage coefficient, which is checked to exceed 1. Also \(k\le r\) since the active skew plane, paired with \(A_0\), is itself a rectangle.
+
+#### Joint cover and Loewner deficit
+
+Choose \(\alpha=13/5\), \(B=\alpha P_R+P_T\), \(n=4\alpha+2\), \(H=X^2\), and \(L=\operatorname{tr}(BH)=\alpha L_R+L_T\). Write \(w=vW(\delta)\) for \(v\in[0,1]\). At \(\delta=h\) any \(v\) represents \(w=0\).
+
+Consider a closed cell \([\ell,u]\times[v_-,v_+]\) in the \((\delta,v)\) cover. Both \(A\) and \(p\) increase with \(\delta\). For \(A\) use \(1-6d+5\delta\le1-\delta\) in its derivative. For \(p^2\) the derivative \(4+6d-10\delta\) is positive. Evaluate at \(\ell\) with downward roots to obtain \(A_-,p_-\). Take \(w_+=v_+\operatorname{up}(W(u)^2)\) and \(k_-=\max(k_0,A_--w_+)\), where \(\operatorname{up}\) is strict upper rounding of a square root to the \(10^{-12}\) grid. Then
+\[
+ R_+=4z(1-\ell)+2zv_+^2 W(\ell)^2,\qquad
+ T_-=z(p_-+2k_-^2)
+\]
+bound \(L_R\) above and \(L_T\) below. The formula for \(R_+\) uses that \(4(1-\delta)+2v_+^2W(\delta)^2\) decreases. Exclude the cell if \(T_->2z\). Otherwise bound \(L\) below using
+\[
+ L/z\ \ge\ 4\alpha(1-\delta)+p(\delta)+2\alpha w^2+2(A(\delta)-w)^2 .
+\]
+When \((1+\alpha)w_+\le A_-\), the quadratic in \(w\) decreases up to \(v_+ W(\delta)\). Substitution there gives \(L_-=z[4\alpha(1-u)+2\alpha v_+^2 W(\ell)^2]+T_-\), using \(A(\delta)-v_+W(\delta)\ge k_0\). Otherwise use \(A_-\) and minimize the quadratic on \([0,w_+]\) at \(\min(w_+,A_-/(1+\alpha))\). This replacement is valid because the global guard \(3\overline{W(d)}<(\underline{\sqrt{1-d}}+\underline{\sqrt{1-6d+5h}})/2\) with outward bounds ensures \(A_->w_+\).
+
+Compress \(H\) to \(S=R\oplus T\) and put \(D=zI_S-H|_S\succeq0\). The preceding Loewner bound
+\[
+ H|_S\succeq z[(1-\delta)P_R+k^2P_T]
+\]
+uses the orthogonal output spaces \(R,W_L\). Put \(x=4z-L_R=\operatorname{tr}D_{RR}\), \(y=2z-L_T=\operatorname{tr}D_{TT}\), and \(a_+=zu,\ b_+=2z-T_-\). Then \(0\preceq D_{RR}\preceq a_+ I_R\) and \(0\preceq D_{TT}\preceq b_+ I_T\), the latter from the trace of a PSD matrix. Replacing the \(RR\) block of \(D\) by \(a_+ I_R\) preserves positivity. The Schur complement gives \(\|D_{RT}\|_F^2\le a_+ y\). Therefore
+\[
+\begin{aligned}
+ \Delta&=z\operatorname{tr}(B^2H)-\|XBX\|_F^2\\
+ &=z(\alpha^2x+y)-\alpha^2\operatorname{tr}(D_{RR}^2)
+             -2\alpha\|D_{RT}\|_F^2-\operatorname{tr}(D_{TT}^2)\\
+ &\ge z\alpha^2(1-u)x+(z-b_+-2\alpha zu)y .
+\end{aligned}
+\]
+The preceding bound supplies the same first coefficient and wing coefficient \(zk_-^2\). Use the larger wing coefficient \(c\). For current upper bound \(L\le U\), use \(y\ge\max(0,2z-U+\alpha L_R)\). The guard \(\alpha c\le z\alpha^2(1-u)\) makes the lower bound on \(\Delta\) nonincreasing in \(L_R\). Substitute \(R_+\).
+
+#### Partial-transpose parity reserve
+
+Let \(G=B+XBX\), \(G_c=G-(n+L)I/25\). The \(R,N\) block of \(G_c\) comes from \(\alpha XP_RX\), as \(P_RXP_T=0\). Its norm is \(\alpha z r\sqrt2w\). The \(W_L,W_R\) block comes from \(XP_TX\), as the rectangle columns have no wing components. This block has norm at most \(zk\sqrt2w\) by \(\|P_{W_L}XP_T\|_{\rm op}=sk\) and \(\|P_TXP_{W_R}\|_F\le s\sqrt2w\).
+
+Partial transpose exchanges the \(R,N\) and \(W_L,W_R\) blocks up to reindexing and transposition. These blocks and their transposes contribute four copies of the squared block difference divided by four to the squared Frobenius norm of the odd part. The reverse triangle inequality and \(k\le r\) give
+\[
+ \|G_c-(G_c)_e\|_F^2\ge 2z^2(\alpha-1)^2r^2w^2
+ \ge 2z^2(\alpha-1)^2(1-u)v_-^2W(\ell)^2.
+\]
+
+#### Trace updates and replay
+
+Since \(P_TXP_T=P_RXP_T=0\), expansion gives
+\[
+ \|G_c\|_F^2=4\alpha^2+2+8\alpha^2z(1-\delta)
+     +z[L+\alpha(\alpha-1)L_R]-(n+L)^2/25-\Delta.
+\]
+Use \(L_-\) in the decreasing expression \(zL-(n+L)^2/25\), \(R_+\) for \(L_R\), and \(\ell\) in the cross term. Subtract both the deficit and the parity reserve. The preceding marginal norm floor at \(q=2\alpha(1+z(1-u))-(n+U)/5>0\) and \(k_-\) is
+\[
+ D_{\rm marg}=(q+2)^2+(q+2zk_-^2)^2
+             +\tfrac13(2q+2+2zk_-^2)^2+\tfrac{10}3q^2 .
+\]
+The rectangle and wing blocks give the first two diagonal bounds in the stronger factor and a bound \(q\) on each of two diagonals in the other factor. Cauchy–Schwarz on the remaining three diagonals of each trace-zero marginal gives the terms with denominator three. Subtract \(3D_{\rm marg}/20\) in the inverse-frame inequality to obtain the cell norm cap \(C\) with \(\langle V,G\rangle^2\le EC\).
+
+Put \(t=\operatorname{tr}[B(I+V)]\), and let \(T_+\) be its frame upper bound from the preceding trace bound at weight \(\alpha\), using the marginal spectra \((2\alpha+2,2\alpha,0,0,0)\) and \((2\alpha,2\alpha,1,1,0)\). The common PPT signs give \(L+(L-t)^2/t\le n+\langle V,G\rangle\). The branch \(L_-\le T_+\) or \(z\ge 2(n+L_-)/25\) is subdivided. Otherwise \(L_-\!>\!T_+\ge t>0\) gives monotonicity. Starting at \(U=nz\), exclude a cell if \(L_->U\), or if the square of the positive \(L_-+(L_--T_+)^2/T_+-n\) exceeds \(EC\). On the remaining branch \(EC\ge0\), invert the trace quadratic using outward roots:
+\[
+ U\ \leftarrow\ \min\!\left(U,\frac{T_++\operatorname{up}(4T_+(n+\operatorname{up}(EC))-3T_+^2)}2\right).
+\]
+Allow 12 updates per cell. Bisect any cell without a cut, alternating the coordinates. Each split retains both children and their shared boundary.
+
+Run the calibration driver from the repository root using the command below. The exact cover closes 383 cells at maximum depth 25, with 11 wing trace cuts and 372 moment cuts. Of the moment cuts, 327 use the improved wing coefficient with a positive wing defect floor. The least rounded positive margin lies in \([29634,29635)/10^{12}\).
+
+~~~sh
+python3 -IB experiments/quantum-geometry/replay/flat-product-four-port-calibration.py
+~~~
+
+The diagonal state with entries \(4/125\) except for one increment by \(1/5\) establishes nonemptiness at purity \(49/625\). The verifier checks its trace and purity exactly. The trace-one PPT family at or above that purity is compact, and width is continuous. Thus exclusion of the closed width box gives a strict lower endpoint for the attained minimum. Radial scaling toward \(I/25\) preserves PPT, scales all deviations linearly and scales purity excess quadratically, so the minimum agrees at exact purity. The analytic proof is classical and the finite verification uses integer and rational arithmetic.
+
 ### The original exact PPT ray
 
 Expand the symmetric integer matrix \(B_{\rm ray}\) from the archived upper
