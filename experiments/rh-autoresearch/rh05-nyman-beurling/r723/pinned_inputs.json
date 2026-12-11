@@ -1,0 +1,59 @@
+{
+  "read_only_trureturing_commit": "6962eb8d1f0e3aa6affdd34df1a04bf224abb129",
+  "read_only_source_sha256": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": "3db36b284806b0c0c1555cc9cafd1d0169af43d31c31b1f6777c97fc1ca1529f",
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": "867232ae10b6e4ed95d6959802d00bca5015cba3675e31ffd3de38d39ec3a39c",
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": "bf258026f2862034fb520ec4a80d177c5e129e5f8a47978c36929b118ea7720a",
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": "f60fb41cd85ea737df7e996d395ffdcc7d468b6cf9dce5c920209922928cacc8"
+  },
+  "inspected_source_matches_fixed_commit": {
+    "D5/S3/Observer/Hilbert/NymanPowerSymbol.lean": true,
+    "D5/S3/Observer/Hilbert/MobiusJordanCoercivity.lean": true,
+    "D5/S3/Observer/Hilbert/BalazardFiniteGram.lean": true,
+    "D5/S3/Observer/Hilbert/BalazardReciprocalCells.lean": true
+  },
+  "scope": "conditional written deduction; no Lean or physical-source realization verification",
+  "producer_program_sha256": "4814f88680b3b6f07c3a9fae7e283506a6929ce22f019121ab737be594d61d09",
+  "review_program_sha256": "008d18a1f0b7f07cad76825d84f1c53fbc4b48c30db7d40843f2c32964e63ed8",
+  "comparison_program_sha256": "d54c4d6a4eef249d12901fd02ce3c1acc048aed6c3a6f742765f5ef7a6c53597",
+  "oracle_output_used_as_verification": false,
+  "verification": {
+    "python": "3.12.13",
+    "python_flint": "0.8.0",
+    "producer_exit": 0,
+    "review_program_exit": 0,
+    "comparison_exit": 0,
+    "producer_checks": 124,
+    "reviewer_checks": 284,
+    "comparison_checks": 43,
+    "overlapping_supporting_checks": 451
+  },
+  "oracle_reasoning": {
+    "status": "COMPLETE",
+    "reason_code": "COMPLETE",
+    "pool": "chrono-chatgpt-pro-pool",
+    "carrier_exit": 0,
+    "model": {
+      "model_label": "chatgpt-6-pro",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "attempts": 1,
+    "reconnects": 0,
+    "broker_error": null,
+    "role": "reasoning only; not a verification verdict"
+  },
+  "earlier_oracle_reasoning": {
+    "carrier_exit": 0,
+    "complete_stream": true,
+    "observed_model_switcher": "gpt_6_pro",
+    "observed_model_effort": "pro",
+    "unadopted_criticism": "A collar-only small-distance gap does not apply to the direct symmetric same-W bound used in the actual proof."
+  },
+  "independent_review": {
+    "same_model_family": true,
+    "sealed_before_producer_read": true,
+    "original_analytic_premises_verified": false,
+    "parent_reran_review_program_exit": 0
+  }
+}

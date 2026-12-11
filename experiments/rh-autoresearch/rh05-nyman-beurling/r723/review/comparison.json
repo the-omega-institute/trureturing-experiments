@@ -1,0 +1,22 @@
+{
+  "scope": "comparison of independently sealed conditional directed inputs",
+  "producer_result_sha256": "5e99d2530fca16c723d2787c5262ca58900d6b680df7bc4d63fd28f79bb039e0",
+  "review_result_sha256": "f69c9302ebcfe8c75fcecb1a36cd949acf4993967e312506addc153e51bdbfeb",
+  "original_pair_excluded": false,
+  "Lean_acceptance_claimed": false,
+  "checks": {
+    "pinned_historical_inputs_unchanged": 13,
+    "review_sealed_before_producer_read": 1,
+    "exact_full_physical_denominator_radius_equal": 1,
+    "directed_supporting_bounds_overlap": 11,
+    "independent_relative_agreement": 11,
+    "producer_outward_negative_endpoint": 1,
+    "reviewer_outward_negative_endpoint": 1,
+    "strict_uniform_large_displacement_criterion": 1,
+    "side_selection_uses_no_gap_barrier": 1,
+    "no_original_pair_or_Lean_overclaim": 1,
+    "all_twenty_occurrence_names_match": 1
+  },
+  "total_checks": 43,
+  "exit_code": 0
+}
