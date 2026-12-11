@@ -1900,6 +1900,287 @@ python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-ratio
 python3 -IBS experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py --lift --excess-units 200 --reverse --bits 24 --limit 150000
 ~~~
 
+
+## Residual cover at 19.0035
+
+Use the same real PSD Gram and unit product-cap hypotheses. The test
+uses the inclusive excess \(\eta\ge7/2000\), the common collision frame
+\(P=A(u)=\mathrm{diag}(p_1,p_2,\sqrt{1-r},\sqrt t,\sqrt t)\), and a
+transverse unit slice \(W=A(v)=H+K\) with \(\mathrm{rank}(K)\le2\).
+Here \(H\) is symmetric, \(K\) is skew, and \(u,v\) are orthonormal.
+Put \(h=\eta+3s^2\), \(s^2=4-\lambda_1\), \(d=1-t\), \(k=2t-r\),
+\(Q=k-h-43/2000\) and \(\epsilon=F-h\ge0\). In the physical region,
+\(0<t<r\le1-t\).
+
+### Trace lift and the R105 split
+
+In the notation of the trace lift above, write \(i=3\), \(B=\{4,5\}\),
+\(a=L_{Bi}\), \(b=L_{iB}^T\), \(\alpha=1-\|a\|^2\) and
+\(\beta=1-\|b\|^2\). The weighted energy bound gives
+\(F(\alpha+\beta)/2\le\epsilon\). The row and column norm caps give
+\(L_{ii}^2\le\min(\alpha,\beta)\le\epsilon/F\), hence
+\[
+ |\operatorname{tr}H_{BB}|\le
+ \frac{\sqrt{3Q}+\sqrt{r\epsilon/F}}{\sqrt t}.
+\]
+This tightens the center term in the 19.0035 lift. At the
+registered 19.004 threshold, the original center term in (7) gives
+the two 70,503-leaf replays.
+
+The depth-30 traversal at this excess gives 9,895 residual boxes.
+The R105 box with endpoints
+\((43827200000,44236800000,140902400000,141312000000,175718400000,176128000000)\)
+on the grid \(G=838860800000\) splits at \(s=44032000000/G\).
+The lower child closes by the inherited loss cover (reason 131).
+The upper child closes by the energy corner (reason 1). Its outward
+gap is \(977393938655743/12800000000000000000>7/100000\), and squaring
+the two positive sides confirms the strict energy comparison.
+
+### R106 skew-plane and covariance cut
+
+Write \(J=\{1,2\}\), \(C_0=\{3,4,5\}\), \(T=L_{BB}\), and put
+\[
+ \begin{aligned}
+ M&=(\sqrt{(1-Q)t}-\sqrt{Qd})(1-\sqrt t-\sqrt{Qd}),\\
+ W_b&=1-\sqrt t+\sqrt{Qd}/2,\qquad
+ V=\|L_{BJ}\|_F^2+\|L_{JB}\|_F^2,\\
+ e_V&=MV/2,\qquad e_m=\epsilon-e_V,\qquad m=e_m/F .
+ \end{aligned}
+\]
+Require \(0<Q\le t\), positive factors of \(M\), and \(m<1\).
+The inherited weighted norm estimates give
+\[
+ \frac{F(\alpha+\beta)}2+e_V+\frac{\sqrt{dr}}2\|a-b\|^2\le\epsilon,
+ \qquad \|H_{BB}\|_F^2\ge N=d-\epsilon-2W_b e_V/M .
+\]
+Set \(w=(a+b)/2\), \(n=w/\|w\|\), and choose a perpendicular unit
+vector \(n'\) in \(B\). Since \(F<\sqrt{dr}\), the weighted budget gives
+\(\|w\|^2\ge1-m\) and \(L_{ii}^2\le m\). The row and column contraction
+bounds on \(T\) give
+\[
+ \|H_{BB}n\|^2
+ \le d\big(1-((a^Tn)^2+(b^Tn)^2)/2\big)\le dm .
+\]
+This uses \(H_{BB}=\sqrt d(T+T^T)/2\) and convexity of the squared
+norm. Thus \(z=(n')^TH_{BB}n'\) satisfies \(|z|\ge Z_0=\sqrt{N-2dm}\)
+when \(N-2dm>0\).
+
+The completion gives \(H_{Bi}=cw+e(a-b)/2\) with
+\(c^2=(r+d+F)/2\) and \(e^2=c^2-\sqrt{dr}\). In coordinates
+\((i,n,n')\), keep the two symmetric star entries \(c\|w\|\) and the
+diagonal \(z\). The discarded center, bottom and star terms have
+total squared Frobenius norm at most \((r+2d)m+e^2e_m/\sqrt{dr}\).
+The least singular value of \(H_{C_0C_0}\) is therefore bounded below by
+\[
+ \gamma=\min(c\sqrt{1-m},Z_0)-\sqrt{(r+2d)m+e^2e_m/\sqrt{dr}} .
+\]
+The two weighted off-diagonal blocks give
+\[
+ \|H_{C_0J}\|_{\rm op}\le b_0=\sqrt{W_b e_V/M+W_c m},\qquad
+ W_c=\frac{\max(2(1-\sqrt{1-r}),2(1-\sqrt{1-Q}))+\sqrt{rQ}}2 .
+\]
+In fact \(2\|H_{BJ}\|_F^2\le W_bV\) by the weighted norm identity,
+and \(2\|H_{iJ}\|_F^2\le W_c(\alpha+\beta)\) by the same identity
+and the row and column budgets at \(i\). The weights at \(i,J\) use
+\(1-p_j^2\le D=2-p_1^2-p_2^2<Q\) on \(J\).
+
+Put \(q=\|P\|_F^2=3+k-D\). The other three coefficient energies are
+each at most \(\lambda_1\), giving \(q+\|W\|_F^2\ge7+h\). The weighted
+completion bound \(\|H\|_F^2\le5-q+F\) gives
+\(\|K\|_F^2\ge2-\epsilon\). For \(\epsilon<2\), the skew plane has an
+orthonormal basis \(U\) with \(-K^2=(\|K\|_F^2/2)UU^T\). Averaging the
+two contractive products of \(W\) yields \(H^2-K^2\preceq I\), so
+\(\|HU\|_{\rm op}\le\sigma=\sqrt{\epsilon/2}\). When
+\(\gamma>b_0+\sigma\), the \(C_0\) rows give
+\(\|U_{C_0}\|_{\rm op}\le\rho=(b_0+\sigma)/\gamma<1\), and
+\(U_J^TU_J=I-U_{C_0}^TU_{C_0}\) gives an inverse bound on \(U_J\).
+The \(J\) rows then give
+\(\|H_{JJ}\|_{\rm op}\le(b_0\rho+\sigma)/\sqrt{1-\rho^2}\).
+Bound \(|\sum_{j\in J}p_jH_{jj}|\) by \(J_{\rm bound}\), the minimum
+of twice this bound (when available) and the always valid
+\(\sqrt{2Q}\) from Cauchy–Schwarz on the completion diagonal.
+
+For the covariance \(S\), let \(l=3+h+43/2000\), \(u_*=4-s^2\) and
+\(q_v=v^TSv\). The two PSD minors of \(S-lI\) and \(u_*I-S\) imply
+\[
+ |\langle P,W\rangle_F|^2
+ \le \min((q-l)(q_v-l),(u_*-q)(u_*-q_v))
+ \le (q-l)(u_*-q).
+\]
+The last inequality splits at \(q_v=l+u_*-q\). If
+\(1-k-s^2\ge Q\), the product \((Q-D)(1-k-s^2+D)\) is at most
+\(Q(1-k-s^2)\).
+
+The two quadratic forms of \(L\) on \((e_i\pm n)/\sqrt2\) give
+\(|L_{ii}+n^TTn|\le2(1-\|w\|)\). The repeated singular value
+\(\sqrt t\) makes
+\[
+ \langle P,W\rangle_F
+ =\sum_{j\in J}p_jH_{jj}
+ +(\sqrt{r(1-r)}-\sqrt{td})L_{ii}
+ +\sqrt{td}(L_{ii}+n^TTn)+\sqrt t\,z .
+\]
+The radical difference is nonnegative by \((r-t)(1-r-t)\ge0\).
+All stated guards give the necessary inequality
+\[
+ \sqrt t\,Z_0 \le \sqrt{Q(1-k-s^2)}+J_{\rm bound}
+    +(\sqrt{r(1-r)}-\sqrt{td})\sqrt m+2\sqrt{td}(1-\sqrt{1-m}).
+\]
+
+### Exact replay
+
+The three derivative guards give both closed energy corners.
+Integer square roots on the \(10^{-18}\) rational grid bound each
+radical outward. For every closed bin \([j/b,(j+1)/b]\) of
+\(e_V/\epsilon\), the code uses \(e_V\le(j+1)\epsilon_h/b\) and
+\(e_m\le(1-j/b)\epsilon_h\) with a whole-box upper bound \(\epsilon_h\).
+These bounds also hold at zero excess energy. The code certifies a
+box only if every bin in a trial partition has a strictly positive
+lower bound on the left side minus the right side.
+
+~~~sh
+driver=experiments/quantum-geometry/replay/flat-product-five-by-five-rational-cover.py
+check=experiments/quantum-geometry/replay/flat-product-five-by-five-residual-cover.py
+out=$(mktemp -d)
+rc=0
+python3 -IBS "$driver" --lift --excess-units 175 --bits 24 --outer-depth 30 --limit 150000 --remaining "$out/forward.json" || rc=$?
+test "$rc" = 1 || exit 1
+rc=0
+python3 -IBS "$driver" --lift --excess-units 175 --bits 24 --outer-depth 30 --limit 150000 --remaining "$out/reverse.json" --reverse || rc=$?
+test "$rc" = 1 || exit 1
+cmp "$out/forward.json" "$out/reverse.json" || exit 1
+python3 -IBS "$check" "$out/forward.json" "$out/forward" || exit 1
+python3 -IBS "$check" "$out/reverse.json" "$out/reverse" --reverse || exit 1
+diff -qr "$out/forward" "$out/reverse"
+~~~
+
+The root traversal exits 1 because its residual is nonempty. The
+residual checker replays the named split and verifies the exact
+partition of the 9,894 R105 residual boxes. R106 closes 7,396 whole
+boxes with minimum gap greater than \(10^{-9}\). The remaining
+2,498 boxes occupy \(1249/536870912\) of the root volume. At this
+stage 123,076 of the 125,574 terminal leaves have been excluded.
+
+### R107 common-frame projector and energy cuts
+
+In the same physical frame, \(D=2-p_1^2-p_2^2\) and \(q=\|P\|_F^2=3+k-D\).
+The inherited fifth-eigenvalue floor gives \(0\le D<Q\).
+Retain three simultaneous costs
+\[
+ v_b=MV/2,\qquad
+ m_b=F(\alpha+\beta)/2+\sqrt{dr}\|a-b\|^2/2,\qquad
+ \ell_b=2-\|K\|_F^2 .
+\]
+The weighted norm estimate above gives
+\(\|H\|_F^2\le5-q+F-v_b-m_b\).
+The three orthogonal coefficient directions outside \(u,v\) each
+contribute at most \(4-s^2\), so \(q+\|W\|_F^2\ge7+h\).
+Also, \(\|K\|_{\rm op}\le1\) by the contraction of \(W\) and \(W^T\).
+The symmetric and skew parts are Frobenius orthogonal. Together with
+the rank bound this yields
+\[
+ v_b+m_b+\ell_b\le \epsilon,\qquad v_b,m_b,\ell_b\ge0 .
+\tag{8}
+\]
+The preceding estimates for \(n,Z_0,\gamma,b_0\) apply with \(e_V=v_b\)
+and \(m=m_b/F\). In detail,
+\[
+ \begin{aligned}
+ Z_0^2&=d-\epsilon-2W_b v_b/M-2dm,\\
+ \gamma&=\min(c\sqrt{1-m},Z_0)-\sqrt{(r+2d)m+e^2m_b/\sqrt{dr}},\\
+ b_0^2&=W_bv_b/M+W_cm .
+ \end{aligned}
+\]
+Here \(Z_0\) is a lower bound on \(|z|\) when \(Z_0^2>0\).
+The bound on the star mismatch follows from the actual cost \(m_b\).
+
+Since \(\epsilon<2\), \(K\) has rank two. Let \(U\) have orthonormal
+columns spanning its support and put \(R=UU^T\).
+Then \(-K^2=\kappa^2R\) with \(2(1-\kappa^2)=\ell_b\).
+The averaged contraction \(H^2+\kappa^2R\preceq I\) gives
+\(\|HU\|_{\rm op}\le\sqrt{\ell_b/2}\). On rows \(C_0\) this implies
+\(\|U_{C_0}\|_{\rm op}\le\rho\), with
+\[
+ \rho=\min(1,(b_0+\sqrt{\ell_b/2})/\gamma)
+\]
+when \(\gamma>0\), and \(\rho=1\) otherwise. The projector therefore
+satisfies \(\sum_{j\in J}(1-R_{jj})=\|U_{C_0}\|_F^2\le2\rho^2\).
+
+For \(j\in J\), average the squared norms of
+\((xP+yW)e_j\) and \((xP+yW)^Te_j\).
+Both are bounded by \(x^2+y^2\) for all real \(x,y\).
+The resulting positive semidefinite \(2\times2\) matrix has diagonal
+\(1-p_j^2,\ \zeta_j=1-\|He_j\|^2-\kappa^2R_{jj}\) and
+off-diagonal \(-p_jH_{jj}\). Its determinant is nonnegative also at
+\(p_j=1\). Use \(\zeta_j\le (1-\kappa^2)+(1-R_{jj})\) and
+Cauchy–Schwarz to get
+\[
+ \left|\sum_{j\in J}p_jH_{jj}\right|
+ \le \sqrt{D(\ell_b+2\rho^2)} .
+\]
+Combine this with the preceding covariance minor
+\(|\langle P,W\rangle_F|\le\sqrt{(Q-D)(1-k-s^2+D)}\).
+Cauchy–Schwarz on the two terms uses the same \(D\), and
+\(k-D\ge k-Q=h+43/2000\). The center cancellation above now gives
+the necessary inequality
+\[
+ \sqrt t\,Z_0\le
+ \sqrt{Q(1-h-43/2000-s^2+\ell_b+2\rho^2)}
+ +(\sqrt{r(1-r)}-\sqrt{td})\sqrt m
+ +2\sqrt{td}(1-\sqrt{1-m}).
+\tag{9}
+\]
+
+For the closed box, verify
+\(\sqrt{(1-t_h)/r_h}+\sqrt{t_l/(1-r_l)}\ge2\) and
+\(\sqrt{r_l/(1-t_l)}+\sqrt{(1-r_h)/t_h}\ge2\) with outward
+rational bounds. These are sufficient for both derivative signs,
+giving \(F(t_h,r_l)\le F(t,r)\le F(t_l,r_h)\).
+The 517 energy-corner boxes have \(F_h<h_l\) at \(\eta=7/2000\).
+With \(a=h_l+r_h-t_l>0\), this is also tested exactly by
+\(r_h-t_l-a^2<2a\sqrt{t_l(1-r_h)}\), using the sign of the left
+side and a squared comparison. Those boxes also carry a projector
+certificate at the local excess \(7/2000-(h_l-F_h)-1/100000\).
+
+For (9), scale the triangular simplex of three costs by the
+whole-box upper bound \(\epsilon_h=F_h-h_l\). Every feasible
+triple is dominated coordinatewise by a point on this simplex.
+This includes \(\epsilon_h=0\). A simplex leaf uses the maximum of
+each coordinate at its vertices. The code bounds the left side
+downward and the right side upward, with positive denominators and
+square roots checked using rational endpoints. A cell closes when
+every simplex leaf has a strictly positive gap. The verifier
+reconstructs the closed midpoint triangles from their addresses,
+checks prefix-freeness and total weight \(\sum 4^{-\mathrm{depth}}=1\),
+and independently recomputes each recorded gap from the address.
+
+The complete replay uses the registered exclusion and traversal.
+It checks the original 125,573-leaf endpoint-and-reason digest and
+replaces the named R105 parent with its two exact children. It then
+assigns the R106 and R107 reasons to the original residual endpoints.
+A walk of the same binary bisection tree checks every terminal box
+and depth, including the depth-31 children. The resulting root
+partition has exact volume \(G^3/8\), 125,574 excluded leaves and no
+remainder. The R107 step closes 1,981 projector boxes and 517 energy
+boxes with 6,215 simplex leaves.
+
+~~~sh
+set -eu
+replay=experiments/quantum-geometry/replay/flat-product-five-by-five-projector-cover.py
+out=$(mktemp -d)
+python3 -IBS "$replay" "$out/forward"
+python3 -IBS "$replay" "$out/reverse" --reverse
+diff -qr "$out/forward" "$out/reverse"
+~~~
+
+The complete replay exits 0. The underlying 19.0035 traversal still
+returns 1 at its recorded depth. The inherited octonion witness
+attains 19. The unit product cap bounds the trace of a feasible PSD
+Gram by 25 using the standard product basis, so the closed feasible
+set is compact in the finite-dimensional matrix space. Continuity
+of \(p_5\) and exclusion at the inclusive threshold give an attained
+maximum in \([19,38007/2000)\).
+
 ## Regression anchors and numerical scope
 
 The #2722 replay checks the signed-octonion spectrum and PSD

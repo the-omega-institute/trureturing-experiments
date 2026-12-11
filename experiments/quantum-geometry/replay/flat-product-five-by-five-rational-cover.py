@@ -25,6 +25,7 @@ GEOMETRIC_NUMERATOR = 340
 COLLISION_NUMERATOR = 300
 LIFT_NUMERATOR = 250
 LIFT_REASON = 258
+RESIDUAL_NUMERATOR = 175
 
 
 def ceil_div(n, d):
@@ -60,7 +61,7 @@ def energy_excluded(tl, th, rl, rh, e, eta):
     return collision_energy_upper(tl, th, rl, rh) < eta + 3 * e
 
 
-def collision_lift_excluded(tl, th, rh, h_lo, q_hi, slack):
+def collision_lift_excluded(tl, th, rh, h_lo, q_hi, slack, *, tight_center=False):
     # Q bounds the combined energy slack and the first two SVD deficits.
     if not 0 < q_hi <= tl or 2*slack >= h_lo:
         return False
@@ -84,7 +85,8 @@ def collision_lift_excluded(tl, th, rh, h_lo, q_hi, slack):
     star_budget = ceil_div(4*GRID2, h_lo) + ceil_div(2*GRID2, star_root_lo)
     small_square = ceil_div(d_hi*slack*star_budget*h_lo,
                             4*GRID2*(h_lo-2*slack))
-    trace_weighted = above_root(3*q_hi*GRID) + above_root(2*rh*slack*GRID, h_lo)
+    center_square = rh*slack if tight_center else 2*rh*slack
+    trace_weighted = above_root(3*q_hi*GRID) + above_root(center_square*GRID, h_lo)
     trace = ceil_div(trace_weighted*GRID, root_t_lo)
     large = above_root(small_square*GRID) + trace
     return (norm_lower-small_square)*GRID > large*large
@@ -598,7 +600,8 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
         q_slack = q_hi - h_lo - fourth_cutoff(geometric=True, collision=True)
         if q_slack <= 0:
             return 0
-        if collision_lift_excluded(tl, th, rh, h_lo, q_slack, energy_hi-h_lo):
+        if collision_lift_excluded(tl, th, rh, h_lo, q_slack, energy_hi-h_lo,
+                                   tight_center=eta == RESIDUAL_NUMERATOR * (GRID // 50000)):
             return LIFT_REASON
     if stability and not geometric and stability_excluded(sl, sh, q_hi, 0, eta + GRID//100):
         return 0
@@ -654,10 +657,24 @@ def exclusion(box, eta=ETA, *, concentration=True, inner_depth=None,
     return None
 
 
+def split_axis(box):
+    return max((4, 2, 0),
+               key=lambda i: (box[i + 1] - box[i]) * (3 if i == 0 else 2))
+
+
+def bisect_box(box, axis):
+    lo, hi = box[axis:axis+2]
+    mid = (lo + hi) // 2
+    assert lo < mid < hi
+    return (box[:axis] + (lo, mid) + box[axis+2:],
+            box[:axis] + (mid, hi) + box[axis+2:])
+
+
 def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=None,
           refined=False, paired=False, weighted_trace=False, combined=False,
           cross_frame=False, orthogonal_error=False, reverse=False, stability=False,
-          geometric=False, collision=False, lift=False, outer_depth=None, remaining=None):
+          geometric=False, collision=False, lift=False, outer_depth=None, remaining=None,
+          record_leaf=None):
     assert not lift or (collision and remaining is not None and outer_depth is not None)
     assert not paired or (refined and inner_depth is not None)
     assert not weighted_trace or paired
@@ -687,23 +704,22 @@ def cover(split_limit=1_500_000, *, eta=ETA, concentration=True, inner_depth=Non
                            geometric=geometric, collision=collision, lift=lift)
         if reason is not None:
             leaves[reason] += 1
+            if record_leaf is not None:
+                record_leaf(box, depth, reason)
             continue
 
-        axis = max(
-            (4, 2, 0),
-            key=lambda i: (box[i + 1] - box[i]) * (3 if i == 0 else 2),
-        )
+        axis = split_axis(box)
         lo, hi = box[axis:axis + 2]
         if remaining is not None and (depth == outer_depth or hi-lo <= 1):
             remaining.append(box)
+            if record_leaf is not None:
+                record_leaf(box, depth, -1)
             continue
         if hi - lo <= 1:
             raise RuntimeError(f"grid exhausted at {box} after {splits} splits, leaf counts {leaves}")
         if splits >= split_limit:
             raise RuntimeError(f"split limit reached at {box}")
-        mid = (lo + hi) // 2
-        high_child = box[:axis] + (mid, hi) + box[axis + 2:]
-        low_child = box[:axis] + (lo, mid) + box[axis + 2:]
+        low_child, high_child = bisect_box(box, axis)
         low, high = (low_child, depth+1), (high_child, depth+1)
         pending.extend((low, high) if reverse else (high, low))
         splits += 1
@@ -824,7 +840,7 @@ def check_landed_covers():
 
 
 def check_weighted_cover(limit, numerator, *, reverse=False, lift=False, outer_depth=None,
-                         report=None):
+                         report=None, record_leaf=None):
     eta = numerator * (GRID // 50000)
     collision = lift or numerator == COLLISION_NUMERATOR
     remaining = [] if lift else None
@@ -836,7 +852,7 @@ def check_weighted_cover(limit, numerator, *, reverse=False, lift=False, outer_d
                             cross_frame=numerator == CROSS_FRAME_NUMERATOR or orthogonal_error,
                             orthogonal_error=orthogonal_error, reverse=reverse, stability=stability,
                             geometric=geometric, collision=collision, lift=lift,
-                            outer_depth=outer_depth, remaining=remaining)
+                            outer_depth=outer_depth, remaining=remaining, record_leaf=record_leaf)
     leaves = sum(counts)
     histogram = [(i, n) for i, n in enumerate(counts) if n]
     excess = Q(eta, GRID)
