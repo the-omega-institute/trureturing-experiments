@@ -23,6 +23,15 @@ def moment(atoms, power):
     )
 
 
+def integrate_cubic(function):
+    """Integrate a polynomial of degree at most three on the unit interval."""
+    return (function(Fraction(0)) + 4 * function(Fraction(1, 2)) + function(Fraction(1))) / 6
+
+
+def ray_potential(time, label):
+    return 2 * (time - label)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("background", type=Path)
@@ -68,7 +77,25 @@ def main():
         assert energy == (n + 1) * coefficient / 2
         assert trace == (n + 1) * (n + 2) * coefficient / 2
 
+    # One ray-label coordinate in a separable fixture. The spacetime mean
+    # can vanish while the average of the squared ray integrals stays positive.
+    def ray_integral(label):
+        return integrate_cubic(lambda time: ray_potential(time, label))
+
+    def transport_product(time, label):
+        accumulated = time**2 - 2 * time * label
+        return -ray_potential(time, label) * accumulated / 2
+
+    spacetime_mean = integrate_cubic(ray_integral)
+    ray_square = integrate_cubic(lambda label: ray_integral(label)**2)
+    first_transport = integrate_cubic(
+        lambda label: integrate_cubic(lambda time: transport_product(time, label))
+    )
+    assert spacetime_mean == 0
+    assert first_transport == -ray_square / 4 == Fraction(-1, 12)
+
     print("Cubic term begins at t^-4 with coefficient -6/5 on the fixture.")
+    print("The first forward transport coefficient is -1/12 with zero mean potential.")
     print("The Cauchy moments, parity sensitivity and stress multipliers agree.")
 
 

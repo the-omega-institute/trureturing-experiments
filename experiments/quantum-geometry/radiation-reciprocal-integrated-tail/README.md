@@ -2,7 +2,7 @@
 
 Let \(g_0=(At)^2(-dt^2+dx^2)\), with \(A>0\), and use the exact mixed Gaussian state of the real massless minimally coupled scalar. Take \(a=At(1+u)>0\), with real \(u\) smooth and compactly supported in \((a_1,b)\times U\), \(\eta_0<a_1<b\), and compare the common incoming state transported on \(g=a^2(-dt^2+dx^2)\) and on \(g_0\) in the same renormalization prescription. Use the all-space Wick difference \(Z(t)=\int\Delta\langle\chi^2\rangle\,dx\) for \(\chi=At\,\phi\) in the late region. Let \(E(t)=\int(At)^4\Delta\rho\,dx\) and \(K(t)=t^2\int(At)^4\Delta\Theta\,dx\).
 
-For each such pulse, \(Z,E,K\) are analytic functions of \(1/t\) near \(1/t=0\). If either integrated stress reading has zeros on an unbounded sequence of late slices, it vanishes identically at sufficiently late times and \(Z\) does as well. For energy zeros the late trace is zero. For trace zeros the late energy equals its limiting constant \(E_\infty\). The Wick conclusion is equivalent to a zero constant \(Z_\infty\) and a parity condition on the combined outgoing covariance amplitude. [Exact state and limits](https://github.com/the-omega-institute/trureturing-experiments/blob/6566c6376d72cfa62ec9b41012d6deeac38ca680/experiments/quantum-geometry/radiation-joint-asymptotic-kernel/README.md) · [Finite integrated stress matching](https://github.com/the-omega-institute/trureturing-experiments/blob/752efa31f405fae9533c954a0c769c3ba5f80d94/experiments/quantum-geometry/radiation-finite-integrated-stress/README.md)
+For each such pulse, \(Z,E,K\) are analytic functions of \(1/t\) near \(1/t=0\). If either integrated stress reading has zeros on an unbounded sequence of late slices, it vanishes identically at sufficiently late times and \(Z\) does as well. For energy zeros the late trace is zero. For trace zeros the late energy equals its limiting constant \(E_\infty\). In fact either sequence forces \(a=At\) everywhere. The Wick conclusion is equivalent to a zero constant \(Z_\infty\) and a parity condition on the combined outgoing covariance amplitude. [Exact state and limits](https://github.com/the-omega-institute/trureturing-experiments/blob/6566c6376d72cfa62ec9b41012d6deeac38ca680/experiments/quantum-geometry/radiation-joint-asymptotic-kernel/README.md) · [Finite integrated stress matching](https://github.com/the-omega-institute/trureturing-experiments/blob/752efa31f405fae9533c954a0c769c3ba5f80d94/experiments/quantum-geometry/radiation-finite-integrated-stress/README.md)
 
 ## A half-line Fourier integral on the late tail
 
@@ -64,11 +64,55 @@ The exact late identities are
  E=E_\infty+\frac{Z-tZ'}{2t^2},\qquad
  K=\frac{t^2 Z''-2tZ'+2Z}{2}.
 \]
-Thus both extend analytically in \(1/t\). Infinitely many zeros approaching \(1/t=0\) give the identically zero analytic germ by the identity theorem. Energy zeros give \(E_\infty=0\) and \(Z-tZ'=0\) on the tail, so \(Z=ct\) there and boundedness forces \(Z=0\). Trace zeros give \(Z=c_1t+c_2t^2\), again forcing \(Z=0\). The criterion concerns the combined amplitude and its normal limit. Injectivity of this combined map on compact conformal pulses is a further question.
+Thus both extend analytically in \(1/t\). Infinitely many zeros approaching \(1/t=0\) give the identically zero analytic germ by the identity theorem. Energy zeros give \(E_\infty=0\) and \(Z-tZ'=0\) on the tail, so \(Z=ct\) there and boundedness forces \(Z=0\). Trace zeros give \(Z=c_1t+c_2t^2\), again forcing \(Z=0\). ## The signed forward amplitude determines the pulse
+
+For \(r>0\) let \(P_\pm(s,x;r,\omega)\) solve \((\partial_s^2-\Delta-Q)P_\pm=0\) with incoming waves \(e^{\pm irs+ir\omega\cdot x}\). Define the two averaged amplitudes
+\[
+ H_\pm(r)=\int_{\mathbb S^2}\frac{d\omega}{4\pi}\int_{\mathbb R^{1+3}}
+    e^{ir(s-\omega\cdot x)}Q(s,x)P_\pm(s,x;r,\omega)\,ds\,dx .
+\]
+The dependence on \(Q\) is exact. Write \(\mathcal F_+\) for the positive-sign distribution transform in the half-line formula. The direct vacuum term gives \(\mathcal F_+H_{\mathrm{dir}}=\mathfrak h H_+\), where \(\mathfrak h=\hbar/(4\pi^2)\). To see the factor, use plane-wave coefficients \((2\pi)^{-3/2}(2r)^{-1/2}\sqrt{\hbar}\) in the field. The direct contraction with the opposite free momentum selects the incoming creation mode \(P_+\) after \(\theta\mapsto-\omega\). The two mode factors, the radial prefactor and the spherical area give \(\hbar\cdot 4\pi/[2(2\pi)^3]\).
+
+For the Gaussian term, the disturbance Cauchy data \(d_1,d_2\) are the free Duhamel integrals of \(\widehat{Q\psi_r}(r\omega)\) against \(\sin(r(b-s))/r\) and \(\cos(r(b-s))\). Under \(\omega\mapsto-\omega\), the source coefficient is conjugated since \(Q\) is real. Full angular averaging lets us use the original complex coefficient in place of its real part. Using \(i\sin v-\cos v=-e^{-iv}\) in \(A\) and \(\psi_r=(P_+-P_-)/(2ir)\) gives
+\[
+ ir^3 A(r)=-\tfrac12\bigl(H_+(r)-H_-(r)\bigr).
+\]
+Thus the late parity criterion forces
+\[
+ (\mathfrak h-4\gamma) H_+(r)+4\gamma H_-(r)=0\qquad(r>0).
+ \tag{1}
+\]
+At first order in \(Q\), the two amplitudes reduce to \(\int e^{2irs}Q\,ds\,dx\) and \(\int Q\,ds\,dx\). Substitution in the half-line formula gives the two time-dependent terms \((\mathfrak h/2-2\gamma)/(t-s)\) and \(2\gamma/t\) of the spatially integrated linearized Wick kernel. [First-order exact-state kernel](https://github.com/the-omega-institute/trureturing-experiments/blob/4d91467efe6d4688bd782aace1e0a4f703bd8cbf/experiments/quantum-geometry/radiation-exact-spatial-return/README.md#the-exact-delayed-kernel)
+
+Choose an initial time before the support of \(Q\). For \(P_-\) use the two-step transport approximation
+\[
+  e^{-ir(s-\omega\cdot x)}
+  \bigl(1+(ir)^{-1}F_1(s,x,\omega)+(ir)^{-2}F_2(s,x,\omega)\bigr).
+\]
+With \(P=\partial_s^2-\Delta\), the transport recursion is \(2(\partial_s+\omega\cdot\nabla)F_{j+1}=(P-Q)F_j\), with \(F_0=1\) and zero incoming data for \(j+1>0\). In particular
+\[
+ F_1(s,x,\omega)=-\frac12\int_{-\infty}^s Q(\sigma,x-\omega(s-\sigma))\,d\sigma .
+\]
+The residual on any fixed interaction strip is \(e^{-ir(s-\omega\cdot x)}(ir)^{-2}(P-Q)F_2\). Its time-integrated spatial \(L^2\) norm is bounded by \(Cr^{-2}\) uniformly in \(\omega\), since the transport coefficients and their fixed derivatives have uniform bounded spatial support on the strip. The difference from the true mode has zero incoming data. A finite-strip wave energy estimate, including the \(L^2\) norm of the solution, bounds its \(L^\infty_s L^2_x\) norm by \(Cr^{-2}\). The same construction applies to \(P_+\) with rays in the direction \(-\omega\) and the opposite transport sign. In \(H_+\) the two plane phases give \(e^{2irs}\). Each resulting compact time integrand is smooth with bounded derivatives, so integration by parts gives \(H_+(r)=O(r^{-2})\). The \(H_-\) phases cancel, giving
+\[
+ H_-(r)=\int Q(s,x)\,ds\,dx+\frac1{ir}
+         \int\frac{d\omega}{4\pi}\,ds\,dx\, Q(s,x)F_1(s,x,\omega)+O(r^{-2}).
+\]
+Here \(O(r^{-2})\) also includes the bounded second transport coefficient. Since \(\gamma>0\), equation (1) makes the constant and first-order terms of \(H_-\) vanish. The first-order coefficient is
+\[
+ \int\frac{d\omega}{4\pi}\,ds\,dx\,Q F_1
+   =-\frac14\int\frac{d\omega}{4\pi}\,dy
+       \left(\int_{\mathbb R}Q(s,y+\omega s)\,ds\right)^2 .
+\]
+Change variables to \(y=x-\omega s\) and integrate the real cumulative ray integral times its derivative to obtain the square. The integral is over finite spatial support and its integrand is continuous and nonnegative. Its vanishing makes every light-ray integral zero.
+
+Taking the spatial Fourier transform in \(y\) gives \(\widehat Q(-k\cdot\omega,k)=0\), using \(e^{-i(\tau s+k\cdot x)}\) in spacetime. For each \(k\ne0\) the spherical directions cover \(|\tau|<|k|\). Compact time support makes \(\widehat Q(\cdot,k)\) entire, so it vanishes at every \(\tau\), and continuity handles \(k=0\). Thus \(Q=0\). With the shared incoming data \(a=At\), \(\partial_s a=A\), free Cauchy uniqueness gives \(a=At\) everywhere. [Minkowski Fourier slice formula, Lemma 2.1](https://arxiv.org/pdf/1907.02210#page=3)
+
+This proves uniqueness of the compact conformal return from either sequence of integrated stress zeros at arbitrary finite amplitude in the fixed exact state. If a semiclassical return has matching integrated classical trace on such a sequence, its common late metric forces zero integrated quantum trace there. The same argument then excludes a nonzero compact conformal pulse for that comparison.
 
 ## Replay
 
-The standard-library companion uses rational point-supported distributions to verify the Cauchy moments, the cubic correction and its sign, and the two stress multipliers. The continuum argument above gives the support and analyticity for actual compact pulses.
+The standard-library companion uses rational point-supported distributions to verify the Cauchy moments, the cubic correction and its sign, the two stress multipliers, and the sign and normalization of the light-ray square. The continuum argument above gives the support and analyticity for actual compact pulses.
 
 Supply the pinned exact background, vacuum trace and joint-limit READMEs in that order.
 
