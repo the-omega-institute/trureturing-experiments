@@ -1,0 +1,50 @@
+{
+  "scope": "finite independent comparison; physical realization and Lean acceptance unverified",
+  "program_sha256": "120211d5e966126f628f925176e08f8fdf8f02391561410479be8b0bb23d6e8b",
+  "input_sha256": {
+    "refined_source.json": "85856d04064637bc7363c6f37b824404a1d3676b1d02807f0370e06f77188278",
+    "fixed_parent_level.json": "899ba883c91447fdf024fc0bc668fa90d107c9c68f734d074b398427970b854f",
+    "review/independent_half_grid.json": "bba69f45b320b9e1fb3d041b39331e70145c55e22e50ea089ab912862eed2787",
+    "review/independent_physical.json": "6d9efbd6d08a713a2326e7921d6230a2e13a1de99861232368f7bf54f619d262"
+  },
+  "same_T0_parent_level_bounds": [
+    "[4.376617079525922742794224949339196016659780352412638151982868234692704306430822272270803802022005129672847948357078976317913644774548139469747872003266174737551e-289 +/- 3.37e-449]",
+    "[5.296617086914229296407609864293539266713978609041568714336526785284894962178529300196190208554531433270188021726350350645171027700888389187270437012819785748271e-289 +/- 5.70e-450]"
+  ],
+  "actual_U_band": [
+    "[1.403629161319200329275102266987363181194122406807875142032085226394768865982077654870767599025106965741721873849737020213829999400847344589908827865264465762113 +/- 3.93e-160]",
+    "[1.404394293285541243788545627286054694593550228716189480834756215767591596922822950790657887239341603600813962533355775577390987472224669237293635098568372840669 +/- 3.51e-160]"
+  ],
+  "next_T_band": [
+    "[2.472834104248607371395615986706483759353722007648277343442352128852727292953527311161380638197522514891365398093021026310668801572988681864865339071676823508769 +/- 2.56e-159]",
+    "[2.477521685330298179958217922576010191673719938116278739806741355396755576483037999585055285675959814885507208673354410844859094551166677672942035849072406974077 +/- 2.55e-159]"
+  ],
+  "two_line_L1_budget": "[14.86961664925108855989884241882650293604118542808608009109330732125744032641529606444462436695315160 +/- 4.38e-99]",
+  "all_original_obligations_retained": true,
+  "literal_N_changed": false,
+  "original_pair_excluded": false,
+  "physical_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "assertions": {
+    "actual_executed_program_binding": 4,
+    "both_actual_consumers_bound_to_same_fine_source": 1,
+    "independent_direct_and_iterated_physical_results_agree": 4,
+    "complete_parent_window_agrees": 1,
+    "same_actual_objects_and_honest_scope": 7,
+    "same_parent_level_strictly_positive": 1,
+    "conditional_parent_endpoint_exclusion": 1,
+    "conditional_parent_straddle_exclusion": 1,
+    "all_eighteen_independent_analytic_debits_agree": 18,
+    "complete_analytic_component_count": 1,
+    "all183_independent_full_K_native_samples": 1,
+    "complete_actual_native_odd_bank": 1,
+    "printed_parent_level_endpoints_strictly_outward": 1,
+    "printed_original_root_U_band_strictly_outward": 1,
+    "printed_next_chart_band_strictly_outward": 1,
+    "finite_integral_test_boundary_series_bound": 116,
+    "complete_two_horizontal_line_L1_budget": 1,
+    "full_source_tail_cannot_be_halved": 1,
+    "no_changed_objects_or_overclaimed_acceptance": 1
+  },
+  "total_assertions": 163
+}
