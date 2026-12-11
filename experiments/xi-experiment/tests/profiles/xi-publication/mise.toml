@@ -1,0 +1,16 @@
+[tools."http:trureturing-xi-publication"]
+version = "0.1.0-alpha.1.pr.3218"
+bin = "_trureturing_xi_publication.abi3.so"
+headers = { "Cache-Control" = "no-cache" }
+
+[tools."http:trureturing-xi-publication".platforms.macos-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-publication-v0.1.0-alpha.1.pr.3218/trureturing-xi-publication-macos-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:96fdd2f12b39089b1a784d3ddb77f4d497da49ba078c396230bc24cf2159aafc"
+
+[tools."http:trureturing-xi-publication".platforms.linux-arm64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-publication-v0.1.0-alpha.1.pr.3218/trureturing-xi-publication-linux-aarch64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:9d2d1ed87859dcf9f2d6bbac418da1f6b0ca5f052cefad91a8abe8cc815b472a"
+
+[tools."http:trureturing-xi-publication".platforms.linux-x64]
+url = "https://github.com/the-omega-institute/trureturing-experiments/releases/download/xi-publication-v0.1.0-alpha.1.pr.3218/trureturing-xi-publication-linux-x86_64.tar.gz?chrono_refresh={{ now(timestamp=true) }}"
+checksum = "sha256:f90e1a0556a838ffdc448e53f7406cb9368f6cead4ce65adf21e8a7aef2214e9"

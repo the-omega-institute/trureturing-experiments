@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "status": "incomplete",
+  "publication_contract": "mathematical_status describes certified coverage only. Markdown is a pre-publication snapshot with status=publication_unconfirmed, even on successful writes. Runtime/stdout status=complete records that the report writer returned; exit 0 additionally requires runtime recording to return. Failures before replacement preserve old destination bytes. A failed post-replacement directory sync may leave new visible bytes; persistence is uncertain. No rollback is promised. Runtime records use the same writer and cannot certify their own final sync.",
+  "evidence_status": "Arb enclosure and exact integer classification from the selected native releases",
+  "exact_classification": "Released CPU integer classifier; every classified resolution checks both rational endpoints for x, y and beta.",
+  "quantizer": "Q_m(t)=floor(m*t+1/2)/m; ties toward positive infinity",
+  "stream_serialization": "ASCII, increasing m; no header; m,kx,ky,kbeta,entrywise_class,schur_class followed by LF; classes indefinite/singular/pd; controls excluded",
+  "schur_preservation": "For |kx|,|kb|<=m, y'=(m*kx^2+(m^2-kx^2)*kb)/m^3 and det=(1-x'^2)^2*(1-beta'^2)>=0; PD iff both strict. Universal algebra, not an enumerative proof."
+}
