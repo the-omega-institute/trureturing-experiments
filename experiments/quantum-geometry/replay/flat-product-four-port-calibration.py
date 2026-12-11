@@ -2,8 +2,9 @@
 from collections import Counter
 from fractions import Fraction as Q
 from functools import lru_cache
+from hashlib import sha256
 from itertools import combinations, product
-from json import loads
+from json import dumps, loads
 from math import isqrt
 from pathlib import Path
 from runpy import run_path
@@ -1084,14 +1085,7 @@ def joint_traded_deficit_cap(F, s):
     return 1 - (target - max_joint) / (6*z)
 
 
-def discounted_traded_width_endpoint(
-    width_denominator, *, sharpen_tangent=False, odd_slope=Q(824633, 100000)
-):
-    M = Q(N, width_denominator)
-    F, E = 123*M*M, 129*M*M
-    s = 1 + odd_slope*M
-    z = s*s
-    d = joint_traded_deficit_cap(F, s)
+def traded_rectangle_trace_cap(E, z, *, sharpen_tangent):
     trace_cap = upper_root(Q(48, 25)*E)
     a = 4 + trace_cap
     assert z < Q(8, 5)
@@ -1102,6 +1096,18 @@ def discounted_traded_width_endpoint(
         discount = E*(Q(8, 5)-z)/(2*trace_cap*(1+z))
     theta = a*discount/(4*z)
     assert 0 < theta and a + 4*z*theta <= a*a/4
+    return a, theta
+
+
+def discounted_traded_width_endpoint(
+    width_denominator, *, sharpen_tangent=False, odd_slope=Q(824633, 100000)
+):
+    M = Q(N, width_denominator)
+    F, E = 123*M*M, 129*M*M
+    s = 1 + odd_slope*M
+    z = s*s
+    d = joint_traded_deficit_cap(F, s)
+    a, theta = traded_rectangle_trace_cap(E, z, sharpen_tangent=sharpen_tangent)
     h = 1 - a*a/(16*z)
     return traded_leakage_endpoint(d, h, leakage_scale=1+theta)
 
@@ -1287,6 +1293,97 @@ def check_weighted_shifted_traded_width():
     assert Q(2, 24857) - Q(5, 62152) == Q(19, 1544912264) > 0
     assert Q(2, 24857) < Q(3, 37285)
     print("PASS exact sufficient width 2/24857 for strict raw PPT purity below 49.")
+    return slope
+
+
+def joint_traded_trace_margin(denominator, slope):
+    grid = 10**12
+    M = Q(N, denominator)
+    F, E = 123 * M**2, 129 * M**2
+    s = 1 + slope * M
+    z = s**2
+    d = joint_traded_deficit_cap(F, s)
+    assert 0 < F < 1 and 1 < z < Q(8, 5)
+    b, theta = traded_rectangle_trace_cap(E, z, sharpen_tangent=True)
+    h = 1 - b*b/(16*z)
+    g = 1 + theta
+    assert 0 < h < d < 1 and 1 - 6*d + 5*h > 0
+    grid_step = Q(1, grid)
+    w_bar = upper_root(2*(d-h)/g)
+    r_lo = upper_root(1-d) - grid_step
+    k0 = r_lo - w_bar
+    assert k0 > w_bar > 0
+    b_lo = upper_root(1 - 6*d + 5*h) - grid_step
+    p_lo = upper_root((1-d)*(1-6*d+5*h)) - grid_step
+    assert b_lo > 0 and p_lo > 0
+    assert 3*w_bar < (r_lo + b_lo)/2
+    K_derivative_hi = Q(5, 4)/b_lo - 1/(g*w_bar)
+    psi_derivative_hi = (4+6*d)/(2*p_lo) + 4*k0*K_derivative_hi
+    assert K_derivative_hi < 0 and psi_derivative_hi < 0
+    feedback = k0*(k0-w_bar)/(w_bar*(k0+w_bar))
+    assert feedback > 1
+    # The earlier separate contraction estimate used this seed.
+    old_seed = 2*k0*k0 - 1 - d
+    assert old_seed < 0
+
+    L0 = z * (9*(1-d) + 8*(d-h)/g + 2*k0*k0)
+    n = 10
+    # B = 2 P_R + P_T has diagonal multiplicities 2,2,2,2,1,1.
+    v_even_sq = 18 - Q(n*n, 25)
+    alice_trace_sq = sum((j - Q(n, 5))**2 for j in (6, 4, 0, 0, 0))
+    bob_trace_sq = sum((j - Q(n, 5))**2 for j in (4, 4, 1, 1, 0))
+    v_norm_bound = v_even_sq - Q(3, 20)*(alice_trace_sq + bob_trace_sq)
+    assert (alice_trace_sq, bob_trace_sq, v_norm_bound) == (32, 14, Q(71, 10))
+    v_hi = upper_root(E*v_norm_bound)
+    assert L0 > n+v_hi and z-2*(n+L0)/25 < 0
+
+    q = 4*(1+z*(1-d)) - 2*(1+z)
+    assert q > 0
+    alice_first = q + 2
+    alice_second = q + 2*z*k0*k0
+    marginal_lower = (alice_first**2 + alice_second**2
+                      + (alice_first+alice_second)**2/3 + Q(10, 3)*q*q)
+    observable_bound = (18 + 32*z*(1-h) + z*(L0+b*b/2)
+                        - (n+L0)**2/25 - Q(3, 20)*marginal_lower)
+    assert observable_bound > 0
+    lhs = L0-n+(L0-n-v_hi)**2/(n+v_hi)
+    upper = upper_root(E*observable_bound)
+    margin = lhs - upper
+    for label, value in (
+        ("d", d), ("h", h), ("g", g), ("w_bar", w_bar), ("k0", k0),
+        ("feedback", feedback), ("old_seed", old_seed),
+        ("K_derivative_hi", K_derivative_hi), ("psi_derivative_hi", psi_derivative_hi),
+        ("L0", L0), ("v_hi", v_hi), ("marginal_lower", marginal_lower),
+        ("B_hi", observable_bound), ("PPT_lhs", lhs), ("PPT_rhs_hi", upper),
+        ("contradiction_margin", margin),
+    ):
+        lower = value * grid // 1
+        print(f"m=1/{denominator} {label} [{lower},{lower + 1})/10^12")
+    return margin
+
+
+def check_joint_traded_trace_width(mask, slope, ray_upper_squared):
+    serialized = dumps(
+        sorted((a, b, s, t) for (a, s), (b, t) in mask),
+        separators=(",", ":"),
+    )
+    mask_hash = sha256(serialized.encode()).hexdigest()
+    assert mask_hash == "0e0f207b76d03989563032fd7105cc42e089a5f1f393fb1b6ea33f55ed18de30"
+    print(f"PASS canonical traded mask SHA256 {mask_hash}")
+
+    grid = 10**12
+    margin = joint_traded_trace_margin(10687, slope)
+    assert Q(36340310, grid) <= margin < Q(36340311, grid)
+    next_margin = joint_traded_trace_margin(10686, slope)
+    assert Q(-6864850, grid) <= next_margin < Q(-6864849, grid)
+
+    baseline, improved = Q(2, 24857), Q(1, 10687)
+    assert improved - baseline == Q(3483, 265646759) > 0
+    assert improved / baseline - 1 == Q(3483, 21374)
+    assert improved**2 < ray_upper_squared
+    assert (improved/16, improved/32) == (Q(1, 170992), Q(1, 341984))
+    print(f"PASS m_* > {improved}; exact increase {improved-baseline}; relative gain {improved/baseline-1}")
+    print("PASS identical scalar certificate at 1/10686 has negative contradiction margin.")
 
 
 def traded_triangle(data, expected_denominator):
@@ -1525,4 +1622,5 @@ if __name__ == "__main__":
     anchor, anchor_width = check_refined_traded_upper(traded, previous_square)
     check_tighter_traded_upper(traded, anchor, anchor_width)
     check_shifted_traded_width()
-    check_weighted_shifted_traded_width()
+    slope = check_weighted_shifted_traded_width()
+    check_joint_traded_trace_width(traded, slope, previous_square)
