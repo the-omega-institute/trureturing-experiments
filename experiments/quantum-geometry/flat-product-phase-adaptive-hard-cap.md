@@ -18,6 +18,10 @@ A feedback policy reaches worst-state error below \(1/20\) at 279.
 The proof uses the exact calibrated label laws and counts every shot,
 including when the chosen setting gives no score change.
 
+Under arbitrary conditional joint TV, the
+[switched policy](#switched-joint-tv-endpoint-49224-ppm) gives the exact
+minimum of **279** throughout the closed interval from zero to 49.224 ppm.
+
 ## The 312-copy triangle policy
 
 Use any of the two triangles. Score its active edge on each shot
@@ -1764,9 +1768,10 @@ at 52.80912573 ppm excludes every 279-copy causal controller with
 access to full raw histories and all 25 settings. That witness belongs
 to all four classes and has exact lower risk margin
 \(\frac{4077604583422684666066025840905134293}{5459055654197309867032576000000000000000000000}\).
-The 280-copy guarantee holds through 104.49 ppm. The minimax
-transition in \((49.223906146,52.80912573)\) ppm remains open and may
-differ by class.
+The 280-copy guarantee holds through 104.49 ppm. The
+[switched policy](#switched-joint-tv-endpoint-49224-ppm) extends the
+passing range through 49.224 ppm. The minimax transition above that
+radius remains open and may differ by class.
 
 ### Terminal votes on the preceding action table
 
@@ -1842,8 +1847,8 @@ The R107 action table and terminal vote above give minimum paid hard cap
 of the four conditional raw-TV classes. The fixed controller and the
 terminal-vote families specified below have worst risk strictly above
 \(1/20\) from 49.223906480 ppm under arbitrary conditional joint TV.
-The unrestricted minimax transition remains open between 49.223906146
-and 52.80912573 ppm, including at 49.224 ppm.
+The [switched policy](#switched-joint-tv-endpoint-49224-ppm) reaches
+49.224 ppm in the same model.
 
 Keep the fixed unknown fixture, fresh independent unfiltered copies,
 25 midpoint PVM setting pairs, 25 raw joint labels and calibration
@@ -2103,8 +2108,8 @@ these strict lower bounds.
 | \(1/16\) | \(24964434109/500000000000\) |
 | \((1+z/10000)/16\) | \(49925610833/1000000000000\) |
 
-Both bounds lie below \(1/20\). The unrestricted 279-shot threshold
-at 49.224 ppm remains open.
+Both bounds lie below \(1/20\) and give lower risk bounds for the
+same model as the switched certificate below.
 
 The replay checks the inherited selective-revelation captures and
 rational margin, all raw rows for both radii, and the squared
@@ -2145,6 +2150,93 @@ tie to reach the reference lower bound gives the exact relaxation
 for this likelihood-ratio comparison. The integer replay gives
 strict weighted-risk lower bounds \(0.049965124813059915\) for the
 uniform prior and \(0.049963715351277412\) for
-\(w_f=(1+z/10000)/16\). The relaxed boundary still lies below
-\(1/20\). Feasibility at \(49.224\) ppm with unrestricted causal
-policies and budget 279 remains open.
+\(w_f=(1+z/10000)/16\). The relaxed boundary lies below \(1/20\).
+
+## Switched joint-TV endpoint 49.224 ppm
+
+Fix one unknown fixture \(f=(x,y,c,z)\in\{-1,+1\}^4\) for the entire
+run, with NPT class sign \(\chi(f)=xycz=+1\). The nominal experiment
+uses fresh independent unfiltered copies and 25 midpoint product PVM
+setting pairs, each with 25 raw joint labels. Given \(f\), the selected
+setting and the full accessible pre-shot history, the reported row
+may lie anywhere in the half-\(\ell^1\) TV ball of radius \(r\) about
+its nominal row. The row choices are independent constraints at
+each fixture and history, so causal readout may depend arbitrarily
+on that history. All measurements count, including shots with no
+score change and reports on frozen coordinates.
+
+Use the six scores for \((x,y,xc,yc,c,z)\), caps
+\((14,14,14,14,5,14)\), planning parameters \((50000,50000)\), and
+planning grid \(2^{30}\). Each hit contributes \(-uv\) on its
+registered rectangle. The available setting codes for this policy
+are \((4,0),(2,3),(1,2),(0,0),(0,1),(3,4)\).
+The original planner supplies the action when more than 24 shots
+remain. In the last 24 layers, the switched selector averages the
+unrounded action increments over the 16 fixture orientations,
+weighted by the planning surrogate. It takes the first minimizing
+action when the weighted improvement over the original action
+exceeds one unit on the risk grid. This constructs a deterministic
+table from the score and time using binary64 arithmetic. The
+terminal vote uses the exact surrogate class margin with an
+independent fair coin at a tie.
+
+For the generated table, the integer recurrence evaluates the
+full conditional TV maximum \(p\cdot v + r(\max v-\min v)\).
+The raw-label extremizers can transfer all of \(r\), since the
+nominal mass of every raw label is at least \(3/125\). Fixture
+sign equivariance makes the oriented risk common to all 16 fixtures.
+At \(r=49224000/10^{12}=6153/125000000\), the exact worst-risk
+enclosure is \([4999993124140,4999993124419]/10^{14}\), with
+upper slack \(6875581/10^{14}\) below \(1/20\).
+
+The nominal identity law is feasible throughout the interval.
+The inherited full-record converse gives worst-fixture risk at least
+\(2276575517214829069/45515100937101770752>1/20\) for every
+278-shot controller with all 25 settings, full raw histories and
+fixture-independent private randomization. Ignored-shot padding
+excludes smaller hard caps, and nesting of the row balls extends
+the switched certificate to smaller radii. The minimum paid hard
+cap is therefore **279** on \([0,49.224]\) ppm. The minimax risk
+within this interval and the exact transition above it remain open.
+
+### Switched replay
+
+From the repository root, check the R115 source and capture and
+replay the exact #2992 nominal converse and the independent #3006
+lattice.
+
+~~~sh
+(
+  set -eu
+  replay=experiments/quantum-geometry/replay
+  capture="$replay/phase-r115-switched-captures"
+  sha256sum -c <<EOF
+3f2b6bc9ac4c8db896b304ccd1be84ff2d4273a2b528b12eb160bff26c0b9493  $replay/flat-product-phase-switched-policy.cpp
+6d7fe2b81024b514ad311b6f4636054cabc0497c829bb72c9fa50b428a2cc35c  $capture/switched.txt
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  $capture/switched-build.exit
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  $capture/switched.exit
+EOF
+  python3 -B "$replay/flat-product-phase-joint-tv.py"
+  python3 -B "$replay/flat-product-phase-weighted-support.py"
+)
+~~~
+
+To regenerate the switched capture, use GCC 12.2.0 with OpenMP,
+64-bit OpenSSL and the flags below. Allow roughly 11 GiB of RAM
+for the full tables.
+The [nominal native replay](#exact-replay) regenerates the 278-shot
+anchor.
+
+~~~sh
+(
+  set -eu
+  export LC_ALL=C OMP_NUM_THREADS=16 OMP_DYNAMIC=FALSE
+  replay=experiments/quantum-geometry/replay
+  out=$(mktemp -d)
+  trap 'rm -rf -- "$out"' EXIT
+  g++ -O3 -march=native -fopenmp -std=c++17 -Wall -Wextra -Werror -ffp-contract=off \
+    "$replay/flat-product-phase-switched-policy.cpp" -o "$out/switched" -lcrypto
+  "$out/switched" --joint-tv-fine 14 14 5 14 50000 50000 49224000 > "$out/switched.txt"
+  cmp "$replay/phase-r115-switched-captures/switched.txt" "$out/switched.txt"
+)
+~~~
