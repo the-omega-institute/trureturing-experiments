@@ -516,3 +516,20 @@ at tag (558, "") and has 177,449 exclusions and 34,242 residuals.
 Transferring tag 558 gives 177,450 exclusions and 34,241 residuals
 out of 211,691 leaves. The next residual is tag (559, "").
 The inclusive global threshold remains open.
+
+## Upper covariance on closed tag 49179
+
+In the registered common collision frame, physical upper compression
+implies \(\Gamma_2\preceq(4-s^2+1/80)I\). The upper diagonal bound at
+this shift gives \(D\le15235059/131072000<\min(t,r,1/2)\) throughout the
+closed tag 49179. This preserves the domain of the inherited covariance
+completion. A directed 16-by-16 cover of the closed deficit and cost
+bands rules out this relaxed compression. The minimum directed affine
+margin is in \([488756000,488756001]/10^{12}\). A fixed-vector bound
+and a quadratic comparison also pass throughout the cell.
+
+Append `-plus-tag49179` to the preceding tag 558 replay mode. The
+ordered replay transfers this one leaf after checking its ancestry and
+all partition intersections. The result has 177,451 exclusions and
+34,240 closed residual cells, starting at tag 559. The global inclusive
+threshold remains open.
