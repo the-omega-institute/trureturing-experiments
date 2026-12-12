@@ -143,12 +143,14 @@ def verify_spread_guards(check, maximum_a, marked_square, latitude_factor):
     rows = (
         (Q(1, 40), Q(29999, 10000),
          ("0.3", "0.37", "0.44", "0.5344"),
-         ("0.11774", "0.08422", "0.0498", "0.00176")),
+         ("0.11774", "0.08422", "0.0498", "0.00176"),
+         Q(589971, 13000000000), Q(251841277990437, 9628663438400000000)),
         (Q(3, 200), Q(14977, 5000),
          ("0.3", "0.3087", "0.41", "0.5344"),
-         ("0.11835", "0.11835", "0.06958", "0.00695")),
+         ("0.11835", "0.11835", "0.06958", "0.00695"),
+         Q(92593, 520000000), Q(308765120539691, 14548670620075000000)),
     )
-    for smallest_cap, trace_cap, y_nodes, deficit_nodes in rows:
+    for smallest_cap, trace_cap, y_nodes, deficit_nodes, det_floor, lat_floor in rows:
         eta = 3-trace_cap
         nodes = tuple(zip(map(Q, y_nodes), map(Q, deficit_nodes), strict=True))
         check(nodes[0][0] == Q(3, 10) and nodes[-1][0] == 4*maximum_a,
@@ -179,10 +181,9 @@ def verify_spread_guards(check, maximum_a, marked_square, latitude_factor):
             determinant_margins.append(quadratic_minimum(determinant_margin))
             latitude_margins.append(quadratic_minimum(latitude_margin))
 
-        determinant_floor, latitude_floor = min(determinant_margins), min(latitude_margins)
-        check(determinant_floor > 0 and latitude_floor > 0, "all closed spread pieces")
-        print(f"f <= {smallest_cap}: coupled trace < {trace_cap}; "
-              f"determinant margin {determinant_floor}, budget margin {latitude_floor}")
+        check(min(determinant_margins) == det_floor > 0, "exact minimum determinant margin")
+        check(min(latitude_margins) == lat_floor > 0, "exact minimum latitude margin")
+    print("Both full-spread coupled trace certificates passed")
 
 
 
