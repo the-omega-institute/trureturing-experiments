@@ -1,0 +1,33 @@
+{
+  "trial": "14333/1000",
+  "crossing": "5427/20000",
+  "finite_model_window_y_f_q": [
+    "57/500",
+    "447/1000",
+    0,
+    1,
+    0,
+    1
+  ],
+  "cartesian_strata": 1683,
+  "exclusive_owner_strata": {
+    "left": 108,
+    "central": 378,
+    "right low": 72,
+    "right upper": 36,
+    "low-f strip": 198,
+    "scalar band": 396,
+    "high-f cap": 495
+  },
+  "floor_scale": 1000000000000,
+  "minimum_floor_down": 585,
+  "closed_leaf_and_endpoint_checks": {
+    "left_wing": 24,
+    "central_new": 34594,
+    "central_reused_residual_low_spread": 19443,
+    "right_exterior_and_scalar_or_cap_checks": 1308
+  },
+  "central_reused_residual_high_slack_grid_tiles": 36720,
+  "scope": "All physically admissible crossing parameters under the pinned analytic reductions.",
+  "native_interface_obligation_proved": false
+}

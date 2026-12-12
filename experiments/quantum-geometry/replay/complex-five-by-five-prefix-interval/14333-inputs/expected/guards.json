@@ -1,0 +1,45 @@
+{
+  "retargeted_guards": {
+    "a_max": "667/5000",
+    "budget_max": "444889/1500000",
+    "h": "2381/4000",
+    "eta": "88237/640000",
+    "defect_upper": "327945232321/7935000000000",
+    "R_upper": "39061613/76098600",
+    "reference_checks": [
+      {
+        "crossing": "3329/10000",
+        "side": "lower",
+        "y": "57/500",
+        "excess": "4558513/5175000000"
+      },
+      {
+        "crossing": "53/250",
+        "side": "upper",
+        "y": "447/1000",
+        "excess": "8127137/8280000000"
+      }
+    ]
+  },
+  "high_slack_on_old_residual_root": {
+    "grid_closed_tiles": 36720,
+    "slack_variables": [
+      "delta",
+      "z",
+      "Delta"
+    ],
+    "coefficients": [
+      "1",
+      "1/2",
+      "4/5"
+    ],
+    "necessary_strict_upper": "21/2000",
+    "rounded_down_base_and_credits_1e12": [
+      "-327671109/31250000000",
+      "139955506937/125000000000",
+      "260531434181/500000000000",
+      "803952974929/1000000000000"
+    ],
+    "minimum_floor_on_excluded_slacks_down_1e12": "453891/31250000000"
+  }
+}
