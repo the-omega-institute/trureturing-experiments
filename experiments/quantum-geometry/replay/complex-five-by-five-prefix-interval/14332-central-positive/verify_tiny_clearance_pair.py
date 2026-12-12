@@ -1,5 +1,6 @@
-"""Replay two adjacent small-slack panels of the guarded central exclusion."""
+"""Replay the guarded Central small-slack panels and their complement."""
 
+from argparse import ArgumentParser
 from fractions import Fraction as F
 from hashlib import sha256
 from itertools import chain, pairwise, product
@@ -39,7 +40,83 @@ def panel_summary(panel, rows, trace, encode):
     )
 
 
-def main():
+def remaining_slack_report(prior, central, previous):
+    y, f, q, tiny_slack = prior["r291"]["panel"]
+    hull = prior["joined_hull"]
+    old_union = prior["joined_closed_union"]
+    clearance = previous["CLEARANCE"]
+    lower = (y, f, q, (hull[3][0], tiny_slack[0]))
+    upper = (y, f, q, (tiny_slack[1], clearance))
+    y_knots = (y[0], previous["Y_SPLIT"], previous["Y_TINY_SPLIT"], y[1])
+    q_knots = (q[0], F(93, 250), q[1])
+    slack_knots = (lower[3][0], F(1, 8000), F(3, 8000), lower[3][1])
+    bands = (*pairwise(slack_knots), upper[3])
+    lower_tiles = tuple(
+        (ys, f, qs, band)
+        for band, ys, qs in product(bands[:-1], pairwise(y_knots), pairwise(q_knots))
+    )
+    tiles = (*lower_tiles, upper)
+    contains = central["contains"]
+    lower_partition = previous["verify_cover"](contains, lower, lower_tiles, (lower,))
+
+    joined_union = ((y, f, (q[0], hull[2][1]), hull[3]), old_union[1])
+    geometry = dict(checked=0, previously_covered=0, newly_covered=0, unresolved=0)
+    strata = []
+    for axis in zip(hull, *old_union, *joined_union, *tiles, strict=True):
+        knots = sorted({endpoint for interval in axis for endpoint in interval})
+        assert (knots[0], knots[-1]) == axis[0]
+        strata.append((*knots, *((a + b) / 2 for a, b in pairwise(knots))))
+    for point in product(*strata):
+        _, _, q_value, slack = point
+        had = any(contains(box, point) for box in old_union)
+        added = any(contains(tile, point) for tile in tiles)
+        joined = any(contains(box, point) for box in joined_union)
+        assert (had or added) == joined, point
+        assert (added and not had) == (
+            q[0] <= q_value < q[1] and (slack < tiny_slack[0] or tiny_slack[1] < slack < clearance)
+        ), point
+        assert (not joined) == (q_value < q[0] and slack < clearance), point
+        geometry["checked"] += 1
+        geometry["previously_covered"] += had
+        geometry["newly_covered"] += added and not had
+        geometry["unresolved"] += not joined
+
+    intersect = central["intersection"]
+    tiny = prior["r291"]["panel"]
+    right = prior["r292"]["panel"]
+    faces = dict(
+        lower_at_tiny=intersect(lower, tiny), upper_at_tiny=intersect(upper, tiny),
+        lower_at_right=intersect(lower, right), upper_at_right=intersect(upper, right),
+        upper_at_3519=intersect(upper, old_union[1]),
+    )
+
+    core, connected, _ = central["load_sources"]()
+    guards = central["guard_margins"](core, connected, (y, f, q, hull[3]))
+    trace = guards["strict_trace_lower"]
+    encode = central["encode"]
+    rows = [central["cover"](core, connected, tile, minimum=1) for tile in tiles]
+    summaries = [
+        panel_summary((y, f, q, band), [row for row in rows if row["panel"][3] == band], trace, encode)
+        for band in bands
+    ]
+    floor = min(summary["minimum_down_1e12"] for summary in summaries)
+    assert floor > 0
+    return dict(
+        trial=prior["trial"], marked_square=prior["marked_square"], coordinate_order=prior["coordinate_order"],
+        scale=prior["floor_scale"], root_grid=prior["root_grid"], minimum_leaf_floor_numerator=1,
+        panel_guards=guards, bands=summaries, positive_outer_panels=len(rows),
+        ordered_leaf_counts=dict(
+            positive=sum(row["positive_leaves"] for row in rows),
+            outside_ordered_triangle=sum(row["outside_ordered_leaves"] for row in rows),
+        ),
+        ordered_rows_sha256=sha256(encode(rows).encode()).hexdigest(),
+        lower_partition=lower_partition, y_knots=y_knots, q_knots=q_knots,
+        shared_faces=faces, geometry=geometry, joined_hull=hull, joined_union=joined_union,
+        extension_floor_numerator=floor, joined_floor_numerator=min(prior["joined_minimum_down_1e12"], floor),
+    )
+
+
+def main(*, remaining_slack=False):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
 
@@ -126,7 +203,7 @@ def main():
 
     floor = min(tiny_result["minimum_down_1e12"], gap_result["minimum_down_1e12"],
                 below_fixture["minimum_down_1e12"], old_fixture["minimum_down_1e12"])
-    print(encode(dict(
+    report = dict(
         trial=central["TRIAL"], marked_square=central["MARK"],
         coordinate_order=("y", "f", "q", "L"), floor_scale=central["SCALE"],
         root_grid=core["GRID"], r291=tiny_result, r292=gap_result,
@@ -135,8 +212,13 @@ def main():
         joined_hull=hull, joined_geometry=joined_geometry, joined_minimum_down_1e12=floor,
         r292_unsplit_diagnostic=dict(path=GAP_FAILURE_PATH, normalized_deficits=deficits,
                                     whole=whole, refined=refined),
-    ), indent=2))
+    )
+    if remaining_slack:
+        report = remaining_slack_report(report, central, previous)
+    print(encode(report, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--remaining-slack", action="store_true", help="replay the R296 complement at q >= 0.37")
+    main(remaining_slack=parser.parse_args().remaining_slack)

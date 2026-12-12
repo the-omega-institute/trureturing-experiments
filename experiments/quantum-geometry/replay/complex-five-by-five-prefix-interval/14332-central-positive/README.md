@@ -216,3 +216,43 @@ python3 -IBS verify_tiny_clearance_pair.py | cmp - tiny-clearance-pair.exact.jso
 ~~~
 
 [Verifier](verify_tiny_clearance_pair.py) · [Exact transcript](tiny-clearance-pair.exact.json)
+
+## Remaining small slack at \(q\ge37/100\)
+
+On the same closed \(y,f\) footprint, the complement through
+\(q=187/500\) is covered by these closed panels.
+
+| \(q\) | \(L\) | Directed lower bound on \(10^{12}\mathcal E\) |
+| --- | --- | ---: |
+| \([37/100,187/500]\) | \([0,1/8000]\) | 63,231 |
+| \([37/100,187/500]\) | \([1/8000,3/8000]\) | 291,917 |
+| \([37/100,187/500]\) | \([3/8000,1/2000]\) | 1,390,542 |
+| \([37/100,187/500]\) | \([9/10000,1/1000]\) | 761,169 |
+
+The three lower bands each use six tiles. The upper band uses one.
+The 19 tiles have 2,105 positive ordered deficit leaves. Transposition
+covers the other order, including zero, equality, and saturation. The
+strict trace lower bound is \(2913/40000\).
+
+The prior small-slack panels supply the faces at \(L=1/2000\),
+\(L=9/10000\), and \(q=187/500\). The clearance certificate supplies
+the face \(L=1/1000\). Inside the hull \(q\in[7/20,11/25]\),
+\(L\in[0,47/4000]\), the joined union is
+\[
+[37/100,11/25]\times[0,47/4000]
+\ \cup\
+[7/20,11/25]\times[1/1000,47/4000]
+\]
+in the \(q,L\) coordinates. Its uniform directed floor is
+\(28159/10^{12}\). The remaining part of the hull is
+\([7/20,37/100)\times[0,1/1000)\). The global trial remains open.
+
+The existing driver checks every coordinate stratum of the join and
+records the digest of all ordered tile results.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --remaining-slack | cmp - remaining-slack.exact.json
+~~~
+
+[Exact transcript](remaining-slack.exact.json)
