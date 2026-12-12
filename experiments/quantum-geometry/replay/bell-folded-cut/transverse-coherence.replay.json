@@ -1,0 +1,166 @@
+{
+  "absolute_floor_multipliers": [
+    "27197379/208000000",
+    "9280227/208000000"
+  ],
+  "added_settings": [
+    "ZZXX",
+    "ZZXY",
+    "ZZXZ",
+    "ZZYX",
+    "ZZYY",
+    "ZZYZ"
+  ],
+  "baseline_fixture_sha256": "ac18b3e95473b4c68053cfb246cd41af3ffc91fc97a5108a6310018bc79e18e2",
+  "baseline_replay_byte_identical": true,
+  "baseline_settings": [
+    "XXIX",
+    "XXIZ",
+    "YYIX",
+    "YYIZ",
+    "ZZIX",
+    "ZZIZ",
+    "ZZZX",
+    "ZZZY",
+    "ZZZZ"
+  ],
+  "baseline_source_sha256": "edf8611e76a5548f1e33517e0f986dc38880ec45ea09cc7f24d965b7c76f11a9",
+  "checked_diagonal_vertices": 128,
+  "conditional_moments": [
+    "IIXI",
+    "IIXX",
+    "IIXY",
+    "IIXZ",
+    "IIYI",
+    "IIYX",
+    "IIYY",
+    "IIYZ"
+  ],
+  "critical_cap_squared": "7463/1250000",
+  "example": {
+    "absolute_floor_lower_bounds": [
+      "27197379/3200000000",
+      "9280227/3200000000"
+    ],
+    "determinant_slack": "3/625000",
+    "moment_abs_cap": "1/100",
+    "norm_cap": "1/100",
+    "rational_TC_lower_bound": "13/200"
+  },
+  "model": "conditional SR|TC product at the common selected cut",
+  "omitted_coordinates": {
+    "IIXI": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "norm": "2/25",
+      "retained_transverse_moments": 7
+    },
+    "IIXX": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "(sqrt(606)-9)/125",
+      "retained_transverse_moments": 7
+    },
+    "IIXY": {
+      "TC_rank": 2,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "sqrt(21)/25",
+      "retained_transverse_moments": 7
+    },
+    "IIXZ": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "(sqrt(14329)-77)/500",
+      "retained_transverse_moments": 7
+    },
+    "IIYI": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "norm": "2/25",
+      "retained_transverse_moments": 7
+    },
+    "IIYX": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "(sqrt(606)-9)/125",
+      "retained_transverse_moments": 7
+    },
+    "IIYY": {
+      "TC_rank": 2,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "sqrt(21)/25",
+      "retained_transverse_moments": 7
+    },
+    "IIYZ": {
+      "TC_rank": 3,
+      "ambient_floors": [
+        0,
+        0
+      ],
+      "matched_baseline_outcome_weights": 192,
+      "matched_outcome_weights_with_one_setting_omitted": 352,
+      "norm": "(sqrt(14329)-77)/500",
+      "retained_transverse_moments": 7
+    }
+  },
+  "outside_product_control": {
+    "TC_reduction_and_ZT_pinching_equal_nominal": true,
+    "matched_outcome_weights": 384,
+    "minus_ambient_floor": "0",
+    "nominal_wrong_weights": [
+      "1083/208000",
+      "361/208000"
+    ]
+  },
+  "planar_control": {
+    "matched_outcome_weights": 320,
+    "omitted_word": "IIYY",
+    "sharp_norm_at_nominal_data": "sqrt(21)/25",
+    "with_ZZXY": 352
+  },
+  "product_equalities": 4,
+  "sharp_TC_floor": "max(0,(k+b-sqrt((k-b)^2+4*epsilon^2))/2)",
+  "strict_product_gap_lower_bound": "119398926359967353383/16000000000000000000000000",
+  "weak_block_minima": [
+    "439/6250",
+    "17/200"
+  ],
+  "weak_ray_coupler_squared_norm_before_normalization": "256/257",
+  "zero_coherence_absolute_floors": [
+    "11939649381/1300000000000",
+    "4074019653/1300000000000"
+  ]
+}
