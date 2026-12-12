@@ -34,3 +34,23 @@ python3 -IBS verify.py | cmp - exact.json
 ~~~
 
 The replay covers 2,304 middle cells, 17 tiny cells, six moderate cells and one joint tile. The signed evaluators split the normalized square \([0,1]^2\). The tiny evaluator starts with the physical enclosing square \([0,\kappa_{\max}]^2\). At each closed split the ordered intersection is empty exactly when the first lower endpoint exceeds the second upper endpoint. Transposition exchanges the two deficits and preserves the bound, including the diagonal and saturation. The replay verifies the directed minima, tree coverage and the closed geometric joins. It uses the shared signed evaluator with an explicit interval domain and runs the mixed and first-order cofactor identity checks. [Verified arithmetic](verify.py) · [Eastern evaluator](east_floor.py)
+
+## Moderate \(f\) extension
+
+At trial \(3583/250\) and marked square \(5427/20000\), the same bounds exclude a guarded crossing on the closed cell
+\[
+(y,f,q,L)\in[357/1000,183/500]\times[3/1000,1/250]
+\times[12/25,49/100]\times[0,21/2000].
+\]
+The cell shares the \(f=3/1000\) face with the original moderate region and its entire \(L\le1/2000\) band lies in the earlier tiny region. The extension therefore covers the adjoining \(f>3/1000\) portion above that band.
+
+The replay checks all 24 panels, including the join at \(L=1/2000\). The ordered deficit trees have 709 positive leaves and the transposed trees cover the other order. Throughout the cell, \(t\ge2/625\). The floor is \(E\ge428839/10^{12}>0\). At the weakest leaf the same bound without the retained first-order credit has downward bracket \([-85437427,-85437426]/10^{12}\). The mixed credit and retained first-order credit act on the distinct coefficient channels described above.
+
+Run from this directory with assertions enabled.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_moderate_f.py | cmp - moderate-f.exact.json
+~~~
+
+[Verifier](verify_moderate_f.py) · [Exact transcript](moderate-f.exact.json)
