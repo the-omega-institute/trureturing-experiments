@@ -57,3 +57,5 @@ python3 -IB verify_bell_cut.py | cmp exact.json -
 ~~~
 
 The four-dimensional obstruction applies to one recorded planar setting and outcome per wing with input-independent setting and postprocessing randomness. The exact eight-dimensional realization assumes code-preserving site maps, a coherent qubit route and a joint analyzer on the arrived marked factors. Native regional placement, coherent delivery by native comparison maps and a native analyzer remain open. The reproduction checks the declared finite model.
+
+[Exact minimax error of the fixed planar channel](planar-minimax.md)
