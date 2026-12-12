@@ -47,8 +47,29 @@ The two translates of the Schwartz envelope \(\widehat\psi\) in \(\widehat f_N\)
 
 Meanwhile \(R'_{0101}=-\tfrac12\partial_t^2 f_N=\tfrac12\psi\cos N(t-x_3)+O_{L^2}(N^{-1})\). The linearized Ricci tensor has \(L^2\) norm \(O(N^{-1})\) because the trace is zero, the divergence uses transverse derivatives, and the two leading second derivatives cancel in the wave operator. The same leading term survives in \(C'_{0101}\), whose \(L^2\) norm tends to \(\|\psi\|_2/(2\sqrt2)\) by oscillatory averaging. Thus these particular two measured norms give no uniform linear \(L^2\) estimate even for one laboratory-frame component of the gauge-invariant Weyl variation. This result uses finite relative energy in the spacelike channel and imposes no field equation on the direction \(h_N\).
 
+## Sharp weight for laboratory components
+
+Let \(D\) be the square root of the sum of squared amplitude norms defined above. At timelike \(K\) the spherical formula controls the rest-frame Weyl components and \(b=(\xi-1/6)\widehat S\). At spacelike \(K\), write \(X_{ab}=\widehat C'_{wawb}\) in the Breit frame. With \(s=E/Q\) the fiber measure is \(ds\,d\varphi/2\), and the azimuth-independent part of the amplitude is \(((3s^2-1)/2)X_{00}-b\). Its integrated norm controls both \(X_{00}\) and \(b\) because the two real basis functions are independent on \([1,\Lambda]\). The harmonics of degree one and two have nonzero radial weights on the interior and control the other four components. All constants are independent of \(K\) at fixed \(\Lambda>1\). In either adapted frame the transverse Weyl block is a signed Schouten product of \(X\) and the diagonal metric \(\gamma\), hence the entire tensor has Euclidean component norm bounded by a constant times \(\|X\|\).
+
+View the Weyl tensor as a bilinear form on bivectors. A pure boost of rapidity \(r\) couples one time-space plane. On bivectors it preserves the boost-plane and perpendicular-plane area elements, and acts on the four other elements by two two-dimensional boost blocks. Its Euclidean operator norm on bivectors is \(e^r\). Changing both bivector indices thus increases the tensor norm by at most \(e^{2r}=(|\tau|+Q)^2/|\kappa|\). Put
+
+\[
+ w(K)=\frac{|\kappa|}{\tau^2+Q^2} .
+\]
+
+Since \(w(K)e^{2r}\le2\), integrating over the two cones gives
+
+\[
+ \|w\widehat C'_{\rm lab}\|_{L^2_K}
+   +|\xi-1/6|\|S\|_{L^2_{t,x}}\le C_\Lambda D.
+\]
+
+The negative timelike integral follows from reality. The null set in Fourier space has measure zero. The constant absorbs the Fourier Plancherel normalization. The Weyl norm sums the squared absolute values of its laboratory components.
+
+No power \(w^\alpha\) with \(0\le\alpha<1\) can replace \(w\) with a uniform constant. Choose a bounded positive-measure neighborhood of an offset \(z\) where \(\widehat\psi(z)\) and \(z_3-z_0\) are bounded away from zero. Such a neighborhood exists for every nonzero \(\psi\). On its translate by \(N\ell\), the Fourier symbol of \(C'_{0101}\) times \(N^{-2}\) tends uniformly to \(1/2\). Using the two Fourier translates of the cosine, the positive translate contributes \(\widehat\psi(z)/4+O(N^{-1})\) and the remote translate decays faster than any inverse power. On this neighborhood \(w\) is of order \(N^{-1}\). Thus \(\|w^\alpha\widehat C'_{\rm lab}\|_2\) is bounded below by a positive constant times \(N^{-\alpha}\) while \(D=O(N^{-1})\).
+
 ## Replay
 
-The companion uses rational null momenta to check the crossed stress formula and the one-radius rank defect, then verifies the coefficient scaling in both cones along explicit null-frequency translates.
+The companion uses rational null momenta to check the crossed stress formula and the one-radius rank defect, then verifies the boost on bivectors and the weighted coefficient scaling in both cones along explicit null-frequency translates.
 
     python3 ch39-radiation-crossed-curvature.py

@@ -2,7 +2,7 @@
 """Check the crossed stress identity, Breit rank and null-frequency scaling."""
 
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 
 
 SIGN = (-1, 1, 1, 1)
@@ -74,6 +74,29 @@ def check_crossing():
     print("One Breit radius has rank five. Adding another radius gives rank six.")
 
 
+def check_bivector_boost():
+    gamma, gamma_velocity = Fraction(5, 3), Fraction(4, 3)
+    boost = ((gamma, 0, 0, gamma_velocity), (0, 1, 0, 0),
+             (0, 0, 1, 0), (gamma_velocity, 0, 0, gamma))
+    bivectors = list(combinations(range(4), 2))
+    induced = [[boost[i][k] * boost[j][l] - boost[i][l] * boost[j][k]
+                for k, l in bivectors] for i, j in bivectors]
+    eigenvectors = (
+        ((1, 0, 0, 0, -1, 0), gamma + gamma_velocity),
+        ((0, 1, 0, 0, 0, -1), gamma + gamma_velocity),
+        ((0, 0, 1, 0, 0, 0), Fraction(1)),
+        ((0, 0, 0, 1, 0, 0), Fraction(1)),
+        ((1, 0, 0, 0, 1, 0), gamma - gamma_velocity),
+        ((0, 1, 0, 0, 0, 1), gamma - gamma_velocity),
+    )
+    assert rank([list(map(Fraction, vector)) for vector, _ in eigenvectors]) == 6
+    for vector, eigenvalue in eigenvectors:
+        assert [sum(a * b for a, b in zip(row, vector)) for row in induced] == [
+            eigenvalue * value for value in vector
+        ]
+    print("The rational boost on bivectors has the six predicted eigenvalues.")
+
+
 def check_null_scaling():
     for frequency in map(Fraction, (10, 100, 1000)):
         for shift, transverse_ratio in ((Fraction(1), Fraction(1)), (Fraction(-1), Fraction(9, 16))):
@@ -84,10 +107,14 @@ def check_null_scaling():
             amplitude = transverse_velocity_sq * metric_mode / 4
             weyl_0101 = (temporal**2 / 2 + invariant / 4) * metric_mode
             assert abs(frequency * amplitude - transverse_ratio / 2) == transverse_ratio / (4 * frequency)
-            assert abs(weyl_0101 - Fraction(1, 2)) <= Fraction(1, 1) / frequency
+            assert abs(weyl_0101 - Fraction(1, 2)) <= 1 / frequency
+            weight = abs(invariant) / (frequency**2 + temporal**2)
+            assert 1 / (2 * frequency) <= weight <= 2 / frequency
+            assert weight * weyl_0101 <= 5 * amplitude
     print("On both sides of a null translate, the readout scales as N^-1 while Weyl stays nonzero.")
 
 
 if __name__ == "__main__":
     check_crossing()
+    check_bivector_boost()
     check_null_scaling()
