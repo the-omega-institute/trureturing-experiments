@@ -61,3 +61,5 @@ The four-dimensional obstruction applies to one recorded planar setting and outc
 [Exact minimax error of the fixed planar channel](planar-minimax.md)
 
 [Joint calibration coverage for the pair click effect](joint-effect-coverage.md)
+
+[Parity-dependent selection and full-cut support](parity-selection.md)
