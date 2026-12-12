@@ -11,7 +11,7 @@ The mixed spatial stress in Fourier space is \(2b_0 a_{\mathrm{bg}}(t)^{-4}G(t,q
 Use \(\widehat h(\omega,q)=\int e^{-i\omega u}h_x(u,q)\,du\). For \(h\ne0\), let \(m\) be the largest integer for which both functions \(\partial_\omega^j\widehat h(\pm k,q)\) vanish for \(j<m\) and all \(q\ne0\). Then
 \[
 \lim_{t\to+\infty} t^{m+3}\lVert G(t)\rVert_2
-= \frac{2^{m+1}(m+2)!}{m!}
+= \frac{2(m+2)!}{m!}
 \left(\sum_{\pm}\left\|k^2\partial_\omega^m\widehat h(\pm k,q)\right\|_2^2\right)^{1/2}
 >0. \tag{1}
 \]
@@ -27,7 +27,7 @@ The remainder is bounded by \(C_N t^{-N-2}\int_a^b\|P_x(u,\cdot)\|_2\,du\) for \
 M_{m+2,\pm}=i^{m+2}\,\frac{4k^2(m+2)!}{m!}\,
  \partial_\omega^m\widehat h(\pm k,q).
 \]
-If all orders vanished, the entire time Fourier transform would vanish for each \(q\ne0\), and Plancherel would give \(h=0\). Continuity for \(q\ne0\) turns a surviving derivative into a nonzero \(L^2\) profile. The interference integral between the two profiles tends to zero. In spatial polar coordinates it is the Fourier transform at \(2t\) of the \(L^1(dr)\) function \(r^2\int_{\mathbb S^2}\langle M_{m+2,+}(r\theta),M_{m+2,-}(r\theta)\rangle\,d\theta\), extended by zero to \(r<0\), where the inner product is linear in the first argument. The \(L^1\) bound follows from Cauchy–Schwarz. This yields (1). The calculation uses the continuum \(\mathbb R^3\) spatial spectrum. [Analytic power derivative in Mathlib](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/IteratedDeriv/Analytic.lean#L31) · [Riemann–Lebesgue lemma in Mathlib](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean#L212)
+If all orders vanished, the entire time Fourier transform would vanish for each \(q\ne0\), and Plancherel would give \(h=0\). Continuity for \(q\ne0\) turns a surviving derivative into a nonzero \(L^2\) profile. The interference integral between the two profiles tends to zero. In spatial polar coordinates it is the Fourier transform at \(2t\) of the \(L^1(dr)\) function \(r^2\int_{\mathbb S^2}\langle M_{m+2,+}(r\theta),M_{m+2,-}(r\theta)\rangle\,d\theta\), extended by zero to \(r<0\), where the inner product is linear in the first argument. The \(L^1\) bound follows from Cauchy–Schwarz. The limit is therefore \(\frac12(\sum_\pm\|M_{m+2,\pm}\|_2^2)^{1/2}\), which yields (1). The calculation uses the continuum \(\mathbb R^3\) spatial spectrum. [Analytic power derivative in Mathlib](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/IteratedDeriv/Analytic.lean#L31) · [Riemann–Lebesgue lemma in Mathlib](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean#L212)
 
 Each complex leading half-wave is also separately identifiable from the late field.
 \[
@@ -63,3 +63,8 @@ python3 ch39-conformal-tt-null-tail.py
 ```
 
 The script checks rational enclosures for the first surviving moment at \(m=0,1,2,3\), at four signed frequencies. It integrates the complex moments of a positive compact polynomial fixture with exact rational bounds for the Taylor remainder of the exponential. It also checks the polynomial TT construction over exact integer directions. The finite calculations accompany the continuum norm, support and extraction proofs above.
+
+The replay also compares the first moment on each of the two phase profiles
+with the time transform of the metric history. Its rational enclosures
+verify the factor of one half from the cosine decomposition before taking
+the spatial norm.

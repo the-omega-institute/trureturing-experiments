@@ -52,7 +52,8 @@ def check_moments(frequency):
     bump = [0] * width + [(-1)**j * comb(width, j) for j in range(width + 1)]
     base, base_error = fourier_moment(bump, 0, frequency)
     assert max(map(abs, base)) > base_error
-    source = wave(wave(bump, frequency), frequency)
+    history = bump
+    source = wave(wave(history, frequency), frequency)
     for order in range(4):
         for moment in range(order + 2):
             parts, error = fourier_moment(source, moment, frequency)
@@ -67,6 +68,15 @@ def check_moments(frequency):
         assert overlap_radius < Fraction(1, 10**20)
         assert all(abs(got - want) <= overlap_radius for got, want in zip(parts, predicted))
         assert max(map(abs, parts)) > error
+        history_moment, history_error = fourier_moment(history, order, frequency)
+        # The leading half-wave amplitude is M_(m+2)/2. The two extra
+        # time derivatives in the null jet produce i² = -1.
+        half_wave_factor = -2 * frequency**2 * (order + 1) * (order + 2)
+        half_wave_error = error / 2 + abs(half_wave_factor) * history_error
+        assert half_wave_error < Fraction(1, 10**20)
+        assert all(abs(observed / 2 - half_wave_factor * original) <= half_wave_error
+                   for observed, original in zip(parts, history_moment))
+        history = wave(history, frequency)
         source = wave(source, frequency)
         print(f"omega={frequency:+d}, m={order}: {first} vanishing moments, "
               f"first coefficient magnitude {abs(complex(*parts)):.8e}")
@@ -89,4 +99,5 @@ def check_tt_symbol():
 if __name__ == "__main__":
     for frequency in (-2, -1, 1, 2):
         check_moments(frequency)
+    print("Half-wave prefactor: all sixteen rational enclosures passed")
     check_tt_symbol()
