@@ -82,3 +82,27 @@ the joined band.
 set -o pipefail
 python3 -IBS verify_moderate_f.py --tile east-lower-q.exact.json | cmp - east-lower-q.exact.json
 ~~~
+
+## East certificates down to \(q=0.45\)
+
+Two closed certificates cover \(q\in[0.45,0.46]\),
+\(f\in[0.004,0.005]\), \(L\in[0,0.0105]\), and both physical shifted
+deficit orders with the same signed evaluator, including zero slack.
+
+| Fixture | \(y\) | Closed panels | Positive ordered leaves | Directed floor |
+| --- | --- | ---: | ---: | ---: |
+| [Lower y](east-q45-seam.exact.json) | \([0.356,0.357]\) | 56 | 2,216 | \(1267700/10^{12}\) |
+| [Upper y](east-q45-above-seam.exact.json) | \([0.357,0.366]\) | 208 | 11,245 | \(1020260/10^{12}\) |
+
+The two certificates meet at \(y=0.357\). For \(y\in[0.357,0.366]\)
+the upper certificate shares its full \(q=0.46\) face with the preceding
+band, producing coverage from \(q=0.45\) to \(q=0.49\) with a directed
+floor of \(1003568/10^{12}\). For \(y\in[0.356,0.357)\) these fixtures
+cover \(q\in[0.45,0.46]\). The East evaluator starts at \(y=0.356\).
+The global trial remains open.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_moderate_f.py --tile east-q45-seam.exact.json | cmp - east-q45-seam.exact.json
+python3 -IBS verify_moderate_f.py --tile east-q45-above-seam.exact.json | cmp - east-q45-above-seam.exact.json
+~~~
