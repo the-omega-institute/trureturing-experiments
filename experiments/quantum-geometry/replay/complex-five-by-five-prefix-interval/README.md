@@ -120,3 +120,5 @@ with smallest squared singular value at most \(1/500000\).
 The exact quadratic adjugate coefficient map and the full latitude budget give the stronger strict bound \(M<143453/10000=14.3453\). For the lower goal \(14.34\), a hypothetical crossing must have \(3/100000<f<2/125\). [Proof and exact replay](adjugate-cutoff.md)
 
 The joint Haar moments of row and column coefficient Grams and of their complements control quadratic cancellation over the previously unresolved range. Together with the higher-spectrum exclusions, they give the strict global upper bound \(M<717/50=14.34\). [Proof and exact replay](complementary-haar.md)
+
+Using the same pencil at two crossing levels and retaining the first-order compatibility term gives the strict bound \(M<179227/12500=14.33816\). [Two-level crossing proof and exact replay](parametric-crossing.md)

@@ -1,0 +1,118 @@
+{
+  "trial_trace": "71691/5000",
+  "crossing_threshold": "543/2000",
+  "preliminary": {
+    "a_max": "3309/25000",
+    "budget_max": "3649827/12500000",
+    "h": "29807/50000",
+    "eta": "8833/64000",
+    "reference_crossing": "69/250",
+    "reference_endpoint_excesses": [
+      "186041/112500000",
+      "7081/3125000"
+    ],
+    "defect_upper": "5160540827/142830000000",
+    "R_upper": "738264189/1427637500"
+  },
+  "y_window": [
+    "2/25",
+    "23/50"
+  ],
+  "closed_tiles_total": 9703,
+  "covers": {
+    "low": {
+      "closed_tiles": 2821,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "50006523/1000000000000",
+      "minimizing_tile_ylo_yhi_flo_fhi": [
+        "50921/163840",
+        "7957/25600",
+        "0",
+        "3/100000"
+      ],
+      "f_interval": [
+        "0",
+        "3/100000"
+      ]
+    },
+    "remaining": {
+      "closed_tiles": 6836,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "25006961/500000000000",
+      "minimizing_tile_ylo_yhi_flo_fhi": [
+        "34393/102400",
+        "137591/409600",
+        "1981/12800000",
+        "5559/25600000"
+      ],
+      "f_interval": [
+        "3/100000",
+        "2/125"
+      ]
+    },
+    "middle": {
+      "closed_tiles": 8,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "132558691/500000000000",
+      "minimizing_tile_ylo_yhi_flo_fhi": [
+        "73/200",
+        "311/800",
+        "2/125",
+        "21/1000"
+      ],
+      "f_interval": [
+        "2/125",
+        "21/1000"
+      ]
+    },
+    "high_start": {
+      "closed_tiles": 30,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "71249569/1000000000000",
+      "minimizing_tile_ylo_yhi_flo_fhi": [
+        "2089/6400",
+        "527/1600",
+        "21/1000",
+        "21/1000"
+      ],
+      "f_interval": [
+        "21/1000",
+        "21/1000"
+      ]
+    },
+    "high_end": {
+      "closed_tiles": 7,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "181609531/125000000000",
+      "minimizing_tile_ylo_yhi_flo_fhi": [
+        "127/400",
+        "73/200",
+        "9/100",
+        "9/100"
+      ],
+      "f_interval": [
+        "9/100",
+        "9/100"
+      ]
+    },
+    "spectral_cap": {
+      "closed_tiles": 1,
+      "strict_margin": "1/20000",
+      "minimum_tile_floor_rounded_down": "656190139/1000000000000",
+      "f_interval": [
+        "9/100",
+        "1"
+      ],
+      "minimizing_tile_ylo_yhi": [
+        "2/25",
+        "23/50"
+      ]
+    }
+  },
+  "former_scalar_gap": {
+    "y": "8/25",
+    "f": "1/200",
+    "scalar_floor": "-129236031579929/22622589600000000",
+    "excess_floor_rounded_down": "2339590891/1000000000000"
+  }
+}
