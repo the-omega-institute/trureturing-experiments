@@ -145,3 +145,5 @@ python3 -IBS verify_orthogonal_latitude.py | cmp - orthogonal-latitude.exact.jso
 ~~~
 
 [Exact replay](orthogonal-latitude.exact.json)
+
+[Joint latitude bound for two orthogonal coupled slices](two-coupled-directions.md)
