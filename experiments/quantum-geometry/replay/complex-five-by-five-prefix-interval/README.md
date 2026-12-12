@@ -128,3 +128,5 @@ Using the same pencil at two crossing levels and retaining the first-order compa
 An exact exclusion at trial \(14337/1000\) sharpens the interval to \(12\le M_{\mathbb C}<14.337\). The proof uses the row and column deficits remaining after the bottom diagonal is charged. The exterior and residual certificates share one final crossing of the same matrix pencil. [Proof and exact replay](residual-cofactor-crossing.md)
 
 The residual row and column Gram constraint further tightens the bound to 14.3357. [Proof and exact replay](residual-gram-crossing.md)
+
+The joint shifted Gram deficits and exact third Haar moment give the strict upper bound 14.335. [Proof and exact replay](residual-gram-crossing-14335.md)
