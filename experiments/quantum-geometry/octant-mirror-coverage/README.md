@@ -2,8 +2,9 @@
 
 This is a computer-assisted argument for the family $T_\lambda$ in
 [the mirror-line problem](https://github.com/the-omega-institute/trureturing-books/issues/9710).
-For positive algebraic $\lambda$ of degree at most eight, every rational direction
-on the **whole closed face** has a finite address exactly when $\lambda=1$.
+For positive algebraic $\lambda$ of degree at most ten, every rational direction
+on the **whole closed face** reaches a coordinate ray or the centre in finitely
+many steps exactly when $\lambda=1$.
 It leaves the general degree and the coverage of an edge alone open.
 
 Run from the experiments repository root with Python 3.11 and SymPy 1.14.0.
@@ -109,6 +110,44 @@ count real roots exactly.
 | 6 | 1408 | 6 | 5 | 3 | 1 | 0 | 1 |
 | 7 | 64855 | 136 | 93 | 81 | 12 | 0 | 0 |
 | 8 | 363987 | 145 | 111 | 94 | 16 | 1 | 0 |
+
+## The edge residue condition in any degree
+
+Let $F(X)=X^nf(1/X)$, where $f$ is the monic minimal polynomial of
+$\lambda$. Put $m=|F(2)|$. It is odd because $F(0)=1$. If $m>1$,
+the edge direction $(1,m-1,0)$ has no finite address. Indeed $F$ is a
+primitive irreducible polynomial vanishing at $\theta=1/\lambda$.
+By Gauss's lemma every integer polynomial vanishing at $\theta$ is divisible
+by $F$ in $\mathbb Z[X]$. Thus evaluation at 2 modulo $m$ defines a
+homomorphism on $\mathbb Z[\theta]$. The unscaled backward edge step
+subtracts the smaller coordinate from the larger and multiplies the smaller
+by $\theta$. Under this homomorphism the sum stays zero and the ordered
+pair doubles, since $x-y=2x$ when $x+y=0$. Two is a unit. Neither
+coordinate can vanish and the third stays zero, so neither terminal event
+is possible. Compare the [frozen face residue theorem](https://github.com/the-omega-institute/trureturing/blob/76b8d1c8bb86e223a78203fdeca0d671e1e2f086/D5/S3/Quantum/AURICOmega/Subdivision/FaceResidue.lean).
+
+For each sign $\epsilon=\pm1$ require $F(2)=\epsilon$. Before choosing
+$a_k$, store $c=(\sum_{i<k}2^ia_i-\epsilon)/2^k$. The initial value is
+0 or 1. At each step only coefficients with $a_k+c$ even are possible,
+and the new value is $(a_k+c)/2$. At the constant term require $a_n=-c$.
+This uses only necessary conditions and the last equality enforces the sign.
+
+For degrees 5 through 8 the program also generates the complete list
+without this pruning, preserving the individual witnesses above.
+Filtering those lists afterwards gives exactly the same polynomials.
+For the higher degrees the residue condition is used from the start.
+
+| Degree | After residue and Newton bounds | After endpoint signs | After disk test | Remaining |
+|---|---:|---:|---:|---:|
+| 5 | 29 | 22 | 0 | 0 |
+| 6 | 71 | 32 | 0 | 0 |
+| 7 | 531 | 384 | 2 | 2 |
+| 8 | 2364 | 887 | 2 | 2 |
+| 9 | 19976 | 13376 | 8 | 8 |
+| 10 | 132736 | 53028 | 8 | 8 |
+
+All 16 remaining degree-nine and degree-ten polynomials have a conjugate
+meeting the half-plane criterion.
 
 ## Certificate checks
 

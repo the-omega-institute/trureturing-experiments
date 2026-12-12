@@ -20,23 +20,32 @@ def stable(f):
     return True
 
 
-def candidates(n):
+def candidates(n, *, residue=False):
     """Use Newton sums to bound the next monic coefficient."""
     S = [0] + [(n * 6**k - 1) // 5**k for k in range(1, n + 1)]
     B = [(comb(n, k) * 6**k - 1) // 5**k for k in range(n + 1)]
     counts = Counter()
 
-    def dfs(f, p):
+    def dfs(f, p, carry):
         k = len(f)
         b = sum(f[i] * p[k - i] for i in range(1, k))
         lower = max(-B[k], -((S[k] + b) // k))
         u = min(B[k], (S[k] - b) // k)
         if k < n:
-            for a in range(lower, u + 1):
-                yield from dfs(f + [a], p + [-b - k * a])
+            choices = range(lower, u + 1)
+            if carry is not None:
+                choices = range(lower + (lower + carry) % 2, u + 1, 2)
+            for a in choices:
+                next_carry = None if carry is None else (carry + a) // 2
+                yield from dfs(f + [a], p + [-b - k * a], next_carry)
             return
+        if carry is not None:
+            lower = max(lower, -carry)
+            u = min(u, -carry)
         for a in range(lower, min(u, -1) + 1):
             v = f + [a]
+            if carry is not None:
+                assert abs(sum(c << i for i, c in enumerate(v))) == 1
             counts["bound"] += 1
             if sum(v) <= 0 or sum(v[::2]) <= sum(v[1::2]):
                 continue
@@ -53,7 +62,9 @@ def candidates(n):
             counts["remain"] += 1
             yield tuple(v)
 
-    out = list(dfs([1], [n]))
+    # Each initial carry fixes one sign of the reciprocal evaluation.
+    starts = (0, 1) if residue else (None,)
+    out = sorted(v for c in starts for v in dfs([1], [n], c))
     print(n, counts)
     return out
 
@@ -325,6 +336,17 @@ def main():
             if kind != "half-plane":
                 print(v, kind, data)
         print("degree", n, counts)
+        direct = [v for v in fs if abs(sum(a << i for i, a in enumerate(v))) == 1]
+        assert direct == candidates(n, residue=True)
+        print("residue survivors", n, len(direct))
+    for n in (9, 10):
+        fs = candidates(n, residue=True)
+        assert len(fs) == 8
+        for v in fs:
+            kind, data = classify(v)
+            assert kind == "half-plane"
+            print(v, kind, data)
+        print("degree", n, "verified", len(fs))
 
 
 if __name__ == "__main__":
