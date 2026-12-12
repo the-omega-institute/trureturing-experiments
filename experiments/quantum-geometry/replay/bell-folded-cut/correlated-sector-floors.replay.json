@@ -1,0 +1,125 @@
+{
+  "SR_floors": [
+    "761/800",
+    "779/2400"
+  ],
+  "TC_floor": "439/6250",
+  "a_bounds": [
+    "1/25",
+    "3/50"
+  ],
+  "absolute_floors": [
+    "11939649381/1300000000000",
+    "4074019653/1300000000000"
+  ],
+  "added_settings": [
+    "ZZZX",
+    "ZZZY",
+    "ZZZZ"
+  ],
+  "added_words": [
+    "IIIY",
+    "IIZI",
+    "IIZX",
+    "IIZY",
+    "IIZZ"
+  ],
+  "boundary_radicands_XYZ": [
+    "9696/15625",
+    "336/625",
+    "14329/15625"
+  ],
+  "coherent_T_reset": {
+    "absolute_moment": "361/2600",
+    "absolute_wrong_weights": [
+      "1083/208000",
+      "361/208000"
+    ],
+    "ambient_floors": [
+      "0",
+      "0"
+    ],
+    "distinguishing_word": "IIXI",
+    "matched_outcome_weights": 192,
+    "squared_detector_error": "1",
+    "target_kernel_dimensions": [
+      2,
+      6
+    ]
+  },
+  "conditional_floors": [
+    "334079/5000000",
+    "341981/15000000"
+  ],
+  "dual_C_axis": [
+    "108/257",
+    "32/257",
+    "231/257"
+  ],
+  "dual_nonzero_matrices_per_ensemble": 1,
+  "gap_sha256": "a7a8d5b5176fec9aeb502754b7a679ed58f2f31eb4550f0fbf21cbcecc916789",
+  "nominal_absolute_floors": [
+    "110827/10400000",
+    "112993/31200000"
+  ],
+  "other_TC_block_minimum": "17/200",
+  "r_bounds": [
+    [
+      "-9/3125",
+      "9/3125"
+    ],
+    [
+      "-136/3125",
+      "136/3125"
+    ],
+    [
+      "-77/12500",
+      "77/12500"
+    ]
+  ],
+  "source_sha256": "e04d0fb57956a51622204aacaa5120674a722f750ab7b25fcd3ca658a7c9c37a",
+  "u_bounds": [
+    "-1/50",
+    "1/50"
+  ],
+  "v_bounds": [
+    [
+      "891/3125",
+      "909/3125"
+    ],
+    [
+      "-136/3125",
+      "136/3125"
+    ],
+    [
+      "7623/12500",
+      "7777/12500"
+    ]
+  ],
+  "vertices_per_ensemble": 512,
+  "w_bounds": [
+    "35739/260000",
+    "36461/260000"
+  ],
+  "worst_block_bloch": [
+    "918/3125",
+    "272/3125",
+    "3927/6250"
+  ],
+  "worst_block_bloch_norm": "4369/6250",
+  "worst_vertex": {
+    "a": "3/50",
+    "r": [
+      "9/3125",
+      "136/3125",
+      "77/12500"
+    ],
+    "u": "-1/50",
+    "v": [
+      "909/3125",
+      "136/3125",
+      "7777/12500"
+    ],
+    "w": "35739/260000"
+  }
+}
