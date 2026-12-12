@@ -1,0 +1,109 @@
+{
+  "triangle": {
+    "flat": {
+      "energy": "0",
+      "lorentz_trace": "4",
+      "axial_derivatives": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "rotating": {
+      "energy": "16/25",
+      "lorentz_trace": "36/25",
+      "axial_derivatives": [
+        "24/25",
+        "24/25",
+        "24/25"
+      ]
+    },
+    "half_turn": {
+      "energy": "1",
+      "lorentz_trace": "0",
+      "axial_derivatives": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "minus_I": {
+      "energy": "0",
+      "lorentz_trace": "4",
+      "axial_derivatives": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "pinned": {
+    "axial_derivatives": [
+      "24/25",
+      "-24/25"
+    ],
+    "total_energy": "18/25",
+    "lorentz_traces": [
+      "64/25",
+      "64/25"
+    ]
+  },
+  "all_free": {
+    "weights": [
+      14,
+      14,
+      25
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "weighted_axial_derivatives": [
+      [
+        "-336/25",
+        "336/25",
+        "336/25",
+        "0",
+        "0"
+      ],
+      [
+        "336/25",
+        "0",
+        "0",
+        "-336/25",
+        "-336/25"
+      ],
+      [
+        "0",
+        "-336/25",
+        "-336/25",
+        "336/25",
+        "336/25"
+      ]
+    ],
+    "lorentz_traces": [
+      "36/25",
+      "36/25",
+      "196/625"
+    ],
+    "total_energy": "1024/25"
+  }
+}

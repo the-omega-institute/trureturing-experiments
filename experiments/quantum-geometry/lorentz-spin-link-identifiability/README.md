@@ -35,3 +35,7 @@ Run the rational replay from this directory with Python 3.10 or later.
     python3 -IBS replay.py
 
 The replay checks determinant-one links, both edge directions, the common normalization factors, and the traces of the induced action on the four Hermitian Pauli coordinates. Its stdout matches [the recorded rational witness](replay.json). The inference concerns spin transport on the specified graph. A spacetime model would also need a relation between the graph transport and a coframe, with a law tying the connection to the model's matter variables.
+
+A separate finite graph experiment chooses a loop-trace action. It checks the
+one-face stationary classes and exact nonflat stationary points created by
+competing faces. [Cycle action and replay](cycle-dynamics.md)
