@@ -595,9 +595,9 @@ def coupled_cofactor_floor(box):
 
         # The correction is nonnegative on the physical deficit interval.
         # Keep the quadratic whole when it is increasing on this interval.
-        extra_hi = (r + 1 - ql) * s_hi - ql * s_lo**2 / (2 * (1 - ql))
-        if r + 1 - ql >= ql * s_hi / (1 - ql):
-            extra_hi = (r + 1 - ql) * s_hi - ql * s_hi**2 / (2 * (1 - ql))
+        extra_hi = (r + 1) * s_hi - ql * s_lo**2 / (2 * (1 - ql))
+        if r + 1 >= ql * s_hi / (1 - ql):
+            extra_hi = (r + 1) * s_hi - ql * s_hi**2 / (2 * (1 - ql))
         assert r + 1 >= 2 * qu and extra_hi >= 0
         candidates.append(charge_cancellation(r**2 + shift_lo, r**2 + shift_hi + extra_hi, F(1)))
         return max(candidates)
@@ -717,8 +717,8 @@ def main():
     minimum = min(row["minimum_floor_exact"] for row in all_checks)
     scaled_floor = minimum * SCALE // 1
     count = sum(row["closed_leaves"] for row in all_checks)
-    assert minimum > 0 and scaled_floor == 19182
-    assert count == 4232
+    assert minimum > 0 and scaled_floor == 372
+    assert count == 4741
     report = {
         "trial": TRIAL,
         "crossing": s,
