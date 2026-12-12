@@ -1,0 +1,69 @@
+{
+  "chart_site_orders": [
+    [
+      0,
+      32,
+      16,
+      "R"
+    ],
+    [
+      32,
+      0,
+      48,
+      "R"
+    ]
+  ],
+  "record_order": [
+    "phi_plus",
+    "phi_minus",
+    "psi_plus",
+    "psi_minus"
+  ],
+  "record_masses_left_right": [
+    [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ]
+  ],
+  "singlet_and_site_a_plus_left_right": [
+    "289/1352",
+    "289/5000"
+  ],
+  "singlet_and_site_a_plus_gap": "16473/105625",
+  "singlet_and_shared_ab_event_left_right": [
+    "529/2600",
+    "121/2600"
+  ],
+  "singlet_and_shared_ab_event_gap": "51/325",
+  "reference_sum_spectrum": [
+    0,
+    0,
+    0,
+    0,
+    "1/2",
+    "1/2",
+    "3/2",
+    "3/2"
+  ],
+  "attained_equal_reference_fidelities": [
+    "3/4",
+    "3/4"
+  ],
+  "reference_fidelities_with_perfect_left": [
+    "1",
+    "1/4"
+  ],
+  "singlet_and_reference_conditioned_event_at_equal_optimum": [
+    "1587/10400",
+    "363/10400"
+  ],
+  "rotated_fixture_sha256": "dbc43d8fd3b4a78bd845c501b586a983415c458541020e2b4200f8c0a2cbeeae"
+}
