@@ -1,0 +1,161 @@
+{
+  "cases": {
+    "accepted_mixed_complete_parents": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": null,
+      "charged_miss_floor_given_size_cap": "7741509916397416238730752308097609519894748019/774101758948535523387609000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": "19116/9765625",
+      "forward_signal_mass_upper": "30861/312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 0,
+      "null_fold_weighted_loss_upper": "21947782113/610351562500000",
+      "proxy": null,
+      "required_reverse_mass": "0",
+      "signal_fold_weighted_loss_upper": "277749/156250000000",
+      "strictly_excluded": true
+    },
+    "mixed_depth_reverse": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": 1293,
+      "charged_miss_floor_given_size_cap": "38704902250881844375169501756022126323678204543/3870508794742677616938045000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": null,
+      "forward_signal_mass_upper": "49569327/195312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 7,
+      "null_fold_weighted_loss_upper": null,
+      "proxy": {
+        "accept_at_score_at_least": 31,
+        "miss_upper": "31196894583/1000000000000",
+        "paid_records": 1284,
+        "reverse_credit_multiplier": "729043147133838087/250000000000000000",
+        "size_upper": "30652413611/1000000000000",
+        "weighted_cost_upper": "31239852866161913/500000000000000000"
+      },
+      "required_reverse_mass": "31355019/781250000000",
+      "signal_fold_weighted_loss_upper": "240391487428188401152722123/97656250000000000000000000000000",
+      "strictly_excluded": false
+    },
+    "mixed_depth_reverse_excluded": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": 1293,
+      "charged_miss_floor_given_size_cap": "38706146008501029069817554485306985790082275391/3870508794742677616938045000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": null,
+      "forward_signal_mass_upper": "49569327/195312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 7,
+      "null_fold_weighted_loss_upper": null,
+      "proxy": {
+        "accept_at_score_at_least": 31,
+        "miss_upper": "31196894583/1000000000000",
+        "paid_records": 1284,
+        "reverse_credit_multiplier": "729043147133838087/250000000000000000",
+        "size_upper": "30652413611/1000000000000",
+        "weighted_cost_upper": "31239852866161913/500000000000000000"
+      },
+      "required_reverse_mass": "9034497/195312500000",
+      "signal_fold_weighted_loss_upper": "52252142619139030840614849/24414062500000000000000000000000",
+      "strictly_excluded": true
+    },
+    "r262_full_profile_m12": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": 1293,
+      "charged_miss_floor_given_size_cap": "38711673820141849934920011059906361196322590271/3870508794742677616938045000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": null,
+      "forward_signal_mass_upper": "49569327/195312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 7,
+      "null_fold_weighted_loss_upper": null,
+      "proxy": {
+        "accept_at_score_at_least": 31,
+        "miss_upper": "31196894583/1000000000000",
+        "paid_records": 1284,
+        "reverse_credit_multiplier": "729043147133838087/250000000000000000",
+        "size_upper": "30652413611/1000000000000",
+        "weighted_cost_upper": "31239852866161913/500000000000000000"
+      },
+      "required_reverse_mass": "14348907/195312500000",
+      "signal_fold_weighted_loss_upper": "17382234895103166629211819/24414062500000000000000000000000",
+      "strictly_excluded": true
+    },
+    "r262_full_profile_m6": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": 1293,
+      "charged_miss_floor_given_size_cap": "38704211274426741767031694684197204397898165183/3870508794742677616938045000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": null,
+      "forward_signal_mass_upper": "49569327/195312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 7,
+      "null_fold_weighted_loss_upper": null,
+      "proxy": {
+        "accept_at_score_at_least": 31,
+        "miss_upper": "31196894583/1000000000000",
+        "paid_records": 1284,
+        "reverse_credit_multiplier": "729043147133838087/250000000000000000",
+        "size_upper": "30652413611/1000000000000",
+        "weighted_cost_upper": "31239852866161913/500000000000000000"
+      },
+      "required_reverse_mass": "14348907/390625000000",
+      "signal_fold_weighted_loss_upper": "128913220645103166629211819/48828125000000000000000000000000",
+      "strictly_excluded": false
+    },
+    "r262_full_profile_m7": {
+      "charged_attempts_through_proxy_at_deepest_cylinder": 1293,
+      "charged_miss_floor_given_size_cap": "38705455032045926461679747413482063864302236031/3870508794742677616938045000000000000000000000000",
+      "charged_size_cap": "1/100",
+      "forward_null_mass_upper": null,
+      "forward_signal_mass_upper": "49569327/195312500000",
+      "good_port_size_cap": "1242714149/125000000000",
+      "maximum_reverse_depth": 7,
+      "null_fold_weighted_loss_upper": null,
+      "proxy": {
+        "accept_at_score_at_least": 31,
+        "miss_upper": "31196894583/1000000000000",
+        "paid_records": 1284,
+        "reverse_credit_multiplier": "729043147133838087/250000000000000000",
+        "size_upper": "30652413611/1000000000000",
+        "weighted_cost_upper": "31239852866161913/500000000000000000"
+      },
+      "required_reverse_mass": "33480783/781250000000",
+      "signal_fold_weighted_loss_upper": "226443524338574055468160911/97656250000000000000000000000000",
+      "strictly_excluded": true
+    }
+  },
+  "paid_cap": 1293,
+  "pre_active_charge": "809539/13750809539",
+  "release_mask": [
+    "51",
+    "72",
+    "83"
+  ],
+  "retained_floor_tolerance": "1/6000000",
+  "source_pins": {
+    "accepted_3447_head": "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c",
+    "accepted_3447_merge": "ddf00182ce718611afbaed7cd08c7917bd2278df",
+    "accepted_git_file_sha256": {
+      "folded-singlet-cap1293-multiple-cylinders.md": "30eff5d2b97fcb7793e45bc198c1c7ec6df7e661facb3f40c89192d87eb5d34d",
+      "folded-singlet-cap1293-multiple-cylinders.py": "ed8b8b598e822d096211db017b4e32555b94588dd618f33427448c788b2d247c",
+      "folded-singlet-cap1293-prefix-free-parents.md": "e4ce86577760beed1166a6a2852d6372173d19ab3d3c56eae5255c1a42719196",
+      "folded-singlet-cap1293-prefix-free-parents.py": "6ae02bda8ecf95d14582c5aacbbd8e5b941c7b8e91a184340513444da3e633f7",
+      "folded-singlet-cap1293-single-cylinder.py": "8e07305e4537ddc51d80e26a19e46cadb9649eb7916008d90cb3468c1b973b44"
+    },
+    "accepted_input_sha256": {
+      "dispatch-risk.tsv": "a3583257eb6d8cdbaf2956b8bf665d2b2d54facb8fae6a07e168f939029c2494",
+      "folded-singlet-cap1293-seven-feasible.bin.gz": "d2a1fbacd8c5a947c1ca1eccac89cb685f09769f20f3e07cefa85e6ba20edfce",
+      "folded-singlet-charged-nine-symbol-tolerance.py": "796a81334d1985fd105ebc17a0105e5997d2dcf970b5c7cfc57d2022b04f28e7",
+      "folded-singlet-herald-transport.md": "219455afa723123716c4fd50205c6d0f17244848628b3bbdf83352ffcae2848d",
+      "repair-support.tsv": "b923aa39125fc97cceeb3d6609d42b4a6137e18babdc2ef79bd144a9d897aaa4"
+    },
+    "accepted_replay_sha256": {
+      "folded-multiple-cylinders.json": "0d89f971a11da7f64b88b22a088ec0105c9c65744e5b696960c5a98a4829aea4",
+      "folded-prefix-free-parents.json": "01255da5ea1c3b413ceab75a321da0ce73127fcb85b846e033ede389fa52eaa5",
+      "single-cylinder.json": "431b68934b3dbb6a3a3d7092a8b93eca15118f87871af3d66bcfb1488939a684"
+    },
+    "fold_3435_merge": "13d805964918b1f6573da3dc940d7c330d7c6699",
+    "grid_3297_merge": "344f94a33c7eef44224e174c30585993ce575b07",
+    "model_3383_merge": "c5342997335397e690865a3ae142f3cf61ca51cb",
+    "r262_sha256": {
+      "baselines/r262-exact.json": "7e629afcdfd8a55a7c42a77c5c06b39fb8c86ee8a65d249d6fc32bd6063984f8"
+    }
+  },
+  "suffix_horizon": 1291
+}
