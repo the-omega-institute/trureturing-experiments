@@ -1,0 +1,15 @@
+{
+  "scope": "finite exact rational-prefix right-envelope diagnostics only",
+  "program_sha256": "6888923f306f4df0eb2452d85bac678865e3182e8190abe9599098a1c0c91244",
+  "checks": {
+    "original_prefix_Abel_identity_with_both_endpoints": 3240,
+    "zero_centered_prefix_case": 672,
+    "zero_B3_prefix_case": 936,
+    "complete_unshifted_prefix_right_envelope": 3240,
+    "centered_interval_bound": 2568,
+    "B3_interval_bound": 2304
+  },
+  "total_checks": 12960,
+  "universal_actual_prefix_validity_verified": false,
+  "Lean_acceptance_claimed": false
+}
