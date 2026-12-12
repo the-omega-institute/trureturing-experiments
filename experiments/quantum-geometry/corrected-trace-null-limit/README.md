@@ -87,7 +87,7 @@ As an exact check take constant strictly positive potentials \(U_i\) with \(\sum
 \]
 Indeed the diagonal primitive at cutoff \(K\) is \(K\sqrt{K^2+U_i}-U_i\log(K+\sqrt{K^2+U_i})+U_i\log\sqrt{U_i}\). The first two moments cancel its power, constant and logarithmic divergences. The limiting tested form is \((\epsilon\hbar^2/(8\pi^2))L_0|\int Hf|^2\), since the compactly supported derivative integrates to zero. For physical flat space \(H=0\) it vanishes, in agreement with a bounded flat multiplier and division by \(p\). On the coupled curved branch \(L\) and the compression by \(f'+Hf\) both enter the sign problem.
 
-For comparison, in flat space even a (p)-dependent test (G) supported in a time interval of length (L_J) has
+In flat space a test \(G\), possibly depending on \(p\), supported in a time interval of length \(L_J\) satisfies
 \[
  \int_{|\omega-p|\le M/p}|\widehat G(\omega)|^2\frac{d\omega}{2\pi}
  \le \frac{M L_J}{\pi p}\|G\|_2^2.
