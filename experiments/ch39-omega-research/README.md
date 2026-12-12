@@ -2861,3 +2861,11 @@ python3 ch39-heldout-schur-threshold.py
 
 - [证明](replay/orthogonal-native-static-detector-moments-proof.txt)
 - [精确复算（Python 3）](replay/orthogonal-native-static-detector-moments-replay.py)
+
+## 有理霍普夫纤维的精确同余分类
+
+证明分裂素数分母的有理单位旋子恰有 84 个坐标圆陪集。复算 1,008 个精确四元数转移，以及只用分母 5 和 17 的因子恒等式。
+
+- [证明](replay/native-hopf-exact-eighty-four-classes.txt)
+- [精确复算](replay/native-hopf-mixed-prime-factorization.py)
+- [陪集覆盖证书](replay/native-hopf-five-thirteen-cover.json.gz)
