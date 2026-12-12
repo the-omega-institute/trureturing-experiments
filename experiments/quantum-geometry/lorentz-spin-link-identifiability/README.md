@@ -39,3 +39,5 @@ The replay checks determinant-one links, both edge directions, the common normal
 A separate finite graph experiment chooses a loop-trace action. It checks the
 one-face stationary classes and exact nonflat stationary points created by
 competing faces. [Cycle action and replay](cycle-dynamics.md)
+
+Releasing the two outer links under equal positive comparison penalties gives a unique nonflat physical global minimum and an exact stability exchange of a secondary stationary point. [Two released faces and exact replay](two-face-release-and-bifurcation.md)
