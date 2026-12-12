@@ -102,3 +102,9 @@ Keeping the dependence on \(y\) gives \(12\le M<28707/2000=14.3535\).
 
 Choosing the minor weights separately on five marginal-deviation intervals gives
 \(12\le M<14351/1000=14.351\). [Proof and exact replay](local-minor-weights.md)
+
+## Bound from weighted principal-minor residuals
+
+A comparison for the deficit of the two largest crossing modes and a sharper
+principal-minor residual bound give \(12\le M<71743/5000=14.3486\).
+[Proof and exact replay](weighted-minor-residual.md)
