@@ -9,6 +9,7 @@ the norm form of the order \(\mathbb Z[\theta]\) of \(K=\mathbb Q(\theta)\). Thi
 - **Proposition 1.** \(\mathbb Z[\theta]\) is the maximal order, the class number is one, and \(\varepsilon=4+3\theta+2\theta^2=(\theta^2-2)^{-1}\) is the fundamental unit.
 - **Theorem 2.** For every \(n\ge1\) the equation \(\mathrm{Nm}(x,y,z)=n\) has exactly \(a(n)\) solutions in nonnegative integers outside the cone \(2x\le3y,\ 2y\le3z,\ 2z\le x\), where \(a(n)\) is the number of ideals of norm \(n\).
 - **Proposition 3.** The Hessian of the norm form of \(\mathbb R^r\times\mathbb C^s\) has signature \((s+1,\,r+s-1)\) on \(N>0\). Its number of negative squares is Dirichlet's unit rank; it is Lorentzian exactly for real quadratic, complex cubic and totally complex quartic algebras.
+- **Proposition 4.** For a commutative algebra, \(-\partial^2\log N(x)(u,v)=\operatorname{Tr}(x^{-1}u\cdot x^{-1}v)\). The logarithm carries this metric to the constant trace form, the flat coordinates are \(\log\lvert\sigma_v(x)\rvert\) and \(\arg\sigma_v(x)\), and the units act by translations of these coordinates.
 - **Data.** The splitting law against the binary forms of discriminant \(-243\) for the primes below \(10^6\), the number of ideals of norm at most \(X\) for \(X\le10^6\), the values \(L(1,\varrho)\) and \(L(\tfrac12,\varrho)=0.797\ldots\) of \(L(s,\varrho)=\zeta_K(s)/\zeta(s)\), and the prime race of the cubic residue character of \(3\) up to \(10^8\).
 
 ## Field data
@@ -168,13 +169,50 @@ At the point \(1\) the negative directions are \(\{q=0,\ T=0\}\), the tangent sp
 
 The form \(\mathrm{Nm}\) and the circulant form \(x_1^3+x_2^3+x_3^3-3x_1x_2x_3\) of the book section are norm forms of algebras with \(K\otimes\mathbb R\cong\mathbb R\times\mathbb C\), which accounts for the Hessian of signature \((2,1)\) recorded there. The program checks the signature of \(\partial^2\mathrm{Nm}\) at the 728 nonzero integer points with coordinates of absolute value at most 4. The folder [`flat-log-hessian-classification`](../flat-log-hessian-classification/README.md) checks the law for eleven algebras of degree two to five, and [`hesse-nonic-flat-log-hessian`](../hesse-nonic-flat-log-hessian/README.md) relates \(\mathrm{Nm}\) to the flat logarithmic Hessian metric of the dual Hesse nonic.
 
+## Logarithmic coordinates and the action of the units
+
+**Proposition 4.** Let \(A\) be a commutative real algebra of finite dimension with unit, with norm \(N(x)=\det M_x\) and trace \(\operatorname{Tr}(x)=\operatorname{tr}M_x\), where \(M_x\) is the multiplication by \(x\). At every invertible \(x\),
+\[
+ -\partial^2\log N\,(x)(u,v)=\operatorname{Tr}\bigl(x^{-1}u\cdot x^{-1}v\bigr).
+\]
+
+*Proof.* \(\partial_u\log\det M_x=\operatorname{tr}(M_x^{-1}M_u)=\operatorname{Tr}(x^{-1}u)\), and the derivative of \(x^{-1}u\) in the direction \(v\) is \(-x^{-2}uv\). \(\square\)
+
+**Corollary.** Let \(A=\mathbb R^r\times\mathbb C^s\), \(g=-\partial^2\log N\), and write \(w_j=e^{\rho_j+i\theta_j}\).
+
+1. The map \(x\mapsto(\log\lvert a_i\rvert,\ \rho_j+i\theta_j)\), defined locally, is an isometry of \(g\) onto the constant form \(\operatorname{Tr}(t^2)\) on \(A\):
+\[
+ g=\sum_i\bigl(d\log\lvert a_i\rvert\bigr)^2+2\sum_j\bigl(d\rho_j^2-d\theta_j^2\bigr).
+\]
+The metric \(g\) is flat of signature \((r+s,\,s)\), with flat coordinates \(\log\lvert a_i\rvert\), \(\rho_j\), \(\theta_j\).
+2. Multiplication by an invertible element \(c\) is an isometry of \(g\). In the flat coordinates it is the translation by the image of \(c\).
+3. The hypersurfaces \(N=\text{const}\) are the hyperplanes \(\sum_i\log\lvert a_i\rvert+2\sum_j\rho_j=\text{const}\) of the flat coordinates. The map \(t\mapsto\exp t\), \(\operatorname{Tr}t=0\), parametrises the component of \(N=1\) through \(1\), and \(\partial_a\partial_b\exp t=e_ae_b\exp t\) for a basis \(e_a\) of the elements of trace zero.
+
+*Proof.* The derivative of the map of statement 1 in the direction \(u\) is \(x^{-1}u\), so by Proposition 4 it pulls the form \(\operatorname{Tr}(t^2)=\sum_it_i^2+2\sum_j\operatorname{Re}(t_j^2)\) back to \(g\). The map sends products to sums, and \(N(\exp t)=e^{\operatorname{Tr}t}\); the group \(\exp\{\operatorname{Tr}t=0\}\) is the set of points of \(N=1\) with positive real coordinates \(a_i\). \(\square\)
+
+For a number field \(K\) with \(K\otimes\mathbb R\cong A\) the units act on the metric \(g\) of the norm form by translations of the flat coordinates. Their vectors \((\log\lvert\sigma_v(\eta)\rvert)_v\) form the lattice of Dirichlet's unit theorem, of rank \(r+s-1\), in the hyperplane of statement 3; the negative squares of \(\partial^2N\) in Proposition 3 are the directions of this hyperplane with \(\theta=0\). The metric \(g\) restricted to \(N=1\) has signature \((r+s-1,\,s)\).
+
+*The field \(\mathbb Q(\theta)\).* In the coordinates \(\log\lvert\alpha_1\rvert\), \(\log\lvert\alpha_2\rvert\), \(\arg\alpha_2\) the metric of \(\mathrm{Nm}\) is \((d\log\lvert\alpha_1\rvert)^2+2(d\log\lvert\alpha_2\rvert)^2-2(d\arg\alpha_2)^2\), and the fundamental unit acts as the translation by
+\[
+ \bigl(\log\varepsilon,\ -\tfrac12\log\varepsilon,\ \arg\varepsilon_2\bigr)=(2.524681,\ -1.262341,\ 2.606662).
+\]
+The integer points of the surface \(\mathrm{Nm}=1\) are the units \(\varepsilon^k\), one orbit of this translation. The program checks the identity of Proposition 4 in the form \(\mathrm{Nm}^2\cdot g(\theta^i,\theta^j)=\operatorname{Tr}(\operatorname{adj}(x)^2\theta^{i+j})\), with \(\operatorname{adj}(x)=\mathrm{Nm}(x)\,x^{-1}\), at the 342 nonzero integer points with coordinates of absolute value at most 3.
+
+*The circulant form.* For \(A=\mathbb R[R]/(R^3-1)\), with norm \(x_1^3+x_2^3+x_3^3-3x_1x_2x_3\), the elements \(R\) and \(R^2\) span the trace-zero elements, and \(r(u,v)=\exp(uR+vR^2)\) satisfies
+\[
+ r_{uv}=r,\qquad r_{uu}=r_v,\qquad r_{vv}=r_u .
+\]
+The second derivatives \(r_{uu}\) and \(r_{vv}\) are tangent and \(r_{uv}\) is the position vector, so \(u,v\) are asymptotic coordinates of the surface \(x_1^3+x_2^3+x_3^3-3x_1x_2x_3=1\). The determinant \(\det(r_u,r_v,r)=N(r)\det(R,R^2,1)\) and the coefficients of the three equations are constant, so the position vector satisfies the two conditions that characterise the affine normal up to a constant factor, and the surface is a proper affine sphere. In the description of affine spheres by the equations \(r_{uv}=hr\), \(r_{uu}=\tfrac{h_u}{h}r_u+\tfrac ahr_v\), \(r_{vv}=\tfrac{h_v}{h}r_v+\tfrac bhr_u\) and Tzitzéica's equation \((\log h)_{uv}=h-ab/h^2\), this is the constant solution \(h=a=b=1\).
+
+**Remark (matrix algebras).** For \(A=M_n(\mathbb R)\) and \(N=\det\) the computation of Proposition 4 gives \(-\partial^2\log\det(x)(u,v)=\operatorname{tr}(x^{-1}u\,x^{-1}v)\), the bi-invariant metric of \(GL_n(\mathbb R)\). On left-invariant fields its Levi-Civita connection is \(\nabla_XY=\tfrac12[X,Y]\), so \(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z=-\tfrac14[[X,Y],Z]\), which vanishes identically only for \(n=1\). The program confirms that the metric of the determinant of \(2\times2\) matrices fails the symmetry test of flatness at 30 of 36 pairs at the point \((1,2,3,5)\). The Hessian \(\partial^2\det(1)=2e_2\), \(e_2(v)=\tfrac12((\operatorname{tr}v)^2-\operatorname{tr}v^2)\), is positive definite on the span of the identity and the antisymmetric matrices and negative definite on the symmetric matrices of trace zero, so its signature is \((\tfrac12n(n-1)+1,\ \tfrac12n(n+1)-1)\); the program checks \(n=2,3\). No \(n\) gives exactly one negative direction: the Lorentzian cases of the Corollary to Proposition 3 belong to the commutative algebras of unit rank one.
+
 ## Literature and scope
 
-Proposition 1, the splitting table, the class number formula and the law for the forms of discriminant \(-243\) are classical; they are proved or checked here for completeness. Theorem 2 and Proposition 3 were derived here, and no literature search was made for them. Müller's bound was taken from a web search summary of the review of the paper, and the cubic reciprocity statement from the cited article; the paper itself was not read. The conditional mean of the prime race follows the method of Rubinstein and Sarnak for Dirichlet characters, extended to Artin \(L\)-functions in the thesis of N. Ng and, for dihedral groups, in [Bailleul](https://arxiv.org/abs/2001.06671); these were not read beyond search summaries, and the derivation above is self-contained apart from the explicit formula. The values \(L(1,\varrho)\) and \(L(\tfrac12,\varrho)\) are floating-point evaluations with a truncation error below \(10^{-60}\); no interval arithmetic was used.
+Proposition 1, the splitting table, the class number formula and the law for the forms of discriminant \(-243\) are classical; they are proved or checked here for completeness. Theorem 2 and Proposition 3 were derived here, and no literature search was made for them. Proposition 4 and its Corollary restate the logarithmic embedding of the unit theorem for the metric \(-\partial^2\log N\); no literature search was made for this formulation. The description of affine spheres by Tzitzéica's equation is recalled from the literature without opening a source. Müller's bound was taken from a web search summary of the review of the paper, and the cubic reciprocity statement from the cited article; the paper itself was not read. The conditional mean of the prime race follows the method of Rubinstein and Sarnak for Dirichlet characters, extended to Artin \(L\)-functions in the thesis of N. Ng and, for dihedral groups, in [Bailleul](https://arxiv.org/abs/2001.06671); these were not read beyond search summaries, and the derivation above is self-contained apart from the explicit formula. The values \(L(1,\varrho)\) and \(L(\tfrac12,\varrho)\) are floating-point evaluations with a truncation error below \(10^{-60}\); no interval arithmetic was used.
 
 ## Replay
 
-The program uses the Python standard library only and takes about 7 s and 130 MB on a laptop. Parts A to D and F are exact integer or rational computations, except for the constant \(\rho\); part E sums floating-point logarithms and part G is floating point. Its assertions cover the tables and counts above and it ends with `all checks passed`.
+The program uses the Python standard library only and takes about 7 s and 130 MB on a laptop. Parts A to D, F and H are exact integer or rational computations, except for the constant \(\rho\) and the translation vector of \(\varepsilon\) in part H; part E sums floating-point logarithms and part G is floating point. Its assertions cover the tables and counts above and it ends with `all checks passed`.
 
 ~~~sh
 python3 -B ch32-cubic-norm-form-cbrt3-arithmetic.py

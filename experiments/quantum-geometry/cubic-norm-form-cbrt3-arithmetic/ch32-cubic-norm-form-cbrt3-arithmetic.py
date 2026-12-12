@@ -22,10 +22,16 @@ arithmetic unless stated otherwise.
   G. The L-function L(s) = zeta_K(s) / zeta(s) in floating point: the theta
      inversion behind its functional equation, L(1) against the class number
      formula, and L(1/2).
+  H. The identity -Hess log Nm (u, v) = Tr(u v / x^2) at integer points, the
+     translation by which eps acts in the logarithmic coordinates (floating
+     point), the signature of the Hessian of the determinant of n x n
+     matrices for n = 2, 3, and the symmetry test of flatness for the
+     determinant of 2 x 2 matrices.
 
 The program needs about 130 MB of memory, most of it for the sieve of part E.
 """
 
+import cmath
 import math
 from fractions import Fraction as Fr
 from itertools import compress
@@ -471,6 +477,101 @@ def part_g(eps):
     assert abs(at_half - 0.7972813154) < 1e-9
 
 
+# ---------------------------------------------------------------- part H
+
+def adjoint(x, y, z):
+    """The element a with (x + y t + z t^2) a = Nm(x, y, z)."""
+    return (x * x - 3 * y * z, 3 * z * z - x * y, y * y - x * z)
+
+
+def matrix_e2_signature(n):
+    """Inertia of e2(u, v) = (tr u tr v - tr uv) / 2 on the n x n matrices, in the basis E_ab."""
+    units = [(a, b) for a in range(n) for b in range(n)]
+    gram = [[Fr(int(a == b and c == d) - int(b == c and d == a), 2) for c, d in units] for a, b in units]
+    return inertia(gram)
+
+
+def inverse_matrix(matrix):
+    n = len(matrix)
+    a = [[Fr(v) for v in row] + [Fr(int(i == j)) for j in range(n)] for i, row in enumerate(matrix)]
+    for c in range(n):
+        pivot = next(r for r in range(c, n) if a[r][c] != 0)
+        a[c], a[pivot] = a[pivot], a[c]
+        d = a[c][c]
+        a[c] = [v / d for v in a[c]]
+        for r in range(n):
+            if r != c and a[r][c] != 0:
+                f = a[r][c]
+                a[r] = [v - f * w for v, w in zip(a[r], a[c])]
+    return [row[n:] for row in a]
+
+
+def quadratic_asymmetry(h, x):
+    """For N = x^T h x / 2 and g = -Hess log N: the pairs (i < j, r < c) at which T_i g^-1 T_j is not symmetric.
+
+    T_i is the derivative of g in the direction i.  Returns (asymmetric pairs, all pairs).
+    """
+    n = len(x)
+    rng = range(n)
+    grad = [sum(h[i][k] * x[k] for k in rng) for i in rng]
+    value = sum(grad[i] * x[i] for i in rng) / Fr(2)
+    g = [[grad[i] * grad[j] / value ** 2 - h[i][j] / value for j in rng] for i in rng]
+    t = [[[(h[r][i] * grad[c] + grad[r] * h[c][i] + grad[i] * h[r][c]) / value ** 2
+           - 2 * grad[i] * grad[r] * grad[c] / value ** 3 for c in rng] for r in rng] for i in rng]
+    g_inv = inverse_matrix(g)
+    count = total = 0
+    for i in rng:
+        left = [[sum(t[i][r][k] * g_inv[k][c] for k in rng) for c in rng] for r in rng]
+        for j in range(i + 1, n):
+            prod = [[sum(left[r][k] * t[j][k][c] for k in rng) for c in rng] for r in rng]
+            for r in rng:
+                for c in range(r + 1, n):
+                    total += 1
+                    count += prod[r][c] != prod[c][r]
+    return count, total
+
+
+def part_h(eps):
+    print("H. trace form, logarithmic coordinates and matrix algebras")
+    powers = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+    checked = 0
+    for x in range(-3, 4):
+        for y in range(-3, 4):
+            for z in range(-3, 4):
+                n = nm(x, y, z)
+                if n == 0:
+                    continue
+                a = adjoint(x, y, z)
+                assert mul((x, y, z), a) == (n, 0, 0)
+                a2 = mul(a, a)
+                gradient = (3 * x * x - 9 * y * z, 9 * y * y - 9 * x * z, 27 * z * z - 9 * x * y)
+                hessian = [[6 * x, -9 * z, -9 * y], [-9 * z, 18 * y, -9 * x], [-9 * y, -9 * x, 54 * z]]
+                for i in range(3):
+                    for j in range(3):
+                        trace = 3 * mul(a2, mul(powers[i], powers[j]))[0]
+                        assert trace == gradient[i] * gradient[j] - n * hessian[i][j]
+                checked += 1
+    print("   Nm^2 * (-Hess log Nm)(t^i, t^j) = Tr(adj(x)^2 t^(i+j)) at %d integer points" % checked)
+    assert checked == 342
+    t = 3 ** (1 / 3)
+    w = cmath.exp(2j * math.pi / 3)
+    conjugate = 4 + 3 * w * t + 2 * w * w * t * t
+    vector = (math.log(eps), math.log(abs(conjugate)), cmath.phase(conjugate))
+    print("   eps acts on (log|a_1|, log|a_2|, arg a_2) as the translation by (%.6f, %.6f, %.6f)" % vector)
+    assert abs(vector[0] + 2 * vector[1]) < 1e-12
+    assert abs(vector[1] + 1.262340702) < 1e-8 and abs(vector[2] - 2.606662141) < 1e-8
+    for n in (2, 3):
+        signature = matrix_e2_signature(n)
+        print("   Hessian of det at 1 on %d x %d matrices: signature %s" % (n, n, signature))
+        assert signature == (n * (n - 1) // 2 + 1, n * (n + 1) // 2 - 1)
+    det2 = [[0, 0, 0, 1], [0, 0, -1, 0], [0, -1, 0, 0], [1, 0, 0, 0]]
+    curved = quadratic_asymmetry(det2, [Fr(1), Fr(2), Fr(3), Fr(5)])
+    flat = quadratic_asymmetry([[0, 1], [1, 0]], [Fr(2), Fr(3)])
+    print("   symmetry test: det of 2 x 2 matrices at (1, 2, 3, 5) fails at %d of %d pairs; x y at (2, 3) fails at %d of %d"
+          % (curved + flat))
+    assert curved == (30, 36) and flat == (0, 1)
+
+
 def main():
     eps = part_a()
     part_b()
@@ -479,6 +580,7 @@ def main():
     part_e()
     part_f()
     part_g(eps)
+    part_h(eps)
     print("all checks passed")
 
 
