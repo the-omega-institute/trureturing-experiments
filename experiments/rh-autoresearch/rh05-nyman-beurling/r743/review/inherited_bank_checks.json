@@ -1,0 +1,14 @@
+{
+  "program_sha256": "179289ece22e7b2d005b31d495f6829213856cdea077b2b87462c2c808e7b7f7",
+  "dependency_sha256": {
+    "r736/signed_composite_left.json": "a6e3e4edf89c4a15a2a6d9ae80e0dc8f49dbc05bc49ebcf7f93d825201dbc4b8",
+    "r737/signed_composite_left.json": "11d6c9b41acfb59a9ee6ab1fd58747c65bcb8a1423915c611524e35d3f9e5f9f",
+    "r742/second_right_discrete.json": "8e2e21dc4c7812d48cb5d87d78fe92a48d941f4386d47ff092a6ded0b991d810",
+    "r657/refined_source.json": "940d4aa177d0bcecc32f72e4c6697d54257e857a329b8470cf7ddd5e16e1b087",
+    "r735/signed_composite_right.json": "25d565305f5809af0e07b771e417fdc85c37f21169866cfa55f838c5de7bd1f9"
+  },
+  "checks": 236,
+  "LEFT224_and_RIGHT96_banks_verified": true,
+  "source_serialization_surcharge_retained": true,
+  "interval_drops_full_prefix_minus_g1_improvement": true
+}

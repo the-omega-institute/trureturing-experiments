@@ -1,0 +1,19 @@
+{
+  "program_sha256": "7a2de30a86b423fff73edcd6de4d4bf418061a6566db90bb352728e08c50ecd2",
+  "producer_result_sha256": "01cb3b46011fe0004fce19d635515d299f736c43e2d97064bd0b651d8bad10b0",
+  "independent_seals": {
+    "review/left384_review.py": "ef1cdf03e997fcd2ec5c4d654552f0bf5da00de3f50efca9bce93162b6cda3f6",
+    "review/left384_review.json": "9524ca3189c5a8368f6329ac2783e11b598b7ca1b3d45ac66765ff96a1eeb642",
+    "review/anchor_supplement.py": "0b6d7790e0140bd216e4e88dc9386e188132dab84f21e540b53ede085c7bf2e2",
+    "review/anchor_supplement.json": "a39439ce2938e9ca1a80b284fe21e7fc9fc7c1301812a29da48af6efbbc6a523",
+    "review/inherited_bank_checks.py": "179289ece22e7b2d005b31d495f6829213856cdea077b2b87462c2c808e7b7f7",
+    "review/inherited_bank_checks.json": "914188a3c377a9b93b27da0a8e140610ed12e99e9d08a89caeab5b20ff45be8d"
+  },
+  "new_node_comparisons": 160,
+  "max_node_difference": "[9.860000034129310465512711836676846308665808231991683462134595273535009645234929010400003686918095230e-903 +/- 4.57e-1003]",
+  "independent_endpoints_inside_producer": true,
+  "requested_17_33_negative_certificate_failed": true,
+  "checks": 587,
+  "physical_source_realization_verified": false,
+  "Lean_acceptance_claimed": false
+}
