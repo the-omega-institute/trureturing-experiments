@@ -62,7 +62,7 @@ The measure \(d\mu=(16+\omega^2)\widehat f(\omega)\,d\omega/(2\pi)\) has strictl
 For a real polynomial \(P\), apply \(P(\partial_x)P(\partial_y)\) to (1) at the center. The value is
 \[
  I\left\|P(i\omega)\right\|_{L^2(\mu)}^2
-       -2\beta J, b_P^{\mathsf T} C b_P,
+       -2\beta J\, b_P^{\mathsf T} C b_P,
  \qquad b_P=(P(2),P(1),P(0),P(-1),P(-2)).
  \tag{2}
 \]
@@ -71,7 +71,7 @@ Let the real spectral space consist of \(g\in L^2(\mu)\) with \(g(-\omega)=\over
  z\longmapsto \int e^{i\omega z}\overline{g(\omega)}d\mu
                       +\sum_{j=0}^4 a_j e^{(2-j)z}
 \]
-with every derivative zero at the origin. The exponential moment and Cauchy–Schwarz give analyticity on a strip containing the real line. The function vanishes throughout that strip. The integral tends to zero as real \(z\to-\infty\) by the Riemann–Lebesgue lemma. Divide by the extreme exponential and take the limit to eliminate both negative exponents in order. Using the limit as real \(z\to+\infty\) then eliminates both positive exponents, followed by the constant. Fourier injectivity gives \(g=0\), since \(\overline g\,d\mu\) has an integrable density.
+with every derivative zero at the origin. The exponential moment and Cauchy–Schwarz give analyticity on a strip containing the real line. The function vanishes throughout that strip. The integral tends to zero as real \(z\to-\infty\) by the Riemann–Lebesgue lemma. Divide by the extreme exponential and take the limit to eliminate both negative exponents in order. Using the limit as real \(z\to+\infty\) eliminates both positive exponents and then the constant. Fourier injectivity gives \(g=0\), since \(\overline g\,d\mu\) has an integrable density.
 
 For \(J\ne0\), choose \(b\) with \(-2\beta J b^{\mathsf T}Cb<0\). The density gives one polynomial \(P\) with \(b_P\) close enough to \(b\) and sufficiently small spectral norm for (2) to be strictly negative. Choose it for the fixed list before taking the late-time limit. By the fixed-jet error estimate the actual normalized kernel has that strict negative direction for sufficiently late centers. The operator \(P(\partial_x)\) at zero, including the positive weights and local coordinate change, is a real distribution supported at the center. Approximate it by real smooth compact envelopes using a shrinking mollifier and its derivatives. At each fixed sufficiently late center the \(C^{2d}\) kernel makes the strict sign survive this approximation. The high-momentum limit then provides compact real spacetime tests, as in the short-window diagonal construction. No uniform jet degree in the list or late-time threshold is needed.
 
