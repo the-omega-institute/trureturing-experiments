@@ -54,3 +54,16 @@ python3 -IBS verify_moderate_f.py | cmp - moderate-f.exact.json
 ~~~
 
 [Verifier](verify_moderate_f.py) · [Exact transcript](moderate-f.exact.json)
+
+## Higher \(f\) along the East band
+
+At trial \(3583/250\), extend the same \(y\in[357/1000,183/500]\) and \(L\in[0,21/2000]\) ranges to \(f\in[1/250,1/200]\). Two certificates cover \(q\in[47/100,12/25]\) and \(q\in[12/25,49/100]\). They share the complete \(q=12/25\) face, and the higher-\(q\) cell meets the previous moderate-\(f\) region at \(f=1/250\).
+
+The first cell uses the refined signed evaluator through zero slack. The second uses the tiny evaluator at zero slack and the refined evaluator above its first closed slack band. In both cells, the normalized deficit split covers the full ordered region, and transposition covers the opposite ordering. The two cells have 208 and 84 closed panels, with directed floors \(1007347/10^{12}\) and \(1098465/10^{12}\), respectively. Both floors exclude the guarded crossing throughout their stated ranges.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_moderate_f.py --two-tiles | cmp - east-two-tiles.exact.json
+~~~
+
+[Exact transcripts](east-two-tiles.exact.json)
