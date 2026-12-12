@@ -1,0 +1,171 @@
+# The norm form of \(\mathbb Q(\sqrt[3]{3})\): unit, represented integers, ideal counts and a prime race
+
+Book section [32.10](https://github.com/the-omega-institute/trureturing-books/blob/4af5c45f743d3637ed5331e6ce8096dc004a1667/books/quantum-geometry/en/ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md) works in the field \(\mathbb Q[x]/(3x^3-1)\) with norm \(a^3+\tfrac13b^3+\tfrac19c^3-abc\). Put \(\theta=\sqrt[3]{3}\). The root \(\alpha=\theta^2/3\) of \(3x^3-1\) gives \(a+b\alpha+c\alpha^2=a+\tfrac c3\theta+\tfrac b3\theta^2\), so in the basis \(1,\theta,\theta^2\) the same norm is
+\[
+ \mathrm{Nm}(x,y,z)=x^3+3y^3+9z^3-9xyz ,
+\]
+the norm form of the order \(\mathbb Z[\theta]\) of \(K=\mathbb Q(\theta)\). This folder records its arithmetic.
+
+- **Proposition 1.** \(\mathbb Z[\theta]\) is the maximal order, the class number is one, and \(\varepsilon=4+3\theta+2\theta^2=(\theta^2-2)^{-1}\) is the fundamental unit.
+- **Theorem 2.** For every \(n\ge1\) the equation \(\mathrm{Nm}(x,y,z)=n\) has exactly \(a(n)\) solutions in nonnegative integers outside the cone \(2x\le3y,\ 2y\le3z,\ 2z\le x\), where \(a(n)\) is the number of ideals of norm \(n\).
+- **Proposition 3.** The Hessian of the norm form of \(\mathbb R^r\times\mathbb C^s\) has signature \((s+1,\,r+s-1)\) on \(N>0\). Its number of negative squares is Dirichlet's unit rank; it is Lorentzian exactly for real quadratic, complex cubic and totally complex quartic algebras.
+- **Data.** The splitting law against the binary forms of discriminant \(-243\) for the primes below \(10^6\), the number of ideals of norm at most \(X\) for \(X\le10^6\), and the prime race of the cubic residue character of \(3\) up to \(10^8\).
+
+## Field data
+
+**Proposition 1.**
+
+1. The ring of integers of \(K\) is \(\mathbb Z[\theta]\), and \(d_K=-243\).
+2. The class number of \(K\) is one.
+3. The units of \(K\) are \(\pm\varepsilon^k\) with \(\varepsilon=4+3\theta+2\theta^2=12.486916\ldots\), \(\varepsilon^{-1}=\theta^2-2\), \(\mathrm{Nm}(\varepsilon)=1\) and \(\log\varepsilon=2.524681\ldots\)
+
+*Proof.* (1) The discriminant of \(x^3-3\) is \(-243=-3^5\), so the index of \(\mathbb Z[\theta]\) in the ring of integers is a power of \(3\). The polynomial is Eisenstein at \(3\), so the index is prime to \(3\).
+
+(2) Every ideal class contains an integral ideal of norm at most \(\tfrac{3!}{3^3}\cdot\tfrac4\pi\cdot\sqrt{243}=4.41\ldots\) Modulo \(2\) the polynomial is \((x+1)(x^2+x+1)\), so \((2)=\mathfrak p_2\mathfrak q_2\) with norms \(2\) and \(4\), and \((3)=(\theta)^3\). The ideals of norm at most \(4\) are \((1)\), \(\mathfrak p_2\), \((\theta)\), \(\mathfrak p_2^2\), \(\mathfrak q_2\). Since \(\mathrm{Nm}(\theta-1)=2\), \(\mathfrak p_2=(\theta-1)\), and \(\mathfrak q_2=(2)(\theta-1)^{-1}\) is principal.
+
+(3) \(K\) has one real and one complex place, so the units are \(\pm\eta_0^k\) for one unit \(\eta_0>1\). Write \(\alpha_1\) for the real embedding and \(\alpha_2\) for a complex embedding of \(\alpha=x+y\theta+z\theta^2\); then \(\mathrm{Nm}(\alpha)=\alpha_1\lvert\alpha_2\rvert^2\), and with \(\omega=e^{2\pi i/3}\)
+\[
+ 3x=\alpha_1+2\operatorname{Re}\alpha_2,\qquad 3\theta y=\alpha_1+2\operatorname{Re}(\bar\omega\alpha_2),\qquad 3\theta^2z=\alpha_1+2\operatorname{Re}(\omega\alpha_2).
+\]
+A unit \(\eta\) with \(1<\eta_1<\varepsilon\) has norm \(1\) and \(\lvert\eta_2\rvert<1\), hence \(\lvert x\rvert\le4\), \(\lvert y\rvert\le3\), \(\lvert z\rvert\le2\). The elements of norm \(1\) in this box are \(\varepsilon^{-1}\), \(1\) and \(\varepsilon\). Hence \(\varepsilon\) is the least unit greater than \(1\). \(\square\)
+
+The sign of \(\alpha_1\) is the sign of \(\mathrm{Nm}(\alpha)\), which the program uses to decide \(1<\eta_1<\varepsilon\) in integer arithmetic.
+
+**Splitting of primes.** By Dedekind's theorem the primes above \(p\) correspond to the irreducible factors of \(x^3-3\) modulo \(p\).
+
+| \(p\) | type | \(a(p^k)\) |
+|---|---|---|
+| \(3\) | ramified, \((3)=(\theta)^3\) | \(1\) |
+| \(p\equiv2\pmod3\) | one prime of degree 1 and one of degree 2 | \(\lfloor k/2\rfloor+1\) |
+| \(p\equiv1\pmod3\), \(3^{(p-1)/3}\equiv1\) | split into three primes | \(\binom{k+2}{2}\) |
+| \(p\equiv1\pmod3\), \(3^{(p-1)/3}\not\equiv1\) | inert | \(1\) if \(3\mid k\), else \(0\) |
+
+The number \(a(n)\) of ideals of norm \(n\) is multiplicative with these local values.
+
+## Reduced solutions
+
+Identify \((x,y,z)\) with \(x+y\theta+z\theta^2\) and let \(O=\{x,y,z\ge0\}\).
+
+**Theorem 2.** Multiplication by \(\varepsilon\) maps \(O\) into itself, with image \(\varepsilon O=\{2x\le3y,\ 2y\le3z,\ 2z\le x\}\). Every \(\alpha\in\mathbb Z[\theta]\) with \(\mathrm{Nm}(\alpha)>0\) has exactly one associate \(\varepsilon^k\alpha\) in \(O\setminus\varepsilon O\). For every \(n\ge1\),
+\[
+ \#\{(x,y,z)\in\mathbb Z_{\ge0}^3:\ \mathrm{Nm}(x,y,z)=n,\ (x,y,z)\notin\varepsilon O\}=a(n).
+\]
+
+*Proof.* The products \(\varepsilon\cdot1=4+3\theta+2\theta^2\), \(\varepsilon\theta=6+4\theta+3\theta^2\), \(\varepsilon\theta^2=9+6\theta+4\theta^2\) have positive coordinates, so \(\varepsilon O\subset O\). Multiplication by \(\varepsilon^{-1}=\theta^2-2\) sends \((x,y,z)\) to \((3y-2x,\ 3z-2y,\ x-2z)\), which gives the inequalities of \(\varepsilon O\).
+
+Let \(\mathrm{Nm}(\alpha)>0\), so \(\alpha_1>0\) and \(\alpha_2\ne0\). By the formulas in the proof of Proposition 1 the coordinates of \(\varepsilon^k\alpha\) are positive multiples of
+\[
+ \alpha_1\varepsilon^k+2\operatorname{Re}(u\,\alpha_2\varepsilon_2^k),\qquad u\in\{1,\bar\omega,\omega\},\qquad \lvert\varepsilon_2\rvert=\varepsilon^{-1/2}.
+\]
+For \(k\to+\infty\) all three are positive. The three real parts add up to zero and the least of them is at most \(-\tfrac12\lvert\alpha_2\rvert\varepsilon^{-k/2}\), so for \(k\to-\infty\) one coordinate is negative. The set \(\{k:\varepsilon^k\alpha\in O\}\) is closed under \(k\mapsto k+1\), hence it is \(\{k\ge k_0\}\), and \(\varepsilon^{k_0}\alpha\) is the unique associate in \(O\setminus\varepsilon O\).
+
+By Proposition 1 every ideal of norm \(n\) is principal. Since \(\mathrm{Nm}(-1)=-1\) and \(\mathrm{Nm}(\varepsilon)=1\), its generators of norm \(n\) are the elements \(\varepsilon^k\alpha\) for one generator \(\alpha\). \(\square\)
+
+**Corollary.** A positive integer \(n\) is a value of \(\mathrm{Nm}\) at integers if and only if every prime \(p\equiv1\pmod3\) for which \(3\) is not a cube modulo \(p\) divides \(n\) to a power divisible by \(3\). It is then a value at nonnegative integers. The negative values are the negatives of the positive ones.
+
+**Size.** A solution in \(O\setminus\varepsilon O\) satisfies \(x+y\theta+z\theta^2<(C^2n)^{1/3}\) with \(C=2(\theta^2+2)\varepsilon=101.89\ldots\) Indeed, if \(\alpha_1\ge C\lvert\alpha_2\rvert\) the three inequalities of \(\varepsilon O\) follow from the coordinate formulas, each reducing to \(\alpha_1(3-2\theta)\ge\lvert\alpha_2\rvert(6+4\theta)\) or to \(\alpha_1(\theta^2-2)\ge\lvert\alpha_2\rvert(2\theta^2+4)\), and both ratios equal \(C\). So \(\alpha_1<C\lvert\alpha_2\rvert=C\sqrt{n/\alpha_1}\).
+
+**Check.** For every \(n\le343\) the program lists the solutions in \(O\setminus\varepsilon O\) by exhaustion of a region containing \(x+y\theta+z\theta^2<153\) and compares their number with \(a(n)\) computed from the splitting table. The two agree for every \(n\). There are 350 reduced solutions, 204 represented integers, and at most 6 reduced solutions for one \(n\), attained at \(n=244,268,292\). The integers up to 60 without solution are 7, 13, 14, 19, 21, 26, 28, 31, 35, 37, 38, 39, 42, 43, 49, 52, 56, 57.
+
+| \(p\) | type | reduced solutions \((x,y,z)\) |
+|---|---|---|
+| 2 | degrees 1, 2 | (2, 1, 1) |
+| 3 | ramified | (0, 1, 0) |
+| 5 | degrees 1, 2 | (2, 2, 1) |
+| 11 | degrees 1, 2 | (2, 1, 0) |
+| 17 | degrees 1, 2 | (2, 0, 1) |
+| 23 | degrees 1, 2 | (8, 5, 4) |
+| 29 | degrees 1, 2 | (5, 4, 2) |
+| 41 | degrees 1, 2 | (5, 2, 2) |
+| 47 | degrees 1, 2 | (2, 1, 2) |
+| 53 | degrees 1, 2 | (2, 3, 2) |
+| 59 | degrees 1, 2 | (11, 8, 6) |
+| 61 | split | (1, 2, 2), (10, 8, 5), (13, 8, 6) |
+| 67 | split | (4, 1, 0), (4, 1, 2), (4, 4, 3) |
+| 71 | degrees 1, 2 | (14, 9, 6) |
+| 73 | split | (1, 0, 2), (4, 0, 1), (10, 6, 5) |
+| 83 | degrees 1, 2 | (8, 4, 3) |
+| 89 | degrees 1, 2 | (2, 3, 0) |
+
+## Primes and the forms of discriminant \(-243\)
+
+The reduced primitive binary quadratic forms of discriminant \(-243\) are \(u^2+uv+61v^2\) and \(7u^2\pm3uv+9v^2\). For a prime \(p\equiv1\pmod3\), \(3\) is a cube modulo \(p\) if and only if \(4p=L^2+243M^2\), that is \(p=u^2+uv+61v^2\) with \(L=2u+v\), \(M=v\). This is a classical consequence of cubic reciprocity, stated in the article [Cubic reciprocity](https://en.wikipedia.org/wiki/Cubic_reciprocity). The remaining primes \(p\equiv1\pmod3\) are represented by \(7u^2+3uv+9v^2\).
+
+The program checks for every prime below \(10^6\): split primes are represented by the first form and not by the second, inert primes by the second and not by the first, and the primes \(3\) and \(p\equiv2\pmod3\) by neither. There is no exception among 13,044 split, 26,187 inert and 39,266 primes \(p\equiv2\pmod3\). The inert primes below 200 are 7, 13, 19, 31, 37, 43, 79, 97, 109, 127, 139, 157, 163, 181, 199.
+
+## Number of ideals of bounded norm
+
+Let \(I_K(X)=\sum_{n\le X}a(n)\). By Theorem 2 it is the number of points of \(\mathbb Z_{\ge0}^3\setminus\varepsilon O\) with \(1\le\mathrm{Nm}\le X\). The class number formula gives \(I_K(X)\sim\rho X\) with
+\[
+ \rho=\frac{2\pi\log\varepsilon}{\sqrt{243}}=1.017615\ldots
+\]
+
+| \(X\) | \(I_K(X)\) | \(I_K(X)/X\) | \((I_K(X)-\rho X)/X^{1/3}\) |
+|---|---|---|---|
+| 64 | 66 | 1.031250 | +0.218 |
+| \(10^3\) | 1,013 | 1.013000 | −0.461 |
+| \(10^4\) | 10,192 | 1.019200 | +0.736 |
+| \(10^5\) | 101,821 | 1.018210 | +1.283 |
+| \(10^6\) | 1,017,744 | 1.017744 | +1.294 |
+
+The maximum of \(\lvert I_K(X)-\rho X\rvert/X^{1/3}\) over \(10^3\le X\le10^6\) is 2.985, at \(X=34947\). The counts are exact; \(\rho\) is evaluated in floating point.
+
+Since \(\zeta_K(s)=\zeta(s)L(s,\varrho)\) with the two-dimensional representation \(\varrho\) of the Galois group \(S_3\) of the normal closure, this is a divisor problem of degree three. It is the counterpart for \(K\) of the three-fold divisor problem of the book section, where the conjectured exponent of the remainder is \(\tfrac13\). The bound \(I_K(X)=\rho X+O(X^{43/96+\epsilon})\) for cubic fields is due to [Müller](https://doi.org/10.1007/BF01318682).
+
+## Prime race
+
+Let \(r(p)\) be the number of roots of \(x^3\equiv3\pmod p\) and
+\[
+ S(x)=\sum_{p\le x}(r(p)-1)\log p .
+\]
+For \(p\ne3\), \(r(p)-1\) is the character of \(\varrho\) at the Frobenius class: \(2\) for split, \(-1\) for inert and \(0\) for \(p\equiv2\pmod3\).
+
+| \(x\) | \(S(x)/\sqrt x\) | split | inert | \(p\equiv2\pmod3\) | \(2\cdot\text{split}-\text{inert}\) |
+|---|---|---|---|---|---|
+| \(10^3\) | +0.2165 | 26 | 54 | 87 | −2 |
+| \(3\cdot10^3\) | −1.6804 | 64 | 143 | 222 | −15 |
+| \(10^4\) | −2.9932 | 191 | 420 | 617 | −38 |
+| \(3\cdot10^4\) | +2.2409 | 547 | 1,063 | 1,634 | +31 |
+| \(10^5\) | −1.0236 | 1,582 | 3,202 | 4,807 | −38 |
+| \(3\cdot10^5\) | −0.4839 | 4,312 | 8,658 | 13,026 | −34 |
+| \(10^6\) | −1.1289 | 13,044 | 26,187 | 39,266 | −99 |
+| \(3\cdot10^6\) | −0.4903 | 36,084 | 72,255 | 108,476 | −87 |
+| \(10^7\) | −0.3855 | 110,695 | 221,499 | 332,384 | −109 |
+| \(3\cdot10^7\) | −2.2737 | 309,318 | 619,421 | 929,119 | −785 |
+| \(10^8\) | −1.0694 | 959,949 | 1,920,568 | 2,880,937 | −670 |
+
+On \([10^3,10^8]\) the logarithmic mean of \(S(x)/\sqrt x\) is \(-1.0735\), its minimum is \(-4.6319\) and its maximum is \(+2.2414\). The column for \(p\equiv2\pmod3\) includes \(2\). The prime counts are exact and the sums of logarithms are floating point.
+
+**Conditional expectation.** Assume the Riemann hypothesis for \(L(s,\varrho)\) and let \(m\) be its order of vanishing at \(s=\tfrac12\). The explicit formula gives \(\sum_{p^k\le x}\chi_\varrho(\mathrm{Frob}_p^k)\log p=-\sum_\gamma x^{1/2+i\gamma}/(\tfrac12+i\gamma)+O(\log x)\), the sum over the zeros \(\tfrac12+i\gamma\) being taken with multiplicity and in symmetric order. The prime squares contribute \(\sum_{p\le\sqrt x}\chi_\varrho(\mathrm{Frob}_p^2)\log p\sim\sqrt x\), because the mean of \(\chi_\varrho(g^2)\) over \(S_3\) is \((2+3\cdot2-2)/6=1\). Hence
+\[
+ \frac{S(x)}{\sqrt x}=-1-2m-\sum_{\gamma\ne0}\frac{x^{i\gamma}}{\tfrac12+i\gamma}+o(1),
+\]
+and the logarithmic mean of \(S(x)/\sqrt x\) tends to \(-1-2m\). The computed mean \(-1.0735\) is close to the value \(-1\) of the case \(m=0\). The function \(L(s,\varrho)\) is the Hecke \(L\)-function of a cubic ring class character of \(\mathbb Q(\sqrt{-3})\). The hypothesis used here concerns this function; it is a different statement from the Riemann hypothesis for \(\zeta(s)\) and for Dirichlet \(L\)-functions.
+
+## Hessian signature and the unit rank
+
+**Proposition 3.** Let \(A=\mathbb R^r\times\mathbb C^s\), \(n=r+2s\ge2\), with norm \(N(a,w)=\prod_ia_i\prod_j\lvert w_j\rvert^2\). At every point with \(N>0\) the Hessian \(\partial^2N\) has signature \((s+1,\ r+s-1)\), and at every point with \(N<0\) it has signature \((r+s-1,\ s+1)\).
+
+*Proof.* Write \(w_j=p_j+iq_j\) and \(T=\sum_ia_i+2\sum_jp_j\). The quadratic part of \(N(1+v)=\prod_i(1+a_i)\prod_j(1+2p_j+p_j^2+q_j^2)\) is
+\[
+ e_2(v)=\tfrac12T^2-\tfrac12\sum_ia_i^2-\sum_jp_j^2+\sum_jq_j^2 .
+\]
+With \(c=(a_1,\dots,a_r,\sqrt2p_1,\dots,\sqrt2p_s)\) and \(\mu=(1,\dots,1,\sqrt2,\dots,\sqrt2)\), \(\lvert\mu\rvert^2=n\), the first three terms are \(\tfrac12(\langle c,\mu\rangle^2-\lvert c\rvert^2)\): positive on the line \(\mathbb R\mu\) and negative definite on its orthogonal complement. So \(\partial^2N(1)=2e_2\) has signature \((s+1,r+s-1)\). For \(N(x)\ne0\), multiplication \(M_x\) by \(x\) is invertible and \(N(xy)=N(x)N(y)\) gives \(\partial^2N(x)(M_xv,M_xv)=N(x)\,\partial^2N(1)(v,v)\). \(\square\)
+
+At the point \(1\) the negative directions are \(\{q=0,\ T=0\}\), the tangent space of the group of elements with positive real coordinates and norm one. For a number field \(K\) with \(K\otimes\mathbb R\cong A\) the absolute values of the units form a lattice of full rank in this group, by Dirichlet's unit theorem, so the number of negative squares equals the rank \(r+s-1\) of the unit group. The \(s\) positive directions \(q_j\) are the rotations and the last positive direction is radial.
+
+**Corollary.** \(\partial^2N\) has exactly one negative direction on \(N>0\) if and only if \(r+s=2\): for \(\mathbb R^2\) with signature \((1,1)\), for \(\mathbb R\times\mathbb C\) with signature \((2,1)\), and for \(\mathbb C^2\) with signature \((3,1)\). These are the algebras of unit rank one.
+
+The form \(\mathrm{Nm}\) and the circulant form \(x_1^3+x_2^3+x_3^3-3x_1x_2x_3\) of the book section are norm forms of algebras with \(K\otimes\mathbb R\cong\mathbb R\times\mathbb C\), which accounts for the Hessian of signature \((2,1)\) recorded there. The program checks the signature of \(\partial^2\mathrm{Nm}\) at the 728 nonzero integer points with coordinates of absolute value at most 4. The folder [`flat-log-hessian-classification`](../flat-log-hessian-classification/README.md) checks the law for eleven algebras of degree two to five, and [`hesse-nonic-flat-log-hessian`](../hesse-nonic-flat-log-hessian/README.md) relates \(\mathrm{Nm}\) to the flat logarithmic Hessian metric of the dual Hesse nonic.
+
+## Literature and scope
+
+Proposition 1, the splitting table, the class number formula and the law for the forms of discriminant \(-243\) are classical; they are proved or checked here for completeness. Theorem 2 and Proposition 3 were derived here, and no literature search was made for them. Müller's bound was taken from a web search summary of the review of the paper, and the cubic reciprocity statement from the cited article; the paper itself was not read. The conditional mean of the prime race follows the method of Rubinstein and Sarnak for Dirichlet characters, extended to Artin \(L\)-functions in the thesis of N. Ng and, for dihedral groups, in [Bailleul](https://arxiv.org/abs/2001.06671); these were not read beyond search summaries, and the derivation above is self-contained apart from the explicit formula. The order of vanishing \(m\) of \(L(s,\varrho)\) at \(\tfrac12\) was not computed.
+
+## Replay
+
+The program uses the Python standard library only and takes about 7 s and 130 MB on a laptop. Parts A to D and F are exact integer or rational computations, except for the constant \(\rho\); part E sums floating-point logarithms. Its assertions cover the tables and counts above and it ends with `all checks passed`.
+
+~~~sh
+python3 -B ch32-cubic-norm-form-cbrt3-arithmetic.py
+~~~
