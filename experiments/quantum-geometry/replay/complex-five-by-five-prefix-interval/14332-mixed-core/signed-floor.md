@@ -5,6 +5,8 @@ The scope is the raw Hermitian PSD Gram on \(\mathbb C^5\otimes\mathbb C^5\) wit
 \mathcal E=\gamma y^2-B+5\Delta/6+F_4+2sR+
 \rho(y)(e_4/5+J_1+5J_2)\le0 .
 \]
+The quantity in this display is the latitude excess \(\mathcal E\) used by the fixture. The quadratic cofactor coefficient is \(5\rho(y)\).
+
 Use \(A=167/1250,\ B=27889/93750,\ \gamma=25/24,\ h=11901/20000\) and \(\rho(y)=5/[9(3+7/40+(B-\gamma y^2)/(21/20))]\). The arithmetic is restricted to the closed core box defined in the [regional certificate](README.md). It uses the interior cap $f+q<1$, the positive shifted deficit cap $1-q/(1-f)>0$, and the original crossing guards.
 
 ## Shared axial mass
@@ -46,7 +48,7 @@ When \(C=0\) the physical disk signal vanishes. When \(D_*\le A_*\) the relaxed 
 
 On \(K\), for lower traces \(u,v\) in \([1,3]\), reverse pairing of extreme contraction spectra gives overlap \((u-2)_++(v-2)_++\min(1,u-1)\min(1,v-1)\). The signal threshold \(H_0\) is the trace product plus that overlap divided by \(12\). The correlated complement is bounded above by \(1-(u+v)/3+H\), where \(H\) is the actual signal. The overlap has partial slopes in \([0,1]\), including one-sided slopes at the internal joins. This gives directed bounds on both root changes as spread decreases the traces. The independent complement bound uses squared Frobenius norm at most \(\min(1,3-u)^2+(2-u)_+^2\) on the first side and the corresponding expression on the second. The replay checks the moment monotonicity guard with the full kernel trace multiplier. On the axis, the accepted disk signal and modulus use the same two normalized deficits.
 
-The scalar part uses \(p\ge s[w+z+(1-r_3)\delta]\), \(F_4\ge2fW+2(1-r_3)\delta\), \(e_4\ge sR+[1+(2-1/20)s]fW\), and \(M_*\ge\min(s,w)-s\delta\). The \(q\) gain from the paired principal squares and the off-diagonal trace debit are bounded together. The \(y\) constant is minimized on both quadratic branches at \(h-y-f_u=s\). For the normalized sum \(N\) of principal minors and coefficient-one projected cofactor terms, \(N\ge0\) implies \(\rho(y)pN\ge W_*N\). Thus a signed lower bound for \(N\) can use \(W_*\) even when the bound is negative.
+The scalar part uses \(p\ge s[w+z+(1-r_3)\delta]\), \(F_4\ge2fW+2(1-r_3)\delta\), \(e_4\ge sR+[1+(2-1/20)s]fW\), and \(M_*\ge\min(s,w)-s\delta\). The \(q\) gain from the paired principal squares and the off-diagonal trace debit are bounded together. The point \(h-y-f_u=s\) separates the two quadratic branches. The checker minimizes each branch on its closed part of the \(y\) interval, testing endpoints and the vertex if it is inside that part. For the normalized sum \(N\) of principal minors and coefficient-one projected cofactor terms, \(N\ge0\) implies \(\rho(y)pN\ge W_*N\). Thus a signed lower bound for \(N\) can use \(W_*\) even when the bound is negative.
 
 The principal cross terms and cofactor losses share the same trace vector. Subtract the centered Frobenius pairing divided by \(s\), then use the top entry caps, the other retained diagonal coefficient, the centered \(\sqrt z\) bound and the fixed bottom shift. The axis and kernel coefficients combine by Euclidean support. The code tries two tangents to the principal trace square. With \(L=\delta+z/2+4\Delta/5\) on a closed interval with positive lower endpoint \(L_l\), it subtracts rate \(1/2\) or \(3/4\) times \(L\) from the linear credits and adds that rate times \(L_l\). It checks positivity of all remaining credits and minimizes rational quadratics over the bounded \(\sqrt\delta,\sqrt z\) intervals.
 
