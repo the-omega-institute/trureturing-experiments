@@ -76,8 +76,10 @@ def phase_with_ratio(rho, D, n):
             right = mid
     ceiling, tiles = envelope(left), 1
     assert ceiling < 0
+    x_faces = [(Q(0), left)] if left > 0 else []
     for i in range(48):
         xl, xh = (left+(D-left)*j/48 for j in (i, i+1))
+        x_faces.append((xl, xh))
         cap = envelope(xh)
         if cap < 0:
             ceiling, tiles = max(ceiling, cap), tiles+1
@@ -119,6 +121,7 @@ def phase_with_ratio(rho, D, n):
                 return None
             else:
                 intervals.extend((a, b, depth+1) for a, b in split(lo, hi))
+    closed_partition(x_faces, Q(0), D)
     return ceiling, tiles
 
 
