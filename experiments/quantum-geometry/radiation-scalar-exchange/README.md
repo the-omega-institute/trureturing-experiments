@@ -22,6 +22,61 @@ The leading density of the integrand before \((\delta+v)^{-1}\) is a constant ti
 Finally \(S_0=\int_B^\infty g(s)\,ds=2B\log 2\), by the substitution above and \(\int_0^1(j-k)/x\,dx=\log2\). At large complex z the transform obeys \(zL(z)=S_0+O(\log|z|/|z|)\) uniformly to the cut. Use \(s g(s)=3B^2/(s+B)+O(s^{-2})\), zero extension below B, and the same subtraction estimate as for the tensor transform. Hence \(A(z)=O(1/|z|)\), and the Cauchy contour gives its exact representation by a nonnegative continuum plus the atom when present, with total mass \(\gamma S_0/(1+\gamma S_0)\). The scalar correction is analytic at \(z=0\). In the range \(\lambda B\le 1/(5\log 2)\), the flat regulated exchange between conserved sources consists of the Einstein exchange and positive spin-two and spin-zero continua, with no additional atom in either channel. Both additions have zero local contact. A trace-curvature measurement would introduce another factor of \(z\) in the scalar correction. This calculation fixes the two flat exchange channels. The full stress variation and stability of the regulated FLRW equation remain open. [Mass-dependent tensor inverse](https://github.com/the-omega-institute/trureturing-experiments/blob/5b214063e8a6a04048b07144ca57b0135a1040d1/experiments/quantum-geometry/radiation-mass-dependent-cutoff/README.md)
 
 
+## A scalar pole for thin stencils that cancel six vacuum orders
+
+Use the six-order construction with base thresholds \((1,2,3)\) and common base coupling \(23/100\). Its scalar cut is nonnegative and the three paired stencils have centers \(x_i(\delta)=1/z_i(\delta)\), common half-width \(\delta>0\), and strengths \(D_i=w_i(\delta)x_i(\delta)^3/\delta^2\). The symbols \(x_i,w_i\) without a width argument below denote their positive limits at zero width. The three limiting inverse scale nodes lie in \((48,49)/1000,(775,776)/1000,(1413,1414)/1000\). Write \(x_*,w_*\) for the center and weight of the largest inverse scale node. Thus \(x_*<1\) and it is strictly smaller than the other centers. This choice of state and matter coefficients uses the translated vacuum experiment. [Six-order cancellation](https://github.com/the-omega-institute/trureturing-experiments/blob/d26dde4e98d75aef73fa79b3ade855367103fb23/experiments/quantum-geometry/radiation-out-vacuum/README.md#translated-stencils-cancel-six-orders)
+
+Let \(g_\delta=U_\delta/s^2\) be the combined flat scalar spectral weight and \(\tau_\delta=x_*(\delta)-\delta\) its first threshold for small \(\delta\). Use the same high-energy contact convention and scalar form \(Q_\delta=1+\gamma z\int g_\delta(s)/(s+z)\,ds\) as above. Then
+\[
+ J_\delta=\tau_\delta\int_{\tau_\delta}^\infty
+                  \frac{g_\delta(s)}{s-\tau_\delta}\,ds
+   \sim \pi(2\sqrt2-2)\,w_* x_*^{5/2}\,\delta^{-1/2}.
+\]
+In particular, any fixed \(\gamma>0\) gives a unique positive-mass scalar atom in the open gap for all sufficiently small widths. Its residue is positive. The tensor weight remains that of the initial gapped triple, so its usual positive-measure range remains available at the same time.
+
+### Edge estimate and the narrow-width limit
+
+For a single stencil the added scalar weight is \(D_i\) times the second difference of \((1-x/s)_+^{3/2}\). At the first threshold, set \(s=\tau_\delta+\delta y\) and
+\[
+ F(y)=y^{3/2}-2(y-1)_+^{3/2}+(y-2)_+^{3/2}.
+\]
+The first stencil contributes
+\[
+ \tau_\delta D_*(\delta)\delta^{3/2}
+       \int_0^\infty\frac{F(y)}{y(\tau_\delta+\delta y)^{3/2}}\,dy
+\]
+to \(J_\delta\). The ratio \(F(y)/y\) is \(O(y^{1/2})\) at zero and \(O(y^{-3/2})\) at infinity. The denominator is uniformly bounded below for small widths. Dominated convergence applies after multiplication by \(\sqrt\delta\). Two integrations give
+\[
+ F(y)=\frac34\int_{[0,1]^2}
+       \frac{\mathbf 1_{a+b<y}}{\sqrt{y-a-b}}\,da\,db,\qquad
+ \int_0^\infty \frac{F(y)}y\,dy
+   =\frac{3\pi}{4}\int_{[0,1]^2}\frac{da\,db}{\sqrt{a+b}}
+   =\pi(2\sqrt2-2).
+\]
+The positive integrand permits interchanging the integrals. The factor \(w_* x_*^{5/2}\) follows from the chosen \(D_*\) and the limit \(\tau_\delta\to x_*\).
+
+The other terms have thresholds bounded away from \(\tau_\delta\) and contribute \(O(1)\). For a uniform integral bound on each stencil, use the second-difference formula as a tent average of
+\[
+ K_r(s)=\frac{3\,\mathbf 1_{s>r}}{4s^{3/2}\sqrt{s-r}}.
+\]
+Indeed \(\int_0^\infty K_r(s)\,ds=3/(2r)\) for \(r>0\), and the total mass of the tent is \(\delta^2\), while \(D_i\delta^2\) stays finite. The kernels \(K_r\) vary continuously in \(L^1(ds)\) for \(r>0\), by translation and dilation of the integrable kernel \(K_1\). It follows that \(g_\delta\) converges in \(L^1\) to
+\[
+ g_\infty(s)=g_{\rm base}(s)+\sum_i w_i x_i^3 K_{x_i}(s).
+\]
+In particular \(L_\delta(z)=\int g_\delta(s)/(z+s)\,ds\) and its first derivative converge uniformly on each compact real subinterval of \((-x_*,0]\).
+
+### The pole and its limit
+
+For each fixed width \(Q_\delta(-\tau_\delta)=1-\gamma J_\delta\), \(Q_\delta(0)=1\), and \(Q_\delta'(z)>0\) throughout the gap. Hence a negative edge value gives exactly one open-gap zero at \(z=-\sigma_\delta\) with \(0<\sigma_\delta<\tau_\delta\). The residue in the Einstein-subtracted scalar exchange is \(1/[\sigma_\delta Q_\delta'(-\sigma_\delta)]>0\). The strict boundary imaginary part above the cut and the absence of nonreal zeros follow from the positive cut, as above. The scalar cut is strictly positive for \(s>\tau_\delta\) because the first stencil's second difference is positive there.
+
+The limiting scalar form factor has its own unique simple gap zero. Its left boundary value tends to \(-\infty\), since \(g_\infty\) grows like a positive multiple of \((s-x_*)^{-1/2}\) immediately above the first threshold. Monotonicity and the compact convergence yield convergence of the widths' pole masses and residues to the limiting positive values. The tensor cutoff of the base triple has
+\[
+ \int_0^\infty w_{\rm T}(s)\,ds
+  =\frac52\int_{[0,1]^2}\frac{da\,db}{1+a+b}
+  =\frac52(3\log3-4\log2).
+\]
+The tensor formula has no additional gap zero for positive \(\lambda\) with \(\lambda\int w_{\rm T}\le1\). In the gap to its first cut, the tensor denominator is greater than or equal to one at nonpositive \(z\). The conclusion uses the flat exchange conventions and the specified field list. The retarded stress variation on a common curved background remains open. [Tensor dispersive inverse](https://github.com/the-omega-institute/trureturing-experiments/blob/5b214063e8a6a04048b07144ca57b0135a1040d1/experiments/quantum-geometry/radiation-mass-dependent-cutoff/README.md)
+
 ## Replay
 
 Run the script from this directory.
@@ -29,3 +84,5 @@ Run the script from this directory.
     python3 ch39-radiation-scalar-exchange.py
 
 The script checks the three closed-form integrals using independent quadrature, finds the open-gap pole and its positive residue, and verifies the critical endpoint weight and the leading cut coefficient.
+
+The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization.

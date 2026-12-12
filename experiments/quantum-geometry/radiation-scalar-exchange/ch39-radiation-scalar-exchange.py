@@ -1,6 +1,6 @@
 """Check the scalar gap, endpoint mass, and cut in the paired subtraction model."""
 
-from math import isclose, log, pi, sqrt
+from math import atan, isclose, log, pi, sqrt
 
 
 def weight(x):
@@ -68,6 +68,77 @@ def upper_cut(s, gamma):
     return gamma*g/abs(q)**2
 
 
+def thin_stencil_replay():
+    # Zero-width nodes and weights from the six-moment quadrature.
+    centers = (0.7076994391929158, 1.2895061932071812, 20.4517921223184)
+    weights = (7.28979078401467e-05, 0.022252341450389148, 0.014590860415013335)
+    first = centers[0]
+    expected = pi * (2 * sqrt(2) - 2) * weights[0] * first**2.5
+
+    def kernel_transform(center, sigma, gap):
+        # Transform of K_center at z=-sigma. The gap is passed separately
+        # to preserve precision at a stencil's left edge.
+        ratio = sigma / center
+        if ratio < 0.1:
+            return quadrature(lambda y: (1 - y*y) / (center - sigma*(1 - y*y)),
+                              64, (0., 1.)) * 3 / (2 * center)
+        inverse_quadratic = atan(sqrt(sigma / gap)) / sqrt(sigma * gap)
+        return (center * inverse_quadratic - 1) * 3 / (2 * center * sigma)
+
+    def rescaled_edge(width, panels):
+        threshold = first - width
+
+        def integrand(t):
+            # y=t^2 regularizes the left endpoint of the tent.
+            if t == 0:
+                return 0.
+            y = t*t
+            tent = min(y, 2 - y)
+            gap = width * y
+            center = threshold + gap
+            return 2*t * tent * kernel_transform(center, threshold, gap)
+
+        average = quadrature(integrand, panels, (0., 1., sqrt(2)))
+        return sqrt(width) * threshold * weights[0] * first**3 * average
+
+    ratios = []
+    for width in (1e-2, 1e-4, 1e-6):
+        fine = rescaled_edge(width, 512)
+        coarse = rescaled_edge(width, 256)
+        assert abs(fine - coarse) < 2e-8 * expected
+        ratios.append(fine / expected)
+    assert abs(ratios[-1] - 1) < 0.005
+    assert abs(ratios[-1] - 1) < abs(ratios[0] - 1) / 10
+    assert 0.4 * 2.5 * (3 * log(3) - 4 * log(2)) < 1
+
+    def base_transform(sigma):
+        def integrand(q):
+            total = sum(c * (x*q - 0.76)**2 * sqrt(max(0., 1 - x*q))
+                        for x, c in ((1, 1), (2, -2), (3, 1)))
+            return q * total / (1 - sigma*q)
+
+        return quadrature(integrand, 4096, (0., 1/3, 0.5, 1.))
+
+    def pole_equation(sigma):
+        transform = base_transform(sigma)
+        transform += sum(w * center**3 * kernel_transform(center, sigma, center - sigma)
+                         for center, w in zip(centers, weights))
+        return 1 - 0.5 * sigma * transform
+
+    left, right = first - 1e-3, first - 1e-12
+    assert pole_equation(left) > 0 > pole_equation(right)
+    for _ in range(36):
+        middle = (left + right) / 2
+        if pole_equation(middle) > 0:
+            left = middle
+        else:
+            right = middle
+    distance = first - (left + right) / 2
+    assert 0 < distance < 1e-6
+    print("Thin-stencil rescaled edge ratios", ", ".join(f"{ratio:.8f}" for ratio in ratios))
+    print(f"Limiting scalar pole lies {distance:.8g} below the first threshold")
+
+
 def main():
     moments = edge_moments(4096)
     targets = 2*log(2), 4 - pi, 3*pi - 6
@@ -100,6 +171,7 @@ def main():
     print(f"Moment={mass:.12f}, gap integral={gap:.12f}, edge slope integral={slope:.12f}")
     print(f"Critical atom={edge_mass:.10f}, open-gap pole={pole:.10f}, residue={residue:.10f}")
     print("Scaled critical cut densities", ", ".join(f"{ratio:.8f}" for ratio in ratios))
+    thin_stencil_replay()
 
 
 if __name__ == "__main__":
