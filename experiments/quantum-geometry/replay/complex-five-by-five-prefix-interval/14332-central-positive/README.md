@@ -123,3 +123,22 @@ python3 -IBS verify.py | cmp - exact.json
 
 [Verifier](verify.py) · [Exact transcript](exact.json) ·
 [Shared eastern cofactor evaluator](../14332-east/east_floor.py)
+
+## Lower \(q\) with \(L\ge 3/500\)
+
+The same high-\(f\) footprint extends to the closed cell
+\[
+ (y,f,q,L)\in[67/200,273/800]\times[27/5000,11/2000]
+ \times[2/5,11/25]\times[3/500,47/4000].
+\]
+This cell meets the high-\(f\) box above at \(q=11/25\). The lower bound uses the same signed floor with mixed and retained credits and applies to both orders of the entire physical deficit square. At trial \(3583/250\) and marked square \(5427/20000\) the enclosing cell has \(t\ge1593/40000>0\). The full ordered deficit hull needs one panel and gives
+\(E\ge223362402/10^{12}>0\), so the guarded crossing is excluded on the closed cell. For \(q<11/25\), this extension covers \(L\ge3/500\).
+
+Run from this directory with assertions enabled.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_lower_q.py | cmp - lower-q.exact.json
+~~~
+
+[Verifier](verify_lower_q.py) · [Exact transcript](lower-q.exact.json)
