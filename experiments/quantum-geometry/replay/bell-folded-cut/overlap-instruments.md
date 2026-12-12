@@ -36,7 +36,7 @@ E\longmapsto \operatorname{Tr}(P_-E)P_-,
 \qquad E\longmapsto \operatorname{Tr}(P_+E)P_-.
 $$
 
-For the valid effect $E=P_-$ these are $P_-$ and $0$ at the root, and $UP_-U^\dagger$ and $0$ at the analyzer. The two prescriptions disagree on the same union output effect, so no single union pullback can restrict to both. The other three branch identities hold. The unread pullbacks also disagree on this effect because the other branches agree. This exhibits the failed unread identity in the setting of R257's sharp-effects criterion. Each single-wing pullback agrees, since $P_-$ and $P_+$ have the same reduced state $I_2/2$ at each wing. The identity on the spectators extends this equality to a single wing together with any carried spectators. [R257 criterion and countermodel](../../../sshx-r257-publication-and-frontier.rVaW6eGk/bell-coherent-cut-least-assumption/scratch/report.md)
+For the valid effect $E=P_-$ these are $P_-$ and $0$ at the root, and $UP_-U^\dagger$ and $0$ at the analyzer. The two prescriptions disagree on the same union output effect, so no single union pullback can restrict to both. The other three branch identities hold. The unread pullbacks also disagree on this effect because the other branches agree. Thus the unread instrument is incompatible on the shared output algebra. Each single-wing pullback agrees, since $P_-$ and $P_+$ have the same reduced state $I_2/2$ at each wing. The identity on the spectators extends this equality to a single wing together with any carried spectators.
 
 ## Rational witness probabilities
 
@@ -61,6 +61,6 @@ set -o pipefail
 python3 -IBS verify_overlap_instruments.py verify_bell_cut.py | cmp - overlap-instruments.replay.json
 ```
 
-The replay checks the 16 shared matrix units on each of four branches at both stages, 128 compatible branch comparisons in total. For the singlet, both stages disagree on the zero-based units $E_{1,2}$ and $E_{2,1}$ in $AB$ order. The matrix units span all complex matrices, and the pullbacks are complex linear. The replay also checks 32 composed single-wing matrix-unit comparisons, branch effects, normalization, the embedded union Kraus operators and the witness probabilities. [Replay](replay.py) · [Exact result](exact.json) · [Output digests](SHA256SUMS)
+The replay checks the 16 shared matrix units on each of four branches at both stages, 128 compatible branch comparisons in total. For the singlet, both stages disagree on the zero-based units $E_{1,2}$ and $E_{2,1}$ in $AB$ order. The matrix units span all complex matrices, and the pullbacks are complex linear. The replay also checks 32 composed single-wing matrix-unit comparisons, branch effects, normalization, the embedded union Kraus operators and the witness probabilities. [Replay](verify_overlap_instruments.py) · [Exact result](overlap-instruments.replay.json)
 
 The branch matrices use the published folded-cut experiment. The planar follow-up uses the setting vectors from the minimax experiment. The register embeddings are the ordered tensor-factor maps of the finite model. [Folded cut #3440](https://github.com/the-omega-institute/trureturing-experiments/pull/3440) · [Planar minimax #3445](https://github.com/the-omega-institute/trureturing-experiments/pull/3445) · [Native composition issue](https://github.com/the-omega-institute/trureturing-books/issues/8449)

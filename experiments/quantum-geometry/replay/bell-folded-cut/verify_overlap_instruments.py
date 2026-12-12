@@ -143,7 +143,7 @@ def verify_witness(lab, bell, good, bad):
 
 def main():
     if sys.flags.optimize or len(sys.argv) != 2:
-        raise SystemExit("Run without optimization: python3 -IB replay.py PATH/verify_bell_cut.py")
+        raise SystemExit("Run without optimization: python3 -IBS verify_overlap_instruments.py verify_bell_cut.py")
     source = Path(sys.argv[1])
     if sha256(source.read_bytes()).hexdigest() != LAB_SHA256:
         raise SystemExit("The #3440 checker digest does not match the merged source.")
