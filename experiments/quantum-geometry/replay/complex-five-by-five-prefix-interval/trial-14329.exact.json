@@ -1,0 +1,1551 @@
+{
+  "A": "671/5000",
+  "a_scope": [
+    "0",
+    "671/5000"
+  ],
+  "bridge": [
+    {
+      "affine_sign_e12": 80067915032,
+      "closed_y": [
+        "151/500",
+        "38/125"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 38645958671,
+      "count_reserves": [
+        "300863/735000",
+        "498137/735000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 2145157619,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "31/125",
+      "phase_floor_ranges": {
+        "101/200": [
+          "39/200",
+          "147/500"
+        ]
+      },
+      "phase_floors": 100,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "11557051081/62500000000",
+      "reference_mark": "147/500",
+      "side_spread_reserve_e12": 807625012567,
+      "squared_gap_e12": 2849044245,
+      "top_pair_reserve_e12": 11317307330,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 79045845047,
+      "closed_y": [
+        "38/125",
+        "153/500"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 39257718143,
+      "count_reserves": [
+        "597397/1465000",
+        "990603/1465000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1955886017,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "247/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "193/1000",
+          "293/1000"
+        ]
+      },
+      "phase_floors": 101,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "92171488723/500000000000",
+      "reference_mark": "293/1000",
+      "side_spread_reserve_e12": 807942862473,
+      "squared_gap_e12": 2515353168,
+      "top_pair_reserve_e12": 11516529040,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 78063935933,
+      "closed_y": [
+        "153/500",
+        "77/250"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 39877818240,
+      "count_reserves": [
+        "148267/365000",
+        "246233/365000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1779766653,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "247/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "191/1000",
+          "73/250"
+        ]
+      },
+      "phase_floors": 102,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "183767591751/1000000000000",
+      "reference_mark": "73/250",
+      "side_spread_reserve_e12": 808257605898,
+      "squared_gap_e12": 2195394234,
+      "top_pair_reserve_e12": 11728146605,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 77127336051,
+      "closed_y": [
+        "77/250",
+        "31/100"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 40506259001,
+      "count_reserves": [
+        "588739/1455000",
+        "979261/1455000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1616797402,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "247/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "189/1000",
+          "291/1000"
+        ]
+      },
+      "phase_floors": 103,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "91593303977/500000000000",
+      "reference_mark": "291/1000",
+      "side_spread_reserve_e12": 808569305090,
+      "squared_gap_e12": 1889578458,
+      "top_pair_reserve_e12": 11952159995,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 76238484721,
+      "closed_y": [
+        "31/100",
+        "39/125"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 41143040465,
+      "count_reserves": [
+        "58441/145000",
+        "97359/145000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1451080058,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "247/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "187/1000",
+          "29/100"
+        ]
+      },
+      "phase_floors": 104,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "91299986309/500000000000",
+      "reference_mark": "29/100",
+      "side_spread_reserve_e12": 808878020715,
+      "squared_gap_e12": 1598325720,
+      "top_pair_reserve_e12": 12188569180,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 75402929575,
+      "closed_y": [
+        "39/125",
+        "157/500"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 41788162675,
+      "count_reserves": [
+        "580081/1445000",
+        "967919/1445000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1290136630,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "123/500",
+      "phase_floor_ranges": {
+        "101/200": [
+          "37/200",
+          "289/1000"
+        ]
+      },
+      "phase_floors": 105,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "91003815549/500000000000",
+      "reference_mark": "289/1000",
+      "side_spread_reserve_e12": 809183811906,
+      "squared_gap_e12": 1322064967,
+      "top_pair_reserve_e12": 12437374131,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 74626494804,
+      "closed_y": [
+        "157/500",
+        "79/250"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 42441625674,
+      "count_reserves": [
+        "71969/180000",
+        "120281/180000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1142981542,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "123/500",
+      "phase_floor_ranges": {
+        "101/200": [
+          "183/1000",
+          "36/125"
+        ]
+      },
+      "phase_floors": 106,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "181409527497/1000000000000",
+      "reference_mark": "36/125",
+      "side_spread_reserve_e12": 809486736315,
+      "squared_gap_e12": 1061234432,
+      "top_pair_reserve_e12": 12698574820,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73918461852,
+      "closed_y": [
+        "79/250",
+        "159/500"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 43103429511,
+      "count_reserves": [
+        "571423/1435000",
+        "956577/1435000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 1009613864,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "123/500",
+      "phase_floor_ranges": {
+        "101/200": [
+          "91/500",
+          "287/1000"
+        ]
+      },
+      "phase_floors": 106,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "180805604633/1000000000000",
+      "reference_mark": "287/1000",
+      "side_spread_reserve_e12": 809786850160,
+      "squared_gap_e12": 816281851,
+      "top_pair_reserve_e12": 12972171220,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73282018789,
+      "closed_y": [
+        "159/500",
+        "8/25"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 43773574232,
+      "count_reserves": [
+        "25777/65000",
+        "43223/65000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 890032670,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "123/500",
+      "phase_floor_ranges": {
+        "101/200": [
+          "9/50",
+          "143/500"
+        ]
+      },
+      "phase_floors": 107,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "180195803997/1000000000000",
+      "reference_mark": "143/500",
+      "side_spread_reserve_e12": 810084208267,
+      "squared_gap_e12": 587664693,
+      "top_pair_reserve_e12": 13258163305,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 72723583528,
+      "closed_y": [
+        "8/25",
+        "161/500"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 44452059889,
+      "count_reserves": [
+        "112553/285000",
+        "189047/285000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 784237042,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "49/200",
+      "phase_floor_ranges": {
+        "101/200": [
+          "179/1000",
+          "57/200"
+        ]
+      },
+      "phase_floors": 107,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "179580065709/1000000000000",
+      "reference_mark": "57/200",
+      "side_spread_reserve_e12": 810378864119,
+      "squared_gap_e12": 375850386,
+      "top_pair_reserve_e12": 13556551049,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73997822558,
+      "closed_y": [
+        "161/500",
+        "81/250"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 45138886536,
+      "count_reserves": [
+        "139609/355000",
+        "234891/355000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 692226064,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "49/200",
+      "phase_floor_ranges": {
+        "51/100": [
+          "177/1000",
+          "71/250"
+        ]
+      },
+      "phase_floors": 108,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "178958328483/1000000000000",
+      "reference_mark": "71/250",
+      "side_spread_reserve_e12": 810670869895,
+      "squared_gap_e12": 1103622598,
+      "top_pair_reserve_e12": 13867334428,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73582016885,
+      "closed_y": [
+        "81/250",
+        "163/500"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 45834054229,
+      "count_reserves": [
+        "554107/1415000",
+        "933893/1415000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 613998824,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "49/200",
+      "phase_floor_ranges": {
+        "51/100": [
+          "22/125",
+          "283/1000"
+        ]
+      },
+      "phase_floors": 108,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "178330529573/1000000000000",
+      "reference_mark": "283/1000",
+      "side_spread_reserve_e12": 810960276513,
+      "squared_gap_e12": 918936591,
+      "top_pair_reserve_e12": 14190513417,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73271504022,
+      "closed_y": [
+        "163/500",
+        "41/125"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 46537563024,
+      "count_reserves": [
+        "274889/705000",
+        "464111/705000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 549554417,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "61/250",
+      "phase_floor_ranges": {
+        "51/100": [
+          "87/500",
+          "141/500"
+        ]
+      },
+      "phase_floors": 109,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "177696604733/1000000000000",
+      "reference_mark": "141/500",
+      "side_spread_reserve_e12": 811247133666,
+      "squared_gap_e12": 752492009,
+      "top_pair_reserve_e12": 14526087995,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73069504539,
+      "closed_y": [
+        "41/125",
+        "33/100"
+      ],
+      "coarse_f_cap": "4/25",
+      "coarse_gram_gain": "1",
+      "coarse_reserve_e12": 47249412984,
+      "count_reserves": [
+        "545449/1405000",
+        "922551/1405000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "19/200",
+      "fine_reserve_e12": 498891943,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "61/250",
+      "phase_floor_ranges": {
+        "51/100": [
+          "173/1000",
+          "281/1000"
+        ]
+      },
+      "phase_floors": 109,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "88528244081/500000000000",
+      "reference_mark": "281/1000",
+      "side_spread_reserve_e12": 811531489862,
+      "squared_gap_e12": 604796728,
+      "top_pair_reserve_e12": 14874058139,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 72989497755,
+      "closed_y": [
+        "33/100",
+        "83/250"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 30223759337,
+      "count_reserves": [
+        "1691/4375",
+        "11461/17500"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 526057990,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "61/250",
+      "phase_floor_ranges": {
+        "51/100": [
+          "43/250",
+          "7/25"
+        ]
+      },
+      "phase_floors": 109,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "176410112459/1000000000000",
+      "reference_mark": "7/25",
+      "side_spread_reserve_e12": 811813392460,
+      "squared_gap_e12": 476369804,
+      "top_pair_reserve_e12": 15234423829,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73031963246,
+      "closed_y": [
+        "83/250",
+        "167/500"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 30993025709,
+      "count_reserves": [
+        "536791/1395000",
+        "911209/1395000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 526807381,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "61/250",
+      "phase_floor_ranges": {
+        "51/100": [
+          "171/1000",
+          "279/1000"
+        ]
+      },
+      "phase_floors": 109,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "175757408569/1000000000000",
+      "reference_mark": "279/1000",
+      "side_spread_reserve_e12": 812092887707,
+      "squared_gap_e12": 367741741,
+      "top_pair_reserve_e12": 15607185045,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73207103991,
+      "closed_y": [
+        "167/500",
+        "42/125"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 31770632700,
+      "count_reserves": [
+        "266231/695000",
+        "452769/695000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 540704974,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "243/1000",
+      "phase_floor_ranges": {
+        "51/100": [
+          "17/100",
+          "139/500"
+        ]
+      },
+      "phase_floors": 109,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "87549152861/500000000000",
+      "reference_mark": "139/500",
+      "side_spread_reserve_e12": 812370020768,
+      "squared_gap_e12": 279454770,
+      "top_pair_reserve_e12": 15992341767,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73512822852,
+      "closed_y": [
+        "42/125",
+        "169/500"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 32556580376,
+      "count_reserves": [
+        "528133/1385000",
+        "899867/1385000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 549983997,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "243/1000",
+      "phase_floor_ranges": {
+        "51/100": [
+          "17/100",
+          "277/1000"
+        ]
+      },
+      "phase_floors": 108,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "21804091423/125000000000",
+      "reference_mark": "277/1000",
+      "side_spread_reserve_e12": 812644835762,
+      "squared_gap_e12": 212063136,
+      "top_pair_reserve_e12": 16389893978,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 73956427412,
+      "closed_y": [
+        "169/500",
+        "17/50"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 33350868805,
+      "count_reserves": [
+        "130951/345000",
+        "223549/345000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 566955800,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "243/1000",
+      "phase_floor_ranges": {
+        "51/100": [
+          "169/1000",
+          "69/250"
+        ]
+      },
+      "phase_floors": 108,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "173760611187/1000000000000",
+      "reference_mark": "69/250",
+      "side_spread_reserve_e12": 812917375792,
+      "squared_gap_e12": 166133390,
+      "top_pair_reserve_e12": 16799841661,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 74530891059,
+      "closed_y": [
+        "17/50",
+        "171/500"
+      ],
+      "coarse_f_cap": "3/20",
+      "coarse_gram_gain": "11/10",
+      "coarse_reserve_e12": 34153498057,
+      "count_reserves": [
+        "1889/5000",
+        "3231/5000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 597713546,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "243/1000",
+      "phase_floor_ranges": {
+        "51/100": [
+          "169/1000",
+          "11/40"
+        ]
+      },
+      "phase_floors": 107,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "43270467219/250000000000",
+      "reference_mark": "11/40",
+      "side_spread_reserve_e12": 813187682976,
+      "squared_gap_e12": 142244691,
+      "top_pair_reserve_e12": 17222184800,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 75235219100,
+      "closed_y": [
+        "171/500",
+        "43/125"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 1192416531,
+      "count_reserves": [
+        "257573/685000",
+        "441427/685000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 754438569,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "121/500",
+      "phase_floor_ranges": {
+        "51/100": [
+          "169/1000",
+          "137/500"
+        ]
+      },
+      "phase_floors": 106,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "172396426233/1000000000000",
+      "reference_mark": "137/500",
+      "side_spread_reserve_e12": 813455798477,
+      "squared_gap_e12": 140989117,
+      "top_pair_reserve_e12": 17656923381,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 76070968928,
+      "closed_y": [
+        "43/125",
+        "173/500"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 2093159174,
+      "count_reserves": [
+        "510817/1365000",
+        "877183/1365000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 811531285,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "121/500",
+      "phase_floor_ranges": {
+        "51/100": [
+          "21/125",
+          "273/1000"
+        ]
+      },
+      "phase_floors": 106,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "21463025377/125000000000",
+      "reference_mark": "273/1000",
+      "side_spread_reserve_e12": 813721762528,
+      "squared_gap_e12": 162971981,
+      "top_pair_reserve_e12": 18104057390,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 77025769850,
+      "closed_y": [
+        "173/500",
+        "87/250"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 3002241390,
+      "count_reserves": [
+        "63311/170000",
+        "108939/170000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 882416466,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "121/500",
+      "phase_floor_ranges": {
+        "51/100": [
+          "21/125",
+          "34/125"
+        ]
+      },
+      "phase_floors": 105,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "171005116883/1000000000000",
+      "reference_mark": "34/125",
+      "side_spread_reserve_e12": 813985614467,
+      "squared_gap_e12": 208812161,
+      "top_pair_reserve_e12": 18563586814,
+      "y_panels": 4
+    },
+    {
+      "affine_sign_e12": 78093519543,
+      "closed_y": [
+        "87/250",
+        "7/20"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 3919663246,
+      "count_reserves": [
+        "502159/1355000",
+        "865841/1355000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 967093191,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "121/500",
+      "phase_floor_ranges": {
+        "51/100": [
+          "21/125",
+          "271/1000"
+        ]
+      },
+      "phase_floors": 104,
+      "quadratic_checks": 8,
+      "reciprocal_parameter": "34059816663/200000000000",
+      "reference_mark": "271/1000",
+      "side_spread_reserve_e12": 814247392754,
+      "squared_gap_e12": 279142433,
+      "top_pair_reserve_e12": 19035511642,
+      "y_panels": 4
+    }
+  ],
+  "bridge_and_upper_phase": {
+    "ceiling_e12": -283251,
+    "distinct_floors": 419,
+    "maximum_integer_ratio": 18,
+    "tiles": 25473
+  },
+  "closed_y": [
+    "0",
+    "671/1250"
+  ],
+  "coverage_counts": {
+    "bridge_bands": 24,
+    "global_phase_ceiling_upper_e12": -283251,
+    "high_min_affine_sign_floor_e12": 72723583528,
+    "high_min_squared_gap_floor_e12": 140989117,
+    "high_signed_quadratic_checks": 544,
+    "high_witness_y_panels": 256,
+    "low_bands": 16,
+    "low_cells": 428,
+    "low_phase_floors_counted_per_band": 312,
+    "low_phase_tiles": 17555,
+    "low_witness_y_tiles": 107,
+    "low_witness_z_strips": 169,
+    "upper_bands": 12
+  },
+  "donors": {
+    "verify_full_spread.py": "131811a02dd8b14839973dd8b1d7a6d1d7856f2a9380add61a3482737f611967",
+    "verify_reference_secant.py": "dc1e121c94e8c83d7f6c002c2f6e91874725f9ae4c622da652a2c50474bddb19"
+  },
+  "interior_seams": [
+    "151/500",
+    "7/20",
+    "23/50"
+  ],
+  "low": [
+    {
+      "closed_y": [
+        "0",
+        "11/100"
+      ],
+      "exact_excess": "690169/414000000",
+      "method": "constant marked cost",
+      "reference_mark": "2/5"
+    },
+    {
+      "branch": "marked only",
+      "closed_y": [
+        "11/100",
+        "27/200"
+      ],
+      "coarse_f_excess_e12": 27534604900,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 64942491057,
+      "fine_gram_gain": "6/5",
+      "margin_e12": 29045359463,
+      "reciprocal_parameter": "218920267069/1000000000000",
+      "reference_mark": "37/100",
+      "side_spread_reserve_e12": 741872985288,
+      "top_pair_excess_e12": 38066303132
+    },
+    {
+      "branch": "marked only",
+      "closed_y": [
+        "27/200",
+        "31/200"
+      ],
+      "coarse_f_excess_e12": 31151410008,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 51283558641,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 18701549538,
+      "reciprocal_parameter": "216477978737/1000000000000",
+      "reference_mark": "183/500",
+      "side_spread_reserve_e12": 755939020254,
+      "top_pair_excess_e12": 30559462782
+    },
+    {
+      "branch": "marked only",
+      "closed_y": [
+        "31/200",
+        "7/40"
+      ],
+      "coarse_f_excess_e12": 31657638959,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 39833442329,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 8753984671,
+      "reciprocal_parameter": "214139605943/1000000000000",
+      "reference_mark": "179/500",
+      "side_spread_reserve_e12": 767285240488,
+      "top_pair_excess_e12": 24062600405
+    },
+    {
+      "branch": "marked only",
+      "closed_y": [
+        "7/40",
+        "39/200"
+      ],
+      "coarse_f_excess_e12": 32998069113,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 29695099844,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 139001735,
+      "reciprocal_parameter": "105723622597/500000000000",
+      "reference_mark": "7/20",
+      "side_spread_reserve_e12": 776207075744,
+      "top_pair_excess_e12": 18789446899
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 7,
+      "cells_sha256": "e3c8c52e49935769b9d69e45543f1a570df42188a42a6c4642289e005bc90d8a",
+      "closed_y": [
+        "39/200",
+        "101/500"
+      ],
+      "coarse_f_excess_e12": 37251497398,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 27057058771,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 37020000000,
+      "phase_ceiling_e12": -40446594,
+      "phase_floors": 7,
+      "phase_tiles": 347,
+      "reciprocal_parameter": "26048397047/125000000000",
+      "reference_mark": "69/200",
+      "side_spread_reserve_e12": 783451556129,
+      "slack_trace_reserve_e12": 36034008348,
+      "top_pair_excess_e12": 17188167758,
+      "y_tiles": 7,
+      "z_strips": 7
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 10,
+      "cells_sha256": "7d9a6e2bea082611eb920c6405f71e3607576e0b3b0611419917140e8fbd711f",
+      "closed_y": [
+        "101/500",
+        "53/250"
+      ],
+      "coarse_f_excess_e12": 35992292919,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 23220147498,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 33120000000,
+      "phase_ceiling_e12": -8498375,
+      "phase_floors": 10,
+      "phase_tiles": 490,
+      "reciprocal_parameter": "51806581387/250000000000",
+      "reference_mark": "339/1000",
+      "side_spread_reserve_e12": 785683266744,
+      "slack_trace_reserve_e12": 32986663610,
+      "top_pair_excess_e12": 15179128392,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 10,
+      "cells_sha256": "5c6df63e50c2e3b94592b445d247b5abfaa9b2359c07fb376f0e5edbd1e78af4",
+      "closed_y": [
+        "53/250",
+        "111/500"
+      ],
+      "coarse_f_excess_e12": 36845443383,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 19469009975,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 29220000000,
+      "phase_ceiling_e12": -8373236,
+      "phase_floors": 10,
+      "phase_tiles": 496,
+      "reciprocal_parameter": "1643878341/8000000000",
+      "reference_mark": "167/500",
+      "side_spread_reserve_e12": 788645974391,
+      "slack_trace_reserve_e12": 30780829231,
+      "top_pair_excess_e12": 13509835719,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 10,
+      "cells_sha256": "eeaa9cd189458d1bbe72b3e59c77c3a522802b70dff03e460a3264a42d20b661",
+      "closed_y": [
+        "111/500",
+        "29/125"
+      ],
+      "coarse_f_excess_e12": 37214139832,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 16296012257,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 25320000000,
+      "phase_ceiling_e12": -82753759,
+      "phase_floors": 10,
+      "phase_tiles": 512,
+      "reciprocal_parameter": "203643138303/1000000000000",
+      "reference_mark": "41/125",
+      "side_spread_reserve_e12": 791375846851,
+      "slack_trace_reserve_e12": 28905823762,
+      "top_pair_excess_e12": 12117646710,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 10,
+      "cells_sha256": "0b6aa3ad591912efb3c407268da11704b5b56bdabf35d4ba93b70c97b462df13",
+      "closed_y": [
+        "29/125",
+        "121/500"
+      ],
+      "coarse_f_excess_e12": 39177297328,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 12958764245,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 21420000000,
+      "phase_ceiling_e12": -8889327,
+      "phase_floors": 10,
+      "phase_tiles": 552,
+      "reciprocal_parameter": "201698620059/1000000000000",
+      "reference_mark": "81/250",
+      "side_spread_reserve_e12": 793903152906,
+      "slack_trace_reserve_e12": 27306112014,
+      "top_pair_excess_e12": 11101084330,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 15,
+      "cells_sha256": "621dc737592d293a8843be202d4fb55f0053db662c8ed013f7c4276999cdead5",
+      "closed_y": [
+        "121/500",
+        "63/250"
+      ],
+      "coarse_f_excess_e12": 40655998195,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "17/200",
+      "fine_f_excess_e12": 10199087605,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 47520000000,
+      "phase_ceiling_e12": -42587879,
+      "phase_floors": 15,
+      "phase_tiles": 861,
+      "reciprocal_parameter": "49912058079/250000000000",
+      "reference_mark": "319/1000",
+      "side_spread_reserve_e12": 796253168761,
+      "slack_trace_reserve_e12": 26067606716,
+      "top_pair_excess_e12": 10361611216,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 32,
+      "cells_sha256": "7ba72fd08f17f89caab9002b698cefe4dc20eeebb955a47ad3139a3acdecc350",
+      "closed_y": [
+        "63/250",
+        "131/500"
+      ],
+      "coarse_f_excess_e12": 43036233303,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "9/100",
+      "fine_f_excess_e12": 8252713918,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 43620000000,
+      "phase_ceiling_e12": -4012654,
+      "phase_floors": 25,
+      "phase_tiles": 1426,
+      "reciprocal_parameter": "98744338797/500000000000",
+      "reference_mark": "63/200",
+      "side_spread_reserve_e12": 798447169238,
+      "slack_trace_reserve_e12": 25183573740,
+      "top_pair_excess_e12": 9960839446,
+      "y_tiles": 10,
+      "z_strips": 10
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 52,
+      "cells_sha256": "ab1e246f0cb3c5996da446ce94e7cfc7855ce0c455ed6e52a6bf5946439b1299",
+      "closed_y": [
+        "131/500",
+        "34/125"
+      ],
+      "coarse_f_excess_e12": 46318055009,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "9/100",
+      "fine_f_excess_e12": 5571979860,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 39720000000,
+      "phase_ceiling_e12": -20691978,
+      "phase_floors": 38,
+      "phase_tiles": 2178,
+      "reciprocal_parameter": "3050255203/15625000000",
+      "reference_mark": "39/125",
+      "side_spread_reserve_e12": 800503192047,
+      "slack_trace_reserve_e12": 24676640912,
+      "top_pair_excess_e12": 9849411121,
+      "y_tiles": 10,
+      "z_strips": 16
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 64,
+      "cells_sha256": "d8f306b1f1a051fbd947e795247a58613702691d09a8e653f0193067df01740d",
+      "closed_y": [
+        "34/125",
+        "141/500"
+      ],
+      "coarse_f_excess_e12": 48422356738,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "9/100",
+      "fine_f_excess_e12": 3760012859,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 35820000000,
+      "phase_ceiling_e12": -4012654,
+      "phase_floors": 53,
+      "phase_tiles": 3012,
+      "reciprocal_parameter": "96413605541/500000000000",
+      "reference_mark": "307/1000",
+      "side_spread_reserve_e12": 802436633544,
+      "slack_trace_reserve_e12": 24576470692,
+      "top_pair_excess_e12": 9746764452,
+      "y_tiles": 10,
+      "z_strips": 20
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 94,
+      "cells_sha256": "b69340b38f4f41658257230317553f72cd42228794f541d2c8e7b73a407d2114",
+      "closed_y": [
+        "141/500",
+        "73/250"
+      ],
+      "coarse_f_excess_e12": 51428252894,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "9/100",
+      "fine_f_excess_e12": 2000877722,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 31920000000,
+      "phase_ceiling_e12": -3049220,
+      "phase_floors": 62,
+      "phase_tiles": 3564,
+      "reciprocal_parameter": "95158457031/500000000000",
+      "reference_mark": "303/1000",
+      "side_spread_reserve_e12": 804260717819,
+      "slack_trace_reserve_e12": 24885041254,
+      "top_pair_excess_e12": 9974032020,
+      "y_tiles": 10,
+      "z_strips": 29
+    },
+    {
+      "branch": "signed witnesses",
+      "cells": 124,
+      "cells_sha256": "ece2fdb1abb877aa5ec87c397aa4213a9241856402f3e8f8ac27d87652444010",
+      "closed_y": [
+        "73/250",
+        "151/500"
+      ],
+      "coarse_f_excess_e12": 53949617238,
+      "coarse_gram_gain": "9/10",
+      "fine_f_cap": "9/100",
+      "fine_f_excess_e12": 846792365,
+      "fine_gram_gain": "4/3",
+      "margin_e12": 100000000,
+      "perpendicular_trace_reserve_e12": 28020000000,
+      "phase_ceiling_e12": -3049220,
+      "phase_floors": 72,
+      "phase_tiles": 4117,
+      "reciprocal_parameter": "18768057971/100000000000",
+      "reference_mark": "149/500",
+      "side_spread_reserve_e12": 805986869495,
+      "slack_trace_reserve_e12": 25625603216,
+      "top_pair_excess_e12": 10474301430,
+      "y_tiles": 10,
+      "z_strips": 37
+    }
+  ],
+  "original_mark": "5427/20000",
+  "phase_donor_sha256": "131811a02dd8b14839973dd8b1d7a6d1d7856f2a9380add61a3482737f611967",
+  "signed_comparison_target_margin": "1/10000",
+  "strict_global_upper_bound": "14329/1000",
+  "trial": "14329/1000",
+  "upper": [
+    {
+      "affine_sign_e12": 77219140569,
+      "closed_y": [
+        "7/20",
+        "9/25"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 3785872393,
+      "count_reserves": [
+        "122293/335000",
+        "212207/335000"
+      ],
+      "deficit_slope": "13/25",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 975624949,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "6/25",
+      "phase_floor_ranges": {
+        "101/200": [
+          "41/250",
+          "67/250"
+        ],
+        "13/25": [
+          "197/1000",
+          "67/250"
+        ]
+      },
+      "phase_floors": 177,
+      "quadratic_checks": 80,
+      "reciprocal_parameter": "8479300777/50000000000",
+      "reference_mark": "67/250",
+      "side_spread_reserve_e12": 814507135005,
+      "squared_gap_e12": 1404444219,
+      "top_pair_reserve_e12": 19450109277,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 87363576780,
+      "closed_y": [
+        "9/25",
+        "37/100"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 9069533156,
+      "count_reserves": [
+        "2681/7500",
+        "2347/3750"
+      ],
+      "deficit_slope": "103/200",
+      "fine_f_cap": "9/100",
+      "fine_reserve_e12": 1658719410,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "239/1000",
+      "phase_floor_ranges": {
+        "103/200": [
+          "83/500",
+          "33/125"
+        ]
+      },
+      "phase_floors": 99,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "165911957911/1000000000000",
+      "reference_mark": "33/125",
+      "side_spread_reserve_e12": 815776565934,
+      "squared_gap_e12": 1762663817,
+      "top_pair_reserve_e12": 22094537309,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 96430067402,
+      "closed_y": [
+        "37/100",
+        "19/50"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 14031921516,
+      "count_reserves": [
+        "450211/1295000",
+        "797789/1295000"
+      ],
+      "deficit_slope": "51/100",
+      "fine_f_cap": "17/200",
+      "fine_reserve_e12": 2993009678,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "119/500",
+      "phase_floor_ranges": {
+        "51/100": [
+          "43/250",
+          "259/1000"
+        ]
+      },
+      "phase_floors": 88,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "162047575319/1000000000000",
+      "reference_mark": "259/1000",
+      "side_spread_reserve_e12": 817000291911,
+      "squared_gap_e12": 2505484664,
+      "top_pair_reserve_e12": 25011954968,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 106744574619,
+      "closed_y": [
+        "19/50",
+        "39/100"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 18672981669,
+      "count_reserves": [
+        "38567/115000",
+        "69433/115000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "2/25",
+      "fine_reserve_e12": 4459182536,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "59/250",
+      "phase_floor_ranges": {
+        "101/200": [
+          "179/1000",
+          "253/1000"
+        ]
+      },
+      "phase_floors": 75,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "31595780309/200000000000",
+      "reference_mark": "253/1000",
+      "side_spread_reserve_e12": 818182196210,
+      "squared_gap_e12": 3769694109,
+      "top_pair_reserve_e12": 28202367534,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 117823514712,
+      "closed_y": [
+        "39/100",
+        "2/5"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 23522522816,
+      "count_reserves": [
+        "398263/1235000",
+        "729737/1235000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "39/500",
+      "fine_reserve_e12": 6312199792,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "47/200",
+      "phase_floor_ranges": {
+        "101/200": [
+          "187/1000",
+          "247/1000"
+        ]
+      },
+      "phase_floors": 61,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "153689712661/1000000000000",
+      "reference_mark": "247/1000",
+      "side_spread_reserve_e12": 819325787567,
+      "squared_gap_e12": 6848635526,
+      "top_pair_reserve_e12": 31698602587,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 129063216922,
+      "closed_y": [
+        "2/5",
+        "41/100"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 28580559611,
+      "count_reserves": [
+        "372289/1205000",
+        "695711/1205000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "3/40",
+      "fine_reserve_e12": 8410429098,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "117/500",
+      "phase_floor_ranges": {
+        "101/200": [
+          "97/500",
+          "241/1000"
+        ]
+      },
+      "phase_floors": 48,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "149160986857/1000000000000",
+      "reference_mark": "241/1000",
+      "side_spread_reserve_e12": 820434250386,
+      "squared_gap_e12": 11029678181,
+      "top_pair_reserve_e12": 35500662711,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 140410650132,
+      "closed_y": [
+        "41/100",
+        "21/50"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 33847110852,
+      "count_reserves": [
+        "69263/235000",
+        "132337/235000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "7/100",
+      "fine_reserve_e12": 10635745071,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "233/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "201/1000",
+          "47/200"
+        ]
+      },
+      "phase_floors": 35,
+      "quadratic_checks": 40,
+      "reciprocal_parameter": "144370183903/1000000000000",
+      "reference_mark": "47/200",
+      "side_spread_reserve_e12": 821510488391,
+      "squared_gap_e12": 15400958221,
+      "top_pair_reserve_e12": 39608552138,
+      "y_panels": 20
+    },
+    {
+      "affine_sign_e12": 151832678688,
+      "closed_y": [
+        "21/50",
+        "43/100"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 39322200747,
+      "count_reserves": [
+        "320341/1145000",
+        "627659/1145000"
+      ],
+      "deficit_slope": "101/200",
+      "fine_f_cap": "7/100",
+      "fine_reserve_e12": 13677258964,
+      "method": "enhanced marked cost and two witnesses",
+      "perpendicular_cut": "231/1000",
+      "phase_floor_ranges": {
+        "101/200": [
+          "26/125",
+          "229/1000"
+        ]
+      },
+      "phase_floors": 22,
+      "quadratic_checks": 32,
+      "reciprocal_parameter": "34822566119/250000000000",
+      "reference_mark": "229/1000",
+      "side_spread_reserve_e12": 822557163076,
+      "squared_gap_e12": 20849516227,
+      "top_pair_reserve_e12": 44022277198,
+      "y_panels": 20
+    },
+    {
+      "closed_y": [
+        "43/100",
+        "11/25"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 43415891301,
+      "count_reserves": [
+        "1279/5000",
+        "2621/5000"
+      ],
+      "exact_excess": "594028769383159/501306644898000000",
+      "fine_f_cap": "7/100",
+      "fine_reserve_e12": 17569024775,
+      "method": "enhanced marked cost",
+      "reciprocal_parameter": "8368020257/62500000000",
+      "reference_mark": "11/50",
+      "side_spread_reserve_e12": 823576728170,
+      "top_pair_reserve_e12": 48545781414
+    },
+    {
+      "closed_y": [
+        "11/25",
+        "9/20"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 51428157140,
+      "count_reserves": [
+        "136361/545000",
+        "282639/545000"
+      ],
+      "exact_excess": "114750858385423969/21979669115767500000",
+      "fine_f_cap": "7/100",
+      "fine_reserve_e12": 20548395701,
+      "method": "enhanced marked cost",
+      "reciprocal_parameter": "25624727641/200000000000",
+      "reference_mark": "109/500",
+      "side_spread_reserve_e12": 824571461306,
+      "top_pair_reserve_e12": 53828560303
+    },
+    {
+      "closed_y": [
+        "9/20",
+        "23/50"
+      ],
+      "coarse_f_cap": "13/100",
+      "coarse_gram_gain": "6/5",
+      "coarse_reserve_e12": 59119322929,
+      "count_reserves": [
+        "51947/215000",
+        "109653/215000"
+      ],
+      "exact_excess": "149167145661151/15570669825360000",
+      "fine_f_cap": "7/100",
+      "fine_reserve_e12": 24008283273,
+      "method": "enhanced marked cost",
+      "reciprocal_parameter": "4877790939/40000000000",
+      "reference_mark": "43/200",
+      "side_spread_reserve_e12": 825543494139,
+      "top_pair_reserve_e12": 59335579394
+    },
+    {
+      "closed_y": [
+        "23/50",
+        "671/1250"
+      ],
+      "count_reserves": [
+        "51947/215000",
+        "109653/215000"
+      ],
+      "exact_excess": "23/10000",
+      "method": "marked defect",
+      "reference_mark": "43/200"
+    }
+  ]
+}
