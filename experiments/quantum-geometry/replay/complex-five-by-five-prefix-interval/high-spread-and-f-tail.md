@@ -75,3 +75,5 @@ python3 -IBS verify_high_spread_and_f_tail.py | cmp - high-spread-and-f-tail.exa
 ~~~
 
 [Exact replay](high-spread-and-f-tail.exact.json)
+
+[Lower reference crossing and the joined spread exclusion](reference-spread.md)
