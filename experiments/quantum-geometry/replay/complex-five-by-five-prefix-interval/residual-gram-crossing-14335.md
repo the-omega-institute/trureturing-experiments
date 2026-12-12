@@ -1,6 +1,6 @@
 # Strict complex raw Gram bound at 14.335
 
-Let \(M_{\mathbb C}\) be the maximum sum of the five largest eigenvalues of a Hermitian PSD operator \(G\) on \(\mathbb C^5\otimes\mathbb C^5\) subject to \(\langle x\otimes y,G(x\otimes y)\rangle\le1\) for every pair of unit complex vectors \(x,y\). The crossing argument gives \(M_{\mathbb C}<2867/200=14.335\). The rational replay gives a uniform lower bound of \(19182/10^{12}\) on the final latitude excess, which would have to be nonpositive at an admissible crossing. The trace bound of 25 from an orthonormal product basis gives compactness, so the maximum is attained. [Chapter 39 issue #8453](https://github.com/the-omega-institute/trureturing-books/issues/8453)
+Let \(M_{\mathbb C}\) be the maximum sum of the five largest eigenvalues of a Hermitian PSD operator \(G\) on \(\mathbb C^5\otimes\mathbb C^5\) subject to \(\langle x\otimes y,G(x\otimes y)\rangle\le1\) for every pair of unit complex vectors \(x,y\). The crossing argument gives \(M_{\mathbb C}<2867/200=14.335\). The rational replay gives a uniform lower bound of \(372/10^{12}\) on the final latitude excess, which would have to be nonpositive at an admissible crossing. The trace bound of 25 from an orthonormal product basis gives compactness, so the maximum is attained. [Chapter 39 issue #8453](https://github.com/the-omega-institute/trureturing-books/issues/8453)
 
 ## Crossing and exterior
 
@@ -36,15 +36,17 @@ Compressing the pencil on the off-diagonal directions gives the contraction disk
 \[
 120Z=q\big[r_Ur_V+D_0+a_Ur_V+a_Vr_U+2\operatorname{Re}(e^*A_U A_Ve)\big].
 \]
-Cauchy–Schwarz bounds the last term in the bracket by \(S\sqrt{D_0}\le\lambda D_0+S^2/(4\lambda)\). For \(q<1\), \(A_i(I-qE)^{-1}A_i\preceq A_i\) also bounds it by \(S-qS^2/[2(1-q)]\). Consequently \(Z\le qB_Z/120+[q\lambda_+/6](H-H_b)\), using either pair below.
+Cauchy–Schwarz bounds the last term in the bracket by \(S\sqrt{D_0}\le\lambda D_0+S^2/(4\lambda)\). For \(q<1\), put \(E=ee^*\). Since \((I-qE)^{-1}=I+qE/(1-q)\), the inequality \(A_i(I-qE)^{-1}A_i\preceq A_i\) gives \(\|A_i e\|^2+qa_i^2/(1-q)\le a_i\). Summing over the row and column matrices, and using \(2\operatorname{Re}(e^*A_UA_Ve)\le\|A_U e\|^2+\|A_V e\|^2\) and \(a_U^2+a_V^2\ge S^2/2\), bounds the cross term by \(S-qS^2/[2(1-q)]\). The two trace terms separately contribute at most \(rS\). Consequently \(Z\le qB_Z/120+[q\lambda_+/6](H-H_b)\), using either pair below.
 \[
 \begin{aligned}
 B_Z&=r^2+rS+S^2/(4\lambda)+(1+\lambda)(d_fS_f+d_f^2),
 &\lambda_+&=1+\lambda,\qquad \lambda\in\{1/2,1,3/2\},\\
-B_Z&=r^2+(r+1-q)S-qS^2/[2(1-q)]+d_fS_f+d_f^2,
+B_Z&=r^2+(r+1)S-qS^2/[2(1-q)]+d_fS_f+d_f^2,
 &\lambda_+&=1 .
 \end{aligned}
 \]
+The earlier calculation used \((r+1-q)S\) for the second branch. That coefficient requires a separate complement identity. Take \(y=17/50\), \(f=0\), \(q=1/2\), and both local deficit matrices diagonal with entries \((2/5,1073/3000,1073/3000,1073/3000)\), with the mark on the first coordinate. The displayed moment formula then exceeds the earlier ceiling by \(6/25\) in units of \(120Z/q\). [Review of the earlier calculation](https://github.com/the-omega-institute/trureturing-experiments/pull/3441#issuecomment-7644355435)
+
 The verifier uses \(r+1\ge2q_u\) so the quadratic correction in the second bound is nonnegative for \(0\le S\le2(1-q)\). For its upper enclosure the correction decreases in \(q\) at fixed \(S\), so the code takes \(q_l\) there and encloses the quadratic on the deficit interval. At \(q=0\) the formulas after multiplication by \(q\) give zero cancellation.
 
 Use the public disk multiplier \(\mu(q)=1-q/3+q^2/21\) and trace estimate for \(t=\operatorname{tr}(D^{-1}M)\). The amplitude whose squared positive part enters the latitude inequality is bounded below by
@@ -73,13 +75,13 @@ Every exterior row covers \(q\in[0,1]\), and every residual row uses \(y\in[1/4,
 | \(y\in Y,\ f=9/100\) | 1 | 3341062655 |
 | \(y\in Y,\ f\in[9/100,1]\) | 6 | 125903882 |
 | Residual \(q\in[0,9/25]\) | 241 | 3938628 |
-| Residual \(q\in[9/25,9/20]\) | 312 | 1803103 |
-| Residual \(q\in[9/20,7/10]\) | 3459 | 19182 |
+| Residual \(q\in[9/25,9/20]\) | 314 | 1803103 |
+| Residual \(q\in[9/20,7/10]\) | 3966 | 372 |
 | Residual \(q\in[7/10,1]\) | 158 | 1525940 |
 
-Across the ten checked roots, the replay verifies **4,232** leaves and endpoint checks, with **1,923** leaves certified by the coupled cofactor. The least directed tile bound is recorded as a rational number in the fixture. Rounding down on the \(10^{-12}\) grid gives \(9591/500000000000=19182/10^{12}\).
+Across the ten checked roots, the replay verifies **4,741** leaves and endpoint checks, with **2,187** leaves certified by the coupled cofactor. The least directed tile bound is recorded as a rational number in the fixture. Rounding down on the \(10^{-12}\) grid gives \(93/250000000000=372/10^{12}\).
 
-The seam audit assigns \(f\ge9/100\) to the cap and \(301/10000\le f<9/100\) to the scalar band. Below that band it assigns \(y<1/4\) and \(y>2/5\) to the left and right exterior rectangles. In the central \(y\)-range it assigns \(f>1/100\) to the third exterior rectangle and \(f\le1/100\) to the residual region. A residual \(q\)-cut belongs to the band that starts there, with \(q=1\) assigned to the last band. The verifier checks all 567 Cartesian strata of singleton cuts and open intervals. Ownership and membership in each closed root are constant within each stratum. These structural checks are additional to the 4,232 inequalities checked on leaves and endpoints.
+The seam audit assigns \(f\ge9/100\) to the cap and \(301/10000\le f<9/100\) to the scalar band. Below that band it assigns \(y<1/4\) and \(y>2/5\) to the left and right exterior rectangles. In the central \(y\)-range it assigns \(f>1/100\) to the third exterior rectangle and \(f\le1/100\) to the residual region. A residual \(q\)-cut belongs to the band that starts there, with \(q=1\) assigned to the last band. The verifier checks all 567 Cartesian strata of singleton cuts and open intervals. Ownership and membership in each closed root are constant within each stratum. These structural checks are additional to the 4,741 inequalities checked on leaves and endpoints.
 
 Run from the directory containing both replay files. The verifier uses only the Python standard library, with assertions enabled and directed rational roots at spacing \(10^{-10}\).
 
