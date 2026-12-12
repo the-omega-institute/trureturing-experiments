@@ -1,0 +1,15 @@
+{
+  "scope": "exact finite controls of generic complete Abel identities; no universal Lean proof",
+  "program_sha256": "f39f073d7261cf38cfbaf713983907f066128eb30137b811fa825f53855977ae",
+  "checks": {
+    "complete_original_prefix_identity": 15552,
+    "split_original_prefix_bound": 15552,
+    "both_finite_Abel_endpoints": 15552,
+    "complete_global_continuation_keeps_original_B_endpoint": 15552,
+    "sharp_arbitrary_prefix_extremizers": 128,
+    "constant_prefix_detects_dropped_B_boundary": 64,
+    "g_minus_C_is_algebra_not_prefix_difference_bound": 64
+  },
+  "total_checks": 62464,
+  "Lean_acceptance_claimed": false
+}
