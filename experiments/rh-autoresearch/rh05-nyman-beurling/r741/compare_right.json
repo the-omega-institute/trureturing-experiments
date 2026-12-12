@@ -1,0 +1,30 @@
+{
+  "scope": "sealed independent complete strict-right supplier comparison",
+  "program_sha256": "59544266e6bc93a84db17a4fd3bdaaf506a5c69bd530843507c96320942038e7",
+  "input_sha256": {
+    "right_discrete.py": "f97cabc4515d749a974c229d5f417bb4019a72a71d4f206e27da1424b7ca51cf",
+    "right_discrete.json": "04d1093f261fd4cc28e56f60a33353f177ca2f934225e633b99cf86a85cf3479",
+    "review/right_discrete_review.py": "5b2cb6ef854d2cf0e09c86bc90d58fa046158faba206d278df677d963ee6c9e1",
+    "review/right_discrete_review.json": "8b47e93e4ee5960bd12c4f7a1a729a983ec8d143e13d6bc499cfd1e95de185ce"
+  },
+  "checks": {
+    "independent_seal_before_producer_access": 2,
+    "all_current_direct_input_hashes": 18,
+    "independent_scalar_overlap": 3,
+    "direct_physical_endpoints_inside_outward_ball": 1,
+    "bounded_enclosing_radius_difference": 1,
+    "independent_exact_distance_window_or_floor": 15,
+    "independent_direct_anchor_nested": 5,
+    "full_reduced_denominator_sizes": 5,
+    "complete_uniform_negative_original_window_region": 3,
+    "complete_uniform_positive_original_window_region": 1,
+    "negative_sign_certificate_floor_at_half": 1,
+    "no_node_reacquisition": 1,
+    "literal_gap_cutoff": 1,
+    "no_Lean_acceptance": 1,
+    "no_original_pair_exclusion": 1
+  },
+  "total_checks": 59,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
