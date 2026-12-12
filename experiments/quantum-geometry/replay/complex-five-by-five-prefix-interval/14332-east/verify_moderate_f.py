@@ -1,10 +1,11 @@
-"""Replay the closed moderate-f East extension with the accepted evaluators."""
+"""Replay the closed East tiles with the pinned evaluators."""
 from fractions import Fraction as F
 from hashlib import sha1, sha256
 from itertools import pairwise, product
 import json
 from pathlib import Path
 from runpy import run_path
+import sys
 
 REPLAY = Path(__file__).resolve().parent.parent
 SOURCES = {
@@ -19,7 +20,7 @@ CUTS = (".357 .361 .366", ".003 .004", ".48 .485 .49",
 WITNESS_PATH = "010010100"
 
 
-def main():
+def load_sources():
     if not __debug__:
         raise RuntimeError("Run this replay with assertions enabled")
     for name, blob in SOURCES.items():
@@ -27,25 +28,39 @@ def main():
         assert sha1(f"blob {len(data)}\0".encode() + data).hexdigest() == blob, name
 
     east = run_path(str(REPLAY / "14332-east/verify.py"))
-    floor = run_path(str(REPLAY / "14332-east/east_floor.py"))
+    floor = east["signed_evaluator"].__globals__
     mixed = run_path(str(REPLAY / "14332-mixed-core/verify_mixed_core.py"))
     connected = run_path(str(REPLAY / "14332-connected-core/verify.py"))
     mixed["check_polarization"]()
     assert connected["first_order_identity"]() == 25
 
-    cuts = east["endpoints"](CUTS)
-    assert all(lo < hi for axis in cuts for lo, hi in pairwise(axis))
-    pivot = east["PIVOT"]
-    assert cuts[3][:2] == (F(0), pivot)
-    box = tuple((axis[0], axis[-1]) for axis in cuts)
-    floor["box_guards"](sum(box[:3], ()), box[3])
-    assert floor["trace_lower"](sum(box[:3], ())) == F(2, 625)
+    return east, floor, connected
+
+
+def replay(sources, grids, target, depth_limit, zero_slack_mode, trace_lower, witness_path):
+    east, floor, connected = sources
+    cuts = tuple(map(east["endpoints"], grids))
+    assert cuts and all(len(grid) == 4 for grid in cuts)
+    assert all(len(axis) >= 2 and all(lo < hi for lo, hi in pairwise(axis))
+               for grid in cuts for axis in grid)
+    assert cuts[0][3][0] == 0
+    assert zero_slack_mode in ("tiny", "refined")
+    if zero_slack_mode == "tiny":
+        assert cuts[0][3][1] == east["PIVOT"]
+    assert all(left[3][-1] == right[3][0] for left, right in pairwise(cuts))
+    projected = tuple((axis[0], axis[-1]) for axis in cuts[0][:3])
+    assert all(tuple((axis[0], axis[-1]) for axis in grid[:3]) == projected for grid in cuts)
+    box = projected + ((F(0), cuts[-1][3][-1]),)
+    flat = sum(box[:3], ())
+    floor["box_guards"](flat, box[3])
+    assert floor["trace_lower"](flat) == trace_lower
     connected["crossing_margins"](*box[0])
 
     rows = []
-    for cell in product(*map(pairwise, cuts)):
-        mode = "tiny" if cell[3][0] == 0 else "refined"
-        rows.append(dict(east["certify"](cell, mode, 1, 12), mode=mode))
+    for grid in cuts:
+        for cell in product(*map(pairwise, grid)):
+            mode = zero_slack_mode if cell[3][0] == 0 else "refined"
+            rows.append(dict(east["certify"](cell, mode, target, depth_limit), mode=mode))
     worst = min(rows, key=lambda row: row["floor_down_1e12"])
     assert worst["mode"] == "refined"
 
@@ -53,11 +68,11 @@ def main():
     flat = sum(weakest_box[:3], ())
     cap, evaluate = floor["signed_evaluator"](flat, weakest_box[3], refined=True)
     triangle_box = ((F(0), cap),) * 2
-    for depth, bit in enumerate(WITNESS_PATH):
+    for depth, bit in enumerate(witness_path):
         axis = depth % 2
         lo, hi = triangle_box[axis]
         parent = east["ordered_part"](triangle_box)
-        assert parent is not None and east["bracket"](evaluate(parent))[0] < 1
+        assert parent is not None and east["bracket"](evaluate(parent))[0] < target
         triangle_box = east["split"](triangle_box, axis, (lo + hi) / 2)[int(bit)]
     ordered = east["ordered_part"](triangle_box)
     value = evaluate(ordered)
@@ -65,29 +80,63 @@ def main():
     assert minimum[0] == worst["floor_down_1e12"]
     credit = floor["retained_credit"](flat, east["tile"](flat, weakest_box[3][1], domain=east["EAST"]))
 
-    return {
+    summary = {
         **east["summarize"](rows),
         "scale": east["SCALE"],
         "closed_box": box,
-        "closed_cuts": cuts,
+        **({"closed_cuts": cuts[0]} if len(cuts) == 1 else {"closed_grids": grids}),
         "trial": floor["TRIAL"],
         "marked_square": east["S"],
         "bands": [
             [band, min(row["floor_down_1e12"] for row in rows if row["box"][3] == band)]
-            for band in pairwise(cuts[3])
+            for grid in cuts for band in pairwise(grid[3])
         ],
         "rows_sha256": sha256(json.dumps(rows, default=str, sort_keys=True).encode()).hexdigest(),
         "reflected_empty_leaves": sum(row["reflected_leaves"] for row in rows),
-        "trace_t_lower": floor["trace_lower"](sum(box[:3], ())),
+        "trace_t_lower": trace_lower,
         "minimum_bracket_1e12": minimum,
         "weakest": {
-            "panel": weakest_box, "path": WITNESS_PATH, "ordered_rectangle": ordered,
+            "panel": weakest_box, "path": witness_path, "ordered_rectangle": ordered,
             "tree_sha256": worst["tree_sha256"],
             "retained_credit_bracket_1e12": east["bracket"](credit),
             "same_leaf_without_credit_bracket_1e12": east["bracket"](value - credit),
         },
     }
 
+    return summary, rows
+
+
+def main():
+    summary, _ = replay(load_sources(), (CUTS,), 1, 12, "tiny", F(2, 625), WITNESS_PATH)
+    return summary
+
+
+def replay_tile(sources, expected):
+    options = expected["replay_options"]
+    summary, rows = replay(
+        sources, expected["closed_grids"], options["target_down_1e12"], options["depth_limit"],
+        options["zero_slack_mode"], F(expected["trace_t_lower"]), expected["weakest"]["path"],
+    )
+    summary["replay_options"] = options
+    assert json.loads(encode(summary)) == expected, summary["closed_box"]
+    return summary, rows
+
+
+def encode(result):
+    return json.dumps(result, default=str, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def two_tiles():
+    expected = json.loads(Path(__file__).with_name("east-two-tiles.exact.json").read_text())
+    sources = load_sources()
+    return {tile: replay_tile(sources, expected[tile])[0] for tile in ("higher_f", "lower_q")}
+
 
 if __name__ == "__main__":
-    print(json.dumps(main(), default=str, sort_keys=True, separators=(",", ":"), allow_nan=False))
+    if sys.argv[1:] == ["--two-tiles"]:
+        result = two_tiles()
+    elif not sys.argv[1:]:
+        result = main()
+    else:
+        sys.exit("Usage: python3 -IBS verify_moderate_f.py [--two-tiles]")
+    print(encode(result))
