@@ -14,7 +14,10 @@
     "32"
   ],
   "detector_past_tip_t_plus_x": 78,
-  "latest_T_release_future_tip": 29,
+  "full_schedule_T_release_future_tips_closed": [
+    9,
+    29
+  ],
   "zero_padding_zero_duration_ceiling": 32,
   "witness_detector": {
     "site": 32,
@@ -34,7 +37,8 @@
       38,
       1,
       1,
-      3,
+      1,
+      1,
       1,
       1,
       1,
@@ -45,7 +49,8 @@
       38,
       1,
       1,
-      3,
+      1,
+      1,
       29,
       5,
       1,
@@ -76,6 +81,14 @@
     57,
     1
   ],
+  "flag_commit_to_T_release_margins": [
+    -21,
+    11
+  ],
+  "flag_commit_to_matcher_margins": [
+    47,
+    47
+  ],
   "singlet_and_shared_A_plus": [
     "289/1352",
     "289/5000"
@@ -87,6 +100,44 @@
   "singlet_and_reference_lifted_effect": [
     "1587/10400",
     "363/10400"
+  ],
+  "promised_AB_only_detector_record_order": [
+    "phi_plus",
+    "phi_minus",
+    "psi_plus",
+    "psi_minus"
+  ],
+  "promised_AB_only_detector_joint_click": [
+    [
+      0,
+      0,
+      "1083/10400",
+      "1587/10400"
+    ],
+    [
+      0,
+      0,
+      "1083/10400",
+      "363/10400"
+    ]
+  ],
+  "promised_AB_only_detector_joint_miss": [
+    [
+      "1/4",
+      "1/4",
+      "1517/10400",
+      "1013/10400"
+    ],
+    [
+      "1/4",
+      "1/4",
+      "1517/10400",
+      "2237/10400"
+    ]
+  ],
+  "alternative_STR_input_fidelities": [
+    "0",
+    "1/2"
   ],
   "observer_fixture_sha256": "f6de853e78949ba6afb8dfca81bd6bb7e23f66cb518d8543db18f2b7e6dcf46e"
 }
