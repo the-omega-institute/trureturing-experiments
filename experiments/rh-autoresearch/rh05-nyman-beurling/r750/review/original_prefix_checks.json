@@ -1,0 +1,15 @@
+{
+  "scope": "finite exact original-prefix indexing diagnostics",
+  "program_sha256": "a2df159f5b6a41f98912d6569dd10baafef477c25fa5cdd549384bab3c966e74",
+  "checks": {
+    "original_interval_prefix_difference": 6015,
+    "both_original_Abel_endpoints_identity": 12030,
+    "nonnegative_unimodal_exact_variation": 12030,
+    "all_prefix_not_shifted_interval_envelope": 12030,
+    "decreasing_weight_two_prefix_budgets": 12030,
+    "plateau_and_singleton_variation": 42
+  },
+  "total_checks": 54177,
+  "universal_prefix_validity_verified": false,
+  "Lean_acceptance_claimed": false
+}
