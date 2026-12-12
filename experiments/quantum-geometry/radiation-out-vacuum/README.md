@@ -58,8 +58,41 @@ Include any constant proper energy in the total cosmological constant. The finit
 \]
 at order \(a^{-3}\). The signed massive out stress is \(O(a^{-12})\), the relative remainder is \(O(a^{-5})\), and the absolute massless stress is \(O(a^{-4})\). The cosmological constant must vanish for an exact radiation solution with decaying matter density. After imposing this, the proper \(00\) Einstein equation on that ansatz would equate a term of order \(a^{-4}\) to \(D a^{-3}+O(a^{-4})\) if all other sources are \(O(a^{-4})\). Multiplication by \(a^3\) rules out equality as \(a\to\infty\), for fixed positive Newton coupling. This obstruction uses a prescribed state and rules out the exact radiation history in the stated model. Determining a self-consistent alternative history requires solving the coupled equations with its own state evolution.
 
+## The next massive order and a gapped positivity test
+
+For the same exact out state and subtraction prescription, the order-eight coefficient is
+\[
+ \rho_{\rm out}=\frac{\hbar}{\pi^2}\left[
+     \left(\frac{211-882\xi}{10080}\right)\frac{H^6}{m^2}
+    +\left(-\frac{191}{480}+\frac{176\xi}{105}\right)\frac{H^8}{m^4}
+    \right]+O(a^{-20}).
+\]
+The proper pressure multiplies the order-six coefficient by \(3\) and the order-eight coefficient by \(13/3\), respectively. For this estimate extend the trial frequency to degree ten. Its residual is \(O(\omega^2\zeta^{12})\), giving first-jet errors of relative order \(\zeta^{11}\) by the same future Volterra bound. The even trial terms of degree ten and higher are bounded after subtraction by \(O(\omega\zeta^{10})\) after retaining the two displayed coefficients. Their radial integral is \(O(H^{10}/m^6)\). Conservation over \([\eta,2\eta]\) now fixes the pressure at the two distinct powers \(a^{-12},a^{-16}\).
+
+For the coefficient calculation write \(F=W/\omega\), \(B=\eta W'/W=r+\eta F'/F\). The formal series satisfy
+\[
+ \frac{{\cal E}(W)}{\omega^2}
+    =F^2-1+\zeta^2\left(\frac{\eta B'}2-\frac B2-\frac{B^2}4\right),
+ \qquad
+ \frac{S_\rho}{\omega}
+    =\frac{F+F^{-1}}2+\frac{\zeta^2}{F}
+       \left(\frac{B^2}{8}-\frac{(6\xi-1)(B+1)}2\right).
+\]
+The replay takes the coefficient of \(\zeta^8\) using truncated rational series and the polynomial differentiation rule above. The radial moment at order eight is \(2/15\) for power zero of \(r\). Raising that power from \(\ell-1\) to \(\ell\) multiplies the moment by \((2\ell+2)/(2\ell+5)\). The same expansion independently reproduces the existing order-six polynomial. At the unique coupling \(211/882\) that cancels the sixth order, the eighth coefficient is \(4559/1481760>0\).
+
+Now consider a finite signed **gapped** list \(m_i>0\), all prepared in the exact out state with one common \(\xi\). Write \(x_i=4m_i^2\) and \(w(s)=\sum_i c_i(1-x_i/s)_+^{5/2}\). Suppose \(w\) is everywhere nonnegative and is not identically zero. For every \(j>0\), substitution \(y=x_i/s\) gives the convergent identity
+\[
+ \int_0^\infty s^{-j-1}w(s)\,ds
+   = \mathrm B(j,7/2)\sum_i c_i x_i^{-j}>0.
+\]
+The gap controls the low endpoint. The weight \(s^{-j-1}\) controls the high endpoint for each term. As \(w\) is continuous and positive somewhere, its weighted integral is positive. Both signed inverse mass moments \(\sum_i c_i m_i^{-2}\) and \(\sum_i c_i m_i^{-4}\) are therefore strictly positive. The proof permits either value of the two flat matching sums. A matched example is \(x_i=(1,2,3)\), \(c_i=(1,-2,1)\), with positive tensor cut by convexity of \(x\mapsto (1-x/s)_+^{5/2}\).
+
+The signed massive out energy has a nonzero order-six term for \(\xi\ne211/882\), and a positive order-eight term at \(\xi=211/882\). The exact radiation proper \(00\) equation with only ideal classical radiation, ordinary local gravitational terms, these fields, and total cosmological constant fixed to zero cannot hold on a whole late-time interval. Both background Einstein energy and classical radiation scale as \(a^{-4}\), and curvature-squared variations vanish here. Equality would first match their \(a^{-4}\) coefficients and would require the first nonzero vacuum coefficient to vanish. This result uses a common massive curvature coupling and the out-state prescription. Independent curvature couplings, more general massive states, or additional source terms require other conditions.
+
 ## Replay
 
 Run from this directory.
 
     python3 ch39-radiation-out-vacuum.py
+
+The replay checks both coefficients at four curvature couplings and checks the two inverse mass moments in the gapped example.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the sixth-order radiation out-vacuum coefficient with rational arithmetic."""
+"""Replay the sixth- and eighth-order radiation out-vacuum coefficients with rational arithmetic."""
 
 from fractions import Fraction
 from math import prod
@@ -95,17 +95,64 @@ def integrated_coefficient(xi):
     return sum(value * radial_moment(j) for j, value in enumerate(coefficients)) / 4
 
 
+def multiply(left, right, order):
+    return [sum(left[j] * right[n - j] for j in range(n + 1)) for n in range(order + 1)]
+
+
+def reciprocal(series, order):
+    answer = [Fraction(1)]
+    for n in range(1, order + 1):
+        answer.append(-sum(series[j] * answer[n - j] for j in range(1, n + 1)))
+    return answer
+
+
+def frequency(order):
+    freq = [Polynomial(1)] + [Polynomial(0)] * order
+    for n in range(1, order + 1):
+        derivative = [derivative_at_order(2 * j, freq[j]) for j in range(n)]
+        log_slope = multiply(derivative, reciprocal(freq, n - 1), n - 1)
+        log_slope[0] += R
+        slope_squared = multiply(log_slope, log_slope, n - 1)
+        second_derivative = derivative_at_order(2 * n - 2, log_slope[n - 1])
+        shift = (second_derivative - log_slope[n - 1]) * Fraction(1, 2) - slope_squared[n - 1] * Fraction(1, 4)
+        freq[n] = -(multiply(freq, freq, n)[n] + shift) * Fraction(1, 2)
+    return freq
+
+
+def mode_energy_coefficient(xi, order):
+    freq = frequency(order)
+    inverse = reciprocal(freq, order)
+    derivative = [derivative_at_order(2 * j, freq[j]) for j in range(order)]
+    log_slope = multiply(derivative, inverse, order - 1)
+    log_slope[0] += R
+    slope_squared = multiply(log_slope, log_slope, order - 1)
+    innovation = [
+        square * Fraction(1, 8) - (slope + (j == 0)) * (6 * xi - 1) * Fraction(1, 2)
+        for j, (slope, square) in enumerate(zip(log_slope, slope_squared))
+    ]
+    return (freq[order] + inverse[order]) * Fraction(1, 2) + multiply(innovation, inverse, order - 1)[-1]
+
+
+def eighth_moment(n):
+    """Integrate X^2 (1 + X^2)^(-7/2-n) on X >= 0."""
+    return Fraction(2, 15) * prod(Fraction(2 * j + 2, 2 * j + 5) for j in range(1, n + 1))
+
+
 def main():
-    fixtures = (
-        (Fraction(0), Fraction(211, 10080)),
-        (Fraction(1, 6), Fraction(2, 315)),
-        (Fraction(211, 882), Fraction(0)),
-        (Fraction(1), Fraction(-671, 10080)),
-    )
-    for xi, expected in fixtures:
-        result = integrated_coefficient(xi)
-        assert result == expected, (xi, result, expected)
-        print(f"xi={xi}: proper energy coefficient {result}, pressure coefficient {3 * result}")
+    for xi in (Fraction(0), Fraction(1, 6), Fraction(211, 882), Fraction(1)):
+        sixth = mode_energy_coefficient(xi, 3)
+        assert not any((sixth - energy_sixth_order(xi)).coefficients)
+        assert integrated_coefficient(xi) == (211 - 882 * xi) / 10080
+        eighth = mode_energy_coefficient(xi, 4)
+        result = sum(c * eighth_moment(j) for j, c in enumerate(eighth.coefficients)) / 4
+        assert result == -Fraction(191, 480) + xi * Fraction(176, 105)
+        print(f"xi={xi}, sixth coefficient {integrated_coefficient(xi)}, eighth {result}")
+
+    matched = ((1, 1), (-2, 2), (1, 3))
+    for exponent, expected in ((1, Fraction(4, 3)), (2, Fraction(88, 9))):
+        assert sum(c * Fraction(4, x)**exponent for c, x in matched) == expected
+    assert -Fraction(191, 480) + Fraction(211, 882) * Fraction(176, 105) == Fraction(4559, 1481760)
+    print("The gapped matched example has positive inverse mass moments at both orders")
 
 
 if __name__ == "__main__":
