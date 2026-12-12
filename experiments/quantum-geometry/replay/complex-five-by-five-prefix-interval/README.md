@@ -122,3 +122,7 @@ The exact quadratic adjugate coefficient map and the full latitude budget give t
 The joint Haar moments of row and column coefficient Grams and of their complements control quadratic cancellation over the previously unresolved range. Together with the higher-spectrum exclusions, they give the strict global upper bound \(M<717/50=14.34\). [Proof and exact replay](complementary-haar.md)
 
 Using the same pencil at two crossing levels and retaining the first-order compatibility term gives the strict bound \(M<179227/12500=14.33816\). [Two-level crossing proof and exact replay](parametric-crossing.md)
+
+## The residual cofactor bound
+
+An exact exclusion at trial \(14337/1000\) sharpens the interval to \(12\le M_{\mathbb C}<14.337\). The proof uses the row and column deficits remaining after the bottom diagonal is charged. The exterior and residual certificates share one final crossing of the same matrix pencil. [Proof and exact replay](residual-cofactor-crossing.md)
