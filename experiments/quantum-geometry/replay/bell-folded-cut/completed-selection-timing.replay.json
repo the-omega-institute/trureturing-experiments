@@ -1,0 +1,89 @@
+{
+  "accepted_order_site_start_finish": {
+    "AB": [
+      32,
+      46,
+      47
+    ],
+    "pair": [
+      28,
+      50,
+      51
+    ],
+    "matcher": [
+      16,
+      64,
+      65
+    ]
+  },
+  "slot_fixture_sha256": "f9ee7c97910551576ea97631c353ef5352e76adf9935856f04cee91dedaa8dd3",
+  "required_padding_per_leg": 1,
+  "detector_duration": 1,
+  "completed_AB_unpadded_arrival_at_pair": 51,
+  "completed_AB_padded_arrival_at_pair": 52,
+  "completed_AB_margin_to_accepted_pair": -1,
+  "padded_serial_matcher_lower_bound": 66,
+  "optimal_sites_closed_for_two_serial_legs": [
+    16,
+    32
+  ],
+  "null_coordinate_order": [
+    "t-x",
+    "t+x"
+  ],
+  "serial_detector_windows_by_matcher_start": {
+    "64": [
+      [
+        16,
+        46
+      ],
+      [
+        80,
+        78
+      ]
+    ],
+    "65": [
+      [
+        16,
+        47
+      ],
+      [
+        80,
+        79
+      ]
+    ],
+    "66": [
+      [
+        16,
+        48
+      ],
+      [
+        80,
+        80
+      ]
+    ]
+  },
+  "retimed_pair": [
+    28,
+    52,
+    53
+  ],
+  "retimed_matcher": [
+    16,
+    66,
+    67
+  ],
+  "retimed_serial_leg_margins": [
+    1,
+    1
+  ],
+  "retimed_other_ingress_margins": {
+    "analyzer": 3,
+    "switch": 3,
+    "T_release": 3
+  },
+  "direct_leg_margins_to_accepted_matcher": [
+    1,
+    1
+  ]
+}
