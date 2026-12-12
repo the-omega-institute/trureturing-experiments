@@ -130,3 +130,8 @@ An exact exclusion at trial \(14337/1000\) sharpens the interval to \(12\le M_{\
 The residual row and column Gram constraint further tightens the bound to 14.3357. [Proof and exact replay](residual-gram-crossing.md)
 
 The joint shifted Gram deficits and exact third Haar moment give the strict upper bound 14.335. [Proof and exact replay](residual-gram-crossing-14335.md)
+
+The low- and high-spread exclusions meet at the closed face
+$`y=7/20`$ in the same least-spread pencil. Their union gives
+$`12\le M_{\mathbb C}<14.332`$.
+[Full-spread proof and exact replay](full-spread.md)
