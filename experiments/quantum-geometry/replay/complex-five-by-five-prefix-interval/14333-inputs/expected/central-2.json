@@ -1,0 +1,428 @@
+[
+  {
+    "index": [
+      2,
+      0,
+      0
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "0",
+      "9/2500",
+      "0",
+      "9/25"
+    ],
+    "closed_leaves": 196,
+    "methods": {
+      "R255 coupled, refined": 184,
+      "#3441 rank-one": 12
+    },
+    "max_depth": 12,
+    "minimum_floor_leaf": [
+      86317,
+      [
+        "89/250",
+        "723/2000",
+        "81/25600",
+        "9/2500",
+        "27/80",
+        "9/25"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "3b1c140b4bddb83e5b87770babf176a468522257fceb8ad56b6ff600a52f0863",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      0,
+      1
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "0",
+      "9/2500",
+      "9/25",
+      "13/25"
+    ],
+    "closed_leaves": 753,
+    "methods": {
+      "R255 coupled, refined": 274,
+      "joint cofactor, full spread": 479
+    },
+    "max_depth": 14,
+    "minimum_floor_leaf": [
+      4215,
+      [
+        "367/1000",
+        "149/400",
+        "9/6400",
+        "81/40000",
+        "1/2",
+        "13/25"
+      ],
+      "joint cofactor, full spread"
+    ],
+    "leaf_sha256": "64b18574f3737399f72afd5f2d9a0d36f7c217ff71a92f0e7e3cf040599a95b4",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      0,
+      2
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "0",
+      "9/2500",
+      "13/25",
+      "18/25"
+    ],
+    "closed_leaves": 487,
+    "methods": {
+      "joint cofactor, full spread": 428,
+      "R255 coupled, refined": 58,
+      "#3441 restricted": 1
+    },
+    "max_depth": 12,
+    "minimum_floor_leaf": [
+      35659,
+      [
+        "723/2000",
+        "367/1000",
+        "441/640000",
+        "9/10000",
+        "67/100",
+        "139/200"
+      ],
+      "joint cofactor, full spread"
+    ],
+    "leaf_sha256": "8fbb590d5ee7a2af1a057d0d76ffe4dcb4884d776c1666aaee8ff31c7553b826",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      0,
+      3
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "0",
+      "9/2500",
+      "18/25",
+      "1"
+    ],
+    "closed_leaves": 201,
+    "methods": {
+      "joint cofactor, full spread": 85,
+      "R255 coupled, refined": 113,
+      "#3441 restricted": 3
+    },
+    "max_depth": 12,
+    "minimum_floor_leaf": [
+      818720,
+      [
+        "89/250",
+        "723/2000",
+        "441/640000",
+        "9/10000",
+        "79/100",
+        "33/40"
+      ],
+      "joint cofactor, full spread"
+    ],
+    "leaf_sha256": "dcca39d0376b1ea952e99a8ebf317bd4350a3924fe6e9932a2f9477435ab27c9",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      1,
+      0
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "9/2500",
+      "1/100",
+      "0",
+      "9/25"
+    ],
+    "closed_leaves": 79,
+    "methods": {
+      "R255 coupled, refined": 76,
+      "#3441 rank-one": 3
+    },
+    "max_depth": 11,
+    "minimum_floor_leaf": [
+      479077,
+      [
+        "389/1000",
+        "2/5",
+        "4/625",
+        "1/100",
+        "9/50",
+        "27/100"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "17af1878f1b33b49255e73ace08f04b4b20721e3b0ee59519567cbf9b2def69f",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      1,
+      1
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "9/2500",
+      "1/100",
+      "9/25",
+      "13/25"
+    ],
+    "closed_leaves": 104,
+    "methods": {
+      "R255 coupled, refined": 40,
+      "joint cofactor, full spread": 63,
+      "#3441 restricted": 1
+    },
+    "max_depth": 10,
+    "minimum_floor_leaf": [
+      379533,
+      [
+        "367/1000",
+        "149/400",
+        "9/2500",
+        "49/10000",
+        "11/25",
+        "12/25"
+      ],
+      "joint cofactor, full spread"
+    ],
+    "leaf_sha256": "25217bc0716fc467a77409ded7ce99ad300348a00bd13a79cc39070fc8ad07dd",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      1,
+      2
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "9/2500",
+      "1/100",
+      "13/25",
+      "18/25"
+    ],
+    "closed_leaves": 55,
+    "methods": {
+      "joint cofactor, full spread": 21,
+      "R255 coupled, refined": 32,
+      "#3441 restricted": 2
+    },
+    "max_depth": 9,
+    "minimum_floor_leaf": [
+      6438775,
+      [
+        "723/2000",
+        "367/1000",
+        "9/2500",
+        "49/10000",
+        "57/100",
+        "31/50"
+      ],
+      "joint cofactor, full spread"
+    ],
+    "leaf_sha256": "6035cf5d2fec035fd07c6ce56569bb772437eb23372650401da9a35b179070aa",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      1,
+      3
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "9/2500",
+      "1/100",
+      "18/25",
+      "1"
+    ],
+    "closed_leaves": 21,
+    "methods": {
+      "R255 coupled, refined": 21
+    },
+    "max_depth": 8,
+    "minimum_floor_leaf": [
+      55227995,
+      [
+        "367/1000",
+        "189/500",
+        "9/2500",
+        "4/625",
+        "18/25",
+        "79/100"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "cf5d82fce4ddf395393951f84180355459d09322eaa4b9e2d65211aa2d9b3aaf",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      2,
+      0
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "1/100",
+      "7/200",
+      "0",
+      "9/25"
+    ],
+    "closed_leaves": 31,
+    "methods": {
+      "#3441 rank-one": 7,
+      "R255 coupled, refined": 19,
+      "#3441 restricted": 2,
+      "three-plane": 3
+    },
+    "max_depth": 8,
+    "minimum_floor_leaf": [
+      21757109,
+      [
+        "367/1000",
+        "189/500",
+        "1/100",
+        "1482810759175651929/100000000000000000000",
+        "9/50",
+        "27/100"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "203f387e47180dba5426c78dafdf3cdb881c9ca5e017ba0883d48073c148fef3",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      2,
+      1
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "1/100",
+      "7/200",
+      "9/25",
+      "13/25"
+    ],
+    "closed_leaves": 19,
+    "methods": {
+      "R255 coupled, refined": 14,
+      "#3441 restricted": 4,
+      "three-plane": 1
+    },
+    "max_depth": 8,
+    "minimum_floor_leaf": [
+      21824207,
+      [
+        "89/250",
+        "367/1000",
+        "1/100",
+        "4918225105175651929/400000000000000000000",
+        "11/25",
+        "13/25"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "126ac08797bfe7a460b20405312feea55ab8e4e865bf60ef50df2fb29458a158",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      2,
+      2
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "1/100",
+      "7/200",
+      "13/25",
+      "18/25"
+    ],
+    "closed_leaves": 8,
+    "methods": {
+      "R255 coupled, refined": 7,
+      "#3441 restricted": 1
+    },
+    "max_depth": 5,
+    "minimum_floor_leaf": [
+      8024766,
+      [
+        "89/250",
+        "367/1000",
+        "1/100",
+        "1482810759175651929/100000000000000000000",
+        "13/25",
+        "31/50"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "c4eab724dffd8d8f82cf70a14a616d48576161326814a9568fe3826647dfd4b2",
+    "gaps": []
+  },
+  {
+    "index": [
+      2,
+      2,
+      3
+    ],
+    "root": [
+      "89/250",
+      "2/5",
+      "1/100",
+      "7/200",
+      "18/25",
+      "1"
+    ],
+    "closed_leaves": 6,
+    "methods": {
+      "R255 coupled, refined": 5,
+      "#3441 restricted": 1
+    },
+    "max_depth": 4,
+    "minimum_floor_leaf": [
+      18178546,
+      [
+        "89/250",
+        "189/500",
+        "1/100",
+        "8241657384552088249/400000000000000000000",
+        "43/50",
+        "1"
+      ],
+      "R255 coupled, refined"
+    ],
+    "leaf_sha256": "a8eb1719708030def8d37ac766f2beb41c773f7a2abee3692c637778d49d33f9",
+    "gaps": []
+  }
+]

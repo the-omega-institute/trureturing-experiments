@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "model": "Hermitian PSD on C^5 tensor C^5, unit complex product cap one, top-five sum",
+  "repository": "the-omega-institute/trureturing-experiments",
+  "repository_subtree": "experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval",
+  "layout_source_commit": "9875c51ca708c147a3085677c85a577f2569f865",
+  "layout_source_tree": "e09ed187afb86f7f4298c35cb6e326a66ad740b1",
+  "predecessor_base_commit": "9da576e9f526533de10828eaade7536c3e37b30d",
+  "correction_commit": "9c816ce42dd49653f5716fe2c515a6b71dfa0ee2",
+  "native_batch": "R261",
+  "native_reviews": {
+    "portable-proof": {
+      "flight_id": "6b1cd5c4a0c9d26bfb9b8bf3",
+      "attempt": 1,
+      "stage": "review",
+      "verdict": "approve",
+      "result_sha256": "72ef5d28bb06e39c5090f98ed304c06e679b4746575857ffecfb6017a3095206"
+    },
+    "closed-cover-composition": {
+      "flight_id": "6b1cd5c434a5b295f5ca54e9",
+      "attempt": 1,
+      "stage": "review",
+      "verdict": "approve",
+      "result_sha256": "bf54ca7257dcfca6c0db25c8ec41884f89bd1e1bef63cc7af3c85122e9fc6573"
+    },
+    "crossing-assumptions": {
+      "flight_id": "6b1cd5c4138ff55a08f4fb37",
+      "attempt": 1,
+      "stage": "review",
+      "verdict": "approve",
+      "result_sha256": "985dc4d4b2c52bea669749049ba752888e2f156d7e9e840e9c7b9c44d515f121"
+    },
+    "central-cofactor-audit": {
+      "flight_id": "6b1cd5c45441f225e85effac",
+      "attempt": 1,
+      "stage": "review",
+      "verdict": "approve",
+      "result_sha256": "6fb76d3a45f775253c5ef9632bfc67e91adeeaec1ac7bdc5d1de09529407015d"
+    },
+    "14334-public-layout": {
+      "flight_id": "6b1cd5c4b59529255bc3fd81",
+      "attempt": 1,
+      "stage": "review",
+      "verdict": "approve",
+      "result_sha256": "6ddd0c85b92b72e0f30e9ebf5627375215d696e473284cd96145605571f86790"
+    }
+  },
+  "native_archive_sha256": "1f3f134c7b4610ad68c9d6648b83af41434c3e50ca3779a12c340f6c85fdd508",
+  "native_provenance_sha256": "73eca88e2a61fa86856b45e2ae181e45030de76eb02af2098e940c9083444049",
+  "prior_input_manifest_sha256": "b660a07d2cbd0bdc3fc1845dee0d28ce8b2fe0109a302302e1d9a4f898cca16d",
+  "r259_native_result_sha256": "6eeac2d0f9ac33f533761c9d8e3fd12a7c7821f10353fcf6417647113138a5fa",
+  "r260_native_result_sha256": {
+    "complex14333-central-domain": "f7f56e0e156f9980d0e2affc7998d7983a9f82b38beb4ddc8d9e352883fe1e01",
+    "complex14333-exterior-left-wing": "af0ce29e4784024e32e9001325c89b5100a7fbc24d7136621d36b61e15d3458b",
+    "complex14333-exterior-right-wing": "48644793ba0571fd9a1a45aefb7726398e99d0fa2065381cb0b9c54a7e2664bb"
+  },
+  "left_leaf_table_sha256": "1bd27d003a1b27031270610c283948bea4125dc3c3ec329f1fb1e482478c46b8",
+  "replay_fixture": {
+    "path": "residual-gram-crossing-14333.replay.json",
+    "sha256": "8f4d657c32897b69f9e4ebb9bebf6e1515c2a59726af84ff9dcbdeab694f374f"
+  },
+  "inputs": {
+    "central.py": {
+      "path": "14333-inputs/central.py",
+      "sha256": "4f04b9f2a77b8dddc0aac4c6cd09835a53a175141a983f320c23ac17e1d71561",
+      "native_source_sha256": "2519f82b784d83f079ec41c0d3fa9d2328c1f5d87e2a3fa98283be3194d79ad3"
+    },
+    "central_audit.py": {
+      "path": "14333-inputs/central_audit.py",
+      "sha256": "c7219794c5442e2e6124a0314da1caecd3207fb2c4602777bbc55b63c6d25153",
+      "native_source_sha256": "dd087bc58e6b307f9cf27cd64adc18df5755676c975be0f6726755deed881ca4"
+    },
+    "expected/central-0.json": {
+      "path": "14333-inputs/expected/central-0.json",
+      "sha256": "93c6cec7c04be2d476cd3cafdc3dd2f405a687aeaf6a6bccedf5ba7e477e4667",
+      "native_source_sha256": "93c6cec7c04be2d476cd3cafdc3dd2f405a687aeaf6a6bccedf5ba7e477e4667"
+    },
+    "expected/central-1.json": {
+      "path": "14333-inputs/expected/central-1.json",
+      "sha256": "224ada323512c501de4514d707da571b7210390911642ec1f2cddcea06d7d087",
+      "native_source_sha256": "224ada323512c501de4514d707da571b7210390911642ec1f2cddcea06d7d087"
+    },
+    "expected/central-2.json": {
+      "path": "14333-inputs/expected/central-2.json",
+      "sha256": "f92df6eeab55683ac1fad591afc11e18dcebb70f05a8c5e49cef905165d892f5",
+      "native_source_sha256": "f92df6eeab55683ac1fad591afc11e18dcebb70f05a8c5e49cef905165d892f5"
+    },
+    "expected/central.json": {
+      "path": "14333-inputs/expected/central.json",
+      "sha256": "6ef543e5f8a9ee04949a31e31eb47bd52b60535d213215e42dcff7f30e456fd1",
+      "native_source_sha256": "de09eddadccad92e6cb649e640fc678bce58a8a27af495d31ea838408f3da09d"
+    },
+    "expected/guards.json": {
+      "path": "14333-inputs/expected/guards.json",
+      "sha256": "e212fbba97fcef3ff6cbecf4773b7dea66047d9e1d658465a6e04172f0ed4e8a",
+      "native_source_sha256": "ad27a035e7e385451f9e82aea78691bdd7fde28a1b2c6eed3cc35f7b44b84c5d"
+    },
+    "expected/left.json": {
+      "path": "14333-inputs/expected/left.json",
+      "sha256": "4d188f167745f52e31b98ed08ae12d93d25fff09204ca5c7b17bafc2ea35aec4",
+      "native_source_sha256": "bc3eac6965c1924396ff74550331f7801b5823a7a6a82d1461f0ba37df2d134e"
+    },
+    "expected/residual.json": {
+      "path": "14333-inputs/expected/residual.json",
+      "sha256": "dffee231194d3bcd5f54b3ba57a2bfd528b3e31d7d3c4f3143bb694a48c76db3",
+      "native_source_sha256": "dffee231194d3bcd5f54b3ba57a2bfd528b3e31d7d3c4f3143bb694a48c76db3"
+    },
+    "expected/right.json": {
+      "path": "14333-inputs/expected/right.json",
+      "sha256": "64e6f2415a7acda973dcfbec5aca773769005e5c3b31bc95478157a5afeb53cd",
+      "native_source_sha256": "8f9fd42bd940356e2f625d03af6e1d7fa59b638d0e82951044d88a2d0c75ffe1"
+    },
+    "left.py": {
+      "path": "14333-inputs/left.py",
+      "sha256": "06cd77142a6c2bda8c2b456f61746156905c194457cd09cf7fe2b9b0c028bcbd",
+      "native_source_sha256": "cc5c97bd0c938492cf3964f51d3c40f66abd726bf1adcec41a99b44998a83093"
+    },
+    "replay.py": {
+      "path": "14333-inputs/replay.py",
+      "sha256": "a9054957d9fc06614419dbe8870f4c7951d1eb1086672a06809178d95a009826"
+    },
+    "right.py": {
+      "path": "14333-inputs/right.py",
+      "sha256": "0eea0924088ff25b54cb5d53091437aaf8be5400b3762e7baeae57c4d561be7d",
+      "native_source_sha256": "b21b71ae56a27eaa8ae6dfdab7a632fceaaf2dfa808dd0fd7bbd8cfa4cedec3c"
+    },
+    "sources/barrier.py": {
+      "path": "14333-inputs/sources/barrier.py",
+      "sha256": "f2712cc0f1c61d0432b2f1c2e9fc2f44c272eb59e74636bf562d00c90ada2695",
+      "native_source_sha256": "970f2708ea3b6a29c9184d7f28886cfd341b10e39b2a9901fe236d62396ab6b3"
+    },
+    "sources/correction/residual-gram-crossing-14335.md": {
+      "path": "residual-gram-crossing-14335.md",
+      "sha256": "925052329dbfa9c1d759b5de2118ff3d59abf0da01275a49a18b656cb9dc5f24",
+      "native_source_sha256": "925052329dbfa9c1d759b5de2118ff3d59abf0da01275a49a18b656cb9dc5f24",
+      "git_blob": "0b3a12aabe3a8b8f3824010c64d0674b77b3d62a"
+    },
+    "sources/correction/residual-gram-crossing-14335.replay.json": {
+      "path": "residual-gram-crossing-14335.replay.json",
+      "sha256": "4ae7e474bc320ac1332d184a136f72fdf1cbf0dae62f29edf9646bf198305f36",
+      "native_source_sha256": "4ae7e474bc320ac1332d184a136f72fdf1cbf0dae62f29edf9646bf198305f36",
+      "git_blob": "f18a13f19369c28b7dd22ec29a86480da66e125a"
+    },
+    "sources/correction/verify_residual_gram_crossing_14335.py": {
+      "path": "verify_residual_gram_crossing_14335.py",
+      "sha256": "6552f079aa6061b1cd9bc51e465d16e27f415998371f9fb5747e8e813251cfa8",
+      "native_source_sha256": "6552f079aa6061b1cd9bc51e465d16e27f415998371f9fb5747e8e813251cfa8",
+      "git_blob": "d309063a6f11c5d70e62bfcdc59e2332ce9a535c"
+    },
+    "sources/corrections.py": {
+      "path": "14333-inputs/sources/corrections.py",
+      "sha256": "dea6f42107497ea757f76fe9caf808172e6f8a922aaabefb773143c24afca159",
+      "native_source_sha256": "c76501f232adc18b5eb06a89de1cd576a219a68309d0fb3edc490c5d4942c9b8"
+    },
+    "sources/r253-coupled.py": {
+      "path": "14334-inputs/third-moment.py",
+      "sha256": "f4326d2849e8f31f1f04390fcbfe6303d593ec007039af03e552dca5204a1d84",
+      "native_source_sha256": "f4326d2849e8f31f1f04390fcbfe6303d593ec007039af03e552dca5204a1d84",
+      "git_blob": "db8fbdaf8da9625f9757095a96aa04a10039e1f7"
+    },
+    "sources/r255-refinement.py": {
+      "path": "14334-inputs/crossing-guards.py",
+      "sha256": "b50982e817e9876764b83448fee803f302f110aa4fa52ac1b9f03866307d551f",
+      "native_source_sha256": "b50982e817e9876764b83448fee803f302f110aa4fa52ac1b9f03866307d551f",
+      "git_blob": "1497a05b5fe4fb9cc6ac58f7d7915da8a1abf2b4"
+    },
+    "sources/r256-exterior/verify.py": {
+      "path": "14334-inputs/exterior.py",
+      "sha256": "508fc873033b0f61e9b0b991e1f3cf6f2bed9c9054be6a862b343e036f83ec95",
+      "native_source_sha256": "508fc873033b0f61e9b0b991e1f3cf6f2bed9c9054be6a862b343e036f83ec95",
+      "git_blob": "0dc0f76dba2bb72a21c9ffd35c0ab7a269a4660c"
+    },
+    "sources/r257-cofactor/verify.py": {
+      "path": "14334-inputs/bottom-cofactor.py",
+      "sha256": "1ddf44cbe086bceb6e2ed62af59b0580a56c3a6073fdf4925ab8164ba6e5cbaa",
+      "native_source_sha256": "1ddf44cbe086bceb6e2ed62af59b0580a56c3a6073fdf4925ab8164ba6e5cbaa",
+      "git_blob": "8ba12560f4c14940bb8608df9384e0f7fba13695"
+    }
+  }
+}
