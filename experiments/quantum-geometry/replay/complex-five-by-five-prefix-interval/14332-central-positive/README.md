@@ -143,3 +143,33 @@ python3 -IBS verify_lower_q.py | cmp - lower-q.exact.json
 ~~~
 
 [Verifier](verify_lower_q.py) · [Exact transcript](lower-q.exact.json)
+
+## Below \(q=2/5\)
+
+On the same \(y\) and \(f\) footprint, \(E\ge28839/10^{12}\) on the
+following closed union at the same trial and marked square.
+
+| \(q\) | \(L\) |
+| --- | --- |
+| \([3/8,2/5]\) | \([0,47/4000]\) |
+| \([7/20,2/5]\) | \([1/1000,47/4000]\) |
+
+The full face \(q=2/5\) joins the accepted lower-\(q\) cell above.
+Within the high-\(f\) footprint and \(7/20\le q\le2/5\), the remaining
+region has \(q\in[7/20,3/8)\) and \(L\in[0,1/1000)\). The global trial
+remains open.
+
+The replay uses 19 closed panels and 6,281 positive ordered leaves.
+Transposition covers the other deficit order. The panel
+\(q\in[7/20,3/8]\), \(L\in[1/1000,1/500]\) has a directed floor of
+\(381643/10^{12}\). The accompanying transcript also records the
+depth-18 deficit rectangle where the bound on the unsplit full-slack
+panel is negative. On the refined panel the bound is positive when
+both the mixed and retained credits are included.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_below_q.py | cmp - below-q.exact.json
+~~~
+
+[Verifier](verify_below_q.py) · [Exact transcript](below-q.exact.json)
