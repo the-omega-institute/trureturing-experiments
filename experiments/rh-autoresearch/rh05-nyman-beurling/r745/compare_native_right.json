@@ -1,0 +1,47 @@
+{
+  "scope": "sealed independent direct-four versus full Euclidean/jet node and complete physical reconstruction",
+  "program_sha256": "bcf396fcb3eadb8eb12c5df0e1b3d2a6b4c7de7e8027bb346f396a403a3e7587",
+  "dependency_sha256": {
+    "native_right.py": "59f41f9a0d5d3a971a46c0fc0f3d694487ce56d0c8d6f6b6e672c673bbb4ccdd",
+    "native_right.json": "f829a1145acd07365551052c4968d0341abcbd3aeb7594e694fba5f928d40a4d",
+    "review/native_right_review.py": "b8ff15d0702ba130c8ddd55eaa0eb05b3b5761a603218e4f5ef77b2201058847",
+    "review/native_right_review.json": "c194cf5880fe5215ed8f44d69e9b6019acffd34f328b7a9601014862d8c2f33e"
+  },
+  "independent_source_seal": "b8ff15d0702ba130c8ddd55eaa0eb05b3b5761a603218e4f5ef77b2201058847",
+  "independent_result_seal": "c194cf5880fe5215ed8f44d69e9b6019acffd34f328b7a9601014862d8c2f33e",
+  "node_discrepancy_cap": "[1.26566661316723604597153777047763640450559174063225205268217065116954712067399334361868738430491789970785482483879340284802762270527848673155102554331114785266406156158467235656102e-948 +/- 4.18e-1128]",
+  "parent_endpoint_discrepancies": [
+    "[2.53253924333210125863314408988662880298628377424107750336641576558376305383169946561265207421999391507129263246260619962478807252195178427452555878000430974413490579937845080070952e-305 +/- 4.00e-485]",
+    "[2.53253924333210125863314408988662880298628377424107750336641576558376305383169946561265207421999391507129263246260619962478807252195178427452555878000430974413490579937853173879126e-305 +/- 1.11e-485]"
+  ],
+  "complete_twenty_occurrences_retained": true,
+  "shared_Arb_exact_input_and_inherited_suppliers": true,
+  "independent_node_uses_no_inherited_evaluator": true,
+  "model_diverse_numerical_review_claimed": false,
+  "Lean_acceptance_claimed": false,
+  "checks": {
+    "independent_source_seal": 1,
+    "independent_result_seal": 1,
+    "current_program_identity": 2,
+    "current_supplier_identity": 24,
+    "native_carrier_and_physical_weight": 2,
+    "claim_strength_boundary": 2,
+    "strict_acquired_endpoint": 1,
+    "paired_and_direct_four_agree": 1,
+    "entire_finite_K_not_four_term_truncation": 1,
+    "complete_strict_grid_caps_agree": 1,
+    "retained_actual_supplier_identity": 8,
+    "physical_endpoint_ball_vs_direct_difference": 2,
+    "independent_endpoint_inside_producer_ball": 2,
+    "full_denominator_sizes": 9,
+    "exact_chart_coordinate_agreement": 18,
+    "uniform_margin_implementation_agreement": 18,
+    "independent_anchor_bounds_inside_producer": 9,
+    "requested_both_uniform_signs": 2,
+    "stronger_positive_uniform_sign": 2,
+    "failed_stronger_sign_is_inconclusive": 2,
+    "native_RIGHT_tail_only_stopping_floor": 2,
+    "stronger_conditional_chart_width": 1
+  },
+  "total_checks": 111
+}
