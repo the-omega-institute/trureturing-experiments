@@ -1,60 +1,64 @@
 {
-  "covers": [
+  "closed_regions": [
     {
-      "L_upper": "1/1000",
-      "closed_leaves": 188,
-      "f_upper": "1/100",
-      "margin_floor": "1/20000",
-      "max_depth": 13,
-      "minimum_floor_in_1e12": 54843577,
+      "L_upper": "1/25000",
+      "closed_leaves": 839,
+      "f_upper": "all physical f",
+      "margin_floor_in_1e12": 1285248,
+      "max_depth": 20,
       "y": [
         "3/10",
         "334/625"
       ]
     },
     {
-      "L_upper": "13/10000",
-      "closed_leaves": 56,
+      "L_upper": "19/10000",
+      "closed_leaves": 2475,
+      "f_upper": "1/40",
+      "margin_floor_in_1e12": 1130978,
+      "max_depth": 17,
+      "y": [
+        "3/10",
+        "334/625"
+      ]
+    },
+    {
+      "L_upper": "7/2500",
+      "closed_leaves": 237,
       "f_upper": "11/2000",
-      "margin_floor": "1/100000",
-      "max_depth": 6,
-      "minimum_floor_in_1e12": 98665266,
+      "margin_floor_in_1e12": 1456800,
+      "max_depth": 12,
       "y": [
         "67/200",
         "89/250"
       ]
     },
     {
-      "L_upper": "1/400000",
-      "closed_leaves": 2455,
-      "f_upper": "every physical f",
-      "margin_floor": "1/20000",
-      "max_depth": 27,
-      "minimum_floor_in_1e12": 50018078,
+      "L_upper": "7/50000",
+      "closed_leaves": 181,
+      "f_upper": "all physical f",
+      "margin_floor_in_1e12": 3437778,
+      "max_depth": 20,
       "y": [
         "3/10",
+        "8/25"
+      ]
+    },
+    {
+      "L_upper": "1/10000",
+      "closed_leaves": 67,
+      "f_upper": "all physical f",
+      "margin_floor_in_1e12": 33085461,
+      "max_depth": 13,
+      "y": [
+        "21/50",
         "334/625"
       ]
     }
   ],
-  "example": {
-    "L": "0",
-    "bottom_two_trace_eigenvalue_sum_required": "29539/5000",
-    "bottom_two_trace_eigenvalue_sum_upper": "13102457540313/2237500000000",
-    "f": "0",
-    "phase_polynomial": "-4349/62500",
-    "trace_comparison_margin": "116244959687/2237500000000",
-    "y": "7/20"
-  },
+  "deficit_at_1_4": "58600330569/512000000000",
   "marked_square": "5427/20000",
+  "mean_only_floor_at_113_over_1000": "60203/204304",
   "physical_q": "0 <= q <= 1-f",
-  "reciprocal_minima": [
-    "1",
-    "2/3",
-    "4107/20000",
-    "177600/316969",
-    "600/263",
-    "6"
-  ],
   "trial": "3583/250"
 }
