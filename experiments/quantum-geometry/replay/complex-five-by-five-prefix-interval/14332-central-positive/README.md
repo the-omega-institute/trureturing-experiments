@@ -1,0 +1,125 @@
+# Closed central region at trial 14.332
+
+At trial \(3583/250\) and marked square \(s=5427/20000\), the guarded
+crossing condition in the least-spread complex contraction pencil requires
+\(\mathcal E\le 0\). The directed bounds below exclude that crossing on the
+listed union. The setup uses a raw Hermitian positive semidefinite Gram on
+\(\mathbb C^5\otimes\mathbb C^5\) with unit complex product cap and the
+cap-preserving rank-five truncation. The global trial remains open.
+[Crossing reduction](../residual-gram-crossing-14334.md) ·
+[Signed latitude floor](../14332-mixed-core/signed-floor.md)
+
+All intervals are closed. Each row covers \(0\le L\le47/4000\), where
+\(L=\delta+z/2+4\Delta/5\) with the inherited nonnegative slack constraints.
+It covers every pair \(a_U,a_V\in[0,\kappa]\), where
+\(\kappa=1-q/(1-f)\).
+
+| Component | \(y\) | \(f\) | \(q\) | Lower bound on \(10^{12}\mathcal E\) |
+| --- | --- | --- | --- | ---: |
+| Lower-\(y\) slab \(A\) | \([67/200,339999/10^6]\) | \([27/5000,11/2000]\) | \([11/25,490001/10^6]\) | 266,999 |
+| Broad extension \(B\) | \([339999/10^6,273/800]\) | \([0,11/2000]\) | \([489999/10^6,490001/10^6]\) | 126,341 |
+| Corner \(C\) | \([339999/10^6,273/800]\) | \([27/5000,11/2000]\) | \([11/25,489999/10^6]\) | 337,863 |
+
+The high-\(f\) box \(H=[67/200,273/800]\times[27/5000,11/2000]\times
+[11/25,490001/10^6]\times[0,47/4000]\) is covered by \(A\), \(C\), and
+the part of \(B\) on the high-\(f\) band. The latter has a directed
+floor of \(3666177/10^{12}\), giving a uniform floor of \(266999/10^{12}\)
+on \(H\). The full union \(A\cup B\cup C=H\cup B\) has a uniform
+floor of \(126341/10^{12}\).
+
+## The three contributions
+
+Write \(P(w_0)=D\oplus k\) with \(k=\sqrt f\) and \(p=(\det D)^2\).
+Let \(e\) be the perpendicular bottom-axis direction and let \(K\) be its
+orthogonal three-plane in \(w_0^\perp\). The signed floor covers the scalar
+terms, the five principal first-order entries, the eight first-order bottom
+row and column entries, and the two pure quadratic terms. Its inherited
+trace and spectral guards are checked on the enlarged range
+\(0\le f\le11/2000\). The minimum signed trace parameter is
+\(29649/2000000\) across the three components.
+[Signed floor and scope](../14332-mixed-core/signed-floor.md)
+
+For the mixed quadratic coefficient write
+\(Q_v=U_eV_v+U_vV_e-\sqrt q\,M_v\) for \(v\in K\).
+The rank-two contraction bound and the two one-sided projections give the
+lower signals used by the connected-core replay. A two-sided projection
+away from \(P(e)b_0\) and \(P(e)^*b_0\), where \(b_0\) is the bottom
+coordinate vector, kills both rank-one terms in
+\(\sqrt q\,P(v)=(-Q_v)\oplus0+(U_v,0)^T(V_e,\sqrt q)+(U_e,\sqrt q)^T(V_v,0)\).
+If \(m=3-a\), \(A_0=167/1250\),
+\(d=z-(A_0-a)\), \(d_f=q/(1-f)-q\),
+\(g_i=\kappa-a_i\), and \(\sigma=\sqrt{15(2yd-d^2)/16}\), averaging over a
+basis of \(K\) gives the additional lower signal
+\[
+\frac{m+2-5y/4-3d/4-\sigma-2\Delta/(5y)-2d_f-a_U-a_V+2f+
+  (r_{\min}-f)\sum_i g_i/(q+g_i)}{3}.
+\]
+The two Rayleigh quotients on the full coefficient basis sum to at most
+\(2m+2y+2\Delta/(5y)\), by centered marginal Cauchy–Schwarz. Their losses
+on the axis are at least \(2-2d_f-a_U-a_V\), and on \(w_0\) at least
+\(2f+(r_{\min}-f)\sum_i g_i/(q+g_i)\). The interval bound uses
+\(m-3d/4\ge3583/1250-3z_{\max}/4\) and the lower endpoint of each loss
+ratio. The squared mixed signal uses the maximum \(C\) of zero and the
+four lower signals. With one RMS remainder bound \(R^+\), the single mixed
+credit is \((3/4)\rho p[\sqrt{qC}-\sqrt f\,R^+]_+^2\). The mixed coefficient
+has Haar weight \(1/20\) and is orthogonal to the pure quadratic terms.
+[One-sided projections and RMS debit](../14332-connected-core/README.md#components-of-the-floor) ·
+[Polarized extraction](../14332-mixed-core/README.md#mixed-cofactor-inequality)
+
+For the twelve retained off-diagonal first-order entries, the cofactor
+coefficient at indices \(i\ne j\) is
+\(-k\sqrt p\,(M_v)_{ij}/\sqrt{r_i r_j}\), with Haar weight \(1/4\).
+The connected-core evaluator bounds the total and low-row and low-column
+masses using separate marginal estimates. For the second estimate let
+\(\eta=1/r_*^+-1\), where \(r_*^+\) bounds the larger low retained square.
+The two centered copies of \((0,0,\eta,\eta,-1)\) have total squared norm
+\((8+8\eta+12\eta^2)/5\). Applying Cauchy–Schwarz once against the two
+centered marginals, whose total squared norm is \(5y^2/2+\Delta\), bounds
+the debit on the weighted off-diagonal mass. The constant lower bound
+before that debit is
+\(2m_0-1-A_0+f+q+2\eta(2m_0-4)\) with \(m_0=3583/1250\).
+The first term comes from subtracting the bottom channels and the retained
+diagonal caps. The increment comes from the low row and low column masses
+with the two reciprocal-weight increments. Multiplying the positive part
+by \(\rho pf/4\) gives the joint estimate. The replay takes the larger of
+the two bounds on these same twelve entries and adds it to the signed and
+mixed terms.
+[First-order coefficient and separate marginal bound](../14332-connected-core/README.md#first-order-retained-entries-at-lower-q)
+
+## Closed splits and replay
+
+The \(A,C\) face is at \(y=339999/10^6\) through \(q=489999/10^6\).
+The \(A,B\) face is at the same \(y\) from \(q=489999/10^6\) to
+\(490001/10^6\). The \(B,C\) face is at \(q=489999/10^6\) for the full
+\(y\) interval of \(B\). Their triple intersection has both equalities.
+Each face carries the high-\(f\) band, full slack interval, and both
+deficit orders. Thus, within the inherited guarded domain, remove a
+point precisely when it lies in \(H\) or \(B\) for the regional subtraction
+proved here. All previously certified cuts continue to apply, including
+the inherited strict central cutoff at \(f=11/2000\). Slack above
+\(47/4000\) remains subject to the inherited guards.
+
+Each outer axis is a chain of closed intervals. The three Cartesian grids
+contain 70, 840, and 112 panels for \(A,B,C\), respectively. Every panel
+bisects the normalized deficit square along alternating axes with both
+children closed at the midpoint. Only rectangles strictly beyond the
+ordered triangle can be pruned. Transposition supplies the other deficit
+order and preserves the equality line, zero, and saturation. The square
+root grid is \(10^{-14}\) and floor brackets are directed on the
+\(10^{-12}\) grid.
+
+Use Bash and Python 3.10 or later with assertions enabled. The verifier
+checks the digests of the shared signed floor and cofactor routines. It
+uses the eastern evaluator's mixed projection bound with the same
+directed root wrappers as the signed and retained contributions.
+The transcript records each component's weakest panel and the digest of
+its complete panel list, including all deficit-tree digests. Run from
+this directory.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify.py | cmp - exact.json
+~~~
+
+[Verifier](verify.py) · [Exact transcript](exact.json) ·
+[Shared eastern cofactor evaluator](../14332-east/east_floor.py)

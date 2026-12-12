@@ -43,7 +43,7 @@ def trace_lower(box):
     return (1-A-box[1]-box[3]-box[5])/2
 
 
-def mixed_credit(box, upper, t, refined):
+def mixed_credit(box, upper, t, refined, *, lo=lo, hi=hi):
     """Use the best projection signal and pay one RMS remainder (R272/R274)."""
     yl, yu, fl, fu, ql, qu = box
     zhi, spread_hi = 2*upper, 5*upper/4
