@@ -63,3 +63,5 @@ The four-dimensional obstruction applies to one recorded planar setting and outc
 [Joint calibration coverage for the pair click effect](joint-effect-coverage.md)
 
 [Parity-dependent selection and full-cut support](parity-selection.md)
+
+[Weighted Bell calibration and sharp sector floors](weighted-sector-floors.md)
