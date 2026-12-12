@@ -398,3 +398,32 @@ python3 -IBS verify_tiny_clearance_pair.py --upper-y-slack | cmp - upper-y-slack
 ~~~
 
 [Exact transcript](upper-y-slack.exact.json)
+
+## Close the lower-y, low-slack gap
+
+At trial $`3583/250`$ and marked square $`5427/20000`$, four closed panels
+cover $`y\in[67/200,339/1000]`$, $`q\in[7/20,37/100]`$,
+$`f\in[27/5000,11/2000]`$, and $`L\in[0,1/1000]`$. They split at
+$`y=337/1000`$ and $`q=9/25`$. Their 4,209 positive ordered-deficit leaves give
+the directed floor $`24644/10^{12}`$. Transposition covers both deficit orders.
+
+The replay verifies the whole joining faces at $`y=339/1000`$,
+$`q=37/100`$, and $`L=1/1000`$, and confirms the union on all 1,323
+coordinate strata. The accepted continuation meets it at $`q=11/25`$.
+The final high-$`f`$ rectangle uses the same $`f`$ band and covers
+
+$$
+y\in[67/200,273/800],\qquad
+q\in[7/20,490001/1000000],\qquad
+L\in[0,47/4000].
+$$
+
+The directed floor of that rectangle is $`2456/10^{12}`$. The global trial
+remains open. [Accepted upper-y transcript](upper-y-slack.exact.json)
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_lower_y_slack.py | cmp - lower-y-slack.exact.json
+~~~
+
+[Exact transcript](lower-y-slack.exact.json)
