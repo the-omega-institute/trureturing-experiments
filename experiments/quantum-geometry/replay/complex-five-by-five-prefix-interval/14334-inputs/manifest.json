@@ -1,0 +1,38 @@
+{
+  "archived_bottom_fixture_sha256": "2d2c52440b011f9941bad11d573b9ba26c3d3c39c48f35ce8fb745efa67342ac",
+  "replay_paths": {
+    "inputs/correction/pin.json": "14334-inputs/correction-pin.json",
+    "inputs/correction/residual-gram-crossing-14335.md": "residual-gram-crossing-14335.md",
+    "inputs/correction/residual-gram-crossing-14335.replay.json": "residual-gram-crossing-14335.replay.json",
+    "inputs/correction/verify_residual_gram_crossing_14335.py": "verify_residual_gram_crossing_14335.py",
+    "inputs/raw-143357-global-root.0hrRkBXG/landed-replay.IaLkas5a/residual-gram-crossing.replay.json": "residual-gram-crossing.replay.json",
+    "inputs/raw-143357-global-root.0hrRkBXG/landed-replay.IaLkas5a/verify_residual_gram_crossing.py": "verify_residual_gram_crossing.py",
+    "inputs/sshx-r252-proof-and-admission.8lm92RUs/raw3437-exact-candidate-proof-audit/scratch/hosted-verify_residual_gram_crossing.py": "verify_residual_gram_crossing.py",
+    "inputs/sshx-r253-experiment-refinement.5WdyR1D9/raw14335-global-coupled-cover/scratch/verify.py": "14334-inputs/third-moment.py",
+    "inputs/sshx-r254-delivery-verification.tzrzd3wa/raw14334-first-honest-bound/scratch/exact.json": "14334-inputs/reference-levels.json",
+    "inputs/sshx-r254-delivery-verification.tzrzd3wa/raw14334-first-honest-bound/scratch/verify.py": "14334-inputs/reference-levels.py",
+    "inputs/sshx-r255-stronger-certificates.6bSEFjq2/raw14334-coupled-frontier/scratch/exact.json": "14334-inputs/crossing-guards.json",
+    "inputs/sshx-r255-stronger-certificates.6bSEFjq2/raw14334-coupled-frontier/scratch/verify.py": "14334-inputs/crossing-guards.py",
+    "inputs/sshx-r256-sharp-model-checks.hp2FlOxq/raw14334-extend-crossover-certificate/scratch/verify.py": "14334-inputs/exterior.py",
+    "inputs/sshx-r256-sharp-model-checks.hp2FlOxq/raw14334-rigor-independent/scratch/verify.py": "14334-inputs/point-audit.py",
+    "inputs/sshx-r257-publication-and-frontier.rVaW6eGk/raw14334-residual-higher-moment/scratch/exact.json": "14334-inputs/bottom-cofactor.json",
+    "inputs/sshx-r257-publication-and-frontier.rVaW6eGk/raw14334-residual-higher-moment/scratch/verify.py": "14334-inputs/bottom-cofactor.py"
+  },
+  "sha256": {
+    "14334-inputs/bottom-cofactor.json": "d2ec70f74b6ff0068e193df428e94d7a728b6da7723f34459fa70dccc9abbf5e",
+    "14334-inputs/bottom-cofactor.py": "1ddf44cbe086bceb6e2ed62af59b0580a56c3a6073fdf4925ab8164ba6e5cbaa",
+    "14334-inputs/correction-pin.json": "36e01ed5b454df257130a6751adb745353e3c25f01316852338423ca6e766d82",
+    "14334-inputs/crossing-guards.json": "730a34b17548e62af8990d8fc877c06db195a8aca9c79cad7acd10316744dd70",
+    "14334-inputs/crossing-guards.py": "b50982e817e9876764b83448fee803f302f110aa4fa52ac1b9f03866307d551f",
+    "14334-inputs/exterior.py": "508fc873033b0f61e9b0b991e1f3cf6f2bed9c9054be6a862b343e036f83ec95",
+    "14334-inputs/point-audit.py": "9c5b139b244f68eacfbb37b88536a5593d7d48b945d0769df17b0541cd315724",
+    "14334-inputs/reference-levels.json": "52905f23a60754350d3ef7c428958f9ea65f79da603a8549f5f1035381bfa1b7",
+    "14334-inputs/reference-levels.py": "49588f5f43f835bb8d787d2957246dd8d0c58cd745ef8e2a3e07321f2b52ea51",
+    "14334-inputs/third-moment.py": "f4326d2849e8f31f1f04390fcbfe6303d593ec007039af03e552dca5204a1d84",
+    "residual-gram-crossing-14335.md": "925052329dbfa9c1d759b5de2118ff3d59abf0da01275a49a18b656cb9dc5f24",
+    "residual-gram-crossing-14335.replay.json": "4ae7e474bc320ac1332d184a136f72fdf1cbf0dae62f29edf9646bf198305f36",
+    "residual-gram-crossing.replay.json": "d045f627ae53dd6b2e91770178b0c507703eb2a58fcd0384e2031ed89eb98da9",
+    "verify_residual_gram_crossing.py": "860a4c7516a387429f5a7825f75383f9e2a862779477af5bbe8524adbe0004ab",
+    "verify_residual_gram_crossing_14335.py": "6552f079aa6061b1cd9bc51e465d16e27f415998371f9fb5747e8e813251cfa8"
+  }
+}
