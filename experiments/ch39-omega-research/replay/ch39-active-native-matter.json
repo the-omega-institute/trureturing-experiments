@@ -1821,11 +1821,640 @@
     "one registered normalized Regge cut, symbolic Z_s, no shared geometry sewing",
     "no fresh Lean or full-goal completion"
   ],
+  "original_c19_instrument": {
+    "evidence": "conditional MODEL: written uniform operator proof and exact/Arb certificate",
+    "pins": {
+      "books": "fcacc3dc26336f5534550a19960da3138fb361a1",
+      "main": "82678c5e0b2e1eb033bd90471e45b5191073110d",
+      "experiments": "13848163b3236fe2d094433208c37e4797ea1726"
+    },
+    "preparation": "nu_H,beta(dX) p_occ(o) eta(q) m_X(h) rho_X; persistent X,o; rho=exp(-L2/540)/tr",
+    "assignment": [
+      {
+        "plus": 1,
+        "minus": 30030,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 2,
+        "minus": 15015,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 3,
+        "minus": 10010,
+        "edge": [
+          6,
+          7
+        ]
+      },
+      {
+        "plus": 5,
+        "minus": 6006,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 6,
+        "minus": 5005,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 4290,
+        "minus": 7,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 10,
+        "minus": 3003,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 11,
+        "minus": 2730,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 13,
+        "minus": 2310,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 14,
+        "minus": 2145,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 15,
+        "minus": 2002,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 21,
+        "minus": 1430,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 22,
+        "minus": 1365,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 26,
+        "minus": 1155,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 30,
+        "minus": 1001,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 33,
+        "minus": 910,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 35,
+        "minus": 858,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 39,
+        "minus": 770,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 42,
+        "minus": 715,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 55,
+        "minus": 546,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 65,
+        "minus": 462,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 66,
+        "minus": 455,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 70,
+        "minus": 429,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 77,
+        "minus": 390,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 78,
+        "minus": 385,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 91,
+        "minus": 330,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 105,
+        "minus": 286,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 110,
+        "minus": 273,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 130,
+        "minus": 231,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 143,
+        "minus": 210,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 154,
+        "minus": 195,
+        "edge": [
+          14,
+          6
+        ]
+      },
+      {
+        "plus": 165,
+        "minus": 182,
+        "edge": [
+          14,
+          6
+        ]
+      }
+    ],
+    "source_cases": [
+      {
+        "name": "zero_clock_delta0_boundary",
+        "shape": [
+          16,
+          19
+        ],
+        "deleted_rows": [
+          6,
+          7,
+          8
+        ],
+        "retained_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "indices": {
+          "p": 14,
+          "r": 6,
+          "y": 7
+        },
+        "p_column_squared_polynomial": [
+          339,
+          -114,
+          12
+        ],
+        "p_column_retained_unit_edges": 12,
+        "p_column_retained_soft_edges": 3,
+        "column_squared_norms": [
+          "339.0000000000000000000000000",
+          "[16.00000000000000000000000000 +/- 3e-31]",
+          "[16.00000000000000000000000000 +/- 3e-31]"
+        ],
+        "shared_c": "15.00000000000000000000000000",
+        "mass_polynomial": "D_q=L_q(L_q-cI); c=tr(L0)/18=15-delta/3",
+        "source_edge_projectors_checked": 135,
+        "t_ry": "[0.9993880048959608323133414933 +/- 3.20e-29] + [0.03498021826791490250086029943 +/- 6.58e-31]j",
+        "commutator_p_y": "[-0.0003059975520195838433292533660 +/- 2.70e-32] + [0.01749010913395745125043014972 +/- 4.68e-30]j"
+      },
+      {
+        "name": "source_gamma8359",
+        "shape": [
+          16,
+          19
+        ],
+        "deleted_rows": [
+          6,
+          7,
+          8
+        ],
+        "retained_rows": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "indices": {
+          "p": 14,
+          "r": 6,
+          "y": 7
+        },
+        "p_column_squared_polynomial": [
+          339,
+          -114,
+          12
+        ],
+        "p_column_retained_unit_edges": 12,
+        "p_column_retained_soft_edges": 3,
+        "column_squared_norms": [
+          "[338.9999999999986031834707688 +/- 7.32e-27]",
+          "[16.00000000000000000000000000 +/- 3e-31]",
+          "[16.00000000000000000000000000 +/- 3e-31]"
+        ],
+        "shared_c": "[14.99999999999999591574114260 +/- 1.16e-27]",
+        "mass_polynomial": "D_q=L_q(L_q-cI); c=tr(L0)/18=15-delta/3",
+        "source_edge_projectors_checked": 135,
+        "t_ry": "[0.9993880048959608323133414933 +/- 3.20e-29] + [0.03498021826791490250086029943 +/- 6.58e-31]j",
+        "commutator_p_y": "[-0.0003059975520195838433292533660 +/- 2.70e-32] + [0.01749010913395745125043014972 +/- 4.68e-30]j"
+      }
+    ],
+    "operator_triangle": {
+      "H_range": [
+        0,
+        36
+      ],
+      "incident_range": [
+        0,
+        72
+      ],
+      "epsilon": "1/540",
+      "log_11_over_9_lower": "1316/6561",
+      "R_upper_exp": "1/5",
+      "R_strict_upper": "11/9",
+      "C_lower": "(2*ell-u)I/2 > 7*ell*I/18",
+      "M": "M_j=m(g_a^j h) V^(-j) rho V^j, j=0,1,2",
+      "C": "C_plus=(M0+M1-M2)/2; C_minus=(M0+M2-M1)/2",
+      "A": "A_plus=V sqrt(C_plus) M0^(-1/2); A_minus=V* sqrt(C_minus) M0^(-1/2)",
+      "normalized_effect_sum": "M0^(-1/2)(C_plus+C_minus)M0^(-1/2)=I",
+      "reverse": "A_minus(g_a h)=sqrt(m_h rho) A_plus(h)* (m_(g_a h) rho)^(-1/2)",
+      "symmetry": "symmetric KMS/Petz; no GNS/modular covariance or inverse measurement claim",
+      "filter_bound": "(1-sqrt(2-R))/sqrt(2)",
+      "pair_isometry_bound": "[0.1176184261670973865717834738 +/- 2.34e-29]",
+      "pair_isometry_strict_upper": "71/600"
+    },
+    "exact_control": {
+      "coefficient_field": "a+b*sqrt(-3); matrices embedded on p14,r6,y7 in C19",
+      "t_ry": [
+        "1633/1634",
+        "33/1634"
+      ],
+      "commutator_p_y": [
+        "-1/3268",
+        "33/3268"
+      ],
+      "first_populations": [
+        "1/4",
+        "3/4",
+        "0"
+      ],
+      "second_populations": [
+        "1/4",
+        "3/16",
+        "9/16"
+      ],
+      "coherence": "all off-diagonal entries vanish in both unread controls",
+      "active_composite_trace": [
+        "3/8",
+        "5/8"
+      ],
+      "normalized_active_eigenvalue_sum": "5/4",
+      "native_composite_cube": "identity on four basis columns; edge-unitary composite has infinite order"
+    },
+    "response": {
+      "intervention": "reset only quantum C19 input to |p><p|; retain m_X,nu,p,eta",
+      "q0": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "pair_record": [
+        [
+          4290,
+          7
+        ],
+        [
+          3,
+          10010
+        ]
+      ],
+      "branches": [
+        {
+          "addresses": [
+            4290,
+            3
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "-1/2",
+              "-1/2"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            4290,
+            10010
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            7,
+            3
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "-1"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "addresses": [
+            7,
+            10010
+          ],
+          "signed_states": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "1/2",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "-1/2",
+              "-1/2",
+              "-1/2"
+            ]
+          ],
+          "overlaps": [
+            "1/2",
+            "1/2"
+          ]
+        }
+      ],
+      "pair_selection_probability": "1/12",
+      "record_probability_given_q0": "1/144",
+      "full_record_probability": "eta({1})/144 > 0",
+      "delta_source_upper": "69/2389442560",
+      "delta_comparison_upper": "1/100",
+      "B2_norm_upper": 36,
+      "control_intensity_upper": "387/4",
+      "control_root_upper": "197/20",
+      "two_pair_output_root_strict_upper": "1837/100",
+      "input_intensity_strict_lower": "844653/2500",
+      "output_intensity_strict_upper": "3374569/10000",
+      "drop_strict_lower": "4043/10000",
+      "required_drop": "2/5",
+      "uniform_in": "X,h,finite native mark; arbitrary positive finite w"
+    },
+    "path_laws": {
+      "duration": "all finite duration cylinders, S_n convolutions, counts/age/residual laws at the same initial cut preserved",
+      "duration_laplace": "E(exp(-s*S_n)|O,o)=[D_O(z+s)/D_O(z)]^n",
+      "stationary_address": "one-step K_z after m/rho average; full addressed histories generally changed",
+      "equilibrium_return": "P(+,- | same pair selected twice)=1/4+||E_minus-I/2||_R^2 > 1/4",
+      "unique_endpoint_witness": {
+        "q": [
+          "83/205",
+          "144/205",
+          "96/205",
+          "72/205"
+        ],
+        "target": [
+          "-37/410",
+          "-17/82",
+          "79/82",
+          "-59/410"
+        ],
+        "addresses": [
+          4290,
+          7
+        ],
+        "overlap": "18361/84050"
+      },
+      "word_likelihood": "product_j(2*K_z(q_j,a_j))*Q_X(word); Q_X independent of native occurrence",
+      "native_mark_posterior": "p_occ(o)*exp(-z*S_n)*D_O(z)^(-n), normalized, for independent preparation",
+      "shell_posterior": "nu(dX)*Q_X(word), normalized; quantum density uses composed Kraus maps",
+      "old_memory": "previous reducing/Theta/Regge results concern the earlier auxiliary process only"
+    },
+    "scalar_comparator": "r_plus=(m0+m1-m2)/(2*m0), r_minus=(m0+m2-m1)/(2*m0); J_plus=sqrt(r_plus)V, J_minus=sqrt(r_minus)V*; stationary m_X I19/19; no quantum-to-native feedback",
+    "limits": [
+      "no numerical Gibbs matrix or matrix-root replay; uniform claim uses the written Sylvester proof",
+      "rho, assignment, instrument and reset are MODEL choices, not selected by RH",
+      "stationary B2 mean and fixed mass spectra do not drift; intervention response is distinct",
+      "no state-only native group representation; no rational Omega spinor identification",
+      "waist history transport does not supply a full-V physical amplitude map",
+      "no physical clock/dilation/energy law; finite kicks as native tau tends to zero need additional control",
+      "no new Lean/freeze/strict backend/zero-axiom or four-goal closure; goal active through 2027"
+    ],
+    "checks": {
+      "exact_projectors": 2,
+      "exact_cubic_unitaries": 2,
+      "exact_density_controls": 2,
+      "addressed_continuations": 4,
+      "assigned_addresses": 64,
+      "native_composite_columns": 4,
+      "unique_endpoint_address_checks": 2,
+      "all_passed": true
+    }
+  },
   "resources": {
-    "python": "3.12.13",
+    "python": "3.14.4",
     "python_flint": "0.9.0",
-    "wall_seconds_before_serialization": 10.202925458084792,
-    "peak_rss_bytes": 63668224,
+    "wall_seconds_before_serialization": 10.525718624936417,
+    "peak_rss_bytes": 67977216,
     "rss_convention": "macOS ru_maxrss bytes; one process, no children"
   }
 }
