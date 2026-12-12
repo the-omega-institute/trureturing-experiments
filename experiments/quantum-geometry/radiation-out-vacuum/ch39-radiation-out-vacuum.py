@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay the sixth- and eighth-order radiation out-vacuum coefficients with rational arithmetic."""
 
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from math import prod
 
@@ -278,6 +279,128 @@ def check_four_order_cancellation():
     print("Two positive stencils cancel four orders with both flat cuts nonnegative")
 
 
+def eliminate(matrix, right_hand_side):
+    """Eliminate rows, returning the determinant and the solution when nonsingular."""
+    rows = [list(row) + [value] for row, value in zip(matrix, right_hand_side)]
+    determinant = 1
+    for column in range(len(rows)):
+        pivot = max(range(column, len(rows)), key=lambda row: abs(rows[row][column]))
+        if rows[pivot][column] == 0:
+            return 0, ()
+        if pivot != column:
+            rows[pivot], rows[column] = rows[column], rows[pivot]
+            determinant = -determinant
+        divisor = rows[column][column]
+        determinant *= divisor
+        rows[column] = [value / divisor for value in rows[column]]
+        for row in range(len(rows)):
+            if row != column:
+                factor = rows[row][column]
+                rows[row] = [a - factor * b for a, b in zip(rows[row], rows[column])]
+    return determinant, tuple(row[-1] for row in rows)
+
+
+def translated_moments(nodes, weights, width):
+    """Evaluate moments and their exact analytic Jacobian at a fixed width."""
+    moments, jacobian = [], []
+    for j in range(1, 8):
+        factors, derivatives = [], []
+        for node in nodes:
+            center = 1 / node
+            left, right = center - width, center + width
+            denominator = width**2 * j * (j + 1) * node**3
+            difference = left**(-j) - 2 * center**(-j) + right**(-j)
+            factor = difference / denominator
+            derivative = (j * (left**(-j - 1) - 2 * center**(-j - 1)
+                               + right**(-j - 1)) / (denominator * node**2)
+                          - 3 * factor / node)
+            factors.append(factor)
+            derivatives.append(derivative)
+        moments.append(sum(w * f for w, f in zip(weights, factors)))
+        jacobian.append([w * d for w, d in zip(weights, derivatives)] + factors)
+    return moments, jacobian
+
+
+def check_translated_cancellation():
+    xi = Fraction(23, 100)
+    target = []
+    for j in range(1, 8):
+        intercept = higher_order_coefficient(Fraction(0), j + 2)
+        slope = higher_order_coefficient(Fraction(1), j + 2) - intercept
+        if j == 6:
+            assert (intercept, slope) == (-Fraction(197150392627, 13260),
+                                          Fraction(5590902528, 91))
+        if j == 7:
+            assert (intercept, slope) == (Fraction(255162185210573, 87210),
+                                         -Fraction(1024429144423, 85))
+        inverse_moment = 1 - Fraction(2, 2**j) + Fraction(1, 3**j)
+        target.append(24 * inverse_moment * (-intercept / slope - xi) / (j * (j + 1)))
+
+    def hankel(size, shift=0):
+        return [target[i + shift:i + shift + size] for i in range(size)]
+
+    for shift in (0, 1):
+        for size in range(1, 4):
+            determinant, _ = eliminate(hankel(size, shift), [0] * size)
+            assert determinant > 0
+    determinant, _ = eliminate(hankel(4), [0] * 4)
+    assert determinant < 0
+    _, monic = eliminate(hankel(3), [-value for value in target[3:6]])
+    lower = -sum(coefficient * value for coefficient, value in zip(monic, target[3:6]))
+    assert lower > target[6]
+
+    slope = Fraction(19, 25)
+    for endpoint in (Fraction(40, 19), Fraction(15, 4)):
+        value = slope * endpoint
+        assert value - 1 >= Fraction(3, 2) * abs(2 - value)
+    assert Fraction(224, 1000)**2 > Fraction(1, 20)
+    assert Fraction(52, 100)**2 * Fraction(7, 10) > (
+        2 * Fraction(48, 100)**2 * Fraction(224, 1000))
+    gap, y = 1 - slope, Fraction(1, 5)
+    assert 15 * y**2 - 6 * gap * y - gap**2 > 0 and 30 * y - 6 * gap > 0
+
+    with localcontext() as context:
+        context.prec = 55
+
+        def decimal(value):
+            return Decimal(value.numerator) / Decimal(value.denominator)
+
+        brackets = ((48, 49), (775, 776), (1413, 1414))
+        nodes = []
+        polynomial = Polynomial(*monic, 1)
+
+        def evaluate(x):
+            return sum(decimal(q) * x**j for j, q in enumerate(polynomial.coefficients))
+
+        for left_int, right_int in brackets:
+            left, right = Decimal(left_int) / 1000, Decimal(right_int) / 1000
+            assert evaluate(left) * evaluate(right) < 0
+            while right - left > Decimal("1e-42"):
+                middle = (left + right) / 2
+                if evaluate(left) * evaluate(middle) <= 0:
+                    right = middle
+                else:
+                    left = middle
+            nodes.append((left + right) / 2)
+        moments = tuple(decimal(q) for q in target)
+        _, weights = eliminate([[node**j for node in nodes] for j in range(3)], moments[:3])
+        for width in (Decimal("0.001"), Decimal("0.0005")):
+            for _ in range(5):
+                current, jacobian = translated_moments(nodes, weights, width)
+                errors = [target_value - observed for target_value, observed
+                          in zip(moments, current)]
+                _, correction = eliminate(jacobian[:6], errors[:6])
+                nodes = [node + step for node, step in zip(nodes, correction[:3])]
+                weights = [weight + step for weight, step in zip(weights, correction[3:])]
+            current, _ = translated_moments(nodes, weights, width)
+            assert all(weight > 0 for weight in weights)
+            assert 0 < nodes[0] < nodes[1] < nodes[2] < 1 / width
+            error = max(abs(a - b) for a, b in zip(current[:6], moments))
+            assert error < Decimal("1e-30")
+            assert current[6] > decimal(lower) > moments[6]
+            print(f"Translated stencils, width {width}, six-moment residual {error:.2g}")
+
+
 def main():
     for xi in (Fraction(0), Fraction(1, 6), Fraction(211, 882), Fraction(1)):
         sixth = mode_energy_coefficient(xi, 3)
@@ -295,6 +418,7 @@ def main():
     check_paired_cancellation()
     check_positive_stencil_moments()
     check_four_order_cancellation()
+    check_translated_cancellation()
 
 
 if __name__ == "__main__":

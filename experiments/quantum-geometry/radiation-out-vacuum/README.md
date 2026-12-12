@@ -171,10 +171,36 @@ For \(2\le s\le5/2\) the first term is at least \(0.28^2(0.7)\) and the magnitud
 \]
 The sign of \(J'(s)\) agrees with that of \(7\lambda_2-3s\), so the minimum is at an endpoint. At \(s=2\), \(J>1.06-2(0.14)(0.375)>0.9\). At \(s=5/2\), \(J>1.56(1.24)-2(0.64)(0.8)>0.9\). As \(\sqrt{s}>1.4\), this stencil contributes more than \(0.36(1.4)(0.9)=0.4536\) over the entire interval. Every other stencil adds a nonnegative numerator. This proves that the combined cuts are nonnegative on the positive spectral axis. Each stencil preserves all four mixed heat moments. The sharp bound of four consecutive cancellations here applies to the given base threshold triple and positive scaled paired stencils.
 
+## Translated stencils cancel six orders
+
+Fix the base thresholds \((1,2,3)\), their weights \((1,-2,1)\), and the base coupling \(\xi_*=23/100\). Use positive paired stencils with thresholds \((x-\delta,x,x+\delta)\) for any \(x>\delta>0\), allowing different widths. The sharp cancellation count in this class is six. A construction uses three stencils with a sufficiently small fixed common width. Both flat cuts stay nonnegative, and the four mixed heat moments stay intact. The surviving signed out energy after six cancellations starts at \(H^{18}\) with a negative coefficient.
+
+Write \(v_j=24M_j(r_j-\xi_*)/[j(j+1)]\), with \(r_j=-C_j(0)/B_j\) and \(M_j\) as above. Two integrations of the second derivative give the exact finite-width identity
+\[
+ \frac{(x-\delta)^{-j}-2x^{-j}+(x+\delta)^{-j}}{j(j+1)}
+   = \int_{-\delta}^{\delta}(\delta-|u|)(x+u)^{-j-2}\,du .
+\]
+Push the measure \(D(\delta-|u|)(x+u)^{-3}\,du\) forward by \(z=(x+u)^{-1}\) for each strength \(D>0\) and sum the measures. Its moments \(\mu_{j-1}=\int z^{j-1}\,d\mu\) produce the energy coefficient
+\[
+ \frac{4^j B_j j(j+1)}{24}(\mu_{j-1}-v_j)
+\]
+at order \(H^{2j+4}\), in units \(\hbar/\pi^2\). The recurrence gives
+\(C_6(\xi)=-197150392627/13260+(5590902528/91)\xi\) and
+\(C_7(\xi)=255162185210573/87210-(1024429144423/85)\xi\).
+Use a trial through degree twenty for the exact \(O(a^{-40})\) integrated remainder following \(H^{18}\).
+
+The replay checks the leading principal minors of the two matrices \((v_{i+j+1})_{0\le i,j\le2}\) and \((v_{i+j+2})_{0\le i,j\le2}\) as strictly positive. The four-by-four unshifted determinant is strictly negative. Let \(K\) be the three-by-three unshifted matrix, \(b=(v_4,v_5,v_6)^\top\). If the first six moments match, nonnegativity of the square of \(z^3-(1,z,z^2)K^{-1}b\) gives \(\mu_6\ge b^\top K^{-1}b>v_7\). The second inequality follows from the negative determinant. Thus no seven cancellations are possible at any positive widths, and \(B_7<0\) makes the surviving coefficient negative.
+
+For existence at small widths, use the moment functional \(\ell(z^j)=v_{j+1}\) through degree five. On polynomials of degree at most two give it inner product \(\langle p,q\rangle=\ell(pq)\), and define \(T\) by \(\langle p,Tq\rangle=\ell(zpq)\). The two positive definite matrices make \(T\) self-adjoint and positive. It satisfies \(T1=z\) and \(T^21=z^2\), so \(1\) is cyclic. Its eigenvalues \(z_i\) are three distinct positive numbers and the projection weights \(w_i\) of \(1\) onto the corresponding unit eigenvectors are strictly positive. The spectral moments of \(1\) equal the six prescribed moments. For powers through four use inner products of \(1,T1,T^21\). For power five use \(\langle T^21,T T^21\rangle\). This gives the three-node Gaussian formula for these moments. [Gaussian quadrature via eigenvalues](https://dlmf.nist.gov/3.5.vi)
+
+For the finite-width stencils take centers \(x_i=1/z_i\) and strengths \(D_i=w_i/(\delta^2z_i^3)\). In terms of \(z_i,w_i,\delta\), the six exact moment expressions extend analytically to \(\delta=0\) by the tent integral above. At zero width they are \(\sum_i w_i z_i^k\) for \(0\le k\le5\). A vector in the null space of the transpose of their Jacobian represents a polynomial \(P\) of degree at most five with \(P(z_i)=w_iP'(z_i)=0\) at the three distinct nodes. Only the zero polynomial has those six root multiplicities. The implicit function theorem therefore gives positive centers and strengths satisfying the exact finite-width equations near these nodes. Fix the width before taking the late-time limit.
+
+For the base scalar cut, set \(u=-19/25\). On \(s\le2\) only the first species can contribute. For \(2\le s\le40/19\) its term exceeds \(0.52^2(0.7)\), while the magnitude of the second is below \(2(0.48)^2(0.224)\). For \(40/19\le s\le15/4\), \(v=19s/25\) satisfies \(v-1\ge(3/2)|2-v|\) by the endpoint inequalities. The first term then dominates the second. Above \(15/4\) use the convexity test with \(y\ge1/5\), \(d=6/25\). These bounds give a nonnegative base scalar cut. Each added stencil contributes a nonnegative scalar cut by the second-difference formula and preserves the tensor cut and mixed moments as before.
+
 ## Replay
 
 Run from this directory.
 
     python3 ch39-radiation-out-vacuum.py
 
-The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact fixtures canceling two and three orders. It verifies the moment obstructions, the four-order construction, and the rational bounds for its scalar cut.
+The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact fixtures canceling two and three orders. It verifies the moment obstructions, the four-order construction, and the rational bounds for its scalar cut. The translated construction is checked by exact Hankel determinants and a numerical finite-width replay.
