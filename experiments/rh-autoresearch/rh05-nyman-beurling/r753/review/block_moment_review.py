@@ -1,0 +1,565 @@
+"""Independent r753 executable review; no r753 producer files are read.
+
+Let H_n be an ORIGINAL prefix and w_p(n)=n^-p, d_p(n)=w_p(n)-w_p(n+1).
+Both finite Abel endpoints are
+ sum_(K<n<=B) (H_n-H_(n-1))*w_p(n)
+ = -H_K*w_p(K+1)+H_B*w_p(B+1)+sum_(K<n<=B) H_n*d_p(n)
+ = -H_K*w_p(K+1)+H_B*w_p(B)+sum_(K<n<B) H_n*d_p(n).
+The infinite continuation cancels the H_B boundary in the first identity.
+No prefix is reset at K. In particular |H_n-H_K|<=C is NOT assumed.
+
+For u_n=B2({n theta})-mu, X_n=sum u_j, V_n=sum j*u_j,
+ sum_(K<n<=L) X_n=(L+1)*X_L-(K+1)*X_K-(V_L-V_K).
+Write c=d_2(m), m=floor((K+1+L)/2). Since d_2 strictly decreases,
+ sum_(K<n<=L)|d_2(n)-c|
+ = (K+1)^-2-2*(m+1)^-2+(L+1)^-2+(L+K-2*m)*c.
+This follows by splitting at m (the m summand is zero), NOT by treating
+absolute values as a telescoping sum. Literal finite tests check the split.
+
+The new signed center is -X_K/(K+1)^2+a*Z_K/(3*(K+1)^3)+c*sum X_n.
+Its conditional centered-error radius is exactly the requested five-part
+radius. Indeed, after Abel cancellation, the B2 contribution is its left
+boundary plus sum_(n>K) X_n*d_2(n). On K<n<=L, subtract c*sum X_n
+and bound sum X_n*(d_2(n)-c) by C2B times the explicit absolute kernel.
+On L<n<=B the positive differences telescope to
+C2B*((L+1)^-2-(B+1)^-2); on n>B they telescope to g2*(B+1)^-2.
+For B3 the analogous full residual is bounded by
+abs(a)/3*(C3B*((K+1)^-3-(B+1)^-3)+g3*(B+1)^-3).
+Finally 0<=mu*sum_(n>K) n^-2<=mu/K, which is charged in the
+symmetric radius without dropping the mean or changing the signed center.
+Together these are precisely the requested radius. Bounds on ORIGINAL
+prefixes up to B and globally are hypotheses; computing their budgets and
+finite fixtures does not establish the universal hypotheses.
+The whole-tail magnitude bound is |center|+radius, a different quantity.
+
+Intersect this exact rational interval with the independently reconstructed
+R752 signed telescoping interval BEFORE replacing the ONE original composite
+subradius and its signed center. Physical F subtracts the source: a source
+interval [slo,shi] contributes [-shi,-slo]. All 20 original supplier occurrences,
+full Green/smooth/reference transport, RIGHT128, LEFT1088 and serialization
+remain. Both actual original roots must belong to the same convex W; checking
+anchors does not establish that condition. eps=10^-300 is charged to each side.
+"""
+from collections import Counter
+from fractions import Fraction as Q
+from importlib.util import module_from_spec, spec_from_file_location
+from math import comb, gcd
+from pathlib import Path
+import hashlib
+import json
+import sys
+import time
+
+from flint import arb, ctx
+
+assert sys.version_info[:2] == (3, 12)
+sys.set_int_max_str_digits(200000)
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+assert HERE == ROOT/'r753/review'
+sys.path.insert(0, str(ROOT/'r535/review'))
+from floor_moment_stack import moment_stack, memo
+
+CHECKS = Counter()
+READS = {'r535/review/floor_moment_stack.py', 'r535/review/euler_review.py',
+         'r752/review/original_prefix_review.py'}
+FIXED_COMMIT = '28fd6de7cb680c029405110963006df35e35e3cf'
+EXPECTED_INPUT = 'a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7'
+
+def ck(value, label):
+    assert value, label
+    CHECKS[label] += 1
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def rd(path):
+    assert path.startswith(('r751/', 'r519/', 'r558/', 'r611/', 'r563/')) or path == 'r752/global_endpoint.json'
+    READS.add(path)
+    return json.loads((ROOT/path).read_text())
+
+def aa(value):
+    q = Q(value)
+    return arb(q.numerator)/q.denominator
+
+def outward(value, digits=650):
+    for j in range(9):
+        v = value if j == 0 else value+arb(0, max(value.rad(), abs(value.mid())*arb(10)**(3-digits)).upper()*2**j)
+        text = v.str(digits, more=True)
+        if arb(text).contains(value):
+            return text
+    raise ArithmeticError('outward serialization')
+
+def exact_endpoint(value, direction):
+    endpoint = value.lower() if direction == 'lower' else value.upper()
+    ck(endpoint.is_exact(), 'exact_Arb_endpoint_serialization')
+    return str(Q(str(endpoint.fmpq())))
+
+def interval_record(lower, upper):
+    ck(lower <= upper, 'ordered_directed_interval')
+    return {'lower': outward(lower.lower()), 'upper': outward(upper.upper()),
+            'lower_exact': exact_endpoint(lower, 'lower'),
+            'upper_exact': exact_endpoint(upper, 'upper')}
+
+def b2(r):
+    return r*r-r+Q(1, 6)
+
+def b3(r):
+    return r**3-Q(3, 2)*r*r+r/2
+
+def M(p, r, N, A, shift, S):
+    ck(0 <= p and 0 <= r and p+r <= 3, 'floor_moment_total_degree_at_most_three')
+    return moment_stack(p, r, N, A, shift, S)
+
+def remainder_sum(A, S, N, degree, weighted=False):
+    """Sum r_n^degree, or n*r_n^degree, for n=1..N using i=n-1."""
+    ck(degree+int(weighted) <= 3, 'remainder_moment_total_degree_at_most_three')
+    result = Q(0)
+    for nf in range(degree+1):
+        for ni in range(degree-nf+1):
+            nc = degree-nf-ni
+            coef = comb(degree, nf)*comb(degree-nf, ni)*(-S)**nf*A**(ni+nc)
+            value = M(ni, nf, N, A, A, S)
+            if weighted:
+                value += M(ni+1, nf, N, A, A, S)
+            result += coef*value
+    ck(result.denominator == 1, 'integer_exact_remainder_moment')
+    return result
+
+def original_moments(A, S, N):
+    powers = [remainder_sum(A, S, N, d) for d in range(4)]
+    weighted = [remainder_sum(A, S, N, d, True) for d in range(3)]
+    mu = Q(1, 6*S*S)
+    X = powers[2]/S**2-powers[1]/S+N*(Q(1, 6)-mu)
+    V = weighted[2]/S**2-weighted[1]/S+Q(N*(N+1), 2)*(Q(1, 6)-mu)
+    Z = powers[3]/S**3-Q(3, 2)*powers[2]/S**2+powers[1]/(2*S)
+    ck(powers[0] == N and weighted[0] == Q(N*(N+1), 2), 'unweighted_and_weighted_degree_zero')
+    return {'N': N, 'X': X, 'V': V, 'Z': Z, 'remainder_powers': powers,
+            'weighted_remainder_powers': weighted}
+
+def serial_moments(record):
+    return {k: list(map(str, v)) if isinstance(v, list) else str(v) for k,v in record.items()}
+
+def d(n, p=2):
+    return Q(1, n**p)-Q(1, (n+1)**p)
+
+def abs_kernel(K, L):
+    assert 1 <= K < L
+    m = (K+1+L)//2
+    c = d(m)
+    absolute = Q(1, (K+1)**2)-2*Q(1, (m+1)**2)+Q(1, (L+1)**2)+(L+K-2*m)*c
+    ck(absolute >= 0, 'nonnegative_exact_absolute_kernel')
+    return m, c, absolute
+
+def block_sum(K, L, hK, hL, vK, vL):
+    return (L+1)*hL-(K+1)*hK-(vL-vK)
+
+def finite_abel(H, K, B, p):
+    direct = sum(((H[n]-H[n-1])/n**p for n in range(K+1, B+1)), Q(0))
+    left = -H[K]/(K+1)**p
+    endpoint1 = left+H[B]/(B+1)**p+sum((H[n]*d(n,p) for n in range(K+1,B+1)), Q(0))
+    endpoint2 = left+H[B]/B**p+sum((H[n]*d(n,p) for n in range(K+1,B)), Q(0))
+    ck(direct == endpoint1 == endpoint2, 'both_finite_Abel_original_endpoints')
+    return {'p': p, 'direct_exact': str(direct), 'K_boundary_exact': str(left),
+            'Bplus1_boundary_exact': str(H[B]/(B+1)**p),
+            'B_boundary_exact': str(H[B]/B**p)}
+
+def enclosure(A, S, a, K, L, B, local, glob, krec, lrec):
+    mu = Q(1, 6*S*S)
+    sKL = block_sum(K, L, krec['X'], lrec['X'], krec['V'], lrec['V'])
+    m, c, absolute = abs_kernel(K, L)
+    abel_center = -krec['X']/(K+1)**2+a*krec['Z']/(3*(K+1)**3)
+    center = abel_center+c*sKL
+    parts = {'rational_mean': mu/K,
+             'block_centered_kernel': local['C2']*absolute,
+             'remaining_local_original_B2': local['C2']*(Q(1,(L+1)**2)-Q(1,(B+1)**2)),
+             'global_original_B2': glob['C2']/(B+1)**2,
+             'complete_original_B3': abs(a)/3*(local['C3']*(Q(1,(K+1)**3)-Q(1,(B+1)**3))+glob['C3']/(B+1)**3)}
+    ck(all(v >= 0 for v in parts.values()), 'nonnegative_requested_radius_parts')
+    radius = sum(parts.values(), Q(0))
+    prior_radius = mu/K+local['C2']*(Q(1,(K+1)**2)-Q(1,(B+1)**2))+glob['C2']/(B+1)**2
+    prior_radius += abs(a)/3*(local['C3']*(Q(1,(K+1)**3)-Q(1,(B+1)**3))+glob['C3']/(B+1)**3)
+    lo0, hi0 = abel_center-prior_radius, abel_center+prior_radius
+    lo1, hi1 = center-radius, center+radius
+    lo, hi = max(lo0,lo1), min(hi0,hi1)
+    ck(lo <= hi, 'nonempty_exact_signed_intersection')
+    ck(lo0 <= lo <= hi <= hi0 and lo1 <= lo <= hi <= hi1, 'intersection_endpoint_orientation')
+    return {'m':m,'c':c,'absolute_kernel':absolute,'S_KL':sKL,'abel_center':abel_center,
+            'block_center':center,'radius_parts':parts,'block_radius':radius,
+            'prior_radius':prior_radius,'prior_interval':(lo0,hi0),'block_interval':(lo1,hi1),
+            'intersection':(lo,hi),'intersection_center':(lo+hi)/2,'intersection_radius':(hi-lo)/2}
+
+def fixtures(budget):
+    for N in range(8):
+        for S in range(1,10):
+            for A in (-3,0,1,4,17):
+                for shift in (-2,0,3,S+1):
+                    for p in range(4):
+                        for r in range(4-p):
+                            direct = sum((Q(i**p)*((A*i+shift)//S)**r for i in range(N)), Q(0))
+                            ck(M(p,r,N,A,shift,S) == direct, 'floor_moments_literal_rational_bruteforce')
+    for K in range(1,18):
+        for L in range(K+1, K+19):
+            m,c,absolute = abs_kernel(K,L)
+            direct = sum((abs(d(n)-c) for n in range(K+1,L+1)), Q(0))
+            ck(absolute == direct, 'absolute_kernel_explicit_split_vs_literal')
+            ck(all(d(n)>=c for n in range(K+1,m+1)) and all(d(n)<c for n in range(m+1,L+1)), 'absolute_kernel_split_orientation')
+    ctx.prec = 512
+    examples = []
+    for A,S in [(1,5),(2,7),(3,11),(5,13),(7,16),(13,31)]:
+        mu=Q(1,6*S*S)
+        H,Z,V = [Q(0)],[Q(0)],[Q(0)]
+        for n in range(1,3*S+1):
+            r=Q((n*A)%S,S)
+            u=b2(r)-mu
+            H.append(H[-1]+u); Z.append(Z[-1]+b3(r)); V.append(V[-1]+n*u)
+        for N in (0,1,2,S-1,S,S+1,2*S,3*S):
+            rec=original_moments(A,S,N)
+            ck((rec['X'],rec['Z'],rec['V'])==(H[N],Z[N],V[N]), 'weighted_original_Bernoulli_prefixes_literal')
+            rs=[Q((n*A)%S) for n in range(1,N+1)]
+            ck(rec['remainder_powers']==[sum((r**p for r in rs),Q(0)) for p in range(4)], 'unweighted_remainder_powers_literal')
+            ck(rec['weighted_remainder_powers']==[sum((n*r**p for n,r in enumerate(rs,1)),Q(0)) for p in range(3)], 'weighted_remainder_powers_literal')
+        ck(H[S]==Z[S]==H[2*S]==Z[2*S]==0,'rational_period_centered_means')
+        B=S-1; K=max(1,B//4); L=max(K+1,(K+B)//2)
+        local=budget(Q(A,S),B); glob=budget(Q(A,S),S-1)
+        for n in range(len(H)):
+            ck(abs(H[n])<=glob['C2'] and abs(Z[n])<=glob['C3'],'small_fixture_original_prefix_budgets')
+        for a in (Q(-2,3),Q(0),Q(5,7)):
+            rec=enclosure(A,S,a,K,L,B,local,glob,original_moments(A,S,K),original_moments(A,S,L))
+            ck(rec['S_KL']==sum(H[K+1:L+1],Q(0)),'exact_weighted_block_identity_literal')
+            actual=arb(0)
+            for j in range(1,S+1):
+                n=K+j; r=Q((n*A)%S,S)
+                actual+=aa(b2(r))*arb(2).zeta(aa(Q(n,S)))/S**2
+                actual-=aa(a*b3(r)/3)*arb(3).zeta(aa(Q(n,S)))/S**3
+            for name in ('prior_interval','block_interval','intersection'):
+                lo,hi=rec[name]
+                ck(aa(lo)<actual<aa(hi),'Hurwitz_zeta_complete_tail_'+name)
+            examples.append({'A':A,'S':S,'K':K,'L':L,'B':B,'a':str(a),
+                             'X_K':str(H[K]),'V_K':str(V[K]),'X_L':str(H[L]),'V_L':str(V[L]),
+                             'Z_K':str(Z[K]),'S_KL':str(rec['S_KL']),
+                             'block_center_exact':str(rec['block_center']),'block_radius_exact':str(rec['block_radius']),
+                             'intersection_exact':list(map(str,rec['intersection'])),
+                             'directed_complete_tail':outward(actual),
+                             'finite_Abel':[finite_abel(H,K,B,2),finite_abel(Z,K,B,3)]})
+    adversarial=[]
+    K,L,B=2,6,10; cap=Q(3)
+    shapes={'constant_positive':[cap]*(B+1),'opposite_after_K':[cap if n<=K else -cap for n in range(B+1)],
+            'alternating':[cap*(-1)**n for n in range(B+1)],
+            'kernel_sign':[Q(0) if n<=K else cap*(1 if d(n)>=d((K+1+L)//2) else -1) for n in range(B+1)]}
+    for name,H in shapes.items():
+        H[0]=Q(0)
+        V=[Q(0)]
+        for n in range(1,B+1): V.append(V[-1]+n*(H[n]-H[n-1]))
+        m,c,absolute=abs_kernel(K,L)
+        s=block_sum(K,L,H[K],H[L],V[K],V[L])
+        ck(s==sum(H[K+1:L+1],Q(0)),'arbitrary_prefix_weighted_block_identity')
+        residual=sum((H[n]*(d(n)-c) for n in range(K+1,L+1)),Q(0))
+        ck(abs(residual)<=cap*absolute,'arbitrary_prefix_block_residual')
+        finite=finite_abel(H,K,B,2)
+        bound=cap*absolute+cap*(Q(1,(L+1)**2)-Q(1,(B+1)**2))
+        direct=Q(finite['direct_exact'])
+        center=-H[K]/(K+1)**2+c*s+H[B]/(B+1)**2
+        ck(abs(direct-center)<=bound,'arbitrary_prefix_finite_full_bound_with_terminal')
+        if name=='opposite_after_K':
+            ck(abs(H[K+1]-H[K])>cap,'shifted_prefix_cap_counterexample')
+            infinite=-2*cap/(K+1)**2
+            wrong=cap/(K+1)**2
+            ck(abs(infinite)>wrong,'reset_K_whole_tail_bound_counterexample')
+            goodcenter=-H[K]/(K+1)**2+c*s
+            goodradius=cap*absolute+cap/(L+1)**2
+            ck(abs(infinite-goodcenter)<=goodradius,'original_prefix_bound_keeps_counterexample')
+        if name=='kernel_sign': ck(residual==cap*absolute,'absolute_kernel_bound_sharp_arbitrary_prefix')
+        adversarial.append({'name':name,'prefixes_exact':list(map(str,H)),'S_KL_exact':str(s),
+                            'block_residual_exact':str(residual),'finite_Abel_p2':finite,
+                            'finite_Abel_p3':finite_abel(H,K,B,3)})
+    for first,second,want in [((Q(-3),Q(2)),(Q(-1),Q(4)),(Q(-1),Q(2))),
+                              ((Q(1),Q(5)),(Q(0),Q(3)),(Q(1),Q(3))),
+                              ((Q(-4),Q(-1)),(Q(-3),Q(0)),(Q(-3),Q(-1)))]:
+        lo=max(first[0],second[0]);hi=min(first[1],second[1])
+        ck((lo,hi)==want,'signed_interval_intersection_adversarial_orientation')
+        ck((-hi,-lo)==(-want[1],-want[0]),'source_subtraction_reverses_interval_endpoints')
+    return {'rational_complete_tail_fixtures':examples,'adversarial_arbitrary_prefixes':adversarial}
+
+def physical_consumer(intersection, prior_interval):
+    """Direct endpoints reproduce the permitted independent R752 helper's algebra.
+
+    r751 already packages the original twenty occurrences. Do not open its older
+    supplier dependencies: their literal serialized occurrences are preserved.
+    """
+    parent=rd('r751/right128.json')
+    previous=rd('r752/global_endpoint.json')
+    READS.add('r751/right128.py')
+    ck(sha(ROOT/'r751/right128.py')==parent['program_sha256'],'r751_supplier_program_identity')
+    for path,digest in parent['dependency_sha256'].items():
+        if path.startswith(('r519/','r558/','r611/','r563/','r751/')):
+            READS.add(path)
+            ck(sha(ROOT/path)==digest,'permitted_direct_supplier_input_identity')
+    heads,caps=parent['all_retained_centers'],parent['all_retained_radii']
+    components=parent['all_twenty_original_components']
+    ck(len(heads)==len(caps)==len(components)==20,'all_twenty_original_occurrences')
+    ck(components==previous['all_twenty_original_components'],'r752_same_all_twenty_original_occurrences')
+    composite_slot=caps.index(parent['new_composite_radius'])
+    head_slot=heads.index(parent['signed_head'])
+    ck(caps.count(parent['new_composite_radius'])==heads.count(parent['signed_head'])==1,'single_composite_and_signed_head_slots')
+    ck(composite_slot==head_slot==19,'literal_original_composite_slot19')
+    for i in range(20):
+        if i!=19:
+            ck(previous['all_retained_centers'][i]==heads[i] and previous['all_retained_radii'][i]==caps[i], 'r752_all_other_original_occurrences_literal')
+    two=parent['retained_two_suppliers']
+    ck(set(two)=={'full_infinite_source_tail','increment_strip_discretization'},'exact_two_composite_subsuppliers')
+    fixed_terms={'increment_strip_discretization':two['increment_strip_discretization'],
+                 'finite_serialization_surcharge':parent['serialization_surcharge_retained'],
+                 'LEFT1088_complete_remainder':parent['LEFT1088_remainder_retained'],
+                 'RIGHT128_complete_remainder':parent['selected_complete_remainder']}
+    fixedrad=sum((arb(v).upper() for v in fixed_terms.values()),arb(0))
+    oldtail=arb(two['full_infinite_source_tail']).upper()
+    ck(abs(fixedrad+oldtail-arb(parent['new_composite_radius']))<arb('1e-470'),'all_composite_subsuppliers_reproduce_r751')
+    ck(parent['total_head_terms']==128 and parent['last_head_j']==-120678 and parent['first_strict_remaining_j']==-120677,'literal_RIGHT128_complete_halfline')
+    ck(heads.count(parent['LEFT1088_head_retained'])==1,'literal_LEFT1088_head_occurrence')
+    loq,hiq=intersection
+    center,radius=(loq+hiq)/2,(hiq-loq)/2
+    ck(max(abs(loq),abs(hiq))==abs(center)+radius,'whole_tail_magnitude_distinct_from_centered_error')
+    ck(aa(max(abs(loq),abs(hiq)))<oldtail,'whole_signed_intersection_inside_original_tail')
+    newheads=heads.copy();newcaps=caps.copy()
+    newheads[head_slot]=outward(arb(heads[head_slot])+aa(center))
+    newcaps[composite_slot]=outward((fixedrad+aa(radius)).upper())
+    ck(arb(newheads[head_slot]).contains(arb(heads[head_slot])+aa(center)),'signed_head_serialization_encloses_full_ball')
+    for i in range(20):
+        if i!=19:
+            ck(newheads[i]==heads[i] and newcaps[i]==caps[i],'every_other_original_supplier_literal_with_multiplicity')
+    ck(Counter(newheads)-Counter(heads)==Counter([newheads[19]]) and Counter(heads)-Counter(newheads)==Counter([heads[19]]),'exactly_one_signed_head_changed')
+    ck(Counter(newcaps)-Counter(caps)==Counter([newcaps[19]]) and Counter(caps)-Counter(newcaps)==Counter([caps[19]]),'exactly_one_composite_radius_changed')
+    def source_interval(hs,rs):
+        rad=sum((arb(z).upper() for z in rs),arb(0)).upper()
+        return sum((arb(z).lower() for z in hs),arb(0))-rad,sum((arb(z).upper() for z in hs),arb(0))+rad
+    osl,osu=source_interval(heads,caps)
+    sl,su=source_interval(newheads,newcaps)
+    ck(osl<sl<su<osu,'source_intersection_replacement_nests')
+    sm=rd('r519/smooth.json');phy=rd('r558/joint_supplier.json');inp=rd('r519/input.json')
+    cc=rd('r611/native_child.json')['centers'][-1]
+    q,qp=int(cc['q']),int(cc['qprev'])
+    uq=Q(*map(int,cc['r']))*q
+    ck(uq.denominator==1,'integer_original_chart_numerator')
+    U0=uq.numerator;U1,rem=divmod(U0*qp+1,q)
+    D60,E=166884076*q+34305871*qp,2768313*q+569074*qp
+    P,R0=166884076*U0+34305871*U1,2768313*U0+569074*U1
+    ck(rem==0 and U1*q-U0*qp==1 and P*E-R0*D60==-1 and min(D60,E)>0,'full_original_chart_decreasing_determinant')
+    def x(v):
+        return (P*v+R0)/(D60*v+E)
+    x0=x(Q(1));yc=Q(int(inp['y_num']),int(inp['y_den']))
+    Y=arb(phy['physical']['fresh_Y_ball_absolute_precision_retained'])
+    ds0=aa(x0-yc);sc=arb(sm['original_window_coordinate'])
+    ck(Y.rad()<1 and -1<sc+Y*ds0<1 and 2/Y<arb(1)/2,'reference_in_original_common_convex_W')
+    ck(sm['smooth_floor_places']==4037 and sm['input_sha256']==EXPECTED_INPUT,'full_original_smooth_floor_and_input')
+    scale=10**4037
+    slo=aa(Q(int(sm['smooth_floor']),scale));shi=aa(Q(int(sm['smooth_floor'])+1,scale))
+    green=max(arb(sm['complete_Green_error']).upper(),sum((arb(z).upper() for z in sm['Green_error_components']),arb(0)).upper())
+    transport=(abs(ds0)*(arb(31)/2-abs(ds0).log())).upper()
+    def level(ls,us):
+        return slo-us+(Y*ds0).lower()-green-transport,shi-ls+(Y*ds0).upper()+green+transport
+    olo,ohi=level(osl,osu);lo,hi=level(sl,su)
+    # Validate the inherited use of arb(0,r) separately; its magnitude rounding
+    # is not silently treated as a high precision endpoint.
+    oldsource=sum(map(arb,heads),arb(0))+arb(0,sum((arb(z).upper() for z in caps),arb(0)).upper())
+    oldsmooth=aa(Q(2*int(sm['smooth_floor'])+1,2*scale))+arb(0,(arb(1)/(2*scale)).upper())
+    oldF=oldsmooth-oldsource+Y*ds0+arb(0,green)+arb(0,transport)
+    for got,saved in zip((oldF.lower(),oldF.upper()),parent['complete_parent_level_bounds'],strict=True):
+        ck(abs(got-arb(saved))<arb('1e-470'),'r751_full_inherited_physical_endpoint_reproduced')
+    ck(oldF.lower()<=olo and ohi<=oldF.upper(),'direct_original_interval_inside_inherited_ball')
+    ck(abs(olo-oldF.lower())<arb('3e-305') and abs(ohi-oldF.upper())<arb('3e-305'),'inherited_magnitude_rounding_accounted')
+    ck(olo<lo<hi<ohi,'physical_source_subtraction_nests')
+    radgain=oldtail-aa(radius)
+    ck(abs((lo-olo)-(-aa(center)+radgain))<arb('1e-470') and abs((hi-ohi)-(-aa(center)-radgain))<arb('1e-470'),'physical_interval_subtracts_signed_center_correct_orientation')
+    # Reconstruct R752 as a check that full source and F consumers agree.
+    oldcenter=(prior_interval[0]+prior_interval[1])/2;oldradius=(prior_interval[1]-prior_interval[0])/2
+    ph=heads.copy();pr=caps.copy()
+    ph[19]=outward(arb(heads[19])+aa(oldcenter));pr[19]=outward((fixedrad+aa(oldradius)).upper())
+    pls,pus=source_interval(ph,pr);plo,phi=level(pls,pus)
+    prevsource=sum(map(arb,previous['all_retained_centers']),arb(0))+arb(0,sum((arb(v).upper() for v in previous['all_retained_radii']),arb(0)).upper())
+    prevF=oldsmooth-prevsource+Y*ds0+arb(0,green)+arb(0,transport)
+    for got,saved in zip((prevF.lower(),prevF.upper()),previous['complete_parent_level_bounds'],strict=True):
+        ck(abs(got-arb(saved))<arb('1e-470'),'r752_full_inherited_physical_endpoint_reproduced')
+    ck(plo<=lo and hi<=phi,'intersection_physical_interval_nests_prior_direct_interval')
+    slope_lower,slope_upper=Y-1-5/Y,Y+1+5/Y
+    eps=aa(Q(1,10**300))
+    ck(arb(1)/2-slope_lower<eps.log(),'full_exterior_uniform_correction_bound')
+    anchors=list(map(Q,['127/250','23/45','45/88','1013/2000','21/41','1/2','51/100','1019/2000','509/1000']))
+    rows=[];positive=[];negative=[]
+    for v in anchors:
+        point=x(v);disp=point-x0;h=aa(disp)
+        ck(disp==(1-v)/((D60*v+E)*(D60+E))>0,'full_chart_exact_displacement_identity')
+        wc=sc+Y*aa(point-yc)
+        ck(0<h<arb(1)/2 and -1<wc<1,'anchor_in_same_original_convex_W')
+        modulus=h*(arb(3)/2-h.log())
+        lower=lo+slope_lower*h-modulus-eps
+        upper=hi+slope_upper*h+modulus+eps
+        sign=1 if lower>0 else -1 if upper<0 else 0
+        if sign==1:positive.append(v)
+        if sign==-1:negative.append(v)
+        ck(point.denominator==D60*v.numerator+E*v.denominator,'literal_original_reduced_physical_denominator')
+        arg=(1000*point+1)/(2001*point+2)
+        # A single supplier removed at best can change width by twice its cap.
+        rows.append({'v':str(v),'conditional_uniform_F':interval_record(lower,upper),'sign':sign,
+                     'both_exterior_eps_charged_exact':'1/'+str(10**300),
+                     'window_coordinate':outward(wc),'physical_point_exact':str(point),
+                     'physical_displacement_exact':str(disp),'physical_displacement':outward(h),
+                     'physical_denominator':str(point.denominator),'Hphys_denominator':str(arg.denominator),
+                     'modulus':outward(modulus),
+                     'single_residual_best_upper':{'global_tail':outward(upper-2*aa(radius)),
+                                                   'RIGHT128':outward(upper-2*arb(parent['selected_complete_remainder']).upper()),
+                                                   'LEFT1088':outward(upper-2*arb(parent['LEFT1088_remainder_retained']).upper())}})
+    band=None
+    if positive and negative:
+        vleft,vright=max(positive),min(negative)
+        ck(vleft<vright,'observed_conditional_band_orientation_decreasing_chart')
+        band={'chart_coordinate_lower':str(vleft),'chart_coordinate_upper':str(vright),
+              'coordinate_width_exact':str(vright-vleft),
+              'physical_root_lower_exact':str(x(vright)),'physical_root_upper_exact':str(x(vleft)),
+              'physical_root_width_exact':str(x(vleft)-x(vright)),
+              'conditional_on_both_actual_roots_in_W':True}
+    for flag in ('both_original_equations_retained','both_actual_roots_same_W_required','both_anchored_errors_retained'):
+        ck(parent[flag] and previous[flag],'both_original_root_contracts_preserved')
+    ck(parent['literal_N']==previous['literal_N']=='ceil(1/(2Delta))','literal_actual_gap_N_preserved')
+    ck(parent['gap_barrier_retained']==previous['gap_barrier_retained'],'full_literal_gap_barrier_preserved')
+    return {'requested_fixed_input_commit':FIXED_COMMIT,
+            'inherited_supplier_commit_metadata':parent['trureturing_input_commit'],
+            'source_commit_linkage_independently_verified':False,
+            'source_commit_boundary':'Requested fixed commit is recorded; inherited r751/r752 supplier metadata is a different commit. No shared checkout is read. Their linkage to the requested fixed input remains a condition.',
+            'full_original_chart':{'D60':str(D60),'E':str(E),'P':str(P),'R0':str(R0),'determinant':'-1','x0_exact':str(x0)},
+            'all_twenty_original_components':components,'all_original_centers':heads,'all_original_radii':caps,
+            'all_retained_centers':newheads,'all_retained_radii':newcaps,
+            'replacement':{'composite_slot':19,'signed_head_slot':19,'only_subradius_replaced':'full_infinite_source_tail',
+                           'source_signed_increment_exact':str(center),'source_error_radius_exact':str(radius)},
+            'retained_composite_subsuppliers':fixed_terms,
+            'RIGHT128_original_signed_head_retained_as_summand':parent['signed_head'],
+            'LEFT1088_original_signed_head_retained':parent['LEFT1088_head_retained'],
+            'original_source':interval_record(osl,osu),'intersected_source':interval_record(sl,su),
+            'original_reference_F_direct':interval_record(olo,ohi),'original_reference_F_aggregate':interval_record(oldF.lower(),oldF.upper()),
+            'prior_reference_F_direct':interval_record(plo,phi),'intersected_reference_F':interval_record(lo,hi),
+            'complete_Green_radius':outward(green),'full_reference_transport_radius':outward(transport),
+            'complete_smooth_floor_places':4037,'slope_lower':outward(slope_lower),'slope_upper':outward(slope_upper),
+            'anchors':rows,'strongest_tested_conditional_root_band':band,
+            'literal_N':parent['literal_N'],'gap_barrier_retained':parent['gap_barrier_retained']}
+
+
+def main():
+    started=time.monotonic()
+    READS.add('r563/denominator_discrepancy.py')
+    spec=spec_from_file_location('independent_budget753',ROOT/'r563/denominator_discrepancy.py')
+    supplier=module_from_spec(spec);spec.loader.exec_module(supplier)
+    budget=supplier.budget
+    fixture_results=fixtures(budget)
+    print('FIXTURES_PASS',sum(CHECKS.values()),flush=True)
+    inp=rd('r519/input.json')
+    ck(sha(ROOT/'r519/input.json')==EXPECTED_INPUT,'fixed_original_input_hash')
+    A,S=int(inp['A']),int(inp['S'])
+    theta=Q(A,S);a=Q(int(inp['a_num']),int(inp['a_den']));yc=Q(int(inp['y_num']),int(inp['y_den']))
+    K,L,B=2**496,2**497,2**512
+    mu=Q(1,6*S*S)
+    ck(gcd(A,S)==1 and yc%1==theta and 0<K<L<B<S,'exact_original_phase_and_cutoffs')
+    ck(a==-2*(1/(yc+Q(1,1000))+1/(yc+Q(2,2001))) and abs(a)<1,'full_original_physical_coefficient')
+    local,glob=budget(theta,B),budget(theta,S-1)
+    krec=original_moments(A,S,K)
+    print('EXACT_ORIGINAL_K',len(memo),flush=True)
+    lrec=original_moments(A,S,L)
+    print('EXACT_ORIGINAL_L',len(memo),flush=True)
+    for rec in (krec,lrec):
+        N=rec['N'];nr=original_moments(A,S,N+1);r=Q(((N+1)*A)%S,S);u=b2(r)-mu
+        ck(nr['X']-rec['X']==u and nr['V']-rec['V']==(N+1)*u and nr['Z']-rec['Z']==b3(r),'huge_weighted_moment_endpoint_one_step')
+        ck(abs(rec['X'])<=local['C2'] and abs(rec['Z'])<=local['C3'],'computed_original_endpoints_within_budget')
+    finite_controls=[]
+    # Carry the huge original offsets into literal finite blocks, including V.
+    for rec in (krec,lrec):
+        first=rec['N'];last=first+8
+        H={first:rec['X']};Z={first:rec['Z']};V=rec['V']
+        for n in range(first+1,last+1):
+            r=Q((n*A)%S,S);u=b2(r)-mu
+            H[n]=H[n-1]+u;Z[n]=Z[n-1]+b3(r);V+=n*u
+        endpoint=original_moments(A,S,last)
+        ck((H[last],V,Z[last])==(endpoint['X'],endpoint['V'],endpoint['Z']),'huge_literal_original_weighted_block')
+        ck(block_sum(first,last,H[first],H[last],rec['V'],V)==sum(H[n] for n in range(first+1,last+1)),'huge_original_S_KL_identity_literal_short_block')
+        finite_controls.append({'first':str(first),'last':str(last),'B2':finite_abel(H,first,last,2),'B3':finite_abel(Z,first,last,3)})
+    rec=enclosure(A,S,a,K,L,B,local,glob,krec,lrec)
+    previous=rd('r752/global_endpoint.json')
+    ck(Q(previous['original_X_K'])==krec['X'] and Q(previous['original_Z_K'])==krec['Z'],'independent_exact_K_moments_match_prior_permitted_result')
+    ck(Q(previous['signed_center_exact'])==rec['abel_center'],'independent_prior_exact_signed_center')
+    ck((Q(previous['prefix_C2B']),Q(previous['prefix_C3B']),Q(previous['global_g2']),Q(previous['global_g3']))==(local['C2'],local['C3'],glob['C2'],glob['C3']),'exact_prior_budget_identity')
+    ctx.prec=20000
+    ck(arb(previous['telescoped_complete_radius']).contains(aa(rec['prior_radius'])),'prior_serialized_radius_contains_reconstructed_exact_value')
+    ck(arb(previous['signed_center']).contains(aa(rec['abel_center'])),'prior_serialized_center_contains_reconstructed_exact_value')
+    ck(0<rec['block_radius']<rec['prior_radius'],'new_block_centered_radius_strictly_smaller')
+    ck(rec['intersection'][0]<rec['intersection'][1],'positive_width_exact_intersection')
+    ck(all(p+r<=3 for p,r,*_ in memo),'all_engine_memo_total_degrees_at_most_three')
+    tail={k:str(v) if isinstance(v,(Q,int)) else list(map(str,v)) if isinstance(v,tuple)
+          else {j:str(z) for j,z in v.items()} for k,v in rec.items()}
+    tail.update({'K':str(K),'L':str(L),'B':str(B),'theta_exact':str(theta),'a_exact':str(a),'mu_exact':str(mu),
+                 'X_K_exact':str(krec['X']),'X_L_exact':str(lrec['X']),
+                 'V_K_exact':str(krec['V']),'V_L_exact':str(lrec['V']),'Z_K_exact':str(krec['Z']),
+                 'S_KL_exact':str(rec['S_KL']),'block_center_exact':str(rec['block_center']),
+                 'block_radius_exact':str(rec['block_radius']),
+                 'intersection_center_exact':str(rec['intersection_center']),
+                 'intersection_radius_exact':str(rec['intersection_radius']),
+                 'prior_interval_exact':list(map(str,rec['prior_interval'])),
+                 'block_interval_exact':list(map(str,rec['block_interval'])),
+                 'intersection_interval_exact':list(map(str,rec['intersection'])),
+                 'local_budget_at_B':{k:str(v) for k,v in local.items()},'global_budget_at_Sminus1':{k:str(v) for k,v in glob.items()},
+                 'K_original_moments':serial_moments(krec),'L_original_moments':serial_moments(lrec),
+                 'block_center':outward(aa(rec['block_center'])),'block_error_radius':outward(aa(rec['block_radius'])),
+                 'intersection_center':outward(aa(rec['intersection_center'])),'intersection_error_radius':outward(aa(rec['intersection_radius'])),
+                 'block_whole_tail_magnitude_bound_exact':str(abs(rec['block_center'])+rec['block_radius']),
+                 'intersection_whole_tail_magnitude_bound_exact':str(abs(rec['intersection_center'])+rec['intersection_radius']),
+                 'selected_intersection_lower':'block' if rec['intersection'][0]==rec['block_interval'][0] else 'prior_R752',
+                 'selected_intersection_upper':'block' if rec['intersection'][1]==rec['block_interval'][1] else 'prior_R752',
+                 'prior_to_block_radius_ratio':outward(aa(rec['prior_radius']/rec['block_radius'])),
+                 'huge_finite_original_controls':finite_controls})
+    physical=physical_consumer(rec['intersection'],rec['prior_interval'])
+    conditions={'original_prefix_bounds':[
+        '|X_n|<=C2B and |Z_n|<=C3B for EVERY 0<=n<=B, with X_n=sum_(1<=j<=n)(B2({j theta})-mu), Z_n=sum B3({j theta})',
+        '|X_n|<=g2 and |Z_n|<=g3 for EVERY n>=0; budgets are exactly r563 budget(theta,B) and budget(theta,S-1)',
+        'No shifted-prefix bound by C2B or C3B and no resetting X_K or Z_K is used'],
+        'physical_suppliers':['all 20 literal original supplier occurrences, quadrature, source realization, serialization and reverse conversion',
+                              'e_actual(0)=0, all 30 Volterra terms, 14 raw offsets, order39 residual, Q262144/V524288/third-Abel',
+                              'full4037 smooth floor, complete Green and full reference transport',
+                              'original slope m=Y-1-5/Y,M=Y+1+5/Y and modulus on ONE convex W',
+                              'reference, ALL tested anchors, and EACH of BOTH actual original roots lie in that SAME W',
+                              'validity of the retained R752 complete signed interval',
+                              'linkage of inherited supplier metadata to the requested fixed commit remains unverified'],
+        'Aphys':'integral_0^infinity fract(t)*fract(u*t) dt/t^2','Hphys':'Aphys(u)/sqrt(u)',
+        'fixed_T0':'Hphys(1000/2001)',
+        'F':'2*((1000*x+1)*(2001*x+2))^(3/2)*(T0-Hphys((1000*x+1)/(2001*x+2)))',
+        'both_original_equations':['y=x60(h), F(y)=0','z=x60(l), F(z)=0'],
+        'actual_gap':'Delta=z-y; y<z; 0<Delta<1/2','literal_N':'ceil(1/(2Delta))',
+        'cutoff_bounds':'1/2<=N*Delta<1','gap_identity':'h-l=Delta*(D60*l+E)*(D60*h+E)',
+        'tail14_identity':'tail14*(D60*l+E)*(D60*h+E)=1/(4*N*Delta)',
+        'both_anchored_errors':'F_lower(x0)+m*d-omega(d)<=F(x60(v))<=F_upper(x0)+M*d+omega(d)',
+        'both_exterior_allowances':'full eps=1e-300 subtracted from lower and added to upper',
+        'original_logarithmic_gap_barrier':physical['gap_barrier_retained'],
+        'anchors_prove_both_actual_roots_in_W':False,'arbitrarily_small_positive_gaps_remain':True,
+        'universal_original_prefix_verification_claimed':False,'actual_physical_source_realization_claimed':False,
+        'actual_pair_exclusion_claimed':False,'RH_implication_claimed':False,'Lean_acceptance_claimed':False,
+        'shift61_used':False,'new_log_grid_nodes':0}
+    result={'scope':'independent degree-three ORIGINAL weighted Bernoulli moment review and conditional full physical consumer',
+            'requested_fixed_input_commit':FIXED_COMMIT,'program_sha256':sha(Path(__file__)),
+            'input_sha256':{p:sha(ROOT/p) for p in sorted(READS)},'derivation':__doc__,
+            'independence':{'r753_owner_implementation_or_result_read':False,'only_r753_review_paths_accessed':True,
+                            'floor_engine':'r535/review/floor_moment_stack.py','producer_floor_engine_used':False,
+                            'agents_or_oracle_launched':False,'Lean_allocation_used':False,'shared_checkout_edits_or_builds':False},
+            'fixtures':fixture_results,'original_tail':tail,'physical_consumer':physical,'conditions_and_claim_boundaries':conditions,
+            'checks':dict(CHECKS),'total_checks':sum(CHECKS.values()),'floor_memo_entries':len(memo),
+            'elapsed_seconds':time.monotonic()-started}
+    target=HERE/'block_moment_review.json'
+    target.write_text(json.dumps(result,indent=2)+'\n')
+    print('EXIT0_CHECKS',result['total_checks'],flush=True)
+    for key in ['S_KL','block_center','block_radius','intersection_center','intersection_radius']:
+        print(key,aa(rec[key]).str(35),flush=True)
+    print('PHYSICAL_REFERENCE',*[arb(physical['intersected_reference_F'][k]).str(30) for k in ['lower','upper']],flush=True)
+    for row in physical['anchors']:
+        print('ANCHOR',row['v'],row['sign'],*[arb(row['conditional_uniform_F'][k]).str(25) for k in ['lower','upper']],flush=True)
+    band=physical['strongest_tested_conditional_root_band']
+    print('CONDITIONAL_BAND',None if band is None else [band['chart_coordinate_lower'],band['chart_coordinate_upper']],flush=True)
+    print('SOURCE_SHA256',sha(Path(__file__)),flush=True)
+    print('RESULT_SHA256',sha(target),flush=True)
+
+if __name__=='__main__':
+    main()
