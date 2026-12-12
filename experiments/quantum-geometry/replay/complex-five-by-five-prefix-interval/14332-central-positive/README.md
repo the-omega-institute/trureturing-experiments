@@ -124,6 +124,40 @@ python3 -IBS verify.py | cmp - exact.json
 [Verifier](verify.py) · [Exact transcript](exact.json) ·
 [Shared eastern cofactor evaluator](../14332-east/east_floor.py)
 
+## Complete the Central to East seam at low $`f`$
+
+At trial $`3583/250`$ and marked square $`5427/20000`$, the raw
+Hermitian PSD Gram reduction excludes the guarded marked crossing on the
+closed cut
+
+$$
+(y,f,q,L)\in[67/200,339999/10^6]\times[0,27/5000]
+\times[489999/10^6,490001/10^6]\times[0,47/4000].
+$$
+
+Here $`L=\delta+z/2+4\Delta/5`$ under the inherited nonnegative slack
+constraints. The Central evaluator certifies
+$`\mathcal E\ge15718/10^{12}`$ on 810 closed panels and 6,072 positive
+ordered-deficit leaves. Transposition covers both deficit orders, including
+equality, zero, and saturation. [Floor derivation](#the-three-contributions)
+
+The cut meets the high-$`f`$ box at $`f=27/5000`$ and the broad Central
+box at $`y=339999/10^6`$. The broad box meets the
+[East strip](../14332-central-east-strip/README.md) at $`y=273/800`$.
+Together they cover the closed corridor from $`y=67/200`$ to $`89/250`$
+with $`f\in[0,11/2000]`$ and the same $`q,L`$ intervals. The corridor
+has the same directed floor. The replay checks all 729 endpoint and
+interval strata. The new band fills both coarse open cells left by the
+earlier boxes. The global trial remains open.
+
+```sh
+set -o pipefail
+python3 -IBS verify_central_east_lower_f.py | cmp - central-east-lower-f.exact.json
+```
+
+[Verifier](verify_central_east_lower_f.py) ·
+[Exact transcript](central-east-lower-f.exact.json)
+
 ## Lower \(q\) across the full slack range
 
 The same high-\(f\) footprint extends to the closed cell
