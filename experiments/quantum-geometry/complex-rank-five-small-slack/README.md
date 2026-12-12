@@ -8,6 +8,8 @@ F(\epsilon)=\frac15+\kappa_5\epsilon\quad(0\le\epsilon\le 2/875),
 \]
 For every \(\epsilon>0\), \(F(\epsilon)<1/5+(7909/200)\epsilon\).
 
+Haar compression variance sharpens the upper slope to \(\kappa_5<395279/10000=39.5279\). [Improved proof and exact replay](compression-variance.md)
+
 ## Block-positive formulation and the Haar identities
 
 Write \(I=I_{25}\), and use the real Frobenius inner product \(\langle H,K\rangle=\operatorname{Tr}(HK)\) on Hermitians. Write \(H_A=\operatorname{Tr}_B H\) and \(H_B=\operatorname{Tr}_A H\). Define
