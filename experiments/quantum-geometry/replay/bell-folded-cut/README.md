@@ -65,3 +65,5 @@ The four-dimensional obstruction applies to one recorded planar setting and outc
 [Parity-dependent selection and full-cut support](parity-selection.md)
 
 [Weighted Bell calibration and sharp sector floors](weighted-sector-floors.md)
+
+[Six Bell settings and the ambient support gap](observed-floor-gap.md)
