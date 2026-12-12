@@ -109,6 +109,56 @@ Thus the rescaled denominator and its first derivative converge uniformly on com
 
 The exact endpoint threshold is \(\gamma_{\rm crit}(\delta)=1/J_\delta\). As the finite-width gap derivative has a finite positive edge limit, its endpoint atom at equality has residue \(\delta/[x_*k_c C(-h'(0))]+o(\delta)\). The endpoint continuum is locally integrable as in the quadratic-threshold argument above, because the first stencil's density starts as a positive multiple of \((s-\tau_\delta)^{3/2}\) for each fixed width.
 
+## The first correction on the critical coupling line
+
+For the six-order translated construction the edge has the expansion
+\[
+ J_\delta=C h(0)\delta^{-1/2}+J_{\rm fin}+O(\sqrt{\delta}),\qquad
+ J_{\rm fin}
+   =x_* \int_{x_*}^\infty\frac{g_{\rm other}(s)}{s-x_*}\,ds
+      -3w_*x_*^2>0 .
+\]
+Here \(g_{\rm other}=g_{\rm base}+\sum_{i\ne *}w_ix_i^3K_{x_i}\) collects the separated parts of the limiting cut. In particular, the pure leading coupling \(\gamma_\delta=k_c\sqrt{\delta}\) is supercritical at small widths. Its pole is inside the gap at depth of order \(\delta^{3/2}\) below the first threshold.
+
+### Finite edge coefficient
+
+The analytic moment map used to solve for the positive nodes and weights is even in \(\delta\), by reflection of the tent variable. Local uniqueness in the implicit function theorem gives \(x_i(\delta)=x_i+O(\delta^2)\) and \(w_i(\delta)=w_i+O(\delta^2)\). For \(r>\sigma>0\), exact integration with \(s=r/(1-y^2)\) yields
+\[
+ \sigma\int_0^\infty\frac{K_r(s)}{s-\sigma}\,ds
+   =\frac32\left[
+      \frac{\arctan\sqrt{\sigma/(r-\sigma)}}{\sqrt{\sigma(r-\sigma)}}-\frac1r
+     \right].
+\]
+For the first stencil put \(\sigma=\tau_\delta=x_*(\delta)-\delta\) and \(r=\tau_\delta+\delta y\), with \(0<y\le2\). The bracket is
+\[
+ \frac{\pi}{2\sqrt{\tau_\delta\delta y}}-\frac1{\tau_\delta}-\frac1r+O(\delta),
+\]
+uniformly in \(y\), by expanding the arctangent of the reciprocal argument. It is integrated against \(D_*(\delta)\delta^2\min(y,2-y)\,dy\). The leading integral reproduces \(C h(0)\delta^{-1/2}\) with an error \(O(\sqrt\delta)\) from \(\tau_\delta-x_*=O(\delta)\). The two inverse terms give \(-3w_*x_*^2+O(\delta)\), since the tent has area one. For the other stencils their centers stay a positive distance from \(\sigma\). The displayed transform and its first derivatives in \(r,\sigma\) are bounded there on the required compact sets. Averaging over the tent gives their limiting values with an error \(O(\delta)\). The same error bound holds for the base spectrum supported above one.
+
+To check the sign, \(7/10<x_*<71/100\) by the node bounds, and \(w_*\le v_1<37/1000\) by the zeroth moment. The largest center \(x_{\rm far}\) exceeds \(20\), with weight \(w_{\rm far}>1/100\). This weight bound follows from the degree-two Lagrange interpolation formula at the smallest inverse node \(z_{\rm far}\). With the other nodes denoted \(z',z''\), it gives
+\[
+ w_{\rm far}=\frac{v_3-(z'+z'')v_2+z'z''v_1}
+                    {(z'-z_{\rm far})(z''-z_{\rm far})}.
+\]
+The bound follows by enclosing the numerator and denominator separately using the rational node intervals. The kernel obeys \(\int K_r(s)/s\,ds=1/r^2\). The far stencil alone contributes more than \(x_*w_{\rm far}x_{\rm far}>0.14\) to the positive integral in \(J_{\rm fin}\), while \(3w_*x_*^2<3(0.037)(0.71)^2<0.056\). This gives strict positivity without using a numerical pole calculation.
+
+### Pole depth and residue under the first detuning
+
+Inverting the edge integral gives
+\[
+ \gamma_{\rm crit}(\delta)
+  =k_c\sqrt{\delta} - k_c^2 J_{\rm fin}\delta+O(\delta^{3/2}).
+\]
+If \(\gamma_\delta=k_c\sqrt{\delta}+\ell\delta+o(\delta)\), set \(\ell_c=-k_c^2 J_{\rm fin}\). For \(\ell<\ell_c\) there is no gap pole at sufficiently small width. For \(\ell>\ell_c\) the gap pole satisfies
+\[
+ \frac{\tau_\delta-\sigma_\delta}{\delta^{3/2}}
+    \longrightarrow
+      \frac{k_c J_{\rm fin}+\ell/k_c}{k_c C[-h'(0)]}>0,\qquad
+ \frac{\operatorname{Res} A_\delta}{\delta}
+    \longrightarrow \frac1{x_*k_c C[-h'(0)]}.
+\]
+Indeed \(Q_\delta(-\tau_\delta)=-\sqrt\delta(k_c J_{\rm fin}+\ell/k_c)+o(\sqrt\delta)\), and its derivative in the rescaled depth \(b\) converges uniformly near zero to a function with value \(k_c C[-h'(0)]>0\). The mean-value theorem then gives the depth. The same derivative limit gives the residue. At \(\ell=\ell_c\), the higher terms in the margin determine the pole. At the exact \(\gamma_{\rm crit}(\delta)\) the pole is at the edge.
+
 ## Replay
 
 Run the script from this directory.
@@ -117,4 +167,4 @@ Run the script from this directory.
 
 The script checks the three closed-form integrals using independent quadrature, finds the open-gap pole and its positive residue, and verifies the critical endpoint weight and the leading cut coefficient.
 
-The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization. In the joint scaling it compares the scaled pole depth and residue of the leading stencil with the limiting formulas. It uses the limiting center and weight to verify these leading terms.
+The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization. In the joint scaling it compares the scaled pole depth and residue of the leading stencil with the limiting formulas. It uses the limiting centers and weights to verify the leading terms and checks the finite edge coefficient and the rescaled critical depth at two widths.

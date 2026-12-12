@@ -1,5 +1,6 @@
 """Check the scalar gap, endpoint mass, and cut in the paired subtraction model."""
 
+from fractions import Fraction
 from math import atan, isclose, log, pi, sqrt
 
 
@@ -159,6 +160,57 @@ def thin_stencil_replay():
             return q * total / (1 - sigma*q)
 
         return quadrature(integrand, 4096, (0., 1/3, 0.5, 1.))
+
+    mass, first_moment, second_moment = (Fraction(407, 11025), Fraction(347, 19200),
+                                         Fraction(346579, 25553880))
+    left_node = Fraction(48, 1000)
+    middle_lower, middle_upper = Fraction(775, 1000), Fraction(776, 1000)
+    right_lower, right_upper = Fraction(1413, 1000), Fraction(1414, 1000)
+    lower_numerator = (second_moment - (middle_upper + right_upper) * first_moment
+                       + middle_lower * right_lower * mass)
+    upper_denominator = (middle_upper - left_node) * (right_upper - left_node)
+    far_weight_lower = lower_numerator / upper_denominator
+    assert far_weight_lower > Fraction(1, 100)
+    assert Fraction(7, 10) * far_weight_lower * 20 > 3 * mass * Fraction(71, 100)**2
+    separated = base_transform(first)
+    separated += sum(w * center**3 * kernel_transform(center, first, center - first)
+                     for center, w in zip(centers[1:], weights[1:]))
+    finite_edge = first * separated - 3 * weights[0] * first**2
+    assert finite_edge > 0
+
+    def full_rescaled_gap(width, depth, panels):
+        sigma = first - width * (1 + depth)
+        total = base_transform(sigma)
+        for center, pair_weight in zip(centers[1:], weights[1:]):
+            def integrand(u):
+                point = center + width * u
+                return (1 - abs(u)) * kernel_transform(point, sigma, point - sigma)
+
+            total += pair_weight * center**3 * quadrature(integrand, panels, (-1., 0., 1.))
+        return rescaled_edge(width, panels, depth) + sqrt(width) * sigma * total
+
+    critical_coupling = 1 / expected
+    derivative_at_edge = -amplitude * profile_slope(0.)
+    predicted_depth_scale = finite_edge / derivative_at_edge
+    ratio_errors = []
+    for width in (1e-13, 1e-15):
+        fine_edge = full_rescaled_gap(width, 0., 512)
+        limit_correction = (fine_edge - expected) / sqrt(width)
+        assert abs(limit_correction / finite_edge - 1) < 1e-3
+        assert critical_coupling * fine_edge > 1
+        left, right = 0., 2 * predicted_depth_scale * sqrt(width)
+        assert critical_coupling * full_rescaled_gap(width, right, 512) < 1
+        for _ in range(28):
+            middle = (left + right) / 2
+            if critical_coupling * full_rescaled_gap(width, middle, 512) > 1:
+                left = middle
+            else:
+                right = middle
+        scaled_depth = (left + right) / (2 * sqrt(width))
+        ratio_errors.append(abs(scaled_depth / predicted_depth_scale - 1))
+        print(f"Critical coupling at width {width:g}, depth per width^(3/2) "
+              f"{scaled_depth:.8f}/{predicted_depth_scale:.8f}")
+    assert ratio_errors[-1] < 0.02 and ratio_errors[-1] < ratio_errors[0]
 
     def pole_equation(sigma):
         transform = base_transform(sigma)
