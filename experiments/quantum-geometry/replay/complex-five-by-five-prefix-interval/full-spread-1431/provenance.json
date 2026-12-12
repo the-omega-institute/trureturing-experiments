@@ -1,0 +1,142 @@
+{
+  "files": {
+    "../full-spread-1432/replay_1432.py": {
+      "bundle_sha256": "268980f0458cf66cee7c1cc1609788c76492a49258a5382a97724a7a6a6bf899",
+      "git_blob": "706a3ac12b2495fa607b71b3fdb42e2300acf14b",
+      "landed_commit": "db7e859079aba8953124ce9240ae2872012d6740",
+      "origin": "experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval/full-spread-1432/replay_1432.py",
+      "pull_request": 3654,
+      "reviewed_head": "a3bd1986298938e05deaef0aa822edf095bd4f67",
+      "source_sha256": "268980f0458cf66cee7c1cc1609788c76492a49258a5382a97724a7a6a6bf899"
+    },
+    "../verify_full_spread.py": {
+      "bundle_sha256": "131811a02dd8b14839973dd8b1d7a6d1d7856f2a9380add61a3482737f611967",
+      "git_blob": "ec288dd3da4d852004add589f7d26d46382af810",
+      "landed_commit": "de5fc50d7ab087623ff666fd3bf08df34169bcd7",
+      "origin": "experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval/verify_full_spread.py",
+      "pull_request": 3652,
+      "reviewed_head": "85533f3dcda327d6e50ea7f42e6eb79cbed45ce8",
+      "source_sha256": "131811a02dd8b14839973dd8b1d7a6d1d7856f2a9380add61a3482737f611967"
+    },
+    "../verify_reference_secant.py": {
+      "bundle_sha256": "dc1e121c94e8c83d7f6c002c2f6e91874725f9ae4c622da652a2c50474bddb19",
+      "git_blob": "f96d90fac8e30274fe06af6cf266a28731a06d66",
+      "landed_commit": "412e115db437e68d3a684419f48dcdec7d1679e2",
+      "origin": "experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval/verify_reference_secant.py",
+      "pull_request": 3653,
+      "reviewed_head": "0dd7d41d1b907420f88927242e93647ac20deb18",
+      "source_sha256": "dc1e121c94e8c83d7f6c002c2f6e91874725f9ae4c622da652a2c50474bddb19"
+    },
+    "README.md": {
+      "bundle_sha256": "ef588513f3c5ecb04bad6e1c3f9965160ebc47aa45dccb774494efc431e62905",
+      "origin": "R358 bundle instructions"
+    },
+    "bridge.exact.json": {
+      "bundle_sha256": "d9706dc71352d9f01031c0e21e7f719d59212f3978ef6f065835eaae278adcf0",
+      "origin": "R357 joined exact proof and replay",
+      "source_sha256": "d9706dc71352d9f01031c0e21e7f719d59212f3978ef6f065835eaae278adcf0"
+    },
+    "east/closure.exact.json": {
+      "bundle_sha256": "3d6595bbb74a247b8d988a3b344afb7497149fbc541a1da5b9b739986cfe1b95",
+      "origin": "R356 east closed-spread comparison",
+      "source_sha256": "3d6595bbb74a247b8d988a3b344afb7497149fbc541a1da5b9b739986cfe1b95"
+    },
+    "east/proof.md": {
+      "bundle_sha256": "a4db9eedf569926f146d5aa6b1706dfe32fd8116f339701dfc17622285329383",
+      "origin": "R356 east closed-spread comparison",
+      "source_sha256": "a4db9eedf569926f146d5aa6b1706dfe32fd8116f339701dfc17622285329383"
+    },
+    "east/replay.py": {
+      "bundle_sha256": "b602023b184d8ed464f002df9122edd623afdb19a1b2d359d07fb95bac42054d",
+      "origin": "R356 east closed-spread comparison",
+      "source_sha256": "ec0676552d02a08bc688c3d8ad2e32b7fee97c7a48a7011c5a4f8590aac3a6d3"
+    },
+    "east/schedule.txt": {
+      "bundle_sha256": "da85607cbbe027807b16ae4bb16761da318cd7b3095ffbe8920b40d0112827d9",
+      "origin": "R356 east closed-spread comparison",
+      "source_sha256": "da85607cbbe027807b16ae4bb16761da318cd7b3095ffbe8920b40d0112827d9"
+    },
+    "low-extension/extension.exact.json": {
+      "bundle_sha256": "9f6617b31ac9111ce3450a7f154f06034818f9e8155ac577c1470eaf9892945f",
+      "origin": "R356 low extension comparison",
+      "source_sha256": "9f6617b31ac9111ce3450a7f154f06034818f9e8155ac577c1470eaf9892945f"
+    },
+    "low-extension/proof.md": {
+      "bundle_sha256": "767581c7a83acaacd6fa4e7d77de8bfc1f32583630654d78910eec273d50de00",
+      "origin": "R356 low extension comparison",
+      "source_sha256": "767581c7a83acaacd6fa4e7d77de8bfc1f32583630654d78910eec273d50de00"
+    },
+    "low-extension/verify.py": {
+      "bundle_sha256": "bd3c15d22595cd0408f145ab4a6d74d2efdde82584dee9ea1f9c21a95025973b",
+      "origin": "R356 low extension comparison",
+      "source_sha256": "87b729b4f347ae65681e32d931ce52a7cd5ba89144e1cdcc36a83fd16d7f9c41"
+    },
+    "low/adapt.py": {
+      "bundle_sha256": "f0ea252e55e9d92b0d949781e4f2dae06818639089a8c84b10144297c77b8fb3",
+      "origin": "R355 lower comparison",
+      "source_sha256": "4dfc61d928a75219087b38d5c9ba22ce2f9e1c98536a0b595b901e46caf0d0d8"
+    },
+    "low/proof.md": {
+      "bundle_sha256": "2e9cc3461d64bc3898c3a3787ebf2b88201ba1d259c320af7b4c131f621ff257",
+      "origin": "R355 lower comparison",
+      "source_sha256": "5aaddfd7e2123bd31b4e0e3c43f4d6cdb79064b2d6dff7aebab9594bed927beb"
+    },
+    "low/r354-trial-1432.exact.json.gz": {
+      "bundle_sha256": "8065e5c440b903609b484efdea33767e16da4fdb6799e96a7c74459295940904",
+      "origin": "R354 archived 14.32 receipt",
+      "source_sha256": "b39014d1ea7a4429e70a4ceb9465e6e7dac03512121d64d6b8f00a6c47373c35"
+    },
+    "low/schedule.txt": {
+      "bundle_sha256": "ed9ef894096c6026cd1ed31a8788265b0768551eefd500a964db5a8a59bf55df",
+      "origin": "R355 lower comparison",
+      "source_sha256": "ed9ef894096c6026cd1ed31a8788265b0768551eefd500a964db5a8a59bf55df"
+    },
+    "low/trial-1431-low.exact.json": {
+      "bundle_sha256": "36cf2bad5d7fa750d44a1c356a7a0ed02749f2bdb4e7b243cf3242d1651cc0c1",
+      "origin": "R355 lower comparison",
+      "source_sha256": "36cf2bad5d7fa750d44a1c356a7a0ed02749f2bdb4e7b243cf3242d1651cc0c1"
+    },
+    "low/verify.py": {
+      "bundle_sha256": "2d015be9ad995642176b4940614937dc298c501a280c34fb9f466bd1cdc24115",
+      "origin": "R355 lower comparison",
+      "source_sha256": "27f76a4e898ab0a1f28b31f08e26a82e732bebc8ef368301dc555d94817002f5"
+    },
+    "proof.md": {
+      "bundle_sha256": "eeb8cf217fda9af24a4e240eb9b5d82109e7f77d71f0de7ad51afa465cc2e4aa",
+      "origin": "R357 joined exact proof and replay",
+      "source_sha256": "dc42c89822f9ec4337ad59b0aaaa2edaaad1e3d6f7b1a38f3ee1bb5e29139347"
+    },
+    "replay_1431.py": {
+      "bundle_sha256": "8e9e0b808fd10f517efa16108048b8379789bb5d3ab359cfdc2fa9b8b00a4444",
+      "origin": "R357 joined exact proof and replay",
+      "source_sha256": "ab8185ffcbd32b715785e51e6c69cfcad1822aaaf1a839bc7c6cedd574bc2583"
+    },
+    "upper/proof.md": {
+      "bundle_sha256": "28241169a9931264e236fcaed384e364fcc4847cc221adba4f7208d13fe592a3",
+      "origin": "R355 upper comparison",
+      "source_sha256": "358d3784a9de1d688a4b23473548a439a89614903031dc38c0141e89fcb21cd1"
+    },
+    "upper/upper-1431.exact.json": {
+      "bundle_sha256": "7745e55222eab3c57ec9c57fde6a46bcbabe9eb8cb46d43cf2bf6ab0e39caeaf",
+      "origin": "R355 upper comparison",
+      "source_sha256": "7745e55222eab3c57ec9c57fde6a46bcbabe9eb8cb46d43cf2bf6ab0e39caeaf"
+    },
+    "upper/verify.py": {
+      "bundle_sha256": "0538ced76c659b4d1003369276316c1891f81a800d887a093f3c90f58599b794",
+      "origin": "R355 upper comparison",
+      "source_sha256": "0538ced76c659b4d1003369276316c1891f81a800d887a093f3c90f58599b794"
+    },
+    "west-proof.md": {
+      "bundle_sha256": "8cf3bd6408fd4da4c44fc9e9610ed1759d509c0d97ac6b3e2657e049d9ab939a",
+      "origin": "R356 marked cubic and fourth-order comparison",
+      "source_sha256": "a2b6c166e5c75920fc394f0821a9fd1254da5ebdc160e470474d1a2915e2321e"
+    },
+    "west.py": {
+      "bundle_sha256": "63975d94c71d16fe45a89296e1a0617c537bf70a7b30f82af05a8656a67c5547",
+      "origin": "R356 marked cubic and fourth-order comparison",
+      "source_sha256": "e77d491d343b8c929539c141e5bb40507b03931b67dfbb54b7ab7506e1c84b8a"
+    }
+  },
+  "repository": "https://github.com/the-omega-institute/trureturing-experiments",
+  "repository_directory": "experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval"
+}

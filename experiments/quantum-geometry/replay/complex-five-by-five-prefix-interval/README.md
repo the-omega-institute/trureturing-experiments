@@ -143,3 +143,7 @@ $`12\le M_{\mathbb C}<14.329`$.
 The four closed spread bands at the lower trial give
 $`12\le M_{\mathbb C}<14.32`$.
 [Proof and exact replay](full-spread-1432/README.md)
+
+Six closed bands of one fixed least-spread pencil give the stronger bound
+$`12\le M_{\mathbb C}<14.31`$.
+[Proof and exact replay](full-spread-1431/README.md)
