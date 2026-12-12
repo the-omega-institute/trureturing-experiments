@@ -75,6 +75,17 @@ def verify(replay_path):
     print(f"Optimal p {p}; guaranteed phase mean {height}; positive excess {height-ceiling}")
     print(f"Squared discriminant margin {(rho-ceiling)**2-ceiling*(ceiling-f0)}")
 
+    deficit = rho / (6-trace0+rho)
+    check(deficit == Q(5400, 74573), "two-sided top-three deficit")
+    check(rho + 4 - trace0 == 2-mark < 2, "saturated compression contradicts equality")
+    bottom_cap = deficit/2
+    check(bottom_cap == Q(2700, 74573) and 2*bottom_cap == deficit,
+          "bottom-pair threshold when the coupled trace is at least three")
+    check(1-5*maximum_a-mark == Q(1213, 20000) > 0,
+          "marked rank exceeds three within the inherited parameters")
+    print(f"Strict top-three deficit {deficit}; bottom-pair cap {bottom_cap} at trace at least 3")
+
+
 
 if __name__ == "__main__":
     verify(Path(__file__).with_name("replay.py"))
