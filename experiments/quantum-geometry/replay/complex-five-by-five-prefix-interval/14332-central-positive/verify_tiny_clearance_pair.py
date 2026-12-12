@@ -22,6 +22,7 @@ REMAINING_SLACK_SHA256 = "3e96b22c6be9fadac0e335a4a9431e79e329797f42cb88e2c4cb70
 LOWER_Q_SEAM_SHA256 = "7cbc50eb3fabb367b09a363b7e03cedc97110d46c7f02c9711b53110347780e6"
 LOWER_Q_SEAM_Y_EXTENSION_SHA256 = "c360ed3a6e2cae1d8730c8feae565c42199f8c450798cf8aac78984a70a0d4e4"
 BELOW_LOWER_Q_SEAM_SHA256 = "d68057680c198030d289255f6b9ceae7d604d1393ccc1aa3445b78141a602bea"
+Q350_EXTENSION_SHA256 = "d7f569c55d515ec0de344c7ec7c467c293d3933d0094192dcc7e1e5d91efea49"
 
 
 def read_box(axes):
@@ -394,8 +395,84 @@ def q350_extension_report(central, previous):
     )
 
 
+def upper_y_slack_report(central, previous):
+    prior_name = "q350-extension.exact.json"
+    prior = read_pinned_fixture(central, prior_name, Q350_EXTENSION_SHA256)
+    hull = read_box(prior["joined_hull"])
+    prior_union = tuple(map(read_box, prior["joined_union"]))
+    right, clearance = prior_union[:2]
+    tiny = read_box(prior["joined_rectangle"])
+    y, f, q, tiny_slack = tiny
+    assert q == hull[2]
+    split_q = read_box(prior["panel"]["panel"])[2][1]
+    band = tiny_slack[1], clearance[3][0]
+    extension = y, f, (q[0], right[2][0]), band
+    panels = tuple((y, f, q_band, band) for q_band in pairwise((q[0], split_q, right[2][0])))
+
+    contains = central["contains"]
+    partition = previous["verify_cover"](contains, extension, panels, (extension,))
+    intersect = central["intersection"]
+    faces = dict(tiny=intersect(extension, tiny), clearance=intersect(extension, clearance),
+                 right=intersect(extension, right), internal=intersect(*panels))
+    assert faces == dict(tiny=(*extension[:3], (band[0],) * 2),
+                         clearance=(*extension[:3], (band[1],) * 2),
+                         right=(y, f, (right[2][0],) * 2, band),
+                         internal=(y, f, (split_q,) * 2, band))
+
+    rectangle = y, f, q, hull[3]
+    joined_union = right, clearance, rectangle
+    residual = (hull[0][0], y[0]), f, extension[2], (hull[3][0], band[1])
+    strata = []
+    for axis in zip(hull, *prior_union, *panels, *joined_union, strict=True):
+        knots = sorted({endpoint for interval in axis for endpoint in interval})
+        assert (knots[0], knots[-1]) == axis[0]
+        strata.append((*knots, *((a + b) / 2 for a, b in pairwise(knots))))
+    geometry = dict(strata=0, old=0, new_only=0, joined=0, residual=0,
+                    in_joined_upper_y_rectangle=0, panel_partition=partition)
+    for point in product(*strata):
+        y_value, _, q_value, slack = point
+        had = any(contains(box, point) for box in prior_union)
+        added = any(contains(panel, point) for panel in panels)
+        joined = any(contains(box, point) for box in joined_union)
+        new_only = added and not had
+        assert (had or added) == joined, point
+        assert new_only == (y[0] <= y_value and q_value < extension[2][1]
+                            and band[0] < slack < band[1]), point
+        assert (not joined) == (y_value < y[0] and q_value < extension[2][1]
+                                and slack < band[1]), point
+        geometry["strata"] += 1
+        geometry["old"] += had
+        geometry["new_only"] += new_only
+        geometry["joined"] += joined
+        geometry["residual"] += not joined
+        geometry["in_joined_upper_y_rectangle"] += contains(rectangle, point)
+    assert geometry["old"] == prior["geometry"]["full_union"]["covered_strata"]
+
+    core, connected, rounding = central["load_sources"]()
+    assert core["GRID"] == prior["root_grid"]
+    minimum = 1
+    rows = []
+    for panel in panels:
+        guards = central["guard_margins"](core, connected, (*panel[:3], hull[3]))
+        row = central["cover"](core, connected, panel, minimum=minimum)
+        rows.append(dict(row, strict_trace_lower=guards["strict_trace_lower"]))
+    floor = min(row["weakest"]["bracket_1e12"][0] for row in rows)
+    assert floor >= minimum
+    return dict(
+        trial=central["TRIAL"], marked_square=central["MARK"], coordinate_order=prior["coordinate_order"],
+        root_grid=core["GRID"], scale=central["SCALE"], prior_fixture_sha256={prior_name: Q350_EXTENSION_SHA256},
+        directed_arithmetic_checks=rounding, guard_slack_interval=hull[3], stopping_floor_numerator=minimum,
+        extension=extension, panels=rows, extension_floor_numerator=floor,
+        positive_ordered_leaves=sum(row["positive_leaves"] for row in rows),
+        maximum_depth=max(row["max_depth"] for row in rows), shared_faces=faces,
+        joined_rectangle=rectangle, joined_hull=hull, joined_union=joined_union,
+        joined_floor_numerator=min(floor, prior["joined_floor_numerator"]), geometry=geometry,
+        residual=dict(box=residual, open_upper_axes=("y", "q", "L")),
+    )
+
+
 def main(*, remaining_slack=False, lower_q_seam=False, lower_q_seam_y_extension=False,
-         below_lower_q_seam=False, extend_to_q350=False):
+         below_lower_q_seam=False, extend_to_q350=False, upper_y_slack=False):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
 
@@ -406,6 +483,9 @@ def main(*, remaining_slack=False, lower_q_seam=False, lower_q_seam_y_extension=
         assert sha256((HERE / name).read_bytes()).hexdigest() == digest, name
     central = run_path(str(HERE / "verify.py"))
     encode = central["encode"]
+    if upper_y_slack:
+        print(encode(upper_y_slack_report(central, previous), indent=2))
+        return
     if extend_to_q350:
         print(encode(q350_extension_report(central, previous), indent=2))
         return
@@ -520,7 +600,9 @@ if __name__ == "__main__":
                        help="extend the small-slack region below q = 0.368")
     modes.add_argument("--extend-to-q350", action="store_true",
                        help="extend the small-slack region down to q = 0.350")
+    modes.add_argument("--upper-y-slack", action="store_true",
+                       help="close the remaining small slack in the upper-y band")
     args = parser.parse_args()
     main(remaining_slack=args.remaining_slack, lower_q_seam=args.lower_q_seam,
          lower_q_seam_y_extension=args.lower_q_seam_y_extension, below_lower_q_seam=args.below_lower_q_seam,
-         extend_to_q350=args.extend_to_q350)
+         extend_to_q350=args.extend_to_q350, upper_y_slack=args.upper_y_slack)

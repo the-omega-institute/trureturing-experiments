@@ -364,3 +364,37 @@ python3 -IBS verify_tiny_clearance_pair.py --extend-to-q350 | cmp - q350-extensi
 ~~~
 
 [Exact transcript](q350-extension.exact.json)
+
+## Close the upper-y small-slack gap
+
+At trial $`3583/250`$ and marked square $`5427/20000`$, both closed panels use
+$`y\in[339/1000,273/800]`$, $`f\in[27/5000,11/2000]`$, and
+$`L\in[1/8000,1/1000]`$.
+
+| $`q`$ | Positive ordered-deficit leaves | Directed lower bound on $`10^{12}\mathcal E`$ |
+| --- | ---: | ---: |
+| $`[7/20,9/25]`$ | 1,977 | 23,764 |
+| $`[9/25,37/100]`$ | 1,099 | 11,756 |
+
+The inherited Central cover has maximum depth 18 on these panels. Transposition
+covers both deficit orders, including equality, zero, and saturation.
+The strict trace lower bound is $`2993/40000`$.
+[Floor derivation](#the-three-contributions)
+
+The panels meet at $`q=9/25`$. The preceding union supplies the faces at
+$`L=1/8000`$, $`L=1/1000`$, and $`q=37/100`$. The joined upper-y rectangle
+covers $`q\in[7/20,11/25]`$ and $`L\in[0,47/4000]`$ over the same $`y,f`$
+intervals with a uniform directed floor of $`2456/10^{12}`$. Inside the
+preceding hull the remaining region has $`y\in[67/200,339/1000)`$,
+$`q\in[7/20,37/100)`$, and $`L\in[0,1/1000)`$ across the full $`f`$ band.
+The global trial remains open. [Landed q350 transcript](q350-extension.exact.json)
+
+The replay pins the q350 transcript and checks the panel partition, the
+shared faces, and the joined coverage on all coordinate strata.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --upper-y-slack | cmp - upper-y-slack.exact.json
+~~~
+
+[Exact transcript](upper-y-slack.exact.json)
