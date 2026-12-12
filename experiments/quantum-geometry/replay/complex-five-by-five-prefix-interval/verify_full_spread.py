@@ -95,6 +95,7 @@ def phase_with_ratio(rho, D, n):
         pmin = root_floor(1-xh)
         beta_min = root_floor(2-xh+2*pmin)
         intervals = [(tl, th, 0)]
+        t_faces = []
         while intervals:
             lo, hi, depth = intervals.pop()
             distance = max(Q(0), lo-xh/(n-2), xl/(n-2)-hi)
@@ -117,10 +118,15 @@ def phase_with_ratio(rho, D, n):
                         )
             if worst < 0:
                 ceiling, tiles = max(ceiling, worst), tiles+1
+                t_faces.append((lo, hi))
             elif depth == 8:
                 return None
             else:
                 intervals.extend((a, b, depth+1) for a, b in split(lo, hi))
+        if tl == th:
+            assert t_faces == [(tl, th)]
+        else:
+            closed_partition(sorted(t_faces), tl, th)
     closed_partition(x_faces, Q(0), D)
     return ceiling, tiles
 
