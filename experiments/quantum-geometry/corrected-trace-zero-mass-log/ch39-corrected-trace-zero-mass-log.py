@@ -20,14 +20,14 @@ def mixed_operator_terms():
 
 
 def differentiated_compression(y_power):
-    """Apply the mixed operator to (z-w)^y_power (1+(z+w)/2)^(-2-y_power)."""
+    """Apply the mixed operator to (z-w)^y_power (1+(z+w)/2)^(-6-y_power)."""
     result = Fraction(0)
     for a, b, weight in mixed_operator_terms():
         degree = a + b - y_power
         if degree < 0:
             continue
         # Extract z^a w^b from the two binomial factors.
-        symmetric = Fraction((-1)**degree * comb(y_power + degree + 1, degree), 2**degree)
+        symmetric = Fraction((-1)**degree * comb(y_power + degree + 5, degree), 2**degree)
         for j in range(y_power + 1):
             if 0 <= a - j <= degree:
                 antisymmetric = (-1)**(y_power - j) * comb(y_power, j)
@@ -82,16 +82,23 @@ def main():
     assert heat == [Fraction(1, 30), Fraction(-109, 2520), Fraction(403, 25200)]
     heat_constant, heat_slope, _ = heat
 
+    scale = 3
+    a = scale**2
+    f = f_constant * scale**2
+    g = g_constant * scale**2
+    scaled_heat = Fraction(1, 10 * a**3) - (48 * g + 4 * f) / a**4 + 96 * f**2 / a**5
+    assert scaled_heat == heat_constant / scale**6
+
     # Compression is 1/4 d_x^2 - d_r^2 - h d_x + h^2 at the center.
-    mass_factor = (Fraction(6, 4) + 2 + 1) * heat_constant - 2 * heat_slope
+    mass_factor = (Fraction(42, 4) + 6 + 1) * heat_constant - 2 * heat_slope
     curvature_factor = -2 * (Fraction(42, 6) + 6 + 1)
     cut_strength = Fraction(407, 33075)
     cut_midpoint = Fraction(212669, 11576250)
     inverse_moment = Fraction(361, 1875) + 6 * (cut_strength - cut_midpoint)
-    assert mass_factor == Fraction(149, 630)
+    assert mass_factor == Fraction(211, 315)
     assert curvature_factor == -28
     assert inverse_moment == Fraction(482, 3087)
-    assert mass_factor * inverse_moment == Fraction(35909, 972405)
+    assert mass_factor * inverse_moment == Fraction(101702, 972405)
 
     # Apply (-d^2 + d - 1) in both z and w to the leading profiles.
     bridge_mixed = sum(
@@ -106,9 +113,9 @@ def main():
         for a, b, weight in mixed_operator_terms()
     )
     tuned_mixed = bridge_mixed - 2 * curvature_mixed * mass_factor / (-curvature_factor)
-    assert bridge_mixed == Fraction(13913, 6300)
+    assert bridge_mixed == Fraction(22817, 1575)
     assert curvature_mixed == Fraction(994, 5)
-    assert tuned_mixed == Fraction(-23, 20)
+    assert tuned_mixed == Fraction(2612, 525)
 
     print(f"Fourth bridge heat coefficients: {heat_constant}, {heat_slope}")
     print(f"Diagonal coefficients: {mass_factor} * I, {curvature_factor} * beta * J")

@@ -1,6 +1,6 @@
 # The null trace diagonal when the mass-log moment vanishes
 
-Use a finite repaired scalar list, its single-mass cubic correction, and the exact smooth late radiation branch at sufficiently small fixed positive backreaction. There are such lists with vanishing signed mass-log moment for which the unrestricted trace covariance is still negative on compact spacetime tests in arbitrarily short late proper-time windows. The next diagonal coefficient of the compressed null kernel gives one such family. At the value where that coefficient is also tuned to zero, a mixed derivative still gives a negative direction on a mean-zero envelope. [Null limit](../corrected-trace-null-limit/README.md) · [Diagonal at nonzero mass-log moment](../corrected-trace-null-sign/README.md) · [Finite null expansion](https://github.com/the-omega-institute/trureturing-experiments/pull/3636)
+Use a finite repaired scalar list, its single-mass cubic correction, and the exact smooth late radiation branch at sufficiently small fixed positive backreaction. There are such lists with vanishing signed mass-log moment for which the unrestricted trace covariance is still negative on compact spacetime tests in arbitrarily short late proper-time windows. The next diagonal coefficient of the compressed null kernel gives one such family. At the value where the leading diagonal coefficient is tuned to zero, the leading mixed derivative is positive. [Null limit](../corrected-trace-null-limit/README.md) · [Diagonal at nonzero mass-log moment](../corrected-trace-null-sign/README.md) · [Finite null expansion](https://github.com/the-omega-institute/trureturing-experiments/pull/3636)
 
 ## The coefficient at zero mass-log moment
 
@@ -10,7 +10,7 @@ Use stretched time centered at conformal time \(T\) and normalized scale \(b(0)=
 \]
 The compressed null kernel \(K=(-\partial_t+H(t))(-\partial_s+H(s))L\), where \(L\) is normalized as in the null-limit experiment, obeys
 \[
- K(0,0)=h^6\left(\frac{149}{630}\,I-28\beta J\right)+O(h^7).
+ K(0,0)=h^6\left(\frac{211}{315}\,I-28\beta J\right)+O(h^7).
  \tag{1}
 \]
 The positive anomaly coefficient is \(\beta\). The scale factor has the smooth late symbol of the coupled branch. Within one stretched window, the reference scale \(a(T)\) is fixed. The derivative estimates give \(X(0)/h^4=-2\beta+O(h^2)\), \(X'(0)=-6h X(0)+O(h^7)\), and \(X''(0)=42h^2 X(0)+O(h^8)\). In particular \(X(\tau)=a''(t)/(a(T)^2a(t))\), with conformal derivatives in the numerator on the right, varies to leading order as \(t^{-6}\) inside a window. These estimates follow by differentiating \(a(t)=At-\beta/(6At^3)+O(t^{-7})\) and using \(d/d\tau=a(T)^{-1}d/dt\). [Coupled late expansion](../massive-friedmann-hadamard/README.md)
@@ -56,7 +56,7 @@ Let \(x=(t+s)/2,\ r=t-s,\ B_0=1+hx,\ \ell=hr\), so \(B=B_0+\ell(v-1/2)\). Direct
  A=B_0^2+\ell^2/12,\quad F=B_0^2/12+\ell^2/720,\quad
  G=B_0^2/120+\ell^2/30240.
 \]
-The bracket expands as \(1/(30B_0^2)-109\ell^2/(2520B_0^4)+O(\ell^4)\). With \(\partial_t\partial_s=\partial_x^2/4-\partial_r^2\) and \(\partial_t+\partial_s=\partial_x\), compression at \(x=r=0\) gives \(h^6[3/20+109/1260]/M\). Summing over the signed weights gives \(149 I h^6/630\).
+The bracket expands as \(1/(30B_0^6)-109\ell^2/(2520B_0^8)+O(\ell^4)\). With \(\partial_t\partial_s=\partial_x^2/4-\partial_r^2\) and \(\partial_t+\partial_s=\partial_x\), compression at \(x=r=0\) gives \(h^6[7/12+109/1260]/M\). Summing over the signed weights gives \(211 I h^6/315\).
 
 ## Transfer to the exact kernel
 
@@ -78,9 +78,9 @@ Now vary the extra far midpoint-\(1/4\) stencil continuously from zero strength 
 \]
 This follows by adding the inverse squared mass moment of the base and the stencil moments \(6(1-v_i)M_i\). The cubic correction at a single mass changes neither \(I\) nor \(A_{\log}\).
 
-Before that correction the paired list has \(\sum_i c_i\alpha_i^3=-3\sum_j D_j^3/128<0\). The correction thus has fixed positive cubic total \(\gamma_{\rm c}\). Varying its chosen mass \(m_{\rm c}>0\) shifts \(J\) by \(\gamma_{\rm c}\log m_{\rm c}\), which ranges over the real line. Choose one finite mass giving \(149 I/630-28\beta J<0\). This changes neither flat cut or repaired coefficient and leaves the other moment constraints in force. The exact branch is taken for this fixed list. Equation (1) gives a negative diagonal at sufficiently late times. A nonnegative bump in a sufficiently small window then gives a negative null form. The high-momentum limit and the compact spatial approximation of the preceding diagonal result give real compact spacetime tests with negative variance on arbitrarily short late windows.
+Before that correction the paired list has \(\sum_i c_i\alpha_i^3=-3\sum_j D_j^3/128<0\). The correction thus has fixed positive cubic total \(\gamma_{\rm c}\). Varying its chosen mass \(m_{\rm c}>0\) shifts \(J\) by \(\gamma_{\rm c}\log m_{\rm c}\), which ranges over the real line. Choose one finite mass giving \(211 I/315-28\beta J<0\). This changes neither flat cut or repaired coefficient and leaves the other moment constraints in force. The exact branch is taken for this fixed list. Equation (1) gives a negative diagonal at sufficiently late times. A nonnegative bump in a sufficiently small window then gives a negative null form. The high-momentum limit and the compact spatial approximation of the preceding diagonal result give real compact spacetime tests with negative variance on arbitrarily short late windows.
 
-## A mean-zero witness at the second tuning
+## Mixed derivative at the diagonal tuning
 
 The same finite-jet expansion determines \(\partial_t\partial_sK\) when the diagonal coefficient in (1) vanishes. Count one power of \(h\) for each endpoint derivative of the explicitly regrouped heat terms. The signed two-bridge term is \(O(h^6)\) and the six- and eight-bridge terms start at \(O(h^6)\). Each therefore first contributes at order \(h^{10}\) after the two compression operators and two derivatives. The four-bridge mass term starts at \(h^4\). Replacing \(b\) by \(b_\ell\) costs two powers of \(h\) in its jets. The deterministic term after cancellation of \(A_{\log}\) is \(J\overline X+O(h^8)\) with its \(d\)-th derivative error \(O(h^{8+d})\). The differentiated scale-factor symbol gives
 \[
@@ -92,17 +92,17 @@ For the exact error, take the slow polynomial expansion through degree eight and
 
 Write \(z=ht\), \(w=hs\), \(x=(z+w)/2\), \(y=z-w\), and put \(P_z=-\partial_z^2+\partial_z-1\) at \(z=0\), with the analogous \(P_w\). This is \(h^{-2}\partial_t(-\partial_t+H(t))\) to leading order at the center. The fourth-order bridge bracket through degree four in \(y\) is
 \[
- \frac{1}{30(1+x)^2}-\frac{109y^2}{2520(1+x)^4}
-                         +\frac{403y^4}{25200(1+x)^6}.
+ \frac{1}{30(1+x)^6}-\frac{109y^2}{2520(1+x)^8}
+                         +\frac{403y^4}{25200(1+x)^{10}}.
 \]
-On these three basis functions without their numerical prefactors, \(P_zP_w\) gives \(21,-26,24\), respectively. Their weighted sum is \(13913/6300\). On the curvature profile \(\int_0^1(1+w+v(z-w))^{-6}dv\), the same operators give \(994/5\). In fact its \(a,b\) derivative at the center is \((-1)^{a+b}(6)_{a+b}a!b!/(a+b+1)!\), where \((6)_j\) denotes the rising factorial. It follows that
+On these three basis functions without their numerical prefactors, \(P_zP_w\) gives \(623/2,-86,24\), respectively. Their weighted sum is \(22817/1575\). On the curvature profile \(\int_0^1(1+w+v(z-w))^{-6}dv\), the same operators give \(994/5\). In fact its \(a,b\) derivative at the center is \((-1)^{a+b}(6)_{a+b}a!b!/(a+b+1)!\), where \((6)_j\) denotes the rising factorial. It follows that
 \[
  \partial_t\partial_s K(t,s)
-  = h^8\left[\frac{13913}{6300}I-\frac{1988}{5}\beta J\right]+O(h^9).
+  = h^8\left[\frac{22817}{1575}I-\frac{1988}{5}\beta J\right]+O(h^9).
 \]
 The estimate is uniform on each fixed compact stretched square. The leading profiles have bounded derivatives near \(z=w=0\), so their values at center differ from the values on the square by \(O(h)\).
 
-For a list with \(28\beta J=(149/630)I\), this leading coefficient is \(-23I/20\), with \(I=482/3087>0\) in the repaired family. The freedom in \(m_{\rm c}\) also realizes this tuning. Take a nonzero smooth nonnegative bump \(\psi\) supported in the window and choose the envelope \(f=\psi'\). Two integrations by parts give \(-23 I h^8(\int\psi)^2/20+O(h^9)<0\). The compact high-momentum construction transfers this strict sign to the trace covariance. These two witnesses cover the negative and zero values of the diagonal coefficient in (1). A positive diagonal coefficient with positive tested mixed derivative needs another test.
+For a list with \(28\beta J=(211/315)I\), this leading mixed coefficient is positive and equals \(2612 I/525\), with \(I=482/3087>0\) in the repaired family. The freedom in \(m_{\rm c}\) also realizes this tuning. In particular the fixed envelope \(f=\psi'\) with nonzero \(\int\psi\) tests a positive leading value at this tuning. The exact sign for other envelopes requires higher endpoint information. [Higher-jet calculation](https://github.com/the-omega-institute/trureturing-experiments/pull/3643)
 
 ## Replay
 
