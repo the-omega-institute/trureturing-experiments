@@ -1,0 +1,3 @@
+Physical graph branch, separable duals, secant, and rational state verified.
+All 24 group elements and four symbolic seed averages verified exactly.
+Oblique separable sum and matching partial-transpose compression verified.
