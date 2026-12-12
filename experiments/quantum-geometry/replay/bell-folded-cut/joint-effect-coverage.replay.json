@@ -1,0 +1,38 @@
+{
+  "AB_masses_with_psi_plus": {
+    "miss": "289/2600",
+    "click": "361/2600"
+  },
+  "admitted_pair_and_control_ranks": {
+    "target": 4,
+    "complement": 12
+  },
+  "wrong_weights_per_selected_state": {
+    "ideal_with_balanced_tests": [
+      "0",
+      "0"
+    ],
+    "omitted_joint_ray_with_incomplete_tests": [
+      "0",
+      "0"
+    ],
+    "omitted_joint_ray_with_balanced_tests": [
+      "1/4",
+      "0"
+    ],
+    "rotated_projector_with_balanced_tests": [
+      "4/25",
+      "4/75"
+    ]
+  },
+  "balanced_test_eigenvalue_floors": [
+    "1/4",
+    "1/12"
+  ],
+  "rotated_projector_operator_distance": "4/5",
+  "production_AB_positive_click_on_omitted_ray": {
+    "ideal": "361/2600",
+    "missing_ray_effect": "0"
+  },
+  "balanced_plus_miss_with_psi_plus_and_AB_click": "361/10400"
+}
