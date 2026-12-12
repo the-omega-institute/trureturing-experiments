@@ -2,7 +2,13 @@
 
 Experimental programs, datasets, numerical certificates and research reports for [trureturing](https://github.com/the-omega-institute/trureturing).
 
-The original paths are preserved under `docs/reports/` and `experiments/`. Run commands from this repository root; experiment-specific requirements and instructions accompany their programs. Lean proofs and their formal evidence belong to the main repository.
+The original report and experiment paths are preserved under `docs/reports/` and `experiments/`. Run commands from this repository root; experiment-specific requirements and instructions accompany their programs. Lean proofs and their formal evidence belong to the main repository.
+
+The GPU5040, prime-slab and xi quantization programs retain their original paths under `tools/scripts/agent/`.
+
+- [GPU5040 search and trial history](tools/scripts/agent/gpu5040/README.md)
+- [Prime-slab CPU instructions](tools/scripts/agent/prime_slabs/CPU.md) and [search program](tools/scripts/agent/prime_slab_search.py)
+- [Xi quantization program](tools/scripts/agent/xi_quantization.py) and [author tests](tools/scripts/agent/test_xi_quantization.py)
 
 Third-party licenses and notices accompany the relevant material.
 
