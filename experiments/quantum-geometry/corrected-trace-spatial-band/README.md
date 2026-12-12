@@ -66,3 +66,7 @@ Nazarov's time-frequency inequality supplies the uniform bound \(c_0e^{-C_B\ell}
 ## Replay
 
 The companion checks the centered pair expansion, including its angular imaginary term, for an independently evaluated trial frequency and three fixed nonzero external momenta. It verifies the required signed moments using rational arithmetic. The exact positive bound uses the estimates above.
+
+The prescribed flat matching fiber has a finite carrier threshold for
+a two-polarization correction on a bounded Dirichlet energy class.
+[Flat model and exact endpoint fixture](../flat-scalar-matching-fiber/README.md)
