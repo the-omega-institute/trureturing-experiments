@@ -1,0 +1,230 @@
+{
+  "covers": [
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "1/100",
+          "2/25"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "3/10",
+          "167/500"
+        ]
+      },
+      "cover_sha256": "2f0c02d133bbe90f240bdf0f4007a95bccff23ec30ef0f0465729e6dd66dddca",
+      "excess_leaves": 43,
+      "leaf_volume_y_f_z": {
+        "excess": "5593/100000000",
+        "ordering": "0"
+      },
+      "max_depth": 9,
+      "name": "south_low_f",
+      "ordering_leaves": 0,
+      "strict_excess_floor": "1/2000"
+    },
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "2/25",
+          "173/1250"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "3/10",
+          "167/500"
+        ]
+      },
+      "cover_sha256": "4d42b9afc010d0629f2ed9c3428cae961e548a5768f6f5f94997d3c952b061cd",
+      "excess_leaves": 2,
+      "leaf_volume_y_f_z": {
+        "excess": "58327/1250000000",
+        "ordering": "0"
+      },
+      "max_depth": 1,
+      "name": "south_upper_f",
+      "ordering_leaves": 0,
+      "strict_excess_floor": "1/500"
+    },
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "1/100",
+          "2/25"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "167/500",
+          "4107/10000"
+        ]
+      },
+      "cover_sha256": "4c2c5b019b2c760ada903b5e1c9fc4a5ef068f70338a047544f52cbf749e0840",
+      "excess_leaves": 1478,
+      "leaf_volume_y_f_z": {
+        "excess": "252343/2000000000",
+        "ordering": "0"
+      },
+      "max_depth": 22,
+      "name": "middle_low_f",
+      "ordering_leaves": 0,
+      "strict_excess_floor": "1/2000"
+    },
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "0",
+          "173/1250"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "4107/10000",
+          "4181/10000"
+        ]
+      },
+      "cover_sha256": "74bb4bb1a4b15e19130cee30d706d61025d09252b6ef2ab183b96a49d6005b24",
+      "excess_leaves": 67,
+      "leaf_volume_y_f_z": {
+        "excess": "300847/12500000000",
+        "ordering": "0"
+      },
+      "max_depth": 15,
+      "name": "north",
+      "ordering_leaves": 0,
+      "strict_excess_floor": "1/1000"
+    },
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "13/100",
+          "173/1250"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "167/500",
+          "4107/10000"
+        ]
+      },
+      "cover_sha256": "d14a042cf3657a5c3f5f70e6d5966fbb39cdcd611e80872795c301a3adba25ee",
+      "excess_leaves": 4,
+      "leaf_volume_y_f_z": {
+        "excess": "757029/100000000000",
+        "ordering": "757029/100000000000"
+      },
+      "max_depth": 4,
+      "name": "upper_f",
+      "ordering_leaves": 1,
+      "strict_excess_floor": "1/500"
+    },
+    {
+      "auxiliary_z_enclosure": [
+        "0",
+        "47/2000"
+      ],
+      "closed_box": {
+        "L": [
+          "0",
+          "47/4000"
+        ],
+        "f": [
+          "2/25",
+          "13/100"
+        ],
+        "q": "0 <= q <= 1-f",
+        "y": [
+          "167/500",
+          "4107/10000"
+        ]
+      },
+      "cover_sha256": "4bcd86ba8776e9e0f7d1c21897c777bee8987d1d1e4dc3e2af44794070102f1d",
+      "excess_leaves": 76,
+      "leaf_volume_y_f_z": {
+        "excess": "36049/400000000",
+        "ordering": "0"
+      },
+      "max_depth": 12,
+      "name": "middle_f",
+      "ordering_leaves": 0,
+      "strict_excess_floor": "1/500"
+    }
+  ],
+  "donor_sha256": "76bad746f6e0080a2969f9443602742b9548571d0c1163ad248667bbc4423379",
+  "marked_square": "5427/20000",
+  "scalar_control": {
+    "Delta": 0,
+    "L": "21/2000",
+    "centered_trace_diagonal_midpoints": [
+      "-281/1000",
+      "43/5000",
+      "43/5000",
+      "1319/10000",
+      "1319/10000"
+    ],
+    "centered_trace_squared_reserve": "5043/50000000",
+    "delta": 0,
+    "each_old_witness_excess": "-8184736571/56616000000",
+    "each_witness_squares": [
+      "1",
+      "1",
+      "7/8",
+      "0",
+      "0"
+    ],
+    "example_q": "1/4",
+    "f": "3/100",
+    "fourth_square": "5427/20000",
+    "marked_squares": [
+      "1",
+      "1",
+      "5681/20000",
+      "5427/20000",
+      "3/100"
+    ],
+    "new_all_q_excess_lower_bound": "2514214654999/238039950000000",
+    "old_marked_excess": "-1188678503/101100000000",
+    "selected_deficit_floor": "5115045300593/40960000000000",
+    "witness_deficit": "1/8",
+    "y": "151/500",
+    "z": "21/1000"
+  },
+  "trial": "3583/250"
+}
