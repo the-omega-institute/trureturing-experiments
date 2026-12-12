@@ -182,6 +182,33 @@ def check_paired_cancellation():
     print("Paired list cancels sixth and eighth orders and retains positive tenth order")
 
 
+def check_positive_stencil_moments():
+    xi = Fraction(47, 200)
+    slopes = tuple(higher_order_coefficient(Fraction(1), j + 2)
+                   - higher_order_coefficient(Fraction(0), j + 2) for j in range(1, 5))
+    assert slopes[-1] == Fraction(46208, 11)
+    assert higher_order_coefficient(Fraction(0), 6) == -Fraction(20178681, 20020)
+    first, second, third, fourth = (
+        -higher_order_coefficient(xi, j + 2) / slope for j, slope in enumerate(slopes, 1))
+    determinant = second * fourth - third**2
+    assert determinant == -Fraction(754370287696589, 602649388573360128000)
+    assert determinant < 0
+
+    first_node = Fraction(1, 4)
+    second_node = (third - first_node * second) / (second - first_node * first)
+    second_weight = (second - first_node * first) / (second_node - first_node)
+    first_weight = first - second_weight
+    assert 0 < first_node < second_node and first_weight > 0 and second_weight > 0
+    nodes = ((first_node, first_weight), (second_node, second_weight))
+    assert tuple(sum(weight * node**j for node, weight in nodes) for j in range(3)) == (
+        first, second, third)
+    residual = sum(weight * node**3 for node, weight in nodes) - fourth
+    fourth_inverse_moment = 1 - Fraction(2, 2**4) + Fraction(1, 3**4)
+    coefficient = 4**4 * fourth_inverse_moment * slopes[-1] * residual
+    assert coefficient == Fraction(22421312230114227005, 8453828530865718)
+    print("Two positive stencils cancel three orders and retain positive twelfth order")
+
+
 def main():
     for xi in (Fraction(0), Fraction(1, 6), Fraction(211, 882), Fraction(1)):
         sixth = mode_energy_coefficient(xi, 3)
@@ -197,6 +224,7 @@ def main():
     assert -Fraction(191, 480) + Fraction(211, 882) * Fraction(176, 105) == Fraction(4559, 1481760)
     print("The gapped matched example has positive inverse mass moments at both orders")
     check_paired_cancellation()
+    check_positive_stencil_moments()
 
 
 if __name__ == "__main__":

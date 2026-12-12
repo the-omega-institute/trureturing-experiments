@@ -116,10 +116,34 @@ Both displayed orders cancel exactly.
 
 The same trial recurrence gives \(C_3(\xi)=56459/3696-(3585/56)\xi\). The radial moment for its zeroth power of \(r\) is \(8/105\), with multiplier \((2\ell+4)/(2\ell+7)\) at each successive power \(\ell\). Use a trial frequency through degree twelve so the exact first-jet error starts at relative degree thirteen and the integrated remainder is \(O(a^{-24})\). The resulting signed proper energy and pressure start at order \(H^{10}\), with positive energy coefficient \(3057766711105/419273293824\) in \(\hbar H^{10}/\pi^2\) units and pressure coefficient \(17/3\) times that value by conservation. This example cancels the first two orders while preserving both flat cuts and the local matching conditions. The first nonzero vacuum term still obstructs exact radiation in this example under the same source assumptions. The calculation leaves open other species lists and their full curved response.
 
+## A moment obstruction for positive superpositions of the paired stencil
+
+Keep the base triple and coupling \(\xi_*=47/200\) above. Allow any finite sum of the same paired stencil at scales \(\lambda_\nu>0\) and with strengths \(D_\nu>0\). Each stencil separately preserves the tensor cut and the four mixed heat moments, and contributes nonnegative scalar cut. In this class the combined out energy coefficient at order \(H^{2j+4}\), in units \(\hbar/\pi^2\), is
+\[
+ 4^j M_j B_j\left(\sum_\nu w_\nu z_\nu^{j-1}-t_j\right),
+ \qquad
+ z_\nu=1/\lambda_\nu,\qquad w_\nu=D_\nu z_\nu/24>0,\qquad
+ t_j=-C_j(\xi_*)/B_j .
+\]
+Here \(M_j>0\) by convexity of \(x\mapsto x^{-j}\). The same WKB recursion at degree twelve gives \(C_4(\xi)=-20178681/20020+(46208/11)\xi\), checked below with rational arithmetic. Using the trial through degree fourteen bounds the remainder after this coefficient by \(O(a^{-28})\). For \(j=1,2,3,4\) the target moments are
+\[
+ (t_1,t_2,t_3,t_4)
+ =\left(\frac{373}{88200},\frac{337}{140800},
+         \frac{17113}{4732200},\frac{2077597}{420492800}\right).
+\]
+
+A positive moment sequence of this form must satisfy \(t_2t_4\ge t_3^2\) by Cauchy–Schwarz applied to \((\sqrt{w_\nu z_\nu})_\nu\) and \((\sqrt{w_\nu z_\nu^3})_\nu\). The exact target instead gives
+\[
+ t_2t_4-t_3^2=-\frac{754370287696589}{602649388573360128000}<0.
+\]
+Consequently this class cannot cancel all four vacuum orders. If it cancels the first three, its predicted fourth moment is at least \(t_3^2/t_2>t_4\). Since \(B_4=46208/11>0\), the remaining \(H^{12}\) coefficient is strictly positive.
+
+Three cancellations are achievable. Put \(z_1=1/4\), \(z_2=(t_3-z_1t_2)/(t_2-z_1t_1)\), \(w_2=(t_2-z_1t_1)/(z_2-z_1)\) and \(w_1=t_1-w_2\). These rational parameters satisfy \(0<z_1<z_2\), \(w_1,w_2>0\), and \(\sum_\nu w_\nu z_\nu^{j-1}=t_j\) for \(1\le j\le3\). At these parameters the surviving energy coefficient equals \(22421312230114227005/8453828530865718\) in units \(\hbar H^{12}/\pi^2\). Thus three is the maximum number of consecutive cancellations starting at sixth order in this positive superposition with fixed base triple and coupling. Other positive scalar cut constructions can produce signed or different curvature moment profiles, so this bound is specific to the stated stencil class.
+
 ## Replay
 
 Run from this directory.
 
     python3 ch39-radiation-out-vacuum.py
 
-The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact cancellation fixture with its remaining tenth-order coefficient.
+The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact fixtures canceling two and three orders. It also verifies the negative moment determinant and the remaining twelfth-order coefficient.
