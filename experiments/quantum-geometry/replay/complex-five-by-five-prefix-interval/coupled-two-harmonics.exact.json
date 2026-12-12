@@ -1,0 +1,37 @@
+{
+  "bracket_gaps": [
+    "87/1625",
+    "487363/34500000"
+  ],
+  "closed_cover_area": "1209/200000",
+  "hyperplane_trace_floor": "16903/6250",
+  "latitude_budget_upper": "256999/1500000",
+  "leaf_counts": {
+    "forward harmonic 15/16": 542,
+    "forward harmonic 47/50": 45,
+    "geometry": 3,
+    "latitude": 247,
+    "reverse harmonic 15/16": 17
+  },
+  "margin_floors_1e12": {
+    "forward harmonic 15/16": 897946,
+    "forward harmonic 47/50": 20659,
+    "geometry": 31250000,
+    "latitude": 506092,
+    "reverse harmonic 15/16": 13703870
+  },
+  "marked_scalar_budget_slack": "2759185620113/310500000000000",
+  "maximum_depth": 20,
+  "middle_gap_margins": [
+    "45689/1500000",
+    "49721/1500000"
+  ],
+  "minimum_margin_floor_1e12": 20659,
+  "rho4_lower": "67/250",
+  "strict_trace_cap": "2953/1000",
+  "total_leaves": 854,
+  "x_bracket": [
+    "29/250",
+    "31/200"
+  ]
+}
