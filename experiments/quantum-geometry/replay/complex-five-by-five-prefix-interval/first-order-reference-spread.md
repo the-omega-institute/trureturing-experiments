@@ -35,3 +35,5 @@ python3 -IBS verify_first_order_reference_spread.py | cmp - first-order-referenc
 ~~~
 
 [Exact replay](first-order-reference-spread.exact.json)
+
+[Packed reference exclusions through spread 7/20](packed-reference-spread.md)
