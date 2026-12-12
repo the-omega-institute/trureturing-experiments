@@ -1,0 +1,42 @@
+{
+  "scope": "Exact comparison of independently sealed all-block quadratic certificates.",
+  "source_sha256": "fb40a1866fe977a32450d1484756d4ecb04d2678ff02de4c16b7e12b112d1b7b",
+  "scientific_files_sha256": {
+    "all_block_quadratic.py": "0acee641530695d25de9342a307cc05403e76aabe34cb474e137d983bd6c6630",
+    "all_block_quadratic.json": "55abb6137bcccd102970fa20cd0a3b76561ed5e0e343d4138792d38982d53664",
+    "review/all_blocks_review.py": "7bfc076d6efe435888cfc8ffc593d3ae047d16bb7f9226aa4cd74dd873fc3715",
+    "review/all_blocks_review.json": "c99c589d7852faa9c5f2cec05d6b74a97fed4b918f83900ee38f98fccc3e5471"
+  },
+  "checks": {
+    "sealed_independent_source_unchanged": 1,
+    "sealed_independent_result_unchanged": 1,
+    "source_hash": 2,
+    "scientific_dependency_hash": 16,
+    "independent_input_isolation": 1,
+    "all_seventeen_original_second_prefix_moments": 17,
+    "all_thirty_four_original_certificate_parameters": 238,
+    "all_thirty_four_second_moment_mismatches": 34,
+    "all_thirty_four_scaled_gains": 34,
+    "all_thirty_four_updated_block_endpoints": 34,
+    "full_source_gains_exact": 1,
+    "incremental_gains_exclude_already_applied_two_children": 1,
+    "complete_infinite_interval_exact": 1,
+    "complete_signed_center_and_radius_exact": 2,
+    "complete_32K_continuation_literal": 1,
+    "independent_arb_output_intersection": 42,
+    "four_original_anchor_readings_overlap": 8,
+    "both_debited_target_signs": 1,
+    "no_new_arithmetic_observation_cutoff_or_log_grid_node": 1,
+    "all_twenty_occurrences": 1,
+    "nineteen_other_heads_literal": 19,
+    "nineteen_other_radii_literal": 19,
+    "native_equations_N_gap_anchors_and_roots_retained": 1,
+    "formal_and_analytic_unverified_boundaries_explicit": 1
+  },
+  "total_checks": 477,
+  "producer_checks": 1161,
+  "independent_checks": 51770,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false,
+  "verified_milestone_delta": 0
+}
