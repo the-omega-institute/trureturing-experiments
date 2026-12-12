@@ -1,0 +1,37 @@
+{
+  "trial_cutoff": "717/50",
+  "threshold": "69/250",
+  "excluded_scalar_crossings": {
+    "69/250": {
+      "R": "559/2000",
+      "J1_lower": "2468593/16000000",
+      "J2_lower": "38571/2000000",
+      "J2_needed_for_strictness": "8160991197721/1075200000000000",
+      "budget_excess_lower": "12574778402279/1298506656000000"
+    },
+    "1111/4000": {
+      "R": "1111/4000",
+      "J1_lower": "1234321/8000000",
+      "J2_lower": "1234321/64000000",
+      "J2_needed_for_strictness": "8152247572453/1075200000000000",
+      "budget_excess_lower": "12584345227547/1298506656000000"
+    }
+  },
+  "active_box_J2_strict_floor": "17/2000",
+  "active_box_J2_replayed_floor": "42668858326072426931/5000000000000000000000",
+  "crossing_window": [
+    "2/25",
+    "9/20"
+  ],
+  "excluded_fifth_squared_singular_value": [
+    "0",
+    "1/1000000"
+  ],
+  "tiles": 3700,
+  "worst_tile": [
+    "3389/10000",
+    "339/1000"
+  ],
+  "minimum_budget_floor": "10891504126894231301/126162404625000000000000",
+  "spread_absorption": "892085/1638342"
+}

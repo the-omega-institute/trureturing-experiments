@@ -108,3 +108,11 @@ Choosing the minor weights separately on five marginal-deviation intervals gives
 A comparison for the deficit of the two largest crossing modes and a sharper
 principal-minor residual bound give \(12\le M<71743/5000=14.3486\).
 [Proof and exact replay](weighted-minor-residual.md)
+
+## Quadratic fourth-minor constraint
+
+A quadratic cofactor estimate excludes two scalar configurations allowed by the
+linear minor relaxation at the trial value \(14.34\). At threshold \(69/250\),
+it excludes all crossings of a hypothetical truncated trace at least \(14.34\)
+with smallest squared singular value at most \(10^{-6}\).
+[Proof and exact replay](quadratic-fourth-minor.md)
