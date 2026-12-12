@@ -9,7 +9,7 @@ the norm form of the order \(\mathbb Z[\theta]\) of \(K=\mathbb Q(\theta)\). Thi
 - **Proposition 1.** \(\mathbb Z[\theta]\) is the maximal order, the class number is one, and \(\varepsilon=4+3\theta+2\theta^2=(\theta^2-2)^{-1}\) is the fundamental unit.
 - **Theorem 2.** For every \(n\ge1\) the equation \(\mathrm{Nm}(x,y,z)=n\) has exactly \(a(n)\) solutions in nonnegative integers outside the cone \(2x\le3y,\ 2y\le3z,\ 2z\le x\), where \(a(n)\) is the number of ideals of norm \(n\).
 - **Proposition 3.** The Hessian of the norm form of \(\mathbb R^r\times\mathbb C^s\) has signature \((s+1,\,r+s-1)\) on \(N>0\). Its number of negative squares is Dirichlet's unit rank; it is Lorentzian exactly for real quadratic, complex cubic and totally complex quartic algebras.
-- **Data.** The splitting law against the binary forms of discriminant \(-243\) for the primes below \(10^6\), the number of ideals of norm at most \(X\) for \(X\le10^6\), and the prime race of the cubic residue character of \(3\) up to \(10^8\).
+- **Data.** The splitting law against the binary forms of discriminant \(-243\) for the primes below \(10^6\), the number of ideals of norm at most \(X\) for \(X\le10^6\), the values \(L(1,\varrho)\) and \(L(\tfrac12,\varrho)=0.797\ldots\) of \(L(s,\varrho)=\zeta_K(s)/\zeta(s)\), and the prime race of the cubic residue character of \(3\) up to \(10^8\).
 
 ## Field data
 
@@ -110,6 +110,16 @@ Let \(I_K(X)=\sum_{n\le X}a(n)\). By Theorem 2 it is the number of points of \(\
 
 The maximum of \(\lvert I_K(X)-\rho X\rvert/X^{1/3}\) over \(10^3\le X\le10^6\) is 2.985, at \(X=34947\). The counts are exact; \(\rho\) is evaluated in floating point.
 
+**The function \(L(s,\varrho)=\zeta_K(s)/\zeta(s)\).** Its coefficients \(b(n)\) are multiplicative with \(b(3^k)=0\) for \(k\ge1\), \(b(p^k)=k+1\) for split \(p\), \(b(p^k)=1,-1,0\) for \(k\equiv0,1,2\pmod3\) and inert \(p\), and \(b(p^k)=1,0\) for even and odd \(k\) and \(p\equiv2\pmod3\); \(a=1*b\). The functional equations of \(\zeta_K\) and \(\zeta\) give
+\[
+ \Lambda(s)=\Bigl(\frac{\sqrt{243}}{2\pi}\Bigr)^{s}\Gamma(s)\,L(s,\varrho)=\Lambda(1-s),
+\]
+equivalently \(\vartheta(1/t)=t\,\vartheta(t)\) for \(\vartheta(t)=\sum_nb(n)e^{-2\pi nt/\sqrt{243}}\). With \(c=2\pi/\sqrt{243}\) this yields the rapidly convergent series
+\[
+ L(1,\varrho)=\sum_nb(n)\Bigl(\frac{e^{-cn}}{n}+c\,E_1(cn)\Bigr),\qquad L(\tfrac12,\varrho)=2\sum_n\frac{b(n)}{\sqrt n}\operatorname{erfc}\sqrt{cn}.
+\]
+In floating point with 400 terms the program finds \(\vartheta(1/t)/(t\vartheta(t))=1\) within \(10^{-12}\) at \(t=0.6,1,1.3,2\); \(L(1,\varrho)=1.0176145615001\), equal to \(\rho\) within \(10^{-12}\), which checks the class number formula with class number one and regulator \(\log\varepsilon\); and \(L(\tfrac12,\varrho)=0.7972813154\).
+
 Since \(\zeta_K(s)=\zeta(s)L(s,\varrho)\) with the two-dimensional representation \(\varrho\) of the Galois group \(S_3\) of the normal closure, this is a divisor problem of degree three. It is the counterpart for \(K\) of the three-fold divisor problem of the book section, where the conjectured exponent of the remainder is \(\tfrac13\). The bound \(I_K(X)=\rho X+O(X^{43/96+\epsilon})\) for cubic fields is due to [Müller](https://doi.org/10.1007/BF01318682).
 
 ## Prime race
@@ -140,7 +150,7 @@ On \([10^3,10^8]\) the logarithmic mean of \(S(x)/\sqrt x\) is \(-1.0735\), its 
 \[
  \frac{S(x)}{\sqrt x}=-1-2m-\sum_{\gamma\ne0}\frac{x^{i\gamma}}{\tfrac12+i\gamma}+o(1),
 \]
-and the logarithmic mean of \(S(x)/\sqrt x\) tends to \(-1-2m\). The computed mean \(-1.0735\) is close to the value \(-1\) of the case \(m=0\). The function \(L(s,\varrho)\) is the Hecke \(L\)-function of a cubic ring class character of \(\mathbb Q(\sqrt{-3})\). The hypothesis used here concerns this function; it is a different statement from the Riemann hypothesis for \(\zeta(s)\) and for Dirichlet \(L\)-functions.
+and the logarithmic mean of \(S(x)/\sqrt x\) tends to \(-1-2m\). Since \(L(\tfrac12,\varrho)=0.797\ldots\ne0\), \(m=0\) and the limit is \(-1\). The computed mean on \([10^3,10^8]\) is \(-1.0735\). The function \(L(s,\varrho)\) is the Hecke \(L\)-function of a cubic ring class character of \(\mathbb Q(\sqrt{-3})\). The hypothesis used here concerns this function; it is a different statement from the Riemann hypothesis for \(\zeta(s)\) and for Dirichlet \(L\)-functions.
 
 ## Hessian signature and the unit rank
 
@@ -160,11 +170,11 @@ The form \(\mathrm{Nm}\) and the circulant form \(x_1^3+x_2^3+x_3^3-3x_1x_2x_3\)
 
 ## Literature and scope
 
-Proposition 1, the splitting table, the class number formula and the law for the forms of discriminant \(-243\) are classical; they are proved or checked here for completeness. Theorem 2 and Proposition 3 were derived here, and no literature search was made for them. Müller's bound was taken from a web search summary of the review of the paper, and the cubic reciprocity statement from the cited article; the paper itself was not read. The conditional mean of the prime race follows the method of Rubinstein and Sarnak for Dirichlet characters, extended to Artin \(L\)-functions in the thesis of N. Ng and, for dihedral groups, in [Bailleul](https://arxiv.org/abs/2001.06671); these were not read beyond search summaries, and the derivation above is self-contained apart from the explicit formula. The order of vanishing \(m\) of \(L(s,\varrho)\) at \(\tfrac12\) was not computed.
+Proposition 1, the splitting table, the class number formula and the law for the forms of discriminant \(-243\) are classical; they are proved or checked here for completeness. Theorem 2 and Proposition 3 were derived here, and no literature search was made for them. Müller's bound was taken from a web search summary of the review of the paper, and the cubic reciprocity statement from the cited article; the paper itself was not read. The conditional mean of the prime race follows the method of Rubinstein and Sarnak for Dirichlet characters, extended to Artin \(L\)-functions in the thesis of N. Ng and, for dihedral groups, in [Bailleul](https://arxiv.org/abs/2001.06671); these were not read beyond search summaries, and the derivation above is self-contained apart from the explicit formula. The values \(L(1,\varrho)\) and \(L(\tfrac12,\varrho)\) are floating-point evaluations with a truncation error below \(10^{-60}\); no interval arithmetic was used.
 
 ## Replay
 
-The program uses the Python standard library only and takes about 7 s and 130 MB on a laptop. Parts A to D and F are exact integer or rational computations, except for the constant \(\rho\); part E sums floating-point logarithms. Its assertions cover the tables and counts above and it ends with `all checks passed`.
+The program uses the Python standard library only and takes about 7 s and 130 MB on a laptop. Parts A to D and F are exact integer or rational computations, except for the constant \(\rho\); part E sums floating-point logarithms and part G is floating point. Its assertions cover the tables and counts above and it ends with `all checks passed`.
 
 ~~~sh
 python3 -B ch32-cubic-norm-form-cbrt3-arithmetic.py

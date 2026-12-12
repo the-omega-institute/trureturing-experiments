@@ -19,6 +19,9 @@ arithmetic unless stated otherwise.
      r(p) the number of roots of x^3 = 3 modulo p.  The prime counts are
      exact; the sums of logarithms are floating point.
   F. The signature of the Hessian of Nm at integer points.
+  G. The L-function L(s) = zeta_K(s) / zeta(s) in floating point: the theta
+     inversion behind its functional equation, L(1) against the class number
+     formula, and L(1/2).
 
 The program needs about 130 MB of memory, most of it for the sieve of part E.
 """
@@ -395,6 +398,77 @@ def part_f():
     assert seen[1] == seen[-1] == 364
 
 
+# ---------------------------------------------------------------- part G
+
+def l_local(kind, k):
+    """Coefficient of p^(-k s) in the Euler factor of zeta_K / zeta."""
+    if kind == "ramified":
+        return 1 if k == 0 else 0
+    if kind == "mixed":
+        return 1 if k % 2 == 0 else 0
+    if kind == "split":
+        return k + 1
+    return (1, -1, 0)[k % 3]
+
+
+def l_coefficients(limit):
+    b = [0] * (limit + 1)
+    b[1] = 1
+    for n in range(2, limit + 1):
+        p = 2
+        while n % p:
+            p += 1
+        m, k = n, 0
+        while m % p == 0:
+            m //= p
+            k += 1
+        b[n] = b[m] * l_local(prime_type(p), k)
+    return b
+
+
+def exp_integral(x):
+    """E_1(x) for x > 0: power series below 1, continued fraction above."""
+    if x < 1:
+        total = -0.5772156649015329 - math.log(x)
+        term = 1.0
+        for k in range(1, 60):
+            term *= -x / k
+            total -= term / k
+        return total
+    f = 0.0
+    for k in range(200, 0, -1):
+        f = k / (1 + k / (x + f))
+    return math.exp(-x) / (x + f)
+
+
+def part_g(eps):
+    print("G. L(s) = zeta_K(s) / zeta(s), completed by (sqrt(243) / 2 pi)^s Gamma(s)")
+    limit = 400
+    b = l_coefficients(limit)
+    a = ideal_counts(limit)
+    for n in range(1, limit + 1):
+        assert sum(b[d] for d in range(1, n + 1) if n % d == 0) == a[n]
+    c = 2 * math.pi / math.sqrt(243)
+    # terms beyond the limit: |b(n)| <= n and every weight is at most exp(-c n)
+    tail = 2 * sum(n * math.exp(-c * n) for n in range(limit + 1, 4 * limit))
+    assert tail < 1e-60
+    worst = 0.0
+    for t in (0.6, 1.0, 1.3, 2.0):
+        theta = sum(b[n] * math.exp(-c * n * t) for n in range(1, limit + 1))
+        dual = sum(b[n] * math.exp(-c * n / t) for n in range(1, limit + 1))
+        worst = max(worst, abs(dual / (t * theta) - 1))
+    print("   theta(1/t) = t theta(t) for theta(t) = sum b(n) exp(-2 pi n t / sqrt(243)):"
+          " largest relative defect %.1e at t = 0.6, 1, 1.3, 2" % worst)
+    assert worst < 1e-12
+    at_one = sum(b[n] * (math.exp(-c * n) / n + c * exp_integral(c * n)) for n in range(1, limit + 1))
+    rho = 2 * math.pi * math.log(eps) / math.sqrt(243)
+    print("   L(1) = %.13f, 2 pi log(eps) / sqrt(243) = %.13f" % (at_one, rho))
+    assert abs(at_one - rho) < 1e-12
+    at_half = 2 * sum(b[n] / math.sqrt(n) * math.erfc(math.sqrt(c * n)) for n in range(1, limit + 1))
+    print("   L(1/2) = %.10f" % at_half)
+    assert abs(at_half - 0.7972813154) < 1e-9
+
+
 def main():
     eps = part_a()
     part_b()
@@ -402,6 +476,7 @@ def main():
     part_d(eps)
     part_e()
     part_f()
+    part_g(eps)
     print("all checks passed")
 
 
