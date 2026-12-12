@@ -1,0 +1,16 @@
+{
+  "species": [[1, "1/2", -1], [2, "1/2", 2], [3, "1/2", -1]],
+  "p_min": 50,
+  "energy_cap": 45,
+  "occupation_cap": "1/512",
+  "auxiliary_masses": [1, 2],
+  "metric_guard": "1/40",
+  "mode_guard": "1",
+  "vacuum_multiplier_lower": "-15/4",
+  "compact_occupation_loss_coefficients": {"C_g": 4, "C_m": 9},
+  "auxiliary_loss_coefficients": {"C_g": 26, "C_m": 10},
+  "claimed_finite_band_floor": "121/240",
+  "finite_band_loss_budget": "1/240",
+  "growing_band_loss_per_term": "1/480",
+  "vacuum_momentum_power": 5
+}
