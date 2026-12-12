@@ -126,6 +126,65 @@ def verify(replay_path):
     print(f"Phase determinant upper bound {phase_det_ceiling}")
     print(f"Coupled two-mode deficit > {two_mode_deficit}; coupled trace in ({trace_lower}, {trace_upper})")
 
+    verify_spread_guards(check, maximum_a, mark, latitude_factor)
+
+
+def quadratic_minimum(fn):
+    """Minimum of a quadratic on the closed unit interval."""
+    first, middle, last = fn(Q(0)), fn(Q(1, 2)), fn(Q(1))
+    square = 2*(first+last)-4*middle
+    linear = last-first-square
+    if square > 0 and 0 < -linear < 2*square:
+        return first-linear**2/(4*square)
+    return min(first, last)
+
+
+def verify_spread_guards(check, maximum_a, marked_square, latitude_factor):
+    rows = (
+        (Q(1, 40), Q(29999, 10000),
+         ("0.3", "0.37", "0.44", "0.5344"),
+         ("0.11774", "0.08422", "0.0498", "0.00176"),
+         Q(589971, 13000000000), Q(251841277990437, 9628663438400000000)),
+        (Q(3, 200), Q(14977, 5000),
+         ("0.3", "0.3087", "0.41", "0.5344"),
+         ("0.11835", "0.11835", "0.06958", "0.00695"),
+         Q(92593, 520000000), Q(308765120539691, 14548670620075000000)),
+    )
+    for smallest_cap, trace_cap, y_nodes, deficit_nodes, det_floor, lat_floor in rows:
+        eta = 3-trace_cap
+        nodes = tuple(zip(map(Q, y_nodes), map(Q, deficit_nodes), strict=True))
+        check(nodes[0][0] == Q(3, 10) and nodes[-1][0] == 4*maximum_a,
+              "full inherited spread interval")
+        check(0 <= eta < Q(1, 5), "trace comparison domain")
+        check(all(eta < cutoff < 1 for _, cutoff in nodes), "phase cutoff domain")
+        pivot = 1-maximum_a-2*marked_square-smallest_cap
+
+        determinant_margins, latitude_margins = [], []
+        for (y_left, d_left), (y_right, d_right) in zip(nodes, nodes[1:]):
+            check(y_left < y_right and not y_left < pivot < y_right,
+                  "spectral floor is affine throughout this piece")
+            rho_left = min(marked_square, 1-maximum_a-y_left-marked_square-smallest_cap)
+            rho_right = min(marked_square, 1-maximum_a-y_right-marked_square-smallest_cap)
+            check(0 < rho_right <= rho_left <= 1, "compressed norm lower bound")
+
+            def determinant_margin(t):
+                cutoff = d_left+t*(d_right-d_left)
+                rho_floor = rho_left+t*(rho_right-rho_left)
+                return (31+15*cutoff)*rho_floor-1-60*cutoff-Q(735, 13)*cutoff**2
+
+            def latitude_margin(t):
+                cutoff = d_left+t*(d_right-d_left)
+                spread = y_left+t*(y_right-y_left)
+                budget = Q(50, 3)*maximum_a**2-Q(25, 24)*spread**2
+                return latitude_factor*(1-cutoff)*(cutoff-eta)-budget
+
+            determinant_margins.append(quadratic_minimum(determinant_margin))
+            latitude_margins.append(quadratic_minimum(latitude_margin))
+
+        check(min(determinant_margins) == det_floor > 0, "exact minimum determinant margin")
+        check(min(latitude_margins) == lat_floor > 0, "exact minimum latitude margin")
+    print("Both full-spread coupled trace certificates passed")
+
 
 
 if __name__ == "__main__":

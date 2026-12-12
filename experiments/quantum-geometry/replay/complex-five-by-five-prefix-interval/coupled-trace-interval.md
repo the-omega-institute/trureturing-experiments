@@ -114,3 +114,69 @@ interval and the global trial $`3583/250`$ remain open.
 ~~~sh
 python3 -IBS verify_coupled_slice.py
 ~~~
+
+## Trace bounds across the full spread range
+
+Keep the coupled-vector and middle-gap hypotheses above. Use the inherited ranges
+$`0\le a\le167/1250`$, $`3/10\le y\le4a`$, and $`\Delta\ge0`$.
+Remove one occurrence of the marked square $`s=5427/20000`$ and order the four
+remaining squares as $`r_1\ge r_2\ge r_3\ge f`$. Set
+$`R=T(A)-2-s`$ and $`\delta_A=2-r_1-r_2`$. Inserting $`s`$ into the four
+values gives $`\rho=\max(f,\min(s,r_3))`$ and $`r_3=R+\delta_A-f`$.
+The inherited trace bound $`T(A)\ge3-a-y`$ implies
+$`\rho\ge\min(s,1-a-y-s-f)`$, including ties.
+
+Use the same compression, with $`t=\beta_1^2-\beta_2^2\ge0`$.
+The scalar entry bound gives
+$`|q|^2\le3d_2-(1+d_2)r+t(d_2+t)/2`$.
+If $`\xi=\lVert E\rVert_{\mathrm{op}}^2`$, the squared determinant is
+$`\xi(r-\xi)\le r-\rho`$ because $`\rho\le\xi\le1`$.
+With phase weight $`p=15/16`$, the phase-averaged determinant $`m`$ satisfies
+
+$$
+256m=1+15d_2+\tfrac{225}{4}(d_2^2-t^2)-16r+15|q|^2+|\det E|^2.
+$$
+
+Substituting the two bounds and completing the square gives
+
+$$
+0\le256m
+\le1+60d_2+\tfrac{735}{13}d_2^2-(31+15d_2)\rho
+ -\tfrac{195}{4}(t-d_2/13)^2-(30+15d_2)(r-\rho).
+$$
+
+The polynomial part on the right is strictly increasing in $`d_2\ge0`$
+for $`0\le\rho\le1`$. Therefore a positive determinant margin
+
+$$
+(31+15D)\rho-1-60D-\tfrac{735}{13}D^2>0
+$$
+
+at any $`D\ge0`$ gives $`d\ge d_2>D`$.
+
+For a proposed trace ceiling $`3-\eta`$ with
+$`0\le\eta<\min(D,1/5)`$ and $`D<1`$, a violating trace would give
+$`h\ge d-\eta`$ and $`d<2/5+\eta`$ by the middle gap.
+The derivative of $`(1-d)(d-\eta)`$ is positive on that range.
+Consequently the inherited budget
+$`C=(50/3)a^2-(25/24)y^2-5\Delta/6`$ would have to exceed
+$`(1262/621)(1-D)(D-\eta)`$. A nonnegative margin over the largest
+possible budget rules out the violating trace.
+
+| Bound on the smallest residual square | Strict upper bound on the coupled trace |
+| ---: | ---: |
+| $`f\le1/40`$ | $`29999/10000`$ |
+| $`f\le3/200`$ | $`14977/5000`$ |
+
+Both rows cover $`y\in[3/10,334/625]`$ subject to the inherited $`y\le4a`$.
+The verifier uses $`a=167/1250`$ and $`\Delta=0`$ for the largest budget
+at each $`y`$. It linearly interpolates $`D`$ between four rational nodes
+for each row. The lower bound on $`\rho`$ is affine on each of the
+three closed pieces. The determinant and budget margins are quadratic
+on every piece, so the replay checks both endpoints and any interior
+minimum exactly. The phase and spectral inequalities are established
+above. The replay checks their rational margins.
+
+Every coupled direction with the stated hypotheses satisfies these
+bounds. The pencil can still satisfy the surviving necessary conditions,
+and the global trial remains open.
