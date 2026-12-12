@@ -173,3 +173,46 @@ python3 -IBS verify_below_q.py | cmp - below-q.exact.json
 ~~~
 
 [Verifier](verify_below_q.py) · [Exact transcript](below-q.exact.json)
+
+## Two small-slack panels below \(q=3/8\)
+
+On \(y\in[67/200,273/800]\), \(f\in[27/5000,11/2000]\), the guarded
+exclusion at trial \(3583/250\) and marked square \(5427/20000\) extends
+to these closed panels.
+
+| \(q\) | \(L\) | Directed floor |
+| --- | --- | --- |
+| \([37/100,187/500]\) | \([1/2000,9/10000]\) | \(354352/10^{12}\) |
+| \([187/500,3/8]\) | \([0,1/1000]\) | \(28159/10^{12}\) |
+
+The shared face is \(q=187/500\) over \(L\in[1/2000,9/10000]\).
+The second panel touches the preceding certificate at \(q=3/8\) for
+\(L\in[0,1/1000]\) and at \(L=1/1000\) for \(q\in[187/500,3/8]\).
+The earlier \(q=2/5\) join covers \(L\in[0,47/4000]\).
+
+Including the two earlier certificates, the directed floor on the union
+below is \(28159/10^{12}\).
+
+| \(q\) | \(L\) |
+| --- | --- |
+| \([187/500,11/25]\) | \([0,47/4000]\) |
+| \([7/20,11/25]\) | \([1/1000,47/4000]\) |
+| \([37/100,11/25]\) | \([1/2000,9/10000]\) |
+
+Within the high-\(f\) footprint and \(7/20\le q\le11/25\), the
+remaining region has \(q\in[7/20,37/100)\) with \(L\in[0,1/1000)\),
+and \(q\in[37/100,187/500)\) with
+\(L\in[0,1/2000)\cup(9/10000,1/1000)\). The global trial remains open.
+
+The first panel has 481 positive ordered deficit leaves. The second uses
+15 closed tiles with 1,221 positive ordered leaves. Transposition covers
+the other deficit order. The replay checks the closed coordinate strata
+and records the negative unsplit bound for the second panel along with
+its positive refinements at the same deficit rectangle.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py | cmp - tiny-clearance-pair.exact.json
+~~~
+
+[Verifier](verify_tiny_clearance_pair.py) · [Exact transcript](tiny-clearance-pair.exact.json)
