@@ -1,0 +1,62 @@
+{
+  "auxiliary_1_opposite_over_pB_open": [
+    "1/1000000000000000",
+    "1/10000000000000"
+  ],
+  "auxiliary_1_resonant_over_pB_exact": "3*sqrt(2501)/50",
+  "auxiliary_2_over_pB_upper": "53/1000",
+  "carrier_exact": "sqrt(2501)",
+  "corrected_over_pB_open": [
+    "331/120",
+    "13/4"
+  ],
+  "envelope": "q_1",
+  "occupation_input": {
+    "bump_center": "3/4",
+    "bump_half_width": "1/8",
+    "cap_each": "1/512",
+    "mass_squares": [
+      1,
+      2,
+      3
+    ],
+    "shape": "exp(1-1/(1-x*x)) for |x|<1, else 0",
+    "weights": [
+      -1,
+      2,
+      -1
+    ]
+  },
+  "occupied_channels_at_probe": {
+    "minus": {
+      "omega": "9751/200",
+      "s": "-4917999/40000",
+      "vertex": "5077999/160000"
+    },
+    "plus": {
+      "omega": "10251/200",
+      "s": "5083001/40000",
+      "vertex": "-4923001/160000"
+    }
+  },
+  "occupied_probe": {
+    "k": "3/4",
+    "l": "9999/200",
+    "mass_squared": 1
+  },
+  "p": 50,
+  "sigma_exact": "50*(sqrt(2501)-50)",
+  "sigma_open": [
+    "9/20",
+    "1/2"
+  ],
+  "signed_vacuum_cut_at_s5_over_B": "-1/(16*sqrt(5))",
+  "signed_vacuum_over_pB": {
+    "lower": "-3/40",
+    "strict_upper": "0"
+  },
+  "unsigned_each_occupation_over_pB": {
+    "strict_lower": "1/53687091200",
+    "upper": "1/12"
+  }
+}
