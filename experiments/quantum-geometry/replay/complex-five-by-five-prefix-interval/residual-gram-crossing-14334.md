@@ -54,13 +54,13 @@ Put \(W=R-f=w+z\), \(p=sr_1r_2r_3\), \(m_1=\min(s(1-\delta),W)\). The off-diagon
 
 On each tile, \(p/m_1\ge\max(s,w_l)\) and \(\mathcal N\le t+z+15\delta/16\), where \(t=1/8+s+h-y_l+5f_u/4\). The separate coarse guard \(1/8+2s+d+9f_u/4<25(99/100)s/8\) ensures \(K-1>0\) where \(m_1\) is replaced by \(m-s\delta\), \(m=\min(s,w_l)\). The reciprocal tangent then gives the constant and two linear debits. The mixed term has nonnegative sign. For the other first-minor term, the replacement of \(m_1\) by \(\min(s,W)\) costs at most \(s\delta/2\) because \(H_5-1/2\in[0,1/4]\). The spread-root substitution costs at most \(s\Delta/(5y_l)\) before weighting by \(\rho\). Expansion gives \(F_4\ge2fW+2\delta(1-R+f-\delta)\) and \(e_4\ge sR+[1+(2-d)s]fW\), retaining the \(z\) credits.
 
-The resulting baseline can be evaluated using exact Bernstein coefficients for the quartic numerator after clearing the positive \(\rho\) denominator. For fixed \(y\), the scalar floor is concave in \(f\), with branch quadratic coefficient at most \(-2+\rho(y)/2<0\) and downward slopes at the two kinks. Thus the scalar calculation takes the two closed \(f\) endpoints of each tile and splits at \(w=s\) before taking a lower Bernstein coefficient. The inherited first-minor and spectral slack expressions then give these minima over 36,720 closed tiles of the residual root, scaled by \(10^{12}\) and rounded down.
+The replay evaluates the scalar constant and the slack tangent on a \(51\times36\times20\) grid of 36,720 closed tiles. It evaluates the scalar floor at the two \(f\) endpoints of each tile. Concavity between the endpoints follows from the branch quadratic coefficient at most \(-2+\rho(y)/2<0\) and the downward derivative jumps at the two joins. The rounded-down bounds in units of \(10^{-12}\) are
 
 | Baseline | \(\delta\) credit | \(z\) credit | \(\Delta\) credit |
 | ---: | ---: | ---: | ---: |
-| \(-9458732817\) | \(1122841479221\) | \(521054086152\) | \(803945582528\) |
+| \(-9458805687\) | \(1122841479221\) | \(521054086152\) | \(803945582528\) |
 
-Dropping \(J_2\ge0\), the entire half-space \(\delta+z/2+4\Delta/5\ge19/2000\) has excess at least \(41267183/10^{12}\), including equality. Therefore the low-slack side gives \(\delta<19/2000\), \(z<19/1000\), and \(\Delta<19/1600\). The closed residual root \([61/200,89/250]\times[0,9/2500]\times[13/25,18/25]\) takes \(\Delta\le19/1600\) with all inherited admissible \(\delta,z\), so it includes the relative \(f=0\) boundary. The smallest exterior, high-slack and residual floors reported by R258 are \(359\), \(41194313\), and \(53104\), respectively, in units of \(10^{-12}\). On these analytic inputs the positive cover contradicts \(\mathcal E\le0\). Compactness of the original feasible Grams follows from the product-basis trace cap of 25, PSD and closedness. The continuous top-five sum is attained, giving a strict objective bound.
+Discarding \(J_2\ge0\) gives \(\mathcal E\ge41194313/10^{12}\) on the entire half-space \(\delta+z/2+4\Delta/5\ge19/2000\). On the complementary half-space, \(\Delta<19/1600\), which is the bound used in the bottom-direction estimate.
 
 
 ## Retained numerator and scalar slack
@@ -83,7 +83,7 @@ A \(51\times36\times20\) grid of closed rational tiles over the omitted root bou
 
 ## Closed-cover geometry
 
-The central band \(y\in[1/4,2/5]\) through \(f=7/200\) is tiled with closed Cartesian roots, omitting one root. The neighboring roots cover its two \(y\) faces, two \(q\) faces and upper \(f\) face. Its \(f=0\) face stays in scope of the residual domain. Each bisection retains both closed children and the verifier checks the exact root measure. A tile can be discarded by the bottom-entry cap only if \(f_l+q_l>1\). The first guarded box replays to the same exact result row and removes the displayed closed intersection. The second guarded box lies below the remaining open \(q\) interval.
+The central band \(y\in[1/4,2/5]\) through \(f=7/200\) is tiled with closed Cartesian roots, omitting one root. The neighboring roots cover its two \(y\) faces, two \(q\) faces and upper \(f\) face. Its \(f=0\) face stays in scope of the residual domain. Each bisection retains both closed children and the verifier checks the exact root measure. A tile can be discarded by the bottom-entry cap only if \(f_l+q_l>1\).
 
 The exterior wings use the #3441 three-plane estimate through \(f=7/200\). Endpoint covers at \(f=7/200\) and \(1/10\) certify the scalar band by pointwise concavity. For \(f\ge b=1/10\), the cap proof works with the new \(b\). When \(f\le R/2\), \(2f(R-f)\ge2b(R-b)\) by monotonicity. Otherwise \(f\le r_3\) implies \(f-R/2\le\delta/2\), hence \(2f(R-f)\ge R^2/2-\delta^2/2\ge 2b(R-b)-d\delta/2\). The verifier checks the remaining \(\delta\) and \(\Delta\) credits on each tile at this \(b\). The joins therefore use \(7/200\) and \(1/10\) at this trial.
 
@@ -160,7 +160,7 @@ Each tile uses 32 closed slices of \([0,2(1-b_l)]\), which contains all possible
 
 ## Cover and reproduction
 
-The exterior and low-slack residual share the closed root
+The two slack estimates use the closed residual root
 \[
 [61/200,89/250]\times[0,9/2500]\times[13/25,18/25]
 \]

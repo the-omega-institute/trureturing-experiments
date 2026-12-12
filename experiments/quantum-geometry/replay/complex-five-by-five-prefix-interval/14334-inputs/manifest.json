@@ -1,4 +1,5 @@
 {
+  "archived_bottom_fixture_sha256": "2d2c52440b011f9941bad11d573b9ba26c3d3c39c48f35ce8fb745efa67342ac",
   "replay_paths": {
     "inputs/correction/pin.json": "14334-inputs/correction-pin.json",
     "inputs/correction/residual-gram-crossing-14335.md": "residual-gram-crossing-14335.md",
@@ -18,7 +19,7 @@
     "inputs/sshx-r257-publication-and-frontier.rVaW6eGk/raw14334-residual-higher-moment/scratch/verify.py": "14334-inputs/bottom-cofactor.py"
   },
   "sha256": {
-    "14334-inputs/bottom-cofactor.json": "2d2c52440b011f9941bad11d573b9ba26c3d3c39c48f35ce8fb745efa67342ac",
+    "14334-inputs/bottom-cofactor.json": "d2ec70f74b6ff0068e193df428e94d7a728b6da7723f34459fa70dccc9abbf5e",
     "14334-inputs/bottom-cofactor.py": "1ddf44cbe086bceb6e2ed62af59b0580a56c3a6073fdf4925ab8164ba6e5cbaa",
     "14334-inputs/correction-pin.json": "36e01ed5b454df257130a6751adb745353e3c25f01316852338423ca6e766d82",
     "14334-inputs/crossing-guards.json": "730a34b17548e62af8990d8fc877c06db195a8aca9c79cad7acd10316744dd70",
