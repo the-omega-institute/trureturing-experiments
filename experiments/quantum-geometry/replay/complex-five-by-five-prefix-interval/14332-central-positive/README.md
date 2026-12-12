@@ -463,3 +463,5 @@ python3 -IBS verify_lower_y_slack.py | cmp - lower-y-slack.exact.json
 [Exact transcript](lower-y-slack.exact.json)
 
 [Central lower-q slack and f guards](central-wide-guards.md)
+
+[Central north and west closure](central-north.md)
