@@ -1,0 +1,107 @@
+{
+  "accepted_mixed_complete_parents": {
+    "forward": {
+      "kind": "parent_caps",
+      "parents": [
+        {
+          "cap": 1,
+          "extra_records": 0,
+          "word": "1773"
+        },
+        {
+          "cap": 1,
+          "extra_records": 0,
+          "word": "37773"
+        }
+      ]
+    },
+    "reverse": []
+  },
+  "mixed_depth_reverse": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "777777",
+      "8888888"
+    ]
+  },
+  "mixed_depth_reverse_excluded": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "777777",
+      "8888887",
+      "8888888",
+      "8888877"
+    ]
+  },
+  "r262_full_profile_m12": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "7777777",
+      "7777778",
+      "7777787",
+      "7777788",
+      "7777877",
+      "7777878",
+      "7777887",
+      "7777888",
+      "7778777",
+      "7778778",
+      "7778787",
+      "7778788"
+    ]
+  },
+  "r262_full_profile_m6": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "7777777",
+      "7777778",
+      "7777787",
+      "7777788",
+      "7777877",
+      "7777878"
+    ]
+  },
+  "r262_full_profile_m7": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "7777777",
+      "7777778",
+      "7777787",
+      "7777788",
+      "7777877",
+      "7777878",
+      "7777887"
+    ]
+  },
+  "r265_full_profile_m8": {
+    "forward": {
+      "kind": "r261_pooled",
+      "optional_cap": 77
+    },
+    "reverse": [
+      "7777777",
+      "7777778",
+      "7777787",
+      "7777788",
+      "7777877",
+      "7777878",
+      "7777887",
+      "7777888"
+    ]
+  }
+}

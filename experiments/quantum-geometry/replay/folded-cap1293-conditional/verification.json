@@ -1,0 +1,51 @@
+{
+  "accepted_replay_sha256": {
+    "folded-multiple-cylinders.json": "0d89f971a11da7f64b88b22a088ec0105c9c65744e5b696960c5a98a4829aea4",
+    "folded-prefix-free-parents.json": "01255da5ea1c3b413ceab75a321da0ce73127fcb85b846e033ede389fa52eaa5",
+    "single-cylinder.json": "431b68934b3dbb6a3a3d7092a8b93eca15118f87871af3d66bcfb1488939a684"
+  },
+  "accepted_replayed": [
+    "single-cylinder.json",
+    "folded-multiple-cylinders.json",
+    "folded-prefix-free-parents.json"
+  ],
+  "checker_cases": {
+    "accepted_3447_examples": 3,
+    "mixed_depth_reverse_examples": 2,
+    "rejected_case_examples": [
+      "duplicate_reverse",
+      "overlapping_reverse",
+      "nonconstant_mass_digit",
+      "empty_reverse_word",
+      "over_cap_proxy",
+      "extra_release",
+      "adaptive_proxy",
+      "invalid_pooled_cap",
+      "overlapping_forward",
+      "over_cap_parent"
+    ],
+    "rejected_json_examples": [
+      "duplicate_json",
+      "nonfinite_json"
+    ],
+    "zero_record_proxy_at_cap": true
+  },
+  "shallow_exact_directed_cells": 60,
+  "weighted_fold_matched": {
+    "capacity_entries": 78,
+    "cutoff_entries_per_method": 129,
+    "first_strict_exclusion": 8,
+    "full_profile_reverse_counts": [
+      6,
+      7,
+      8,
+      12
+    ],
+    "ideal_first_strict_exclusion": 8,
+    "witness_reverse_counts": [
+      6,
+      7,
+      12
+    ]
+  }
+}
