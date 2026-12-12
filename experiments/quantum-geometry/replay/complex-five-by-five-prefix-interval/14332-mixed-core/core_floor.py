@@ -59,22 +59,27 @@ def allocation(eta, trace, debit, curvature, grip, disk, capacity):
     return grip+slope*(eta-x)+curvature*pos(lo(trace*x)-debit)**2
 
 
-def scalar_base(yl,yu,fl,fu,ql,extra,rholo):
-    # Simultaneously minimize y in all the scalar constants.
-    w0=H-fu
+def scalar_base(yl,yu,fl,fu,ql,extra,rholo,rhohi):
+    # Minimize the scalar constant over both anchor signs and both mass branches.
     side=(1-A-fu-ql)/2
     coeff=2*fl+rholo*(extra*fl/5+S)
     a0=G
     b0=-2*S-coeff-rholo*S/5
-    c0=-B+2*S*H+coeff*w0+rholo*S*H/5
+    c0=-B+2*S*H+coeff*(H-fu)+rholo*S*H/5
     values=[]
-    join=w0-S
-    if yl <= join:
-        a,b,c=a0,b0-rholo*S/2,c0+rholo*S*side
-        values.append(c+quadratic(a,-b,yl,min(yu,join)))
-    if yu >= join:
-        a,b,c=a0+rholo/2,b0-rholo*(w0/2+side),c0+rholo*w0*side
-        values.append(c+quadratic(a,-b,max(yl,join),yu))
+    zero=2*side
+    sign_intervals=((yl,min(yu,zero),H-fu,rholo),
+                    (max(yl,zero),yu,H-fl,rhohi))
+    for lower,upper,w0,weight in sign_intervals:
+        if lower > upper:
+            continue
+        join=w0-S
+        if lower <= join:
+            a,b,c=a0,b0-weight*S/2,c0+weight*S*side
+            values.append(c+quadratic(a,-b,lower,min(upper,join)))
+        if upper >= join:
+            a,b,c=a0+weight/2,b0-weight*(w0/2+side),c0+weight*w0*side
+            values.append(c+quadratic(a,-b,max(lower,join),upper))
     return min(values)
 
 
@@ -89,22 +94,24 @@ def tile(box, cap, delta=None, z=None, spread=None):
     rlo,rhi = wl+dl+zl,wu+min(du+zu,2*cap)
     rholo,rhohi = rho(yl),rho(yu)
     assert 0 < wl <= wu and S+rhi < 1 and 1-du > max(S,rhi)
-    mlo = min(S,wl)
     bl,bu = ql/(1-fl),qu/(1-fu)
     assert 0 < bl <= bu < 1
     dy = F(2,5)/yl
     t0=(3-A-yu-fu-qu)/2-1
     t1=(3-A-yl-fl-ql)/2-1
-    assert 0 < t0 <= t1
+    assert t0 <= t1
     extra=1+(2-F(1,20))*S
     weight=rholo*S*wl
     gap=rholo*(1-du)*min(S*(1-rhi),(1-S)*rlo)
     assert gap > 0
     principal_rate=F(1,2)+1/(S+wu)
     q_net=weight*principal_rate-rhohi*min(S,wu)/2
-    base=scalar_base(yl,yu,fl,fu,ql,extra,rholo)+min(ZERO,q_net*(qu-ql))
-    cd=2*(1-rhi)+rholo*S*(1-rhi)-rhohi*S*t1
-    cz=2*(S+fl)+rholo*(S+(S+extra*fl)/5)
+    base=scalar_base(yl,yu,fl,fu,ql,extra,rholo,rhohi)+min(ZERO,q_net*(qu-ql))
+    # Charge the positive trace against the mass decrease and the
+    # negative trace against the possible mass increase.
+    negative_trace=pos(-t0)
+    cd=2*(1-rhi)+rholo*S*(1-rhi)-rhohi*(S*pos(t1)+negative_trace)
+    cz=2*(S+fl)+rholo*(S+(S+extra*fl)/5)-rhohi*negative_trace
     cs=F(5,6)-rhohi*S*dy/2
     kl,ku,el,eu=lo(fl),hi(fu),lo(ql),hi(qu)
     rt=hi((1-rlo)/rlo)/S

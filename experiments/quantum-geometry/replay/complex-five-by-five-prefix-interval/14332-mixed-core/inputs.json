@@ -7,7 +7,7 @@
     "../residual-gram-crossing-14334.md": "05d7cd50d2e5c57d3bfd6f9988803e8bb3c8a85d3f5822a4e1d0a91faef463ad",
     "../residual-gram-crossing-14335.md": "925052329dbfa9c1d759b5de2118ff3d59abf0da01275a49a18b656cb9dc5f24",
     "case.json": "38bb6121b8916990302f1da076a25099933c15de6e8572e2644f1faa77cc7ad3",
-    "core_floor.py": "359282b82690caa61e5ca9e665a3870b6a104bb5670677f7bdb171bfa4f46e8d"
+    "core_floor.py": "4f9050c6ee00f7e94fea9660c6ce3b61cd064324def913a287ed8b56522d1aaf"
   },
   "source_arithmetic_sha256": {
     "mixed_fourth_minor_arithmetic": "8969865dbbe72a4c9a2529b564bfe3527200f69569db80bc80325c6dd28f870c",
