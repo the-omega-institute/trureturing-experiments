@@ -1,0 +1,74 @@
+{
+  "coherent_folded_run": {
+    "bell_outcome_order": [
+      "phi_plus",
+      "phi_minus",
+      "psi_plus",
+      "psi_minus"
+    ],
+    "bell_outcome_ranks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "causal_margins_alice_to_join_bob_to_join_join_to_matcher": [
+      1,
+      5,
+      3
+    ],
+    "complex_matrix_basis_size": 64,
+    "dimension": 8,
+    "normalized_instruments": [
+      "bell",
+      "binary"
+    ],
+    "spacelike_wing_null_gaps_ticks": [
+      1,
+      57
+    ],
+    "tensor_order": [
+      0,
+      32,
+      16
+    ],
+    "verified_branch_basis_checks": {
+      "bell": 256,
+      "binary": 128
+    }
+  },
+  "commuting_marks_and_records": {
+    "chsh_phi_plus_pinched_phi_plus_singlet": [
+      "14/5",
+      "7/5",
+      "-14/5"
+    ],
+    "common_conditional_record_probability": "1/4",
+    "common_uniform_joint_record_probability": "1/16",
+    "cross_matrix_unit_checks": 16,
+    "dimension": 4,
+    "pair_witness_worst_case_error_lower_bound": "1/4",
+    "rank_with_singlet": 10,
+    "real_record_effect_span_rank": 9,
+    "record_count": 16,
+    "sharp_singlet_probabilities_rho_minus_rho_plus": [
+      "1/2",
+      "0"
+    ]
+  },
+  "overlaid_marks": {
+    "cross_x_commutator": [
+      [
+        0,
+        -2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "dimension": 2,
+    "phi_plus_product_substitution": "-J/2",
+    "singlet_product_substitution": "J/2"
+  }
+}
