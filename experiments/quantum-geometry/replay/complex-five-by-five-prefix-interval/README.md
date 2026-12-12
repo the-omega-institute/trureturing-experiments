@@ -135,3 +135,7 @@ The low- and high-spread exclusions meet at the closed face
 $`y=7/20`$ in the same least-spread pencil. Their union gives
 $`12\le M_{\mathbb C}<14.332`$.
 [Full-spread proof and exact replay](full-spread.md)
+
+Recomputing the whole closed spread range at the lower trial gives
+$`12\le M_{\mathbb C}<14.329`$.
+[Refined proof and exact replay](trial-14329.md)
