@@ -23,15 +23,25 @@ identified separately.
 Section E checks in exact arithmetic of Z[alpha], alpha^2 + alpha + 2 = 0, that
 the 21 lines are the mirrors of 21 reflections that permute them, and counts
 their multiple points.
+
+Section F accompanies the classification of the orbits of level three over the
+complex numbers.  Modulo two primes p = 1 (mod 9) it sorts all orbits by their
+number of collinear triples and by the verdict of the test, identifies the
+orbits with verdict zero, and checks the identities used in the proof: the
+matrices that move the four triangles into each other, the equality of the
+orbit form with the dual Hesse form in rescaled coordinates, and the position
+of the centroids on the polar conic.
 """
 
 import sys
+from itertools import combinations
 from math import gcd
 
 LEVEL = 420
 SMALL_PRIME_FROM = 400
 LARGE_PRIME_FROM = 100000
 BOX = 4
+NINE_PRIMES = (109, 127)
 
 
 # ---------------------------------------------------------------- prime fields
@@ -487,6 +497,167 @@ def section_e(p_large):
     assert multiplicities == {3: 28, 4: 21} and verdicts == [("curved", [9]), ("curved", [9])]
 
 
+# ---------------------------------------------------------------- level three, all orbits
+
+def det3(a, b, c, p):
+    return (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0])
+            + a[2] * (b[0] * c[1] - b[1] * c[0])) % p
+
+
+def mat_mul(a, b, p):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) % p for j in range(3)] for i in range(3)]
+
+
+def mat_vec(a, v, p):
+    return tuple(sum(a[i][k] * v[k] for k in range(3)) % p for i in range(3))
+
+
+def plane_points(p):
+    """The points of the projective plane over the prime field, first nonzero coordinate 1."""
+    for y in range(p):
+        for z in range(p):
+            yield (1, y, z)
+    for z in range(p):
+        yield (0, 1, z)
+    yield (0, 0, 1)
+
+
+def level_three_tally(q):
+    """Orbits of the plane over the field with q elements by (points, collinear triples, verdict)."""
+    seen = set()
+    tally = {}
+    zero_nine = []
+    for pt in plane_points(q):
+        if pt in seen:
+            continue
+        orbit = heisenberg_orbit(pt, q)
+        members = distinct(orbit, q)
+        seen |= members
+        kind, _ = classify(orbit, q)
+        triples = sum(1 for triple in combinations(sorted(members), 3) if det3(*triple, q) == 0)
+        key = (len(members), triples, kind)
+        tally[key] = tally.get(key, 0) + 1
+        if kind == "zero" and len(members) == 9:
+            zero_nine.append(members)
+    return tally, zero_nine
+
+
+def dual_hesse_form(y, p):
+    a, b, c = (pow(v, 3, p) for v in y)
+    return (a - b) * (b - c) * (c - a) % p
+
+
+def polar_conic_lines(q, lam):
+    """On x^3 + y^3 + z^3 = 3 lam x y z over the field with q elements: (points, Q, lines through Q checked).
+
+    For the first point Q off the coordinate triangle and every line through Q with two further points A, B of the
+    curve, the centroid of A and B in a chart with Q at infinity lies on the polar conic of Q.
+    """
+    def cubic(x):
+        return (pow(x[0], 3, q) + pow(x[1], 3, q) + pow(x[2], 3, q) - 3 * lam * x[0] * x[1] * x[2]) % q
+
+    def gradient(x):
+        return ((3 * x[0] * x[0] - 3 * lam * x[1] * x[2]) % q, (3 * x[1] * x[1] - 3 * lam * x[0] * x[2]) % q,
+                (3 * x[2] * x[2] - 3 * lam * x[0] * x[1]) % q)
+
+    assert pow(lam, 3, q) != 1
+    curve = [pt for pt in plane_points(q) if cubic(pt) == 0]
+    origin = next(pt for pt in curve if pt[0] * pt[1] * pt[2] % q)
+    hessian = [[6 * origin[0], -3 * lam * origin[2], -3 * lam * origin[1]],
+               [-3 * lam * origin[2], 6 * origin[1], -3 * lam * origin[0]],
+               [-3 * lam * origin[1], -3 * lam * origin[0], 6 * origin[2]]]
+    assert det3(hessian[0], hessian[1], hessian[2], q) != 0
+    lines = 0
+    for a, b in combinations([pt for pt in curve if pt != origin], 2):
+        if det3(origin, a, b, q):
+            continue
+        for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1), (1, 2, 3)):
+            z = ((origin[1] * v[2] - origin[2] * v[1]) % q, (origin[2] * v[0] - origin[0] * v[2]) % q,
+                 (origin[0] * v[1] - origin[1] * v[0]) % q)
+            za = sum(x * y for x, y in zip(a, z)) % q
+            zb = sum(x * y for x, y in zip(b, z)) % q
+            if za and zb:
+                break
+        centroid = tuple((x * pow(za, -1, q) + y * pow(zb, -1, q)) % q for x, y in zip(a, b))
+        assert sum(x * y for x, y in zip(origin, gradient(centroid))) % q == 0
+        lines += 1
+    return len(curve), origin, lines
+
+
+def section_f(primes):
+    print("F. level 3: all orbits modulo primes congruent to 1 modulo 9, by collinear triples")
+    expected = {109: {(3, 0, "zero"): 4, (9, 0, "curved"): 1110, (9, 3, "curved"): 132, (9, 9, "curved"): 80,
+                      (9, 12, "zero"): 9},
+                127: {(3, 0, "zero"): 4, (9, 0, "curved"): 1560, (9, 3, "curved"): 156, (9, 9, "curved"): 80,
+                      (9, 12, "zero"): 9}}
+    identity = [[int(i == j) for j in range(3)] for i in range(3)]
+    for q in primes:
+        assert is_prime(q) and q % 9 == 1
+        w = root_of_unity(3, q)
+        shift = [[1 if j == (k + 1) % 3 else 0 for k in range(3)] for j in range(3)]
+        shift_inverse = [[shift[k][j] for k in range(3)] for j in range(3)]
+        clock = [[pow(w, j, q) if j == k else 0 for k in range(3)] for j in range(3)]
+        fourier = [[pow(w, j * k, q) for k in range(3)] for j in range(3)]
+        fourier_inverse = [[pow(w, -j * k % 3, q) for k in range(3)] for j in range(3)]
+        twist = [[(1, 1, w)[j] if j == k else 0 for k in range(3)] for j in range(3)]
+        assert mat_mul(fourier, shift, q) == mat_mul(clock, fourier, q)
+        assert mat_mul(fourier, clock, q) == mat_mul(shift_inverse, fourier, q)
+        assert mat_mul(twist, clock, q) == mat_mul(clock, twist, q)
+        assert mat_mul(twist, shift, q) == [[w * w * v % q for v in row]
+                                            for row in mat_mul(clock, mat_mul(shift, twist, q), q)]
+        assert mat_mul(fourier, fourier_inverse, q) == [[3 * v % q for v in row] for row in identity]
+        probe = (2, 3, 5)
+        group = [mat_mul(tk, si, q) for si in (identity, shift, mat_mul(shift, shift, q))
+                 for tk in (identity, clock, mat_mul(clock, clock, q))]
+        assert distinct(heisenberg_orbit(probe, q), q) == frozenset(normalize(mat_vec(m, probe, q), q) for m in group)
+
+        tally, zero_nine = level_three_tally(q)
+        print("   modulo %d:" % q)
+        for key in sorted(tally):
+            print("     %d points, %2d collinear triples, %-7s %d orbits" % (key + (tally[key],)))
+        assert tally == expected[q]
+        assert tally[(9, 3, "curved")] == 4 * (3 * (q - 1) - 27) // 9
+        assert sum(key[0] * count for key, count in tally.items()) == q * q + q + 1
+
+        ninth = [a for a in range(1, q) if pow(a, 9, q) == q - 1 and pow(a, 3, q) != q - 1]
+        special = {normalize(v, q) for a in ninth for v in ((1, a, 0), (a, 0, 1), (0, 1, a))}
+        on_triangles = set(special)
+        move = fourier_inverse
+        for _ in range(3):
+            on_triangles |= {normalize(mat_vec(move, v, q), q) for v in special}
+            move = mat_mul(twist, move, q)
+        flexes = distinct(heisenberg_orbit((0, 1, -1), q), q)
+        assert len(ninth) == 6 and len(special) == 18 and len(on_triangles) == 72 and len(flexes) == 9
+        assert set().union(*zero_nine) == on_triangles | flexes
+        print("     the nine orbits of nine points with verdict zero: the flexes and the orbits of the %d points" % len(on_triangles))
+        print("     (1:a:0), (a:0:1), (0:1:a), a^9 = -1, a^3 != -1, and of their images on the other three triangles")
+
+        for a in ninth:
+            c = pow(a, 3, q)
+            beta = next(b for b in range(1, q) if pow(b, 3, q) == -c % q)
+            gamma = next(g for g in range(1, q) if pow(g, 3, q) == c * c % q)
+            orbit = heisenberg_orbit((1, a, 0), q)
+            ratios = set()
+            used = 0
+            for xi in sample_points(3, q, 11):
+                value = 1
+                for point in orbit:
+                    value = value * sum(pi * xv for pi, xv in zip(point, xi)) % q
+                hesse = dual_hesse_form((xi[0], beta * xi[1] % q, gamma * xi[2] % q), q)
+                if value and hesse:
+                    ratios.add(value * pow(hesse, -1, q) % q)
+                    used += 1
+                if used == 6:
+                    break
+            assert used == 6 and len(ratios) == 1
+        print("     N_O / C_9(xi_0, beta xi_1, gamma xi_2) is constant at 6 sample points for each of the 6 values of a")
+
+        size, origin, lines = polar_conic_lines(q, 2)
+        print("     cubic with lambda = 2: %d points; centroids on the polar conic of %s for %d lines"
+              % (size, origin, lines))
+        assert (size, origin, lines) == {109: (99, (1, 2, 3), 48), 127: (135, (1, 2, 3), 66)}[q]
+
+
 def main():
     p_small = first_prime(SMALL_PRIME_FROM)
     p_large = first_prime(LARGE_PRIME_FROM)
@@ -497,6 +668,7 @@ def main():
     section_c(p_small)
     section_d(p_large)
     section_e(p_large)
+    section_f(NINE_PRIMES)
     print("all checks passed")
 
 
