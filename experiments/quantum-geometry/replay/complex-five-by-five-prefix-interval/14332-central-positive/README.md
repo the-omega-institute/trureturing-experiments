@@ -123,3 +123,23 @@ python3 -IBS verify.py | cmp - exact.json
 
 [Verifier](verify.py) · [Exact transcript](exact.json) ·
 [Shared eastern cofactor evaluator](../14332-east/east_floor.py)
+
+## Lower \(q\) across the full slack range
+
+The same high-\(f\) footprint extends to the closed cell
+\[
+ (y,f,q,L)\in[67/200,273/800]\times[27/5000,11/2000]
+ \times[2/5,11/25]\times[0,47/4000].
+\]
+The cell meets the original high-\(f\) region at \(q=11/25\) for the entire slack range. At trial \(3583/250\) and marked square \(5427/20000\), the signed trace \(t\) is at least \(1593/40000\) on the cell. The same signed floor and mixed and retained credits therefore apply throughout.
+
+The verifier checks that 48 closed panels cover all 3,645 coordinate strata induced by their endpoints. The ordered deficit trees have 4,101 positive leaves, and exchanging the two marginals covers the other order. The directed floor on the whole cell is \(E\ge104411/10^{12}>0\). The subcell \(L\ge3/500\) needs one deficit leaf and gives the stronger lower bound \(223362402/10^{12}\).
+
+Run from this directory with assertions enabled.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_lower_q.py | cmp - lower-q.exact.json
+~~~
+
+[Verifier](verify_lower_q.py) · [Exact transcript](lower-q.exact.json)
