@@ -25,10 +25,11 @@ reciprocal sum and among minimizers minimize the sum of squared
 reciprocals. For two reciprocals above one at fixed pair sum, $`F`$ is
 constant plus a coefficient divided by their product. The minimum either
 equalizes the pair or brings one to one. Thus the nonunit reciprocals all
-coincide. With at least two unit squares the minimum over the allowed
+coincide. With two to four unit squares the minimum over the allowed
 reciprocal sums occurs at $`2+3/v_0`$, and the replay checks each such
 spectrum. With zero or one unit square the minima without the sum
-restriction are one and $`2/3`$. This gives
+restriction are one and $`2/3`$. With five unit squares $`F=6`$.
+These cases give
 $`e_5\le e_4/(2+3/v_0)`$, which also holds when any square vanishes.
 
 At squared latitude $`t=1/6`$, expand the matrix fourth minors of
