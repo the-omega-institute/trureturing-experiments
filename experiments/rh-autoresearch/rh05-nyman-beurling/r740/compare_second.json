@@ -1,0 +1,25 @@
+{
+  "scope": "complete original-source and endpoint comparison",
+  "program_sha256": "8a78d277025911760d14166444f528381794950ed9c8c7fa52cbdfad7da3d007",
+  "input_sha256": {
+    "second_cubic.py": "9308dc2a01f9354d54d0110e669b9f434ea101a18d30f9232660329a607d3b8b",
+    "second_cubic.json": "354acbec7a2e7c824e08bd38e3e30852f1d0f2522ce60f2d97cbb1364819523d",
+    "review/second_odd_review.py": "15b8e505f7469088649c41ef4d66735072f8d3709664f80ae5c4175f3a22898f",
+    "review/second_odd_review.json": "66c2ff63d1adc2093b52ca2e79a36c9d194a7213d53de5a8b86d0ada43738483"
+  },
+  "checks": {
+    "review_seal_before_producer_access": 2,
+    "all_current_dependency_hashes": 18,
+    "independent_complete_cap_or_width_overlap": 2,
+    "both_full_physical_parent_endpoints": 2,
+    "independent_anchor_or_endpoint_floor": 24,
+    "literal_physical_and_Harg_denominators": 4,
+    "both_conditional_uniform_root_screens": 2,
+    "strict_fixed_supplier_stopping_floor": 1,
+    "no_reacquisition": 1,
+    "no_Lean_acceptance": 1
+  },
+  "total_checks": 57,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
