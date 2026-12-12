@@ -1,0 +1,40 @@
+{
+  "scope": "Exact comparison of sealed cubic-moment acquisitions and quadratic duals.",
+  "source_sha256": "5fcf00e81f41c112bdc348d14da52f6a945d855ab6f89bef23bf46f61fdb35e1",
+  "files_sha256": {
+    "degree_five_moments.py": "dae868c9e2458569fa1ced3ac377486d0d8d826402aba0d6556531f1d0c4e9db",
+    "quadratic_support.py": "8ccc2e8e9d830801161fc0263b99b21487eb1739f9a3b781b5ae4c6fd1aa027d",
+    "quadratic_support.json": "13598b77b75426fbce5c0b167dc3bc4d805f516c9a1c130112661e0fac105220",
+    "review/quadratic_review.py": "22188b57f2c2c3ad919c66dccf4eb5fbe83712bda3b0fb87627e2fea7d772952",
+    "review/quadratic_review.json": "38ce9b6e5398cc887887b945611f181b52c903b4826004ab5c615627dc431bb7",
+    "review/refinement_check.py": "3a55604b942f1eca8d8cf8b149beb60e4aa335b5fecf0803d300976584305e3d",
+    "review/refinement_check.json": "d78c086ed3ffea4394139f5b1a2b976c268305fa7b61bdd1174c78121ab71a8a"
+  },
+  "checks": {
+    "current_source_hash": 2,
+    "dependency_hash": 12,
+    "independent_sealed_implementation": 1,
+    "eighteen_new_cubic_observations_exact": 18,
+    "seventy_two_original_observations_exact": 72,
+    "seventeen_inherited_prefix_second_moments_exact": 17,
+    "four_original_certificates_exact": 28,
+    "four_scaled_source_gains_exact": 4,
+    "both_complete_endpoint_gains_exact": 1,
+    "complete_signed_center_radius_exact": 1,
+    "complete_infinite_interval_exact": 1,
+    "complete_32K_continuation_literal": 1,
+    "twenty_original_occurrences": 1,
+    "nineteen_other_heads_literal": 19,
+    "nineteen_other_radii_literal": 19,
+    "no_new_cutoff_or_log_grid_node": 1,
+    "native_original_obligations_retained": 1,
+    "unverified_supplier_and_formal_boundaries_explicit": 1,
+    "current_refinement_source_hash": 1,
+    "current_refinement_dependency_hashes": 1
+  },
+  "total_checks": 202,
+  "producer_checks": 84667,
+  "independent_checks": 76089,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}

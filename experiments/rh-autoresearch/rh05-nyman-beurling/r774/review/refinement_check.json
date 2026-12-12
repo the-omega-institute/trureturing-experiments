@@ -1,0 +1,59 @@
+{
+  "scope": "Post-seal cross-comparison and repeated-node quadratic controls.\n\nThis file reads the concurrent producer only after the independent acquisition\nand certificate result was sealed. No Lean acceptance or root existence claim.\n",
+  "source_sha256": "3a55604b942f1eca8d8cf8b149beb60e4aa335b5fecf0803d300976584305e3d",
+  "checks": {
+    "positive_tau_difference_for_distinct_or_repeated_nodes": 660,
+    "exact_repeated_node_Hermite_gamma": 165,
+    "positive_four_node_tau_difference_including_repetitions": 7095,
+    "repeated_or_distinct_node_rational_interpolation_identity": 7095,
+    "same_box_support_signs_with_repeated_node": 5775,
+    "exact_distinct_node_gamma": 495,
+    "all_eighteen_R_observations_match_independent_seal": 18,
+    "all_seventeen_original_second_prefix_moments_match": 17,
+    "all_four_actual_quadratic_multipliers_and_moments_match": 4,
+    "all_four_actual_scaled_child_gains_match": 4,
+    "both_complete_endpoint_gains_match": 1,
+    "complete_center_and_radius_match": 1,
+    "physical_F_minus_source_correctly_swaps_endpoint_gains": 1,
+    "native_full_chart_determinant_and_positive_denominators": 1,
+    "complete_anchor_displacement_and_same_window": 4,
+    "producer_anchor_values_match_independent_formula": 4,
+    "conditional_new_lower_anchor_sign": 1,
+    "conditional_new_upper_anchor_sign": 1,
+    "unverified_original_supplier_and_Lean_boundaries_not_claimed": 1
+  },
+  "total_checks": 21343,
+  "distinct_cases": 495,
+  "repeated_cases": 165,
+  "conditional_anchors": [
+    {
+      "v": "509461/1000000",
+      "lower": "[2.05234479730057911342894196807655586796646958e-300 +/- 2.81e-345]",
+      "upper": "[2.27432417683172274100533792520820002497350424e-298 +/- 4.39e-344]"
+    },
+    {
+      "v": "509695/1000000",
+      "lower": "[-2.27547328191239866388486844895010999556088204e-298 +/- 4.01e-343]",
+      "upper": "[-2.16725530536817140138199434226755292670424923e-300 +/- 3.81e-345]"
+    },
+    {
+      "v": "509462/1000000",
+      "lower": "[1.07071501920853273157466541633255948718147502e-300 +/- 4.43e-345]",
+      "upper": "[2.26450787905080227718679515969076006116565429e-298 +/- 3.89e-343]"
+    },
+    {
+      "v": "509694/1000000",
+      "lower": "[-2.26566567410327074913046116468999357592621963e-298 +/- 8.24e-345]",
+      "upper": "[-1.18649452445537992594126591625591096323800862e-300 +/- 1.59e-345]"
+    }
+  ],
+  "dependency_sha256": {
+    "r774/quadratic_support.py": "8ccc2e8e9d830801161fc0263b99b21487eb1739f9a3b781b5ae4c6fd1aa027d",
+    "r774/degree_five_moments.py": "dae868c9e2458569fa1ced3ac377486d0d8d826402aba0d6556531f1d0c4e9db",
+    "r774/quadratic_support.json": "13598b77b75426fbce5c0b167dc3bc4d805f516c9a1c130112661e0fac105220",
+    "r774/review/quadratic_review.py": "22188b57f2c2c3ad919c66dccf4eb5fbe83712bda3b0fb87627e2fea7d772952",
+    "r774/review/quadratic_review.json": "38ce9b6e5398cc887887b945611f181b52c903b4826004ab5c615627dc431bb7"
+  },
+  "Lean_acceptance_claimed": false,
+  "original_root_existence_claimed": false
+}
