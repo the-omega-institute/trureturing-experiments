@@ -184,3 +184,7 @@ weights \(1/60\). For the centered common-affine derivative, the worst-case
 first-harmonic loss lies in \([0.395511737709,0.409267708890]\) over both caps.
 Each fixed membership selects complete signed rows 1 and 2 and arbitrary signed
 high modes. [Uniform 60-point certificate and replay](uniform60/README.md)
+
+For this same model, two fixed 48-phase layouts have certified lower bounds
+on their worst-case loss for every nonnegative normalized set of weights.
+[Fixed-layout certificates and replay](fixed48/README.md)
