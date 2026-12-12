@@ -1,0 +1,54 @@
+{
+  "scope": "Exact small-fiber audit distinguishing coarse child estimates from pinned-coordinate LP.\n\nFor decreasing weights, both emitted child interval endpoints increase strictly\nwith left normalized positive mass u. Pinning the last-left coordinate z only\nrestricts u; emitted sharp sum-only child envelopes forget that coordinate.\nThe exact coordinate-constrained LP retains it and obeys unique-profile criteria.\nThese finite checks support the written proof and are not Lean acceptance.\n",
+  "program_sha256": "0bbba15ab65251e2a13944d5c46c3fa989b77fe83a787c3cab3476e3fa991a8b",
+  "source_dependency_sha256": "770d3a25a10bf9020596e81addcf5f78ac62afc6095aa79d77b7b2a2f2da58fd",
+  "counterexample": {
+    "a": 0,
+    "c": 3,
+    "b": 4,
+    "C": "1",
+    "s": "0",
+    "q": "0",
+    "actual_array": [
+      "1",
+      "0",
+      "0",
+      "-1"
+    ],
+    "parent": [
+      "-184/225",
+      "184/225"
+    ],
+    "child_intervals": [
+      [
+        "-9/16",
+        "121/144"
+      ],
+      [
+        "-9/400",
+        "-9/400"
+      ]
+    ],
+    "actual_weighted_value": "291/400",
+    "parent_unique_upper_c_coordinate": "-1"
+  },
+  "checks": {
+    "strict_left_right_weight_separation": 42,
+    "unconstrained_min_left_mass_attains_parent_lower": 938,
+    "unconstrained_max_left_mass_attains_parent_upper": 938,
+    "pinned_coordinate_feasible_mass_interval_iff": 4690,
+    "mass_interval_endpoints_attained_by_actual_pinned_arrays": 3850,
+    "sharp_coarse_minimax_formula": 3850,
+    "coarse_strict_gain_criteria_depend_on_mass_interval": 3850,
+    "coarse_explicit_coordinate_gain_criteria": 3850,
+    "exact_pinned_LP_upper_unique_profile_criterion": 3850,
+    "exact_pinned_LP_lower_unique_profile_criterion": 3850,
+    "lower_extremizer_is_negative_upper_at_negative_sum": 3850,
+    "both_coarse_endpoints_strictly_increasing_with_quantitative_gap": 1764,
+    "explicit_counterexample_upper_zero_gain": 1,
+    "explicit_counterexample_coordinate_mismatches_unique_upper": 1,
+    "explicit_counterexample_actual_array_realizes_reported_mass": 1
+  },
+  "total_checks": 35325,
+  "Lean_acceptance_claimed": false
+}
