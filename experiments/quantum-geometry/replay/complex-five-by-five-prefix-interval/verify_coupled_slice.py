@@ -1,0 +1,80 @@
+"""Exact arithmetic for the coupled top/bottom spectral bundle calculation."""
+
+from fractions import Fraction as Q
+from pathlib import Path
+from runpy import run_path
+
+
+def verify(replay_path):
+    tools = run_path(str(replay_path))
+    add, mul, scale, check = (tools[name] for name in ("add", "multiply", "scale", "check"))
+    one, b = {(): 1}, {(0,): 1}
+    right = (one, b, add(scale(b, 2), scale(one, -2)))
+    left = (one, add(b, scale(one, -3)), add(scale(b, -2), scale(one, 4)))
+    denominator = tuple(
+        add(*(mul(right[i], left[degree - i])
+              for i in range(3) if 0 <= degree - i < 3))
+        for degree in range(4)
+    )
+    inverse = [one]
+    for degree in range(1, 4):
+        inverse.append(scale(add(*(mul(denominator[i], inverse[degree - i])
+                                   for i in range(1, degree + 1))), -1))
+    b_minus_one = add(b, scale(one, -1))
+    b_minus_two = add(b, scale(one, -2))
+    quotient_c3 = mul(add(scale(b, 2), scale(one, -3)),
+                      add(one, scale(mul(b_minus_one, b_minus_two), -2)))
+    check(inverse[3] == quotient_c3, "degree-six inverse Whitney formula")
+    check(all(coefficient % 2 == 0 for degree, coefficient in quotient_c3.items() if degree)
+          and quotient_c3[()] % 2 == 1, "odd quotient coefficient for all integral first classes")
+
+    # Convexity in the coefficient spread and concavity in the spectral level.
+    maximum_a, minimum_y = Q(167, 1250), Q(3, 10)
+    gamma, kappa, mark = Q(25, 24), Q(1262, 621), Q(5427, 20000)
+    budget = Q(50, 3)*maximum_a**2
+    marked_gap = gamma*minimum_y**2 + kappa*mark*(1-maximum_a-mark-3*minimum_y/4)-budget
+    check(marked_gap == Q(4517893, 13800000000), "strict marked trace gap")
+    check(2*gamma*minimum_y - 3*kappa*mark/4 == Q(194507, 920000),
+          "monotonic marked trace gap")
+    x0, x1 = -Q(3, 4), -Q(23, 50)
+    check(x0*x0+x1*x1+(x0+x1)**2/3 > Q(5, 4), "orthogonal trace margin")
+    check(3-maximum_a+4*maximum_a*x1 > Q(13, 5), "orthogonal trace lower bound")
+    endpoints = (Q(1, 5), Q(1, 2))
+    endpoint_gaps = tuple(gamma*minimum_y**2+kappa*z*(1-maximum_a-z-minimum_y/2)-budget
+                          for z in endpoints)
+    check(endpoint_gaps == (Q(1910687, 310500000), Q(5015207, 310500000)),
+          "strict spectral interval exclusion at both endpoints")
+    check(2*gamma*minimum_y - kappa*endpoints[-1]/2 == Q(581, 4968),
+          "monotone spectral interval exclusion")
+    projection_bound = gamma*Q(4663, 10000)**2 + kappa*mark*(1-maximum_a-mark-Q(4663, 10000))-budget
+    check(projection_bound == Q(313, 29440000), "marked spread upper endpoint")
+    check(1-maximum_a-mark-Q(4663, 10000) == Q(103, 800), "fourth-square lower endpoint")
+    check(Q(4, 5) * Q(103, 1600) / Q(9, 5) == Q(103, 3600),
+          "paired lower-block improvement in the two-marginal estimate")
+
+    a, y, mark, rho = Q(167, 1250), Q(7, 20), Q(5427, 20000), Q(27, 100)
+    spectrum = (1, 1, mark, rho, 0)
+    trace0 = sum(spectrum)
+    f0 = (trace0 - 2)**2 + 2 - sum(r*r for r in spectrum)
+    ceiling = Q(50, 3)*a*a - Q(25, 24)*y*y
+    marked_slack = ceiling - Q(1262, 621)*mark*(trace0 - 2 - mark)
+    check(marked_slack == Q(965537, 46000000), "relative slack at the marked spectrum")
+
+    # For a coupled zero that is a rank-three partial isometry, F1 = 0 and S >= rho.
+    # The quadratic in p is p² F0 + 2p(1-p) rho, maximized inside the unit interval here.
+    p = rho / (2*rho-f0)
+    height = p*p*f0 + 2*p*(1-p)*rho
+    check(0 < p < 1 and height == rho*rho/(2*rho-f0), "maximal phase mean")
+    check(f0/4 + rho/2 - ceiling == Q(1403, 800000), "midpoint contradiction")
+    check(rho > ceiling and (rho-ceiling)**2 > ceiling*(ceiling-f0),
+          "two-slice positivity condition excludes the partial isometry")
+    check(height > ceiling, "optimized partial-isometry contradiction")
+
+    print("Coupled Chern quotient: degree-six coefficient is odd for every integral b")
+    print(f"Marked trace {trace0}; marked F {f0}; ceiling {ceiling}")
+    print(f"Optimal p {p}; guaranteed phase mean {height}; positive excess {height-ceiling}")
+    print(f"Squared discriminant margin {(rho-ceiling)**2-ceiling*(ceiling-f0)}")
+
+
+if __name__ == "__main__":
+    verify(Path(__file__).with_name("replay.py"))
