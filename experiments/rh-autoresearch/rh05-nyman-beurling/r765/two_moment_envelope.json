@@ -1,0 +1,20 @@
+{
+  "scope": "Exact convex-weight box envelopes with mass and first position moment.\n\nAt most four candidates, independent of block length; a chord gives the dual\ncertificate. No new original arithmetic moment is acquired by this diagnostic.\n",
+  "source_sha256": "53c869d4db7b5db23c3f3e3b6bcfae760528d932f381357aecff52b332356027",
+  "feasible_fibers": 984,
+  "maximum_candidates_observed": 3,
+  "checks": {
+    "constant_candidate_bound": 984,
+    "both_fixed_sum_endpoints_improve_or_equal": 984,
+    "sharp_per_endpoint_first_moment_strictness": 984,
+    "primal_feasibility": 945,
+    "exact_telescoping_objective": 945,
+    "chord_dual_sign_certificate": 945,
+    "original_first_prefix_moment_requires_V_difference": 5630,
+    "omitted_V_term_fails_one_site_control": 1,
+    "huge_virtual_fiber_constant_candidate_bound": 10
+  },
+  "total_checks": 11428,
+  "actual_W_acquired": false,
+  "Lean_acceptance_claimed": false
+}
