@@ -12,7 +12,7 @@ At $`a=167/1250`$, $`y=7/20`$, $`\Delta=0`$, and marked squared spectrum
 $`(1,1,5427/20000,27/100,0)`$, the coupled trace satisfies
 
 $$
-2.822004864313783 < T(B) < 2.9533.
+2.822004864313783 \lt T(B) \lt 2.9533.
 $$
 
 The upper endpoint uses the coupled compression. The lower endpoint holds
@@ -63,7 +63,7 @@ $$
 Rotate the phases so that the first coefficient is real and nonnegative.
 The average at angles $`3\pi/4`$ and $`-3\pi/4`$ cancels the second harmonic
 and gives $`m\ge\sqrt2|a_1|`$. Let $`r=\lVert E\rVert_F^2`$ and $`e=r-\rho`$.
-The verified upper bracket gives $`r\le3x/(1+x)<2\rho`$. The larger
+The verified upper bracket gives $`r\le3x/(1+x)\lt2\rho`$. The larger
 squared singular value of $`E`$ is at least $`\rho`$, so the product of its
 two squares is at most $`\rho e`$. Set
 
