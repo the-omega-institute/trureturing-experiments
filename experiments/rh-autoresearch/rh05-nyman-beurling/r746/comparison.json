@@ -1,0 +1,51 @@
+{
+  "scope": "sealed independent comparison of exact M0, strict infinite-tail bound and all-twenty physical reconstruction",
+  "program_sha256": "306d1103c12b4e46656a77aeca9912e38ee34ca4cf1969c9c2272374d9ffcfcc",
+  "dependency_sha256": {
+    "signed_left.py": "d474bb57bfc3740605517f65f166fb0933e3a32194ccb67d1ae50309d4fa3473",
+    "signed_left.json": "8980f7fc39e09acfb0cbf76d1427a92641ddaae54a8e6966b2805e258e99d219",
+    "review/signed_left_review.py": "6c00eefe68f6b8882eec008c478f7170559306fe2071b575467f267ffbe9b0fb",
+    "review/signed_left_review.json": "98d40a3322f4abbc18b7a5dea254c23b2485c510cc1bbf493955a6c68b730f4b",
+    "review/physical_left_review.py": "f3ed64301be296ea8039814a1059f8758c78c935a0b35089d14dda44312bf253",
+    "review/physical_left_review.json": "6c879523b6e47886377d6a8c0c8c13a61cb59e89105224333ee07265ae95c0a6"
+  },
+  "root_band": [
+    "101/200",
+    "37/72"
+  ],
+  "chart_gap_upper": "2/225",
+  "requested19_37_certified": false,
+  "residual_only_best19_37_upper": "[7.66578857686715061508096737490744539469105315651136231142075781636401541546441647981858644947558600245249956854196439611460791780404322964351745793683258307686335573463563396184700e-299 +/- 6.00e-480]",
+  "maximum_parent_endpoint_difference": "[2.768403167140236972454531491512629976126766005547233062158715440825091800896807520095841868420472695e-305 +/- 5.92e-406]",
+  "Lean_acceptance_claimed": false,
+  "universal_prefix_validity_verified": false,
+  "physical_source_realization_verified": false,
+  "checks": {
+    "independent_source_and_result_seals": 4,
+    "current_source_result_binding": 3,
+    "current_direct_dependency": 32,
+    "exact_uncentered_M0_agreement": 1,
+    "exact_D4_agreement": 1,
+    "no_new_nodes": 1,
+    "same_complete_strict_coset": 1,
+    "signed_complete_tail_numerical_agreement": 2,
+    "tail_sign_not_certified": 1,
+    "complete_original_consumer_agreement": 6,
+    "three_other_cosets_unchanged": 1,
+    "native2356_retained": 1,
+    "direct_parent_endpoints_inside_Arb_ball_enclosure": 1,
+    "parent_endpoint_discrepancy_measured": 2,
+    "independent_anchor_interval_inside_main": 4,
+    "anchor_endpoint_discrepancy_measured": 8,
+    "individual_upper_exact_agreement": 4,
+    "individual_stopping_floor_agreement": 4,
+    "both_full_denominator_sizes": 4,
+    "same_anchor_in_same_W": 4,
+    "adopted_conditional_root_band": 1,
+    "exact_chart_gap_bound": 1,
+    "requested_target_and_residual_only_failure": 1,
+    "unchanged_evidence_boundary": 2
+  },
+  "total_checks": 90,
+  "combined_supporting_checks": 2177
+}
