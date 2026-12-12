@@ -96,6 +96,12 @@
       "sha256": "219455afa723123716c4fd50205c6d0f17244848628b3bbdf83352ffcae2848d"
     }
   ],
+  "independent_unequal_weight_comparison": {
+    "fixture_path": "baselines/unequal-weights.json",
+    "fixture_sha256": "260327095f31f28b6069ca6b768ee07ba56cbab6f4a3c3cc44695ab59f8c56ed",
+    "scope": "anchor weights, score and paid length, both cutoff counts, and charged floors",
+    "source_sha256": "c4583606b8e71d4ab17d96f34539201f2ca4a14e22db0bb777519b920b80c275"
+  },
   "local_source_sha": "ddf00182ce718611afbaed7cd08c7917bd2278df",
   "merge_parents": [
     "c41932ad3cd38f929225d5a79a3940ec736c79a9",
@@ -104,7 +110,9 @@
   "r262_fixtures": [
     {
       "package_path": "baselines/r262-exact.json",
-      "sha256": "7e629afcdfd8a55a7c42a77c5c06b39fb8c86ee8a65d249d6fc32bd6063984f8"
+      "scope": "unchanged profile, score, directed signed-mass, and paid-clock comparisons",
+      "sha256": "8cb158f1e8d391b0680f9b53246386108ab4b4b35243f2d2d3831f7ddb8950a9",
+      "source_sha256": "7e629afcdfd8a55a7c42a77c5c06b39fb8c86ee8a65d249d6fc32bd6063984f8"
     }
   ],
   "r263_base_sha256": {

@@ -30,15 +30,22 @@
     ],
     "zero_record_proxy_at_cap": true
   },
-  "r262_matched": {
+  "shallow_exact_directed_cells": 60,
+  "weighted_fold_matched": {
     "capacity_entries": 78,
     "cutoff_entries_per_method": 129,
-    "proxy_and_ideal_bound": "matched",
+    "first_strict_exclusion": 8,
+    "full_profile_reverse_counts": [
+      6,
+      7,
+      8,
+      12
+    ],
+    "ideal_first_strict_exclusion": 8,
     "witness_reverse_counts": [
       6,
       7,
       12
     ]
-  },
-  "shallow_exact_directed_cells": 60
+  }
 }

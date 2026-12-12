@@ -1,6 +1,6 @@
 # Conditional reverse-cylinder exclusion at paid cap 1293
 
-Fix the registered deterministic nine-symbol controller, common supported public label, signed frame, assignment \(+1\), and precommitted larger-allowance instrument schedule. The instrument commits before each fresh fair basis draw. Each active observation, including erasure, costs one attempt. Pad to the paid horizon with observations from the prescribed schedule and freeze an original decision after it stops. Use the registered row hulls at every supported full raw history and rectangular pasting of attained rows. The two anchors \(u=72\) and \(v=83\) have the same suffix-law family for each hypothesis on the common padded horizon \(n=1291\). The first-record continuations 0 through 4 are free. Release both R137 conditional floors at \(51,u,v\). At the other 33 late two-record prefixes, retain both directed R137 lower endpoints minus \(1/6000000\). [Registration](inputs/folded-singlet-herald-transport.md) · [Accepted fold and parent bound](accepted/folded-singlet-cap1293-prefix-free-parents.md)
+Fix the registered deterministic nine-symbol controller, common supported public label, signed frame, assignment \(+1\), and precommitted larger-allowance instrument schedule. The instrument commits before each fresh fair basis draw. Each active observation, including erasure, costs one attempt. Pad to the paid horizon with observations from the prescribed schedule and freeze an original decision after it stops. Use the registered row hulls at every supported full raw history and rectangular pasting of attained rows. The two anchors \(u=72\) and \(v=83\) have the same suffix-law family for each hypothesis on the common padded horizon \(n=1291\). The first-record continuations 0 through 4 are free. Release both R137 conditional floors at \(51,u,v\). At the other 33 late two-record prefixes, retain both directed R137 lower endpoints minus \(1/6000000\). [Registration](../../folded-singlet-herald-transport.md) · [Accepted fold and parent bound](../folded-singlet-cap1293-prefix-free-parents.md)
 
 Let \(A\) be worst null acceptance and \(B\) worst signal rejection on the good port, with subscript 0 for the root and \(u,v\) for the anchors. Write \(D=\{\text{accept at }u,\ \text{reject at }v\}\) and \(R=\{\text{reject at }u,\ \text{accept at }v\}\) as sets of padded suffix words. Assume \(D\subseteq E\), where every legal law under hypothesis \(H\) gives \(P_H(E)\le U_H\) for the available mass upper bounds. Also assume \(R_0=\bigcup_{z\in Z}[z]\subseteq R\) for a supplied prefix-free list \(Z\) of nonempty words over \(\{7,8\}\). Membership means that both indicated decisions hold throughout each listed cylinder. The list of words specifies the premise independently of whether a controller satisfying it has been exhibited.
 
@@ -17,17 +17,19 @@ G&=5673319286607/(2^{48}-1),&&&
 {70368744177663750000000000000000000000000000000}.
 \end{aligned}
 \]
-The directed support bound is \(wA+B\ge G\) for a deterministic 1291-record test in the registered suffix model. In the accepted attained-row fold the two anchors have null weights \(0,2wf\) and signal weights \(f,f\). The other terms have a directed lower bound \((1+w)t+\delta-2fG\). Indeed, the inherited checker adds the other contributions and \(2fG\), then subtracts the budget \((1+w)t\) to obtain \(\delta\). Leaving the original anchor risks in that fold gives
+The directed support bound is \(wA+B\ge G\) for a deterministic 1291-record test in the registered suffix model. The attained signal row \(S_0\) gives first-record reaches \(9/50\) at both 7 and 8. At the second record it assigns \(1/10\) to 2 and \(3/50\) to 3. The anchor signal weights are therefore \(f=9/500\) and \(g=27/2500\). Set \(T=f+g=18/625\), so \(T/f=8/5\). The attained weighted null reaches at 7 and 8 are \((9/50)w\) each. The second null row \(N_1\) has probabilities 0 and \(4/25\) at 2 and 3, giving anchor weights 0 and \(wT\).
+
+The inherited checker adds the other directed contributions and \(TG\), then subtracts \((1+w)t\) to obtain \(\delta\). Leaving the original anchor risks in that fold gives
 \[
-wA_0+B_0\ \ge\ (1+w)t+\delta-2fG + f(2wA_v+B_u+B_v). \tag{1}
+wA_0+B_0\ \ge\ (1+w)t+\delta-TG+wT A_v+f B_u+g B_v. \tag{1}
 \]
 This step uses attained rows and the directed support and floor bounds for the original controller. The packed grid and the accepted replay pin the directed constants. [Inherited fold checker](../folded-singlet-cap1293-single-cylinder.py) · [Public fold replay](../folded-singlet-cap1293-single-cylinder.md#reproduce-from-public-inputs)
 
 ## Forward mass bounds
 
-For fixed cylinders, start with value 1 at their prefix-free leaves and value 0 off the occupied tree. At each ancestor maximize the row dot product of its nine child bounds, over the null bank or the enclosing signal bank. Conditional on a full raw past, the next-symbol distribution lies in the relevant hull. The leaf bounds and backward induction therefore bound the probability at each compatible history. For a prefix-free capped parent \(p\), the \(k_p\) possible length-\(m_p\) descendant cylinders are disjoint and each has conditional mass at most \(q_H^{m_p}\) by repeated conditioning, where \(q_H\) is the largest entry of the corresponding bank. The leaf bound is then \(\min(1,k_p q_H^{m_p})\). [Accepted parent bound](accepted/folded-singlet-cap1293-prefix-free-parents.md)
+For fixed cylinders, start with value 1 at their prefix-free leaves and value 0 off the occupied tree. At each ancestor maximize the row dot product of its nine child bounds, over the null bank or the enclosing signal bank. Conditional on a full raw past, the next-symbol distribution lies in the relevant hull. The leaf bounds and backward induction therefore bound the probability at each compatible history. For a prefix-free capped parent \(p\), the \(k_p\) possible length-\(m_p\) descendant cylinders are disjoint and each has conditional mass at most \(q_H^{m_p}\) by repeated conditioning, where \(q_H\) is the largest entry of the corresponding bank. The leaf bound is then \(\min(1,k_p q_H^{m_p})\). [Accepted parent bound](../folded-singlet-cap1293-prefix-free-parents.md)
 
-For the R261 profile the forward container includes \([1773]\) and optional tails below \(3776\) and \(3777\), of respective lengths two and three over \(\{1,2,5,6,7,8\}\). In each group one digit short of the end, allow one last digit when the first tail digit is 7 and two otherwise. Keep the heaviest one or two words per group according to its cap, then choose the heaviest \(K\) of those words for pooled cap \(K\). To see that this computes the exact signal capacity, use the attained row \(S_1\) at the root and at prefix \(177\), and \(S_2\) from prefix \(377\) along the optional branches. These rows attain all required signal column maxima jointly at the indicated prefixes. Columns 7 and 8 are constant along the intermediate steps. Each optional word therefore has mass bounded by \(S_1(3)(9/50)^2\) times the product of its \(S_2\) entries from the fourth digit onward, and the same pasted law attains all these bounds together with \(S_1(1)(9/50)^2 S_1(3)\) for \([1773]\). The ranking gives 77 available slots and \(U_S(77)=49569327/195312500000\). [Registered row literals](inputs/folded-singlet-charged-nine-symbol-tolerance.py) · [Ranking and capacity replay](checker.py)
+For the R261 profile the forward container includes \([1773]\) and optional tails below \(3776\) and \(3777\), of respective lengths two and three over \(\{1,2,5,6,7,8\}\). In each group one digit short of the end, allow one last digit when the first tail digit is 7 and two otherwise. Keep the heaviest one or two words per group according to its cap, then choose the heaviest \(K\) of those words for pooled cap \(K\). To see that this computes the exact signal capacity, use the attained row \(S_1\) at the root and at prefix \(177\), and \(S_2\) from prefix \(377\) along the optional branches. These rows attain all required signal column maxima jointly at the indicated prefixes. Columns 7 and 8 are constant along the intermediate steps. Each optional word therefore has mass bounded by \(S_1(3)(9/50)^2\) times the product of its \(S_2\) entries from the fourth digit onward, and the same pasted law attains all these bounds together with \(S_1(1)(9/50)^2 S_1(3)\) for \([1773]\). The ranking gives 77 available slots and \(U_S(77)=49569327/195312500000\). [Registered row literals](../folded-singlet-charged-nine-symbol-tolerance.py) · [Ranking and capacity replay](checker.py)
 
 ## Required reverse union and deterministic replacement
 
@@ -45,7 +47,7 @@ Induction conditions on the next record at every supported full raw history. Eac
 \[
 \bar A=30652413611/10^{12},\qquad
 \bar B=31196894583/10^{12},\qquad
-\gamma=2w+1-2(w\bar A+\bar B)=729043147133838087/250000000000000000.
+\gamma=1+(T/f)(w-w\bar A-\bar B)=791543147133838087/312500000000000000.
 \]
 
 ## Risk comparison and charging
@@ -58,20 +60,19 @@ B_v\ge B'_v-\eta\bar B.
 \]
 The modified decisions agree throughout \(R_0\), so their forward disagreement is contained in \(E\). Under any common signal law the difference of their rejection probabilities at \(v\) and \(u\) is at most \(P_S(E)\le U_S\). Taking the supremum of the rejection probability at \(v\) bounded by the rejection probability at \(u\) plus \(U_S\) gives \(B'_v-B'_u\le U_S\). The support bound at the modified \(v\) yields
 \[
-2wA'_v+B'_u+B'_v=2(wA'_v+B'_v)-(B'_v-B'_u)\ge 2G-U_S.
+wT A'_v+f B'_u+g B'_v=T(wA'_v+B'_v)-f(B'_v-B'_u)\ge TG-fU_S.
 \]
 Inserting the three risk comparisons into (1) gives
 \(wA_0+B_0\ge (1+w)t+\delta-f(U_S-\gamma\eta)\).
 
-When \(U_N\) is available, the original acceptance-indicator difference at \(u,v\) is also at most \(\mathbf{1}_E\), giving \(A_u-A_v\le U_N\) on the common null family after taking suprema. In (1) split the anchor term as \((wA_u+B_u)+(wA_v+B_v)-w(A_u-A_v)\) and use the support bound at both originals. This gives \(wA_0+B_0\ge (1+w)t+\delta-cU_N\). With \(L\) the smaller available weighted loss bound, the premise \(C(A_0)\le1/100\) implies \(A_0\le t\), so \(B_0\ge t+\delta-L\). The no-call has unit loss and zero paid attempts. Charging once at the root yields
+When \(U_N\) is available, the original acceptance-indicator difference at \(u,v\) is also at most \(\mathbf{1}_E\), giving \(A_u-A_v\le U_N\) on the common null family after taking suprema. In (1) split the anchor term as \(f(wA_u+B_u)+g(wA_v+B_v)-wf(A_u-A_v)\) and use the support bound at both originals. This gives \(wA_0+B_0\ge (1+w)t+\delta-cU_N\). With \(L\) the smaller available weighted loss bound, the premise \(C(A_0)\le1/100\) implies \(A_0\le t\), so \(B_0\ge t+\delta-L\). The no-call has unit loss and zero paid attempts. Charging once at the root yields
 \[
 C(B_0)\ge 1/100+(1-a)(\delta-L).
 \]
 
-For \(K=77\) and seven depth-seven cylinders, the signal loss uses \(\eta=7(9/50)^7\). The resulting exact charged miss floor is
+For \(K=77\) and eight depth-seven cylinders, the signal loss uses \(\eta=8(9/50)^7\). The resulting exact charged miss floor is
 \[
-\frac{38705455032045926461679747413482063864302236031}
-{3870508794742677616938045000000000000000000000000}
+\frac{193526955914833208354339629887555740922298967611}{19352543973713388084690225000000000000000000000000}
 > \frac1{100}.
 \]
-Any policy whose reverse disagreement contains at least seven such cylinders admits a choice of seven, so the same exclusion follows. With six, the displayed inequality at the full forward capacity gives a floor below \(1/100\) even at \(\gamma=2w+1\), corresponding to a hypothetical zero-error replacement. This identifies the cutoff for this inequality. Forward containment, reverse membership, the retained-floor regime and the fixed model are hypotheses of the result. Feasibility at smaller reverse counts and unrestricted cap-1293 feasibility remain open here. [Exact case calculations](exact.json) · [R262 cutoff data](baselines/r262-exact.json)
+Any controller whose reverse disagreement contains at least eight such cylinders admits a choice of eight. With seven, the same bound leaves feasibility open even at the ideal zero-error credit \(\gamma=1+(T/f)w\). Forward containment, reverse membership, the retained floors and the fixed model are premises. Unrestricted cap-1293 feasibility remains open. [Exact cases](exact.json) · [Independent weighted-fold comparison](baselines/unequal-weights.json)

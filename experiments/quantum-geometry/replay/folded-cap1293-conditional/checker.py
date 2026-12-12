@@ -33,7 +33,7 @@ SINGLE_JSON = "single-cylinder.json"
 MULTIPLE_JSON = "folded-multiple-cylinders.json"
 PARENTS_JSON = "folded-prefix-free-parents.json"
 R262_PINS = {
-    R262_EXACT: "7e629afcdfd8a55a7c42a77c5c06b39fb8c86ee8a65d249d6fc32bd6063984f8",
+    R262_EXACT: "8cb158f1e8d391b0680f9b53246386108ab4b4b35243f2d2d3831f7ddb8950a9",
 }
 LANDED_PINS = {
     MULTIPLE + ".md": "30eff5d2b97fcb7793e45bc198c1c7ec6df7e661facb3f40c89192d87eb5d34d",
@@ -103,10 +103,15 @@ class Model:
     c: Q
     f: Q
     delta: Q
+    second_anchor_signal: Q
 
     @property
     def w(self):
         return self.c / self.f
+
+    @property
+    def pooled_signal_ratio(self):
+        return (self.f + self.second_anchor_signal) / self.f
 
     @property
     def peak(self):
@@ -174,7 +179,13 @@ def load_sources(capture_dir):
     outer = signal + ast.literal_eval(values["signal_outer"].right)
     charge = Q(*(ast.literal_eval(arg) for arg in values["a"].args))
     c, f = map(Q, fold["coefficients"])
-    model = Model(den, null, signal, outer, charge, c, f, Q(fold["delta"]))
+    # The accepted fold attains the first two signal records using S0.
+    signal_root = signal[0]
+    first_anchor_signal = Q(signal_root[7] * signal_root[2], den**2)
+    second_anchor_signal = Q(signal_root[8] * signal_root[3], den**2)
+    require((first_anchor_signal, second_anchor_signal) == (f, Q(27, 2500)),
+            "Accepted anchor signal weights differ")
+    model = Model(den, null, signal, outer, charge, c, f, Q(fold["delta"]), second_anchor_signal)
     require(all(len(row) == len(SYMBOLS) and min(row) >= 0 and sum(row) == den
                 for row in null + outer), "Invalid registered row")
     require(all(row[7] == row[8] == model.peak * den for row in null + outer),
@@ -312,7 +323,7 @@ def proxy_bounds(model, horizon):
     return {
         "accept_at_score_at_least": best - horizon, "paid_records": horizon,
         "size_upper": size, "miss_upper": miss, "weighted_cost_upper": cost,
-        "reverse_credit_multiplier": 2 * w + 1 - 2 * cost,
+        "reverse_credit_multiplier": 1 + model.pooled_signal_ratio * (w - cost),
     }
 
 
@@ -359,6 +370,8 @@ def main():
             "source_pins": pins,
             "paid_cap": CAP, "suffix_horizon": SUFFIX, "release_mask": RELEASED,
             "retained_floor_tolerance": TOLERANCE, "pre_active_charge": model.charge,
+            "anchor_signal_weights": {"72": model.f, "83": model.second_anchor_signal},
+            "pooled_signal_ratio": model.pooled_signal_ratio,
             "cases": {name: check_case(case, model) for name, case in cases.items()},
         }
     except (OSError, ValueError) as error:

@@ -1,6 +1,6 @@
 # Folded cap-1293 inner verifier
 
-Under the registered three-release mask and the disagreement premises in [PROOF.md](PROOF.md), a controller with the full 77-slot R261 forward profile and at least seven required depth-seven reverse cylinders has charged miss above \(1/100\) whenever charged size is at most \(1/100\). At seven cylinders the miss floor is approximately \(0.01000009484144\). The checker also accepts mixed-depth reverse certificates and the two forward container formats from R263.
+Under the registered three-release mask and the disagreement premises in [PROOF.md](PROOF.md), a controller with the full 77-slot R261 forward profile and at least eight required depth-seven reverse cylinders has charged miss above \(1/100\) whenever charged size is at most \(1/100\). At eight cylinders the miss floor is approximately \(0.010000078345137\). The checker also accepts mixed-depth reverse certificates and the two forward container formats from R263.
 
 ## Run
 
@@ -28,11 +28,12 @@ The experimenter supplies forward containment and mandatory reverse membership f
 
 | Full-profile reverse premise | Charged miss floor, rounded | Strict exclusion |
 | --- | ---: | --- |
-| Six depth-seven cylinders | 0.00999977349929 | No |
-| Seven depth-seven cylinders | 0.01000009484144 | Yes |
-| Twelve depth-seven cylinders | 0.01000170155219 | Yes |
-| `777777`, `8888888` | 0.00999995202270 | No |
-| `777777`, `8888887`, `8888888` | 0.01000027336485 | Yes |
+| Six depth-seven cylinders | 0.009999520120449 | No |
+| Seven depth-seven cylinders | 0.009999799232793 | No |
+| Eight depth-seven cylinders | 0.010000078345137 | Yes |
+| Twelve depth-seven cylinders | 0.010001194794512 | Yes |
+| `777777` and `8888888` | 0.009999675182862 | No |
+| `777777`, `8888877`, `8888887`, and `8888888` | 0.010000233407550 | Yes |
 
 ## Source identity
 
@@ -40,4 +41,4 @@ The local source SHA is `ddf00182ce718611afbaed7cd08c7917bd2278df` in `the-omega
 
 The manifest records the accepted repository paths, Git blob IDs, SHA-256 digests, and the commits used for source comparisons. Generated captures are checked against the digests declared by the accepted checkers. [Accepted checker](../folded-singlet-cap1293-prefix-free-parents.py) · [Accepted derivation](../folded-singlet-cap1293-prefix-free-parents.md)
 
-The verification report reproduces all three accepted output files byte for byte, the 78 forward capacities, both 129-entry R262 cutoff tables, the three R262 witnesses, and 60 exact shallow-score comparisons. The R263 case report changes only the R262 fixture names in its provenance map. The proof applies to the registered cap, release mask, and retained floors. Unrestricted cap-1293 feasibility and Chapter 39 native instrument and calibration obligations remain open. [Exact cases](exact.json) · [Verification report](verification.json)
+The verification report reproduces all three accepted output files byte for byte, the 78 forward capacities, both 129-entry cutoff tables, including the corrected unequal-weight cutoff, the three R262 witnesses, and 60 exact shallow-score comparisons. The weighted credit uses the two different signal weights in the accepted fold. The verification checks the corrected cutoff against an independent exact computation. The proof applies to the registered cap, release mask, and retained floors. Unrestricted cap-1293 feasibility and Chapter 39 native instrument and calibration obligations remain open. [Exact cases](exact.json) · [Verification report](verification.json)

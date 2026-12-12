@@ -41,14 +41,18 @@ def dispatch_leaves(path):
     return {j + k: leaves[dispatch[j][int(k)]] for j, k in product(SYMBOLS, repeat=2)}
 
 
-def verify_r262(model, old, dispatch):
+def verify_fold(model, old, dispatch, corrected):
     capacities, forward_words = r261_capacities(model)
     prior = old["profile"]
     require(capacities == tuple(map(Q, prior["forward_maximum_mass_by_count"])), "R262 capacities differ")
     require(forward_words == tuple(prior["full_forward_cylinders"]), "R262 ranking differs")
     proxy = proxy_bounds(model, old["clock_and_fold"]["proxy_horizon"])
-    require(proxy == {**{k: Q(v) if isinstance(v, str) else v for k, v in old["proxy"].items()},
-                      "paid_records": 1284}, "R262 proxy differs")
+    proxy_baseline = {k: Q(v) if isinstance(v, str) else v for k, v in old["proxy"].items()}
+    require(all(proxy[key] == expected for key, expected in proxy_baseline.items()), "Score proxy differs")
+    require(proxy["paid_records"] == corrected["clock"]["replacement paid records"], "Proxy length differs")
+    require(proxy["reverse_credit_multiplier"] == Q(corrected["score"]["gamma"]), "Weighted credit differs")
+    require(model.pooled_signal_ratio == Q(corrected["fold"]["pooled_to_forward_signal_weight"]),
+            "Pooled signal ratio differs")
     depth = old["clock_and_fold"]["reverse_depth"]
     atom = model.peak**depth
     require(atom == Q(prior["fixed_reverse_mass_per_cylinder"]), "R262 reverse atom differs")
@@ -57,13 +61,21 @@ def verify_r262(model, old, dispatch):
     def floor(mass, count, multiplier=credit):
         return charged_floor(model, model.f * (mass - multiplier * count * atom))
 
-    for label, multiplier in (("new", credit), ("signed_mass", Q(1))):
+    for multiplier, expected in ((credit, corrected["minimum_reverse"]["last_excluded_optional_cap_by_count"]),
+                                 (Q(1), prior["signed_mass_last_excluded_count_by_m"])):
         cutoffs = [max((k for k, mass in enumerate(capacities) if floor(mass, m, multiplier) > TARGET),
                        default=-1) for m in range(2**depth + 1)]
-        require(cutoffs == prior[f"{label}_last_excluded_count_by_m"], f"R262 {label} cutoffs differ")
-    ideal = floor(capacities[-1], 6, 2 * model.w + 1)
-    require(ideal == Q(prior["ideal_zero_proxy_full_profile_floor_at_6"]) < TARGET,
-            "R262 ideal six-cylinder comparison differs")
+        require(cutoffs == expected, "Fold cutoff differs")
+    ideal = 1 + model.pooled_signal_ratio * model.w
+    require(ideal == Q(corrected["score"]["ideal_gamma"]), "Ideal proxy credit differs")
+    for method, multiplier in (("count", credit), ("ideal_replacement_count", ideal)):
+        first = next(m for m in range(2**depth + 1) if floor(capacities[-1], m, multiplier) > TARGET)
+        require(first == corrected["minimum_reverse"][method] == 8, "Full-profile cutoff differs")
+    for key, witness in corrected["full_profile"].items():
+        m = int(key)
+        require(floor(capacities[-1], m) == Q(witness["charged_miss_floor"]), "Charged miss floor differs")
+        require(floor(capacities[-1], m, ideal) == Q(witness["ideal_proxy_charged_miss_floor"]),
+                "Ideal charged miss floor differs")
 
     forward = dict.fromkeys(forward_words, Q(1))
     null_mass = row_tree(forward, model.null, model.denominator)
@@ -100,11 +112,11 @@ def verify_r262(model, old, dispatch):
                 f"R262 witness signed maximum differs at m={m}")
         result = check_case({"forward": {"kind": "r261_pooled", "optional_cap": 77},
                              "reverse": list(reverse)}, model)
-        require(result["charged_miss_floor_given_size_cap"] == floor(capacities[-1], m)
-                == Q(witness["new_uniform_floor"]) == Q(prior["full_profile_floors_by_m_6_7_12"][str(m)]),
-                f"R262 checker charged floor differs at m={m}")
+        require(result["charged_miss_floor_given_size_cap"] == floor(capacities[-1], m),
+                f"Charged floor differs at m={m}")
     return {"capacity_entries": len(capacities), "cutoff_entries_per_method": 2**depth + 1,
-            "witness_reverse_counts": [6, 7, 12], "proxy_and_ideal_bound": "matched"}
+            "witness_reverse_counts": [6, 7, 12], "full_profile_reverse_counts": [6, 7, 8, 12],
+            "first_strict_exclusion": 8, "ideal_first_strict_exclusion": 8}
 
 
 def verify_lattice(model):
@@ -151,7 +163,7 @@ def verify_cases(model, parents):
     below = reports["mixed_depth_reverse"]
     above = reports["mixed_depth_reverse_excluded"]
     require(below["required_reverse_mass"] == model.peak**6 + model.peak**7
-            and above["required_reverse_mass"] == model.peak**6 + 2 * model.peak**7
+            and above["required_reverse_mass"] == model.peak**6 + 3 * model.peak**7
             and below["charged_attempts_through_proxy_at_deepest_cylinder"]
             == above["charged_attempts_through_proxy_at_deepest_cylinder"] == CAP
             and not below["strictly_excluded"] and above["strictly_excluded"],
@@ -198,10 +210,11 @@ def main():
     parser.add_argument("--capture-dir", type=Path, required=True, help="outputs from the accepted baseline replay")
     args = parser.parse_args()
     model, pins, paths, old, parents = load_sources(args.capture_dir)
+    corrected = strict_json((PACKAGE / "baselines" / "unequal-weights.json").read_bytes())
     report = {"accepted_replayed": replay_landed(paths, pins),
               "accepted_replay_sha256": {key: digest(paths[key].read_bytes())
                                           for key in (SINGLE_JSON, MULTIPLE_JSON, PARENTS_JSON)},
-              "r262_matched": verify_r262(model, old, dispatch_leaves(paths[DISPATCH])),
+              "weighted_fold_matched": verify_fold(model, old, dispatch_leaves(paths[DISPATCH]), corrected),
               "shallow_exact_directed_cells": verify_lattice(model),
               "checker_cases": verify_cases(model, parents)}
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
