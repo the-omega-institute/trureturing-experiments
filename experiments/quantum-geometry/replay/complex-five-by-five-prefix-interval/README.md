@@ -139,3 +139,7 @@ $`12\le M_{\mathbb C}<14.332`$.
 Recomputing the whole closed spread range at the lower trial gives
 $`12\le M_{\mathbb C}<14.329`$.
 [Refined proof and exact replay](trial-14329.md)
+
+The four closed spread bands at the lower trial give
+$`12\le M_{\mathbb C}<14.32`$.
+[Proof and exact replay](full-spread-1432/README.md)
