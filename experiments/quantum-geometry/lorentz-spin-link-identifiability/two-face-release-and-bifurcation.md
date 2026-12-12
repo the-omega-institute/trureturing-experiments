@@ -52,6 +52,8 @@ If both comparison terms are removed, the free triple can be any common physical
 
 For the fixed secondary branch considered below, either comparison path product has nonzero individual first variation if made free. Its comparison-loop cost has angular derivative of magnitude \(336/625\) before multiplying by \(\lambda\). That path appears in only one active face. The fixed secondary branch therefore loses stationarity when either comparison path product is released. The all-free stationary saddle of #3406, with weights \((14,14,25)\) on the original three paths, is a different finite problem and coexists there with flat global minima.
 
+On this fixed spin-link graph with its two short-arc pins, assign weights \(a,b,\eta,l,r\) to \(f_{01},f_{02},f_{12},f_{13},f_{24}\), with \(a,b,l,r>0\) and \(0\le\eta<\infty\). The physical global minimizer is unique, its Hessian is positive definite, and every positive-weight face has rotation angle in \((0,\pi)\). For weights \((1,1,425/336,625/429,1)\), the minimum is \(10603/15600\) and every unweighted face cost is at least \(1/50\). [Proof](unequal-positive-dual.md) · [Exact replay](replay-unequal-positive-dual.py) · [Recorded output](unequal-positive-dual.replay.json)
+
 ## Full Hessian and simplicity
 
 Let \(q(t)=\cos t\,I+\sin t\,J\). For \(u=I,v=q(t),w=q(-t)\) and anchor lifts \(q(\theta),q(-\theta)\), put
