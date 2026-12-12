@@ -1,0 +1,29 @@
+{
+  "scope": "Compare sealed independent secant certificates with exact rational equality.\n\nThis checks source/data custody and agreement; it does not turn finite\ndiagnostics or inherited physical-premise flags into Lean acceptance.\n",
+  "source_sha256": "b56e34d7519ce3442ecf6cf460a7027a208179c772094f5a0dfa31b0302a2ab4",
+  "dependency_sha256": {
+    "r771/secant_gain.json": "d5674199b283e42ccbdb205b730bbe5d9e4937de3dc26b5855e7876e5abb9d3d",
+    "r771/review/secant_review.json": "b14796f1fa02f2944557e271cd8c33bb47a23bdb14c728ae86c87fe085014bbc"
+  },
+  "checks": {
+    "current_owner_source": 1,
+    "current_review_source": 1,
+    "independent_result_sealed_before_comparison": 1,
+    "unchanged_dependency_bytes": 5,
+    "unchanged_prior_independent_LP": 1,
+    "same_extremum": 2,
+    "same_original_profile_or_mismatch": 10,
+    "same_exact_coefficient_bound_or_ratio": 18,
+    "same_original_equality_capacity_obstruction": 2,
+    "actual_equality_unattainable": 2,
+    "complete_interval_and_radius_literal": 1,
+    "band_and_literal_N_literal": 1,
+    "no_new_original_acquisition": 1,
+    "scope_and_acceptance_boundaries": 1
+  },
+  "total_checks": 47,
+  "producer_assertions": 149713,
+  "independent_assertions": 264339,
+  "combined_supporting_assertions": 414099,
+  "Lean_acceptance_claimed": false
+}
