@@ -1,0 +1,88 @@
+{
+  "scope": "sealed independent first-block split comparison",
+  "program_sha256": "1f5778b226ee98ccaa6cd47729f983554f2bff076c439cca55d73e42c67f9ddd",
+  "sealed_hashes": {
+    "review/first_split_review.py": "4fd83e4a4735589b0387f1e463f48a0352eacb56a32b98b0ba251d273682c238",
+    "review/first_split_review.json": "d73bd498c66901f036bf56aa9d91d7830ba8b8a156258cc91d5a5b7b899fed93"
+  },
+  "primary_program_sha256": "d634343623e7aa1c27a05e09a58f988249d8d03b31d587ab023fc89eacbae004",
+  "primary_result_sha256": "0e961ca0c7d45990283e8cd057e6a442f4999e1cb3f8792523f2f129cfab1f48",
+  "maximum_physical_endpoint_difference": "[3.837256458410130588949491433838335265564078141648402646114157515286891811912027146845880147517633923121579569830432259757268388480386788783570141463041162031184995714731480953677314854371078647262171825338152629856198871e-306 +/- 1.10e-526]",
+  "maximum_blind_anchor_difference": "[3.837256458410130588949491433838335265564078141648402646114157515286891811912027146845880147517633923121579569830432259757268388480386788783570141463041162031184995714731480953677314854371078647262171825338152597731357619e-306 +/- 1.45e-526]",
+  "blind_common_anchors": [
+    "10181/20000",
+    "10203/20000",
+    "2041/4000",
+    "2543/5000",
+    "2551/5000",
+    "318/625",
+    "319/625",
+    "407/800",
+    "5087/10000",
+    "5089/10000",
+    "509/1000",
+    "5091/10000",
+    "51/100",
+    "5101/10000",
+    "5103/10000"
+  ],
+  "conditional_requested_band": [
+    "5089/10000",
+    "2551/5000"
+  ],
+  "primary_stronger_tested_band": [
+    "10179/20000",
+    "2551/5000"
+  ],
+  "primary_stronger_tested_gap_upper": "1/800",
+  "radius_reduction_percent": "[32.11607358823877693043541765548817263925485281200789709529770481930919269405915861004736835952105056013839131433022895219564056574431544359704464328513515769772472339129261863718450211707976413678984792512282510203842686 +/- 2.66e-219]",
+  "first_split_leading_coefficients": [
+    "13/36",
+    "9077/44100",
+    "1712/11025"
+  ],
+  "next_split_leading_savings": [
+    "19136/245025",
+    "37568/1863225"
+  ],
+  "next_split_leading_gain_ratio": "2476019/639243",
+  "fresh_supplier_to_current_Lean_linkage_verified": false,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false,
+  "model_diversity_claimed": false,
+  "checks": {
+    "independent_source_result_seals": 2,
+    "program_identity": 2,
+    "historical_input_identity": 28,
+    "exact_original_X_Z_V": 18,
+    "exact_split_block_data": 30,
+    "complete_intersection_center_radius": 2,
+    "exact_intersection_endpoints": 1,
+    "exact_full_radius_saving": 1,
+    "same_original_prefix_budgets": 2,
+    "all_twenty_occurrences_with_multiplicity": 1,
+    "same_signed_head": 20,
+    "same_radius": 20,
+    "other_heads_literal": 19,
+    "other_radii_literal": 19,
+    "independent_direct_physical_endpoints_in_primary_ball": 1,
+    "outward_magnitude_aggregation_difference_retained": 1,
+    "blind_anchor_inside_primary_bounds": 11,
+    "full_original_denominators": 22,
+    "same_chart_displacement": 11,
+    "additional_blind_anchor_inside_primary_bounds": 8,
+    "bounded_blind_anchor_aggregation_difference": 1,
+    "requested_anchors_independently_computed": 2,
+    "requested_uniform_exterior_signs": 2,
+    "literal_N_and_gap_barrier": 1,
+    "requested_gap_exact": 1,
+    "stronger_tested_gap_exact": 1,
+    "reported_tested_band": 1,
+    "independent_result_sealed_before_producer_read": 1,
+    "inherited_source_read_snapshot_matches": 1,
+    "explicit_claim_boundaries": 1,
+    "first_split_leading_coefficients": 1,
+    "next_subblock_saving_order": 1
+  },
+  "total_checks": 233
+}
