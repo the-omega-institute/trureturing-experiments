@@ -67,3 +67,18 @@ python3 -IBS verify_moderate_f.py --two-tiles | cmp - east-two-tiles.exact.json
 ~~~
 
 [Exact transcripts](east-two-tiles.exact.json)
+
+## Lower \(q\) along the East band
+
+At the same \(y,f,L\) ranges and trial, a third closed certificate extends
+the band to \(q\in[23/50,47/100]\). It shares the complete \(q=47/100\)
+face with the first higher-\(f\) cell, so the three certificates cover
+\(q\in[23/50,49/100]\) for those \(y,f,L\) ranges and all physical shifted
+deficit pairs. The 208 new panels use the refined signed evaluator through
+zero slack. Their directed floor is \(1003568/10^{12}\), also the floor for
+the joined band.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_moderate_f.py --tile east-lower-q.exact.json | cmp - east-lower-q.exact.json
+~~~

@@ -135,8 +135,13 @@ def two_tiles():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--two-tiles"]:
         result = two_tiles()
+    elif len(sys.argv) == 3 and sys.argv[1] == "--tile":
+        expected = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        result, _ = replay_tile(load_sources(), expected)
+        if result["floor_down_1e12"] <= 0:
+            sys.exit("The tile must have a strictly positive directed floor")
     elif not sys.argv[1:]:
         result = main()
     else:
-        sys.exit("Usage: python3 -IBS verify_moderate_f.py [--two-tiles]")
+        sys.exit("Usage: python3 -IBS verify_moderate_f.py [--two-tiles | --tile FIXTURE]")
     print(encode(result))
