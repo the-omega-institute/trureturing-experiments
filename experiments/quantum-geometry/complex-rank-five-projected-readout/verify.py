@@ -3,7 +3,7 @@
 from itertools import product
 
 import numpy as np
-from sympy import I, ImmutableMatrix, Matrix, Rational, cancel, eye, expand
+from sympy import Float, I, ImmutableMatrix, Matrix, Rational, cancel, eye, expand
 from sympy import kronecker_product, simplify, sqrt, symbols, zeros
 
 
@@ -39,7 +39,7 @@ def verify_graph():
     projector = modes * modes.T
     require(modes.T * modes == eye(5), "rank-five orthoprojector")
     t = symbols("t", positive=True)
-    weights = (1, 1, t, t, 0)
+    weights = (Rational(1), Rational(1), t, t, Rational(0))
     raw_witness = w_swap(weights)
     scale = 2 * (1 + t**2)
     slack = scale / (25 * (25 - scale))
@@ -65,6 +65,7 @@ def verify_graph():
             vector = kronecker_product(sqrt(ratio) * ket(i, 5) + phase * ket(j, 5),
                                        sqrt(ratio) * ket(i, 5) - phase * ket(j, 5))
             edge_terms += vector * vector.H / (8 * ratio)
+    require(not edge_terms.atoms(Float), "separable certificate uses exact coefficients")
     residual = Matrix.diag(*[
         0 if i == j and i < 4 else c for i, j in product(range(5), repeat=2)
     ])
