@@ -1,0 +1,331 @@
+{
+  "coordinate_order": [
+    "y",
+    "f",
+    "q",
+    "L"
+  ],
+  "directed_arithmetic_checks": {
+    "floor_brackets": 1041,
+    "lower_roots": 31023,
+    "upper_roots": 19653
+  },
+  "extension_floor_numerator": 76722,
+  "geometry": {
+    "full_union": {
+      "covered_strata": 999,
+      "strata_checked": 1323
+    },
+    "through_right": {
+      "covered_strata": 315,
+      "strata_checked": 315
+    }
+  },
+  "guard_margins": {
+    "crossing_references": [
+      {
+        "level_closed": [
+          "2097/10000",
+          "2097/10000"
+        ],
+        "lower_count": "601051/2621250",
+        "unmarked_excess": "6309/20000",
+        "upper_count": "1301449/2621250"
+      },
+      {
+        "level_closed": [
+          "3727/10000",
+          "3727/10000"
+        ],
+        "lower_count": "2366341/4658750",
+        "unmarked_excess": "3049/20000",
+        "upper_count": "3611159/4658750"
+      },
+      {
+        "level_closed": [
+          "10503/40000",
+          "2637/10000"
+        ],
+        "lower_count": "4694749/13128750",
+        "unmarked_excess": "5229/20000",
+        "upper_count": "8202751/13128750"
+      },
+      {
+        "level_closed": [
+          "5427/20000",
+          "5427/20000"
+        ],
+        "lower_count": "2537441/6783750",
+        "unmarked_excess": "1269/5000",
+        "upper_count": "4350059/6783750"
+      }
+    ],
+    "entry_cap_margin": "1253/2000",
+    "largest_low_square_upper": "5483/20000",
+    "retained_square_lower": "2483/10000",
+    "shifted_capacity_lower": "1253/1989",
+    "strict_trace_lower": "3033/40000",
+    "z_upper": "47/2000"
+  },
+  "guard_slack_interval": [
+    "0",
+    "47/4000"
+  ],
+  "joined_floor_numerator": 28159,
+  "joined_hull": [
+    [
+      "67/200",
+      "273/800"
+    ],
+    [
+      "27/5000",
+      "11/2000"
+    ],
+    [
+      "7/20",
+      "11/25"
+    ],
+    [
+      "0",
+      "47/4000"
+    ]
+  ],
+  "joined_rectangle": [
+    [
+      "339/1000",
+      "273/800"
+    ],
+    [
+      "27/5000",
+      "11/2000"
+    ],
+    [
+      "9/25",
+      "11/25"
+    ],
+    [
+      "0",
+      "1/8000"
+    ]
+  ],
+  "joined_union": [
+    [
+      [
+        "67/200",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "37/100",
+        "11/25"
+      ],
+      [
+        "0",
+        "47/4000"
+      ]
+    ],
+    [
+      [
+        "67/200",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "7/20",
+        "11/25"
+      ],
+      [
+        "1/1000",
+        "47/4000"
+      ]
+    ],
+    [
+      [
+        "339/1000",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "46/125",
+        "37/100"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ],
+    [
+      [
+        "339/1000",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "9/25",
+        "46/125"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ]
+  ],
+  "marked_square": "5427/20000",
+  "panel": {
+    "max_depth": 15,
+    "outside_ordered_leaves": 0,
+    "panel": [
+      [
+        "339/1000",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "9/25",
+        "46/125"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ],
+    "positive_leaves": 516,
+    "tree_sha256": "d2864d20da7bab0381b26865cc9e4d86b18564f682093501ea6d29498fa2db8e",
+    "weakest": {
+      "bracket_1e12": [
+        76722,
+        76723
+      ],
+      "normalized_deficits": [
+        [
+          "5/128",
+          "3/64"
+        ],
+        [
+          "53/64",
+          "107/128"
+        ]
+      ],
+      "path": "01010001100110"
+    }
+  },
+  "physical_deficit_cap_bounds": [
+    "1253/1989",
+    "3173/4973"
+  ],
+  "prior_fixture_sha256": {
+    "lower-q-seam-y-extension.exact.json": "c360ed3a6e2cae1d8730c8feae565c42199f8c450798cf8aac78984a70a0d4e4",
+    "lower-q-seam.exact.json": "7cbc50eb3fabb367b09a363b7e03cedc97110d46c7f02c9711b53110347780e6",
+    "remaining-slack.exact.json": "3e96b22c6be9fadac0e335a4a9431e79e329797f42cb88e2c4cb70fc7e01ff3b"
+  },
+  "root_grid": 100000000000000,
+  "scale": 1000000000000,
+  "seam_floor_numerator": 76722,
+  "shared_faces": {
+    "combined": [
+      [
+        "339/1000",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "46/125",
+        "46/125"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ],
+    "lower": [
+      [
+        "339/1000",
+        "17/50"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "46/125",
+        "46/125"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ],
+    "upper": [
+      [
+        "17/50",
+        "273/800"
+      ],
+      [
+        "27/5000",
+        "11/2000"
+      ],
+      [
+        "46/125",
+        "46/125"
+      ],
+      [
+        "0",
+        "1/8000"
+      ]
+    ]
+  },
+  "stopping_floor_numerator": 1,
+  "trial": "3583/250",
+  "weakest_components_1e12": {
+    "mixed": [
+      510719150,
+      510719151
+    ],
+    "retained": [
+      176347572,
+      176347573
+    ],
+    "shared_allocation_gain": [
+      130098145,
+      130098146
+    ],
+    "signed_before_shared_allocation": [
+      -817088146,
+      -817088145
+    ],
+    "signed_including_shared_allocation": [
+      -686990001,
+      -686990000
+    ],
+    "total": [
+      76722,
+      76723
+    ],
+    "without_mixed": [
+      -510642428,
+      -510642427
+    ],
+    "without_retained": [
+      -176270850,
+      -176270849
+    ]
+  }
+}
