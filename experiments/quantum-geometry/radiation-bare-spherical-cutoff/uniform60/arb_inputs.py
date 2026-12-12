@@ -196,10 +196,10 @@ def audit_endpoint(p, clock):
 
 
 def generate(job):
-    index, fixture, work = job
+    index, fixture, work, (numerator, denominator) = job
     source = run_path(str(fixture))
-    turn = B(index)/60
-    approx_p = approximate_charge(index/60, source["params"])
+    turn = B(numerator)/denominator
+    approx_p = approximate_charge(numerator/denominator, source["params"])
     p = charge(turn, approx_p)
     v = source["geometry"](approx_p, 96)[0]
     end,lb,ep,bp=event(p,v)
@@ -267,6 +267,6 @@ if __name__ == "__main__":
     decay = B('1.9')
     assert 900*(-decay*64).exp()*(65/decay+1/decay**2) < B('1e-47')
     with multiprocessing.Pool(int(sys.argv[3])) as pool:
-        jobs = [(index, fixture, work) for index in range(60)]
+        jobs = [(index, fixture, work, (index, 60)) for index in range(60)]
         nodes = pool.map(generate, jobs)
     (work / "arb-inputs.json").write_text(json.dumps({"nodes": nodes, "target": target()}) + "\n")
