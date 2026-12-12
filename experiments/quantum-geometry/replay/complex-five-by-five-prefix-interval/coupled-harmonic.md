@@ -117,3 +117,5 @@ python3 -IBS verify_coupled_harmonic.py | cmp - coupled-harmonic.exact.json
 ~~~
 
 [Exact transcript](coupled-harmonic.exact.json)
+
+[Two-harmonic bound on a closed marked neighborhood](coupled-two-harmonics.md)
