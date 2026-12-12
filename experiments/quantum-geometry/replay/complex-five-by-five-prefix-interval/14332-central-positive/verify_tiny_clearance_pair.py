@@ -19,6 +19,7 @@ Q_START, Q_JOIN = F(37, 100), F(187, 500)
 L_START, L_END = F(1, 2000), F(9, 10000)
 GAP_FAILURE_PATH = "000111110101011111"
 REMAINING_SLACK_SHA256 = "3e96b22c6be9fadac0e335a4a9431e79e329797f42cb88e2c4cb70fc7e01ff3b"
+LOWER_Q_SEAM_SHA256 = "7cbc50eb3fabb367b09a363b7e03cedc97110d46c7f02c9711b53110347780e6"
 
 
 def read_box(axes):
@@ -194,7 +195,73 @@ def lower_q_seam_report(prior, central, previous):
     )
 
 
-def main(*, remaining_slack=False, lower_q_seam=False):
+def lower_q_seam_y_extension_report(central, previous):
+    pins = {
+        "lower-q-seam.exact.json": LOWER_Q_SEAM_SHA256,
+        "remaining-slack.exact.json": REMAINING_SLACK_SHA256,
+    }
+    fixtures = []
+    for name, digest in pins.items():
+        data = (HERE / name).read_bytes()
+        assert sha256(data).hexdigest() == digest, name
+        fixture = json.loads(data)
+        assert (F(fixture["trial"]), F(fixture["marked_square"]), fixture["scale"]) == (
+            central["TRIAL"], central["MARK"], central["SCALE"],
+        )
+        assert fixture["coordinate_order"] == ["y", "f", "q", "L"]
+        fixtures.append(fixture)
+    seam, prior = fixtures
+    assert seam["prior_fixture_sha256"] == REMAINING_SLACK_SHA256
+
+    hull = read_box(prior["joined_hull"])
+    right, clearance = map(read_box, prior["joined_union"])
+    seam_box = read_box(seam["extension_box"])
+    assert read_box(seam["joined_hull"]) == hull
+    assert tuple(map(read_box, seam["joined_union"])) == (right, clearance, seam_box)
+    y, f, q, band = extension = (
+        (F(339, 1000), F(17, 50)), (F(27, 5000), F(11, 2000)),
+        (F(46, 125), F(37, 100)), (F(0), F(1, 8000)),
+    )
+    y_join = (y[0], seam_box[0][1]), f, q, band
+    restricted_right = y_join[0], f, right[2], band
+    through_right = y_join[0], f, (q[0], right[2][1]), band
+    intersect = central["intersection"]
+    y_face = intersect(extension, seam_box)
+    q_face = intersect(y_join, right)
+    assert y_face == ((y[1],) * 2, f, q, band)
+    assert q_face == (y_join[0], f, (q[1],) * 2, band)
+    assert intersect(restricted_right, right) == restricted_right
+
+    check_cover, contains = previous["verify_cover"], central["contains"]
+    joined_union = right, clearance, y_join
+    clearance_left = (*clearance[:2], (hull[2][0], right[2][0]), clearance[3])
+    geometry = dict(
+        y_join=check_cover(contains, y_join, (extension, seam_box), (y_join,)),
+        through_right=check_cover(contains, through_right, (extension, seam_box, restricted_right),
+                                  (through_right,)),
+        full_union=check_cover(contains, hull, (right, clearance_left, seam_box, extension), joined_union),
+    )
+    assert band[1] < clearance[3][0]
+    core, connected, rounding = central["load_sources"]()
+    guards = central["guard_margins"](core, connected, (*extension[:3], hull[3]))
+    minimum = 215228447
+    panel = central["cover"](core, connected, extension, minimum=minimum)
+    floor = panel["weakest"]["bracket_1e12"][0]
+    y_floor = min(floor, seam["extension_floor_numerator"])
+    joined_floor = min(y_floor, prior["joined_floor_numerator"])
+    return dict(
+        trial=central["TRIAL"], marked_square=central["MARK"], coordinate_order=prior["coordinate_order"],
+        scale=central["SCALE"], root_grid=core["GRID"], prior_fixture_sha256=pins,
+        directed_arithmetic_checks=rounding,
+        guard_margins=guards, guard_slack_interval=hull[3], stopping_floor_numerator=minimum,
+        panels=[panel], extension_floor_numerator=floor,
+        shared_faces=dict(y_at_seam=y_face, q_at_right=q_face), closed_y_join=y_join,
+        y_join_floor_numerator=y_floor, closed_through_right=through_right, joined_hull=hull,
+        joined_union=joined_union, joined_floor_numerator=joined_floor, geometry=geometry,
+    )
+
+
+def main(*, remaining_slack=False, lower_q_seam=False, lower_q_seam_y_extension=False):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
 
@@ -203,12 +270,16 @@ def main(*, remaining_slack=False, lower_q_seam=False):
     previous = run_path(str(HERE / "verify_below_q.py"))
     for name, digest in previous["SOURCE_PINS"].items():
         assert sha256((HERE / name).read_bytes()).hexdigest() == digest, name
+    central = run_path(str(HERE / "verify.py"))
+    encode = central["encode"]
+    if lower_q_seam_y_extension:
+        print(encode(lower_q_seam_y_extension_report(central, previous), indent=2))
+        return
+
     below_fixture = json.loads((HERE / "below-q.exact.json").read_bytes())
     old_fixture = json.loads((HERE / "lower-q.exact.json").read_bytes())
-    central = run_path(str(HERE / "verify.py"))
     lower_q = run_path(str(HERE / "verify_lower_q.py"))
     core, connected, _ = central["load_sources"]()
-    encode = central["encode"]
     for fixture in (below_fixture, old_fixture):
         assert F(fixture["trial"]) == central["TRIAL"]
         assert F(fixture["marked_square"]) == central["MARK"]
@@ -303,5 +374,8 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--remaining-slack", action="store_true", help="replay the R296 complement at q >= 0.37")
     modes.add_argument("--lower-q-seam", action="store_true", help="replay the small-slack extension to q = 0.368")
+    modes.add_argument("--lower-q-seam-y-extension", action="store_true",
+                       help="extend the small-slack lower-q seam to y = 0.339")
     args = parser.parse_args()
-    main(remaining_slack=args.remaining_slack, lower_q_seam=args.lower_q_seam)
+    main(remaining_slack=args.remaining_slack, lower_q_seam=args.lower_q_seam,
+         lower_q_seam_y_extension=args.lower_q_seam_y_extension)
