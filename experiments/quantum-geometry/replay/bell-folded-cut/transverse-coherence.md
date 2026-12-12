@@ -91,3 +91,5 @@ The baseline uses its existing pinned weighted and observed-gap fixtures and Bel
 set -o pipefail
 python3 -IBS verify_transverse_coherence.py | cmp - transverse-coherence.replay.json
 ~~~
+
+[Common-product calibration with simultaneous absolute wrong-weight caps](common-product/README.md)
