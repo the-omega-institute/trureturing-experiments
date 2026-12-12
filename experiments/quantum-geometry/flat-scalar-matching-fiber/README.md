@@ -89,3 +89,5 @@ python3 -IBS verify_fixture.py | cmp - fixture.exact.json
 ~~~
 
 The first checker verifies the uniform threshold constants. The second checks the rational inequalities and on-shell identities for the fixed fixture. The analytic definitions and estimates above supply the identities and integral bounds. The source and the two replay pairs are sufficient to check the flat result. A numerical threshold for the curved late #3631 branch remains open.
+
+[Prescribed curved geometry and momentum-band thresholds](../curved-scalar-matching-fiber/README.md)
