@@ -1,0 +1,45 @@
+{
+  "scope": "sealed independent strict second-right bound and stronger original-root band",
+  "program_sha256": "3e00b50e8092aa9f34587abb7a810cdc6fdd356dc22a7a1a78f0d897bf7a6702",
+  "input_sha256": {
+    "second_right_discrete.py": "759a96e5a770636dc2da33ae78f4281301eb7be4b16b5ea0dcb9b6e0413e8880",
+    "second_right_discrete.json": "8e2e21dc4c7812d48cb5d87d78fe92a48d941f4386d47ff092a6ded0b991d810",
+    "review/second_right_review.py": "02157d4005c4d4baf7c1f42f0bf7a1ec792b1db457e0eb81494a94f63fb5ffb5",
+    "review/second_right_review.json": "45949da7c813c3cca82490d06760634229f73734e49d939674075736165da186",
+    "review/second_right_supplement.py": "fb0e13ec5337d0389036b024088a93c4b34db85d20d352de0bdb63beb6b2ea33",
+    "review/second_right_supplement.json": "d144639724247e09d09bb8d7c67a1eaafccbbc3ef97f3a5c1d6b3b280a976095"
+  },
+  "conditional_original_coordinate_band": [
+    "251/500",
+    "16/31"
+  ],
+  "width": "219/15500",
+  "uniform_positive_region_lower": "4.4384e-298",
+  "uniform_negative_region_upper": "-5.16e-301",
+  "second_right_only_floor_at_17_over_33_lower": "6.4308e-298",
+  "checks": {
+    "sealed_independent_source_and_result": 4,
+    "current_program_hash": 3,
+    "all_current_direct_input_hashes": 18,
+    "independent_scalar_overlap": 4,
+    "independent_direct_endpoints_inside_adopted_outward_ball": 1,
+    "bounded_endpoint_rounding_difference": 1,
+    "independent_exact_distance_window_or_floor": 18,
+    "independent_direct_anchor_nested": 6,
+    "full_denominators_equal": 6,
+    "supplement_lower_nested": 4,
+    "supplement_upper_nested": 4,
+    "supplement_full_denominators": 4,
+    "strong_positive_region": 1,
+    "strong_negative_region": 1,
+    "second_right_only_stopping_floor": 1,
+    "exact_root_band_width": 1,
+    "no_acquired_or_readded_nodes": 1,
+    "original_gap_cutoff": 1,
+    "no_Lean_or_pair_exclusion_claim": 3,
+    "original_evidence_boundary_retained": 3
+  },
+  "total_checks": 85,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
