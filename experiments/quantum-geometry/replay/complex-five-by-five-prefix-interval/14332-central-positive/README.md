@@ -256,3 +256,40 @@ python3 -IBS verify_tiny_clearance_pair.py --remaining-slack | cmp - remaining-s
 ~~~
 
 [Exact transcript](remaining-slack.exact.json)
+
+## Small slack from \(q=46/125\) to \(q=37/100\)
+
+At the same trial and marked square, the upper part of the Central
+\(y\) band extends across the following closed cells. Both rows use
+\(y\in[17/50,273/800]\), \(f\in[27/5000,11/2000]\), and
+\(L\in[0,1/8000]\).
+
+| \(q\) | Closed tiles | Positive ordered deficit leaves | Directed lower bound on \(10^{12}\mathcal E\) |
+| --- | ---: | ---: | ---: |
+| \([46/125,369/1000]\) | 4 | 441 | 387,500 |
+| \([369/1000,37/100]\) | 1 | 127 | 1,974,732 |
+
+The four left tiles split at \(q=737/2000\) and \(L=1/16000\).
+The strict trace lower bound is \(2993/40000\) across the extension.
+Transposition covers both deficit orders, including equality, zero, and
+saturation.
+
+The new cells share the full \(y,f,L\) face at \(q=369/1000\).
+At \(q=37/100\), the bridge meets the preceding complement across the full
+\(y,f,L\) face of the extension. On this \(y,f,L\) footprint the closed
+rectangle now runs through \(q=11/25\). The full joined union consists of
+the two preceding regions and the new extension, with a uniform directed
+floor of \(28159/10^{12}\). The remaining part of the preceding hull is
+\(q\in[7/20,37/100)\), \(L\in[0,1/1000)\), after removing the new closed
+cells. The global trial remains open.
+
+The replay reproduces the preceding complement transcript before checking
+both faces and the coordinate strata of the extension, the rectangle
+through \(q=11/25\), and the full joined union.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --lower-q-seam | cmp - lower-q-seam.exact.json
+~~~
+
+[Exact transcript](lower-q-seam.exact.json)
