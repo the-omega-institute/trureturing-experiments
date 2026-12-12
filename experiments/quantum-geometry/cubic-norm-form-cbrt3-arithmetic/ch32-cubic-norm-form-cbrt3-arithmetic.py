@@ -22,7 +22,7 @@ arithmetic unless stated otherwise.
   G. The L-function L(s) = zeta_K(s) / zeta(s) in floating point: the theta
      inversion behind its functional equation, L(1) against the class number
      formula, and L(1/2).
-  H. The identity -Hess log Nm (u, v) = Tr(u v / x^2) at integer points, the
+  H. The identity -Hess log|Nm| (u, v) = Tr(u v / x^2) at integer points, the
      translation by which eps acts in the logarithmic coordinates (floating
      point), the signature of the Hessian of the determinant of n x n
      matrices for n = 2, 3, and the symmetry test of flatness for the
@@ -507,7 +507,7 @@ def inverse_matrix(matrix):
 
 
 def quadratic_asymmetry(h, x):
-    """For N = x^T h x / 2 and g = -Hess log N: the pairs (i < j, r < c) at which T_i g^-1 T_j is not symmetric.
+    """For N = x^T h x / 2 and g = -Hess log|N|: the pairs (i < j, r < c) at which T_i g^-1 T_j is not symmetric.
 
     T_i is the derivative of g in the direction i.  Returns (asymmetric pairs, all pairs).
     """
@@ -551,7 +551,7 @@ def part_h(eps):
                         trace = 3 * mul(a2, mul(powers[i], powers[j]))[0]
                         assert trace == gradient[i] * gradient[j] - n * hessian[i][j]
                 checked += 1
-    print("   Nm^2 * (-Hess log Nm)(t^i, t^j) = Tr(adj(x)^2 t^(i+j)) at %d integer points" % checked)
+    print("   Nm^2 * (-Hess log|Nm|)(t^i, t^j) = Tr(adj(x)^2 t^(i+j)) at %d integer points" % checked)
     assert checked == 342
     t = 3 ** (1 / 3)
     w = cmath.exp(2j * math.pi / 3)
