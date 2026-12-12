@@ -1,0 +1,22 @@
+{
+  "program_sha256": "b3ca0c78e3d0217dc8a92077bb3c933273ac0c74dd4e23cc0987f48549ec8c8e",
+  "producer_result_sha256": "72db68cfd1f9e5945b50f0d4b6844301762a8667eec1f166182e86377f2e7410",
+  "independent_seals": {
+    "review/left448_review.py": "e11e3da4c349888942de4cdfba7ed6aa0c0b8305d059200f4850a6bbc7ec7fc2",
+    "review/left448_review.json": "fd9b730d0c38ad1211f81cfa8de041fac43ddedf6f4e9fac4d8629eea3df00ae",
+    "review/retained_bank.py": "d6eef210dc7ded29acb9807db2c7b4ccd74489116ab2beb0fbf56a285755947c",
+    "review/retained_bank.json": "8bfbb972d5decd6fad311158fcf7d2e8eec12cda6189381c350e132a752a6784",
+    "review/next_grid_envelope.py": "1b3e395ff32edbc4ea6e426569251fbe4ade2d0d35241950450d89741e325d7d",
+    "review/next_grid_envelope.json": "56501fccf2cd5b47b51526d4a31e8c36089f4732273d7df7628d27faf00e6600",
+    "review/native_right_proposal.py": "5f685c2235a3e67d547004410e11d123dcd7846e68e37b8b2ad77100a501b2c2",
+    "review/native_right_proposal.json": "3e58769e1c6a1f3e87c11e987e7e412d31fe01da143cc34fc3e88baa4ad1986b"
+  },
+  "new_node_comparisons": 64,
+  "max_node_difference": "[9.520000030446407069981970800121026054579252876918428887781657387445301175389081078669902150613105841e-903 +/- 4.00e-1003]",
+  "independent_endpoints_inside_producer": true,
+  "requested_17_33_negative_certified": true,
+  "all_twenty_original_occurrences_retained": true,
+  "physical_source_realization_verified": false,
+  "Lean_acceptance_claimed": false,
+  "checks": 434
+}

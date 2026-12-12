@@ -1,0 +1,7 @@
+{
+  "program_sha256": "60edaa3cebc3c313f886be95c9f83e512f32999e0048f10cfb331697273a6f33",
+  "checks": 69,
+  "strict_grid_includes_acquired_endpoint": false,
+  "equality_stopping_threshold_blocks_strict_negativity": true,
+  "Lean_acceptance_claimed": false
+}

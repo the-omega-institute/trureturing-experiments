@@ -1,0 +1,24 @@
+{
+  "scope": "inherited exact LEFT384 and RIGHT96 bank sums",
+  "program_sha256": "d6eef210dc7ded29acb9807db2c7b4ccd74489116ab2beb0fbf56a285755947c",
+  "dependency_sha256": {
+    "r736/signed_composite_left.json": "a6e3e4edf89c4a15a2a6d9ae80e0dc8f49dbc05bc49ebcf7f93d825201dbc4b8",
+    "r737/signed_composite_left.json": "11d6c9b41acfb59a9ee6ab1fd58747c65bcb8a1423915c611524e35d3f9e5f9f",
+    "r743/left384.json": "01cb3b46011fe0004fce19d635515d299f736c43e2d97064bd0b651d8bad10b0",
+    "r734/signed_composite_right.json": "9c4901e7af15f59f30d72fa1f68d6e02817645e27ae00ed623712f9086281699",
+    "r735/signed_composite_right.json": "25d565305f5809af0e07b771e417fdc85c37f21169866cfa55f838c5de7bd1f9"
+  },
+  "checks": {
+    "retained_exact_indices": 5,
+    "retained_literal_coordinate_weight": 480,
+    "LEFT64_head_sum": 1,
+    "LEFT224_head_sum": 1,
+    "LEFT384_head_sum": 1,
+    "RIGHT96_head_sum": 1,
+    "RIGHT96_literal_retained": 1
+  },
+  "total_checks": 490,
+  "no_new_nodes_acquired": true,
+  "universal_prefix_validity_verified": false,
+  "Lean_acceptance_claimed": false
+}
