@@ -86,6 +86,47 @@ def verify(replay_path):
     print(f"Strict top-three deficit {deficit}; bottom-pair cap {bottom_cap} at trace at least 3")
 
 
+    # Two-dimensional compression at the marked spectrum defined above.
+    two_mode_deficit = Q(229, 2000)
+    phase_mix = Q(47, 50)
+    compressed_norm_ceiling = 3*two_mode_deficit/(1+two_mode_deficit)
+    phase_coefficient_ceiling = (
+        (3-rho)*two_mode_deficit+two_mode_deficit**2-rho
+    )
+    check(3-rho > 0, "monotone phase coefficient ceiling")
+    check(compressed_norm_ceiling == Q(229, 743), "compressed norm ceiling")
+    check(phase_coefficient_ceiling == Q(222781, 4000000), "phase coefficient ceiling")
+    phase_det_ceiling = (
+        (1-phase_mix+phase_mix*two_mode_deficit/2)**2
+        -(1-phase_mix)*rho
+        +phase_mix*(1-phase_mix)*phase_coefficient_ceiling
+        +(1-phase_mix)**2*compressed_norm_ceiling**2/4
+    )
+    check(phase_det_ceiling == -Q(429265214003, 22081960000000000) < 0,
+          "strict phase determinant contradiction")
+
+    latitude_factor = Q(1262, 621)
+    trace_drop = two_mode_deficit-ceiling/(latitude_factor*(1-two_mode_deficit))
+    trace_upper = 3-trace_drop
+    check(ceiling == Q(339757, 2000000), "marked latitude ceiling")
+    check(0 < trace_drop < two_mode_deficit < Q(2, 5)+trace_drop < (1+trace_drop)/2,
+          "trace upper comparison lies in the strictly increasing interval")
+    check(latitude_factor*(1-two_mode_deficit)*(two_mode_deficit-trace_drop) == ceiling,
+          "trace upper comparison saturates latitude at the deficit boundary")
+    check(trace_upper == Q(3290557, 1104250) < Q(149, 50), "strict trace upper endpoint")
+
+    trace_lower = Q(1411, 500)
+    centered_mark = (trace0-(3-a))/y
+    centered_lower = (trace_lower-(3-a))/y
+    check((centered_mark, centered_lower) == (-Q(6501, 7000), -Q(111, 875)),
+          "centered coordinates at the lower trace endpoint")
+    variance_excess = centered_mark**2+centered_lower**2+(centered_mark+centered_lower)**2/3-Q(5, 4)
+    check(variance_excess == Q(163, 12250000) > 0, "strict trace lower endpoint")
+    check(8*centered_lower+2*centered_mark < 0, "monotone lower trace exclusion")
+    print(f"Phase determinant upper bound {phase_det_ceiling}")
+    print(f"Coupled two-mode deficit > {two_mode_deficit}; coupled trace in ({trace_lower}, {trace_upper})")
+
+
 
 if __name__ == "__main__":
     verify(Path(__file__).with_name("replay.py"))
