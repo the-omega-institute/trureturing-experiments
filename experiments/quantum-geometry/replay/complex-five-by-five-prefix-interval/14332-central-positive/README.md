@@ -467,3 +467,5 @@ python3 -IBS verify_lower_y_slack.py | cmp - lower-y-slack.exact.json
 [Central north and west closure](central-north.md)
 
 [Northern Central extension to q = 0.39](central-north-west-extension.md)
+
+[Central lower-q bridge](central-lower-q-bridge.md)
