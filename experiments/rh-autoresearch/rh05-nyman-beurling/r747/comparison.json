@@ -1,0 +1,42 @@
+{
+  "scope": "sealed independent implementation comparison, conditional diagnostics only",
+  "program_sha256": "5ccc0f2a5cee863fcaccdec25dac8662bdb2362cdc90ab565cad251628d28029",
+  "dependency_sha256": {
+    "signed_odd_tail.py": "918a8e8431cb226ede1a1ba1ac88ac2f6e4488b2b52603e16cfa9cd30f175761",
+    "signed_odd_tail.json": "e3fa9074bbb529f1fec87c6478854708b2378c80847fdbb57a0f9e87e80bb119",
+    "review/odd_left_review.py": "574096e19450b5042969e84303bfb5356b7363c149ef80eb12731c40cb9f42de",
+    "review/odd_left_review.json": "9ba49ebd630083e633f9d34105bdb027df7de4c64b04da3ad64eb0311b083996"
+  },
+  "checks": {
+    "sealed_independent_source": 1,
+    "sealed_independent_result": 1,
+    "actual_current_program": 2,
+    "actual_dependency": 36,
+    "exact_same_source_inputs": 5,
+    "actual_grid_identity": 6,
+    "independent_tail_agreement": 5,
+    "independent_direct_parent_inside_ball": 2,
+    "parent_endpoint_precision_loss_bound": 2,
+    "full_physical_denominators": 8,
+    "same_W_coordinate": 8,
+    "independent_direct_sign_bounds_inside_ball": 8,
+    "fixed_complement_stopping_floor_agreement": 8,
+    "requested_conditional_interval": 2,
+    "next_anchor_not_certified": 2,
+    "unverified_boundaries_retained": 2,
+    "residual_only_stopping_at_next_anchor": 1,
+    "exact_conditional_chart_gap": 1
+  },
+  "total_checks": 100,
+  "maximum_parent_endpoint_difference": "[2.84620619808595724106773637059312064526491210154875757748606323939797357568292035763766110714015756097353109128678103487253203094515865652280921361639599941909025922142480000000000e-305 +/- 7.49e-475]",
+  "common_anchor_count": 8,
+  "new_nodes": 0,
+  "all_twenty_occurrences": true,
+  "conditional_interval": [
+    "101/200",
+    "19/37"
+  ],
+  "conditional_gap_upper": "63/7400",
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
