@@ -140,10 +140,41 @@ Consequently this class cannot cancel all four vacuum orders. If it cancels the 
 
 Three cancellations are achievable. Put \(z_1=1/4\), \(z_2=(t_3-z_1t_2)/(t_2-z_1t_1)\), \(w_2=(t_2-z_1t_1)/(z_2-z_1)\) and \(w_1=t_1-w_2\). These rational parameters satisfy \(0<z_1<z_2\), \(w_1,w_2>0\), and \(\sum_\nu w_\nu z_\nu^{j-1}=t_j\) for \(1\le j\le3\). At these parameters the surviving energy coefficient equals \(22421312230114227005/8453828530865718\) in units \(\hbar H^{12}/\pi^2\). Thus three is the maximum number of consecutive cancellations starting at sixth order in this positive superposition with fixed base triple and coupling. Other positive scalar cut constructions can produce signed or different curvature moment profiles, so this bound is specific to the stated stencil class.
 
+## Four cancellations with a different base coupling
+
+Keep the threshold triple and the class of positive scaled paired stencils. Allow its base coupling \(\xi_*\) to vary. In this class four consecutive out-vacuum orders can cancel, and five cannot. Here is a choice with nonnegative tensor and scalar cuts.
+
+The fifth coefficient uses the same WKB recurrence and gives
+\[
+ C_5(\xi)=\frac{615010141}{6006}-\frac{425195549}{1001}\xi .
+\]
+Taking the trial frequency through degree sixteen bounds the exact integrated remainder after the \(H^{14}\) term by \(O(a^{-32})\). Write \(r_j=-A_j/B_j\) for the zero of \(C_j\), so that \(t_j=r_j-\xi_*\). If the first two orders cancel with positive stencil strengths, \(t_2>0\), because it is the integral of the positive inverse scale against positive weights. Hence \(\xi_*<r_2=1337/5632\).
+
+For any such measure, the matrix with entries \(t_{i+j+1}\) for \(0\le i,j\le2\) must be positive semidefinite if all five orders cancel. Its determinant is affine in \(\xi_*\), since changing \(\xi_*\) adds the same constant to every entry. Exact arithmetic gives a strictly positive slope. At \(\xi_*=r_2\) the determinant is already negative, as the replay verifies using the five coefficients. Therefore it is negative for every \(\xi_*<r_2\). This excludes five cancellations for any base coupling in the specified class.
+
+Choose \(\xi_*=11/50\) and use \(t_1,\ldots,t_4\) at this value. Let \(\Delta=t_1t_3-t_2^2>0\) and set
+\[
+ S=\frac{t_1t_4-t_2t_3}{\Delta},\qquad
+ P=\frac{t_2t_4-t_3^2}{\Delta}.
+\]
+The roots \(z_1,z_2\) of \(z^2-Sz+P=0\) lie in the disjoint rational intervals \((46,47)/10^4\) and \((10711,10712)/10^4\), respectively. The replay checks the two endpoint sign changes and that \(t_2/t_1\) lies between the intervals. Take \(w_2=(t_2-z_1t_1)/(z_2-z_1)\), \(w_1=t_1-w_2\). These weights are positive and match the zeroth and first moments by construction. The quadratic identity at the nodes and the definitions of \(S,P\) give the next two moments \(t_3,t_4\). Thus the two stencils with \(\lambda_\nu=1/z_\nu,\ D_\nu=24w_\nu/z_\nu\) cancel the first four out-vacuum orders.
+
+For this choice the first nonzero coefficient is at \(H^{14}\). The fifth predicted moment is \(St_4-Pt_3\), which exceeds \(t_5\). One way to see the sign is the Schur complement of the degree-one moment matrix, whose determinant is \(\Delta>0\). The determinant of the full target is \(\Delta(t_5-St_4+Pt_3)<0\). Since \(B_5<0\), the surviving energy coefficient is negative. More generally any positive stencils matching the first four moments have fifth moment at least \(St_4-Pt_3\), by integrating \((z^2-Sz+P)^2\ge0\). The exact radiation equation for this model still has a nonvanishing vacuum term.
+
+### Scalar cut certificate for \(\xi_*=11/50\)
+
+The base tensor cut is nonnegative by convexity. For the scalar cut use \(u=-16/25\) in the base numerator \(U_*\). It is nonnegative on \(0<s\le2\), where only the first species can contribute. For \(5/2\le s\le4\), put \(v=16s/25\). The inequality \(v-1\ge (3/2)|2-v|\) at both endpoints implies the same inequality across the interval. The first species then dominates the magnitude of the second, since \(9/4>2\) and \(\sqrt{1-1/s}>\sqrt{1-2/s}\). For \(s\ge4\), \(y=1-x/s\ge1/4\) on \(x\in[1,3]\), and the same second derivative test as above with \(d=9/25\) is positive. The base numerator is therefore positive on \(s\ge5/2\). It is negative at \(s=9/4\), where it equals \((121\sqrt{5}-392)/1875\).
+
+For \(2\le s\le5/2\) the first term is at least \(0.28^2(0.7)\) and the magnitude of the negative term is at most \(2(0.72)^2(0.45)\). These bounds follow by enclosing \(v\) and the two square roots over the entire interval. Hence \(U_*(s)\ge-0.41168\). The node enclosure of the larger inverse scale gives \(0.93<\lambda_2<0.94\) and \(D_2>0.36\). On \(2\le s\le5/2\), \(2\lambda_2<s<3\lambda_2\), and its scalar numerator is \(D_2\sqrt{s}\,J(s)\), where
+\[
+ J(s)=(s-\lambda_2)^{3/2}-2(s-2\lambda_2)^{3/2}.
+\]
+The sign of \(J'(s)\) agrees with that of \(7\lambda_2-3s\), so the minimum is at an endpoint. At \(s=2\), \(J>1.06-2(0.14)(0.375)>0.9\). At \(s=5/2\), \(J>1.56(1.24)-2(0.64)(0.8)>0.9\). As \(\sqrt{s}>1.4\), this stencil contributes more than \(0.36(1.4)(0.9)=0.4536\) over the entire interval. Every other stencil adds a nonnegative numerator. This proves that the combined cuts are nonnegative on the positive spectral axis. Each stencil preserves all four mixed heat moments. The sharp bound of four consecutive cancellations here applies to the given base threshold triple and positive scaled paired stencils.
+
 ## Replay
 
 Run from this directory.
 
     python3 ch39-radiation-out-vacuum.py
 
-The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact fixtures canceling two and three orders. It also verifies the negative moment determinant and the remaining twelfth-order coefficient.
+The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact fixtures canceling two and three orders. It verifies the moment obstructions, the four-order construction, and the rational bounds for its scalar cut.
