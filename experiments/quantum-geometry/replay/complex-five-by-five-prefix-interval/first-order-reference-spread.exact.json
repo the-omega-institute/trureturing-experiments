@@ -1,0 +1,296 @@
+{
+  "closed_y": [
+    "73/200",
+    "334/625"
+  ],
+  "covers": [
+    {
+      "closed_y": [
+        "73/200",
+        "3/8"
+      ],
+      "closed_y_bands": [
+        [
+          "73/200",
+          "147/400",
+          "42"
+        ],
+        [
+          "147/400",
+          "37/100",
+          "42"
+        ],
+        [
+          "37/100",
+          "149/400",
+          "42"
+        ],
+        [
+          "149/400",
+          "3/8",
+          "41"
+        ]
+      ],
+      "fine_f_cap": "19/200",
+      "guards": {
+        "coarse_f_excess": "1922829149/119736000000",
+        "coarse_f_left_slope_negative": "56694043/59868000",
+        "coarse_f_right_slope_positive": "301397/374175",
+        "count_above_two": "23999/66250",
+        "count_below_four": "41701/66250",
+        "delta_retained": "440527441/533203680",
+        "fine_f_excess": "65460947/39912000000",
+        "first_order_principal_denominator": "283918879149/64520080000",
+        "four_high": "2730347/8000000",
+        "improved_slack_positive": "43952111/2660800000",
+        "mark_trace": "88153403/4968000000",
+        "mark_trace_derivative": "59039/165600",
+        "marked_residual": "73/400",
+        "minus_improved_slack_derivative": "9637/59868",
+        "minus_slack_derivative": "2652917/11973600",
+        "old_reciprocal": "9401/1500000",
+        "packing_derivative": "5535947/299340000",
+        "perpendicular_at_1/2": "46624229/1656000000",
+        "perpendicular_at_1/5": "62878789/1656000000",
+        "perpendicular_derivative": "5015/19872",
+        "perpendicular_gram": "91/7500",
+        "perpendicular_residual": "3139/20000",
+        "perpendicular_trace": "36853/500000",
+        "reciprocal": "5659/8000000",
+        "residual_below_one": "45517183549/64520080000",
+        "two_f_cap_below_residual": "91/2500"
+      },
+      "paired_floor_e12": 6026765,
+      "phase_ceiling_e12": -14342860,
+      "phase_proofs": 166,
+      "phase_ratios": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "phase_tiles": 12288,
+      "reciprocal_parameter": "163/1000",
+      "reference_mark": "53/200",
+      "strips_sha256": "7ca7fea83a3700c22c35c0ca22f3be45d33017804eccd6be02f53b4968797f74",
+      "weakest_strip": [
+        "147/400",
+        "37/100",
+        "1707473121/130076416000",
+        "5122419363/364213964800",
+        "21871/100000",
+        "2213971/20000000"
+      ],
+      "z_strips": 167
+    },
+    {
+      "closed_y": [
+        "3/8",
+        "389/1000"
+      ],
+      "closed_y_bands": [
+        [
+          "3/8",
+          "191/500",
+          "12"
+        ],
+        [
+          "191/500",
+          "389/1000",
+          "7"
+        ]
+      ],
+      "fine_f_cap": "17/200",
+      "guards": {
+        "coarse_f_excess": "315282751/17064000000",
+        "coarse_f_left_slope_negative": "57757261/59724000",
+        "coarse_f_right_slope_positive": "293063/373275",
+        "count_above_two": "21833/63750",
+        "count_below_four": "38867/63750",
+        "delta_retained": "451806041/546516000",
+        "fine_f_excess": "398589161/119448000000",
+        "first_order_principal_denominator": "91128034819/20646160000",
+        "four_high": "8376041/24000000",
+        "improved_slack_positive": "508497701/39816000000",
+        "mark_trace": "11089451/552000000",
+        "mark_trace_derivative": "21671/55200",
+        "marked_residual": "77/400",
+        "minus_improved_slack_derivative": "135691/663600",
+        "minus_slack_derivative": "1046009/3981600",
+        "old_reciprocal": "9401/1500000",
+        "packing_derivative": "15869891/298620000",
+        "perpendicular_at_1/2": "152927687/4968000000",
+        "perpendicular_at_1/5": "216835367/4968000000",
+        "perpendicular_derivative": "5429/19872",
+        "perpendicular_gram": "91/7500",
+        "perpendicular_residual": "3139/20000",
+        "perpendicular_trace": "36853/500000",
+        "reciprocal": "3301/4800000",
+        "residual_below_one": "14634012019/20646160000",
+        "two_f_cap_below_residual": "131/2500"
+      },
+      "paired_floor_e12": 4801078,
+      "phase_ceiling_e12": -39487875,
+      "phase_proofs": 19,
+      "phase_ratios": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16
+      ],
+      "phase_tiles": 1412,
+      "reciprocal_parameter": "159/1000",
+      "reference_mark": "51/200",
+      "strips_sha256": "4c89c4f0031198d62ac58bb26e238568da9a8b43efd541b6b8f930aedd245a44",
+      "weakest_strip": [
+        "191/500",
+        "389/1000",
+        "0",
+        "8932964/1421996875",
+        "437/2500",
+        "22131/250000"
+      ],
+      "z_strips": 19
+    },
+    {
+      "closed_y": [
+        "389/1000",
+        "2/5"
+      ],
+      "closed_y_bands": [
+        [
+          "389/1000",
+          "2/5",
+          "3"
+        ]
+      ],
+      "fine_f_cap": "2/25",
+      "guards": {
+        "coarse_f_excess": "2265091919/119016000000",
+        "coarse_f_left_slope_negative": "59939137/59508000",
+        "coarse_f_right_slope_positive": "553663/743850",
+        "count_above_two": "17501/58750",
+        "count_below_four": "33199/58750",
+        "delta_retained": "467395681/564902688",
+        "fine_f_excess": "930881707/119016000000",
+        "first_order_principal_denominator": "252101105919/56877520000",
+        "four_high": "2881147/8000000",
+        "improved_slack_positive": "133316909/14877000000",
+        "mark_trace": "111032291/4968000000",
+        "mark_trace_derivative": "74891/165600",
+        "marked_residual": "17/80",
+        "minus_improved_slack_derivative": "3493/12528",
+        "minus_slack_derivative": "3957503/11901600",
+        "old_reciprocal": "9401/1500000",
+        "packing_derivative": "793447/8265000",
+        "perpendicular_at_1/2": "19215943/552000000",
+        "perpendicular_at_1/5": "86017589/1656000000",
+        "perpendicular_derivative": "30043/99360",
+        "perpendicular_gram": "91/7500",
+        "perpendicular_residual": "3139/20000",
+        "perpendicular_trace": "36853/500000",
+        "reciprocal": "4779/8000000",
+        "residual_below_one": "40232343919/56877520000",
+        "two_f_cap_below_residual": "357/5000"
+      },
+      "paired_floor_e12": 175357252,
+      "phase_ceiling_e12": -422356118,
+      "phase_proofs": 3,
+      "phase_ratios": [
+        10,
+        13
+      ],
+      "phase_tiles": 219,
+      "reciprocal_parameter": "153/1000",
+      "reference_mark": "47/200",
+      "strips_sha256": "ab3ec6bde6a42e23234a0da6535d038b5336a2b3dc9088e5a2d950741a2b7b60",
+      "weakest_strip": [
+        "389/1000",
+        "2/5",
+        "0",
+        "1446839097/125347120000",
+        "19669/100000",
+        "1991569/20000000"
+      ],
+      "z_strips": 3
+    },
+    {
+      "closed_y": [
+        "2/5",
+        "4189/10000"
+      ],
+      "closed_y_bands": [
+        [
+          "2/5",
+          "4189/10000",
+          "3"
+        ]
+      ],
+      "fine_f_cap": "2/25",
+      "guards": {
+        "coarse_f_excess": "28487393/927000000",
+        "coarse_f_left_slope_negative": "7395161/7416000",
+        "coarse_f_right_slope_positive": "279797/370800",
+        "count_above_two": "2323/7500",
+        "count_below_four": "4327/7500",
+        "delta_retained": "936493/1131150",
+        "fine_f_excess": "2549761/309000000",
+        "first_order_principal_denominator": "20982758/4713125",
+        "four_high": "11537/31250",
+        "improved_slack_positive": "6215459/1977600000",
+        "mark_trace": "30596/1078125",
+        "mark_trace_derivative": "1613/3450",
+        "marked_residual": "83/400",
+        "minus_improved_slack_derivative": "599/2060",
+        "minus_slack_derivative": "889/2575",
+        "old_reciprocal": "9401/1500000",
+        "packing_derivative": "34501/741600",
+        "perpendicular_at_1/2": "371276/9703125",
+        "perpendicular_at_1/5": "570041/9703125",
+        "perpendicular_derivative": "202/621",
+        "perpendicular_gram": "91/7500",
+        "perpendicular_residual": "3139/20000",
+        "perpendicular_trace": "36853/500000",
+        "reciprocal": "19/31250",
+        "residual_below_one": "3449933/4713125",
+        "two_f_cap_below_residual": "19/400"
+      },
+      "paired_floor_e12": 470531374,
+      "phase_ceiling_e12": -520442452,
+      "phase_proofs": 3,
+      "phase_ratios": [
+        11,
+        12,
+        15
+      ],
+      "phase_tiles": 217,
+      "reciprocal_parameter": "37/250",
+      "reference_mark": "6/25",
+      "strips_sha256": "93696bccb14312450c97a828943e74cd4242bed4d96e1d77f8b0f087b54ba8be",
+      "weakest_strip": [
+        "2/5",
+        "4189/10000",
+        "0",
+        "278654/33223375",
+        "8933/50000",
+        "904733/10000000"
+      ],
+      "z_strips": 3
+    }
+  ],
+  "original_mark": "5427/20000",
+  "physical_L": "all physical L",
+  "physical_q": "0 <= q <= 1-f",
+  "shared_face": "4189/10000",
+  "tail_sha256": "5b3957e58f58043e02758bf0ce4eb098b264a589ccae2bb8a5514487652fa8c1",
+  "trial": "3583/250"
+}

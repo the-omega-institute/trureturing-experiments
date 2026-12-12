@@ -33,3 +33,5 @@ python3 -IBS verify_reference_spread.py | cmp - reference-spread.exact.json
 ~~~
 
 [Exact joined replay](reference-spread.exact.json)
+
+[First-order fourth-minor exclusions at lower spread](first-order-reference-spread.md)
