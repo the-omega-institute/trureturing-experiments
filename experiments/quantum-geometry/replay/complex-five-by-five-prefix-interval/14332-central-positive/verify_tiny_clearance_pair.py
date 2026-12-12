@@ -21,6 +21,7 @@ GAP_FAILURE_PATH = "000111110101011111"
 REMAINING_SLACK_SHA256 = "3e96b22c6be9fadac0e335a4a9431e79e329797f42cb88e2c4cb70fc7e01ff3b"
 LOWER_Q_SEAM_SHA256 = "7cbc50eb3fabb367b09a363b7e03cedc97110d46c7f02c9711b53110347780e6"
 LOWER_Q_SEAM_Y_EXTENSION_SHA256 = "c360ed3a6e2cae1d8730c8feae565c42199f8c450798cf8aac78984a70a0d4e4"
+BELOW_LOWER_Q_SEAM_SHA256 = "d68057680c198030d289255f6b9ceae7d604d1393ccc1aa3445b78141a602bea"
 
 
 def read_box(axes):
@@ -342,8 +343,59 @@ def below_lower_q_seam_report(central, previous):
     )
 
 
+def q350_extension_report(central, previous):
+    prior = read_pinned_fixture(central, "below-lower-q-seam.exact.json", BELOW_LOWER_Q_SEAM_SHA256)
+    hull = read_box(prior["joined_hull"])
+    previous_rectangle = read_box(prior["joined_rectangle"])
+    y, f, previous_q, band = previous_rectangle
+    q = hull[2][0], previous_q[0]
+    panel = y, f, q, band
+    rectangle = y, f, (q[0], previous_q[1]), band
+
+    right, clearance, seam, prior_panel = prior_union = tuple(map(read_box, prior["joined_union"]))
+    assert read_box(prior["panel"]["panel"]) == prior_panel
+    intersection = central["intersection"]
+    face = intersection(panel, prior_panel)
+    assert face == intersection(panel, previous_rectangle) == (y, f, (q[1],) * 2, band)
+    restricted_right = y, f, right[2], band
+    assert intersection(restricted_right, right) == restricted_right
+
+    joined_union = (*prior_union, panel)
+    clearance_left = (*clearance[:2], (hull[2][0], right[2][0]), clearance[3])
+    check_cover, contains = previous["verify_cover"], central["contains"]
+    geometry = dict(
+        through_right=check_cover(contains, rectangle, (panel, prior_panel, seam, restricted_right),
+                                  (rectangle,)),
+        full_union=check_cover(contains, hull, (right, clearance_left, seam, prior_panel, panel),
+                               joined_union),
+    )
+
+    core, connected, rounding = central["load_sources"]()
+    assert core["GRID"] == prior["root_grid"]
+    guards = central["guard_margins"](core, connected, (*panel[:3], hull[3]))
+    minimum = 1
+    row = central["cover"](core, connected, panel, minimum=minimum)
+    weakest = row["weakest"]
+    components = previous["ablation"](central, core, connected, panel,
+                                      weakest["normalized_deficits"])["brackets_1e12"]
+    assert components["total"] == weakest["bracket_1e12"]
+    floor = weakest["bracket_1e12"][0]
+    joined_floor = min(floor, prior["joined_floor_numerator"])
+    assert joined_floor > 0
+    tile = core["tile"](y + f + q, band[1])
+    return dict(
+        trial=central["TRIAL"], marked_square=central["MARK"], coordinate_order=prior["coordinate_order"],
+        root_grid=core["GRID"], scale=central["SCALE"], directed_arithmetic_checks=rounding,
+        stopping_floor_numerator=minimum, panel=row, extension_floor_numerator=floor,
+        weakest_components_1e12=components, guard_margins=guards, guard_slack_interval=hull[3],
+        physical_deficit_cap_bounds=(1 - tile["bu"], 1 - tile["bl"]),
+        shared_face=face, joined_rectangle=rectangle, joined_floor_numerator=joined_floor,
+        joined_hull=hull, joined_union=joined_union, geometry=geometry,
+    )
+
+
 def main(*, remaining_slack=False, lower_q_seam=False, lower_q_seam_y_extension=False,
-         below_lower_q_seam=False):
+         below_lower_q_seam=False, extend_to_q350=False):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
 
@@ -354,6 +406,9 @@ def main(*, remaining_slack=False, lower_q_seam=False, lower_q_seam_y_extension=
         assert sha256((HERE / name).read_bytes()).hexdigest() == digest, name
     central = run_path(str(HERE / "verify.py"))
     encode = central["encode"]
+    if extend_to_q350:
+        print(encode(q350_extension_report(central, previous), indent=2))
+        return
     if below_lower_q_seam:
         print(encode(below_lower_q_seam_report(central, previous), indent=2))
         return
@@ -463,6 +518,9 @@ if __name__ == "__main__":
                        help="extend the small-slack lower-q seam to y = 0.339")
     modes.add_argument("--below-lower-q-seam", action="store_true",
                        help="extend the small-slack region below q = 0.368")
+    modes.add_argument("--extend-to-q350", action="store_true",
+                       help="extend the small-slack region down to q = 0.350")
     args = parser.parse_args()
     main(remaining_slack=args.remaining_slack, lower_q_seam=args.lower_q_seam,
-         lower_q_seam_y_extension=args.lower_q_seam_y_extension, below_lower_q_seam=args.below_lower_q_seam)
+         lower_q_seam_y_extension=args.lower_q_seam_y_extension, below_lower_q_seam=args.below_lower_q_seam,
+         extend_to_q350=args.extend_to_q350)

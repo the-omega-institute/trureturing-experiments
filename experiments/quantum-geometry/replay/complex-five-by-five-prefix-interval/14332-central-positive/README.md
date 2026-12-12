@@ -343,3 +343,24 @@ python3 -IBS verify_tiny_clearance_pair.py --below-lower-q-seam | cmp - below-lo
 ~~~
 
 [Exact transcript](below-lower-q-seam.exact.json)
+
+## Extend the lower-$`q`$ seam to $`q=7/20`$
+
+At the same trial and marked square, one closed panel covers
+$`y\in[339/1000,273/800]`$, $`f\in[27/5000,11/2000]`$,
+$`q\in[7/20,9/25]`$, and $`L\in[0,1/8000]`$.
+The Central adaptive cover certifies $`\mathcal E\ge2456/10^{12}`$ on
+1,246 positive ordered-deficit leaves at maximum depth 17. Transposition
+covers the other order. [Floor derivation](#the-three-contributions)
+
+The replay pins the preceding transcript and checks the full shared
+face at $`q=9/25`$. The joined rectangle covers $`q\in[7/20,11/25]`$
+over the same $`y,f,L`$ intervals with floor $`2456/10^{12}`$.
+The global trial remains open. [Preceding transcript](below-lower-q-seam.exact.json)
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --extend-to-q350 | cmp - q350-extension.exact.json
+~~~
+
+[Exact transcript](q350-extension.exact.json)
