@@ -1,0 +1,33 @@
+{
+  "program_sha256": "2b687418f57a38af2433deaf3b8503ce899325e089a58e34c21e3af0c4cd85e6",
+  "main_sha256": "2637eb4e03e92d7484afefee7610920e55fb6e4195859c6c9ee039b5823a4817",
+  "independent_code_sha256": "6a19b9bed285e5255f9b3a2e5f8acafabcb61195333da25a20a2b24009a984a9",
+  "independent_result_sha256": "792d423295734157bdb75eb1f15d9e1878ca23d263076733ee06717771742166",
+  "common_anchors": [
+    "101/200",
+    "253/500",
+    "507/1000",
+    "19/37",
+    "58/113",
+    "39/76",
+    "20/39",
+    "21/41",
+    "22/43",
+    "1/2"
+  ],
+  "maximum_parent_endpoint_difference": "[2.90438013174200313832993688943318753452719270592573916091574374795143198644515417718568409542003703786510683686718612558816425267185688099585266505338174452409425261042892586444625e-305 +/- 2.65e-475]",
+  "requested_conditional_width": "31/3800",
+  "stronger_conditional_width": "17/2375",
+  "prospective_only": {
+    "fresh_nodes": 576,
+    "first_new_j": -123749,
+    "last_new_j": -124324,
+    "first_strict_remaining_j": -124325,
+    "complete_direct_cap": "[1.18388941414071075362248116502824707183382616339345772696299789841395781068220610449428451169455881791320474311570260066258703698472962379706626834162126954173877950695811197613482e-299 +/- 1.17e-479]",
+    "nodes_acquired": false,
+    "future_anchor_sign_certified": false
+  },
+  "checks": 269,
+  "Lean_acceptance_claimed": false,
+  "original_pair_excluded": false
+}
