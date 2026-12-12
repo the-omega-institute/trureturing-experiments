@@ -1,4 +1,4 @@
-"""Exact global cover at tau=14337/1000. See audit.md for the analytic proof.
+"""Exact global cover at tau=14337/1000. See residual-cofactor-crossing.md for the analytic proof.
 
 Run with Python 3 and assertions enabled. This file needs only the standard library.
 """
