@@ -77,6 +77,38 @@ The limiting scalar form factor has its own unique simple gap zero. Its left bou
 \]
 The tensor formula has no additional gap zero for positive \(\lambda\) with \(\lambda\int w_{\rm T}\le1\). In the gap to its first cut, the tensor denominator is greater than or equal to one at nonpositive \(z\). The conclusion uses the flat exchange conventions and the specified field list. The retarded stress variation on a common curved background remains open. [Tensor dispersive inverse](https://github.com/the-omega-institute/trureturing-experiments/blob/5b214063e8a6a04048b07144ca57b0135a1040d1/experiments/quantum-geometry/radiation-mass-dependent-cutoff/README.md)
 
+## Scalar threshold when the loop coupling and width vanish together
+
+Use the same translated stencils and write \(C=w_*x_*^{5/2}>0\). Let the scalar coupling vary with width so that \(\gamma_\delta/\sqrt\delta\to k\in(0,\infty)\). Define
+\[
+ h(b)=\pi[(b+2)^{3/2}-2(b+1)^{3/2}+b^{3/2}],
+ \qquad k_c=\frac1{C h(0)} .
+\]
+For \(k<k_c\) there is no open-gap pole at small width. For \(k>k_c\) there is one. If \(z=-\sigma_\delta\) is that pole, then
+\[
+ \frac{\tau_\delta-\sigma_\delta}{\delta}\longrightarrow b_k>0,\qquad
+ kC h(b_k)=1,\qquad
+ \frac{\operatorname{Res}_{z=-\sigma_\delta} A_\delta(z)}{\delta}
+   \longrightarrow \frac{1}{x_* k C[-h'(b_k)]}.
+\]
+At \(k=k_c\), any open-gap pole along small positive widths has depth \(o(\delta)\). Existence in that case depends on the subleading edge margin \(1-\gamma_\delta J_\delta\).
+
+For the proof evaluate the gap denominator at \(z=-\tau_\delta+\delta b\). Write \(s=\tau_\delta+\delta y\) in the first stencil, which multiplies the same \(F(y)\) as above by \((y+b)^{-1}\) in place of \(y^{-1}\). Specifically
+\[
+ Q_\delta(-\tau_\delta+\delta b)
+  =1-\gamma_\delta(\tau_\delta-\delta b)
+    D_*(\delta)\delta^{3/2}
+    \int_0^\infty \frac{F(y)}{(y+b)(\tau_\delta+\delta y)^{3/2}}\,dy+o(1).
+\]
+On every compact \(0\le b\le B\), the first integral is dominated by a constant times \(F(y)/y\). The \(b\)-derivative is dominated by a constant times \(F(y)/y^2\), also integrable. All nonleading stencils and the base have their thresholds separated by a fixed gap and their contributions are \(O(\gamma_\delta)\), uniformly with the first \(b\)-derivative there. Tonelli's theorem gives
+\[
+ \int_0^\infty \frac{F(y)}{y+b}\,dy
+ =\frac{3\pi}{4}\int_{[0,1]^2}\frac{du\,dv}{\sqrt{b+u+v}}=h(b).
+\]
+Thus the rescaled denominator and its first derivative converge uniformly on compact \(b\)-intervals to \(1-k C h(b)\) and \(-k C h'(b)\). The function \(h\) is positive and strictly decreasing to zero. The exact gap denominator is strictly increasing in \(b\), so its edge value fixes existence. In the supercritical case choose fixed \(b\)-brackets on each side of \(b_k\) to obtain convergence of the unique zero. Substituting its derivative into the residue formula gives the result. At the critical scaling the limit is positive at each \(b>0\), proving the depth bound whenever an open-gap pole exists.
+
+The exact endpoint threshold is \(\gamma_{\rm crit}(\delta)=1/J_\delta\). As the finite-width gap derivative has a finite positive edge limit, its endpoint atom at equality has residue \(\delta/[x_*k_c C(-h'(0))]+o(\delta)\). The endpoint continuum is locally integrable as in the quadratic-threshold argument above, because the first stencil's density starts as a positive multiple of \((s-\tau_\delta)^{3/2}\) for each fixed width.
+
 ## Replay
 
 Run the script from this directory.
@@ -85,4 +117,4 @@ Run the script from this directory.
 
 The script checks the three closed-form integrals using independent quadrature, finds the open-gap pole and its positive residue, and verifies the critical endpoint weight and the leading cut coefficient.
 
-The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization.
+The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization. In the joint scaling it compares the scaled pole depth and residue of the leading stencil with the limiting formulas. It uses the limiting center and weight to verify these leading terms.

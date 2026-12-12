@@ -85,8 +85,9 @@ def thin_stencil_replay():
         inverse_quadratic = atan(sqrt(sigma / gap)) / sqrt(sigma * gap)
         return (center * inverse_quadratic - 1) * 3 / (2 * center * sigma)
 
-    def rescaled_edge(width, panels):
+    def rescaled_edge(width, panels, depth=0.):
         threshold = first - width
+        sigma = threshold - width * depth
 
         def integrand(t):
             # y=t^2 regularizes the left endpoint of the tent.
@@ -94,12 +95,12 @@ def thin_stencil_replay():
                 return 0.
             y = t*t
             tent = min(y, 2 - y)
-            gap = width * y
-            center = threshold + gap
-            return 2*t * tent * kernel_transform(center, threshold, gap)
+            center = threshold + width * y
+            gap = width * (y + depth)
+            return 2*t * tent * kernel_transform(center, sigma, gap)
 
         average = quadrature(integrand, panels, (0., 1., sqrt(2)))
-        return sqrt(width) * threshold * weights[0] * first**3 * average
+        return sqrt(width) * sigma * weights[0] * first**3 * average
 
     ratios = []
     for width in (1e-2, 1e-4, 1e-6):
@@ -110,6 +111,46 @@ def thin_stencil_replay():
     assert abs(ratios[-1] - 1) < 0.005
     assert abs(ratios[-1] - 1) < abs(ratios[0] - 1) / 10
     assert 0.4 * 2.5 * (3 * log(3) - 4 * log(2)) < 1
+
+    def edge_profile(depth):
+        return pi * ((depth+2)**1.5 - 2*(depth+1)**1.5 + depth**1.5)
+
+    def profile_slope(depth):
+        return 1.5*pi * (sqrt(depth+2) - 2*sqrt(depth+1) + sqrt(depth))
+
+    amplitude = weights[0] * first**2.5
+    scaled_coupling = 2 / expected
+    limit_left, limit_right = 0., 10.
+    for _ in range(40):
+        mid = (limit_left + limit_right) / 2
+        if scaled_coupling * amplitude * edge_profile(mid) > 1:
+            limit_left = mid
+        else:
+            limit_right = mid
+    predicted_depth = (limit_left + limit_right) / 2
+    predicted_residue = -1 / (first * scaled_coupling * amplitude * profile_slope(predicted_depth))
+
+    width = 1e-8
+    assert 1 - 0.5 / expected * rescaled_edge(width, 512) > 0
+    left, right = 0., 10.
+    assert scaled_coupling * rescaled_edge(width, 512, left) > 1
+    assert scaled_coupling * rescaled_edge(width, 512, right) < 1
+    for _ in range(40):
+        mid = (left + right) / 2
+        if scaled_coupling * rescaled_edge(width, 512, mid) > 1:
+            left = mid
+        else:
+            right = mid
+    depth = (left + right) / 2
+    step = 1e-4
+    observed_slope = (rescaled_edge(width, 512, depth+step)
+                      - rescaled_edge(width, 512, depth-step)) / (2*step)
+    sigma = first - width * (1 + depth)
+    observed_residue = -1 / (sigma * scaled_coupling * observed_slope)
+    assert abs(depth/predicted_depth - 1) < 0.005
+    assert abs(observed_residue/predicted_residue - 1) < 0.005
+    print(f"Double scaling, depth {depth:.8f}/{predicted_depth:.8f}, "
+          f"residue per width {observed_residue:.8f}/{predicted_residue:.8f}")
 
     def base_transform(sigma):
         def integrand(q):
