@@ -1,0 +1,15 @@
+{
+  "sqrt6_square_margin": "201/4000000",
+  "theta": "25/67",
+  "k": "1509/500",
+  "determinant_quadratic_coefficient": "-10573/22445",
+  "determinant_at_m_star": "716918587/561125000000",
+  "determinant_at_711_over_500": "3926077/5611250000",
+  "K_at_m_star": "134473/1562500",
+  "cost": "33/16",
+  "lhs_at_m_star": "27754951/156250000",
+  "rhs_at_m_star": "4437609/25000000",
+  "contradiction_surplus": "79579/625000000",
+  "surplus_derivative": "555631/125000",
+  "spectral_test_margin": "6/59375"
+}
