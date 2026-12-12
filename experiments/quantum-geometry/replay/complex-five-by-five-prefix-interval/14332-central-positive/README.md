@@ -320,3 +320,26 @@ python3 -IBS verify_tiny_clearance_pair.py --lower-q-seam-y-extension | cmp - lo
 ~~~
 
 [Exact transcript](lower-q-seam-y-extension.exact.json)
+
+## Extend the lower-\(q\) seam to \(q=9/25\)
+
+At the same trial and marked square, one closed panel covers
+\(y\in[339/1000,273/800]\), \(f\in[27/5000,11/2000]\),
+\(q\in[9/25,46/125]\), and \(L\in[0,1/8000]\).
+The Central adaptive cover uses 516 positive ordered-deficit leaves
+and gives \(\mathcal E\ge76722/10^{12}\). Transposition covers the
+other order. [Floor derivation](#the-three-contributions)
+
+The two previously certified \(y\) bands cover the full face
+\(q=46/125\) and meet each other at \(y=17/50\). Together with the remaining-slack
+slab to the right, the certified rectangle reaches \(q=11/25\) over
+the same \(y,f,L\) intervals. Its inherited floor is \(28159/10^{12}\).
+The global trial remains open.
+[Upper band](lower-q-seam.exact.json) · [Lower band](lower-q-seam-y-extension.exact.json) · [Right slab](remaining-slack.exact.json)
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --below-lower-q-seam | cmp - below-lower-q-seam.exact.json
+~~~
+
+[Exact transcript](below-lower-q-seam.exact.json)
