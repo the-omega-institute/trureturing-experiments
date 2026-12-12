@@ -18,6 +18,7 @@ PINS = {
 Q_START, Q_JOIN = F(37, 100), F(187, 500)
 L_START, L_END = F(1, 2000), F(9, 10000)
 GAP_FAILURE_PATH = "000111110101011111"
+REMAINING_SLACK_SHA256 = "3e96b22c6be9fadac0e335a4a9431e79e329797f42cb88e2c4cb70fc7e01ff3b"
 
 
 def read_box(axes):
@@ -116,7 +117,84 @@ def remaining_slack_report(prior, central, previous):
     )
 
 
-def main(*, remaining_slack=False):
+def lower_q_seam_report(prior, central, previous):
+    encode = central["encode"]
+    fixture = (HERE / "remaining-slack.exact.json").read_bytes()
+    assert sha256(fixture).hexdigest() == REMAINING_SLACK_SHA256
+    assert (encode(prior, indent=2) + "\n").encode() == fixture
+
+    hull = prior["joined_hull"]
+    right, clearance = prior["joined_union"]
+    full_y, f, full_q, full_slack = hull
+    q_seam = right[2][0]
+    assert right == (full_y, f, (Q_START, full_q[1]), full_slack)
+    assert clearance == (full_y, f, full_q, (previous["CLEARANCE"], full_slack[1]))
+
+    y = previous["Y_TINY_SPLIT"], full_y[1]
+    q_knots = F(46, 125), F(737, 2000), F(369, 1000)
+    slack_knots = full_slack[0], F(1, 16000), F(1, 8000)
+    slack = slack_knots[0], slack_knots[-1]
+    left = y, f, (q_knots[0], q_knots[-1]), slack
+    bridge = y, f, (q_knots[-1], q_seam), slack
+    extension = y, f, (q_knots[0], q_seam), slack
+    restricted_right = y, f, right[2], slack
+    joined_rectangle = y, f, (q_knots[0], full_q[1]), slack
+
+    left_tiles = tuple((y, f, q, band)
+                       for q, band in product(pairwise(q_knots), pairwise(slack_knots)))
+    tiles = (*left_tiles, bridge)
+    intersect = central["intersection"]
+    faces = dict(q_369=intersect(left, bridge), q_370=intersect(bridge, right))
+    assert faces["q_369"] == (y, f, (q_knots[-1],) * 2, slack)
+    assert faces["q_370"] == (y, f, (q_seam,) * 2, slack)
+
+    check_cover = previous["verify_cover"]
+    contains = central["contains"]
+    joined_union = (*prior["joined_union"], extension)
+    # The two prior regions overlap to the right of the seam.
+    clearance_left = full_y, f, (full_q[0], q_seam), clearance[3]
+    geometry = dict(
+        left=check_cover(contains, left, left_tiles, (left,)),
+        extension=check_cover(contains, extension, tiles, (extension,)),
+        through_right=check_cover(contains, joined_rectangle, (*tiles, restricted_right), (joined_rectangle,)),
+        full_union=check_cover(contains, hull, (right, clearance_left, *tiles), joined_union),
+    )
+
+    core, connected, rounding = central["load_sources"]()
+    guard_boxes = dict(left=(*left[:3], full_slack), extension=(*extension[:3], full_slack))
+    guards = {name: central["guard_margins"](core, connected, box) for name, box in guard_boxes.items()}
+    rows = []
+    for tile in tiles:
+        row = central["cover"](core, connected, tile, minimum=prior["minimum_leaf_floor_numerator"])
+        weakest = row["weakest"]
+        components = previous["ablation"](
+            central, core, connected, tile, weakest["normalized_deficits"],
+        )["brackets_1e12"]
+        assert components["total"] == weakest["bracket_1e12"]
+        row["weakest_components_1e12"] = components
+        rows.append(row)
+    left_floor = min(row["weakest"]["bracket_1e12"][0] for row in rows[:-1])
+    bridge_floor = rows[-1]["weakest"]["bracket_1e12"][0]
+    extension_floor = min(left_floor, bridge_floor)
+    joined_floor = min(prior["joined_floor_numerator"], extension_floor)
+
+    return dict(
+        trial=prior["trial"], marked_square=prior["marked_square"], coordinate_order=prior["coordinate_order"],
+        scale=prior["scale"], root_grid=prior["root_grid"],
+        minimum_leaf_floor_numerator=prior["minimum_leaf_floor_numerator"], directed_arithmetic_checks=rounding,
+        prior_fixture_sha256=REMAINING_SLACK_SHA256, guard_boxes=guard_boxes, guard_margins=guards,
+        left_q_knots=q_knots, left_L_knots=slack_knots, panels=rows,
+        left_floor_numerator=left_floor, bridge_floor_numerator=bridge_floor,
+        extension_floor_numerator=extension_floor, joined_floor_numerator=joined_floor,
+        positive_leaves=sum(row["positive_leaves"] for row in rows),
+        outside_ordered_leaves=sum(row["outside_ordered_leaves"] for row in rows),
+        maximum_depth=max(row["max_depth"] for row in rows), shared_faces=faces, geometry=geometry,
+        extension_box=extension, right_box=restricted_right, joined_rectangle=joined_rectangle,
+        joined_hull=hull, joined_union=joined_union,
+    )
+
+
+def main(*, remaining_slack=False, lower_q_seam=False):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
 
@@ -213,12 +291,17 @@ def main(*, remaining_slack=False):
         r292_unsplit_diagnostic=dict(path=GAP_FAILURE_PATH, normalized_deficits=deficits,
                                     whole=whole, refined=refined),
     )
-    if remaining_slack:
+    if remaining_slack or lower_q_seam:
         report = remaining_slack_report(report, central, previous)
+    if lower_q_seam:
+        report = lower_q_seam_report(report, central, previous)
     print(encode(report, indent=2))
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--remaining-slack", action="store_true", help="replay the R296 complement at q >= 0.37")
-    main(remaining_slack=parser.parse_args().remaining_slack)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--remaining-slack", action="store_true", help="replay the R296 complement at q >= 0.37")
+    modes.add_argument("--lower-q-seam", action="store_true", help="replay the small-slack extension to q = 0.368")
+    args = parser.parse_args()
+    main(remaining_slack=args.remaining_slack, lower_q_seam=args.lower_q_seam)
