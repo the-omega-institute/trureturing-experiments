@@ -81,3 +81,5 @@ Run the standard-library checker from this directory with Python 3 and the comma
     python3 -B verify_bell_prefix.py
 
 [Chapter 39 composition question](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+
+[Two Bell coverings of the same marked qubit register](two-matching-coverings.md)
