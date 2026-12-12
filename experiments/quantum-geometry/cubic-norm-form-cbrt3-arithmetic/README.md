@@ -23,7 +23,7 @@ the norm form of the order \(\mathbb Z[\theta]\) of \(K=\mathbb Q(\theta)\). Thi
 
 (2) Every ideal class contains an integral ideal of norm at most \(\tfrac{3!}{3^3}\cdot\tfrac4\pi\cdot\sqrt{243}=4.41\ldots\) Modulo \(2\) the polynomial is \((x+1)(x^2+x+1)\), so \((2)=\mathfrak p_2\mathfrak q_2\) with norms \(2\) and \(4\), and \((3)=(\theta)^3\). The ideals of norm at most \(4\) are \((1)\), \(\mathfrak p_2\), \((\theta)\), \(\mathfrak p_2^2\), \(\mathfrak q_2\). Since \(\mathrm{Nm}(\theta-1)=2\), \(\mathfrak p_2=(\theta-1)\), and \(\mathfrak q_2=(2)(\theta-1)^{-1}\) is principal.
 
-(3) \(K\) has one real and one complex place, so the units are \(\pm\eta_0^k\) for one unit \(\eta_0>1\). Write \(\alpha_1\) for the real embedding and \(\alpha_2\) for a complex embedding of \(\alpha=x+y\theta+z\theta^2\); then \(\mathrm{Nm}(\alpha)=\alpha_1\lvert\alpha_2\rvert^2\), and with \(\omega=e^{2\pi i/3}\)
+(3) \(K\) has one real and one complex place, so the units are \(\pm\eta_0^k\) for one unit \(\eta_0>1\). Let \(\omega=e^{2\pi i/3}\). Write \(\alpha_1\) for the real embedding of \(\alpha=x+y\theta+z\theta^2\) and \(\alpha_2=x+y\omega\theta+z\omega^2\theta^2\) for its complex embedding; then \(\mathrm{Nm}(\alpha)=\alpha_1\lvert\alpha_2\rvert^2\) and
 \[
  3x=\alpha_1+2\operatorname{Re}\alpha_2,\qquad 3\theta y=\alpha_1+2\operatorname{Re}(\bar\omega\alpha_2),\qquad 3\theta^2z=\alpha_1+2\operatorname{Re}(\omega\alpha_2).
 \]
