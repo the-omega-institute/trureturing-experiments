@@ -1,0 +1,123 @@
+{
+  "donor_sha256": "76bad746f6e0080a2969f9443602742b9548571d0c1163ad248667bbc4423379",
+  "f_cut": "173/1250",
+  "gaps": {
+    "main_left_derivative_gap": "130787617/758250000",
+    "main_left_gap": "107514647/75825000000000",
+    "main_low_derivative_gap": "163102117/776250000",
+    "main_low_gap": "52899015811/15525000000000",
+    "main_middle_harmonic_gap_floor": "473789/1000000",
+    "main_middle_latitude_gap": "4142643841/947812500000",
+    "main_middle_mean_gap": "149789/1250000",
+    "main_negative_left_packing_slope": "853429974067/947812500000",
+    "main_positive_right_packing_slope": "633507367/758250000",
+    "main_right_gap": "383582699/60660000000000",
+    "old_reciprocal": "9401/1500000",
+    "original_count_above_two": "2537441/6783750",
+    "original_count_below_four": "4350059/6783750",
+    "original_four_high_squares_gap": "444401/1500000",
+    "original_mark_trace_guard": "4517893/13800000000",
+    "original_mark_trace_guard_derivative": "194507/920000",
+    "original_perpendicular_gap_at_1/2": "5015207/310500000",
+    "original_perpendicular_gap_at_1/5": "1910687/310500000",
+    "original_perpendicular_guard_derivative": "581/4968",
+    "original_residual_below_one": "4380749/9512325",
+    "original_residual_rayleigh_floor": "1213/20000",
+    "perpendicular_gram_guard": "91/7500",
+    "perpendicular_residual_floor": "62/625",
+    "perpendicular_trace_above_13_over_5": "643/31250",
+    "reference_count_above_two": "601051/2621250",
+    "reference_count_below_four": "1301449/2621250",
+    "reference_four_high_squares_gap": "9591041/24000000",
+    "reference_mark_trace_guard": "558198589/13800000000",
+    "reference_mark_trace_guard_derivative": "67463/115000",
+    "reference_outer_gap": "10058021/202200000000",
+    "reference_perpendicular_gap_at_1/2": "252992687/4968000000",
+    "reference_perpendicular_gap_at_1/5": "407764367/4968000000",
+    "reference_perpendicular_guard_derivative": "7913/19872",
+    "reference_residual_below_one": "2636208017/3448027200",
+    "reference_residual_rayleigh_floor": "1223/10000",
+    "reference_slack_derivative_gap": "3234769/6740000",
+    "reference_strip_1_f_cap_gap": "23897099/202200000000",
+    "reference_strip_1_harmonic_gap_floor": "47637/250000",
+    "reference_strip_1_latitude_gap": "6770978267/1415400000000",
+    "reference_strip_1_mean_gap": "812857/10000000",
+    "reference_strip_2_f_cap_gap": "3064805801/3033000000000",
+    "reference_strip_2_harmonic_gap_floor": "2379/200000",
+    "reference_strip_2_latitude_gap": "32334092313837707/9150633185400000000",
+    "reference_strip_2_mean_gap": "1019983/18000000",
+    "strong_reciprocal": "1213/750000"
+  },
+  "main_middle_z_bound": "1159500087/63350736700000",
+  "main_middle_z_ceiling": "1/50000",
+  "main_packing_join_y": "1273/4000",
+  "main_phase_check": {
+    "D": "3/50",
+    "harmonic_phase": 35,
+    "mean_deficit": "57/1000",
+    "mean_phase": 32,
+    "rho": "173/1250"
+  },
+  "main_y_intervals": [
+    [
+      "0",
+      "3/10"
+    ],
+    [
+      "3/10",
+      "1989/6250"
+    ],
+    [
+      "1989/6250",
+      "15913/50000"
+    ],
+    [
+      "15913/50000",
+      "87/200"
+    ]
+  ],
+  "original_mark": "5427/20000",
+  "outer_y": [
+    "447/1000",
+    "334/625"
+  ],
+  "reference_mark": "2097/10000",
+  "reference_strips": [
+    {
+      "D": "87/1000",
+      "f_upper": "3/200",
+      "harmonic_phase": 22,
+      "mean_deficit": "41/500",
+      "mean_phase": 22,
+      "rho_lower": "1947/10000",
+      "sqrt_upper": "1/10",
+      "z": [
+        "0",
+        "9/1000"
+      ]
+    },
+    {
+      "D": "19/200",
+      "f_upper": "7/1000",
+      "harmonic_phase": 19,
+      "mean_deficit": "89/1000",
+      "mean_phase": 20,
+      "rho_lower": "2097/10000",
+      "sqrt_upper": "123/1000",
+      "z": [
+        "9/1000",
+        "1184788819/86200680000"
+      ]
+    }
+  ],
+  "reference_y": [
+    "87/200",
+    "447/1000"
+  ],
+  "reference_zcap": "1184788819/86200680000",
+  "single_center_boundary_slacks": {
+    "original": "74448229/242640000000000",
+    "reference": "1184788819/202200000000"
+  },
+  "trial": "3583/250"
+}

@@ -175,3 +175,5 @@ python3 -IBS verify_two_coupled_directions.py | cmp - two-coupled-directions.exa
 ~~~
 
 [Exact replay](two-coupled-directions.exact.json)
+
+[High-spread and high-smallest-square exclusions](high-spread-and-f-tail.md)
