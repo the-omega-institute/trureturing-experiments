@@ -35,6 +35,18 @@ Exact verification checks $s-d_a-E_a\ge0$ and $(s-d_a-E_a)^2\ge r^2|C_a|^2$. The
 
 The scalar control uses $s=5/4$, $d=4/5$, and $P=(1+i)/2$. The four fixed phases have minimum squared-cap slack $33/800$. The optimized estimate has reserve $-7/40$, and the rational phase $(3-4i)/5$ exhibits a cap violation.
 
+## Application of the weighted four-phase theorem
+
+For the same marked slice and perpendicular evaluation, set $C=D/s$, $W=\sqrt r P/s$, and $G=s^2I-D^2$. In the weighted four-phase theorem take $E=G/s^2$ and $B=C^*W=(\sqrt r/s^2)DP$. The four contractivity hypotheses come from the unit complex product cap. The defect is $E-W^*W$, so $E$ dominates it, and $G\succ0$ gives the strict premise on $E$.
+
+Multiplying the certified conclusion by $s^2$ and using $I+DG^{-1}D=s^2G^{-1}$ gives the directed phase comparison
+
+$$
+ r\bigl(DPG^{-1}P^*D+s^2P^*G^{-1}P\bigr)\preceq G.
+$$
+
+At the marked coordinate $a$ the first term has the row weight $x_a$ and the second has the column weight $s^2$. Applying the same comparison to $P^*$ interchanges those two weights. The mixed-direction comparison below uses the Hermitian linearization above and keeps its phase square.
+
 ## One matrix for all perpendicular directions
 
 Write $P(v)=\sum_jv_jP_j$. The two terms have forms $E_a(v)=v^*Hv$ and $C_a(v)=v^TSv$ for a Hermitian $H$ and a symmetric $S$. The coefficient $S_{ij}$ is the average of $(P_iD(s^2I-D^2)^{-1}P_j)_{aa}$ and the same expression with $i$ and $j$ exchanged. Set $B=(s-d_a)I-H$ and write $B=B_R+iB_I$ and $S=S_R+iS_I$.
