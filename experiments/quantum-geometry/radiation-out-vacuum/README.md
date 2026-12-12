@@ -89,10 +89,37 @@ The gap controls the low endpoint. The weight \(s^{-j-1}\) controls the high end
 
 The signed massive out energy has a nonzero order-six term for \(\xi\ne211/882\), and a positive order-eight term at \(\xi=211/882\). The exact radiation proper \(00\) equation with only ideal classical radiation, ordinary local gravitational terms, these fields, and total cosmological constant fixed to zero cannot hold on a whole late-time interval. Both background Einstein energy and classical radiation scale as \(a^{-4}\), and curvature-squared variations vanish here. Equality would first match their \(a^{-4}\) coefficients and would require the first nonzero vacuum coefficient to vanish. This result uses a common massive curvature coupling and the out-state prescription. Independent curvature couplings, more general massive states, or additional source terms require other conditions.
 
+## Different curvature couplings can cancel two orders with both cuts positive
+
+The common-coupling assumption matters. Take the matched gapped triple \(x=(1,2,3)\), \(c=(1,-2,1)\), at the common coupling \(\xi_*=47/200\). Its tensor cut is nonnegative by convexity. For the scalar cut write \(u=2(1-6\xi_*)=-41/50\) and use the numerator
+\[
+ U_*(s)=\sum_i c_i(x_i+us)^2(1-x_i/s)_+^{1/2}.
+\]
+On \(1<s\le2\) only the first term contributes, so the numerator is nonnegative. On \(2\le s\le10/3\) put \(v=41s/50\). The inequality \(v-1>\tfrac32 |2-v|\) holds at both endpoints and hence through the interval, since it is equivalent to two strict affine inequalities. This and \(\sqrt{1-1/s}>\sqrt{1-2/s}\) show that the first term exceeds the magnitude of the second. The third term is nonnegative. For \(s\ge10/3\) put \(y=1-x/s\), \(d=9/50\). On \(x\in[1,3]\) the function \((x-v)^2\sqrt{1-x/s}=s^2(y-d)^2\sqrt y\) has second \(x\)-derivative
+\[
+ \frac{15y^2-6dy-d^2}{4y^{3/2}} .
+\]
+Its numerator is positive and increasing for \(y\ge1/10\). Convexity then gives a positive second difference. Thus the base scalar cut is nonnegative for every \(s>0\).
+
+Add three same-mass pairs at thresholds \(\lambda,2\lambda,3\lambda\), each with signed weights \(+1,-1\) and \(u_+=-1-L/4,\ u_-=-1+L/4\), where the three \(L\) values are \(D(1,-2,1)\). Their combined tensor cut vanishes. Their combined scalar numerator is \(Ds^2\) times the second difference of \((1-x/s)_+^{3/2}\) over those thresholds, which is nonnegative for \(D>0\). The pair construction also preserves the four mixed local heat moments of the base triple. Its signed change in curvature coupling at one threshold is \(\Delta\xi=L/24\). [Three-threshold curvature completion and its four mixed moments](https://github.com/the-omega-institute/trureturing-experiments/blob/136b2bd79e7107179f7db0603b8790dc8450dfa2/experiments/quantum-geometry/radiation-curvature-moment-subtraction/README.md)
+
+For \(j\ge1\) let \(C_j(\xi)=A_j+B_j\xi\) be the out energy coefficient multiplying \(\hbar H^{2j+4}/(\pi^2m^{2j})\). Affine dependence follows because the mode equation on radiation is independent of \(\xi\) and the stress is affine in \(\xi\), including its subtraction. Set \(M_j=\sum_{i=1}^3 c_i i^{-j}\). The combined coefficient after summing species is
+\[
+ 4^j M_j\left(C_j(\xi_*)+\frac{B_jD}{24\lambda^j}\right).
+\]
+The two equations for cancellation at \(j=1,2\) have a positive solution. In fact, writing \(t_j=-C_j(\xi_*)/B_j\), one has \(t_1,t_2>0\), and
+\[
+ \lambda=\frac{t_1}{t_2}=\frac{262592}{148617},\qquad
+ D=24\lambda t_1=\frac{97946816}{546167475}.
+\]
+Both displayed orders cancel exactly.
+
+The same trial recurrence gives \(C_3(\xi)=56459/3696-(3585/56)\xi\). The radial moment for its zeroth power of \(r\) is \(8/105\), with multiplier \((2\ell+4)/(2\ell+7)\) at each successive power \(\ell\). Use a trial frequency through degree twelve so the exact first-jet error starts at relative degree thirteen and the integrated remainder is \(O(a^{-24})\). The resulting signed proper energy and pressure start at order \(H^{10}\), with positive energy coefficient \(3057766711105/419273293824\) in \(\hbar H^{10}/\pi^2\) units and pressure coefficient \(17/3\) times that value by conservation. This example cancels the first two orders while preserving both flat cuts and the local matching conditions. The first nonzero vacuum term still obstructs exact radiation in this example under the same source assumptions. The calculation leaves open other species lists and their full curved response.
+
 ## Replay
 
 Run from this directory.
 
     python3 ch39-radiation-out-vacuum.py
 
-The replay checks both coefficients at four curvature couplings and checks the two inverse mass moments in the gapped example.
+The replay checks the sixth- and eighth-order coefficients at four couplings, the inverse mass moments, and the exact cancellation fixture with its remaining tenth-order coefficient.

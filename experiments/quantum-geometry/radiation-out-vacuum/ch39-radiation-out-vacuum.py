@@ -133,9 +133,53 @@ def mode_energy_coefficient(xi, order):
     return (freq[order] + inverse[order]) * Fraction(1, 2) + multiply(innovation, inverse, order - 1)[-1]
 
 
-def eighth_moment(n):
-    """Integrate X^2 (1 + X^2)^(-7/2-n) on X >= 0."""
-    return Fraction(2, 15) * prod(Fraction(2 * j + 2, 2 * j + 5) for j in range(1, n + 1))
+def higher_order_coefficient(xi, order):
+    """Integrate the coefficient of (eta * omega)^(-2 * order)."""
+    base_moment = Fraction(1, 3) * prod(
+        Fraction(2 * j - 6, 2 * j - 3) for j in range(4, order + 1))
+    moment = base_moment
+    integral = 0
+    for k, value in enumerate(mode_energy_coefficient(xi, order).coefficients):
+        if k:
+            numerator = 2 * order - 6 + 2 * k
+            moment *= Fraction(numerator, numerator + 3)
+        integral += value * moment
+    return integral / 4
+
+
+def check_paired_cancellation():
+    xi = Fraction(47, 200)
+    slope = 2 * (6 * xi - 1)
+    for endpoint in (Fraction(2), Fraction(10, 3)):
+        scaled = slope * endpoint
+        assert scaled - 1 > Fraction(3, 2) * abs(2 - scaled)
+    y, gap = Fraction(1, 10), 1 - slope
+    assert 15 * y**2 - 6 * gap * y - gap**2 > 0
+    assert 30 * y - 6 * gap > 0
+    expected_tenth = Fraction(56459, 3696) - Fraction(3585, 56) * xi
+    assert higher_order_coefficient(xi, 5) == expected_tenth
+    assert higher_order_coefficient(Fraction(1), 5) - higher_order_coefficient(
+        Fraction(0), 5) == -Fraction(3585, 56)
+    threshold_scale = Fraction(262592, 148617)
+    amplitude = Fraction(97946816, 546167475)
+    stencil = ((1, 1), (2, -2), (3, 1))
+    base = [(Fraction(x), c, xi) for x, c in stencil]
+    pairs = [(threshold_scale * x, sign,
+              Fraction(1, 4) + sign * amplitude * shape / 48)
+             for x, shape in stencil for sign in (1, -1)]
+    species = base + pairs
+
+    def coefficient(j):
+        return sum(c * (4 / x)**j * higher_order_coefficient(coupling, j + 2)
+                   for x, c, coupling in species)
+
+    assert all(sum(c * x**power for x, c, _ in species) == 0 for power in (0, 1))
+    for power in (0, 1):
+        for degree in (1, 2):
+            assert sum(c * x**power * coupling**degree for x, c, coupling in pairs) == 0
+    assert coefficient(1) == coefficient(2) == 0
+    assert coefficient(3) == Fraction(3057766711105, 419273293824)
+    print("Paired list cancels sixth and eighth orders and retains positive tenth order")
 
 
 def main():
@@ -143,8 +187,7 @@ def main():
         sixth = mode_energy_coefficient(xi, 3)
         assert not any((sixth - energy_sixth_order(xi)).coefficients)
         assert integrated_coefficient(xi) == (211 - 882 * xi) / 10080
-        eighth = mode_energy_coefficient(xi, 4)
-        result = sum(c * eighth_moment(j) for j, c in enumerate(eighth.coefficients)) / 4
+        result = higher_order_coefficient(xi, 4)
         assert result == -Fraction(191, 480) + xi * Fraction(176, 105)
         print(f"xi={xi}, sixth coefficient {integrated_coefficient(xi)}, eighth {result}")
 
@@ -153,6 +196,7 @@ def main():
         assert sum(c * Fraction(4, x)**exponent for c, x in matched) == expected
     assert -Fraction(191, 480) + Fraction(211, 882) * Fraction(176, 105) == Fraction(4559, 1481760)
     print("The gapped matched example has positive inverse mass moments at both orders")
+    check_paired_cancellation()
 
 
 if __name__ == "__main__":
