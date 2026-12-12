@@ -1,0 +1,220 @@
+{
+  "input_sha256": {
+    "verify_bell_cut.py": "51e061dd243c919e8e62ff3bdc26e5b97c95ad254dee7a60cd0a5775bc2c4a63",
+    "verify_detector_placement.py": "6d917330a9624591286930c11fdd33dcc2e4d43a6b2b06e540b399f95db41eea",
+    "completed-selection-timing.replay.json": "40150709142d1c1d4c3984be0fec254169d627ed92e9d2f3d9a7e2e37797c4d3",
+    "exclusive-reference-slots.replay.json": "f9ee7c97910551576ea97631c353ef5352e76adf9935856f04cee91dedaa8dd3",
+    "joint-effect-coverage.replay.json": "38f5b75aae5aa2023d9bd75007480a0b2152cdc582f27d9262dc214037a57634"
+  },
+  "pair_cut_factor_order": [
+    "S",
+    "R",
+    "T",
+    "C"
+  ],
+  "prefix_rates": {
+    "independent": "361/2600",
+    "even": "361/1300",
+    "odd": "0"
+  },
+  "sector_ranks": {
+    "input": [
+      4,
+      12
+    ],
+    "selected": [
+      2,
+      6
+    ]
+  },
+  "selected_traces": [
+    "361/2600",
+    "361/2600"
+  ],
+  "full_sector_floors": [
+    "0",
+    "0"
+  ],
+  "nonzero_selected_eigenvalues": [
+    "361/5200",
+    "361/15600"
+  ],
+  "wrong_weights": [
+    "0",
+    "0"
+  ],
+  "single_control_marginals": [
+    [
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ],
+    [
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ]
+  ],
+  "full_effect_distance": 1,
+  "computational_probe_rows": [
+    {
+      "bell": "phi_plus",
+      "control": "00",
+      "kept": "361/2600",
+      "click": "361/2600",
+      "miss": "0"
+    },
+    {
+      "bell": "phi_plus",
+      "control": "01",
+      "kept": "361/2600",
+      "click": "361/2600",
+      "miss": "0"
+    },
+    {
+      "bell": "phi_plus",
+      "control": "10",
+      "kept": "361/2600",
+      "click": "361/2600",
+      "miss": "0"
+    },
+    {
+      "bell": "phi_plus",
+      "control": "11",
+      "kept": "361/2600",
+      "click": "361/2600",
+      "miss": "0"
+    },
+    {
+      "bell": "phi_minus",
+      "control": "00",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "phi_minus",
+      "control": "01",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "phi_minus",
+      "control": "10",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "phi_minus",
+      "control": "11",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_plus",
+      "control": "00",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_plus",
+      "control": "01",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_plus",
+      "control": "10",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_plus",
+      "control": "11",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_minus",
+      "control": "00",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_minus",
+      "control": "01",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_minus",
+      "control": "10",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    },
+    {
+      "bell": "psi_minus",
+      "control": "11",
+      "kept": "361/2600",
+      "click": "0",
+      "miss": "361/2600"
+    }
+  ],
+  "x_basis_diagnostics": {
+    "++": {
+      "independent": "361/2600",
+      "conditioned": "361/1300"
+    },
+    "+-": {
+      "independent": "361/2600",
+      "conditioned": "0"
+    }
+  },
+  "source_site_start_finish": [
+    16,
+    -60,
+    -59
+  ],
+  "bob_reset_site_start_finish": [
+    32,
+    5,
+    6
+  ],
+  "c_release_site_start_finish": [
+    16,
+    28,
+    29
+  ],
+  "timing_margins": {
+    "source_to_bob_reset": 48,
+    "bob_reset_to_cut": 1,
+    "source_to_t_delivery": 1,
+    "source_to_r_delivery": 9,
+    "source_to_c_cut": 66,
+    "c_cut_to_release": 21,
+    "c_release_to_pair": 9,
+    "t_release_to_pair": 1,
+    "ab_to_matcher": 1,
+    "pair_to_matcher": 1
+  }
+}
