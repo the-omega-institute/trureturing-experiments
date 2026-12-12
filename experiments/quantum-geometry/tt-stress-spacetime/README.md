@@ -14,7 +14,7 @@ For each spatial Fourier variable \(q\), let \(k=|q|\), \(m(q)=\|\widehat h(\cdo
 
 \[
  A_k(z,u)=(\partial_u^2+k^2)^2\frac{\cos(kw)}w
- =\frac{24\cos(kw)}{w^5}+rac{24k\sin(kw)}{w^4}
+ =\frac{24\cos(kw)}{w^5}+\frac{24k\sin(kw)}{w^4}
   -\frac{8k^2\cos(kw)}{w^3}.
 \]
 
