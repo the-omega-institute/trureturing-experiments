@@ -1,10 +1,10 @@
 # High-\(q\) edge of the 14.332 regional exclusion
 
-At trial \(3583/250\) with marked square \(s=5427/20000\), the latitude excess is at least \(491111051/10^{12}\) on the closed box
+At trial \(3583/250\) with marked square \(s=5427/20000\), the latitude excess is at least \(34543730/10^{12}\) on the closed box
 \[
 [173189999/500000000,89/250]
 \times[19999/10^9,20001/10^9]
-\times[1/2,11/20]
+\times[1/2,16/25]
 \]
 in \((y,f,q)\). The certificate covers all \(0\le L=\delta+z/2+4\Delta/5\le47/4000\) and both orders of physical shifted deficits \(a_U,a_V\in[0,1-q/(1-f)]\). It uses the established raw complex Hermitian PSD Gram, unit complex product cap, rank-five truncation and least-spread pencil. The crossing and latitude guards require \(\mathcal E\le0\) at a marked crossing. The global \(14.332\) trial remains open. [Connected certificate](../14332-connected-core/README.md) · [Crossing reduction](../residual-gram-crossing-14334.md)
 
@@ -12,8 +12,9 @@ in \((y,f,q)\). The certificate covers all \(0\le L=\delta+z/2+4\Delta/5\le47/40
 | --- | ---: | ---: |
 | \([1/2,13/25]\) | 42 | 491,111,051 |
 | \([13/25,11/20]\) | 84 | 767,039,077 |
+| \([11/20,16/25]\) | 1 | 34,543,730 |
 
-The slabs share the full closed \(q=13/25\) face. The new box meets the previous narrow-\(f\) box at its upper \(y\) face over \(q\in[1/2,13/25]\). The previous broad-\(f\) box still meets the previous narrow-\(f\) box at the original mixed-minor tile. The overall scope is the union of those three boxes.
+The slabs share the full closed faces \(q=13/25\) and \(q=11/20\). On the outer slab the trace term stays strictly negative. A single closed cell covers the full slack interval, including \(L=23/2000\) and \(L=47/4000\). The new box meets the previous narrow-\(f\) box at its upper \(y\) face over \(q\in[1/2,13/25]\). The previous broad-\(f\) box still meets the previous narrow-\(f\) box at the original mixed-minor tile. The overall scope is the union of those three boxes.
 
 ## Lower bound across the trace sign change
 
@@ -40,4 +41,4 @@ set -o pipefail
 python3 -IBS verify.py | cmp - exact.json
 ~~~
 
-The verifier first replays the earlier connected certificate byte for byte using the updated signed floor. It then verifies the 126 closed cells, including brackets on both sides of the trace sign change and the closed joins. The root grid is \(10^{-14}\) and directed floor units are \(10^{-12}\). [Rational implementation](../14332-mixed-core/core_floor.py) · [Verifier](verify.py) · [Exact transcript](exact.json)
+The verifier first replays the earlier connected certificate byte for byte using the updated signed floor. It then verifies the 127 closed cells, including brackets on both sides of the trace sign change and the closed joins. The root grid is \(10^{-14}\) and directed floor units are \(10^{-12}\). [Rational implementation](../14332-mixed-core/core_floor.py) · [Verifier](verify.py) · [Exact transcript](exact.json)

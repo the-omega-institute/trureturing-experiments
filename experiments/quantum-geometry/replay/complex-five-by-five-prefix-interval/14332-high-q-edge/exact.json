@@ -42,7 +42,7 @@
       ],
       [
         "1/2",
-        "11/20"
+        "16/25"
       ]
     ]
   ],
@@ -113,7 +113,7 @@
     ]
   ],
   "previous_union_floor_down_1e12": 1003902,
-  "extension_floor_down_1e12": 491111051,
+  "extension_floor_down_1e12": 34543730,
   "regions": [
     {
       "y_closed": [
@@ -3254,6 +3254,57 @@
           ]
         }
       ]
+    },
+    {
+      "y_closed": [
+        "173189999/500000000",
+        "89/250"
+      ],
+      "f_closed": [
+        "19999/1000000000",
+        "20001/1000000000"
+      ],
+      "q_closed": [
+        "11/20",
+        "16/25"
+      ],
+      "L_closed": [
+        "0",
+        "47/4000"
+      ],
+      "minimum_floor_down_1e12": 34543730,
+      "entry_cap_minimum": "359979999/1000000000",
+      "shifted_deficit_capacity_minimum": "359979999/999979999",
+      "directed_rounding_checks": {
+        "lower_roots": 54,
+        "upper_roots": 38,
+        "floor_brackets": 1
+      },
+      "cells": [
+        {
+          "y_closed": [
+            "173189999/500000000",
+            "89/250"
+          ],
+          "q_closed": [
+            "11/20",
+            "16/25"
+          ],
+          "L_closed": [
+            "0",
+            "47/4000"
+          ],
+          "trace_closed": [
+            "-129620001/2000000000",
+            "-29999997/2000000000"
+          ],
+          "latitude_floor_bracket_1e12": [
+            34543730,
+            34543731
+          ]
+        }
+      ],
+      "exact_sign_face_replays": []
     }
   ]
 }
