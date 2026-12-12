@@ -5,6 +5,8 @@ from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
+from runpy import run_path
+from types import SimpleNamespace
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
@@ -19,6 +21,12 @@ assert sha256(gap_bytes).hexdigest() == gap_digest
 nominal = json.loads(source_bytes)
 gap = json.loads(gap_bytes)
 assert gap["source_sha256"] == source_digest
+
+matrix_source = HERE / "verify_bell_cut.py"
+assert sha256(matrix_source.read_bytes()).hexdigest() == (
+    "51e061dd243c919e8e62ff3bdc26e5b97c95ad254dee7a60cd0a5775bc2c4a63"
+)
+mat = SimpleNamespace(**run_path(str(matrix_source)))
 
 w0, a0 = F(361, 2600), F(1, 20)
 v0 = (F(36, 125), F(0), F(77, 125))
@@ -97,6 +105,97 @@ def outcomes(table, settings):
     return rows
 
 
+def subtract(left, right):
+    return mat.add(left, mat.scale(-1, right))
+
+
+def complex_product(left, right):
+    lr, li = left
+    rr, ri = right
+    return (subtract(mat.multiply(lr, rr), mat.multiply(li, ri)),
+            mat.add(mat.multiply(lr, ri), mat.multiply(li, rr)))
+
+
+def c_dual(axis, bloch, mass, floor):
+    identity = mat.identity(2)
+    zero_matrix = mat.scale(0, identity)
+    n_re = mat.add(mat.scale(axis[0], mat.X), mat.scale(axis[2], mat.Z))
+    n_im = mat.scale(-axis[1], mat.J)
+    projector = (mat.scale(F(1, 2), subtract(identity, n_re)), mat.scale(F(-1, 2), n_im))
+    assert complex_product(projector, projector) == projector
+    assert mat.transpose(projector[0]) == projector[0]
+    assert mat.transpose(projector[1]) == mat.scale(-1, projector[1])
+    trace = mat.pairing(projector[0], identity)
+    assert trace == 1 and mat.pairing(projector[1], identity) == 0
+
+    block = (mat.scale(F(1, 4), mat.add(mat.scale(mass, identity), mat.scale(bloch, n_re))),
+             mat.scale(-bloch / 4 * axis[1], mat.J))
+    residual = (subtract(block[0], mat.scale(floor, identity)), block[1])
+    assert complex_product(residual, projector) == (zero_matrix, zero_matrix)
+    product_real, product_imag = complex_product(block, projector)
+    score = mat.pairing(product_real, identity)
+    assert score == floor * trace and mat.pairing(product_imag, identity) == 0
+    return trace, score
+
+
+def sr_state(a, plus):
+    identity = mat.identity(4)
+    bell = mat.projector((1, 0, 0, 1))
+    tau = mat.matrix(4, lambda i, j: (F(3, 8), F(1, 4), F(1, 4), F(1, 8))[i] if i == j else 0)
+    sector = bell if plus else subtract(identity, bell)
+    divisor = 1 if plus else 3
+    return mat.add(mat.scale((1-a) / divisor, sector), mat.scale(a, tau)), sector
+
+
+def sr_dual(a, plus):
+    state, sector = sr_state(a, plus)
+    sign = 1 if plus else -1
+    witness = mat.projector((1, 0, 0, 3*sign))
+    floor = check_sr(a, plus)
+    overlap = mat.pairing(witness, sector)
+    score = mat.pairing(witness, state)
+    residual = subtract(state, mat.scale(floor, sector))
+    assert mat.multiply(residual, witness) == mat.scale(0, state)
+    return overlap, score
+
+
+def reset_operator_check(w, a, plus):
+    state, sector = sr_state(a, plus)
+    identity, identity_sr, identity_cut = (mat.identity(n) for n in (2, 4, 16))
+    t_plus = mat.projector((1, 1))
+    t_minus = mat.projector((1, -1))
+    c_state = mat.scale(F(1, 2),
+                        mat.add(identity, mat.scale(v0[0], mat.X), mat.scale(v0[2], mat.Z)))
+    cut = mat.scale(w, mat.tensor(state, mat.tensor(t_plus, c_state)))
+    nominal_cut = mat.scale(w, mat.tensor(state, mat.tensor(mat.scale(F(1, 2), identity), c_state)))
+    target = mat.tensor(sector, mat.identity(4))
+    bell = mat.projector((1, 0, 0, 1))
+    p = mat.tensor(bell, mat.identity(4))
+    q = subtract(identity_cut, p)
+    unused_t = mat.tensor(identity_sr, mat.tensor(t_minus, identity))
+    unused_target = mat.multiply(target, unused_t)
+    kernel_dimension = mat.pairing(unused_target, identity_cut)
+    assert kernel_dimension == (2 if plus else 6)
+    assert mat.multiply(unused_target, unused_target) == unused_target
+    assert mat.rank(tuple((row,) for row in cut)) == 8
+    assert mat.multiply(cut, unused_target) == mat.scale(0, identity_cut)
+    floor_upper = mat.pairing(cut, unused_target) / kernel_dimension
+    assert floor_upper == 0
+    alternate = mat.add(mat.multiply(p, subtract(identity_cut, unused_t)), mat.multiply(q, unused_t))
+    assert mat.multiply(alternate, alternate) == alternate
+    residual = subtract(alternate, p)
+    assert mat.multiply(residual, residual) == unused_t
+    assert mat.multiply(unused_t, unused_t) == unused_t and mat.pairing(unused_t, identity_cut) > 0
+    assert mat.multiply(residual, cut) == mat.scale(0, identity_cut)
+    wrong = q if plus else p
+    wrong_alternate = subtract(identity_cut, alternate) if plus else alternate
+    absolute_wrong = mat.pairing(wrong, nominal_cut)
+    assert mat.pairing(wrong_alternate, cut) == mat.pairing(wrong, cut) == absolute_wrong
+    t_x = mat.tensor(identity_sr, mat.tensor(mat.X, identity))
+    assert mat.pairing(t_x, cut) == w and mat.pairing(t_x, nominal_cut) == 0
+    return int(kernel_dimension), absolute_wrong, floor_upper
+
+
 assert new_words <= measured_words(new_settings)
 assert not (new_words & measured_words(old_settings))
 assert {"IIII", "ZIII", "IIIX", "IIIZ"} <= measured_words(old_settings)
@@ -131,6 +230,10 @@ for w, a, u, vx, vy, vz, rx, ry, rz in vertices:
         assert h_actual >= h and w*k*h >= gamma > 0
 
 reset_outcomes = 0
+reset_kernel_dimensions = []
+reset_wrong_weights = []
+reset_floor_uppers = []
+c_overlap, c_score = c_dual(n, rho, 1+u_star, k)
 for i, plus in enumerate((True, False)):
     ref = moments(w0, a0, plus, F(0), v0, zero)
     assert ref == {word: F(value) for word, value in nominal["moments"][i].items()}
@@ -145,19 +248,20 @@ for i, plus in enumerate((True, False)):
     assert len(expected) == 96
     assert outcomes(reset, old_settings + new_settings) == expected
     assert ref.get("IIXI", 0) == 0 and reset["IIXI"] == w0
-    # On the unused T:X=-1 ray the changed effect swaps both P sectors.
-    assert max(error*error for error in (0, 1, -1)) == 1
+    dimension, wrong, floor_upper = reset_operator_check(w0, a0, plus)
+    reset_kernel_dimensions.append(dimension)
+    reset_wrong_weights.append(wrong)
+    reset_floor_uppers.append(floor_upper)
+    assert wrong == F(nominal["wrong"][i])
     reset_outcomes += len(expected)
     assert F(nominal["sharp_floors"][i]) == w0*F(2, 25)*check_sr(a0, plus)
     phi_weight = (1+3*sr_moments(a0, plus)["XX"])/4
     assert F(nominal["wrong"][i]) == w0*(1-phi_weight if plus else phi_weight)
 
     # The witness traces against each SDP target and each selected primal matrix.
-    sr_dual_target = F(4, 5)
-    selected_sr = check_sr(a_star, plus) * sr_dual_target
-    selected_tc = (1+u_star-dot(n, b_star))/4
-    assert F(5, 4)*sr_dual_target == 1
-    assert F(5, 4)*w_star*selected_sr*selected_tc == floors[i]
+    sector_overlap, sr_score = sr_dual(a_star, plus)
+    assert F(5, 4)*sector_overlap*c_overlap == 1
+    assert F(5, 4)*w_star*sr_score*c_score == floors[i]
 
     # A hidden T:C X or Z correlation leaves the entire other two settings fixed.
     # At a small positive rational value, exact outcomes give an independent sign check.
@@ -179,7 +283,9 @@ receipt = {
     "vertices_per_ensemble": len(vertices),
     "coherent_T_reset": {
         "matched_outcome_weights": reset_outcomes,
-        "ambient_floors": ["0", "0"],
+        "ambient_floors": reset_floor_uppers,
+        "target_kernel_dimensions": reset_kernel_dimensions,
+        "absolute_wrong_weights": reset_wrong_weights,
         "distinguishing_word": "IIXI",
         "absolute_moment": w0,
         "squared_detector_error": "1",

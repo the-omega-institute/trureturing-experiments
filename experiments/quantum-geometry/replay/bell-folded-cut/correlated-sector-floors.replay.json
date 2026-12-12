@@ -31,13 +31,21 @@
   ],
   "coherent_T_reset": {
     "absolute_moment": "361/2600",
+    "absolute_wrong_weights": [
+      "1083/208000",
+      "361/208000"
+    ],
     "ambient_floors": [
       "0",
       "0"
     ],
     "distinguishing_word": "IIXI",
     "matched_outcome_weights": 192,
-    "squared_detector_error": "1"
+    "squared_detector_error": "1",
+    "target_kernel_dimensions": [
+      2,
+      6
+    ]
   },
   "conditional_floors": [
     "334079/5000000",
