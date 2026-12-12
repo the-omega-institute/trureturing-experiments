@@ -176,3 +176,11 @@ The measurement uses the represented midpoint of the rounded inverse bracket at 
 The checker solves the rescaled affine integral by Simpson quadrature and uses RK4 on the oscillator and its fixed-\(T\) charge tangent. Central differences of the event supply \(T_{a,p}\) and \((\log b)_p\). The readout applies the prefactor and fixed-time state derivatives, the moving kinetic and longitudinal state terms, the fixed and moving longitudinal potential terms, and the Hankel centering derivative \(-[zF'(z)](\log b)_p\) at \(z=bh/R\). It compares the raw and centered derivatives with central differences of energies recomputed at the two displaced charges, each with its own preparation and affine event.
 
 The fine run gives raw and centered derivative estimates of \(-21.89599845\) and \(-21.89603781\) per mode before \(R^{-3}\) normalization. The largest observed tangent-to-difference discrepancy is about \(1.10\times10^{-6}\) and the largest change between the two resolutions is about \(6.80\times10^{-5}\). These values describe one floating-point spot check using quadrature, RK4 and finite Bessel series. The analytic estimates give the uniform asymptotic rates for sufficiently large \(R\). A certified numerical coefficient would also need validated derivative, weight and accumulation errors from the budget above and a replay of the chosen mode sum.
+
+### Exact uniform 60-phase rule over the full membership family
+
+At the same parameter values, use exact turns \(j/60\), their inverse charges and
+weights \(1/60\). For the centered common-affine derivative, the worst-case
+first-harmonic loss lies in \([0.395511737709,0.409267708890]\) over both caps.
+Each fixed membership selects complete signed rows 1 and 2 and arbitrary signed
+high modes. [Uniform 60-point certificate and replay](uniform60/README.md)
