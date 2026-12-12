@@ -32,6 +32,8 @@ def evaluate_panel(evaluate, summarize, paths, column, minimum):
 
 
 def replay(source):
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     for name, digest in PRIOR_PINS.items():
         assert sha256((source / name).read_bytes()).hexdigest() == digest, name
     with redirect_stdout(StringIO()) as output:
@@ -135,6 +137,4 @@ def replay(source):
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled.")
     print(replay(Path(__file__).resolve().parent))
