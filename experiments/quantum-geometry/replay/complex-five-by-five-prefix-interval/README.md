@@ -116,3 +116,5 @@ linear minor relaxation at the trial value \(14.34\). At threshold \(69/250\),
 it excludes all crossings of a hypothetical truncated trace at least \(14.34\)
 with smallest squared singular value at most \(1/500000\).
 [Proof and exact replay](quadratic-fourth-minor.md)
+
+The exact quadratic adjugate coefficient map and the full latitude budget give the stronger strict bound \(M<143453/10000=14.3453\). For the lower goal \(14.34\), a hypothetical crossing must have \(3/100000<f<2/125\). [Proof and exact replay](adjugate-cutoff.md)
