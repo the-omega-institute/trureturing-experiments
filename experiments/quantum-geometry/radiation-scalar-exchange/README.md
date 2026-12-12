@@ -159,6 +159,48 @@ If \(\gamma_\delta=k_c\sqrt{\delta}+\ell\delta+o(\delta)\), set \(\ell_c=-k_c^2 
 \]
 Indeed \(Q_\delta(-\tau_\delta)=-\sqrt\delta(k_c J_{\rm fin}+\ell/k_c)+o(\sqrt\delta)\), and its derivative in the rescaled depth \(b\) converges uniformly near zero to a function with value \(k_c C[-h'(0)]>0\). The mean-value theorem then gives the depth. The same derivative limit gives the residue. At \(\ell=\ell_c\), the higher terms in the margin determine the pole. At the exact \(\gamma_{\rm crit}(\delta)\) the pole is at the edge.
 
+## The rescaled scalar measure near the narrowing edge
+
+Take \(\gamma_\delta/\sqrt\delta\to k>0\) in the translated family above. Keep the notation \(C=w_*x_*^{5/2}\), \(k_c=1/[C h(0)]\), and \(\tau_\delta=x_*(\delta)-\delta\). Let \(\mathcal M_\delta\) be the positive spectral measure in the Einstein-subtracted scalar exchange \(A_\delta(z)\). Define the rescaled measure by pushing \(\delta^{-1}\mathcal M_\delta(ds)\) forward under \(y=(s-\tau_\delta)/\delta\). Then it converges vaguely to a measure with edge continuum
+\[
+ \frac{k C\,F(y)}{x_*|1-k C h(-y+i0)|^2}\,dy,\qquad y>0,
+ \quad
+ F(y)=y^{3/2}-2(y-1)_+^{3/2}+(y-2)_+^{3/2}.
+\]
+For \(k>k_c\) it also has an atom at \(y=-b_k\), with mass
+\[
+ [x_*kC(-h'(b_k))]^{-1}.
+\]
+At \(k=k_c\) it has the atom at \(y=0\) with the same expression at \(b_k=0\). This limiting atom occurs for every approach to the critical scaled coupling, including approaches with no finite-width open-gap pole. For \(k<k_c\) there is only the continuum.
+
+### Transform convergence and inversion
+
+For each fixed width, \(A_\delta\) has a positive Stieltjes measure. One way to check this is
+\[
+ A_\delta(z)^{-1}=z+\frac{1}{\gamma_\delta L_\delta(z)},\qquad
+ L_\delta(z)=\int_{\tau_\delta}^\infty\frac{g_\delta(s)}{z+s}\,ds.
+\]
+The reciprocal of the nonzero Stieltjes function \(L_\delta\) has nonnegative imaginary part in the upper half-plane. Thus \(A_\delta\) has nonpositive imaginary part there and is positive at positive real \(z\). The Stieltjes characterization yields the measure. The high-energy limit is zero, so the constant contact vanishes. The limit at \(z=0\) is finite because the thresholds are gapped, so there is no atom at squared mass zero. The gap and cut analysis above gives support in the continuum above \(\tau_\delta\) together with the one possible scalar atom. [Stieltjes characterization, Corollary 7.4](https://www.degruyterbrill.com/document/doi/10.1515/9783110269338/html)
+
+For real \(b>0\) sufficiently large, the rescaled transform is exactly
+\[
+ A_\delta(-\tau_\delta+\delta b)
+   =\int\frac{1}{b+y}\,d\nu_\delta(y)
+   \longrightarrow \frac{1}{x_*}\left(\frac{1}{1-kC h(b)}-1\right)=:S(b).
+\]
+Choose \(B>0\) large enough that the measures \(\nu_\delta\) have support in \([-B,\infty)\) for all sufficiently small widths. This follows from the depth classification above, which also bounds any pole along the critical line. For \(b_0>B\), the measures \(d\nu_\delta/(b_0+y)\) have uniformly bounded total mass and hence weak subsequences on the one-point compactification of the half-line. Let \(c_\infty\) be the mass at infinity of such a subsequence and \(\nu\) its unweighted finite-location measure. For every \(b>b_0\), the function \((b_0+y)/(b+y)\) is continuous on the compactification and equals one at infinity. The limit gives
+\[
+ S(b)=c_\infty+\int\frac{d\nu(y)}{b+y}.
+\]
+The positive integral tends to zero as \(b\to\infty\) by dominated convergence with the weighted finite measure. Since \(h(b)\to0\), this gives \(c_\infty=0\). Uniqueness of the Stieltjes transform fixes the subsequential measure. This proves vague convergence.
+
+The analytic profile \(h\) is the Stieltjes transform of \(F\). Its branch value satisfies \(\mathrm{Im}\,h(-y+i0)=-\pi F(y)\), with \(F(y)>0\) for \(y>0\). Taking the imaginary part of \(S\) gives the displayed density. On every compact interval in \(y>0\) these boundary values are continuous and the denominator is bounded away from zero. Thus inversion there gives an absolutely continuous measure, including across \(y=1,2\). On \(y<0\) the only possible singularity is the simple zero of \(1-kC h\), and its residue is the stated mass. Near \(b=0\),
+\[
+ h(b)=h(0)+h'(0)b+\pi b^{3/2}+O(b^2),
+ \qquad h'(0)=\tfrac{3\pi}{2}(\sqrt2-2)<0 .
+\]
+At criticality, \(bS(b)\) tends to the stated positive endpoint mass, so the limit has a threshold atom. Its remaining continuum density behaves like a positive constant times \(y^{-1/2}\) at zero and is locally integrable. Below or above criticality the boundary density is \(O(y^{3/2})\) near zero. These statements concern the rescaled flat spectral measure.
+
 ## Replay
 
 Run the script from this directory.
@@ -168,3 +210,5 @@ Run the script from this directory.
 The script checks the three closed-form integrals using independent quadrature, finds the open-gap pole and its positive residue, and verifies the critical endpoint weight and the leading cut coefficient.
 
 The thin-width replay checks the rescaled first-stencil gap integral, the limiting pole and the tensor normalization. In the joint scaling it compares the scaled pole depth and residue of the leading stencil with the limiting formulas. It uses the limiting centers and weights to verify the leading terms and checks the finite edge coefficient and the rescaled critical depth at two widths.
+
+The near-edge measure replay reconstructs the limiting transform from the continuum and any isolated atom at three couplings. At criticality it verifies the transform contribution of the atom separately.

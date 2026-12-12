@@ -230,6 +230,83 @@ def thin_stencil_replay():
     assert 0 < distance < 1e-6
     print("Thin-stencil rescaled edge ratios", ", ".join(f"{ratio:.8f}" for ratio in ratios))
     print(f"Limiting scalar pole lies {distance:.8g} below the first threshold")
+    edge_measure_replay(first, amplitude)
+
+
+def edge_measure_replay(first_threshold, amplitude):
+    """Reconstruct the rescaled exchange from its continuum and optional atom."""
+    def profile(depth):
+        return pi * ((depth + 2)**1.5 - 2 * (depth + 1)**1.5 + depth**1.5)
+
+    def profile_derivative(depth):
+        return 1.5 * pi * (sqrt(depth + 2) - 2 * sqrt(depth + 1) + sqrt(depth))
+
+    def edge_difference(y):
+        if y <= 2:
+            return y**1.5 - 2 * max(0., y - 1)**1.5
+        left, middle, right = sqrt(y), sqrt(y - 1), sqrt(y - 2)
+        return 2 / (left + right) * (1 - (middle / (left + middle))
+                                      * (middle / (middle + right)))
+
+    scaled_threshold = 1 / profile(0.)
+    test_depth_label = 4.
+    first_break = 1 / 2
+    second_break = sqrt(2) / (1 + sqrt(2))
+    for relative in (0.5, 1., 2.):
+        # coupling is k C, with C = amplitude in the description.
+        k = relative / (amplitude * profile(0.))
+        coupling = relative * scaled_threshold
+        atom = 0.
+        if relative >= 1:
+            left, right = 0., 3.
+            assert coupling * profile(left) >= 1 > coupling * profile(right)
+            if relative > 1:
+                for _ in range(45):
+                    mid = (left + right) / 2
+                    if coupling * profile(mid) > 1:
+                        left = mid
+                    else:
+                        right = mid
+            depth = (left + right) / 2 if relative > 1 else 0.
+            residue = -1 / (first_threshold * k * amplitude * profile_derivative(depth))
+            atom = residue / (test_depth_label - depth)
+
+        def integrand(t):
+            # y=(t/(1-t))^2 regularizes both endpoints for the transform.
+            if t == 0:
+                if relative != 1:
+                    return 0.
+                edge_slope = coupling * profile_derivative(0.)
+                return 2 * coupling / (first_threshold * edge_slope**2 * test_depth_label)
+            if t == 1:
+                return 1.5 * coupling / first_threshold
+            y = (t / (1 - t))**2
+            boundary_difference = edge_difference(y)
+            if y < 0.01:
+                # Subtract the constant with a formula stable at the origin.
+                def shift(base):
+                    root, shifted = sqrt(base), sqrt(base - y)
+                    return -y * (base + root * shifted + base - y) / (root + shifted)
+
+                real_difference = pi * (shift(2) - 2 * shift(1))
+                denominator_real = (1 - relative) - coupling * real_difference
+            else:
+                real_profile = pi * (max(0., 2 - y)**1.5 - 2 * max(0., 1 - y)**1.5)
+                denominator_real = 1 - coupling * real_profile
+            denominator = denominator_real**2 + (coupling * pi * boundary_difference)**2
+            density = coupling * boundary_difference / (first_threshold * denominator)
+            return density * 2 * t / ((1 - t)**3 * (test_depth_label + y))
+
+        breaks = (0., first_break, second_break, 1.)
+        coarse = quadrature(integrand, 4096, breaks)
+        fine = quadrature(integrand, 8192, breaks)
+        expected = (1 / (1 - coupling * profile(test_depth_label)) - 1) / first_threshold
+        assert abs(fine - coarse) < 1e-6
+        assert abs(fine + atom - expected) < 1e-6
+        if relative == 1:
+            assert abs(fine - expected) > 0.1
+        print(f"Near-edge transform at k/k_c={relative:g}, "
+              f"continuum {fine:.8f}, atom {atom:.8f}, expected {expected:.8f}")
 
 
 def main():
