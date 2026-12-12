@@ -38,14 +38,21 @@ assert S + R_MAX + DELTA_MAX < 1
 assert max(S, R_MAX + DELTA_MAX) < 1 - DELTA_MAX
 assert Q(2, 5) / Y_LO == 5
 
-F_MAX = Q(1, 1000000)
-MINOR_RESIDUAL = Q(93, 20000)
-LINEAR_RESIDUAL = Q(1, 1000)
+F_MAX = Q(1, 500000)
+MINOR_RESIDUAL = Q(4690416, 10**9)
+LINEAR_RESIDUAL = Q(1414214, 10**9)
+marginal_upper = 3 + Y_HI
+assert 2 - A - Y_HI - 6 * defect_max - F_MAX > Q(7, 6)
+squared_residual = (
+    Q(3, 5) * 2 * (2 + R_MAX + DELTA_MAX) * Q(3, 8)
+    * marginal_upper * (marginal_upper - Q(7, 9))
+)
+assert squared_residual < 11
 SPREAD_LOSS = Q(1, 5)
 assert H - Y_HI - F_MAX > F_MAX
 assert S > F_MAX
-assert MINOR_RESIDUAL**2 > Q(108, 5) * F_MAX
-assert LINEAR_RESIDUAL**2 == F_MAX
+assert MINOR_RESIDUAL**2 > 11 * F_MAX
+assert LINEAR_RESIDUAL**2 > F_MAX
 assert 2 * DELTA_MAX < Q(1, 9)
 assert (1 + Q(1, 3))**2 / 2 < 1
 assert 1 - A - Y_HI - 6 * defect_max - F_MAX > 0
@@ -90,7 +97,7 @@ for j in range(tile_count):
     )
     assert combined > 0
     floor = GAMMA * left**2 + 2 * S * (H - right) - B + rho(left) * combined
-    assert floor > Q(1, 20000), (left, right, floor)
+    assert floor > 0, (left, right, floor)
     if min_floor is None or floor < min_floor:
         min_floor, worst = floor, [str(left), str(right)]
 

@@ -18,20 +18,20 @@
     }
   },
   "active_box_J2_strict_floor": "17/2000",
-  "active_box_J2_replayed_floor": "42668858326072426931/5000000000000000000000",
+  "active_box_J2_replayed_floor": "5328854691919643431/625000000000000000000",
   "crossing_window": [
     "2/25",
     "9/20"
   ],
   "excluded_fifth_squared_singular_value": [
     "0",
-    "1/1000000"
+    "1/500000"
   ],
   "tiles": 3700,
   "worst_tile": [
     "3389/10000",
     "339/1000"
   ],
-  "minimum_budget_floor": "10891504126894231301/126162404625000000000000",
+  "minimum_budget_floor": "718670314915629079/63081202312500000000000",
   "spread_absorption": "892085/1638342"
 }

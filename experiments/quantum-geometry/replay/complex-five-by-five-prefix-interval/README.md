@@ -114,5 +114,5 @@ principal-minor residual bound give \(12\le M<71743/5000=14.3486\).
 A quadratic cofactor estimate excludes two scalar configurations allowed by the
 linear minor relaxation at the trial value \(14.34\). At threshold \(69/250\),
 it excludes all crossings of a hypothetical truncated trace at least \(14.34\)
-with smallest squared singular value at most \(10^{-6}\).
+with smallest squared singular value at most \(1/500000\).
 [Proof and exact replay](quadratic-fourth-minor.md)
