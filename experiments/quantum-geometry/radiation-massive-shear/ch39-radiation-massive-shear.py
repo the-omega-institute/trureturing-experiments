@@ -36,26 +36,32 @@ def evolved_beta(momentum, eps, panels):
     left_mode, left_derivative = out_mode(start, squared)
     right_mode, right_derivative = out_mode(stop, squared)
     value, velocity = complex(left_mode), complex(left_derivative)
-    step = (stop - start)/panels
-
-    def acceleration(time, position):
+    def rhs(time, state):
         location = 2*time - 3
         pulse = exp(-1/(1 - location**2)) if abs(location) < 1 else 0
-        return -(time**2 + squared*exp(-eps*pulse))*position
+        position, velocity = state
+        return velocity, -(time**2 + squared*exp(-eps*pulse))*position
+
+    value, velocity = rk4(start, stop, (value, velocity), rhs, panels)
+    return -1j*(complex(right_mode)*velocity - complex(right_derivative)*value)
+
+
+def rk4(start, stop, state, rhs, panels):
+    step = (stop-start)/panels
+
+    def advance(values, increments, scale):
+        return tuple(value + scale*item for value, item in zip(values, increments))
 
     for index in range(panels):
         time = start + index*step
         half = time + step/2
-        v1, a1 = velocity, acceleration(time, value)
-        v2 = velocity + step*a1/2
-        a2 = acceleration(half, value + step*v1/2)
-        v3 = velocity + step*a2/2
-        a3 = acceleration(half, value + step*v2/2)
-        v4 = velocity + step*a3
-        a4 = acceleration(time + step, value + step*v3)
-        value += step*(v1 + 2*v2 + 2*v3 + v4)/6
-        velocity += step*(a1 + 2*a2 + 2*a3 + a4)/6
-    return -1j*(complex(right_mode)*velocity - complex(right_derivative)*value)
+        k1 = rhs(time, state)
+        k2 = rhs(half, advance(state, k1, step/2))
+        k3 = rhs(half, advance(state, k2, step/2))
+        k4 = rhs(time + step, advance(state, k3, step))
+        sums = (a + 2*b + 2*c + d for a, b, c, d in zip(k1, k2, k3, k4))
+        state = advance(state, sums, step/6)
+    return state
 
 
 def check_variation():
@@ -128,8 +134,121 @@ def check_radial_coefficient():
               f"{mp.nstr(projected/expected, 10)}")
 
 
+def check_off_diagonal_variation():
+    # A=m=1, e=diag(1,-1,0), and p=(0,0,1.4). Keep the two modes
+    # k=(0.8,0.3,-0.2) and l=k+p. Discarding the other sideband affects
+    # neither first derivative between these two modes.
+    momenta_squared = (0.8**2 + 0.3**2 + 0.2**2, 0.8**2 + 0.3**2 + 1.2**2)
+    vertex = 0.8**2 - 0.3**2
+    starts = [tuple(map(complex, out_mode(1, s))) for s in momenta_squared]
+    ends = [tuple(map(complex, out_mode(2, s))) for s in momenta_squared]
+
+    def evolution(incoming, eps, panels=1024):
+        position, velocity = starts[incoming]
+        rest = (0j, 0j)
+        occupied = (position, velocity)
+        initial = occupied + rest if incoming == 0 else rest + occupied
+        outgoing = 1 - incoming
+        final = rk4(1.0, 2.0, initial, rhs(eps), panels)
+        x, dx = final[2*outgoing:2*outgoing + 2]
+        v, dv = ends[outgoing]
+        return (1j*(v.conjugate()*dx - dv.conjugate()*x),
+                -1j*(v*dx - dv*x))
+
+    def rhs(eps):
+        def function(time, state):
+            a, da, b, db = state
+            location = 2*time - 3
+            pulse = exp(-1/(1 - location**2)) if abs(location) < 1 else 0
+            force = eps*vertex*pulse
+            return (da, -(time*time + momenta_squared[0])*a + force*b,
+                    db, -(time*time + momenta_squared[1])*b + force*a)
+        return function
+
+    def product(time, conjugate):
+        left, _ = out_mode(time, momenta_squared[0])
+        right, _ = out_mode(time, momenta_squared[1])
+        return bump(time, mp.mpf("1.5"), mp.mpf("0.5"))*left*(
+            right.conjugate() if conjugate else right)
+
+    expected_alpha = 1j*vertex*complex(mp.quadgl(lambda t: product(t, True), [1, 2]))
+    expected_beta = -1j*vertex*complex(mp.quadgl(lambda t: product(t, False), [1, 2]))
+    errors = []
+    for eps in (0.02, 0.005):
+        pairs = []
+        for incoming in (0, 1):
+            positive = evolution(incoming, eps)
+            negative = evolution(incoming, -eps)
+            pairs.append(tuple((a-b)/(2*eps) for a, b in zip(positive, negative)))
+        alpha_10, beta_10 = pairs[0]
+        alpha_01, beta_01 = pairs[1]
+        errors.append(max(abs(alpha_10-expected_alpha), abs(beta_10-expected_beta)))
+        assert abs(alpha_10 + alpha_01.conjugate()) < 1e-8
+        assert abs(beta_10 - beta_01) < 1e-8
+    assert errors[-1] < 4e-9 and errors[0]/errors[1] > 13
+    print(f"Off-diagonal alpha={expected_alpha:.8g}, beta={expected_beta:.8g}, "
+          f"absolute errors {errors[0]:.2e}, {errors[1]:.2e}")
+
+
+def check_shifted_phase():
+    # A separable Gaussian centered at p/2 gives three independent
+    # one-dimensional integrals, retaining the quartic transverse vertex.
+    logarithm = mp.mpf(11)
+    longitudinal = mp.mpf("1.4")
+    rotation = mp.exp(-0.5j*mp.arg(1 + 1j*logarithm))
+    damping = abs(1 + 1j*logarithm)
+    moment0, moment2, moment4 = [
+        2 * rotation**(n + 1) * mp.quad(
+            lambda r: r**n*mp.exp(-damping*r*r), [0, 1, mp.inf])
+        for n in (0, 2, 4)
+    ]
+    transverse = 2*(moment0*moment4 - moment2**2)
+
+    def shifted(z):
+        w = longitudinal/2 + rotation*z
+        exponent = -(w-longitudinal/2)**2 - 0.5j*logarithm*(w*w + (longitudinal-w)**2)
+        return rotation*mp.exp(exponent)
+
+    actual = transverse*mp.quad(shifted, [-mp.inf, 0, mp.inf])
+    predicted = (mp.pi**mp.mpf("1.5")*(1 + 1j*logarithm)**(-mp.mpf("3.5"))
+                 * mp.exp(-1j*longitudinal**2*logarithm/4))
+    assert abs(actual/predicted - 1) < mp.mpf("1e-36")
+    print("Centered Gaussian phase check passed at |p|=1.4 and L=11.")
+
+
+def check_future_metric():
+    # Complex force F(u)=u^-2 exp[-i(u^2+b log u)] with A=m=1. The
+    # descending contour produces exponential decay and an independent
+    # quadrature for the late solution after free data subtraction.
+    direction = mp.exp(-0.25j*mp.pi)
+    for frequency in (mp.mpf(0), mp.mpf("1.4")):
+        logarithmic_phase = frequency**2/4
+
+        def force(u):
+            return mp.exp(-1j*(u*u + logarithmic_phase*mp.log(u)))/u**2
+
+        def relative_error(time):
+            def integrand(s):
+                delay = direction*s/time
+                kernel = (mp.sin(frequency*delay)/frequency if frequency else delay)
+                return direction*kernel*force(time + delay)/time
+
+            integral = mp.quad(integrand, [0, 1, 5, 15, mp.inf])
+            predicted = -force(time)/(4*time*time)
+            return abs(integral/predicted - 1)
+
+        errors = [relative_error(mp.mpf(time)) for time in (16, 32, 64, 128)]
+        assert all(3.9 < left/right < 4.1 for left, right in zip(errors, errors[1:]))
+        assert errors[-1] < mp.mpf("0.00025")
+        print(f"Future metric P={frequency}: relative errors "
+              + ", ".join(mp.nstr(error, 6) for error in errors))
+
+
 if __name__ == "__main__":
     mp.mp.dps = 40
     check_variation()
     check_tuned_pulse()
     check_radial_coefficient()
+    check_off_diagonal_variation()
+    check_shifted_phase()
+    check_future_metric()
