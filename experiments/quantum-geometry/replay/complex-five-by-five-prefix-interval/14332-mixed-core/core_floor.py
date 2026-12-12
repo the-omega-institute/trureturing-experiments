@@ -84,12 +84,13 @@ def scalar_base(yl,yu,fl,fu,ql,extra,rholo,rhohi):
 
 
 @lru_cache(maxsize=8192)
-def tile(box, cap, delta=None, z=None, spread=None):
+def tile(box, cap, delta=None, z=None, spread=None, *, domain=None):
     yl,yu,fl,fu,ql,qu = box
     dl,du = (ZERO,cap) if delta is None else delta
     zl,zu = (ZERO,2*cap) if z is None else z
     sl,su = (ZERO,5*cap/4) if spread is None else spread
-    assert YL <= yl <= yu <= YU and 0 <= fl <= fu <= FU and QL <= ql <= qu <= QU
+    y_min, y_max, f_max, q_min, q_max = (YL, YU, FU, QL, QU) if domain is None else domain
+    assert y_min <= yl <= yu <= y_max and 0 <= fl <= fu <= f_max and q_min <= ql <= qu <= q_max
     wl,wu = H-yu-fu,H-yl-fl
     rlo,rhi = wl+dl+zl,wu+min(du+zu,2*cap)
     rholo,rhohi = rho(yl),rho(yu)
@@ -146,14 +147,17 @@ def max_complement_square(u):
     return min(ONE,trace)**2+pos(trace-1)**2
 
 
-def floor(box, deficits, cap, *, slack_lower=ZERO, delta=None, z=None, spread=None, detail=False):
+def floor(box, deficits, cap, *, slack_lower=ZERO, delta=None, z=None, spread=None, detail=False, domain=None):
     """Normalized deficits are ordered, with 1 denoting saturation."""
     yl,yu,fl,fu,ql,qu = box
     (al,au),(bl,bu) = deficits
     if al > bu:
         return None
     au,bl = min(au,bu),max(bl,al)
-    t = tile(box,cap,delta,z,spread)
+    if domain is None:
+        t = tile(box, cap, delta, z, spread)
+    else:
+        t = tile(box, cap, delta, z, spread, domain=domain)
     b_lo,b_hi=t['bl'],t['bu']
     k_lo,k_hi=1-b_hi,1-b_lo
     dl,du=t['d']
