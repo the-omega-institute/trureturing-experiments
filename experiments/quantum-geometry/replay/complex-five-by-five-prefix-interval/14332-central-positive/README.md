@@ -293,3 +293,30 @@ python3 -IBS verify_tiny_clearance_pair.py --lower-q-seam | cmp - lower-q-seam.e
 ~~~
 
 [Exact transcript](lower-q-seam.exact.json)
+
+## Extend the small-slack seam to \(y=339/1000\)
+
+At the same trial and marked square, one closed panel covers
+\(y\in[339/1000,17/50]\), \(f\in[27/5000,11/2000]\),
+\(q\in[46/125,37/100]\), and \(L\in[0,1/8000]\).
+The Central adaptive cover certifies \(\mathcal E\ge215444241/10^{12}\) on 429 positive
+ordered deficit leaves at maximum depth 14. Transposition covers the
+other deficit order, including the closed boundary. The strict trace
+lower bound is \(1509/20000\). [Floor derivation](#the-three-contributions)
+
+The upper seam shares the full face at \(y=17/50\). The joined box
+reaches \(y=273/800\) with a floor of \(387500/10^{12}\).
+Across \(q=37/100\), the remaining-slack slab extends this box
+through \(q=11/25\) with a floor of \(28159/10^{12}\).
+[Upper seam](lower-q-seam.exact.json) · [Remaining-slack slab](remaining-slack.exact.json)
+
+The residual in the preceding hull is \(q\in[7/20,37/100)\),
+\(L\in[0,1/1000)\), with the joined seam box removed.
+The global trial remains open.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_tiny_clearance_pair.py --lower-q-seam-y-extension | cmp - lower-q-seam-y-extension.exact.json
+~~~
+
+[Exact transcript](lower-q-seam-y-extension.exact.json)
