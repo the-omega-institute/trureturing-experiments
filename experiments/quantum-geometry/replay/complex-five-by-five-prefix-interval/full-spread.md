@@ -119,7 +119,7 @@ The bracketed packing term increases from zero on $`[0,b]`$. The marked terms al
 
 The same crossing cost at the two ends of $`[t,1/2]`$ excludes every square in that interval by concavity. The verifier takes $`t=1/4`$ for bands ending at most at $`1/4`$, and $`t=6/25`$ on the rest. The trace floor exceeds $`2+3t`$, and four high squares would give $`F\ge1/2>B`$. Thus the perpendicular space has the three-high, two-low pattern required by the Chern argument for the perpendicular space. It supplies two orthogonal witnesses whose erased squared norms are each at least $`\min(u,R-f)`$.
 
-For each rational floor $`\rho`$ of this squared norm, the two-harmonic determinant calculation proves each top-three deficit $`d_i`$ exceeds $`D=(101/200)\rho+1/4000`$. The two bottom squares have sum $`d_i-\eta_i<1/2`$ for trace $`3-\eta_i`$. Since $`D<1/5`$, the product comparison
+For each rational floor $`\rho`$ of this squared norm, the [two-harmonic determinant calculation](#determinant-bound-for-general-witness-compressions) proves each top-three deficit $`d_i`$ exceeds $`D=(101/200)\rho+1/4000`$. The two bottom squares have sum $`d_i-\eta_i<1/2`$ for trace $`3-\eta_i`$. Since $`D<1/5`$, the product comparison
 
 $$
 (1-d_i)(d_i-\eta_i)-(1-D)(D-\eta_i)
@@ -133,6 +133,84 @@ e_{4,1}+e_{4,2}\ge (1-D)\left[-2A+(y-z)/2+2D-\sqrt{(5/4)z(2y-z)}\right]_+ .
 $$
 
 The checker bounds the packing term at the lower $`f`$ face and the erased norm at the upper $`f`$ face of each cell. It checks the sign of the affine side before squaring against the outward radical. This verifies a strict budget excess above $`1/10000`$ on the entire closed cover. At the scalar control $`y=.345,z=.030,f=0,u=.273`$, the old signed comparison is below $`-7/10000`$. The extra first-order credit raises it above $`9/2500`$ at the same trial and with the same witness deficit. This control concerns the two budget expressions.
+
+## Determinant bound for general witness compressions
+
+For either perpendicular witness, erase the marked slice's top-to-top
+block $`M`$ in its singular coordinates. The witness rank drop gives
+rank at most three after erasure. The kernel of the remaining matrix
+meets the top-four right singular space of the marked slice, so
+$`\|M\|_{\mathrm{op}}^2\ge\rho_4`$. Let $`B_3`$ be the invertible
+top block of the witness slice. For a unit $`v`$ maximizing $`\|Mv\|`$,
+choose a two-dimensional input space containing $`v`$ and
+$`B_3^{-1}Mv`$, and use its image under $`B_3`$ as output space. This
+compression preserves $`\|Mv\|`$. Its witness singular values
+$`\beta_1\ge\beta_2>0`$ have total squared deficit
+$`X=2-\beta_1^2-\beta_2^2`$ at most the top-three deficit $`d`$.
+[Rank drop and erased block](two-coupled-directions.md#a-rank-drop-on-each-projective-plane) · [Paired compression and Haar bound](orthogonal-latitude.md#the-marked-trace-and-compression)
+
+Use the compressed witness $`G=\operatorname{diag}(\beta_1,\beta_2)`$
+and marked matrix $`E`$. Set $`t=\beta_1^2-\beta_2^2`$,
+$`\Pi=\beta_1\beta_2`$, $`r=\|E\|_F^2`$,
+$`Q=\beta_2 E_{11}+\beta_1 E_{22}`$,
+$`\tau=\operatorname{tr}(GE)`$, and $`e=\det E`$. At ratio $`n>2`$ the
+nonnegative contraction determinant, multiplied by $`(1+n)^2`$, has
+mean $`m`$ and two harmonic coefficients.
+
+$$
+\begin{aligned}
+m&=1+nX+n^2(X^2-t^2)/4-(1+n)r+n|Q|^2+|e|^2,\\
+a_1&=\sqrt n[-(1+n)\tau+n\Pi Q+e\overline Q],\\
+a_2&=n\Pi e.
+\end{aligned}
+$$
+
+Averaging opposite phases at the second-harmonic minimum gives
+$`m\ge2|a_2|`$. Averaging at angles $`\pm\pi/4`$ from the first-harmonic
+minimum gives $`m\ge\sqrt2|a_1|`$. The two-column Gram estimates for the
+pencil and its adjoint give $`r+|\tau|^2\le X(3-r)`$. The diagonal
+bounds $`|E_{ii}|^2\le1-\beta_i^2`$ imply
+
+$$
+|Q|^2\le3X-(1+X)r+t(X+t)/2,\qquad
+|\tau-Q|\le t\frac{\sqrt{X+\sqrt{X^2-t^2}}}{\beta_1+\beta_2}.
+$$
+
+With $`\rho\le\|E\|_{\mathrm{op}}^2\le1`$, we have
+$`|e|^2\le r-\rho`$. Insert these bounds and complete the square in $`t`$.
+The result is
+
+$$
+m\le1-(2n+1)\rho+n(4-\rho)X+
+ \left(\frac{n^2}{4}+\frac{n}{4(n-2)}\right)X^2
+ -\frac{n(n-2)}4\left(t-\frac{X}{n-2}\right)^2.
+$$
+
+On each rectangle this bounds $`m`$ by a rational $`m_{\max}`$. The
+second harmonic bounds $`|e|`$ above by $`e_{\max}`$ using
+$`\Pi\ge\sqrt{1-X}`$. With $`q=|Q|`$ and
+$`C=1+nX_{\mathrm{lo}}/2`$, the first harmonic gives
+$`Cq\le m/\sqrt{2n}+st+|e|q`$, where $`s`$ is a directed upper bound on
+the slope of $`(n+1)|\tau-Q|`$. If $`e_{\max}<C`$, this gives an upper
+bound $`q_{\max}`$ by using the upper limits on $`m,t,|e|`$.
+
+For $`e_{\max}<\rho`$, the function $`x+|e|^2/x`$ increases on
+$`x\ge\rho`$. Apply it with $`x=\|E\|_{\mathrm{op}}^2`$ to get
+$`r-\rho\ge |e|^2/\rho`$. Put $`\lambda=(n+1)/\rho-1`$. For
+$`C^2>nq_{\max}^2/\lambda`$, the Cauchy–Schwarz inequality applied to
+$`Cq\le m/\sqrt{2n}+st+|e|q_{\max}`$ gives
+
+$$
+nq^2-\lambda|e|^2\le
+ \frac{n(m/\sqrt{2n}+st)^2}{C^2-nq_{\max}^2/\lambda}.
+$$
+
+The resulting upper bound for the determinant mean minus $`m`$ is
+convex in $`m`$. Evaluate at $`0`$ and $`m_{\max}`$ and maximize each
+quadratic over the closed $`t`$ interval. The negative maxima certify
+$`d>D`$ whenever the verifier rules out every rectangle with $`X\le D`$.
+The inverse in the compression uses $`B_3`$. At a marked slice of rank
+four the bottom marked square may vanish.
 
 ## Exact replay
 
@@ -152,4 +230,4 @@ The low-spread receipt covers the initial constant-only interval and
 phase tiles counted per band. The comparisons use exact fractions and
 directed integer roots. The proof supplies the cap reduction, Haar
 identities and complex bundle arguments used by the finite replay.
-[Exact receipt](full-spread.exact.json) · [Two-harmonic inequality](coupled-two-harmonics.md)
+[Exact receipt](full-spread.exact.json)
