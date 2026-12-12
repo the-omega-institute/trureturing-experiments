@@ -449,9 +449,11 @@ def part_g(eps):
     for n in range(1, limit + 1):
         assert sum(b[d] for d in range(1, n + 1) if n % d == 0) == a[n]
     c = 2 * math.pi / math.sqrt(243)
-    # terms beyond the limit: |b(n)| <= n and every weight is at most exp(-c n)
-    tail = 2 * sum(n * math.exp(-c * n) for n in range(limit + 1, 4 * limit))
-    assert tail < 1e-60
+    # Terms beyond the limit, with |b(n)| <= n: the weights of the two L-values
+    # are at most 2 exp(-c n); those of the theta sums, where t and 1/t are at
+    # least 1/2, are at most exp(-c n / 2).
+    assert 2 * sum(n * math.exp(-c * n) for n in range(limit + 1, 6 * limit)) < 1e-60
+    assert sum(n * math.exp(-c * n / 2) for n in range(limit + 1, 6 * limit)) < 1e-30
     worst = 0.0
     for t in (0.6, 1.0, 1.3, 2.0):
         theta = sum(b[n] * math.exp(-c * n * t) for n in range(1, limit + 1))
