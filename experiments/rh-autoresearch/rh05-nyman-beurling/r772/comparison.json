@@ -1,0 +1,69 @@
+{
+  "source_sha256": "cd2c7e88b65abc1580fc09d5eff49bbb1c37d61aa9ff18b6d9953850eba781e5",
+  "inputs": {
+    "capacity_gain.py": "6872e0c70abf16f7e516010b7c162d6d05b053aa727cb5ecbd6b3237588297c1",
+    "capacity_gain.json": "9b9306e378bfc00f03c4034011b3d4c51940fd6d24886ad809cd4849d35f6a21",
+    "review/capacity_review.py": "a35aed3c5103632f70d5e351beee62d55443ec42698c0d412bb3a0458b5b1c37",
+    "review/capacity_review.json": "57dbefa6efd1bbc0fe152d246b601b7c69bc084cb3497519ac9ab78113726ea3"
+  },
+  "checks": {
+    "sealed_independent_program": 1,
+    "sealed_independent_result": 1,
+    "producer_source_bound_to_result": 1,
+    "producer_inputs_unchanged": 3,
+    "independent_inputs_unchanged": 2,
+    "same_extremizer_min_or_complement": 2,
+    "same_exact_parent_and_cut_indices": 6,
+    "exact_original_bound_and_ratio_agreement": 12,
+    "same_exact_fractional_pivot": 4,
+    "same_exact_pivot_fraction": 4,
+    "same_exact_prefix_resource": 4,
+    "same_exact_side_energy": 4,
+    "same_exact_original_resource": 4,
+    "raw_vs_eligible_site_count_convention": 4,
+    "same_exact_forced_common_boundary_values": 2,
+    "no_joint_attainability_claim": 2,
+    "signed_nonboundary_first_moments": 2,
+    "side_mass_formula_uses_resource_difference": 2,
+    "forced_profile_both_global_moments": 2,
+    "actual_left_child_mass_and_first_moment": 2,
+    "greedy_boundary_capacity_failure_independent_of_endpoint_values": 2,
+    "complete_interval_band_and_literal_N_unchanged": 4,
+    "all_acquired_blocks_and_twenty_occurrences_preserved": 1,
+    "inherited_native_obligations_remain_premises": 5,
+    "no_new_cutoff_grid_or_shift": 1,
+    "unverified_boundary_not_upgraded": 7,
+    "strict_example_common_moments": 1,
+    "strict_example_child_objective_slope": 1,
+    "strict_example_exact_gains": 1,
+    "resource_sign_regression_common_moments": 1,
+    "difference_sign_regression_correct_boundaries": 1,
+    "sum_sign_variant_is_false": 1
+  },
+  "comparison_checks": 90,
+  "producer_checks": 144419,
+  "independent_checks": 174472,
+  "total_supporting_assertions": 318981,
+  "exact_agreement": true,
+  "complete_interval_changed": false,
+  "Lean_acceptance_claimed": false,
+  "strict_example": {
+    "side_bound": "25/96",
+    "child_gain": "1327/4800",
+    "strict_slack": "77/4800"
+  },
+  "correct_mass_coupling": "delta=(TR-TL)/(k-j); v_j=delta-M_L; v_k=-delta-M_R",
+  "sign_counterexample": {
+    "r": 3,
+    "j": 0,
+    "k": 2,
+    "s": 2,
+    "v": [
+      "1/10",
+      "-1/5",
+      "1/10"
+    ],
+    "TL": "1/5",
+    "TR": "0"
+  }
+}
