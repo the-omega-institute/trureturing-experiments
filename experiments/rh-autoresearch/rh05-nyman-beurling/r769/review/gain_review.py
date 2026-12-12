@@ -48,7 +48,7 @@ def huge_certificate():
     previous_path=ROOT/'r768/review/subdivision_review.json'
     own_path=HERE/'subdivision_review.json'
     budgets_path=ROOT/'r765/review/thirteen_block_review.json'
-    ck(sha(own_path)=='4140eb6d6c7303e603b9df8a771d82371c074a9bdec619193ba94b8e59545336','sealed_own_original_phase_result_unchanged')
+    ck(sha(own_path)=='664f5358aa2179265cbf9c26ef5a04600d4470f0e8dde789adeb815e72c5ec8c','sealed_own_original_phase_result_unchanged')
     previous=json.loads(previous_path.read_text());own=json.loads(own_path.read_text())
     cap=Q(json.loads(budgets_path.read_text())['local_budget']['C2'])
     K=2**496;a=2*K;r=K//2;s=K//4;lam=curvature(a,r)
@@ -167,7 +167,7 @@ def main():
       'zero_mass_mismatch_boundary':'mass certificate can vanish for first-moment mismatch; first-position certificate can then give a positive bound',
       'summary_audit':'The claim must remain explicitly uncompiled and conditional on universal prefix, physical supplier and same-window actual-root premises; finite support is not Lean acceptance or original-pair exclusion.',
       'positive_split_tests':strict_split_positive_bound,'positive_position_tests':positive_position_bound,'position_positive_mass_zero_tests':position_only_positive_bound,'largest_bound_to_actual_split_gain_ratio':str(max_ratio),
-      'checks':dict(C),'total_checks':sum(C.values()),'elapsed_seconds':time.monotonic()-start,
+      'checks':dict(C),'total_checks':sum(C.values()),
       'Lean_acceptance_claimed':False}
     dest=HERE/'gain_review.json';dest.write_text(json.dumps(result,indent=2)+'\n')
     print('CHECKS',result['total_checks'],'POSITIVE_SPLITS',strict_split_positive_bound,

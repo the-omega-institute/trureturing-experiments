@@ -1,6 +1,6 @@
 {
   "scope": "Independent finite diagnostics for a quantitative two-moment split gain.\n\nThis audits the stated chord proof; it does not read the current producer or\nchange the separately sealed original-phase subdivision reconstruction.\nFor a>=0, r>=2, 0<s<r and a valid parent minimizing profile with boundaries\n0<=j<k<=r-1, set lam=6*((a+r)^-4-(a+r+1)^-4).\nIts objective gap is at least lam*H*abs(left_mass_mismatch)/2.\nFor original X=C*(2*y-1), the same coefficient multiplies the original\nleft-block sum mismatch. A second certificate uses the local first-position\nmoment mismatch with coefficient H1. Saturated fibers are singleton cases. For r=2,\nfixed mass and first moment determine the entire array, so the mismatch is0.\nFinite checks support the written argument and are not a Lean verification.\n",
-  "program_sha256": "db3764443c7186db89f4d22d64f7e399e090e91666e7538eb690ead4de721e44",
+  "program_sha256": "38fe6f34f098aec7bbd91e8c03262e235f48bf7eb5c9554376a394cbde121e84",
   "prior_independent_lp_sha256": "8915b57a7670f6e724e7d7c9e202a13e14308e0fe9dfa9c9006f088c671e46bd",
   "no_current_round_producer_read": true,
   "huge_original_certificate": {
@@ -30,7 +30,7 @@
     ],
     "dependency_sha256": {
       "r768/review/subdivision_review.json": "46fc6833a5986ee985ebe429d6f139f6f78171503b222b1b28391d00830b0f6b",
-      "r769/review/subdivision_review.json": "4140eb6d6c7303e603b9df8a771d82371c074a9bdec619193ba94b8e59545336",
+      "r769/review/subdivision_review.json": "664f5358aa2179265cbf9c26ef5a04600d4470f0e8dde789adeb815e72c5ec8c",
       "r765/review/thirteen_block_review.json": "56cef8cd8682c3b5e0fd995b3deea4aaf7b36c081dbb6cb4e71101b1b5a937ce"
     }
   },
@@ -87,6 +87,5 @@
     "huge_first_position_certificate_quantitative_coverage": 2
   },
   "total_checks": 363422,
-  "elapsed_seconds": 12.4724137079902,
   "Lean_acceptance_claimed": false
 }

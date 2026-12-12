@@ -22,8 +22,8 @@ def out(x):return x.str(100,more=True)
 def main():
     a,b=rd('subdivide_9k4.json'),rd('review/subdivision_review.json')
     gain=rd('review/gain_review.json')
-    ck(sha(HERE/'review/gain_review.py')=='db3764443c7186db89f4d22d64f7e399e090e91666e7538eb690ead4de721e44','independent_gain_source_sealed')
-    ck(sha(HERE/'review/gain_review.json')=='9b75b583b8888a5c46180bfc8ba813c97bec0be73da0f8bb23a42233360a88fc','independent_gain_result_sealed')
+    ck(sha(HERE/'review/gain_review.py')=='38fe6f34f098aec7bbd91e8c03262e235f48bf7eb5c9554376a394cbde121e84','independent_gain_source_sealed')
+    ck(sha(HERE/'review/gain_review.json')=='c0cac150544ac28cfa4a6826fd8c4e412c79f7317b2391a1a73e2a6d2c8fd9c7','independent_gain_result_sealed')
     ck(gain['no_current_round_producer_read'] and not gain['Lean_acceptance_claimed'],'gain_audit_claim_boundary')
     for p,h in gain['huge_original_certificate']['dependency_sha256'].items():
         ck(sha(ROOT/p)==h,'independent_huge_gain_inputs_bound')
@@ -31,8 +31,8 @@ def main():
         ck((x['kind']=='maximum')==y['maximum'],'same_coarse_extremizer_orientation')
         for xx,yy in [('quantitative_H','H'),('quantitative_Hfirst','H1'),('quantitative_gain_lower','mass_bound_exact'),('quantitative_first_gain_lower','first_position_bound_exact'),('actual_gain','actual_gain_exact')]:
             ck(Q(x[xx])==Q(y[yy]),'all_huge_gain_certificates_match_exactly')
-    ck(sha(HERE/'review/subdivision_review.py')=='9fc64fc711974f4901a2a847a09a127b7d0dd5a58ffc256b3e0c499e9b527506', 'independent_source_sealed')
-    ck(sha(HERE/'review/subdivision_review.json')=='4140eb6d6c7303e603b9df8a771d82371c074a9bdec619193ba94b8e59545336', 'independent_result_sealed')
+    ck(sha(HERE/'review/subdivision_review.py')=='6c621dc8d5268f892a60428c5a13d3f508cf4ab6865083e5f91ec4ecb9c57f37', 'independent_source_sealed')
+    ck(sha(HERE/'review/subdivision_review.json')=='664f5358aa2179265cbf9c26ef5a04600d4470f0e8dde789adeb815e72c5ec8c', 'independent_result_sealed')
     for obj in (a,b):
         ck(obj['program_sha256']==sha(HERE/('subdivide_9k4.py' if obj is a else 'review/subdivision_review.py')), 'program_matches_result')
         for p,h in obj['dependency_sha256'].items():ck(sha(ROOT/p)==h,'dependency_hash_bound')

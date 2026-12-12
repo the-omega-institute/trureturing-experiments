@@ -1,13 +1,13 @@
 {
   "scope": "Compare independently sealed original moments, exact tails and physical consumers.\n\nThe exact finite observations are checked; universal prefix bounds, physical\nrealization and both actual roots' original-window membership remain hypotheses.\n",
-  "source_sha256": "0112ce194059ed82c5944af07c8431e0db77bb25bf868b030bddd4931fd19c07",
+  "source_sha256": "a0ee7622e71c304e77ea85f99e8a49b3380fe89fcc87ec85025c405a10360b05",
   "compared_sha256": {
     "subdivide_9k4.py": "786aba5bb89c4b0bd90b926bc132ab6038ad963a2a38a4f6d6d05ac965b51276",
     "subdivide_9k4.json": "37a2ff870e0b824b4f4f6caee3dcdd828ba0de0de4a9a41a312a92137d0df999",
-    "review/subdivision_review.py": "9fc64fc711974f4901a2a847a09a127b7d0dd5a58ffc256b3e0c499e9b527506",
-    "review/subdivision_review.json": "4140eb6d6c7303e603b9df8a771d82371c074a9bdec619193ba94b8e59545336",
-    "review/gain_review.py": "db3764443c7186db89f4d22d64f7e399e090e91666e7538eb690ead4de721e44",
-    "review/gain_review.json": "9b75b583b8888a5c46180bfc8ba813c97bec0be73da0f8bb23a42233360a88fc"
+    "review/subdivision_review.py": "6c621dc8d5268f892a60428c5a13d3f508cf4ab6865083e5f91ec4ecb9c57f37",
+    "review/subdivision_review.json": "664f5358aa2179265cbf9c26ef5a04600d4470f0e8dde789adeb815e72c5ec8c",
+    "review/gain_review.py": "38fe6f34f098aec7bbd91e8c03262e235f48bf7eb5c9554376a394cbde121e84",
+    "review/gain_review.json": "c0cac150544ac28cfa4a6826fd8c4e412c79f7317b2391a1a73e2a6d2c8fd9c7"
   },
   "checks": {
     "independent_gain_source_sealed": 1,

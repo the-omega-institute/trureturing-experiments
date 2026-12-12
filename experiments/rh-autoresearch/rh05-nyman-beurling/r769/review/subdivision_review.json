@@ -1,6 +1,6 @@
 {
   "scope": "Independent original 9K/4 four-moment subdivision with complete 32K continuation.\n\nAll universal prefix bounds, physical analytic suppliers and both actual original\nroots in the same original window remain hypotheses. No current-round producer\nsource/result/note is read. Finite checks are not Lean acceptance or pair exclusion.\n",
-  "program_sha256": "9fc64fc711974f4901a2a847a09a127b7d0dd5a58ffc256b3e0c499e9b527506",
+  "program_sha256": "6c621dc8d5268f892a60428c5a13d3f508cf4ab6865083e5f91ec4ecb9c57f37",
   "no_current_round_producer_read": true,
   "original_input_sha256": "a0c8faa2cf3431d9532f3f3e7ffaef7de785c14f31ce3074fb98e7193f8b48a7",
   "original_moments": {
@@ -963,7 +963,6 @@
   },
   "total_checks": 624840,
   "floor_memo_entries": 153933,
-  "elapsed_seconds": 26.185982583090663,
   "new_cutoffs": 1,
   "new_log_grid_nodes": 0,
   "universal_prefix_bounds_verified": false,
