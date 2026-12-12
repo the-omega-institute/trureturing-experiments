@@ -180,3 +180,5 @@ above. The replay checks their rational margins.
 Every coupled direction with the stated hypotheses satisfies these
 bounds. The pencil can still satisfy the surviving necessary conditions,
 and the global trial remains open.
+
+[Full-spread bound from orthogonal fourth minors](orthogonal-latitude.md)
