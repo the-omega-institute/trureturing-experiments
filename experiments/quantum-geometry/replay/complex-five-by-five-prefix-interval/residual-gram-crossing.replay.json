@@ -1,0 +1,289 @@
+{
+  "trial": "143357/10000",
+  "final_crossing": "5427/20000",
+  "strict_margin": "1/10000",
+  "source_head": "e83b8fe4ff181b23df228652c4dfa1a477cc3b98",
+  "source_sha256": "174df5d4636b8552a807b78250169db407188ca6827b63bbf024efdbab222d9a",
+  "preliminary": {
+    "a_max": "6643/50000",
+    "budget_max": "44129449/150000000",
+    "h": "59579/100000",
+    "eta": "88237/640000",
+    "defect_upper": "306567412891/7935000000000",
+    "R_upper": "3842429933/7609860000",
+    "reference_checks": [
+      {
+        "crossing": "67/200",
+        "side": "lower",
+        "y": "123/1000",
+        "excess": "464969/4600000000"
+      },
+      {
+        "crossing": "53/250",
+        "side": "upper",
+        "y": "11/25",
+        "excess": "984973/6210000000"
+      }
+    ]
+  },
+  "y_window": [
+    "123/1000",
+    "11/25"
+  ],
+  "residual_y_f": [
+    "53/200",
+    "77/200",
+    "0",
+    "3/400"
+  ],
+  "exterior": [
+    {
+      "root_y_f_q": [
+        "123/1000",
+        "53/200",
+        "0",
+        "279/10000",
+        "0",
+        "1"
+      ],
+      "closed_leaves": 60,
+      "max_depth": 13,
+      "methods": {
+        "#3431 three-plane": 60
+      },
+      "minimum_floor_down_1e12": "101093597/1000000000000",
+      "minimum_cell": [
+        "4169/16000",
+        "53/200",
+        "43593749746892569/400000000000000000000",
+        "55173338877463249/400000000000000000000",
+        "0",
+        "1"
+      ],
+      "minimum_method": "#3431 three-plane",
+      "exact_leaf_sha256": "51316d7f6674238a4002fe2f64fa89bd4aca730fc5a2e04dfc74c82f7a573607"
+    },
+    {
+      "root_y_f_q": [
+        "77/200",
+        "11/25",
+        "0",
+        "279/10000",
+        "0",
+        "1"
+      ],
+      "closed_leaves": 52,
+      "max_depth": 10,
+      "methods": {
+        "#3431 three-plane": 52
+      },
+      "minimum_floor_down_1e12": "116129661/1000000000000",
+      "minimum_cell": [
+        "33/80",
+        "341/800",
+        "174374999822734929/100000000000000000000",
+        "1089843747848137489/400000000000000000000",
+        "0",
+        "1"
+      ],
+      "minimum_method": "#3431 three-plane",
+      "exact_leaf_sha256": "c41a05815f5203b52a90a0c49747372fc94be2f380eeb14838ba4eabafda4d6d"
+    },
+    {
+      "root_y_f_q": [
+        "53/200",
+        "77/200",
+        "3/400",
+        "279/10000",
+        "0",
+        "1"
+      ],
+      "closed_leaves": 41,
+      "max_depth": 10,
+      "methods": {
+        "#3431 three-plane": 41
+      },
+      "minimum_floor_down_1e12": "20475397/200000000000",
+      "minimum_cell": [
+        "17/50",
+        "11/32",
+        "3/400",
+        "79416596736801/10000000000000000",
+        "0",
+        "1"
+      ],
+      "minimum_method": "#3431 three-plane",
+      "exact_leaf_sha256": "0850426f62e3bf32a002f8b99e6f89cf9deb67f7875bfc02135dec8a95db72bb"
+    }
+  ],
+  "concavity_endpoints": [
+    {
+      "root_y_f_q": [
+        "123/1000",
+        "11/25",
+        "279/10000",
+        "279/10000",
+        "0",
+        "1"
+      ],
+      "closed_leaves": 5,
+      "max_depth": 3,
+      "methods": {
+        "#3431 scalar endpoint": 5
+      },
+      "minimum_floor_down_1e12": "129550629/1000000000000",
+      "minimum_cell": [
+        "2569/8000",
+        "1443/4000",
+        "279/10000",
+        "279/10000",
+        "0",
+        "1"
+      ],
+      "minimum_method": "#3431 scalar endpoint",
+      "exact_leaf_sha256": "0209d6616c1a2848cbef0e216b7c58cef728ef702fd38b422383f7415118874b"
+    },
+    {
+      "root_y_f_q": [
+        "123/1000",
+        "11/25",
+        "9/100",
+        "9/100",
+        "0",
+        "1"
+      ],
+      "closed_leaves": 1,
+      "max_depth": 0,
+      "methods": {
+        "#3431 scalar endpoint": 1
+      },
+      "minimum_floor_down_1e12": "3986520299/1000000000000",
+      "minimum_cell": [
+        "123/1000",
+        "11/25",
+        "9/100",
+        "9/100",
+        "0",
+        "1"
+      ],
+      "minimum_method": "#3431 scalar endpoint",
+      "exact_leaf_sha256": "6378004a81ab9906672d7b43bc9ead6c6f70d058b2299ba1747c8e39dc1c32fb"
+    }
+  ],
+  "high_f_cap": {
+    "root_y_f_q": [
+      "123/1000",
+      "11/25",
+      "9/100",
+      "1",
+      "0",
+      "1"
+    ],
+    "closed_leaves": 5,
+    "max_depth": 4,
+    "methods": {
+      "#3431 high-f cap": 5
+    },
+    "minimum_floor_down_1e12": "151624167/250000000000",
+    "minimum_cell": [
+      "1443/4000",
+      "6089/16000",
+      "9/100",
+      "1",
+      "0",
+      "1"
+    ],
+    "minimum_method": "#3431 high-f cap",
+    "exact_leaf_sha256": "cee204921b9ed0fd891a8addfb2ddc3eb986c2a47d9f6da33d8a87f4a2f01e18"
+  },
+  "residual": [
+    {
+      "root_y_f_q": [
+        "53/200",
+        "77/200",
+        "0",
+        "3/400",
+        "0",
+        "9/25"
+      ],
+      "closed_leaves": 159,
+      "max_depth": 11,
+      "methods": {
+        "#3431 restricted with surplus": 5,
+        "R248 residual Gram": 154
+      },
+      "minimum_floor_down_1e12": "102235671/1000000000000",
+      "minimum_cell": [
+        "53/200",
+        "59/200",
+        "187499999227315401/400000000000000000000",
+        "749999998641312409/400000000000000000000",
+        "27/100",
+        "9/25"
+      ],
+      "minimum_method": "R248 residual Gram",
+      "exact_leaf_sha256": "8c4a9fe2e44375e5845b819e3977221f63eee76f6b8172dc8022b13f53e4d25b"
+    },
+    {
+      "root_y_f_q": [
+        "53/200",
+        "77/200",
+        "0",
+        "3/400",
+        "9/25",
+        "9/20"
+      ],
+      "closed_leaves": 301,
+      "max_depth": 12,
+      "methods": {
+        "#3431 restricted with surplus": 95,
+        "R248 residual Gram": 206
+      },
+      "minimum_floor_down_1e12": "2613303/25000000000",
+      "minimum_cell": [
+        "29/80",
+        "37/100",
+        "73242186589245969/400000000000000000000",
+        "168749998525161/640000000000000000",
+        "171/400",
+        "9/20"
+      ],
+      "minimum_method": "#3431 restricted with surplus",
+      "exact_leaf_sha256": "78a4635b0ef1e46008d21ae0580f452a18a8e7776aa8dd0cd9b6eba78881c4a5"
+    },
+    {
+      "root_y_f_q": [
+        "53/200",
+        "77/200",
+        "0",
+        "3/400",
+        "9/20",
+        "1"
+      ],
+      "closed_leaves": 8530,
+      "max_depth": 29,
+      "methods": {
+        "#3431 restricted with surplus": 7495,
+        "R248 residual Gram": 1035
+      },
+      "minimum_floor_down_1e12": "100001437/1000000000000",
+      "minimum_cell": [
+        "437/1280",
+        "4373/12800",
+        "1860380034487129/100000000000000000000",
+        "7736205690224209/400000000000000000000",
+        "959/2048",
+        "2403/5120"
+      ],
+      "minimum_method": "#3431 restricted with surplus",
+      "exact_leaf_sha256": "cc8ff89a7648206ccc0b18fe1c218df60b8a378ca5a3ccc1f6c517f3b789500b"
+    }
+  ],
+  "point_y_f_q": [
+    "17/50",
+    "9/1000000",
+    "107/250"
+  ],
+  "point_floor_down_1e12": "1413272373/1000000000000",
+  "uncovered_admissible_regions": []
+}
