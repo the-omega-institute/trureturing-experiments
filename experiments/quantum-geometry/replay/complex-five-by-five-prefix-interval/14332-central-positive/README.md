@@ -330,8 +330,8 @@ The Central adaptive cover uses 516 positive ordered-deficit leaves
 and gives \(\mathcal E\ge76722/10^{12}\). Transposition covers the
 other order. [Floor derivation](#the-three-contributions)
 
-On the full face \(q=46/125\), the panel meets the two previously
-certified \(y\) bands at \(y=17/50\). Together with the remaining-slack
+The two previously certified \(y\) bands cover the full face
+\(q=46/125\) and meet each other at \(y=17/50\). Together with the remaining-slack
 slab to the right, the certified rectangle reaches \(q=11/25\) over
 the same \(y,f,L\) intervals. Its inherited floor is \(28159/10^{12}\).
 The global trial remains open.

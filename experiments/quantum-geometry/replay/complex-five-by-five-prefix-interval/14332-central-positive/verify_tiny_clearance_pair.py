@@ -322,6 +322,7 @@ def below_lower_q_seam_report(central, previous):
                                       weakest["normalized_deficits"])["brackets_1e12"]
     assert components["total"] == weakest["bracket_1e12"]
     floor = weakest["bracket_1e12"][0]
+    tile = core["tile"](y + f + q, band[1])
     y_floor = min(upper["extension_floor_numerator"], lower["extension_floor_numerator"])
     assert y_floor == lower["y_join_floor_numerator"]
     inherited_floor = min(y_floor, prior["joined_floor_numerator"])
@@ -334,7 +335,7 @@ def below_lower_q_seam_report(central, previous):
         scale=central["SCALE"], root_grid=core["GRID"], prior_fixture_sha256=pins,
         directed_arithmetic_checks=rounding, guard_margins=guards, guard_slack_interval=hull[3],
         stopping_floor_numerator=minimum, panel=row, weakest_components_1e12=components,
-        physical_deficit_cap_bounds=(1 - q[1] / (1 - f[1]), 1 - q[0] / (1 - f[0])),
+        physical_deficit_cap_bounds=(1 - tile["bu"], 1 - tile["bl"]),
         extension_floor_numerator=floor, shared_faces=faces, seam_floor_numerator=seam_floor,
         joined_rectangle=rectangle, joined_hull=hull, joined_union=joined_union,
         joined_floor_numerator=joined_floor, geometry=geometry,
