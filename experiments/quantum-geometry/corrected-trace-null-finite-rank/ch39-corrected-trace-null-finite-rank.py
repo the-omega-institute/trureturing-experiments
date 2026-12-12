@@ -1,4 +1,4 @@
-"""Replay the logarithmic endpoint profile and a strict fifth-degree jet."""
+"""Replay the logarithmic endpoint profile and a strict fourth-degree jet."""
 
 from fractions import Fraction
 from math import factorial
@@ -29,7 +29,7 @@ def mass_jets(degree, profile):
             total + coefficient * item for total, item in zip(profile_series, power)
         ]
     return [
-        4 * profile_series[j] * factorial(2 * j)
+        16 * profile_series[j] * factorial(2 * j)
         - profile_series[j + 1] * factorial(2 * j + 2)
         for j in range(degree + 1)
     ]
@@ -79,11 +79,11 @@ def main():
 
     # This ratio has positive diagonal and mixed-derivative coefficients
     # in the stretched coordinates used by the preceding two tests.
-    curvature_ratio = Fraction(1, 1000)
-    assert Fraction(149, 630) - 28 * curvature_ratio > 0
-    assert Fraction(13913, 6300) - Fraction(1988, 5) * curvature_ratio > 0
+    curvature_ratio = Fraction(1, 100)
+    assert Fraction(211, 315) - 28 * curvature_ratio > 0
+    assert Fraction(22817, 1575) - Fraction(1988, 5) * curvature_ratio > 0
 
-    polynomial = (-4000, 1200, -500, 85, -10, 1)
+    polynomial = (940, 0, 100, 0, 1)
     jets = mass_jets(len(polynomial) - 1, profile)
     mass_form = sum(
         left * right * (-1)**b * jets[(a + b) // 2]
@@ -91,16 +91,16 @@ def main():
         for b, right in enumerate(polynomial)
         if (a + b) % 2 == 0
     )
-    values = [sum(coef * (-j)**degree for degree, coef in enumerate(polynomial))
+    values = [sum(coef * (2 - j)**degree for degree, coef in enumerate(polynomial))
               for j in range(5)]
     curvature_form = sum(
         Fraction((j + 2) * (6 - j), 5) * values[j] * values[4 - j]
         for j in range(5)
     )
     value = mass_form - 2 * curvature_ratio * curvature_form
-    assert mass_form > 0 and value == Fraction(-5577063344, 118125)
+    assert mass_form > 0 and value == Fraction(-905617378, 23625)
     print(f"Stationary profile coefficients: {', '.join(map(str, profile))}")
-    print(f"Fifth-degree jet value divided by I: {value}")
+    print(f"Fourth-degree jet value divided by I: {value}")
 
 
 if __name__ == "__main__":
