@@ -67,3 +67,5 @@ The four-dimensional obstruction applies to one recorded planar setting and outc
 [Weighted Bell calibration and sharp sector floors](weighted-sector-floors.md)
 
 [Six Bell settings and the ambient support gap](observed-floor-gap.md)
+
+[Robust calibration with correlated source blocks](correlated-sector-floors.md)
