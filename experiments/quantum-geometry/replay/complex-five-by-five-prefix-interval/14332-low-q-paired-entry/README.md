@@ -98,3 +98,24 @@ python3 -IBS verify.py | cmp - exact.jsonl
 ~~~
 
 [Verifier](verify.py) · [Exact transcript](exact.jsonl)
+
+## Extending the certificate to a closed rectangle
+
+The same marked crossing is excluded throughout \(f\in[0,29/8000]\)
+and \(q\in[1/4,65/256]\) on the original \(y,L\) ranges. Three
+additional cells fill the former high-\(f\) corner and extend the upper
+\(f\) face. The combined six cells have 50 positive deficit leaves.
+The minimum directed excess is \(58619622/10^{12}\).
+
+The added cells use the latitude cutoff \(21/500\) and zero
+paired-entry credit. The replay pins both files of the preceding
+certificate, reproduces their exact result, and checks both incident
+trees on every piece of the \(f=139/40000\), \(q=129/512\), and
+\(f=9/2500\) seams. The global trial remains open.
+
+~~~sh
+set -o pipefail
+python3 -IBS verify_rectangle.py | cmp - exact-rectangle.json
+~~~
+
+[Rectangle verifier](verify_rectangle.py) · [Exact rectangle transcript](exact-rectangle.json)
