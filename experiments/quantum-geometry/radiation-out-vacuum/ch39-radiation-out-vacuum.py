@@ -209,6 +209,75 @@ def check_positive_stencil_moments():
     print("Two positive stencils cancel three orders and retain positive twelfth order")
 
 
+def hankel_determinant(moments):
+    first, second, third, fourth, fifth = moments
+    return (first * third * fifth + 2 * second * third * fourth
+            - first * fourth**2 - second**2 * fifth - third**3)
+
+
+def check_four_order_scalar_cut(first, second, small_node, large_node):
+    small_lower, small_upper = small_node
+    large_lower, large_upper = large_node
+    scale_lower = 1 / large_upper
+    scale_upper = 1 / large_lower
+    weight_lower = (second - small_upper * first) / (large_upper - small_lower)
+    strength_lower = 24 * weight_lower * scale_lower
+    assert Fraction(93, 100) < scale_lower < scale_upper < Fraction(94, 100)
+    assert strength_lower > Fraction(36, 100)
+    assert 2 * scale_upper < 2 and Fraction(5, 2) < 3 * scale_lower
+
+    slope = Fraction(16, 25)
+    gap = 1 - slope
+    convex_start = Fraction(1, 4)
+    assert 15 * convex_start**2 - 6 * gap * convex_start - gap**2 > 0
+    assert 30 * convex_start - 6 * gap > 0
+    for endpoint in (Fraction(5, 2), Fraction(4)):
+        value = slope * endpoint
+        assert value - 1 >= Fraction(3, 2) * abs(2 - value)
+
+    # Lower bound for the base cut and endpoint lower bounds for the stencil.
+    assert Fraction(7, 10)**2 < Fraction(1, 2)
+    assert Fraction(45, 100)**2 > Fraction(1, 5)
+    penalty = 2 * Fraction(72, 100)**2 * Fraction(45, 100)
+    base_lower = Fraction(28, 100)**2 * Fraction(7, 10) - penalty
+    assert Fraction(375, 1000)**2 > Fraction(14, 100)
+    assert Fraction(124, 100)**2 < Fraction(156, 100)
+    start = Fraction(106, 100) - 2 * Fraction(14, 100) * Fraction(375, 1000)
+    finish = Fraction(156, 100) * Fraction(124, 100) - 2 * Fraction(64, 100) * Fraction(8, 10)
+    assert min(start, finish) > Fraction(9, 10)
+    assert Fraction(14, 10)**2 < 2
+    assert base_lower + strength_lower * Fraction(14, 10) * Fraction(9, 10) > 0
+
+
+def check_four_order_cancellation():
+    xi = Fraction(11, 50)
+    intercepts = tuple(higher_order_coefficient(Fraction(0), order) for order in range(3, 8))
+    slopes = tuple(higher_order_coefficient(Fraction(1), order) - intercept
+                   for order, intercept in enumerate(intercepts, 3))
+    assert intercepts[-1] == Fraction(615010141, 6006) and slopes[-1] == -Fraction(425195549, 1001)
+    roots = tuple(-intercept / slope for intercept, slope in zip(intercepts, slopes))
+    determinant_at_zero = hankel_determinant(roots)
+    slope = hankel_determinant(tuple(root - 1 for root in roots)) - determinant_at_zero
+    assert slope > 0 and determinant_at_zero + slope * roots[1] < 0
+
+    first, second, third, fourth, fifth = (root - xi for root in roots)
+    determinant = first * third - second**2
+    assert determinant > 0
+    node_sum = (first * fourth - second * third) / determinant
+    node_product = (second * fourth - third**2) / determinant
+    node_polynomial = lambda z: z**2 - node_sum * z + node_product
+    small_node = tuple(Fraction(bound, 10_000) for bound in (46, 47))
+    large_node = tuple(Fraction(bound, 10_000) for bound in (10711, 10712))
+    assert node_polynomial(small_node[0]) > 0 > node_polynomial(small_node[1])
+    assert node_polynomial(large_node[0]) < 0 < node_polynomial(large_node[1])
+    assert small_node[1] < second / first < large_node[0]
+    assert node_sum * second - node_product * first == third
+    assert node_sum * third - node_product * second == fourth
+    assert node_sum * fourth - node_product * third > fifth
+    check_four_order_scalar_cut(first, second, small_node, large_node)
+    print("Two positive stencils cancel four orders with both flat cuts nonnegative")
+
+
 def main():
     for xi in (Fraction(0), Fraction(1, 6), Fraction(211, 882), Fraction(1)):
         sixth = mode_energy_coefficient(xi, 3)
@@ -225,6 +294,7 @@ def main():
     print("The gapped matched example has positive inverse mass moments at both orders")
     check_paired_cancellation()
     check_positive_stencil_moments()
+    check_four_order_cancellation()
 
 
 if __name__ == "__main__":
