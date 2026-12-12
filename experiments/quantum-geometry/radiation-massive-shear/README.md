@@ -21,7 +21,7 @@ If \(h\ne0\), the entire function of \(z\) given by \(I_m(\sqrt{\mu z})\) has a 
       +O(a^{-5}L^{-9/2-j}).
  \tag{1}
 \]
-In particular the generic logarithmic power is \(7/2\). Moments of a tuned pulse can remove this leading power and reveal the next one. In a finite signed collection with the same preparation for each species, cancellation of the entire late massive response to any nonzero pulse requires zero net weight separately at each mass. This condition also suffices at first order. Positivity and moment cancellations for the flat spectral cuts allow more general signed weights. Equation (1) tests a curved response of such weights, on prescribed radiation. The spatially varying response and self-consistent Einstein evolution are open in this experiment.
+In particular the generic logarithmic power is \(7/2\). Moments of a tuned pulse can remove this leading power and reveal the next one. In a finite signed collection with the same preparation for each species, cancellation of the entire late massive response to any nonzero pulse requires zero net weight separately at each mass. This condition also suffices at first order. Positivity and moment cancellations for the flat spectral cuts allow more general signed weights. Equation (1) tests a curved response of such weights, on prescribed radiation. The following sections give the response at a fixed nonzero spatial wave number and the resulting formal forced metric coefficient. Self-consistent Einstein evolution remains open.
 
 This calculation uses the exact modes and phase convention of the radiation pressure fixture, and the high-frequency expansion of the radiation out-vacuum fixture. Hartle and Hu studied dissipation with conformally invariant fields on a nearly isotropic homogeneous background. [Radiation pressure modes](../radiation-pressure-coherence/README.md#mode-normalization-and-coherence-amplitude) · [Out-vacuum expansion](../radiation-out-vacuum/README.md#the-uniform-expansion) · [Hartle and Hu (1980)](https://doi.org/10.1103/PhysRevD.21.2756)
 
@@ -89,6 +89,81 @@ uses the first nonzero term \(i\overline{c_{m,j}}\kappa^{6+2j}\). Its Fresnel co
 
 Group equal masses by their net signed weight. If any net weight is nonzero, take the least \(j\) among the surviving masses. The ratios \(L_m/L_{m'}\) tend to one. After removing the common leading positive envelope, the sum is a finite real trigonometric sum at distinct frequencies \(2m\), plus a term tending to zero. Its mean square on growing proper-time intervals tends to half the sum of squared nonzero complex amplitudes, by integrating the exponentials. Thus the exact sum cannot be zero for all sufficiently late times. Local geometric terms and compactly supported classical anisotropic stresses contribute no \(e\)-projected variation after the metric returns. With such sources this gives an obstruction to returning *exactly* to the background at linear order even though the background is prescribed. A coupled evolution can retain a metric tail and requires its own analysis.
 
+## One nonzero spatial wave number
+
+Let \(p\ne0\) be a fixed comoving wave vector and \(e p=0\). Replace the homogeneous shear in the metric exponential by \(2h(\eta)e\cos(p\cdot x)\), so each of its Fourier coefficients at \(\pm p\) is \(h(\eta)e\). Write \(\Pi_{m,e,p}\) for the \(+p\) coefficient of the linear variation of the \(e\)-projected mixed stress. Use the same state preparation and limits as above. Then, with \(q(k)=k^{\mathsf T} e k\),
+\[
+ I_{p,m}(k)=\int h(u)v_k(u)v_{p-k}(u)\,du,\qquad
+ \Pi_{m,e,p}=\frac{2\hbar}{a^4}\operatorname{Re}\int_{\mathbb R^3}
+    q(k)^2\,i\overline{I_{p,m}(k)}v_k(\eta)v_{p-k}(\eta)\frac{d^3k}{(2\pi)^3}.
+ \tag{4}
+\]
+The mode labels on \(v\) stand for the magnitudes of their vector arguments. The response is independent of \(\xi\). Set \(I_0=I_{p,m}(p/2)\). The leading term is
+\[
+ \Pi_{m,e,p}
+ =\frac{\hbar \mu^{7/2}\operatorname{tr}(e^2)}
+            {16\pi^{3/2}m\,a^5L^{7/2}}
+  \operatorname{Re}\!\left[
+      i\overline{I_0} e^{-i(2mt+|p|^2 L/(4\mu)+7\pi/4)}\right]
+   +O(a^{-5}L^{-9/2}).
+ \tag{5}
+\]
+The corresponding coefficient for a pulse with profile \(h e\cos(p\cdot x)\) is half of (5). A sufficiently narrow nonnegative real pulse has \(I_0\ne0\). For any fixed finite list of masses, its width can be chosen to make this true simultaneously. The response is a density on \(\mathbb R^3\). A compact spatial torus gives a discrete momentum sum and requires a separate late-time analysis.
+
+To obtain (4), write the linearized wave equation for the incoming positive-frequency mode \(k\). The perturbed spatial inverse metric contributes \(h q(k)v_k\) to the forcing on each \(l=k\pm p\). In the Laplace operator the derivative on the metric perturbation drops out because \(ep=0\). The linear scalar curvature variation also vanishes. In the curvature variation formula, the trace, the contraction with the spatial background Ricci tensor, and the double divergence all vanish for this spatial transverse-traceless perturbation. The \(l\) wave then has late coefficients
+\[
+ \delta\alpha_{lk}=i q(k)\int h\,\bar v_l v_k,\qquad
+ \delta\beta_{lk}=-i q(k)\int h\,v_l v_k .
+\]
+For each coupled pair \(q(l)=q(k)\), and \(\delta\alpha_{lk}=-\overline{\delta\alpha_{kl}}\). In the two-point function the terms with \(\delta\alpha\) from the two slots therefore cancel after relabeling the integration variable. This cancellation holds for different observation times and points in the late region. The \(\delta\beta\) terms yield the pair \(v_k v_{p-k}\) and its conjugate in the \(+p\) Fourier coefficient. In a spatial derivative contraction on this pair the factor is \(-k^{\mathsf T}e(p-k)=q(k)\). The second vertex is in \(\delta\beta\). The late stress improvement from the Wick-square Hessian is proportional to \(p_i p_j\) plus an isotropic term, while the curvature-tensor improvement is isotropic. The TT projection removes these terms. The late geometry and its local renormalization terms are common to the two states.
+
+The Wick derivative can be justified locally without assuming a global Fock-space Bogoliubov transformation. For a compact late observation neighborhood, choose a smooth spatial cutoff equal to one on its causal past through the pulse, using a uniform propagation-speed bound for small \(\epsilon\). Propagating the shared incoming data makes the cut and uncut state restrictions identical there. For a compactly supported metric change, the incoming Hadamard two-point function minus its local parametrix depends smoothly on the perturbation parameter near the diagonal. The parametrix is common on the late region. Differentiating the Cauchy evolution gives the forced mode equation there, and the cancellation leaves a smooth two-point derivative as above. The outgoing bounds used for the homogeneous case apply to \(v_k v_{p-k}\), since the two magnitudes are comparable for large \(k\) at fixed \(p\). On the pulse their summed phase has time derivative at least a positive constant times \(k\). Time integration by parts and differentiated outgoing estimates give Schwartz decay of \(I_{p,m}\). This justifies taking spatial and time derivatives before setting the points equal. [Hollands and Wald, Lemma 6.2 and Appendix A](https://arxiv.org/pdf/gr-qc/0404074#page=69)
+
+To compute (5), shift \(k=p/2+\sqrt\mu\,r\). Then
+\[
+ \frac{|k|^2+|p-k|^2}{2\mu}=|r|^2+\frac{|p|^2}{4\mu},
+ \qquad q(k)=\mu r^{\mathsf T}er .
+\]
+The absolute integrated error from the two leading outgoing mode approximations is \(O(a^{-7})\) after projection. At the stationary point the quartic vertex multiplies \(i\overline{I_0}\). The amplitude around it is even in \(r\) by symmetry under \(k\mapsto p-k\). There need be no radial symmetry away from the stationary point. The angular factor and the quartic Fresnel integral are those in (1) at \(j=0\). The shifted phase contributes the additional \(|p|^2L/(4\mu)\). The error estimate is for fixed \(p,m,A,h\). For a narrow pulse centered at a fixed positive time, \(I_0\) divided by its positive time integral tends to \(v_{p/2}^2\) at the center, which is nonzero by the Wronskian.
+
+With a common narrow pulse for a finite signed list of positive masses, the Fourier coefficient vanishes for all sufficiently late times exactly when every net mass weight is zero. Group equal masses in (4) and scale out the common leading envelope in (5). In proper time, each phase differs from \(2mt+\alpha_m\log t\) by a constant, with \(\alpha_m=|p|^2/(8mA)\). The error after rescaling tends to zero. Products at distinct frequencies, and the doubled frequencies appearing in the squares of the real parts, have zero mean on \([T,2T]\). Indeed for \(\omega\ne0\) and fixed real \(\alpha\), integrating \(e^{i\omega t}t^{i\alpha}\) by parts bounds its integral there by \((2+|\alpha|\log2)/|\omega|\). The mean square of the sum tends to half the sum of squared leading amplitudes. This is positive if any net mass weight survives. Local geometric terms vanish from the perturbation in the late common region. Equation (5) gives one mode of the matter response needed for a coupled tensor equation. Its stability and backreaction require an evolution calculation.
+
+## Formal first-order metric tail
+
+Use the computed matter stress as a prescribed force in the linear tensor equation on exact radiation. This is the formal first coefficient of a prescribed background calculation. Its interpretation as a perturbation of a self-consistent background requires the background equations as additional input.
+
+Normalize the polarization by writing the metric variation as \(h_1 e\) in the same homogeneous or Fourier channel, and denote its projected proper stress by \(\Pi\). The equation in the common late region is
+\[
+ h_1''+2(a'/a)h_1'+|p|^2 h_1
+       =16\pi G a^2\Pi/\operatorname{tr}(e^2).
+\]
+Write \(x=ah_1\), \(F=16\pi G a^3\Pi/\operatorname{tr}(e^2)\), and \(\varpi=|p|\). Then \(x''+\varpi^2 x=F\). After subtracting the outgoing solution of the unforced equation whose amplitudes match those of \(x\), the remaining term is
+\[
+ X(\eta)=\int_\eta^\infty S_\varpi(u-\eta)F(u)\,du,\qquad
+ S_\varpi(d)=
+ \begin{cases}
+ \sin(\varpi d)/\varpi,&\varpi>0,\\
+ d,&\varpi=0.
+ \end{cases}
+\]
+The nonzero-frequency integral converges because \(F=O(\eta^{-2}L^{-7/2})\). At zero spatial frequency, its first time moment is integrable because \(\eta |F|=O(\eta^{-1}L^{-7/2})\). Thus both free data exist, including the constant and affine terms of \(x\) at zero frequency. Direct differentiation gives \(X''+\varpi^2 X=F\), with \(X,X'\to0\).
+
+For a single massive species, the coefficient after free subtraction obeys
+\[
+ \frac{X}{a}=-\frac{4\pi G}{m^2\operatorname{tr}(e^2)}\,\Pi
+                  +O(a^{-7}).
+ \tag{6}
+\]
+The error is smaller than \(a^{-5}L^{-K}\) for any fixed \(K\), so the oscillation and first nonzero logarithmic order in the stress transfer to the particular metric. The formula applies per mass in a finite signed sum. It is an estimate in the time domain after the pulse and after removal of the unforced data.
+
+For a uniform estimate, keep the momentum integral in the stress until after the future integrations. On the late strip use the first corrected outgoing WKB frequency \(W=\omega(1+d^2Q_2(r))\), with the variables and polynomial of the out-vacuum expansion. In conformal time, \(d=1/(\eta\omega)\), \(r=(mA\eta/\omega)^2\), and \(\omega=\sqrt{|k|^2+(mA\eta)^2}\). The dimensionful comparison mode is \(v=(2W)^{-1/2}e^{-i\Psi}\), with \(\Psi'=W\) and the same outgoing phase at infinity. The residual relative to \(\omega^2\) is \(O(d^4)\). Its norm integrated in phase from \(\eta\) to infinity is \(O(\eta^{-6})\) uniformly in \(k\), since \(\int_\eta^\infty u^{-4}\omega(u)^{-3}\,du=O(\eta^{-6})\). The uniform Volterra estimate in the mode then gives relative error \(O(\eta^{-6})\) in its product. Since each mode is \(O(\eta^{-1/2})\) and the overlap is Schwartz, the error in \(F\) is \(O(\eta^{-8})\). Its future integral contributes \(O(\eta^{-7})\) in \(X\) for \(\varpi>0\), and \(O(\eta^{-6})\) for \(\varpi=0\).
+
+For the WKB product the complex time integrand per momentum is \(B(u,k)e^{-i\theta(u,k)}\), with \(\theta'=\Phi=W_k+W_{p-k}\). The time amplitude \(B\) contains \(a^{-1}(4W_kW_{p-k})^{-1/2}\) and the overlap and vertices, which are independent of \(u\). Its first three time derivatives satisfy \(|\partial_u^\ell B|\le C_\ell(u^{-2-\ell})M(k)\) for \(\ell\le3\), with an integrable \(M(k)\) including any fixed polynomial momentum weights. The first three derivatives of \(1/(\Phi\pm\varpi)\) are bounded by \(C_\ell u^{-1-\ell}\) for late \(u\). These bounds follow from the rational \(W\) formula, \(W\gtrsim muA\), and \(|\partial_u^\ell W|\le C_\ell W u^{-\ell}\). In particular \(\Phi>\varpi\) on the strip.
+
+For \(\varpi>0\), expand the sine into the two shifted exponentials. For each one, integrate \(e^{-i(\theta\mp\varpi u)}\) three times by parts. The lower endpoint at the first step combines to give \(-B(\eta,k)e^{-i\theta(\eta,k)}/(\Phi(\eta,k)^2-\varpi^2)\). The difference of the second endpoints divided by \(2\varpi\) is \(O(\eta^{-6})M(k)\). To see the extra inverse power, hold \(B,\Phi\) fixed and differentiate \(B'/(\Phi-P)^2-B\Phi'/(\Phi-P)^3\) in the scalar shift \(P\in[-\varpi,\varpi]\). Each third endpoint and the absolute integral of the remaining third-order amplitude are \(O(\eta^{-7})M(k)\) for fixed \(\varpi\). For \(\varpi=0\), integrate the amplitude \((u-\eta)B\) by parts three times with phase derivative \(\Phi\). The first endpoint is zero and the second is \(-B(\eta,k)e^{-i\theta(\eta,k)}/\Phi(\eta,k)^2\). The third boundary term and integral are \(O(\eta^{-6})M(k)\). All estimates use \(u-\eta\le u\).
+
+The denominator differs from \(4m^2a^2\) by \(O(1+|k|^2+|p-k|^2)\). For the uncorrected frequencies this follows from the arithmetic-mean bound for their product and the lower bound \(ma\) on each. The \(W\) correction changes the squared sum by \(O(\eta^{-2})\) for fixed \(p\), since \(\omega_k/\omega_{p-k}\) and its inverse are uniformly bounded at late times. Therefore the reciprocal can be replaced by \(1/(4m^2a^2)\) at a cost \(O(a^{-4})(1+|k|^2+|p-k|^2)\) in the reciprocal. With \(B=O(\eta^{-2})M(k)\), this costs \(O(\eta^{-6})\) in \(X\) after momentum integration. Dividing by \(a\) yields (6).
+
 ## Reproduce the checks
 
 Install mpmath 1.3.0 in a Python 3 environment and run the replay.
@@ -98,3 +173,5 @@ python3 ch39-radiation-massive-shear.py
 ~~~
 
 The replay evolves the exact pulse frequency for two momentum values and compares a centered finite difference of the outgoing mixing with (2). It verifies the cylinder Wronskian, exhibits a nonzero three-bump pulse whose leading overlap vanishes and whose next coefficient survives, and checks the angular and Fresnel constants by quadrature. The examples use \(A=m=1\), \(e=\operatorname{diag}(1,-1,0)\), and minimal coupling for the finite pulse. The proof gives the late first variation for all stated masses, couplings, and pulses.
+
+The spatial replay evolves two coupled momentum modes, checks the opposite-slot cancellation and the shifted Gaussian phase, and evaluates a future Green integral with a model chirp at zero and nonzero wave number. The model chirp tests the predicted sign and relative convergence of the metric factor independently of the proof for the complete massive source.
