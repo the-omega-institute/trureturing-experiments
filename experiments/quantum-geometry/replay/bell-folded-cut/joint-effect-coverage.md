@@ -38,8 +38,7 @@ $$
 Consequently,
 
 $$
-\|E-P\|_\infty\le
-\min\left\{1,\sqrt{\max(e_+/\lambda_+,e_-/\lambda_-)}\right\}.
+\lVert E-P\rVert_\infty \le \min(1,\sqrt{\max(e_+/\lambda_+,e_-/\lambda_-)}).
 $$
 
 Zero wrong weight on both calibrated inputs certifies $E=P$ on this
@@ -56,8 +55,13 @@ $\Phi^+$ line in $SR$ with both binary controls free. It has rank four
 in dimension sixteen. The balanced tests $P/4$ and $Q/12$ have floors
 $1/4$ and $1/12$.
 
-Write $p_{tc}=\Phi^+_{SR}\otimes\lvert t,c\rangle_{TC}$. The equal
-mixture of $p_{00}$ and $p_{11}$ has uniform separate $T$ and $C$
+Use the rays
+
+$$
+p_{tc}=\Phi^+_{SR}\otimes\lvert t,c\rangle_{TC}.
+$$
+
+The equal mixture of $p_{00}$ and $p_{11}$ has uniform separate $T$ and $C$
 marginals and leaves $p_{01}$ uncovered. The projection
 $E=P-\lvert p_{01}\rangle\langle p_{01}\rvert$ gives zero wrong weight
 on that mixture and on $Q/12$. It gives a miss of $1/4$ on $P/4$.
