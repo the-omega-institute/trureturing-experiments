@@ -146,12 +146,43 @@ assert tuple(sum(w * value for w, value in zip(weights, column)) for column in z
 determinant = (z[1][0] - z[0][0]) * (z[2][1] - z[0][1]) - (z[2][0] - z[0][0]) * (z[1][1] - z[0][1])
 assert determinant == Q(1536, 625)
 
+# A four-atom dependent law with all signed first moments zero.
+second_phases = (one, i, p, multiply(i, p))
+dependent_balanced = (
+    ((0, 0), Q(1, 4)), ((0, 1), Q(1, 4)),
+    ((1, 2), Q(1, 4)), ((1, 3), Q(1, 4)),
+)
+product_balanced = tuple(
+    (labels, Q(1, 8)) for labels in product(range(2), range(4))
+)
+matrix_analyzers = ((None, i, j, k),) * 2
+origin_moments = mixture_moments(
+    (ray_outputs(original, one), ray_outputs(rational, one, phases=second_phases)),
+    product_balanced,
+    matrix_analyzers,
+)
+for left, right_origin in product(second_phases, repeat=2):
+    outputs = (
+        ray_outputs(original, left),
+        ray_outputs(rational, right_origin, phases=second_phases),
+    )
+    assert mixture_moments(outputs, dependent_balanced, matrix_analyzers) == origin_moments
+shared_event_weight = sum(weight for labels, weight in dependent_balanced if labels == (0, 0))
+independent_event_weight = sum(weight for labels, weight in product_balanced if labels == (0, 0))
+assert shared_event_weight == Q(1, 4) and independent_event_weight == Q(1, 8)
+
 print(json.dumps({
     "mixed_control": {"product_inputs": len(rays)**3, "origin_choices_per_input": 8,
                       "pauli_strings_per_origin": 64, "moving_pole": moving_pole},
     "pair": {"analyzers": axes, "independent": p_ind, "shared": p_shared,
              "one_origin_shifted": p_flipped, "tv_from_independent": tv(p_shared, p_ind),
              "tv_when_one_origin_shifted": tv(p_shared, p_flipped)},
+    "dependent_balanced": {
+        "support_size": len(dependent_balanced),
+        "shared_event_weight": shared_event_weight,
+        "independent_event_weight": independent_event_weight,
+        "representative_pairs_checked": len(second_phases)**2,
+    },
     "parity": {"three_body_expectation": Q(192, 425), "one_and_two_body_expectations": 0},
     "sharp_probe_support": {"doubled_phases": z, "weights": weights, "determinant": determinant},
 }, default=encoding, sort_keys=True))

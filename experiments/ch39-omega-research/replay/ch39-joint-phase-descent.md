@@ -38,4 +38,10 @@ For $m$ active cells the two transverse choices at every site give $2^m$ product
 
 The shared two-phase control has balanced individual cells. Changing just one representative changes the joint outcome distribution by total variation $192/425$. An independent phase law gives the product distribution. A three-cell even-parity law makes every one- and two-body transverse correlation zero and leaves the three-body correlation $192/425$. The replay also checks one fixed-axis, one moving-axis, and one averaged cell in the same product across 64 product inputs, eight representative choices per input, and 64 Pauli strings per choice.
 
+### A correlated law that passes
+
+Write $\eta=((3+4i)/5)^2$. Give the four pairs $(1,1),(1,-1),(-1,\eta),(-1,-\eta)$ equal weights in the doubled phase coordinates $(z_1,z_2)$. The conditional first moment of $z_2$ vanishes at either value of $z_1$, so all allowed signed cross moments vanish. The phases remain statistically dependent. The pair $(1,1)$ has probability $1/4$, and the product of its marginal probabilities is $1/8$. The replay checks all 16 pairs of four rational representative shifts against the independently balanced product output.
+
+Four atoms are minimal for a dependent passing law on two active cells. In the real space of functions on its support, the constant vector and the two local centered moment spaces are mutually orthogonal. Each local space has dimension at least one because the complex phase has unit magnitude and zero mean. If either local space has dimension two, the support has at least four atoms. Otherwise each phase lies on a line through the origin and takes two antipodal values. The individual zero moments and the zero cross moment force the four sign pairs to have equal weights.
+
 The calculation assumes factor-labeled product preparations, fixed representative-independent phase coordinates, and calibrated product analyzers. It leaves the implementation of those premises in independently operable spacelike regions, native phase transport across several steps, and adaptive input-dependent phase laws open.
