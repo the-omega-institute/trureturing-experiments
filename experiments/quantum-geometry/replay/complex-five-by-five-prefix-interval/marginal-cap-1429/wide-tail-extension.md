@@ -77,8 +77,9 @@ and \(p<2401/2500\) at the respective indices. A tie satisfies both bounds.
 
 These mark comparisons assume an actual mark. The inherited R421
 existence statement below \(T=L(y)\) retains
-\(y\in[299971,300029]/10^6\). The R415 historical moving-mark estimate at
-\(s=u(y)\) also requires \(z(c)\in[59642,59700]/10^6\).
+\(y\in[299971,300029]/10^6\). The earlier moving-mark estimate at
+\(s=u(y)\) assumes \(y\in[299971,300029]/10^6\) and
+\(z(c)\in[59642,59700]/10^6\).
 
 ## Replay
 
