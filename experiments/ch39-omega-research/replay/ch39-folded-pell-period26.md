@@ -265,6 +265,7 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-period26.py
 The standard-library replay recomputes the enumeration and interval
 cover from the landed DFA, checks the physical and reachable boxes,
 and emits the four native address entries and loops, exact margins
-and finite score intervals. The larger-strength finite certificate reuses the four-coordinate recurrence and checks the literal laboratory-frame update at the midpoint. The phase
-and leaf ledger and the 17 inherited boxes reproduce the original
-SHA-256 values recorded by those certificates.
+and finite score intervals. The larger-strength finite certificate reuses the four-coordinate
+recurrence and checks the literal laboratory-frame update at the
+midpoint. The replay verifies the original SHA-256 values for the
+phase ledger, leaf ledger and 17 inherited boxes.
