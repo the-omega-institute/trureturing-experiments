@@ -1,0 +1,36 @@
+{
+  "eta_interval": [
+    "0.18710108",
+    "0.18710108001"
+  ],
+  "terminal_R_pin": "1.0015566",
+  "guide_suffix": "11111111111111111111111111111111111111111111111111111111111111111132132",
+  "guide_margin_at_eta_low_floor_in_units_1e_12": 30634,
+  "physical_margin_on_eta_interval_floor_in_units_1e_12": 23918,
+  "contraction_error_ceiling_in_units_1e_15": 50227,
+  "log_slope_drift_at_eta_endpoints_in_units_1e_16": [
+    [
+      -2447,
+      -2446
+    ],
+    [
+      2418,
+      2419
+    ]
+  ],
+  "word_families": {
+    "minimum_k": 3,
+    "n_per_k": 106436036341250,
+    "m_per_k": 200000000000000,
+    "132": {
+      "word": "3^n 1^m 32132",
+      "inlet_tag": 14,
+      "terminal_tag": 10
+    },
+    "231": {
+      "word": "3^(n+1) 2^m 31231",
+      "inlet_tag": 9,
+      "terminal_tag": 4
+    }
+  }
+}
