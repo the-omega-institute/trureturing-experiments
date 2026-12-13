@@ -87,3 +87,5 @@ Run with Python and SymPy 1.14.0 from this directory.
     python3 -IB replay.py
 
 The script checks the 25 fourth-minor derivatives and the determinant derivative by column multilinearity. It also recomputes the Haar weights, cube comparisons, latitude maximum, directed rational enclosure and uniform determinant slope bound. [Central marginal exclusion](../marginal-cap-1429/wide-tail.md)
+
+The replay checks the recomputed receipt against the digest of the independently verified values before printing its confirmation.

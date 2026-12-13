@@ -1,3 +1,4 @@
+from hashlib import sha256
 from itertools import combinations
 from math import comb, factorial
 import json
@@ -136,6 +137,8 @@ def determinant_slope():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
-    print(json.dumps({"minors": minor_derivatives(), "latitude": latitude(),
-                      "squared_determinant_slope_strict_upper": determinant_slope()},
-                     indent=2, sort_keys=True, default=str))
+    receipt = json.dumps({"minors": minor_derivatives(), "latitude": latitude(),
+                          "squared_determinant_slope_strict_upper": determinant_slope()},
+                         indent=2, sort_keys=True, default=str) + "\n"
+    assert sha256(receipt.encode()).hexdigest() == "4cc170d6afc5d049f2ebe755ff2b35b4b83e750520ac1740c8460a3d5aed23aa", "Unexpected exact receipt"
+    print("Verified the central rank-four ceiling and determinant slope bound.")
