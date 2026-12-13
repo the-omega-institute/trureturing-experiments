@@ -134,3 +134,5 @@ R449 extends the central exclusion through two low-tail boxes and five strips th
 The actual coefficient Gram also bounds the mixed first-minor error and excludes a closed 2,096-cell panel inside the previous residual, with margin at least \(1001/100000\) on the \(15A_C\) scale. [Gram bound and replay](actual-coefficient-gram-panel.md)
 
 Two more closed panels extend the cover at low positive fifth square, with second square at least \(99999/100000\) and \(9999/10000\), respectively. The exact replay certifies 9,873 cells, and the proof gives the portions added to the earlier cover. [Low fifth-square panels and replay](central-remaining-connected-guard.md)
+
+The [transverse cross-block cap](transverse-cross-block-cap.md) sharpens the uniform \(2\times3\times4\) mass ceiling to \(6-2\sqrt{3/7}\) and excludes four further closed regions using the actual coefficient Gram.
