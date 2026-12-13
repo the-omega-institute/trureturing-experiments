@@ -2925,3 +2925,7 @@ python3 ch39-heldout-schur-threshold.py
 ### 循环 Pauli 模型的三阶放大
 
 校准的 \(XY,YZ,ZX\) 循环线上，三阶放大保持正性的区间为 \([(\sqrt2-2)/4,(7-\sqrt{33})/8]\)。两侧的书面证明与精确复算一并归档。复算直接核验 \(t=1/5\) 和 \(t=-3/20\) 的纯输入与测试向量。 [证明与复算](replay/ch39-cyclic-qutrit-amplification/README.md)
+
+### 循环 Pauli 的秩二近取等估计
+
+负尺度上，归一化 Choi 配对的超额控制右支撑的单重态重叠和到圆偏振取等族的距离。复算直接构造物理 Choi 配对，并验证秩一、秩三及零尺度对照。 [证明与复算](replay/ch39-cyclic-rank-two-stability/README.md)
