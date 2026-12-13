@@ -1,0 +1,22 @@
+{
+  "one_way_kraus_space_dimension": 5,
+  "two_way_kraus_space_dimension": 2,
+  "coherent_calibration_span_dimension": 4,
+  "fixed_spectator_intersection_dimension": 1,
+  "target_symmetric_leakage_dicke_diagonal": [
+    "37/82",
+    "167/369",
+    "167/369",
+    "37/82"
+  ],
+  "target_ab_singlet_mass_dicke_diagonal": [
+    "29/164",
+    "22/123",
+    "22/123",
+    "29/164"
+  ],
+  "reset_symmetric_leakage_constant": "1/2",
+  "target_trace_distance_from_sector_and_spectator_preserving_channels_on_000": "3/4",
+  "target_choi_rank": 15,
+  "target_choi_minimum_eigenvalue": "0"
+}
