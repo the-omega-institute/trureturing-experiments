@@ -1,6 +1,7 @@
 """Replay the exact squared CHSH cutoff in the rational planar family."""
 
 from fractions import Fraction
+from itertools import product
 from math import gcd, isqrt
 
 
@@ -28,12 +29,17 @@ def brute_primitives(ceiling):
     return triples
 
 
-def pell_hypotenuses(ceiling):
+def pell_parameters(ceiling):
     m, n = 2, 1
     while m * m + n * n <= ceiling:
         assert abs(m * m - n * n - 2 * m * n) == 1
-        yield m * m + n * n
+        yield m, n
         m, n = 2 * m + n, m
+
+
+def pell_hypotenuses(ceiling):
+    for m, n in pell_parameters(ceiling):
+        yield m * m + n * n
 
 
 def verify():
@@ -76,5 +82,62 @@ def verify():
     print(f"At cutoff 13 the winning hypotenuse is {control[0]} and the squared deficit is {control[1]}")
 
 
+X = ((0, 1), (1, 0))
+Z = ((1, 0), (0, -1))
+
+
+def kron(left, right):
+    return tuple(
+        tuple(left[i][j] * right[k][l] for j, l in product(range(2), repeat=2))
+        for i, k in product(range(2), repeat=2)
+    )
+
+
+def dot(left, right):
+    return sum(a * b for a, b in zip(left, right))
+
+
+def apply(matrix, vector):
+    return tuple(dot(row, vector) for row in matrix)
+
+
+def chsh(a0, a1, b0, b1):
+    zz, zx, xz, xx = kron(a0, b0), kron(a0, b1), kron(a1, b0), kron(a1, b1)
+    return tuple(
+        tuple(zz[i][j] + zx[i][j] + xz[i][j] - xx[i][j] for j in range(4))
+        for i in range(4)
+    )
+
+
+def verify_fixed_pauli_preparation():
+    s = chsh(Z, X, Z, X)
+    phi_minus = (1, 0, 0, -1)
+    psi_plus = (0, 1, 1, 0)
+    assert apply(s, phi_minus) == (2, 2, 2, -2)
+    assert apply(s, psi_plus) == (2, -2, -2, -2)
+
+    for m, n in pell_parameters(CEILING):
+        seed = tuple(m * u + n * v for u, v in zip(phi_minus, psi_plus))
+        score = Fraction(dot(seed, apply(s, seed)), dot(seed, seed))
+        h = m*m + n*n
+        assert abs(m*m - 2*m*n - n*n) == 1
+        assert score == Fraction(2*(m*m - n*n + 2*m*n), h)
+        assert score**2 == 8 - Fraction(4, h*h)
+        print((m, n), "c=", h, "CHSH=", score, "squared gap=", 8 - score**2)
+
+    opposite_x = tuple(tuple(-entry for entry in row) for row in X)
+    opposite_z = tuple(tuple(-entry for entry in row) for row in Z)
+    pauli = (X, Z, opposite_x, opposite_z)
+    phi_plus = (1, 0, 0, 1)
+    fixed_seed_bound = max(
+        abs(Fraction(dot(phi_plus, apply(chsh(*axes), phi_plus)), 2))
+        for axes in product(pauli, repeat=4)
+    )
+    assert fixed_seed_bound == 2
+    print("Fixed Phi+ and this four-direction menu: maximum", fixed_seed_bound)
+
+
+
 if __name__ == "__main__":
     verify()
+    verify_fixed_pauli_preparation()
