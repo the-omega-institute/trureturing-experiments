@@ -90,8 +90,9 @@ across the starting point. The cap after that row 3 is \(TD\) for the
 relative minus magnitude, so replacing one upper side factor by
 \((1+e(c_-)TD)/(1-e(c_-))\) makes the upper product for \((15,8)\)
 strictly smaller than \(9993/10000\). This excludes all positive
-returns of length at most 25. Actual return existence at length 26
-remains open.
+returns of length at most 25. Four fixed-strength reachable witnesses
+attain length 26 with strict threshold excess in the first return class.
+[Period-26 witnesses and class certificate](ch39-folded-pell-period26.md)
 
 The derivative of \(A_+(c)^{15}c^8\) has the sign of
 \(8(1-D)c-7(1+D)<0\) on the interval, so
@@ -190,8 +191,7 @@ This certificate uses signed projective interval arithmetic, with
 exact outward rounding on a dyadic grid and a coordinate conversion
 check against the landed square map. It applies to the chosen prepend
 at an active crossing of the chosen witness. Existence of a different
-improving prepend for every active candidate, and of attracting
-periodic limits with surviving counts, remain open.
+improving prepend for every active candidate remains open.
 
 ## Finite scores and limiting payloads
 
