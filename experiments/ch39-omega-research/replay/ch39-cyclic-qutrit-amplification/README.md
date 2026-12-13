@@ -29,3 +29,5 @@ The replay verifies the rank, normalization, and exact equality between the Choi
 Run from this directory with Python 3 and SymPy 1.14.0.
 
     python3 -IBS replay.py
+
+The [positive-ray stability estimate](positive-stability.md) gives a squared Frobenius distance bound to the rank-three minimizing orbit and checks exact tests with varying complex right support.
