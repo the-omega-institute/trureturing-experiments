@@ -59,4 +59,6 @@ With arbitrary Kraus supports, every public weight in an exact three-label reali
 
 The uniform trine lift realizes both standalone resets, the prescribed matched payload kernel with Choi rank 15, and singlet return \(153/328\) with three CPTP branch pairs. Its full matched payload Choi matrix differs from the calibrated endpoint in 39 entries. [Construction and exact discrepancy](uniform-trine-kraus-lift.md)
 
+In the same decoded model the two-sided bound gives \(14061/100000<p_j<12019/25000\) at each label. If the largest weight is at least \(12/25\), the smallest lies in \((39/250,113/500)\) and the middle lies in \((7331/25000,91/250)\). The full three-label feasibility problem remains open. [Proof and exact replay](arbitrary-weight-tight-interval.md)
+
 The R457 cross-label rotation decreases the squared input-Bell-3 error below the fixed transported block floor by more than \(3/500000\) and improves the full squared payload residual over the specific R456 point by more than \(19971/10^9\). The general three-label target remains open. [Construction and exact replay](trine-cross-label-rotation.md)
