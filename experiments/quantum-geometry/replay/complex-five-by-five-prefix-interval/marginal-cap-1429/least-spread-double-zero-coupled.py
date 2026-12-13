@@ -67,7 +67,7 @@ def sqrt_bounds(value):
     return lower, upper if lower**2 < value else lower
 
 
-def compare_boxes(ceilings, spectrum):
+def compare_boxes(ceilings, spectrum, predecessors):
     def sample_receipt(profile):
         x1, x2, x3, x4, x5 = profile
         assert 1 >= x1 >= x2 >= x3 >= x4 >= x5 >= 0
@@ -75,7 +75,7 @@ def compare_boxes(ceilings, spectrum):
         assert all(value <= ceiling for value, ceiling in zip(coordinates, ceilings))
         differences = {
             name: [value - cap for value, cap in zip(coordinates, old)]
-            for name, old in PREDECESSOR_BOXES.items()
+            for name, old in predecessors.items()
         }
         assert all(any(delta > 0 for delta in row) for row in differences.values())
         trace = sum(profile)
@@ -89,7 +89,7 @@ def compare_boxes(ceilings, spectrum):
 
     factors = {
         name: [new / old for new, old in zip(ceilings, previous)]
-        for name, previous in PREDECESSOR_BOXES.items()
+        for name, previous in predecessors.items()
     }
     eta, b, c = ceilings
     head, fourth, fifth = eta * F(99, 100), b * F(99, 100), c * F(98, 100)
@@ -107,7 +107,10 @@ def compare_boxes(ceilings, spectrum):
     }
 
 
-def certify(name, head_den, fourth_den, fifth_den, dilation_factor, margin):
+def certify(
+    name, head_den, fourth_den, fifth_den, dilation_factor, margin, *,
+    predecessors=PREDECESSOR_BOXES, cross_block_cap=None,
+):
     d = F(1, head_den)
     eta = d**2
     b, c = F(1, fourth_den)**2, F(1, fifth_den)**2
@@ -126,9 +129,13 @@ def certify(name, head_den, fourth_den, fifth_den, dilation_factor, margin):
     a = 4 * eta / (2 - eta)
     row_score_error = (TAU - 12) * 2 * eta + (18 - TAU) * beta_max
     row_score_error += 2 * eta**2 + b**2 + c**2
-    root5_lower, root5_upper = sqrt_bounds(F(5))
-    base_lower = TAU - 20 + 2 * root5_lower
-    base_upper = TAU - 20 + 2 * root5_upper
+    if cross_block_cap is None:
+        root_lower, root_upper = sqrt_bounds(F(5))
+        cross_block_cap = 7 - root_upper, 7 - root_lower
+    cross_lower, cross_upper = cross_block_cap
+    assert 0 <= cross_lower <= cross_upper <= 6
+    base_lower = TAU - 6 - 2 * cross_upper
+    base_upper = TAU - 6 - 2 * cross_lower
     assert base_lower + 6 * sqrt_bounds(floor)[0] - 2 * floor > 0
 
     def dilation(x):
@@ -185,7 +192,7 @@ def certify(name, head_den, fourth_den, fifth_den, dilation_factor, margin):
     worst_leaf = min(leaves, key=lambda leaf: leaf[3])
 
     spectrum = (1 - eta / 2, 1 - eta, F(1, 2), b, c)
-    comparison = compare_boxes((eta, b, c), spectrum)
+    comparison = compare_boxes((eta, b, c), spectrum, predecessors)
 
     receipt = {
         "name": name,
