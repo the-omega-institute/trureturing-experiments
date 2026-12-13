@@ -64,6 +64,56 @@ The computational populations and the expectations of
 fixture. Both expectations are \(2/5\). The diagonal control
 \(g=I+Z/2\) keeps the same pinching strength and filters the seed.
 
+## Minimum number of two-slot preparations
+
+Fix \(d\ge3\), \(0<\eta\le1\), and an arbitrary graph \(G\) on the \(d\)
+detector coordinates. For each edge \(\{j,k\}\), prepare the pinched state
+with seed \(e_j+e_k\). Test whether its image under an invertible
+normalized congruence \(F_M\) lies in some \(W_{\eta'}\), allowing an
+arbitrary complex output seed and output \(0\le\eta'\le1\).
+
+These tests force \(M\) to be monomial for every invertible complex \(M\)
+if and only if every vertex has degree at least two.
+
+Each passing edge requires exactly two rows in the union of its two
+column supports, as in the family closure proof. Every column is
+nonzero. If a column \(j\) had two or more occupied rows, each neighbor
+would be supported on the same two rows and \(j\) would have exactly
+two occupied rows. Two distinct neighbors would put three columns in
+a two-dimensional subspace, contrary to invertibility.
+
+Conversely, suppose \(j\) has one neighbor \(k\). If \(j\) is isolated,
+choose any \(k\ne j\). Use the shear \(M=I+\alpha E_{kj}\) with
+\(\alpha\ne 0\). It is invertible and is not monomial. Every tested
+edge avoiding \(j\) is fixed as a state. If \(\{j,k\}\) is tested, its
+filtered state remains on that two-coordinate subspace. Every PSD
+density matrix of trace one on a two-coordinate subspace belongs
+to the union of the complex pinched pure families. For positive
+populations \(a,b\), take a pure seed with moduli \(\sqrt a,\sqrt b\)
+and relative phase matching the off-diagonal entry \(c\). The
+strength \(\eta'=1-|c|/\sqrt{ab}\) is in \([0,1]\), since positivity
+gives \(|c|\le\sqrt{ab}\). If one population vanishes, positivity
+forces zero coherence and the state is pure. The shear therefore
+passes the prescribed tests.
+
+The handshaking identity gives a lower limit of \(d\) tested edges.
+A cycle has degree two at every vertex and attains the limit. This
+count concerns two-slot input preparations and free complex refits.
+The dimension-eight protocol thus needs eight pair preparations for
+this certification criterion.
+For rational input strength the same minimum holds even with rational
+output strength and integer seed representatives. Put \(t=1-\eta\).
+On the only potentially changed edge the shear on its ordered pair is
+\(\begin{psmallmatrix}1&0\\s&1\end{psmallmatrix}\), and the raw image is
+\[
+ \frac12\begin{pmatrix}1&s+t\\s+t&s^2+2ts+1\end{pmatrix}.
+\]
+For \(0<t<1\), take \(s=-2t\). The image has trace one and is precisely the
+pinched state of \(e_j-e_k\) at the original strength. When \(t=0\), take
+\(s=4/3\). The image has diagonal ratio \(25/9\), and the refit uses
+seed \(3e_j+5e_k\) and \(\eta'=1/5\). Thus every failing graph admits a
+rational nonmonomial shear that passes all its pair tests.
+
 ## A sharp trace-distance lower bound along the boost ray
 
 Write \(P=\sigma_x\otimes I_4\) and \(B=e^{rP}\). On the spinor factor this is the real determinant-one matrix with diagonal \(\cosh r\) and off-diagonal \(\sinh r\). Its Lorentz action has rapidity \(2r\). Let \(t=\tanh(2r)\), \(\delta=1-\eta\) and \(x=\operatorname{tr}(P\rho)\). Since \(P^2=I\) and \(\Delta(P)=0\), cycling the trace gives \(x\mapsto(x+t)/(1+tx)\) under the boost and \(x\mapsto\delta x\) under pinching. The difference between the two expectation values is

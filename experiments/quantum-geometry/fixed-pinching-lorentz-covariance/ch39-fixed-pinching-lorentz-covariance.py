@@ -163,9 +163,42 @@ def check_pinched_family_refit():
     print("The occupied-pair squared coherence ratios are 1 and 1/4.")
 
 
+def check_optimal_pair_preparations():
+    cycle = tuple((i, (i + 1) % DIM) for i in range(DIM))
+    path = cycle[:-1]
+    assert len({frozenset(pair) for pair in cycle}) == DIM
+    assert all(sum(i in edge for edge in cycle) == 2 for i in range(DIM))
+    assert sum(0 in edge for edge in path) == 1
+
+    def pair_seed(j, k):
+        return tuple(int(i == j or i == k) for i in range(DIM))
+
+    for eta, shear, signed_seed, fitted_eta in (
+        (HALF, -1, (1, -1), HALF),
+        (Q(1), Q(4, 3), (3, 5), Q(1, 5)),
+    ):
+        frame = matrix(lambda i, j: 1 if i == j else shear if (i, j) == (1, 0) else 0)
+        inverse = matrix(lambda i, j: 1 if i == j else -shear if (i, j) == (1, 0) else 0)
+        assert product(frame, inverse) == matrix(lambda i, j: int(i == j))
+        for j, k in path:
+            state = pinch(pure(pair_seed(j, k)), eta)
+            actual = frame_action(frame, state)
+            expected = (
+                pinch(pure((*signed_seed, 0, 0, 0, 0, 0, 0)), fitted_eta)
+                if (j, k) == (0, 1) else state
+            )
+            assert actual == expected
+        state = pinch(pure(pair_seed(DIM - 1, 0)), eta)
+        actual = frame_action(frame, state)
+        assert tuple(i for i in range(DIM) if actual[i][i] > 0) == (0, 1, DIM - 1)
+
+    print("The eight-cycle has two tests per slot. A rational shear passes the shortened path.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run this replay with Python assertions enabled.")
     check_monomial_controls()
     check_boost_ray()
     check_pinched_family_refit()
+    check_optimal_pair_preparations()
