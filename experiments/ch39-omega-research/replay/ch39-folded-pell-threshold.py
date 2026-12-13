@@ -13,6 +13,8 @@ RELAXED_RETENTION = Fraction(40499, 50000)
 HISTORY_RETENTION = Fraction(8107, 10000)
 REFINED_RETENTION = Fraction(1623, 2000)
 TWO_PREDECESSOR_RETENTION = Fraction(16257, 20000)
+REVISED_RETENTION = Fraction(10161, 12500)
+EXTENDED_RETENTION = Fraction(2032201, 2500000)
 ROOT_LOWER = Fraction(183913, 10**6)
 ROOT_UPPER = Fraction(183914, 10**6)
 WITNESS_STRENGTH = Fraction(37, 200)
@@ -22,6 +24,10 @@ SEVENTEEN_BEAT_STRENGTH = Fraction(46767, 250000)
 INTERVAL_SCALE = 10**30
 ALPHA = Fraction(5, 7)
 MULTIPLIER = Fraction(29, 500)
+TWO_PREDECESSOR_MULTIPLIER = Fraction(307, 5000)
+BLOCK_RATIO_CAP = Fraction(21, 200)
+TRACE_CAP = Fraction(2, 125)
+ROW_3_CAP = 2 * TRACE_CAP**2
 # Ascending coefficients of the primitive part after removing the factor eta.
 PRIMITIVE = (
     288000000, -3729760000, 19270681600, -56631537216, 108539159296,
@@ -403,19 +409,15 @@ def check_refined_certificate():
           f"Width from the six-beat root < {bracket_width}.")
 
 
-def check_two_predecessor_certificate():
-    retention = TWO_PREDECESSOR_RETENTION
+def check_short_and_side_predecessors(retention, completed_square):
     e0 = block_ratio(retention)
     k0 = 1 - e0
-    e_max = Fraction(21, 200)
-    trace_cap = Fraction(2, 125)
-    row_3_cap = 2 * trace_cap**2
-    assert 0 < e0 < block_ratio(REFINED_RETENTION) < e_max
+    e_max, trace_cap, row_3_cap = BLOCK_RATIO_CAP, TRACE_CAP, ROW_3_CAP
+    assert 0 < e0 <= block_ratio(TWO_PREDECESSOR_RETENTION) < block_ratio(REFINED_RETENTION) < e_max
     assert e_max**2 + Fraction(5, 2) * e_max * trace_cap + 2 * trace_cap**2 < trace_cap
     assert row_3_cap < trace_cap
 
-    multiplier = Fraction(307, 5000)
-    rho, weight_w, weight_v, center_w, center_v = square_completion(retention, multiplier)
+    rho, weight_w, weight_v, center_w, center_v = completed_square
     assert weight_w > 0 and weight_v > 0
     seed_v = Fraction(3, 5)
     assert center_v > seed_v and rho + weight_v * (seed_v - center_v)**2 > 0
@@ -429,19 +431,29 @@ def check_two_predecessor_certificate():
     contraction_12 = 1 / k0**2 - 1
     radial_floor = Fraction(57, 1000)
     assert contraction_12 * w_floor**2 > 2 * radial_floor * (1 + radial_floor)
-    radial_margin = multiplier * radial_floor**2
+    radial_margin = TWO_PREDECESSOR_MULTIPLIER * radial_floor**2
     minus_margin = e0**3 * (1 - e_max**2) * (1 - v_ceiling**2)
     row_12_margin = rho + (radial_margin + minus_margin) / (1 + e_max * trace_cap)
     assert row_12_margin > Fraction(1, 20000)
+
+
+def check_two_predecessor_certificate():
+    retention = TWO_PREDECESSOR_RETENTION
+    multiplier = TWO_PREDECESSOR_MULTIPLIER
+    completed_square = square_completion(retention, multiplier)
+    check_short_and_side_predecessors(retention, completed_square)
+    rho, weight_w, weight_v, center_w, center_v = completed_square
+    contraction_12 = 1 / (1 - block_ratio(retention))**2 - 1
 
     # Penultimate row 3. Add its tangent to Q, keeping the older radial deficit.
     contraction_3 = 1 / retention**2 - 1
     radial_ceiling = Fraction(21, 200)
     tangent_at = Fraction(2, 3)
-    trace_factor = 1 + e_max * row_3_cap
+    trace_factor = 1 + BLOCK_RATIO_CAP * ROW_3_CAP
     h = multiplier / (trace_factor * (2 + 1 / radial_ceiling))
     slope = 2 * h * contraction_3 * tangent_at * trace_factor
-    intercept = -h * (contraction_3 * (2 * tangent_at * e_max * row_3_cap + tangent_at**2)
+    intercept = -h * (contraction_3 * (2 * tangent_at * BLOCK_RATIO_CAP * ROW_3_CAP
+                                     + tangent_at**2)
                       + radial_ceiling)
     center_v_3 = center_v - slope / (2 * weight_v)
     rho_3 = rho + weight_v * (center_v**2 - center_v_3**2) + intercept
@@ -452,7 +464,7 @@ def check_two_predecessor_certificate():
     assert rho_3 + weight_v * (v_floor - center_v_3)**2 > 0
     assert rho + multiplier * radial_ceiling**2 / trace_factor > 0
 
-    entry_v_floor = trace_factor * v_floor - e_max * row_3_cap
+    entry_v_floor = trace_factor * v_floor - BLOCK_RATIO_CAP * ROW_3_CAP
     older_radial_floor = Fraction(113, 2000)
     older_radial_bound = 2 * older_radial_floor * (1 + radial_ceiling + older_radial_floor)
     assert entry_v_floor > 0
@@ -466,8 +478,108 @@ def check_two_predecessor_certificate():
     assert certified_strength - SEVENTEEN_BEAT_STRENGTH == Fraction(82, 10**6)
     print("Two-predecessor certificate margins verified for the trace cap, "
           "short words, and all preceding-row cases.")
+    print(f"Landed ceiling starts at eta = {certified_strength}. "
+          "Its distance from the strict witness is 82/10^6.")
+
+
+def check_suffix_comparison(retention):
+    multiplier = TWO_PREDECESSOR_MULTIPLIER
+    completed_square = square_completion(retention, multiplier)
+    check_short_and_side_predecessors(retention, completed_square)
+    rho, weight_w, weight_v, center_w, center_v = completed_square
+    e0, e_max = block_ratio(retention), BLOCK_RATIO_CAP
+    contraction_12 = 1 / (1 - e0)**2 - 1
+    contraction_3 = 1 / retention**2 - 1
+    shift = e_max * ROW_3_CAP
+    trace_factor = 1 + shift
+    radial_weight = multiplier / trace_factor
+    assert trace_factor * Fraction(3, 5) - shift > 0
+
+    # Use both radial constraints, then minimize in the two radial deficits.
+    h, m = Fraction(53, 10000), Fraction(3, 12500)
+    radial_s = radial_weight - 2*h
+    radial_z = h - 2*m
+    determinant = radial_s * radial_z - m**2
+    assert h > 0 and m > 0 and radial_s > 0 and determinant > 0
+    radial_cost = (radial_z*h**2 + 2*h*m**2 + radial_s*m**2) / determinant
+
+    def reduced_square(alpha, beta):
+        weight_w_new = weight_w + alpha
+        weight_v_new = weight_v + beta * trace_factor**2
+        center_w_new = weight_w * center_w / weight_w_new
+        center_v_new = (weight_v * center_v + beta * trace_factor * shift) / weight_v_new
+        minimum = (rho + weight_w * center_w**2 + weight_v * center_v**2
+                   + beta * shift**2 - weight_w_new * center_w_new**2
+                   - weight_v_new * center_v_new**2 - radial_cost)
+        assert weight_w_new > 0 and weight_v_new > 0
+        return minimum, weight_w_new, weight_v_new, center_w_new, center_v_new
+
+    older_row_3_minimum, *_ = reduced_square(0, contraction_3 * (h + m / retention**2))
+    assert older_row_3_minimum > 0
+    minimum, side_weight_w, side_weight_v, side_center_w, side_center_v = reduced_square(
+        m * contraction_12, h * contraction_3
+    )
+    w_floor = Fraction(147, 200)
+    v_floor, v_ceiling = Fraction(33, 50), Fraction(67, 100)
+    assert side_center_w > w_floor and v_floor < side_center_v < v_ceiling
+    assert minimum + side_weight_w * (w_floor - side_center_w)**2 > 0
+    assert all(minimum + side_weight_v * (edge - side_center_v)**2 > 0
+               for edge in (v_floor, v_ceiling))
+
+    entry_v_floor = trace_factor * v_floor - shift
+    s_floor, s_ceiling = Fraction(1, 10), Fraction(53, 500)
+    z_ceiling, b_floor, y_floor = Fraction(11, 100), Fraction(1, 20), Fraction(2, 3)
+    assert rho + radial_weight * s_ceiling**2 > 0
+    assert contraction_3 * entry_v_floor**2 > 2*s_floor*(1 + s_floor)
+    assert z_ceiling**2 > 2*s_ceiling*(1 + s_ceiling) - contraction_3 * entry_v_floor**2
+    assert contraction_12 * (w_floor / (1 + s_ceiling))**2 > 2*b_floor*(1 + b_floor)
+    assert entry_v_floor / (retention * (1 + s_ceiling + z_ceiling)) > y_floor
+
+    # The older side-row square creates a signed minus block. Row 3 preserves
+    # its sign in that orientation. The last row either keeps or reverses it.
+    older_trace_floor = (1 + b_floor) * e0**2 * (1 + y_floor**2) / 2
+    older_signed_floor = (1 + b_floor) * (e0**2 * y_floor
+                                         - e_max * (1 - y_floor) * TRACE_CAP - TRACE_CAP**2)
+    assert older_trace_floor > 0 and older_signed_floor > 0
+    c_min = TWO_PREDECESSOR_RETENTION
+    trace_floor = (1 + s_floor) * (older_trace_floor**2 + (c_min * older_signed_floor)**2) / 2
+    signed_floor = (1 + s_floor) * c_min * older_trace_floor * older_signed_floor
+    gamma = 2 * e0 * (1 - e_max**2) / trace_factor
+    same_row_margin = minimum + gamma * (trace_floor + v_floor * signed_floor)
+    assert same_row_margin > 0
+
+    # Opposite side rows. Keep the minus square's residual and the distinct
+    # variance of the last-pinch disk average along with its radial term.
+    minus_margin = gamma * (1 - v_ceiling**2) * (1 + s_floor) * older_trace_floor**2 / 2
+    variance_margin = (multiplier * e0 * trace_floor / trace_factor**2
+                       * (w_floor**2 + (entry_v_floor + signed_floor / ROW_3_CAP)**2))
+    return trace_floor, signed_floor, same_row_margin, minimum + minus_margin + variance_margin
+
+
+def check_near_threshold_suffix():
+    structural_retention = 1 - SEVENTEEN_BEAT_STRENGTH
+    assert TWO_PREDECESSOR_RETENTION < REVISED_RETENTION < EXTENDED_RETENTION < structural_retention
+
+    trace_floor, signed_floor, same_row_margin, _ = check_suffix_comparison(structural_retention)
+    assert trace_floor > Fraction(51667097, 10**12)
+    assert signed_floor > Fraction(47620758, 10**12)
+    assert same_row_margin > Fraction(476292, 10**12)
+    print("Only chronological suffixes 132 and 231 can reach |S| >= 14/5 on the structural interval.")
+    print("Incoming final-pinch bounds verified: t > 51667097/10^12, d < -47620758/10^12.")
+
+    for retention, margin_floor in ((REVISED_RETENTION, 174788), (EXTENDED_RETENTION, 80448)):
+        *_, margin = check_suffix_comparison(retention)
+        assert margin > Fraction(margin_floor, 10**12)
+        print(f"At C = {retention}, the opposite-row contradiction margin exceeds {margin_floor}/10^12.")
+
+    revised_strength = 1 - REVISED_RETENTION
+    certified_strength = 1 - EXTENDED_RETENTION
+    assert revised_strength == Fraction(2339, 12500)
+    assert certified_strength == Fraction(467799, 2500000)
+    assert revised_strength - SEVENTEEN_BEAT_STRENGTH == Fraction(13, 250000)
+    assert certified_strength - SEVENTEEN_BEAT_STRENGTH == Fraction(129, 2500000)
     print(f"{SEVENTEEN_BEAT_STRENGTH} < eta_sup <= {certified_strength}. "
-          "Bracket width < 82/10^6 by continuity of the strict witness.")
+          "Bracket width < 129/2500000 by continuity of the strict witness.")
 
 
 if __name__ == "__main__":
@@ -475,3 +587,4 @@ if __name__ == "__main__":
     check_certificate()
     check_refined_certificate()
     check_two_predecessor_certificate()
+    check_near_threshold_suffix()

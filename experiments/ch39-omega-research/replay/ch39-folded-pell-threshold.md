@@ -2,9 +2,13 @@
 
 In the all-depth Pell experiment, the sharp absolute score over all
 finite preparation words is $`14/5`$ for
-every supplied strength $`3743/20000\le\eta\le1`$. The empty word
+every supplied strength $`467799/2500000\le\eta\le1`$. The empty word
 attains it, every nonempty word lies strictly below it in absolute
 score, and every common pre-setting mixture satisfies $`|S|\le14/5`$.
+A mixture attains equality exactly when it assigns unit mass to the
+empty word. For $`46767/250000\le\eta\le3743/20000`$, every nonempty
+native word reaching $`|S|\ge14/5`$ ends in chronological retained rows
+`132` or `231`.
 Three repeats of one native address exceed $`14/5`$ exactly
 for $`0<\eta<\eta_3`$, where $`183913/10^6<\eta_3<183914/10^6`$.
 A fixed interleaved six-beat word exceeds $`14/5`$ exactly for
@@ -16,14 +20,16 @@ $`\eta_{\sup}`$ is the supremum of positive strengths at which some
 finite word exceeds $`14/5`$ in magnitude, then
 ~~~math
 \eta_3<\frac{37}{200}<\eta_6<\frac{46767}{250000}
-<\eta_{\sup}\le\frac{3743}{20000},
+<\eta_{\sup}\le\frac{467799}{2500000},
 \qquad
-\frac{3743}{20000}-\eta_{\sup}<\frac{82}{10^6}.
+\frac{467799}{2500000}-\eta_{\sup}<\frac{129}{2500000}.
 ~~~
-The sufficient strength improves $`377/2000`$ by $`27/20000`$.
+The sufficient strength improves the #3750 endpoint $`3743/20000`$
+by $`76/2500000`$.
 The exact value of $`\eta_{\sup}`$ remains open. The definition
 by supremum and the two bounds apply without a monotonicity assumption
 on reachable scores as functions of strength.
+[Experiments #3750](https://github.com/the-omega-institute/trureturing-experiments/pull/3750) ·
 [Experiments #3747](https://github.com/the-omega-institute/trureturing-experiments/pull/3747) ·
 [Book #8453](https://github.com/the-omega-institute/trureturing-books/issues/8453) ·
 [Chapter 39 Q2](https://github.com/the-omega-institute/trureturing-books/issues/10341)
@@ -399,6 +405,156 @@ the strict nonempty-word bound holds for all $`\eta\ge3743/20000`$.
 The empty word gives $`S=14/5`$, and the triangle inequality extends
 the ceiling to common pre-setting mixtures.
 
+## Forced three-row suffix near the threshold
+
+Take $`c_{\min}=16257/20000\le c\le C`$ with
+$`C=203233/250000`$ for the structural interval
+$`[46767/250000,3743/20000]`$. The argument also uses two smaller
+comparison retentions within this interval. Use the caps $`E,T,T_3`$,
+the comparison $`e_0,k_0`$, and $`\lambda,Q_0,M`$ from (3), evaluated
+with the current $`C`$. A word with $`|S|\ge14/5`$ has a matching cross,
+ends with row 1 or 2 and satisfies $`D\le0`$. The short-word and
+penultimate side-row comparisons above remain strict at each of the
+three retentions. Hence $`V>3/5`$, the penultimate row is 3 and there
+is an older beat before it.
+
+Set $`\zeta=ET_3,\ a_0=1+\zeta,\ L=\lambda/a_0`$ and
+$`v_{\rm lo}(V)=a_0V-\zeta>0`$. The last-pinch formula and $`|d|\le t`$
+give $`v\ge v_{\rm lo}(V)`$. Use the radial variables $`s,b_{\rm r},Z`$
+from the penultimate row-3 argument. The row-3 identity and the
+older beat's rescaled disk or ellipse give
+~~~math
+\begin{aligned}
+2s(1+s)&\ge g_3v_{\rm lo}(V)^2+Z^2,\\
+2Z(1+s+Z)&\ge
+\begin{cases}
+g_1W^2 & \text{older row 1 or 2},\\
+g_3(v_{\rm lo}(V)/C)^2 & \text{older row 3},
+\end{cases}
+\end{aligned}
+~~~
+where $`g_1=k_0^{-2}-1`$ and $`g_3=C^{-2}-1`$. In the older-beat
+constraints we used $`u\ge W`$ and $`v/c\ge v_{\rm lo}(V)/C`$.
+The last-pinch disk bound in (3) gives $`D\ge Q_0+Ls^2+M`$.
+
+Use the multipliers $`h=53/10000`$ and $`m=3/12500`$ for these two
+radial inequalities. After extracting their $`W,V`$ terms, the
+quadratic in $`s,Z`$ is
+~~~math
+H s^2-2m sZ+I_0 Z^2-2h s-2m Z,\qquad
+H=L-2h,\quad I_0=h-2m .
+~~~
+The replay verifies $`H>0`$ and $`\Delta=HI_0-m^2>0`$, so the
+unconstrained minimum is $`-R`$ with
+~~~math
+R=\frac{I_0h^2+2hm^2+Hm^2}{\Delta}.
+~~~
+Thus $`D\ge Q_0+\alpha_0W^2+\beta_0v_{\rm lo}(V)^2-R+M`$,
+with $`(\alpha_0,\beta_0)=(mg_1,hg_3)`$ for an older side row
+and $`(0,g_3(h+m/C^2))`$ for an older row 3. Completing the $`W,V`$
+squares gives weights $`A'=A_C+\alpha_0,\ B'=B_C+\beta_0a_0^2`$
+and centers $`W'=A_CW_C/A',\ V'=(B_CV_C+\beta_0a_0\zeta)/B'`$.
+The minimum is
+~~~math
+\mu=\rho_C+A_CW_C^2+B_CV_C^2+\beta_0\zeta^2-A'(W')^2-B'(V')^2-R .
+~~~
+For an older row 3, $`\mu>0`$ excludes that case. For an older side
+row the centers and positive edge margins force
+$`W>W_f=147/200`$ and $`V_f=33/50<V<V_c=67/100`$ whenever
+$`D\le0`$. Put $`v_f=v_{\rm lo}(V_f)`$. The replay checks
+~~~math
+\begin{aligned}
+\rho_C+Ls_c^2&>0,& g_3v_f^2&>2s_f(1+s_f),\\
+Z_c^2&>2s_c(1+s_c)-g_3v_f^2,&
+g_1(W_f/(1+s_c))^2&>2b_f(1+b_f),
+\end{aligned}
+~~~
+where $`s_f=1/10,\ s_c=53/500,\ Z_c=11/100,\ b_f=1/20`$.
+These imply $`s_f<s<s_c,\ Z<Z_c,\ b_{\rm r}>b_f`$. The second
+plus coordinate at the older pinch was
+$`y=q/(1+b_{\rm r})=v/[c(1+s+Z)]`$. The replay checks
+$`v_f/[C(1+s_c+Z_c)]>y_f=2/3`$, so $`y>y_f`$.
+
+Orient the older minus block toward its own retained row. For input
+$`(t_{\rm in},d_{\rm in})`$ the pinched block is
+$`J_{\rm o}=e+\ell_{\rm o}t_{\rm in}`$ and
+$`K_{\rm o}=ey+\ell_{\rm o}d_{\rm in}`$, where
+$`\ell_{\rm o}=(1-e^2)/(1+et_{\rm in})`$. By (1),
+$`J_{\rm o}^2+K_{\rm o}^2\ge e^2(1+y^2)`$. Also $`J_{\rm o}>0`$,
+so $`d_{\rm in}\ge-t_{\rm in}`$ gives
+~~~math
+J_{\rm o}K_{\rm o}\ge e^2y-e\ell_{\rm o}(1-y)t_{\rm in}
+-(\ell_{\rm o}t_{\rm in})^2
+>e_0^2y_f-E(1-y_f)T-T^2.
+~~~
+The older square divides the ratios by $`2/(1+b_{\rm r})`$. Its
+output trace ratio $`\tau`$ and signed coordinate $`\delta`$ exceed the
+strictly positive floors
+~~~math
+\tau_f=(1+b_f)e_0^2(1+y_f^2)/2,\qquad
+\delta_f=(1+b_f)(e_0^2y_f-E(1-y_f)T-T^2).
+~~~
+After the row-3 square, $`t=(1+s)(\tau^2+c^2\delta^2)/2`$ and the
+magnitude of the signed coordinate is $`|d|=(1+s)c\tau\delta`$.
+Define
+~~~math
+t_*=(1+s_f)(\tau_f^2+c_{\min}^2\delta_f^2)/2,\qquad
+d_*=(1+s_f)c_{\min}\tau_f\delta_f,\qquad
+\gamma=2e_0(1-E^2)/a_0 .
+~~~
+Then $`t>t_*`$ and $`|d|>d_*`$. If the last row repeats the older one,
+its orientation gives $`d>0`$. Using $`2e\ell\ge\gamma`$ in $`M`$ gives
+$`D\ge\mu+\gamma(t_*+V_fd_*)>476292/10^{12}`$ at the structural
+comparison $`C=203233/250000`$. The older and final rows must therefore
+be opposite, giving suffix `132` or `231`. In the state entering the
+last pinch, just after the row-3 square, the replay verifies
+~~~math
+t>51667097/10^{12},\qquad d<-47620758/10^{12}
+~~~
+in the orientation of the final retained row.
+
+A matching cross with mixed signs has
+$`|S|\le2`$. Opposite signs on its two $`x`$ terms cancel them.
+For equal $`x`$ signs, factor out their common sign. Reversing
+both $`a,b`$ terms gives $`|2x-a-b|\le\max(2x,a+b)\le2`$, and
+reversing one gives at most $`2x+|a-b|\le(1+z)+(1-z)=2`$ by the
+PSD blocks. Thus reaching $`14/5`$ in magnitude requires a signed Bell
+endpoint $`\Gamma^{\mathsf T}B\Gamma=\pm B`$ for $`B=F+D+A+N`$.
+
+## Revised uniform ceiling
+
+Now use $`C=10161/12500`$ for $`\eta\ge2339/12500`$ up to the
+landed ceiling. The preceding argument forces opposite orientations,
+so the incoming $`d=-(1+s)c\tau\delta`$. Complete the signed square
+~~~math
+t+Vd=\frac{1+s}{2}\big((c\delta-V\tau)^2+(1-V^2)\tau^2\big).
+~~~
+It follows that $`M\ge\gamma(1-V_c^2)(1+s_f)\tau_f^2/2`$.
+The exact squared-norm identity for the last-pinch disk average,
+with $`P=1/(1+et)`$, gives
+~~~math
+1-W^2-V^2 \ge
+P s^2+P(1-P)\big(u^2+(v-d/t)^2\big).
+~~~
+Here the second disk vector $`(0,d/t)`$ has norm at most one. The
+first term supplies the earlier radial contribution because $`P\ge1/a_0`$.
+In the second term $`P(1-P)\ge e_0t_*/a_0^2`$, while $`u>W_f`$ and
+$`v-d/t>v_f+d_*/T_3`$. Combining the distinct contributions gives
+~~~math
+D\ge
+\mu+\gamma(1-V_c^2)(1+s_f)\tau_f^2/2+
+\lambda\frac{e_0t_*}{a_0^2}\left(W_f^2+(v_f+d_*/T_3)^2\right).
+~~~
+The right side exceeds $`174788/10^{12}`$ at $`C=10161/12500`$.
+At the larger comparison retention $`C=2032201/2500000`$ all the
+same prerequisites hold, and the right side exceeds $`80448/10^{12}`$.
+Each test is uniform for $`c_{\min}\le c\le C`$. The latter comparison
+therefore extends the strict nonempty-word ceiling down to
+$`\eta=467799/2500000`$. The #3750 certificate covers all strengths
+from $`3743/20000`$ through $`1`$. The empty word attains $`S=14/5`$.
+By the triangle inequality any common pre-setting mixture with positive
+mass on nonempty words has $`|S|<14/5`$.
+
 ## The depth-three crossing
 
 Let $`H`$ be the gate with address
@@ -559,8 +715,22 @@ For this fixed word, each pinching map depends continuously on
 $`\eta`$ and each normalization divides by a positive trace.
 The strict excess therefore persists at some strengths above
 $`46767/250000`$. This gives the strict lower endpoint for
-$`\eta_{\sup}`$. The difference between the two rational endpoints
-is exactly $`82/10^6`$, so $`3743/20000-\eta_{\sup}<82/10^6`$.
+$`\eta_{\sup}`$. The rational endpoints differ by $`129/2500000`$,
+so $`467799/2500000-\eta_{\sup}<129/2500000`$.
+Continuity and the strict ceiling give at least one equality
+strength for the same witness in the open bracket.
+
+For excess strengths tending to $`\eta_{\sup}`$, pass to a subsequence
+with one forced suffix. The PSD
+payloads before the suffix range over a compact set. The strength
+and payload limits therefore give a limiting prefix at
+$`\eta_{\sup}`$ whose three-row continuation has arm sum at least
+$`14/5`$. To obtain equality, increase the strength of each word
+to its first crossing of $`14/5`$ in magnitude. These crossing
+strengths also tend to $`\eta_{\sup}`$ since each is approached by
+strict excesses of that word from below. This uses joint closure
+in strength and payload. Finite attainment at $`\eta_{\sup}`$ and
+the full numerically admissible prefix set remain open.
 
 ## Exact replay and scope
 
@@ -573,8 +743,9 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.p
 The first checks the finite gate, Pauli and terminal premises. The
 second checks both fixed-word polynomial identities and crossing
 signs, the six-beat score at $`37/200`$, the relaxed crossing tests,
-the rational margins of the history certificates, and the seventeen-beat
-native rows, endpoint and outward score interval.
+the rational margins of the history certificates, including all three
+suffix comparisons, and the seventeen-beat native rows, endpoint and
+outward score interval.
 The transport, positivity and preceding-pinch arguments above extend
 the bound to arbitrary finite words. Physical realization of the
 normalized square, an endogenous choice of pinching strength, and
