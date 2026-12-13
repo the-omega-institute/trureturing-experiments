@@ -117,4 +117,4 @@ Run the [standard-library replay](replay.py) with assertions enabled from this d
 
 It checks the directed margins and the spectra used to test which assumptions each inequality needs.
 
-The [pooled physical marginal trace bound](pooled-trace.md) uses the first Haar derivative to constrain the leading three directions on the extended latitude. Run the [pooled replay](pooled-trace.py) with python3 -IBS from this directory.
+The [pooled physical marginal trace bound](pooled-trace.md) uses the physical-slot principal-minor bound to constrain the leading three directions on the extended latitude. Run the [pooled replay](pooled-trace.py) with python3 -IBS from this directory.
