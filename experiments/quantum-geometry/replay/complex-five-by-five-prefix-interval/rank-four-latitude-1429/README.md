@@ -64,10 +64,26 @@ The resulting optimal rank-four scalar ceiling is \(C(y)=B(y)/(2+\gamma(y)h(y))\
 
 Since \(\gamma\) is increasing and \(0<\gamma<2\), the denominator \(D=2+\gamma h\) obeys \(D'\ge-5/54\). Then \(B'D-BD'\le2B'+(5/54)B<0\) throughout the closed band. The supremum is therefore \(C(147/500)\), with \(B=59047/240000\) and \(b=\sqrt{59047}/1200\) there. Squaring positive rational comparisons gives \(109746174300/10^{12}<C(147/500)<109746174301/10^{12}\).
 
+## Determinant slope
+
+At a rank-four direction \(w\), put \(E=e_4(P(w)^*P(w))>0\) and \(G=\|d(\det P)_w|_{w^\perp}\|_2^2\). The scalar coefficient \(v\mapsto P(v)_{55}\) has norm at most one by the original cap. Its squared transverse norm is \(G/E\), so \(G\le E\).
+
+Write \(B=B(y)\), \(\gamma=\gamma(y)\), \(\beta=5\gamma/216\) and \(D=2+\gamma(1/54+(5/108)(1429/500-y))\). The rank-four inequality implies
+\[
+D E+2\beta G E^{-1/4}+\eta e_4(P(v)^*P(v))\le B
+\]
+for every unit \(v\perp w\), since \(\sum_{j=1}^4 1/x_j\ge4E^{-1/4}\) and \(1/x_1\le E^{-1/4}\). This sharpens the arithmetic lower charge on \(G\) without choosing a new base or changing its singular frames.
+
+In the central band \(y\in[147/500,153/500]\), the fifth-square scalar parameter satisfies \(b(y)<21/100\). Thus \(\gamma(y)> 2-4(21/100)/(2(21/100)+3)=100/57\). These endpoints yield \(D>383/171\), \(2\beta>250/3078\) and \(B\le59047/240000\). If \(G\ge517/5000\), minimize the lower envelope
+\[
+\frac{383}{171}E+\frac{250}{3078}G E^{-1/4}\qquad (E\ge G).
+\]
+It increases in \(E\) on that range because its derivative is at least \(383/171-125/3078>0\). At \(E=G\) its value is at least \((383/171)(517/5000)+(250/3078)(517/5000)^{3/4}\), which is strictly greater than \(59047/240000\). The inequality gives \(G<517/5000\), including when only the derivative and scalar terms are retained. The perpendicular charge gives a separate improvement when a nonzero lower bound on the perpendicular fourth exterior power is available.
+
 ## Exact replay
 
 Run with Python and SymPy 1.14.0 from this directory.
 
-    python3 -IBS replay.py
+    python3 -IB replay.py
 
-The script checks the 25 fourth-minor derivatives and the determinant derivative by column multilinearity. It also recomputes the Haar weights, cube comparisons, latitude maximum and directed rational enclosure. [Central marginal exclusion](../marginal-cap-1429/wide-tail.md)
+The script checks the 25 fourth-minor derivatives and the determinant derivative by column multilinearity. It also recomputes the Haar weights, cube comparisons, latitude maximum, directed rational enclosure and uniform determinant slope bound. [Central marginal exclusion](../marginal-cap-1429/wide-tail.md)

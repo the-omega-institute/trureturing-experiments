@@ -113,8 +113,29 @@ def latitude():
             "fixed_gamma_uniform_ceiling": frozen_uniform, "values": endpoints}
 
 
+
+def determinant_slope():
+    gamma_lower = 2 - 4 * Q(21, 100) / (2 * Q(21, 100) + 3)
+    h_lower = Q(1, 54) + Q(5, 108) * (Q(1429, 500) - Q(153, 500))
+    diagonal_cost = 2 + gamma_lower * h_lower
+    slope_cost = 2 * 5 * gamma_lower / 216
+    budget_upper = Q(25, 24) * (Q(71, 125)**2 - Q(147, 500)**2)
+    assert gamma_lower == Q(100, 57)
+    assert diagonal_cost == Q(383, 171)
+    assert slope_cost == Q(250, 3078)
+    assert budget_upper == Q(59047, 240000)
+
+    slope_bound = Q(517, 5000)
+    assert slope_bound > Q(1, 2)**4
+    assert diagonal_cost - slope_cost / 2 > 0
+    assert slope_bound**3 > Q(9, 50)**4
+    assert diagonal_cost * slope_bound + slope_cost * Q(9, 50) > budget_upper
+    return slope_bound
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
-    print(json.dumps({"minors": minor_derivatives(), "latitude": latitude()},
+    print(json.dumps({"minors": minor_derivatives(), "latitude": latitude(),
+                      "squared_determinant_slope_strict_upper": determinant_slope()},
                      indent=2, sort_keys=True, default=str))
