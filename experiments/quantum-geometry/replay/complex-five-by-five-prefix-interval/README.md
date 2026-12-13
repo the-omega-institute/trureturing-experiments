@@ -150,6 +150,8 @@ $`12\le M_{\mathbb C}<14.31`$.
 
 ## Central comparisons at trial 14.29
 
+A [finite-radius phase comparison](marginal-cap-1429/README.md) jointly bounds both leading physical marginal traces. It rules out a further closed central box with two nearly saturated singular squares and with \(x_4,x_5\in[3/25,137/1000]\).
+
 The [exact central replay](central-gram-1429/README.md) gives a closed exclusion in the fourth and fifth squared singular values at a fixed trace. It also gives fourth-square ceilings on nearby boxes by retaining the first derivative of the fourth exterior power.
 
 The [low-eigenvalue localization](low-eigenline-1429/README.md) gives a strict rank-three gap for every trace at least \(1429/500-(1531/2500)y\) when \(149/500\le y\le71/125\). A projective bundle obstruction forces a crossing below that trace in the chart of the unique lowest coefficient eigenline.
