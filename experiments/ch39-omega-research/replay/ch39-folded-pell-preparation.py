@@ -63,21 +63,16 @@ def readout(vector, matrix):
     return sum(vector[i] * matrix[i][j] * vector[j] for i, j in product(INDICES, repeat=2))
 
 
-def main():
+def folded_controls():
+    """Construct the addressed gates and the four terminal slot recipes."""
     here = Path(__file__).resolve().parent
     quantum = here.parents[1] / "quantum-geometry" / "replay" / "folded-singlet-herald-transport.py"
     geometry = run_path(str(quantum))
-    cutoff = run_path(str(here / "ch39-rational-chsh-cutoff.py"))
     multiply, conjugate = geometry["quaternion_product"], geometry["conjugate"]
     addresses = [(Fraction(1, 2), *(Fraction(sign, 2) for sign in signs))
                  for signs in product((-1, 1), repeat=3)]
     gates = {(u, v): make_gate(u, v, multiply, conjugate) for u, v in product(addresses, repeat=2)}
     assert len(set(gates.values())) == 64
-    assert sum(all(abs(value) == 1 for row in gate for value in row)
-               for gate in gates.values()) == 32
-    group = closure(set(gates.values()))
-    assert len(group) == 576
-
     s0 = addresses[0]
     s1 = addresses[1]
     recipes = (
@@ -86,6 +81,17 @@ def main():
         (s0, s1, (1, -1, 1, -1)),
         (s1, s0, (1, -1, -1, 1)),
     )
+    return gates, recipes
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    cutoff = run_path(str(here / "ch39-rational-chsh-cutoff.py"))
+    gates, recipes = folded_controls()
+    assert sum(all(abs(value) == 1 for row in gate for value in row)
+               for gate in gates.values()) == 32
+    group = closure(set(gates.values()))
+    assert len(group) == 576
     readouts = tuple(pullback(gates[u, v], signs) for u, v, signs in recipes)
     z, x, kron = cutoff["Z"], cutoff["X"], cutoff["kron"]
     assert readouts == (kron(z, z), kron(z, x), kron(x, z), kron(x, x))
