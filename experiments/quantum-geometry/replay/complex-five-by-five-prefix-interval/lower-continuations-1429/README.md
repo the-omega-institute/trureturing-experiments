@@ -1,8 +1,8 @@
 # Chapter 39 exact lower-panel verifier
 
-The lower verifier covers thirteen closed slabs at trial `1429/100`. Their
-union is `[197/800, 997/4000]`. The R415 continuation starts at
-`31/125`, and the R417 continuation starts at `249/1000`. Each slab
+The lower verifiers cover nineteen closed slabs at trial `1429/100`. Their
+union is `[197/800, 507/2000]`. The R415 continuation starts at
+`31/125`, R417 at `249/1000`, and R418 at `997/4000`. Each slab
 covers every admissible marked trace surplus and fifth square on both
 signed branches.
 
@@ -21,6 +21,12 @@ signed branches.
 | R417 first | `[249/1000, 2491/10000]` | 815 | 22 |
 | R417 second | `[2491/10000, 623/2500]` | 1131 | 21 |
 | R417 third | `[623/2500, 997/4000]` | 1154 | 21 |
+| R418 first | `[997/4000, 1/4]` | 137 | 82 |
+| R418 second | `[1/4, 251/1000]` | 142 | 177 |
+| R418 third | `[251/1000, 63/250]` | 351 | 278 |
+| R418 fourth | `[63/250, 101/400]` | 208 | 190 |
+| R418 fifth | `[101/400, 253/1000]` | 368 | 247 |
+| R419 | `[253/1000, 507/2000]` | 358 | 364 |
 
 ## Hypotheses and coordinates
 
@@ -43,8 +49,8 @@ The inherited trace and Haar identities give `0 ≤ a ≤ A`, `0 ≤ y ≤ 4A`,
 `25 E F = (50/3)a² − (25/24)y² − (5/6)Δ ≤ B(y) − (5/6)Δ`,
 where `B(y) = (25/24)((4A)² − y²)`.
 
-Use the inherited Chern crossing at the squared mark `u = 65441/200000`.
-Delete one occurrence of `u` at its marked direction, including at a tie.
+Use the inherited Chern crossing at the prescribed squared mark `u`.
+Through R417 the mark is `65441/200000`. Delete one occurrence of `u` at its marked direction, including at a tie.
 The residual squares satisfy `1 ≥ r1 ≥ r2 ≥ r3 ≥ f ≥ 0` with sum `2+R`.
 Write `T = 3 − A − y + z` with `z ≥ 0`, and
 `R = 1 − A − y − u + z`. Packing gives the top-pair deficit cap
@@ -133,8 +139,8 @@ It clips the fixed-y signed roots at every slab endpoint and checks both
 incident covers at each join, including the R413–R415 join at `31/125`.
 It checks the clipped saturation diagonal on both slab ends and tests the erasure on either
 side. The full projected-box coverage includes every interior slice of
-that diagonal. The cutoff is `41/250`, with positive high-`f` packing
-reserve after the exact debit `1/100000`.
+that diagonal. The projected cutoff through R417 is `41/250`, with
+positive high-`f` packing reserve after the exact debit `1/100000`.
 
 ## Reproduction
 
@@ -146,6 +152,7 @@ set -o pipefail
 python3 -IBS verify.py | cmp - replay.json
 python3 -IBS verify.py --r415
 python3 -IBS verify.py --r417
+python3 -IBS verify-r418-r419.py
 ```
 
 The program uses exact fractions and directed integer square roots.
@@ -192,10 +199,45 @@ contribution is suppressed. The replay also verifies a separate direct
 phase bound that repairs one cell on the broader slab
 `[2491/10000, 997/4000]`. The three-slab proof uses the inherited seeds.
 
+## R418 and R419 continuation
+
+`verify-r418-r419.py` reads the exact schedules in `r418.json` and
+`r419.json`. It regenerates the R417 receipt and its final signed face
+from the existing verifier and files in this directory. It then rebuilds
+both signed trees for each of the six new slabs. It verifies the high-`f` packing guard, the closed `f=0` faces,
+the moving equality seam and the saturation diagonal. The first two R418
+slabs have projected cutoff `33/200`. The other four new slabs have cutoff
+`41/250`.
+
+At a fixed latitude each incident slab uses its own squared mark under
+the strict count reserves `1−A−A/u` and `1+A−A/u`. The pencil and least-spread
+slot stay fixed. The two marked directions can differ. The verifier sweeps
+each incident signed cover using its own seam `z_* = y+2u+A−1`, checking
+both face hashes at each join and the final closed face at `507/2000`.
+
+| Join latitude | Left mark | Right mark | Left seam | Right seam |
+| --- | --- | --- | --- | --- |
+| `997/4000` | `65441/200000` | `81/250` | `2283/50000` | `157/4000` |
+| `1/4` | `81/250` | `323/1000` | `1/25` | `19/500` |
+| `251/1000` | `323/1000` | `323/1000` | `39/1000` | `39/1000` |
+| `63/250` | `323/1000` | `129/400` | `1/25` | `39/1000` |
+| `101/400` | `129/400` | `129/400` | `79/2000` | `79/2000` |
+| `253/1000` | `129/400` | `161/500` | `1/25` | `39/1000` |
+
+The five R418 slabs use the largest certified R412 seed at or below the
+directed `1/50000` grid point, with the erasure-only fallback. R419 uses the
+maximum of that floor and `43938257/250000000` when the directed floor reaches
+`161/500`. The verifier recertifies the direct phase proof and checks
+the matched finer cell inside its accepted leaf with both floors.
+
+The six new ledgers have 2,902 terminal leaves. The minimum floored
+scalar reserve or affine side is `313249/10^12`, and the minimum floored
+signed squared excess is `2477/10^12`.
+
 ## Limits
 
-The exact arithmetic verification covers `[197/800, 997/4000]` under
+The exact arithmetic verification covers `[197/800, 507/2000]` under
 the stated analytic reductions. The predecessor chain supplies
-`[0, 197/800]`, yielding the joined lower exclusion `[0, 997/4000]`.
+`[0, 197/800]`, yielding the joined lower exclusion `[0, 507/2000]`.
 Frontier maximality and whole-latitude exclusion at trial `1429/100`
 remain open.
