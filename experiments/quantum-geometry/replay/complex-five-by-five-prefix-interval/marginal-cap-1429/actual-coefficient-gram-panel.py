@@ -96,6 +96,44 @@ def panel_receipt():
                 leaf_sha256=digest.hexdigest())
 
 
+def rectangle_lower(head, tail):
+    product = roots(head * tail)[1]
+    deficit = roots((1 - head) * (1 - tail))[0]
+    return 2 - 2 * max(0, product - deficit)
+
+
+def all_radius_charge(head, tails, masses, delta, minimum_slack):
+    """Certify the scalar charge at every k > 1 using v = 1/k."""
+    c = tails[-1]
+    # On [lo,hi], the trace costs increase with v. The first factor of E
+    # decreases and the second increases, so their directed endpoint product
+    # is a lower bound even on the last interval that ends at v=1.
+    d_h_upper, d_c_upper = roots(head)[1], roots(c)[1]
+    count, max_depth, min_slack = 0, 0, None
+    digest = sha256()
+    stack = [(Q(0), Q(1), 0)]
+    while stack:
+        lo, hi, depth = stack.pop()
+        lhs_upper = sum(n_j*(1+d_h_upper*hi)/(2*(1-j*hi**2))
+                        for j,n_j in zip(tails, masses, strict=True))
+        rho_upper = d_c_upper*hi
+        radical_difference = roots(1+rho_upper**2)[0]-rho_upper
+        assert radical_difference > 0 and lo < 1
+        rhs_lower = (3+radical_difference**2)*(2+delta*lo**2/(1-lo**2))
+        slack = rhs_lower-lhs_upper
+        if slack >= minimum_slack:
+            count += 1
+            max_depth = max(max_depth, depth)
+            min_slack = slack if min_slack is None else min(min_slack, slack)
+            digest.update((dumps((lo, hi, slack), default=str) + "\n").encode())
+            continue
+        assert depth < 24, (lo,hi,slack)
+        mid = (lo+hi)/2
+        stack.extend(((mid,hi,depth+1), (lo,mid,depth+1)))
+
+    return count, max_depth, min_slack, digest.hexdigest()
+
+
 def witness_receipt():
     y, z = Y_MIN, Q(".060")
     h = HEAD[0]
@@ -110,40 +148,17 @@ def witness_receipt():
     n = tuple(map(Q, (".435", "2.95", "3.52")))
     m = Q(".497")
     for j, n_j in zip((a,b,c), n, strict=True):
-        assert n_j < 4-4*max(0, roots(h*j)[1]-roots((1-h)*(1-j))[0])
+        assert n_j < 2 * rectangle_lower(h, j)
 
     # An upper enclosure of M_* uses the lower #3707 rectangle V_3.
-    v3_lower = 4-4*max(0, roots(h*a)[1]-roots((1-h)*(1-a))[0])
+    v3_lower = 2 * rectangle_lower(h, a)
     m_star_upper = max(0, TAU - 3 - 2*delta - u - (14-2*roots(Q(5))[1]) - v3_lower)
     assert m >= m_star_upper
     assert m <= 4-u
 
-    # Check the scalar #3707 charge for every k>1 using v=1/k.
-    # On [lo,hi], the trace costs increase with v. The first factor of E
-    # decreases and the second increases, so their directed endpoint product
-    # is a lower bound even on the last interval that ends at v=1.
-    d_h_upper, d_c_upper = roots(h)[1], roots(c)[1]
-    count, max_depth, min_slack = 0, 0, None
-    digest = sha256()
-    stack = [(Q(0), Q(1), 0)]
-    while stack:
-        lo, hi, depth = stack.pop()
-        lhs_upper = sum(n_j*(1+d_h_upper*hi)/(2*(1-j*hi**2))
-                        for j,n_j in zip((a,b,c), n, strict=True))
-        rho_upper = d_c_upper*hi
-        radical_difference = roots(1+rho_upper**2)[0]-rho_upper
-        assert radical_difference > 0
-        rhs_lower = (3+radical_difference**2)*(2+delta*lo**2/(1-lo**2))
-        slack = rhs_lower-lhs_upper
-        if slack >= Q(".001"):
-            count += 1
-            max_depth = max(max_depth, depth)
-            min_slack = slack if min_slack is None else min(min_slack, slack)
-            digest.update((dumps((lo, hi, slack), default=str) + "\n").encode())
-            continue
-        assert depth < 24, (lo,hi,slack)
-        mid = (lo+hi)/2
-        stack.extend(((mid,hi,depth+1), (lo,mid,depth+1)))
+    count, max_depth, min_slack, leaf_sha256 = all_radius_charge(
+        h, (a, b, c), n, delta, Q(".001")
+    )
 
     # Check the leading-two scalar lower bound with the same witness latitude.
     leading_pooled = 4 + sum(n)
@@ -188,7 +203,7 @@ def witness_receipt():
                 leading_trace=leading_pooled, leading_floor=leading_floor,
                 all_radius_cells=count, all_radius_max_depth=max_depth,
                 all_radius_slack_floor=Q((min_slack*10**6).__floor__(), 10**6),
-                all_radius_leaf_sha256=digest.hexdigest(),
+                all_radius_leaf_sha256=leaf_sha256,
                 old_r449_lhs_upper=Q((old_lhs_upper*10**6).__ceil__(),10**6),
                 budget=BUDGET, new_r449_gap_floor=Q((new_gap*10**6).__floor__(),10**6),
                 new_r449_witness_k=K, new_r449_witness_r=r, new_r449_witness_theta=theta)

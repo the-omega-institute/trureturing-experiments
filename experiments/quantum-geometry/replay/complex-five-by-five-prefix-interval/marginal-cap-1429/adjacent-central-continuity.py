@@ -88,8 +88,7 @@ def directional_credit(r, slopes, delta_upper, third_lower, fourth, fifth, null_
     return tail_base + gain, theta
 
 
-def bisect(cell):
-    weights = (3, 1, 2)
+def bisect(cell, *, weights=(3, 1, 2)):
     axis = max(range(3), key=lambda i: (cell[i][1] - cell[i][0]) * weights[i])
     lo, hi = cell[axis]
     mid = (lo + hi) / 2
