@@ -52,6 +52,10 @@ If the preceding row was the entry side, its output obeys \(\xi_0=JK/V\ge e_0(e_
 
 The bound applies to every threshold-reaching history in this retention window and both suffixes. It covers finite histories and limits with positive coordinates. For a positive finite-depth or joint limiting trajectory with the inherited suffix and signed bounds, the same non-strict projection caps hold by continuity. The positive gaps in the comparisons also exclude any limiting threshold score with final slope outside the displayed open interval.
 
+Four positive reachable period-26 witnesses satisfy these strict bounds
+with their respective opposite-side and same-side predecessors.
+[Period-26 inlet comparisons](ch39-folded-pell-period26.md#strict-finite-and-inlet-comparisons)
+
 ## A finite word tightens the lower endpoint
 
 The chronological row word
