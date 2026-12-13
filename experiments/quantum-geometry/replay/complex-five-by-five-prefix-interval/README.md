@@ -147,3 +147,7 @@ $`12\le M_{\mathbb C}<14.32`$.
 Six closed bands of one fixed least-spread pencil give the stronger bound
 $`12\le M_{\mathbb C}<14.31`$.
 [Proof and exact replay](full-spread-1431/README.md)
+
+## Central comparisons at trial 14.29
+
+The [exact central replay](central-gram-1429/README.md) gives a closed exclusion in the fourth and fifth squared singular values at a fixed trace. It also gives fourth-square ceilings on nearby boxes by retaining the first derivative of the fourth exterior power.
