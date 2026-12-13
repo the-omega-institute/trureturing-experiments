@@ -45,6 +45,8 @@ violates positivity. The manuscript's two-purification protocol supplies
 coherent environment labels, a success filter, and an environment projection.
 [Independent unknown-copy obstruction](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418792156) · [Real-purification protocol](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7418858492)
 
+The [mixed spectator experiment](ch39-mixed-spectator-pinching.md) realizes two distinct strengths on the retained four-level register with the same mixed spectator.
+
 ## Q2
 
 The supplied cutoff `C=13` gives squared optimum `196/25` at `(3,4,5)`,
@@ -56,4 +58,4 @@ their primitive hypotenuses. The two case values follow from standard quantum
 mechanics with the same supplied settings.
 [Frozen theorem](https://github.com/the-omega-institute/trureturing-requests/issues/1800#issuecomment-7517984978) · [Manuscript scope](https://github.com/the-omega-institute/trureturing-books/issues/8450#issuecomment-7531748323)
 
-The [mixed spectator experiment](ch39-mixed-spectator-pinching.md) realizes two distinct strengths on the retained four-level register with the same mixed spectator.
+The [curvature length-scale pair](ch39-curvature-length-scale.md) compares common dimensionless readings with distinct dimensional curvature under a supplied metric and source.
