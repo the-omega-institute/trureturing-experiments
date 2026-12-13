@@ -20,7 +20,7 @@ For each message with positive mass \(p_h(\ell)=\sum_c K_h(\ell,c)\), use the po
 g(h)=\sum_{\ell:p_h(\ell)>0} p_h(\ell)\max_c\pi_{h,\ell}(c)
     =\sum_\ell\max_c K_h(\ell,c).
 \]
-The maximization chooses a single pair for each message. Use the scheduled-attempt record of #3762. Set \(M=1\) when the prepared axes equal \(T\), let \(A\) indicate acceptance, and set \(C=1\) only for a matched accepted trial returning both prepared signs. An accepted erasure contributes to \(A\) and counts as a miss for \(C\). [Experiments #3762, pinned contrast](https://github.com/the-omega-institute/trureturing-experiments/blob/c267dcbf171d3d1bb1d9adacbee44da895b12504/experiments/ch39-omega-research/replay/ch39-pell-retention-sequential-test.md)
+The maximization chooses a single pair for each message. Use the scheduled-attempt record of #3762. Set \(M=1\) when the prepared axes equal \(T\), let \(A\) indicate acceptance, and set \(C=1\) only for a matched accepted trial returning both prepared signs. An accepted erasure contributes to \(A\) and counts as a miss for \(C\). [Experiments #3762, pinned contrast](https://github.com/the-omega-institute/trureturing-experiments/blob/6598da7c2cf6917c68eaa352294bd4ddc01106ab/experiments/ch39-omega-research/replay/ch39-pell-retention-sequential-test.md)
 
 ## Bound and attainment
 
