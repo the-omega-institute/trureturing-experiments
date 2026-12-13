@@ -195,3 +195,5 @@ Run from this directory with Python 3 and assertions enabled.
     python3 -IBS least-spread-double-zero-averaging.py
 
 The first replay enumerates linear cofactors, checks the Haar factors and verifies the rational margins for the pointwise estimate. The second checks the directed comparisons for the stronger averaged estimate. The complex cap, Gram and Haar reductions are proved above. [Earlier double-zero bound](saturated-double-zero.md)
+
+The same hypotheses give wider symmetric and asymmetric boxes when the finite dilation retains the head-block contribution. [Wider double-zero exclusions](least-spread-double-zero-split.md)
