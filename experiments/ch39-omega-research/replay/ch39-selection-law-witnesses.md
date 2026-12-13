@@ -55,3 +55,5 @@ specifying the physically available Bell directions or imposing a bound on
 their primitive hypotenuses. The two case values follow from standard quantum
 mechanics with the same supplied settings.
 [Frozen theorem](https://github.com/the-omega-institute/trureturing-requests/issues/1800#issuecomment-7517984978) · [Manuscript scope](https://github.com/the-omega-institute/trureturing-books/issues/8450#issuecomment-7531748323)
+
+The [curvature length-scale pair](ch39-curvature-length-scale.md) compares common dimensionless readings with distinct dimensional curvature under a supplied metric and source.
