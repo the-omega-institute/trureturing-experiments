@@ -1,10 +1,11 @@
-"""Exact R463 commutant and CHSH certificate on three spin-half cells."""
+"""Exact commutant and CHSH certificates on three and five spin-half cells."""
 
 import argparse
 from fractions import Fraction as Q
 from functools import reduce
 from itertools import permutations, product
 import json
+from math import comb
 from operator import add
 from pathlib import Path
 from runpy import run_path
@@ -18,10 +19,11 @@ CHSH_SIGNS = (1, 1, 1, -1)
 
 
 def combine(*terms):
+    first = terms[0][1]
     return tuple(
         tuple(reduce(add, (matrix[i][j].scale(weight) for weight, matrix in terms))
-              for j in SLOTS)
-        for i in SLOTS
+              for j in range(len(first[0])))
+        for i in range(len(first))
     )
 
 
@@ -97,6 +99,150 @@ def accepted_source(pauli, herald, bell):
         output = multiply(multiply(error, singlet), adjoint(error))
         terms.append((joint[a][b], tensor(output, spectator)))
     return combine(*terms), weights, tuple(born), score
+
+
+def certify_five_spin(pauli, accepted, mass, source_rows, alice_axes, bob_axes):
+    """Replay the shared spin-3/2 encoding in computational weight blocks."""
+    gaussian, zero, one, imaginary = (pauli[key] for key in ("Gaussian", "ZERO", "ONE", "I"))
+    multiply, adjoint = (pauli[key] for key in ("multiply", "adjoint"))
+    identity2 = pauli["IDENTITY"]
+    identity4 = tensor(identity2, identity2)
+    alice_pauli = tuple(tensor(p, identity2) for p in pauli["PAULI"])
+    bob_pauli = tuple(tensor(identity2, p) for p in pauli["PAULI"])
+
+    def comm(left, right):
+        return combine((1, multiply(left, right)), (-1, multiply(right, left)))
+
+    def trace(matrix):
+        value = sum((row[i] for i, row in enumerate(matrix)), zero)
+        assert value.im == 0
+        return value.re
+
+    # Bit masks are ordered by site, with site one the most significant bit.
+    sites = (16, 8, 4, 2, 1)
+    weights = tuple(tuple(mask for mask in range(32) if mask.bit_count() == w)
+                    for w in range(6))
+    raw = ((1, 1, -1, -1, 0), (1, -1, 1, -1, 0),
+           (1, -1, -1, 1, 0), (1, 1, 1, 1, -4))
+    scales = (gaussian(Q(1, 2)),) * 3 + (gaussian(Q(1, 10), Q(1, 5)),)
+    # V_k = J_-^k V_0 / k!. A row sums the highest-weight coefficients
+    # at the occupied sites. We include zero columns at the two end weights.
+    vectors = tuple(tuple(
+        tuple(scale.scale(sum(c for site, c in zip(sites, column) if mask & site))
+              for scale, column in zip(scales, raw)) for mask in masks)
+        for masks in weights)
+    norms = (0, *(comb(3, k) for k in range(4)), 0)
+    lowering = tuple(tuple(tuple(one if (a & b) == b else zero for b in source)
+                           for a in target) for source, target in zip(weights, weights[1:]))
+    assert all(multiply(adjoint(v), v) == combine((d, identity4))
+               for v, d in zip(vectors, norms))
+    for w, step in enumerate(lowering):
+        assert multiply(step, vectors[w]) == combine((w, vectors[w + 1]))
+        assert multiply(adjoint(step), vectors[w + 1]) == combine((4 - w, vectors[w]))
+
+    # Trace out the root source's spectator. Keep the unnormalized flag mass.
+    logical_source = tuple(tuple(sum((accepted[2 * i + s][2 * j + s] for s in range(2)), zero)
+                                 for j in range(4)) for i in range(4))
+    werner = combine((Q(1, 4), identity4),
+                     *((Q(-3, 16), multiply(a, b)) for a, b in zip(alice_pauli, bob_pauli)))
+    assert trace(logical_source) == mass and logical_source == combine((mass, werner))
+    logical_settings = tuple(combine(*zip(axis, axes)) for menu, axes in
+                             ((alice_axes, alice_pauli), (bob_axes, bob_pauli)) for axis in menu)
+    defect_a = tuple(tuple((imaginary * entry).scale(2) for entry in row) for row in alice_pauli[2])
+    defect_b = tuple(tuple((imaginary * entry).scale(Q(-48, 25)) for entry in row)
+                     for row in bob_pauli[2])
+
+    projectors, readouts, accepted_blocks, input_blocks = [], [], [], []
+    born = [[Q(0)] * len(OUTCOMES) for _ in SETTINGS]
+    essential_support = [set() for _ in logical_settings]
+    for w, (masks, v, d) in enumerate(zip(weights, vectors, norms)):
+        identity = tuple(tuple(one if a == b else zero for b in masks) for a in masks)
+        null = combine((0, identity))
+
+        def lift(matrix):
+            if d == 0:
+                return null
+            return combine((Q(1, d), multiply(multiply(v, matrix), adjoint(v))))
+
+        code = lift(identity4)
+        remainder = combine((1, identity), (-1, code))
+        projectors.append(code)
+        assert adjoint(code) == code and multiply(code, code) == code
+        assert trace(code) == (4 if d else 0)
+        signed = tuple(combine((1, lift(obs)), (1, remainder)) for obs in logical_settings)
+        readouts.append(signed)
+        assert all(adjoint(obs) == obs and multiply(obs, obs) == identity
+                   and comm(obs, code) == null for obs in signed)
+        assert all(comm(a, b) == null for a, b in product(signed[:2], signed[2:]))
+        assert comm(*signed[:2]) == lift(defect_a)
+        assert comm(*signed[2:]) == lift(defect_b)
+        if w == 1:
+            for support, obs in zip(essential_support, signed):
+                support.update(site for site in sites if any(
+                    (a ^ b) & site and obs[i][j] != zero
+                    for i, a in enumerate(masks) for j, b in enumerate(masks)))
+
+        # The channel appends the maximally mixed spin carrier (one part per weight).
+        encoded = combine((Q(1, 4), lift(logical_source)))
+        accepted_blocks.append(encoded)
+        assert multiply(multiply(code, encoded), code) == encoded
+        assert all(trace(multiply(encoded, obs)) == 0 for obs in signed)
+        # The symmetric weight line implements the rejected branch of a sector herald.
+        symmetric = tuple(tuple(one.scale(Q(1, len(masks))) for _ in masks) for _ in masks)
+        assert multiply(code, symmetric) == null
+        incoming = combine((1, encoded), ((1 - mass) / 6, symmetric))
+        input_blocks.append(incoming)
+        assert multiply(multiply(code, incoming), code) == encoded
+        assert multiply(multiply(remainder, incoming), remainder) == combine(((1 - mass) / 6, symmetric))
+
+        for row, (x, y) in zip(born, SETTINGS):
+            effects = []
+            for index, (a, b) in enumerate(OUTCOMES):
+                ea = combine((Q(1, 2), identity), (Q(a, 2), signed[x]))
+                eb = combine((Q(1, 2), identity), (Q(b, 2), signed[2 + y]))
+                joint = multiply(ea, eb)
+                effects.append(joint)
+                assert adjoint(joint) == joint and multiply(joint, joint) == joint
+                accepted_joint = multiply(code, joint)
+                assert accepted_joint == multiply(multiply(code, ea), multiply(code, eb))
+                assert trace(accepted_joint) == bool(d)
+                assert joint == combine((1, accepted_joint), (int(a == b == 1), remainder))
+                row[index] += trace(multiply(encoded, joint))
+            assert combine(*((1, effect) for effect in effects)) == identity
+
+    # Weight blocks commute with collective Z. These are the full J_- block
+    # equations, including the edges to the weights outside the code. Taking
+    # adjoints proves the J_+ equations because the operators are Hermitian.
+    for blocks in (projectors, accepted_blocks, input_blocks, *zip(*readouts)):
+        assert all(adjoint(block) == block for block in blocks)
+        assert all(multiply(step, left) == multiply(right, step)
+                   for step, left, right in zip(lowering, blocks, blocks[1:]))
+    assert all(support == set(sites) for support in essential_support)
+    assert sum(map(trace, projectors)) == 16
+    assert sum(map(trace, accepted_blocks)) == mass and sum(map(trace, input_blocks)) == 1
+    assert tuple(map(tuple, born)) == source_rows
+    correlators = [sum(a * b * probability for (a, b), probability in zip(OUTCOMES, row)) / mass
+                   for row in born]
+    score = sum(sign * value for sign, value in zip(CHSH_SIGNS, correlators))
+    assert score == Q(21, 10)
+    return {
+        "physical_dimension": 32,
+        "spin": "3/2",
+        "code_rank": 16,
+        "ladder_norm_squares": list(norms[1:-1]),
+        "collective_generator_commutators": "zero",
+        "cross_setting_commutators": "zero",
+        "intra_wing_commutators": ["2i L(Z tensor I)", "-48i/25 L(I tensor Z)"],
+        "sites_used_by_each_setting": list(range(1, 6)),
+        "off_code_signed_settings": "+I",
+        "full_joint_effect_ranks": [20, 4, 4, 4],
+        "p_H": str(mass),
+        "p_reject": str(1 - mass),
+        "joint_born_rows": [list(map(str, row)) for row in born],
+        "conditional_born_rows": [[str(p / mass) for p in row] for row in born],
+        "conditional_chsh": str(score),
+        "weighted_chsh": str(mass * score),
+    }
 
 
 def certify(pauli, pinching, herald, canonical_bell):
@@ -352,6 +498,8 @@ def certify(pauli, pinching, herald, canonical_bell):
             "same_accepted_state_and_born_rows": True,
             "conditional_chsh": str(canonical_score),
         },
+        "five_spin_shared": certify_five_spin(
+            pauli, accepted, p_herald, source_rows, alice_axes, bob_axes),
     }
 
 
