@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from hashlib import sha256
-from itertools import zip_longest
+from itertools import product, zip_longest
 from math import comb, gcd
 from pathlib import Path
 from runpy import run_path
@@ -12,11 +12,14 @@ CEILING = Fraction(14, 5)
 RELAXED_RETENTION = Fraction(40499, 50000)
 HISTORY_RETENTION = Fraction(8107, 10000)
 REFINED_RETENTION = Fraction(1623, 2000)
+TWO_PREDECESSOR_RETENTION = Fraction(16257, 20000)
 ROOT_LOWER = Fraction(183913, 10**6)
 ROOT_UPPER = Fraction(183914, 10**6)
 WITNESS_STRENGTH = Fraction(37, 200)
 SIX_BEAT_LOWER = Fraction(185294383139, 10**12)
 SIX_BEAT_UPPER = Fraction(185294383140, 10**12)
+SEVENTEEN_BEAT_STRENGTH = Fraction(46767, 250000)
+INTERVAL_SCALE = 10**30
 ALPHA = Fraction(5, 7)
 MULTIPLIER = Fraction(29, 500)
 # Ascending coefficients of the primitive part after removing the factor eta.
@@ -56,12 +59,12 @@ def six_beat_polynomials(retained_rows):
     add, scale, mul = add_polynomials, scale_polynomial, multiply_polynomials
     for row in retained_rows:
         k = mul(k, (1, 1))
-        if row == 0:
+        if row == 1:
             a = mul(a, (1, 1))
-        elif row == 1:
+        elif row == 2:
             b = mul(b, (1, 1))
         else:
-            assert row == 2
+            assert row == 3
             x, z = mul(x, (1, 1)), mul(z, (1, 1))
         x_squared = mul(x, x)
         k, x, a, b, z = (
@@ -74,7 +77,7 @@ def six_beat_polynomials(retained_rows):
     return k, add(scale(2, x), a, b)
 
 
-def check_six_beat_crossing(word, initial, bell, parities, folded, pinching):
+def native_rows_and_endpoint(word, parities, folded, pinching):
     frame = folded["IDENTITY"]
     rotate = pinching["rotate"]
     w = ((0, -1), (1, 0))  # XZ on one bit.
@@ -88,12 +91,17 @@ def check_six_beat_crossing(word, initial, bell, parities, folded, pinching):
         frame = folded["compose"](gate, frame)
         transported = [rotate(axis, frame) for axis in row_axes]
         diagonal_rows = [
-            row for row, axis in enumerate(transported)
+            row for row, axis in enumerate(transported, 1)
             if all(i == j or axis[i][j] == 0 for i in range(4) for j in range(4))
         ]
         assert len(diagonal_rows) == 1
         retained_rows.append(diagonal_rows[0])
-    assert retained_rows == [1, 0, 1, 0, 2, 0] and frame == folded["IDENTITY"]
+    return tuple(retained_rows), frame
+
+
+def check_six_beat_crossing(word, initial, bell, parities, folded, pinching):
+    retained_rows, frame = native_rows_and_endpoint(word, parities, folded, pinching)
+    assert retained_rows == (2, 1, 2, 1, 3, 1) and frame == folded["IDENTITY"]
 
     k, numerator = six_beat_polynomials(retained_rows)
     degree = 2 ** (len(word) + 1) - 2
@@ -223,21 +231,80 @@ def check_witness():
     print(f"Six-beat witness at eta = {WITNESS_STRENGTH} verifies "
           f"{lower}/10^12 < S - 14/5 < {upper}/10^12.")
     check_six_beat_crossing(word, initial, bell, parities, folded, pinching)
+    check_seventeen_beat_witness(gates, bell, parities, folded, pinching)
+
+
+def weighted_square(state, retained_row, retention):
+    x, a, b, z = state
+    on, off = retention.denominator, retention.numerator
+    k = INTERVAL_SCALE * on
+    x *= on if retained_row == 3 else off
+    a *= on if retained_row == 1 else off
+    b *= on if retained_row == 2 else off
+    z *= on if retained_row == 3 else off
+    return (
+        k**2 + 2*x**2 + a**2 + b**2 + z**2,
+        2*x*(k + z),
+        2*(k*a + b*z),
+        2*(k*b + a*z),
+        2*(k*z + x**2 + a*b),
+    )
+
+
+def check_seventeen_beat_witness(gates, bell, parities, folded, pinching):
+    # Lexicographic J.5 order of (i, j, k) signs at scalar part 1/2.
+    addresses = tuple((Fraction(1, 2), *(Fraction(sign, 2) for sign in signs))
+                      for signs in product((-1, 1), repeat=3))
+    labels = (
+        (0, 1), (0, 0), (0, 0), (0, 0), (1, 0),
+        (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0),
+        (1, 1), (1, 1), (1, 3), (3, 1),
+    )
+    word = tuple(gates[addresses[left], addresses[right]] for left, right in labels)
+    rows, endpoint = native_rows_and_endpoint(word, parities, folded, pinching)
+    assert rows == (3,)*4 + (1,)*11 + (3, 2)
+    assert endpoint == ((-1, -1, 1, 1), (-1, -1, -1, -1),
+                        (1, -1, -1, 1), (1, -1, 1, -1))
+    assert pinching["rotate"](bell, endpoint) == tuple(
+        tuple(4 * value for value in row) for row in bell
+    )
+
+    # The finite Pauli check gives normalized seed coordinates (4, 3, 3, 5)/5.
+    lower = upper = tuple(INTERVAL_SCALE * value // 5 for value in (4, 3, 3, 5))
+    retention = 1 - SEVENTEEN_BEAT_STRENGTH
+    for row in rows:
+        low_scalar, *low = weighted_square(lower, row, retention)
+        high_scalar, *high = weighted_square(upper, row, retention)
+        assert 0 < low_scalar <= high_scalar
+        # The square polynomials increase on the nonnegative orthant.
+        # Divide by the opposite trace bound and round endpoints outward.
+        lower = tuple(INTERVAL_SCALE * value // high_scalar for value in low)
+        upper = tuple((INTERVAL_SCALE * value + low_scalar - 1) // low_scalar
+                      for value in high)
+
+    excess_low, excess_high = (
+        Fraction(2*x + a + b, INTERVAL_SCALE) - CEILING for x, a, b, _ in (lower, upper)
+    )
+    assert excess_low == Fraction(674946034950692230879133, INTERVAL_SCALE)
+    assert excess_high == Fraction(674946034950692298502273, INTERVAL_SCALE)
+    assert 0 < Fraction(674946, 10**12) < excess_low <= excess_high < Fraction(674947, 10**12)
+    print(f"Seventeen-beat native witness at eta = {SEVENTEEN_BEAT_STRENGTH} verifies "
+          "674946/10^12 < S - 14/5 < 674947/10^12.")
 
 
 def block_ratio(retention):
     return (1 - retention) / (1 + retention)
 
 
-def square_completion(retention):
+def square_completion(retention, multiplier=MULTIPLIER):
     e = block_ratio(retention)
     k = 1 - e
     j = 1 + e**2
-    weight_w = k**2 + MULTIPLIER
-    weight_v = j + MULTIPLIER
+    weight_w = k**2 + multiplier
+    weight_v = j + multiplier
     center_w = ALPHA * k / weight_w
     center_v = ALPHA / weight_v
-    residue = j - MULTIPLIER - weight_w * center_w**2 - weight_v * center_v**2
+    residue = j - multiplier - weight_w * center_w**2 - weight_v * center_v**2
     return residue, weight_w, weight_v, center_w, center_v
 
 
@@ -332,10 +399,79 @@ def check_refined_certificate():
     bracket_width = certified_strength - SIX_BEAT_LOWER
     assert bracket_width == Fraction(3205616861, 10**12)
     print("Refined certificate margins verified on all four edges and both minus-block ranges.")
-    print(f"Ceiling certified from eta = {certified_strength}. Bracket width < {bracket_width}.")
+    print(f"Refined baseline ceiling starts at eta = {certified_strength}. "
+          f"Width from the six-beat root < {bracket_width}.")
+
+
+def check_two_predecessor_certificate():
+    retention = TWO_PREDECESSOR_RETENTION
+    e0 = block_ratio(retention)
+    k0 = 1 - e0
+    e_max = Fraction(21, 200)
+    trace_cap = Fraction(2, 125)
+    row_3_cap = 2 * trace_cap**2
+    assert 0 < e0 < block_ratio(REFINED_RETENTION) < e_max
+    assert e_max**2 + Fraction(5, 2) * e_max * trace_cap + 2 * trace_cap**2 < trace_cap
+    assert row_3_cap < trace_cap
+
+    multiplier = Fraction(307, 5000)
+    rho, weight_w, weight_v, center_w, center_v = square_completion(retention, multiplier)
+    assert weight_w > 0 and weight_v > 0
+    seed_v = Fraction(3, 5)
+    assert center_v > seed_v and rho + weight_v * (seed_v - center_v)**2 > 0
+    assert 2 * retention < 1 + Fraction(4, 5)**2
+
+    # Penultimate row 1 or 2. Use its radial deficit and signed minus block.
+    w_floor, v_ceiling = Fraction(71, 100), Fraction(7, 10)
+    assert center_w > w_floor and center_v < v_ceiling
+    assert rho + weight_w * (w_floor - center_w)**2 > 0
+    assert rho + weight_v * (v_ceiling - center_v)**2 > 0
+    contraction_12 = 1 / k0**2 - 1
+    radial_floor = Fraction(57, 1000)
+    assert contraction_12 * w_floor**2 > 2 * radial_floor * (1 + radial_floor)
+    radial_margin = multiplier * radial_floor**2
+    minus_margin = e0**3 * (1 - e_max**2) * (1 - v_ceiling**2)
+    row_12_margin = rho + (radial_margin + minus_margin) / (1 + e_max * trace_cap)
+    assert row_12_margin > Fraction(1, 20000)
+
+    # Penultimate row 3. Add its tangent to Q, keeping the older radial deficit.
+    contraction_3 = 1 / retention**2 - 1
+    radial_ceiling = Fraction(21, 200)
+    tangent_at = Fraction(2, 3)
+    trace_factor = 1 + e_max * row_3_cap
+    h = multiplier / (trace_factor * (2 + 1 / radial_ceiling))
+    slope = 2 * h * contraction_3 * tangent_at * trace_factor
+    intercept = -h * (contraction_3 * (2 * tangent_at * e_max * row_3_cap + tangent_at**2)
+                      + radial_ceiling)
+    center_v_3 = center_v - slope / (2 * weight_v)
+    rho_3 = rho + weight_v * (center_v**2 - center_v_3**2) + intercept
+
+    w_floor, v_floor = Fraction(147, 200), Fraction(33, 50)
+    assert center_w > w_floor and center_v_3 > v_floor
+    assert rho_3 + weight_w * (w_floor - center_w)**2 > 0
+    assert rho_3 + weight_v * (v_floor - center_v_3)**2 > 0
+    assert rho + multiplier * radial_ceiling**2 / trace_factor > 0
+
+    entry_v_floor = trace_factor * v_floor - e_max * row_3_cap
+    older_radial_floor = Fraction(113, 2000)
+    older_radial_bound = 2 * older_radial_floor * (1 + radial_ceiling + older_radial_floor)
+    assert entry_v_floor > 0
+    assert contraction_12 * w_floor**2 > older_radial_bound
+    assert contraction_3 * (entry_v_floor / retention)**2 > older_radial_bound
+    assert rho_3 + h * older_radial_floor**2 > Fraction(2, 10**6)
+
+    certified_strength = 1 - retention
+    assert certified_strength == Fraction(3743, 20000)
+    assert SIX_BEAT_UPPER < SEVENTEEN_BEAT_STRENGTH < certified_strength < 1 - REFINED_RETENTION
+    assert certified_strength - SEVENTEEN_BEAT_STRENGTH == Fraction(82, 10**6)
+    print("Two-predecessor certificate margins verified for the trace cap, "
+          "short words, and all preceding-row cases.")
+    print(f"{SEVENTEEN_BEAT_STRENGTH} < eta_sup <= {certified_strength}. "
+          "Bracket width < 82/10^6 by continuity of the strict witness.")
 
 
 if __name__ == "__main__":
     check_witness()
     check_certificate()
     check_refined_certificate()
+    check_two_predecessor_certificate()
