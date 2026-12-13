@@ -903,3 +903,5 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [A dynamical scalar switch in flat FLRW](dynamical-switch-flrw.md) includes the switch in the matter equations and recomputes the fourth-order pointer and seventh-order expansion-rate response with exact rational coefficients.
 
 [Kinetic-energy labels and Ramsey coherence](stress-labelled-ramsey.md) checks when parity-even stress labels preserve the quantum phase information in a sign-controlled pointer.
+
+[Two retarded couplings with a common three-cell input](two-source-couplings.md) compares conserved-source laws at fixed scale and gives a finite-radius tidal calibration.
