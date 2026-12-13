@@ -1,0 +1,13 @@
+[package]
+name = "trureturing-gpu5040-history"
+version = "0.1.0-alpha.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+soft-canonicalize = "0.5.6"
+verus_builtin_macros = "=0.0.0-2026-11-22-0344"
