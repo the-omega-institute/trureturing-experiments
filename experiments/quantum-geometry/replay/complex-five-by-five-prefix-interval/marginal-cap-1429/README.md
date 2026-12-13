@@ -8,6 +8,7 @@ A finite-radius phase estimate bounds the leading rank-two traces of both physic
 Here \(z\) is the marked trace surplus defined below. The exact directed margin exceeds \(7/1000\). A second comparison on a smaller box uses only the phase and scalar Haar bounds. [Central proof and earlier exact checks](../low-eigenline-1429/README.md)
 
 The [Hermitian dilation replay](shared-phase.md) strengthens the comparison on the same closed box.
+The [wide-tail replay](wide-tail.md) excludes the same latitude, trace and tail box for every admissible second singular square.
 
 ## Hypotheses and notation
 
