@@ -2870,6 +2870,10 @@ python3 ch39-heldout-schur-threshold.py
 - [精确复算](replay/native-hopf-mixed-prime-factorization.py)
 - [陪集覆盖证书](replay/native-hopf-five-thirteen-cover.json.gz)
 
+## 两原胞原生重置的 Bell 界
+
+对所有代表元共用线性终点、并给定联合公平的第二相位，输入条件单态的对角关联至多为 \(10368/15625\)。固定设置给出 CHSH 绝对值上界 \(145152/78125<2\)。另一个相关 Pauli 模型在同样设置下给出 \(21/10\)。折叠几何的区域实现仍开放。[证明](replay/ch39-native-folded-bell-bound.md) · [精确复算](replay/ch39-native-folded-bell-bound.py)
+
 ## 多原胞的奇偶相位关联
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
