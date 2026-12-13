@@ -2881,3 +2881,7 @@ python3 ch39-heldout-schur-threshold.py
 ## 各向同性平面信道的有理标签数
 
 在固定概率的单量子位中点模拟器内，当 \(\eta\) 依次位于 \(0\)、\((0,1/4]\)、\((1/4,1/2)\)、\(1/2\) 时，有理分支分别最少需要一、二、三、四个标签。边界的任意三标签实现都强制采用等权正三方向。[证明](replay/ch39-rational-planar-labels.md) · [精确复算](replay/ch39-rational-planar-labels.py)
+
+## 平面 Choi 边界的有理标签判据
+
+固定 Pauli 坐标下，开放边界上的三个有理标签存在当且仅当对应的整数四次方程有本原方向解。\(x=33/41\) 有三个有理标签。\(x=4/13\) 和 \(x=6/13\) 各处局部可解，仍需要四个标签。[证明](replay/ch39-rational-planar-edge.md) · [精确复算](replay/ch39-rational-planar-edge.py)
