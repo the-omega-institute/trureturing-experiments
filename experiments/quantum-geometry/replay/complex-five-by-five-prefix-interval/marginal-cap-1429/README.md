@@ -7,6 +7,8 @@ A finite-radius phase estimate bounds the leading rank-two traces of both physic
 \]
 Here \(z\) is the marked trace surplus defined below. The exact directed margin exceeds \(7/1000\). A second comparison on a smaller box uses only the phase and scalar Haar bounds. [Central proof and earlier exact checks](../low-eigenline-1429/README.md)
 
+The [Hermitian dilation replay](shared-phase.md) strengthens the comparison on the same closed box.
+
 ## Hypotheses and notation
 
 Let a Hermitian PSD operator on complex \(\mathbb C^5\otimes\mathbb C^5\) have expectation at most one on every complex unit product. Assume its leading-five eigenvalue sum, with multiplicities, satisfies \(\tau\ge \tau_0=1429/100\). Keep one PSD top-five truncation and factor and pad it into a complex \((5,5,5)\) trilinear contraction. Fix a least-spread coefficient slot \(i\), including ties, before selecting any direction. The three single-slot marginals \(H_i,H_L,H_R\) have trace \(\tau\), mean \(m=\tau/5\), and centered squared Frobenius norms \(h_s=\|H_s-mI\|_F^2\). Set \(m_0=\tau_0/5,\ y^2=4h_i/5,\ \Delta=h_L+h_R-2h_i\). The fixed pencil satisfies \(\|P(v)\|_{\rm op}\le\|v\|_2\).
