@@ -127,3 +127,42 @@ Each quantity is quadratic in the strength, so agreement at three
 distinct values determines it identically. The interval and the optimum
 apply to the prescribed one-beat address. The bank enumeration above
 compares all the tested words at the fixed strength $`1/10`$.
+
+## Calibrating the fixed first beat with its existing parity readouts
+
+Use the same seed, retained address and terminal $`ZZ`$ and $`XX`$ effects as
+the first-beat response. Put $`Z_0=E_{ZZ}`$, $`X_0=E_{XX}`$, and
+$`d_\lambda=17+33\lambda^2`$ for $`\lambda=1-\eta`$.
+
+In the first Bell block $`(\Phi^-,\Psi^+)`$, $`ZZ`$ has signs $`(1,-1)`$
+and $`XX`$ has signs $`(-1,1)`$. The difference of the squared block
+diagonal entries is $`a^2-d^2=3(1+\lambda)^2/20`$; the off-diagonal
+entry contributes the same square to both diagonal entries. On the two
+remaining Bell states, both parities have signs $`(1,-1)`$ and the
+difference of the squared diagonal entries is $`3(1-\lambda)^2/20`$.
+Dividing the corresponding sums and differences by the purity gives
+
+~~~math
+Z_0=\frac{15(1+\lambda^2)}{d_\lambda},\qquad
+X_0=-\frac{30\lambda}{d_\lambda}.
+~~~
+
+The $`ZZ`$ expectation alone determines $`\lambda\in[0,1]`$:
+$`33Z_0-15=240/d_\lambda>0`$ and
+$`\lambda^2=(15-17Z_0)/(33Z_0-15)`$.
+With both contexts the recovery is rational,
+$`\eta=1+8X_0/(33Z_0-15)`$. The pair must obey
+
+~~~math
+64X_0^2=(15-17Z_0)(33Z_0-15),\quad
+3/5\le Z_0\le15/17,\quad X_0\le0.
+~~~
+
+These conditions also suffice for some strength in the model's allowed
+range. At $`\eta=1/10`$ the pair is $`(2715/4373,-2700/4373)`$.
+This determines the supplied strength from ideal expectations under the
+specified preparation and readout.
+
+The replay checks both parity numerators and the recovery identity at the
+same exact strengths as the first-beat score. The parity numerators are
+quadratic in the strength before normalization.

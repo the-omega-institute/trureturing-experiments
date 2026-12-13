@@ -49,10 +49,11 @@ def sheet_swap_gate(doubled_gate):
     )
 
 
-def verify_one_beat_response(initial, gate, bell, coherent):
+def verify_one_beat_response(initial, gate, bell, coherent, parities):
     # The doubled gate and unnormalized seed scale the pinched state by
     # 4 * trace(initial). Its square and CHSH numerator are quadratic in eta.
     trace_scale = (4 * trace(initial))**2
+    zz, _, _, xx = parities
     for eta in (Fraction(0), Fraction(1, 10), Fraction(24, 187), Fraction(1)):
         retention = 1 - eta
         squared = square_pinched(initial, gate, 1, retention)
@@ -63,6 +64,15 @@ def verify_one_beat_response(initial, gate, bell, coherent):
         assert square_trace == denominator / 50
         assert actual_score * square_trace == numerator / 50
         assert actual_score - coherent == eta * (24 - 187 * eta) / (5 * denominator)
+
+        zz_expectation = score(squared, zz)
+        xx_expectation = score(squared, xx)
+        assert zz_expectation * square_trace == 15 * (1 + retention**2) / 50
+        assert xx_expectation * square_trace == -30 * retention / 50
+        calibration_denominator = 33 * zz_expectation - 15
+        assert calibration_denominator > 0
+        assert eta == 1 + 8 * xx_expectation / calibration_denominator
+        assert 64 * xx_expectation**2 == (15 - 17 * zz_expectation) * calibration_denominator
 
 
 def verify_witness(initial, payloads, gate, gates, recipes):
@@ -163,7 +173,7 @@ def main():
     assert score(first, bell) == one_beat_max
     assert score(second, bell) == two_beat_max
 
-    verify_one_beat_response(initial, gate, bell, coherent)
+    verify_one_beat_response(initial, gate, bell, coherent, parities)
     audit = verify_witness(initial, (first, second), gate, gates, recipes)
     p_zz, p_zx, p_xz, p_xx = audit["terminal_plus_probabilities"]
     assert 2 * (p_zz + p_zx + p_xz - p_xx) - 2 == two_beat_max
