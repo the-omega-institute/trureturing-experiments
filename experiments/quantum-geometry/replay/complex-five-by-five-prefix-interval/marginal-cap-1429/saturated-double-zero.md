@@ -74,9 +74,56 @@ With (4) and \(x\ge607/1000\), this gives \(M\le(5/8)((71/125)^2-(147/500)^2)/(6
 
 The same global operator cap supplies the complex product tests and the coefficient phase perturbations. In any matching frame these tests allow complex left and right vectors, including phase-dependent optimizers. Independent left and right null rotations, simultaneous head rotations and transverse basis changes preserve \(M\). The exclusion includes the projected point of the [closed-tail scalar comparison](closed-tail-union.md) \((y,z,x)=(3/10,3/50,309/500)\) for arbitrary transverse masses and row deficits.
 
-The result covers \(x_1=x_2=1,\ x_4=x_5=0\) in the closed central band. Compactness gives a uniform neighborhood within the trial guards with unspecified width. A sequence of capped pencils and unit base directions with head squares tending to one and null squares tending to zero would have a convergent subsequence since the cap bounds all entries. The limit would retain the mass, least-spread and central trace guards and have the excluded spectrum. The estimate is confined to this face and its compactness neighborhood. In particular, it supplies no width reaching a positive-tail box.
+The saturated case covers \(x_1=x_2=1\), \(x_4=x_5=0\) throughout the closed central band. The finite-radius estimates below give an explicit neighborhood.
 
 The [central tail cover](closed-tail-union.md) gives the numerical guards. The [pooled projection](pooled-trace.md) supplies the Haar moment identity. The mixed second-exterior coefficient in (3) uses the full cap to bound the transverse null block.
+
+## An explicit closed neighborhood
+
+Keep the complex cap and all central latitude and trace guards in the saturated face argument. Suppose \(x_1,x_2\ge1-\varepsilon\) and \(x_4,x_5\le\varepsilon\), with \(\varepsilon=10^{-12}\). Write \(x=x_3\) and \(\delta=\sqrt{\varepsilon}\). Then \(x\in[607/1000-2\varepsilon,629/1000+2\varepsilon]\), a deliberately enlarged interval. Use the same \(J=\{1,2,3\}\), \(H=\{1,2\}\), and \(Z=\{4,5\}\), and let \(M\) be the transverse mass on \(Z\times Z\).
+
+For the head block, \(b_{ii}\le\varepsilon\) for \(i=1,2\). Averaging the full cap for the product vector with equal spatial weights at indices \(1,2\) gives
+\[
+ 4\ge \|c_{11}\|^2+\|c_{22}\|^2+
+        2\Re\langle c_{11},c_{22}\rangle+b_{12}+b_{21}.
+\]
+The first two terms are at least \(2-2\varepsilon\), and
+\(\Re\langle c_{11},c_{22}\rangle\ge1-2\varepsilon\) by Cauchy–Schwarz on the transverse parts. Thus the full transverse head block has mass at most \(8\varepsilon\). The head-to-third rectangle bound gives for each head
+\[
+ b_{i3}+b_{3i}\le 2(1-d_i\sqrt x+\sqrt{(1-x_i)(1-x)})
+ \le 2(1-\sqrt x+\delta+\varepsilon).
+\]
+As before both cross blocks have mass less than \(24/5\), since that bound uses only the \((2,3,4)\) transverse contraction. Therefore
+\[
+ M>\tau-83/5+4\sqrt x-4\delta-14\varepsilon>4/5.
+\]
+The last bound uses \(\sqrt{x}\ge779/1000\).
+
+For each transverse unit \(v\), set \(A=P(v)\) and let \(A_0\) be the same matrix with its head block zero. Set \(D_0=\operatorname{diag}(1,1,\sqrt x,0,0)\). At the fixed radius \(k=1+10^{-5}\), write \(h=k^2-1\). The one-head directional even cap gives
+\[
+ \sum_{j=3}^5\frac{k(k+d_i)}{2(k^2-x_j)}
+  (|A_{ij}|^2+|A_{ji}|^2)\le1+\frac{\varepsilon}{h},\qquad i=1,2.
+\]
+For this directional bound, the cap gives positivity of the two Hermitian dilations of \(D\pm\sqrt h\,\zeta A\). Write them as \(K\pm\sqrt h\,Q_\zeta\), where \(K\) has diagonal blocks \(kI\) and off-diagonal blocks \(-D\), and \(Q_\zeta\) has off-diagonal blocks \(\zeta A\) and its adjoint. Since \(K\) is positive definite, these inequalities give \(K-hQ_\zeta K^{-1}Q_\zeta\succeq0\) by squaring the contraction after conjugation by \(K^{-1/2}\). Evaluate it on \((e_i,e_i)/\sqrt2\) and average the four phases. The off-diagonal blocks of \(K^{-1}\) cancel, and its diagonal blocks have entries \(k/(k^2-x_j)\). Multiplying by \((k+d_i)/h\) gives the stated bound after dropping the nonnegative head terms.
+
+If \(x'_3=x\) and \(x'_4=x'_5=0\), then these weights are at least
+\[
+ \frac{1-\varepsilon/2}{1+h/(1-x_{\max})}\frac1{1-x'_j},
+ \quad x_{\max}=629/1000+2\varepsilon .
+\]
+Here \(k(k+d_i)/2\ge(1+d_i)/2\ge1-\varepsilon/2\), \(x_j\ge x'_j\), and \(1-x'_j\ge1-x_{\max}\). Summing the two head inequalities gives
+\[
+ b(v)+\frac{a(v)}{1-x}<2.001,
+\]
+in the saturated-face notation. The mixed coefficient \(K_0\) for \(D_0,A_0\) then satisfies \(K_0\ge2x e(v)-1/500\), where \(e(v)=\|A_{ZZ}\|_F^2\).
+
+The mixed coefficient for the actual \(D,A\) differs by at most \(880\delta+64\varepsilon\). Indeed the first exterior-square coefficient \(B(D,A)\) is the compression of \(D\otimes A+A\otimes D\) to the antisymmetric subspace. Both it and \(B(D_0,A_0)\) have Frobenius norm at most ten. Since \(\|D-D_0\|_F\le2\delta\), \(\|A-A_0\|_F\le\sqrt8\,\delta\) and all four matrices have Frobenius norm at most \(\sqrt5\), the difference between the mixed first coefficients has Frobenius norm at most \(22\delta\). Multiplying the squared-norm error by two yields \(880\delta\). The total squared norms of the matrices change by at most \(12\varepsilon\), so \(64\varepsilon\) bounds the other contribution to \(K\).
+
+Hence the actual mixed coefficient gives \(K(v)>2x e(v)-1/250\). The endpoint terms of the phase-averaged score are nonnegative at both \(w\) and \(v\), so
+\[
+ \mathbb E F > \frac{xM}{15}-\frac{2}{3750}.
+\]
+Combining with the central Haar ceiling yields \(M<27/100\), incompatible with its lower bound. The intervals are closed in the four singular squares.
 
 The [exact replay](saturated-double-zero.py) checks the minor weights, four-phase cancellation, and rational margins. Run with Python and assertions enabled.
 

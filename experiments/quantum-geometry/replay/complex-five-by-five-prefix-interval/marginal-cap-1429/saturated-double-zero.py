@@ -85,4 +85,26 @@ receipt = dumps({
     "margin_strict": margin,
 }, default=str, indent=2) + "\n"
 assert sha256(receipt.encode()).hexdigest() == "337dcf2b8cc5f99284fd19083a00fc94ef2f99df7135b6da76830c189f5eebd3"
-print("Exact saturated double-zero contradiction verified.")
+
+epsilon = Q(1, 10**12)
+delta = Q(1, 10**6)
+radius = 1 + Q(1, 10**5)
+radius_gap = radius**2 - 1
+nearby_x_min = x_min - 2 * epsilon
+nearby_x_max = x_max + 2 * epsilon
+weight_correction = (1 + radius_gap / (1 - nearby_x_max)) / (1 - epsilon / 2)
+assert 2 * (1 + epsilon / radius_gap) * weight_correction < Q(2001, 1000)
+
+assert delta**2 == epsilon
+assert Q(2237, 1000)**2 > 5 and Q(2829, 1000)**2 > 8
+assert 2 * Q(2237, 1000) * (2 + Q(2829, 1000)) < 22
+mixed_error = 880 * delta + 64 * epsilon + Q(1, 500)
+assert mixed_error < Q(1, 250)
+
+assert Q(779, 1000)**2 <= nearby_x_min
+nearby_lower = Q(1429, 100) - Q(83, 5) + 4 * Q(779, 1000) - 4 * delta - 14 * epsilon
+nearby_upper = 15 * (haar_ceiling + Q(2, 15) * Q(1, 250)) / nearby_x_min
+assert nearby_lower > Q(4, 5)
+assert nearby_upper < Q(27, 100)
+
+print("Exact double-zero face and neighborhood verified.")
