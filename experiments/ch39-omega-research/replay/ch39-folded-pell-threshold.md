@@ -2,21 +2,25 @@
 
 In the all-depth Pell experiment, the sharp absolute score over all
 finite preparation words is $`14/5`$ for
-every supplied strength $`377/2000\le\eta\le1`$, with equality at the
-empty word. Three repeats of one native address exceed $`14/5`$ exactly
+every supplied strength $`3743/20000\le\eta\le1`$. The empty word
+attains it, every nonempty word lies strictly below it in absolute
+score, and every common pre-setting mixture satisfies $`|S|\le14/5`$.
+Three repeats of one native address exceed $`14/5`$ exactly
 for $`0<\eta<\eta_3`$, where $`183913/10^6<\eta_3<183914/10^6`$.
 A fixed interleaved six-beat word exceeds $`14/5`$ exactly for
 $`0<\eta<\eta_6`$, where
-$`185294383139/10^{12}<\eta_6<185294383140/10^{12}`$. If
+$`185294383139/10^{12}<\eta_6<185294383140/10^{12}`$. A native
+seventeen-beat word at $`\eta=46767/250000`$ has
+$`674946/10^{12}<S-14/5<674947/10^{12}`$. If
 $`\eta_{\sup}`$ is the supremum of positive strengths at which some
 finite word exceeds $`14/5`$ in magnitude, then
 ~~~math
-\eta_3<\frac{37}{200}<\eta_6\le\eta_{\sup}\le\frac{377}{2000},
+\eta_3<\frac{37}{200}<\eta_6<\frac{46767}{250000}
+<\eta_{\sup}\le\frac{3743}{20000},
 \qquad
-\frac{377}{2000}-\eta_6<\frac{3205616861}{10^{12}}.
+\frac{3743}{20000}-\eta_{\sup}<\frac{82}{10^6}.
 ~~~
-The sufficient strength improves the earlier $`1893/10000`$ by
-$`1/1250`$.
+The sufficient strength improves $`377/2000`$ by $`27/20000`$.
 The exact value of $`\eta_{\sup}`$ remains open. The definition
 by supremum and the two bounds apply without a monotonicity assumption
 on reachable scores as functions of strength.
@@ -256,6 +260,145 @@ gives $`|S|<14/5`$ for every nonempty word at $`\eta\ge377/2000`$.
 The empty word gives equality, and common pre-setting mixtures
 satisfy $`|S|\le14/5`$ by linearity and the triangle inequality.
 
+## Uniform certificate using two preceding beats
+
+The preceding certificates cover $`c\le1623/2000`$. For
+$`1623/2000\le c\le C=16257/20000`$, set $`e_0=(1-C)/(1+C)`$,
+$`k_0=1-e_0`$, $`E=21/200`$, $`T=2/125`$ and $`T_3=2T^2`$.
+Throughout this interval $`e_0\le e<E`$ and $`k\le k_0`$.
+In a fixed orientation a row-3 pinch gives
+$`(U,V,J,K)=(u,cv,t,cd)`$, by scaling the $`a,b`$ coordinates
+and retaining $`x,z`$. In the orientation of any pinch, put
+$`r^2=U^2+V^2`$. The square sends the plus vector, trace ratio,
+and signed minus coordinate respectively to
+~~~math
+\frac{2(U,V)}{1+r^2},\qquad
+\frac{J^2+K^2}{1+r^2},\qquad
+\frac{2JK}{1+r^2}.
+~~~
+The minus coordinate changes sign if the next row uses the opposite
+orientation.
+
+Every prefix has $`t\le T`$, and one ending in row 3 has $`t\le T_3`$.
+The seed is $`(u,v,t,d)=(4/5,3/5,0,0)`$. If the next pinch is row 1
+or 2, then $`J\le e+t`$ and
+$`|K|\le eV+t`$ since $`K=eV+(1-e^2)d/(1+et)`$.
+For $`0\le V\le1`$ one has $`(1+V)/(1+V^2)\le5/4`$ since
+$`5V^2-4V+1>0`$. Dividing $`(e+t)^2+(eV+t)^2`$ by
+$`1+V^2\le1+r^2`$ bounds the new trace ratio by
+$`E^2+(5/2)ET+2T^2<T`$. At row 3 the new ratio is bounded by
+$`2T^2<T`$ since $`|d|\le t`$. This proves the caps by induction.
+
+At a matching last pinch put $`W=U/k_0`$ and keep $`D`$ as in the
+preceding section. The disk average gives $`W\le u`$,
+$`0\le V\le1`$ and $`1-W^2-V^2\ge(1-u^2-v^2)/(1+et)`$.
+Writing $`\ell=(1-e^2)/(1+et)`$, the full minus-block correction is
+~~~math
+M=J^2+K^2-e^2(1+V^2)
+ =2e\ell(t+Vd)+\ell^2(t^2+d^2)\ge0 .
+~~~
+Use the square completion (2) with $`\lambda=307/5000`$ and the
+comparison retention $`C`$ of this section. Write
+$`Q_0(W,V)=\rho_C+A_C(W-W_C)^2+B_C(V-V_C)^2`$.
+Since $`1+e^2\ge1+e_0^2`$, we have
+~~~math
+D\ge Q_0+\lambda(1-W^2-V^2)+M.
+\tag{3}
+~~~
+The replay checks the positive $`V=3/5`$ edge margin of $`Q_0`$
+and $`V_C>3/5`$, so $`V\le3/5`$ suffices for $`D>0`$.
+This covers the seed at depth one. At depth two with a penultimate
+row 3, that row preserves $`t=d=0`$ and gives
+$`v=2c(3/5)/(1+(4/5)^2+c^2(3/5)^2)<3/5`$ since
+$`2C<1+(4/5)^2`$. The final pinch has $`V=v`$, so the same
+edge covers this case.
+
+### Penultimate row 1 or 2
+
+Suppose $`D\le0`$. The positive edge margins and the centers of
+$`Q_0`$ force $`W>71/100`$ and $`V<7/10`$. Let $`r`$ be the
+penultimate pinched plus radius and $`s=(1-r^2)/(1+r^2)`$.
+The post-square coordinates are $`(u,v)=(1+s)(U_{\rm p},V_{\rm p})`$,
+where $`(U_{\rm p},V_{\rm p})`$ is the penultimate pinched plus
+vector, and $`1-u^2-v^2=s^2`$. Its rescaled disk
+$`(U_{\rm p}/k)^2+V_{\rm p}^2\le1`$ gives
+~~~math
+g_1 u^2\le 2s(1+s),\qquad g_1=k_0^{-2}-1.
+~~~
+The replay checks $`g_1(71/100)^2>2(57/1000)(1+57/1000)`$,
+so $`s>57/1000`$. For the penultimate minus coordinates
+$`J_{\rm p},K_{\rm p}`$ the square yields
+$`t=(J_{\rm p}^2+K_{\rm p}^2)/(1+r^2)`$ and
+$`d=\pm2J_{\rm p}K_{\rm p}/(1+r^2)`$. Completing the square in
+$`K_{\rm p}`$ gives
+~~~math
+t+Vd\ge\frac{(1-V^2)J_{\rm p}^2}{1+r^2}
+\ge\frac{(1-V^2)e^2}{2}.
+~~~
+Using this in $`M`$, and using the radial slack and trace cap in
+(3), gives
+~~~math
+D\ge\rho_C+
+\frac{\lambda(57/1000)^2+e_0^3(1-E^2)(1-(7/10)^2)}{1+ET}
+>\frac1{20000}.
+~~~
+This contradicts $`D\le0`$.
+
+### Penultimate row 3
+
+With depths one and two covered for this case, the penultimate
+pinch has an older beat. Let $`(p,q)`$ be its plus input and
+$`b_{\rm r}=\sqrt{1-p^2-q^2}`$ its input radial deficit in square
+root form. The row-3 pinch gives $`(p,cq)`$ of radius $`r`$,
+and the square sends it to $`(u,v)=(1+s)(p,cq)`$ for
+$`s=(1-r^2)/(1+r^2)`$. Writing $`Z=(1+s)b_{\rm r}`$ gives the
+two identities
+~~~math
+1-u^2-v^2=s^2,\qquad
+2s(1+s)=(c^{-2}-1)v^2+Z^2.
+~~~
+The second follows by multiplying
+$`1-r^2=(c^{-2}-1)(cq)^2+b_{\rm r}^2`$ by $`(1+s)^2`$.
+Now $`t\le T_3`$, so (3) gives $`D\ge Q_0+\lambda s^2/(1+ET_3)`$.
+The replay checks $`\rho_C+\lambda(21/200)^2/(1+ET_3)>0`$,
+forcing $`s<21/200`$ if $`D\le0`$.
+
+Set $`a_0=21/200`$, $`g_3=C^{-2}-1`$ and
+$`h=\lambda/((1+ET_3)(2+1/a_0))`$. The square $`(s-a_0)^2`$
+gives $`2s(1+s)\le a_0+(2+1/a_0)s^2`$. Since
+$`d\le t`$ and $`V\le1`$, the final pinch gives
+$`v\ge v_{\rm lo}(V)=(1+ET_3)V-ET_3`$. The square
+$`(v-2/3)^2`$ gives $`v^2\ge L_3(V)=2(2/3)v_{\rm lo}(V)-(2/3)^2`$.
+Together with the row-3 identity these imply
+~~~math
+D\ge Q_3(W,V)+hZ^2,\qquad Q_3=Q_0+h(g_3L_3(V)-a_0).
+~~~
+Completing the $`V`$ square in $`Q_3`$ gives minimum $`\rho_3`$.
+The replay checks that its centers lie above $`147/200`$ in $`W`$
+and $`33/50`$ in $`V`$ and that the corresponding edge margins
+are positive. Hence $`D\le0`$ forces $`W>147/200`$ and
+$`V>33/50`$.
+
+The older beat has its own pinched plus radius $`r_{\rm o}`$.
+Because its square produced $`(p,q)`$, we have
+$`b_{\rm r}=(1-r_{\rm o}^2)/(1+r_{\rm o}^2)`$. If the older row
+was 1 or 2, its rescaled disk gives
+$`g_1p^2\le2b_{\rm r}(1+b_{\rm r})`$. If the older row was 3,
+its ellipse gives $`g_3q^2\le2b_{\rm r}(1+b_{\rm r})`$.
+Multiplying either inequality by $`(1+s)^2`$ shows that
+$`2Z(1+s+Z)`$ is at least $`g_1u^2`$ or $`g_3(v/C)^2`$,
+respectively. Both lower bounds at $`u=147/200`$ and
+$`v=v_{\rm lo}(33/50)>0`$ exceed
+$`2(113/2000)(1+21/200+113/2000)`$. Thus $`Z>113/2000`$
+in either case. The replay checks
+$`D\ge\rho_3+h(113/2000)^2>2/10^6`$, again contradicting $`D\le0`$.
+
+This covers every matching nonempty word on the added interval.
+Nonmatching words have $`|S|\le2`$. With the preceding certificates
+the strict nonempty-word bound holds for all $`\eta\ge3743/20000`$.
+The empty word gives $`S=14/5`$, and the triangle inequality extends
+the ceiling to common pre-setting mixtures.
+
 ## The depth-three crossing
 
 Let $`H`$ be the gate with address
@@ -366,6 +509,59 @@ terminal score satisfies
 The trace denominator stays positive by the same argument as for
 $`H^3`$, since every addressed gate is invertible.
 
+## A seventeen-beat native witness
+
+Index the eight quaternion labels from 0 through 7 by the lexicographic
+order of the $`(i,j,k)`$ signs, with $`-1`$ before $`1`$ and scalar
+part $`1/2`$. In chronological order the address pairs are
+~~~text
+(0,1) (0,0) (0,0) (0,0) (1,0)
+(0,0) (0,0) (0,0) (0,0) (0,0) (0,0) (0,0) (0,0)
+(1,1) (1,1) (1,3) (3,1)
+~~~
+The replay composes the native matrices and checks the unique
+diagonal Pauli row at each prefix. The word retains row 3 four
+times, row 1 eleven times, then rows 3 and 2. Its final frame
+$`\Gamma`$ has doubled matrix
+~~~math
+2\Gamma=\begin{pmatrix}
+-1&-1& 1& 1\\
+-1&-1&-1&-1\\
+ 1&-1&-1& 1\\
+ 1&-1& 1&-1
+\end{pmatrix}.
+~~~
+Conjugation by $`\Gamma`$ fixes the signed Bell operator
+$`F+D+A+N`$. Thus the actual signed score is $`2x+a+b`$ in the
+normalized co-moving coordinates.
+
+At $`\eta=46767/250000`$, start with the exact tuple
+$`(x,a,b,z)=(4/5,3/5,3/5,1)`$. The replay stores lower and upper
+endpoints as integers in units of $`10^{-30}`$. At each beat, set
+$`k=1`$, apply the retained-row pinch to this tuple, and use the
+square polynomials from the six-beat section. All coefficients of
+those polynomials are nonnegative, so the two input endpoints
+bound each square coordinate and the positive square scalar.
+Dividing the lower coordinates by the upper scalar and the upper
+coordinates by the lower scalar, then applying integer floor and
+ceiling at scale $`10^{30}`$, encloses the normalized result at
+every beat. The final excess is enclosed by the closed interval
+~~~math
+\left[\frac{674946034950692230879133}{10^{30}},
+      \frac{674946034950692298502273}{10^{30}}\right]
+\subset
+\left(\frac{674946}{10^{12}},\frac{674947}{10^{12}}\right).
+~~~
+The latter interval also results from the independent native matrix
+evaluation at this strength.
+
+For this fixed word, each pinching map depends continuously on
+$`\eta`$ and each normalization divides by a positive trace.
+The strict excess therefore persists at some strengths above
+$`46767/250000`$. This gives the strict lower endpoint for
+$`\eta_{\sup}`$. The difference between the two rational endpoints
+is exactly $`82/10^6`$, so $`3743/20000-\eta_{\sup}<82/10^6`$.
+
 ## Exact replay and scope
 
 From the experiment repository root run both standard-library Python
@@ -377,7 +573,8 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.p
 The first checks the finite gate, Pauli and terminal premises. The
 second checks both fixed-word polynomial identities and crossing
 signs, the six-beat score at $`37/200`$, the relaxed crossing tests,
-and the rational margins of both history certificates.
+the rational margins of the history certificates, and the seventeen-beat
+native rows, endpoint and outward score interval.
 The transport, positivity and preceding-pinch arguments above extend
 the bound to arbitrary finite words. Physical realization of the
 normalized square, an endogenous choice of pinching strength, and
