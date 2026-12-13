@@ -11,6 +11,7 @@ CAP = F(137, 10000)
 SIDE_GROWTH = F(11, 10)
 SQUARE_SUM = 1 / (1 - SIDE_GROWTH**-2)
 ZERO_STEPS = 140
+DIRECT_SIDE_STEPS = 250
 THRESHOLD = F(196, 25)
 TAIL = "2312132132"
 ACCEPTING_TAGS = {0, 2, 4, 10}
@@ -74,6 +75,11 @@ class Interval:
         lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
         return type(self)(lo, max(self.lo**2, self.hi**2))
 
+    def ratio_share(self):
+        """Map a nonnegative squared ratio x to x/(1+x)."""
+        assert self.lo >= 0
+        return type(self)(self.lo / (1 + self.lo), self.hi / (1 + self.hi))
+
 
 class DirectInterval(Interval):
     # The inlet ratio after the row-3 prefix is of order 10^-108.
@@ -84,10 +90,9 @@ def step(state, row, c):
     """One native row update in (R, s, t, h) coordinates."""
     ratio, radial, t, h = state
     interval = type(ratio)
-    ratio2 = ratio.square()
-    p = interval(ratio2.lo / (1 + ratio2.lo), ratio2.hi / (1 + ratio2.hi))
+    p = ratio.square().ratio_share()
     if row == "3":
-        a, d, j, g = interval(1), c, t, h
+        a, d, j, g = interval.wrap(1), c, t, h
         new_ratio, new_h = ratio * c, j * g
     else:
         e = (1 - c) / (1 + c)
@@ -106,8 +111,9 @@ def step(state, row, c):
 
 def pure_run(ratio, word, c):
     interval = type(ratio)
-    state = (ratio, interval(0), interval(0), interval(0))
-    c = interval(c)
+    zero = interval.wrap(0)
+    state = (ratio, zero, zero, zero)
+    c = interval.wrap(c)
     for row in word:
         state = step(state, row, c)
     return state
@@ -242,18 +248,12 @@ def direct_witness():
     }
 
 
-def compressed_witness():
-    eta, n, m = "0.1871010966621", 819222, 1539371
-    c = 1 - F(eta)
-    direct_steps = 250
-    compressed_steps = m - direct_steps
+def compressed_state(c, n, m, tail, cut_bracket):
+    """Enclose the cut ratio and final payload for 3^n 1^m followed by tail."""
+    compressed_steps = m - DIRECT_SIDE_STEPS
     assert C_MIN <= c <= C_MAX
-    assert n >= 2000 and n % 2 == 0 and m >= 3 and m % 2 == 1
+    assert n >= 2000
     assert compressed_steps >= ZERO_STEPS
-    assert tag(0, "3333") == tag(14, "33") == 14
-    assert tag(14, "1") == tag(9, "11") == 9
-    terminal = tag(9, TAIL)
-    assert terminal == 10 and terminal in ACCEPTING_TAGS
 
     # At the end of the row-3 block the last 1000 updates have
     # s' <= s/4 + R^2 and R <= (3/4)(5/6)^1000.
@@ -271,12 +271,25 @@ def compressed_witness():
     log_error = GAMMA * (prefix_radial_bound + 2 * r_ceiling**2 * SQUARE_SUM) / (1 - ALPHA)
     excursion_error = GAMMA * ALPHA**ZERO_STEPS / (4 * (1 - ALPHA))
     log_ratio = prefix_log + transient_sum + (compressed_steps - ZERO_STEPS) * fixed_increment
-    ratio = ratio_bracket(inflate(log_ratio, log_error + excursion_error), F("9.37e-13"), F("9.38e-13"))
+    ratio = ratio_bracket(inflate(log_ratio, log_error + excursion_error), *cut_bracket)
 
     transverse_error = ALPHA**ZERO_STEPS / 4 + 2 * r_ceiling**2 / (1 - ALPHA)
     state = (ratio, *(inflate(axis, transverse_error) for axis in fixed))
-    for row in "1" * direct_steps + TAIL:
-        state = step(state, row, Interval(c))
+    retention = Interval(c)
+    for row in "1" * DIRECT_SIDE_STEPS + tail:
+        state = step(state, row, retention)
+    return ratio, state
+
+
+def compressed_witness():
+    eta, n, m = "0.1871010966621", 819222, 1539371
+    assert n % 2 == 0 and m >= 3 and m % 2 == 1
+    assert tag(0, "3333") == tag(14, "33") == 14
+    assert tag(14, "1") == tag(9, "11") == 9
+    terminal = tag(9, TAIL)
+    assert terminal == 10 and terminal in ACCEPTING_TAGS
+
+    _, state = compressed_state(1 - F(eta), n, m, TAIL, (F("9.37e-13"), F("9.38e-13")))
     margin = squared_score(state) - THRESHOLD
     assert margin.lo > F("103e-15")
     return {
@@ -284,7 +297,7 @@ def compressed_witness():
         "word": f"3^{n} 1^{m} {TAIL}",
         "rows": n + m + len(TAIL),
         "tags_after_side_run_and_at_finish": [9, terminal],
-        "direct_rows": direct_steps + len(TAIL),
+        "direct_rows": DIRECT_SIDE_STEPS + len(TAIL),
         "terminal_R_in_units_1e_15": scaled(state[0], 10**15),
         "squared_margin_in_units_1e_15": scaled(margin, 10**15),
     }
