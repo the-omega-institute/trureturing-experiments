@@ -141,13 +141,15 @@ def main():
         cover_region(wide, y, wide.TAIL, wide.TAIL, cutoffs)
         for y in ((LATITUDE[0], wide.Y[0]), (wide.Y[1], LATITUDE[1]))
     ]
-    print(json.dumps({
+    receipt = json.dumps({
         "base_wide_box": {"y": wide.Y, "x4_and_x5": wide.TAIL},
         "y": LATITUDE, "z": wide.Z, "trace": trace, "x2": (0, 1),
         "tail_seam": seam, "lower_strip": lower_strip, "wide_extensions": wide_extensions,
         "even_squared_radii": wide.MIDDLE_RADII, "charged_squared_radius": CHARGED_K**2 - 1,
         "fifth_cube_gap": cube_gap, "marks": mark_bounds(wide, trace, ceiling),
-    }, default=str, sort_keys=True))
+    }, default=str, sort_keys=True) + "\n"
+    assert sha256(receipt.encode()).hexdigest() == "a6266cdef16050ab3483efeab722642bff946916bf61052ec2eb817a479102a7", "Unexpected exact receipt"
+    print("Verified the closed central latitude and fifth-square extension.")
 
 
 if __name__ == "__main__":

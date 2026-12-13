@@ -97,3 +97,5 @@ base generator checks and loads the #3695 replay, which supplies the
 recomputes its comparisons from rational inputs. The original R426 and
 R427 scratch scripts and receipts are provenance for the extension.
 [Extension generator](wide-tail-extension.py)
+
+The extension recomputes the exact receipt and compares its SHA-256 with the independently verified value before printing a confirmation.
