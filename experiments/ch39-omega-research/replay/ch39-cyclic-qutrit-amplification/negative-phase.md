@@ -1,0 +1,213 @@
+# Exact negative cyclic qutrit pairings on a prescribed complex right kernel
+
+Run the replay with Python 3.10 or later and the standard library.
+
+    python3 -I -S -B negative-phase.py
+
+The output matches [negative-phase.json](negative-phase.json). The replay uses
+rational and multiquadratic arithmetic with rational sign enclosures.
+The script rebuilds the sector and both physical Choi orientations
+from their defining matrices. It checks the symbolic resolvent entry by entry in
+a chart covering all nonzero complex kernel rays, checks its determinant directly
+in the chart, and verifies the cleared characteristic polynomial and its
+threshold and floor identities. Sixteen concrete compressions use the
+characteristic polynomial of the projected matrix itself. Finite fixtures provide
+additional checks of the general argument below.
+
+## Sharp prescribed-support formula
+
+Fix \(u\geq0\) and either model orientation \(c\). These are the identity axis
+matching (\(c=\mathrm{false}\)) and the calibrated \(XY,YZ,ZX\) cycle
+(\(c=\mathrm{true}\)). Write \(A=U_c B U_c^*\) for
+the sector-to-physical unitary conjugation. For a unit complex vector \(q=(a,v)\)
+with \(v\in\mathbb C^3\), the sector constraint is \(Bq=0\) and the corresponding
+physical constraint is \(A(U_cq)=0\). The Frobenius-unit minimum is
+\[
+  \min_{Bq=0,\ \|B\|_F=1}
+    \operatorname{pairing}(\operatorname{normalizedChoi}(c,-u),U_c B U_c^*)
+     =\frac{1-4u L(q)}{16}.
+\]
+Here \(L(q)\) maximizes \(-\operatorname{Re}\operatorname{pairing}
+(\mathrm{sector2},B)/2\) on the indicated unit sphere. A nonzero input ray can
+be normalized. At the zero vector the constraint is vacuous and the ambient
+score is \(\sqrt3\) in dimension 16.
+
+Put
+\[
+ \tau=v^*v,\qquad w=v^{\mathsf T}v,\qquad
+ \sigma=|w|^2,\qquad \rho=\operatorname{Re}(\overline a^{\,2} w).
+\]
+The admissible invariant region is \(0\le\tau\le1\),
+\(0\le\sigma\le\tau^2\) and
+\(|\rho|\le(1-\tau)\sqrt{\sigma}\). Define
+\[
+\begin{aligned}
+ N(x)&=2x^2+(2\tau-1)x-1,\\
+ C(x)&=x^3+2(1-\tau)x^2+
+   \left(\tau^2-4\tau+\tfrac34+\tfrac{\tau(1-\tau)+\rho}{2}\right)x-\tau^2,\\
+ J(x)&=2x^3+(5-6\tau)x^2-(1+4\tau)x+2-4\tau,\\
+ F(x)&=4N(x)C(x)+(\tau^2-\sigma)J(x),\\
+ P(x)&=\frac{x^4(x-1)N(x)F(x)}{16}.
+\end{aligned}
+\]
+Then \(P\) is the monic degree-12 characteristic polynomial on \(Bq=0\).
+For \(\tau=0\) the score is \(1\) and
+\(P=x^5(x-1)^3(2x+1)^3(2x+3)/16\). For \(\tau>0\),
+\[
+ F(1)=2(7\sigma\tau-4\sigma+2\rho\tau-9\tau^3-18\tau^2+15\tau).
+\]
+If \(F(1)\ge0\), the score is \(1\). If \(F(1)<0\), the score is the unique root
+of \(F\) above \(1\). Consequently, every pairing on the prescribed support
+is nonnegative exactly when \(u\le1/(4L(q))\). At \(u=0\) the pairing is
+\(1/16\). For \(0<u<1/4\) the test is \(F(1/(4u))\ge0\).
+At \(u=1/4\) it is \(L(q)=1\). For \(u>1/4\) the minimum is negative.
+
+## Compression and threshold
+
+Use column-major matrix vectorization, as in the canonical source. Put
+\(H=-\mathrm{sector2}/2\), \(R(B)=Bq\), and \(Q(B)=B(I-qq^*)\).
+The Frobenius adjoint is \(R^*(y)=yq^*\), and \(RR^*=I_4\). Thus \(Q\) is the
+orthogonal projector onto the 12-dimensional kernel of \(R\).
+Rayleigh's principle gives an attained maximum at the top eigenvalue of
+\(QH|_{\ker R}\). The canonical outer products give the form
+\[
+ \tfrac32|B_{00}|^2+\operatorname{Re}(\overline{B_{00}}\operatorname{tr}D)
+ -\tfrac12|\operatorname{tr}D|^2-\tfrac12\sum_j |B_{0j}+B_{j0}|^2
+ +\tfrac12\sum_{j<k}|D_{jk}-D_{kj}|^2,
+\]
+where \(D\) is the triplet block and \(j,k\) range over its three indices.
+
+This form is invariant under conjugation by \(\operatorname{diag}(1,O)\)
+for real orthogonal \(O\). Multiplying \(q\) by a common phase also preserves
+its kernel constraint and invariants. First fix the common phase to make
+\(a\) real. A triplet rephasing that makes \(v^{\mathsf T}v\) real makes
+the real and imaginary parts orthogonal. Align these two parts with the first
+two real triplet axes, then undo the triplet phase in the representation.
+This gives \(q=(a,zb,izd,0)\) with \(a,b,d\) real and \(|z|=1\), also when
+one or both triplet parts vanish. The unnormalized chart in the replay is
+divided by \(a^2+b^2+d^2\) in the resolvent calculation. Conversely, the
+triplet entries \(\sqrt{(\tau+\sqrt{\sigma})/2}\) and
+\(i\sqrt{(\tau-\sqrt{\sigma})/2}\), multiplied by a common triplet phase, and
+\(a=\sqrt{1-\tau}\) realize the entire invariant region.
+
+In the splitting \(\ker R\oplus\operatorname{im} R^*\), the complementary
+minor identity gives
+\[
+ \det(xI-QH|_{\ker R})=\det(xI-H)\det(R(xI-H)^{-1}R^*).
+\]
+The Schur complement gives this identity off the spectra. The canonical
+outer products give
+\(\det(xI-H)=x^8(x-1)^3(x+1)^3(x^2-3)\).
+The replay multiplies the resolvent by \(x(x^2-1)(x^2-3)\), verifies the
+resulting inverse numerator, and computes the determinant after applying
+\(R\) and \(R^*\). Clearing denominators yields \(P\). Polynomial identity
+extends the equality through all excluded spectral points. The direct
+chart determinant uses no division by \(v^{\mathsf T}v\) or by the determinant
+of the Gram matrix of \(v,\bar v\), so it also covers dependent triplet parts.
+The 16-dimensional matrix \(QHQ\) has the additional factor \(x^4\).
+
+The triplet cross-product matrix for \(v\) is skew under transpose and kills
+\(v\), so it is an eigenvector at \(1\) when \(v\ne0\). If \(v=0\), any
+nonzero triplet skew matrix works. The ambient spectrum has only the
+\(+\sqrt3\) eigenline above \(1\). A two-dimensional subspace of compressed
+eigenvectors above \(1\) would meet that line's orthogonal complement, where
+the Rayleigh quotient is at most \(1\). Hence at most one compressed
+eigenvalue exceeds \(1\), counting multiplicity. For \(x>1\), all
+characteristic factors after removing one top eigenvalue are positive.
+Also \(N(x)=(x-1)(2x+1)+2\tau x>0\) there, so
+\(\operatorname{sign}F(x)=\operatorname{sign}(x-L(q))\).
+At \(\tau>0\), the equality case \(F(1)=0\) follows from
+\[
+ 2\tau F'(1)-(3+4\tau)F(1)
+ =8[(\tau^2-\sigma)(5\tau^2+\tau+5)+\sigma(2(\tau-1)^2+6)]>0.
+\]
+Thus \(F\) is positive immediately to the right of \(1\). The other two
+signs of \(F(1)\) follow from continuity and the sign formula above.
+
+For a fixed \((\tau,\sigma)\),
+\(\partial_\rho P=x^5(x-1)N(x)^2/8>0\) when \(x>1\).
+The score is nonincreasing as \(\rho\) increases and strictly decreases
+under a strict phase increase from \(L>1\). Once it reaches \(1\), it stays
+there. The sharp pairing is nondecreasing in phase, with strict increase
+under the same conditions when \(u>0\). When \(\sigma=0\) or \(\tau=1\),
+the phase interval is a point.
+
+If the exact equality \(\ker B=\mathbb C q\) is imposed, the same score is
+the supremum and the same pairing is the infimum. In the \(4\times3\)
+restriction to \(q^\perp\), full column rank is dense, and Frobenius
+normalization is continuous on nonzero matrices. For a pure singlet kernel,
+the top eigenspace consists of triplet skew matrices of rank two. At \(u>0\)
+the exact-rank-three infimum there is unattained. An explicit limiting
+family adds a real \(\epsilon\ne0\) in triplet entry \((3,3)\) to
+\(E_{12}-E_{21}\). Its normalized score is
+\((2-\epsilon^2/2)/(2+\epsilon^2)\).
+
+## Exact witnesses and canonical floor
+
+- The threshold ray \((\sqrt3,i\sqrt5,0,0)\) gives
+  \((\tau,\sigma,\rho)=(5/8,25/64,-15/64)\). Here \(F(1)=0\),
+  \(F'(1)=1005/64\), and \(1\) is a double top eigenvalue. At \(u=1/4\)
+  its sharp pairing is zero.
+- The rays \((1,1,0,0)\) and \((1,i,0,0)\) have opposite endpoint phases
+  and both have score \(1\). Pure axial and circular triplet kernels have
+  scores \((1+\sqrt{33})/4\) and \(1+\sqrt2/2\), respectively.
+- The unit rays \((1/\sqrt3,1/\sqrt2,i/\sqrt6,0)\) and
+  \((1/\sqrt3,i/\sqrt2,-1/\sqrt6,0)\) have the same \((\tau,\sigma)=(2/3,1/9)\)
+  and opposite phases \(\rho=\pm1/9\). At \(u=4/17\), the exact evaluations
+  \(P(17/16)=79019323754065/22799473113563136\) and
+  \(-60253336208047/22799473113563136\) give positive and negative sharp
+  pairings, respectively. The replay also transports the explicit
+  rank-three negative-phase witness from the earlier exact audit.
+- A Gaussian-integer matrix with rows \((4,2i,0,0),(0,0,0,0),(0,0,1,0),(0,0,0,1)\)
+  has rank three and right kernel \(\mathbb C(1,2i,0,0)\). Its squared
+  Frobenius norm is \(22\) and its unnormalized score is \(28\). After
+  Frobenius normalization it pairs to \(-1/880\) at scale \(-1/5\) in
+  both physical orientations.
+
+The unrestricted rank-at-most-three floor is
+\((1-4u(1+\sqrt2/2))/16\), with cutoff magnitude \((2-\sqrt2)/4\).
+For an independent bound from \(F\), set \(d=1-\tau\), \(w_0=\sqrt{\sigma}\)
+and evaluate at \(x=1+\sqrt2/2\), using the worst phase \(\rho=-d w_0\).
+The checked polynomial expansion gives the lower bound
+\[
+ (55/2+30\sqrt2)d+(7/2)w_0^2
+\]
+with remainder
+\[
+ (249/2+74\sqrt2)d(1-d)+(19+8\sqrt2)d^3
+ +(17+8\sqrt2)d(1-w_0^2)+(11+8\sqrt2)d(1-w_0)
+ +(6+4\sqrt2)d^2w_0.
+\]
+Each term is nonnegative on the domain. Therefore \(L(q)\le1+\sqrt2/2\)
+with equality exactly at \((\tau,\sigma,\rho)=(1,0,0)\).
+Every rank-at-most-three test has a nonzero right-kernel vector. The
+canonical rank-three witness, writing \(b=(2-\sqrt2)/2\), has rows
+\((1+\sqrt2,0,0,0),(0,b,-ib,0),(0,ib,b,0),(0,0,0,\sqrt2-1)\).
+It kills \((0,1,-i,0)\) and has squared norm \(12-4\sqrt2\) and
+unnormalized score \(8+2\sqrt2\). The replay checks its physical rank, kernel,
+norm, and slope in both orientations. Its physical pairing attains the
+floor for all \(u\ge0\) by the affine pairing identity and equals zero at the
+cutoff. [Written negative-ray floor and attainers](https://github.com/the-omega-institute/trureturing-experiments/blob/7007d4b13ff916915eeec6df4e16c6b1b74d9a71/experiments/ch39-omega-research/replay/ch39-cyclic-qutrit-amplification/negative-ray.md#exact-witnesses-and-transport)
+
+## Source and Lean scope
+
+The replay follows the landed Pauli double commutators, sector outer products,
+Bell frame, column-major pairing, and calibrated unitary conjugation in
+`CyclicChoiModel.lean`. The conjugation and signed normalization follow from
+`normalizedChoi_sector` and `pairing_transport`.
+[Pauli operators and sector](https://github.com/the-omega-institute/trureturing/blob/81bb20ab84c94d8e65c469f0ed50b587105288c8/D5/S3/Quantum/QuantumChannels/CyclicPauli/CyclicChoiModel.lean#L52-L98)
+[All-real Choi identity](https://github.com/the-omega-institute/trureturing/blob/81bb20ab84c94d8e65c469f0ed50b587105288c8/D5/S3/Quantum/QuantumChannels/CyclicPauli/CyclicChoiModel.lean#L328-L343)
+[Pairing and transport](https://github.com/the-omega-institute/trureturing/blob/81bb20ab84c94d8e65c469f0ed50b587105288c8/D5/S3/Quantum/QuantumChannels/CyclicPauli/CyclicChoiModel.lean#L443-L473)
+
+A standalone Lean check covers the scalar criterion under `HasScoreSign`,
+the threshold under `HasScoreSign` and the invariant bounds, and transported
+nonnegativity under `HasKernelScore` and \(u\ge0\). The universal statement
+that every unit complex \(q\) admits an \(L\) with `HasKernelScore q L` remains
+open in Lean. The written compression argument and exact replay establish the
+matrix-to-scalar identity used here.
+[Qutrit formalization #43916](https://github.com/the-omega-institute/trureturing/issues/43916)
+
+The signed qubit comparison has a separate formalization issue and a landed
+exact replay.
+[Signed qubit formalization #43911](https://github.com/the-omega-institute/trureturing/issues/43911)
+[Signed rank-two replay #3708](https://github.com/the-omega-institute/trureturing-experiments/pull/3708)
