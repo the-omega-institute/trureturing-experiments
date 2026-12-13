@@ -124,3 +124,5 @@ The [charged three-plane comparison](charged-three-plane.md) excludes a closed c
 The [closed tail union](closed-tail-union.md) gives an all-head fifth-square cap of \(113/1000\) and six more exclusions at large second square. It includes a scalar comparison at zero tail squares.
 
 The [saturated double-zero exclusion](saturated-double-zero.md) uses the full complex pencil cap to rule out the reported zero-tail spectral face. Its [exact replay](saturated-double-zero.py) checks the second-minor identities and rational gap.
+
+R449 extends the central exclusion through two low-tail boxes and five strips that meet the closed tail union. Its mixed second-minor inequality continues the #3709 double-zero argument into positive tails and unsaturated heads. The proof records the overlaps and the residual of the combined cover, and the replay checks 5,942 closed cells with exact rational bounds. [Proof and replay](adjacent-central-continuity.md)
