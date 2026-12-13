@@ -1,0 +1,59 @@
+{
+  "eta": "0.187101096662162",
+  "common_retention": "406449451668919/500000000000000",
+  "squared_excess": "L^2 - 196/25",
+  "witnesses": [
+    {
+      "word": "3^5960353 1^11199880 312312132132",
+      "rows": 17160245,
+      "row_3_prefix": 5960353,
+      "compressed_row_1_prefix": 11199630,
+      "direct_row_1_suffix": 250,
+      "direct_terminal_tail": "312312132132",
+      "tags_after_row_3_run_row_1_run_and_tail": [
+        9,
+        9,
+        10
+      ],
+      "cut_R_in_units_1e_25": [
+        10344329146927,
+        10344329146928
+      ],
+      "terminal_R_in_units_1e_18": [
+        1001556615257393525,
+        1001556615257393526
+      ],
+      "squared_excess_in_units_1e_21": [
+        2903819,
+        2908378
+      ],
+      "strict_squared_excess_lower_bound": "2.90e-15"
+    },
+    {
+      "word": "3^30167 1^56687 2312312132132",
+      "rows": 86867,
+      "row_3_prefix": 30167,
+      "compressed_row_1_prefix": 56437,
+      "direct_row_1_suffix": 250,
+      "direct_terminal_tail": "2312312132132",
+      "tags_after_row_3_run_row_1_run_and_tail": [
+        9,
+        4,
+        10
+      ],
+      "cut_R_in_units_1e_25": [
+        9289668125624,
+        9289668125625
+      ],
+      "terminal_R_in_units_1e_18": [
+        1001556583329167704,
+        1001556583329167705
+      ],
+      "squared_excess_in_units_1e_21": [
+        1311610,
+        1318262
+      ],
+      "strict_squared_excess_lower_bound": "1.31e-15"
+    }
+  ]
+}
