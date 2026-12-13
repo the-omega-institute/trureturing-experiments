@@ -142,6 +142,66 @@ family adds a real \(\epsilon\ne0\) in triplet entry \((3,3)\) to
 \(E_{12}-E_{21}\). Its normalized score is
 \((2-\epsilon^2/2)/(2+\epsilon^2)\).
 
+## Exact phase crossing at coupling \(-4/21\)
+
+For \(q(\theta)=(1,2e^{i\theta},0,0)/\sqrt5\) with
+\(0\le\theta\le\pi/2\), the invariants are
+\[
+ \tau=4/5,\qquad \sigma=16/25,\qquad \rho=(4/25)\cos(2\theta).
+\]
+Right multiplication by \(\operatorname{diag}(1,e^{-i\theta},1,1)\)
+identifies the Frobenius-unit test set at \(q(0)\) with the test set at
+\(q(\theta)\). The score is continuous on the compact fixed test set
+times the angle interval. The difference of two maxima is bounded in
+absolute value by the largest pointwise score difference. Thus the
+attained maximum \(L(q(\theta))\) is continuous.
+
+Since \(\sigma=\tau^2\), \(F(X)=4N(X)C_\rho(X)\) with
+\[
+ C_\rho(X)=X^3+\frac25 X^2+\left(-\frac{173}{100}+\frac\rho2\right)X-\frac{16}{25}.
+\]
+A unit test supported in row \(0\) with entries
+\((-2,e^{-i\theta},0,0)/\sqrt5\) has score \(11/10\). Hence \(L>1\) all
+along the arc and the strict monotonicity above applies throughout.
+For more detail about attainment with exact kernel, let \(w=e^{i\theta}\).
+In Frobenius-orthonormal row coordinates, write
+\(B_{i0}=-2w x_i/\sqrt5\) and \(B_{i1}=x_i/\sqrt5\).
+The score splits over the block with \(a=wx_0,\ b=x_1,\
+g=(B_{22}+B_{33})/\sqrt2\), the independent zero coordinate
+\((B_{22}-B_{33})/\sqrt2\), the two blocks
+\((B_{0j},B_{1j},x_j)\) for \(j=2,3\), and the block
+\((B_{23},B_{32})\). The last three blocks each have score at most
+their squared norm. For the \(j\)-th block the score is
+\(-|B_{0j}-2wx_j/\sqrt5|^2/2+|B_{1j}-x_j/\sqrt5|^2/2\).
+The \((a,b,g)\) block is
+\[
+ \begin{pmatrix}
+  11/10 & (w^2-1)/5 & -2/\sqrt{10}\\
+  (\bar w^2-1)/5 & -1/2 & -1/\sqrt{10}\\
+  -2/\sqrt{10} & -1/\sqrt{10} & -1
+ \end{pmatrix}.
+\]
+Its restriction to \(a=0\) is negative definite, so a maximizing
+eigenvector has \(a\ne0\). If \(g=0\), its third eigenvector equation gives
+\(b=-2a\) and the second gives \(2(L+1/2)|a|\le(2/5)|a|\), a
+contradiction. Hence \(B_{22}=B_{33}=g/\sqrt2\ne0\), and the maximizing
+matrix has rank three. Both physical orientations preserve the kernel
+dimension and the normalized score.
+
+At \(u=4/21\) the physical minimum is \((21/16-L(q))/21\), whose sign is
+the sign of \(C_\rho(21/16)\). Direct evaluation gives
+\[
+ C_\rho(21/16)=\frac{21}{32}\left(\rho+\frac{4037}{67200}\right).
+\]
+The minimum decreases strictly from positive to negative as
+\(\theta\) increases. Its unique zero has
+\(\rho=-4037/67200\), \(\cos(2\theta)=-4037/10752\), and
+\(\tan^2\theta=14789/6715\). The replay verifies the polynomial
+specialization and compresses the canonical score at four exact phase
+points. It also transports a rank-three negative witness at
+\(\theta=\pi/2\), with score \(236/179\) and normalized Choi pairing
+\(-17/60144\) in both physical orientations.
+
 ## Exact witnesses and canonical floor
 
 - The threshold ray \((\sqrt3,i\sqrt5,0,0)\) gives

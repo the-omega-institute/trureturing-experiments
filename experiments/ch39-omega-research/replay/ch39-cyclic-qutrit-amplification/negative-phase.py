@@ -646,8 +646,7 @@ def exact_witness(value, ray, scales, models):
     }, score, [pairing for orientation in pairings_by_orientation for pairing in orientation.values()]
 
 
-def witnesses():
-    models = [physical_model(False), physical_model(True)]
+def witnesses(models):
     simple, score, pairings = exact_witness(
         ((4, 2*I, 0, 0), (0, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
         (1, 2*I, 0, 0), (Q(1, 5),), models)
@@ -682,7 +681,60 @@ def witnesses():
     }
 
 
+def axial_phase_crossing(models):
+    tau, sigma = Q(4, 5), Q(16, 25)
+    threshold = Q(21, 16)
+    rho_zero = -Q(4037, 67200)
+    phase_variable = Poly.variable(1)
+    n, f, _ = factors(X, tau, sigma, phase_variable)
+    expected = 4 * n.evaluate(0, threshold) * Q(21, 32) * (phase_variable - rho_zero)
+    assert f.evaluate(0, threshold) == expected
+    assert expected.evaluate(1, rho_zero) == 0
+    cos_double = Q(25, 4) * rho_zero
+    tan_squared = (1 - cos_double) / (1 + cos_double)
+    assert cos_double == -Q(4037, 10752) and tan_squared == Q(14789, 6715)
+    assert Q(1101, 500) < tan_squared < Q(2203, 1000)
+
+    controls = []
+    for half_angle_tangent, sign in ((Q(0), 1), (Q(53, 100), 1), (Q(54, 100), -1), (Q(1), -1)):
+        square = half_angle_tangent ** 2
+        phase = (1 - square + 2 * half_angle_tangent * I) / (1 + square)
+        ray = (1, 2 * phase, 0, 0)
+        actual_tau, actual_sigma, rho = invariants(ray)
+        assert actual_tau == Exact.scalar(tau) and actual_sigma == Exact.scalar(sigma)
+        _, f, expected = factors(X, actual_tau, actual_sigma, rho)
+        ambient = characteristic(compression(ray))
+        assert ambient[-4:] == [ZERO] * 4 and polynomial(ambient[:-4]) == expected
+        f_value = f.evaluate(0, threshold).constant()
+        assert f_value.sign() == (rho - rho_zero).sign() == sign
+        controls.append({
+            "half_angle_tangent": str(half_angle_tangent),
+            "relative_phase": str(rho),
+            "F_at_threshold": str(f_value),
+            "minimized_pairing_sign": sign,
+        })
+
+    witness, score, pairings = exact_witness(
+        ((16, 8 * I, 0, 0), (-4 * I, 2, 0, 0), (0, 0, 3, 0), (0, 0, 0, 3)),
+        (1, 2 * I, 0, 0), (Q(4, 21),), models,
+    )
+    assert score == Exact.scalar(Q(236, 179))
+    assert pairings == [Exact.scalar(Q(-17, 60144))] * 2
+    return {
+        "triplet_mass": str(tau),
+        "squared_triplet_bilinear_overlap": str(sigma),
+        "coupling": "-4/21",
+        "score_threshold": str(threshold),
+        "zero_relative_phase": str(rho_zero),
+        "zero_cos_double_angle": str(cos_double),
+        "zero_tan_squared": str(tan_squared),
+        "exact_matrix_controls": controls,
+        "imaginary_endpoint_rank_three_witness": witness,
+    }
+
+
 def main():
+    models = [physical_model(False), physical_model(True)]
     print(json.dumps({
         "schema_version": 2,
         "arithmetic": "Python standard library, rational and multiquadratic arithmetic",
@@ -705,7 +757,8 @@ def main():
         "symbolic_checks": symbolic_checks(),
         "exact_matrix_cases": exact_cases(),
         "exact_rank_three_singlet_limit": singlet_limit(),
-        "physical_choi_checks": witnesses(),
+        "physical_choi_checks": witnesses(models),
+        "axial_phase_crossing": axial_phase_crossing(models),
     }, indent=2, allow_nan=False))
 
 
