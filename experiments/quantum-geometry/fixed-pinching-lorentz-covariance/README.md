@@ -12,6 +12,58 @@ Conversely, a monomial \(M\) permutes the diagonal and off-diagonal matrix units
 
 The support condition in this proof is the invertible single-operator case of the strictly incoherent dephasing criterion. Normalization adds the common-trace step. This experiment applies the condition to a specified spin-frame action with fixed measurement data. [Yadin et al., Phys. Rev. X 6, 041028, Eqs. (1)–(3)](https://doi.org/10.1103/PhysRevX.6.041028)
 
+## Closure when both output parameters may change
+
+Fix the computational detector and an input strength \(0<\eta\le1\).
+Let \(W_\eta=\{D_\eta(P_\psi):\psi\ne0\}\), where \(P_\psi\) is the
+normalized pure-state projector. In dimension \(d\ge3\), an invertible
+complex congruence satisfies
+\[
+ F_M(W_\eta)\subseteq\bigcup_{0\le\eta'\le1} W_{\eta'}
+\]
+exactly when \(M\) is monomial. The same equivalence holds for rational
+real filters and the family with integer seed representatives and
+rational pinching strength. This tests closure even when the output
+seed and pinching strength can both be refitted.
+
+For each pair of distinct columns \(j,k\), use seed \(e_j+e_k\).
+Its pinched state is strictly positive on the two occupied coordinates
+and has rank two. The congruence preserves rank, and a row of the
+image has positive diagonal entry exactly when that row meets one of
+the two input columns. Every rank-two output of the prescribed form
+has positive output pinching strength and exactly two occupied
+coordinates. Consequently the union of supports of each pair of
+columns of \(M\) has exactly two rows. If a column had two occupied
+rows, every column would be confined to those rows, which contradicts
+invertibility in \(d\ge3\). Each column therefore has one occupied row,
+and these rows are distinct. Conversely, a monomial congruence maps
+\(D_\eta(P_\psi)\) to \(D_\eta(P_{M\psi})\) by the diagonal and trace
+identities above. For rational \(M\), clear the denominators of \(M\psi\).
+
+For a local filter on \(A\), lift \(g=I+\nu\,n\cdot\sigma\) to
+\(M=g\otimes I_4\) in bit order \(ABC\). In the strictly positive range
+\(0\le\nu<1\), \(M\) is monomial exactly when \(g\) is diagonal since
+\(g\) has strictly positive diagonal entries. Thus for \(\nu>0\) the
+axis must be parallel or antiparallel to the detector's \(Z\) axis.
+At \(\eta=0\) the input is pure and an invertible congruence carries
+it to another pure state. These conclusions use the specified
+single-cell congruence and a fixed detector. [Frozen normalized boost and order-defect result](https://github.com/the-omega-institute/trureturing/pull/40601)
+
+For the rational transverse choice \(g=I+X/2\), use
+\(\psi=e_0+e_1\) and \(\eta=1/2\). The replay finds unnormalized trace
+\(5/4\) and output support \(\{0,1,4,5\}\). For every candidate
+\(D_{\eta'}(P_\varphi)\) the ratio
+\[
+ \frac{|\rho_{ij}|^2}{\rho_{ii}\rho_{jj}}=(1-\eta')^2
+\]
+is constant among occupied pairs. The actual ratios for \((0,4)\) and
+\((0,1)\) are \(1\) and \(1/4\); their cleared residual
+\(|\rho_{04}|^2\rho_{11}-|\rho_{01}|^2\rho_{44}\) is \(3/250\).
+The computational populations and the expectations of
+\(X_A P_{B0}P_{C0}\) and \(P_{A0}P_{B0}X_C\) suffice for this real
+fixture. Both expectations are \(2/5\). The diagonal control
+\(g=I+Z/2\) keeps the same pinching strength and filters the seed.
+
 ## A sharp trace-distance lower bound along the boost ray
 
 Write \(P=\sigma_x\otimes I_4\) and \(B=e^{rP}\). On the spinor factor this is the real determinant-one matrix with diagonal \(\cosh r\) and off-diagonal \(\sinh r\). Its Lorentz action has rapidity \(2r\). Let \(t=\tanh(2r)\), \(\delta=1-\eta\) and \(x=\operatorname{tr}(P\rho)\). Since \(P^2=I\) and \(\Delta(P)=0\), cycling the trace gives \(x\mapsto(x+t)/(1+tx)\) under the boost and \(x\mapsto\delta x\) under pinching. The difference between the two expectation values is
