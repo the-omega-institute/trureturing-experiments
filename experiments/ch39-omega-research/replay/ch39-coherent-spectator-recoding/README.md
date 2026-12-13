@@ -52,3 +52,5 @@ python3 -IB replay.py
 The replay runs the two sibling experiments and verifies their output digests before comparing the coded maps. The new replay uses rational and algebraic arithmetic. The #3689 replay proposes inverse matrices with floating point and checks their certification bounds exactly. The command prints the interference, leakage, and matrix-unit comparison results as JSON.
 
 The [retained-memory bound](retained-memory.md) determines the minimum under a pure four-dimensional encoder discard cap. It also replays the obstruction to merging any pair of these fixed encoders and using an arbitrary decoder for the grouped label.
+
+The [common Bell-shift basis bound](common-bell-shift.md) excludes three-public realizations whose encoders mix one common Bell-shift unitary basis. The replay includes overlapping atom supports and arbitrary CPTP decoders.
