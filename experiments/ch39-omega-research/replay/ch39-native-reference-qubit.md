@@ -6,7 +6,7 @@ Let \(P=\left(\begin{smallmatrix}0&1&0\\0&0&1\\1&0&0\end{smallmatrix}\right)\) a
    < \frac{528412001}{2410320004}
    < \frac{41}{187}.
 \]
-The second upper bound is the cutoff of the explicit rational test alone. The first upper bound is optimal within the two-matrix family analyzed below. The exact cyclic and general higher-rank cutoffs remain open in this calculation.
+The second upper bound is the cutoff of the explicit rational test alone. The first upper bound is optimal within the two-matrix family analyzed below. The cyclic cutoff is the upper endpoint of this bracket. The equality proof and the bound over every complex two-plane appear in the subsequent exact calculation. [Sharp cyclic two-positivity](ch39-native-cyclic-two-positive.md)
 
 ## Operator and native hypotheses
 

@@ -2886,6 +2886,8 @@ python3 ch39-heldout-schur-threshold.py
 
 在同一正循环方向 \(K=\alpha P\) 上，三正性恰要求 \(0\le\alpha\le(7-\sqrt{33})/8\)。归一化 Choi 形式在 Schmidt 秩至多三的向量上的最小值由复数右核求得。两个有理例子分别区分二正性与三正性，以及三正性与完全正性。[锐阈值证明](replay/ch39-native-reference-qutrit.md) · [精确复算](replay/ch39-native-reference-qutrit.py)
 
+对正循环方向，二正性锐阈值为 \((5-\sqrt{17})/4\)，取等见证是非 Hermitian 的秩二矩阵。对 \(K=-tO\)、\(O\in SO(3)\) 的负向等奇异值系数，三正性锐阈值为 \((2-\sqrt2)/4\)。[正向二正性](replay/ch39-native-cyclic-two-positive.md) · [负向三正性](replay/ch39-native-negative-three-positive.md)
+
 ## 多原胞的奇偶相位关联
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
