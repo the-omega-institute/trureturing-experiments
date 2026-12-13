@@ -2892,6 +2892,8 @@ python3 ch39-heldout-schur-threshold.py
 
 在 \(K=t\operatorname{diag}(1,1,h)P\) 上，三正性的锐阈值 \(t_3=1/(2+h+\sqrt{9h^2-12h+12})\) 适用于含两端点的最大区间 \(h\in[-3^{-1/3},h_+]\)。其中 \(h_+\) 是 \(3h^3-10h^2+6h+3\) 在 \((-1/3,-3/10)\) 内的根。在 \(h\in[-3/5,-2/5]\) 上还得到二正性的锐阈值 \(t_2=(\sqrt{(2-h)^2+4}-(2-h))/4\)。[三正性证明](replay/ch39-native-anisotropic-three-positive.md) · [二正性证明](replay/ch39-native-anisotropic-two-positive.md)
 
+上述三正性区间外的锐阈值由两个三次方程的唯一大于 1 的实根给出。两个外侧区间和中央区间拼接覆盖全部 \(h\in[-1,1]\)。相应复算逐项核对复矩阵右核所用的分块逆、根计数和各向同性端点的取等矩阵。[全区间证明与复算](replay/ch39-native-anisotropic-three-positive-exterior.md)
+
 ## 多原胞的奇偶相位关联
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
