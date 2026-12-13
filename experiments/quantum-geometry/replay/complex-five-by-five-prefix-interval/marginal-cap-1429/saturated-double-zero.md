@@ -166,3 +166,5 @@ Here the full cap gives \(m\le3\) and the mass threshold gives \(m\ge1429/500\).
 The [exact replay](saturated-double-zero.py) checks the minor weights, four-phase cancellation, and rational margins. Run with Python and assertions enabled.
 
     python3 -IBS saturated-double-zero.py
+
+The [least-spread continuation](least-spread-double-zero.md) excludes a closed width \(1/19600\) at every slice trace when the coefficient spread is at most the mean physical spread.
