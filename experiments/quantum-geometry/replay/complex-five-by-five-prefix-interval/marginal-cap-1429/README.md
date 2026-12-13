@@ -9,6 +9,7 @@ Here \(z\) is the marked trace surplus defined below. The exact directed margin 
 
 The [Hermitian dilation replay](shared-phase.md) strengthens the comparison on the same closed box.
 The [wide-tail replay](wide-tail.md) excludes the same latitude, trace and tail box for every admissible second singular square.
+The [latitude and fifth-square extension](wide-tail-extension.md) enlarges the latitude range and lowers the necessary fifth-square cutoff.
 
 ## Hypotheses and notation
 
