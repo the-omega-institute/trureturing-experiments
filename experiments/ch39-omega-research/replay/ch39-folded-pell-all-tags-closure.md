@@ -298,7 +298,7 @@ the other ratios. Taking the maximum with the finitely many
 shorter nonempty words gives a two-sided bound for the full
 accepted nonempty supremum. The short and deep rejected scores
 are bounded by 4 after squaring, below the accepted tail maximum.
-A bound \(E_m(c)+arepsilon_m<196/25\) certifies a strict gap
+A bound \(E_m(c)+\varepsilon_m<196/25\) certifies a strict gap
 for all words of depth at least \(m\). It persists on a relative
 neighborhood of \(c\) in \(C\), by continuity of the finite
 maximum \(E_m\).
