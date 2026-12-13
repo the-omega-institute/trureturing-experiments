@@ -1,9 +1,9 @@
-"""Exact commutant and CHSH certificates on three and five spin-half cells."""
+"""Exact commutant and CHSH certificates on three, five and six spin-half cells."""
 
 import argparse
 from fractions import Fraction as Q
 from functools import reduce
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 import json
 from math import comb
 from operator import add
@@ -243,6 +243,328 @@ def certify_five_spin(pauli, accepted, mass, source_rows, alice_axes, bob_axes):
         "conditional_chsh": str(score),
         "weighted_chsh": str(mass * score),
     }
+
+
+def rational_sum(*terms):
+    weights, matrices = zip(*terms)
+    return tuple(tuple(sum(weight * entry for weight, entry in zip(weights, entries))
+                       for entries in zip(*rows))
+                 for rows in zip(*matrices))
+
+
+def rational_product(left, right):
+    # The site permutations and all derived operators preserve Hamming weight.
+    # Skip zero entries so the physical 64 by 64 replay stays small.
+    sparse_right = [tuple((j, entry) for j, entry in enumerate(row) if entry)
+                    for row in right]
+    rows = []
+    for left_row in left:
+        row = [0] * len(right[0])
+        for i, factor in enumerate(left_row):
+            if factor:
+                for j, entry in sparse_right[i]:
+                    row[j] += factor * entry
+        rows.append(tuple(row))
+    return tuple(rows)
+
+
+def rational_identity(size):
+    return tuple(tuple(int(i == j) for j in range(size)) for i in range(size))
+
+
+def rational_trace(matrix):
+    return sum(row[i] for i, row in enumerate(matrix))
+
+
+def verify_projectors(projectors, identity):
+    assert rational_sum(*((1, p) for p in projectors)) == identity
+    zero = rational_sum((0, identity))
+    for i, left in enumerate(projectors):
+        assert left == tuple(zip(*left))
+        for j, right in enumerate(projectors):
+            assert rational_product(left, right) == (left if i == j else zero)
+
+
+def collective_generators(cells):
+    size = 1 << cells
+    gx = tuple(tuple(int((i ^ j).bit_count() == 1) for j in range(size))
+               for i in range(size))
+    gz = tuple(tuple(cells - 2 * i.bit_count() if i == j else 0 for j in range(size))
+               for i in range(size))
+    return gx, gz
+
+
+def spin_swap(cells, first, second):
+    first, second = cells - 1 - first, cells - 1 - second
+    mask = (1 << first) | (1 << second)
+    image = [j ^ (mask * (((j >> first) ^ (j >> second)) & 1))
+             for j in range(1 << cells)]
+    return tuple(tuple(int(i == target) for target in image) for i in range(1 << cells))
+
+
+def spin_casimir(cells, sites):
+    size = len(sites)
+    return rational_sum((Q(size * (4 - size), 4), rational_identity(1 << cells)),
+                        *((1, spin_swap(cells, i, j)) for i, j in combinations(sites, 2)))
+
+
+def spin_projectors(cells, sites, spins):
+    identity = rational_identity(1 << cells)
+    casimir = spin_casimir(cells, sites)
+    spectrum = {j: j * (j + 1) for j in spins}
+    projectors = {}
+    for j, value in spectrum.items():
+        factors = (rational_sum((1 / Q(value - other), casimir),
+                                (-other / Q(value - other), identity))
+                   for k, other in spectrum.items() if k != j)
+        projectors[j] = reduce(rational_product, factors, identity)
+    return projectors
+
+
+def assert_commutes(left, right):
+    assert rational_product(left, right) == rational_product(right, left)
+
+
+def certify_square_source(root, spectrum, eta, generators):
+    """Prove positivity and compute the row state from the dephased seed."""
+    size = len(root)
+    identity = rational_identity(size)
+    coefficients, projectors = zip(*spectrum)
+    verify_projectors(projectors, identity)
+    assert root == rational_sum(*spectrum)
+    assert 0 < eta < min(coefficients)
+    assert all(root[i][i] == 1 for i in range(size))
+    seed = rational_sum((1 / (size * (1 - eta)), root),
+                        (-eta / (size * (1 - eta)), identity))
+    assert rational_trace(seed) == 1
+    dephased = tuple(tuple(entry if i == j else (1 - eta) * entry
+                           for j, entry in enumerate(row))
+                     for i, row in enumerate(seed))
+    assert dephased == rational_sum((Q(1, size), root))
+    square = rational_product(dephased, dephased)
+    purity = rational_trace(square)
+    beat = rational_sum((1 / purity, square))
+    assert rational_trace(beat) == 1
+    for matrix, generator in product((seed, dephased, beat), generators):
+        assert_commutes(matrix, generator)
+
+    ranks = [rational_trace(p) for p in projectors]
+    assert all(rank > 0 for rank in ranks)
+    return beat, {
+        "physical_dimension": size,
+        "eta": str(eta),
+        "root_eigenvalues": list(map(str, coefficients)),
+        "root_eigenvalue_multiplicities": list(map(int, ranks)),
+        "root_min_eigenvalue": str(min(coefficients)),
+        "seed_min_eigenvalue": str((min(coefficients) - eta) / (size * (1 - eta))),
+        "seed_rank": size,
+        "collective_generator_commutators": "zero",
+        "trace_root_square": str(purity * size ** 2),
+        "purity_after_dephasing": str(purity),
+        "preparation_success": str(purity / size),
+    }
+
+
+def certify_sharp_herald(beat, bell_sectors, thinning, mass, generators):
+    """Apply the fixed pre-setting effect and compute the exact accepted state."""
+    code = rational_sum(*((1, p) for p in bell_sectors))
+    identity = rational_identity(len(code))
+    verify_projectors((*bell_sectors, rational_sum((1, identity), (-1, code))), identity)
+    keep = rational_sum((1, code), (thinning - 1, bell_sectors[0]))
+    assert 0 < thinning < 1
+    assert_commutes(beat, keep)
+    after_thinning = rational_product(keep, beat)
+    raw_mass = rational_trace(after_thinning)
+    coin = mass / raw_mass
+    assert 0 < coin < 1
+    effect = rational_sum((coin, keep))
+    for generator in generators:
+        assert_commutes(effect, generator)
+    # The effect has eigenvalues coin*thinning, coin and 0 on the three
+    # orthogonal pieces. The reducing square-root update is effect * beat.
+    accepted = rational_product(effect, beat)
+    assert rational_trace(accepted) == mass
+    assert_commutes(beat, code)
+    return accepted, {
+        "herald_code_mass": str(rational_trace(rational_product(code, beat))),
+        "singlet_thinning": str(thinning),
+        "mass_after_thinning": str(raw_mass),
+        "final_coin": str(coin),
+        "p_H": str(mass),
+        "p_reject": str(1 - mass),
+    }
+
+
+def certify_sharp_atoms(accepted, bell_sectors, mass, source_rows, born_rows):
+    """Evaluate products in the exact logical Pauli representation of the code."""
+    # Order agrees with both physical encodings below.
+    bell_vectors = ((0, 1, -1, 0), (1, 0, 0, 1), (0, 1, 1, 0), (1, 0, 0, -1))
+    logical_bells = tuple(tuple(tuple(Q(a * b, 2) for b in vector) for a in vector)
+                          for vector in bell_vectors)
+    populations = tuple(rational_trace(rational_product(p, accepted)) for p in bell_sectors)
+    ranks = tuple(int(rational_trace(p)) for p in bell_sectors)
+    assert len(set(ranks)) == 1 and ranks[0] > 0
+    assert all(population > 0 for population in populations)
+    density = tuple(population / rank for population, rank in zip(populations, ranks))
+    assert accepted == rational_sum(*zip(density, bell_sectors))
+    logical = rational_sum(*zip(populations, logical_bells))
+    assert rational_trace(logical) == mass
+
+    x, z = ((0, 1), (1, 0)), ((1, 0), (0, -1))
+    eye = rational_identity(2)
+    identity = rational_identity(4)
+    alice = tuple(rational_sum((-1, tensor(axis, eye))) for axis in (x, z))
+    bob = tuple(rational_sum((Q(3, 5), tensor(eye, x)), (Q(sign * 4, 5), tensor(eye, z)))
+                for sign in (1, -1))
+    for setting in (*alice, *bob):
+        assert setting == tuple(zip(*setting))
+        assert rational_product(setting, setting) == identity
+    for a, b in product(alice, bob):
+        assert_commutes(a, b)
+
+    joint = []
+    for x_setting, y_setting in SETTINGS:
+        effects = []
+        row = []
+        for a, b in OUTCOMES:
+            ea = rational_sum((Q(1, 2), identity), (Q(a, 2), alice[x_setting]))
+            eb = rational_sum((Q(1, 2), identity), (Q(b, 2), bob[y_setting]))
+            effect = rational_product(ea, eb)
+            effects.append(effect)
+            row.append(rational_trace(rational_product(logical, effect)))
+        verify_projectors(effects, identity)
+        assert sum(row) == mass and min(row) > 0
+        joint.append(tuple(row))
+    conditional = tuple(tuple(entry / mass for entry in row) for row in joint)
+    assert tuple(joint) == source_rows and conditional == born_rows
+    correlators = tuple(sum(a * b * entry for (a, b), entry in zip(OUTCOMES, row))
+                        for row in conditional)
+    score = sum(sign * corr for sign, corr in zip(CHSH_SIGNS, correlators))
+    assert score == Q(21, 10) and mass * score == Q(42, 125)
+    return {
+        "accepted_bell_gauge_ranks": list(ranks),
+        "accepted_conditional_bell_populations": [str(p / mass) for p in populations],
+        "cross_setting_commutators": "zero",
+        "correlators": list(map(str, correlators)),
+        "conditional_born_rows": [list(map(str, row)) for row in conditional],
+        "joint_born_rows": [list(map(str, row)) for row in joint],
+        "conditional_chsh": str(score),
+        "weighted_chsh": str(mass * score),
+    }
+
+
+def certify_five_spin_square(mass, source_rows, born_rows):
+    """R468 sharp readouts on the shared spin-3/2 multiplicity."""
+    half = Q(1, 2)
+    pair = spin_projectors(5, (0, 1), (0, 1))
+    triple = spin_projectors(5, (2, 3, 4), (half, 3 * half))
+    total = spin_projectors(5, tuple(range(5)), (half, 3 * half, 5 * half))
+    labels = ((1, 3, 5), (1, 3, 3), (0, 3, 3), (1, 1, 3),
+              (1, 3, 1), (1, 1, 1), (0, 1, 1))
+    sectors = tuple(rational_product(rational_product(pair[a], triple[b * half]), total[j * half])
+                    for a, b, j in labels)
+    assert tuple(map(rational_trace, sectors)) == (6, 4, 4, 8, 2, 4, 4)
+    coefficients = (1, Q(11, 5), Q(7, 25), Q(19, 25), Q(1, 25), Q(19, 25), Q(43, 25))
+    spectrum = tuple(zip(coefficients, sectors))
+    generators = collective_generators(5)
+    beat, receipt = certify_square_source(rational_sum(*spectrum), spectrum, Q(1, 50), generators)
+
+    # Four real highest weights in the order Psi-, Phi+, Psi+, Phi-.
+    highest = ((3, 3, -2, -2, -2), (1, -1, 0, 0, 0), (0, 0, 1, -1, 0), (0, 0, 1, 1, -2))
+    masks = (16, 8, 4, 2, 1)
+    ladders = tuple(tuple(tuple(
+        sum(c for bit, c in zip(masks, column) if state & bit) if state.bit_count() == w else 0
+        for state in range(32)) for w in range(1, 5)) for column in highest)
+    norms = tuple(tuple(sum(entry * entry for entry in vector) for vector in ladder)
+                  for ladder in ladders)
+    assert norms == tuple(tuple(scale * comb(3, k) for k in range(4)) for scale in (30, 2, 2, 6))
+    assert all(sum(a * b for a, b in zip(v, w)) == 0
+               for left, right in combinations(ladders, 2) for v, w in zip(left, right))
+
+    # In each weight, normalizing the four orthogonal columns gives an
+    # isometric Bell basis. The positive square-root scale of a matrix unit
+    # is independent of the weight, so rational units suffice for symmetry.
+    units = {}
+    for i, j in product(range(4), repeat=2):
+        units[i, j] = tuple(tuple(
+            sum(Q(ladders[i][k][row] * ladders[j][k][col], norms[j][k]) for k in range(4))
+            for col in range(32)) for row in range(32))
+        for generator in generators:
+            assert_commutes(units[i, j], generator)
+    bells = tuple(units[i, i] for i in range(4))
+    assert (bells[0], bells[1], rational_sum((1, bells[2]), (1, bells[3]))) == sectors[1:4]
+    assert rational_sum(*((1, p) for p in bells)) == total[3 * half]
+    accepted, herald = certify_sharp_herald(beat, bells, Q(2509, 3025), mass, generators)
+    return {**receipt, **herald, **certify_sharp_atoms(accepted, bells, mass, source_rows, born_rows),
+            "readout_register": "shared five-cell spin-3/2 code",
+            "source_trial_herald": str(Q(receipt["preparation_success"]) * mass)}
+
+
+def certify_six_spin_square(mass, source_rows, born_rows):
+    """R468 sharp triplet readouts with a joint spin-one gauge herald."""
+    eye = rational_identity(8)
+    identity = rational_identity(64)
+    swaps = tuple(spin_swap(3, i, j) for i, j in combinations(range(3), 2))
+    f12, f13, f23 = swaps
+    local_p = rational_sum(*((Q(1, 3), swap) for swap in swaps))
+    local_q = rational_sum((1, eye), (-1, local_p))
+    verify_projectors((local_p, local_q), eye)
+    # The two local logical axes are x_raw/sqrt(3) and z.
+    x_raw = rational_sum((1, f23), (-1, f13))
+    z = rational_sum((1, local_p), (-1, f12))
+    for axis in (x_raw, z):
+        assert axis == tuple(zip(*axis))
+        assert rational_product(axis, local_q) == axis
+        for generator in collective_generators(3):
+            assert_commutes(axis, generator)
+    assert rational_product(x_raw, x_raw) == rational_sum((3, local_q))
+    assert rational_product(z, z) == local_q
+    xz, zx = rational_product(x_raw, z), rational_product(z, x_raw)
+    assert xz == rational_sum((-1, zx))
+
+    pp, qp, pq, qq = (tensor(a, b) for a, b in
+                      ((local_p, local_p), (local_q, local_p), (local_p, local_q), (local_q, local_q)))
+    triplet = rational_sum((Q(1, 2), rational_product(qq, spin_casimir(6, tuple(range(6))))))
+    singlet = rational_sum((1, qq), (-1, triplet))
+    for axis in (tensor(x_raw, eye), tensor(z, eye), tensor(eye, x_raw), tensor(eye, z)):
+        assert_commutes(axis, triplet)
+    xx = rational_sum((Q(1, 3), tensor(x_raw, x_raw)))
+    zz = tensor(z, z)
+    bells = tuple(rational_sum((Q(1, 4), qq), (Q(x_sign, 4), xx), (Q(z_sign, 4), zz),
+                               (Q(x_sign * z_sign, 4), rational_product(xx, zz)))
+                  for x_sign, z_sign in ((-1, -1), (1, 1), (1, -1), (-1, 1)))
+    triplet_bells = tuple(rational_product(triplet, p) for p in bells)
+    singlet_bells = tuple(rational_product(singlet, p) for p in bells)
+    assert tuple(map(rational_trace, (*triplet_bells, *singlet_bells))) == (3, 3, 3, 3, 1, 1, 1, 1)
+
+    cycle = rational_product(f12, f23)
+    inverse = rational_product(f23, f12)
+    cycle_difference = rational_sum((1, cycle), (-1, inverse))
+    yy = rational_sum((Q(-1, 3), tensor(cycle_difference, cycle_difference)))
+    assert yy == rational_sum((-1, rational_product(xx, zz)))
+    exchange = reduce(rational_product, (spin_swap(6, i, i + 3) for i in range(3)), identity)
+    equal_cycles = rational_sum((Q(1, 2), tensor(cycle, cycle)),
+                                (Q(1, 2), tensor(inverse, inverse)))
+    split_cycles = rational_sum(*((Q(1, 4), term) for term in
+                                  (tensor(cycle, eye), tensor(inverse, eye),
+                                   tensor(eye, cycle), tensor(eye, inverse))))
+    delta = rational_product(rational_sum((1, split_cycles), (-1, equal_cycles)), exchange)
+    root = rational_sum((1, identity), (Q(-2, 5), yy), (Q(8, 15), delta))
+    mixed = rational_sum((1, qp), (1, pq))
+    mixed_plus = rational_sum((Q(1, 2), mixed), (Q(1, 2), rational_product(mixed, exchange)))
+    mixed_minus = rational_sum((1, mixed), (-1, mixed_plus))
+    projectors = (pp, mixed_plus, mixed_minus, *triplet_bells, *singlet_bells)
+    coefficients = (1, Q(7, 5), Q(3, 5),
+                    Q(11, 5), Q(3, 5), Q(3, 5), Q(3, 5),
+                    Q(3, 5), Q(11, 5), Q(3, 5), Q(3, 5))
+    generators = collective_generators(6)
+    beat, receipt = certify_square_source(root, tuple(zip(coefficients, projectors)), Q(1, 4), generators)
+    accepted, herald = certify_sharp_herald(beat, triplet_bells, Q(117, 121), mass, generators)
+    return {**receipt, **herald,
+            **certify_sharp_atoms(accepted, triplet_bells, mass, source_rows, born_rows),
+            "readout_register": "disjoint triplets 1–3 and 4–6",
+            "herald_gauge": "joint total spin 1 inside the two local spin-1/2 codes",
+            "source_trial_herald": str(Q(receipt["preparation_success"]) * mass)}
 
 
 def certify(pauli, pinching, herald, canonical_bell):
@@ -500,6 +822,10 @@ def certify(pauli, pinching, herald, canonical_bell):
         },
         "five_spin_shared": certify_five_spin(
             pauli, accepted, p_herald, source_rows, alice_axes, bob_axes),
+        "normalized_square_sharp": {
+            "five_spin_shared": certify_five_spin_square(p_herald, source_rows, born_rows),
+            "six_spin_disjoint_readouts": certify_six_spin_square(p_herald, source_rows, born_rows),
+        },
     }
 
 
