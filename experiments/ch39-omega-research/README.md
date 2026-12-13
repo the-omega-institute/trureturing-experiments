@@ -2874,6 +2874,8 @@ python3 ch39-heldout-schur-threshold.py
 
 对所有代表元共用线性终点、并给定联合公平的第二相位，输入条件单态的对角关联至多为 \(10368/15625\)。固定设置给出 CHSH 绝对值上界 \(145152/78125<2\)。另一个相关 Pauli 模型在同样设置下给出 \(21/10\)。折叠几何的区域实现仍开放。[证明](replay/ch39-native-folded-bell-bound.md) · [精确复算](replay/ch39-native-folded-bell-bound.py)
 
+对固定的一对本地 POVM，事后匹配得到的扇区不变效果写作 \(a\Pi_t+b\Pi_s\)。在可分边界 \(b=3a\) 上，正四面体反向配对恰取最大 \(b=1/2\)。匹配在两地记录进入共同未来后完成。读出的效果保持扇区，其局部 Lüders 分支可转移扇区概率。[固定仪器证明](replay/ch39-folded-fixed-product-readout.md) · [精确复算](replay/ch39-folded-fixed-product-readout.py)
+
 ## 两原胞全横向终点的分类
 
 全横向且具有普通制备仿射性的关联写作 \([r]_\times K[s]_\times^\mathsf T\)。两个奇异值不等式刻画原生可行性。完全正性等价于 \(\|K\|_F\le1/4\)，而全态正性还取决于行列式符号。一个有理秩三构造同时满足严格原生可行性与严格正性，且其 Choi 最小特征值为 \((1-\sqrt3)/16\)。[证明](replay/ch39-native-double-cross.md) · [精确复算](replay/ch39-native-double-cross.py)
