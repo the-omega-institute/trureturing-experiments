@@ -1,0 +1,158 @@
+{
+  "joins": [
+    {
+      "marks": [
+        "65441/200000",
+        "81/250"
+      ],
+      "seams": [
+        "2283/50000",
+        "157/4000"
+      ],
+      "signed_face_digests": [
+        "8407be2954e580b26c2511d12c71f96ba71e35b1d7043966d8e9e5d0466c0427",
+        "f212da68d616e8115fe153ca87959267202d436bc032a1429231f4de6dfc41c3"
+      ],
+      "y": "997/4000"
+    },
+    {
+      "marks": [
+        "81/250",
+        "323/1000"
+      ],
+      "seams": [
+        "1/25",
+        "19/500"
+      ],
+      "signed_face_digests": [
+        "bfb87d947df19f9ef779a4e72959aa59e1813cf9de5dfe2cef078c278ed33c1e",
+        "e744b0c3850fed216678dbc80fc19bc421acd360dc0d50b8ec368c200ebca70d"
+      ],
+      "y": "1/4"
+    },
+    {
+      "marks": [
+        "323/1000",
+        "323/1000"
+      ],
+      "seams": [
+        "39/1000",
+        "39/1000"
+      ],
+      "signed_face_digests": [
+        "cf64e0724767c8f2fb651e692ffa2577e60ad04daa005c2411c1ecec25b3e2c3",
+        "d0a0752f0e024163da7a7a616202a11c7e972f21a3f575da81faad0601d1fdcf"
+      ],
+      "y": "251/1000"
+    },
+    {
+      "marks": [
+        "323/1000",
+        "129/400"
+      ],
+      "seams": [
+        "1/25",
+        "39/1000"
+      ],
+      "signed_face_digests": [
+        "09aff1f59fe1444468be856d379fe8c3d5a0e0d539b139ab17ac38896c86c955",
+        "56b128dcb944418ba8d64efa636d177529f73e9e80bb9e9ba247d1dd3d45eab8"
+      ],
+      "y": "63/250"
+    },
+    {
+      "marks": [
+        "129/400",
+        "129/400"
+      ],
+      "seams": [
+        "79/2000",
+        "79/2000"
+      ],
+      "signed_face_digests": [
+        "b8104b2427cdb095c29a21abf20d61a50b8e6e068e33a45177aa4d85780ae9cf",
+        "4610e67ce84096de3c3f6fa020fd629b7af799b4dfcb36354e9e994d07e20098"
+      ],
+      "y": "101/400"
+    }
+  ],
+  "panels": [
+    {
+      "closed_y": [
+        "997/4000",
+        "1/4"
+      ],
+      "ledger_sha256": "9e7c4560a08d4df9944317afb7ef2e61f4751ef03d5451d26e78c3561a49f8a1",
+      "mark": "81/250"
+    },
+    {
+      "closed_y": [
+        "1/4",
+        "251/1000"
+      ],
+      "ledger_sha256": "c2c963821e81e3215a47ba988beeb41e5257921aadfc17c428d6ad562dc93400",
+      "mark": "323/1000"
+    },
+    {
+      "closed_y": [
+        "251/1000",
+        "63/250"
+      ],
+      "ledger_sha256": "f2a64ea759f29cd9556ca45694cb8d46edbebbe2d877c805c512088b4025c18d",
+      "mark": "323/1000"
+    },
+    {
+      "closed_y": [
+        "63/250",
+        "101/400"
+      ],
+      "ledger_sha256": "6286bd4864b9935f1f7f7358112ae75a6fa8d9ef586091fef5076502baaa062a",
+      "mark": "129/400"
+    },
+    {
+      "closed_y": [
+        "101/400",
+        "253/1000"
+      ],
+      "ledger_sha256": "05d5f36145ca0d18be1333547b7360228cc78a5630652794c17b87e694745b7d",
+      "mark": "129/400"
+    }
+  ],
+  "phase_batches": [
+    {
+      "panel_count": 3,
+      "rows": 264,
+      "sha256": "b6729a8aa360afe825393421f52a7455280d11bdbad2b733e598c9c15d68ac88"
+    },
+    {
+      "panel_count": 1,
+      "rows": 147,
+      "sha256": "10b48b82927e8e70ebf44c5ae09f93e370481fabbe9220d4df671a556fb88ed3"
+    },
+    {
+      "panel_count": 1,
+      "rows": 158,
+      "sha256": "a46bd0b510fc4a12cf4482d4e211d8f9cf9293a7d61ba21dc4e0c1e2e94c2e1e"
+    }
+  ],
+  "predecessor": {
+    "displayed_interval": [
+      "0",
+      "997/4000"
+    ],
+    "files_sha256": {
+      "canonical.py": "6c828f5ec6a2862f5ea7ba74e6bb42ed560f0b95623951caac2b55b332839956",
+      "directed.py": "e13eba3858d0fb7723af461182642c33ae7fe41b3583baabda5b32716a6464d3",
+      "geometry.py": "45d523a5191e04d3418d9baa55e402dc505cf7d5ad4794aa862de6a314d7acd7",
+      "incidence.py": "9cdef2f62d368271f40cf6f4a59526899b717dd261d85147b020bebb9c7c8465",
+      "panels.json": "6bd7010e12ce0e130eb42d5a1da92513b1ab156535db2a08b4478013dd68e911",
+      "phase.py": "c8da6370a4f7445b6707b45d582054439638491e95bc44818d4ddc7beb522f40",
+      "r415.json": "ba863d02e689f23f7d851adc970a71f12d70b9f6a7a193af01d4cbb37efdc297",
+      "r417.json": "df7343a6b11f57597a4d2ad45622755cbf4772c9b0de2f20a583c4b48ff2cd27",
+      "verify.py": "65cff4751c3d91a20106d75999af9a698523eefb9ec17f5e7f5201d67a2032a0"
+    },
+    "receipt_sha256": "36326fd3948935cfc01df14f105fefbcb8bce31a9978a3c34bc642798004a4e2"
+  },
+  "schema": 1,
+  "trial": "1429/100"
+}
