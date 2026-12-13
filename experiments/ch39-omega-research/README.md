@@ -2890,6 +2890,8 @@ python3 ch39-heldout-schur-threshold.py
 
 负向等奇异值系数的二正性锐阈值为 \((\sqrt{13}-3)/4\)。取等的秩二矩阵由单态和一条圆极化三重态直线支撑。有理参考输入在 \(t=5/32\) 测得 \(-5/1024\)。[证明](replay/ch39-native-negative-two-positive.md) · [精确复算](replay/ch39-native-negative-two-positive.py)
 
+在 \(K=t\operatorname{diag}(1,1,h)P\) 上，三正性的锐阈值 \(t_3=1/(2+h+\sqrt{9h^2-12h+12})\) 适用于含两端点的最大区间 \(h\in[-3^{-1/3},h_+]\)。其中 \(h_+\) 是 \(3h^3-10h^2+6h+3\) 在 \((-1/3,-3/10)\) 内的根。在 \(h\in[-3/5,-2/5]\) 上还得到二正性的锐阈值 \(t_2=(\sqrt{(2-h)^2+4}-(2-h))/4\)。[三正性证明](replay/ch39-native-anisotropic-three-positive.md) · [二正性证明](replay/ch39-native-anisotropic-two-positive.md)
+
 ## 多原胞的奇偶相位关联
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
